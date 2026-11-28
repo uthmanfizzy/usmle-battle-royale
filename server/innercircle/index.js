@@ -135,16 +135,27 @@ function catalog() {
 
 /**
  * A block: shuffled questions with shuffled options and the correct index
- * (marked in the browser). `topics` empty = the whole system. `ids` narrows
+ * (marked in the browser). `topics` empty = the whole system; `parts` mixes
+ * several systems. `ids` narrows
  * to rated questions; with `unrated`, questions not in `rated` are kept too.
  */
-function run({ system, topics, count, ids, unrated, rated }) {
-  const bank = BANKS[system] || [];
-  const want = new Set((topics || []).map(String));
+function run({ system, topics, parts, count, ids, unrated, rated }) {
+  // parts: [{ system, topics }] — several systems in one block, each with its
+  // own topics (empty = that whole system). The old single system still works.
+  const list = Array.isArray(parts) && parts.length ? parts : [{ system, topics }];
   const only = (ids && ids.length) || unrated ? new Set(ids || []) : null;
   const ratedSet = new Set(rated || []);
-  const pool = bank.filter(q => (!want.size || want.has(q.topic))
-    && (!only || only.has(q.id) || (unrated && !ratedSet.has(q.id))));
+  const pool = [];
+  const done = new Set();
+  for (const part of list) {
+    if (!BANKS[part.system] || done.has(part.system)) continue;
+    done.add(part.system);
+    const want = new Set((part.topics || []).map(String));
+    for (const q of BANKS[part.system]) {
+      if ((!want.size || want.has(q.topic))
+        && (!only || only.has(q.id) || (unrated && !ratedSet.has(q.id)))) pool.push(q);
+    }
+  }
   const n = COUNTS.includes(Number(count)) ? Number(count) : 20;
   const picked = shuffle(pool);
   return (n ? picked.slice(0, n) : picked).map(q => {
@@ -165,6 +176,9 @@ function mount(app, { rateLimit }) {
     res.json({ questions: run({
       system: String(b.system || 'endo'),
       topics: (Array.isArray(b.topics) ? b.topics : []).map(String).slice(0, 500),
+      parts: (Array.isArray(b.parts) ? b.parts : []).slice(0, 30)
+        .filter(x => x && typeof x.system === 'string')
+        .map(x => ({ system: x.system, topics: (Array.isArray(x.topics) ? x.topics : []).map(String).slice(0, 500) })),
       count: b.count,
       ids: idList(b.ids),
       unrated: b.unrated === true,

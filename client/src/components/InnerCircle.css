@@ -524,3 +524,10 @@
 .ic-back:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.32); }
 .ic-back:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 560px) { .ic-back-t { display: none; } .ic-back { padding: 6px 12px; } }
+
+/* Several systems in one block: the rail is multi-select, and the topic
+   list shows one chosen system at a time. */
+.ic-rail-hint { display: block; font-size: 11.5px; color: var(--ink-3); margin: -2px 0 8px; line-height: 1.35; }
+.ic-sys-tabs { margin-bottom: 12px; }
+@media (max-width: 860px) { .ic-rail-hint { display: none; } }
+.ic-rail-row.is-on:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }

@@ -22,7 +22,7 @@ import './InnerCircle.css';
  *   • 30 seconds a question on a ring clock that can be paused at any time
  *     (button or P; the question is hidden while paused, and the clock
  *     also pauses itself if the tab is left);
- *   • any mix of topics, or all of them, and "study by your rating" with the
+ *   • any mix of systems and topics, or all of them, and "study by your rating" with the
  *     six recall ratings (fa_question_ratings, mode inner_circle).
  */
 
@@ -158,14 +158,22 @@ function ReadingPrefs({ prefs, setPrefs }) {
 
 // ── Opener ────────────────────────────────────────────────────────────────
 
+// Picked topics are "system::topic" keys, so topics from several systems can
+// be picked at once (and two systems may share a topic name).
+const topicKey = (sysId, topic) => `${sysId}::${topic}`;
+
 function TopicPicker({ system, topics, setTopics }) {
   const [open, setOpen] = useState(() => new Set());
-  const has = (id) => topics.includes(id);
-  const toggleTopic = (id) => { sfx.select(); setTopics(t => (t.includes(id) ? t.filter(x => x !== id) : [...t, id])); };
+  const has = (id) => topics.includes(topicKey(system.id, id));
+  const toggleTopic = (id) => {
+    sfx.select();
+    const k = topicKey(system.id, id);
+    setTopics(t => (t.includes(k) ? t.filter(x => x !== k) : [...t, k]));
+  };
   const toggleSection = (sec) => {
     sfx.select();
-    const ids = sec.topics.map(t => t.id);
-    const all = ids.every(has);
+    const ids = sec.topics.map(t => topicKey(system.id, t.id));
+    const all = ids.every(k => topics.includes(k));
     setTopics(t => (all ? t.filter(x => !ids.includes(x)) : [...new Set([...t, ...ids])]));
   };
   const toggleOpen = (id) => setOpen(o => { const n = new Set(o); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -209,15 +217,31 @@ function TopicPicker({ system, topics, setTopics }) {
   );
 }
 
-function Opener({ catalog, error, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, onStart, onExit }) {
+function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, onStart, onExit }) {
   const live = catalog?.systems || [];
   const system = live.find(s => s.id === systemId);
+  const chosen = live.filter(s => systems.includes(s.id));
   const allTopics = system ? system.sections.flatMap(s => s.topics) : [];
-  // The questions in play: the picked topics, or the whole system.
-  const poolIds = useMemo(() => {
-    if (!system) return [];
-    return topics.length ? allTopics.filter(t => topics.includes(t.id)).flatMap(t => t.ids) : system.ids;
-  }, [system, topics]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mineHere = topics.filter(k => k.startsWith(`${systemId}::`));
+  // The questions in play: for each chosen system, its picked topics, or the
+  // whole system when none are picked.
+  const poolIds = useMemo(() => chosen.flatMap(sys => {
+    const picks = topics.filter(k => k.startsWith(`${sys.id}::`));
+    if (!picks.length) return sys.ids;
+    return sys.sections.flatMap(sec => sec.topics).filter(t => picks.includes(topicKey(sys.id, t.id))).flatMap(t => t.ids);
+  }), [chosen.map(s => s.id).join(), topics]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A system tile adds or removes that system (at least one stays in).
+  const toggleSystem = (id) => {
+    sfx.select();
+    setByRating([]);
+    if (!systems.includes(id)) { setSystems([...systems, id]); setSystemId(id); return; }
+    if (systems.length === 1) { setSystemId(id); return; }
+    const rest = systems.filter(x => x !== id);
+    setSystems(rest);
+    setTopics(t => t.filter(k => !k.startsWith(`${id}::`)));
+    if (systemId === id) setSystemId(rest[0]);
+  };
+  const title = chosen.length > 2 ? `${chosen.length} systems` : (chosen.map(s => s.name).join(' + ') || 'Endocrinology');
   const countFor = (key) => (key === 'unrated'
     ? poolIds.filter(id => !mine.ratings[id]).length
     : poolIds.filter(id => mine.ratings[id] === key).length);
@@ -229,13 +253,16 @@ function Opener({ catalog, error, systemId, setSystemId, topics, setTopics, coun
     <div className="ic-opener">
       <aside className="ic-rail" aria-label="Systems">
         <span className="ic-eyebrow">SYSTEMS</span>
+        <span className="ic-rail-hint">Tap to add or remove. Mix as many as you like.</span>
         {ALL_SYSTEMS.map((s, i) => {
           const l = live.find(x => x.id === s.id);
+          const on = systems.includes(s.id);
           return (
             <button key={s.id} type="button" disabled={!l} style={{ '--i': i }}
-              className={`ic-rail-row${systemId === s.id ? ' is-on' : ''}${l ? '' : ' is-soon'}`}
-              onClick={() => { sfx.select(); setSystemId(s.id); setTopics([]); setByRating([]); }}>
-              <span className="ic-rail-icon" aria-hidden="true">{s.icon}</span>
+              role="checkbox" aria-checked={on}
+              className={`ic-rail-row${on ? ' is-on' : ''}${l ? '' : ' is-soon'}`}
+              onClick={() => toggleSystem(s.id)}>
+              <span className="ic-rail-icon" aria-hidden="true">{on ? '✓' : s.icon}</span>
               <span className="ic-rail-name">{s.name}</span>
               <b>{l ? l.count : 'soon'}</b>
             </button>
@@ -245,7 +272,7 @@ function Opener({ catalog, error, systemId, setSystemId, topics, setTopics, coun
 
       <div className="ic-setup">
         <span className="ic-eyebrow">STEP 2 CK · QBANK</span>
-        <h1 className="ic-title">{system?.name || 'Endocrinology'}</h1>
+        <h1 className="ic-title">{title}</h1>
         <p className="ic-lede">
           Short clinical vignettes on every high-yield concept in the Inner Circle notes. Thirty seconds a question,
           then a clear explanation in full sentences and one line to take home. Rate how well you knew each one, and
@@ -254,7 +281,7 @@ function Opener({ catalog, error, systemId, setSystemId, topics, setTopics, coun
 
         <div className="ic-howto" aria-label="How it works">
           <span><b>30 s</b> per question</span>
-          {system?.images > 0 && <span><b>{system.images}</b> picture questions · <b>+10 s</b> each</span>}
+          {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions · <b>+10 s</b> each</span>}
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
           <span className="ic-howto-mouse"><b>Right-click</b> an option to cross it out</span>
@@ -263,14 +290,28 @@ function Opener({ catalog, error, systemId, setSystemId, topics, setTopics, coun
         {system && (
           <div className="ic-block">
             <div className="ic-block-head">
-              <h2 className="ic-h2">Topics</h2>
-              <span className="ic-hint">{topics.length ? `${topics.length} picked` : 'None picked = every topic'}</span>
+              <h2 className="ic-h2">Topics{chosen.length > 1 ? ` · ${system.name}` : ''}</h2>
+              <span className="ic-hint">{mineHere.length ? `${mineHere.length} picked` : 'None picked = every topic'}</span>
               <div className="ic-block-actions">
-                <button type="button" className="ic-link" onClick={() => { sfx.select(); setTopics(allTopics.map(t => t.id)); }}>Select all</button>
-                <button type="button" className="ic-link" disabled={!topics.length} onClick={() => { sfx.select(); setTopics([]); }}>Clear</button>
+                <button type="button" className="ic-link" onClick={() => { sfx.select(); setTopics(t => [...new Set([...t, ...allTopics.map(x => topicKey(systemId, x.id))])]); }}>Select all</button>
+                <button type="button" className="ic-link" disabled={!mineHere.length} onClick={() => { sfx.select(); setTopics(t => t.filter(k => !k.startsWith(`${systemId}::`))); }}>Clear</button>
               </div>
             </div>
-            <TopicPicker system={system} topics={topics} setTopics={setTopics} />
+            {chosen.length > 1 && (
+              <div className="ic-chips ic-sys-tabs" role="tablist" aria-label="Topics of which system">
+                {chosen.map(s => {
+                  const n = topics.filter(k => k.startsWith(`${s.id}::`)).length;
+                  return (
+                    <button key={s.id} type="button" role="tab" aria-selected={s.id === systemId}
+                      className={`ic-chip${s.id === systemId ? ' is-on' : ''}`}
+                      onClick={() => { sfx.select(); setSystemId(s.id); }}>
+                      <span aria-hidden="true">{s.icon}</span> {s.name} <small>{n ? `${n} topics` : 'all'}</small>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <TopicPicker key={system.id} system={system} topics={topics} setTopics={setTopics} />
           </div>
         )}
 
@@ -562,6 +603,8 @@ export default function InnerCircle({ onExit }) {
   const [prefs, setPrefs] = useState(loadPrefs);
   const [catalog, setCatalog] = useState(null);
   const [error, setError] = useState('');
+  // The systems in the block (one or more) and the one whose topics are shown.
+  const [systems, setSystems] = useState(['endo']);
   const [systemId, setSystemId] = useState('endo');
   const [topics, setTopics] = useState([]);
   const [count, setCount] = useState(20);
@@ -579,7 +622,8 @@ export default function InnerCircle({ onExit }) {
   // and not paused.
   // Daily Activity: one session per block, labelled with the system's name
   // (eg 'Nephrology'), flushed on results, on leaving a block and on page exit.
-  const systemName = catalog?.systems.find(s => s.id === systemId)?.name || null;
+  const chosenNames = (catalog?.systems || []).filter(s => systems.includes(s.id)).map(s => s.name);
+  const systemName = chosenNames.length ? chosenNames.join(' + ') : null;
   const study = useStudySession({ mode: RATING_MODE, active: phase === 'run' && !paused, subject: systemName });
   useStudyActivity(phase === 'run' ? 'Inner Circle' : null, systemName, RATING_MODE);
   useEffect(() => { if (phase === 'results') study.flush(); }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -602,16 +646,21 @@ export default function InnerCircle({ onExit }) {
   async function start(retryIds) {
     setError('');
     try {
-      const system = catalog?.systems.find(s => s.id === systemId);
-      const all = system?.ids || [];
+      const chosen = (catalog?.systems || []).filter(s => systems.includes(s.id));
+      const all = chosen.flatMap(s => s.ids);
+      // One part per system: its picked topics (bare names), or [] = all of it.
+      const parts = chosen.map(s => ({
+        system: s.id,
+        topics: topics.filter(k => k.startsWith(`${s.id}::`)).map(k => k.slice(s.id.length + 2)),
+      }));
       let body;
       if (retryIds) {
-        body = { system: systemId, topics: [], count: 0, ids: retryIds };
+        body = { parts: (catalog?.systems || []).map(s => ({ system: s.id, topics: [] })), count: 0, ids: retryIds };
       } else {
         const unrated = byRating.includes('unrated');
         const ids = byRating.length ? all.filter(id => byRating.includes(mine.ratings[id])) : [];
         if (byRating.length && !unrated && !ids.length) throw new Error('No questions here have that rating yet.');
-        body = { system: systemId, topics, count, ids, unrated, rated: unrated ? all.filter(id => mine.ratings[id]) : [] };
+        body = { parts, count, ids, unrated, rated: unrated ? all.filter(id => mine.ratings[id]) : [] };
       }
       const r = await fetch(`${SERVER_URL}/api/inner-circle/run`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
@@ -645,7 +694,7 @@ export default function InnerCircle({ onExit }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [idx, qs.length, study]);
 
-  const sysName = systemName || 'Endocrinology';
+  const sysName = chosenNames.length > 2 ? `${chosenNames.length} systems` : (systemName || 'Endocrinology');
   // Back: from a block (or its results) to the topic list, from the topic list to Story Mode.
   const goBack = () => {
     sfx.select();
@@ -679,7 +728,7 @@ export default function InnerCircle({ onExit }) {
 
       <main className="ic-main">
         {phase === 'opener' && (
-          <Opener catalog={catalog} error={error} systemId={systemId} setSystemId={setSystemId}
+          <Opener catalog={catalog} error={error} systems={systems} setSystems={setSystems} systemId={systemId} setSystemId={setSystemId}
             topics={topics} setTopics={setTopics} count={count} setCount={setCount}
             byRating={byRating} setByRating={setByRating} mine={mine}
             onStart={() => start()} onExit={exit} />
