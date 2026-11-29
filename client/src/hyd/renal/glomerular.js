@@ -1,0 +1,277 @@
+/**
+ * HY Diseases · Renal — glomerular disease: the nephritic and the nephrotic
+ * syndromes. Case format: see hyd/immuno/immunoCases.js. Original wording.
+ */
+export default [
+  // ── Nephritic ──────────────────────────────────────────────────────────
+  {
+    id: 'rn_psgn', name: 'Poststreptococcal glomerulonephritis', chapter: 'nephritic', tag: 'Infection-related, type III hypersensitivity',
+    s: 'A 7-year-old boy has **cola-coloured urine** and **puffy eyes**, with blood pressure of 145/95. He had **impetigo three weeks ago**. **C3 is low.** Biopsy shows **lumpy-bumpy granular deposits** on immunofluorescence and subepithelial humps on electron microscopy.',
+    w: {
+      'cola-coloured urine': 'Inflamed glomeruli leak red cells, which turn brown in acidic urine; RBC casts form in the tubules.',
+      'puffy eyes': 'A lower GFR makes the body retain salt and water, and loose periorbital tissue swells first.',
+      'impetigo three weeks ago': 'It takes 2 to 4 weeks after a group A streptococcal skin or throat infection for immune complexes to form and deposit.',
+      'C3 is low.': 'The immune complexes activate and use up complement.',
+      'lumpy-bumpy granular deposits': 'IgG, IgM and C3 complexes are scattered along the GBM and mesangium in clumps, giving a starry-sky look.',
+    },
+    x: 'Infection-related glomerulonephritis is a type III hypersensitivity reaction. In children it appears 2 to 4 weeks after a group A streptococcal throat or skin infection; in adults Staphylococcus is also a cause. Immune complexes deposit in the glomeruli, causing haematuria, oedema, hypertension and low complement. Glomeruli are enlarged and hypercellular, with subepithelial humps on EM. Most children recover fully.',
+    hy: ['Poststreptococcal GN: 2 to 4 weeks after group A strep pharyngitis or skin infection; low C3, granular (lumpy-bumpy) IF, subepithelial humps on EM.'],
+    lookalikes: {
+      rn_iga: 'IgA nephropathy causes haematuria DURING the infection (within days), with normal complement.',
+      rn_mpgn: 'MPGN keeps complement low for months, with tram-track GBM splitting.',
+      rn_lupus: 'Lupus nephritis comes with rash, arthritis and anti-dsDNA, with wire-loop capillaries.',
+    },
+    vs: 'rn_iga',
+  },
+  {
+    id: 'rn_iga', name: 'IgA nephropathy (Berger disease)', chapter: 'nephritic', tag: 'Mesangial IgA deposits',
+    s: 'A 22-year-old man has **visible blood in his urine two days into a sore throat**. This has happened twice before, each time with a cold. **Complement is normal.** Biopsy shows **mesangial proliferation** with **IgA deposits in the mesangium**.',
+    w: {
+      'visible blood in his urine two days into a sore throat': 'IgA is made at mucosal surfaces, so a respiratory or gut infection raises it at once and the haematuria starts within days.',
+      'Complement is normal.': 'Unlike post-infectious GN, the IgA complexes do not use up serum complement.',
+      'mesangial proliferation': 'The deposits sit in the mesangium, which reacts by multiplying.',
+      'IgA deposits in the mesangium': 'Abnormal IgA forms immune complexes that lodge in the mesangium.',
+    },
+    x: 'IgA nephropathy is the most common glomerulonephritis worldwide. IgA immune complexes deposit in the mesangium. Episodes of haematuria happen at the same time as respiratory or gut infections, because IgA is secreted by mucosal linings. Complement is normal. It is the kidney disease of IgA vasculitis (Henoch-Schonlein purpura).',
+    hy: ['IgA nephropathy (Berger disease): haematuria concurrent with respiratory or GI infection; mesangial IgA deposits; renal pathology of IgA vasculitis.'],
+    lookalikes: {
+      rn_psgn: 'Poststreptococcal GN starts 2 to 4 WEEKS after the infection, with low C3.',
+      rn_alport: 'Alport syndrome causes haematuria with deafness and eye problems, from a collagen defect.',
+      rn_mpgn: 'MPGN has low complement and tram-track GBM on biopsy.',
+    },
+    vs: 'rn_psgn',
+  },
+  {
+    id: 'rn_goodpasture', name: 'Goodpasture syndrome (anti-GBM disease)', chapter: 'nephritic', tag: 'Type II hypersensitivity, anti-type IV collagen',
+    s: 'A 25-year-old male smoker is **coughing up blood** and has **blood in his urine**. Creatinine has tripled in a week. Biopsy shows **crescents in most glomeruli** with **linear IgG along the basement membrane**.',
+    w: {
+      'coughing up blood': 'The same antibodies attack the alveolar basement membrane, so the lungs bleed.',
+      'blood in his urine': 'Damaged glomerular basement membrane lets red cells through.',
+      'crescents in most glomeruli': 'Fibrin, C3b, parietal cells, monocytes and macrophages fill Bowman space in a crescent shape. This is rapidly progressive GN.',
+      'linear IgG along the basement membrane': 'Antibodies bind evenly along the type IV collagen of the GBM, drawing a smooth line rather than lumps.',
+    },
+    x: 'In Goodpasture syndrome, autoantibodies attack type IV collagen in the glomerular and alveolar basement membranes (type II hypersensitivity). This causes rapidly progressive (crescentic) glomerulonephritis and lung haemorrhage. Immunofluorescence shows a linear pattern. Smoking and inhaled injury to the lung raise the risk.',
+    hy: ['Goodpasture syndrome: anti-GBM antibodies against type IV collagen; haematuria and haemoptysis; crescentic RPGN with LINEAR IF.'],
+    lookalikes: {
+      rn_gpa: 'Granulomatosis with polyangiitis also hits lung and kidney, but IF is negative (pauci-immune) and c-ANCA is positive.',
+      rn_mpa: 'Microscopic polyangiitis is pauci-immune with p-ANCA and no granulomas.',
+      rn_lupus: 'Lupus nephritis has GRANULAR immune complex deposits and anti-dsDNA.',
+    },
+    vs: 'rn_gpa',
+  },
+  {
+    id: 'rn_gpa', name: 'Granulomatosis with polyangiitis', chapter: 'nephritic', tag: 'Pauci-immune RPGN, PR3-ANCA (c-ANCA)',
+    s: 'A 50-year-old man has months of **bloody nasal crusting and sinusitis**, then a cough. CT shows **cavitating lung nodules**. Creatinine is rising fast, and biopsy shows crescentic GN with **no immune deposits on immunofluorescence**. **PR3-ANCA is positive.**',
+    w: {
+      'bloody nasal crusting and sinusitis': 'Necrotising granulomas attack the upper airway first.',
+      'cavitating lung nodules': 'Granulomas in the lung break down and cavitate.',
+      'no immune deposits on immunofluorescence': 'The damage is from ANCA-activated neutrophils, not deposited immune complexes, so IF is pauci-immune.',
+      'PR3-ANCA is positive.': 'Antibodies to proteinase 3 (c-ANCA) are the marker of this vasculitis.',
+    },
+    x: 'Granulomatosis with polyangiitis is a small-vessel vasculitis with necrotising granulomas of the upper and lower airways and glomerulonephritis. In the kidney it causes pauci-immune crescentic (rapidly progressive) GN. PR3-ANCA (c-ANCA) is positive. Treatment is immunosuppression.',
+    hy: ['GPA: upper airway, lung (cavitating nodules) and kidney; pauci-immune crescentic GN with PR3-ANCA (c-ANCA).'],
+    lookalikes: {
+      rn_goodpasture: 'Goodpasture syndrome has LINEAR IgG on the GBM and no sinus disease.',
+      rn_mpa: 'Microscopic polyangiitis has MPO-ANCA (p-ANCA) and no granulomas or sinus disease.',
+      rn_psgn: 'Poststreptococcal GN has granular deposits and low C3 after a strep infection.',
+    },
+    vs: 'rn_mpa',
+  },
+  {
+    id: 'rn_mpa', name: 'Microscopic polyangiitis', chapter: 'nephritic', tag: 'Pauci-immune RPGN, MPO-ANCA (p-ANCA)',
+    s: 'A 62-year-old woman has weight loss, **palpable purpura** on her legs, and **haemoptysis**. Creatinine has doubled in two weeks. Biopsy shows crescents with **no deposits on immunofluorescence** and **no granulomas**. **MPO-ANCA is positive.**',
+    w: {
+      'palpable purpura': 'Inflamed small vessels in the skin leak blood, which can be felt as raised spots.',
+      'haemoptysis': 'Capillaritis in the lungs causes alveolar bleeding.',
+      'no deposits on immunofluorescence': 'Damage is from ANCA-activated neutrophils (pauci-immune), not immune complexes.',
+      'no granulomas': 'This is what separates it from granulomatosis with polyangiitis.',
+      'MPO-ANCA is positive.': 'Antibodies to myeloperoxidase give the perinuclear p-ANCA pattern.',
+    },
+    x: 'Microscopic polyangiitis is a small-vessel vasculitis that affects the kidneys, lungs and skin, without granulomas or upper airway disease. In the kidney it causes pauci-immune crescentic GN. MPO-ANCA (p-ANCA) is positive.',
+    hy: ['Microscopic polyangiitis: pauci-immune crescentic GN with MPO-ANCA (p-ANCA) and NO granulomas.'],
+    lookalikes: {
+      rn_gpa: 'GPA has granulomas, sinus disease and PR3-ANCA (c-ANCA).',
+      rn_goodpasture: 'Goodpasture syndrome has linear IgG on the GBM and anti-GBM antibodies.',
+      rn_lupus: 'Lupus nephritis has granular deposits, low complement and anti-dsDNA.',
+    },
+    vs: 'rn_gpa',
+  },
+  {
+    id: 'rn_lupus', name: 'Lupus nephritis (diffuse proliferative glomerulonephritis)', chapter: 'nephritic', tag: 'Subendothelial immune complexes',
+    s: 'A 28-year-old woman has a **rash over her cheeks**, painful joints, haematuria and heavy proteinuria. **Anti-dsDNA is high and C3 and C4 are low.** Biopsy shows **thick, rigid capillary loops like wire** with granular deposits under the endothelium.',
+    w: {
+      'rash over her cheeks': 'The malar rash points to systemic lupus.',
+      'Anti-dsDNA is high and C3 and C4 are low.': 'DNA-antibody complexes deposit and use up complement through the classical pathway.',
+      'thick, rigid capillary loops like wire': 'Large subendothelial immune complex deposits stiffen the capillary walls (wire looping).',
+    },
+    x: 'Diffuse proliferative glomerulonephritis is most often caused by SLE. Immune complexes deposit under the endothelium (sometimes also subepithelial or intramembranous), and the capillary loops look like wire on light microscopy. It often causes nephritic and nephrotic features together. Complement is low and anti-dsDNA is high.',
+    hy: ['Diffuse proliferative GN is usually SLE (think wire lupus): wire-loop capillaries, subendothelial granular IgG deposits with C3; nephritic and nephrotic features together.'],
+    lookalikes: {
+      rn_mpgn: 'MPGN shows tram-track GBM splitting and is linked to hepatitis B or C.',
+      rn_membranous: 'Membranous nephropathy (which SLE can also cause) is purely nephrotic, with spike-and-dome subepithelial deposits.',
+      rn_psgn: 'Poststreptococcal GN follows a strep infection, with subepithelial humps.',
+    },
+    vs: 'rn_mpgn',
+  },
+  {
+    id: 'rn_alport', name: 'Alport syndrome', chapter: 'nephritic', tag: 'Type IV collagen, mostly X-linked dominant',
+    s: 'A 16-year-old boy has had **blood in his urine since childhood**, and now **hearing loss** for high tones. Eye exam shows **anterior lenticonus**. His maternal uncle is on dialysis. Electron microscopy shows a **split, basket-weave basement membrane**.',
+    w: {
+      'blood in his urine since childhood': 'A faulty GBM lets red cells through from early life.',
+      'hearing loss': 'The same type IV collagen is needed in the cochlea.',
+      'anterior lenticonus': 'Type IV collagen also supports the lens capsule, which bulges forward when weak.',
+      'split, basket-weave basement membrane': 'The defective collagen makes the GBM thin in places, thick in others and split lengthways.',
+    },
+    x: 'Alport syndrome is caused by mutations in type IV collagen, usually X-linked dominant. The GBM becomes irregularly thinned, thickened and split, with a basket-weave look on EM. Patients have haematuria and progressive kidney failure, sensorineural hearing loss and eye problems such as anterior lenticonus. Immunofluorescence stays negative.',
+    hy: ['Alport syndrome: type IV collagen mutation (mostly X-linked dominant); haematuria, sensorineural deafness and eye problems (cannot see, cannot pee, cannot hear a bee); basket-weave GBM.'],
+    lookalikes: {
+      rn_goodpasture: 'Goodpasture syndrome has ANTIBODIES against type IV collagen, with lung haemorrhage and crescents.',
+      rn_iga: 'IgA nephropathy causes haematuria with infections, with no deafness or eye problems.',
+      rn_adtkd: 'ADTKD causes a familial slow decline with dilute urine, not haematuria or deafness.',
+    },
+    vs: 'rn_goodpasture',
+  },
+  {
+    id: 'rn_mpgn', name: 'Membranoproliferative glomerulonephritis', chapter: 'nephritic', tag: 'Subendothelial immune complexes, tram-track GBM',
+    s: 'A 45-year-old man with **chronic hepatitis C** has haematuria, heavy proteinuria and oedema. **C3 is low.** Silver stain shows the GBM **split into two layers like a tram track**, with subendothelial granular IgG and C3 deposits.',
+    w: {
+      'chronic hepatitis C': 'Persistent infection with HCV (or HBV) creates immune complexes that keep depositing.',
+      'C3 is low.': 'Ongoing complement activation by the deposits uses up C3.',
+      'split into two layers like a tram track': 'The mesangium grows in between the endothelium and the GBM, and a new basement membrane is laid down, so it looks doubled.',
+    },
+    x: 'Membranoproliferative GN can be immune-complex or monoclonal immunoglobulin mediated, often secondary to hepatitis B, hepatitis C or autoimmune disease. Deposits sit under the endothelium, and mesangial ingrowth splits the GBM into a tram-track pattern on H&E and PAS. It often gives nephritic and nephrotic features together, with low complement.',
+    hy: ['MPGN: tram-track GBM splitting from mesangial ingrowth; immune-complex type is subendothelial IgG and C3, often secondary to HBV or HCV.'],
+    lookalikes: {
+      rn_c3g: 'C3 glomerulopathy is driven by the alternative complement pathway, with C3 but no IgG on IF.',
+      rn_lupus: 'Lupus nephritis shows wire loops with high anti-dsDNA.',
+      rn_membranous: 'Membranous nephropathy is purely nephrotic, with spike-and-dome subepithelial deposits.',
+    },
+    vs: 'rn_c3g',
+  },
+  {
+    id: 'rn_c3g', name: 'C3 glomerulopathy (dense deposit disease)', chapter: 'nephritic', tag: 'Alternative complement pathway',
+    s: 'A 14-year-old girl has haematuria, proteinuria and hypertension. **C3 stays low for months.** Her serum contains **C3 nephritic factor**. Biopsy shows tram-track GBM, **C3 but no IgG** on immunofluorescence, and **dense ribbon-like deposits within the GBM** on EM.',
+    w: {
+      'C3 stays low for months.': 'Unlike post-infectious GN, the complement consumption does not stop on its own.',
+      'C3 nephritic factor': 'This autoantibody stabilises C3 convertase of the alternative pathway, so C3 is broken down nonstop.',
+      'C3 but no IgG': 'The deposits are complement only; no immune complexes drive this form.',
+      'dense ribbon-like deposits within the GBM': 'Complement products are laid down inside the membrane itself (intramembranous).',
+    },
+    x: 'Complement-mediated MPGN results from persistent activation of the alternative complement pathway, as in C3 glomerulonephritis or dense deposit disease. Immunofluorescence shows granular C3 (or C4) without immunoglobulin, and deposits are intramembranous or subendothelial. It shows the same tram-track GBM as other MPGN.',
+    hy: ['Complement-mediated MPGN (C3 GN, dense deposit disease): persistent alternative pathway activation (C3 nephritic factor); C3 without IgG; intramembranous deposits.'],
+    lookalikes: {
+      rn_mpgn: 'Immune-complex MPGN has IgG WITH C3, often from hepatitis B or C.',
+      rn_psgn: 'Poststreptococcal GN has low C3 that returns to normal within about 8 weeks.',
+      rn_iga: 'IgA nephropathy has normal complement and mesangial IgA.',
+    },
+    vs: 'rn_mpgn',
+  },
+
+  // ── Nephrotic ──────────────────────────────────────────────────────────
+  {
+    id: 'rn_mcd', name: 'Minimal change disease', chapter: 'nephrotic', tag: 'Podocyte foot process effacement only',
+    s: 'A 4-year-old boy has **puffy eyes and a swollen belly** two weeks after a cold. Urine shows **4+ protein** and fatty casts, but no blood. **Light microscopy of the kidney is normal.** He is **free of protein after four weeks of prednisolone**.',
+    w: {
+      'puffy eyes and a swollen belly': 'Losing albumin lowers oncotic pressure, so fluid leaks into tissues and the abdomen.',
+      '4+ protein': 'Damaged podocytes lose their negative charge barrier, so albumin passes through.',
+      'Light microscopy of the kidney is normal.': 'The only damage is flattening (effacement) of podocyte foot processes, which needs an electron microscope to see.',
+      'free of protein after four weeks of prednisolone': 'The disease is driven by cytokines from T cells, which steroids switch off quickly.',
+    },
+    x: 'Minimal change disease is the most common cause of nephrotic syndrome in children. It is often idiopathic and can follow infection, immunisation or another immune stimulus; rarely it is secondary to lymphoma. Glomeruli look normal on light microscopy, IF is negative, and EM shows effacement of podocyte foot processes. It responds very well to steroids.',
+    hy: ['Minimal change disease: most common nephrotic syndrome in children; normal light microscopy, negative IF, foot process effacement on EM; excellent response to steroids.', 'Triggers (4 Is): idiopathic, infection, immunisation, immune stimulus; rarely Hodgkin lymphoma.'],
+    lookalikes: {
+      rn_fsgs: 'FSGS shows segmental sclerosis on light microscopy and responds poorly to steroids.',
+      rn_membranous: 'Membranous nephropathy is in adults, with a thick GBM and spike-and-dome deposits.',
+      rn_psgn: 'Poststreptococcal GN is NEPHRITIC, with haematuria, hypertension and low C3.',
+    },
+    vs: 'rn_fsgs',
+  },
+  {
+    id: 'rn_fsgs', name: 'Focal segmental glomerulosclerosis', chapter: 'nephrotic', tag: 'Segmental sclerosis and hyalinosis',
+    s: 'A 35-year-old Black man with **HIV** has heavy proteinuria and oedema. Light microscopy shows **scarring in parts of some glomeruli** with hyalinosis. Electron microscopy shows podocyte foot process effacement. Steroids do not help.',
+    w: {
+      'HIV': 'HIV infection is a classic secondary cause, often with collapsing variants and APOL1 risk in people of African descent.',
+      'scarring in parts of some glomeruli': 'Focal means only some glomeruli; segmental means only part of each one is sclerosed.',
+    },
+    x: 'Focal segmental glomerulosclerosis can be primary or secondary to HIV, sickle cell disease, obesity, heroin use or congenital malformations. It is more common in Black people. Some glomeruli are partly scarred with hyalinosis, and EM shows foot process effacement. It is less steroid-responsive than minimal change disease and can progress to CKD.',
+    hy: ['FSGS: segmental sclerosis and hyalinosis; causes include HIV, sickle cell disease, heroin and obesity; more common in Black people and can progress to CKD.'],
+    lookalikes: {
+      rn_mcd: 'Minimal change disease has NORMAL light microscopy and responds quickly to steroids, mostly in children.',
+      rn_membranous: 'Membranous nephropathy has diffusely thickened GBM with spike-and-dome deposits.',
+      rn_diabetic: 'Diabetic nephropathy has nodular Kimmelstiel-Wilson lesions in a long-standing diabetic.',
+    },
+    vs: 'rn_mcd',
+  },
+  {
+    id: 'rn_membranous', name: 'Membranous nephropathy', chapter: 'nephrotic', tag: 'Subepithelial deposits, anti-PLA2R',
+    s: 'A 52-year-old man has **heavy proteinuria and oedema**. Serum has **antibodies to the phospholipase A2 receptor**. Biopsy shows **diffusely thickened capillary walls**, granular IgG, and **spike and dome** subepithelial deposits on EM. A month later his **left leg swells**.',
+    w: {
+      'heavy proteinuria and oedema': 'Subepithelial complexes damage podocytes and the barrier, so protein floods out.',
+      'antibodies to the phospholipase A2 receptor': 'In primary disease these autoantibodies target an antigen on podocytes and form complexes in place.',
+      'diffusely thickened capillary walls': 'New basement membrane grows up around the deposits, thickening the GBM everywhere.',
+      'spike and dome': 'The deposits (domes) sit on the outer side of the GBM, with new membrane poking up between them (spikes).',
+      'left leg swells': 'Losing antithrombin in the urine makes these patients prone to clots, such as DVT and renal vein thrombosis.',
+    },
+    x: 'Membranous nephropathy is a major cause of nephrotic syndrome in adults. Primary disease is due to antibodies against the phospholipase A2 receptor. Secondary causes include NSAIDs, penicillamine, gold, hepatitis B and C, syphilis, SLE and solid tumours. The GBM is diffusely thickened, with spike-and-dome subepithelial deposits. Thromboembolism is especially common.',
+    hy: ['Membranous nephropathy: anti-PLA2R (primary) or secondary to drugs, HBV, HCV, syphilis, SLE, solid tumours; thick GBM with spike-and-dome subepithelial deposits; high clot risk.'],
+    lookalikes: {
+      rn_fsgs: 'FSGS has segmental scarring and foot process effacement without immune deposits.',
+      rn_mpgn: 'MPGN has subendothelial deposits with tram-track GBM and is often nephritic too.',
+      rn_rvt: 'Renal vein thrombosis is a COMPLICATION of nephrotic syndrome, with flank pain and haematuria.',
+    },
+    vs: 'rn_mpgn',
+  },
+  {
+    id: 'rn_amyloid', name: 'Renal amyloidosis', chapter: 'nephrotic', tag: 'Congo red, apple-green birefringence',
+    s: 'A 60-year-old woman with **rheumatoid arthritis for 25 years** has nephrotic-range proteinuria and an **enlarged tongue**. Kidney biopsy stained with **Congo red shows apple-green birefringence** under polarised light in the mesangium.',
+    w: {
+      'rheumatoid arthritis for 25 years': 'Chronic inflammation keeps serum amyloid A high, which deposits as AA amyloid.',
+      'enlarged tongue': 'Amyloid fibrils infiltrate soft tissues; macroglossia is a classic sign.',
+      'Congo red shows apple-green birefringence': 'Amyloid is made of beta-pleated sheet fibrils, which bind Congo red and glow apple-green in polarised light.',
+    },
+    x: 'The kidney is the organ most often involved in amyloidosis. AL amyloid comes from light chains (myeloma, plasma cell disorders) and AA amyloid from chronic inflammation; long dialysis can cause another type. Amyloid fibrils expand the mesangium and cause nephrotic syndrome. Congo red shows apple-green birefringence.',
+    hy: ['Renal amyloidosis: nephrotic syndrome; Congo red apple-green birefringence in the mesangium; AL (light chains) or AA (chronic inflammation).'],
+    lookalikes: {
+      rn_diabetic: 'Diabetic nephropathy has nodular Kimmelstiel-Wilson lesions that do not stain with Congo red.',
+      rn_membranous: 'Membranous nephropathy has spike-and-dome deposits and anti-PLA2R.',
+      rn_fanconi: 'Myeloma can also injure the PCT, causing Fanconi syndrome with glucosuria and phosphaturia.',
+    },
+    vs: 'rn_diabetic',
+  },
+  {
+    id: 'rn_diabetic', name: 'Diabetic glomerulonephropathy', chapter: 'nephrotic', tag: 'Kimmelstiel-Wilson nodules',
+    s: 'A 58-year-old woman has had **type 2 diabetes for 20 years**, with **diabetic retinopathy**. Her **urine albumin-to-creatinine ratio** has risen steadily. Biopsy shows mesangial expansion, a thick GBM and **pink round nodules in the glomeruli**.',
+    w: {
+      'type 2 diabetes for 20 years': 'Years of high glucose glycate proteins in the glomerulus non-enzymatically.',
+      'diabetic retinopathy': 'Small-vessel diabetic damage in the eye usually runs alongside damage in the kidney.',
+      'urine albumin-to-creatinine ratio': 'Rising albuminuria is the earliest measurable sign of glomerular damage.',
+      'pink round nodules in the glomeruli': 'Kimmelstiel-Wilson nodules are eosinophilic nodular glomerulosclerosis from expanded mesangial matrix.',
+    },
+    x: 'Diabetic nephropathy is the most common cause of end-stage kidney disease in the US. Glycation of proteins expands the mesangium, thickens the GBM and makes it leaky. Hyperfiltration (glomerular hypertension) then scars the glomeruli. Look for albuminuria; ACE inhibitors and ARBs protect the kidney.',
+    hy: ['Diabetic nephropathy: most common cause of ESRD in the US; mesangial expansion, thick GBM, Kimmelstiel-Wilson nodules; ACE inhibitors and ARBs are renoprotective.'],
+    lookalikes: {
+      rn_amyloid: 'Amyloidosis also expands the mesangium, but the deposits are Congo red positive.',
+      rn_fsgs: 'FSGS has segmental sclerosis, often linked to HIV, obesity or sickle cell.',
+      rn_ckd: 'Hypertensive CKD shows small kidneys and arteriolosclerosis, without nodules or retinopathy from diabetes.',
+    },
+    vs: 'rn_amyloid',
+  },
+  {
+    id: 'rn_rvt', name: 'Renal vein thrombosis', chapter: 'nephrotic', tag: 'Hypercoagulable state of nephrotic syndrome',
+    s: 'A 48-year-old man with known nephrotic syndrome develops **sudden left flank pain** and **gross haematuria**. **Antithrombin III is low.** Doppler shows **no flow in the left renal vein**, and the left kidney is swollen.',
+    w: {
+      'sudden left flank pain': 'The blocked vein suddenly congests the kidney and stretches its capsule.',
+      'gross haematuria': 'The congested kidney bleeds into the urine.',
+      'Antithrombin III is low.': 'Antithrombin is small enough to be lost in the urine with albumin, tipping the blood toward clotting.',
+      'no flow in the left renal vein': 'A clot has formed in the renal vein, which is why the kidney is swollen.',
+    },
+    x: 'Nephrotic syndrome makes the blood hypercoagulable, mainly because antithrombin is lost in the urine and the liver makes more clotting factors. Renal vein thrombosis is the classic clot, causing flank pain, haematuria and a swollen kidney. It is most common in membranous nephropathy.',
+    hy: ['Nephrotic syndrome is hypercoagulable (urinary antithrombin loss); renal vein thrombosis is most associated with membranous nephropathy.'],
+    lookalikes: {
+      rn_ca_oxalate: 'A kidney stone causes colicky flank pain to the groin with haematuria but normal renal vein flow.',
+      rn_rcc: 'Renal cell carcinoma can grow INTO the renal vein, but there is a solid mass.',
+      rn_membranous: 'Membranous nephropathy is the underlying cause most linked to this clot.',
+    },
+    vs: 'rn_ca_oxalate',
+  },
+];
