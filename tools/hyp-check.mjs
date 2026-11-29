@@ -10,13 +10,19 @@ const load = (f) => import(pathToFileURL(path.resolve('client/src/hyd/patho', f)
 const { PATHO_CASES, PATHO_CHAPTERS } = await load('pathoCases.js');
 // The biochem index imports its parts without extensions (Vite style), so
 // load the parts directly here.
-const parts = await Promise.all(['bpMolecular.js', 'bpCell.js', 'bpMetabolism.js'].map(f => load(`biochem/${f}`)));
-const bpSrc = (await import('node:fs')).readFileSync(path.resolve('client/src/hyd/patho/biochem/index.js'), 'utf8');
-const BP_CHAPTER_IDS = [...bpSrc.matchAll(/\{ id: '(pb-[a-z]+)'/g)].map(m => m[1]);
+const fs = await import('node:fs');
+// A subject folder: its parts (loaded directly) and the ward ids in index.js.
+async function folder(dir, files, prefix) {
+  const parts = await Promise.all(files.map(f => load(`${dir}/${f}`)));
+  const src = fs.readFileSync(path.resolve('client/src/hyd/patho', dir, 'index.js'), 'utf8');
+  const chapters = [...src.matchAll(new RegExp(`\\{ id: '(${prefix.replace('_', '-')}[a-z0-9-]+)'`, 'g'))].map(m => m[1]);
+  return { prefix, cases: parts.flatMap(m => m.default), chapters };
+}
 const problems = [];
 const subjects = [
   { prefix: 'pa_', cases: PATHO_CASES, chapters: PATHO_CHAPTERS.map(ch => ch.id) },
-  { prefix: 'pb_', cases: parts.flatMap(m => m.default), chapters: BP_CHAPTER_IDS },
+  await folder('biochem', ['bpMolecular.js', 'bpCell.js', 'bpMetabolism.js'], 'pb_'),
+  await folder('endo', ['peGlands.js', 'peAdrenalPancreas.js'], 'pe_'),
 ];
 for (const { prefix, cases, chapters: chList } of subjects) {
 const ids = new Set(cases.map(c => c.id));

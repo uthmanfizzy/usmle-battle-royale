@@ -14,7 +14,7 @@ const TILES = [
   },
   {
     id: 'patho', href: '/hy-pathology', icon: '🔬', name: 'HY Pathology', tone: 'patho',
-    sub: 'Name the mechanism: General Pathology, and Biochemistry (the broken enzyme, pathway or cofactor).',
+    sub: 'Name the mechanism: General Pathology, Biochemistry and Endocrinology.',
   },
   {
     id: 'pharm', icon: '💊', name: 'HY Pharmacology', tone: 'pharm', soon: true,
