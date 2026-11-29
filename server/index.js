@@ -6134,7 +6134,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // amboss_200 = Amboss 200 Concepts (ids AMB200-###); the table's CHECK needs
 // it added (amboss200-ratings-migration.sql).
 // inner_circle needs inner-circle-ratings-migration.sql (widens the mode CHECK).
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle'];
+// hy_diseases / hy_pathology / hy_pharmacology (HY Fun Qbanks, question_id =
+// the case id, eg pa_coag) need hy-fun-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14234,6 +14236,7 @@ const FA_STUDY_MODES = {
   kaplan_hy_ethics: { perItem: 90 },             // a Kaplan ethics case file and its verdict
   tower: { perItem: 90 },                        // a timed floor question and its explanation
   hy_diseases: { perItem: 120 },                 // HY Diseases Qbank: 40 s to answer + 30 s explanation + clue pop-ups
+  hy_pathology: { perItem: 120 },                // HY Pathology Qbank: same machine as HY Diseases
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to
   // cap by; `items` is the session's active minutes, rounded up, and the

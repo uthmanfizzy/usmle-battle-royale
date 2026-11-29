@@ -36,6 +36,7 @@ export const MINIGAME_LABELS = {
   pathway_navigator: 'Pathway Navigator',
   onco_atlas: 'Onco Atlas',
   hy_diseases: 'HY Diseases',
+  hy_pathology: 'HY Pathology',
 };
 
 export function useTimeStudy(mode) {

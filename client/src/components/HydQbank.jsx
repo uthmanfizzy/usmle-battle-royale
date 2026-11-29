@@ -11,13 +11,17 @@ import { RENAL_CASES, RENAL_BY_ID, RENAL_CHAPTERS } from '../hyd/renal/renalCase
 import { RESP_CASES, RESP_BY_ID, RESP_CHAPTERS } from '../hyd/resp/respCases';
 import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../hyd/endo/endoCases';
 import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
+import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
+import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
 
 /**
- * HY Diseases Qbank, Buzz Fun style. Story Mode's "HY Diseases" card opens
- * straight on this setup page (/hy-diseases).
+ * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
+ * HY Diseases (/hy-diseases) and HY Pathology (/hy-pathology), each with its
+ * own subjects, wording and colours. Story Mode's "HY Fun" card opens the
+ * hub (/hy-fun), which links to each bank's setup page.
  *
  * Setup: subject (Biochemistry open, the rest coming), wards (chapters), how
  * many questions this cycle, and whether to skip the ones done today.
@@ -27,11 +31,14 @@ import './HydQbank.css';
  * saying why each one happens. Pause freezes both clocks.
  *
  * Content: hyd/qbank/bioQbank.js, keyed by the case ids in hyd/bioCases.js,
- * whose lookalikes are the wrong options.
+ * whose lookalikes are the wrong options; hyd/patho/pathoCases.js for
+ * Pathology.
+ *
+ * Ratings: under each explanation, the same six self-ratings as the FA modes
+ * (Knowledge Gap … Long-term Memory), saved per bank in fa_question_ratings
+ * (hy-fun-ratings-migration.sql). Setup can then filter the pool by rating.
  */
 
-const SEEN_KEY = 'mv_hyd_qb_seen';
-const SETUP_KEY = 'mv_hyd_qb_setup';
 const SIZES = [5, 10, 20, 40];
 const ANSWER_S = 40;
 const READ_S = 30;
@@ -64,11 +71,38 @@ const DATA = {
   endo: { cases: ENDO_CASES, chapters: ENDO_CHAPTERS },
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
 };
-const dataFor = (subject) => DATA[subject] || DATA.biochem;
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal' };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', general: 'General Pathology' };
+
+/**
+ * The banks. `mode` is the key for Daily Activity / Study Time and for the
+ * ratings table; `theme` is an extra class on .hq-screen that swaps the
+ * colour tokens (HydQbank.css). Storage keys stay as they were for Diseases
+ * so nobody loses today's "done" list or their setup.
+ */
+export const BANKS = {
+  diseases: {
+    mode: 'hy_diseases', label: 'HY Diseases', theme: '',
+    seenKey: 'mv_hyd_qb_seen', setupKey: 'mv_hyd_qb_setup',
+    subjects: SUBJECTS, data: DATA,
+    kicker: 'HY Diseases · Qbank', h1: ['Name the ', 'disease', '.'],
+    blurb: 'Short, high-yield cases against the clock. Tap a diagnosis to lock it in, then tap the highlighted clues to see why they happen.',
+    ask: 'Most likely diagnosis?',
+  },
+  patho: {
+    mode: 'hy_pathology', label: 'HY Pathology', theme: 'hq-screen--patho',
+    seenKey: 'mv_hyp_qb_seen', setupKey: 'mv_hyp_qb_setup',
+    subjects: [{ id: 'general', name: 'General Pathology', icon: '🔬', open: true }],
+    data: { general: { cases: PATHO_CASES, chapters: PATHO_CHAPTERS } },
+    kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
+    blurb: 'The mechanism behind the disease: necrosis, adaptations, deposits and what tumours secrete. Tap an answer, then tap the clues to see why.',
+    ask: 'Which process best explains this?',
+  },
+};
+const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
+const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
 // drive the Clinic); Immunology cases carry the card fields themselves.
 const cardOf = (c) => QB[c.id] || c;
@@ -79,26 +113,33 @@ function contrastOf(c, q) {
 }
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-function readSeen() {
+function readSeen(bank) {
   try {
-    const v = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null');
+    const v = JSON.parse(localStorage.getItem(bank.seenKey) || 'null');
     if (v && v.day === today() && Array.isArray(v.ids)) return new Set(v.ids);
   } catch { /* storage blocked */ }
   return new Set();
 }
-function markSeen(id) {
-  const s = readSeen(); s.add(id);
-  try { localStorage.setItem(SEEN_KEY, JSON.stringify({ day: today(), ids: [...s] })); } catch { /* not remembered */ }
+function markSeen(bank, id) {
+  const s = readSeen(bank); s.add(id);
+  try { localStorage.setItem(bank.seenKey, JSON.stringify({ day: today(), ids: [...s] })); } catch { /* not remembered */ }
 }
-function readSetup() {
-  const base = { subject: 'biochem', size: 10, skip: true, chapters: [] };
-  try { return { ...base, ...JSON.parse(localStorage.getItem(SETUP_KEY) || '{}') }; } catch { return base; }
+function readSetup(bank) {
+  const base = { subject: bank.subjects[0].id, size: 10, skip: true, chapters: [], ratings: [] };
+  let v = base;
+  try { v = { ...base, ...JSON.parse(localStorage.getItem(bank.setupKey) || '{}') }; } catch { /* defaults */ }
+  if (!bank.data[v.subject]) v = { ...v, subject: base.subject, chapters: [] };
+  if (!Array.isArray(v.ratings)) v = { ...v, ratings: [] };
+  return v;
 }
-function poolFor({ subject, skip, chapters }) {
-  const seen = readSeen();
-  const { cases } = dataFor(subject);
+// `mine` is { caseId: rating } for this bank; a rating filter keeps only the
+// cases rated one of those (or never rated, for 'unrated').
+function poolFor(bank, { subject, skip, chapters, ratings = [] }, mine = {}) {
+  const seen = readSeen(bank);
+  const { cases } = dataFor(bank, subject);
   const inWards = cases.filter(c => !chapters.length || chapters.includes(c.chapter));
-  return { inWards, pool: skip ? inWards.filter(c => !seen.has(c.id)) : inWards, seen };
+  const rated = ratings.length ? inWards.filter(c => ratings.includes(mine[c.id] || 'unrated')) : inWards;
+  return { inWards, rated, pool: skip ? rated.filter(c => !seen.has(c.id)) : rated, seen };
 }
 // The app scrolls inside #root, not the window, so scroll the page's own
 // top into view (works whichever element is the scroller).
@@ -109,7 +150,7 @@ const toTop = (smooth = false) => {
 const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
 // Ambient background: drifting glows, floating cells, an ECG trace.
-function Backdrop({ flash }) {
+export function Backdrop({ flash }) {
   return (
     <div className={`hq-bg${flash ? ` is-${flash}` : ''}`} aria-hidden="true">
       <span className="hq-glow hq-glow--a" />
@@ -160,13 +201,19 @@ function Clock({ left, total, label }) {
   );
 }
 
-function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMusic }) {
-  const [cfg, setCfg] = useState(readSetup);
+function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine }) {
+  const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
-  const save = (next) => { setCfg(next); try { localStorage.setItem(SETUP_KEY, JSON.stringify(next)); } catch { /* fine */ } };
+  const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
 
-  const { cases, chapters } = dataFor(cfg.subject);
-  const { inWards, pool, seen } = poolFor(cfg);
+  const { cases, chapters } = dataFor(bank, cfg.subject);
+  const { inWards, rated, pool, seen } = poolFor(bank, cfg, mine.ratings);
+  const toggleRating = (key) => {
+    const has = cfg.ratings.includes(key);
+    save({ ...cfg, ratings: has ? cfg.ratings.filter(x => x !== key) : [...cfg.ratings, key] });
+    hydSfx.tap();
+  };
+  const ratedCount = (key) => inWards.filter(c => (mine.ratings[c.id] || 'unrated') === key).length;
   const want = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
   const doneToday = inWards.filter(c => seen.has(c.id)).length;
   const learned = Object.keys(progress).length;
@@ -180,15 +227,15 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
   return (
     <div className="hq-setup">
       <div className="hq-topbar">
-        <button type="button" className="hq-back" onClick={onExit}>← Story Mode</button>
-        <span className="hq-top-title">HY Diseases</span>
+        <button type="button" className="hq-back" onClick={onExit}>← {exitLabel}</button>
+        <span className="hq-top-title">{bank.label}</span>
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
 
       <header className="hq-hero">
-        <span className="hq-kicker"><span className="hq-pulse-dot" /> HY Diseases · Qbank</span>
-        <h1>Name the <em>disease</em>.</h1>
-        <p>Short, high-yield cases against the clock. Tap a diagnosis to lock it in, then tap the highlighted clues to see why they happen.</p>
+        <span className="hq-kicker"><span className="hq-pulse-dot" /> {bank.kicker}</span>
+        <h1>{bank.h1[0]}<em>{bank.h1[1]}</em>{bank.h1[2]}</h1>
+        <p>{bank.blurb}</p>
         <div className="hq-hero-stats">
           <span><b>{cases.length}</b> cases</span>
           <span><b>{learned}</b> seen ever</span>
@@ -197,7 +244,7 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
         </div>
       </header>
 
-      {clinic && cfg.subject === 'biochem' && (
+      {clinic && bank === BANKS.diseases && cfg.subject === 'biochem' && (
         <div className="hq-modes" role="radiogroup" aria-label="Style">
           <button type="button" role="radio" aria-checked="true" className="hq-mode is-on">
             <b>📝 Qbank</b><small>condensed HY vignettes</small>
@@ -211,7 +258,7 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
       <section className="hq-panel">
         <h2><span>1</span> Subject</h2>
         <div className="hq-subjects">
-          {SUBJECTS.map(sub => (
+          {bank.subjects.map(sub => (
             <button
               key={sub.id}
               type="button"
@@ -222,7 +269,7 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
             >
               <span className="hq-subject-icon" aria-hidden="true">{sub.icon}</span>
               <span className="hq-subject-name">{sub.name}</span>
-              <small>{sub.open ? `${dataFor(sub.id).cases.length} cases` : '🔒 Soon'}</small>
+              <small>{sub.open ? `${dataFor(bank, sub.id).cases.length} cases` : '🔒 Soon'}</small>
             </button>
           ))}
         </div>
@@ -272,8 +319,25 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
         </div>
       </section>
 
+      {mine.signedIn && (
+        <section className="hq-panel">
+          <h2><span>4</span> Study by your rating <small className="hq-h2-note">optional</small></h2>
+          <div className="hq-chips">
+            <button type="button" className={`hq-chip${cfg.ratings.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, ratings: [] }); hydSfx.tap(); }}>
+              ✨ Any <small>{inWards.length}</small>
+            </button>
+            {FA_RATING_FILTERS.map(r => (
+              <button key={r.key} type="button" className={`hq-chip${cfg.ratings.includes(r.key) ? ' is-on' : ''}`} onClick={() => toggleRating(r.key)}>
+                {r.icon} {r.label} <small>{ratedCount(r.key)}</small>
+              </button>
+            ))}
+          </div>
+          {mine.problem === 'missing_table' && <p className="hq-rate-warn">Ratings are not saving yet: the ratings table needs creating in the database.</p>}
+        </section>
+      )}
+
       <section className="hq-panel">
-        <h2><span>4</span> Today</h2>
+        <h2><span>{mine.signedIn ? 5 : 4}</span> Today</h2>
         <button type="button" className={`hq-switch${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); hydSfx.tap(); }}>
           <span className="hq-switch-knob" aria-hidden="true" />
           <span>
@@ -285,7 +349,9 @@ function Setup({ onStart, onExit, clinic, onClinic, progress, musicOn, toggleMus
 
       <div className="hq-start-row">
         {pool.length === 0 ? (
-          <p className="hq-empty">You have done every question in these wards today. 🎉 Turn off “Skip questions I did today” to go again.</p>
+          rated.length === 0
+            ? <p className="hq-empty">No questions in these wards carry that rating yet. Pick another rating, or “Any”.</p>
+            : <p className="hq-empty">You have done every question in these wards today. 🎉 Turn off “Skip questions I did today” to go again.</p>
         ) : (
           <button type="button" className="hq-start" onClick={() => onStart(shuffle(pool).slice(0, want), cfg.subject)}>
             Start {want} question{want === 1 ? '' : 's'} <span aria-hidden="true">→</span>
@@ -366,7 +432,37 @@ function Stem({ text, notes, live, open, setOpen }) {
   );
 }
 
-function Question({ c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused }) {
+/**
+ * The six self-ratings under an explanation. Picking one saves it; it does
+ * not move on (the 30 s read clock and the Next button still do that).
+ */
+function RatingBar({ current, onRate, problem }) {
+  return (
+    <div className="hq-rate" role="group" aria-label="How well did you know this?">
+      <span className="hq-rate-head">How well did you know it?</span>
+      {FA_RATING_GROUPS.map(g => (
+        <div key={g.label} className="hq-rate-group">
+          <span className="hq-rate-label">{g.label}</span>
+          <div className="hq-rate-row">
+            {g.items.map(it => (
+              <button key={it.key} type="button"
+                className={`hq-rate-btn hq-rate-btn--${it.key}${current === it.key ? ' is-on' : ''}`}
+                aria-pressed={current === it.key}
+                onClick={() => { onRate(it.key); hydSfx.tap(); }}>
+                <span aria-hidden="true">{it.icon}</span> {it.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {problem === 'missing_table' && <span className="hq-rate-warn">Ratings are not saving yet: the ratings table needs creating in the database.</span>}
+      {problem === 'missing_mode' && <span className="hq-rate-warn">Ratings are not saving yet: run hy-fun-ratings-migration.sql in Supabase.</span>}
+      {problem === 'failed' && <span className="hq-rate-warn">That rating did not save. Check your connection.</span>}
+    </div>
+  );
+}
+
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate }) {
   const q = cardOf(c);
   const options = useMemo(() => shuffle([c.id, ...Object.keys(c.lookalikes)]), [c]);
   const [pick, setPick] = useState(null);       // id, or 'timeout'
@@ -467,7 +563,7 @@ function Question({ c, index, total, streak, score, onAnswer, onNext, onQuit, mu
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} />
           {done
             ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens</p>
-            : <p className="hq-ask">Most likely diagnosis?</p>}
+            : <p className="hq-ask">{bank.ask}</p>}
           <div className="hq-options">
             {options.map((id, i) => {
               const state = !done ? '' : id === c.id ? ' is-right' : id === pick ? ' is-wrong' : ' is-dim';
@@ -525,6 +621,8 @@ function Question({ c, index, total, streak, score, onAnswer, onNext, onQuit, mu
               </div>
             )}
 
+            {canRate && <RatingBar current={rating} onRate={(r) => onRate(c.id, r)} problem={ratingProblem} />}
+
             <button type="button" className="hq-next" onClick={onNext}>
               <span>{index + 1 < total ? 'Next question →' : 'See results ★'}</span>
               <small className="hq-next-in">{open != null ? 'paused while reading' : `auto in ${Math.ceil(left)}s`}</small>
@@ -545,7 +643,17 @@ function Question({ c, index, total, streak, score, onAnswer, onNext, onQuit, mu
   );
 }
 
-function Summary({ log, bestStreak, onAgain, onSetup, onExit }) {
+function RatingTally({ ids, ratings }) {
+  const counts = FA_RATINGS.map(r => ({ ...r, n: ids.filter(id => ratings[id] === r.key).length })).filter(r => r.n);
+  if (!counts.length) return null;
+  return (
+    <div className="hq-tally" aria-label="Your ratings this cycle">
+      {counts.map(r => <span key={r.key} className="hq-tally-chip"><span aria-hidden="true">{r.icon}</span> {r.label} <b>{r.n}</b></span>)}
+    </div>
+  );
+}
+
+function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings }) {
   const got = log.filter(r => r.right).length;
   const pct = log.length ? Math.round((got / log.length) * 100) : 0;
   const msg = pct >= 90 ? 'Outstanding!' : pct >= 70 ? 'Great work!' : pct >= 50 ? 'Solid. Keep going.' : 'Every miss is a fact learned.';
@@ -564,16 +672,18 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit }) {
           </li>
         ))}
       </ul>
+      <RatingTally ids={log.map(r => r.id)} ratings={ratings} />
       <div className="hq-summary-actions">
         <button type="button" className="hq-start" onClick={onAgain}>Another cycle <span aria-hidden="true">→</span></button>
         <button type="button" className="hq-ghost" onClick={onSetup}>Change settings</button>
-        <button type="button" className="hq-ghost" onClick={onExit}>Back to Story Mode</button>
+        <button type="button" className="hq-ghost" onClick={onExit}>Back to {exitLabel}</button>
       </div>
     </div>
   );
 }
 
-export default function HydQbank({ onExit, clinic, onClinic, progress, onResult }) {
+export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel = 'HY Fun', clinic, onClinic, progress, onResult }) {
+  const bank = bankOf(bankKey);
   const [phase, setPhase] = useState('setup');   // setup | run | summary
   const [queue, setQueue] = useState([]);
   const [index, setIndex] = useState(0);
@@ -582,15 +692,20 @@ export default function HydQbank({ onExit, clinic, onClinic, progress, onResult 
   const [best, setBest] = useState(0);
   const [flash, setFlash] = useState(null);
   const [paused, setPaused] = useState(false);
-  const [subject, setSubject] = useState(() => readSetup().subject);
+  const [subject, setSubject] = useState(() => readSetup(bank).subject);
   const [musicOn, setMusicOn] = useState(hydMusicPref);
   const music = useRef(null);
 
   // Daily Activity + Study Time: one session per cycle (questions answered,
   // correct, active seconds), sent when the results show or the page is left.
   // Active only while a question is on screen and not paused.
-  const study = useStudySession({ mode: 'hy_diseases', active: phase === 'run' && !paused, subject: SUBJECT_NAME[subject] || null });
-  useStudyActivity('HY Diseases', SUBJECT_NAME[subject] || null, 'hy_diseases');
+  const study = useStudySession({ mode: bank.mode, active: phase === 'run' && !paused, subject: SUBJECT_NAME[subject] || null });
+  useStudyActivity(bank.label, SUBJECT_NAME[subject] || null, bank.mode);
+  // Ratings: this cycle's (shown under each explanation), and every rating
+  // in this bank (for the setup's "study by rating" filter; reloaded on setup).
+  const runIds = useMemo(() => queue.map(c => c.id), [queue]);
+  const { ratings, rate, problem: rateProblem, signedIn } = useFaRatings(bank.mode, runIds);
+  const mine = useMyFaRatings(bank.mode, phase === 'setup');
   if (!music.current) music.current = createHydMusic();
 
   useEffect(() => {
@@ -612,7 +727,7 @@ export default function HydQbank({ onExit, clinic, onClinic, progress, onResult 
 
   function answer(id, right) {
     study.count(right);
-    markSeen(id);
+    markSeen(bank, id);
     onResult?.(id, right);
     setLog(l => [...l, { id, right }]);
     const s = right ? streak + 1 : 0;
@@ -630,8 +745,8 @@ export default function HydQbank({ onExit, clinic, onClinic, progress, onResult 
   }
 
   function again() {
-    const cfg = readSetup();
-    const { pool } = poolFor(cfg);
+    const cfg = readSetup(bank);
+    const { pool } = poolFor(bank, cfg, { ...mine.ratings, ...ratings });
     if (!pool.length) { setPhase('setup'); return; }
     start(shuffle(pool).slice(0, cfg.size === 0 ? pool.length : cfg.size), cfg.subject);
   }
@@ -640,15 +755,16 @@ export default function HydQbank({ onExit, clinic, onClinic, progress, onResult 
 
   return (
     // Any tap counts as activity (reading clue pop-ups, scrolling the explanation).
-    <div className="hq-screen" onPointerDown={study.touch} onKeyDown={study.touch}>
+    <div className={`hq-screen${bank.theme ? ` ${bank.theme}` : ''}`} onPointerDown={study.touch} onKeyDown={study.touch}>
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup onStart={start} onExit={onExit} clinic={clinic} onClinic={onClinic} progress={progress} musicOn={musicOn} toggleMusic={toggleMusic} />
+          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} />
         )}
         {phase === 'run' && queue[index] && (
           <Question
             key={queue[index].id}
+            bank={bank}
             c={queue[index]}
             index={index}
             total={queue.length}
@@ -661,9 +777,13 @@ export default function HydQbank({ onExit, clinic, onClinic, progress, onResult 
             toggleMusic={toggleMusic}
             paused={paused}
             setPaused={setPaused}
+            canRate={signedIn}
+            rating={ratings[queue[index].id]}
+            onRate={rate}
+            ratingProblem={rateProblem}
           />
         )}
-        {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} />}
+        {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}
       </div>
     </div>
   );

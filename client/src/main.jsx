@@ -40,6 +40,8 @@ const KaplanEthics      = lazy(() => import('./components/KaplanEthics'));
 const ClinicalHub       = lazy(() => import('./components/ClinicalHub'));
 const ClinicalCase      = lazy(() => import('./components/ClinicalCase'));
 const HyDiseasesBio     = lazy(() => import('./components/HyDiseasesBio'));
+const HyFun             = lazy(() => import('./components/HyFun'));
+const HyPathology       = lazy(() => import('./components/HyPathology'));
 const ReelsPage         = lazy(() => import('./components/ReelsPage'));
 const PathwayNavigator  = lazy(() => import('./components/PathwayNavigator'));
 const ECGReader         = lazy(() => import('./components/ECGReader'));
@@ -196,9 +198,13 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/amboss-qbank" element={<RouteErrorBoundary name="AmbossQbank"><AmbossQbank /></RouteErrorBoundary>} />
                 <Route path="/kaplan" element={<RouteErrorBoundary name="KaplanHub"><KaplanHub /></RouteErrorBoundary>} />
                 <Route path="/kaplan-ethics" element={<RouteErrorBoundary name="KaplanEthics"><KaplanEthics /></RouteErrorBoundary>} />
+                {/* HY Fun: Story Mode's hub of quick Qbanks (Diseases, Pathology,
+                    Pharmacology soon). Each bank goes back to the hub. */}
+                <Route path="/hy-fun" element={<RouteErrorBoundary name="HyFun"><HyFun onExit={() => { window.location.href = '/?story=1'; }} /></RouteErrorBoundary>} />
                 {/* HY Diseases: a hub of subjects; Biochemistry is "Clinic Rounds". */}
-                <Route path="/hy-diseases" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/?story=1'; }} /></RouteErrorBoundary>} />
-                <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/?story=1'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-diseases" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-pathology" element={<RouteErrorBoundary name="HyPathology"><HyPathology onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-flashcards" element={<RouteErrorBoundary name="HYFlashcards"><HYFlashcards /></RouteErrorBoundary>} />
                 <Route path="/reels"          element={<RouteErrorBoundary name="ReelsPage"><ReelsPage /></RouteErrorBoundary>} />
                 <Route path="/fa-hy-qs" element={<RouteErrorBoundary name="FAHYQs"><FAHYQs /></RouteErrorBoundary>} />

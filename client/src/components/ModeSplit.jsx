@@ -616,17 +616,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
-        {/* HY Diseases: high-yield diseases taught as patients to diagnose.
-            Opens straight on the Qbank setup (/hy-diseases), where the subject is picked. */}
+        {/* HY Fun: a hub (/hy-fun) of quick high-yield Qbanks: HY Diseases,
+            HY Pathology, and HY Pharmacology to come. */}
         {!isDentistry && !step2 && (
-        <button className="ms-journey-card ms-journey-card--hyd" onClick={() => { window.location.href = '/hy-diseases'; }}>
+        <button className="ms-journey-card ms-journey-card--hyd" onClick={() => { window.location.href = '/hy-fun'; }}>
           <div className="ms-journey-art" aria-hidden="true">
-            <span className="ms-journey-art-icon">🩺</span>
+            <span className="ms-journey-art-icon">🎯</span>
           </div>
           <div className="ms-journey-body">
-            <span className="ms-journey-name">HY DISEASES</span>
+            <span className="ms-journey-name">HY FUN</span>
             <span className="ms-journey-sub">
-              Fast, high-yield disease cases: tap the diagnosis, learn why, beat the clock.
+              HY Diseases, HY Pathology and HY Pharmacology: quick high-yield cases against the clock.
             </span>
           </div>
         </button>
