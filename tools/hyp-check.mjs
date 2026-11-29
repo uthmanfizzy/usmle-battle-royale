@@ -26,6 +26,7 @@ const subjects = [
   await folder('repro', ['prDevPregnancy.js', 'prOrgans.js'], 'pr_'),
   await folder('heme', ['phRed.js', 'phClot.js', 'phNeoplasm.js'], 'ph_'),
   await folder('immuno', ['piResponses.js', 'piDefects.js'], 'pi_'),
+  await folder('psych', ['ppMind.js', 'ppBody.js'], 'pp_'),
 ];
 for (const { prefix, cases, chapters: chList } of subjects) {
 const ids = new Set(cases.map(c => c.id));
