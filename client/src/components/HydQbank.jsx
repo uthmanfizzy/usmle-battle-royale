@@ -15,6 +15,7 @@ import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCase
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
 import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
 import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../hyd/uwc/nephro';
+import { labsFor as uwcLabsFor } from '../hyd/uwc/labs';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -138,6 +139,7 @@ export const BANKS = {
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
     answerS: 30, readS: 30, sqlFile: 'uw-concise-ratings-migration.sql',
+    labs: uwcLabsFor, // the Labs mini-game (LabsPanel) on cases that have labs
     subjects: [
       { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
       { id: 'cardio', name: 'Cardiology', icon: '🫀' },
@@ -529,6 +531,68 @@ function RatingBar({ current, onRate, problem, sqlFile = 'hy-fun-ratings-migrati
   );
 }
 
+// The Labs mini-game (UW Concise): the case's lab values, each to call low,
+// normal or high before its reference range is shown. The clock is frozen
+// while it is open. Guesses live in the Question, so closing and reopening
+// keeps them.
+const FLAG = { low: { t: 'Low', a: '↓' }, normal: { t: 'Normal', a: '✓' }, high: { t: 'High', a: '↑' } };
+function LabsPanel({ labs, guesses, onGuess, onRevealAll, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => { closeRef.current?.focus(); }, []);
+  const made = labs.filter(l => guesses[l.name]);
+  const guessed = made.filter(l => guesses[l.name] !== 'shown');
+  const hits = guessed.filter(l => guesses[l.name] === l.flag).length;
+  return (
+    <div className="hq-labs-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="hq-labs" role="dialog" aria-modal="true" aria-label="Lab values">
+        <div className="hq-labs-head">
+          <div>
+            <b>🧪 Lab values</b>
+            <small>❚❚ Clock paused · is each one low, normal or high?</small>
+          </div>
+          <button type="button" className="hq-labs-x" onClick={onClose} aria-label="Close labs">✕</button>
+        </div>
+        <ul className="hq-labs-list">
+          {labs.map((l) => {
+            const g = guesses[l.name];
+            const shown = !!g;
+            const ok = g === l.flag;
+            return (
+              <li key={l.name} className={`hq-lab${shown ? (g === 'shown' ? ' is-shown' : ok ? ' is-hit' : ' is-miss') : ''}`}>
+                <div className="hq-lab-main">
+                  <span className="hq-lab-name">{l.name}</span>
+                  <span className="hq-lab-val">{l.value}{l.unit && <small> {l.unit}</small>}</span>
+                </div>
+                {!shown ? (
+                  <div className="hq-lab-guess" role="group" aria-label={`Is ${l.name} low, normal or high?`}>
+                    {['low', 'normal', 'high'].map(f => (
+                      <button key={f} type="button" className={`hq-lab-btn is-${f}`} onClick={() => onGuess(l, f)}>
+                        <span aria-hidden="true">{FLAG[f].a}</span> {FLAG[f].t}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="hq-lab-res">
+                    <span className={`hq-lab-flag is-${l.flag}`}>{FLAG[l.flag].a} {FLAG[l.flag].t}</span>
+                    <span className="hq-lab-range">{l.ctx ? 'Ref' : 'Normal'} {l.range}{l.unit && ` ${l.unit}`}</span>
+                    {g !== 'shown' && <span className="hq-lab-mark" aria-label={ok ? 'You were right' : `You said ${FLAG[g].t}`}>{ok ? '✓' : `✕ you said ${FLAG[g].t.toLowerCase()}`}</span>}
+                    {l.note && <p className="hq-lab-note">{l.note}</p>}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <div className="hq-labs-foot">
+          <span className="hq-labs-score">{guessed.length ? <>Score <b>{hits}</b> / {guessed.length}{hits === labs.length ? ' · perfect! 🎯' : ''}</> : 'Tap a guess for each value'}</span>
+          {made.length < labs.length && <button type="button" className="hq-labs-reveal" onClick={onRevealAll}>Reveal all</button>}
+          <button type="button" className="hq-labs-done" ref={closeRef} onClick={onClose}>Back to the case ▶</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate }) {
   const q = cardOf(c);
   const ANSWER = answerSOf(bank);
@@ -540,6 +604,16 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [open, setOpen] = useState(null);       // open clue index
   const [why, setWhy] = useState(null);         // choice key whose "why" pop-up is open
   const [left, setLeft] = useState(ANSWER);
+  const labs = useMemo(() => bank.labs?.(c.id) || null, [bank, c.id]);
+  const [labsOpen, setLabsOpen] = useState(false);
+  const [guesses, setGuesses] = useState({});   // lab name -> 'low' | 'normal' | 'high' | 'shown'
+  const labHits = labs ? labs.filter(l => guesses[l.name] && guesses[l.name] === l.flag).length : 0;
+  const labsMade = labs ? labs.filter(l => guesses[l.name]).length : 0;
+  function guessLab(l, f) {
+    setGuesses(g => (g[l.name] ? g : { ...g, [l.name]: f }));
+    if (f === l.flag) hydSfx.correct(); else hydSfx.wrong();
+  }
+  function openLabs() { if (!paused) { setLabsOpen(true); hydSfx.tap(); } }
   const remaining = useRef(ANSWER * 1000);
   const expRef = useRef(null);
   const moved = useRef(false);                  // one advance per question
@@ -575,7 +649,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // (HY Fun), it stops once answered and the explanation waits. Frozen while
   // paused, and while a clue or a choice pop-up is open.
   const live = useRef({});
-  live.current = { done, paused, choose, advance, reading: open != null || why != null };
+  live.current = { done, paused: paused || labsOpen, choose, advance, reading: open != null || why != null };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
@@ -621,6 +695,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     const onKey = (e) => {
       if (e.target.closest?.('input, textarea, .hq-clue, .hq-pop')) return;
       const k = e.key.toLowerCase();
+      if (labsOpen) {
+        if (k === 'escape' || k === 'l') { e.preventDefault(); setLabsOpen(false); }
+        return;
+      }
+      if (k === 'l' && labs && !paused) { e.preventDefault(); openLabs(); return; }
       if (k === 'p' || k === ' ') { e.preventDefault(); setPaused(p => !p); return; }
       if (paused) return;
       const i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
@@ -654,6 +733,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         <article className={`hq-card${done ? (right ? ' is-right' : ' is-wrong') : ''}`} key={c.id}>
           <div className="hq-card-tags">
             <span className="hq-tag" style={{ '--t': chapter?.tint }}>{chapter?.icon} {chapter?.name}</span>
+            {labs && (
+              <button type="button" className="hq-labs-open" onClick={openLabs} disabled={paused} title="Lab values: pauses the clock (L)">
+                🧪 Labs{labsMade ? <em> {labHits}/{labsMade}</em> : <em> · guess high or low</em>}
+              </button>
+            )}
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} />
           {done
@@ -744,6 +828,16 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <small className="hq-next-in">{READ ? ((open != null || why != null) ? 'paused while reading' : `auto in ${Math.ceil(left)}s${canRate ? ' · or tap a rating' : ''}`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
             </button>
           </section>
+        )}
+
+        {labsOpen && labs && (
+          <LabsPanel
+            labs={labs}
+            guesses={guesses}
+            onGuess={guessLab}
+            onRevealAll={() => setGuesses(g => Object.fromEntries(labs.map(l => [l.name, g[l.name] || 'shown'])))}
+            onClose={() => setLabsOpen(false)}
+          />
         )}
 
         {paused && (
