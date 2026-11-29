@@ -66,4 +66,12 @@ module.exports = new Set([
   'IPEX syndrome',
   'Bare lymphocyte syndrome',
   'Arthus reaction',
+
+  // Endocrine
+  'Gigantism',
+  'Riedel thyroiditis',
+  'Jod-Basedow phenomenon',
+  'Pseudopseudohypoparathyroidism',
+  'Tertiary hyperparathyroidism',
+  'Somatostatinoma',
 ]);

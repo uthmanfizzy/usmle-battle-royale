@@ -12,6 +12,7 @@ const SYSTEMS = [
   { id: 'repro', name: 'Reproductive', icon: '👶', rows: [...require('./repro1'), ...require('./repro2'), ...require('./repro3')] },
   { id: 'heme', name: 'Hematology', icon: '🩸', rows: [...require('./heme1'), ...require('./heme2'), ...require('./heme3')] },
   { id: 'gi', name: 'Gastrointestinal', icon: '🍽️', rows: [...require('./gi1'), ...require('./gi2'), ...require('./gi3')] },
+  { id: 'endo', name: 'Endocrine', icon: '🦋', rows: [...require('./endo1')] },
   { id: 'immuno', name: 'Immunology', icon: '🛡️', rows: [...require('./immuno1')] },
 ];
 
@@ -19,7 +20,7 @@ const SYSTEMS = [
 const LOW_YIELD = require('./lowyield');
 
 // The brief shown after each reveal: { what, points: [..] } per diagnosis name.
-const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno') };
+const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno'), ...require('./briefs-endo') };
 
 const CLUE_COUNT = 6;
 
