@@ -195,5 +195,44 @@ export function labsFor(id) {
   });
 }
 
+/**
+ * The full reference sheet for "All lab values": every range above plus a
+ * few more common Step 1 values no case uses yet, grouped as on the exam.
+ */
+const EXTRA = {
+  'Uric acid': { u: 'mg/dL', r: [3.0, 8.2] },
+  'AST': { u: 'U/L', r: [12, 38] },
+  'ALT': { u: 'U/L', r: [10, 40] },
+  'Total bilirubin': { u: 'mg/dL', r: [0.1, 1.0] },
+  'TSH': { u: 'μU/mL', r: [0.4, 4.0] },
+  'Hematocrit (male)': { u: '%', r: [41, 53] },
+  'Hematocrit (female)': { u: '%', r: [36, 46] },
+  'MCV': { u: 'fL', r: [80, 100] },
+  'Reticulocytes': { u: '%', r: [0.5, 1.5] },
+  'PaO2': { u: 'mm Hg', r: [75, 105] },
+};
+const GROUPS = [
+  ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
+  ['Kidney', ['BUN', 'Creatinine', 'Creatinine (child)', 'BUN:creatinine', 'Uric acid']],
+  ['Blood gas', ['pH', 'PaCO2', 'PaO2', 'O2 saturation', 'Lactate']],
+  ['Metabolic & liver', ['Glucose (fasting)', 'HbA1c', 'Albumin', 'Total protein', 'Total cholesterol', 'Triglycerides', 'AST', 'ALT', 'Alkaline phosphatase', 'Total bilirubin', 'LDH', 'Creatine kinase']],
+  ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'TSH', 'Plasma renin activity', 'Aldosterone']],
+  ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT']],
+  ['Immunology', ['C3', 'C4', 'ASO titre']],
+  ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],
+];
+export const ALL_LABS = GROUPS.map(([group, names]) => ({
+  group,
+  labs: names.map((name) => {
+    const ref = REF[name] || EXTRA[name];
+    if (!ref) throw new Error(`labs: "${name}" has no reference range`);
+    return { name, unit: ref.u, range: rangeText(ref) };
+  }),
+}));
+{
+  const listed = new Set(GROUPS.flatMap(([, n]) => n));
+  for (const n of Object.keys(REF)) if (!listed.has(n)) throw new Error(`labs: "${n}" is in no group`);
+}
+
 export const LAB_CASE_IDS = Object.keys(LABS);
 export { REF as LAB_REF };

@@ -15,7 +15,7 @@ import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCase
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
 import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
 import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../hyd/uwc/nephro';
-import { labsFor as uwcLabsFor } from '../hyd/uwc/labs';
+import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -139,7 +139,7 @@ export const BANKS = {
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
     answerS: 30, readS: 30, sqlFile: 'uw-concise-ratings-migration.sql',
-    labs: uwcLabsFor, // the Labs mini-game (LabsPanel) on cases that have labs
+    labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
     subjects: [
       { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
       { id: 'cardio', name: 'Cardiology', icon: '🫀' },
@@ -531,61 +531,136 @@ function RatingBar({ current, onRate, problem, sqlFile = 'hy-fun-ratings-migrati
   );
 }
 
-// The Labs mini-game (UW Concise): the case's lab values, each to call low,
-// normal or high before its reference range is shown. The clock is frozen
-// while it is open. Guesses live in the Question, so closing and reopening
-// keeps them.
+// The Labs panel (UW Concise), with two tabs. "Guess": the mini-game, where
+// each of the case's lab values is called low, normal or high before its
+// range shows. "Lab values": the case's labs shown straight away at the top,
+// then the whole reference sheet (searchable). The clock is frozen while it
+// is open. Guesses live in the Question, so closing and reopening keeps them;
+// the last tab used is remembered in this browser.
 const FLAG = { low: { t: 'Low', a: '↓' }, normal: { t: 'Normal', a: '✓' }, high: { t: 'High', a: '↑' } };
-function LabsPanel({ labs, guesses, onGuess, onRevealAll, onClose }) {
+const LABS_TAB_KEY = 'mv_uwc_labs_tab';
+const readLabsTab = () => { try { return localStorage.getItem(LABS_TAB_KEY) === 'values' ? 'values' : 'guess'; } catch { return 'guess'; } };
+const rangeLabel = (l) => `${l.ctx ? 'Ref' : 'Normal'} ${l.range}${l.unit ? ` ${l.unit}` : ''}`;
+
+function LabResult({ l, g }) {
+  const ok = g === l.flag;
+  return (
+    <div className="hq-lab-res">
+      <span className={`hq-lab-flag is-${l.flag}`}>{FLAG[l.flag].a} {FLAG[l.flag].t}</span>
+      <span className="hq-lab-range">{rangeLabel(l)}</span>
+      {g && g !== 'shown' && <span className="hq-lab-mark" aria-label={ok ? 'You were right' : `You said ${FLAG[g].t}`}>{ok ? '✓' : `✕ you said ${FLAG[g].t.toLowerCase()}`}</span>}
+      {l.note && <p className="hq-lab-note">{l.note}</p>}
+    </div>
+  );
+}
+
+function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   const closeRef = useRef(null);
+  const [tab, setTabState] = useState(() => (labs ? readLabsTab() : 'values'));
+  const [query, setQuery] = useState('');
   useEffect(() => { closeRef.current?.focus(); }, []);
-  const made = labs.filter(l => guesses[l.name]);
+  function setTab(t) {
+    setTabState(t);
+    try { localStorage.setItem(LABS_TAB_KEY, t); } catch { /* not remembered */ }
+  }
+  const list = labs || [];
+  const made = list.filter(l => guesses[l.name]);
   const guessed = made.filter(l => guesses[l.name] !== 'shown');
   const hits = guessed.filter(l => guesses[l.name] === l.flag).length;
+  const inCase = new Set(list.map(l => l.name));
+  const q = query.trim().toLowerCase();
+  const sheet = (all || [])
+    .map(g => ({ ...g, labs: g.labs.filter(l => !q || l.name.toLowerCase().includes(q) || g.group.toLowerCase().includes(q)) }))
+    .filter(g => g.labs.length);
+
   return (
     <div className="hq-labs-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="hq-labs" role="dialog" aria-modal="true" aria-label="Lab values">
         <div className="hq-labs-head">
           <div>
             <b>🧪 Lab values</b>
-            <small>❚❚ Clock paused · is each one low, normal or high?</small>
+            <small>❚❚ Clock paused{tab === 'guess' ? ' · is each one low, normal or high?' : ''}</small>
           </div>
           <button type="button" className="hq-labs-x" onClick={onClose} aria-label="Close labs">✕</button>
         </div>
-        <ul className="hq-labs-list">
-          {labs.map((l) => {
-            const g = guesses[l.name];
-            const shown = !!g;
-            const ok = g === l.flag;
-            return (
-              <li key={l.name} className={`hq-lab${shown ? (g === 'shown' ? ' is-shown' : ok ? ' is-hit' : ' is-miss') : ''}`}>
-                <div className="hq-lab-main">
-                  <span className="hq-lab-name">{l.name}</span>
-                  <span className="hq-lab-val">{l.value}{l.unit && <small> {l.unit}</small>}</span>
-                </div>
-                {!shown ? (
-                  <div className="hq-lab-guess" role="group" aria-label={`Is ${l.name} low, normal or high?`}>
-                    {['low', 'normal', 'high'].map(f => (
-                      <button key={f} type="button" className={`hq-lab-btn is-${f}`} onClick={() => onGuess(l, f)}>
-                        <span aria-hidden="true">{FLAG[f].a}</span> {FLAG[f].t}
-                      </button>
+        {labs && (
+          <div className="hq-labs-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={tab === 'guess'} className={tab === 'guess' ? 'is-on' : ''} onClick={() => setTab('guess')}>🎯 Guess</button>
+            <button type="button" role="tab" aria-selected={tab === 'values'} className={tab === 'values' ? 'is-on' : ''} onClick={() => setTab('values')}>📋 Lab values</button>
+          </div>
+        )}
+
+        {tab === 'guess' ? (
+          <ul className="hq-labs-list">
+            {list.map((l) => {
+              const g = guesses[l.name];
+              return (
+                <li key={l.name} className={`hq-lab${g ? (g === 'shown' ? ' is-shown' : g === l.flag ? ' is-hit' : ' is-miss') : ''}`}>
+                  <div className="hq-lab-main">
+                    <span className="hq-lab-name">{l.name}</span>
+                    <span className="hq-lab-val">{l.value}{l.unit && <small> {l.unit}</small>}</span>
+                  </div>
+                  {!g ? (
+                    <div className="hq-lab-guess" role="group" aria-label={`Is ${l.name} low, normal or high?`}>
+                      {['low', 'normal', 'high'].map(f => (
+                        <button key={f} type="button" className={`hq-lab-btn is-${f}`} onClick={() => onGuess(l, f)}>
+                          <span aria-hidden="true">{FLAG[f].a}</span> {FLAG[f].t}
+                        </button>
+                      ))}
+                    </div>
+                  ) : <LabResult l={l} g={g} />}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div className="hq-labs-list">
+            {labs && !q && (
+              <section className="hq-labs-case">
+                <h3>This case</h3>
+                <ul>
+                  {list.map(l => (
+                    <li key={l.name} className="hq-lab is-shown">
+                      <div className="hq-lab-main">
+                        <span className="hq-lab-name">{l.name}</span>
+                        <span className="hq-lab-val">{l.value}{l.unit && <small> {l.unit}</small>}</span>
+                      </div>
+                      <LabResult l={l} g={null} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            <div className="hq-labs-sheet">
+              <div className="hq-labs-sheet-top">
+                <h3>All lab values</h3>
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search, eg sodium" aria-label="Search lab values" />
+              </div>
+              {sheet.map(g => (
+                <section key={g.group}>
+                  <h4>{g.group}</h4>
+                  <dl>
+                    {g.labs.map(l => (
+                      <div key={l.name} className={inCase.has(l.name) ? 'is-case' : ''}>
+                        <dt>{l.name}{inCase.has(l.name) && <em> · in this case</em>}</dt>
+                        <dd>{l.range}{l.unit && <small> {l.unit}</small>}</dd>
+                      </div>
                     ))}
-                  </div>
-                ) : (
-                  <div className="hq-lab-res">
-                    <span className={`hq-lab-flag is-${l.flag}`}>{FLAG[l.flag].a} {FLAG[l.flag].t}</span>
-                    <span className="hq-lab-range">{l.ctx ? 'Ref' : 'Normal'} {l.range}{l.unit && ` ${l.unit}`}</span>
-                    {g !== 'shown' && <span className="hq-lab-mark" aria-label={ok ? 'You were right' : `You said ${FLAG[g].t}`}>{ok ? '✓' : `✕ you said ${FLAG[g].t.toLowerCase()}`}</span>}
-                    {l.note && <p className="hq-lab-note">{l.note}</p>}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                  </dl>
+                </section>
+              ))}
+              {!sheet.length && <p className="hq-labs-none">No lab matches “{query}”.</p>}
+            </div>
+          </div>
+        )}
+
         <div className="hq-labs-foot">
-          <span className="hq-labs-score">{guessed.length ? <>Score <b>{hits}</b> / {guessed.length}{hits === labs.length ? ' · perfect! 🎯' : ''}</> : 'Tap a guess for each value'}</span>
-          {made.length < labs.length && <button type="button" className="hq-labs-reveal" onClick={onRevealAll}>Reveal all</button>}
+          {tab === 'guess' ? (
+            <>
+              <span className="hq-labs-score">{guessed.length ? <>Score <b>{hits}</b> / {guessed.length}{hits === list.length ? ' · perfect! 🎯' : ''}</> : 'Tap a guess for each value'}</span>
+              {made.length < list.length && <button type="button" className="hq-labs-reveal" onClick={onRevealAll}>Reveal all</button>}
+            </>
+          ) : <span className="hq-labs-score">{labs ? 'This case’s labs first, then every range' : 'No labs for this case: reference ranges'}</span>}
           <button type="button" className="hq-labs-done" ref={closeRef} onClick={onClose}>Back to the case ▶</button>
         </div>
       </div>
@@ -613,6 +688,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     setGuesses(g => (g[l.name] ? g : { ...g, [l.name]: f }));
     if (f === l.flag) hydSfx.correct(); else hydSfx.wrong();
   }
+  const hasLabs = !!(labs || bank.allLabs);
   function openLabs() { if (!paused) { setLabsOpen(true); hydSfx.tap(); } }
   const remaining = useRef(ANSWER * 1000);
   const expRef = useRef(null);
@@ -699,7 +775,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         if (k === 'escape' || k === 'l') { e.preventDefault(); setLabsOpen(false); }
         return;
       }
-      if (k === 'l' && labs && !paused) { e.preventDefault(); openLabs(); return; }
+      if (k === 'l' && hasLabs && !paused) { e.preventDefault(); openLabs(); return; }
       if (k === 'p' || k === ' ') { e.preventDefault(); setPaused(p => !p); return; }
       if (paused) return;
       const i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
@@ -733,9 +809,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         <article className={`hq-card${done ? (right ? ' is-right' : ' is-wrong') : ''}`} key={c.id}>
           <div className="hq-card-tags">
             <span className="hq-tag" style={{ '--t': chapter?.tint }}>{chapter?.icon} {chapter?.name}</span>
-            {labs && (
+            {hasLabs && (
               <button type="button" className="hq-labs-open" onClick={openLabs} disabled={paused} title="Lab values: pauses the clock (L)">
-                🧪 Labs{labsMade ? <em> {labHits}/{labsMade}</em> : <em> · guess high or low</em>}
+                🧪 Labs{!labs ? <em> · ranges</em> : labsMade ? <em> {labHits}/{labsMade}</em> : <em> · guess or view</em>}
               </button>
             )}
           </div>
@@ -830,12 +906,13 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           </section>
         )}
 
-        {labsOpen && labs && (
+        {labsOpen && hasLabs && (
           <LabsPanel
             labs={labs}
+            all={bank.allLabs}
             guesses={guesses}
             onGuess={guessLab}
-            onRevealAll={() => setGuesses(g => Object.fromEntries(labs.map(l => [l.name, g[l.name] || 'shown'])))}
+            onRevealAll={() => labs && setGuesses(g => Object.fromEntries(labs.map(l => [l.name, g[l.name] || 'shown'])))}
             onClose={() => setLabsOpen(false)}
           />
         )}

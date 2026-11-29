@@ -541,3 +541,30 @@
 @media (prefers-reduced-motion: reduce) {
   .hq-labs-open, .hq-labs, .hq-labs-back, .hq-lab-res { animation: none !important; }
 }
+
+/* Labs panel tabs: the mini-game, or the values shown straight away plus the
+   full reference sheet. */
+.hq-labs-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 12px 0; padding: 4px; border-radius: 14px; background: rgba(var(--hq-deep-rgb), 0.9); border: 1px solid var(--hq-line); }
+.hq-labs-tabs button { padding: 8px 10px; border: 0; border-radius: 10px; font: inherit; font-size: 0.9rem; font-weight: 800; color: var(--hq-dim); background: none; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.hq-labs-tabs button.is-on { color: var(--hq-on-cyan); background: var(--hq-cyan); }
+.hq-labs-tabs button:not(.is-on):hover { color: var(--hq-text); }
+div.hq-labs-list { display: block; }
+.hq-labs-case h3, .hq-labs-sheet h3 { margin: 4px 2px 8px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hq-cyan); }
+.hq-labs-case ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.hq-labs-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.hq-labs-sheet-top h3 { margin: 4px 2px; }
+.hq-labs-sheet input {
+  flex: 1 1 160px; max-width: 240px; padding: 7px 12px; border-radius: 10px; font: inherit; font-size: 0.88rem;
+  color: var(--hq-text); background: rgba(var(--hq-deep-rgb), 0.9); border: 1px solid var(--hq-line);
+}
+.hq-labs-sheet input:focus { outline: none; border-color: var(--hq-cyan); }
+.hq-labs-sheet h4 { margin: 12px 2px 4px; font-size: 0.85rem; font-weight: 800; color: #fff; }
+.hq-labs-sheet dl { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--hq-line); }
+.hq-labs-sheet dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 12px; background: rgba(var(--hq-deep-rgb), 0.9); }
+.hq-labs-sheet dl > div + div { border-top: 1px solid var(--hq-line); }
+.hq-labs-sheet dl > div.is-case { background: rgba(var(--hq-cyan-rgb), 0.12); }
+.hq-labs-sheet dt { font-size: 0.88rem; font-weight: 700; }
+.hq-labs-sheet dt em { font-style: normal; font-size: 0.75rem; font-weight: 800; color: var(--hq-cyan); }
+.hq-labs-sheet dd { margin: 0; font-size: 0.88rem; font-weight: 800; color: #fff; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hq-labs-sheet dd small { font-weight: 700; color: var(--hq-dim); }
+.hq-labs-none { margin: 12px 2px; color: var(--hq-dim); font-size: 0.9rem; }
