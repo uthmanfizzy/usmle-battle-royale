@@ -121,9 +121,16 @@ for (const c of cases) {
 // Qbank-only subjects (Immunology, Haematology & Oncology): same card rules,
 // plus the case shape itself. Ids must be unique across EVERY subject.
 const allIds = new Set(ids);
+// Ward ids must be unique across subjects too: HydQbank looks a case's ward
+// up in one merged list, so a shared id would show another subject's ward.
+const allWards = new Set(CHAPTERS);
 async function checkSubject(label, file, casesKey, chaptersKey, prefix) {
   const mod = await import(pathToFileURL(path.join(dir, file)).href);
   const cases = mod[casesKey], chapters = new Set(mod[chaptersKey].map(c => c.id));
+  for (const ch of chapters) {
+    if (allWards.has(ch)) errs.push(`${label}: ward id "${ch}" is already used by another subject`);
+    allWards.add(ch);
+  }
   const own = new Set();
   for (const c of cases) {
     const at = (m) => errs.push(`${label} ${c.id}: ${m}`);
@@ -163,6 +170,7 @@ await checkSubject('heme', 'heme/hemeCases.js', 'HEME_CASES', 'HEME_CHAPTERS', '
 await checkSubject('repro', 'repro/reproCases.js', 'REPRO_CASES', 'REPRO_CHAPTERS', 'rp_');
 await checkSubject('micro', 'micro/microCases.js', 'MICRO_CASES', 'MICRO_CHAPTERS', 'mb_');
 await checkSubject('renal', 'renal/renalCases.js', 'RENAL_CASES', 'RENAL_CHAPTERS', 'rn_');
+await checkSubject('resp', 'resp/respCases.js', 'RESP_CASES', 'RESP_CHAPTERS', 'rs_');
 
 const byChapter =Object.fromEntries(CHAPTERS.map(ch => [ch, cases.filter(c => c.chapter === ch).length]));
 console.log(`${cases.length} cases`, byChapter);
