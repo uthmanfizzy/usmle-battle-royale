@@ -23,6 +23,7 @@ const subjects = [
   { prefix: 'pa_', cases: PATHO_CASES, chapters: PATHO_CHAPTERS.map(ch => ch.id) },
   await folder('biochem', ['bpMolecular.js', 'bpCell.js', 'bpMetabolism.js'], 'pb_'),
   await folder('endo', ['peGlands.js', 'peAdrenalPancreas.js'], 'pe_'),
+  await folder('repro', ['prDevPregnancy.js', 'prOrgans.js'], 'pr_'),
 ];
 for (const { prefix, cases, chapters: chList } of subjects) {
 const ids = new Set(cases.map(c => c.id));

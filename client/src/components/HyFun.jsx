@@ -14,7 +14,7 @@ const TILES = [
   },
   {
     id: 'patho', href: '/hy-pathology', icon: '🔬', name: 'HY Pathology', tone: 'patho',
-    sub: 'Name the mechanism: General Pathology, Biochemistry and Endocrinology.',
+    sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology and Reproductive.',
   },
   {
     id: 'pharm', icon: '💊', name: 'HY Pharmacology', tone: 'pharm', soon: true,
