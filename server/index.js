@@ -10713,6 +10713,82 @@ app.get('/api/leaderboard/saudi-mle', optionalAuth, async (req, res) => {
   }
 });
 
+/**
+ * GET /api/leaderboard/mode/:mode
+ *
+ * One board per live game mode, read from game_history (awardXP writes a row
+ * per signed-in player per match, tagged with game_mode). Bots and guests have
+ * no rows, so only real players rank.
+ *
+ *   pvp_duel     PvP Arenas — duels won, fewer duels first on a tie.
+ *   medjinx      MedJinx — matches won, then answers accepted.
+ *   clue_ladder  Clue Ladder — cases solved, then solve rate. Not wins: a
+ *                Clue Ladder run can be solo, where first place is automatic.
+ *   scan_master  Scan Master — scans identified, then accuracy.
+ *
+ * A "win" is placement 1, except that a PvP draw gives BOTH players placement
+ * 1 (see endPvpDuel); a lobby with more than one placement-1 row is a draw and
+ * counts as a win for nobody, matching games_won.
+ */
+const LB_MODES = {
+  pvp_duel:    { by: 'wins' },
+  medjinx:     { by: 'wins' },
+  clue_ladder: { by: 'correct' },
+  scan_master: { by: 'correct' },
+};
+
+app.get('/api/leaderboard/mode/:mode', optionalAuth, async (req, res) => {
+  const mode = req.params.mode;
+  const cfg = LB_MODES[mode];
+  if (!cfg) return res.status(404).json({ error: 'Unknown board.' });
+  if (!supabase) return res.json({ players: [], total: 0, me: null });
+  try {
+    const { sortedIds, tally } = await lbCached(`mode:${mode}`, async () => {
+      const rows = await pageRows(() => supabase
+        .from('game_history')
+        .select('id, user_id, lobby_id, placement, correct_answers, total_questions, xp_earned')
+        .eq('game_mode', mode)
+        .order('user_id')
+        .order('id'));
+      const firsts = {}; // lobby_id → how many rows took placement 1
+      for (const r of rows) if (r.placement === 1) firsts[r.lobby_id] = (firsts[r.lobby_id] || 0) + 1;
+      const tally = {};
+      for (const r of rows) {
+        const t = (tally[r.user_id] ||= { games: 0, wins: 0, correct: 0, asked: 0, xp: 0 });
+        t.games += 1;
+        if (r.placement === 1 && firsts[r.lobby_id] === 1) t.wins += 1;
+        t.correct += r.correct_answers || 0;
+        t.asked += r.total_questions || 0;
+        t.xp += r.xp_earned || 0;
+      }
+      const rate = (t) => (t.asked ? t.correct / t.asked : 0);
+      const sortedIds = Object.keys(tally)
+        .filter(id => tally[id][cfg.by] > 0)
+        .sort((a, b) => {
+          const x = tally[a], y = tally[b];
+          return cfg.by === 'wins'
+            ? y.wins - x.wins || x.games - y.games || y.correct - x.correct
+            : y.correct - x.correct || rate(y) - rate(x);
+        });
+      return { sortedIds, tally };
+    });
+    res.json(await lbFromRanking(sortedIds, (id) => {
+      const t = tally[id];
+      return {
+        mode_games: t.games,
+        mode_wins: t.wins,
+        mode_correct: t.correct,
+        mode_xp: t.xp,
+        mode_win_rate: Math.round((t.wins / t.games) * 100),
+        mode_accuracy: t.asked ? Math.round((t.correct / t.asked) * 100) : 0,
+      };
+    }, req.userId));
+  } catch (err) {
+    console.warn(`[/api/leaderboard/mode/${mode}] failed —`, err.message);
+    res.json({ players: [], total: 0, me: null });
+  }
+});
+
 app.get('/api/leaderboard/clans', async (req, res) => {
   if (!supabase) return res.json([]);
   try {
