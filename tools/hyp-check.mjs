@@ -1,19 +1,31 @@
-// Sanity check for HY Pathology (client/src/hyd/patho).
+// Sanity check for HY Pathology (client/src/hyd/patho): General Pathology
+// (pa_) and Biochemistry (pb_).
 //   node tools/hyp-check.mjs
-// Every case has exactly three look-alikes, each another pathology case;
-// vs is one of them; every note key in w is a **clue** in the stem.
+// Every case has exactly three look-alikes, each another case in the same
+// subject; vs is one of them; every note key in w is a **clue** in the stem.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const file = path.resolve('client/src/hyd/patho/pathoCases.js');
-const { PATHO_CASES, PATHO_CHAPTERS } = await import(pathToFileURL(file).href);
-const ids = new Set(PATHO_CASES.map(c => c.id));
-const chapters = new Set(PATHO_CHAPTERS.map(ch => ch.id));
+const load = (f) => import(pathToFileURL(path.resolve('client/src/hyd/patho', f)).href);
+const { PATHO_CASES, PATHO_CHAPTERS } = await load('pathoCases.js');
+// The biochem index imports its parts without extensions (Vite style), so
+// load the parts directly here.
+const parts = await Promise.all(['bpMolecular.js', 'bpCell.js', 'bpMetabolism.js'].map(f => load(`biochem/${f}`)));
+const bpSrc = (await import('node:fs')).readFileSync(path.resolve('client/src/hyd/patho/biochem/index.js'), 'utf8');
+const BP_CHAPTER_IDS = [...bpSrc.matchAll(/\{ id: '(pb-[a-z]+)'/g)].map(m => m[1]);
 const problems = [];
-if (ids.size !== PATHO_CASES.length) problems.push('duplicate ids');
-for (const c of PATHO_CASES) {
+const subjects = [
+  { prefix: 'pa_', cases: PATHO_CASES, chapters: PATHO_CHAPTERS.map(ch => ch.id) },
+  { prefix: 'pb_', cases: parts.flatMap(m => m.default), chapters: BP_CHAPTER_IDS },
+];
+for (const { prefix, cases, chapters: chList } of subjects) {
+const ids = new Set(cases.map(c => c.id));
+const chapters = new Set(chList);
+if (ids.size !== cases.length) problems.push(`${prefix}: duplicate ids`);
+for (const ch of chapters) if (cases.filter(c => c.chapter === ch).length < 1) problems.push(`${ch}: empty ward`);
+for (const c of cases) {
   const p = (m) => problems.push(`${c.id}: ${m}`);
-  if (!c.id.startsWith('pa_')) p('id must start pa_');
+  if (!c.id.startsWith(prefix)) p(`id must start ${prefix}`);
   if (!chapters.has(c.chapter)) p(`unknown chapter ${c.chapter}`);
   for (const k of ['name', 's', 'x', 'tag']) if (!c[k]) p(`missing ${k}`);
   const look = Object.keys(c.lookalikes || {});
@@ -24,6 +36,7 @@ for (const c of PATHO_CASES) {
   const clues = [...c.s.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]);
   Object.keys(c.w || {}).forEach(k => { if (!clues.includes(k)) p(`note "${k}" is not a clue in the stem`); });
 }
-console.log(`${PATHO_CASES.length} cases, ${PATHO_CHAPTERS.length} wards`);
+console.log(`${prefix} ${cases.length} cases, ${chapters.size} wards`);
+}
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('ok');
