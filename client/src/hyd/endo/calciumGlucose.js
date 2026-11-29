@@ -1,0 +1,245 @@
+/**
+ * HY Diseases · Endocrine — parathyroid and calcium disorders, and diabetes
+ * and glucose. Case format: see hyd/immuno/immunoCases.js. Original wording.
+ */
+export default [
+  // ── Parathyroid and calcium ────────────────────────────────────────────
+  {
+    id: 'en_primary_hpt', name: 'Primary hyperparathyroidism', chapter: 'calcium', tag: 'Usually a parathyroid adenoma',
+    s: 'A 58-year-old woman has **kidney stones, bone pain, constipation and low mood**. **Calcium is 11.8 with high PTH** and **low phosphate**. X-ray of the hands shows subperiosteal bone loss, and a jaw lesion is a **cystic space filled with brown fibrous tissue**.',
+    w: {
+      'kidney stones, bone pain, constipation and low mood': 'Stones, bones, groans (abdominal pain), thrones (polyuria) and psychiatric overtones are the classic symptoms of high calcium.',
+      'Calcium is 11.8 with high PTH': 'PTH is high even though calcium is already high, so the gland is making it on its own.',
+      'low phosphate': 'PTH reduces phosphate reabsorption in the proximal tubule (Phosphate-Trashing Hormone).',
+      'cystic space filled with brown fibrous tissue': 'Osteitis fibrosa cystica: osteoclasts and old haemorrhage form a "brown tumour".',
+    },
+    x: 'Primary hyperparathyroidism is usually caused by a parathyroid adenoma or hyperplasia. It causes hypercalcaemia, hypercalciuria (stones), polyuria, hypophosphataemia, high PTH, high ALP and high urinary cAMP. Most patients have no symptoms, but some have bone pain, weakness, constipation, abdominal pain (stones, pancreatitis) and psychiatric symptoms. Osteitis fibrosa cystica (brown tumours) is classically linked to it.',
+    hy: ['Primary hyperparathyroidism: adenoma or hyperplasia; high calcium, high PTH, low phosphate, high ALP, high urinary cAMP; stones, bones, groans, thrones, psychiatric overtones; osteitis fibrosa cystica.'],
+    lookalikes: {
+      en_fhh: 'Familial hypocalciuric hypercalcaemia has mild high calcium with LOW urine calcium and no symptoms.',
+      en_hhm: 'Humoral hypercalcaemia of malignancy has high calcium with SUPPRESSED PTH and high PTHrP.',
+      en_tertiary_hpt: 'Tertiary hyperparathyroidism occurs in end-stage kidney disease after years of secondary disease.',
+    },
+    vs: 'en_fhh',
+  },
+  {
+    id: 'en_fhh', name: 'Familial hypocalciuric hypercalcemia', chapter: 'calcium', tag: 'Autosomal dominant CaSR defect',
+    s: 'A healthy 30-year-old has **calcium of 10.9** on routine tests. **PTH is mildly raised**, but **24-hour urine calcium is very low**. He has no stones or bone disease, and **his mother and sister have the same results**.',
+    w: {
+      'calcium of 10.9': 'The calcium-sensing receptor is less sensitive, so the body sets calcium at a higher level.',
+      'PTH is mildly raised': 'The parathyroids need a higher calcium than normal before they turn PTH down.',
+      '24-hour urine calcium is very low': 'The kidney calcium sensor is also faulty, so it keeps reabsorbing calcium.',
+      'his mother and sister have the same results': 'It is autosomal dominant, so it shows up in several generations.',
+    },
+    x: 'Familial hypocalciuric hypercalcaemia is an autosomal dominant defect in the G-protein-coupled calcium-sensing receptor in many tissues, including the parathyroids and kidneys. A higher calcium is needed to suppress PTH, and the kidney reabsorbs too much calcium. The result is mild hypercalcaemia with hypocalciuria and normal or high PTH. It is benign and should not be operated on.',
+    hy: ['Familial hypocalciuric hypercalcaemia: AD defect in the calcium-sensing receptor; mild hypercalcaemia, LOW urine calcium, normal or high PTH; benign.'],
+    lookalikes: {
+      en_primary_hpt: 'Primary hyperparathyroidism has HIGH urine calcium, often with stones and bone disease.',
+      en_hhm: 'Humoral hypercalcaemia of malignancy has suppressed PTH and a known cancer.',
+      en_pseudohypo: 'Pseudohypoparathyroidism has LOW calcium with high PTH and short fourth and fifth fingers.',
+    },
+    vs: 'en_primary_hpt',
+  },
+  {
+    id: 'en_hhm', name: 'Humoral hypercalcemia of malignancy', chapter: 'calcium', tag: 'PTHrP; PTH-independent',
+    s: 'A 64-year-old smoker with a **central lung mass** is confused and dehydrated. **Calcium is 14.2**, but **PTH is suppressed** and phosphate is low. A **PTH-related peptide level is high**.',
+    w: {
+      'central lung mass': 'Squamous cell carcinoma of the lung (and renal cell carcinoma) commonly make PTHrP.',
+      'Calcium is 14.2': 'PTHrP acts like PTH on bone and kidney, raising calcium a lot.',
+      'PTH is suppressed': 'The parathyroids are normal and switch off in response to the high calcium.',
+      'PTH-related peptide level is high': 'The tumour secretes this PTH-like hormone, which the PTH test does not detect.',
+    },
+    x: 'PTH-related peptide (PTHrP) acts like PTH and is commonly made by cancers such as squamous cell carcinoma of the lung and renal cell carcinoma. It raises calcium while the real PTH is suppressed (PTH-independent hypercalcaemia). Other PTH-independent causes are excess calcium intake and too much vitamin D.',
+    hy: ['PTH-independent hypercalcaemia (low PTH): PTHrP from cancer (squamous cell lung, renal cell), excess calcium intake, raised vitamin D.'],
+    lookalikes: {
+      en_primary_hpt: 'Primary hyperparathyroidism has HIGH PTH, usually from an adenoma.',
+      en_fhh: 'Familial hypocalciuric hypercalcaemia is mild, lifelong and familial, with low urine calcium.',
+      en_tertiary_hpt: 'Tertiary hyperparathyroidism has very high PTH in end-stage kidney disease.',
+    },
+    vs: 'en_primary_hpt',
+  },
+  {
+    id: 'en_secondary_hpt', name: 'Secondary hyperparathyroidism (vitamin D deficiency)', chapter: 'calcium', tag: 'Appropriate PTH rise',
+    s: 'A 70-year-old woman who is **housebound and rarely goes outside** has aching bones and proximal weakness. Calcium is low-normal, phosphate is low, **ALP and PTH are high**, and **25-OH vitamin D is very low**.',
+    w: {
+      'housebound and rarely goes outside': 'Little sunlight means little vitamin D made in the skin.',
+      'ALP and PTH are high': 'Low calcium absorption drives the parathyroids to make more PTH, which increases bone turnover.',
+      '25-OH vitamin D is very low': 'This is the storage form and the best test of vitamin D status.',
+    },
+    x: 'Secondary hyperparathyroidism is parathyroid hyperplasia driven by low calcium absorption and/or high phosphate. In vitamin D deficiency, calcium and phosphate are normal or low, PTH and ALP are high, and 25-OH vitamin D is low. In chronic kidney disease, phosphate is HIGH and 1,25-(OH)2 vitamin D is low instead.',
+    hy: ['Vitamin D deficiency: calcium normal or low, phosphate normal or low, high PTH and ALP, low 25-OH vitamin D; in CKD phosphate is HIGH and 1,25-(OH)2 vitamin D is low.'],
+    lookalikes: {
+      en_tertiary_hpt: 'Tertiary hyperparathyroidism has HIGH calcium and very high PTH in end-stage kidney disease.',
+      en_hypopara: 'Hypoparathyroidism has LOW PTH with low calcium and high phosphate.',
+      en_pseudohypo: 'Pseudohypoparathyroidism has high PTH with low calcium and HIGH phosphate, with short fingers.',
+    },
+    vs: 'en_pseudohypo',
+  },
+  {
+    id: 'en_tertiary_hpt', name: 'Tertiary hyperparathyroidism', chapter: 'calcium', tag: 'Autonomous after long secondary disease',
+    s: 'A 50-year-old man has been on **dialysis for 12 years** with poorly controlled phosphate. His **calcium is now high (11.5)** and **PTH is extremely high**, and stays high even after calcium rises. Imaging shows **all four parathyroids are enlarged**.',
+    w: {
+      'dialysis for 12 years': 'Years of CKD with high phosphate and low vitamin D keep the parathyroids stimulated.',
+      'calcium is now high (11.5)': 'The overgrown glands now make so much PTH that calcium rises.',
+      'PTH is extremely high': 'The glands have become autonomous and no longer respond to calcium.',
+      'all four parathyroids are enlarged': 'Long-term stimulation causes hyperplasia of every gland.',
+    },
+    x: 'Tertiary hyperparathyroidism is refractory, autonomous hyperparathyroidism that develops in end-stage renal disease after long-standing secondary disease. PTH is very high and calcium becomes high. It is part of renal osteodystrophy.',
+    hy: ['Tertiary hyperparathyroidism: autonomous after long secondary hyperparathyroidism in ESRD; very high PTH with HIGH calcium.'],
+    lookalikes: {
+      en_secondary_hpt: 'Secondary hyperparathyroidism has low or normal calcium with an appropriately high PTH.',
+      en_primary_hpt: 'Primary hyperparathyroidism is usually a single adenoma in someone with normal kidneys.',
+      en_hhm: 'Humoral hypercalcaemia of malignancy has suppressed PTH.',
+    },
+    vs: 'en_secondary_hpt',
+  },
+  {
+    id: 'en_hypopara', name: 'Hypoparathyroidism', chapter: 'calcium', tag: 'Low PTH',
+    s: 'Two days after a **total thyroidectomy**, a 45-year-old woman has **tingling around her mouth and fingers**. **Tapping in front of her ear makes her face twitch**, and **inflating a BP cuff makes her hand spasm**. **Calcium is 6.9, phosphate high and PTH low**.',
+    w: {
+      'total thyroidectomy': 'The parathyroids or their blood supply are easily damaged during thyroid surgery.',
+      'tingling around her mouth and fingers': 'Low calcium makes nerves fire easily.',
+      'Tapping in front of her ear makes her face twitch': 'Chvostek sign: tapping the facial nerve (tap the Cheek) triggers contraction.',
+      'inflating a BP cuff makes her hand spasm': 'Trousseau sign: occluding the brachial artery (cuff the Triceps) causes carpal spasm.',
+      'Calcium is 6.9, phosphate high and PTH low': 'No PTH means less calcium released and more phosphate kept by the kidney.',
+    },
+    x: 'Hypoparathyroidism is usually from damage to the parathyroids or their blood supply during thyroid surgery, autoimmune destruction or DiGeorge syndrome. It causes tetany, hypocalcaemia and hyperphosphataemia with low PTH. Chvostek sign (tap the Cheek) and Trousseau sign (cuff the Triceps) show neuromuscular irritability.',
+    hy: ['Hypoparathyroidism: thyroid surgery, autoimmune, DiGeorge; low calcium, high phosphate, LOW PTH; Chvostek and Trousseau signs.'],
+    lookalikes: {
+      en_pseudohypo: 'Pseudohypoparathyroidism has the same calcium and phosphate but HIGH PTH, with short fingers.',
+      en_secondary_hpt: 'Vitamin D deficiency has low phosphate and HIGH PTH.',
+      en_medullary: 'Medullary thyroid carcinoma raises calcitonin but does not cause tetany.',
+    },
+    vs: 'en_pseudohypo',
+  },
+  {
+    id: 'en_pseudohypo', name: 'Pseudohypoparathyroidism type 1A', chapter: 'calcium', tag: 'GNAS1, maternal; Albright osteodystrophy',
+    s: 'A 10-year-old girl is **short with a round face** and **short fourth and fifth fingers**, and has developmental delay. Calcium is low and phosphate high, yet **PTH is high**. Her **mother has the same build and the same labs**.',
+    w: {
+      'short with a round face': 'Albright hereditary osteodystrophy: short stature, round face and subcutaneous calcifications.',
+      'short fourth and fifth fingers': 'Shortened fourth and fifth metacarpals are the classic sign.',
+      'PTH is high': 'PTH is made, but kidney and bone cannot respond because the Gs alpha protein linking its receptor to adenylate cyclase is faulty.',
+      'mother has the same build and the same labs': 'The GNAS gene is imprinted; end-organ resistance appears when the mutation comes from the mother.',
+    },
+    x: 'Pseudohypoparathyroidism type 1A is autosomal dominant and maternally transmitted (imprinted GNAS gene). An inactivating GNAS1 mutation in the Gs alpha subunit stops adenylate cyclase working when PTH binds, causing end-organ resistance in kidney and bone. Labs: high PTH, low calcium, high phosphate. Patients have Albright hereditary osteodystrophy. Pseudopseudohypoparathyroidism is the paternally transmitted form: same appearance but normal labs.',
+    hy: ['Pseudohypoparathyroidism 1A: AD, maternal GNAS mutation, end-organ PTH resistance; high PTH, low calcium, high phosphate; Albright osteodystrophy (short 4th/5th digits, short stature, round face).', 'Pseudopseudohypoparathyroidism: paternal GNAS mutation; same appearance with NORMAL PTH, calcium and phosphate.'],
+    lookalikes: {
+      en_hypopara: 'Hypoparathyroidism has LOW PTH, often after thyroid surgery.',
+      en_secondary_hpt: 'Vitamin D deficiency has high PTH but LOW phosphate and normal fingers.',
+      en_congenital_hypo: 'Congenital hypothyroidism gives short stature and delay, with a high TSH and large tongue.',
+    },
+    vs: 'en_hypopara',
+  },
+
+  // ── Diabetes and glucose ───────────────────────────────────────────────
+  {
+    id: 'en_t1dm', name: 'Type 1 diabetes mellitus', chapter: 'glucose', tag: 'Autoimmune beta cell destruction',
+    s: 'An 11-year-old girl has **lost 4 kg in a month**, **drinks constantly and wets the bed again**. She is lean. Glucose is 380, **C-peptide is very low**, and **GAD65 antibodies are positive**. She is HLA-DR3 and DR4.',
+    w: {
+      'lost 4 kg in a month': 'Without insulin, the body breaks down fat and muscle for energy.',
+      'drinks constantly and wets the bed again': 'Glucose spills into the urine and pulls water with it (osmotic diuresis), so she is thirsty.',
+      'C-peptide is very low': 'C-peptide is released with the body\'s own insulin; with beta cells destroyed, little is made.',
+      'GAD65 antibodies are positive': 'Autoantibodies against islet cell antigens mark T-cell-mediated destruction of beta cells.',
+    },
+    x: 'Type 1 diabetes is autoimmune T-cell destruction of beta cells, with autoantibodies to islet cell cytoplasm, GAD65 and insulin. It usually begins before 30, in people who are not obese, and is linked to HLA-DR4 and DR3 (4 - 3 = type 1). Insulin is always needed, ketoacidosis is common, and islets show leukocytic infiltrate. Classic symptoms are polyuria, polydipsia, polyphagia and weight loss.',
+    hy: ['Type 1 DM: autoimmune beta cell destruction (GAD65, islet cell, insulin antibodies); HLA-DR3 and DR4; low insulin and C-peptide; DKA common; insulin always needed; islet leukocytic infiltrate.'],
+    lookalikes: {
+      en_t2dm: 'Type 2 diabetes occurs in older obese adults with insulin resistance and islet amyloid.',
+      en_dka: 'DKA is the acute complication, with Kussmaul breathing and a high anion gap acidosis.',
+      en_central_di: 'Central diabetes insipidus causes polyuria with NORMAL glucose and dilute urine.',
+    },
+    vs: 'en_t2dm',
+  },
+  {
+    id: 'en_t2dm', name: 'Type 2 diabetes mellitus', chapter: 'glucose', tag: 'Insulin resistance, islet amyloid',
+    s: 'A 55-year-old man with **a BMI of 34** has **velvety dark skin in his armpits**. **Fasting glucose is 142 and HbA1c is 7.4%**. His identical twin has the same disease. Islets would show **amyloid deposits**.',
+    w: {
+      'a BMI of 34': 'Obesity, especially central fat, causes insulin resistance.',
+      'velvety dark skin in his armpits': 'Acanthosis nigricans is a skin marker of insulin resistance and high insulin.',
+      'Fasting glucose is 142 and HbA1c is 7.4%': 'Fasting glucose of 126 or more and HbA1c of 6.5% or more each meet the diagnostic cutoff.',
+      'amyloid deposits': 'Islet amyloid polypeptide (amylin) deposits accumulate as beta cells fail.',
+    },
+    x: 'Type 2 diabetes is insulin resistance with progressive beta cell failure. It usually starts after 40, is linked to obesity, and has a strong genetic component (about 90% concordance in identical twins) without an HLA link. Insulin is high at first and falls later; ketoacidosis is rare. Islets show amyloid deposits. Diagnosis: HbA1c 6.5% or more, fasting glucose 126 or more, 2-hour OGTT 200 or more, or random glucose 200 or more with symptoms.',
+    hy: ['Type 2 DM: insulin resistance and progressive beta cell failure; obesity; strong genetic link (90% twin concordance), no HLA link; islet amyloid; HbA1c 6.5% or more or fasting glucose 126 or more.'],
+    lookalikes: {
+      en_t1dm: 'Type 1 diabetes occurs in lean young people with autoantibodies and low C-peptide.',
+      en_hhs: 'HHS is the acute crisis of type 2 diabetes, with glucose above 600 and no ketones.',
+      en_cushing_exo: 'Exogenous Cushing syndrome causes steroid diabetes with central obesity and striae after long-term prednisolone.',
+    },
+    vs: 'en_t1dm',
+  },
+  {
+    id: 'en_dka', name: 'Diabetic ketoacidosis', chapter: 'glucose', tag: 'Insulin deficient, ketones present',
+    s: 'A 19-year-old with type 1 diabetes has **skipped insulin during a flu**. She has **abdominal pain and vomiting**, **deep, rapid breathing** and a **fruity smell on her breath**. Glucose is 520, **bicarbonate is 8 with an anion gap of 26**, and **potassium is 5.8**.',
+    w: {
+      'skipped insulin during a flu': 'Missed insulin plus the stress hormones of infection tip the body into fat burning.',
+      'abdominal pain and vomiting': 'Ketosis and acidosis irritate the gut; this is the A in DKA is Deadly.',
+      'deep, rapid breathing': 'Kussmaul respirations blow off CO2 to compensate for the metabolic acidosis.',
+      'fruity smell on her breath': 'Acetone from ketone bodies is breathed out.',
+      'bicarbonate is 8 with an anion gap of 26': 'Beta-hydroxybutyrate and acetoacetate are unmeasured acids that consume bicarbonate.',
+      'potassium is 5.8': 'Acidosis and lack of insulin shift potassium out of cells, so serum K is high while total body K is depleted.',
+    },
+    x: 'Diabetic ketoacidosis follows insulin noncompliance or higher needs (infection, stress). Without insulin, fat breaks down and free fatty acids are oxidised to ketones. DKA is Deadly: Delirium, Kussmaul breathing, Abdominal pain and vomiting, Dehydration, fruity breath. Labs show hyperglycaemia, a high anion gap metabolic acidosis, ketones and normal or high serum K with total body K depletion. Complications include mucormycosis, cerebral oedema and arrhythmias. Treat with IV fluids, IV insulin and potassium.',
+    hy: ['DKA: insulin deficient, ketones present; Delirium, Kussmaul respirations, Abdominal pain, Dehydration, fruity breath; high anion gap acidosis; serum K normal or high but total body K depleted; treat with fluids, insulin, potassium.'],
+    lookalikes: {
+      en_hhs: 'HHS has extreme hyperglycaemia (often above 600) with NO ketones and a normal pH.',
+      en_hypo_dm: 'Hypoglycaemia causes sweating, tremor and confusion with LOW glucose.',
+      en_adrenal_crisis: 'Adrenal crisis causes abdominal pain and vomiting with LOW glucose, low sodium and shock.',
+    },
+    vs: 'en_hhs',
+  },
+  {
+    id: 'en_hhs', name: 'Hyperosmolar hyperglycemic state', chapter: 'glucose', tag: 'Insulin present, ketones absent',
+    s: 'An 80-year-old woman with type 2 diabetes who **lives alone and has had a urine infection for a week** is found **drowsy with right-sided weakness**. **Glucose is 1100**, **serum osmolality is 360**, **pH is 7.38 and urine ketones are negative**.',
+    w: {
+      'lives alone and has had a urine infection for a week': 'Infection raises glucose, and older people with limited ability to drink cannot replace lost water.',
+      'drowsy with right-sided weakness': 'Severe hyperosmolality dehydrates brain cells, causing lethargy, focal deficits and seizures.',
+      'Glucose is 1100': 'Profound hyperglycaemia causes a massive osmotic diuresis.',
+      'serum osmolality is 360': 'Loss of water and high glucose push osmolality above 320.',
+      'pH is 7.38 and urine ketones are negative': 'Enough insulin remains to stop fat breakdown into ketones, so there is no acidosis.',
+    },
+    x: 'Hyperosmolar hyperglycaemic state is profound hyperglycaemia causing osmotic diuresis, dehydration and high serum osmolality. It is classically seen in older people with type 2 diabetes who cannot drink enough. There is enough insulin to prevent ketosis, so pH is normal. Symptoms are thirst, polyuria, lethargy, focal neurological deficits and seizures, progressing to coma. Treat with IV fluids, insulin and potassium.',
+    hy: ['HHS: insulin present, ketones absent; glucose often above 600, serum osmolality above 320, normal pH; older type 2 diabetics; lethargy, focal deficits, seizures.'],
+    lookalikes: {
+      en_dka: 'DKA has ketones and a high anion gap ACIDOSIS, usually in type 1 diabetes.',
+      en_central_di: 'Central DI causes high sodium and dilute urine with NORMAL glucose.',
+      en_hypo_dm: 'Hypoglycaemia can cause confusion and focal signs too, but with LOW glucose.',
+    },
+    vs: 'en_dka',
+  },
+  {
+    id: 'en_hypo_dm', name: 'Hypoglycemia in diabetes mellitus', chapter: 'glucose', tag: 'Insulin or sulfonylurea',
+    s: 'A 68-year-old man with type 2 diabetes on **glipizide** skipped lunch after a long walk. He is found **confused and slurring**, with **no sweating or shakiness first** because he also takes **propranolol**. Glucose is 38.',
+    w: {
+      'glipizide': 'Sulfonylureas close beta cell K-ATP channels and force insulin release even when glucose is low.',
+      'confused and slurring': 'The brain depends on glucose; low glucose causes neuroglycopenic symptoms.',
+      'no sweating or shakiness first': 'The usual warning signs come from the sympathetic response (sweating, tremor, palpitations).',
+      'propranolol': 'Beta-blockers blunt the adrenergic warning symptoms (hypoglycaemia unawareness).',
+    },
+    x: 'Hypoglycaemia in diabetes usually occurs with insulin or insulin secretagogues (sulfonylureas, meglitinides), especially with high doses, missed meals or exercise. Neurogenic (autonomic) symptoms are sweating, tachycardia, tremor, anxiety and hunger. Neuroglycopenic symptoms are confusion, seizures and death. Beta-blockers can mask the warning signs. Treat with simple carbohydrates, IM glucagon or IV dextrose.',
+    hy: ['Hypoglycaemia in DM: insulin or sulfonylureas with missed meals or exercise; neurogenic symptoms (sweating, tremor) warn before neuroglycopenic ones; beta-blockers mask awareness; treat with glucose, glucagon or dextrose.'],
+    lookalikes: {
+      en_insulinoma: 'An insulinoma causes fasting hypoglycaemia in someone NOT on diabetes drugs, with high C-peptide.',
+      en_factitious_insulin: 'Secret insulin injection gives hypoglycaemia with high insulin but LOW C-peptide.',
+      en_hhs: 'HHS causes confusion and focal signs from VERY HIGH glucose.',
+    },
+    vs: 'en_insulinoma',
+  },
+  {
+    id: 'en_factitious_insulin', name: 'Factitious hypoglycemia (exogenous insulin)', chapter: 'glucose', tag: 'High insulin, low C-peptide',
+    s: 'A 34-year-old **healthcare worker without diabetes** has repeated episodes of **sweating and confusion with glucose of 35**. During an episode, **insulin is very high but C-peptide is undetectable**. Sulfonylurea screen is negative.',
+    w: {
+      'healthcare worker without diabetes': 'Easy access to insulin and no reason to take it suggest it is being injected in secret.',
+      'sweating and confusion with glucose of 35': 'True hypoglycaemia with adrenergic and neuroglycopenic symptoms.',
+      'insulin is very high but C-peptide is undetectable': 'Injected insulin has no C-peptide; the body\'s own insulin is made from proinsulin with C-peptide in equal amounts.',
+    },
+    x: 'Proinsulin is cleaved into insulin and C-peptide, released in equal amounts. Endogenous insulin excess (insulinoma, sulfonylureas, type 2 DM) raises both. Exogenous insulin lacks C-peptide, so injected insulin gives high insulin with low C-peptide, which identifies factitious hypoglycaemia.',
+    hy: ['Exogenous insulin lacks C-peptide: high insulin with LOW C-peptide means factitious hypoglycaemia; insulinoma and sulfonylureas raise both.'],
+    lookalikes: {
+      en_insulinoma: 'An insulinoma raises BOTH insulin and C-peptide, with Whipple triad.',
+      en_hypo_dm: 'Hypoglycaemia in a treated diabetic follows a missed meal on insulin or a sulfonylurea.',
+      en_addison: 'Addison disease causes low glucose with hyperpigmentation, hyponatraemia and high potassium.',
+    },
+    vs: 'en_insulinoma',
+  },
+];

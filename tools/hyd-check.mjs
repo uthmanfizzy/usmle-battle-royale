@@ -171,6 +171,7 @@ await checkSubject('repro', 'repro/reproCases.js', 'REPRO_CASES', 'REPRO_CHAPTER
 await checkSubject('micro', 'micro/microCases.js', 'MICRO_CASES', 'MICRO_CHAPTERS', 'mb_');
 await checkSubject('renal', 'renal/renalCases.js', 'RENAL_CASES', 'RENAL_CHAPTERS', 'rn_');
 await checkSubject('resp', 'resp/respCases.js', 'RESP_CASES', 'RESP_CHAPTERS', 'rs_');
+await checkSubject('endo', 'endo/endoCases.js', 'ENDO_CASES', 'ENDO_CHAPTERS', 'en_');
 
 const byChapter =Object.fromEntries(CHAPTERS.map(ch => [ch, cases.filter(c => c.chapter === ch).length]));
 console.log(`${cases.length} cases`, byChapter);
