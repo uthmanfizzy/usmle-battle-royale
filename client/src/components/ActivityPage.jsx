@@ -63,6 +63,7 @@ const MODE_META = {
   spot_the_diagnosis:     { icon: '🗣️', label: 'Spot the Diagnosis' },
   hy_diseases:            { icon: '🩺', label: 'HY Diseases'       },
   hy_pathology:           { icon: '🔬', label: 'HY Pathology'      },
+  uw_concise:             { icon: '⚡', label: 'UW Concise'        },
   genetics_roulette:      { icon: '🧬', label: 'Genetics Roulette' },
   drug_match:             { icon: '💊', label: 'Drug Mechanism Match' },
   lab_range:              { icon: '🧫', label: 'Lab Range'         },

@@ -42,6 +42,7 @@ const ClinicalCase      = lazy(() => import('./components/ClinicalCase'));
 const HyDiseasesBio     = lazy(() => import('./components/HyDiseasesBio'));
 const HyFun             = lazy(() => import('./components/HyFun'));
 const HyPathology       = lazy(() => import('./components/HyPathology'));
+const UwConcise         = lazy(() => import('./components/UwConcise'));
 const ReelsPage         = lazy(() => import('./components/ReelsPage'));
 const PathwayNavigator  = lazy(() => import('./components/PathwayNavigator'));
 const ECGReader         = lazy(() => import('./components/ECGReader'));
@@ -205,6 +206,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/hy-diseases" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pathology" element={<RouteErrorBoundary name="HyPathology"><HyPathology onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/uw-concise" element={<RouteErrorBoundary name="UwConcise"><UwConcise onExit={() => { window.location.href = '/?story=uw'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-flashcards" element={<RouteErrorBoundary name="HYFlashcards"><HYFlashcards /></RouteErrorBoundary>} />
                 <Route path="/reels"          element={<RouteErrorBoundary name="ReelsPage"><ReelsPage /></RouteErrorBoundary>} />
                 <Route path="/fa-hy-qs" element={<RouteErrorBoundary name="FAHYQs"><FAHYQs /></RouteErrorBoundary>} />

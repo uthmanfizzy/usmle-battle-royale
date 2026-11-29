@@ -55,6 +55,7 @@ export const PLANNER_MODES = [
   T('clot_cascade', 'Clot Cascade', '🩸'), T('vitamin_vault', 'Vitamin Vault', '🍊'),
   T('pathway_navigator', 'Pathway Navigator', '🧭'), T('onco_atlas', 'Onco Atlas', '🎗️'),
   T('hy_diseases', 'HY Diseases', '🩺'), T('hy_pathology', 'HY Pathology', '🔬'),
+  T('uw_concise', 'UW Concise', '⚡'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));
 export const modeInfo = (mode) => BY_MODE[mode] || { mode, label: mode.replace(/_/g, ' '), icon: '🎮', secPerQ: 60, unit: 'questions' };

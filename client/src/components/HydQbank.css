@@ -392,3 +392,52 @@
   --hq-pink-rgb: 157, 123, 255;
   --hq-violet-rgb: 255, 170, 110;
 }
+
+/* ── UW Concise ─────────────────────────────────────────────────────────
+   Each system gets its own colours (nephro amber now; cardio red, pulm sky
+   and so on as they open). Same tokens as the HY themes above. */
+.hq-screen--uwc-nephro {
+  --hq-bg: #120b03;
+  --hq-card: #271806;
+  --hq-card-2: #311f09;
+  --hq-line: rgba(255, 196, 110, 0.18);
+  --hq-text: #fff6e8;
+  --hq-dim: #d9bf98;
+  --hq-cyan: #ffb547;
+  --hq-cyan-2: #ffd98a;
+  --hq-pink: #ff7a59;
+  --hq-gold: #ffd166;
+  --hq-violet: #ff9f43;
+  --hq-deep: #1b1004;
+  --hq-track: #3a250c;
+  --hq-knob: #4a3011;
+  --hq-pop: #3a240a;
+  --hq-on-cyan: #2a1600;
+  --hq-text-2: #ffeed6;
+  --hq-bg-rgb: 18, 11, 3;
+  --hq-card-rgb: 39, 24, 6;
+  --hq-deep-rgb: 27, 16, 4;
+  --hq-cyan-rgb: 255, 181, 71;
+  --hq-pink-rgb: 255, 122, 89;
+  --hq-violet-rgb: 255, 159, 67;
+}
+
+/* After answering, the other choices open a "why it is ruled out" pop-up. */
+.hq-opt.can-why { cursor: pointer; opacity: 0.85; }
+.hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
+.hq-opt.is-why { opacity: 1; border-color: var(--hq-cyan); box-shadow: 0 0 0 2px rgba(var(--hq-cyan-rgb), 0.35); }
+.hq-opt-q {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(var(--hq-cyan-rgb), 0.16); color: var(--hq-cyan); font-size: 0.75rem; font-weight: 900;
+  animation: hq-q-pulse 1.8s ease-in-out infinite;
+}
+@keyframes hq-q-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.hq-why {
+  margin-top: 10px; padding: 10px 14px 12px; border-radius: 14px;
+  background: var(--hq-pop); border: 1px solid rgba(var(--hq-cyan-rgb), 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  animation: hq-why-in 0.28s cubic-bezier(.2, .9, .3, 1.2);
+}
+.hq-why p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--hq-text-2); }
+@keyframes hq-why-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hq-opt-q, .hq-why { animation: none; } }

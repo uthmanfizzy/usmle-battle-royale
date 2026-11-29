@@ -295,8 +295,18 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             </div>
           </button>
 
-          <LockedCard variant="teal" icon="⚡" name="UW CONCISE" chip="SOON"
-            sub="The bank's high-yield core, for a faster pass." />
+          {/* UW Concise: short original cases on the bank's concepts (/uw-concise). */}
+          <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/uw-concise'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">⚡</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">UW CONCISE</span>
+              <span className="ms-journey-sub">
+                The bank's concepts as short cases: 30 s to answer, 30 s to read. Nephrology is open.
+              </span>
+            </div>
+          </button>
           <LockedCard variant="violet" icon="📝" name="UWSA" chip="SOON"
             sub="UWorld self-assessments — timed blocks under exam conditions." />
         </div>

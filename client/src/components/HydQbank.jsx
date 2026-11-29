@@ -14,6 +14,7 @@ import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
 import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCases';
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
 import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
+import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../hyd/uwc/nephro';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -50,7 +51,6 @@ import './HydQbank.css';
  */
 
 const SIZES = [5, 10, 20, 40];
-const ANSWER_S = 40;
 
 // Subjects. Only Biochemistry has cases so far; the rest show as "soon".
 const SUBJECTS = [
@@ -82,10 +82,10 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...PN_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...PN_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology' };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology' };
 
 /**
  * The banks. `mode` is the key for Daily Activity / Study Time and for the
@@ -129,7 +129,40 @@ export const BANKS = {
     blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',
     ask: 'Which process best explains this?',
   },
+  // UW Concise: original short cases on the concepts the UW nephrology (and
+  // later other) questions test. Each case carries its own answer choices
+  // (a + wrong), 30 s to answer and 30 s to read, and each system has its
+  // own colours (subjectTheme).
+  uwc: {
+    mode: 'uw_concise', label: 'UW Concise', theme: 'hq-screen--uwc',
+    subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro' },
+    seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
+    answerS: 30, readS: 30, sqlFile: 'uw-concise-ratings-migration.sql',
+    subjects: [
+      { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
+      { id: 'cardio', name: 'Cardiology', icon: '🫀' },
+      { id: 'pulm', name: 'Pulmonology', icon: '🫁' },
+      { id: 'endo', name: 'Endocrinology', icon: '🦋' },
+    ],
+    data: {
+      nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
+    },
+    kicker: 'UW Concise · Qbank', h1: ['UWorld, ', 'concise', '.'],
+    blurb: 'The concepts from the UW bank as short cases: 30 s to answer, 30 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
+    ask: 'Best answer?',
+  },
 };
+const answerSOf = (bank) => bank.answerS || 40;
+const themeOf = (bank, subject) => bank.subjectTheme?.[subject] || bank.theme;
+// The choices on a card: HY cases offer their look-alike cases; UW Concise
+// cases carry their own (a = the answer, wrong = { choice: why it is ruled out }).
+function choicesOf(c) {
+  if (c.a) {
+    return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };
+  }
+  return { correct: c.id, items: [c.id, ...Object.keys(c.lookalikes)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : c.lookalikes[id] })) };
+}
+const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
 const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
@@ -230,7 +263,7 @@ function Clock({ left, total, label }) {
   );
 }
 
-function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine }) {
+function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
@@ -269,7 +302,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
           <span><b>{cases.length}</b> cases</span>
           <span><b>{learned}</b> seen ever</span>
           <span><b>{seen.size}</b> done today</span>
-          <span><b>{ANSWER_S}s</b> per question</span>
+          <span><b>{answerSOf(bank)}s</b> per question</span>
         </div>
       </header>
 
@@ -292,7 +325,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
               key={sub.id}
               type="button"
               className={`hq-subject${cfg.subject === sub.id ? ' is-on' : ''}${sub.open ? '' : ' is-locked'}`}
-              onClick={sub.open ? () => { if (sub.id !== cfg.subject) save({ ...cfg, subject: sub.id, chapters: [] }); hydSfx.tap(); } : undefined}
+              onClick={sub.open ? () => { if (sub.id !== cfg.subject) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } hydSfx.tap(); } : undefined}
               disabled={!sub.open}
               aria-pressed={cfg.subject === sub.id}
             >
@@ -465,7 +498,7 @@ function Stem({ text, notes, live, open, setOpen }) {
  * The six self-ratings under an explanation. Picking one saves it and moves
  * on to the next question: the rating is the submit button.
  */
-function RatingBar({ current, onRate, problem }) {
+function RatingBar({ current, onRate, problem, sqlFile = 'hy-fun-ratings-migration.sql' }) {
   return (
     <div className="hq-rate" role="group" aria-label="How well did you know this?">
       <span className="hq-rate-head">How well did you know it?</span>
@@ -485,7 +518,7 @@ function RatingBar({ current, onRate, problem }) {
         </div>
       ))}
       {problem === 'missing_table' && <span className="hq-rate-warn">Ratings are not saving yet: the ratings table needs creating in the database.</span>}
-      {problem === 'missing_mode' && <span className="hq-rate-warn">Ratings are not saving yet: run hy-fun-ratings-migration.sql in Supabase.</span>}
+      {problem === 'missing_mode' && <span className="hq-rate-warn">Ratings are not saving yet: run {sqlFile} in Supabase.</span>}
       {problem === 'failed' && <span className="hq-rate-warn">That rating did not save. Check your connection.</span>}
     </div>
   );
@@ -493,16 +526,22 @@ function RatingBar({ current, onRate, problem }) {
 
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate }) {
   const q = cardOf(c);
-  const options = useMemo(() => shuffle([c.id, ...Object.keys(c.lookalikes)]), [c]);
-  const [pick, setPick] = useState(null);       // id, or 'timeout'
+  const ANSWER = answerSOf(bank);
+  const READ = bank.readS || 0;                  // 0: the explanation waits for the student
+  const { correct, items } = useMemo(() => choicesOf(c), [c]);
+  const choices = useMemo(() => shuffle(items), [items]);
+  const options = choices.map(o => o.key);
+  const [pick, setPick] = useState(null);       // choice key, or 'timeout'
   const [open, setOpen] = useState(null);       // open clue index
-  const [left, setLeft] = useState(ANSWER_S);
-  const remaining = useRef(ANSWER_S * 1000);
+  const [why, setWhy] = useState(null);         // choice key whose "why" pop-up is open
+  const [left, setLeft] = useState(ANSWER);
+  const remaining = useRef(ANSWER * 1000);
   const expRef = useRef(null);
   const moved = useRef(false);                  // one advance per question
   const done = pick !== null;
   const timedOut = pick === 'timeout';
-  const right = pick === c.id;
+  const right = pick === correct;
+  const whyOf = (key) => items.find(o => o.key === key)?.why;
   const chapter = CHAPTERS.find(ch => ch.id === c.chapter);
   const [vsId, vsText] = contrastOf(c, q);
 
@@ -511,7 +550,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   function choose(id) {
     if (done || paused) return;
     setPick(id);
-    onAnswer(c.id, id === c.id);
+    onAnswer(c.id, id === correct);
   }
 
   // Moving on: Submit, Enter, or a rating. Never by itself.
@@ -526,19 +565,32 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     advance();
   }
 
-  // The clock only times the answer (40 s); once answered it stops, and the
-  // explanation stays until the student moves on. Frozen while paused.
+  // One clock. It times the answer; then, in a bank with a read time (UW
+  // Concise), it times the explanation and moves on at zero. Without one
+  // (HY Fun), it stops once answered and the explanation waits. Frozen while
+  // paused, and while a clue or a choice pop-up is open.
   const live = useRef({});
-  live.current = { done, paused, choose };
+  live.current = { done, paused, choose, advance, reading: open != null || why != null };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
+    let phase = 'answer';
     const t = setInterval(() => {
       const now = performance.now();
       const dt = now - last; last = now;
       const L = live.current;
-      if (L.done) { clearInterval(t); return; }
-      if (L.paused) return;
+      if (L.done && phase === 'answer') {
+        if (!READ) { clearInterval(t); return; }
+        phase = 'read'; remaining.current = READ * 1000; shown = READ; setLeft(READ);
+        return;
+      }
+      if (L.paused || (phase === 'read' && L.reading)) return;
+      if (phase === 'read') {
+        remaining.current = Math.max(0, remaining.current - dt);
+        setLeft(remaining.current / 1000);
+        if (remaining.current <= 0) { clearInterval(t); L.advance(); }
+        return;
+      }
       remaining.current = Math.max(0, remaining.current - dt);
       const s = Math.ceil(remaining.current / 1000);
       if (s !== shown) {
@@ -584,7 +636,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           <span className="hq-hud-count">Q <b>{index + 1}</b> / {total}{done ? <em> · reading</em> : null}</span>
           <span className="hq-bar"><i style={{ width: `${pct}%` }} /></span>
         </div>
-        <Clock left={left} total={ANSWER_S} label={done ? 'Answered' : 'Time to answer'} />
+        <Clock left={left} total={done && READ ? READ : ANSWER} label={done ? (READ ? 'Time to read' : 'Answered') : 'Time to answer'} />
         <span className={`hq-streak${streak >= 2 ? ' is-hot' : ''}`} key={`s${streak}`} title="Streak">🔥 {streak}</span>
         <span className="hq-score" title="Correct">✓ {score}</span>
         <button type="button" className={`hq-pause${paused ? ' is-on' : ''}`} onClick={() => setPaused(p => !p)} aria-pressed={paused} title="Pause (P)">
@@ -600,29 +652,41 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} />
           {done
-            ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens</p>
-            : <p className="hq-ask">{bank.ask}</p>}
+            ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>
+            : <p className="hq-ask">{c.ask || bank.ask}</p>}
           <div className="hq-options">
-            {options.map((id, i) => {
-              const state = !done ? '' : id === c.id ? ' is-right' : id === pick ? ' is-wrong' : ' is-dim';
+            {choices.map(({ key: id, label }, i) => {
+              const state = !done ? '' : id === correct ? ' is-right' : id === pick ? ' is-wrong' : ' is-dim';
+              const canWhy = done && id !== correct && !!whyOf(id);
               return (
                 <button
                   key={id}
                   type="button"
-                  className={`hq-opt${state}`}
+                  className={`hq-opt${state}${canWhy ? ' can-why' : ''}${why === id ? ' is-why' : ''}`}
                   style={{ '--i': i }}
-                  onClick={() => choose(id)}
-                  disabled={done || paused}
+                  onClick={() => { if (!done) choose(id); else if (canWhy) { setWhy(why === id ? null : id); hydSfx.tap(); } }}
+                  disabled={paused || (done && !canWhy)}
+                  aria-expanded={canWhy ? why === id : undefined}
                 >
-                  <span className="hq-opt-l">{'ABCD'[i]}</span>
-                  <span className="hq-opt-t">{BY_ID[id].name}</span>
-                  {done && id === c.id && <span className="hq-opt-m" aria-hidden="true">✓</span>}
+                  <span className="hq-opt-l">{'ABCDE'[i]}</span>
+                  <span className="hq-opt-t">{label}</span>
+                  {done && id === correct && <span className="hq-opt-m" aria-hidden="true">✓</span>}
                   {done && id === pick && !right && <span className="hq-opt-m" aria-hidden="true">✕</span>}
-                  {done && id === c.id && right && <Burst k={c.id} />}
+                  {canWhy && id !== pick && <span className="hq-opt-q" aria-hidden="true">?</span>}
+                  {done && id === correct && right && <Burst k={c.id} />}
                 </button>
               );
             })}
           </div>
+          {done && why != null && (
+            <div className="hq-why" role="dialog" aria-label="Why this choice is ruled out" key={why}>
+              <div className="hq-pop-head">
+                <span>🚫 Why not {choices.find(o => o.key === why)?.label}</span>
+                <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
+              </div>
+              <p>{whyOf(why)}</p>
+            </div>
+          )}
           {done && right && <span className="hq-plus" aria-hidden="true">+1{streak >= 3 ? ` · ${streak} in a row!` : ''}</span>}
         </article>
 
@@ -632,7 +696,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <span className="hq-verdict-icon" aria-hidden="true">{right ? '✓' : timedOut ? '⏱' : '✕'}</span>
               <div>
                 <small>{right ? 'Correct' : timedOut ? 'Time’s up: the answer is' : 'Not quite: the answer is'}</small>
-                <strong>{c.name}</strong>
+                <strong>{c.name || c.a}</strong>
               </div>
               <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
             </div>
@@ -652,18 +716,18 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 <p>{vsText}</p>
               </div>
             )}
-            {!right && !timedOut && pick !== vsId && c.lookalikes[pick] && (
+            {!right && !timedOut && pick !== vsId && whyOf(pick) && (
               <div className="hq-vs hq-vs--picked">
-                <span className="hq-vs-tag">Why not {BY_ID[pick]?.name}</span>
-                <p>{c.lookalikes[pick]}</p>
+                <span className="hq-vs-tag">Why not {choices.find(o => o.key === pick)?.label}</span>
+                <p>{whyOf(pick)}</p>
               </div>
             )}
 
-            {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} />}
+            {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} sqlFile={bank.sqlFile} />}
 
             <button type="button" className="hq-next" onClick={advance}>
               <span>{index + 1 < total ? 'Submit · next question →' : 'Submit · see results ★'}</span>
-              <small className="hq-next-in">{canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
+              <small className="hq-next-in">{READ ? ((open != null || why != null) ? 'paused while reading' : `auto in ${Math.ceil(left)}s${canRate ? ' · or tap a rating' : ''}`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
             </button>
           </section>
         )}
@@ -706,7 +770,7 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings
         {log.map((r, i) => (
           <li key={r.id} className={r.right ? 'is-right' : 'is-wrong'} style={{ '--i': i }}>
             <span aria-hidden="true">{r.right ? '✓' : '✕'}</span>
-            {BY_ID[r.id].name}
+            {nameOf(r.id)}
           </li>
         ))}
       </ul>
@@ -793,11 +857,11 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   return (
     // Any tap counts as activity (reading clue pop-ups, scrolling the explanation).
-    <div className={`hq-screen${bank.theme ? ` ${bank.theme}` : ''}`} onPointerDown={study.touch} onKeyDown={study.touch}>
+    <div className={`hq-screen${themeOf(bank, subject) ? ` ${themeOf(bank, subject)}` : ''}`} onPointerDown={study.touch} onKeyDown={study.touch}>
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} />
+          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} />
         )}
         {phase === 'run' && queue[index] && (
           <Question
