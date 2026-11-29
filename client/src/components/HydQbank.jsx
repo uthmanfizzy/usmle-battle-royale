@@ -15,6 +15,7 @@ import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCase
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
 import { PR_CASES, PR_BY_ID, PR_CHAPTERS } from '../hyd/patho/repro';
+import { PH_CASES, PH_BY_ID, PH_CHAPTERS } from '../hyd/patho/heme';
 import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -74,8 +75,8 @@ const DATA = {
   endo: { cases: ENDO_CASES, chapters: ENDO_CHAPTERS },
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
 const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', general: 'General Pathology' };
 
@@ -102,12 +103,14 @@ export const BANKS = {
       { id: 'biochem', name: 'Biochemistry', icon: '⚗️', open: true },
       { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
       { id: 'repro', name: 'Reproductive', icon: '🤰', open: true },
+      { id: 'heme', name: 'Heme & Onc', icon: '🩸', open: true },
     ],
     data: {
       general: { cases: PATHO_CASES, chapters: PATHO_CHAPTERS },
       biochem: { cases: BP_CASES, chapters: BP_CHAPTERS },
       endo: { cases: PE_CASES, chapters: PE_CHAPTERS },
       repro: { cases: PR_CASES, chapters: PR_CHAPTERS },
+      heme: { cases: PH_CASES, chapters: PH_CHAPTERS },
     },
     kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
     blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',

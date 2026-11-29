@@ -1,0 +1,548 @@
+/**
+ * HY Pathology · Haematology — neoplasms: lymphomas, plasma cell
+ * dyscrasias, leukaemias, myeloproliferative neoplasms and the rest
+ * (MDS, mastocytosis, Langerhans cell histiocytosis, tumour lysis).
+ * The answer is the mechanism (the translocation, driver mutation or cell
+ * of origin). Format: see pathoCases.js. All wording is original.
+ */
+export default [
+  // ── Lymphomas ──────────────────────────────────────────────────────────
+  {
+    id: 'ph_hodgkin', name: 'Reed-Sternberg cells (CD15+, CD30+) of B-cell origin', chapter: 'ph-lymphoma', tag: 'Hodgkin lymphoma (nodular sclerosis)',
+    s: 'A 22-year-old woman has a **painless, rubbery lymph node above her clavicle** and a mediastinal mass, with **night sweats and weight loss**. Biopsy shows bands of collagen and scattered **large cells with two mirror-image nuclei and big nucleoli**, which stain **CD15 and CD30 positive**.',
+    w: {
+      'painless, rubbery lymph node above her clavicle': 'Hodgkin lymphoma usually starts in one group of nodes and spreads to the next one in a predictable, contiguous way.',
+      'night sweats and weight loss': 'B symptoms come from cytokines (IL-5, TNF and others) released by the tumour cells and their surroundings.',
+      'large cells with two mirror-image nuclei and big nucleoli': 'Reed-Sternberg cells ("owl eyes"): crippled germinal-centre B cells that survive through NF-κB signalling, often driven by EBV.',
+      'CD15 and CD30 positive': '2 owl eyes × 15 = 30. Unlike normal B cells, RS cells have lost most B-cell markers.',
+    },
+    x: 'Hodgkin lymphoma is defined by Reed-Sternberg cells in a background of reactive inflammatory cells. It is localised with contiguous spread, has a bimodal age distribution (young adults and > 55), is linked to EBV and has a better prognosis than non-Hodgkin lymphoma. Nodular sclerosis is the most common subtype; mixed cellularity has eosinophilia; lymphocyte-rich has the best prognosis, lymphocyte-depleted the worst.',
+    hy: ['Hodgkin: RS cells, CD15+/CD30+, contiguous spread, stage predicts prognosis.'],
+    lookalikes: {
+      ph_dlbcl: 'Diffuse large B-cell lymphoma is sheets of large CD20+ B cells, not scattered RS cells.',
+      ph_burkitt: 'Burkitt lymphoma is sheets of medium-sized cells with a starry-sky look, from c-myc.',
+      ph_tall: 'T-cell ALL also causes a mediastinal mass, but with TdT+ lymphoblasts in blood and marrow.',
+    },
+    vs: 'ph_tall',
+  },
+  {
+    id: 'ph_burkitt', name: 't(8;14): c-myc placed beside the Ig heavy chain gene', chapter: 'ph-lymphoma', tag: 'Burkitt lymphoma',
+    s: 'A 7-year-old boy in **equatorial Africa** has a **rapidly growing mass in his jaw**. Biopsy shows **sheets of medium-sized lymphocytes with scattered pale macrophages, like stars in a night sky**. The tumour is **EBV positive** and nearly every cell is dividing.',
+    w: {
+      'equatorial Africa': 'The endemic form, linked to EBV and malaria, favours the jaw; sporadic cases elsewhere usually involve the abdomen or pelvis.',
+      'rapidly growing mass in his jaw': 'c-myc drives the cell cycle relentlessly; this is one of the fastest-growing human tumours.',
+      'sheets of medium-sized lymphocytes with scattered pale macrophages, like stars in a night sky': 'Starry-sky pattern: so many tumour cells die that "tingible body" macrophages are scattered through the sheets eating them.',
+      'EBV positive': 'EBV infection of B cells is a cofactor, especially in endemic disease.',
+    },
+    x: 'Burkitt lymphoma is a B-cell lymphoma of children and young adults defined by t(8;14), which moves the c-myc oncogene next to the always-active immunoglobulin heavy chain locus on chromosome 14. Uncontrolled MYC expression drives proliferation. Tumour lysis is common when treatment starts.',
+    hy: ['t(8;14) = c-myc = Burkitt ("Burk-8"). Starry sky.'],
+    lookalikes: {
+      ph_follicular: 't(14;18) moves BCL-2 beside the heavy chain gene, blocking apoptosis in an indolent lymphoma.',
+      ph_mantle: 't(11;14) moves cyclin D1 beside the heavy chain gene, in older men.',
+      ph_dlbcl: 'DLBCL is sheets of large B cells, mostly in older adults, with BCL-2 or BCL-6 mutations.',
+    },
+    vs: 'ph_follicular',
+  },
+  {
+    id: 'ph_follicular', name: 't(14;18): BCL-2 overexpressed, so B cells fail to die', chapter: 'ph-lymphoma', tag: 'Follicular lymphoma',
+    s: 'A 58-year-old woman has had **painless lymph nodes in her neck and groin that have grown and shrunk over several years**. Biopsy shows **crowded nodules that look like normal follicles**, but the cells are **strongly BCL-2 positive**.',
+    w: {
+      'painless lymph nodes in her neck and groin that have grown and shrunk over several years': 'An indolent course: cells accumulate slowly because they do not die, rather than dividing fast.',
+      'crowded nodules that look like normal follicles': 'The tumour cells are germinal centre B cells and copy the follicle pattern.',
+      'strongly BCL-2 positive': 'Normal germinal centre cells switch BCL-2 off so that unneeded cells die by apoptosis; t(14;18) puts BCL-2 under the heavy chain promoter, so they survive.',
+    },
+    x: 'Follicular lymphoma is an indolent adult B-cell lymphoma with painless, waxing and waning lymphadenopathy. t(14;18) moves BCL-2 next to the immunoglobulin heavy chain gene, blocking apoptosis. It can transform into DLBCL.',
+    hy: ['t(14;18) = BCL-2 = follicular lymphoma; BCL-2 normally inhibits apoptosis.'],
+    lookalikes: {
+      ph_burkitt: 't(8;14) drives proliferation via c-myc, a fast-growing tumour.',
+      ph_mantle: 't(11;14) drives the cell cycle via cyclin D1; aggressive and CD5+.',
+      ph_malt: 'Marginal zone lymphoma comes from chronic inflammation and t(11;18).',
+    },
+    vs: 'ph_mantle',
+  },
+  {
+    id: 'ph_mantle', name: 't(11;14): cyclin D1 overexpressed, pushing cells through G1', chapter: 'ph-lymphoma', tag: 'Mantle cell lymphoma',
+    s: 'A 67-year-old man has **widespread lymph node enlargement, splenomegaly and marrow involvement** at diagnosis. Tumour cells are small B cells that are **CD5 positive but CD23 negative**, with strong nuclear **cyclin D1** staining.',
+    w: {
+      'widespread lymph node enlargement, splenomegaly and marrow involvement': 'Mantle cell lymphoma is aggressive and usually presents at a late stage.',
+      'CD5 positive but CD23 negative': 'CD5 is shared with CLL, but CLL is CD23 positive.',
+      'cyclin D1': 'Cyclin D1 binds CDK4/6, which phosphorylates Rb and lets the cell pass the G1 checkpoint; t(11;14) puts it under the heavy chain promoter.',
+    },
+    x: 'Mantle cell lymphoma is a B-cell lymphoma of older men ("Man-tle") with t(11;14) overexpressing cyclin D1. Cells are CD5+. It is very aggressive and usually found at a late stage.',
+    hy: ['t(11;14) = cyclin D1 = mantle cell; t(11;18) = marginal zone (MALT).'],
+    lookalikes: {
+      ph_cll: 'CLL is also CD5+ but CD23+, with an indolent course and smudge cells.',
+      ph_follicular: 'Follicular lymphoma is t(14;18) BCL-2, indolent and CD5 negative.',
+      ph_malt: 'MALT lymphoma has t(11;18) and arises in chronically inflamed tissue.',
+    },
+    vs: 'ph_cll',
+  },
+  {
+    id: 'ph_malt', name: 'Chronic antigen stimulation driving a marginal zone B-cell clone', chapter: 'ph-lymphoma', tag: 'MALT (marginal zone) lymphoma',
+    s: 'A 60-year-old with **long-standing dyspepsia** has a gastric mass on endoscopy. Biopsy shows small B cells invading the glands, and **Helicobacter pylori** is present. After **antibiotics and a PPI, the tumour shrinks away**.',
+    w: {
+      'long-standing dyspepsia': 'Chronic gastritis provides ongoing inflammation.',
+      'Helicobacter pylori': 'H. pylori antigens stimulate T helper cells that keep a B-cell population proliferating in the stomach (mucosa-associated lymphoid tissue).',
+      'antibiotics and a PPI, the tumour shrinks away': 'Early tumours still depend on the antigen-driven T-cell help; remove the bacteria and the clone regresses. Tumours with t(11;18) usually do not.',
+    },
+    x: 'Marginal zone lymphoma arises in sites of chronic inflammation: the stomach with H. pylori, salivary glands in Sjögren syndrome, thyroid in Hashimoto thyroiditis. It is often associated with t(11;18). Gastric MALT lymphoma may regress with H. pylori eradication.',
+    hy: ['MALT lymphoma: H. pylori, Sjögren, Hashimoto; t(11;18).'],
+    lookalikes: {
+      ph_follicular: 'Follicular lymphoma is driven by BCL-2 from t(14;18), not by antigen.',
+      ph_mantle: 'Mantle cell lymphoma is driven by cyclin D1 from t(11;14).',
+      ph_dlbcl: 'DLBCL is an aggressive large-cell lymphoma that MALT can transform into.',
+    },
+    vs: 'ph_follicular',
+  },
+  {
+    id: 'ph_dlbcl', name: 'Large B cells with BCL-2 or BCL-6 mutations growing in diffuse sheets', chapter: 'ph-lymphoma', tag: 'Diffuse large B-cell lymphoma',
+    s: 'A 65-year-old man has a **rapidly enlarging abdominal mass** and fevers. He has had **CLL for 8 years**. Biopsy shows **sheets of large lymphoid cells, CD20 positive**, effacing the node.',
+    w: {
+      'rapidly enlarging abdominal mass': 'DLBCL is aggressive and often extranodal.',
+      'CLL for 8 years': 'Richter transformation: CLL/SLL can transform into an aggressive lymphoma, most often DLBCL.',
+      'sheets of large lymphoid cells, CD20 positive': 'Large B cells replace the node architecture diffusely; BCL-2 and BCL-6 mutations are common.',
+    },
+    x: 'Diffuse large B-cell lymphoma is the most common non-Hodgkin lymphoma in adults (20% occur in children). It arises de novo or by transformation of indolent lymphomas (follicular, CLL). It is aggressive but often curable with chemoimmunotherapy (R-CHOP).',
+    hy: ['Most common NHL in adults: DLBCL. Richter transformation: CLL → DLBCL.'],
+    lookalikes: {
+      ph_cll: 'CLL is the indolent small-cell neoplasm that preceded this.',
+      ph_burkitt: 'Burkitt has medium cells, a starry sky and t(8;14) c-myc.',
+      ph_hodgkin: 'Hodgkin lymphoma has a few RS cells in a mostly reactive background.',
+    },
+    vs: 'ph_cll',
+  },
+  {
+    id: 'ph_pcnsl', name: 'EBV-driven B cells growing unchecked in the immunosuppressed brain', chapter: 'ph-lymphoma', tag: 'Primary CNS lymphoma',
+    s: 'A 40-year-old man with **untreated HIV and a CD4 count of 25/mm³** has confusion and memory loss. MRI shows **a single ring-enhancing lesion near the ventricles**. **Toxoplasma serology is negative**, and **EBV DNA is found in the CSF**.',
+    w: {
+      'untreated HIV and a CD4 count of 25/mm³': 'Without T cells to control EBV-infected B cells, they can grow into a lymphoma.',
+      'a single ring-enhancing lesion near the ventricles': 'A solitary periventricular mass is typical; toxoplasmosis is usually multiple.',
+      'Toxoplasma serology is negative': 'Toxoplasmosis, the main look-alike, is unlikely without prior exposure.',
+      'EBV DNA is found in the CSF': 'Nearly all primary CNS lymphomas in AIDS are EBV-driven.',
+    },
+    x: 'Primary CNS lymphoma is an EBV-related B-cell lymphoma of the brain, an AIDS-defining illness. It presents with confusion, memory loss or seizures and a usually single ring-enhancing lesion. It must be distinguished from toxoplasmosis with CSF studies, serology or a trial of treatment.',
+    hy: ['AIDS + single ring-enhancing lesion + EBV in CSF = PCNSL.'],
+    lookalikes: {
+      ph_burkitt: 'Burkitt lymphoma is also EBV-linked but presents with jaw or abdominal masses.',
+      ph_dlbcl: 'Systemic DLBCL affects nodes and other organs; PCNSL is confined to the CNS.',
+      ph_atl: 'Adult T-cell lymphoma is caused by HTLV-1, with skin lesions and hypercalcaemia.',
+    },
+    vs: 'ph_dlbcl',
+  },
+  {
+    id: 'ph_atl', name: 'HTLV-1 transforming CD4+ T cells', chapter: 'ph-lymphoma', tag: 'Adult T-cell leukaemia/lymphoma',
+    s: 'A 55-year-old woman from **southern Japan** has skin plaques, lymphadenopathy and **confusion with a calcium of 14 mg/dL**. Blood shows **T cells with flower-shaped, lobulated nuclei**. She has **antibodies to a human retrovirus**.',
+    w: {
+      'southern Japan': 'HTLV-1 is endemic in Japan ("T-cell in Tokyo"), the Caribbean and West Africa; it spreads by breastfeeding, sex and blood.',
+      'confusion with a calcium of 14 mg/dL': 'Tumour cells secrete PTHrP and activate osteoclasts, causing lytic lesions and hypercalcaemia.',
+      'T cells with flower-shaped, lobulated nuclei': 'Flower cells: transformed CD4+ T cells.',
+      'antibodies to a human retrovirus': 'HTLV-1 Tax protein drives T-cell proliferation by activating growth genes.',
+    },
+    x: 'Adult T-cell lymphoma is caused by HTLV-1 (also associated with IV drug use). It presents in adults with skin lesions, lymphadenopathy, lytic bone lesions and hypercalcaemia.',
+    hy: ['HTLV-1: adult T-cell lymphoma (hypercalcaemia) and tropical spastic paraparesis.'],
+    lookalikes: {
+      ph_mf: 'Mycosis fungoides is a skin-homing CD4+ T-cell lymphoma, not caused by HTLV, with slow progression.',
+      ph_myeloma: 'Multiple myeloma also causes lytic lesions and hypercalcaemia, but is a plasma cell tumour.',
+      ph_tall: 'T-cell ALL is a precursor T-cell neoplasm of adolescents with a mediastinal mass.',
+    },
+    vs: 'ph_mf',
+  },
+  {
+    id: 'ph_mf', name: 'Clonal skin-homing CD4+ T cells', chapter: 'ph-lymphoma', tag: 'Mycosis fungoides (cutaneous T-cell lymphoma)',
+    s: 'A 62-year-old man has had **scaly red patches on his buttocks and trunk** for years, treated as eczema. They have become **thickened plaques**. Biopsy shows **atypical lymphocytes with folded nuclei clustered in the epidermis**.',
+    w: {
+      'scaly red patches on his buttocks and trunk': 'Early lesions favour sun-protected skin and look like eczema or psoriasis.',
+      'thickened plaques': 'Lesions progress from patches to plaques to tumours as the clone grows.',
+      'atypical lymphocytes with folded nuclei clustered in the epidermis': 'Malignant CD4+ T cells home to the skin and gather in the epidermis (Pautrier microabscesses).',
+    },
+    x: 'Cutaneous T-cell lymphomas are T-cell neoplasms of the skin that can spread to blood, nodes and viscera. The commonest is mycosis fungoides, with patches in sun-protected areas that progress to plaques and tumours. Spread to blood with cerebriform cells is Sézary syndrome.',
+    hy: ['Mycosis fungoides: Pautrier microabscesses; Sézary syndrome is the leukaemic form.'],
+    lookalikes: {
+      ph_atl: 'Adult T-cell lymphoma is caused by HTLV-1 and comes with hypercalcaemia.',
+      ph_lch: 'Langerhans cell histiocytosis is a proliferation of dendritic cells (CD1a, S-100), usually in children.',
+      ph_mast: 'Systemic mastocytosis is a mast cell clone with flushing and itching.',
+    },
+    vs: 'ph_atl',
+  },
+
+  // ── Plasma cell dyscrasias ─────────────────────────────────────────────
+  {
+    id: 'ph_myeloma', name: 'Clonal plasma cells activating osteoclasts (IL-1, TNF-α, RANKL)', chapter: 'ph-plasma', tag: 'Multiple myeloma',
+    s: 'A 70-year-old man has **back pain and a vertebral fracture**, a calcium of 12 mg/dL and a creatinine of 2.4 mg/dL. Skull X-ray shows **many punched-out holes**. Serum electrophoresis has **a narrow spike in the gamma region**, and the smear shows **red cells stacked like coins**.',
+    w: {
+      'back pain and a vertebral fracture': 'Myeloma cells secrete IL-1, TNF-α and RANKL (and block osteoblasts), so osteoclasts eat bone without new bone being laid down.',
+      'many punched-out holes': 'Lytic lesions with no sclerotic rim, because osteoblasts are suppressed.',
+      'a narrow spike in the gamma region': 'An M spike: one clone makes one immunoglobulin, most often IgG.',
+      'red cells stacked like coins': 'Rouleaux: excess positively charged protein reduces the repulsion between red cells.',
+    },
+    x: 'Multiple myeloma is a malignant clone of plasma cells in marrow (> 10%) making a monoclonal Ig (IgG > IgA > light chains). Features (CRAB): hyperCalcaemia, Renal insufficiency, Anaemia, Bone lytic lesions. Also infections (low normal Ig) and AL amyloidosis. Marrow plasma cells have clock-face chromatin.',
+    hy: ['Myeloma: CRAB, M spike, rouleaux, punched-out lesions; bone scan is often negative (no osteoblast activity).'],
+    lookalikes: {
+      ph_mgus: 'MGUS has an M spike under 3 g/dL, < 10% plasma cells and no CRAB features.',
+      ph_waldenstrom: 'Waldenström makes IgM, causing hyperviscosity, without lytic bone lesions.',
+      ph_atl: 'Adult T-cell lymphoma also causes lytic lesions and hypercalcaemia, but is an HTLV-1 T-cell tumour.',
+    },
+    vs: 'ph_mgus',
+  },
+  {
+    id: 'ph_castneph', name: 'Free light chains blocking renal tubules', chapter: 'ph-plasma', tag: 'Myeloma cast nephropathy (Bence Jones proteinuria)',
+    s: 'A 66-year-old with back pain develops acute kidney injury. **Urine dipstick is negative for protein**, but a **24-hour urine protein is 4 g, mostly light chains**. Kidney biopsy shows **large, hard, fractured casts in the distal tubules**.',
+    w: {
+      'Urine dipstick is negative for protein': 'Dipsticks only detect albumin, not immunoglobulin light chains.',
+      '24-hour urine protein is 4 g, mostly light chains': 'Bence Jones protein: small free light chains are filtered by the glomerulus.',
+      'large, hard, fractured casts in the distal tubules': 'Light chains bind Tamm-Horsfall protein and form obstructive casts; they are also directly toxic to tubular cells.',
+    },
+    x: 'Multiple myeloma damages the kidney in several ways: light chain casts (myeloma kidney), hypercalcaemia, AL amyloid and light chain deposition. Urine protein electrophoresis and immunofixation are needed to detect light chains, because the dipstick misses them.',
+    hy: ['Dipstick sees albumin only: a big gap between dipstick and measured protein suggests light chains.'],
+    lookalikes: {
+      ph_amyloid: 'AL amyloidosis deposits light chains as β-pleated sheets in glomeruli, causing nephrotic syndrome.',
+      ph_tls: 'Tumour lysis causes AKI from uric acid and calcium phosphate crystals after chemotherapy.',
+      ph_mgus: 'MGUS does not cause organ damage.',
+    },
+    vs: 'ph_amyloid',
+  },
+  {
+    id: 'ph_amyloid', name: 'Monoclonal light chains folding into amyloid fibrils', chapter: 'ph-plasma', tag: 'Primary (AL) amyloidosis',
+    s: 'A 64-year-old woman has **heavy proteinuria**, **a large tongue** and **thick ventricular walls with a low-voltage ECG**. A fat pad biopsy shows deposits that are **apple-green under polarised light after Congo red staining**. There is a small **lambda light chain** clone in her marrow.',
+    w: {
+      'heavy proteinuria': 'Amyloid in the glomeruli causes nephrotic syndrome.',
+      'a large tongue': 'Macroglossia is typical of AL amyloid.',
+      'thick ventricular walls with a low-voltage ECG': 'Restrictive cardiomyopathy: amyloid thickens the walls without adding muscle, so the electrical signal is small.',
+      'apple-green under polarised light after Congo red staining': 'Misfolded light chains form β-pleated sheet fibrils that bind Congo red.',
+      'lambda light chain': 'A plasma cell clone makes the light chain that misfolds; lambda more often than kappa.',
+    },
+    x: 'AL amyloidosis is deposition of monoclonal light chains as amyloid. It occurs with plasma cell dyscrasias, including multiple myeloma. Heart, kidney, tongue, nerves and gut are often involved.',
+    hy: ['AL = light chain amyloid; seen with myeloma and other plasma cell clones.'],
+    lookalikes: {
+      ph_castneph: 'Cast nephropathy is light chains blocking tubules, causing AKI, not nephrotic syndrome.',
+      ph_myeloma: 'Myeloma itself causes CRAB features from a large plasma cell burden.',
+      ph_waldenstrom: 'Waldenström makes IgM, causing hyperviscosity.',
+    },
+    vs: 'ph_castneph',
+  },
+  {
+    id: 'ph_waldenstrom', name: 'Monoclonal IgM pentamers thickening the blood', chapter: 'ph-plasma', tag: 'Waldenström macroglobulinaemia',
+    s: 'A 72-year-old man has **headaches, blurred vision and nosebleeds**, plus numbness in his feet and enlarged nodes and spleen. Fundoscopy shows **dilated, sausage-like retinal veins**. The serum M spike is **IgM**, and there are **no lytic bone lesions**.',
+    w: {
+      'headaches, blurred vision and nosebleeds': 'Hyperviscosity slows blood flow in the brain and eye, and IgM interferes with platelet function.',
+      'dilated, sausage-like retinal veins': 'Sluggish, viscous blood distends the veins.',
+      'IgM': 'IgM is a large pentamer (macroglobulin) that raises viscosity far more than IgG.',
+      'no lytic bone lesions': 'The tumour is lymphoplasmacytic lymphoma, not a plasma cell tumour that activates osteoclasts.',
+    },
+    x: 'Waldenström macroglobulinaemia is a lymphoplasmacytic lymphoma that makes monoclonal IgM. It causes hyperviscosity (headache, bleeding, blurred vision, ataxia), B symptoms, lymphadenopathy, hepatosplenomegaly and peripheral neuropathy. Marrow shows > 10% monoclonal B cells with plasma cell features and intranuclear IgM inclusions. Plasmapheresis treats hyperviscosity.',
+    hy: ['Waldenström: IgM, hyperviscosity, no CRAB bone lesions.'],
+    lookalikes: {
+      ph_myeloma: 'Multiple myeloma usually makes IgG and causes lytic lesions and hypercalcaemia.',
+      ph_mgus: 'MGUS has a small M spike and no symptoms.',
+      ph_pv: 'Polycythaemia vera causes hyperviscosity through too many red cells, not protein.',
+    },
+    vs: 'ph_myeloma',
+  },
+  {
+    id: 'ph_mgus', name: 'A small plasma cell clone without end-organ damage', chapter: 'ph-plasma', tag: 'Monoclonal gammopathy of undetermined significance',
+    s: 'A 68-year-old woman has **high total protein on routine bloods**. Electrophoresis shows **an IgG M spike of 1.2 g/dL**. **Calcium, creatinine, Hb and skeletal survey are normal**, and the marrow has **6% plasma cells**.',
+    w: {
+      'high total protein on routine bloods': 'MGUS is usually found by chance.',
+      'an IgG M spike of 1.2 g/dL': 'A monoclonal protein under 3 g/dL.',
+      'Calcium, creatinine, Hb and skeletal survey are normal': 'No CRAB features: the clone is too small to damage organs.',
+      '6% plasma cells': 'Under 10% clonal plasma cells.',
+    },
+    x: 'MGUS is a monoclonal Ig of any type with an M spike under 3 g/dL, fewer than 10% marrow plasma cells and no CRAB findings. It progresses to multiple myeloma at about 1–2% per year, so patients are followed.',
+    hy: ['MGUS → myeloma about 1–2% per year.'],
+    lookalikes: {
+      ph_myeloma: 'Multiple myeloma has > 10% plasma cells and CRAB features.',
+      ph_waldenstrom: 'Waldenström makes IgM with hyperviscosity symptoms.',
+      ph_amyloid: 'AL amyloidosis can arise from a small clone, but damages organs with light chain deposits.',
+    },
+    vs: 'ph_myeloma',
+  },
+
+  // ── Leukaemias ─────────────────────────────────────────────────────────
+  {
+    id: 'ph_all', name: 'Proliferation of TdT+ precursor B lymphoblasts', chapter: 'ph-leuk', tag: 'Acute lymphoblastic leukaemia (B-ALL)',
+    s: 'A 4-year-old **with Down syndrome** has fever, bruising and **bone pain that wakes him at night**. Blood shows many blasts that are **TdT positive and CD10 positive**. The marrow is packed with them.',
+    w: {
+      'with Down syndrome': 'Trisomy 21 raises the risk of both ALL and AML.',
+      'bone pain that wakes him at night': 'Blasts expand inside the marrow cavity, stretching the periosteum.',
+      'TdT positive and CD10 positive': 'TdT marks immature (pre-B and pre-T) lymphocytes; CD10 marks pre-B cells.',
+    },
+    x: 'ALL is most common in children (worse prognosis in adults). Marrow and blood are full of lymphoblasts that crowd out normal cells, causing anaemia, infection and bleeding. It can spread to CNS and testes, and responds well to therapy. t(12;21) carries a better prognosis, t(9;22) a worse one.',
+    hy: ['ALL: TdT+, CD10+ (pre-B), children, Down syndrome; t(12;21) good, t(9;22) bad.'],
+    lookalikes: {
+      ph_tall: 'T-cell ALL arises from precursor T cells in the thymus, with a mediastinal mass.',
+      ph_aml: 'AML blasts are myeloid: MPO positive with Auer rods.',
+      ph_cll: 'CLL is mature, small B cells in older adults.',
+    },
+    vs: 'ph_aml',
+  },
+  {
+    id: 'ph_tall', name: 'Malignant precursor T cells expanding in the thymus', chapter: 'ph-leuk', tag: 'T-cell ALL (mediastinal mass)',
+    s: 'A 15-year-old boy has **swelling of his face and arms with distended neck veins** that is worse lying flat. Chest X-ray shows **a large anterior mediastinal mass**. Blood contains blasts that are **TdT positive and express CD3 and CD7**.',
+    w: {
+      'swelling of his face and arms with distended neck veins': 'Superior vena cava–like syndrome: the mass compresses the SVC.',
+      'a large anterior mediastinal mass': 'Precursor T cells mature in the thymus, so a T-cell lymphoblastic tumour grows there.',
+      'TdT positive and express CD3 and CD7': 'Immature (TdT) T-lineage (CD3, CD7) cells.',
+    },
+    x: 'T-cell ALL/lymphoblastic lymphoma usually affects adolescent boys and presents with a mediastinal (thymic) mass, which can cause an SVC-like syndrome or airway compression.',
+    hy: ['Adolescent + anterior mediastinal mass + TdT+ blasts = T-ALL.'],
+    lookalikes: {
+      ph_all: 'B-ALL affects younger children, with CD10+ pre-B blasts and no mediastinal mass.',
+      ph_hodgkin: 'Nodular sclerosis Hodgkin lymphoma causes a mediastinal mass in young women, with RS cells.',
+      ph_atl: 'Adult T-cell lymphoma involves mature CD4+ T cells transformed by HTLV-1.',
+    },
+    vs: 'ph_hodgkin',
+  },
+  {
+    id: 'ph_cll', name: 'Mature CD5+ B cells that fail to die', chapter: 'ph-leuk', tag: 'Chronic lymphocytic leukaemia',
+    s: 'A 72-year-old man has a lymphocyte count of 40,000/mm³ found on a routine test. The cells are **small, mature B cells that are CD5, CD20 and CD23 positive**, and the smear shows **many crushed, broken cells**. He later develops **anaemia with a positive direct antiglobulin test**.',
+    w: {
+      'small, mature B cells that are CD5, CD20 and CD23 positive': 'The tumour cells accumulate because they do not die (high BCL-2), not because they divide fast; CD5 is unusual on B cells.',
+      'many crushed, broken cells': 'Smudge cells: the fragile cells burst when the smear is made ("Crushed Little Lymphocytes").',
+      'anaemia with a positive direct antiglobulin test': 'The dysregulated immune system makes autoantibodies, causing warm autoimmune haemolytic anaemia.',
+    },
+    x: 'CLL/SLL is the most common adult leukaemia, in those over 60. CD20+, CD23+, CD5+ B cells accumulate; it is often asymptomatic and slow. It is associated with smudge cells, autoimmune haemolytic anaemia and hypogammaglobulinaemia (infections). Richter transformation into DLBCL can occur.',
+    hy: ['CLL: CD5+ CD23+, smudge cells, warm AIHA, older adults.'],
+    lookalikes: {
+      ph_mantle: 'Mantle cell lymphoma is CD5+ but CD23 negative and cyclin D1 positive.',
+      ph_hcl: 'Hairy cell leukaemia has hair-like projections, TRAP+, with pancytopenia and a dry tap.',
+      ph_all: 'ALL has immature TdT+ blasts, usually in children.',
+    },
+    vs: 'ph_mantle',
+  },
+  {
+    id: 'ph_hcl', name: 'BRAF-mutant mature B cells filling marrow and red pulp', chapter: 'ph-leuk', tag: 'Hairy cell leukaemia',
+    s: 'A 52-year-old man has **a spleen reaching his pelvis** and **low counts of all cell lines**, but no enlarged nodes. **The marrow aspirate yields nothing**. Blood shows a few B cells with **fine, hair-like projections**, which stain for **tartrate-resistant acid phosphatase**.',
+    w: {
+      'a spleen reaching his pelvis': 'The tumour cells fill the splenic red pulp.',
+      'low counts of all cell lines': 'The tumour cells cause marrow fibrosis and push out normal haematopoiesis.',
+      'The marrow aspirate yields nothing': 'Dry tap: tumour cells make fibronectin that traps them in reticulin fibrosis.',
+      'fine, hair-like projections': 'Hairy cells: mature B cells with fuzzy cytoplasmic projections.',
+      'tartrate-resistant acid phosphatase': 'TRAP positive ("TRAPped in a hairy situation"); flow cytometry has mostly replaced it. BRAF V600E mutations drive the tumour.',
+    },
+    x: 'Hairy cell leukaemia is a mature B-cell tumour in adult men, with massive splenomegaly, pancytopenia, marrow fibrosis (dry tap) and little lymphadenopathy. Cells are TRAP+ and carry BRAF mutations. It responds to purine analogues (cladribine, pentostatin).',
+    hy: ['Hairy cell: TRAP+, BRAF, dry tap, splenomegaly; treat with cladribine.'],
+    lookalikes: {
+      ph_myelofib: 'Myelofibrosis also gives a dry tap and huge spleen, but from megakaryocyte TGF-β, with teardrop cells.',
+      ph_cll: 'CLL has smudge cells and lymphadenopathy, with a lymphocytosis.',
+      ph_cml: 'CML has a huge spleen with a very high white count and BCR-ABL.',
+    },
+    vs: 'ph_myelofib',
+  },
+  {
+    id: 'ph_aml', name: 'Myeloblasts with Auer rods that fail to mature', chapter: 'ph-leuk', tag: 'Acute myelogenous leukaemia (therapy-related)',
+    s: 'A 63-year-old was **treated with cyclophosphamide for lymphoma** 6 years ago. She now has fatigue, infections and bleeding. Blood shows **many large blasts containing red, needle-like rods**, which stain **myeloperoxidase positive**.',
+    w: {
+      'treated with cyclophosphamide for lymphoma': 'Alkylating chemotherapy damages DNA in marrow stem cells, causing therapy-related AML years later; radiation and benzene do the same.',
+      'many large blasts containing red, needle-like rods': 'Auer rods: crystallised primary (azurophilic) granules, which mark the blasts as myeloid.',
+      'myeloperoxidase positive': 'MPO is a myeloid enzyme absent from lymphoblasts.',
+    },
+    x: 'AML is an accumulation of myeloblasts (≥ 20% in marrow) that do not mature, causing marrow failure. Median onset is 65. Risk factors: alkylating chemotherapy, radiation, benzene, myeloproliferative disorders and Down syndrome (acute megakaryoblastic leukaemia). Very high blast counts can cause leukostasis.',
+    hy: ['AML: MPO+, Auer rods; ≥ 20% blasts (MDS has < 20%).'],
+    lookalikes: {
+      ph_apl: 'APL is AML with t(15;17), full of abnormal promyelocytes and DIC.',
+      ph_all: 'ALL blasts are lymphoid: TdT+, MPO negative, no Auer rods.',
+      ph_mds: 'Myelodysplastic syndrome has dysplasia but fewer than 20% blasts.',
+    },
+    vs: 'ph_mds',
+  },
+  {
+    id: 'ph_apl', name: 't(15;17): PML-RARα blocks promyelocyte maturation', chapter: 'ph-leuk', tag: 'Acute promyelocytic leukaemia',
+    s: 'A 38-year-old has gum bleeding, **oozing from venepuncture sites, low fibrinogen and high D-dimer**. Her marrow is full of **promyelocytes stuffed with granules and bundles of Auer rods**. She improves rapidly with **all-trans retinoic acid**.',
+    w: {
+      'oozing from venepuncture sites, low fibrinogen and high D-dimer': 'DIC: promyelocyte granules release tissue factor and other procoagulants, plus fibrinolytic activators.',
+      'promyelocytes stuffed with granules and bundles of Auer rods': 'The fusion protein PML-RARα blocks retinoic acid signalling, so cells stall at the promyelocyte stage.',
+      'all-trans retinoic acid': 'High-dose vitamin A (ATRA) and arsenic trioxide break down the fusion protein, forcing the cells to mature.',
+    },
+    x: 'APL (formerly AML M3) is caused by t(15;17), fusing PML with retinoic acid receptor α. Abnormal promyelocytes accumulate and often trigger DIC. ATRA and arsenic trioxide induce differentiation.',
+    hy: ['APL: t(15;17), DIC, Auer rods; treat with ATRA (vitamin A) and arsenic.'],
+    lookalikes: {
+      ph_aml: 'Other AML subtypes have myeloblasts and do not respond to retinoic acid.',
+      ph_dic: 'DIC from sepsis or obstetric causes has no malignant promyelocytes.',
+      ph_cml: 'CML has t(9;22) and maturing granulocytes, without DIC.',
+    },
+    vs: 'ph_aml',
+  },
+  {
+    id: 'ph_cml', name: 't(9;22) BCR-ABL: an always-on tyrosine kinase', chapter: 'ph-leuk', tag: 'Chronic myelogenous leukaemia',
+    s: 'A 55-year-old has fatigue, early satiety and **a huge spleen**. White count is 160,000/mm³ with **neutrophils at every stage of maturity plus many basophils**. **LAP score is low**. Cytogenetics shows **a shortened chromosome 22**.',
+    w: {
+      'a huge spleen': 'Myeloid cells overproduced in marrow also settle and grow in the spleen.',
+      'neutrophils at every stage of maturity plus many basophils': 'The clone still matures, so all stages (myelocytes, metamyelocytes, bands, neutrophils) appear, with basophils and eosinophils.',
+      'LAP score is low': 'Malignant neutrophils lack leucocyte alkaline phosphatase, unlike reactive ones.',
+      'a shortened chromosome 22': 'The Philadelphia chromosome, t(9;22), joins BCR to ABL; the fusion kinase is always on, driving RAS/MAPK and PI3K/AKT.',
+    },
+    x: 'CML is a myeloproliferative neoplasm defined by BCR-ABL. It causes overproduction of maturing granulocytes, basophilia and splenomegaly, and can progress to a blast crisis (AML or ALL). It responds to tyrosine kinase inhibitors such as imatinib. "Philadelphia CreaML cheese."',
+    hy: ['CML: BCR-ABL, ↓ LAP, ↑ basophils; imatinib.'],
+    lookalikes: {
+      ph_leukemoid: 'A leukemoid reaction is reactive, with a high LAP and no BCR-ABL.',
+      ph_pv: 'Polycythaemia vera is driven by JAK2 and mainly raises red cells.',
+      ph_aml: 'AML is immature blasts that do not mature.',
+    },
+    vs: 'ph_leukemoid',
+  },
+
+  // ── Myeloproliferative neoplasms ───────────────────────────────────────
+  {
+    id: 'ph_pv', name: 'JAK2 V617F: erythropoiesis without EPO', chapter: 'ph-mpn', tag: 'Polycythaemia vera',
+    s: 'A 60-year-old man has **itching after hot showers** and **burning, red-blue fingers and toes**. Hct is 62%, with high white cells and platelets. **Oxygen saturation is normal and EPO is low**. A **point mutation in a cytokine-receptor kinase** is found.',
+    w: {
+      'itching after hot showers': 'Aquagenic pruritus: basophils and mast cells from the clone release histamine.',
+      'burning, red-blue fingers and toes': 'Erythromelalgia: small clots in the vessels of the extremities from too many platelets.',
+      'Oxygen saturation is normal and EPO is low': 'The marrow is not responding to hypoxia; the high red cell mass suppresses the kidney\'s EPO by negative feedback.',
+      'point mutation in a cytokine-receptor kinase': 'JAK2 V617F keeps JAK-STAT signalling on without EPO, so red cells (plus white cells and platelets) are made in excess.',
+    },
+    x: 'Polycythaemia vera is an acquired JAK2 mutation causing excess red cells (and often white cells and platelets) with low EPO. It causes hyperviscosity and thrombosis (DVT, PE, Budd-Chiari). Treat with phlebotomy, hydroxyurea or ruxolitinib (JAK1/2 inhibitor).',
+    hy: ['PV: ↑ plasma volume, ↑↑ RBC mass, normal SaO2, ↓ EPO.'],
+    lookalikes: {
+      ph_secpoly: 'Secondary polycythaemia is an appropriate EPO response to hypoxia, with low SaO2 and high EPO.',
+      ph_inapp: 'Tumours such as renal cell carcinoma secrete EPO inappropriately, with high EPO and normal SaO2.',
+      ph_et: 'Essential thrombocythaemia raises platelets alone.',
+    },
+    vs: 'ph_secpoly',
+  },
+  {
+    id: 'ph_et', name: 'Clonal megakaryocyte proliferation (JAK2, CALR or MPL)', chapter: 'ph-mpn', tag: 'Essential thrombocythaemia',
+    s: 'A 55-year-old woman has a platelet count of **1.3 million/mm³**. She has had **a transient visual loss** and also **nosebleeds**. Hb and white count are normal, there is no iron deficiency or inflammation, and a **CALR mutation** is found.',
+    w: {
+      '1.3 million/mm³': 'Megakaryocytes in the marrow are increased and large.',
+      'a transient visual loss': 'Large numbers of activated platelets cause small-vessel thrombosis.',
+      'nosebleeds': 'Paradoxically, very high platelet counts adsorb and clear large vWF multimers (acquired vWD), and the platelets themselves work poorly.',
+      'CALR mutation': 'CALR and MPL are non-JAK drivers that still switch on JAK-STAT signalling through the thrombopoietin receptor; EPO is normal.',
+    },
+    x: 'Essential thrombocythaemia is a myeloproliferative neoplasm with massive proliferation of megakaryocytes and platelets, causing both bleeding and thrombosis; erythromelalgia may occur. JAK2 is mutated in 30–50%, and CALR or MPL in many of the rest.',
+    hy: ['ET: platelets ↑ only; JAK2 in 30–50%; CALR/MPL otherwise.'],
+    lookalikes: {
+      ph_pv: 'Polycythaemia vera raises red cell mass, with JAK2 in nearly all cases.',
+      ph_myelofib: 'Myelofibrosis has marrow fibrosis, teardrop cells and a huge spleen.',
+      ph_cml: 'CML can raise platelets too, but is BCR-ABL positive with a high white count.',
+    },
+    vs: 'ph_pv',
+  },
+  {
+    id: 'ph_myelofib', name: 'Megakaryocytes releasing TGF-β, which drives marrow fibrosis', chapter: 'ph-mpn', tag: 'Primary myelofibrosis',
+    s: 'A 68-year-old has weight loss and **a spleen reaching the iliac crest**. Hb is 8.5 g/dL, and the smear shows **teardrop red cells** with nucleated red cells. **No marrow can be aspirated**; the biopsy shows **atypical megakaryocytes amid dense reticulin and collagen**.',
+    w: {
+      'a spleen reaching the iliac crest': 'As the marrow fails, blood production moves to the spleen and liver (extramedullary haematopoiesis).',
+      'teardrop red cells': 'Red cells squeezed through fibrotic marrow are deformed into dacrocytes ("bone marrow cries because it is fibrosed").',
+      'No marrow can be aspirated': 'Dry tap: the marrow space is filled with fibrous tissue.',
+      'atypical megakaryocytes amid dense reticulin and collagen': 'Clonal megakaryocytes (JAK2, CALR or MPL) secrete TGF-β and PDGF, which stimulate fibroblasts to lay down collagen.',
+    },
+    x: 'Primary myelofibrosis is a myeloproliferative neoplasm in which atypical megakaryocyte hyperplasia releases TGF-β, activating fibroblasts and obliterating the marrow with fibrosis. It causes massive splenomegaly, anaemia, teardrop cells and a leukoerythroblastic smear.',
+    hy: ['Myelofibrosis: dry tap, teardrop cells, massive splenomegaly; JAK2 in 30–50%.'],
+    lookalikes: {
+      ph_hcl: 'Hairy cell leukaemia also causes a dry tap and huge spleen, but from TRAP+ B cells.',
+      ph_leukoerythro: 'Marrow metastasis causes a leukoerythroblastic smear, but from a cancer elsewhere.',
+      ph_aplastic: 'Aplastic anaemia has an empty, fatty marrow without fibrosis or splenomegaly.',
+    },
+    vs: 'ph_hcl',
+  },
+  {
+    id: 'ph_secpoly', name: 'Chronic hypoxia appropriately raising EPO', chapter: 'ph-mpn', tag: 'Secondary (appropriate) polycythaemia',
+    s: 'A 63-year-old man with **severe COPD and an oxygen saturation of 86%** has a haematocrit of 58%. **EPO is high**. White count and platelets are normal, and he has **no splenomegaly**.',
+    w: {
+      'severe COPD and an oxygen saturation of 86%': 'Low oxygen delivery is sensed by HIF in the kidney\'s peritubular cells.',
+      'EPO is high': 'HIF switches on EPO; the marrow responds normally by making more red cells.',
+      'no splenomegaly': 'There is no clonal disease, so only the red cell line rises.',
+    },
+    x: 'Appropriate absolute polycythaemia is a raised red cell mass driven by EPO in response to hypoxia: lung disease, cyanotic congenital heart disease, high altitude and obstructive sleep apnoea. SaO2 is low and EPO high.',
+    hy: ['Relative polycythaemia: ↓ plasma volume (dehydration, burns), normal red cell mass.'],
+    lookalikes: {
+      ph_pv: 'Polycythaemia vera is a JAK2 clone with low EPO and normal SaO2.',
+      ph_inapp: 'Inappropriate polycythaemia has high EPO from a tumour or injections, with normal SaO2.',
+      ph_ckd: 'Kidney disease usually causes the opposite: too little EPO and anaemia.',
+    },
+    vs: 'ph_inapp',
+  },
+  {
+    id: 'ph_inapp', name: 'Tumour secreting EPO without a hypoxic signal', chapter: 'ph-mpn', tag: 'Inappropriate polycythaemia (renal cell carcinoma)',
+    s: 'A 61-year-old smoker has **haematuria and flank pain**, and a haematocrit of 57%. **Oxygen saturation is 98%** but **EPO is high**. CT shows **a solid mass in the right kidney**.',
+    w: {
+      'haematuria and flank pain': 'Classic signs of renal cell carcinoma.',
+      'Oxygen saturation is 98%': 'There is no hypoxia to explain the high red cell mass.',
+      'EPO is high': 'The tumour makes EPO itself, a paraneoplastic effect.',
+      'a solid mass in the right kidney': 'Renal cell carcinoma (and hepatocellular carcinoma) can secrete EPO.',
+    },
+    x: 'Inappropriate absolute polycythaemia is a raised red cell mass with high EPO but normal oxygen saturation. Causes: EPO-secreting tumours (RCC, HCC), exogenous EPO (blood doping) and androgen supplements.',
+    hy: ['Inappropriate polycythaemia: ↑ EPO with normal SaO2 (RCC, HCC, doping, androgens).'],
+    lookalikes: {
+      ph_secpoly: 'Appropriate polycythaemia has low SaO2 driving the high EPO.',
+      ph_pv: 'Polycythaemia vera has LOW EPO and raises all three lines.',
+      ph_ckd: 'CKD causes anaemia from too little EPO.',
+    },
+    vs: 'ph_secpoly',
+  },
+
+  // ── Other neoplasms & emergencies ──────────────────────────────────────
+  {
+    id: 'ph_mds', name: 'A clonal stem cell disorder with ineffective haematopoiesis', chapter: 'ph-other', tag: 'Myelodysplastic syndrome',
+    s: 'A 74-year-old **who had radiation for a lymphoma** has pancytopenia. The marrow is cellular, with **8% blasts**, and the smear shows **neutrophils with two round lobes connected by a thin bridge, like spectacles**.',
+    w: {
+      'who had radiation for a lymphoma': 'MDS arises de novo or after radiation, benzene or chemotherapy damages stem cell DNA.',
+      '8% blasts': 'Blasts under 20% (20% or more would be AML).',
+      'neutrophils with two round lobes connected by a thin bridge, like spectacles': 'Pseudo-Pelger-Huët anomaly: bilobed ("duet") neutrophils, a sign of dysplastic maturation.',
+    },
+    x: 'Myelodysplastic syndromes are clonal stem cell disorders with ineffective haematopoiesis: the marrow is cellular, but cells die before release, so the blood is cytopenic. Blasts are < 20%. They are more common in older adults and can transform into AML. Ringed sideroblasts may be seen.',
+    hy: ['MDS: cytopenias, cellular marrow, < 20% blasts, pseudo-Pelger-Huët, risk of AML.'],
+    lookalikes: {
+      ph_aml: 'AML has 20% or more blasts.',
+      ph_aplastic: 'Aplastic anaemia has an empty, fatty marrow without dysplasia.',
+      ph_b12: 'B12 deficiency causes dysplastic-looking (megaloblastic) cells but responds to B12.',
+    },
+    vs: 'ph_aplastic',
+  },
+  {
+    id: 'ph_mast', name: 'KIT D816V: an always-on c-Kit receptor in mast cells', chapter: 'ph-other', tag: 'Systemic mastocytosis',
+    s: 'A 45-year-old has **episodes of flushing, itching and diarrhoea**, and **brown skin spots that swell and redden when rubbed**. **Serum tryptase is high**. Marrow biopsy shows clusters of spindle-shaped mast cells carrying a **KIT mutation**.',
+    w: {
+      'episodes of flushing, itching and diarrhoea': 'Mast cells release histamine, prostaglandins and other mediators.',
+      'brown skin spots that swell and redden when rubbed': 'Darier sign: rubbing degranulates the mast cells in the lesion (urticaria pigmentosa).',
+      'Serum tryptase is high': 'Tryptase is a mast cell granule enzyme that reflects mast cell burden.',
+      'KIT mutation': 'KIT D816V switches on the stem cell factor receptor tyrosine kinase without its ligand, driving clonal mast cell growth.',
+    },
+    x: 'Systemic mastocytosis is a clonal proliferation of mast cells driven by KIT D816V. It causes flushing, pruritus, diarrhoea, peptic ulcers (histamine), urticaria pigmentosa and raised tryptase.',
+    hy: ['KIT D816V → systemic mastocytosis (↑ tryptase, flushing, pruritus).'],
+    lookalikes: {
+      ph_cml: 'CML is driven by BCR-ABL, another tyrosine kinase, and raises basophils.',
+      ph_pv: 'Polycythaemia vera itches after showers, but from a JAK2 red cell clone.',
+      ph_lch: 'Langerhans cell histiocytosis is a clone of immature dendritic cells.',
+    },
+    vs: 'ph_pv',
+  },
+  {
+    id: 'ph_lch', name: 'Clonal immature Langerhans cells (S-100, CD1a, CD207)', chapter: 'ph-other', tag: 'Langerhans cell histiocytosis',
+    s: 'A 3-year-old has **a painful lump on his skull** with a **punched-out lesion on X-ray**, a scaly rash on his scalp and **recurrent ear infections with a mastoid mass**. Biopsy shows cells that are **CD1a and S-100 positive**, with **rod-shaped "tennis racket" granules** on electron microscopy.',
+    w: {
+      'a painful lump on his skull': 'Clonal Langerhans cells collect in bone and destroy it.',
+      'punched-out lesion on X-ray': 'Lytic bone lesion.',
+      'recurrent ear infections with a mastoid mass': 'The temporal bone is a classic site; disease there mimics otitis media.',
+      'CD1a and S-100 positive': 'Markers of Langerhans cells, together with CD207 (langerin).',
+      'rod-shaped "tennis racket" granules': 'Birbeck granules are characteristic of Langerhans cells.',
+    },
+    x: 'Langerhans cell histiocytosis is a group of proliferative disorders of Langerhans cells. It presents in a child with lytic bone lesions and skin rash, or recurrent otitis media with a mastoid mass. The cells are functionally immature and do not stimulate T cells well. They express S-100, CD1a and CD207 and contain Birbeck granules.',
+    hy: ['LCH: S-100, CD1a, CD207, Birbeck granules (tennis rackets).'],
+    lookalikes: {
+      ph_myeloma: 'Myeloma causes punched-out skull lesions in older adults, from plasma cells.',
+      ph_mast: 'Systemic mastocytosis is a mast cell clone with high tryptase.',
+      ph_mf: 'Mycosis fungoides is a skin T-cell lymphoma in adults.',
+    },
+    vs: 'ph_myeloma',
+  },
+  {
+    id: 'ph_tls', name: 'Massive tumour cell death releasing potassium, phosphate and nucleic acids', chapter: 'ph-other', tag: 'Tumour lysis syndrome',
+    s: 'A 10-year-old with **Burkitt lymphoma** starts chemotherapy. A day later he has muscle cramps and **peaked T waves**. Labs: potassium 6.8, **phosphate very high and calcium low**, uric acid 14 mg/dL, and his **creatinine is rising**.',
+    w: {
+      'Burkitt lymphoma': 'Fast-growing tumours with high turnover release huge amounts of cell contents when treatment kills them all at once.',
+      'peaked T waves': 'Hyperkalaemia from potassium released from dead cells.',
+      'phosphate very high and calcium low': 'Released phosphate binds calcium, forming calcium phosphate and lowering serum calcium (tetany, seizures).',
+      'creatinine is rising': 'Nucleic acids are broken down to uric acid; uric acid and calcium phosphate crystallise in the tubules, causing acute kidney injury.',
+    },
+    x: 'Tumour lysis syndrome is an oncologic emergency, usually at the start of treatment for leukaemias and lymphomas. Cell breakdown raises K+, PO4 and uric acid and lowers Ca2+ ("BreaK the CUP"). Prevent with aggressive hydration, allopurinol or rasburicase.',
+    hy: ['TLS: ↑ K, ↑ PO4, ↑ uric acid, ↓ Ca. Rasburicase breaks down uric acid; allopurinol prevents it forming.'],
+    lookalikes: {
+      ph_castneph: 'Myeloma cast nephropathy is light chains blocking tubules, without high potassium or phosphate.',
+      ph_citrate: 'Massive transfusion lowers calcium through citrate, not phosphate.',
+      ph_ironpois: 'Iron poisoning causes GI bleeding and acidosis from free radicals.',
+    },
+    vs: 'ph_castneph',
+  },
+];
