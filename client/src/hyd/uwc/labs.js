@@ -7,6 +7,7 @@
  * range; with a numeric range the flag (low | normal | high) is worked out
  * here, so it always matches the range shown.
  *
+ * Nephrology and endocrinology cases both live here.
  * Labs repeat or round out the stem. They never show a value that one of the
  * answer choices asks about (eg no serum K on a case whose table asks for it).
  * Ranges: the USMLE standard lab values where one exists.
@@ -166,6 +167,131 @@ const LABS = {
   // Tumours
   uwc_np084: [['Hemoglobin (male)', 19.2], ['WBC', 7500], ['Platelets', 250000], ['O2 saturation', 98]],
   uwc_np133: [['Calcium', 11.5], ['Creatinine', 2.8], ['Hemoglobin (male)', 9.2], ['Total protein', 9.8], ['Albumin', 3.4]],
+  // ── Endocrinology ────────────────────────────────────────────────────
+  // Thyroid
+  uwc_en418: [['TSH', 60], ['Free T4', 0.4]],
+  uwc_en389: [['TSH', 45], ['Free T4', 0.5]],
+  uwc_en233: [['TSH', 38], ['Free T4', 0.6]],
+  uwc_en362: [['Total T4', 3.2], ['Free T4', 1.2], ['TSH', 2.5]],
+  uwc_en304: [['TSH', 2.1], ['Free T4', 1.3]],
+  uwc_en254: [['Total cholesterol', 245], ['LDL', 165]],
+  uwc_en208: [['LDL', 210], ['TSH', 18], ['Free T4', 0.6]],
+  uwc_en413: [['TSH', 9.5], ['Free T4', 0.8]],
+  uwc_en394: [['TSH', 2.2], ['Free T4', 1.1]],
+  uwc_en411: [['TSH', 48], ['Free T4', 0.5], ['Prolactin (female)', 62]],
+  uwc_en268: [['Total T3', 55], ['TSH', 1.8], ['Free T4', 1.1]],
+  uwc_en340: [['TSH', 22], ['Free T4', 0.6]],
+  uwc_en256: [['TSH', 0.02], ['Free T4', 1.7]],
+  uwc_en262: [['TSH', 0.05]],
+  uwc_en240: [['TSH', 5.8], ['Free T4', 2.6], ['Total T3', 260]],
+  uwc_en331: [['TSH', 0.01], ['Free T4', 3.8], ['Total T3', 350]],
+  uwc_en215: [['TSH', 0.01], ['Free T4', 3.2]],
+  uwc_en317: [['TSH', 0.01], ['Free T4', 3.5]],
+  uwc_en339: [['TSH', 0.01], ['Free T4', 4.1]],
+  uwc_en291: [['TSH', 0.01], ['Total T3', 290]],
+  uwc_en367: [['ESR', 90], ['TSH', 0.02], ['Free T4', 2.6]],
+  uwc_en379: [['ESR', 75], ['TSH', 0.03], ['Free T4', 2.4]],
+  uwc_en415: [['TSH', 0.05], ['Free T4', 2.3]],
+  uwc_en325: [['TSH', 6.5], ['Free T4', 3.0]],
+  uwc_en403: [['Calcitonin', 850], ['Calcium', 9.6]],
+  uwc_en251: [['Calcitonin', 420], ['Calcium', 9.8]],
+  uwc_en363: [['Calcitonin', 600]],
+  uwc_en209: [['Plasma metanephrines', 480, 'high', 'Many times the upper limit: a catecholamine-secreting tumour']],
+  uwc_en274: [['Glucose (fasting)', 118], ['Plasma metanephrines', 520, 'high', 'Many times the upper limit']],
+  uwc_en387: [['Gastrin', 1200]],
+  // Pituitary
+  uwc_en282: [['Prolactin (female)', 180], ['TSH', 2.0]],
+  uwc_en297: [['Prolactin (female)', 95]],
+  uwc_en315: [['Prolactin (male)', 400]],
+  uwc_en396: [['Prolactin (female)', 120], ['Oestradiol', 15, 'low', 'Postmenopausal range in a 30-year-old']],
+  uwc_en236: [['Sodium', 131], ['Glucose (fasting)', 62], ['Free T4', 0.6], ['TSH', 0.8], ['Cortisol (8 am)', 2]],
+  uwc_en300: [['Sodium', 130], ['Glucose (random)', 65], ['Cortisol (8 am)', 2.1]],
+  uwc_en229: [['TSH', 0.2], ['Free T4', 0.6], ['Cortisol (8 am)', 3], ['LH', 0.5, 'low', 'Low for an adult man']],
+  uwc_en234: [['Sodium', 149], ['Serum osmolality', 305], ['Urine osmolality', 110, 'low', 'Dilute urine while the blood is concentrated']],
+  uwc_en271: [['Sodium', 126], ['Serum osmolality', 262],
+    ['Urine osmolality', 520, 'high', 'Should be under 100 when the blood is this dilute'],
+    ['Urine sodium', 60, 'high', 'Over 40 despite low serum sodium']],
+  uwc_en327: [['Sodium', 122], ['Serum osmolality', 255], ['Urine osmolality', 450, 'high', 'Inappropriately concentrated for the low serum osmolality']],
+  uwc_en346: [['IGF-1', 780, 'high', 'About 3 times the upper limit for his age'], ['Glucose (fasting)', 128]],
+  // Adrenal
+  uwc_en237: [['Glucose (fasting)', 58], ['Cortisol (8 am)', 2], ['ACTH', 450]],
+  uwc_en287: [['Sodium', 129], ['Potassium', 5.9], ['Glucose (fasting)', 64]],
+  uwc_en221: [['Sodium', 128], ['Potassium', 6.0], ['Glucose (random)', 55]],
+  uwc_en306: [['Sodium', 131], ['Glucose (random)', 62]],
+  uwc_en266: [['Glucose (fasting)', 135], ['Potassium', 3.6]],
+  uwc_en385: [['Cortisol (8 am)', 32], ['ACTH', 50], ['Glucose (fasting)', 120]],
+  uwc_en308: [['Potassium', 2.4], ['Bicarbonate', 33], ['Glucose (random)', 160]],
+  uwc_en307: [['Potassium', 2.6], ['Bicarbonate', 34],
+    ['Plasma renin activity', 0.2, 'low', 'Suppressed by volume expansion'],
+    ['Aldosterone', 2, 'low', 'Low: aldosterone is not the cause']],
+  uwc_en349: [['Plasma renin activity', 0.2, 'low', 'Suppressed by volume expansion'],
+    ['Aldosterone', 38, 'high', 'High despite low renin: autonomous secretion']],
+  uwc_en381: [['Potassium', 2.8], ['Bicarbonate', 32],
+    ['Plasma renin activity', 0.1, 'low', 'Very low: suppressed by volume expansion'],
+    ['Aldosterone', 35, 'high', 'High despite low renin']],
+  uwc_en231: [['17-hydroxyprogesterone', 4500, 'high', 'Many times the upper limit'], ['Sodium', 138], ['Potassium', 4.3]],
+  uwc_en245: [['Sodium', 124], ['Potassium', 7.0], ['Glucose (newborn)', 38]],
+  uwc_en232: [['17-hydroxyprogesterone', 2600, 'high', 'Still high: ACTH is not suppressed enough']],
+  uwc_en316: [['Potassium', 3.0], ['Bicarbonate', 31], ['Plasma renin activity', 0.2, 'low', 'Suppressed by volume expansion']],
+  uwc_en414: [['Potassium', 2.9], ['Testosterone (male)', 20], ['Plasma renin activity', 0.2, 'low', 'Suppressed by volume expansion']],
+  uwc_en374: [['17-hydroxyprogesterone', 900, 'high', 'Above the normal morning level'], ['Sodium', 139], ['Potassium', 4.2], ['Testosterone (female)', 95]],
+  // Diabetes
+  uwc_en395: [['Glucose (random)', 520], ['pH', 7.12], ['Bicarbonate', 8], ['Anion gap', 28], ['Potassium', 5.6]],
+  uwc_en321: [['Glucose (fasting)', 190], ['HbA1c', 9.4]],
+  uwc_en210: [['Glucose (fasting)', 118], ['HbA1c', 6.3]],
+  uwc_en220: [['Glucose (fasting)', 180], ['HbA1c', 4.0, 'low', 'Far lower than a fasting glucose of 180 would predict'], ['Hemoglobin (male)', 12.4], ['MCV', 66]],
+  uwc_en228: [['LDL', 160], ['HbA1c', 7.6]],
+  uwc_en213: [['HbA1c', 7.4], ['LDL', 145]],
+  uwc_en216: [['HbA1c', 9.0]],
+  uwc_en407: [['Glucose (fasting)', 230], ['HbA1c', 10.2]],
+  uwc_en249: [['Glucose (random)', 560], ['pH', 7.10], ['Bicarbonate', 9], ['Anion gap', 26]],
+  uwc_en227: [['Glucose (random)', 45], ['HbA1c', 6.8]],
+  uwc_en279: [['Glucose (fasting)', 92], ['Glucose (2-h OGTT)', 240]],
+  uwc_en324: [['Glucose (fasting)', 210], ['HbA1c', 8.8]],
+  uwc_en354: [['Triglycerides', 260], ['HDL', 32], ['Glucose (fasting)', 142], ['HbA1c', 7.0]],
+  uwc_en357: [['Glucose (newborn)', 28]],
+  uwc_en356: [['Glucose (fasting)', 98], ['Glucose (2 h after meal)', 260], ['HbA1c', 8.6]],
+  uwc_en239: [['HbA1c', 7.9], ['Glucose (fasting)', 150]],
+  uwc_en277: [['Glucose (fasting)', 165], ['HbA1c', 7.8]],
+  uwc_en290: [['Glucose (random)', 48], ['C-peptide', 6.0]],
+  uwc_en390: [['Glucose (random)', 35], ['Creatinine', 1.6]],
+  uwc_en281: [['HbA1c', 8.0]],
+  uwc_en283: [['Urine albumin:creatinine', 450], ['Creatinine', 1.7]],
+  uwc_en397: [['HbA1c', 7.6]],
+  uwc_en377: [['ALT', 85], ['AST', 60], ['HbA1c', 7.9]],
+  uwc_en263: [['Glucose (random)', 38], ['C-peptide', 5.5], ['Insulin (during low glucose)', 40, 'high', 'Should be suppressed when glucose is this low']],
+  uwc_en320: [['Glucose (newborn)', 30], ['Insulin (during low glucose)', 25, 'high', 'Should be suppressed when glucose is this low']],
+  uwc_en399: [['Creatinine', 2.4], ['HbA1c', 6.4]],
+  uwc_en332: [['Glucose (random)', 42]],
+  uwc_en404: [['Glucose (random)', 600], ['pH', 7.08], ['Bicarbonate', 7], ['Anion gap', 30]],
+  uwc_en323: [['Glucose (random)', 230], ['HbA1c', 5.2]],
+  // Calcium and bone
+  uwc_en243: [['Calcium', 12.4], ['PTH', 5], ['Phosphate', 4.8], ['Calcitriol (1,25-(OH)2 D)', 110, 'high', 'Above 72: active vitamin D is driving gut calcium absorption']],
+  uwc_en258: [['Calcium', 6.9], ['PTH', 4], ['Phosphate', 5.6], ['Magnesium', 1.8]],
+  uwc_en309: [['Calcium', 9.4], ['PTH', 45], ['Phosphate', 2.2]],
+  uwc_en312: [['Calcium', 11.2], ['PTH', 120], ['Phosphate', 2.3]],
+  uwc_en337: [['Calcium', 11.8], ['Phosphate', 2.2], ['PTH', 110]],
+  uwc_en400: [['Calcium', 9.3], ['Glucose (fasting)', 118]],
+  uwc_en380: [['Calcium', 10.1], ['PTH', 8], ['TSH', 0.01], ['Free T4', 3.0]],
+  uwc_en420: [['Calcium', 6.2], ['Phosphate', 7.5], ['PTH', 3]],
+  uwc_en322: [['Testosterone (male)', 15]],
+  // Sex hormones
+  uwc_en296: [['Hematocrit (male)', 56], ['HDL', 25]],
+  uwc_en241: [['Testosterone (male)', 650]],
+  uwc_en305: [['Testosterone (male)', 520], ['LH', 5, 'normal', 'Within the adult male range'], ['FSH', 28, 'high', 'High: no inhibin feedback from Sertoli cells']],
+  uwc_en329: [['Beta-hCG (male)', 25000], ['Oestradiol', 85, 'high', 'High for a man (normal under about 40)']],
+  uwc_en361: [['Testosterone (female)', 95]],
+  uwc_en393: [['Testosterone (male)', 60], ['LH', 0.4, 'low', 'Low for a 17-year-old'], ['FSH', 0.6, 'low', 'Low for a 17-year-old']],
+  // Lipids and metabolism
+  uwc_en250: [['Triglycerides', 2400], ['Total cholesterol', 320]],
+  uwc_en270: [['Triglycerides', 2100]],
+  uwc_en276: [['LDL', 165], ['Creatine kinase', 70]],
+  uwc_en293: [['LDL', 190], ['Triglycerides', 450], ['HDL', 38]],
+  uwc_en366: [['LDL', 145]],
+  uwc_en406: [['LDL', 340], ['Total cholesterol', 420]],
+  uwc_en328: [['Total cholesterol', 350], ['Triglycerides', 380]],
+  uwc_en386: [['Homocysteine', 150]],
+  uwc_en242: [['Platelets', 85000], ['Hemoglobin (child)', 9.5]],
 };
 
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : n);
@@ -186,7 +312,7 @@ export function labsFor(id) {
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {
-    const ref = REF[name];
+    const ref = REF[name] || EXTRA[name];
     if (!ref) throw new Error(`labs: no reference range for "${name}" (${id})`);
     return {
       name, value: fmt(value), unit: ref.u, range: rangeText(ref), ctx: !ref.r,
@@ -210,14 +336,45 @@ const EXTRA = {
   'MCV': { u: 'fL', r: [80, 100] },
   'Reticulocytes': { u: '%', r: [0.5, 1.5] },
   'PaO2': { u: 'mm Hg', r: [75, 105] },
+  'ESR': { u: 'mm/h', r: [0, 20] },
+  'Free T4': { u: 'ng/dL', r: [0.9, 1.7] },
+  'Total T4': { u: 'μg/dL', r: [5, 12] },
+  'Total T3': { u: 'ng/dL', r: [100, 200] },
+  'Cortisol (8 am)': { u: 'μg/dL', r: [5, 23] },
+  'ACTH': { u: 'pg/mL', r: [9, 52] },
+  'Prolactin (female)': { u: 'ng/mL', r: [null, 24], t: '< 25' },
+  'Prolactin (male)': { u: 'ng/mL', r: [null, 16], t: '< 17' },
+  'C-peptide': { u: 'ng/mL', r: [0.8, 3.1] },
+  'Testosterone (male)': { u: 'ng/dL', r: [300, 1000] },
+  'Testosterone (female)': { u: 'ng/dL', r: [15, 70] },
+  'Beta-hCG (male)': { u: 'mIU/mL', r: [null, 4], t: '< 5' },
+  'Gastrin': { u: 'pg/mL', r: [null, 99], t: '< 100' },
+  'Calcitonin': { u: 'pg/mL', r: [null, 9], t: '< 10' },
+  'Glucose (random)': { u: 'mg/dL', r: [70, 139] },
+  'Glucose (2-h OGTT)': { u: 'mg/dL', r: [null, 139], t: '< 140' },
+  'Glucose (2 h after meal)': { u: 'mg/dL', r: [null, 179], t: '< 180' },
+  'Glucose (newborn)': { u: 'mg/dL', r: [45, null], t: '> 45' },
+  'LDL': { u: 'mg/dL', r: [null, 129], t: '< 130' },
+  'HDL': { u: 'mg/dL', r: [40, null], t: '> 40' },
+  'Homocysteine': { u: 'μmol/L', r: [null, 14], t: '< 15' },
+  // Read in context: each use gives its flag and a note.
+  'Insulin (during low glucose)': { u: 'μU/mL', t: '< 3 when glucose is low' },
+  '17-hydroxyprogesterone': { u: 'ng/dL', t: '< 200 (morning)' },
+  'IGF-1': { u: 'ng/mL', t: 'varies with age' },
+  'Plasma metanephrines': { u: 'pg/mL', t: '< 60' },
+  'LH': { u: 'mIU/mL', t: 'varies with age and sex' },
+  'FSH': { u: 'mIU/mL', t: 'varies with age and sex' },
+  'Oestradiol': { u: 'pg/mL', t: 'varies with the cycle' },
 };
 const GROUPS = [
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
   ['Kidney', ['BUN', 'Creatinine', 'Creatinine (child)', 'BUN:creatinine', 'Uric acid']],
   ['Blood gas', ['pH', 'PaCO2', 'PaO2', 'O2 saturation', 'Lactate']],
-  ['Metabolic & liver', ['Glucose (fasting)', 'HbA1c', 'Albumin', 'Total protein', 'Total cholesterol', 'Triglycerides', 'AST', 'ALT', 'Alkaline phosphatase', 'Total bilirubin', 'LDH', 'Creatine kinase']],
-  ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'TSH', 'Plasma renin activity', 'Aldosterone']],
-  ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT']],
+  ['Metabolic & liver', ['Glucose (fasting)', 'Glucose (random)', 'Glucose (2-h OGTT)', 'Glucose (2 h after meal)', 'Glucose (newborn)', 'HbA1c', 'C-peptide', 'Insulin (during low glucose)', 'LDL', 'HDL', 'Homocysteine', 'Albumin', 'Total protein', 'Total cholesterol', 'Triglycerides', 'AST', 'ALT', 'Alkaline phosphatase', 'Total bilirubin', 'LDH', 'Creatine kinase']],
+  ['Thyroid', ['TSH', 'Free T4', 'Total T4', 'Total T3', 'Calcitonin']],
+  ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'Cortisol (8 am)', 'ACTH', '17-hydroxyprogesterone', 'Plasma renin activity', 'Aldosterone', 'Plasma metanephrines', 'Prolactin (female)', 'Prolactin (male)', 'IGF-1', 'Gastrin']],
+  ['Sex hormones', ['LH', 'FSH', 'Oestradiol', 'Testosterone (male)', 'Testosterone (female)', 'Beta-hCG (male)']],
+  ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'ESR']],
   ['Immunology', ['C3', 'C4', 'ASO titre']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],
 ];
@@ -231,7 +388,7 @@ export const ALL_LABS = GROUPS.map(([group, names]) => ({
 }));
 {
   const listed = new Set(GROUPS.flatMap(([, n]) => n));
-  for (const n of Object.keys(REF)) if (!listed.has(n)) throw new Error(`labs: "${n}" is in no group`);
+  for (const n of [...Object.keys(REF), ...Object.keys(EXTRA)]) if (!listed.has(n)) throw new Error(`labs: "${n}" is in no group`);
 }
 
 export const LAB_CASE_IDS = Object.keys(LABS);

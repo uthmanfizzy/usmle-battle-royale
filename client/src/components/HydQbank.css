@@ -422,6 +422,33 @@
   --hq-violet-rgb: 255, 159, 67;
 }
 
+/* Endocrinology: violet. */
+.hq-screen--uwc-endo {
+  --hq-bg: #0e0718;
+  --hq-card: #1e1033;
+  --hq-card-2: #26143f;
+  --hq-line: rgba(196, 167, 255, 0.18);
+  --hq-text: #f5efff;
+  --hq-dim: #c2b2e0;
+  --hq-cyan: #b794ff;
+  --hq-cyan-2: #d9c7ff;
+  --hq-pink: #ff7ac6;
+  --hq-gold: #ffd166;
+  --hq-violet: #8b5cf6;
+  --hq-deep: #150a25;
+  --hq-track: #2f1b4d;
+  --hq-knob: #3c2360;
+  --hq-pop: #2d1850;
+  --hq-on-cyan: #1a0b33;
+  --hq-text-2: #ece3ff;
+  --hq-bg-rgb: 14, 7, 24;
+  --hq-card-rgb: 30, 16, 51;
+  --hq-deep-rgb: 21, 10, 37;
+  --hq-cyan-rgb: 183, 148, 255;
+  --hq-pink-rgb: 255, 122, 198;
+  --hq-violet-rgb: 139, 92, 246;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
