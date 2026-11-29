@@ -13,6 +13,8 @@
  *   s       stem with **highlighted clues**    w  { clue: why it happens }
  *   a       the correct choice                 wrong { choice: why it is ruled out } (4)
  *   x       one or two plain sentences         hy 1-2 Step 1 points
+ *   cols    optional: column headers for an up/down table; then every
+ *           choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑')
  *
  * Run tools/uwc-check.mjs after editing.
  */
@@ -36,4 +38,6 @@ export const UWC_NEPHRO_CHAPTERS = [
 
 export const UWC_NEPHRO_CASES = [...glomerular, ...injury, ...acidWater, ...systems];
 // `name` is what the results list shows; the answer is the most useful label.
-export const UWC_NEPHRO_BY_ID = Object.fromEntries(UWC_NEPHRO_CASES.map(c => [c.id, { ...c, name: c.a }]));
+// Table questions read as 'Serum osm ↓ · Urine osm ↑ · Urine Na ↑'.
+const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
+export const UWC_NEPHRO_BY_ID = Object.fromEntries(UWC_NEPHRO_CASES.map(c => [c.id, { ...c, name: nameFor(c) }]));

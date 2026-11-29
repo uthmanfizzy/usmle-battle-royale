@@ -163,6 +163,11 @@ function choicesOf(c) {
   return { correct: c.id, items: [c.id, ...Object.keys(c.lookalikes)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : c.lookalikes[id] })) };
 }
 const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
+// Table questions (UW Concise "up or down" choices): the case has `cols`, and
+// each choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑').
+const cellsOf = (key) => String(key).split(' | ');
+const tableText = (c, key) => c.cols.map((h, i) => `${h} ${cellsOf(key)[i] ?? ''}`).join(' · ');
+const cellTone = (v) => (/↑/.test(v) ? ' is-up' : /↓/.test(v) ? ' is-down' : '');
 const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
@@ -654,7 +659,14 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {done
             ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>
             : <p className="hq-ask">{c.ask || bank.ask}</p>}
-          <div className="hq-options">
+          <div className={`hq-options${c.cols ? ' hq-options--table' : ''}`} style={c.cols ? { '--cols': c.cols.length } : undefined}>
+            {c.cols && (
+              <div className="hq-table-head" aria-hidden="true">
+                <span />
+                {c.cols.map(h => <span key={h}>{h}</span>)}
+                <span />
+              </div>
+            )}
             {choices.map(({ key: id, label }, i) => {
               const state = !done ? '' : id === correct ? ' is-right' : id === pick ? ' is-wrong' : ' is-dim';
               const canWhy = done && id !== correct && !!whyOf(id);
@@ -669,7 +681,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                   aria-expanded={canWhy ? why === id : undefined}
                 >
                   <span className="hq-opt-l">{'ABCDE'[i]}</span>
-                  <span className="hq-opt-t">{label}</span>
+                  {c.cols
+                    ? cellsOf(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${c.cols[j]} ${v}`}>{v}</span>)
+                    : <span className="hq-opt-t">{label}</span>}
                   {done && id === correct && <span className="hq-opt-m" aria-hidden="true">✓</span>}
                   {done && id === pick && !right && <span className="hq-opt-m" aria-hidden="true">✕</span>}
                   {canWhy && id !== pick && <span className="hq-opt-q" aria-hidden="true">?</span>}
@@ -681,7 +695,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {done && why != null && (
             <div className="hq-why" role="dialog" aria-label="Why this choice is ruled out" key={why}>
               <div className="hq-pop-head">
-                <span>🚫 Why not {choices.find(o => o.key === why)?.label}</span>
+                <span>🚫 Why not {c.cols ? `choice ${'ABCDE'[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
                 <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
               </div>
               <p>{whyOf(why)}</p>
@@ -696,7 +710,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <span className="hq-verdict-icon" aria-hidden="true">{right ? '✓' : timedOut ? '⏱' : '✕'}</span>
               <div>
                 <small>{right ? 'Correct' : timedOut ? 'Time’s up: the answer is' : 'Not quite: the answer is'}</small>
-                <strong>{c.name || c.a}</strong>
+                <strong>{c.cols ? tableText(c, c.a) : (c.name || c.a)}</strong>
               </div>
               <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
             </div>
@@ -718,7 +732,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
             {!right && !timedOut && pick !== vsId && whyOf(pick) && (
               <div className="hq-vs hq-vs--picked">
-                <span className="hq-vs-tag">Why not {choices.find(o => o.key === pick)?.label}</span>
+                <span className="hq-vs-tag">Why not {c.cols ? `choice ${'ABCDE'[choices.findIndex(o => o.key === pick)]} (your answer)` : choices.find(o => o.key === pick)?.label}</span>
                 <p>{whyOf(pick)}</p>
               </div>
             )}

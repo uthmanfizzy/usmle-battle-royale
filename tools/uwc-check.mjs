@@ -33,6 +33,11 @@ for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
       if (k === c.a) at('a wrong choice equals the answer');
       if (!/[.!?]$/.test(v || '')) at(`why-not for "${k}" is not a full sentence`);
     }
+    if (c.cols) {
+      const all = [c.a, ...Object.keys(c.wrong || {})];
+      for (const k of all) if (k.split(' | ').length !== c.cols.length) at(`table choice "${k}" needs ${c.cols.length} cells`);
+      if (new Set(all).size !== all.length) at('two table choices are identical');
+    }
     if (c.x.length > 420 || !/[.!?]$/.test(c.x)) at('x must be a short full-sentence explanation');
     if (!Array.isArray(c.hy) || c.hy.length < 1 || c.hy.length > 2) at('needs 1-2 hy points');
     for (const h of c.hy || []) if (!/[.!?]$/.test(h)) at(`hy not a full sentence: ${h.slice(0, 40)}`);

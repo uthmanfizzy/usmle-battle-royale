@@ -441,3 +441,25 @@
 .hq-why p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--hq-text-2); }
 @keyframes hq-why-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hq-opt-q, .hq-why { animation: none; } }
+
+/* Table questions: "up or down" choices as rows under column headers. */
+.hq-options--table { grid-template-columns: 1fr; gap: 8px; }
+.hq-table-head, .hq-options--table .hq-opt {
+  display: grid; align-items: center; column-gap: 8px;
+  grid-template-columns: 30px repeat(var(--cols), minmax(0, 1fr)) 26px;
+}
+.hq-table-head { padding: 0 14px; }
+.hq-table-head span { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hq-dim); text-align: center; line-height: 1.2; }
+.hq-options--table .hq-opt { padding-top: 10px; padding-bottom: 10px; }
+.hq-options--table .hq-opt > .hq-opt-m, .hq-options--table .hq-opt > .hq-opt-q { grid-column: -2; justify-self: end; }
+.hq-tcell { text-align: center; font-weight: 900; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.hq-tcell.is-up { color: var(--hq-cyan-2); }
+.hq-tcell.is-down { color: var(--hq-pink); }
+.hq-opt.is-right .hq-tcell { color: var(--hq-good); }
+.hq-opt.is-wrong .hq-tcell { color: var(--hq-bad); }
+@media (max-width: 520px) {
+  .hq-table-head, .hq-options--table .hq-opt { column-gap: 4px; grid-template-columns: 26px repeat(var(--cols), minmax(0, 1fr)) 20px; }
+  .hq-table-head { padding: 0 10px; }
+  .hq-table-head span { font-size: 0.6rem; }
+  .hq-tcell { font-size: 1rem; }
+}
