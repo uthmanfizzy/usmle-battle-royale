@@ -13,6 +13,7 @@ import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../hyd/endo/endoCases';
 import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
 import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCases';
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
+import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -33,7 +34,9 @@ import './HydQbank.css';
  * Setup: subject (Biochemistry open, the rest coming), wards (chapters), how
  * many questions this cycle, and whether to skip the ones done today.
  * Run: a condensed HY vignette, 40 s to tap a diagnosis (tapping IS the
- * answer), then 30 s with the explanation before it moves on by itself.
+ * answer), then the explanation, which stays until the student moves on:
+ * tapping a self-rating saves it AND moves on, or Submit moves on unrated.
+ * Nothing moves on by itself.
  * After answering, the highlighted clues in the stem open a small pop-up
  * saying why each one happens. Pause freezes both clocks.
  *
@@ -48,7 +51,6 @@ import './HydQbank.css';
 
 const SIZES = [5, 10, 20, 40];
 const ANSWER_S = 40;
-const READ_S = 30;
 
 // Subjects. Only Biochemistry has cases so far; the rest show as "soon".
 const SUBJECTS = [
@@ -80,8 +82,8 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...PN_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...PN_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
 const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology' };
 
@@ -111,6 +113,7 @@ export const BANKS = {
       { id: 'heme', name: 'Heme & Onc', icon: '🩸', open: true },
       { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
       { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
+      { id: 'renal', name: 'Renal', icon: '🫘', open: true },
     ],
     data: {
       general: { cases: PATHO_CASES, chapters: PATHO_CHAPTERS },
@@ -120,6 +123,7 @@ export const BANKS = {
       heme: { cases: PH_CASES, chapters: PH_CHAPTERS },
       immuno: { cases: PI_CASES, chapters: PI_CHAPTERS },
       psych: { cases: PP_CASES, chapters: PP_CHAPTERS },
+      renal: { cases: PN_CASES, chapters: PN_CHAPTERS },
     },
     kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
     blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',
@@ -458,8 +462,8 @@ function Stem({ text, notes, live, open, setOpen }) {
 }
 
 /**
- * The six self-ratings under an explanation. Picking one saves it; it does
- * not move on (the 30 s read clock and the Next button still do that).
+ * The six self-ratings under an explanation. Picking one saves it and moves
+ * on to the next question: the rating is the submit button.
  */
 function RatingBar({ current, onRate, problem }) {
   return (
@@ -495,6 +499,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [left, setLeft] = useState(ANSWER_S);
   const remaining = useRef(ANSWER_S * 1000);
   const expRef = useRef(null);
+  const moved = useRef(false);                  // one advance per question
   const done = pick !== null;
   const timedOut = pick === 'timeout';
   const right = pick === c.id;
@@ -506,15 +511,25 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   function choose(id) {
     if (done || paused) return;
     setPick(id);
-    remaining.current = READ_S * 1000;
-    setLeft(READ_S);
     onAnswer(c.id, id === c.id);
   }
 
-  // One clock: 40 s to answer, then 30 s of explanation before moving on.
-  // Frozen while paused, and while a clue pop-up is being read.
+  // Moving on: Submit, Enter, or a rating. Never by itself.
+  function advance() {
+    if (!done || moved.current) return;
+    moved.current = true;
+    onNext();
+  }
+  function rateAndAdvance(r) {
+    if (!done || moved.current) return;
+    onRate(c.id, r);
+    advance();
+  }
+
+  // The clock only times the answer (40 s); once answered it stops, and the
+  // explanation stays until the student moves on. Frozen while paused.
   const live = useRef({});
-  live.current = { done, paused, open, choose, onNext };
+  live.current = { done, paused, choose };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
@@ -522,7 +537,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       const now = performance.now();
       const dt = now - last; last = now;
       const L = live.current;
-      if (L.paused || (L.done && L.open != null)) return;
+      if (L.done) { clearInterval(t); return; }
+      if (L.paused) return;
       remaining.current = Math.max(0, remaining.current - dt);
       const s = Math.ceil(remaining.current / 1000);
       if (s !== shown) {
@@ -532,10 +548,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       } else {
         setLeft(remaining.current / 1000);
       }
-      if (remaining.current <= 0) {
-        if (!L.done) { hydSfx.timeUp(); L.choose('timeout'); shown = READ_S; }
-        else { clearInterval(t); L.onNext(); }
-      }
+      if (remaining.current <= 0) { clearInterval(t); hydSfx.timeUp(); L.choose('timeout'); }
     }, 100);
     return () => clearInterval(t);
   }, []);
@@ -555,7 +568,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       if (paused) return;
       const i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
       if (!done && i >= 0 && options[i]) { e.preventDefault(); choose(options[i]); }
-      else if (done && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); onNext(); }
+      else if (done && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); advance(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -571,7 +584,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           <span className="hq-hud-count">Q <b>{index + 1}</b> / {total}{done ? <em> · reading</em> : null}</span>
           <span className="hq-bar"><i style={{ width: `${pct}%` }} /></span>
         </div>
-        <Clock left={left} total={done ? READ_S : ANSWER_S} label={done ? 'Time to read' : 'Time to answer'} />
+        <Clock left={left} total={ANSWER_S} label={done ? 'Answered' : 'Time to answer'} />
         <span className={`hq-streak${streak >= 2 ? ' is-hot' : ''}`} key={`s${streak}`} title="Streak">🔥 {streak}</span>
         <span className="hq-score" title="Correct">✓ {score}</span>
         <button type="button" className={`hq-pause${paused ? ' is-on' : ''}`} onClick={() => setPaused(p => !p)} aria-pressed={paused} title="Pause (P)">
@@ -646,11 +659,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </div>
             )}
 
-            {canRate && <RatingBar current={rating} onRate={(r) => onRate(c.id, r)} problem={ratingProblem} />}
+            {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} />}
 
-            <button type="button" className="hq-next" onClick={onNext}>
-              <span>{index + 1 < total ? 'Next question →' : 'See results ★'}</span>
-              <small className="hq-next-in">{open != null ? 'paused while reading' : `auto in ${Math.ceil(left)}s`}</small>
+            <button type="button" className="hq-next" onClick={advance}>
+              <span>{index + 1 < total ? 'Submit · next question →' : 'Submit · see results ★'}</span>
+              <small className="hq-next-in">{canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
             </button>
           </section>
         )}
