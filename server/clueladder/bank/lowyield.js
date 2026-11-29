@@ -43,4 +43,21 @@ module.exports = new Set([
   'Richter transformation',
   'Relative polycythemia',
   'Systemic mastocytosis',
+
+  // Gastrointestinal
+  'H-type tracheoesophageal fistula',
+  'Spigelian hernia',
+  'Nutcracker syndrome',
+  'Sialadenitis',
+  'Corrosive esophagitis',
+  'Gastrointestinal stromal tumor',
+  'Hyperplastic polyp',
+  'Juvenile polyposis syndrome',
+  'MUTYH-associated polyposis',
+  'Proctitis',
+  'Hepatic angiosarcoma',
+  'Liver metastases',
+  'Crigler-Najjar syndrome type II',
+  'Rotor syndrome',
+  'Secondary biliary cirrhosis',
 ]);

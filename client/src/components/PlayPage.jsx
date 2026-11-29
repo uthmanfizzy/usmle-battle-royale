@@ -85,7 +85,7 @@ const GAME_MODES = [
     accent: '245, 185, 63',
     tagline: 'Vague to obvious',
     facts: ['Six clues a case', 'Wrong guess = next clue', 'Fewest attempts wins'],
-    longDescription: 'Each case opens with a brief, vague history. Guess the diagnosis — every wrong guess unlocks a sharper clue. Whoever names it in the fewest attempts wins. Reproductive and Hematology, every disease in First Aid, with a study note after each case.',
+    longDescription: 'Each case opens with a brief, vague history. Guess the diagnosis — every wrong guess unlocks a sharper clue. Whoever names it in the fewest attempts wins. Reproductive, Hematology and Gastrointestinal, every disease in First Aid, with a study note after each case.',
     supportsSolo: false,
   },
   {
