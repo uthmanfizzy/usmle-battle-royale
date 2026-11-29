@@ -60,4 +60,10 @@ module.exports = new Set([
   'Crigler-Najjar syndrome type II',
   'Rotor syndrome',
   'Secondary biliary cirrhosis',
+
+  // Immunology
+  'IL-12 receptor deficiency',
+  'IPEX syndrome',
+  'Bare lymphocyte syndrome',
+  'Arthus reaction',
 ]);
