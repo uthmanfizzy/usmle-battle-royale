@@ -1,0 +1,337 @@
+/**
+ * HY Diseases · Gastrointestinal — the mouth and salivary glands, and the
+ * oesophagus. Case format: see hyd/immuno/immunoCases.js. Original wording.
+ */
+export default [
+  // ── Mouth and salivary glands ──────────────────────────────────────────
+  {
+    id: 'gi_aphthous', name: 'Recurrent aphthous stomatitis', chapter: 'oral', tag: 'Canker sores',
+    s: 'A 24-year-old woman with **chronic diarrhoea and iron deficiency** keeps getting **painful, shallow, round mouth ulcers with a yellowish base and red rim**. Anti-tissue transglutaminase antibodies are positive.',
+    w: {
+      'chronic diarrhoea and iron deficiency': 'Malabsorption points to coeliac disease, one of the conditions linked to recurrent mouth ulcers.',
+      'painful, shallow, round mouth ulcers with a yellowish base and red rim': 'This is the classic look of canker sores, covered by a yellowish exudate.',
+    },
+    x: 'Aphthous ulcers (canker sores) are common, painful, shallow, round to oval oral ulcers covered with yellowish exudate. Recurrent aphthous stomatitis is associated with coeliac disease, IBD, SLE, Behcet syndrome and HIV infection.',
+    hy: ['Aphthous ulcers: painful, shallow, round ulcers with yellow exudate; recurrent ones associated with coeliac disease, IBD, SLE, Behcet syndrome, HIV.'],
+    lookalikes: {
+      gi_oral_scc: 'Oral squamous cell carcinoma is a NON-healing ulcer with raised irregular borders in a smoker.',
+      gi_crohn: 'Crohn disease can cause mouth ulcers too, with terminal ileitis, fistulas and skip lesions.',
+      gi_sialadenitis: 'Sialolithiasis causes swelling of a salivary gland with meals, not ulcers.',
+    },
+    vs: 'gi_oral_scc',
+  },
+  {
+    id: 'gi_oral_scc', name: 'Oral squamous cell carcinoma', chapter: 'oral', tag: 'Most common oral malignancy',
+    s: 'A 62-year-old man who **smokes and drinks heavily** has a **painless ulcer on the side of his tongue for 3 months** that will not heal. It has **raised, rolled, irregular edges**. A year ago a dentist noted a **white patch that could not be scraped off** at the same spot.',
+    w: {
+      'smokes and drinks heavily': 'Tobacco and alcohol act together as carcinogens on the oral mucosa (HPV-16 is another cause).',
+      'painless ulcer on the side of his tongue for 3 months': 'The tongue is the usual site, and a non-healing ulcer is the warning sign.',
+      'raised, rolled, irregular edges': 'Malignant growth heaps up at the ulcer margins.',
+      'white patch that could not be scraped off': 'Leukoplakia (and red erythroplakia) are precursor lesions.',
+    },
+    x: 'Squamous cell carcinoma is the most common malignancy of the oral cavity and usually affects the tongue. It is associated with tobacco, alcohol and HPV-16. It presents as a non-healing ulcer with irregular margins and raised borders. Leukoplakia (white patch) and erythroplakia (red patch) are precursor lesions.',
+    hy: ['Oral SCC: most common oral malignancy, usually the tongue; tobacco, alcohol, HPV-16; non-healing ulcer with raised borders; leukoplakia and erythroplakia are precursors.'],
+    lookalikes: {
+      gi_aphthous: 'Aphthous ulcers are painful, shallow and HEAL within days to weeks.',
+      gi_mucoepidermoid: 'Mucoepidermoid carcinoma is a salivary gland cancer presenting as a mass, often in the parotid.',
+      gi_eso_scc: 'Oesophageal squamous cell carcinoma causes progressive dysphagia, not a mouth ulcer.',
+    },
+    vs: 'gi_aphthous',
+  },
+  {
+    id: 'gi_sialadenitis', name: 'Sialolithiasis', chapter: 'oral', tag: 'Salivary duct stone',
+    s: 'A 45-year-old has **painful swelling under the jaw that comes on every time he starts to eat** and settles after an hour. He has been **dehydrated from working outdoors**. A **hard stone** can be felt in the floor of the mouth.',
+    w: {
+      'painful swelling under the jaw that comes on every time he starts to eat': 'Eating triggers saliva flow; a blocked duct makes the gland swell and hurt around meals.',
+      'dehydrated from working outdoors': 'Salivary stasis from dehydration lets minerals precipitate into a stone.',
+      'hard stone': 'A stone in the submandibular (Wharton) duct can often be felt.',
+    },
+    x: 'Sialolithiasis is stone formation in a major salivary gland duct (parotid, submandibular or sublingual). It is associated with salivary stasis (dehydration) and trauma and presents with recurrent pain and swelling before or around meals. Sialadenitis is inflammation of a salivary gland from obstruction, infection (S aureus, mumps) or immune disease (Sjogren syndrome).',
+    hy: ['Sialolithiasis: stone in a salivary duct; dehydration, trauma; recurrent pain and swelling around meals; can lead to sialadenitis (obstruction, S aureus, mumps, Sjogren).'],
+    lookalikes: {
+      gi_pleomorphic: 'A pleomorphic adenoma is a painless, slowly growing parotid mass not linked to meals.',
+      gi_warthin: 'A Warthin tumour is a painless cystic parotid mass in a smoker.',
+      gi_aphthous: 'Aphthous ulcers are painful mouth sores, not gland swelling.',
+    },
+    vs: 'gi_pleomorphic',
+  },
+  {
+    id: 'gi_pleomorphic', name: 'Pleomorphic adenoma', chapter: 'oral', tag: 'Benign mixed tumour; most common',
+    s: 'A 45-year-old woman has a **painless, slow-growing, mobile lump in front of her ear** for 3 years. Facial nerve function is normal. After excision it shows **epithelial cells in a cartilage-like stroma**. It **recurs** two years later.',
+    w: {
+      'painless, slow-growing, mobile lump in front of her ear': 'Salivary tumours usually arise in the parotid and are usually benign and painless.',
+      'epithelial cells in a cartilage-like stroma': 'It is a "mixed" tumour of epithelium and chondromyxoid stroma.',
+      'recurs': 'Small finger-like projections poke through the capsule, so it recurs if incompletely excised or ruptured.',
+    },
+    x: 'Salivary gland tumours usually affect the parotid and are usually benign; submandibular, sublingual and minor gland tumours are more likely malignant. Pain or facial paralysis suggests malignancy. Pleomorphic adenoma (benign mixed tumour) is the most common salivary gland tumour, made of chondromyxoid stroma and epithelium. It recurs if incompletely excised or ruptured and can undergo malignant change.',
+    hy: ['Pleomorphic adenoma: most common salivary tumour, parotid; chondromyxoid stroma with epithelium; recurs if incompletely excised; can become malignant.'],
+    lookalikes: {
+      gi_warthin: 'A Warthin tumour is cystic with lymphoid germinal centres, often bilateral, in smokers.',
+      gi_mucoepidermoid: 'Mucoepidermoid carcinoma is the most common MALIGNANT salivary tumour and may cause facial palsy.',
+      gi_sialadenitis: 'A salivary stone causes pain and swelling with meals.',
+    },
+    vs: 'gi_warthin',
+  },
+  {
+    id: 'gi_warthin', name: 'Warthin tumor', chapter: 'oral', tag: 'Papillary cystadenoma lymphomatosum',
+    s: 'A 65-year-old man who **has smoked for 45 years** has **painless masses in both parotid glands**. Biopsy shows **cystic spaces lined by pink epithelium over lymphoid tissue with germinal centres**.',
+    w: {
+      'has smoked for 45 years': 'Smoking is strongly associated (Warriors from Germany love smoking).',
+      'painless masses in both parotid glands': 'It may be bilateral or multifocal.',
+      'cystic spaces lined by pink epithelium over lymphoid tissue with germinal centres': 'It is a benign cystic tumour with lymphoid stroma and germinal centres.',
+    },
+    x: 'Warthin tumour (papillary cystadenoma lymphomatosum) is a benign cystic tumour of the parotid with germinal centres. It may be bilateral or multifocal and is typically found in people who smoke.',
+    hy: ['Warthin tumour: benign cystic parotid tumour with germinal centres; may be bilateral or multifocal; smokers.'],
+    lookalikes: {
+      gi_pleomorphic: 'Pleomorphic adenoma is single, with chondromyxoid stroma, and recurs after incomplete excision.',
+      gi_mucoepidermoid: 'Mucoepidermoid carcinoma is malignant, with mucinous and squamous cells.',
+      gi_sialadenitis: 'A salivary stone causes painful swelling at mealtimes.',
+    },
+    vs: 'gi_pleomorphic',
+  },
+  {
+    id: 'gi_mucoepidermoid', name: 'Mucoepidermoid carcinoma', chapter: 'oral', tag: 'Most common malignant salivary tumour',
+    s: 'A 55-year-old has a **firm parotid mass that has grown over months** and is now **painful, with weakness of the same side of the face**. Biopsy shows a **mix of mucus-secreting cells and squamous cells**.',
+    w: {
+      'firm parotid mass that has grown over months': 'Most salivary masses are benign, but this one is growing steadily.',
+      'painful, with weakness of the same side of the face': 'Pain or facial nerve palsy means the tumour is invading the nerve, which suggests malignancy.',
+      'mix of mucus-secreting cells and squamous cells': 'Mucinous and squamous (epidermoid) components define this tumour.',
+    },
+    x: 'Mucoepidermoid carcinoma is the most common malignant salivary gland tumour, with mucinous and squamous components. Pain or facial paralysis in a salivary mass suggests malignant involvement.',
+    hy: ['Mucoepidermoid carcinoma: most common malignant salivary tumour; mucinous and squamous components; facial palsy or pain suggests malignancy.'],
+    lookalikes: {
+      gi_pleomorphic: 'Pleomorphic adenoma is benign and painless with normal facial nerve function.',
+      gi_warthin: 'A Warthin tumour is a benign cystic lymphoid tumour, often bilateral, in smokers.',
+      gi_oral_scc: 'Oral squamous cell carcinoma is an ulcer on the tongue, not a parotid mass.',
+    },
+    vs: 'gi_pleomorphic',
+  },
+
+  // ── Oesophagus ─────────────────────────────────────────────────────────
+  {
+    id: 'gi_achalasia', name: 'Achalasia', chapter: 'esoph', tag: 'LES fails to relax; bird beak',
+    s: 'A 40-year-old has **trouble swallowing both solids and liquids from the start**, with regurgitation of undigested food. Barium swallow shows a **dilated oesophagus tapering to a narrow point like a bird beak**. Manometry shows **absent peristalsis and a high LES pressure that does not relax**.',
+    w: {
+      'trouble swallowing both solids and liquids from the start': 'A motility problem affects liquids as well as solids, whereas a mechanical block affects solids first.',
+      'dilated oesophagus tapering to a narrow point like a bird beak': 'Food piles up above a tight lower sphincter.',
+      'absent peristalsis and a high LES pressure that does not relax': 'Inhibitory neurons (NO and VIP) in the myenteric (Auerbach) plexus have degenerated.',
+    },
+    x: 'Achalasia is failure of the LES to relax due to degeneration of inhibitory neurons (NO, VIP) in the myenteric plexus. It is primary (idiopathic) or secondary to Chagas disease (T cruzi) or malignancy. It causes progressive dysphagia to solids AND liquids. Manometry shows uncoordinated or absent peristalsis with high LES pressure; barium swallow shows a dilated oesophagus with a bird beak. It raises the risk of oesophageal cancer. Treatment is surgery or endoscopic procedures such as botulinum toxin.',
+    hy: ['Achalasia: loss of NO/VIP neurons in Auerbach plexus; dysphagia to solids AND liquids; bird beak; high LES pressure, absent peristalsis; Chagas disease; raised oesophageal cancer risk.'],
+    lookalikes: {
+      gi_des: 'Distal oesophageal spasm has uncoordinated contractions with NORMAL LES pressure and chest pain.',
+      gi_scleroderma_eso: 'Scleroderma LOWERS LES pressure, causing reflux and strictures.',
+      gi_eso_scc: 'Oesophageal cancer causes dysphagia to solids FIRST, then liquids, with weight loss.',
+    },
+    vs: 'gi_scleroderma_eso',
+  },
+  {
+    id: 'gi_gerd', name: 'Gastroesophageal reflux disease', chapter: 'esoph', tag: 'Transient LES relaxation',
+    s: 'A 45-year-old obese man has **burning behind the breastbone after large meals and when lying down**, with **sour fluid coming up into his mouth**. He also has a **chronic night-time cough and a hoarse voice** in the mornings.',
+    w: {
+      'burning behind the breastbone after large meals and when lying down': 'Transient drops in LES tone let acid back up, worse when the stomach is full or flat.',
+      'sour fluid coming up into his mouth': 'Regurgitation of gastric contents.',
+      'chronic night-time cough and a hoarse voice': 'Acid reaching the larynx and airways (laryngopharyngeal reflux) causes cough and hoarseness and is linked to asthma.',
+    },
+    x: 'GERD results from transient decreases in LES tone. It commonly causes heartburn, regurgitation and dysphagia, and can present as chronic cough or hoarseness (laryngopharyngeal reflux). It is associated with asthma. Complications include erosive oesophagitis, strictures and Barrett oesophagus.',
+    hy: ['GERD: transient LES relaxation; heartburn, regurgitation, chronic cough, hoarseness; associated with asthma; complications are erosive oesophagitis, stricture, Barrett oesophagus.'],
+    lookalikes: {
+      gi_barrett: 'Barrett oesophagus is the metaplastic complication of long-term reflux, seen on biopsy.',
+      gi_eoe: 'Eosinophilic oesophagitis causes food impaction in a young atopic person, with rings on endoscopy.',
+      gi_hiatal_sliding: 'A sliding hiatal hernia is a common cause, with the gastro-oesophageal junction pushed up into the chest.',
+    },
+    vs: 'gi_eoe',
+  },
+  {
+    id: 'gi_eoe', name: 'Eosinophilic esophagitis', chapter: 'esoph', tag: 'Immune-mediated, atopic',
+    s: 'A 22-year-old man with **asthma and food allergies** has had **food stuck in his throat** several times. PPIs did not help. Endoscopy shows **stacked rings and linear furrows** along the oesophagus, and biopsy shows **many eosinophils**.',
+    w: {
+      'asthma and food allergies': 'It is associated with atopic disorders.',
+      'food stuck in his throat': 'Chronic inflammation narrows and stiffens the oesophagus, causing dysphagia and food impaction.',
+      'stacked rings and linear furrows': 'Rings (trachealisation) and furrows are its endoscopic signature.',
+      'many eosinophils': 'It is a chronic eosinophil-predominant immune process.',
+    },
+    x: 'Oesophagitis is inflammation of the oesophageal mucosa causing odynophagia and/or dysphagia. Eosinophilic oesophagitis is chronic, immune-mediated and eosinophil-predominant, associated with atopy such as asthma, with oesophageal rings and linear furrows on endoscopy. Other types are reflux, medication-induced (bisphosphonates, tetracyclines, NSAIDs, iron, potassium chloride), infectious (Candida, HSV-1, CMV) and corrosive.',
+    hy: ['Eosinophilic oesophagitis: chronic eosinophil-predominant, atopic (asthma); dysphagia and food impaction; rings and linear furrows on endoscopy.'],
+    lookalikes: {
+      gi_gerd: 'Reflux oesophagitis causes heartburn and improves with PPIs.',
+      gi_plummer: 'Plummer-Vinson syndrome has oesophageal webs with iron deficiency anaemia.',
+      gi_achalasia: 'Achalasia causes dysphagia to solids and liquids with a bird beak on barium swallow.',
+    },
+    vs: 'gi_gerd',
+  },
+  {
+    id: 'gi_plummer', name: 'Plummer-Vinson syndrome', chapter: 'esoph', tag: 'Dysphagia, iron deficiency, webs',
+    s: 'A 50-year-old woman has **difficulty swallowing solids high in her throat**, **fatigue with spoon-shaped nails and a microcytic anaemia**, and a **sore, smooth red tongue**. Barium swallow shows a **thin membrane partly blocking the upper oesophagus**.',
+    w: {
+      'difficulty swallowing solids high in her throat': 'A web in the upper oesophagus catches solid food.',
+      'fatigue with spoon-shaped nails and a microcytic anaemia': 'Iron deficiency is part of the triad.',
+      'sore, smooth red tongue': 'Glossitis from iron deficiency may accompany the syndrome.',
+      'thin membrane partly blocking the upper oesophagus': 'An oesophageal web is a thin mucosal fold.',
+    },
+    x: 'Plummer-Vinson syndrome is the triad of dysphagia, iron deficiency anaemia and oesophageal webs. It raises the risk of oesophageal squamous cell carcinoma (Plumber dies) and may be associated with glossitis.',
+    hy: ['Plummer-Vinson: Dysphagia, Iron deficiency anaemia, Esophageal webs; increased risk of oesophageal squamous cell carcinoma.'],
+    lookalikes: {
+      gi_zenker: 'A Zenker diverticulum causes dysphagia with gurgling, regurgitation and bad breath in an older man.',
+      gi_eoe: 'Eosinophilic oesophagitis has rings and eosinophils in a young atopic patient.',
+      gi_eso_scc: 'Oesophageal SCC causes progressive dysphagia and weight loss; this syndrome raises its risk.',
+    },
+    vs: 'gi_zenker',
+  },
+  {
+    id: 'gi_mallory', name: 'Mallory-Weiss syndrome', chapter: 'esoph', tag: 'Mucosal tear at GE junction',
+    s: 'A 35-year-old man **vomits repeatedly after a night of heavy drinking**, then **vomits bright red blood**. He is haemodynamically stable. Endoscopy shows a **lengthwise tear in the mucosa at the gastro-oesophageal junction**. There is no air in the mediastinum.',
+    w: {
+      'vomits repeatedly after a night of heavy drinking': 'Forceful retching sharply raises pressure at the gastro-oesophageal junction.',
+      'vomits bright red blood': 'The tear bleeds into the lumen.',
+      'lengthwise tear in the mucosa at the gastro-oesophageal junction': 'The laceration is longitudinal and confined to mucosa and submucosa (partial thickness).',
+    },
+    x: 'Mallory-Weiss syndrome is partial-thickness, longitudinal laceration of the gastro-oesophageal junction (mucosa and submucosa) from severe vomiting. It presents with haematemesis, sometimes with abdominal or back pain. It is usually seen with alcohol use disorder or bulimia nervosa.',
+    hy: ['Mallory-Weiss: partial-thickness longitudinal laceration at the GE junction from severe vomiting; haematemesis; alcohol use disorder, bulimia.'],
+    lookalikes: {
+      gi_boerhaave: 'Boerhaave syndrome is a TRANSMURAL rupture with chest pain, pneumomediastinum and crepitus.',
+      gi_varices: 'Oesophageal varices bleed massively in a patient with cirrhosis and portal hypertension.',
+      gi_duodenal_ulcer: 'A bleeding duodenal ulcer causes melaena with epigastric pain eased by food.',
+    },
+    vs: 'gi_boerhaave',
+  },
+  {
+    id: 'gi_boerhaave', name: 'Boerhaave syndrome', chapter: 'esoph', tag: 'Transmural oesophageal rupture',
+    s: 'After **violent retching**, a 50-year-old man has **severe chest and upper abdominal pain** and is now febrile and tachycardic. There is **crackling under the skin of his neck**, and CT shows **air in the mediastinum** and a left pleural effusion.',
+    w: {
+      'violent retching': 'A sudden pressure surge against a closed upper sphincter bursts the distal oesophagus.',
+      'severe chest and upper abdominal pain': 'Gastric contents leak into the mediastinum.',
+      'crackling under the skin of his neck': 'Air tracks up from the mediastinum into the neck (subcutaneous emphysema).',
+      'air in the mediastinum': 'A full-thickness tear lets air escape (pneumomediastinum).',
+    },
+    x: 'Oesophageal perforation is most often iatrogenic after instrumentation; other causes are spontaneous rupture, foreign bodies, trauma and malignancy. Boerhaave syndrome is transmural, usually distal, oesophageal rupture from violent retching. Pneumomediastinum and subcutaneous emphysema (crepitus in the neck or chest wall) indicate dissecting air. It can cause mediastinitis and is a surgical emergency.',
+    hy: ['Boerhaave syndrome: transmural (full-thickness) distal oesophageal rupture from violent retching; pneumomediastinum, subcutaneous emphysema.'],
+    lookalikes: {
+      gi_mallory: 'Mallory-Weiss is a PARTIAL-thickness mucosal tear causing haematemesis without mediastinal air.',
+      gi_perforation: 'A perforated peptic ulcer gives free air UNDER the diaphragm, not in the mediastinum.',
+      gi_acute_panc: 'Acute pancreatitis gives epigastric pain to the back with high lipase.',
+    },
+    vs: 'gi_mallory',
+  },
+  {
+    id: 'gi_varices', name: 'Esophageal varices', chapter: 'esoph', tag: 'Portal hypertension; left gastric to azygos',
+    s: 'A 55-year-old man with **alcohol-related cirrhosis, ascites and a big spleen** suddenly **vomits large amounts of blood** and becomes hypotensive. Endoscopy shows **dilated, tortuous veins in the lower third of the oesophagus**.',
+    w: {
+      'alcohol-related cirrhosis, ascites and a big spleen': 'Cirrhosis causes portal hypertension, which enlarges the spleen and causes ascites.',
+      'vomits large amounts of blood': 'These thin-walled veins under high pressure can rupture and bleed torrentially.',
+      'dilated, tortuous veins in the lower third of the oesophagus': 'Portal blood is diverted through the left gastric vein to oesophageal veins that drain to the azygos.',
+    },
+    x: 'Oesophageal varices are dilated submucosal veins in the lower third of the oesophagus, secondary to portal hypertension. They form where the portal left gastric vein meets systemic oesophageal veins (draining to the azygos). They are common in cirrhosis and can cause life-threatening haematemesis. Other portosystemic sites are the umbilicus (caput medusae) and rectum (anorectal varices). TIPS relieves portal pressure but can precipitate hepatic encephalopathy.',
+    hy: ['Oesophageal varices: portal hypertension; left gastric to oesophageal (azygos) anastomosis; life-threatening haematemesis in cirrhosis; varices of gut, butt and caput.'],
+    lookalikes: {
+      gi_mallory: 'A Mallory-Weiss tear bleeds after retching from a mucosal tear, usually less severely.',
+      gi_duodenal_ulcer: 'A bleeding duodenal ulcer causes melaena with ulcer pain, without portal hypertension.',
+      gi_budd: 'Budd-Chiari syndrome causes portal hypertension from hepatic vein thrombosis, with a large tender liver.',
+    },
+    vs: 'gi_mallory',
+  },
+  {
+    id: 'gi_des', name: 'Distal esophageal spasm', chapter: 'esoph', tag: 'Corkscrew oesophagus',
+    s: 'A 50-year-old woman has **episodes of squeezing chest pain that mimic angina**, often with **swallowing hot or cold drinks**, plus intermittent dysphagia. Cardiac workup is normal. Barium swallow shows a **corkscrew oesophagus**, and manometry shows **uncoordinated contractions with normal LES pressure**.',
+    w: {
+      'episodes of squeezing chest pain that mimic angina': 'Strong spastic contractions of oesophageal muscle cause chest pain.',
+      'swallowing hot or cold drinks': 'Temperature extremes can trigger the spasms.',
+      'corkscrew oesophagus': 'Many simultaneous contractions make the oesophagus look like a corkscrew.',
+      'uncoordinated contractions with normal LES pressure': 'Peristalsis is replaced by non-peristaltic spasms, unlike achalasia where the LES fails to relax.',
+    },
+    x: 'Distal oesophageal spasm (formerly diffuse oesophageal spasm) is spontaneous, non-peristaltic, uncoordinated contraction of the oesophagus with normal LES pressure. It presents with dysphagia and angina-like chest pain. Barium swallow may show a corkscrew oesophagus; manometry is diagnostic. Treatment includes nitrates and calcium channel blockers.',
+    hy: ['Distal oesophageal spasm: uncoordinated contractions with NORMAL LES pressure; dysphagia and angina-like chest pain; corkscrew on barium; treat with nitrates and CCBs.'],
+    lookalikes: {
+      gi_achalasia: 'Achalasia has a HIGH LES pressure that does not relax and a bird beak.',
+      gi_gerd: 'GERD causes burning heartburn after meals and lying down.',
+      gi_scleroderma_eso: 'Scleroderma causes weak contractions and a LOW LES pressure with reflux.',
+    },
+    vs: 'gi_achalasia',
+  },
+  {
+    id: 'gi_scleroderma_eso', name: 'Scleroderma esophageal involvement', chapter: 'esoph', tag: 'CREST; low LES pressure',
+    s: 'A 50-year-old woman with **tight shiny skin on her fingers, colour changes in the cold and small red spots on her face** has **severe heartburn and trouble swallowing**. Manometry shows **weak distal contractions and a very low LES pressure**.',
+    w: {
+      'tight shiny skin on her fingers, colour changes in the cold and small red spots on her face': 'Sclerodactyly, Raynaud phenomenon and telangiectasia point to CREST syndrome.',
+      'severe heartburn and trouble swallowing': 'A weak LES lets acid reflux freely, and weak muscle cannot clear it, causing strictures.',
+      'weak distal contractions and a very low LES pressure': 'The smooth muscle of the distal oesophagus atrophies and is replaced by fibrosis.',
+    },
+    x: 'In scleroderma, oesophageal smooth muscle atrophies and fibroses, lowering LES pressure and causing distal dysmotility. This leads to acid reflux and dysphagia, then strictures, Barrett oesophagus and aspiration. It is part of CREST syndrome (Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasia).',
+    hy: ['Scleroderma oesophagus: smooth muscle atrophy and fibrosis, LOW LES pressure, distal dysmotility; reflux, stricture, Barrett, aspiration; part of CREST.'],
+    lookalikes: {
+      gi_achalasia: 'Achalasia has a HIGH, non-relaxing LES pressure.',
+      gi_gerd: 'Ordinary GERD has normal muscle function and no skin findings.',
+      gi_des: 'Distal oesophageal spasm causes chest pain with corkscrew contractions and normal LES pressure.',
+    },
+    vs: 'gi_achalasia',
+  },
+  {
+    id: 'gi_barrett', name: 'Barrett esophagus', chapter: 'esoph', tag: 'Intestinal metaplasia',
+    s: 'A 58-year-old obese white man has had **heartburn for 20 years**. Endoscopy shows **salmon-pink mucosa extending up from the gastro-oesophageal junction**. Biopsy shows **columnar epithelium with goblet cells** replacing the normal squamous lining.',
+    w: {
+      'heartburn for 20 years': 'Chronic GERD drives the change.',
+      'salmon-pink mucosa extending up from the gastro-oesophageal junction': 'Columnar mucosa looks redder than the pale squamous lining, and the squamocolumnar junction has moved up.',
+      'columnar epithelium with goblet cells': 'Specialised intestinal metaplasia: nonciliated columnar cells with goblet cells replace nonkeratinised stratified squamous epithelium.',
+    },
+    x: 'Barrett oesophagus is specialised intestinal metaplasia: nonkeratinised stratified squamous epithelium is replaced by intestinal epithelium (nonciliated columnar cells with goblet cells) in the distal oesophagus. It is due to chronic GERD and raises the risk of oesophageal adenocarcinoma.',
+    hy: ['Barrett oesophagus: intestinal metaplasia (columnar with goblet cells) replacing squamous epithelium in the distal oesophagus from chronic GERD; risk of adenocarcinoma.'],
+    lookalikes: {
+      gi_eso_adeno: 'Oesophageal adenocarcinoma is the cancer that can develop from it, with dysphagia and weight loss.',
+      gi_gerd: 'GERD without metaplasia shows inflamed squamous mucosa only.',
+      gi_eoe: 'Eosinophilic oesophagitis shows eosinophils, rings and furrows.',
+    },
+    vs: 'gi_eso_adeno',
+  },
+  {
+    id: 'gi_eso_scc', name: 'Esophageal squamous cell carcinoma', chapter: 'esoph', tag: 'Upper two-thirds; worldwide',
+    s: 'A 65-year-old man from northern Iran who **smokes, drinks alcohol and likes very hot tea** has **difficulty swallowing meat, then soft food, then liquids** over 4 months, with **10 kg weight loss**. Endoscopy shows a mass in the **middle third** of the oesophagus.',
+    w: {
+      'smokes, drinks alcohol and likes very hot tea': 'Alcohol, hot liquids, smoking, caustic strictures, achalasia and nitrosamines are risk factors.',
+      'difficulty swallowing meat, then soft food, then liquids': 'A growing mass narrows the lumen, so solids stick first.',
+      '10 kg weight loss': 'Advanced disease and poor intake cause marked weight loss.',
+      'middle third': 'Squamous cell carcinoma affects the upper two-thirds; adenocarcinoma the lower third.',
+    },
+    x: 'Oesophageal cancer typically presents with progressive dysphagia (solids, then liquids) and weight loss. It spreads quickly because the oesophagus lacks a serosa, so the prognosis is poor. Squamous cell carcinoma affects the upper two-thirds, is more common worldwide, and is linked to alcohol, hot liquids, caustic strictures, smoking, achalasia and nitrosamine-rich foods.',
+    hy: ['Oesophageal SCC: upper 2/3; alcohol, hot liquids, smoking, caustic strictures, achalasia, nitrosamines; more common worldwide; progressive dysphagia and weight loss.'],
+    lookalikes: {
+      gi_eso_adeno: 'Adenocarcinoma affects the LOWER third, with GERD, Barrett and obesity, and is more common in America.',
+      gi_achalasia: 'Achalasia causes dysphagia to solids AND liquids from the start, without weight loss early.',
+      gi_plummer: 'Plummer-Vinson syndrome has a web and iron deficiency, raising the risk of this cancer.',
+    },
+    vs: 'gi_eso_adeno',
+  },
+  {
+    id: 'gi_eso_adeno', name: 'Esophageal adenocarcinoma', chapter: 'esoph', tag: 'Lower third; Barrett',
+    s: 'A 63-year-old obese American man with **long-standing reflux and known Barrett changes** has **progressive dysphagia to solids** and weight loss. Endoscopy shows an ulcerated mass in the **lower third of the oesophagus at the gastro-oesophageal junction**.',
+    w: {
+      'long-standing reflux and known Barrett changes': 'Chronic GERD causes metaplasia, then dysplasia, then adenocarcinoma.',
+      'progressive dysphagia to solids': 'The tumour narrows the lumen so solid food sticks.',
+      'lower third of the oesophagus at the gastro-oesophageal junction': 'Barrett metaplasia is distal, so the cancer arises there.',
+    },
+    x: 'Oesophageal adenocarcinoma affects the lower third of the oesophagus. Risk factors are chronic GERD, Barrett oesophagus, obesity and tobacco smoking. It is more common in America. Like all oesophageal cancer, it spreads early because there is no serosa and has a poor prognosis.',
+    hy: ['Oesophageal adenocarcinoma: lower 1/3; chronic GERD, Barrett, obesity, smoking; more common in America.'],
+    lookalikes: {
+      gi_eso_scc: 'Squamous cell carcinoma affects the UPPER two-thirds, linked to alcohol and hot liquids.',
+      gi_barrett: 'Barrett oesophagus is the pre-cancerous metaplasia, without a mass.',
+      gi_gastric_intestinal: 'Gastric adenocarcinoma arises in the stomach, often on the lesser curvature, with early satiety.',
+    },
+    vs: 'gi_eso_scc',
+  },
+  {
+    id: 'gi_zenker', name: 'Zenker diverticulum', chapter: 'esoph', tag: 'False pharyngoesophageal diverticulum',
+    s: 'A 75-year-old man has **trouble swallowing, gurgling in his neck, and regurgitates undigested food eaten days ago**. His family notes **very bad breath**. There is a soft swelling on the left side of the neck. Barium swallow shows a **pouch at the back of the throat above the oesophagus**.',
+    w: {
+      'trouble swallowing, gurgling in his neck, and regurgitates undigested food eaten days ago': 'Food collects in the pouch and later comes back up.',
+      'very bad breath': 'Retained food decays in the pouch.',
+      'pouch at the back of the throat above the oesophagus': 'Mucosa herniates through Killian triangle, between the thyropharyngeal and cricopharyngeal parts of the inferior constrictor.',
+    },
+    x: 'Zenker diverticulum is a pharyngoesophageal FALSE diverticulum. Oesophageal dysmotility causes herniation of mucosa and submucosa through Killian triangle, an area of weakness between the thyropharyngeal and cricopharyngeal parts of the inferior pharyngeal constrictor. It causes dysphagia, obstruction, gurgling, aspiration, foul breath and a neck mass, most often in older men.',
+    hy: ['Zenker diverticulum: FALSE pharyngoesophageal diverticulum through Killian triangle; dysphagia, gurgling, regurgitation, aspiration, halitosis; older men.'],
+    lookalikes: {
+      gi_achalasia: 'Achalasia dilates the whole oesophagus with a bird beak at the LES.',
+      gi_plummer: 'Plummer-Vinson syndrome has a thin web with iron deficiency anaemia.',
+      gi_meckel: 'A Meckel diverticulum is a TRUE diverticulum of the ileum in children.',
+    },
+    vs: 'gi_plummer',
+  },
+];

@@ -1,0 +1,216 @@
+/**
+ * HY Diseases · Gastrointestinal — developmental and newborn gut disease.
+ * Case format: see hyd/immuno/immunoCases.js. Original wording.
+ */
+export default [
+  {
+    id: 'gi_gastroschisis', name: 'Gastroschisis', chapter: 'gidev', tag: 'Lateral fold defect; not covered',
+    s: 'A newborn has **loops of bowel outside the abdomen to the right of the umbilicus**, with **no membrane covering them**; the bowel looks thick and inflamed. The cord inserts normally, and **there are no other anomalies**.',
+    w: {
+      'loops of bowel outside the abdomen to the right of the umbilicus': 'A full-thickness defect beside the cord (paraumbilical, usually right-sided) lets the gut escape.',
+      'no membrane covering them': 'The bowel came through the abdominal wall itself, not through the umbilical ring, so there is no sac.',
+      'there are no other anomalies': 'It is not usually linked to chromosomal problems, so the prognosis is good.',
+    },
+    x: 'Gastroschisis is a ventral wall defect from failed lateral fold closure. Abdominal contents herniate beside the umbilicus (right-sided, paraumbilical) and are not covered by peritoneum or amnion. Exposure to amniotic fluid inflames the bowel. It is not commonly linked to chromosomal abnormalities and has a good prognosis.',
+    hy: ['Gastroschisis: paraumbilical (right-sided) herniation NOT covered by peritoneum or amnion; not commonly associated with chromosomal abnormalities; good prognosis.'],
+    lookalikes: {
+      gi_omphalocele: 'An omphalocele is a MIDLINE herniation through the umbilical ring, covered by a membrane, often with trisomy.',
+      gi_jejunal_atresia: 'Jejunal atresia causes bilious vomiting with a triple bubble, and can occur together with this defect.',
+      gi_meckel: 'A Meckel diverticulum is a vitelline duct remnant inside the abdomen.',
+    },
+    vs: 'gi_omphalocele',
+  },
+  {
+    id: 'gi_omphalocele', name: 'Omphalocele', chapter: 'gidev', tag: 'Midline, membrane covered',
+    s: 'A newborn has a **midline mass at the umbilicus with bowel and liver inside a shiny grey sac**, and the cord inserts into the sac. The baby also has **a heart defect, and karyotype shows trisomy 18**.',
+    w: {
+      'midline mass at the umbilicus with bowel and liver inside a shiny grey sac': 'The midgut never returned through the umbilical ring after its normal herniation, so it stays covered by peritoneum and amnion.',
+      'a heart defect, and karyotype shows trisomy 18': 'This defect is strongly linked to trisomies 13 and 18, Beckwith-Wiedemann, and cardiac, GU and neural tube anomalies.',
+    },
+    x: 'An omphalocele is herniation of abdominal contents through the umbilical ring, covered by peritoneum and amnion (a light grey shiny sac). It is midline and membrane-covered. It is associated with trisomies 13 and 18, Beckwith-Wiedemann syndrome and other structural abnormalities (cardiac, GU, neural tube).',
+    hy: ['Omphalocele: midline herniation through the umbilical ring, covered by peritoneum and amnion; associated with trisomy 13 and 18, Beckwith-Wiedemann and cardiac anomalies.'],
+    lookalikes: {
+      gi_gastroschisis: 'Gastroschisis is paraumbilical, UNcovered, and usually has no other anomalies.',
+      gi_meckel: 'A Meckel diverticulum is an internal true diverticulum causing painless bleeding.',
+      gi_duod_atresia: 'Duodenal atresia gives a double bubble and is linked to Down syndrome.',
+    },
+    vs: 'gi_gastroschisis',
+  },
+  {
+    id: 'gi_tef', name: 'Esophageal atresia with distal tracheoesophageal fistula', chapter: 'gidev', tag: 'Most common TE anomaly (85%)',
+    s: 'A newborn born after **polyhydramnios** **drools, chokes and coughs at his first feed**. A **nasogastric tube coils in the upper chest** on X-ray, and the **stomach is full of air**. He also has a vertebral defect and an imperforate anus.',
+    w: {
+      'polyhydramnios': 'The fetus cannot swallow amniotic fluid through a blind oesophagus, so fluid builds up.',
+      'drools, chokes and coughs at his first feed': 'Milk and saliva fill the blind upper pouch and spill into the airway.',
+      'nasogastric tube coils in the upper chest': 'The tube cannot pass the blind-ending upper oesophagus.',
+      'stomach is full of air': 'The lower oesophagus connects to the trachea, so each breath pushes air into the stomach.',
+    },
+    x: 'Oesophageal atresia with a distal tracheoesophageal fistula is the most common TE anomaly (85%). It often presents prenatally as polyhydramnios. Newborns drool, choke and vomit at the first feed; the fistula fills the stomach with air (a prominent gastric bubble). The clinical test is failure to pass an NG tube. It is associated with VATER/VACTERL defects. Pure atresia gives a gasless abdomen; H-type fistula looks like the letter H.',
+    hy: ['EA with distal TEF: most common (85%); polyhydramnios, drooling and choking at first feed, NG tube cannot pass, air-filled stomach; VACTERL association; pure EA gives a gasless abdomen.'],
+    lookalikes: {
+      gi_pyloric: 'Pyloric stenosis causes projectile non-bilious vomiting starting at 2 to 6 weeks, not at the first feed.',
+      gi_duod_atresia: 'Duodenal atresia causes BILIOUS vomiting with a double bubble on X-ray.',
+      gi_malrotation: 'Malrotation with volvulus causes sudden bilious vomiting in a baby who fed well before.',
+    },
+    vs: 'gi_duod_atresia',
+  },
+  {
+    id: 'gi_pyloric', name: 'Hypertrophic pyloric stenosis', chapter: 'gidev', tag: 'Most common gastric outlet obstruction in infants',
+    s: 'A **4-week-old firstborn boy** has **forceful non-bilious vomiting straight after every feed** and is always hungry. An **olive-sized mass** is felt in the epigastrium, with visible waves moving across the belly. Labs show a **hypokalaemic hypochloraemic metabolic alkalosis**.',
+    w: {
+      '4-week-old firstborn boy': 'It is more common in firstborn males and appears at 2 to 6 weeks; macrolide exposure is a risk.',
+      'forceful non-bilious vomiting straight after every feed': 'The block is above the duodenum, where bile enters, so the vomit has no bile.',
+      'olive-sized mass': 'The pyloric sphincter muscle hypertrophies and becomes a firm, palpable mass.',
+      'hypokalaemic hypochloraemic metabolic alkalosis': 'Vomiting loses gastric acid, and the resulting volume loss drives aldosterone, which wastes potassium.',
+    },
+    x: 'Hypertrophic pyloric stenosis is the most common cause of gastric outlet obstruction in infants. Hypertrophy and hyperplasia of the pyloric muscle give a palpable olive-shaped mass, visible peristalsis and projectile non-bilious vomiting at 2 to 6 weeks. It is more common in firstborn males and with macrolide exposure. It causes hypokalaemic hypochloraemic metabolic alkalosis. Ultrasound shows a thick, long pylorus; treatment is pyloromyotomy.',
+    hy: ['Pyloric stenosis: firstborn males, 2 to 6 weeks, projectile NON-bilious vomiting, olive mass, hypokalaemic hypochloraemic metabolic alkalosis; macrolides; pyloromyotomy.'],
+    lookalikes: {
+      gi_duod_atresia: 'Duodenal atresia causes BILIOUS vomiting in the first 1 to 2 days with a double bubble.',
+      gi_annular: 'Annular pancreas narrows the duodenum, often with Down syndrome.',
+      gi_malrotation: 'Malrotation with volvulus causes sudden BILIOUS vomiting and is a surgical emergency.',
+    },
+    vs: 'gi_duod_atresia',
+  },
+  {
+    id: 'gi_duod_atresia', name: 'Duodenal atresia', chapter: 'gidev', tag: 'Failure to recanalise; double bubble',
+    s: 'On her first day of life, a newborn with **upslanting eyes, a flat face and a single palmar crease** has **bilious vomiting**. Abdominal X-ray shows **two large air bubbles and no gas beyond them**. Pregnancy was complicated by polyhydramnios.',
+    w: {
+      'upslanting eyes, a flat face and a single palmar crease': 'These features of Down syndrome are strongly linked to this atresia.',
+      'bilious vomiting': 'The block is below the ampulla of Vater, so bile is vomited.',
+      'two large air bubbles and no gas beyond them': 'The double bubble is the dilated stomach and the proximal duodenum above the block.',
+    },
+    x: 'Intestinal atresia presents with bilious vomiting and abdominal distension within the first 1 to 2 days of life. Duodenal atresia is failure of the duodenal lumen to recanalise from its solid cord stage. X-ray shows a "double bubble" (dilated stomach and proximal duodenum). It is associated with Down syndrome.',
+    hy: ['Duodenal atresia: failure to recanalise; bilious vomiting in the first days; double bubble; associated with Down syndrome.'],
+    lookalikes: {
+      gi_jejunal_atresia: 'Jejunal or ileal atresia comes from vascular injury, with a TRIPLE bubble, linked to CF and gastroschisis.',
+      gi_annular: 'Annular pancreas can also narrow the duodenum in Down syndrome, from a ring of pancreatic tissue.',
+      gi_pyloric: 'Pyloric stenosis causes NON-bilious vomiting starting weeks after birth.',
+    },
+    vs: 'gi_annular',
+  },
+  {
+    id: 'gi_jejunal_atresia', name: 'Jejunal atresia', chapter: 'gidev', tag: 'Vascular accident; triple bubble',
+    s: 'A newborn whose mother **used cocaine and smoked in pregnancy** has bilious vomiting and a distended abdomen on day 2. X-ray shows **three dilated loops with air-fluid levels and no gas in the colon**. Surgery finds a **gap where part of the bowel is missing**.',
+    w: {
+      'used cocaine and smoked in pregnancy': 'Vasoconstricting drugs can cut off a mesenteric vessel in the fetus.',
+      'three dilated loops with air-fluid levels and no gas in the colon': 'The triple bubble is the stomach, duodenum and proximal jejunum above the block.',
+      'gap where part of the bowel is missing': 'The ischaemic segment died and was resorbed, so the bowel is discontinuous.',
+    },
+    x: 'Jejunal and ileal atresia result from disrupted mesenteric blood supply (usually the SMA), causing ischaemic necrosis of fetal intestine that is then resorbed, so the bowel becomes discontinuous. X-ray may show a triple bubble and a gasless colon. It is associated with cystic fibrosis and gastroschisis and may be caused by maternal smoking or vasoconstrictive drugs such as cocaine.',
+    hy: ['Jejunal and ileal atresia: vascular accident (SMA) with segmental resorption; triple bubble, gasless colon; linked to CF, gastroschisis, maternal smoking and cocaine.'],
+    lookalikes: {
+      gi_duod_atresia: 'Duodenal atresia is a failure to recanalise, with a DOUBLE bubble, in Down syndrome.',
+      gi_hirschsprung: 'Hirschsprung disease causes failure to pass meconium with a distended colon and an empty rectum.',
+      gi_nec: 'NEC occurs in premature formula-fed babies with gas in the bowel wall.',
+    },
+    vs: 'gi_duod_atresia',
+  },
+  {
+    id: 'gi_annular', name: 'Annular pancreas', chapter: 'gidev', tag: 'Ventral bud malrotation',
+    s: 'A newborn with **Down syndrome** has bilious vomiting. Contrast study shows **narrowing of the second part of the duodenum**, and surgery finds **a ring of pancreatic tissue wrapped around it**.',
+    w: {
+      'Down syndrome': 'This anomaly is associated with Down syndrome.',
+      'narrowing of the second part of the duodenum': 'The ring squeezes the duodenum where the pancreatic head sits.',
+      'a ring of pancreatic tissue wrapped around it': 'The ventral pancreatic bud rotated abnormally and encircled the duodenum.',
+    },
+    x: 'Annular pancreas is abnormal rotation of the ventral pancreatic bud, forming a ring of pancreatic tissue around the second part of the duodenum. It can narrow the duodenum and cause vomiting. It is associated with Down syndrome. A related anomaly, pancreas divisum, is failure of the dorsal and ventral ducts to fuse; it is common and usually silent but can cause pain or pancreatitis.',
+    hy: ['Annular pancreas: ventral pancreatic bud encircles the 2nd part of the duodenum, causing narrowing and vomiting; associated with Down syndrome.'],
+    lookalikes: {
+      gi_duod_atresia: 'Duodenal atresia is a complete block from failed recanalisation, with a double bubble.',
+      gi_malrotation: 'Malrotation compresses the duodenum with Ladd bands and risks volvulus.',
+      gi_pyloric: 'Pyloric stenosis causes non-bilious vomiting with an olive mass.',
+    },
+    vs: 'gi_duod_atresia',
+  },
+  {
+    id: 'gi_malrotation', name: 'Malrotation with midgut volvulus', chapter: 'gidev', tag: 'Ladd bands',
+    s: 'A 3-week-old who had been feeding well suddenly has **green vomiting** and becomes irritable. Contrast study shows the **duodenojejunal junction on the right with a corkscrew appearance**. At surgery, **fibrous bands cross the duodenum**.',
+    w: {
+      'green vomiting': 'Bilious vomiting in an infant means obstruction below the ampulla until proven otherwise; volvulus is an emergency.',
+      'duodenojejunal junction on the right with a corkscrew appearance': 'The midgut did not rotate fully, so the small bowel sits on the right and has twisted around a narrow base.',
+      'fibrous bands cross the duodenum': 'Ladd bands run from the misplaced caecum across the duodenum and can obstruct it.',
+    },
+    x: 'Malrotation is abnormal midgut rotation in development, leaving the small bowel clumped on the right and the colon on the left, with fibrous Ladd bands. It can lead to volvulus (twisting around the mesentery, with infarction) and duodenal obstruction. Midgut volvulus is more common in infants and children (Minors); sigmoid volvulus in older adults (Seniors).',
+    hy: ['Malrotation: small bowel on the right, colon on the left, Ladd bands; risk of midgut volvulus (infants) and duodenal obstruction; bilious vomiting in an infant is an emergency.'],
+    lookalikes: {
+      gi_intussusception: 'Intussusception causes colicky pain, a sausage-shaped mass and currant jelly stool.',
+      gi_pyloric: 'Pyloric stenosis causes NON-bilious projectile vomiting with an olive mass.',
+      gi_sigmoid_volvulus: 'Sigmoid volvulus occurs in older adults with a coffee-bean sign on X-ray.',
+    },
+    vs: 'gi_intussusception',
+  },
+  {
+    id: 'gi_hirschsprung', name: 'Hirschsprung disease', chapter: 'gidev', tag: 'Aganglionic distal colon; RET',
+    s: 'A newborn with **Down syndrome** has **not passed meconium by 48 hours**, with a distended abdomen and bilious vomiting. Rectal exam is followed by an **explosive gush of stool**. Rectal suction biopsy shows **no ganglion cells**.',
+    w: {
+      'Down syndrome': 'Risk is increased with Down syndrome.',
+      'not passed meconium by 48 hours': 'The aganglionic segment cannot relax, so stool cannot pass.',
+      'explosive gush of stool': 'The finger opens the tight segment and releases the trapped stool (squirt sign), leaving an empty rectum.',
+      'no ganglion cells': 'Neural crest cells failed to migrate to the distal colon, so Auerbach and Meissner plexuses are missing.',
+    },
+    x: 'Hirschsprung disease is congenital megacolon from lack of ganglion cells (Auerbach and Meissner plexuses) in the distal colon, due to failed neural crest migration. It is associated with loss-of-function RET mutations (RET in the RECTum) and Down syndrome. It presents with failure to pass meconium in 48 hours, bilious vomiting and distension, then chronic constipation. The normal colon above the aganglionic segment dilates (transition zone). Diagnose by rectal suction biopsy; treat by resection.',
+    hy: ['Hirschsprung: absent ganglion cells in the distal colon (failed neural crest migration); RET; Down syndrome; no meconium in 48 h, squirt sign, empty rectum; rectal suction biopsy; resection.'],
+    lookalikes: {
+      gi_jejunal_atresia: 'Jejunal atresia shows a triple bubble with a gasless colon and missing bowel.',
+      gi_nec: 'NEC occurs in premature formula-fed babies with bloody stool and gas in the bowel wall.',
+      gi_malrotation: 'Malrotation with volvulus causes sudden bilious vomiting after normal stooling.',
+    },
+    vs: 'gi_jejunal_atresia',
+  },
+  {
+    id: 'gi_nec', name: 'Necrotizing enterocolitis', chapter: 'gidev', tag: 'Premature, formula-fed',
+    s: 'A baby born at **28 weeks** and **fed formula** develops abdominal distension, **bloody stools** and feeding intolerance in week 2. X-ray shows **bubbles of gas within the bowel wall** and gas in the portal vein.',
+    w: {
+      '28 weeks': 'An immature gut and immune system make premature babies vulnerable.',
+      'fed formula': 'Formula feeding raises the risk; breast milk is protective.',
+      'bloody stools': 'The intestinal mucosa dies and sloughs.',
+      'bubbles of gas within the bowel wall': 'Pneumatosis intestinalis: bacteria produce gas that enters the damaged bowel wall.',
+    },
+    x: 'Necrotising enterocolitis occurs in premature, formula-fed infants with an immature immune system. The intestinal mucosa necroses, most often in the terminal ileum and proximal colon. It can cause pneumatosis intestinalis, pneumoperitoneum and portal venous gas.',
+    hy: ['NEC: premature, formula-fed infants; necrosis of terminal ileum and proximal colon; pneumatosis intestinalis, pneumoperitoneum, portal venous gas.'],
+    lookalikes: {
+      gi_hirschsprung: 'Hirschsprung disease presents with no meconium and an empty rectum, without gas in the bowel wall.',
+      gi_malrotation: 'Malrotation with volvulus causes sudden bilious vomiting in a term baby.',
+      gi_intussusception: 'Intussusception occurs in older infants with colicky pain and currant jelly stool.',
+    },
+    vs: 'gi_hirschsprung',
+  },
+  {
+    id: 'gi_meckel', name: 'Meckel diverticulum', chapter: 'gidev', tag: 'True diverticulum; rule of 2s',
+    s: 'A **2-year-old boy** has **painless, bright red rectal bleeding** that has made him anaemic. Colonoscopy is normal. A **technetium-99m pertechnetate scan** shows a **spot of uptake in the right lower abdomen**.',
+    w: {
+      '2-year-old boy': 'It is twice as common in males and usually presents in the first 2 years.',
+      'painless, bright red rectal bleeding': 'Ectopic gastric mucosa in the pouch secretes acid that ulcerates the nearby ileum.',
+      'technetium-99m pertechnetate scan': 'Pertechnetate is taken up by gastric mucosa, so it lights up the ectopic stomach lining.',
+      'spot of uptake in the right lower abdomen': 'It sits on the ileum about 2 feet from the ileocaecal valve.',
+    },
+    x: 'A Meckel diverticulum is a true diverticulum from persistence of the vitelline (omphalomesenteric) duct, and the most common congenital GI anomaly. It may contain ectopic acid-secreting gastric mucosa and/or pancreatic tissue. It can cause painless haematochezia or melaena, RLQ pain, intussusception, volvulus or obstruction. Rule of 2s: 2 times as likely in males, 2 inches long, 2 feet from the ileocaecal valve, 2% of people, presents in the first 2 years, 2 types of epithelium. Diagnose with a Meckel (99mTc-pertechnetate) scan.',
+    hy: ['Meckel diverticulum: TRUE diverticulum, persistent vitelline duct; painless bleeding from ectopic gastric mucosa; rule of 2s; Tc-99m pertechnetate scan.'],
+    lookalikes: {
+      gi_intussusception: 'Intussusception causes colicky pain and currant jelly stool; a Meckel can be its lead point.',
+      gi_angiodysplasia: 'Angiodysplasia causes painless bleeding in OLDER adults from the right colon.',
+      gi_appendicitis: 'Appendicitis causes RLQ pain with fever, not painless bleeding.',
+    },
+    vs: 'gi_intussusception',
+  },
+  {
+    id: 'gi_intussusception', name: 'Intussusception', chapter: 'gidev', tag: 'Ileocaecal telescoping; target sign',
+    s: 'A 10-month-old had a **viral illness last week**. He now has **episodes of screaming and drawing up his legs** every 20 minutes, then **stool like redcurrant jelly**. There is a **sausage-shaped mass in the right abdomen**. Ultrasound shows a **target sign**.',
+    w: {
+      'viral illness last week': 'Viral infections (such as adenovirus) enlarge Peyer patches, which can act as the lead point.',
+      'episodes of screaming and drawing up his legs': 'Waves of peristalsis pull the bowel further in, causing intermittent colicky pain.',
+      'stool like redcurrant jelly': 'The trapped segment becomes ischaemic, and blood mixes with mucus.',
+      'sausage-shaped mass in the right abdomen': 'The telescoped bowel can be felt as a firm mass.',
+      'target sign': 'Bowel within bowel looks like concentric rings in cross-section.',
+    },
+    x: 'Intussusception is telescoping of a proximal bowel segment into a distal one, most commonly at the ileocaecal junction, typically in infants. It is usually idiopathic in children (linked to viral infection or rotavirus vaccine causing Peyer patch hypertrophy). Lead points are a Meckel diverticulum or small bowel haematoma (IgA vasculitis) in children, and a tumour in adults. It causes obstruction and ischaemia: intermittent pain, vomiting, currant jelly stool, a sausage-shaped mass and a target sign.',
+    hy: ['Intussusception: ileocaecal, infants; intermittent colicky pain, currant jelly stool, sausage mass, target sign; lead points Meckel or IgA vasculitis haematoma in children, tumour in adults.'],
+    lookalikes: {
+      gi_meckel: 'A Meckel diverticulum causes PAINLESS bleeding, though it can act as a lead point.',
+      gi_malrotation: 'Malrotation with volvulus causes sudden bilious vomiting in the first weeks of life.',
+      gi_appendicitis: 'Appendicitis gives constant RLQ pain with fever, without currant jelly stool.',
+    },
+    vs: 'gi_meckel',
+  },
+];

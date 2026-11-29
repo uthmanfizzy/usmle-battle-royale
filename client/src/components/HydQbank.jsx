@@ -10,6 +10,7 @@ import { MICRO_CASES, MICRO_BY_ID, MICRO_CHAPTERS } from '../hyd/micro/microCase
 import { RENAL_CASES, RENAL_BY_ID, RENAL_CHAPTERS } from '../hyd/renal/renalCases';
 import { RESP_CASES, RESP_BY_ID, RESP_CHAPTERS } from '../hyd/resp/respCases';
 import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../hyd/endo/endoCases';
+import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
@@ -45,6 +46,7 @@ const SUBJECTS = [
   { id: 'renal', name: 'Renal', icon: '🫘', open: true },
   { id: 'resp', name: 'Respiratory', icon: '🫁', open: true },
   { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
+  { id: 'gi', name: 'Gastrointestinal', icon: '🍽️', open: true },
   { id: 'neuro', name: 'Neurology', icon: '🧠' },
   { id: 'cardio', name: 'Cardiology', icon: '🫀' },
 ];
@@ -60,12 +62,13 @@ const DATA = {
   renal: { cases: RENAL_CASES, chapters: RENAL_CHAPTERS },
   resp: { cases: RESP_CASES, chapters: RESP_CHAPTERS },
   endo: { cases: ENDO_CASES, chapters: ENDO_CHAPTERS },
+  gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
 };
 const dataFor = (subject) => DATA[subject] || DATA.biochem;
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology' };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal' };
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
 // drive the Clinic); Immunology cases carry the card fields themselves.
 const cardOf = (c) => QB[c.id] || c;
