@@ -10,7 +10,7 @@ export default [
   {
     id: 'uwc_np040', src: 'NP-040', chapter: 'uwc-np-phys', tag: 'Efferent constriction',
     ask: 'Which change explains these numbers?',
-    s: 'After an infusion, a volunteer\'s **renal plasma flow falls** while **GFR rises slightly**, so **filtration fraction rises**.',
+    s: 'After an infusion, a volunteer\'s **renal plasma flow falls** while **GFR rises slightly**, so **filtration fraction rises**. Mean arterial pressure and plasma protein are unchanged. Ureteral pressure is normal.',
     w: {
       'renal plasma flow falls': 'Resistance has risen somewhere in the glomerular circuit.',
       'GFR rises slightly': 'Glomerular capillary pressure has risen, which happens when the outflow is narrowed.',
@@ -29,7 +29,7 @@ export default [
   {
     id: 'uwc_np185', src: 'NP-185', chapter: 'uwc-np-phys', tag: 'Filtration fraction',
     ask: 'What is the filtration fraction?',
-    s: 'In a healthy adult, **inulin clearance is 100 mL/min** and **PAH clearance is 500 mL/min**.',
+    s: 'In a healthy adult, **inulin clearance is 100 mL/min** and **PAH clearance is 500 mL/min**. Haematocrit is 45%. Both substances are given by steady IV infusion with timed urine collection.',
     w: {
       'inulin clearance is 100 mL/min': 'Inulin is filtered and neither reabsorbed nor secreted, so its clearance equals GFR.',
       'PAH clearance is 500 mL/min': 'PAH clearance estimates renal plasma flow.',
@@ -47,7 +47,7 @@ export default [
   {
     id: 'uwc_np100', src: 'NP-100', chapter: 'uwc-np-phys', tag: 'Creatinine clearance and GFR',
     ask: 'True GFR compared with creatinine clearance?',
-    s: 'A volunteer\'s **24-hour creatinine clearance is 120 mL/min**. **Creatinine is freely filtered and also secreted** by the proximal tubule.',
+    s: 'A volunteer\'s **24-hour creatinine clearance is 120 mL/min**. **Creatinine is freely filtered and also secreted** by the proximal tubule. Her serum creatinine is 0.9, and she is a healthy 30-year-old. Inulin clearance is also measured the same day.',
     w: {
       '24-hour creatinine clearance is 120 mL/min': 'Creatinine clearance is a common bedside GFR estimate.',
       'Creatinine is freely filtered and also secreted': 'Secretion adds creatinine to urine beyond what was filtered.',
@@ -65,7 +65,7 @@ export default [
   {
     id: 'uwc_np075', src: 'NP-075', chapter: 'uwc-np-phys', tag: 'Creatinine and muscle mass',
     ask: 'Why do their eGFRs differ?',
-    s: 'Two healthy men have the **same serum creatinine**. One is a **body-builder**, the other **frail and elderly**. Their measured GFRs differ a lot.',
+    s: 'Two healthy men have the **same serum creatinine**. One is a **body-builder**, the other **frail and elderly**. Their measured GFRs differ a lot. Both have normal urinalysis and blood pressure. Creatinine is 1.1 mg/dL in each.',
     w: {
       'same serum creatinine': 'Serum creatinine reflects both production and excretion.',
       'body-builder': 'More muscle makes more creatinine, so the same level means a higher GFR.',
@@ -84,7 +84,7 @@ export default [
   {
     id: 'uwc_np082', src: 'NP-082', chapter: 'uwc-np-phys', tag: 'Kidney in pregnancy',
     ask: 'Expected RBF, GFR and creatinine?',
-    s: 'A healthy woman at **28 weeks of pregnancy** has routine labs. Her **plasma volume and cardiac output are up**, and **relaxin levels are high**.',
+    s: 'A healthy woman at **28 weeks of pregnancy** has routine labs. Her **plasma volume and cardiac output are up**, and **relaxin levels are high**. Her urine dipstick shows a trace of glucose with normal blood glucose. She feels well and has no oedema.',
     w: {
       '28 weeks of pregnancy': 'Major renal adaptations peak in the second trimester.',
       'plasma volume and cardiac output are up': 'More blood reaches the kidneys.',
@@ -104,7 +104,7 @@ export default [
   {
     id: 'uwc_np214', src: 'NP-214', chapter: 'uwc-np-phys', tag: 'Transport maximum',
     ask: 'Which substance fits?',
-    s: 'A substance is **freely filtered** and **fully reabsorbed at normal plasma levels**, but **appears in urine once its plasma level exceeds a threshold**.',
+    s: 'A substance is **freely filtered** and **fully reabsorbed at normal plasma levels**, but **appears in urine once its plasma level exceeds a threshold**. In healthy people it appears in urine once plasma levels exceed about 180 to 200 mg/dL. A class of oral drugs lowers that threshold.',
     w: {
       'freely filtered': 'It passes the glomerulus easily.',
       'fully reabsorbed at normal plasma levels': 'Carriers in the PCT recover all of it.',
@@ -123,7 +123,7 @@ export default [
   {
     id: 'uwc_np018', src: 'NP-018', chapter: 'uwc-np-phys', tag: 'Drug interaction: secretion',
     ask: 'How does probenecid raise penicillin levels?',
-    s: 'A patient is given **probenecid with penicillin**. **Penicillin levels stay higher for longer** because **less penicillin reaches the urine**.',
+    s: 'A patient is given **probenecid with penicillin**. **Penicillin levels stay higher for longer** because **less penicillin reaches the urine**. He is being treated for neurosyphilis. Creatinine is normal, and penicillin protein binding is unchanged.',
     w: {
       'probenecid with penicillin': 'Both are organic anions handled by the same proximal tubule transporters.',
       'Penicillin levels stay higher for longer': 'Its renal elimination has been slowed.',
@@ -142,7 +142,7 @@ export default [
   {
     id: 'uwc_np070', src: 'NP-070', chapter: 'uwc-np-phys', tag: 'Loop diuretics',
     ask: 'Where does the drug act?',
-    s: 'In **acute decompensated heart failure with pulmonary oedema**, an IV drug causes **brisk diuresis within 30 minutes**. It also **raises urine calcium**.',
+    s: 'In **acute decompensated heart failure with pulmonary oedema**, an IV drug causes **brisk diuresis within 30 minutes**. It also **raises urine calcium**. He has crackles to the mid-lung fields and SpO2 of 88%. He develops mild tinnitus after a large dose.',
     w: {
       'acute decompensated heart failure with pulmonary oedema': 'A rapid, powerful diuretic is needed.',
       'brisk diuresis within 30 minutes': 'Loop diuretics are the most potent.',
@@ -161,7 +161,7 @@ export default [
   {
     id: 'uwc_np149', src: 'NP-149', chapter: 'uwc-np-phys', tag: 'Thiazide effects',
     ask: 'Which diuretic fits?',
-    s: 'An older woman taking a diuretic for hypertension has **Na 128**, **calcium 10.8**, **potassium 3.1** and a **metabolic alkalosis**.',
+    s: 'An older woman taking a diuretic for hypertension has **Na 128**, **calcium 10.8**, **potassium 3.1** and a **metabolic alkalosis**. She is confused and has leg cramps. Glucose and uric acid are also mildly high.',
     w: {
       'Na 128': 'Thiazides impair urine dilution in the DCT, so hyponatraemia is common.',
       'calcium 10.8': 'Thiazides increase calcium reabsorption in the DCT.',
@@ -181,7 +181,7 @@ export default [
   {
     id: 'uwc_np136', src: 'NP-136', chapter: 'uwc-np-phys', tag: 'Acetazolamide',
     ask: 'Where does the drug act?',
-    s: 'A woman with **acute angle-closure glaucoma** is given a drug that **makes her urine alkaline** and later causes a **normal anion gap acidosis**.',
+    s: 'A woman with **acute angle-closure glaucoma** is given a drug that **makes her urine alkaline** and later causes a **normal anion gap acidosis**. Her eye is red and painful, with a fixed mid-dilated pupil. She also takes the drug before trips to high altitude.',
     w: {
       'acute angle-closure glaucoma': 'Carbonic anhydrase inhibitors reduce aqueous humour production.',
       'makes her urine alkaline': 'Bicarbonate is not reclaimed, so it spills into urine.',
@@ -200,7 +200,7 @@ export default [
   {
     id: 'uwc_np129', src: 'NP-129', chapter: 'uwc-np-phys', tag: 'Spironolactone',
     ask: 'What will decrease?',
-    s: 'A man with **heart failure** is started on **spironolactone**. A month later his **potassium is 5.3** and bicarbonate has dropped slightly.',
+    s: 'A man with **heart failure** is started on **spironolactone**. A month later his **potassium is 5.3** and bicarbonate has dropped slightly. His ejection fraction is 30%, and he also takes lisinopril. Creatinine is 1.2.',
     w: {
       'heart failure': 'Aldosterone antagonists reduce mortality in heart failure.',
       'spironolactone': 'It blocks the mineralocorticoid receptor in principal and intercalated cells.',
@@ -219,7 +219,7 @@ export default [
   {
     id: 'uwc_np108', src: 'NP-108', chapter: 'uwc-np-phys', tag: 'ACE inhibitor hormones',
     ask: 'Expected hormone changes?',
-    s: 'A man starts **ramipril** for hypertension. Weeks later he develops a **dry cough**.',
+    s: 'A man starts **ramipril** for hypertension. Weeks later he develops a **dry cough**. He is 56 with no other medical problems. His BP has fallen from 158/96 to 132/84.',
     w: {
       'ramipril': 'ACE inhibitors block conversion of angiotensin I to II.',
       'dry cough': 'ACE also breaks down bradykinin; blocking it lets bradykinin accumulate.',
@@ -238,7 +238,7 @@ export default [
   {
     id: 'uwc_np157', src: 'NP-157', chapter: 'uwc-np-phys', tag: 'SGLT2 inhibitors',
     ask: 'Which drug lowers the glucose transport maximum?',
-    s: 'A drug for type 2 diabetes **lowers the maximum rate of glucose reabsorption** in the **proximal tubule**, causing **glucosuria at normal blood sugar** and **genital yeast infections**.',
+    s: 'A drug for type 2 diabetes **lowers the maximum rate of glucose reabsorption** in the **proximal tubule**, causing **glucosuria at normal blood sugar** and **genital yeast infections**. The patient has an HbA1c of 8.4% and heart failure. The drug also lowers weight and BP slightly.',
     w: {
       'lowers the maximum rate of glucose reabsorption': 'Blocking the main glucose carrier lowers Tm and the threshold.',
       'proximal tubule': 'SGLT2 sits in the early PCT and reabsorbs most filtered glucose.',
@@ -260,7 +260,7 @@ export default [
   {
     id: 'uwc_np060', src: 'NP-060', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
     ask: 'Expected PTH, Ca, phosphate, 25-OH D and 1,25-(OH)2 D?',
-    s: 'A man with **GFR 15** has **bone pain**. He takes vitamin D3 supplements, so his **storage vitamin D is normal**.',
+    s: 'A man with **GFR 15** has **bone pain**. He takes vitamin D3 supplements, so his **storage vitamin D is normal**. He is 58 with diabetic nephropathy and is not yet on dialysis. Alkaline phosphatase is high.',
     w: {
       'GFR 15': 'Failing kidneys cannot excrete phosphate or make calcitriol (1-alpha-hydroxylase).',
       'bone pain': 'Renal osteodystrophy from secondary hyperparathyroidism.',
@@ -280,7 +280,7 @@ export default [
   {
     id: 'uwc_np218', src: 'NP-218', chapter: 'uwc-np-ckd', tag: 'FGF23',
     ask: 'What keeps phosphate normal?',
-    s: 'A woman with **stage 3 CKD** has a **normal serum phosphate** although her GFR has halved. Her **calcitriol is already low**.',
+    s: 'A woman with **stage 3 CKD** has a **normal serum phosphate** although her GFR has halved. Her **calcitriol is already low**. She is 62 with hypertensive kidney disease. PTH is mildly raised, and calcium is normal.',
     w: {
       'stage 3 CKD': 'Fewer nephrons filter less phosphate.',
       'normal serum phosphate': 'Phosphate is compensated early in CKD.',
@@ -299,7 +299,7 @@ export default [
   {
     id: 'uwc_np031', src: 'NP-031', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia of CKD',
     ask: 'Main contributor to the low calcium?',
-    s: 'A man with **advanced CKD** has **carpal spasm when the BP cuff is inflated**. Labs: **calcium 7.4, phosphate 8.1**, PTH very high.',
+    s: 'A man with **advanced CKD** has **carpal spasm when the BP cuff is inflated**. Labs: **calcium 7.4, phosphate 8.1**, PTH very high. He has missed several dialysis sessions and does not take his phosphate binders. Albumin is 3.8 g/dL.',
     w: {
       'advanced CKD': 'Kidneys cannot excrete phosphate or make calcitriol.',
       'carpal spasm when the BP cuff is inflated': 'Trousseau sign of hypocalcaemia.',
@@ -318,7 +318,7 @@ export default [
   {
     id: 'uwc_np226', src: 'NP-226', chapter: 'uwc-np-ckd', tag: 'Osteitis fibrosa cystica',
     ask: 'Expected bone biopsy?',
-    s: 'A dialysis patient has **bone pain** and **subperiosteal bone loss on the radial side of the middle phalanges**. **PTH is 1200**.',
+    s: 'A dialysis patient has **bone pain** and **subperiosteal bone loss on the radial side of the middle phalanges**. **PTH is 1200**. She has had kidney failure for 9 years and has not taken her calcitriol. Alkaline phosphatase is high.',
     w: {
       'bone pain': 'High bone turnover weakens bone.',
       'subperiosteal bone loss on the radial side of the middle phalanges': 'The classic X-ray sign of hyperparathyroidism.',
@@ -337,7 +337,7 @@ export default [
   {
     id: 'uwc_np158', src: 'NP-158', chapter: 'uwc-np-ckd', tag: 'Dialysis amyloidosis',
     ask: 'Explanation?',
-    s: 'A man on **haemodialysis for 15 years** has **bilateral carpal tunnel syndrome** and **painful, stiff shoulders**. Joint biopsy shows **Congo red-positive deposits**.',
+    s: 'A man on **haemodialysis for 15 years** has **bilateral carpal tunnel syndrome** and **painful, stiff shoulders**. Joint biopsy shows **Congo red-positive deposits**. He has never had a transplant. Rheumatoid factor is negative, and his joints are not red or warm.',
     w: {
       'haemodialysis for 15 years': 'Dialysis membranes remove this protein poorly, so it builds up over years.',
       'bilateral carpal tunnel syndrome': 'Deposits compress the median nerve.',
@@ -357,7 +357,7 @@ export default [
   {
     id: 'uwc_np210', src: 'NP-210', chapter: 'uwc-np-ckd', tag: 'Erythropoietin therapy',
     ask: 'Most likely complication?',
-    s: 'A dialysis patient with **Hb 8.4** is started on an **erythropoiesis-stimulating agent**. Two months later his **Hb is 12.5**.',
+    s: 'A dialysis patient with **Hb 8.4** is started on an **erythropoiesis-stimulating agent**. Two months later his **Hb is 12.5**. He takes amlodipine and has been missing doses. His iron stores were topped up before treatment.',
     w: {
       'Hb 8.4': 'Anaemia of CKD from low EPO production.',
       'erythropoiesis-stimulating agent': 'Recombinant EPO or darbepoetin.',
@@ -378,7 +378,7 @@ export default [
   {
     id: 'uwc_np037', src: 'NP-037', chapter: 'uwc-np-vasc', tag: 'Bilateral RAS + ACE inhibitor',
     ask: 'Expected kidney changes?',
-    s: 'A 72-year-old with **bilateral renal artery stenosis** starts **lisinopril**. A week later his **creatinine has doubled** with a **bland urinalysis**.',
+    s: 'A 72-year-old with **bilateral renal artery stenosis** starts **lisinopril**. A week later his **creatinine has doubled** with a **bland urinalysis**. He has peripheral arterial disease and a carotid bruit. BP has fallen from 170/96 to 128/76.',
     w: {
       'bilateral renal artery stenosis': 'Low inflow means GFR depends on angiotensin II constricting the efferent arteriole.',
       'lisinopril': 'ACE inhibition removes efferent constriction.',
@@ -399,7 +399,7 @@ export default [
   {
     id: 'uwc_np113', src: 'NP-113', chapter: 'uwc-np-vasc', tag: 'Renovascular hypertension',
     ask: 'Expected hormone pattern?',
-    s: 'A 70-year-old smoker has **new, severe hypertension** and an **abdominal bruit**. Angiography shows **atherosclerotic narrowing of both renal arteries**. **Potassium is 3.2**.',
+    s: 'A 70-year-old smoker has **new, severe hypertension** and an **abdominal bruit**. Angiography shows **atherosclerotic narrowing of both renal arteries**. **Potassium is 3.2**. He has had a TIA and has claudication. Creatinine rose sharply when he was briefly given an ACE inhibitor.',
     w: {
       'new, severe hypertension': 'The most common cause of secondary hypertension in adults.',
       'abdominal bruit': 'Turbulent flow across the stenosis.',
@@ -420,7 +420,7 @@ export default [
   {
     id: 'uwc_np038', src: 'NP-038', chapter: 'uwc-np-vasc', tag: 'Juxtaglomerular cell tumour',
     ask: 'Most likely cause?',
-    s: 'A 25-year-old man has **BP 190/115** and **potassium 2.9**. **Renin and aldosterone are both very high**, but **both renal arteries are normal**. CT shows a **small solid renal cortical mass**.',
+    s: 'A 25-year-old man has **BP 190/115** and **potassium 2.9**. **Renin and aldosterone are both very high**, but **both renal arteries are normal**. CT shows a **small solid renal cortical mass**. He has headaches but no flushing or palpitations. Urine metanephrines are normal.',
     w: {
       'BP 190/115': 'Severe hypertension in a young man suggests a secondary cause.',
       'potassium 2.9': 'High aldosterone increases K+ secretion in the collecting duct.',
@@ -441,7 +441,7 @@ export default [
   {
     id: 'uwc_np216', src: 'NP-216', chapter: 'uwc-np-vasc', tag: 'Fibromuscular dysplasia',
     ask: 'Associated finding?',
-    s: 'A **32-year-old woman** dies of a **subarachnoid haemorrhage**. Her arteries show **fibrous webs alternating with small aneurysms**. She had **hypertension since her 20s**.',
+    s: 'A **32-year-old woman** dies of a **subarachnoid haemorrhage**. Her arteries show **fibrous webs alternating with small aneurysms**. She had **hypertension since her 20s**. She had a carotid bruit and once a brief episode of facial weakness. She never smoked and had normal cholesterol.',
     w: {
       '32-year-old woman': 'FMD mainly affects young and middle-aged women.',
       'subarachnoid haemorrhage': 'FMD also affects cerebral arteries and is associated with aneurysms.',
@@ -461,7 +461,7 @@ export default [
   {
     id: 'uwc_np169', src: 'NP-169', chapter: 'uwc-np-vasc', tag: 'TTP',
     ask: 'Expected kidney biopsy?',
-    s: 'A 35-year-old has **fever, confusion**, **platelets 18 000**, **schistocytes on smear** and **AKI**. PT and PTT are normal.',
+    s: 'A 35-year-old has **fever, confusion**, **platelets 18 000**, **schistocytes on smear** and **AKI**. PT and PTT are normal. She has petechiae and is drowsy. LDH is high, haptoglobin is low and the Coombs test is negative.',
     w: {
       'fever, confusion': 'Microthrombi in the brain cause neurological signs.',
       'platelets 18 000': 'Platelets are used up in microvascular clots.',
@@ -481,7 +481,7 @@ export default [
   {
     id: 'uwc_np194', src: 'NP-194', chapter: 'uwc-np-vasc', tag: 'Atheroembolic disease',
     ask: 'Expected kidney biopsy?',
-    s: 'Two weeks after **coronary angiography**, a 70-year-old has a **painful blue toe**, **lacy purple skin on the legs**, **eosinophilia** and rising creatinine.',
+    s: 'Two weeks after **coronary angiography**, a 70-year-old has a **painful blue toe**, **lacy purple skin on the legs**, **eosinophilia** and rising creatinine. He has a history of smoking and an aortic aneurysm. Complement levels are low, and urine shows eosinophils.',
     w: {
       'coronary angiography': 'A catheter scrapes aortic plaques and releases cholesterol crystals.',
       'painful blue toe': 'Small emboli block digital arteries.',
@@ -501,7 +501,7 @@ export default [
   {
     id: 'uwc_np232', src: 'NP-232', chapter: 'uwc-np-vasc', tag: 'Haemolytic uraemic syndrome',
     ask: 'Mechanism of kidney injury?',
-    s: 'A 4-year-old has **bloody diarrhoea after a petting farm visit**, then **anaemia with schistocytes, low platelets and oliguria**.',
+    s: 'A 4-year-old has **bloody diarrhoea after a petting farm visit**, then **anaemia with schistocytes, low platelets and oliguria**. The diarrhoea had stopped by the time he became pale. He has no fever or neurological signs.',
     w: {
       'bloody diarrhoea after a petting farm visit': 'E coli O157:H7 makes Shiga-like toxin.',
       'anaemia with schistocytes, low platelets and oliguria': 'The triad of HUS: microangiopathic haemolysis, thrombocytopenia and AKI.',
@@ -521,7 +521,7 @@ export default [
   {
     id: 'uwc_np051', src: 'NP-051', chapter: 'uwc-np-dev', tag: 'Potter sequence',
     ask: 'Best classification of the anomaly pattern?',
-    s: 'A newborn with **bilateral renal agenesis** has a **flat face, club feet and fatal pulmonary hypoplasia**, all from **oligohydramnios**.',
+    s: 'A newborn with **bilateral renal agenesis** has a **flat face, club feet and fatal pulmonary hypoplasia**, all from **oligohydramnios**. The pregnancy had no prenatal care. The infant has low-set ears and a beaked nose.',
     w: {
       'bilateral renal agenesis': 'No fetal urine, so little amniotic fluid after mid-pregnancy.',
       'flat face, club feet and fatal pulmonary hypoplasia': 'Compression and lack of fluid shape the face, limbs and lungs.',
@@ -540,7 +540,7 @@ export default [
   {
     id: 'uwc_np019', src: 'NP-019', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney',
     ask: 'Which structure stopped its ascent?',
-    s: 'A girl with **Turner syndrome** has a CT showing **kidneys joined at their lower poles**, sitting **low in the abdomen in front of the aorta**.',
+    s: 'A girl with **Turner syndrome** has a CT showing **kidneys joined at their lower poles**, sitting **low in the abdomen in front of the aorta**. She is 14 and has had two urinary tract infections. Her kidney function is normal.',
     w: {
       'Turner syndrome': 'Horseshoe kidney is more common with chromosomal aneuploidy.',
       'kidneys joined at their lower poles': 'The lower poles of the metanephroi fuse.',
@@ -559,7 +559,7 @@ export default [
   {
     id: 'uwc_np088', src: 'NP-088', chapter: 'uwc-np-dev', tag: 'Metanephric origins',
     ask: 'Which structure comes from the metanephric blastema?',
-    s: 'In development, the **ureteric bud** induces the **metanephric mesenchyme**. A fetus has a defect limited to the mesenchyme\'s derivatives.',
+    s: 'In development, the **ureteric bud** induces the **metanephric mesenchyme**. A fetus has a defect limited to the mesenchyme\'s derivatives. The ureters, pelvis, calyces and collecting ducts form normally. Glomeruli and tubules up to the end of the nephron are abnormal.',
     w: {
       'ureteric bud': 'The bud forms the ureter, pelvis, calyces and collecting ducts.',
       'metanephric mesenchyme': 'The mesenchyme forms the nephron from glomerulus to DCT.',
@@ -577,7 +577,7 @@ export default [
   {
     id: 'uwc_np044', src: 'NP-044', chapter: 'uwc-np-dev', tag: 'Patent urachus',
     ask: 'Most likely cause?',
-    s: 'A newborn has **clear yellow fluid leaking from the umbilicus** that **gets worse when he cries**. The fluid **tests positive for urea**.',
+    s: 'A newborn has **clear yellow fluid leaking from the umbilicus** that **gets worse when he cries**. The fluid **tests positive for urea**. He was born at term after an uneventful pregnancy. The area around the umbilicus is red and moist.',
     w: {
       'clear yellow fluid leaking from the umbilicus': 'Urine is leaking from the bladder to the umbilicus.',
       'gets worse when he cries': 'Crying raises abdominal and bladder pressure.',
@@ -596,7 +596,7 @@ export default [
   {
     id: 'uwc_np030', src: 'NP-030', chapter: 'uwc-np-dev', tag: 'ADPKD',
     ask: 'Most likely diagnosis?',
-    s: 'A 40-year-old has **flank pain, haematuria and hypertension**. Imaging shows **enlarged kidneys full of cysts** and **liver cysts**. His **father had a burst brain aneurysm**.',
+    s: 'A 40-year-old has **flank pain, haematuria and hypertension**. Imaging shows **enlarged kidneys full of cysts** and **liver cysts**. His **father had a burst brain aneurysm**. His BP is 160/98, and both kidneys are palpable. He also has a mid-systolic click on auscultation.',
     w: {
       'flank pain, haematuria and hypertension': 'Expanding cysts bleed and compress tissue, raising renin.',
       'enlarged kidneys full of cysts': 'Bilateral cysts throughout cortex and medulla.',
@@ -616,7 +616,7 @@ export default [
   {
     id: 'uwc_np174', src: 'NP-174', chapter: 'uwc-np-dev', tag: 'ARPKD',
     ask: 'Finding expected at birth?',
-    s: 'A fetal scan shows **both kidneys enlarged, bright and full of tiny cysts** with **almost no amniotic fluid**.',
+    s: 'A fetal scan shows **both kidneys enlarged, bright and full of tiny cysts** with **almost no amniotic fluid**. Neither parent has kidney disease. The fetus also has a small chest on imaging.',
     w: {
       'both kidneys enlarged, bright and full of tiny cysts': 'Dilated collecting ducts (fibrocystin defect) in ARPKD.',
       'almost no amniotic fluid': 'The kidneys make little urine, causing oligohydramnios.',
@@ -636,7 +636,7 @@ export default [
   {
     id: 'uwc_np036', src: 'NP-036', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC',
     ask: 'Which gene is lost?',
-    s: 'A 60-year-old ex-smoker has **painless haematuria** and a **renal mass of clear cells**. Cytogenetics show a **chromosome 3p deletion**.',
+    s: 'A 60-year-old ex-smoker has **painless haematuria** and a **renal mass of clear cells**. Cytogenetics show a **chromosome 3p deletion**. He has a raised haematocrit and has lost 5 kg. Chest CT shows several round lung nodules.',
     w: {
       'painless haematuria': 'RCC often presents with haematuria, flank pain or a mass.',
       'renal mass of clear cells': 'Clear cell RCC, the most common subtype, from PCT cells full of lipid and glycogen.',
@@ -655,7 +655,7 @@ export default [
   {
     id: 'uwc_np084', src: 'NP-084', chapter: 'uwc-np-tumour', tag: 'RCC polycythaemia',
     ask: 'Cause of the high haemoglobin?',
-    s: 'A smoker with a **flank mass and haematuria** has **Hb 19.2** with **normal WBC and platelets** and **normal oxygen saturation**.',
+    s: 'A smoker with a **flank mass and haematuria** has **Hb 19.2** with **normal WBC and platelets** and **normal oxygen saturation**. He is 64, has lost weight and has a raised calcium. Spleen size is normal.',
     w: {
       'flank mass and haematuria': 'Points to renal cell carcinoma.',
       'Hb 19.2': 'Erythrocytosis: too many red cells for a man of his size.',
@@ -675,7 +675,7 @@ export default [
   {
     id: 'uwc_np083', src: 'NP-083', chapter: 'uwc-np-tumour', tag: 'RCC venous invasion',
     ask: 'Which vessel is invaded?',
-    s: 'A smoker with a **left kidney mass** develops **swelling of both legs** and **dilated veins on the abdominal wall**.',
+    s: 'A smoker with a **left kidney mass** develops **swelling of both legs** and **dilated veins on the abdominal wall**. He is 66 and has also developed a varicocele that does not empty when he lies down. CT shows a large renal mass.',
     w: {
       'left kidney mass': 'RCC grows into the renal vein.',
       'swelling of both legs': 'Blocked venous return from both legs means a single vessel draining both is obstructed.',
@@ -694,7 +694,7 @@ export default [
   {
     id: 'uwc_np116', src: 'NP-116', chapter: 'uwc-np-tumour', tag: 'Urothelial carcinoma',
     ask: 'Most likely diagnosis?',
-    s: 'A 68-year-old who **worked for decades in a rubber and dye factory** and **smoked** has **painless visible haematuria** with **no casts**.',
+    s: 'A 68-year-old who **worked for decades in a rubber and dye factory** and **smoked** has **painless visible haematuria** with **no casts**. Urine cytology shows atypical cells. Kidney imaging is normal.',
     w: {
       'worked for decades in a rubber and dye factory': 'Aromatic amines (naphthylamine, benzidine) are concentrated in urine.',
       'smoked': 'Smoking is the biggest risk factor.',
@@ -714,7 +714,7 @@ export default [
   {
     id: 'uwc_np133', src: 'NP-133', chapter: 'uwc-np-tumour', tag: 'Myeloma cast nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 70-year-old has **back pain**, **anaemia**, **calcium 11.5** and **AKI**. **Total protein is far above albumin**. Biopsy shows **large waxy casts blocking tubules**.',
+    s: 'A 70-year-old has **back pain**, **anaemia**, **calcium 11.5** and **AKI**. **Total protein is far above albumin**. Biopsy shows **large waxy casts blocking tubules**. He has had several chest infections. A urine dipstick is negative for protein.',
     w: {
       'back pain': 'Lytic bone lesions in the spine from plasma cell activation of osteoclasts.',
       'anaemia': 'Marrow is replaced by plasma cells, so fewer red cells are made.',

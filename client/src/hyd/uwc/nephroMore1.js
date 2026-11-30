@@ -8,7 +8,7 @@ export default [
   {
     id: 'uwc_np029', src: 'NP-029', chapter: 'uwc-np-glom', tag: 'Anti-GBM disease',
     ask: 'Light microscopy?',
-    s: 'A man has **haemoptysis** and a **rapidly rising creatinine**. Immunofluorescence shows **linear IgG along the GBM**.',
+    s: 'A man has **haemoptysis** and a **rapidly rising creatinine**. Immunofluorescence shows **linear IgG along the GBM**. He is a 22-year-old smoker with fatigue and RBC casts in the urine. Complement is normal, and ANCA is negative.',
     w: {
       'haemoptysis': 'The same antibodies attack alveolar basement membrane.',
       'rapidly rising creatinine': 'Rapidly progressive glomerulonephritis over days to weeks.',
@@ -27,7 +27,7 @@ export default [
   {
     id: 'uwc_np034', src: 'NP-034', chapter: 'uwc-np-glom', tag: 'Lupus membranous',
     ask: 'Which lesion?',
-    s: 'A young woman with **lupus** has **heavy proteinuria** and oedema. Biopsy shows **thick capillary walls** with **spikes on silver stain** and no extra cells.',
+    s: 'A young woman with **lupus** has **heavy proteinuria** and oedema. Biopsy shows **thick capillary walls** with **spikes on silver stain** and no extra cells. She has a malar rash and arthritis. Albumin is 2.1 g/dL, and there is little haematuria.',
     w: {
       'lupus': 'Lupus can cause any of several glomerular patterns.',
       'heavy proteinuria': 'A nephrotic picture rather than a nephritic one.',
@@ -47,7 +47,7 @@ export default [
   {
     id: 'uwc_np052', src: 'NP-052', chapter: 'uwc-np-glom', tag: 'Subepithelial humps',
     ask: 'What are the humps?',
-    s: 'A child has **cola-coloured urine** three weeks after a **skin infection**. Electron microscopy shows **subepithelial humps**.',
+    s: 'A child has **cola-coloured urine** three weeks after a **skin infection**. Electron microscopy shows **subepithelial humps**. He is 8 and has new hypertension and reduced urine output. Serum C3 is low.',
     w: {
       'cola-coloured urine': 'Blood from inflamed glomeruli turns the urine dark.',
       'skin infection': 'Impetigo with a nephritogenic group A strep strain.',
@@ -66,7 +66,7 @@ export default [
   {
     id: 'uwc_np064', src: 'NP-064', chapter: 'uwc-np-glom', tag: 'Nephrotic oedema',
     ask: 'Which force is reduced?',
-    s: 'A man has **frothy urine** and **pitting ankle oedema**. His **serum albumin is 1.9 g/dL**.',
+    s: 'A man has **frothy urine** and **pitting ankle oedema**. His **serum albumin is 1.9 g/dL**. He is 45, with heavy proteinuria and high cholesterol. Heart and liver function are normal.',
     w: {
       'frothy urine': 'Heavy protein in the urine makes it foam.',
       'pitting ankle oedema': 'Fluid has moved from capillaries into the tissue.',
@@ -85,7 +85,7 @@ export default [
   {
     id: 'uwc_np078', src: 'NP-078', chapter: 'uwc-np-glom', tag: 'PSGN after impetigo',
     ask: 'Glomerular change?',
-    s: 'A boy has **dark urine**, **puffy eyes** and **high BP** a month after **facial impetigo**.',
+    s: 'A boy has **dark urine**, **puffy eyes** and **high BP** a month after **facial impetigo**. He is 9 and passing less urine than usual. Urine has RBC casts and mild proteinuria.',
     w: {
       'dark urine': 'Haematuria from glomerular inflammation.',
       'puffy eyes': 'Periorbital oedema from salt and water retention.',
@@ -105,7 +105,7 @@ export default [
   {
     id: 'uwc_np097', src: 'NP-097', chapter: 'uwc-np-glom', tag: 'Nephritic child',
     ask: 'Most likely diagnosis?',
-    s: 'A boy has **brown urine**, **periorbital oedema** and **high BP**. Urine shows **red cell casts**; **CK is normal**.',
+    s: 'A boy has **brown urine**, **periorbital oedema** and **high BP**. Urine shows **red cell casts**; **CK is normal**. He is 7, had a sore throat 2 weeks ago and has mild proteinuria. He has no muscle pain.',
     w: {
       'brown urine': 'Blood in the urine, darkened by acid.',
       'periorbital oedema': 'Salt and water retention shows first in loose tissue.',
@@ -126,7 +126,7 @@ export default [
   {
     id: 'uwc_np110', src: 'NP-110', chapter: 'uwc-np-glom', tag: 'PSGN prognosis',
     ask: 'Feature that predicts a poor outcome?',
-    s: 'Several patients have **poststreptococcal glomerulonephritis**. One feature predicts **lasting kidney damage**.',
+    s: 'Several patients have **poststreptococcal glomerulonephritis**. One feature predicts **lasting kidney damage**. They include children and adults, with and without hypertension at diagnosis. All have low C3 at onset.',
     w: {
       'poststreptococcal glomerulonephritis': 'Usually a self-limiting illness in children.',
       'lasting kidney damage': 'Progression to chronic kidney disease.',
@@ -144,7 +144,7 @@ export default [
   {
     id: 'uwc_np120', src: 'NP-120', chapter: 'uwc-np-glom', tag: 'PSGN immunofluorescence',
     ask: 'What glows on immunofluorescence?',
-    s: 'A boy has **facial puffiness** and **dark urine** after a **skin infection**. Biopsy is stained for **immune proteins**.',
+    s: 'A boy has **facial puffiness** and **dark urine** after a **skin infection**. Biopsy is stained for **immune proteins**. He is 6 and had impetigo a month ago. Serum C3 is low, and anti-DNase B is high.',
     w: {
       'facial puffiness': 'Periorbital oedema from salt retention.',
       'dark urine': 'Haematuria from glomerular inflammation.',
@@ -164,7 +164,7 @@ export default [
   {
     id: 'uwc_np168', src: 'NP-168', chapter: 'uwc-np-glom', tag: 'Low C3 in PSGN',
     ask: 'Additional finding?',
-    s: 'A boy has **periorbital oedema** and **red cell casts** two weeks after **strep throat**.',
+    s: 'A boy has **periorbital oedema** and **red cell casts** two weeks after **strep throat**. He is 8 with BP 136/88 and cola-coloured urine. ASO titre is high.',
     w: {
       'periorbital oedema': 'Salt and water retention from low GFR.',
       'red cell casts': 'A sign of glomerular bleeding.',
@@ -183,7 +183,7 @@ export default [
   {
     id: 'uwc_np128', src: 'NP-128', chapter: 'uwc-np-glom', tag: 'Cryoglobulinaemia',
     ask: 'Mechanism of kidney injury?',
-    s: 'A man who **injects drugs** has **dark urine**, **joint pain** and **purpura on his legs**. His complement is low.',
+    s: 'A man who **injects drugs** has **dark urine**, **joint pain** and **purpura on his legs**. His complement is low. He is 45 and has chronic hepatitis C. Rheumatoid factor is positive, and urine has RBC casts and protein.',
     w: {
       'injects drugs': 'A risk factor for hepatitis C infection.',
       'dark urine': 'Haematuria from glomerulonephritis.',
@@ -203,7 +203,7 @@ export default [
   {
     id: 'uwc_np140', src: 'NP-140', chapter: 'uwc-np-glom', tag: 'Minimal change proteinuria',
     ask: 'Why is protein in the urine?',
-    s: 'A child has **generalised oedema** and **heavy proteinuria**. Glomeruli look **normal on light microscopy**.',
+    s: 'A child has **generalised oedema** and **heavy proteinuria**. Glomeruli look **normal on light microscopy**. He is 4, had a cold 2 weeks ago and has normal BP, creatinine and complement. Urine has no blood.',
     w: {
       'generalised oedema': 'Low albumin lowers oncotic pressure.',
       'heavy proteinuria': 'More than 40 mg/m2/hour in a child.',
@@ -222,7 +222,7 @@ export default [
   {
     id: 'uwc_np161', src: 'NP-161', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'An adult has **nephrotic syndrome**. Electron microscopy shows **irregular dense deposits on the outer side of the GBM**.',
+    s: 'An adult has **nephrotic syndrome**. Electron microscopy shows **irregular dense deposits on the outer side of the GBM**. He is 60 with no haematuria and normal BP. Anti-PLA2R antibodies are positive.',
     w: {
       'nephrotic syndrome': 'Heavy proteinuria with low albumin and oedema.',
       'irregular dense deposits on the outer side of the GBM': 'Subepithelial immune complex deposits.',
@@ -240,7 +240,7 @@ export default [
   {
     id: 'uwc_np170', src: 'NP-170', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
     ask: 'Additional finding?',
-    s: 'A boy has **colicky abdominal pain**, **bloody stools** and **red urine**.',
+    s: 'A boy has **colicky abdominal pain**, **bloody stools** and **red urine**. He is 7 and had a cold last week. He has palpable purpura on his buttocks, and platelets are normal.',
     w: {
       'colicky abdominal pain': 'Vasculitis of the bowel wall causes the pain.',
       'bloody stools': 'GI bleeding from inflamed bowel vessels.',
@@ -259,7 +259,7 @@ export default [
   {
     id: 'uwc_np175', src: 'NP-175', chapter: 'uwc-np-glom', tag: 'NSAID minimal change',
     ask: 'Most likely diagnosis?',
-    s: 'A teen on **daily ibuprofen** has **nephrotic syndrome**. Glomeruli are **normal on light microscopy**.',
+    s: 'A teen on **daily ibuprofen** has **nephrotic syndrome**. Glomeruli are **normal on light microscopy**. She is 16 and takes it for sports injuries. She has periorbital oedema, and her urine has no blood.',
     w: {
       'daily ibuprofen': 'NSAIDs can trigger minimal change disease.',
       'nephrotic syndrome': 'Heavy proteinuria with oedema.',
@@ -278,7 +278,7 @@ export default [
   {
     id: 'uwc_np204', src: 'NP-204', chapter: 'uwc-np-glom', tag: 'AA amyloid',
     ask: 'Glomerular finding?',
-    s: 'After **25 years of poorly controlled rheumatoid arthritis**, a woman develops **nephrotic syndrome**.',
+    s: 'After **25 years of poorly controlled rheumatoid arthritis**, a woman develops **nephrotic syndrome**. She has persistently high ESR and CRP. Her tongue and heart are normal.',
     w: {
       '25 years of poorly controlled rheumatoid arthritis': 'Chronic inflammation keeps serum amyloid A high.',
       'nephrotic syndrome': 'Glomerular deposits cause heavy proteinuria.',
@@ -296,7 +296,7 @@ export default [
   {
     id: 'uwc_np212', src: 'NP-212', chapter: 'uwc-np-glom', tag: 'Full house pattern',
     ask: 'Underlying disease?',
-    s: 'A woman has **oedema**, **high BP** and **painful finger joints**. Immunofluorescence shows a **full house pattern**.',
+    s: 'A woman has **oedema**, **high BP** and **painful finger joints**. Immunofluorescence shows a **full house pattern**. She is 28, with a malar rash and mouth ulcers. C3 and C4 are low.',
     w: {
       'oedema': 'Salt retention and protein loss from glomerular disease.',
       'high BP': 'Reduced GFR with volume overload.',
@@ -316,7 +316,7 @@ export default [
   {
     id: 'uwc_np219', src: 'NP-219', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
     ask: 'Biopsy finding?',
-    s: 'A teen has **visible haematuria** **a day or two after each cold**. It clears by itself each time.',
+    s: 'A teen has **visible haematuria** **a day or two after each cold**. It clears by itself each time. He is 17, with normal BP and creatinine between episodes. Urine has RBC casts, and complement is normal.',
     w: {
       'visible haematuria': 'Gross haematuria from glomerular bleeding.',
       'a day or two after each cold': 'Synpharyngitic: at the same time as the infection.',
@@ -336,7 +336,7 @@ export default [
   {
     id: 'uwc_np011', src: 'NP-011', chapter: 'uwc-np-vasc', tag: 'Hypertensive nephrosclerosis',
     ask: 'Most likely cause?',
-    s: 'An elderly man has **CKD**. Biopsy shows **thick, narrowed arterioles** and **scarred glomeruli**. He has no diabetes.',
+    s: 'An elderly man has **CKD**. Biopsy shows **thick, narrowed arterioles** and **scarred glomeruli**. He has no diabetes. He is 78 and has had poorly controlled BP for 30 years. Ultrasound shows small kidneys with a finely granular surface.',
     w: {
       'CKD': 'Slow, long-term loss of kidney function.',
       'thick, narrowed arterioles': 'Hyaline arteriolosclerosis from long-term pressure.',
@@ -355,7 +355,7 @@ export default [
   {
     id: 'uwc_np138', src: 'NP-138', chapter: 'uwc-np-vasc', tag: 'Diabetic screening',
     ask: 'Best screening test?',
-    s: 'A man has **type 2 diabetes** with **normal creatinine**. He is screened for **early kidney damage**.',
+    s: 'A man has **type 2 diabetes** with **normal creatinine**. He is screened for **early kidney damage**. He is 55, was diagnosed this year and has BP 134/84. His urine dipstick is negative for protein.',
     w: {
       'type 2 diabetes': 'The leading cause of chronic kidney disease.',
       'normal creatinine': 'GFR is still preserved early on.',
@@ -374,7 +374,7 @@ export default [
   {
     id: 'uwc_np229', src: 'NP-229', chapter: 'uwc-np-vasc', tag: 'Hyaline arteriolosclerosis',
     ask: 'Underlying condition?',
-    s: 'A man has **uraemic itching**. Biopsy shows **glassy pink thickening** of **both afferent and efferent arterioles**.',
+    s: 'A man has **uraemic itching**. Biopsy shows **glassy pink thickening** of **both afferent and efferent arterioles**. He is 64 and has had poorly controlled diabetes for 20 years with retinopathy. Mesangial nodules are also seen.',
     w: {
       'uraemic itching': 'Pruritus of advanced kidney failure.',
       'glassy pink thickening': 'Hyaline arteriolosclerosis from leaked plasma proteins.',
@@ -393,7 +393,7 @@ export default [
   {
     id: 'uwc_np020', src: 'NP-020', chapter: 'uwc-np-vasc', tag: 'ACE inhibitor in RAS',
     ask: 'Which vessel lost its support?',
-    s: 'A man with **widespread atherosclerosis** has a **big creatinine rise** two weeks after **starting ramipril**.',
+    s: 'A man with **widespread atherosclerosis** has a **big creatinine rise** two weeks after **starting ramipril**. He is 70, with claudication and a carotid bruit. Potassium has risen to 5.4, and urinalysis is bland.',
     w: {
       'widespread atherosclerosis': 'Suggests renal artery stenosis.',
       'big creatinine rise': 'GFR has fallen sharply after the new drug.',
@@ -412,7 +412,7 @@ export default [
   {
     id: 'uwc_np132', src: 'NP-132', chapter: 'uwc-np-vasc', tag: 'Scleroderma renal crisis',
     ask: 'Injured structure?',
-    s: 'A woman with **systemic sclerosis** has **sudden severe hypertension** and **rapidly failing kidneys**.',
+    s: 'A woman with **systemic sclerosis** has **sudden severe hypertension** and **rapidly failing kidneys**. She is 45, with skin thickening of the hands and face and Raynaud phenomenon. She recently started high-dose prednisone, and her smear shows schistocytes.',
     w: {
       'systemic sclerosis': 'Fibrosis and small vessel damage throughout the body.',
       'sudden severe hypertension': 'High renin from poor kidney blood flow.',
@@ -431,7 +431,7 @@ export default [
   {
     id: 'uwc_np139', src: 'NP-139', chapter: 'uwc-np-vasc', tag: 'Atherosclerotic RAS',
     ask: 'Most likely diagnosis?',
-    s: 'A man with **pain after meals** has **one small kidney and one large** and **hard-to-control BP**.',
+    s: 'A man with **pain after meals** has **one small kidney and one large** and **hard-to-control BP**. He is 68, a heavy smoker, and has lost weight because eating hurts. An abdominal bruit is heard.',
     w: {
       'pain after meals': 'Mesenteric ischaemia from atherosclerosis.',
       'one small kidney and one large': 'The kidney with poor blood flow shrinks.',
@@ -450,7 +450,7 @@ export default [
   {
     id: 'uwc_np189', src: 'NP-189', chapter: 'uwc-np-vasc', tag: 'JG cell hyperplasia',
     ask: 'Which cells multiply?',
-    s: 'Months after **one renal artery is clipped** in an animal, the **clipped kidney** is examined.',
+    s: 'Months after **one renal artery is clipped** in an animal, the **clipped kidney** is examined. The animal develops sustained hypertension. Plasma renin is high.',
     w: {
       'one renal artery is clipped': 'An experimental model of renal artery stenosis.',
       'clipped kidney': 'It senses low perfusion pressure.',
@@ -468,7 +468,7 @@ export default [
   {
     id: 'uwc_np209', src: 'NP-209', chapter: 'uwc-np-vasc', tag: 'The contralateral kidney',
     ask: 'What does the other kidney do?',
-    s: 'The **right renal artery is clipped**. The **left kidney is normal** and is exposed to the **raised BP**.',
+    s: 'The **right renal artery is clipped**. The **left kidney is normal** and is exposed to the **raised BP**. The animal\'s mean arterial pressure rises by 30 mmHg. Plasma volume and GFR in the left kidney are measured.',
     w: {
       'right renal artery is clipped': 'The clipped kidney releases renin.',
       'left kidney is normal': 'Its artery is open and perfusion is normal.',
@@ -487,7 +487,7 @@ export default [
   {
     id: 'uwc_np217', src: 'NP-217', chapter: 'uwc-np-vasc', tag: 'Renal infarct',
     ask: 'Most likely diagnosis?',
-    s: 'A man with **palpitations** and **sleep apnoea** has **flank pain**. CT shows **wedge-shaped areas with no flow**.',
+    s: 'A man with **palpitations** and **sleep apnoea** has **flank pain**. CT shows **wedge-shaped areas with no flow**. He is 64, has an irregularly irregular pulse and is not on anticoagulation. LDH is high, and urine shows blood.',
     w: {
       'palpitations': 'Possible atrial fibrillation, a source of emboli.',
       'sleep apnoea': 'A risk factor for atrial fibrillation.',
@@ -507,7 +507,7 @@ export default [
   {
     id: 'uwc_np222', src: 'NP-222', chapter: 'uwc-np-vasc', tag: 'Bland sediment in RAS',
     ask: 'Repeat urinalysis?',
-    s: 'A man with **bilateral renal artery stenosis** has a **creatinine rise** after an **ACE inhibitor**.',
+    s: 'A man with **bilateral renal artery stenosis** has a **creatinine rise** after an **ACE inhibitor**. He is 74 with peripheral vascular disease. BP has fallen to 120/70, and creatinine went from 1.3 to 2.5.',
     w: {
       'bilateral renal artery stenosis': 'Both kidneys depend on angiotensin II for GFR.',
       'creatinine rise': 'GFR falls from lost efferent tone.',
@@ -528,7 +528,7 @@ export default [
   {
     id: 'uwc_np012', src: 'NP-012', chapter: 'uwc-np-dev', tag: 'Potter sequence',
     ask: 'Autopsy finding?',
-    s: 'A newborn of a mother with **no prenatal care** dies of **lung failure**. He has a **flat face** and **club feet**.',
+    s: 'A newborn of a mother with **no prenatal care** dies of **lung failure**. He has a **flat face** and **club feet**. The pregnancy had severe oligohydramnios. He has low-set ears and a small chest, and passed no urine before death.',
     w: {
       'no prenatal care': 'Oligohydramnios was never detected.',
       'lung failure': 'Pulmonary hypoplasia from too little amniotic fluid.',
@@ -548,7 +548,7 @@ export default [
   {
     id: 'uwc_np086', src: 'NP-086', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney origin',
     ask: 'Which structure fused?',
-    s: 'CT shows a **horseshoe kidney** sitting **low in the abdomen**.',
+    s: 'CT shows a **horseshoe kidney** sitting **low in the abdomen**. The patient is a 30-year-old woman with recurrent kidney stones. The fused part crosses in front of the aorta.',
     w: {
       'horseshoe kidney': 'The lower poles are joined across the midline.',
       'low in the abdomen': 'Ascent is blocked by the inferior mesenteric artery.',
@@ -566,7 +566,7 @@ export default [
   {
     id: 'uwc_np141', src: 'NP-141', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney counselling',
     ask: 'Best counselling?',
-    s: 'A **fetal ultrasound** shows a **horseshoe kidney**. The parents ask about the future.',
+    s: 'A **fetal ultrasound** shows a **horseshoe kidney**. The parents ask about the future. The rest of the scan is normal, with normal amniotic fluid. Both parents are healthy.',
     w: {
       'fetal ultrasound': 'The anomaly was found before birth.',
       'horseshoe kidney': 'The most common renal fusion anomaly.',
@@ -584,7 +584,7 @@ export default [
   {
     id: 'uwc_np147', src: 'NP-147', chapter: 'uwc-np-dev', tag: 'Urachal remnant',
     ask: 'Which remnant?',
-    s: 'A boy has **recurrent UTIs**. Imaging shows a **pouch from the bladder dome** running **toward the umbilicus**.',
+    s: 'A boy has **recurrent UTIs**. Imaging shows a **pouch from the bladder dome** running **toward the umbilicus**. He is 6, with suprapubic pain during UTIs. There has never been fluid from the umbilicus.',
     w: {
       'recurrent UTIs': 'Urine pools in the pouch and gets infected.',
       'pouch from the bladder dome': 'A bladder diverticulum at the top.',
@@ -603,7 +603,7 @@ export default [
   {
     id: 'uwc_np215', src: 'NP-215', chapter: 'uwc-np-dev', tag: 'ADPKD at birth',
     ask: 'Most likely later disease?',
-    s: 'A newborn has **normal kidneys on ultrasound**. His **father has kidney cysts** and needed dialysis at 50.',
+    s: 'A newborn has **normal kidneys on ultrasound**. His **father has kidney cysts** and needed dialysis at 50. His grandmother had a subarachnoid haemorrhage. He is well, with normal BP and urine.',
     w: {
       'normal kidneys on ultrasound': 'Early cysts may be too small to see.',
       'father has kidney cysts': 'An autosomal dominant family history.',
@@ -623,7 +623,7 @@ export default [
   {
     id: 'uwc_np027', src: 'NP-027', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC metastases',
     ask: 'Primary site?',
-    s: 'A smoker has **polycythaemia** and **round lung metastases** made of cells with **clear cytoplasm**.',
+    s: 'A smoker has **polycythaemia** and **round lung metastases** made of cells with **clear cytoplasm**. He is 61 with haematuria and flank pain. Hb is 18.5 g/dL with normal oxygen saturation.',
     w: {
       'polycythaemia': 'The tumour can secrete erythropoietin.',
       'round lung metastases': 'Cannonball lesions from blood spread.',
@@ -642,7 +642,7 @@ export default [
   {
     id: 'uwc_np057', src: 'NP-057', chapter: 'uwc-np-tumour', tag: 'RCC risk factor',
     ask: 'Risk factor that contributed?',
-    s: 'A man has a **kidney mass** and **lytic spinal metastases**.',
+    s: 'A man has a **kidney mass** and **lytic spinal metastases**. He is 59, has haematuria and back pain and has lost weight. He has no family history of cancer.',
     w: {
       'kidney mass': 'Suggests renal cell carcinoma.',
       'lytic spinal metastases': 'RCC bone metastases destroy bone.',
@@ -660,7 +660,7 @@ export default [
   {
     id: 'uwc_np085', src: 'NP-085', chapter: 'uwc-np-tumour', tag: 'Bladder cancer stage',
     ask: 'Worst prognostic feature?',
-    s: 'A **heavy smoker** has **bladder cancer** removed. The pathology report is reviewed.',
+    s: 'A **heavy smoker** has **bladder cancer** removed. The pathology report is reviewed. He is 70 and presented with painless haematuria. The tumour is high grade and papillary.',
     w: {
       'heavy smoker': 'The main risk factor for urothelial cancer.',
       'bladder cancer': 'Almost always urothelial carcinoma.',
@@ -678,7 +678,7 @@ export default [
   {
     id: 'uwc_np123', src: 'NP-123', chapter: 'uwc-np-tumour', tag: 'Urothelial cancer risk',
     ask: 'Main risk factor?',
-    s: 'An older man has **intermittent painless haematuria**. Cystoscopy shows a **papillary bladder tumour**.',
+    s: 'An older man has **intermittent painless haematuria**. Cystoscopy shows a **papillary bladder tumour**. He is 72 and has no occupational exposure. He has smoked 40 pack-years.',
     w: {
       'intermittent painless haematuria': 'The classic presentation of bladder cancer.',
       'papillary bladder tumour': 'Urothelial (transitional cell) carcinoma.',
@@ -696,7 +696,7 @@ export default [
   {
     id: 'uwc_np125', src: 'NP-125', chapter: 'uwc-np-tumour', tag: 'RCC with hypercalcaemia',
     ask: 'Most likely diagnosis?',
-    s: 'A smoker has **painless haematuria**, **weight loss**, **high calcium** and a **kidney mass**.',
+    s: 'A smoker has **painless haematuria**, **weight loss**, **high calcium** and a **kidney mass**. He is 60 with fatigue, constipation and polyuria. PTH is low.',
     w: {
       'painless haematuria': 'Blood from the tumour in the urinary tract.',
       'weight loss': 'A constitutional sign of cancer.',
@@ -716,7 +716,7 @@ export default [
   {
     id: 'uwc_np183', src: 'NP-183', chapter: 'uwc-np-tumour', tag: 'Clear cells',
     ask: 'Why do the cells look empty?',
-    s: 'Biopsy of a **renal tumour** shows cells that look **empty** with **sharp borders**.',
+    s: 'Biopsy of a **renal tumour** shows cells that look **empty** with **sharp borders**. The patient is 58 with haematuria and a flank mass. The tumour cut surface is golden-yellow.',
     w: {
       'renal tumour': 'A cortical mass in the kidney.',
       'empty': 'Contents dissolve during tissue processing.',
@@ -735,7 +735,7 @@ export default [
   {
     id: 'uwc_np208', src: 'NP-208', chapter: 'uwc-np-tumour', tag: 'RCC origin',
     ask: 'Tumour origin?',
-    s: 'A **chemical-plant worker** exposed to **solvents** has a **necrotic kidney mass** with clear cells.',
+    s: 'A **chemical-plant worker** exposed to **solvents** has a **necrotic kidney mass** with clear cells. He is 55, an ex-smoker, with haematuria and anaemia. The tumour is in the renal cortex.',
     w: {
       'chemical-plant worker': 'Occupational exposure to carcinogens.',
       'solvents': 'Trichloroethylene is linked to RCC.',

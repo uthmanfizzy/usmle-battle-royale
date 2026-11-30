@@ -8,7 +8,7 @@ export default [
   {
     id: 'uwc_np009', src: 'NP-009', chapter: 'uwc-np-ab', tag: 'Renal ammoniagenesis',
     ask: 'Which amino acid does the kidney use most?',
-    s: 'During **3 days of ketoacidosis**, a man\'s kidneys **greatly increase acid excretion**. Most of the extra acid leaves the body as **urinary ammonium (NH4+)**.',
+    s: 'During **3 days of ketoacidosis**, a man\'s kidneys **greatly increase acid excretion**. Most of the extra acid leaves the body as **urinary ammonium (NH4+)**. He has type 1 diabetes and missed several insulin doses. Serum bicarbonate is 10.',
     w: {
       '3 days of ketoacidosis': 'Chronic acid loads take days to switch on the kidney\'s full response.',
       'greatly increase acid excretion': 'The kidney must excrete H+ and make new bicarbonate.',
@@ -27,7 +27,7 @@ export default [
   {
     id: 'uwc_np023', src: 'NP-023', chapter: 'uwc-np-ab', tag: 'Proximal RTA (Fanconi)',
     ask: 'Site of the defect?',
-    s: 'A toddler with **failure to thrive and rickets** has a **normal anion gap acidosis**, **glucose in the urine with normal blood glucose**, and **low phosphate**.',
+    s: 'A toddler with **failure to thrive and rickets** has a **normal anion gap acidosis**, **glucose in the urine with normal blood glucose**, and **low phosphate**. She has bowed legs and widened wrists. Serum potassium is 3.1, and uric acid is low.',
     w: {
       'failure to thrive and rickets': 'Chronic acidosis and phosphate wasting impair growth and bone mineralisation.',
       'normal anion gap acidosis': 'Bicarbonate is lost in urine; chloride rises to replace it.',
@@ -47,7 +47,7 @@ export default [
   {
     id: 'uwc_np236', src: 'NP-236', chapter: 'uwc-np-ab', tag: 'Distal (type 1) RTA',
     ask: 'Mechanism of the acidosis?',
-    s: 'A woman with **Sjogren syndrome** has **normal anion gap acidosis**, **potassium 3.0** and **urine pH 6.6**. She has had **calcium phosphate stones**.',
+    s: 'A woman with **Sjogren syndrome** has **normal anion gap acidosis**, **potassium 3.0** and **urine pH 6.6**. She has had **calcium phosphate stones**. She has dry eyes and mouth and positive anti-Ro antibodies. Serum creatinine is normal.',
     w: {
       'Sjogren syndrome': 'Autoimmune disease attacks the collecting duct intercalated cells.',
       'normal anion gap acidosis': 'No new bicarbonate is made, so the acidosis is hyperchloraemic.',
@@ -68,7 +68,7 @@ export default [
   {
     id: 'uwc_np184', src: 'NP-184', chapter: 'uwc-np-ab', tag: 'Type 4 RTA',
     ask: 'Expected urine findings?',
-    s: 'A 66-year-old with **diabetic nephropathy** has **potassium 6.0** and **normal anion gap acidosis**. **Renin and aldosterone are low**.',
+    s: 'A 66-year-old with **diabetic nephropathy** has **potassium 6.0** and **normal anion gap acidosis**. **Renin and aldosterone are low**. He takes lisinopril. BP is 146/88, and creatinine is 2.0.',
     w: {
       'diabetic nephropathy': 'Damage to the juxtaglomerular apparatus causes hyporeninaemic hypoaldosteronism.',
       'potassium 6.0': 'Without aldosterone, principal cells cannot secrete K+.',
@@ -89,7 +89,7 @@ export default [
   {
     id: 'uwc_np053', src: 'NP-053', chapter: 'uwc-np-ab', tag: 'Normal anion gap acidosis',
     ask: 'Most likely category?',
-    s: 'A man has **Na 138, Cl 110, HCO3 18**. He has **no diarrhoea** and takes no drugs. Urine anion gap is positive.',
+    s: 'A man has **Na 138, Cl 110, HCO3 18**. He has **no diarrhoea** and takes no drugs. Urine anion gap is positive. He has type 2 diabetes and mild CKD. Glucose is 150 mg/dL, and he has no ketones.',
     w: {
       'Na 138, Cl 110, HCO3 18': 'Anion gap = 138 - (110 + 18) = 10: a normal gap, hyperchloraemic acidosis.',
       'no diarrhoea': 'The other main cause of normal gap acidosis is excluded.',
@@ -107,7 +107,7 @@ export default [
   {
     id: 'uwc_np130', src: 'NP-130', chapter: 'uwc-np-ab', tag: 'Salicylate toxicity',
     ask: 'Acid-base picture?',
-    s: 'A teenager who took **an unknown number of pills** has **tinnitus, vomiting and fast breathing**. **pH 7.44, PCO2 22, HCO3 15**, anion gap 22.',
+    s: 'A teenager who took **an unknown number of pills** has **tinnitus, vomiting and fast breathing**. **pH 7.44, PCO2 22, HCO3 15**, anion gap 22. She is sweating and has a temperature of 38.4 C. Her mother finds an empty aspirin bottle.',
     w: {
       'an unknown number of pills': 'An overdose with a characteristic symptom.',
       'tinnitus, vomiting and fast breathing': 'Tinnitus is classic for salicylates; they directly stimulate the respiratory centre.',
@@ -126,7 +126,7 @@ export default [
   {
     id: 'uwc_np146', src: 'NP-146', chapter: 'uwc-np-ab', tag: 'Pyloric stenosis',
     ask: 'Expected blood gas?',
-    s: 'A **4-week-old firstborn boy** has **projectile non-bilious vomiting after every feed** and an **olive-shaped mass** in the epigastrium.',
+    s: 'A **4-week-old firstborn boy** has **projectile non-bilious vomiting after every feed** and an **olive-shaped mass** in the epigastrium. He is hungry right after vomiting. He has lost weight, has dry mucous membranes and a sunken fontanelle.',
     w: {
       '4-week-old firstborn boy': 'Pyloric stenosis peaks at 2 to 6 weeks, more often in firstborn boys.',
       'projectile non-bilious vomiting after every feed': 'Gastric contents (HCl) are lost; the block is above the bile duct.',
@@ -146,7 +146,7 @@ export default [
   {
     id: 'uwc_np151', src: 'NP-151', chapter: 'uwc-np-ab', tag: 'Working up alkalosis',
     ask: 'Most useful next test?',
-    s: 'A 35-year-old has **metabolic alkalosis (HCO3 35) and low potassium** with **normal blood pressure**. She **denies vomiting or diuretic use**.',
+    s: 'A 35-year-old has **metabolic alkalosis (HCO3 35) and low potassium** with **normal blood pressure**. She **denies vomiting or diuretic use**. She works as a dancer and is very thin. Her dental enamel is eroded.',
     w: {
       'metabolic alkalosis (HCO3 35) and low potassium': 'The cause must be found among vomiting, diuretics, Bartter, Gitelman and others.',
       'normal blood pressure': 'Normotension makes primary hyperaldosteronism less likely.',
@@ -165,7 +165,7 @@ export default [
   {
     id: 'uwc_np197', src: 'NP-197', chapter: 'uwc-np-ab', tag: 'Hidden diuretic use',
     ask: 'Expected labs?',
-    s: 'A young woman with **bulimia** is **secretly taking furosemide**. She has **low potassium and metabolic alkalosis** but denies vomiting.',
+    s: 'A young woman with **bulimia** is **secretly taking furosemide**. She has **low potassium and metabolic alkalosis** but denies vomiting. She has Russell sign on her knuckles. BP is 96/60, and she is orthostatic.',
     w: {
       'bulimia': 'Patients with eating disorders may misuse diuretics or laxatives.',
       'secretly taking furosemide': 'Loop diuretics waste NaCl and K+ in urine while active.',
@@ -185,7 +185,7 @@ export default [
   {
     id: 'uwc_np159', src: 'NP-159', chapter: 'uwc-np-ab', tag: 'Laxative misuse',
     ask: 'Expected potassium, bicarbonate and aldosterone?',
-    s: 'A teenage gymnast **secretly misuses laxatives** to lose weight. She is **volume-depleted** with **muscle weakness**.',
+    s: 'A teenage gymnast **secretly misuses laxatives** to lose weight. She is **volume-depleted** with **muscle weakness**. She has frequent watery stools and mild abdominal cramps. Colonoscopy shows dark brown pigmentation of the colon.',
     w: {
       'secretly misuses laxatives': 'Chronic diarrhoea from laxatives loses potassium in stool.',
       'volume-depleted': 'Low volume activates the RAAS, raising aldosterone.',
@@ -205,7 +205,7 @@ export default [
   {
     id: 'uwc_np186', src: 'NP-186', chapter: 'uwc-np-ab', tag: 'Beta-agonist hypokalaemia',
     ask: 'Why is potassium low?',
-    s: 'An asthmatic is given **many back-to-back albuterol nebulisers**. Two hours later **potassium is 2.9**, down from 4.2. Kidney function is normal.',
+    s: 'An asthmatic is given **many back-to-back albuterol nebulisers**. Two hours later **potassium is 2.9**, down from 4.2. Kidney function is normal. He has tremor and a heart rate of 118. ECG shows flattened T waves and U waves.',
     w: {
       'many back-to-back albuterol nebulisers': 'Beta-2 agonists stimulate the Na+/K+ ATPase.',
       'potassium is 2.9': 'K+ moved into cells, not lost from the body, so it fell within hours.',
@@ -223,7 +223,7 @@ export default [
   {
     id: 'uwc_np231', src: 'NP-231', chapter: 'uwc-np-ab', tag: 'Refeeding hypophosphataemia',
     ask: 'Cause of the low phosphate?',
-    s: 'A **malnourished man with alcohol use disorder** is given **IV dextrose**. A day later he is weak and confused, with **phosphate 0.8 mg/dL**.',
+    s: 'A **malnourished man with alcohol use disorder** is given **IV dextrose**. A day later he is weak and confused, with **phosphate 0.8 mg/dL**. He has not eaten properly for weeks. He develops muscle weakness and shortness of breath.',
     w: {
       'malnourished man with alcohol use disorder': 'Total body phosphate is already depleted.',
       'IV dextrose': 'Glucose triggers insulin release.',
@@ -244,7 +244,7 @@ export default [
   {
     id: 'uwc_np049', src: 'NP-049', chapter: 'uwc-np-water', tag: 'SIADH',
     ask: 'Expected serum osm, urine osm and urine Na?',
-    s: 'A heavy smoker with a **central lung mass** is confused with **Na 121**. He is **clinically euvolaemic** with no oedema.',
+    s: 'A heavy smoker with a **central lung mass** is confused with **Na 121**. He is **clinically euvolaemic** with no oedema. He has lost 6 kg over 2 months. Creatinine is normal, and serum uric acid is low.',
     w: {
       'central lung mass': 'Small cell lung cancer secretes ADH ectopically.',
       'Na 121': 'Retained free water dilutes sodium.',
@@ -264,7 +264,7 @@ export default [
   {
     id: 'uwc_np092', src: 'NP-092', chapter: 'uwc-np-water', tag: 'Drug-induced SIADH',
     ask: 'Which drug is most likely?',
-    s: 'A woman with **epilepsy and trigeminal neuralgia** has **Na 124**, **euvolaemia** and **concentrated urine** with a high urine sodium.',
+    s: 'A woman with **epilepsy and trigeminal neuralgia** has **Na 124**, **euvolaemia** and **concentrated urine** with a high urine sodium. She feels nauseous and has a mild headache. BP is normal, and she has no oedema or orthostasis.',
     w: {
       'epilepsy and trigeminal neuralgia': 'One drug treats both conditions.',
       'Na 124': 'Hyponatraemia from water retention.',
@@ -284,7 +284,7 @@ export default [
   {
     id: 'uwc_np176', src: 'NP-176', chapter: 'uwc-np-water', tag: 'Central DI',
     ask: 'Most likely diagnosis?',
-    s: 'After **head trauma**, a man passes **8 L of dilute urine a day**. Urine **stays dilute during water deprivation** but **concentrates sharply after desmopressin**.',
+    s: 'After **head trauma**, a man passes **8 L of dilute urine a day**. Urine **stays dilute during water deprivation** but **concentrates sharply after desmopressin**. Serum sodium is 149. He is constantly thirsty and prefers ice-cold water.',
     w: {
       'head trauma': 'Damage to the hypothalamus or posterior pituitary stops ADH release.',
       '8 L of dilute urine a day': 'Without ADH, collecting ducts cannot reabsorb water.',
@@ -304,7 +304,7 @@ export default [
   {
     id: 'uwc_np181', src: 'NP-181', chapter: 'uwc-np-water', tag: 'Lithium nephrogenic DI',
     ask: 'Which segment is impaired?',
-    s: 'A woman on **long-term lithium for bipolar disorder** has **polyuria with dilute urine** that **does not concentrate after desmopressin**.',
+    s: 'A woman on **long-term lithium for bipolar disorder** has **polyuria with dilute urine** that **does not concentrate after desmopressin**. She drinks 6 L a day and wakes at night to urinate. Serum sodium is 146, and calcium is normal.',
     w: {
       'long-term lithium for bipolar disorder': 'Lithium enters principal cells through ENaC and blocks ADH signalling.',
       'polyuria with dilute urine': 'Water cannot be reabsorbed in the final segment.',
@@ -323,7 +323,7 @@ export default [
   {
     id: 'uwc_np177', src: 'NP-177', chapter: 'uwc-np-water', tag: 'Nephrogenic DI treatment',
     ask: 'Best treatment besides water?',
-    s: 'A boy with **X-linked nephrogenic DI** has constant thirst and **polyuria**. **Desmopressin had no effect**.',
+    s: 'A boy with **X-linked nephrogenic DI** has constant thirst and **polyuria**. **Desmopressin had no effect**. He is 2 years old, below the 5th centile for weight, and has had episodes of fever with high sodium. Serum sodium today is 150.',
     w: {
       'X-linked nephrogenic DI': 'A V2 receptor mutation makes the collecting duct deaf to ADH.',
       'polyuria': 'Large volumes of dilute urine.',
@@ -342,7 +342,7 @@ export default [
   {
     id: 'uwc_np058', src: 'NP-058', chapter: 'uwc-np-water', tag: 'Primary polydipsia',
     ask: 'Best management?',
-    s: 'A woman with **schizophrenia** drinks constantly and has **Na 131**. Urine is dilute, but **concentrates normally during water deprivation**; **desmopressin adds nothing**.',
+    s: 'A woman with **schizophrenia** drinks constantly and has **Na 131**. Urine is dilute, but **concentrates normally during water deprivation**; **desmopressin adds nothing**. She is on an antipsychotic that leaves her mouth dry. Serum osmolality is 268, and she has no oedema.',
     w: {
       'schizophrenia': 'Psychogenic polydipsia is common in psychiatric illness.',
       'Na 131': 'Water intake exceeds excretion, diluting sodium (in DI it would be high).',
@@ -362,7 +362,7 @@ export default [
   {
     id: 'uwc_np026', src: 'NP-026', chapter: 'uwc-np-water', tag: 'Concentrating without ADH',
     ask: 'Where is tubular fluid most concentrated?',
-    s: 'A patient with **complete central DI** (no ADH at all) passes urine of 80 mOsm/L. Tubular fluid is sampled along the nephron.',
+    s: 'A patient with **complete central DI** (no ADH at all) passes urine of 80 mOsm/L. Tubular fluid is sampled along the nephron. The deficiency followed pituitary surgery. Serum sodium is 147, and he has not been given any treatment yet.',
     w: {
       'complete central DI': 'Without ADH, the collecting duct stays impermeable to water.',
     },
@@ -379,7 +379,7 @@ export default [
   {
     id: 'uwc_np211', src: 'NP-211', chapter: 'uwc-np-water', tag: 'Diluting segment',
     ask: 'Where is tubular fluid most dilute?',
-    s: 'A **severely dehydrated climber** has **very high ADH** and urine of 1100 mOsm/L. Tubular fluid is sampled along the nephron.',
+    s: 'A **severely dehydrated climber** has **very high ADH** and urine of 1100 mOsm/L. Tubular fluid is sampled along the nephron. She has been climbing for 10 hours without water. Serum osmolality is 305, and plasma ADH is markedly raised.',
     w: {
       'severely dehydrated climber': 'The body is conserving as much water as it can.',
       'very high ADH': 'ADH acts on the collecting duct, not the ascending limb or early DCT.',
@@ -397,7 +397,7 @@ export default [
   {
     id: 'uwc_np190', src: 'NP-190', chapter: 'uwc-np-water', tag: 'ADH and urea',
     ask: 'Clearance of which substance falls most after desmopressin?',
-    s: 'A healthy volunteer is given **desmopressin**. Urine becomes concentrated, and **inner medullary collecting duct urea transporters are inserted**.',
+    s: 'A healthy volunteer is given **desmopressin**. Urine becomes concentrated, and **inner medullary collecting duct urea transporters are inserted**. Clearances of urea, creatinine, inulin and PAH are measured before and after the dose. GFR and renal plasma flow do not change.',
     w: {
       'desmopressin': 'ADH (V2) inserts aquaporin-2 and urea transporters (UT-A1) in the collecting duct.',
       'inner medullary collecting duct urea transporters are inserted': 'Urea is reabsorbed into the medulla, building the osmotic gradient.',
@@ -415,7 +415,7 @@ export default [
   {
     id: 'uwc_np035', src: 'NP-035', chapter: 'uwc-np-water', tag: 'Mannitol',
     ask: 'Immediate effects?',
-    s: 'A man with **raised intracranial pressure** gets **IV mannitol**. In the minutes after the infusion, **water moves out of cells** into plasma.',
+    s: 'A man with **raised intracranial pressure** gets **IV mannitol**. In the minutes after the infusion, **water moves out of cells** into plasma. He has a head injury, and his GCS has fallen from 13 to 9. Before the infusion, sodium is 140 and serum osmolality is 290.',
     w: {
       'raised intracranial pressure': 'Mannitol draws water out of the brain.',
       'IV mannitol': 'An osmotically active sugar that stays in the ECF and is freely filtered but not reabsorbed.',
@@ -435,7 +435,7 @@ export default [
   {
     id: 'uwc_np103', src: 'NP-103', chapter: 'uwc-np-water', tag: 'BUN in hypovolaemia',
     ask: 'Which kidney change raises the BUN:Cr ratio?',
-    s: 'A man in **hypovolaemic shock from a GI bleed** has **BUN 60 and creatinine 1.5**. Urine is concentrated and urine Na low.',
+    s: 'A man in **hypovolaemic shock from a GI bleed** has **BUN 60 and creatinine 1.5**. Urine is concentrated and urine Na low. He vomited blood twice, his HR is 124 and his BP 88/54. His baseline creatinine was 1.0.',
     w: {
       'hypovolaemic shock from a GI bleed': 'Low volume activates ADH, AT II and aldosterone; blood in the gut is also digested to urea.',
       'BUN 60 and creatinine 1.5': 'BUN:Cr of 40 means urea is rising more than creatinine.',
