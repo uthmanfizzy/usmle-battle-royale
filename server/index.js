@@ -4321,6 +4321,13 @@ io.on('connection', (socket) => {
     // First choice is always the mode the player actually picked.
     let lobby = open.filter(l => l.gameMode === gameMode).sort(byFullest)[0];
 
+    // Clue Ladder's quick play joins a RANDOM open Clue Ladder room, and only
+    // a Clue Ladder room: the player chose a ward and a clock for this game.
+    if (gameMode === 'clue_ladder') {
+      const rooms = open.filter(l => l.gameMode === 'clue_ladder');
+      lobby = rooms[Math.floor(Math.random() * rooms.length)];
+    }
+
     // Second choice is SOMEBODY ELSE'S ROOM, whatever mode it is on.
     //
     // Without this, "quick join" only ever found a lobby when the two players
@@ -4336,7 +4343,7 @@ io.on('connection', (socket) => {
     // ranked match. The host presses Start now, so an open duel is just
     // another room with someone waiting in it, and the player who lands there
     // sees the duel's settings and can leave before a single question.
-    if (!lobby) lobby = open.sort(byFullest)[0];
+    if (!lobby && gameMode !== 'clue_ladder') lobby = open.sort(byFullest)[0];
 
     if (lobby) {
       lobby.players.set(socket.id, {

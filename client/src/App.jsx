@@ -860,7 +860,7 @@ export default function App() {
         });
       } else if (action === 'find') {
         // FIND MATCH - use quick join (matchmaking)
-        handleQuickJoin();
+        handleQuickJoin({ mode });
       }
     }
   }
@@ -984,9 +984,11 @@ export default function App() {
   function handleRemoveBot(botId)    { socket.emit('remove_bot', { botId }); }
   function handleToggleQuickJoin(open) { socket.emit('toggle_quick_join', { open }); }
 
-  function handleQuickJoin({ onCreating, onError } = {}) {
+  // `mode` is passed when the caller has only just picked it: setGameMode has
+  // not landed yet, so the state would still hold the previous mode.
+  function handleQuickJoin({ onCreating, onError, mode = null } = {}) {
     setError('');
-    socket.timeout(8000).emit('quick_join', { username, gameMode, difficulty, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
+    socket.timeout(8000).emit('quick_join', { username, gameMode: mode || gameMode, difficulty, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
       if (err) {
         setError('Quick join timed out. Please try again.');
         if (onError) onError();

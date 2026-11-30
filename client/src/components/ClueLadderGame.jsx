@@ -106,6 +106,31 @@ function Podium({ rows, me }) {
   );
 }
 
+/** One player's review: strong and weak topics, plus the diseases behind them. */
+function Review({ review }) {
+  const { strong = [], weak = [], missed = [], nailed = [] } = review;
+  const topic = (g) => (
+    <li key={g.group}>
+      <span className="cl-review-topic">{g.icon} {g.group}</span>
+      <small>{g.solved}/{g.played} solved · avg {g.avg} attempts</small>
+    </li>
+  );
+  return (
+    <div className="cl-review">
+      <div className="cl-review-col is-strong">
+        <h3>💪 Strengths</h3>
+        {strong.length ? <ul>{strong.map(topic)}</ul> : <p className="cl-review-empty">No topic solved cleanly yet. Every case is a step up the ladder.</p>}
+        {nailed.length > 0 && <p className="cl-review-list"><b>Nailed in 1–2 attempts:</b> {nailed.join(', ')}</p>}
+      </div>
+      <div className="cl-review-col is-weak">
+        <h3>📚 To work on</h3>
+        {weak.length ? <ul>{weak.map(topic)}</ul> : <p className="cl-review-empty">No weak topics this shift. Try a harder ward or a shorter clock.</p>}
+        {missed.length > 0 && <p className="cl-review-list"><b>Missed:</b> {missed.join(', ')}</p>}
+      </div>
+    </div>
+  );
+}
+
 export default function ClueLadderGame({ players = [], username, gameResult, onLeave, onPlayAgain, isHost, muted, onToggleMute }) {
   const [phase, setPhase] = useState('loading');     // loading | intro | playing | reveal | final
   const [round, setRound] = useState(null);
@@ -126,7 +151,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
   const [openNote, setOpenNote] = useState(null);     // `${rung}-${note}` of the open "why" note
   const [ready, setReady] = useState(null);           // during the reveal: { count, total } ready for the next case
   const [iAmReady, setIAmReady] = useState(false);
-  const [confirmSkip, setConfirmSkip] = useState(false);
   const inputRef = useRef(null);
   const ladderEnd = useRef(null);
 
@@ -194,7 +218,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       setOpenNote(null);
       setReady(null);
       setIAmReady(false);
-      setConfirmSkip(false);
       if (d.phase === 'playing') {
         setPhase('playing');
         setDeadline(Date.now() + (d.msLeft || 0));
@@ -215,7 +238,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     const onReveal = (d) => {
       setReveal(d);
       setOpenNote(null);
-      setConfirmSkip(false);
       clueSfx.reveal();
       markClSeen(d.answerKey);
       setRevealEnds(Date.now() + (d.msLeft || 11000));
@@ -308,11 +330,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     }
     if (res.result === 'repeat') { setMsg({ kind: 'warn', text: 'You already tried that one.' }); return; }
     if (res.reason === 'closed') { setMsg({ kind: 'warn', text: 'Time is up for this case.' }); return; }
-    if (res.result === 'skipped') {
-      clueSfx.pass();
-      setMsg({ kind: 'lose', text: 'Case skipped. It counts as unsolved (7), and every clue is open to read.' });
-      return;
-    }
     if (res.result === 'correct') {
       clueSfx.correct(res.me?.attempts || 3);
       setMsg({ kind: 'win', text: `Correct! ${res.name} on attempt ${res.me?.attempts}.` });
@@ -339,21 +356,8 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     socket.emit('cl_pass', (res) => handleResult(res, null));
   }
 
-  // Skip this case: two taps, because it counts as unsolved.
-  function skip() {
-    if (!canAct) return;
-    if (!confirmSkip) {
-      clueSfx.tap();
-      setConfirmSkip(true);
-      setTimeout(() => setConfirmSkip(false), 3500);
-      return;
-    }
-    setConfirmSkip(false);
-    setBusy(true);
-    socket.emit('cl_skip', (res) => handleResult(res, null));
-  }
-
-  // During the reveal: ready for the next case (it starts once everyone is).
+  // On the answer screen: "done reading". The next case starts once every
+  // player has voted, or when the reading clock runs out.
   function nextCase() {
     if (iAmReady) return;
     clueSfx.tap();
@@ -388,7 +392,21 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
             </p>
           )}
           <Podium rows={rows} me={username} />
-          <ClueSection letter="A" title="Leaderboard" />
+          {mine?.review && <ClueSection letter="A" title="Your strengths & weaknesses" />}
+          {mine?.review && <Review review={mine.review} />}
+          {rows.some(r => r.username !== username && r.review) && <ClueSection letter="B" title="Everyone's strengths & weaknesses" />}
+          {rows.some(r => r.username !== username && r.review) && (
+            <div className="clt-panel cl-review-all">
+              {rows.filter(r => r.username !== username && r.review).map(r => (
+                <div key={r.id || r.username} className="cl-review-row">
+                  <b>{r.username}</b>
+                  <span className="cl-review-mini is-strong">💪 {r.review.strong.length ? r.review.strong.map(g => g.group).join(', ') : '—'}</span>
+                  <span className="cl-review-mini is-weak">📚 {r.review.weak.length ? r.review.weak.map(g => g.group).join(', ') : '—'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <ClueSection letter="C" title="Leaderboard" />
           <div className="clt-panel">
           <table className="cl-table">
             <thead><tr><th>#</th><th>Player</th><th>Attempts</th><th>Solved</th><th>Time</th></tr></thead>
@@ -402,7 +420,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
             </tbody>
           </table>
           </div>
-          <ClueSection letter="B" title="The case files" />
+          <ClueSection letter="D" title="The case files" />
           <ol className="cl-recap">
             {(gameResult.history || []).map(h => (
               <li key={h.index}>
@@ -498,15 +516,18 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
               </tbody>
             </table>
             <div className="cl-reveal-foot">
-              <p className="cl-reveal-next">{reveal.isLast ? 'Final results' : 'Next case'} in {fmtSecs(Math.max(0, revealEnds - now))}s</p>
+              <p className="cl-reveal-next">
+                {reveal.isLast ? 'Final results' : 'Next case'} in {fmtSecs(Math.max(0, revealEnds - now))}s
+                {ready && ready.total > 1 && <> · <b>{ready.count}/{ready.total}</b> done reading</>}
+              </p>
               <button type="button" className="clt-cta cl-next-btn" onClick={nextCase} disabled={iAmReady}>
-                <span>{iAmReady ? (ready && ready.total > 1 ? `Ready · ${ready.count}/${ready.total}` : 'Ready') : reveal.isLast ? 'Final results' : 'Next case'}</span>
+                <span>{iAmReady
+                  ? (ready && ready.total > 1 && ready.count < ready.total ? `Waiting for others · ${ready.count}/${ready.total}` : 'Moving on…')
+                  : reveal.isLast ? 'Done reading · results' : 'Done reading · skip'}</span>
                 <i aria-hidden="true">→</i>
               </button>
             </div>
-            {ready && ready.total > 1 && !iAmReady && ready.count > 0 && (
-              <p className="cl-note">{ready.count} of {ready.total} {ready.count === 1 ? 'player is' : 'players are'} ready to move on.</p>
-            )}
+            <p className="cl-note">Take your time with the study note and the case file. Vote to skip when you are done; the next case starts once everyone has.</p>
           </div>
         </section>
       )}
@@ -543,7 +564,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                 </div>
                 {done ? (
                   <p className={`cl-done ${me?.solved ? 'is-win' : 'is-lose'}`}>
-                    {me?.solved ? `Solved on attempt ${me.attempts}. Waiting for the others…` : me?.skipped ? 'Skipped. Read the full ladder while the others finish…' : 'Out of clues. Waiting for the others…'}
+                    {me?.solved ? `Solved on attempt ${me.attempts}. Waiting for the others…` : 'Out of clues. Waiting for the others…'}
                   </p>
                 ) : (
                   <>
@@ -578,9 +599,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                     <div className="cl-guess-actions">
                       <button type="button" className="clt-cta" disabled={!canAct || !text.trim()} onClick={() => submit()}><span>Diagnose</span><i aria-hidden="true">→</i></button>
                       <button type="button" className="cl-btn" disabled={!canAct} onClick={pass} title="Costs one attempt">Next clue ↓</button>
-                      <button type="button" className={`cl-btn cl-btn--skip${confirmSkip ? ' is-confirm' : ''}`} disabled={!canAct} onClick={skip} title="Give up this case: it counts as unsolved (7)">
-                        {confirmSkip ? 'Tap again to skip' : 'Skip case ⏭'}
-                      </button>
                     </div>
                   </>
                 )}

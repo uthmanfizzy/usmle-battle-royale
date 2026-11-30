@@ -99,7 +99,7 @@ function toggleIn(list, id, all) {
  * each lasts, then play alone, against bots, open a room for friends, or join
  * one by code. PlayPage opens the lobby and applies these choices to it.
  */
-export default function ClueLadderHome({ username, error, busy, onBack, onCreate, onJoin, onQuickPlay, onSolo }) {
+export default function ClueLadderHome({ username, error, busy, onBack, onCreate, onJoin, onQuickPlay }) {
   const catalog = useClueCatalog();
   const [count, setCount] = useState(10);
   const [seconds, setSeconds] = useState(90);
@@ -190,16 +190,12 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
         <ClueSection letter="C" title="Clock in" />
         <div className="clt-list">
           <button type="button" className="clt-row is-on" disabled={busy} onClick={tap(() => onQuickPlay(opts))}>
-            <span className="clt-row-text"><b>Quick play</b><small>You against two bots, right now</small></span>
+            <span className="clt-row-text"><b>Quick play</b><small>Join a random open room. If none is open, yours becomes the one others join</small></span>
             <span className="clt-box">Play →</span>
           </button>
           <button type="button" className="clt-row" disabled={busy} onClick={tap(() => onCreate(opts))}>
-            <span className="clt-row-text"><b>Create a room</b><small>Invite friends with a code</small></span>
+            <span className="clt-row-text"><b>Create a room</b><small>Invite friends with a code, or press Start to play alone</small></span>
             <span className="clt-box">Create →</span>
-          </button>
-          <button type="button" className="clt-row" disabled={busy} onClick={tap(() => onSolo(opts))}>
-            <span className="clt-row-text"><b>Solo</b><small>Just you, beat your own count</small></span>
-            <span className="clt-box">Start →</span>
           </button>
         </div>
         <form className="clt-join" onSubmit={(e) => { e.preventDefault(); if (code.trim()) onJoin(code.trim()); }}>

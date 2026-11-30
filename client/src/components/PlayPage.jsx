@@ -256,33 +256,30 @@ export default function PlayPage({
     setTimeout(() => onStartGame(), 600);
     return undefined;
   }, [scanQuick, scanPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Clue Ladder's front door, the same pattern as Scan Master. The case count
-  // and clock chosen there are applied once the room exists (clPending);
-  // Quick play then adds two bots and starts, Solo starts with nobody else.
+  // Clue Ladder's front door. Create a room, join one by code, or Quick play:
+  // join a random open Clue Ladder room ('find' → quick_join), or open a new
+  // one if none is waiting. The ward and clock chosen on the front door are
+  // applied once the player turns out to be the host of a room (clPending);
+  // someone who joins another room plays by that room's settings. Playing
+  // alone is just creating a room and pressing Start.
   const [clHome, setClHome] = useState(false);
   const [clPending, setClPending] = useState(null);
-  const [clQuick, setClQuick] = useState(null);   // 'bots' | 'solo' | null
+  const [clBusy, setClBusy] = useState(false);
   const clGo = (action, opts, extra = {}) => {
     if (onClearError) onClearError();
     setSelectedMode('clue_ladder');
-    if (action === 'create') setClPending(opts || null);
+    if (action === 'create' || action === 'find') setClPending(opts || null);
+    setClBusy(true);
     onModeSelect({ mode: 'clue_ladder', action, squadSize, fillTeam, exam: selectedExam, step: selectedStep, ...extra });
   };
   useEffect(() => {
-    if (error) { setClQuick(null); setClPending(null); return undefined; }
-    if (!lobbyId || !isHost || lobbyGameMode !== 'clue_ladder') return undefined;
-    if (clPending) {
-      onClOptions?.(clPending);
-      setClPending(null);
-    }
-    if (!clQuick) return undefined;
-    const how = clQuick;
-    setClQuick(null);
-    if ((lobbyPlayers?.length || 1) > 1) return undefined;
-    if (how === 'bots') { onAddBot('hard'); onAddBot('easy'); }
-    setTimeout(() => onStartGame(), 600);
+    if (error) { setClPending(null); setClBusy(false); return undefined; }
+    if (!lobbyId || lobbyGameMode !== 'clue_ladder') return undefined;
+    setClBusy(false);
+    if (clPending && isHost) onClOptions?.(clPending);
+    if (clPending) setClPending(null);
     return undefined;
-  }, [clQuick, clPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [clPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const [joinError, setJoinError] = useState('');
 
   // The lobby overlay titles itself from the lobby's OWN mode, not whatever is
@@ -757,12 +754,11 @@ export default function PlayPage({
         <ClueLadderHome
           username={username}
           error={lobbyId ? '' : error}
-          busy={Boolean(clQuick)}
+          busy={clBusy}
           onBack={() => { setClHome(false); if (onClearError) onClearError(); }}
           onCreate={(opts) => clGo('create', opts)}
           onJoin={(code) => clGo('join', null, { lobbyCode: code })}
-          onQuickPlay={(opts) => { setClQuick('bots'); clGo('create', opts); }}
-          onSolo={(opts) => { setClQuick('solo'); clGo('create', opts); }}
+          onQuickPlay={(opts) => clGo('find', opts)}
         />,
         document.body,
       )}

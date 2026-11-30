@@ -22,8 +22,9 @@
  *   → set_cl_options {options}     host, in the lobby
  *   → cl_guess {text} ack          a diagnosis
  *   → cl_pass ack                  skip to the next clue (costs an attempt)
- *   → cl_skip ack                  playing: give up this case (counts as
- *                                  unsolved); reveal: ready for the next case
+ *   → cl_skip ack                  on the answer screen: "done reading, next
+ *                                  case" (a vote; the case moves on when every
+ *                                  human has voted, or when the clock runs out)
  *   → cl_sync                      "send me where we are"
  *   ← cl_round    the case number, its group, the answer list, the clock
  *   ← cl_me       your own clues, guesses and attempts
@@ -54,8 +55,9 @@ const MAX_PLAYERS = 20;
 const MAX_ATTEMPTS = bank.CLUE_COUNT;      // one guess per clue
 const FAIL_ATTEMPTS = MAX_ATTEMPTS + 1;    // what an unsolved case counts
 const INTRO_MS = 2600;
-// Long enough to read the answer's brief, not just the scores.
-const REVEAL_MS = 20000;
+// The answer screen: long enough to read the study note properly. Everyone
+// votes to move on when they have finished reading, which ends it early.
+const REVEAL_MS = 60000;
 const SEEN_KEEP_DAYS = 14;
 const SEEN_MAX = 2000;
 
@@ -274,6 +276,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       runs: new Map(), totals: new Map(), timer: null, botTimers: [],
       opensAt: 0, endsAt: 0, reveal: null, revealAt: 0, history: [],
       botPlans: new Map(), ready: new Set(),
+      record: new Map(),   // playerId -> [{ group, system, answer, solved, attempts }]
     };
     for (const p of lobby.players.values()) {
       p.score = 0;
@@ -409,25 +412,14 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
   }
 
   /**
-   * cl_skip. While a case is open: give it up — the player is out (it counts
-   * as unsolved) and the whole ladder is shown. During the reveal: ready for
-   * the next case; it starts as soon as every human is ready.
+   * cl_skip, on the answer screen only: "I have finished reading". The next
+   * case starts as soon as every human has voted (bots never hold it up).
    */
   function onSkip(socket, ack) {
     const reply = typeof ack === 'function' ? ack : () => {};
     const lobby = lobbies.get(socket.lobbyId);
     const s = lobby?.cl;
     if (!lobby || !s || lobby.status !== 'clue_ladder' || !lobby.players.has(socket.id)) return reply({ ok: false });
-    if (s.phase === 'playing') {
-      const r = s.runs.get(socket.id);
-      if (!r || r.solved || r.out) return reply({ ok: false, reason: 'done', me: mine(s, socket.id) });
-      r.out = true;
-      r.skipped = true;
-      r.doneAt = Date.now();
-      io.to(lobby.id).emit('cl_progress', { players: progress(lobby) });
-      maybeEndEarly(lobby, 500);
-      return reply({ ok: true, result: 'skipped', me: mine(s, socket.id) });
-    }
     if (s.phase === 'reveal') {
       s.ready.add(socket.id);
       const total = humans(lobby).length;
@@ -462,6 +454,8 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       t.ms += ms;
       t.played += 1;
       s.totals.set(p.id, t);
+      if (!s.record.has(p.id)) s.record.set(p.id, []);
+      s.record.get(p.id).push({ group: c.group, system: c.system, answer: nameOf(c.answer), solved: r.solved, attempts });
       p.score = t.points;
       results.push({
         id: p.id, username: p.username, isBot: Boolean(p.isBot),
@@ -509,6 +503,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       id: r.id, username: r.username, isBot: r.isBot, place: i + 1,
       attempts: r.attempts, solved: r.solved, played: r.played, score: r.points,
       seconds: Math.round(r.ms / 100) / 10, lives: 0, alive: true,
+      review: reviewFor(s.record.get(r.id) || []),
     }));
     io.to(lobby.id).emit('game_over', {
       gameMode: 'clue_ladder', reason,
@@ -516,6 +511,39 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       players, total: s.queue.length, history: s.history,
     });
     awardXP(lobby, sorted).catch(err => console.error('[awardXP clue ladder]', err.message));
+  }
+
+  /**
+   * A player's strengths and weaknesses from the match: cases are grouped by
+   * topic (the bank's group, eg "Thyroid"), each scored by average attempts
+   * (unsolved counts 7). Strong: every case solved, on average within 3
+   * attempts. Weak: anything unsolved, or an average of 5 or more. Also the
+   * diseases they missed and the ones they nailed in 1–2 attempts, so a short
+   * match still says something useful.
+   */
+  function reviewFor(rows) {
+    const byGroup = new Map();
+    for (const x of rows) {
+      const key = x.group;
+      if (!byGroup.has(key)) {
+        const sys = bank.SYSTEMS.find(y => y.id === x.system);
+        byGroup.set(key, { group: x.group, system: sys ? sys.name : x.system, icon: sys ? sys.icon : '', played: 0, solved: 0, attempts: 0 });
+      }
+      const g = byGroup.get(key);
+      g.played += 1;
+      g.solved += x.solved ? 1 : 0;
+      g.attempts += x.attempts;
+    }
+    const groups = [...byGroup.values()].map(g => ({ ...g, avg: Math.round((g.attempts / g.played) * 10) / 10 }));
+    const strong = groups.filter(g => g.solved === g.played && g.avg <= 3)
+      .sort((a, b) => a.avg - b.avg || b.played - a.played).slice(0, 4);
+    const weak = groups.filter(g => g.solved < g.played || g.avg >= 5)
+      .sort((a, b) => b.avg - a.avg || b.played - a.played).slice(0, 4);
+    return {
+      strong, weak,
+      missed: rows.filter(x => !x.solved).map(x => x.answer),
+      nailed: rows.filter(x => x.solved && x.attempts <= 2).map(x => x.answer),
+    };
   }
 
   // ── Leaving, resetting, catching up ───────────────────────────────────────
@@ -616,7 +644,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     MAX_PLAYERS, COUNT_CHOICES, SECOND_CHOICES, MAX_ATTEMPTS,
     sanitizeOptions, start, attach, onLeave, reset, catalog,
     // exported for tests
-    _applyGuess: applyGuess, _mine: mine, _onSkip: onSkip,
+    _applyGuess: applyGuess, _mine: mine, _onSkip: onSkip, _reviewFor: reviewFor,
   };
 };
 
