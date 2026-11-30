@@ -318,7 +318,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           </button>
 
           {/* UW Concise: short original cases on the bank's concepts (/uw-concise). */}
-          <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/uw-concise'; }}>
+          <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/mw-concise'; }}>
             <div className="ms-journey-art" aria-hidden="true">
               <span className="ms-journey-art-icon">⚡</span>
             </div>

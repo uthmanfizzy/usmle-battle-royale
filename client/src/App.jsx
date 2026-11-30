@@ -213,8 +213,10 @@ export default function App() {
     // ?story=uw lands on the UWorld Adventure chooser inside Story Mode (the
     // back pill of UW Original).
     // ?story=fa does the same for First Aid Journey (the back link of its modes).
-    const autoStory = params.get('story') === '1' || params.get('story') === 'uw' || params.get('story') === 'fa';
-    if (params.get('story') === 'uw') setStoryInitialSub('uw');
+    // 'mw' is Medworld; 'uw' (its old name) still works for old links.
+    const toMedworld = params.get('story') === 'mw' || params.get('story') === 'uw';
+    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa';
+    if (toMedworld) setStoryInitialSub('uw');
     if (params.get('story') === 'fa') setStoryInitialSub('fa');
 
     if (authError) {
@@ -1213,7 +1215,7 @@ export default function App() {
           onAnKing={() => { setPlayInitialMode('anking'); setPhase('play_page'); }}
           // A real route, not a phase — same navigation style as the /dashboard
           // links above.
-          onUWorld={() => { window.location.href = '/uworld-adventure'; }}
+          onUWorld={() => { window.location.href = '/medworld'; }}
           onSaudiMLE={() => { window.location.href = '/saudi-mle'; }}
           onMehlman={() => { window.location.href = '/mehlman'; }}
           onMinigames={() => { window.location.href = '/minigames'; }}

@@ -22,7 +22,7 @@ export const QUESTION_BANK_MODES = [
     id: 'uworld_adventure',
     label: 'Medworld',
     icon: '🌍',
-    route: '/uworld-adventure',
+    route: '/medworld',
     tagline: 'A high-yield board-review expedition through the wards of Medvale.',
     // Each mode plans its own daily pace. Sharing one scope would let a target
     // set for UWorld silently govern Saudi MLE and double-count today's work.
@@ -51,7 +51,7 @@ export const QUESTION_BANK_MODES = [
     // Concise, UWSA); this bank is UW Original, and its back pill returns to
     // the chooser.
     heroLabel: 'MW Original',
-    back: { route: '/?story=uw', label: 'Medworld' },
+    back: { route: '/?story=mw', label: 'Medworld' },
   },
   {
     id: 'saudi_mle',
