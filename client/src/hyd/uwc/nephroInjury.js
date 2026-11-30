@@ -24,7 +24,7 @@ export default [
       'Rapidly progressive GN': 'RPGN has RBC casts and proteinuria.',
     },
     x: 'In prerenal AKI the tubules work: they reabsorb sodium, water and urea avidly, giving FENa below 1%, urine Na below 20, BUN:Cr above 20 and concentrated urine. It reverses with fluids.',
-    hy: ['Prerenal: FENa below 1%, urine Na below 20, osmolality above 500, BUN:Cr above 20; ATN: the opposite with muddy brown casts.'],
+    hy: ['Prerenal: FENa below 1%, urine Na below 20, osmolality above 500, BUN:Cr above 20; ATN: the opposite with muddy brown casts.', 'Intact tubules hold on to sodium and water, and urea is reabsorbed with water, so BUN rises more than creatinine.', 'Urine sediment is bland: hyaline casts only.', 'Causes: vomiting, diarrhoea, poor intake, haemorrhage, heart failure, cirrhosis; it reverses with fluids, but prolonged hypoperfusion turns it into ATN.'],
   },
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
@@ -43,7 +43,7 @@ export default [
       'Bilateral ureteral obstruction': 'Obstruction would show hydronephrosis, not granular casts.',
     },
     x: 'Ischaemic acute tubular necrosis follows prolonged hypoperfusion: patchy tubular necrosis, debris obstructing tubules and backleak of filtrate lower GFR. FENa is above 2%.',
-    hy: ['ATN phases: oliguric (hyperkalaemia, acidosis), then polyuric recovery (hypokalaemia); most common AKI in hospital.'],
+    hy: ['ATN phases: oliguric (hyperkalaemia, acidosis), then polyuric recovery (hypokalaemia); most common AKI in hospital.', 'Muddy brown granular casts are the hallmark, with urine Na above 40 and FENa above 2%.', 'Dead cells and debris block tubules, and filtrate leaks back across damaged epithelium, so GFR falls.', 'Tubular cells regenerate from the basement membrane, so most patients recover in 1 to 3 weeks.'],
   },
   {
     id: 'uwc_np118', src: 'NP-118', chapter: 'uwc-np-aki', tag: 'ATN: vulnerable segments',
@@ -61,7 +61,7 @@ export default [
       'Renal pelvis urothelium': 'The urothelium is not injured by hypoperfusion.',
     },
     x: 'The outer medulla has low oxygen tension, and the proximal straight tubule and thick ascending limb use a lot of ATP for transport, so they are most susceptible to ischaemia.',
-    hy: ['Ischaemic ATN hits the PT and thick ascending limb; nephrotoxic ATN mainly hits the PT.'],
+    hy: ['Ischaemic ATN hits the PT and thick ascending limb; nephrotoxic ATN mainly hits the PT.', 'The outer medulla gets little oxygen while the straight PT and TAL burn ATP pumping sodium.', 'Hypotension from sepsis, haemorrhage or surgery is the usual trigger.', 'Sloughed cells form muddy brown casts and block the tubules.'],
   },
   {
     id: 'uwc_np054', src: 'NP-054', chapter: 'uwc-np-aki', tag: 'Contrast nephropathy',
@@ -79,7 +79,7 @@ export default [
       'Papillary necrosis': 'Papillary necrosis follows sickle cell, NSAIDs or diabetes with sloughed tissue.',
     },
     x: 'Contrast-induced nephropathy is a form of nephrotoxic ATN; CKD and diabetes raise the risk. Prevent it with IV fluids and the smallest contrast dose.',
-    hy: ['Nephrotoxic ATN: contrast, aminoglycosides, cisplatin, myoglobin, ethylene glycol; IV fluids prevent contrast injury.'],
+    hy: ['Nephrotoxic ATN: contrast, aminoglycosides, cisplatin, myoglobin, ethylene glycol; IV fluids prevent contrast injury.', 'Iodinated contrast constricts renal vessels and is directly toxic to tubular cells.', 'Creatinine rises 1 to 3 days after the dose and usually recovers within 1 to 2 weeks.', 'Highest risk: CKD, diabetes, volume depletion, heart failure and large contrast volumes.'],
   },
   {
     id: 'uwc_np076', src: 'NP-076', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
@@ -98,7 +98,7 @@ export default [
       'Bilirubin in urine': 'Bilirubin does not make the blood pad positive.',
     },
     x: 'In rhabdomyolysis, filtered myoglobin forms casts and is directly toxic to tubules, causing ATN; cell lysis raises potassium. Give aggressive IV fluids.',
-    hy: ['Rhabdomyolysis: dipstick blood positive with no RBCs, very high CK, hyperkalaemia, ATN; IV fluids.'],
+    hy: ['Rhabdomyolysis: dipstick blood positive with no RBCs, very high CK, hyperkalaemia, ATN; IV fluids.', 'Causes: crush injury, prolonged immobilisation, seizures, extreme exercise, statins, cocaine, heat stroke.', 'Myoglobin is filtered, precipitates as casts in acidic urine and its haem is directly toxic to tubules.', 'Muscle breakdown also gives hyperkalaemia, hyperphosphataemia, hyperuricaemia and early hypocalcaemia.'],
   },
   {
     id: 'uwc_np233', src: 'NP-233', chapter: 'uwc-np-aki', tag: 'Aminoglycoside ATN',
@@ -117,7 +117,7 @@ export default [
       'Medullary cystic change': 'Cysts are inherited disease, not toxic injury.',
     },
     x: 'Aminoglycosides cause nephrotoxic ATN with proximal tubular necrosis, often non-oliguric, after 5 to 10 days. Monitor levels and avoid other nephrotoxins.',
-    hy: ['Aminoglycosides: nephrotoxicity (PT necrosis) and ototoxicity, worse with loop diuretics.'],
+    hy: ['Aminoglycosides: nephrotoxicity (PT necrosis) and ototoxicity, worse with loop diuretics.', 'Aminoglycosides are taken into proximal tubule cells by megalin endocytosis and build up there.', 'Injury appears after 5 to 7 days, is usually non-oliguric and can waste K+ and Mg2+.', 'Risk rises with high trough levels, older age, volume depletion and other nephrotoxins such as vancomycin.'],
   },
   {
     id: 'uwc_np016', src: 'NP-016', chapter: 'uwc-np-aki', tag: 'ATN recovery phase',
@@ -135,7 +135,7 @@ export default [
       'Uraemic pericarditis': 'Uraemia improves as GFR recovers.',
     },
     x: 'In the polyuric recovery phase of ATN, regenerating tubules waste water and electrolytes, so hypokalaemia, hypomagnesaemia and volume depletion are the main risks.',
-    hy: ['ATN: oliguric phase (high K+, acidosis, uraemia), recovery phase (polyuria, LOW K+).'],
+    hy: ['ATN: oliguric phase (high K+, acidosis, uraemia), recovery phase (polyuria, LOW K+).', 'Filtration returns before the tubules can reabsorb properly, so large volumes of dilute urine pour out.', 'Watch potassium, magnesium and volume closely and replace losses.', 'Hyperkalaemia and volume overload belong to the earlier oliguric phase.'],
   },
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
@@ -154,7 +154,7 @@ export default [
       'Minimal change disease': 'Minimal change is nephrotic, without fever or WBC casts.',
     },
     x: 'Acute interstitial nephritis is a drug hypersensitivity reaction in the renal interstitium: fever, rash, eosinophilia, pyuria with WBC casts and AKI. Stop the drug; steroids may help.',
-    hy: ['AIN (DRAINS): Diuretics, Rifampin, Antibiotics (penicillins), PPIs, NSAIDs, Sulfa.'],
+    hy: ['AIN (DRAINS): Diuretics, Rifampin, Antibiotics (penicillins), PPIs, NSAIDs, Sulfa.', 'It is a type IV (and partly type I) hypersensitivity reaction in the interstitium, starting 1 to 2 weeks after the drug.', 'Urine shows WBCs and WBC casts, sometimes urine eosinophils, with mild proteinuria.', 'Stop the drug first; untreated it can progress to papillary necrosis or chronic interstitial nephritis.'],
   },
   {
     id: 'uwc_np014', src: 'NP-014', chapter: 'uwc-np-aki', tag: 'Papillary necrosis',
@@ -174,7 +174,7 @@ export default [
       'Kidney stone': 'A stone causes colicky pain and a hard stone, not soft tissue.',
     },
     x: 'Renal papillary necrosis is sloughing of necrotic papillae with gross haematuria. Causes are SAAD: Sickle cell disease or trait, Acute pyelonephritis, Analgesics (NSAIDs), Diabetes.',
-    hy: ['Papillary necrosis (SAAD papa): Sickle cell, Acute pyelonephritis, Analgesics, Diabetes.'],
+    hy: ['Papillary necrosis (SAAD papa): Sickle cell, Acute pyelonephritis, Analgesics, Diabetes.', 'The papillae are the poorly perfused tips of the medullary pyramids, so they die first when flow or oxygen falls.', 'Sloughed papillae can block the ureter and cause colic and gross haematuria.', 'Sickle trait alone is enough: sickling in the hypoxic, hypertonic medulla blocks the vasa recta.'],
   },
   {
     id: 'uwc_np191', src: 'NP-191', chapter: 'uwc-np-aki', tag: 'Ethylene glycol',
@@ -193,7 +193,7 @@ export default [
       'Aspirin overdose': 'Salicylates cause respiratory alkalosis and tinnitus, not oxalate crystals.',
     },
     x: 'Ethylene glycol (antifreeze) is metabolised by alcohol dehydrogenase to glycolic and oxalic acids: high anion gap acidosis, osmolar gap and oxalate crystals that cause ATN. Treat with fomepizole and dialysis.',
-    hy: ['Ethylene glycol: anion gap and osmolar gap, envelope crystals, ATN; fomepizole.'],
+    hy: ['Ethylene glycol: anion gap and osmolar gap, envelope crystals, ATN; fomepizole.', 'Calcium oxalate crystals look like envelopes; calcium is bound up, so hypocalcaemia can follow.', 'Fomepizole blocks alcohol dehydrogenase; ethanol is the older alternative.', 'Methanol is the other toxic alcohol: formic acid causes blindness instead of kidney crystals.'],
   },
   {
     id: 'uwc_np152', src: 'NP-152', chapter: 'uwc-np-aki', tag: 'NSAIDs in low-flow states',
@@ -212,7 +212,7 @@ export default [
       'Ureteral obstruction': 'Nothing suggests an outflow block.',
     },
     x: 'In low-flow states (heart failure, cirrhosis, volume depletion), prostaglandins dilate the afferent arteriole to keep GFR up. NSAIDs remove this, causing AKI.',
-    hy: ['Prostaglandins Dilate Afferent (PDA); Angiotensin II Constricts Efferent (ACE); avoid NSAIDs in heart failure, cirrhosis and CKD.'],
+    hy: ['Prostaglandins Dilate Afferent (PDA); Angiotensin II Constricts Efferent (ACE); avoid NSAIDs in heart failure, cirrhosis and CKD.', 'Prostaglandins keep the afferent arteriole open when renin and angiotensin II are high.', 'Blocking them lowers GFR and makes the kidney hold more sodium, worsening oedema and ascites.', 'The triple whammy of NSAID, ACE inhibitor or ARB, and diuretic is a classic cause of AKI.'],
   },
   {
     id: 'uwc_np230', src: 'NP-230', chapter: 'uwc-np-aki', tag: 'Analgesic nephropathy',
@@ -231,7 +231,7 @@ export default [
       'Renal artery stenosis': 'RAS causes one small, smooth kidney and hypertension.',
     },
     x: 'Analgesic nephropathy is chronic tubulointerstitial nephritis with papillary necrosis from years of daily analgesics; it raises the risk of urothelial carcinoma.',
-    hy: ['Chronic analgesic use: papillary necrosis, chronic interstitial nephritis, urothelial cancer risk.'],
+    hy: ['Chronic analgesic use: papillary necrosis, chronic interstitial nephritis, urothelial cancer risk.', 'Phenacetin was the classic culprit; it is now banned, but combination analgesics still cause it.', 'Imaging shows small, scarred kidneys with calcified papillae.', 'Sudden gross haematuria in a long-term analgesic user should prompt evaluation for urothelial carcinoma.'],
   },
 
   // ── Stones, obstruction and the urinary tract ──────────────────────────
@@ -253,7 +253,7 @@ export default [
       'Envelope-shaped crystals in acidic urine': 'Envelope crystals are calcium oxalate, without infection.',
     },
     x: 'Urease-positive bacteria (Proteus, Klebsiella, Staph saprophyticus) split urea into ammonia, alkalinising urine so ammonium magnesium phosphate (struvite) precipitates as staghorn calculi.',
-    hy: ['Struvite: urease bugs, alkaline urine, staghorn, coffin-lid crystals; treat the infection and remove the stone.'],
+    hy: ['Struvite: urease bugs, alkaline urine, staghorn, coffin-lid crystals; treat the infection and remove the stone.', 'Proteus is the classic urease producer; ammonia makes the urine pH above 7.', 'Struvite is magnesium ammonium phosphate and forms coffin-lid crystals.', 'Staghorn stones fill the renal pelvis and calyces and keep the infection going, so both need treating.'],
   },
   {
     id: 'uwc_np043', src: 'NP-043', chapter: 'uwc-np-stones', tag: 'Uric acid stones',
@@ -271,7 +271,7 @@ export default [
       'Increased oxalate absorption': 'That is colon-intact fat malabsorption, forming radiopaque oxalate stones.',
     },
     x: 'Uric acid is poorly soluble in acidic urine. Low urine volume and acidity (ileostomy, gout, high cell turnover) cause radiolucent uric acid stones. Treat by alkalinising urine.',
-    hy: ['Radiolucent: uric acid; faint: cystine; radiopaque: calcium and struvite.'],
+    hy: ['Radiolucent: uric acid; faint: cystine; radiopaque: calcium and struvite.', 'Ileostomy or chronic diarrhoea loses water and bicarbonate, so urine is scanty and acidic.', 'Other causes: gout, tumour lysis and high cell turnover.', 'Uric acid stones show on ultrasound and CT but not on plain X-ray; potassium citrate alkalinises the urine.'],
   },
   {
     id: 'uwc_np069', src: 'NP-069', chapter: 'uwc-np-stones', tag: 'Cystinuria',
@@ -290,7 +290,7 @@ export default [
       'Low urinary citrate': 'Hypocitraturia favours calcium stones.',
     },
     x: 'Cystinuria is an inherited PCT (and gut) transporter defect for cystine, ornithine, lysine and arginine (COLA). Cystine is insoluble, so hexagonal stones form. Treat with hydration, alkalinisation and chelators.',
-    hy: ['Cystinuria: COLA, hexagonal crystals, positive nitroprusside test, childhood stones.'],
+    hy: ['Cystinuria: COLA, hexagonal crystals, positive nitroprusside test, childhood stones.', 'It is autosomal recessive; the same transporter defect exists in the gut.', 'Cystine stones are faintly radiopaque and can form staghorns in children.', 'Treat with lots of fluid, urine alkalinisation and chelators such as tiopronin or penicillamine.'],
   },
   {
     id: 'uwc_np109', src: 'NP-109', chapter: 'uwc-np-stones', tag: 'Calcium oxalate stones',
@@ -308,7 +308,7 @@ export default [
       'Cystine in the urine': 'Cystine causes hexagonal stones, not calcium oxalate.',
     },
     x: 'Citrate chelates calcium in urine. Hypocitraturia (often with acidosis or low urine pH) and hypercalciuria are the main metabolic risks for calcium oxalate stones. Treat with fluids, thiazides and potassium citrate.',
-    hy: ['Calcium stones: high urine calcium, low urine citrate; treat with fluids, thiazides, citrate, low sodium diet.'],
+    hy: ['Calcium stones: high urine calcium, low urine citrate; treat with fluids, thiazides, citrate, low sodium diet.', 'Calcium oxalate is the most common stone overall; crystals look like envelopes or dumbbells.', 'Low dietary calcium raises stone risk, as less oxalate is bound in the gut and more is absorbed.', 'Fat malabsorption (Crohn disease, gastric bypass) causes enteric hyperoxaluria the same way.'],
   },
   {
     id: 'uwc_np173', src: 'NP-173', chapter: 'uwc-np-stones', tag: 'Preventing calcium stones',
@@ -326,7 +326,7 @@ export default [
       'Allopurinol alone': 'Allopurinol prevents uric acid stones, not hypercalciuric calcium stones.',
     },
     x: 'Thiazides increase calcium reabsorption in the DCT, lowering urine calcium and preventing calcium stones. Keep normal dietary calcium and reduce sodium.',
-    hy: ['Thiazides lower urine calcium (stones, osteoporosis); loops raise it (hypercalcaemia treatment).'],
+    hy: ['Thiazides lower urine calcium (stones, osteoporosis); loops raise it (hypercalcaemia treatment).', 'Thiazides block the NaCl cotransporter in the DCT, which increases calcium reabsorption there.', 'Loop diuretics and acetazolamide do the opposite and promote stones.', 'Pair thiazides with fluid, a low-sodium diet, normal calcium intake and potassium citrate.'],
   },
   {
     id: 'uwc_np089', src: 'NP-089', chapter: 'uwc-np-stones', tag: 'Hyperparathyroid stones',
@@ -344,7 +344,7 @@ export default [
       'Renal cell carcinoma': 'RCC can raise calcium via PTHrP, but PTH is suppressed in that case.',
     },
     x: 'Primary hyperparathyroidism causes hypercalciuria and calcium stones (stones, bones, groans, thrones, psychiatric overtones). PTH is high; phosphate is low.',
-    hy: ['Primary hyperparathyroidism: high Ca, high PTH, low phosphate; calcium stones and bone loss.'],
+    hy: ['Primary hyperparathyroidism: high Ca, high PTH, low phosphate; calcium stones and bone loss.', 'Surgical removal of the adenoma is indicated for stones, osteoporosis or calcium above about 1 mg/dL over normal.', 'PTH raises calcium, so filtered calcium overwhelms reabsorption and urine calcium rises.', 'Most stones lodge at the UPJ, pelvic brim or vesicoureteric junction; non-contrast CT finds them.'],
   },
   {
     id: 'uwc_np104', src: 'NP-104', chapter: 'uwc-np-stones', tag: 'Ureteral obstruction physiology',
@@ -362,7 +362,7 @@ export default [
       'Filtration fraction': 'GFR falls while RPF is little changed, so FF falls.',
     },
     x: 'Ureteral obstruction raises tubular and Bowman space hydrostatic pressure, which opposes filtration (Starling forces), lowering GFR and filtration fraction.',
-    hy: ['Ureter constriction: GFR down, RPF unchanged, FF down.'],
+    hy: ['Ureter constriction: GFR down, RPF unchanged, FF down.', 'Raised Bowman space hydrostatic pressure opposes filtration, so GFR in that kidney falls.', 'One obstructed kidney rarely raises creatinine because the other one compensates.', 'Stones lodge at three narrow points: UPJ, pelvic brim (iliac vessels) and vesicoureteric junction.'],
   },
   {
     id: 'uwc_np102', src: 'NP-102', chapter: 'uwc-np-stones', tag: 'Chronic obstruction',
@@ -381,7 +381,7 @@ export default [
       'Normal kidneys': 'Prolonged back pressure always damages the parenchyma.',
     },
     x: 'Chronic obstruction dilates the pelvis and calyces and compresses the renal parenchyma, causing atrophy of the cortex and medulla and loss of function.',
-    hy: ['Hydronephrosis: dilation above the block; creatinine rises only if both kidneys (or a solitary kidney) are obstructed.'],
+    hy: ['Hydronephrosis: dilation above the block; creatinine rises only if both kidneys (or a solitary kidney) are obstructed.', 'Common causes: BPH, stones, pregnancy, tumours and posterior urethral valves in boys.', 'Ultrasound shows a dilated pelvis and calyces with a thin rim of cortex.', 'Relieving the obstruction early can save function; afterwards a post-obstructive diuresis can occur.'],
   },
   {
     id: 'uwc_np050', src: 'NP-050', chapter: 'uwc-np-stones', tag: 'Stress incontinence',
@@ -400,7 +400,7 @@ export default [
       'Urinary tract infection': 'UTI causes dysuria and urgency.',
     },
     x: 'Stress incontinence is outlet incompetence from urethral hypermobility or intrinsic sphincter deficiency; leak happens with coughing or lifting. First line is pelvic floor (Kegel) exercises.',
-    hy: ['Stress: leak with cough, Kegels; urge: detrusor overactivity, antimuscarinics or mirabegron; overflow: high residual, catheterise.'],
+    hy: ['Stress: leak with cough, Kegels; urge: detrusor overactivity, antimuscarinics or mirabegron; overflow: high residual, catheterise.', 'Childbirth and ageing weaken the pelvic floor, so the urethra drops when abdominal pressure rises.', 'Small leaks with coughing, sneezing or lifting are typical; there is no urge first.', 'Next steps after Kegels: pessary, then midurethral sling surgery.'],
   },
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
@@ -419,7 +419,7 @@ export default [
       'Urinary tract infection': 'Infection can cause urgency, but the MS flare is the cause here.',
     },
     x: 'Lesions in the brain or spinal cord above the sacral centre cause a spastic, overactive bladder: uninhibited detrusor contractions and urge incontinence. Treat with antimuscarinics or beta-3 agonists.',
-    hy: ['Urge incontinence: detrusor overactivity; oxybutynin (antimuscarinic) or mirabegron (beta-3 agonist, better in older adults with memory problems).'],
+    hy: ['Urge incontinence: detrusor overactivity; oxybutynin (antimuscarinic) or mirabegron (beta-3 agonist, better in older adults with memory problems).', 'Upper motor neuron lesions (MS, stroke, spinal cord injury above S2-S4) give a spastic, small-capacity bladder.', 'Lesions at the sacral cord or nerves (S2-S4) give a flaccid, overflowing bladder instead.', 'Antimuscarinics like oxybutynin can cause confusion, dry mouth and constipation in older adults.'],
   },
   {
     id: 'uwc_np096', src: 'NP-096', chapter: 'uwc-np-stones', tag: 'Atonic bladder',
@@ -438,7 +438,7 @@ export default [
       'Finasteride': 'Finasteride shrinks the prostate over months; there is no obstruction here.',
     },
     x: 'Bethanechol is a muscarinic agonist that contracts the detrusor; it treats non-obstructive urinary retention (post-operative, neurogenic). Side effects are cholinergic.',
-    hy: ['Bethanechol: muscarinic agonist for atonic bladder and postoperative ileus; resistant to cholinesterase.'],
+    hy: ['Bethanechol: muscarinic agonist for atonic bladder and postoperative ileus; resistant to cholinesterase.', 'It is not broken down by acetylcholinesterase, so its effect lasts.', 'Never give it for mechanical obstruction such as BPH; catheterise instead.', 'Overdose causes cholinergic effects: sweating, salivation, bradycardia and bronchospasm.'],
   },
   {
     id: 'uwc_np093', src: 'NP-093', chapter: 'uwc-np-stones', tag: 'Primary vesicoureteral reflux',
@@ -457,7 +457,7 @@ export default [
       'Duplex ureter': 'A duplex system can reflux, but would not simply resolve with growth.',
     },
     x: 'Primary VUR is caused by a short intravesical ureter that does not close during bladder contraction. It often resolves as the child grows; recurrent infection can scar the kidney (reflux nephropathy).',
-    hy: ['VUR: short intramural ureter at the UVJ; recurrent pyelonephritis, reflux nephropathy, hypertension.'],
+    hy: ['VUR: short intramural ureter at the UVJ; recurrent pyelonephritis, reflux nephropathy, hypertension.', 'The ureter normally runs obliquely through the bladder wall, so bladder contraction squeezes it shut.', 'Diagnose with a voiding cystourethrogram; mild grades often resolve as the tunnel lengthens.', 'Recurrent pyelonephritis can scar the kidney (reflux nephropathy), causing hypertension and CKD.'],
   },
   {
     id: 'uwc_np180', src: 'NP-180', chapter: 'uwc-np-stones', tag: 'Posterior urethral valves',
@@ -477,6 +477,6 @@ export default [
       'Urachal remnant': 'A urachal remnant connects bladder to umbilicus and does not obstruct.',
     },
     x: 'Posterior urethral valves are a membrane remnant in the posterior urethra of boys: the most common cause of bladder outlet obstruction in male infants, with bilateral hydronephrosis and oligohydramnios.',
-    hy: ['Posterior urethral valves: boys, thick bladder, bilateral hydronephrosis, oligohydramnios, Potter sequence if severe.'],
+    hy: ['Posterior urethral valves: boys, thick bladder, bilateral hydronephrosis, oligohydramnios, Potter sequence if severe.', 'They are found only in boys; prenatal ultrasound shows a keyhole sign of a dilated bladder and posterior urethra.', 'Severe obstruction before birth causes oligohydramnios and pulmonary hypoplasia (Potter sequence).', 'Treatment is endoscopic valve ablation; many still develop CKD later.'],
   },
 ];

@@ -12,7 +12,7 @@
  *   ask     the question line under the stem
  *   s       stem with **highlighted clues**    w  { clue: why it happens }
  *   a       the correct choice                 wrong { choice: why it is ruled out } (4)
- *   x       one or two plain sentences         hy 1-2 Step 1 points
+ *   x       one or two plain sentences         hy 1-5 Step 1 points
  *   cols    optional: column headers for an up/down table; then every
  *           choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑')
  *

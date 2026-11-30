@@ -24,7 +24,7 @@ export default [
       'Ureteral obstruction': 'Obstruction lowers GFR with RPF unchanged.',
     },
     x: 'Efferent arteriole constriction (as by angiotensin II) raises glomerular capillary pressure, so GFR rises, while total flow falls, so FF rises.',
-    hy: ['Efferent constriction: GFR up, RPF down, FF up; afferent constriction: GFR down, RPF down, FF same.'],
+    hy: ['Efferent constriction: GFR up, RPF down, FF up; afferent constriction: GFR down, RPF down, FF same.', 'Angiotensin II at low levels constricts the efferent more than the afferent arteriole, protecting GFR.', 'Raised FF makes post-glomerular blood more concentrated, so peritubular oncotic pressure rises and proximal reabsorption increases.', 'Afferent dilation (prostaglandins) raises both RPF and GFR, leaving FF about the same.'],
   },
   {
     id: 'uwc_np185', src: 'NP-185', chapter: 'uwc-np-phys', tag: 'Filtration fraction',
@@ -42,7 +42,7 @@ export default [
       '500%': 'GFR cannot exceed plasma flow.',
     },
     x: 'Filtration fraction = GFR / RPF = 100 / 500 = 0.2, or 20%, the normal value.',
-    hy: ['FF = GFR/RPF, normally 20%; GFR = inulin clearance; eRPF = PAH clearance; RBF = RPF / (1 - Hct).'],
+    hy: ['FF = GFR/RPF, normally 20%; GFR = inulin clearance; eRPF = PAH clearance; RBF = RPF / (1 - Hct).', 'GFR is best measured by inulin clearance; creatinine clearance slightly overestimates it.', 'PAH is filtered and secreted almost completely, so its clearance estimates renal plasma flow.', 'Renal blood flow = RPF / (1 - haematocrit).'],
   },
   {
     id: 'uwc_np100', src: 'NP-100', chapter: 'uwc-np-phys', tag: 'Creatinine clearance and GFR',
@@ -60,7 +60,7 @@ export default [
       'Twice as high': 'GFR cannot be double the clearance of a secreted substance.',
     },
     x: 'Because creatinine is also secreted, creatinine clearance overestimates GFR by about 10% to 20%. Inulin clearance is exact.',
-    hy: ['Clearance above GFR = net secretion; below = net reabsorption.'],
+    hy: ['Clearance above GFR = net secretion; below = net reabsorption.', 'Inulin is filtered but neither secreted nor reabsorbed, so its clearance equals GFR.', 'Drugs such as trimethoprim and cimetidine block creatinine secretion and raise creatinine without changing GFR.', 'Clearance = (urine concentration x urine flow) / plasma concentration.'],
   },
   {
     id: 'uwc_np075', src: 'NP-075', chapter: 'uwc-np-phys', tag: 'Creatinine and muscle mass',
@@ -79,7 +79,7 @@ export default [
       'Liver function': 'The liver does not make creatinine; muscle does.',
     },
     x: 'Creatinine comes from muscle creatine at a steady rate, so its serum level depends on muscle mass as well as GFR. Elderly patients with low muscle mass can have a low GFR with a normal creatinine.',
-    hy: ['Creatinine depends on muscle mass; cystatin C is less affected.'],
+    hy: ['Creatinine depends on muscle mass; cystatin C is less affected.', 'Creatinine is made from muscle creatine at a steady rate, so more muscle means more creatinine.', 'Older adults, amputees and frail patients can hide a low GFR behind a normal creatinine.', 'Cystatin C comes from all nucleated cells and is less affected by muscle mass.'],
   },
   {
     id: 'uwc_np082', src: 'NP-082', chapter: 'uwc-np-phys', tag: 'Kidney in pregnancy',
@@ -99,7 +99,7 @@ export default [
       '↑ | ↑ | ↑': 'A higher GFR lowers creatinine.',
     },
     x: 'Renal vasodilation in pregnancy raises RBF and GFR by about 50%, lowering creatinine (a "normal" adult creatinine may be abnormal in pregnancy). Glucosuria can occur at normal glucose.',
-    hy: ['Pregnancy: GFR up 50%, creatinine down, glucosuria possible, hydronephrosis (right more than left).'],
+    hy: ['Pregnancy: GFR up 50%, creatinine down, glucosuria possible, hydronephrosis (right more than left).', 'Plasma volume rises and progesterone and relaxin dilate renal vessels.', 'Normal pregnant creatinine is about 0.4 to 0.8 mg/dL, so 1.0 can mean kidney dysfunction.', 'Progesterone relaxes ureteral smooth muscle and the uterus compresses the right ureter, causing physiological hydronephrosis.'],
   },
   {
     id: 'uwc_np214', src: 'NP-214', chapter: 'uwc-np-phys', tag: 'Transport maximum',
@@ -118,7 +118,7 @@ export default [
       'Urea': 'Urea is partly reabsorbed passively, always present in urine.',
     },
     x: 'Glucose is reabsorbed by SGLT carriers in the PCT. Above a plasma level of about 200 mg/dL it starts to spill, and carriers saturate (Tm) at about 375 mg/min.',
-    hy: ['Glucose: threshold about 200 mg/dL, Tm about 375 mg/min; SGLT2 inhibitors lower Tm.'],
+    hy: ['Glucose: threshold about 200 mg/dL, Tm about 375 mg/min; SGLT2 inhibitors lower Tm.', 'SGLT2 in the early PCT takes about 90% of filtered glucose; SGLT1 takes the rest.', 'Splay: nephrons saturate at different loads, so glucose appears in urine before the full Tm is reached.', 'In pregnancy GFR rises, so filtered glucose can exceed reabsorption at normal blood glucose.'],
   },
   {
     id: 'uwc_np018', src: 'NP-018', chapter: 'uwc-np-phys', tag: 'Drug interaction: secretion',
@@ -137,7 +137,7 @@ export default [
       'Increased protein binding': 'Protein binding is not the mechanism.',
     },
     x: 'Probenecid competitively inhibits organic anion transporters in the PCT, decreasing secretion of penicillin (and uric acid reabsorption), so drug levels stay high.',
-    hy: ['Probenecid blocks organic anion secretion (raises penicillin levels) and urate reabsorption (uricosuric).'],
+    hy: ['Probenecid blocks organic anion secretion (raises penicillin levels) and urate reabsorption (uricosuric).', 'Renal excretion = filtration + secretion - reabsorption.', 'Drugs that share the same organic anion transporter compete, so each slows the other\'s secretion.', 'Probenecid is used to raise penicillin levels and to treat gout by blocking urate reabsorption.'],
   },
   {
     id: 'uwc_np070', src: 'NP-070', chapter: 'uwc-np-phys', tag: 'Loop diuretics',
@@ -156,7 +156,7 @@ export default [
       'Thin descending limb': 'No diuretic targets the thin descending limb.',
     },
     x: 'Furosemide inhibits the Na-K-2Cl cotransporter (NKCC2) in the thick ascending limb, the most potent diuretic site. It raises urine calcium and magnesium; side effects include ototoxicity, hypokalaemia and alkalosis.',
-    hy: ['Loops: NKCC2, raise urine calcium, ototoxicity, hypokalaemic alkalosis, sulfa allergy (except ethacrynic acid).'],
+    hy: ['Loops: NKCC2, raise urine calcium, ototoxicity, hypokalaemic alkalosis, sulfa allergy (except ethacrynic acid).', 'The TAL reabsorbs about 25% of filtered sodium, so loop diuretics are the most powerful.', 'Blocking NKCC2 abolishes the lumen-positive voltage that drives paracellular Ca2+ and Mg2+ reabsorption.', 'Uses: pulmonary oedema, heart failure, nephrotic oedema and hypercalcaemia (with saline).'],
   },
   {
     id: 'uwc_np149', src: 'NP-149', chapter: 'uwc-np-phys', tag: 'Thiazide effects',
@@ -176,7 +176,7 @@ export default [
       'Amiloride': 'Amiloride raises potassium.',
     },
     x: 'Thiazides block NaCl reabsorption in the DCT, causing hyponatraemia, hypercalcaemia, hypokalaemia and alkalosis (plus hyperglycaemia, hyperlipidaemia, hyperuricaemia).',
-    hy: ['Thiazide HyperGLUC: hyperGlycaemia, hyperLipidaemia, hyperUricaemia, hyperCalcaemia; plus low Na and K.'],
+    hy: ['Thiazide HyperGLUC: hyperGlycaemia, hyperLipidaemia, hyperUricaemia, hyperCalcaemia; plus low Na and K.', 'They block the NaCl cotransporter (NCC) in the early DCT.', 'Thiazides impair urine dilution, so they cause hyponatraemia more often than loop diuretics.', 'Uses: hypertension, calcium stones, osteoporosis and nephrogenic DI.'],
   },
   {
     id: 'uwc_np136', src: 'NP-136', chapter: 'uwc-np-phys', tag: 'Acetazolamide',
@@ -195,7 +195,7 @@ export default [
       'Glomerulus': 'No diuretic acts on the glomerulus.',
     },
     x: 'Acetazolamide inhibits carbonic anhydrase in the PCT brush border, blocking bicarbonate reabsorption: alkaline urine, normal gap acidosis and hypokalaemia. Uses: glaucoma, altitude sickness, intracranial hypertension.',
-    hy: ['Acetazolamide: PCT, bicarbonaturia, normal gap acidosis, hypokalaemia, calcium phosphate stones.'],
+    hy: ['Acetazolamide: PCT, bicarbonaturia, normal gap acidosis, hypokalaemia, calcium phosphate stones.', 'Carbonic anhydrase is needed to reclaim filtered bicarbonate in the PCT.', 'Altitude sickness: the acidosis it causes lets ventilation rise without the brake of alkalosis.', 'Side effects: normal gap acidosis, hypokalaemia, paresthesias, sulfa allergy and calcium phosphate stones.'],
   },
   {
     id: 'uwc_np129', src: 'NP-129', chapter: 'uwc-np-phys', tag: 'Spironolactone',
@@ -214,7 +214,7 @@ export default [
       'Serum potassium': 'Potassium rises.',
     },
     x: 'Spironolactone blocks aldosterone at the collecting duct: less ENaC sodium reabsorption, less K+ secretion by principal cells and less H+ secretion by alpha-intercalated cells, risking hyperkalaemia and mild acidosis.',
-    hy: ['Spironolactone: hyperkalaemia, gynaecomastia (anti-androgen); eplerenone avoids gynaecomastia.'],
+    hy: ['Spironolactone: hyperkalaemia, gynaecomastia (anti-androgen); eplerenone avoids gynaecomastia.', 'Aldosterone drives Na+ reabsorption through ENaC plus K+ secretion in principal cells and H+ secretion in alpha-intercalated cells.', 'Spironolactone also blocks androgen receptors, causing gynaecomastia and reduced libido.', 'It lowers mortality in heart failure with reduced EF and treats primary hyperaldosteronism and ascites.'],
   },
   {
     id: 'uwc_np108', src: 'NP-108', chapter: 'uwc-np-phys', tag: 'ACE inhibitor hormones',
@@ -233,7 +233,7 @@ export default [
       '↑ | ↑ | ↑ | ↑ | ↑': 'AT II cannot be made when ACE is blocked.',
     },
     x: 'ACE inhibitors lower AT II and aldosterone; loss of feedback raises renin and AT I. ACE also degrades bradykinin, so bradykinin rises (cough, angioedema). ARBs do not raise bradykinin.',
-    hy: ['ACE inhibitors: cough, angioedema, hyperkalaemia, AKI in bilateral RAS, teratogenic; switch to an ARB for cough.'],
+    hy: ['ACE inhibitors: cough, angioedema, hyperkalaemia, AKI in bilateral RAS, teratogenic; switch to an ARB for cough.', 'Lower angiotensin II takes away negative feedback, so renin and angiotensin I rise.', 'Bradykinin buildup causes dry cough and angioedema; ARBs avoid this.', 'Contraindicated in pregnancy (fetal renal damage) and in hereditary angioedema.'],
   },
   {
     id: 'uwc_np157', src: 'NP-157', chapter: 'uwc-np-phys', tag: 'SGLT2 inhibitors',
@@ -253,7 +253,7 @@ export default [
       'Sitagliptin': 'DPP-4 inhibitors raise incretin levels.',
     },
     x: 'SGLT2 inhibitors (-flozins) block Na-glucose cotransport in the PCT, lowering Tm and causing glucosuria; they also protect the kidney and heart.',
-    hy: ['Flozins: glucosuria, UTIs and genital yeast infections, euglycaemic DKA, kidney and heart protection.'],
+    hy: ['Flozins: glucosuria, UTIs and genital yeast infections, euglycaemic DKA, kidney and heart protection.', 'SGLT2 in the PCT reabsorbs most filtered glucose, so blocking it lowers Tm.', 'More sodium reaching the macula densa restores tubuloglomerular feedback, constricting the afferent arteriole and lowering hyperfiltration.', 'Glucosuria raises the risk of genital mycotic infections, UTIs, volume loss and euglycaemic DKA.'],
   },
 
   // ── CKD, calcium and phosphate ─────────────────────────────────────────
@@ -275,7 +275,7 @@ export default [
       '↓ | ↑ | ↑ | — | ↑': 'That is granulomatous disease (sarcoidosis) making calcitriol.',
     },
     x: 'In CKD, phosphate retention and low calcitriol lower calcium and drive secondary hyperparathyroidism. 25-OH D is normal unless intake is poor.',
-    hy: ['CKD: high phosphate, low calcitriol, low calcium, high PTH, high FGF23; renal osteodystrophy.'],
+    hy: ['CKD: high phosphate, low calcitriol, low calcium, high PTH, high FGF23; renal osteodystrophy.', 'Failing kidneys cannot excrete phosphate or make 1-alpha-hydroxylase, so calcitriol falls.', 'Low calcium, high phosphate and low calcitriol all drive PTH up: secondary hyperparathyroidism.', 'Treatment: phosphate binders, calcitriol or analogues, and cinacalcet.'],
   },
   {
     id: 'uwc_np218', src: 'NP-218', chapter: 'uwc-np-ckd', tag: 'FGF23',
@@ -294,7 +294,7 @@ export default [
       'Phosphate binders': 'She takes no binders; the body compensates on its own.',
     },
     x: 'Osteocytes secrete FGF23 as phosphate load per nephron rises; it reduces PCT phosphate reabsorption and calcitriol synthesis, keeping phosphate normal in early CKD (FGF23 fights phosphate).',
-    hy: ['FGF23 rises first in CKD: more phosphate excretion, less calcitriol.'],
+    hy: ['FGF23 rises first in CKD: more phosphate excretion, less calcitriol.', 'FGF23 is made by osteocytes and needs klotho as a co-receptor in the kidney.', 'It removes NaPi transporters from the PCT and blocks 1-alpha-hydroxylase.', 'Very high FGF23 in CKD is linked to left ventricular hypertrophy and higher mortality.'],
   },
   {
     id: 'uwc_np031', src: 'NP-031', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia of CKD',
@@ -313,7 +313,7 @@ export default [
       'Excessive dietary calcium': 'That would raise calcium.',
     },
     x: 'In CKD, phosphate retention binds calcium (with tissue deposition) and suppresses calcitriol, lowering calcium. Treat with phosphate binders (sevelamer) and calcitriol.',
-    hy: ['CKD: high phosphate lowers calcium; sevelamer binds phosphate in the gut.'],
+    hy: ['CKD: high phosphate lowers calcium; sevelamer binds phosphate in the gut.', 'Trousseau sign (carpal spasm with a BP cuff) and Chvostek sign (facial twitch) show neuromuscular irritability from low calcium.', 'Phosphate binds calcium and blocks 1-alpha-hydroxylase, so calcium falls further.', 'Calcium-phosphate product above about 60 causes metastatic calcification of vessels and soft tissue.'],
   },
   {
     id: 'uwc_np226', src: 'NP-226', chapter: 'uwc-np-ckd', tag: 'Osteitis fibrosa cystica',
@@ -332,7 +332,7 @@ export default [
       'Normal bone': 'Very high PTH always increases turnover.',
     },
     x: 'High PTH stimulates osteoblasts, which activate osteoclasts (via RANKL): high-turnover bone disease with marrow fibrosis and cysts (osteitis fibrosa cystica).',
-    hy: ['Hyperparathyroid bone: subperiosteal resorption, salt-and-pepper skull, brown tumours.'],
+    hy: ['Hyperparathyroid bone: subperiosteal resorption, salt-and-pepper skull, brown tumours.', 'Subperiosteal resorption on the radial side of the middle phalanges is the classic X-ray sign.', 'Brown tumours are collections of osteoclasts, fibrous tissue and haemosiderin.', 'Other CKD bone diseases: adynamic bone (over-suppressed PTH) and osteomalacia.'],
   },
   {
     id: 'uwc_np158', src: 'NP-158', chapter: 'uwc-np-ckd', tag: 'Dialysis amyloidosis',
@@ -352,7 +352,7 @@ export default [
       'Calcium pyrophosphate deposition': 'CPPD crystals are not Congo red-positive.',
     },
     x: 'Beta-2 microglobulin (MHC class I light chain) is cleared by the kidney; in long-term dialysis it accumulates as amyloid in joints, tendons and the carpal tunnel.',
-    hy: ['Dialysis amyloidosis: beta-2 microglobulin; carpal tunnel and shoulder arthropathy.'],
+    hy: ['Dialysis amyloidosis: beta-2 microglobulin; carpal tunnel and shoulder arthropathy.', 'Beta-2 microglobulin is the light chain of MHC class I and is normally cleared by the kidneys.', 'Standard dialysis membranes remove it poorly, so it builds up over years.', 'A kidney transplant stops the progression.'],
   },
   {
     id: 'uwc_np210', src: 'NP-210', chapter: 'uwc-np-ckd', tag: 'Erythropoietin therapy',
@@ -371,7 +371,7 @@ export default [
       'Hypocalcaemia': 'EPO does not change calcium.',
     },
     x: 'EPO therapy raises haematocrit and vascular resistance, worsening hypertension; aiming for high Hb also increases thrombosis, stroke and cardiovascular events.',
-    hy: ['EPO in CKD: target Hb about 10 to 11.5; risks hypertension, thrombosis, stroke; check iron first.'],
+    hy: ['EPO in CKD: target Hb about 10 to 11.5; risks hypertension, thrombosis, stroke; check iron first.', 'CKD anaemia is normocytic and caused by low EPO from peritubular interstitial cells.', 'Check and replace iron first; iron deficiency is the main reason EPO fails.', 'Targeting Hb above about 11.5 raises stroke, thrombosis and cardiovascular events.'],
   },
 
   // ── Renovascular ───────────────────────────────────────────────────────
@@ -394,7 +394,7 @@ export default [
       '— | — | —': 'A doubled creatinine means GFR has fallen.',
     },
     x: 'In bilateral RAS, angiotensin II maintains GFR by constricting the efferent arteriole. ACE inhibitors or ARBs dilate it, lowering glomerular pressure, GFR and FF; it reverses on stopping the drug.',
-    hy: ['Big creatinine rise on an ACE inhibitor or ARB: think bilateral renal artery stenosis.'],
+    hy: ['Big creatinine rise on an ACE inhibitor or ARB: think bilateral renal artery stenosis.', 'Both kidneys depend on angiotensin II constricting the efferent arteriole to keep glomerular pressure up.', 'Check creatinine and potassium 1 to 2 weeks after starting an ACE inhibitor or ARB.', 'In unilateral stenosis the other kidney compensates, so creatinine barely changes.'],
   },
   {
     id: 'uwc_np113', src: 'NP-113', chapter: 'uwc-np-vasc', tag: 'Renovascular hypertension',
@@ -415,7 +415,7 @@ export default [
       '— | — | —': 'Renovascular hypertension activates the RAAS.',
     },
     x: 'Renal artery stenosis lowers perfusion at the JG cells, increasing renin, AT II and aldosterone (secondary hyperaldosteronism), causing hypertension and hypokalaemia.',
-    hy: ['High renin + high aldosterone: renovascular disease, renin-secreting tumour, diuretics; low renin + high aldosterone: Conn.'],
+    hy: ['High renin + high aldosterone: renovascular disease, renin-secreting tumour, diuretics; low renin + high aldosterone: Conn.', 'Low pressure at the juxtaglomerular cells triggers renin release.', 'Clues: hypertension that starts before 30 or after 55, resistant hypertension, abdominal bruit and flash pulmonary oedema.', 'Atherosclerosis causes most cases in older adults; fibromuscular dysplasia in young women.'],
   },
   {
     id: 'uwc_np038', src: 'NP-038', chapter: 'uwc-np-vasc', tag: 'Juxtaglomerular cell tumour',
@@ -436,7 +436,7 @@ export default [
       'Liddle syndrome': 'Liddle syndrome has low renin and low aldosterone.',
     },
     x: 'A juxtaglomerular cell tumour (reninoma) secretes renin, causing secondary hyperaldosteronism: severe hypertension and hypokalaemia with high renin, normal renal arteries and a small renal mass.',
-    hy: ['Reninoma: young patient, high renin, high aldosterone, normal arteries, small cortical mass.'],
+    hy: ['Reninoma: young patient, high renin, high aldosterone, normal arteries, small cortical mass.', 'Juxtaglomerular cells are modified smooth muscle cells in the afferent arteriole wall that make renin.', 'CT shows a small cortical mass; removing it cures the hypertension.', 'An adrenal adenoma would give high aldosterone with low renin.'],
   },
   {
     id: 'uwc_np216', src: 'NP-216', chapter: 'uwc-np-vasc', tag: 'Fibromuscular dysplasia',
@@ -456,7 +456,7 @@ export default [
       'Renal cell carcinoma': 'RCC is not linked to FMD.',
     },
     x: 'Fibromuscular dysplasia is non-atherosclerotic, non-inflammatory arterial disease of young women that causes beaded stenoses of the distal renal artery (renovascular hypertension) and carotid or cerebral arteries.',
-    hy: ['RAS: atherosclerosis (older men, proximal third) vs FMD (young women, distal two thirds, string of beads).'],
+    hy: ['RAS: atherosclerosis (older men, proximal third) vs FMD (young women, distal two thirds, string of beads).', 'It is non-atherosclerotic and non-inflammatory, usually affecting the medial layer.', 'It also hits carotid and vertebral arteries, causing dissection, aneurysm and stroke.', 'Treat with percutaneous angioplasty, which usually works well.'],
   },
   {
     id: 'uwc_np169', src: 'NP-169', chapter: 'uwc-np-vasc', tag: 'TTP',
@@ -476,7 +476,7 @@ export default [
       'Cholesterol clefts in arteries': 'Those are atheroemboli after vascular procedures.',
     },
     x: 'TTP (ADAMTS13 deficiency) causes platelet-rich microthrombi with microangiopathic haemolytic anaemia, thrombocytopenia, kidney injury, fever and neurological signs. Clotting times are normal. Treat with plasma exchange.',
-    hy: ['TTP: low ADAMTS13, platelet microthrombi, normal PT/PTT; HUS: Shiga toxin, mainly kidney; DIC: prolonged PT/PTT.'],
+    hy: ['TTP: low ADAMTS13, platelet microthrombi, normal PT/PTT; HUS: Shiga toxin, mainly kidney; DIC: prolonged PT/PTT.', 'ADAMTS13 normally cleaves large von Willebrand factor multimers; without it, platelets clump in small vessels.', 'Classic pentad: haemolytic anaemia with schistocytes, low platelets, fever, neurological signs and kidney injury.', 'Do not give platelet transfusions; urgent plasma exchange is life-saving.'],
   },
   {
     id: 'uwc_np194', src: 'NP-194', chapter: 'uwc-np-vasc', tag: 'Atheroembolic disease',
@@ -496,7 +496,7 @@ export default [
       'Interstitial granulomas from drugs': 'Drug AIN gives a rash and no blue toes.',
     },
     x: 'Atheroembolic renal disease follows angiography or vascular surgery: cholesterol crystals lodge in small arteries (empty clefts on biopsy), with livedo, blue toes, eosinophilia and low complement.',
-    hy: ['Cholesterol emboli: after catheterisation, blue toes, livedo, eosinophilia, cholesterol clefts.'],
+    hy: ['Cholesterol emboli: after catheterisation, blue toes, livedo, eosinophilia, cholesterol clefts.', 'Catheters dislodge cholesterol from aortic plaques, which lodge in small arteries downstream.', 'Cholesterol dissolves during tissue processing, leaving empty needle-shaped clefts.', 'Clues: livedo reticularis, blue toes, eosinophilia, eosinophiluria and low complement days to weeks after the procedure.'],
   },
   {
     id: 'uwc_np232', src: 'NP-232', chapter: 'uwc-np-vasc', tag: 'Haemolytic uraemic syndrome',
@@ -514,7 +514,7 @@ export default [
       'Dehydration from diarrhoea': 'Prerenal AKI does not cause schistocytes or low platelets.',
     },
     x: 'Shiga toxin from E coli O157:H7 damages glomerular endothelium, causing platelet-fibrin microthrombi, microangiopathic haemolytic anaemia, thrombocytopenia and AKI. Antibiotics are avoided.',
-    hy: ['HUS: child, bloody diarrhoea (E coli O157:H7), schistocytes, low platelets, AKI; supportive care.'],
+    hy: ['HUS: child, bloody diarrhoea (E coli O157:H7), schistocytes, low platelets, AKI; supportive care.', 'Shiga toxin from E coli O157:H7 binds endothelial cells (Gb3 receptor) in the kidney.', 'Classic triad: microangiopathic haemolytic anaemia, low platelets and AKI, usually in children.', 'Antibiotics may increase toxin release and HUS risk; give supportive care.'],
   },
 
   // ── Congenital and cystic ──────────────────────────────────────────────
@@ -535,7 +535,7 @@ export default [
       'Association': 'An association is a non-random grouping without a known single cause.',
     },
     x: 'A sequence is a cascade of anomalies from one primary event. In Potter sequence, oligohydramnios (from renal agenesis, ARPKD, valves, ACE inhibitors) compresses the fetus, causing facial, limb and lung defects.',
-    hy: ['Potter sequence: oligohydramnios, pulmonary hypoplasia (cause of death), Potter facies, limb deformities.'],
+    hy: ['Potter sequence: oligohydramnios, pulmonary hypoplasia (cause of death), Potter facies, limb deformities.', 'Malformation is a primary defect in development; disruption is damage to normal tissue; deformation is from external force.', 'Causes of oligohydramnios: renal agenesis, ARPKD, posterior urethral valves and fetal ACE inhibitor exposure.', 'Fetal urine is the main source of amniotic fluid after about 16 weeks.'],
   },
   {
     id: 'uwc_np019', src: 'NP-019', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney',
@@ -554,7 +554,7 @@ export default [
       'Gonadal artery': 'Gonadal arteries are too small to block ascent.',
     },
     x: 'In horseshoe kidney, the lower poles fuse; during ascent the isthmus is trapped under the inferior mesenteric artery. It is usually silent but raises the risk of obstruction, stones, infection and tumours.',
-    hy: ['Horseshoe kidney: trapped under the IMA; Turner syndrome and trisomies; UPJ obstruction, stones, infection.'],
+    hy: ['Horseshoe kidney: trapped under the IMA; Turner syndrome and trisomies; UPJ obstruction, stones, infection.', 'It is the most common renal fusion anomaly.', 'Linked to Turner syndrome and trisomies 13, 18 and 21.', 'Kidney function is usually normal, but UPJ obstruction, stones, infection and Wilms tumour are more common.'],
   },
   {
     id: 'uwc_np088', src: 'NP-088', chapter: 'uwc-np-dev', tag: 'Metanephric origins',
@@ -572,7 +572,7 @@ export default [
       'Major calyces': 'Calyces come from the ureteric bud.',
     },
     x: 'Ureteric bud (from the mesonephric duct) gives the collecting system: ureter, pelvis, calyces, collecting ducts. Metanephric mesenchyme gives the nephron: glomerulus, PCT, loop, DCT.',
-    hy: ['Bud: ureter to collecting ducts; mesenchyme: glomerulus to DCT.'],
+    hy: ['Bud: ureter to collecting ducts; mesenchyme: glomerulus to DCT.', 'The ureteric bud and metanephric mesenchyme induce each other; losing either causes renal agenesis.', 'The ureteropelvic junction is the last part to canalise, so it is the most common site of obstruction in infants.', 'WT1 is needed for metanephric development; its mutation links to Wilms tumour and WAGR.'],
   },
   {
     id: 'uwc_np044', src: 'NP-044', chapter: 'uwc-np-dev', tag: 'Patent urachus',
@@ -591,7 +591,7 @@ export default [
       'Gastroschisis': 'Gastroschisis is uncovered bowel beside the umbilicus.',
     },
     x: 'The urachus (allantois remnant) connects the bladder to the umbilicus and normally becomes the median umbilical ligament. If it stays open, urine leaks from the umbilicus; partial remnants form cysts or sinuses.',
-    hy: ['Patent urachus: urine from the umbilicus; vitelline fistula: meconium from the umbilicus.'],
+    hy: ['Patent urachus: urine from the umbilicus; vitelline fistula: meconium from the umbilicus.', 'Urine leaks more when crying raises abdominal pressure.', 'Other remnants: urachal cyst (closed at both ends) and urachal sinus (open at the umbilicus).', 'Urachal remnants raise the risk of adenocarcinoma at the bladder dome.'],
   },
   {
     id: 'uwc_np030', src: 'NP-030', chapter: 'uwc-np-dev', tag: 'ADPKD',
@@ -611,7 +611,7 @@ export default [
       'Medullary sponge kidney': 'Medullary sponge kidney has small medullary cysts with stones, not huge kidneys.',
     },
     x: 'ADPKD (PKD1 on chr 16, PKD2 on chr 4) causes bilateral enlarging cysts, hypertension, haematuria, flank pain and progressive CKD, with berry aneurysms, liver cysts, mitral valve prolapse and diverticulosis.',
-    hy: ['ADPKD: PKD1 (chr 16), PKD2 (chr 4); berry aneurysms, liver cysts, MVP; ACE inhibitors, tolvaptan.'],
+    hy: ['ADPKD: PKD1 (chr 16), PKD2 (chr 4); berry aneurysms, liver cysts, MVP; ACE inhibitors, tolvaptan.', 'PKD1 (polycystin-1) is more common and more severe than PKD2.', 'Kidneys become huge and palpable; hypertension starts early from cyst compression and renin.', 'Tolvaptan (V2 antagonist) slows cyst growth; ruptured berry aneurysm causes subarachnoid haemorrhage.'],
   },
   {
     id: 'uwc_np174', src: 'NP-174', chapter: 'uwc-np-dev', tag: 'ARPKD',
@@ -629,7 +629,7 @@ export default [
       'Normal lungs': 'Oligohydramnios prevents lung growth.',
     },
     x: 'ARPKD (PKHD1, fibrocystin) causes huge cystic kidneys and oligohydramnios, leading to Potter sequence with pulmonary hypoplasia; survivors have congenital hepatic fibrosis and portal hypertension.',
-    hy: ['ARPKD: infant, huge kidneys, Potter sequence, congenital hepatic fibrosis.'],
+    hy: ['ARPKD: infant, huge kidneys, Potter sequence, congenital hepatic fibrosis.', 'It is autosomal recessive, caused by PKHD1 (fibrocystin) mutations.', 'Small cysts form from dilated collecting ducts, so the kidneys are large and spongy at birth.', 'Survivors develop congenital hepatic fibrosis with portal hypertension and varices.'],
   },
 
   // ── Tumours ────────────────────────────────────────────────────────────
@@ -650,7 +650,7 @@ export default [
       'RB1': 'RB1 (chromosome 13) causes retinoblastoma and osteosarcoma.',
     },
     x: 'Loss of VHL stabilises HIF, increasing VEGF and growth factors, driving clear cell RCC. It is sporadic (smoking, obesity) or inherited in von Hippel-Lindau syndrome.',
-    hy: ['Clear cell RCC: VHL on 3p, PCT origin, lipid and glycogen, smoking and obesity.'],
+    hy: ['Clear cell RCC: VHL on 3p, PCT origin, lipid and glycogen, smoking and obesity.', 'HIF buildup switches on VEGF, PDGF and EPO, driving vascular tumour growth and polycythaemia.', 'Clear cell RCC arises from proximal tubule cells and is the most common renal cancer in adults.', 'Classic triad (haematuria, flank pain, flank mass) is seen in only a minority; smoking and obesity are the main risks.'],
   },
   {
     id: 'uwc_np084', src: 'NP-084', chapter: 'uwc-np-tumour', tag: 'RCC polycythaemia',
@@ -670,7 +670,7 @@ export default [
       'Testosterone use': 'There is no history of androgens.',
     },
     x: 'RCC can secrete EPO, causing secondary polycythaemia with high EPO. Other paraneoplastic products (PEAR): PTHrP, Ectopic EPO, ACTH, Renin.',
-    hy: ['RCC paraneoplastic (PEAR): PTHrP, EPO, ACTH, Renin.'],
+    hy: ['RCC paraneoplastic (PEAR): PTHrP, EPO, ACTH, Renin.', 'Only the red cell line rises, with high EPO, unlike polycythaemia vera, which also raises WBC and platelets.', 'Polycythaemia vera has low EPO and a JAK2 mutation.', 'RCC can also cause hypercalcaemia from PTHrP, Cushing from ACTH and hypertension from renin.'],
   },
   {
     id: 'uwc_np083', src: 'NP-083', chapter: 'uwc-np-tumour', tag: 'RCC venous invasion',
@@ -689,7 +689,7 @@ export default [
       'Superior vena cava': 'SVC block swells the face and arms.',
     },
     x: 'RCC characteristically invades the renal vein and then the IVC, causing bilateral leg oedema and abdominal wall collaterals; a left-sided tumour can also cause a left varicocele.',
-    hy: ['RCC invades the renal vein and IVC; spreads to lung (cannonball) and bone (lytic).'],
+    hy: ['RCC invades the renal vein and IVC; spreads to lung (cannonball) and bone (lytic).', 'Tumour thrombus can grow up the renal vein and IVC into the right atrium.', 'The left gonadal vein drains into the left renal vein, so a left RCC can cause a left varicocele that does not empty lying down.', 'Haematogenous spread goes to lung (cannonball metastases) and bone (lytic lesions).'],
   },
   {
     id: 'uwc_np116', src: 'NP-116', chapter: 'uwc-np-tumour', tag: 'Urothelial carcinoma',
@@ -709,7 +709,7 @@ export default [
       'Benign prostatic hyperplasia': 'BPH can bleed but causes obstructive symptoms; occupational exposure points to cancer.',
     },
     x: 'Urothelial (transitional cell) carcinoma is the most common urinary tract cancer. Risks: Pee SAC: Smoking, Aromatic amines (dyes, rubber), Cyclophosphamide. Muscle invasion predicts a poor prognosis.',
-    hy: ['Painless haematuria in an older smoker = bladder cancer until proven otherwise; cystoscopy.'],
+    hy: ['Painless haematuria in an older smoker = bladder cancer until proven otherwise; cystoscopy.', 'Risk factors: smoking, aromatic amines (dyes, rubber, leather), cyclophosphamide and phenacetin.', 'Schistosoma haematobium causes squamous cell carcinoma of the bladder instead.', 'Tumours are often multifocal and recur after resection (field effect).'],
   },
   {
     id: 'uwc_np133', src: 'NP-133', chapter: 'uwc-np-tumour', tag: 'Myeloma cast nephropathy',
@@ -731,6 +731,6 @@ export default [
       'Amyloidosis alone': 'Amyloid causes nephrotic syndrome without obstructing casts.',
     },
     x: 'Myeloma (CRAB: hyperCalcaemia, Renal failure, Anaemia, Bone lesions) damages the kidney mainly by light chain cast nephropathy; Bence Jones protein is missed on the urine dipstick.',
-    hy: ['Myeloma kidney: light chain casts, Fanconi syndrome, AL amyloid, hypercalcaemia; dipstick misses light chains.'],
+    hy: ['Myeloma kidney: light chain casts, Fanconi syndrome, AL amyloid, hypercalcaemia; dipstick misses light chains.', 'Light chains (Bence Jones protein) are filtered and combine with Tamm-Horsfall protein to form casts.', 'Serum protein electrophoresis shows an M spike; a wide gap between total protein and albumin is a clue.', 'Myeloma bone lesions are lytic, so alkaline phosphatase stays normal and bone scans can miss them.'],
   },
 ];

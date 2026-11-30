@@ -3,7 +3,7 @@
 // Every case: a known ward, a stem under 360 characters with highlighted
 // clues, a why-note (30+ characters) for every clue and no note without a
 // clue, one answer plus four ruled-out choices each with a full-sentence
-// reason, a short explanation and 1-2 HY points, and no smart quotes.
+// reason, a short explanation and 1-5 HY points, and no smart quotes.
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -44,7 +44,7 @@ for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
       if (new Set(all).size !== all.length) at('two table choices are identical');
     }
     if (c.x.length > 420 || !/[.!?]$/.test(c.x)) at('x must be a short full-sentence explanation');
-    if (!Array.isArray(c.hy) || c.hy.length < 1 || c.hy.length > 2) at('needs 1-2 hy points');
+    if (!Array.isArray(c.hy) || c.hy.length < 1 || c.hy.length > 5) at('needs 1-5 hy points');
     for (const h of c.hy || []) if (!/[.!?]$/.test(h)) at(`hy not a full sentence: ${h.slice(0, 40)}`);
     if (/[‘’“”]/.test(JSON.stringify(c))) at('smart quotes');
   }

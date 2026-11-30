@@ -22,7 +22,7 @@ export default [
       'Nuclear fragmentation': 'That is irreversible injury.',
     },
     x: 'Without ATP the actin cytoskeleton breaks down and Na-K ATPase pumps drift from the basolateral to the apical membrane. Sodium reabsorption fails, and more sodium reaches the macula densa.',
-    hy: ['Reversible injury: cell swelling, bleb formation, loss of polarity.'],
+    hy: ['Reversible injury: cell swelling, bleb formation, loss of polarity.', 'Low ATP stops the Na+/K+ ATPase first, so sodium and water enter and the cell swells.', 'Lost polarity means sodium is not reabsorbed, so more reaches the macula densa and lowers GFR via tubuloglomerular feedback.', 'Necrosis and sloughing come later, only if ischaemia is severe or prolonged.'],
   },
   {
     id: 'uwc_np055', src: 'NP-055', chapter: 'uwc-np-aki', tag: 'NSAIDs and the afferent arteriole',
@@ -41,7 +41,7 @@ export default [
       'Ureteric obstruction': 'Not caused by NSAIDs.',
     },
     x: 'When renal blood flow is low, prostaglandins keep the afferent arteriole dilated. NSAIDs remove this, lowering glomerular pressure and GFR.',
-    hy: ['Triple whammy: NSAID, ACE inhibitor and diuretic.'],
+    hy: ['Triple whammy: NSAID, ACE inhibitor and diuretic.', 'Prostaglandins dilate the afferent arteriole; angiotensin II constricts the efferent.', 'At-risk patients: heart failure, cirrhosis, CKD, volume depletion and older age.', 'The injury is haemodynamic and usually reverses when the NSAID is stopped.'],
   },
   {
     id: 'uwc_np115', src: 'NP-115', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
@@ -61,7 +61,7 @@ export default [
       'Waxy casts': 'From chronic kidney disease.',
     },
     x: 'Myoglobin is toxic to tubules and causes ATN, with granular casts. The dipstick is positive for blood but few red cells are seen. CK is very high.',
-    hy: ['Rhabdomyolysis: high CK, high K+, low Ca2+, high phosphate.'],
+    hy: ['Rhabdomyolysis: high CK, high K+, low Ca2+, high phosphate.', 'Early hypocalcaemia comes from calcium binding to damaged muscle; later rebound hypercalcaemia can follow.', 'CK is often above 5 times normal; muscle breakdown also raises potassium and phosphate.', 'Exertional heat illness, crush injury and statins are common triggers; give aggressive IV fluids.'],
   },
   {
     id: 'uwc_np119', src: 'NP-119', chapter: 'uwc-np-aki', tag: 'Toxic ATN',
@@ -79,7 +79,7 @@ export default [
       'IgA nephropathy': 'It affects the mesangium.',
     },
     x: 'Rhabdomyolysis causes toxic ATN through myoglobin. Like ischaemic ATN it causes tubular necrosis, sloughing and casts.',
-    hy: ['Toxic ATN: myoglobin, aminoglycosides, contrast, cisplatin.'],
+    hy: ['Toxic ATN: myoglobin, aminoglycosides, contrast, cisplatin.', 'Myoglobin injures tubules directly (haem iron) and forms obstructing casts.', 'Both ischaemic and toxic ATN give muddy brown casts and FENa above 2%.', 'Toxic ATN tends to involve the proximal tubule more diffusely; ischaemic ATN is patchy.'],
   },
   {
     id: 'uwc_np121', src: 'NP-121', chapter: 'uwc-np-aki', tag: 'Haemodynamics of dehydration',
@@ -98,7 +98,7 @@ export default [
       'Normal | Normal | Normal': 'Severe dehydration changes these.',
     },
     x: 'Angiotensin II constricts the efferent arteriole, so GFR falls less than plasma flow. Filtration fraction (GFR/RPF) rises.',
-    hy: ['Higher FF raises peritubular oncotic pressure, boosting proximal reabsorption.'],
+    hy: ['Higher FF raises peritubular oncotic pressure, boosting proximal reabsorption.', 'Thiazides also cause hyponatraemia and hypokalaemia, adding to the risk in dehydration.', 'Higher FF raises peritubular oncotic pressure, so the proximal tubule reabsorbs more sodium and water.', 'Thiazides add volume loss on top of poor intake.'],
   },
   {
     id: 'uwc_np154', src: 'NP-154', chapter: 'uwc-np-aki', tag: 'Prerenal AKI',
@@ -117,7 +117,7 @@ export default [
       'Red cell casts': 'That fits glomerulonephritis.',
     },
     x: 'In prerenal AKI the tubules are healthy and hold on to sodium and water. Urine sodium is low, FENa under 1%, urine concentrated, BUN:creatinine over 20.',
-    hy: ['Prerenal: FENa <1%. ATN: FENa >2%.'],
+    hy: ['Prerenal: FENa <1%. ATN: FENa >2%.', 'Prerenal: urine osmolality above 500, BUN:Cr above 20 and bland sediment.', 'Diuretics raise urine sodium, so use fractional excretion of urea (below 35%) instead.', 'If it recovers quickly with fluids, the tubules were never damaged.'],
   },
   {
     id: 'uwc_np167', src: 'NP-167', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN sites',
@@ -135,7 +135,7 @@ export default [
       'Renal capsule': 'Not affected.',
     },
     x: 'The straight proximal tubule and thick ascending limb have high energy needs and sit in the oxygen-poor outer medulla, so they die first.',
-    hy: ['Ischaemic ATN: patchy necrosis; toxic ATN: diffuse proximal necrosis.'],
+    hy: ['Ischaemic ATN: patchy necrosis; toxic ATN: diffuse proximal necrosis.', 'The outer medulla has low oxygen, while the straight PT and TAL use lots of ATP.', 'Injury is patchy, with sloughed cells forming muddy brown casts.', 'Cells regenerate if the basement membrane survives.'],
   },
   {
     id: 'uwc_np172', src: 'NP-172', chapter: 'uwc-np-aki', tag: 'Volume depletion hormones',
@@ -154,7 +154,7 @@ export default [
       '↓ | ↑ | ↑ | ↑': 'ADH rises with low volume.',
     },
     x: 'Low volume activates every vasoconstrictor system at once to defend BP: ADH, sympathetic nerves, angiotensin II and endothelin all rise.',
-    hy: ['Hypovolaemia: ADH release even when osmolality is normal.'],
+    hy: ['Hypovolaemia: ADH release even when osmolality is normal.', 'Baroreceptor-driven ADH release overrides osmotic control when volume is low.', 'Angiotensin II and ADH both make the kidney hold on to salt and water.', 'Endothelin constricts renal vessels and can tip prerenal injury into ATN.'],
   },
   {
     id: 'uwc_np225', src: 'NP-225', chapter: 'uwc-np-aki', tag: 'ATN recovery',
@@ -172,7 +172,7 @@ export default [
       'Crescents': 'A glomerular change.',
     },
     x: 'Tubular cells regenerate if the basement membrane is intact. Surviving cells divide and cover it. Recovery often has a polyuric phase.',
-    hy: ['ATN phases: initiation, oliguric maintenance, polyuric recovery.'],
+    hy: ['ATN phases: initiation, oliguric maintenance, polyuric recovery.', 'Surviving cells near the injury divide and reline the intact basement membrane.', 'During recovery, filtration returns before tubular reabsorption, causing polyuria and hypokalaemia.', 'Most patients recover kidney function over 1 to 3 weeks.'],
   },
   {
     id: 'uwc_np196', src: 'NP-196', chapter: 'uwc-np-aki', tag: 'Papillary necrosis in sickle trait',
@@ -190,7 +190,7 @@ export default [
       'IgA nephropathy': 'Linked to infections, not sickle trait.',
     },
     x: 'The renal medulla has low oxygen, high osmolality and low pH, so red cells sickle even in trait. Sickled cells block the vasa recta and the papillae die.',
-    hy: ['Papillary necrosis: sickle cell, analgesics, diabetes, pyelonephritis.'],
+    hy: ['Papillary necrosis: sickle cell, analgesics, diabetes, pyelonephritis.', 'The medulla has low oxygen, high osmolality and low pH, all of which promote sickling.', 'Sickle trait also causes isosthenuria (inability to concentrate urine) and renal medullary carcinoma.', 'Haematuria is usually painless and often from the left kidney.'],
   },
   {
     id: 'uwc_np213', src: 'NP-213', chapter: 'uwc-np-aki', tag: 'Drug-induced AIN',
@@ -210,7 +210,7 @@ export default [
       'Collecting ducts': 'Not the main site.',
     },
     x: 'Drug-induced AIN is a hypersensitivity reaction in the tissue between the tubules. Urine shows white cells, white cell casts and eosinophils. Stop the drug.',
-    hy: ['AIN drugs: beta-lactams, NSAIDs, PPIs, sulfonamides, rifampin.'],
+    hy: ['AIN drugs: beta-lactams, NSAIDs, PPIs, sulfonamides, rifampin.', 'It starts about 1 to 2 weeks after the drug, or sooner on re-exposure.', 'Fever, rash and eosinophilia are classic but all three appear in only a minority.', 'Urine shows WBCs, WBC casts and sometimes eosinophils; NSAID-induced AIN often lacks the allergic features.'],
   },
 
   // ── Acid-base and electrolytes ─────────────────────────────────────────
@@ -232,7 +232,7 @@ export default [
       'Metabolic alkalosis': 'Bicarbonate would be high.',
     },
     x: 'Low pH with low bicarbonate is metabolic acidosis, and low PaCO2 is compensation. A high gap means an added acid such as ketones, lactate or a toxic alcohol.',
-    hy: ['Anion gap = Na - (Cl + HCO3).'],
+    hy: ['Anion gap = Na - (Cl + HCO3).', 'Normal anion gap is about 8 to 12.', 'MUDPILES: methanol, uraemia, DKA, propylene glycol, iron or isoniazid, lactic acid, ethylene glycol, salicylates.', 'An osmolar gap above about 10 suggests a toxic alcohol.'],
   },
   {
     id: 'uwc_np025', src: 'NP-025', chapter: 'uwc-np-ab', tag: 'Urine in DKA',
@@ -251,7 +251,7 @@ export default [
       '↑ | ↑ | ↓': 'This is the pattern of alkalosis.',
     },
     x: 'In acidosis the kidneys reclaim all filtered bicarbonate, secrete H+ and make more ammonium from glutamine. Urine pH falls and NH4 excretion rises.',
-    hy: ['Ammonium excretion is the main adaptive response to acidosis.'],
+    hy: ['Ammonium excretion is the main adaptive response to acidosis.', 'In acidosis the kidney reclaims all filtered bicarbonate and acidifies the urine.', 'Glutamine breakdown in the PCT makes more ammonium, adding new bicarbonate to blood.', 'Low urine ammonium during acidosis would suggest renal tubular acidosis instead.'],
   },
   {
     id: 'uwc_np077', src: 'NP-077', chapter: 'uwc-np-ab', tag: 'Saline acidosis',
@@ -269,7 +269,7 @@ export default [
       '↓ | ↓ | ↑ | ↓': 'Volume expansion raises urine sodium.',
     },
     x: 'Large saline volumes raise chloride and lower bicarbonate, causing a hyperchloraemic non-gap acidosis. Volume expansion raises urine sodium.',
-    hy: ['Balanced fluids (lactated Ringer) avoid saline acidosis.'],
+    hy: ['Balanced fluids (lactated Ringer) avoid saline acidosis.', 'Normal saline has 154 mEq/L of chloride, much more than plasma.', 'Extra chloride lowers the strong ion difference, so bicarbonate falls.', 'The kidney excretes the sodium load, so urine sodium rises.'],
   },
   {
     id: 'uwc_np162', src: 'NP-162', chapter: 'uwc-np-ab', tag: 'Reading a gas',
@@ -288,7 +288,7 @@ export default [
       'Mixed acidosis': 'PaCO2 would be high.',
     },
     x: 'Low pH with low bicarbonate is a primary metabolic acidosis, and the fall in PaCO2 is respiratory compensation. Winter formula: expected PaCO2 = 1.5 x HCO3 + 8 (+/- 2).',
-    hy: ['Winter formula checks for a mixed disorder.'],
+    hy: ['Winter formula checks for a mixed disorder.', 'Measured PaCO2 above the Winter prediction means a coexisting respiratory acidosis.', 'Measured PaCO2 below the prediction means a coexisting respiratory alkalosis.', 'Respiratory compensation starts within minutes; renal compensation takes days.'],
   },
   {
     id: 'uwc_np163', src: 'NP-163', chapter: 'uwc-np-ab', tag: 'DKA treatment',
@@ -306,7 +306,7 @@ export default [
       'Bicarbonate alone': 'Does not stop ketone production.',
     },
     x: 'Insulin stops lipolysis and ketone production; saline restores volume. Potassium must be watched because insulin drives it into cells.',
-    hy: ['DKA: total body K+ is low even when serum K+ is high.'],
+    hy: ['DKA: total body K+ is low even when serum K+ is high.', 'Insulin stops lipolysis and ketone production; fluids restore volume and GFR.', 'Insulin and fluids drive potassium into cells, so serum K+ falls fast; replace it before it drops too low.', 'Closing of the anion gap shows the ketoacidosis has resolved.'],
   },
   {
     id: 'uwc_np178', src: 'NP-178', chapter: 'uwc-np-ab', tag: 'Altitude compensation',
@@ -325,7 +325,7 @@ export default [
       '↓ | ↓ | ↑': 'pH rises.',
     },
     x: 'Hypoxia causes hyperventilation and respiratory alkalosis. Over days, the kidneys secrete less H+ and excrete more bicarbonate to bring pH toward normal.',
-    hy: ['Acetazolamide speeds altitude acclimatisation.'],
+    hy: ['Acetazolamide speeds altitude acclimatisation.', 'Low oxygen stimulates peripheral chemoreceptors, so breathing increases and PaCO2 falls.', 'Over 2 to 3 days the kidney secretes less H+ and excretes more bicarbonate.', 'Altitude also raises EPO and 2,3-BPG.'],
   },
   {
     id: 'uwc_np187', src: 'NP-187', chapter: 'uwc-np-ab', tag: 'DKA gas',
@@ -345,7 +345,7 @@ export default [
       '↑ | ↑ | ↑': 'Metabolic alkalosis.',
     },
     x: 'DKA causes an anion gap metabolic acidosis. Kussmaul breathing lowers PaCO2 as compensation.',
-    hy: ['DKA: Kussmaul breathing, high gap, ketones.'],
+    hy: ['DKA: Kussmaul breathing, high gap, ketones.', 'Insulin lack drives lipolysis, and the liver turns fatty acids into acetoacetate and beta-hydroxybutyrate.', 'Kussmaul breathing is deep, fast breathing that blows off CO2.', 'Ketone breath smells fruity because of acetone.'],
   },
   {
     id: 'uwc_np206', src: 'NP-206', chapter: 'uwc-np-ab', tag: 'Acute respiratory acidosis',
@@ -364,7 +364,7 @@ export default [
       '↓ | ↓ | ↑': 'Not a consistent pattern.',
     },
     x: 'Acute CO2 retention lowers pH quickly. Cell buffering raises bicarbonate only slightly (1 per 10 rise in PaCO2); kidney compensation takes days.',
-    hy: ['Acute: HCO3 +1 per 10. Chronic: +3.5 per 10.'],
+    hy: ['Acute: HCO3 +1 per 10. Chronic: +3.5 per 10.', 'Acute: bicarbonate rises about 1 per 10 mmHg rise in PaCO2.', 'Chronic: bicarbonate rises about 3.5 per 10, because the kidney compensates over days.', 'Causes: opioids, sedatives, neuromuscular weakness and airway obstruction; naloxone reverses opioid overdose.'],
   },
   {
     id: 'uwc_np220', src: 'NP-220', chapter: 'uwc-np-ab', tag: 'Diarrhoea acidosis',
@@ -382,7 +382,7 @@ export default [
       '— | — | —': 'Three days of diarrhoea changes the gas.',
     },
     x: 'Diarrhoea loses bicarbonate, causing a non-anion gap (hyperchloraemic) metabolic acidosis with respiratory compensation. The urine anion gap is negative.',
-    hy: ['Non-gap acidosis: diarrhoea, RTA, saline, acetazolamide.'],
+    hy: ['Non-gap acidosis: diarrhoea, RTA, saline, acetazolamide.', 'Stool is rich in bicarbonate, so losing it causes a hyperchloraemic acidosis.', 'Urine anion gap is negative because the kidney excretes lots of ammonium.', 'Diarrhoea also loses potassium, so hypokalaemia is common.'],
   },
   {
     id: 'uwc_np221', src: 'NP-221', chapter: 'uwc-np-ab', tag: 'Fanconi syndrome',
@@ -403,7 +403,7 @@ export default [
       '↑ | ↓ | ↑': 'Phosphate is wasted, so it is low.',
     },
     x: 'Fanconi syndrome wastes glucose, amino acids, phosphate and bicarbonate. Blood glucose is normal (glycosuria with normal glucose). Low phosphate causes rickets.',
-    hy: ['Fanconi causes: cystinosis, Wilson, myeloma, tenofovir, expired tetracycline.'],
+    hy: ['Fanconi causes: cystinosis, Wilson, myeloma, tenofovir, expired tetracycline.', 'Glucose, amino acids, phosphate, bicarbonate and uric acid are all lost in the urine.', 'Chloride rises to replace lost bicarbonate, giving a normal gap acidosis.', 'Cystinosis is the most common inherited cause in children.'],
   },
   {
     id: 'uwc_np228', src: 'NP-228', chapter: 'uwc-np-ab', tag: 'Salicylate poisoning',
@@ -424,7 +424,7 @@ export default [
       'Opioid overdose': 'Slow breathing.',
     },
     x: 'Salicylates cause a mixed respiratory alkalosis and high gap metabolic acidosis. Treat with sodium bicarbonate to alkalinise urine, or dialysis.',
-    hy: ['Aspirin: early respiratory alkalosis, then metabolic acidosis.'],
+    hy: ['Aspirin: early respiratory alkalosis, then metabolic acidosis.', 'Salicylates directly stimulate the respiratory centre, causing early respiratory alkalosis.', 'Uncoupled oxidative phosphorylation produces heat (fever) and lactic acid.', 'Bicarbonate alkalinises the urine and traps salicylate in the tubule; dialysis for severe cases.'],
   },
   {
     id: 'uwc_np153', src: 'NP-153', chapter: 'uwc-np-ab', tag: 'Catecholamine K shift',
@@ -443,7 +443,7 @@ export default [
       'Sweating': 'Not enough potassium lost.',
     },
     x: 'Catecholamines activate beta-2 receptors, which stimulate Na-K ATPase and drive potassium into cells. Insulin and alkalosis do the same.',
-    hy: ['K into cells: insulin, beta-2 agonists, alkalosis.'],
+    hy: ['K into cells: insulin, beta-2 agonists, alkalosis.', 'Beta-2 stimulation activates the Na+/K+ ATPase, pulling K+ into cells.', 'Total body potassium is unchanged; it has just moved.', 'Low potassium raises arrhythmia risk during a heart attack.'],
   },
   {
     id: 'uwc_np224', src: 'NP-224', chapter: 'uwc-np-ab', tag: 'Vomiting alkalosis',
@@ -462,7 +462,7 @@ export default [
       '↓ | ↑ | ↓ | ↑': 'Potassium falls.',
     },
     x: 'Losing HCl lowers chloride and raises bicarbonate (metabolic alkalosis). Volume loss raises aldosterone, which wastes potassium. Urine chloride is low.',
-    hy: ['Saline-responsive alkalosis: urine chloride below 20.'],
+    hy: ['Saline-responsive alkalosis: urine chloride below 20.', 'Losing HCl lowers chloride and leaves extra bicarbonate in blood.', 'Volume loss raises aldosterone, which drives renal K+ and H+ loss and keeps the alkalosis going.', 'Hyperemesis gravidarum can also cause ketosis and Wernicke encephalopathy, so give thiamine.'],
   },
 
   // ── Water and sodium ───────────────────────────────────────────────────
@@ -483,7 +483,7 @@ export default [
       'Proximal tubule': 'Urea is reabsorbed passively here.',
     },
     x: 'ADH inserts UT-A1 urea transporters in the inner medullary collecting duct. Urea leaves the duct and builds up in the medulla, helping concentrate urine.',
-    hy: ['ADH: aquaporin-2 and urea transporters via V2.'],
+    hy: ['ADH: aquaporin-2 and urea transporters via V2.', 'Urea leaving the duct builds up in the medullary interstitium and adds to the concentration gradient.', 'ADH also inserts aquaporin-2 along the whole collecting duct.', 'Urea recycling means about half the medullary osmolality comes from urea.'],
   },
   {
     id: 'uwc_np033', src: 'NP-033', chapter: 'uwc-np-water', tag: 'Diluting segment',
@@ -501,7 +501,7 @@ export default [
       'Bowman space': 'Isosmotic.',
     },
     x: 'The thick ascending limb pumps out salt without water, so fluid entering the DCT is always dilute, whatever the ADH level.',
-    hy: ['DCT fluid is always dilute.'],
+    hy: ['DCT fluid is always dilute.', 'The thick ascending limb and early DCT pump out NaCl but are impermeable to water.', 'Early DCT fluid is about 100 mOsm/L whatever the ADH level.', 'With high ADH, water is reabsorbed downstream in the collecting duct.'],
   },
   {
     id: 'uwc_np095', src: 'NP-095', chapter: 'uwc-np-water', tag: 'Nephrogenic DI',
@@ -521,7 +521,7 @@ export default [
       '↓ | ↑ | ↑': 'That is primary polydipsia.',
     },
     x: 'Congenital nephrogenic DI is most often an X-linked V2 receptor mutation. The kidney cannot respond to ADH, so urine stays dilute even with desmopressin.',
-    hy: ['Nephrogenic DI: thiazides and low-salt diet help.'],
+    hy: ['Nephrogenic DI: thiazides and low-salt diet help.', 'Most congenital cases are X-linked V2 receptor mutations; a few are aquaporin-2 mutations.', 'Acquired causes: lithium, demeclocycline, hypercalcaemia and hypokalaemia.', 'Infants present with irritability, poor feeding, fever and high sodium.'],
   },
 
   // ── Calcium, phosphate and CKD ─────────────────────────────────────────
@@ -542,7 +542,7 @@ export default [
       'Calcitonin': 'Lowers calcium.',
     },
     x: 'PTH raises calcium by bone resorption, distal tubule reabsorption and calcitriol production. It blocks proximal phosphate reabsorption.',
-    hy: ['PTH: "phosphate trashing hormone".'],
+    hy: ['PTH: "phosphate trashing hormone".', 'PTH stimulates 1-alpha-hydroxylase in the PCT, which makes calcitriol to raise gut calcium absorption.', 'In the PCT it blocks phosphate reabsorption, so urine phosphate rises.', 'Teriparatide given intermittently builds bone in osteoporosis; continuous PTH breaks it down.'],
   },
   {
     id: 'uwc_np046', src: 'NP-046', chapter: 'uwc-np-ckd', tag: 'Primary hyperparathyroidism bone',
@@ -563,7 +563,7 @@ export default [
       'Thin cortices only': 'Osteoporosis.',
     },
     x: 'Primary hyperparathyroidism (usually an adenoma) causes stones, bones, groans and moans. X-rays show subperiosteal resorption on the radial side of the middle phalanges.',
-    hy: ['Osteitis fibrosa cystica: brown tumours.'],
+    hy: ['Osteitis fibrosa cystica: brown tumours.', 'High calcium with low phosphate and calcium stones is primary hyperparathyroidism, usually from an adenoma.', 'Stones, bones, groans and psychiatric overtones are the classic symptoms.', 'Brown tumours are collections of osteoclasts and haemosiderin.'],
   },
   {
     id: 'uwc_np063', src: 'NP-063', chapter: 'uwc-np-ckd', tag: 'Vitamin D receptor defect',
@@ -583,7 +583,7 @@ export default [
       '↓ | ↓ | normal | ↓': 'That is 1-alpha-hydroxylase deficiency.',
     },
     x: 'In hereditary vitamin D-resistant rickets the receptor does not work. Low calcium raises PTH, which raises calcitriol to very high levels with no effect.',
-    hy: ['Alopecia with rickets: vitamin D receptor defect.'],
+    hy: ['Alopecia with rickets: vitamin D receptor defect.', 'The receptor does not work, so the body keeps raising PTH and calcitriol.', 'Alopecia occurs because the vitamin D receptor is needed for hair follicle cycling.', 'Nutritional deficiency would show low 25-OH vitamin D instead.'],
   },
   {
     id: 'uwc_np073', src: 'NP-073', chapter: 'uwc-np-ckd', tag: 'Coeliac osteomalacia',
@@ -602,7 +602,7 @@ export default [
       '↓ | ↓ | ↓': 'PTH rises.',
     },
     x: 'Vitamin D and calcium are poorly absorbed. Low calcium raises PTH (secondary hyperparathyroidism), which wastes phosphate in urine.',
-    hy: ['Osteomalacia: high alkaline phosphatase, Looser zones.'],
+    hy: ['Osteomalacia: high alkaline phosphatase, Looser zones.', 'Coeliac disease damages the duodenum and jejunum, where calcium and fat-soluble vitamins are absorbed.', 'Anti-tissue transglutaminase IgA is the screening test; a gluten-free diet treats it.', 'Osteomalacia causes bone pain, proximal weakness and Looser zones (pseudofractures).'],
   },
   {
     id: 'uwc_np090', src: 'NP-090', chapter: 'uwc-np-ckd', tag: 'PTH and phosphate',
@@ -621,7 +621,7 @@ export default [
       'Less gut absorption': 'Calcitriol raises absorption.',
     },
     x: 'PTH removes sodium-phosphate cotransporters (NaPi-2a) from the proximal tubule, so phosphate is lost in urine.',
-    hy: ['PTH acts through cAMP in the proximal tubule.'],
+    hy: ['PTH acts through cAMP in the proximal tubule.', 'PTH signals through cAMP to remove NaPi-2a transporters.', 'Urine cAMP rises after PTH.', 'FGF23 also removes these transporters.'],
   },
   {
     id: 'uwc_np134', src: 'NP-134', chapter: 'uwc-np-ckd', tag: 'Humoral hypercalcaemia',
@@ -642,7 +642,7 @@ export default [
       'ADH': 'Small cell cancer; causes low sodium.',
     },
     x: 'Squamous cell carcinoma can secrete PTHrP, which acts like PTH on bone and kidney. This is humoral hypercalcaemia of malignancy with suppressed PTH.',
-    hy: ['PTHrP: squamous lung, RCC, breast cancer.'],
+    hy: ['PTHrP: squamous lung, RCC, breast cancer.', 'PTHrP acts on the PTH receptor, so it raises calcium and lowers phosphate.', 'PTH is suppressed by feedback.', 'High calcium causes nephrogenic DI, so patients pass large volumes of urine.'],
   },
   {
     id: 'uwc_np145', src: 'NP-145', chapter: 'uwc-np-ckd', tag: 'Myeloma hypercalcaemia',
@@ -663,7 +663,7 @@ export default [
       '↓ | ↑ | ↑ | normal': 'Lymphoma makes calcitriol.',
     },
     x: 'Myeloma cells release cytokines (RANKL, IL-6) that activate osteoclasts directly. High calcium suppresses PTH and calcitriol and spills into urine.',
-    hy: ['Myeloma: CRAB (calcium, renal, anaemia, bone).'],
+    hy: ['Myeloma: CRAB (calcium, renal, anaemia, bone).', 'Serum protein electrophoresis shows an M spike; urine has Bence Jones light chains.', 'Treat high calcium with IV saline, then bisphosphonates.', 'The extra filtered calcium spills into the urine.'],
   },
   {
     id: 'uwc_np182', src: 'NP-182', chapter: 'uwc-np-ckd', tag: 'Post-thyroidectomy PTH loss',
@@ -682,7 +682,7 @@ export default [
       'Gut calcium absorption': 'Falls with low calcitriol.',
     },
     x: 'Without PTH the distal tubule reabsorbs less calcium, so more is lost in urine. Bone release and calcitriol production also fall.',
-    hy: ['Hypoparathyroidism: low calcium, high phosphate.'],
+    hy: ['Hypoparathyroidism: low calcium, high phosphate.', 'Hypoparathyroidism shows low calcium, high phosphate and low or inappropriately normal PTH.', 'Phosphate rises because PTH no longer blocks its reabsorption.', 'Calcitriol falls, so gut calcium absorption drops.'],
   },
   {
     id: 'uwc_np205', src: 'NP-205', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia history',
@@ -701,7 +701,7 @@ export default [
       'Lithium use': 'Raises calcium.',
     },
     x: 'The most common cause of hypoparathyroidism is damage during neck surgery. Other signs are Trousseau sign and a long QT.',
-    hy: ['Low calcium: Chvostek, Trousseau, long QT.'],
+    hy: ['Low calcium: Chvostek, Trousseau, long QT.', 'Parathyroid damage during thyroid surgery is the most common cause.', 'Chvostek: facial twitch when tapping the facial nerve; Trousseau: carpal spasm with a BP cuff.', 'Treat with IV calcium gluconate for severe symptoms.'],
   },
   {
     id: 'uwc_np028', src: 'NP-028', chapter: 'uwc-np-ckd', tag: 'EPO risk',
@@ -720,7 +720,7 @@ export default [
       'Hypotension': 'EPO raises BP.',
     },
     x: 'EPO raises red cell mass and blood viscosity. Aiming for a normal haemoglobin raises stroke, clot and hypertension risk.',
-    hy: ['EPO: check iron stores first.'],
+    hy: ['EPO: check iron stores first.', 'Target haemoglobin is about 10 to 11.5 g/dL; aiming higher raises stroke and thrombosis risk.', 'EPO also worsens hypertension.', 'Iron deficiency is the main reason for poor response.'],
   },
   {
     id: 'uwc_np039', src: 'NP-039', chapter: 'uwc-np-ckd', tag: 'Sevelamer',
@@ -739,7 +739,7 @@ export default [
       'Activates vitamin D': 'Not the action.',
     },
     x: 'Sevelamer binds dietary phosphate so it leaves in the stool. It has no calcium or aluminium, so it avoids calcium loading.',
-    hy: ['Binders: calcium acetate, sevelamer, lanthanum.'],
+    hy: ['Binders: calcium acetate, sevelamer, lanthanum.', 'Sevelamer is a non-absorbed polymer that binds phosphate in the gut.', 'It contains no calcium or aluminium, so it avoids calcium loading and vascular calcification.', 'Diet phosphate restriction comes first; binders are taken with meals.'],
   },
   {
     id: 'uwc_np066', src: 'NP-066', chapter: 'uwc-np-ckd', tag: 'Dialysis diffusion',
@@ -757,7 +757,7 @@ export default [
       'Slower blood flow': 'Would slow removal.',
     },
     x: 'By Fick law, diffusion rises with surface area and concentration gradient and falls with thickness. Faster blood and dialysate flow keep the gradient high.',
-    hy: ['Dialysable: lithium, methanol, ethylene glycol, aspirin.'],
+    hy: ['Dialysable: lithium, methanol, ethylene glycol, aspirin.', 'Countercurrent flow of blood and dialysate keeps the gradient high along the whole membrane.', 'Lithium toxicity causes tremor, ataxia, confusion and nephrogenic DI.', 'Highly protein-bound or lipid-soluble drugs (digoxin, TCAs) are not removed well.'],
   },
   {
     id: 'uwc_np079', src: 'NP-079', chapter: 'uwc-np-ckd', tag: 'Vascular calcification',
@@ -775,7 +775,7 @@ export default [
       'Low PTH': 'PTH is usually high.',
     },
     x: 'Phosphate builds up and combines with calcium in vessel walls. It also turns smooth muscle cells into bone-like cells.',
-    hy: ['Calciphylaxis: painful skin necrosis in dialysis.'],
+    hy: ['Calciphylaxis: painful skin necrosis in dialysis.', 'High phosphate turns vascular smooth muscle into bone-like cells that lay down calcium.', 'Target phosphate with diet, binders and adequate dialysis to reduce calcification.', 'Vascular calcification is a major reason dialysis patients have high cardiovascular risk.'],
   },
   {
     id: 'uwc_np127', src: 'NP-127', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
@@ -795,7 +795,7 @@ export default [
       '↑ | ↑ | ↑': 'Calcitriol is low.',
     },
     x: 'Failing kidneys retain phosphate and make little calcitriol; calcium falls and PTH rises (secondary hyperparathyroidism). FGF-23 also rises.',
-    hy: ['CKD-MBD: high phosphate, low calcitriol, high PTH and FGF-23.'],
+    hy: ['CKD-MBD: high phosphate, low calcitriol, high PTH and FGF-23.', 'Failing kidneys cannot excrete phosphate or make calcitriol.', 'Low calcium and high phosphate drive PTH up (secondary hyperparathyroidism).', 'High PTH over years causes bone pain and renal osteodystrophy.'],
   },
   {
     id: 'uwc_np148', src: 'NP-148', chapter: 'uwc-np-ckd', tag: 'CKD acidosis',
@@ -814,7 +814,7 @@ export default [
       '7.48 | 30 | 42 | 10': 'Metabolic alkalosis.',
     },
     x: 'Failing kidneys cannot excrete sulfate, phosphate and urate, causing a high gap metabolic acidosis with respiratory compensation.',
-    hy: ['Early CKD: non-gap acidosis; late CKD: high gap.'],
+    hy: ['Early CKD: non-gap acidosis; late CKD: high gap.', 'Unexcreted anions (sulfate, phosphate, urate) raise the anion gap in late CKD.', 'Earlier CKD gives a normal gap acidosis from low ammoniagenesis.', 'Oral bicarbonate slows CKD progression and bone loss.'],
   },
   {
     id: 'uwc_np166', src: 'NP-166', chapter: 'uwc-np-ckd', tag: 'EPO source',
@@ -833,7 +833,7 @@ export default [
       'Macula densa cells': 'They sense sodium.',
     },
     x: 'Interstitial fibroblast-like cells sense low oxygen through HIF and make EPO. CKD destroys them.',
-    hy: ['Proximal tubule: 1-alpha-hydroxylase.'],
+    hy: ['Proximal tubule: 1-alpha-hydroxylase.', 'HIF prolyl hydroxylase inhibitors (daprodustat, roxadustat) raise EPO by stabilising HIF.', 'CKD destroys them, causing a normocytic anaemia.', 'RCC and renal cysts can overproduce EPO, causing polycythaemia.'],
   },
   {
     id: 'uwc_np207', src: 'NP-207', chapter: 'uwc-np-ckd', tag: 'Secondary hyperparathyroidism',
@@ -852,6 +852,6 @@ export default [
       '↓ | ↑': 'Malignancy.',
     },
     x: 'Phosphate retention and low calcitriol lower free calcium, which drives the parathyroids to enlarge and secrete more PTH.',
-    hy: ['Tertiary hyperparathyroidism: autonomous PTH with high calcium.'],
+    hy: ['Tertiary hyperparathyroidism: autonomous PTH with high calcium.', 'Low calcitriol means less calcium is absorbed from the gut.', 'Parathyroid glands enlarge (hyperplasia) under constant stimulation.', 'Tertiary hyperparathyroidism: glands become autonomous and calcium rises.'],
   },
 ];
