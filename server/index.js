@@ -6441,12 +6441,15 @@ app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res)
  * choices match the UW Original game mode exactly. Missing ids are left out;
  * the client keeps a case's own choices for those.
  */
+// The stem figures of a question (fromDb shape): stem_images when it has
+// several, else image_url.
+const stemImagesOf = (q) => (Array.isArray(q.stem_images) && q.stem_images.length ? q.stem_images : q.image_url ? [q.image_url] : []);
 app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
   const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(x)).slice(0, 100);
   const out = {};
   const want = new Set(ids);
   for (const q of questionBank) {
-    if (want.has(q.id) && Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct };
+    if (want.has(q.id) && Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct, images: stemImagesOf(q) };
   }
   const missing = ids.filter(id => !out[id]);
   if (missing.length && supabase) {
@@ -6454,7 +6457,7 @@ app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
       const { data } = await supabase.from('questions').select('*').in('question_id', missing).is('retired_at', null);
       for (const row of data || []) {
         const q = fromDb(row);
-        if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct };
+        if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct, images: stemImagesOf(q) };
       }
     } catch (err) {
       console.warn('[/api/uworld-questions/options] failed —', err.message);

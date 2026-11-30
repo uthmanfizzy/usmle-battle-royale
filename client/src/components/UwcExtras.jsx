@@ -239,6 +239,7 @@ export function UwcOriginal({ srcId, onClose }) {
           {state.status === 'ok' && q && (
             <>
               <div className="uwc-orig-stem stem-text">{renderStem(q.question)}</div>
+              <UwcFigures images={Array.isArray(q.stem_images) && q.stem_images.length ? q.stem_images : q.image_url ? [q.image_url] : []} />
               {options?.length > 0 && (
                 <ol className="uwc-orig-opts">
                   {options.map((o, i) => (
@@ -290,4 +291,35 @@ export async function withOriginalOptions(list) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+// A question's figures (stem images). Tap one to see it full screen.
+export function UwcFigures({ images }) {
+  const [big, setBig] = useState(null);
+  useEffect(() => {
+    if (big == null) return undefined;
+    const k = (e) => { if (e.key === 'Escape') { e.stopPropagation(); setBig(null); } };
+    window.addEventListener('keydown', k, true);
+    return () => window.removeEventListener('keydown', k, true);
+  }, [big]);
+  const list = (images || []).filter(u => typeof u === 'string' && u);
+  if (!list.length) return null;
+  return (
+    <>
+      <div className="uwc-figs">
+        {list.map((u, i) => (
+          <button key={u} type="button" className="uwc-fig" onClick={() => setBig(u)} aria-label={`Open figure ${i + 1} full screen`}>
+            <img src={u} alt={`Figure ${i + 1}`} loading="lazy" />
+            {list.length > 1 && <span className="uwc-fig-n">{i + 1}</span>}
+          </button>
+        ))}
+      </div>
+      {big && (
+        <div className="uwc-lightbox" role="dialog" aria-modal="true" aria-label="Figure" onClick={() => setBig(null)}>
+          <img src={big} alt="Figure, full size" />
+          <button type="button" className="uwc-x uwc-lightbox-x" onClick={() => setBig(null)} aria-label="Close figure">✕</button>
+        </div>
+      )}
+    </>
+  );
 }

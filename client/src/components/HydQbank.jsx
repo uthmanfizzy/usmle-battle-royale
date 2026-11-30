@@ -31,7 +31,7 @@ import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
-import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions } from './UwcExtras';
+import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures } from './UwcExtras';
 
 /**
  * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
@@ -855,6 +855,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} />
+          {/* Nephrology: the linked UW Original question's figures, if it has any. */}
+          {c.orig?.images?.length > 0 && String(c.id).startsWith('uwc_np') && <UwcFigures images={c.orig.images} />}
           {done
             ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>
             : <p className="hq-ask">{c.ask || bank.ask}</p>}
