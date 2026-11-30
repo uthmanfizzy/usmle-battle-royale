@@ -128,6 +128,9 @@ export const sfx = {
     tone(b, { freq: 880, type: 'triangle', start: 0.03, dur: 0.08, gain: 0.06 });
   }),
 
+  /** A pen stroke — an option crossed out (NBME). */
+  strike: () => play(b => noise(b, { dur: 0.12, gain: 0.06, from: 1800, to: 700, q: 1.4 })),
+
   /** A calm two-note chime — time running low (NBME exam clock). */
   warn: () => play(b => {
     tone(b, { freq: 880, type: 'sine', dur: 0.25, gain: 0.1 });

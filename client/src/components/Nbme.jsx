@@ -1,6 +1,8 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx, sfxEnabled, setSfxEnabled, onSfxChange } from '../minigameSfx';
+import { createNbmeMusic, loadMusicPrefs, saveMusicPrefs } from '../nbmeMusic';
 import './Nbme.css';
 
 /**
@@ -15,8 +17,11 @@ import './Nbme.css';
  *     block is ended. Then the score, and every question in review.
  *
  * Display preferences (per device): a colour theme, the layout (stacked, or
- * question on the left and explanation on the right), and the text size.
- * Sound uses the minigames' shared on/off switch.
+ * question on the left and explanation on the right), the text size, where a
+ * clue's note opens (below its paragraph, or next to the word), and colour-
+ * coded explanations (data/nbme/marks.js). Sound uses the minigames' shared
+ * on/off switch; the calm background music (nbmeMusic.js) has its own switch
+ * and volume. Right-click (or long-press) an option to cross it out.
  *
  * Runs are kept on this device (localStorage) so a refresh does not lose a
  * block; scores are remembered per block and mode.
@@ -58,6 +63,8 @@ function usePrefs() {
       theme: NB_THEMES.some(t => t.id === p.theme) ? p.theme : 'auto',
       layout: p.layout === 'split' ? 'split' : 'stack',
       size: [0, 1, 2].includes(p.size) ? p.size : 1,
+      notes: p.notes === 'inline' ? 'inline' : 'below',
+      colors: p.colors !== false,
     };
   });
   const update = useCallback((patch) => setPrefs(p => { const n = { ...p, ...patch }; save(PREFS_KEY, n); return n; }), []);
@@ -91,9 +98,48 @@ function useWide(min = 1000) {
   return wide;
 }
 
+// ── Background music ─────────────────────────────────────────────────────────
+const MusicCtx = createContext(null);
+
+function useMusic() {
+  const ref = useRef(null);
+  if (!ref.current) ref.current = createNbmeMusic();
+  const [mp, setMp] = useState(loadMusicPrefs);
+  const set = useCallback((patch) => setMp(p => { const n = { ...p, ...patch }; saveMusicPrefs(n); return n; }), []);
+  const volRef = useRef(mp.vol);
+  volRef.current = mp.vol;
+  // Browsers only allow audio after a click or key press, so the music starts
+  // with the first one (or at once if there has already been one).
+  useEffect(() => {
+    const m = ref.current;
+    if (!mp.on) { m.stop(); return undefined; }
+    const kick = () => m.start(volRef.current);
+    if (navigator.userActivation?.hasBeenActive) kick();
+    window.addEventListener('pointerdown', kick, { once: true });
+    window.addEventListener('keydown', kick, { once: true });
+    return () => { window.removeEventListener('pointerdown', kick); window.removeEventListener('keydown', kick); };
+  }, [mp.on]);
+  useEffect(() => { ref.current.setVolume(mp.vol); }, [mp.vol]);
+  useEffect(() => () => ref.current.stop(), []);
+  return { ...mp, set };
+}
+
+function MusicButton() {
+  const music = useContext(MusicCtx);
+  if (!music) return null;
+  return (
+    <button type="button" className={`nb-music-btn${music.on ? ' is-on' : ''}`} onClick={() => music.set({ on: !music.on })}
+      aria-pressed={music.on} title={music.on ? 'Music on (click to turn off)' : 'Music off (click to turn on)'}>
+      <span aria-hidden="true">{music.on ? '🎵' : '🔇'}</span>
+      {music.on && <span className="nb-eq" aria-hidden="true"><i /><i /><i /></span>}
+    </button>
+  );
+}
+
 function DisplayMenu({ prefs, update, compact }) {
   const [open, setOpen] = useState(false);
   const [sound, setSound] = useSound();
+  const music = useContext(MusicCtx);
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return undefined;
@@ -147,12 +193,50 @@ function DisplayMenu({ prefs, update, compact }) {
               </div>
             </div>
             <div className="nb-dm-sec">
-              <div className="nb-dm-h">Sound</div>
+              <div className="nb-dm-h">Sound effects</div>
               <button type="button" className={`nb-switch${sound ? ' is-on' : ''}`} role="switch" aria-checked={sound} onClick={() => setSound(!sound)}>
                 <span className="nb-switch-track"><span className="nb-switch-knob" /></span>
                 <span>{sound ? 'On' : 'Off'}</span>
               </button>
             </div>
+          </div>
+          {music && (
+            <div className="nb-dm-sec">
+              <div className="nb-dm-h">Background music</div>
+              <div className="nb-music-row">
+                <button type="button" className={`nb-switch${music.on ? ' is-on' : ''}`} role="switch" aria-checked={music.on} onClick={() => music.set({ on: !music.on })}>
+                  <span className="nb-switch-track"><span className="nb-switch-knob" /></span>
+                  <span>{music.on ? 'On' : 'Off'}</span>
+                </button>
+                <label className={`nb-vol${music.on ? '' : ' is-off'}`}>
+                  <span aria-hidden="true">{music.vol === 0 ? '🔈' : music.vol < 0.5 ? '🔉' : '🔊'}</span>
+                  <input type="range" min="0" max="100" step="1" value={Math.round(music.vol * 100)}
+                    style={{ '--v': `${Math.round(music.vol * 100)}%` }}
+                    onChange={(e) => music.set({ vol: Number(e.target.value) / 100, ...(music.on ? {} : { on: true }) })}
+                    aria-label="Music volume" />
+                  <b>{Math.round(music.vol * 100)}</b>
+                </label>
+              </div>
+              <p className="nb-dm-note">A calm ambient soundtrack for long blocks.</p>
+            </div>
+          )}
+          <div className="nb-dm-sec">
+            <div className="nb-dm-h">Clue notes open</div>
+            <div className="nb-seg" role="group" aria-label="Clue notes open">
+              <button type="button" className={prefs.notes === 'below' ? 'is-on' : ''} onClick={() => { update({ notes: 'below' }); sfx.select(); }} aria-pressed={prefs.notes === 'below'}>
+                <span aria-hidden="true">⬇</span> Below the paragraph
+              </button>
+              <button type="button" className={prefs.notes === 'inline' ? 'is-on' : ''} onClick={() => { update({ notes: 'inline' }); sfx.select(); }} aria-pressed={prefs.notes === 'inline'}>
+                <span aria-hidden="true">💬</span> Next to the word
+              </button>
+            </div>
+          </div>
+          <div className="nb-dm-sec">
+            <div className="nb-dm-h">Explanation highlights</div>
+            <button type="button" className={`nb-switch${prefs.colors ? ' is-on' : ''}`} role="switch" aria-checked={prefs.colors} onClick={() => { update({ colors: !prefs.colors }); sfx.select(); }}>
+              <span className="nb-switch-track"><span className="nb-switch-knob" /></span>
+              <span>{prefs.colors ? 'Colour-coded by meaning' : 'Plain bold'}</span>
+            </button>
           </div>
         </div>
       )}
@@ -161,14 +245,23 @@ function DisplayMenu({ prefs, update, compact }) {
 }
 
 // ── Inline text: **bold** and *italic*, nested once ────────────────────────
-function Inline({ text }) {
+// With `qid` (explanation lines), a bold phrase that has a category in
+// marks.js is drawn in that category's colour.
+const CAT_BY_ID = Object.fromEntries(MARK_CATS.map(c => [c.id, c]));
+function Inline({ text, qid }) {
   const parts = [];
-  const re = /\*\*(.+?)\*\*|\*(.+?)\*/g;
+  const re = /\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g;
   let last = 0; let m; let k = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
-    if (m[1] != null) parts.push(<strong key={k++}><Inline text={m[1]} /></strong>);
-    else parts.push(<em key={k++}>{m[2]}</em>);
+    if (m[1] != null || m[2] != null) {
+      const phrase = m[1] ?? m[2];
+      const inner = m[1] != null ? <em>{m[1]}</em> : <Inline text={m[2]} />;
+      const cat = qid ? markCat(qid, phrase) : null;
+      parts.push(cat
+        ? <strong key={k++} className={`nb-m nb-m--${cat}`} title={CAT_BY_ID[cat].label}>{inner}</strong>
+        : <strong key={k++}>{inner}</strong>);
+    } else parts.push(<em key={k++}>{m[3]}</em>);
     last = re.lastIndex;
   }
   if (last < text.length) parts.push(text.slice(last));
@@ -209,7 +302,7 @@ function Stem({ text, part, showClues, active, onClue, seen }) {
         const order = n++;
         // A span, not a <button>: buttons are atomic and cannot wrap across
         // lines with the sentence around them.
-        const toggle = () => onClue(active === key ? null : { key, text: s.text, note: s.note, part });
+        const toggle = (e) => onClue(active === key ? null : { key, text: s.text, note: s.note, part, el: e.currentTarget, x: e.clientX, y: e.clientY });
         return (
           <span
             key={i}
@@ -219,7 +312,7 @@ function Stem({ text, part, showClues, active, onClue, seen }) {
             className={`nb-clue${active === key ? ' is-on' : ''}${seen[key] ? ' is-seen' : ''}`}
             style={{ '--i': order }}
             onClick={toggle}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); } }}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(e); } }}
           >{s.text}</span>
         );
       })}
@@ -227,18 +320,43 @@ function Stem({ text, part, showClues, active, onClue, seen }) {
   );
 }
 
-function ClueNote({ clue, onClose }) {
+function ClueNote({ clue, onClose, onPlace, pos, floating }) {
   if (!clue) return null;
   return (
-    <div className="nb-note" role="status" key={clue.key}>
+    <div className={`nb-note${floating ? ' nb-note--pop' : ''}`} role="status" key={clue.key}
+      style={floating && pos ? { top: pos.top, left: pos.left, width: pos.width, '--arrow': `${pos.arrow}px` } : undefined}
+      data-flip={floating && pos?.flip ? 'true' : undefined}>
       <div className="nb-note-head">
         <span className="nb-note-icon" aria-hidden="true">🔎</span>
         <span className="nb-note-quote">“{clue.text.length > 90 ? `${clue.text.slice(0, 88)}…` : clue.text}”</span>
+        {onPlace && (
+          <button type="button" className="nb-note-place" onClick={onPlace}
+            title={floating ? 'Open notes below the paragraph instead' : 'Open notes next to the word instead'}>
+            {floating ? '⬇ Below' : '💬 By word'}
+          </button>
+        )}
         <button type="button" className="nb-note-x" onClick={onClose} aria-label="Close">×</button>
       </div>
       <Lines className="nb-note-body" text={clue.note} />
     </div>
   );
+}
+
+// Where a floating note goes: under the line of the clue that was clicked,
+// centred on it and kept inside the question card; above it if there is no
+// room below in the window.
+function placeNote(clue, box) {
+  if (!clue?.el || !box) return null;
+  const b = box.getBoundingClientRect();
+  const rects = [...clue.el.getClientRects()];
+  const r = rects.find(x => clue.x >= x.left && clue.x <= x.right && clue.y >= x.top && clue.y <= x.bottom)
+    || rects[rects.length - 1] || clue.el.getBoundingClientRect();
+  const width = Math.min(400, b.width - 24);
+  const mid = (r.left + r.right) / 2 - b.left;
+  const left = Math.max(12, Math.min(b.width - width - 12, mid - width / 2));
+  const arrow = Math.max(18, Math.min(width - 18, mid - left));
+  const flip = r.bottom + 230 > window.innerHeight && r.top > 260;
+  return { top: flip ? r.top - b.top - 10 : r.bottom - b.top + 10, left, width, arrow, flip };
 }
 
 function Labs({ rows }) {
@@ -277,7 +395,7 @@ function Burst() {
 }
 
 // ── The question itself (shared by Learn, Exam and Review) ──────────────────
-function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split, justAnswered }) {
+function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
   // learn: show explanation / clues once locked. Exam: neither.
   const [clue, setClue] = useState(null);
   const [seen, setSeen] = useState({});
@@ -294,12 +412,46 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
     } else setOpen({});
   }, [locked, learn, q.id, q.answer, chosen]);
 
+  const [focus, setFocus] = useState(null); // explanation legend: a category to spotlight
+  const artRef = useRef(null);
+  const [pos, setPos] = useState(null);
+  const floating = prefs?.notes === 'inline';
+
   const showClues = locked && learn;
-  const notePart = clue?.part;
+  const notePart = floating ? null : clue?.part;
   const pickClue = (c) => {
     setClue(c);
     if (c) { sfx.pop(); setSeen(s => ({ ...s, [c.key]: true })); }
   };
+  const closeClue = useCallback(() => setClue(null), []);
+  const swapPlace = update ? () => { update({ notes: floating ? 'below' : 'inline' }); sfx.select(); } : null;
+
+  // Floating note: position it, keep it there on resize, close on Escape or a
+  // click elsewhere (a click on another clue simply moves it).
+  useLayoutEffect(() => {
+    if (!floating || !clue) { setPos(null); return undefined; }
+    const fn = () => setPos(placeNote(clue, artRef.current));
+    fn();
+    window.addEventListener('resize', fn);
+    return () => window.removeEventListener('resize', fn);
+  }, [floating, clue]);
+  useEffect(() => {
+    if (!floating || !clue) return undefined;
+    const onDown = (e) => { if (!e.target.closest?.('.nb-note--pop, .nb-clue, .nb-clue-btn')) setClue(null); };
+    const onKey = (e) => { if (e.key === 'Escape') setClue(null); };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [floating, clue]);
+  useEffect(() => { setFocus(null); }, [q.id]);
+
+  // Categories used in this explanation, in legend order.
+  const cats = useMemo(() => {
+    const used = new Set();
+    q.explain.forEach(l => { for (const m of l.matchAll(/\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*/g)) { const c = markCat(q.id, m[1] ?? m[2]); if (c) used.add(c); } });
+    return MARK_CATS.filter(c => used.has(c.id));
+  }, [q]);
+  const colored = prefs?.colors !== false;
   const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen };
   const clueCount = useMemo(() => ((q.stem + (q.stem2 || '')).match(/\{\{/g) || []).length
     + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q]);
@@ -308,43 +460,44 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
   const twoCol = split && learn;
 
   const question = (
-    <article className="nb-q" key={q.id}>
+    <article className="nb-q" key={q.id} ref={artRef}>
+      {floating && clue && pos && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} pos={pos} floating />}
       <div className="nb-q-meta">
         <span className="nb-q-num">Question <b>{number}</b> <span>of {total}</span></span>
         {showClues && <span className="nb-topic">{q.topic}</span>}
       </div>
 
       <Stem text={q.stem} part="stem" {...stemProps} />
-      {notePart === 'stem' && <ClueNote clue={clue} onClose={() => setClue(null)} />}
+      {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.labs && (
         <div className="nb-labs-wrap">
           <Labs rows={q.labs} />
           {showClues && q.labClue && (
-            <button type="button" className={`nb-clue-btn${notePart === 'labs' ? ' is-on' : ''}${seen.labs ? ' is-seen' : ''}`}
-              onClick={() => pickClue(notePart === 'labs' ? null : { key: 'labs', part: 'labs', text: 'The laboratory values', note: q.labClue })}>
+            <button type="button" className={`nb-clue-btn${clue?.key === 'labs' ? ' is-on' : ''}${seen.labs ? ' is-seen' : ''}`}
+              onClick={(e) => pickClue(clue?.key === 'labs' ? null : { key: 'labs', part: 'labs', text: 'The laboratory values', note: q.labClue, el: e.currentTarget, x: e.clientX, y: e.clientY })}>
               🔎 What do these labs tell you?
             </button>
           )}
         </div>
       )}
-      {notePart === 'labs' && <ClueNote clue={clue} onClose={() => setClue(null)} />}
+      {notePart === 'labs' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.stem2 && <Stem text={q.stem2} part="stem2" {...stemProps} />}
-      {notePart === 'stem2' && <ClueNote clue={clue} onClose={() => setClue(null)} />}
+      {notePart === 'stem2' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.image && (
         <figure className="nb-fig">
           <img src={q.image.src} alt={q.image.alt} loading="lazy" />
           {showClues && q.imageClue && (
-            <button type="button" className={`nb-clue-btn${notePart === 'image' ? ' is-on' : ''}${seen.image ? ' is-seen' : ''}`}
-              onClick={() => pickClue(notePart === 'image' ? null : { key: 'image', part: 'image', text: 'The photograph', note: q.imageClue })}>
+            <button type="button" className={`nb-clue-btn${clue?.key === 'image' ? ' is-on' : ''}${seen.image ? ' is-seen' : ''}`}
+              onClick={(e) => pickClue(clue?.key === 'image' ? null : { key: 'image', part: 'image', text: 'The photograph', note: q.imageClue, el: e.currentTarget, x: e.clientX, y: e.clientY })}>
               🔎 What does the image show?
             </button>
           )}
         </figure>
       )}
-      {notePart === 'image' && <ClueNote clue={clue} onClose={() => setClue(null)} />}
+      {notePart === 'image' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       <p className="nb-ask">{q.ask}</p>
 
@@ -356,6 +509,9 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
         </div>
       )}
 
+      {!locked && onStrike && (
+        <p className="nb-strike-hint"><span aria-hidden="true">✎</span> Right-click (or long-press) an option to cross it out.</p>
+      )}
       <ol className={`nb-opts${locked && learn ? ' is-locked' : ''}`}>
         {q.options.map((o, i) => {
           const isRight = i === q.answer;
@@ -365,8 +521,10 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
           else if (isChosen) state = ' is-chosen';
           const detail = locked && learn && open[i];
           const fresh = justAnswered && (isRight || isChosen) ? ' is-fresh' : '';
+          const isStruck = !locked && !!struck?.[i];
           return (
-            <li key={i} className={`nb-opt${state}${fresh}${detail ? ' is-open' : ''}`} style={{ '--i': i }}>
+            <li key={i} className={`nb-opt${state}${fresh}${detail ? ' is-open' : ''}${isStruck ? ' is-struck' : ''}`} style={{ '--i': i }}
+              onContextMenu={(e) => { if (!locked && onStrike) { e.preventDefault(); onStrike(i); } }}>
               <button
                 type="button"
                 className="nb-opt-btn"
@@ -382,6 +540,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
                   <span className="nb-opt-mark" aria-hidden="true">{isRight ? '✓' : isChosen ? '✗' : <span className="nb-chev">›</span>}</span>
                 )}
                 {locked && learn && isChosen && <span className="nb-sr">(your answer)</span>}
+                {isStruck && <span className="nb-sr">(crossed out)</span>}
               </button>
               {detail && (
                 <div className={`nb-opt-detail${isRight ? ' is-right' : ''}`}>
@@ -427,8 +586,19 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
         </div>
       </div>
       <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> Explanation</h3>
-      <div className="nb-lines nb-explain-lines">
-        {q.explain.map((s, i) => <p key={i} style={{ '--i': i }}><Inline text={s} /></p>)}
+      {colored && cats.length > 0 && (
+        <div className="nb-legend" role="group" aria-label="Highlight colours: tap one to spotlight it">
+          {cats.map(c => (
+            <button key={c.id} type="button" className={`nb-leg nb-leg--${c.id}${focus === c.id ? ' is-on' : ''}`}
+              aria-pressed={focus === c.id} title={c.desc}
+              onClick={() => { setFocus(f => (f === c.id ? null : c.id)); sfx.select(); }}>
+              <span className="nb-leg-dot" aria-hidden="true" />{c.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={`nb-lines nb-explain-lines${colored ? ' is-colored' : ''}`} data-focus={colored && focus ? focus : undefined}>
+        {q.explain.map((s, i) => <p key={i} style={{ '--i': i }}><Inline text={s} qid={colored ? q.id : undefined} /></p>)}
       </div>
       {q.takeaway && (
         <div className="nb-takeaway" style={{ '--i': q.explain.length }}>
@@ -484,6 +654,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
   const [answers, setAnswers] = useState(initial?.answers || {});    // qid → option
   const [locked, setLocked] = useState(initial?.locked || {});       // learn: qid → true
   const [flags, setFlags] = useState(initial?.flags || {});          // qid → true
+  const [struck, setStruck] = useState(initial?.struck || {});       // qid → { option: true }
   const [deadline] = useState(() => initial?.deadline || (learn ? null : Date.now() + qs.length * SECONDS_PER_QUESTION * 1000));
   const [startedAt] = useState(() => initial?.startedAt || Date.now());
   const [now, setNow] = useState(Date.now());
@@ -500,8 +671,8 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
 
   // Keep the run on this device.
   useEffect(() => {
-    save(runKey, { idx, answers, locked, flags, deadline, startedAt });
-  }, [runKey, idx, answers, locked, flags, deadline, startedAt]);
+    save(runKey, { idx, answers, locked, flags, struck, deadline, startedAt });
+  }, [runKey, idx, answers, locked, flags, struck, deadline, startedAt]);
 
   const finish = useCallback(() => {
     save(runKey, null);
@@ -531,7 +702,18 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
     setIdx(to); setNavOpen(false); setJustAnswered(null);
     sfx.next();
   }, [qs.length, idx]);
-  const choose = (i) => setAnswers(a => ({ ...a, [q.id]: i }));
+  // Choosing a crossed-out option un-crosses it; crossing out the chosen
+  // option clears the choice (as on the real exam's interface).
+  const choose = (i) => {
+    setAnswers(a => ({ ...a, [q.id]: i }));
+    setStruck(s => (s[q.id]?.[i] ? { ...s, [q.id]: { ...s[q.id], [i]: false } } : s));
+  };
+  const strike = (i) => {
+    const on = !struck[q.id]?.[i];
+    setStruck(s => ({ ...s, [q.id]: { ...s[q.id], [i]: on } }));
+    if (on && answers[q.id] === i) setAnswers(a => { const n = { ...a }; delete n[q.id]; return n; });
+    sfx.strike();
+  };
   const submit = useCallback(() => {
     if (answers[q.id] == null || locked[q.id]) return;
     setLocked(l => ({ ...l, [q.id]: true }));
@@ -561,7 +743,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       if (e.target.closest?.('input, textarea, [role="dialog"]') || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toUpperCase();
       const n = LETTERS.indexOf(k);
-      if (k.length === 1 && n >= 0 && n < q.options.length && !isLocked) { setAnswers(a => ({ ...a, [q.id]: n })); sfx.select(); return; }
+      if (k.length === 1 && n >= 0 && n < q.options.length && !isLocked) { choose(n); sfx.select(); return; }
       if (k === 'M' && !learn) { toggleFlag(); return; }
       if (e.key === 'Enter') {
         // Enter on a focused control clicks it natively; only the option
@@ -576,7 +758,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [q, isLocked, learn, idx, qs.length, go, submit, toggleFlag]);
+  }, [q, isLocked, learn, idx, qs.length, go, submit, toggleFlag]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const answeredCount = qs.filter(x => answers[x.id] != null).length;
   const unanswered = qs.length - answeredCount;
@@ -618,6 +800,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
               <span aria-hidden="true">{flags[q.id] ? '🚩' : '⚑'}</span><span className="nb-flag-t">{flags[q.id] ? 'Marked' : 'Mark'}</span>
             </button>
           )}
+          <MusicButton />
           <DisplayMenu prefs={prefs} update={update} compact />
         </div>
         <Progress value={left != null ? (left / total) * 100 : ((learn ? stats.done : answeredCount) / qs.length) * 100}
@@ -642,7 +825,8 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
 
       <div className={`nb-stage nb-stage--${dir > 0 ? 'fwd' : 'back'}`} key={q.id}>
         <QuestionView q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
-          onChoose={choose} locked={isLocked} learn={learn} split={split} justAnswered={justAnswered === q.id} />
+          onChoose={choose} locked={isLocked} learn={learn} split={split} justAnswered={justAnswered === q.id}
+          prefs={prefs} update={update} struck={struck[q.id]} onStrike={strike} />
       </div>
 
       <footer className="nb-foot">
@@ -725,7 +909,7 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
     <div className="nb-page nb-page--results">
       <div className="nb-topline">
         <button type="button" className="nb-back" onClick={onBack}>← Blocks</button>
-        <DisplayMenu prefs={prefs} update={update} />
+        <span className="nb-top-r"><MusicButton /><DisplayMenu prefs={prefs} update={update} /></span>
       </div>
       <div className="nb-score">
         <div className="nb-score-ring" style={{ '--p': shown }}>
@@ -814,6 +998,7 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
         </div>
         <div className="nb-bar-r">
           <span className="nb-stat"><span className="nb-stat-acc">{correct}/{qs.length}</span></span>
+          <MusicButton />
           <DisplayMenu prefs={prefs} update={update} compact />
         </div>
         <Progress value={((idx + 1) / qs.length) * 100} tone="done" />
@@ -829,7 +1014,8 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
         </div>
       </div>
       <div className="nb-stage nb-stage--fwd" key={q.id}>
-        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split} />
+        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split}
+          prefs={prefs} update={update} />
       </div>
       <footer className="nb-foot">
         <button type="button" className="nb-btn nb-btn--ghost" onClick={() => go(idx - 1)} disabled={idx === 0}>← Previous</button>
@@ -846,6 +1032,7 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
 export default function Nbme({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const { prefs, update, theme } = usePrefs();
+  const music = useMusic();
   const [formId, setFormId] = useState(null);
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
@@ -877,10 +1064,12 @@ export default function Nbme({ onExit }) {
   }
 
   const shell = (child) => (
-    <div className={`nb nb--t-${theme} nb--fs-${prefs.size}`}>
-      <div className="nb-ambient" aria-hidden="true"><span /><span /><span /></div>
-      {child}
-    </div>
+    <MusicCtx.Provider value={music}>
+      <div className={`nb nb--t-${theme} nb--fs-${prefs.size}`}>
+        <div className="nb-ambient" aria-hidden="true"><span /><span /><span /></div>
+        {child}
+      </div>
+    </MusicCtx.Provider>
   );
   const shared = { prefs, update };
 
@@ -907,7 +1096,7 @@ export default function Nbme({ onExit }) {
         <>
           <div className="nb-topline">
             <button type="button" className="nb-back" onClick={exit}>← Story Mode</button>
-            <DisplayMenu {...shared} />
+            <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
@@ -941,7 +1130,7 @@ export default function Nbme({ onExit }) {
         <>
           <div className="nb-topline">
             <button type="button" className="nb-back" onClick={() => nav('forms')}>← All forms</button>
-            <DisplayMenu {...shared} />
+            <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">
             <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
@@ -984,7 +1173,7 @@ export default function Nbme({ onExit }) {
         <>
           <div className="nb-topline">
             <button type="button" className="nb-back" onClick={() => nav('blocks')}>← {form.name}</button>
-            <DisplayMenu {...shared} />
+            <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">
             <span className="nb-eyebrow">{form.name} · {block.name} · {block.questions.length} questions</span>
