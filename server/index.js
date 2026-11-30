@@ -6408,6 +6408,32 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
 });
 
 /**
+ * GET /api/uworld-questions/by-id/:questionId
+ *
+ * One question from the bank by its business id (eg NP-008), for UW Concise's
+ * "UW Original" side panel: each Concise case keeps the id of the bank
+ * question it was written around (`src`). Signed-in only, like the rest of
+ * the UWorld routes. Read from the in-memory bank (retired rows are not in
+ * it), falling back to the table so a question added since the last reload
+ * still opens.
+ */
+app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res) => {
+  const id = String(req.params.questionId || '').trim();
+  if (!/^[A-Z]{2,3}-\d{1,5}$/.test(id)) return res.status(400).json({ error: 'invalid id' });
+  let q = questionBank.find(x => x.id === id);
+  if (!q && supabase) {
+    try {
+      const { data } = await supabase.from('questions').select('*').eq('question_id', id).is('retired_at', null).limit(1);
+      if (data && data[0]) q = fromDb(data[0]);
+    } catch (err) {
+      console.warn('[/api/uworld-questions/by-id] failed —', err.message);
+    }
+  }
+  if (!q) return res.status(404).json({ error: 'not found' });
+  res.json({ question: q });
+});
+
+/**
  * GET /api/uworld-questions/by-rating?rating=<key>&limit=<n>
  *
  * Up to `limit` questions for one pile of the "Review Rated Questions"

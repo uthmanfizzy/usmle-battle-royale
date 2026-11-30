@@ -1,0 +1,251 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { authFetch } from '../auth';
+import { renderStem } from '../utils/renderStem';
+import { THEMES as ANKI_THEMES, FONTS, ensureFont } from './anki/ankiCore';
+import './UwcExtras.css';
+
+/**
+ * UW Concise extras, used by HydQbank only for the "uwc" bank:
+ *  - display preferences (colour theme, font, size, spacing, width, motion),
+ *    the same palettes and choices as the Anki mode, kept in this browser;
+ *  - the "UW Original" side panel, which loads the bank question a Concise
+ *    case was written around (its `src`, eg NP-008).
+ */
+const PREFS_KEY = 'mv_uwc_prefs_v1';
+
+// 'system' keeps each system's own colours (nephrology amber, endocrine
+// violet...); the rest are the Anki palettes.
+export const UWC_THEMES = [
+  { id: 'system', label: 'By system', swatch: ['#ffb547', '#a26bff'] },
+  ...ANKI_THEMES,
+];
+export { FONTS };
+const SPACING = [
+  { id: 'cosy', label: 'Cosy' },
+  { id: 'comfy', label: 'Comfortable' },
+  { id: 'airy', label: 'Airy' },
+];
+const WIDTHS = [
+  { id: 'focused', label: 'Focused' },
+  { id: 'wide', label: 'Wide' },
+];
+const MOTION = [
+  { id: 'full', label: 'Full' },
+  { id: 'reduced', label: 'Reduced' },
+  { id: 'off', label: 'Still' },
+];
+
+const reducedBySystem = () => {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
+};
+export const UWC_DEFAULTS = {
+  theme: 'system',
+  font: 'sans',
+  fontSize: 18,       // px, stem and explanation text
+  lineHeight: 'relaxed',
+  spacing: 'comfy',
+  width: 'focused',
+  motion: 'full',
+};
+function load() {
+  const base = { ...UWC_DEFAULTS, motion: reducedBySystem() ? 'reduced' : 'full' };
+  try {
+    const v = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+    return v && typeof v === 'object' ? { ...base, ...v } : base;
+  } catch { return base; }
+}
+
+export function useUwcPrefs() {
+  const [prefs, setPrefs] = useState(load);
+  useEffect(() => {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* not remembered */ }
+  }, [prefs]);
+  useEffect(() => { ensureFont(prefs.font); }, [prefs.font]);
+  const set = useCallback((patch) => setPrefs(p => ({ ...p, ...patch })), []);
+  const reset = useCallback(() => setPrefs({ ...UWC_DEFAULTS, motion: reducedBySystem() ? 'reduced' : 'full' }), []);
+  return [prefs, set, reset];
+}
+
+// Attributes and CSS variables for the .hq-screen root.
+export function uwcScreenProps(prefs) {
+  const font = (FONTS.find(f => f.id === prefs.font) || FONTS[0]).css;
+  return {
+    'data-uwc-theme': prefs.theme,
+    'data-uwc-spacing': prefs.spacing,
+    'data-uwc-width': prefs.width,
+    'data-uwc-motion': prefs.motion,
+    style: {
+      '--uwc-size': `${prefs.fontSize}px`,
+      '--uwc-font': font,
+      '--uwc-lh': prefs.lineHeight === 'relaxed' ? 1.72 : 1.5,
+    },
+  };
+}
+
+function Seg({ value, options, onPick, label }) {
+  return (
+    <div className="uwc-seg" role="radiogroup" aria-label={label}>
+      {options.map(o => (
+        <button
+          key={o.id}
+          type="button"
+          role="radio"
+          aria-checked={value === o.id}
+          className={value === o.id ? 'is-on' : ''}
+          onClick={() => onPick(o.id)}
+        >{o.label}</button>
+      ))}
+    </div>
+  );
+}
+
+function useEscape(onClose) {
+  useEffect(() => {
+    const k = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', k, true);
+    return () => window.removeEventListener('keydown', k, true);
+  }, [onClose]);
+}
+
+export function UwcSettings({ prefs, setPref, reset, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => { closeRef.current?.focus(); }, []);
+  useEscape(onClose);
+  return (
+    <div className="uwc-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="uwc-sheet" role="dialog" aria-modal="true" aria-label="Display settings">
+        <div className="uwc-sheet-head">
+          <div>
+            <b>Display</b>
+            <small>Saved on this device</small>
+          </div>
+          <button type="button" ref={closeRef} className="uwc-x" onClick={onClose} aria-label="Close settings">✕</button>
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Colour theme</span>
+          <div className="uwc-themes">
+            {UWC_THEMES.map(t => (
+              <button
+                key={t.id}
+                type="button"
+                className={`uwc-swatch${prefs.theme === t.id ? ' is-on' : ''}`}
+                aria-pressed={prefs.theme === t.id}
+                onClick={() => setPref({ theme: t.id })}
+              >
+                <span className="uwc-swatch-dot" style={{ background: `linear-gradient(135deg, ${t.swatch[0]}, ${t.swatch[1]})` }} />
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Font</span>
+          <Seg label="Font" value={prefs.font} options={FONTS} onPick={(id) => setPref({ font: id })} />
+        </div>
+
+        <label className="uwc-field">
+          <span className="uwc-label uwc-label--row">Text size <b>{prefs.fontSize}px</b></span>
+          <input type="range" min="14" max="26" step="1" value={prefs.fontSize} onChange={e => setPref({ fontSize: Number(e.target.value) })} />
+        </label>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Line height</span>
+          <Seg label="Line height" value={prefs.lineHeight} options={[{ id: 'normal', label: 'Normal' }, { id: 'relaxed', label: 'Relaxed' }]} onPick={(id) => setPref({ lineHeight: id })} />
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Spacing</span>
+          <Seg label="Spacing" value={prefs.spacing} options={SPACING} onPick={(id) => setPref({ spacing: id })} />
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Layout width</span>
+          <Seg label="Layout width" value={prefs.width} options={WIDTHS} onPick={(id) => setPref({ width: id })} />
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Background motion</span>
+          <Seg label="Background motion" value={prefs.motion} options={MOTION} onPick={(id) => setPref({ motion: id })} />
+        </div>
+
+        <button type="button" className="uwc-reset" onClick={reset}>Reset to defaults</button>
+      </div>
+    </div>
+  );
+}
+
+// The bank question behind a Concise case, in a drawer from the right.
+export function UwcOriginal({ srcId, onClose }) {
+  const [state, setState] = useState({ status: 'loading' });
+  const [showAnswer, setShowAnswer] = useState(false);
+  const closeRef = useRef(null);
+  useEffect(() => { closeRef.current?.focus(); }, []);
+  useEscape(onClose);
+
+  useEffect(() => {
+    let alive = true;
+    setState({ status: 'loading' }); setShowAnswer(false);
+    authFetch(`/api/uworld-questions/by-id/${encodeURIComponent(srcId)}`)
+      .then(async r => {
+        if (!alive) return;
+        if (r.status === 401) return setState({ status: 'signin' });
+        if (r.status === 404) return setState({ status: 'missing' });
+        if (!r.ok) return setState({ status: 'error' });
+        const { question } = await r.json();
+        if (alive) setState({ status: 'ok', q: question });
+      })
+      .catch(() => alive && setState({ status: 'error' }));
+    return () => { alive = false; };
+  }, [srcId]);
+
+  const q = state.q;
+  const options = q && (Array.isArray(q.options) ? q.options : Object.values(q.options || {}));
+  const letter = (i) => 'ABCDEFGHIJ'[i];
+  const isCorrect = (opt, i) => q && (q.correct === opt || q.correct === letter(i) || q.correct === i);
+
+  return (
+    <div className="uwc-drawer-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <aside className="uwc-drawer" role="dialog" aria-modal="true" aria-label={`UW Original question ${srcId}`}>
+        <div className="uwc-sheet-head">
+          <div>
+            <b>📄 UW Original</b>
+            <small>{srcId} · ❚❚ clock paused</small>
+          </div>
+          <button type="button" ref={closeRef} className="uwc-x" onClick={onClose} aria-label="Close original question">✕</button>
+        </div>
+
+        <div className="uwc-drawer-body">
+          {state.status === 'loading' && <p className="uwc-note">Loading the question…</p>}
+          {state.status === 'signin' && <p className="uwc-note">Sign in to open the original question.</p>}
+          {state.status === 'missing' && <p className="uwc-note">Question {srcId} is not in the bank yet.</p>}
+          {state.status === 'error' && <p className="uwc-note">Could not load the question. Check your connection and try again.</p>}
+          {state.status === 'ok' && q && (
+            <>
+              <div className="uwc-orig-stem stem-text">{renderStem(q.question)}</div>
+              {options?.length > 0 && (
+                <ol className="uwc-orig-opts">
+                  {options.map((o, i) => (
+                    <li key={i} className={showAnswer && isCorrect(o, i) ? 'is-right' : ''}>
+                      <span className="uwc-orig-l">{letter(i)}</span>
+                      <span>{typeof o === 'string' ? o : o?.text || ''}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {!showAnswer ? (
+                <button type="button" className="uwc-reveal" onClick={() => setShowAnswer(true)}>Show answer and explanation</button>
+              ) : q.explanation ? (
+                <div className="uwc-orig-exp">
+                  <span className="uwc-label">Explanation</span>
+                  <div className="stem-text">{renderStem(q.explanation)}</div>
+                </div>
+              ) : null}
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
+  );
+}

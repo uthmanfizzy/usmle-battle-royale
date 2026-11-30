@@ -31,6 +31,7 @@ import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
+import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal } from './UwcExtras';
 
 /**
  * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
@@ -141,6 +142,7 @@ export const BANKS = {
   // own colours (subjectTheme).
   uwc: {
     mode: 'uw_concise', label: 'UW Concise', theme: 'hq-screen--uwc',
+    extras: true, // display settings + the UW Original side panel (UwcExtras)
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
     answerS: 30, readS: 30, sqlFile: 'uw-concise-ratings-migration.sql',
@@ -282,7 +284,7 @@ function Clock({ left, total, label }) {
   );
 }
 
-function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject }) {
+function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
@@ -310,6 +312,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
       <div className="hq-topbar">
         <button type="button" className="hq-back" onClick={onExit}>← {exitLabel}</button>
         <span className="hq-top-title">{bank.label}</span>
+        {onSettings && <button type="button" className="uwc-gear" onClick={onSettings} aria-label="Display settings" title="Display settings">⚙</button>}
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
 
@@ -680,7 +683,7 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   );
 }
 
-function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate }) {
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, hold = false }) {
   const q = cardOf(c);
   const ANSWER = answerSOf(bank);
   const READ = bank.readS || 0;                  // 0: the explanation waits for the student
@@ -693,6 +696,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [left, setLeft] = useState(ANSWER);
   const labs = useMemo(() => bank.labs?.(c.id) || null, [bank, c.id]);
   const [labsOpen, setLabsOpen] = useState(false);
+  const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
+  const showOrig = !!(bank.extras && c.src);
   const [guesses, setGuesses] = useState({});   // lab name -> 'low' | 'normal' | 'high' | 'shown'
   const labHits = labs ? labs.filter(l => guesses[l.name] && guesses[l.name] === l.flag).length : 0;
   const labsMade = labs ? labs.filter(l => guesses[l.name]).length : 0;
@@ -737,7 +742,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // (HY Fun), it stops once answered and the explanation waits. Frozen while
   // paused, and while a clue or a choice pop-up is open.
   const live = useRef({});
-  live.current = { done, paused: paused || labsOpen, choose, advance, reading: open != null || why != null };
+  live.current = { done, paused: paused || labsOpen || origOpen || hold, choose, advance, reading: open != null || why != null };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
@@ -781,6 +786,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // Keys: 1–4 or A–D answer; Enter / → moves on; P or Space pauses.
   useEffect(() => {
     const onKey = (e) => {
+      if (origOpen || hold) return;       // a UW Concise panel is open
       if (e.target.closest?.('input, textarea, .hq-clue, .hq-pop')) return;
       const k = e.key.toLowerCase();
       if (labsOpen) {
@@ -814,6 +820,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         <button type="button" className={`hq-pause${paused ? ' is-on' : ''}`} onClick={() => setPaused(p => !p)} aria-pressed={paused} title="Pause (P)">
           {paused ? '▶' : '❚❚'}
         </button>
+        {onSettings && <button type="button" className="uwc-gear" onClick={onSettings} aria-label="Display settings" title="Display settings">⚙</button>}
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
 
@@ -824,6 +831,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             {hasLabs && (
               <button type="button" className="hq-labs-open" onClick={openLabs} disabled={paused} title="Lab values: pauses the clock (L)">
                 🧪 Labs{!labs ? <em> · ranges</em> : labsMade ? <em> {labHits}/{labsMade}</em> : <em> · guess or view</em>}
+              </button>
+            )}
+            {showOrig && (
+              <button type="button" className="uwc-orig-open" onClick={() => { setOrigOpen(true); hydSfx.tap(); }} disabled={paused} title="Open the UW Original question this case is based on (pauses the clock)">
+                📄 UW Original
               </button>
             )}
           </div>
@@ -929,6 +941,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           />
         )}
 
+        {origOpen && <UwcOriginal srcId={c.src} onClose={() => setOrigOpen(false)} />}
+
         {paused && (
           <div className="hq-paused">
             <div>
@@ -994,6 +1008,12 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const [subject, setSubject] = useState(() => readSetup(bank).subject);
   const [musicOn, setMusicOn] = useState(hydMusicPref);
   const music = useRef(null);
+  // UW Concise only: display preferences and the settings sheet.
+  const extras = !!bank.extras;
+  const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const openSettings = extras ? () => { setSettingsOpen(true); hydSfx.tap(); } : undefined;
+  const screenExtra = extras ? uwcScreenProps(uwcPrefs) : {};
 
   // Daily Activity + Study Time: one session per cycle (questions answered,
   // correct, active seconds), sent when the results show or the page is left.
@@ -1054,11 +1074,11 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   return (
     // Any tap counts as activity (reading clue pop-ups, scrolling the explanation).
-    <div className={`hq-screen${themeOf(bank, subject) ? ` ${themeOf(bank, subject)}` : ''}`} onPointerDown={study.touch} onKeyDown={study.touch}>
+    <div className={`hq-screen${themeOf(bank, subject) ? ` ${themeOf(bank, subject)}` : ''}`} {...screenExtra} onPointerDown={study.touch} onKeyDown={study.touch}>
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} />
+          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
         )}
         {phase === 'run' && queue[index] && (
           <Question
@@ -1080,10 +1100,13 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             rating={ratings[queue[index].id]}
             onRate={rate}
             ratingProblem={rateProblem}
+            onSettings={openSettings}
+            hold={settingsOpen}
           />
         )}
         {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}
       </div>
+      {extras && settingsOpen && <UwcSettings prefs={uwcPrefs} setPref={setUwcPref} reset={resetUwcPrefs} onClose={() => setSettingsOpen(false)} />}
     </div>
   );
 }
