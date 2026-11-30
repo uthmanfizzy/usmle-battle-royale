@@ -824,7 +824,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
 
-      <div className="hq-stage">
+      <div className={`hq-stage${done ? ' is-done' : ''}`}>
         <article className={`hq-card${done ? (right ? ' is-right' : ' is-wrong') : ''}`} key={c.id}>
           <div className="hq-card-tags">
             <span className="hq-tag" style={{ '--t': chapter?.tint }}>{chapter?.icon} {chapter?.name}</span>

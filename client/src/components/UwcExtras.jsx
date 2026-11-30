@@ -29,6 +29,13 @@ const WIDTHS = [
   { id: 'focused', label: 'Focused' },
   { id: 'wide', label: 'Wide' },
 ];
+// Where the explanation goes once a question is answered (wide screens only;
+// phones always stack).
+const SPLIT = [
+  { id: 'stacked', label: 'Stacked' },
+  { id: 'q-left', label: 'Question left' },
+  { id: 'exp-left', label: 'Explanation left' },
+];
 const MOTION = [
   { id: 'full', label: 'Full' },
   { id: 'reduced', label: 'Reduced' },
@@ -45,6 +52,7 @@ export const UWC_DEFAULTS = {
   lineHeight: 'relaxed',
   spacing: 'comfy',
   width: 'focused',
+  split: 'stacked',
   motion: 'full',
 };
 function load() {
@@ -73,6 +81,7 @@ export function uwcScreenProps(prefs) {
     'data-uwc-theme': prefs.theme,
     'data-uwc-spacing': prefs.spacing,
     'data-uwc-width': prefs.width,
+    'data-uwc-split': prefs.split,
     'data-uwc-motion': prefs.motion,
     style: {
       '--uwc-size': `${prefs.fontSize}px`,
@@ -163,6 +172,12 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
         <div className="uwc-field">
           <span className="uwc-label">Layout width</span>
           <Seg label="Layout width" value={prefs.width} options={WIDTHS} onPick={(id) => setPref({ width: id })} />
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Explanation layout</span>
+          <Seg label="Explanation layout" value={prefs.split} options={SPLIT} onPick={(id) => setPref({ split: id })} />
+          <small className="uwc-hint">Side by side on screens 1000px and wider; phones always stack.</small>
         </div>
 
         <div className="uwc-field">

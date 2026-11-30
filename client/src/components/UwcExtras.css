@@ -218,3 +218,22 @@
 @media (prefers-reduced-motion: reduce) {
   .uwc-back, .uwc-drawer-back, .uwc-sheet, .uwc-drawer { animation: none; }
 }
+
+/* ── Explanation beside the question (Explanation layout setting) ──────── */
+.uwc-hint { color: var(--hq-dim); font-size: 0.78rem; line-height: 1.4; }
+@media (min-width: 1000px) {
+  .hq-screen--uwc[data-uwc-split="q-left"] .hq-wrap,
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-wrap { max-width: 1280px; }
+  .hq-screen--uwc[data-uwc-split="q-left"] .hq-stage.is-done,
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--uwc-gap); align-items: start;
+  }
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done .hq-exp { order: -1; }
+  /* The question stays in view while the explanation scrolls. */
+  .hq-screen--uwc[data-uwc-split="q-left"] .hq-stage.is-done .hq-card,
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done .hq-card { position: sticky; top: 84px; }
+  .hq-screen--uwc[data-uwc-split="q-left"] .hq-stage.is-done .hq-exp,
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done .hq-exp { margin-top: 0; }
+  .hq-screen--uwc[data-uwc-split="q-left"] .hq-stage.is-done .hq-options,
+  .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done .hq-options:not(.hq-options--table) { grid-template-columns: 1fr; }
+}
