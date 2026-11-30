@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './AdminApp.css';
 import PlayPageAdmin from './admin/PlayPageAdmin';
 import AnKingAdmin from './admin/AnKingAdmin';
+import AnkiDecksAdmin from './admin/AnkiDecksAdmin';
 import MedJinxAdmin from './admin/MedJinxAdmin';
 import ScanMasterAdmin from './admin/ScanMasterAdmin';
 import QuestionBankPackImport from './admin/QuestionBankPackImport';
@@ -11399,6 +11400,7 @@ const ADMIN_GAMES = [
   { id: 'uworld',       icon: '🌍', label: 'UWorld Adventure' },
   { id: 'medathon',     icon: '🏁', label: 'Medathon' },
   { id: 'anking',       icon: '🃏', label: 'AnKing' },
+  { id: 'anki_decks',   icon: '🧠', label: 'Anki Decks', sub: 'Step 2 CK' },
   { id: 'tower',        icon: '🏰', label: 'Tower' },
   { id: 'ore_lds',      icon: '🦷', label: 'ORE / LDS' },
   { id: 'mehlman',      icon: '⚡', label: 'Mehlman Rapid Fire' },
@@ -11748,6 +11750,11 @@ function GamesPanel({ subjects }) {
         {game === 'amboss_qbank' && (
           <ErrorBoundary>
             <AmbossQbankImport />
+          </ErrorBoundary>
+        )}
+        {game === 'anki_decks' && (
+          <ErrorBoundary>
+            <AnkiDecksAdmin />
           </ErrorBoundary>
         )}
         {game === 'anking'       && (

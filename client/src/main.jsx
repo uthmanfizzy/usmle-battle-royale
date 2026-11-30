@@ -30,6 +30,7 @@ const UWorldAdventure   = lazy(() => import('./components/UWorldAdventure'));
 // Not lazy: a tiny config object, and the /saudi-mle route needs it at render.
 import { questionBankMode } from './questionBankModes';
 const HYFlashcards      = lazy(() => import('./components/HYFlashcards'));
+const AnkiPage          = lazy(() => import('./components/anki/AnkiPage'));
 const AmbossQuest       = lazy(() => import('./components/AmbossQuest'));
 const Amboss200         = lazy(() => import('./components/Amboss200'));
 const AmbossEthics      = lazy(() => import('./components/AmbossEthics'));
@@ -184,6 +185,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><UWorldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
                 {/* Mehlman: a hub of two drills — the Rapid Fire bank and HY Arrows. */}
                 <Route path="/mehlman" element={<RouteErrorBoundary name="MehlmanHub"><MehlmanHub /></RouteErrorBoundary>} />
+                <Route path="/anki" element={<RouteErrorBoundary name="Anki"><AnkiPage /></RouteErrorBoundary>} />
                 <Route path="/hy-arrows" element={<RouteErrorBoundary name="HYArrows"><HYArrows /></RouteErrorBoundary>} />
                 <Route path="/mehlman-rapid-fire" element={<RouteErrorBoundary name="MehlmanRapidFire"><UWorldAdventure mode={questionBankMode('mehlman_rapid_fire')} /></RouteErrorBoundary>} />
                 {/* Clinical: patient cases start to finish, admin-only for now. The

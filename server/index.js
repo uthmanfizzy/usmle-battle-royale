@@ -14214,6 +14214,11 @@ app.post('/api/hy-flashcards/session-complete', requireAuth, async (req, res) =>
   }
 });
 
+// ── Anki decks (server/anki): admin .apkg imports, rating-driven review ─────
+require('./anki/routes')(app, {
+  getSupabase: () => supabase, adminAuth, requireAuth, optionalAuth, isMissingTable,
+});
+
 /**
  * POST /api/fa-study-session  { mode, subject?, items, correct?, duration_seconds, date }
  *
@@ -14238,6 +14243,7 @@ const FA_STUDY_MODES = {
   hy_diseases: { perItem: 120 },                 // HY Diseases Qbank: 40 s to answer + 30 s explanation + clue pop-ups
   hy_pathology: { perItem: 120 },                // HY Pathology Qbank: same machine as HY Diseases
   uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
+  anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to
   // cap by; `items` is the session's active minutes, rounded up, and the

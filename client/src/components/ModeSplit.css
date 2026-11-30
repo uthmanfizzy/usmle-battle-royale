@@ -1038,6 +1038,11 @@
 .ms-journey-card--hyd:hover { box-shadow: 0 0 28px rgba(42, 190, 160, 0.5); }
 .ms-journey-card--hyd .ms-journey-name { color: #9ff0dc; }
 
+/* Anki — a deep neural violet, the colour of the /anki page's Nebula theme. */
+.ms-journey-card--anki { --ms-accent-rgb: 139, 108, 255; border-color: #8b6cff; box-shadow: 0 0 18px rgba(139, 108, 255, 0.26); }
+.ms-journey-card--anki:hover { box-shadow: 0 0 28px rgba(139, 108, 255, 0.52); }
+.ms-journey-card--anki .ms-journey-name { color: #cfc2ff; }
+
 /* ── Locked campaigns ─────────────────────────────────────────────────────
    Visible but closed: dimmed and desaturated, no glow, no hover lift, a
    not-allowed cursor — and the 🔒 LOCKED chip in the name says it in words,

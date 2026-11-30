@@ -552,6 +552,22 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
+        {/* Anki — the decks the admin imports (admin → Anki Decks), studied
+            with the six recall ratings driving spaced repetition. */}
+        {step2 && (
+        <button className="ms-journey-card ms-journey-card--anki" onClick={() => { window.location.href = '/anki?step=step2'; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">🧠</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">ANKI</span>
+            <span className="ms-journey-sub">
+              Step 2 CK decks with spaced repetition. Rate every card from Knowledge Gap to Long-term Memory, and the deck adapts.
+            </span>
+          </div>
+        </button>
+        )}
+
         {/* First Aid and the flashcard decks are medical content, so a
             dentistry student's menu is the ORE/LDS campaign alone. */}
         {!isDentistry && (

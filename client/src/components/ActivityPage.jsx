@@ -43,6 +43,7 @@ const MODE_META = {
   inner_circle:           { icon: '⭕', label: 'Inner Circle'      },
   fa_trivia:              { icon: '🎪', label: 'FA Trivia'         },
   hy_arrows:              { icon: '↕️', label: 'HY Arrows'         },
+  anki:                   { icon: '🧠', label: 'Anki'              },
   question_bank_practice: { icon: '📚', label: 'UWorld Adventure'  },
   saudi_mle_practice:     { icon: '📗', label: 'Saudi MLE'         },
   ore_lds_practice:       { icon: '🦷', label: 'ORE / LDS'         },
