@@ -14,6 +14,7 @@ const subjects = [
   ['pulm', 'uwc_pl', await load('pulm.js'), 'UWC_PULM_CASES', 'UWC_PULM_CHAPTERS'],
   ['repro', 'uwc_ob', await load('repro.js'), 'UWC_REPRO_CASES', 'UWC_REPRO_CHAPTERS'],
   ['immuno', 'uwc_im', await load('immuno.js'), 'UWC_IMMUNO_CASES', 'UWC_IMMUNO_CHAPTERS'],
+  ['cardio', 'uwc_ca', await load('cardio.js'), 'UWC_CARDIO_CASES', 'UWC_CARDIO_CHAPTERS'],
 ];
 const errs = [];
 const ids = new Set();
