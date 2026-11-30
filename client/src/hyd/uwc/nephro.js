@@ -22,6 +22,9 @@ import glomerular from './nephroGlomerular.js';
 import injury from './nephroInjury.js';
 import acidWater from './nephroAcidWater.js';
 import systems from './nephroSystems.js';
+import more1 from './nephroMore1.js';
+import more2 from './nephroMore2.js';
+import more3 from './nephroMore3.js';
 
 export const UWC_NEPHRO_CHAPTERS = [
   { id: 'uwc-np-glom', name: 'Glomerular disease', icon: '🔬', blurb: 'Nephritic, nephrotic, crescents', tint: '255, 181, 71' },
@@ -36,7 +39,7 @@ export const UWC_NEPHRO_CHAPTERS = [
   { id: 'uwc-np-tumour', name: 'Tumours', icon: '🎗️', blurb: 'RCC, bladder, myeloma', tint: '248, 113, 113' },
 ];
 
-export const UWC_NEPHRO_CASES = [...glomerular, ...injury, ...acidWater, ...systems];
+export const UWC_NEPHRO_CASES = [...glomerular, ...injury, ...acidWater, ...systems, ...more1, ...more2, ...more3];
 // `name` is what the results list shows; the answer is the most useful label.
 // Table questions read as 'Serum osm ↓ · Urine osm ↑ · Urine Na ↑'.
 const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
