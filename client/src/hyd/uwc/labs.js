@@ -7,7 +7,7 @@
  * range; with a numeric range the flag (low | normal | high) is worked out
  * here, so it always matches the range shown.
  *
- * Nephrology and endocrinology cases both live here.
+ * Nephrology, endocrinology and pulmonology cases all live here.
  * Labs repeat or round out the stem. They never show a value that one of the
  * answer choices asks about (eg no serum K on a case whose table asks for it).
  * Ranges: the USMLE standard lab values where one exists.
@@ -292,6 +292,50 @@ const LABS = {
   uwc_en328: [['Total cholesterol', 350], ['Triglycerides', 380]],
   uwc_en386: [['Homocysteine', 150]],
   uwc_en242: [['Platelets', 85000], ['Hemoglobin (child)', 9.5]],
+  // ── Pulmonology ──────────────────────────────────────────────────────
+  uwc_pl172: [['PaO2', 68], ['PaCO2', 28], ['pH', 7.49]],
+  uwc_pl082: [['PaO2', 72], ['PaCO2', 40]],
+  uwc_pl123: [['pH', 7.18], ['PaCO2', 70], ['Bicarbonate', 26]],
+  uwc_pl156: [['pH', 7.52]],
+  uwc_pl223: [['PaO2', 58], ['PaCO2', 52], ['Bicarbonate', 32], ['A-a gradient', 8], ['Hematocrit (male)', 54]],
+  uwc_pl232: [['O2 saturation', 78]],
+  uwc_pl071: [['PaO2', 58, 'low', 'On 80% oxygen: refractory hypoxaemia'], ['Wedge pressure', 10], ['Lactate', 4.1], ['WBC', 18000]],
+  uwc_pl150: [['PaO2', 55], ['pH', 7.30]],
+  uwc_pl169: [['PaO2', 60, 'low', 'Barely improved on 100% oxygen']],
+  uwc_pl177: [['PaO2', 55], ['Calcium', 7.6]],
+  uwc_pl126: [['Lactate', 5.0], ['WBC', 21000]],
+  uwc_pl187: [['Anion gap', 24], ['Bicarbonate', 14], ['pH', 7.22]],
+  uwc_pl161: [['Eosinophils', 9]],
+  uwc_pl146: [['Eosinophils', 14], ['IgE', 2400]],
+  uwc_pl094: [['ALT', 70], ['AST', 58]],
+  uwc_pl090: [['Hematocrit (male)', 58], ['PaO2', 55], ['PaCO2', 50]],
+  uwc_pl221: [['PaO2', 180], ['PaCO2', 72], ['pH', 7.25]],
+  uwc_pl120: [['WBC', 13500]],
+  uwc_pl055: [['IgE', 650]],
+  uwc_pl097: [['Sweat chloride', 95]],
+  uwc_pl066: [['Sweat chloride', 102]],
+  uwc_pl140: [['Sweat chloride', 90]],
+  uwc_pl243: [['O2 saturation', 84]],
+  uwc_pl107: [['Calcium', 11.0], ['Serum ACE', 110, 'high', 'Raised: made by epithelioid cells in granulomas']],
+  uwc_pl167: [['Calcium', 10.9]],
+  uwc_pl063: [['Pulmonary artery pressure (mean)', 48], ['Wedge pressure', 9]],
+  uwc_pl234: [['Wedge pressure', 26], ['Pulmonary artery pressure (mean)', 42]],
+  uwc_pl067: [['Albumin', 4.0], ['Sodium', 137]],
+  uwc_pl069: [['Hematocrit (male)', 56], ['PaO2', 52]],
+  uwc_pl111: [['Hemoglobin (female)', 9.8], ['PaO2', 64]],
+  uwc_pl195: [['PaO2', 55], ['Platelets', 110000]],
+  uwc_pl163: [['Sodium', 118], ['Serum osmolality', 248], ['Urine osmolality', 560, 'high', 'Inappropriately concentrated for the low serum osmolality']],
+  uwc_pl103: [['Pleural triglycerides', 400, 'high', 'Over 110 mg/dL confirms chyle']],
+  uwc_pl088: [['WBC', 18000]],
+  uwc_pl138: [['WBC', 15000], ['ALT', 90]],
+  uwc_pl072: [['LDH', 420], ['PaO2', 62], ['CD4 count', 60]],
+  uwc_pl186: [['CD4 count', 450], ['WBC', 16000]],
+  uwc_pl171: [['WBC', 19000]],
+  uwc_pl105: [['WBC', 21000]],
+  uwc_pl241: [['WBC', 17000]],
+  uwc_pl114: [['WBC', 14000]],
+  uwc_pl070: [['CD4 count', 150]],
+  uwc_pl085: [['CD4 count', 40]],
 };
 
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : n);
@@ -365,17 +409,26 @@ const EXTRA = {
   'LH': { u: 'mIU/mL', t: 'varies with age and sex' },
   'FSH': { u: 'mIU/mL', t: 'varies with age and sex' },
   'Oestradiol': { u: 'pg/mL', t: 'varies with the cycle' },
+  'A-a gradient': { u: 'mm Hg', r: [null, 15], t: '< 15 (rises with age)' },
+  'IgE': { u: 'IU/mL', r: [null, 99], t: '< 100' },
+  'CD4 count': { u: '/mm³', r: [500, 1500] },
+  'Sweat chloride': { u: 'mmol/L', r: [null, 29], t: '< 30' },
+  'Wedge pressure': { u: 'mm Hg', r: [6, 12] },
+  'Pulmonary artery pressure (mean)': { u: 'mm Hg', r: [10, 20] },
+  'Serum ACE': { u: 'U/L', t: 'varies by lab' },
+  'Pleural triglycerides': { u: 'mg/dL', t: '< 50' },
 };
 const GROUPS = [
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
   ['Kidney', ['BUN', 'Creatinine', 'Creatinine (child)', 'BUN:creatinine', 'Uric acid']],
-  ['Blood gas', ['pH', 'PaCO2', 'PaO2', 'O2 saturation', 'Lactate']],
+  ['Blood gas', ['pH', 'PaCO2', 'PaO2', 'A-a gradient', 'O2 saturation', 'Lactate']],
   ['Metabolic & liver', ['Glucose (fasting)', 'Glucose (random)', 'Glucose (2-h OGTT)', 'Glucose (2 h after meal)', 'Glucose (newborn)', 'HbA1c', 'C-peptide', 'Insulin (during low glucose)', 'LDL', 'HDL', 'Homocysteine', 'Albumin', 'Total protein', 'Total cholesterol', 'Triglycerides', 'AST', 'ALT', 'Alkaline phosphatase', 'Total bilirubin', 'LDH', 'Creatine kinase']],
   ['Thyroid', ['TSH', 'Free T4', 'Total T4', 'Total T3', 'Calcitonin']],
   ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'Cortisol (8 am)', 'ACTH', '17-hydroxyprogesterone', 'Plasma renin activity', 'Aldosterone', 'Plasma metanephrines', 'Prolactin (female)', 'Prolactin (male)', 'IGF-1', 'Gastrin']],
   ['Sex hormones', ['LH', 'FSH', 'Oestradiol', 'Testosterone (male)', 'Testosterone (female)', 'Beta-hCG (male)']],
   ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'ESR']],
-  ['Immunology', ['C3', 'C4', 'ASO titre']],
+  ['Immunology', ['C3', 'C4', 'ASO titre', 'IgE', 'CD4 count', 'Serum ACE']],
+  ['Lung & heart', ['Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({

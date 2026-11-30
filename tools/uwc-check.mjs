@@ -11,6 +11,7 @@ const load = (f) => import(pathToFileURL(path.resolve('client/src/hyd/uwc', f)).
 const subjects = [
   ['nephro', 'uwc_np', await load('nephro.js'), 'UWC_NEPHRO_CASES', 'UWC_NEPHRO_CHAPTERS'],
   ['endo', 'uwc_en', await load('endo.js'), 'UWC_ENDO_CASES', 'UWC_ENDO_CHAPTERS'],
+  ['pulm', 'uwc_pl', await load('pulm.js'), 'UWC_PULM_CASES', 'UWC_PULM_CHAPTERS'],
 ];
 const errs = [];
 const ids = new Set();
