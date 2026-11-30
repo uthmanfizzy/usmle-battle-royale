@@ -84,10 +84,11 @@ export default [
   {
     id: 'uwc_np101', src: 'NP-101', chapter: 'uwc-np-phys', tag: 'Mirabegron',
     ask: 'Best drug effect?',
-    s: 'An elderly woman with **urge incontinence** also has **memory problems**. She is 80, lives alone and has mild cognitive impairment. Her post-void residual is small.',
+    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Vitals normal; pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
     w: {
-      'urge incontinence': 'An overactive detrusor contracts too early.',
-      'memory problems': 'Anticholinergics worsen confusion in the elderly.',
+      'urge incontinence': 'An overactive detrusor contracts too early, before the bladder is full.',
+      'mild cognitive impairment': 'Anticholinergics worsen confusion in the elderly.',
+      'No leak with coughing or Valsalva': 'Rules out stress incontinence from a weak urethral sphincter.',
     },
     a: 'Beta-3 receptor stimulation',
     wrong: {
