@@ -45,7 +45,23 @@ export function markClSeen(key) {
   try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* not kept */ }
 }
 
-/** Tell the server what this browser has had (cheap; safe to repeat). */
-export function sendClSeen(socket) {
+const emitSeen = (socket) => {
   try { socket.emit('cl_seen', { today: clToday(), seen: clSeenMap() }); } catch { /* offline */ }
+};
+
+let resendHooked = false;
+
+/**
+ * Tell the server what this browser has had (cheap; safe to repeat). The
+ * server keeps the record on the connection, so it is lost whenever the
+ * socket reconnects (a network blip, a server restart, a phone waking up);
+ * from the first call on, it is sent again on every reconnect too, so the
+ * next match still skips what you have had.
+ */
+export function sendClSeen(socket) {
+  emitSeen(socket);
+  if (!resendHooked && socket?.on) {
+    resendHooked = true;
+    socket.on('connect', () => emitSeen(socket));
+  }
 }
