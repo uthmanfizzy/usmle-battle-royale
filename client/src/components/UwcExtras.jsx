@@ -264,3 +264,30 @@ export function UwcOriginal({ srcId, onClose }) {
     </div>
   );
 }
+
+// Attach each case's UW Original answer options (c.orig = { options, correct })
+// so the run's choices match the UW Original game mode. Cases whose question
+// is missing, or a failed / slow request (4 s), keep their own choices.
+export async function withOriginalOptions(list) {
+  const ids = [...new Set(list.map(c => c.src).filter(Boolean))];
+  if (!ids.length) return list;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const found = {};
+    for (let i = 0; i < ids.length; i += 100) {
+      const r = await authFetch(`/api/uworld-questions/options?ids=${encodeURIComponent(ids.slice(i, i + 100).join(','))}`, { signal: ctl.signal });
+      if (!r.ok) break;
+      Object.assign(found, (await r.json()).options || {});
+    }
+    return list.map(c => {
+      const o = found[c.src];
+      const okLetter = o && 'ABCDEFGHIJ'.indexOf(o.correct) >= 0 && 'ABCDEFGHIJ'.indexOf(o.correct) < o.options.length;
+      return okLetter && o.options.every(x => typeof x === 'string') ? { ...c, orig: o } : c;
+    });
+  } catch {
+    return list;
+  } finally {
+    clearTimeout(timer);
+  }
+}

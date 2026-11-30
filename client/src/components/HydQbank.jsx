@@ -31,7 +31,7 @@ import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
-import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal } from './UwcExtras';
+import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions } from './UwcExtras';
 
 /**
  * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
@@ -172,7 +172,15 @@ const answerSOf = (bank) => bank.answerS || 40;
 const themeOf = (bank, subject) => bank.subjectTheme?.[subject] || bank.theme;
 // The choices on a card: HY cases offer their look-alike cases; UW Concise
 // cases carry their own (a = the answer, wrong = { choice: why it is ruled out }).
+const LETTERS = 'ABCDEFGHIJ';
 function choicesOf(c) {
+  // UW Concise case with its UW Original question's options loaded (c.orig):
+  // those options, in their order, with the original correct letter. A
+  // Concise why-not note still shows where the option text matches.
+  if (c.orig) {
+    const opts = c.orig.options;
+    return { correct: opts[LETTERS.indexOf(c.orig.correct)], items: opts.map(o => ({ key: o, label: o, why: c.wrong?.[o] || null })) };
+  }
   if (c.a) {
     return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };
   }
@@ -683,12 +691,14 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   );
 }
 
-function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, hold = false }) {
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false }) {
   const q = cardOf(c);
   const ANSWER = answerSOf(bank);
   const READ = bank.readS || 0;                  // 0: the explanation waits for the student
   const { correct, items } = useMemo(() => choicesOf(c), [c]);
-  const choices = useMemo(() => shuffle(items), [items]);
+  // UW Original options keep their order; Concise's own choices are shuffled.
+  const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
+  const cols = c.orig ? null : c.cols;   // table choices only for Concise's own options
   const options = choices.map(o => o.key);
   const [pick, setPick] = useState(null);       // choice key, or 'timeout'
   const [open, setOpen] = useState(null);       // open clue index
@@ -796,7 +806,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       if (k === 'l' && hasLabs && !paused) { e.preventDefault(); openLabs(); return; }
       if (k === 'p' || k === ' ') { e.preventDefault(); setPaused(p => !p); return; }
       if (paused) return;
-      const i = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
+      const i = '123456789'.indexOf(k) >= 0 ? '123456789'.indexOf(k) : 'abcdefghi'.indexOf(k);
       if (!done && i >= 0 && options[i]) { e.preventDefault(); choose(options[i]); }
       else if (done && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); advance(); }
     };
@@ -820,6 +830,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         <button type="button" className={`hq-pause${paused ? ' is-on' : ''}`} onClick={() => setPaused(p => !p)} aria-pressed={paused} title="Pause (P)">
           {paused ? '▶' : '❚❚'}
         </button>
+        {onLayout && (
+          <button type="button" className="uwc-gear uwc-layout" onClick={onLayout} title="Explanation layout: stacked, question left, or explanation left">
+            {layout === 'q-left' ? '◧ Q | Exp' : layout === 'exp-left' ? '◨ Exp | Q' : '☰ Stacked'}
+          </button>
+        )}
         {onSettings && <button type="button" className="uwc-gear" onClick={onSettings} aria-label="Display settings" title="Display settings">⚙</button>}
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
@@ -843,11 +858,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {done
             ? <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>
             : <p className="hq-ask">{c.ask || bank.ask}</p>}
-          <div className={`hq-options${c.cols ? ' hq-options--table' : ''}`} style={c.cols ? { '--cols': c.cols.length } : undefined}>
-            {c.cols && (
+          <div className={`hq-options${cols ? ' hq-options--table' : ''}`} style={cols ? { '--cols': cols.length } : undefined}>
+            {cols && (
               <div className="hq-table-head" aria-hidden="true">
                 <span />
-                {c.cols.map(h => <span key={h}>{h}</span>)}
+                {cols.map(h => <span key={h}>{h}</span>)}
                 <span />
               </div>
             )}
@@ -864,9 +879,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                   disabled={paused || (done && !canWhy)}
                   aria-expanded={canWhy ? why === id : undefined}
                 >
-                  <span className="hq-opt-l">{'ABCDE'[i]}</span>
-                  {c.cols
-                    ? cellsOf(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${c.cols[j]} ${v}`}>{v}</span>)
+                  <span className="hq-opt-l">{LETTERS[i]}</span>
+                  {cols
+                    ? cellsOf(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${cols[j]} ${v}`}>{v}</span>)
                     : <span className="hq-opt-t">{label}</span>}
                   {done && id === correct && <span className="hq-opt-m" aria-hidden="true">✓</span>}
                   {done && id === pick && !right && <span className="hq-opt-m" aria-hidden="true">✕</span>}
@@ -879,7 +894,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {done && why != null && (
             <div className="hq-why" role="dialog" aria-label="Why this choice is ruled out" key={why}>
               <div className="hq-pop-head">
-                <span>🚫 Why not {c.cols ? `choice ${'ABCDE'[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
+                <span>🚫 Why not {cols ? `choice ${LETTERS[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
                 <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
               </div>
               <p>{whyOf(why)}</p>
@@ -894,7 +909,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <span className="hq-verdict-icon" aria-hidden="true">{right ? '✓' : timedOut ? '⏱' : '✕'}</span>
               <div>
                 <small>{right ? 'Correct' : timedOut ? 'Time’s up: the answer is' : 'Not quite: the answer is'}</small>
-                <strong>{c.cols ? tableText(c, c.a) : (c.name || c.a)}</strong>
+                <strong>{c.orig ? correct : cols ? tableText(c, c.a) : (c.name || c.a)}</strong>
               </div>
               <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
             </div>
@@ -916,7 +931,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
             {!right && !timedOut && pick !== vsId && whyOf(pick) && (
               <div className="hq-vs hq-vs--picked">
-                <span className="hq-vs-tag">Why not {c.cols ? `choice ${'ABCDE'[choices.findIndex(o => o.key === pick)]} (your answer)` : choices.find(o => o.key === pick)?.label}</span>
+                <span className="hq-vs-tag">Why not {cols ? `choice ${LETTERS[choices.findIndex(o => o.key === pick)]} (your answer)` : choices.find(o => o.key === pick)?.label}</span>
                 <p>{whyOf(pick)}</p>
               </div>
             )}
@@ -1013,6 +1028,8 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const openSettings = extras ? () => { setSettingsOpen(true); hydSfx.tap(); } : undefined;
+  const SPLIT_NEXT = { stacked: 'q-left', 'q-left': 'exp-left', 'exp-left': 'stacked' };
+  const cycleLayout = extras ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); hydSfx.tap(); } : undefined;
   const screenExtra = extras ? uwcScreenProps(uwcPrefs) : {};
 
   // Daily Activity + Study Time: one session per cycle (questions answered,
@@ -1035,7 +1052,15 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   function toggleMusic() { const n = !musicOn; setMusicOn(n); setHydMusicPref(n); }
 
+  // UW Concise loads its cases' UW Original options first (a moment's wait).
+  const starting = useRef(false);
   function start(list, subj) {
+    if (!extras) return begin(list, subj);
+    if (starting.current) return;
+    starting.current = true;
+    withOriginalOptions(list).then(l => { starting.current = false; begin(l, subj); });
+  }
+  function begin(list, subj) {
     study.flush();                       // anything left from a cycle ended early
     if (subj) setSubject(subj);
     setQueue(list); setIndex(0); setLog([]); setStreak(0); setBest(0); setPaused(false);
@@ -1101,6 +1126,8 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             onRate={rate}
             ratingProblem={rateProblem}
             onSettings={openSettings}
+            onLayout={cycleLayout}
+            layout={uwcPrefs.split}
             hold={settingsOpen}
           />
         )}

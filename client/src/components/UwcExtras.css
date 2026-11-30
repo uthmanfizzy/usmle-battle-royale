@@ -237,3 +237,5 @@
   .hq-screen--uwc[data-uwc-split="q-left"] .hq-stage.is-done .hq-options,
   .hq-screen--uwc[data-uwc-split="exp-left"] .hq-stage.is-done .hq-options:not(.hq-options--table) { grid-template-columns: 1fr; }
 }
+.uwc-layout { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+@media (max-width: 999px) { .uwc-layout { display: none; } }

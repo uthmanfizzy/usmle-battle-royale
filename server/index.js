@@ -6434,6 +6434,36 @@ app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res)
 });
 
 /**
+ * GET /api/uworld-questions/options?ids=NP-001,NP-002
+ *
+ * The answer choices (and the correct letter) of up to 100 bank questions,
+ * for UW Concise: a run loads its cases' UW Original options up front so the
+ * choices match the UW Original game mode exactly. Missing ids are left out;
+ * the client keeps a case's own choices for those.
+ */
+app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
+  const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(x)).slice(0, 100);
+  const out = {};
+  const want = new Set(ids);
+  for (const q of questionBank) {
+    if (want.has(q.id) && Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct };
+  }
+  const missing = ids.filter(id => !out[id]);
+  if (missing.length && supabase) {
+    try {
+      const { data } = await supabase.from('questions').select('*').in('question_id', missing).is('retired_at', null);
+      for (const row of data || []) {
+        const q = fromDb(row);
+        if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct };
+      }
+    } catch (err) {
+      console.warn('[/api/uworld-questions/options] failed —', err.message);
+    }
+  }
+  res.json({ options: out });
+});
+
+/**
  * GET /api/uworld-questions/by-rating?rating=<key>&limit=<n>
  *
  * Up to `limit` questions for one pile of the "Review Rated Questions"
