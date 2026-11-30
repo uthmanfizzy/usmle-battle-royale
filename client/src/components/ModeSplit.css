@@ -1182,12 +1182,16 @@
     radial-gradient(circle at 78% 24%, rgba(63, 127, 214, 0.16), transparent 34%),
     radial-gradient(circle at 60% 80%, rgba(132, 204, 22, 0.10), transparent 30%),
     radial-gradient(circle at 30% 85%, rgba(150, 106, 232, 0.14), transparent 32%);
-  filter: blur(30px);
+  /* No filter: blur here. The radial gradients already fade out, and a blur
+     over a layer 140% of the viewport cost the GPU every frame. */
+  will-change: transform;
   animation: ms-aurora 26s ease-in-out infinite alternate;
 }
 /* Dust: tiny motes, slowly rising and twinkling. */
 .ms-story::after {
-  inset: 0;
+  /* One tile taller than the screen so a transform can scroll it seamlessly;
+     animating background-position instead repainted the viewport each frame. */
+  inset: 0 0 -520px 0;
   background-image:
     radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 240, 200, 0.7), transparent 60%),
     radial-gradient(1px 1px at 31% 68%, rgba(255, 255, 255, 0.55), transparent 60%),
@@ -1198,6 +1202,7 @@
     radial-gradient(1.5px 1.5px at 7% 88%, rgba(255, 255, 255, 0.45), transparent 60%),
     radial-gradient(1px 1px at 72% 93%, rgba(255, 240, 200, 0.5), transparent 60%);
   background-size: 520px 520px;
+  will-change: transform, opacity;
   animation: ms-dust 60s linear infinite, ms-twinkle 5s ease-in-out infinite alternate;
 }
 @keyframes ms-aurora {
@@ -1206,8 +1211,8 @@
   100% { transform: translate3d(-3%, 2%, 0) rotate(-4deg) scale(1.02); }
 }
 @keyframes ms-dust {
-  from { background-position: 0 0; }
-  to   { background-position: 60px -520px; }
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -520px, 0); }
 }
 @keyframes ms-twinkle {
   from { opacity: 0.45; }
@@ -1220,9 +1225,7 @@
 
 /* ── Back button: glassy pill that nudges left ─────────────────────────── */
 .ms-story .ms-back-btn {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(20, 22, 28, 0.72);
   border-color: rgba(255, 255, 255, 0.16);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   animation: ms-fade-in 0.4s ease both;
@@ -1310,18 +1313,18 @@
   border-radius: 2px;
   background: radial-gradient(ellipse at center, rgba(255, 248, 225, 0.95), transparent 70%);
   opacity: 0;
+  will-change: transform, opacity;
   animation: ms-glint 4s ease-in-out 1s infinite;
 }
 @keyframes ms-glint {
-  0%   { left: 0;                 opacity: 0; }
+  /* The rule is min(320px, 70vw) wide; the glint is 60px. */
+  0%   { transform: translateX(0);                              opacity: 0; }
   15%  { opacity: 1; }
-  45%  { left: calc(100% - 60px); opacity: 0; }
-  100% { left: calc(100% - 60px); opacity: 0; }
+  45%  { transform: translateX(calc(min(320px, 70vw) - 60px)); opacity: 0; }
+  100% { transform: translateX(calc(min(320px, 70vw) - 60px)); opacity: 0; }
 }
 
 .ms-story .ms-course {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   animation: ms-fade-in 0.5s 0.35s ease both;
 }
@@ -1336,10 +1339,11 @@
 .ms-story .ms-journey-card {
   border-radius: 14px;
   border-width: 1px;
+  /* No backdrop-filter: behind the cards the backdrop moves constantly, so
+     each card's blur was recomputed every frame. A denser fill reads the same. */
   background:
-    linear-gradient(180deg, rgba(var(--ms-accent-rgb), 0.12), rgba(10, 12, 16, 0.82) 55%);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+    linear-gradient(180deg, rgba(var(--ms-accent-rgb), 0.12), rgba(10, 12, 16, 0.9) 55%),
+    rgba(10, 12, 16, 0.55);
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s ease,
@@ -1347,8 +1351,8 @@
     filter 0.3s ease;
   /* backwards, not both: a held end state would pin transform and swallow
      the hover lift below. */
-  animation: ms-story-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(0.25s + var(--ms-i, 0) * 0.07s);
+  animation: ms-story-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(0.05s + var(--ms-i, 0) * 0.035s);
 }
 .ms-story .ms-campaign-list > :nth-child(1)  { --ms-i: 0; }
 .ms-story .ms-campaign-list > :nth-child(2)  { --ms-i: 1; }
@@ -1363,7 +1367,7 @@
 .ms-story .ms-campaign-list > :nth-child(11) { --ms-i: 10; }
 
 @keyframes ms-story-card-in {
-  from { opacity: 0; transform: translateY(34px) scale(0.96) rotateX(8deg); }
+  from { opacity: 0; transform: translateY(20px) scale(0.97) rotateX(6deg); }
   to   { opacity: 1; transform: none; }
 }
 
@@ -1388,7 +1392,7 @@
   left: -60%;
   width: 45%;
   background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.10) 45%, rgba(255, 255, 255, 0.18) 50%, transparent 60%);
-  transform: skewX(-12deg);
+  transform: translateX(0) skewX(-12deg);
   pointer-events: none;
   z-index: 3;
   opacity: 0;
@@ -1399,8 +1403,8 @@
 }
 .ms-story .ms-journey-card:not(.is-locked):hover::after { opacity: 1; }
 @keyframes ms-sweep {
-  from { left: -60%; }
-  to   { left: 130%; }
+  from { transform: translateX(0) skewX(-12deg); }
+  to   { transform: translateX(422%) skewX(-12deg); }
 }
 
 .ms-story .ms-journey-card:not(.is-locked):hover {
@@ -1420,11 +1424,8 @@
 .ms-story .ms-journey-art {
   overflow: hidden;
   background-size: 100% 100%, 28px 28px, 100% 100%;
-  animation: ms-weave 14s linear infinite;
-}
-@keyframes ms-weave {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to   { background-position: 0 0, 56px 0, 0 0; }
+  /* The weave used to drift via background-position, which repainted every
+     card's art panel on every frame. Held still; the halo and icon still move. */
 }
 .ms-story .ms-journey-art::before {
   content: "";
@@ -1503,7 +1504,6 @@
   .ms-story .ms-title-icon,
   .ms-story .ms-title-text,
   .ms-story .ms-title-rule::after,
-  .ms-story .ms-journey-art,
   .ms-story .ms-journey-art::before,
   .ms-story .ms-journey-art-icon { animation: none; }
   .ms-story .ms-journey-card { animation: ms-fade-in 0.3s ease both; }
@@ -1514,6 +1514,5 @@
 
 @media (max-width: 700px) {
   .ms-story .ms-title { font-size: 28px; letter-spacing: 0.12em; }
-  .ms-story::before { filter: blur(20px); }
   .ms-story .ms-journey-card:not(.is-locked):hover { transform: translateY(-3px); }
 }
