@@ -19,7 +19,36 @@ import './ClueLadder.css';
  */
 
 const fmtSecs = (ms) => Math.max(0, Math.ceil(ms / 1000));
-const HIDE_KEY = 'cl_hide_topic';
+
+/**
+ * The differential after one clue: what is still in the running and what
+ * this clue ruled out (server/clueladder/bank/ddx.js). Long lists fold.
+ */
+function Ddx({ level, first }) {
+  const [all, setAll] = useState(false);
+  if (!level) return null;
+  const could = level.could || [];
+  // Nothing ruled out by this clue: one quiet line instead of the same list again.
+  if (!first && !level.out?.length) {
+    return <span className="cl-ddx cl-ddx--same"><b>No change</b> · still {could.length} in the running</span>;
+  }
+  const shown = all ? could : could.slice(0, 8);
+  return (
+    <span className="cl-ddx">
+      <span className="cl-ddx-row">
+        <b>Could be ({could.length})</b>
+        {shown.map(n => <i key={n}>{n}</i>)}
+        {could.length > shown.length && <button type="button" className="cl-ddx-more" onClick={(e) => { e.stopPropagation(); setAll(true); }}>+{could.length - shown.length} more</button>}
+      </span>
+      {level.out?.length > 0 && (
+        <span className="cl-ddx-row cl-ddx-row--out">
+          <b>Ruled out</b>
+          {level.out.map(n => <s key={n}>{n}</s>)}
+        </span>
+      )}
+    </span>
+  );
+}
 
 /**
  * A clue with its findings highlighted. `notes` are [{ t, title, why }] from
@@ -145,9 +174,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
   const [msg, setMsg] = useState(null);              // { kind, text }
   const [busy, setBusy] = useState(false);
   const [names, setNames] = useState({});            // id -> username, from every source we see
-  // Hide the system and topic while a case is open, so the clues have to do
-  // all the work. Per player, remembered on this device; the reveal still says.
-  const [hideTopic, setHideTopic] = useState(() => { try { return localStorage.getItem(HIDE_KEY) === '1'; } catch { return false; } });
   const [openNote, setOpenNote] = useState(null);     // `${rung}-${note}` of the open "why" note
   const [ready, setReady] = useState(null);           // during the reveal: { count, total } ready for the next case
   const [iAmReady, setIAmReady] = useState(false);
@@ -176,13 +202,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     return () => clearTimeout(t);
   }, [warnNow]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function toggleHide() {
-    clueSfx.tap();
-    setHideTopic(h => {
-      try { localStorage.setItem(HIDE_KEY, h ? '0' : '1'); } catch { /* not remembered */ }
-      return !h;
-    });
-  }
 
   // Close an open note with Escape or a click elsewhere.
   useEffect(() => {
@@ -451,9 +470,6 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       <div className="cl-top">
         <button type="button" className="cl-link" onClick={onLeave}>✕ Leave</button>
         <span className="cl-top-right">
-          <button type="button" className="cl-link" onClick={toggleHide} aria-pressed={hideTopic} title="Hide the system and topic while a case is open">
-            {hideTopic ? '👁 Show system & topic' : '🙈 Hide system & topic'}
-          </button>
           <button type="button" className="cl-link" onClick={onToggleMute} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? '🔇 Sound off' : '🔊 Sound on'}</button>
         </span>
       </div>
@@ -464,9 +480,11 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
           <ClueTicket
             kicker={`CASE ${round.index} OF ${round.total}`}
             title="CLUE LADDER"
-            tagline={hideTopic && phase !== 'reveal'
+            tagline={round.hidden && phase !== 'reveal'
               ? <>System and topic hidden</>
-              : <>{round.system?.icon} {round.system?.name} · <b>{round.group}</b></>}
+              : phase === 'reveal' && reveal
+                ? <>{reveal.system?.icon} {reveal.system?.name} · <b>{reveal.group}</b></>
+                : <>{round.system?.icon} {round.system?.name} · <b>{round.group}</b></>}
             stub={[
               <b key="t" className={`cl-stub-time${lowTime ? ' is-low' : ''}`}>{phase === 'intro' ? '--' : fmtSecs(msLeft)}s</b>,
               `ATTEMPTS ${me?.attempts || 0}/${round.maxAttempts || 6}`,
@@ -483,7 +501,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       {phase === 'intro' && round && (
         <div className="cl-intro" key={round.index}>
           <p className="cl-eyebrow">Case {round.index}</p>
-          <h2>{hideTopic ? 'Topic hidden' : round.group}</h2>
+          <h2>{round.hidden ? 'Topic hidden' : round.group}</h2>
           <p>Starts vague. Every wrong guess unlocks a sharper clue. Fewest attempts wins.</p>
           {round.notice && <p className="cl-notice">{round.notice}</p>}
           <b className="cl-intro-count">{fmtSecs(Math.max(0, openAt - now))}</b>
@@ -535,11 +553,17 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
         <main className="cl-main">
           <section className="cl-ladder-wrap" aria-label="Your clues">
             <ClueSection letter="A" title="The case file" meta={phase === 'reveal' ? 'All clues' : `${clues.length} of ${max} open`} />
-            <p className="cl-why-hint">Highlighted findings explain themselves. Tap one to see why it happens.</p>
+            <p className="cl-why-hint">
+              Highlighted findings explain themselves. Tap one to see why it happens.
+              {(phase === 'reveal' || round?.showDdx) && ' Under each clue: the diagnoses it still allows. The list is a guide built from the case bank.'}
+            </p>
             <ol className="cl-ladder">
               {Array.from({ length: max }, (_, i) => {
                 const clue = (phase === 'reveal' ? reveal?.clues?.[i] : clues[i]);
                 const clueNotes = (phase === 'reveal' ? reveal?.notes?.[i] : me?.notes?.[i]) || [];
+                // The differential is on the answer screen for everyone, and
+                // during the case when the host switched it on.
+                const level = phase === 'reveal' ? reveal?.ddx?.[i] : me?.ddx?.[i];
                 const open = Boolean(clue);
                 const newest = phase === 'playing' && !done && i === clues.length - 1;
                 return (
@@ -549,6 +573,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                       {open
                         ? <ClueText text={clue} notes={clueNotes} openKey={openNote} onOpen={openWhy} idPrefix={`r${i}`} />
                         : 'Locked. A wrong guess or "Next clue" opens it.'}
+                      {open && level && <Ddx level={level} first={i === 0} />}
                     </span>
                   </li>
                 );

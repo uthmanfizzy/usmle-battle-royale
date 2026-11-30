@@ -50,7 +50,7 @@ const SECOND_CHOICES = [60, 90, 120, 180];
 // 1 = today only). Each player's browser sends its own record (cl_seen);
 // the server also remembers per signed-in account, in memory.
 const SKIP_CHOICES = [0, 1, 3, 7];
-const DEFAULTS = Object.freeze({ systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1 });
+const DEFAULTS = Object.freeze({ systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false });
 const MAX_PLAYERS = 20;
 const MAX_ATTEMPTS = bank.CLUE_COUNT;      // one guess per clue
 const FAIL_ATTEMPTS = MAX_ATTEMPTS + 1;    // what an unsolved case counts
@@ -88,6 +88,11 @@ function sanitizeOptions(raw) {
     // HY only skips the low-yield diagnoses (bank/lowyield.js) as cases.
     hyOnly: typeof o.hyOnly === 'boolean' ? o.hyOnly : DEFAULTS.hyOnly,
     skipDays: SKIP_CHOICES.includes(Number(o.skipDays)) ? Number(o.skipDays) : DEFAULTS.skipDays,
+    // For everyone in the room, set by the host: hide the system and topic
+    // while a case is open (the answer screen still shows them) …
+    hideTopic: typeof o.hideTopic === 'boolean' ? o.hideTopic : DEFAULTS.hideTopic,
+    // … and show, under every open clue, which diagnoses it narrows down to.
+    showDdx: typeof o.showDdx === 'boolean' ? o.showDdx : DEFAULTS.showDdx,
   };
 }
 
@@ -200,6 +205,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       index: s.idx + 1,
       clues: c.clues.slice(0, shown),
       notes: (c.notes || []).slice(0, shown),
+      ddx: s.opts.showDdx ? (c.ddx || []).slice(0, shown) : null,
       attempts: r.attempts,
       guesses: r.guesses.map(g => ({ name: g.name, correct: g.correct, pass: g.pass })),
       solved: r.solved,
@@ -289,11 +295,15 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
   function roundPublic(s) {
     const c = s.queue[s.idx];
     const sys = bank.SYSTEMS.find(x => x.id === c.system);
+    const hide = s.opts.hideTopic;
     return {
       index: s.idx + 1,
       total: s.queue.length,
-      group: c.group,
-      system: sys ? { id: sys.id, name: sys.name, icon: sys.icon } : null,
+      // Hidden from everyone while the case is open; the reveal names them.
+      group: hide ? null : c.group,
+      system: hide || !sys ? null : { id: sys.id, name: sys.name, icon: sys.icon },
+      hidden: hide,
+      showDdx: s.opts.showDdx,
       seconds: s.seconds,
       maxAttempts: MAX_ATTEMPTS,
       answers: s.answers,
@@ -476,7 +486,8 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       answerKey: c.answer,
       brief: bank.answers.get(c.answer)?.brief || null,
       index: s.idx + 1, total: s.queue.length,
-      answer: nameOf(c.answer), group: c.group, clues: c.clues, notes: c.notes || [],
+      answer: nameOf(c.answer), group: c.group, clues: c.clues, notes: c.notes || [], ddx: c.ddx || [],
+      system: (() => { const y = bank.SYSTEMS.find(x => x.id === c.system); return y ? { id: y.id, name: y.name, icon: y.icon } : null; })(),
       results, standings: standings(lobby),
       isLast: s.idx >= s.queue.length - 1, msLeft: REVEAL_MS,
     };

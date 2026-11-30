@@ -106,8 +106,10 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
   const [systems, setSystems] = useState([]);       // [] = every system
   const [hyOnly, setHyOnly] = useState(true);
   const [skipDays, setSkipDays] = useState(1);
+  const [hideTopic, setHideTopic] = useState(false);
+  const [showDdx, setShowDdx] = useState(false);
   const [code, setCode] = useState('');
-  const opts = { systems, count, seconds, hyOnly, skipDays };
+  const opts = { systems, count, seconds, hyOnly, skipDays, hideTopic, showDdx };
   useEffect(() => { sendClSeen(socket); }, []);
   const counts = catalog?.counts || [5, 10, 15, 20];
   const secs = catalog?.seconds || [60, 90, 120, 180];
@@ -164,6 +166,18 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
             {SKIP_CHOICES.map(([n, label]) => (
               <button key={n} type="button" className={`clt-chip clt-chip--word${skipDays === n ? ' is-on' : ''}`} aria-pressed={skipDays === n} onClick={tap(() => setSkipDays(n))}>{label}</button>
             ))}
+          </div>
+        </div>
+
+        <div className="clt-panel clt-skip">
+          <span className="clt-label">For everyone in the room</span>
+          <div className="clt-chips">
+            <button type="button" className={`clt-chip clt-chip--word${hideTopic ? ' is-on' : ''}`} aria-pressed={hideTopic} onClick={tap(() => setHideTopic(v => !v))}>
+              {hideTopic ? '✓ ' : ''}Hide system &amp; topic
+            </button>
+            <button type="button" className={`clt-chip clt-chip--word${showDdx ? ' is-on' : ''}`} aria-pressed={showDdx} onClick={tap(() => setShowDdx(v => !v))}>
+              {showDdx ? '✓ ' : ''}Show what each clue narrows it to
+            </button>
           </div>
         </div>
 
@@ -228,7 +242,7 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
 /** The host's settings inside the shared lobby panel (lobby-duel-* look). */
 export function ClueLadderLobby({ isHost, options, onChange }) {
   const catalog = useClueCatalog();
-  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, ...(options || {}) };
+  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, ...(options || {}) };
   useEffect(() => { sendClSeen(socket); }, []);
   const set = (patch) => onChange?.({ ...o, ...patch });
   const counts = catalog?.counts || [5, 10, 15, 20];
@@ -271,6 +285,24 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{o.skipDays ? `Diseases ${skipLabel(o.skipDays).toLowerCase()}` : 'Nothing skipped'}</span>}
+      </div>
+      <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Topic</span>
+        {isHost ? (
+          <div className="lobby-duel-choice">
+            <button type="button" className={`lobby-duel-chip${!o.hideTopic ? ' is-on' : ''}`} aria-pressed={!o.hideTopic} onClick={() => set({ hideTopic: false })}>Shown</button>
+            <button type="button" className={`lobby-duel-chip${o.hideTopic ? ' is-on' : ''}`} aria-pressed={o.hideTopic} onClick={() => set({ hideTopic: true })}>Hidden until the answer</button>
+          </div>
+        ) : <span className="lobby-duel-value">{o.hideTopic ? 'System and topic hidden until the answer' : 'System and topic shown'}</span>}
+      </div>
+      <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Differential</span>
+        {isHost ? (
+          <div className="lobby-duel-choice">
+            <button type="button" className={`lobby-duel-chip${!o.showDdx ? ' is-on' : ''}`} aria-pressed={!o.showDdx} onClick={() => set({ showDdx: false })}>After the answer</button>
+            <button type="button" className={`lobby-duel-chip${o.showDdx ? ' is-on' : ''}`} aria-pressed={o.showDdx} onClick={() => set({ showDdx: true })}>Under every clue</button>
+          </div>
+        ) : <span className="lobby-duel-value">{o.showDdx ? 'Shown under every clue' : 'Shown after the answer'}</span>}
       </div>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Cases</span>

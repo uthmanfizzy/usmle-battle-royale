@@ -133,6 +133,9 @@ function notesFor(clue, answerKey) {
 }
 for (const c of cases) c.notes = c.clues.map(clue => notesFor(clue, c.answer));
 
+// The differential after each clue (bank/ddx.js): c.ddx = [{ could, out }] per clue.
+require('./ddx')({ cases, answers, notesFor, norm, CLUE_COUNT });
+
 module.exports = {
   SYSTEMS: SYSTEMS.map(({ rows, ...s }) => ({ ...s, cases: rows.length, hyCases: rows.filter(r => !LOW_YIELD.has(r[0])).length })),
   LOW_YIELD, BRIEFS, CLUE_COUNT, cases, answers, norm, resolve, answerList, notesFor, WHY,
