@@ -304,7 +304,7 @@ export default [
   {
     id: 'uwc_np181', src: 'NP-181', chapter: 'uwc-np-water', tag: 'Lithium nephrogenic DI',
     ask: 'Which segment is impaired?',
-    s: 'A woman on **long-term lithium for bipolar disorder** has **polyuria with dilute urine** that **does not concentrate after desmopressin**. She drinks 6 L a day and wakes at night to urinate. Serum sodium is 146, and calcium is normal.',
+    s: 'A woman on **long-term lithium for bipolar disorder** has **polyuria with dilute urine** that **does not concentrate after desmopressin**. She drinks 6 L a day and wakes at night to urinate. Serum sodium is 146, and calcium is normal. Her urine stays dilute even after an overnight fast.',
     w: {
       'long-term lithium for bipolar disorder': 'Lithium enters principal cells through ENaC and blocks ADH signalling.',
       'polyuria with dilute urine': 'Water cannot be reabsorbed in the final segment.',
@@ -323,7 +323,7 @@ export default [
   {
     id: 'uwc_np177', src: 'NP-177', chapter: 'uwc-np-water', tag: 'Nephrogenic DI treatment',
     ask: 'Best treatment besides water?',
-    s: 'A boy with **X-linked nephrogenic DI** has constant thirst and **polyuria**. **Desmopressin had no effect**. He is 2 years old, below the 5th centile for weight, and has had episodes of fever with high sodium. Serum sodium today is 150.',
+    s: 'A boy with **X-linked nephrogenic DI** has constant thirst and **polyuria**. **Desmopressin had no effect**. He is 10 months old, below the 5th centile for weight, and has had episodes of fever with high sodium. Serum sodium today is 150.',
     w: {
       'X-linked nephrogenic DI': 'A V2 receptor mutation makes the collecting duct deaf to ADH.',
       'polyuria': 'Large volumes of dilute urine.',

@@ -506,7 +506,7 @@ export default [
   {
     id: 'uwc_np095', src: 'NP-095', chapter: 'uwc-np-water', tag: 'Nephrogenic DI',
     ask: 'Test results?',
-    s: 'An infant boy has **polyuria** and **high sodium**. **Male relatives** on the mother\'s side had the same. He is 6 months old with irritability and poor feeding. A water-deprivation test and desmopressin are given.',
+    s: 'An infant boy has **polyuria** and **high sodium**. **Male relatives** on the mother\'s side had the same. He is 3 months old, fussy and gaining weight poorly, and passes about 750 mL of urine a day. Sodium is 151. Gene testing finds a vasopressin V2 receptor mutation. A water-deprivation test and desmopressin are given.',
     w: {
       'polyuria': 'Large volumes of dilute urine.',
       'high sodium': 'Free water is lost in the urine faster than taken in.',

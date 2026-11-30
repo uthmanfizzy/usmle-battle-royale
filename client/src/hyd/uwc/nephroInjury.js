@@ -140,7 +140,7 @@ export default [
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
     ask: 'Most likely diagnosis?',
-    s: 'A week after starting a **new drug**, a 60-year-old has **fever, a diffuse rash and rising creatinine**. Urine shows **WBC casts and eosinophils**; cultures are sterile. The drug was started for an infection; he also takes omeprazole. BP is normal, and there is no oedema.',
+    s: 'A week after starting a **new drug**, a 60-year-old has **fever, a diffuse rash and rising creatinine**. Urine shows **WBC casts and eosinophils**; cultures are sterile. The drug is indomethacin, started for an acute gout flare. He has no prior kidney disease. BP is normal, and there is no oedema.',
     w: {
       'new drug': 'Drugs act as haptens (DRAINS: diuretics, rifampin, antibiotics, PPIs, NSAIDs, sulfa).',
       'fever, a diffuse rash and rising creatinine': 'Systemic hypersensitivity with interstitial inflammation.',
