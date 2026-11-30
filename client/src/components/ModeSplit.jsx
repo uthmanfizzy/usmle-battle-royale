@@ -303,7 +303,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             <div className="ms-journey-body">
               <span className="ms-journey-name">UW CONCISE</span>
               <span className="ms-journey-sub">
-                The bank's concepts as short cases: 30 s to answer, 30 s to read. Nephrology, Endocrinology, Pulmonology and Reproductive are open.
+                The bank's concepts as short cases: 30 s to answer, 30 s to read. Nephrology, Endocrinology, Pulmonology, Reproductive and Immunology are open.
               </span>
             </div>
           </button>

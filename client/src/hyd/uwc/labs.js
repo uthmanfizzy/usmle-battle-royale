@@ -7,7 +7,7 @@
  * range; with a numeric range the flag (low | normal | high) is worked out
  * here, so it always matches the range shown.
  *
- * Nephrology, endocrinology, pulmonology and reproductive cases all live here.
+ * Every UW Concise system keeps its lab panels here.
  * Labs repeat or round out the stem. They never show a value that one of the
  * answer choices asks about (eg no serum K on a case whose table asks for it).
  * Ranges: the USMLE standard lab values where one exists.
@@ -373,6 +373,30 @@ const LABS = {
   uwc_ob205: [['PSA', 0.8, 'high', 'Should be undetectable after the prostate is removed']],
   uwc_ob199: [['TSH', 0.05], ['Free T4', 2.8]],
   uwc_ob209: [['LDH', 520]],
+  // ── Immunology ───────────────────────────────────────────────────────
+  uwc_im105: [['Platelets', 85000], ['WBC', 3000], ['Hemoglobin (female)', 9.8], ['C3', 50], ['C4', 8]],
+  uwc_im064: [['C3', 60], ['C4', 10]],
+  uwc_im104: [['C3', 45], ['C4', 6], ['Creatinine', 2.8]],
+  uwc_im035: [['C3', 110]],
+  uwc_im095: [['IgG', 1100]],
+  uwc_im094: [['C3', 50], ['C4', 10]],
+  uwc_im039: [['CD4 count', 50], ['IgG', 150]],
+  uwc_im109: [['CD4 count', 40], ['IgG', 120], ['Calcium', 9.5]],
+  uwc_im050: [['IgG', 80], ['IgM', 10], ['IgA', 5], ['CD4 count', 900]],
+  uwc_im121: [['IgM', 450], ['IgG', 90]],
+  uwc_im124: [['WBC', 14000]],
+  uwc_im087: [['Platelets', 30000]],
+  uwc_im081: [['Eosinophils', 12]],
+  uwc_im091: [['Calcium', 7.0], ['CD4 count', 150]],
+  uwc_im071: [['CD4 count', 120]],
+  uwc_im127: [['IgE', 900], ['Eosinophils', 7]],
+  uwc_im028: [['Creatinine', 4.2]],
+  uwc_im023: [['Platelets', 280000], ['Creatinine', 1.0]],
+  uwc_im022: [['Creatinine', 3.1]],
+  uwc_im125: [['Creatinine', 2.6]],
+  uwc_im065: [['Total bilirubin', 4.5], ['ALT', 180]],
+  uwc_im119: [['WBC', 15000], ['Eosinophils', 0.5]],
+  uwc_im053: [['Creatinine', 3.4]],
 };
 
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : n);
@@ -460,6 +484,9 @@ const EXTRA = {
   'Fibrinogen': { u: 'mg/dL', r: [200, 400] },
   'Ferritin': { u: 'ng/mL', r: [15, 300] },
   'Transferrin saturation': { u: '%', r: [20, 50] },
+  'IgG': { u: 'mg/dL', r: [700, 1600] },
+  'IgM': { u: 'mg/dL', r: [40, 230] },
+  'IgA': { u: 'mg/dL', r: [70, 400] },
 };
 const GROUPS = [
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
@@ -470,7 +497,7 @@ const GROUPS = [
   ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'Cortisol (8 am)', 'ACTH', '17-hydroxyprogesterone', 'Plasma renin activity', 'Aldosterone', 'Plasma metanephrines', 'Prolactin (female)', 'Prolactin (male)', 'IGF-1', 'Gastrin']],
   ['Sex hormones', ['LH', 'FSH', 'Oestradiol', 'Testosterone (male)', 'Testosterone (female)', 'Beta-hCG', 'Beta-hCG (male)', 'PSA', 'Vaginal pH']],
   ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'Fibrinogen', 'ESR', 'Ferritin', 'Transferrin saturation']],
-  ['Immunology', ['C3', 'C4', 'ASO titre', 'IgE', 'CD4 count', 'Serum ACE']],
+  ['Immunology', ['C3', 'C4', 'IgG', 'IgM', 'IgA', 'IgE', 'CD4 count', 'ASO titre', 'Serum ACE']],
   ['Lung & heart', ['Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],
 ];

@@ -503,6 +503,33 @@
   --hq-violet-rgb: 244, 114, 182;
 }
 
+/* Immunology: emerald. */
+.hq-screen--uwc-immuno {
+  --hq-bg: #04130c;
+  --hq-card: #0a2619;
+  --hq-card-2: #0d2f20;
+  --hq-line: rgba(110, 231, 183, 0.18);
+  --hq-text: #ecfdf5;
+  --hq-dim: #a7d8c1;
+  --hq-cyan: #4ade80;
+  --hq-cyan-2: #a7f3d0;
+  --hq-pink: #fbbf24;
+  --hq-gold: #ffd166;
+  --hq-violet: #10b981;
+  --hq-deep: #061a10;
+  --hq-track: #123a27;
+  --hq-knob: #184a32;
+  --hq-pop: #0f3523;
+  --hq-on-cyan: #022010;
+  --hq-text-2: #d1fae5;
+  --hq-bg-rgb: 4, 19, 12;
+  --hq-card-rgb: 10, 38, 25;
+  --hq-deep-rgb: 6, 26, 16;
+  --hq-cyan-rgb: 74, 222, 128;
+  --hq-pink-rgb: 251, 191, 36;
+  --hq-violet-rgb: 16, 185, 129;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
