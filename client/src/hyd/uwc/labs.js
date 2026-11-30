@@ -7,7 +7,7 @@
  * range; with a numeric range the flag (low | normal | high) is worked out
  * here, so it always matches the range shown.
  *
- * Nephrology, endocrinology and pulmonology cases all live here.
+ * Nephrology, endocrinology, pulmonology and reproductive cases all live here.
  * Labs repeat or round out the stem. They never show a value that one of the
  * answer choices asks about (eg no serum K on a case whose table asks for it).
  * Ranges: the USMLE standard lab values where one exists.
@@ -336,6 +336,43 @@ const LABS = {
   uwc_pl114: [['WBC', 14000]],
   uwc_pl070: [['CD4 count', 150]],
   uwc_pl085: [['CD4 count', 40]],
+  // ── Reproductive ─────────────────────────────────────────────────────
+  uwc_ob030: [['Vaginal pH', 4.2]],
+  uwc_ob045: [['Vaginal pH', 5.0]],
+  uwc_ob085: [['Vaginal pH', 6.0]],
+  uwc_ob081: [['WBC', 15000], ['Creatinine', 0.9]],
+  uwc_ob079: [['Hemoglobin (female)', 10.5], ['Platelets', 250000]],
+  uwc_ob080: [['Testosterone (female)', 85], ['LH', 18, 'high', 'High relative to FSH (ratio over 2)'], ['FSH', 6, 'normal', 'Within the follicular range']],
+  uwc_ob147: [['Hemoglobin (female)', 7.8], ['Fibrinogen', 150]],
+  uwc_ob062: [['Prolactin (female)', 140], ['TSH', 2.0]],
+  uwc_ob034: [['Testosterone (female)', 250]],
+  uwc_ob100: [['TSH', 0.02], ['Free T4', 3.1]],
+  uwc_ob089: [['FSH', 95, 'high', 'Menopausal level in a teenager: the ovaries have failed'], ['Oestradiol', 10, 'low', 'Far below the normal adolescent range']],
+  uwc_ob036: [['FSH', 80, 'high', 'Ovarian failure removes feedback']],
+  uwc_ob058: [['Hemoglobin (female)', 9.8]],
+  uwc_ob084: [['Beta-hCG', 250000, 'high', 'Far above the usual range for 12 weeks']],
+  uwc_ob161: [['Beta-hCG', 180000, 'high', 'Should be negative 9 weeks after delivery']],
+  uwc_ob149: [['Fibrinogen', 160], ['Platelets', 110000]],
+  uwc_ob106: [['Platelets', 140000], ['Urine protein:creatinine', 0.9]],
+  uwc_ob158: [['Urine protein:creatinine', 0.6], ['Platelets', 160000]],
+  uwc_ob154: [['LDH', 900], ['Hemoglobin (female)', 9.5]],
+  uwc_ob144: [['Platelets', 75000], ['ALT', 420], ['LDH', 800]],
+  uwc_ob138: [['Platelets', 40000], ['PT', 22], ['Fibrinogen', 80]],
+  uwc_ob143: [['Platelets', 120000], ['ALT', 25], ['LDH', 150]],
+  uwc_ob124: [['Creatinine', 0.5, 'normal', 'Low for a non-pregnant woman, normal in pregnancy'], ['BUN', 6, 'normal', 'Falls in pregnancy as GFR rises']],
+  uwc_ob129: [['PT', 45], ['PTT', 70], ['Platelets', 280000]],
+  uwc_ob175: [['Testosterone (male)', 200]],
+  uwc_ob181: [['Testosterone (male)', 180]],
+  uwc_ob167: [['Testosterone (male)', 1200], ['LH', 18, 'high', 'High despite high testosterone']],
+  uwc_ob172: [['Sweat chloride', 98]],
+  uwc_ob215: [['Glucose (fasting)', 180], ['ALT', 95], ['Testosterone (male)', 150], ['Ferritin', 2400], ['Transferrin saturation', 85]],
+  uwc_ob182: [['WBC', 16000]],
+  uwc_ob208: [['Alkaline phosphatase', 280], ['PSA', 120]],
+  uwc_ob210: [['PSA', 85], ['Alkaline phosphatase', 310]],
+  uwc_ob211: [['PSA', 22]],
+  uwc_ob205: [['PSA', 0.8, 'high', 'Should be undetectable after the prostate is removed']],
+  uwc_ob199: [['TSH', 0.05], ['Free T4', 2.8]],
+  uwc_ob209: [['LDH', 520]],
 };
 
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : n);
@@ -417,6 +454,12 @@ const EXTRA = {
   'Pulmonary artery pressure (mean)': { u: 'mm Hg', r: [10, 20] },
   'Serum ACE': { u: 'U/L', t: 'varies by lab' },
   'Pleural triglycerides': { u: 'mg/dL', t: '< 50' },
+  'Vaginal pH': { u: '', r: [3.8, 4.5] },
+  'Beta-hCG': { u: 'mIU/mL', t: 'varies with weeks of pregnancy' },
+  'PSA': { u: 'ng/mL', r: [null, 4], t: '< 4' },
+  'Fibrinogen': { u: 'mg/dL', r: [200, 400] },
+  'Ferritin': { u: 'ng/mL', r: [15, 300] },
+  'Transferrin saturation': { u: '%', r: [20, 50] },
 };
 const GROUPS = [
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
@@ -425,8 +468,8 @@ const GROUPS = [
   ['Metabolic & liver', ['Glucose (fasting)', 'Glucose (random)', 'Glucose (2-h OGTT)', 'Glucose (2 h after meal)', 'Glucose (newborn)', 'HbA1c', 'C-peptide', 'Insulin (during low glucose)', 'LDL', 'HDL', 'Homocysteine', 'Albumin', 'Total protein', 'Total cholesterol', 'Triglycerides', 'AST', 'ALT', 'Alkaline phosphatase', 'Total bilirubin', 'LDH', 'Creatine kinase']],
   ['Thyroid', ['TSH', 'Free T4', 'Total T4', 'Total T3', 'Calcitonin']],
   ['Hormones', ['PTH', 'Calcitriol (1,25-(OH)2 D)', 'Cortisol (8 am)', 'ACTH', '17-hydroxyprogesterone', 'Plasma renin activity', 'Aldosterone', 'Plasma metanephrines', 'Prolactin (female)', 'Prolactin (male)', 'IGF-1', 'Gastrin']],
-  ['Sex hormones', ['LH', 'FSH', 'Oestradiol', 'Testosterone (male)', 'Testosterone (female)', 'Beta-hCG (male)']],
-  ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'ESR']],
+  ['Sex hormones', ['LH', 'FSH', 'Oestradiol', 'Testosterone (male)', 'Testosterone (female)', 'Beta-hCG', 'Beta-hCG (male)', 'PSA', 'Vaginal pH']],
+  ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'Fibrinogen', 'ESR', 'Ferritin', 'Transferrin saturation']],
   ['Immunology', ['C3', 'C4', 'ASO titre', 'IgE', 'CD4 count', 'Serum ACE']],
   ['Lung & heart', ['Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],

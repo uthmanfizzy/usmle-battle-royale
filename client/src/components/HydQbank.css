@@ -476,6 +476,33 @@
   --hq-violet-rgb: 56, 189, 248;
 }
 
+/* Reproductive: rose. */
+.hq-screen--uwc-repro {
+  --hq-bg: #160610;
+  --hq-card: #2c0e20;
+  --hq-card-2: #361228;
+  --hq-line: rgba(253, 164, 205, 0.18);
+  --hq-text: #fff0f7;
+  --hq-dim: #e0aec6;
+  --hq-cyan: #ff8cc6;
+  --hq-cyan-2: #ffc2df;
+  --hq-pink: #c4a7ff;
+  --hq-gold: #ffd166;
+  --hq-violet: #f472b6;
+  --hq-deep: #1f0817;
+  --hq-track: #44152f;
+  --hq-knob: #561c3c;
+  --hq-pop: #3e1230;
+  --hq-on-cyan: #2a0518;
+  --hq-text-2: #ffe1ef;
+  --hq-bg-rgb: 22, 6, 16;
+  --hq-card-rgb: 44, 14, 32;
+  --hq-deep-rgb: 31, 8, 23;
+  --hq-cyan-rgb: 255, 140, 198;
+  --hq-pink-rgb: 196, 167, 255;
+  --hq-violet-rgb: 244, 114, 182;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
