@@ -119,6 +119,21 @@ export const sfx = {
       tone(b, { freq: f, type: 'triangle', start: s, dur: 0.34, gain: 0.11 }));
   }),
 
+  /** A soft pop — a clue or a detail panel opening (NBME). */
+  pop: () => play(b => tone(b, { freq: 520, type: 'sine', dur: 0.1, gain: 0.08, slideTo: 880 })),
+
+  /** A paper flick — a flag or bookmark toggled (NBME). */
+  flag: () => play(b => {
+    noise(b, { dur: 0.07, gain: 0.05, from: 2500, to: 5000, q: 2 });
+    tone(b, { freq: 880, type: 'triangle', start: 0.03, dur: 0.08, gain: 0.06 });
+  }),
+
+  /** A calm two-note chime — time running low (NBME exam clock). */
+  warn: () => play(b => {
+    tone(b, { freq: 880, type: 'sine', dur: 0.25, gain: 0.1 });
+    tone(b, { freq: 698.5, type: 'sine', start: 0.2, dur: 0.35, gain: 0.1 });
+  }),
+
   /** The cardiac monitor's beep, on each QRS. */
   beep: () => play(b => tone(b, { freq: 960, type: 'sine', dur: 0.075, gain: 0.07, attack: 0.004 })),
 
