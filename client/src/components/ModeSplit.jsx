@@ -185,6 +185,17 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
  * title attribute carry it, so it is never mistaken for a broken button.
  */
 const FA_STEP_KEY = 'mv_fa_step';
+// The exam bar's other choices (OET, UKMLA / PLAB, Saudi MLE). Kept apart from
+// FA_STEP_KEY, which other pages read as Step 1 vs Step 2 CK.
+const EXAM_KEY = 'mv_story_exam';
+const OTHER_EXAMS = [
+  { id: 'oet',   icon: '💬', label: 'OET',          variant: 'magenta', name: 'OET',
+    sub: 'The Occupational English Test, worked through at your own pace.' },
+  { id: 'ukmla', icon: '🏥', label: 'UKMLA / PLAB', variant: 'ukmla',   name: 'UKMLA / PLAB',
+    sub: 'The UK Medical Licensing Assessment and PLAB, campaign by campaign.' },
+  { id: 'smle',  icon: '📗', label: 'Saudi MLE',    variant: 'green',   name: 'SAUDI MLE',
+    sub: 'Work the Saudi Medical Licensing Exam bank down, at your own pace.' },
+];
 
 export function LockedCard({ variant, icon, name, sub, chip = 'LOCKED' }) {
   return (
@@ -249,11 +260,22 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
   // Step 2 CK is the Step 2 CK book. Remembered on this device so the back
   // link from a mode lands on the same step.
   const [faStep, setFaStep] = useState(() => { try { return localStorage.getItem(FA_STEP_KEY) === '2' ? 2 : 1; } catch { return 1; } });
+  // OET / UKMLA / Saudi MLE, when one of those is picked on the exam bar
+  // instead of a USMLE step. Medicine only.
+  const [otherExam, setOtherExam] = useState(() => {
+    try { const v = localStorage.getItem(EXAM_KEY); return OTHER_EXAMS.some(e => e.id === v) ? v : null; } catch { return null; }
+  });
+  const other = isDentistry ? null : OTHER_EXAMS.find(e => e.id === otherExam) || null;
   // Story Mode's Step 2 CK list (medicine only).
-  const step2 = !isDentistry && faStep === 2;
+  const step2 = !isDentistry && !other && faStep === 2;
   function pickFaStep(n) {
     setFaStep(n);
-    try { localStorage.setItem(FA_STEP_KEY, String(n)); } catch { /* not remembered */ }
+    setOtherExam(null);
+    try { localStorage.setItem(FA_STEP_KEY, String(n)); localStorage.removeItem(EXAM_KEY); } catch { /* not remembered */ }
+  }
+  function pickOtherExam(id) {
+    setOtherExam(id);
+    try { localStorage.setItem(EXAM_KEY, id); } catch { /* not remembered */ }
   }
   useEffect(() => {
     const onPop = () => setSub(null);
@@ -508,12 +530,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             same remembered choice as First Aid Journey's own switch. */}
         {!isDentistry && (
           <div className="ms-course ms-course--step" role="group" aria-label="Exam">
-            <button type="button" className={`ms-course-btn${faStep === 1 ? ' is-on' : ''}`} aria-pressed={faStep === 1} onClick={() => pickFaStep(1)}>
+            <button type="button" className={`ms-course-btn${!other && faStep === 1 ? ' is-on' : ''}`} aria-pressed={!other && faStep === 1} onClick={() => pickFaStep(1)}>
               <span aria-hidden="true">📘</span> Step 1
             </button>
-            <button type="button" className={`ms-course-btn${faStep === 2 ? ' is-on' : ''}`} aria-pressed={faStep === 2} onClick={() => pickFaStep(2)}>
+            <button type="button" className={`ms-course-btn${!other && faStep === 2 ? ' is-on' : ''}`} aria-pressed={!other && faStep === 2} onClick={() => pickFaStep(2)}>
               <span aria-hidden="true">🩺</span> Step 2 CK
             </button>
+            {OTHER_EXAMS.map(e => (
+              <button key={e.id} type="button" className={`ms-course-btn${other?.id === e.id ? ' is-on' : ''}`} aria-pressed={other?.id === e.id} onClick={() => pickOtherExam(e.id)}>
+                <span aria-hidden="true">{e.icon}</span> {e.label}
+              </button>
+            ))}
           </div>
         )}
       </div>
@@ -521,6 +548,13 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
       {/* Every campaign shares the ms-journey-card layout: a row of tiles on
           desktop, wide rows stacked on a phone. Playable campaigns first, the
           locked ones after them at the bottom. */}
+      {other ? (
+      <div className="ms-campaign-list">
+        {/* OET, UKMLA / PLAB and Saudi MLE are exams of their own, picked on
+            the exam bar; each is one campaign, locked until it opens. */}
+        <LockedCard variant={other.variant} icon={other.icon} name={other.name} sub={other.sub} />
+      </div>
+      ) : (
       <div className="ms-campaign-list">
         {/* Inner Circle — the Step 2 CK campaign; its Qbank is /inner-circle. */}
         {step2 && (
@@ -693,13 +727,9 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             Shown, not hidden: a player should be able to see what is
             coming. Each is a plain element rather than a button, so it can
             not be clicked or tabbed into. To open one, swap <LockedCard>
-            back for its button. OET, UKMLA and Saudi MLE are medicine-only. */}
-        {!isDentistry && (
-          <LockedCard variant="magenta" icon="💬" name="OET"
-            sub="The Occupational English Test, worked through at your own pace." />
-        )}
-
-        {/* Clinical: open to admins only while it is being built. */}
+            back for its button. OET, UKMLA / PLAB and Saudi MLE live on
+            the exam bar now, not in this list.
+            Clinical: open to admins only while it is being built. */}
         {isAdmin === true ? (
           <button className="ms-journey-card ms-journey-card--clinical" onClick={onClinical || (() => { window.location.href = '/clinical'; })}>
             <div className="ms-journey-art" aria-hidden="true">
@@ -720,16 +750,8 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             sub="Manage a patient from the first question to the last order, as if you were on the spot." />
         )}
 
-        {!isDentistry && (
-          <LockedCard variant="ukmla" icon="🏥" name="UKMLA / PLAB"
-            sub="The UK Medical Licensing Assessment and PLAB, campaign by campaign." />
-        )}
-
-        {!isDentistry && (
-          <LockedCard variant="green" icon="📗" name="SAUDI MLE"
-            sub="Work the Saudi Medical Licensing Exam bank down, at your own pace." />
-        )}
       </div>
+      )}
     </div>
   );
 }

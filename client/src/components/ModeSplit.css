@@ -1029,8 +1029,10 @@
 .ms-journey-card--innercircle:hover { box-shadow: 0 0 28px rgba(212, 167, 59, 0.5); }
 .ms-journey-card--innercircle .ms-journey-name { color: #f3d27a; }
 /* The Step 1 / Step 2 CK switch sits beside the course switch. */
-.ms-course--step { margin-left: 8px; }
-@media (max-width: 560px) { .ms-course--step { margin-left: 0; margin-top: 8px; } }
+.ms-course--step { margin-left: 8px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+/* Five choices: when the bar wraps, a pill would bulge, so it rounds less. */
+@media (max-width: 1100px) { .ms-course--step { margin-left: 0; margin-top: 8px; border-radius: 20px; } }
+@media (max-width: 560px) { .ms-course--step .ms-course-btn { flex: 1 1 30%; padding: 9px 8px; font-size: 12px; } }
 
 /* HY Diseases — a calm clinic teal, set apart from ORE/LDS teal by its
    greener hue. Shared by the Story Mode card and the /hy-diseases hub. */
