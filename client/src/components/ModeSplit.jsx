@@ -298,7 +298,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         <button className="ms-back-btn" onClick={closeSub}>← Story Mode</button>
 
         <div className="ms-banner">
-          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📊</span> <span className="ms-title-text">UWORLD ADVENTURE</span></h1>
+          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📊</span> <span className="ms-title-text">MEDWORLD</span></h1>
           <p className="ms-tagline">Choose your expedition.</p>
           <div className="ms-title-rule" />
         </div>
@@ -310,9 +310,9 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
               <span className="ms-journey-art-icon">🌍</span>
             </div>
             <div className="ms-journey-body">
-              <span className="ms-journey-name">UW ORIGINAL</span>
+              <span className="ms-journey-name">MW ORIGINAL</span>
               <span className="ms-journey-sub">
-                The full UWorld bank, subject by subject, at your own daily pace.
+                The full Medworld bank, subject by subject, at your own daily pace.
               </span>
             </div>
           </button>
@@ -323,14 +323,14 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
               <span className="ms-journey-art-icon">⚡</span>
             </div>
             <div className="ms-journey-body">
-              <span className="ms-journey-name">UW CONCISE</span>
+              <span className="ms-journey-name">MW CONCISE</span>
               <span className="ms-journey-sub">
                 The bank's concepts as short cases: 30 s to answer, 30 s to read. Nephrology, Endocrinology, Pulmonology, Reproductive, Immunology and Cardiology are open.
               </span>
             </div>
           </button>
-          <LockedCard variant="violet" icon="📝" name="UWSA" chip="SOON"
-            sub="UWorld self-assessments — timed blocks under exam conditions." />
+          <LockedCard variant="violet" icon="📝" name="MWSA" chip="SOON"
+            sub="Medworld self-assessments — timed blocks under exam conditions." />
         </div>
       </div>
     );
@@ -427,7 +427,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
               </div>
 
               {/* FA Images — the book's figures, named one at a time. Its own
-                  route, like UWorld Adventure. */}
+                  route, like Medworld. */}
               <button className="ms-journey-card ms-journey-card--violet" onClick={() => { window.location.href = '/fa-images'; }}>
                 <div className="ms-journey-art" aria-hidden="true">
                   <span className="ms-journey-art-icon">🖼️</span>
@@ -651,9 +651,9 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             <span className="ms-journey-art-icon">📊</span>
           </div>
           <div className="ms-journey-body">
-            <span className="ms-journey-name">UWORLD ADVENTURE</span>
+            <span className="ms-journey-name">MEDWORLD</span>
             <span className="ms-journey-sub">
-              UW Original, UW Concise and UWSA — board review through the wards of Medvale.
+              MW Original, MW Concise and MWSA — board review through the wards of Medvale.
             </span>
           </div>
         </button>

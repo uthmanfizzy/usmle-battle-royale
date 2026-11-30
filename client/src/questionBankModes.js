@@ -20,7 +20,7 @@
 export const QUESTION_BANK_MODES = [
   {
     id: 'uworld_adventure',
-    label: 'UWorld Adventure',
+    label: 'Medworld',
     icon: '🌍',
     route: '/uworld-adventure',
     tagline: 'A high-yield board-review expedition through the wards of Medvale.',
@@ -50,8 +50,8 @@ export const QUESTION_BANK_MODES = [
     // UWorld Adventure is now a chooser in Story Mode (UW Original, UW
     // Concise, UWSA); this bank is UW Original, and its back pill returns to
     // the chooser.
-    heroLabel: 'UW Original',
-    back: { route: '/?story=uw', label: 'UWorld Adventure' },
+    heroLabel: 'MW Original',
+    back: { route: '/?story=uw', label: 'Medworld' },
   },
   {
     id: 'saudi_mle',

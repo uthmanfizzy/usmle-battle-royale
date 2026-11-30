@@ -23,7 +23,7 @@ const DUEL_SOURCES = [
   { id: 'default',            label: "This mode's own questions" },
   { id: 'pvp_duel',           label: 'PvP Arenas pool' },
   { id: DUEL_JOURNEY,         label: 'First Aid Journey' },
-  { id: 'uworld_adventure',   label: 'UWorld Adventure' },
+  { id: 'uworld_adventure',   label: 'Medworld' },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire' },
   { id: 'saudi_mle',          label: 'Saudi MLE' },
   { id: 'ore_lds',            label: 'ORE / LDS' },

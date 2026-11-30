@@ -222,10 +222,10 @@ export function UwcOriginal({ srcId, onClose }) {
 
   return (
     <div className="uwc-drawer-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <aside className="uwc-drawer" role="dialog" aria-modal="true" aria-label={`UW Original question ${srcId}`}>
+      <aside className="uwc-drawer" role="dialog" aria-modal="true" aria-label={`MW Original question ${srcId}`}>
         <div className="uwc-sheet-head">
           <div>
-            <b>📄 UW Original</b>
+            <b>📄 MW Original</b>
             <small>{srcId} · ❚❚ clock paused</small>
           </div>
           <button type="button" ref={closeRef} className="uwc-x" onClick={onClose} aria-label="Close original question">✕</button>

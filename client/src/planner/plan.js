@@ -18,7 +18,7 @@ const T = (mode, label, icon) => ({ mode, label, icon, unit: 'minutes', timeOnly
 
 export const PLANNER_MODES = [
   { mode: '_all', label: 'Any mode', icon: '📚', secPerQ: 60, unit: 'minutes', group: 'Overall' },
-  Q('question_bank_practice', 'UWorld Adventure', '📚', 90, 'Question banks'),
+  Q('question_bank_practice', 'Medworld', '📚', 90, 'Question banks'),
   Q('amboss_qbank', 'Amboss Qbank', '🗂️', 120, 'Question banks'),
   Q('amboss_200_concepts_practice', 'Amboss 200 Concepts', '🧭', 120, 'Question banks'),
   Q('mehlman_rapid_fire_practice', 'Mehlman Rapid Fire', '⚡', 30, 'Question banks'),
@@ -55,7 +55,7 @@ export const PLANNER_MODES = [
   T('clot_cascade', 'Clot Cascade', '🩸'), T('vitamin_vault', 'Vitamin Vault', '🍊'),
   T('pathway_navigator', 'Pathway Navigator', '🧭'), T('onco_atlas', 'Onco Atlas', '🎗️'),
   T('hy_diseases', 'HY Diseases', '🩺'), T('hy_pathology', 'HY Pathology', '🔬'),
-  T('uw_concise', 'UW Concise', '⚡'),
+  T('uw_concise', 'MW Concise', '⚡'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));
 export const modeInfo = (mode) => BY_MODE[mode] || { mode, label: mode.replace(/_/g, ' '), icon: '🎮', secPerQ: 60, unit: 'questions' };

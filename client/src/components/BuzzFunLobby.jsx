@@ -121,7 +121,7 @@ export default function BuzzFunLobby({ isHost, options, onChange, subjects: vani
                 : `Mixed — ${cards} random cards`}
             {' · '}
             {chosenSubjects.length ? inPlay.map(s => s.name).join(' + ') : 'every system'}
-            {bank === 'uworld' ? ' · UWorld cards' : ''}
+            {bank === 'uworld' ? ' · Medworld cards' : ''}
           </p>
         </div>
         <div className="bfl-stats">
@@ -141,9 +141,9 @@ export default function BuzzFunLobby({ isHost, options, onChange, subjects: vani
           </button>
           <button type="button" className={`bfl-mode${bank === 'uworld' ? ' is-on' : ''}`} aria-pressed={bank === 'uworld'} onClick={() => isHost && pickBank('uworld')} disabled={!isHost}>
             <span className="bfl-mode-icon" aria-hidden="true">📘</span>
-            <span className="bfl-mode-name">UWorld</span>
+            <span className="bfl-mode-name">Medworld</span>
             <span className="bfl-mode-sub">
-              UWorld Adventure questions cut down to the one concept each teaches
+              Medworld questions cut down to the one concept each teaches
               {uworldCount ? ` — ${uworldCount} cards` : ''}
             </span>
           </button>

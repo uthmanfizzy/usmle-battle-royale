@@ -56,7 +56,7 @@ const GAME_MODES = [
   { id: 'medathon',       label: 'Medathon',       icon: '🏁', color: '#d6a13f' },
   // /uworld-adventure serves ONLY questions carrying this tag — see
   // UWORLD_MODE below and the game_modes filter on GET /api/questions/unseen.
-  { id: 'uworld_adventure', label: 'UWorld Adventure', icon: '🌍', color: '#3f7fd6' },
+  { id: 'uworld_adventure', label: 'Medworld', icon: '🌍', color: '#3f7fd6' },
   { id: 'saudi_mle',        label: 'Saudi MLE',        icon: '🇸🇦', color: '#16895a' },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire', icon: '⚡', color: '#e2aa20' },
   // Rapid Fire's Step 2 CK pool. The plain tag above is Step 1.
@@ -114,7 +114,7 @@ const FOLDERS = [
   { id: '__needs_update__', label: 'Needs an update',              icon: '✏️', prefix: null,  special: true  },
   { id: 'buzz_fun',         label: 'Buzz Fun',                     icon: '⚡', prefix: 'BF',  special: true  },
   { id: 'scan_master',      label: 'Scan Master',                  icon: '🔬', prefix: 'SM',  special: true  },
-  { id: 'uworld_adventure', label: 'UWorld Adventure',             icon: '🌍', prefix: null,  special: true  },
+  { id: 'uworld_adventure', label: 'Medworld',             icon: '🌍', prefix: null,  special: true  },
   { id: 'saudi_mle',        label: 'Saudi MLE',                    icon: '🇸🇦', prefix: null,  special: true  },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire',         icon: '⚡', prefix: null,  special: true  },
   { id: 'oet',              label: 'OET',                          icon: '🇬🇧', prefix: null,  special: true  },
@@ -3572,7 +3572,7 @@ function QuestionsPanel({ subjects = [], scopeTag = null }) {
                       <th>Difficulty</th>
                       <th>Image</th>
                       {/* Game modes, topic and tower floor carry no information in
-                          the UWorld Adventure view: every question there is tagged
+                          the Medworld view: every question there is tagged
                           uworld_adventure by definition, topics are unused, and a
                           tagged question is never a tower question. Three columns
                           of the same badge and two dashes. */}
@@ -9241,7 +9241,7 @@ const LANDING_IMAGE_SLOTS = [
   { id: 'speed_race',    label: 'Speed Race Card Image',      desc: 'Image for the Speed Race game mode card' },
   { id: 'tower',         label: 'The Tower Card Image',       desc: 'Image for The Tower game mode card' },
   { id: 'more_to_come',  label: 'More to Come Card Image',    desc: 'Image for the More to Come placeholder card' },
-  { id: 'uwa_hero',      label: 'UWorld Adventure Hero',      desc: 'Wide banner behind the title on the UWorld Adventure / Saudi MLE page' },
+  { id: 'uwa_hero',      label: 'Medworld Hero',      desc: 'Wide banner behind the title on the Medworld / Saudi MLE page' },
 ];
 
 function LandingImagesPanel() {
@@ -11397,7 +11397,7 @@ const ADMIN_GAMES = [
   { id: 'journey_rapid', icon: '⚡', label: 'First Aid Journey', sub: 'Concise',  track: 'rapid' },
   { id: 'saudi_mle',    icon: '📗', label: 'SMLE' },
   { id: 'hyflashcards', icon: '🎴', label: 'HY Flashcards' },
-  { id: 'uworld',       icon: '🌍', label: 'UWorld Adventure' },
+  { id: 'uworld',       icon: '🌍', label: 'Medworld' },
   { id: 'medathon',     icon: '🏁', label: 'Medathon' },
   { id: 'anking',       icon: '🃏', label: 'AnKing' },
   { id: 'anki_decks',   icon: '🧠', label: 'Anki Decks', sub: 'Step 2 CK' },
@@ -11658,12 +11658,12 @@ function GamesPanel({ subjects }) {
         {game === 'uworld'       && (
           <>
             <ErrorBoundary>
-              <GameModeSettingsPanel bankModeId={UWORLD_MODE} bankLabel="UWorld Adventure" />
+              <GameModeSettingsPanel bankModeId={UWORLD_MODE} bankLabel="Medworld" />
             </ErrorBoundary>
             <ErrorBoundary>
-            <QuestionPicturePackImport modeLabel="UWorld Adventure" />
-            <QuestionBankSubjectsPanel modeId={UWORLD_MODE} modeLabel="UWorld Adventure" subjects={subjects} />
-            <QuestionBankImagesPanel modeId={UWORLD_MODE} modeLabel="UWorld Adventure" subjects={subjects} />
+            <QuestionPicturePackImport modeLabel="Medworld" />
+            <QuestionBankSubjectsPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
+            <QuestionBankImagesPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
             <QuestionsPanel subjects={subjects} scopeTag={UWORLD_MODE} />
           </ErrorBoundary>
           </>

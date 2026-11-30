@@ -661,7 +661,7 @@ export default function QuestionParser({ activeFolder, selectedTopic, selectedDi
                       // tag, and its folder cannot be bulk-imported into (no
                       // subject — see SUBJECT_GUARD), so tagging from inside a
                       // real subject folder is the only bulk route in.
-                      { id: 'uworld_adventure', label: '🌍 UWorld' },
+                      { id: 'uworld_adventure', label: '🌍 Medworld' },
                     ].map(mode => (
                       <button
                         key={mode.id}

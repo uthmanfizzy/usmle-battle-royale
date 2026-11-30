@@ -141,7 +141,7 @@ export const BANKS = {
   // (a + wrong), 30 s to answer and 30 s to read, and each system has its
   // own colours (subjectTheme).
   uwc: {
-    mode: 'uw_concise', label: 'UW Concise', theme: 'hq-screen--uwc',
+    mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
     extras: true, // display settings + the UW Original side panel (UwcExtras)
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
@@ -163,8 +163,8 @@ export const BANKS = {
       immuno: { cases: UWC_IMMUNO_CASES, chapters: UWC_IMMUNO_CHAPTERS },
       cardio: { cases: UWC_CARDIO_CASES, chapters: UWC_CARDIO_CHAPTERS },
     },
-    kicker: 'UW Concise · Qbank', h1: ['UWorld, ', 'concise', '.'],
-    blurb: 'The concepts from the UW bank as short cases: 30 s to answer, 30 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
+    kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
+    blurb: 'The concepts from the MW bank as short cases: 30 s to answer, 30 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
     ask: 'Best answer?',
   },
 };
@@ -849,8 +849,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </button>
             )}
             {showOrig && (
-              <button type="button" className="uwc-orig-open" onClick={() => { setOrigOpen(true); hydSfx.tap(); }} disabled={paused} title="Open the UW Original question this case is based on (pauses the clock)">
-                📄 UW Original
+              <button type="button" className="uwc-orig-open" onClick={() => { setOrigOpen(true); hydSfx.tap(); }} disabled={paused} title="Open the MW Original question this case is based on (pauses the clock)">
+                📄 MW Original
               </button>
             )}
           </div>

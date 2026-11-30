@@ -17,7 +17,7 @@ export default function UwConcise({ onExit }) {
     <HydQbank
       bank="uwc"
       onExit={onExit}
-      exitLabel="UWorld Adventure"
+      exitLabel="Medworld"
       progress={progress}
       onResult={(id, right) => setProgress(p => {
         const next = { ...p, [id]: Math.max(p[id] || 0, right ? 3 : 1) };

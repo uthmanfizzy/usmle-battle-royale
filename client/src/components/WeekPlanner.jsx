@@ -323,7 +323,7 @@ export default function WeekPlanner() {
                   ))}
                 </ul>
               ) : (
-                <p className="wp-note">No goals yet. Add one below, e.g. 40 UWorld Adventure questions or 80 Buzz Fun questions.</p>
+                <p className="wp-note">No goals yet. Add one below, e.g. 40 Medworld questions or 80 Buzz Fun questions.</p>
               )}
               <AddGoal onAdd={g => update({ goals: [...plan.goals, g] })} />
               <p className="wp-fine">
