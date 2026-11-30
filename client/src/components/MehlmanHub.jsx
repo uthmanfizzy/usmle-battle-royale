@@ -1,13 +1,20 @@
 import './ModeSplit.css';
 
+// Story Mode's Step 1 / Step 2 CK switch (ModeSplit.jsx, FA_STEP_KEY).
+function onStep2() {
+  try { return localStorage.getItem('mv_fa_step') === '2'; } catch { return false; }
+}
+
 /**
  * Mehlman — a Story Mode campaign with two sub-modes, so it opens onto this
  * hub rather than straight into a bank (the same pattern as Amboss Quest).
  *
  * Rapid Fire Qbank is the question-bank machine (questionBankModes.js, tag
  * mehlman_rapid_fire). HY Arrows is its own page: arrow tables by system.
+ * HY Arrows is Step 1 material, so a student on Step 2 CK sees Rapid Fire only.
  */
 export default function MehlmanHub() {
+  const step2 = onStep2();
   return (
     <div className="ms-screen">
       <button className="ms-back-btn" onClick={() => { window.location.href = '/?story=1'; }}>
@@ -33,6 +40,7 @@ export default function MehlmanHub() {
           </div>
         </button>
 
+        {!step2 && (
         <button className="ms-journey-card ms-journey-card--yellow" onClick={() => { window.location.href = '/hy-arrows'; }}>
           <div className="ms-journey-art" aria-hidden="true">
             <span className="ms-journey-art-icon">↕️</span>
@@ -44,6 +52,7 @@ export default function MehlmanHub() {
             </span>
           </div>
         </button>
+        )}
       </div>
     </div>
   );
