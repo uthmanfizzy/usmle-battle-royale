@@ -537,6 +537,21 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
+        {/* NBME self-assessments (Step 2 CK forms): /nbme, Learn and Exam modes. */}
+        {step2 && (
+        <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/nbme'; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">📋</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">NBME</span>
+            <span className="ms-journey-sub">
+              Step 2 CK self-assessments. Learn every question with explanations, or sit a block under real exam timing. NBME 8 is open.
+            </span>
+          </div>
+        </button>
+        )}
+
         {/* First Aid and the flashcard decks are medical content, so a
             dentistry student's menu is the ORE/LDS campaign alone. */}
         {!isDentistry && (
