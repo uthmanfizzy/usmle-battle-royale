@@ -1,0 +1,43 @@
+'use strict';
+
+// Inner Circle · Psychiatry · Bereavement, catatonia and pyromania (notes pp. 968-969).
+// Row: [topic, page, stem, [correct, wrong x4], explanation, take-home, extras?]
+
+module.exports = [
+  ['Grief and depression', 968,
+    "A 68-year-old woman's husband died 5 weeks ago. She cries when she sees his photographs and sometimes briefly hears his voice calling her name. She is sleeping less but still sees friends, looks after her garden, and enjoys visits from her grandchildren. She says she sometimes wishes she could be with him, but has no thoughts of harming herself. What is the most appropriate management?",
+    ['Reassurance and support', 'Start sertraline', 'Start an antipsychotic', 'Refer for urgent psychiatric admission', 'Start a benzodiazepine at night'],
+    "==Normal grief comes in waves triggered by reminders, centers on the person who died, keeps self-esteem intact, mixes sadness with positive memories, and decreases over weeks to months==. Briefly hearing the dead person's voice and thoughts of joining them are common. Daily functioning is largely maintained.",
+    "Grief in waves with preserved self-esteem and function: normal bereavement.",
+    { exp: 'p035_1' }],
+  ['Grief and depression', 968,
+    "A 55-year-old man's wife died 2 months ago. For the past 4 weeks he has felt worthless, has lost weight, sleeps 3 hours a night, has stopped going to work, and says everyone would be better off if he were dead. What is the most appropriate management?",
+    ['Treat as major depression with an SSRI and CBT', 'Reassure him that this is a normal grief reaction', 'Wait until 12 months after the death', 'Refer for grief counseling only', 'Prescribe a short course of zolpidem'],
+    "==A grieving person can still meet criteria for a major depressive episode, and it should then be treated as depression (for example CBT plus an SSRI)==. Worthlessness, guilt, pervasive low mood, functional decline and suicidality point to depression rather than normal grief.",
+    "Grief with worthlessness, suicidality and impairment: treat as major depression.",
+    { exp: 'p035_0' }],
+  ['Grief and depression', 968,
+    "A 60-year-old woman's son died 18 months ago. She still yearns for him every day, cannot accept that he is dead, keeps his room exactly as it was, and avoids friends. What is the treatment of choice?",
+    ['Psychotherapy', 'Lithium', 'An antipsychotic', 'A benzodiazepine', 'No treatment'],
+    "==Persistent complex bereavement (prolonged grief) disorder is prolonged grief with difficulty accepting the death, persistent yearning and maladaptive rumination; psychotherapy is the treatment of choice==.",
+    "Prolonged grief disorder: psychotherapy.",
+  ],
+  ['Catatonia', 969,
+    "A 34-year-old woman with bipolar disorder has been mute and motionless for 2 days. When her arm is raised, it stays in place after initial resistance, and she repeats the examiner's words. What is the most appropriate initial treatment?",
+    ['Lorazepam', 'Haloperidol', 'Olanzapine', 'Electroconvulsive therapy', 'Lithium'],
+    "Catatonia causes immobility or purposeless excess activity, mutism, stupor, negativism, posturing, waxy flexibility, echolalia and echopraxia. It occurs with mood disorders, psychotic disorders and autism. ==First-line treatment is a benzodiazepine (lorazepam); ECT is used if this fails==. Antipsychotics can worsen catatonia.",
+    "Catatonia: lorazepam first, then ECT.",
+    { exp: 'p036_0' }],
+  ['Catatonia', 969,
+    "A 25-year-old man with schizophrenia is stuporous, holds a fixed odd posture and resists all movement. Catatonia is suspected. Which test is used to support the diagnosis?",
+    ['A lorazepam challenge', 'A haloperidol challenge', 'A dexamethasone suppression test', 'An edrophonium test', 'A cold caloric test'],
+    "==Giving 1-2 mg of IV lorazepam with partial, temporary improvement within 5-10 minutes supports the diagnosis of catatonia==.",
+    "IV lorazepam challenge supports catatonia.",
+    { exp: 'p036_0' }],
+  ['Pyromania', 969,
+    "A 28-year-old man has deliberately set several fires in empty fields over 2 years. He feels mounting tension beforehand and pleasure and relief while watching them burn. He has no financial, political or revenge motive, and is not psychotic or intoxicated. What is the most likely diagnosis?",
+    ['Pyromania', 'Conduct disorder', 'Antisocial personality disorder', 'Bipolar I disorder', 'Intermittent explosive disorder'],
+    "==Pyromania is deliberate fire-setting on more than one occasion with fascination with fire, tension before the act and pleasure or relief afterwards, without external motivation==. The differential includes conduct and antisocial personality disorders, mania, psychosis and impaired judgment.",
+    "Fire-setting for tension relief with no motive: pyromania.",
+    { exp: 'p036_1' }],
+];

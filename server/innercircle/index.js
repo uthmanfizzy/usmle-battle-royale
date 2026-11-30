@@ -76,6 +76,25 @@ const SYSTEMS = [
       ['Pediatric, Surgery & Trauma', './cardio/peds_surgery'],
     ],
   },
+  {
+    id: 'psych', name: 'Psychiatry', icon: '💭', pages: [934, 998],
+    sections: [
+      ['Defenses, Delirium & Amnesia', './psych/delirium'],
+      ['Childhood Disorders', './psych/child'],
+      ['Sleep Disorders', './psych/sleep'],
+      ['Mood Disorders', './psych/mood'],
+      ['Psychotic Disorders', './psych/psychosis'],
+      ['Suicide & Homicide', './psych/suicide'],
+      ['Anxiety, OCD & Trauma', './psych/anxiety'],
+      ['Dissociative & Personality', './psych/personality'],
+      ['Eating & Somatic Disorders', './psych/somatic'],
+      ['Bereavement, Catatonia & Pyromania', './psych/misc'],
+      ['Antipsychotics', './psych/antipsychotics'],
+      ['Antidepressants, Mood Stabilizers & ECT', './psych/antidepressants'],
+      ['Substance Use', './psych/substance'],
+      ['Poisoning & Toxicity', './psych/toxicity'],
+    ],
+  },
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);
