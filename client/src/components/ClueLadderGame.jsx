@@ -19,6 +19,49 @@ import './ClueLadder.css';
  */
 
 const fmtSecs = (ms) => Math.max(0, Math.ceil(ms / 1000));
+const HIDE_KEY = 'cl_hide_topic';
+
+/**
+ * A clue with its findings highlighted. `notes` are [{ t, title, why }] from
+ * the server (bank/why.js), in order; each `t` is matched at its first
+ * occurrence after the previous one. Clicking a finding opens its note under
+ * the clue.
+ */
+function ClueText({ text, notes = [], openKey, onOpen, idPrefix }) {
+  const parts = [];
+  let at = 0;
+  notes.forEach((n, j) => {
+    const i = text.indexOf(n.t, at);
+    if (i < 0) return;
+    if (i > at) parts.push(text.slice(at, i));
+    const key = `${idPrefix}-${j}`;
+    parts.push(
+      <button
+        key={key}
+        type="button"
+        className={`cl-why${openKey === key ? ' is-open' : ''}`}
+        aria-expanded={openKey === key}
+        aria-controls={`${key}-note`}
+        title="Why does this happen?"
+        onClick={(e) => { e.stopPropagation(); onOpen(openKey === key ? null : key); }}
+      >{n.t}</button>,
+    );
+    at = i + n.t.length;
+  });
+  if (at < text.length) parts.push(text.slice(at));
+  const open = notes.findIndex((_, j) => `${idPrefix}-${j}` === openKey);
+  return (
+    <>
+      {parts}
+      {open >= 0 && (
+        <span className="cl-note-pop" id={`${openKey}-note`} role="note" onClick={(e) => e.stopPropagation()}>
+          <b>{notes[open].title}</b>
+          <span>{notes[open].why}</span>
+        </span>
+      )}
+    </>
+  );
+}
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/α/g, 'alpha').replace(/[^a-z0-9]+/g, ' ').trim();
 
@@ -77,6 +120,13 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
   const [msg, setMsg] = useState(null);              // { kind, text }
   const [busy, setBusy] = useState(false);
   const [names, setNames] = useState({});            // id -> username, from every source we see
+  // Hide the system and topic while a case is open, so the clues have to do
+  // all the work. Per player, remembered on this device; the reveal still says.
+  const [hideTopic, setHideTopic] = useState(() => { try { return localStorage.getItem(HIDE_KEY) === '1'; } catch { return false; } });
+  const [openNote, setOpenNote] = useState(null);     // `${rung}-${note}` of the open "why" note
+  const [ready, setReady] = useState(null);           // during the reveal: { count, total } ready for the next case
+  const [iAmReady, setIAmReady] = useState(false);
+  const [confirmSkip, setConfirmSkip] = useState(false);
   const inputRef = useRef(null);
   const ladderEnd = useRef(null);
 
@@ -88,6 +138,41 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
   const secsLeft = fmtSecs(msLeft);
   const tickAt = phase === 'playing' && secsLeft > 0 && secsLeft <= 10 && !me?.solved && !me?.out ? secsLeft : -1;
   useEffect(() => { if (tickAt > 0) clueSfx.tick(tickAt % 2 === 0); }, [tickAt]);
+
+  // Twenty seconds left: one alarm bell per case, while you are still climbing.
+  const warnedFor = useRef(0);
+  const warnNow = phase === 'playing' && round && (round.seconds || 90) > 20 && secsLeft > 0 && secsLeft <= 20 && !me?.solved && !me?.out;
+  const [warnFlash, setWarnFlash] = useState(false);
+  useEffect(() => {
+    if (!warnNow || warnedFor.current === round.index) return undefined;
+    warnedFor.current = round.index;
+    clueSfx.warn();
+    setWarnFlash(true);
+    const t = setTimeout(() => setWarnFlash(false), 1600);
+    return () => clearTimeout(t);
+  }, [warnNow]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function toggleHide() {
+    clueSfx.tap();
+    setHideTopic(h => {
+      try { localStorage.setItem(HIDE_KEY, h ? '0' : '1'); } catch { /* not remembered */ }
+      return !h;
+    });
+  }
+
+  // Close an open note with Escape or a click elsewhere.
+  useEffect(() => {
+    if (!openNote) return undefined;
+    const close = () => setOpenNote(null);
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('click', close);
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('click', close); window.removeEventListener('keydown', onKey); };
+  }, [openNote]);
+  function openWhy(key) {
+    if (key) clueSfx.note();
+    setOpenNote(key);
+  }
 
   useEffect(() => {
     setNames(cur => {
@@ -106,6 +191,10 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       setText('');
       setMsg(null);
       setProgress([]);
+      setOpenNote(null);
+      setReady(null);
+      setIAmReady(false);
+      setConfirmSkip(false);
       if (d.phase === 'playing') {
         setPhase('playing');
         setDeadline(Date.now() + (d.msLeft || 0));
@@ -125,6 +214,8 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     const onProgress = (d) => setProgress(d.players || []);
     const onReveal = (d) => {
       setReveal(d);
+      setOpenNote(null);
+      setConfirmSkip(false);
       clueSfx.reveal();
       markClSeen(d.answerKey);
       setRevealEnds(Date.now() + (d.msLeft || 11000));
@@ -140,6 +231,8 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     socket.on('cl_me', onMe);
     socket.on('cl_progress', onProgress);
     socket.on('cl_reveal', onReveal);
+    const onReady = (d) => setReady(d);
+    socket.on('cl_ready', onReady);
     socket.emit('cl_sync');
     sendClSeen(socket);
     return () => {
@@ -148,6 +241,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       socket.off('cl_me', onMe);
       socket.off('cl_progress', onProgress);
       socket.off('cl_reveal', onReveal);
+      socket.off('cl_ready', onReady);
     };
   }, []);
 
@@ -214,6 +308,11 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     }
     if (res.result === 'repeat') { setMsg({ kind: 'warn', text: 'You already tried that one.' }); return; }
     if (res.reason === 'closed') { setMsg({ kind: 'warn', text: 'Time is up for this case.' }); return; }
+    if (res.result === 'skipped') {
+      clueSfx.pass();
+      setMsg({ kind: 'lose', text: 'Case skipped. It counts as unsolved (7), and every clue is open to read.' });
+      return;
+    }
     if (res.result === 'correct') {
       clueSfx.correct(res.me?.attempts || 3);
       setMsg({ kind: 'win', text: `Correct! ${res.name} on attempt ${res.me?.attempts}.` });
@@ -238,6 +337,28 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     if (!canAct) return;
     setBusy(true);
     socket.emit('cl_pass', (res) => handleResult(res, null));
+  }
+
+  // Skip this case: two taps, because it counts as unsolved.
+  function skip() {
+    if (!canAct) return;
+    if (!confirmSkip) {
+      clueSfx.tap();
+      setConfirmSkip(true);
+      setTimeout(() => setConfirmSkip(false), 3500);
+      return;
+    }
+    setConfirmSkip(false);
+    setBusy(true);
+    socket.emit('cl_skip', (res) => handleResult(res, null));
+  }
+
+  // During the reveal: ready for the next case (it starts once everyone is).
+  function nextCase() {
+    if (iAmReady) return;
+    clueSfx.tap();
+    setIAmReady(true);
+    socket.emit('cl_skip', (res) => { if (res?.count != null) setReady({ count: res.count, total: res.total }); });
   }
 
   function onKey(e) {
@@ -311,21 +432,29 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     <div className="cl">
       <div className="cl-top">
         <button type="button" className="cl-link" onClick={onLeave}>✕ Leave</button>
-        <button type="button" className="cl-link" onClick={onToggleMute} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? '🔇 Sound off' : '🔊 Sound on'}</button>
+        <span className="cl-top-right">
+          <button type="button" className="cl-link" onClick={toggleHide} aria-pressed={hideTopic} title="Hide the system and topic while a case is open">
+            {hideTopic ? '👁 Show system & topic' : '🙈 Hide system & topic'}
+          </button>
+          <button type="button" className="cl-link" onClick={onToggleMute} aria-label={muted ? 'Unmute' : 'Mute'}>{muted ? '🔇 Sound off' : '🔊 Sound on'}</button>
+        </span>
       </div>
+      {warnFlash && <div className="cl-warn-toast" role="status">⏰ 20 seconds left</div>}
 
       {round && (
         <div className="cl-head">
           <ClueTicket
             kicker={`CASE ${round.index} OF ${round.total}`}
             title="CLUE LADDER"
-            tagline={<>{round.system?.icon} {round.system?.name} · <b>{round.group}</b></>}
+            tagline={hideTopic && phase !== 'reveal'
+              ? <>System and topic hidden</>
+              : <>{round.system?.icon} {round.system?.name} · <b>{round.group}</b></>}
             stub={[
               <b key="t" className={`cl-stub-time${lowTime ? ' is-low' : ''}`}>{phase === 'intro' ? '--' : fmtSecs(msLeft)}s</b>,
               `ATTEMPTS ${me?.attempts || 0}/${round.maxAttempts || 6}`,
             ]}
           />
-          <span className={`cl-clock${lowTime ? ' is-low' : ''}`} aria-hidden="true">
+          <span className={`cl-clock${lowTime ? ' is-low' : ''}${warnFlash ? ' is-warn' : ''}`} aria-hidden="true">
             <i style={{ width: `${(phase === 'intro' ? 1 : msLeft / msTotal) * 100}%` }} />
           </span>
         </div>
@@ -336,7 +465,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       {phase === 'intro' && round && (
         <div className="cl-intro" key={round.index}>
           <p className="cl-eyebrow">Case {round.index}</p>
-          <h2>{round.group}</h2>
+          <h2>{hideTopic ? 'Topic hidden' : round.group}</h2>
           <p>Starts vague. Every wrong guess unlocks a sharper clue. Fewest attempts wins.</p>
           {round.notice && <p className="cl-notice">{round.notice}</p>}
           <b className="cl-intro-count">{fmtSecs(Math.max(0, openAt - now))}</b>
@@ -362,13 +491,22 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                 {reveal.results.map(r => (
                   <tr key={r.id} className={r.id === socket.id ? 'is-me' : ''}>
                     <td>{r.username}</td>
-                    <td>{r.solved ? <b className="cl-ok">{r.attempts}</b> : <span className="cl-bad">✗ (7)</span>}</td>
+                    <td>{r.solved ? <b className="cl-ok">{r.attempts}</b> : <span className="cl-bad">{r.skipped ? '⏭ skipped (7)' : '✗ (7)'}</span>}</td>
                     <td className="cl-guesses">{r.guesses.length ? r.guesses.join(' → ') : '—'}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="cl-reveal-next">{reveal.isLast ? 'Final results' : 'Next case'} in {fmtSecs(Math.max(0, revealEnds - now))}s</p>
+            <div className="cl-reveal-foot">
+              <p className="cl-reveal-next">{reveal.isLast ? 'Final results' : 'Next case'} in {fmtSecs(Math.max(0, revealEnds - now))}s</p>
+              <button type="button" className="clt-cta cl-next-btn" onClick={nextCase} disabled={iAmReady}>
+                <span>{iAmReady ? (ready && ready.total > 1 ? `Ready · ${ready.count}/${ready.total}` : 'Ready') : reveal.isLast ? 'Final results' : 'Next case'}</span>
+                <i aria-hidden="true">→</i>
+              </button>
+            </div>
+            {ready && ready.total > 1 && !iAmReady && ready.count > 0 && (
+              <p className="cl-note">{ready.count} of {ready.total} {ready.count === 1 ? 'player is' : 'players are'} ready to move on.</p>
+            )}
           </div>
         </section>
       )}
@@ -376,15 +514,21 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
         <main className="cl-main">
           <section className="cl-ladder-wrap" aria-label="Your clues">
             <ClueSection letter="A" title="The case file" meta={phase === 'reveal' ? 'All clues' : `${clues.length} of ${max} open`} />
+            <p className="cl-why-hint">Highlighted findings explain themselves. Tap one to see why it happens.</p>
             <ol className="cl-ladder">
               {Array.from({ length: max }, (_, i) => {
                 const clue = (phase === 'reveal' ? reveal?.clues?.[i] : clues[i]);
+                const clueNotes = (phase === 'reveal' ? reveal?.notes?.[i] : me?.notes?.[i]) || [];
                 const open = Boolean(clue);
                 const newest = phase === 'playing' && !done && i === clues.length - 1;
                 return (
                   <li key={i} className={`cl-rung${open ? ' is-open' : ''}${newest ? ' is-new' : ''}`} ref={newest ? ladderEnd : undefined}>
                     <span className="cl-rung-n">{i + 1}</span>
-                    <span className="cl-rung-text">{open ? clue : 'Locked. A wrong guess or "Next clue" opens it.'}</span>
+                    <span className="cl-rung-text">
+                      {open
+                        ? <ClueText text={clue} notes={clueNotes} openKey={openNote} onOpen={openWhy} idPrefix={`r${i}`} />
+                        : 'Locked. A wrong guess or "Next clue" opens it.'}
+                    </span>
                   </li>
                 );
               })}
@@ -399,7 +543,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                 </div>
                 {done ? (
                   <p className={`cl-done ${me?.solved ? 'is-win' : 'is-lose'}`}>
-                    {me?.solved ? `Solved on attempt ${me.attempts}. Waiting for the others…` : 'Out of clues. Waiting for the others…'}
+                    {me?.solved ? `Solved on attempt ${me.attempts}. Waiting for the others…` : me?.skipped ? 'Skipped. Read the full ladder while the others finish…' : 'Out of clues. Waiting for the others…'}
                   </p>
                 ) : (
                   <>
@@ -434,6 +578,9 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                     <div className="cl-guess-actions">
                       <button type="button" className="clt-cta" disabled={!canAct || !text.trim()} onClick={() => submit()}><span>Diagnose</span><i aria-hidden="true">→</i></button>
                       <button type="button" className="cl-btn" disabled={!canAct} onClick={pass} title="Costs one attempt">Next clue ↓</button>
+                      <button type="button" className={`cl-btn cl-btn--skip${confirmSkip ? ' is-confirm' : ''}`} disabled={!canAct} onClick={skip} title="Give up this case: it counts as unsolved (7)">
+                        {confirmSkip ? 'Tap again to skip' : 'Skip case ⏭'}
+                      </button>
                     </div>
                   </>
                 )}
@@ -456,7 +603,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                 <li key={p.id} className={p.id === socket.id ? 'is-me' : ''}>
                   <span className="cl-player-name">{nameFor(p.id)}</span>
                   <Pips attempts={p.attempts} solved={p.solved} out={p.out} max={max} />
-                  <span className="cl-player-state">{p.solved ? `✓ ${p.attempts}` : p.out ? '✗' : '…'}</span>
+                  <span className="cl-player-state">{p.solved ? `✓ ${p.attempts}` : p.skipped ? '⏭' : p.out ? '✗' : '…'}</span>
                 </li>
               ))}
             </ul>

@@ -97,7 +97,43 @@ function answerList(systemIds) {
     .sort((x, y) => x.name.localeCompare(y.name));
 }
 
+// ── "Why does that happen?" notes (why.js) ──────────────────────────────────
+// Each clue carries the findings in it that have a note: [{ t, title, why }],
+// where t is the exact text to highlight. A note that names the case's own
+// diagnosis (or one of its aliases) is dropped, because notes are readable
+// while the case is still being solved.
+const WHY = require('./why').map(([src, title, why]) => ({ re: new RegExp(`\\b(?:${src})\\b`, 'gi'), title, why }));
+
+function namesAnswer(text, a) {
+  const t = ` ${norm(text)} `;
+  for (const al of a.aliases) if (al.length >= 4 && t.includes(` ${al} `)) return true;
+  return false;
+}
+
+/** The notes for one clue: non-overlapping matches, earlier entries first. */
+function notesFor(clue, answerKey) {
+  const a = answers.get(answerKey);
+  const taken = [];
+  const out = [];
+  for (const w of WHY) {
+    w.re.lastIndex = 0;
+    let m;
+    while ((m = w.re.exec(clue))) {
+      if (!m[0]) { w.re.lastIndex++; continue; }
+      const from = m.index, to = from + m[0].length;
+      if (taken.some(([x, y]) => from < y && to > x)) continue;
+      if (a && namesAnswer(`${w.title} ${w.why}`, a)) continue;
+      // One note per title per clue is enough.
+      if (out.some(n => n.title === w.title)) continue;
+      taken.push([from, to]);
+      out.push({ t: m[0], at: from, title: w.title, why: w.why });
+    }
+  }
+  return out.sort((x, y) => x.at - y.at).map(({ at, ...n }) => n);
+}
+for (const c of cases) c.notes = c.clues.map(clue => notesFor(clue, c.answer));
+
 module.exports = {
   SYSTEMS: SYSTEMS.map(({ rows, ...s }) => ({ ...s, cases: rows.length, hyCases: rows.filter(r => !LOW_YIELD.has(r[0])).length })),
-  LOW_YIELD, BRIEFS, CLUE_COUNT, cases, answers, norm, resolve, answerList,
+  LOW_YIELD, BRIEFS, CLUE_COUNT, cases, answers, norm, resolve, answerList, notesFor, WHY,
 };

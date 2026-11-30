@@ -22,11 +22,22 @@
  *   → set_cl_options {options}     host, in the lobby
  *   → cl_guess {text} ack          a diagnosis
  *   → cl_pass ack                  skip to the next clue (costs an attempt)
+ *   → cl_skip ack                  playing: give up this case (counts as
+ *                                  unsolved); reveal: ready for the next case
  *   → cl_sync                      "send me where we are"
  *   ← cl_round    the case number, its group, the answer list, the clock
  *   ← cl_me       your own clues, guesses and attempts
  *   ← cl_progress everyone's attempts and whether they are done (not what)
  *   ← cl_reveal   the answer, every clue, everyone's guesses, standings
+ *   ← cl_ready    during the reveal: how many humans are ready to move on
+ *
+ * Every clue travels with its "why" notes (bank/why.js) as `notes`, one list
+ * per clue, so the client can highlight findings and explain them.
+ *
+ * When every HUMAN is done (solved, out or skipped) the case ends at once:
+ * bots still climbing finish instantly on the plan they were given, so a solo
+ * player never waits on bots and the bots' scores stay what they would have
+ * been. When every human is ready during the reveal, the next case starts.
  *   ← game_over   the shared event, with gameMode 'clue_ladder'
  */
 
@@ -175,7 +186,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
 
   // ── State helpers ─────────────────────────────────────────────────────────
 
-  const freshRun = () => ({ attempts: 0, guesses: [], solved: false, out: false, doneAt: null });
+  const freshRun = () => ({ attempts: 0, guesses: [], solved: false, out: false, skipped: false, doneAt: null });
 
   function mine(s, playerId) {
     const r = s.runs.get(playerId) || freshRun();
@@ -186,10 +197,12 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     return {
       index: s.idx + 1,
       clues: c.clues.slice(0, shown),
+      notes: (c.notes || []).slice(0, shown),
       attempts: r.attempts,
       guesses: r.guesses.map(g => ({ name: g.name, correct: g.correct, pass: g.pass })),
       solved: r.solved,
       out: r.out,
+      skipped: r.skipped,
       maxAttempts: MAX_ATTEMPTS,
     };
   }
@@ -198,7 +211,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     const s = lobby.cl;
     return [...lobby.players.values()].map(p => {
       const r = s.runs.get(p.id) || freshRun();
-      return { id: p.id, attempts: r.attempts, solved: r.solved, out: r.out };
+      return { id: p.id, attempts: r.attempts, solved: r.solved, out: r.out, skipped: r.skipped };
     });
   }
 
@@ -210,10 +223,40 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     }).sort((a, b) => a.attempts - b.attempts || b.solved - a.solved || a.ms - b.ms);
   }
 
-  const everyoneDone = (lobby) => [...lobby.players.keys()].every(id => {
+  const isDone = (lobby, id) => {
     const r = lobby.cl.runs.get(id);
-    return r && (r.solved || r.out);
-  });
+    return Boolean(r && (r.solved || r.out));
+  };
+  const everyoneDone = (lobby) => [...lobby.players.keys()].every(id => isDone(lobby, id));
+  const humansDone = (lobby) => humans(lobby).every(p => isDone(lobby, p.id));
+
+  /** Bots finish their planned climb at once (used when the humans are all done). */
+  function settleBots(lobby) {
+    const s = lobby.cl;
+    clearBots(s);
+    for (const [botId, plan] of s.botPlans || []) {
+      if (!lobby.players.has(botId)) continue;
+      for (const key of plan) {
+        if (isDone(lobby, botId)) break;
+        applyGuess(lobby, botId, key, { quiet: true });
+      }
+    }
+  }
+
+  /** After any move: end the case early once nobody human is still climbing. */
+  function maybeEndEarly(lobby, delay = 900) {
+    const s = lobby.cl;
+    if (s.phase !== 'playing') return;
+    if (everyoneDone(lobby) || humansDone(lobby)) {
+      clearTimeout(s.timer);
+      s.timer = setTimeout(() => {
+        if (lobby.cl !== s || s.phase !== 'playing') return;
+        settleBots(lobby);
+        io.to(lobby.id).emit('cl_progress', { players: progress(lobby) });
+        reveal(lobby);
+      }, delay);
+    }
+  }
 
   // ── A match ───────────────────────────────────────────────────────────────
 
@@ -230,6 +273,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       answers: bank.answerList(opts.systems).map(a => ({ name: a.name, aliases: a.aliases })),
       runs: new Map(), totals: new Map(), timer: null, botTimers: [],
       opensAt: 0, endsAt: 0, reveal: null, revealAt: 0, history: [],
+      botPlans: new Map(), ready: new Set(),
     };
     for (const p of lobby.players.values()) {
       p.score = 0;
@@ -266,6 +310,8 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     if (s.idx >= s.queue.length) return finish(lobby, 'complete');
     s.phase = 'intro';
     s.reveal = null;
+    s.botPlans = new Map();
+    s.ready = new Set();
     s.runs = new Map([...lobby.players.keys()].map(id => [id, freshRun()]));
     s.opensAt = Date.now() + INTRO_MS;
     s.endsAt = s.opensAt + s.seconds * 1000;
@@ -302,10 +348,13 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     const sameGroup = shuffle(bank.cases.filter(x => x.system === c.system && x.group === c.group && x.answer !== c.answer).map(x => x.answer));
     const anyOther = shuffle([...bank.answers.values()].filter(a => a.key !== c.answer && a.system === c.system).map(a => a.key));
     const wrongs = [...new Set([...sameGroup, ...anyOther])];
+    const plan = [];
+    for (let k = 1; k <= Math.min(target, MAX_ATTEMPTS); k++) plan.push(k === target ? c.answer : wrongs[k - 1]);
+    s.botPlans.set(bot.id, plan);
     let at = 0;
-    for (let k = 1; k <= Math.min(target, MAX_ATTEMPTS); k++) {
+    for (let k = 1; k <= plan.length; k++) {
       at += prof.gapMs[0] + Math.random() * (prof.gapMs[1] - prof.gapMs[0]);
-      const key = k === target ? c.answer : wrongs[k - 1];
+      const key = plan[k - 1];
       s.botTimers.push(setTimeout(() => {
         if (lobby.cl !== s || s.phase !== 'playing' || !lobby.players.has(bot.id)) return;
         applyGuess(lobby, bot.id, key);
@@ -314,7 +363,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
   }
 
   /** key = an answer key, or null for a pass. Returns the outcome string. */
-  function applyGuess(lobby, playerId, key) {
+  function applyGuess(lobby, playerId, key, { quiet = false } = {}) {
     const s = lobby.cl;
     const r = s.runs.get(playerId);
     if (!r || r.solved || r.out) return 'done';
@@ -325,11 +374,9 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     r.guesses.push({ key, name: key ? nameOf(key) : null, correct, pass: !key });
     if (correct) { r.solved = true; r.doneAt = Date.now(); }
     else if (r.attempts >= MAX_ATTEMPTS) { r.out = true; r.doneAt = Date.now(); }
+    if (quiet) return correct ? 'correct' : 'wrong';
     io.to(lobby.id).emit('cl_progress', { players: progress(lobby) });
-    if (everyoneDone(lobby)) {
-      clearTimeout(s.timer);
-      s.timer = setTimeout(() => reveal(lobby), 900);
-    }
+    maybeEndEarly(lobby);
     return correct ? 'correct' : 'wrong';
   }
 
@@ -361,6 +408,40 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     g.reply({ ok: result === 'wrong', result: result === 'wrong' ? 'pass' : result, me: mine(g.s, socket.id) });
   }
 
+  /**
+   * cl_skip. While a case is open: give it up — the player is out (it counts
+   * as unsolved) and the whole ladder is shown. During the reveal: ready for
+   * the next case; it starts as soon as every human is ready.
+   */
+  function onSkip(socket, ack) {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    const lobby = lobbies.get(socket.lobbyId);
+    const s = lobby?.cl;
+    if (!lobby || !s || lobby.status !== 'clue_ladder' || !lobby.players.has(socket.id)) return reply({ ok: false });
+    if (s.phase === 'playing') {
+      const r = s.runs.get(socket.id);
+      if (!r || r.solved || r.out) return reply({ ok: false, reason: 'done', me: mine(s, socket.id) });
+      r.out = true;
+      r.skipped = true;
+      r.doneAt = Date.now();
+      io.to(lobby.id).emit('cl_progress', { players: progress(lobby) });
+      maybeEndEarly(lobby, 500);
+      return reply({ ok: true, result: 'skipped', me: mine(s, socket.id) });
+    }
+    if (s.phase === 'reveal') {
+      s.ready.add(socket.id);
+      const total = humans(lobby).length;
+      const count = humans(lobby).filter(p => s.ready.has(p.id)).length;
+      io.to(lobby.id).emit('cl_ready', { count, total });
+      if (count >= total) {
+        clearTimeout(s.timer);
+        s.timer = setTimeout(() => next(lobby), 250);
+      }
+      return reply({ ok: true, result: 'ready', count, total });
+    }
+    return reply({ ok: false, reason: 'closed' });
+  }
+
   function reveal(lobby) {
     const s = lobby.cl;
     if (!s || lobby.status !== 'clue_ladder' || s.phase !== 'playing') return;
@@ -386,6 +467,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
         id: p.id, username: p.username, isBot: Boolean(p.isBot),
         solved: r.solved, attempts, seconds: r.solved ? Math.round(ms / 100) / 10 : null,
         guesses: r.guesses.map(g => (g.pass ? '(next clue)' : g.name)),
+        skipped: r.skipped,
       });
     }
     results.sort((a, b) => a.attempts - b.attempts || (a.seconds ?? 1e9) - (b.seconds ?? 1e9));
@@ -400,7 +482,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       answerKey: c.answer,
       brief: bank.answers.get(c.answer)?.brief || null,
       index: s.idx + 1, total: s.queue.length,
-      answer: nameOf(c.answer), group: c.group, clues: c.clues,
+      answer: nameOf(c.answer), group: c.group, clues: c.clues, notes: c.notes || [],
       results, standings: standings(lobby),
       isLast: s.idx >= s.queue.length - 1, msLeft: REVEAL_MS,
     };
@@ -450,9 +532,16 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     }
     if (s.phase === 'playing') {
       io.to(lobby.id).emit('cl_progress', { players: progress(lobby) });
-      if (everyoneDone(lobby)) {
+      maybeEndEarly(lobby, 600);
+    }
+    if (s.phase === 'reveal') {
+      s.ready.delete(socketId);
+      const total = humans(lobby).length;
+      const count = humans(lobby).filter(p => s.ready.has(p.id)).length;
+      io.to(lobby.id).emit('cl_ready', { count, total });
+      if (total && count >= total) {
         clearTimeout(s.timer);
-        s.timer = setTimeout(() => reveal(lobby), 600);
+        s.timer = setTimeout(() => next(lobby), 250);
       }
     }
   }
@@ -470,7 +559,9 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     const s = lobby?.cl;
     if (!lobby || !s || !lobby.players.has(socket.id) || s.idx < 0) return;
     if (s.phase === 'reveal' && s.reveal) {
-      return socket.emit('cl_reveal', { ...s.reveal, msLeft: Math.max(0, REVEAL_MS - (Date.now() - s.revealAt)) });
+      socket.emit('cl_reveal', { ...s.reveal, msLeft: Math.max(0, REVEAL_MS - (Date.now() - s.revealAt)) });
+      const total = humans(lobby).length;
+      return socket.emit('cl_ready', { count: humans(lobby).filter(p => s.ready.has(p.id)).length, total });
     }
     if (s.phase === 'intro' || s.phase === 'playing') {
       socket.emit('cl_round', {
@@ -498,6 +589,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     });
     socket.on('cl_guess', (payload, ack) => onGuess(socket, payload, ack));
     socket.on('cl_pass', (_payload, ack) => onPass(socket, typeof _payload === 'function' ? _payload : ack));
+    socket.on('cl_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack));
     socket.on('cl_sync', () => sync(socket));
     // The player's own record of diseases had lately: { today, seen: { key: 'YYYY-MM-DD' } }.
     socket.on('cl_seen', (payload) => {
@@ -524,7 +616,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     MAX_PLAYERS, COUNT_CHOICES, SECOND_CHOICES, MAX_ATTEMPTS,
     sanitizeOptions, start, attach, onLeave, reset, catalog,
     // exported for tests
-    _applyGuess: applyGuess, _mine: mine,
+    _applyGuess: applyGuess, _mine: mine, _onSkip: onSkip,
   };
 };
 

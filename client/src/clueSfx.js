@@ -7,7 +7,8 @@ import { sfxBus } from './audio';
  * the app's volume and mute govern them. The palette is stationery: a
  * typewriter clatter when a clue prints, a rubber stamp when a guess is
  * wrong, a ticket tear for "Next clue", a desk bell and a rising ladder of
- * notes when you solve it, a soft clock tick in the last ten seconds.
+ * notes when you solve it, an alarm bell at twenty seconds and a soft clock
+ * tick in the last ten.
  *
  * Kept short and quiet — they fire many times a match.
  */
@@ -126,6 +127,20 @@ export const clueSfx = {
   tick: play((bus, even = false) => {
     hiss(bus, { dur: 0.015, peak: 0.07, freq: even ? 4200 : 3200, q: 6 });
     tone(bus, { freq: even ? 1400 : 1100, dur: 0.03, peak: 0.03, type: 'square' });
+  }),
+
+  /** Twenty seconds left: a two-ring alarm-clock bell, hard to miss but not harsh. */
+  warn: play((bus) => {
+    for (const at of [0, 0.22]) {
+      bell(bus, { at, freq: 1568, peak: 0.075, dur: 0.35 });
+      for (let i = 0; i < 4; i++) hiss(bus, { at: at + i * 0.03, dur: 0.02, peak: 0.04, freq: 5200, q: 4 });
+    }
+  }),
+
+  /** A highlighted finding is opened. */
+  note: play((bus) => {
+    hiss(bus, { dur: 0.08, peak: 0.035, type: 'highpass', freq: 2400, sweepTo: 5200, q: 0.7 });
+    tone(bus, { at: 0.02, freq: 1318, dur: 0.12, peak: 0.03 });
   }),
 
   /** The answer is revealed: a page turned and a stamp of approval. */

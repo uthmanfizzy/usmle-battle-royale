@@ -43,6 +43,17 @@ for (const c of bank.cases) per[c.group] = (per[c.group] || 0) + 1;
 console.log(`${bank.cases.length} cases (${bank.cases.filter(c => c.hy).length} HY), ${bank.answers.size} diagnoses`);
 for (const s of bank.SYSTEMS) console.log(`  ${s.name}: ${s.cases} cases, ${s.hyCases} HY`);
 console.log(Object.entries(per).map(([g, n]) => `${g} ${n}`).join(' · '));
+// "Why" notes (bank/why.js): coverage, and none may name its own case's answer.
+const noted = bank.cases.filter(c => c.notes.some(n => n.length)).length;
+console.log(`why-notes: ${bank.WHY.length} findings; ${noted}/${bank.cases.length} cases have at least one highlighted finding`);
+for (const c of bank.cases) {
+  const a = bank.answers.get(c.answer);
+  for (const n of c.notes.flat()) {
+    const t = ` ${bank.norm(n.title + ' ' + n.why)} `;
+    for (const al of a.aliases) if (al.length >= 4 && t.includes(` ${al} `)) problems.push(`${c.id}: note "${n.title}" names its answer "${al}"`);
+  }
+}
+
 if (problems.length) {
   console.log(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
   process.exit(1);
