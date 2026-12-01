@@ -9,13 +9,18 @@ export default [
   {
     id: 'uwc_np074', src: 'NP-074', chapter: 'uwc-np-aki', tag: 'Prerenal azotaemia',
     ask: 'Most likely diagnosis?',
-    s: 'A 78-year-old woman, discharged 5 days ago after pyelonephritis (E. coli, now on levofloxacin), has had **nausea and poor appetite since discharge**; fever and urinary symptoms are gone. BP 116/68, HR 92. Na 144, K 3.6, **BUN 44, creatinine 1.7**. **Bland urinalysis**; **urine Na 10**. Kidney function was normal at discharge.',
+    s: 'A 78-year-old woman, discharged 5 days ago after pyelonephritis (E. coli, now on levofloxacin), has had **nausea and poor appetite since discharge**; fever and urinary symptoms are gone. BP 116/68, HR 92. Kidney function was normal at discharge.',
     w: {
       'nausea and poor appetite since discharge': 'Eating and drinking little leads to volume depletion.',
-      'BUN 44, creatinine 1.7': 'A BUN:creatinine ratio over 20 suggests reduced kidney perfusion.',
-      'Bland urinalysis': 'No casts or cells argues against tubular or glomerular damage.',
-      'urine Na 10': 'A kidney holding on to sodium is responding to low perfusion.',
     },
+    labs: [
+      ['Sodium', 144],
+      ['Potassium', 3.6],
+      ['BUN', 44, null, 'A BUN:creatinine ratio over 20 suggests reduced kidney perfusion.'],
+      ['Creatinine', 1.7],
+      ['Urinalysis', 'Bland', 'normal', 'No casts or cells argues against tubular or glomerular damage.'],
+      ['Urine sodium', 10, 'low', 'A kidney holding on to sodium is responding to low perfusion.'],
+    ],
     a: 'Prerenal azotaemia',
     wrong: {
       'Acute tubular necrosis': 'ATN has urine Na above 40, FENa above 2% and muddy brown casts.',
@@ -36,12 +41,15 @@ export default [
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
     ask: 'Most likely cause of his condition?',
-    s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Bibasilar crackles. **Only 100 mL of urine in 6 hours**. **BUN 20 to 35, creatinine 1.3 to 2.5**. Urine microscopy is shown.',
+    s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Bibasilar crackles. **Only 100 mL of urine in 6 hours**. Urine microscopy is shown.',
     w: {
       'CABG yesterday': 'Cardiac surgery with bypass can briefly cut kidney blood flow.',
       'Only 100 mL of urine in 6 hours': 'Oliguria after surgery despite fluids points to tubular injury.',
-      'BUN 20 to 35, creatinine 1.3 to 2.5': 'A BUN:creatinine ratio under 20 fits intrinsic kidney injury rather than prerenal.',
     },
+    labs: [
+      ['BUN', '20 → 35', null, 'A BUN:creatinine ratio under 20 fits intrinsic kidney injury rather than prerenal.'],
+      ['Creatinine', '1.3 → 2.5'],
+    ],
     a: 'Tubular cell death from ischaemia',
     wrong: {
       'Immune complex glomerulonephritis': 'GN gives RBC casts and proteinuria, not muddy brown casts.',
@@ -62,12 +70,14 @@ export default [
   {
     id: 'uwc_np118', src: 'NP-118', chapter: 'uwc-np-aki', tag: 'ATN: vulnerable segments',
     ask: 'Underlying cause of his acute kidney injury?',
-    s: 'A 72-year-old man has 3 days of fever, cough and confusion. **Temp 38.9 C, BP 70/50**, HR 112. Right lower lobe pneumonia; ICU, IV fluids and antibiotics. His **urine output stays low**, and on day 3 **creatinine is 3.6** (2.2 on admission).',
+    s: 'A 72-year-old man has 3 days of fever, cough and confusion. **Temp 38.9 C, BP 70/50**, HR 112. Right lower lobe pneumonia; ICU, IV fluids and antibiotics. His **urine output stays low** over the next 3 days.',
     w: {
       'Temp 38.9 C, BP 70/50': 'Septic shock cuts kidney blood flow.',
       'urine output stays low': 'Oliguria despite fluids means the tubules are injured.',
-      'creatinine is 3.6': 'Rising creatinine after shock fits ischemic tubular necrosis.',
     },
+    labs: [
+      ['Creatinine', '2.2 → 3.6 (day 3)', null, 'Rising creatinine after shock fits ischemic tubular necrosis.'],
+    ],
     a: 'Proximal straight tubule and thick ascending limb in the outer medulla',
     wrong: {
       'Glomeruli in the outer cortex': 'Glomeruli are relatively spared in ATN.',
@@ -87,11 +97,14 @@ export default [
   {
     id: 'uwc_np054', src: 'NP-054', chapter: 'uwc-np-aki', tag: 'Contrast nephropathy',
     ask: 'Most likely kidney finding?',
-    s: 'A 62-year-old man was admitted 3 days ago with chest pain and a raised troponin without ST elevation. **Cardiac catheterization with contrast dye** showed 3-vessel disease; he awaits bypass. Today **BUN and creatinine are raised**. His BP has stayed normal.',
+    s: 'A 62-year-old man was admitted 3 days ago with chest pain and a raised troponin without ST elevation. **Cardiac catheterization with contrast dye** showed 3-vessel disease; he awaits bypass. His BP has stayed normal. Today\'s labs are below.',
     w: {
       'Cardiac catheterization with contrast dye': 'Iodinated contrast constricts renal vessels and is directly toxic to tubular cells.',
-      'BUN and creatinine are raised': 'A creatinine rise within days of contrast, with stable vitals, is contrast-induced kidney injury.',
     },
+    labs: [
+      ['BUN', 'Raised', 'high'],
+      ['Creatinine', 'Raised', 'high', 'A creatinine rise within days of contrast, with stable vitals, is contrast-induced kidney injury.'],
+    ],
     a: 'Proximal tubular cell necrosis',
     wrong: {
       'Cholesterol emboli in arterioles': 'Atheroembolism after catheterisation causes livedo, blue toes and eosinophilia over weeks.',
@@ -111,12 +124,19 @@ export default [
   {
     id: 'uwc_np076', src: 'NP-076', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
     ask: 'Cause of the dark urine?',
-    s: 'A 30-year-old man with amphetamine abuse is admitted after **repeated, prolonged tonic-clonic seizures**. At 24 hours his urine output falls. BP 140/90. Bibasilar crackles, mild leg edema. BUN 40, creatinine 4.2, **K 6.4**. **Urine: protein 2+, blood 3+, no RBCs or WBCs**.',
+    s: 'A 30-year-old man with amphetamine abuse is admitted after **repeated, prolonged tonic-clonic seizures**. At 24 hours his urine output falls. BP 140/90. Bibasilar crackles, mild leg edema.',
     w: {
       'repeated, prolonged tonic-clonic seizures': 'Prolonged seizures break down muscle (rhabdomyolysis).',
-      'K 6.4': 'Damaged muscle releases potassium.',
-      'Urine: protein 2+, blood 3+, no RBCs or WBCs': 'A positive dipstick for blood with no red cells means myoglobin.',
     },
+    labs: [
+      ['BUN', 40],
+      ['Creatinine', 4.2],
+      ['Potassium', 6.4, null, 'Damaged muscle releases potassium.'],
+      ['Urine dipstick protein', '2+', 'high'],
+      ['Urine dipstick blood', '3+', 'high', 'A positive dipstick for blood with no red cells means myoglobin.'],
+      ['Urine RBCs', 'None', 'normal'],
+      ['Urine WBCs', 'None', 'normal'],
+    ],
     a: 'Myoglobin injuring the tubules',
     wrong: {
       'Glomerulonephritis': 'GN shows red cells and RBC casts on microscopy.',
@@ -137,13 +157,17 @@ export default [
   {
     id: 'uwc_np233', src: 'NP-233', chapter: 'uwc-np-aki', tag: 'Aminoglycoside ATN',
     ask: 'What would kidney histology most likely show?',
-    s: 'A 65-year-old woman gets **gentamicin** for a resistant abdominal infection. After a week her **urine output falls and creatinine is 2.3** (normal before). Urine: protein 1+, **granular casts**. **FENa above 2%**.',
+    s: 'A 65-year-old woman gets **gentamicin** for a resistant abdominal infection. After a week her **urine output falls**.',
     w: {
       'gentamicin': 'Aminoglycosides are toxic to proximal tubule cells.',
-      'urine output falls and creatinine is 2.3': 'Acute kidney injury after a week of a nephrotoxin.',
-      'granular casts': 'Shed tubular cells form muddy brown casts.',
-      'FENa above 2%': 'Damaged tubules cannot reabsorb sodium.',
+      'urine output falls': 'Oliguria after a week of a nephrotoxin means acute kidney injury.',
     },
+    labs: [
+      ['Creatinine', 'Normal → 2.3'],
+      ['Urine dipstick protein', '1+', 'high'],
+      ['Urine casts', 'Granular', 'high', 'Shed tubular cells form muddy brown casts.'],
+      ['FENa', '> 2%', 'high', 'Damaged tubules cannot reabsorb sodium.'],
+    ],
     a: 'Focal necrosis of proximal tubular epithelium',
     wrong: {
       'Interstitial eosinophils and granulomas': 'That is drug-induced interstitial nephritis.',
@@ -188,14 +212,16 @@ export default [
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
     ask: 'Most likely cause of his kidney problem?',
-    s: 'A 65-year-old man has 2 days of **rash and low-grade fever**. Recently diagnosed with gout, he has taken **indomethacin for 10 days**. Temp 38.1 C. **Widespread maculopapular rash**. **Creatinine 2.3** (1.1 two weeks ago). **Urine: many WBCs**.',
+    s: 'A 65-year-old man has 2 days of **rash and low-grade fever**. Recently diagnosed with gout, he has taken **indomethacin for 10 days**. Temp 38.1 C. **Widespread maculopapular rash**.',
     w: {
       'rash and low-grade fever': 'Fever and rash after a new drug suggest a drug hypersensitivity reaction.',
       'indomethacin for 10 days': 'NSAIDs are a classic trigger of drug-induced kidney inflammation.',
       'Widespread maculopapular rash': 'A drug rash points to an allergic, T-cell reaction.',
-      'Creatinine 2.3': 'Kidney function has fallen since the drug was started.',
-      'Urine: many WBCs': 'White cells without infection signs point to inflammation in the kidney tissue.',
     },
+    labs: [
+      ['Creatinine', '1.1 (2 weeks ago) → 2.3', null, 'Kidney function has fallen since the drug was started.'],
+      ['Urine WBCs', 'Many', 'high', 'White cells without infection signs point to inflammation in the kidney tissue.'],
+    ],
     a: 'Acute interstitial nephritis',
     wrong: {
       'Acute pyelonephritis': 'Pyelonephritis has positive cultures, flank pain and no rash.',
@@ -289,13 +315,16 @@ export default [
   {
     id: 'uwc_np230', src: 'NP-230', chapter: 'uwc-np-aki', tag: 'Analgesic nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 64-year-old man has had back pain for 8 years and takes **several over-the-counter painkillers**, now daily naproxen. BP 135/70; trace leg edema. **Creatinine 2.0**. Urine: protein 1+, **3 to 4 WBC/hpf**. Ultrasound: **shrunken, irregular kidneys with papillary calcifications**.',
+    s: 'A 64-year-old man has had back pain for 8 years and takes **several over-the-counter painkillers**, now daily naproxen. BP 135/70; trace leg edema. Ultrasound: **shrunken, irregular kidneys with papillary calcifications**.',
     w: {
       'several over-the-counter painkillers': 'Years of analgesic use injure the papillae and interstitium.',
-      'Creatinine 2.0': 'Slowly declining kidney function.',
-      '3 to 4 WBC/hpf': 'Sterile pyuria points to interstitial inflammation.',
       'shrunken, irregular kidneys with papillary calcifications': 'Scarred kidneys with calcified papillae follow years of analgesic injury.',
     },
+    labs: [
+      ['Creatinine', 2, null, 'Slowly declining kidney function.'],
+      ['Urine dipstick protein', '1+', 'high'],
+      ['Urine WBCs', '3 to 4', null, 'Sterile pyuria points to interstitial inflammation.'],
+    ],
     a: 'Chronic interstitial nephritis from analgesics',
     wrong: {
       'Diabetic nephropathy': 'Diabetic kidneys are normal or large with heavy proteinuria.',
@@ -442,13 +471,16 @@ export default [
   {
     id: 'uwc_np089', src: 'NP-089', chapter: 'uwc-np-stones', tag: 'Hyperparathyroid stones',
     ask: 'Most likely cause of her current condition?',
-    s: 'A 44-year-old woman has 4 hours of **sudden severe right lower abdominal pain**, nausea, vomiting and **hematuria**. A **similar episode a year ago** settled in hours. BP 140/90, HR 102. Mild deep RLQ tenderness. **Calcium 11, phosphorus 2.5**.',
+    s: 'A 44-year-old woman has 4 hours of **sudden severe right lower abdominal pain**, nausea, vomiting and **hematuria**. A **similar episode a year ago** settled in hours. BP 140/90, HR 102. Mild deep RLQ tenderness.',
     w: {
       'sudden severe right lower abdominal pain': 'Colicky pain along the ureter is typical of a passing stone.',
       'hematuria': 'A stone scraping the ureter causes bleeding.',
       'similar episode a year ago': 'Recurrent attacks point to an ongoing stone-forming tendency.',
-      'Calcium 11, phosphorus 2.5': 'High calcium with low phosphate suggests hyperparathyroidism, which causes calcium stones.',
     },
+    labs: [
+      ['Calcium', 11, null, 'High calcium with low phosphate suggests hyperparathyroidism, which causes calcium stones.'],
+      ['Phosphate', 2.5],
+    ],
     a: 'Calcium stone in the ureter',
     wrong: {
       'Acute pyelonephritis': 'Pyelonephritis gives fever and constant flank pain, not colic with high calcium.',
@@ -545,7 +577,7 @@ export default [
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
     ask: 'What explains her urinary symptoms?',
-    s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**. Glucose 160. Urine: no blood or bacteria, 3 to 4 WBC/hpf.',
+    s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**.',
     w: {
       'frequent urination since a multiple sclerosis flare': 'MS lesions can remove the brain\'s inhibition of the bladder.',
       'leaked small amounts while trying to reach the bathroom': 'Leaking on the way after an urge is urge incontinence.',
@@ -553,6 +585,12 @@ export default [
       'Brisk reflexes and increased leg tone': 'Upper motor neuron signs: the lesion is above the sacral bladder center.',
       'Post-void residual low': 'The bladder empties, so this is not retention with overflow.',
     },
+    labs: [
+      ['Glucose (random)', 160],
+      ['Urine dipstick blood', 'Negative', 'normal'],
+      ['Urine bacteria', 'None', 'normal'],
+      ['Urine WBCs', '3 to 4', 'normal'],
+    ],
     a: 'Uninhibited detrusor contractions',
     wrong: {
       'Urethral sphincter weakness': 'Sphincter weakness causes leak with coughing, not urgency.',

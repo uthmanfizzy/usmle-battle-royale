@@ -64,6 +64,8 @@ const reducedBySystem = () => {
 export const UWC_DEFAULTS = {
   look: 'arcade',
   confidence: true,   // ask "sure / unsure" before answering
+  labFlags: false,    // lab table: show high / low / normal
+  labRanges: false,   // lab table: show the normal range beside each value
   theme: 'system',
   font: 'sans',
   fontSize: 18,       // px, stem and explanation text
@@ -123,6 +125,63 @@ function Seg({ value, options, onPick, label }) {
           onClick={() => onPick(o.id)}
         >{o.label}</button>
       ))}
+    </div>
+  );
+}
+
+// The case's lab values as a table under the stem. Two switches, remembered
+// on this device: show each value's high / low / normal flag, and show the
+// normal range so the student can judge it themselves. Rows that carry a
+// clue note are marked when Hints are on, and open their note once answered.
+const FLAG_TEXT = { high: '↑ High', low: '↓ Low', normal: 'Normal' };
+export function UwcLabTable({ rows, showFlags, showRanges, onFlags, onRanges, live, hints }) {
+  const [open, setOpen] = useState(null);
+  if (!rows?.length) return null;
+  return (
+    <div className={`uwc-labt${showFlags ? ' has-flags' : ''}${showRanges ? ' has-ranges' : ''}`}>
+      <div className="uwc-labt-head">
+        <b>🧪 Labs</b>
+        <div className="uwc-labt-switches">
+          <button type="button" className={`uwc-labt-sw${showFlags ? ' is-on' : ''}`} aria-pressed={showFlags} onClick={onFlags} title="Show whether each value is high, low or normal">↑↓ High / low</button>
+          <button type="button" className={`uwc-labt-sw${showRanges ? ' is-on' : ''}`} aria-pressed={showRanges} onClick={onRanges} title="Show the normal range beside each value">📏 Normal range</button>
+        </div>
+      </div>
+      <div className="uwc-labt-scroll"><table>
+        <thead>
+          <tr>
+            <th scope="col">Test</th>
+            <th scope="col">Result</th>
+            {showFlags && <th scope="col">Flag</th>}
+            {showRanges && <th scope="col" className="uwc-labt-rcol">Normal</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => {
+            const canOpen = live && r.note;
+            return [
+              <tr
+                key={`${r.name}-${i}`}
+                className={`${r.note && (hints || live) ? 'is-clue' : ''}${canOpen ? ' can-open' : ''}${open === i ? ' is-open' : ''}`}
+                onClick={canOpen ? () => setOpen(open === i ? null : i) : undefined}
+                tabIndex={canOpen ? 0 : undefined}
+                onKeyDown={canOpen ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(open === i ? null : i); } } : undefined}
+                aria-expanded={canOpen ? open === i : undefined}
+              >
+                <th scope="row">{r.name}{canOpen && <span className="uwc-labt-q" aria-hidden="true">?</span>}</th>
+                <td className="uwc-labt-val">{r.value}{r.unit && /\d$/.test(String(r.value)) ? <small> {r.unit}</small> : null}{showRanges && <small className="uwc-labt-sub">Normal {r.range}{r.unit && !r.ctx ? ` ${r.unit}` : ''}</small>}</td>
+                {showFlags && <td><span className={`uwc-labt-flag is-${r.flag || 'none'}`}>{FLAG_TEXT[r.flag] || '—'}</span></td>}
+                {showRanges && <td className="uwc-labt-range uwc-labt-rcol">{r.range}{r.unit && !r.ctx ? ` ${r.unit}` : ''}</td>}
+              </tr>,
+              open === i && (
+                <tr key={`${r.name}-${i}-note`} className="uwc-labt-note">
+                  <td colSpan={2 + (showFlags ? 1 : 0) + (showRanges ? 1 : 0)}>💡 {r.note}</td>
+                </tr>
+              ),
+            ];
+          })}
+        </tbody>
+      </table></div>
+      {live && rows.some(r => r.note) && <small className="uwc-labt-tip">Tap a marked row to see why it matters.</small>}
     </div>
   );
 }

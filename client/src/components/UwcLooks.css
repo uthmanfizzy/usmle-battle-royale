@@ -214,3 +214,42 @@
   .uwc-looks { gap: 8px; }
 }
 .uwc-hints-btn.is-on { background: var(--hq-cyan); border-color: var(--hq-cyan); color: #04121a; }
+
+/* ── Lab table under the stem ──────────────────────────────────────────── */
+.uwc-labt { margin: 0 0 var(--uwc-gap, 14px); border: 1px solid var(--hq-line); border-radius: 14px; overflow: hidden; background: rgba(var(--hq-deep-rgb), 0.45); }
+.uwc-labt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--hq-line); }
+.uwc-labt-head b { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hq-dim); }
+.uwc-labt-switches { display: flex; flex-wrap: wrap; gap: 6px; }
+.uwc-labt-sw {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--hq-line); background: transparent;
+  color: var(--hq-dim); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
+.uwc-labt-sw.is-on { background: rgba(var(--hq-cyan-rgb), 0.16); border-color: var(--hq-cyan); color: var(--hq-text); }
+.uwc-labt table { width: 100%; border-collapse: collapse; font-family: var(--uwc-font); font-size: calc(var(--uwc-size, 18px) * 0.86); }
+.uwc-labt thead th { padding: 6px 12px; text-align: left; font-family: inherit; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--hq-dim); }
+.uwc-labt tbody th, .uwc-labt tbody td { padding: 7px 12px; border-top: 1px solid var(--hq-line); text-align: left; vertical-align: top; }
+.uwc-labt tbody th { font-weight: 600; color: var(--hq-text-2); width: 40%; }
+.uwc-labt-val { font-weight: 800; color: var(--hq-text); font-variant-numeric: tabular-nums; }
+.uwc-labt-val small { font-weight: 600; color: var(--hq-dim); font-size: 0.82em; }
+.uwc-labt-range { color: var(--hq-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.uwc-labt-flag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.85em; font-weight: 800; white-space: nowrap; }
+.uwc-labt-flag.is-high { background: rgba(220, 70, 80, 0.14); color: var(--hq-bad); }
+.uwc-labt-flag.is-low { background: rgba(70, 130, 220, 0.16); color: #5b8fe0; }
+.uwc-labt-flag.is-normal { background: rgba(40, 160, 90, 0.14); color: var(--hq-good); }
+.uwc-labt-flag.is-none { color: var(--hq-dim); }
+.uwc-labt tr.is-clue th { color: var(--hq-text); font-weight: 800; box-shadow: inset 3px 0 0 var(--hq-cyan); }
+.uwc-labt tr.can-open { cursor: pointer; }
+.uwc-labt tr.can-open:hover, .uwc-labt tr.is-open { background: rgba(var(--hq-cyan-rgb), 0.08); }
+.uwc-labt-q { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; font-size: 0.65rem; font-weight: 900; background: rgba(var(--hq-cyan-rgb), 0.18); color: var(--hq-cyan); vertical-align: 1px; }
+.uwc-labt-note td { padding: 8px 12px 10px; color: var(--hq-text-2); font-size: 0.95em; line-height: 1.5; background: rgba(var(--hq-cyan-rgb), 0.06); border-top: 0; }
+.uwc-labt-tip { display: block; padding: 7px 12px; border-top: 1px solid var(--hq-line); color: var(--hq-dim); font-size: 0.76rem; }
+.uwc-labt-scroll { overflow-x: auto; }
+.uwc-labt-sub { display: none; margin-top: 2px; font-weight: 600; color: var(--hq-dim); font-size: 0.8em; }
+@media (max-width: 520px) {
+  .uwc-labt-rcol { display: none; }
+  .uwc-labt-sub { display: block; }
+  .uwc-labt table { font-size: calc(var(--uwc-size, 18px) * 0.8); }
+  .uwc-labt tbody th, .uwc-labt tbody td, .uwc-labt thead th { padding-left: 8px; padding-right: 8px; }
+  .uwc-labt tbody th { width: auto; }
+  .uwc-labt-range { white-space: normal; }
+}

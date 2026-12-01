@@ -8,12 +8,14 @@ export default [
   {
     id: 'uwc_np041', src: 'NP-041', chapter: 'uwc-np-phys', tag: 'ACE inhibitor labs',
     ask: 'Which drug explains the change in kidney function?',
-    s: 'A 59-year-old man treated for high cholesterol, diabetes and hypertension started a **new medication 3 weeks ago**. **Potassium has risen from 4.8 to 5.2** and **creatinine from 1.2 to 1.6**.',
+    s: 'A 59-year-old man treated for high cholesterol, diabetes and hypertension started a **new medication 3 weeks ago**. His labs before and after are below.',
     w: {
       'new medication 3 weeks ago': 'The timing ties the lab changes to the new drug.',
-      'Potassium has risen from 4.8 to 5.2': 'Less angiotensin II means less aldosterone, so potassium is retained.',
-      'creatinine from 1.2 to 1.6': 'A small creatinine rise follows dilation of the efferent arteriole; it is expected, not toxic.',
     },
+    labs: [
+      ['Potassium', '4.8 → 5.2', null, 'Less angiotensin II means less aldosterone, so potassium is retained.'],
+      ['Creatinine', '1.2 → 1.6', null, 'A small creatinine rise follows dilation of the efferent arteriole; it is expected, not toxic.'],
+    ],
     a: 'Lisinopril',
     wrong: {
       'Hydrochlorothiazide': 'Thiazides lower potassium, but his potassium went up.',
@@ -241,13 +243,15 @@ export default [
   {
     id: 'uwc_np188', src: 'NP-188', chapter: 'uwc-np-phys', tag: 'Primary aldosteronism drug',
     ask: 'Which medicine was most likely prescribed?',
-    s: 'A healthy 30-year-old man has months of tiredness, muscle weakness and headaches. **BP 180/110**. **Low potassium** and **markedly low plasma renin activity**. CT: **right adrenal mass**. After a new medicine, BP is 130/70.',
+    s: 'A healthy 30-year-old man has months of tiredness, muscle weakness and headaches. **BP 180/110**. CT: **right adrenal mass**. After a new medicine, BP is 130/70.',
     w: {
       'BP 180/110': 'Severe hypertension in a young man suggests a secondary cause.',
-      'Low potassium': 'Excess aldosterone wastes potassium.',
-      'markedly low plasma renin activity': 'Aldosterone made independently of renin: primary hyperaldosteronism.',
       'right adrenal mass': 'An aldosterone-producing adenoma (Conn syndrome).',
     },
+    labs: [
+      ['Potassium', 'Low', 'low', 'Excess aldosterone wastes potassium.'],
+      ['Plasma renin activity', 'Markedly low', 'low', 'Aldosterone made independently of renin: primary hyperaldosteronism.'],
+    ],
     a: 'Spironolactone',
     wrong: {
       'Captopril': 'Renin is already suppressed, so blocking angiotensin II formation does little.',
@@ -346,12 +350,17 @@ export default [
   {
     id: 'uwc_np062', src: 'NP-062', chapter: 'uwc-np-phys', tag: 'Kidney in heart failure',
     ask: 'Compared with normal, which is most likely present?',
-    s: 'A 44-year-old man has fatigue and lethargy, with 2 weeks of worsening exertional dyspnea after a respiratory illness a month ago. **BP 100/70**, HR 95. **Displaced apical impulse, S3 and bibasilar crackles**. **Cold hands and feet**, 1+ leg swelling. BUN 45, creatinine 1.8. Urine microscopy bland.',
+    s: 'A 44-year-old man has fatigue and lethargy, with 2 weeks of worsening exertional dyspnea after a respiratory illness a month ago. **BP 100/70**, HR 95. **Displaced apical impulse, S3 and bibasilar crackles**. **Cold hands and feet**, 1+ leg swelling.',
     w: {
       'BP 100/70': 'A low-normal pressure with heart failure means poor forward flow.',
       'Displaced apical impulse, S3 and bibasilar crackles': 'A dilated, failing left ventricle, likely viral myocarditis.',
       'Cold hands and feet': 'Low cardiac output: the body is vasoconstricting and the kidney senses low perfusion.',
     },
+    labs: [
+      ['BUN', 45],
+      ['Creatinine', 1.8],
+      ['Urinalysis', 'Bland microscopy', 'normal'],
+    ],
     a: 'More proximal sodium reabsorption',
     wrong: {
       'Less distal sodium reabsorption': 'Aldosterone is high, so distal sodium reabsorption increases.',
@@ -871,13 +880,16 @@ export default [
   {
     id: 'uwc_np124', src: 'NP-124', chapter: 'uwc-np-stones', tag: 'BPH and UTI',
     ask: 'His condition carries an increased risk of what?',
-    s: 'A 68-year-old man has lower abdominal pain and nausea and **has not urinated in over 24 hours**. For a year he has had **hesitancy and incomplete emptying**. BP 150/90. Tender, full suprapubic area. **Enlarged, smooth prostate**. Creatinine 2.6. A catheter **drains 800 mL**; next day creatinine improves.',
+    s: 'A 68-year-old man has lower abdominal pain and nausea and **has not urinated in over 24 hours**. For a year he has had **hesitancy and incomplete emptying**. BP 150/90. Tender, full suprapubic area. **Enlarged, smooth prostate**. A catheter **drains 800 mL**, and the next day his creatinine improves.',
     w: {
       'has not urinated in over 24 hours': 'Acute urinary retention: the bladder cannot empty.',
       'hesitancy and incomplete emptying': 'Chronic outlet obstruction leaves stagnant urine in the bladder.',
       'Enlarged, smooth prostate': 'Benign prostatic hyperplasia blocks the outlet.',
       'drains 800 mL': 'A large retained volume confirms obstruction; urinary stasis invites bacteria.',
     },
+    labs: [
+      ['Creatinine', 2.6],
+    ],
     a: 'Urinary tract infection',
     wrong: {
       'Bladder cancer': 'BPH does not cause bladder cancer.',
@@ -924,12 +936,17 @@ export default [
   {
     id: 'uwc_np144', src: 'NP-144', chapter: 'uwc-np-stones', tag: 'BPH haematuria',
     ask: 'Most likely cause of the blood in his urine?',
-    s: 'A 58-year-old man has a year of **hesitancy, weak stream and nocturia**. **Smooth, enlarged, non-tender prostate**; PSA normal. Urine: 20 to 30 RBC/hpf, no casts. Cystoscopy: **bladder wall trabeculations** with normal lining.',
+    s: 'A 58-year-old man has a year of **hesitancy, weak stream and nocturia**. **Smooth, enlarged, non-tender prostate**. Cystoscopy: **bladder wall trabeculations** with normal lining.',
     w: {
       'hesitancy, weak stream and nocturia': 'Lower urinary tract symptoms of an enlarged prostate.',
       'Smooth, enlarged, non-tender prostate': 'Benign prostatic hyperplasia grows new, fragile surface vessels.',
       'bladder wall trabeculations': 'The bladder muscle thickens from pushing against the obstruction.',
     },
+    labs: [
+      ['PSA', 'Normal', 'normal'],
+      ['Urine RBCs', '20 to 30', 'high'],
+      ['Urine casts', 'None', 'normal'],
+    ],
     a: 'Fragile new vessels in the enlarged prostate',
     wrong: {
       'Bladder cancer': 'His cystoscopy shows a normal bladder lining.',
@@ -1048,13 +1065,16 @@ export default [
   {
     id: 'uwc_np193', src: 'NP-193', chapter: 'uwc-np-stones', tag: 'Postrenal AKI',
     ask: 'Most likely cause of his kidney dysfunction?',
-    s: 'A 76-year-old man has pain in both flanks, nausea and **no urine for 24 hours**. Diet-controlled diabetes, knee arthritis, occasional naproxen. **Suprapubic fullness** and mild **tenderness at both CVAs**. **BUN 32, creatinine 2.6** (normal 4 weeks ago).',
+    s: 'A 76-year-old man has pain in both flanks, nausea and **no urine for 24 hours**. Diet-controlled diabetes, knee arthritis, occasional naproxen. **Suprapubic fullness** and mild **tenderness at both CVAs**.',
     w: {
       'no urine for 24 hours': 'Anuria suggests complete obstruction.',
       'Suprapubic fullness': 'A full bladder that cannot empty.',
       'tenderness at both CVAs': 'Both kidneys are distended by back pressure.',
-      'BUN 32, creatinine 2.6': 'Postrenal kidney injury from bladder outlet obstruction.',
     },
+    labs: [
+      ['BUN', 'Normal → 32', null, 'Postrenal kidney injury from bladder outlet obstruction.'],
+      ['Creatinine', 'Normal → 2.6'],
+    ],
     a: 'Urethral compression (BPH)',
     wrong: {
       'Interstitial nephritis': 'Interstitial nephritis causes white cells in the urine, not a full bladder.',

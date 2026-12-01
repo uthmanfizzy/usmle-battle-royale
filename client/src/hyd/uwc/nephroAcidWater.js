@@ -8,12 +8,20 @@ export default [
   {
     id: 'uwc_np009', src: 'NP-009', chapter: 'uwc-np-ab', tag: 'Renal ammoniagenesis',
     ask: 'Which amino acid matters most for his acid excretion?',
-    s: 'A 68-year-old man with CAD (CABG 2 years ago) has 2 days of abdominal pain and nausea. HR 120, BP 105/65; mildly tender abdomen, reduced bowel sounds. **ECG: no P waves, irregular rhythm**. **CT: thick colon wall that does not enhance**. Na 142, Cl 104, HCO3 12; pH 7.25, PaCO2 29, **lactate 5.6**. Urine is acidic.',
+    s: 'A 68-year-old man with CAD (CABG 2 years ago) has 2 days of abdominal pain and nausea. HR 120, BP 105/65; mildly tender abdomen, reduced bowel sounds. **ECG: no P waves, irregular rhythm**. **CT: thick colon wall that does not enhance**.',
     w: {
       'ECG: no P waves, irregular rhythm': 'Atrial fibrillation throws emboli to the mesenteric arteries.',
       'CT: thick colon wall that does not enhance': 'A bowel wall that takes up no contrast has lost its blood supply: ischemic bowel.',
-      'lactate 5.6': 'Ischemic gut makes lactic acid; the kidney excretes the acid load mostly as ammonium made from glutamine.',
     },
+    labs: [
+      ['Sodium', 142],
+      ['Chloride', 104],
+      ['Bicarbonate', 12],
+      ['pH', 7.25],
+      ['PaCO2', 29],
+      ['Lactate', 5.6, null, 'Ischemic gut makes lactic acid; the kidney excretes the acid load mostly as ammonium made from glutamine.'],
+      ['Urine pH', 'Acidic', 'low'],
+    ],
     a: 'Glutamine',
     wrong: {
       'Alanine': 'Alanine feeds hepatic gluconeogenesis, not renal ammonia production.',
@@ -33,14 +41,19 @@ export default [
   {
     id: 'uwc_np023', src: 'NP-023', chapter: 'uwc-np-ab', tag: 'Proximal RTA (Fanconi)',
     ask: 'Which structure and function are defective?',
-    s: 'A 2-year-old boy has not gained weight in 6 months (60th to 10th percentile) and has **urinated over 10 times a day** for months. **Frontal bossing**. **Glucosuria with normal blood glucose**, **low phosphate**, low potassium and a **normal anion gap metabolic acidosis**.',
+    s: 'A 2-year-old boy has not gained weight in 6 months (60th to 10th percentile) and has **urinated over 10 times a day** for months. **Frontal bossing**.',
     w: {
       'urinated over 10 times a day': 'Solute lost in the urine drags water with it, causing polyuria.',
       'Frontal bossing': 'Phosphate wasting causes rickets, with a bulging forehead.',
-      'Glucosuria with normal blood glucose': 'Glucose spills at normal blood levels, so tubular reabsorption has failed.',
-      'low phosphate': 'The proximal tubule reabsorbs most filtered phosphate; its failure wastes it (Fanconi syndrome).',
-      'normal anion gap metabolic acidosis': 'Bicarbonate not reclaimed by the tubule is lost in urine: a hyperchloremic acidosis.',
     },
+    labs: [
+      ['Urine glucose', 'Positive', 'high', 'Glucose spills at normal blood levels, so tubular reabsorption has failed.'],
+      ['Glucose (random)', 'Normal', 'normal'],
+      ['Phosphate', 'Low', 'low', 'The proximal tubule reabsorbs most filtered phosphate; its failure wastes it (Fanconi syndrome).'],
+      ['Potassium', 'Low', 'low'],
+      ['Bicarbonate', 'Low', 'low', 'Bicarbonate not reclaimed by the tubule is lost in urine: a hyperchloremic acidosis.'],
+      ['Anion gap', 'Normal', 'normal'],
+    ],
     a: 'Proximal tubule reabsorption',
     wrong: {
       'Alpha-intercalated cell H+ secretion': 'Distal RTA does not waste glucose or phosphate.',
@@ -61,12 +74,16 @@ export default [
   {
     id: 'uwc_np236', src: 'NP-236', chapter: 'uwc-np-ab', tag: 'Distal (type 1) RTA',
     ask: 'What best explains these findings?',
-    s: 'A 56-year-old woman with **Sjogren syndrome** has generalized muscle weakness and cramps. **Low potassium, low bicarbonate, normal anion gap** and **low urinary ammonium excretion**.',
+    s: 'A 56-year-old woman with **Sjogren syndrome** has generalized muscle weakness and cramps.',
     w: {
       'Sjogren syndrome': 'Sjogren syndrome can cause autoimmune damage to the kidney tubules.',
-      'Low potassium, low bicarbonate, normal anion gap': 'A hypokalemic, hyperchloremic metabolic acidosis.',
-      'low urinary ammonium excretion': 'The kidney is failing to excrete acid.',
     },
+    labs: [
+      ['Potassium', 'Low', 'low', 'A hypokalemic, hyperchloremic metabolic acidosis.'],
+      ['Bicarbonate', 'Low', 'low'],
+      ['Anion gap', 'Normal', 'normal'],
+      ['Urine ammonium', 'Low', 'low', 'The kidney is failing to excrete acid.'],
+    ],
     a: 'Impaired H+ secretion by alpha-intercalated cells',
     wrong: {
       'Impaired proximal bicarbonate reabsorption': 'Proximal RTA can still acidify urine once bicarbonate falls.',
@@ -112,11 +129,15 @@ export default [
   {
     id: 'uwc_np053', src: 'NP-053', chapter: 'uwc-np-ab', tag: 'Normal anion gap acidosis',
     ask: 'Most likely category?',
-    s: 'A 55-year-old man with **type 2 diabetes** and obesity has progressive fatigue and weakness. **Na 138, Cl 110, HCO3 18**.',
+    s: 'A 55-year-old man with **type 2 diabetes** and obesity has progressive fatigue and weakness.',
     w: {
       'type 2 diabetes': 'Diabetic kidney disease can blunt the tubules\' acid handling.',
-      'Na 138, Cl 110, HCO3 18': 'Anion gap = 138 - (110 + 18) = 10: a normal anion gap (hyperchloremic) acidosis.',
     },
+    labs: [
+      ['Sodium', 138],
+      ['Chloride', 110],
+      ['Bicarbonate', 18, null, 'Anion gap = 138 - (110 + 18) = 10: a normal anion gap (hyperchloremic) acidosis.'],
+    ],
     a: 'Renal tubular acidosis',
     wrong: {
       'Diabetic ketoacidosis': 'DKA has a high anion gap from ketoacids.',
@@ -136,12 +157,18 @@ export default [
   {
     id: 'uwc_np130', src: 'NP-130', chapter: 'uwc-np-ab', tag: 'Salicylate toxicity',
     ask: 'Which best describes her acid-base disturbance?',
-    s: 'A 43-year-old woman is brought in after **taking an unknown number of pills**. Lethargic but rousable. BP 110/60, HR 120. **Na 139, Cl 98, HCO3 13**. On room air: **pH 7.46, PaCO2 19**, PaO2 96.',
+    s: 'A 43-year-old woman is brought in after **taking an unknown number of pills**. Lethargic but rousable. BP 110/60, HR 120. Blood gas on room air.',
     w: {
       'taking an unknown number of pills': 'An overdose such as aspirin can cause mixed acid-base disorders.',
-      'Na 139, Cl 98, HCO3 13': 'Anion gap = 139 - (98 + 13) = 28: a raised anion gap metabolic acidosis.',
-      'pH 7.46, PaCO2 19': 'A normal-to-high pH despite low bicarbonate means a separate primary respiratory alkalosis.',
     },
+    labs: [
+      ['Sodium', 139],
+      ['Chloride', 98],
+      ['Bicarbonate', 13, null, 'Anion gap = 139 - (98 + 13) = 28: a raised anion gap metabolic acidosis.'],
+      ['pH', 7.46, null, 'A normal-to-high pH despite low bicarbonate means a separate primary respiratory alkalosis.'],
+      ['PaCO2', 19],
+      ['PaO2', 96],
+    ],
     a: 'High anion gap metabolic acidosis with respiratory alkalosis',
     wrong: {
       'Pure respiratory alkalosis': 'Low bicarbonate with a raised anion gap shows a metabolic acidosis too.',
@@ -187,11 +214,14 @@ export default [
   {
     id: 'uwc_np151', src: 'NP-151', chapter: 'uwc-np-ab', tag: 'Working up alkalosis',
     ask: 'Most useful test for the cause of his acid-base problem?',
-    s: 'A 35-year-old hospital nurse is brought in confused and lethargic. **BP 86/48, HR 120**. ABG: **pH 7.54, PaCO2 49**.',
+    s: 'A 35-year-old hospital nurse is brought in confused and lethargic. **BP 86/48, HR 120**.',
     w: {
       'BP 86/48, HR 120': 'Volume depletion maintains a metabolic alkalosis.',
-      'pH 7.54, PaCO2 49': 'Alkalemia with a raised PaCO2: metabolic alkalosis with respiratory compensation.',
     },
+    labs: [
+      ['pH', 7.54, null, 'Alkalemia with a raised PaCO2: metabolic alkalosis with respiratory compensation.'],
+      ['PaCO2', 49],
+    ],
     a: 'Urine chloride',
     wrong: {
       'Serum aldosterone alone': 'Aldosterone is high in most of these and does not separate them.',
@@ -262,12 +292,14 @@ export default [
   {
     id: 'uwc_np186', src: 'NP-186', chapter: 'uwc-np-ab', tag: 'Beta-agonist hypokalaemia',
     ask: 'Mechanism of her low potassium?',
-    s: 'A 24-year-old woman with **asthma** has 2 to 3 days of wheezing after a cold. At home she used **many nebulized albuterol doses**. Sweating, moderate distress, diffuse wheezes, accessory muscle use. **K 3**.',
+    s: 'A 24-year-old woman with **asthma** has 2 to 3 days of wheezing after a cold. At home she used **many nebulized albuterol doses**. Sweating, moderate distress, diffuse wheezes, accessory muscle use.',
     w: {
       'asthma': 'An acute asthma attack is treated with beta-2 agonists.',
       'many nebulized albuterol doses': 'Beta-2 stimulation activates Na/K-ATPase, pushing K into cells.',
-      'K 3': 'Low potassium without potassium loss means it moved.',
     },
+    labs: [
+      ['Potassium', 3, null, 'Low potassium without potassium loss means it moved.'],
+    ],
     a: 'Potassium shifting into cells',
     wrong: {
       'Renal potassium wasting': 'Renal loss takes longer and needs a diuretic or hormone.',
@@ -287,14 +319,16 @@ export default [
   {
     id: 'uwc_np231', src: 'NP-231', chapter: 'uwc-np-ab', tag: 'Refeeding hypophosphataemia',
     ask: 'What most likely caused the low phosphate?',
-    s: 'A 45-year-old man with **long-standing alcohol use disorder** is confused and **malnourished**. He gets thiamine, folate, a multivitamin and **IV fluids with dextrose**. Hours later he has **marked muscle weakness**. **Phosphate 0.5**.',
+    s: 'A 45-year-old man with **long-standing alcohol use disorder** is confused and **malnourished**. He gets thiamine, folate, a multivitamin and **IV fluids with dextrose**. Hours later he has **marked muscle weakness**.',
     w: {
       'long-standing alcohol use disorder': 'Total body phosphate stores are low.',
       'malnourished': 'Malnourished patients are at risk of refeeding syndrome.',
       'IV fluids with dextrose': 'Glucose triggers insulin, which drives phosphate into cells.',
       'marked muscle weakness': 'Muscle cannot make ATP without phosphate.',
-      'Phosphate 0.5': 'Severe hypophosphatemia, enough to weaken muscle.',
     },
+    labs: [
+      ['Phosphate', 0.5, null, 'Severe hypophosphatemia, enough to weaken muscle.', '2.5-4.5'],
+    ],
     a: 'Phosphate shifting into cells after insulin release',
     wrong: {
       'Renal phosphate wasting': 'The kidneys are not the main problem; it happened within a day of feeding.',
@@ -316,11 +350,13 @@ export default [
   {
     id: 'uwc_np049', src: 'NP-049', chapter: 'uwc-np-water', tag: 'SIADH',
     ask: 'Expected serum osmolality, urine osmolality and urine sodium?',
-    s: 'A 60-year-old man who has smoked a pack a day for 40 years has weeks of cough with blood-flecked sputum, poor appetite and 7 kg weight loss. Occasional left wheezes. **Chest x-ray: left hilar mass with adenopathy**. **Serum sodium is low**.',
+    s: 'A 60-year-old man who has smoked a pack a day for 40 years has weeks of cough with blood-flecked sputum, poor appetite and 7 kg weight loss. Occasional left wheezes. **Chest x-ray: left hilar mass with adenopathy**.',
     w: {
       'Chest x-ray: left hilar mass with adenopathy': 'A central mass in a heavy smoker suggests small cell lung cancer, which can secrete ADH.',
-      'Serum sodium is low': 'ADH makes the kidney hold water, diluting the blood sodium (SIADH).',
     },
+    labs: [
+      ['Sodium', 'Low', 'low', 'ADH makes the kidney hold water, diluting the blood sodium (SIADH).'],
+    ],
     cols: ['Serum osm', 'Urine osm', 'Urine Na'],
     a: '↓ | ↑ | ↑',
     wrong: {
@@ -341,13 +377,18 @@ export default [
   {
     id: 'uwc_np092', src: 'NP-092', chapter: 'uwc-np-water', tag: 'Drug-induced SIADH',
     ask: 'Which medication most likely caused her condition?',
-    s: 'A 68-year-old woman has days of headache and nausea and is now confused and lethargic. She has a **seizure disorder**, hypertension, type 2 diabetes and bipolar disorder. **Moist mucosa, normal JVP, no edema**. **Na 118**, BUN and creatinine normal. **Serum osmolality low, urine osmolality high**.',
+    s: 'A 68-year-old woman has days of headache and nausea and is now confused and lethargic. She has a **seizure disorder**, hypertension, type 2 diabetes and bipolar disorder. **Moist mucosa, normal JVP, no edema**.',
     w: {
       'seizure disorder': 'Some antiepileptic drugs cause SIADH.',
       'Moist mucosa, normal JVP, no edema': 'Euvolemia fits SIADH rather than volume loss or overload.',
-      'Na 118': 'Severe hyponatremia causes headache, confusion and lethargy.',
-      'Serum osmolality low, urine osmolality high': 'Concentrated urine despite dilute plasma means inappropriate ADH action.',
     },
+    labs: [
+      ['Sodium', 118, null, 'Severe hyponatremia causes headache, confusion and lethargy.'],
+      ['BUN', 'Normal', 'normal'],
+      ['Creatinine', 'Normal', 'normal'],
+      ['Serum osmolality', 'Low', 'low', 'Concentrated urine despite dilute plasma means inappropriate ADH action.'],
+      ['Urine osmolality', 'High', 'high'],
+    ],
     a: 'Carbamazepine',
     wrong: {
       'Lithium': 'Lithium causes nephrogenic DI (dilute urine, high sodium).',
@@ -419,13 +460,16 @@ export default [
   {
     id: 'uwc_np177', src: 'NP-177', chapter: 'uwc-np-water', tag: 'Nephrogenic DI treatment',
     ask: 'Most appropriate treatment?',
-    s: 'A 6-week-old term boy is fussy and **gaining weight poorly**, with several wet diapers a day. Flat fontanelle, dry mouth. **Na 148**, K 3.5, **ADH raised**. **Urine specific gravity 1.002**.',
+    s: 'A 6-week-old term boy is fussy and **gaining weight poorly**, with several wet diapers a day. Flat fontanelle, dry mouth.',
     w: {
       'gaining weight poorly': 'Constant water loss and thirst interfere with feeding.',
-      'Na 148': 'Losing free water raises sodium.',
-      'ADH raised': 'ADH is high but the kidney ignores it: nephrogenic diabetes insipidus.',
-      'Urine specific gravity 1.002': 'Very dilute urine despite high ADH.',
     },
+    labs: [
+      ['Sodium', 148, null, 'Losing free water raises sodium.'],
+      ['Potassium', 3.5],
+      ['ADH (vasopressin)', 'Raised', 'high', 'ADH is high but the kidney ignores it: nephrogenic diabetes insipidus.'],
+      ['Urine specific gravity', 1.002, 'low', 'Very dilute urine despite high ADH.'],
+    ],
     a: 'Hydrochlorothiazide',
     wrong: {
       'Desmopressin at a higher dose': 'The receptor is defective, so more agonist does not help.',
@@ -445,12 +489,15 @@ export default [
   {
     id: 'uwc_np058', src: 'NP-058', chapter: 'uwc-np-water', tag: 'Primary polydipsia',
     ask: 'Best long-term treatment?',
-    s: 'A 28-year-old woman has months of weakness and **frequent, large-volume urination**. She is a stressed single mother who sometimes uses alcohol and marijuana. Glucose 95, **Na 132**. **Urine osmolality during fluid restriction, with vasopressin at hour 7**, is shown.',
+    s: 'A 28-year-old woman has months of weakness and **frequent, large-volume urination**. She is a stressed single mother who sometimes uses alcohol and marijuana. **Urine osmolality during fluid restriction, with vasopressin at hour 7**, is shown.',
     w: {
       'frequent, large-volume urination': 'Polyuria comes from drinking too much water or from not concentrating urine.',
-      'Na 132': 'Low sodium favors too much water intake; diabetes insipidus tends to raise sodium.',
       'Urine osmolality during fluid restriction, with vasopressin at hour 7': 'If urine concentrates once water is withheld, ADH and the kidney both work: primary polydipsia.',
     },
+    labs: [
+      ['Glucose (random)', 95],
+      ['Sodium', 132, null, 'Low sodium favors too much water intake; diabetes insipidus tends to raise sodium.'],
+    ],
     a: 'Water restriction',
     wrong: {
       'Desmopressin': 'Desmopressin would cause dangerous water retention.',

@@ -58,12 +58,15 @@ export default [
   {
     id: 'uwc_np100', src: 'NP-100', chapter: 'uwc-np-phys', tag: 'Creatinine clearance and GFR',
     ask: 'Compared with creatinine clearance, his true GFR is:',
-    s: 'A 58-year-old man has weeks of weakness, poor appetite and nausea, with leg swelling. He has untreated hypertension; **BP 182/100**. Pitting leg edema. **Creatinine and BUN are raised**. A **24-hour urine creatinine clearance** is calculated.',
+    s: 'A 58-year-old man has weeks of weakness, poor appetite and nausea, with leg swelling. He has untreated hypertension; **BP 182/100**. Pitting leg edema. A **24-hour urine creatinine clearance** is calculated.',
     w: {
       'BP 182/100': 'Long-standing uncontrolled hypertension damages the kidneys.',
-      'Creatinine and BUN are raised': 'Reduced GFR from chronic kidney disease.',
       '24-hour urine creatinine clearance': 'Creatinine is filtered and also slightly secreted, so its clearance overestimates GFR by about 10 to 20%.',
     },
+    labs: [
+      ['Creatinine', 'Raised', 'high', 'Reduced GFR from chronic kidney disease.'],
+      ['BUN', 'Raised', 'high'],
+    ],
     a: 'About 10-20% lower',
     wrong: {
       'Exactly the same': 'Secretion makes creatinine clearance higher than GFR.',
@@ -206,11 +209,17 @@ export default [
   {
     id: 'uwc_np149', src: 'NP-149', chapter: 'uwc-np-phys', tag: 'Thiazide effects',
     ask: 'Which medicine did she most likely take?',
-    s: 'A 27-year-old woman with bulimia **swallowed several diuretic pills** 18 hours ago, then passed large volumes of urine and became very thirsty. No vomiting or diarrhea. BP 96/60, HR 110; dry mouth. **Na 122, K 2.8, Cl 84, HCO3 28, calcium 11.4**.',
+    s: 'A 27-year-old woman with bulimia **swallowed several diuretic pills** 18 hours ago, then passed large volumes of urine and became very thirsty. No vomiting or diarrhea. BP 96/60, HR 110; dry mouth.',
     w: {
       'swallowed several diuretic pills': 'Diuretics differ in their effects on sodium, potassium and calcium.',
-      'Na 122, K 2.8, Cl 84, HCO3 28, calcium 11.4': 'Hyponatremia, hypokalemic alkalosis and high calcium point to one diuretic class.',
     },
+    labs: [
+      ['Sodium', 122, null, 'Hyponatremia, hypokalemic alkalosis and high calcium point to one diuretic class.'],
+      ['Potassium', 2.8],
+      ['Chloride', 84],
+      ['Bicarbonate', 28],
+      ['Calcium', 11.4],
+    ],
     a: 'Hydrochlorothiazide',
     wrong: {
       'Furosemide': 'Loops waste calcium (low or normal calcium) and rarely cause marked hyponatraemia.',
@@ -332,11 +341,13 @@ export default [
   {
     id: 'uwc_np060', src: 'NP-060', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
     ask: 'Expected PTH, Ca, phosphorus, 25-OH D and 1,25-(OH)2 D?',
-    s: 'A 56-year-old man with **kidney failure from polycystic kidney disease** is assessed for a dialysis fistula. BP 140/90, 2+ edema of both legs. **eGFR 15**.',
+    s: 'A 56-year-old man with **kidney failure from polycystic kidney disease** is assessed for a dialysis fistula. BP 140/90, 2+ edema of both legs.',
     w: {
       'kidney failure from polycystic kidney disease': 'Failing kidneys cannot excrete phosphate or activate vitamin D.',
-      'eGFR 15': 'Stage 5 CKD: phosphate is retained, 1,25-vitamin D falls, calcium falls and PTH rises.',
     },
+    labs: [
+      ['eGFR', 15, null, 'Stage 5 CKD: phosphate is retained, 1,25-vitamin D falls, calcium falls and PTH rises.'],
+    ],
     cols: ['PTH', 'Ca', 'Phosphate', '25-OH D', '1,25-(OH)2 D'],
     a: '↑ | ↓ | ↑ | — | ↓',
     wrong: {
@@ -357,12 +368,15 @@ export default [
   {
     id: 'uwc_np218', src: 'NP-218', chapter: 'uwc-np-ckd', tag: 'FGF23',
     ask: 'What most likely keeps his phosphorus normal?',
-    s: 'A 56-year-old man with **CKD**, type 2 diabetes, hypertension and high cholesterol has a **creatinine of 1.8** (1.4 a year ago). **Calcium and phosphorus are normal**.',
+    s: 'A 56-year-old man with **CKD**, type 2 diabetes, hypertension and high cholesterol comes for a routine visit.',
     w: {
       'CKD': 'Falling GFR filters less phosphate.',
-      'creatinine of 1.8': 'Kidney function is slowly declining.',
-      'Calcium and phosphorus are normal': 'Early in CKD, a bone-derived hormone raises phosphate excretion per nephron.',
     },
+    labs: [
+      ['Creatinine', '1.4 (a year ago) → 1.8', null, 'Kidney function is slowly declining.'],
+      ['Calcium', 'Normal', 'normal', 'Early in CKD, a bone-derived hormone raises phosphate excretion per nephron.'],
+      ['Phosphate', 'Normal', 'normal'],
+    ],
     a: 'Raised FGF23 from bone',
     wrong: {
       'Low PTH': 'PTH is rising, not falling, in CKD.',
@@ -382,12 +396,16 @@ export default [
   {
     id: 'uwc_np031', src: 'NP-031', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia of CKD',
     ask: 'Main contributor to the carpal spasm?',
-    s: 'A 58-year-old man with **CKD from primary FSGS** has fatigue, poor appetite, cramps and nausea. He takes vitamin D. His **hand spasms while his BP is taken**. Both feet are swollen. **BUN 120, creatinine 10, calcium 6**.',
+    s: 'A 58-year-old man with **CKD from primary FSGS** has fatigue, poor appetite, cramps and nausea. He takes vitamin D. His **hand spasms while his BP is taken**. Both feet are swollen.',
     w: {
       'CKD from primary FSGS': 'Failing kidneys cannot excrete phosphate or make active vitamin D.',
       'hand spasms while his BP is taken': 'Low calcium makes nerves irritable; the cuff triggers carpal spasm (Trousseau sign).',
-      'BUN 120, creatinine 10, calcium 6': 'In advanced kidney failure, retained phosphate binds calcium and lowers it.',
     },
+    labs: [
+      ['BUN', 120],
+      ['Creatinine', 10],
+      ['Calcium', 6, null, 'In advanced kidney failure, retained phosphate binds calcium and lowers it.'],
+    ],
     a: 'High serum phosphate',
     wrong: {
       'Low PTH': 'PTH is very high.',
@@ -407,12 +425,16 @@ export default [
   {
     id: 'uwc_np226', src: 'NP-226', chapter: 'uwc-np-ckd', tag: 'Osteitis fibrosa cystica',
     ask: 'What would a bone biopsy most likely show?',
-    s: 'A 64-year-old woman with **diabetic kidney disease and advanced CKD** has hand pain after a fall. X-ray: no fracture, but **subperiosteal bone resorption with new bone formation**, mainly on the radial side of the middle phalanges. **PTH, alkaline phosphatase and phosphorus are raised**.',
+    s: 'A 64-year-old woman with **diabetic kidney disease and advanced CKD** has hand pain after a fall. X-ray: no fracture, but **subperiosteal bone resorption with new bone formation**, mainly on the radial side of the middle phalanges.',
     w: {
       'diabetic kidney disease and advanced CKD': 'CKD retains phosphate and lowers calcitriol.',
       'subperiosteal bone resorption with new bone formation': 'High-turnover bone disease from excess PTH.',
-      'PTH, alkaline phosphatase and phosphorus are raised': 'Secondary hyperparathyroidism drives both bone breakdown and rebuilding.',
     },
+    labs: [
+      ['PTH', 'Raised', 'high', 'Secondary hyperparathyroidism drives both bone breakdown and rebuilding.'],
+      ['Alkaline phosphatase', 'Raised', 'high'],
+      ['Phosphate', 'Raised', 'high'],
+    ],
     a: 'More osteoclasts and more osteoblasts with marrow fibrosis',
     wrong: {
       'Fewer osteoclasts and osteoblasts': 'That is adynamic bone disease, with low PTH.',
@@ -457,12 +479,14 @@ export default [
   {
     id: 'uwc_np210', src: 'NP-210', chapter: 'uwc-np-ckd', tag: 'Erythropoietin therapy',
     ask: 'Most likely complication of the drug used for her anemia?',
-    s: 'A 36-year-old woman with **ESKD from type 1 diabetes** and hypertension started hemodialysis and an **erythropoiesis-stimulating agent** 2 months ago. Also on insulin, lisinopril and calcitriol. **Hb has risen from 7.4 to 10.2**.',
+    s: 'A 36-year-old woman with **ESKD from type 1 diabetes** and hypertension started hemodialysis and an **erythropoiesis-stimulating agent** 2 months ago. Also on insulin, lisinopril and calcitriol.',
     w: {
       'ESKD from type 1 diabetes': 'Failing kidneys make too little erythropoietin.',
       'erythropoiesis-stimulating agent': 'ESAs raise blood viscosity and vascular tone.',
-      'Hb has risen from 7.4 to 10.2': 'A rapid rise in red cell mass commonly raises blood pressure.',
     },
+    labs: [
+      ['Hemoglobin (female)', '7.4 → 10.2', null, 'A rapid rise in red cell mass commonly raises blood pressure.'],
+    ],
     a: 'Worsening hypertension',
     wrong: {
       'Hypotension': 'EPO raises, not lowers, blood pressure.',
@@ -540,12 +564,16 @@ export default [
   {
     id: 'uwc_np038', src: 'NP-038', chapter: 'uwc-np-vasc', tag: 'Juxtaglomerular cell tumour',
     ask: 'Most likely cause?',
-    s: 'A 28-year-old man has 2 months of muscle weakness and headaches. **BP 190/120**, HR 68. **K 2.8**. **High plasma renin activity and high aldosterone**. 24-hour urine potassium is increased.',
+    s: 'A 28-year-old man has 2 months of muscle weakness and headaches. **BP 190/120**, HR 68.',
     w: {
       'BP 190/120': 'Severe hypertension in a young man suggests a secondary cause.',
-      'K 2.8': 'Aldosterone makes the collecting duct waste potassium.',
-      'High plasma renin activity and high aldosterone': 'Both high means the problem starts with renin: secondary hyperaldosteronism.',
     },
+    labs: [
+      ['Potassium', 2.8, null, 'Aldosterone makes the collecting duct waste potassium.'],
+      ['Plasma renin activity', 'High', 'high', 'Both high means the problem starts with renin: secondary hyperaldosteronism.'],
+      ['Aldosterone', 'High', 'high'],
+      ['Urine potassium', 'Increased', 'high'],
+    ],
     a: 'Juxtaglomerular cell tumour',
     wrong: {
       'Aldosterone-producing adenoma': 'An adrenal adenoma suppresses renin.',
@@ -590,13 +618,24 @@ export default [
   {
     id: 'uwc_np169', src: 'NP-169', chapter: 'uwc-np-vasc', tag: 'TTP',
     ask: 'What will kidney biopsy most likely show?',
-    s: 'A healthy 46-year-old woman has 4 days of fever, abdominal pain and vomiting, then 2 days of **less urine, rash and drowsiness**. Temp 38.3 C. **Petechiae**, puffy face, mild ankle edema. **Hb 8.9, retics raised, platelets 26,000**; bleeding time prolonged, PT and PTT normal. **Schistocytes**. BUN 46, creatinine 2.3. Urine: protein and blood.',
+    s: 'A previously healthy 46-year-old woman has 4 days of fever, abdominal pain and vomiting, then 2 days of **less urine, rash and drowsiness**. Temp 38.3 C. **Petechiae**, puffy face, mild ankle edema. Blood smear: **schistocytes** and few platelets.',
     w: {
       'less urine, rash and drowsiness': 'Kidney, skin and brain involvement suggest a microangiopathy.',
       'Petechiae': 'Low platelets cause pinpoint bleeds.',
-      'Hb 8.9, retics raised, platelets 26,000': 'Hemolysis with consumed platelets.',
-      'Schistocytes': 'Red cells sheared by small clots: thrombotic microangiopathy.',
+      'schistocytes': 'Red cells sheared by small clots: thrombotic microangiopathy.',
     },
+    labs: [
+      ['Hemoglobin (female)', 8.9, null, 'Hemolysis with consumed platelets.'],
+      ['Reticulocytes', 'Raised', 'high'],
+      ['Platelets', 26000],
+      ['Bleeding time', 'Prolonged', 'high'],
+      ['PT', 'Normal', 'normal'],
+      ['PTT', 'Normal', 'normal'],
+      ['BUN', 46],
+      ['Creatinine', 2.3],
+      ['Urine dipstick protein', 'Positive', 'high'],
+      ['Urine dipstick blood', 'Positive', 'high'],
+    ],
     a: 'Platelet-rich thrombi in small vessels',
     wrong: {
       'Immune complex deposits in glomeruli': 'Immune complex GN does not cause low platelets and schistocytes.',
@@ -617,13 +656,15 @@ export default [
   {
     id: 'uwc_np194', src: 'NP-194', chapter: 'uwc-np-vasc', tag: 'Atheroembolic disease',
     ask: 'What would a kidney biopsy most likely show?',
-    s: 'A 73-year-old man has **femoral coronary angiography** with a right coronary stent. Two days later his **right big toe is blue, painful and tingling**; his right thigh has **livedo reticularis**. Foot pulses palpable. **Creatinine 2.8** (1.0 before).',
+    s: 'A 73-year-old man has **femoral coronary angiography** with a right coronary stent. Two days later his **right big toe is blue, painful and tingling**; his right thigh has **livedo reticularis**. Foot pulses palpable.',
     w: {
       'femoral coronary angiography': 'Catheters can break off atheroma from the aorta.',
       'right big toe is blue, painful and tingling': 'Small emboli block toe arteries while foot pulses stay intact.',
       'livedo reticularis': 'Cholesterol emboli in the skin vessels.',
-      'Creatinine 2.8': 'The same emboli lodge in small kidney arteries.',
     },
+    labs: [
+      ['Creatinine', '1.0 → 2.8', null, 'The same emboli lodge in small kidney arteries.'],
+    ],
     a: 'Needle-shaped cholesterol clefts in arterioles',
     wrong: {
       'Contrast-induced tubular necrosis': 'Contrast injury peaks at 2 to 5 days without skin signs or eosinophilia.',
@@ -643,12 +684,18 @@ export default [
   {
     id: 'uwc_np232', src: 'NP-232', chapter: 'uwc-np-vasc', tag: 'Haemolytic uraemic syndrome',
     ask: 'What mechanism most likely causes her condition?',
-    s: 'A 4-year-old girl had **cramping pain, vomiting and bloody stools** on vacation. Days later she has **passed red urine once in 10 hours**. Pale conjunctivae. **Hb 7.8, platelets 80,000, creatinine 1.7**. Urine: protein and blood.',
+    s: 'A 4-year-old girl had **cramping pain, vomiting and bloody stools** on vacation. Days later she has **passed red urine once in 10 hours**. Pale conjunctivae.',
     w: {
       'cramping pain, vomiting and bloody stools': 'Shiga toxin-producing E. coli.',
       'passed red urine once in 10 hours': 'Very little red urine: oliguric acute kidney injury.',
-      'Hb 7.8, platelets 80,000, creatinine 1.7': 'Anemia, thrombocytopenia and AKI: hemolytic uremic syndrome.',
     },
+    labs: [
+      ['Hemoglobin (child)', 7.8, null, 'Anemia, thrombocytopenia and AKI: hemolytic uremic syndrome.'],
+      ['Platelets', 80000],
+      ['Creatinine (child)', 1.7],
+      ['Urine dipstick protein', 'Positive', 'high'],
+      ['Urine dipstick blood', 'Positive', 'high'],
+    ],
     a: 'Toxin-induced endothelial injury with microthrombi',
     wrong: {
       'ADAMTS13 autoantibodies': 'That is TTP, with prominent neurological signs and no diarrhoea prodrome.',
@@ -694,10 +741,14 @@ export default [
   {
     id: 'uwc_np019', src: 'NP-019', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney',
     ask: 'Which structure stopped the abnormal organ from ascending?',
-    s: 'A 47-year-old woman has fever, dysuria and abdominal pain. She has had **several UTIs since her teens**. Mild suprapubic tenderness. Urine: WBCs and many bacteria. Abdominal CT is shown.',
+    s: 'A 47-year-old woman has fever, dysuria and abdominal pain. She has had **several UTIs since her teens**. Mild suprapubic tenderness. Abdominal CT is shown.',
     w: {
       'several UTIs since her teens': 'A malformed kidney that drains poorly causes urinary stasis and repeated infections.',
     },
+    labs: [
+      ['Urine WBCs', 'Present', 'high'],
+      ['Urine bacteria', 'Many', 'high'],
+    ],
     a: 'Inferior mesenteric artery',
     wrong: {
       'Superior mesenteric artery': 'The SMA is higher and compresses the left renal vein (nutcracker), not a horseshoe kidney.',
@@ -817,12 +868,15 @@ export default [
   {
     id: 'uwc_np036', src: 'NP-036', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC',
     ask: 'Which gene does the deletion involve?',
-    s: 'A 60-year-old man has had **painless, rust-colored urine** for 2 weeks. He smoked half a pack a day for 10 years but quit 30 years ago. Urine: many RBCs. **Ultrasound: right kidney mass**; its malignant cells carry a **chromosome 3p deletion**.',
+    s: 'A 60-year-old man has had **painless, rust-colored urine** for 2 weeks. He smoked half a pack a day for 10 years but quit 30 years ago. **Ultrasound: right kidney mass**; its malignant cells carry a **chromosome 3p deletion**.',
     w: {
       'painless, rust-colored urine': 'Painless hematuria in an older adult is a urinary tract cancer until proven otherwise.',
       'Ultrasound: right kidney mass': 'A solid kidney mass in an adult is most often renal cell carcinoma.',
       'chromosome 3p deletion': 'Clear cell renal carcinoma typically loses the tumor suppressor gene on 3p.',
     },
+    labs: [
+      ['Urine RBCs', 'Many', 'high'],
+    ],
     a: 'VHL',
     wrong: {
       'WT1': 'WT1 (chromosome 11) is lost in Wilms tumour of children.',
@@ -842,12 +896,17 @@ export default [
   {
     id: 'uwc_np084', src: 'NP-084', chapter: 'uwc-np-tumour', tag: 'RCC polycythaemia',
     ask: 'Cause of his blood count findings?',
-    s: 'A previously healthy 54-year-old man with **40 pack-years** has had leg swelling for weeks. **Mobile left flank mass**, tortuous lower abdominal wall veins. Urine: microscopic hematuria. **WBC 9,000, Hb 19.2, platelets 230,000**.',
+    s: 'A previously healthy 54-year-old man with **40 pack-years** has had leg swelling for weeks. **Mobile left flank mass**, tortuous lower abdominal wall veins.',
     w: {
       '40 pack-years': 'Smoking is a major risk factor for renal cell carcinoma.',
       'Mobile left flank mass': 'A kidney mass with hematuria suggests renal cell carcinoma.',
-      'WBC 9,000, Hb 19.2, platelets 230,000': 'Only red cells are raised, so this is not a marrow disorder like polycythemia vera.',
     },
+    labs: [
+      ['WBC', 9000],
+      ['Hemoglobin (male)', 19.2, null, 'Only red cells are raised, so this is not a marrow disorder like polycythemia vera.'],
+      ['Platelets', 230000],
+      ['Urine RBCs', 'Present (microscopic)', 'high'],
+    ],
     a: 'Excess erythropoietin from the tumour',
     wrong: {
       'JAK2 mutation': 'Polycythaemia vera raises all three lines and has low EPO.',
@@ -917,14 +976,19 @@ export default [
   {
     id: 'uwc_np133', src: 'NP-133', chapter: 'uwc-np-tumour', tag: 'Myeloma cast nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 64-year-old man has months of **back pain**, constipation and fatigue. Dry mucosa. **Hb 8.6**, MCV 92. BUN 68, **creatinine 3.8**. **Total protein 8.9, albumin 3.5**. Biopsy: shrunken tubules, many **blocked by large waxy casts that stain intensely with eosin**.',
+    s: 'A 64-year-old man has months of **back pain**, constipation and fatigue. Dry mucosa. Biopsy: shrunken tubules, many **blocked by large waxy casts that stain intensely with eosin**.',
     w: {
       'back pain': 'Bone lesions or fractures from a marrow tumor.',
-      'Hb 8.6': 'Marrow infiltration causes normocytic anemia.',
-      'creatinine 3.8': 'Light chains injure the tubules.',
-      'Total protein 8.9, albumin 3.5': 'A high protein gap points to excess immunoglobulin.',
       'blocked by large waxy casts that stain intensely with eosin': 'Light chain casts block the tubules (myeloma cast nephropathy).',
     },
+    labs: [
+      ['Hemoglobin (male)', 8.6, null, 'Marrow infiltration causes normocytic anemia.'],
+      ['MCV', 92],
+      ['BUN', 68],
+      ['Creatinine', 3.8, null, 'Light chains injure the tubules.'],
+      ['Total protein', 8.9, null, 'A high protein gap points to excess immunoglobulin.'],
+      ['Albumin', 3.5],
+    ],
     a: 'Multiple myeloma',
     wrong: {
       'Renal cell carcinoma': 'RCC shows a renal mass, not casts and a gamma gap.',

@@ -32,7 +32,7 @@ import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
-import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures } from './UwcExtras';
+import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
 
 /**
  * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
@@ -891,7 +891,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [open, setOpen] = useState(null);       // open clue index
   const [why, setWhy] = useState(null);         // choice key whose "why" pop-up is open
   const [left, setLeft] = useState(ANSWER);
-  const labs = useMemo(() => bank.labs?.(c.id) || null, [bank, c.id]);
+  const labRows = useMemo(() => bank.labs?.(c.id, c) || null, [bank, c]);   // the case table (MW Concise)
+  // The Labs mini-game needs a flag to guess; a row without one only shows in the table.
+  const labs = useMemo(() => { const g = labRows?.filter(l => l.flag); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
@@ -1137,6 +1139,13 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
+          {/* MW Concise: the case's own lab values, as a table. */}
+          {tools && Array.isArray(c.labs) && labRows && (
+            <UwcLabTable rows={labRows} live={done} hints={hints}
+              showFlags={!!tools.labFlags} showRanges={!!tools.labRanges}
+              onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); hydSfx.tap(); }}
+              onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); hydSfx.tap(); }} />
+          )}
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && String(c.id).startsWith('uwc_np') && <UwcFigures images={c.orig.images} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
@@ -1483,7 +1492,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             onLayout={cycleLayout}
             layout={uwcPrefs.split}
             hold={settingsOpen}
-            tools={extras ? { confidence: uwcPrefs.confidence } : null}
+            tools={extras ? { confidence: uwcPrefs.confidence, labFlags: uwcPrefs.labFlags, labRanges: uwcPrefs.labRanges, setPref: setUwcPref } : null}
           />
         )}
         {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}

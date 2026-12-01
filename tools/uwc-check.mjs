@@ -16,6 +16,7 @@ const subjects = [
   ['immuno', 'uwc_im', await load('immuno.js'), 'UWC_IMMUNO_CASES', 'UWC_IMMUNO_CHAPTERS'],
   ['cardio', 'uwc_ca', await load('cardio.js'), 'UWC_CARDIO_CASES', 'UWC_CARDIO_CHAPTERS'],
 ];
+const { caseLabRows } = await load('labs.js');
 const errs = [];
 const ids = new Set();
 for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
@@ -37,6 +38,10 @@ for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
     for (const [k, v] of wrong) {
       if (k === c.a) at('a wrong choice equals the answer');
       if (!/[.!?]$/.test(v || '')) at(`why-not for "${k}" is not a full sentence`);
+    }
+    // labs: the case's own lab table (every row needs a known lab name).
+    if (c.labs) {
+      try { for (const r of caseLabRows(c)) if (!r.value && r.value !== 0) at(`lab ${r.name} has no value`); } catch (e) { at(e.message); }
     }
     // ow: why-not notes for the MW Original choices, keyed by letter.
     for (const [k, v] of Object.entries(c.ow || {})) {

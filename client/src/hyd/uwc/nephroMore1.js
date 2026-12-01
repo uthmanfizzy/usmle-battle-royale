@@ -8,12 +8,16 @@ export default [
   {
     id: 'uwc_np029', src: 'NP-029', chapter: 'uwc-np-glom', tag: 'Anti-GBM disease',
     ask: 'Light microscopy?',
-    s: 'A 43-year-old man has 2 weeks of **shortness of breath and profound fatigue**, with weight gain and ankle swelling. **BP 168/94**. Pitting ankle edema. Urine: **2+ protein, 5 to 7 WBC and 75 to 100 RBC/hpf**. Immunofluorescence of his kidney biopsy is shown.',
+    s: 'A 43-year-old man has 2 weeks of **shortness of breath and profound fatigue**, with weight gain and ankle swelling. **BP 168/94**. Pitting ankle edema. Immunofluorescence of his kidney biopsy is shown.',
     w: {
       'shortness of breath and profound fatigue': 'Retained salt and water, or bleeding into the lungs, can cause breathlessness.',
       'BP 168/94': 'A falling GFR retains salt and water, raising blood pressure in nephritic syndrome.',
-      '2+ protein, 5 to 7 WBC and 75 to 100 RBC/hpf': 'Many red cells with protein is a nephritic sediment from glomerular inflammation.',
     },
+    labs: [
+      ['Urine dipstick protein', '2+', 'high', 'Many red cells with protein is a nephritic sediment from glomerular inflammation.'],
+      ['Urine WBCs', '5 to 7', 'high'],
+      ['Urine RBCs', '75 to 100', 'high'],
+    ],
     a: 'Crescents in Bowman space',
     wrong: {
       'Amyloid deposits': 'Amyloid gives nephrotic syndrome and Congo red staining.',
@@ -33,14 +37,16 @@ export default [
   {
     id: 'uwc_np034', src: 'NP-034', chapter: 'uwc-np-glom', tag: 'Lupus membranous',
     ask: 'Which lesion?',
-    s: 'A 24-year-old woman has 4 weeks of joint pain, fatigue, swelling and weight gain, and **recurrent mouth ulcers**. BP 130/80. Facial puffiness, 3+ leg edema, **swollen, tender MCP and PIP joints** of both hands. **Urine protein 4.5 g/24 h**. **ANA positive**. Biopsy: thick capillary walls, no extra cells, **GBM spikes on silver stain**.',
+    s: 'A 24-year-old woman has 4 weeks of joint pain, fatigue, swelling and weight gain, and **recurrent mouth ulcers**. BP 130/80. Facial puffiness, 3+ leg edema, **swollen, tender MCP and PIP joints** of both hands. Biopsy: thick capillary walls, no extra cells, **GBM spikes on silver stain**.',
     w: {
       'recurrent mouth ulcers': 'Oral ulcers are a criterion for systemic lupus.',
       'swollen, tender MCP and PIP joints': 'Symmetric small-joint arthritis fits lupus.',
-      'Urine protein 4.5 g/24 h': 'Over 3.5 g a day is nephrotic-range proteinuria.',
-      'ANA positive': 'ANA is a sensitive screening test for lupus.',
       'GBM spikes on silver stain': 'Spikes are new basement membrane laid down between subepithelial deposits.',
     },
+    labs: [
+      ['Urine protein', 4.5, null, 'Over 3.5 g a day is nephrotic-range proteinuria.'],
+      ['ANA', 'Positive', 'high', 'ANA is a sensitive screening test for lupus.'],
+    ],
     a: 'Membranous nephropathy (lupus class V)',
     wrong: {
       'Diffuse proliferative nephritis': 'That shows many extra cells and wire loops.',
@@ -62,13 +68,16 @@ export default [
   {
     id: 'uwc_np052', src: 'NP-052', chapter: 'uwc-np-glom', tag: 'Subepithelial humps',
     ask: 'What does the arrow mark?',
-    s: 'A 9-year-old girl has had **facial and periorbital puffiness** for 2 days. About **3 weeks ago she was treated with an antibiotic for a leg rash**. **BP 150/90**. Generalized swelling. **Urine: protein and blood**. An electron micrograph of her disease is shown.',
+    s: 'A 9-year-old girl has had **facial and periorbital puffiness** for 2 days. About **3 weeks ago she was treated with an antibiotic for a leg rash**. **BP 150/90**. Generalized swelling. An electron micrograph of her disease is shown.',
     w: {
       'facial and periorbital puffiness': 'A falling GFR retains salt and water, which shows first around the eyes.',
       '3 weeks ago she was treated with an antibiotic for a leg rash': 'A strep skin infection weeks earlier sets up poststreptococcal GN.',
       'BP 150/90': 'Salt and water retention raises blood pressure in nephritic syndrome.',
-      'Urine: protein and blood': 'Hematuria with proteinuria comes from inflamed glomeruli.',
     },
+    labs: [
+      ['Urine dipstick protein', 'Positive', 'high', 'Hematuria with proteinuria comes from inflamed glomeruli.'],
+      ['Urine dipstick blood', 'Positive', 'high'],
+    ],
     a: 'Immune complex deposits',
     wrong: {
       'Fibrin deposits': 'Fibrin forms crescents, not humps.',
@@ -114,13 +123,17 @@ export default [
   {
     id: 'uwc_np078', src: 'NP-078', chapter: 'uwc-np-glom', tag: 'PSGN after impetigo',
     ask: 'Which glomerular change is most likely?',
-    s: 'A 5-year-old girl has had **dark red urine** for 2 days. She was treated for **impetigo on her face a month ago**. **BP 140/90**. Urine: blood, mild protein and occasional **red cell casts**.',
+    s: 'A 5-year-old girl has had **dark red urine** for 2 days. She was treated for **impetigo on her face a month ago**. **BP 140/90**.',
     w: {
       'dark red urine': 'Glomerular bleeding gives the urine a dark, cola color.',
       'impetigo on her face a month ago': 'A strep skin infection weeks earlier leads to poststreptococcal GN.',
       'BP 140/90': 'Salt and water retention raises blood pressure in nephritic syndrome.',
-      'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
     },
+    labs: [
+      ['Urine dipstick blood', 'Positive', 'high'],
+      ['Urine dipstick protein', 'Mild', 'high'],
+      ['Urine casts', 'Occasional red cell casts', 'high', 'Red cell casts place the bleeding in the glomeruli.'],
+    ],
     a: 'Subepithelial humps on electron microscopy',
     wrong: {
       'Linear IgG on immunofluorescence': 'That is anti-GBM disease.',
@@ -140,14 +153,19 @@ export default [
   {
     id: 'uwc_np097', src: 'NP-097', chapter: 'uwc-np-glom', tag: 'Nephritic child',
     ask: 'Most likely diagnosis?',
-    s: 'A 10-year-old boy noticed **dark brown urine** yesterday after swimming practice. **BP 130/80**. **Periorbital edema**. **Creatinine 1.4**; CK normal. Urine: 1+ protein, many RBCs and **red cell casts**.',
+    s: 'A 10-year-old boy noticed **dark brown urine** yesterday after swimming practice. **BP 130/80**. **Periorbital edema**.',
     w: {
       'dark brown urine': 'Glomerular bleeding gives urine a dark, cola color.',
       'BP 130/80': 'Raised for a 10-year-old: salt and water retention.',
       'Periorbital edema': 'Fluid retained by injured glomeruli collects around the eyes.',
-      'Creatinine 1.4': 'High for a child: GFR has fallen.',
-      'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
     },
+    labs: [
+      ['Creatinine (child)', 1.4, null, 'High for a child: GFR has fallen.'],
+      ['Creatine kinase', 'Normal', 'normal'],
+      ['Urine dipstick protein', '1+', 'high'],
+      ['Urine RBCs', 'Many', 'high'],
+      ['Urine casts', 'Red cell casts', 'high', 'Red cell casts place the bleeding in the glomeruli.'],
+    ],
     a: 'Postinfectious glomerulonephritis',
     wrong: {
       'Minimal change disease': 'That is nephrotic, without casts or hypertension.',
@@ -218,11 +236,16 @@ export default [
   {
     id: 'uwc_np168', src: 'NP-168', chapter: 'uwc-np-glom', tag: 'Low C3 in PSGN',
     ask: 'Which additional finding is most likely?',
-    s: 'A 12-year-old boy has a **puffy face with periorbital edema**. Urine: protein 1+, trace blood, 20 to 30 RBC/hpf and **red cell casts**. A biopsy image of his disease is shown.',
+    s: 'A 12-year-old boy has a **puffy face with periorbital edema**. A biopsy image of his disease is shown.',
     w: {
       'puffy face with periorbital edema': 'Salt and water retention in nephritic syndrome.',
-      'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
     },
+    labs: [
+      ['Urine dipstick protein', '1+', 'high'],
+      ['Urine dipstick blood', 'Trace', 'high'],
+      ['Urine RBCs', '20 to 30', 'high'],
+      ['Urine casts', 'Red cell casts', 'high', 'Red cell casts place the bleeding in the glomeruli.'],
+    ],
     a: 'Low C3 with normal C4',
     wrong: {
       'Low C4 with normal C3': 'Classical pathway pattern, not PSGN.',
@@ -242,14 +265,22 @@ export default [
   {
     id: 'uwc_np128', src: 'NP-128', chapter: 'uwc-np-glom', tag: 'Cryoglobulinaemia',
     ask: 'Which immunologic mechanism caused his kidney injury?',
-    s: 'A 42-year-old man has 2 weeks of **reddish-brown urine**, fatigue, joint pain and a lower-leg rash. **Multiple sexual partners**, inconsistent protection. Temp 37.7 C, BP 146/94. **Palpable purpura** and pitting edema on both legs. Creatinine 3.2; **AST 78, ALT 96**; **low C3 and C4**. Urine: 3+ protein, many RBCs, RBC casts.',
+    s: 'A 42-year-old man has 2 weeks of **reddish-brown urine**, fatigue, joint pain and a lower-leg rash. **Multiple sexual partners**, inconsistent protection. Temp 37.7 C, BP 146/94. **Palpable purpura** and pitting edema on both legs.',
     w: {
       'reddish-brown urine': 'Bleeding from inflamed glomeruli darkens the urine.',
       'Multiple sexual partners': 'A risk factor for hepatitis B and C.',
       'Palpable purpura': 'Small-vessel vasculitis from circulating immune complexes, as in cryoglobulinemia.',
-      'AST 78, ALT 96': 'Raised liver enzymes point to viral hepatitis.',
-      'low C3 and C4': 'Immune complexes consume complement through the classical pathway.',
     },
+    labs: [
+      ['Creatinine', 3.2],
+      ['AST', 78, null, 'Raised liver enzymes point to viral hepatitis.'],
+      ['ALT', 96],
+      ['C3', 'Low', 'low', 'Immune complexes consume complement through the classical pathway.'],
+      ['C4', 'Low', 'low'],
+      ['Urine dipstick protein', '3+', 'high'],
+      ['Urine RBCs', 'Many', 'high'],
+      ['Urine casts', 'Red cell casts', 'high'],
+    ],
     a: 'Immune complexes made with a foreign (viral) antigen',
     wrong: {
       'Immune complexes with self antigens': 'Lupus forms complexes with self DNA.',
@@ -293,13 +324,17 @@ export default [
   {
     id: 'uwc_np161', src: 'NP-161', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 42-year-old man has weeks of worsening **generalized swelling** and weight gain. Mild ascites, pitting edema to the knees. **Albumin 2.2**, creatinine 1.0. Urine: no blood, **4+ protein**; **6.0 g protein/24 h**. An electron micrograph of a glomerular capillary is shown.',
+    s: 'A 42-year-old man has weeks of worsening **generalized swelling** and weight gain. Mild ascites, pitting edema to the knees. An electron micrograph of a glomerular capillary is shown.',
     w: {
       'generalized swelling': 'Fluid leaks into tissues when albumin is low.',
-      'Albumin 2.2': 'Low albumin from urinary loss.',
-      '4+ protein': 'Heavy proteinuria with no blood is nephrotic.',
-      '6.0 g protein/24 h': 'Over 3.5 g a day: nephrotic syndrome. In adults, the commonest primary cause is in the GBM.',
     },
+    labs: [
+      ['Albumin', 2.2, null, 'Low albumin from urinary loss.'],
+      ['Creatinine', 1],
+      ['Urine dipstick blood', 'Negative', 'normal'],
+      ['Urine dipstick protein', '4+', 'high', 'Heavy proteinuria with no blood is nephrotic.'],
+      ['Urine protein', 6, null, 'Over 3.5 g a day: nephrotic syndrome. In adults, the commonest primary cause is in the GBM.'],
+    ],
     a: 'Membranous nephropathy',
     wrong: {
       'Minimal change disease': 'EM shows only foot process effacement.',
@@ -345,13 +380,16 @@ export default [
   {
     id: 'uwc_np175', src: 'NP-175', chapter: 'uwc-np-glom', tag: 'NSAID minimal change',
     ask: 'Most likely diagnosis?',
-    s: 'A 15-year-old girl has a week of **periorbital swelling**. She has taken **ibuprofen daily for 3 months** for sports aches. Pitting edema of both legs. **Albumin 2.1**. Urine: **4+ protein, no blood**. A representative biopsy image is shown.',
+    s: 'A 15-year-old girl has a week of **periorbital swelling**. She has taken **ibuprofen daily for 3 months** for sports aches. Pitting edema of both legs. A representative biopsy image is shown.',
     w: {
       'periorbital swelling': 'Fluid shifts to loose tissue when albumin is low.',
       'ibuprofen daily for 3 months': 'NSAIDs can cause a podocyte injury with nephrotic syndrome.',
-      'Albumin 2.1': 'Low albumin from heavy urinary loss.',
-      '4+ protein, no blood': 'Heavy proteinuria with no blood is nephrotic syndrome.',
     },
+    labs: [
+      ['Albumin', 2.1, null, 'Low albumin from heavy urinary loss.'],
+      ['Urine dipstick protein', '4+', 'high', 'Heavy proteinuria with no blood is nephrotic syndrome.'],
+      ['Urine dipstick blood', 'Negative', 'normal'],
+    ],
     a: 'Minimal change disease',
     wrong: {
       'Membranous nephropathy': 'That shows thick walls.',
@@ -372,11 +410,14 @@ export default [
   {
     id: 'uwc_np204', src: 'NP-204', chapter: 'uwc-np-glom', tag: 'AA amyloid',
     ask: 'What is most likely seen in his glomeruli?',
-    s: 'A 64-year-old man has 2 months of generalized swelling, tiredness and exertional dyspnea. **Poorly controlled rheumatoid arthritis for 25 years**. BP 108/70. Thin, chronically ill. Pitting edema to the knees. **Urine: 4+ protein**, otherwise normal.',
+    s: 'A 64-year-old man has 2 months of generalized swelling, tiredness and exertional dyspnea. **Poorly controlled rheumatoid arthritis for 25 years**. BP 108/70. Thin, chronically ill. Pitting edema to the knees.',
     w: {
       'Poorly controlled rheumatoid arthritis for 25 years': 'Chronic inflammation raises serum amyloid A, which can deposit as AA amyloid.',
-      'Urine: 4+ protein': 'Nephrotic-range proteinuria from glomerular damage.',
     },
+    labs: [
+      ['Urine dipstick protein', '4+', 'high', 'Nephrotic-range proteinuria from glomerular damage.'],
+      ['Urinalysis', 'Otherwise normal', 'normal'],
+    ],
     a: 'Deposits of amorphous pink material (Congo red positive)',
     wrong: {
       'Mesangial IgA deposits': 'IgA nephropathy.',
@@ -396,7 +437,7 @@ export default [
   {
     id: 'uwc_np212', src: 'NP-212', chapter: 'uwc-np-glom', tag: 'Full house pattern',
     ask: 'Most likely underlying cause?',
-    s: 'A 37-year-old woman has 2 months of **leg swelling**, tiredness and **aching hands**. BP 156/92. Pitting edema. **Mildly swollen, tender finger joints and wrists** on both sides. Creatinine 1.8; urine protein and blood. Biopsy: diffuse endocapillary hypercellularity; IF **"full house" granular IgG, IgM, IgA, C1q, C3**; EM **subendothelial deposits**.',
+    s: 'A 37-year-old woman has 2 months of **leg swelling**, tiredness and **aching hands**. BP 156/92. Pitting edema. **Mildly swollen, tender finger joints and wrists** on both sides. Biopsy: diffuse endocapillary hypercellularity; IF **"full house" granular IgG, IgM, IgA, C1q, C3**; EM **subendothelial deposits**.',
     w: {
       'leg swelling': 'Salt retention and protein loss from glomerular disease.',
       'aching hands': 'Joint pain suggests a systemic autoimmune disease.',
@@ -404,6 +445,11 @@ export default [
       '"full house" granular IgG, IgM, IgA, C1q, C3': 'Every immunoglobulin and complement staining is classic for lupus nephritis.',
       'subendothelial deposits': 'Subendothelial deposits mark diffuse proliferative lupus nephritis (class IV).',
     },
+    labs: [
+      ['Creatinine', 1.8],
+      ['Urine dipstick protein', 'Positive', 'high'],
+      ['Urine dipstick blood', 'Positive', 'high'],
+    ],
     a: 'Systemic lupus erythematosus',
     wrong: {
       'Rheumatoid arthritis': 'It does not give a full house pattern.',
@@ -423,12 +469,17 @@ export default [
   {
     id: 'uwc_np219', src: 'NP-219', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
     ask: 'What is the biopsy most likely to show?',
-    s: 'A 17-year-old boy has had **episodes of hematuria**: the first a year ago **during a flulike illness**, a second 6 months ago, both self-limited. Creatinine 0.8. Urine: protein 2+, trace blood, **20 to 30 RBC/hpf**.',
+    s: 'A 17-year-old boy has had **episodes of hematuria**: the first a year ago **during a flulike illness**, a second 6 months ago, both self-limited.',
     w: {
       'episodes of hematuria': 'Recurrent, self-limited hematuria is typical of IgA nephropathy.',
       'during a flulike illness': 'Hematuria with an infection, not weeks after, points to IgA nephropathy.',
-      '20 to 30 RBC/hpf': 'Glomerular bleeding with normal kidney function.',
     },
+    labs: [
+      ['Creatinine', 0.8],
+      ['Urine dipstick protein', '2+', 'high'],
+      ['Urine dipstick blood', 'Trace', 'high'],
+      ['Urine RBCs', '20 to 30', 'high', 'Glomerular bleeding with normal kidney function.'],
+    ],
     a: 'Mesangial IgA deposits',
     wrong: {
       'Linear IgG with crescents': 'Anti-GBM disease.',
@@ -453,12 +504,18 @@ export default [
   {
     id: 'uwc_np011', src: 'NP-011', chapter: 'uwc-np-vasc', tag: 'Hypertensive nephrosclerosis',
     ask: 'Most likely cause?',
-    s: 'A 70-year-old man has worsening tiredness and has not seen a doctor in 15 years. He takes naproxen now and then for knee arthritis. Hb 10.5, creatinine 3.0, BUN 45, K 5.1. **Normal urine sediment**. **Ultrasound: two small kidneys**, no hydronephrosis. Biopsy: **thick-walled, narrowed small arteries with scarred glomeruli**.',
+    s: 'A 70-year-old man has worsening tiredness and has not seen a doctor in 15 years. He takes naproxen now and then for knee arthritis. **Ultrasound: two small kidneys**, no hydronephrosis. Biopsy: **thick-walled, narrowed small arteries with scarred glomeruli**.',
     w: {
-      'Normal urine sediment': 'A bland sediment points away from glomerulonephritis and toward vascular or chronic disease.',
       'Ultrasound: two small kidneys': 'Small kidneys mean long-standing chronic kidney disease.',
       'thick-walled, narrowed small arteries with scarred glomeruli': 'Arteriolosclerosis with glomerular scarring is the picture of nephrosclerosis.',
     },
+    labs: [
+      ['Hemoglobin (male)', 10.5],
+      ['Creatinine', 3],
+      ['BUN', 45],
+      ['Potassium', 5.1],
+      ['Urinalysis', 'Normal sediment', 'normal', 'A bland sediment points away from glomerulonephritis and toward vascular or chronic disease.'],
+    ],
     a: 'Long-standing hypertension',
     wrong: {
       'Analgesic use': 'That causes papillary necrosis and interstitial nephritis.',
@@ -478,11 +535,14 @@ export default [
   {
     id: 'uwc_np138', src: 'NP-138', chapter: 'uwc-np-vasc', tag: 'Diabetic screening',
     ask: 'Which urine substance best screens for early diabetic nephropathy?',
-    s: 'A 21-year-old woman has had **type 1 diabetes for 6 years** on insulin, with **normal kidney function**. HbA1c 7%.',
+    s: 'A 21-year-old woman has had **type 1 diabetes for 6 years** on insulin, with **normal kidney function**.',
     w: {
       'type 1 diabetes for 6 years': 'Annual screening for nephropathy starts 5 years after a type 1 diagnosis.',
       'normal kidney function': 'Early diabetic nephropathy shows up in the urine before creatinine rises.',
     },
+    labs: [
+      ['HbA1c', 7],
+    ],
     a: 'Urine albumin-to-creatinine ratio',
     wrong: {
       'Urine glucose': 'It reflects blood glucose, not kidney damage.',
@@ -503,12 +563,15 @@ export default [
   {
     id: 'uwc_np229', src: 'NP-229', chapter: 'uwc-np-vasc', tag: 'Hyaline arteriolosclerosis',
     ask: 'Which underlying condition does he most likely have?',
-    s: 'A 67-year-old man has months of weakness, tiredness, poor appetite, nausea and **itching**. Pitting leg edema, scratch marks. **Creatinine 3.4, BUN 48**. Biopsy: widespread **arteriolar narrowing with smooth, glassy, PAS-positive material in the walls**.',
+    s: 'A 67-year-old man has months of weakness, tiredness, poor appetite, nausea and **itching**. Pitting leg edema, scratch marks. Biopsy: widespread **arteriolar narrowing with smooth, glassy, PAS-positive material in the walls**.',
     w: {
       'itching': 'Retained uremic toxins cause itching.',
-      'Creatinine 3.4, BUN 48': 'Months of symptoms with raised creatinine: chronic kidney disease.',
       'arteriolar narrowing with smooth, glassy, PAS-positive material in the walls': 'Hyaline arteriolosclerosis; when it affects both arterioles it is typical of one disease.',
     },
+    labs: [
+      ['Creatinine', 3.4, null, 'Months of symptoms with raised creatinine: chronic kidney disease.'],
+      ['BUN', 48],
+    ],
     a: 'Diabetes mellitus',
     wrong: {
       'Malignant hypertension': 'It gives onion-skin changes and fibrinoid necrosis.',
@@ -528,14 +591,16 @@ export default [
   {
     id: 'uwc_np020', src: 'NP-020', chapter: 'uwc-np-vasc', tag: 'ACE inhibitor in RAS',
     ask: 'The creatinine rise reflects a drug effect on which structure?',
-    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. Creatinine 1.1. He starts **ramipril**. Three weeks later: BP 142/85, **creatinine 2**.',
+    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. He starts **ramipril**. Three weeks later his BP is 142/85.',
     w: {
       'chest pain on exertion': 'Angina points to widespread atherosclerosis.',
       'Weak right femoral pulse': 'Peripheral artery disease: the renal arteries may be narrowed too.',
       'left carotid bruit': 'Turbulent flow from carotid atherosclerosis, more evidence of diffuse vascular disease.',
       'ramipril': 'ACE inhibitors cut angiotensin II, which normally constricts the efferent arteriole.',
-      'creatinine 2': 'Behind a renal artery stenosis, GFR depends on angiotensin II, so blocking it drops GFR.',
     },
+    labs: [
+      ['Creatinine', '1.1 → 2', null, 'Behind a renal artery stenosis, GFR depends on angiotensin II, so blocking it drops GFR.'],
+    ],
     a: 'The efferent arteriole',
     wrong: {
       'The afferent arteriole': 'Prostaglandins dilate it; NSAIDs affect it.',
@@ -555,13 +620,17 @@ export default [
   {
     id: 'uwc_np132', src: 'NP-132', chapter: 'uwc-np-vasc', tag: 'Scleroderma renal crisis',
     ask: 'Primary injury to which structure caused her AKI?',
-    s: 'A 48-year-old woman with **systemic sclerosis** has days of headache, blurred vision, nausea and **reduced urine output**. **BP 190/110**. Diffuse skin thickening over hands, face and chest. Flame-shaped retinal hemorrhage. BUN and creatinine raised, normal recently. **Urine sediment bland**.',
+    s: 'A 48-year-old woman with **systemic sclerosis** has days of headache, blurred vision, nausea and **reduced urine output**. **BP 190/110**. Diffuse skin thickening over hands, face and chest. Flame-shaped retinal hemorrhage.',
     w: {
       'systemic sclerosis': 'Scleroderma renal crisis damages small renal arteries.',
       'reduced urine output': 'Abrupt fall in kidney perfusion.',
       'BP 190/110': 'Narrowed renal vessels trigger renin release and malignant hypertension.',
-      'Urine sediment bland': 'No red cell casts: the problem is vascular, not glomerulonephritis.',
     },
+    labs: [
+      ['BUN', 'Normal → raised', 'high'],
+      ['Creatinine', 'Normal → raised', 'high'],
+      ['Urinalysis', 'Bland sediment', 'normal', 'No red cell casts: the problem is vascular, not glomerulonephritis.'],
+    ],
     a: 'Small renal arteries (onion-skin thickening)',
     wrong: {
       'Glomeruli': 'The glomeruli are hurt only later, from low blood flow; the first change is in the small arteries.',
@@ -658,12 +727,17 @@ export default [
   {
     id: 'uwc_np217', src: 'NP-217', chapter: 'uwc-np-vasc', tag: 'Renal infarct',
     ask: 'Most likely diagnosis?',
-    s: 'A 54-year-old man has **sudden right flank pain** with nausea. Kidney stones 5 years ago. **Occasional palpitations**. Hypertension, obesity, sleep apnea. **Temp 38 C**, BP 170/98. Right flank tender. Urine: 2+ RBCs, no WBCs or protein. A representative kidney specimen is shown.',
+    s: 'A 54-year-old man has **sudden right flank pain** with nausea. Kidney stones 5 years ago. **Occasional palpitations**. Hypertension, obesity, sleep apnea. **Temp 38 C**, BP 170/98. Right flank tender. A representative kidney specimen is shown.',
     w: {
       'sudden right flank pain': 'Sudden flank pain can be a stone or a blocked renal artery.',
       'Occasional palpitations': 'Possible atrial fibrillation, a source of emboli.',
       'Temp 38 C': 'Low-grade fever can come from dying tissue.',
     },
+    labs: [
+      ['Urine dipstick blood', '2+', 'high'],
+      ['Urine WBCs', 'None', 'normal'],
+      ['Urine dipstick protein', 'Negative', 'normal'],
+    ],
     a: 'Renal infarction',
     wrong: {
       'Nephrolithiasis': 'A stone shows as a dense spot with a dilated ureter above it, not a wedge of dead tissue.',
@@ -683,12 +757,15 @@ export default [
   {
     id: 'uwc_np222', src: 'NP-222', chapter: 'uwc-np-vasc', tag: 'Bland sediment in RAS',
     ask: 'What would a repeat urinalysis most likely show?',
-    s: 'A 75-year-old man has had **resistant hypertension** for weeks despite several drugs. Right carotid endarterectomy, MI 2 years ago, CABG 1 year ago; ex-smoker. **Ramipril is added**; a week later **creatinine is 2.1** (1.1 before). Earlier urinalysis normal.',
+    s: 'A 75-year-old man has had **resistant hypertension** for weeks despite several drugs. Right carotid endarterectomy, MI 2 years ago, CABG 1 year ago; ex-smoker. **Ramipril is added**, and his creatinine is rechecked a week later.',
     w: {
       'resistant hypertension': 'With diffuse atherosclerosis, suspect renal artery stenosis.',
       'Ramipril is added': 'ACE inhibition removes efferent constriction, dropping GFR behind a stenosis.',
-      'creatinine is 2.1': 'A creatinine rise within a week of starting an ACE inhibitor.',
     },
+    labs: [
+      ['Creatinine', '1.1 → 2.1', null, 'A creatinine rise within a week of starting an ACE inhibitor.'],
+      ['Urinalysis', 'Normal (before ramipril)', 'normal'],
+    ],
     a: 'Normal: no protein, cells or casts',
     wrong: {
       'Protein 2+ with red cell casts': 'That is glomerulonephritis.',
@@ -833,11 +910,13 @@ export default [
   {
     id: 'uwc_np027', src: 'NP-027', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC metastases',
     ask: 'Primary site of the metastases?',
-    s: 'A 63-year-old man has fever, poor appetite and chest pain on deep breathing. He has smoked half a pack a day for 30 years. **Hematocrit 56%**. Imaging: **multiple round lesions in both lungs**. Biopsy of one lesion is shown.',
+    s: 'A 63-year-old man has fever, poor appetite and chest pain on deep breathing. He has smoked half a pack a day for 30 years. Imaging: **multiple round lesions in both lungs**. Biopsy of one lesion is shown.',
     w: {
-      'Hematocrit 56%': 'Some tumors make erythropoietin, raising the red cell mass (paraneoplastic polycythemia).',
       'multiple round lesions in both lungs': 'Round "cannonball" lesions in both lungs are typical bloodborne metastases.',
     },
+    labs: [
+      ['Hematocrit (male)', 56, null, 'Some tumors make erythropoietin, raising the red cell mass (paraneoplastic polycythemia).'],
+    ],
     a: 'Kidney',
     wrong: {
       'Colon': 'Colon cancer forms glands and does not raise the haematocrit.',
@@ -882,12 +961,15 @@ export default [
   {
     id: 'uwc_np085', src: 'NP-085', chapter: 'uwc-np-tumour', tag: 'Bladder cancer stage',
     ask: 'Which feature would most suggest a poor prognosis?',
-    s: 'A 73-year-old man has had **bright red blood at the end of urination** several times, without frequency or pain. Hypertension, chronic bronchitis; **smoked a pack a day for 30 years**. Urine: blood; **cytology positive for malignant cells**. Cystoscopy with biopsy is planned.',
+    s: 'A 73-year-old man has had **bright red blood at the end of urination** several times, without frequency or pain. Hypertension, chronic bronchitis; **smoked a pack a day for 30 years**. Cystoscopy with biopsy is planned.',
     w: {
       'bright red blood at the end of urination': 'Painless hematuria in an older smoker suggests urothelial cancer.',
       'smoked a pack a day for 30 years': 'Smoking is the main risk factor for bladder cancer.',
-      'cytology positive for malignant cells': 'Malignant cells shed into the urine confirm a urothelial cancer.',
     },
+    labs: [
+      ['Urine dipstick blood', 'Positive', 'high'],
+      ['Urine cytology', 'Malignant cells', 'high', 'Malignant cells shed into the urine confirm a urothelial cancer.'],
+    ],
     a: 'Invasion of the muscularis propria',
     wrong: {
       'High-grade flat lesion': 'High-grade flat lesions are serious, but depth of invasion predicts outcome more.',
@@ -907,12 +989,16 @@ export default [
   {
     id: 'uwc_np123', src: 'NP-123', chapter: 'uwc-np-tumour', tag: 'Urothelial cancer risk',
     ask: 'Major risk factor for his current condition?',
-    s: 'A 68-year-old man has **intermittent painless hematuria**. Transdermal testosterone for low testosterone and ED. **Smoked a pack a day for 40 years**; drinks daily; travels to Mexico for work. Smooth prostate. Urine: >50 RBC/hpf, no casts or dysmorphic cells; **cytology positive for malignant cells**. Kidney ultrasound normal.',
+    s: 'A 68-year-old man has **intermittent painless hematuria**. Transdermal testosterone for low testosterone and ED. **Smoked a pack a day for 40 years**; drinks daily; travels to Mexico for work. Smooth prostate. Kidney ultrasound normal.',
     w: {
       'intermittent painless hematuria': 'Painless hematuria in an older man suggests urothelial cancer.',
       'Smoked a pack a day for 40 years': 'Tobacco carcinogens are excreted in urine and bathe the urothelium.',
-      'cytology positive for malignant cells': 'Malignant cells in the urine with normal kidneys point to bladder cancer.',
     },
+    labs: [
+      ['Urine RBCs', '>50, not dysmorphic', 'high'],
+      ['Urine casts', 'None', 'normal'],
+      ['Urine cytology', 'Malignant cells', 'high', 'Malignant cells in the urine with normal kidneys point to bladder cancer.'],
+    ],
     a: 'Tobacco smoking',
     wrong: {
       'Testosterone therapy': 'Testosterone is not linked to bladder cancer.',
@@ -932,13 +1018,17 @@ export default [
   {
     id: 'uwc_np125', src: 'NP-125', chapter: 'uwc-np-tumour', tag: 'RCC with hypercalcaemia',
     ask: 'Most likely diagnosis?',
-    s: 'A 64-year-old man has **intermittent hematuria** for 2 months and has **lost 4.5 kg**. **Smoked a pack a day for 30 years**. Enlarged, firm prostate. **Calcium 12.3**. Urine: 30 to 40 RBC/hpf, no casts. Abdominal CT is shown.',
+    s: 'A 64-year-old man has **intermittent hematuria** for 2 months and has **lost 4.5 kg**. **Smoked a pack a day for 30 years**. Enlarged, firm prostate. Abdominal CT is shown.',
     w: {
       'intermittent hematuria': 'Painless hematuria in an older smoker suggests a urinary tract cancer.',
       'lost 4.5 kg': 'Weight loss suggests malignancy.',
       'Smoked a pack a day for 30 years': 'Smoking raises the risk of kidney and bladder cancers.',
-      'Calcium 12.3': 'Some tumors secrete PTH-related protein (paraneoplastic hypercalcemia).',
     },
+    labs: [
+      ['Calcium', 12.3, null, 'Some tumors secrete PTH-related protein (paraneoplastic hypercalcemia).'],
+      ['Urine RBCs', '30 to 40', 'high'],
+      ['Urine casts', 'None', 'normal'],
+    ],
     a: 'Renal cell carcinoma',
     wrong: {
       'Bladder cancer': 'Bladder cancer does not cause a kidney mass or PTHrP-driven high calcium.',

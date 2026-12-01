@@ -486,8 +486,41 @@ function flagOf(ref, v) {
   return 'normal';
 }
 
+// The last number in a value: '1.2 → 3.0' → 3.0, '>50' → 50.
+const lastNum = (v) => {
+  if (typeof v === 'number') return v;
+  const m = String(v).replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?!.*\d)/);
+  return m ? Number(m[0]) : null;
+};
+
+/**
+ * A case's own lab table (MW Concise `labs`): each row is
+ * [name, value, flag?, note?, range?]. The name looks up the unit and range;
+ * the flag is worked out from the range when the value is a number (or ends
+ * in one, as in '1.2 → 3.0'), else it is given. `note` is the clue note the
+ * row carries (why it matters), `range` overrides the reference text when
+ * the case states its own normal range.
+ */
+export function caseLabRows(c) {
+  if (!Array.isArray(c?.labs)) return null;
+  return c.labs.map(([name, value, flag, note, range]) => {
+    const ref = REF[name] || EXTRA[name];
+    if (!ref) throw new Error(`labs: no reference range for "${name}" (${c.id})`);
+    const n = lastNum(value);
+    return {
+      name: name.replace(/ \((male|female|child)\)$/, ''),
+      value: typeof value === 'number' ? fmt(value) : value,
+      unit: ref.u, range: range || rangeText(ref), ctx: !ref.r,
+      flag: flag || (ref.r && n != null ? flagOf(ref, n) : null), note: note || null,
+    };
+  });
+}
+
 /** The lab panel for a case: [{ name, value, unit, range, flag, note }], or null. */
-export function labsFor(id) {
+export function labsFor(id, c) {
+  // MW Concise nephrology: the panel is the case's own table (taken from the
+  // MW Original stem); the old invented panels are not used.
+  if (String(id).startsWith('uwc_np')) return caseLabRows(c);
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {
@@ -505,6 +538,29 @@ export function labsFor(id) {
  * few more common Step 1 values no case uses yet, grouped as on the exam.
  */
 const EXTRA = {
+  // Values the MW Concise case tables use (nephrology).
+  'Lithium': { u: 'mEq/L', r: [0.8, 1.2], t: '0.8-1.2 (therapeutic)' },
+  'eGFR': { u: 'mL/min/1.73 m²', r: [90, null], t: '> 90' },
+  'Urine copper': { u: 'mcg/24 h', r: [null, 39], t: '< 40' },
+  'Urine specific gravity': { u: '', r: [1.003, 1.030] },
+  'Urine potassium': { u: '', t: 'varies with intake' },
+  'Urine ammonium': { u: '', t: 'rises in acidosis' },
+  'Urine dipstick protein': { u: '', t: 'negative' },
+  'Urine dipstick blood': { u: '', t: 'negative' },
+  'Urine RBCs': { u: '/hpf', t: '0-2' },
+  'Urine WBCs': { u: '/hpf', t: '0-5' },
+  'Urine casts': { u: '', t: 'none (a few hyaline is normal)' },
+  'Urine bacteria': { u: '', t: 'none' },
+  'Urine eosinophils': { u: '/hpf', t: 'none' },
+  'Urine cytology': { u: '', t: 'no malignant cells' },
+  'Urinalysis': { u: '', t: 'no protein, blood, cells or casts' },
+  'Iron studies': { u: '', t: 'normal' },
+  'Bleeding time': { u: 'min', t: '2-7' },
+  'Complement': { u: '', t: 'normal C3 and C4' },
+  'ANA': { u: '', t: 'negative' },
+  'Anti-PLA2R antibodies': { u: '', t: 'negative' },
+  'Anti-tTG IgA': { u: '', t: 'negative' },
+  'ADH (vasopressin)': { u: '', t: 'rises with serum osmolality' },
   'Uric acid': { u: 'mg/dL', r: [3.0, 8.2] },
   'AST': { u: 'U/L', r: [12, 38] },
   'ALT': { u: 'U/L', r: [10, 40] },
@@ -576,7 +632,9 @@ const GROUPS = [
   ['Blood count & clotting', ['Hemoglobin (male)', 'Hemoglobin (female)', 'Hemoglobin (child)', 'Hematocrit (male)', 'Hematocrit (female)', 'MCV', 'Reticulocytes', 'WBC', 'Eosinophils', 'Platelets', 'PT', 'PTT', 'Fibrinogen', 'ESR', 'Ferritin', 'Transferrin saturation']],
   ['Immunology', ['C3', 'C4', 'IgG', 'IgM', 'IgA', 'IgE', 'CD4 count', 'ASO titre', 'Serum ACE']],
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
-  ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine']],
+  ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
+    'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
+  ['Other', ['Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
   group,
