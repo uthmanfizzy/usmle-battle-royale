@@ -707,6 +707,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const labs = useMemo(() => bank.labs?.(c.id) || null, [bank, c.id]);
   const [labsOpen, setLabsOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
+  const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
   const showOrig = !!(bank.extras && c.src);
   const [guesses, setGuesses] = useState({});   // lab name -> 'low' | 'normal' | 'high' | 'shown'
   const labHits = labs ? labs.filter(l => guesses[l.name] && guesses[l.name] === l.flag).length : 0;
@@ -752,7 +753,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // (HY Fun), it stops once answered and the explanation waits. Frozen while
   // paused, and while a clue or a choice pop-up is open.
   const live = useRef({});
-  live.current = { done, paused: paused || labsOpen || origOpen || hold, choose, advance, reading: open != null || why != null };
+  live.current = { done, canRate, timeUp: () => setExpHidden(true), paused: paused || labsOpen || origOpen || hold, choose, advance, reading: open != null || why != null };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
@@ -770,7 +771,12 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       if (phase === 'read') {
         remaining.current = Math.max(0, remaining.current - dt);
         setLeft(remaining.current / 1000);
-        if (remaining.current <= 0) { clearInterval(t); L.advance(); }
+        if (remaining.current <= 0) {
+          clearInterval(t);
+          // Signed in: never skip past an unrated question; the explanation
+          // folds away and the rating (or Submit) moves on.
+          if (L.canRate) L.timeUp(); else L.advance();
+        }
         return;
       }
       remaining.current = Math.max(0, remaining.current - dt);
@@ -915,6 +921,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
             </div>
 
+            {expHidden ? (
+              <button type="button" className="hq-exp-show" onClick={() => setExpHidden(false)}>
+                Read time is up · show explanation again
+              </button>
+            ) : (<>
             <p className="hq-x">{q?.x || c.learn.plain}</p>
 
             <div className="hq-hy">
@@ -936,12 +947,13 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 <p>{whyOf(pick)}</p>
               </div>
             )}
+            </>)}
 
             {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} sqlFile={bank.sqlFile} />}
 
             <button type="button" className="hq-next" onClick={advance}>
               <span>{index + 1 < total ? 'Submit · next question →' : 'Submit · see results ★'}</span>
-              <small className="hq-next-in">{READ ? ((open != null || why != null) ? 'paused while reading' : `auto in ${Math.ceil(left)}s${canRate ? ' · or tap a rating' : ''}`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
+              <small className="hq-next-in">{READ ? (expHidden ? 'tap a rating above to save it and move on' : (open != null || why != null) ? 'paused while reading' : canRate ? `explanation hides in ${Math.ceil(left)}s · rate to move on` : `auto in ${Math.ceil(left)}s`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
             </button>
           </section>
         )}
