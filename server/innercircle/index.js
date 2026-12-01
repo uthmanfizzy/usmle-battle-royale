@@ -96,6 +96,24 @@ const SYSTEMS = [
     ],
   },
   {
+    id: 'gyn', name: 'Gynecology', icon: '🌸', pages: [320, 390],
+    sections: [
+      ['Puberty, Menstruation & Menopause', './gyn/menstrual'],
+      ['Infertility & Amenorrhea', './gyn/amenorrhea'],
+      ['Hyperandrogenism & PCOS', './gyn/androgen'],
+      ['Pelvic Pain & PID', './gyn/pelvic'],
+      ['Breast', './gyn/breast'],
+      ['Uterus', './gyn/uterus'],
+      ['Cervix', './gyn/cervix'],
+      ['Ovary', './gyn/ovary'],
+      ['Vulva & Vagina', './gyn/vulva'],
+      ['Disorders of Sex Development', './gyn/dsd'],
+      ['Male Reproductive', './gyn/male'],
+      ['Pediatric Reproductive', './gyn/peds'],
+      ['Contraception & Drugs', './gyn/drugs'],
+    ],
+  },
+  {
     id: 'psych', name: 'Psychiatry', icon: '💭', pages: [934, 998],
     sections: [
       ['Defenses, Delirium & Amnesia', './psych/delirium'],
