@@ -281,7 +281,7 @@ export default [
     w: {
       'takes oral potassium supplements': 'On a high potassium intake, the principal cells secrete K, so urine K can exceed the filtered load.',
     },
-    cols: ['Bowman', 'End PCT', 'Early DCT', 'Urine'],
+    cols: ['Bowman', 'End PCT', 'End TAL', 'End CD'],
     a: '100% | 35% | 10% | 110%',
     wrong: {
       '100% | 35% | 70% | 110%': 'The loop reabsorbs most of the rest.',

@@ -191,7 +191,50 @@ const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
 // each choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑').
 const cellsOf = (key) => String(key).split(' | ');
 const tableText = (c, key) => c.cols.map((h, i) => `${h} ${cellsOf(key)[i] ?? ''}`).join(' · ');
-const cellTone = (v) => (/↑/.test(v) ? ' is-up' : /↓/.test(v) ? ' is-down' : '');
+const UP_WORD = /^(?:(?:slightly|markedly|very) )?(?:high|raised|increased?|up|rises|elevated)$/i;
+const DOWN_WORD = /^(?:(?:slightly|markedly|very) )?(?:low|decreased?|reduced|down|falls)$/i;
+const cellTone = (v) => (/↑/.test(v) || UP_WORD.test(v) ? ' is-up' : /↓/.test(v) || DOWN_WORD.test(v) ? ' is-down' : '');
+// A value word in a list answer ('high', 'slightly low', 'no change') or a number.
+const VALUE_RE = /^(?:(?:(?:slightly|markedly|very|near) )?(?:high|low|normal|raised|up|down|unchanged|increased?|decreased?|reduced|rises|falls|elevated)|no change|-?\d+(?:\.\d+)?%?)$/i;
+function splitCell(cell) {
+  if (VALUE_RE.test(cell)) return { label: '', v: cell };
+  const w = cell.split(' ');
+  for (let k = Math.min(3, w.length - 1); k >= 1; k--) {   // longest value first: 'slightly low'
+    if (VALUE_RE.test(w.slice(-k).join(' '))) return { label: w.slice(0, -k).join(' '), v: w.slice(-k).join(' ') };
+    if (VALUE_RE.test(w.slice(0, k).join(' '))) return { label: w.slice(k).join(' '), v: w.slice(0, k).join(' ') };
+  }
+  return null;
+}
+// Capitalise 'high' or 'serum sodium', but leave 'pH' alone.
+const cap = (s) => (/^[a-z][A-Z]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1));
+// MW Original list answers ('High, low, high, normal, low' or 'Renin high,
+// AT I low, ...') as a table: { cols, cells: { option: [values] } }, or null
+// when the options are not a clean list. Headers come from the labels in the
+// options, else from the Concise case's own `cols`.
+function origTable(c) {
+  const opts = c.orig?.options || [];
+  const split = opts.map(o => o.split(/,\s+/));
+  const n = split[0]?.length || 0;
+  if (n < 2 || split.some(s => s.length !== n)) return null;
+  const cols = [];
+  const vals = split.map(() => []);
+  for (let j = 0; j < n; j++) {
+    const parts = split.map(s => splitCell(s[j]));
+    if (parts.some(p => !p)) return null;
+    const label = parts[0].label.toLowerCase();
+    if (parts.some(p => p.label.toLowerCase() !== label)) return null;
+    const head = label ? cap(parts[0].label) : (c.cols?.length === n ? c.cols[j] : null);
+    if (!head) return null;
+    cols.push(head);
+    parts.forEach((p, i) => vals[i].push(p.v));
+  }
+  return { cols, cells: Object.fromEntries(opts.map((o, i) => [o, vals[i]])) };
+}
+// A table cell as shown: '↑ High', '↓ Low', 'Normal', '7.49'.
+const showCell = (v) => {
+  if (/[↑↓—]/.test(v) || /^-?\d/.test(v)) return v;
+  return `${UP_WORD.test(v) ? '↑ ' : DOWN_WORD.test(v) ? '↓ ' : ''}${cap(v)}`;
+};
 const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
@@ -698,7 +741,10 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const { correct, items } = useMemo(() => choicesOf(c), [c]);
   // UW Original options keep their order; Concise's own choices are shuffled.
   const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
-  const cols = c.orig ? null : c.cols;   // table choices only for Concise's own options
+  // Table choices: Concise's own `cols` options, or MW Original list answers.
+  const table = useMemo(() => (c.orig ? origTable(c) : c.cols ? { cols: c.cols, cells: null } : null), [c]);
+  const cols = table?.cols || null;
+  const cellsFor = (label) => (table?.cells ? table.cells[label] : cellsOf(label)) || [];
   const options = choices.map(o => o.key);
   const [pick, setPick] = useState(null);       // choice key, or 'timeout'
   const [open, setOpen] = useState(null);       // open clue index
@@ -883,7 +929,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 >
                   <span className="hq-opt-l">{LETTERS[i]}</span>
                   {cols
-                    ? cellsOf(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${cols[j]} ${v}`}>{v}</span>)
+                    ? cellsFor(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${cols[j]} ${v}`}>{showCell(v)}</span>)
                     : <span className="hq-opt-t">{label}</span>}
                   {done && id === correct && <span className="hq-opt-m" aria-hidden="true">✓</span>}
                   {done && id === pick && !right && <span className="hq-opt-m" aria-hidden="true">✕</span>}
