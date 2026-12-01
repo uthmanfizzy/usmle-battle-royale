@@ -7,12 +7,11 @@ export default [
   // ── AKI and interstitial ───────────────────────────────────────────────
   {
     id: 'uwc_np032', src: 'NP-032', chapter: 'uwc-np-aki', tag: 'Sublethal ischaemic injury',
-    ask: 'Earliest change?',
-    s: 'During **brief, sublethal ischaemia**, **proximal tubule cells** run **short of ATP**. The insult lasts only minutes and the cells survive. No necrosis is seen.',
+    ask: 'Earliest tubular change during the ischemia?',
+    s: 'Researchers lower kidney perfusion in mice in septic shock until the tubules stop working from **sublethal ischemia**. **Tubular function recovers within hours** of restoring blood flow.',
     w: {
-      'brief, sublethal ischaemia': 'Injury that the cells can still recover from.',
-      'proximal tubule cells': 'Highly active cells that are very sensitive to low oxygen.',
-      'short of ATP': 'The actin cytoskeleton and ion pumps depend on ATP.',
+      'sublethal ischemia': 'Cells are injured but survive: ATP falls and the cytoskeleton loosens.',
+      'Tubular function recovers within hours': 'A quick recovery means the change was early and reversible, not cell death.',
     },
     a: 'Loss of cell polarity (pumps move off the basolateral side)',
     wrong: {
@@ -26,12 +25,12 @@ export default [
   },
   {
     id: 'uwc_np055', src: 'NP-055', chapter: 'uwc-np-aki', tag: 'NSAIDs and the afferent arteriole',
-    ask: 'Mechanism?',
-    s: 'A man with **heart failure** has a **creatinine rise** after starting **ibuprofen** for knee pain. He is 72, on furosemide and lisinopril, with an ejection fraction of 25%. Urine sediment is bland.',
+    ask: 'What explains the temporary decline in kidney function?',
+    s: 'A 60-year-old woman\'s creatinine is 2.2 (1.2 a year ago). She has **systolic heart failure** from nonischemic cardiomyopathy on a stable regimen. She has taken **ibuprofen for 2 weeks** for knee osteoarthritis. **Urinalysis is bland**. Off ibuprofen, kidney function normalizes within a week.',
     w: {
-      'heart failure': 'Low renal perfusion makes the kidney depend on prostaglandins.',
-      'creatinine rise': 'GFR has fallen after the new drug.',
-      'ibuprofen': 'An NSAID that blocks prostaglandin synthesis.',
+      'systolic heart failure': 'Low cardiac output makes the kidney depend on prostaglandins to keep the afferent arteriole open.',
+      'ibuprofen for 2 weeks': 'NSAIDs block prostaglandin synthesis.',
+      'Urinalysis is bland': 'No protein, cells or casts: a hemodynamic, not structural, problem.',
     },
     a: 'Loss of prostaglandin dilation of the afferent arteriole',
     wrong: {
@@ -45,13 +44,14 @@ export default [
   },
   {
     id: 'uwc_np115', src: 'NP-115', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
-    ask: 'Urine microscopy?',
-    s: 'A **military recruit** has **dark urine** and **muscle pain** after **training in the heat**. He is 19, with diffuse muscle tenderness. Dipstick is strongly positive for blood, but few RBCs are seen, and CK is 45 000.',
+    ask: 'Most likely urine microscopy finding?',
+    s: 'A 21-year-old military recruit has diffuse muscle aches, weakness and **dark urine** after **rigorous training in hot weather**. BP 100/60, HR 105; dry mucosa; tender thighs and calves. **K 5.6**, HCO3 18, BUN 30, **creatinine 2.0**, calcium 6.8, phosphorus 7.8, **CK 22,000**.',
     w: {
-      'military recruit': 'Unaccustomed extreme exercise.',
-      'dark urine': 'Myoglobin colours the urine brown.',
-      'muscle pain': 'Myalgia from muscle breakdown (rhabdomyolysis).',
-      'training in the heat': 'Heat and exertion cause rhabdomyolysis.',
+      'dark urine': 'Myoglobin from damaged muscle colors the urine.',
+      'rigorous training in hot weather': 'Exertion with dehydration breaks down muscle (rhabdomyolysis).',
+      'K 5.6': 'Damaged muscle cells release potassium and phosphate.',
+      'creatinine 2.0': 'Myoglobin injures the tubules, causing acute kidney injury.',
+      'CK 22,000': 'A huge CK rise confirms rhabdomyolysis.',
     },
     a: 'Muddy brown granular casts',
     wrong: {
@@ -65,11 +65,11 @@ export default [
   },
   {
     id: 'uwc_np119', src: 'NP-119', chapter: 'uwc-np-aki', tag: 'Toxic ATN',
-    ask: 'Condition causing similar pathology?',
-    s: 'A kidney biopsy shows **ischaemic acute tubular necrosis** with **sloughed tubular cells**. The patient had prolonged hypotension after surgery. Several other causes are considered.',
+    ask: 'Which condition causes the most similar kidney pathology?',
+    s: 'A 72-year-old man in **septic shock from pneumonia** has AKI: creatinine 2.2 to 3.6 by day 3, low urine output. **Biopsy: acute tubular necrosis**. He recovers; creatinine is 1.1 by day 7.',
     w: {
-      'ischaemic acute tubular necrosis': 'Tubule death from low blood flow.',
-      'sloughed tubular cells': 'Dead cells fall into the lumen and form casts.',
+      'septic shock from pneumonia': 'Shock causes ischemic tubular injury.',
+      'Biopsy: acute tubular necrosis': 'Other causes of ATN include toxins and pigments that injure tubular cells.',
     },
     a: 'Severe rhabdomyolysis',
     wrong: {
@@ -83,11 +83,12 @@ export default [
   },
   {
     id: 'uwc_np121', src: 'NP-121', chapter: 'uwc-np-aki', tag: 'Haemodynamics of dehydration',
-    ask: 'Changes?',
-    s: 'A woman on a **thiazide** is **severely dehydrated**. Angiotensin II is high. She is 80, has been vomiting for 2 days and is orthostatic. Columns show renal plasma flow, GFR and filtration fraction.',
+    ask: 'Changes in renal plasma flow, GFR and filtration fraction?',
+    s: 'A 72-year-old man has 24 hours of **diarrhea and vomiting** and has drunk little. He takes hydrochlorothiazide but has stopped it. **BP 90/60, HR 105**. Dry mucosa. **Urine specific gravity 1.030**.',
     w: {
-      'thiazide': 'A diuretic that causes volume loss.',
-      'severely dehydrated': 'Low blood volume and low renal blood flow.',
+      'diarrhea and vomiting': 'Fluid loss causes hypovolemia.',
+      'BP 90/60, HR 105': 'Low pressure triggers angiotensin II, which constricts the efferent arteriole most.',
+      'Urine specific gravity 1.030': 'Concentrated urine: the kidney is conserving water.',
     },
     cols: ['Renal plasma flow', 'GFR', 'Filtration fraction'],
     a: 'Very low | Low | Increased',
@@ -102,12 +103,12 @@ export default [
   },
   {
     id: 'uwc_np154', src: 'NP-154', chapter: 'uwc-np-aki', tag: 'Prerenal AKI',
-    ask: 'Result showing the kidney is compensating?',
-    s: 'After a **haemorrhage**, a man is **oliguric**. His urine output **recovers with fluids**. He is 45 and lost about 1.5 L of blood. His urine is concentrated and his sediment bland.',
+    ask: 'Which result shows the low output was the kidneys compensating?',
+    s: 'A 28-year-old man **bleeds heavily after a car crash**. Over 8 hours he becomes **oliguric with a rising BUN**. After 24 hours of aggressive IV fluids, **urine output rises and BUN falls**.',
     w: {
-      'haemorrhage': 'Blood loss lowers renal perfusion.',
-      'oliguric': 'Urine output below 400 mL a day.',
-      'recovers with fluids': 'The kidney was not structurally damaged.',
+      'bleeds heavily after a car crash': 'Blood loss lowers kidney perfusion.',
+      'oliguric with a rising BUN': 'The kidney holds water and urea to protect volume.',
+      'urine output rises and BUN falls': 'Recovery with fluids means the tubules were intact: prerenal.',
     },
     a: 'Urine sodium below 20 mEq/L',
     wrong: {
@@ -121,11 +122,12 @@ export default [
   },
   {
     id: 'uwc_np167', src: 'NP-167', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN sites',
-    ask: 'Structures showing ischaemic injury?',
-    s: 'A man is **oliguric** after a **cardiac arrest** with prolonged resuscitation. He is 62 and needed 40 minutes of resuscitation. Urine shows muddy brown casts.',
+    ask: 'Which kidney structures most likely show ischemic injury?',
+    s: 'A 54-year-old man with an acute MI has a **cardiac arrest**, is resuscitated and stays stable. On day 2 his **urine output falls to 400 mL/day**. Creatinine 1.1 to 2.4, BUN 16 to 26. Urine: **muddy brown casts**.',
     w: {
-      'oliguric': 'Low urine output from tubular injury.',
-      'cardiac arrest': 'Prolonged loss of renal blood flow.',
+      'cardiac arrest': 'Loss of circulation starves the kidney of oxygen.',
+      'urine output falls to 400 mL/day': 'Oliguria after an ischemic insult to the kidney.',
+      'muddy brown casts': 'Granular casts of shed tubular cells: acute tubular necrosis.',
     },
     a: 'Proximal tubules (straight part) and thick ascending limb',
     wrong: {
@@ -139,11 +141,13 @@ export default [
   },
   {
     id: 'uwc_np172', src: 'NP-172', chapter: 'uwc-np-aki', tag: 'Volume depletion hormones',
-    ask: 'Hormone changes?',
-    s: 'A man with **gastroenteritis** has **orthostatic hypotension** and dry mucosa. He is 30, has had vomiting and diarrhoea for 3 days and HR is 112. Serum osmolality is normal.',
+    ask: 'Which set of hormone changes is most likely?',
+    s: 'A 34-year-old woman has 4 days of cramps, nausea and **watery diarrhea** and feels dizzy on standing; her child had the same. **BP 124/82 lying, 100/70 standing**, HR 98. Dry mouth. Na 144, **BUN 50, creatinine 1.8**. Bland urine with a few hyaline casts. **Urine Na 8**.',
     w: {
-      'gastroenteritis': 'Fluid loss from vomiting and diarrhoea.',
-      'orthostatic hypotension': 'BP falls on standing from low circulating volume.',
+      'watery diarrhea': 'Fluid loss lowers circulating volume.',
+      'BP 124/82 lying, 100/70 standing': 'Orthostatic drop: volume depletion activates the sympathetic system, RAAS and ADH.',
+      'BUN 50, creatinine 1.8': 'A BUN:creatinine ratio over 20 suggests prerenal injury.',
+      'Urine Na 8': 'The kidney is avidly holding sodium.',
     },
     cols: ['ADH', 'Noradrenaline', 'Angiotensin II', 'Endothelin'],
     a: '↑ | ↑ | ↑ | ↑',
@@ -158,11 +162,11 @@ export default [
   },
   {
     id: 'uwc_np225', src: 'NP-225', chapter: 'uwc-np-aki', tag: 'ATN recovery',
-    ask: 'Biopsy one month later?',
-    s: 'A man had **ischaemic ATN** after trauma. His **creatinine is back to normal** a month later. He is 35 and needed dialysis for 10 days. Urine output and electrolytes are now normal.',
+    ask: 'What would a repeat biopsy in 1 month most likely show?',
+    s: 'A 32-year-old man with fractures and **internal bleeding after a car crash** is resuscitated and has femur surgery. On day 2 he is **oliguric**. His kidney biopsy is shown.',
     w: {
-      'ischaemic ATN': 'Tubular cell death with an intact basement membrane.',
-      'creatinine is back to normal': 'Kidney function has recovered.',
+      'internal bleeding after a car crash': 'Hemorrhage lowers kidney perfusion, causing ischemic tubular injury.',
+      'oliguric': 'Oliguria after shock points to acute tubular necrosis.',
     },
     a: 'Regenerated tubular epithelium',
     wrong: {
@@ -176,11 +180,11 @@ export default [
   },
   {
     id: 'uwc_np196', src: 'NP-196', chapter: 'uwc-np-aki', tag: 'Papillary necrosis in sickle trait',
-    ask: 'Most likely cause?',
-    s: 'A young man has **sudden painless gross haematuria**. His **sister has sickle cell disease**. He is 23 and has no flank pain or fever. Coagulation tests are normal, and urine has no casts.',
+    ask: 'Most likely cause of the blood in his urine?',
+    s: 'A 21-year-old man has 1 day of **left flank pain and visible hematuria** with small clots; it is his first episode. **His younger sister has sickle cell disease**. HR 100.',
     w: {
-      'sudden painless gross haematuria': 'Bleeding from the renal medulla.',
-      'sister has sickle cell disease': 'He may carry sickle cell trait.',
+      'left flank pain and visible hematuria': 'Bleeding from the kidney with clots passing down the ureter.',
+      'His younger sister has sickle cell disease': 'He may carry sickle cell trait, which sickles in the hypoxic, hypertonic renal medulla.',
     },
     a: 'Renal papillary necrosis',
     wrong: {
@@ -194,13 +198,13 @@ export default [
   },
   {
     id: 'uwc_np213', src: 'NP-213', chapter: 'uwc-np-aki', tag: 'Drug-induced AIN',
-    ask: 'Affected structure?',
-    s: 'A man has **fever**, a **rash** and **low urine output** a week after starting **ampicillin**. He is 55 and was being treated for sinusitis. Urine shows WBCs and WBC casts, and blood eosinophils are high.',
+    ask: 'Which kidney structure is most likely affected?',
+    s: 'A 47-year-old man took **ampicillin** for sinusitis. A week later he has **fever, a widespread maculopapular rash** and **low urine output**. Creatinine 2.4. Urine: 3 to 4 RBC, 5 to 10 WBC and **3 to 5 eosinophils/hpf**.',
     w: {
-      'fever': 'A systemic hypersensitivity reaction.',
-      'rash': 'A drug hypersensitivity reaction in the skin.',
-      'low urine output': 'Kidney function has fallen with the reaction.',
-      'ampicillin': 'Beta-lactams are a common cause of AIN.',
+      'ampicillin': 'Beta-lactams are a classic cause of drug hypersensitivity in the kidney.',
+      'fever, a widespread maculopapular rash': 'Fever and rash after a new drug suggest an allergic reaction.',
+      'low urine output': 'The kidney is inflamed and failing.',
+      '3 to 5 eosinophils/hpf': 'Urine eosinophils point to allergic inflammation in the kidney.',
     },
     a: 'Renal interstitium',
     wrong: {
@@ -217,12 +221,11 @@ export default [
   {
     id: 'uwc_np024', src: 'NP-024', chapter: 'uwc-np-ab', tag: 'Anion gap acidosis',
     ask: 'Acid-base disorder?',
-    s: 'A confused man has **pH 7.25**, **low PaCO2**, **low bicarbonate** and an **anion gap of 34**. He is 50 and was found at home with a fruity smell on his breath. Serum osmolality is normal.',
+    s: 'A 36-year-old man is **confused, nauseated and hard to rouse**. RR 22. **pH 7.25, PaCO2 28**. **Na 136, Cl 90, HCO3 12**.',
     w: {
-      'pH 7.25': 'Below 7.35, so the blood is acidaemic.',
-      'low PaCO2': 'The lungs are compensating by blowing off CO2.',
-      'low bicarbonate': 'A fall in base: a primary metabolic acidosis.',
-      'anion gap of 34': 'Far above the normal 8-12, so an unmeasured acid is present.',
+      'confused, nauseated and hard to rouse': 'A toxin or a metabolic acid can depress consciousness.',
+      'pH 7.25, PaCO2 28': 'Acidemia with a low PaCO2: the primary problem is metabolic, with respiratory compensation.',
+      'Na 136, Cl 90, HCO3 12': 'Anion gap = 136 - (90 + 12) = 34, far above normal.',
     },
     a: 'Anion gap metabolic acidosis',
     wrong: {
@@ -237,10 +240,10 @@ export default [
   {
     id: 'uwc_np025', src: 'NP-025', chapter: 'uwc-np-ab', tag: 'Urine in DKA',
     ask: 'Urine findings?',
-    s: 'A woman is in **diabetic ketoacidosis**. The **kidneys respond** to the acid load. She is 19 with type 1 diabetes and missed insulin for 2 days. Serum bicarbonate is 8.',
+    s: 'A 23-year-old man with type 1 diabetes is confused and weak. It began 2 days ago with mild diarrhea, and he has **missed several insulin doses** because of poor appetite. His breath **smells fruity**.',
     w: {
-      'diabetic ketoacidosis': 'Ketoacids accumulate in the blood.',
-      'kidneys respond': 'They excrete acid and reclaim bicarbonate.',
+      'missed several insulin doses': 'Without insulin, fat breakdown floods the blood with ketoacids (DKA).',
+      'smells fruity': 'Acetone on the breath is a sign of ketosis.',
     },
     cols: ['Urine pH', 'Urine HCO3', 'Urine NH4'],
     a: '↓ | ↓ | ↑',
@@ -255,10 +258,11 @@ export default [
   },
   {
     id: 'uwc_np077', src: 'NP-077', chapter: 'uwc-np-ab', tag: 'Saline acidosis',
-    ask: 'Changes?',
-    s: 'A man receives **large volumes of normal saline** in the ICU. He is 60 and has received 8 L over 24 hours for sepsis. Albumin and anion gap are normal.',
+    ask: 'Changes since admission: blood pH, serum HCO3, serum Cl, urine Na?',
+    s: 'A 58-year-old woman with a small bowel obstruction is admitted for non-surgical care with normal labs. She is kept nil by mouth and given **about 6 L of isotonic saline** over 2 days. **No vomiting or diarrhea**; her pain improves.',
     w: {
-      'large volumes of normal saline': 'Saline has 154 mEq/L of chloride, far more than plasma.',
+      'about 6 L of isotonic saline': 'Saline has far more chloride than plasma; the chloride load dilutes bicarbonate (hyperchloremic acidosis).',
+      'No vomiting or diarrhea': 'No GI acid or base losses, so the changes come from the fluid itself.',
     },
     cols: ['pH', 'HCO3', 'Chloride', 'Urine sodium'],
     a: '↓ | ↓ | ↑ | ↑',
@@ -273,12 +277,11 @@ export default [
   },
   {
     id: 'uwc_np162', src: 'NP-162', chapter: 'uwc-np-ab', tag: 'Reading a gas',
-    ask: 'Primary disorder?',
-    s: 'A blood gas shows **lower pH**, **lower bicarbonate** and **lower PaCO2** than baseline. The patient is a 40-year-old with a week of diarrhoea. No new lung disease is present.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 34-year-old man has **new confusion and lethargy**. The changes in his **arterial blood gas** from baseline (A) to arrival (B) are graphed below.',
     w: {
-      'lower pH': 'The blood has become more acidic than baseline.',
-      'lower bicarbonate': 'Bicarbonate falls in the same direction as pH.',
-      'lower PaCO2': 'CO2 moves opposite to pH, so it is compensation.',
+      'new confusion and lethargy': 'Severe acid-base disturbances can alter consciousness.',
+      'arterial blood gas': 'Look at the direction of pH first, then whether PaCO2 or bicarbonate moved first.',
     },
     a: 'Metabolic acidosis',
     wrong: {
@@ -292,11 +295,11 @@ export default [
   },
   {
     id: 'uwc_np163', src: 'NP-163', chapter: 'uwc-np-ab', tag: 'DKA treatment',
-    ask: 'What was given?',
-    s: 'A young diabetic has a **high anion gap acidosis** that **resolves within hours** of treatment. She is 18 with type 1 diabetes, vomiting and abdominal pain. Glucose was 520 mg/dL and urine ketones high.',
+    ask: 'Which treatment was he most likely given?',
+    s: 'A 34-year-old man has new confusion and lethargy with an **increased anion gap metabolic acidosis**. After treatment of the cause, he improves within hours: **bicarbonate and sodium have risen, serum osmolality and potassium have fallen**.',
     w: {
-      'high anion gap acidosis': 'Ketoacids are the unmeasured anions.',
-      'resolves within hours': 'Ketone production stopped quickly.',
+      'increased anion gap metabolic acidosis': 'Ketoacids, lactate or toxins add unmeasured anions.',
+      'bicarbonate and sodium have risen, serum osmolality and potassium have fallen': 'Falling osmolality and potassium with rising sodium mean glucose and K moved into cells as the acidosis cleared.',
     },
     a: 'Insulin with IV normal saline',
     wrong: {
@@ -310,11 +313,11 @@ export default [
   },
   {
     id: 'uwc_np178', src: 'NP-178', chapter: 'uwc-np-ab', tag: 'Altitude compensation',
-    ask: 'Changes after three days?',
-    s: 'A hiker has been at **4,000 m for three days**. His breathing is **faster than usual**. He is 30 and was healthy at sea level. His SpO2 is 86%.',
+    ask: 'Which set of acid-base changes is most likely?',
+    s: 'A 24-year-old man from sea level **climbs to 4,000 m** in Colorado. **Over 3 days** he develops headache, nausea, poor sleep, tiredness and slight positional dizziness.',
     w: {
-      '4,000 m for three days': 'Enough time for kidney compensation.',
-      'faster than usual': 'Hypoxia drives breathing, causing respiratory alkalosis.',
+      'climbs to 4,000 m': 'Low oxygen at altitude makes him hyperventilate, causing respiratory alkalosis.',
+      'Over 3 days': 'Over days, the kidney compensates by excreting bicarbonate.',
     },
     cols: ['pH', 'H+ secretion', 'HCO3 reabsorption'],
     a: '↑ | ↓ | ↓',
@@ -329,12 +332,11 @@ export default [
   },
   {
     id: 'uwc_np187', src: 'NP-187', chapter: 'uwc-np-ab', tag: 'DKA gas',
-    ask: 'Acid-base values?',
-    s: 'A young man has **fruity breath**, **polyuria** and **vomiting**. He is 20, has lost weight over a month and his glucose is 480 mg/dL. He breathes deeply and rapidly.',
+    ask: 'Which acid-base values best fit his condition?',
+    s: 'A 23-year-old man has hours of abdominal pain, nausea and one vomit; his **urine smells fruity**. For days he has had **more thirst, more urination and weight loss**. Pale, cool hands and feet.',
     w: {
-      'fruity breath': 'Acetone, a ketone body, is breathed out.',
-      'polyuria': 'Glucose causes an osmotic diuresis.',
-      'vomiting': 'Common in DKA, may add alkalosis.',
+      'urine smells fruity': 'Ketones are spilling into the urine.',
+      'more thirst, more urination and weight loss': 'New diabetes: glucose pulls water into the urine; ketoacids cause acidosis.',
     },
     cols: ['pH', 'PaCO2', 'HCO3'],
     a: '↓ | ↓ | ↓',
@@ -349,11 +351,12 @@ export default [
   },
   {
     id: 'uwc_np206', src: 'NP-206', chapter: 'uwc-np-ab', tag: 'Acute respiratory acidosis',
-    ask: 'Acid-base pattern?',
-    s: 'After an **opioid overdose**, a man has **slow, shallow breathing** for an hour. He is 28, unresponsive, with pinpoint pupils and RR 6. He has no lung disease.',
+    ask: 'Which pattern best matches his acid-base status?',
+    s: 'A 28-year-old man who **injects drugs** is found unresponsive and obtunded, with **slow, shallow breathing** and **pinpoint pupils**. Breath sounds reduced bilaterally. An ABG is drawn on room air before intubation.',
     w: {
-      'opioid overdose': 'Opioids depress the respiratory centre.',
-      'slow, shallow breathing': 'Hypoventilation, so CO2 is retained.',
+      'injects drugs': 'Opioid overdose is the likely cause.',
+      'slow, shallow breathing': 'Hypoventilation retains CO2: acute respiratory acidosis.',
+      'pinpoint pupils': 'Miosis is a sign of opioid effect.',
     },
     cols: ['pH', 'PaCO2', 'HCO3'],
     a: '↓ | ↑ | slightly ↑',
@@ -368,10 +371,10 @@ export default [
   },
   {
     id: 'uwc_np220', src: 'NP-220', chapter: 'uwc-np-ab', tag: 'Diarrhoea acidosis',
-    ask: 'Acid-base values?',
-    s: 'A woman has had **three days of watery diarrhoea**. She is 40, with BP 100/64 and dry mucous membranes. Her anion gap is normal.',
+    ask: 'Expected pH, PaCO2 and bicarbonate?',
+    s: 'A 34-year-old woman has had **watery diarrhea for 3 days**.',
     w: {
-      'three days of watery diarrhoea': 'Stool loses bicarbonate from the gut.',
+      'watery diarrhea for 3 days': 'Stool is rich in bicarbonate; losing it causes metabolic acidosis with respiratory compensation.',
     },
     cols: ['pH', 'PaCO2', 'HCO3'],
     a: '↓ | ↓ | ↓',
@@ -386,13 +389,13 @@ export default [
   },
   {
     id: 'uwc_np221', src: 'NP-221', chapter: 'uwc-np-ab', tag: 'Fanconi syndrome',
-    ask: 'Expected labs?',
-    s: 'An infant has **polyuria**, **rickets** and **low bicarbonate** from a **proximal tubule defect**. He is 18 months old and failing to thrive. Urine shows glucose and amino acids.',
+    ask: 'Along with low bicarbonate, which results are most likely?',
+    s: 'A 7-month-old girl has **poor weight gain** (50th to 3rd percentile) and **far more wet diapers** than other infants. **Widened wrists**. Tests show a **defect in proximal tubule bicarbonate reabsorption**.',
     w: {
-      'polyuria': 'Lost solutes drag water into the urine.',
-      'rickets': 'Phosphate is wasted in the urine.',
-      'low bicarbonate': 'Proximal RTA from bicarbonate wasting.',
-      'proximal tubule defect': 'Fanconi syndrome affects all proximal transport.',
+      'poor weight gain': 'Chronic acidosis and electrolyte loss stunt growth.',
+      'far more wet diapers': 'Solute lost in urine drags water with it.',
+      'Widened wrists': 'Rickets from phosphate wasting.',
+      'defect in proximal tubule bicarbonate reabsorption': 'Proximal RTA: bicarbonate is lost in the urine; other proximal transport may fail too.',
     },
     cols: ['Serum chloride', 'Serum glucose', 'Serum phosphate'],
     a: '↑ | normal | ↓',
@@ -408,13 +411,12 @@ export default [
   {
     id: 'uwc_np228', src: 'NP-228', chapter: 'uwc-np-ab', tag: 'Salicylate poisoning',
     ask: 'Most likely cause?',
-    s: 'A teen has **sudden confusion**, **fever**, **fast breathing** and **tinnitus**. Gas shows a **high anion gap**. She is 15 and had been taking tablets for a headache. Her pH is near normal, but bicarbonate and PaCO2 are both low.',
+    s: 'A 16-year-old girl, well at lunch 6 hours ago, is now confused. **Temp 38.3 C**, HR 104, **RR 30**, SpO2 97%. Disoriented; tender upper abdomen. **Na 140, Cl 104, HCO3 14**; glucose 78; **lactate 7.5**.',
     w: {
-      'sudden confusion': 'Salicylates are toxic to the central nervous system.',
-      'fever': 'Uncoupled oxidative phosphorylation releases heat.',
-      'fast breathing': 'Salicylates stimulate the respiratory centre.',
-      'tinnitus': 'Ringing in the ears from salicylates.',
-      'high anion gap': 'Lactic and ketoacids build up.',
+      'Temp 38.3 C': 'Salicylates uncouple oxidative phosphorylation, generating heat.',
+      'RR 30': 'Salicylates stimulate the respiratory center directly.',
+      'Na 140, Cl 104, HCO3 14': 'Anion gap = 140 - (104 + 14) = 22: raised anion gap acidosis.',
+      'lactate 7.5': 'Impaired cell metabolism produces lactate.',
     },
     a: 'Aspirin overdose',
     wrong: {
@@ -428,12 +430,12 @@ export default [
   },
   {
     id: 'uwc_np153', src: 'NP-153', chapter: 'uwc-np-ab', tag: 'Catecholamine K shift',
-    ask: 'Cause of the low potassium?',
-    s: 'A man has a **cocaine-induced MI**. His **potassium is 3.0**, with **no vomiting or diarrhoea**. He is 34, with chest pain, HR 120 and BP 170/100. Total body potassium is normal.',
+    ask: 'Most likely cause of his low potassium?',
+    s: 'A 44-year-old man has sudden central chest pain radiating to his left arm hours after **using cocaine**. BP 160/100; anxious and sweating. **Anterior ST elevation**, raised troponin. **K 3.1**.',
     w: {
-      'cocaine-induced MI': 'Cocaine causes a large catecholamine surge.',
-      'potassium is 3.0': 'Below 3.5, so this is hypokalaemia.',
-      'no vomiting or diarrhoea': 'So there are no gut losses of potassium.',
+      'using cocaine': 'Cocaine floods the body with catecholamines.',
+      'Anterior ST elevation': 'An acute MI adds a large adrenergic surge.',
+      'K 3.1': 'Beta-2 stimulation drives potassium into cells via Na/K-ATPase.',
     },
     a: 'Potassium shifting into cells',
     wrong: {
@@ -447,11 +449,12 @@ export default [
   },
   {
     id: 'uwc_np224', src: 'NP-224', chapter: 'uwc-np-ab', tag: 'Vomiting alkalosis',
-    ask: 'Electrolytes?',
-    s: 'A pregnant woman has **hyperemesis gravidarum** with **repeated vomiting**. She is 10 weeks pregnant, has lost weight and is orthostatic. Urine shows ketones.',
+    ask: 'Which electrolyte pattern is most likely?',
+    s: 'A 35-year-old woman at **8 weeks of pregnancy** has a week of nausea and **3 days of vomiting**; she cannot keep anything down. **BP 90/64, HR 108**. Dry mouth, slow capillary refill.',
     w: {
-      'hyperemesis gravidarum': 'Severe, persistent vomiting in pregnancy.',
-      'repeated vomiting': 'Loss of hydrochloric acid and volume.',
+      '8 weeks of pregnancy': 'Hyperemesis gravidarum peaks in early pregnancy.',
+      '3 days of vomiting': 'Losing stomach acid leaves bicarbonate behind.',
+      'BP 90/64, HR 108': 'Volume depletion activates aldosterone, which wastes potassium.',
     },
     cols: ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate'],
     a: '↓ | ↓ | ↓ | ↑',
@@ -468,12 +471,11 @@ export default [
   // ── Water and sodium ───────────────────────────────────────────────────
   {
     id: 'uwc_np015', src: 'NP-015', chapter: 'uwc-np-water', tag: 'Urea recycling',
-    ask: 'Where does ADH raise urea reabsorption?',
-    s: 'During **water deprivation**, **ADH** helps build the **medullary concentration gradient** with urea. Plasma osmolality is 300, and the urine becomes highly concentrated. Sites along the nephron are compared.',
+    ask: 'Where does ADH raise reabsorption of the solute that builds the inner medullary gradient?',
+    s: 'A 34-year-old man has had **no water for 36 hours**. His **urine osmolality is 1100 mOsm/L**.',
     w: {
-      'water deprivation': 'High ADH to concentrate the urine.',
-      'ADH': 'Inserts water channels and urea transporters.',
-      'medullary concentration gradient': 'Urea makes up about half of it.',
+      'no water for 36 hours': 'Water deprivation raises plasma osmolality, which releases ADH.',
+      'urine osmolality is 1100 mOsm/L': 'Maximal concentration needs a very hypertonic inner medulla, built partly by recycled urea.',
     },
     a: 'Inner medullary collecting duct',
     wrong: {
@@ -487,11 +489,11 @@ export default [
   },
   {
     id: 'uwc_np033', src: 'NP-033', chapter: 'uwc-np-water', tag: 'Diluting segment',
-    ask: 'Where was the sample taken?',
-    s: 'After **12 hours without water**, a **tubular fluid sample of 110 mOsm/L** is taken. The subject is healthy and has a high ADH level. Urine osmolality is 1000 mOsm/L.',
+    ask: 'Which site was sampled?',
+    s: 'In a healthy animal with human-like kidneys, after **12 hours without water**, one tubular fluid sample measures **110 mOsm/L**.',
     w: {
-      '12 hours without water': 'Water deprivation means ADH is high.',
-      'tubular fluid sample of 110 mOsm/L': 'Dilute fluid, below plasma osmolality.',
+      '12 hours without water': 'Water deprivation raises ADH, so fluid in the collecting duct becomes concentrated.',
+      '110 mOsm/L': 'Fluid this dilute is found only after the thick ascending limb has removed salt without water.',
     },
     a: 'Early distal convoluted tubule',
     wrong: {
@@ -505,12 +507,13 @@ export default [
   },
   {
     id: 'uwc_np095', src: 'NP-095', chapter: 'uwc-np-water', tag: 'Nephrogenic DI',
-    ask: 'Test results?',
-    s: 'An infant boy has **polyuria** and **high sodium**. **Male relatives** on the mother\'s side had the same. He is 3 months old, fussy and gaining weight poorly, and passes about 750 mL of urine a day. Sodium is 151. Gene testing finds a vasopressin V2 receptor mutation. A water-deprivation test and desmopressin are given.',
+    ask: 'Serum osmolality, urine osm after water deprivation, change after desmopressin?',
+    s: 'A 3-month-old boy is fussy, gaining weight poorly and passing **700 to 800 mL of urine a day**. His **maternal grandfather** has excessive thirst and urination. **Na 151**. Genetic testing: **vasopressin V2 receptor mutation**.',
     w: {
-      'polyuria': 'Large volumes of dilute urine.',
-      'high sodium': 'Free water is lost in the urine faster than taken in.',
-      'Male relatives': 'X-linked inheritance suggests a V2 receptor mutation.',
+      '700 to 800 mL of urine a day': 'Very large urine volumes for an infant mean the kidney cannot concentrate.',
+      'maternal grandfather': 'Passing through the mother to a boy fits X-linked inheritance.',
+      'Na 151': 'Free water loss raises sodium and plasma osmolality.',
+      'vasopressin V2 receptor mutation': 'The kidney cannot respond to ADH: nephrogenic diabetes insipidus.',
     },
     cols: ['Serum osm', 'Urine osm after deprivation', 'Urine osm after desmopressin'],
     a: '↑ | ↓ | no change',
@@ -527,12 +530,10 @@ export default [
   // ── Calcium, phosphate and CKD ─────────────────────────────────────────
   {
     id: 'uwc_np021', src: 'NP-021', chapter: 'uwc-np-ckd', tag: 'PTH effects',
-    ask: 'Which drug?',
-    s: 'An infused drug raises **serum calcium** and **urine phosphate** in a **dose-dependent way**. It is given intermittently to a woman with severe osteoporosis. Serum phosphate falls.',
+    ask: 'Which agent does substance X most resemble?',
+    s: 'Researchers developing **osteoporosis** drugs infuse a new drug, substance X, at varying doses. Its metabolic effects are graphed below.',
     w: {
-      'serum calcium': 'Calcium rises from bone, kidney and gut.',
-      'urine phosphate': 'Phosphate excretion rises from less proximal reabsorption.',
-      'dose-dependent way': 'A direct effect that grows with the dose given.',
+      'osteoporosis': 'Osteoporosis drugs either block bone resorption or, given intermittently, stimulate bone formation.',
     },
     a: 'Recombinant parathyroid hormone',
     wrong: {
@@ -546,14 +547,13 @@ export default [
   },
   {
     id: 'uwc_np046', src: 'NP-046', chapter: 'uwc-np-ckd', tag: 'Primary hyperparathyroidism bone',
-    ask: 'Bone change?',
-    s: 'A woman has **recurrent calcium stones**, **bone aches**, **peptic ulcers**, **high calcium** and **low phosphate**. She is 52, tired and constipated, with PTH high. A neck mass is not palpable.',
+    ask: 'Associated bone change?',
+    s: 'A 46-year-old woman has **recurrent renal colic** (2 stones in 2 years; latest 80% calcium phosphate, 20% oxalate). She has **aches all over** and **peptic ulcer disease** on famotidine. **Calcium 12.0, phosphorus 2.4**, 24-h urine calcium 350 mg (normal 100 to 300).',
     w: {
-      'recurrent calcium stones': 'High filtered calcium overflows into urine.',
-      'bone aches': 'Bone is resorbed by PTH-driven osteoclasts.',
-      'peptic ulcers': 'High calcium stimulates gastrin and acid secretion.',
-      'high calcium': 'PTH raises calcium from bone, kidney and gut.',
-      'low phosphate': 'PTH blocks phosphate reabsorption.',
+      'recurrent renal colic': 'Excess calcium in the urine forms calcium stones.',
+      'aches all over': 'PTH-driven bone resorption causes bone pain.',
+      'peptic ulcer disease': 'High calcium stimulates gastrin and acid secretion.',
+      'Calcium 12.0, phosphorus 2.4': 'High calcium with low phosphate points to primary hyperparathyroidism.',
     },
     a: 'Subperiosteal bone resorption (finger bones)',
     wrong: {
@@ -567,12 +567,13 @@ export default [
   },
   {
     id: 'uwc_np063', src: 'NP-063', chapter: 'uwc-np-ckd', tag: 'Vitamin D receptor defect',
-    ask: 'Lab pattern?',
-    s: 'A toddler has **rickets** and **alopecia** despite **adequate vitamin D intake**. He is 2, with bowed legs and widened wrists. 25-OH vitamin D is normal.',
+    ask: 'Expected calcium, phosphorus, 25-OH D and 1,25-(OH)2 D?',
+    s: 'A 2-year-old girl has **leg pain, muscle weakness and delayed growth**; she cannot stand or walk unsupported. **Patchy alopecia**, frontal bossing, widened wrists and bowed legs. **Osteopenia with cupped, frayed metaphyses**. Testing: **homozygous inactivating vitamin D receptor mutation**.',
     w: {
-      'rickets': 'Poorly mineralised growing bone.',
-      'alopecia': 'Hair follicles need the vitamin D receptor.',
-      'adequate vitamin D intake': 'So this is not nutritional rickets.',
+      'leg pain, muscle weakness and delayed growth': 'Poor mineralization causes bone pain and weakness in rickets.',
+      'Patchy alopecia': 'Hair loss is a clue to vitamin D receptor defects (hereditary vitamin D-resistant rickets).',
+      'Osteopenia with cupped, frayed metaphyses': 'Unmineralized growth plates widen and fray: rickets.',
+      'homozygous inactivating vitamin D receptor mutation': 'Calcitriol cannot act, so calcium and phosphate absorption fall and calcitriol rises.',
     },
     cols: ['Calcium', 'Phosphate', '25-OH D', '1,25-(OH)2 D'],
     a: '↓ | ↓ | normal | ↑',
@@ -587,11 +588,12 @@ export default [
   },
   {
     id: 'uwc_np073', src: 'NP-073', chapter: 'uwc-np-ckd', tag: 'Coeliac osteomalacia',
-    ask: 'Lab pattern?',
-    s: 'A woman with **coeliac disease** has **bone pain** and proximal weakness. She is 34 with chronic diarrhoea and weight loss. Alkaline phosphatase is high.',
+    ask: 'Expected serum calcium, phosphorus and PTH?',
+    s: 'A 30-year-old woman has months of **diarrhea and weight loss**, **diffuse bone pain** and weakness. Levothyroxine for hypothyroidism. BMI 17. Microcytic anemia, low albumin, normal magnesium. **Anti-tissue transglutaminase IgA positive**.',
     w: {
-      'coeliac disease': 'Damages the small intestine, reducing absorption.',
-      'bone pain': 'Osteomalacia from poor mineralisation.',
+      'diarrhea and weight loss': 'Malabsorption limits uptake of fat-soluble vitamin D and calcium.',
+      'diffuse bone pain': 'Poorly mineralized bone (osteomalacia) aches.',
+      'Anti-tissue transglutaminase IgA positive': 'Celiac disease damages the duodenum, where calcium is absorbed.',
     },
     cols: ['Calcium', 'Phosphate', 'PTH'],
     a: '↓ | ↓ | ↑',
@@ -606,12 +608,12 @@ export default [
   },
   {
     id: 'uwc_np090', src: 'NP-090', chapter: 'uwc-np-ckd', tag: 'PTH and phosphate',
-    ask: 'Mechanism of the low phosphate?',
-    s: 'A woman has **high calcium**, **low phosphate** and **normal creatinine**. PTH is high. She is 55 with a calcium stone and bone pain. Urine phosphate is high.',
+    ask: 'Mechanism of his low serum phosphate?',
+    s: 'A 50-year-old man has new constipation. Creatinine 1.1, **calcium 11.3**, **phosphorus 1.9**, **PTH 98** (normal 10 to 65).',
     w: {
-      'high calcium': 'Suggests primary hyperparathyroidism.',
-      'low phosphate': 'PTH makes the kidney waste phosphate.',
-      'normal creatinine': 'Kidney function is preserved, so not CKD.',
+      'calcium 11.3': 'High calcium with constipation suggests primary hyperparathyroidism.',
+      'phosphorus 1.9': 'Phosphate is low despite normal kidney function.',
+      'PTH 98': 'PTH inhibits the sodium-phosphate cotransporter in the proximal tubule.',
     },
     a: 'Less proximal tubule phosphate reabsorption',
     wrong: {
@@ -625,14 +627,14 @@ export default [
   },
   {
     id: 'uwc_np134', src: 'NP-134', chapter: 'uwc-np-ckd', tag: 'Humoral hypercalcaemia',
-    ask: 'Which hormone is raised?',
-    s: 'A **smoker** with a **lung mass** has **lethargy**, **polyuria** and **high calcium**. PTH is low. He is 64 with a 50 pack-year history. The lung mass is central and cavitating.',
+    ask: 'Which substance is most likely raised in serum?',
+    s: 'A 65-year-old woman has worsening weakness and lethargy, **frequent urination** for days and **5 kg weight loss** over a month. Smokes 1 to 2 packs a day for 40 years. Dry mucosa. **Calcium 14.0**. Imaging: **8 cm right lung mass** with mediastinal nodes and **no bone lesions**.',
     w: {
-      'smoker': 'Squamous cell lung cancer risk.',
-      'lung mass': 'A tumour that can make hormones.',
-      'lethargy': 'High calcium depresses the brain.',
-      'polyuria': 'High calcium causes nephrogenic DI.',
-      'high calcium': 'A paraneoplastic effect of the lung tumour.',
+      'frequent urination': 'High calcium blocks ADH action in the collecting duct.',
+      '5 kg weight loss': 'Unexplained weight loss in a heavy smoker suggests cancer.',
+      'Calcium 14.0': 'Severe hypercalcemia causes lethargy and polyuria.',
+      '8 cm right lung mass': 'Squamous cell lung cancer can secrete a PTH-like hormone.',
+      'no bone lesions': 'With no bone metastases, the calcium comes from a hormone, not bone destruction.',
     },
     a: 'PTH-related protein',
     wrong: {
@@ -646,13 +648,13 @@ export default [
   },
   {
     id: 'uwc_np145', src: 'NP-145', chapter: 'uwc-np-ckd', tag: 'Myeloma hypercalcaemia',
-    ask: 'Lab pattern?',
-    s: 'An elderly woman with **myeloma** has **back pain**, **anaemia** and **high calcium**. She is 74 with fatigue and an M spike on electrophoresis. X-rays show lytic lesions.',
+    ask: 'Expected PTH, urine calcium, 1,25-(OH)2 D and PTHrP?',
+    s: 'A 72-year-old woman has a month of tiredness, exertional dyspnea and **low back pain**. Valsartan for hypertension. Conjunctival pallor. **Hb 8.2, creatinine 2.1, calcium 11.2, total protein 8.5**, albumin 3.7. X-rays: **punched-out lesions in L4 and L5**. SPEP: **monoclonal gamma spike**.',
     w: {
-      'myeloma': 'A plasma cell cancer that destroys bone.',
-      'back pain': 'Lytic lesions and fractures in the spine.',
-      'anaemia': 'Marrow is replaced by plasma cells.',
-      'high calcium': 'Bone is destroyed by osteoclasts.',
+      'low back pain': 'Bone lesions from a plasma cell tumor.',
+      'Hb 8.2, creatinine 2.1, calcium 11.2, total protein 8.5': 'Anemia, kidney injury, hypercalcemia and a protein gap fit multiple myeloma.',
+      'punched-out lesions in L4 and L5': 'Myeloma cells release cytokines that activate osteoclasts locally.',
+      'monoclonal gamma spike': 'A clonal plasma cell disorder.',
     },
     cols: ['PTH', 'Urine calcium', 'Calcitriol', 'PTHrP'],
     a: '↓ | ↑ | ↓ | normal',
@@ -667,12 +669,12 @@ export default [
   },
   {
     id: 'uwc_np182', src: 'NP-182', chapter: 'uwc-np-ckd', tag: 'Post-thyroidectomy PTH loss',
-    ask: 'What increased?',
-    s: 'A woman has **tingling around the mouth** and **cramps** a day after a **thyroidectomy**. She is 42 and had a total thyroidectomy for cancer. Her Chvostek sign is positive.',
+    ask: 'An increase in which of the following best explains his symptoms?',
+    s: 'A 45-year-old man has a **thyroidectomy for papillary thyroid cancer**. On day 2 he has **perioral tingling and leg cramps**. **Chvostek sign** present.',
     w: {
-      'tingling around the mouth': 'Low calcium raises nerve excitability.',
-      'cramps': 'Muscle tetany from low calcium.',
-      'thyroidectomy': 'The parathyroids may be damaged or removed.',
+      'thyroidectomy for papillary thyroid cancer': 'The parathyroid glands can be damaged or removed.',
+      'perioral tingling and leg cramps': 'Tingling and cramps are symptoms of low calcium.',
+      'Chvostek sign': 'Facial twitching on tapping shows neuromuscular irritability from hypocalcemia.',
     },
     a: 'Urine calcium loss',
     wrong: {
@@ -686,12 +688,12 @@ export default [
   },
   {
     id: 'uwc_np205', src: 'NP-205', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia history',
-    ask: 'Likely history?',
-    s: 'A woman has **perioral tingling**, **cramps** and a **positive Chvostek sign**. She is 38 with normal kidney function. She is not on any diuretics.',
+    ask: 'Further questioning will most likely reveal what?',
+    s: 'A 43-year-old man has painful muscle cramps, **perioral tingling** since today and an intermittent choking feeling in his throat. He reports a history of "**high blood pressure and a thyroid disorder**". Anxious. **Tapping in front of his ear twitches the muscles around his mouth**.',
     w: {
-      'perioral tingling': 'Low calcium makes nerves more excitable.',
-      'cramps': 'Muscle tetany from low ionised calcium.',
-      'positive Chvostek sign': 'Facial twitch when the facial nerve is tapped.',
+      'perioral tingling': 'Low calcium makes nerves irritable.',
+      'high blood pressure and a thyroid disorder': 'Thyroid disease and its treatment can affect the nearby glands that control calcium.',
+      'Tapping in front of his ear twitches the muscles around his mouth': 'Chvostek sign of hypocalcemia.',
     },
     a: 'Recent thyroid surgery',
     wrong: {
@@ -705,12 +707,13 @@ export default [
   },
   {
     id: 'uwc_np028', src: 'NP-028', chapter: 'uwc-np-ckd', tag: 'EPO risk',
-    ask: 'Main risk?',
-    s: 'A woman with **CKD anaemia** is given **erythropoietin** to a **high haemoglobin**. She is 60 on haemodialysis, and her Hb was raised from 9 to 13.5 g/dL. Her iron stores are normal.',
+    ask: 'Greatest risk if erythropoietin is continued?',
+    s: 'A 64-year-old man with **CKD from hypertension and diabetes** had marked fatigue 6 months ago, with **normocytic anemia and normal iron studies**. He started **recombinant erythropoietin**; he feels much better and **Hb is now 12**.',
     w: {
-      'CKD anaemia': 'Failing kidneys make too little erythropoietin.',
-      'erythropoietin': 'A hormone that drives red cell production.',
-      'high haemoglobin': 'Above the target of 10-11.5 g/dL.',
+      'CKD from hypertension and diabetes': 'Damaged kidneys make too little erythropoietin.',
+      'normocytic anemia and normal iron studies': 'Anemia of CKD is normocytic with normal iron.',
+      'recombinant erythropoietin': 'EPO raises red cell mass and blood viscosity.',
+      'Hb is now 12': 'Pushing hemoglobin toward normal with EPO raises the risk of clots.',
     },
     a: 'Thrombosis (stroke, clotted access)',
     wrong: {
@@ -724,12 +727,12 @@ export default [
   },
   {
     id: 'uwc_np039', src: 'NP-039', chapter: 'uwc-np-ckd', tag: 'Sevelamer',
-    ask: 'Mechanism?',
-    s: 'A man with **CKD** has **high phosphate**. He starts **sevelamer** with meals. He is 60 on haemodialysis, with phosphate 7.2 and vascular calcification on X-ray. His calcium is high-normal.',
+    ask: 'How does sevelamer lower phosphorus?',
+    s: 'A 55-year-old woman has **stage IV CKD** from type 2 diabetes. Hb 10.5, **phosphorus 7.2**, PTH 100 (normal 10 to 65), creatinine 3.3, BUN 88. Phosphorus stays high **despite strict dietary phosphate restriction**, and she starts sevelamer.',
     w: {
-      'CKD': 'Failing kidneys cannot excrete phosphate.',
-      'high phosphate': 'Drives secondary hyperparathyroidism.',
-      'sevelamer': 'A non-absorbed polymer taken with meals.',
+      'stage IV CKD': 'With a low GFR, filtered phosphate falls and phosphate builds up.',
+      'phosphorus 7.2': 'High phosphate drives secondary hyperparathyroidism.',
+      'despite strict dietary phosphate restriction': 'Diet alone has failed, so the next step targets dietary phosphate in the gut.',
     },
     a: 'Binds phosphate in the gut',
     wrong: {
@@ -743,11 +746,13 @@ export default [
   },
   {
     id: 'uwc_np066', src: 'NP-066', chapter: 'uwc-np-ckd', tag: 'Dialysis diffusion',
-    ask: 'Change that speeds lithium removal?',
-    s: 'A man has **lithium toxicity** and starts **haemodialysis**. He is 45, on lithium for bipolar disorder, with coarse tremor, ataxia and confusion. Lithium level is 4.2 mEq/L.',
+    ask: 'Which change would speed lithium removal?',
+    s: 'A 38-year-old man on **lithium for bipolar disorder** has 4 days of nausea, confusion and unsteady gait after a dentist prescribed **ibuprofen**. Drowsy, ataxic, slurred speech, coarse tremor. **Lithium 3.86** (therapeutic 0.8 to 1.2); creatinine and BUN raised. He has a seizure. Emergency **hemodialysis** is started.',
     w: {
-      'lithium toxicity': 'Small, water-soluble and unbound, so dialysable.',
-      'haemodialysis': 'Removes small solutes by diffusion across a membrane.',
+      'lithium for bipolar disorder': 'Lithium has a narrow therapeutic window and is cleared by the kidneys.',
+      'ibuprofen': 'NSAIDs reduce renal lithium clearance, raising its level.',
+      'Lithium 3.86': 'A severely toxic level with seizures needs dialysis.',
+      'hemodialysis': 'Solute crosses the membrane by diffusion, which depends on gradient, area and membrane permeability.',
     },
     a: 'A larger membrane surface area',
     wrong: {
@@ -761,11 +766,11 @@ export default [
   },
   {
     id: 'uwc_np079', src: 'NP-079', chapter: 'uwc-np-ckd', tag: 'Vascular calcification',
-    ask: 'Main contributor?',
-    s: 'A **dialysis patient** has **widespread vascular calcification** on imaging. He is 58, on dialysis for 8 years and often misses his phosphate binders. Calcium is normal, and PTH is high.',
+    ask: 'What most likely contributed to the marked findings?',
+    s: 'A 67-year-old woman with **end-stage renal disease from diabetic nephropathy, on hemodialysis 3 times a week**, has worsening abdominal pain. Noncontrast CT shows a small bowel obstruction and the **findings marked by arrows**.',
     w: {
-      'dialysis patient': 'End-stage kidney disease with phosphate retention.',
-      'widespread vascular calcification': 'Calcium deposits in artery walls.',
+      'end-stage renal disease from diabetic nephropathy, on hemodialysis 3 times a week': 'Dialysis patients retain phosphate between sessions.',
+      'findings marked by arrows': 'Bright deposits along vessel walls are vascular calcification.',
     },
     a: 'High phosphate',
     wrong: {
@@ -779,12 +784,12 @@ export default [
   },
   {
     id: 'uwc_np127', src: 'NP-127', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
-    ask: 'Lab pattern?',
-    s: 'A man with **polycystic kidneys** has **advanced CKD** and **bone pain**. He is 52 and not yet on dialysis. X-rays show subperiosteal resorption in the fingers.',
+    ask: 'Expected phosphate, PTH and calcitriol?',
+    s: 'A 50-year-old man with **polycystic kidney disease** has constant, deep **pain in his shoulders, arms and legs**. Hypertension on ramipril. Large palpable kidneys. Two years ago BUN 25, creatinine 2.3. Now **BUN 66, creatinine 5.5, calcium 7.5**.',
     w: {
-      'polycystic kidneys': 'A common inherited cause of progressive CKD.',
-      'advanced CKD': 'Phosphate excretion and calcitriol production fail.',
-      'bone pain': 'Renal osteodystrophy from the mineral disorder.',
+      'polycystic kidney disease': 'Progressive cysts destroy functioning kidney tissue.',
+      'pain in his shoulders, arms and legs': 'Bone pain from renal osteodystrophy.',
+      'BUN 66, creatinine 5.5, calcium 7.5': 'Advanced CKD: phosphate retained, calcitriol falls, calcium falls, PTH rises.',
     },
     cols: ['Phosphate', 'PTH', 'Calcitriol'],
     a: '↑ | ↑ | ↓',
@@ -799,11 +804,11 @@ export default [
   },
   {
     id: 'uwc_np148', src: 'NP-148', chapter: 'uwc-np-ckd', tag: 'CKD acidosis',
-    ask: 'Expected blood gas?',
-    s: 'A man has **advanced CKD** from **untreated hypertension**. He is 66 with GFR 12 and nausea. He has no diabetes, diarrhoea or lung disease.',
+    ask: 'Expected pH, bicarbonate, PaCO2 and anion gap?',
+    s: 'A 64-year-old man has weeks of weakness and tiredness. **Long-standing uncontrolled hypertension**, off his medicines. BP 160/100, RR 22. Raised JVP, bilateral crackles, marked pitting leg edema. **BUN 82, creatinine 4.8**.',
     w: {
-      'advanced CKD': 'The kidneys cannot excrete acids.',
-      'untreated hypertension': 'A common cause of chronic kidney disease.',
+      'Long-standing uncontrolled hypertension': 'Years of high pressure scar the kidneys.',
+      'BUN 82, creatinine 4.8': 'Advanced kidney failure retains acids (sulfate, phosphate), causing a high anion gap acidosis.',
     },
     cols: ['pH', 'HCO3', 'PaCO2', 'Anion gap'],
     a: '7.25 | 12 | 28 | 20',
@@ -818,12 +823,12 @@ export default [
   },
   {
     id: 'uwc_np166', src: 'NP-166', chapter: 'uwc-np-ckd', tag: 'EPO source',
-    ask: 'Which cells make it?',
-    s: 'A man with **CKD** has **normocytic anaemia** from low **erythropoietin**. He is 60 with GFR 18, and his iron studies and B12 are normal. Hb is 9.1 g/dL with a normal MCV.',
+    ask: 'Which part of the kidney mainly secretes this hormone?',
+    s: 'A 56-year-old woman with **polycystic kidney disease** and declining kidney function has exertional dyspnea and tiredness. Pallor; palpable kidneys. **Normocytic, normochromic anemia** blamed on **too little of a kidney hormone**.',
     w: {
-      'CKD': 'Chronic loss of functioning kidney tissue.',
-      'normocytic anaemia': 'Typical of low erythropoietin, with normal-sized cells.',
-      'erythropoietin': 'The hormone that drives red cell production.',
+      'polycystic kidney disease': 'Cysts destroy functioning kidney tissue.',
+      'Normocytic, normochromic anemia': 'The anemia of CKD, from too little erythropoietin.',
+      'too little of a kidney hormone': 'Erythropoietin is made by cells that sense oxygen around the tubules.',
     },
     a: 'Peritubular interstitial fibroblasts in the cortex',
     wrong: {
@@ -837,11 +842,11 @@ export default [
   },
   {
     id: 'uwc_np207', src: 'NP-207', chapter: 'uwc-np-ckd', tag: 'Secondary hyperparathyroidism',
-    ask: 'Expected values?',
-    s: 'A man has **advanced diabetic CKD** with **high phosphate**. He is 63 with GFR 14 and itchy skin. Calcitriol is low.',
+    ask: 'Which PTH and free calcium pattern fits?',
+    s: 'A 64-year-old man with hypertension and poorly controlled diabetes has fatigue. **Diabetic nephropathy** has lowered his kidney function steadily over years. **BUN 76, creatinine 5.8**.',
     w: {
-      'advanced diabetic CKD': 'Calcitriol production and phosphate excretion fail.',
-      'high phosphate': 'Phosphate binds free calcium and lowers it.',
+      'Diabetic nephropathy': 'Progressive CKD reduces phosphate excretion and vitamin D activation.',
+      'BUN 76, creatinine 5.8': 'Advanced CKD: retained phosphate and low calcitriol drive secondary hyperparathyroidism.',
     },
     cols: ['PTH', 'Free calcium'],
     a: '↑ | ↓',

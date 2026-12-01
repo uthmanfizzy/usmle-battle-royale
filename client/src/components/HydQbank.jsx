@@ -191,7 +191,50 @@ const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
 // each choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑').
 const cellsOf = (key) => String(key).split(' | ');
 const tableText = (c, key) => c.cols.map((h, i) => `${h} ${cellsOf(key)[i] ?? ''}`).join(' · ');
-const cellTone = (v) => (/↑/.test(v) ? ' is-up' : /↓/.test(v) ? ' is-down' : '');
+const UP_WORD = /^(?:(?:slightly|markedly|very) )?(?:high|raised|increased?|up|rises|elevated)$/i;
+const DOWN_WORD = /^(?:(?:slightly|markedly|very) )?(?:low|decreased?|reduced|down|falls)$/i;
+const cellTone = (v) => (/↑/.test(v) || UP_WORD.test(v) ? ' is-up' : /↓/.test(v) || DOWN_WORD.test(v) ? ' is-down' : '');
+// A value word in a list answer ('high', 'slightly low', 'no change') or a number.
+const VALUE_RE = /^(?:(?:(?:slightly|markedly|very|near) )?(?:high|low|normal|raised|up|down|unchanged|increased?|decreased?|reduced|rises|falls|elevated)|no change|-?\d+(?:\.\d+)?%?)$/i;
+function splitCell(cell) {
+  if (VALUE_RE.test(cell)) return { label: '', v: cell };
+  const w = cell.split(' ');
+  for (let k = Math.min(3, w.length - 1); k >= 1; k--) {   // longest value first: 'slightly low'
+    if (VALUE_RE.test(w.slice(-k).join(' '))) return { label: w.slice(0, -k).join(' '), v: w.slice(-k).join(' ') };
+    if (VALUE_RE.test(w.slice(0, k).join(' '))) return { label: w.slice(k).join(' '), v: w.slice(0, k).join(' ') };
+  }
+  return null;
+}
+// Capitalise 'high' or 'serum sodium', but leave 'pH' alone.
+const cap = (s) => (/^[a-z][A-Z]/.test(s) ? s : s.charAt(0).toUpperCase() + s.slice(1));
+// MW Original list answers ('High, low, high, normal, low' or 'Renin high,
+// AT I low, ...') as a table: { cols, cells: { option: [values] } }, or null
+// when the options are not a clean list. Headers come from the labels in the
+// options, else from the Concise case's own `cols`.
+function origTable(c) {
+  const opts = c.orig?.options || [];
+  const split = opts.map(o => o.split(/,\s+/));
+  const n = split[0]?.length || 0;
+  if (n < 2 || split.some(s => s.length !== n)) return null;
+  const cols = [];
+  const vals = split.map(() => []);
+  for (let j = 0; j < n; j++) {
+    const parts = split.map(s => splitCell(s[j]));
+    if (parts.some(p => !p)) return null;
+    const label = parts[0].label.toLowerCase();
+    if (parts.some(p => p.label.toLowerCase() !== label)) return null;
+    const head = label ? cap(parts[0].label) : (c.cols?.length === n ? c.cols[j] : null);
+    if (!head) return null;
+    cols.push(head);
+    parts.forEach((p, i) => vals[i].push(p.v));
+  }
+  return { cols, cells: Object.fromEntries(opts.map((o, i) => [o, vals[i]])) };
+}
+// A table cell as shown: '↑ High', '↓ Low', 'Normal', '7.49'.
+const showCell = (v) => {
+  if (/[↑↓—]/.test(v) || /^-?\d/.test(v)) return v;
+  return `${UP_WORD.test(v) ? '↑ ' : DOWN_WORD.test(v) ? '↓ ' : ''}${cap(v)}`;
+};
 const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
@@ -454,11 +497,61 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
   );
 }
 
+// ── Stem highlighter (MW Concise) ─────────────────────────────────────────
+// Marks are stored as character offsets into the stem's text, so they survive
+// the stem re-rendering (clues turn into buttons once answered), and painted
+// with the CSS Custom Highlight API, which never touches the DOM.
+const canHighlight = () => typeof CSS !== 'undefined' && !!CSS.highlights && typeof window.Highlight === 'function';
+function textNodes(root) {
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n);
+  return out;
+}
+function offsetOf(root, node, off) {
+  let total = 0;
+  for (const t of textNodes(root)) {
+    if (t === node) return total + off;
+    total += t.data.length;
+  }
+  // The boundary is an element: count the text before its off-th child.
+  if (node.nodeType === 1 && root.contains(node)) {
+    const r = document.createRange();
+    r.setStart(root, 0);
+    r.setEnd(node, off);
+    return r.toString().length;
+  }
+  return null;
+}
+function rangeAt(root, s, e) {
+  let total = 0, start = null, end = null;
+  for (const t of textNodes(root)) {
+    const len = t.data.length;
+    if (start == null && s <= total + len) start = [t, s - total];
+    if (end == null && e <= total + len) { end = [t, e - total]; break; }
+    total += len;
+  }
+  if (!start || !end) return null;
+  const r = document.createRange();
+  r.setStart(...start); r.setEnd(...end);
+  return r;
+}
+// Add [s, e) to the marks, merging anything it touches.
+function addMark(marks, s, e) {
+  let lo = s, hi = e;
+  const keep = [];
+  for (const m of marks) {
+    if (m.e < lo || m.s > hi) keep.push(m);
+    else { lo = Math.min(lo, m.s); hi = Math.max(hi, m.e); }
+  }
+  return [...keep, { s: lo, e: hi }].sort((a, b) => a.s - b.s);
+}
+
 /**
  * The stem. Before answering, highlighted clues are just bold. After, each
  * is a button that opens a small pop-up beside it saying why it happens.
  */
-function Stem({ text, notes, live, open, setOpen }) {
+function Stem({ text, notes, live, open, setOpen, stemRef, marking = false }) {
   const wrapRef = useRef(null);
   const btnRefs = useRef({});
   const [pos, setPos] = useState(null);
@@ -490,7 +583,7 @@ function Stem({ text, notes, live, open, setOpen }) {
 
   return (
     <div className="hq-stem-wrap" ref={wrapRef}>
-      <p className={`hq-stem${live ? ' is-live' : ''}`}>
+      <p className={`hq-stem${live ? ' is-live' : ''}${marking ? ' is-marking' : ''}`} ref={stemRef}>
         {parts.map((p, i) => {
           if (i % 2 === 0) return p;
           if (!live || !notes?.[p]) return <strong key={i}>{p}</strong>;
@@ -519,6 +612,55 @@ function Stem({ text, notes, live, open, setOpen }) {
           </div>
           <p>{notes[parts[open]]}</p>
         </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * MW Concise explanation in four parts: the bottom line, why the case fits
+ * (each highlighted clue with its reason), why each other choice is out, and
+ * the high-yield points.
+ */
+function StructuredExp({ x, stem, notes, hy, rows, pick, showLabel }) {
+  const clues = [...String(stem).matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]).filter(k => notes?.[k]);
+  return (
+    <div className="uwc-exp">
+      {x && (
+        <section className="uwc-exp-sec uwc-exp-sec--bottom">
+          <h4><span aria-hidden="true">◆</span> Bottom line</h4>
+          <p>{x}</p>
+        </section>
+      )}
+      {clues.length > 0 && (
+        <section className="uwc-exp-sec">
+          <h4><span aria-hidden="true">🔎</span> Why it fits</h4>
+          <ol className="uwc-exp-clues">
+            {clues.map(k => <li key={k}><b>{k}</b><span>{notes[k]}</span></li>)}
+          </ol>
+        </section>
+      )}
+      {rows.length > 0 && (
+        <section className="uwc-exp-sec">
+          <h4><span aria-hidden="true">🚫</span> Why not the others</h4>
+          <ul className="uwc-exp-nots">
+            {rows.map(o => (
+              <li key={o.key} className={o.key === pick ? 'is-pick' : ''}>
+                <span className="uwc-exp-l">{o.letter}</span>
+                <div>
+                  <b>{showLabel(o)}{o.key === pick && <em> · your answer</em>}</b>
+                  <span>{o.why}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {hy.length > 0 && (
+        <section className="uwc-exp-sec uwc-exp-sec--hy">
+          <h4><span aria-hidden="true">★</span> High-yield</h4>
+          <ul>{hy.map(h => <li key={h}>{h}</li>)}</ul>
+        </section>
       )}
     </div>
   );
@@ -691,14 +833,17 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   );
 }
 
-function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false }) {
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null }) {
   const q = cardOf(c);
   const ANSWER = answerSOf(bank);
   const READ = bank.readS || 0;                  // 0: the explanation waits for the student
   const { correct, items } = useMemo(() => choicesOf(c), [c]);
   // UW Original options keep their order; Concise's own choices are shuffled.
   const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
-  const cols = c.orig ? null : c.cols;   // table choices only for Concise's own options
+  // Table choices: Concise's own `cols` options, or MW Original list answers.
+  const table = useMemo(() => (c.orig ? origTable(c) : c.cols ? { cols: c.cols, cells: null } : null), [c]);
+  const cols = table?.cols || null;
+  const cellsFor = (label) => (table?.cells ? table.cells[label] : cellsOf(label)) || [];
   const options = choices.map(o => o.key);
   const [pick, setPick] = useState(null);       // choice key, or 'timeout'
   const [open, setOpen] = useState(null);       // open clue index
@@ -728,12 +873,83 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const chapter = CHAPTERS.find(ch => ch.id === c.chapter);
   const [vsId, vsText] = contrastOf(c, q);
 
+  // MW Concise study tools: cross out choices, mark the stem, and say how sure
+  // you are before answering.
+  const [struck, setStruck] = useState(() => new Set());
+  const [conf, setConf] = useState(null);           // null | 'sure' | 'unsure'
+  const askConf = !!tools?.confidence;
+  const hlOk = !!tools && canHighlight();
+  const [marking, setMarking] = useState(false);
+  const [marks, setMarks] = useState([]);           // [{ s, e }] offsets into the stem text
+  const stemRef = useRef(null);
+  const press = useRef({ t: null, fired: false });
+  function toggleStrike(id) {
+    if (!tools || done) return;
+    setStruck(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+    hydSfx.tap();
+  }
+  // Long-press (touch) crosses out; the click that ends the press is ignored.
+  const pressProps = (id) => (!tools || done ? {} : {
+    onContextMenu: (e) => { e.preventDefault(); toggleStrike(id); },
+    onPointerDown: (e) => {
+      if (e.pointerType === 'mouse') return;
+      press.current.fired = false;
+      clearTimeout(press.current.t);
+      press.current.t = setTimeout(() => { press.current.fired = true; toggleStrike(id); }, 480);
+    },
+    onPointerUp: () => clearTimeout(press.current.t),
+    onPointerLeave: () => clearTimeout(press.current.t),
+    onPointerCancel: () => clearTimeout(press.current.t),
+  });
+
+  // Paint the marks; repaint whenever the stem re-renders.
+  useLayoutEffect(() => {
+    if (!hlOk) return undefined;
+    const root = stemRef.current;
+    const ranges = root ? marks.map(m => rangeAt(root, m.s, m.e)).filter(Boolean) : [];
+    if (ranges.length) CSS.highlights.set('uwc-mark', new window.Highlight(...ranges));
+    else CSS.highlights.delete('uwc-mark');
+    return undefined;
+  });
+  useEffect(() => () => { if (canHighlight()) CSS.highlights.delete('uwc-mark'); }, []);
+  // While marking: a finished selection inside the stem becomes a mark; a tap
+  // on a mark (no selection) removes it.
+  useEffect(() => {
+    if (!marking) return undefined;
+    const take = (e) => {
+      const root = stemRef.current;
+      if (!root) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed && sel.rangeCount) {
+        const r = sel.getRangeAt(0);
+        if (!root.contains(r.commonAncestorContainer)) return;
+        const s = offsetOf(root, r.startContainer, r.startOffset);
+        const en = offsetOf(root, r.endContainer, r.endOffset);
+        if (s != null && en != null && en > s) { setMarks(m => addMark(m, s, en)); hydSfx.tap(); }
+        sel.removeAllRanges();
+        return;
+      }
+      if (e && root.contains(e.target)) {
+        const pos = document.caretPositionFromPoint?.(e.clientX, e.clientY);
+        const node = pos ? pos.offsetNode : document.caretRangeFromPoint?.(e.clientX, e.clientY)?.startContainer;
+        const off = pos ? pos.offset : document.caretRangeFromPoint?.(e.clientX, e.clientY)?.startOffset;
+        const at = node != null ? offsetOf(root, node, off) : null;
+        if (at != null) setMarks(m => m.filter(x => !(at >= x.s && at <= x.e)));
+      }
+    };
+    const up = (e) => setTimeout(() => take(e), 30);
+    document.addEventListener('pointerup', up);
+    return () => document.removeEventListener('pointerup', up);
+  }, [marking]);
+
   useEffect(() => { hydSfx.card(); }, []);
 
   function choose(id) {
     if (done || paused) return;
+    if (press.current.fired) { press.current.fired = false; return; }   // that was a long-press
     setPick(id);
-    onAnswer(c.id, id === correct);
+    setMarking(false);
+    onAnswer(c.id, id === correct, conf);
   }
 
   // Moving on: Submit, Enter, or a rating. Never by itself.
@@ -812,6 +1028,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       if (k === 'l' && hasLabs && !paused) { e.preventDefault(); openLabs(); return; }
       if (k === 'p' || k === ' ') { e.preventDefault(); setPaused(p => !p); return; }
       if (paused) return;
+      if (k === 'm' && hlOk && !done) { e.preventDefault(); setMarking(v => !v); return; }
+      if (askConf && !done && (k === 's' || k === 'u')) { e.preventDefault(); setConf(k === 's' ? 'sure' : 'unsure'); return; }
       const i = '123456789'.indexOf(k) >= 0 ? '123456789'.indexOf(k) : 'abcdefghi'.indexOf(k);
       if (!done && i >= 0 && options[i]) { e.preventDefault(); choose(options[i]); }
       else if (done && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); advance(); }
@@ -859,12 +1077,28 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 📄 MW Original
               </button>
             )}
+            {hlOk && !done && (
+              <button type="button" className={`uwc-mark-btn${marking ? ' is-on' : ''}`} onClick={() => { setMarking(v => !v); hydSfx.tap(); }} aria-pressed={marking} title="Highlighter (M): select stem text to mark it; tap a mark to remove it">
+                🖍 {marking ? 'Highlighting' : 'Highlight'}
+              </button>
+            )}
+            {hlOk && marks.length > 0 && (
+              <button type="button" className="uwc-mark-clear" onClick={() => setMarks([])} title="Remove all your marks">Clear marks</button>
+            )}
           </div>
-          <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} />
+          <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} />
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && String(c.id).startsWith('uwc_np') && <UwcFigures images={c.orig.images} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>}
+          {askConf && !done && (
+            <div className="uwc-conf" role="radiogroup" aria-label="How sure are you?">
+              <span>How sure?</span>
+              <button type="button" role="radio" aria-checked={conf === 'sure'} className={`uwc-conf-btn is-sure${conf === 'sure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'sure' ? null : 'sure'); hydSfx.tap(); }}>✓ Sure <kbd>S</kbd></button>
+              <button type="button" role="radio" aria-checked={conf === 'unsure'} className={`uwc-conf-btn is-unsure${conf === 'unsure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'unsure' ? null : 'unsure'); hydSfx.tap(); }}>? Unsure <kbd>U</kbd></button>
+              {tools && <em className="uwc-conf-tip">Right-click or long-press a choice to cross it out</em>}
+            </div>
+          )}
           <div className={`hq-options${cols ? ' hq-options--table' : ''}`} style={cols ? { '--cols': cols.length } : undefined}>
             {cols && (
               <div className="hq-table-head" aria-hidden="true">
@@ -880,15 +1114,17 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 <button
                   key={id}
                   type="button"
-                  className={`hq-opt${state}${canWhy ? ' can-why' : ''}${why === id ? ' is-why' : ''}`}
+                  className={`hq-opt${state}${canWhy ? ' can-why' : ''}${why === id ? ' is-why' : ''}${!done && struck.has(id) ? ' is-struck' : ''}`}
                   style={{ '--i': i }}
                   onClick={() => { if (!done) choose(id); else if (canWhy) { setWhy(why === id ? null : id); hydSfx.tap(); } }}
                   disabled={paused || (done && !canWhy)}
                   aria-expanded={canWhy ? why === id : undefined}
+                  {...pressProps(id)}
                 >
                   <span className="hq-opt-l">{LETTERS[i]}</span>
+                  {!done && struck.has(id) && <span className="uwc-sr">crossed out:</span>}
                   {cols
-                    ? cellsOf(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${cols[j]} ${v}`}>{v}</span>)
+                    ? cellsFor(label).map((v, j) => <span key={j} className={`hq-tcell${cellTone(v)}`} aria-label={`${cols[j]} ${v}`}>{showCell(v)}</span>)
                     : <span className="hq-opt-t">{label}</span>}
                   {done && id === correct && <span className="hq-opt-m" aria-hidden="true">✓</span>}
                   {done && id === pick && !right && <span className="hq-opt-m" aria-hidden="true">✕</span>}
@@ -920,12 +1156,29 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </div>
               <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
             </div>
+            {conf && !timedOut && (
+              <p className={`uwc-conf-read is-${conf}-${right ? 'right' : 'wrong'}`}>
+                {conf === 'sure'
+                  ? (right ? '✓ Sure and right: this one is yours.' : '⚠ Confident miss: you were sure, so this gap matters most. Read every section.')
+                  : (right ? '🎲 Right, but you were unsure: check the reasoning below so it is not luck next time.' : '? Unsure and missed: work through why it fits, then why the others do not.')}
+              </p>
+            )}
 
             {expHidden ? (
               <button type="button" className="hq-exp-show" onClick={() => setExpHidden(false)}>
                 Read time is up · show explanation again
               </button>
-            ) : (<>
+            ) : tools ? (
+              <StructuredExp
+                x={q?.x}
+                stem={q?.s || ''}
+                notes={q?.w}
+                hy={q?.hy || []}
+                rows={choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
+                pick={pick}
+                showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}
+              />
+            ) : <>
             <p className="hq-x">{q?.x || c.learn.plain}</p>
 
             <div className="hq-hy">
@@ -947,7 +1200,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 <p>{whyOf(pick)}</p>
               </div>
             )}
-            </>)}
+            </>}
 
             {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} sqlFile={bank.sqlFile} />}
 
@@ -994,6 +1247,44 @@ function RatingTally({ ids, ratings }) {
   );
 }
 
+// Results by confidence (MW Concise): calibration at a glance, then the two
+// lists worth reviewing first: confident misses and lucky guesses.
+function ConfidenceReport({ log }) {
+  const rated = log.filter(r => r.conf);
+  if (!rated.length) return null;
+  const n = (conf, right) => rated.filter(r => r.conf === conf && r.right === right);
+  const cells = [
+    { k: 'sr', label: 'Sure · right', list: n('sure', true), tone: 'good' },
+    { k: 'sw', label: 'Sure · wrong', list: n('sure', false), tone: 'bad', note: 'Confident misses: review these first' },
+    { k: 'ur', label: 'Unsure · right', list: n('unsure', true), tone: 'warn', note: 'Lucky guesses: make sure you know why' },
+    { k: 'uw', label: 'Unsure · wrong', list: n('unsure', false), tone: 'dim' },
+  ];
+  const sure = rated.filter(r => r.conf === 'sure');
+  const acc = sure.length ? Math.round((sure.filter(r => r.right).length / sure.length) * 100) : null;
+  return (
+    <section className="uwc-calib" aria-label="Results by confidence">
+      <div className="uwc-calib-head">
+        <b>Confidence</b>
+        {acc != null && <small>When you were sure, you were right <strong>{acc}%</strong> of the time</small>}
+      </div>
+      <div className="uwc-calib-grid">
+        {cells.map(cl => (
+          <div key={cl.k} className={`uwc-calib-cell is-${cl.tone}`}>
+            <strong>{cl.list.length}</strong>
+            <span>{cl.label}</span>
+          </div>
+        ))}
+      </div>
+      {cells.filter(cl => cl.note && cl.list.length).map(cl => (
+        <div key={cl.k} className={`uwc-calib-list is-${cl.tone}`}>
+          <span>{cl.note}</span>
+          <ul>{cl.list.map(r => <li key={r.id}>{nameOf(r.id)}</li>)}</ul>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings }) {
   const got = log.filter(r => r.right).length;
   const pct = log.length ? Math.round((got / log.length) * 100) : 0;
@@ -1005,11 +1296,13 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings
       </div>
       <h2>{msg}</h2>
       <p className="hq-summary-sub">Best streak 🔥 {bestStreak}</p>
+      <ConfidenceReport log={log} />
       <ul className="hq-summary-list">
         {log.map((r, i) => (
           <li key={r.id} className={r.right ? 'is-right' : 'is-wrong'} style={{ '--i': i }}>
             <span aria-hidden="true">{r.right ? '✓' : '✕'}</span>
             {nameOf(r.id)}
+            {r.conf && <em className={`uwc-conf-tag is-${r.conf}`}>{r.conf === 'sure' ? 'sure' : 'unsure'}</em>}
           </li>
         ))}
       </ul>
@@ -1082,11 +1375,11 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
     toTop();
   }
 
-  function answer(id, right) {
+  function answer(id, right, conf = null) {
     study.count(right);
     markSeen(bank, id);
     onResult?.(id, right);
-    setLog(l => [...l, { id, right }]);
+    setLog(l => [...l, { id, right, conf }]);
     const s = right ? streak + 1 : 0;
     setStreak(s);
     setBest(b => Math.max(b, s));
@@ -1142,6 +1435,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             onLayout={cycleLayout}
             layout={uwcPrefs.split}
             hold={settingsOpen}
+            tools={extras ? { confidence: uwcPrefs.confidence } : null}
           />
         )}
         {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}

@@ -9,12 +9,12 @@ export default [
   {
     id: 'uwc_np074', src: 'NP-074', chapter: 'uwc-np-aki', tag: 'Prerenal azotaemia',
     ask: 'Most likely diagnosis?',
-    s: 'An 80-year-old **barely ate or drank for 4 days** with pyelonephritis. Creatinine 2.4 (baseline 1.0). **BUN:Cr 32**, **urine Na 9**, **bland sediment**. She has dry mucous membranes, HR 108 and orthostatic hypotension. Urine osmolality is 620 mOsm/kg.',
+    s: 'A 78-year-old woman, discharged 5 days ago after pyelonephritis (E. coli, now on levofloxacin), has had **nausea and poor appetite since discharge**; fever and urinary symptoms are gone. BP 116/68, HR 92. Na 144, K 3.6, **BUN 44, creatinine 1.7**. **Bland urinalysis**; **urine Na 10**. Kidney function was normal at discharge.',
     w: {
-      'barely ate or drank for 4 days': 'Volume depletion lowers renal perfusion.',
-      'BUN:Cr 32': 'Urea is reabsorbed with water in the PCT when flow is slow, so the ratio rises above 20.',
-      'urine Na 9': 'Healthy tubules, driven by aldosterone, hold onto sodium (urine Na below 20, FENa below 1%).',
-      'bland sediment': 'No casts or cells: the tubules themselves are not damaged.',
+      'nausea and poor appetite since discharge': 'Eating and drinking little leads to volume depletion.',
+      'BUN 44, creatinine 1.7': 'A BUN:creatinine ratio over 20 suggests reduced kidney perfusion.',
+      'Bland urinalysis': 'No casts or cells argues against tubular or glomerular damage.',
+      'urine Na 10': 'A kidney holding on to sodium is responding to low perfusion.',
     },
     a: 'Prerenal azotaemia',
     wrong: {
@@ -28,12 +28,12 @@ export default [
   },
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
-    ask: 'Cause of the kidney injury?',
-    s: 'A day after **cardiac bypass with long periods of low BP**, a 70-year-old is oliguric. Urine shows **muddy brown granular casts**; **FENa is 4%**. He needed vasopressors for 6 hours after surgery. Urine sodium is 52.',
+    ask: 'Most likely cause of his condition?',
+    s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Bibasilar crackles. **Only 100 mL of urine in 6 hours**. **BUN 20 to 35, creatinine 1.3 to 2.5**. Urine microscopy is shown.',
     w: {
-      'cardiac bypass with long periods of low BP': 'Prolonged hypoperfusion starves the tubules of oxygen.',
-      'muddy brown granular casts': 'Dead tubular cells slough into the lumen and form granular casts.',
-      'FENa is 4%': 'Damaged tubules cannot reabsorb sodium.',
+      'CABG yesterday': 'Cardiac surgery with bypass can briefly cut kidney blood flow.',
+      'Only 100 mL of urine in 6 hours': 'Oliguria after surgery despite fluids points to tubular injury.',
+      'BUN 20 to 35, creatinine 1.3 to 2.5': 'A BUN:creatinine ratio under 20 fits intrinsic kidney injury rather than prerenal.',
     },
     a: 'Tubular cell death from ischaemia',
     wrong: {
@@ -47,11 +47,12 @@ export default [
   },
   {
     id: 'uwc_np118', src: 'NP-118', chapter: 'uwc-np-aki', tag: 'ATN: vulnerable segments',
-    ask: 'Which part of the kidney is most vulnerable?',
-    s: 'A man in **septic shock** develops AKI with granular casts. Biopsy shows the worst damage in **tubules where oxygen supply is lowest but energy demand is highest**. He needed norepinephrine for 2 days for hypotension. Creatinine has risen from 0.9 to 3.8.',
+    ask: 'Underlying cause of his acute kidney injury?',
+    s: 'A 72-year-old man has 3 days of fever, cough and confusion. **Temp 38.9 C, BP 70/50**, HR 112. Right lower lobe pneumonia; ICU, IV fluids and antibiotics. His **urine output stays low**, and on day 3 **creatinine is 3.6** (2.2 on admission).',
     w: {
-      'septic shock': 'Systemic hypotension lowers renal blood flow, and the medulla gets the least.',
-      'tubules where oxygen supply is lowest but energy demand is highest': 'The straight proximal tubule and thick ascending limb sit in the outer medulla and pump hard.',
+      'Temp 38.9 C, BP 70/50': 'Septic shock cuts kidney blood flow.',
+      'urine output stays low': 'Oliguria despite fluids means the tubules are injured.',
+      'creatinine is 3.6': 'Rising creatinine after shock fits ischemic tubular necrosis.',
     },
     a: 'Proximal straight tubule and thick ascending limb in the outer medulla',
     wrong: {
@@ -66,10 +67,10 @@ export default [
   {
     id: 'uwc_np054', src: 'NP-054', chapter: 'uwc-np-aki', tag: 'Contrast nephropathy',
     ask: 'Most likely kidney finding?',
-    s: 'A diabetic with CKD 3 has **creatinine rising 2 days after cardiac catheterisation with iodinated contrast**. Urine shows **granular casts**. He had taken metformin and an ACE inhibitor before the procedure. He has no rash, fever or eosinophilia.',
+    s: 'A 62-year-old man was admitted 3 days ago with chest pain and a raised troponin without ST elevation. **Cardiac catheterization with contrast dye** showed 3-vessel disease; he awaits bypass. Today **BUN and creatinine are raised**. His BP has stayed normal.',
     w: {
-      'creatinine rising 2 days after cardiac catheterisation with iodinated contrast': 'Contrast causes renal vasoconstriction and direct toxicity to tubular cells, peaking at 2 to 5 days.',
-      'granular casts': 'Dead tubular epithelium forms granular casts.',
+      'Cardiac catheterization with contrast dye': 'Iodinated contrast constricts renal vessels and is directly toxic to tubular cells.',
+      'BUN and creatinine are raised': 'A creatinine rise within days of contrast, with stable vitals, is contrast-induced kidney injury.',
     },
     a: 'Proximal tubular cell necrosis',
     wrong: {
@@ -84,11 +85,11 @@ export default [
   {
     id: 'uwc_np076', src: 'NP-076', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
     ask: 'Cause of the dark urine?',
-    s: 'After **prolonged seizures**, a man has **dark urine; dipstick blood 3+ but no RBCs on microscopy**. **CK 60 000**, potassium 6.2. He has diffuse muscle tenderness and is oliguric. Calcium is low, and phosphate is high.',
+    s: 'A 30-year-old man with amphetamine abuse is admitted after **repeated, prolonged tonic-clonic seizures**. At 24 hours his urine output falls. BP 140/90. Bibasilar crackles, mild leg edema. BUN 40, creatinine 4.2, **K 6.4**. **Urine: protein 2+, blood 3+, no RBCs or WBCs**.',
     w: {
-      'prolonged seizures': 'Sustained muscle contraction breaks down muscle.',
-      'dark urine; dipstick blood 3+ but no RBCs on microscopy': 'The haem test pad reacts with myoglobin: pigment, not bleeding.',
-      'CK 60 000': 'Massive muscle injury releases CK and myoglobin.',
+      'repeated, prolonged tonic-clonic seizures': 'Prolonged seizures break down muscle (rhabdomyolysis).',
+      'K 6.4': 'Damaged muscle releases potassium.',
+      'Urine: protein 2+, blood 3+, no RBCs or WBCs': 'A positive dipstick for blood with no red cells means myoglobin.',
     },
     a: 'Myoglobin injuring the tubules',
     wrong: {
@@ -102,12 +103,13 @@ export default [
   },
   {
     id: 'uwc_np233', src: 'NP-233', chapter: 'uwc-np-aki', tag: 'Aminoglycoside ATN',
-    ask: 'Expected histology?',
-    s: 'After **10 days of gentamicin**, a woman has a **slowly rising creatinine** with **normal urine output** and granular casts. She is being treated for Pseudomonas pneumonia, and her trough levels were high. Magnesium and potassium are low.',
+    ask: 'What would kidney histology most likely show?',
+    s: 'A 65-year-old woman gets **gentamicin** for a resistant abdominal infection. After a week her **urine output falls and creatinine is 2.3** (normal before). Urine: protein 1+, **granular casts**. **FENa above 2%**.',
     w: {
-      '10 days of gentamicin': 'Aminoglycosides are taken up by proximal tubule cells and damage their mitochondria and lysosomes.',
-      'slowly rising creatinine': 'Toxicity builds over 5 to 10 days of therapy.',
-      'normal urine output': 'Aminoglycoside ATN is often non-oliguric.',
+      'gentamicin': 'Aminoglycosides are toxic to proximal tubule cells.',
+      'urine output falls and creatinine is 2.3': 'Acute kidney injury after a week of a nephrotoxin.',
+      'granular casts': 'Shed tubular cells form muddy brown casts.',
+      'FENa above 2%': 'Damaged tubules cannot reabsorb sodium.',
     },
     a: 'Focal necrosis of proximal tubular epithelium',
     wrong: {
@@ -121,11 +123,12 @@ export default [
   },
   {
     id: 'uwc_np016', src: 'NP-016', chapter: 'uwc-np-aki', tag: 'ATN recovery phase',
-    ask: 'Main risk now?',
-    s: 'Ten days into ATN, a patient\'s **urine output jumps to 5 L/day** and **creatinine is starting to fall**. The ATN followed a hypotensive episode during sepsis. He is alert and eating, and his BP is now normal.',
+    ask: 'Highest risk over the next few days?',
+    s: 'A 38-year-old man is resuscitated after **vomiting blood from a duodenal ulcer**. On day 2 his urine output falls and creatinine rises from 1.2 to 3.0. Biopsy: **patchy tubular necrosis, tubulorrhexis and intratubular casts**. With supportive care, days later his **urine output rises sharply** and creatinine falls.',
     w: {
-      'urine output jumps to 5 L/day': 'New tubular cells regrow before they can reabsorb properly, so filtrate passes through.',
-      'creatinine is starting to fall': 'GFR is recovering: the polyuric recovery phase.',
+      'vomiting blood from a duodenal ulcer': 'Blood loss and low blood pressure starve the tubules of oxygen (ischemic ATN).',
+      'patchy tubular necrosis, tubulorrhexis and intratubular casts': 'These are the histologic features of acute tubular necrosis.',
+      'urine output rises sharply': 'In the recovery (polyuric) phase, regenerating tubules cannot yet reabsorb well, so electrolytes are lost.',
     },
     a: 'Hypokalaemia',
     wrong: {
@@ -139,12 +142,14 @@ export default [
   },
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
-    ask: 'Most likely diagnosis?',
-    s: 'A week after starting a **new drug**, a 60-year-old has **fever, a diffuse rash and rising creatinine**. Urine shows **WBC casts and eosinophils**; cultures are sterile. The drug is indomethacin, started for an acute gout flare. He has no prior kidney disease. BP is normal, and there is no oedema.',
+    ask: 'Most likely cause of his kidney problem?',
+    s: 'A 65-year-old man has 2 days of **rash and low-grade fever**. Recently diagnosed with gout, he has taken **indomethacin for 10 days**. Temp 38.1 C. **Widespread maculopapular rash**. **Creatinine 2.3** (1.1 two weeks ago). **Urine: many WBCs**.',
     w: {
-      'new drug': 'Drugs act as haptens (DRAINS: diuretics, rifampin, antibiotics, PPIs, NSAIDs, sulfa).',
-      'fever, a diffuse rash and rising creatinine': 'Systemic hypersensitivity with interstitial inflammation.',
-      'WBC casts and eosinophils': 'Inflammation in the interstitium spills into tubules; eosinophils point to an allergic cause.',
+      'rash and low-grade fever': 'Fever and rash after a new drug suggest a drug hypersensitivity reaction.',
+      'indomethacin for 10 days': 'NSAIDs are a classic trigger of drug-induced kidney inflammation.',
+      'Widespread maculopapular rash': 'A drug rash points to an allergic, T-cell reaction.',
+      'Creatinine 2.3': 'Kidney function has fallen since the drug was started.',
+      'Urine: many WBCs': 'White cells without infection signs point to inflammation in the kidney tissue.',
     },
     a: 'Acute interstitial nephritis',
     wrong: {
@@ -159,31 +164,29 @@ export default [
   {
     id: 'uwc_np014', src: 'NP-014', chapter: 'uwc-np-aki', tag: 'Papillary necrosis',
     ask: 'Most likely cause?',
-    s: 'A 22-year-old with **sickle cell trait** has **sudden painless gross haematuria**; at cystoscopy, **blood spurts from one ureteric orifice**. He **passes a small piece of tissue**. He has no flank pain, fever or trauma. Coagulation tests and platelets are normal.',
+    s: 'A 24-year-old man has **gross hematuria**. At cystoscopy, the trigone is seen, bounded by the internal urethral opening and 2 slit-shaped openings. **Blood oozes from one of the slit-shaped openings**.',
     w: {
-      'sickle cell trait': 'Hypoxic, hypertonic medulla makes red cells sickle and block vasa recta to the papillae.',
-      'sudden painless gross haematuria': 'Necrotic papillae bleed into the collecting system.',
-      'blood spurts from one ureteric orifice': 'The bleeding comes from one kidney, above the bladder.',
-      'passes a small piece of tissue': 'A sloughed, necrotic papilla passing down the ureter.',
+      'gross hematuria': 'Visible blood in the urine can come from anywhere between the kidney and the urethra.',
+      'Blood oozes from one of the slit-shaped openings': 'The slits are the ureteric orifices, so the blood comes from that kidney or ureter.',
     },
     a: 'Renal papillary necrosis',
     wrong: {
       'Bladder cancer': 'Bladder cancer bleeds from the bladder in older smokers.',
-      'IgA nephropathy': 'IgA nephropathy gives haematuria with infections and no tissue passed.',
-      'Renal cell carcinoma': 'RCC is rare at 22 and would show a mass.',
-      'Kidney stone': 'A stone causes colicky pain and a hard stone, not soft tissue.',
+      'IgA nephropathy': 'IgA nephropathy bleeds from both kidneys, usually with an infection.',
+      'Renal cell carcinoma': 'RCC is rare at 24 and would usually show a mass.',
+      'Kidney stone': 'A stone usually causes colicky flank pain.',
     },
     x: 'Renal papillary necrosis is sloughing of necrotic papillae with gross haematuria. Causes are SAAD: Sickle cell disease or trait, Acute pyelonephritis, Analgesics (NSAIDs), Diabetes.',
     hy: ['Papillary necrosis (SAAD papa): Sickle cell, Acute pyelonephritis, Analgesics, Diabetes.', 'The papillae are the poorly perfused tips of the medullary pyramids, so they die first when flow or oxygen falls.', 'Sloughed papillae can block the ureter and cause colic and gross haematuria.', 'Sickle trait alone is enough: sickling in the hypoxic, hypertonic medulla blocks the vasa recta.'],
   },
   {
     id: 'uwc_np191', src: 'NP-191', chapter: 'uwc-np-aki', tag: 'Ethylene glycol',
-    ask: 'Cause of the kidney injury?',
-    s: 'A man found confused has **anion gap 30**, an **osmolar gap of 28** and **envelope-shaped crystals in the urine**. Creatinine is rising. He was found in a garage beside an open container of car fluid. Calcium is low, and his ABG shows pH 7.12.',
+    ask: 'What most likely caused his acute kidney injury?',
+    s: 'A 44-year-old man is found unresponsive. Temp 35.6 C, HR 110; responds only to pain; dry mouth. With IV fluids his mental state improves, but his **urine output falls** and he has flank pain. Biopsy: **ballooning and vacuolar degeneration of proximal tubule cells** with **many oxalate crystals** in the tubules.',
     w: {
-      'anion gap 30': 'An unmeasured toxic acid has been added (glycolic and oxalic acids).',
-      'osmolar gap of 28': 'The unmetabolised alcohol itself adds osmoles.',
-      'envelope-shaped crystals in the urine': 'Calcium oxalate monohydrate and dihydrate crystals.',
+      'urine output falls': 'Acute kidney injury after the event.',
+      'ballooning and vacuolar degeneration of proximal tubule cells': 'Direct toxic injury to the tubular cells.',
+      'many oxalate crystals': 'Ethylene glycol is metabolized to oxalate.',
     },
     a: 'Calcium oxalate precipitation in tubules after ethylene glycol',
     wrong: {
@@ -197,12 +200,12 @@ export default [
   },
   {
     id: 'uwc_np152', src: 'NP-152', chapter: 'uwc-np-aki', tag: 'NSAIDs in low-flow states',
-    ask: 'Mechanism of the AKI?',
-    s: 'A man with **cirrhosis and ascites on furosemide** takes **ibuprofen for back pain**. A week later his creatinine has doubled and **urine Na is 8**. He is not vomiting, and his BP is 102/64. Urine sediment is bland.',
+    ask: 'Which changes caused the worsening?',
+    s: 'A 43-year-old man with **alcoholic cirrhosis** has ascites controlled with furosemide. Over a week, his **leg and abdominal swelling has increased** despite adherence; salt and water intake unchanged. He has been taking **over-the-counter ibuprofen** for a back injury. 3+ leg edema, moderate ascites.',
     w: {
-      'cirrhosis and ascites on furosemide': 'Low effective circulating volume makes the kidney depend on prostaglandins to keep the afferent arteriole open.',
-      'ibuprofen for back pain': 'NSAIDs block prostaglandin synthesis.',
-      'urine Na is 8': 'A haemodynamic (prerenal-type) injury: tubules still hold sodium.',
+      'alcoholic cirrhosis': 'In cirrhosis, the kidney relies on prostaglandins to keep blood flowing.',
+      'leg and abdominal swelling has increased': 'The kidney is retaining more sodium and water.',
+      'over-the-counter ibuprofen': 'NSAIDs block prostaglandins, lowering GFR and sodium excretion.',
     },
     a: 'Afferent arteriole constriction from loss of prostaglandins',
     wrong: {
@@ -217,11 +220,12 @@ export default [
   {
     id: 'uwc_np230', src: 'NP-230', chapter: 'uwc-np-aki', tag: 'Analgesic nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 60-year-old has taken **painkillers daily for 20 years** for headaches. She has **slowly progressive CKD**, sterile pyuria, and **small, irregular kidneys with calcified papillae**. She has mild anaemia, BP 150/90 and urine protein 1+. She has no diabetes.',
+    s: 'A 64-year-old man has had back pain for 8 years and takes **several over-the-counter painkillers**, now daily naproxen. BP 135/70; trace leg edema. **Creatinine 2.0**. Urine: protein 1+, **3 to 4 WBC/hpf**. Ultrasound: **shrunken, irregular kidneys with papillary calcifications**.',
     w: {
-      'painkillers daily for 20 years': 'Long-term analgesic use (especially combinations) damages the medulla.',
-      'slowly progressive CKD': 'Chronic interstitial injury gradually lowers GFR.',
-      'small, irregular kidneys with calcified papillae': 'Repeated papillary necrosis scars and calcifies the papillae.',
+      'several over-the-counter painkillers': 'Years of analgesic use injure the papillae and interstitium.',
+      'Creatinine 2.0': 'Slowly declining kidney function.',
+      '3 to 4 WBC/hpf': 'Sterile pyuria points to interstitial inflammation.',
+      'shrunken, irregular kidneys with papillary calcifications': 'Scarred kidneys with calcified papillae follow years of analgesic injury.',
     },
     a: 'Chronic interstitial nephritis from analgesics',
     wrong: {
@@ -238,12 +242,10 @@ export default [
   {
     id: 'uwc_np010', src: 'NP-010', chapter: 'uwc-np-stones', tag: 'Struvite stones',
     ask: 'Expected urinalysis?',
-    s: 'A woman with **recurrent UTIs** has a **branching stone filling the renal pelvis**. Urine **smells of ammonia**; culture grows **Proteus mirabilis**. She has flank discomfort and fever. Urinalysis shows many WBCs and is nitrite positive.',
+    s: 'A 60-year-old woman with **repeated UTIs** has left flank pain and **hematuria**. Her left flank is tender. Abdominal CT is shown.',
     w: {
-      'recurrent UTIs': 'Chronic infection is needed to form these stones.',
-      'branching stone filling the renal pelvis': 'Struvite commonly forms staghorn calculi.',
-      'smells of ammonia': 'Bacterial urease splits urea into ammonia.',
-      'Proteus mirabilis': 'Proteus is the classic urease-producing urinary pathogen.',
+      'repeated UTIs': 'Urease-producing bacteria such as Proteus split urea into ammonia, making the urine alkaline.',
+      'hematuria': 'A stone scraping the urinary tract lining makes it bleed.',
     },
     a: 'Urine pH 8.0 with coffin-lid crystals',
     wrong: {
@@ -258,10 +260,11 @@ export default [
   {
     id: 'uwc_np043', src: 'NP-043', chapter: 'uwc-np-stones', tag: 'Uric acid stones',
     ask: 'Mechanism of stone formation?',
-    s: 'A man with a **high-output ileostomy** has renal colic. The stone is **seen on ultrasound but not on plain X-ray**. Urine pH is 5.0. He has Crohn disease and had a colectomy last year. He is thirsty, and his urine is dark and scanty.',
+    s: 'A 46-year-old woman is admitted dehydrated from **high ileostomy output** (colectomy for colon cancer 5 years ago; high output for 6 months; two earlier dehydration admissions). On day 2 she has right flank pain. **X-ray shows no stone**, but ultrasound shows a 4 mm distal right ureteral stone. It passes: **pure uric acid**.',
     w: {
-      'high-output ileostomy': 'Losing bicarbonate-rich fluid makes the body acidic and the urine low in volume.',
-      'seen on ultrasound but not on plain X-ray': 'Uric acid stones are radiolucent.',
+      'high ileostomy output': 'Losing bicarbonate-rich fluid leaves the urine scant and acidic.',
+      'X-ray shows no stone': 'Uric acid stones are radiolucent.',
+      'pure uric acid': 'Uric acid precipitates in low-volume, acidic urine.',
     },
     a: 'Concentrated, acidic urine',
     wrong: {
@@ -275,12 +278,13 @@ export default [
   },
   {
     id: 'uwc_np069', src: 'NP-069', chapter: 'uwc-np-stones', tag: 'Cystinuria',
-    ask: 'Further testing will show?',
-    s: 'A 15-year-old has had **recurrent stones since childhood**. Urine has **hexagonal crystals**, and the **cyanide-nitroprusside test is positive**. His brother has the same problem. Serum electrolytes and calcium are normal.',
+    ask: 'Which abnormality will further testing show?',
+    s: 'A 16-year-old boy has **sudden colicky left abdominal pain** with **blood in his urine**. He has had **many similar bouts of pain** before, but this is the first hematuria. Tender left costovertebral angle. **Urine microscopy** is shown.',
     w: {
-      'recurrent stones since childhood': 'An autosomal recessive transport defect, so stones start young.',
-      'hexagonal crystals': 'Cystine forms six-sided crystals.',
-      'cyanide-nitroprusside test is positive': 'The test turns positive with excess cystine in urine.',
+      'sudden colicky left abdominal pain': 'Colicky flank pain that no position relieves is a ureteral stone.',
+      'blood in his urine': 'A stone scraping the ureter causes hematuria.',
+      'many similar bouts of pain': 'Recurrent stones starting young suggest an inherited cause.',
+      'Urine microscopy': 'The crystal shape on microscopy identifies the stone type.',
     },
     a: 'Aminoaciduria of cystine, ornithine, lysine and arginine',
     wrong: {
@@ -294,11 +298,10 @@ export default [
   },
   {
     id: 'uwc_np109', src: 'NP-109', chapter: 'uwc-np-stones', tag: 'Calcium oxalate stones',
-    ask: 'Typical urine abnormality?',
-    s: 'A 40-year-old has his **third calcium oxalate stone**. **Serum calcium is normal**. A 24-hour urine is checked for the cause. He eats a high-salt, high-protein diet and drinks little water. He has no bowel disease.',
+    ask: 'Which finding is most likely in the stone formers?',
+    s: 'A researcher compares patients with **idiopathic calcium oxalate stones** with age- and sex-matched healthy volunteers, using detailed histories and blood and urine tests.',
     w: {
-      'third calcium oxalate stone': 'Calcium oxalate is the most common stone type.',
-      'Serum calcium is normal': 'Most patients have idiopathic hypercalciuria or low citrate with normal blood calcium.',
+      'idiopathic calcium oxalate stones': 'Stones form when urine has too much stone-forming salt or too little of the substances that inhibit crystals.',
     },
     a: 'Low urinary citrate',
     wrong: {
@@ -312,11 +315,12 @@ export default [
   },
   {
     id: 'uwc_np173', src: 'NP-173', chapter: 'uwc-np-stones', tag: 'Preventing calcium stones',
-    ask: 'Best drug to prevent recurrence?',
-    s: 'A man with **recurrent calcium stones** has **high 24-hour urine calcium** with normal serum calcium and PTH. He already drinks 3 L a day. His BP is 142/90 and serum potassium is normal. The latest stone was calcium oxalate.',
+    ask: 'Which medicine is most likely to prevent further stones?',
+    s: 'A 46-year-old man with **several previous kidney stones** has flank pain and hematuria. Imaging: a **radiopaque stone** in the right ureter. After fluids and analgesia he passes it: **mainly calcium oxalate**.',
     w: {
-      'recurrent calcium stones': 'Ongoing stone formation despite fluids needs drug prevention.',
-      'high 24-hour urine calcium': 'Idiopathic hypercalciuria is the target.',
+      'several previous kidney stones': 'Recurrent stones warrant drug prevention.',
+      'radiopaque stone': 'Calcium-containing stones show up on plain x-ray.',
+      'mainly calcium oxalate': 'Most calcium stone formers have high urine calcium; lowering it prevents new stones.',
     },
     a: 'Hydrochlorothiazide',
     wrong: {
@@ -330,11 +334,13 @@ export default [
   },
   {
     id: 'uwc_np089', src: 'NP-089', chapter: 'uwc-np-stones', tag: 'Hyperparathyroid stones',
-    ask: 'Most likely cause of the pain?',
-    s: 'A 50-year-old woman has **recurrent colicky flank pain radiating to the groin** with haematuria. **Calcium is 11.6, phosphate low**, PTH high. She also has bone aches, constipation and low mood. A neck ultrasound shows a 1.5 cm nodule behind the thyroid.',
+    ask: 'Most likely cause of her current condition?',
+    s: 'A 44-year-old woman has 4 hours of **sudden severe right lower abdominal pain**, nausea, vomiting and **hematuria**. A **similar episode a year ago** settled in hours. BP 140/90, HR 102. Mild deep RLQ tenderness. **Calcium 11, phosphorus 2.5**.',
     w: {
-      'recurrent colicky flank pain radiating to the groin': 'Ureteral stones cause colic as the ureter contracts around them.',
-      'Calcium is 11.6, phosphate low': 'Primary hyperparathyroidism: PTH raises calcium and wastes phosphate.',
+      'sudden severe right lower abdominal pain': 'Colicky pain along the ureter is typical of a passing stone.',
+      'hematuria': 'A stone scraping the ureter causes bleeding.',
+      'similar episode a year ago': 'Recurrent attacks point to an ongoing stone-forming tendency.',
+      'Calcium 11, phosphorus 2.5': 'High calcium with low phosphate suggests hyperparathyroidism, which causes calcium stones.',
     },
     a: 'Calcium stone in the ureter',
     wrong: {
@@ -348,11 +354,13 @@ export default [
   },
   {
     id: 'uwc_np104', src: 'NP-104', chapter: 'uwc-np-stones', tag: 'Ureteral obstruction physiology',
-    ask: 'What rises in the obstructed kidney?',
-    s: 'A **stone blocks the left ureter**. Ultrasound shows a **dilated left pelvis and calyces**. He has severe colicky pain radiating to the groin. Serum creatinine is normal.',
+    ask: 'What is most likely increased in his left kidney?',
+    s: 'A 51-year-old man has **sudden sharp left flank pain**, nausea and vomiting. He is in severe pain and **cannot find a comfortable position**. Imaging: **1 cm stone in the left proximal ureter** at L3, with **dilated renal pelvis and ureter above it**.',
     w: {
-      'stone blocks the left ureter': 'Urine cannot drain, so pressure backs up into the tubules and Bowman space.',
-      'dilated left pelvis and calyces': 'Hydronephrosis forms above the block.',
+      'sudden sharp left flank pain': 'Renal colic from a stone blocking the ureter.',
+      'cannot find a comfortable position': 'Colic makes patients restless, unlike peritonitis.',
+      '1 cm stone in the left proximal ureter': 'A stone this size can block urine flow.',
+      'dilated renal pelvis and ureter above it': 'Urine backs up behind the block, raising pressure inside the tubules.',
     },
     a: 'Tubular and Bowman space hydrostatic pressure',
     wrong: {
@@ -366,12 +374,11 @@ export default [
   },
   {
     id: 'uwc_np102', src: 'NP-102', chapter: 'uwc-np-stones', tag: 'Chronic obstruction',
-    ask: 'Expected kidney appearance?',
-    s: 'A 78-year-old with **years of untreated BPH** has **constant dribbling** and a **post-void residual of 900 mL**. Imaging shows bilateral hydronephrosis. He has nocturia, a weak stream and a palpable bladder up to the umbilicus. Creatinine is 2.6.',
+    ask: 'What will his kidneys most likely show?',
+    s: 'A 68-year-old man has had a **weak stream, hesitancy and straining** for 2 years, slowly worsening. He now has **continuous leakage**, nocturia, frequency and urgency.',
     w: {
-      'years of untreated BPH': 'Long-standing bladder outlet obstruction.',
-      'constant dribbling': 'Overflow incontinence from a chronically full bladder.',
-      'post-void residual of 900 mL': 'Incomplete emptying transmits pressure back to both kidneys.',
+      'weak stream, hesitancy and straining': 'Bladder outlet obstruction from an enlarged prostate.',
+      'continuous leakage': 'Overflow incontinence: the over-full bladder spills over, and back pressure reaches the kidneys.',
     },
     a: 'Thinned cortex and medulla from pressure atrophy',
     wrong: {
@@ -386,11 +393,11 @@ export default [
   {
     id: 'uwc_np050', src: 'NP-050', chapter: 'uwc-np-stones', tag: 'Stress incontinence',
     ask: 'Cause of the leakage?',
-    s: 'A 48-year-old with **four vaginal deliveries** **leaks small amounts of urine when she coughs or sneezes**. She has **no urge to void** beforehand; residual volume is normal. Pelvic exam shows urine leaking with a cough while supine. Urinalysis is normal.',
+    s: 'A 48-year-old woman has **leaked urine when she sneezes or coughs** for 6 months, and now leaks during daily activity too. Hypertension and type 2 diabetes; **4 uncomplicated vaginal deliveries**. On exam, **urine leaks when she coughs**.',
     w: {
-      'four vaginal deliveries': 'Childbirth weakens pelvic floor support of the urethra.',
-      'leaks small amounts of urine when she coughs or sneezes': 'Raised abdominal pressure overcomes a weak outlet.',
-      'no urge to void': 'There is no detrusor overactivity.',
+      'leaked urine when she sneezes or coughs': 'Leaking with a rise in abdominal pressure is stress incontinence.',
+      '4 uncomplicated vaginal deliveries': 'Childbirth weakens the pelvic floor and urethral support.',
+      'urine leaks when she coughs': 'Leakage seen on exam with a cough confirms stress incontinence.',
     },
     a: 'Urethral hypermobility and sphincter weakness',
     wrong: {
@@ -404,12 +411,14 @@ export default [
   },
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
-    ask: 'Cause of the incontinence?',
-    s: 'A 34-year-old with **multiple sclerosis** has **sudden urges and leaks before reaching the toilet** after a flare. **Post-void residual is small**. She voids 14 times a day and twice at night. Urinalysis is normal.',
+    ask: 'What explains her urinary symptoms?',
+    s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**. Glucose 160. Urine: no blood or bacteria, 3 to 4 WBC/hpf.',
     w: {
-      'multiple sclerosis': 'Upper motor neuron lesions above the pons remove inhibition of the micturition reflex.',
-      'sudden urges and leaks before reaching the toilet': 'The bladder contracts without warning.',
-      'Post-void residual is small': 'The bladder empties: no retention.',
+      'frequent urination since a multiple sclerosis flare': 'MS lesions can remove the brain\'s inhibition of the bladder.',
+      'leaked small amounts while trying to reach the bathroom': 'Leaking on the way after an urge is urge incontinence.',
+      'no leak with coughing or sneezing': 'Rules out stress incontinence from a weak urethral sphincter.',
+      'Brisk reflexes and increased leg tone': 'Upper motor neuron signs: the lesion is above the sacral bladder center.',
+      'Post-void residual low': 'The bladder empties, so this is not retention with overflow.',
     },
     a: 'Uninhibited detrusor contractions',
     wrong: {
@@ -423,12 +432,12 @@ export default [
   },
   {
     id: 'uwc_np096', src: 'NP-096', chapter: 'uwc-np-stones', tag: 'Atonic bladder',
-    ask: 'Best drug to help?',
-    s: 'After **spinal anaesthesia**, a man **cannot void**; bladder scan shows 800 mL. There is **no obstruction** at catheterisation, and the detrusor is weak. He had uncomplicated knee surgery and has no prostate enlargement. His abdomen is distended above the pubis.',
+    ask: 'Which medication would most likely help?',
+    s: 'A previously healthy 45-year-old man has an elective hernia repair **under spinal anesthesia**. Afterward he **has difficulty voiding**; a catheter drains a **post-void residual of 300 mL**.',
     w: {
-      'spinal anaesthesia': 'Blocks sacral parasympathetic outflow to the detrusor.',
-      'cannot void': 'Urinary retention from a weak, atonic detrusor.',
-      'no obstruction': 'The problem is contraction, not the outlet.',
+      'under spinal anesthesia': 'Spinal anesthesia blocks the sacral parasympathetic nerves that make the detrusor contract.',
+      'has difficulty voiding': 'Postoperative urinary retention.',
+      'post-void residual of 300 mL': 'A large residual means the bladder is not contracting well.',
     },
     a: 'Bethanechol',
     wrong: {
@@ -442,12 +451,12 @@ export default [
   },
   {
     id: 'uwc_np093', src: 'NP-093', chapter: 'uwc-np-stones', tag: 'Primary vesicoureteral reflux',
-    ask: 'Cause of the reflux?',
-    s: 'An infant girl has a **febrile UTI**; VCUG shows **urine flowing up the ureter during voiding**. **A year later the reflux has gone** on repeat imaging. She has a temperature of 39.2 C and left flank tenderness. Urine culture grows E coli.',
+    ask: 'What most likely caused her presentation?',
+    s: 'A 4-month-old girl has a **febrile UTI**. Voiding cystourethrogram: **urine refluxes into the right ureter**, no ureteral dilation. A **repeat study a year later is normal**.',
     w: {
-      'febrile UTI': 'Reflux lets bladder bacteria reach the kidney.',
-      'urine flowing up the ureter during voiding': 'The intramural ureter fails to close when the bladder contracts.',
-      'A year later the reflux has gone': 'The intravesical ureter lengthens as the child grows, so primary reflux often resolves.',
+      'febrile UTI': 'Fever in an infant with a UTI suggests the kidney is involved.',
+      'urine refluxes into the right ureter': 'Vesicoureteral reflux: the valve where the ureter enters the bladder is weak.',
+      'repeat study a year later is normal': 'Reflux that resolves with growth reflects a ureter that lengthened as the bladder grew.',
     },
     a: 'Short intravesical segment of the ureter',
     wrong: {
@@ -461,13 +470,12 @@ export default [
   },
   {
     id: 'uwc_np180', src: 'NP-180', chapter: 'uwc-np-stones', tag: 'Posterior urethral valves',
-    ask: 'Cause of the obstruction?',
-    s: 'A **newborn boy** has urosepsis with a **distended, thick-walled bladder** and **bilateral hydronephrosis**. His mother had **low amniotic fluid**. His urinary stream is weak and dribbling. Creatinine is 1.4 on day 2.',
+    ask: 'Most likely cause?',
+    s: 'A 1-week-old boy has **urosepsis** on antibiotics. Mother had no prenatal care; term vaginal birth. **Distended lower abdomen**. Ultrasound and VCUG: **thick-walled bladder, bilateral vesicoureteral reflux and bilateral hydronephrosis**.',
     w: {
-      'newborn boy': 'Valves are a male-only urethral lesion.',
-      'distended, thick-walled bladder': 'The bladder works hard against a block below it.',
-      'bilateral hydronephrosis': 'The block is below the bladder, so both kidneys back up.',
-      'low amniotic fluid': 'Fetal urine output fell from obstruction.',
+      'urosepsis': 'Urine that cannot drain becomes infected.',
+      'Distended lower abdomen': 'A bladder that cannot empty swells above the pubis.',
+      'thick-walled bladder, bilateral vesicoureteral reflux and bilateral hydronephrosis': 'A block below the bladder in a boy: the outflow tract did not open fully.',
     },
     a: 'Membrane remnant in the posterior urethra',
     wrong: {

@@ -7,11 +7,12 @@ export default [
   // ── Pharmacology ───────────────────────────────────────────────────────
   {
     id: 'uwc_np041', src: 'NP-041', chapter: 'uwc-np-phys', tag: 'ACE inhibitor labs',
-    ask: 'Which new drug?',
-    s: 'Three weeks after a new BP drug, **potassium rises from 4.8 to 5.2** and **creatinine rises slightly**. The patient is 58 with hypertension and mild albuminuria. He takes no other medications.',
+    ask: 'Which drug explains the change in kidney function?',
+    s: 'A 59-year-old man treated for high cholesterol, diabetes and hypertension started a **new medication 3 weeks ago**. **Potassium has risen from 4.8 to 5.2** and **creatinine from 1.2 to 1.6**.',
     w: {
-      'potassium rises from 4.8 to 5.2': 'Less aldosterone means less potassium secretion.',
-      'creatinine rises slightly': 'Efferent dilation lowers GFR a little.',
+      'new medication 3 weeks ago': 'The timing ties the lab changes to the new drug.',
+      'Potassium has risen from 4.8 to 5.2': 'Less angiotensin II means less aldosterone, so potassium is retained.',
+      'creatinine from 1.2 to 1.6': 'A small creatinine rise follows dilation of the efferent arteriole; it is expected, not toxic.',
     },
     a: 'Lisinopril',
     wrong: {
@@ -26,11 +27,12 @@ export default [
   {
     id: 'uwc_np059', src: 'NP-059', chapter: 'uwc-np-phys', tag: 'Loop diuretic ototoxicity',
     ask: 'Which drug?',
-    s: 'An elderly woman with **CKD** **loses her hearing** after a week of **IV diuretics** for heart failure. She is 78 and was given repeated large IV boluses. She also received gentamicin for a UTI.',
+    s: 'A 72-year-old woman has had **trouble hearing for 2 days**. It was normal on admission a week ago for **dyspnea, orthopnea and swelling of both legs**, which are improving with treatment. She has hypertension, heart failure and **chronic kidney disease**. Exam: moderate **bilateral sensorineural hearing loss**.',
     w: {
-      'CKD': 'Reduced clearance makes the drug build up.',
-      'loses her hearing': 'Damage to the inner ear (ototoxicity).',
-      'IV diuretics': 'High IV doses raise the risk of ear damage.',
+      'trouble hearing for 2 days': 'New hearing loss soon after starting a drug points to ototoxicity.',
+      'dyspnea, orthopnea and swelling of both legs': 'Fluid overload from heart failure is treated with IV diuretics.',
+      'chronic kidney disease': 'Poor kidney clearance lets the drug build up to toxic levels.',
+      'bilateral sensorineural hearing loss': 'Damage to the inner ear, where loop diuretics disturb ion transport in the cochlea.',
     },
     a: 'Furosemide',
     wrong: {
@@ -45,12 +47,12 @@ export default [
   {
     id: 'uwc_np067', src: 'NP-067', chapter: 'uwc-np-phys', tag: 'Mannitol pulmonary oedema',
     ask: 'Cause?',
-    s: 'A man with a **head injury** and **heart failure** gets **IV mannitol**, then has **sudden breathlessness and crackles**. He is 70 with an ejection fraction of 25%. SpO2 falls to 86%, and his JVP rises.',
+    s: 'A 62-year-old man is barely rousable after a car crash. BP 160/90, HR 50, RR 10. Imaging: **diffuse axonal injury and cerebral edema**, no hematoma. He gets **IV mannitol** for raised intracranial pressure. Thirty minutes later he has **tachypnea and hypoxemia**; chest x-ray shows **new bilateral interstitial infiltrates**.',
     w: {
-      'head injury': 'Mannitol lowers intracranial pressure.',
-      'heart failure': 'The heart cannot handle extra volume.',
-      'IV mannitol': 'An osmotic agent that pulls water into the blood.',
-      'sudden breathlessness and crackles': 'Acute pulmonary oedema from fluid overload.',
+      'diffuse axonal injury and cerebral edema': 'Raised intracranial pressure is treated with an osmotic diuretic.',
+      'IV mannitol': 'Mannitol pulls water out of cells into the blood before the kidney excretes it.',
+      'tachypnea and hypoxemia': 'Sudden breathlessness right after the infusion suggests fluid in the lungs.',
+      'new bilateral interstitial infiltrates': 'Pulmonary edema from a fast rise in blood volume.',
     },
     a: 'Rapid expansion of blood volume',
     wrong: {
@@ -64,12 +66,11 @@ export default [
   },
   {
     id: 'uwc_np071', src: 'NP-071', chapter: 'uwc-np-phys', tag: 'Thiazide hypercalcaemia',
-    ask: 'Where does it act?',
-    s: 'A **higher dose** of a **diuretic** **raises serum calcium**. The patient is 62 and takes it for hypertension. Urine calcium falls.',
+    ask: 'Which nephron segment does this diuretic act on?',
+    s: 'A 62-year-old hypertensive man with an MI 2 years ago has his **diuretic dose increased**. Repeat tests show his **serum calcium has risen**.',
     w: {
-      'higher dose': 'The calcium effect grows as the dose rises.',
-      'diuretic': 'Acts on a tubular sodium transporter.',
-      'raises serum calcium': 'More calcium is reabsorbed in the tubule.',
+      'diuretic dose increased': 'Diuretics differ in where they act and how they change calcium handling.',
+      'serum calcium has risen': 'Only one diuretic class increases calcium reabsorption and can raise serum calcium.',
     },
     a: 'Distal convoluted tubule',
     wrong: {
@@ -84,7 +85,7 @@ export default [
   {
     id: 'uwc_np101', src: 'NP-101', chapter: 'uwc-np-phys', tag: 'Mirabegron',
     ask: 'Best drug effect?',
-    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Vitals normal; pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
+    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
     w: {
       'urge incontinence': 'An overactive detrusor contracts too early, before the bladder is full.',
       'mild cognitive impairment': 'Anticholinergics worsen confusion in the elderly.',
@@ -102,12 +103,11 @@ export default [
   },
   {
     id: 'uwc_np111', src: 'NP-111', chapter: 'uwc-np-phys', tag: 'Thiazide hypokalaemia',
-    ask: 'Cause?',
-    s: 'A man has **leg cramps** and **weakness** after starting **chlorthalidone**. He is 60 and started it for hypertension 3 weeks ago. ECG shows U waves.',
+    ask: 'Most likely cause of his muscle symptoms?',
+    s: 'A 63-year-old man has **muscle weakness with severe leg cramps** that disrupt his sleep; he stopped daily exercise 3 days ago. He was started on **chlorthalidone and amlodipine 4 weeks ago** for hypertension. Foot pulses are palpable.',
     w: {
-      'leg cramps': 'Low potassium makes muscle irritable.',
-      'weakness': 'Low potassium impairs muscle function.',
-      'chlorthalidone': 'A long-acting thiazide-like diuretic.',
+      'muscle weakness with severe leg cramps': 'Electrolyte loss affects muscle excitability.',
+      'chlorthalidone and amlodipine 4 weeks ago': 'Thiazide-like diuretics send more sodium to the collecting duct, where potassium is lost.',
     },
     a: 'Hypokalaemia',
     wrong: {
@@ -121,11 +121,12 @@ export default [
   },
   {
     id: 'uwc_np135', src: 'NP-135', chapter: 'uwc-np-phys', tag: 'Acetazolamide effects',
-    ask: 'Changes?',
-    s: 'A woman with **idiopathic intracranial hypertension** starts **acetazolamide**. She is 28, obese, with headaches and papilloedema. Columns show PaCO2, calcium, urine potassium and urine pH.',
+    ask: 'Changes in PaCO2, total calcium, urine potassium and urine pH?',
+    s: 'A 30-year-old woman with obesity has near-daily headaches and blurry vision. **Bilateral papilledema** and a **raised opening pressure** on lumbar puncture: idiopathic intracranial hypertension. She is told to lose weight and starts **acetazolamide**.',
     w: {
-      'idiopathic intracranial hypertension': 'Too much CSF raises the pressure inside the skull.',
-      'acetazolamide': 'Blocks carbonic anhydrase in the proximal tubule.',
+      'Bilateral papilledema': 'Raised intracranial pressure swells the optic discs.',
+      'raised opening pressure': 'Confirms idiopathic intracranial hypertension.',
+      'acetazolamide': 'Carbonic anhydrase inhibition wastes bicarbonate in the urine, causing a metabolic acidosis.',
     },
     cols: ['PaCO2', 'Serum calcium', 'Urine K', 'Urine pH'],
     a: '↓ | ↓ | ↑ | ↑',
@@ -140,12 +141,12 @@ export default [
   },
   {
     id: 'uwc_np137', src: 'NP-137', chapter: 'uwc-np-phys', tag: 'Patiromer',
-    ask: 'Mechanism?',
-    s: 'A man with **CKD** has **potassium of 5.8**. He starts **patiromer**. He is 66 with diabetic nephropathy on lisinopril. His ECG is normal.',
+    ask: 'How does patiromer work?',
+    s: 'A 56-year-old man with type 2 diabetes, hypertension and **chronic kidney disease** has a **persistently high potassium**. He takes **lisinopril**. He starts patiromer.',
     w: {
-      'CKD': 'The kidneys cannot excrete enough potassium.',
-      'potassium of 5.8': 'Above 5.0, so this is hyperkalaemia.',
-      'patiromer': 'A non-absorbed potassium binder.',
+      'chronic kidney disease': 'Failing kidneys excrete less potassium.',
+      'persistently high potassium': 'Needs a drug that removes potassium through the gut.',
+      'lisinopril': 'ACE inhibitors lower aldosterone, further raising potassium.',
     },
     a: 'Swaps calcium for potassium in the colon',
     wrong: {
@@ -159,11 +160,11 @@ export default [
   },
   {
     id: 'uwc_np143', src: 'NP-143', chapter: 'uwc-np-phys', tag: 'Beta-blocker and RAAS',
-    ask: 'Changes?',
-    s: 'A man starts a **beta-blocker** for **hypertension**. He is 50 with no other conditions. Columns show renin, angiotensin I, angiotensin II, aldosterone and bradykinin.',
+    ask: 'Changes caused by her treatment (AT = angiotensin)?',
+    s: 'A 44-year-old woman with hypertension and **migraines** was started on a **beta blocker** 3 months ago (BP was 145/92), partly for migraine prevention. Her BP is now 120/80.',
     w: {
-      'beta-blocker': 'Blocks beta-1 receptors on JG cells.',
-      'hypertension': 'High blood pressure that needs lowering.',
+      'migraines': 'Beta blockers are used for migraine prevention.',
+      'beta blocker': 'Beta-1 blockade on juxtaglomerular cells lowers renin release, so everything downstream falls.',
     },
     cols: ['Renin', 'Ang I', 'Ang II', 'Aldosterone', 'Bradykinin'],
     a: '↓ | ↓ | ↓ | ↓ | —',
@@ -178,12 +179,13 @@ export default [
   },
   {
     id: 'uwc_np188', src: 'NP-188', chapter: 'uwc-np-phys', tag: 'Primary aldosteronism drug',
-    ask: 'Drug prescribed?',
-    s: 'A young man has **severe hypertension**, **low potassium** and **suppressed renin**. He is 32, with BP 178/104 and potassium 2.9. CT shows a small left adrenal nodule.',
+    ask: 'Which medicine was most likely prescribed?',
+    s: 'A healthy 30-year-old man has months of tiredness, muscle weakness and headaches. **BP 180/110**. **Low potassium** and **markedly low plasma renin activity**. CT: **right adrenal mass**. After a new medicine, BP is 130/70.',
     w: {
-      'severe hypertension': 'Salt and water retention raise the blood pressure.',
-      'low potassium': 'Aldosterone makes the kidney waste potassium.',
-      'suppressed renin': 'Renin is low because volume is high.',
+      'BP 180/110': 'Severe hypertension in a young man suggests a secondary cause.',
+      'Low potassium': 'Excess aldosterone wastes potassium.',
+      'markedly low plasma renin activity': 'Aldosterone made independently of renin: primary hyperaldosteronism.',
+      'right adrenal mass': 'An aldosterone-producing adenoma (Conn syndrome).',
     },
     a: 'Spironolactone',
     wrong: {
@@ -197,12 +199,12 @@ export default [
   },
   {
     id: 'uwc_np202', src: 'NP-202', chapter: 'uwc-np-phys', tag: 'Acetazolamide with loop',
-    ask: 'Why add acetazolamide?',
-    s: 'A man with heart failure on **high-dose furosemide** has **bicarbonate of 36**. **Acetazolamide** is added. He is 68 with COPD and a PaCO2 of 52. His breathing drive seems blunted.',
+    ask: 'What most likely prompted the added drug?',
+    s: 'A 68-year-old man with COPD, pulmonary hypertension and cor pulmonale has a week of **increasing leg and abdominal swelling**. Hypertension, gout. Ascites, abdominal wall and leg edema. He starts an **IV loop diuretic**; 2 days later **acetazolamide is added**.',
     w: {
-      'high-dose furosemide': 'Loop diuretics cause contraction alkalosis.',
-      'bicarbonate of 36': 'Well above 26, so this is metabolic alkalosis.',
-      'Acetazolamide': 'Makes the kidney excrete bicarbonate.',
+      'increasing leg and abdominal swelling': 'Right heart failure causes fluid overload.',
+      'IV loop diuretic': 'Loop diuretics waste chloride and volume, causing contraction alkalosis.',
+      'acetazolamide is added': 'It makes the kidney excrete bicarbonate.',
     },
     a: 'To correct metabolic alkalosis',
     wrong: {
@@ -216,14 +218,13 @@ export default [
   },
   {
     id: 'uwc_np223', src: 'NP-223', chapter: 'uwc-np-phys', tag: 'Bethanechol',
-    ask: 'Indication?',
-    s: 'After surgery, a drug causes **flushing**, **sweating**, **nausea**, a **slow pulse** and **small pupils**. The patient is 70 and has not passed urine for 10 hours after hernia repair. There is no prostate enlargement.',
+    ask: 'The drug was most likely given for which condition?',
+    s: 'A 54-year-old man after planned abdominal surgery gets a **new drug**. Soon he has **flushing, sweating and nausea**, **BP 100/70, HR 55**, and **constricted but reactive pupils**.',
     w: {
-      'flushing': 'Muscarinic stimulation dilates skin vessels.',
-      'sweating': 'Sweat glands use muscarinic receptors.',
-      'nausea': 'Muscarinic stimulation increases gut activity.',
-      'slow pulse': 'An M2 muscarinic effect on the SA node.',
-      'small pupils': 'M3 effect on the pupil sphincter.',
+      'new drug': 'Work out the drug class from its side effects.',
+      'flushing, sweating and nausea': 'Muscarinic stimulation of glands and the gut.',
+      'BP 100/70, HR 55': 'Muscarinic slowing of the heart and vasodilation.',
+      'constricted but reactive pupils': 'Muscarinic stimulation of the pupil sphincter: a cholinergic agonist.',
     },
     a: 'Postoperative urinary retention (atonic bladder)',
     wrong: {
@@ -239,12 +240,10 @@ export default [
   // ── Renal physiology ───────────────────────────────────────────────────
   {
     id: 'uwc_np042', src: 'NP-042', chapter: 'uwc-np-phys', tag: 'Ageing kidney',
-    ask: 'Which change matters?',
-    s: 'A **healthy 62-year-old** is assessed as a **kidney donor**. **Creatinine is normal**. He has no diabetes or hypertension. His measured GFR is lower than in his 20s.',
+    ask: 'Which age-related kidney change also matters?',
+    s: 'A **healthy 62-year-old woman** wants to donate a kidney to her 26-year-old son, who is on dialysis for chronic glomerulonephritis. They share a blood group.',
     w: {
-      'healthy 62-year-old': 'Normal ageing changes the kidney.',
-      'kidney donor': 'Function must be enough for two kidneys to become one.',
-      'Creatinine is normal': 'Muscle mass also falls with age.',
+      'healthy 62-year-old woman': 'Even healthy kidneys lose nephrons with age, so GFR slowly falls.',
     },
     a: 'Fewer working glomeruli',
     wrong: {
@@ -258,11 +257,12 @@ export default [
   },
   {
     id: 'uwc_np062', src: 'NP-062', chapter: 'uwc-np-phys', tag: 'Kidney in heart failure',
-    ask: 'What is the kidney doing?',
-    s: 'A man has **decompensated heart failure** with **low cardiac output**. He is 70 with an ejection fraction of 20%, oedema and low urine sodium. Angiotensin II is high.',
+    ask: 'Compared with normal, which is most likely present?',
+    s: 'A 44-year-old man has fatigue and lethargy, with 2 weeks of worsening exertional dyspnea after a respiratory illness a month ago. **BP 100/70**, HR 95. **Displaced apical impulse, S3 and bibasilar crackles**. **Cold hands and feet**, 1+ leg swelling. BUN 45, creatinine 1.8. Urine microscopy bland.',
     w: {
-      'decompensated heart failure': 'The kidney senses low effective volume.',
-      'low cardiac output': 'Renal perfusion falls with a weak heart.',
+      'BP 100/70': 'A low-normal pressure with heart failure means poor forward flow.',
+      'Displaced apical impulse, S3 and bibasilar crackles': 'A dilated, failing left ventricle, likely viral myocarditis.',
+      'Cold hands and feet': 'Low cardiac output: the body is vasoconstricting and the kidney senses low perfusion.',
     },
     a: 'More proximal sodium reabsorption',
     wrong: {
@@ -276,13 +276,12 @@ export default [
   },
   {
     id: 'uwc_np068', src: 'NP-068', chapter: 'uwc-np-phys', tag: 'Potassium handling',
-    ask: 'Percent of filtered K remaining?',
-    s: 'A man has a **high potassium intake**. Filtered potassium is tracked along the **nephron**. He eats lots of fruit and has normal kidney function. Serum potassium is normal.',
+    ask: 'Percent of delivered K remaining: Bowman capsule, end of PCT, end of TAL, end of collecting duct?',
+    s: 'A healthy 32-year-old man in a study of renal potassium handling **takes oral potassium supplements** while his serum and urine potassium are monitored.',
     w: {
-      'high potassium intake': 'The distal nephron secretes potassium.',
-      'nephron': 'Each segment handles potassium differently.',
+      'takes oral potassium supplements': 'On a high potassium intake, the principal cells secrete K, so urine K can exceed the filtered load.',
     },
-    cols: ['Bowman', 'End PCT', 'Early DCT', 'Urine'],
+    cols: ['Bowman', 'End PCT', 'End TAL', 'End CD'],
     a: '100% | 35% | 10% | 110%',
     wrong: {
       '100% | 35% | 70% | 110%': 'The loop reabsorbs most of the rest.',
@@ -295,12 +294,11 @@ export default [
   },
   {
     id: 'uwc_np091', src: 'NP-091', chapter: 'uwc-np-phys', tag: 'TF/P curves',
-    ask: 'Which substances?',
-    s: 'Along the **proximal tubule**, one **TF/P line rises slowly** above 1 and another **falls well below 1**. The ratios are plotted against distance along the proximal tubule. Inulin TF/P rises steeply.',
+    ask: 'Which substances make lines 2 and 4?',
+    s: 'Scientists measure several substances along the **proximal tubule**. The **tubular fluid to plasma ratios** are graphed below.',
     w: {
-      'proximal tubule': 'Where most solutes and water are reabsorbed.',
-      'TF/P line rises slowly': 'A solute reabsorbed less than water.',
-      'falls well below 1': 'A solute reabsorbed faster than water.',
+      'proximal tubule': 'Water and sodium leave the proximal tubule together, so a TF/P ratio changes only for substances absorbed faster or slower than water.',
+      'tubular fluid to plasma ratios': 'A ratio rising above 1 means the substance is reabsorbed less than water; falling means reabsorbed more.',
     },
     a: 'Rising: urea; falling: bicarbonate',
     wrong: {
@@ -314,11 +312,11 @@ export default [
   },
   {
     id: 'uwc_np105', src: 'NP-105', chapter: 'uwc-np-phys', tag: 'Filtration fraction',
-    ask: 'Filtration fraction?',
-    s: 'A man has a **GFR of 0.1 L/min** and **renal plasma flow of 0.5 L/min**. He is healthy, and his haematocrit is 45%. Renal blood flow is about 0.9 L/min.',
+    ask: 'Best estimate of filtration fraction at a mean arterial pressure of 120 mm Hg?',
+    s: 'Physiologists measure **renal blood flow and GFR** across mean arterial pressures in an anesthetized animal (graph below). **Hematocrit 0.50**.',
     w: {
-      'GFR of 0.1 L/min': 'The volume of plasma filtered each minute.',
-      'renal plasma flow of 0.5 L/min': 'Plasma, not blood, reaching the kidney.',
+      'renal blood flow and GFR': 'Filtration fraction = GFR / renal plasma flow.',
+      'Hematocrit 0.50': 'Renal plasma flow = renal blood flow x (1 - hematocrit) = half the blood flow here.',
     },
     a: '0.2',
     wrong: {
@@ -332,11 +330,11 @@ export default [
   },
   {
     id: 'uwc_np112', src: 'NP-112', chapter: 'uwc-np-phys', tag: 'Creatinine and GFR',
-    ask: 'Relationship?',
-    s: 'Serum **creatinine** is plotted against **GFR** in many patients. The patients have a wide range of kidney function. Muscle mass is similar between them.',
+    ask: 'How do serum creatinine and GFR relate?',
+    s: 'A 65-year-old man with **type 2 diabetes** for 12 years, recently switched to long-acting insulin, had a **creatinine of 2.1**. He asks how creatinine relates to kidney function.',
     w: {
-      'creatinine': 'Filtered freely, barely secreted.',
-      'GFR': 'Glomerular filtration rate, the measure of kidney function.',
+      'type 2 diabetes': 'Long-standing diabetes slowly lowers GFR.',
+      'creatinine of 2.1': 'Creatinine is inversely, not linearly, related to GFR: it barely moves until much function is lost.',
     },
     a: 'Inverse curve: creatinine rises steeply only when GFR is low',
     wrong: {
@@ -350,11 +348,11 @@ export default [
   },
   {
     id: 'uwc_np114', src: 'NP-114', chapter: 'uwc-np-phys', tag: 'Angiotensin II on GFR',
-    ask: 'Which substance?',
-    s: 'An infused substance **raises glomerular capillary pressure** and **net filtration pressure**. It is given to a healthy volunteer. Renal plasma flow falls slightly.',
+    ask: 'Which substance was most likely used?',
+    s: 'In a single nephron, **net filtration pressure is 10 mm Hg** (capillary and Bowman hydrostatic pressures measured, capillary oncotic pressure estimated). A substance is infused into the renal artery, and the **net filtration pressure rises to 20 mm Hg**.',
     w: {
-      'raises glomerular capillary pressure': 'Outflow from the glomerulus is restricted.',
-      'net filtration pressure': 'The driving force for filtration.',
+      'net filtration pressure is 10 mm Hg': 'Net filtration pressure = capillary hydrostatic pressure - Bowman pressure - capillary oncotic pressure.',
+      'net filtration pressure rises to 20 mm Hg': 'Glomerular capillary pressure rose, as with efferent arteriole constriction.',
     },
     a: 'An angiotensin II agonist',
     wrong: {
@@ -368,11 +366,11 @@ export default [
   },
   {
     id: 'uwc_np155', src: 'NP-155', chapter: 'uwc-np-phys', tag: 'Proximal water reabsorption',
-    ask: 'Where is most water reabsorbed?',
-    s: 'A man is **severely dehydrated** with **very high ADH**. He is 40 and has been lost in the desert for 2 days. Urine osmolality is 1200.',
+    ask: 'Where is most filtered water reabsorbed?',
+    s: 'A 54-year-old man has gone **24 hours without food or water**. His **urine osmolarity is 1150 mOsm/L**.',
     w: {
-      'severely dehydrated': 'The body is trying hard to conserve water.',
-      'very high ADH': 'ADH acts on the collecting duct.',
+      '24 hours without food or water': 'Dehydration raises ADH, which acts in the collecting duct.',
+      'urine osmolarity is 1150 mOsm/L': 'Even with maximal ADH, the bulk of filtered water is still reabsorbed upstream.',
     },
     a: 'Proximal tubule',
     wrong: {
@@ -386,11 +384,11 @@ export default [
   },
   {
     id: 'uwc_np165', src: 'NP-165', chapter: 'uwc-np-phys', tag: 'Efferent constriction',
-    ask: 'Effects?',
-    s: 'A **mild, selective constriction** of the **efferent arteriole** is induced. Renal artery pressure and plasma protein stay the same. Columns show GFR and filtration fraction.',
+    ask: 'What happens to GFR and filtration fraction?',
+    s: 'A substance that **selectively constricts the efferent arteriole** is infused at a low rate into a healthy volunteer, so the **efferent arteriole narrows only mildly**.',
     w: {
-      'mild, selective constriction': 'Only the outflow vessel narrows.',
-      'efferent arteriole': 'Drains the glomerular capillaries.',
+      'selectively constricts the efferent arteriole': 'Resistance after the glomerulus raises glomerular capillary pressure and lowers plasma flow.',
+      'efferent arteriole narrows only mildly': 'Mild constriction raises filtration; extreme constriction would let oncotic pressure stop it.',
     },
     cols: ['GFR', 'Filtration fraction'],
     a: '↑ | ↑',
@@ -407,11 +405,10 @@ export default [
   // ── Stones ─────────────────────────────────────────────────────────────
   {
     id: 'uwc_np087', src: 'NP-087', chapter: 'uwc-np-stones', tag: 'Cystinuria',
-    ask: 'Main risk?',
-    s: 'A child has **poor gut absorption** of **cystine, ornithine, lysine and arginine**. She is 6, with normal growth and diet. The defect affects the same transporter in the gut and kidney.',
+    ask: 'Greatest risk if untreated?',
+    s: 'An apparently healthy 6-year-old boy in an intestinal absorption study drinks a solution of free amino acids. Compared with others, he **absorbs much less lysine, arginine, ornithine and cystine**.',
     w: {
-      'poor gut absorption': 'The same transporter is defective in gut and kidney.',
-      'cystine, ornithine, lysine and arginine': 'COLA, the dibasic amino acids.',
+      'absorbs much less lysine, arginine, ornithine and cystine': 'One shared transporter for these amino acids works in both the gut and the proximal tubule (cystinuria).',
     },
     a: 'Kidney stones',
     wrong: {
@@ -425,10 +422,11 @@ export default [
   },
   {
     id: 'uwc_np117', src: 'NP-117', chapter: 'uwc-np-stones', tag: 'Stone prevention',
-    ask: 'Best advice?',
-    s: 'A man has a **first episode of renal colic**. The stone passed. He is 40 and drinks about 1 L a day. The stone was calcium oxalate.',
+    ask: 'Which advice would most likely prevent recurrence?',
+    s: 'A 32-year-old woman has **sudden left flank pain radiating to the groin**, with nausea. She **cannot find a comfortable position**; the pain comes and goes. BP 140/90, HR 92. Mild left flank percussion tenderness.',
     w: {
-      'first episode of renal colic': 'Recurrence is common without prevention.',
+      'sudden left flank pain radiating to the groin': 'Pain following the ureter is renal colic from a stone.',
+      'cannot find a comfortable position': 'Colic makes patients restless.',
     },
     a: 'Drink plenty of water every day',
     wrong: {
@@ -442,10 +440,12 @@ export default [
   },
   {
     id: 'uwc_np199', src: 'NP-199', chapter: 'uwc-np-stones', tag: 'Idiopathic hypercalciuria',
-    ask: 'Likely lab finding?',
-    s: 'A young man has a **first calcium kidney stone**. He is otherwise healthy. He is 28 and eats a high-salt diet. PTH is normal.',
+    ask: 'Which laboratory finding is most likely?',
+    s: 'A 32-year-old man has **sudden severe right flank pain radiating to the groin** with **visible hematuria**; it is his first episode. Imaging: **stone in the mid right ureter**.',
     w: {
-      'first calcium kidney stone': 'Calcium oxalate is the most common stone type.',
+      'sudden severe right flank pain radiating to the groin': 'Colicky pain to the groin is renal colic from a stone.',
+      'visible hematuria': 'A stone scraping the ureter causes bleeding.',
+      'stone in the mid right ureter': 'Most stones are calcium; the commonest cause is idiopathic hypercalciuria with normal blood calcium.',
     },
     a: 'Normal blood calcium with high urine calcium',
     wrong: {
@@ -459,11 +459,12 @@ export default [
   },
   {
     id: 'uwc_np201', src: 'NP-201', chapter: 'uwc-np-stones', tag: 'Struvite staghorn',
-    ask: 'Further finding?',
-    s: 'A removed kidney is filled with a **branching staghorn stone** after **recurrent UTIs**. The patient is a 70-year-old woman with a long-term catheter. The stone is radiopaque.',
+    ask: 'Further evaluation would most likely reveal what?',
+    s: 'A 54-year-old woman has fever, nausea, vomiting and confusion after 3 days of **dysuria and frequency**, with **repeated past UTIs**. **Temp 39.2 C, BP 90/50**, HR 102. Right flank tenderness. The removed kidney is shown cut open.',
     w: {
-      'branching staghorn stone': 'Fills the renal pelvis and calyces.',
-      'recurrent UTIs': 'Urease-producing bacteria raise urine pH.',
+      'dysuria and frequency': 'A lower UTI that has ascended.',
+      'repeated past UTIs': 'Chronic infection with gram-negative rods can cause xanthogranulomatous pyelonephritis.',
+      'Temp 39.2 C, BP 90/50': 'Urosepsis from pyelonephritis.',
     },
     a: 'Proteus or Klebsiella infection',
     wrong: {
@@ -477,11 +478,12 @@ export default [
   },
   {
     id: 'uwc_np227', src: 'NP-227', chapter: 'uwc-np-stones', tag: 'Stone haematuria',
-    ask: 'Urinalysis?',
-    s: 'A man has **recurrent colicky flank pain**. CT shows a **dilated ureter** above a stone. He is 44 with sudden pain radiating to the groin. He has no oedema or hypertension.',
+    ask: 'What would urinalysis most likely show?',
+    s: 'A 57-year-old man has nausea, vomiting and **severe cramping right flank pain**; a milder episode settled days ago. Type 2 diabetes, obesity, high cholesterol, hypertension and **gout**. Right flank tender. Ultrasound: **right hydronephrosis and a dilated upper ureter**.',
     w: {
-      'recurrent colicky flank pain': 'The ureter spasms around a stone.',
-      'dilated ureter': 'Urine backs up above the stone.',
+      'severe cramping right flank pain': 'Renal colic from a ureteral stone.',
+      'gout': 'High uric acid and acidic urine form uric acid stones.',
+      'right hydronephrosis and a dilated upper ureter': 'A stone is blocking the ureter and scraping its lining.',
     },
     a: 'Red blood cells without casts',
     wrong: {
@@ -497,11 +499,13 @@ export default [
   // ── Obstruction and urinary tract ──────────────────────────────────────
   {
     id: 'uwc_np048', src: 'NP-048', chapter: 'uwc-np-stones', tag: 'Ureteric injury',
-    ask: 'Explanation?',
-    s: 'After **hysterectomy for pelvic cancer**, a woman has a **swollen kidney** on one side. She is 52 and now has flank pain and fever. Creatinine is normal.',
+    ask: 'What explains the flank mass?',
+    s: 'A 46-year-old woman with invasive cervical cancer has a **total abdominal hysterectomy with removal of both tubes and ovaries**, plus **enlarged pelvic lymph nodes**. A week later she has **left flank pain spreading to the groin**. A **ballotable left flank mass** is felt.',
     w: {
-      'hysterectomy for pelvic cancer': 'The ureter runs close to the uterine artery.',
-      'swollen kidney': 'Urine cannot drain, so the kidney dilates.',
+      'total abdominal hysterectomy with removal of both tubes and ovaries': 'The ureter runs right beside the uterine artery and ovarian vessels and can be tied or cut.',
+      'enlarged pelvic lymph nodes': 'Dissecting along the pelvic vessels puts the ureter at risk.',
+      'left flank pain spreading to the groin': 'Pain that follows the ureter suggests the ureter is blocked.',
+      'ballotable left flank mass': 'A kidney swollen with trapped urine can be felt between two hands.',
     },
     a: 'Hydronephrosis from a ligated ureter',
     wrong: {
@@ -515,11 +519,12 @@ export default [
   },
   {
     id: 'uwc_np056', src: 'NP-056', chapter: 'uwc-np-stones', tag: 'Suprapubic catheter',
-    ask: 'Layer crossed besides the bladder wall?',
-    s: 'A man with **urinary retention** has a **suprapubic catheter** placed above the pubis. He is 72 with BPH, and a urethral catheter could not be passed. His bladder is palpable to the umbilicus.',
+    ask: 'Besides the bladder wall, what does the trocar pass through?',
+    s: 'A 65-year-old man with BPH has **24 hours without passing urine**, severe lower abdominal pain and nausea. A **large suprapubic mass** is felt. Urethral catheterization fails, so an ultrasound-guided **midline suprapubic cystostomy** is planned.',
     w: {
-      'urinary retention': 'A full bladder rises above the pubis.',
-      'suprapubic catheter': 'Inserted through the lower abdominal wall.',
+      '24 hours without passing urine': 'Acute urinary retention from an enlarged prostate.',
+      'large suprapubic mass': 'A full bladder rises above the pubis, behind the lower abdominal wall.',
+      'midline suprapubic cystostomy': 'In the midline the trocar crosses skin, fat, the linea alba and extraperitoneal fat to reach the bladder.',
     },
     a: 'The anterior abdominal aponeurosis (linea alba)',
     wrong: {
@@ -533,11 +538,12 @@ export default [
   },
   {
     id: 'uwc_np072', src: 'NP-072', chapter: 'uwc-np-stones', tag: 'Urge incontinence drugs',
-    ask: 'Drug effect?',
-    s: 'A woman has **sudden urges** and **leaks before reaching the toilet**. She is 55 and voids 12 times a day. Urinalysis is normal, and post-void residual is small.',
+    ask: 'Appropriate drug effect?',
+    s: 'A 52-year-old woman has had incontinence almost daily for months. Each episode **starts with an urge to urinate**, and she usually **cannot reach the bathroom in time**. **Urodynamics: detrusor instability**. Non-drug measures have failed.',
     w: {
-      'sudden urges': 'The detrusor contracts too early.',
-      'leaks before reaching the toilet': 'This is the typical pattern of urge incontinence.',
+      'starts with an urge to urinate': 'Leaking after a sudden urge is urge incontinence.',
+      'cannot reach the bathroom in time': 'The bladder contracts before she can get there.',
+      'Urodynamics: detrusor instability': 'Uninhibited detrusor contractions are driven by acetylcholine on M3 receptors.',
     },
     a: 'Muscarinic receptor blockade',
     wrong: {
@@ -551,11 +557,11 @@ export default [
   },
   {
     id: 'uwc_np080', src: 'NP-080', chapter: 'uwc-np-stones', tag: 'UPJ obstruction',
-    ask: 'Site of obstruction?',
-    s: 'Fetal ultrasound shows **hydronephrosis on one side** with a **normal-calibre ureter**. The fetus is a boy at 28 weeks. The bladder and amniotic fluid are normal.',
+    ask: 'Where is the obstruction most likely?',
+    s: 'A 34-year-old woman at 18 weeks in her first pregnancy has a detailed ultrasound: **severe hydronephrosis of one fetal kidney** with **no ureteral dilation**. Male genitalia.',
     w: {
-      'hydronephrosis on one side': 'Only one kidney is not draining properly.',
-      'normal-calibre ureter': 'The block is above the ureter.',
+      'severe hydronephrosis of one fetal kidney': 'A block on one side only is above the bladder.',
+      'no ureteral dilation': 'If the ureter is not dilated, the block is where the pelvis meets the ureter.',
     },
     a: 'Ureteropelvic junction',
     wrong: {
@@ -569,11 +575,13 @@ export default [
   },
   {
     id: 'uwc_np094', src: 'NP-094', chapter: 'uwc-np-stones', tag: 'Pelvic floor exercises',
-    ask: 'Target structure?',
-    s: 'A woman with **stress incontinence** starts **pelvic floor exercises**. She is 45 and leaks urine when she laughs or jumps. She has had three vaginal births.',
+    ask: 'Which structure do the exercises target?',
+    s: 'A 52-year-old postmenopausal woman **leaks urine when she coughs or sneezes**, without urgency or frequency change. **3 vaginal deliveries**. Exam: mild vulvovaginal atrophy and **anterior vaginal wall prolapse**. She is advised **pelvic floor exercises**.',
     w: {
-      'stress incontinence': 'Leaks with coughing or laughing.',
-      'pelvic floor exercises': 'Kegel exercises strengthen the pelvic floor muscles.',
+      'leaks urine when she coughs or sneezes': 'Stress incontinence: the urethra loses support when abdominal pressure rises.',
+      '3 vaginal deliveries': 'Childbirth stretches and weakens the pelvic floor.',
+      'anterior vaginal wall prolapse': 'Loss of pelvic floor support lets the bladder sag.',
+      'pelvic floor exercises': 'Kegel exercises strengthen the main pelvic floor muscle group.',
     },
     a: 'Levator ani',
     wrong: {
@@ -587,11 +595,12 @@ export default [
   },
   {
     id: 'uwc_np099', src: 'NP-099', chapter: 'uwc-np-stones', tag: 'Obstruction and GFR',
-    ask: 'Changes in the right kidney?',
-    s: '**Cervical cancer** partly **blocks the right ureter**. The patient is 48 with right flank pain. Columns show GFR and filtration fraction in the right kidney.',
+    ask: 'Changes in the right kidney: GFR, then filtration fraction?',
+    s: 'A 48-year-old woman with **cervical squamous cell cancer** confined to the cervix and uterus has a radical hysterectomy. The **right ureter is injured and repaired**; imaging shows **partial right ureteral obstruction** with mild dilation above it.',
     w: {
-      'Cervical cancer': 'Can invade and obstruct the ureters.',
-      'blocks the right ureter': 'Urine backs up into the kidney.',
+      'cervical squamous cell cancer': 'Radical hysterectomy dissects close to the ureters.',
+      'right ureter is injured and repaired': 'Ureteral injury or scarring can narrow it.',
+      'partial right ureteral obstruction': 'Back pressure raises Bowman space pressure, opposing filtration.',
     },
     cols: ['GFR', 'Filtration fraction'],
     a: '↓ | ↓',
@@ -606,12 +615,13 @@ export default [
   },
   {
     id: 'uwc_np106', src: 'NP-106', chapter: 'uwc-np-stones', tag: 'Spastic bladder',
-    ask: 'Urodynamic finding?',
-    s: 'A woman with **multiple sclerosis** has **urgency** and **incontinence**. She is 38 and voids often in small amounts. Post-void residual is low.',
+    ask: 'Which urodynamic abnormality is most likely?',
+    s: 'A 45-year-old man with **multiple sclerosis** has incontinence with **increasing frequency and urges he cannot control**. Mild **spastic paraparesis**, brisk reflexes, bilateral Babinski and a thoracic sensory level. MRI: **new demyelinating lesion in the mid-thoracic cord**.',
     w: {
-      'multiple sclerosis': 'A lesion above the sacral spinal cord.',
-      'urgency': 'The detrusor is overactive and contracts early.',
-      'incontinence': 'Uninhibited detrusor contractions.',
+      'multiple sclerosis': 'MS lesions can interrupt the brain\'s control of the bladder.',
+      'increasing frequency and urges he cannot control': 'The bladder contracts reflexly before it is full.',
+      'spastic paraparesis': 'Upper motor neuron signs show a cord lesion above the sacral centers.',
+      'new demyelinating lesion in the mid-thoracic cord': 'A cord lesion above the sacral reflex arc leaves a spastic, hyperactive bladder.',
     },
     a: 'High bladder tone with small capacity',
     wrong: {
@@ -625,11 +635,11 @@ export default [
   },
   {
     id: 'uwc_np122', src: 'NP-122', chapter: 'uwc-np-stones', tag: 'Primary enuresis',
-    ask: 'Cause?',
-    s: 'A **healthy 5-year-old** has **never been dry at night**. Urinalysis is normal. He has no daytime wetting or constipation. His father wet the bed until age 8.',
+    ask: 'Most likely cause of his bedwetting?',
+    s: 'A 5-year-old boy **wets the bed 4 or 5 nights a week** but has been **dry by day since age 3**. He voids about 5 times a day with a strong stream and has soft daily stools.',
     w: {
-      'healthy 5-year-old': 'No other symptoms or neurological signs.',
-      'never been dry at night': 'This is primary nocturnal enuresis.',
+      'wets the bed 4 or 5 nights a week': 'Nighttime-only wetting at 5 is common primary nocturnal enuresis.',
+      'dry by day since age 3': 'Normal daytime control argues against a structural or neurologic bladder problem.',
     },
     a: 'Slow maturation of brain bladder control',
     wrong: {
@@ -643,11 +653,13 @@ export default [
   },
   {
     id: 'uwc_np124', src: 'NP-124', chapter: 'uwc-np-stones', tag: 'BPH and UTI',
-    ask: 'Increased risk?',
-    s: 'An older man has **acute urinary retention** from **benign prostatic hyperplasia**. He is 74, with a weak stream and a large residual volume after catheterisation. He has no fever now.',
+    ask: 'His condition carries an increased risk of what?',
+    s: 'A 68-year-old man has lower abdominal pain and nausea and **has not urinated in over 24 hours**. For a year he has had **hesitancy and incomplete emptying**. BP 150/90. Tender, full suprapubic area. **Enlarged, smooth prostate**. Creatinine 2.6. A catheter **drains 800 mL**; next day creatinine improves.',
     w: {
-      'acute urinary retention': 'The bladder cannot empty past the prostate.',
-      'benign prostatic hyperplasia': 'The enlarged prostate squeezes the urethra.',
+      'has not urinated in over 24 hours': 'Acute urinary retention: the bladder cannot empty.',
+      'hesitancy and incomplete emptying': 'Chronic outlet obstruction leaves stagnant urine in the bladder.',
+      'Enlarged, smooth prostate': 'Benign prostatic hyperplasia blocks the outlet.',
+      'drains 800 mL': 'A large retained volume confirms obstruction; urinary stasis invites bacteria.',
     },
     a: 'Urinary tract infection',
     wrong: {
@@ -661,13 +673,14 @@ export default [
   },
   {
     id: 'uwc_np126', src: 'NP-126', chapter: 'uwc-np-stones', tag: 'Bladder dome rupture',
-    ask: 'Injury?',
-    s: 'After **blunt trauma**, a man has **suprapubic pain**, **haematuria** and **free fluid in the peritoneum**. He is 30 and was hit by a car with a full bladder. His pelvis is not fractured.',
+    ask: 'Which injury will CT most likely reveal?',
+    s: 'A 20-year-old man is in a car crash. BP 130/84, HR 108. **Bruising across the lower abdomen** and **suprapubic tenderness**. **No pelvic fracture** on x-ray. Bedside ultrasound: **free intraperitoneal fluid**. **Urine dipstick positive for blood**.',
     w: {
-      'blunt trauma': 'A blow to the lower abdomen with a full bladder.',
-      'suprapubic pain': 'Points to an injury of the bladder.',
-      'haematuria': 'Bleeding from the urinary tract.',
-      'free fluid in the peritoneum': 'Urine has leaked intraperitoneally.',
+      'Bruising across the lower abdomen': 'A seat belt can compress a full bladder.',
+      'suprapubic tenderness': 'Points to injury of the bladder.',
+      'No pelvic fracture': 'Extraperitoneal bladder tears usually come with pelvic fractures.',
+      'free intraperitoneal fluid': 'Urine leaking into the peritoneal cavity means the tear is through the dome.',
+      'Urine dipstick positive for blood': 'Hematuria after trauma suggests urinary tract injury.',
     },
     a: 'Rupture of the bladder dome',
     wrong: {
@@ -681,13 +694,12 @@ export default [
   },
   {
     id: 'uwc_np144', src: 'NP-144', chapter: 'uwc-np-stones', tag: 'BPH haematuria',
-    ask: 'Source of the blood?',
-    s: 'An older man with **hesitancy**, **weak stream** and **nocturia** has **painless haematuria**. Cystoscopy is otherwise normal. He is 70, with a smooth, enlarged prostate on exam. Urine cytology is negative.',
+    ask: 'Most likely cause of the blood in his urine?',
+    s: 'A 58-year-old man has a year of **hesitancy, weak stream and nocturia**. **Smooth, enlarged, non-tender prostate**; PSA normal. Urine: 20 to 30 RBC/hpf, no casts. Cystoscopy: **bladder wall trabeculations** with normal lining.',
     w: {
-      'hesitancy': 'Delay starting urination from outflow obstruction.',
-      'weak stream': 'The prostate is narrowing the urethra.',
-      'nocturia': 'Incomplete emptying makes him wake to urinate.',
-      'painless haematuria': 'Bleeding from the urinary tract without pain.',
+      'hesitancy, weak stream and nocturia': 'Lower urinary tract symptoms of an enlarged prostate.',
+      'Smooth, enlarged, non-tender prostate': 'Benign prostatic hyperplasia grows new, fragile surface vessels.',
+      'bladder wall trabeculations': 'The bladder muscle thickens from pushing against the obstruction.',
     },
     a: 'Fragile new vessels in the enlarged prostate',
     wrong: {
@@ -701,11 +713,11 @@ export default [
   },
   {
     id: 'uwc_np150', src: 'NP-150', chapter: 'uwc-np-stones', tag: 'CAUTI prevention',
-    ask: 'Most effective prevention?',
-    s: 'After **hip surgery**, a woman has a **catheter-associated UTI**. She is 82 and had the catheter for 5 days. She is now walking with help.',
+    ask: 'Most effective way to prevent this complication?',
+    s: 'An 86-year-old man has hip fracture surgery. A **urinary catheter is left in** because he cannot void or move. On **day 8** he develops fever and confusion: a UTI.',
     w: {
-      'hip surgery': 'Catheters are often left in after surgery.',
-      'catheter-associated UTI': 'Infection risk rises each day a catheter stays in.',
+      'urinary catheter is left in': 'Bacteria climb along the catheter into the bladder.',
+      'day 8': 'Infection risk rises with every day the catheter stays in.',
     },
     a: 'Remove the catheter as soon as it is not needed',
     wrong: {
@@ -719,12 +731,11 @@ export default [
   },
   {
     id: 'uwc_np156', src: 'NP-156', chapter: 'uwc-np-stones', tag: 'Ureter in the pelvis',
-    ask: 'Artery behind the ureter?',
-    s: 'During **pelvic surgery**, the surgeon traces the **ureter** as it enters the **true pelvis**. The patient is a 50-year-old woman having a hysterectomy. The ureter crosses the pelvic brim.',
+    ask: 'The right ureter lies directly in front of which structure?',
+    s: 'A woman has surgery to remove a **large right ovarian tumor**. **Within the true pelvis**, the surgeon feels the right ureter.',
     w: {
-      'pelvic surgery': 'The ureter is at risk and must be protected.',
-      'ureter': 'Runs down the pelvic side wall.',
-      'true pelvis': 'The part of the pelvis below the pelvic brim.',
+      'large right ovarian tumor': 'The ureter runs close to the ovary and its vessels and is at risk in pelvic surgery.',
+      'Within the true pelvis': 'After crossing the pelvic brim, the ureter runs down the side wall of the pelvis.',
     },
     a: 'Internal iliac artery',
     wrong: {
@@ -738,12 +749,12 @@ export default [
   },
   {
     id: 'uwc_np160', src: 'NP-160', chapter: 'uwc-np-stones', tag: 'Reflux nephropathy',
-    ask: 'Cause?',
-    s: 'A girl has **hypertension** and a history of **repeated kidney infections**. Scans show **cortical scars**. She is 12 with BP 140/92. Her urinalysis is normal now.',
+    ask: 'Most likely cause of her condition?',
+    s: 'A 12-year-old girl, new to the US with no routine care, has **high blood pressure** on repeated readings. She has had **several bouts of fever and abdominal pain** treated with antibiotics without a prescription. Ultrasound: **dilated calyces with cortical scarring in both kidneys, mostly at the poles**.',
     w: {
-      'hypertension': 'Scarred kidneys release renin.',
-      'repeated kidney infections': 'Recurrent pyelonephritis scars the kidneys.',
-      'cortical scars': 'Each infection leaves scars at the poles.',
+      'high blood pressure': 'Scarred kidneys release renin.',
+      'several bouts of fever and abdominal pain': 'Repeated untreated pyelonephritis in childhood.',
+      'dilated calyces with cortical scarring in both kidneys, mostly at the poles': 'Scars at the poles are where refluxed urine enters the kidney.',
     },
     a: 'Reflux nephropathy (vesicoureteral reflux)',
     wrong: {
@@ -757,11 +768,12 @@ export default [
   },
   {
     id: 'uwc_np192', src: 'NP-192', chapter: 'uwc-np-stones', tag: 'Transplant ureter blood supply',
-    ask: 'Artery supplying the donor ureter?',
-    s: 'A **kidney transplant** is done. The **donor ureter** is joined to the bladder. The donor kidney is placed in the right iliac fossa. Only one artery is connected.',
+    ask: 'Which artery most likely supplies the healthy segment?',
+    s: 'A 45-year-old man gets a **kidney transplant** in the right iliac fossa; the ureter is joined to his bladder. On day 6 he has fever and right lower abdominal pain; a pelvic fluid collection is leaking urine. The **ureter is dead next to the bladder**, but its **upper part looks normal**.',
     w: {
-      'kidney transplant': 'The donor kidney is placed in the iliac fossa.',
-      'donor ureter': 'Its other blood supplies are cut.',
+      'kidney transplant': 'Only the donor kidney\'s own vessels come with the graft.',
+      'ureter is dead next to the bladder': 'The lower ureter normally gets branches from pelvic arteries that were cut.',
+      'upper part looks normal': 'The upper ureter is supplied from the kidney\'s own artery.',
     },
     a: 'Renal artery',
     wrong: {
@@ -775,12 +787,13 @@ export default [
   },
   {
     id: 'uwc_np193', src: 'NP-193', chapter: 'uwc-np-stones', tag: 'Postrenal AKI',
-    ask: 'Cause?',
-    s: 'An older man has **no urine for 24 hours**, a **full bladder** and **bilateral hydronephrosis**. He is 78 with suprapubic pain and creatinine 3.2. He has a smooth, enlarged prostate.',
+    ask: 'Most likely cause of his kidney dysfunction?',
+    s: 'A 76-year-old man has pain in both flanks, nausea and **no urine for 24 hours**. Diet-controlled diabetes, knee arthritis, occasional naproxen. **Suprapubic fullness** and mild **tenderness at both CVAs**. **BUN 32, creatinine 2.6** (normal 4 weeks ago).',
     w: {
-      'no urine for 24 hours': 'Anuria, typical of obstruction.',
-      'full bladder': 'The block is below the bladder.',
-      'bilateral hydronephrosis': 'Both kidneys are backed up, so the block is low.',
+      'no urine for 24 hours': 'Anuria suggests complete obstruction.',
+      'Suprapubic fullness': 'A full bladder that cannot empty.',
+      'tenderness at both CVAs': 'Both kidneys are distended by back pressure.',
+      'BUN 32, creatinine 2.6': 'Postrenal kidney injury from bladder outlet obstruction.',
     },
     a: 'Urethral compression (BPH)',
     wrong: {
@@ -794,11 +807,12 @@ export default [
   },
   {
     id: 'uwc_np235', src: 'NP-235', chapter: 'uwc-np-stones', tag: 'Radiation stricture',
-    ask: 'Cause?',
-    s: 'A man has **bilateral hydronephrosis** a year after **prostate radiotherapy**. He is 70 with a weak stream and rising creatinine. Urine cytology is negative.',
+    ask: 'If related to his earlier treatment, what is the most likely cause?',
+    s: 'A 68-year-old man has **difficulty passing urine**. He had **radiation for prostate cancer 1 year ago**. Ultrasound: **dilated ureters and calyces on both sides**.',
     w: {
-      'bilateral hydronephrosis': 'The outflow below the bladder is narrowed.',
-      'prostate radiotherapy': 'Radiation damages small vessels.',
+      'difficulty passing urine': 'Obstruction at the bladder outlet or urethra.',
+      'radiation for prostate cancer 1 year ago': 'Radiation injures tissue slowly, with effects appearing months to years later.',
+      'dilated ureters and calyces on both sides': 'Bilateral hydronephrosis means the block is at or below the bladder.',
     },
     a: 'Fibrosis (urethral or bladder neck stricture)',
     wrong: {
