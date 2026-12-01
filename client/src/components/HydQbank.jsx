@@ -193,7 +193,8 @@ function choicesOf(c) {
   // Concise why-not note still shows where the option text matches.
   if (c.orig) {
     const opts = c.orig.options;
-    return { correct: opts[LETTERS.indexOf(c.orig.correct)], items: opts.map(o => ({ key: o, label: o, why: c.wrong?.[o] || null })) };
+    // `ow` holds a why-not note per MW Original choice letter ({ B: '...' }).
+    return { correct: opts[LETTERS.indexOf(c.orig.correct)], items: opts.map((o, i) => ({ key: o, label: o, why: c.ow?.[LETTERS[i]] || c.wrong?.[o] || null })) };
   }
   if (c.a) {
     return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };

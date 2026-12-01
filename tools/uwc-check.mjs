@@ -38,6 +38,11 @@ for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
       if (k === c.a) at('a wrong choice equals the answer');
       if (!/[.!?]$/.test(v || '')) at(`why-not for "${k}" is not a full sentence`);
     }
+    // ow: why-not notes for the MW Original choices, keyed by letter.
+    for (const [k, v] of Object.entries(c.ow || {})) {
+      if (!/^[A-J]$/.test(k)) at(`ow key "${k}" must be a choice letter`);
+      if (!/[.!?]$/.test(v || '') || v.length < 20) at(`ow note ${k} is not a full sentence`);
+    }
     if (c.cols) {
       const all = [c.a, ...Object.keys(c.wrong || {})];
       for (const k of all) if (k.split(' | ').length !== c.cols.length) at(`table choice "${k}" needs ${c.cols.length} cells`);
