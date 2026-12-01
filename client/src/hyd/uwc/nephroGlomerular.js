@@ -9,11 +9,12 @@ export default [
   {
     id: 'uwc_np008', src: 'NP-008', chapter: 'uwc-np-glom', tag: 'Post-streptococcal GN',
     ask: 'Mechanism of kidney injury?',
-    s: 'A 7-year-old has **cola-coloured urine and puffy eyes 3 weeks after impetigo**. BP 138/90. Urine has **RBC casts**; **C3 is low**. He has periorbital and ankle oedema and has passed less urine for 2 days. Urine protein is 1+.',
+    s: 'A 7-year-old boy with atopic dermatitis has had **red urine** since today. He had a **skin infection 1 month ago**, treated with a short antibiotic course. **BP 140/90**. **Periorbital edema** and pitting edema of both feet. Creatinine 1.4.',
     w: {
-      'cola-coloured urine and puffy eyes 3 weeks after impetigo': 'The 2 to 4 week delay is the time it takes to make antibodies and form immune complexes after group A strep.',
-      'RBC casts': 'Red cell casts mean the bleeding comes from inflamed glomeruli: nephritic syndrome.',
-      'C3 is low': 'Immune complexes activate and consume complement (type III hypersensitivity).',
+      'red urine': 'Inflamed glomeruli let red cells leak into the urine (nephritic syndrome).',
+      'skin infection 1 month ago': 'Poststreptococcal GN follows a skin infection by weeks, the time it takes immune complexes to form.',
+      'BP 140/90': 'A falling GFR retains salt and water, raising blood pressure.',
+      'Periorbital edema': 'Retained salt and water collect first in the loose tissue around the eyes.',
     },
     a: 'Immune complex deposition in glomeruli',
     wrong: {
@@ -28,11 +29,12 @@ export default [
   {
     id: 'uwc_np061', src: 'NP-061', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 21-year-old has **gross haematuria 1 day after a sore throat started**, his **third such episode**. Urine has RBC casts. **Complement is normal**. He is otherwise well, with BP 128/80 and a normal creatinine. Each episode clears within a few days.',
+    s: 'A 20-year-old woman has **visible blood in her urine** but feels well, with no recent illness. She had an **episode 2 years ago that cleared on its own**. Type 1 diabetes for a year, on insulin. Works at a day care center. Exam normal. Creatinine 1.0, albumin 4.0. Urine: many RBCs, a few **red cell casts**, 1+ protein. **Complement normal**.',
     w: {
-      'gross haematuria 1 day after a sore throat started': 'Haematuria at the same time as a mucosal infection (synpharyngitic) points to IgA, which is made at mucosal surfaces.',
-      'third such episode': 'IgA nephropathy is classically recurrent and self-limited.',
-      'Complement is normal': 'Unlike post-strep GN and lupus, complement is not consumed.',
+      'visible blood in her urine': 'Gross hematuria in a young adult with normal kidney function suggests a glomerular cause.',
+      'episode 2 years ago that cleared on its own': 'Recurrent, self-limited bouts of hematuria are typical of IgA nephropathy.',
+      'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
+      'Complement normal': 'Normal C3 argues against poststreptococcal, lupus and membranoproliferative GN.',
     },
     a: 'IgA nephropathy',
     wrong: {
@@ -47,11 +49,11 @@ export default [
   {
     id: 'uwc_np047', src: 'NP-047', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
     ask: 'Mechanism of the kidney finding?',
-    s: 'A 6-year-old has **palpable purpura on the buttocks and legs**, **knee pain and colicky abdominal pain**, and **haematuria**, 1 week after a cold. Platelets are normal. Abdominal exam shows diffuse tenderness without guarding, and stool is guaiac positive. Coagulation tests are normal.',
+    s: 'A 7-year-old boy has **joint pains**; he had a cough and runny nose last week. Vitals normal. **Palpable purpura over the buttocks and thighs**. Knees tender but not warm or swollen. Urine: 2+ protein, moderate blood, trace leukocyte esterase, negative nitrites, 1 to 2 WBC/hpf, many RBCs and **red cell casts**.',
     w: {
-      'palpable purpura on the buttocks and legs': 'Small-vessel vasculitis in dependent areas, with normal platelets.',
-      'knee pain and colicky abdominal pain': 'Arthralgia and gut vasculitis (risk of intussusception) complete the picture.',
-      'haematuria': 'The kidney lesion is identical to IgA nephropathy.',
+      'joint pains': 'Arthralgia is part of the IgA vasculitis tetrad.',
+      'Palpable purpura over the buttocks and thighs': 'Small-vessel vasculitis on dependent skin after a viral illness is IgA vasculitis (HSP).',
+      'red cell casts': 'Red cell casts mean the bleeding comes from inflamed glomeruli.',
     },
     a: 'Mesangial IgA immune complex deposition',
     wrong: {
@@ -65,13 +67,13 @@ export default [
   },
   {
     id: 'uwc_np164', src: 'NP-164', chapter: 'uwc-np-glom', tag: 'Goodpasture syndrome',
-    ask: 'Target of the antibody?',
-    s: 'A 24-year-old smoker has **haemoptysis** and **creatinine rising over 2 weeks**. Biopsy shows **crescents** and **linear IgG along the GBM**. Chest X-ray shows bilateral alveolar infiltrates, and urine has RBC casts. Serum complement is normal.',
+    ask: 'Antibodies against which target are most likely present?',
+    s: 'A previously healthy 26-year-old man has 3 weeks of breathlessness, cough and **hemoptysis** after a URI. BP 150/85. Bilateral crackles, leg edema. **Creatinine 4.1**. Urine: protein and **dysmorphic RBCs**. Chest x-ray: bilateral infiltrates. **DLCO raised**.',
     w: {
-      'haemoptysis': 'The same antigen sits in the alveolar basement membrane, so the lungs bleed.',
-      'creatinine rising over 2 weeks': 'Rapidly progressive GN: kidney failure over days to weeks.',
-      'crescents': 'Breaks in the GBM let fibrin and cells fill Bowman space.',
-      'linear IgG along the GBM': 'Antibody binds evenly along the membrane itself: type II hypersensitivity.',
+      'hemoptysis': 'Coughing blood means bleeding into the alveoli.',
+      'Creatinine 4.1': 'Rapidly progressive kidney failure.',
+      'dysmorphic RBCs': 'Misshapen red cells come from the glomeruli.',
+      'DLCO raised': 'Blood in the alveoli takes up carbon monoxide: alveolar hemorrhage.',
     },
     a: 'Alpha-3 chain of type IV collagen',
     wrong: {
@@ -85,12 +87,13 @@ export default [
   },
   {
     id: 'uwc_np179', src: 'NP-179', chapter: 'uwc-np-glom', tag: 'Granulomatosis with polyangiitis',
-    ask: 'Most likely positive test?',
-    s: 'A 50-year-old has **chronic sinusitis with bloody nasal crusts**, **lung nodules**, haematuria and a rapidly rising creatinine. Biopsy: crescents with **almost no immune deposits**. She has had nosebleeds for months and a saddle-shaped nose is starting to form. Chest CT shows several cavitating nodules.',
+    ask: 'Which additional finding is most likely?',
+    s: 'A 42-year-old man has weeks of **hematuria**, tiredness and **nasal congestion**. BP 160/96. Swollen ankles, hands and face. BUN 40, creatinine 3.8. Urine: moderate protein, many RBCs, RBC casts. Biopsy: **focal necrosis and crescents in most glomeruli**; **no immune deposits on immunofluorescence**.',
     w: {
-      'chronic sinusitis with bloody nasal crusts': 'Upper airway granulomatous inflammation is typical of GPA.',
-      'lung nodules': 'Necrotising granulomas in the lung, sometimes cavitating.',
-      'almost no immune deposits': 'Pauci-immune: ANCA-activated neutrophils injure vessels without antibody or complement deposits.',
+      'hematuria': 'Blood in the urine from inflamed glomeruli.',
+      'nasal congestion': 'Upper airway involvement suggests granulomatosis with polyangiitis.',
+      'focal necrosis and crescents in most glomeruli': 'Rapidly progressive (crescentic) GN.',
+      'no immune deposits on immunofluorescence': 'Pauci-immune crescentic GN is usually ANCA-associated.',
     },
     a: 'PR3-ANCA (c-ANCA)',
     wrong: {
@@ -104,11 +107,12 @@ export default [
   },
   {
     id: 'uwc_np081', src: 'NP-081', chapter: 'uwc-np-glom', tag: 'Rapidly progressive GN',
-    ask: 'Main component of the crescents?',
-    s: 'A 60-year-old has **creatinine rising from 1.0 to 4.5 in 3 weeks** with RBC casts. Biopsy shows **crescent-shaped masses filling Bowman space** in most glomeruli. He has fatigue, mild oedema and BP 160/95. Urine protein is 2+.',
+    ask: 'The arrowed area contains abnormal deposits of which substance?',
+    s: 'A 34-year-old man has sudden **hematuria and low urine output**. No chronic conditions or medications. **BP 170/100**. BUN 38, **creatinine 4.5**. A silver-stained kidney biopsy is shown.',
     w: {
-      'creatinine rising from 1.0 to 4.5 in 3 weeks': 'Rapidly progressive GN destroys glomeruli over weeks.',
-      'crescent-shaped masses filling Bowman space': 'Ruptured capillaries leak plasma proteins into Bowman space; parietal cells and macrophages proliferate around them.',
+      'hematuria and low urine output': 'Sudden nephritic syndrome with falling output suggests rapidly progressive GN.',
+      'BP 170/100': 'Salt and water retention from glomerular injury.',
+      'creatinine 4.5': 'Rapid loss of function fits crescentic GN.',
     },
     a: 'Fibrin',
     wrong: {
@@ -122,12 +126,14 @@ export default [
   },
   {
     id: 'uwc_np203', src: 'NP-203', chapter: 'uwc-np-glom', tag: 'Lupus nephritis',
-    ask: 'Mechanism of kidney injury?',
-    s: 'A 25-year-old woman has **arthritis, mouth ulcers and low platelets**, with haematuria, RBC casts and **proteinuria 3.8 g/day**. **C3 and C4 are low**. She also has a malar rash and is mildly hypertensive. Creatinine has risen from 0.8 to 1.6 over 2 months.',
+    ask: 'Mechanism of her kidney disease?',
+    s: 'A 20-year-old woman has 3 months of **intermittent pain and swelling in both knees**. **BP 150/90**. **Small painless mouth ulcers**. **Anemia, thrombocytopenia** and raised creatinine. Urine: protein and **red cell casts**.',
     w: {
-      'arthritis, mouth ulcers and low platelets': 'Multisystem features point to SLE.',
-      'proteinuria 3.8 g/day': 'Diffuse proliferative lupus nephritis is often nephritic and nephrotic at once.',
-      'C3 and C4 are low': 'Immune complexes activate the classical pathway, consuming both.',
+      'intermittent pain and swelling in both knees': 'Non-erosive arthritis is common in lupus.',
+      'BP 150/90': 'Glomerular injury retains salt and water.',
+      'Small painless mouth ulcers': 'Oral ulcers are a lupus criterion.',
+      'Anemia, thrombocytopenia': 'Autoantibodies destroy blood cells in lupus.',
+      'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
     },
     a: 'DNA-anti-DNA immune complex deposition',
     wrong: {
@@ -142,11 +148,12 @@ export default [
   {
     id: 'uwc_np131', src: 'NP-131', chapter: 'uwc-np-glom', tag: 'Membranoproliferative GN',
     ask: 'Most likely diagnosis?',
-    s: 'A 45-year-old with **chronic hepatitis B** has oedema and haematuria. Biopsy shows **hypercellular glomeruli** with a **split, double-contoured GBM ("tram-track")**. Urine shows RBC casts and protein of 4 g/day. Creatinine is 1.9, and C3 is low.',
+    s: 'A 32-year-old man with **chronic hepatitis B** has generalized swelling. Biopsy: **hypercellular glomeruli with thickened capillary walls**; immunofluorescence shows **coarse granular IgG and C3** along the GBM and mesangium; EM shows **subendothelial and mesangial deposits**.',
     w: {
-      'chronic hepatitis B': 'Viral antigens form immune complexes (HBV, HCV, cryoglobulins).',
-      'hypercellular glomeruli': 'Mesangial cells proliferate in response to deposits.',
-      'split, double-contoured GBM ("tram-track")': 'Mesangial cells grow into the capillary wall and lay down new basement membrane.',
+      'chronic hepatitis B': 'Chronic hepatitis B and C cause immune complex glomerulonephritis.',
+      'hypercellular glomeruli with thickened capillary walls': 'Mesangial growth into the capillary wall splits the GBM (tram track).',
+      'coarse granular IgG and C3': 'Granular staining means immune complexes.',
+      'subendothelial and mesangial deposits': 'Subendothelial deposits are typical of type I membranoproliferative GN.',
     },
     a: 'Membranoproliferative glomerulonephritis',
     wrong: {
@@ -160,11 +167,12 @@ export default [
   },
   {
     id: 'uwc_np045', src: 'NP-045', chapter: 'uwc-np-glom', tag: 'Minimal change disease',
-    ask: 'Expected biopsy findings?',
-    s: 'A 5-year-old has **eyelid and leg swelling a week after a bee sting**. **Urine protein 4+, no blood**. Albumin 1.8. BP and creatinine are normal. Cholesterol is 360 mg/dL.',
+    ask: 'Biopsy findings: light microscopy, immunofluorescence, electron microscopy?',
+    s: 'A 7-year-old boy has 10 days of increasing hand and foot swelling; his trousers feel tight. He had **anaphylaxis after a bee sting 2 weeks ago**. **Frothy urine**. Periorbital edema, pitting edema of hands and feet, mild ascites; lungs clear. Urine: **4+ protein, no blood**, 1 to 2 WBC and RBC/hpf, hyaline casts.',
     w: {
-      'eyelid and leg swelling a week after a bee sting': 'An immune trigger (infection, immunisation, allergy) is classic: T-cell cytokines injure podocytes.',
-      'Urine protein 4+, no blood': 'Pure nephrotic syndrome with selective albuminuria.',
+      'anaphylaxis after a bee sting 2 weeks ago': 'Allergic or immune triggers can set off minimal change disease in children.',
+      'Frothy urine': 'Heavy protein in the urine makes it foam.',
+      '4+ protein, no blood': 'Massive proteinuria with no hematuria is nephrotic syndrome.',
     },
     a: 'Normal LM, negative IF, effaced podocyte foot processes on EM',
     wrong: {
@@ -178,11 +186,12 @@ export default [
   },
   {
     id: 'uwc_np198', src: 'NP-198', chapter: 'uwc-np-glom', tag: 'Nephrotic proteinuria',
-    ask: 'Why is albumin lost in the urine?',
-    s: 'A 4-year-old has **massive proteinuria that is almost all albumin** after a cold. Creatinine is normal and **the biopsy looks normal on light microscopy**. He has periorbital and scrotal oedema and is otherwise well. BP is normal, and there is no haematuria.',
+    ask: 'Which change most likely causes his urine protein loss?',
+    s: 'A 5-year-old boy has **generalized swelling after a mild URI**. BP, HR and creatinine normal. **Massive proteinuria, no blood**; the protein is **mainly albumin, with only traces of IgG and alpha-2 macroglobulin**.',
     w: {
-      'massive proteinuria that is almost all albumin': 'Selective albuminuria means the charge barrier, not the size barrier, has failed.',
-      'the biopsy looks normal on light microscopy': 'Minimal change disease: the defect is at the molecular level of the podocyte and GBM.',
+      'generalized swelling after a mild URI': 'Childhood nephrotic syndrome often follows an infection.',
+      'Massive proteinuria, no blood': 'Heavy protein loss without hematuria is nephrotic syndrome.',
+      'mainly albumin, with only traces of IgG and alpha-2 macroglobulin': 'Selective loss of small, negatively charged albumin means the charge barrier is lost.',
     },
     a: 'Loss of negatively charged glycoproteins in the filtration barrier',
     wrong: {
@@ -196,12 +205,12 @@ export default [
   },
   {
     id: 'uwc_np195', src: 'NP-195', chapter: 'uwc-np-glom', tag: 'Nephrotic hyperlipidaemia',
-    ask: 'Cause of the high cholesterol?',
-    s: 'A child with **nephrotic syndrome (albumin 1.6)** has **cholesterol 380 mg/dL** and **fatty casts with Maltese crosses** in the urine. She has generalised oedema and frothy urine. Triglycerides are also high, and creatinine is normal.',
+    ask: 'Which secondary change is most likely?',
+    s: 'A 5-year-old boy has weeks of **puffy eyes and feet** that began after a mild URI; his shoes feel tight. His **urine is very foamy**. Periorbital and leg edema. **Urine: 4+ protein**, otherwise normal.',
     w: {
-      'nephrotic syndrome (albumin 1.6)': 'Low oncotic pressure signals the liver to make more protein.',
-      'cholesterol 380 mg/dL': 'The liver also ramps up lipoprotein synthesis.',
-      'fatty casts with Maltese crosses': 'Lipid filtered and taken up by tubular cells forms oval fat bodies.',
+      'puffy eyes and feet': 'Edema from low oncotic pressure.',
+      'urine is very foamy': 'Heavy protein in the urine makes it foam.',
+      'Urine: 4+ protein': 'Nephrotic syndrome: low albumin drives the liver to make more proteins, including lipoproteins.',
     },
     a: 'Increased hepatic lipoprotein synthesis',
     wrong: {
@@ -216,12 +225,12 @@ export default [
   {
     id: 'uwc_np098', src: 'NP-098', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 58-year-old man has **heavy proteinuria and leg oedema**, **no haematuria**. **Anti-phospholipase A2 receptor antibodies** are positive. Later he gets a **renal vein thrombosis**. Creatinine is 1.1, and BP is 132/84. The thrombosis presents with sudden left flank pain and gross haematuria.',
+    s: 'A 41-year-old woman has **generalized swelling**, 6.8 kg weight gain over 8 weeks and **frothy urine**. No other problems or medications. BP 140/90. Normal heart sounds, soft abdomen. Creatinine 1.1. Urine: **4+ protein**, 0 to 3 WBC/hpf, oval fat bodies. **Serum IgG4 antibodies to PLA2R**.',
     w: {
-      'heavy proteinuria and leg oedema': 'Nephrotic syndrome in an adult.',
-      'no haematuria': 'Membranous is a pure nephrotic picture.',
-      'Anti-phospholipase A2 receptor antibodies': 'Autoantibodies to a podocyte antigen form immune complexes in place under the podocytes.',
-      'renal vein thrombosis': 'Membranous nephropathy carries the highest thrombosis risk of the nephrotic diseases.',
+      'generalized swelling': 'Losing albumin lowers oncotic pressure, so fluid leaks into tissues.',
+      'frothy urine': 'Heavy proteinuria makes urine foam.',
+      '4+ protein': 'Massive proteinuria is nephrotic syndrome.',
+      'Serum IgG4 antibodies to PLA2R': 'Anti-PLA2R antibodies target a podocyte antigen and mark primary membranous nephropathy.',
     },
     a: 'Membranous nephropathy',
     wrong: {
@@ -235,12 +244,11 @@ export default [
   },
   {
     id: 'uwc_np022', src: 'NP-022', chapter: 'uwc-np-glom', tag: 'Drug-induced membranous',
-    ask: 'Most likely kidney lesion?',
-    s: 'A 16-year-old with **Wilson disease treated with penicillamine** develops **frothy urine and ankle swelling** with **protein 6 g/day** and bland sediment. BP is normal, and he takes no other medications. Serum albumin is 2.2 g/dL.',
+    ask: 'What explains her lab findings?',
+    s: 'A 15-year-old girl started **penicillamine for Wilson disease** a year ago; her dysarthria and schoolwork have improved. Six months ago: urine copper 500 mcg/24 h (normal <40), normal urinalysis, ALT 240, AST 200. Now: urine copper 300, **urinalysis 3+ protein, otherwise normal**, ALT 140, AST 110.',
     w: {
-      'Wilson disease treated with penicillamine': 'Penicillamine (like gold and NSAIDs) is a classic cause of secondary membranous nephropathy.',
-      'frothy urine and ankle swelling': 'Frothy urine is protein; oedema follows low albumin.',
-      'protein 6 g/day': 'Above 3.5 g/day is nephrotic-range proteinuria.',
+      'penicillamine for Wilson disease': 'Penicillamine chelates copper but can trigger an immune complex glomerulopathy.',
+      'urinalysis 3+ protein, otherwise normal': 'New heavy proteinuria with a bland sediment is nephrotic, not nephritic.',
     },
     a: 'Membranous nephropathy',
     wrong: {
@@ -254,12 +262,12 @@ export default [
   },
   {
     id: 'uwc_np200', src: 'NP-200', chapter: 'uwc-np-glom', tag: 'Renal AL amyloidosis',
-    ask: 'Best next test?',
-    s: 'A 66-year-old has nephrotic syndrome and **a large tongue**. Biopsy shows **pink mesangial material with apple-green birefringence on Congo red**. He has **no chronic inflammatory disease**. He has fatigue, weight loss and bilateral carpal tunnel syndrome. Echo shows thick ventricular walls with a speckled pattern.',
+    ask: 'Which test would best establish a specific diagnosis?',
+    s: 'A 55-year-old man has worsening tiredness and exertional dyspnea. No conditions or medicines. **Puffy face and swelling of both legs**. **Urine: 3+ protein**. A kidney biopsy **stained with a special stain under polarized light** is shown.',
     w: {
-      'a large tongue': 'Macroglossia is a classic sign of AL amyloidosis.',
-      'pink mesangial material with apple-green birefringence on Congo red': 'Beta-pleated amyloid fibrils in the mesangium.',
-      'no chronic inflammatory disease': 'Without long-term inflammation, AA amyloid is unlikely, so look for a light-chain source.',
+      'Puffy face and swelling of both legs': 'Edema from nephrotic syndrome.',
+      'Urine: 3+ protein': 'Heavy proteinuria points to a glomerular deposit disease.',
+      'stained with a special stain under polarized light': 'Congo red with apple-green birefringence means amyloid.',
     },
     a: 'Serum protein electrophoresis',
     wrong: {
@@ -273,13 +281,13 @@ export default [
   },
   {
     id: 'uwc_np234', src: 'NP-234', chapter: 'uwc-np-glom', tag: 'Endocarditis-associated GN',
-    ask: 'Mechanism of kidney injury?',
-    s: 'A man who **injects heroin** has **3 weeks of fever and a new tricuspid murmur**. Urine shows **RBC casts**, and **C3 is low**. He has splinter haemorrhages and painful nodules on his finger pads. Blood cultures grow Staphylococcus aureus.',
+    ask: 'Most likely mechanism of his kidney findings?',
+    s: 'A 23-year-old man has 3 weeks of malaise and fatigue, like flu that will not go away. **Temp 38.4 C**. **New apical holosystolic murmur radiating to the axilla**. **Creatinine 2.3**. Urine: mild protein, microscopic hematuria with **red cell casts**.',
     w: {
-      'injects heroin': 'IV drug use causes right-sided infective endocarditis (often Staph aureus).',
-      '3 weeks of fever and a new tricuspid murmur': 'Ongoing bacteraemia releases antigen for weeks.',
-      'RBC casts': 'Glomerular inflammation: nephritic syndrome.',
-      'C3 is low': 'Circulating immune complexes consume complement.',
+      'Temp 38.4 C': 'Persistent fever suggests ongoing infection.',
+      'New apical holosystolic murmur radiating to the axilla': 'New mitral regurgitation: infective endocarditis.',
+      'Creatinine 2.3': 'Kidney injury from endocarditis.',
+      'red cell casts': 'Glomerulonephritis from deposited complexes.',
     },
     a: 'Circulating immune complexes lodging in glomeruli',
     wrong: {
@@ -295,11 +303,11 @@ export default [
   // ── Diabetic and hypertensive kidney ───────────────────────────────────
   {
     id: 'uwc_np007', src: 'NP-007', chapter: 'uwc-np-vasc', tag: 'Diabetic kidney protection',
-    ask: 'Best antihypertensive?',
-    s: 'A 52-year-old with new **type 2 diabetes** has BP 139/88 and a **urine albumin-to-creatinine ratio of 90 mg/g**. Creatinine and potassium are normal. He has no symptoms, and his eye exam is normal. HbA1c is 8.1%.',
+    ask: 'Best drug alongside diabetes treatment?',
+    s: 'A 65-year-old man has had **type 2 diabetes** for 7 years, diet-controlled; he takes no medications. BP 139/88. Reduced monofilament sensation in the lower legs. HbA1c 7.4%, creatinine 1.0, K 3.8. **Increased urinary albumin excretion**, but a standard urinalysis is normal.',
     w: {
-      'type 2 diabetes': 'Diabetes is the leading cause of ESRD.',
-      'urine albumin-to-creatinine ratio of 90 mg/g': 'Moderately raised albuminuria (30 to 300 mg/g) is the first sign of diabetic nephropathy.',
+      'type 2 diabetes': 'Years of hyperglycemia cause glomerular hyperfiltration and, later, diabetic nephropathy.',
+      'Increased urinary albumin excretion': 'Albuminuria is early diabetic nephropathy; an ACE inhibitor lowers glomerular pressure and slows it.',
     },
     a: 'Lisinopril',
     wrong: {
@@ -313,11 +321,12 @@ export default [
   },
   {
     id: 'uwc_np013', src: 'NP-013', chapter: 'uwc-np-vasc', tag: 'Early diabetic kidney',
-    ask: 'Earliest kidney change?',
-    s: 'A 40-year-old with **newly diagnosed, poorly controlled type 2 diabetes** has **no albuminuria yet** and a normal creatinine. She has polyuria, thirst and a fasting glucose of 220 mg/dL. BP is 128/82.',
+    ask: 'Which kidney change is most likely present now?',
+    s: 'A 45-year-old man has had **prediabetes for 2 years**. Fasting glucose 157, **HbA1c 7.4%**. Creatinine 0.7, and **no albumin in the urine**.',
     w: {
-      'newly diagnosed, poorly controlled type 2 diabetes': 'High glucose increases proximal sodium-glucose reabsorption, reducing distal NaCl at the macula densa.',
-      'no albuminuria yet': 'The first change comes before structural damage shows up in urine.',
+      'prediabetes for 2 years': 'Blood glucose has been high for years, the setting for early diabetic kidney changes.',
+      'HbA1c 7.4%': 'An HbA1c of 6.5% or more is diabetes; hyperglycemia dilates the afferent arteriole.',
+      'no albumin in the urine': 'No albuminuria yet: the kidney is still in its earliest stage of diabetic change.',
     },
     a: 'Increased glomerular filtration rate',
     wrong: {
@@ -332,11 +341,11 @@ export default [
   {
     id: 'uwc_np017', src: 'NP-017', chapter: 'uwc-np-vasc', tag: 'Kimmelstiel-Wilson nodules',
     ask: 'Underlying condition?',
-    s: 'A 60-year-old with nephrotic-range proteinuria and **retinal microaneurysms** has a biopsy showing **round, PAS-positive nodules in the mesangium** and **hyaline thickening of both arterioles**. He has had diabetes for 18 years with poor control and has numb feet. The kidneys are normal-sized on ultrasound.',
+    s: 'A 55-year-old woman has 1 to 2 months of worsening **ankle and facial swelling**: 2+ pitting leg edema, mildly swollen arms, periorbital edema. Heart and lungs normal. Creatinine 2.0, **albumin 2.8**. Urine: **3+ protein, no blood or casts**. Kidney biopsy (H&E) is shown.',
     w: {
-      'retinal microaneurysms': 'Microvascular damage in the eye goes with microvascular damage in the kidney.',
-      'round, PAS-positive nodules in the mesangium': 'Kimmelstiel-Wilson nodules from mesangial matrix expansion after glycation.',
-      'hyaline thickening of both arterioles': 'Hyaline arteriolosclerosis of afferent AND efferent arterioles is characteristic of diabetes.',
+      'ankle and facial swelling': 'Generalized edema with a normal heart and lungs suggests nephrotic syndrome.',
+      'albumin 2.8': 'Protein lost in the urine lowers serum albumin and plasma oncotic pressure.',
+      '3+ protein, no blood or casts': 'Heavy proteinuria with a bland sediment is a nephrotic, not nephritic, picture.',
     },
     a: 'Diabetes mellitus',
     wrong: {
@@ -350,12 +359,11 @@ export default [
   },
   {
     id: 'uwc_np065', src: 'NP-065', chapter: 'uwc-np-vasc', tag: 'Malignant nephrosclerosis',
-    ask: 'What would have prevented this?',
-    s: 'A 45-year-old with **BP 240/140, headache and papilloedema** dies of a stroke. Kidney arterioles show **concentric "onion-skin" wall thickening** and **flea-bitten** kidney surfaces. He had stopped his antihypertensives months earlier. In the days before, his creatinine had climbed and urine showed haematuria.',
+    ask: 'Which medication could have prevented his kidney condition?',
+    s: 'A 55-year-old man is found **unresponsive on the street on a cold winter night**, hypothermic and not following commands. No history is available. Despite rewarming, he dies. **Light microscopy of his kidney at autopsy** is shown.',
     w: {
-      'BP 240/140, headache and papilloedema': 'Hypertensive emergency with end-organ damage.',
-      'concentric "onion-skin" wall thickening': 'Hyperplastic arteriolosclerosis: smooth muscle layers from severe hypertension.',
-      'flea-bitten': 'Petechial haemorrhages on the kidney surface from ruptured arterioles.',
+      'unresponsive on the street on a cold winter night': 'With no history, the kidney histology itself must reveal his chronic disease.',
+      'Light microscopy of his kidney at autopsy': 'Vessel and glomerular changes on the slide show the chronic process that damaged the kidney.',
     },
     a: 'Controlling blood pressure',
     wrong: {
