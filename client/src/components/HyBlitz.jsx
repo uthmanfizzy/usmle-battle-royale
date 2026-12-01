@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import socket from '../socket';
 import { authFetch, getCachedUser, getGuestName, getToken, setGuestName } from '../auth';
+import { hybSfx } from '../hyBlitzSfx';
+import SfxToggle from './SfxToggle';
 import './HyBlitz.css';
+import './HyBlitzFx.css';
 
 /**
  * HY Blitz — two-player rapid fire. The host picks a source and deck, opens a
@@ -25,7 +28,19 @@ import './HyBlitz.css';
  * The friends race to buzz (button or Space); the server takes the first buzz
  * and the arbiter rates that player, which saves to THEIR progress. After
  * Close or Missed the others may buzz to steal; "Next card" moves on.
+ *
+ * Extra hints: the host (asker or arbiter) can reveal up to two hints per card
+ * (💡 or H): the answer's shape, then "one of these four" on Medworld decks.
+ * A revealed hint shows on everyone's screen so the host can read it out.
+ *
+ * Flags: anyone can 🚩 a card (now, the last one, or on the results) with a
+ * reason; the reports land in Admin → HY Blitz flags (hy_blitz_flags).
+ *
+ * Sounds (hyBlitzSfx.js) and the stamps / confetti / +points come from
+ * <FxLayer>, which watches the state the server sends.
  */
+
+const typing = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type !== 'checkbox') || el.isContentEditable);
 
 const GRADE = {
   right: { label: 'Got it', icon: '✓', key: '1' },
@@ -127,17 +142,26 @@ export default function HyBlitz() {
   const leave = () => { socket.emit('hyb:leave'); setState(null); };
 
   if (state) {
-    if (state.phase === 'lobby') return <Lobby s={state} onLeave={leave} />;
-    if (state.phase === 'play') {
-      if (state.mode === 'buzzer') return state.role === 'host' ? <ArbiterPlay s={state} /> : <BuzzPlay s={state} />;
-      return state.role === 'host' ? <HostPlay s={state} /> : <GuestPlay s={state} />;
-    }
-    if (state.mode === 'buzzer') return <BuzzResults s={state} onLeave={leave} />;
-    return <Results s={state} onLeave={leave} />;
+    let screen;
+    if (state.phase === 'lobby') screen = <Lobby s={state} onLeave={leave} />;
+    else if (state.phase === 'play') {
+      if (state.mode === 'buzzer') screen = state.role === 'host' ? <ArbiterPlay s={state} /> : <BuzzPlay s={state} />;
+      else screen = state.role === 'host' ? <HostPlay s={state} /> : <GuestPlay s={state} />;
+    } else screen = state.mode === 'buzzer' ? <BuzzResults s={state} onLeave={leave} /> : <Results s={state} onLeave={leave} />;
+    return (
+      <>
+        <Backdrop />
+        {screen}
+        <FxLayer s={state} />
+        <SfxToggle className="hb-sfx" />
+      </>
+    );
   }
 
   return (
     <div className="hb hb-home">
+      <SfxToggle className="hb-sfx" />
+      <Backdrop />
       <button className="hb-back" onClick={() => { window.location.href = '/?story=1'; }}>← Story Mode</button>
       <header className="hb-hero">
         <div className="hb-bolt" aria-hidden="true">⚡</div>
@@ -257,11 +281,17 @@ function Lobby({ s, onLeave }) {
       </div>
 
       <div className="hb-players">
-        <div className="hb-player"><span className="hb-role">{many ? 'Arbiter' : 'Asker'}</span><span className="hb-pname">{s.hostName}</span></div>
-        {s.players.map(p => (
-          <div key={p.pid} className={`hb-player${p.pid === s.me ? ' is-me' : ''}`}>
-            <span className="hb-role">{many ? 'Buzzer' : 'Answerer'}{p.pid === s.me ? ' · you' : ''}</span>
-            <span className="hb-pname">{p.name}{!p.signedIn && <small className="hb-pnote"> not signed in</small>}</span>
+        <div className="hb-player hb-player--host">
+          <Avatar name={s.hostName} host />
+          <div className="hb-player-txt"><span className="hb-role">{many ? '⚖️ Arbiter' : '🎤 Asker'}</span><span className="hb-pname">{s.hostName}</span></div>
+        </div>
+        {s.players.map((p, k) => (
+          <div key={p.pid} className={`hb-player${p.pid === s.me ? ' is-me' : ''}`} style={{ '--d': `${k * 60}ms` }}>
+            <Avatar name={p.name} />
+            <div className="hb-player-txt">
+              <span className="hb-role">{many ? '🔔 Buzzer' : '🙋 Answerer'}{p.pid === s.me ? ' · you' : ''}</span>
+              <span className="hb-pname">{p.name}{!p.signedIn && <small className="hb-pnote"> not signed in</small>}</span>
+            </div>
           </div>
         ))}
         {s.players.length < s.maxPlayers && (
@@ -333,10 +363,24 @@ function Progress({ s }) {
 
 function Timer({ s }) {
   const left = useCountdown(s.askedAt, s.settings.timer);
+  const whole = left == null ? null : Math.ceil(left);
+  const last = useRef({ at: 0, whole: null });
+  // Ticks for the last three seconds, then a "time" buzz: once per countdown.
+  // Not while someone has buzzed in (the clock no longer matters then).
+  useEffect(() => {
+    if (whole == null) return;
+    const l = last.current;
+    if (l.at !== s.askedAt) { last.current = { at: s.askedAt, whole }; return; }
+    if (whole === l.whole) return;
+    l.whole = whole;
+    if (s.buzz) return;
+    if (whole > 0 && whole <= 3) hybSfx.tick(whole);
+    else if (whole === 0) hybSfx.timeUp();
+  }, [whole, s.askedAt, s.buzz]);
   if (left == null) return null;
   const frac = left / s.settings.timer;
   return (
-    <div className={`hb-timer${left === 0 ? ' is-out' : ''}`} aria-label={`${Math.ceil(left)} seconds left`}>
+    <div className={`hb-timer${left === 0 ? ' is-out' : whole <= 3 ? ' is-low' : ''}`} aria-label={`${whole} seconds left`}>
       <svg viewBox="0 0 44 44" aria-hidden="true">
         <circle cx="22" cy="22" r="19" className="hb-timer-track" />
         <circle cx="22" cy="22" r="19" className="hb-timer-arc" style={{ strokeDashoffset: `${119.4 * (1 - frac)}` }} />
@@ -354,9 +398,10 @@ function HostPlay({ s }) {
     const onKey = (e) => {
       // Text fields only: the "friend sees the question" checkbox keeps focus
       // after a click, and the rating keys must still work from there.
-      if (e.repeat || (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox')) return;
+      if (e.repeat || typing(e.target)) return;
       const g = Object.keys(GRADE).find(k => GRADE[k].key === e.key);
       if (g) socket.emit('hyb:rate', { grade: g, index: idx.current });
+      else if (e.key === 'h' || e.key === 'H') socket.emit('hyb:hint', { index: idx.current });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -367,15 +412,17 @@ function HostPlay({ s }) {
       <div className="hb-top">
         <Progress s={s} />
         <Timer s={s} />
+        <FlagButton s={s} cardId={s.current.id} />
       </div>
       <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic} · asking {s.guestName}</p>
-      <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+      <QuestionCard s={s} />
       <Figures images={s.current.images} k={s.index} />
       <div className="hb-answer">
         <span className="hb-answer-label">Answer</span>
         <p>{s.current.a}</p>
         {s.current.why && <p className="hb-why">{s.current.why}</p>}
       </div>
+      <HintBox s={s} host />
       <div className="hb-rate">
         {Object.entries(GRADE).map(([g, d]) => (
           <button key={g} className={`hb-rate-btn hb-rate-btn--${g}`} onClick={() => rate(g)}>
@@ -400,11 +447,12 @@ function GuestPlay({ s }) {
       <div className="hb-top">
         <Progress s={s} />
         <Timer s={s} />
+        <FlagButton s={s} cardId={s.current.id} />
       </div>
       {s.current.q ? (
         <>
           <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
-          <h1 className="hb-q hb-q--big" key={s.index}>{s.current.q}</h1>
+          <QuestionCard s={s} big />
           <Figures images={s.current.images} k={s.index} />
           <p className="hb-say">Say your answer out loud</p>
         </>
@@ -415,13 +463,133 @@ function GuestPlay({ s }) {
           <p className="hb-say hb-say--sub">then answer out loud</p>
         </div>
       )}
-      {s.last && (
-        <div className={`hb-last hb-last--${s.last.grade}`} key={`last-${s.rated}`}>
-          <span className="hb-last-grade">{GRADE[s.last.grade].icon} {GRADE[s.last.grade].label}</span>
-          <span className="hb-last-q">{s.last.q}</span>
-          <span className="hb-last-a">{s.last.a}</span>
+      <HintBox s={s} />
+      {s.last && <LastCard s={s} label={s.last.grade ? `${GRADE[s.last.grade].icon} ${GRADE[s.last.grade].label}` : 'Skipped'} />}
+    </div>
+  );
+}
+
+/** The card just played (for answerers), with a flag for it. */
+function LastCard({ s, label }) {
+  return (
+    <div className={`hb-last hb-last--${s.last.grade || 'skip'}`} key={`last-${s.rated}`}>
+      <div className="hb-last-head">
+        <span className="hb-last-grade">{label}</span>
+        <FlagButton s={s} cardId={s.last.id} small />
+      </div>
+      <span className="hb-last-q">{s.last.q}</span>
+      <span className="hb-last-a">{s.last.a}</span>
+    </div>
+  );
+}
+
+/** The question, dealt like a card (flips in on every new card). */
+function QuestionCard({ s, big = false }) {
+  return (
+    <div className="hb-qcard" key={s.index}>
+      <span className="hb-qcard-n" aria-hidden="true">#{s.index + 1}</span>
+      <h1 className={`hb-q${big ? ' hb-q--big' : ''}`}>{s.current.q}</h1>
+    </div>
+  );
+}
+
+/**
+ * Extra hints. The host gets the button (and H) and sees the hint first; the
+ * answerers see each hint once revealed.
+ */
+function HintBox({ s, host = false }) {
+  const hints = s.hints || [];
+  const shown = host ? hints.slice(0, s.hintShown || 0) : hints;
+  if (host && !s.hintMax) return null;
+  if (!host && !shown.length) return null;
+  const more = (s.hintShown || 0) < (s.hintMax || 0);
+  return (
+    <div className={`hb-hints${host ? ' hb-hints--host' : ''}`}>
+      {host && (
+        <div className="hb-hints-bar">
+          <button type="button" className="hb-hint-btn" disabled={!more} onClick={() => socket.emit('hyb:hint', { index: s.index })}>
+            <span aria-hidden="true">💡</span>
+            {!s.hintShown ? 'Extra hint' : more ? 'Another hint' : 'All hints shown'}
+            <span className="hb-hint-pips" aria-label={`${s.hintShown} of ${s.hintMax} hints shown`}>
+              {Array.from({ length: s.hintMax }, (_, i) => <i key={i} className={i < s.hintShown ? 'is-on' : ''} />)}
+            </span>
+            <kbd>H</kbd>
+          </button>
+          <span className="hb-hint">{s.hintShown ? 'Read it out: it is on the players’ screens too.' : 'Stuck? Give them a nudge.'}</span>
         </div>
       )}
+      {shown.map((h, i) => (
+        <div key={`${s.index}-${i}`} className={`hb-hintcard hb-hintcard--${h.kind}`}>
+          <span className="hb-hintcard-label">💡 Hint {i + 1} · {h.label}</span>
+          {h.kind === 'shape'
+            ? <span className="hb-hintcard-shape">{h.text}</span>
+            : <ul className="hb-hintcard-opts">{h.options.map(o => <li key={o}>{o}</li>)}</ul>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const FLAG_REASONS = [
+  ['wrong_answer', 'Answer is wrong'],
+  ['more_answers', 'Another answer should count'],
+  ['unclear', 'Question is unclear'],
+  ['typo', 'Typo or formatting'],
+  ['other', 'Something else'],
+];
+
+/** 🚩 Report a problem with a card. Saved for the admins to check afterwards. */
+function FlagButton({ s, cardId, small = false }) {
+  const [open, setOpen] = useState(false);
+  if (!cardId) return null;
+  const done = (s.flagged || []).includes(cardId);
+  return (
+    <>
+      <button type="button" className={`hb-flag${small ? ' hb-flag--sm' : ''}${done ? ' is-done' : ''}`} onClick={() => setOpen(true)}
+        title={done ? 'You flagged this card (tap to change)' : 'Report a problem with this card'} aria-label={done ? 'Flagged: change the report' : 'Flag this card'}>
+        <span aria-hidden="true">🚩</span>{!small && <span className="hb-flag-t">{done ? 'Flagged' : 'Flag'}</span>}
+      </button>
+      {open && <FlagSheet cardId={cardId} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+function FlagSheet({ cardId, onClose }) {
+  const [reason, setReason] = useState('wrong_answer');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+  const send = async () => {
+    setBusy(true);
+    const r = await emitAck('hyb:flag', { cardId, reason, note });
+    setBusy(false);
+    if (!r.ok) return setErr(r.error || 'Could not send the flag.');
+    hybSfx.flag();
+    onClose();
+  };
+  return (
+    <div className="hb-sheet-wrap" onClick={onClose} onKeyDown={(e) => e.stopPropagation()}>
+      <div className="hb-sheet" role="dialog" aria-label="Flag this card" onClick={(e) => e.stopPropagation()}>
+        <h2 className="hb-sheet-title">🚩 What is wrong with this card?</h2>
+        <p className="hb-hint">Card {cardId}. The team checks every flag after the game.</p>
+        <div className="hb-reasons" role="radiogroup">
+          {FLAG_REASONS.map(([id, label]) => (
+            <button key={id} type="button" role="radio" aria-checked={reason === id} className={reason === id ? 'is-on' : ''} onClick={() => setReason(id)}>{label}</button>
+          ))}
+        </div>
+        <textarea value={note} maxLength={400} rows={3} onChange={(e) => setNote(e.target.value)}
+          placeholder={reason === 'more_answers' ? 'Which answer should also count?' : 'Anything that helps us fix it (optional)'} />
+        {err && <p className="hb-error">{err}</p>}
+        <div className="hb-sheet-go">
+          <button type="button" className="hb-btn" onClick={onClose}>Cancel</button>
+          <button type="button" className="hb-btn hb-btn--primary" disabled={busy} onClick={send}>{busy ? 'Sending…' : 'Send flag'}</button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -431,10 +599,16 @@ function Results({ s, onLeave }) {
   const total = s.results.length;
   const pct = total ? Math.round((s.score / total) * 100) : 0;
   const counts = s.results.reduce((c, r) => ({ ...c, [r.grade]: (c[r.grade] || 0) + 1 }), {});
+  const shown = useCountUp(pct);
+  const rank = pct >= 90 ? ['🏆', 'Legendary'] : pct >= 75 ? ['🥇', 'On fire'] : pct >= 50 ? ['⭐', 'Solid run'] : ['💪', 'Keep going'];
   return (
     <div className="hb hb-results">
       <p className="hb-eyebrow">{s.deck.icon} {s.deck.name} · {s.guestName || 'Your friend'} answered</p>
-      <h1 className="hb-title hb-title--sm">{pct}%</h1>
+      <div className="hb-ring" style={{ '--p': shown }} aria-hidden="true">
+        <span className="hb-ring-emoji">{rank[0]}</span>
+      </div>
+      <h1 className="hb-title hb-title--sm">{shown}%</h1>
+      <p className="hb-rank">{rank[1]}</p>
       <p className="hb-tag">{s.score} of {total} points</p>
       <div className="hb-tally">
         {Object.entries(GRADE).map(([g, d]) => (
@@ -448,9 +622,13 @@ function Results({ s, onLeave }) {
       )}
       <ol className="hb-list">
         {s.results.map((r, k) => (
-          <li key={k} className={`hb-li hb-li--${r.grade}`}>
-            <span className="hb-li-grade" aria-label={GRADE[r.grade].label}>{GRADE[r.grade].icon}</span>
-            <div><p className="hb-li-q">{r.q}</p><p className="hb-li-a">{r.a}</p></div>
+          <li key={k} className={`hb-li hb-li--${r.grade || 'skip'}`} style={{ '--d': `${Math.min(k, 20) * 40}ms` }}>
+            <span className="hb-li-grade" aria-label={r.grade ? GRADE[r.grade].label : 'Not rated'}>{r.grade ? GRADE[r.grade].icon : '–'}</span>
+            <div className="hb-li-body">
+              <p className="hb-li-q">{r.q}</p><p className="hb-li-a">{r.a}</p>
+              {r.hinted && <p className="hb-li-who">💡 hinted</p>}
+            </div>
+            <FlagButton s={s} cardId={r.id} small />
           </li>
         ))}
       </ol>
@@ -501,9 +679,9 @@ function Board({ s, compact = false }) {
     <ol className={`hb-board${compact ? ' hb-board--compact' : ''}`} aria-label="Scores">
       {s.board.map((p, k) => (
         <li key={p.pid} className={`${p.pid === s.me ? 'is-me' : ''}${s.buzz?.pid === p.pid ? ' is-buzzed' : ''}${s.out?.includes(p.pid) ? ' is-out' : ''}${p.here ? '' : ' is-gone'}`}>
-          <span className="hb-board-rank">{k + 1}</span>
+          <span className="hb-board-rank">{k === 0 && p.score > 0 ? '👑' : k + 1}</span>
           <span className="hb-board-name">{p.name}{p.pid === s.me ? ' (you)' : ''}</span>
-          <span className="hb-board-score">{p.score}</span>
+          <span className="hb-board-score" key={p.score}>{p.score}</span>
         </li>
       ))}
     </ol>
@@ -518,11 +696,12 @@ function ArbiterPlay({ s }) {
   live.current = s;
   useEffect(() => {
     const onKey = (e) => {
-      if (e.repeat || (e.target.tagName === 'INPUT' && e.target.type !== 'checkbox')) return;
+      if (e.repeat || typing(e.target)) return;
       const cur = live.current;
       const g = Object.keys(GRADE).find(k => GRADE[k].key === e.key);
       if (g && cur.buzz) socket.emit('hyb:rate', { grade: g, index: cur.index, pid: cur.buzz.pid });
       else if (e.key === 'n' || e.key === 'N') socket.emit('hyb:next', { index: cur.index });
+      else if (e.key === 'h' || e.key === 'H') socket.emit('hyb:hint', { index: cur.index });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -535,19 +714,21 @@ function ArbiterPlay({ s }) {
         <div className="hb-progress">
           <span>Q {Math.min(s.index + 1, s.total)} / {s.total}</span>
           <div className="hb-bar"><div style={{ width: `${(s.rated / Math.max(1, s.total)) * 100}%` }} /></div>
-          <span className="hb-score">Arbiter</span>
+          <span className="hb-score">⚖️ Arbiter</span>
         </div>
         <Timer s={s} />
+        <FlagButton s={s} cardId={s.current.id} />
       </div>
       <Board s={s} compact />
       <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
-      <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+      <QuestionCard s={s} />
       <Figures images={s.current.images} k={s.index} />
       <div className="hb-answer">
         <span className="hb-answer-label">Answer</span>
         <p>{s.current.a}</p>
         {s.current.why && <p className="hb-why">{s.current.why}</p>}
       </div>
+      <HintBox s={s} host />
 
       {s.attempts.length > 0 && (
         <p className="hb-tries">{s.attempts.map((a, k) => <span key={k} className={`hb-try hb-try--${a.grade}`}>{GRADE[a.grade].icon} {a.name}</span>)}</p>
@@ -594,7 +775,7 @@ function BuzzPlay({ s }) {
   const buzz = () => { if (live.current.can) { socket.emit('hyb:buzz', { index: live.current.index }); try { navigator.vibrate?.(60); } catch { /* no vibration */ } } };
   useEffect(() => {
     const onKey = (e) => {
-      if (e.repeat || e.target.tagName === 'INPUT') return;
+      if (e.repeat || typing(e.target) || e.target.closest?.('.hb-sheet')) return;
       if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); buzz(); }
     };
     window.addEventListener('keydown', onKey);
@@ -615,19 +796,20 @@ function BuzzPlay({ s }) {
           <span className="hb-score">{pointsLabel(myScore)}</span>
         </div>
         <Timer s={s} />
+        <FlagButton s={s} cardId={s.current.id} />
       </div>
       <Board s={s} compact />
       {s.current.q ? (
         <>
           <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
-          <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+          <QuestionCard s={s} />
           <Figures images={s.current.images} k={s.index} />
         </>
       ) : <p className="hb-say" key={s.index}>Listen to {s.hostName}…</p>}
 
       <button
         type="button"
-        className={`hb-buzzer${mine ? ' is-mine' : ''}${s.buzz && !mine ? ' is-taken' : ''}${out ? ' is-out' : ''}`}
+        className={`hb-buzzer${can ? ' is-live' : ''}${mine ? ' is-mine' : ''}${s.buzz && !mine ? ' is-taken' : ''}${out ? ' is-out' : ''}`}
         onClick={buzz}
         disabled={!can}
         aria-label="Buzz in"
@@ -636,14 +818,10 @@ function BuzzPlay({ s }) {
       </button>
       <p className="hb-say" role="status">{status}</p>
       {can && <p className="hb-say hb-say--sub">Tap the button or press Space</p>}
+      {/* Under the buzzer, so on a phone a hint never pushes BUZZ off screen. */}
+      <HintBox s={s} />
 
-      {s.last && (
-        <div className={`hb-last hb-last--${s.last.grade || 'skip'}`} key={`last-${s.rated}`}>
-          <span className="hb-last-grade">{s.last.attempts.length ? s.last.attempts.map(a => `${GRADE[a.grade].icon} ${a.name}`).join(' · ') : 'Skipped'}</span>
-          <span className="hb-last-q">{s.last.q}</span>
-          <span className="hb-last-a">{s.last.a}</span>
-        </div>
-      )}
+      {s.last && <LastCard s={s} label={s.last.attempts.length ? s.last.attempts.map(a => `${GRADE[a.grade].icon} ${a.name}`).join(' · ') : 'Skipped'} />}
     </div>
   );
 }
@@ -659,6 +837,7 @@ function BuzzResults({ s, onLeave }) {
       <p className="hb-eyebrow">{s.deck.icon} {s.deck.name} · buzzer race · {s.results.length} cards</p>
       <h1 className="hb-title hb-title--sm">{!top ? 'No answers' : tie ? 'A tie!' : `${top.name} wins`}</h1>
       {me && <p className="hb-tag">You scored {pointsLabel(me.score)}: {me.right} ✓ · {me.close} ~ · {me.miss} ✗</p>}
+      <Podium board={s.board} me={s.me} />
       <Board s={s} />
       {!isHost && me && (
         <p className="hb-saved-note">{s.players.find(p => p.pid === s.me)?.signedIn
@@ -667,13 +846,14 @@ function BuzzResults({ s, onLeave }) {
       )}
       <ol className="hb-list">
         {s.results.map((r, k) => (
-          <li key={k} className={`hb-li hb-li--${r.attempts.length ? r.attempts[r.attempts.length - 1].grade : 'skip'}`}>
+          <li key={k} className={`hb-li hb-li--${r.attempts.length ? r.attempts[r.attempts.length - 1].grade : 'skip'}`} style={{ '--d': `${Math.min(k, 20) * 40}ms` }}>
             <span className="hb-li-grade">{r.attempts.some(a => a.grade === 'right') ? '✓' : r.attempts.length ? '✗' : '–'}</span>
-            <div>
+            <div className="hb-li-body">
               <p className="hb-li-q">{r.q}</p>
               <p className="hb-li-a">{r.a}</p>
-              <p className="hb-li-who">{r.attempts.length ? r.attempts.map(a => `${GRADE[a.grade].icon} ${a.name}`).join(' · ') : 'Nobody buzzed'}</p>
+              <p className="hb-li-who">{r.attempts.length ? r.attempts.map(a => `${GRADE[a.grade].icon} ${a.name}`).join(' · ') : 'Nobody buzzed'}{r.hinted ? ' · 💡 hinted' : ''}</p>
             </div>
+            <FlagButton s={s} cardId={r.id} small />
           </li>
         ))}
       </ol>
@@ -681,6 +861,169 @@ function BuzzResults({ s, onLeave }) {
         {isHost && <button className="hb-btn hb-btn--primary" onClick={() => socket.emit('hyb:again')}>Play again</button>}
         <button className="hb-btn" onClick={onLeave}>Leave</button>
       </div>
+    </div>
+  );
+}
+
+/** Buzzer results: the top three on a podium (2nd · 1st · 3rd). */
+function Podium({ board, me }) {
+  const top = board.slice(0, 3);
+  if (top.length < 2) return null;
+  const order = [top[1], top[0], top[2]].filter(Boolean);
+  const medal = (p) => ['🥇', '🥈', '🥉'][top.indexOf(p)];
+  return (
+    <div className="hb-podium" aria-hidden="true">
+      {order.map(p => {
+        const place = top.indexOf(p) + 1;
+        return (
+          <div key={p.pid} className={`hb-pod hb-pod--${place}${p.pid === me ? ' is-me' : ''}`}>
+            <Avatar name={p.name} />
+            <span className="hb-pod-name">{p.name}</span>
+            <span className="hb-pod-score">{pointsLabel(p.score)}</span>
+            <div className="hb-pod-block"><span>{medal(p)}</span></div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A coloured initial, the same colour for the same name everywhere. */
+function Avatar({ name = '?', host = false }) {
+  let h = 0;
+  for (const ch of String(name)) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return (
+    <span className={`hb-avatar${host ? ' hb-avatar--host' : ''}`} style={{ '--h': h }} aria-hidden="true">
+      {host ? '⚖️' : String(name).trim().charAt(0).toUpperCase() || '?'}
+    </span>
+  );
+}
+
+/** Counts up from 0 to n (for the results' big number). */
+function useCountUp(n, ms = 900) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setV(n); return undefined; }
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (t) => {
+      const f = Math.min(1, (t - t0) / ms);
+      setV(Math.round(n * (1 - (1 - f) ** 3)));
+      if (f < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [n, ms]);
+  return v;
+}
+
+/** The animated night-sky behind every screen: drifting glows and a neon floor. Decoration only. */
+function Backdrop() {
+  return (
+    <div className="hb-bg" aria-hidden="true">
+      <span className="hb-bg-glow hb-bg-glow--a" />
+      <span className="hb-bg-glow hb-bg-glow--b" />
+      <span className="hb-bg-stars" />
+      <span className="hb-bg-floor" />
+    </div>
+  );
+}
+
+const GRADE_FX = {
+  right: { icon: '✓', label: 'GOT IT!' },
+  close: { icon: '~', label: 'SO CLOSE' },
+  miss: { icon: '✗', label: 'MISSED' },
+};
+const POINTS = { right: 1, close: 0.5, miss: 0 };
+
+/**
+ * Sounds and overlays, driven by the difference between the previous state
+ * and this one: a join, the start, a new card, a buzz, a rating (stamp,
+ * +points, streak, confetti), a hint, the end.
+ */
+function FxLayer({ s }) {
+  const prev = useRef(null);
+  const streak = useRef(0);
+  const [fx, setFx] = useState(null);
+  const timers = useRef([]);
+  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  useEffect(() => {
+    const p = prev.current;
+    prev.current = s;
+    if (!p || p.code !== s.code) return;
+    const show = (x) => { const id = Date.now() + Math.random(); setFx({ ...x, id }); later(() => setFx(f => (f?.id === id ? null : f)), x.ms || 1300); };
+
+    if (s.phase === 'lobby') {
+      if (s.players.length > p.players.length) hybSfx.join();
+      return;
+    }
+    if (s.phase === 'play' && p.phase !== 'play') { streak.current = 0; hybSfx.start(); show({ kind: 'go', ms: 1100 }); return; }
+    if (s.phase === 'done' && p.phase === 'play') {
+      let won = true;
+      if (s.role === 'guest') {
+        if (s.mode === 'buzzer') won = s.board[0]?.pid === s.me && s.board[0]?.score > 0;
+        else won = s.results.length > 0 && s.score / s.results.length >= 0.6;
+      }
+      later(() => hybSfx.finish(won), 250);
+      if (won) show({ kind: 'win', ms: 2600 });
+      return;
+    }
+    if (s.phase !== 'play' || p.phase !== 'play') return;
+
+    // A new rating: whose tally went up, and with which grade.
+    const tally = (b) => b.right + b.close + b.miss;
+    const rated = s.board.find(b => { const o = p.board.find(x => x.pid === b.pid); return tally(b) > (o ? tally(o) : 0); });
+    if (rated) {
+      const o = p.board.find(x => x.pid === rated.pid) || { right: 0, close: 0 };
+      const grade = rated.right > o.right ? 'right' : rated.close > o.close ? 'close' : 'miss';
+      const mine = s.role === 'guest' && rated.pid === s.me;
+      if (mine) streak.current = grade === 'right' ? streak.current + 1 : 0;
+      hybSfx[grade](mine ? streak.current : 1);
+      show({ kind: 'grade', grade, who: mine ? null : rated.name, plus: mine ? POINTS[grade] : 0, streak: mine ? streak.current : 0, confetti: grade === 'right' && (mine || s.role === 'host') });
+    }
+    if (s.index !== p.index) {
+      if (!rated) hybSfx.skip();
+      later(() => hybSfx.card(), rated ? 450 : 120);
+    }
+    if (s.mode === 'buzzer' && s.buzz && !p.buzz) {
+      if (s.role === 'host') hybSfx.buzzIn();
+      else if (s.buzz.pid === s.me) { hybSfx.buzzMine(); show({ kind: 'buzz', ms: 900 }); } else hybSfx.lockout();
+    }
+    if (s.index === p.index && (s.hintShown || 0) > (p.hintShown || 0)) hybSfx.hint();
+  }, [s]);
+
+  if (!fx) return null;
+  return (
+    <div className="hb-fx" key={fx.id} aria-hidden="true">
+      {fx.kind === 'go' && <div className="hb-stamp hb-stamp--go"><span className="hb-stamp-label">GO!</span></div>}
+      {fx.kind === 'buzz' && <div className="hb-stamp hb-stamp--buzz"><span className="hb-stamp-icon">🔔</span><span className="hb-stamp-label">YOU’RE IN!</span></div>}
+      {fx.kind === 'grade' && (
+        <div className={`hb-stamp hb-stamp--${fx.grade}`}>
+          <span className="hb-stamp-icon">{GRADE_FX[fx.grade].icon}</span>
+          <span className="hb-stamp-label">{fx.who ? `${fx.who} · ${GRADE_FX[fx.grade].label}` : GRADE_FX[fx.grade].label}</span>
+          {fx.plus > 0 && <span className="hb-stamp-plus">+{fx.plus}</span>}
+          {fx.streak >= 2 && <span className="hb-stamp-streak">🔥 {fx.streak} in a row</span>}
+        </div>
+      )}
+      {fx.kind === 'win' && <div className="hb-stamp hb-stamp--win"><span className="hb-stamp-icon">🏆</span><span className="hb-stamp-label">VICTORY</span></div>}
+      {(fx.confetti || fx.kind === 'win') && <Confetti n={fx.kind === 'win' ? 70 : 34} />}
+    </div>
+  );
+}
+
+const CONFETTI_COLORS = ['#22d3ee', '#818cf8', '#fcd34d', '#34d399', '#f472b6', '#fb923c'];
+function Confetti({ n }) {
+  const bits = useMemo(() => Array.from({ length: n }, (_, i) => ({
+    x: (Math.random() * 2 - 1) * 46, y: -(30 + Math.random() * 45), r: Math.random() * 720 - 360,
+    d: Math.random() * 120, c: CONFETTI_COLORS[i % CONFETTI_COLORS.length], w: 6 + Math.random() * 6,
+  })), [n]);
+  return (
+    <div className="hb-confetti">
+      {bits.map((b, i) => (
+        <i key={i} style={{ '--x': `${b.x}vw`, '--y': `${b.y}vh`, '--r': `${b.r}deg`, '--c': b.c, '--w': `${b.w}px`, animationDelay: `${b.d}ms` }} />
+      ))}
     </div>
   );
 }

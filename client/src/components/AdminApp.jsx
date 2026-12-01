@@ -11930,6 +11930,9 @@ export default function AdminApp() {
         <button className={`ap-nav-btn ${tab === 'reports'       ? 'active' : ''}`} onClick={() => setTab('reports')}>
           🔍 Game Reports
         </button>
+        <button className={`ap-nav-btn ${tab === 'hybflags'      ? 'active' : ''}`} onClick={() => setTab('hybflags')}>
+          🚩 HY Blitz flags
+        </button>
         <button className={`ap-nav-btn ${tab === 'journeyeditor' ? 'active' : ''}`} onClick={() => setTab('journeyeditor')}>
           🗺️ Journey Page Editor
         </button>
@@ -11963,6 +11966,7 @@ export default function AdminApp() {
         {tab === 'announcements' && <AnnouncementsPanel />}
         {tab === 'guide'         && <GuidePanel />}
         {tab === 'reports'       && <GameReportsPanel />}
+        {tab === 'hybflags'      && <HyBlitzFlagsPanel />}
         {tab === 'medjinx'       && <MedJinxAdmin />}
         {tab === 'scanmaster'    && <ScanMasterAdmin key="scan" />}
         {tab === 'faimages'      && <ScanMasterAdmin key="fa" bank="fa" />}
@@ -12009,6 +12013,72 @@ const REPORT_EVENTS = {
   highlight:          { label: 'Selected text',           icon: '🖍️', weight: 'calm' },
   context_menu:       { label: 'Right-click menu',        icon: '🖱️', weight: 'calm' },
 };
+
+/**
+ * HY Blitz flags: cards players reported during a game (🚩), open ones first.
+ * From hy_blitz_flags (hy-blitz-flags-migration.sql); before that table exists
+ * the server lists the flags made since it last restarted.
+ */
+function HyBlitzFlagsPanel() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [show, setShow] = useState('open');
+  const load = () => apiCall('/admin/hy-blitz/flags')
+    .then(async r => { if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Could not load the flags.'); return r.json(); })
+    .then(setData)
+    .catch(e => { setData({ flags: [], reasons: {}, decks: {} }); setError(e.message); });
+  useEffect(() => { load(); }, []);
+  const resolve = async (f, resolved) => {
+    const r = await apiCall(`/admin/hy-blitz/flags/${encodeURIComponent(f.id)}/resolve`, { method: 'POST', body: JSON.stringify({ resolved }) });
+    if (!r.ok) { setError((await r.json().catch(() => ({}))).error || 'Could not update the flag.'); return; }
+    setData(d => ({ ...d, flags: d.flags.map(x => (x.id === f.id ? { ...x, resolved } : x)) }));
+  };
+  if (!data) return <div className="ap-loading">Loading flags…</div>;
+  const list = data.flags.filter(f => (show === 'all' ? true : show === 'open' ? !f.resolved : f.resolved));
+  const open = data.flags.filter(f => !f.resolved).length;
+  // Cards flagged more than once rise to the eye: count per deck + card.
+  const per = {};
+  for (const f of data.flags) if (!f.resolved) per[`${f.deck}:${f.card_id}`] = (per[`${f.deck}:${f.card_id}`] || 0) + 1;
+  return (
+    <div className="ap-panel">
+      <div className="rep-head">
+        <h2 className="ap-ann-title">🚩 HY Blitz flags</h2>
+        <span className="perm-hint">{open} open · {data.flags.length} total{data.stored === false ? ' · not saved yet: run hy-blitz-flags-migration.sql (showing flags since the last server restart)' : ''}</span>
+      </div>
+      <div style={{ display: 'flex', gap: 8, margin: '10px 0 14px' }}>
+        {[['open', 'Open'], ['done', 'Fixed'], ['all', 'All']].map(([id, label]) => (
+          <button key={id} className={show === id ? 'ap-btn-pri' : 'ap-btn-sec'} onClick={() => setShow(id)}>{label}</button>
+        ))}
+        <button className="ap-btn-sec" onClick={load}>↻ Refresh</button>
+      </div>
+      {error && <p className="ap-error">{error}</p>}
+      {!list.length && <p className="perm-hint">{show === 'open' ? 'No open flags. 🎉' : 'Nothing here.'}</p>}
+      <div style={{ display: 'grid', gap: 10 }}>
+        {list.map(f => (
+          <div key={f.id} style={{ border: '1px solid rgba(255,255,255,0.12)', borderRadius: 12, padding: '12px 14px', opacity: f.resolved ? 0.6 : 1 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', alignItems: 'baseline' }}>
+              <strong>{data.reasons?.[f.reason] || f.reason}</strong>
+              <span className="perm-hint">
+                {data.decks?.[f.deck] || f.deck} · {f.card_id}
+                {per[`${f.deck}:${f.card_id}`] > 1 && <> · <b style={{ color: '#f87171' }}>{per[`${f.deck}:${f.card_id}`]} open flags</b></>}
+                {' · '}{f.user_name || 'someone'} ({f.role}) · {new Date(f.created_at).toLocaleString()}
+              </span>
+            </div>
+            {f.topic && <div className="perm-hint" style={{ marginTop: 4 }}>{f.topic}</div>}
+            <p style={{ margin: '6px 0 2px' }}><b>Q:</b> {f.question}</p>
+            <p style={{ margin: 0, color: '#fcd34d' }}><b>A:</b> {f.answer}</p>
+            {f.note && <p style={{ margin: '6px 0 0', fontStyle: 'italic' }}>“{f.note}”</p>}
+            <div style={{ marginTop: 8 }}>
+              {f.resolved
+                ? <button className="ap-btn-sec" onClick={() => resolve(f, false)}>Reopen</button>
+                : <button className="ap-btn-pri" onClick={() => resolve(f, true)}>✓ Mark fixed</button>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function GameReportsPanel() {
   const [matches, setMatches] = useState(null);

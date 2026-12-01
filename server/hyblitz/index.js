@@ -52,12 +52,14 @@ const hashId = (prefix, text) => `${prefix}-${crypto.createHash('sha1').update(t
 // pulmonology question, already cut down to its single concept
 // (server/buzzfun/uworld/pulmonology.js). Built from that file, so a card fixed
 // there is fixed here too. Card id = the Medworld question id (PL-nnn).
+// `wrong` (the Buzz Fun card's three wrong answers) feeds the arbiter's
+// "one of these four" hint.
 const mwPulm = require('../buzzfun/uworld/pulmonology').map(r => ({
-  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
+  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 // Medworld cardiology: the same, from server/buzzfun/uworld/cardiology.js (CA-nnn).
 const mwCardio = require('../buzzfun/uworld/cardiology').map(r => ({
-  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
+  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 
@@ -137,8 +139,40 @@ function shuffle(a) {
 
 function card(room, i) {
   const r = DECKS[room.deck].rows[room.order[i]];
-  return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind, images: room.images?.[r.id] || [] };
+  return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind, wrong: r.wrong || [], images: room.images?.[r.id] || [] };
 }
+
+/**
+ * The arbiter's extra hints for a card, weakest first. The host reveals them
+ * one at a time (hyb:hint); a revealed hint is read out and also shown on the
+ * answerers' screens.
+ *   1. The answer's shape: each word's first letter and length ("M_____ w___").
+ *   2. When the card has wrong answers (Medworld decks): "one of these four".
+ */
+const seeded = (id) => { let h = 0; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return () => ((h = (h * 1103515245 + 12345) >>> 0) / 4294967296); };
+function hintsFor(c) {
+  const out = [];
+  const words = String(c.a).split(/\s+/).filter(Boolean);
+  const shape = words.map(w => w.replace(/[A-Za-z]/g, (ch, i) => {
+    const firstLetter = w.search(/[A-Za-z]/);
+    return i === firstLetter ? ch : '_';
+  })).join('  ');
+  if (/[A-Za-z]/.test(c.a)) out.push({ kind: 'shape', label: `${words.length} word${words.length === 1 ? '' : 's'}`, text: shape });
+  const wrong = (c.wrong || []).filter(Boolean);
+  if (wrong.length >= 2) {
+    const rnd = seeded(c.id);
+    const opts = [c.a, ...wrong.slice(0, 3)];
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    out.push({ kind: 'choices', label: `One of these ${opts.length}`, options: opts });
+  }
+  return out;
+}
+
+// Question flags: anyone in a game can report a card. Saved to hy_blitz_flags
+// (hy-blitz-flags-migration.sql); also kept in memory since the last restart,
+// so the admin list works before the table exists.
+const FLAG_REASONS = { wrong_answer: 'Answer is wrong', unclear: 'Question is unclear', more_answers: 'Another answer should count', typo: 'Typo or formatting', other: 'Something else' };
+const recentFlags = [];
 
 /** Load the figures for this game's cards (Medworld decks only), then show them. */
 function loadImages(io, room) {
@@ -261,8 +295,14 @@ function view(room, forHost, pl) {
   if (room.phase === 'play') {
     const c = card(room, room.i);
     v.askedAt = room.askedAt;
-    v.current = forHost || room.settings.showQuestion ? { topic: c.topic, kind: c.kind, q: c.q, images: c.images } : { topic: null, kind: null, q: null, images: [] };
+    v.current = forHost || room.settings.showQuestion ? { id: c.id, topic: c.topic, kind: c.kind, q: c.q, images: c.images } : { id: c.id, topic: null, kind: null, q: null, images: [] };
     if (forHost) { v.current.a = c.a; v.current.why = c.why; }
+    // Hints: the host sees all of them (and how many are revealed); answerers
+    // only the revealed ones.
+    const hints = hintsFor(c);
+    v.hintShown = Math.min(room.hint || 0, hints.length);
+    v.hintMax = hints.length;
+    v.hints = forHost ? hints : hints.slice(0, v.hintShown);
     if (isBuzzer(room)) {
       const b = room.buzz && byPid(room, room.buzz.pid);
       v.buzz = room.buzz ? { pid: room.buzz.pid, name: b?.name || room.buzz.name } : null;
@@ -278,11 +318,14 @@ function view(room, forHost, pl) {
     }
   }
   if (room.phase === 'done') {
-    v.results = cardResults(room).map(r => {
+    v.results = cardResults(room).map((r, k) => {
       const mine = pl ? r.attempts.filter(a => a.pid === pl.pid).pop() : null;
-      return { ...r, grade: (mine || r.attempts[r.attempts.length - 1])?.grade || null };
+      return { ...r, grade: (mine || r.attempts[r.attempts.length - 1])?.grade || null, hinted: !!room.hinted?.has(k) };
     });
   }
+  // The cards this viewer has flagged, and (host) how many flags each card has.
+  const who = forHost ? 'host' : `p${pl?.pid}`;
+  v.flagged = [...(room.flags || new Map()).entries()].filter(([, f]) => f.who === who).map(([, f]) => f.cardId);
   return v;
 }
 
@@ -363,7 +406,7 @@ function summarize(rows) {
 /** Move to the next card, or finish. */
 function advance(room) {
   room.done = room.i + 1;
-  room.buzz = null; room.out = new Set();
+  room.buzz = null; room.out = new Set(); room.hint = 0;
   if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room); } else { room.i += 1; room.askedAt = Date.now(); }
 }
 
@@ -403,6 +446,31 @@ function attach(io, opts = {}) {
         .select('deck, card_id, last_grade, last_rated_by_name').eq('user_id', uid).limit(20000);
       if (error) return res.json({ decks: summarize([]), error: 'Progress is not available yet.' });
       res.json({ decks: summarize(data || []) });
+    });
+  }
+
+  // Admin: flagged HY Blitz cards, open ones first. From hy_blitz_flags when it
+  // exists, otherwise the in-memory list since the last restart.
+  if (opts.app && opts.adminAuth) {
+    opts.app.get('/admin/hy-blitz/flags', opts.adminAuth, async (req, res) => {
+      const decks = Object.fromEntries(Object.entries(DECKS).map(([id, d]) => [id, `${d.icon} ${d.name}`]));
+      if (db) {
+        const { data, error } = await db.from('hy_blitz_flags').select('*')
+          .order('resolved', { ascending: true }).order('created_at', { ascending: false }).limit(500);
+        if (!error) return res.json({ flags: data || [], reasons: FLAG_REASONS, decks, stored: true });
+        warnOnce('flags-read', `[hy-blitz] flags not read (run hy-blitz-flags-migration.sql?): ${error.message}`);
+      }
+      res.json({ flags: recentFlags, reasons: FLAG_REASONS, decks, stored: false });
+    });
+    opts.app.post('/admin/hy-blitz/flags/:id/resolve', opts.adminAuth, async (req, res) => {
+      const id = String(req.params.id);
+      const resolved = req.body?.resolved !== false;
+      const mem = recentFlags.find(f => f.id === id);
+      if (mem) { mem.resolved = resolved; return res.json({ ok: true }); }
+      if (!db || !UUID_RE.test(id)) return res.status(404).json({ error: 'Flag not found.' });
+      const { error } = await db.from('hy_blitz_flags').update({ resolved, resolved_at: resolved ? new Date().toISOString() : null }).eq('id', id);
+      if (error) return res.status(500).json({ error: error.message });
+      res.json({ ok: true });
     });
   }
 
@@ -485,6 +553,7 @@ function attach(io, opts = {}) {
       room.mode = room.players.length >= 2 ? 'buzzer' : 'classic';
       room.everyone = new Map(room.players.map(pl => [pl.pid, { name: pl.name, userId: pl.userId }]));
       room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
+      room.hint = 0; room.hinted = new Set(); room.flags = new Map();
       room.phase = 'play'; room.askedAt = Date.now();
       room.saved = false; room.startedAt = Date.now();
       loadImages(io, room);
@@ -535,6 +604,52 @@ function attach(io, opts = {}) {
       broadcast(io, room);
     });
 
+    // The host reveals the next extra hint for the current card (either mode).
+    socket.on('hyb:hint', (p = {}) => {
+      const room = hostRoom(); if (!room || room.phase !== 'play' || p.index !== room.i) return;
+      const max = hintsFor(card(room, room.i)).length;
+      if ((room.hint || 0) >= max) return;
+      room.hint = (room.hint || 0) + 1;
+      room.hinted.add(room.i);
+      broadcast(io, room);
+    });
+
+    // Anyone in the game flags a card they have seen (the current one or an
+    // earlier one). One flag per person per card; a second one updates it.
+    socket.on('hyb:flag', (p = {}, cb) => {
+      const room = rooms.get(socket.data.hybCode);
+      if (!room || room.phase === 'lobby') return ack(cb, { ok: false, error: 'No game to flag.' });
+      const isHost = room.hostId === socket.id;
+      const pl = isHost ? null : room.players.find(x => x.id === socket.id);
+      if (!isHost && !pl) return ack(cb, { ok: false });
+      const upTo = room.phase === 'done' ? room.done : room.i + 1;
+      const k = room.order.slice(0, upTo).findIndex(ix => DECKS[room.deck].rows[ix].id === p.cardId);
+      if (k < 0) return ack(cb, { ok: false, error: 'That card is not in this game.' });
+      const reason = FLAG_REASONS[p.reason] ? p.reason : 'other';
+      const note = clean(p.note, 400);
+      const c = card(room, k);
+      const who = isHost ? 'host' : `p${pl.pid}`;
+      const name = isHost ? room.hostName : pl.name;
+      const userId = isHost ? room.hostUserId : pl.userId;
+      room.flags = room.flags || new Map();
+      room.flags.set(`${who}:${c.id}`, { who, cardId: c.id, reason });
+      const row = {
+        deck: room.deck, step: room.step, source: room.source, card_id: c.id, topic: c.topic, question: c.q, answer: c.a,
+        reason, note: note || null, role: isHost ? (isBuzzer(room) ? 'arbiter' : 'asker') : 'answerer',
+        user_id: userId && UUID_RE.test(String(userId)) ? userId : null, user_name: name, room_code: room.code,
+      };
+      recentFlags.unshift({ ...row, id: `mem-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, created_at: new Date().toISOString(), resolved: false });
+      if (recentFlags.length > 500) recentFlags.length = 500;
+      if (ctx.db) {
+        Promise.resolve(ctx.db.from('hy_blitz_flags').insert(row)).then(({ error } = {}) => {
+          if (error) warnOnce('flags', `[hy-blitz] flag not saved (run hy-blitz-flags-migration.sql?): ${error.message}`);
+        }).catch(e => warnOnce('flags', `[hy-blitz] flag save failed: ${e.message}`));
+      }
+      ack(cb, { ok: true });
+      // Only the flagger's view changes; the others are not told.
+      socket.emit('hyb:state', view(room, isHost, pl));
+    });
+
     socket.on('hyb:end', () => {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
       room.done = room.i + (room.log.some(e => e.k === room.i) ? 1 : 0);
@@ -546,7 +661,7 @@ function attach(io, opts = {}) {
     socket.on('hyb:again', () => {
       const room = hostRoom(); if (!room) return;
       room.phase = 'lobby'; room.order = []; room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
-      room.mode = 'classic';
+      room.mode = 'classic'; room.hint = 0;
       broadcast(io, room);
     });
 
@@ -585,4 +700,4 @@ function leave(io, socket) {
   broadcast(io, room);
 }
 
-module.exports = { attach, catalog, DECKS, view, rooms, summarize, MAX_PLAYERS };
+module.exports = { attach, catalog, DECKS, view, rooms, summarize, hintsFor, FLAG_REASONS, MAX_PLAYERS };
