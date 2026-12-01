@@ -520,7 +520,7 @@ export function caseLabRows(c) {
 export function labsFor(id, c) {
   // MW Concise nephrology: the panel is the case's own table (taken from the
   // MW Original stem); the old invented panels are not used.
-  if (/^uwc_(np|pl)/.test(String(id))) return caseLabRows(c);
+  if (/^uwc_(np|pl|im)/.test(String(id))) return caseLabRows(c);
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {
@@ -558,6 +558,9 @@ const EXTRA = {
   'Pleural fluid LDH': { u: 'U/L', t: 'fluid:serum ratio < 0.6' },
   'Band neutrophils': { u: '% of WBC', r: [0, 5] },
   'Lipase': { u: 'U/L', r: [0, 160] },
+  // Immunology.
+  'RBC count (female)': { u: 'million/mm3', r: [3.5, 5.5] },
+  'CH50': { u: 'U/mL', r: [42, 95] },
   'Urine nitrites': { u: '', t: 'negative' },
   'Urinalysis': { u: '', t: 'no protein, blood, cells or casts' },
   'Iron studies': { u: '', t: 'normal' },
@@ -640,7 +643,7 @@ const GROUPS = [
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
     'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine leukocyte esterase', 'Urine nitrites', 'Pleural fluid protein', 'Pleural fluid LDH', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
-  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)']],
+  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
   group,
