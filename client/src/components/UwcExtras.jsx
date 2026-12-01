@@ -3,6 +3,7 @@ import { authFetch } from '../auth';
 import { renderStem } from '../utils/renderStem';
 import { THEMES as ANKI_THEMES, FONTS, ensureFont } from './anki/ankiCore';
 import './UwcExtras.css';
+import './UwcLooks.css';
 
 /**
  * UW Concise extras, used by HydQbank only for the "uwc" bank:
@@ -12,6 +13,21 @@ import './UwcExtras.css';
  *    case was written around (its `src`, eg NP-008).
  */
 const PREFS_KEY = 'mv_uwc_prefs_v1';
+
+// Looks: whole styles (colour, type, decoration and motion together). Arcade
+// is the original game look and the only one that takes a colour theme; the
+// others are fixed palettes built for long study sessions. Picking a look also
+// picks its typeface (the Font setting can still change it afterwards).
+export const UWC_LOOKS = [
+  { id: 'arcade', label: 'Arcade', blurb: 'Glow, streak bursts, moving background', font: 'sans',
+    p: { bg: '#120b03', card: '#2a1a08', text: '#fff6e8', dim: '#d9bf98', accent: '#ffb547', accent2: '#ff7a59' } },
+  { id: 'exam', label: 'Exam', blurb: 'Clean and light, like test day', font: 'sans',
+    p: { bg: '#eef1f5', card: '#ffffff', text: '#1d2733', dim: '#6a7686', accent: '#2f5fb3', accent2: '#2f5fb3' } },
+  { id: 'night', label: 'Night focus', blurb: 'Low-glare slate for late sessions', font: 'sans',
+    p: { bg: '#0f141b', card: '#18202a', text: '#cfd7e1', dim: '#8693a3', accent: '#7fb0c9', accent2: '#c9a86a' } },
+  { id: 'paper', label: 'Paper', blurb: 'Warm sepia page with serif type', font: 'serif',
+    p: { bg: '#efe6d2', card: '#fbf6ea', text: '#2b2418', dim: '#76684f', accent: '#9a4a1f', accent2: '#2f5d7c' } },
+];
 
 // 'system' keeps each system's own colours (nephrology amber, endocrine
 // violet...); the rest are the Anki palettes.
@@ -46,6 +62,8 @@ const reducedBySystem = () => {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 };
 export const UWC_DEFAULTS = {
+  look: 'arcade',
+  confidence: true,   // ask "sure / unsure" before answering
   theme: 'system',
   font: 'sans',
   fontSize: 18,       // px, stem and explanation text
@@ -78,6 +96,7 @@ export function useUwcPrefs() {
 export function uwcScreenProps(prefs) {
   const font = (FONTS.find(f => f.id === prefs.font) || FONTS[0]).css;
   return {
+    'data-uwc-look': prefs.look,
     'data-uwc-theme': prefs.theme,
     'data-uwc-spacing': prefs.spacing,
     'data-uwc-width': prefs.width,
@@ -108,6 +127,24 @@ function Seg({ value, options, onPick, label }) {
   );
 }
 
+// A thumbnail of a look: its page, a card with stem lines, and two choices.
+function LookPreview({ p, serif }) {
+  return (
+    <span className="uwc-look-pv" aria-hidden="true" style={{ background: p.bg, fontFamily: serif ? 'Georgia, serif' : 'inherit' }}>
+      <span className="uwc-look-card" style={{ background: p.card, borderColor: `${p.dim}55` }}>
+        <i style={{ background: p.text, width: '92%' }} />
+        <i style={{ background: p.text, width: '78%' }} />
+        <i style={{ background: p.accent, width: '40%' }} />
+        <span className="uwc-look-opts">
+          <em style={{ borderColor: p.accent, background: `${p.accent}22` }} />
+          <em style={{ borderColor: `${p.dim}66` }} />
+        </span>
+      </span>
+      <span className="uwc-look-dot" style={{ background: p.accent2 }} />
+    </span>
+  );
+}
+
 function useEscape(onClose) {
   useEffect(() => {
     const k = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onClose(); } };
@@ -132,6 +169,35 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
         </div>
 
         <div className="uwc-field">
+          <span className="uwc-label">Look</span>
+          <div className="uwc-looks" role="radiogroup" aria-label="Look">
+            {UWC_LOOKS.map(l => (
+              <button
+                key={l.id}
+                type="button"
+                role="radio"
+                aria-checked={prefs.look === l.id}
+                className={`uwc-look${prefs.look === l.id ? ' is-on' : ''}`}
+                onClick={() => setPref(l.font ? { look: l.id, font: l.font } : { look: l.id })}
+              >
+                <LookPreview p={l.p} serif={l.font === 'serif'} />
+                <b>{l.label}</b>
+                <small>{l.blurb}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="uwc-field">
+          <span className="uwc-label">Study tools</span>
+          <button type="button" className={`uwc-toggle${prefs.confidence ? ' is-on' : ''}`} role="switch" aria-checked={prefs.confidence} onClick={() => setPref({ confidence: !prefs.confidence })}>
+            <span className="uwc-toggle-knob" aria-hidden="true" />
+            <span><b>Confidence check</b><small>Mark sure or unsure before you answer; results list lucky guesses and confident misses.</small></span>
+          </button>
+          <small className="uwc-hint">Also on every question: right-click or long-press a choice to cross it out, and 🖍 Highlight to mark the stem.</small>
+        </div>
+
+        {prefs.look === 'arcade' && <div className="uwc-field">
           <span className="uwc-label">Colour theme</span>
           <div className="uwc-themes">
             {UWC_THEMES.map(t => (
@@ -147,7 +213,7 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
               </button>
             ))}
           </div>
-        </div>
+        </div>}
 
         <div className="uwc-field">
           <span className="uwc-label">Font</span>
