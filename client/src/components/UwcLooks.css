@@ -159,25 +159,35 @@
 .uwc-exp-sec p { margin: 0; }
 .uwc-exp-sec--bottom { border-left: 3px solid var(--hq-cyan); }
 .uwc-exp-sec--bottom p { font-size: calc(var(--uwc-size, 18px) * 0.98); color: var(--hq-text); }
-.uwc-exp-clues { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: clue; }
-.uwc-exp-clues li { display: grid; gap: 2px; padding-left: 30px; position: relative; counter-increment: clue; }
-.uwc-exp-clues li::before {
-  content: counter(clue); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; font-family: inherit;
-  background: rgba(var(--hq-cyan-rgb), 0.16); color: var(--hq-cyan);
-}
-.uwc-exp-clues b { color: var(--hq-text); font-weight: 700; }
 .uwc-exp-nots { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .uwc-exp-nots li { display: flex; gap: 10px; align-items: flex-start; }
-.uwc-exp-nots li > div { display: grid; gap: 2px; }
+.uwc-exp-nots li > div { display: grid; gap: 4px; }
 .uwc-exp-nots b { color: var(--hq-text); font-weight: 700; }
 .uwc-exp-nots em { font-style: normal; color: var(--hq-bad); font-weight: 700; }
 .uwc-exp-nots li.is-pick { padding: 8px 10px; margin: -8px -10px; border-radius: 10px; background: rgba(200, 50, 63, 0.07); }
 .uwc-exp-l { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--hq-track); color: var(--hq-dim); font-size: 0.78rem; font-weight: 800; margin-top: 1px; }
 .uwc-exp-sec--hy { background: rgba(200, 150, 40, 0.07); border-color: rgba(200, 150, 40, 0.3); }
 .uwc-exp-sec--hy h4 span { color: var(--hq-gold); }
-.uwc-exp-sec--hy ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
-.uwc-exp-sec--hy li::marker { color: var(--hq-gold); }
+.uwc-exp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.uwc-exp-lines li { position: relative; padding-left: 18px; }
+.uwc-exp-lines li::before { content: ''; position: absolute; left: 2px; top: 0.7em; width: 7px; height: 7px; border-radius: 50%; background: var(--hq-cyan); }
+.uwc-exp-sec--bottom .uwc-exp-lines li { font-size: calc(var(--uwc-size, 18px) * 0.98); color: var(--hq-text); }
+.uwc-exp-sec--bottom .uwc-exp-lines li:first-child { font-weight: 700; }
+.uwc-recall-count { margin-left: auto; font-style: normal; letter-spacing: 0.04em; color: var(--hq-gold); }
+.uwc-recall-all { border: 1px solid rgba(200, 150, 40, 0.45); background: none; color: var(--hq-gold); border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 0.7rem; cursor: pointer; }
+.uwc-recall-tip { margin: -4px 0 10px !important; font-size: 0.82rem !important; color: var(--hq-dim) !important; }
+.uwc-recall { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: rc; }
+.uwc-recall li { counter-increment: rc; position: relative; padding-left: 32px; }
+.uwc-recall li::before { content: counter(rc); position: absolute; left: 0; top: 10px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(200, 150, 40, 0.18); color: var(--hq-gold); font-size: 0.75rem; font-weight: 800; }
+.uwc-recall li.is-plain { padding-top: 10px; }
+.uwc-recall-card { display: grid; gap: 4px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px dashed rgba(200, 150, 40, 0.5); background: rgba(200, 150, 40, 0.06); color: var(--hq-text); font: inherit; cursor: pointer; transition: background 0.15s; }
+.uwc-recall-card:hover:not(:disabled) { background: rgba(200, 150, 40, 0.13); }
+.uwc-recall li.is-open .uwc-recall-card { border-style: solid; border-color: rgba(200, 150, 40, 0.3); cursor: default; }
+.uwc-recall-card b { font-family: var(--uwc-font); font-size: calc(var(--uwc-size, 18px) * 0.9); color: var(--hq-text); }
+.uwc-recall-hint { font-size: 0.8rem; font-weight: 700; color: var(--hq-gold); }
+.uwc-recall-body, .uwc-exp-nots li > div { font-family: var(--uwc-font); }
+.uwc-recall-body { display: grid; gap: 4px; font-size: calc(var(--uwc-size, 18px) * 0.9); line-height: var(--uwc-lh, 1.6); color: var(--hq-text-2); }
+.uwc-recall-card:disabled { opacity: 1; }
 
 /* ── Results by confidence ─────────────────────────────────────────────── */
 .uwc-calib { max-width: 520px; margin: 0 auto 18px; padding: 14px 16px; border-radius: 16px; text-align: left; border: 1px solid var(--hq-line); background: rgba(var(--hq-card-rgb), 0.9); }

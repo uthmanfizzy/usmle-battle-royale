@@ -619,26 +619,33 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
 }
 
 /**
- * MW Concise explanation in four parts: the bottom line, why the case fits
- * (each highlighted clue with its reason), why each other choice is out, and
- * the high-yield points.
+ * MW Concise explanation: the answer explained (one sentence per line), why
+ * each other choice is out, and "Lock it in": the high-yield points as recall
+ * cards. A point written "Key: detail" shows the key and hides the detail
+ * until tapped, so the student tries to recall it first. The stem's own clues
+ * are explained by tapping them in the question, not repeated here.
  */
-function StructuredExp({ x, stem, notes, hy, rows, pick, showLabel }) {
-  const clues = [...String(stem).matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]).filter(k => notes?.[k]);
+const sentences = (t) => String(t || '').split(/(?<=[a-z0-9)%\]][.!?])\s+(?=[A-Z0-9"(])/).map(v => v.trim()).filter(Boolean);
+function recallOf(h) {
+  const m = /^([^:]{3,70}):\s+(.+)$/.exec(h);
+  return m ? { key: m[1], body: m[2][0].toUpperCase() + m[2].slice(1) } : { key: null, body: h };
+}
+
+function StructuredExp({ x, hy, rows, pick, showLabel }) {
+  const cards = hy.map(recallOf);
+  const hidden = cards.filter(cd => cd.key).length;
+  const [shown, setShown] = useState(() => new Set());
+  const flip = (i) => { setShown(prev => { const n = new Set(prev); n.add(i); return n; }); hydSfx.tap(); };
+  const revealAll = () => setShown(new Set(cards.map((_, i) => i)));
+  const recalled = cards.filter((cd, i) => cd.key && shown.has(i)).length;
   return (
     <div className="uwc-exp">
       {x && (
         <section className="uwc-exp-sec uwc-exp-sec--bottom">
-          <h4><span aria-hidden="true">◆</span> Bottom line</h4>
-          <p>{x}</p>
-        </section>
-      )}
-      {clues.length > 0 && (
-        <section className="uwc-exp-sec">
-          <h4><span aria-hidden="true">🔎</span> Why it fits</h4>
-          <ol className="uwc-exp-clues">
-            {clues.map(k => <li key={k}><b>{k}</b><span>{notes[k]}</span></li>)}
-          </ol>
+          <h4><span aria-hidden="true">◆</span> The answer, explained</h4>
+          <ul className="uwc-exp-lines">
+            {sentences(x).map((l, i) => <li key={i}>{l}</li>)}
+          </ul>
         </section>
       )}
       {rows.length > 0 && (
@@ -650,17 +657,36 @@ function StructuredExp({ x, stem, notes, hy, rows, pick, showLabel }) {
                 <span className="uwc-exp-l">{o.letter}</span>
                 <div>
                   <b>{showLabel(o)}{o.key === pick && <em> · your answer</em>}</b>
-                  <span>{o.why}</span>
+                  {sentences(o.why).map((l, i) => <span key={i}>{l}</span>)}
                 </div>
               </li>
             ))}
           </ul>
         </section>
       )}
-      {hy.length > 0 && (
+      {cards.length > 0 && (
         <section className="uwc-exp-sec uwc-exp-sec--hy">
-          <h4><span aria-hidden="true">★</span> High-yield</h4>
-          <ul>{hy.map(h => <li key={h}>{h}</li>)}</ul>
+          <h4>
+            <span aria-hidden="true">🧠</span> Lock it in
+            {hidden > 0 && <em className="uwc-recall-count">{recalled}/{hidden} recalled</em>}
+            {hidden > 0 && recalled < hidden && <button type="button" className="uwc-recall-all" onClick={revealAll}>Show all</button>}
+          </h4>
+          {hidden > 0 && recalled === 0 && <p className="uwc-recall-tip">Say the answer to yourself, then tap to check.</p>}
+          <ol className="uwc-recall">
+            {cards.map((cd, i) => {
+              const open = !cd.key || shown.has(i);
+              const body = <span className="uwc-recall-body">{sentences(cd.body).map((l, j) => <span key={j}>{l}</span>)}</span>;
+              if (!cd.key) return <li key={i} className="is-plain">{body}</li>;
+              return (
+                <li key={i} className={open ? 'is-open' : ''}>
+                  <button type="button" className="uwc-recall-card" onClick={() => flip(i)} disabled={open} aria-expanded={open}>
+                    <b>{cd.key}</b>
+                    {open ? body : <span className="uwc-recall-hint">Tap to check yourself</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
         </section>
       )}
     </div>
@@ -1180,8 +1206,6 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             ) : tools ? (
               <StructuredExp
                 x={q?.x}
-                stem={q?.s || ''}
-                notes={q?.w}
                 hy={q?.hy || []}
                 rows={choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
                 pick={pick}
