@@ -279,3 +279,11 @@
   .hb-confetti { display: none; }
   .hb-stamp { animation: hb-fade 0.2s ease-out both !important; }
 }
+
+/* The question each card asks, under the clue. */
+.hb-ask {
+  margin: 14px auto 0; max-width: 46ch; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.4); background: rgba(252, 211, 77, 0.1);
+  color: #fde68a; font-size: clamp(0.95rem, 2.6vw, 1.15rem); font-weight: 700; line-height: 1.35;
+  text-align: center; width: fit-content;
+}

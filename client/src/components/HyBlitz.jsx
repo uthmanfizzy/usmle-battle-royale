@@ -490,6 +490,7 @@ function QuestionCard({ s, big = false }) {
     <div className="hb-qcard" key={s.index}>
       <span className="hb-qcard-n" aria-hidden="true">#{s.index + 1}</span>
       <h1 className={`hb-q${big ? ' hb-q--big' : ''}`}>{s.current.q}</h1>
+      {s.current.ask && <p className="hb-ask"><span aria-hidden="true">❓</span> {s.current.ask}</p>}
     </div>
   );
 }

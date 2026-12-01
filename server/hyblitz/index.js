@@ -56,16 +56,21 @@ const hashId = (prefix, text) => `${prefix}-${crypto.createHash('sha1').update(t
 // there is fixed here too. Card id = the Medworld question id (PL-nnn).
 // `wrong` (the Buzz Fun card's three wrong answers) feeds the arbiter's
 // "one of these four" hint.
+// The question each Medworld card asks (server/hyblitz/asks), shown under the
+// clue so the answerer knows exactly what is wanted. check.js requires one per card.
+const ASKS = {
+  ...require('./asks/pulmonology'), ...require('./asks/cardiology1'), ...require('./asks/cardiology2'), ...require('./asks/immunology'),
+};
 const mwPulm = require('../buzzfun/uworld/pulmonology').map(r => ({
-  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
+  id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 // Medworld cardiology: the same, from server/buzzfun/uworld/cardiology.js (CA-nnn).
 const mwCardio = require('../buzzfun/uworld/cardiology').map(r => ({
-  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
+  id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 // Medworld immunology: the same, from server/buzzfun/uworld/immunology.js (IM-nnn).
 const mwImmuno = require('../buzzfun/uworld/immunology').map(r => ({
-  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
+  id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 
@@ -147,7 +152,7 @@ function shuffle(a) {
 
 function card(room, i) {
   const r = DECKS[room.deck].rows[room.order[i]];
-  return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind, wrong: r.wrong || [], images: room.images?.[r.id] || [] };
+  return { id: r.id, topic: r.topic, q: r.q, ask: r.ask || '', a: r.a, why: r.why, kind: r.kind, wrong: r.wrong || [], images: room.images?.[r.id] || [] };
 }
 
 /**
@@ -303,7 +308,7 @@ function view(room, forHost, pl) {
   if (room.phase === 'play') {
     const c = card(room, room.i);
     v.askedAt = room.askedAt;
-    v.current = forHost || room.settings.showQuestion ? { id: c.id, topic: c.topic, kind: c.kind, q: c.q, images: c.images } : { id: c.id, topic: null, kind: null, q: null, images: [] };
+    v.current = forHost || room.settings.showQuestion ? { id: c.id, topic: c.topic, kind: c.kind, q: c.q, ask: c.ask, images: c.images } : { id: c.id, topic: null, kind: null, q: null, ask: null, images: [] };
     if (forHost) { v.current.a = c.a; v.current.why = c.why; }
     // Hints: the host sees all of them (and how many are revealed); answerers
     // only the revealed ones.
