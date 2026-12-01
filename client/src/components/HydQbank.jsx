@@ -13,6 +13,7 @@ import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../hyd/endo/endoCases';
 import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
 import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCases';
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
+import { RP_CASES, RP_BY_ID, RP_CHAPTERS } from '../hyd/pharm/psych';
 import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
 import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../hyd/uwc/nephro';
 import { UWC_ENDO_CASES, UWC_ENDO_BY_ID, UWC_ENDO_CHAPTERS } from '../hyd/uwc/endo';
@@ -89,8 +90,8 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
 const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology' };
 
@@ -135,6 +136,19 @@ export const BANKS = {
     kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
     blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',
     ask: 'Which process best explains this?',
+  },
+  pharm: {
+    mode: 'hy_pharmacology', label: 'HY Pharmacology', theme: 'hq-screen--pharm',
+    seenKey: 'mv_hyph_qb_seen', setupKey: 'mv_hyph_qb_setup',
+    subjects: [
+      { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
+    ],
+    data: {
+      psych: { cases: RP_CASES, chapters: RP_CHAPTERS },
+    },
+    kicker: 'HY Pharmacology · Qbank', h1: ['Name the ', 'drug', '.'],
+    blurb: 'Uses, mechanisms, side effects, interactions and antidotes, against the clock. Tap the drug, then tap the clues to see why.',
+    ask: 'Which drug?',
   },
   // UW Concise: original short cases on the concepts the UW nephrology (and
   // later other) questions test. Each case carries its own answer choices

@@ -393,6 +393,35 @@
   --hq-violet-rgb: 255, 170, 110;
 }
 
+/* ── HY Pharmacology: same layout, "pharmacy" colours ───────────────────
+   Deep bottle-green glass, mint as the lead accent, capsule amber second.
+   Only the tokens change. */
+.hq-screen--pharm {
+  --hq-bg: #04120c;
+  --hq-card: #0b2419;
+  --hq-card-2: #0f2d20;
+  --hq-line: rgba(120, 240, 180, 0.17);
+  --hq-text: #eefff6;
+  --hq-dim: #9fcfb6;
+  --hq-cyan: #3ee08f;
+  --hq-cyan-2: #ffc857;
+  --hq-pink: #ffc857;
+  --hq-gold: #ffd76e;
+  --hq-violet: #22b37a;
+  --hq-deep: #071a11;
+  --hq-track: #13362a;
+  --hq-knob: #1a4434;
+  --hq-pop: #0f3022;
+  --hq-on-cyan: #032014;
+  --hq-text-2: #dcfbea;
+  --hq-bg-rgb: 4, 18, 12;
+  --hq-card-rgb: 11, 36, 25;
+  --hq-deep-rgb: 7, 26, 17;
+  --hq-cyan-rgb: 62, 224, 143;
+  --hq-pink-rgb: 255, 200, 87;
+  --hq-violet-rgb: 255, 200, 87;
+}
+
 /* ── UW Concise ─────────────────────────────────────────────────────────
    Each system gets its own colours (nephro amber now; cardio red, pulm sky
    and so on as they open). Same tokens as the HY themes above. */

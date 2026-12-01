@@ -14310,6 +14310,7 @@ const FA_STUDY_MODES = {
   tower: { perItem: 90 },                        // a timed floor question and its explanation
   hy_diseases: { perItem: 120 },                 // HY Diseases Qbank: 40 s to answer + 30 s explanation + clue pop-ups
   hy_pathology: { perItem: 120 },                // HY Pathology Qbank: same machine as HY Diseases
+  hy_pharmacology: { perItem: 120 },             // HY Pharmacology Qbank: same machine as HY Diseases
   uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.

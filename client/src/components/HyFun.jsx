@@ -5,7 +5,7 @@ import './HyFun.css';
 /**
  * HY Fun: Story Mode's hub for the quick high-yield Qbanks. Each tile opens
  * its own bank: HY Diseases (the subjects' disease cases), HY Pathology (the
- * same Qbank in its own colours) and HY Pharmacology (coming).
+ * same Qbank in its own colours) and HY Pharmacology (name the drug).
  *
  * HY Diseases 2 is the advanced sequel: atypical and multi-step presentations
  * of the same diseases. It is meant to unlock once a player completes HY
@@ -27,8 +27,8 @@ const TILES = [
     sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry and Renal.',
   },
   {
-    id: 'pharm', icon: '💊', name: 'HY Pharmacology', tone: 'pharm', soon: true,
-    sub: 'Mechanisms, side effects and antidotes, the same quick-fire way.',
+    id: 'pharm', href: '/hy-pharmacology', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
+    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry is open.',
   },
 ];
 

@@ -37,6 +37,7 @@ export const MINIGAME_LABELS = {
   onco_atlas: 'Onco Atlas',
   hy_diseases: 'HY Diseases',
   hy_pathology: 'HY Pathology',
+  hy_pharmacology: 'HY Pharmacology',
   uw_concise: 'MW Concise',
 };
 
