@@ -6,11 +6,21 @@ import './HyFun.css';
  * HY Fun: Story Mode's hub for the quick high-yield Qbanks. Each tile opens
  * its own bank: HY Diseases (the subjects' disease cases), HY Pathology (the
  * same Qbank in its own colours) and HY Pharmacology (coming).
+ *
+ * HY Diseases 2 is the advanced sequel: atypical and multi-step presentations
+ * of the same diseases. It is meant to unlock once a player completes HY
+ * Diseases, and stays locked for everyone until it is built (`locked` below;
+ * when it opens, swap that for a check of HY Diseases completion).
  */
 const TILES = [
   {
     id: 'diseases', href: '/hy-diseases', icon: '🩺', name: 'HY Diseases', tone: 'diseases',
     sub: 'Fast disease cases, system by system: tap the diagnosis, learn why, beat the clock.',
+  },
+  {
+    id: 'diseases2', icon: '🧬', name: 'HY Diseases 2', tone: 'diseases2', locked: true,
+    lockNote: 'Complete HY Diseases to unlock.',
+    sub: 'The advanced round: atypical, layered presentations that make you work for the diagnosis.',
   },
   {
     id: 'patho', href: '/hy-pathology', icon: '🔬', name: 'HY Pathology', tone: 'patho',
@@ -40,12 +50,13 @@ export default function HyFun({ onExit }) {
         </header>
 
         <div className="hf-tiles">
-          {TILES.map((t, i) => (t.soon ? (
-            <div key={t.id} className={`hf-tile hf-tile--${t.tone} is-soon`} style={{ '--i': i }} aria-disabled="true">
+          {TILES.map((t, i) => (t.soon || t.locked ? (
+            <div key={t.id} className={`hf-tile hf-tile--${t.tone} is-soon${t.locked ? ' is-locked' : ''}`} style={{ '--i': i }} aria-disabled="true">
               <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
               <span className="hf-tile-body">
-                <span className="hf-tile-name">{t.name} <span className="hf-soon">🔒 Soon</span></span>
+                <span className="hf-tile-name">{t.name} <span className="hf-soon">🔒 {t.locked ? 'Locked' : 'Soon'}</span></span>
                 <span className="hf-tile-sub">{t.sub}</span>
+                {t.lockNote && <span className="hf-lock-note">{t.lockNote}</span>}
               </span>
             </div>
           ) : (

@@ -27,3 +27,7 @@
   .hf-tile-icon { width: 48px; height: 48px; font-size: 1.6rem; }
   .hf-spacer { width: 0; }
 }
+
+/* HY Diseases 2 — the locked advanced sequel (unlocks after HY Diseases). */
+.hf-tile--diseases2 { --a: 94, 234, 212; --b: 129, 140, 248; background: linear-gradient(135deg, rgba(var(--a), 0.16), rgba(var(--b), 0.16)), rgba(14, 22, 42, 0.95); }
+.hf-lock-note { display: block; margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: rgb(var(--a)); }

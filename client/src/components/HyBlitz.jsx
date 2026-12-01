@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import socket from '../socket';
-import { getCachedUser, getGuestName, setGuestName } from '../auth';
+import { authFetch, getCachedUser, getGuestName, getToken, setGuestName } from '../auth';
 import './HyBlitz.css';
 
 /**
@@ -12,6 +12,9 @@ import './HyBlitz.css';
  *
  * Step comes from ?step=1|2 (Story Mode's exam bar); ?join=CODE opens straight
  * into the join box with the code filled in.
+ *
+ * Finished games are saved on the server (hy_blitz_games); a signed-in player
+ * sees their recent games on the home screen.
  */
 
 const GRADE = {
@@ -50,6 +53,14 @@ export default function HyBlitz() {
   const [error, setError] = useState('');
   const [closed, setClosed] = useState('');
   const [connected, setConnected] = useState(socket.connected);
+  const [history, setHistory] = useState([]);
+
+  // Recent saved games, refreshed whenever the player is back on the home screen.
+  useEffect(() => {
+    if (state || !getToken()) return;
+    authFetch('/api/hy-blitz/history').then(r => (r.ok ? r.json() : { games: [] }))
+      .then(d => setHistory(d.games || [])).catch(() => {});
+  }, [state]);
 
   useEffect(() => {
     const onConnect = () => {
@@ -176,6 +187,21 @@ export default function HyBlitz() {
         </div>
         {error && <p className="hb-error" role="alert">{error}</p>}
       </section>
+
+      {history.length > 0 && (
+        <section className="hb-panel">
+          <h2 className="hb-h2">Your recent games</h2>
+          <ul className="hb-history">
+            {history.map(g => (
+              <li key={g.id}>
+                <span className="hb-hist-deck">{g.deckName}</span>
+                <span className="hb-hist-who">{g.role === 'host' ? `You asked ${g.guest_name || 'a friend'}` : `${g.host_name} asked you`}</span>
+                <span className="hb-hist-score">{Math.round((Number(g.score) / Math.max(1, g.answered)) * 100)}% <small>{g.got_it}✓ {g.close}~ {g.missed}✗</small></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
@@ -294,11 +320,12 @@ function HostPlay({ s }) {
         <Progress s={s} />
         <Timer s={s} />
       </div>
-      <p className="hb-eyebrow">{s.current.topic} · asking {s.guestName}</p>
+      <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic} · asking {s.guestName}</p>
       <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
       <div className="hb-answer">
         <span className="hb-answer-label">Answer</span>
         <p>{s.current.a}</p>
+        {s.current.why && <p className="hb-why">{s.current.why}</p>}
       </div>
       <div className="hb-rate">
         {Object.entries(GRADE).map(([g, d]) => (
@@ -327,7 +354,7 @@ function GuestPlay({ s }) {
       </div>
       {s.current.q ? (
         <>
-          <p className="hb-eyebrow">{s.current.topic}</p>
+          <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
           <h1 className="hb-q hb-q--big" key={s.index}>{s.current.q}</h1>
           <p className="hb-say">Say your answer out loud</p>
         </>

@@ -236,3 +236,12 @@
   .hb-rate-btn { padding: 14px 4px; font-size: 14px; }
   .hb-players { grid-template-columns: 1fr; }
 }
+
+/* The asker's "why" line under the answer, and the saved-games list. */
+.hb-why { margin: 8px 0 0 !important; font-size: 14px !important; font-weight: 400 !important; color: var(--ink-2) !important; line-height: 1.45; }
+.hb-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hb-history li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); font-size: 14px; }
+.hb-hist-deck { font-weight: 700; }
+.hb-hist-who { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-hist-score { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+.hb-hist-score small { color: var(--ink-3); font-weight: 600; margin-left: 4px; }
