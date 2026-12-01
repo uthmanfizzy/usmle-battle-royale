@@ -39,7 +39,9 @@
  * server takes the first buzz it receives and locks the others out. The
  * arbiter rates that player (saved to THEIR progress, scored for them). After
  * Close or Missed that player is out for the card and the rest may buzz to
- * steal; Got it, everyone out, or the arbiter's "Next card" moves on. Each
+ * steal; Got it, everyone out, or the arbiter's "Next card" moves on. The
+ * arbiter's "Buzz again" reopens the card: it drops an unrated buzz (say, an
+ * accidental one) and lets everyone buzz again, including players already out. Each
  * answerer's game is saved as its own hy_blitz_games row.
  */
 
@@ -61,11 +63,16 @@ const mwPulm = require('../buzzfun/uworld/pulmonology').map(r => ({
 const mwCardio = require('../buzzfun/uworld/cardiology').map(r => ({
   id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
+// Medworld immunology: the same, from server/buzzfun/uworld/immunology.js (IM-nnn).
+const mwImmuno = require('../buzzfun/uworld/immunology').map(r => ({
+  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
+}));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 
 const DECKS = {
   mw_pulm: { name: 'Pulmonology', icon: '🫁', rows: mwPulm },
   mw_cardio: { name: 'Cardiology', icon: '❤️', rows: mwCardio },
+  mw_immuno: { name: 'Immunology', icon: '🛡️', rows: mwImmuno },
   ic_ob: { name: 'Obstetrics', icon: '🤰', rows: icOb },
 };
 
@@ -76,6 +83,7 @@ const CATALOG = {
       decks: [
         { id: 'mw_pulm' },
         { id: 'mw_cardio' },
+        { id: 'mw_immuno' },
         { id: 'mw_renal', name: 'Nephrology', icon: '💧', soon: true },
         { id: 'mw_endo', name: 'Endocrinology', icon: '🦋', soon: true },
       ],
@@ -307,6 +315,7 @@ function view(room, forHost, pl) {
       const b = room.buzz && byPid(room, room.buzz.pid);
       v.buzz = room.buzz ? { pid: room.buzz.pid, name: b?.name || room.buzz.name } : null;
       v.out = [...room.out];
+      v.reopened = room.reopened || 0;
       v.attempts = room.log.filter(e => e.k === room.i).map(e => ({ pid: e.pid, name: e.name, grade: e.grade }));
     }
     const lastK = room.i - 1;
@@ -593,6 +602,15 @@ function attach(io, opts = {}) {
       const left = room.players.filter(x => !room.out.has(x.pid));
       if (p.grade === 'right' || !left.length) advance(room);
       else room.askedAt = Date.now(); // a fresh countdown for the steal
+      broadcast(io, room);
+    });
+
+    // Buzzer mode: the arbiter reopens the current card for everyone (no rating given).
+    socket.on('hyb:rebuzz', (p = {}) => {
+      const room = hostRoom(); if (!room || room.phase !== 'play' || !isBuzzer(room)) return;
+      if (p.index !== room.i) return;
+      room.buzz = null; room.out = new Set(); room.askedAt = Date.now();
+      room.reopened = (room.reopened || 0) + 1;
       broadcast(io, room);
     });
 

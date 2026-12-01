@@ -27,7 +27,8 @@ import './HyBlitzFx.css';
  * Buzzer mode: with two or more friends in the lobby the host is the arbiter.
  * The friends race to buzz (button or Space); the server takes the first buzz
  * and the arbiter rates that player, which saves to THEIR progress. After
- * Close or Missed the others may buzz to steal; "Next card" moves on.
+ * Close or Missed the others may buzz to steal; "Next card" moves on, and
+ * "Buzz again" reopens the card for everyone (it drops an unrated buzz).
  *
  * Extra hints: the host (asker or arbiter) can reveal up to two hints per card
  * (💡 or H): the answer's shape, then "one of these four" on Medworld decks.
@@ -701,6 +702,7 @@ function ArbiterPlay({ s }) {
       const g = Object.keys(GRADE).find(k => GRADE[k].key === e.key);
       if (g && cur.buzz) socket.emit('hyb:rate', { grade: g, index: cur.index, pid: cur.buzz.pid });
       else if (e.key === 'n' || e.key === 'N') socket.emit('hyb:next', { index: cur.index });
+      else if ((e.key === 'b' || e.key === 'B') && (cur.buzz || cur.out.length)) socket.emit('hyb:rebuzz', { index: cur.index });
       else if (e.key === 'h' || e.key === 'H') socket.emit('hyb:hint', { index: cur.index });
     };
     window.addEventListener('keydown', onKey);
@@ -758,6 +760,7 @@ function ArbiterPlay({ s }) {
           <input type="checkbox" checked={s.settings.showQuestion} onChange={(e) => socket.emit('hyb:settings', { showQuestion: e.target.checked })} />
           Players see the question
         </label>
+        <button className="hb-link" disabled={!s.buzz && !s.out.length} title="Drop the current buzz and let everyone buzz again" onClick={() => socket.emit('hyb:rebuzz', { index: s.index })}>Buzz again <kbd>B</kbd></button>
         <button className="hb-link" onClick={() => socket.emit('hyb:next', { index: s.index })}>Next card <kbd>N</kbd></button>
         <button className="hb-link" onClick={() => socket.emit('hyb:end')}>End now</button>
       </div>
@@ -781,7 +784,17 @@ function BuzzPlay({ s }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
-  const status = mine ? 'You buzzed first! Answer out loud.'
+  const [flash, setFlash] = useState(false);
+  const seenReopen = useRef(s.reopened);
+  useEffect(() => {
+    if (s.reopened === seenReopen.current) return undefined;
+    seenReopen.current = s.reopened;
+    setFlash(true);
+    const t = setTimeout(() => setFlash(false), 1800);
+    return () => clearTimeout(t);
+  }, [s.reopened]);
+  const status = flash && can ? 'Buzzers open again! Buzz if you know it.'
+    : mine ? 'You buzzed first! Answer out loud.'
     : s.buzz ? `${s.buzz.name} buzzed first…`
       : out ? 'You are out for this card.'
         : s.attempts.length ? 'Steal! Buzz if you know it.' : 'Buzz when you know it';
