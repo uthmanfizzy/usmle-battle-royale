@@ -190,7 +190,7 @@ export default [
       'Collecting duct': 'K+-sparing drugs act there.',
       'Glomerulus': 'No diuretic acts on the glomerulus.',
     },
-    x: 'She has acute angle-closure glaucoma and was given acetazolamide. It blocks carbonic anhydrase in the proximal tubule. Without it the tubule cannot reclaim filtered bicarbonate, so bicarbonate spills out and the urine turns alkaline.',
+    x: 'He has acute angle-closure glaucoma and was given acetazolamide. It blocks carbonic anhydrase in the proximal tubule. Without it the tubule cannot reclaim filtered bicarbonate, so bicarbonate spills out and the urine turns alkaline.',
     hy: ['Site of acetazolamide: proximal tubule.', 'Acid-base effect: normal anion gap metabolic acidosis.', 'Uses: glaucoma, altitude sickness, idiopathic intracranial hypertension.', 'Stone risk: calcium phosphate, because the urine is alkaline.'],
   },
   {
