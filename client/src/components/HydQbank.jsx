@@ -551,7 +551,7 @@ function addMark(marks, s, e) {
  * The stem. Before answering, highlighted clues are just bold. After, each
  * is a button that opens a small pop-up beside it saying why it happens.
  */
-function Stem({ text, notes, live, open, setOpen, stemRef, marking = false }) {
+function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plain = false }) {
   const wrapRef = useRef(null);
   const btnRefs = useRef({});
   const [pos, setPos] = useState(null);
@@ -586,6 +586,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false }) {
       <p className={`hq-stem${live ? ' is-live' : ''}${marking ? ' is-marking' : ''}`} ref={stemRef}>
         {parts.map((p, i) => {
           if (i % 2 === 0) return p;
+          if (plain && !live) return p;   // MW Concise: no bold clues until Hints
           if (!live || !notes?.[p]) return <strong key={i}>{p}</strong>;
           return (
             // A span, not a <button>: a button cannot wrap across lines.
@@ -880,6 +881,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const askConf = !!tools?.confidence;
   const hlOk = !!tools && canHighlight();
   const [marking, setMarking] = useState(false);
+  // MW Concise: the stem's bold clues stay plain until the student asks for hints.
+  const hintsOk = !!bank.extras;
+  const [hints, setHints] = useState(false);
   const [marks, setMarks] = useState([]);           // [{ s, e }] offsets into the stem text
   const stemRef = useRef(null);
   const press = useRef({ t: null, fired: false });
@@ -1082,11 +1086,16 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 🖍 {marking ? 'Highlighting' : 'Highlight'}
               </button>
             )}
+            {hintsOk && !done && (
+              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { setHints(v => !v); hydSfx.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
+                💡 Hints
+              </button>
+            )}
             {hlOk && marks.length > 0 && (
               <button type="button" className="uwc-mark-clear" onClick={() => setMarks([])} title="Remove all your marks">Clear marks</button>
             )}
           </div>
-          <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} />
+          <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && String(c.id).startsWith('uwc_np') && <UwcFigures images={c.orig.images} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
