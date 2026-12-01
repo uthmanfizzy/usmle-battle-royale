@@ -77,6 +77,25 @@ const SYSTEMS = [
     ],
   },
   {
+    id: 'ob', name: 'Obstetrics', icon: '🤰', pages: [391, 460],
+    sections: [
+      ['Physiology & Prenatal Care', './ob/physiology'],
+      ['Rh, ABO & Hydrops', './ob/rh'],
+      ['Amniotic Fluid & Dating', './ob/fluid'],
+      ['Fetal Surveillance & Heart Rate', './ob/surveillance'],
+      ['Prenatal Screening', './ob/screening'],
+      ['Infections in Pregnancy', './ob/infections'],
+      ['Growth Restriction, Twins & Demise', './ob/growth'],
+      ['Hypertension & Preeclampsia', './ob/hypertension'],
+      ['Diabetes & Medical Disease', './ob/diabetes'],
+      ['Preterm Labor', './ob/preterm'],
+      ['Labor & Delivery', './ob/labor'],
+      ['Bleeding, PROM & Infection', './ob/bleeding'],
+      ['Early Pregnancy Loss & Vomiting', './ob/early'],
+      ['Postpartum', './ob/postpartum'],
+    ],
+  },
+  {
     id: 'psych', name: 'Psychiatry', icon: '💭', pages: [934, 998],
     sections: [
       ['Defenses, Delirium & Amnesia', './psych/delirium'],

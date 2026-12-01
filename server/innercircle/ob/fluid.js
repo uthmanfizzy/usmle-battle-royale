@@ -1,0 +1,43 @@
+'use strict';
+
+// Inner Circle · Obstetrics · Amniotic fluid and gestational age (notes pp. 399-400).
+// Row: [topic, page, stem, [correct, wrong x4], explanation, take-home, extras?]
+
+module.exports = [
+  ['Polyhydramnios', 399,
+    "A 29-year-old woman at 32 weeks has an amniotic fluid index of 30 cm. Ultrasound shows a fetal 'double bubble' sign. What is the most likely cause of the excess fluid?",
+    ['Impaired fetal swallowing', 'Bilateral renal agenesis', 'Uteroplacental insufficiency', 'Rupture of membranes', 'Maternal NSAID use'],
+    "==Polyhydramnios (AFI of 24 cm or more, or deepest pocket over 8 cm) arises from GI obstruction such as esophageal or duodenal atresia, anencephaly, multiple gestation, congenital infection and diabetes==. It risks malpresentation, cord prolapse, preterm labor and PPROM.",
+    "Polyhydramnios: fetal can't swallow (atresia, anencephaly) or diabetes.",
+    { exp: 'p009_0' }],
+  ['Polyhydramnios', 399,
+    "A 33-year-old woman at 30 weeks has severe polyhydramnios with marked abdominal distension, dyspnea and preterm contractions. What intervention may help?",
+    ['Amnioreduction', 'Immediate cesarean delivery', 'Indomethacin for 2 weeks', 'Bed rest only', 'Amnioinfusion'],
+    "==Severe or symptomatic polyhydramnios at preterm gestation risks preterm labor and PPROM, and amnioreduction (fluid removal by amniocentesis) may help==. Mild asymptomatic polyhydramnios at term is managed expectantly.",
+    "Severe symptomatic preterm polyhydramnios: amnioreduction.",
+    { exp: 'p009_0' }],
+  ['Oligohydramnios', 399,
+    "A 24-year-old woman at 18 weeks has an amniotic fluid index of 2 cm with intact membranes. Which fetal cause is most likely?",
+    ['Bilateral renal agenesis', 'Duodenal atresia', 'Neural tube defect', 'Fetal anemia', 'Monochorionic twin pregnancy'],
+    "Oligohydramnios is an AFI under 5 cm or deepest pocket under 2 cm. ==Early oligohydramnios suggests a fetal cause (renal agenesis, posterior urethral valves, aneuploidy), because fluid depends on fetal urine; later it is usually uteroplacental insufficiency or ruptured membranes==.",
+    "Early oligohydramnios: fetal kidney or outflow problem.",
+    { exp: 'p009_0' }],
+  ['Oligohydramnios', 399,
+    "A 31-year-old woman at 34 weeks with chronic hypertension has an AFI of 3 cm and an estimated fetal weight at the 6th percentile. Membranes are intact. What is the most likely cause?",
+    ['Uteroplacental insufficiency', 'Fetal renal agenesis', 'Maternal diabetes', 'Fetal esophageal atresia', 'Multiple gestation'],
+    "==Third-trimester oligohydramnios with fetal growth restriction points to uteroplacental insufficiency==, which reduces fetal renal perfusion and urine output. Oligohydramnios with normal growth suggests ruptured membranes or maternal dehydration. Complications include cord compression and meconium aspiration.",
+    "Late oligohydramnios + growth restriction: placental insufficiency.",
+    { exp: 'p009_0' }],
+  ['Gestational age', 400,
+    "A 26-year-old woman with irregular periods is unsure of her last menstrual period. What is the most accurate way to date her pregnancy?",
+    ['First-trimester crown-rump length', 'Fundal height measurement', 'Serum beta-hCG level', 'Third-trimester biparietal diameter', 'Date of first fetal movement'],
+    "==The most accurate dating is first-trimester crown-rump length (accurate to about 3-5 days)==. Later measurements (biparietal diameter, femur length) are less accurate. LMP can be used if menses are regular and the date is certain.",
+    "Best dating: first-trimester crown-rump length.",
+    { exp: 'p010_0' }],
+  ['Gestational age', 400,
+    "A 30-year-old woman at 28 weeks by early ultrasound has a fundal height of 22 cm. What is the best next step?",
+    ['Growth ultrasound', 'Reassurance', 'Repeat fundal height in 4 weeks', 'Immediate delivery', 'Glucose tolerance test'],
+    "==After 20 weeks fundal height in cm should equal gestational age in weeks within about 2-3 cm==; a lag of 6 cm suggests growth restriction or oligohydramnios, so an ultrasound for growth and amniotic fluid is needed.",
+    "Fundal height lagging more than 2-3 cm: ultrasound for growth and fluid.",
+    { exp: 'p010_1' }],
+];
