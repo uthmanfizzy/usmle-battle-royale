@@ -29,6 +29,11 @@
  * activity_sessions row (game_mode 'hy_blitz') and the Study Time credit,
  * through the server's own logStudySession.
  *
+ * Figures: decks built from Medworld questions (mw_*) carry each question's
+ * stem figures. They are looked up when a game starts (opts.imagesFor) and
+ * shown with the card to the host, and to the answerers whenever they may
+ * see the question.
+ *
  * Buzzer mode: with two or more answerers in the lobby (up to MAX_PLAYERS),
  * the host becomes the arbiter. Each card, the answerers race to buzz; the
  * server takes the first buzz it receives and locks the others out. The
@@ -106,7 +111,7 @@ const GRADES = { right: 1, close: 0.5, miss: 0 };
 const REVIEW = new Set(['close', 'miss']); // the "got it wrong" pile
 const POOLS = ['all', 'review'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const ctx = { db: null, logStudySession: null }; // set by attach()
+const ctx = { db: null, logStudySession: null, imagesFor: null }; // set by attach()
 const warned = new Set();
 const warnOnce = (key, msg) => { if (!warned.has(key)) { warned.add(key); console.warn(msg); } };
 const COUNTS = [10, 20, 30, 0]; // 0 = the whole deck
@@ -132,7 +137,20 @@ function shuffle(a) {
 
 function card(room, i) {
   const r = DECKS[room.deck].rows[room.order[i]];
-  return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind };
+  return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind, images: room.images?.[r.id] || [] };
+}
+
+/** Load the figures for this game's cards (Medworld decks only), then show them. */
+function loadImages(io, room) {
+  room.images = {};
+  if (!ctx.imagesFor || !room.deck.startsWith('mw_')) return;
+  const ids = room.order.map(k => DECKS[room.deck].rows[k].id);
+  const startedAt = room.startedAt;
+  Promise.resolve(ctx.imagesFor(ids)).then(found => {
+    if (rooms.get(room.code) !== room || room.startedAt !== startedAt) return; // a newer game
+    room.images = found || {};
+    if (room.phase !== 'lobby') broadcast(io, room);
+  }).catch(e => warnOnce('images', `[hy-blitz] figures not loaded: ${e.message}`));
 }
 
 // Answerers. room.players: [{ id (socket), pid (stable within the room), name, userId, progress }].
@@ -243,7 +261,7 @@ function view(room, forHost, pl) {
   if (room.phase === 'play') {
     const c = card(room, room.i);
     v.askedAt = room.askedAt;
-    v.current = forHost || room.settings.showQuestion ? { topic: c.topic, kind: c.kind, q: c.q } : { topic: null, kind: null, q: null };
+    v.current = forHost || room.settings.showQuestion ? { topic: c.topic, kind: c.kind, q: c.q, images: c.images } : { topic: null, kind: null, q: null, images: [] };
     if (forHost) { v.current.a = c.a; v.current.why = c.why; }
     if (isBuzzer(room)) {
       const b = room.buzz && byPid(room, room.buzz.pid);
@@ -357,6 +375,7 @@ function attach(io, opts = {}) {
   const db = opts.supabase || null;
   ctx.db = db;
   ctx.logStudySession = opts.logStudySession || null;
+  ctx.imagesFor = opts.imagesFor || null;
   if (opts.app && opts.requireAuth) {
     const limit = opts.rateLimit ? opts.rateLimit(30, 60000) : (_q, _r, next) => next();
     // The signed-in player's recent games, as asker or answerer.
@@ -468,6 +487,7 @@ function attach(io, opts = {}) {
       room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
       room.phase = 'play'; room.askedAt = Date.now();
       room.saved = false; room.startedAt = Date.now();
+      loadImages(io, room);
       ack(cb, { ok: true });
       broadcast(io, room);
     });

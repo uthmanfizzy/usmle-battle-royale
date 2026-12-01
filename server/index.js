@@ -5206,7 +5206,7 @@ require('./fahyq').mount(app, { rateLimit });
 // Inner Circle — the Step 2 CK Story Mode campaign; its Qbank banks are code (server/innercircle).
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
-require('./hyblitz').attach(io, { app, supabase, requireAuth, rateLimit, logStudySession });
+require('./hyblitz').attach(io, { app, supabase, requireAuth, rateLimit, logStudySession, imagesFor: (ids) => stemImagesByIds(ids) });
 // FA Trivia — quick-fire First Aid trivia per chapter (bank is code: server/fatrivia).
 require('./fatrivia').mount(app, { rateLimit });
 
@@ -6446,6 +6446,31 @@ app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res)
 // The stem figures of a question (fromDb shape): stem_images when it has
 // several, else image_url.
 const stemImagesOf = (q) => (Array.isArray(q.stem_images) && q.stem_images.length ? q.stem_images : q.image_url ? [q.image_url] : []);
+
+/**
+ * The stem figures of bank questions by id ({ 'CA-005': [url, ...] }), for
+ * HY Blitz cards made from Medworld questions. In-memory bank first, then
+ * Supabase for ids it lacks. Ids without figures are left out.
+ */
+async function stemImagesByIds(ids) {
+  const want = new Set((ids || []).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(String(x))));
+  const out = {};
+  for (const q of questionBank) {
+    if (want.has(q.id)) { const im = stemImagesOf(q); if (im.length) out[q.id] = im; want.delete(q.id); }
+  }
+  const missing = [...want];
+  if (missing.length && supabase) {
+    try {
+      for (let i = 0; i < missing.length; i += 200) {
+        const { data } = await supabase.from('questions').select('*').in('question_id', missing.slice(i, i + 200)).is('retired_at', null);
+        for (const row of data || []) { const q = fromDb(row); const im = stemImagesOf(q); if (im.length) out[q.id] = im; }
+      }
+    } catch (err) {
+      console.warn('[stemImagesByIds] failed —', err.message);
+    }
+  }
+  return out;
+}
 app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
   const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(x)).slice(0, 100);
   const out = {};

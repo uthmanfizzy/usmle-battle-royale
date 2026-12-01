@@ -370,6 +370,7 @@ function HostPlay({ s }) {
       </div>
       <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic} · asking {s.guestName}</p>
       <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+      <Figures images={s.current.images} k={s.index} />
       <div className="hb-answer">
         <span className="hb-answer-label">Answer</span>
         <p>{s.current.a}</p>
@@ -404,6 +405,7 @@ function GuestPlay({ s }) {
         <>
           <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
           <h1 className="hb-q hb-q--big" key={s.index}>{s.current.q}</h1>
+          <Figures images={s.current.images} k={s.index} />
           <p className="hb-say">Say your answer out loud</p>
         </>
       ) : (
@@ -460,6 +462,39 @@ function Results({ s, onLeave }) {
   );
 }
 
+/** A card's figures (Medworld question images). Tap one to see it full screen. */
+function Figures({ images, k }) {
+  const [big, setBig] = useState(null);
+  useEffect(() => { setBig(null); }, [k]);
+  useEffect(() => {
+    if (big == null) return undefined;
+    // Capture phase, so Escape / keys close the picture before the rating shortcuts see them.
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); setBig(null); } };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [big]);
+  const list = (images || []).filter(u => typeof u === 'string' && u);
+  if (!list.length) return null;
+  return (
+    <>
+      <div className={`hb-figs${list.length > 1 ? ' hb-figs--many' : ''}`} key={k}>
+        {list.map((u, i) => (
+          <button key={u} type="button" className="hb-fig" onClick={() => setBig(u)} aria-label={`Open figure ${i + 1} full screen`}>
+            <img src={u} alt={`Figure ${i + 1}`} loading="eager" />
+            {list.length > 1 && <span className="hb-fig-n">{i + 1}</span>}
+          </button>
+        ))}
+      </div>
+      {big && (
+        <div className="hb-fig-big" role="dialog" aria-label="Figure" onClick={() => setBig(null)}>
+          <img src={big} alt="Figure, full screen" />
+          <button type="button" className="hb-fig-close" onClick={() => setBig(null)} aria-label="Close">✕</button>
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Buzzer mode scores, highest first. */
 function Board({ s, compact = false }) {
   return (
@@ -507,6 +542,7 @@ function ArbiterPlay({ s }) {
       <Board s={s} compact />
       <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
       <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+      <Figures images={s.current.images} k={s.index} />
       <div className="hb-answer">
         <span className="hb-answer-label">Answer</span>
         <p>{s.current.a}</p>
@@ -585,6 +621,7 @@ function BuzzPlay({ s }) {
         <>
           <p className="hb-eyebrow">{s.current.kind ? `${s.current.kind} · ` : ''}{s.current.topic}</p>
           <h1 className="hb-q" key={s.index}>{s.current.q}</h1>
+          <Figures images={s.current.images} k={s.index} />
         </>
       ) : <p className="hb-say" key={s.index}>Listen to {s.hostName}…</p>}
 
