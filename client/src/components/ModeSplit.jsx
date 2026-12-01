@@ -602,6 +602,24 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
+        {/* HY Blitz — two-player rapid fire: one asks, one answers out loud.
+            Step 1 draws from Medworld and Amboss Quest, Step 2 CK from Inner Circle. */}
+        {!isDentistry && (
+        <button className="ms-journey-card ms-journey-card--blitz" onClick={() => { window.location.href = `/hy-blitz?step=${step2 ? 2 : 1}`; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">⚡</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">HY BLITZ</span>
+            <span className="ms-journey-sub">
+              {step2
+                ? 'Rapid-fire Inner Circle questions with a friend. You ask, they answer out loud, you rate.'
+                : 'Rapid-fire Medworld and Amboss Quest questions with a friend. You ask, they answer out loud, you rate.'}
+            </span>
+          </div>
+        </button>
+        )}
+
         {/* First Aid and the flashcard decks are medical content, so a
             dentistry student's menu is the ORE/LDS campaign alone. */}
         {!isDentistry && (

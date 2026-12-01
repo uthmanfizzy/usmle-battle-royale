@@ -1,0 +1,192 @@
+'use strict';
+
+// HY Blitz · Step 2 CK · Inner Circle · Obstetrics.
+// Rapid-fire cards written from the Inner Circle Obstetrics concepts
+// (server/innercircle/ob). One person reads the question out loud; the other
+// answers in a word or a sentence; the reader rates the answer.
+// Row: [topic, question, answer]
+
+module.exports = [
+  // Physiology & prenatal care
+  ['Physiology', 'What happens to serum creatinine in normal pregnancy?', 'It falls (higher GFR).'],
+  ['Physiology', 'Acid-base change of normal pregnancy?', 'Mild respiratory alkalosis (low PaCO2).'],
+  ['Physiology', 'Why is hemoglobin lower in normal pregnancy?', 'Dilutional anemia: plasma volume rises more than red cell mass.'],
+  ['Physiology', 'Mild low platelets late in an otherwise normal pregnancy?', 'Gestational thrombocytopenia.'],
+  ['Physiology', 'Below what sodium does hyponatremia in pregnancy need a work-up?', '130 mEq/L.'],
+  ['Physiology', 'Asymptomatic mild right hydronephrosis in pregnancy is what?', 'Physiologic; reassure.'],
+  ['Prenatal care', 'Folate dose for a woman with a previous neural tube defect pregnancy?', 'High dose, 4 mg daily, starting before conception.'],
+  ['Prenatal care', 'Recommended weight gain for an obese pregnant woman?', '5-9 kg.'],
+  ['Prenatal care', 'Recommended weight gain for a normal-BMI pregnant woman?', '11-16 kg.'],
+  ['Prenatal care', 'Name two risks of a short interval between pregnancies.', 'Preterm birth, low birth weight, PPROM or anemia.'],
+  ['Exercise', 'How much exercise is advised in pregnancy?', '30 minutes of moderate exercise most days.'],
+  ['Exercise', 'Name two contraindications to exercise in pregnancy.', 'Previa, abruption, preterm labor, preeclampsia, cervical insufficiency or multiples.'],
+  ['Vaccines', 'Which two vaccines are given in every pregnancy?', 'Tdap and inactivated influenza.'],
+  ['Vaccines', 'When in pregnancy is Tdap given?', 'Late 2nd or 3rd trimester (27-36 weeks).'],
+  ['Vaccines', 'Rubella nonimmune pregnant woman: when does she get MMR?', 'Right after delivery (it is live).'],
+
+  // Rh, ABO & hydrops
+  ['Rh', 'Which test shows an Rh-negative mother is sensitized?', 'Indirect Coombs (antibody screen).'],
+  ['Rh', 'When is anti-D given to an unsensitized Rh-negative mother?', 'At 28 weeks and within 72 hours of delivery.'],
+  ['Rh', 'Rh-negative woman with a miscarriage or ectopic: what does she need?', 'Anti-D immune globulin within 72 hours.'],
+  ['Rh', 'Does anti-D help a mother who is already sensitized?', 'No.'],
+  ['Rh', 'Best noninvasive screen for fetal anemia?', 'Middle cerebral artery peak systolic velocity Doppler.'],
+  ['Rh', 'Test to size a large fetomaternal bleed and dose anti-D?', 'Kleihauer-Betke.'],
+  ['ABO', 'Why is ABO hemolytic disease usually mild?', 'A and B antigens on many tissues absorb the antibody.'],
+  ['Hydrops', 'Nonimmune hydrops after a slapped-cheek exposure?', 'Parvovirus B19.'],
+
+  // Amniotic fluid & dating
+  ['Amniotic fluid', 'Two fetal causes of polyhydramnios?', 'Inability to swallow: GI atresia or anencephaly.'],
+  ['Amniotic fluid', 'Most common maternal cause of polyhydramnios?', 'Diabetes.'],
+  ['Amniotic fluid', 'Early oligohydramnios points to a problem where?', 'Fetal kidneys or urinary outflow.'],
+  ['Amniotic fluid', 'Late oligohydramnios with growth restriction?', 'Placental insufficiency.'],
+  ['Dating', 'Most accurate way to date a pregnancy?', 'First-trimester crown-rump length.'],
+  ['Dating', 'Fundal height lags by more than 3 cm: next step?', 'Ultrasound for growth and fluid.'],
+
+  // Fetal surveillance
+  ['Surveillance', 'First test for decreased fetal movement?', 'Nonstress test.'],
+  ['Surveillance', 'Most common cause of a nonreactive NST?', 'Fetal sleep.'],
+  ['Surveillance', 'Persistently nonreactive NST: next test?', 'Biophysical profile (or contraction stress test).'],
+  ['Surveillance', 'What does a BPP of 0-4 mean?', 'Deliver.'],
+  ['Surveillance', 'What does a BPP of 6 mean?', 'Repeat in 24 hours (deliver if at term).'],
+  ['Surveillance', 'From what gestational age is fetal surveillance started for post-dates?', '41 weeks.'],
+  ['FHR tracing', 'Early decelerations are caused by what?', 'Fetal head compression; benign.'],
+  ['FHR tracing', 'Late decelerations mean what?', 'Uteroplacental insufficiency.'],
+  ['FHR tracing', 'Variable decelerations are caused by what?', 'Umbilical cord compression.'],
+  ['FHR tracing', 'First step for recurrent variable decelerations?', 'Reposition the mother.'],
+  ['FHR tracing', 'Abrupt prolonged fetal bradycardia right after membranes rupture?', 'Cord prolapse; emergency cesarean.'],
+  ['FHR tracing', 'Sinusoidal fetal heart tracing means what?', 'Severe fetal anemia.'],
+  ['FHR tracing', 'Fetal bradycardia in a mother with anti-Ro antibodies?', 'Congenital heart block.'],
+  ['FHR tracing', 'Absent variability with recurrent late decels: category and action?', 'Category III; deliver.'],
+
+  // Screening
+  ['Screening', 'Visit schedule in an uncomplicated pregnancy?', 'Every 4 weeks to 28, every 2 weeks to 36, then weekly.'],
+  ['Screening', 'Name four first-visit prenatal labs.', 'Blood type and screen, CBC, HIV, syphilis, hepatitis B, rubella, urine culture.'],
+  ['Screening', 'After treating an STI in pregnancy, what is needed?', 'Test of cure about 4 weeks later.'],
+  ['Screening', 'Most sensitive noninvasive aneuploidy screen?', 'Cell-free fetal DNA.'],
+  ['Screening', 'Is cell-free DNA diagnostic?', 'No; confirm with CVS or amniocentesis.'],
+  ['Screening', 'Diagnostic test after a positive first-trimester screen at 12 weeks?', 'Chorionic villus sampling.'],
+  ['Screening', 'Quad screen pattern in trisomy 21?', 'High hCG and inhibin; low AFP and estriol.'],
+  ['Screening', 'High maternal serum AFP suggests what?', 'Open neural tube defect (or wrong dates, multiples).'],
+
+  // Infections
+  ['Infections', 'Periventricular calcifications and hearing loss in a newborn?', 'Congenital CMV.'],
+  ['Infections', 'Diffuse calcifications, hydrocephalus and chorioretinitis?', 'Congenital toxoplasmosis.'],
+  ['Infections', 'GBS-positive mother: when and what prophylaxis?', 'IV penicillin in labor.'],
+  ['Infections', 'GBS in the urine at any point in pregnancy means what?', 'Intrapartum prophylaxis, no need to rescreen.'],
+  ['Infections', 'Planned cesarean, no labor, intact membranes, GBS positive: prophylaxis?', 'No.'],
+  ['Infections', 'Syphilis in pregnancy with a penicillin allergy?', 'Desensitize, then give penicillin.'],
+  ['Infections', 'Hutchinson teeth and saber shins?', 'Late congenital syphilis.'],
+  ['Infections', 'Prior genital HSV: what from 36 weeks?', 'Suppressive acyclovir or valacyclovir.'],
+  ['Infections', 'HSV: when is cesarean indicated?', 'Active lesions or prodrome in labor.'],
+  ['Infections', 'Baby of an HBsAg-positive mother needs what?', 'Hepatitis B vaccine and HBIG within 12 hours.'],
+  ['Infections', 'Does hepatitis C call for a cesarean?', 'No; breastfeeding is fine too.'],
+  ['Infections', 'HIV viral load over 1,000 at term: delivery plan?', 'Cesarean with IV zidovudine.'],
+  ['Infections', 'Chlamydia in pregnancy: drug?', 'Azithromycin.'],
+  ['Infections', 'Rubella infection after 20 weeks: management?', 'Reassure; low fetal risk.'],
+
+  // Growth, twins, demise
+  ['Growth', 'Head-sparing (asymmetric) growth restriction suggests what?', 'Placental insufficiency.'],
+  ['Growth', 'Key test to monitor fetal growth restriction?', 'Umbilical artery Doppler.'],
+  ['Growth', 'Two neonatal problems to watch for in a growth-restricted baby?', 'Hypoglycemia and hypothermia.'],
+  ['Twins', 'Lambda (twin peak) sign means what chorionicity?', 'Dichorionic.'],
+  ['Twins', 'T sign means what chorionicity?', 'Monochorionic diamniotic.'],
+  ['Twins', 'Monochorionic twins with fluid mismatch?', 'Twin-twin transfusion syndrome.'],
+  ['Twins', 'Delivery timing for monochorionic monoamniotic twins?', 'Cesarean at 32-34 weeks.'],
+  ['Twins', 'Breech second twin after the first delivers: maneuver?', 'Internal podalic version and breech extraction.'],
+  ['Demise', 'No fetal heart tones on Doppler: next step?', 'Ultrasound to confirm demise.'],
+  ['Demise', 'Major risk of a retained fetal demise?', 'DIC.'],
+  ['Demise', 'What should parents be told after a stillbirth?', 'It is not their fault.'],
+
+  // Hypertension
+  ['Hypertension', 'New hypertension after 20 weeks, no proteinuria or organ damage?', 'Gestational hypertension.'],
+  ['Hypertension', 'Chronic hypertension with new proteinuria in pregnancy?', 'Superimposed preeclampsia.'],
+  ['Hypertension', 'Three safe oral antihypertensives in pregnancy?', 'Labetalol, nifedipine, methyldopa.'],
+  ['Hypertension', 'Which antihypertensive class is contraindicated in pregnancy?', 'ACE inhibitors and ARBs.'],
+  ['Preeclampsia', 'Proteinuria cut-off for preeclampsia?', '300 mg/day or protein:creatinine ratio 0.3.'],
+  ['Preeclampsia', 'Preeclampsia with severe features at 34 weeks: management?', 'Magnesium, BP control and delivery.'],
+  ['Preeclampsia', 'Preeclampsia without severe features: when to deliver?', '37 weeks.'],
+  ['Preeclampsia', 'Prior preeclampsia: prevention next time?', 'Low-dose aspirin from 12 weeks.'],
+  ['Preeclampsia', 'Preeclampsia with myasthenia gravis: which drug is avoided?', 'Magnesium sulfate.'],
+  ['Preeclampsia', 'Severe pregnancy hypertension in an asthmatic: which drug instead of labetalol?', 'Hydralazine (or nifedipine).'],
+  ['Preeclampsia', 'How long after delivery can preeclampsia start?', 'Up to 6 weeks.'],
+  ['Preeclampsia', 'Antidote for magnesium toxicity?', 'Calcium gluconate.'],
+  ['Preeclampsia', 'Earliest sign of magnesium toxicity?', 'Loss of deep tendon reflexes.'],
+  ['Eclampsia', 'Treatment of an eclamptic seizure?', 'Magnesium sulfate, BP control, then delivery.'],
+  ['HELLP', 'What does HELLP stand for?', 'Hemolysis, elevated liver enzymes, low platelets.'],
+
+  // Diabetes
+  ['Diabetes', 'When is gestational diabetes screened in a low-risk woman?', '24-28 weeks.'],
+  ['Diabetes', 'Abnormal 1-hour glucose challenge: next?', '3-hour 100-g glucose tolerance test.'],
+  ['Diabetes', 'GDM not controlled by diet: first-line drug?', 'Insulin.'],
+  ['Diabetes', 'Follow-up test after GDM?', '75-g GTT at 4-12 weeks postpartum.'],
+  ['Diabetes', 'Classic birth defect of pregestational diabetes?', 'Caudal regression (also heart defects and NTDs).'],
+  ['Diabetes', 'Three metabolic problems in an infant of a diabetic mother?', 'Hypoglycemia, hypocalcemia, polycythemia.'],
+  ['Diabetes', 'Why is lung maturity delayed in an infant of a diabetic mother?', 'Fetal hyperinsulinemia delays surfactant.'],
+  ['Medical disease', 'Which maternal heart condition is a reason to advise against pregnancy?', 'Pulmonary hypertension.'],
+
+  // Preterm labor
+  ['Preterm', 'Strongest risk factor for preterm birth?', 'A previous preterm birth.'],
+  ['Preterm', 'Short cervix, no prior preterm birth: treatment?', 'Vaginal progesterone.'],
+  ['Preterm', 'What does a negative fetal fibronectin mean?', 'Delivery in the next 1-2 weeks is unlikely.'],
+  ['Preterm', 'Painless second-trimester losses with a dilated cervix?', 'Cervical insufficiency; cerclage.'],
+  ['Preterm', 'Preterm labor under 32 weeks: four drugs?', 'Steroids, magnesium, a tocolytic (indomethacin) and GBS penicillin.'],
+  ['Preterm', 'Why is magnesium given before 32 weeks?', 'Fetal neuroprotection (less cerebral palsy).'],
+  ['Preterm', 'Why avoid indomethacin after 32 weeks?', 'Premature closure of the ductus arteriosus.'],
+  ['Preterm', 'Side effect of nifedipine tocolysis?', 'Hypotension with reflex tachycardia.'],
+
+  // Labor & delivery
+  ['Labor', 'Irregular contractions without cervical change?', 'False labor; send home.'],
+  ['Labor', 'Definition of active-phase arrest?', 'No change for 4 hours with adequate contractions (6 with inadequate on oxytocin).'],
+  ['Labor', 'When is a placenta retained?', 'Not delivered within 30 minutes.'],
+  ['Labor', 'Commonest cause of second-stage arrest?', 'Malposition (occiput transverse or posterior).'],
+  ['Labor', 'Foot drop after prolonged lithotomy?', 'Common peroneal nerve injury.'],
+  ['Malpresentation', 'Breech at 37 weeks with no contraindication?', 'External cephalic version.'],
+  ['Malpresentation', 'Breech in active labor?', 'Cesarean delivery.'],
+  ['Malpresentation', 'Which breech types cannot deliver vaginally?', 'Footling and incomplete breech.'],
+  ['TOLAC', 'Which prior cesarean incision rules out a trial of labor?', 'Classical (vertical) incision.'],
+  ['Shoulder dystocia', 'First maneuvers for shoulder dystocia?', 'McRoberts and suprapubic pressure.'],
+  ['Shoulder dystocia', 'Arm in waiter’s tip after a shoulder dystocia?', 'Erb palsy (C5-C6); observe.'],
+  ['Post-term', 'Deliver a post-term pregnancy before what week?', '43 weeks (usually induce at 41-42).'],
+  ['Post-term', 'Name a fetal cause of post-term pregnancy.', 'Anencephaly, adrenal hypoplasia or placental sulfatase deficiency.'],
+
+  // Bleeding, PROM, infection
+  ['Bleeding', 'Painless bright red bleeding in the third trimester?', 'Placenta previa.'],
+  ['Bleeding', 'What must never be done before ultrasound in third-trimester bleeding?', 'Digital cervical exam.'],
+  ['Bleeding', 'Previa found at 20 weeks: management?', 'Pelvic rest and repeat ultrasound; most resolve.'],
+  ['Bleeding', 'Painful bleeding with a rigid, tender uterus?', 'Placental abruption.'],
+  ['Bleeding', 'Bleeding at membrane rupture with fetal bradycardia?', 'Vasa previa; emergency cesarean.'],
+  ['Bleeding', 'Prior cesarean, sudden pain, loss of station and bradycardia?', 'Uterine rupture.'],
+  ['PROM', 'Two bedside tests that confirm amniotic fluid?', 'Nitrazine (blue) and fern test.'],
+  ['PROM', 'PPROM at 30 weeks, stable: management?', 'Antibiotics, steroids and expectant management.'],
+  ['Chorioamnionitis', 'Antibiotics for chorioamnionitis?', 'Ampicillin and gentamicin.'],
+  ['Chorioamnionitis', 'Is chorioamnionitis an indication for cesarean?', 'No; deliver, vaginally if possible.'],
+
+  // Early pregnancy
+  ['Early pregnancy', 'Bleeding, closed os, fetal heartbeat present?', 'Threatened abortion.'],
+  ['Early pregnancy', 'Loss of pregnancy symptoms, closed os, no heartbeat?', 'Missed abortion.'],
+  ['Early pregnancy', 'Septic abortion: treatment?', 'IV antibiotics and suction curettage.'],
+  ['Early pregnancy', 'Recurrent losses plus a history of thrombosis: test for?', 'Antiphospholipid antibodies.'],
+  ['Ectopic', 'Stable ectopic with a small adnexal mass?', 'Methotrexate.'],
+  ['Ectopic', 'Ectopic with kidney or liver disease: treatment?', 'Surgery, not methotrexate.'],
+  ['Ectopic', 'Nondiagnostic ultrasound with low hCG: next step?', 'Repeat hCG in 48 hours.'],
+  ['Ectopic', 'Unstable ectopic?', 'Emergency surgery.'],
+  ['Molar', 'Molar pregnancy: treatment and follow-up?', 'Suction curettage, serial hCG and contraception.'],
+  ['Molar', 'hCG plateaus after a molar evacuation?', 'Gestational trophoblastic neoplasia.'],
+  ['Molar', 'Postpartum bleeding with lung nodules?', 'Choriocarcinoma.'],
+  ['Vomiting', 'First-line drug for nausea of pregnancy?', 'Pyridoxine (vitamin B6), then add doxylamine.'],
+  ['Vomiting', 'Vomiting with weight loss and ketonuria?', 'Hyperemesis gravidarum; admit for IV fluids.'],
+
+  // Postpartum
+  ['Postpartum', 'Most common cause of postpartum hemorrhage?', 'Uterine atony.'],
+  ['Postpartum', 'First steps for a boggy, bleeding uterus?', 'Uterine massage and oxytocin.'],
+  ['Postpartum', 'Which uterotonic is avoided in hypertension?', 'Methylergonovine.'],
+  ['Postpartum', 'Which uterotonic is avoided in asthma?', 'Carboprost.'],
+  ['Postpartum', 'Bleeding with a firm uterus after forceps?', 'Genital tract laceration.'],
+  ['Postpartum', 'Rectal pressure and a tender vaginal mass after delivery?', 'Vaginal hematoma.'],
+  ['Postpartum', 'Uterine inversion: first step?', 'Replace the uterus, then give uterotonics.'],
+  ['Postpartum', 'Placenta accreta: planned management?', 'Cesarean hysterectomy with the placenta left in situ.'],
+  ['Postpartum', 'Severe PPH followed by no lactation and no periods?', 'Sheehan syndrome.'],
+  ['Postpartum', 'Continuous painless urine leak after obstructed labor?', 'Vesicovaginal fistula.'],
+  ['Postpartum', 'Antibiotics for postpartum endometritis?', 'IV clindamycin and gentamicin.'],
+  ['Postpartum', 'Fever after cesarean despite antibiotics, no source found?', 'Septic pelvic thrombophlebitis.'],
+];

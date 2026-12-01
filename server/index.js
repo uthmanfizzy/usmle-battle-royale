@@ -5205,6 +5205,8 @@ require('./faimages')({ getSupabase: () => supabase, shuffle: (arr) => shuffle(a
 require('./fahyq').mount(app, { rateLimit });
 // Inner Circle — the Step 2 CK Story Mode campaign; its Qbank banks are code (server/innercircle).
 require('./innercircle').mount(app, { rateLimit });
+// HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
+require('./hyblitz').attach(io);
 // FA Trivia — quick-fire First Aid trivia per chapter (bank is code: server/fatrivia).
 require('./fatrivia').mount(app, { rateLimit });
 
