@@ -29,7 +29,7 @@ export default [
   {
     id: 'uwc_np061', src: 'NP-061', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 20-year-old woman has **visible blood in her urine** but feels well, with no recent illness. She had an **episode 2 years ago that cleared on its own**. Type 1 diabetes for a year, on insulin. Works at a day care center. Exam normal. Creatinine 1.0, albumin 4.0. Urine: many RBCs, a few **red cell casts**, 1+ protein. **Complement normal**.',
+    s: 'A 20-year-old woman has **visible blood in her urine** with no recent illness. She had an **episode 2 years ago that cleared on its own**. Type 1 diabetes for a year, on insulin. Creatinine 1.0. Urine: many RBCs, a few **red cell casts**, 1+ protein. **Complement normal**.',
     w: {
       'visible blood in her urine': 'Gross hematuria in a young adult with normal kidney function suggests a glomerular cause.',
       'episode 2 years ago that cleared on its own': 'Recurrent, self-limited bouts of hematuria are typical of IgA nephropathy.',
@@ -49,7 +49,7 @@ export default [
   {
     id: 'uwc_np047', src: 'NP-047', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
     ask: 'Mechanism of the kidney finding?',
-    s: 'A 7-year-old boy has **joint pains**; he had a cough and runny nose last week. Vitals normal. **Palpable purpura over the buttocks and thighs**. Knees tender but not warm or swollen. Urine: 2+ protein, moderate blood, trace leukocyte esterase, negative nitrites, 1 to 2 WBC/hpf, many RBCs and **red cell casts**.',
+    s: 'A 7-year-old boy has **joint pains**; he had a cough and runny nose last week. **Palpable purpura over the buttocks and thighs**. Knees tender but not warm or swollen. Urine: 2+ protein, blood, many RBCs and **red cell casts**.',
     w: {
       'joint pains': 'Arthralgia is part of the IgA vasculitis tetrad.',
       'Palpable purpura over the buttocks and thighs': 'Small-vessel vasculitis on dependent skin after a viral illness is IgA vasculitis (HSP).',
@@ -108,7 +108,7 @@ export default [
   {
     id: 'uwc_np081', src: 'NP-081', chapter: 'uwc-np-glom', tag: 'Rapidly progressive GN',
     ask: 'The arrowed area contains abnormal deposits of which substance?',
-    s: 'A 34-year-old man has sudden **hematuria and low urine output**. No chronic conditions or medications. **BP 170/100**. BUN 38, **creatinine 4.5**. A silver-stained kidney biopsy is shown.',
+    s: 'A 34-year-old man has sudden **hematuria and low urine output**. **BP 170/100**. BUN 38, **creatinine 4.5**. A silver-stained kidney biopsy is shown.',
     w: {
       'hematuria and low urine output': 'Sudden nephritic syndrome with falling output suggests rapidly progressive GN.',
       'BP 170/100': 'Salt and water retention from glomerular injury.',
@@ -168,7 +168,7 @@ export default [
   {
     id: 'uwc_np045', src: 'NP-045', chapter: 'uwc-np-glom', tag: 'Minimal change disease',
     ask: 'Biopsy findings: light microscopy, immunofluorescence, electron microscopy?',
-    s: 'A 7-year-old boy has 10 days of increasing hand and foot swelling; his trousers feel tight. He had **anaphylaxis after a bee sting 2 weeks ago**. **Frothy urine**. Periorbital edema, pitting edema of hands and feet, mild ascites; lungs clear. Urine: **4+ protein, no blood**, 1 to 2 WBC and RBC/hpf, hyaline casts.',
+    s: 'A 7-year-old boy has 10 days of increasing hand and foot swelling; his trousers feel tight. He had **anaphylaxis after a bee sting 2 weeks ago**. **Frothy urine**. Periorbital edema, pitting edema of hands and feet, mild ascites. Urine: **4+ protein, no blood**, hyaline casts.',
     w: {
       'anaphylaxis after a bee sting 2 weeks ago': 'Allergic or immune triggers can set off minimal change disease in children.',
       'Frothy urine': 'Heavy protein in the urine makes it foam.',
@@ -187,7 +187,7 @@ export default [
   {
     id: 'uwc_np198', src: 'NP-198', chapter: 'uwc-np-glom', tag: 'Nephrotic proteinuria',
     ask: 'Which change most likely causes his urine protein loss?',
-    s: 'A 5-year-old boy has **generalized swelling after a mild URI**. BP, HR and creatinine normal. **Massive proteinuria, no blood**; the protein is **mainly albumin, with only traces of IgG and alpha-2 macroglobulin**.',
+    s: 'A 5-year-old boy has **generalized swelling after a mild URI**. **Massive proteinuria, no blood**; the protein is **mainly albumin, with only traces of IgG and alpha-2 macroglobulin**.',
     w: {
       'generalized swelling after a mild URI': 'Childhood nephrotic syndrome often follows an infection.',
       'Massive proteinuria, no blood': 'Heavy protein loss without hematuria is nephrotic syndrome.',
@@ -225,7 +225,7 @@ export default [
   {
     id: 'uwc_np098', src: 'NP-098', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 41-year-old woman has **generalized swelling**, 6.8 kg weight gain over 8 weeks and **frothy urine**. No other problems or medications. BP 140/90. Normal heart sounds, soft abdomen. Creatinine 1.1. Urine: **4+ protein**, 0 to 3 WBC/hpf, oval fat bodies. **Serum IgG4 antibodies to PLA2R**.',
+    s: 'A 41-year-old woman has **generalized swelling**, 6.8 kg weight gain over 8 weeks and **frothy urine**. BP 140/90. Creatinine 1.1. Urine: **4+ protein**, oval fat bodies. **Serum IgG4 antibodies to PLA2R**.',
     w: {
       'generalized swelling': 'Losing albumin lowers oncotic pressure, so fluid leaks into tissues.',
       'frothy urine': 'Heavy proteinuria makes urine foam.',
@@ -263,7 +263,7 @@ export default [
   {
     id: 'uwc_np200', src: 'NP-200', chapter: 'uwc-np-glom', tag: 'Renal AL amyloidosis',
     ask: 'Which test would best establish a specific diagnosis?',
-    s: 'A 55-year-old man has worsening tiredness and exertional dyspnea. No conditions or medicines. **Puffy face and swelling of both legs**. **Urine: 3+ protein**. A kidney biopsy **stained with a special stain under polarized light** is shown.',
+    s: 'A 55-year-old man has worsening tiredness and exertional dyspnea. **Puffy face and swelling of both legs**. **Urine: 3+ protein**. A kidney biopsy **stained with a special stain under polarized light** is shown.',
     w: {
       'Puffy face and swelling of both legs': 'Edema from nephrotic syndrome.',
       'Urine: 3+ protein': 'Heavy proteinuria points to a glomerular deposit disease.',
@@ -304,7 +304,7 @@ export default [
   {
     id: 'uwc_np007', src: 'NP-007', chapter: 'uwc-np-vasc', tag: 'Diabetic kidney protection',
     ask: 'Best drug alongside diabetes treatment?',
-    s: 'A 65-year-old man has had **type 2 diabetes** for 7 years, diet-controlled; he takes no medications. BP 139/88. Reduced monofilament sensation in the lower legs. HbA1c 7.4%, creatinine 1.0, K 3.8. **Increased urinary albumin excretion**, but a standard urinalysis is normal.',
+    s: 'A 65-year-old man has had **type 2 diabetes** for 7 years, diet-controlled. BP 139/88. Reduced monofilament sensation in the lower legs. HbA1c 7.4%, creatinine 1.0, K 3.8. **Increased urinary albumin excretion** with a normal standard urinalysis.',
     w: {
       'type 2 diabetes': 'Years of hyperglycemia cause glomerular hyperfiltration and, later, diabetic nephropathy.',
       'Increased urinary albumin excretion': 'Albuminuria is early diabetic nephropathy; an ACE inhibitor lowers glomerular pressure and slows it.',
@@ -341,7 +341,7 @@ export default [
   {
     id: 'uwc_np017', src: 'NP-017', chapter: 'uwc-np-vasc', tag: 'Kimmelstiel-Wilson nodules',
     ask: 'Underlying condition?',
-    s: 'A 55-year-old woman has 1 to 2 months of worsening **ankle and facial swelling**: 2+ pitting leg edema, mildly swollen arms, periorbital edema. Heart and lungs normal. Creatinine 2.0, **albumin 2.8**. Urine: **3+ protein, no blood or casts**. Kidney biopsy (H&E) is shown.',
+    s: 'A 55-year-old woman has 1 to 2 months of worsening **ankle and facial swelling**: 2+ pitting leg edema, mildly swollen arms, periorbital edema. Creatinine 2.0, **albumin 2.8**. Urine: **3+ protein, no blood or casts**. Kidney biopsy (H&E) is shown.',
     w: {
       'ankle and facial swelling': 'Generalized edema with a normal heart and lungs suggests nephrotic syndrome.',
       'albumin 2.8': 'Protein lost in the urine lowers serum albumin and plasma oncotic pressure.',

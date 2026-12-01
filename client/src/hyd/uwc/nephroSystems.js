@@ -83,7 +83,7 @@ export default [
   {
     id: 'uwc_np082', src: 'NP-082', chapter: 'uwc-np-phys', tag: 'Kidney in pregnancy',
     ask: 'Expected renal blood flow, GFR and serum creatinine?',
-    s: 'A 28-year-old woman at **12 weeks in her first pregnancy** feels well. She takes **lamotrigine**, which is mainly **renally cleared**, and a prenatal vitamin. Vitals, exam and fetal heart tones are normal.',
+    s: 'A 28-year-old woman at **12 weeks in her first pregnancy** feels well. She takes **lamotrigine**, which is mainly **renally cleared**, and a prenatal vitamin.',
     w: {
       '12 weeks in her first pregnancy': 'Pregnancy dilates the renal vessels early on.',
       'lamotrigine': 'Drug levels need watching because clearance changes during pregnancy.',
@@ -159,7 +159,7 @@ export default [
   {
     id: 'uwc_np149', src: 'NP-149', chapter: 'uwc-np-phys', tag: 'Thiazide effects',
     ask: 'Which medicine did she most likely take?',
-    s: 'A 27-year-old woman with bulimia **swallowed several diuretic pills** 18 hours ago, then passed large volumes of urine and became very thirsty. No vomiting or diarrhea. BP 96/60, HR 110; dry mouth. **Na 122, K 2.8, Cl 84, HCO3 28, calcium 11.4**, albumin 3.9.',
+    s: 'A 27-year-old woman with bulimia **swallowed several diuretic pills** 18 hours ago, then passed large volumes of urine and became very thirsty. No vomiting or diarrhea. BP 96/60, HR 110; dry mouth. **Na 122, K 2.8, Cl 84, HCO3 28, calcium 11.4**.',
     w: {
       'swallowed several diuretic pills': 'Diuretics differ in their effects on sodium, potassium and calcium.',
       'Na 122, K 2.8, Cl 84, HCO3 28, calcium 11.4': 'Hyponatremia, hypokalemic alkalosis and high calcium point to one diuretic class.',
@@ -215,7 +215,7 @@ export default [
   {
     id: 'uwc_np108', src: 'NP-108', chapter: 'uwc-np-phys', tag: 'ACE inhibitor hormones',
     ask: 'Changes in renin, angiotensin I, angiotensin II, aldosterone and bradykinin?',
-    s: 'A 55-year-old woman with essential hypertension takes **ramipril** as prescribed; her BP falls to normal over several weeks. No side effects, other conditions or medications. Exam normal.',
+    s: 'A 55-year-old woman with essential hypertension takes **ramipril** as prescribed; her BP falls to normal over several weeks.',
     w: {
       'ramipril': 'ACE inhibitors block angiotensin I to II conversion and bradykinin breakdown; loss of feedback raises renin.',
     },
@@ -329,7 +329,7 @@ export default [
   {
     id: 'uwc_np158', src: 'NP-158', chapter: 'uwc-np-ckd', tag: 'Dialysis amyloidosis',
     ask: 'What most likely explains her condition?',
-    s: 'An 81-year-old woman has 2 months of **pain in both shoulders**, and 2 weeks of **burning in her right thumb, index and middle fingers**. Type 2 diabetes and ESKD **on hemodialysis for 10 years**. No organomegaly. **Both shoulders enlarged**; right thenar atrophy; full right wrist.',
+    s: 'An 81-year-old woman has 2 months of **pain in both shoulders**, and 2 weeks of **burning in her right thumb, index and middle fingers**. Type 2 diabetes and ESKD **on hemodialysis for 10 years**. **Both shoulders enlarged**; right thenar atrophy; full right wrist.',
     w: {
       'pain in both shoulders': 'Deposits in and around joints cause arthropathy.',
       'burning in her right thumb, index and middle fingers': 'Carpal tunnel syndrome: something is compressing the median nerve.',
@@ -390,7 +390,7 @@ export default [
   {
     id: 'uwc_np113', src: 'NP-113', chapter: 'uwc-np-vasc', tag: 'Renovascular hypertension',
     ask: 'Expected renin, aldosterone, angiotensin II and potassium?',
-    s: 'A 70-year-old man has new, increasing **headaches, nausea and vomiting**. TIA 5 years ago followed by right carotid endarterectomy; on aspirin and atorvastatin. Ex-smoker. **BP 220/120**, HR 70. No focal deficits. **Bruits over both sides of the abdomen**.',
+    s: 'A 70-year-old man has new, increasing **headaches, nausea and vomiting**. TIA 5 years ago followed by right carotid endarterectomy; on aspirin and atorvastatin. Ex-smoker. **BP 220/120**. **Bruits over both sides of the abdomen**.',
     w: {
       'headaches, nausea and vomiting': 'Symptoms of severe hypertension.',
       'BP 220/120': 'Very high pressure in an older man with vascular disease suggests renovascular hypertension.',
@@ -410,7 +410,7 @@ export default [
   {
     id: 'uwc_np038', src: 'NP-038', chapter: 'uwc-np-vasc', tag: 'Juxtaglomerular cell tumour',
     ask: 'Most likely cause?',
-    s: 'A 28-year-old man has 2 months of muscle weakness and headaches. No palpitations, tremor or sweating. **BP 190/120**, HR 68. **K 2.8**. **High plasma renin activity and high aldosterone**. 24-hour urine potassium is increased.',
+    s: 'A 28-year-old man has 2 months of muscle weakness and headaches. **BP 190/120**, HR 68. **K 2.8**. **High plasma renin activity and high aldosterone**. 24-hour urine potassium is increased.',
     w: {
       'BP 190/120': 'Severe hypertension in a young man suggests a secondary cause.',
       'K 2.8': 'Aldosterone makes the collecting duct waste potassium.',
@@ -429,7 +429,7 @@ export default [
   {
     id: 'uwc_np216', src: 'NP-216', chapter: 'uwc-np-vasc', tag: 'Fibromuscular dysplasia',
     ask: 'Which additional finding is most likely?',
-    s: 'A 26-year-old woman dies soon after a sudden severe headache. She had **recently found high blood pressure** and no other problems. Autopsy: **intracranial hemorrhage**; both carotids are **tortuous, with fibrous webs alternating with aneurysmal segments** lacking an internal elastic lamina.',
+    s: 'A 26-year-old woman dies soon after a sudden severe headache. She had **recently found high blood pressure**. Autopsy: **intracranial hemorrhage**; both carotids are **tortuous, with fibrous webs alternating with aneurysmal segments** lacking an internal elastic lamina.',
     w: {
       'recently found high blood pressure': 'Hypertension in a young woman suggests a secondary cause.',
       'intracranial hemorrhage': 'Weakened arteries can rupture.',
@@ -562,7 +562,7 @@ export default [
   {
     id: 'uwc_np044', src: 'NP-044', chapter: 'uwc-np-dev', tag: 'Patent urachus',
     ask: 'Most likely cause?',
-    s: 'A 2-week-old boy has had **fluid draining from the umbilicus** since the cord stump fell off 2 days ago, and it **increases when he cries**. Feeding, wet diapers and stools are normal; term, uncomplicated pregnancy. **Clear to pale yellow fluid** leaks from the stump, with moist mucosa at its base. CBC normal (WBC 11,000).',
+    s: 'A 2-week-old boy has had **fluid draining from the umbilicus** since the cord stump fell off 2 days ago, and it **increases when he cries**. **Clear to pale yellow fluid** leaks from the stump, with moist mucosa at its base.',
     w: {
       'fluid draining from the umbilicus': 'A tract from the bladder to the umbilicus can drain urine.',
       'increases when he cries': 'Crying raises abdominal pressure and squeezes the bladder.',
@@ -581,7 +581,7 @@ export default [
   {
     id: 'uwc_np030', src: 'NP-030', chapter: 'uwc-np-dev', tag: 'ADPKD',
     ask: 'Most likely diagnosis?',
-    s: 'A 54-year-old man had **abdominal pain 2 days ago while moving potted plants**, then **blood in his urine** that cleared the next day. He has **hypertension**. His exam is normal. Contrast CT is shown.',
+    s: 'A 54-year-old man had **abdominal pain 2 days ago while moving potted plants**, then **blood in his urine** that cleared the next day. He has **hypertension**. Contrast CT is shown.',
     w: {
       'abdominal pain 2 days ago while moving potted plants': 'Minor strain can rupture a kidney cyst, causing sudden pain.',
       'blood in his urine': 'A ruptured cyst bleeds into the collecting system.',
@@ -600,7 +600,7 @@ export default [
   {
     id: 'uwc_np174', src: 'NP-174', chapter: 'uwc-np-dev', tag: 'ARPKD',
     ask: 'What will the newborn most likely have at delivery?',
-    s: 'A 24-year-old woman in her third pregnancy has a 19-week ultrasound. Her two children are healthy. The male fetus has **both kidneys enlarged and full of small cysts**, with **very little amniotic fluid**.',
+    s: 'A 24-year-old woman in her third pregnancy has a 19-week ultrasound. The male fetus has **both kidneys enlarged and full of small cysts**, with **very little amniotic fluid**.',
     w: {
       'both kidneys enlarged and full of small cysts': 'Autosomal recessive polycystic kidney disease: the fetal kidneys make little urine.',
       'very little amniotic fluid': 'Fetal urine forms amniotic fluid, which the lungs need to develop.',
@@ -620,7 +620,7 @@ export default [
   {
     id: 'uwc_np036', src: 'NP-036', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC',
     ask: 'Which gene does the deletion involve?',
-    s: 'A 60-year-old man has had **painless, rust-colored urine** for 2 weeks. No medications. He smoked half a pack a day for 10 years but quit 30 years ago. Urine: many RBCs. **Ultrasound: right kidney mass**; its malignant cells carry a **chromosome 3p deletion**.',
+    s: 'A 60-year-old man has had **painless, rust-colored urine** for 2 weeks. He smoked half a pack a day for 10 years but quit 30 years ago. Urine: many RBCs. **Ultrasound: right kidney mass**; its malignant cells carry a **chromosome 3p deletion**.',
     w: {
       'painless, rust-colored urine': 'Painless hematuria in an older adult is a urinary tract cancer until proven otherwise.',
       'Ultrasound: right kidney mass': 'A solid kidney mass in an adult is most often renal cell carcinoma.',
@@ -658,7 +658,7 @@ export default [
   {
     id: 'uwc_np083', src: 'NP-083', chapter: 'uwc-np-tumour', tag: 'RCC venous invasion',
     ask: 'Which structure is most likely obstructed?',
-    s: 'A previously healthy 54-year-old man has **swelling of both legs** for several weeks; no chest pain or dyspnea. 40 pack-years. Vitals normal. Symmetric pitting edema of both legs; soft abdomen. A **mobile left flank mass**. **Several vertical, tortuous veins on the lower abdominal wall**.',
+    s: 'A previously healthy 54-year-old man has **swelling of both legs** for several weeks; no chest pain or dyspnea. 40 pack-years. Symmetric pitting edema of both legs. A **mobile left flank mass**. **Several vertical, tortuous veins on the lower abdominal wall**.',
     w: {
       'swelling of both legs': 'Edema in both legs without heart or lung signs suggests blocked venous return.',
       'mobile left flank mass': 'A kidney mass in a smoker suggests renal cell carcinoma, which grows into the renal vein.',
@@ -677,7 +677,7 @@ export default [
   {
     id: 'uwc_np116', src: 'NP-116', chapter: 'uwc-np-tumour', tag: 'Urothelial carcinoma',
     ask: 'What will further workup most likely find?',
-    s: 'A 68-year-old man has had **visible blood throughout urination** at times over 3 months, with no pain or urinary symptoms. Type 2 diabetes on metformin. He **worked at a rubber manufacturing plant for 35 years**. Vitals and abdomen normal. Creatinine 1.1.',
+    s: 'A 68-year-old man has had **visible blood throughout urination** at times over 3 months, with no pain or urinary symptoms. Type 2 diabetes on metformin. He **worked at a rubber manufacturing plant for 35 years**.',
     w: {
       'visible blood throughout urination': 'Painless gross hematuria in an older man is urothelial cancer until proven otherwise.',
       'worked at a rubber manufacturing plant for 35 years': 'Aromatic amines in rubber and dye work cause bladder cancer.',

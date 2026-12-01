@@ -8,7 +8,7 @@ export default [
   {
     id: 'uwc_np029', src: 'NP-029', chapter: 'uwc-np-glom', tag: 'Anti-GBM disease',
     ask: 'Light microscopy?',
-    s: 'A 43-year-old man has 2 weeks of **shortness of breath and profound fatigue**, with weight gain and ankle swelling. No prior conditions or medications. **BP 168/94**. Pitting ankle edema. Urine: **2+ protein, 5 to 7 WBC and 75 to 100 RBC/hpf**. Immunofluorescence of his kidney biopsy is shown.',
+    s: 'A 43-year-old man has 2 weeks of **shortness of breath and profound fatigue**, with weight gain and ankle swelling. **BP 168/94**. Pitting ankle edema. Urine: **2+ protein, 5 to 7 WBC and 75 to 100 RBC/hpf**. Immunofluorescence of his kidney biopsy is shown.',
     w: {
       'shortness of breath and profound fatigue': 'Retained salt and water, or bleeding into the lungs, can cause breathlessness.',
       'BP 168/94': 'A falling GFR retains salt and water, raising blood pressure in nephritic syndrome.',
@@ -48,7 +48,7 @@ export default [
   {
     id: 'uwc_np052', src: 'NP-052', chapter: 'uwc-np-glom', tag: 'Subepithelial humps',
     ask: 'What does the arrow mark?',
-    s: 'A 9-year-old girl has had **facial and periorbital puffiness** for 2 days. About **3 weeks ago she was treated with an antibiotic for a leg rash**. Temp 37.2 C, **BP 150/90**. Generalized swelling, no rash. **Urine: protein and blood**. An electron micrograph of her disease is shown.',
+    s: 'A 9-year-old girl has had **facial and periorbital puffiness** for 2 days. About **3 weeks ago she was treated with an antibiotic for a leg rash**. **BP 150/90**. Generalized swelling. **Urine: protein and blood**. An electron micrograph of her disease is shown.',
     w: {
       'facial and periorbital puffiness': 'A falling GFR retains salt and water, which shows first around the eyes.',
       '3 weeks ago she was treated with an antibiotic for a leg rash': 'A strep skin infection weeks earlier sets up poststreptococcal GN.',
@@ -106,12 +106,12 @@ export default [
   {
     id: 'uwc_np097', src: 'NP-097', chapter: 'uwc-np-glom', tag: 'Nephritic child',
     ask: 'Most likely diagnosis?',
-    s: 'A 10-year-old boy noticed **dark brown urine** yesterday after swimming practice. **BP 130/80**. **Periorbital edema**; rest of exam normal. Na, K, BUN normal; **creatinine 1.4**; CK 86. Urine: 1+ protein, negative leukocyte esterase and nitrites, 1 to 2 WBC/hpf, many RBCs and **red cell casts**.',
+    s: 'A 10-year-old boy noticed **dark brown urine** yesterday after swimming practice. **BP 130/80**. **Periorbital edema**. **Creatinine 1.4**; CK normal. Urine: 1+ protein, many RBCs and **red cell casts**.',
     w: {
       'dark brown urine': 'Glomerular bleeding gives urine a dark, cola color.',
       'BP 130/80': 'Raised for a 10-year-old: salt and water retention.',
       'Periorbital edema': 'Fluid retained by injured glomeruli collects around the eyes.',
-      'creatinine 1.4': 'High for a child: GFR has fallen.',
+      'Creatinine 1.4': 'High for a child: GFR has fallen.',
       'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
     },
     a: 'Postinfectious glomerulonephritis',
@@ -145,7 +145,7 @@ export default [
   {
     id: 'uwc_np120', src: 'NP-120', chapter: 'uwc-np-glom', tag: 'PSGN immunofluorescence',
     ask: 'What do the fluorescent areas indicate?',
-    s: 'An 8-year-old boy has sudden **facial puffiness**; for 24 hours he has tired easily and had **dark urine**. He was **treated for a skin infection 3 weeks ago**. Temp normal, **BP 140/94**. Periorbital and mild ankle edema. A kidney biopsy is shown.',
+    s: 'An 8-year-old boy has sudden **facial puffiness**; for 24 hours he has tired easily and had **dark urine**. He was **treated for a skin infection 3 weeks ago**. **BP 140/94**. Periorbital and mild ankle edema. A kidney biopsy is shown.',
     w: {
       'facial puffiness': 'Salt and water retention shows first in the face.',
       'dark urine': 'Glomerular bleeding gives cola-colored urine.',
@@ -165,7 +165,7 @@ export default [
   {
     id: 'uwc_np168', src: 'NP-168', chapter: 'uwc-np-glom', tag: 'Low C3 in PSGN',
     ask: 'Which additional finding is most likely?',
-    s: 'A 12-year-old boy has a **puffy face with periorbital edema**. Urine: protein 1+, trace blood, 3 to 5 WBC and 20 to 30 RBC/hpf, **red cell casts**, no crystals. A biopsy image of his disease is shown.',
+    s: 'A 12-year-old boy has a **puffy face with periorbital edema**. Urine: protein 1+, trace blood, 20 to 30 RBC/hpf and **red cell casts**. A biopsy image of his disease is shown.',
     w: {
       'puffy face with periorbital edema': 'Salt and water retention in nephritic syndrome.',
       'red cell casts': 'Red cell casts place the bleeding in the glomeruli.',
@@ -222,7 +222,7 @@ export default [
   {
     id: 'uwc_np161', src: 'NP-161', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 42-year-old man has weeks of worsening **generalized swelling** and weight gain. BP 130/80. Mild ascites, pitting edema to the knees. **Albumin 2.2**, creatinine 1.0. Urine: no blood on dipstick, **4+ protein**, 1 to 2 RBC and WBC/hpf; **6.0 g protein/24 h**. An electron micrograph of a glomerular capillary is shown.',
+    s: 'A 42-year-old man has weeks of worsening **generalized swelling** and weight gain. Mild ascites, pitting edema to the knees. **Albumin 2.2**, creatinine 1.0. Urine: no blood, **4+ protein**; **6.0 g protein/24 h**. An electron micrograph of a glomerular capillary is shown.',
     w: {
       'generalized swelling': 'Fluid leaks into tissues when albumin is low.',
       'Albumin 2.2': 'Low albumin from urinary loss.',
@@ -242,7 +242,7 @@ export default [
   {
     id: 'uwc_np170', src: 'NP-170', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
     ask: 'Which additional finding is most likely?',
-    s: 'A 7-year-old boy has 2 days of **colicky abdominal pain**; today he passed **blood in his stool** and his **urine looked red**. Temp 37.2 C, HR 120. Diffusely tender abdomen. **Palpable purpura on his buttocks and legs**.',
+    s: 'A 7-year-old boy has 2 days of **colicky abdominal pain**; today he passed **blood in his stool** and his **urine looked red**. HR 120. Diffusely tender abdomen. **Palpable purpura on his buttocks and legs**.',
     w: {
       'colicky abdominal pain': 'Vasculitis of bowel vessels causes pain.',
       'blood in his stool': 'Bowel wall bleeding from vasculitis.',
@@ -262,11 +262,11 @@ export default [
   {
     id: 'uwc_np175', src: 'NP-175', chapter: 'uwc-np-glom', tag: 'NSAID minimal change',
     ask: 'Most likely diagnosis?',
-    s: 'A 15-year-old girl has a week of **periorbital swelling**. She has taken **ibuprofen daily for 3 months** for sports aches. Vitals normal. Pitting edema of both legs. Creatinine 0.5, **albumin 2.1**. Urine: **4+ protein, no blood**. A representative biopsy image is shown.',
+    s: 'A 15-year-old girl has a week of **periorbital swelling**. She has taken **ibuprofen daily for 3 months** for sports aches. Pitting edema of both legs. **Albumin 2.1**. Urine: **4+ protein, no blood**. A representative biopsy image is shown.',
     w: {
       'periorbital swelling': 'Fluid shifts to loose tissue when albumin is low.',
       'ibuprofen daily for 3 months': 'NSAIDs can cause a podocyte injury with nephrotic syndrome.',
-      'albumin 2.1': 'Low albumin from heavy urinary loss.',
+      'Albumin 2.1': 'Low albumin from heavy urinary loss.',
       '4+ protein, no blood': 'Heavy proteinuria with no blood is nephrotic syndrome.',
     },
     a: 'Minimal change disease',
@@ -321,7 +321,7 @@ export default [
   {
     id: 'uwc_np219', src: 'NP-219', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
     ask: 'What is the biopsy most likely to show?',
-    s: 'A 17-year-old boy has had **episodes of hematuria**: the first a year ago **during a flulike illness**, a second 6 months ago, both self-limited. No family history. BUN 14, creatinine 0.8. Urine: protein 2+, trace blood, negative LE and nitrites, 1 to 2 WBC and **20 to 30 RBC/hpf**.',
+    s: 'A 17-year-old boy has had **episodes of hematuria**: the first a year ago **during a flulike illness**, a second 6 months ago, both self-limited. Creatinine 0.8. Urine: protein 2+, trace blood, **20 to 30 RBC/hpf**.',
     w: {
       'episodes of hematuria': 'Recurrent, self-limited hematuria is typical of IgA nephropathy.',
       'during a flulike illness': 'Hematuria with an infection, not weeks after, points to IgA nephropathy.',
@@ -342,7 +342,7 @@ export default [
   {
     id: 'uwc_np011', src: 'NP-011', chapter: 'uwc-np-vasc', tag: 'Hypertensive nephrosclerosis',
     ask: 'Most likely cause?',
-    s: 'A 70-year-old man has worsening tiredness and has not seen a doctor in 15 years. He takes naproxen now and then for knee arthritis. Normal prostate exam. Hb 10.5, creatinine 3.0, BUN 45, K 5.1. **Normal urine sediment**. **Ultrasound: two small kidneys**, no hydronephrosis. Biopsy: **thick-walled, narrowed small arteries with scarred glomeruli**.',
+    s: 'A 70-year-old man has worsening tiredness and has not seen a doctor in 15 years. He takes naproxen now and then for knee arthritis. Hb 10.5, creatinine 3.0, BUN 45, K 5.1. **Normal urine sediment**. **Ultrasound: two small kidneys**, no hydronephrosis. Biopsy: **thick-walled, narrowed small arteries with scarred glomeruli**.',
     w: {
       'Normal urine sediment': 'A bland sediment points away from glomerulonephritis and toward vascular or chronic disease.',
       'Ultrasound: two small kidneys': 'Small kidneys mean long-standing chronic kidney disease.',
@@ -361,7 +361,7 @@ export default [
   {
     id: 'uwc_np138', src: 'NP-138', chapter: 'uwc-np-vasc', tag: 'Diabetic screening',
     ask: 'Which urine substance best screens for early diabetic nephropathy?',
-    s: 'A 21-year-old woman has had **type 1 diabetes for 6 years** on insulin. No retinopathy, normal foot sensation and **normal kidney function**. HbA1c 7%.',
+    s: 'A 21-year-old woman has had **type 1 diabetes for 6 years** on insulin, with **normal kidney function**. HbA1c 7%.',
     w: {
       'type 1 diabetes for 6 years': 'Annual screening for nephropathy starts 5 years after a type 1 diagnosis.',
       'normal kidney function': 'Early diabetic nephropathy shows up in the urine before creatinine rises.',
@@ -398,7 +398,7 @@ export default [
   {
     id: 'uwc_np020', src: 'NP-020', chapter: 'uwc-np-vasc', tag: 'ACE inhibitor in RAS',
     ask: 'The creatinine rise reflects a drug effect on which structure?',
-    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. ECG normal, creatinine 1.1, no proteinuria. He starts **ramipril**. Three weeks later: BP 142/85, **creatinine 2**.',
+    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. Creatinine 1.1. He starts **ramipril**. Three weeks later: BP 142/85, **creatinine 2**.',
     w: {
       'chest pain on exertion': 'Angina points to widespread atherosclerosis.',
       'Weak right femoral pulse': 'Peripheral artery disease: the renal arteries may be narrowed too.',
@@ -439,7 +439,7 @@ export default [
   {
     id: 'uwc_np139', src: 'NP-139', chapter: 'uwc-np-vasc', tag: 'Atherosclerotic RAS',
     ask: 'Most likely diagnosis?',
-    s: 'A 62-year-old man has vague **abdominal pain after eating** that fades over hours, with 4.5 kg weight loss over 2 months. Hypertension, high cholesterol; **smoked a pack a day for 40 years**. **BP 175/105**. Soft, non-tender abdomen. Abdominal CT is shown.',
+    s: 'A 62-year-old man has vague **abdominal pain after eating** that fades over hours, with 4.5 kg weight loss over 2 months. Hypertension, high cholesterol; **smoked a pack a day for 40 years**. **BP 175/105**. Abdominal CT is shown.',
     w: {
       'abdominal pain after eating': 'Postprandial pain with weight loss suggests mesenteric ischemia from atherosclerosis.',
       'smoked a pack a day for 40 years': 'Smoking drives atherosclerosis of the aorta and its branches.',
@@ -534,7 +534,7 @@ export default [
   {
     id: 'uwc_np012', src: 'NP-012', chapter: 'uwc-np-dev', tag: 'Potter sequence',
     ask: 'Autopsy finding?',
-    s: 'A newborn boy, 1 hour old, born at 39 weeks, has tachypnea and hypoxia. His mother had no prenatal care. C-section for **recurrent variable decelerations**. **Flattened nose** and **bilateral club feet**. **Breath sounds markedly reduced on both sides**. Despite ventilation his oxygen does not improve, and he dies an hour later.',
+    s: 'A newborn boy, 1 hour old, born at 39 weeks, has tachypnea and hypoxia. C-section for **recurrent variable decelerations**. **Flattened nose** and **bilateral club feet**. **Breath sounds markedly reduced on both sides**. Despite ventilation his oxygen does not improve, and he dies an hour later.',
     w: {
       'recurrent variable decelerations': 'Too little amniotic fluid lets the cord get compressed during labor.',
       'Flattened nose': 'Without amniotic fluid cushioning, the uterus compresses the face (Potter facies).',
@@ -554,7 +554,7 @@ export default [
   {
     id: 'uwc_np086', src: 'NP-086', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney origin',
     ask: 'Fusion of which embryologic structure explains the CT?',
-    s: 'A 30-year-old woman has **recurrent UTIs and kidney stones**. Vitals and exam are normal. Abdominal CT is shown.',
+    s: 'A 30-year-old woman has **recurrent UTIs and kidney stones**. Abdominal CT is shown.',
     w: {
       'recurrent UTIs and kidney stones': 'Abnormally shaped kidneys drain poorly, causing stasis, infection and stones.',
     },
@@ -571,7 +571,7 @@ export default [
   {
     id: 'uwc_np141', src: 'NP-141', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney counselling',
     ask: 'Best response to the parents?',
-    s: 'A woman in her first pregnancy has an 18-week ultrasound; fundal height is normal for dates. The **fetal kidneys are joined at their lower ends and sit low in the abdomen**. The rest of the scan is normal. The parents ask how this will affect the child.',
+    s: 'A woman in her first pregnancy has an 18-week ultrasound. The **fetal kidneys are joined at their lower ends and sit low in the abdomen**. The parents ask how this will affect the child.',
     w: {
       'fetal kidneys are joined at their lower ends and sit low in the abdomen': 'A horseshoe kidney usually works normally but drains poorly, so urine can stagnate.',
     },
@@ -588,7 +588,7 @@ export default [
   {
     id: 'uwc_np147', src: 'NP-147', chapter: 'uwc-np-dev', tag: 'Urachal remnant',
     ask: 'Which structure is his abnormality related to?',
-    s: 'A 7-year-old boy has just finished antibiotics for an E. coli UTI; he has had **2 earlier febrile UTIs**. Abdomen normal; no hydronephrosis. Voiding cystourethrogram: **contrast fills the bladder and extends in a straight line toward the umbilicus**.',
+    s: 'A 7-year-old boy has just finished antibiotics for an E. coli UTI; he has had **2 earlier febrile UTIs**. No hydronephrosis. Voiding cystourethrogram: **contrast fills the bladder and extends in a straight line toward the umbilicus**.',
     w: {
       '2 earlier febrile UTIs': 'Recurrent infections suggest an anatomic problem.',
       'contrast fills the bladder and extends in a straight line toward the umbilicus': 'A remnant tract running from the bladder dome to the umbilicus.',
@@ -606,7 +606,7 @@ export default [
   {
     id: 'uwc_np215', src: 'NP-215', chapter: 'uwc-np-dev', tag: 'ADPKD at birth',
     ask: 'If kidney disease develops later, which is most likely?',
-    s: 'A **newborn\'s abdominal ultrasound shows normal kidneys**: normal size, structure and position. The baby is well, with a normal exam. The child is **diagnosed with kidney disease later in life**.',
+    s: 'A **newborn\'s abdominal ultrasound shows normal kidneys**: normal size, structure and position. The child is **diagnosed with kidney disease later in life**.',
     w: {
       'newborn\'s abdominal ultrasound shows normal kidneys': 'Congenital and recessive cystic diseases usually show up before or at birth.',
       'diagnosed with kidney disease later in life': 'Cysts that grow slowly over decades become visible only in adulthood.',
@@ -626,7 +626,7 @@ export default [
   {
     id: 'uwc_np027', src: 'NP-027', chapter: 'uwc-np-tumour', tag: 'Clear cell RCC metastases',
     ask: 'Primary site of the metastases?',
-    s: 'A 63-year-old man has fever, poor appetite and chest pain on deep breathing. He has had no regular medical care and has smoked half a pack a day for 30 years. **Hematocrit 56%**. Imaging: **multiple round lesions in both lungs**. Biopsy of one lesion is shown.',
+    s: 'A 63-year-old man has fever, poor appetite and chest pain on deep breathing. He has smoked half a pack a day for 30 years. **Hematocrit 56%**. Imaging: **multiple round lesions in both lungs**. Biopsy of one lesion is shown.',
     w: {
       'Hematocrit 56%': 'Some tumors make erythropoietin, raising the red cell mass (paraneoplastic polycythemia).',
       'multiple round lesions in both lungs': 'Round "cannonball" lesions in both lungs are typical bloodborne metastases.',
@@ -662,7 +662,7 @@ export default [
   {
     id: 'uwc_np085', src: 'NP-085', chapter: 'uwc-np-tumour', tag: 'Bladder cancer stage',
     ask: 'Which feature would most suggest a poor prognosis?',
-    s: 'A 73-year-old man has had **bright red blood at the end of urination** several times, without frequency or pain. Hypertension, chronic bronchitis; **smoked a pack a day for 30 years**. Exam normal. Urine: blood; **cytology positive for malignant cells**. Cystoscopy with biopsy is planned.',
+    s: 'A 73-year-old man has had **bright red blood at the end of urination** several times, without frequency or pain. Hypertension, chronic bronchitis; **smoked a pack a day for 30 years**. Urine: blood; **cytology positive for malignant cells**. Cystoscopy with biopsy is planned.',
     w: {
       'bright red blood at the end of urination': 'Painless hematuria in an older smoker suggests urothelial cancer.',
       'smoked a pack a day for 30 years': 'Smoking is the main risk factor for bladder cancer.',
@@ -681,7 +681,7 @@ export default [
   {
     id: 'uwc_np123', src: 'NP-123', chapter: 'uwc-np-tumour', tag: 'Urothelial cancer risk',
     ask: 'Major risk factor for his current condition?',
-    s: 'A 68-year-old man has **intermittent painless hematuria**. Transdermal testosterone for low testosterone and ED. **Smoked a pack a day for 40 years**; drinks daily; travels to Mexico for work. Exam normal; smooth prostate. Urine: >50 RBC/hpf, no casts or dysmorphic cells; **cytology positive for malignant cells**. Kidney ultrasound normal.',
+    s: 'A 68-year-old man has **intermittent painless hematuria**. Transdermal testosterone for low testosterone and ED. **Smoked a pack a day for 40 years**; drinks daily; travels to Mexico for work. Smooth prostate. Urine: >50 RBC/hpf, no casts or dysmorphic cells; **cytology positive for malignant cells**. Kidney ultrasound normal.',
     w: {
       'intermittent painless hematuria': 'Painless hematuria in an older man suggests urothelial cancer.',
       'Smoked a pack a day for 40 years': 'Tobacco carcinogens are excreted in urine and bathe the urothelium.',
@@ -700,7 +700,7 @@ export default [
   {
     id: 'uwc_np125', src: 'NP-125', chapter: 'uwc-np-tumour', tag: 'RCC with hypercalcaemia',
     ask: 'Most likely diagnosis?',
-    s: 'A 64-year-old man has **intermittent hematuria** for 2 months and has **lost 4.5 kg**. **Smoked a pack a day for 30 years**. Vitals and abdomen normal. Enlarged, firm prostate. **Calcium 12.3**. Urine: 30 to 40 RBC/hpf, no protein, no casts. Abdominal CT is shown.',
+    s: 'A 64-year-old man has **intermittent hematuria** for 2 months and has **lost 4.5 kg**. **Smoked a pack a day for 30 years**. Enlarged, firm prostate. **Calcium 12.3**. Urine: 30 to 40 RBC/hpf, no casts. Abdominal CT is shown.',
     w: {
       'intermittent hematuria': 'Painless hematuria in an older smoker suggests a urinary tract cancer.',
       'lost 4.5 kg': 'Weight loss suggests malignancy.',

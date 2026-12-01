@@ -26,7 +26,7 @@ export default [
   {
     id: 'uwc_np055', src: 'NP-055', chapter: 'uwc-np-aki', tag: 'NSAIDs and the afferent arteriole',
     ask: 'What explains the temporary decline in kidney function?',
-    s: 'A 60-year-old woman\'s creatinine is 2.2 (1.2 a year ago). She has **systolic heart failure** from nonischemic cardiomyopathy on a stable regimen. No dyspnea, fever, rash or leg swelling. She has taken **ibuprofen for 2 weeks** for knee osteoarthritis. **Urinalysis is bland**. Off ibuprofen, kidney function normalizes within a week.',
+    s: 'A 60-year-old woman\'s creatinine is 2.2 (1.2 a year ago). She has **systolic heart failure** from nonischemic cardiomyopathy on a stable regimen. She has taken **ibuprofen for 2 weeks** for knee osteoarthritis. **Urinalysis is bland**. Off ibuprofen, kidney function normalizes within a week.',
     w: {
       'systolic heart failure': 'Low cardiac output makes the kidney depend on prostaglandins to keep the afferent arteriole open.',
       'ibuprofen for 2 weeks': 'NSAIDs block prostaglandin synthesis.',
@@ -123,7 +123,7 @@ export default [
   {
     id: 'uwc_np167', src: 'NP-167', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN sites',
     ask: 'Which kidney structures most likely show ischemic injury?',
-    s: 'A 54-year-old man with an acute MI has a **cardiac arrest**, is resuscitated and stays stable. On day 2 his **urine output falls to 400 mL/day**. BP 115/68. Creatinine 1.1 to 2.4, BUN 16 to 26. Urine: **muddy brown casts**.',
+    s: 'A 54-year-old man with an acute MI has a **cardiac arrest**, is resuscitated and stays stable. On day 2 his **urine output falls to 400 mL/day**. Creatinine 1.1 to 2.4, BUN 16 to 26. Urine: **muddy brown casts**.',
     w: {
       'cardiac arrest': 'Loss of circulation starves the kidney of oxygen.',
       'urine output falls to 400 mL/day': 'Oliguria after an ischemic insult to the kidney.',
@@ -181,7 +181,7 @@ export default [
   {
     id: 'uwc_np196', src: 'NP-196', chapter: 'uwc-np-aki', tag: 'Papillary necrosis in sickle trait',
     ask: 'Most likely cause of the blood in his urine?',
-    s: 'A 21-year-old man has 1 day of **left flank pain and visible hematuria** with small clots. No dysuria; first episode. No medical problems. **His younger sister has sickle cell disease**. Temp 36.7 C, BP 126/70, HR 100. Exam normal, no CVA tenderness.',
+    s: 'A 21-year-old man has 1 day of **left flank pain and visible hematuria** with small clots; it is his first episode. **His younger sister has sickle cell disease**. HR 100.',
     w: {
       'left flank pain and visible hematuria': 'Bleeding from the kidney with clots passing down the ureter.',
       'His younger sister has sickle cell disease': 'He may carry sickle cell trait, which sickles in the hypoxic, hypertonic renal medulla.',
@@ -221,7 +221,7 @@ export default [
   {
     id: 'uwc_np024', src: 'NP-024', chapter: 'uwc-np-ab', tag: 'Anion gap acidosis',
     ask: 'Acid-base disorder?',
-    s: 'A 36-year-old man is **confused, nauseated and hard to rouse**. Temp normal, HR 86, RR 22. **pH 7.25, PaCO2 28**. **Na 136, Cl 90, HCO3 12**.',
+    s: 'A 36-year-old man is **confused, nauseated and hard to rouse**. RR 22. **pH 7.25, PaCO2 28**. **Na 136, Cl 90, HCO3 12**.',
     w: {
       'confused, nauseated and hard to rouse': 'A toxin or a metabolic acid can depress consciousness.',
       'pH 7.25, PaCO2 28': 'Acidemia with a low PaCO2: the primary problem is metabolic, with respiratory compensation.',
@@ -259,7 +259,7 @@ export default [
   {
     id: 'uwc_np077', src: 'NP-077', chapter: 'uwc-np-ab', tag: 'Saline acidosis',
     ask: 'Changes since admission: blood pH, serum HCO3, serum Cl, urine Na?',
-    s: 'A 58-year-old woman with a small bowel obstruction is admitted for non-surgical care. Vitals, CBC and metabolic panel are normal. She is kept nil by mouth and given **about 6 L of isotonic saline** over 2 days. **No vomiting or diarrhea**; her pain improves.',
+    s: 'A 58-year-old woman with a small bowel obstruction is admitted for non-surgical care with normal labs. She is kept nil by mouth and given **about 6 L of isotonic saline** over 2 days. **No vomiting or diarrhea**; her pain improves.',
     w: {
       'about 6 L of isotonic saline': 'Saline has far more chloride than plasma; the chloride load dilutes bicarbonate (hyperchloremic acidosis).',
       'No vomiting or diarrhea': 'No GI acid or base losses, so the changes come from the fluid itself.',
@@ -333,7 +333,7 @@ export default [
   {
     id: 'uwc_np187', src: 'NP-187', chapter: 'uwc-np-ab', tag: 'DKA gas',
     ask: 'Which acid-base values best fit his condition?',
-    s: 'A 23-year-old man has hours of abdominal pain, nausea and one vomit; his **urine smells fruity**. For days he has had **more thirst, more urination and weight loss**. No prior problems. Pale, cool hands and feet; soft abdomen.',
+    s: 'A 23-year-old man has hours of abdominal pain, nausea and one vomit; his **urine smells fruity**. For days he has had **more thirst, more urination and weight loss**. Pale, cool hands and feet.',
     w: {
       'urine smells fruity': 'Ketones are spilling into the urine.',
       'more thirst, more urination and weight loss': 'New diabetes: glucose pulls water into the urine; ketoacids cause acidosis.',
@@ -372,7 +372,7 @@ export default [
   {
     id: 'uwc_np220', src: 'NP-220', chapter: 'uwc-np-ab', tag: 'Diarrhoea acidosis',
     ask: 'Expected pH, PaCO2 and bicarbonate?',
-    s: 'A 34-year-old woman has had **watery diarrhea for 3 days**. No fever or other conditions. Mild abdominal discomfort.',
+    s: 'A 34-year-old woman has had **watery diarrhea for 3 days**.',
     w: {
       'watery diarrhea for 3 days': 'Stool is rich in bicarbonate; losing it causes metabolic acidosis with respiratory compensation.',
     },
@@ -411,7 +411,7 @@ export default [
   {
     id: 'uwc_np228', src: 'NP-228', chapter: 'uwc-np-ab', tag: 'Salicylate poisoning',
     ask: 'Most likely cause?',
-    s: 'A 16-year-old girl, well at lunch 6 hours ago, is now confused. **Temp 38.3 C**, HR 104, **RR 30**, SpO2 97%. Disoriented, normal reactive pupils, clear lungs, tender upper abdomen. **Na 140, Cl 104, HCO3 14**; glucose 78; **lactate 7.5**.',
+    s: 'A 16-year-old girl, well at lunch 6 hours ago, is now confused. **Temp 38.3 C**, HR 104, **RR 30**, SpO2 97%. Disoriented; tender upper abdomen. **Na 140, Cl 104, HCO3 14**; glucose 78; **lactate 7.5**.',
     w: {
       'Temp 38.3 C': 'Salicylates uncouple oxidative phosphorylation, generating heat.',
       'RR 30': 'Salicylates stimulate the respiratory center directly.',
@@ -548,7 +548,7 @@ export default [
   {
     id: 'uwc_np046', src: 'NP-046', chapter: 'uwc-np-ckd', tag: 'Primary hyperparathyroidism bone',
     ask: 'Associated bone change?',
-    s: 'A 46-year-old woman has **recurrent renal colic** (2 stones in 2 years; latest 80% calcium phosphate, 20% oxalate). She has **aches all over** and **peptic ulcer disease** on famotidine. **Calcium 12.0, phosphorus 2.4**, 24-h urine calcium 350 mg (normal 100 to 300). Na, K, Cl and creatinine normal.',
+    s: 'A 46-year-old woman has **recurrent renal colic** (2 stones in 2 years; latest 80% calcium phosphate, 20% oxalate). She has **aches all over** and **peptic ulcer disease** on famotidine. **Calcium 12.0, phosphorus 2.4**, 24-h urine calcium 350 mg (normal 100 to 300).',
     w: {
       'recurrent renal colic': 'Excess calcium in the urine forms calcium stones.',
       'aches all over': 'PTH-driven bone resorption causes bone pain.',
@@ -589,7 +589,7 @@ export default [
   {
     id: 'uwc_np073', src: 'NP-073', chapter: 'uwc-np-ckd', tag: 'Coeliac osteomalacia',
     ask: 'Expected serum calcium, phosphorus and PTH?',
-    s: 'A 30-year-old woman has months of **diarrhea and weight loss**, **diffuse bone pain** and weakness. Levothyroxine for hypothyroidism. BMI 17. Soft, non-tender abdomen. Microcytic anemia, low albumin; magnesium and TSH normal. **Anti-tissue transglutaminase IgA positive**.',
+    s: 'A 30-year-old woman has months of **diarrhea and weight loss**, **diffuse bone pain** and weakness. Levothyroxine for hypothyroidism. BMI 17. Microcytic anemia, low albumin, normal magnesium. **Anti-tissue transglutaminase IgA positive**.',
     w: {
       'diarrhea and weight loss': 'Malabsorption limits uptake of fat-soluble vitamin D and calcium.',
       'diffuse bone pain': 'Poorly mineralized bone (osteomalacia) aches.',
@@ -609,7 +609,7 @@ export default [
   {
     id: 'uwc_np090', src: 'NP-090', chapter: 'uwc-np-ckd', tag: 'PTH and phosphate',
     ask: 'Mechanism of his low serum phosphate?',
-    s: 'A 50-year-old man has new constipation. Exam normal. Creatinine 1.1, **calcium 11.3**, **phosphorus 1.9**, **PTH 98** (normal 10 to 65).',
+    s: 'A 50-year-old man has new constipation. Creatinine 1.1, **calcium 11.3**, **phosphorus 1.9**, **PTH 98** (normal 10 to 65).',
     w: {
       'calcium 11.3': 'High calcium with constipation suggests primary hyperparathyroidism.',
       'phosphorus 1.9': 'Phosphate is low despite normal kidney function.',
@@ -628,7 +628,7 @@ export default [
   {
     id: 'uwc_np134', src: 'NP-134', chapter: 'uwc-np-ckd', tag: 'Humoral hypercalcaemia',
     ask: 'Which substance is most likely raised in serum?',
-    s: 'A 65-year-old woman has worsening weakness and lethargy, **frequent urination** for days and **5 kg weight loss** over a month. Smokes 1 to 2 packs a day for 40 years. Dry mucosa. **Calcium 14.0**; glucose and urinalysis normal. Imaging: **8 cm right lung mass** with mediastinal nodes and **no bone lesions**.',
+    s: 'A 65-year-old woman has worsening weakness and lethargy, **frequent urination** for days and **5 kg weight loss** over a month. Smokes 1 to 2 packs a day for 40 years. Dry mucosa. **Calcium 14.0**. Imaging: **8 cm right lung mass** with mediastinal nodes and **no bone lesions**.',
     w: {
       'frequent urination': 'High calcium blocks ADH action in the collecting duct.',
       '5 kg weight loss': 'Unexplained weight loss in a heavy smoker suggests cancer.',
@@ -670,7 +670,7 @@ export default [
   {
     id: 'uwc_np182', src: 'NP-182', chapter: 'uwc-np-ckd', tag: 'Post-thyroidectomy PTH loss',
     ask: 'An increase in which of the following best explains his symptoms?',
-    s: 'A 45-year-old man has a **thyroidectomy for papillary thyroid cancer**. On day 2 he has **perioral tingling and leg cramps**. Vitals, strength and reflexes normal. **Chvostek sign** present.',
+    s: 'A 45-year-old man has a **thyroidectomy for papillary thyroid cancer**. On day 2 he has **perioral tingling and leg cramps**. **Chvostek sign** present.',
     w: {
       'thyroidectomy for papillary thyroid cancer': 'The parathyroid glands can be damaged or removed.',
       'perioral tingling and leg cramps': 'Tingling and cramps are symptoms of low calcium.',
@@ -728,7 +728,7 @@ export default [
   {
     id: 'uwc_np039', src: 'NP-039', chapter: 'uwc-np-ckd', tag: 'Sevelamer',
     ask: 'How does sevelamer lower phosphorus?',
-    s: 'A 55-year-old woman has **stage IV CKD** from type 2 diabetes. Hb 10.5, **phosphorus 7.2**, PTH 100 (normal 10 to 65), creatinine 3.3, BUN 88; calcium 8.8 and albumin 3.7 normal. Phosphorus stays high **despite strict dietary phosphate restriction**, and she starts sevelamer.',
+    s: 'A 55-year-old woman has **stage IV CKD** from type 2 diabetes. Hb 10.5, **phosphorus 7.2**, PTH 100 (normal 10 to 65), creatinine 3.3, BUN 88. Phosphorus stays high **despite strict dietary phosphate restriction**, and she starts sevelamer.',
     w: {
       'stage IV CKD': 'With a low GFR, filtered phosphate falls and phosphate builds up.',
       'phosphorus 7.2': 'High phosphate drives secondary hyperparathyroidism.',
@@ -785,7 +785,7 @@ export default [
   {
     id: 'uwc_np127', src: 'NP-127', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
     ask: 'Expected phosphate, PTH and calcitriol?',
-    s: 'A 50-year-old man with **polycystic kidney disease** has constant, deep **pain in his shoulders, arms and legs**. Hypertension on ramipril. Large palpable kidneys. Two years ago BUN 25, creatinine 2.3. Now electrolytes normal, **BUN 66, creatinine 5.5, calcium 7.5**.',
+    s: 'A 50-year-old man with **polycystic kidney disease** has constant, deep **pain in his shoulders, arms and legs**. Hypertension on ramipril. Large palpable kidneys. Two years ago BUN 25, creatinine 2.3. Now **BUN 66, creatinine 5.5, calcium 7.5**.',
     w: {
       'polycystic kidney disease': 'Progressive cysts destroy functioning kidney tissue.',
       'pain in his shoulders, arms and legs': 'Bone pain from renal osteodystrophy.',

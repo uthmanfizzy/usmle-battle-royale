@@ -48,7 +48,7 @@ export default [
   {
     id: 'uwc_np236', src: 'NP-236', chapter: 'uwc-np-ab', tag: 'Distal (type 1) RTA',
     ask: 'What best explains these findings?',
-    s: 'A 56-year-old woman with **Sjogren syndrome** has generalized muscle weakness and cramps. No medications. **Low potassium, low bicarbonate, normal anion gap** and **low urinary ammonium excretion**.',
+    s: 'A 56-year-old woman with **Sjogren syndrome** has generalized muscle weakness and cramps. **Low potassium, low bicarbonate, normal anion gap** and **low urinary ammonium excretion**.',
     w: {
       'Sjogren syndrome': 'Sjogren syndrome can cause autoimmune damage to the kidney tubules.',
       'Low potassium, low bicarbonate, normal anion gap': 'A hypokalemic, hyperchloremic metabolic acidosis.',
@@ -124,7 +124,7 @@ export default [
   {
     id: 'uwc_np146', src: 'NP-146', chapter: 'uwc-np-ab', tag: 'Pyloric stenosis',
     ask: 'Most likely arterial blood gas?',
-    s: 'A 4-week-old term boy has 3 days of **increasingly forceful, non-bilious vomiting** of formula after feeds. No fever. BP normal, **HR 182**. **Sunken fontanelle and dry mucosa**. Soft, non-distended abdomen.',
+    s: 'A 4-week-old term boy has 3 days of **increasingly forceful, non-bilious vomiting** of formula after feeds. **HR 182**. **Sunken fontanelle and dry mucosa**.',
     w: {
       'increasingly forceful, non-bilious vomiting': 'Pyloric stenosis: losing stomach acid leaves bicarbonate behind.',
       'HR 182': 'A very fast heart rate from volume loss.',
@@ -162,7 +162,7 @@ export default [
   {
     id: 'uwc_np197', src: 'NP-197', chapter: 'uwc-np-ab', tag: 'Hidden diuretic use',
     ask: 'Which results would most suggest furosemide misuse?',
-    s: 'A 21-year-old health care worker with **bulimia nervosa** has weakness and dizziness. She **denies vomiting or laxatives**. Alert; BP 110/60, HR 102; dry mouth. **Urine drug screen: large amount of furosemide**.',
+    s: 'A 21-year-old health care worker with **bulimia nervosa** has weakness and dizziness. She **denies vomiting or laxatives**. BP 110/60, HR 102; dry mouth. **Urine drug screen: large amount of furosemide**.',
     w: {
       'bulimia nervosa': 'Purging can be by vomiting, laxatives or diuretics.',
       'denies vomiting or laxatives': 'Each method leaves a different electrolyte and urine pattern.',
@@ -243,7 +243,7 @@ export default [
   {
     id: 'uwc_np049', src: 'NP-049', chapter: 'uwc-np-water', tag: 'SIADH',
     ask: 'Expected serum osmolality, urine osmolality and urine sodium?',
-    s: 'A 60-year-old man who has smoked a pack a day for 40 years has weeks of cough with blood-flecked sputum, poor appetite and 7 kg weight loss. Vitals normal; occasional left wheezes. **Chest x-ray: left hilar mass with adenopathy**. **Serum sodium is low**.',
+    s: 'A 60-year-old man who has smoked a pack a day for 40 years has weeks of cough with blood-flecked sputum, poor appetite and 7 kg weight loss. Occasional left wheezes. **Chest x-ray: left hilar mass with adenopathy**. **Serum sodium is low**.',
     w: {
       'Chest x-ray: left hilar mass with adenopathy': 'A central mass in a heavy smoker suggests small cell lung cancer, which can secrete ADH.',
       'Serum sodium is low': 'ADH makes the kidney hold water, diluting the blood sodium (SIADH).',
@@ -262,10 +262,10 @@ export default [
   {
     id: 'uwc_np092', src: 'NP-092', chapter: 'uwc-np-water', tag: 'Drug-induced SIADH',
     ask: 'Which medication most likely caused her condition?',
-    s: 'A 68-year-old woman has days of headache and nausea and is now confused and lethargic. She has a **seizure disorder**, hypertension, type 2 diabetes and bipolar disorder. Vitals normal; **moist mucosa, normal JVP, no edema**. **Na 118**, BUN and creatinine normal. **Serum osmolality low, urine osmolality high**.',
+    s: 'A 68-year-old woman has days of headache and nausea and is now confused and lethargic. She has a **seizure disorder**, hypertension, type 2 diabetes and bipolar disorder. **Moist mucosa, normal JVP, no edema**. **Na 118**, BUN and creatinine normal. **Serum osmolality low, urine osmolality high**.',
     w: {
       'seizure disorder': 'Some antiepileptic drugs cause SIADH.',
-      'moist mucosa, normal JVP, no edema': 'Euvolemia fits SIADH rather than volume loss or overload.',
+      'Moist mucosa, normal JVP, no edema': 'Euvolemia fits SIADH rather than volume loss or overload.',
       'Na 118': 'Severe hyponatremia causes headache, confusion and lethargy.',
       'Serum osmolality low, urine osmolality high': 'Concentrated urine despite dilute plasma means inappropriate ADH action.',
     },
@@ -302,7 +302,7 @@ export default [
   {
     id: 'uwc_np181', src: 'NP-181', chapter: 'uwc-np-water', tag: 'Lithium nephrogenic DI',
     ask: 'Which part of the nephron is most likely impaired?',
-    s: 'A 35-year-old woman **treated for bipolar disorder** has excessive thirst and frequent urination, waking 3 to 4 times a night. After **8 hours with nothing to eat or drink**, her **urine specific gravity is 1.005**. Glucose and protein negative; trace ketones.',
+    s: 'A 35-year-old woman **treated for bipolar disorder** has excessive thirst and frequent urination, waking 3 to 4 times a night. After **8 hours with nothing to eat or drink**, her **urine specific gravity is 1.005**. No glucose in the urine.',
     w: {
       'treated for bipolar disorder': 'Lithium makes the collecting duct resistant to ADH.',
       '8 hours with nothing to eat or drink': 'Deprivation should make the urine concentrated.',
@@ -341,7 +341,7 @@ export default [
   {
     id: 'uwc_np058', src: 'NP-058', chapter: 'uwc-np-water', tag: 'Primary polydipsia',
     ask: 'Best long-term treatment?',
-    s: 'A 28-year-old woman has months of weakness and **frequent, large-volume urination**. She is a stressed single mother who sometimes uses alcohol and marijuana. Exam normal. Glucose 95, **Na 132**. No urine cells. **Urine osmolality during fluid restriction, with vasopressin at hour 7**, is shown.',
+    s: 'A 28-year-old woman has months of weakness and **frequent, large-volume urination**. She is a stressed single mother who sometimes uses alcohol and marijuana. Glucose 95, **Na 132**. **Urine osmolality during fluid restriction, with vasopressin at hour 7**, is shown.',
     w: {
       'frequent, large-volume urination': 'Polyuria comes from drinking too much water or from not concentrating urine.',
       'Na 132': 'Low sodium favors too much water intake; diabetes insipidus tends to raise sodium.',
@@ -395,7 +395,7 @@ export default [
   {
     id: 'uwc_np190', src: 'NP-190', chapter: 'uwc-np-water', tag: 'ADH and urea',
     ask: 'Clearance of which substance would fall most after the injection?',
-    s: 'A 45-year-old woman has **polyuria and nocturia**. Vitals normal; dry mouth. During water deprivation her **urine output and osmolality do not change**. After **desmopressin**, output falls and osmolality rises.',
+    s: 'A 45-year-old woman has **polyuria and nocturia**, with a dry mouth. During water deprivation her **urine output and osmolality do not change**. After **desmopressin**, output falls and osmolality rises.',
     w: {
       'polyuria and nocturia': 'Large urine volumes suggest diabetes insipidus.',
       'urine output and osmolality do not change': 'No concentration without ADH: central DI.',
@@ -414,7 +414,7 @@ export default [
   {
     id: 'uwc_np035', src: 'NP-035', chapter: 'uwc-np-water', tag: 'Mannitol',
     ask: 'Acute effect on serum Na, filtrate osmolality and tubular flow?',
-    s: 'A 62-year-old hypertensive man has a sudden severe headache and 1 hour of increasing drowsiness. BP 180/95, HR 60, RR 10. He responds only to pain; no left limb movement; **right pupil larger and sluggish**. **CT: right basal ganglia bleed with midline shift**. Labs normal. He is intubated and given **IV mannitol**.',
+    s: 'A 62-year-old hypertensive man has a sudden severe headache and 1 hour of increasing drowsiness. BP 180/95, HR 60, RR 10. He responds only to pain; no left limb movement; **right pupil larger and sluggish**. **CT: right basal ganglia bleed with midline shift**. He is intubated and given **IV mannitol**.',
     w: {
       'right pupil larger and sluggish': 'A dilated pupil on the side of the bleed warns of herniation from raised intracranial pressure.',
       'CT: right basal ganglia bleed with midline shift': 'The mass effect raises intracranial pressure.',
@@ -434,7 +434,7 @@ export default [
   {
     id: 'uwc_np103', src: 'NP-103', chapter: 'uwc-np-water', tag: 'BUN in hypovolaemia',
     ask: 'Which change in kidney function is most likely?',
-    s: 'A 76-year-old man has had **3 large bloody bowel movements** this morning and feels light-headed. Sigmoid diverticulosis, with a similar bleed 2 years ago. Temp normal, **BP 90/50, HR 110**. Mildly lethargic, **delayed capillary refill**. Abdomen normal.',
+    s: 'A 76-year-old man has had **3 large bloody bowel movements** this morning and feels light-headed. Sigmoid diverticulosis, with a similar bleed 2 years ago. **BP 90/50, HR 110**. Mildly lethargic, **delayed capillary refill**.',
     w: {
       '3 large bloody bowel movements': 'Brisk lower GI bleeding causes volume loss.',
       'BP 90/50, HR 110': 'Hypotension with tachycardia means hypovolemia.',

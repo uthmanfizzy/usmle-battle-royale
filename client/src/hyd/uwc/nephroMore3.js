@@ -8,7 +8,7 @@ export default [
   {
     id: 'uwc_np041', src: 'NP-041', chapter: 'uwc-np-phys', tag: 'ACE inhibitor labs',
     ask: 'Which drug explains the change in kidney function?',
-    s: 'A 59-year-old man treated for high cholesterol, diabetes and hypertension started a **new medication 3 weeks ago**. He has no new complaints. **Potassium has risen from 4.8 to 5.2** and **creatinine from 1.2 to 1.6**.',
+    s: 'A 59-year-old man treated for high cholesterol, diabetes and hypertension started a **new medication 3 weeks ago**. **Potassium has risen from 4.8 to 5.2** and **creatinine from 1.2 to 1.6**.',
     w: {
       'new medication 3 weeks ago': 'The timing ties the lab changes to the new drug.',
       'Potassium has risen from 4.8 to 5.2': 'Less angiotensin II means less aldosterone, so potassium is retained.',
@@ -85,7 +85,7 @@ export default [
   {
     id: 'uwc_np101', src: 'NP-101', chapter: 'uwc-np-phys', tag: 'Mirabegron',
     ask: 'Best drug effect?',
-    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Vitals normal; pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
+    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
     w: {
       'urge incontinence': 'An overactive detrusor contracts too early, before the bladder is full.',
       'mild cognitive impairment': 'Anticholinergics worsen confusion in the elderly.',
@@ -104,7 +104,7 @@ export default [
   {
     id: 'uwc_np111', src: 'NP-111', chapter: 'uwc-np-phys', tag: 'Thiazide hypokalaemia',
     ask: 'Most likely cause of his muscle symptoms?',
-    s: 'A 63-year-old man has **muscle weakness with severe leg cramps** that disrupt his sleep; he stopped daily exercise 3 days ago. He was started on **chlorthalidone and amlodipine 4 weeks ago** for hypertension. BP 140/86, HR 90, regular. Foot pulses palpable, no leg swelling.',
+    s: 'A 63-year-old man has **muscle weakness with severe leg cramps** that disrupt his sleep; he stopped daily exercise 3 days ago. He was started on **chlorthalidone and amlodipine 4 weeks ago** for hypertension. Foot pulses are palpable.',
     w: {
       'muscle weakness with severe leg cramps': 'Electrolyte loss affects muscle excitability.',
       'chlorthalidone and amlodipine 4 weeks ago': 'Thiazide-like diuretics send more sodium to the collecting duct, where potassium is lost.',
@@ -122,10 +122,10 @@ export default [
   {
     id: 'uwc_np135', src: 'NP-135', chapter: 'uwc-np-phys', tag: 'Acetazolamide effects',
     ask: 'Changes in PaCO2, total calcium, urine potassium and urine pH?',
-    s: 'A 30-year-old woman with obesity has near-daily headaches and blurry vision. **Bilateral papilledema**; normal imaging and labs. **Raised opening pressure** on lumbar puncture: idiopathic intracranial hypertension. She is told to lose weight and starts **acetazolamide**.',
+    s: 'A 30-year-old woman with obesity has near-daily headaches and blurry vision. **Bilateral papilledema** and a **raised opening pressure** on lumbar puncture: idiopathic intracranial hypertension. She is told to lose weight and starts **acetazolamide**.',
     w: {
       'Bilateral papilledema': 'Raised intracranial pressure swells the optic discs.',
-      'Raised opening pressure': 'Confirms idiopathic intracranial hypertension.',
+      'raised opening pressure': 'Confirms idiopathic intracranial hypertension.',
       'acetazolamide': 'Carbonic anhydrase inhibition wastes bicarbonate in the urine, causing a metabolic acidosis.',
     },
     cols: ['PaCO2', 'Serum calcium', 'Urine K', 'Urine pH'],
@@ -241,7 +241,7 @@ export default [
   {
     id: 'uwc_np042', src: 'NP-042', chapter: 'uwc-np-phys', tag: 'Ageing kidney',
     ask: 'Which age-related kidney change also matters?',
-    s: 'A **healthy 62-year-old woman** wants to donate a kidney to her 26-year-old son, who is on dialysis for chronic glomerulonephritis. They share a blood group. No medications; normal vitals and exam.',
+    s: 'A **healthy 62-year-old woman** wants to donate a kidney to her 26-year-old son, who is on dialysis for chronic glomerulonephritis. They share a blood group.',
     w: {
       'healthy 62-year-old woman': 'Even healthy kidneys lose nephrons with age, so GFR slowly falls.',
     },
@@ -423,7 +423,7 @@ export default [
   {
     id: 'uwc_np117', src: 'NP-117', chapter: 'uwc-np-stones', tag: 'Stone prevention',
     ask: 'Which advice would most likely prevent recurrence?',
-    s: 'A 32-year-old woman has **sudden left flank pain radiating to the groin**, with nausea. She **cannot find a comfortable position**; the pain comes and goes. Temp normal, BP 140/90, HR 92. Mild left flank percussion tenderness; reduced bowel sounds.',
+    s: 'A 32-year-old woman has **sudden left flank pain radiating to the groin**, with nausea. She **cannot find a comfortable position**; the pain comes and goes. BP 140/90, HR 92. Mild left flank percussion tenderness.',
     w: {
       'sudden left flank pain radiating to the groin': 'Pain following the ureter is renal colic from a stone.',
       'cannot find a comfortable position': 'Colic makes patients restless.',
@@ -441,7 +441,7 @@ export default [
   {
     id: 'uwc_np199', src: 'NP-199', chapter: 'uwc-np-stones', tag: 'Idiopathic hypercalciuria',
     ask: 'Which laboratory finding is most likely?',
-    s: 'A 32-year-old man has **sudden severe right flank pain radiating to the groin** with **visible hematuria**. No fever, dysuria or prior episodes. Vitals normal. Right flank tender. Imaging: **stone in the mid right ureter**.',
+    s: 'A 32-year-old man has **sudden severe right flank pain radiating to the groin** with **visible hematuria**; it is his first episode. Imaging: **stone in the mid right ureter**.',
     w: {
       'sudden severe right flank pain radiating to the groin': 'Colicky pain to the groin is renal colic from a stone.',
       'visible hematuria': 'A stone scraping the ureter causes bleeding.',
@@ -479,7 +479,7 @@ export default [
   {
     id: 'uwc_np227', src: 'NP-227', chapter: 'uwc-np-stones', tag: 'Stone haematuria',
     ask: 'What would urinalysis most likely show?',
-    s: 'A 57-year-old man has nausea, vomiting and **severe cramping right flank pain**; a milder episode settled days ago. Type 2 diabetes, obesity, high cholesterol, hypertension and **gout**. Right flank tender. BUN and creatinine normal. Ultrasound: **right hydronephrosis and a dilated upper ureter**.',
+    s: 'A 57-year-old man has nausea, vomiting and **severe cramping right flank pain**; a milder episode settled days ago. Type 2 diabetes, obesity, high cholesterol, hypertension and **gout**. Right flank tender. Ultrasound: **right hydronephrosis and a dilated upper ureter**.',
     w: {
       'severe cramping right flank pain': 'Renal colic from a ureteral stone.',
       'gout': 'High uric acid and acidic urine form uric acid stones.',
@@ -500,7 +500,7 @@ export default [
   {
     id: 'uwc_np048', src: 'NP-048', chapter: 'uwc-np-stones', tag: 'Ureteric injury',
     ask: 'What explains the flank mass?',
-    s: 'A 46-year-old woman with invasive cervical cancer has a **total abdominal hysterectomy with removal of both tubes and ovaries**, plus **enlarged pelvic lymph nodes**. A week later she has **left flank pain spreading to the groin**. Vitals normal. A **ballotable left flank mass** is felt.',
+    s: 'A 46-year-old woman with invasive cervical cancer has a **total abdominal hysterectomy with removal of both tubes and ovaries**, plus **enlarged pelvic lymph nodes**. A week later she has **left flank pain spreading to the groin**. A **ballotable left flank mass** is felt.',
     w: {
       'total abdominal hysterectomy with removal of both tubes and ovaries': 'The ureter runs right beside the uterine artery and ovarian vessels and can be tied or cut.',
       'enlarged pelvic lymph nodes': 'Dissecting along the pelvic vessels puts the ureter at risk.',
@@ -539,7 +539,7 @@ export default [
   {
     id: 'uwc_np072', src: 'NP-072', chapter: 'uwc-np-stones', tag: 'Urge incontinence drugs',
     ask: 'Appropriate drug effect?',
-    s: 'A 52-year-old woman has had incontinence almost daily for months. Each episode **starts with an urge to urinate**, and she usually **cannot reach the bathroom in time**. Exam, pelvic exam and urinalysis are normal. **Urodynamics: detrusor instability**. Non-drug measures have failed.',
+    s: 'A 52-year-old woman has had incontinence almost daily for months. Each episode **starts with an urge to urinate**, and she usually **cannot reach the bathroom in time**. **Urodynamics: detrusor instability**. Non-drug measures have failed.',
     w: {
       'starts with an urge to urinate': 'Leaking after a sudden urge is urge incontinence.',
       'cannot reach the bathroom in time': 'The bladder contracts before she can get there.',
@@ -558,7 +558,7 @@ export default [
   {
     id: 'uwc_np080', src: 'NP-080', chapter: 'uwc-np-stones', tag: 'UPJ obstruction',
     ask: 'Where is the obstruction most likely?',
-    s: 'A 34-year-old woman at 18 weeks in her first, uncomplicated pregnancy has a detailed ultrasound: **severe hydronephrosis of one fetal kidney** with **no ureteral dilation**. Male genitalia.',
+    s: 'A 34-year-old woman at 18 weeks in her first pregnancy has a detailed ultrasound: **severe hydronephrosis of one fetal kidney** with **no ureteral dilation**. Male genitalia.',
     w: {
       'severe hydronephrosis of one fetal kidney': 'A block on one side only is above the bladder.',
       'no ureteral dilation': 'If the ureter is not dilated, the block is where the pelvis meets the ureter.',
@@ -616,7 +616,7 @@ export default [
   {
     id: 'uwc_np106', src: 'NP-106', chapter: 'uwc-np-stones', tag: 'Spastic bladder',
     ask: 'Which urodynamic abnormality is most likely?',
-    s: 'A 45-year-old man with **multiple sclerosis** has incontinence with **increasing frequency and urges he cannot control**. Vitals normal. Mild **spastic paraparesis**, brisk reflexes, bilateral Babinski and a thoracic sensory level. MRI: **new demyelinating lesion in the mid-thoracic cord**.',
+    s: 'A 45-year-old man with **multiple sclerosis** has incontinence with **increasing frequency and urges he cannot control**. Mild **spastic paraparesis**, brisk reflexes, bilateral Babinski and a thoracic sensory level. MRI: **new demyelinating lesion in the mid-thoracic cord**.',
     w: {
       'multiple sclerosis': 'MS lesions can interrupt the brain\'s control of the bladder.',
       'increasing frequency and urges he cannot control': 'The bladder contracts reflexly before it is full.',
@@ -636,11 +636,10 @@ export default [
   {
     id: 'uwc_np122', src: 'NP-122', chapter: 'uwc-np-stones', tag: 'Primary enuresis',
     ask: 'Most likely cause of his bedwetting?',
-    s: 'A 5-year-old boy **wets the bed 4 or 5 nights a week** but has been **dry by day since age 3**. He voids about 5 times a day with a strong stream; soft daily stools. Otherwise healthy; growth along the 75th percentile. **Vitals, exam and urinalysis normal**.',
+    s: 'A 5-year-old boy **wets the bed 4 or 5 nights a week** but has been **dry by day since age 3**. He voids about 5 times a day with a strong stream and has soft daily stools.',
     w: {
       'wets the bed 4 or 5 nights a week': 'Nighttime-only wetting at 5 is common primary nocturnal enuresis.',
       'dry by day since age 3': 'Normal daytime control argues against a structural or neurologic bladder problem.',
-      'Vitals, exam and urinalysis normal': 'No sign of infection, diabetes or a spinal problem.',
     },
     a: 'Slow maturation of brain bladder control',
     wrong: {
@@ -696,7 +695,7 @@ export default [
   {
     id: 'uwc_np144', src: 'NP-144', chapter: 'uwc-np-stones', tag: 'BPH haematuria',
     ask: 'Most likely cause of the blood in his urine?',
-    s: 'A 58-year-old man has a year of **hesitancy, weak stream and nocturia**. No clots, dysuria, fever or trauma. **Smooth, enlarged, non-tender prostate**; PSA normal. Urine: 20 to 30 RBC/hpf, no casts. Cystoscopy: **bladder wall trabeculations** with normal lining.',
+    s: 'A 58-year-old man has a year of **hesitancy, weak stream and nocturia**. **Smooth, enlarged, non-tender prostate**; PSA normal. Urine: 20 to 30 RBC/hpf, no casts. Cystoscopy: **bladder wall trabeculations** with normal lining.',
     w: {
       'hesitancy, weak stream and nocturia': 'Lower urinary tract symptoms of an enlarged prostate.',
       'Smooth, enlarged, non-tender prostate': 'Benign prostatic hyperplasia grows new, fragile surface vessels.',
@@ -751,7 +750,7 @@ export default [
   {
     id: 'uwc_np160', src: 'NP-160', chapter: 'uwc-np-stones', tag: 'Reflux nephropathy',
     ask: 'Most likely cause of her condition?',
-    s: 'A 12-year-old girl, new to the US with no routine care, has **high blood pressure** on repeated readings. She has had **several bouts of fever and abdominal pain** treated with antibiotics without a prescription. No family hypertension. Ultrasound: **dilated calyces with cortical scarring in both kidneys, mostly at the poles**.',
+    s: 'A 12-year-old girl, new to the US with no routine care, has **high blood pressure** on repeated readings. She has had **several bouts of fever and abdominal pain** treated with antibiotics without a prescription. Ultrasound: **dilated calyces with cortical scarring in both kidneys, mostly at the poles**.',
     w: {
       'high blood pressure': 'Scarred kidneys release renin.',
       'several bouts of fever and abdominal pain': 'Repeated untreated pyelonephritis in childhood.',
@@ -789,7 +788,7 @@ export default [
   {
     id: 'uwc_np193', src: 'NP-193', chapter: 'uwc-np-stones', tag: 'Postrenal AKI',
     ask: 'Most likely cause of his kidney dysfunction?',
-    s: 'A 76-year-old man has pain in both flanks, nausea and **no urine for 24 hours**. Diet-controlled diabetes, knee arthritis, occasional naproxen. Temp normal, BP 140/90. **Suprapubic fullness** and mild **tenderness at both CVAs**. **BUN 32, creatinine 2.6** (normal 4 weeks ago).',
+    s: 'A 76-year-old man has pain in both flanks, nausea and **no urine for 24 hours**. Diet-controlled diabetes, knee arthritis, occasional naproxen. **Suprapubic fullness** and mild **tenderness at both CVAs**. **BUN 32, creatinine 2.6** (normal 4 weeks ago).',
     w: {
       'no urine for 24 hours': 'Anuria suggests complete obstruction.',
       'Suprapubic fullness': 'A full bladder that cannot empty.',

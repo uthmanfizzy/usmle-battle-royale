@@ -9,7 +9,7 @@ export default [
   {
     id: 'uwc_np074', src: 'NP-074', chapter: 'uwc-np-aki', tag: 'Prerenal azotaemia',
     ask: 'Most likely diagnosis?',
-    s: 'A 78-year-old woman, discharged 5 days ago after pyelonephritis (E. coli, now on levofloxacin), has had **nausea and poor appetite since discharge**; fever and urinary symptoms are gone. BP 116/68, HR 92. No flank tenderness. Na 144, K 3.6, **BUN 44, creatinine 1.7**. **Bland urinalysis**; **urine Na 10**. Kidney function was normal at discharge.',
+    s: 'A 78-year-old woman, discharged 5 days ago after pyelonephritis (E. coli, now on levofloxacin), has had **nausea and poor appetite since discharge**; fever and urinary symptoms are gone. BP 116/68, HR 92. Na 144, K 3.6, **BUN 44, creatinine 1.7**. **Bland urinalysis**; **urine Na 10**. Kidney function was normal at discharge.',
     w: {
       'nausea and poor appetite since discharge': 'Eating and drinking little leads to volume depletion.',
       'BUN 44, creatinine 1.7': 'A BUN:creatinine ratio over 20 suggests reduced kidney perfusion.',
@@ -29,7 +29,7 @@ export default [
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
     ask: 'Most likely cause of his condition?',
-    s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Afebrile, BP 130/80, bibasilar crackles. **Only 100 mL of urine in 6 hours**. **BUN 20 to 35, creatinine 1.3 to 2.5**. Urine microscopy is shown.',
+    s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Bibasilar crackles. **Only 100 mL of urine in 6 hours**. **BUN 20 to 35, creatinine 1.3 to 2.5**. Urine microscopy is shown.',
     w: {
       'CABG yesterday': 'Cardiac surgery with bypass can briefly cut kidney blood flow.',
       'Only 100 mL of urine in 6 hours': 'Oliguria after surgery despite fluids points to tubular injury.',
@@ -48,7 +48,7 @@ export default [
   {
     id: 'uwc_np118', src: 'NP-118', chapter: 'uwc-np-aki', tag: 'ATN: vulnerable segments',
     ask: 'Underlying cause of his acute kidney injury?',
-    s: 'A 72-year-old man has 3 days of fever, cough and confusion. **Temp 38.9 C, BP 70/50**, HR 112. Right lower lobe pneumonia; ICU, IV fluids and antibiotics. His **urine output stays low**, and on day 3 **creatinine is 3.6** (2.2 on admission). No prior kidney disease.',
+    s: 'A 72-year-old man has 3 days of fever, cough and confusion. **Temp 38.9 C, BP 70/50**, HR 112. Right lower lobe pneumonia; ICU, IV fluids and antibiotics. His **urine output stays low**, and on day 3 **creatinine is 3.6** (2.2 on admission).',
     w: {
       'Temp 38.9 C, BP 70/50': 'Septic shock cuts kidney blood flow.',
       'urine output stays low': 'Oliguria despite fluids means the tubules are injured.',
@@ -67,7 +67,7 @@ export default [
   {
     id: 'uwc_np054', src: 'NP-054', chapter: 'uwc-np-aki', tag: 'Contrast nephropathy',
     ask: 'Most likely kidney finding?',
-    s: 'A 62-year-old man was admitted 3 days ago with chest pain and a raised troponin without ST elevation. **Cardiac catheterization with contrast dye** showed 3-vessel disease; he awaits bypass. Today **BUN and creatinine are raised**. No fever; BP and HR have stayed normal. No new exam findings.',
+    s: 'A 62-year-old man was admitted 3 days ago with chest pain and a raised troponin without ST elevation. **Cardiac catheterization with contrast dye** showed 3-vessel disease; he awaits bypass. Today **BUN and creatinine are raised**. His BP has stayed normal.',
     w: {
       'Cardiac catheterization with contrast dye': 'Iodinated contrast constricts renal vessels and is directly toxic to tubular cells.',
       'BUN and creatinine are raised': 'A creatinine rise within days of contrast, with stable vitals, is contrast-induced kidney injury.',
@@ -104,7 +104,7 @@ export default [
   {
     id: 'uwc_np233', src: 'NP-233', chapter: 'uwc-np-aki', tag: 'Aminoglycoside ATN',
     ask: 'What would kidney histology most likely show?',
-    s: 'A 65-year-old woman gets **gentamicin** for a resistant abdominal infection. After a week her **urine output falls and creatinine is 2.3** (normal before). Afebrile, moist mucosa, no rash. Urine: protein 1+, 1 to 2 WBC, no RBCs, **granular casts**. **FENa above 2%**.',
+    s: 'A 65-year-old woman gets **gentamicin** for a resistant abdominal infection. After a week her **urine output falls and creatinine is 2.3** (normal before). Urine: protein 1+, **granular casts**. **FENa above 2%**.',
     w: {
       'gentamicin': 'Aminoglycosides are toxic to proximal tubule cells.',
       'urine output falls and creatinine is 2.3': 'Acute kidney injury after a week of a nephrotoxin.',
@@ -143,7 +143,7 @@ export default [
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
     ask: 'Most likely cause of his kidney problem?',
-    s: 'A 65-year-old man has 2 days of **rash and low-grade fever**. Recently diagnosed with gout, he has taken **indomethacin for 10 days**. Temp 38.1 C. **Widespread maculopapular rash**; moist mucosa, no sores. No CVA tenderness. **Creatinine 2.3** (1.1 two weeks ago). **Urine: many WBCs**.',
+    s: 'A 65-year-old man has 2 days of **rash and low-grade fever**. Recently diagnosed with gout, he has taken **indomethacin for 10 days**. Temp 38.1 C. **Widespread maculopapular rash**. **Creatinine 2.3** (1.1 two weeks ago). **Urine: many WBCs**.',
     w: {
       'rash and low-grade fever': 'Fever and rash after a new drug suggest a drug hypersensitivity reaction.',
       'indomethacin for 10 days': 'NSAIDs are a classic trigger of drug-induced kidney inflammation.',
@@ -220,10 +220,10 @@ export default [
   {
     id: 'uwc_np230', src: 'NP-230', chapter: 'uwc-np-aki', tag: 'Analgesic nephropathy',
     ask: 'Most likely diagnosis?',
-    s: 'A 64-year-old man has had back pain for 8 years and takes **several over-the-counter painkillers**, now daily naproxen. BP 135/70; trace leg edema. CBC and BUN normal; **creatinine 2.0**. Urine: protein 1+, **3 to 4 WBC/hpf**. Ultrasound: **shrunken, irregular kidneys with papillary calcifications**.',
+    s: 'A 64-year-old man has had back pain for 8 years and takes **several over-the-counter painkillers**, now daily naproxen. BP 135/70; trace leg edema. **Creatinine 2.0**. Urine: protein 1+, **3 to 4 WBC/hpf**. Ultrasound: **shrunken, irregular kidneys with papillary calcifications**.',
     w: {
       'several over-the-counter painkillers': 'Years of analgesic use injure the papillae and interstitium.',
-      'creatinine 2.0': 'Slowly declining kidney function.',
+      'Creatinine 2.0': 'Slowly declining kidney function.',
       '3 to 4 WBC/hpf': 'Sterile pyuria points to interstitial inflammation.',
       'shrunken, irregular kidneys with papillary calcifications': 'Scarred kidneys with calcified papillae follow years of analgesic injury.',
     },
@@ -335,7 +335,7 @@ export default [
   {
     id: 'uwc_np089', src: 'NP-089', chapter: 'uwc-np-stones', tag: 'Hyperparathyroid stones',
     ask: 'Most likely cause of her current condition?',
-    s: 'A 44-year-old woman has 4 hours of **sudden severe right lower abdominal pain**, nausea, vomiting and **hematuria**. A **similar episode a year ago** settled in hours. Smokes. BP 140/90, HR 102. Mild deep RLQ tenderness. BUN, creatinine, glucose normal. **Calcium 11, phosphorus 2.5**.',
+    s: 'A 44-year-old woman has 4 hours of **sudden severe right lower abdominal pain**, nausea, vomiting and **hematuria**. A **similar episode a year ago** settled in hours. BP 140/90, HR 102. Mild deep RLQ tenderness. **Calcium 11, phosphorus 2.5**.',
     w: {
       'sudden severe right lower abdominal pain': 'Colicky pain along the ureter is typical of a passing stone.',
       'hematuria': 'A stone scraping the ureter causes bleeding.',
@@ -355,7 +355,7 @@ export default [
   {
     id: 'uwc_np104', src: 'NP-104', chapter: 'uwc-np-stones', tag: 'Ureteral obstruction physiology',
     ask: 'What is most likely increased in his left kidney?',
-    s: 'A 51-year-old man has **sudden sharp left flank pain**, nausea and vomiting. He is in severe pain and **cannot find a comfortable position**. Abdomen soft, no masses. Imaging: **1 cm stone in the left proximal ureter** at L3, with **dilated renal pelvis and ureter above it**.',
+    s: 'A 51-year-old man has **sudden sharp left flank pain**, nausea and vomiting. He is in severe pain and **cannot find a comfortable position**. Imaging: **1 cm stone in the left proximal ureter** at L3, with **dilated renal pelvis and ureter above it**.',
     w: {
       'sudden sharp left flank pain': 'Renal colic from a stone blocking the ureter.',
       'cannot find a comfortable position': 'Colic makes patients restless, unlike peritonitis.',
@@ -375,7 +375,7 @@ export default [
   {
     id: 'uwc_np102', src: 'NP-102', chapter: 'uwc-np-stones', tag: 'Chronic obstruction',
     ask: 'What will his kidneys most likely show?',
-    s: 'A 68-year-old man has had a **weak stream, hesitancy and straining** for 2 years, slowly worsening. He now has **continuous leakage**, nocturia, frequency and urgency. No other problems or medications. Vitals normal; BMI 27.',
+    s: 'A 68-year-old man has had a **weak stream, hesitancy and straining** for 2 years, slowly worsening. He now has **continuous leakage**, nocturia, frequency and urgency.',
     w: {
       'weak stream, hesitancy and straining': 'Bladder outlet obstruction from an enlarged prostate.',
       'continuous leakage': 'Overflow incontinence: the over-full bladder spills over, and back pressure reaches the kidneys.',
@@ -393,7 +393,7 @@ export default [
   {
     id: 'uwc_np050', src: 'NP-050', chapter: 'uwc-np-stones', tag: 'Stress incontinence',
     ask: 'Cause of the leakage?',
-    s: 'A 48-year-old woman has **leaked urine when she sneezes or coughs** for 6 months, and now leaks during daily activity too. No weakness, numbness or fecal incontinence. Hypertension and type 2 diabetes; **4 uncomplicated vaginal deliveries**. No orthostatic drop. Pelvic exam normal, but **urine leaks when she coughs**. Neuro exam normal.',
+    s: 'A 48-year-old woman has **leaked urine when she sneezes or coughs** for 6 months, and now leaks during daily activity too. Hypertension and type 2 diabetes; **4 uncomplicated vaginal deliveries**. On exam, **urine leaks when she coughs**.',
     w: {
       'leaked urine when she sneezes or coughs': 'Leaking with a rise in abdominal pressure is stress incontinence.',
       '4 uncomplicated vaginal deliveries': 'Childbirth weakens the pelvic floor and urethral support.',
@@ -412,7 +412,7 @@ export default [
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
     ask: 'What explains her urinary symptoms?',
-    s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**. Glucose 160. Urine: no blood, negative LE, no bacteria, 3 to 4 WBC/hpf.',
+    s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**. Glucose 160. Urine: no blood or bacteria, 3 to 4 WBC/hpf.',
     w: {
       'frequent urination since a multiple sclerosis flare': 'MS lesions can remove the brain\'s inhibition of the bladder.',
       'leaked small amounts while trying to reach the bathroom': 'Leaking on the way after an urge is urge incontinence.',
@@ -471,7 +471,7 @@ export default [
   {
     id: 'uwc_np180', src: 'NP-180', chapter: 'uwc-np-stones', tag: 'Posterior urethral valves',
     ask: 'Most likely cause?',
-    s: 'A 1-week-old boy has **urosepsis** on antibiotics. Mother had no prenatal care; term vaginal birth. Vitals normal. **Distended lower abdomen**. Normal penis and scrotum. Ultrasound and VCUG: **thick-walled bladder, bilateral vesicoureteral reflux and bilateral hydronephrosis**.',
+    s: 'A 1-week-old boy has **urosepsis** on antibiotics. Mother had no prenatal care; term vaginal birth. **Distended lower abdomen**. Ultrasound and VCUG: **thick-walled bladder, bilateral vesicoureteral reflux and bilateral hydronephrosis**.',
     w: {
       'urosepsis': 'Urine that cannot drain becomes infected.',
       'Distended lower abdomen': 'A bladder that cannot empty swells above the pubis.',
