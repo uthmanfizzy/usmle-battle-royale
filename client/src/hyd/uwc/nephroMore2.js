@@ -837,7 +837,7 @@ export default [
       'Proximal tubule cells': 'Proximal tubule cells make active vitamin D, not EPO.',
       'Macula densa cells': 'The macula densa senses salt; it does not make EPO.',
     },
-    x: 'His anaemia comes from too little EPO. EPO is made by fibroblast-like cells between the tubules in the kidney cortex. They sense low oxygen through HIF. CKD destroys these cells.',
+    x: 'Her anaemia comes from too little EPO. EPO is made by fibroblast-like cells between the tubules in the kidney cortex. They sense low oxygen through HIF. CKD destroys these cells.',
     hy: ['Cells that make EPO: peritubular interstitial fibroblasts in the cortex.', 'Oxygen sensor that switches on EPO: HIF.', 'Drugs that raise EPO by stabilising HIF: daprodustat, roxadustat.', 'Cells that make renin: juxtaglomerular cells.'],
   },
   {
