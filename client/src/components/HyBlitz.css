@@ -245,3 +245,25 @@
 .hb-hist-who { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-hist-score { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
 .hb-hist-score small { color: var(--ink-3); font-weight: 600; margin-left: 4px; }
+
+/* Progress: the answerer's ratings, per deck (home) and in the lobby. */
+.hb-h2-sub { font-weight: 500; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
+.hb-tile-prog { font-size: 11px; color: var(--ink-3); }
+.hb-pbar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--line); }
+.hb-pbar > div { height: 100%; transition: width 0.4s; }
+.hb-pbar-right { background: var(--right); }
+.hb-pbar-close { background: var(--close); }
+.hb-pbar-miss { background: var(--miss); }
+.hb-prog { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.hb-prog li { display: flex; flex-direction: column; gap: 6px; }
+.hb-prog-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.hb-prog-name { font-weight: 700; }
+.hb-prog-name small { color: var(--ink-3); font-weight: 500; margin-left: 4px; }
+.hb-prog-pct { color: var(--gold); font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hb-prog-line { font-size: 13px; color: var(--ink-2); }
+.hb-prog-line b { font-weight: 700; }
+.hb-prog-line .r { color: var(--right); } .hb-prog-line .c { color: var(--close); } .hb-prog-line .m { color: var(--miss); }
+.hb-standing { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--panel); display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.hb-standing--off { color: var(--ink-2); }
+.hb-standing-line { color: var(--ink-2); font-size: 13px; }
+.hb-saved-note { margin: 0; text-align: center; font-size: 14px; color: var(--right); }

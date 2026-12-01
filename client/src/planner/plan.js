@@ -40,6 +40,7 @@ export const PLANNER_MODES = [
   Q('medjinx', 'MedJinx', '🧪', 45, 'Online'),
   Q('pvp_duel', 'PvP Duel', '🤺', 20, 'Online'),
   Q('scan_master', 'Scan Master', '🔬', 30, 'Online'),
+  Q('hy_blitz', 'HY Blitz', '⚡', 15, 'Online'),
   Q('solo', 'Solo Practice', '🧠', 60, 'Practice'),
   Q('training_grounds', 'Training Grounds', '🎯', 60, 'Practice'),
   Q('tower', 'Tower', '🏰', 75, 'Practice'),

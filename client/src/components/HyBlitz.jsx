@@ -15,6 +15,11 @@ import './HyBlitz.css';
  *
  * Finished games are saved on the server (hy_blitz_games); a signed-in player
  * sees their recent games on the home screen.
+ *
+ * Progress is the answerer's: every rating the asker gives is saved to the
+ * answerer's account. The home screen shows it per deck, and in the lobby the
+ * asker can draw from every card or only the answerer's review pile (latest
+ * grade Close or Missed).
  */
 
 const GRADE = {
@@ -54,13 +59,17 @@ export default function HyBlitz() {
   const [closed, setClosed] = useState('');
   const [connected, setConnected] = useState(socket.connected);
   const [history, setHistory] = useState([]);
+  const [progress, setProgress] = useState(null);
+  const signedIn = !!getToken();
 
-  // Recent saved games, refreshed whenever the player is back on the home screen.
+  // Recent games and progress, refreshed whenever the player is back on the home screen.
   useEffect(() => {
-    if (state || !getToken()) return;
+    if (state || !signedIn) return;
     authFetch('/api/hy-blitz/history').then(r => (r.ok ? r.json() : { games: [] }))
       .then(d => setHistory(d.games || [])).catch(() => {});
-  }, [state]);
+    authFetch('/api/hy-blitz/progress').then(r => (r.ok ? r.json() : null))
+      .then(d => setProgress(d?.decks || null)).catch(() => {});
+  }, [state, signedIn]);
 
   useEffect(() => {
     const onConnect = () => {
@@ -159,6 +168,9 @@ export default function HyBlitz() {
                   <span className="hb-tile-icon" aria-hidden="true">{d.icon}</span>
                   <span className="hb-tile-name">{d.name}</span>
                   {d.soon ? <span className="hb-chip">SOON</span> : <span className="hb-count">{d.count} cards</span>}
+                  {!d.soon && progress?.[d.id]?.seen > 0 && (
+                    <span className="hb-tile-prog">{progress[d.id].seen} seen · {progress[d.id].close + progress[d.id].miss} to review</span>
+                  )}
                 </button>
               ))}
             </div>
@@ -187,6 +199,8 @@ export default function HyBlitz() {
         </div>
         {error && <p className="hb-error" role="alert">{error}</p>}
       </section>
+
+      <ProgressPanel progress={progress} signedIn={signedIn} sources={catalog} />
 
       {history.length > 0 && (
         <section className="hb-panel">
@@ -240,7 +254,21 @@ function Lobby({ s, onLeave }) {
         </div>
       </div>
 
+      <AnswererCard s={s} />
+
       <div className="hb-panel">
+        <div className="hb-setting">
+          <span>Cards to ask</span>
+          <div className="hb-seg">
+            <button className={s.settings.pool === 'all' ? 'is-on' : ''} disabled={!isHost} onClick={() => set({ pool: 'all' })}>All cards</button>
+            <button className={s.settings.pool === 'review' ? 'is-on' : ''}
+              disabled={!isHost || !s.answerer?.review}
+              title={!s.answerer?.signedIn ? 'The answerer must be signed in to have a review pile.' : undefined}
+              onClick={() => set({ pool: 'review' })}>
+              Got wrong{s.answerer?.review ? ` (${s.answerer.review})` : ''}
+            </button>
+          </div>
+        </div>
         <div className="hb-setting">
           <span>Friend sees the question</span>
           <div className="hb-seg">
@@ -252,7 +280,7 @@ function Lobby({ s, onLeave }) {
           <span>Questions</span>
           <div className="hb-seg">
             {[10, 20, 30, 0].map(n => (
-              <button key={n} className={s.settings.count === n ? 'is-on' : ''} disabled={!isHost} onClick={() => set({ count: n })}>{n || `All ${s.deck.count}`}</button>
+              <button key={n} className={s.settings.count === n ? 'is-on' : ''} disabled={!isHost} onClick={() => set({ count: n })}>{n || `All ${s.settings.pool === 'review' ? s.answerer?.review || 0 : s.deck.count}`}</button>
             ))}
           </div>
         </div>
@@ -391,6 +419,11 @@ function Results({ s, onLeave }) {
           <span key={g} className={`hb-tally-item hb-tally-item--${g}`}>{d.icon} {counts[g] || 0} {d.label}</span>
         ))}
       </div>
+      {!isHost && (
+        <p className="hb-saved-note">{s.answerer?.signedIn
+          ? '✓ These ratings are saved to your HY Blitz progress.'
+          : 'Sign in next time to keep these ratings as your progress.'}</p>
+      )}
       <ol className="hb-list">
         {s.results.map((r, k) => (
           <li key={k} className={`hb-li hb-li--${r.grade}`}>
@@ -404,5 +437,82 @@ function Results({ s, onLeave }) {
         <button className="hb-btn" onClick={onLeave}>Leave</button>
       </div>
     </div>
+  );
+}
+
+/** In the lobby: where the answerer stands in this deck (their saved progress). */
+function AnswererCard({ s }) {
+  const a = s.answerer || {};
+  if (!s.guestHere) return null;
+  const isGuest = s.role === 'guest';
+  const who = isGuest ? 'Your progress' : `${s.guestName}'s progress`;
+  if (!a.signedIn) {
+    return (
+      <div className="hb-standing hb-standing--off">
+        <span className="hb-role">{who}</span>
+        <span>{isGuest ? 'You are not signed in, so these ratings will not be saved.' : `${s.guestName} is not signed in: ratings will not be saved and there is no review pile.`}</span>
+      </div>
+    );
+  }
+  if (a.loading) return <div className="hb-standing"><span className="hb-role">{who}</span><span>Loading…</span></div>;
+  return (
+    <div className="hb-standing">
+      <span className="hb-role">{who} · {s.deck.name}</span>
+      <Bar right={a.right} review={a.review} total={a.total} />
+      <span className="hb-standing-line">{a.seen} of {a.total} seen · {a.right} ✓ · {a.review} to review</span>
+    </div>
+  );
+}
+
+function Bar({ right = 0, close = null, miss = null, review = 0, total = 1 }) {
+  const pc = (n) => `${(n / Math.max(1, total)) * 100}%`;
+  return (
+    <div className="hb-pbar" aria-hidden="true">
+      <div className="hb-pbar-right" style={{ width: pc(right) }} />
+      {close == null
+        ? <div className="hb-pbar-miss" style={{ width: pc(review) }} />
+        : <><div className="hb-pbar-close" style={{ width: pc(close) }} /><div className="hb-pbar-miss" style={{ width: pc(miss) }} /></>}
+    </div>
+  );
+}
+
+/** Home screen: the player's progress as an answerer, per deck. */
+function ProgressPanel({ progress, signedIn, sources }) {
+  if (!signedIn) {
+    return (
+      <section className="hb-panel">
+        <h2 className="hb-h2">Your progress</h2>
+        <p className="hb-hint">Sign in to keep the ratings your friends give you, deck by deck, and to replay only the cards you got wrong.</p>
+      </section>
+    );
+  }
+  if (!progress) return null;
+  // Live decks, in catalog order (Step 1 then Step 2 CK).
+  const live = [];
+  for (const step of ['step1', 'step2']) {
+    for (const src of sources?.[step] || []) {
+      for (const d of src.decks) if (!d.soon && progress[d.id]) live.push({ ...progress[d.id], id: d.id, source: src.name });
+    }
+  }
+  if (!live.length) return null;
+  return (
+    <section className="hb-panel">
+      <h2 className="hb-h2">Your progress <span className="hb-h2-sub">rated by your friends when you answer</span></h2>
+      <ul className="hb-prog">
+        {live.map(d => (
+          <li key={d.id}>
+            <div className="hb-prog-head">
+              <span className="hb-prog-name">{d.icon} {d.name} <small>{d.source}</small></span>
+              <span className="hb-prog-pct">{d.seen ? Math.round((d.right / d.total) * 100) : 0}% mastered</span>
+            </div>
+            <Bar right={d.right} close={d.close} miss={d.miss} total={d.total} />
+            <div className="hb-prog-line">
+              {d.seen} / {d.total} seen · <b className="r">{d.right} ✓</b> · <b className="c">{d.close} ~</b> · <b className="m">{d.miss} ✗</b>
+              {d.ratedBy?.length > 0 && <> · rated by {d.ratedBy.join(', ')}</>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

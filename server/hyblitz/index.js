@@ -17,6 +17,17 @@
  * Every finished game is saved to hy_blitz_games (hy-blitz-migration.sql) when
  * Supabase is configured: who asked, who answered, the score and each card's
  * rating. Saving never blocks play; a missing table is logged once.
+ *
+ * Progress belongs to the ANSWERER: each rating the asker gives is written at
+ * once to hy_blitz_progress under the answerer's account (one row per user,
+ * deck and card: the latest grade and running counts). The asker can then
+ * draw a game from every card or only from the answerer's review pile (cards
+ * whose latest grade was Close or Missed). A guest who is not signed in plays
+ * normally but builds no progress.
+ *
+ * Daily Activity: when a game ends, each signed-in player gets one
+ * activity_sessions row (game_mode 'hy_blitz') and the Study Time credit,
+ * through the server's own logStudySession.
  */
 
 const crypto = require('crypto');
@@ -79,6 +90,12 @@ function catalog() {
 }
 
 const GRADES = { right: 1, close: 0.5, miss: 0 };
+const REVIEW = new Set(['close', 'miss']); // the "got it wrong" pile
+const POOLS = ['all', 'review'];
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ctx = { db: null, logStudySession: null }; // set by attach()
+const warned = new Set();
+const warnOnce = (key, msg) => { if (!warned.has(key)) { warned.add(key); console.warn(msg); } };
 const COUNTS = [10, 20, 30, 0]; // 0 = the whole deck
 const TIMERS = [0, 5, 10, 20];  // seconds; 0 = no timer
 const rooms = new Map();        // code -> room
@@ -104,6 +121,60 @@ function card(room, i) {
   return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind };
 }
 
+/** The answerer's standing in this deck, from their loaded progress. */
+function standing(room) {
+  if (!room.guestUserId) return { signedIn: false };
+  const rows = DECKS[room.deck].rows;
+  const p = room.guestProgress;
+  if (!p) return { signedIn: true, loading: true, total: rows.length };
+  let seen = 0, right = 0, review = 0;
+  for (const r of rows) {
+    const g = p.get(r.id)?.last_grade;
+    if (!g) continue;
+    seen += 1;
+    if (g === 'right') right += 1; else if (REVIEW.has(g)) review += 1;
+  }
+  return { signedIn: true, total: rows.length, seen, right, review };
+}
+
+function reviewIndexes(room) {
+  const p = room.guestProgress;
+  if (!p) return [];
+  return DECKS[room.deck].rows.map((r, i) => (REVIEW.has(p.get(r.id)?.last_grade) ? i : -1)).filter(i => i >= 0);
+}
+
+async function loadProgress(userId, deck) {
+  const map = new Map();
+  if (!ctx.db || !userId) return map;
+  try {
+    const { data, error } = await ctx.db.from('hy_blitz_progress')
+      .select('card_id, last_grade, seen, got_it, close, missed').eq('user_id', userId).eq('deck', deck).limit(5000);
+    if (error) warnOnce('progress-read', `[hy-blitz] progress not loaded (run hy-blitz-migration.sql?): ${error.message}`);
+    for (const r of data || []) map.set(r.card_id, r);
+  } catch (e) { warnOnce('progress-read', `[hy-blitz] progress load failed: ${e.message}`); }
+  return map;
+}
+
+/** One rating, written straight to the answerer's progress (not at game end, so a dropped game keeps it). */
+function recordRating(room, c, grade) {
+  if (!room.guestUserId || !room.guestProgress) return;
+  const prev = room.guestProgress.get(c.id) || { seen: 0, got_it: 0, close: 0, missed: 0 };
+  const row = {
+    user_id: room.guestUserId, deck: room.deck, card_id: c.id,
+    last_grade: grade, seen: prev.seen + 1,
+    got_it: prev.got_it + (grade === 'right' ? 1 : 0),
+    close: prev.close + (grade === 'close' ? 1 : 0),
+    missed: prev.missed + (grade === 'miss' ? 1 : 0),
+    last_rated_by: room.hostUserId || null, last_rated_by_name: room.hostName,
+    updated_at: new Date().toISOString(),
+  };
+  room.guestProgress.set(c.id, row);
+  if (!ctx.db) return;
+  Promise.resolve(ctx.db.from('hy_blitz_progress').upsert(row, { onConflict: 'user_id,deck,card_id' }))
+    .then(({ error } = {}) => { if (error) warnOnce('progress-write', `[hy-blitz] progress not saved (run hy-blitz-migration.sql?): ${error.message}`); })
+    .catch(e => warnOnce('progress-write', `[hy-blitz] progress save failed: ${e.message}`));
+}
+
 function score(room) {
   return room.ratings.reduce((s, g) => s + GRADES[g], 0);
 }
@@ -116,6 +187,7 @@ function view(room, forHost) {
     deck: { id: room.deck, name: DECKS[room.deck].name, icon: DECKS[room.deck].icon, count: DECKS[room.deck].rows.length },
     sourceName: room.sourceName, step: room.step,
     settings: { ...room.settings },
+    answerer: standing(room),
     total: room.order.length, index: room.i, score: score(room), rated: room.ratings.length,
   };
   if (room.phase === 'play') {
@@ -140,10 +212,12 @@ function broadcast(io, room) {
 }
 
 /** Save a finished game (fire and forget). Once per game, however it ended. */
-let warnedTable = false;
-function saveGame(room, db) {
-  if (!db || room.saved || !room.ratings.length) return;
+function saveGame(room) {
+  const db = ctx.db;
+  if (room.saved || !room.ratings.length) return;
   room.saved = true;
+  logActivity(room);
+  if (!db) return;
   const n = (g) => room.ratings.filter(x => x === g).length;
   const row = {
     step: room.step, source: room.source, deck: room.deck, room_code: room.code,
@@ -157,24 +231,64 @@ function saveGame(room, db) {
     cards: room.ratings.map((g, k) => { const c = card(room, k); return { id: c.id, topic: c.topic, q: c.q, a: c.a, grade: g }; }),
   };
   Promise.resolve(db.from('hy_blitz_games').insert(row)).then(({ error } = {}) => {
-    if (error && !warnedTable) { warnedTable = true; console.warn('[hy-blitz] game not saved (run hy-blitz-migration.sql?):', error.message); }
+    if (error) warnOnce('games', `[hy-blitz] game not saved (run hy-blitz-migration.sql?): ${error.message}`);
   }).catch(e => console.warn('[hy-blitz] save failed:', e.message));
 }
 
+/** Daily Activity + Study Time for each signed-in player (asker and answerer). */
+function logActivity(room) {
+  if (!ctx.logStudySession) return;
+  const endedAtMs = Date.now();
+  const seconds = Math.max(0, Math.round((endedAtMs - (room.startedAt || endedAtMs)) / 1000));
+  const answered = room.ratings.length;
+  const pct = answered ? Math.round((score(room) / answered) * 100) : null;
+  const subject = `${room.sourceName} · ${DECKS[room.deck].name}`;
+  const players = [
+    { id: room.guestUserId, scorePct: pct, outcomeType: 'score_pct' }, // the answerer's score
+    { id: room.hostUserId, scorePct: null, outcomeType: 'score_pct' }, // asker: time + count, no score of their own
+  ];
+  const done = new Set();
+  for (const pl of players) {
+    if (!pl.id || done.has(pl.id)) continue; // one row if someone plays both seats
+    done.add(pl.id);
+    Promise.resolve(ctx.logStudySession({
+      userId: pl.id, gameMode: 'hy_blitz', subject, seconds, questions: answered,
+      outcomeType: pl.outcomeType, scorePct: pl.scorePct, endedAtMs,
+    })).catch(e => console.warn('[hy-blitz] activity not logged:', e.message));
+  }
+}
+
+/** Per deck, from a user's progress rows: seen, latest grades, review pile. */
+function summarize(rows) {
+  const out = {};
+  for (const [id, d] of Object.entries(DECKS)) {
+    const ids = new Set(d.rows.map(r => r.id));
+    const mine = rows.filter(r => r.deck === id && ids.has(r.card_id));
+    const by = (g) => mine.filter(r => r.last_grade === g).length;
+    out[id] = {
+      name: d.name, icon: d.icon, total: d.rows.length, seen: mine.length,
+      right: by('right'), close: by('close'), miss: by('miss'),
+      ratedBy: [...new Set(mine.map(r => r.last_rated_by_name).filter(Boolean))].slice(0, 5),
+    };
+  }
+  return out;
+}
+
 /**
- * opts: { app, supabase, requireAuth, rateLimit } — all optional. Without
+ * opts: { app, supabase, requireAuth, rateLimit, logStudySession } — all optional. Without
  * Supabase the game still runs; nothing is saved and history is empty.
  */
 function attach(io, opts = {}) {
   const db = opts.supabase || null;
-  leaveDb = db;
+  ctx.db = db;
+  ctx.logStudySession = opts.logStudySession || null;
   if (opts.app && opts.requireAuth) {
     const limit = opts.rateLimit ? opts.rateLimit(30, 60000) : (_q, _r, next) => next();
     // The signed-in player's recent games, as asker or answerer.
     opts.app.get('/api/hy-blitz/history', limit, opts.requireAuth, async (req, res) => {
       if (!db) return res.json({ games: [] });
       const uid = req.userId;
-      if (!/^[0-9a-f-]{36}$/i.test(String(uid))) return res.json({ games: [] });
+      if (!UUID_RE.test(String(uid))) return res.json({ games: [] });
       const { data, error } = await db.from('hy_blitz_games')
         .select('id, created_at, step, source, deck, host_user_id, host_name, guest_user_id, guest_name, planned, answered, got_it, close, missed, score')
         .or(`host_user_id.eq.${uid},guest_user_id.eq.${uid}`)
@@ -184,6 +298,17 @@ function attach(io, opts = {}) {
         ...g, role: g.host_user_id === uid ? 'host' : 'guest',
         deckName: DECKS[g.deck]?.name || g.deck,
       })) });
+    });
+
+    // The signed-in player's progress as an ANSWERER, per deck: the ratings
+    // their friends gave them.
+    opts.app.get('/api/hy-blitz/progress', limit, opts.requireAuth, async (req, res) => {
+      const uid = req.userId;
+      if (!db || !UUID_RE.test(String(uid))) return res.json({ decks: summarize([]) });
+      const { data, error } = await db.from('hy_blitz_progress')
+        .select('deck, card_id, last_grade, last_rated_by_name').eq('user_id', uid).limit(20000);
+      if (error) return res.json({ decks: summarize([]), error: 'Progress is not available yet.' });
+      res.json({ decks: summarize(data || []) });
     });
   }
 
@@ -202,7 +327,8 @@ function attach(io, opts = {}) {
         code: newCode(), step, source: source.id, sourceName: source.name, deck: p.deck,
         hostId: socket.id, hostName: clean(p.name, 20) || 'Host', guestId: null, guestName: '',
         hostUserId: socket.tokenUserId || null, guestUserId: null, saved: false, startedAt: 0,
-        settings: { showQuestion: p.showQuestion !== false, count: 20, timer: 10 },
+        settings: { showQuestion: p.showQuestion !== false, count: 20, timer: 10, pool: 'all' },
+        guestProgress: null,
         phase: 'lobby', order: [], i: 0, ratings: [], askedAt: 0,
       };
       rooms.set(room.code, room);
@@ -220,9 +346,21 @@ function attach(io, opts = {}) {
       room.guestId = socket.id;
       room.guestName = clean(p.name, 20) || 'Friend';
       room.guestUserId = socket.tokenUserId || null;
+      room.guestProgress = null;
+      room.settings.pool = 'all';
       socket.data.hybCode = room.code;
       ack(cb, { ok: true, code: room.code });
       broadcast(io, room);
+      // Load the answerer's progress for this deck, then show the host the
+      // review pile. Checked again after the await: they may have left.
+      if (room.guestUserId) {
+        const uid = room.guestUserId;
+        loadProgress(uid, room.deck).then(map => {
+          if (rooms.get(room.code) !== room || room.guestUserId !== uid) return;
+          room.guestProgress = map;
+          broadcast(io, room);
+        });
+      }
     });
 
     socket.on('hyb:settings', (p = {}) => {
@@ -231,6 +369,7 @@ function attach(io, opts = {}) {
       if (room.phase === 'lobby') {
         if (COUNTS.includes(p.count)) room.settings.count = p.count;
         if (TIMERS.includes(p.timer)) room.settings.timer = p.timer;
+        if (POOLS.includes(p.pool)) room.settings.pool = p.pool;
       }
       broadcast(io, room);
     });
@@ -239,8 +378,10 @@ function attach(io, opts = {}) {
       const room = hostRoom(); if (!room) return ack(cb, { ok: false });
       if (!room.guestId) return ack(cb, { ok: false, error: 'Wait for your friend to join.' });
       const n = DECKS[room.deck].rows.length;
-      const take = room.settings.count ? Math.min(room.settings.count, n) : n;
-      room.order = shuffle([...Array(n).keys()]).slice(0, take);
+      const pool = room.settings.pool === 'review' ? reviewIndexes(room) : [...Array(n).keys()];
+      if (!pool.length) return ack(cb, { ok: false, error: `${room.guestName} has nothing to review in this deck yet.` });
+      const take = room.settings.count ? Math.min(room.settings.count, pool.length) : pool.length;
+      room.order = shuffle(pool).slice(0, take);
       room.i = 0; room.ratings = []; room.phase = 'play'; room.askedAt = Date.now();
       room.saved = false; room.startedAt = Date.now();
       ack(cb, { ok: true });
@@ -251,14 +392,15 @@ function attach(io, opts = {}) {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
       if (!(p.grade in GRADES) || p.index !== room.i) return; // stale or double tap
       room.ratings.push(p.grade);
-      if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room, db); } else { room.i += 1; room.askedAt = Date.now(); }
+      recordRating(room, card(room, room.i), p.grade);
+      if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room); } else { room.i += 1; room.askedAt = Date.now(); }
       broadcast(io, room);
     });
 
     socket.on('hyb:end', () => {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
       room.phase = 'done';
-      saveGame(room, db);
+      saveGame(room);
       broadcast(io, room);
     });
 
@@ -276,7 +418,7 @@ function attach(io, opts = {}) {
 /** Host leaving closes the lobby; a guest leaving frees the seat. */
 function leave(io, socket) {
   const r0 = socket.data.hybCode && rooms.get(socket.data.hybCode);
-  if (r0 && r0.phase === 'play' && (r0.hostId === socket.id || r0.guestId === socket.id)) saveGame(r0, leaveDb);
+  if (r0 && r0.phase === 'play' && (r0.hostId === socket.id || r0.guestId === socket.id)) saveGame(r0);
   const code = socket.data.hybCode;
   delete socket.data.hybCode;
   const room = code && rooms.get(code);
@@ -285,11 +427,10 @@ function leave(io, socket) {
     rooms.delete(code);
     if (room.guestId) io.to(room.guestId).emit('hyb:closed', { reason: `${room.hostName} closed the lobby.` });
   } else if (room.guestId === socket.id) {
-    room.guestId = null; room.guestName = '';
+    room.guestId = null; room.guestName = ''; room.guestUserId = null; room.guestProgress = null; room.settings.pool = 'all';
     if (room.phase === 'play') room.phase = 'lobby';
     broadcast(io, room);
   }
 }
 
-let leaveDb = null;
-module.exports = { attach, catalog, DECKS, view, rooms };
+module.exports = { attach, catalog, DECKS, view, rooms, summarize };

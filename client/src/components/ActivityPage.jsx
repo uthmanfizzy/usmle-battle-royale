@@ -65,6 +65,7 @@ const MODE_META = {
   hy_diseases:            { icon: '🩺', label: 'HY Diseases'       },
   hy_pathology:           { icon: '🔬', label: 'HY Pathology'      },
   uw_concise:             { icon: '⚡', label: 'MW Concise'        },
+  hy_blitz:               { icon: '⚡', label: 'HY Blitz'          },
   genetics_roulette:      { icon: '🧬', label: 'Genetics Roulette' },
   drug_match:             { icon: '💊', label: 'Drug Mechanism Match' },
   lab_range:              { icon: '🧫', label: 'Lab Range'         },
