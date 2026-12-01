@@ -24,7 +24,7 @@ export default [
       'Rapidly progressive GN': 'RPGN has RBC casts and proteinuria.',
     },
     x: 'She is dry from days of poor intake, so less blood reaches the kidneys. The tubules themselves are healthy, so they grab back as much sodium and water as they can. That gives a urine sodium below 20 and a BUN that rises faster than creatinine. Fluids fix it.',
-    hy: ['FENa in prerenal AKI vs ATN: below 1% in prerenal; above 2% in ATN.', 'BUN:creatinine ratio in prerenal AKI: above 20, because urea is reabsorbed along with water.', 'Urine sediment in prerenal AKI: bland, hyaline casts at most.', 'What happens if low flow lasts too long: prerenal AKI turns into ATN.'],
+    hy: ['FENa in prerenal AKI vs ATN: below 1% in prerenal; above 2% in ATN.', 'BUN-to-creatinine ratio in prerenal AKI: above 20, because urea is reabsorbed along with water.', 'Urine sediment in prerenal AKI: bland, hyaline casts at most.', 'What happens if low flow lasts too long: prerenal AKI turns into ATN.'],
   },
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',

@@ -60,7 +60,7 @@ export default [
       'Twice as high': 'GFR cannot be double the clearance of a secreted substance.',
     },
     x: 'Creatinine is filtered, and a little extra is secreted into the tubule. So more creatinine ends up in the urine than filtration alone would put there. That makes creatinine clearance read 10 to 20% higher than the true GFR.',
-    hy: ['Clearance above GFR means: the substance is also secreted.', 'Clearance below GFR means: the substance is reabsorbed.', 'Drugs that block creatinine secretion and raise creatinine without harming GFR: trimethoprim, cimetidine.', 'Clearance formula: urine concentration times urine flow, divided by plasma concentration.'],
+    hy: ['Clearance above GFR means: the substance is also secreted.', 'Clearance below GFR means: the substance is reabsorbed.', 'Drugs that raise creatinine without harming GFR: trimethoprim and cimetidine, which block its secretion.', 'Clearance formula: urine concentration times urine flow, divided by plasma concentration.'],
   },
   {
     id: 'uwc_np075', src: 'NP-075', chapter: 'uwc-np-phys', tag: 'Creatinine and muscle mass',

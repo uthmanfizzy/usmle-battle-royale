@@ -448,6 +448,6 @@ export default [
       'Glomerular damage': 'Glomerular injury raises both BUN and creatinine together.',
     },
     x: 'Bleeding has made him dry. Slow flow through the tubules and high ADH make the kidney reabsorb more urea. Creatinine is not reabsorbed, so BUN rises faster than creatinine.',
-    hy: ['BUN:creatinine above 20 means: prerenal state or upper GI bleed.', 'Why a GI bleed raises BUN: digested blood is protein, which becomes urea.', 'Where urea is reabsorbed: proximal tubule and inner medullary collecting duct.', 'Why creatinine lags: it is filtered, not reabsorbed.'],
+    hy: ['BUN-to-creatinine ratio above 20 means: prerenal state or upper GI bleed.', 'Why a GI bleed raises BUN: digested blood is protein, which becomes urea.', 'Where urea is reabsorbed: proximal tubule and inner medullary collecting duct.', 'Why creatinine lags: it is filtered, not reabsorbed.'],
   },
 ];
