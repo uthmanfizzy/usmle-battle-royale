@@ -28,6 +28,14 @@
  * Daily Activity: when a game ends, each signed-in player gets one
  * activity_sessions row (game_mode 'hy_blitz') and the Study Time credit,
  * through the server's own logStudySession.
+ *
+ * Buzzer mode: with two or more answerers in the lobby (up to MAX_PLAYERS),
+ * the host becomes the arbiter. Each card, the answerers race to buzz; the
+ * server takes the first buzz it receives and locks the others out. The
+ * arbiter rates that player (saved to THEIR progress, scored for them). After
+ * Close or Missed that player is out for the card and the rest may buzz to
+ * steal; Got it, everyone out, or the arbiter's "Next card" moves on. Each
+ * answerer's game is saved as its own hy_blitz_games row.
  */
 
 const crypto = require('crypto');
@@ -42,10 +50,15 @@ const hashId = (prefix, text) => `${prefix}-${crypto.createHash('sha1').update(t
 const mwPulm = require('../buzzfun/uworld/pulmonology').map(r => ({
   id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
 }));
+// Medworld cardiology: the same, from server/buzzfun/uworld/cardiology.js (CA-nnn).
+const mwCardio = require('../buzzfun/uworld/cardiology').map(r => ({
+  id: r[0], topic: r[2], q: r[3], a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '',
+}));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 
 const DECKS = {
   mw_pulm: { name: 'Pulmonology', icon: '🫁', rows: mwPulm },
+  mw_cardio: { name: 'Cardiology', icon: '❤️', rows: mwCardio },
   ic_ob: { name: 'Obstetrics', icon: '🤰', rows: icOb },
 };
 
@@ -55,7 +68,7 @@ const CATALOG = {
       id: 'medworld', name: 'Medworld', icon: '🌍',
       decks: [
         { id: 'mw_pulm' },
-        { id: 'mw_cardio', name: 'Cardiology', icon: '❤️', soon: true },
+        { id: 'mw_cardio' },
         { id: 'mw_renal', name: 'Nephrology', icon: '💧', soon: true },
         { id: 'mw_endo', name: 'Endocrinology', icon: '🦋', soon: true },
       ],
@@ -98,6 +111,7 @@ const warned = new Set();
 const warnOnce = (key, msg) => { if (!warned.has(key)) { warned.add(key); console.warn(msg); } };
 const COUNTS = [10, 20, 30, 0]; // 0 = the whole deck
 const TIMERS = [0, 5, 10, 20];  // seconds; 0 = no timer
+const MAX_PLAYERS = 4;          // answerers per lobby (plus the host)
 const rooms = new Map();        // code -> room
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
@@ -121,11 +135,16 @@ function card(room, i) {
   return { id: r.id, topic: r.topic, q: r.q, a: r.a, why: r.why, kind: r.kind };
 }
 
-/** The answerer's standing in this deck, from their loaded progress. */
-function standing(room) {
-  if (!room.guestUserId) return { signedIn: false };
+// Answerers. room.players: [{ id (socket), pid (stable within the room), name, userId, progress }].
+const first = (room) => room.players[0] || null;
+const byPid = (room, pid) => room.players.find(p => p.pid === pid) || null;
+const isBuzzer = (room) => room.mode === 'buzzer';
+
+/** One answerer's standing in this deck, from their loaded progress. */
+function standing(room, pl) {
+  if (!pl || !pl.userId) return { signedIn: false };
   const rows = DECKS[room.deck].rows;
-  const p = room.guestProgress;
+  const p = pl.progress;
   if (!p) return { signedIn: true, loading: true, total: rows.length };
   let seen = 0, right = 0, review = 0;
   for (const r of rows) {
@@ -138,7 +157,7 @@ function standing(room) {
 }
 
 function reviewIndexes(room) {
-  const p = room.guestProgress;
+  const p = first(room)?.progress;
   if (!p) return [];
   return DECKS[room.deck].rows.map((r, i) => (REVIEW.has(p.get(r.id)?.last_grade) ? i : -1)).filter(i => i >= 0);
 }
@@ -155,12 +174,12 @@ async function loadProgress(userId, deck) {
   return map;
 }
 
-/** One rating, written straight to the answerer's progress (not at game end, so a dropped game keeps it). */
-function recordRating(room, c, grade) {
-  if (!room.guestUserId || !room.guestProgress) return;
-  const prev = room.guestProgress.get(c.id) || { seen: 0, got_it: 0, close: 0, missed: 0 };
+/** One rating, written straight to that answerer's progress (not at game end, so a dropped game keeps it). */
+function recordRating(room, pl, c, grade) {
+  if (!pl || !pl.userId || !pl.progress) return;
+  const prev = pl.progress.get(c.id) || { seen: 0, got_it: 0, close: 0, missed: 0 };
   const row = {
-    user_id: room.guestUserId, deck: room.deck, card_id: c.id,
+    user_id: pl.userId, deck: room.deck, card_id: c.id,
     last_grade: grade, seen: prev.seen + 1,
     got_it: prev.got_it + (grade === 'right' ? 1 : 0),
     close: prev.close + (grade === 'close' ? 1 : 0),
@@ -168,92 +187,141 @@ function recordRating(room, c, grade) {
     last_rated_by: room.hostUserId || null, last_rated_by_name: room.hostName,
     updated_at: new Date().toISOString(),
   };
-  room.guestProgress.set(c.id, row);
+  pl.progress.set(c.id, row);
   if (!ctx.db) return;
   Promise.resolve(ctx.db.from('hy_blitz_progress').upsert(row, { onConflict: 'user_id,deck,card_id' }))
     .then(({ error } = {}) => { if (error) warnOnce('progress-write', `[hy-blitz] progress not saved (run hy-blitz-migration.sql?): ${error.message}`); })
     .catch(e => warnOnce('progress-write', `[hy-blitz] progress save failed: ${e.message}`));
 }
 
-function score(room) {
-  return room.ratings.reduce((s, g) => s + GRADES[g], 0);
+/**
+ * Every rating given this game: { k (card), pid, name, grade }. In classic
+ * mode there is one per card; in buzzer mode a card can have several (a miss
+ * and then a steal) or none (skipped).
+ */
+const ratingsOf = (room, pid) => room.log.filter(e => pid == null || e.pid === pid);
+const scoreOf = (room, pid) => ratingsOf(room, pid).reduce((s, e) => s + GRADES[e.grade], 0);
+
+function scoreboard(room) {
+  // Everyone who played this game, including anyone who has since left.
+  const seen = new Map();
+  for (const pl of room.players) seen.set(pl.pid, pl.name);
+  for (const e of room.log) if (!seen.has(e.pid)) seen.set(e.pid, e.name);
+  return [...seen.entries()].map(([pid, name]) => {
+    const mine = ratingsOf(room, pid);
+    const n = (g) => mine.filter(e => e.grade === g).length;
+    return { pid, name, here: !!byPid(room, pid), score: scoreOf(room, pid), right: n('right'), close: n('close'), miss: n('miss') };
+  }).sort((a, b) => b.score - a.score || b.right - a.right);
 }
 
-/** The state each player sees. The answer is in the host's view only. */
-function view(room, forHost) {
+/** Per card in the results: who answered it and how. */
+function cardResults(room) {
+  return room.order.slice(0, room.done).map((_, k) => ({
+    ...card(room, k),
+    attempts: room.log.filter(e => e.k === k).map(e => ({ pid: e.pid, name: e.name, grade: e.grade })),
+  }));
+}
+
+/** The state each person sees. The answer is in the host's view only. */
+function view(room, forHost, pl) {
+  const g = first(room);
   const v = {
-    code: room.code, role: forHost ? 'host' : 'guest', phase: room.phase,
-    hostName: room.hostName, guestName: room.guestName, guestHere: !!room.guestId,
+    code: room.code, role: forHost ? 'host' : 'guest', phase: room.phase, mode: room.mode,
+    maxPlayers: MAX_PLAYERS,
+    hostName: room.hostName,
+    guestName: g?.name || '', guestHere: !!g,
+    players: room.players.map(p => ({ pid: p.pid, name: p.name, signedIn: !!p.userId })),
+    me: pl ? pl.pid : null,
     deck: { id: room.deck, name: DECKS[room.deck].name, icon: DECKS[room.deck].icon, count: DECKS[room.deck].rows.length },
     sourceName: room.sourceName, step: room.step,
     settings: { ...room.settings },
-    answerer: standing(room),
-    total: room.order.length, index: room.i, score: score(room), rated: room.ratings.length,
+    answerer: room.players.length > 1 ? { signedIn: false, many: true } : standing(room, forHost ? g : pl),
+    total: room.order.length, index: room.i, rated: room.done,
+    score: room.players.length > 1 || isBuzzer(room) ? (pl ? scoreOf(room, pl.pid) : 0) : scoreOf(room, null),
+    board: scoreboard(room),
   };
   if (room.phase === 'play') {
     const c = card(room, room.i);
     v.askedAt = room.askedAt;
     v.current = forHost || room.settings.showQuestion ? { topic: c.topic, kind: c.kind, q: c.q } : { topic: null, kind: null, q: null };
     if (forHost) { v.current.a = c.a; v.current.why = c.why; }
-    if (room.ratings.length) {
-      const k = room.ratings.length - 1;
-      v.last = { ...card(room, k), grade: room.ratings[k] };
+    if (isBuzzer(room)) {
+      const b = room.buzz && byPid(room, room.buzz.pid);
+      v.buzz = room.buzz ? { pid: room.buzz.pid, name: b?.name || room.buzz.name } : null;
+      v.out = [...room.out];
+      v.attempts = room.log.filter(e => e.k === room.i).map(e => ({ pid: e.pid, name: e.name, grade: e.grade }));
+    }
+    const lastK = room.i - 1;
+    if (lastK >= 0) {
+      const tries = room.log.filter(e => e.k === lastK);
+      const mine = pl ? tries.filter(e => e.pid === pl.pid).pop() : null;
+      const final = tries[tries.length - 1];
+      v.last = { ...card(room, lastK), grade: (mine || final)?.grade || null, by: final?.name || null, attempts: tries.map(e => ({ name: e.name, grade: e.grade })) };
     }
   }
   if (room.phase === 'done') {
-    v.results = room.ratings.map((g, k) => ({ ...card(room, k), grade: g }));
+    v.results = cardResults(room).map(r => {
+      const mine = pl ? r.attempts.filter(a => a.pid === pl.pid).pop() : null;
+      return { ...r, grade: (mine || r.attempts[r.attempts.length - 1])?.grade || null };
+    });
   }
   return v;
 }
 
 function broadcast(io, room) {
-  if (room.hostId) io.to(room.hostId).emit('hyb:state', view(room, true));
-  if (room.guestId) io.to(room.guestId).emit('hyb:state', view(room, false));
+  if (room.hostId) io.to(room.hostId).emit('hyb:state', view(room, true, null));
+  for (const pl of room.players) io.to(pl.id).emit('hyb:state', view(room, false, pl));
 }
 
-/** Save a finished game (fire and forget). Once per game, however it ended. */
+/** Save a finished game (fire and forget). Once per game, however it ended: one row per answerer. */
 function saveGame(room) {
   const db = ctx.db;
-  if (room.saved || !room.ratings.length) return;
+  if (room.saved || !room.log.length) return;
   room.saved = true;
   logActivity(room);
   if (!db) return;
-  const n = (g) => room.ratings.filter(x => x === g).length;
-  const row = {
-    step: room.step, source: room.source, deck: room.deck, room_code: room.code,
-    host_user_id: room.hostUserId || null, host_name: room.hostName,
-    guest_user_id: room.guestUserId || null, guest_name: room.guestName || null,
-    planned: room.order.length, answered: room.ratings.length,
-    got_it: n('right'), close: n('close'), missed: n('miss'), score: score(room),
-    ended_early: room.ratings.length < room.order.length,
-    show_question: room.settings.showQuestion, timer_seconds: room.settings.timer,
-    started_at: new Date(room.startedAt).toISOString(),
-    cards: room.ratings.map((g, k) => { const c = card(room, k); return { id: c.id, topic: c.topic, q: c.q, a: c.a, grade: g }; }),
-  };
-  Promise.resolve(db.from('hy_blitz_games').insert(row)).then(({ error } = {}) => {
-    if (error) warnOnce('games', `[hy-blitz] game not saved (run hy-blitz-migration.sql?): ${error.message}`);
-  }).catch(e => console.warn('[hy-blitz] save failed:', e.message));
+  const pids = [...new Set(room.log.map(e => e.pid))];
+  for (const pid of pids) {
+    const mine = ratingsOf(room, pid);
+    const who = room.everyone.get(pid) || {};
+    const n = (g) => mine.filter(e => e.grade === g).length;
+    const row = {
+      step: room.step, source: room.source, deck: room.deck, room_code: room.code,
+      host_user_id: room.hostUserId || null, host_name: room.hostName,
+      guest_user_id: who.userId || null, guest_name: who.name || null,
+      planned: room.order.length, answered: mine.length,
+      got_it: n('right'), close: n('close'), missed: n('miss'), score: scoreOf(room, pid),
+      ended_early: room.done < room.order.length,
+      show_question: room.settings.showQuestion, timer_seconds: room.settings.timer,
+      started_at: new Date(room.startedAt).toISOString(),
+      cards: mine.map(e => { const c = card(room, e.k); return { id: c.id, topic: c.topic, q: c.q, a: c.a, grade: e.grade, buzzer: isBuzzer(room) || undefined }; }),
+    };
+    Promise.resolve(db.from('hy_blitz_games').insert(row)).then(({ error } = {}) => {
+      if (error) warnOnce('games', `[hy-blitz] game not saved (run hy-blitz-migration.sql?): ${error.message}`);
+    }).catch(e => console.warn('[hy-blitz] save failed:', e.message));
+  }
 }
 
-/** Daily Activity + Study Time for each signed-in player (asker and answerer). */
+/** Daily Activity + Study Time for each signed-in player (host and every answerer). */
 function logActivity(room) {
   if (!ctx.logStudySession) return;
   const endedAtMs = Date.now();
   const seconds = Math.max(0, Math.round((endedAtMs - (room.startedAt || endedAtMs)) / 1000));
-  const answered = room.ratings.length;
-  const pct = answered ? Math.round((score(room) / answered) * 100) : null;
   const subject = `${room.sourceName} · ${DECKS[room.deck].name}`;
-  const players = [
-    { id: room.guestUserId, scorePct: pct, outcomeType: 'score_pct' }, // the answerer's score
-    { id: room.hostUserId, scorePct: null, outcomeType: 'score_pct' }, // asker: time + count, no score of their own
-  ];
+  const players = [];
+  for (const [pid, who] of room.everyone) {
+    const mine = ratingsOf(room, pid);
+    if (!mine.length) continue;
+    players.push({ id: who.userId, questions: mine.length, scorePct: Math.round((scoreOf(room, pid) / mine.length) * 100) });
+  }
+  players.push({ id: room.hostUserId, questions: room.done, scorePct: null }); // host: time + count, no score
   const done = new Set();
   for (const pl of players) {
-    if (!pl.id || done.has(pl.id)) continue; // one row if someone plays both seats
+    if (!pl.id || done.has(pl.id)) continue; // one row if someone plays two seats
     done.add(pl.id);
     Promise.resolve(ctx.logStudySession({
-      userId: pl.id, gameMode: 'hy_blitz', subject, seconds, questions: answered,
-      outcomeType: pl.outcomeType, scorePct: pl.scorePct, endedAtMs,
+      userId: pl.id, gameMode: 'hy_blitz', subject, seconds, questions: pl.questions,
+      outcomeType: 'score_pct', scorePct: pl.scorePct, endedAtMs,
     })).catch(e => console.warn('[hy-blitz] activity not logged:', e.message));
   }
 }
@@ -272,6 +340,13 @@ function summarize(rows) {
     };
   }
   return out;
+}
+
+/** Move to the next card, or finish. */
+function advance(room) {
+  room.done = room.i + 1;
+  room.buzz = null; room.out = new Set();
+  if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room); } else { room.i += 1; room.askedAt = Date.now(); }
 }
 
 /**
@@ -315,6 +390,11 @@ function attach(io, opts = {}) {
   io.on('connection', (socket) => {
     const ack = (cb, x) => { if (typeof cb === 'function') cb(x); };
     const hostRoom = () => { const r = rooms.get(socket.data.hybCode); return r && r.hostId === socket.id ? r : null; };
+    const myPlayer = () => {
+      const r = rooms.get(socket.data.hybCode);
+      const pl = r && r.players.find(p => p.id === socket.id);
+      return pl ? { room: r, pl } : null;
+    };
 
     socket.on('hyb:catalog', (_p, cb) => ack(cb, { ok: true, catalog: catalog() }));
 
@@ -325,11 +405,12 @@ function attach(io, opts = {}) {
       leave(io, socket);
       const room = {
         code: newCode(), step, source: source.id, sourceName: source.name, deck: p.deck,
-        hostId: socket.id, hostName: clean(p.name, 20) || 'Host', guestId: null, guestName: '',
-        hostUserId: socket.tokenUserId || null, guestUserId: null, saved: false, startedAt: 0,
+        hostId: socket.id, hostName: clean(p.name, 20) || 'Host',
+        hostUserId: socket.tokenUserId || null, saved: false, startedAt: 0,
         settings: { showQuestion: p.showQuestion !== false, count: 20, timer: 10, pool: 'all' },
-        guestProgress: null,
-        phase: 'lobby', order: [], i: 0, ratings: [], askedAt: 0,
+        players: [], nextPid: 1, everyone: new Map(),
+        mode: 'classic', phase: 'lobby', order: [], i: 0, done: 0, log: [], askedAt: 0,
+        buzz: null, out: new Set(),
       };
       rooms.set(room.code, room);
       socket.data.hybCode = room.code;
@@ -341,23 +422,22 @@ function attach(io, opts = {}) {
       const room = rooms.get(clean(p.code, 8).toUpperCase());
       if (!room) return ack(cb, { ok: false, error: 'No lobby with that code.' });
       if (room.hostId === socket.id) return ack(cb, { ok: false, error: 'You are the host of this lobby.' });
-      if (room.guestId && room.guestId !== socket.id) return ack(cb, { ok: false, error: 'That lobby already has a player.' });
+      if (room.players.some(x => x.id === socket.id)) return ack(cb, { ok: true, code: room.code });
+      if (room.phase !== 'lobby') return ack(cb, { ok: false, error: 'That game has already started. Ask the host to open the lobby again.' });
+      if (room.players.length >= MAX_PLAYERS) return ack(cb, { ok: false, error: `That lobby is full (${MAX_PLAYERS} players).` });
       leave(io, socket);
-      room.guestId = socket.id;
-      room.guestName = clean(p.name, 20) || 'Friend';
-      room.guestUserId = socket.tokenUserId || null;
-      room.guestProgress = null;
-      room.settings.pool = 'all';
+      const pl = { id: socket.id, pid: room.nextPid++, name: clean(p.name, 20) || 'Friend', userId: socket.tokenUserId || null, progress: null };
+      room.players.push(pl);
+      if (room.players.length > 1) room.settings.pool = 'all'; // the review pile is one answerer's
       socket.data.hybCode = room.code;
       ack(cb, { ok: true, code: room.code });
       broadcast(io, room);
-      // Load the answerer's progress for this deck, then show the host the
-      // review pile. Checked again after the await: they may have left.
-      if (room.guestUserId) {
-        const uid = room.guestUserId;
-        loadProgress(uid, room.deck).then(map => {
-          if (rooms.get(room.code) !== room || room.guestUserId !== uid) return;
-          room.guestProgress = map;
+      // Load this answerer's progress for the deck. Checked again after the
+      // await: they may have left.
+      if (pl.userId) {
+        loadProgress(pl.userId, room.deck).then(map => {
+          if (rooms.get(room.code) !== room || !room.players.includes(pl)) return;
+          pl.progress = map;
           broadcast(io, room);
         });
       }
@@ -369,36 +449,75 @@ function attach(io, opts = {}) {
       if (room.phase === 'lobby') {
         if (COUNTS.includes(p.count)) room.settings.count = p.count;
         if (TIMERS.includes(p.timer)) room.settings.timer = p.timer;
-        if (POOLS.includes(p.pool)) room.settings.pool = p.pool;
+        if (POOLS.includes(p.pool) && (p.pool === 'all' || room.players.length === 1)) room.settings.pool = p.pool;
       }
       broadcast(io, room);
     });
 
     socket.on('hyb:start', (_p, cb) => {
       const room = hostRoom(); if (!room) return ack(cb, { ok: false });
-      if (!room.guestId) return ack(cb, { ok: false, error: 'Wait for your friend to join.' });
+      if (!room.players.length) return ack(cb, { ok: false, error: 'Wait for a friend to join.' });
       const n = DECKS[room.deck].rows.length;
-      const pool = room.settings.pool === 'review' ? reviewIndexes(room) : [...Array(n).keys()];
-      if (!pool.length) return ack(cb, { ok: false, error: `${room.guestName} has nothing to review in this deck yet.` });
+      const review = room.settings.pool === 'review' && room.players.length === 1;
+      const pool = review ? reviewIndexes(room) : [...Array(n).keys()];
+      if (!pool.length) return ack(cb, { ok: false, error: `${first(room).name} has nothing to review in this deck yet.` });
       const take = room.settings.count ? Math.min(room.settings.count, pool.length) : pool.length;
       room.order = shuffle(pool).slice(0, take);
-      room.i = 0; room.ratings = []; room.phase = 'play'; room.askedAt = Date.now();
+      room.mode = room.players.length >= 2 ? 'buzzer' : 'classic';
+      room.everyone = new Map(room.players.map(pl => [pl.pid, { name: pl.name, userId: pl.userId }]));
+      room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
+      room.phase = 'play'; room.askedAt = Date.now();
       room.saved = false; room.startedAt = Date.now();
       ack(cb, { ok: true });
+      broadcast(io, room);
+    });
+
+    // Buzzer mode: an answerer claims the card. The first buzz the server receives wins.
+    socket.on('hyb:buzz', (p = {}) => {
+      const me = myPlayer(); if (!me) return;
+      const { room, pl } = me;
+      if (room.phase !== 'play' || !isBuzzer(room) || p.index !== room.i) return;
+      if (room.buzz || room.out.has(pl.pid)) return;
+      room.buzz = { pid: pl.pid, name: pl.name, at: Date.now() };
       broadcast(io, room);
     });
 
     socket.on('hyb:rate', (p = {}) => {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
       if (!(p.grade in GRADES) || p.index !== room.i) return; // stale or double tap
-      room.ratings.push(p.grade);
-      recordRating(room, card(room, room.i), p.grade);
-      if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room); } else { room.i += 1; room.askedAt = Date.now(); }
+      const c = card(room, room.i);
+      if (!isBuzzer(room)) {
+        const pl = first(room); if (!pl) return;
+        room.log.push({ k: room.i, pid: pl.pid, name: pl.name, grade: p.grade });
+        recordRating(room, pl, c, p.grade);
+        advance(room);
+        return broadcast(io, room);
+      }
+      // Buzzer mode: the arbiter rates whoever buzzed.
+      if (!room.buzz || p.pid !== room.buzz.pid) return;
+      const pl = byPid(room, room.buzz.pid);
+      const name = pl?.name || room.buzz.name;
+      room.log.push({ k: room.i, pid: room.buzz.pid, name, grade: p.grade });
+      if (pl) recordRating(room, pl, c, p.grade);
+      room.out.add(room.buzz.pid);
+      room.buzz = null;
+      const left = room.players.filter(x => !room.out.has(x.pid));
+      if (p.grade === 'right' || !left.length) advance(room);
+      else room.askedAt = Date.now(); // a fresh countdown for the steal
+      broadcast(io, room);
+    });
+
+    // Buzzer mode: the arbiter moves on without a (further) rating.
+    socket.on('hyb:next', (p = {}) => {
+      const room = hostRoom(); if (!room || room.phase !== 'play' || !isBuzzer(room)) return;
+      if (p.index !== room.i) return;
+      advance(room);
       broadcast(io, room);
     });
 
     socket.on('hyb:end', () => {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
+      room.done = room.i + (room.log.some(e => e.k === room.i) ? 1 : 0);
       room.phase = 'done';
       saveGame(room);
       broadcast(io, room);
@@ -406,7 +525,8 @@ function attach(io, opts = {}) {
 
     socket.on('hyb:again', () => {
       const room = hostRoom(); if (!room) return;
-      room.phase = 'lobby'; room.order = []; room.i = 0; room.ratings = [];
+      room.phase = 'lobby'; room.order = []; room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
+      room.mode = 'classic';
       broadcast(io, room);
     });
 
@@ -415,22 +535,34 @@ function attach(io, opts = {}) {
   });
 }
 
-/** Host leaving closes the lobby; a guest leaving frees the seat. */
+/** Host leaving closes the lobby; an answerer leaving frees their seat. */
 function leave(io, socket) {
-  const r0 = socket.data.hybCode && rooms.get(socket.data.hybCode);
-  if (r0 && r0.phase === 'play' && (r0.hostId === socket.id || r0.guestId === socket.id)) saveGame(r0);
   const code = socket.data.hybCode;
   delete socket.data.hybCode;
   const room = code && rooms.get(code);
   if (!room) return;
   if (room.hostId === socket.id) {
+    if (room.phase === 'play') saveGame(room);
     rooms.delete(code);
-    if (room.guestId) io.to(room.guestId).emit('hyb:closed', { reason: `${room.hostName} closed the lobby.` });
-  } else if (room.guestId === socket.id) {
-    room.guestId = null; room.guestName = ''; room.guestUserId = null; room.guestProgress = null; room.settings.pool = 'all';
-    if (room.phase === 'play') room.phase = 'lobby';
-    broadcast(io, room);
+    for (const pl of room.players) io.to(pl.id).emit('hyb:closed', { reason: `${room.hostName} closed the lobby.` });
+    return;
   }
+  const pl = room.players.find(p => p.id === socket.id);
+  if (!pl) return;
+  room.players = room.players.filter(p => p !== pl);
+  if (room.phase === 'play') {
+    if (!room.players.length) {
+      // Nobody left to answer: save what was played and go back to the lobby.
+      saveGame(room);
+      room.phase = 'lobby'; room.order = []; room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set(); room.mode = 'classic';
+    } else if (isBuzzer(room)) {
+      if (room.buzz?.pid === pl.pid) room.buzz = null;
+      room.out.delete(pl.pid);
+      if (room.players.every(x => room.out.has(x.pid))) advance(room);
+    }
+  }
+  if (room.players.length !== 1) room.settings.pool = 'all';
+  broadcast(io, room);
 }
 
-module.exports = { attach, catalog, DECKS, view, rooms, summarize };
+module.exports = { attach, catalog, DECKS, view, rooms, summarize, MAX_PLAYERS };
