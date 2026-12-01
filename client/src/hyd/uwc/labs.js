@@ -520,7 +520,7 @@ export function caseLabRows(c) {
 export function labsFor(id, c) {
   // MW Concise nephrology: the panel is the case's own table (taken from the
   // MW Original stem); the old invented panels are not used.
-  if (String(id).startsWith('uwc_np')) return caseLabRows(c);
+  if (/^uwc_(np|pl)/.test(String(id))) return caseLabRows(c);
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {
@@ -553,6 +553,12 @@ const EXTRA = {
   'Urine bacteria': { u: '', t: 'none' },
   'Urine eosinophils': { u: '/hpf', t: 'none' },
   'Urine cytology': { u: '', t: 'no malignant cells' },
+  'Urine leukocyte esterase': { u: '', t: 'negative' },
+  'Pleural fluid protein': { u: 'g/dL', t: 'fluid:serum ratio < 0.5' },
+  'Pleural fluid LDH': { u: 'U/L', t: 'fluid:serum ratio < 0.6' },
+  'Band neutrophils': { u: '% of WBC', r: [0, 5] },
+  'Lipase': { u: 'U/L', r: [0, 160] },
+  'Urine nitrites': { u: '', t: 'negative' },
   'Urinalysis': { u: '', t: 'no protein, blood, cells or casts' },
   'Iron studies': { u: '', t: 'normal' },
   'Bleeding time': { u: 'min', t: '2-7' },
@@ -633,8 +639,8 @@ const GROUPS = [
   ['Immunology', ['C3', 'C4', 'IgG', 'IgM', 'IgA', 'IgE', 'CD4 count', 'ASO titre', 'Serum ACE']],
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
-    'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
-  ['Other', ['Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)']],
+    'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine leukocyte esterase', 'Urine nitrites', 'Pleural fluid protein', 'Pleural fluid LDH', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
+  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
   group,

@@ -1,11 +1,11 @@
 /**
  * UW Concise · Pulmonology.
  *
- * Short, original cases on the concepts the UW Original pulmonology
- * questions test, for a faster revision pass. Nothing is copied from UWorld:
- * each case is written fresh around the concept in our own Buzz Fun
- * pulmonology card (server/buzzfun/uworld/pulmonology.js), whose PL id it
- * keeps as `src`. Case format: see ./nephro.js.
+ * A shorter version of each MW Original pulmonology question (its PL id is
+ * `src`), same rules as nephrology: facts as the original gives them, filler
+ * cut, lab values in `labs` (not the stem), a why-not note for every MW
+ * Original choice in `ow` (by letter), a plain explanation `x`, and four
+ * recall-style `hy` points ('Prompt: answer.'). Case format: see ./nephro.js.
  *
  * Run tools/uwc-check.mjs after editing.
  */
