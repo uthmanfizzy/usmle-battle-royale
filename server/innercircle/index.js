@@ -114,6 +114,25 @@ const SYSTEMS = [
     ],
   },
   {
+    id: 'neuro', name: 'Neurology', icon: '🧠', pages: [788, 933],
+    sections: [
+      ['Headache & Intracranial Pressure', './neuro/headache'],
+      ['Seizures & Consciousness', './neuro/seizures'],
+      ['Movement & Gait', './neuro/movement'],
+      ['Stroke & Hemorrhage', './neuro/stroke'],
+      ['Spinal Cord & Motor Neuron', './neuro/spine'],
+      ['Demyelinating & Neuropathy', './neuro/demyelinating'],
+      ['Dementia & Neurodegeneration', './neuro/dementia'],
+      ['Tumors & Neurocutaneous', './neuro/tumors'],
+      ['CNS Infection', './neuro/infection'],
+      ['Trauma & Neurocritical Care', './neuro/trauma'],
+      ['Neuro Drugs & Anesthesia', './neuro/anesthesia'],
+      ['Pediatric Neurology', './neuro/pediatric'],
+      ['Eye', './neuro/eye'],
+      ['Ear', './neuro/ear'],
+    ],
+  },
+  {
     id: 'psych', name: 'Psychiatry', icon: '💭', pages: [934, 998],
     sections: [
       ['Defenses, Delirium & Amnesia', './psych/delirium'],
