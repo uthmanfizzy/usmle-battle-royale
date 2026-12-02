@@ -9,12 +9,11 @@ export default [
   // ── Mechanics, output and pressure-volume loops ────────────────────────
   {
     id: 'uwc_ca006', src: 'CA-006', chapter: 'uwc-ca-phys', tag: 'Positive inotropy',
-    ask: 'Which value rises?',
-    s: 'A patient is given a **positive inotrope**. His **pressure-volume loop widens to the left** while **end-diastolic volume is unchanged**.',
+    ask: 'Which value most likely increases?',
+    s: 'A 54-year-old man with **coronary artery disease** has cough, dyspnea and chest discomfort. After a drug, his LV **pressure-volume loop changes from the solid to the dashed line**, shown; the rest of the loop is unchanged.',
     w: {
-      'positive inotrope': 'A drug that makes the myocardium contract more strongly.',
-      'pressure-volume loop widens to the left': 'End-systolic volume falls as more blood is ejected.',
-      'end-diastolic volume is unchanged': 'Preload has not changed, so the change is in contraction.',
+      'coronary artery disease': 'Ischemic heart failure with poor contractility.',
+      'pressure-volume loop changes from the solid to the dashed line': 'Only end-systole shifts left: a positive inotrope ejects more blood.',
     },
     a: 'Stroke volume',
     wrong: {
@@ -23,8 +22,14 @@ export default [
       'Afterload': 'Inotropes do not raise arterial resistance.',
       'Diastolic filling time': 'Not changed by contractility.',
     },
-    x: 'Higher contractility lets the ventricle eject more blood against the same afterload, so end-systolic volume falls and stroke volume and ejection fraction rise. The loop widens leftward.',
-    hy: ['Contractility up: ESV down, SV up, EF up; the ESPVR line gets steeper.'],
+    ow: {
+      B: 'End-diastolic pressure is on the unchanged filling part of the loop.',
+      C: 'Stronger contraction lowers end-systolic volume.',
+      D: 'Compliance is the diastolic filling curve, which is unchanged.',
+      E: 'Preload (end-diastolic volume) is unchanged.',
+    },
+    x: 'A positive inotrope (such as dobutamine or milrinone) steepens the end-systolic pressure-volume relationship. The ventricle empties further, so end-systolic volume falls while end-diastolic volume is unchanged. The loop widens: stroke volume and ejection fraction rise.',
+    hy: ['More contractility on a PV loop: end-systolic point moves left, wider loop.', 'Stroke volume on a PV loop: the loop width (EDV minus ESV).', 'More preload: the loop widens to the right.', 'More afterload: the loop is taller and narrower.'],
   },
   {
     id: 'uwc_ca103', src: 'CA-103', chapter: 'uwc-ca-phys', tag: 'Preload',
@@ -104,12 +109,11 @@ export default [
   },
   {
     id: 'uwc_ca010', src: 'CA-010', chapter: 'uwc-ca-phys', tag: 'Exercise haemodynamics',
-    ask: 'Which value falls at peak exercise?',
-    s: 'On a **treadmill test**, a man\'s **heart rate** and **mean blood pressure** both rise.',
+    ask: 'Which value was lower at peak exercise?',
+    s: 'A 48-year-old man has a treadmill test: 7 minutes, stopping for fatigue, normal ECG. **Heart rate rises from 70 to 132**; **mean BP rises from 95 to 112 mm Hg**.',
     w: {
-      'treadmill test': 'Dynamic exercise of large muscle groups.',
-      'heart rate': 'Rises steeply with sympathetic drive in exercise.',
-      'mean blood pressure': 'Rises a little because output rises a lot.',
+      'Heart rate rises from 70 to 132': 'Sympathetic drive raises heart rate and cardiac output.',
+      'mean BP rises from 95 to 112 mm Hg': 'Mean pressure rises only a little because resistance falls.',
     },
     a: 'Total peripheral resistance',
     wrong: {
@@ -118,8 +122,14 @@ export default [
       'Stroke volume': 'Rises.',
       'Oxygen extraction': 'Rises.',
     },
-    x: 'Metabolites (adenosine, K+, CO2, lactate) dilate muscle arterioles, so total resistance falls. Output rises more than resistance falls, so mean pressure rises slightly.',
-    hy: ['Dynamic exercise: systolic up, diastolic same or down, pulse pressure up.'],
+    ow: {
+      B: 'Cardiac output rises several-fold with exercise.',
+      C: 'LV end-diastolic pressure rises or stays the same.',
+      D: 'Pulmonary pressure rises with increased flow.',
+      E: 'Systolic pressure rises with exercise.',
+    },
+    x: 'During exercise, metabolites (adenosine, potassium, lactate, CO2) dilate arterioles in working muscle. This greatly lowers total systemic vascular resistance, while cardiac output rises. Mean arterial pressure (output times resistance) therefore rises only modestly, and diastolic pressure may fall.',
+    hy: ['Exercise effect on SVR: falls (muscle vasodilation).', 'Exercise effect on cardiac output: rises.', 'Mean arterial pressure: cardiac output times SVR.', 'Local vasodilators in muscle: adenosine, potassium, lactate, CO2.'],
   },
   {
     id: 'uwc_ca561', src: 'CA-561', chapter: 'uwc-ca-phys', tag: 'Blood pressure in exercise',
@@ -142,13 +152,11 @@ export default [
   },
   {
     id: 'uwc_ca009', src: 'CA-009', chapter: 'uwc-ca-phys', tag: 'Athlete heart',
-    ask: 'Comparison with a sedentary peer?',
-    s: 'An **endurance athlete** has a **slow resting pulse** and a **larger LV mass** with **normal wall stress**. He has no symptoms.',
+    ask: 'Which EF, cavity size and peak output are likely?',
+    s: 'A 32-year-old woman is a **former elite long-distance swimmer** who still swims. BP 114/66, **pulse 60**. Exam is normal.',
     w: {
-      'endurance athlete': 'Training causes healthy adaptation.',
-      'slow resting pulse': 'High vagal tone and big stroke volume.',
-      'larger LV mass': 'Eccentric (volume) hypertrophy.',
-      'normal wall stress': 'This is healthy, not pathological, hypertrophy.',
+      'former elite long-distance swimmer': 'Endurance training remodels the heart (athlete heart).',
+      'pulse 60': 'High vagal tone and a large stroke volume slow the resting rate.',
     },
     a: 'Same ejection fraction, larger LV cavity and higher peak cardiac output',
     wrong: {
@@ -157,8 +165,14 @@ export default [
       'Higher resting cardiac output': 'Resting output is similar.',
       'Thick walls with a small cavity': 'This is hypertrophic cardiomyopathy.',
     },
-    x: 'Endurance training causes balanced chamber dilation and hypertrophy: larger stroke volume at rest (slow pulse) and much higher maximal output, with a normal EF.',
-    hy: ['Athlete vs HCM: athlete has a large cavity and hypertrophy that regresses with rest.'],
+    ow: {
+      A: 'Ejection fraction is normal in athlete heart, not lower.',
+      B: 'Endurance training enlarges the cavity, not shrinks it.',
+      D: 'Peak output is higher, and the cavity is larger.',
+      E: 'Cavity size and peak output both increase.',
+    },
+    x: 'Endurance (volume) training causes eccentric hypertrophy: a larger LV cavity with proportional wall thickening. Stroke volume rises, so the resting heart rate is low and maximum cardiac output is higher. Ejection fraction stays normal, unlike dilated cardiomyopathy.',
+    hy: ['Athlete heart (endurance): larger cavity, normal EF, higher peak output.', 'Endurance training hypertrophy: eccentric.', 'Strength training hypertrophy: concentric.', 'Athlete resting heart rate is low from: high vagal tone and large stroke volume.'],
   },
   {
     id: 'uwc_ca449', src: 'CA-449', chapter: 'uwc-ca-phys', tag: 'Flow murmur in athletes',
@@ -237,11 +251,11 @@ export default [
   },
   {
     id: 'uwc_ca039', src: 'CA-039', chapter: 'uwc-ca-phys', tag: 'Nitroglycerin and venous return',
-    ask: 'Change in the curves?',
-    s: 'A healthy volunteer is given **IV nitroglycerin**. It **dilates veins** more than arteries.',
+    ask: 'Which change is most likely?',
+    s: 'A healthy woman\'s **cardiac and vascular function curves** are plotted at rest. She then gets a **continuous IV infusion of nitroglycerin**.',
     w: {
-      'IV nitroglycerin': 'Releases nitric oxide in vascular smooth muscle.',
-      'dilates veins': 'Lowers mean systemic filling pressure.',
+      'cardiac and vascular function curves': 'Cardiac output and venous return plotted against right atrial pressure.',
+      'continuous IV infusion of nitroglycerin': 'Nitroglycerin mainly dilates veins, increasing venous capacitance.',
     },
     a: 'The vascular (venous return) curve shifts down and left',
     wrong: {
@@ -250,18 +264,21 @@ export default [
       'Both curves rotate up': 'This is lower arteriolar resistance.',
       'No change': 'Venous capacity rises.',
     },
-    x: 'Venodilation increases venous capacity and lowers mean systemic filling pressure, so the venous return curve shifts left. Preload and myocardial oxygen demand fall.',
-    hy: ['Nitrates: mostly venodilators, lowering preload.'],
+    ow: {
+      A: 'An upward cardiac curve shift needs more contractility.',
+      B: 'A downward cardiac curve shift needs less contractility.',
+      D: 'An up-and-right vascular curve shift means more volume or venoconstriction.',
+      E: 'Nitroglycerin does not shift the cardiac curve.',
+    },
+    x: 'Venodilators increase venous capacitance, lowering mean systemic filling pressure. The vascular (venous return) curve shifts down and left, parallel, while the cardiac function curve is unchanged. The new intersection has lower right atrial pressure and lower cardiac output, reducing preload.',
+    hy: ['Venodilator (nitroglycerin): vascular curve shifts left (lower mean filling pressure).', 'Volume loading: vascular curve shifts right.', 'Positive inotrope: cardiac function curve shifts up.', 'Changing TPR: rotates the vascular curve.'],
   },
   {
     id: 'uwc_ca073', src: 'CA-073', chapter: 'uwc-ca-phys', tag: 'Premature beats and filling',
-    ask: 'Rank the LV end-diastolic volumes?',
-    s: 'A Holter shows **normal beat X**, then a **premature ventricular beat Y**, then a **compensatory pause** before **normal beat Z**.',
+    ask: 'Which shows the relative LV end-diastolic volumes?',
+    s: 'A 45-year-old woman wears a 24-hour ECG monitor. A **pattern with a normal beat X, a premature beat Y and a beat Z after a long pause** is shown.',
     w: {
-      'normal beat X': 'A beat after a normal filling time.',
-      'premature ventricular beat Y': 'Comes early with less filling time.',
-      'compensatory pause': 'A longer gap before the next beat.',
-      'normal beat Z': 'Follows a long filling period.',
+      'pattern with a normal beat X, a premature beat Y and a beat Z after a long pause': 'A premature ventricular contraction followed by a compensatory pause.',
     },
     a: 'Z > X > Y',
     wrong: {
@@ -270,8 +287,14 @@ export default [
       'X = Y = Z': 'Filling time differs.',
       'Y > Z > X': 'Y fills least.',
     },
-    x: 'End-diastolic volume depends on filling time. The early beat fills least; the beat after the pause fills most and contracts more strongly (Frank-Starling plus post-extrasystolic potentiation).',
-    hy: ['Post-extrasystolic potentiation: stronger beat after a pause.'],
+    ow: {
+      A: 'Filling time differs before each beat, so volumes differ.',
+      C: 'The premature beat has the shortest filling time and smallest volume.',
+      D: 'The premature beat (Y) fills least.',
+      E: 'The post-pause beat (Z) fills most.',
+    },
+    x: 'Ventricular filling depends on diastolic time. A premature beat (Y) comes early, so the ventricle has little time to fill and its end-diastolic volume is lowest. The compensatory pause before Z gives extra filling time, so Z has the largest volume and, by Frank-Starling, a stronger beat.',
+    hy: ['Premature beat: short filling time, low EDV, weak pulse.', 'Post-extrasystolic beat: larger EDV and stronger contraction.', 'Frank-Starling: more stretch, more force.', 'PVC compensatory pause: full, from sinus node not reset.'],
   },
   {
     id: 'uwc_ca420', src: 'CA-420', chapter: 'uwc-ca-phys', tag: 'Ageing heart',
@@ -334,12 +357,10 @@ export default [
   },
   {
     id: 'uwc_ca048', src: 'CA-048', chapter: 'uwc-ca-phys', tag: 'Series circulation',
-    ask: 'Which value is equal in both circulations?',
-    s: 'During a **stress test**, values are compared between the **pulmonary** and **systemic** circulations.',
+    ask: 'Which value is most similar between the two circulations?',
+    s: 'A 43-year-old woman with chest pain has an **exercise stress test**. Systemic and pulmonary circulations are compared during exercise.',
     w: {
-      'stress test': 'Cardiac output rises several-fold.',
-      'pulmonary': 'A low-pressure, low-resistance circuit.',
-      'systemic': 'A high-pressure, high-resistance circuit.',
+      'exercise stress test': 'Cardiac output rises, but both circulations carry the same flow.',
     },
     a: 'Blood flow per minute',
     wrong: {
@@ -348,17 +369,23 @@ export default [
       'Wall thickness of the ventricles': 'The LV is thicker.',
       'Arterial oxygen content': 'Differs between the two arterial supplies.',
     },
-    x: 'The two circulations are in series, so over time they carry the same flow (cardiac output); the right and left ventricles pump the same volume. Pressure and resistance differ greatly.',
-    hy: ['Pulmonary resistance is about one-tenth of systemic.'],
+    ow: {
+      A: 'Pulmonary arterial blood is deoxygenated, so oxygen content differs.',
+      C: 'Pulmonary resistance is about a tenth of systemic resistance.',
+      D: 'Pulmonary diastolic pressure is much lower.',
+      E: 'The driving pressure is much lower in the lungs.',
+      F: 'Pulmonary mean pressure is much lower.',
+    },
+    x: 'The systemic and pulmonary circulations are in series, so the same blood flow (cardiac output) passes through both each minute, apart from small shunts. Because pulmonary resistance is far lower, the pulmonary circuit carries this flow with much lower pressures.',
+    hy: ['Systemic and pulmonary circulations: in series, same flow.', 'Pulmonary vascular resistance: about one tenth of systemic.', 'Exercise effect on pulmonary resistance: falls (recruitment).', 'Flow equals pressure difference divided by resistance.'],
   },
   {
     id: 'uwc_ca055', src: 'CA-055', chapter: 'uwc-ca-phys', tag: 'Dehydration',
-    ask: 'Lab pattern?',
-    s: 'An infant has **days of vomiting and diarrhoea**. He is **tachycardic** with **poor skin turgor**.',
+    ask: 'Which lab findings are most likely?',
+    s: 'An 8-month-old boy has 3 days of **vomiting and watery diarrhea** (day care outbreak). He is listless and tachycardic, with a **dry mouth and reduced skin turgor**.',
     w: {
-      'days of vomiting and diarrhoea': 'Large losses of water and salt.',
-      'tachycardic': 'The heart speeds up to make up for low volume.',
-      'poor skin turgor': 'Skin stays tented: a sign of dehydration.',
+      'vomiting and watery diarrhea': 'Viral gastroenteritis with fluid loss.',
+      'dry mouth and reduced skin turgor': 'Dehydration with plasma volume loss.',
     },
     cols: ['Haematocrit', 'Albumin', 'Uric acid'],
     a: '↑ | ↑ | ↑',
@@ -368,8 +395,15 @@ export default [
       '— | — | ↑': 'Haematocrit rises with plasma loss.',
       '↓ | ↑ | ↑': 'Haematocrit rises.',
     },
-    x: 'Losing plasma water concentrates cells and proteins (haemoconcentration), and the kidney retains urate with low volume.',
-    hy: ['Volume depletion: BUN:creatinine above 20, high urine osmolality.'],
+    ow: {
+      A: 'Dehydration concentrates the blood, so values rise, not fall.',
+      B: 'Hematocrit and albumin rise with volume loss.',
+      D: 'Hematocrit rises with volume loss.',
+      E: 'Albumin rises with hemoconcentration.',
+      F: 'Albumin and uric acid also rise.',
+    },
+    x: 'Losing plasma water concentrates the blood: hematocrit and albumin rise (hemoconcentration). Low kidney perfusion increases proximal tubule reabsorption of urate along with sodium, raising uric acid, and also raises BUN.',
+    hy: ['Dehydration labs: high hematocrit, albumin, BUN and uric acid.', 'Hemoconcentration: fluid lost, cells and proteins concentrated.', 'Volume depletion raises: proximal urate reabsorption.', 'Most common cause of infant gastroenteritis: rotavirus or norovirus.'],
   },
 
   // ── Heart sounds and pressures ─────────────────────────────────────────
@@ -452,11 +486,11 @@ export default [
   },
   {
     id: 'uwc_ca022', src: 'CA-022', chapter: 'uwc-ca-phys', tag: 'Catheter pressures',
-    ask: 'Where was the first reading taken?',
-    s: 'A catheter records **25/2 mm Hg**, then **25/10 mm Hg** as it is advanced further.',
+    ask: 'Where was the first set of readings taken?',
+    s: 'During right and left heart catheterization, the catheter first records **25/2 mm Hg**, then, advanced further, **25/10 mm Hg**. Results are normal.',
     w: {
-      '25/2 mm Hg': 'Low diastolic pressure: a ventricle.',
-      '25/10 mm Hg': 'Diastolic pressure held up by a closed valve: an artery.',
+      '25/2 mm Hg': 'A low systolic peak with near-zero diastolic pressure: the right ventricle.',
+      '25/10 mm Hg': 'Same systolic, but diastolic held up by the pulmonic valve: the pulmonary artery.',
     },
     a: 'Right ventricle (then the pulmonary artery)',
     wrong: {
@@ -465,8 +499,14 @@ export default [
       'Aorta': 'About 120/80.',
       'Pulmonary capillary wedge': 'About 10, without a systolic peak.',
     },
-    x: 'Ventricles have near-zero diastolic pressure; arteries keep diastolic pressure because the semilunar valve closes. RV is about 25/5 and pulmonary artery about 25/10.',
-    hy: ['Normal: RA 5, RV 25/5, PA 25/10, wedge 10, LV 120/10.'],
+    ow: {
+      B: 'The left atrium has low pressure (about 10 mm Hg) without a big systolic peak.',
+      C: 'The left ventricle peaks at about 120 mm Hg.',
+      D: 'The pulmonary artery is the second reading (25/10).',
+      E: 'The right atrium has low pressure (about 5 mm Hg) without a 25 mm Hg peak.',
+    },
+    x: 'Ventricles have a near-zero diastolic pressure because their inflow valves open. Arteries keep a raised diastolic pressure because the semilunar valve closes. Normal values: RA 5, RV 25/5, PA 25/10, wedge 10, LV 120/10 and aorta 120/80 mm Hg.',
+    hy: ['Normal RV pressure: about 25/5 mm Hg.', 'Normal PA pressure: about 25/10 mm Hg.', 'Ventricle vs artery: ventricular diastolic pressure falls near zero.', 'Normal wedge pressure: about 10 mm Hg (reflects LA).'],
   },
   {
     id: 'uwc_ca597', src: 'CA-597', chapter: 'uwc-ca-phys', tag: 'Wedge pressure',
@@ -490,13 +530,11 @@ export default [
   // ── Electrophysiology ──────────────────────────────────────────────────
   {
     id: 'uwc_ca027', src: 'CA-027', chapter: 'uwc-ca-phys', tag: 'Ventricular action potential',
-    ask: 'Ions for upstroke, plateau and repolarisation?',
-    s: 'A **ventricular myocyte** action potential has a **rapid upstroke**, a **long plateau** and **repolarisation**.',
+    ask: 'Which ions match regions 1, 2 and 3?',
+    s: 'A graph shows the **action potential of a single cardiac muscle cell** with ion movements across the membrane in **regions 1, 2 and 3**.',
     w: {
-      'ventricular myocyte': 'A fast-response cell with a stable resting potential.',
-      'rapid upstroke': 'Phase 0, the fast depolarisation.',
-      'long plateau': 'Phase 2, which triggers contraction.',
-      'repolarisation': 'Phase 3, returning to the resting potential.',
+      'action potential of a single cardiac muscle cell': 'A ventricular myocyte action potential with a plateau.',
+      'regions 1, 2 and 3': 'Upstroke, plateau and repolarization.',
     },
     a: 'Sodium in, calcium in, potassium out',
     wrong: {
@@ -505,17 +543,23 @@ export default [
       'Sodium in, potassium out, calcium in': 'Calcium drives the plateau.',
       'Chloride in, calcium in, sodium out': 'Not the main currents.',
     },
-    x: 'Phase 0: fast Na+ influx. Phase 1: brief K+ efflux. Phase 2: L-type Ca2+ influx balanced by K+ efflux. Phase 3: K+ efflux. Phase 4: resting potential.',
-    hy: ['Class I drugs act on phase 0, class III on phase 3.'],
+    ow: {
+      A: 'Potassium causes repolarization, not the upstroke.',
+      B: 'Chloride is not the repolarizing current.',
+      C: 'The plateau is calcium, not potassium.',
+      E: 'The upstroke is sodium, not calcium, in ventricular muscle.',
+    },
+    x: 'In ventricular myocytes, phase 0 is rapid sodium influx (upstroke), phase 2 is the plateau from L-type calcium influx balanced by potassium efflux, and phase 3 is repolarization from potassium efflux. Pacemaker cells instead depolarize with calcium.',
+    hy: ['Ventricular phase 0: sodium influx.', 'Ventricular phase 2 plateau: calcium influx.', 'Ventricular phase 3: potassium efflux.', 'Pacemaker cell upstroke: calcium influx.'],
   },
   {
     id: 'uwc_ca077', src: 'CA-077', chapter: 'uwc-ca-phys', tag: 'Pacemaker action potential',
-    ask: 'Ion behind the upstroke?',
-    s: 'In an **SA node cell**, the **upstroke is slow** after a **gradual rise** of the resting potential.',
+    ask: 'Movement of which ion causes the deflection?',
+    s: 'Electrodes record the membrane potential of **one type of cardiac cell**, shown: a **slow upstroke with no plateau**, and the **arrow marks the upstroke**.',
     w: {
-      'SA node cell': 'A pacemaker cell with no stable resting potential.',
-      'upstroke is slow': 'Not driven by fast sodium channels.',
-      'gradual rise': 'Phase 4 depolarisation from the funny current.',
+      'one type of cardiac cell': 'A pacemaker cell, from the SA or AV node.',
+      'slow upstroke with no plateau': 'Nodal cells lack fast sodium channels.',
+      'arrow marks the upstroke': 'Phase 0 of the nodal action potential.',
     },
     a: 'Calcium',
     wrong: {
@@ -524,15 +568,22 @@ export default [
       'Chloride': 'Not the upstroke.',
       'Magnesium': 'Not the upstroke.',
     },
-    x: 'In nodal cells, phase 0 comes from L-type Ca2+ channels. Phase 4 rises from the funny current (If, Na+) and T-type Ca2+. Its slope sets heart rate.',
-    hy: ['Sympathetic tone steepens phase 4; vagal tone flattens it.'],
+    ow: {
+      A: 'Fast sodium influx causes the upstroke in myocytes, not nodal cells.',
+      B: 'Potassium efflux causes repolarization.',
+      D: 'Chloride is not a major cardiac current.',
+      E: 'Sodium and potassium together form the funny current (phase 4).',
+      F: 'Calcium and potassium together do not make the upstroke.',
+    },
+    x: 'Pacemaker (nodal) cells have a slow upstroke (phase 0) carried by L-type calcium channels, since they lack fast sodium channels. Phase 4 is a slow depolarization from the funny current (If, sodium) and T-type calcium, and phase 3 is potassium efflux. Calcium blockers slow the nodes.',
+    hy: ['Nodal phase 0: calcium influx (L-type).', 'Nodal phase 4: funny current (If) and T-type calcium.', 'Myocyte phase 0: fast sodium influx.', 'Drugs slowing nodal phase 4: beta blockers, ivabradine.'],
   },
   {
     id: 'uwc_ca091', src: 'CA-091', chapter: 'uwc-ca-phys', tag: 'Conduction velocity',
-    ask: 'Match the tissues?',
-    s: 'Conduction velocities of **0.05, 0.3, 1.1 and 2.2 m/s** are measured in four cardiac tissues.',
+    ask: 'Which locations match points 1 to 4?',
+    s: 'Conduction velocity is measured at four points in normal heart tissue: **0.05, 0.3, 1.1 and 2.2 m/sec**.',
     w: {
-      '0.05, 0.3, 1.1 and 2.2 m/s': 'Speeds differ to coordinate contraction.',
+      '0.05, 0.3, 1.1 and 2.2 m/sec': 'The AV node is slowest and the Purkinje system fastest.',
     },
     a: 'AV node, ventricle, atrium, Purkinje fibres',
     wrong: {
@@ -541,8 +592,14 @@ export default [
       'Ventricle, AV node, atrium, Purkinje': 'The AV node is slowest.',
       'AV node, atrium, ventricle, Purkinje': 'The atrium conducts faster than the ventricle.',
     },
-    x: 'Speed: Purkinje > atria > ventricles > AV node. Slow AV conduction gives the ventricles time to fill; fast Purkinje conduction makes the ventricles contract together.',
-    hy: ['Park At Ventura AVenue: Purkinje, atria, ventricles, AV node.'],
+    ow: {
+      B: 'Atrial muscle is not the slowest; the AV node is.',
+      C: 'The Purkinje system is the fastest, not second.',
+      D: 'The Purkinje system is fastest, not slowest.',
+      E: 'Ventricular muscle is not the slowest.',
+    },
+    x: 'Conduction speed order: Purkinje system (fastest, about 2-4 m/s) > atrial muscle > ventricular muscle > AV node (slowest, about 0.05 m/s). Slow AV nodal conduction gives the atria time to fill the ventricles; fast Purkinje conduction makes the ventricles contract together.',
+    hy: ['Fastest conduction: Purkinje system.', 'Slowest conduction: AV node.', 'Order: Purkinje > atria > ventricles > AV node.', 'AV node delay purpose: lets the atria finish filling the ventricles.'],
   },
   {
     id: 'uwc_ca666', src: 'CA-666', chapter: 'uwc-ca-phys', tag: 'Relaxation',
@@ -774,12 +831,11 @@ export default [
   // ── Anatomy ─────────────────────────────────────────────────────────────
   {
     id: 'uwc_ca018', src: 'CA-018', chapter: 'uwc-ca-anat', tag: 'Anterior heart surface',
-    ask: 'Which chamber is hit?',
-    s: 'A **stab wound** enters at the **left sternal border** in the **4th intercostal space**.',
+    ask: 'Which structure is most likely injured?',
+    s: 'A 23-year-old woman is struck by wood and glass fragments and bleeds heavily. **BP 80/50**, pulse 130. She has a **deep penetrating wound in the 4th intercostal space at the left sternal border**.',
     w: {
-      'stab wound': 'A penetrating injury to the front of the chest.',
-      'left sternal border': 'Overlies the front surface of the heart.',
-      '4th intercostal space': 'The level of the anterior heart surface.',
+      'BP 80/50': 'Hemorrhagic shock or tamponade.',
+      'deep penetrating wound in the 4th intercostal space at the left sternal border': 'The right ventricle forms most of the anterior heart surface here.',
     },
     a: 'Right ventricle',
     wrong: {
@@ -788,8 +844,14 @@ export default [
       'Right atrium': 'Forms the right border.',
       'Aortic arch': 'Higher up.',
     },
-    x: 'The right ventricle forms most of the anterior (sternocostal) surface of the heart, so it is most often hit by front stab wounds.',
-    hy: ['Borders: right atrium (right), left ventricle (left and apex), RV (front), LA (back).'],
+    ow: {
+      A: 'The IVC lies posterior and inferior.',
+      B: 'The left atrium is the most posterior chamber.',
+      D: 'The pulmonary trunk lies higher, at the 2nd intercostal space.',
+      E: 'The left ventricle forms the left border and apex, further lateral.',
+    },
+    x: 'The right ventricle forms most of the anterior (sternocostal) surface of the heart, directly behind the sternum and left parasternal area. It is the chamber most often injured by anterior penetrating chest trauma. The left atrium is most posterior, next to the esophagus.',
+    hy: ['Most anterior heart chamber: right ventricle.', 'Most posterior chamber: left atrium (next to the esophagus).', 'Left heart border: left ventricle.', 'Right heart border: right atrium.'],
   },
   {
     id: 'uwc_ca425', src: 'CA-425', chapter: 'uwc-ca-anat', tag: 'Right heart border',
@@ -811,12 +873,12 @@ export default [
   },
   {
     id: 'uwc_ca087', src: 'CA-087', chapter: 'uwc-ca-anat', tag: 'Left atrial enlargement',
-    ask: 'Enlarged structure?',
-    s: 'A woman with **rheumatic mitral stenosis** has **difficulty swallowing**. Barium swallow shows **compression of the mid oesophagus** from in front.',
+    ask: 'Enlargement of which structure causes her dysphagia?',
+    s: 'A 35-year-old woman has months of **dysphagia for solids, sticking in mid-chest**, with palpitations and exertional dyspnea. She was **treated for rheumatic heart disease in India**. Barium swallow shows **external compression of the mid-esophagus**.',
     w: {
-      'rheumatic mitral stenosis': 'Raises left atrial pressure and enlarges it.',
-      'difficulty swallowing': 'Something presses on the oesophagus.',
-      'compression of the mid oesophagus': 'From the chamber just in front of it.',
+      'dysphagia for solids, sticking in mid-chest': 'Extrinsic compression of the esophagus.',
+      'treated for rheumatic heart disease in India': 'Rheumatic mitral stenosis enlarges the left atrium.',
+      'external compression of the mid-esophagus': 'The left atrium lies directly in front of the esophagus.',
     },
     a: 'Left atrium',
     wrong: {
@@ -825,8 +887,14 @@ export default [
       'Aortic arch': 'Compresses higher up.',
       'Pulmonary trunk': 'Lies in front of the aorta.',
     },
-    x: 'The left atrium is the most posterior chamber and lies against the oesophagus. Enlargement can cause dysphagia and hoarseness (Ortner syndrome).',
-    hy: ['TOE gives the best view of the left atrium.'],
+    ow: {
+      A: 'The left ventricle is lower and to the left, not against the esophagus.',
+      B: 'The pulmonary artery is anterior and superior.',
+      C: 'The right atrium forms the right heart border.',
+      E: 'The right ventricle is the most anterior chamber.',
+    },
+    x: 'The left atrium is the most posterior heart chamber, lying directly in front of the esophagus. Mitral stenosis from rheumatic disease enlarges the left atrium, which can compress the esophagus (dysphagia) or the left recurrent laryngeal nerve (hoarseness, Ortner syndrome) and causes atrial fibrillation.',
+    hy: ['Most posterior heart chamber: left atrium.', 'Enlarged LA compresses: esophagus (dysphagia), recurrent laryngeal nerve (hoarseness).', 'Mitral stenosis cause: rheumatic heart disease.', 'LA enlargement leads to: atrial fibrillation.'],
   },
   {
     id: 'uwc_ca099', src: 'CA-099', chapter: 'uwc-ca-anat', tag: 'TOE views',
@@ -924,13 +992,11 @@ export default [
   },
   {
     id: 'uwc_ca061', src: 'CA-061', chapter: 'uwc-ca-anat', tag: 'Inferior epigastric artery',
-    ask: 'Which branch?',
-    s: 'A **femoral angiogram** shows a branch from the **external iliac artery** just **above the inguinal ligament**, running up the **back of the rectus**.',
+    ask: 'Which artery is marked by the arrow?',
+    s: 'During cardiac catheterization a **catheter is placed in the right common femoral artery** and contrast shows nearby vessels, as in the image. An **arrow marks a branch**.',
     w: {
-      'femoral angiogram': 'Shows the arteries of the pelvis and leg.',
-      'external iliac artery': 'Becomes the femoral artery below the ligament.',
-      'above the inguinal ligament': 'The last branches of the external iliac arise here.',
-      'back of the rectus': 'This artery supplies the rectus abdominis.',
+      'catheter is placed in the right common femoral artery': 'The arteriogram shows the external iliac and its branches near the inguinal ligament.',
+      'arrow marks a branch': 'A branch running up the anterior abdominal wall from the external iliac.',
     },
     a: 'Inferior epigastric artery',
     wrong: {
@@ -939,16 +1005,22 @@ export default [
       'Deep circumflex iliac artery': 'Runs laterally.',
       'Profunda femoris': 'Arises in the thigh.',
     },
-    x: 'The inferior epigastric artery arises from the external iliac and runs up behind the rectus. It marks the line between direct (medial) and indirect (lateral) hernias.',
-    hy: ['Direct hernias pass medial to the inferior epigastric vessels.'],
+    ow: {
+      B: 'The internal iliac runs into the pelvis, away from the femoral access site.',
+      C: 'The medial circumflex femoral comes off the deep femoral artery below the groin.',
+      D: 'The obturator usually comes from the internal iliac.',
+      E: 'The superior gluteal comes from the internal iliac posteriorly.',
+    },
+    x: 'The inferior epigastric artery arises from the external iliac just above the inguinal ligament and ascends in the anterior abdominal wall. Femoral puncture above the inguinal ligament risks injuring it or the external iliac, causing retroperitoneal hemorrhage. It forms the lateral border of the inguinal triangle.',
+    hy: ['Inferior epigastric artery arises from: external iliac, above the inguinal ligament.', 'High femoral puncture risk: retroperitoneal hemorrhage.', 'Inferior epigastric vessels: lateral border of Hesselbach triangle.', 'Direct hernias: medial to the inferior epigastric vessels.'],
   },
   {
     id: 'uwc_ca068', src: 'CA-068', chapter: 'uwc-ca-anat', tag: 'Femoral vein access',
-    ask: 'Where to insert the needle?',
-    s: 'A septic patient needs **femoral venous access**. The **femoral pulse** is felt just below the inguinal ligament.',
+    ask: 'Where is the best site to cannulate the femoral vein?',
+    s: 'An 82-year-old woman with urosepsis needs **femoral venous access**. The **femoral artery pulse is felt just below the inguinal ligament**.',
     w: {
-      'femoral venous access': 'A central venous line placed in the groin.',
-      'femoral pulse': 'The landmark for nearby structures.',
+      'femoral venous access': 'Central venous access for fluids and antibiotics.',
+      'femoral artery pulse is felt just below the inguinal ligament': 'The artery is the landmark: the vein lies just medial to it.',
     },
     a: 'Just medial to the artery',
     wrong: {
@@ -957,8 +1029,14 @@ export default [
       'Above the inguinal ligament': 'Risks retroperitoneal bleeding.',
       'Far medial in the canal': 'Lymphatics and the femoral canal.',
     },
-    x: 'From lateral to medial: Nerve, Artery, Vein, Empty space, Lymphatics (NAVEL). The vein lies just medial to the pulse.',
-    hy: ['Puncture above the ligament risks retroperitoneal haemorrhage.'],
+    ow: {
+      A: 'Lateral to the artery is the femoral nerve.',
+      C: 'Midway to the iliac crest is lateral, away from the vessels.',
+      D: 'Above and medial to the pubic tubercle is the inguinal canal region.',
+      E: 'Above the inguinal ligament risks retroperitoneal bleeding.',
+    },
+    x: 'The femoral triangle contains, from lateral to medial, the femoral nerve, artery, vein and lymphatics (NAVEL). The vein lies just medial to the palpable arterial pulse below the inguinal ligament. Puncture below the ligament allows compression and avoids retroperitoneal hemorrhage.',
+    hy: ['Femoral triangle lateral to medial: nerve, artery, vein, lymphatics (NAVEL).', 'Femoral vein: just medial to the femoral artery pulse.', 'Puncture above the inguinal ligament risk: retroperitoneal hemorrhage.', 'Femoral sheath contains: artery, vein, canal (not nerve).'],
   },
   {
     id: 'uwc_ca560', src: 'CA-560', chapter: 'uwc-ca-anat', tag: 'Retroperitoneal bleed',

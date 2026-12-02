@@ -8,12 +8,11 @@ export default [
   // ── Aorta and arteries ──────────────────────────────────────────────────
   {
     id: 'uwc_ca044', src: 'CA-044', chapter: 'uwc-ca-vasc', tag: 'Aortic dissection',
-    ask: 'Initiating event?',
-    s: 'A hypertensive man has **sudden tearing chest pain radiating to the back**, **unequal arm blood pressures** and a **normal troponin**.',
+    ask: 'What event most likely triggered this?',
+    s: 'A 58-year-old man has **sudden severe chest pain radiating to his back**. **BP is 220/130 in the left arm and 180/100 in the right.** Troponin and ECG are normal.',
     w: {
-      'sudden tearing chest pain radiating to the back': 'The classic pain of a tearing aortic wall.',
-      'unequal arm blood pressures': 'The tear involves the origin of an arm artery.',
-      'normal troponin': 'This is not a myocardial infarction.',
+      'sudden severe chest pain radiating to his back': 'Tearing pain of aortic dissection.',
+      'BP is 220/130 in the left arm and 180/100 in the right.': 'Unequal arm pressures from a flap affecting a branch.',
     },
     a: 'A tear in the intima letting blood into the media',
     wrong: {
@@ -22,8 +21,14 @@ export default [
       'Bacterial infection of the wall': 'Causes mycotic aneurysm.',
       'Embolism to the aorta': 'Not the mechanism.',
     },
-    x: 'Dissection starts with an intimal tear; blood splits the media, forming a false lumen. Hypertension is the main risk; Marfan and bicuspid valves are others.',
-    hy: ['Type A (ascending): surgery. Type B (descending only): BP control.'],
+    ow: {
+      A: 'Fatty streaks are early atherosclerosis, not acute events.',
+      C: 'Medial calcification (Monckeberg) does not narrow or tear vessels.',
+      D: 'Medial inflammation is vasculitis, a slower process.',
+      E: 'Vasa vasorum obliteration is syphilitic aortitis, causing aneurysm.',
+    },
+    x: 'Aortic dissection starts with an intimal tear, letting blood split the media and form a false lumen. Hypertension is the main risk factor; others are Marfan, Ehlers-Danlos and bicuspid valve. Pain is sudden and tearing, with pulse or BP differences and a widened mediastinum.',
+    hy: ['Aortic dissection start: intimal tear into the media.', 'Main dissection risk factor: hypertension.', 'Dissection signs: tearing pain to back, unequal arm BP, widened mediastinum.', 'Stanford type A (ascending): emergency surgery.'],
   },
   {
     id: 'uwc_ca201', src: 'CA-201', chapter: 'uwc-ca-vasc', tag: 'Beta-blockade in dissection',
@@ -45,11 +50,12 @@ export default [
   },
   {
     id: 'uwc_ca054', src: 'CA-054', chapter: 'uwc-ca-vasc', tag: 'Type B dissection',
-    ask: 'Where does it begin?',
-    s: 'A man has **tearing back pain**. TOE shows a **flap only in the descending aorta**.',
+    ask: 'Near which point does the dissection start?',
+    s: 'A 70-year-old hypertensive smoker has hours of **excruciating mid-back pain**. **Right arm BP 220/105.** TEE shows a **dissection flap in the descending aorta, none in the ascending**.',
     w: {
-      'tearing back pain': 'Pain between the shoulder blades.',
-      'flap only in the descending aorta': 'A type B (Stanford) dissection.',
+      'excruciating mid-back pain': 'Pain from a descending aortic dissection.',
+      'Right arm BP 220/105.': 'Severe uncontrolled hypertension, the main risk factor.',
+      'dissection flap in the descending aorta, none in the ascending': 'Descending aorta only: a Stanford type B dissection.',
     },
     a: 'Just beyond the left subclavian artery',
     wrong: {
@@ -58,8 +64,14 @@ export default [
       'Aortic bifurcation': 'Not the usual site.',
       'Ascending aorta': 'Type A dissection.',
     },
-    x: 'Type B dissections usually start just distal to the left subclavian artery, where the aorta is fixed by the ligamentum arteriosum. They are treated medically unless complicated.',
-    hy: ['Stanford A involves the ascending aorta; B does not.'],
+    ow: {
+      A: 'The brachiocephalic trunk is on the aortic arch, proximal to type B tears.',
+      B: 'The celiac trunk is in the abdominal aorta.',
+      C: 'Intercostal arteries arise along the whole thoracic aorta, not at the usual tear site.',
+      D: 'Renal arteries are in the abdominal aorta.',
+    },
+    x: 'Stanford type B dissections involve only the descending aorta and usually start just distal to the left subclavian artery origin, near the ligamentum arteriosum, where shear stress is high. They are treated with blood pressure and heart rate control (IV beta blocker first).',
+    hy: ['Type B dissection usually starts: just distal to the left subclavian artery.', 'Type B management: medical (IV beta blocker, BP control).', 'Type A management: emergency surgery.', 'First drug in dissection: IV beta blocker (esmolol, labetalol).'],
   },
   {
     id: 'uwc_ca565', src: 'CA-565', chapter: 'uwc-ca-vasc', tag: 'Dissection with tamponade',
@@ -123,11 +135,11 @@ export default [
   },
   {
     id: 'uwc_ca064', src: 'CA-064', chapter: 'uwc-ca-vasc', tag: 'Abdominal aortic aneurysm',
-    ask: 'Process behind it?',
-    s: 'An **older male smoker** has a **pulsatile midline abdominal mass** below the renal arteries.',
+    ask: 'What process explains this finding?',
+    s: 'A 66-year-old man with hypertension has **smoked a pack a day for 40 years**. BP 142/82. He has a **pulsating mass in the centre of his abdomen**.',
     w: {
-      'older male smoker': 'The strongest risk profile for AAA.',
-      'pulsatile midline abdominal mass': 'A dilated abdominal aorta that pulses.',
+      'smoked a pack a day for 40 years': 'Smoking is the strongest risk factor for abdominal aortic aneurysm.',
+      'pulsating mass in the centre of his abdomen': 'A pulsatile midline mass: abdominal aortic aneurysm.',
     },
     a: 'Chronic transmural inflammation with matrix breakdown',
     wrong: {
@@ -136,8 +148,15 @@ export default [
       'Congenital weakness': 'Not typical.',
       'Infection': 'Mycotic aneurysms are rare.',
     },
-    x: 'AAA arises from atherosclerosis and inflammation: macrophages release MMPs that break down elastin and collagen, weakening the wall below the renal arteries.',
-    hy: ['AAA screening: ultrasound once for men 65-75 who have smoked.'],
+    ow: {
+      A: 'Cystic medial necrosis causes thoracic aneurysms and dissection (Marfan).',
+      B: 'A focal intimal tear starts an aortic dissection.',
+      C: 'Malignant endothelial proliferation is angiosarcoma.',
+      D: 'Infected (mycotic) aneurysms are rare and present with fever.',
+      F: 'Vasa vasorum endarteritis is tertiary syphilis, affecting the thoracic aorta.',
+    },
+    x: 'Abdominal aortic aneurysms, usually below the renal arteries, form in older male smokers with atherosclerosis. Chronic transmural inflammation releases matrix metalloproteinases that degrade elastin and collagen in the media, so the wall weakens and dilates. Men aged 65 to 75 who have smoked are screened by ultrasound.',
+    hy: ['AAA mechanism: transmural inflammation, MMPs degrade the media.', 'AAA biggest risk factor: smoking.', 'AAA screening: one ultrasound for men 65-75 who ever smoked.', 'Thoracic aneurysm causes: cystic medial degeneration, hypertension, syphilis.'],
   },
   {
     id: 'uwc_ca127', src: 'CA-127', chapter: 'uwc-ca-vasc', tag: 'Ruptured AAA',
@@ -198,12 +217,11 @@ export default [
   },
   {
     id: 'uwc_ca084', src: 'CA-084', chapter: 'uwc-ca-vasc', tag: 'Subclavian steal',
-    ask: 'Blocked artery?',
-    s: 'A man feels **dizzy when playing table tennis** with his **left arm**. Doppler shows **reversed flow in the left vertebral artery**.',
+    ask: 'Which artery is most likely blocked?',
+    s: 'A 64-year-old smoker with diabetes has **dizziness, usually while playing table tennis**. Doppler shows **left vertebral artery flow reversed, down toward the arm**.',
     w: {
-      'dizzy when playing table tennis': 'The brain loses blood when the arm works.',
-      'left arm': 'The working arm draws blood from the brain.',
-      'reversed flow in the left vertebral artery': 'Blood is stolen from the brain to feed the arm.',
+      'dizziness, usually while playing table tennis': 'Arm exercise steals blood from the brainstem.',
+      'left vertebral artery flow reversed, down toward the arm': 'Subclavian steal: the arm draws blood back down the vertebral artery.',
     },
     a: 'Left subclavian artery (before the vertebral branch)',
     wrong: {
@@ -212,17 +230,23 @@ export default [
       'Right subclavian': 'Would affect the right side.',
       'Left internal carotid': 'Would not reverse vertebral flow.',
     },
-    x: 'When the subclavian is blocked before the vertebral artery, the arm draws blood backward down the vertebral artery, causing dizziness with arm use.',
-    hy: ['Subclavian steal: arm BP difference over 15 mm Hg.'],
+    ow: {
+      A: 'Innominate stenosis would affect the right vertebral artery.',
+      C: 'Internal carotid stenosis does not reverse vertebral flow.',
+      D: 'The internal mammary is a branch, not the obstructed vessel.',
+      E: 'Right vertebral disease does not reverse left vertebral flow.',
+    },
+    x: 'Subclavian steal syndrome occurs when the subclavian artery is narrowed proximal to the vertebral artery, usually on the left from atherosclerosis. With arm exercise, blood flows backward down the vertebral artery to supply the arm, causing vertebrobasilar symptoms (dizziness, syncope). Arm BP differs by more than 15 mm Hg.',
+    hy: ['Subclavian steal: proximal subclavian stenosis, reversed vertebral flow.', 'Subclavian steal symptoms: dizziness or arm claudication with arm use.', 'Subclavian steal sign: arm BP difference over 15 mm Hg.', 'Usual side: left subclavian.'],
   },
   {
     id: 'uwc_ca026', src: 'CA-026', chapter: 'uwc-ca-vasc', tag: 'Central retinal artery occlusion',
-    ask: 'Route of the embolus?',
-    s: 'A man has **sudden painless loss of vision in one eye**, a **cherry red spot** on the macula and a **carotid bruit**.',
+    ask: 'Which path did the embolus take?',
+    s: 'A 71-year-old man with coronary disease and diabetes has **sudden loss of vision in his left eye** over an hour. Fundoscopy shows a **cherry-red spot with retinal whitening**. He has a **left carotid bruit**.',
     w: {
-      'sudden painless loss of vision in one eye': 'An embolus has blocked the retinal artery.',
-      'cherry red spot': 'The fovea stands out against a pale, ischaemic retina.',
-      'carotid bruit': 'A plaque in the carotid artery is the source.',
+      'sudden loss of vision in his left eye': 'Painless sudden monocular loss: retinal artery occlusion.',
+      'cherry-red spot with retinal whitening': 'Ischemic retina with the choroid showing through the thin fovea.',
+      'left carotid bruit': 'Carotid plaque as the embolic source.',
     },
     a: 'Internal carotid to ophthalmic to central retinal artery',
     wrong: {
@@ -231,8 +255,14 @@ export default [
       'Middle cerebral artery': 'Supplies the cortex.',
       'Posterior cerebral artery': 'Supplies the occipital cortex.',
     },
-    x: 'The ophthalmic artery is the first branch of the internal carotid. Emboli from carotid plaques cause amaurosis fugax or retinal artery occlusion.',
-    hy: ['Amaurosis fugax: a warning sign of carotid disease.'],
+    ow: {
+      B: 'The ophthalmic artery does not come from the external carotid.',
+      C: 'The facial artery does not supply the retina.',
+      D: 'The temporal artery does not supply the retina.',
+      E: 'The anterior cerebral artery does not give off the retinal artery.',
+    },
+    x: 'Central retinal artery occlusion is usually embolic from carotid plaque. The path is internal carotid artery, then its first branch, the ophthalmic artery, then the central retinal artery. The whitened ischemic retina contrasts with the intact choroid under the fovea, giving a cherry-red spot.',
+    hy: ['Ophthalmic artery is the first branch of: the internal carotid.', 'Central retinal artery occlusion: sudden painless vision loss, cherry-red spot.', 'Common source: carotid atherosclerosis.', 'Amaurosis fugax: transient monocular blindness from carotid emboli.'],
   },
   {
     id: 'uwc_ca676', src: 'CA-676', chapter: 'uwc-ca-vasc', tag: 'Peripheral artery disease',
@@ -291,13 +321,11 @@ export default [
   },
   {
     id: 'uwc_ca012', src: 'CA-012', chapter: 'uwc-ca-vasc', tag: 'Varicose veins',
-    ask: 'Where is the abnormality?',
-    s: 'A hair stylist who **stands all day** has **aching legs**, **dilated, twisting leg veins** and **brown skin changes**.',
+    ask: 'An abnormality in which structure causes her symptoms?',
+    s: 'A 53-year-old **hair stylist** has **aching leg pain** that has made her cut her hours. She smokes and has hepatitis C. Her legs are shown.',
     w: {
-      'stands all day': 'Prolonged standing raises leg venous pressure.',
-      'aching legs': 'Venous congestion causes heavy, aching legs.',
-      'dilated, twisting leg veins': 'Varicose veins from failed venous valves.',
-      'brown skin changes': 'Haemosiderin from leaked red cells.',
+      'hair stylist': 'Prolonged standing raises venous pressure in the legs.',
+      'aching leg pain': 'Venous insufficiency causes heaviness and aching after standing.',
     },
     a: 'Incompetent venous valves',
     wrong: {
@@ -306,8 +334,15 @@ export default [
       'Deep vein thrombosis alone': 'Can damage valves, but the defect is in the valves.',
       'Heart failure': 'Not the cause.',
     },
-    x: 'Failed valves let blood reflux, raising venous pressure, which dilates veins and leaks red cells (haemosiderin staining) and fluid, leading to ulcers.',
-    hy: ['Venous ulcers: medial malleolus; arterial ulcers: toes and pressure points.'],
+    ow: {
+      A: 'Arterial intima disease (atherosclerosis) causes claudication and weak pulses.',
+      B: 'Capillary leak is a result of venous hypertension, not the cause.',
+      C: 'Lymphatic disease causes non-pitting lymphedema.',
+      D: 'Low oncotic pressure causes symmetric pitting edema, not varicosities.',
+      E: 'Vasa vasorum disease affects large artery walls (syphilitic aortitis).',
+    },
+    x: 'Varicose veins and chronic venous insufficiency come from incompetent venous valves. Blood pools, venous pressure rises and superficial veins dilate, causing aching, edema, hyperpigmentation and ulcers near the medial malleolus. Prolonged standing, age and pregnancy are risk factors.',
+    hy: ['Varicose vein cause: incompetent venous valves.', 'Venous insufficiency signs: edema, hyperpigmentation, medial ankle ulcers.', 'Risk factors: prolonged standing, pregnancy, obesity, age.', 'First treatment: compression stockings and leg elevation.'],
   },
   {
     id: 'uwc_ca199', src: 'CA-199', chapter: 'uwc-ca-vasc', tag: 'Venous stasis pigment',
@@ -472,11 +507,13 @@ export default [
   },
   {
     id: 'uwc_ca031', src: 'CA-031', chapter: 'uwc-ca-vasc', tag: 'Isolated systolic hypertension',
-    ask: 'Age-related cause?',
-    s: 'An elderly man has **high systolic pressure** but a **normal diastolic pressure**.',
+    ask: 'Which age-related change explains his blood pressure?',
+    s: 'A **78-year-old man** has headaches. His BP is **180/70** and was **175/68** before. He has an **S4**.',
     w: {
-      'high systolic pressure': 'Stiff arteries raise systolic peaks.',
-      'normal diastolic pressure': 'Not a problem of arteriolar resistance.',
+      '78-year-old man': 'Aging stiffens the large arteries.',
+      '180/70': 'High systolic, low diastolic: isolated systolic hypertension with a wide pulse pressure.',
+      '175/68': 'A repeated, consistent pattern.',
+      'S4': 'A stiff, hypertrophied left ventricle from long-standing pressure load.',
     },
     a: 'More collagen and less elastin in the arterial wall',
     wrong: {
@@ -485,8 +522,14 @@ export default [
       'Excess aldosterone': 'Raises both pressures.',
       'Thyroid disease': 'Not age-related.',
     },
-    x: 'Ageing replaces elastin with collagen and calcium in large arteries, lowering compliance. Systolic pressure and pulse pressure rise.',
-    hy: ['Treat isolated systolic hypertension: thiazides or calcium channel blockers.'],
+    ow: {
+      A: 'A narrower aortic lumen does not explain a wide pulse pressure.',
+      B: 'Lower stroke volume would lower systolic pressure.',
+      C: 'Renal resistance raises both systolic and diastolic pressure.',
+      E: 'Sympathetic tone raises both pressures and heart rate.',
+    },
+    x: 'With age, elastin in large arteries fragments and collagen increases, so the aorta becomes stiff (low compliance). Each ejection raises systolic pressure more, and less elastic recoil supports diastole, so diastolic pressure falls. The result is isolated systolic hypertension with a wide pulse pressure.',
+    hy: ['Isolated systolic hypertension in the elderly: stiff arteries (more collagen, less elastin).', 'Low arterial compliance: higher systolic, lower diastolic, wider pulse pressure.', 'S4: atrial kick into a stiff ventricle.', 'Wide pulse pressure causes: aging, aortic regurgitation, hyperthyroidism.'],
   },
   {
     id: 'uwc_ca687', src: 'CA-687', chapter: 'uwc-ca-vasc', tag: 'Hypertensive heart disease',
@@ -626,12 +669,11 @@ export default [
   // ── Congenital heart disease and fetal circulation ──────────────────────
   {
     id: 'uwc_ca050', src: 'CA-050', chapter: 'uwc-ca-cong', tag: 'Fetal circulation',
-    ask: 'Where is fetal blood most saturated?',
-    s: 'Fetal blood samples range from **71% to 43% oxygen saturation**. The **placenta** supplies oxygen through the **umbilical vein**.',
+    ask: 'Which vessel had the highest saturation?',
+    s: 'In a near-term animal fetus with human-like circulation, blood is sampled from **several fetal vessels before the first breath**. Saturations are **71%, 64%, 62%, 55% and 43%**.',
     w: {
-      '71% to 43% oxygen saturation': 'Saturation falls as blood mixes.',
-      'placenta': 'The fetal organ of gas exchange.',
-      'umbilical vein': 'Carries oxygenated blood toward the heart.',
+      'several fetal vessels before the first breath': 'The placenta, not the lungs, oxygenates fetal blood.',
+      '71%, 64%, 62%, 55% and 43%': 'The highest value is closest to the umbilical vein inflow.',
     },
     a: 'Inferior vena cava (from the ductus venosus)',
     wrong: {
@@ -640,8 +682,15 @@ export default [
       'Descending aorta': 'After mixing.',
       'Umbilical arteries': 'Carry deoxygenated blood to the placenta.',
     },
-    x: 'Oxygenated blood from the umbilical vein passes through the ductus venosus into the IVC, then via the foramen ovale to the left heart and the brain.',
-    hy: ['Fetal shunts: ductus venosus, foramen ovale, ductus arteriosus.'],
+    ow: {
+      A: 'The descending aorta receives mixed blood from the ductus arteriosus.',
+      B: 'The ductus arteriosus carries deoxygenated SVC blood from the right ventricle.',
+      C: 'The pulmonary trunk carries mostly SVC blood.',
+      D: 'The SVC drains deoxygenated blood from the head.',
+      E: 'Umbilical arteries carry the least oxygenated blood back to the placenta.',
+    },
+    x: 'Oxygenated blood from the placenta travels in the umbilical vein (about 80%), through the ductus venosus into the IVC. The IVC therefore has the highest saturation of these vessels. It is directed through the foramen ovale to the left heart and brain. Umbilical arteries carry the least oxygenated blood.',
+    hy: ['Highest fetal O2 saturation: umbilical vein, then IVC.', 'Ductus venosus: umbilical vein to IVC (bypasses liver).', 'Foramen ovale: IVC blood to the left atrium.', 'Ductus arteriosus: pulmonary artery to aorta (bypasses lungs).'],
   },
   {
     id: 'uwc_ca424', src: 'CA-424', chapter: 'uwc-ca-cong', tag: 'Transition at birth',
@@ -665,11 +714,12 @@ export default [
   },
   {
     id: 'uwc_ca020', src: 'CA-020', chapter: 'uwc-ca-cong', tag: 'Paradoxical embolism',
-    ask: 'Expected heart finding?',
-    s: 'A woman with a **leg DVT** on heparin has a **sudden middle cerebral artery stroke**.',
+    ask: 'Which exam finding is most likely present?',
+    s: 'A 46-year-old smoker develops a **right leg DVT after an overseas trip**. Shortly after admission he has **right-sided weakness and facial droop** from a **left MCA stroke**.',
     w: {
-      'leg DVT': 'A venous clot that should go to the lungs.',
-      'sudden middle cerebral artery stroke': 'The clot reached the arterial side.',
+      'right leg DVT after an overseas trip': 'Long travel caused a venous clot in the leg.',
+      'right-sided weakness and facial droop': 'An arterial stroke from an embolus.',
+      'left MCA stroke': 'A venous clot reaching the brain means a right-to-left shunt.',
     },
     a: 'Wide, fixed splitting of S2 (atrial septal defect)',
     wrong: {
@@ -678,8 +728,14 @@ export default [
       'Harsh holosystolic murmur at the LLSB': 'VSD, which shunts left to right.',
       'Ejection click': 'Bicuspid valve.',
     },
-    x: 'A venous clot crossed an atrial septal defect (or PFO) to the left heart and brain: paradoxical embolism. ASDs give a fixed split S2.',
-    hy: ['Paradoxical embolism: DVT plus stroke through an ASD or PFO.'],
+    ow: {
+      A: 'A decrescendo diastolic murmur is aortic regurgitation.',
+      C: 'An ejection murmur louder on standing is hypertrophic cardiomyopathy.',
+      D: 'A presystolic murmur that disappears in AF is mitral stenosis.',
+      E: 'A midsystolic click is mitral valve prolapse.',
+    },
+    x: 'A venous clot that causes a stroke is a paradoxical embolism, crossing a right-to-left shunt such as a patent foramen ovale or atrial septal defect. An ASD causes increased right-sided flow, delaying pulmonic closure: a wide, fixed split S2 that does not change with breathing.',
+    hy: ['Paradoxical embolism: venous clot crossing a PFO or ASD to cause a stroke.', 'ASD sound: wide, fixed split S2.', 'Most common cause of paradoxical embolism: patent foramen ovale.', 'ASD flow murmur: at the pulmonic area.'],
   },
   {
     id: 'uwc_ca169', src: 'CA-169', chapter: 'uwc-ca-cong', tag: 'Patent foramen ovale',
@@ -760,12 +816,11 @@ export default [
   },
   {
     id: 'uwc_ca090', src: 'CA-090', chapter: 'uwc-ca-cong', tag: 'Eisenmenger syndrome',
-    ask: 'What does repair protect?',
-    s: 'A man has a **wide fixed split S2** and an **enlarged right heart border**. Surgery is advised **before symptoms start**.',
+    ask: 'Repair mainly prevents irreversible changes in which structure?',
+    s: 'A 20-year-old man has palpitations. S2 is **widely split and does not change with breathing**. Chest x-ray shows an **enlarged right heart border**.',
     w: {
-      'wide fixed split S2': 'Typical of an atrial septal defect.',
-      'enlarged right heart border': 'A dilated right atrium on the X-ray.',
-      'before symptoms start': 'To prevent irreversible damage.',
+      'widely split and does not change with breathing': 'A fixed split S2 is the hallmark of atrial septal defect.',
+      'enlarged right heart border': 'Right atrial and ventricular volume overload.',
     },
     a: 'The pulmonary vessels (from irreversible pulmonary hypertension)',
     wrong: {
@@ -774,17 +829,23 @@ export default [
       'The coronary arteries': 'Not affected.',
       'The kidneys': 'Not the main concern.',
     },
-    x: 'Long-standing left-to-right shunts damage pulmonary vessels; pulmonary hypertension then reverses the shunt (Eisenmenger), causing cyanosis and clubbing.',
-    hy: ['Eisenmenger: late cyanosis, clubbing, polycythaemia.'],
+    ow: {
+      A: 'Coronary vessels are not affected by an ASD.',
+      B: 'The left atrium decompresses through the defect.',
+      C: 'The left ventricle is not volume overloaded in ASD.',
+      E: 'Right atrial dilation is reversible after repair.',
+    },
+    x: 'An ASD shunts blood left to right, overloading the right heart and lungs. Over years, high pulmonary flow causes pulmonary vascular remodeling and hypertension. If pulmonary resistance exceeds systemic, the shunt reverses (Eisenmenger syndrome) and becomes inoperable. Repair is done before irreversible pulmonary vascular disease.',
+    hy: ['ASD sound: wide, fixed split S2.', 'Untreated left-to-right shunt: pulmonary hypertension, then Eisenmenger.', 'Eisenmenger signs: late cyanosis, clubbing, polycythemia.', 'Repair before: irreversible pulmonary vascular disease.'],
   },
   {
     id: 'uwc_ca092', src: 'CA-092', chapter: 'uwc-ca-cong', tag: 'Ventricular septal defect',
-    ask: 'Diagnosis?',
-    s: 'A healthy boy has a **harsh holosystolic murmur** at the **left lower sternal border** that **gets louder with handgrip**.',
+    ask: 'What is the most likely diagnosis?',
+    s: 'A healthy 11-year-old boy has a routine check. His **father died suddenly of a heart condition**. He has a **harsh holosystolic murmur at the left lower sternal border** that **gets louder with handgrip**.',
     w: {
-      'harsh holosystolic murmur': 'High-pressure flow through a defect.',
-      'left lower sternal border': 'Overlies the ventricular septum.',
-      'gets louder with handgrip': 'More afterload pushes more blood through the defect.',
+      'father died suddenly of a heart condition': 'A distractor toward HCM; the maneuver decides.',
+      'harsh holosystolic murmur at the left lower sternal border': 'A harsh holosystolic LLSB murmur: typical of VSD.',
+      'gets louder with handgrip': 'Handgrip raises afterload, increasing left-to-right flow: VSD (HCM would soften).',
     },
     a: 'Ventricular septal defect',
     wrong: {
@@ -793,8 +854,15 @@ export default [
       'Aortic stenosis': 'Softer with handgrip.',
       'Patent ductus arteriosus': 'Continuous murmur.',
     },
-    x: 'VSD is the commonest congenital heart defect. Small defects make loud murmurs and often close; large ones cause heart failure and pulmonary hypertension.',
-    hy: ['Handgrip louder: MR, VSD, AR. Softer: AS, HCM.'],
+    ow: {
+      A: 'Aortic regurgitation is diastolic.',
+      B: 'Aortic stenosis is crescendo-decrescendo at the right upper sternal border.',
+      C: 'ASD gives a fixed split S2 and a soft flow murmur.',
+      D: 'HCM murmurs soften with handgrip.',
+      E: 'PDA is a continuous machine-like murmur.',
+    },
+    x: 'A VSD causes a harsh holosystolic murmur at the left lower sternal border. Handgrip raises afterload, increasing flow through the defect, so the murmur gets louder; MR murmurs behave the same. HCM and aortic stenosis murmurs soften with handgrip because outflow falls.',
+    hy: ['VSD murmur: harsh holosystolic at left lower sternal border.', 'Handgrip louder: VSD, MR, AR.', 'Handgrip softer: HCM, aortic stenosis.', 'Most common congenital heart defect: VSD.'],
   },
   {
     id: 'uwc_ca628', src: 'CA-628', chapter: 'uwc-ca-cong', tag: 'VSD oxygen step-up',
@@ -856,13 +924,13 @@ export default [
   },
   {
     id: 'uwc_ca086', src: 'CA-086', chapter: 'uwc-ca-cong', tag: 'Tetralogy of Fallot',
-    ask: 'Embryological cause?',
-    s: 'A boy has **cyanotic spells** that are **relieved by squatting** and a **harsh systolic murmur**. X-ray shows a **boot-shaped heart**.',
+    ask: 'Which embryologic event caused his condition?',
+    s: 'A 5-year-old boy **turns blue with minimal exertion** and **squats to feel better**. He has a **prominent RV impulse** and a **harsh systolic murmur**.',
     w: {
-      'cyanotic spells': 'Right-to-left shunting through a VSD.',
-      'relieved by squatting': 'Raises SVR and reduces the shunt.',
-      'harsh systolic murmur': 'Flow through the narrowed RV outflow.',
-      'boot-shaped heart': 'RV hypertrophy lifts the apex.',
+      'turns blue with minimal exertion': 'Right-to-left shunting (tet spells).',
+      'squats to feel better': 'Squatting raises SVR, reducing the right-to-left shunt.',
+      'prominent RV impulse': 'Right ventricular hypertrophy.',
+      'harsh systolic murmur': 'Flow across the narrowed RV outflow tract.',
     },
     a: 'Anterosuperior displacement of the infundibular septum',
     wrong: {
@@ -871,8 +939,14 @@ export default [
       'Endocardial cushion failure': 'AV canal defects.',
       'Downward tricuspid displacement': 'Ebstein anomaly.',
     },
-    x: 'A forward-shifted infundibular septum causes all four features: pulmonary stenosis, RV hypertrophy, overriding aorta and VSD.',
-    hy: ['Tetralogy (PROVe): pulmonary stenosis, RVH, overriding aorta, VSD.'],
+    ow: {
+      B: 'Anomalous pulmonary venous return causes cyanosis but not squatting relief or tetralogy.',
+      C: 'Aortic arch constriction is coarctation.',
+      D: 'Endocardial cushion defects cause AV canal defects (Down syndrome).',
+      E: 'Failure of spiral septation causes transposition of the great arteries.',
+    },
+    x: 'Tetralogy of Fallot results from anterosuperior deviation of the infundibular septum, causing pulmonary stenosis (RV outflow obstruction), RV hypertrophy, an overriding aorta and a VSD. Cyanosis depends on outflow obstruction. Squatting raises SVR and reduces right-to-left shunting.',
+    hy: ['Tetralogy cause: anterosuperior displacement of the infundibular septum.', 'Tetralogy four: pulmonary stenosis, RVH, overriding aorta, VSD.', 'Tet spell relief: squatting (raises SVR).', 'Tetralogy x-ray: boot-shaped heart.'],
   },
   {
     id: 'uwc_ca609', src: 'CA-609', chapter: 'uwc-ca-cong', tag: 'Squatting in tetralogy',
@@ -1109,12 +1183,14 @@ export default [
   },
   {
     id: 'uwc_ca043', src: 'CA-043', chapter: 'uwc-ca-cong', tag: 'Coarctation and Turner',
-    ask: 'Associated finding?',
-    s: 'A **short girl** has **hypertension** and **femoral pulses weaker and later than brachial**.',
+    ask: 'Which additional finding goes with her condition?',
+    s: 'A 7-year-old girl gets **leg pain with sports**. Height is at the **2nd percentile**. **BP 130/80.** She has a **systolic click** and murmur, **femoral pulses weaker than brachial**, and scoliosis.',
     w: {
-      'short girl': 'Short stature suggests Turner syndrome.',
-      'hypertension': 'High pressure above the narrowing.',
-      'femoral pulses weaker and later than brachial': 'Radiofemoral delay from coarctation.',
+      'leg pain with sports': 'Claudication from reduced lower body flow.',
+      '2nd percentile': 'Short stature: Turner syndrome.',
+      'BP 130/80.': 'Upper body hypertension above a coarctation.',
+      'systolic click': 'A bicuspid aortic valve, common in Turner syndrome.',
+      'femoral pulses weaker than brachial': 'Weak femoral pulses point to coarctation of the aorta.',
     },
     a: 'Gonadal dysgenesis (streak ovaries)',
     wrong: {
@@ -1123,8 +1199,15 @@ export default [
       'Lens dislocation': 'Marfan syndrome.',
       'Polycystic kidneys': 'ADPKD.',
     },
-    x: 'Coarctation of the aorta is linked to Turner syndrome and bicuspid aortic valve. Pressure is high in the arms and low in the legs.',
-    hy: ['Turner: coarctation, bicuspid valve, horseshoe kidney, streak ovaries.'],
+    ow: {
+      A: 'Blue sclerae are osteogenesis imperfecta.',
+      B: 'Brushfield spots are Down syndrome.',
+      C: 'Neurofibromas are NF1.',
+      D: 'Skin hyperelasticity is Ehlers-Danlos syndrome.',
+      F: 'Thymic hypoplasia is DiGeorge syndrome.',
+    },
+    x: 'Turner syndrome (45,X) causes short stature, gonadal dysgenesis (streak ovaries, primary amenorrhea), webbed neck and lymphedema. Cardiac lesions are bicuspid aortic valve and coarctation of the aorta, which causes upper limb hypertension and weak, delayed femoral pulses.',
+    hy: ['Turner cardiac lesions: bicuspid aortic valve, coarctation.', 'Coarctation signs: arm hypertension, weak delayed femoral pulses, rib notching.', 'Turner gonads: streak ovaries (gonadal dysgenesis).', 'Turner growth treatment: growth hormone.'],
   },
   {
     id: 'uwc_ca404', src: 'CA-404', chapter: 'uwc-ca-cong', tag: 'Coarctation collaterals',
@@ -1166,11 +1249,10 @@ export default [
   },
   {
     id: 'uwc_ca028', src: 'CA-028', chapter: 'uwc-ca-cong', tag: 'Carotid embryology',
-    ask: 'Derived from which aortic arch?',
-    s: 'A **pulse** is felt along the **medial border of the sternocleidomastoid** in the neck.',
+    ask: 'From which aortic arch is this vessel derived?',
+    s: 'A 64-year-old man collapses. A physician feels a **strong pulse along the inner edge of the left sternocleidomastoid**.',
     w: {
-      'pulse': 'A large artery can be felt in the neck.',
-      'medial border of the sternocleidomastoid': 'Where the common carotid artery is felt.',
+      'strong pulse along the inner edge of the left sternocleidomastoid': 'This pulse is the common carotid artery.',
     },
     a: 'Third aortic arch',
     wrong: {
@@ -1179,8 +1261,14 @@ export default [
       'First aortic arch': 'Maxillary artery.',
       'Second aortic arch': 'Stapedial and hyoid arteries.',
     },
-    x: 'The third arch forms the common carotid and proximal internal carotid arteries.',
-    hy: ['Arch 3: carotids (C is the 3rd letter).'],
+    ow: {
+      A: 'The 2nd arch forms the stapedial and hyoid arteries.',
+      B: 'The 4th arch forms the aortic arch (left) and the right subclavian.',
+      C: 'The 1st arch forms part of the maxillary artery.',
+      D: 'The 6th arch forms the pulmonary arteries and ductus arteriosus.',
+    },
+    x: 'The third aortic arch forms the common carotid artery and the proximal internal carotid. The fourth forms the aortic arch (left) and proximal right subclavian; the sixth forms the pulmonary arteries and ductus arteriosus.',
+    hy: ['3rd aortic arch: common carotid and proximal internal carotid.', '4th aortic arch: aortic arch (left), right subclavian.', '6th aortic arch: pulmonary arteries, ductus arteriosus.', '1st arch: maxillary artery; 2nd: stapedial, hyoid.'],
   },
   {
     id: 'uwc_ca132', src: 'CA-132', chapter: 'uwc-ca-cong', tag: 'Venous embryology',

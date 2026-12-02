@@ -9,13 +9,15 @@ export default [
   // ── Antiarrhythmics ────────────────────────────────────────────────────
   {
     id: 'uwc_ca019', src: 'CA-019', chapter: 'uwc-ca-rx', tag: 'Flecainide use dependence',
-    ask: 'Which drug?',
-    s: 'A drug for **atrial fibrillation** leaves the **QRS normal at rest** but **widens it only at high heart rates**.',
+    ask: 'Which drug is he most likely taking?',
+    s: 'A 45-year-old man recently started a drug for **paroxysmal atrial fibrillation**. On an exercise test with no ischemia, his QRS duration and QTc are shown at rest and at peak heart rate.',
     w: {
-      'atrial fibrillation': 'The drug is used for rhythm control.',
-      'QRS normal at rest': 'Little sodium channel block at slow rates.',
-      'widens it only at high heart rates': 'Use dependence: block builds up with fast firing.',
+      'paroxysmal atrial fibrillation': 'Rhythm control drugs include class IC and III agents.',
     },
+    labs: [
+      ['QRS duration', 'Rest 95 msec; peak 125 msec', 'high', 'Widens only at high heart rate'],
+      ['QTc', 'Rest 410 msec; peak 400 msec', 'normal'],
+    ],
     a: 'Flecainide (class IC)',
     wrong: {
       'Lidocaine': 'Class IB, little QRS effect.',
@@ -23,8 +25,14 @@ export default [
       'Metoprolol': 'Class II, no QRS widening.',
       'Diltiazem': 'Class IV, no QRS widening.',
     },
-    x: 'Class IC drugs bind sodium channels tightly and unbind slowly, so block accumulates at fast rates (use dependence), widening the QRS. Avoid after MI or in structural heart disease.',
-    hy: ['Class IC (flecainide, propafenone): proarrhythmic after MI (CAST trial).'],
+    ow: {
+      A: 'Atenolol slows the heart rate and does not widen the QRS.',
+      B: 'Dofetilide prolongs the QT, not the QRS.',
+      C: 'Digoxin does not widen the QRS.',
+      E: 'Verapamil slows AV conduction, not QRS duration.',
+    },
+    x: 'Class IC drugs (flecainide, propafenone) block sodium channels and unbind very slowly. At faster heart rates there is less time to unbind between beats, so block builds up and the QRS widens: use dependence. An exercise test checks for this before continuing the drug.',
+    hy: ['Class IC antiarrhythmics: flecainide, propafenone.', 'Class IC use dependence: QRS widens at high heart rate.', 'Class IC contraindication: structural heart disease or prior MI.', 'Class III drugs prolong: the QT interval.'],
   },
   {
     id: 'uwc_ca623', src: 'CA-623', chapter: 'uwc-ca-rx', tag: 'Lidocaine',
@@ -66,14 +74,13 @@ export default [
   },
   {
     id: 'uwc_ca072', src: 'CA-072', chapter: 'uwc-ca-rx', tag: 'Drug-induced lupus',
-    ask: 'Which drug to ask about?',
-    s: 'A man on an **antiarrhythmic** develops **joint pains**, a **malar rash** and a **high ANA** with **anti-histone antibodies**.',
+    ask: 'Which medication should he be asked about?',
+    s: 'A 65-year-old man has 4 weeks of low fever, **polyarthralgia** and a **sharply bordered red facial and truncal rash**, with **very high ANA**. He has coronary disease, heart failure and **heart rhythm abnormalities**.',
     w: {
-      'antiarrhythmic': 'One class IA drug commonly causes lupus.',
-      'joint pains': 'Arthralgia of drug-induced lupus.',
-      'malar rash': 'A lupus-like rash over the cheeks and nose.',
-      'high ANA': 'Antinuclear antibodies are positive.',
-      'anti-histone antibodies': 'Typical of drug-induced lupus.',
+      'polyarthralgia': 'Arthralgia, a common drug-induced lupus feature.',
+      'sharply bordered red facial and truncal rash': 'A lupus-like rash on the face and trunk.',
+      'very high ANA': 'A strongly positive ANA: lupus-like autoimmunity.',
+      'heart rhythm abnormalities': 'Procainamide is an antiarrhythmic causing drug-induced lupus.',
     },
     a: 'Procainamide',
     wrong: {
@@ -82,18 +89,25 @@ export default [
       'Lidocaine': 'Causes CNS effects.',
       'Sotalol': 'Causes torsades.',
     },
-    x: 'Drug-induced lupus: procainamide, hydralazine, isoniazid, minocycline. Slow acetylators are at higher risk. Anti-histone antibodies are typical.',
-    hy: ['Drug-induced lupus (SHIPP): sulfonamides, hydralazine, isoniazid, procainamide, phenytoin.'],
+    ow: {
+      A: 'Amiodarone causes thyroid, lung and liver toxicity, not lupus.',
+      B: 'Propranolol does not cause drug-induced lupus.',
+      C: 'Lidocaine causes CNS toxicity, not lupus.',
+      D: 'Verapamil causes constipation and bradycardia.',
+      E: 'Adenosine is very short acting.',
+    },
+    x: 'Drug-induced lupus is caused mainly by procainamide and hydralazine (slow acetylators), plus isoniazid, minocycline and anti-TNF drugs. It causes fever, arthralgia, serositis and rash with anti-histone antibodies; kidney and CNS disease are rare. It resolves after stopping the drug.',
+    hy: ['Drug-induced lupus drugs: procainamide, hydralazine, isoniazid, minocycline.', 'Drug-induced lupus antibody: anti-histone.', 'Risk factor: slow acetylator status.', 'Drug-induced lupus spares: kidneys and CNS.'],
   },
   {
     id: 'uwc_ca094', src: 'CA-094', chapter: 'uwc-ca-rx', tag: 'Sotalol torsades',
-    ask: 'Which drug?',
-    s: 'A man with AF on a **new drug** has **sinus bradycardia**, a **QTc of 508** and a **run of torsades**.',
+    ask: 'Which medication was he most likely given?',
+    s: 'A 50-year-old man with **paroxysmal AF** and a structurally normal heart starts a drug. Two weeks later he has near-fainting; ECG shows **sinus bradycardia at 53** with **QTc 508 msec** and a **run of torsades de pointes**.',
     w: {
-      'new drug': 'Has both beta-blocking and potassium-blocking effects.',
-      'sinus bradycardia': 'Beta-blockade slows the SA node.',
-      'QTc of 508': 'Potassium channel block lengthens repolarisation.',
-      'run of torsades': 'Polymorphic VT from a long QT.',
+      'paroxysmal AF': 'Rhythm control in a normal heart.',
+      'sinus bradycardia at 53': 'The drug also has beta-blocking effects.',
+      'QTc 508 msec': 'Potassium channel blockade prolongs repolarization.',
+      'run of torsades de pointes': 'Torsades from QT prolongation by a class III drug.',
     },
     a: 'Sotalol',
     wrong: {
@@ -102,8 +116,14 @@ export default [
       'Digoxin': 'Shortens QT.',
       'Lidocaine': 'Shortens QT.',
     },
-    x: 'Sotalol is a class III drug with beta-blocking activity: it slows the heart and lengthens QT. Torsades is dose-related; start in hospital with ECG monitoring.',
-    hy: ['Class III with torsades risk: sotalol, dofetilide, ibutilide.'],
+    ow: {
+      A: 'Diltiazem slows the rate but does not prolong the QT.',
+      B: 'Metoprolol causes bradycardia but not QT prolongation.',
+      D: 'Mexiletine is class IB and shortens the action potential.',
+      E: 'Ranolazine prolongs QT only slightly and rarely causes torsades.',
+    },
+    x: 'Sotalol is a class III antiarrhythmic (potassium channel blocker) with nonselective beta-blocking (class II) activity. It slows heart rate and prolongs the QT, which can trigger torsades de pointes, especially in kidney impairment. Patients start it in hospital with ECG monitoring.',
+    hy: ['Sotalol: class III plus beta blockade.', 'Sotalol risk: QT prolongation and torsades.', 'Class III drugs: amiodarone, sotalol, dofetilide, ibutilide.', 'Amiodarone: least torsades risk among class III.'],
   },
   {
     id: 'uwc_ca406', src: 'CA-406', chapter: 'uwc-ca-rx', tag: 'Dofetilide',
@@ -323,12 +343,11 @@ export default [
   // ── Nitrates and vasodilators ──────────────────────────────────────────
   {
     id: 'uwc_ca052', src: 'CA-052', chapter: 'uwc-ca-rx', tag: 'Nitrates',
-    ask: 'Main site of action?',
-    s: 'A man\'s **stable angina** is relieved by a drug that releases **nitric oxide** in **vascular smooth muscle**.',
+    ask: 'Which part of the circulation is most affected?',
+    s: 'A 69-year-old man has **exertional chest tightness for 6 months** easing in 5 to 10 minutes. A drug **converted to S-nitrosothiols in vascular smooth muscle** improves his symptoms quickly.',
     w: {
-      'stable angina': 'Oxygen demand exceeds supply on exertion.',
-      'nitric oxide': 'NO activates guanylyl cyclase and raises cGMP.',
-      'vascular smooth muscle': 'cGMP relaxes the smooth muscle of the vessel wall.',
+      'exertional chest tightness for 6 months': 'Predictable exertional pain: stable angina.',
+      'converted to S-nitrosothiols in vascular smooth muscle': 'A nitrate releasing nitric oxide, raising cGMP.',
     },
     a: 'Large veins (lowering preload)',
     wrong: {
@@ -337,8 +356,14 @@ export default [
       'The SA node': 'Not a direct effect.',
       'The kidney': 'Not the main site.',
     },
-    x: 'Nitrates dilate veins more than arteries, lowering preload, LV volume and wall stress, so oxygen demand falls. Reflex tachycardia can occur.',
-    hy: ['Nitrates: venodilators; hydralazine: arteriolar dilator.'],
+    ow: {
+      B: 'Nitrates do not act mainly on cardiac muscle.',
+      C: 'Large arteries dilate less than veins at standard doses.',
+      D: 'Precapillary sphincters are not the main target.',
+      E: 'Arteriolar dilation is minor at usual nitrate doses.',
+    },
+    x: 'Nitrates (nitroglycerin, isosorbide) release nitric oxide, raising cGMP and relaxing smooth muscle, mostly in large veins. Venodilation pools blood, reducing preload and ventricular wall stress, so myocardial oxygen demand falls. Tolerance develops with continuous use, so a nitrate-free interval is needed.',
+    hy: ['Nitrates mainly dilate: large veins (lower preload).', 'Nitrate mechanism: NO, cGMP, smooth muscle relaxation.', 'Nitrate side effects: headache, flushing, reflex tachycardia.', 'Nitrate contraindication: PDE5 inhibitors (sildenafil).'],
   },
   {
     id: 'uwc_ca121', src: 'CA-121', chapter: 'uwc-ca-rx', tag: 'Nitrate tolerance',
@@ -455,11 +480,12 @@ export default [
   // ── Pressors and inotropes ──────────────────────────────────────────────
   {
     id: 'uwc_ca040', src: 'CA-040', chapter: 'uwc-ca-rx', tag: 'Irreversible antagonism',
-    ask: 'Which drug?',
-    s: 'Drug A **flattens the maximal noradrenaline response** without **shifting the curve sideways**.',
+    ask: 'Drug A is most similar to which agent?',
+    s: 'Two isolated pig arteries are given **increasing doses of norepinephrine**. One is **pretreated with drug A**; the dose-response curves are shown, and **drug A lowers the maximal response**.',
     w: {
-      'flattens the maximal noradrenaline response': 'Fewer receptors are available at all.',
-      'shifting the curve sideways': 'A competitive antagonist would shift it right.',
+      'increasing doses of norepinephrine': 'Alpha-1-mediated vasoconstriction.',
+      'pretreated with drug A': 'Drug A blocks the alpha-1 response.',
+      'drug A lowers the maximal response': 'A drop in maximum effect means non-competitive (irreversible) antagonism.',
     },
     a: 'Phenoxybenzamine (irreversible alpha blocker)',
     wrong: {
@@ -468,18 +494,23 @@ export default [
       'Propranolol': 'Beta blocker.',
       'Atropine': 'Muscarinic blocker.',
     },
-    x: 'A non-competitive (irreversible) antagonist lowers efficacy (maximum effect) because extra agonist cannot overcome it. Competitive antagonists lower potency.',
-    hy: ['Phenoxybenzamine: pheochromocytoma before surgery.'],
+    ow: {
+      A: 'Atropine blocks muscarinic receptors, not alpha receptors.',
+      B: 'Labetalol is a competitive alpha and beta blocker.',
+      C: 'Phentolamine is a competitive alpha blocker: it shifts the curve right without lowering the maximum.',
+      D: 'Propranolol blocks beta receptors.',
+    },
+    x: 'Competitive antagonists shift the dose-response curve right without lowering the maximal effect, since enough agonist overcomes them. Irreversible (non-competitive) antagonists lower the maximal effect. Phenoxybenzamine binds alpha receptors covalently, so more norepinephrine cannot overcome it.',
+    hy: ['Competitive antagonist: right shift, same maximum (phentolamine).', 'Non-competitive antagonist: lower maximum (phenoxybenzamine).', 'Phenoxybenzamine use: pheochromocytoma before surgery.', 'Partial agonist: lower maximum even alone.'],
   },
   {
     id: 'uwc_ca079', src: 'CA-079', chapter: 'uwc-ca-rx', tag: 'Adrenaline after beta-blockade',
-    ask: 'Which drug A?',
-    s: 'After **drug A**, low-dose **adrenaline** **no longer raises heart rate** and **now raises diastolic pressure**.',
+    ask: 'What is drug A most likely to be?',
+    s: 'Low-dose **epinephrine lowers diastolic BP and raises heart rate**. After **pretreatment with drug A**, the results (shown) are reversed: **diastolic BP rises and heart rate falls**.',
     w: {
-      'drug A': 'Blocks some adrenaline effects.',
-      'adrenaline': 'Acts on alpha and beta receptors.',
-      'no longer raises heart rate': 'Beta-1 effects on the heart are now blocked.',
-      'now raises diastolic pressure': 'Beta-2 vasodilation is blocked, leaving alpha effects.',
+      'epinephrine lowers diastolic BP and raises heart rate': 'At low doses beta-2 vasodilation and beta-1 effects dominate.',
+      'pretreatment with drug A': 'Drug A changes how epinephrine acts on receptors.',
+      'diastolic BP rises and heart rate falls': 'Unopposed alpha-1 vasoconstriction with a reflex fall in heart rate.',
     },
     a: 'Propranolol (non-selective beta blocker)',
     wrong: {
@@ -488,8 +519,14 @@ export default [
       'Atropine': 'Muscarinic blocker.',
       'Phenoxybenzamine': 'Alpha blocker.',
     },
-    x: 'Low-dose adrenaline normally dilates muscle vessels (beta-2). Non-selective beta-blockade leaves alpha-1 vasoconstriction unopposed, raising diastolic pressure.',
-    hy: ['Adrenaline reversal: after alpha-blockade, adrenaline lowers BP.'],
+    ow: {
+      A: 'Atropine blocks vagal slowing, so heart rate would not fall.',
+      C: 'Isoproterenol is a beta agonist, adding to beta effects.',
+      D: 'Phentolamine blocks alpha receptors, lowering BP further.',
+      E: 'Phenylephrine is an alpha agonist, not a blocker.',
+    },
+    x: 'Low-dose epinephrine acts mainly on beta-1 (heart rate) and beta-2 (muscle vasodilation, lower diastolic BP). A nonselective beta blocker such as propranolol removes both, leaving alpha-1 vasoconstriction unopposed: blood pressure rises and baroreceptor reflex slows the heart.',
+    hy: ['Low-dose epinephrine: beta effects dominate (lower diastolic BP).', 'Epinephrine after a nonselective beta blocker: unopposed alpha, BP rises.', 'Epinephrine reversal: alpha blocker turns epinephrine into a depressor.', 'Propranolol: nonselective beta blocker.'],
   },
   {
     id: 'uwc_ca433', src: 'CA-433', chapter: 'uwc-ca-rx', tag: 'Phenylephrine',
@@ -747,12 +784,11 @@ export default [
   },
   {
     id: 'uwc_ca024', src: 'CA-024', chapter: 'uwc-ca-rx', tag: 'CCBs spare skeletal muscle',
-    ask: 'Why is skeletal muscle spared?',
-    s: '**Verapamil** relaxes vessels and **weakens the heart** but **spares skeletal muscle**.',
+    ask: 'Why does skeletal muscle resist verapamil?',
+    s: 'A 55-year-old man may get **verapamil**, which **widens vessels and affects cardiac contractility but has little effect on skeletal muscle**.',
     w: {
-      'Verapamil': 'Blocks L-type calcium channels.',
-      'weakens the heart': 'Cardiac contraction needs calcium entry.',
-      'spares skeletal muscle': 'Skeletal muscle does not need this calcium source.',
+      'verapamil': 'A non-dihydropyridine L-type calcium channel blocker.',
+      'widens vessels and affects cardiac contractility but has little effect on skeletal muscle': 'Cardiac and smooth muscle need calcium entry; skeletal muscle does not.',
     },
     a: 'Skeletal muscle needs little extracellular calcium to contract',
     wrong: {
@@ -761,8 +797,14 @@ export default [
       'Skeletal muscle uses sodium to contract': 'It uses calcium from the SR.',
       'Skeletal muscle lacks troponin': 'It has troponin.',
     },
-    x: 'In skeletal muscle, the DHP receptor triggers SR calcium release mechanically. Heart and smooth muscle need calcium influx to trigger release (calcium-induced calcium release).',
-    hy: ['Cardiac muscle: calcium-induced calcium release.'],
+    ow: {
+      A: 'Skeletal muscle uses troponin rather than calmodulin, but this does not explain verapamil resistance.',
+      B: 'Troponin C binds calcium well in skeletal muscle.',
+      D: 'Cardiac muscle also has a T-tubule system.',
+      E: 'Lack of automaticity is not related to calcium channel blockade.',
+    },
+    x: 'In skeletal muscle, the L-type calcium channel (dihydropyridine receptor) acts as a voltage sensor mechanically linked to the ryanodine receptor, so calcium release from the sarcoplasmic reticulum does not need calcium entry. Cardiac muscle needs calcium influx to trigger release (calcium-induced calcium release), so blocking it reduces contractility.',
+    hy: ['Skeletal muscle coupling: mechanical link from DHP receptor to RyR1.', 'Cardiac muscle coupling: calcium-induced calcium release (RyR2).', 'Non-dihydropyridine calcium blockers: verapamil, diltiazem (heart).', 'Dihydropyridines (amlodipine): mainly vascular smooth muscle.'],
   },
   {
     id: 'uwc_ca441', src: 'CA-441', chapter: 'uwc-ca-rx', tag: 'Non-dihydropyridine side effects',
@@ -843,11 +885,12 @@ export default [
   },
   {
     id: 'uwc_ca066', src: 'CA-066', chapter: 'uwc-ca-rx', tag: 'Permissive effect of cortisol',
-    ask: 'Type of hormone interaction?',
-    s: '**Cortisol alone does not constrict** vessels, but it **greatly enhances noradrenaline\'s effect**.',
+    ask: 'Which principle describes cortisol\'s effect?',
+    s: 'In **pituitary-removed animals**, **cortisol alone causes no vascular response**. Responses to **norepinephrine with and without cortisol pretreatment** are shown; cortisol increases the response.',
     w: {
-      'Cortisol alone does not constrict': 'It has no direct pressor effect.',
-      "greatly enhances noradrenaline's effect": 'It makes vessels respond more.',
+      'pituitary-removed animals': 'Without ACTH these animals have low cortisol.',
+      'cortisol alone causes no vascular response': 'Cortisol has no effect of its own on vessel tone.',
+      'norepinephrine with and without cortisol pretreatment': 'Cortisol lets norepinephrine work fully.',
     },
     a: 'Permissive effect',
     wrong: {
@@ -856,8 +899,14 @@ export default [
       'Additive effect': 'Both would act alone.',
       'Tachyphylaxis': 'Fading response.',
     },
-    x: 'Cortisol raises alpha-1 receptor expression and responsiveness, so it is needed for catecholamines to maintain vascular tone. This is why adrenal crisis causes shock.',
-    hy: ['Adrenal crisis shock responds to steroids, not pressors alone.'],
+    ow: {
+      B: 'An additive effect needs both drugs to act alone.',
+      C: 'Cortisol does not change norepinephrine metabolism here.',
+      D: 'Synergy also needs each agent to have its own effect.',
+      E: 'Tachyphylaxis is a falling response to repeated doses.',
+    },
+    x: 'A permissive effect is when one hormone, with no effect alone, is needed for another to act fully. Cortisol increases alpha-1 adrenergic receptor expression and signaling in vascular smooth muscle, allowing full catecholamine vasoconstriction. Without cortisol (adrenal crisis), vessels respond poorly to pressors.',
+    hy: ['Permissive effect: no action alone, but needed for another hormone.', 'Cortisol is permissive for: catecholamine vasoconstriction.', 'Adrenal crisis: shock unresponsive to pressors.', 'Synergy: combined effect greater than the sum of two active agents.'],
   },
 
   // ── Diuretics ───────────────────────────────────────────────────────────
@@ -961,13 +1010,15 @@ export default [
   },
   {
     id: 'uwc_ca042', src: 'CA-042', chapter: 'uwc-ca-rx', tag: 'Statins',
-    ask: 'What else does the drug do?',
-    s: 'After a **stent**, a man starts a new drug and develops **muscle aches** with **high CK**.',
+    ask: 'The responsible drug also causes which effect?',
+    s: 'A 63-year-old man had a **drug-eluting stent 2 months ago** and is on standard therapy. He has **widespread muscle aches and cramps** after exercise.',
     w: {
-      'stent': 'Coronary disease needs secondary prevention.',
-      'muscle aches': 'Myopathy, a known side effect of the new drug.',
-      'high CK': 'Creatine kinase leaks from damaged muscle.',
+      'drug-eluting stent 2 months ago': 'Post-PCI therapy includes a high-intensity statin.',
+      'widespread muscle aches and cramps': 'Muscle aches with raised CK: statin myopathy.',
     },
+    labs: [
+      ['Creatine kinase', 'Raised', 'high'],
+    ],
     a: 'Raises hepatic LDL receptor numbers',
     wrong: {
       'Blocks cholesterol absorption': 'Ezetimibe.',
@@ -975,8 +1026,15 @@ export default [
       'Activates PPAR-alpha': 'Fibrates.',
       'Blocks PCSK9': 'Evolocumab.',
     },
-    x: 'Statins block HMG-CoA reductase; low liver cholesterol activates SREBP, raising LDL receptors, which clear LDL from blood. Myopathy and liver enzymes are side effects.',
-    hy: ['Statins: myopathy (worse with fibrates), raised LFTs.'],
+    ow: {
+      A: 'Reduced gastric prostaglandins is an aspirin effect.',
+      B: 'Raised bradykinin is an ACE inhibitor effect.',
+      C: 'Impaired potassium entry into cells is a beta blocker effect.',
+      E: 'Increased renal calcium reabsorption is a thiazide effect.',
+      F: 'Inhibition of hepatic gluconeogenesis is metformin.',
+    },
+    x: 'Statins inhibit HMG-CoA reductase, lowering liver cholesterol. The liver responds by making more LDL receptors and recycling them to the surface, clearing LDL from blood. Statin myopathy (aches, raised CK, rarely rhabdomyolysis) is the main side effect.',
+    hy: ['Statin mechanism: HMG-CoA reductase inhibition, more LDL receptors.', 'Statin side effects: myopathy, raised liver enzymes.', 'Statin myopathy risk: CYP3A4 inhibitors, fibrates, hypothyroidism.', 'High-intensity statins: atorvastatin 40-80, rosuvastatin 20-40.'],
   },
   {
     id: 'uwc_ca198', src: 'CA-198', chapter: 'uwc-ca-rx', tag: 'Secondary prevention',

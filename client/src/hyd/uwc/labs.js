@@ -570,6 +570,17 @@ const EXTRA = {
   'Thyroglobulin': { u: 'ng/mL', r: [null, 33], t: '< 33' },
   'Growth hormone': { u: 'ng/mL', r: [null, 5], t: '< 5' },
   'Insulin': { u: 'microU/mL', r: [2, 20] },
+  // Cardiology.
+  'Cardiac output': { u: 'L/min', r: [4, 8] },
+  'Cardiac index': { u: 'L/min/m²', r: [2.5, 4] },
+  'CVP': { u: 'mm Hg', r: [2, 8] },
+  'SVR': { u: 'dyn·s/cm⁵', r: [800, 1200] },
+  'Mixed venous O2 saturation': { u: '%', r: [65, 75] },
+  'Ejection fraction': { u: '%', r: [55, 70] },
+  'QRS duration': { u: 'msec', r: [80, 120] },
+  'QTc': { u: 'msec', r: [null, 440], t: '< 440' },
+  'INR': { u: '', r: [0.8, 1.2] },
+  'CK-MB': { u: 'ng/mL', r: [null, 5], t: '< 5' },
   'Urine nitrites': { u: '', t: 'negative' },
   'Urinalysis': { u: '', t: 'no protein, blood, cells or casts' },
   'Iron studies': { u: '', t: 'normal' },
@@ -652,7 +663,7 @@ const GROUPS = [
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
     'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine leukocyte esterase', 'Urine nitrites', 'Pleural fluid protein', 'Pleural fluid LDH', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
-  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50', 'Hemoglobin A2', 'Beta-hydroxybutyrate', 'Urine free cortisol', 'Vitamin D (25-OH)', 'Anti-TPO antibodies', 'Thyroglobulin', 'Growth hormone', 'Insulin']],
+  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50', 'Hemoglobin A2', 'Beta-hydroxybutyrate', 'Urine free cortisol', 'Vitamin D (25-OH)', 'Anti-TPO antibodies', 'Thyroglobulin', 'Growth hormone', 'Insulin', 'Cardiac output', 'Cardiac index', 'CVP', 'SVR', 'Mixed venous O2 saturation', 'Ejection fraction', 'QRS duration', 'QTc', 'INR', 'CK-MB']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
   group,

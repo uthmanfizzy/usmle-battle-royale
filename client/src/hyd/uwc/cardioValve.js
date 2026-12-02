@@ -46,13 +46,12 @@ export default [
   },
   {
     id: 'uwc_ca030', src: 'CA-030', chapter: 'uwc-ca-valve', tag: 'Rheumatic mitral stenosis',
-    ask: 'Cause of the valve disease?',
-    s: 'A woman has had a **diastolic murmur for years** and now has a **stroke**. Autopsy shows **thick mitral leaflets fused at the commissures** with a **fish-mouth opening**.',
+    ask: 'What most likely caused the valve finding?',
+    s: 'A 42-year-old woman with a **long-standing diastolic murmur** dies of a **left MCA stroke**. At autopsy the mitral leaflets are **fibrotic and thickened, with fused commissures** and a narrowed opening.',
     w: {
-      'diastolic murmur for years': 'Long-standing mitral stenosis.',
-      'stroke': 'A clot from a dilated left atrium, often with atrial fibrillation.',
-      'thick mitral leaflets fused at the commissures': 'The typical scarring left by rheumatic fever.',
-      'fish-mouth opening': 'The narrowed, fused mitral orifice.',
+      'long-standing diastolic murmur': 'Mitral stenosis gives a diastolic rumble.',
+      'left MCA stroke': 'Mitral stenosis enlarges the left atrium, which forms clots (often with AF).',
+      'fibrotic and thickened, with fused commissures': 'Commissural fusion is the hallmark of rheumatic mitral stenosis.',
     },
     a: 'Rheumatic fever',
     wrong: {
@@ -61,8 +60,16 @@ export default [
       'Infective endocarditis': 'Destroys leaflets rather than fusing them.',
       'Carcinoid syndrome': 'Affects right-sided valves.',
     },
-    x: 'Mitral stenosis is almost always rheumatic. Repeated inflammation fuses commissures and thickens chordae. Left atrial enlargement leads to atrial fibrillation and stroke.',
-    hy: ['Rheumatic valves: mitral most often, then aortic; fish-mouth stenosis.'],
+    ow: {
+      A: 'Congenital mitral stenosis is rare and presents in childhood.',
+      B: 'Degenerative calcification affects the annulus in older adults, without commissural fusion.',
+      C: 'Endocarditis causes vegetations and perforation, not fused commissures.',
+      D: 'Syphilis causes aortic root dilation and aortic regurgitation.',
+      E: 'Papillary muscle rupture causes acute mitral regurgitation after MI.',
+      G: 'Rheumatoid arthritis rarely causes significant valve stenosis.',
+    },
+    x: 'Chronic rheumatic heart disease follows repeated group A strep infections. Fibrosis thickens the mitral leaflets, fuses the commissures and shortens the chordae, giving a fish-mouth stenosis. The enlarged left atrium predisposes to atrial fibrillation and mural thrombus, causing embolic stroke.',
+    hy: ['Most common cause of mitral stenosis: rheumatic heart disease.', 'Rheumatic MS hallmark: commissural fusion (fish-mouth valve).', 'Mitral stenosis complications: LA enlargement, AF, thromboembolism.', 'Mitral stenosis sound: opening snap then diastolic rumble.'],
   },
   {
     id: 'uwc_ca690', src: 'CA-690', chapter: 'uwc-ca-valve', tag: 'Opening snap',
@@ -375,12 +382,11 @@ export default [
   },
   {
     id: 'uwc_ca083', src: 'CA-083', chapter: 'uwc-ca-valve', tag: 'AR murmur',
-    ask: 'When is it loudest?',
-    s: 'A man has a **high-pitched blowing murmur** best heard **sitting up and leaning forward** at the **left sternal border**.',
+    ask: 'When is his murmur loudest?',
+    s: 'A 52-year-old man has 2 weeks of fatigue and exertional dyspnea. A murmur is **heard best sitting up and leaning forward**. His catheter tracings (shown) have **aortic diastolic pressure falling quickly toward LV pressure**.',
     w: {
-      'high-pitched blowing murmur': 'Flow back through a leaking valve.',
-      'sitting up and leaning forward': 'Brings the aortic root closer to the chest wall.',
-      'left sternal border': 'Where AR from valve disease is heard.',
+      'heard best sitting up and leaning forward': 'Aortic regurgitation is heard at the left sternal border leaning forward.',
+      'aortic diastolic pressure falling quickly toward LV pressure': 'Blood leaks back into the ventricle in diastole: aortic regurgitation.',
     },
     a: 'Early diastole, just after aortic closure',
     wrong: {
@@ -389,8 +395,14 @@ export default [
       'Throughout systole': 'Mitral regurgitation.',
       'Only with inspiration': 'Right-sided murmurs.',
     },
-    x: 'The AR murmur starts right after A2, when the aorta-LV pressure gradient is greatest, and fades through diastole (decrescendo).',
-    hy: ['Austin Flint murmur: a rumble at the apex from AR jet on the mitral leaflet.'],
+    ow: {
+      A: 'Isovolumetric contraction is silent in aortic regurgitation.',
+      B: 'Peak LV pressure is when aortic stenosis murmurs peak.',
+      C: 'Mid-diastolic rumble before atrial contraction is mitral stenosis.',
+      E: 'Presystolic accentuation is mitral stenosis.',
+    },
+    x: 'Aortic regurgitation causes a high-pitched, blowing, decrescendo diastolic murmur starting just after A2, when the pressure gap between aorta and LV is greatest. It is best heard at the left sternal border with the patient sitting up, leaning forward and breathing out. Wide pulse pressure and bounding pulses follow.',
+    hy: ['Aortic regurgitation murmur: early diastolic decrescendo after S2.', 'Best heard: left sternal border, leaning forward, end expiration.', 'AR signs: wide pulse pressure, bounding pulses.', 'Acute AR causes: endocarditis, aortic dissection.'],
   },
   {
     id: 'uwc_ca572', src: 'CA-572', chapter: 'uwc-ca-valve', tag: 'AR haemodynamics',
@@ -610,12 +622,12 @@ export default [
   },
   {
     id: 'uwc_ca008', src: 'CA-008', chapter: 'uwc-ca-valve', tag: 'Right-sided endocarditis',
-    ask: 'Where is the murmur best heard?',
-    s: 'A man who **injects drugs** has **S. aureus bacteraemia** and **cavitating lung nodules**.',
+    ask: 'Where is the affected valve best heard?',
+    s: 'A 33-year-old man who **injects heroin** has a week of fever, cough and dyspnea. **Blood cultures grow Staphylococcus aureus.** Chest x-ray shows **bilateral lung nodules, some cavitating**.',
     w: {
-      'injects drugs': 'Bacteria enter the venous circulation.',
-      'S. aureus bacteraemia': 'The most common organism in drug users.',
-      'cavitating lung nodules': 'Septic emboli from the tricuspid valve.',
+      'injects heroin': 'IV drug use seeds the right-sided valves first.',
+      'Blood cultures grow Staphylococcus aureus.': 'The commonest cause of endocarditis in people who inject drugs.',
+      'bilateral lung nodules, some cavitating': 'Septic emboli from a right-sided (tricuspid) vegetation.',
     },
     a: 'Left lower sternal border, louder with inspiration',
     wrong: {
@@ -624,8 +636,13 @@ export default [
       'Left upper sternal border': 'Pulmonic valve.',
       'Over the back': 'Not typical.',
     },
-    x: 'Tricuspid endocarditis gives a holosystolic TR murmur at the left lower sternal border that gets louder on inspiration (Carvallo sign).',
-    hy: ['Drug users: tricuspid valve, S. aureus, septic pulmonary emboli.'],
+    ow: {
+      A: 'The right upper sternal border is the aortic area.',
+      C: 'The left upper sternal border is the pulmonic area.',
+      D: 'The apex is the mitral area.',
+    },
+    x: 'Endocarditis in people who inject drugs most often affects the tricuspid valve, usually with S aureus. Vegetations throw septic emboli to the lungs, giving cavitating nodules. Tricuspid regurgitation is heard at the left lower sternal border and gets louder with inspiration.',
+    hy: ['IV drug use endocarditis valve: tricuspid.', 'Tricuspid area: left lower sternal border.', 'Right-sided murmurs get louder with: inspiration.', 'Right-sided endocarditis emboli go to: the lungs (septic emboli).'],
   },
   {
     id: 'uwc_ca646', src: 'CA-646', chapter: 'uwc-ca-valve', tag: 'Pacemaker tricuspid regurgitation',
