@@ -111,7 +111,7 @@ const MODE_META = {
   buzz_fun:        { icon: '🔔', label: 'Buzz Fun'       },
   scan_master:     { icon: '🔬', label: 'Scan Master'    },
   clue_ladder:     { icon: '🪜', label: 'Clue Ladder'    },
-  system_sprint:   { icon: '🏃', label: 'System Sprint'  },
+  system_sprint:   { icon: '🌀', label: 'Psychosis'      },
 };
 function getModeMeta(mode) {
   return MODE_META[mode] || { icon: '⚔️', label: 'Battle Royale' };

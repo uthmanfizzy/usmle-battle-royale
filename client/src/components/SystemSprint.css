@@ -547,3 +547,243 @@
   .ssp-scorecard-text { align-items: center; }
   .ssp-step { width: 100px; }
 }
+
+/* ── 3 · 2 · 1 · FIGHT loading screen ──────────────────────────────────────
+   From the "3·2·1 FIGHT countdown" design: a tunnel of spinning neon rings
+   flying at you, shards, a cyan flare, then a glitching FIGHT, a shake and a
+   white flash. Covers the whole screen for the ~5 s before the first
+   question. It only runs for those few seconds, so the glow filters are fine. */
+.cf {
+  position: fixed; inset: 0; z-index: 20; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, #1d0b3d 0%, #0b0518 55%, #05020b 100%);
+}
+.cf * { box-sizing: border-box; }
+/* The game root lifts its direct children onto a relative layer; the
+   countdown has to stay a fixed full-screen cover. */
+.ssp-root > .cf:not(.ssp-bg):not(.ssp-flash) { position: fixed; z-index: 20; }
+.cf-tunnel { position: absolute; inset: 0; pointer-events: none; overflow: hidden; filter: saturate(1.3) brightness(1.15); }
+.cf-ring { position: absolute; left: 50%; top: 50%; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; opacity: 0; animation: cf-fly 3.2s linear infinite; }
+.cf-seg {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from var(--rot), var(--c) 0 38deg, transparent 38deg 52deg, var(--c) 52deg 120deg, transparent 120deg 150deg, var(--c) 150deg 205deg, transparent 205deg 228deg, var(--c) 228deg 300deg, transparent 300deg 318deg, var(--c) 318deg 360deg);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - var(--w)), #000 calc(50% - var(--w)), #000 50%, transparent 50%);
+  mask: radial-gradient(circle, transparent calc(50% - var(--w)), #000 calc(50% - var(--w)), #000 50%, transparent 50%);
+  filter: drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 18px var(--c));
+  animation: cf-spin var(--spin) linear infinite;
+}
+.cf .r1 .cf-seg { --c: #c77dff; --rot: 0deg; --w: 5px; --spin: 10s; }
+.cf .r2 .cf-seg { --c: #ff5ce1; --rot: 47deg; --w: 3px; --spin: 13s; animation-direction: reverse; }
+.cf .r3 .cf-seg { --c: #9d4dff; --rot: 94deg; --w: 3px; --spin: 16s; }
+.cf .r4 .cf-seg { --c: #ffffff; --rot: 141deg; --w: 5px; --spin: 19s; animation-direction: reverse; }
+.cf .r5 .cf-seg { --c: #d98bff; --rot: 188deg; --w: 3px; --spin: 22s; }
+.cf .r6 .cf-seg { --c: #7a5cff; --rot: 235deg; --w: 3px; --spin: 25s; animation-direction: reverse; }
+.cf .r7 .cf-seg { --c: #ff8cf0; --rot: 282deg; --w: 5px; --spin: 28s; }
+.cf .r8 .cf-seg { --c: #b98cff; --rot: 329deg; --w: 3px; --spin: 31s; animation-direction: reverse; }
+.cf .r2 { animation-delay: -0.4s; } .cf .r3 { animation-delay: -0.8s; } .cf .r4 { animation-delay: -1.2s; } .cf .r5 { animation-delay: -1.6s; }
+.cf .r6 { animation-delay: -2s; } .cf .r7 { animation-delay: -2.4s; } .cf .r8 { animation-delay: -2.8s; }
+.cf-flare {
+  position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; opacity: 0.85;
+  background: linear-gradient(90deg, transparent 0%, rgba(63, 240, 255, 0) 8%, rgba(63, 240, 255, 0.7) 35%, #fff 50%, rgba(63, 240, 255, 0.7) 65%, rgba(63, 240, 255, 0) 92%, transparent);
+  box-shadow: 0 0 18px 3px rgba(63, 240, 255, 0.55);
+}
+.cf-core {
+  position: absolute; left: 50%; top: 50%; width: 520px; height: 180px; margin: -90px 0 0 -260px; border-radius: 50%; filter: blur(8px);
+  background: radial-gradient(ellipse, rgba(120, 220, 255, 0.55), rgba(140, 70, 255, 0.25) 45%, transparent 70%);
+}
+.cf-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(3, 1, 8, 0.85) 100%); }
+.cf-shards { position: absolute; left: 50%; top: 50%; }
+.cf-shard { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cf-shard i {
+  position: absolute; left: 0; top: -7px; width: 12px; height: 14px; background: #ff3fd8;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(0 0 6px #ff3fd8); opacity: 0;
+  animation: cf-shard 2.4s cubic-bezier(.2, .6, .3, 1) infinite;
+}
+.cf-shard:nth-child(3n) i { background: #b45cff; width: 8px; height: 10px; }
+.cf-shard:nth-child(4n) i { background: #fff; width: 6px; height: 8px; }
+.cf-count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.cf-num {
+  grid-area: 1 / 1; position: relative; opacity: 0;
+  font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  font-size: min(420px, 52vh, 88vw); line-height: 1; color: #fdeeff;
+  text-shadow: 0 0 6px #ffd6fb, 0 0 22px #ff7cf0, 0 0 60px #c04dff, 0 0 120px #8a2be2;
+  animation: cf-pop 1s cubic-bezier(.16, 1.2, .3, 1) forwards;
+}
+.cf-num.is-fight {
+  font-size: min(270px, 34vh, 24vw); color: #fff; letter-spacing: 0.04em;
+  text-shadow: 0 0 8px #fff, 0 0 26px #ff3fd8, 0 0 70px #ff1fb8, 0 0 140px #7a1cff;
+  animation: cf-slam 1.3s cubic-bezier(.2, 1.4, .3, 1) forwards;
+}
+.cf-num.is-fight::before, .cf-num.is-fight::after { content: attr(data-text); position: absolute; inset: 0; mix-blend-mode: screen; text-shadow: none; opacity: 0.8; }
+.cf-num.is-fight::before { color: #3ff0ff; animation: cf-glitch-a 0.35s steps(2) infinite; }
+.cf-num.is-fight::after { color: #ff3fd8; animation: cf-glitch-b 0.3s steps(2) infinite; }
+.cf-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: cf-flash 0.55s ease-out; }
+.cf.shake .cf-count, .cf.shake .cf-tunnel { animation: cf-shake 0.45s linear; }
+@keyframes cf-fly { 0% { transform: scale(0.04); opacity: 0; } 12% { opacity: 0.9; } 80% { opacity: 0.75; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes cf-spin { to { transform: rotate(360deg); } }
+@keyframes cf-shard { 0% { transform: translateX(30px) scale(0.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateX(900px) scale(1.6); opacity: 0; } }
+@keyframes cf-pop { 0% { transform: scale(2.6); opacity: 0; filter: blur(18px); } 25% { transform: scale(0.94); opacity: 1; filter: blur(0); } 40% { transform: scale(1.02); } 78% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.55); opacity: 0; filter: blur(6px); } }
+@keyframes cf-slam { 0% { transform: scale(3.4) skewX(-12deg); opacity: 0; filter: blur(20px); } 22% { transform: scale(0.9) skewX(-6deg); opacity: 1; filter: blur(0); } 34% { transform: scale(1.06) skewX(-6deg); } 85% { transform: scale(1.08) skewX(-6deg); opacity: 1; } 100% { transform: scale(1.6) skewX(-6deg); opacity: 0; } }
+@keyframes cf-glitch-a { 0% { transform: translate(-6px, 2px); clip-path: inset(10% 0 55% 0); } 50% { transform: translate(5px, -2px); clip-path: inset(60% 0 8% 0); } 100% { transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); } }
+@keyframes cf-glitch-b { 0% { transform: translate(6px, -2px); clip-path: inset(65% 0 5% 0); } 50% { transform: translate(-5px, 2px); clip-path: inset(5% 0 70% 0); } 100% { transform: translate(3px, 1px); clip-path: inset(40% 0 30% 0); } }
+@keyframes cf-flash { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes cf-shake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-10px, 6px); } 40% { transform: translate(9px, -7px); } 60% { transform: translate(-6px, -4px); } 80% { transform: translate(5px, 5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .cf-ring, .cf-seg { animation-duration: 40s !important; }
+  .cf-shards { display: none; }
+  .cf.shake .cf-count, .cf.shake .cf-tunnel { animation: none; }
+  .cf-num.is-fight::before, .cf-num.is-fight::after { display: none; }
+}
+
+/* ── No skip on a question: a status line instead ───────────────────────── */
+.ssp-wait-note { color: var(--ssp-dim); font-size: 13.5px; padding: 6px 0; }
+
+/* ── Skip questions done: picker (lobby + home) ─────────────────────────── */
+.ssp-skip-pick { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ssp-skip-date {
+  padding: 6px 10px; border-radius: 10px; border: 1.5px solid rgba(63, 240, 255, 0.5);
+  background: rgba(0, 0, 0, 0.35); color: #e8faff; font: 600 13px 'Inter', system-ui, sans-serif;
+  color-scheme: dark;
+}
+.ssp-skip-date:focus { outline: none; border-color: #3ff0ff; box-shadow: 0 0 0 3px rgba(63, 240, 255, 0.2); }
+.ssp-skip-note { color: var(--ssp-dim, #b4a6d6); font-size: 12px; line-height: 1.4; }
+
+/* ── The lobby, re-dressed for Psychosis ────────────────────────────────────
+   PlayPage adds lobby-overlay--ss for this mode: the same neon night as the
+   countdown (flying rings, magenta / cyan glow, Anton type). Every rule
+   starts .lobby-overlay.lobby-overlay--ss so it outranks the shared lobby
+   styles whichever chunk loads last. */
+.lobby-overlay.lobby-overlay--ss {
+  --ss-mag: #ff3fd8;
+  --ss-cyan: #3ff0ff;
+  --ss-violet: #9d4dff;
+  --ss-text: #f6ecff;
+  --ss-dim: #b4a6d6;
+  background: radial-gradient(ellipse at 50% 30%, #1d0b3d 0%, #0b0518 60%, #05020b 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ss-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+.lobby-overlay--ss .ss-lobby-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lobby-overlay--ss .ss-lobby-ring {
+  position: absolute; left: 50%; top: 50%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+  border: 2px solid rgba(199, 125, 255, 0.5); opacity: 0;
+  animation: ss-lobby-fly 6s linear infinite;
+}
+.lobby-overlay--ss .ss-lobby-ring:nth-child(2) { border-color: rgba(255, 92, 225, 0.45); animation-delay: -1.5s; }
+.lobby-overlay--ss .ss-lobby-ring:nth-child(3) { border-color: rgba(63, 240, 255, 0.4); animation-delay: -3s; }
+.lobby-overlay--ss .ss-lobby-ring:nth-child(4) { border-color: rgba(157, 77, 255, 0.5); animation-delay: -4.5s; }
+.lobby-overlay--ss .ss-lobby-flare {
+  position: absolute; left: 0; right: 0; top: 50%; height: 2px; opacity: 0.5;
+  background: linear-gradient(90deg, transparent, rgba(63, 240, 255, 0.7) 35%, #fff 50%, rgba(63, 240, 255, 0.7) 65%, transparent);
+}
+.lobby-overlay--ss .ss-lobby-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, rgba(3, 1, 8, 0.88) 100%); }
+@keyframes ss-lobby-fly { 0% { transform: scale(0.05); opacity: 0; } 15% { opacity: 0.7; } 85% { opacity: 0.4; } 100% { transform: scale(1.4); opacity: 0; } }
+
+.lobby-overlay.lobby-overlay--ss .lobby-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(29, 14, 58, 0.96), rgba(12, 6, 26, 0.97));
+  border: 1.5px solid rgba(255, 63, 216, 0.55);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(63, 240, 255, 0.15) inset, 0 0 40px rgba(255, 63, 216, 0.25), 0 30px 60px rgba(0, 0, 0, 0.6);
+  color: var(--ss-text);
+  animation: ss-lobby-in 0.45s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+@keyframes ss-lobby-in { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+.lobby-overlay.lobby-overlay--ss .lobby-panel-header { border-bottom: 1px solid rgba(255, 63, 216, 0.3); }
+.lobby-overlay.lobby-overlay--ss .lobby-panel-title h2 {
+  position: relative;
+  font: 400 34px/1 'Anton', Impact, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 8px #fff, 0 0 22px var(--ss-mag), 0 0 50px #7a1cff;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-panel-title h2::before {
+  content: "ONLINE \00B7 RAPID FIRE";
+  display: block; margin-bottom: 4px;
+  font: 800 11px 'Inter', system-ui, sans-serif; letter-spacing: 0.24em;
+  color: var(--ss-cyan); -webkit-text-fill-color: var(--ss-cyan); text-shadow: 0 0 10px rgba(63, 240, 255, 0.6);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-close-btn,
+.lobby-overlay.lobby-overlay--ss .lobby-copy-btn,
+.lobby-overlay.lobby-overlay--ss .lobby-add-bot-btn {
+  border: 1.5px solid rgba(63, 240, 255, 0.55);
+  border-radius: 12px;
+  background: rgba(63, 240, 255, 0.08);
+  color: var(--ss-cyan);
+  font: 800 13.5px 'Inter', system-ui, sans-serif;
+  text-transform: none; letter-spacing: 0.02em;
+  box-shadow: none;
+  transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-close-btn { border-color: rgba(255, 63, 216, 0.6); background: rgba(255, 63, 216, 0.1); color: #ff9ae9; }
+.lobby-overlay.lobby-overlay--ss .lobby-close-btn:hover,
+.lobby-overlay.lobby-overlay--ss .lobby-copy-btn:hover,
+.lobby-overlay.lobby-overlay--ss .lobby-add-bot-btn:hover { transform: translateY(-1px); box-shadow: 0 0 16px rgba(63, 240, 255, 0.35); }
+.lobby-overlay.lobby-overlay--ss .lobby-start-btn {
+  border: 0; border-radius: 16px; min-height: 58px;
+  font: 400 24px 'Anton', Impact, sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-start-btn--ready {
+  background: linear-gradient(100deg, var(--ss-mag), var(--ss-violet) 55%, var(--ss-cyan));
+  color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 30px rgba(255, 63, 216, 0.45);
+  animation: none;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-start-btn--ready:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 0 44px rgba(255, 63, 216, 0.65); }
+.lobby-overlay.lobby-overlay--ss .lobby-start-btn--waiting { background: rgba(255, 255, 255, 0.07); color: var(--ss-dim); box-shadow: none; }
+.lobby-overlay.lobby-overlay--ss .lobby-code-section,
+.lobby-overlay.lobby-overlay--ss .lobby-players-section,
+.lobby-overlay.lobby-overlay--ss .lobby-duel-section {
+  border: 1px solid rgba(157, 77, 255, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: none;
+  color: var(--ss-text);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-code-label,
+.lobby-overlay.lobby-overlay--ss .lobby-players-count,
+.lobby-overlay.lobby-overlay--ss .lobby-duel-title {
+  font: 800 11.5px 'Inter', system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ss-cyan);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-code-box {
+  border: 1.5px dashed rgba(255, 63, 216, 0.6); border-radius: 14px; background: rgba(255, 63, 216, 0.08);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-code-text {
+  font: 400 32px 'Anton', Impact, sans-serif; letter-spacing: 0.3em;
+  color: #fff; background: none; -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 10px var(--ss-mag), 0 0 30px #7a1cff;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-player-row {
+  border: 1px solid rgba(157, 77, 255, 0.25); border-radius: 12px; background: rgba(157, 77, 255, 0.08); color: var(--ss-text);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-player-name { font: 800 15px 'Inter', system-ui, sans-serif; color: var(--ss-text); text-transform: none; letter-spacing: 0; }
+.lobby-overlay.lobby-overlay--ss .lobby-player-num { color: var(--ss-dim); }
+.lobby-overlay.lobby-overlay--ss .lobby-host-badge { background: var(--ss-mag); color: #fff; border: 0; border-radius: 999px; box-shadow: 0 0 10px rgba(255, 63, 216, 0.5); }
+.lobby-overlay.lobby-overlay--ss .lobby-bot-badge { background: rgba(63, 240, 255, 0.15); color: var(--ss-cyan); border: 1px solid rgba(63, 240, 255, 0.5); border-radius: 999px; }
+.lobby-overlay.lobby-overlay--ss .lobby-waiting-msg,
+.lobby-overlay.lobby-overlay--ss .lobby-min-players { color: var(--ss-dim); }
+.lobby-overlay.lobby-overlay--ss .lobby-duel-label { font: 800 11px 'Inter', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ss-dim); }
+.lobby-overlay.lobby-overlay--ss .lobby-duel-value { font: 700 15px 'Inter', system-ui, sans-serif; color: var(--ss-text); }
+.lobby-overlay.lobby-overlay--ss .lobby-duel-chip {
+  border: 1.5px solid rgba(157, 77, 255, 0.45); border-radius: 10px;
+  background: rgba(157, 77, 255, 0.08); color: var(--ss-text);
+  font: 700 13px 'Inter', system-ui, sans-serif; box-shadow: none;
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.lobby-overlay.lobby-overlay--ss .lobby-duel-chip:hover { transform: translateY(-1px); border-color: var(--ss-cyan); }
+.lobby-overlay.lobby-overlay--ss .lobby-duel-chip.is-on {
+  background: linear-gradient(100deg, rgba(255, 63, 216, 0.35), rgba(157, 77, 255, 0.35));
+  border-color: var(--ss-mag); color: #fff;
+  box-shadow: 0 0 14px rgba(255, 63, 216, 0.4);
+}
+.lobby-overlay.lobby-overlay--ss .lobby-duel-note { font: 400 12.5px/1.55 'Inter', system-ui, sans-serif; color: var(--ss-dim); }
+@media (prefers-reduced-motion: reduce) {
+  .lobby-overlay--ss .ss-lobby-ring { animation: none; opacity: 0.2; }
+}

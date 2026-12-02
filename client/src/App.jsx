@@ -448,7 +448,9 @@ export default function App() {
       if (gm === 'medathon') { audio.stopBgMusic(); audio.stopGameMusic(); }
       // Buzz Fun has its own theme (audio.js startBuzzMusic).
       else if (gm === 'buzz_fun') audio.startBuzzMusic();
-      else audio.startGameMusic();
+      // Psychosis (system_sprint) keeps its cyberpunk theme from the lobby.
+      else if (gm === 'system_sprint') { audio.setPsychosisTheme(true); audio.startPsychosisMusic(); }
+      else { audio.setPsychosisTheme(false); audio.startGameMusic(); }
     });
 
     socket.on('powerup_assigned', ({ powerups }) => {
@@ -1092,6 +1094,7 @@ export default function App() {
   }
 
   function handleReturnHome() {
+    audio.setPsychosisTheme(false);
     audio.stopBgMusic();
     audio.stopGameMusic();
     audio.stopMedathonMusic();

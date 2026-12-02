@@ -1,16 +1,22 @@
 'use strict';
 
 /**
- * System Sprint — rapid-fire high-yield questions on one system.
+ * Psychosis (mode id system_sprint, shown to players as "Psychosis") —
+ * rapid-fire high-yield questions on one system.
  *
  * The host picks a system (Psychiatry for now), an exam focus and a length.
  * Everyone gets the same question at the same moment:
  *   • 20 s to answer (one tap, no changes),
  *   • then 10 s on the answer and its explanation,
  *   • then the next question.
- * Either phase ends early when every HUMAN in the room has voted to skip
- * (bots never hold a room up). Most correct answers wins; a tie goes to the
- * player whose correct answers were faster in total.
+ * A question ends early once every HUMAN has answered (there is no skip on
+ * a question); the explanation ends early when every human votes to move
+ * on. Bots never hold a room up. Most correct answers wins; a tie goes to
+ * the player whose correct answers were faster in total.
+ *
+ * Skip questions done: the host can leave out questions anyone in the room
+ * has done today or since a date. Each browser keeps its own record and
+ * sends it with ss_seen; the server only uses it to build the run.
  *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
@@ -21,7 +27,8 @@
  * Wire protocol
  *   → set_ss_options {options}    host, in the lobby
  *   → ss_answer {index} ack       one answer per question
- *   → ss_skip ack                 vote to move on (question or explanation)
+ *   → ss_skip ack                 vote to move on from the explanation
+ *   → ss_seen {seen}              { questionId: lastDoneMs } from this browser
  *   → ss_sync                     "send me where we are"
  *   ← ss_question  the question, its options, the clock
  *   ← ss_progress  who has answered (never what) and the skip votes
@@ -37,7 +44,9 @@ const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20 })
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
-const INTRO_MS = 4200; // the client plays a 3-2-1-GO countdown in this window
+const INTRO_MS = 5000; // the client plays the 3-2-1-FIGHT countdown in this window
+const SKIP_CHOICES = ['off', 'today', 'since'];
+const DAY_MS = 24 * 60 * 60 * 1000;
 const GRACE_MS = 400;
 
 // Bots: how often they are right and how long they take.
@@ -53,7 +62,26 @@ function sanitizeOptions(raw) {
     system: bank.SYSTEMS.some(s => s.id === o.system) ? o.system : DEFAULTS.system,
     exam: EXAM_CHOICES.includes(o.exam) ? o.exam : DEFAULTS.exam,
     count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
+    ...skipOptions(o),
   };
+}
+
+/**
+ * "Skip questions done today / since a date". The cut-off is a timestamp the
+ * host's browser works out (its own local midnight), so "today" means the
+ * host's today, not the server's. Anything odd falls back to off.
+ */
+function skipOptions(o) {
+  const skipSeen = SKIP_CHOICES.includes(o.skipSeen) ? o.skipSeen : 'off';
+  if (skipSeen === 'off') return { skipSeen: 'off', skipFrom: null, sinceDate: null };
+  const now = Date.now();
+  let skipFrom = Number(o.skipFrom);
+  if (!Number.isFinite(skipFrom) || skipFrom < now - 400 * DAY_MS || skipFrom > now + DAY_MS) {
+    if (skipSeen !== 'today') return { skipSeen: 'off', skipFrom: null, sinceDate: null };
+    const d = new Date(now); d.setHours(0, 0, 0, 0); skipFrom = d.getTime();
+  }
+  const sinceDate = skipSeen === 'since' && /^\d{4}-\d{2}-\d{2}$/.test(String(o.sinceDate || '')) ? String(o.sinceDate) : null;
+  return { skipSeen, skipFrom, sinceDate };
 }
 
 /** Does a question tagged `tag` belong in a match with exam focus `exam`? */
@@ -90,8 +118,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
    * The run: the pool for the system and exam, shuffled, spread across
    * topics so one topic never dominates a short match, then cut to length.
    */
-  function buildRun(opts) {
-    const pool = bank.questions.filter(q => q.system === opts.system && examFits(q.exam, opts.exam));
+  function buildRun(opts, exclude = new Set()) {
+    const pool = bank.questions.filter(q => q.system === opts.system && examFits(q.exam, opts.exam) && !exclude.has(q.id));
     const byTopic = new Map();
     for (const q of shuffle(pool)) {
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
@@ -116,9 +144,22 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function start(lobby) {
     const opts = sanitizeOptions(lobby.ssOptions);
-    const queue = buildRun(opts);
+    // Questions anyone in the room has already done since the cut-off.
+    const exclude = new Set();
+    if (opts.skipSeen !== 'off' && opts.skipFrom) {
+      for (const p of humans(lobby)) {
+        const seen = io.sockets.sockets.get(p.id)?.ssSeen;
+        if (!seen) continue;
+        for (const [id, ts] of seen) if (ts >= opts.skipFrom) exclude.add(id);
+      }
+    }
+    const queue = buildRun(opts, exclude);
     if (!queue.length) {
-      io.to(lobby.id).emit('error', { message: 'No System Sprint questions for that choice yet.' });
+      io.to(lobby.id).emit('error', {
+        message: exclude.size
+          ? 'The room has already done every question in this pool for that period. Change the skip setting or the exam focus.'
+          : 'No Psychosis questions for that choice yet.',
+      });
       return;
     }
     const sys = bank.SYSTEMS.find(s => s.id === opts.system);
@@ -137,7 +178,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
-    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system });
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
   }
@@ -160,6 +201,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       options: q.options,
       msLeft: Math.max(0, s.endsAt - Date.now()),
       seconds: QUESTION_MS / 1000,
+      id: q.id,
     };
   }
 
@@ -226,8 +268,24 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const q = s.queue[s.idx];
     const correct = index === q.correctIndex;
     s.answers.set(playerId, { index, correct, ms: ms ?? Math.max(0, Date.now() - s.openedAt) });
-    if (!quiet) io.to(lobby.id).emit('ss_progress', progress(lobby));
+    if (!quiet) {
+      io.to(lobby.id).emit('ss_progress', progress(lobby));
+      allAnswered(lobby);
+    }
     return correct;
+  }
+
+  /**
+   * There is no skip vote on a question any more: the clock runs out, or
+   * every human has answered and the answer shows a moment later.
+   */
+  function allAnswered(lobby) {
+    const s = lobby.ss;
+    if (!s || s.phase !== 'question') return;
+    const hs = humans(lobby);
+    if (!hs.length || !hs.every(p => s.answers.has(p.id))) return;
+    clearTimeout(s.timer);
+    s.timer = setTimeout(() => reveal(lobby), 700);
   }
 
   /** Everyone human has voted to move on: end this phase now. */
@@ -372,7 +430,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const r = room(socket);
     if (!r) return reply({ ok: false });
     const { lobby, s } = r;
-    if (s.phase !== 'question' && s.phase !== 'explain') return reply({ ok: false, reason: 'closed' });
+    // Only the explanation can be skipped; questions run on the clock.
+    if (s.phase !== 'explain') return reply({ ok: false, reason: 'closed' });
     s.votes.add(socket.id);
     io.to(lobby.id).emit('ss_progress', progress(lobby));
     reply({ ok: true });
@@ -409,7 +468,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     }
     if (s.phase === 'question' || s.phase === 'explain') {
       io.to(lobby.id).emit('ss_progress', progress(lobby));
-      maybeAdvance(lobby);
+      if (s.phase === 'question') allAnswered(lobby);
+      else maybeAdvance(lobby);
     }
   }
 
@@ -435,6 +495,17 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     socket.on('ss_answer', (payload, ack) => onAnswer(socket, payload, ack));
     socket.on('ss_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack));
     socket.on('ss_sync', () => sync(socket));
+    // The questions this player has done, { id: lastDoneMs }, from their
+    // browser. Used only for the room's "skip questions done" setting.
+    socket.on('ss_seen', ({ seen } = {}) => {
+      if (!seen || typeof seen !== 'object') return;
+      const now = Date.now();
+      const rows = Object.entries(seen)
+        .filter(([id, ts]) => /^[A-Z]{2,5}-\d{3,4}$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
+        .sort((a, b) => Number(b[1]) - Number(a[1]))
+        .slice(0, 4000);
+      socket.ssSeen = new Map(rows.map(([id, ts]) => [id, Number(ts)]));
+    });
   }
 
   return {

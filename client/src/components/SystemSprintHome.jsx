@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { EXAMS, SprintBackdrop, useSprintCatalog } from './SystemSprint';
+import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen } from './SystemSprint';
 import { loadSprintStats } from './sprintStats';
 import './SystemSprint.css';
 import './SystemSprintHome.css';
 
 /**
- * System Sprint's front door, opened from its card on the Online page.
+ * Psychosis (mode id system_sprint): the front door, opened from its card on the Online page.
  * Quick join (a random open sprint room, or a fresh one), create a lobby, or
  * join one by code — plus the player's own sprint stats from this browser,
  * the rooms open right now and the top sprinters.
@@ -65,7 +65,10 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
   const [exam, setExam] = useState('all');
   const [count, setCount] = useState(20);
   const [code, setCode] = useState('');
-  const opts = { system, exam, count };
+  const [skip, setSkip] = useState(() => skipOptions('off'));
+  const opts = { system, exam, count, ...skip };
+  // The server needs this browser's done-questions for the skip setting.
+  useEffect(() => { sendSeen(username); }, [username]);
 
   const systems = catalog?.systems || [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }];
   const sys = systems.find(s => s.id === system) || systems[0];
@@ -94,13 +97,13 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
         <header className="ssh-hero">
           <div className="ssh-badge" aria-hidden="true">
             <span className="ssh-badge-ring" />
-            <span className="ssh-badge-icon">🏃</span>
+            <span className="ssh-badge-icon">🌀</span>
           </div>
           <p className="ssh-kicker">Online · rapid fire</p>
-          <h1 className="ssh-title"><span>SYSTEM</span><span className="ssh-title-2">SPRINT</span></h1>
-          <p className="ssh-tag">One system. 20 seconds a question. Most correct wins.</p>
+          <h1 className="ssh-title"><span>PSY</span><span className="ssh-title-2">CHOSIS</span></h1>
+          <p className="ssh-tag">One system. 20 seconds a question. No skips. Most correct wins.</p>
           <div className="ssh-rules">
-            <span>⏱ 20 s to answer</span><span>📖 10 s explanation</span><span>⏭ vote skip</span><span>💡 see why each option is wrong</span>
+            <span>⏱ 20 s to answer</span><span>📖 10 s explanation</span><span>🚫 no skipping</span><span>💡 see why each option is wrong</span>
           </div>
         </header>
 
@@ -141,6 +144,9 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
               ))}
             </div>
             {pool != null && pool < count && <p className="ssh-note">Only {pool} questions in this pool, so the match will be {pool} long.</p>}
+
+            <h2 className="ssh-h"><b>4</b> Skip questions you have done</h2>
+            <SkipSeenPicker value={skip} onChange={setSkip} username={username} variant="home" />
           </div>
 
           <div className="ssh-side">
@@ -150,7 +156,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                 <span className="ssh-quick-text"><b>⚡ Quick join</b><small>{live?.rooms?.length ? `Jump into an open room (${live.rooms.length} waiting)` : 'No room open? We start one with your settings'}</small></span>
               </button>
               <button type="button" className="ssh-create" disabled={busy} onClick={() => { sprintSfx.launch(); onCreate(opts); }}>
-                <b>🏁 Create a lobby</b><small>Invite friends, add bots or sprint solo</small>
+                <b>🏁 Create a lobby</b><small>Invite friends, add bots or play solo</small>
               </button>
               <form className="ssh-join" onSubmit={(e) => { e.preventDefault(); if (code.trim()) { sprintSfx.launch(); onJoin(code.trim()); } }}>
                 <input
@@ -163,7 +169,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                 />
                 <button type="submit" disabled={busy || !code.trim()}>Join</button>
               </form>
-              {busy && <p className="ssh-busy"><span className="ssh-spin" aria-hidden="true" /> Getting you on the track…</p>}
+              {busy && <p className="ssh-busy"><span className="ssh-spin" aria-hidden="true" /> Jacking you in…</p>}
               {error && <p className="ssh-err" role="alert">{error}</p>}
             </div>
 
@@ -187,13 +193,13 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
 
         <section className="ssh-panel ssh-stats">
           <div className="ssh-stats-head">
-            <h2 className="ssh-h ssh-h--plain">Your sprint stats</h2>
+            <h2 className="ssh-h ssh-h--plain">Your Psychosis stats</h2>
             <span className="ssh-mini">{username || 'Guest'} · saved on this device</span>
           </div>
           {stats.matches ? (
             <>
               <div className="ssh-tiles">
-                <div className="ssh-tile" style={{ '--i': 0 }}><b>{stats.matches}</b><span>Sprints</span></div>
+                <div className="ssh-tile" style={{ '--i': 0 }}><b>{stats.matches}</b><span>Matches</span></div>
                 <div className="ssh-tile" style={{ '--i': 1 }}><b>{stats.wins}</b><span>Wins{stats.multiplayer ? ` of ${stats.multiplayer}` : ''}</span></div>
                 <div className="ssh-tile" style={{ '--i': 2 }}><b>{accuracy}%</b><span>Accuracy</span></div>
                 <div className="ssh-tile" style={{ '--i': 3 }}><b>🔥{stats.bestStreak}</b><span>Best streak</span></div>
@@ -202,7 +208,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
               </div>
               <div className="ssh-stats-cols">
                 <div>
-                  <h3 className="ssh-h3">Recent sprints</h3>
+                  <h3 className="ssh-h3">Recent matches</h3>
                   {spark.length > 1 && (
                     <div className="ssh-spark" aria-hidden="true">
                       {spark.map((r, i) => <i key={i} style={{ '--h': `${Math.max(6, Math.round((r.correct / r.total) * 100))}%`, '--i': i }} />)}
@@ -211,7 +217,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                   <ul className="ssh-recent">
                     {(stats.recent || []).slice(0, 5).map((r, i) => (
                       <li key={i}>
-                        <span className={`ssh-place${r.players > 1 && r.place === 1 ? ' is-win' : ''}`}>{r.players > 1 ? (r.place === 1 ? '🏆' : `#${r.place}`) : '🏃'}</span>
+                        <span className={`ssh-place${r.players > 1 && r.place === 1 ? ' is-win' : ''}`}>{r.players > 1 ? (r.place === 1 ? '🏆' : `#${r.place}`) : '⚡'}</span>
                         <span className="ssh-recent-main"><b>{r.correct}/{r.total}</b> {r.system} · {(EXAMS.find(e => e.id === r.exam) || {}).label}</span>
                         <span className="ssh-mini">{timeAgo(r.at)}</span>
                       </li>
@@ -230,21 +236,21 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                         </div>
                       ))}
                     </div>
-                  ) : <p className="ssh-mini">Play a couple of sprints to see your strong and weak topics.</p>}
+                  ) : <p className="ssh-mini">Play a couple of matches to see your strong and weak topics.</p>}
                 </div>
               </div>
             </>
           ) : (
             <div className="ssh-empty">
               <span className="ssh-empty-icon" aria-hidden="true">🏁</span>
-              <p><b>No sprints yet.</b> Finish your first one and your wins, accuracy, best streak and topic splits show up here.</p>
+              <p><b>No matches yet.</b> Finish your first one and your wins, accuracy, best streak and topic splits show up here.</p>
             </div>
           )}
         </section>
 
         {top && top.length > 0 && (
           <section className="ssh-panel ssh-top5">
-            <h2 className="ssh-h ssh-h--plain">Top sprinters</h2>
+            <h2 className="ssh-h ssh-h--plain">Top players</h2>
             <ol>
               {top.map((p, i) => (
                 <li key={p.id || p.username || i} style={{ '--i': i }}>

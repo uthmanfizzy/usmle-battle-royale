@@ -21,7 +21,7 @@ const GAME_MODES = [
   { id: 'trivia_pursuit', name: 'TRIVIA PURSUIT', icon: '🎯' },
   { id: 'scan_master', name: 'SCAN MASTER', icon: '🔬' },
   { id: 'clue_ladder', name: 'CLUE LADDER', icon: '🪜' },
-  { id: 'system_sprint', name: 'SYSTEM SPRINT', icon: '🏃' },
+  { id: 'system_sprint', name: 'PSYCHOSIS', icon: '🌀' },
   { id: 'buzz_fun', name: 'BUZZ FUN', icon: '⚡' },
   { id: 'tower', name: 'THE TOWER', icon: '🏰' },
   { id: 'training_grounds', name: 'TRAINING GROUNDS', icon: '📚' },

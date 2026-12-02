@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import socket from '../socket';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { recordSprint } from './sprintStats';
+import { recordSprint, markSeen, loadSeen, seenSince, startOfDay, todayStr } from './sprintStats';
 import './SystemSprint.css';
 
 /**
- * System Sprint — rapid-fire high-yield questions on one system.
+ * Psychosis (mode id system_sprint; it was called System Sprint) — rapid-fire
+ * high-yield questions on one system.
  *
  * The server (server/systemsprint/game.js) owns the clock and the scoring:
  * 20 s to answer, 10 s on the explanation, and either phase ends early when
@@ -41,10 +42,72 @@ export function useSprintCatalog() {
   return catalog;
 }
 
-/** The lobby's settings: system, exam focus, length. Host edits; others read. */
-export function SystemSprintLobby({ isHost, options, onChange }) {
+export const MODE_NAME = 'Psychosis';
+
+/** The options for "skip questions done": off, today, or since a date. */
+export function skipOptions(mode, date) {
+  if (mode === 'today') return { skipSeen: 'today', skipFrom: startOfDay(), sinceDate: null };
+  if (mode === 'since') {
+    const d = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayStr();
+    return { skipSeen: 'since', skipFrom: startOfDay(d), sinceDate: d };
+  }
+  return { skipSeen: 'off', skipFrom: null, sinceDate: null };
+}
+
+/** Send this browser's done-questions to the server (for the skip setting). */
+export function sendSeen(username) {
+  try { socket.emit('ss_seen', { seen: loadSeen(username) }); } catch { /* offline */ }
+}
+
+const SKIP_LABELS = [['off', 'Off'], ['today', 'Done today'], ['since', 'Since a date']];
+
+/**
+ * Off / Done today / Since a date, with a date box for the last one.
+ * `variant` picks the look: 'lobby' (the shared lobby chips) or 'home'.
+ */
+export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', disabled = false }) {
+  const mode = value?.skipSeen || 'off';
+  const date = value?.sinceDate || todayStr();
+  const mine = mode !== 'off' && value?.skipFrom ? seenSince(username, value.skipFrom) : null;
+  const chip = variant === 'home' ? 'ssh-skip-chip' : 'lobby-duel-chip';
+  return (
+    <div className={`ssp-skip-pick ssp-skip-pick--${variant}`}>
+      <div className={variant === 'home' ? 'ssh-skip-chips' : 'lobby-duel-choice'}>
+        {SKIP_LABELS.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            disabled={disabled}
+            className={`${chip}${mode === id ? ' is-on' : ''}`}
+            aria-pressed={mode === id}
+            onClick={() => { sprintSfx.tap(); onChange(skipOptions(id, date)); }}
+          >{label}</button>
+        ))}
+        {mode === 'since' && (
+          <input
+            type="date"
+            className="ssp-skip-date"
+            value={date}
+            max={todayStr()}
+            disabled={disabled}
+            aria-label="Skip questions done since this date"
+            onChange={(e) => e.target.value && onChange(skipOptions('since', e.target.value))}
+          />
+        )}
+      </div>
+      {mine != null && (
+        <small className="ssp-skip-note">
+          You have done {mine} question{mine === 1 ? '' : 's'} {mode === 'today' ? 'today' : `since ${date}`}; they (and the room's) are left out.
+        </small>
+      )}
+    </div>
+  );
+}
+
+/** The lobby's settings: system, exam focus, length, skip. Host edits; others read. */
+export function SystemSprintLobby({ isHost, options, onChange, username }) {
   const catalog = useSprintCatalog();
-  const o = { system: 'psychiatry', exam: 'all', count: 20, ...(options || {}) };
+  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, ...(options || {}) };
   const set = (patch) => onChange?.({ ...o, ...patch });
   const systems = catalog?.systems || FALLBACK_CATALOG.systems;
   const sys = systems.find(s => s.id === o.system) || systems[0];
@@ -53,7 +116,7 @@ export function SystemSprintLobby({ isHost, options, onChange }) {
   const pool = sys?.counts?.[o.exam];
   return (
     <div className="lobby-duel-section ssp-lobby">
-      <p className="lobby-duel-title">{isHost ? 'System Sprint settings' : 'The host has set'}</p>
+      <p className="lobby-duel-title">{isHost ? `${MODE_NAME} settings` : 'The host has set'}</p>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">System</span>
         {isHost ? (
@@ -86,9 +149,20 @@ export function SystemSprintLobby({ isHost, options, onChange }) {
           </div>
         ) : <span className="lobby-duel-value">{o.count}</span>}
       </div>
+      <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Skip done</span>
+        {isHost ? (
+          <SkipSeenPicker value={o} username={username} onChange={(p) => set(p)} />
+        ) : (
+          <span className="lobby-duel-value">
+            {o.skipSeen === 'today' ? 'Questions done today' : o.skipSeen === 'since' ? `Questions done since ${o.sinceDate || 'a date'}` : 'Off'}
+          </span>
+        )}
+      </div>
       <p className="lobby-duel-note">
         {exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
-        {' '}{catalog?.seconds || 20} s to answer, {catalog?.explainSeconds || 10} s on the explanation; everyone can vote to skip. Most correct answers wins.
+        {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
+        {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
       </p>
     </div>
   );
@@ -158,6 +232,54 @@ function CountUp({ to, ms = 900 }) {
   return <>{v}</>;
 }
 
+/**
+ * The loading screen before the first question: 3 · 2 · 1 · FIGHT through a
+ * tunnel of spinning neon rings, with shards flying out, a screen shake on
+ * FIGHT and a white flash as it hands over. Built from the "3·2·1 FIGHT
+ * countdown" design (cf-* classes in SystemSprint.css). Runs 4.85 s; the
+ * server holds the first question for 5 s (INTRO_MS).
+ */
+const SHARDS = [[12, -0.2], [41, -1.4], [77, -0.7], [103, -2.1], [139, -1.1], [166, -0.4], [198, -1.8], [224, -0.9], [251, -2.3], [287, -1.6], [315, -0.1], [342, -1.3]];
+export function FightCountdown() {
+  const [step, setStep] = useState(0);
+  const [shake, setShake] = useState(false);
+  const [flash, setFlash] = useState(false);
+  useEffect(() => {
+    sprintSfx.count(3);
+    const ts = [
+      setTimeout(() => { setStep(1); sprintSfx.count(2); }, 1000),
+      setTimeout(() => { setStep(2); sprintSfx.count(1); }, 2000),
+      setTimeout(() => { setStep(3); setShake(true); sprintSfx.fight(); }, 3000),
+      setTimeout(() => setShake(false), 3480),
+      setTimeout(() => { setStep(-1); setFlash(true); sprintSfx.flash(); }, 4250),
+      setTimeout(() => setFlash(false), 4850),
+    ];
+    return () => ts.forEach(clearTimeout);
+  }, []);
+  return (
+    <div className={`cf${shake ? ' shake' : ''}`}>
+      <div className="cf-tunnel" aria-hidden="true">
+        <div className="cf-core" />
+        {[1, 2, 3, 4, 5, 6, 7, 8].map(n => <div key={n} className={`cf-ring r${n}`}><div className="cf-seg" /></div>)}
+        <div className="cf-flare" />
+        <div className="cf-shards">
+          {SHARDS.map(([deg, delay], i) => (
+            <div key={i} className="cf-shard" style={{ transform: `rotate(${deg}deg)` }}><i style={{ animationDelay: `${delay}s` }} /></div>
+          ))}
+        </div>
+        <div className="cf-vignette" />
+      </div>
+      <div className="cf-count" aria-live="assertive">
+        {step === 0 && <div key="3" className="cf-num">3</div>}
+        {step === 1 && <div key="2" className="cf-num">2</div>}
+        {step === 2 && <div key="1" className="cf-num">1</div>}
+        {step === 3 && <div key="f" className="cf-num is-fight" data-text="FIGHT">FIGHT</div>}
+      </div>
+      {flash && <div className="cf-flash" aria-hidden="true" />}
+    </div>
+  );
+}
+
 const secsLeft = (endsAt, now) => Math.max(0, Math.ceil((endsAt - now) / 1000));
 const STREAK_WORDS = { 3: 'On fire', 4: 'Unstoppable', 5: 'Blazing', 6: 'Untouchable', 7: 'Legendary' };
 
@@ -169,25 +291,23 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const [voted, setVoted] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [confirmLeave, setConfirmLeave] = useState(false);
-  const [count, setCount] = useState(null);         // 3, 2, 1, 'GO' before the first question
   const [fx, setFx] = useState(null);               // { kind: 'ok' | 'bad', key }
   const [streak, setStreak] = useState(0);
   const [popup, setPopup] = useState(null);         // { text, key }
   const [peek, setPeek] = useState(null);           // option index shown in the "why" panel
   const lastTick = useRef(null);
   const timeUpFor = useRef(null);
-  const qSeen = useRef(false);
   const myId = socket.id;
 
   useEffect(() => {
     const onQ = (q) => {
-      qSeen.current = true;
       setQuestion({ ...q, endsAt: Date.now() + (q.msLeft ?? 20000) });
       setReveal(null);
       setMine(null);
       setVoted(false);
       setPeek(null);
-      setCount(null);
+      // Counts as done for "skip questions done today / since a date".
+      if (q.id) markSeen(username, q.id);
       sprintSfx.question();
     };
     const onMine = (m) => setMine(m);
@@ -215,19 +335,6 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       socket.off('ss_progress', onP);
     };
   }, []);
-
-  // 3-2-1-GO while the server holds the first question back (about 4 s).
-  useEffect(() => {
-    if (gameResult) return undefined;
-    const steps = [[300, 3], [1300, 2], [2300, 1], [3300, 'GO']];
-    const ts = steps.map(([at, v]) => setTimeout(() => {
-      // Mounted late (rejoined mid-match) or the question beat us: no countdown.
-      if (qSeen.current) return;
-      setCount(v);
-      if (v === 'GO') sprintSfx.go(); else sprintSfx.count();
-    }, at));
-    return () => ts.forEach(clearTimeout);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A light clock: 4 renders a second is plenty for a seconds display.
   useEffect(() => {
@@ -298,7 +405,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     socket.emit('ss_skip', {}, (res) => { if (!res?.ok) setVoted(false); });
   }
 
-  // Keyboard: 1-4 / A-D to answer (or to see why, on the explanation), S or Enter to vote skip.
+  // Keyboard: 1-4 / A-D to answer (or to see why, on the explanation), S or Enter to move on from the explanation.
   useEffect(() => {
     const onKey = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
@@ -306,7 +413,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       const idx = ['1', '2', '3', '4'].indexOf(k) >= 0 ? ['1', '2', '3', '4'].indexOf(k) : ['a', 'b', 'c', 'd'].indexOf(k);
       if (phase === 'question' && idx >= 0 && question?.options?.[idx] != null) answer(idx);
       else if (phase === 'explain' && idx >= 0 && reveal?.options?.[idx] != null) showWhy(idx);
-      else if ((k === 's' || k === 'enter') && (phase === 'question' || phase === 'explain')) skip();
+      else if ((k === 's' || k === 'enter') && phase === 'explain') skip();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -321,6 +428,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     const me = rows.find(r => r.id === myId) || rows.find(r => r.username === username);
     if (me && rows.length > 1 && me.place === 1) sprintSfx.fanfare(); else sprintSfx.finish();
     recordSprint(username, gameResult, me?.id || myId);
+    // The room may run it again: give the server this match's questions too.
+    sendSeen(username);
   }, [gameResult]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const roster = useMemo(() => {
@@ -345,7 +454,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
         <div className="ssp-brand">
           <span className="ssp-brand-icon" aria-hidden="true">{sys.icon}</span>
           <span className="ssp-brand-text">
-            <strong>System Sprint</strong>
+            <strong>{MODE_NAME}</strong>
             <small>{sys.name}{question?.examFocus ? ` · ${(EXAMS.find(e => e.id === question.examFocus) || {}).label}` : ''}</small>
           </span>
         </div>
@@ -375,20 +484,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
         </div>
       </header>
 
-      {phase === 'intro' && (
-        <main className="ssp-intro">
-          <div className="ssp-intro-icon" aria-hidden="true">{sys.icon}</div>
-          <p className="ssp-intro-kicker">{sys.name} sprint</p>
-          {count != null ? (
-            <div key={String(count)} className={`ssp-countdown${count === 'GO' ? ' is-go' : ''}`} role="status">{count}</div>
-          ) : (
-            <h1>On your marks</h1>
-          )}
-          <p className="ssp-intro-rules">
-            <span>⏱ 20 s a question</span><span>📖 10 s on the answer</span><span>⏭ vote to skip</span><span>🏆 most correct wins</span>
-          </p>
-        </main>
-      )}
+      {phase === 'intro' && <FightCountdown />}
 
       {(phase === 'question' || phase === 'explain') && question && (
         <main className="ssp-stage">
@@ -400,7 +496,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                   className="ssp-timer-fill"
                   style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}
                 />
-                <span key={`r-${phase}-${question.index}`} className="ssp-timer-runner" style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}>🏃</span>
+                <span key={`r-${phase}-${question.index}`} className="ssp-timer-runner" style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}>⚡</span>
               </div>
               <span key={`n-${left}`} className="ssp-timer-num">{left}s</span>
               <span className="ssp-timer-label">{phase === 'explain' ? 'read the answer' : 'to answer'}</span>
@@ -484,9 +580,18 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               )}
             </article>
 
+            {phase === 'question' ? (
+              <div className="ssp-skip-row">
+                <span className="ssp-wait-note">
+                  {mine
+                    ? (progress.answered?.length >= roster.filter(r => !r.isBot).length ? 'Everyone has answered. Revealing…' : 'Locked in. The answer shows when everyone has answered or the clock runs out.')
+                    : 'No skipping. Answer before the clock runs out.'}
+                </span>
+              </div>
+            ) : (
             <div className="ssp-skip-row">
               <button type="button" className={`ssp-skip${voted ? ' is-voted' : ''}`} onClick={skip} disabled={voted}>
-                {voted ? '✓ Voted to skip' : phase === 'explain' ? (reveal.isLast ? 'Finish 🏁' : 'Next question ⏭') : mine ? 'Skip the wait ⏭' : 'Skip question ⏭'}
+                {voted ? '✓ Ready' : reveal.isLast ? 'Finish 🏁' : 'Next question ⏭'}
               </button>
               <span className="ssp-skip-count">
                 {progress.voters > 1 ? (
@@ -494,11 +599,12 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                     <span className="ssp-vote-dots" aria-hidden="true">
                       {Array.from({ length: progress.voters }, (_, i) => <i key={i} className={i < progress.votes ? 'on' : ''} />)}
                     </span>
-                    {progress.votes}/{progress.voters} voted to skip
+                    {progress.votes}/{progress.voters} ready
                   </>
-                ) : phase === 'explain' ? 'Moves on by itself when the bar runs out' : 'Skip jumps straight to the answer'}
+                ) : 'Moves on by itself when the bar runs out'}
               </span>
             </div>
+            )}
           </section>
 
           <aside className="ssp-side" aria-label="Players">
@@ -596,7 +702,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
       {party && <Confetti />}
       <div className="ssp-results-head">
         <p className="ssp-kicker">{result.system?.icon} {result.system?.name} sprint{exam ? ` · ${exam.label}` : ''}{result.reason === 'forfeit' ? ' · ended early' : ''}</p>
-        <h1>{rows.length > 1 ? (won ? '🏆 You win!' : `${result.winner} wins`) : '🏁 Sprint complete'}</h1>
+        <h1>{rows.length > 1 ? (won ? '🏆 You win!' : `${result.winner} wins`) : '🏁 Run complete'}</h1>
         {me && (
           <div className="ssp-scorecard">
             <div className="ssp-ring" style={{ '--p': pct }}>
@@ -605,7 +711,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
             <div className="ssp-scorecard-text">
               <strong>{verdict}</strong>
               <span>{pct}% correct{me.bestStreak > 1 ? ` · best streak 🔥${me.bestStreak}` : ''}{rows.length > 1 ? ` · ${ordinal(me.place)} of ${rows.length}` : ''}</span>
-              <small>Saved to your sprint stats</small>
+              <small>Saved to your Psychosis stats</small>
             </div>
           </div>
         )}
@@ -678,7 +784,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
       )}
 
       <div className="ssp-results-actions">
-        {isHost && <button type="button" className="ssp-btn ssp-btn--go" onClick={onPlayAgain}>🏃 Run it again</button>}
+        {isHost && <button type="button" className="ssp-btn ssp-btn--go" onClick={onPlayAgain}>⚡ Run it again</button>}
         {!isHost && <span className="ssp-muted">The host can start another sprint.</span>}
         <button type="button" className="ssp-btn" onClick={onLeave}>Leave</button>
       </div>

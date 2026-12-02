@@ -61,3 +61,52 @@ export function recordSprint(username, result, myId) {
   try { localStorage.setItem(keyFor(username), JSON.stringify(s)); } catch { /* storage full or blocked */ }
   return s;
 }
+
+// ── Questions done, for "skip questions done today / since a date" ─────────
+// { questionId: lastShownMs } per username, in this browser. A question counts
+// as done once it has been shown in a match. Sent to the server (ss_seen)
+// whenever the player is in a Psychosis lobby; the host's setting decides
+// whether it is used.
+const SEEN_KEY = 'ssp_seen_v1';
+const seenKeyFor = (username) => `${SEEN_KEY}:${String(username || 'guest').toLowerCase()}`;
+const SEEN_KEEP_MS = 400 * 24 * 60 * 60 * 1000;
+
+export function loadSeen(username) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(seenKeyFor(username)) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+export function markSeen(username, id) {
+  if (!id) return;
+  const seen = loadSeen(username);
+  seen[id] = Date.now();
+  const cutoff = Date.now() - SEEN_KEEP_MS;
+  for (const k of Object.keys(seen)) if (!(seen[k] >= cutoff)) delete seen[k];
+  try { localStorage.setItem(seenKeyFor(username), JSON.stringify(seen)); } catch { /* storage full or blocked */ }
+}
+
+/** How many questions this browser has done since `fromMs`. */
+export function seenSince(username, fromMs) {
+  const seen = loadSeen(username);
+  return Object.values(seen).filter(ts => ts >= fromMs).length;
+}
+
+/** Local midnight today, or of a 'YYYY-MM-DD' date, as a timestamp. */
+export function startOfDay(dateStr) {
+  if (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    const [y, m, d] = dateStr.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  }
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
+export function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
