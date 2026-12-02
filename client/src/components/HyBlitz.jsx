@@ -13,7 +13,7 @@ import './HyBlitzFx.css';
  * friend's screen shows the question only if the host allows it; otherwise a
  * "say it out loud" screen. Answers reach the friend only once rated.
  *
- * Step comes from ?step=1|2 (Story Mode's exam bar); ?join=CODE opens straight
+ * Step comes from ?step=1|2 (defaults to Step 1; switchable on the page); ?join=CODE opens straight
  * into the join box with the code filled in.
  *
  * Finished games are saved on the server (hy_blitz_games); a signed-in player
@@ -168,7 +168,7 @@ export default function HyBlitz() {
     <div className="hb hb-home">
       <SfxToggle className="hb-sfx" />
       <Backdrop />
-      <button className="hb-back" onClick={() => { window.location.href = '/?story=1'; }}>← Story Mode</button>
+      <button className="hb-back" onClick={() => { window.location.href = '/?play=online'; }}>← Online</button>
       <header className="hb-hero">
         <div className="hb-bolt" aria-hidden="true">⚡</div>
         <h1 className="hb-title">HY BLITZ</h1>

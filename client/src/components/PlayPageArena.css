@@ -491,6 +491,15 @@
 }
 .arena-card[data-mode="buzz_fun"] .arena-card-medal { border-radius: 50% 14px 50% 14px; }
 
+/* HY Blitz — lightning: two jagged diagonal strikes. */
+.arena-card[data-mode="hy_blitz"] .arena-card-art {
+  background:
+    linear-gradient(115deg, rgba(255, 196, 0, 0) 60%, rgba(255, 196, 0, 0.3) 60.5%, rgba(255, 196, 0, 0) 62%),
+    linear-gradient(65deg, rgba(255, 196, 0, 0) 70%, rgba(255, 196, 0, 0.22) 70.5%, rgba(255, 196, 0, 0) 72%),
+    linear-gradient(115deg, rgba(255, 196, 0, 0) 78%, rgba(255, 196, 0, 0.16) 78.5%, rgba(255, 196, 0, 0) 80%);
+}
+.arena-card[data-mode="hy_blitz"] .arena-card-medal { border-radius: 4px 16px 4px 16px; }
+
 /* Medathon — a chequered flag along the top and a track underfoot. */
 .arena-card[data-mode="medathon"] .arena-card-art {
   background:

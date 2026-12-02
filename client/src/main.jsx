@@ -228,7 +228,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/fa-hy-qs" element={<RouteErrorBoundary name="FAHYQs"><FAHYQs /></RouteErrorBoundary>} />
                 {/* Inner Circle — Story Mode's Step 2 CK campaign; its Qbank, system by system. */}
                 <Route path="/inner-circle" element={<RouteErrorBoundary name="InnerCircle"><InnerCircle /></RouteErrorBoundary>} />
-                {/* HY Blitz — Story Mode, Step 1 and Step 2 CK: two-player rapid-fire HY questions. */}
+                {/* HY Blitz — Online, Step 1 and Step 2 CK: two-player rapid-fire HY questions. */}
                 <Route path="/hy-blitz" element={<RouteErrorBoundary name="HyBlitz"><HyBlitz /></RouteErrorBoundary>} />
                 {/* NBME self-assessments — Story Mode's Step 2 CK list; Learn and Exam modes. */}
                 <Route path="/nbme" element={<RouteErrorBoundary name="Nbme"><Nbme /></RouteErrorBoundary>} />

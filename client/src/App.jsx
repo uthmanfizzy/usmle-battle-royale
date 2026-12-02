@@ -208,7 +208,10 @@ export default function App() {
   useEffect(() => {
     const params    = new URLSearchParams(window.location.search);
     const authError = params.get('auth_error');
-    const autoPlay  = params.get('play') === '1';
+    // ?play=online skips the Story/Online split and lands on the Online wall
+    // (the back button of HY Blitz, which lives on that wall).
+    const toOnline  = params.get('play') === 'online';
+    const autoPlay  = params.get('play') === '1' || toOnline;
     const autoTraining = params.get('training') === '1';
     // ?story=uw lands on the UWorld Adventure chooser inside Story Mode (the
     // back pill of UW Original).
@@ -237,10 +240,10 @@ export default function App() {
         setUser(cached);
         setUsername(cached.username);
         connectSocket();
-        setPhase('mode_split');
+        setPhase(toOnline ? 'play_page' : 'mode_split');
       } else {
         fetchMe().then(me => {
-          if (me) { setUser(me); setUsername(me.username); connectSocket(); setPhase('mode_split'); }
+          if (me) { setUser(me); setUsername(me.username); connectSocket(); setPhase(toOnline ? 'play_page' : 'mode_split'); }
           else { setPhase('entry'); }
         });
       }

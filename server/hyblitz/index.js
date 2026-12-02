@@ -73,12 +73,14 @@ const mwImmuno = require('../buzzfun/uworld/immunology').map(r => ({
   id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
+const icPsych = require('./decks/ic_psych').map(r => ({ id: hashId('psych', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 
 const DECKS = {
   mw_pulm: { name: 'Pulmonology', icon: '🫁', rows: mwPulm },
   mw_cardio: { name: 'Cardiology', icon: '❤️', rows: mwCardio },
   mw_immuno: { name: 'Immunology', icon: '🛡️', rows: mwImmuno },
   ic_ob: { name: 'Obstetrics', icon: '🤰', rows: icOb },
+  ic_psych: { name: 'Psychiatry', icon: '💭', rows: icPsych },
 };
 
 const CATALOG = {
@@ -100,10 +102,10 @@ const CATALOG = {
       id: 'inner_circle', name: 'Inner Circle', icon: '⭕',
       decks: [
         { id: 'ic_ob' },
+        { id: 'ic_psych' },
         { id: 'ic_gyn', name: 'Gynecology', icon: '🌸', soon: true },
         { id: 'ic_cardio', name: 'Cardiology', icon: '❤️', soon: true },
         { id: 'ic_neuro', name: 'Neurology', icon: '🧠', soon: true },
-        { id: 'ic_psych', name: 'Psychiatry', icon: '💭', soon: true },
       ],
     },
   ],

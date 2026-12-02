@@ -719,7 +719,9 @@ function addMark(marks, s, e) {
 function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plain = false }) {
   const wrapRef = useRef(null);
   const btnRefs = useRef({});
+  const popRef = useRef(null);
   const [pos, setPos] = useState(null);
+  const [room, setRoom] = useState(0);
   const parts = text.split(/\*\*(.+?)\*\*/g);
 
   useLayoutEffect(() => {
@@ -736,6 +738,16 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
     setPos({ top: B.bottom - W.top + 8, left, width, arrow });
   }, [open]);
 
+  // The pop-up hangs below the clue. Where it would reach past the stem,
+  // make room under the stem so it never covers the question line or the
+  // choices: they move down while it is open.
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current, pop = popRef.current;
+    if (!pos || !wrap || !pop) { setRoom(0); return; }
+    const stemH = wrap.firstElementChild?.offsetHeight || 0;
+    setRoom(Math.max(0, Math.ceil(pos.top + pop.offsetHeight + 10 - stemH)));
+  }, [pos]);
+
   // Outside tap or Escape closes it.
   useEffect(() => {
     if (open == null) return undefined;
@@ -747,7 +759,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
   }, [open, setOpen]);
 
   return (
-    <div className="hq-stem-wrap" ref={wrapRef}>
+    <div className="hq-stem-wrap" ref={wrapRef} style={room ? { paddingBottom: room } : undefined}>
       <p className={`hq-stem${live ? ' is-live' : ''}${marking ? ' is-marking' : ''}`} ref={stemRef}>
         {parts.map((p, i) => {
           if (i % 2 === 0) return p;
@@ -771,7 +783,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
         })}
       </p>
       {open != null && pos && (
-        <div className="hq-pop" role="dialog" aria-label="Why this happens" style={{ top: pos.top, left: pos.left, width: pos.width, '--arrow': `${pos.arrow}px` }}>
+        <div className="hq-pop" ref={popRef} role="dialog" aria-label="Why this happens" style={{ top: pos.top, left: pos.left, width: pos.width, '--arrow': `${pos.arrow}px` }}>
           <div className="hq-pop-head">
             <span>💡 Why it happens</span>
             <button type="button" onClick={() => setOpen(null)} aria-label="Close">✕</button>

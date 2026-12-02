@@ -146,6 +146,23 @@ const GAME_MODES = [
     supportsSolo: false,
   },
   {
+    // Two-player rapid fire (moved here from Story Mode): one reads a card
+    // out, the other answers aloud, the reader rates it. It has its own page
+    // and lobby (/hy-blitz, with its own Step 1 / Step 2 CK switch), so the
+    // card opens that page instead of selecting a battlefield.
+    id: 'hy_blitz',
+    name: 'HY BLITZ',
+    icon: '⚡',
+    shortDesc: 'One asks, one answers out loud.',
+    meta: '2+ players',
+    accent: '255, 196, 0',
+    tagline: 'Rapid fire with a friend',
+    facts: ['Step 1 & Step 2 CK', 'Answer out loud', 'Buzzer race with 3+'],
+    longDescription: 'Rapid-fire high-yield cards with a friend. One reads the card, the other answers out loud, and the reader rates it. With three or more it becomes a buzzer race. Step 1 draws from Medworld, Step 2 CK from Inner Circle.',
+    href: '/hy-blitz',
+    supportsSolo: false,
+  },
+  {
     // Real, live 1v1 mode (Phase 4a). Card copy follows the Deploy mockup's
     // "PvP Arenas" treatment; kept ALL-CAPS to match the five sibling names.
     id: 'pvp_duel',
@@ -628,6 +645,7 @@ export default function PlayPage({
                     style={{ '--ac': mode.accent || '214, 161, 63', '--d': `${0.06 * i}s` }}
                     onClick={() => {
                       if (!isEnabled) return;
+                      if (mode.href) { window.location.href = mode.href; return; }
                       setSelectedMode(mode.id);
                       if (mode.id === 'medjinx') setJinxHome(true);
                       if (mode.id === 'scan_master') setScanHome(true);
@@ -670,7 +688,9 @@ export default function PlayPage({
                     <span className="arena-card-foot">
                       {!isEnabled
                         ? <><span aria-hidden="true">🔒</span> Coming soon</>
-                        : active
+                        : mode.href
+                          ? 'Enter HY Blitz ›'
+                          : active
                           ? <><span aria-hidden="true">✓</span> Selected — deploy below</>
                           : mode.id === 'medjinx' ? 'Enter MedJinx ›'
                             : mode.id === 'scan_master' ? 'Enter Scan Master ›'
