@@ -3,10 +3,11 @@
 MedRx: turns the "USMLE Step 1 Practice Questions" PDF into question JSON.
 
     pip install pymupdf
-    python3 tools/medrx/parse.py path/to/USMLE_Step1_QA.pdf
+    python3 tools/medrx/parse.py path/to/USMLE_Step1_QA.pdf          # Part 1
+    python3 tools/medrx/parse.py path/to/USMLE_Step1_QA_Part2.pdf 2  # Part 2
 
 Writes (local only, gitignored: the repo is public):
-    tools/medrx/work/questions.json   one entry per question
+    tools/medrx/work/questions.json   one entry per question (Part 2: questions-p2.json)
     tools/medrx/work/images/          the figures, re-encoded as JPEG
 
 Each entry: { n, stem, choices[], answer, pct, explanation, stem_images[],
@@ -25,19 +26,24 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(ROOT, 'work')
 IMG_DIR = os.path.join(WORK, 'images')
 MAX_W = 1000  # px; figures are re-encoded no wider than this
-# Pages 170-174 hold only blank gradient placeholders (after Question 123).
-SKIP_FIG_PAGES = {170, 171, 172, 173, 174}
+# Per part: pages holding only blank gradient placeholders, not figures.
+# Part 1: pages 170-174 (after Question 123).
+SKIP_FIG_PAGES_BY_PART = {1: {170, 171, 172, 173, 174}, 2: set()}
+SKIP_FIG_PAGES = set()
+PART = 1
 
 Q_RE = re.compile(r'^Question (\d+)$')
 OPT_RE = re.compile(r"^([A-J])\.(?:\s+(.*))?$")
 ANS_RE = re.compile(r'^Answer:\s*([A-J?])\s*(?:\((\d+)%[^)]*\))?')
+# "© ...", "Copyright © ...", "Image copyright © ...", "Image © copyright ..."
+COPYRIGHT_RE = re.compile(r'^(Image\s+)?(©|copyright\b)', re.I)
 CREDIT_RE = re.compile(r'^(Image )?[Cc]ourtesy of\b|^Image (source|from)\b|^Source:', re.I)
 
 
 # The PDF's text layer prints some spaces as a capital I ("hasIlead
 # poisoning"), and in a handful of places a real I as a space ("EL SA").
 STRAY_I = re.compile(r'(?<=[a-z,.)\]:;’”%0-9])I(?=[A-Za-z(“])')
-LOST_I = [(' -cell', ' I-cell'), ('(EL SA)', '(ELISA)'), ('imperfecta (O )', 'imperfecta (OI)'), ('disease (A )', 'disease (AD)')]
+LOST_I = [('Sc–o‘arRx', 'ScholarRx'), (' -cell', ' I-cell'), ('(EL SA)', '(ELISA)'), ('imperfecta (O )', 'imperfecta (OI)'), ('disease (A )', 'disease (AD)')]
 
 
 def clean(t):
@@ -140,7 +146,7 @@ def main(pdf):
             continue
         if it['k'] == 'img':
             idx = len(cur['stem_images']) + len(cur['expl_images']) + 1
-            name = f"medrx-q{cur['n']:03d}-{idx}.jpg"
+            name = f"medrx-{'' if PART == 1 else f'p{PART}-'}q{cur['n']:03d}-{idx}.jpg"
             save_image(doc, it, name)
             if cur['phase'] in ('stem', 'opts') and not cur['choices']:
                 cur['stem_images'].append(name)
@@ -150,7 +156,7 @@ def main(pdf):
             continue
 
         raw, ph = it['raw'], cur['phase']
-        if (it['italic'] and CREDIT_RE.match(raw)) or raw.startswith('©'):
+        if (it['italic'] and CREDIT_RE.match(raw)) or COPYRIGHT_RE.match(raw):
             cur['credits'].append(raw)
             cur['last_y'] = None
             continue
@@ -226,7 +232,7 @@ def main(pdf):
     missing = sorted(set(range(1, max(nums) + 1)) - set(nums)) if nums else []
     if missing:
         problems.append(f"missing question numbers: {missing[:20]}")
-    json.dump(out, open(os.path.join(WORK, 'questions.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump(out, open(os.path.join(WORK, 'questions.json' if PART == 1 else f'questions-p{PART}.json'), 'w'), indent=1, ensure_ascii=False)
     print(f"{len(out)} questions, {sum(len(q['stem_images']) for q in out)} stem figures, "
           f"{sum(len(q['expl_images']) for q in out)} explanation figures")
     if problems:
@@ -234,4 +240,6 @@ def main(pdf):
 
 
 if __name__ == '__main__':
+    PART = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    SKIP_FIG_PAGES = SKIP_FIG_PAGES_BY_PART.get(PART, set())
     main(sys.argv[1])

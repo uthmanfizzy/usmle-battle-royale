@@ -4,16 +4,24 @@
  * MedRx: builds the importable question pack from the parsed PDF.
  *
  *   python3 tools/medrx/parse.py path/to/USMLE_Step1_QA.pdf
+ *   python3 tools/medrx/parse.py path/to/USMLE_Step1_QA_Part2.pdf 2
  *   node tools/medrx/build.js
  *
  * Reads tools/medrx/work/ (gitignored: the questions are third-party and the
- * repo is public) and tools/medrx/subjects.txt (committed: question number →
- * system code, no question content). Writes tools/medrx/out/medrx-pack.json,
- * a "question-bank-pack" for Admin → Games → MedRx → 📦 Import pack.
+ * repo is public) and tools/medrx/subjects*.txt (committed: question number →
+ * system code, no question content). Writes one "question-bank-pack" per part
+ * for Admin → Games → MedRx → 📦 Import pack:
+ *   out/medrx-pack.json        Part 1, MRX-001 … MRX-429
+ *   out/medrx-pack-part2.json  Part 2, MRX-430 … MRX-884 (its PDF restarts
+ *                              at Question 1, so the ids continue on)
+ * A part whose work/ files are missing is skipped.
  *
- * Question ids are MRX-001 … MRX-429 (the PDF's own numbers). Difficulty comes
- * from the PDF's "% of test-takers answered correctly": ≥70% easy, 45–69%
- * medium, <45% hard.
+ * Part 2's PDF renders nine biostatistics questions in a broken font (h and n
+ * print alike, p as a, i as ’ ...). work/fixes-p2.json (gitignored, written by
+ * hand) holds their corrected stem, choices and explanation by number.
+ *
+ * Difficulty comes from the PDF's "% of test-takers answered correctly": ≥70%
+ * easy, 45–69% medium, <45% hard.
  */
 const fs = require('fs');
 const path = require('path');
@@ -53,14 +61,25 @@ const OVERRIDES = {
   },
 };
 
-const Q = JSON.parse(fs.readFileSync(path.join(WORK, 'questions.json'), 'utf8'));
+const PARTS = [
+  { part: 1, questions: 'questions.json', subjects: 'subjects.txt', fixes: null, offset: 0, out: 'medrx-pack.json', overrides: OVERRIDES },
+  { part: 2, questions: 'questions-p2.json', subjects: 'subjects-p2.txt', fixes: 'fixes-p2.json', offset: 429, out: 'medrx-pack-part2.json', overrides: {} },
+];
+
+const problems = [];
+let built = 0;
+for (const P of PARTS) {
+const qFile = path.join(WORK, P.questions);
+if (!fs.existsSync(qFile)) { console.log(`Part ${P.part}: ${P.questions} not found, skipped`); continue; }
+const Q = JSON.parse(fs.readFileSync(qFile, 'utf8'));
+const fixes = P.fixes && fs.existsSync(path.join(WORK, P.fixes)) ? JSON.parse(fs.readFileSync(path.join(WORK, P.fixes), 'utf8')) : {};
+if (P.fixes && !Object.keys(fixes).length) problems.push(`Part ${P.part}: ${P.fixes} missing (the broken-font questions need it)`);
 const sys = new Map();
-for (const line of fs.readFileSync(path.join(ROOT, 'subjects.txt'), 'utf8').split(/\r?\n/)) {
+for (const line of fs.readFileSync(path.join(ROOT, P.subjects), 'utf8').split(/\r?\n/)) {
   const m = line.match(/^\s*(\d+)\s+([A-Z])\s*$/);
   if (m) sys.set(Number(m[1]), m[2]);
 }
 
-const problems = [];
 const images = {};
 const items = [];
 const dataUrl = (file) => {
@@ -71,8 +90,10 @@ const dataUrl = (file) => {
 const key = (file) => file.replace(/\.jpg$/, '');
 
 for (const q0 of Q) {
-  const q = { ...q0, ...(OVERRIDES[q0.n] || {}) };
-  const id = `MRX-${String(q.n).padStart(3, '0')}`;
+  const q = { ...q0, ...(fixes[q0.n] || {}), ...(P.overrides[q0.n] || {}) };
+  const id = `MRX-${String(q.n + P.offset).padStart(3, '0')}`;
+  // A broken-font question left uncorrected would reach students garbled.
+  if (/\bt–e\b|[a-z]‘[a-z]/.test(`${q.stem} ${q.explanation} ${q.choices.join(' ')}`)) problems.push(`${id} (Part ${P.part} Q${q.n}): garbled text, add it to ${P.fixes || 'the fixes'}`);
   const category = SYSTEM[sys.get(q.n)];
   if (!category) problems.push(`${id}: no system in subjects.txt`);
   if (!q.answer || q.answer.charCodeAt(0) - 65 >= q.choices.length) problems.push(`${id}: bad answer ${q.answer}`);
@@ -94,12 +115,16 @@ for (const q0 of Q) {
   });
 }
 
-if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+if (problems.length) continue;
 fs.mkdirSync(OUT, { recursive: true });
-const pack = { format: 'question-bank-pack', tag: TAG, name: `MedRx · USMLE Step 1 (${items.length} questions)`, images, items };
-const file = path.join(OUT, 'medrx-pack.json');
+const pack = { format: 'question-bank-pack', tag: TAG, name: `MedRx · USMLE Step 1 · Part ${P.part} (${items.length} questions)`, images, items };
+const file = path.join(OUT, P.out);
 fs.writeFileSync(file, JSON.stringify(pack));
+built += items.length;
 const by = {};
 for (const it of items) by[it.category] = (by[it.category] || 0) + 1;
-console.log(`${items.length} questions, ${Object.keys(images).length} figures → ${path.relative(process.cwd(), file)} (${(fs.statSync(file).size / 1048576).toFixed(1)} MB)`);
-console.log(Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · '));
+console.log(`Part ${P.part}: ${items.length} questions (${items[0].question_id} … ${items[items.length - 1].question_id}), ${Object.keys(images).length} figures → ${path.relative(process.cwd(), file)} (${(fs.statSync(file).size / 1048576).toFixed(1)} MB)`);
+console.log('  ' + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' · '));
+}
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+console.log(`${built} questions in all`);

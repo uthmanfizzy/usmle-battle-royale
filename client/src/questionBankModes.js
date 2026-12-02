@@ -186,8 +186,8 @@ export const QUESTION_BANK_MODES = [
     allowSkip: true,
     heroLabel: 'MedRx',
     back: { route: '/?story=1', label: 'Story Mode' },
-    // The whole PDF bank: 429 questions.
-    targetTotal: 429,
+    // Both PDF banks: Part 1 (429, MRX-001…429) + Part 2 (455, MRX-430…884).
+    targetTotal: 884,
   },
 ];
 

@@ -432,10 +432,10 @@ function shuffleQuestionOptions(options, correctLetter) {
   const opts = Array.isArray(options) ? options : [];
   // Fewer than 2 options: nothing meaningful to shuffle; return a copy unchanged.
   if (opts.length < 2) return { options: [...opts], correct: correctLetter, order: opts.map((_, i) => i) };
-  // Choices that are only figure labels ("A", "B", … pointing at a lettered
+  // Choices that are only figure labels ("A", "B", … or "1", "2", … pointing at a labelled
   // image or table) are keyed to that figure: shuffled, "C" would no longer
   // mean the figure's C. They keep their authored order.
-  if (opts.every(o => /^\s*[A-J]\s*$/.test(String(o ?? '')))) {
+  if (opts.every(o => /^\s*([A-J]|[1-9]|10)\s*$/.test(String(o ?? '')))) {
     return { options: [...opts], correct: correctLetter, order: opts.map((_, i) => i) };
   }
 
