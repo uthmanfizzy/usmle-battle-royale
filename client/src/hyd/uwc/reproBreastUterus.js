@@ -399,12 +399,14 @@ export default [
   // ── Uterus ──────────────────────────────────────────────────────────────
   {
     id: 'uwc_ob103', src: 'OB-103', chapter: 'uwc-rp-uterus', tag: 'Leiomyoma',
-    ask: 'Histology?',
-    s: 'A 40-year-old has **heavy periods with clots**. Ultrasound shows a **sharply outlined, round mass** in the **uterine wall**.',
+    ask: 'What would the marked region show on microscopy?',
+    s: 'A 48-year-old woman has **months of heavy monthly periods with large clots** and **more cramping**. Her **mother had endometrial cancer**. BMI is normal. Ultrasound shows a **uterine mass**; the hysterectomy specimen shows a **round, white, whorled mass in the wall** (arrow).',
     w: {
-      'heavy periods with clots': 'Fibroids enlarge the cavity and bleeding surface.',
-      'sharply outlined, round mass': 'Well-circumscribed, unlike adenomyosis.',
-      'uterine wall': 'An intramural or submucosal fibroid.',
+      'months of heavy monthly periods with large clots': 'Heavy regular bleeding typical of fibroids.',
+      'more cramping': 'Dysmenorrhea from a distorted uterine cavity.',
+      'mother had endometrial cancer': 'A distractor: fibroids are not endometrial cancer.',
+      'uterine mass': 'A leiomyoma is the most common uterine mass.',
+      'round, white, whorled mass in the wall': 'The gross look of a leiomyoma (fibroid).',
     },
     a: 'Whorled bundles of smooth muscle from one clone',
     wrong: {
@@ -413,8 +415,14 @@ export default [
       'Glands with cribriform architecture': 'This is endometrial carcinoma.',
       'Benign glands and stroma outside the uterus': 'This is endometriosis.',
     },
-    x: 'Leiomyomas are benign, monoclonal smooth muscle tumours with a whorled pattern. They are oestrogen-sensitive, grow in pregnancy and shrink after menopause.',
-    hy: ['Fibroids are more common in Black women; they rarely become sarcoma.'],
+    ow: {
+      A: 'Squamocolumnar atypia is cervical dysplasia.',
+      C: 'Irregular endometrial glands are endometrial hyperplasia.',
+      D: 'Serous carcinoma is an aggressive cancer, not a whorled fibroid.',
+      E: 'Hemosiderin-laden glands are endometriosis or adenomyosis.',
+    },
+    x: 'Leiomyomas are benign, monoclonal smooth muscle tumors with fibroblasts and collagen, arranged in whorled bundles. They are estrogen sensitive and cause heavy menstrual bleeding, cramping, pressure and infertility. They shrink after menopause and rarely become malignant.',
+    hy: ['Leiomyoma: monoclonal smooth muscle tumor, whorled pattern.', 'Fibroids symptoms: heavy periods, pressure, infertility.', 'Fibroids: estrogen sensitive, shrink after menopause.', 'Fibroid treatment: GnRH agonist, myomectomy, hysterectomy.'],
   },
   {
     id: 'uwc_ob040', src: 'OB-040', chapter: 'uwc-rp-uterus', tag: 'Subserosal fibroid',
@@ -765,12 +773,12 @@ export default [
   },
   {
     id: 'uwc_ob123', src: 'OB-123', chapter: 'uwc-rp-dsd', tag: 'Oocyte meiosis',
-    ask: 'Where is the oocyte arrested?',
-    s: 'At **ovulation**, the **secondary oocyte** is released. It waits **until fertilisation** to finish its second meiotic division.',
+    ask: 'At which meiotic stage was the oocyte arrested before fertilization?',
+    s: 'A 29-year-old woman with **regular 28-day cycles** has intercourse **every other day from day 8 through the LH surge**. Her **pregnancy test is now positive**.',
     w: {
-      'ovulation': 'Meiosis I has just been completed.',
-      'secondary oocyte': 'Has completed meiosis I and released the first polar body.',
-      'until fertilisation': 'Sperm entry triggers completion of meiosis II.',
+      'regular 28-day cycles': 'Ovulation around day 14 of a 28-day cycle.',
+      'every other day from day 8 through the LH surge': 'Intercourse timed to catch ovulation.',
+      'pregnancy test is now positive': 'Fertilization of the ovulated oocyte.',
     },
     a: 'Metaphase of meiosis II',
     wrong: {
@@ -779,17 +787,23 @@ export default [
       'Interphase': 'Not the arrest point.',
       'Telophase of meiosis II': 'Reached after fertilisation.',
     },
-    x: 'Primary oocytes arrest in prophase I from fetal life until ovulation. Secondary oocytes arrest in metaphase II until fertilisation.',
-    hy: ['Prophase I: pro-ovulation. Metaphase II: meet sperm.'],
+    ow: {
+      B: 'Metaphase I is passed before ovulation.',
+      C: 'Prophase I is the arrest from birth until the LH surge.',
+      D: 'Prophase II is passed quickly after meiosis I.',
+      E: 'Telophase I completes before ovulation.',
+      F: 'Telophase II happens only after fertilization.',
+    },
+    x: 'Primary oocytes arrest in prophase I from fetal life until the LH surge, when they complete meiosis I and become secondary oocytes. The secondary oocyte then arrests in metaphase II until fertilization. Sperm entry triggers completion of meiosis II and release of the second polar body.',
+    hy: ['Primary oocyte arrest: prophase I until ovulation.', 'Secondary oocyte arrest: metaphase II until fertilization.', 'Meiosis I completes: at the LH surge.', 'Meiosis II completes: at fertilization.'],
   },
   {
     id: 'uwc_ob117', src: 'OB-117', chapter: 'uwc-rp-dsd', tag: 'Early hCG',
-    ask: 'Earliest serum hCG detection after fertilisation?',
-    s: 'A couple uses an **ovulation kit** and has intercourse on the **day of the LH surge**. They ask when a **blood test** could first show pregnancy.',
+    ask: 'When is serum beta-hCG first detectable?',
+    s: 'A 34-year-old nulligravid woman with **regular 30-day cycles** times intercourse with an **ovulation predictor kit**. She wants to know when a pregnancy would first show in her blood.',
     w: {
-      'ovulation kit': 'Detects the LH surge in urine.',
-      'day of the LH surge': 'Ovulation follows within about 36 hours.',
-      'blood test': 'Serum hCG is more sensitive than urine.',
+      'regular 30-day cycles': 'Ovulation about 14 days before the next period.',
+      'ovulation predictor kit': 'Detects the LH surge that precedes ovulation.',
     },
     a: 'About 8 days after fertilisation',
     wrong: {
@@ -798,8 +812,14 @@ export default [
       '21 days': 'Far later than necessary.',
       '6 weeks': 'Far too late.',
     },
-    x: 'The blastocyst implants about 6 days after fertilisation; syncytiotrophoblast then secretes hCG, detectable in serum around day 8.',
-    hy: ['hCG keeps the corpus luteum alive until the placenta makes progesterone.'],
+    ow: {
+      A: 'No hCG is made at fertilization.',
+      B: 'The zygote is still in the tube and makes no hCG.',
+      D: 'By 14 days a urine test is often positive; serum is earlier.',
+      E: 'At 3 days the embryo is still a morula in the tube.',
+    },
+    x: 'After fertilization in the ampulla, the embryo reaches the uterus as a blastocyst and implants about 6 days later. The syncytiotrophoblast then secretes hCG, which becomes detectable in serum about 8 days after fertilization. hCG keeps the corpus luteum making progesterone.',
+    hy: ['Implantation: about 6 days after fertilization.', 'Serum hCG detectable: about 8 days after fertilization.', 'hCG source: syncytiotrophoblast.', 'hCG role: maintains the corpus luteum.'],
   },
   {
     id: 'uwc_ob134', src: 'OB-134', chapter: 'uwc-rp-dsd', tag: 'Implantation',
