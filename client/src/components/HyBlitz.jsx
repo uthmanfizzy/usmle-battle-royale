@@ -43,6 +43,11 @@ import './HyBlitzFx.css';
 
 const typing = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type !== 'checkbox') || el.isContentEditable);
 
+// The host's "Skip cards done today" choice, remembered in this browser.
+const SKIP_KEY = 'mv_hyb_skip_today';
+const readSkip = () => { try { return localStorage.getItem(SKIP_KEY) === '1'; } catch { return false; } };
+const writeSkip = (on) => { try { localStorage.setItem(SKIP_KEY, on ? '1' : '0'); } catch { /* private mode */ } };
+
 const GRADE = {
   right: { label: 'Got it', icon: '✓', key: '1' },
   close: { label: 'Close', icon: '~', key: '2' },
@@ -128,7 +133,7 @@ export default function HyBlitz() {
   const host = async () => {
     if (!name.trim()) return setError('Enter your name first.');
     rememberName();
-    const r = await emitAck('hyb:create', { step, source: sourceId, deck: deckId, name });
+    const r = await emitAck('hyb:create', { step, source: sourceId, deck: deckId, name, skipToday: readSkip() });
     if (!r.ok) setError(r.error || 'Could not open a lobby.');
   };
 
@@ -331,8 +336,18 @@ function Lobby({ s, onLeave }) {
           <span>Questions</span>
           <div className="hb-seg">
             {[10, 20, 30, 0].map(n => (
-              <button key={n} className={s.settings.count === n ? 'is-on' : ''} disabled={!isHost} onClick={() => set({ count: n })}>{n || `All ${s.settings.pool === 'review' ? s.answerer?.review || 0 : s.deck.count}`}</button>
+              <button key={n} className={s.settings.count === n ? 'is-on' : ''} disabled={!isHost} onClick={() => set({ count: n })}>{n || `All ${Math.max(0, (s.settings.pool === 'review' ? s.answerer?.review || 0 : s.deck.count) - (s.settings.skipToday && s.settings.pool !== 'review' ? s.doneToday || 0 : 0))}`}</button>
             ))}
+          </div>
+        </div>
+        <div className="hb-setting">
+          <span>
+            Skip cards done today
+            {s.doneToday > 0 && <small className="hb-setting-note"> {s.doneToday} done today{many ? ' by these players or this lobby' : ''}</small>}
+          </span>
+          <div className="hb-seg">
+            <button className={s.settings.skipToday ? 'is-on' : ''} disabled={!isHost} onClick={() => { writeSkip(true); set({ skipToday: true }); }}>Skip</button>
+            <button className={!s.settings.skipToday ? 'is-on' : ''} disabled={!isHost} onClick={() => { writeSkip(false); set({ skipToday: false }); }}>Include</button>
           </div>
         </div>
         <div className="hb-setting">

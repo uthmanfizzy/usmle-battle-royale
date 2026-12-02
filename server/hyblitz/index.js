@@ -227,12 +227,40 @@ function reviewIndexes(room) {
   return DECKS[room.deck].rows.map((r, i) => (REVIEW.has(p.get(r.id)?.last_grade) ? i : -1)).filter(i => i >= 0);
 }
 
+/** A local calendar day number for a timestamp, in a player's time zone (getTimezoneOffset minutes). */
+const localDay = (ms, tz) => Math.floor((ms - (Number.isFinite(tz) ? tz : 0) * 60000) / 86400000);
+
+/**
+ * Cards "done today": rated today for any answerer in the lobby (their saved
+ * progress, in their own time zone), or dealt in an earlier game in this
+ * lobby today (covers players who are not signed in). Returns a Set of
+ * deck row indexes.
+ */
+function doneTodayIndexes(room) {
+  const rows = DECKS[room.deck].rows;
+  const ids = new Set();
+  const now = Date.now();
+  for (const pl of room.players) {
+    if (!pl.progress) continue;
+    const today = localDay(now, pl.tz);
+    for (const [id, row] of pl.progress) {
+      const t = Date.parse(row.updated_at || '');
+      if (Number.isFinite(t) && localDay(t, pl.tz) === today) ids.add(id);
+    }
+  }
+  const hostToday = localDay(now, room.hostTz);
+  for (const [id, t] of room.dealt || []) if (localDay(t, room.hostTz) === hostToday) ids.add(id);
+  const out = new Set();
+  rows.forEach((r, i) => { if (ids.has(r.id)) out.add(i); });
+  return out;
+}
+
 async function loadProgress(userId, deck) {
   const map = new Map();
   if (!ctx.db || !userId) return map;
   try {
     const { data, error } = await ctx.db.from('hy_blitz_progress')
-      .select('card_id, last_grade, seen, got_it, close, missed').eq('user_id', userId).eq('deck', deck).limit(5000);
+      .select('card_id, last_grade, seen, got_it, close, missed, updated_at').eq('user_id', userId).eq('deck', deck).limit(5000);
     if (error) warnOnce('progress-read', `[hy-blitz] progress not loaded (run hy-blitz-migration.sql?): ${error.message}`);
     for (const r of data || []) map.set(r.card_id, r);
   } catch (e) { warnOnce('progress-read', `[hy-blitz] progress load failed: ${e.message}`); }
@@ -300,6 +328,7 @@ function view(room, forHost, pl) {
     deck: { id: room.deck, name: DECKS[room.deck].name, icon: DECKS[room.deck].icon, count: DECKS[room.deck].rows.length },
     sourceName: room.sourceName, step: room.step,
     settings: { ...room.settings },
+    doneToday: room.phase === 'lobby' ? doneTodayIndexes(room).size : undefined,
     answerer: room.players.length > 1 ? { signedIn: false, many: true } : standing(room, forHost ? g : pl),
     total: room.order.length, index: room.i, rated: room.done,
     score: room.players.length > 1 || isBuzzer(room) ? (pl ? scoreOf(room, pl.pid) : 0) : scoreOf(room, null),
@@ -417,9 +446,16 @@ function summarize(rows) {
   return out;
 }
 
+/** Remember that this lobby has dealt a card (for "skip cards done today"). */
+function markDealt(room, k) {
+  const r = DECKS[room.deck].rows[room.order[k]];
+  if (r) { if (!room.dealt) room.dealt = new Map(); room.dealt.set(r.id, Date.now()); }
+}
+
 /** Move to the next card, or finish. */
 function advance(room) {
   room.done = room.i + 1;
+  markDealt(room, room.i);
   room.buzz = null; room.out = new Set(); room.hint = 0;
   if (room.i + 1 >= room.order.length) { room.phase = 'done'; saveGame(room); } else { room.i += 1; room.askedAt = Date.now(); }
 }
@@ -507,8 +543,8 @@ function attach(io, opts = {}) {
       const room = {
         code: newCode(), step, source: source.id, sourceName: source.name, deck: p.deck,
         hostId: socket.id, hostName: clean(p.name, 20) || 'Host',
-        hostUserId: socket.tokenUserId || null, saved: false, startedAt: 0,
-        settings: { showQuestion: p.showQuestion !== false, count: 20, timer: 10, pool: 'all' },
+        hostUserId: socket.tokenUserId || null, hostTz: socket.tzOffset, saved: false, startedAt: 0, dealt: new Map(),
+        settings: { showQuestion: p.showQuestion !== false, count: 20, timer: 10, pool: 'all', skipToday: p.skipToday === true },
         players: [], nextPid: 1, everyone: new Map(),
         mode: 'classic', phase: 'lobby', order: [], i: 0, done: 0, log: [], askedAt: 0,
         buzz: null, out: new Set(),
@@ -527,7 +563,7 @@ function attach(io, opts = {}) {
       if (room.phase !== 'lobby') return ack(cb, { ok: false, error: 'That game has already started. Ask the host to open the lobby again.' });
       if (room.players.length >= MAX_PLAYERS) return ack(cb, { ok: false, error: `That lobby is full (${MAX_PLAYERS} players).` });
       leave(io, socket);
-      const pl = { id: socket.id, pid: room.nextPid++, name: clean(p.name, 20) || 'Friend', userId: socket.tokenUserId || null, progress: null };
+      const pl = { id: socket.id, pid: room.nextPid++, name: clean(p.name, 20) || 'Friend', userId: socket.tokenUserId || null, tz: socket.tzOffset, progress: null };
       room.players.push(pl);
       if (room.players.length > 1) room.settings.pool = 'all'; // the review pile is one answerer's
       socket.data.hybCode = room.code;
@@ -550,6 +586,7 @@ function attach(io, opts = {}) {
       if (room.phase === 'lobby') {
         if (COUNTS.includes(p.count)) room.settings.count = p.count;
         if (TIMERS.includes(p.timer)) room.settings.timer = p.timer;
+        if (typeof p.skipToday === 'boolean') room.settings.skipToday = p.skipToday;
         if (POOLS.includes(p.pool) && (p.pool === 'all' || room.players.length === 1)) room.settings.pool = p.pool;
       }
       broadcast(io, room);
@@ -560,8 +597,13 @@ function attach(io, opts = {}) {
       if (!room.players.length) return ack(cb, { ok: false, error: 'Wait for a friend to join.' });
       const n = DECKS[room.deck].rows.length;
       const review = room.settings.pool === 'review' && room.players.length === 1;
-      const pool = review ? reviewIndexes(room) : [...Array(n).keys()];
+      let pool = review ? reviewIndexes(room) : [...Array(n).keys()];
       if (!pool.length) return ack(cb, { ok: false, error: `${first(room).name} has nothing to review in this deck yet.` });
+      if (room.settings.skipToday) {
+        const done = doneTodayIndexes(room);
+        pool = pool.filter(i => !done.has(i));
+        if (!pool.length) return ack(cb, { ok: false, error: 'Every card here was already done today. Turn off "Skip cards done today" to play them again.' });
+      }
       const take = room.settings.count ? Math.min(room.settings.count, pool.length) : pool.length;
       room.order = shuffle(pool).slice(0, take);
       room.mode = room.players.length >= 2 ? 'buzzer' : 'classic';
@@ -676,6 +718,7 @@ function attach(io, opts = {}) {
     socket.on('hyb:end', () => {
       const room = hostRoom(); if (!room || room.phase !== 'play') return;
       room.done = room.i + (room.log.some(e => e.k === room.i) ? 1 : 0);
+      if (room.done > room.i) markDealt(room, room.i);
       room.phase = 'done';
       saveGame(room);
       broadcast(io, room);
