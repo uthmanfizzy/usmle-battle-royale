@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { getToken, fetchMe, getCachedUser, authFetch } from '../auth';
 import SoloGame from './SoloGame';
+import { QuestionIssuesBadge } from './QuestionIssues';
 import { useStudyActivity } from '../studyPresence';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
 import { JOURNEY_SUBJECTS } from '../journeySubjects';
@@ -711,6 +712,8 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
         // message there instead — a review never touches either number).
         uwaRemainingToday={remainingToday}
         uwaCompletionLabel={plannedRemaining > 0 ? formatDate(completionDate) : null}
+        // MW Original: "Report & skip" for a faulty question.
+        reportBank={mode.id === 'uworld_adventure' ? 'mw_original' : null}
       />
     );
   }
@@ -866,6 +869,11 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
                 </span>
               </div>
             </div>
+          )}
+
+          {/* Admin only (renders nothing for anyone else): reported questions. */}
+          {mode.id === 'uworld_adventure' && (
+            <div className="qi-badge-row"><QuestionIssuesBadge bank="mw_original" /></div>
           )}
         </div>
       </header>

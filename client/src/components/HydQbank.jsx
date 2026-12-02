@@ -37,6 +37,7 @@ import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
+import { ReportIssueDialog, QuestionIssuesBadge } from './QuestionIssues';
 import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
 
 /**
@@ -161,6 +162,7 @@ export const BANKS = {
   // own colours (subjectTheme).
   uwc: {
     mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
+    reportBank: 'mw_concise', // "Report & skip" on a faulty case (QuestionIssues)
     extras: true, // display settings + the UW Original side panel (UwcExtras)
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
@@ -188,6 +190,21 @@ export const BANKS = {
   },
 };
 const answerSOf = (bank) => bank.answerS || 40;
+// Admin list of reported MW Concise cases: "Nephrology · Acid–base" beside an id.
+let caseLabels = null;
+function describeCase(id) {
+  if (!caseLabels) {
+    caseLabels = new Map();
+    const b = BANKS.uwc;
+    for (const subj of b.subjects) {
+      for (const c of b.data[subj.id]?.cases || []) {
+        const ch = CHAPTERS.find(x => x.id === c.chapter);
+        caseLabels.set(String(c.id), [subj.name, ch?.name].filter(Boolean).join(' · '));
+      }
+    }
+  }
+  return caseLabels.get(String(id)) || null;
+}
 // The setup blurb with the student's own clock lengths (MW Concise settings).
 function timedBlurb(text, answerS, readS) {
   let t = String(text || '');
@@ -404,6 +421,8 @@ function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel,
           <span><b>{seen.size}</b> done today</span>
           <span>{answerS === 0 ? <><b>No</b> clock</> : <><b>{answerS ?? answerSOf(bank)}s</b> per question</>}</span>
         </div>
+        {/* Admin only (renders nothing for anyone else): reported cases. */}
+        {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
       </header>
 
       {clinic && bank === BANKS.diseases && cfg.subject === 'biochem' && (
@@ -888,7 +907,7 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   );
 }
 
-function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null }) {
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport }) {
   const q = cardOf(c);
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
@@ -1151,6 +1170,12 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             {hlOk && marks.length > 0 && (
               <button type="button" className="uwc-mark-clear" onClick={() => setMarks([])} title="Remove all your marks">Clear marks</button>
             )}
+            {onReport && (
+              <button type="button" className="qi-trigger is-dark" onClick={() => { onReport(done); S.tap(); }} disabled={paused}
+                title={done ? 'Report a problem with this case' : 'Faulty case (missing image, cut-off text…)? Report it and skip it — not scored'}>
+                ⚠ {done ? 'Report' : 'Report & skip'}
+              </button>
+            )}
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
           {/* MW Concise: the case's own lab values, as a table. */}
@@ -1405,6 +1430,10 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const extras = !!bank.extras;
   const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // "Report & skip": the case being reported while the dialog is open (holds
+  // the clock), and a short note once it is sent.
+  const [reportC, setReportC] = useState(null);   // { c, skipping }
+  const [reportNote, setReportNote] = useState('');
   const openSettings = extras ? () => { setSettingsOpen(true); S.tap(); } : undefined;
   const SPLIT_NEXT = { stacked: 'q-left', 'q-left': 'exp-left', 'exp-left': 'stacked' };
   const cycleLayout = extras ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); S.tap(); } : undefined;
@@ -1508,7 +1537,8 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             onSettings={openSettings}
             onLayout={cycleLayout}
             layout={uwcPrefs.split}
-            hold={settingsOpen}
+            hold={settingsOpen || !!reportC}
+            onReport={bank.reportBank ? (answered) => setReportC({ c: queue[index], skipping: !answered }) : undefined}
             tools={extras ? {
               confidence: uwcPrefs.confidence, labFlags: uwcPrefs.labFlags, labRanges: uwcPrefs.labRanges, setPref: setUwcPref,
               answerS: uwcPrefs.answerS, readS: uwcPrefs.readS, recallCards: uwcPrefs.recallCards,
@@ -1518,6 +1548,25 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
         )}
         {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}
       </div>
+      {reportC && (
+        <ReportIssueDialog
+          bank={bank.reportBank}
+          questionId={reportC.c.id}
+          subject={SUBJECT_NAME[subject] || subject || null}
+          snippet={cardOf(reportC.c)?.s || reportC.c.hint || ''}
+          skipping={reportC.skipping}
+          onCancel={() => setReportC(null)}
+          onSent={() => {
+            const { skipping } = reportC;
+            setReportC(null);
+            // Skipped, not answered: not scored, not marked seen, no streak change.
+            if (skipping) next();
+            setReportNote(skipping ? 'Reported — skipped, not scored' : 'Reported — thanks, an admin will review it');
+            setTimeout(() => setReportNote(''), 2200);
+          }}
+        />
+      )}
+      {reportNote && <div className="qi-toast" role="status">⚠ {reportNote}</div>}
       {extras && settingsOpen && <UwcSettings prefs={uwcPrefs} setPref={setUwcPref} reset={resetUwcPrefs} onClose={() => setSettingsOpen(false)} />}
     </div>
   );

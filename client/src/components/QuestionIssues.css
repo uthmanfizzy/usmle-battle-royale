@@ -1,0 +1,112 @@
+/* Faulty-question reports (QuestionIssues.jsx): the report dialog and the
+   admin "N questions need reviewing" badge + list. Self-contained colours, as
+   it sits on both the MW Original exam skin and the MW Concise themes. */
+
+.qi-backdrop {
+  position: fixed; inset: 0; z-index: 10050;
+  background: rgba(8, 12, 22, 0.62);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.qi-dialog {
+  width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  background: #141b2b; color: #e8edf7;
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  padding: 18px 18px 16px;
+  font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  text-align: left;
+}
+.qi-dialog--wide { width: min(760px, 100%); }
+.qi-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: #fff; }
+.qi-sub { margin: 0 0 12px; color: #a9b4c9; font-size: 13px; }
+.qi-id { color: #6f7c95; }
+.qi-reasons { display: grid; gap: 6px; margin-bottom: 10px; }
+.qi-reason {
+  text-align: left; cursor: pointer;
+  background: rgba(255, 255, 255, 0.04); color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9px;
+  padding: 8px 10px; font: inherit;
+}
+.qi-reason:hover { background: rgba(255, 255, 255, 0.08); }
+.qi-reason.is-on { border-color: #f5a524; background: rgba(245, 165, 36, 0.14); color: #fff; }
+.qi-note {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  background: rgba(0, 0, 0, 0.25); color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 9px;
+  padding: 8px 10px; font: inherit;
+}
+.qi-err { color: #fca5a5; margin: 8px 0 0; font-size: 13px; }
+.qi-warn { color: #fcd34d; background: rgba(252, 211, 77, 0.08); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.qi-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.qi-btn {
+  cursor: pointer; border-radius: 9px; padding: 8px 14px; font: inherit; font-weight: 600;
+  border: 1px solid transparent;
+}
+.qi-btn--pri { background: #f5a524; color: #1b1300; }
+.qi-btn--pri:disabled { opacity: 0.45; cursor: not-allowed; }
+.qi-btn--ghost { background: transparent; color: #cbd5e1; border-color: rgba(255, 255, 255, 0.18); }
+.qi-btn--sm { padding: 5px 10px; font-size: 13px; }
+
+/* The trigger buttons inside each game. */
+.qi-trigger {
+  cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px;
+  border-radius: 8px; padding: 4px 10px;
+  background: rgba(245, 165, 36, 0.12); color: #b45309;
+  border: 1px solid rgba(245, 165, 36, 0.45);
+}
+.qi-trigger:hover { background: rgba(245, 165, 36, 0.22); }
+.qi-trigger:disabled { opacity: 0.5; cursor: default; }
+.qi-trigger.is-dark { color: #fbbf24; }
+
+/* Admin badge on the bank page. */
+.qi-badge {
+  cursor: pointer; font: 600 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 7px 12px;
+  background: rgba(34, 197, 94, 0.12); color: #15803d;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+.qi-badge.is-alert { background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.5); }
+.qi-badge-tag {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 2px 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.12); opacity: 0.8;
+}
+.qi-badge-row { display: flex; justify-content: center; margin: 10px 0; }
+
+/* Admin list. */
+.qi-list-head { display: flex; align-items: center; gap: 10px; }
+.qi-list-head .qi-title { flex: 1; }
+.qi-close { background: none; border: 0; color: #a9b4c9; font-size: 18px; cursor: pointer; }
+.qi-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.qi-tab {
+  cursor: pointer; font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px;
+  background: transparent; color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.qi-tab.is-on { background: #f5a524; color: #1b1300; border-color: #f5a524; }
+.qi-empty { color: #a9b4c9; }
+.qi-list { display: grid; gap: 10px; }
+.qi-item { border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 11px; padding: 10px 12px; }
+.qi-item.is-fixed { opacity: 0.6; }
+.qi-item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.qi-item-id { font-weight: 700; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.qi-item-sub { color: #a9b4c9; font-size: 13px; }
+.qi-item-count { color: #f87171; font-weight: 700; font-size: 12px; }
+.qi-spacer { flex: 1; }
+.qi-snippet { margin: 6px 0; color: #cbd5e1; font-size: 13px; }
+.qi-reports { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.qi-reports li.is-fixed { text-decoration: line-through; opacity: 0.7; }
+.qi-meta { color: #6f7c95; }
+
+/* Confirmation after a report (MW Concise; MW Original uses its own toast). */
+.qi-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 10040;
+  background: #141b2b; color: #fde68a; border: 1px solid rgba(245, 165, 36, 0.5);
+  border-radius: 999px; padding: 8px 16px; font: 600 14px/1.3 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* On MW Original's dark hero. */
+.uwa-hero .qi-badge { color: #bbf7d0; background: rgba(34, 197, 94, 0.22); }
+.uwa-hero .qi-badge.is-alert { color: #fee2e2; background: rgba(239, 68, 68, 0.32); border-color: rgba(252, 165, 165, 0.7); }

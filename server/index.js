@@ -5629,6 +5629,11 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
   try {
     const out  = [];
     const PAGE = 200;
+    // MW Original: questions this player reported as faulty stay out of their
+    // sets until an admin marks them fixed.
+    const reported = modeTagFrom(req) === 'uworld_adventure'
+      ? await openIssueIdsFor(req.userId, 'mw_original').catch(() => new Set())
+      : new Set();
     for (let page = 0; out.length < limit; page++) {
       let q = supabase
         .from('questions')
@@ -5661,6 +5666,7 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
       const seen = new Set((seenRows || []).map((s) => s.question_id));
       for (const row of data) {
         if (seen.has(row.id)) continue;
+        if (reported.has(row.question_id)) continue;   // reported as faulty, not fixed yet
         out.push(fromDb(row));
         if (out.length >= limit) break;
       }
@@ -6827,6 +6833,105 @@ app.get('/api/me/permissions', async (req, res) => {
   // presenting as "the highlighter just does not work for me".
   res.json({ moderator: mod.ok, via: mod.via || null, reason: mod.reason || null });
 });
+
+// ── Faulty-question reports (MW Original + MW Concise) ───────────────────────
+// A student who hits a broken question (a missing picture, cut-off text, no
+// answer that fits) presses "Report & skip": the question is skipped without
+// being scored and one row lands in question_issues
+// (question-issues-migration.sql). An admin sees on each bank's own page how
+// many questions need reviewing, and marks them fixed there. Until the table
+// exists, reports since the last restart are kept in memory so nothing is lost
+// to a missing migration on a single server.
+const QUESTION_ISSUE_BANKS = { mw_original: 'MW Original', mw_concise: 'MW Concise' };
+const QUESTION_ISSUE_REASONS = {
+  missing_image: 'Image missing or not loading',
+  wrong_image:   'Image does not match the question',
+  broken_text:   'Text cut off, garbled or missing',
+  bad_choices:   'Answer choices missing or broken',
+  wrong_answer:  'No choice fits / marked answer is wrong',
+  other:         'Something else',
+};
+const recentQuestionIssues = [];   // in-memory fallback, newest first
+let questionIssuesWarned = false;
+function questionIssuesWarn(msg) {
+  if (questionIssuesWarned) return;
+  questionIssuesWarned = true;
+  console.warn(`[question-issues] ${msg} — run question-issues-migration.sql`);
+}
+const clip = (s, n) => (s == null ? null : String(s).slice(0, n));
+
+// Anyone may report (a guest too); the reporter's id is recorded when known.
+app.post('/api/question-issues', optionalAuth, async (req, res) => {
+  const b = req.body || {};
+  const bank = String(b.bank || '');
+  const questionId = clip(b.question_id, 200);
+  if (!QUESTION_ISSUE_BANKS[bank] || !questionId) return res.status(400).json({ error: 'Which question?' });
+  const row = {
+    bank,
+    question_id: questionId,
+    subject: clip(b.subject, 100),
+    reason: QUESTION_ISSUE_REASONS[b.reason] ? b.reason : 'other',
+    note: clip(b.note, 1000) || null,
+    snippet: clip(b.snippet, 400) || null,
+    user_id: req.userId || null,
+    user_name: clip(b.user_name, 80) || null,
+  };
+  if (supabase) {
+    const { error } = await supabase.from('question_issues').insert(row);
+    if (!error) return res.json({ ok: true, stored: true });
+    questionIssuesWarn(error.message);
+  }
+  recentQuestionIssues.unshift({ ...row, id: `mem-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, created_at: new Date().toISOString(), resolved: false });
+  if (recentQuestionIssues.length > 1000) recentQuestionIssues.length = 1000;
+  res.json({ ok: true, stored: false });
+});
+
+// Admin (owner password or a moderator account): the reports for one bank,
+// open ones first, and how many distinct questions are waiting.
+app.get('/api/question-issues', moderatorAuth, async (req, res) => {
+  const bank = String(req.query.bank || '');
+  if (!QUESTION_ISSUE_BANKS[bank]) return res.status(400).json({ error: 'Unknown bank.' });
+  let issues = null;
+  let stored = false;
+  if (supabase) {
+    const { data, error } = await supabase.from('question_issues').select('*').eq('bank', bank)
+      .order('resolved', { ascending: true }).order('created_at', { ascending: false }).limit(1000);
+    if (!error) { issues = data || []; stored = true; }
+    else questionIssuesWarn(error.message);
+  }
+  if (!issues) issues = recentQuestionIssues.filter(i => i.bank === bank);
+  const openQuestions = new Set(issues.filter(i => !i.resolved).map(i => i.question_id)).size;
+  res.json({ issues, openQuestions, reasons: QUESTION_ISSUE_REASONS, stored });
+});
+
+// Mark every open report on one question fixed (or reopen one report).
+app.post('/api/question-issues/resolve', moderatorAuth, async (req, res) => {
+  const bank = String(req.body?.bank || '');
+  const questionId = clip(req.body?.question_id, 200);
+  const resolved = req.body?.resolved !== false;
+  if (!QUESTION_ISSUE_BANKS[bank] || !questionId) return res.status(400).json({ error: 'Which question?' });
+  for (const i of recentQuestionIssues) if (i.bank === bank && i.question_id === questionId) i.resolved = resolved;
+  if (supabase) {
+    const { error } = await supabase.from('question_issues')
+      .update({ resolved, resolved_at: resolved ? new Date().toISOString() : null })
+      .eq('bank', bank).eq('question_id', questionId);
+    if (error) questionIssuesWarn(error.message);
+  }
+  res.json({ ok: true });
+});
+
+// The question ids this user has reported and are not fixed yet, so a set
+// does not hand the same broken question straight back to them.
+async function openIssueIdsFor(userId, bank) {
+  const ids = new Set();
+  for (const i of recentQuestionIssues) if (i.bank === bank && i.user_id === userId && !i.resolved) ids.add(i.question_id);
+  if (supabase && userId) {
+    const { data, error } = await supabase.from('question_issues').select('question_id')
+      .eq('bank', bank).eq('user_id', userId).eq('resolved', false).limit(2000);
+    if (!error) for (const r of data || []) ids.add(r.question_id);
+  }
+  return ids;
+}
 
 // ── Review queue + role management (OWNER ONLY — the admin password) ──────────
 // Deliberately adminAuth, not moderatorFrom: a moderator can take a question out

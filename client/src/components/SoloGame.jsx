@@ -46,6 +46,7 @@ const optionImageIndex = (field) => {
   return m ? Number.parseInt(m[1], 10) : null;
 };
 import { SERVER_URL } from '../serverUrl';
+import { ReportIssueDialog } from './QuestionIssues';
 
 // Self-assessment buckets shown below the explanation on every UWorld
 // Adventure question — same five categories and exact value strings as HY
@@ -377,7 +378,7 @@ function DevImageSlot({ field, label, qid, armed, busy, message, currentUrl, onA
   );
 }
 
-export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, uworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false }) {
+export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, uworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
   // Questions that cannot be left until they are rated: the exam skin always,
   // and the First Aid Journey in free practice.
   const mustRate = uworldSkin || (isJourney && journeyMustRate);
@@ -511,6 +512,9 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Royale uses GameRoom not SoloGame). Freezes the countdown + covers the question.
   const canPause = isJourney || !!topicId || !!questionsUrl || !!providedQuestions;
   const [isPaused, setIsPaused] = useState(false);
+  // "Report & skip" (MW Original): the question being reported, while the
+  // dialog is open. Holds the question clock like a pause does.
+  const [reportQ, setReportQ] = useState(null);   // { id, subject, snippet, skipping }
   const [selected, setSelected] = useState(null);
   const [revealed, setRevealed] = useState(false);
   const [bonusPoints, setBonusPoints] = useState(0);
@@ -1144,7 +1148,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     || peekIdx !== null;
   // The question countdown's interval skips ticks while this is true, so a
   // picture hold freezes it exactly like the pause button (without the cover).
-  pausedRef.current = isPaused || devImgHolding;
+  pausedRef.current = isPaused || devImgHolding || !!reportQ;
   const [devImgMsg,   setDevImgMsg]   = useState(null);        // { field, kind: 'ok'|'err', text }
   // Every picture this explanation carries, in reading order: [{ url, pos }].
   // `pos` is where one sits in the explanation — 0 (the default) above the
@@ -2168,7 +2172,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   const canSkip = uworldSkin && !!examTheme?.allowSkip;
   const skippedCountRef = useRef(0);
   const [skipNote, setSkipNote] = useState('');
-  const handleSkipQuestion = useCallback(() => {
+  const handleSkipQuestion = useCallback((note) => {
     // Only from the question itself. Once the explanation is up the question
     // has been answered and there is nothing left to skip past.
     if (revealedRef.current || gameOver) return;
@@ -2179,7 +2183,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     postStudyTimeRef.current();
     skippedCountRef.current += 1;
     if (rfModeRef.current) rapidSfx.whoosh();
-    setSkipNote('Skipped — it will come round again');
+    setSkipNote(typeof note === 'string' ? note : 'Skipped — it will come round again');
     setTimeout(() => setSkipNote(''), 2000);
 
     const nextIdx = qIdxRef.current + 1;
@@ -3101,6 +3105,23 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
           a skip from an accidental answer. Shares the undo toast's placement,
           which is already clear of the error toast below it. */}
       {skipNote && <div className="sg-undo-toast" role="status">⏭ {skipNote}</div>}
+      {reportQ && (
+        <ReportIssueDialog
+          bank={reportBank}
+          questionId={reportQ.id}
+          subject={reportQ.subject}
+          snippet={reportQ.snippet}
+          // Skip only if the question it was opened on is still unanswered.
+          skipping={reportQ.skipping && !revealedRef.current}
+          onCancel={() => setReportQ(null)}
+          onSent={() => {
+            const skip = reportQ.skipping && !revealedRef.current;
+            setReportQ(null);
+            if (skip) handleSkipQuestion('Reported — skipped, not scored');
+            else { setSkipNote('Reported — thanks, an admin will review it'); setTimeout(() => setSkipNote(''), 2000); }
+          }}
+        />
+      )}
       {!study && (
         <div className="solo-topbar">
           {levelLabel && <span className="topbar-level-label">{levelLabel}</span>}
@@ -3381,6 +3402,21 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                 >
                   <span className="uw-mark-flag" aria-hidden="true">⚑</span>
                   Mark
+                </button>
+              )}
+              {uworldSkin && reportBank && q?.id && (
+                <button
+                  type="button"
+                  className="uw-mark qi-trigger"
+                  onClick={() => setReportQ({
+                    id: q.id,
+                    subject: q.subject || subject || null,
+                    snippet: String(q.question || '').replace(/<[^>]+>/g, ' '),
+                    skipping: !revealed,
+                  })}
+                  title={revealed ? 'Report a problem with this question' : 'Faulty question (missing image, cut-off text…)? Report it and skip it — not scored'}
+                >
+                  ⚠ {revealed ? 'Report' : 'Report & skip'}
                 </button>
               )}
             </div>
