@@ -823,12 +823,11 @@ export default [
   },
   {
     id: 'uwc_ob134', src: 'OB-134', chapter: 'uwc-rp-dsd', tag: 'Implantation',
-    ask: 'What happens just before hCG enters the maternal blood?',
-    s: 'About **a week after fertilisation**, the **blastocyst** attaches to the endometrium, and **hCG first reaches the mother\'s blood**.',
+    ask: 'Which process comes immediately before hCG enters her blood?',
+    s: 'A 33-year-old nulligravid woman with **regular 30-day cycles** asks about early pregnancy. She wants to know **what step comes just before hCG is released into the blood**.',
     w: {
-      'a week after fertilisation': 'The time when implantation takes place.',
-      'blastocyst': 'Has an inner cell mass and an outer trophoblast.',
-      "hCG first reaches the mother's blood": 'Needs access to maternal vessels.',
+      'regular 30-day cycles': 'Regular ovulatory cycles, so normal early pregnancy steps apply.',
+      'what step comes just before hCG is released into the blood': 'hCG reaches maternal blood once the embryo implants.',
     },
     a: 'Syncytiotrophoblast invading the endometrium',
     wrong: {
@@ -837,7 +836,13 @@ export default [
       'First heartbeat': 'Around week 5-6.',
       'Corpus luteum formation': 'Happens at ovulation.',
     },
-    x: 'Syncytiotrophoblast invades the endometrium, erodes maternal vessels and secretes hCG into the blood. Cytotrophoblast forms the inner layer.',
-    hy: ['Syncytiotrophoblast makes hCG and lacks MHC I, avoiding maternal attack.'],
+    ow: {
+      A: 'Cytotrophoblast forms earlier and does not reach maternal blood.',
+      C: 'The morula is in the tube and makes no hCG.',
+      D: 'Fertilization happens about a week before hCG appears.',
+      E: 'The zygote forms at fertilization, well before implantation.',
+    },
+    x: 'About 6 days after fertilization, the blastocyst implants. The syncytiotrophoblast invades the endometrium, eroding maternal vessels, and secretes hCG directly into maternal blood, where it is detectable about 8 days after fertilization. The cytotrophoblast is the inner, dividing layer that feeds the syncytiotrophoblast.',
+    hy: ['hCG source: syncytiotrophoblast.', 'hCG enters blood after: syncytiotrophoblast invasion at implantation.', 'Implantation: about day 6 after fertilization.', 'Cytotrophoblast: inner dividing layer.'],
   },
 ];

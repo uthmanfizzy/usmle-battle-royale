@@ -917,13 +917,14 @@ export default [
   },
   {
     id: 'uwc_ob137', src: 'OB-137', chapter: 'uwc-rp-cyc', tag: 'Methotrexate for ectopic',
-    ask: 'Mechanism of the drug?',
-    s: 'A **stable** woman has an **unruptured ectopic pregnancy** with **low hCG**. She is treated with an **injection** rather than surgery.',
+    ask: 'What is the mechanism of the preferred medical treatment?',
+    s: 'A 26-year-old woman has **2 days of pelvic pain and bleeding**. She had **cervical chlamydia 3 years ago**. There is **left adnexal tenderness**. Ultrasound shows a **2 cm left adnexal mass with a gestational and yolk sac**, **no intrauterine pregnancy and no free fluid**.',
     w: {
-      'stable': 'No signs of rupture or bleeding.',
-      'unruptured ectopic pregnancy': 'Not yet bleeding, so drugs can be used.',
-      'low hCG': 'Predicts success of medical treatment.',
-      'injection': 'A single IM dose of an antimetabolite.',
+      '2 days of pelvic pain and bleeding': 'Pain and bleeding in early pregnancy: ectopic.',
+      'cervical chlamydia 3 years ago': 'Prior infection scars the tubes, a key ectopic risk.',
+      'left adnexal tenderness': 'Tenderness over the affected tube.',
+      '2 cm left adnexal mass with a gestational and yolk sac': 'An unruptured tubal ectopic pregnancy.',
+      'no intrauterine pregnancy and no free fluid': 'Not ruptured, so medical treatment is possible.',
     },
     a: 'Inhibits dihydrofolate reductase, blocking DNA synthesis',
     wrong: {
@@ -932,17 +933,22 @@ export default [
       'Inhibits topoisomerase': 'Not methotrexate.',
       'Cross-links DNA': 'This is alkylating agents.',
     },
-    x: 'Methotrexate blocks DHFR, stopping DNA synthesis in rapidly dividing trophoblast. Follow hCG until it is negative.',
-    hy: ['Methotrexate is contraindicated with rupture, high hCG or fetal heartbeat.'],
+    ow: {
+      A: 'Progesterone blockade is mifepristone, for intrauterine pregnancy.',
+      B: 'Lowering LH does not treat an ectopic.',
+      C: 'Prostaglandin contractions are misoprostol, for uterine pregnancy.',
+      D: 'Local uterine inflammation is the copper IUD.',
+    },
+    x: 'A small, stable, unruptured ectopic pregnancy is treated with methotrexate. Methotrexate inhibits dihydrofolate reductase, blocking DNA synthesis in rapidly dividing trophoblast cells. Serial hCG levels confirm resolution. Rupture, instability or large mass requires surgery.',
+    hy: ['Ectopic medical treatment: methotrexate.', 'Methotrexate: inhibits DHFR, blocks DNA synthesis.', 'Ectopic risk: prior PID or chlamydia.', 'Ruptured or unstable ectopic: surgery.'],
   },
   {
     id: 'uwc_ob147', src: 'OB-147', chapter: 'uwc-rp-cyc', tag: 'Tranexamic acid',
-    ask: 'Mechanism?',
-    s: 'A woman has **postpartum haemorrhage** with **large clots**. Along with uterotonics, she is given **tranexamic acid**.',
+    ask: 'What is the mechanism of action of this drug?',
+    s: 'A 32-year-old woman **bleeds heavily with fist-sized clots right after placental delivery**. She is given **tranexamic acid**.',
     w: {
-      'postpartum haemorrhage': 'Bleeding over 1 L after delivery.',
-      'large clots': 'Clots form but are broken down.',
-      'tranexamic acid': 'An antifibrinolytic that protects formed clots.',
+      'bleeds heavily with fist-sized clots right after placental delivery': 'Postpartum hemorrhage, most often from uterine atony.',
+      'tranexamic acid': 'An antifibrinolytic given early in postpartum hemorrhage.',
     },
     a: 'Blocks plasminogen activation to plasmin',
     wrong: {
@@ -951,8 +957,14 @@ export default [
       'Replaces fibrinogen': 'Cryoprecipitate does this.',
       'Reverses heparin': 'Protamine does this.',
     },
-    x: 'Tranexamic acid is a lysine analogue that blocks plasminogen binding to fibrin, preventing fibrinolysis. Given early, it lowers death from postpartum bleeding.',
-    hy: ['Postpartum haemorrhage: most often uterine atony; massage and oxytocin first.'],
+    ow: {
+      A: 'Vitamin K raises dependent clotting factors.',
+      B: 'Prostaglandin contraction is misoprostol or carboprost.',
+      C: 'Desmopressin releases von Willebrand factor.',
+      D: 'Oxytocin raises calcium in uterine muscle.',
+    },
+    x: 'Tranexamic acid is a lysine analog that blocks lysine binding sites on plasminogen, preventing its conversion to plasmin and so preventing fibrin breakdown. Given within 3 hours, it lowers death from postpartum hemorrhage. Uterotonics (oxytocin, methylergonovine, carboprost, misoprostol) treat atony.',
+    hy: ['Tranexamic acid: blocks plasminogen activation, prevents fibrinolysis.', 'PPH most common cause: uterine atony.', 'PPH first drug: oxytocin.', 'Carboprost: avoid in asthma; methylergonovine: avoid in hypertension.'],
   },
 
   // ── Pelvic anatomy ──────────────────────────────────────────────────────
