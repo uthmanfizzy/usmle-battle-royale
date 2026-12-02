@@ -33,12 +33,11 @@ export default [
   },
   {
     id: 'uwc_ca103', src: 'CA-103', chapter: 'uwc-ca-phys', tag: 'Preload',
-    ask: 'Cause of the change?',
-    s: 'During surgery, the **end-diastolic corner** of the patient\'s pressure-volume loop **shifts to the right**. **Contractility and afterload are unchanged**.',
+    ask: 'What most likely caused this change?',
+    s: 'During surgery, a man\'s **LV pressure-volume loop shifts from solid to dashed** (shown): **end-diastolic volume increases and the loop widens**; other parts are unchanged.',
     w: {
-      'end-diastolic corner': 'The point that marks end-diastolic volume.',
-      'shifts to the right': 'The ventricle is filling with more blood.',
-      'Contractility and afterload are unchanged': 'Only ventricular filling has changed.',
+      'LV pressure-volume loop shifts from solid to dashed': 'Only the filling part of the loop has changed.',
+      'end-diastolic volume increases and the loop widens': 'More preload: Frank-Starling raises stroke volume.',
     },
     a: 'Infusion of IV saline',
     wrong: {
@@ -47,8 +46,14 @@ export default [
       'Haemorrhage': 'Lowers preload.',
       'Dobutamine': 'Raises contractility.',
     },
-    x: 'Fluid raises venous return and preload, moving the end-diastolic point right. By the Frank-Starling law, stroke volume rises with stretch.',
-    hy: ['Preload up: wider loop to the right, more stroke volume.'],
+    ow: {
+      A: 'Aortic clamping raises afterload: a taller, narrower loop.',
+      B: 'Blood loss lowers preload: a narrower loop shifted left.',
+      C: 'Dobutamine raises contractility: end-systolic volume falls.',
+      D: 'MI lowers contractility: end-systolic volume rises.',
+    },
+    x: 'IV fluids increase venous return and preload, moving end-diastolic volume to the right. By Frank-Starling, more stretch gives more force, so stroke volume rises with end-systolic volume unchanged: the loop widens to the right.',
+    hy: ['More preload: loop widens to the right (higher EDV).', 'More afterload: taller, narrower loop (higher ESV).', 'More contractility: ESV falls, loop widens left.', 'Frank-Starling: more stretch, more stroke volume.'],
   },
   {
     id: 'uwc_ca401', src: 'CA-401', chapter: 'uwc-ca-phys', tag: 'Frank-Starling',
@@ -90,12 +95,10 @@ export default [
   },
   {
     id: 'uwc_ca182', src: 'CA-182', chapter: 'uwc-ca-phys', tag: 'Exercise and the PV loop',
-    ask: 'Loop change in exercise?',
-    s: 'A healthy man does **moderate to heavy exercise**. **Sympathetic tone** and **venous return** both rise.',
+    ask: 'Which change is likely during exercise?',
+    s: 'LV **pressure-volume loops are recorded at rest and during moderate to heavy exercise**.',
     w: {
-      'moderate to heavy exercise': 'Cardiac output must rise several-fold.',
-      'Sympathetic tone': 'Raises contractility and heart rate.',
-      'venous return': 'Muscle pumping returns more blood to the heart.',
+      'pressure-volume loops are recorded at rest and during moderate to heavy exercise': 'Exercise raises venous return and sympathetic drive.',
     },
     a: 'Bigger end-diastolic volume and stronger contraction',
     wrong: {
@@ -104,8 +107,14 @@ export default [
       'Higher end-systolic volume': 'The ventricle empties more.',
       'Lower stroke volume': 'Stroke volume rises.',
     },
-    x: 'In exercise, venous return raises EDV and sympathetic drive lowers ESV, so stroke volume rises. At very high heart rates, filling time limits EDV.',
-    hy: ['Cardiac output rises in exercise mainly from heart rate.'],
+    ow: {
+      B: 'End-diastolic volume rises from more venous return.',
+      C: 'Afterload rises little and end-systolic volume falls.',
+      D: 'Contractility rises with sympathetic drive.',
+      E: 'End-diastolic volume rises, and contractility rises.',
+    },
+    x: 'During exercise, muscle pumping and venoconstriction increase venous return, raising end-diastolic volume (preload). Sympathetic stimulation increases contractility, so the ventricle empties more (lower end-systolic volume). The loop widens to both sides, increasing stroke volume.',
+    hy: ['Exercise PV loop: higher EDV and stronger contraction (wider loop).', 'Exercise venous return rises from: muscle pump, venoconstriction.', 'Exercise SVR: falls.', 'Exercise stroke volume: rises.'],
   },
   {
     id: 'uwc_ca010', src: 'CA-010', chapter: 'uwc-ca-phys', tag: 'Exercise haemodynamics',
@@ -196,11 +205,10 @@ export default [
   },
   {
     id: 'uwc_ca148', src: 'CA-148', chapter: 'uwc-ca-phys', tag: 'Fick principle',
-    ask: 'What else is needed?',
-    s: 'To calculate **cardiac output**, a doctor knows the **arterial and mixed venous oxygen contents**.',
+    ask: 'What is needed to calculate his cardiac output?',
+    s: 'A 54-year-old man has right and left heart catheterization for exertional dyspnea. His **cardiac output is to be calculated by the Fick method**.',
     w: {
-      'cardiac output': 'Blood flow per minute through the lungs and body.',
-      'arterial and mixed venous oxygen contents': 'Their difference is the oxygen taken up per litre.',
+      'cardiac output is to be calculated by the Fick method': 'Fick: oxygen consumption divided by the arteriovenous oxygen difference.',
     },
     a: 'Whole-body oxygen consumption',
     wrong: {
@@ -209,8 +217,14 @@ export default [
       'Blood pressure': 'Not needed.',
       'Ejection fraction': 'Not needed.',
     },
-    x: 'Fick principle: cardiac output = oxygen consumption / (arterial O2 content - venous O2 content).',
-    hy: ['Fick: CO = VO2 / (CaO2 - CvO2).'],
+    ow: {
+      A: 'The AV oxygen difference comes from the catheter blood samples.',
+      C: 'Hemoglobin binding capacity is known (1.34 mL O2/g).',
+      D: 'Saturation is measured in the catheter samples.',
+      E: 'The respiratory quotient is not part of the Fick equation.',
+    },
+    x: 'The Fick principle: cardiac output = oxygen consumption / (arterial O2 content - mixed venous O2 content). Catheterization gives arterial and mixed venous (pulmonary artery) samples to calculate the AV difference; oxygen consumption must be measured separately (by spirometry) or estimated.',
+    hy: ['Fick cardiac output: VO2 divided by (arterial minus venous O2 content).', 'Mixed venous sample site: pulmonary artery.', 'O2 content: 1.34 times Hb times saturation, plus dissolved O2.', 'Normal VO2: about 250 mL/min.'],
   },
   {
     id: 'uwc_ca691', src: 'CA-691', chapter: 'uwc-ca-phys', tag: 'Ejection fraction',
@@ -316,14 +330,13 @@ export default [
   },
   {
     id: 'uwc_ca100', src: 'CA-100', chapter: 'uwc-ca-phys', tag: 'Normal cardiac ageing',
-    ask: 'Explanation of the findings?',
-    s: 'An **elderly heart** shows a **smaller LV cavity**, a **sigmoid-shaped septum**, more **collagen** and **brown pigment beside the nuclei**.',
+    ask: 'These changes best fit which condition?',
+    s: 'At autopsy a **78-year-old man** has a **small LV cavity and a sigmoid septum**. Microscopy shows **more collagen** and **brown perinuclear granules in myocytes**.',
     w: {
-      'elderly heart': 'Shows the normal changes of ageing.',
-      'smaller LV cavity': 'The base-to-apex length shortens.',
-      'sigmoid-shaped septum': 'The septum bulges under the aortic valve.',
-      'collagen': 'More fibrous tissue stiffens the heart.',
-      'brown pigment beside the nuclei': 'Lipofuscin, a wear-and-tear pigment.',
+      '78-year-old man': 'These are expected age-related changes.',
+      'small LV cavity and a sigmoid septum': 'An S-shaped septum and smaller cavity occur with aging.',
+      'more collagen': 'Age-related interstitial fibrosis.',
+      'brown perinuclear granules in myocytes': 'Lipofuscin: wear-and-tear pigment of aging.',
     },
     a: 'Normal ageing',
     wrong: {
@@ -332,8 +345,15 @@ export default [
       'Hypertrophic cardiomyopathy': 'Disarray of myocytes.',
       'Chagas disease': 'Inflammation and parasites.',
     },
-    x: 'Lipofuscin is an insoluble pigment from oxidised lipids in lysosomes. It marks old age and atrophy, not disease.',
-    hy: ['Lipofuscin: brown perinuclear pigment in old heart, liver and neurons.'],
+    ow: {
+      A: 'Dilated cardiomyopathy has a large cavity.',
+      B: 'Hemolysis leaves iron (hemosiderin), not lipofuscin.',
+      C: 'HCM shows myocyte disarray and asymmetric hypertrophy.',
+      D: 'Ischemic disease leaves focal scars.',
+      E: 'Long-standing hypertension causes concentric hypertrophy.',
+    },
+    x: 'Normal aging of the heart includes a smaller LV cavity, a sigmoid (S-shaped) septum, increased interstitial collagen, valve calcification and lipofuscin, a brown perinuclear pigment of oxidized lipid from lysosomal residues. Lipofuscin is harmless.',
+    hy: ['Lipofuscin: brown perinuclear wear-and-tear pigment.', 'Aging heart: smaller LV cavity, sigmoid septum, more collagen.', 'Lipofuscin comes from: oxidized lipids in lysosomes.', 'Hemosiderin: golden-brown iron pigment.'],
   },
   {
     id: 'uwc_ca438', src: 'CA-438', chapter: 'uwc-ca-phys', tag: 'Pregnancy haemodynamics',
@@ -409,13 +429,11 @@ export default [
   // ── Heart sounds and pressures ─────────────────────────────────────────
   {
     id: 'uwc_ca178', src: 'CA-178', chapter: 'uwc-ca-phys', tag: 'Fourth heart sound',
-    ask: 'Cause of the sound?',
-    s: 'A man with **long-standing hypertension** has a **low-pitched sound just before S1** at the **apex**, heard best with him **lying on his left side**.',
+    ask: 'What explains the extra heart sound?',
+    s: 'A 62-year-old man with **long-standing hypertension** has a **low-frequency sound just before S1**, best heard lying on his left side on expiration.',
     w: {
-      'long-standing hypertension': 'Causes concentric LV hypertrophy.',
-      'low-pitched sound just before S1': 'An S4, from atrial contraction.',
-      'apex': 'Left-sided sounds are best heard at the apex.',
-      'lying on his left side': 'Brings the apex close to the chest wall.',
+      'long-standing hypertension': 'Pressure load thickens and stiffens the LV.',
+      'low-frequency sound just before S1': 'An S4: atrial kick into a stiff ventricle.',
     },
     a: 'Atrial contraction into a stiff left ventricle',
     wrong: {
@@ -424,8 +442,14 @@ export default [
       'Aortic valve closure': 'Part of S2.',
       'Mitral prolapse': 'A mid-systolic click.',
     },
-    x: 'An S4 is heard when the atrium contracts against a stiff, non-compliant ventricle (hypertrophy, ischaemia). It is never heard in atrial fibrillation.',
-    hy: ['S4: stiff ventricle (LVH, HCM, ischaemia). S3: volume overload (HF, MR).'],
+    ow: {
+      A: 'Faster aortic flow causes an ejection murmur.',
+      C: 'Rapid passive filling causes an S3.',
+      D: 'Restricted aortic cusps cause a soft A2 or murmur.',
+      E: 'Systolic anterior motion causes the HCM murmur.',
+    },
+    x: 'An S4 is heard in late diastole as the atrium contracts against a stiff, non-compliant ventricle. It occurs with LV hypertrophy (hypertension, aortic stenosis, HCM) and ischemia. It needs atrial contraction, so it is absent in AF. An S3 instead reflects volume overload.',
+    hy: ['S4: atrial kick into a stiff ventricle (hypertension, LVH).', 'S4 absent in: atrial fibrillation.', 'S3: rapid filling of a volume-overloaded ventricle.', 'S3 normal in: children, athletes, pregnancy.'],
   },
   {
     id: 'uwc_ca674', src: 'CA-674', chapter: 'uwc-ca-phys', tag: 'Third heart sound',
@@ -467,12 +491,11 @@ export default [
   },
   {
     id: 'uwc_ca095', src: 'CA-095', chapter: 'uwc-ca-phys', tag: 'JVP waveform',
-    ask: 'Which event makes the first, tallest wave?',
-    s: 'A **jugular venous tracing** shows waves labelled **a, c and v**. The **first and tallest wave** is studied.',
+    ask: 'Which event does the marked wave correspond to?',
+    s: 'A 34-year-old man with exertional dyspnea and leg edema has catheterization. His **jugular venous pressure tracing** is shown; the **arrow marks the first positive wave, just before ventricular systole**.',
     w: {
-      'jugular venous tracing': 'Reflects right atrial pressure.',
-      'a, c and v': 'Three positive waves of the cycle.',
-      'first and tallest wave': 'The a wave at the end of diastole.',
+      'jugular venous pressure tracing': 'The JVP reflects right atrial pressure: a, c and v waves.',
+      'arrow marks the first positive wave, just before ventricular systole': 'The a wave, from atrial contraction.',
     },
     a: 'Right atrial contraction',
     wrong: {
@@ -481,8 +504,14 @@ export default [
       'Atrial relaxation': 'Causes the x descent.',
       'Tricuspid opening': 'Causes the y descent.',
     },
-    x: 'a wave: atrial contraction (absent in AF, cannon in AV dissociation). c wave: tricuspid bulge. v wave: atrial filling (large in tricuspid regurgitation).',
-    hy: ['Large v waves: tricuspid regurgitation. Cannon a waves: complete heart block.'],
+    ow: {
+      B: 'The carotid upstroke may mark the c wave timing but is not the wave itself.',
+      C: 'Isovolumetric contraction bulges the tricuspid valve, giving the c wave.',
+      D: 'Tricuspid closure precedes the c wave, not the a wave.',
+      E: 'Tricuspid opening starts the y descent.',
+    },
+    x: 'JVP waves: a wave from right atrial contraction; c wave from the tricuspid valve bulging into the atrium during isovolumetric contraction; x descent from atrial relaxation; v wave from atrial filling against a closed tricuspid; y descent when the tricuspid opens. The a wave is absent in atrial fibrillation.',
+    hy: ['JVP a wave: atrial contraction (absent in AF).', 'Cannon a waves: atrium contracting against a closed tricuspid (AV dissociation).', 'Large v waves: tricuspid regurgitation.', 'y descent: tricuspid opening; steep in constrictive pericarditis.'],
   },
   {
     id: 'uwc_ca022', src: 'CA-022', chapter: 'uwc-ca-phys', tag: 'Catheter pressures',
@@ -698,12 +727,12 @@ export default [
   },
   {
     id: 'uwc_ca102', src: 'CA-102', chapter: 'uwc-ca-phys', tag: 'Coronary reserve',
-    ask: 'Steady state beyond the narrowing?',
-    s: 'A clamp mimics a **60% coronary stenosis**. At **rest**, the heart muscle beyond it **works normally**.',
+    ask: 'Which change from baseline is most likely?',
+    s: 'In an animal model, an **epicardial coronary artery is clamped to a 60% stenosis**. Pressure and flow **beyond the narrowing** are measured at **steady state**.',
     w: {
-      '60% coronary stenosis': 'A moderate, flow-limiting narrowing on exertion.',
-      'rest': 'Oxygen demand is low when at rest.',
-      'works normally': 'Resting blood flow to the muscle is adequate.',
+      'epicardial coronary artery is clamped to a 60% stenosis': 'A moderate stenosis drops pressure across it.',
+      'beyond the narrowing': 'Distal perfusion pressure is lower than aortic pressure.',
+      'steady state': 'Autoregulation has had time to act.',
     },
     a: 'Lower pressure beyond the stenosis but unchanged flow',
     wrong: {
@@ -712,8 +741,13 @@ export default [
       'No change in pressure': 'Pressure drops across the narrowing.',
       'Higher arteriolar resistance': 'Arterioles dilate.',
     },
-    x: 'Downstream arterioles dilate to compensate, keeping resting flow normal. This uses up coronary reserve, so flow cannot rise in exercise, causing angina.',
-    hy: ['Stenosis over 70% limits flow on exertion; over 90% at rest.'],
+    ow: {
+      A: 'A stenosis lowers distal pressure, not raises it.',
+      B: 'A stenosis lowers distal pressure.',
+      C: 'Pressure falls, but flow is kept by autoregulation.',
+    },
+    x: 'A stenosis lowers pressure beyond it. Downstream arterioles dilate (autoregulation, via adenosine and NO), lowering resistance so resting flow is maintained. This uses up coronary flow reserve, so with exertion flow cannot rise enough, causing angina once stenosis is about 70% or more.',
+    hy: ['Coronary autoregulation: arteriolar dilation keeps resting flow.', 'Moderate stenosis at rest: lower distal pressure, normal flow.', 'Stenosis uses up: coronary flow reserve.', 'Main coronary vasodilator: adenosine.'],
   },
   {
     id: 'uwc_ca632', src: 'CA-632', chapter: 'uwc-ca-phys', tag: 'Coronary steal',
@@ -792,11 +826,11 @@ export default [
   },
   {
     id: 'uwc_ca158', src: 'CA-158', chapter: 'uwc-ca-anat', tag: 'Coronary dominance',
-    ask: 'Which vessel?',
-    s: 'A patient has a **left-dominant circulation**. A stenosis lies **just before the AV nodal artery branch**.',
+    ask: 'Which artery is most likely affected?',
+    s: 'A 66-year-old man has a STEMI. Catheterization shows a **left-dominant circulation**, with a narrowing **just before the origin of the AV nodal artery**.',
     w: {
-      'left-dominant circulation': 'The posterior descending artery comes from the left side.',
-      'just before the AV nodal artery branch': 'The AV nodal artery comes from the dominant artery.',
+      'left-dominant circulation': 'The posterior descending artery comes from the left circumflex.',
+      'just before the origin of the AV nodal artery': 'The AV nodal artery comes from the dominant artery at the crux.',
     },
     a: 'Left circumflex artery',
     wrong: {
@@ -805,8 +839,14 @@ export default [
       'Left main alone': 'Not the specific branch here.',
       'Marginal artery': 'Supplies the RV margin.',
     },
-    x: 'Dominance is set by which artery gives the PDA: right in most people, circumflex in about 8%. The AV nodal artery comes from the dominant artery.',
-    hy: ['SA node artery: RCA in most; AV node: dominant artery.'],
+    ow: {
+      A: 'The anterior interventricular (LAD) artery does not give the AV nodal artery.',
+      B: 'The diagonal branches supply the anterolateral wall.',
+      C: 'In a left-dominant system the RCA does not reach the crux.',
+      D: 'The right marginal artery supplies the right ventricle.',
+    },
+    x: 'Coronary dominance is set by which artery gives the posterior descending artery: right (about 85%) or left circumflex (about 8%). The AV nodal artery arises from the dominant artery near the crux, so in left dominance it comes from the left circumflex.',
+    hy: ['Dominance: which artery gives the PDA.', 'Right dominance: about 85%.', 'AV nodal artery comes from: the dominant artery (usually RCA).', 'SA nodal artery: usually from the RCA.'],
   },
   {
     id: 'uwc_ca635', src: 'CA-635', chapter: 'uwc-ca-anat', tag: 'Isolated RV infarct',
@@ -898,12 +938,12 @@ export default [
   },
   {
     id: 'uwc_ca099', src: 'CA-099', chapter: 'uwc-ca-anat', tag: 'TOE views',
-    ask: 'Structure seen best?',
-    s: 'A **transoesophageal echo probe** sits in the **mid oesophagus** and is **turned to face backward**.',
+    ask: 'Which structure will be seen best?',
+    s: 'A man has **transesophageal echocardiography** for suspected endocarditis. With the probe in the **mid-esophagus**, it is **turned to face backward, away from the heart**.',
     w: {
-      'transoesophageal echo probe': 'Sits in the oesophagus right behind the heart.',
-      'mid oesophagus': 'At the level of the left atrium.',
-      'turned to face backward': 'Points away from the heart, toward the spine.',
+      'transesophageal echocardiography': 'The probe sits in the esophagus, behind the heart.',
+      'mid-esophagus': 'At this level the descending thoracic aorta lies beside and behind the esophagus.',
+      'turned to face backward, away from the heart': 'Facing posteriorly shows the descending aorta.',
     },
     a: 'Descending aorta',
     wrong: {
@@ -912,17 +952,22 @@ export default [
       'Pulmonary valve': 'Far anterior.',
       'Superior vena cava': 'To the right and higher.',
     },
-    x: 'Forward from the mid oesophagus lies the left atrium; behind and to the left lies the descending aorta. TOE is used for aortic dissection and LA clots.',
-    hy: ['TOE: best for LA appendage clot, endocarditis vegetations, aortic dissection.'],
+    ow: {
+      B: 'The pulmonary artery is anterior.',
+      C: 'Pulmonary veins enter the left atrium, seen facing forward.',
+      D: 'The SVC is anterior and to the right.',
+      E: 'The tricuspid valve is anterior.',
+    },
+    x: 'The esophagus lies directly behind the left atrium, with the descending thoracic aorta posterior and to its left. Turning the TEE probe backward from the mid-esophagus shows the descending aorta, useful for aortic dissection and atheroma. Facing forward shows the left atrium, mitral valve and appendage.',
+    hy: ['Behind the mid-esophagus: descending thoracic aorta.', 'Directly in front of the esophagus: left atrium.', 'TEE best for: LA appendage thrombus, valve vegetations, dissection.', 'Left atrial enlargement compresses: the esophagus.'],
   },
   {
     id: 'uwc_ca175', src: 'CA-175', chapter: 'uwc-ca-anat', tag: 'SA node location',
-    ask: 'Earliest atrial activation site?',
-    s: 'An **electrophysiology study** is done in **sinus rhythm**. Catheters record where the **atria activate first**.',
+    ask: 'Where is the earliest activation in sinus rhythm?',
+    s: 'A 35-year-old man with fainting has an **electrophysiology study**. The monitor shows **normal sinus rhythm**.',
     w: {
-      'electrophysiology study': 'Maps electrical activation inside the heart.',
-      'sinus rhythm': 'The SA node is starting every heartbeat.',
-      'atria activate first': 'The earliest site marks the SA node.',
+      'electrophysiology study': 'Catheters map where atrial activation starts.',
+      'normal sinus rhythm': 'The impulse starts in the sinoatrial node.',
     },
     a: 'Right atrium at the opening of the SVC',
     wrong: {
@@ -931,8 +976,14 @@ export default [
       'Right ventricular apex': 'Ventricular.',
       'Bundle of His': 'Below the AV node.',
     },
-    x: 'The SA node lies in the wall of the right atrium where the SVC enters (crista terminalis). It is usually supplied by the RCA.',
-    hy: ['AV node: interatrial septum near the coronary sinus (triangle of Koch).'],
+    ow: {
+      A: 'The LA appendage junction is not a normal pacemaker site.',
+      B: 'Pulmonary vein ostia are where AF triggers start.',
+      C: 'Near the IVC is the coronary sinus region, not the SA node.',
+      E: 'Near the septal tricuspid cusp is the AV node.',
+    },
+    x: 'The sinoatrial node lies in the right atrium at its junction with the superior vena cava, near the crista terminalis. In sinus rhythm, activation starts there and spreads across the atria to the AV node. Pulmonary vein ostia are the usual source of AF triggers.',
+    hy: ['SA node location: right atrium at the SVC junction.', 'AV node location: right atrium near the septal tricuspid leaflet (Koch triangle).', 'AF triggers: pulmonary vein ostia.', 'SA node blood supply: usually the RCA.'],
   },
   {
     id: 'uwc_ca385', src: 'CA-385', chapter: 'uwc-ca-anat', tag: 'AV node location',
@@ -1097,12 +1148,11 @@ export default [
   },
   {
     id: 'uwc_ca177', src: 'CA-177', chapter: 'uwc-ca-anat', tag: 'Nutcracker syndrome',
-    ask: 'Likely to develop?',
-    s: 'A young man has **haematuria** and **left flank pain**. Imaging shows the **left renal vein squeezed between the SMA and aorta**.',
+    ask: 'Which condition is most likely to develop?',
+    s: 'An 18-year-old man has months of **hematuria and intermittent left flank pain**. CT shows the **left renal vein compressed between the SMA and the aorta**.',
     w: {
-      'haematuria': 'High venous pressure in the left kidney.',
-      'left flank pain': 'Congestion of the left kidney.',
-      'left renal vein squeezed between the SMA and aorta': 'Nutcracker syndrome raises left renal vein pressure.',
+      'hematuria and intermittent left flank pain': 'Venous congestion of the left kidney.',
+      'left renal vein compressed between the SMA and the aorta': 'The left renal vein is squeezed: nutcracker syndrome.',
     },
     a: 'Left varicocele',
     wrong: {
@@ -1111,8 +1161,14 @@ export default [
       'Renal artery stenosis': 'Not caused by this.',
       'Testicular torsion': 'Not related.',
     },
-    x: 'The left gonadal vein drains into the left renal vein. Compression raises pressure in both, so a left varicocele forms. Left varicoceles are far commoner for this reason.',
-    hy: ['New right varicocele: look for IVC obstruction or a renal tumour.'],
+    ow: {
+      B: 'Esophageal varices come from portal hypertension.',
+      C: 'Left ankle swelling follows iliac vein compression (May-Thurner).',
+      D: 'Periumbilical veins (caput medusae) reflect portal hypertension.',
+      E: 'Rectal varices reflect portal hypertension.',
+    },
+    x: 'In nutcracker syndrome, the left renal vein is compressed between the aorta and SMA, raising its pressure. The left gonadal vein drains into the left renal vein, so pressure backs up into the pampiniform plexus, causing a left varicocele. Hematuria and flank pain are other features.',
+    hy: ['Nutcracker syndrome: left renal vein between aorta and SMA.', 'Left gonadal vein drains into: left renal vein.', 'Right gonadal vein drains into: IVC.', 'Left varicocele is common because of: left renal vein drainage.'],
   },
   {
     id: 'uwc_ca695', src: 'CA-695', chapter: 'uwc-ca-anat', tag: 'Brachiocephalic vein obstruction',

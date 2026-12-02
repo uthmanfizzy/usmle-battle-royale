@@ -146,12 +146,11 @@ export default [
   },
   {
     id: 'uwc_ca129', src: 'CA-129', chapter: 'uwc-ca-rx', tag: 'Amiodarone and torsades',
-    ask: 'Which drug?',
-    s: 'An **antiarrhythmic** **lengthens the QT interval** but **rarely causes torsades**.',
+    ask: 'Which drug was he most likely given?',
+    s: 'A 60-year-old man has **palpitations and near-fainting** from an arrhythmia. He starts a drug that **prolongs the QT but rarely causes torsades de pointes**.',
     w: {
-      'antiarrhythmic': 'Used for both atrial and ventricular arrhythmias.',
-      'lengthens the QT interval': 'It prolongs repolarisation like other class III drugs.',
-      'rarely causes torsades': 'Unusual for a QT-prolonging drug.',
+      'palpitations and near-fainting': 'A symptomatic arrhythmia needing rhythm control.',
+      'prolongs the QT but rarely causes torsades de pointes': 'Amiodarone, despite QT prolongation, has low torsades risk.',
     },
     a: 'Amiodarone',
     wrong: {
@@ -160,16 +159,24 @@ export default [
       'Quinidine': 'Often causes torsades.',
       'Ibutilide': 'Often causes torsades.',
     },
-    x: 'Amiodarone blocks sodium, potassium and calcium channels and beta receptors. Its uniform QT prolongation rarely triggers torsades.',
-    hy: ['Amiodarone has class I, II, III and IV actions.'],
+    ow: {
+      A: 'Adenosine is very short acting and does not prolong the QT.',
+      B: 'Digoxin shortens the QT.',
+      C: 'Esmolol is a short-acting beta blocker.',
+      D: 'Lidocaine shortens the action potential.',
+      E: 'Procainamide prolongs the QT with a real torsades risk.',
+      F: 'Verapamil does not prolong the QT.',
+    },
+    x: 'Amiodarone is a class III antiarrhythmic that also has class I, II and IV effects. It prolongs the QT, but because it blocks several channels evenly, torsades is uncommon. Toxicities include pulmonary fibrosis, thyroid dysfunction, hepatotoxicity, corneal deposits and blue-grey skin.',
+    hy: ['QT prolonging with low torsades risk: amiodarone.', 'Amiodarone toxicities: lung, thyroid, liver, skin, eyes.', 'Amiodarone monitoring: TSH, LFTs, PFTs.', 'Class III drugs: amiodarone, sotalol, dofetilide, ibutilide.'],
   },
   {
     id: 'uwc_ca117', src: 'CA-117', chapter: 'uwc-ca-rx', tag: 'Amiodarone monitoring',
-    ask: 'Which baseline test?',
-    s: '**Long-term amiodarone** is planned after **cardioversion** for atrial fibrillation.',
+    ask: 'Which test should be done before amiodarone?',
+    s: 'A 54-year-old man with **recurrent AF** after mitral repair has synchronized cardioversion. **Long-term amiodarone** is considered.',
     w: {
-      'Long-term amiodarone': 'Contains iodine and builds up in tissues.',
-      'cardioversion': 'Rhythm control is being maintained.',
+      'recurrent AF': 'Rhythm control to prevent recurrence.',
+      'Long-term amiodarone': 'Amiodarone contains a lot of iodine and affects the thyroid.',
     },
     a: 'Serum TSH (with liver and lung tests)',
     wrong: {
@@ -178,8 +185,15 @@ export default [
       'Serum calcium': 'Not affected.',
       'Uric acid': 'Not affected.',
     },
-    x: 'Amiodarone can cause hypothyroidism or hyperthyroidism, pulmonary fibrosis, hepatotoxicity, corneal deposits and blue-grey skin. Check TSH, LFTs and PFTs.',
-    hy: ['Amiodarone: check thyroid, liver and lungs.'],
+    ow: {
+      A: 'Urine cortisol is not needed before amiodarone.',
+      B: 'Metanephrines are not needed before amiodarone.',
+      C: 'A glucose tolerance test is not needed.',
+      D: 'Prolactin is not needed.',
+      E: 'Testosterone is not needed.',
+    },
+    x: 'Amiodarone is iodine-rich and resembles thyroid hormone, causing hypothyroidism or hyperthyroidism. Baseline and periodic checks are needed: TSH (thyroid), liver enzymes (hepatotoxicity), chest x-ray and PFTs (pulmonary fibrosis) and eye exams. It also causes blue-grey skin and corneal deposits.',
+    hy: ['Before amiodarone: TSH, LFTs, chest x-ray and PFTs.', 'Amiodarone toxicities: thyroid, lung fibrosis, liver, skin, corneal deposits.', 'Amiodarone thyroid: hypo- or hyperthyroidism.', 'Amiodarone class: mainly III (also I, II, IV effects).'],
   },
   {
     id: 'uwc_ca414', src: 'CA-414', chapter: 'uwc-ca-rx', tag: 'Verapamil on pacemaker cells',
@@ -243,13 +257,16 @@ export default [
   // ── Digoxin ─────────────────────────────────────────────────────────────
   {
     id: 'uwc_ca124', src: 'CA-124', chapter: 'uwc-ca-rx', tag: 'Digoxin mechanism',
-    ask: 'First cellular event?',
-    s: '**Digoxin** improves a man\'s **heart failure symptoms** by **increasing contractility**.',
+    ask: 'Which cellular event first triggers this response?',
+    s: 'A 54-year-old man with **nonischemic cardiomyopathy and frequent admissions** has exertional dyspnea, raised JVP and edema. **Three weeks after starting digoxin**, he improves.',
     w: {
-      'Digoxin': 'A cardiac glycoside that blocks the sodium pump.',
-      'heart failure symptoms': 'Low cardiac output from a weak left ventricle.',
-      'increasing contractility': 'More calcium reaches the contractile proteins.',
+      'nonischemic cardiomyopathy and frequent admissions': 'Symptomatic systolic heart failure despite therapy.',
+      'Three weeks after starting digoxin': 'Digoxin is a positive inotrope.',
     },
+    labs: [
+      ['Creatinine', '1.0 mg/dL'],
+      ['Potassium', '4.2 mEq/L'],
+    ],
     a: 'Inhibition of Na-K ATPase, so less Na+ leaves myocytes',
     wrong: {
       'Opening L-type calcium channels': 'Not the action.',
@@ -257,8 +274,14 @@ export default [
       'PDE-3 inhibition': 'Milrinone.',
       'Blocking the Na-Ca exchanger directly': 'Happens indirectly.',
     },
-    x: 'Digoxin blocks Na-K ATPase; higher intracellular sodium slows the Na-Ca exchanger, so more calcium stays and is stored in the SR, raising contractility.',
-    hy: ['Digoxin: inotropy plus vagal slowing of the AV node.'],
+    ow: {
+      B: 'Higher calcium is a later step, after sodium builds up.',
+      C: 'Raising cAMP is how beta agonists and milrinone act.',
+      D: 'Digoxin reduces potassium influx (the pump is blocked).',
+      E: 'Calcium sensitizers (levosimendan) act on troponin.',
+    },
+    x: 'Digoxin inhibits the Na/K ATPase, so less sodium is pumped out and intracellular sodium rises. The sodium-calcium exchanger then removes less calcium, so intracellular calcium rises and contractility increases. Digoxin also increases vagal tone, slowing AV conduction. Toxicity rises with hypokalemia.',
+    hy: ['Digoxin first step: Na/K ATPase inhibition (less sodium efflux).', 'Digoxin inotropy: more intracellular calcium via Na/Ca exchanger.', 'Digoxin toxicity: nausea, yellow vision, arrhythmias, hyperkalemia.', 'Digoxin toxicity worsened by: hypokalemia, kidney failure.'],
   },
   {
     id: 'uwc_ca662', src: 'CA-662', chapter: 'uwc-ca-rx', tag: 'Digoxin rate control',
@@ -281,12 +304,10 @@ export default [
   },
   {
     id: 'uwc_ca174', src: 'CA-174', chapter: 'uwc-ca-rx', tag: 'Digoxin and exercise',
-    ask: 'Which drug?',
-    s: 'In an **AF rate-control trial**, one drug **controls the rate at rest** but **not during exercise**.',
+    ask: 'Which medication is the red curve?',
+    s: 'In persistent AF, two drugs are compared with placebo (graphs shown). The **red curve controls heart rate at rest but not during exercise**.',
     w: {
-      'AF rate-control trial': 'Comparing drugs that slow the AV node.',
-      'controls the rate at rest': 'Vagal tone is high at rest, so digoxin works well.',
-      'not during exercise': 'Sympathetic tone overrides the vagal effect.',
+      'red curve controls heart rate at rest but not during exercise': 'Rate control through vagal tone, which exercise overrides.',
     },
     a: 'Digoxin',
     wrong: {
@@ -295,20 +316,30 @@ export default [
       'Verapamil': 'Works at rest and with exercise.',
       'Esmolol': 'Works during exercise too.',
     },
-    x: 'Digoxin slows the rate through vagal tone, which falls during exercise. Beta-blockers and calcium channel blockers act directly on the AV node.',
-    hy: ['Digoxin is useful for rate control in sedentary patients with HF.'],
+    ow: {
+      A: 'Amlodipine does not slow AV conduction.',
+      B: 'Atenolol controls the rate at rest and during exercise.',
+      D: 'Lisinopril does not slow heart rate.',
+    },
+    x: 'Digoxin slows AV conduction mainly by increasing vagal tone. During exercise, sympathetic drive overcomes this, so rate control is lost. Beta blockers and non-dihydropyridine calcium blockers act directly on the AV node and control rate at rest and with exercise.',
+    hy: ['Digoxin rate control: vagal, works at rest, not exercise.', 'Best AF rate control with exercise: beta blockers, verapamil, diltiazem.', 'Digoxin role in AF: add-on, or in heart failure.', 'Amlodipine: no AV nodal effect.'],
   },
   {
     id: 'uwc_ca149', src: 'CA-149', chapter: 'uwc-ca-rx', tag: 'Digoxin toxicity',
-    ask: 'Which drug?',
-    s: 'An elderly woman with **AF and heart failure** has **confusion**, **nausea**, a **junctional escape rhythm** and **high potassium**.',
+    ask: 'A raised level of which medication explains her symptoms?',
+    s: 'A 76-year-old woman with **AF and heart failure** has 2 days of lethargy and confusion, with **nausea, vomiting and vision trouble**. ECG shows a **junctional escape rhythm at 48 with ventricular premature beats**.',
     w: {
-      'AF and heart failure': 'Conditions often treated with digoxin.',
-      'confusion': 'CNS toxicity is common in elderly patients.',
-      'nausea': 'GI upset is an early sign of digoxin toxicity.',
-      'junctional escape rhythm': 'AV block with a junctional escape.',
-      'high potassium': 'Na-K ATPase is heavily blocked.',
+      'AF and heart failure': 'Both are common reasons to prescribe digoxin.',
+      'nausea, vomiting and vision trouble': 'Digoxin toxicity: GI upset and yellow vision.',
+      'junctional escape rhythm at 48 with ventricular premature beats': 'AV block with increased automaticity: digoxin toxicity.',
     },
+    labs: [
+      ['Sodium', '140 mEq/L'],
+      ['Potassium', '5.7 mEq/L'],
+      ['Calcium', '9.3 mg/dL'],
+      ['Creatinine', '1.2 mg/dL'],
+      ['Glucose (random)', '85 mg/dL'],
+    ],
     a: 'Digoxin',
     wrong: {
       'Amiodarone': 'Causes thyroid and lung problems.',
@@ -316,8 +347,17 @@ export default [
       'Furosemide': 'Lowers potassium.',
       'Lisinopril': 'Raises K+ but not this picture.',
     },
-    x: 'Digoxin toxicity: nausea, confusion, yellow vision, arrhythmias (bidirectional VT, atrial tachycardia with block) and hyperkalaemia. Give digoxin immune Fab.',
-    hy: ['Low K+, low Mg, high Ca and renal failure raise digoxin toxicity.'],
+    ow: {
+      A: 'Amiodarone toxicity affects lungs, thyroid and liver.',
+      B: 'Aspirin toxicity causes tinnitus and mixed acid-base disturbance.',
+      C: 'Diltiazem causes bradycardia and hypotension, not vision changes.',
+      D: 'Furosemide causes hypokalemia and ototoxicity.',
+      E: 'Metoprolol causes bradycardia but not GI or visual symptoms.',
+      F: 'Spironolactone causes hyperkalemia but not vision or rhythm changes like these.',
+      G: 'Valsartan causes hyperkalemia and hypotension.',
+    },
+    x: 'Digoxin toxicity causes nausea, vomiting, confusion and yellow-green vision, with arrhythmias combining increased automaticity (ectopy) and AV block (junctional rhythm, bidirectional VT). Na/K ATPase blockade raises potassium. Older age and kidney impairment raise levels. Treat with digoxin immune Fab.',
+    hy: ['Digoxin toxicity: nausea, confusion, yellow vision, arrhythmias.', 'Digoxin toxicity potassium: high.', 'Digoxin antidote: digoxin immune Fab.', 'Digoxin toxicity worsened by: hypokalemia, kidney failure, verapamil, amiodarone.'],
   },
   {
     id: 'uwc_ca588', src: 'CA-588', chapter: 'uwc-ca-rx', tag: 'Digoxin in the elderly',
@@ -367,12 +407,10 @@ export default [
   },
   {
     id: 'uwc_ca121', src: 'CA-121', chapter: 'uwc-ca-rx', tag: 'Nitrate tolerance',
-    ask: 'What does the gap prevent?',
-    s: 'A man takes **isosorbide dinitrate** in the **morning and afternoon** but **not in the evening**.',
+    ask: 'This dosing pattern reduces which problem?',
+    s: 'A 60-year-old man with angina takes **isosorbide dinitrate in the morning and afternoon, but not in the evening**.',
     w: {
-      'isosorbide dinitrate': 'A long-acting oral nitrate taken through the day.',
-      'morning and afternoon': 'Covers the active part of the day.',
-      'not in the evening': 'A planned nitrate-free interval.',
+      'isosorbide dinitrate in the morning and afternoon, but not in the evening': 'A daily nitrate-free interval.',
     },
     a: 'Nitrate tolerance',
     wrong: {
@@ -381,8 +419,15 @@ export default [
       'Methaemoglobinaemia': 'Not the reason.',
       'Reflex tachycardia': 'Not the reason.',
     },
-    x: 'Continuous nitrates deplete sulfhydryl groups and activate counter-regulation, so their effect fades. A daily nitrate-free period of 10-12 hours preserves efficacy.',
-    hy: ['Monday disease: nitrate tolerance lost over the weekend in factory workers.'],
+    ow: {
+      A: 'This is not a pharmacokinetic interaction.',
+      B: 'There is no antagonism between his drugs.',
+      D: 'The goal is to keep, not boost, the effect.',
+      E: 'Withdrawal is not the reason for the gap.',
+      F: 'The schedule is not designed for adherence.',
+    },
+    x: 'Continuous nitrate exposure causes tolerance (tachyphylaxis), partly from depleted sulfhydryl groups and increased free radicals reducing NO release. A nitrate-free interval of 10 to 12 hours each day, usually overnight, keeps the drug effective.',
+    hy: ['Nitrate tolerance prevention: daily 10-12 hour nitrate-free interval.', 'Nitrate tolerance mechanism: sulfhydryl depletion, less NO release.', 'Monday disease: nitrate tolerance lost over the weekend in factory workers.', 'Nitrates mainly dilate: veins.'],
   },
   {
     id: 'uwc_ca197', src: 'CA-197', chapter: 'uwc-ca-rx', tag: 'NO-cGMP pathway',
@@ -460,11 +505,12 @@ export default [
   },
   {
     id: 'uwc_ca116', src: 'CA-116', chapter: 'uwc-ca-rx', tag: 'cGMP signalling',
-    ask: 'Hormone with the same signal?',
-    s: '**Sildenafil** restores a man\'s erections by **raising cGMP** in penile smooth muscle.',
+    ask: 'Sildenafil signaling is most similar to which substance?',
+    s: 'A 65-year-old man with diabetes has **erectile dysfunction** with normal libido and **normal ankle-brachial indexes**. **Sildenafil** markedly helps.',
     w: {
-      'Sildenafil': 'A PDE-5 inhibitor that slows the breakdown of cGMP.',
-      'raising cGMP': 'The second messenger that relaxes smooth muscle.',
+      'erectile dysfunction': 'Diabetic vascular and nerve damage reduce NO-driven erection.',
+      'normal ankle-brachial indexes': 'No major large-vessel arterial disease.',
+      'Sildenafil': 'A PDE5 inhibitor that raises cGMP.',
     },
     a: 'Brain natriuretic peptide',
     wrong: {
@@ -473,8 +519,15 @@ export default [
       'Insulin': 'Uses a tyrosine kinase.',
       'Glucagon': 'Uses cAMP.',
     },
-    x: 'ANP and BNP bind receptors with guanylyl cyclase activity, raising cGMP, like NO and PDE-5 inhibitors.',
-    hy: ['cGMP: NO, ANP, BNP. cAMP: beta agonists, glucagon.'],
+    ow: {
+      A: 'Calcitriol acts on a nuclear receptor.',
+      C: 'GABA acts through ion channels (GABA-A) or Gi (GABA-B).',
+      D: 'Insulin uses a receptor tyrosine kinase.',
+      E: 'IL-2 signals through JAK-STAT, not cGMP.',
+      F: 'PDGF uses a receptor tyrosine kinase.',
+    },
+    x: 'Sildenafil inhibits PDE5, preventing cGMP breakdown, so NO-driven cGMP keeps penile smooth muscle relaxed. Natriuretic peptides (ANP, BNP) also signal through cGMP, via membrane guanylate cyclase receptors. Nitrates also raise cGMP, which is why combining them with sildenafil causes severe hypotension.',
+    hy: ['Sildenafil mechanism: PDE5 inhibition, more cGMP.', 'cGMP signalers: NO, ANP, BNP.', 'Sildenafil contraindication: nitrates (severe hypotension).', 'Sildenafil side effect: blue-tinted vision (PDE6).'],
   },
 
   // ── Pressors and inotropes ──────────────────────────────────────────────
@@ -568,12 +621,11 @@ export default [
   },
   {
     id: 'uwc_ca156', src: 'CA-156', chapter: 'uwc-ca-rx', tag: 'Dopamine',
-    ask: 'Which drug?',
-    s: 'An IV drug **raises renal blood flow at low dose**, **raises cardiac output at medium dose** and **constricts vessels at high dose**.',
+    ask: 'Which drug was most likely used?',
+    s: 'A drug is infused at increasing doses. The graphs (shown) plot **renal blood flow rising at low doses then falling at high doses**, while **cardiac output rises**.',
     w: {
-      'raises renal blood flow at low dose': 'Acts on D1 receptors in the kidney.',
-      'raises cardiac output at medium dose': 'Beta-1 receptors on the heart are stimulated.',
-      'constricts vessels at high dose': 'Alpha-1 receptors on vessels are stimulated.',
+      'renal blood flow rising at low doses then falling at high doses': 'Low-dose D1 renal vasodilation, high-dose alpha-1 vasoconstriction.',
+      'cardiac output rises': 'Beta-1 stimulation at medium doses raises output.',
     },
     a: 'Dopamine',
     wrong: {
@@ -582,17 +634,23 @@ export default [
       'Phenylephrine': 'Pure alpha-1.',
       'Isoproterenol': 'Pure beta.',
     },
-    x: 'Dopamine acts on D1, then beta-1, then alpha-1 receptors as the dose rises.',
-    hy: ['Fenoldopam: D1 agonist for hypertensive emergencies.'],
+    ow: {
+      B: 'Edrophonium is a short-acting cholinesterase inhibitor.',
+      C: 'Epinephrine does not dilate renal vessels via D1 receptors.',
+      D: 'Esmolol lowers cardiac output.',
+      E: 'Phenylephrine constricts renal vessels at all doses and does not raise output.',
+    },
+    x: 'Dopamine has dose-dependent effects: low doses stimulate D1 receptors (renal and splanchnic vasodilation), medium doses beta-1 (more contractility and output), and high doses alpha-1 (vasoconstriction, so renal flow falls). It is used for shock and bradycardia.',
+    hy: ['Dopamine low dose: D1, renal vasodilation.', 'Dopamine medium dose: beta-1, more cardiac output.', 'Dopamine high dose: alpha-1, vasoconstriction.', 'D1 receptor signaling: Gs, more cAMP.'],
   },
   {
     id: 'uwc_ca137', src: 'CA-137', chapter: 'uwc-ca-rx', tag: 'Dobutamine',
-    ask: 'Mechanism?',
-    s: '**Dobutamine** improves **contractility** in **acute heart failure**.',
+    ask: 'What mechanism explains her improvement?',
+    s: 'A 71-year-old woman with **systolic heart failure (EF 15%)** has a week of worsening dyspnea and orthopnea, with raised JVP, crackles, **S3** and edema. A **dobutamine infusion** relieves her symptoms.',
     w: {
-      'Dobutamine': 'A beta-1 agonist used as an inotrope.',
-      'contractility': 'The force of contraction of the heart muscle.',
-      'acute heart failure': 'Low cardiac output that needs inotropic support.',
+      'systolic heart failure (EF 15%)': 'Severely reduced contractility.',
+      'S3': 'Volume-overloaded, failing ventricle.',
+      'dobutamine infusion': 'A beta-1 agonist that raises contractility.',
     },
     a: 'Gs activation raises cAMP and protein kinase A',
     wrong: {
@@ -601,8 +659,15 @@ export default [
       'Na-K ATPase inhibition': 'Digoxin.',
       'PDE-3 inhibition': 'Milrinone.',
     },
-    x: 'Beta-1 receptors couple to Gs, raising cAMP and PKA, which phosphorylates L-type calcium channels and phospholamban, boosting contraction and relaxation.',
-    hy: ['Dobutamine: used in cardiogenic shock and stress echo.'],
+    ow: {
+      A: 'Phosphodiesterase inhibition is milrinone.',
+      B: 'Late sodium channel inhibition is ranolazine.',
+      D: 'Na/K pump inhibition is digoxin.',
+      E: 'Soluble guanylate cyclase activation is nitroprusside and nitrates.',
+      F: 'Calcium channel blockade reduces contractility.',
+    },
+    x: 'Dobutamine stimulates beta-1 receptors, which activate Gs and adenylyl cyclase, raising cAMP and protein kinase A. PKA phosphorylates L-type calcium channels and phospholamban, increasing calcium entry and SR uptake, so contractility and relaxation improve. It is used short term in decompensated systolic HF.',
+    hy: ['Dobutamine: beta-1 agonist, Gs, more cAMP.', 'Milrinone: PDE3 inhibitor, more cAMP.', 'Digoxin: Na/K ATPase inhibition.', 'Inotropes in HF: short term only (raise arrhythmia risk).'],
   },
   {
     id: 'uwc_ca677', src: 'CA-677', chapter: 'uwc-ca-rx', tag: 'Inotropes and oxygen demand',
@@ -664,14 +729,13 @@ export default [
   },
   {
     id: 'uwc_ca128', src: 'CA-128', chapter: 'uwc-ca-rx', tag: 'Glucagon for beta-blocker overdose',
-    ask: 'Intracellular change?',
-    s: 'An **obtunded** man with **hypotension** and **bradycardia** after a **beta-blocker overdose** improves with **IV glucagon**.',
+    ask: 'Which intracellular change explains her improvement?',
+    s: 'A 40-year-old woman with depression and **hypertension** is found **obtunded**, with **low BP and slow heart rate**. **IV glucagon** improves her.',
     w: {
-      'obtunded': 'Low brain perfusion from poor cardiac output.',
-      'hypotension': 'Low cardiac output from blocked beta receptors.',
-      'bradycardia': 'Beta receptors on the SA node are blocked.',
-      'beta-blocker overdose': 'Beta receptors cannot raise cAMP.',
-      'IV glucagon': 'Acts on its own receptor, bypassing beta receptors.',
+      'hypertension': 'She likely has beta blockers available.',
+      'obtunded': 'Altered mental status from overdose and low perfusion.',
+      'low BP and slow heart rate': 'Hypotension with bradycardia: beta blocker overdose.',
+      'IV glucagon': 'Glucagon raises cAMP without using beta receptors.',
     },
     a: 'More cAMP in cardiac myocytes through glucagon receptors',
     wrong: {
@@ -680,8 +744,14 @@ export default [
       'Calcium channel block': 'Not its action.',
       'Na-K ATPase block': 'Digoxin.',
     },
-    x: 'Glucagon receptors on myocytes activate adenylyl cyclase independent of beta receptors, raising cAMP, heart rate and contractility.',
-    hy: ['Beta-blocker overdose: glucagon, atropine, high-dose insulin.'],
+    ow: {
+      A: 'Glutamate release is not how glucagon helps.',
+      C: 'DAG is the Gq pathway, not glucagon\'s action.',
+      D: 'Glucagon raises, not lowers, cAMP.',
+      E: 'IP3 is the Gq pathway.',
+    },
+    x: 'Beta blocker overdose causes bradycardia, hypotension and altered mental status. Glucagon binds its own Gs-coupled receptors on cardiac myocytes, activating adenylyl cyclase and raising cAMP, bypassing the blocked beta receptors to increase heart rate and contractility.',
+    hy: ['Beta blocker overdose antidote: glucagon.', 'Glucagon heart mechanism: own Gs receptor, more cAMP.', 'Other beta blocker overdose treatments: atropine, high-dose insulin, calcium.', 'Calcium channel blocker overdose: calcium, high-dose insulin.'],
   },
 
   // ── Heart failure drugs ─────────────────────────────────────────────────
@@ -744,12 +814,12 @@ export default [
   },
   {
     id: 'uwc_ca125', src: 'CA-125', chapter: 'uwc-ca-rx', tag: 'Sacubitril-valsartan',
-    ask: 'Main effect?',
-    s: 'A man with **HFrEF** starts **sacubitril-valsartan**. **Sacubitril blocks neprilysin**.',
+    ask: 'What is the most likely effect of this medication?',
+    s: 'A 66-year-old man with **HFrEF** has persistent dyspnea on **maximal heart failure therapy**. BP 133/72. A pill that **inhibits neprilysin and blocks angiotensin II receptors** is added.',
     w: {
-      'HFrEF': 'Heart failure with a reduced ejection fraction.',
-      'sacubitril-valsartan': 'An angiotensin receptor-neprilysin inhibitor.',
-      'Sacubitril blocks neprilysin': 'Neprilysin normally breaks down natriuretic peptides.',
+      'HFrEF': 'Heart failure with reduced ejection fraction and neurohormonal activation.',
+      'maximal heart failure therapy': 'He is switched to an angiotensin receptor-neprilysin inhibitor.',
+      'inhibits neprilysin and blocks angiotensin II receptors': 'Sacubitril-valsartan raises natriuretic peptides and blocks angiotensin II.',
     },
     a: 'More urinary sodium excretion and vasodilation',
     wrong: {
@@ -758,8 +828,14 @@ export default [
       'More sodium retention': 'The reverse.',
       'Higher BNP breakdown': 'Breakdown is blocked.',
     },
-    x: 'Neprilysin breaks down ANP and BNP. Blocking it raises them, causing natriuresis and vasodilation. Combined with an ARB, it lowers mortality more than an ACE inhibitor.',
-    hy: ['Never combine sacubitril with an ACE inhibitor (angioedema).'],
+    ow: {
+      A: 'Natriuretic peptides mainly increase sodium, not free water, excretion.',
+      B: 'Venous compliance is not decreased; peptides dilate vessels.',
+      C: 'The drug does not directly increase contractility.',
+      E: 'It lowers, not raises, peripheral resistance.',
+    },
+    x: 'Neprilysin breaks down natriuretic peptides (ANP, BNP). Sacubitril blocks it, so natriuretic peptides rise, increasing urinary sodium excretion, diuresis and vasodilation. Valsartan blocks angiotensin II effects. Together they reduce mortality in HFrEF; angioedema and hypotension are risks.',
+    hy: ['Sacubitril: neprilysin inhibitor, raises natriuretic peptides.', 'ARNI effect: natriuresis, vasodilation, lower mortality in HFrEF.', 'ARNI contraindication: ACE inhibitor within 36 hours (angioedema).', 'BNP level on sacubitril: rises (use NT-proBNP instead).'],
   },
 
   // ── Antihypertensives ──────────────────────────────────────────────────

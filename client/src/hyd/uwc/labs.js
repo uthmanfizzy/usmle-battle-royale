@@ -581,6 +581,10 @@ const EXTRA = {
   'QTc': { u: 'msec', r: [null, 440], t: '< 440' },
   'INR': { u: '', r: [0.8, 1.2] },
   'CK-MB': { u: 'ng/mL', r: [null, 5], t: '< 5' },
+  'LV end-diastolic pressure': { u: 'mm Hg', r: [3, 12] },
+  'LV peak systolic pressure': { u: 'mm Hg', r: [100, 140] },
+  'Right atrial pressure': { u: 'mm Hg', r: [2, 8] },
+  'Pulmonary artery pressure (systolic)': { u: 'mm Hg', r: [15, 30] },
   'Urine nitrites': { u: '', t: 'negative' },
   'Urinalysis': { u: '', t: 'no protein, blood, cells or casts' },
   'Iron studies': { u: '', t: 'normal' },
@@ -663,7 +667,7 @@ const GROUPS = [
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
     'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine leukocyte esterase', 'Urine nitrites', 'Pleural fluid protein', 'Pleural fluid LDH', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
-  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50', 'Hemoglobin A2', 'Beta-hydroxybutyrate', 'Urine free cortisol', 'Vitamin D (25-OH)', 'Anti-TPO antibodies', 'Thyroglobulin', 'Growth hormone', 'Insulin', 'Cardiac output', 'Cardiac index', 'CVP', 'SVR', 'Mixed venous O2 saturation', 'Ejection fraction', 'QRS duration', 'QTc', 'INR', 'CK-MB']],
+  ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50', 'Hemoglobin A2', 'Beta-hydroxybutyrate', 'Urine free cortisol', 'Vitamin D (25-OH)', 'Anti-TPO antibodies', 'Thyroglobulin', 'Growth hormone', 'Insulin', 'Cardiac output', 'Cardiac index', 'CVP', 'SVR', 'Mixed venous O2 saturation', 'Ejection fraction', 'QRS duration', 'QTc', 'INR', 'CK-MB', 'LV end-diastolic pressure', 'LV peak systolic pressure', 'Right atrial pressure', 'Pulmonary artery pressure (systolic)']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
   group,
