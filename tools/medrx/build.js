@@ -5,6 +5,7 @@
  *
  *   python3 tools/medrx/parse.py path/to/USMLE_Step1_QA.pdf
  *   python3 tools/medrx/parse.py path/to/USMLE_Step1_QA_Part2.pdf 2
+ *   python3 tools/medrx/parse.py path/to/USMLE_Step1_QA_Part3.pdf 3
  *   node tools/medrx/build.js
  *
  * Reads tools/medrx/work/ (gitignored: the questions are third-party and the
@@ -12,8 +13,9 @@
  * system code, no question content). Writes one "question-bank-pack" per part
  * for Admin → Games → MedRx → 📦 Import pack:
  *   out/medrx-pack.json        Part 1, MRX-001 … MRX-429
- *   out/medrx-pack-part2.json  Part 2, MRX-430 … MRX-884 (its PDF restarts
+ *   out/medrx-pack-part2.json  Part 2, MRX-430 … MRX-884 (each PDF restarts
  *                              at Question 1, so the ids continue on)
+ *   out/medrx-pack-part3.json  Part 3, MRX-885 … MRX-1316
  * A part whose work/ files are missing is skipped.
  *
  * Part 2's PDF renders nine biostatistics questions in a broken font (h and n
@@ -64,6 +66,7 @@ const OVERRIDES = {
 const PARTS = [
   { part: 1, questions: 'questions.json', subjects: 'subjects.txt', fixes: null, offset: 0, out: 'medrx-pack.json', overrides: OVERRIDES },
   { part: 2, questions: 'questions-p2.json', subjects: 'subjects-p2.txt', fixes: 'fixes-p2.json', offset: 429, out: 'medrx-pack-part2.json', overrides: {} },
+  { part: 3, questions: 'questions-p3.json', subjects: 'subjects-p3.txt', fixes: null, offset: 884, out: 'medrx-pack-part3.json', overrides: {} },
 ];
 
 const problems = [];

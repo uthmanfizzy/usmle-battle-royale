@@ -28,7 +28,7 @@ IMG_DIR = os.path.join(WORK, 'images')
 MAX_W = 1000  # px; figures are re-encoded no wider than this
 # Per part: pages holding only blank gradient placeholders, not figures.
 # Part 1: pages 170-174 (after Question 123).
-SKIP_FIG_PAGES_BY_PART = {1: {170, 171, 172, 173, 174}, 2: set()}
+SKIP_FIG_PAGES_BY_PART = {1: {170, 171, 172, 173, 174}, 2: set(), 3: set()}
 SKIP_FIG_PAGES = set()
 PART = 1
 
@@ -36,7 +36,8 @@ Q_RE = re.compile(r'^Question (\d+)$')
 OPT_RE = re.compile(r"^([A-J])\.(?:\s+(.*))?$")
 ANS_RE = re.compile(r'^Answer:\s*([A-J?])\s*(?:\((\d+)%[^)]*\))?')
 # "© ...", "Copyright © ...", "Image copyright © ...", "Image © copyright ..."
-COPYRIGHT_RE = re.compile(r'^(Image\s+)?(©|copyright\b)', re.I)
+# Also "Images copyright © ..." and "... courtesy of X. Copyright © ...".
+COPYRIGHT_RE = re.compile(r'^(Images?\s+)?(©|copyright\b)|copyright\s*©', re.I)
 CREDIT_RE = re.compile(r'^(Image )?[Cc]ourtesy of\b|^Image (source|from)\b|^Source:', re.I)
 
 
@@ -156,7 +157,7 @@ def main(pdf):
             continue
 
         raw, ph = it['raw'], cur['phase']
-        if (it['italic'] and CREDIT_RE.match(raw)) or COPYRIGHT_RE.match(raw):
+        if (it['italic'] and CREDIT_RE.match(raw)) or COPYRIGHT_RE.search(raw):
             cur['credits'].append(raw)
             cur['last_y'] = None
             continue
