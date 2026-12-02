@@ -12,6 +12,7 @@ import ScanMasterLobby from './ScanMasterLobby';
 import BuzzFunLobby from './BuzzFunLobby';
 import ScanMasterHome from './ScanMasterHome';
 import ClueLadderHome, { ClueLadderLobby } from './ClueLadderHome';
+import { SystemSprintLobby } from './SystemSprint';
 
 // Where a duel can draw its questions from. The ids are game_modes tags and
 // are whitelisted server-side — this list is the menu, not the authority.
@@ -87,6 +88,20 @@ const GAME_MODES = [
     tagline: 'Vague to obvious',
     facts: ['Six clues a case', 'Wrong guess = next clue', 'Fewest attempts wins'],
     longDescription: 'Each case opens with a brief, vague history. Guess the diagnosis — every wrong guess unlocks a sharper clue. Whoever names it in the fewest attempts wins. Reproductive, Hematology, Gastrointestinal, Endocrine and Immunology, every disease in First Aid, with a study note after each case.',
+    supportsSolo: false,
+  },
+  {
+    // Rapid-fire HY questions on one system, own bank (server/systemsprint)
+    // and own lobby settings (SystemSprintLobby): system, exam focus, length.
+    id: 'system_sprint',
+    name: 'SYSTEM SPRINT',
+    icon: '🏃',
+    shortDesc: 'Rapid-fire HY questions, one system at a time',
+    meta: 'Solo or 2–20 players',
+    accent: '198, 244, 50',
+    tagline: 'One system, flat out',
+    facts: ['20 s a question', 'Step 1 · Step 2 CK · Both', 'Most correct wins'],
+    longDescription: 'Pick a system and sprint through rapid-fire high-yield questions on every part of it. Tailor the run to Step 1, Step 2 CK, or the questions both exams ask. Twenty seconds to answer, ten on the explanation, and everyone can vote to skip ahead. Most correct answers wins. Psychiatry is open now.',
     supportsSolo: false,
   },
   {
@@ -168,6 +183,7 @@ export default function PlayPage({
   medjinxOptions, onMedjinxOptions,
   scanOptions, onScanOptions,
   clOptions, onClOptions,
+  ssOptions, onSsOptions,
   onStartGame, onAddBot, onRemoveBot, onToggleQuickJoin, onLeaveLobby,
   initialMode
 }) {
@@ -400,7 +416,7 @@ export default function PlayPage({
   const isBuzz = lobbyGameMode === 'buzz_fun';
   // Buzz Fun can be played alone; every other mode needs a second player.
   // Buzz Fun and Clue Ladder can be played alone (the server agrees: minPlayersFor).
-  const minPlayers = isBuzz || lobbyGameMode === 'clue_ladder' ? 1 : 2;
+  const minPlayers = isBuzz || lobbyGameMode === 'clue_ladder' || lobbyGameMode === 'system_sprint' ? 1 : 2;
   // Topics picked, in order, as "subject::Topic" keys.
   const buzzTopics = Array.isArray(duelOptions?.topics) ? duelOptions.topics : [];
   const playerCount = lobbyPlayers?.length || 1;
@@ -867,7 +883,7 @@ export default function PlayPage({
             {/* Players */}
             <div className="lobby-players-section">
               <p className="lobby-players-count">
-                {lobbyPlayers?.length || 1} / {['medjinx', 'scan_master', 'clue_ladder'].includes(lobbyGameMode) ? 20 : '∞'} players joined
+                {lobbyPlayers?.length || 1} / {['medjinx', 'scan_master', 'clue_ladder', 'system_sprint'].includes(lobbyGameMode) ? 20 : '∞'} players joined
               </p>
               <div className="lobby-players-list">
                 {(lobbyPlayers || [{ username: username, isHost: true }]).map((player, i) => (
@@ -896,6 +912,8 @@ export default function PlayPage({
               <ScanMasterLobby isHost={isHost} options={scanOptions} onChange={onScanOptions} />
             ) : lobbyGameMode === 'clue_ladder' ? (
               <ClueLadderLobby isHost={isHost} options={clOptions} onChange={onClOptions} />
+            ) : lobbyGameMode === 'system_sprint' ? (
+              <SystemSprintLobby isHost={isHost} options={ssOptions} onChange={onSsOptions} />
             ) : isBuzz ? (
               <BuzzFunLobby isHost={isHost} options={duelOptions} onChange={onDuelOptions} subjects={buzzSubjects} uworldSubjects={buzzUworldSubjects} />
             ) : (
@@ -1291,7 +1309,7 @@ export default function PlayPage({
                 >
                   {playerCount < minPlayers
                     ? '⏳ Waiting for players...'
-                    : lobbyGameMode === 'clue_ladder' ? (playerCount === 1 ? 'Start solo shift →' : 'Start the shift →') : isBuzz && playerCount === 1 ? '▶ Play solo' : '⚔️ Start Game!'}
+                    : lobbyGameMode === 'clue_ladder' ? (playerCount === 1 ? 'Start solo shift →' : 'Start the shift →') : lobbyGameMode === 'system_sprint' ? (playerCount === 1 ? '🏃 Sprint solo' : '🏃 Start the sprint') : isBuzz && playerCount === 1 ? '▶ Play solo' : '⚔️ Start Game!'}
                 </button>
               ) : (
                 <div className="lobby-waiting-msg">

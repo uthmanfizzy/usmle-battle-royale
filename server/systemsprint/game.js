@@ -1,0 +1,445 @@
+'use strict';
+
+/**
+ * System Sprint — rapid-fire high-yield questions on one system.
+ *
+ * The host picks a system (Psychiatry for now), an exam focus and a length.
+ * Everyone gets the same question at the same moment:
+ *   • 20 s to answer (one tap, no changes),
+ *   • then 10 s on the answer and its explanation,
+ *   • then the next question.
+ * Either phase ends early when every HUMAN in the room has voted to skip
+ * (bots never hold a room up). Most correct answers wins; a tie goes to the
+ * player whose correct answers were faster in total.
+ *
+ * Exam focus (each bank row is tagged S1, S2 or B):
+ *   step1  Step 1 questions + the ones both exams ask
+ *   step2  Step 2 CK questions + the ones both exams ask
+ *   both   only the questions both exams ask
+ *   all    everything in the system
+ *
+ * Wire protocol
+ *   → set_ss_options {options}    host, in the lobby
+ *   → ss_answer {index} ack       one answer per question
+ *   → ss_skip ack                 vote to move on (question or explanation)
+ *   → ss_sync                     "send me where we are"
+ *   ← ss_question  the question, its options, the clock
+ *   ← ss_progress  who has answered (never what) and the skip votes
+ *   ← ss_reveal    the answer, the explanation, everyone's result, standings
+ *   ← game_over    the shared event, with gameMode 'system_sprint'
+ */
+
+const bank = require('./bank');
+
+const COUNT_CHOICES = [10, 20, 30, 50];
+const EXAM_CHOICES = ['step1', 'step2', 'both', 'all'];
+const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20 });
+const MAX_PLAYERS = 20;
+const QUESTION_MS = 20000;
+const EXPLAIN_MS = 10000;
+const INTRO_MS = 2500;
+const GRACE_MS = 400;
+
+// Bots: how often they are right and how long they take.
+const BOT_PROFILE = {
+  easy:   { acc: 0.55, ms: [7000, 17000] },
+  hard:   { acc: 0.72, ms: [5000, 14000] },
+  expert: { acc: 0.88, ms: [3500, 11000] },
+};
+
+function sanitizeOptions(raw) {
+  const o = raw && typeof raw === 'object' ? raw : {};
+  return {
+    system: bank.SYSTEMS.some(s => s.id === o.system) ? o.system : DEFAULTS.system,
+    exam: EXAM_CHOICES.includes(o.exam) ? o.exam : DEFAULTS.exam,
+    count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
+  };
+}
+
+/** Does a question tagged `tag` belong in a match with exam focus `exam`? */
+function examFits(tag, exam) {
+  if (exam === 'all') return true;
+  if (exam === 'both') return tag === 'B';
+  if (exam === 'step1') return tag === 'S1' || tag === 'B';
+  if (exam === 'step2') return tag === 'S2' || tag === 'B';
+  return false;
+}
+
+module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload }) {
+  const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
+
+  function catalog() {
+    return {
+      systems: bank.SYSTEMS.map(s => {
+        const qs = bank.questions.filter(q => q.system === s.id);
+        return {
+          id: s.id, name: s.name, icon: s.icon,
+          counts: Object.fromEntries(EXAM_CHOICES.map(e => [e, qs.filter(q => examFits(q.exam, e)).length])),
+        };
+      }),
+      counts: COUNT_CHOICES,
+      exams: EXAM_CHOICES,
+      seconds: QUESTION_MS / 1000,
+      explainSeconds: EXPLAIN_MS / 1000,
+    };
+  }
+
+  // ── A match ───────────────────────────────────────────────────────────────
+
+  /**
+   * The run: the pool for the system and exam, shuffled, spread across
+   * topics so one topic never dominates a short match, then cut to length.
+   */
+  function buildRun(opts) {
+    const pool = bank.questions.filter(q => q.system === opts.system && examFits(q.exam, opts.exam));
+    const byTopic = new Map();
+    for (const q of shuffle(pool)) {
+      if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
+      byTopic.get(q.topic).push(q);
+    }
+    const lanes = shuffle([...byTopic.values()]);
+    const out = [];
+    while (out.length < opts.count && lanes.some(l => l.length)) {
+      for (const lane of lanes) {
+        if (lane.length && out.length < opts.count) out.push(lane.shift());
+      }
+    }
+    // Shuffle the round-robin so topics do not come round in a fixed order,
+    // and give every question its own option order (the same for everyone).
+    return shuffle(out).map(q => {
+      const options = shuffle([q.answer, ...q.wrong]);
+      return { ...q, options, correctIndex: options.indexOf(q.answer) };
+    });
+  }
+
+  function start(lobby) {
+    const opts = sanitizeOptions(lobby.ssOptions);
+    const queue = buildRun(opts);
+    if (!queue.length) {
+      io.to(lobby.id).emit('error', { message: 'No System Sprint questions for that choice yet.' });
+      return;
+    }
+    const sys = bank.SYSTEMS.find(s => s.id === opts.system);
+    lobby.status = 'system_sprint';
+    lobby.ss = {
+      opts, queue, idx: -1, phase: 'intro', timer: null, botTimers: [], botPlans: new Map(),
+      system: sys ? { id: sys.id, name: sys.name, icon: sys.icon } : null,
+      answers: new Map(),   // playerId -> { index, correct, ms }
+      votes: new Set(),
+      openedAt: 0, endsAt: 0, reveal: null,
+      totals: new Map(),    // playerId -> { correct, answered, ms, streak, best }
+      record: new Map(),    // playerId -> [{ topic, correct, answered }]
+      history: [],
+    };
+    for (const p of lobby.players.values()) {
+      p.score = 0;
+      lobby.ss.totals.set(p.id, { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 });
+    }
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length });
+    clearTimeout(lobby.ss.timer);
+    lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
+  }
+
+  function clearBots(s) {
+    for (const t of s.botTimers) clearTimeout(t);
+    s.botTimers = [];
+  }
+
+  function questionPublic(s) {
+    const q = s.queue[s.idx];
+    return {
+      index: s.idx + 1,
+      total: s.queue.length,
+      system: s.system,
+      exam: q.exam,
+      examFocus: s.opts.exam,
+      topic: q.topic,
+      question: q.question,
+      options: q.options,
+      msLeft: Math.max(0, s.endsAt - Date.now()),
+      seconds: QUESTION_MS / 1000,
+    };
+  }
+
+  function progress(lobby) {
+    const s = lobby.ss;
+    const hs = humans(lobby);
+    return {
+      phase: s.phase,
+      answered: [...lobby.players.keys()].filter(id => s.answers.has(id)),
+      votes: hs.filter(p => s.votes.has(p.id)).length,
+      voters: hs.length,
+    };
+  }
+
+  function next(lobby) {
+    const s = lobby.ss;
+    if (!s || lobby.status !== 'system_sprint') return;
+    clearTimeout(s.timer);
+    clearBots(s);
+    s.idx += 1;
+    if (s.idx >= s.queue.length) return finish(lobby, 'complete');
+    s.phase = 'question';
+    s.answers = new Map();
+    s.votes = new Set();
+    s.botPlans = new Map();
+    s.reveal = null;
+    s.openedAt = Date.now();
+    s.endsAt = s.openedAt + QUESTION_MS;
+    io.to(lobby.id).emit('ss_question', questionPublic(s));
+    io.to(lobby.id).emit('ss_progress', progress(lobby));
+    s.timer = setTimeout(() => reveal(lobby), QUESTION_MS + GRACE_MS);
+    for (const bot of lobby.players.values()) if (bot.isBot) scheduleBot(lobby, bot);
+  }
+
+  function scheduleBot(lobby, bot) {
+    const s = lobby.ss;
+    const prof = BOT_PROFILE[bot.difficulty] || BOT_PROFILE.hard;
+    const q = s.queue[s.idx];
+    const at = prof.ms[0] + Math.random() * (prof.ms[1] - prof.ms[0]);
+    const right = Math.random() < prof.acc;
+    const wrongIdx = q.options.map((_, i) => i).filter(i => i !== q.correctIndex);
+    const index = right ? q.correctIndex : wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
+    // Kept so a question the humans skip early still gets the bot's answer
+    // (settleBots), at the time it would have given it.
+    s.botPlans.set(bot.id, { index, ms: Math.round(at) });
+    s.botTimers.push(setTimeout(() => {
+      if (lobby.ss !== s || s.phase !== 'question' || !lobby.players.has(bot.id)) return;
+      applyAnswer(lobby, bot.id, index);
+    }, at));
+  }
+
+  /** The humans moved on early: bots still waiting answer on their plan. */
+  function settleBots(lobby) {
+    const s = lobby.ss;
+    for (const [botId, plan] of s.botPlans) {
+      if (!lobby.players.has(botId) || s.answers.has(botId)) continue;
+      applyAnswer(lobby, botId, plan.index, { ms: plan.ms, quiet: true });
+    }
+  }
+
+  function applyAnswer(lobby, playerId, index, { ms = null, quiet = false } = {}) {
+    const s = lobby.ss;
+    if (s.answers.has(playerId)) return null;
+    const q = s.queue[s.idx];
+    const correct = index === q.correctIndex;
+    s.answers.set(playerId, { index, correct, ms: ms ?? Math.max(0, Date.now() - s.openedAt) });
+    if (!quiet) io.to(lobby.id).emit('ss_progress', progress(lobby));
+    return correct;
+  }
+
+  /** Everyone human has voted to move on: end this phase now. */
+  function maybeAdvance(lobby) {
+    const s = lobby.ss;
+    const hs = humans(lobby);
+    if (!hs.length || !hs.every(p => s.votes.has(p.id))) return;
+    clearTimeout(s.timer);
+    if (s.phase === 'question') s.timer = setTimeout(() => reveal(lobby), 300);
+    else if (s.phase === 'explain') s.timer = setTimeout(() => next(lobby), 250);
+  }
+
+  function standings(lobby) {
+    const s = lobby.ss;
+    return [...lobby.players.values()].map(p => {
+      const t = s.totals.get(p.id) || { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 };
+      return { id: p.id, username: p.username, isBot: Boolean(p.isBot), correct: t.correct, answered: t.answered, ms: t.ms, streak: t.streak, best: t.best };
+    }).sort((a, b) => b.correct - a.correct || a.ms - b.ms || b.answered - a.answered);
+  }
+
+  function reveal(lobby) {
+    const s = lobby.ss;
+    if (!s || lobby.status !== 'system_sprint' || s.phase !== 'question') return;
+    clearTimeout(s.timer);
+    clearBots(s);
+    settleBots(lobby);
+    s.phase = 'explain';
+    s.votes = new Set();
+    const q = s.queue[s.idx];
+
+    const results = [];
+    for (const p of lobby.players.values()) {
+      const a = s.answers.get(p.id);
+      const t = s.totals.get(p.id) || { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 };
+      if (a) t.answered += 1;
+      if (a?.correct) {
+        t.correct += 1;
+        t.ms += a.ms;
+        t.streak += 1;
+        t.best = Math.max(t.best, t.streak);
+      } else {
+        t.streak = 0;
+      }
+      s.totals.set(p.id, t);
+      p.score = t.correct;
+      if (!s.record.has(p.id)) s.record.set(p.id, []);
+      s.record.get(p.id).push({ topic: q.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: q.question, answer: q.answer });
+      results.push({
+        id: p.id, username: p.username, isBot: Boolean(p.isBot),
+        answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct),
+        seconds: a ? Math.round(a.ms / 100) / 10 : null,
+      });
+    }
+    s.history.push({
+      index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer,
+      right: results.filter(r => r.correct).length, of: results.length,
+    });
+    s.reveal = {
+      index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
+      question: q.question, options: q.options, correctIndex: q.correctIndex,
+      explanation: q.explanation, results, standings: standings(lobby),
+      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000,
+    };
+    s.endsAt = Date.now() + EXPLAIN_MS;
+    io.to(lobby.id).emit('ss_reveal', { ...s.reveal, msLeft: EXPLAIN_MS });
+    io.to(lobby.id).emit('ss_progress', progress(lobby));
+    s.timer = setTimeout(() => next(lobby), EXPLAIN_MS + GRACE_MS);
+  }
+
+  /** Per player: topics they got every question right on, and ones they missed. */
+  function reviewFor(rows) {
+    const byTopic = new Map();
+    for (const r of rows) {
+      if (!byTopic.has(r.topic)) byTopic.set(r.topic, { topic: r.topic, played: 0, correct: 0 });
+      const t = byTopic.get(r.topic);
+      t.played += 1;
+      t.correct += r.correct ? 1 : 0;
+    }
+    const topics = [...byTopic.values()];
+    return {
+      strong: topics.filter(t => t.correct === t.played).sort((a, b) => b.played - a.played).slice(0, 4),
+      weak: topics.filter(t => t.correct < t.played).sort((a, b) => (a.correct / a.played) - (b.correct / b.played) || b.played - a.played).slice(0, 4),
+      missed: rows.filter(r => !r.correct).map(r => ({ question: r.question, answer: r.answer, topic: r.topic, answered: r.answered })),
+    };
+  }
+
+  function finish(lobby, reason) {
+    const s = lobby.ss;
+    if (!s || lobby.status === 'game_over') return;
+    clearTimeout(s.timer);
+    clearBots(s);
+    s.phase = 'done';
+    lobby.status = 'game_over';
+
+    const rows = standings(lobby);
+    const sorted = rows.map(r => lobby.players.get(r.id)).filter(Boolean);
+    const played = s.history.length;
+    lobby.correctCounts = new Map(rows.map(r => [r.id, r.correct]));
+    lobby.answeredCounts = new Map(rows.map(r => [r.id, r.answered]));
+    lobby.questionIdx = Math.max(0, played - 1);
+
+    const players = rows.map((r, i) => ({
+      id: r.id, username: r.username, isBot: r.isBot, place: i + 1,
+      correct: r.correct, answered: r.answered, played, score: r.correct,
+      seconds: Math.round(r.ms / 100) / 10, bestStreak: r.best, lives: 0, alive: true,
+      review: reviewFor(s.record.get(r.id) || []),
+    }));
+    io.to(lobby.id).emit('game_over', {
+      gameMode: 'system_sprint', reason,
+      winner: players[0]?.username || null,
+      players, total: played, system: s.system, exam: s.opts.exam, history: s.history,
+    });
+    awardXP(lobby, sorted).catch(err => console.error('[awardXP system sprint]', err.message));
+  }
+
+  // ── Player actions ────────────────────────────────────────────────────────
+
+  function room(socket) {
+    const lobby = lobbies.get(socket.lobbyId);
+    const s = lobby?.ss;
+    if (!lobby || !s || lobby.status !== 'system_sprint' || !lobby.players.has(socket.id)) return null;
+    return { lobby, s };
+  }
+
+  function onAnswer(socket, payload, ack) {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    const r = room(socket);
+    if (!r) return reply({ ok: false });
+    const { lobby, s } = r;
+    if (s.phase !== 'question' || Date.now() > s.endsAt + GRACE_MS) return reply({ ok: false, reason: 'closed' });
+    const index = Number(payload?.index);
+    if (!Number.isInteger(index) || index < 0 || index >= s.queue[s.idx].options.length) return reply({ ok: false, reason: 'bad' });
+    if (s.answers.has(socket.id)) return reply({ ok: false, reason: 'answered' });
+    const correct = applyAnswer(lobby, socket.id, index);
+    reply({ ok: true, correct });
+  }
+
+  function onSkip(socket, ack) {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    const r = room(socket);
+    if (!r) return reply({ ok: false });
+    const { lobby, s } = r;
+    if (s.phase !== 'question' && s.phase !== 'explain') return reply({ ok: false, reason: 'closed' });
+    s.votes.add(socket.id);
+    io.to(lobby.id).emit('ss_progress', progress(lobby));
+    reply({ ok: true });
+    maybeAdvance(lobby);
+  }
+
+  function sync(socket) {
+    const r = room(socket);
+    if (!r) return;
+    const { lobby, s } = r;
+    if (s.phase === 'question') {
+      socket.emit('ss_question', questionPublic(s));
+      const mine = s.answers.get(socket.id);
+      if (mine) socket.emit('ss_mine', { index: mine.index, correct: mine.correct });
+    } else if (s.phase === 'explain' && s.reveal) {
+      socket.emit('ss_reveal', { ...s.reveal, msLeft: Math.max(0, s.endsAt - Date.now()) });
+    } else {
+      return;
+    }
+    socket.emit('ss_progress', progress(lobby));
+  }
+
+  // ── Leaving, resetting ────────────────────────────────────────────────────
+
+  function onLeave(lobby, socketId) {
+    const s = lobby.ss;
+    if (!s) return;
+    s.votes.delete(socketId);
+    if (!humans(lobby).length) {
+      clearTimeout(s.timer);
+      clearBots(s);
+      lobbies.delete(lobby.id);
+      return;
+    }
+    if (s.phase === 'question' || s.phase === 'explain') {
+      io.to(lobby.id).emit('ss_progress', progress(lobby));
+      maybeAdvance(lobby);
+    }
+  }
+
+  function reset(lobby) {
+    const s = lobby.ss;
+    if (!s) return;
+    clearTimeout(s.timer);
+    clearBots(s);
+    lobby.ss = null;
+  }
+
+  function attach(socket) {
+    socket.on('set_ss_options', ({ options } = {}, ack) => {
+      const reply = typeof ack === 'function' ? ack : () => {};
+      const lobby = lobbies.get(socket.lobbyId);
+      if (!lobby || lobby.gameMode !== 'system_sprint') return reply({ ok: false });
+      if (lobby.hostId !== socket.id) return reply({ ok: false, error: 'Only the host can change the settings.' });
+      if (lobby.status !== 'waiting') return reply({ ok: false, error: 'The match has already started.' });
+      lobby.ssOptions = sanitizeOptions(options);
+      io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
+      reply({ ok: true, options: lobby.ssOptions });
+    });
+    socket.on('ss_answer', (payload, ack) => onAnswer(socket, payload, ack));
+    socket.on('ss_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack));
+    socket.on('ss_sync', () => sync(socket));
+  }
+
+  return {
+    MAX_PLAYERS, QUESTION_MS, EXPLAIN_MS,
+    sanitizeOptions, start, attach, onLeave, reset, catalog,
+    // exported for tests
+    _buildRun: buildRun,
+  };
+};
+
+module.exports.examFits = examFits;
+module.exports.sanitizeOptions = sanitizeOptions;
