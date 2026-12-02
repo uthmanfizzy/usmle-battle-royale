@@ -27,8 +27,8 @@ WORK = os.path.join(ROOT, 'work')
 IMG_DIR = os.path.join(WORK, 'images')
 MAX_W = 1000  # px; figures are re-encoded no wider than this
 # Per part: pages holding only blank gradient placeholders, not figures.
-# Part 1: pages 170-174 (after Question 123).
-SKIP_FIG_PAGES_BY_PART = {1: {170, 171, 172, 173, 174}, 2: set(), 3: set(), 4: set()}
+# Part 1: pages 170-174 (after Question 123). Part 5: 444-446 (Question 370).
+SKIP_FIG_PAGES_BY_PART = {1: {170, 171, 172, 173, 174}, 2: set(), 3: set(), 4: set(), 5: {444, 445, 446}}
 SKIP_FIG_PAGES = set()
 PART = 1
 
