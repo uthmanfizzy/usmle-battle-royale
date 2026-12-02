@@ -187,8 +187,8 @@ export const QUESTION_BANK_MODES = [
     heroLabel: 'MedRx',
     back: { route: '/?story=1', label: 'Story Mode' },
     // The PDF banks: Part 1 (429, MRX-001…429), Part 2 (455, MRX-430…884),
-    // Part 3 (432, MRX-885…1316).
-    targetTotal: 1316,
+    // Part 3 (432, MRX-885…1316), Part 4 (439, MRX-1317…1755).
+    targetTotal: 1755,
   },
 ];
 
