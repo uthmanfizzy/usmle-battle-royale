@@ -279,6 +279,13 @@ const showCell = (v) => {
   if (/[↑↓—]/.test(v) || /^-?\d/.test(v)) return v;
   return `${UP_WORD.test(v) ? '↑ ' : DOWN_WORD.test(v) ? '↓ ' : ''}${cap(v)}`;
 };
+// An "arrow" question: its choices are a table of ↑ / ↓ (or high / low)
+// cells, eg Ghrelin ↓ | Leptin ↑ | Insulin ↑. MW Concise can skip these.
+function isArrowCase(c) {
+  const t = c.orig ? origTable(c) : c.cols ? { cols: c.cols, cells: null } : null;
+  if (!t) return false;
+  return choicesOf(c).items.some(o => (t.cells ? t.cells[o.key] : cellsOf(o.key))?.some(v => cellTone(String(v))));
+}
 const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
@@ -492,7 +499,7 @@ function WardList({ cases, chapters, picked, onAll, onToggle, progress, stats, r
   );
 }
 
-function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
+function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
@@ -645,6 +652,16 @@ function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel,
             <small>{doneToday} of {inWards.length} in these wards done today</small>
           </span>
         </button>
+        {/* MW Concise only: leave out the ↑ / ↓ table questions. */}
+        {skipArrows != null && (
+          <button type="button" className={`hq-switch${skipArrows ? ' is-on' : ''}`} role="switch" aria-checked={skipArrows} onClick={() => { onSkipArrows?.(!skipArrows); S.tap(); }}>
+            <span className="hq-switch-knob" aria-hidden="true" />
+            <span>
+              <b>Skip arrow questions</b>
+              <small>Leave out questions answered with a table of ↑ / ↓ changes</small>
+            </span>
+          </button>
+        )}
       </section>
 
       <div className="hq-start-row">
@@ -653,7 +670,7 @@ function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel,
             ? <p className="hq-empty">No questions in these wards carry that rating yet. Pick another rating, or “Any”.</p>
             : <p className="hq-empty">You have done every question in these wards today. 🎉 Turn off “Skip questions I did today” to go again.</p>
         ) : (
-          <button type="button" className="hq-start" onClick={() => onStart(shuffle(pool).slice(0, want), cfg.subject)}>
+          <button type="button" className="hq-start" onClick={() => onStart(shuffle(pool), cfg.subject, want)}>
             Start {want} question{want === 1 ? '' : 's'} <span aria-hidden="true">→</span>
           </button>
         )}
@@ -1594,11 +1611,26 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   // UW Concise loads its cases' UW Original options first (a moment's wait).
   const starting = useRef(false);
-  function start(list, subj) {
-    if (!extras) return begin(list, subj);
+  // list: the whole shuffled pool; want: how many to run.
+  function start(list, subj, want = list.length) {
+    if (!extras) return begin(list.slice(0, want), subj);
     if (starting.current) return;
     starting.current = true;
-    withOriginalOptions(list).then(l => { starting.current = false; begin(l, subj); });
+    pickCases(list, want, uwcPrefs.skipArrows).then(l => { starting.current = false; begin(l, subj); });
+  }
+  // MW Concise: load the MW Original options, and with "Skip arrow questions"
+  // on, drop the ↑ / ↓ table questions and keep loading further cases from
+  // the pool until the block is full (or the pool runs out).
+  async function pickCases(list, want, skipArrows) {
+    if (!skipArrows) return withOriginalOptions(list.slice(0, want));
+    const pool = list.filter(c => !c.cols);   // Concise's own table questions are all arrows
+    const out = [];
+    for (let i = 0; i < pool.length && out.length < want;) {
+      const chunk = pool.slice(i, i + Math.max(10, Math.ceil((want - out.length) * 1.3)));
+      i += chunk.length;
+      out.push(...(await withOriginalOptions(chunk)).filter(c => !isArrowCase(c)));
+    }
+    return out.slice(0, want);
   }
   function begin(list, subj) {
     study.flush();                       // anything left from a cycle ended early
@@ -1632,7 +1664,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
     const cfg = readSetup(bank);
     const { pool } = poolFor(bank, cfg, { ...mine.ratings, ...ratings });
     if (!pool.length) { setPhase('setup'); return; }
-    start(shuffle(pool).slice(0, cfg.size === 0 ? pool.length : cfg.size), cfg.subject);
+    start(shuffle(pool), cfg.subject, cfg.size === 0 ? pool.length : cfg.size);
   }
 
   const score = log.filter(r => r.right).length;
@@ -1643,7 +1675,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} stats={stats || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
+          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} skipArrows={extras ? !!uwcPrefs.skipArrows : null} onSkipArrows={(v) => setUwcPref({ skipArrows: v })} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} stats={stats || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
         )}
         {phase === 'run' && queue[index] && (
           <Question

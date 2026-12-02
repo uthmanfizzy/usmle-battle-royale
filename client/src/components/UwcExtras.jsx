@@ -133,6 +133,7 @@ export const UWC_DEFAULTS = {
   choiceLayout: 'grid',
   recallCards: true,  // "Lock it in" hides each detail until tapped
   hintsDefault: false,// show the stem's bold clues from the start
+  skipArrows: false,  // leave ↑ / ↓ table questions out of new blocks
   markColour: 'yellow',
   showStreak: true,   // streak and score in the top bar
 };
@@ -484,6 +485,7 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
             <div className="uwc-field">
               <PrefToggle prefs={prefs} setPref={setPref} k="confidence" title="Confidence check" sub="Mark sure or unsure before you answer; results list lucky guesses and confident misses." />
               <PrefToggle prefs={prefs} setPref={setPref} k="hintsDefault" title="Hints on from the start" sub="Show the stem's key clues in bold on every question." />
+              <PrefToggle prefs={prefs} setPref={setPref} k="skipArrows" title="Skip arrow questions" sub="Leave questions answered with a table of ↑ / ↓ changes out of new blocks." />
               <PrefToggle prefs={prefs} setPref={setPref} k="recallCards" title="Recall cards" sub={'"Lock it in" hides each detail until you tap. Off: every point is shown.'} />
               <small className="uwc-hint">On every question: right-click or long-press a choice to cross it out, and 🖍 Highlight to mark the stem.</small>
             </div>
