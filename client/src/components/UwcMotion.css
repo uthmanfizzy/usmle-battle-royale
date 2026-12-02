@@ -1,0 +1,163 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   MW Concise page animations (UwcExtras: Settings → Animation).
+     data-uwc-anim   full | subtle | off
+     --uwc-anim-k    speed multiplier: 1.5 slow, 1 normal, 0.6 fast
+   Background motion is a separate setting (data-uwc-motion).
+   As in HydQbank.css, entrances only MOVE content in and never start from
+   opacity 0, so nothing can be left invisible if an animation stalls.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.hq-screen--uwc { --uwc-anim-k: 1; }
+.hq-screen--uwc { --uwc-t: calc(1s * var(--uwc-anim-k)); }
+
+/* ── Full ───────────────────────────────────────────────────────────────── */
+/* The case card swings up into place. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-card {
+  transform-origin: 50% 100%;
+  animation: uwcm-card calc(var(--uwc-t) * 0.6) cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+@keyframes uwcm-card { from { transform: perspective(900px) translateY(34px) rotateX(9deg) scale(0.97); opacity: 0.35; } }
+
+/* The stem and question line settle in just after the card. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-stem-wrap { animation: uwcm-rise calc(var(--uwc-t) * 0.5) ease both; animation-delay: calc(var(--uwc-t) * 0.08); }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-ask { animation: uwcm-rise calc(var(--uwc-t) * 0.45) ease both; animation-delay: calc(var(--uwc-t) * 0.16); }
+@keyframes uwcm-rise { from { transform: translateY(12px); opacity: 0.4; } }
+
+/* Choices deal in one after another, from the left. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt {
+  animation: uwcm-deal calc(var(--uwc-t) * 0.5) cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--uwc-t) * (0.2 + var(--i, 0) * 0.07));
+  transition: transform calc(var(--uwc-t) * 0.18) ease, box-shadow calc(var(--uwc-t) * 0.18) ease, border-color 0.2s, background 0.2s, opacity 0.3s, filter 0.3s;
+}
+@keyframes uwcm-deal { from { transform: translateX(-22px) scale(0.96); opacity: 0.35; } }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt:not(:disabled):active { transform: translateY(1px) scale(0.985); }
+
+/* Right: a glowing ring pulses out from the answer. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt.is-right {
+  animation: uwcm-right calc(var(--uwc-t) * 0.9) ease both;
+}
+@keyframes uwcm-right {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(62, 224, 143, 0.55); }
+  30% { transform: scale(1.045); box-shadow: 0 0 0 10px rgba(62, 224, 143, 0.18); }
+  100% { transform: scale(1); box-shadow: 0 0 0 18px rgba(62, 224, 143, 0); }
+}
+/* Wrong pick: the chosen option shakes. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt.is-wrong { animation: uwcm-shake calc(var(--uwc-t) * 0.5) ease both; }
+@keyframes uwcm-shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+/* The others step back. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-opt.is-dim { animation: none; filter: saturate(0.6); }
+
+/* The verdict and explanation unfold, section by section. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-exp {
+  transform-origin: 50% 0;
+  animation: uwcm-unfold calc(var(--uwc-t) * 0.55) cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+@keyframes uwcm-unfold { from { transform: translateY(18px) scaleY(0.94); opacity: 0.4; } }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-verdict { animation: uwcm-rise calc(var(--uwc-t) * 0.4) ease both; animation-delay: calc(var(--uwc-t) * 0.12); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-sec { animation: uwcm-rise calc(var(--uwc-t) * 0.45) ease both; }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-sec:nth-child(1) { animation-delay: calc(var(--uwc-t) * 0.2); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-sec:nth-child(2) { animation-delay: calc(var(--uwc-t) * 0.32); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-sec:nth-child(3) { animation-delay: calc(var(--uwc-t) * 0.44); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-lines li,
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-nots li { animation: uwcm-line calc(var(--uwc-t) * 0.4) ease both; }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-lines li:nth-child(2), .hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-nots li:nth-child(2) { animation-delay: calc(var(--uwc-t) * 0.08); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-lines li:nth-child(3), .hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-nots li:nth-child(3) { animation-delay: calc(var(--uwc-t) * 0.16); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-lines li:nth-child(n+4), .hq-screen--uwc[data-uwc-anim="full"] .uwc-exp-nots li:nth-child(n+4) { animation-delay: calc(var(--uwc-t) * 0.24); }
+@keyframes uwcm-line { from { transform: translateX(-10px); opacity: 0.45; } }
+
+/* Recall cards: hover lift, and a flip when one is turned over. */
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-recall-card { transition: transform calc(var(--uwc-t) * 0.18) ease, background 0.2s, border-color 0.2s; }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-recall-card:not(:disabled):hover { transform: translateY(-2px); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-recall li.is-open .uwc-recall-card { animation: uwcm-flip calc(var(--uwc-t) * 0.5) ease both; transform-origin: 50% 0; }
+@keyframes uwcm-flip { from { transform: perspective(700px) rotateX(-65deg); opacity: 0.4; } }
+
+/* Ratings and small controls. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-rate-btn { transition: transform calc(var(--uwc-t) * 0.15) ease, box-shadow calc(var(--uwc-t) * 0.15) ease; }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-rate-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-rate-btn:active { transform: scale(0.96); }
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-conf-btn.is-on,
+.hq-screen--uwc[data-uwc-anim="full"] .uwc-mark-btn.is-on { animation: uwcm-pop calc(var(--uwc-t) * 0.35) ease; }
+@keyframes uwcm-pop { 45% { transform: scale(1.12); } }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-bar i { transition: width calc(var(--uwc-t) * 0.6) cubic-bezier(0.2, 0.9, 0.3, 1); }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-next { transition: transform calc(var(--uwc-t) * 0.15) ease, filter 0.2s; }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-next:hover { transform: translateY(-2px); filter: brightness(1.06); }
+/* Once answered, the clue highlights sweep in to invite a tap. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-stem.is-live .hq-clue {
+  background-size: 100% 100%;
+  animation: uwcm-sweep calc(var(--uwc-t) * 0.7) ease both;
+  animation-delay: calc(var(--uwc-t) * 0.25);
+}
+@keyframes uwcm-sweep { from { filter: brightness(1.8); } }
+/* The results ring and rows. */
+.hq-screen--uwc[data-uwc-anim="full"] .hq-ring { animation: uwcm-card calc(var(--uwc-t) * 0.7) cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+.hq-screen--uwc[data-uwc-anim="full"] .hq-summary-list li { animation: uwcm-line calc(var(--uwc-t) * 0.35) ease both; animation-delay: calc(var(--uwc-t) * (0.3 + min(var(--i, 0), 12) * 0.04)); }
+
+/* ── Subtle: short, small moves; no shakes, pulses or flips ───────────────── */
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-card,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-exp { animation: uwcm-soft calc(var(--uwc-t) * 0.3) ease both; }
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-opt { animation: uwcm-soft calc(var(--uwc-t) * 0.25) ease both; animation-delay: calc(var(--uwc-t) * var(--i, 0) * 0.03); }
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-opt.is-right,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-opt.is-wrong,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-card.is-wrong,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-verdict-icon,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-burst i,
+.hq-screen--uwc[data-uwc-anim="subtle"] .hq-streak.is-hot { animation: none; }
+@keyframes uwcm-soft { from { transform: translateY(6px); opacity: 0.6; } }
+
+/* ── Off: nothing on the page moves (the background has its own setting) ── */
+.hq-screen--uwc[data-uwc-anim="off"] .hq-wrap *,
+.hq-screen--uwc[data-uwc-anim="off"] .hq-wrap *::before,
+.hq-screen--uwc[data-uwc-anim="off"] .hq-wrap *::after,
+.hq-screen--uwc[data-uwc-anim="off"] .uwc-back,
+.hq-screen--uwc[data-uwc-anim="off"] .uwc-sheet,
+.hq-screen--uwc[data-uwc-anim="off"] .uwc-drawer { animation: none !important; transition: none !important; }
+.hq-screen--uwc[data-uwc-anim="off"] .hq-plus { display: none; }
+
+/* ── Answer choices: one column instead of two ─────────────────────────── */
+.hq-screen--uwc[data-uwc-choices="list"] .hq-options:not(.hq-options--table) { grid-template-columns: 1fr; }
+
+/* ── Settings: a full-height panel from the LEFT, with section tabs ──────── */
+.uwc-back--left { align-items: stretch; justify-content: flex-start; padding: 0; }
+.uwc-sheet--left {
+  width: min(440px, 100%); height: 100%; max-height: none; max-width: none;
+  border-radius: 0 22px 22px 0; border-left: 0; padding: 0; gap: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: uwcm-from-left calc(var(--uwc-t, 1s) * 0.3) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes uwcm-from-left { from { transform: translateX(-100%); } }
+.uwc-sheet--left .uwc-sheet-head { padding: 20px 20px 12px; }
+.uwc-tabs {
+  display: flex; gap: 6px; padding: 0 16px 12px; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--hq-line);
+}
+.uwc-tabs::-webkit-scrollbar { display: none; }
+.uwc-tabs button {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--hq-line); background: transparent; color: var(--hq-dim);
+  font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.uwc-tabs button:hover { color: var(--hq-text); }
+.uwc-tabs button.is-on { background: var(--hq-cyan); border-color: var(--hq-cyan); color: var(--hq-on-cyan, #111); }
+.uwc-sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 28px; display: grid; gap: 6px; align-content: start; scroll-padding-top: 8px; }
+.uwc-sec { display: grid; gap: 16px; padding: 16px 0 18px; border-bottom: 1px solid var(--hq-line); }
+.uwc-sec:last-of-type { border-bottom: 0; }
+.uwc-sec-title { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.02em; color: var(--hq-text); }
+.uwc-sub { display: grid; gap: 16px; transition: opacity 0.2s; }
+.uwc-sub.is-off { opacity: 0.45; pointer-events: none; }
+.uwc-sub .uwc-field .uwc-toggle + .uwc-toggle { margin-top: 8px; }
+.uwc-sec .uwc-field .uwc-toggle + .uwc-toggle { margin-top: 8px; }
+.uwc-preview {
+  justify-self: start; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--hq-line);
+  background: rgba(var(--hq-card-rgb, 40, 30, 20), 0.6); color: var(--hq-text); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+}
+.uwc-preview:hover:not(:disabled) { border-color: var(--hq-cyan); }
+.uwc-preview:disabled { opacity: 0.5; cursor: default; }
+.uwc-sheet--left .uwc-reset { margin-top: 8px; }
+.uwc-sheet--left .uwc-seg { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .uwc-sheet--left { width: 100%; border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uwc-sheet--left { animation-duration: 0.01s; }
+}

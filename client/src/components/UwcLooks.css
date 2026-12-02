@@ -123,7 +123,7 @@
 .uwc-mark-clear { color: var(--hq-dim); }
 .uwc-mark-clear:hover, .uwc-mark-btn:hover { border-color: var(--hq-cyan); }
 .hq-stem.is-marking { cursor: text; outline: 2px dashed rgba(230, 184, 0, 0.7); outline-offset: 8px; border-radius: 4px; }
-::highlight(uwc-mark) { background-color: rgba(255, 216, 77, 0.75); color: #221a00; }
+::highlight(uwc-mark) { background-color: var(--uwc-mark, rgba(255, 216, 77, 0.75)); color: #221a00; }
 
 /* ── Confidence ────────────────────────────────────────────────────────── */
 .uwc-conf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 var(--uwc-gap, 14px); }

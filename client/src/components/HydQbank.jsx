@@ -3,6 +3,11 @@ import { BIO_CASES, BIO_BY_ID, BIO_CHAPTERS, INHERIT_LABEL } from '../hyd/bioCas
 import QB from '../hyd/qbank/bioQbank';
 import { IMMUNO_CASES, IMMUNO_BY_ID, IMMUNO_CHAPTERS } from '../hyd/immuno/immunoCases';
 import { hydSfx } from '../hydSfx';
+import { uwcSfx, setUwcSound } from '../uwcSfx';
+// Sounds: MW Concise has its own set (uwcSfx, set from its settings); the HY
+// banks keep hydSfx. HydQbank picks the active set for the bank it shows.
+let activeSfx = hydSfx;
+const S = new Proxy({}, { get: (_, k) => activeSfx[k] || hydSfx[k] || (() => {}) });
 import { createHydMusic, hydMusicPref, setHydMusicPref } from '../hydMusic';
 import { HEME_CASES, HEME_BY_ID, HEME_CHAPTERS } from '../hyd/heme/hemeCases';
 import { REPRO_CASES, REPRO_BY_ID, REPRO_CHAPTERS } from '../hyd/repro/reproCases';
@@ -183,6 +188,13 @@ export const BANKS = {
   },
 };
 const answerSOf = (bank) => bank.answerS || 40;
+// The setup blurb with the student's own clock lengths (MW Concise settings).
+function timedBlurb(text, answerS, readS) {
+  let t = String(text || '');
+  if (answerS != null) t = t.replace(/\d+ s to answer/, answerS ? `${answerS} s to answer` : 'no answer clock');
+  if (readS != null) t = t.replace(/\d+ s to read/, readS ? `${readS} s to read` : 'read at your own pace');
+  return t;
+}
 const themeOf = (bank, subject) => bank.subjectTheme?.[subject] || bank.theme;
 // The choices on a card: HY cases offer their look-alike cases; UW Concise
 // cases carry their own (a = the answer, wrong = { choice: why it is ruled out }).
@@ -350,7 +362,7 @@ function Clock({ left, total, label }) {
   );
 }
 
-function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject, onSettings }) {
+function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
@@ -360,7 +372,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
   const toggleRating = (key) => {
     const has = cfg.ratings.includes(key);
     save({ ...cfg, ratings: has ? cfg.ratings.filter(x => x !== key) : [...cfg.ratings, key] });
-    hydSfx.tap();
+    S.tap();
   };
   const ratedCount = (key) => inWards.filter(c => (mine.ratings[c.id] || 'unrated') === key).length;
   const want = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
@@ -370,7 +382,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
   const toggleWard = (id) => {
     const has = cfg.chapters.includes(id);
     save({ ...cfg, chapters: has ? cfg.chapters.filter(x => x !== id) : [...cfg.chapters, id] });
-    hydSfx.tap();
+    S.tap();
   };
 
   return (
@@ -385,12 +397,12 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
       <header className="hq-hero">
         <span className="hq-kicker"><span className="hq-pulse-dot" /> {bank.kicker}</span>
         <h1>{bank.h1[0]}<em>{bank.h1[1]}</em>{bank.h1[2]}</h1>
-        <p>{bank.blurb}</p>
+        <p>{timedBlurb(bank.blurb, answerS, readS)}</p>
         <div className="hq-hero-stats">
           <span><b>{cases.length}</b> cases</span>
           <span><b>{learned}</b> seen ever</span>
           <span><b>{seen.size}</b> done today</span>
-          <span><b>{answerSOf(bank)}s</b> per question</span>
+          <span>{answerS === 0 ? <><b>No</b> clock</> : <><b>{answerS ?? answerSOf(bank)}s</b> per question</>}</span>
         </div>
       </header>
 
@@ -413,7 +425,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
               key={sub.id}
               type="button"
               className={`hq-subject${cfg.subject === sub.id ? ' is-on' : ''}${sub.open ? '' : ' is-locked'}`}
-              onClick={sub.open ? () => { if (sub.id !== cfg.subject) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } hydSfx.tap(); } : undefined}
+              onClick={sub.open ? () => { if (sub.id !== cfg.subject) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } S.tap(); } : undefined}
               disabled={!sub.open}
               aria-pressed={cfg.subject === sub.id}
             >
@@ -428,7 +440,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
       <section className="hq-panel">
         <h2><span>2</span> Wards</h2>
         <div className="hq-chips">
-          <button type="button" className={`hq-chip${cfg.chapters.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, chapters: [] }); hydSfx.tap(); }}>
+          <button type="button" className={`hq-chip${cfg.chapters.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, chapters: [] }); S.tap(); }}>
             ✨ All <small>{cases.length}</small>
           </button>
           {chapters.map(ch => {
@@ -446,9 +458,9 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
         <h2><span>3</span> Questions this cycle</h2>
         <div className="hq-chips">
           {SIZES.map(n => (
-            <button key={n} type="button" className={`hq-chip hq-chip--num${cfg.size === n && !custom ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: n }); hydSfx.tap(); }}>{n}</button>
+            <button key={n} type="button" className={`hq-chip hq-chip--num${cfg.size === n && !custom ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: n }); S.tap(); }}>{n}</button>
           ))}
-          <button type="button" className={`hq-chip hq-chip--num${cfg.size === 0 ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: 0 }); hydSfx.tap(); }}>All</button>
+          <button type="button" className={`hq-chip hq-chip--num${cfg.size === 0 ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: 0 }); S.tap(); }}>All</button>
           <label className={`hq-custom${custom ? ' is-on' : ''}`}>
             <span>Custom</span>
             <input
@@ -473,7 +485,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
         <section className="hq-panel">
           <h2><span>4</span> Study by your rating <small className="hq-h2-note">optional</small></h2>
           <div className="hq-chips">
-            <button type="button" className={`hq-chip${cfg.ratings.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, ratings: [] }); hydSfx.tap(); }}>
+            <button type="button" className={`hq-chip${cfg.ratings.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, ratings: [] }); S.tap(); }}>
               ✨ Any <small>{inWards.length}</small>
             </button>
             {FA_RATING_FILTERS.map(r => (
@@ -488,7 +500,7 @@ function Setup({ bank, onStart, onExit, exitLabel, clinic, onClinic, progress, m
 
       <section className="hq-panel">
         <h2><span>{mine.signedIn ? 5 : 4}</span> Today</h2>
-        <button type="button" className={`hq-switch${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); hydSfx.tap(); }}>
+        <button type="button" className={`hq-switch${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); S.tap(); }}>
           <span className="hq-switch-knob" aria-hidden="true" />
           <span>
             <b>Skip questions I did today</b>
@@ -611,7 +623,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
               tabIndex={0}
               ref={(el) => { btnRefs.current[i] = el; }}
               className={`hq-clue${open === i ? ' is-open' : ''}`}
-              onClick={() => { setOpen(open === i ? null : i); hydSfx.tap(); }}
+              onClick={() => { setOpen(open === i ? null : i); S.tap(); }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(open === i ? null : i); } }}
               aria-expanded={open === i}
             >
@@ -646,11 +658,12 @@ function recallOf(h) {
   return m ? { key: m[1], body: m[2][0].toUpperCase() + m[2].slice(1) } : { key: null, body: h };
 }
 
-function StructuredExp({ x, hy, rows, pick, showLabel }) {
+function StructuredExp({ x, hy, rows, pick, showLabel, recall = true }) {
+  // recall off (a setting): every point is shown open, nothing to tap.
   const cards = hy.map(recallOf);
-  const hidden = cards.filter(cd => cd.key).length;
+  const hidden = recall ? cards.filter(cd => cd.key).length : 0;
   const [shown, setShown] = useState(() => new Set());
-  const flip = (i) => { setShown(prev => { const n = new Set(prev); n.add(i); return n; }); hydSfx.tap(); };
+  const flip = (i) => { setShown(prev => { const n = new Set(prev); n.add(i); return n; }); S.flip(); };
   const revealAll = () => setShown(new Set(cards.map((_, i) => i)));
   const recalled = cards.filter((cd, i) => cd.key && shown.has(i)).length;
   return (
@@ -689,7 +702,7 @@ function StructuredExp({ x, hy, rows, pick, showLabel }) {
           {hidden > 0 && recalled === 0 && <p className="uwc-recall-tip">Say the answer to yourself, then tap to check.</p>}
           <ol className="uwc-recall">
             {cards.map((cd, i) => {
-              const open = !cd.key || shown.has(i);
+              const open = !recall || !cd.key || shown.has(i);
               const body = <span className="uwc-recall-body">{sentences(cd.body).map((l, j) => <span key={j}>{l}</span>)}</span>;
               if (!cd.key) return <li key={i} className="is-plain">{body}</li>;
               return (
@@ -724,7 +737,7 @@ function RatingBar({ current, onRate, problem, sqlFile = 'hy-fun-ratings-migrati
               <button key={it.key} type="button"
                 className={`hq-rate-btn hq-rate-btn--${it.key}${current === it.key ? ' is-on' : ''}`}
                 aria-pressed={current === it.key}
-                onClick={() => { onRate(it.key); hydSfx.tap(); }}>
+                onClick={() => { onRate(it.key); S.rate(); }}>
                 <span aria-hidden="true">{it.icon}</span> {it.label}
               </button>
             ))}
@@ -877,8 +890,8 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
 
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null }) {
   const q = cardOf(c);
-  const ANSWER = answerSOf(bank);
-  const READ = bank.readS || 0;                  // 0: the explanation waits for the student
+  const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
+  const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
   const { correct, items } = useMemo(() => choicesOf(c), [c]);
   // UW Original options keep their order; Concise's own choices are shuffled.
   const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
@@ -903,10 +916,10 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const labsMade = labs ? labs.filter(l => guesses[l.name]).length : 0;
   function guessLab(l, f) {
     setGuesses(g => (g[l.name] ? g : { ...g, [l.name]: f }));
-    if (f === l.flag) hydSfx.correct(); else hydSfx.wrong();
+    if (f === l.flag) S.correct(); else S.wrong();
   }
   const hasLabs = !!(labs || bank.allLabs);
-  function openLabs() { if (!paused) { setLabsOpen(true); hydSfx.tap(); } }
+  function openLabs() { if (!paused) { setLabsOpen(true); S.tap(); } }
   const remaining = useRef(ANSWER * 1000);
   const expRef = useRef(null);
   const moved = useRef(false);                  // one advance per question
@@ -926,14 +939,14 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [marking, setMarking] = useState(false);
   // MW Concise: the stem's bold clues stay plain until the student asks for hints.
   const hintsOk = !!bank.extras;
-  const [hints, setHints] = useState(false);
+  const [hints, setHints] = useState(!!tools?.hintsDefault);
   const [marks, setMarks] = useState([]);           // [{ s, e }] offsets into the stem text
   const stemRef = useRef(null);
   const press = useRef({ t: null, fired: false });
   function toggleStrike(id) {
     if (!tools || done) return;
     setStruck(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-    hydSfx.tap();
+    S.cross();
   }
   // Long-press (touch) crosses out; the click that ends the press is ignored.
   const pressProps = (id) => (!tools || done ? {} : {
@@ -972,7 +985,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         if (!root.contains(r.commonAncestorContainer)) return;
         const s = offsetOf(root, r.startContainer, r.startOffset);
         const en = offsetOf(root, r.endContainer, r.endOffset);
-        if (s != null && en != null && en > s) { setMarks(m => addMark(m, s, en)); hydSfx.tap(); }
+        if (s != null && en != null && en > s) { setMarks(m => addMark(m, s, en)); S.mark(); }
         sel.removeAllRanges();
         return;
       }
@@ -989,7 +1002,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     return () => document.removeEventListener('pointerup', up);
   }, [marking]);
 
-  useEffect(() => { hydSfx.card(); }, []);
+  useEffect(() => { S.card(); }, []);
 
   function choose(id) {
     if (done || paused) return;
@@ -1031,6 +1044,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         return;
       }
       if (L.paused || (phase === 'read' && L.reading)) return;
+      if (phase === 'answer' && !ANSWER) return; // no answer clock: wait for the student
       if (phase === 'read') {
         remaining.current = Math.max(0, remaining.current - dt);
         setLeft(remaining.current / 1000);
@@ -1047,11 +1061,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
       if (s !== shown) {
         shown = s;
         setLeft(remaining.current / 1000);
-        if (!L.done && s <= 5 && s > 0) hydSfx.tick(s);
+        if (!L.done && s <= 5 && s > 0) S.tick(s);
       } else {
         setLeft(remaining.current / 1000);
       }
-      if (remaining.current <= 0) { clearInterval(t); hydSfx.timeUp(); L.choose('timeout'); }
+      if (remaining.current <= 0) { clearInterval(t); S.timeUp(); L.choose('timeout'); }
     }, 100);
     return () => clearInterval(t);
   }, []);
@@ -1095,9 +1109,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           <span className="hq-hud-count">Q <b>{index + 1}</b> / {total}{done ? <em> · reading</em> : null}</span>
           <span className="hq-bar"><i style={{ width: `${pct}%` }} /></span>
         </div>
-        <Clock left={left} total={done && READ ? READ : ANSWER} label={done ? (READ ? 'Time to read' : 'Answered') : 'Time to answer'} />
-        <span className={`hq-streak${streak >= 2 ? ' is-hot' : ''}`} key={`s${streak}`} title="Streak">🔥 {streak}</span>
-        <span className="hq-score" title="Correct">✓ {score}</span>
+        {(done ? (READ || ANSWER) : ANSWER) > 0 && <Clock left={left} total={done && READ ? READ : ANSWER} label={done ? (READ ? 'Time to read' : 'Answered') : 'Time to answer'} />}
+        {tools?.showStreak !== false && <span className={`hq-streak${streak >= 2 ? ' is-hot' : ''}`} key={`s${streak}`} title="Streak">🔥 {streak}</span>}
+        {tools?.showStreak !== false && <span className="hq-score" title="Correct">✓ {score}</span>}
         <button type="button" className={`hq-pause${paused ? ' is-on' : ''}`} onClick={() => setPaused(p => !p)} aria-pressed={paused} title="Pause (P)">
           {paused ? '▶' : '❚❚'}
         </button>
@@ -1120,17 +1134,17 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </button>
             )}
             {showOrig && (
-              <button type="button" className="uwc-orig-open" onClick={() => { setOrigOpen(true); hydSfx.tap(); }} disabled={paused} title="Open the MW Original question this case is based on (pauses the clock)">
+              <button type="button" className="uwc-orig-open" onClick={() => { setOrigOpen(true); S.tap(); }} disabled={paused} title="Open the MW Original question this case is based on (pauses the clock)">
                 📄 MW Original
               </button>
             )}
             {hlOk && !done && (
-              <button type="button" className={`uwc-mark-btn${marking ? ' is-on' : ''}`} onClick={() => { setMarking(v => !v); hydSfx.tap(); }} aria-pressed={marking} title="Highlighter (M): select stem text to mark it; tap a mark to remove it">
+              <button type="button" className={`uwc-mark-btn${marking ? ' is-on' : ''}`} onClick={() => { setMarking(v => !v); S.tap(); }} aria-pressed={marking} title="Highlighter (M): select stem text to mark it; tap a mark to remove it">
                 🖍 {marking ? 'Highlighting' : 'Highlight'}
               </button>
             )}
             {hintsOk && !done && (
-              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { setHints(v => !v); hydSfx.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
+              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { setHints(v => !v); S.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
                 💡 Hints
               </button>
             )}
@@ -1143,8 +1157,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {tools && Array.isArray(c.labs) && labRows && (
             <UwcLabTable rows={labRows} live={done} hints={hints}
               showFlags={!!tools.labFlags} showRanges={!!tools.labRanges}
-              onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); hydSfx.tap(); }}
-              onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); hydSfx.tap(); }} />
+              onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); S.tap(); }}
+              onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); S.tap(); }} />
           )}
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
@@ -1153,8 +1167,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {askConf && !done && (
             <div className="uwc-conf" role="radiogroup" aria-label="How sure are you?">
               <span>How sure?</span>
-              <button type="button" role="radio" aria-checked={conf === 'sure'} className={`uwc-conf-btn is-sure${conf === 'sure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'sure' ? null : 'sure'); hydSfx.tap(); }}>✓ Sure <kbd>S</kbd></button>
-              <button type="button" role="radio" aria-checked={conf === 'unsure'} className={`uwc-conf-btn is-unsure${conf === 'unsure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'unsure' ? null : 'unsure'); hydSfx.tap(); }}>? Unsure <kbd>U</kbd></button>
+              <button type="button" role="radio" aria-checked={conf === 'sure'} className={`uwc-conf-btn is-sure${conf === 'sure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'sure' ? null : 'sure'); S.tap(); }}>✓ Sure <kbd>S</kbd></button>
+              <button type="button" role="radio" aria-checked={conf === 'unsure'} className={`uwc-conf-btn is-unsure${conf === 'unsure' ? ' is-on' : ''}`} onClick={() => { setConf(conf === 'unsure' ? null : 'unsure'); S.tap(); }}>? Unsure <kbd>U</kbd></button>
               {tools && <em className="uwc-conf-tip">Right-click or long-press a choice to cross it out</em>}
             </div>
           )}
@@ -1175,7 +1189,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                   type="button"
                   className={`hq-opt${state}${canWhy ? ' can-why' : ''}${why === id ? ' is-why' : ''}${!done && struck.has(id) ? ' is-struck' : ''}`}
                   style={{ '--i': i }}
-                  onClick={() => { if (!done) choose(id); else if (canWhy) { setWhy(why === id ? null : id); hydSfx.tap(); } }}
+                  onClick={() => { if (!done) choose(id); else if (canWhy) { setWhy(why === id ? null : id); S.tap(); } }}
                   disabled={paused || (done && !canWhy)}
                   aria-expanded={canWhy ? why === id : undefined}
                   {...pressProps(id)}
@@ -1224,12 +1238,13 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
 
             {expHidden ? (
-              <button type="button" className="hq-exp-show" onClick={() => setExpHidden(false)}>
+              <button type="button" className="hq-exp-show" onClick={() => { setExpHidden(false); S.reveal(); }}>
                 Read time is up · show explanation again
               </button>
             ) : tools ? (
               <StructuredExp
                 x={q?.x}
+                recall={tools?.recallCards !== false}
                 hy={q?.hy || []}
                 rows={choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
                 pick={pick}
@@ -1390,10 +1405,12 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const extras = !!bank.extras;
   const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const openSettings = extras ? () => { setSettingsOpen(true); hydSfx.tap(); } : undefined;
+  const openSettings = extras ? () => { setSettingsOpen(true); S.tap(); } : undefined;
   const SPLIT_NEXT = { stacked: 'q-left', 'q-left': 'exp-left', 'exp-left': 'stacked' };
-  const cycleLayout = extras ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); hydSfx.tap(); } : undefined;
+  const cycleLayout = extras ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); S.tap(); } : undefined;
   const screenExtra = extras ? uwcScreenProps(uwcPrefs) : {};
+  activeSfx = extras ? uwcSfx : hydSfx;
+  if (extras) setUwcSound(uwcPrefs);
 
   // Daily Activity + Study Time: one session per cycle (questions answered,
   // correct, active seconds), sent when the results show or the page is left.
@@ -1428,7 +1445,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
     if (subj) setSubject(subj);
     setQueue(list); setIndex(0); setLog([]); setStreak(0); setBest(0); setPaused(false);
     setPhase('run');
-    hydSfx.start();
+    S.start();
     toTop();
   }
 
@@ -1440,15 +1457,15 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
     const s = right ? streak + 1 : 0;
     setStreak(s);
     setBest(b => Math.max(b, s));
-    if (right) { hydSfx.correct(s); if (s > 0 && s % 5 === 0) hydSfx.streak(); } else hydSfx.wrong();
+    if (right) { S.correct(s); if (s > 0 && s % 5 === 0) S.streak(); } else S.wrong();
     setFlash(right ? 'right' : 'wrong');
     setTimeout(() => setFlash(null), 900);
   }
 
   function next() {
     setPaused(false);
-    if (index + 1 < queue.length) { setIndex(i => i + 1); hydSfx.next(); toTop(true); }
-    else { setPhase('summary'); study.flush(); hydSfx.complete(); toTop(); }
+    if (index + 1 < queue.length) { setIndex(i => i + 1); S.next(); toTop(true); }
+    else { setPhase('summary'); study.flush(); S.complete(); toTop(); }
   }
 
   function again() {
@@ -1466,7 +1483,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
+          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
         )}
         {phase === 'run' && queue[index] && (
           <Question
@@ -1492,7 +1509,11 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             onLayout={cycleLayout}
             layout={uwcPrefs.split}
             hold={settingsOpen}
-            tools={extras ? { confidence: uwcPrefs.confidence, labFlags: uwcPrefs.labFlags, labRanges: uwcPrefs.labRanges, setPref: setUwcPref } : null}
+            tools={extras ? {
+              confidence: uwcPrefs.confidence, labFlags: uwcPrefs.labFlags, labRanges: uwcPrefs.labRanges, setPref: setUwcPref,
+              answerS: uwcPrefs.answerS, readS: uwcPrefs.readS, recallCards: uwcPrefs.recallCards,
+              hintsDefault: uwcPrefs.hintsDefault, showStreak: uwcPrefs.showStreak,
+            } : null}
           />
         )}
         {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}

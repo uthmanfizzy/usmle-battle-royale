@@ -4,6 +4,8 @@ import { renderStem } from '../utils/renderStem';
 import { THEMES as ANKI_THEMES, FONTS, ensureFont } from './anki/ankiCore';
 import './UwcExtras.css';
 import './UwcLooks.css';
+import './UwcMotion.css';
+import { uwcSfx } from '../uwcSfx';
 
 /**
  * UW Concise extras, used by HydQbank only for the "uwc" bank:
@@ -58,6 +60,46 @@ const MOTION = [
   { id: 'off', label: 'Still' },
 ];
 
+// Page animations (separate from the background): how much moves, and how fast.
+const ANIM = [
+  { id: 'full', label: 'Full' },
+  { id: 'subtle', label: 'Subtle' },
+  { id: 'off', label: 'Off' },
+];
+const ANIM_SPEED = [
+  { id: 'slow', label: 'Slow' },
+  { id: 'normal', label: 'Normal' },
+  { id: 'fast', label: 'Fast' },
+];
+const SOUND_STYLES = [
+  { id: 'soft', label: 'Soft' },
+  { id: 'chime', label: 'Chime' },
+  { id: 'arcade', label: 'Arcade' },
+];
+// Clock lengths in seconds; 0 = no clock (answer: wait; read: the explanation waits).
+const ANSWER_TIMES = [0, 20, 30, 40, 60, 90];
+const READ_TIMES = [0, 15, 30, 40, 60, 90];
+const CHOICE_LAYOUTS = [
+  { id: 'grid', label: 'Two columns' },
+  { id: 'list', label: 'One column' },
+];
+export const MARK_COLOURS = [
+  { id: 'yellow', label: 'Yellow', css: 'rgba(255, 216, 77, 0.55)' },
+  { id: 'green', label: 'Green', css: 'rgba(110, 231, 160, 0.5)' },
+  { id: 'pink', label: 'Pink', css: 'rgba(255, 143, 197, 0.5)' },
+  { id: 'blue', label: 'Blue', css: 'rgba(125, 196, 255, 0.5)' },
+];
+// Settings sections, in panel order (the tabs at the top jump to them).
+const SECTIONS = [
+  { id: 'look', label: 'Look', icon: '🎨' },
+  { id: 'text', label: 'Text', icon: '🔤' },
+  { id: 'layout', label: 'Layout', icon: '▦' },
+  { id: 'timing', label: 'Timing', icon: '⏱' },
+  { id: 'sound', label: 'Sound', icon: '🔊' },
+  { id: 'motion', label: 'Animation', icon: '✨' },
+  { id: 'study', label: 'Study tools', icon: '🧠' },
+];
+
 const reducedBySystem = () => {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
 };
@@ -74,9 +116,29 @@ export const UWC_DEFAULTS = {
   width: 'focused',
   split: 'stacked',
   motion: 'full',
+  // Page animations
+  anim: 'full',
+  animSpeed: 'normal',
+  // Timing (seconds; 0 = no clock)
+  answerS: 40,
+  readS: 40,
+  // Sound
+  soundOn: true,
+  volume: 70,
+  soundStyle: 'soft',
+  sfxAnswer: true,
+  sfxClock: true,
+  sfxTaps: true,
+  // Layout and study tools
+  choiceLayout: 'grid',
+  recallCards: true,  // "Lock it in" hides each detail until tapped
+  hintsDefault: false,// show the stem's bold clues from the start
+  markColour: 'yellow',
+  showStreak: true,   // streak and score in the top bar
 };
 function load() {
-  const base = { ...UWC_DEFAULTS, motion: reducedBySystem() ? 'reduced' : 'full' };
+  const reduced = reducedBySystem();
+  const base = { ...UWC_DEFAULTS, motion: reduced ? 'reduced' : 'full', anim: reduced ? 'subtle' : 'full' };
   try {
     const v = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
     return v && typeof v === 'object' ? { ...base, ...v } : base;
@@ -90,7 +152,10 @@ export function useUwcPrefs() {
   }, [prefs]);
   useEffect(() => { ensureFont(prefs.font); }, [prefs.font]);
   const set = useCallback((patch) => setPrefs(p => ({ ...p, ...patch })), []);
-  const reset = useCallback(() => setPrefs({ ...UWC_DEFAULTS, motion: reducedBySystem() ? 'reduced' : 'full' }), []);
+  const reset = useCallback(() => {
+    const reduced = reducedBySystem();
+    setPrefs({ ...UWC_DEFAULTS, motion: reduced ? 'reduced' : 'full', anim: reduced ? 'subtle' : 'full' });
+  }, []);
   return [prefs, set, reset];
 }
 
@@ -104,7 +169,11 @@ export function uwcScreenProps(prefs) {
     'data-uwc-width': prefs.width,
     'data-uwc-split': prefs.split,
     'data-uwc-motion': prefs.motion,
+    'data-uwc-anim': prefs.anim || 'full',
+    'data-uwc-choices': prefs.choiceLayout || 'grid',
     style: {
+      '--uwc-anim-k': prefs.animSpeed === 'slow' ? 1.5 : prefs.animSpeed === 'fast' ? 0.6 : 1,
+      '--uwc-mark': (MARK_COLOURS.find(m => m.id === prefs.markColour) || MARK_COLOURS[0]).css,
       '--uwc-size': `${prefs.fontSize}px`,
       '--uwc-font': font,
       '--uwc-lh': prefs.lineHeight === 'relaxed' ? 1.72 : 1.5,
@@ -212,105 +281,216 @@ function useEscape(onClose) {
   }, [onClose]);
 }
 
+// A settings switch bound to one preference.
+function PrefToggle({ prefs, setPref, k, title, sub }) {
+  return (
+    <button type="button" className={`uwc-toggle${prefs[k] ? ' is-on' : ''}`} role="switch" aria-checked={!!prefs[k]} onClick={() => setPref({ [k]: !prefs[k] })}>
+      <span className="uwc-toggle-knob" aria-hidden="true" />
+      <span><b>{title}</b>{sub && <small>{sub}</small>}</span>
+    </button>
+  );
+}
+
+// One titled block of the settings panel; the tabs scroll to it by data-sec.
+function Section({ id, title, children }) {
+  return (
+    <section className="uwc-sec" data-sec={id}>
+      <h3 className="uwc-sec-title"><span aria-hidden="true">{SECTIONS.find(x => x.id === id)?.icon}</span> {title}</h3>
+      {children}
+    </section>
+  );
+}
+
 export function UwcSettings({ prefs, setPref, reset, onClose }) {
   const closeRef = useRef(null);
+  const bodyRef = useRef(null);
+  const [active, setActive] = useState('look');
   useEffect(() => { closeRef.current?.focus(); }, []);
   useEscape(onClose);
+  // Tabs jump to a section; scrolling highlights the section in view.
+  const jump = (id) => {
+    setActive(id);
+    bodyRef.current?.querySelector(`[data-sec="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const onScroll = () => {
+    const box = bodyRef.current; if (!box) return;
+    const top = box.getBoundingClientRect().top + 60;
+    let cur = SECTIONS[0].id;
+    for (const sec of box.querySelectorAll('[data-sec]')) if (sec.getBoundingClientRect().top <= top) cur = sec.dataset.sec;
+    setActive(cur);
+  };
+  const secs = (list, zero) => list.map(n => ({ id: n, label: n ? `${n}s` : zero }));
+
   return (
-    <div className="uwc-back" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="uwc-sheet" role="dialog" aria-modal="true" aria-label="Display settings">
+    <div className="uwc-back uwc-back--left" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="uwc-sheet uwc-sheet--left" role="dialog" aria-modal="true" aria-label="Settings">
         <div className="uwc-sheet-head">
           <div>
-            <b>Display</b>
-            <small>Saved on this device</small>
+            <b>Settings</b>
+            <small>Saved on this device · changes apply instantly</small>
           </div>
           <button type="button" ref={closeRef} className="uwc-x" onClick={onClose} aria-label="Close settings">✕</button>
         </div>
+        <nav className="uwc-tabs" aria-label="Settings sections">
+          {SECTIONS.map(x => (
+            <button key={x.id} type="button" className={active === x.id ? 'is-on' : ''} aria-current={active === x.id ? 'true' : undefined} onClick={() => jump(x.id)}>
+              <span aria-hidden="true">{x.icon}</span> {x.label}
+            </button>
+          ))}
+        </nav>
 
-        <div className="uwc-field">
-          <span className="uwc-label">Look</span>
-          <div className="uwc-looks" role="radiogroup" aria-label="Look">
-            {UWC_LOOKS.map(l => (
-              <button
-                key={l.id}
-                type="button"
-                role="radio"
-                aria-checked={prefs.look === l.id}
-                className={`uwc-look${prefs.look === l.id ? ' is-on' : ''}`}
-                onClick={() => setPref(l.font ? { look: l.id, font: l.font } : { look: l.id })}
-              >
-                <LookPreview p={l.p} serif={l.font === 'serif'} />
-                <b>{l.label}</b>
-                <small>{l.blurb}</small>
-              </button>
-            ))}
-          </div>
+        <div className="uwc-sheet-body" ref={bodyRef} onScroll={onScroll}>
+          <Section id="look" title="Look">
+            <div className="uwc-field">
+              <span className="uwc-label">Style</span>
+              <div className="uwc-looks" role="radiogroup" aria-label="Look">
+                {UWC_LOOKS.map(l => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={prefs.look === l.id}
+                    className={`uwc-look${prefs.look === l.id ? ' is-on' : ''}`}
+                    onClick={() => setPref(l.font ? { look: l.id, font: l.font } : { look: l.id })}
+                  >
+                    <LookPreview p={l.p} serif={l.font === 'serif'} />
+                    <b>{l.label}</b>
+                    <small>{l.blurb}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+            {prefs.look === 'arcade' && <div className="uwc-field">
+              <span className="uwc-label">Colour theme</span>
+              <div className="uwc-themes">
+                {UWC_THEMES.map(t => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`uwc-swatch${prefs.theme === t.id ? ' is-on' : ''}`}
+                    aria-pressed={prefs.theme === t.id}
+                    onClick={() => setPref({ theme: t.id })}
+                  >
+                    <span className="uwc-swatch-dot" style={{ background: `linear-gradient(135deg, ${t.swatch[0]}, ${t.swatch[1]})` }} />
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>}
+            <div className="uwc-field">
+              <span className="uwc-label">Highlighter colour</span>
+              <div className="uwc-themes">
+                {MARK_COLOURS.map(m => (
+                  <button key={m.id} type="button" className={`uwc-swatch${prefs.markColour === m.id ? ' is-on' : ''}`} aria-pressed={prefs.markColour === m.id} onClick={() => setPref({ markColour: m.id })}>
+                    <span className="uwc-swatch-dot" style={{ background: m.css }} />{m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </Section>
+
+          <Section id="text" title="Text">
+            <div className="uwc-field">
+              <span className="uwc-label">Font</span>
+              <Seg label="Font" value={prefs.font} options={FONTS} onPick={(id) => setPref({ font: id })} />
+            </div>
+            <label className="uwc-field">
+              <span className="uwc-label uwc-label--row">Text size <b>{prefs.fontSize}px</b></span>
+              <input type="range" min="14" max="26" step="1" value={prefs.fontSize} onChange={e => setPref({ fontSize: Number(e.target.value) })} />
+            </label>
+            <div className="uwc-field">
+              <span className="uwc-label">Line height</span>
+              <Seg label="Line height" value={prefs.lineHeight} options={[{ id: 'normal', label: 'Normal' }, { id: 'relaxed', label: 'Relaxed' }]} onPick={(id) => setPref({ lineHeight: id })} />
+            </div>
+          </Section>
+
+          <Section id="layout" title="Layout">
+            <div className="uwc-field">
+              <span className="uwc-label">Spacing</span>
+              <Seg label="Spacing" value={prefs.spacing} options={SPACING} onPick={(id) => setPref({ spacing: id })} />
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Page width</span>
+              <Seg label="Page width" value={prefs.width} options={WIDTHS} onPick={(id) => setPref({ width: id })} />
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Answer choices</span>
+              <Seg label="Answer choices" value={prefs.choiceLayout} options={CHOICE_LAYOUTS} onPick={(id) => setPref({ choiceLayout: id })} />
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Explanation layout</span>
+              <Seg label="Explanation layout" value={prefs.split} options={SPLIT} onPick={(id) => setPref({ split: id })} />
+              <small className="uwc-hint">Side by side on screens 1000px and wider; phones always stack.</small>
+            </div>
+            <div className="uwc-field">
+              <PrefToggle prefs={prefs} setPref={setPref} k="showStreak" title="Show streak and score" sub="The 🔥 streak and ✓ count in the top bar." />
+            </div>
+          </Section>
+
+          <Section id="timing" title="Timing">
+            <div className="uwc-field">
+              <span className="uwc-label">Time to answer</span>
+              <Seg label="Time to answer" value={prefs.answerS} options={secs(ANSWER_TIMES, 'No clock')} onPick={(n) => setPref({ answerS: n })} />
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Time to read the explanation</span>
+              <Seg label="Time to read" value={prefs.readS} options={secs(READ_TIMES, 'No clock')} onPick={(n) => setPref({ readS: n })} />
+              <small className="uwc-hint">With no reading clock the explanation waits for you. Clocks pause while a pop-up is open.</small>
+            </div>
+          </Section>
+
+          <Section id="sound" title="Sound">
+            <div className="uwc-field">
+              <PrefToggle prefs={prefs} setPref={setPref} k="soundOn" title="Sound effects" sub="Answers, clock, taps and the end-of-block fanfare." />
+            </div>
+            <div className={`uwc-sub${prefs.soundOn ? '' : ' is-off'}`}>
+              <label className="uwc-field">
+                <span className="uwc-label uwc-label--row">Volume <b>{prefs.volume}%</b></span>
+                <input type="range" min="0" max="100" step="5" value={prefs.volume} disabled={!prefs.soundOn}
+                  onChange={e => setPref({ volume: Number(e.target.value) })}
+                  onPointerUp={() => uwcSfx.preview()} onKeyUp={() => uwcSfx.preview()} />
+              </label>
+              <div className="uwc-field">
+                <span className="uwc-label">Style</span>
+                <Seg label="Sound style" value={prefs.soundStyle} options={SOUND_STYLES} onPick={(id) => { setPref({ soundStyle: id }); setTimeout(() => uwcSfx.preview(), 30); }} />
+              </div>
+              <div className="uwc-field">
+                <span className="uwc-label">Play sounds for</span>
+                <PrefToggle prefs={prefs} setPref={setPref} k="sfxAnswer" title="Right and wrong answers" sub="Plus streaks and the start and end of a block." />
+                <PrefToggle prefs={prefs} setPref={setPref} k="sfxClock" title="The clock" sub="Ticks in the last 5 seconds and time-up." />
+                <PrefToggle prefs={prefs} setPref={setPref} k="sfxTaps" title="Taps and tools" sub="Buttons, clue pop-ups, highlighter, cross-out, recall cards." />
+              </div>
+              <button type="button" className="uwc-preview" onClick={() => uwcSfx.preview()} disabled={!prefs.soundOn}>▶ Play a sample</button>
+            </div>
+          </Section>
+
+          <Section id="motion" title="Animation">
+            <div className="uwc-field">
+              <span className="uwc-label">Page animations</span>
+              <Seg label="Page animations" value={prefs.anim} options={ANIM} onPick={(id) => setPref({ anim: id })} />
+              <small className="uwc-hint">Cards sliding in, choices appearing, right and wrong feedback, the explanation unfolding.</small>
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Animation speed</span>
+              <Seg label="Animation speed" value={prefs.animSpeed} options={ANIM_SPEED} onPick={(id) => setPref({ animSpeed: id })} />
+            </div>
+            <div className="uwc-field">
+              <span className="uwc-label">Background motion</span>
+              <Seg label="Background motion" value={prefs.motion} options={MOTION} onPick={(id) => setPref({ motion: id })} />
+            </div>
+          </Section>
+
+          <Section id="study" title="Study tools">
+            <div className="uwc-field">
+              <PrefToggle prefs={prefs} setPref={setPref} k="confidence" title="Confidence check" sub="Mark sure or unsure before you answer; results list lucky guesses and confident misses." />
+              <PrefToggle prefs={prefs} setPref={setPref} k="hintsDefault" title="Hints on from the start" sub="Show the stem's key clues in bold on every question." />
+              <PrefToggle prefs={prefs} setPref={setPref} k="recallCards" title="Recall cards" sub={'"Lock it in" hides each detail until you tap. Off: every point is shown.'} />
+              <small className="uwc-hint">On every question: right-click or long-press a choice to cross it out, and 🖍 Highlight to mark the stem.</small>
+            </div>
+          </Section>
+
+          <button type="button" className="uwc-reset" onClick={reset}>Reset everything to defaults</button>
         </div>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Study tools</span>
-          <button type="button" className={`uwc-toggle${prefs.confidence ? ' is-on' : ''}`} role="switch" aria-checked={prefs.confidence} onClick={() => setPref({ confidence: !prefs.confidence })}>
-            <span className="uwc-toggle-knob" aria-hidden="true" />
-            <span><b>Confidence check</b><small>Mark sure or unsure before you answer; results list lucky guesses and confident misses.</small></span>
-          </button>
-          <small className="uwc-hint">Also on every question: right-click or long-press a choice to cross it out, and 🖍 Highlight to mark the stem.</small>
-        </div>
-
-        {prefs.look === 'arcade' && <div className="uwc-field">
-          <span className="uwc-label">Colour theme</span>
-          <div className="uwc-themes">
-            {UWC_THEMES.map(t => (
-              <button
-                key={t.id}
-                type="button"
-                className={`uwc-swatch${prefs.theme === t.id ? ' is-on' : ''}`}
-                aria-pressed={prefs.theme === t.id}
-                onClick={() => setPref({ theme: t.id })}
-              >
-                <span className="uwc-swatch-dot" style={{ background: `linear-gradient(135deg, ${t.swatch[0]}, ${t.swatch[1]})` }} />
-                {t.label}
-              </button>
-            ))}
-          </div>
-        </div>}
-
-        <div className="uwc-field">
-          <span className="uwc-label">Font</span>
-          <Seg label="Font" value={prefs.font} options={FONTS} onPick={(id) => setPref({ font: id })} />
-        </div>
-
-        <label className="uwc-field">
-          <span className="uwc-label uwc-label--row">Text size <b>{prefs.fontSize}px</b></span>
-          <input type="range" min="14" max="26" step="1" value={prefs.fontSize} onChange={e => setPref({ fontSize: Number(e.target.value) })} />
-        </label>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Line height</span>
-          <Seg label="Line height" value={prefs.lineHeight} options={[{ id: 'normal', label: 'Normal' }, { id: 'relaxed', label: 'Relaxed' }]} onPick={(id) => setPref({ lineHeight: id })} />
-        </div>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Spacing</span>
-          <Seg label="Spacing" value={prefs.spacing} options={SPACING} onPick={(id) => setPref({ spacing: id })} />
-        </div>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Layout width</span>
-          <Seg label="Layout width" value={prefs.width} options={WIDTHS} onPick={(id) => setPref({ width: id })} />
-        </div>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Explanation layout</span>
-          <Seg label="Explanation layout" value={prefs.split} options={SPLIT} onPick={(id) => setPref({ split: id })} />
-          <small className="uwc-hint">Side by side on screens 1000px and wider; phones always stack.</small>
-        </div>
-
-        <div className="uwc-field">
-          <span className="uwc-label">Background motion</span>
-          <Seg label="Background motion" value={prefs.motion} options={MOTION} onPick={(id) => setPref({ motion: id })} />
-        </div>
-
-        <button type="button" className="uwc-reset" onClick={reset}>Reset to defaults</button>
       </div>
     </div>
   );
