@@ -131,7 +131,9 @@ export function QuestionIssuesBadge({ bank, describe }) {
     if (!h.Authorization && !h['x-admin-password']) return;   // a guest: never an admin
     fetch(`${SERVER_URL}/api/question-issues?bank=${encodeURIComponent(bank)}`, { headers: h })
       .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (d) setData(d); })
+      // Only a real answer: anything without a list (an older server, a proxy
+      // page) must leave the badge hidden, never take the page down.
+      .then(d => { if (d && Array.isArray(d.issues)) setData({ ...d, openQuestions: Number(d.openQuestions) || 0 }); })
       .catch(() => {});
   }, [bank]);
   useEffect(() => { load(); }, [load]);

@@ -379,7 +379,120 @@ function Clock({ left, total, label }) {
   );
 }
 
-function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, musicOn, toggleMusic, mine, onSubject, onSettings }) {
+// ── Wards, as a vertical list with how the student is doing in each (MW Concise) ──
+// Per case: the student's rating if they gave one, else whether they got it
+// right the last time. A ward's strength is the average over the cases they
+// have met; its bar shows every case, coloured by rating.
+const WARD_RATING_SCORE = {
+  knowledge_gap: 10, lucky_guess: 30, careless_miss: 45,
+  somewhat_know: 60, fully_understood: 85, long_term_memory: 100,
+};
+const WARD_SEGMENTS = [
+  { key: 'knowledge_gap', label: 'Knowledge Gap' },
+  { key: 'careless_miss', label: 'Careless Miss' },
+  { key: 'lucky_guess', label: 'Lucky Guess' },
+  { key: 'somewhat_know', label: 'Somewhat Know' },
+  { key: 'fully_understood', label: 'Fully Understood' },
+  { key: 'long_term_memory', label: 'Long-term Memory' },
+  { key: 'answered', label: 'Answered, not rated' },
+];
+function strengthOf(score) {
+  if (score == null) return { id: 'new', label: 'New' };
+  if (score >= 80) return { id: 'strong', label: 'Strong' };
+  if (score >= 60) return { id: 'solid', label: 'Solid' };
+  if (score >= 40) return { id: 'shaky', label: 'Shaky' };
+  return { id: 'weak', label: 'Weak' };
+}
+function wardStats(list, progress, stats, ratings) {
+  const seg = Object.fromEntries(WARD_SEGMENTS.map(x => [x.key, 0]));
+  let seen = 0, tries = 0, right = 0, scoreSum = 0, scored = 0;
+  for (const c of list) {
+    const st = stats[c.id];
+    const best = progress[c.id];
+    const r = ratings[c.id];
+    const met = !!(st || best || (r && r !== 'unrated'));
+    if (!met) continue;
+    seen += 1;
+    // Attempts: the full record when there is one; older history only kept
+    // the best result, so that counts as one attempt.
+    if (st) { tries += st.a; right += st.c; } else if (best) { tries += 1; right += best >= 3 ? 1 : 0; }
+    const lastRight = st ? !!st.l : best >= 3;
+    if (r && WARD_RATING_SCORE[r] != null) { seg[r] += 1; scoreSum += WARD_RATING_SCORE[r]; }
+    else { seg.answered += 1; scoreSum += lastRight ? 70 : 20; }
+    scored += 1;
+  }
+  return { total: list.length, seen, tries, right, seg, score: scored ? Math.round(scoreSum / scored) : null };
+}
+function WardBar({ w }) {
+  return (
+    <span className="hq-ward-bar" aria-hidden="true">
+      {WARD_SEGMENTS.map(x => (w.seg[x.key] ? <i key={x.key} className={`is-${x.key}`} style={{ flexGrow: w.seg[x.key] }} /> : null))}
+      {w.total - w.seen > 0 && <i className="is-unseen" style={{ flexGrow: w.total - w.seen }} />}
+    </span>
+  );
+}
+function WardRow({ icon, name, tint, w, on, onClick, all = false }) {
+  const s = strengthOf(w.score);
+  const pct = w.tries ? Math.round((w.right / w.tries) * 100) : null;
+  const tip = WARD_SEGMENTS.filter(x => w.seg[x.key]).map(x => `${x.label}: ${w.seg[x.key]}`)
+    .concat(w.total - w.seen ? [`Not seen yet: ${w.total - w.seen}`] : []).join(' · ');
+  return (
+    <button type="button" className={`hq-ward${on ? ' is-on' : ''}${all ? ' is-all' : ''}`} style={tint ? { '--t': tint } : undefined}
+      onClick={onClick} aria-pressed={on} title={tip}>
+      <span className="hq-ward-check" aria-hidden="true">{on ? '✓' : ''}</span>
+      <span className="hq-ward-icon" aria-hidden="true">{icon}</span>
+      <span className="hq-ward-main">
+        <span className="hq-ward-name">{name}</span>
+        <span className="hq-ward-meta">
+          <b>{w.seen}</b>/{w.total} seen
+          {pct != null && <> · <b className={pct >= 70 ? 'is-good' : pct < 50 ? 'is-bad' : ''}>{pct}%</b> right</>}
+        </span>
+        <WardBar w={w} />
+      </span>
+      <span className={`hq-ward-strength is-${s.id}`}>
+        <b>{w.score == null ? '—' : w.score}</b>
+        <small>{s.label}</small>
+      </span>
+    </button>
+  );
+}
+function WardList({ cases, chapters, picked, onAll, onToggle, progress, stats, ratings, signedIn }) {
+  const [order, setOrder] = useState('book');   // book | weakest
+  const all = wardStats(cases, progress, stats, ratings);
+  const rows = chapters.map(ch => ({ ch, w: wardStats(cases.filter(c => c.chapter === ch.id), progress, stats, ratings) }));
+  if (order === 'weakest') {
+    // Weakest first; wards not started yet go last.
+    rows.sort((a, b) => (a.w.score ?? 999) - (b.w.score ?? 999));
+  }
+  return (
+    <section className="hq-panel hq-wards-panel">
+      <div className="hq-wards-head">
+        <h2><span>2</span> Wards</h2>
+        <div className="hq-wards-sort" role="group" aria-label="Order">
+          <button type="button" className={order === 'book' ? 'is-on' : ''} onClick={() => setOrder('book')}>In order</button>
+          <button type="button" className={order === 'weakest' ? 'is-on' : ''} onClick={() => setOrder('weakest')}>Weakest first</button>
+        </div>
+      </div>
+      <div className="hq-wards">
+        <WardRow all icon="✨" name="All wards" w={all} on={!picked.length} onClick={onAll} />
+        {rows.map(({ ch, w }) => (
+          <WardRow key={ch.id} icon={ch.icon} name={ch.name} tint={ch.tint} w={w}
+            on={picked.includes(ch.id)} onClick={() => onToggle(ch.id)} />
+        ))}
+      </div>
+      <div className="hq-wards-legend" aria-label="Bar colours">
+        {WARD_SEGMENTS.map(x => <span key={x.key}><i className={`is-${x.key}`} />{x.label}</span>)}
+        <span><i className="is-unseen" />Not seen</span>
+      </div>
+      <p className="hq-wards-note">
+        Strength (0–100) averages the cases you have met: your rating where you gave one
+        {signedIn ? '' : ' (sign in to rate)'}, otherwise whether you got it right last time.
+      </p>
+    </section>
+  );
+}
+
+function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
@@ -456,6 +569,11 @@ function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel,
         </div>
       </section>
 
+      {bank.extras ? (
+        <WardList cases={cases} chapters={chapters} picked={cfg.chapters}
+          onAll={() => { save({ ...cfg, chapters: [] }); S.tap(); }} onToggle={toggleWard}
+          progress={progress} stats={stats} ratings={mine.ratings} signedIn={mine.signedIn} />
+      ) : (
       <section className="hq-panel">
         <h2><span>2</span> Wards</h2>
         <div className="hq-chips">
@@ -472,6 +590,7 @@ function Setup({ answerS = null, readS = null, bank, onStart, onExit, exitLabel,
           })}
         </div>
       </section>
+      )}
 
       <section className="hq-panel">
         <h2><span>3</span> Questions this cycle</h2>
@@ -1413,7 +1532,7 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings
   );
 }
 
-export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel = 'HY Fun', clinic, onClinic, progress, onResult }) {
+export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel = 'HY Fun', clinic, onClinic, progress, stats, onResult }) {
   const bank = bankOf(bankKey);
   const [phase, setPhase] = useState('setup');   // setup | run | summary
   const [queue, setQueue] = useState([]);
@@ -1512,7 +1631,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
+          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} stats={stats || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
         )}
         {phase === 'run' && queue[index] && (
           <Question

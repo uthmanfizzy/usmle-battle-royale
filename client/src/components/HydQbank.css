@@ -734,3 +734,67 @@ div.hq-labs-list { display: block; }
 .hq-labs-none { margin: 12px 2px; color: var(--hq-dim); font-size: 0.9rem; }
 .hq-exp-show { display: block; width: 100%; margin: 4px 0 14px; padding: 10px 14px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.04); color: var(--hq-cyan); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
 .hq-exp-show:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ── Wards as a vertical list with performance (MW Concise) ─────────────── */
+.hq-wards-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.hq-wards-head h2 { margin: 0; }
+.hq-wards-sort { display: inline-flex; border: 1px solid var(--hq-line); border-radius: 999px; padding: 3px; gap: 2px; }
+.hq-wards-sort button {
+  border: 0; background: transparent; color: var(--hq-dim); font: inherit; font-size: 0.8rem; font-weight: 700;
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
+}
+.hq-wards-sort button.is-on { background: rgba(var(--hq-cyan-rgb), 0.18); color: var(--hq-text); }
+.hq-wards { display: flex; flex-direction: column; gap: 6px; }
+.hq-ward {
+  --t: 52, 227, 208;
+  display: grid; grid-template-columns: 22px 30px minmax(0, 1fr) 74px; align-items: center; gap: 10px;
+  width: 100%; text-align: left; cursor: pointer; font: inherit; color: var(--hq-text);
+  background: rgba(var(--t), 0.05); border: 1.5px solid rgba(var(--t), 0.22); border-left: 4px solid rgba(var(--t), 0.55);
+  border-radius: 12px; padding: 9px 12px 9px 10px;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.hq-ward:hover { background: rgba(var(--t), 0.1); transform: translateX(2px); }
+.hq-ward.is-on { background: rgba(var(--t), 0.16); border-color: rgba(var(--t), 0.7); border-left-color: rgb(var(--t)); }
+.hq-ward.is-all { margin-bottom: 4px; }
+.hq-ward-check {
+  width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center;
+  border: 1.5px solid rgba(var(--t), 0.55); font-size: 0.75rem; font-weight: 900; color: var(--hq-text);
+}
+.hq-ward.is-on .hq-ward-check { background: rgb(var(--t)); border-color: rgb(var(--t)); color: #fff; }
+.hq-ward-icon { font-size: 1.25rem; text-align: center; }
+.hq-ward-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hq-ward-name { font-weight: 700; line-height: 1.2; }
+.hq-ward-meta { font-size: 0.78rem; color: var(--hq-dim); }
+.hq-ward-meta b { color: var(--hq-text); font-weight: 800; }
+.hq-ward-meta b.is-good { color: var(--hq-good); }
+.hq-ward-meta b.is-bad { color: var(--hq-bad); }
+.hq-ward-bar { display: flex; height: 7px; border-radius: 999px; overflow: hidden; background: rgba(127, 127, 127, 0.14); gap: 1px; }
+.hq-ward-bar i, .hq-wards-legend i { display: block; }
+.hq-ward-bar i { flex-basis: 0; min-width: 3px; }
+.is-knowledge_gap    { background: #ef4444; }
+.is-careless_miss    { background: #f97316; }
+.is-lucky_guess      { background: #eab308; }
+.is-somewhat_know    { background: #38bdf8; }
+.is-fully_understood { background: #22c55e; }
+.is-long_term_memory { background: #0d9488; }
+.is-answered         { background: #94a3b8; }
+.hq-ward-bar .is-unseen, .hq-wards-legend .is-unseen { background: rgba(127, 127, 127, 0.18); }
+.hq-ward-strength {
+  justify-self: end; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 64px; padding: 5px 6px; border-radius: 10px; line-height: 1.1;
+  background: rgba(127, 127, 127, 0.1); color: var(--hq-dim);
+}
+.hq-ward-strength b { font-size: 1.05rem; font-weight: 900; }
+.hq-ward-strength small { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.hq-ward-strength.is-strong { background: rgba(34, 197, 94, 0.16); color: #16a34a; }
+.hq-ward-strength.is-solid  { background: rgba(56, 189, 248, 0.16); color: #0284c7; }
+.hq-ward-strength.is-shaky  { background: rgba(234, 179, 8, 0.18);  color: #b45309; }
+.hq-ward-strength.is-weak   { background: rgba(239, 68, 68, 0.16);  color: #dc2626; }
+.hq-wards-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: 0.72rem; color: var(--hq-dim); }
+.hq-wards-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.hq-wards-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.hq-wards-note { margin: 8px 0 0; font-size: 0.74rem; color: var(--hq-dim); }
+@media (max-width: 480px) {
+  .hq-ward { grid-template-columns: 20px 24px minmax(0, 1fr) 58px; gap: 8px; padding: 8px 10px 8px 8px; }
+  .hq-ward-strength { min-width: 54px; }
+}
