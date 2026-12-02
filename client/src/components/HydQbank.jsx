@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BIO_CASES, BIO_BY_ID, BIO_CHAPTERS, INHERIT_LABEL } from '../hyd/bioCases';
 import QB from '../hyd/qbank/bioQbank';
 import { IMMUNO_CASES, IMMUNO_BY_ID, IMMUNO_CHAPTERS } from '../hyd/immuno/immunoCases';
@@ -222,8 +222,9 @@ function choicesOf(c) {
   // Concise why-not note still shows where the option text matches.
   if (c.orig) {
     const opts = c.orig.options;
-    // `ow` holds a why-not note per MW Original choice letter ({ B: '...' }).
-    return { correct: opts[LETTERS.indexOf(c.orig.correct)], items: opts.map((o, i) => ({ key: o, label: o, why: c.ow?.[LETTERS[i]] || c.wrong?.[o] || null })) };
+    // `ow` holds a why-not note per MW Original choice letter ({ B: '...' });
+    // `ok`, per letter too, the scenario in which that choice WOULD be right.
+    return { correct: opts[LETTERS.indexOf(c.orig.correct)], items: opts.map((o, i) => ({ key: o, label: o, why: c.ow?.[LETTERS[i]] || c.wrong?.[o] || null, when: c.ok?.[LETTERS[i]] || null })) };
   }
   if (c.a) {
     return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };
@@ -1072,6 +1073,23 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [pick, setPick] = useState(null);       // choice key, or 'timeout'
   const [open, setOpen] = useState(null);       // open clue index
   const [why, setWhy] = useState(null);         // choice key whose "why" pop-up is open
+  // The "why not" box opens in the choice list, right under the clicked
+  // choice's row: whyAfter is the last choice on that row (two choices share
+  // a row in the grid layout), measured from where the buttons actually sit.
+  const optRefs = useRef({});
+  const [whyAfter, setWhyAfter] = useState(null);
+  useLayoutEffect(() => {
+    if (why == null) { setWhyAfter(null); return undefined; }
+    const place = () => {
+      const top = optRefs.current[why]?.offsetTop;
+      let last = why;
+      for (const o of choices) { const el = optRefs.current[o.key]; if (el && top != null && Math.abs(el.offsetTop - top) < 4) last = o.key; }
+      setWhyAfter(last);
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [why, choices]);
   const [left, setLeft] = useState(ANSWER);
   const labRows = useMemo(() => bank.labs?.(c.id, c) || null, [bank, c]);   // the case table (MW Concise)
   // The Labs mini-game needs a flag to guess; a row without one only shows in the table.
@@ -1096,6 +1114,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const timedOut = pick === 'timeout';
   const right = pick === correct;
   const whyOf = (key) => items.find(o => o.key === key)?.why;
+  const whenOf = (key) => items.find(o => o.key === key)?.when;
   const chapter = CHAPTERS.find(ch => ch.id === c.chapter);
   const [vsId, vsText] = contrastOf(c, q);
 
@@ -1359,9 +1378,10 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               const state = !done ? '' : id === correct ? ' is-right' : id === pick ? ' is-wrong' : ' is-dim';
               const canWhy = done && id !== correct && !!whyOf(id);
               return (
+                <Fragment key={id}>
                 <button
-                  key={id}
                   type="button"
+                  ref={(el) => { optRefs.current[id] = el; }}
                   className={`hq-opt${state}${canWhy ? ' can-why' : ''}${why === id ? ' is-why' : ''}${!done && struck.has(id) ? ' is-struck' : ''}`}
                   style={{ '--i': i }}
                   onClick={() => { if (!done) choose(id); else if (canWhy) { setWhy(why === id ? null : id); S.tap(); } }}
@@ -1379,18 +1399,22 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                   {canWhy && id !== pick && <span className="hq-opt-q" aria-hidden="true">?</span>}
                   {done && id === correct && right && <Burst k={c.id} />}
                 </button>
+                {done && why != null && whyAfter === id && (
+                  <div className="hq-why" role="dialog" aria-label="Why this choice is ruled out" key={why}>
+                    <div className="hq-pop-head">
+                      <span>🚫 Why not {cols ? `choice ${LETTERS[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
+                      <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
+                    </div>
+                    <p>{whyOf(why)}</p>
+                    {whenOf(why) && (
+                      <p className="hq-why-when"><b>✅ When it would be right</b> {whenOf(why)}</p>
+                    )}
+                  </div>
+                )}
+                </Fragment>
               );
             })}
           </div>
-          {done && why != null && (
-            <div className="hq-why" role="dialog" aria-label="Why this choice is ruled out" key={why}>
-              <div className="hq-pop-head">
-                <span>🚫 Why not {cols ? `choice ${LETTERS[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
-                <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
-              </div>
-              <p>{whyOf(why)}</p>
-            </div>
-          )}
           {done && right && <span className="hq-plus" aria-hidden="true">+1{streak >= 3 ? ` · ${streak} in a row!` : ''}</span>}
         </article>
 

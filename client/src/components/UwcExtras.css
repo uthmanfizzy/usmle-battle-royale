@@ -33,7 +33,7 @@
 .hq-screen--uwc .hq-options { gap: calc(var(--uwc-gap) * 0.7); }
 .hq-screen--uwc .hq-opt { padding: var(--uwc-opt-pad) calc(var(--uwc-opt-pad) + 3px); border-radius: 14px; }
 .hq-screen--uwc .hq-clue-tip { margin: 0 0 var(--uwc-gap); }
-.hq-screen--uwc .hq-why { margin-top: var(--uwc-gap); padding: 14px 16px; }
+.hq-screen--uwc .hq-why { padding: 14px 16px; }
 .hq-screen--uwc .hq-exp { margin-top: var(--uwc-gap); padding: var(--uwc-pad); border-radius: 22px; }
 .hq-screen--uwc .hq-verdict { gap: 14px; margin-bottom: var(--uwc-gap); }
 .hq-screen--uwc .hq-hy { padding: 16px 18px; border-radius: 16px; margin-bottom: var(--uwc-gap); }

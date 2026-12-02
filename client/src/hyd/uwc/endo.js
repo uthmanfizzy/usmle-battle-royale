@@ -14,6 +14,12 @@ import thyroid from './endoThyroid.js';
 import pitAdrenal from './endoPitAdrenal.js';
 import diabetes from './endoDiabetes.js';
 import boneRepro from './endoBoneRepro.js';
+// `ok`: per wrong MW Original choice letter, when that choice WOULD be right.
+import okThyroid from './endoOkThyroid.js';
+import okPitAdrenal from './endoOkPitAdrenal.js';
+import okDiabetes from './endoOkDiabetes.js';
+import okBoneRepro from './endoOkBoneRepro.js';
+const OK = { ...okThyroid, ...okPitAdrenal, ...okDiabetes, ...okBoneRepro };
 
 export const UWC_ENDO_CHAPTERS = [
   { id: 'uwc-en-thyfx', name: 'Thyroid tests & hypothyroidism', icon: '🦋', blurb: 'TSH, TBG, Hashimoto, congenital', tint: '196, 167, 255' },
@@ -29,7 +35,7 @@ export const UWC_ENDO_CHAPTERS = [
   { id: 'uwc-en-lip', name: 'Lipids & metabolism', icon: '🧈', blurb: 'Lipid drugs, fasting, storage diseases', tint: '134, 239, 172' },
 ];
 
-export const UWC_ENDO_CASES = [...thyroid, ...pitAdrenal, ...diabetes, ...boneRepro];
+export const UWC_ENDO_CASES = [...thyroid, ...pitAdrenal, ...diabetes, ...boneRepro].map(c => (OK[c.id] ? { ...c, ok: OK[c.id] } : c));
 // `name` is what the results list shows; the answer is the most useful label.
 const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
 export const UWC_ENDO_BY_ID = Object.fromEntries(UWC_ENDO_CASES.map(c => [c.id, { ...c, name: nameFor(c) }]));

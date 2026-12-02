@@ -602,12 +602,15 @@
 }
 @keyframes hq-q-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 .hq-why {
-  margin-top: 10px; padding: 10px 14px 12px; border-radius: 14px;
+  /* Sits in the choice grid, under the clicked choice's row, full width. */
+  grid-column: 1 / -1; margin: 0; padding: 10px 14px 12px; border-radius: 14px;
   background: var(--hq-pop); border: 1px solid rgba(var(--hq-cyan-rgb), 0.55);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   animation: hq-why-in 0.28s cubic-bezier(.2, .9, .3, 1.2);
 }
 .hq-why p { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--hq-text-2); }
+.hq-why p.hq-why-when { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(var(--hq-cyan-rgb), 0.35); }
+.hq-why-when b { display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hq-good); }
 @keyframes hq-why-in { from { opacity: 0; transform: translateY(-6px) scale(0.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hq-opt-q, .hq-why { animation: none; } }
 
