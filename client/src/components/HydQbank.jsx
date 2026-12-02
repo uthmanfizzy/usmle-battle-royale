@@ -449,10 +449,12 @@ function WardRow({ icon, name, tint, w, on, onClick, all = false }) {
       <span className="hq-ward-check" aria-hidden="true">{on ? '✓' : ''}</span>
       <span className="hq-ward-icon" aria-hidden="true">{icon}</span>
       <span className="hq-ward-main">
+        <span className="hq-ward-line">
         <span className="hq-ward-name">{name}</span>
         <span className="hq-ward-meta">
           <b>{w.seen}</b>/{w.total} seen
           {pct != null && <> · <b className={pct >= 70 ? 'is-good' : pct < 50 ? 'is-bad' : ''}>{pct}%</b> right</>}
+        </span>
         </span>
         <WardBar w={w} />
       </span>
