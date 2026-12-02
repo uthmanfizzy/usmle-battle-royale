@@ -1,9 +1,7 @@
 /**
- * UW Concise · Cardiology — the pericardium (pericarditis, effusion,
- * tamponade, constriction), cardiomyopathies, myocarditis and cardiac
- * tumours. Original short cases on the concepts of the UW cardiology
- * questions (src = CA id). Format: see ./nephro.js. All wording is
- * original.
+ * UW Concise · Cardiology: pericardium and myocardium.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Pericardium ─────────────────────────────────────────────────────────
@@ -33,11 +31,11 @@ export default [
   },
   {
     id: 'uwc_ca627', src: 'CA-627', chapter: 'uwc-ca-peri', tag: 'Pericardial friction rub',
-    ask: 'Typical examination finding?',
-    s: 'After a **respiratory illness**, a young man has **sharp chest pain eased by leaning forward**.',
+    ask: 'Which examination finding is most expected?',
+    s: 'A 32-year-old man has **sharp central pleuritic chest pain eased by leaning forward**, a week after a **mild respiratory illness**. Pulse 110.',
     w: {
-      'respiratory illness': 'A viral trigger for pericarditis.',
-      'sharp chest pain eased by leaning forward': 'Classic positional pericardial pain.',
+      'sharp central pleuritic chest pain eased by leaning forward': 'Classic pain of acute pericarditis.',
+      'mild respiratory illness': 'A viral infection before pericarditis.',
     },
     a: 'A scratchy friction rub, best heard leaning forward',
     wrong: {
@@ -46,8 +44,14 @@ export default [
       'A mid-systolic click': 'Mitral valve prolapse.',
       'Crackles at both bases': 'Pulmonary oedema.',
     },
-    x: 'Inflamed pericardial layers rub together, making a high-pitched scratchy sound with up to three parts (atrial systole, ventricular systole and diastole).',
-    hy: ['A friction rub can disappear as an effusion grows.'],
+    ow: {
+      A: 'Kussmaul sign is a feature of constrictive pericarditis.',
+      B: 'Pulsus paradoxus suggests tamponade, which needs a large effusion.',
+      D: 'A pericardial knock is a feature of constriction.',
+      E: 'An S3 reflects a volume-overloaded ventricle.',
+    },
+    x: 'Acute pericarditis, often viral, causes sharp pleuritic chest pain relieved by sitting forward. The key sign is a pericardial friction rub, a scratchy sound with up to three components. ECG shows diffuse ST elevation and PR depression. Treat with NSAIDs and colchicine.',
+    hy: ['Acute pericarditis sign: friction rub.', 'Acute pericarditis ECG: diffuse ST elevation, PR depression.', 'Pericarditis pain: better leaning forward.', 'Treatment: NSAIDs and colchicine.'],
   },
   {
     id: 'uwc_ca456', src: 'CA-456', chapter: 'uwc-ca-peri', tag: 'Lupus pericarditis',
@@ -131,14 +135,15 @@ export default [
   },
   {
     id: 'uwc_ca669', src: 'CA-669', chapter: 'uwc-ca-peri', tag: 'Traumatic tamponade',
-    ask: 'Diagnosis?',
-    s: 'A driver **hits the steering wheel**. His **BP is falling**, he is **tachycardic** with **distended neck veins** and **normal breath sounds** on both sides.',
+    ask: 'What is the most likely cause of his deterioration?',
+    s: 'A 35-year-old unrestrained driver **hit his chest on the steering wheel**. He becomes **hypotensive and tachypneic** with a **central trachea**, **distended neck veins**, **anterior chest bruising** and **equal breath sounds**.',
     w: {
-      'hits the steering wheel': 'Blunt chest trauma can bleed into the pericardium.',
-      'BP is falling': 'The compressed heart cannot fill properly.',
-      'tachycardic': 'The heart speeds up to make up for low stroke volume.',
-      'distended neck veins': 'Blood cannot enter the compressed heart.',
-      'normal breath sounds': 'Makes tension pneumothorax unlikely.',
+      'hit his chest on the steering wheel': 'A steering wheel impact: blunt anterior chest trauma.',
+      'hypotensive and tachypneic': 'Hypotension with fast breathing: obstructive shock.',
+      'central trachea': 'Argues against tension pneumothorax.',
+      'distended neck veins': 'Raised venous pressure: tamponade or tension pneumothorax.',
+      'anterior chest bruising': 'Bruising over the sternum from direct cardiac impact.',
+      'equal breath sounds': 'Rules out tension pneumothorax and hemothorax.',
     },
     a: 'Cardiac tamponade',
     wrong: {
@@ -147,8 +152,14 @@ export default [
       'Aortic rupture': 'Neck veins would be flat.',
       'Myocardial contusion alone': 'Not with this picture.',
     },
-    x: 'Blood in the pericardium after trauma causes tamponade. Neck veins distend because blood cannot enter the heart. Treat with pericardiocentesis or surgery.',
-    hy: ['Trauma with raised JVP: tamponade or tension pneumothorax.'],
+    ow: {
+      B: 'Aortic rupture causes hemorrhagic shock with flat neck veins.',
+      C: 'Diaphragmatic rupture causes bowel sounds in the chest.',
+      D: 'Hemothorax reduces breath sounds and flattens neck veins.',
+      E: 'Tension pneumothorax causes absent breath sounds and tracheal deviation.',
+    },
+    x: 'Blunt or penetrating chest trauma can cause hemopericardium and cardiac tamponade: hypotension, distended neck veins and muffled heart sounds (Beck triad), with equal breath sounds and a central trachea. Bedside ultrasound (FAST) confirms it; pericardiocentesis or thoracotomy is lifesaving.',
+    hy: ['Trauma with hypotension, JVD, equal breath sounds: tamponade.', 'Trauma with JVD, absent breath sounds, deviated trachea: tension pneumothorax.', 'Tamponade diagnosis in trauma: FAST ultrasound.', 'Beck triad: hypotension, JVD, muffled heart sounds.'],
   },
   {
     id: 'uwc_ca021', src: 'CA-021', chapter: 'uwc-ca-peri', tag: 'Pericardial effusion',
@@ -309,12 +320,12 @@ export default [
   // ── Cardiomyopathy ──────────────────────────────────────────────────────
   {
     id: 'uwc_ca658', src: 'CA-658', chapter: 'uwc-ca-peri', tag: 'Hypertrophic cardiomyopathy',
-    ask: 'Mutated protein?',
-    s: 'A teenager **dies while jogging**. His **uncle died young** too. The heart shows **asymmetric septal hypertrophy**.',
+    ask: 'Which protein was most likely affected?',
+    s: 'A **17-year-old boy collapses while jogging** and dies. His **uncle died suddenly at 20**. Autopsy shows **marked septal-predominant LV thickening** with normal valves.',
     w: {
-      'dies while jogging': 'Sudden death in young athletes.',
-      'uncle died young': 'Autosomal dominant inheritance.',
-      'asymmetric septal hypertrophy': 'The hallmark of hypertrophic cardiomyopathy.',
+      '17-year-old boy collapses while jogging': 'Exertional sudden death in a young athlete.',
+      'uncle died suddenly at 20': 'Autosomal dominant inheritance.',
+      'marked septal-predominant LV thickening': 'Asymmetric septal thickening: hypertrophic cardiomyopathy.',
     },
     a: 'Beta-myosin heavy chain (a sarcomere protein)',
     wrong: {
@@ -323,8 +334,14 @@ export default [
       'Titin truncation': 'Usually causes dilated cardiomyopathy.',
       'Potassium channel': 'Causes long QT.',
     },
-    x: 'HCM is autosomal dominant, usually from mutations in beta-myosin heavy chain or myosin-binding protein C. It is the leading cause of sudden death in young athletes.',
-    hy: ['HCM histology: myocyte disarray with fibrosis.'],
+    ow: {
+      A: 'Fibrillin-1 mutations cause Marfan syndrome.',
+      C: 'Dystrophin mutations cause Duchenne dilated cardiomyopathy.',
+      D: 'Potassium channel mutations cause long QT.',
+      E: 'Transthyretin mutations cause amyloid cardiomyopathy.',
+    },
+    x: 'Hypertrophic cardiomyopathy is usually autosomal dominant, caused by sarcomere gene mutations, most often beta-myosin heavy chain (MYH7) and myosin-binding protein C (MYBPC3). It causes asymmetric septal hypertrophy, myocyte disarray and sudden death in young athletes.',
+    hy: ['HCM genes: beta-myosin heavy chain, myosin-binding protein C.', 'HCM inheritance: autosomal dominant.', 'HCM histology: myocyte disarray.', 'Leading cause of sudden death in young athletes: HCM.'],
   },
   {
     id: 'uwc_ca458', src: 'CA-458', chapter: 'uwc-ca-peri', tag: 'HCM histology',
@@ -506,12 +523,12 @@ export default [
   },
   {
     id: 'uwc_ca656', src: 'CA-656', chapter: 'uwc-ca-peri', tag: 'Trastuzumab cardiotoxicity',
-    ask: 'Expected cardiac pathology?',
-    s: 'A woman with **breast cancer** on **trastuzumab** has her **ejection fraction fall to 40%**.',
+    ask: 'Which pathologic finding is most likely in her heart?',
+    s: 'A 52-year-old woman on **trastuzumab-based chemotherapy** has mild fatigue. Echo shows **EF 40%**, down from a **normal pre-treatment assessment**.',
     w: {
-      'breast cancer': 'HER2-positive cancer treated with a targeted drug.',
-      'trastuzumab': 'Blocks HER2, which myocytes need for repair.',
-      'ejection fraction fall to 40%': 'Systolic function has clearly dropped.',
+      'trastuzumab-based chemotherapy': 'Trastuzumab (anti-HER2) causes reversible cardiac dysfunction.',
+      'EF 40%': 'An EF of 40%: reduced systolic function.',
+      'normal pre-treatment assessment': 'The dysfunction followed the drug.',
     },
     a: 'Weaker contraction without myocyte death or fibrosis',
     wrong: {
@@ -520,8 +537,14 @@ export default [
       'Myocyte disarray': 'HCM.',
       'Granulomas': 'Sarcoidosis.',
     },
-    x: 'Trastuzumab blocks HER2 survival signalling in myocytes, causing reversible dysfunction without cell death. Function usually recovers after stopping.',
-    hy: ['Check EF before and during trastuzumab.'],
+    ow: {
+      B: 'Extracellular protein accumulation is amyloid.',
+      C: 'Focal ischemic necrosis is infarction.',
+      D: 'Tumor infiltration of the heart is rare.',
+      E: 'Patchy necrosis with fibrosis is anthracycline toxicity.',
+    },
+    x: 'Trastuzumab blocks HER2 (ErbB2), which supports cardiomyocyte survival and repair. It causes myocyte dysfunction (stunning) without cell death or fibrosis, so EF falls but usually recovers when the drug is stopped. Doxorubicin, in contrast, kills myocytes and causes permanent fibrosis.',
+    hy: ['Trastuzumab cardiotoxicity: reversible dysfunction, no fibrosis.', 'Doxorubicin cardiotoxicity: necrosis, fibrosis, irreversible.', 'Trastuzumab target: HER2.', 'Monitor on trastuzumab: echo every 3 months.'],
   },
   {
     id: 'uwc_ca407', src: 'CA-407', chapter: 'uwc-ca-peri', tag: 'Peripartum cardiomyopathy',
@@ -552,13 +575,12 @@ export default [
   },
   {
     id: 'uwc_ca660', src: 'CA-660', chapter: 'uwc-ca-peri', tag: 'Acute myocarditis',
-    ask: 'Diagnosis?',
-    s: 'A young man **dies suddenly** after **a week of chest discomfort** following a cold. The heart shows **myocyte necrosis** with a **dense mononuclear infiltrate**.',
+    ask: 'What is the most likely diagnosis?',
+    s: 'A 38-year-old man **dies suddenly at work** after a week of **chest discomfort, dyspnea and fatigue**. Autopsy heart muscle (shown) has a **lymphocytic infiltrate with myocyte necrosis**.',
     w: {
-      'dies suddenly': 'Arrhythmia from inflamed myocardium.',
-      'a week of chest discomfort': 'Inflammation of the heart muscle.',
-      'myocyte necrosis': 'Heart muscle cells are dying from inflammation.',
-      'dense mononuclear infiltrate': 'Lymphocytes attacking the muscle.',
+      'dies suddenly at work': 'Arrhythmic death from inflamed myocardium.',
+      'chest discomfort, dyspnea and fatigue': 'Recent onset of heart failure symptoms.',
+      'lymphocytic infiltrate with myocyte necrosis': 'Acute viral (lymphocytic) myocarditis.',
     },
     a: 'Acute viral myocarditis',
     wrong: {
@@ -567,8 +589,14 @@ export default [
       'Sarcoidosis': 'Shows granulomas.',
       'Amyloidosis': 'Shows pink deposits.',
     },
-    x: 'Viral myocarditis (coxsackie B, adenovirus, parvovirus) causes lymphocytic inflammation and myocyte necrosis. It can cause arrhythmias, sudden death or later dilated cardiomyopathy.',
-    hy: ['Coxsackie B: myocarditis and pericarditis.'],
+    ow: {
+      A: 'Amyloid shows pink extracellular deposits.',
+      B: 'HCM shows myocyte disarray and hypertrophy.',
+      C: 'Long QT has a structurally normal heart.',
+      E: 'Coronary disease shows infarction in a vessel territory.',
+    },
+    x: 'Acute myocarditis, most often viral (coxsackie B, parvovirus B19), causes lymphocytic infiltration with myocyte necrosis (Dallas criteria). It can present with chest pain, heart failure or arrhythmia and cause sudden death in young adults; some progress to dilated cardiomyopathy.',
+    hy: ['Myocarditis histology: lymphocytes with myocyte necrosis.', 'Viral myocarditis causes: coxsackie B, parvovirus B19.', 'Myocarditis outcomes: recovery, DCM, sudden death.', 'Myocarditis labs: raised troponin, normal coronaries.'],
   },
   {
     id: 'uwc_ca569', src: 'CA-569', chapter: 'uwc-ca-peri', tag: 'Chagas cardiomyopathy',

@@ -520,7 +520,7 @@ export function caseLabRows(c) {
 export function labsFor(id, c) {
   // MW Concise nephrology: the panel is the case's own table (taken from the
   // MW Original stem); the old invented panels are not used.
-  if (/^uwc_(np|pl|im|en)/.test(String(id))) return caseLabRows(c);
+  if (/^uwc_(np|pl|im|en|ca)/.test(String(id))) return caseLabRows(c);
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {

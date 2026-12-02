@@ -1147,7 +1147,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); hydSfx.tap(); }} />
           )}
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
-          {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
+          {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (

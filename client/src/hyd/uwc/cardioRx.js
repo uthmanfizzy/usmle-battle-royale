@@ -1,9 +1,7 @@
 /**
- * UW Concise · Cardiology — cardiac drugs: antiarrhythmics, digoxin,
- * nitrates, pressors and inotropes, heart failure drugs, antihypertensives,
- * diuretics, antiplatelets and lipid drugs. Original short cases on the
- * concepts of the UW cardiology questions (src = CA id). Format: see
- * ./nephro.js. All wording is original.
+ * UW Concise · Cardiology: cardiovascular pharmacology.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Antiarrhythmics ────────────────────────────────────────────────────
@@ -243,12 +241,12 @@ export default [
   },
   {
     id: 'uwc_ca629', src: 'CA-629', chapter: 'uwc-ca-rx', tag: 'Esmolol',
-    ask: 'ECG part most affected?',
-    s: 'A man with **chest tightness** and **tachycardia** is relieved by **IV esmolol**.',
+    ask: 'Which part of the ECG will esmolol affect most?',
+    s: 'A 47-year-old man with coronary disease has 2 hours of **chest tightness and palpitations**, **BP 180/90, pulse 110**. An **esmolol infusion** relieves him and slows his rate.',
     w: {
-      'chest tightness': 'High oxygen demand from a fast heart rate.',
-      'tachycardia': 'A fast heart rate raises myocardial oxygen demand.',
-      'IV esmolol': 'A very short-acting beta-1 blocker.',
+      'chest tightness and palpitations': 'Ischemia driven by tachycardia and hypertension.',
+      'BP 180/90, pulse 110': 'High BP and heart rate raise oxygen demand.',
+      'esmolol infusion': 'A short-acting beta-1 blocker that slows AV conduction.',
     },
     a: 'PR interval (slower AV conduction)',
     wrong: {
@@ -257,8 +255,14 @@ export default [
       'ST segment only': 'Not the main effect.',
       'P wave width': 'Not the main effect.',
     },
-    x: 'Beta-blockers slow SA node firing and AV nodal conduction, lengthening PR. Esmolol has a short half-life (red cell esterases), ideal for acute control.',
-    hy: ['Class II: beta-blockers slow phase 4 and lengthen PR.'],
+    ow: {
+      B: 'Beta blockers do not mainly change the T wave.',
+      C: 'Beta blockers do not widen the QRS.',
+      D: 'The ST segment improves with less ischemia but is not the main drug effect.',
+      E: 'Beta blockers do not significantly prolong the QT.',
+    },
+    x: 'Beta blockers (class II) slow SA node automaticity and AV nodal conduction by reducing cAMP and calcium currents in nodal tissue. On the ECG this lengthens the PR interval (and slows heart rate). They do not widen the QRS or prolong the QT.',
+    hy: ['Beta blocker ECG effect: longer PR interval.', 'Class II antiarrhythmics: beta blockers.', 'Esmolol: very short-acting beta-1 blocker.', 'Class IV (verapamil, diltiazem): also prolong PR.'],
   },
   {
     id: 'uwc_ca445', src: 'CA-445', chapter: 'uwc-ca-rx', tag: 'Adenosine',
@@ -318,12 +322,12 @@ export default [
   },
   {
     id: 'uwc_ca662', src: 'CA-662', chapter: 'uwc-ca-rx', tag: 'Digoxin rate control',
-    ask: 'Explanation of the slower rate?',
-    s: '**Digoxin** is added to **metoprolol** and **slows his AF ventricular rate**.',
+    ask: 'What explains digoxin\'s effect on his heart rate?',
+    s: 'A 60-year-old man with **persistent AF** on metoprolol (higher doses made him dizzy) has **pulse 105** with a normal EF. **Digoxin** is added, and his pulse falls to 84.',
     w: {
-      'Digoxin': 'A cardiac glycoside with central effects.',
-      'metoprolol': 'A beta-blocker already slowing the node.',
-      'slows his AF ventricular rate': 'Fewer impulses pass the AV node.',
+      'persistent AF': 'Rate control slows AV conduction.',
+      'pulse 105': 'A rate of 105: inadequate AF rate control.',
+      'Digoxin': 'Digoxin slows the AV node mainly through vagal effects.',
     },
     a: 'More vagal (parasympathetic) tone on the AV node',
     wrong: {
@@ -332,8 +336,14 @@ export default [
       'Sympathetic stimulation': 'The reverse.',
       'Calcium channel block': 'Not its action.',
     },
-    x: 'Digoxin raises vagal tone, slowing AV nodal conduction. Its effect fades with exercise when sympathetic tone rises.',
-    hy: ['Digoxin rate control fails with exercise.'],
+    ow: {
+      A: 'Shorter atrial refractoriness does not slow the ventricular rate.',
+      B: 'More contractility does not slow AV conduction.',
+      D: 'Lower Purkinje automaticity does not set AF rate.',
+      E: 'Shorter action potential does not slow the rate.',
+    },
+    x: 'Digoxin increases vagal (parasympathetic) tone to the heart, slowing conduction and lengthening refractoriness in the AV node, which lowers the ventricular rate in AF. It is a useful add-on, especially with low blood pressure or heart failure, but is less effective during exercise.',
+    hy: ['Digoxin rate control: increased vagal tone at the AV node.', 'Digoxin: best for rest rate control, not exercise.', 'Digoxin narrow therapeutic index: monitor levels.', 'Digoxin inotropy: Na/K ATPase inhibition.'],
   },
   {
     id: 'uwc_ca174', src: 'CA-174', chapter: 'uwc-ca-rx', tag: 'Digoxin and exercise',
@@ -495,12 +505,12 @@ export default [
   },
   {
     id: 'uwc_ca654', src: 'CA-654', chapter: 'uwc-ca-rx', tag: 'Nitrates and PDE-5 inhibitors',
-    ask: 'Cellular cause?',
-    s: 'A man on **tadalafil** takes **nitroglycerin** for chest pain. His **BP falls to 50/20**.',
+    ask: 'Which cellular change explains his symptoms?',
+    s: 'A 50-year-old man takes **several nitroglycerin tablets** for chest pain. He also uses **tadalafil for erectile dysfunction**. **BP 50/20**, pulse 120.',
     w: {
-      'tadalafil': 'A PDE-5 inhibitor that slows cGMP breakdown.',
-      'nitroglycerin': 'A nitrate that raises cGMP production in vessels.',
-      'BP falls to 50/20': 'Profound vasodilation causes severe hypotension.',
+      'several nitroglycerin tablets': 'Nitrates raise cGMP production via nitric oxide.',
+      'tadalafil for erectile dysfunction': 'A PDE5 inhibitor that blocks cGMP breakdown.',
+      'BP 50/20': 'Severe hypotension from combined vasodilation.',
     },
     a: 'cGMP builds up in vascular smooth muscle',
     wrong: {
@@ -509,16 +519,23 @@ export default [
       'Beta-1 blockade': 'Not the mechanism.',
       'Calcium channel opening': 'Not the mechanism.',
     },
-    x: 'Nitrates raise cGMP production and PDE-5 inhibitors block its breakdown, causing profound vasodilation. Never combine them.',
-    hy: ['No nitrates within 24-48 hours of a PDE-5 inhibitor.'],
+    ow: {
+      A: 'Receptor downregulation would reduce the drug effect.',
+      B: 'Gs phosphorylation is not the mechanism.',
+      C: 'Tyrosine kinase is not involved.',
+      D: 'Phospholipid metabolism is not involved.',
+      F: 'Tolerance would reduce the effect.',
+    },
+    x: 'Nitrates generate nitric oxide, which raises cGMP; PDE5 inhibitors (sildenafil, tadalafil) prevent cGMP breakdown. Together they cause massive cGMP accumulation in vascular smooth muscle, profound vasodilation and dangerous hypotension. Nitrates are contraindicated within 24-48 hours of PDE5 inhibitors.',
+    hy: ['Nitrate plus PDE5 inhibitor: cGMP accumulation, severe hypotension.', 'Avoid nitrates within: 24 h of sildenafil, 48 h of tadalafil.', 'PDE5 inhibitors: sildenafil, tadalafil, vardenafil.', 'Nitric oxide signals through: cGMP.'],
   },
   {
     id: 'uwc_ca647', src: 'CA-647', chapter: 'uwc-ca-rx', tag: 'Nitrate side effects',
-    ask: 'Most likely side effect?',
-    s: 'A man with **exertional angina** is to start **isosorbide dinitrate**.',
+    ask: 'Which side effect is most likely with the new drug?',
+    s: 'A 60-year-old man with **angina** and asthma is to start **isosorbide dinitrate**.',
     w: {
-      'exertional angina': 'Stable angina from a fixed stenosis.',
-      'isosorbide dinitrate': 'A nitrate that dilates vessels.',
+      'angina': 'Nitrates relieve angina by lowering preload.',
+      'isosorbide dinitrate': 'A long-acting nitrate that dilates vessels, including meningeal arteries.',
     },
     a: 'Throbbing headache',
     wrong: {
@@ -527,8 +544,16 @@ export default [
       'Bradycardia': 'Nitrates cause reflex tachycardia.',
       'Hyperkalaemia': 'ACE inhibitors, spironolactone.',
     },
-    x: 'Nitrates dilate meningeal vessels, causing throbbing headache, plus flushing, postural hypotension and reflex tachycardia.',
-    hy: ['Nitrates: headache, flushing, orthostatic hypotension.'],
+    ow: {
+      A: 'AV conduction delay is from beta blockers or calcium blockers.',
+      B: 'Cold extremities are from beta blockers.',
+      C: 'Constipation is from verapamil.',
+      D: 'Joint pain is not a nitrate side effect.',
+      E: 'Wheezing is from nonselective beta blockers.',
+      F: 'Urinary retention is from anticholinergics.',
+    },
+    x: 'Nitrates release nitric oxide and dilate veins and, to a lesser extent, arteries, including meningeal vessels. Common side effects are throbbing headache, flushing, orthostatic hypotension and reflex tachycardia. Tolerance develops without a daily nitrate-free interval.',
+    hy: ['Nitrate side effects: throbbing headache, flushing, hypotension.', 'Nitrate tolerance: needs a nitrate-free interval.', 'Nitrate contraindication: PDE5 inhibitors.', 'Nitrates in asthma: safe (no bronchospasm).'],
   },
   {
     id: 'uwc_ca392', src: 'CA-392', chapter: 'uwc-ca-rx', tag: 'Nitroprusside',
@@ -736,12 +761,12 @@ export default [
   },
   {
     id: 'uwc_ca677', src: 'CA-677', chapter: 'uwc-ca-rx', tag: 'Inotropes and oxygen demand',
-    ask: 'Which value will rise?',
-    s: 'After an **acute MI**, a man with **severe heart failure** starts **dobutamine**.',
+    ask: 'What is most likely to increase with dobutamine?',
+    s: 'A 72-year-old man has an **acute STEMI with severe heart failure** (crackles, **S3**). A **dobutamine infusion** is started before catheterization.',
     w: {
-      'acute MI': 'Ischaemic heart muscle is short of oxygen.',
-      'severe heart failure': 'Low cardiac output after the infarct.',
-      'dobutamine': 'A beta-1 agonist that raises contractility and rate.',
+      'acute STEMI with severe heart failure': 'Cardiogenic shock or severe pump failure.',
+      'S3': 'Volume overload from a failing ventricle.',
+      'dobutamine infusion': 'A beta-1 agonist raising contractility and heart rate.',
     },
     a: 'Myocardial oxygen consumption',
     wrong: {
@@ -750,8 +775,14 @@ export default [
       'Infarct healing speed': 'Not changed.',
       'Coronary stenosis severity': 'Not changed.',
     },
-    x: 'Inotropes raise contractility and heart rate, increasing oxygen demand, which can worsen ischaemia. Use the lowest effective dose.',
-    hy: ['Inotropes improve output but raise oxygen demand.'],
+    ow: {
+      A: 'A faster heart rate shortens diastolic filling time.',
+      B: 'Dobutamine lowers peripheral resistance (beta-2).',
+      D: 'Better contraction lowers wedge pressure.',
+      E: 'RV filling pressure falls with better output.',
+    },
+    x: 'Dobutamine stimulates beta-1 receptors, increasing contractility and heart rate, which raises cardiac output but also increases myocardial oxygen consumption. In acute MI this can worsen ischemia, so inotropes are used only briefly to support perfusion until revascularization.',
+    hy: ['Dobutamine raises: myocardial oxygen consumption.', 'Dobutamine: beta-1 agonist (mild beta-2 vasodilation).', 'Inotropes in MI: short term only.', 'Cardiogenic shock: low output, high wedge, high SVR.'],
   },
   {
     id: 'uwc_ca387', src: 'CA-387', chapter: 'uwc-ca-rx', tag: 'Milrinone',
@@ -781,13 +812,12 @@ export default [
   },
   {
     id: 'uwc_ca681', src: 'CA-681', chapter: 'uwc-ca-rx', tag: 'Isoproterenol',
-    ask: 'Which drug?',
-    s: 'During an **EP study**, an infusion **raises contractility** and **heart rate** but **lowers vascular resistance**.',
+    ask: 'Which drug was most likely given?',
+    s: 'A 66-year-old man has **episodes of palpitations and fainting**. During an electrophysiology study an **IV drug** produces the responses shown: **heart rate rises, AV conduction quickens and diastolic BP falls**.',
     w: {
-      'EP study': 'An electrophysiology test that may provoke arrhythmias.',
-      'raises contractility': 'A beta-1 effect on the ventricular muscle.',
-      'heart rate': 'A beta-1 effect on the SA node raises the rate.',
-      'lowers vascular resistance': 'Beta-2 receptors dilate vessels in skeletal muscle.',
+      'episodes of palpitations and fainting': 'Palpitations then fainting: a suspected arrhythmia.',
+      'IV drug': 'Isoproterenol is used in EP studies to provoke arrhythmias.',
+      'heart rate rises, AV conduction quickens and diastolic BP falls': 'Beta-1 and beta-2 stimulation.',
     },
     a: 'Isoproterenol (non-selective beta agonist)',
     wrong: {
@@ -796,8 +826,16 @@ export default [
       'Dopamine at high dose': 'Raises resistance.',
       'Vasopressin': 'Raises resistance.',
     },
-    x: 'Isoproterenol stimulates beta-1 (heart) and beta-2 (vasodilation) equally, raising heart rate and lowering diastolic pressure.',
-    hy: ['Isoproterenol: torsades with bradycardia, EP studies.'],
+    ow: {
+      A: 'Phenylephrine raises BP and slows heart rate.',
+      B: 'Adenosine slows AV conduction.',
+      C: 'Clonidine lowers heart rate and BP.',
+      D: 'Esmolol slows heart rate and AV conduction.',
+      E: 'Norepinephrine raises diastolic BP.',
+      G: 'Acetylcholine slows the heart.',
+    },
+    x: 'Isoproterenol is a nonselective beta agonist. Beta-1 effects raise heart rate, contractility and AV conduction; beta-2 effects dilate vessels, lowering diastolic pressure. In EP studies it is used to provoke catecholamine-sensitive arrhythmias; it also treats bradycardia and torsades.',
+    hy: ['Isoproterenol: nonselective beta agonist.', 'Isoproterenol effects: faster heart, lower diastolic BP.', 'Isoproterenol uses: EP testing, bradycardia, torsades.', 'Phenylephrine: alpha-1 agonist, reflex bradycardia.'],
   },
   {
     id: 'uwc_ca128', src: 'CA-128', chapter: 'uwc-ca-rx', tag: 'Glucagon for beta-blocker overdose',
@@ -856,13 +894,11 @@ export default [
   },
   {
     id: 'uwc_ca659', src: 'CA-659', chapter: 'uwc-ca-rx', tag: 'ACE inhibitors after MI',
-    ask: 'Long-term benefit?',
-    s: 'A man has a **late-presenting anterior MI** with **apical akinesia** and **EF 38%**. An **ACE inhibitor** is started.',
+    ask: 'What is the long-term effect of ACE inhibition?',
+    s: 'A 56-year-old man has an **anterior STEMI** with a reopened LAD. The next day echo shows **apical and anterior akinesia with EF 38%** and a normal-sized LV.',
     w: {
-      'late-presenting anterior MI': 'A large infarct without reperfusion.',
-      'apical akinesia': 'A region of the ventricle that no longer contracts.',
-      'EF 38%': 'Reduced systolic function after the infarct.',
-      'ACE inhibitor': 'Blocks the formation of angiotensin II.',
+      'anterior STEMI': 'A large anterior infarct prone to remodeling.',
+      'apical and anterior akinesia with EF 38%': 'Reduced EF after MI: high risk of LV dilation.',
     },
     a: 'Limits LV dilation and remodelling',
     wrong: {
@@ -871,17 +907,22 @@ export default [
       'Raises heart rate': 'Not its action.',
       'Lowers LDL': 'Statins.',
     },
-    x: 'Angiotensin II and aldosterone drive myocyte hypertrophy and fibrosis after MI. ACE inhibitors reduce remodelling, heart failure and death.',
-    hy: ['ACE inhibitors after MI with low EF.'],
+    ow: {
+      B: 'ACE inhibitors do not increase stroke work.',
+      C: 'ACE inhibitors reduce, not enhance, collagen deposition.',
+      D: 'ACE inhibitors reduce hypertrophy.',
+      E: 'ACE inhibitors reduce peri-infarct fibrosis.',
+    },
+    x: 'After MI, the ventricle remodels: the infarct thins and the chamber dilates, raising wall stress and causing heart failure. Angiotensin II and aldosterone drive this remodeling and fibrosis. ACE inhibitors (or ARBs) started early attenuate LV dilation and improve survival, especially with reduced EF.',
+    hy: ['ACE inhibitor after MI: limits LV remodeling and dilation.', 'Remodeling drivers: angiotensin II, aldosterone.', 'Post-MI with low EF: ACE inhibitor, beta blocker, MRA.', 'Remodeling consequences: heart failure, arrhythmia.'],
   },
   {
     id: 'uwc_ca655', src: 'CA-655', chapter: 'uwc-ca-rx', tag: 'Spironolactone',
-    ask: 'Diuretic that improves survival?',
-    s: 'A man has **non-ischaemic cardiomyopathy** with **EF 30%** and **NYHA class III symptoms**.',
+    ask: 'Which diuretic would most improve survival?',
+    s: 'A 67-year-old man with **HFrEF (EF 30%)** remains short of breath on mild exertion with an **S3** and mild edema.',
     w: {
-      'non-ischaemic cardiomyopathy': 'A dilated, weak heart without coronary disease.',
-      'EF 30%': 'Markedly reduced ejection fraction (HFrEF).',
-      'NYHA class III symptoms': 'Symptoms with less than ordinary activity.',
+      'HFrEF (EF 30%)': 'Reduced EF heart failure benefits from mortality-reducing drugs.',
+      'S3': 'An S3: ongoing volume overload in HFrEF.',
     },
     a: 'Spironolactone',
     wrong: {
@@ -890,8 +931,15 @@ export default [
       'Acetazolamide': 'No role.',
       'Mannitol': 'No role.',
     },
-    x: 'Mineralocorticoid antagonists (spironolactone, eplerenone) block aldosterone-driven fibrosis and lower mortality in HFrEF. Watch potassium.',
-    hy: ['Spironolactone: hyperkalaemia, gynaecomastia.'],
+    ow: {
+      A: 'Acetazolamide does not improve survival.',
+      B: 'Furosemide relieves symptoms but does not improve survival.',
+      C: 'HCTZ does not improve survival in HFrEF.',
+      E: 'Mannitol is not used in heart failure.',
+      F: 'Triamterene does not improve survival.',
+    },
+    x: 'Mineralocorticoid receptor antagonists (spironolactone, eplerenone) reduce mortality in HFrEF by blocking aldosterone-driven fibrosis, remodeling and sodium retention. They are added to beta blockers and ACE inhibitors or ARNI. Monitor potassium and creatinine; spironolactone can cause gynecomastia.',
+    hy: ['Mortality-reducing diuretic in HFrEF: spironolactone or eplerenone.', 'MRA risks: hyperkalemia, gynecomastia (spironolactone).', 'Loop diuretics: symptoms only.', 'HFrEF quadruple therapy: beta blocker, ARNI/ACEI, MRA, SGLT2i.'],
   },
   {
     id: 'uwc_ca125', src: 'CA-125', chapter: 'uwc-ca-rx', tag: 'Sacubitril-valsartan',
@@ -1128,12 +1176,12 @@ export default [
   },
   {
     id: 'uwc_ca639', src: 'CA-639', chapter: 'uwc-ca-rx', tag: 'Triamterene',
-    ask: 'Mechanism?',
-    s: 'A man has **cramps** four weeks after starting **hydrochlorothiazide**. **Triamterene** is added.',
+    ask: 'How does triamterene work?',
+    s: 'A 54-year-old man has **muscle cramps** 4 weeks after starting **hydrochlorothiazide**. **Triamterene** is added based on his labs.',
     w: {
-      'cramps': 'Muscle cramps from low potassium.',
-      'hydrochlorothiazide': 'A thiazide that causes potassium loss in urine.',
-      'Triamterene': 'A potassium-sparing diuretic added to the thiazide.',
+      'muscle cramps': 'Hypokalemia causes muscle cramps.',
+      'hydrochlorothiazide': 'Thiazides cause potassium loss.',
+      'Triamterene': 'A potassium-sparing ENaC blocker.',
     },
     a: 'Blocks epithelial sodium channels (ENaC) in the collecting duct',
     wrong: {
@@ -1142,8 +1190,14 @@ export default [
       'Blocks the NCC cotransporter': 'Thiazides.',
       'Inhibits carbonic anhydrase': 'Acetazolamide.',
     },
-    x: 'Amiloride and triamterene block ENaC in principal cells, so less sodium enters and less potassium is secreted.',
-    hy: ['Potassium-sparing: spironolactone, eplerenone, amiloride, triamterene.'],
+    ow: {
+      A: 'Reducing aldosterone synthesis is not how triamterene works.',
+      B: 'Diuretics do not change intestinal potassium absorption.',
+      C: 'Blocking aldosterone receptors is spironolactone.',
+      E: 'Na/K ATPase inhibition is digoxin.',
+    },
+    x: 'Triamterene and amiloride block epithelial sodium channels (ENaC) in the collecting duct principal cells. Less sodium entry makes the lumen less negative, reducing potassium secretion. They spare potassium and are combined with thiazides to prevent hypokalemia.',
+    hy: ['Triamterene and amiloride: ENaC blockers.', 'Spironolactone and eplerenone: aldosterone receptor blockers.', 'Potassium-sparing diuretic risk: hyperkalemia.', 'Amiloride also treats: lithium-induced nephrogenic DI.'],
   },
   {
     id: 'uwc_ca466', src: 'CA-466', chapter: 'uwc-ca-rx', tag: 'Potassium-sparing diuretic',

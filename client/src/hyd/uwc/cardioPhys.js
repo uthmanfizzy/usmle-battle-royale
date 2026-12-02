@@ -1,9 +1,7 @@
 /**
- * UW Concise · Cardiology — cardiac physiology (pressure-volume loops,
- * output, heart sounds, coronary flow, electrophysiology) and cardiac and
- * vascular anatomy. Original short cases on the concepts of the UW
- * cardiology questions (src = CA id). Format: see ./nephro.js. All wording
- * is original.
+ * UW Concise · Cardiology: physiology, ECG and arrhythmias.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Mechanics, output and pressure-volume loops ────────────────────────
@@ -85,11 +83,10 @@ export default [
   },
   {
     id: 'uwc_ca651', src: 'CA-651', chapter: 'uwc-ca-phys', tag: 'AV fistula',
-    ask: 'Change in the LV loop?',
-    s: 'After a stab wound, a man has a **large arteriovenous fistula** in his thigh. **Blood flows from artery straight to vein**.',
+    ask: 'How would his LV pressure-volume loop change?',
+    s: 'A man has multiple injuries; **one created an arteriovenous fistula**.',
     w: {
-      'large arteriovenous fistula': 'A low-resistance shortcut in the circulation.',
-      'Blood flows from artery straight to vein': 'Bypasses the high-resistance arterioles.',
+      'one created an arteriovenous fistula': 'A low-resistance shunt raises venous return and lowers SVR.',
     },
     cols: ['Preload', 'Afterload', 'Stroke volume'],
     a: '↑ | ↓ | ↑',
@@ -99,8 +96,13 @@ export default [
       '— | ↓ | ↓': 'Stroke volume rises.',
       '↓ | ↓ | ↓': 'Venous return rises.',
     },
-    x: 'An AV fistula lowers total peripheral resistance (afterload) and returns blood quickly to the heart (preload), so stroke volume and cardiac output rise. Large fistulas cause high-output failure.',
-    hy: ['High-output failure: AV fistula, anaemia, thyrotoxicosis, Paget, beriberi.'],
+    ow: {
+      A: 'A fistula does not raise contractility or afterload.',
+      C: 'Afterload falls, not rises.',
+      D: 'Preload rises, not falls.',
+    },
+    x: 'An arteriovenous fistula lets arterial blood bypass the capillary bed, lowering systemic vascular resistance (afterload) and increasing venous return (preload). The LV pressure-volume loop widens with a higher end-diastolic volume and a lower end-systolic pressure, so stroke volume rises.',
+    hy: ['AV fistula PV loop: higher preload, lower afterload, larger stroke volume.', 'AV fistula: high-output state.', 'Lower afterload: lower end-systolic pressure and volume.', 'Large fistulas: high-output heart failure.'],
   },
   {
     id: 'uwc_ca182', src: 'CA-182', chapter: 'uwc-ca-phys', tag: 'Exercise and the PV loop',
@@ -248,11 +250,11 @@ export default [
   },
   {
     id: 'uwc_ca691', src: 'CA-691', chapter: 'uwc-ca-phys', tag: 'Ejection fraction',
-    ask: 'Which statement is true?',
-    s: 'A man has an **end-diastolic volume of 125 mL** and an **end-systolic volume of 75 mL**.',
+    ask: 'Which statement is most accurate?',
+    s: 'A 39-year-old man has 2 weeks of fatigue, **pulse 100** and crackles. Echo shows **no valve disease, LV end-diastolic volume 125 mL and end-systolic volume 75 mL**.',
     w: {
-      'end-diastolic volume of 125 mL': 'Volume in the ventricle before contraction.',
-      'end-systolic volume of 75 mL': 'Volume left after contraction.',
+      'pulse 100': 'Heart rate is needed for cardiac output.',
+      'no valve disease, LV end-diastolic volume 125 mL and end-systolic volume 75 mL': 'Stroke volume = EDV minus ESV.',
     },
     a: 'Ejection fraction is 40%',
     wrong: {
@@ -261,8 +263,15 @@ export default [
       'Stroke volume is 200 mL': 'EDV plus ESV is not stroke volume.',
       'Ejection fraction is 75%': 'Wrong calculation.',
     },
-    x: 'Stroke volume = EDV - ESV = 50 mL. Ejection fraction = SV / EDV = 50/125 = 40%, which is reduced (normal 55% or more).',
-    hy: ['EF = SV / EDV; normal about 55-70%.'],
+    ow: {
+      A: 'Cardiac output is 50 x 100 = 5 L/min.',
+      B: 'Cardiac output is 5 L/min, not 6.',
+      C: 'EF is 50/125 = 40%, not 60%.',
+      E: 'Stroke volume is 50 mL.',
+      F: 'Stroke volume is 50 mL, not 60.',
+    },
+    x: 'Stroke volume = EDV - ESV = 125 - 75 = 50 mL. Ejection fraction = SV / EDV = 50/125 = 40%, which is reduced (normal 55-70%). Cardiac output = SV x heart rate = 50 mL x 100 = 5 L/min.',
+    hy: ['Stroke volume: EDV minus ESV.', 'Ejection fraction: SV divided by EDV.', 'Cardiac output: SV times heart rate.', 'Normal EF: 55-70%.'],
   },
   {
     id: 'uwc_ca186', src: 'CA-186', chapter: 'uwc-ca-phys', tag: 'Cardiac function curves',
@@ -491,12 +500,12 @@ export default [
   },
   {
     id: 'uwc_ca674', src: 'CA-674', chapter: 'uwc-ca-phys', tag: 'Third heart sound',
-    ask: 'What does the sound reflect?',
-    s: 'A man with **decompensated heart failure** has **orthopnoea** and a **low-pitched sound just after S2** at the apex.',
+    ask: 'What does this finding most likely reflect?',
+    s: 'A 71-year-old man has 2 months of severe exertional dyspnea, **PND**, leg edema and **distended neck veins**. A **low-pitched sound just after S2** is heard at the apex.',
     w: {
-      'decompensated heart failure': 'A dilated, overloaded ventricle.',
-      'orthopnoea': 'Lying flat raises left atrial pressure further.',
-      'low-pitched sound just after S2': 'An S3 in early, rapid filling.',
+      'PND': 'Paroxysmal nocturnal dyspnea from left heart failure.',
+      'distended neck veins': 'Volume overload with raised venous pressure.',
+      'low-pitched sound just after S2': 'A low-pitched early diastolic sound: an S3 gallop.',
     },
     a: 'Rapid filling of a dilated ventricle with high end-systolic volume',
     wrong: {
@@ -505,8 +514,14 @@ export default [
       'Pericardial friction': 'A scratchy rub.',
       'Aortic regurgitation alone': 'Gives a diastolic murmur.',
     },
-    x: 'An S3 occurs when blood rushes from a high-pressure atrium into a dilated, overfilled ventricle and decelerates suddenly. It is normal in children and pregnancy.',
-    hy: ['S3 in adults over 40 suggests heart failure.'],
+    ow: {
+      A: 'Aortic sclerosis causes a systolic murmur.',
+      B: 'Septal bulging into the LV is from RV overload.',
+      C: 'Outflow obstruction causes an HCM murmur.',
+      E: 'Pulmonary hypertension causes a loud P2.',
+    },
+    x: 'An S3 is an early diastolic sound from rapid filling into a dilated, volume-overloaded ventricle with high filling pressures. In adults over 40 it indicates systolic heart failure, where the LV has an increased end-systolic volume and EF is reduced.',
+    hy: ['S3 in adults: systolic heart failure (high ESV, volume overload).', 'S3 timing: early diastole, just after S2.', 'S4 timing: late diastole, before S1.', 'S3 normal in: children, athletes, pregnancy.'],
   },
   {
     id: 'uwc_ca405', src: 'CA-405', chapter: 'uwc-ca-phys', tag: 'Hearing left-sided sounds',
@@ -685,12 +700,10 @@ export default [
   },
   {
     id: 'uwc_ca666', src: 'CA-666', chapter: 'uwc-ca-phys', tag: 'Relaxation',
-    ask: 'Protein that helps lower calcium?',
-    s: 'Before a **myocyte relaxes**, **cytoplasmic calcium falls rapidly**. Most is pumped back into the SR; some **leaves the cell**.',
+    ask: 'Which protein causes the rapid fall in calcium?',
+    s: 'A failing heart from transplant is studied. **Cytoplasmic calcium falls rapidly just before relaxation.**',
     w: {
-      'myocyte relaxes': 'Calcium must fall for actin and myosin to release.',
-      'cytoplasmic calcium falls rapidly': 'Removed by pumps and exchangers.',
-      'leaves the cell': 'Exchanged across the cell membrane.',
+      'Cytoplasmic calcium falls rapidly just before relaxation.': 'Calcium is removed by SERCA and the sodium-calcium exchanger.',
     },
     a: 'The sodium-calcium exchanger',
     wrong: {
@@ -699,8 +712,14 @@ export default [
       'Troponin C': 'Binds calcium to start contraction.',
       'Funny channel': 'Drives pacemaker depolarisation.',
     },
-    x: 'SERCA pumps calcium into the SR (helped by phospholamban phosphorylation); the Na-Ca exchanger removes the rest. Digoxin raises intracellular sodium, slowing this exchanger and raising calcium.',
-    hy: ['Digoxin: inhibits Na-K ATPase, so less Ca2+ leaves via NCX.'],
+    ow: {
+      A: 'Calmodulin binds calcium but does not remove it from the cytoplasm.',
+      B: 'Ryanodine receptors release calcium, raising it.',
+      C: 'Troponin C binds calcium to start contraction.',
+      E: 'Voltage-dependent calcium channels let calcium in.',
+    },
+    x: 'Relaxation needs cytosolic calcium to fall. Most is pumped back into the sarcoplasmic reticulum by SERCA (regulated by phospholamban), and the rest leaves the cell through the sodium-calcium exchanger (NCX). In heart failure, SERCA is reduced and NCX becomes relatively more important.',
+    hy: ['Calcium removal in diastole: SERCA (SR) and sodium-calcium exchanger (out of cell).', 'Calcium release in systole: ryanodine receptor.', 'Phospholamban regulates: SERCA.', 'Digoxin raises calcium by: reducing NCX efflux.'],
   },
 
   // ── Coronary flow ──────────────────────────────────────────────────────
@@ -830,11 +849,10 @@ export default [
   },
   {
     id: 'uwc_ca632', src: 'CA-632', chapter: 'uwc-ca-phys', tag: 'Coronary steal',
-    ask: 'Which effect causes the steal?',
-    s: 'Some drugs **divert blood away from ischaemic myocardium**, worsening ischaemia beyond a **fixed stenosis**.',
+    ask: 'Which drug effect is most likely to cause this?',
+    s: 'In patients with coronary plaques, **certain drugs shift blood flow away from ischemic areas**, worsening ischemia.',
     w: {
-      'divert blood away from ischaemic myocardium': 'This is called coronary steal.',
-      'fixed stenosis': 'Arterioles beyond it are already fully dilated.',
+      'certain drugs shift blood flow away from ischemic areas': 'Coronary steal from dilating healthy arterioles.',
     },
     a: 'Dilation of coronary arterioles in normal areas',
     wrong: {
@@ -843,8 +861,14 @@ export default [
       'More platelet aggregation': 'Not the mechanism.',
       'Higher blood viscosity': 'Not the mechanism.',
     },
-    x: 'Beyond a stenosis, arterioles are already maximally dilated. Arteriolar dilators (adenosine, dipyridamole) open normal beds, diverting flow away. This is used in pharmacological stress tests.',
-    hy: ['Adenosine and dipyridamole stress tests rely on coronary steal.'],
+    ow: {
+      A: 'Venodilation lowers preload and helps ischemia.',
+      B: 'Dilating epicardial vessels (nitrates) helps flow past stenoses.',
+      D: 'Lower contractility reduces demand and helps.',
+      E: 'Slower heart rate reduces demand and helps.',
+    },
+    x: 'Coronary steal: arterioles beyond a stenosis are already maximally dilated. Drugs that dilate coronary arterioles everywhere (adenosine, dipyridamole) lower resistance only in healthy areas, diverting flow away from ischemic regions. This is the basis of pharmacologic stress testing.',
+    hy: ['Coronary steal: arteriolar dilators divert flow from ischemic areas.', 'Steal drugs: adenosine, dipyridamole, regadenoson.', 'Pharmacologic stress test: uses coronary steal.', 'Nitrates dilate: large epicardial vessels and veins.'],
   },
   {
     id: 'uwc_ca428', src: 'CA-428', chapter: 'uwc-ca-phys', tag: 'Nitric oxide',
@@ -946,12 +970,13 @@ export default [
   },
   {
     id: 'uwc_ca635', src: 'CA-635', chapter: 'uwc-ca-anat', tag: 'Isolated RV infarct',
-    ask: 'Artery and dominance?',
-    s: 'A man has **shock** from an **isolated right ventricular infarct**. The **entire left ventricle is spared**.',
+    ask: 'Which artery and dominance explain these findings?',
+    s: 'A 56-year-old man has a STEMI with **BP 88/56**, **distended neck veins** and **clear lungs**. Echo shows an **isolated RV infarct with a normal LV**. One coronary artery is blocked.',
     w: {
-      'shock': 'The RV cannot pump enough blood to the left heart.',
-      'isolated right ventricular infarct': 'Only the right ventricle has been damaged.',
-      'entire left ventricle is spared': 'The blocked artery did not supply the LV.',
+      'BP 88/56': 'Low output from a failing right ventricle.',
+      'distended neck veins': 'Distended neck veins: raised right-sided pressure.',
+      'clear lungs': 'The left heart is not congested.',
+      'isolated RV infarct with a normal LV': 'The occluded artery supplies only the RV.',
     },
     a: 'Right coronary artery in a left-dominant heart',
     wrong: {
@@ -960,8 +985,15 @@ export default [
       'Left circumflex': 'Supplies the lateral LV.',
       'Left main': 'Infarcts much of the LV.',
     },
-    x: 'In a left-dominant heart, the RCA supplies only the RV, so blocking it spares the LV. In right-dominant hearts, RCA blockage also infarcts the inferior LV.',
-    hy: ['RV MI: give fluids; nitrates can drop BP dangerously.'],
+    ow: {
+      A: 'The LAD supplies the anterior LV.',
+      B: 'The LAD supplies the anterior LV.',
+      C: 'The circumflex supplies the LV.',
+      D: 'The circumflex supplies the lateral LV.',
+      E: 'A right-dominant RCA also supplies the inferior LV.',
+    },
+    x: 'The RCA gives marginal branches to the right ventricle. In a right-dominant heart it also gives the PDA to the inferior LV, so occlusion would also cause inferior LV infarction. In a left-dominant heart, the RCA supplies only the right ventricle, so an RCA occlusion causes isolated RV infarction.',
+    hy: ['Isolated RV infarct: RCA occlusion in a left-dominant heart.', 'Right-dominant RCA also supplies: inferior LV via PDA.', 'RV infarct: hypotension, JVD, clear lungs.', 'RV infarct treatment: fluids, avoid nitrates.'],
   },
 
   // ── Anatomy ─────────────────────────────────────────────────────────────
@@ -1140,12 +1172,11 @@ export default [
   },
   {
     id: 'uwc_ca644', src: 'CA-644', chapter: 'uwc-ca-anat', tag: 'Coronary sinus',
-    ask: 'Groove for the LV lead?',
-    s: 'For a **biventricular pacemaker**, the **LV lead** is passed through the **coronary sinus** into a cardiac vein.',
+    ask: 'In which structure does the marked lead segment lie?',
+    s: 'A 65-year-old man with a **pacemaker** has heart failure. His chest x-ray (shown) has an **arrow on a lead segment curving along the AV groove toward the left heart**.',
     w: {
-      'biventricular pacemaker': 'Paces both ventricles to resynchronise them.',
-      'LV lead': 'Paces the lateral wall of the left ventricle.',
-      'coronary sinus': 'Collects cardiac veins and drains to the right atrium.',
+      'pacemaker': 'Biventricular pacemakers have a coronary sinus lead.',
+      'arrow on a lead segment curving along the AV groove toward the left heart': 'The coronary sinus runs in the posterior atrioventricular groove.',
     },
     a: 'Atrioventricular (coronary) groove on the back of the heart',
     wrong: {
@@ -1154,8 +1185,14 @@ export default [
       'Interatrial groove': 'Not where the sinus runs.',
       'Inside the left ventricle': 'Not reached this way.',
     },
-    x: 'The coronary sinus runs in the posterior AV groove and opens into the right atrium. Its tributaries reach the LV surface, allowing LV pacing.',
-    hy: ['Cardiac resynchronisation therapy for HF with wide QRS.'],
+    ow: {
+      A: 'A right atrial lead sits in the right atrial appendage.',
+      B: 'Leads are not placed in the pulmonary artery.',
+      C: 'The anterior interventricular sulcus holds the LAD, not a lead.',
+      E: 'A right ventricular lead goes to the RV apex.',
+    },
+    x: 'Cardiac resynchronization (biventricular pacing) uses a lead advanced through the right atrium into the coronary sinus, which lies in the posterior atrioventricular groove, and into a lateral cardiac vein to pace the LV. It improves symptoms in HFrEF with wide QRS (LBBB).',
+    hy: ['LV pacing lead route: coronary sinus in the AV groove.', 'CRT indication: HFrEF with wide QRS (LBBB).', 'Coronary sinus drains into: right atrium.', 'Standard leads: right atrium and right ventricle.'],
   },
   {
     id: 'uwc_ca061', src: 'CA-061', chapter: 'uwc-ca-anat', tag: 'Inferior epigastric artery',
@@ -1303,11 +1340,13 @@ export default [
   },
   {
     id: 'uwc_ca695', src: 'CA-695', chapter: 'uwc-ca-anat', tag: 'Brachiocephalic vein obstruction',
-    ask: 'Blocked vein?',
-    s: 'A heavy smoker with **haemoptysis** has **swelling of the right face and right arm only**. The left side is normal.',
+    ask: 'Which vein is most likely blocked?',
+    s: 'A 52-year-old **heavy smoker** has 3 weeks of cough with **some hemoptysis**. He has **swelling of the right face and right arm** and **distended right neck veins**.',
     w: {
-      'haemoptysis': 'Coughing blood suggests a lung cancer.',
-      'swelling of the right face and right arm only': 'Only one side drains through the blocked vein.',
+      'heavy smoker': 'Risk of lung cancer compressing nearby veins.',
+      'some hemoptysis': 'Blood-streaked sputum suggests a bronchogenic tumor.',
+      'swelling of the right face and right arm': 'Obstruction of venous drainage from the right head and arm only.',
+      'distended right neck veins': 'Blocked drainage of the right jugular and subclavian veins.',
     },
     a: 'Right brachiocephalic vein',
     wrong: {
@@ -1316,8 +1355,15 @@ export default [
       'Right subclavian vein alone': 'Would spare the face.',
       'Azygos vein': 'Not the cause.',
     },
-    x: 'Each brachiocephalic vein drains its side of the head, neck and arm. Blockage of the right one swells the right face and arm; SVC blockage swells both sides.',
-    hy: ['SVC syndrome: lung cancer or lymphoma; facial and bilateral arm swelling.'],
+    ow: {
+      A: 'SVC obstruction swells both sides of the face and both arms.',
+      B: 'Subclavian obstruction spares the face and neck.',
+      D: 'Internal jugular obstruction spares the arm.',
+      E: 'Axillary obstruction spares the face and neck.',
+      F: 'External jugular obstruction spares the arm.',
+    },
+    x: 'The right brachiocephalic vein forms from the right internal jugular and right subclavian veins, draining the right head, neck and arm. A tumor blocking it causes swelling of the right face, neck and arm only. SVC obstruction affects both sides.',
+    hy: ['Right brachiocephalic vein drains: right head, neck and arm.', 'SVC syndrome: bilateral face and arm swelling.', 'Common cause of venous obstruction in smokers: lung cancer.', 'Brachiocephalic vein forms from: internal jugular plus subclavian.'],
   },
   {
     id: 'uwc_ca430', src: 'CA-430', chapter: 'uwc-ca-anat', tag: 'Chest wound anatomy',

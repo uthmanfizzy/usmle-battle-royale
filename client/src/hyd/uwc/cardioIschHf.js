@@ -1,8 +1,7 @@
 /**
- * UW Concise · Cardiology — atherosclerosis and ischaemic heart disease,
- * heart failure and shock, and arrhythmias. Original short cases on the
- * concepts of the UW cardiology questions (src = CA id). Format: see
- * ./nephro.js. All wording is original.
+ * UW Concise · Cardiology: ischemic heart disease and heart failure.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Atherosclerosis and ischaemic heart disease ────────────────────────
@@ -32,12 +31,12 @@ export default [
   },
   {
     id: 'uwc_ca685', src: 'CA-685', chapter: 'uwc-ca-ihd', tag: 'Endothelial dysfunction',
-    ask: 'Cell involved in the very first step?',
-    s: 'A smoker with **diabetes** has **multivessel coronary disease**. Atherosclerosis begins with **injury to the vessel lining**.',
+    ask: 'Which cell type was involved in the first step?',
+    s: 'A 60-year-old man with hypertension, diabetes and high cholesterol has **6 months of exertional angina** and **inducible ischemia**, with **80% RCA and 60% left coronary narrowing**.',
     w: {
-      'diabetes': 'High glucose damages the vessel lining over time.',
-      'multivessel coronary disease': 'Widespread atherosclerosis in several arteries.',
-      'injury to the vessel lining': 'The first step lets LDL and monocytes into the wall.',
+      '6 months of exertional angina': 'Stable angina from atherosclerosis.',
+      'inducible ischemia': 'Flow-limiting coronary disease.',
+      '80% RCA and 60% left coronary narrowing': 'Established atherosclerotic plaques.',
     },
     a: 'Endothelial cells',
     wrong: {
@@ -46,8 +45,16 @@ export default [
       'T cells': 'Join after the process has started.',
       'Fibroblasts': 'Not the first step.',
     },
-    x: 'Smoking, hypertension, diabetes and high LDL damage endothelium, which becomes leaky and sticky, letting LDL and monocytes enter the intima.',
-    hy: ['Atherosclerosis risk: smoking, hypertension, diabetes, LDL, age, family history.'],
+    ow: {
+      A: 'Macrophages enter after endothelial dysfunction.',
+      B: 'Platelets adhere after endothelial injury.',
+      C: 'Mast cells are not the first step.',
+      D: 'Pericytes surround capillaries, not arteries.',
+      E: 'Smooth muscle cells migrate later.',
+      F: 'Fibroblasts are not the first step.',
+    },
+    x: 'Atherosclerosis begins with endothelial cell dysfunction or injury from hypertension, diabetes, smoking, hyperlipidemia or turbulent flow. Injured endothelium becomes permeable to LDL and expresses adhesion molecules that recruit monocytes, which become foam cells, followed by smooth muscle migration.',
+    hy: ['First step of atherosclerosis: endothelial dysfunction.', 'Next: LDL entry and oxidation, monocyte recruitment.', 'Foam cells: macrophages full of oxidized LDL.', 'Then: smooth muscle migration (PDGF), fibrous cap.'],
   },
   {
     id: 'uwc_ca591', src: 'CA-591', chapter: 'uwc-ca-ihd', tag: 'Fibrous cap',
@@ -98,12 +105,12 @@ export default [
   },
   {
     id: 'uwc_ca678', src: 'CA-678', chapter: 'uwc-ca-ihd', tag: 'Growth factors in plaques',
-    ask: 'Source of the growth factors?',
-    s: 'A man has **LAD and circumflex plaques**. Growth factors drove **smooth muscle cells** to migrate and multiply in the **intima**.',
+    ask: 'Growth factors from which source drove these lesions?',
+    s: 'A 68-year-old heavy smoker has a year of **worsening exertional angina**, now an **NSTEMI**. Angiography shows **significant atherosclerosis of the LAD and circumflex**.',
     w: {
-      'LAD and circumflex plaques': 'Advanced atherosclerotic lesions.',
-      'smooth muscle cells': 'Moved from the media into the intima.',
-      'intima': 'The innermost layer where plaques grow.',
+      'worsening exertional angina': 'Progressive atherosclerotic narrowing.',
+      'NSTEMI': 'Plaque disruption with partial occlusion.',
+      'significant atherosclerosis of the LAD and circumflex': 'Multivessel coronary atherosclerosis.',
     },
     a: 'Platelets (PDGF)',
     wrong: {
@@ -112,8 +119,15 @@ export default [
       'B cells': 'Not involved.',
       'Mast cells alone': 'Not the main source.',
     },
-    x: 'Platelets sticking to damaged endothelium release PDGF (also made by macrophages and endothelium), which drives smooth muscle migration and growth.',
-    hy: ['PDGF: platelet-derived growth factor, key in plaque growth.'],
+    ow: {
+      A: 'Neutrophils are not major growth factor sources in atherosclerosis.',
+      B: 'B cells make antibodies.',
+      C: 'Eosinophils are not part of atherosclerosis.',
+      D: 'Erythrocytes do not release growth factors.',
+      E: 'Mast cells release histamine, not the main growth factors.',
+    },
+    x: 'Platelets adhering to injured endothelium release PDGF, which (with factors from macrophages and endothelium) stimulates smooth muscle cells to migrate into the intima, proliferate and make matrix, forming the fibrous plaque. This is why antiplatelet therapy matters in atherosclerosis.',
+    hy: ['PDGF sources: platelets, macrophages, endothelium.', 'PDGF drives: smooth muscle migration and proliferation.', 'Fibrous cap made by: smooth muscle cells.', 'Atherosclerosis starts with: endothelial injury.'],
   },
   {
     id: 'uwc_ca053', src: 'CA-053', chapter: 'uwc-ca-ihd', tag: 'Stable angina',
@@ -190,12 +204,12 @@ export default [
   },
   {
     id: 'uwc_ca679', src: 'CA-679', chapter: 'uwc-ca-ihd', tag: 'Inferior MI',
-    ask: 'Blocked artery?',
-    s: 'A man has **hypotension**, a **heart rate of 48** and **ST elevation in II, III and aVF**.',
+    ask: 'Blockage of which coronary artery is responsible?',
+    s: 'A 59-year-old man has crushing chest pain, **BP 90/60** and **pulse 48**. ECG shows **sinus bradycardia with ST elevation in II, III and aVF**.',
     w: {
-      'hypotension': 'Low output from the infarct and slow rate.',
-      'heart rate of 48': 'The nodal arteries are affected.',
-      'ST elevation in II, III and aVF': 'The inferior wall of the heart.',
+      'BP 90/60': 'Hypotension from bradycardia or RV involvement.',
+      'pulse 48': 'The RCA supplies the SA node in most people.',
+      'sinus bradycardia with ST elevation in II, III and aVF': 'Bradycardia with inferior ST elevation: inferior STEMI.',
     },
     a: 'Right coronary artery',
     wrong: {
@@ -204,8 +218,14 @@ export default [
       'Left main': 'Widespread changes.',
       'Diagonal branch': 'Lateral leads.',
     },
-    x: 'The RCA supplies the inferior wall, the SA node (60%) and the AV node (right-dominant hearts), so inferior MIs often cause bradycardia and heart block.',
-    hy: ['Inferior MI: check right-sided leads for RV infarction.'],
+    ow: {
+      A: 'Left main occlusion causes massive anterior ischemia.',
+      C: 'The circumflex causes lateral changes (I, aVL, V5-V6).',
+      D: 'The LAD causes anterior changes (V1-V4).',
+      E: 'Intramural arteries are not a cause of STEMI patterns.',
+    },
+    x: 'Inferior STEMI (II, III, aVF) is usually from right coronary artery occlusion. The RCA supplies the SA node (about 60%) and AV node (about 85%) and triggers vagal reflexes, so bradycardia and AV block are common. Check right-sided leads for RV infarction.',
+    hy: ['Inferior STEMI artery: usually RCA.', 'Inferior MI complications: bradycardia, AV block, RV infarction.', 'RCA supplies: SA node (60%), AV node (85%).', 'Bradycardia with hypotension: atropine.'],
   },
   {
     id: 'uwc_ca582', src: 'CA-582', chapter: 'uwc-ca-ihd', tag: 'AV block in inferior MI',
@@ -398,10 +418,11 @@ export default [
   },
   {
     id: 'uwc_ca661', src: 'CA-661', chapter: 'uwc-ca-ihd', tag: 'Early MI histology',
-    ask: 'Light microscopy of the muscle?',
-    s: 'A man **dies 2 hours after the LAD was blocked**. The affected muscle is examined under the microscope.',
+    ask: 'What would light microscopy show at death?',
+    s: 'A 45-year-old man dies **two hours after symptom onset** with **complete LAD occlusion**.',
     w: {
-      'dies 2 hours after the LAD was blocked': 'Too early for visible changes on standard staining.',
+      'two hours after symptom onset': 'Too early for visible changes on light microscopy.',
+      'complete LAD occlusion': 'A fully blocked LAD: acute anterior MI.',
     },
     a: 'Normal-looking myocardium',
     wrong: {
@@ -410,8 +431,16 @@ export default [
       'Dense collagen scar': 'Forms after weeks.',
       'Macrophages': 'Appear at 3-7 days.',
     },
-    x: 'In the first 4 hours, light microscopy shows no change (wavy fibres may appear). Coagulative necrosis begins at 4-24 hours.',
-    hy: ['MI timeline: 0-4 h none; 4-24 h necrosis; 1-3 d neutrophils; 3-7 d macrophages; 1-3 wk granulation; months scar.'],
+    ow: {
+      A: 'Edema and hemorrhage appear later.',
+      B: 'Hypereosinophilia appears after about 4 hours.',
+      C: 'Neutrophils appear at 1-3 days.',
+      D: 'Macrophages appear at 3-7 days.',
+      E: 'Granulation tissue appears at 1-2 weeks.',
+      G: 'Dense scar takes about 2 months.',
+    },
+    x: 'Under about 4 hours after infarction, light microscopy usually shows no changes (electron microscopy shows early mitochondrial damage). Wavy fibers and hypereosinophilia appear at 4-24 hours, then neutrophils at 1-3 days. Death this early is usually from ventricular fibrillation.',
+    hy: ['MI under 4 hours: normal light microscopy.', 'MI 4-24 hours: wavy fibers, coagulative necrosis.', 'MI 1-3 days: neutrophils.', 'Early MI death: ventricular fibrillation.'],
   },
   {
     id: 'uwc_ca076', src: 'CA-076', chapter: 'uwc-ca-ihd', tag: 'MI histology timing',
@@ -464,11 +493,11 @@ export default [
   },
   {
     id: 'uwc_ca689', src: 'CA-689', chapter: 'uwc-ca-ihd', tag: 'Ischaemic contraction loss',
-    ask: 'How soon does the muscle stop contracting?',
-    s: 'In an experiment, the **LAD is tied off**. The **affected muscle** is watched for loss of contraction.',
+    ask: 'How long until the affected muscle stops contracting?',
+    s: 'In an animal, the **LAD is tied off at time 0** and **ATP in the affected myocytes is recorded**.',
     w: {
-      'LAD is tied off': 'Blood flow to the anterior wall stops completely.',
-      'affected muscle': 'Its ATP and oxygen fall rapidly.',
+      'LAD is tied off at time 0': 'Complete ischemia of the anterior wall.',
+      'ATP in the affected myocytes is recorded': 'Aerobic ATP production stops at once.',
     },
     a: 'Within about 1 minute',
     wrong: {
@@ -477,18 +506,24 @@ export default [
       'After 1 day': 'Far too late.',
       'Never if collaterals are absent': 'It stops quickly.',
     },
-    x: 'Contraction stops within a minute as ATP falls and anaerobic metabolism starts. Irreversible injury begins after 20-40 minutes, so time is muscle.',
-    hy: ['Reperfusion within the first hours saves the most muscle.'],
+    ow: {
+      A: 'By 30 minutes much of the muscle is irreversibly injured.',
+      B: 'By 20 minutes irreversible injury begins.',
+      C: 'Contraction stops well before 10 minutes.',
+      D: 'Contraction stops within the first minute, not 5.',
+    },
+    x: 'Myocytes depend on aerobic ATP production. Within about 60 seconds of severe ischemia, contraction stops as ATP falls and anaerobic glycolysis cannot keep up. Injury is reversible for about 20-30 minutes; after that, irreversible damage (necrosis) begins.',
+    hy: ['Loss of contraction after ischemia: within about 1 minute.', 'Irreversible myocyte injury: after 20-30 minutes.', 'Early ischemia: switch to anaerobic glycolysis, lactate build-up.', 'Reperfusion within 20 minutes: function returns (stunning).'],
   },
   {
     id: 'uwc_ca671', src: 'CA-671', chapter: 'uwc-ca-ihd', tag: 'Hibernating myocardium',
-    ask: 'Explanation?',
-    s: 'A man has **anterior wall hypokinesis** with **EF 35%**. **Ten days after CABG**, wall motion and EF are **fully normal**.',
+    ask: 'What explains the change in contractility?',
+    s: 'A 58-year-old man with **long-standing angina** has **anterior hypokinesia and EF 35%**. Ten days after **CABG**, wall motion is **normal and EF 50%**.',
     w: {
-      'anterior wall hypokinesis': 'Part of the wall contracts poorly.',
-      'EF 35%': 'Systolic function is clearly reduced.',
-      'Ten days after CABG': 'Blood flow to the muscle has been restored.',
-      'fully normal': 'The muscle was alive, not scarred.',
+      'long-standing angina': 'Chronic ischemia without infarction.',
+      'anterior hypokinesia and EF 35%': 'Dysfunctional but alive myocardium.',
+      'CABG': 'Revascularization restores blood flow.',
+      'normal and EF 50%': 'Function recovered: the muscle was viable.',
     },
     a: 'Hibernating myocardium',
     wrong: {
@@ -497,8 +532,14 @@ export default [
       'Takotsubo cardiomyopathy': 'Stress-related.',
       'Myocarditis': 'Not linked to CABG.',
     },
-    x: 'Chronic low flow makes muscle reduce its function to survive (hibernation). Restoring blood flow brings it back. Viability tests identify it.',
-    hy: ['Stunned: brief ischaemia, normal flow restored. Hibernating: chronic low flow.'],
+    ow: {
+      A: 'Preconditioning protects against a later ischemic episode.',
+      B: 'Remodeling describes chamber dilation after MI.',
+      D: 'Reperfusion injury worsens, not improves, function.',
+      E: 'Scar would not recover function.',
+    },
+    x: 'Hibernating myocardium is chronically underperfused muscle that reduces its contraction to match low flow, staying alive without contracting well. Restoring blood flow by revascularization returns function. Viability tests (PET, dobutamine echo, MRI) identify it before surgery.',
+    hy: ['Hibernating myocardium: chronic ischemia, recovers after revascularization.', 'Stunned myocardium: dysfunction after brief ischemia, recovers in days.', 'Viability tests: PET, dobutamine echo, cardiac MRI.', 'Scar: no recovery with revascularization.'],
   },
   {
     id: 'uwc_ca418', src: 'CA-418', chapter: 'uwc-ca-ihd', tag: 'Stress echo',
@@ -608,11 +649,14 @@ export default [
   },
   {
     id: 'uwc_ca680', src: 'CA-680', chapter: 'uwc-ca-ihd', tag: 'Ischaemic mitral regurgitation',
-    ask: 'Source of the murmur?',
-    s: 'During an MI, a man has a **new systolic murmur** at the apex that **disappears after the artery is reopened**.',
+    ask: 'The murmur most likely came from which structure?',
+    s: 'A 63-year-old man has **2 hours of chest pain and dyspnea** with a **systolic murmur** and **basal crackles**. After a **blocked coronary is reopened**, his lungs clear and **the murmur is gone**.',
     w: {
-      'new systolic murmur': 'Mitral regurgitation appeared with the ischaemia.',
-      'disappears after the artery is reopened': 'The cause was reversible ischaemia.',
+      '2 hours of chest pain and dyspnea': 'Two hours of chest pain: an acute MI.',
+      'systolic murmur': 'Ischemic mitral regurgitation.',
+      'basal crackles': 'Pulmonary edema from acute MR.',
+      'blocked coronary is reopened': 'Revascularization restored blood flow.',
+      'the murmur is gone': 'The cause was reversible ischemia, not rupture.',
     },
     a: 'Ischaemic papillary muscle dysfunction',
     wrong: {
@@ -621,8 +665,14 @@ export default [
       'Endocarditis': 'Would not disappear.',
       'Aortic stenosis': 'Not apical or reversible.',
     },
-    x: 'An ischaemic papillary muscle cannot hold the mitral leaflet, causing MR. Restoring flow restores function and the murmur disappears.',
-    hy: ['Transient MR during ischaemia: papillary muscle dysfunction.'],
+    ow: {
+      A: 'Aortic root problems cause aortic regurgitation.',
+      B: 'Ruptured chordae would not resolve with reperfusion.',
+      D: 'Aortic leaflet disease causes a basal murmur that persists.',
+      E: 'Septal rupture would not resolve with reperfusion.',
+    },
+    x: 'Ischemia of a papillary muscle impairs its contraction, so the mitral leaflets fail to close and mitral regurgitation appears. Because the muscle is ischemic but not ruptured, restoring blood flow recovers its function and the murmur disappears. Rupture, by contrast, causes severe MR needing surgery.',
+    hy: ['Transient MR in MI: papillary muscle ischemia (dysfunction).', 'Papillary muscle rupture: severe acute MR, needs surgery.', 'Posteromedial papillary muscle: single blood supply.', 'Ischemic MR resolves with: revascularization.'],
   },
   {
     id: 'uwc_ca612', src: 'CA-612', chapter: 'uwc-ca-ihd', tag: 'Post-infarction pericarditis',
@@ -757,12 +807,11 @@ export default [
   },
   {
     id: 'uwc_ca667', src: 'CA-667', chapter: 'uwc-ca-hf', tag: 'BNP',
-    ask: 'Main trigger for BNP release?',
-    s: 'A man with **worsening breathlessness** and **crackles** has a **high BNP**.',
+    ask: 'What triggers BNP release in this patient?',
+    s: 'A 63-year-old hypertensive smoker has worsening dyspnea, **BP 160/86**, crackles and wheezes. **BNP is raised.**',
     w: {
-      'worsening breathlessness': 'Filling pressures in the heart are rising.',
-      'crackles': 'Fluid has entered the small airways and alveoli.',
-      'high BNP': 'A peptide from stretched ventricular muscle.',
+      'BP 160/86': 'Hypertension stresses the left ventricle.',
+      'BNP is raised.': 'Heart failure with ventricular stretch.',
     },
     a: 'Higher ventricular wall stress (stretch)',
     wrong: {
@@ -771,8 +820,15 @@ export default [
       'Low oxygen alone': 'Not the main trigger.',
       'Kidney failure alone': 'Raises BNP a little but is not the main trigger.',
     },
-    x: 'Ventricular myocytes release BNP when stretched. BNP causes natriuresis and vasodilation. A normal BNP makes heart failure unlikely.',
-    hy: ['Sacubitril blocks neprilysin, raising natriuretic peptides.'],
+    ow: {
+      A: 'J receptors cause dyspnea but do not release BNP.',
+      B: 'Low renal perfusion releases renin.',
+      C: 'Aortic baroreceptors regulate sympathetic tone.',
+      D: 'Myocardial necrosis releases troponin.',
+      E: 'Less venous return lowers BNP.',
+    },
+    x: 'BNP is released by ventricular myocytes in response to increased wall stress from volume or pressure overload. It promotes natriuresis and vasodilation. A raised BNP supports heart failure as the cause of dyspnea, and a normal BNP makes it unlikely.',
+    hy: ['BNP trigger: ventricular wall stress (stretch).', 'BNP source: ventricles; ANP: atria.', 'Normal BNP: heart failure unlikely.', 'BNP actions: natriuresis, vasodilation.'],
   },
   {
     id: 'uwc_ca111', src: 'CA-111', chapter: 'uwc-ca-hf', tag: 'HFpEF',
@@ -800,12 +856,14 @@ export default [
   },
   {
     id: 'uwc_ca694', src: 'CA-694', chapter: 'uwc-ca-hf', tag: 'Concentric hypertrophy',
-    ask: 'Expected changes?',
-    s: 'A man with **HFpEF** has **concentric LV hypertrophy** from years of **hypertension**.',
+    ask: 'Which compliance, angiotensin II and beta-myosin pattern?',
+    s: 'A 70-year-old woman with **long-standing hypertension** has a year of exertional dyspnea. **BP 164/73** with an **S4**. Echo shows **concentric LV hypertrophy** and **EF 67%**.',
     w: {
-      'HFpEF': 'Diastolic dysfunction with a preserved EF.',
-      'concentric LV hypertrophy': 'Thick walls from pressure overload.',
-      'hypertension': 'Chronic pressure overload on the left ventricle.',
+      'long-standing hypertension': 'Pressure overload drives hypertrophy.',
+      'BP 164/73': 'Raised systolic BP: ongoing high afterload.',
+      'S4': 'An S4: atrial kick into a stiff, thick LV.',
+      'concentric LV hypertrophy': 'Pathological pressure-overload hypertrophy.',
+      'EF 67%': 'Preserved EF: heart failure with preserved EF.',
     },
     cols: ['Compliance', 'Angiotensin II', 'Beta-MHC'],
     a: '↓ | ↑ | ↑',
@@ -815,8 +873,15 @@ export default [
       '↑ | ↑ | ↑': 'Compliance falls.',
       '— | ↑ | —': 'Gene programme changes too.',
     },
-    x: 'Pressure overload causes concentric hypertrophy: new sarcomeres in parallel, stiffer walls, a switch to fetal genes (beta-MHC, ANP) and RAAS activation.',
-    hy: ['Pathological hypertrophy re-expresses fetal genes.'],
+    ow: {
+      A: 'Compliance decreases, not increases.',
+      B: 'Angiotensin II signaling rises in hypertensive hypertrophy.',
+      C: 'Compliance decreases, and beta-myosin rises.',
+      D: 'Beta-myosin expression increases.',
+      E: 'Compliance decreases and angiotensin II rises.',
+    },
+    x: 'Pathological hypertrophy from pressure overload is driven by angiotensin II, catecholamines and stretch. Myocytes re-express fetal genes, including beta-myosin heavy chain (slower ATPase, more efficient), and fibrosis develops. The thick wall reduces compliance, causing diastolic dysfunction and HFpEF.',
+    hy: ['Pathological hypertrophy: fetal gene re-expression (beta-myosin, ANP).', 'Hypertensive LVH: reduced compliance, HFpEF.', 'Angiotensin II drives: hypertrophy and fibrosis.', 'ACE inhibitors and ARBs: regress LVH.'],
   },
   {
     id: 'uwc_ca154', src: 'CA-154', chapter: 'uwc-ca-hf', tag: 'Compensated HFrEF',
@@ -949,12 +1014,13 @@ export default [
   },
   {
     id: 'uwc_ca670', src: 'CA-670', chapter: 'uwc-ca-hf', tag: 'Cardiac ascites',
-    ask: 'Starling forces in the liver?',
-    s: 'After a **pulmonary embolism** causes **right heart failure**, a man develops **ascites**.',
+    ask: 'Which portal capillary changes caused his ascites?',
+    s: 'A 68-year-old man with emphysema has **increasing abdominal swelling** after a **recent pulmonary embolism**. He has a **raised JVP**, leg edema and a **fluid wave**. He does not drink.',
     w: {
-      'pulmonary embolism': 'Acute pressure overload of the right heart.',
-      'right heart failure': 'Raised systemic venous pressure.',
-      'ascites': 'Fluid leaks from the congested liver.',
+      'increasing abdominal swelling': 'Growing abdominal swelling from ascites.',
+      'recent pulmonary embolism': 'PE and emphysema cause right heart failure.',
+      'raised JVP': 'High right atrial pressure backs up to the liver.',
+      'fluid wave': 'Ascites from raised hydrostatic pressure.',
     },
     cols: ['Oncotic pressure', 'Hydrostatic pressure', 'Permeability'],
     a: '— | ↑ | —',
@@ -964,17 +1030,25 @@ export default [
       '↓ | ↑ | ↑': 'Only hydrostatic pressure changes.',
       '— | ↓ | —': 'Hydrostatic pressure rises.',
     },
-    x: 'Right heart failure raises hepatic venous pressure, so fluid leaks into the abdomen. The ascites has high protein (SAAG over 1.1 with protein over 2.5).',
-    hy: ['Cardiac ascites: high SAAG, high protein.'],
+    ow: {
+      A: 'Oncotic pressure and permeability are normal here.',
+      B: 'Oncotic pressure is normal (no liver failure).',
+      C: 'Hydrostatic pressure is raised, not lowered.',
+      D: 'Permeability is normal.',
+      E: 'Hydrostatic pressure is the change.',
+    },
+    x: 'Right heart failure (here from PE and emphysema, cor pulmonale) raises right atrial and hepatic venous pressure. This raises hydrostatic pressure in the portal and sinusoidal capillaries, pushing fluid into the peritoneum (ascites). Oncotic pressure and permeability stay normal; the ascites has a high SAAG.',
+    hy: ['Cardiac ascites: high hydrostatic pressure, normal oncotic pressure.', 'Cardiac ascites SAAG: high (1.1 or more), high protein.', 'Cor pulmonale: right heart failure from lung disease.', 'Cirrhotic ascites: high SAAG, low protein.'],
   },
   {
     id: 'uwc_ca684', src: 'CA-684', chapter: 'uwc-ca-hf', tag: 'Cardiogenic shock',
-    ask: 'Expected haemodynamics?',
-    s: 'After a **lateral STEMI**, a man has **hypotension** with **cold, clammy limbs**.',
+    ask: 'Which contractility, SVR and PA pressure pattern?',
+    s: 'A 65-year-old woman has **sudden chest heaviness and dyspnea**, **BP 80/50**, pulse 110, **cold clammy extremities** and **lateral ST elevation**.',
     w: {
-      'lateral STEMI': 'A large infarct weakens the left ventricle.',
-      'hypotension': 'Cardiac output has fallen too low to keep BP up.',
-      'cold, clammy limbs': 'Peripheral vasoconstriction to maintain BP.',
+      'sudden chest heaviness and dyspnea': 'Sudden chest heaviness: acute MI with pump failure.',
+      'BP 80/50': 'Hypotension with tachycardia: cardiogenic shock.',
+      'cold clammy extremities': 'Vasoconstriction: high SVR in cardiogenic shock.',
+      'lateral ST elevation': 'ST elevation in lateral leads: lateral STEMI.',
     },
     cols: ['Contractility', 'SVR', 'PA pressure'],
     a: '↓ | ↑ | ↑',
@@ -984,8 +1058,14 @@ export default [
       '— | ↑ | ↓': 'Contractility falls.',
       '↓ | ↑ | ↓': 'Pressures back up into the lungs.',
     },
-    x: 'Cardiogenic shock: low contractility and output, high wedge and PA pressures, and high SVR from vasoconstriction. Mixed venous O2 is low.',
-    hy: ['Cold and wet: cardiogenic shock. Warm and dry: early sepsis.'],
+    ow: {
+      A: 'Contractility falls in cardiogenic shock.',
+      B: 'SVR and PA pressure rise.',
+      C: 'PA pressure rises from back-up of blood.',
+      E: 'Contractility falls and SVR rises.',
+    },
+    x: 'Cardiogenic shock after MI: damaged myocardium reduces contractility and output. Blood backs up into the lungs, raising wedge and pulmonary artery pressures (pulmonary edema). Low output triggers sympathetic vasoconstriction, raising SVR, so extremities are cold and clammy.',
+    hy: ['Cardiogenic shock: low contractility, high SVR, high PA and wedge pressures.', 'Cardiogenic shock skin: cold and clammy.', 'Cardiogenic shock treatment: revascularization, inotropes.', 'Septic shock: warm skin, low SVR.'],
   },
   {
     id: 'uwc_ca015', src: 'CA-015', chapter: 'uwc-ca-hf', tag: 'Septic shock',
@@ -1468,11 +1548,11 @@ export default [
   },
   {
     id: 'uwc_ca665', src: 'CA-665', chapter: 'uwc-ca-arr', tag: 'AV nodal block in flutter',
-    ask: 'What explains the slower ventricular rate?',
-    s: 'A man has **atrial flutter at 300 per minute** with a **ventricular rate of 150**.',
+    ask: 'What explains the atrial-ventricular rate difference?',
+    s: 'A 62-year-old woman has **atrial flutter** with an **atrial rate of about 300 and a ventricular rate of about 150**.',
     w: {
-      'atrial flutter at 300 per minute': 'Very fast, regular atrial activity.',
-      'ventricular rate of 150': 'Only every second impulse is conducted.',
+      'atrial flutter': 'A re-entrant atrial rhythm around the tricuspid annulus.',
+      'atrial rate of about 300 and a ventricular rate of about 150': '2:1 block: the AV node lets every other impulse through.',
     },
     a: 'Slow calcium-dependent conduction in the AV node',
     wrong: {
@@ -1481,17 +1561,24 @@ export default [
       'SA node suppression': 'Not related.',
       'Ventricular refractoriness': 'Not the main limit.',
     },
-    x: 'AV nodal cells depolarise through slow L-type calcium channels and recover slowly, so they block some atrial impulses (2:1 block in flutter).',
-    hy: ['AV nodal conduction: slow, calcium-dependent, vagally sensitive.'],
+    ow: {
+      B: 'Atrial sodium currents drive the flutter waves, not the block.',
+      C: 'The SA node is overridden in flutter.',
+      D: 'Ventricular sodium current does not filter atrial impulses.',
+      E: 'An accessory pathway would allow faster, not slower, conduction.',
+    },
+    x: 'In atrial flutter, the atria fire about 300 times a minute. AV nodal cells depolarize through slow L-type calcium currents and have a long refractory period, so the node blocks some impulses, typically giving 2:1 conduction (ventricular rate 150). Calcium blockers and beta blockers slow it further.',
+    hy: ['AV node filtering depends on: calcium current and long refractory period.', 'Atrial flutter typical ratio: 2:1, ventricles 150.', 'Flutter with 1:1 conduction risk: accessory pathway or class IC drugs.', 'Flutter cure: cavotricuspid isthmus ablation.'],
   },
   {
     id: 'uwc_ca630', src: 'CA-630', chapter: 'uwc-ca-arr', tag: 'AVNRT',
-    ask: 'Cause?',
-    s: 'A young woman has a **regular, narrow-complex tachycardia** at **160 per minute** with **no visible P waves**.',
+    ask: 'What is the most likely cause of his symptoms?',
+    s: 'A 25-year-old man has 3 hours of chest heaviness and **palpitations**, with past episodes that **stopped with deep breathing**. Pulse **160 and regular**. His ECG (shown) is a **regular narrow-complex tachycardia without visible P waves**.',
     w: {
-      'regular, narrow-complex tachycardia': 'A supraventricular tachycardia.',
-      '160 per minute': 'A fast, steady rate typical of SVT.',
-      'no visible P waves': 'P waves are hidden in the QRS.',
+      'palpitations': 'Sudden palpitations from a fast regular rhythm.',
+      'stopped with deep breathing': 'Vagal maneuvers end AV nodal re-entry.',
+      '160 and regular': 'A regular rate of 160: paroxysmal SVT.',
+      'regular narrow-complex tachycardia without visible P waves': 'AV nodal re-entrant tachycardia.',
     },
     a: 'Re-entry within the AV node',
     wrong: {
@@ -1500,8 +1587,14 @@ export default [
       'Sinus tachycardia': 'P waves would be visible.',
       'Complete heart block': 'Slow, not fast.',
     },
-    x: 'AV nodal re-entrant tachycardia uses fast and slow pathways within the AV node. Vagal manoeuvres or adenosine stop it.',
-    hy: ['SVT treatment: vagal manoeuvres, then adenosine.'],
+    ow: {
+      A: 'Scar re-entry causes wide-complex VT in older patients.',
+      B: 'Pulmonary vein foci cause irregular atrial fibrillation.',
+      C: 'SA node degeneration causes bradycardia.',
+      D: 'Delayed repolarization causes long QT and torsades.',
+    },
+    x: 'AV nodal re-entrant tachycardia (AVNRT) is the most common paroxysmal SVT in young adults. A re-entry circuit uses slow and fast pathways in or near the AV node, producing a regular narrow-complex tachycardia with P waves hidden in the QRS. Vagal maneuvers or adenosine end it; slow-pathway ablation cures it.',
+    hy: ['Most common paroxysmal SVT: AVNRT.', 'AVNRT circuit: slow and fast pathways in the AV node.', 'AVNRT treatment: vagal maneuvers, adenosine.', 'AVNRT cure: slow-pathway ablation.'],
   },
   {
     id: 'uwc_ca557', src: 'CA-557', chapter: 'uwc-ca-arr', tag: 'Carotid massage',

@@ -1,8 +1,7 @@
 /**
- * UW Concise · Cardiology — aorta, arteries, veins, vasculitis and
- * hypertension; congenital heart disease and the fetal circulation.
- * Original short cases on the concepts of the UW cardiology questions
- * (src = CA id). Format: see ./nephro.js. All wording is original.
+ * UW Concise · Cardiology: vascular and congenital heart disease.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Aorta and arteries ──────────────────────────────────────────────────
@@ -212,12 +211,12 @@ export default [
   },
   {
     id: 'uwc_ca648', src: 'CA-648', chapter: 'uwc-ca-vasc', tag: 'Traumatic aortic injury',
-    ask: 'Site of injury?',
-    s: 'After a **high-speed head-on crash**, a man has a **widened mediastinum**, then has a **PEA arrest**.',
+    ask: 'Which part of the aorta is most likely injured?',
+    s: 'A 47-year-old man is in a **high-speed head-on crash**. He has chest pain, **femoral pulses weaker than radial**, and a **widened mediastinum**, then loses his pulse with sinus rhythm on the monitor and dies.',
     w: {
-      'high-speed head-on crash': 'Rapid deceleration shears the aorta.',
-      'widened mediastinum': 'Blood has collected around a torn aorta.',
-      'PEA arrest': 'The heart has electrical activity but no output from blood loss.',
+      'high-speed head-on crash': 'Rapid deceleration tears the aorta at its fixed point.',
+      'femoral pulses weaker than radial': 'Pseudocoarctation from a contained aortic tear.',
+      'widened mediastinum': 'Mediastinal hematoma from aortic injury.',
     },
     a: 'Aortic isthmus (just beyond the left subclavian)',
     wrong: {
@@ -226,8 +225,14 @@ export default [
       'Ascending aorta': 'Less common.',
       'Aortic bifurcation': 'Less common.',
     },
-    x: 'The isthmus is fixed by the ligamentum arteriosum while the arch moves, so sudden deceleration tears the aorta there.',
-    hy: ['Blunt aortic injury: widened mediastinum after deceleration.'],
+    ow: {
+      A: 'The aortic root is less often injured in survivors to hospital.',
+      B: 'The ascending aorta near the arch is not the usual site.',
+      C: 'The mid descending aorta is mobile and rarely torn.',
+      D: 'The aorta above the diaphragm is a less common site.',
+    },
+    x: 'Blunt traumatic aortic injury from rapid deceleration most often occurs at the isthmus, just distal to the left subclavian artery, where the mobile arch meets the descending aorta fixed by the ligamentum arteriosum. A widened mediastinum is the classic x-ray sign; rupture causes exsanguination and PEA.',
+    hy: ['Traumatic aortic injury site: aortic isthmus (near ligamentum arteriosum).', 'Mechanism: rapid deceleration.', 'X-ray sign: widened mediastinum.', 'Diagnosis: CT angiography.'],
   },
   {
     id: 'uwc_ca189', src: 'CA-189', chapter: 'uwc-ca-vasc', tag: 'Dissection risk factor',
@@ -306,11 +311,12 @@ export default [
   },
   {
     id: 'uwc_ca676', src: 'CA-676', chapter: 'uwc-ca-vasc', tag: 'Peripheral artery disease',
-    ask: 'Cause?',
-    s: 'A smoker has **cramping in his thigh after walking one block**, **relieved by rest**.',
+    ask: 'What is the most likely cause of his symptoms?',
+    s: 'A 64-year-old smoker with a prior MI has 6 months of **right thigh cramps after walking a block** that **ease with rest**, and **reduced sexual performance**.',
     w: {
-      'cramping in his thigh after walking one block': 'Exercise outruns the blood supply.',
-      'relieved by rest': 'Demand falls back below supply.',
+      'right thigh cramps after walking a block': 'Claudication from peripheral artery disease.',
+      'ease with rest': 'Demand ischemia of the leg muscles.',
+      'reduced sexual performance': 'Erectile dysfunction from aortoiliac disease (Leriche).',
     },
     a: 'Atherosclerotic plaques narrowing leg arteries',
     wrong: {
@@ -319,8 +325,14 @@ export default [
       'Muscle strain': 'Not reproducible with walking.',
       'Vasculitis': 'Less common.',
     },
-    x: 'Intermittent claudication is from atherosclerosis in the leg arteries. Check the ankle-brachial index; stop smoking, exercise, statins and antiplatelets.',
-    hy: ['ABI under 0.9 confirms peripheral artery disease.'],
+    ow: {
+      B: 'Granulomatous medial inflammation is vasculitis.',
+      C: 'Hyaline arteriolosclerosis affects small arterioles.',
+      D: 'Monckeberg calcification does not narrow the lumen.',
+      E: 'Onion-skin thickening is malignant hypertension.',
+    },
+    x: 'Peripheral artery disease is atherosclerosis of the leg arteries: lipid-filled intimal plaques narrow the lumen, so flow cannot meet exercise demand, causing claudication. Thigh or buttock claudication with erectile dysfunction suggests aortoiliac disease (Leriche syndrome). Smoking is the strongest risk factor.',
+    hy: ['Claudication cause: atherosclerotic plaques in leg arteries.', 'Leriche syndrome: buttock/thigh claudication, impotence, absent femoral pulses.', 'PAD test: ankle-brachial index under 0.9.', 'PAD treatment: stop smoking, statin, exercise, cilostazol.'],
   },
   {
     id: 'uwc_ca576', src: 'CA-576', chapter: 'uwc-ca-vasc', tag: 'Reperfusion injury',
@@ -564,12 +576,14 @@ export default [
   },
   {
     id: 'uwc_ca668', src: 'CA-668', chapter: 'uwc-ca-vasc', tag: 'Buerger disease',
-    ask: 'Vessel pathology?',
-    s: 'A **young heavy smoker** has **painful ulcers on his fingertips** and **superficial thrombophlebitis**.',
+    ask: 'Which pathologic finding is most likely?',
+    s: 'A 30-year-old Asian man who **smokes 2 packs a day** has **painful fingertip ulcers** after color changes, **hand claudication**, **weak radial pulses** and **superficial thrombophlebitis**. HbA1c and lipids are normal.',
     w: {
-      'young heavy smoker': 'Smoking is the essential risk factor.',
-      'painful ulcers on his fingertips': 'Small distal arteries are blocked.',
-      'superficial thrombophlebitis': 'The veins are inflamed as well as the arteries.',
+      'smokes 2 packs a day': 'Buerger disease is strongly linked to heavy smoking.',
+      'painful fingertip ulcers': 'Distal ischemia of small and medium vessels.',
+      'hand claudication': 'Reduced arterial flow to the hands.',
+      'weak radial pulses': 'Arterial occlusion in the forearm.',
+      'superficial thrombophlebitis': 'Veins are also involved in Buerger disease.',
     },
     a: 'Segmental inflammation spreading into veins and nerves (thromboangiitis obliterans)',
     wrong: {
@@ -578,8 +592,14 @@ export default [
       'Granulomatous large-vessel arteritis': 'Takayasu or GCA.',
       'Raynaud phenomenon alone': 'No inflammation.',
     },
-    x: 'Buerger disease is segmental thrombosing inflammation of small and medium arteries, veins and nerves in smokers. Stopping smoking is the only effective treatment.',
-    hy: ['Buerger: young male smokers, distal gangrene, autoamputation.'],
+    ow: {
+      A: 'Granulomatous medial inflammation is giant cell or Takayasu arteritis.',
+      B: 'Lipid plaques are atherosclerosis, unlikely with normal lipids at 30.',
+      C: 'Onion-skin thickening is malignant hypertension.',
+      E: 'Fibrinoid necrosis is polyarteritis nodosa.',
+    },
+    x: 'Thromboangiitis obliterans (Buerger disease) affects young male heavy smokers. Segmental thrombosing inflammation of small and medium arteries spreads to adjacent veins and nerves, causing claudication, Raynaud phenomenon, digital ulcers and migratory superficial thrombophlebitis. Stopping smoking is essential.',
+    hy: ['Buerger disease: segmental vasculitis of arteries, veins and nerves.', 'Buerger patient: young male heavy smoker.', 'Buerger signs: digital ulcers, claudication, thrombophlebitis.', 'Buerger treatment: stop smoking.'],
   },
 
   // ── Hypertension ───────────────────────────────────────────────────────
@@ -636,12 +656,13 @@ export default [
   },
   {
     id: 'uwc_ca687', src: 'CA-687', chapter: 'uwc-ca-vasc', tag: 'Hypertensive heart disease',
-    ask: 'Diagnosis?',
-    s: 'A man dies of heart failure. His heart shows **uniformly thick LV walls**, a **small cavity** and **large, dark, boxcar myocyte nuclei**.',
+    ask: 'What is the most likely diagnosis?',
+    s: 'A 54-year-old man has **severe dyspnea, hypoxemia and pulmonary edema** with **AF with rapid response**, and dies. The heart (shown) has **concentric LV hypertrophy**; microscopy shows **thick fibers with large hyperchromatic nuclei** and mild fibrosis.',
     w: {
-      'uniformly thick LV walls': 'Concentric hypertrophy from pressure overload.',
-      'small cavity': 'The cavity is small, so this is not a dilated heart.',
-      'large, dark, boxcar myocyte nuclei': 'Hypertrophied myocytes have enlarged nuclei.',
+      'severe dyspnea, hypoxemia and pulmonary edema': 'Pulmonary edema from acute left heart failure.',
+      'AF with rapid response': 'AF is common with hypertensive heart disease.',
+      'concentric LV hypertrophy': 'Pressure overload from hypertension.',
+      'thick fibers with large hyperchromatic nuclei': 'Myocyte hypertrophy ("boxcar" nuclei).',
     },
     a: 'Hypertensive heart disease',
     wrong: {
@@ -650,19 +671,32 @@ export default [
       'Amyloidosis': 'Pink deposits, low voltage.',
       'Athlete heart': 'Larger cavity.',
     },
-    x: 'Chronic hypertension causes concentric LV hypertrophy, diastolic dysfunction and a large left atrium. It raises the risk of AF and heart failure.',
-    hy: ['Concentric LVH: hypertension, aortic stenosis.'],
+    ow: {
+      B: 'HCM shows myocyte disarray and asymmetric septum.',
+      C: 'Amyloid shows extracellular deposits.',
+      D: 'Pulmonary hypertension causes RV hypertrophy.',
+      E: 'Mitral stenosis enlarges the left atrium, not the LV wall.',
+    },
+    x: 'Hypertensive heart disease causes concentric LV hypertrophy: myocytes thicken (sarcomeres added in parallel) with enlarged hyperchromatic "boxcar" nuclei and interstitial fibrosis, but no disarray. It leads to diastolic dysfunction, atrial fibrillation and heart failure.',
+    hy: ['Hypertensive heart: concentric LVH, boxcar nuclei, fibrosis.', 'HCM: myocyte disarray.', 'Hypertensive heart complications: AF, heart failure, ischemia.', 'Concentric hypertrophy: sarcomeres in parallel.'],
   },
   {
     id: 'uwc_ca692', src: 'CA-692', chapter: 'uwc-ca-vasc', tag: 'Malignant hypertension',
-    ask: 'Renal arteriole finding?',
-    s: 'A man has **extremely high BP**, **papilloedema**, **rising creatinine** and **schistocytes** on the blood film.',
+    ask: 'Which kidney finding best matches his acute condition?',
+    s: 'A 42-year-old man with hypertension and CKD **stopped his medicines** and has an hour of **severe headache, vomiting and confusion**. **BP 240/150** with **papilledema**. Smear shows **schistocytes**.',
     w: {
-      'extremely high BP': 'A hypertensive emergency with organ damage.',
-      'papilloedema': 'End-organ damage in the eye and brain.',
-      'rising creatinine': 'The kidneys are being injured by the pressure.',
-      'schistocytes': 'Red cells shredded in damaged small vessels.',
+      'stopped his medicines': 'Stopping antihypertensives led to a BP surge.',
+      'severe headache, vomiting and confusion': 'Headache, vomiting and confusion: hypertensive encephalopathy.',
+      'BP 240/150': 'Extremely high BP: malignant hypertension.',
+      'papilledema': 'Severe hypertension damaging end organs.',
+      'schistocytes': 'Microangiopathic hemolysis from damaged arterioles.',
     },
+    labs: [
+      ['Hematocrit (male)', '23% (30% two months ago)'],
+      ['Platelets', '78,000/mm3 (150,000 before)'],
+      ['BUN', '60 mg/dL (26 before)'],
+      ['Creatinine', '4.5 mg/dL (1.8 before)'],
+    ],
     a: 'Fibrinoid necrosis of arteriole walls',
     wrong: {
       'Hyaline arteriolosclerosis': 'Benign, chronic hypertension.',
@@ -670,18 +704,29 @@ export default [
       'Atheroma': 'Large arteries.',
       'Normal arterioles': 'They are severely damaged.',
     },
-    x: 'Malignant hypertension causes fibrinoid necrosis and hyperplastic (onion-skin) arteriolosclerosis, flea-bitten kidneys and microangiopathic haemolysis.',
-    hy: ['Benign HTN: hyaline. Malignant HTN: hyperplastic, onion skin.'],
+    ow: {
+      B: 'Focal glomerulosclerosis is FSGS.',
+      C: 'Granulomatous medial inflammation is giant cell arteritis.',
+      D: 'Hyaline arteriolosclerosis is chronic benign hypertension.',
+      E: 'Interstitial fibrosis is chronic kidney damage, not the acute change.',
+    },
+    x: 'Malignant hypertension causes fibrinoid necrosis of small arterioles and hyperplastic (onion-skin) arteriolosclerosis. Damaged vessels shear red cells (schistocytes) and consume platelets, a thrombotic microangiopathy, causing acute kidney injury. Kidneys can look flea-bitten. BP must be lowered carefully.',
+    hy: ['Malignant hypertension kidney: fibrinoid necrosis, onion-skin arterioles.', 'Malignant hypertension: microangiopathic hemolysis (schistocytes).', 'Benign hypertension kidney: hyaline arteriolosclerosis.', 'Malignant hypertension eye: papilledema, hemorrhages.'],
   },
   {
     id: 'uwc_ca643', src: 'CA-643', chapter: 'uwc-ca-vasc', tag: 'Lowering BP too fast',
-    ask: 'Why did the kidney fail?',
-    s: 'Severe long-standing hypertension is **lowered quickly to 145/95**. **Creatinine then rises** with **granular casts**.',
+    ask: 'Which process best explains his acute kidney injury?',
+    s: 'A 58-year-old man with **untreated long-standing hypertension** has **BP 231/135**, lowered to **145/95 within 20 minutes** by IV hydralazine. **Creatinine rises** to 1.6 and urine has **granular casts**.',
     w: {
-      'lowered quickly to 145/95': 'A normal pressure for most people.',
-      'Creatinine then rises': 'Kidney perfusion has fallen after the BP drop.',
-      'granular casts': 'Acute tubular injury from ischaemia.',
+      'Creatinine rises': 'A rising creatinine: acute kidney injury after BP drop.',
+      'untreated long-standing hypertension': 'Chronic hypertension shifts renal autoregulation upward.',
+      'BP 231/135': 'Severely raised BP: hypertensive emergency.',
+      '145/95 within 20 minutes': 'Too rapid a fall for kidneys adapted to high pressure.',
+      'granular casts': 'Ischemic acute tubular necrosis.',
     },
+    labs: [
+      ['Creatinine', '1.1 to 1.6 mg/dL over 24 hours', 'high'],
+    ],
     a: 'The renal autoregulation curve had shifted to higher pressures',
     wrong: {
       'Drug allergy': 'Not the mechanism.',
@@ -689,8 +734,14 @@ export default [
       'Glomerulonephritis': 'Not from BP lowering.',
       'Contrast nephropathy': 'No contrast given.',
     },
-    x: 'Chronic hypertension resets autoregulation to higher pressures; a sudden drop to normal underperfuses the kidney and brain. Lower BP by no more than 25% in the first hour.',
-    hy: ['Hypertensive emergency: lower MAP by up to 25% in the first hour.'],
+    ow: {
+      A: 'Hydralazine-induced lupus is a chronic effect, not this.',
+      C: 'Allergic interstitial nephritis gives WBC casts and eosinophils.',
+      D: 'Hydralazine does not form crystals.',
+      E: 'Cardiac output is not globally reduced.',
+    },
+    x: 'Chronic hypertension shifts renal (and cerebral) autoregulation to higher pressures. A rapid fall to a normally safe pressure is below the new autoregulatory range, causing hypoperfusion and ischemic acute tubular necrosis. In hypertensive emergency, lower BP by no more than about 25% in the first hour.',
+    hy: ['Chronic hypertension: autoregulation curve shifts right.', 'Hypertensive emergency: lower BP by no more than 25% in the first hour.', 'Granular (muddy brown) casts: acute tubular necrosis.', 'Too-rapid BP lowering risks: kidney, brain and heart ischemia.'],
   },
   {
     id: 'uwc_ca455', src: 'CA-455', chapter: 'uwc-ca-vasc', tag: 'Renal artery stenosis',
@@ -769,13 +820,13 @@ export default [
   },
   {
     id: 'uwc_ca682', src: 'CA-682', chapter: 'uwc-ca-vasc', tag: 'Hyperthyroid circulation',
-    ask: 'Which value is decreased?',
-    s: 'A woman has **weight loss**, **tremor**, a **diffuse goitre** and **exophthalmos**.',
+    ask: 'Which value is most likely decreased?',
+    s: 'A 52-year-old woman has 3 months of **weight loss without dieting**, sweating and tremor. She has a **diffuse goiter**, **exophthalmos** and **mild pitting ankle edema**.',
     w: {
-      'weight loss': 'A high metabolic rate burns more energy.',
-      'tremor': 'Increased beta-adrenergic sensitivity.',
-      'diffuse goitre': 'A diffusely enlarged thyroid in Graves disease.',
-      'exophthalmos': 'Bulging eyes from Graves eye disease.',
+      'weight loss without dieting': 'Weight loss despite normal eating: hypermetabolism.',
+      'diffuse goiter': 'An evenly enlarged thyroid: Graves disease.',
+      'exophthalmos': 'Bulging eyes: Graves ophthalmopathy.',
+      'mild pitting ankle edema': 'High-output state with sodium retention.',
     },
     a: 'Systemic vascular resistance',
     wrong: {
@@ -784,8 +835,15 @@ export default [
       'Pulse pressure': 'Widens.',
       'Oxygen consumption': 'Rises.',
     },
-    x: 'Thyroid hormone raises metabolism; tissues release vasodilating metabolites and heat, so SVR falls and cardiac output rises (high-output state).',
-    hy: ['Hyperthyroidism: wide pulse pressure, AF, high-output failure.'],
+    ow: {
+      B: 'Thyroid hormone increases oxygen consumption.',
+      C: 'Pulmonary pressure tends to rise with high output.',
+      D: 'Pulse pressure widens.',
+      E: 'Contractility increases.',
+      F: 'Systolic pressure rises.',
+    },
+    x: 'Thyroid hormone raises metabolic rate and heat production, causing peripheral vasodilation, so systemic vascular resistance falls. It also increases heart rate, contractility and stroke volume (more beta receptors). The result is a high-output state with a wide pulse pressure.',
+    hy: ['Hyperthyroidism: low SVR, high cardiac output, wide pulse pressure.', 'Thyroid hormone raises: beta receptors and contractility.', 'Hyperthyroid arrhythmia: atrial fibrillation.', 'Hyperthyroidism can cause: high-output heart failure.'],
   },
 
   // ── Congenital heart disease and fetal circulation ──────────────────────
@@ -1016,12 +1074,11 @@ export default [
   },
   {
     id: 'uwc_ca628', src: 'CA-628', chapter: 'uwc-ca-cong', tag: 'VSD oxygen step-up',
-    ask: 'Saturation pattern?',
-    s: 'A child has a **harsh holosystolic murmur** at the **left lower sternal border**. Catheter **oxygen saturations** are measured in each chamber.',
+    ask: 'Which oxygen saturation pattern is expected?',
+    s: 'A healthy 4-year-old boy with **no cyanosis or clubbing** has a **harsh holosystolic murmur at the left lower sternal border**.',
     w: {
-      'harsh holosystolic murmur': 'Typical of a ventricular septal defect.',
-      'left lower sternal border': 'Overlies the ventricular septum.',
-      'oxygen saturations': 'A step-up shows where oxygenated blood enters.',
+      'no cyanosis or clubbing': 'The shunt is left to right, so systemic blood is fully oxygenated.',
+      'harsh holosystolic murmur at the left lower sternal border': 'A harsh holosystolic LLSB murmur: ventricular septal defect.',
     },
     cols: ['RA', 'RV', 'LV'],
     a: '— | ↑ | —',
@@ -1031,17 +1088,24 @@ export default [
       '— | — | —': 'No shunt.',
       '↓ | ↓ | ↓': 'Not a shunt pattern.',
     },
-    x: 'In a left-to-right VSD, oxygenated LV blood enters the RV, so saturation steps up between RA and RV. Left-sided saturations are normal.',
-    hy: ['Step-up at RA: ASD. At RV: VSD. At PA: PDA.'],
+    ow: {
+      A: 'The right atrium is upstream of the VSD, so its saturation is normal.',
+      B: 'Left-sided saturations are normal in a left-to-right shunt.',
+      C: 'The LV and systemic saturations are normal.',
+      E: 'Left-sided and systemic saturations are normal.',
+    },
+    x: 'In a VSD, oxygenated blood flows from the LV into the RV in systole. Oxygen saturation therefore steps up in the right ventricle (and pulmonary artery), while the right atrium stays at normal venous levels. Left-sided and systemic saturations stay normal.',
+    hy: ['VSD: oxygen step-up in the right ventricle.', 'ASD: oxygen step-up in the right atrium.', 'PDA: oxygen step-up in the pulmonary artery.', 'Left-to-right shunts: no cyanosis.'],
   },
   {
     id: 'uwc_ca683', src: 'CA-683', chapter: 'uwc-ca-cong', tag: 'VSD murmur timing',
-    ask: 'Why does the murmur appear at one week?',
-    s: 'A **one-week-old** has a **new holosystolic murmur** at the **left mid-to-lower sternal border**. There was no murmur at birth.',
+    ask: 'Which embryologic event explains these findings?',
+    s: 'A **1-week-old boy** with **normal growth** has a **grade II/VI holosystolic murmur at the left mid-to-lower sternal border**. **No murmur was heard at birth.**',
     w: {
-      'one-week-old': 'Pulmonary resistance falls over the first weeks.',
-      'new holosystolic murmur': 'Shunt flow through the defect has increased.',
-      'left mid-to-lower sternal border': 'Overlies the ventricular septum.',
+      '1-week-old boy': 'Pulmonary resistance falls over the first weeks.',
+      'normal growth': 'A small defect without heart failure.',
+      'grade II/VI holosystolic murmur at the left mid-to-lower sternal border': 'A holosystolic left sternal border murmur: VSD.',
+      'No murmur was heard at birth.': 'High newborn pulmonary resistance limited shunting at first.',
     },
     a: 'Pulmonary vascular resistance falls, increasing flow through a VSD',
     wrong: {
@@ -1050,8 +1114,14 @@ export default [
       'The valve becomes infected': 'Not in a newborn.',
       'The septum grows thicker': 'Not the cause.',
     },
-    x: 'At birth, high PVR keeps RV pressure close to LV pressure, so little blood crosses a VSD. As PVR falls, the shunt grows and the murmur appears.',
-    hy: ['VSD murmurs often appear after 1-2 weeks.'],
+    ow: {
+      A: 'Septum secundum growth defects cause an ASD (no holosystolic murmur).',
+      B: 'Failed primum-cushion fusion causes a primum ASD.',
+      C: 'A persistent vessel is a PDA (continuous murmur).',
+      D: 'Infundibular malalignment causes tetralogy of Fallot.',
+    },
+    x: 'A VSD results from incomplete development of the interventricular septum, most often the membranous part. At birth high pulmonary resistance limits flow, so the murmur appears as resistance falls over the first weeks. Small muscular VSDs often close on their own.',
+    hy: ['VSD: incomplete interventricular septum (usually membranous).', 'VSD murmur appears: as pulmonary resistance falls after birth.', 'VSD murmur: holosystolic at left lower sternal border.', 'Small VSDs: often close spontaneously.'],
   },
   {
     id: 'uwc_ca101', src: 'CA-101', chapter: 'uwc-ca-cong', tag: 'AV canal defect',

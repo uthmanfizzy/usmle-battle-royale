@@ -1,8 +1,7 @@
 /**
- * UW Concise · Cardiology — valve disease, rheumatic fever and infective
- * endocarditis. Original short cases on the concepts of the UW cardiology
- * questions (src = CA id). Format: see ./nephro.js. All wording is
- * original.
+ * UW Concise · Cardiology: valve disease and endocarditis.
+ * Each case is a shorter version of its MW Original question (src = CA id),
+ * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */
 export default [
   // ── Rheumatic fever and mitral stenosis ────────────────────────────────
@@ -85,12 +84,12 @@ export default [
   },
   {
     id: 'uwc_ca690', src: 'CA-690', chapter: 'uwc-ca-valve', tag: 'Opening snap',
-    ask: 'When is the sound heard?',
-    s: 'A woman who had **rheumatic fever** has a **high-pitched sound after S2**, followed by a **low rumble at the apex**.',
+    ask: 'When does the high-pitched sound occur?',
+    s: 'A 32-year-old woman with **childhood rheumatic fever** has exertional dyspnea. At the apex there is a **high-pitched diastolic sound** and a **low rumbling diastolic murmur**.',
     w: {
-      'rheumatic fever': 'Scarred the mitral valve years ago.',
-      'high-pitched sound after S2': 'An opening snap of a stiff mitral valve.',
-      'low rumble at the apex': 'A diastolic murmur of mitral stenosis.',
+      'childhood rheumatic fever': 'Rheumatic fever leads to mitral stenosis.',
+      'high-pitched diastolic sound': 'A high-pitched early diastolic sound: opening snap.',
+      'low rumbling diastolic murmur': 'Flow across a stenotic mitral valve.',
     },
     a: 'When the stiff mitral valve opens in early diastole',
     wrong: {
@@ -99,8 +98,14 @@ export default [
       'When the mitral valve closes': 'This is S1.',
       'In mid-systole': 'The opening snap is diastolic.',
     },
-    x: 'The opening snap occurs when the pressure in the left atrium pushes the stiff leaflets open at the end of isovolumic relaxation. A shorter S2-snap gap means worse stenosis.',
-    hy: ['Mitral stenosis: loud S1, opening snap, diastolic rumble.'],
+    ow: {
+      A: 'Aortic opening gives an ejection click in systole.',
+      C: 'Aortic closure is the A2 component of S2.',
+      D: 'Passive filling causes the rumble, not the snap.',
+      E: 'Atrial contraction causes presystolic accentuation.',
+    },
+    x: 'In mitral stenosis, high left atrial pressure forces the stiff mitral leaflets open in early diastole, producing a high-pitched opening snap after S2, followed by a low-pitched diastolic rumble. A shorter S2-to-snap interval means more severe stenosis.',
+    hy: ['Opening snap: mitral valve opening in early diastole.', 'Mitral stenosis: opening snap then diastolic rumble.', 'Severity: shorter A2-to-opening snap interval.', 'MS cause: rheumatic fever.'],
   },
   {
     id: 'uwc_ca163', src: 'CA-163', chapter: 'uwc-ca-valve', tag: 'Severity of mitral stenosis',
@@ -205,12 +210,13 @@ export default [
   },
   {
     id: 'uwc_ca652', src: 'CA-652', chapter: 'uwc-ca-valve', tag: 'Mixed rheumatic valve disease',
-    ask: 'Finding suggesting aortic disease too?',
-    s: 'A woman with **mitral stenosis** has **haemoptysis**. A catheter study is done to look for **other valve disease**.',
+    ask: 'Which finding suggests combined mitral and aortic disease?',
+    s: 'A 33-year-old immigrant has **severe dyspnea and hemoptysis**, a **diastolic murmur**, and **pulmonary edema**. In hospital she has a **right hemiparesis**.',
     w: {
-      'mitral stenosis': 'Rheumatic disease often affects the aortic valve too.',
-      'haemoptysis': 'High pulmonary venous pressure ruptures bronchial veins.',
-      'other valve disease': 'Rheumatic fever often involves more than one valve.',
+      'severe dyspnea and hemoptysis': 'High left atrial and pulmonary pressures from mitral stenosis.',
+      'diastolic murmur': 'A diastolic rumble: rheumatic mitral stenosis.',
+      'pulmonary edema': 'Pulmonary congestion from high LA pressure.',
+      'right hemiparesis': 'Embolic stroke from a left atrial clot.',
     },
     a: 'A raised LV diastolic pressure',
     wrong: {
@@ -219,8 +225,15 @@ export default [
       'A small left atrium': 'Not expected.',
       'Low pulmonary artery pressure': 'Not expected.',
     },
-    x: 'Pure mitral stenosis keeps LV diastolic pressure normal. A high LVEDP points to another LV problem, such as aortic regurgitation from rheumatic disease.',
-    hy: ['Rheumatic heart disease is the main cause of multivalve disease worldwide.'],
+    ow: {
+      A: 'High PA pressure occurs in isolated mitral stenosis.',
+      B: 'High wedge pressure occurs in isolated mitral stenosis.',
+      C: 'Reduced pulmonary compliance occurs in isolated MS.',
+      D: 'RV dilation occurs with MS-related pulmonary hypertension.',
+      E: 'TR occurs with MS-related pulmonary hypertension.',
+    },
+    x: 'Isolated mitral stenosis protects the left ventricle: LV diastolic pressure is normal or low. A raised LV diastolic pressure points to additional LV volume or pressure load, such as rheumatic aortic regurgitation, which commonly accompanies mitral disease.',
+    hy: ['Isolated mitral stenosis: normal LV diastolic pressure.', 'High LVEDP with MS: added aortic valve disease.', 'Rheumatic valves: mitral most often, then aortic.', 'MS complication: LA thrombus and stroke.'],
   },
 
   // ── Aortic stenosis and outflow ─────────────────────────────────────────
@@ -278,10 +291,11 @@ export default [
   },
   {
     id: 'uwc_ca657', src: 'CA-657', chapter: 'uwc-ca-valve', tag: 'Bicuspid aortic valve',
-    ask: 'Later risk?',
-    s: 'An infant autopsy finds a **bicuspid aortic valve** by chance. The child died of something unrelated.',
+    ask: 'Which event would he have been most at risk for?',
+    s: 'A **2-month-old boy** dies of SIDS. Autopsy **incidentally finds a bicuspid aortic valve**.',
     w: {
-      'bicuspid aortic valve': 'The most common congenital heart defect in adults.',
+      '2-month-old boy': 'Lifelong risks depend on the valve over decades.',
+      'incidentally finds a bicuspid aortic valve': 'The most common congenital heart anomaly.',
     },
     a: 'Aortic stenosis in middle age',
     wrong: {
@@ -290,8 +304,15 @@ export default [
       'Pulmonary hypertension in childhood': 'Not linked.',
       'Dilated cardiomyopathy': 'Not linked.',
     },
-    x: 'Bicuspid valves face more stress and calcify earlier, often causing aortic stenosis in the 40s-60s. They are also linked to aortic dilation, dissection and coarctation.',
-    hy: ['Bicuspid aortic valve: linked to Turner syndrome and coarctation.'],
+    ow: {
+      A: 'Dissection risk is raised but less common than stenosis.',
+      B: 'Endocarditis risk is raised but less common than stenosis.',
+      C: 'AF is not the main bicuspid valve complication.',
+      D: 'Severe stenosis in infancy needs a critically malformed valve.',
+      E: 'Childhood ventricular arrhythmia is not typical.',
+    },
+    x: 'A bicuspid aortic valve affects 1-2% of people. Abnormal stress on the two leaflets causes earlier calcification, so aortic stenosis develops around age 40-50s, a decade or two earlier than tricuspid valves. It also raises the risk of aortic regurgitation, endocarditis and aortic dilation or dissection.',
+    hy: ['Bicuspid aortic valve main complication: aortic stenosis in 40s-50s.', 'Bicuspid valve associations: coarctation, Turner syndrome.', 'Bicuspid valve also risks: aortic dilation, dissection.', 'Bicuspid valve sound: ejection click.'],
   },
   {
     id: 'uwc_ca590', src: 'CA-590', chapter: 'uwc-ca-valve', tag: 'Angina in aortic stenosis',
@@ -399,11 +420,11 @@ export default [
   },
   {
     id: 'uwc_ca637', src: 'CA-637', chapter: 'uwc-ca-valve', tag: 'Ejection click',
-    ask: 'When does the valve open?',
-    s: 'A young man has an **early systolic ejection click** and a **soft murmur that radiates to the neck**.',
+    ask: 'When does the affected valve normally open?',
+    s: 'A 34-year-old man has an **early systolic ejection click at the 2nd right intercostal space** with a **soft systolic murmur radiating to the neck**.',
     w: {
-      'early systolic ejection click': 'A stiff but mobile valve opening sharply.',
-      'soft murmur that radiates to the neck': 'A flow murmur across the aortic valve.',
+      'early systolic ejection click at the 2nd right intercostal space': 'A bicuspid aortic valve opening abruptly.',
+      'soft systolic murmur radiating to the neck': 'An ejection murmur to the neck: mild aortic stenosis.',
     },
     a: 'At the end of isovolumic contraction',
     wrong: {
@@ -412,8 +433,14 @@ export default [
       'At S2': 'When the semilunar valves close.',
       'In late diastole': 'When the atria contract.',
     },
-    x: 'The aortic valve opens when LV pressure exceeds aortic pressure, ending isovolumic contraction. A bicuspid valve gives a click at that moment.',
-    hy: ['Ejection click: bicuspid aortic valve or pulmonic stenosis.'],
+    ow: {
+      A: 'At the end of atrial contraction, the mitral valve closes.',
+      C: 'At the end of ejection, the aortic valve closes.',
+      D: 'At the end of isovolumetric relaxation, the mitral valve opens.',
+      E: 'During passive filling, the aortic valve is closed.',
+    },
+    x: 'The aortic valve opens at the end of isovolumetric contraction, when LV pressure exceeds aortic pressure, starting ejection. A bicuspid aortic valve gives an early systolic ejection click as the leaflets snap open, and predisposes to stenosis and aortic dilation.',
+    hy: ['Aortic valve opens: end of isovolumetric contraction.', 'Aortic valve closes: end of ejection (S2, A2).', 'Bicuspid valve: ejection click, early AS.', 'Mitral valve opens: end of isovolumetric relaxation.'],
   },
   {
     id: 'uwc_ca113', src: 'CA-113', chapter: 'uwc-ca-valve', tag: 'Pulmonic stenosis',
@@ -675,12 +702,16 @@ export default [
   },
   {
     id: 'uwc_ca686', src: 'CA-686', chapter: 'uwc-ca-valve', tag: 'Secondary MR',
-    ask: 'Type of mitral regurgitation?',
-    s: 'A man in **decompensated heart failure** has an **apical holosystolic murmur** that **disappears after diuresis**.',
+    ask: 'What best explains the murmur on admission?',
+    s: 'A 63-year-old man with an **anterior MI 6 months ago off medicines** has **orthopnea**, **BP 170/100**, crackles, an **S3** and an **apical holosystolic murmur**. After **diuretics and vasodilators**, the murmur and gallop **are gone in 3 days**.',
     w: {
-      'decompensated heart failure': 'A dilated, overloaded left ventricle.',
-      'apical holosystolic murmur': 'The murmur of mitral regurgitation.',
-      'disappears after diuresis': 'The valve leaks less when the LV shrinks.',
+      'anterior MI 6 months ago off medicines': 'Ischemic cardiomyopathy with a dilated LV.',
+      'orthopnea': 'Breathlessness lying flat: pulmonary congestion.',
+      'BP 170/100': 'High afterload worsens regurgitation.',
+      'S3': 'An S3 gallop: volume overload of the LV.',
+      'apical holosystolic murmur': 'An apical holosystolic murmur: mitral regurgitation.',
+      'diuretics and vasodilators': 'Lower preload and afterload shrink the LV.',
+      'are gone in 3 days': 'Functional MR that improves when the LV shrinks.',
     },
     a: 'Functional (secondary) mitral regurgitation',
     wrong: {
@@ -689,16 +720,22 @@ export default [
       'Endocarditis': 'Destroys leaflets.',
       'Papillary muscle rupture': 'Sudden and severe.',
     },
-    x: 'In a dilated LV, the mitral ring stretches and papillary muscles pull the leaflets apart, so they cannot meet. Shrinking the LV with diuretics reduces the leak.',
-    hy: ['Primary MR: leaflet disease. Secondary MR: LV disease.'],
+    ow: {
+      A: 'Fast aortic flow gives a basal ejection murmur.',
+      C: 'Ruptured chordae would not resolve with medicines.',
+      D: 'Deformed cusps (rheumatic) would not resolve.',
+      E: 'Annular calcification is fixed.',
+    },
+    x: 'Secondary (functional) mitral regurgitation comes from LV dilation, which stretches the annulus and pulls the papillary muscles apart so normal leaflets cannot close. Reducing volume and afterload shrinks the LV, improving leaflet closure, so the murmur fades.',
+    hy: ['Secondary MR: LV dilation with normal leaflets.', 'Secondary MR improves with: diuretics, vasodilators, HF therapy.', 'Primary MR: leaflet disease (MVP, rheumatic, endocarditis).', 'MR worsens with: high afterload.'],
   },
   {
     id: 'uwc_ca650', src: 'CA-650', chapter: 'uwc-ca-valve', tag: 'Severity of MR',
-    ask: 'Best sign of severity?',
-    s: 'A woman has a **mitral regurgitation murmur** radiating to the **axilla**.',
+    ask: 'Which finding best indicates severity?',
+    s: 'A 52-year-old man has **tired more easily over a year** and has an **apical holosystolic murmur radiating to the axilla**. Lungs are clear.',
     w: {
-      'mitral regurgitation murmur': 'A holosystolic murmur at the apex.',
-      'axilla': 'The jet is directed toward the axilla.',
+      'tired more easily over a year': 'Chronic mitral regurgitation reduces forward output.',
+      'apical holosystolic murmur radiating to the axilla': 'An apical holosystolic murmur to the axilla: MR.',
     },
     a: 'An audible S3',
     wrong: {
@@ -707,19 +744,24 @@ export default [
       'An opening snap': 'Mitral stenosis.',
       'A mid-systolic click': 'Prolapse.',
     },
-    x: 'In severe MR, a large volume rushes back into the LV in early diastole, producing an S3. It signals significant volume overload.',
-    hy: ['S3 in MR means severe regurgitation.'],
+    ow: {
+      A: 'An S4 reflects a stiff ventricle, not MR severity.',
+      B: 'A midsystolic click reflects MVP, not severity.',
+      C: 'The S2-opening snap interval grades mitral stenosis.',
+      E: 'Wider S2 splitting on inspiration is normal.',
+    },
+    x: 'In mitral regurgitation, an S3 indicates a large regurgitant volume returning rapidly to the ventricle in early diastole, so it marks severe MR. Murmur loudness correlates poorly with severity. Echo quantifies it; LV dilation or reduced EF signal the need for surgery.',
+    hy: ['Severe MR sign: S3 (large regurgitant volume).', 'MR murmur loudness: poor guide to severity.', 'MR surgery triggers: symptoms, EF under 60%, LV dilation.', 'MS severity: shorter S2-to-opening snap interval.'],
   },
   {
     id: 'uwc_ca675', src: 'CA-675', chapter: 'uwc-ca-valve', tag: 'Mitral valve prolapse',
-    ask: 'Cause of the murmur?',
-    s: 'A **tall young man** with **myopia** and **long fingers** has a **mid-systolic click** and a **late systolic murmur** at the apex.',
+    ask: 'What is the most likely cause of his murmur?',
+    s: 'A 19-year-old man is **tall with long arms and fingers**, **myopic**, with **down-slanting eyes and a small jaw**. He has a **late systolic murmur at the apex**.',
     w: {
-      'tall young man': 'A marfanoid build with long limbs.',
-      'myopia': 'Lens problems are common in Marfan syndrome.',
-      'long fingers': 'Arachnodactyly, a sign of Marfan syndrome.',
-      'mid-systolic click': 'A prolapsing leaflet snaps taut.',
-      'late systolic murmur': 'Regurgitation after the leaflet prolapses.',
+      'tall with long arms and fingers': 'Long limbs and fingers: a Marfan habitus.',
+      'myopic': 'Myopia is common in Marfan syndrome.',
+      'down-slanting eyes and a small jaw': 'Marfan facial features: down-slanting eyes, small jaw.',
+      'late systolic murmur at the apex': 'Mitral valve prolapse with late MR.',
     },
     a: 'Myxomatous degeneration of the mitral valve',
     wrong: {
@@ -728,8 +770,14 @@ export default [
       'Vegetations': 'Endocarditis.',
       'Papillary muscle rupture': 'After MI.',
     },
-    x: 'Myxomatous degeneration (excess proteoglycans) makes leaflets floppy so they prolapse into the atrium. It is linked to Marfan and Ehlers-Danlos syndromes.',
-    hy: ['MVP: click and murmur earlier and louder with standing or Valsalva.'],
+    ow: {
+      A: 'Aortic root dilation causes a diastolic AR murmur.',
+      B: 'Cusp fusion causes aortic stenosis.',
+      C: 'Endocardial fibrosis is carcinoid or endomyocardial fibrosis.',
+      E: 'Papillary dysfunction follows ischemia.',
+    },
+    x: 'Marfan syndrome (fibrillin-1) weakens connective tissue, causing myxomatous degeneration of the mitral valve with prolapse. MVP gives a midsystolic click and a late systolic murmur at the apex. Marfan also causes aortic root dilation (AR, dissection) and lens dislocation.',
+    hy: ['Marfan heart: mitral valve prolapse and aortic root dilation.', 'MVP: midsystolic click, late systolic murmur.', 'MVP pathology: myxomatous degeneration.', 'MVP click earlier with: standing, Valsalva.'],
   },
   {
     id: 'uwc_ca605', src: 'CA-605', chapter: 'uwc-ca-valve', tag: 'Rheumatic mitral regurgitation',
@@ -782,13 +830,11 @@ export default [
   },
   {
     id: 'uwc_ca646', src: 'CA-646', chapter: 'uwc-ca-valve', tag: 'Pacemaker tricuspid regurgitation',
-    ask: 'Diagnosis?',
-    s: 'Weeks after a **pacemaker** is placed, a man has **leg swelling**, a **pulsating, tender liver** and **clear lungs**.',
+    ask: 'What is the most likely diagnosis?',
+    s: 'An 82-year-old woman had a **pacemaker for sick sinus syndrome 6 weeks ago**. She now has **neck pulsations, leg edema and a tender, pulsating liver**, with clear lungs.',
     w: {
-      'pacemaker': 'The lead crosses the tricuspid valve.',
-      'leg swelling': 'Right-sided venous congestion.',
-      'pulsating, tender liver': 'Blood is pushed back into the liver in systole.',
-      'clear lungs': 'The left heart is not affected.',
+      'pacemaker for sick sinus syndrome 6 weeks ago': 'A right ventricular lead crosses the tricuspid valve.',
+      'neck pulsations, leg edema and a tender, pulsating liver': 'Large v waves and right-sided congestion: tricuspid regurgitation.',
     },
     a: 'Tricuspid regurgitation',
     wrong: {
@@ -797,8 +843,14 @@ export default [
       'Pneumothorax': 'Not this picture.',
       'Aortic stenosis': 'Not this picture.',
     },
-    x: 'A pacemaker lead can hold a tricuspid leaflet open, causing TR. Large v waves pass to the neck veins and liver, causing a pulsatile liver.',
-    hy: ['TR: large v waves, pulsatile liver, murmur louder on inspiration.'],
+    ow: {
+      A: 'Aortic regurgitation causes left-sided signs and bounding pulses.',
+      B: 'Constrictive pericarditis does not cause a pulsatile liver.',
+      C: 'Pulmonic regurgitation rarely causes this.',
+      D: 'Endocarditis would cause fever.',
+    },
+    x: 'A pacemaker or ICD lead crossing the tricuspid valve can interfere with leaflet closure, causing tricuspid regurgitation. Regurgitant systolic flow gives giant v waves in the neck veins and a pulsatile liver, with right-sided congestion (edema, hepatomegaly, ascites).',
+    hy: ['Pacemaker lead complication: tricuspid regurgitation.', 'TR signs: large v waves, pulsatile liver, edema.', 'TR murmur: holosystolic at left lower sternal border, louder with inspiration.', 'Other TR causes: RV dilation, endocarditis (IV drugs), carcinoid.'],
   },
   {
     id: 'uwc_ca181', src: 'CA-181', chapter: 'uwc-ca-valve', tag: 'Carcinoid heart disease',
@@ -830,14 +882,13 @@ export default [
   // ── Infective and non-infective endocarditis ───────────────────────────
   {
     id: 'uwc_ca631', src: 'CA-631', chapter: 'uwc-ca-valve', tag: 'Subacute endocarditis',
-    ask: 'Underlying valve problem?',
-    s: 'Weeks after a **tooth extraction**, a man has **malaise**, then a **stroke**. **Friable vegetations** lie on the **atrial side of the mitral valve**.',
+    ask: 'Which condition made her prone to these changes?',
+    s: 'A 36-year-old woman has 3 weeks of **malaise and low fevers** after a **tooth extraction 5 weeks ago**, then a **left hemispheric stroke** and dies. Autopsy shows **friable masses on the atrial surface of a heart valve**.',
     w: {
-      'tooth extraction': 'Mouth bacteria enter the blood.',
-      'malaise': 'A slow, smouldering subacute infection.',
-      'stroke': 'An embolus from the vegetation.',
-      'Friable vegetations': 'Fragments break off easily and embolise.',
-      'atrial side of the mitral valve': 'Vegetations form on the low-pressure side of the jet.',
+      'malaise and low fevers': 'Subacute bacterial endocarditis.',
+      'tooth extraction 5 weeks ago': 'Dental procedures cause viridans strep bacteremia.',
+      'left hemispheric stroke': 'A septic embolus to the brain.',
+      'friable masses on the atrial surface of a heart valve': 'Vegetations on a regurgitant mitral valve.',
     },
     a: 'Mitral valve prolapse with regurgitation',
     wrong: {
@@ -846,8 +897,14 @@ export default [
       'Hypertrophic cardiomyopathy': 'Not the usual site.',
       'Atrial myxoma': 'A tumour, not a vegetation.',
     },
-    x: 'Viridans streptococci from the mouth cause subacute endocarditis on previously damaged valves, such as prolapsing or rheumatic valves. They make dextrans that stick to fibrin.',
-    hy: ['Viridans strep: dental work, damaged valves, subacute course.'],
+    ow: {
+      A: 'A secundum ASD has a low endocarditis risk.',
+      C: 'Coronary disease does not predispose to endocarditis.',
+      D: 'HCM rarely predisposes to endocarditis.',
+      E: 'Mitral annular calcification is in older adults.',
+    },
+    x: 'Subacute endocarditis usually affects previously damaged valves. In developed countries, mitral valve prolapse with regurgitation is a leading predisposing condition. Turbulent regurgitant jets damage the atrial surface of the leaflets, where viridans streptococci from dental bacteremia adhere.',
+    hy: ['Common predisposing lesion in developed countries: MVP with regurgitation.', 'Dental bacteremia organism: viridans streptococci.', 'Vegetations form on: the low-pressure side of the jet.', 'Endocarditis complications: emboli, abscess, valve destruction.'],
   },
   {
     id: 'uwc_ca151', src: 'CA-151', chapter: 'uwc-ca-valve', tag: 'Vegetation formation',
@@ -926,11 +983,11 @@ export default [
   },
   {
     id: 'uwc_ca645', src: 'CA-645', chapter: 'uwc-ca-valve', tag: 'Splinter haemorrhages',
-    ask: 'Next useful examination?',
-    s: 'A young woman has **weeks of fatigue** and low fever. She has **linear red-brown streaks under her nails**.',
+    ask: 'Which part of the exam would reveal more abnormalities?',
+    s: 'A 24-year-old woman has 3 weeks of **worsening fatigue**. Her nail beds (shown) have **splinter hemorrhages**.',
     w: {
-      'weeks of fatigue': 'A slow, subacute illness over several weeks.',
-      'linear red-brown streaks under her nails': 'Splinter haemorrhages under the nails.',
+      'worsening fatigue': 'Weeks of fatigue: a subacute systemic illness.',
+      'splinter hemorrhages': 'Small linear bleeds under the nails suggest infective endocarditis.',
     },
     a: 'Listening to the heart',
     wrong: {
@@ -939,17 +996,23 @@ export default [
       'Liver palpation': 'Not the priority.',
       'Eye pressure testing': 'Not relevant.',
     },
-    x: 'Splinter haemorrhages with fever suggest endocarditis. Listen for a new murmur and take three sets of blood cultures before antibiotics, then do an echo.',
-    hy: ['Duke criteria: positive blood cultures and echo evidence are major criteria.'],
+    ow: {
+      B: 'Neck palpation looks for thyroid or nodes.',
+      C: 'Lung auscultation is less likely to show the main finding.',
+      D: 'Abdominal palpation may find splenomegaly but less directly.',
+      E: 'Rectal examination is not relevant here.',
+    },
+    x: 'Splinter hemorrhages, Janeway lesions, Osler nodes and Roth spots are peripheral signs of infective endocarditis. With fatigue and fever, the next key step is cardiac auscultation for a new or changed murmur, then blood cultures and echocardiography.',
+    hy: ['Endocarditis nail sign: splinter hemorrhages.', 'Endocarditis key exam: listen for a new murmur.', 'Endocarditis workup: 3 sets of blood cultures, echo.', 'Duke criteria: cultures plus echo evidence.'],
   },
   {
     id: 'uwc_ca641', src: 'CA-641', chapter: 'uwc-ca-valve', tag: 'Aortic root fistula',
-    ask: 'Doppler flow?',
-    s: 'An **endocarditis abscess** forms a **fistula** from the **aortic root to the right ventricle**.',
+    ask: 'What flow pattern will Doppler show in the fistula?',
+    s: 'A 32-year-old man who **injects drugs** has **aortic valve endocarditis with an abscess** and a **fistula between the aortic root and the right ventricle**.',
     w: {
-      'endocarditis abscess': 'Infection spreads beyond the valve.',
-      'fistula': 'An abnormal channel between chambers.',
-      'aortic root to the right ventricle': 'From a high-pressure to a low-pressure chamber.',
+      'injects drugs': 'Risk for S aureus endocarditis.',
+      'aortic valve endocarditis with an abscess': 'Infection spreads into surrounding tissue.',
+      'fistula between the aortic root and the right ventricle': 'A connection from a high- to a low-pressure chamber.',
     },
     a: 'Continuous flow from aortic root to RV',
     wrong: {
@@ -958,17 +1021,24 @@ export default [
       'Flow from RV to aorta': 'Pressure is higher in the aorta.',
       'No flow': 'The pressure difference drives flow.',
     },
-    x: 'Aortic pressure is higher than RV pressure throughout the cycle, so flow is continuous, like a ruptured sinus of Valsalva aneurysm.',
-    hy: ['Aortic root abscess can cause heart block.'],
+    ow: {
+      A: 'Flow goes from high to low pressure, aorta to RV.',
+      B: 'Aortic pressure exceeds RV pressure in systole too.',
+      C: 'Flow is not from the RV to the aorta.',
+      D: 'Flow continues in diastole as well.',
+      E: 'Flow is not from the RV to the aorta.',
+    },
+    x: 'Aortic pressure is higher than right ventricular pressure throughout the cardiac cycle (about 120/80 vs 25/0), so blood flows from the aortic root into the RV continuously, in systole and diastole. This produces a continuous murmur, like a ruptured sinus of Valsalva aneurysm.',
+    hy: ['Aorta to RV fistula: continuous left-to-right flow.', 'Continuous murmurs: PDA, AV fistula, ruptured sinus of Valsalva.', 'Perivalvular abscess sign: new heart block.', 'IV drug use endocarditis organism: S aureus.'],
   },
   {
     id: 'uwc_ca696', src: 'CA-696', chapter: 'uwc-ca-valve', tag: 'Prosthetic valve endocarditis',
-    ask: 'Empiric drug?',
-    s: '**A month after mitral valve replacement**, a woman has **fever**. Blood grows **Gram-positive, catalase-positive, coagulase-negative cocci**.',
+    ask: 'Which antibiotic should empiric treatment include?',
+    s: 'A 62-year-old man had a **mitral valve replacement 1 month ago** and now has **low-grade fevers** and dyspnea. **Every blood culture grows gram-positive cocci in clusters, catalase-positive and coagulase-negative.**',
     w: {
-      'A month after mitral valve replacement': 'Early prosthetic valve infection.',
-      'fever': 'A sign of infection in the bloodstream.',
-      'Gram-positive, catalase-positive, coagulase-negative cocci': 'The lab profile of Staphylococcus epidermidis.',
+      'mitral valve replacement 1 month ago': 'Early prosthetic valve endocarditis.',
+      'low-grade fevers': 'Indolent infection of the prosthesis.',
+      'Every blood culture grows gram-positive cocci in clusters, catalase-positive and coagulase-negative.': 'Staphylococcus epidermidis, often methicillin resistant.',
     },
     a: 'Vancomycin',
     wrong: {
@@ -977,8 +1047,15 @@ export default [
       'Metronidazole': 'Covers anaerobes.',
       'Azithromycin': 'Not for this.',
     },
-    x: 'Early prosthetic valve endocarditis is usually S. epidermidis, which forms biofilms and is often methicillin-resistant. Start vancomycin (with rifampin and gentamicin).',
-    hy: ['S. epidermidis: prosthetic devices, biofilm, novobiocin sensitive.'],
+    ow: {
+      A: 'Nafcillin misses methicillin-resistant staphylococci.',
+      B: 'Ceftriaxone misses methicillin-resistant staphylococci.',
+      C: 'Ciprofloxacin is not reliable for staphylococcal endocarditis.',
+      D: 'Clindamycin is bacteriostatic and inadequate for endocarditis.',
+      F: 'Penicillin G misses most staphylococci.',
+    },
+    x: 'Early prosthetic valve endocarditis (within a year) is most often caused by coagulase-negative staphylococci (S epidermidis), which form biofilms on prosthetic material and are usually methicillin resistant. Empiric therapy is vancomycin (plus rifampin and gentamicin for prosthetic valves).',
+    hy: ['Early prosthetic valve endocarditis: S epidermidis (coagulase-negative).', 'S epidermidis: biofilm, often methicillin resistant.', 'Empiric therapy: vancomycin (+ rifampin + gentamicin).', 'S aureus: coagulase positive.'],
   },
   {
     id: 'uwc_ca193', src: 'CA-193', chapter: 'uwc-ca-valve', tag: 'Libman-Sacks endocarditis',
@@ -1008,13 +1085,12 @@ export default [
   },
   {
     id: 'uwc_ca640', src: 'CA-640', chapter: 'uwc-ca-valve', tag: 'Marantic endocarditis',
-    ask: 'Underlying condition?',
-    s: 'A woman has a **stroke** and a **seizure**. Echo shows **small sterile platelet-rich clots** on the **edges of the mitral leaflets**. Blood cultures are negative.',
+    ask: 'Which condition is associated with these valve findings?',
+    s: 'A 56-year-old woman has a **large right MCA stroke** and dies. Autopsy shows **small nondestructive masses on the mitral leaflet edges** that are **sterile platelet-rich thrombi**.',
     w: {
-      'stroke': 'Clot fragments from the valve reach the brain.',
-      'seizure': 'More emboli have reached the brain.',
-      'small sterile platelet-rich clots': 'Non-bacterial thrombotic endocarditis.',
-      'edges of the mitral leaflets': 'Clots form along the line where leaflets close.',
+      'large right MCA stroke': 'Embolic stroke from a cardiac source.',
+      'small nondestructive masses on the mitral leaflet edges': 'Nonbacterial thrombotic (marantic) endocarditis.',
+      'sterile platelet-rich thrombi': 'No organisms: not infective endocarditis.',
     },
     a: 'Advanced cancer (hypercoagulable state)',
     wrong: {
@@ -1023,7 +1099,13 @@ export default [
       'S. aureus bacteraemia': 'Cultures would be positive.',
       'Viridans infection': 'Cultures would be positive.',
     },
-    x: 'Marantic (non-bacterial thrombotic) endocarditis occurs in advanced cancer, especially mucinous adenocarcinoma of the pancreas, from a hypercoagulable state.',
-    hy: ['Trousseau syndrome: migratory thrombophlebitis with pancreatic cancer.'],
+    ow: {
+      B: 'Large-vessel vasculitis does not cause valve vegetations.',
+      C: 'Liver failure does not cause marantic endocarditis.',
+      D: 'IV drug use causes infective, destructive endocarditis.',
+      E: 'Dilated cardiomyopathy causes mural thrombi, not valve vegetations.',
+    },
+    x: 'Nonbacterial thrombotic (marantic) endocarditis is small, sterile platelet-fibrin vegetations along valve closure lines. It occurs in hypercoagulable states, especially advanced mucin-producing adenocarcinoma (pancreas, lung), and causes systemic emboli and strokes.',
+    hy: ['Marantic endocarditis: sterile vegetations, advanced cancer.', 'Marantic cancers: mucin-producing adenocarcinoma (pancreas, lung).', 'Libman-Sacks: sterile vegetations in SLE.', 'Marantic complication: embolic stroke.'],
   },
 ];

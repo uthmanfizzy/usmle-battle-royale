@@ -1,11 +1,13 @@
 /**
  * UW Concise · Cardiology.
  *
- * Short, original cases on the concepts the UW Original cardiology
- * questions test, for a faster revision pass. Nothing is copied from UWorld:
- * each case is written fresh around the concept in our own Buzz Fun
- * cardiology card (server/buzzfun/uworld/cardiology.js), whose CA id it
- * keeps as `src`. Case format: see ./nephro.js.
+ * A shorter version of each MW Original cardiology question (its CA id is
+ * `src`), same rules as the other converted systems: facts as the original
+ * gives them, filler cut, lab and hemodynamic values in `labs` (not the
+ * stem), a why-not note for every MW Original choice in `ow` (by letter), a
+ * plain explanation `x`, and four recall-style `hy` points ('Prompt: answer.').
+ * CA-408 has no MW Original in the bank and keeps its earlier form.
+ * Case format: see ./nephro.js.
  *
  * Run tools/uwc-check.mjs after editing.
  */
