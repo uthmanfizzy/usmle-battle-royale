@@ -1,8 +1,8 @@
 /**
- * UW Concise · Reproductive — breast and ovary, the uterus, and female sex
- * development and early embryology. Original short cases on the concepts
- * of the UW reproductive questions (src = OB id). Format: see ./nephro.js.
- * All wording is original.
+ * UW Concise · Reproductive: breast and ovary, the uterus, and female sex
+ * development and early embryology.
+ * Each case is a shorter version of its MW Original question (src = OB id),
+ * same facts. Format and rules: see ./repro.js and ./nephro.js.
  */
 export default [
   // ── Breast and ovary ────────────────────────────────────────────────────

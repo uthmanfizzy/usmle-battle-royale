@@ -1,8 +1,8 @@
 /**
- * UW Concise · Reproductive — male hormones and development, the prostate,
- * and the testis and scrotum. Original short cases on the concepts of the
- * UW reproductive questions (src = OB id). Format: see ./nephro.js. All
- * wording is original.
+ * UW Concise · Reproductive: male hormones and development, the prostate,
+ * and the testis and scrotum.
+ * Each case is a shorter version of its MW Original question (src = OB id),
+ * same facts. Format and rules: see ./repro.js and ./nephro.js.
  */
 export default [
   // ── Male hormones and development ──────────────────────────────────────
@@ -218,12 +218,12 @@ export default [
   },
   {
     id: 'uwc_ob212', src: 'OB-212', chapter: 'uwc-rp-male', tag: 'Primary ciliary dyskinesia',
-    ask: 'Associated finding?',
-    s: 'A man has a **normal sperm count** but **sperm that do not move at all**. Their **tails have abnormal structure** on electron microscopy.',
+    ask: 'Which additional finding is most likely?',
+    s: 'A 27-year-old man has **14 months of infertility**. Semen shows a **normal sperm count** but **sperm that cannot move because of abnormal tails**.',
     w: {
-      'normal sperm count': 'Sperm production in the testes is normal.',
-      'sperm that do not move at all': 'The sperm tail cannot beat to propel them.',
-      'tails have abnormal structure': 'Dynein arms are missing from the axoneme.',
+      '14 months of infertility': 'Infertility after a year of trying to conceive.',
+      'normal sperm count': 'Sperm production is normal; the problem is motility.',
+      'sperm that cannot move because of abnormal tails': 'Defective dynein arms: primary ciliary dyskinesia.',
     },
     a: 'Bronchiectasis and chronic sinusitis',
     wrong: {
@@ -232,21 +232,26 @@ export default [
       'Absent vas deferens': 'Linked to CF.',
       'Low testosterone': 'Hormones are normal.',
     },
-    x: 'Primary ciliary dyskinesia (Kartagener when with situs inversus) is a defect of dynein arms, affecting cilia and sperm flagella: bronchiectasis, sinusitis and infertility.',
-    hy: ['Kartagener: situs inversus, sinusitis, bronchiectasis, infertility.'],
+    ow: {
+      A: 'Fat malabsorption suggests cystic fibrosis, with absent vas.',
+      B: 'Cleft lip is not linked to ciliary dyskinesia.',
+      D: 'Coarctation is linked to Turner syndrome.',
+      E: 'HCM is a sarcomere defect.',
+      F: 'Cirrhosis suggests CF or alpha-1 antitrypsin deficiency.',
+    },
+    x: 'Primary ciliary dyskinesia (Kartagener syndrome) is a dynein arm defect in cilia and flagella. Sperm are immotile, and poor mucociliary clearance causes recurrent sinusitis, otitis and bronchiectasis (persistent bronchial dilation). About half have situs inversus.',
+    hy: ['Primary ciliary dyskinesia: dynein defect.', 'Kartagener: situs inversus, bronchiectasis, sinusitis.', 'Male infertility: immotile sperm.', 'Low nasal nitric oxide.'],
   },
   {
     id: 'uwc_ob215', src: 'OB-215', chapter: 'uwc-rp-male', tag: 'Haemochromatosis',
-    ask: 'Cause of the hypogonadism?',
-    s: 'A man has **fatigue**, **low libido** and **erectile dysfunction**. He has **bronzed skin**, **high glucose** and an **enlarged liver**. **LH and testosterone are low**.',
+    ask: 'What is most likely contributing to his symptoms?',
+    s: 'A 45-year-old man has **fatigue, low libido and erectile dysfunction**. He had a **mildly raised fasting glucose**. He has **darkened skin on knuckles and face**, an **enlarged liver** and **small testes**.',
     w: {
-      'fatigue': 'A common symptom of iron overload.',
-      'low libido': 'Testosterone is low from pituitary damage.',
-      'erectile dysfunction': 'Low testosterone reduces erectile function.',
-      'bronzed skin': 'Iron and melanin deposits in the skin.',
-      'high glucose': 'Iron has damaged the pancreatic islets.',
-      'enlarged liver': 'Iron overload enlarges and scars the liver.',
-      'LH and testosterone are low': 'The problem is in the pituitary.',
+      'fatigue, low libido and erectile dysfunction': 'Symptoms of low testosterone (hypogonadism).',
+      'mildly raised fasting glucose': 'Pancreatic iron causes diabetes ("bronze diabetes").',
+      'darkened skin on knuckles and face': 'Skin pigmentation from iron and melanin.',
+      'enlarged liver': 'Iron deposits in the liver cause hepatomegaly and cirrhosis.',
+      'small testes': 'Hypogonadism from pituitary iron deposition.',
     },
     a: 'Iron deposits in the pituitary',
     wrong: {
@@ -255,8 +260,14 @@ export default [
       'Klinefelter syndrome': 'LH would be high.',
       'Liver cirrhosis alone': 'Not the main mechanism.',
     },
-    x: 'Hereditary haemochromatosis deposits iron in many organs. In the pituitary it damages gonadotrophs, causing secondary hypogonadism.',
-    hy: ['Haemochromatosis: HFE (C282Y), bronze diabetes, cirrhosis, cardiomyopathy.'],
+    ow: {
+      A: 'Addison disease causes pigmentation but not hepatomegaly or small testes.',
+      B: 'Ectopic ACTH causes pigmentation with Cushing features.',
+      C: 'Aortoiliac disease causes ED with claudication, not small testes.',
+      D: 'Tubule fibrosis is Klinefelter, without liver or skin changes.',
+    },
+    x: 'Hereditary hemochromatosis (HFE mutation) causes iron overload in the liver (cirrhosis), pancreas (diabetes), skin (bronze pigmentation), heart and pituitary. Iron in the pituitary gonadotrophs lowers LH and FSH, causing hypogonadotropic hypogonadism with low libido, ED and small testes. Treat with phlebotomy.',
+    hy: ['Hemochromatosis hypogonadism: pituitary iron deposition.', 'Hemochromatosis: cirrhosis, diabetes, bronze skin.', 'Hemochromatosis gene: HFE (C282Y).', 'Treatment: phlebotomy.'],
   },
 
   // ── Prostate ────────────────────────────────────────────────────────────
@@ -286,11 +297,12 @@ export default [
   },
   {
     id: 'uwc_ob203', src: 'OB-203', chapter: 'uwc-rp-pros', tag: 'Alpha-1 blockers',
-    ask: 'Single best addition?',
-    s: 'An older man has **BPH symptoms** and **blood pressure above target** on two drugs.',
+    ask: 'Which medication would treat both problems most effectively?',
+    s: 'A 66-year-old man on lisinopril and amlodipine has **BP above goal** at 2 visits. Over a year he has developed **hesitancy, straining, a weak stream and nocturia**. His prostate is **mildly enlarged and smooth**.',
     w: {
-      'BPH symptoms': 'Smooth muscle in the prostate tightens the urethra.',
-      'blood pressure above target': 'He needs another antihypertensive.',
+      'BP above goal': 'Uncontrolled hypertension needs another drug.',
+      'hesitancy, straining, a weak stream and nocturia': 'Lower urinary tract symptoms from BPH.',
+      'mildly enlarged and smooth': 'Benign prostatic hyperplasia, not cancer.',
     },
     a: 'Doxazosin',
     wrong: {
@@ -299,8 +311,15 @@ export default [
       'Oxybutynin': 'Can cause urinary retention.',
       'Hydrochlorothiazide': 'Increases urinary frequency.',
     },
-    x: 'Non-selective alpha-1 blockers (doxazosin, terazosin, prazosin) relax prostate smooth muscle and blood vessels, treating both. Watch for first-dose postural hypotension.',
-    hy: ['Tamsulosin: alpha-1A selective, less hypotension.'],
+    ow: {
+      A: 'Tamsulosin is uroselective and has little BP effect.',
+      B: 'Finasteride shrinks the prostate but does not lower BP.',
+      C: 'Hydralazine lowers BP but does not help urination.',
+      D: 'Thiazides lower BP but can worsen urinary frequency.',
+      E: 'Metoprolol lowers BP but does not help BPH.',
+    },
+    x: 'Nonselective alpha-1 blockers such as doxazosin, terazosin and prazosin relax prostate and bladder neck smooth muscle and also dilate arterioles, so they treat both BPH symptoms and hypertension. Tamsulosin is selective for alpha-1A in the prostate and has little BP effect. First-dose orthostatic hypotension is a risk.',
+    hy: ['BPH plus hypertension: doxazosin or terazosin.', 'Tamsulosin: alpha-1A selective, little BP effect.', 'Alpha blocker side effect: first-dose orthostatic hypotension.', 'Finasteride: shrinks prostate over months.'],
   },
   {
     id: 'uwc_ob182', src: 'OB-182', chapter: 'uwc-rp-pros', tag: 'Acute bacterial prostatitis',
@@ -333,12 +352,12 @@ export default [
   },
   {
     id: 'uwc_ob208', src: 'OB-208', chapter: 'uwc-rp-pros', tag: 'Prostate adenocarcinoma',
-    ask: 'Biopsy of the spine lesion?',
-    s: 'An elderly man had **months of back pain**. X-ray shows **bone-forming lesions** in the vertebrae. He dies of a **pulmonary embolism**.',
+    ask: 'What would microscopy of the bone lesions most likely show?',
+    s: 'A 77-year-old man dies of a **large pulmonary embolism**. He had **months of constant back pain**. At autopsy, his **vertebrae contain hard, whitish (osteoblastic) lesions**.',
     w: {
-      'months of back pain': 'Bone metastases in the spine cause pain.',
-      'bone-forming lesions': 'Osteoblastic metastases are typical of prostate cancer.',
-      'pulmonary embolism': 'Cancer raises the risk of clots.',
+      'large pulmonary embolism': 'Cancer causes hypercoagulability and thrombosis.',
+      'months of constant back pain': 'Vertebral metastases in an older man.',
+      'vertebrae contain hard, whitish (osteoblastic) lesions': 'Bone-forming metastases are typical of prostate cancer.',
     },
     a: 'Small, crowded glands with large nucleoli and no basal cells',
     wrong: {
@@ -347,17 +366,24 @@ export default [
       'Keratin pearls': 'Squamous cell carcinoma.',
       'Reed-Sternberg cells': 'Hodgkin lymphoma.',
     },
-    x: 'Prostate adenocarcinoma forms small glands with prominent nucleoli and loss of basal cells. It often spreads to the spine, forming osteoblastic metastases with high ALP and PSA.',
-    hy: ['Osteoblastic metastases: prostate; lytic: kidney, thyroid, lung, myeloma.'],
+    ow: {
+      A: 'Brown pigment in pleomorphic cells is melanoma.',
+      C: 'Plasma cells are multiple myeloma, with lytic lesions.',
+      D: 'Clear cells are renal cell carcinoma, which is lytic.',
+      E: 'Psammoma bodies are papillary thyroid or serous ovarian tumors.',
+    },
+    x: 'Prostate adenocarcinoma is the most common cause of osteoblastic bone metastases in older men, spreading to the spine via the prostatic venous plexus. Histology shows irregular small glands lined by cells with enlarged nuclei and prominent nucleoli, without a basal cell layer. Cancer also raises VTE risk.',
+    hy: ['Osteoblastic metastases in men: prostate cancer.', 'Prostate cancer histology: small glands, prominent nucleoli, no basal cells.', 'Lytic lesions: myeloma, renal, thyroid, lung.', 'Malignancy: raises VTE risk.'],
   },
   {
     id: 'uwc_ob210', src: 'OB-210', chapter: 'uwc-rp-pros', tag: 'Spread to the spine',
-    ask: 'Route of spread?',
-    s: 'An older smoker has **difficulty urinating** and **osteoblastic lesions in the lumbar spine**. **PSA is very high**.',
+    ask: 'Which structure was most likely involved in the spread?',
+    s: 'A 70-year-old man has **3 weeks of unrelenting low back pain** and **strains to urinate**. He is a **former smoker**. Imaging shows **several osteoblastic lumbar vertebral lesions**.',
     w: {
-      'difficulty urinating': 'A prostate mass narrows the urethra.',
-      'osteoblastic lesions in the lumbar spine': 'Typical spread of prostate cancer.',
-      'PSA is very high': 'Strongly suggests prostate cancer.',
+      '3 weeks of unrelenting low back pain': 'Persistent back pain in an older man suggests metastases.',
+      'strains to urinate': 'Outflow obstruction from a prostate tumor.',
+      'former smoker': 'A distractor toward lung cancer, which is usually lytic.',
+      'several osteoblastic lumbar vertebral lesions': 'Bone-forming metastases from prostate cancer.',
     },
     a: 'The vertebral (Batson) venous plexus',
     wrong: {
@@ -366,8 +392,15 @@ export default [
       'Portal vein': 'Drains the gut to the liver.',
       'Direct invasion through the sacrum': 'Not the usual route.',
     },
-    x: 'The prostatic venous plexus connects to the valveless vertebral venous plexus, so tumour cells reach the lumbar spine without passing the lungs.',
-    hy: ['Batson plexus: valveless veins linking pelvis and spine.'],
+    ow: {
+      A: 'Internal iliac nodes drain the prostate but do not seed bone.',
+      B: 'The azygos system drains the chest wall.',
+      C: 'Para-aortic nodes drain the testes.',
+      D: 'The pampiniform plexus drains the testis.',
+      E: 'Vertebral arteries supply the neck and brain.',
+    },
+    x: 'The prostatic venous plexus connects with the valveless vertebral venous plexus (Batson plexus). Raised abdominal pressure lets tumor cells travel directly to the lumbar spine and pelvis, explaining why prostate cancer spreads to the lower spine. These metastases are typically osteoblastic.',
+    hy: ['Prostate cancer to spine: prostatic venous plexus to Batson plexus.', 'Batson plexus: valveless vertebral veins.', 'Prostate bone mets: osteoblastic.', 'Prostate cancer: peripheral zone.'],
   },
   {
     id: 'uwc_ob179', src: 'OB-179', chapter: 'uwc-rp-pros', tag: 'Grade and stage',
@@ -395,12 +428,12 @@ export default [
   },
   {
     id: 'uwc_ob211', src: 'OB-211', chapter: 'uwc-rp-pros', tag: 'Prostate biopsy',
-    ask: 'Biopsy technique?',
-    s: 'A man has a **very high PSA**, a **hard, nodular prostate** and a **father who died of prostate cancer**.',
+    ask: 'What is the best way to obtain a diagnosis?',
+    s: 'A 59-year-old man has a **markedly raised PSA**. His **father died of prostate cancer**. The prostate is **firm and indurated without nodules**. A biopsy is planned.',
     w: {
-      'very high PSA': 'Raises concern for prostate cancer.',
-      'hard, nodular prostate': 'Cancer feels hard and irregular.',
-      'father who died of prostate cancer': 'Family history raises his own risk.',
+      'markedly raised PSA': 'A high PSA suggests prostate cancer.',
+      'father died of prostate cancer': 'Family history raises his risk.',
+      'firm and indurated without nodules': 'No focal target, so the whole gland must be sampled.',
     },
     a: 'Ultrasound-guided transrectal (or transperineal) core biopsies',
     wrong: {
@@ -409,8 +442,14 @@ export default [
       'Repeat PSA only': 'He needs tissue.',
       'Open surgical biopsy': 'Not needed.',
     },
-    x: 'Most prostate cancers arise in the peripheral zone, reached through the rectal wall. Systematic core biopsies (often MRI-guided) sample it.',
-    hy: ['Peripheral zone: felt on rectal exam.'],
+    ow: {
+      B: 'Cystoscopy views the urethra, not the peripheral zone.',
+      C: 'A central biopsy misses peripheral zone cancers.',
+      D: 'Fine-needle aspiration cannot give a Gleason grade.',
+      E: 'A single central core misses most cancers.',
+    },
+    x: 'Prostate cancer is usually multifocal and arises in the peripheral zone, next to the rectum. Diagnosis uses transrectal ultrasound-guided systematic core biopsies (usually 12 cores) from across the gland, often with MRI targeting. Core tissue allows Gleason grading.',
+    hy: ['Prostate biopsy: transrectal ultrasound-guided, multiple cores.', 'Prostate cancer: multifocal, peripheral zone.', 'Gleason grading needs core tissue.', 'BPH: transition zone.'],
   },
   {
     id: 'uwc_ob185', src: 'OB-185', chapter: 'uwc-rp-pros', tag: 'Abiraterone',
@@ -440,13 +479,12 @@ export default [
   },
   {
     id: 'uwc_ob205', src: 'OB-205', chapter: 'uwc-rp-pros', tag: 'Flare protection',
-    ask: 'Reason for the antiandrogen?',
-    s: 'A man with a **rising PSA** after prostatectomy starts a **GnRH agonist**. **Bicalutamide** is given **for the first weeks**.',
+    ask: 'What is the main reason for adding bicalutamide?',
+    s: 'A 68-year-old man had a prostatectomy for prostate cancer. His **PSA has risen to 8 ng/mL** with **enlarged regional lymph nodes**. He starts **buserelin plus bicalutamide**.',
     w: {
-      'rising PSA': 'A sign that the cancer has come back.',
-      'GnRH agonist': 'Lowers testosterone, but only after a surge.',
-      'Bicalutamide': 'An androgen receptor blocker given by mouth.',
-      'for the first weeks': 'Covers the start of treatment.',
+      'PSA has risen to 8 ng/mL': 'A rising PSA after surgery means recurrence.',
+      'enlarged regional lymph nodes': 'Spread of prostate cancer to nodes.',
+      'buserelin plus bicalutamide': 'A GnRH agonist combined with an androgen receptor blocker.',
     },
     a: 'Blocks the testosterone surge at the start of GnRH agonist therapy',
     wrong: {
@@ -455,8 +493,14 @@ export default [
       'Prevents bone loss': 'Not the reason.',
       'Prevents hot flushes': 'Not the reason.',
     },
-    x: 'GnRH agonists first raise LH and testosterone (flare), which can worsen bone pain or cord compression. An androgen receptor blocker covers this period.',
-    hy: ['GnRH antagonists (degarelix) cause no flare.'],
+    ow: {
+      A: 'Bicalutamide blocks receptors, not adrenal synthesis (abiraterone does).',
+      B: 'Bicalutamide does not directly kill cells.',
+      D: 'Bicalutamide does not prevent sexual dysfunction.',
+      E: 'Bicalutamide does not prevent hot flashes.',
+    },
+    x: 'GnRH agonists such as buserelin and leuprolide first stimulate the pituitary, causing an LH and testosterone surge (flare) for 1-2 weeks before downregulating. The flare can worsen bone pain or obstruction. An androgen receptor blocker such as bicalutamide or flutamide is given to block the effects of this surge.',
+    hy: ['GnRH agonist flare: transient testosterone surge.', 'Prevent flare: add an androgen receptor blocker.', 'Bicalutamide, flutamide: androgen receptor antagonists.', 'GnRH antagonists (degarelix): no flare.'],
   },
   {
     id: 'uwc_ob180', src: 'OB-180', chapter: 'uwc-rp-pros', tag: 'Androgens and the prostate',
@@ -485,11 +529,12 @@ export default [
   },
   {
     id: 'uwc_ob214', src: 'OB-214', chapter: 'uwc-rp-pros', tag: 'Cavernous nerves',
-    ask: 'Complication?',
-    s: 'During a **radical prostatectomy**, the **nerves running in the prostatic fascia** are damaged.',
+    ask: 'What is the most likely consequence of the nerve injury?',
+    s: 'A 62-year-old man with **prostate adenocarcinoma** has a **radical prostatectomy**. During surgery, the **nerves in the fascia around the prostate are injured**.',
     w: {
-      'radical prostatectomy': 'Removes the prostate and seminal vesicles.',
-      'nerves running in the prostatic fascia': 'Cavernous nerves (parasympathetic) run beside the prostate.',
+      'prostate adenocarcinoma': 'Localized cancer treated by surgery.',
+      'radical prostatectomy': 'Removal risks the nearby neurovascular bundles.',
+      'nerves in the fascia around the prostate are injured': 'The cavernous nerves carry parasympathetic fibers.',
     },
     a: 'Erectile dysfunction',
     wrong: {
@@ -498,8 +543,15 @@ export default [
       'Inguinal hernia': 'Not from nerve injury.',
       'Gynaecomastia': 'Not from nerve injury.',
     },
-    x: 'The cavernous nerves (from the pelvic splanchnic nerves, S2-S4) run posterolateral to the prostate and drive erection. Nerve-sparing surgery tries to protect them.',
-    hy: ['Erection: parasympathetic, pelvic splanchnic nerves.'],
+    ow: {
+      A: 'The external sphincter is supplied by the pudendal nerve.',
+      C: 'Detrusor overactivity comes from bladder or upper motor neuron problems.',
+      D: 'Fecal incontinence needs pudendal or sacral injury.',
+      E: 'The cremasteric reflex uses the genitofemoral nerve.',
+      F: 'Penile skin sensation travels in the pudendal nerve.',
+    },
+    x: 'The cavernous nerves (parasympathetic, from the pelvic splanchnic nerves S2-S4) run in the neurovascular bundles beside the prostate. They release nitric oxide to dilate penile arteries and cause erection. Injury during prostatectomy causes erectile dysfunction; nerve-sparing surgery reduces it.',
+    hy: ['Prostatectomy nerve injury: erectile dysfunction.', 'Cavernous nerves: parasympathetic, S2-S4.', 'Point (parasympathetic) and shoot (sympathetic).', 'Prostatectomy also risks: urinary incontinence.'],
   },
 
   // ── Testis and scrotum ──────────────────────────────────────────────────
@@ -582,11 +634,12 @@ export default [
   },
   {
     id: 'uwc_ob201', src: 'OB-201', chapter: 'uwc-rp-testis', tag: 'Testicular lymph drainage',
-    ask: 'First lymph node group?',
-    s: 'A 23-year-old has a **solid testicular mass**. Staging CT is done to look for **lymph node spread**.',
+    ask: 'If malignant, the tumor most likely spreads to which nodes?',
+    s: 'A 23-year-old man has a week of **painless right testicular swelling** with a **heavy feeling in the scrotum and lower abdomen**. Ultrasound shows a **solid testicular mass**.',
     w: {
-      'solid testicular mass': 'A germ cell tumour until proven otherwise.',
-      'lymph node spread': 'Follows the embryological origin of the testis.',
+      'painless right testicular swelling': 'A painless testicular mass in a young man suggests cancer.',
+      'heavy feeling in the scrotum and lower abdomen': 'A dragging sensation is typical of testicular tumors.',
+      'solid testicular mass': 'A solid intratesticular mass: likely a germ cell tumor.',
     },
     a: 'Para-aortic (retroperitoneal) nodes',
     wrong: {
@@ -595,8 +648,15 @@ export default [
       'Axillary nodes': 'Drain the arm and breast.',
       'Cervical nodes': 'Drain the head and neck.',
     },
-    x: 'The testis drains with its vessels to the para-aortic nodes near the renal veins. Do not biopsy through the scrotum, which would open inguinal drainage.',
-    hy: ['Remove a testicular mass through the groin (radical inguinal orchiectomy).'],
+    ow: {
+      A: 'Superficial inguinal nodes drain the scrotum, not the testis.',
+      B: 'Deep inguinal nodes drain the glans penis.',
+      C: 'External iliac nodes are not the first stop for the testis.',
+      D: 'Common iliac nodes are not the first stop for the testis.',
+      F: 'Inferior mesenteric nodes drain the hindgut.',
+    },
+    x: 'The testes develop near the kidneys and descend, taking their blood supply and lymphatics with them. Testicular lymph drains along the testicular vessels to the para-aortic (retroperitoneal) nodes at the level of the renal vessels. The scrotal skin drains to the superficial inguinal nodes instead.',
+    hy: ['Testis lymph drainage: para-aortic nodes.', 'Scrotum lymph drainage: superficial inguinal nodes.', 'Testicular cancer: inguinal orchiectomy, never scrotal biopsy.', 'Most common testicular tumor: seminoma.'],
   },
   {
     id: 'uwc_ob184', src: 'OB-184', chapter: 'uwc-rp-testis', tag: 'Scrotal lymph drainage',
@@ -679,12 +739,12 @@ export default [
   },
   {
     id: 'uwc_ob213', src: 'OB-213', chapter: 'uwc-rp-testis', tag: 'Testicular descent',
-    ask: 'Structure the testis passes through?',
-    s: 'A boy has **orchiopexy** for an **inguinal testis**. The testis is brought down through the **superficial inguinal ring** into the scrotum.',
+    ask: 'The testis will be pulled through an opening in which structure?',
+    s: 'A 6-month-old boy has an **undescended right testis**. The scrotum is empty, but a **round mass is felt in the inguinal canal** above it. **Orchiopexy** is planned.',
     w: {
-      'orchiopexy': 'Surgery to bring down and fix the testis.',
-      'inguinal testis': 'The testis stopped in the inguinal canal.',
-      'superficial inguinal ring': 'An opening in one layer of the abdominal wall.',
+      'undescended right testis': 'Cryptorchidism that has not resolved by 6 months.',
+      'round mass is felt in the inguinal canal': 'The testis is stuck in the canal.',
+      'Orchiopexy': 'The testis is brought down through the superficial ring.',
     },
     a: 'External oblique aponeurosis',
     wrong: {
@@ -693,8 +753,14 @@ export default [
       'Rectus sheath': 'Not part of the inguinal canal.',
       'Inguinal ligament': 'The floor of the canal.',
     },
-    x: 'The superficial ring is an opening in the external oblique aponeurosis, which gives the external spermatic fascia. Deep ring: transversalis fascia.',
-    hy: ['Spermatic cord layers: external spermatic fascia, cremaster, internal spermatic fascia.'],
+    ow: {
+      A: 'The transversalis fascia forms the deep inguinal ring.',
+      B: 'The conjoint tendon reinforces the posterior wall.',
+      C: 'The femoral ring is below the inguinal ligament.',
+      E: 'The rectus sheath is medial to the canal.',
+    },
+    x: 'The testis descends through the deep inguinal ring (an opening in the transversalis fascia), along the inguinal canal, and out the superficial inguinal ring, an opening in the external oblique aponeurosis, into the scrotum. A testis in the canal is brought out through the superficial ring at orchiopexy.',
+    hy: ['Superficial inguinal ring: external oblique aponeurosis.', 'Deep inguinal ring: transversalis fascia.', 'Orchiopexy: by 6-12 months.', 'Cryptorchidism: seminoma risk, infertility.'],
   },
   {
     id: 'uwc_ob173', src: 'OB-173', chapter: 'uwc-rp-testis', tag: 'Cryptorchidism',
@@ -723,12 +789,12 @@ export default [
   },
   {
     id: 'uwc_ob209', src: 'OB-209', chapter: 'uwc-rp-testis', tag: 'Nonseminomatous germ cell tumour',
-    ask: 'Diagnosis?',
-    s: 'A young man has a **painless, solid testicular mass** with **areas of necrosis**. **AFP and LDH are high**.',
+    ask: 'What is the most likely histologic diagnosis?',
+    s: 'A 28-year-old man has a **painless lump on his right testis**. Ultrasound shows a **partly necrotic solid mass**. **LDH and AFP are markedly raised.**',
     w: {
-      'painless, solid testicular mass': 'The typical presentation of testicular cancer.',
-      'areas of necrosis': 'Aggressive tumours outgrow their blood supply.',
-      'AFP and LDH are high': 'Raised AFP rules out a pure seminoma.',
+      'painless lump on his right testis': 'A painless testicular mass: germ cell tumor.',
+      'partly necrotic solid mass': 'Necrosis is common in aggressive nonseminomas.',
+      'LDH and AFP are markedly raised.': 'Raised AFP excludes pure seminoma.',
     },
     a: 'Nonseminomatous germ cell tumour (yolk sac component)',
     wrong: {
@@ -737,19 +803,25 @@ export default [
       'Lymphoma': 'Older men, no AFP.',
       'Epididymitis': 'Painful.',
     },
-    x: 'Raised AFP points to a yolk sac element, so the tumour is a nonseminoma even if seminoma is present. hCG points to choriocarcinoma.',
-    hy: ['Yolk sac: AFP, Schiller-Duval bodies. Choriocarcinoma: hCG.'],
+    ow: {
+      A: 'Pure teratoma rarely raises AFP markedly.',
+      B: 'Leydig cell tumors make androgens or estrogen, not AFP.',
+      C: 'Sertoli cell tumors do not raise AFP.',
+      D: 'Testicular lymphoma affects older men.',
+    },
+    x: 'Pure seminoma never raises AFP. A raised AFP means a nonseminomatous germ cell tumor component, such as yolk sac tumor or embryonal carcinoma (often mixed). Nonseminomas are more aggressive, often necrotic and hemorrhagic. LDH reflects tumor burden. Treatment starts with radical inguinal orchiectomy.',
+    hy: ['Raised AFP: nonseminomatous germ cell tumor.', 'Pure seminoma: AFP never raised.', 'Yolk sac tumor: AFP, Schiller-Duval bodies.', 'Choriocarcinoma: hCG.'],
   },
   {
     id: 'uwc_ob199', src: 'OB-199', chapter: 'uwc-rp-testis', tag: 'hCG-secreting tumour',
-    ask: 'Tumour product?',
-    s: 'A young man has **weight loss**, a **fast heart rate** and a **mild goitre** with **low TSH**. He also has a **painless, enlarged testis**.',
+    ask: 'Raised levels of which substance would explain his symptoms?',
+    s: 'A 29-year-old man has **4 weeks of sweating, heat intolerance, insomnia and weight loss**, with a **painless enlarged right testis**. He is tachycardic with a **mildly enlarged thyroid**. **T4 and T3 are raised**, and ultrasound shows a **hypoechoic right testicular mass**.',
     w: {
-      'weight loss': 'A sign of excess thyroid hormone.',
-      'fast heart rate': 'Excess thyroid hormone raises heart rate.',
-      'mild goitre': 'The thyroid is being stimulated.',
-      'low TSH': 'Something other than TSH is stimulating the thyroid.',
-      'painless, enlarged testis': 'A testicular tumour that secretes a hormone.',
+      '4 weeks of sweating, heat intolerance, insomnia and weight loss': 'Weeks of classic hyperthyroid symptoms.',
+      'painless enlarged right testis': 'A painless testicular mass is a germ cell tumor until proven otherwise.',
+      'mildly enlarged thyroid': 'The thyroid is being stimulated from outside.',
+      'T4 and T3 are raised': 'Hyperthyroidism driven by a TSH-like hormone.',
+      'hypoechoic right testicular mass': 'A testicular tumor, here making hCG.',
     },
     a: 'Human chorionic gonadotropin',
     wrong: {
@@ -758,17 +830,24 @@ export default [
       'TSH': 'TSH is low.',
       'Calcitonin': 'Made by thyroid C cells.',
     },
-    x: 'Very high hCG from choriocarcinoma can weakly stimulate TSH receptors (shared alpha subunit, similar beta), causing hyperthyroidism. It also causes gynaecomastia.',
-    hy: ['hCG, LH, FSH and TSH share an alpha subunit.'],
+    ow: {
+      A: 'FSH does not stimulate the thyroid.',
+      B: 'AFP marks yolk sac tumors but has no thyroid effect.',
+      C: 'LDH reflects tumor bulk, not hormone action.',
+      E: 'Placental alkaline phosphatase marks seminoma without hormone effects.',
+    },
+    x: 'Choriocarcinoma and some mixed germ cell tumors secrete very large amounts of hCG. hCG shares an alpha subunit with TSH and, at high levels, stimulates TSH receptors, causing hyperthyroidism. It also stimulates LH receptors, raising estrogen and causing gynecomastia.',
+    hy: ['hCG-secreting tumor: hyperthyroidism (TSH-like action).', 'hCG shares an alpha subunit with LH, FSH, TSH.', 'Very high hCG: choriocarcinoma.', 'Testicular tumor gynecomastia: hCG.'],
   },
   {
     id: 'uwc_ob204', src: 'OB-204', chapter: 'uwc-rp-testis', tag: 'Epididymitis',
-    ask: 'Risk factor?',
-    s: 'An 18-year-old has **tenderness at the back of the testis**. The **cremasteric reflex is present**, and **urine shows white cells**.',
+    ask: 'Which factor most likely contributed to his condition?',
+    s: 'An 18-year-old man has **2 days of constant right testicular pain** worse with movement. Tenderness is **limited to the back and top of the testis**, the **cremasteric reflex is intact**, and urine shows **many white cells but no bacteria**.',
     w: {
-      'tenderness at the back of the testis': 'The epididymis lies behind the testis.',
-      'cremasteric reflex is present': 'This makes torsion much less likely.',
-      'urine shows white cells': 'An ascending infection from the urethra.',
+      '2 days of constant right testicular pain': 'Gradual onset suggests epididymitis rather than torsion.',
+      'limited to the back and top of the testis': 'The epididymis sits along the back of the testis.',
+      'cremasteric reflex is intact': 'An intact reflex argues against torsion.',
+      'many white cells but no bacteria': 'Sterile pyuria: chlamydia or gonorrhea.',
     },
     a: 'Unprotected sex',
     wrong: {
@@ -777,8 +856,14 @@ export default [
       'Cryptorchidism': 'Not a risk for epididymitis.',
       'BPH': 'A risk in older men.',
     },
-    x: 'In young men, epididymitis is usually from Chlamydia or gonorrhoea. Treat with ceftriaxone plus doxycycline and treat partners.',
-    hy: ['Epididymitis under 35: STI; over 35: E. coli.'],
+    ow: {
+      B: 'Missed mumps vaccine causes orchitis with parotitis.',
+      C: 'High gonadal venous pressure causes a varicocele.',
+      D: 'Poor fixation (bell-clapper) causes torsion.',
+      E: 'Coliforms cause epididymitis in older men or with anal sex.',
+    },
+    x: 'In sexually active men under 35, epididymitis is usually caused by Chlamydia trachomatis or Neisseria gonorrhoeae spreading from the urethra. It causes gradual posterior testicular pain and swelling with pyuria (sterile on routine culture). Treat with ceftriaxone plus doxycycline.',
+    hy: ['Epididymitis under 35: chlamydia, gonorrhea.', 'Epididymitis over 35: E coli.', 'Epididymitis: Prehn sign positive, reflex intact.', 'Treatment: ceftriaxone plus doxycycline.'],
   },
   {
     id: 'uwc_ob195', src: 'OB-195', chapter: 'uwc-rp-testis', tag: 'Blood-testis barrier',

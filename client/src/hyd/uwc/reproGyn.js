@@ -1,8 +1,8 @@
 /**
- * UW Concise · Reproductive — cervix and genital infections, sexual health,
- * the cycle, fertility and contraception, and pelvic anatomy. Original
- * short cases on the concepts of the UW reproductive questions (src = OB
- * id). Format: see ./nephro.js. All wording is original.
+ * UW Concise · Reproductive: cervix and genital infections, sexual health,
+ * the cycle, fertility and contraception, and pelvic anatomy.
+ * Each case is a shorter version of its MW Original question (src = OB id),
+ * same facts. Format and rules: see ./repro.js and ./nephro.js.
  */
 export default [
   // ── Cervix and genital infections ───────────────────────────────────────
@@ -565,13 +565,13 @@ export default [
   },
   {
     id: 'uwc_ob207', src: 'OB-207', chapter: 'uwc-rp-sex', tag: 'Sickle cell priapism',
-    ask: 'Mechanism?',
-    s: 'A man with **sickle cell disease** has a **rigid shaft** with a **soft glans**. Cavernosal blood is **dark and acidic**.',
+    ask: 'What is the most likely cause of his condition?',
+    s: 'A 22-year-old man with **sickle cell disease** has a **painful erection for 6 hours**. The **shaft is rigid but the glans is soft**. Corporal blood is **dark, acidotic and hypoxic with high CO2**.',
     w: {
-      'sickle cell disease': 'Sickled cells block small vessels.',
-      'rigid shaft': 'The corpora cavernosa are engorged.',
-      'soft glans': 'The corpus spongiosum is spared.',
-      'dark and acidic': 'Deoxygenated, stagnant blood: ischaemic priapism.',
+      'sickle cell disease': 'Sickled cells block venous outflow from the corpora.',
+      'painful erection for 6 hours': 'A prolonged painful erection is ischemic priapism.',
+      'shaft is rigid but the glans is soft': 'Only the corpora cavernosa are engorged.',
+      'dark, acidotic and hypoxic with high CO2': 'Trapped blood confirms the ischemic (low-flow) type.',
     },
     a: 'Sickled cells blocking venous outflow',
     wrong: {
@@ -580,8 +580,14 @@ export default [
       'Peyronie plaque': 'Causes curvature, not priapism.',
       'Spinal cord injury': 'Causes reflex erections.',
     },
-    x: 'Sickled red cells clog the venous drainage of the corpora, trapping deoxygenated blood (low-flow ischaemic priapism). It is painful and can cause permanent ED.',
-    hy: ['Ischaemic priapism: dark, acidic blood, painful; non-ischaemic: bright red, painless.'],
+    ow: {
+      A: 'More arterial flow causes painless, high-flow priapism with bright blood.',
+      B: 'Tunica fibrosis is Peyronie disease.',
+      C: 'Loss of parasympathetic activity causes erectile dysfunction.',
+      E: 'Sympathetic activity ends erections.',
+    },
+    x: 'Ischemic (low-flow) priapism results from impaired venous outflow, so deoxygenated blood is trapped in the corpora cavernosa, causing pain, acidosis and eventual fibrosis. Sickle cell disease is the most common cause in young men. High-flow priapism, from arterial injury, is painless with bright red blood.',
+    hy: ['Ischemic priapism: impaired venous outflow, dark hypoxic blood.', 'Most common cause in young men: sickle cell disease.', 'High-flow priapism: arterial fistula after trauma.', 'Treatment: aspiration, phenylephrine.'],
   },
   {
     id: 'uwc_ob178', src: 'OB-178', chapter: 'uwc-rp-sex', tag: 'Vasectomy',

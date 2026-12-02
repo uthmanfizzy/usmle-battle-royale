@@ -1,11 +1,12 @@
 /**
  * UW Concise · Reproductive.
  *
- * Short, original cases on the concepts the UW Original reproductive
- * questions test, for a faster revision pass. Nothing is copied from UWorld:
- * each case is written fresh around the concept in our own Buzz Fun
- * reproductive card (server/buzzfun/uworld/reproductive.js), whose OB id it
- * keeps as `src`. Case format: see ./nephro.js.
+ * A shorter version of each MW Original reproductive question (its OB id is
+ * `src`), same rules as the other converted systems: facts as the original
+ * gives them, filler cut, lab values in `labs` (not the stem), a why-not note
+ * for every MW Original choice in `ow` (by letter), a plain explanation `x`,
+ * and four recall-style `hy` points ('Prompt: answer.').
+ * Case format: see ./nephro.js.
  *
  * Run tools/uwc-check.mjs after editing.
  */

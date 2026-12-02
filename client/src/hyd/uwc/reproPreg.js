@@ -1,8 +1,8 @@
 /**
- * UW Concise · Reproductive — pregnancy complications, pregnancy
- * physiology, and teratogens, screening and the newborn. Original short
- * cases on the concepts of the UW reproductive questions (src = OB id).
- * Format: see ./nephro.js. All wording is original.
+ * UW Concise · Reproductive: pregnancy complications, pregnancy physiology,
+ * and teratogens, screening and the newborn.
+ * Each case is a shorter version of its MW Original question (src = OB id),
+ * same facts. Format and rules: see ./repro.js and ./nephro.js.
  */
 export default [
   // ── Pregnancy complications ─────────────────────────────────────────────
