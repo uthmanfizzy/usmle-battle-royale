@@ -410,6 +410,7 @@ function startSequencer(gainNode, bpm, withDrums) {
 let bgInterval = null;
 
 export function startBgMusic() {
+  if (psyTheme) return startPsychosisMusic();
   stopGameMusic();
   stopBgMusic();
   if (muted) return;
@@ -431,6 +432,7 @@ export function stopBgMusic() {
 }
 
 export function startGameMusic() {
+  if (psyTheme) return startPsychosisMusic();
   stopBgMusic();
   stopGameMusic();
   if (muted) return;
@@ -560,6 +562,7 @@ function buzzBee(c, dest, t) {
 }
 
 export function startBuzzMusic() {
+  stopPsychosisMusic();
   stopBgMusic();
   stopGameMusic();
   if (muted) return;
@@ -683,6 +686,7 @@ export function stopMedathonMusic() {
 }
 
 export function stopGameMusic() {
+  if (!psyTheme) stopPsychosisMusic();
   gameNodes.forEach(({ interval, osc, lfo }) => {
     if (interval) clearInterval(interval);
     try { if (osc) osc.stop(); } catch (_) {}
@@ -1190,4 +1194,303 @@ export function playScanFanfare(won = false) {
     smTone(c, out(), f, t + d, 0.5, 0.1, 'triangle');
     smTone(c, out(), f / 2, t + d, 0.5, 0.05, 'sine');
   }
+}
+
+// ── Psychosis theme — "Neon Ward" ──────────────────────────────────────────
+// A darksynth / cyberpunk loop for the Psychosis online mode (mode id
+// system_sprint): four-on-the-floor kick, a rolling 16th-note saw bass that
+// the kick pumps, a delayed square arpeggio, a detuned pad and a lead that
+// comes in on the second half of later loops. F minor, i-VI-III-VII, 112 BPM,
+// 16 bars.
+//
+// It plays on the mode's home page, in its lobby and through the match.
+// While the theme is switched on (setPsychosisTheme), startBgMusic and
+// startGameMusic hand over to it, so the app's own lobby/game cues keep
+// working without restarting the track. Unlike the older themes it keeps
+// running while muted (the master gain is zero then), so unmuting brings the
+// music straight back.
+const PSY_BPM = 112;
+const PSY_GAIN = 0.11;
+// Roots per bar (MIDI): Fm Fm Db Db Ab Ab Eb Eb, twice.
+const PSY_ROOTS = [41, 41, 37, 37, 44, 44, 39, 39, 41, 41, 37, 37, 44, 44, 39, 39];
+const PSY_MINOR = { 41: true, 37: false, 44: false, 39: false };
+// Lead, one entry per 8th note across 8 bars, MIDI or null (F minor).
+const PSY_LEAD = [
+  77, null, null, 80, null, 79, 77, null,   75, null, 77, null, null, null, null, null,
+  73, null, null, 77, null, 80, 82, null,   80, null, 77, null, null, null, null, null,
+  80, null, null, 84, null, 82, 80, null,   79, null, 80, null, 75, null, null, null,
+  75, null, 77, 79, null, 82, 79, null,     77, null, null, null, null, null, null, null,
+];
+let psyTheme = false;
+let psyGain = null;      // the track's bus
+let psyDelay = null;
+let psyInterval = null;
+let psyNoise = null;
+
+const psyFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+function psyNoiseBuf(c) {
+  if (psyNoise && psyNoise.sampleRate === c.sampleRate) return psyNoise;
+  const len = Math.floor(c.sampleRate * 1.2);
+  const b = c.createBuffer(1, len, c.sampleRate);
+  const d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  psyNoise = b;
+  return b;
+}
+
+function psyHit(c, dest, t, { type = 'bandpass', freq, q = 1, peak, len }) {
+  const src = c.createBufferSource();
+  src.buffer = psyNoiseBuf(c);
+  const f = c.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  const g = c.createGain();
+  g.gain.setValueAtTime(peak, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  src.connect(f).connect(g).connect(dest);
+  src.start(t, Math.random() * 0.8);
+  src.stop(t + len + 0.02);
+}
+
+function psyKick(c, dest, t) {
+  const o = c.createOscillator();
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.95, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+  o.connect(g).connect(dest);
+  o.start(t); o.stop(t + 0.3);
+  // A click on top so it cuts through on laptop speakers.
+  psyHit(c, dest, t, { type: 'highpass', freq: 3000, q: 0.7, peak: 0.12, len: 0.012 });
+}
+
+function psySnare(c, dest, t) {
+  psyHit(c, dest, t, { freq: 1900, q: 0.6, peak: 0.42, len: 0.2 });
+  const o = c.createOscillator();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(240, t);
+  o.frequency.exponentialRampToValueAtTime(150, t + 0.08);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.3, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  o.connect(g).connect(dest);
+  o.start(t); o.stop(t + 0.14);
+}
+
+function psyBass(c, dest, t, freq, len, bright) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.34, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.Q.value = 7;
+  lp.frequency.setValueAtTime(bright, t);
+  lp.frequency.exponentialRampToValueAtTime(140, t + len);
+  for (const det of [-7, 7]) {
+    const o = c.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.value = freq;
+    o.detune.value = det;
+    o.connect(lp);
+    o.start(t); o.stop(t + len + 0.02);
+  }
+  lp.connect(g).connect(dest);
+}
+
+function psyArp(c, dest, t, freq) {
+  const o = c.createOscillator();
+  o.type = 'square';
+  o.frequency.value = freq;
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.setValueAtTime(4200, t);
+  lp.frequency.exponentialRampToValueAtTime(900, t + 0.12);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.055, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+  o.connect(lp).connect(g);
+  g.connect(dest);
+  if (psyDelay) g.connect(psyDelay);
+  o.start(t); o.stop(t + 0.16);
+}
+
+function psyPad(c, dest, t, root, minor, len) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(0.045, t + 0.6);
+  g.gain.setValueAtTime(0.045, t + len - 0.5);
+  g.gain.linearRampToValueAtTime(0.0001, t + len);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.setValueAtTime(700, t);
+  lp.frequency.linearRampToValueAtTime(1600, t + len * 0.6);
+  lp.frequency.linearRampToValueAtTime(800, t + len);
+  for (const n of [root + 12, root + 12 + (minor ? 3 : 4), root + 19, root + 24]) {
+    for (const det of [-11, 9]) {
+      const o = c.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = psyFreq(n);
+      o.detune.value = det;
+      o.connect(lp);
+      o.start(t); o.stop(t + len + 0.05);
+    }
+  }
+  lp.connect(g).connect(dest);
+}
+
+function psyLead(c, dest, t, freq, len) {
+  const o = c.createOscillator();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(freq * 0.985, t);
+  o.frequency.exponentialRampToValueAtTime(freq, t + 0.05);
+  const vib = c.createOscillator();
+  vib.frequency.value = 5.5;
+  const vg = c.createGain();
+  vg.gain.setValueAtTime(0, t);
+  vg.gain.linearRampToValueAtTime(freq * 0.012, t + len);
+  vib.connect(vg).connect(o.frequency);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 2600;
+  lp.Q.value = 3;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+  g.gain.setValueAtTime(0.07, t + len * 0.7);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(lp).connect(g);
+  g.connect(dest);
+  if (psyDelay) g.connect(psyDelay);
+  o.start(t); vib.start(t);
+  o.stop(t + len + 0.05); vib.stop(t + len + 0.05);
+}
+
+function psyRiser(c, dest, t, len) {
+  const src = c.createBufferSource();
+  src.buffer = psyNoiseBuf(c);
+  src.loop = true;
+  const f = c.createBiquadFilter();
+  f.type = 'bandpass';
+  f.Q.value = 1.5;
+  f.frequency.setValueAtTime(400, t);
+  f.frequency.exponentialRampToValueAtTime(7000, t + len);
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.12, t + len);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len + 0.05);
+  src.connect(f).connect(g).connect(dest);
+  src.start(t); src.stop(t + len + 0.1);
+}
+
+/** Turn the Psychosis theme on or off for the lobby/game music cues. */
+export function setPsychosisTheme(on) {
+  psyTheme = Boolean(on);
+  if (!psyTheme) stopPsychosisMusic();
+}
+export function isPsychosisTheme() { return psyTheme; }
+
+export function startPsychosisMusic() {
+  if (psyInterval) return;            // already playing: never restart mid-bar
+  // Anything else that was playing gives way.
+  if (bgInterval) { clearInterval(bgInterval); bgInterval = null; }
+  bgNodes.forEach(({ osc, lfo }) => { try { osc.stop(); } catch (_) {} try { lfo.stop(); } catch (_) {} });
+  bgNodes = [];
+  if (bgGain) { bgGain.disconnect(); bgGain = null; }
+  gameNodes.forEach(({ interval, osc, lfo }) => { if (interval) clearInterval(interval); try { if (osc) osc.stop(); } catch (_) {} try { if (lfo) lfo.stop(); } catch (_) {} });
+  gameNodes = [];
+  if (gameGain) { gameGain.disconnect(); gameGain = null; }
+  stopMedathonMusic();
+
+  let c;
+  try { c = getCtx(); } catch { return; }
+  const bus = c.createGain();
+  bus.gain.value = PSY_GAIN;
+  bus.connect(out());
+  psyGain = bus;
+  // Sidechain-style pump: pad, bass and arp go through this, which dips on every kick.
+  const duck = c.createGain();
+  duck.connect(bus);
+  // Feedback delay for the arp and lead (dotted eighth).
+  const dl = c.createDelay(1);
+  dl.delayTime.value = (60 / PSY_BPM) * 0.75;
+  const fb = c.createGain();
+  fb.gain.value = 0.32;
+  const dlf = c.createBiquadFilter();
+  dlf.type = 'lowpass';
+  dlf.frequency.value = 2400;
+  dl.connect(dlf);
+  dlf.connect(fb);
+  fb.connect(dl);
+  dlf.connect(duck);
+  psyDelay = dl;
+
+  const sixteenth = 60 / PSY_BPM / 4;
+  let step = 0;                        // 16 per bar, 256 per loop
+  let loop = 0;
+  let next = c.currentTime + 0.12;
+  const tick = () => {
+    if (psyGain !== bus) return;
+    while (next < c.currentTime + 0.2) {
+      const s = step % 256;
+      const bar = Math.floor(s / 16);
+      const inBar = s % 16;
+      const root = PSY_ROOTS[bar];
+      const minor = PSY_MINOR[root];
+      const intro = loop === 0 && bar < 2;   // first two bars: no drums, filter opening
+      if (inBar % 4 === 0) {
+        duck.gain.cancelScheduledValues(next);
+        duck.gain.setValueAtTime(0.35, next);
+        duck.gain.linearRampToValueAtTime(1, next + sixteenth * 3);
+      }
+      if (!intro) {
+        if (inBar % 4 === 0) psyKick(c, bus, next);
+        if (inBar === 4 || inBar === 12) psySnare(c, bus, next);
+        if (inBar % 2 === 1) psyHit(c, bus, next, { type: 'highpass', freq: 8000, q: 0.5, peak: 0.06, len: 0.03 });
+        if (inBar % 4 === 2) psyHit(c, bus, next, { type: 'highpass', freq: 7000, q: 0.5, peak: 0.09, len: 0.16 });
+      }
+      // Rolling bass: off-beat 16ths (the kick owns the downbeats), octave jump on the last.
+      if (inBar % 4 !== 0) {
+        const oct = inBar % 4 === 3 ? 12 : 0;
+        const bright = 500 + 1500 * ((bar % 8) / 7) * (intro ? 0.3 : 1);
+        psyBass(c, duck, next, psyFreq(root - 12 + oct), sixteenth * 0.95, bright);
+      }
+      // Arp: chord tones in 16ths, two octaves up.
+      const tones = [0, minor ? 3 : 4, 7, 12, 7, minor ? 3 : 4, 12, 15];
+      if (!intro || inBar >= 8) psyArp(c, duck, next, psyFreq(root + 24 + tones[inBar % 8]));
+      // Pad, a new chord every two bars.
+      if (inBar === 0 && bar % 2 === 0) psyPad(c, duck, next, root, minor, sixteenth * 32);
+      // Lead over the second half, from the second time round.
+      if (inBar % 2 === 0 && bar >= 8 && loop >= 1) {
+        const note = PSY_LEAD[(bar - 8) * 8 + inBar / 2];
+        if (note) psyLead(c, bus, next, psyFreq(note), sixteenth * 3.6);
+      }
+      // A riser into the top of each 8-bar phrase.
+      if (bar % 8 === 7 && inBar === 0) psyRiser(c, bus, next, sixteenth * 16);
+      next += sixteenth;
+      step += 1;
+      if (step % 256 === 0) loop += 1;
+    }
+  };
+  tick();
+  psyInterval = setInterval(tick, 25);
+}
+
+export function stopPsychosisMusic() {
+  if (psyInterval) { clearInterval(psyInterval); psyInterval = null; }
+  if (psyGain) {
+    const g = psyGain;
+    psyGain = null;
+    try {
+      const c = g.context;
+      g.gain.setValueAtTime(g.gain.value, c.currentTime);
+      g.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.25);
+      setTimeout(() => { try { g.disconnect(); } catch (_) {} }, 400);
+    } catch { try { g.disconnect(); } catch (_) {} }
+  }
+  if (psyDelay) { try { psyDelay.disconnect(); } catch (_) {} psyDelay = null; }
 }

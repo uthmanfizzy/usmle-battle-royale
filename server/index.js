@@ -793,6 +793,14 @@ const clueLadder = require('./clueladder/game')({
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
   lobbyPayload: (lobby) => lobbyPayload(lobby),
 });
+// System Sprint: rapid-fire HY questions on one system (server/systemsprint).
+// The bank is code, run its check.js.
+const systemSprint = require('./systemsprint/game')({
+  io, lobbies,
+  shuffle:      (arr) => shuffle(arr),
+  awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
+  lobbyPayload: (lobby) => lobbyPayload(lobby),
+});
 const globalLeaderboard = new Map(); // username → { wins, gamesPlayed, highScore }
 
 // ── Admin auth ─────────────────────────────────────────────────────────────────
@@ -1065,6 +1073,10 @@ function lobbyPayload(lobby) {
     // Clue Ladder: which systems, how many cases, how long a case lasts.
     clOptions:       lobby.gameMode === 'clue_ladder'
       ? clueLadder.sanitizeOptions(lobby.clOptions)
+      : null,
+    // System Sprint: which system, which exam, how many questions.
+    ssOptions:       lobby.gameMode === 'system_sprint'
+      ? systemSprint.sanitizeOptions(lobby.ssOptions)
       : null,
     players:         [...lobby.players.values()].map(p => ({
       id: p.id, username: p.username, clanTag: p.clanTag || null,
@@ -1807,7 +1819,8 @@ function startGame(lobby) {
 // Buzz Fun can be played solo; every other mode needs a second player (a
 // bot counts).
 // Clue Ladder can be played alone too: the score is your own attempt count.
-const minPlayersFor = (lobby) => (lobby.gameMode === 'buzz_fun' || lobby.gameMode === 'clue_ladder' ? 1 : 2);
+// System Sprint too: most correct answers is a score you can chase alone.
+const minPlayersFor = (lobby) => (['buzz_fun', 'clue_ladder', 'system_sprint'].includes(lobby.gameMode) ? 1 : 2);
 
 function startGameWithPool(lobby) {
   lobby.starting = false;
@@ -1821,6 +1834,7 @@ function startGameWithPool(lobby) {
   if (lobby.gameMode === 'medjinx')        return medjinx.start(lobby);
   if (lobby.gameMode === 'scan_master')    return scanMaster.start(lobby);
   if (lobby.gameMode === 'clue_ladder')    return clueLadder.start(lobby);
+  if (lobby.gameMode === 'system_sprint')  return systemSprint.start(lobby);
 
   // ── Battle Royale & Scan Master ────────────────────────────────────────────
   // Guard: Scan Master needs image questions
@@ -4249,6 +4263,8 @@ io.on('connection', (socket) => {
       return ack({ ok: false, error: 'This Scan Master room is full.' });
     if (lobby.gameMode === 'clue_ladder' && lobby.players.size >= clueLadder.MAX_PLAYERS)
       return ack({ ok: false, error: 'This Clue Ladder room is full.' });
+    if (lobby.gameMode === 'system_sprint' && lobby.players.size >= systemSprint.MAX_PLAYERS)
+      return ack({ ok: false, error: 'This System Sprint room is full.' });
 
     const taken = [...lobby.players.values()].some(
       p => p.username.toLowerCase() === name.toLowerCase()
@@ -4310,6 +4326,7 @@ io.on('connection', (socket) => {
       !(l.gameMode === 'pvp_duel' && l.players.size >= PVP_DUEL_MAX_PLAYERS) &&
       !(l.gameMode === 'medjinx' && l.players.size >= medjinx.MAX_PLAYERS) &&
       !(l.gameMode === 'clue_ladder' && l.players.size >= clueLadder.MAX_PLAYERS) &&
+      !(l.gameMode === 'system_sprint' && l.players.size >= systemSprint.MAX_PLAYERS) &&
       ![...l.players.values()].some(p => p.username.toLowerCase() === name.toLowerCase());
 
     const open = [...lobbies.values()].filter(joinable);
@@ -4325,6 +4342,12 @@ io.on('connection', (socket) => {
     // a Clue Ladder room: the player chose a ward and a clock for this game.
     if (gameMode === 'clue_ladder') {
       const rooms = open.filter(l => l.gameMode === 'clue_ladder');
+      lobby = rooms[Math.floor(Math.random() * rooms.length)];
+    }
+    // System Sprint's quick join comes from its own page: a random open
+    // sprint room, or a fresh one. Never another mode's room.
+    if (gameMode === 'system_sprint') {
+      const rooms = open.filter(l => l.gameMode === 'system_sprint');
       lobby = rooms[Math.floor(Math.random() * rooms.length)];
     }
 
@@ -4343,7 +4366,7 @@ io.on('connection', (socket) => {
     // ranked match. The host presses Start now, so an open duel is just
     // another room with someone waiting in it, and the player who lands there
     // sees the duel's settings and can leave before a single question.
-    if (!lobby && gameMode !== 'clue_ladder') lobby = open.sort(byFullest)[0];
+    if (!lobby && gameMode !== 'clue_ladder' && gameMode !== 'system_sprint') lobby = open.sort(byFullest)[0];
 
     if (lobby) {
       lobby.players.set(socket.id, {
@@ -4569,6 +4592,8 @@ io.on('connection', (socket) => {
   scanMaster.attach(socket);
   // set_cl_options, cl_guess, cl_pass, cl_sync — see server/clueladder/game.js.
   clueLadder.attach(socket);
+  // set_ss_options, ss_answer, ss_skip, ss_sync — see server/systemsprint/game.js.
+  systemSprint.attach(socket);
 
   socket.on('start_game', () => {
     const lobby = lobbies.get(socket.lobbyId);
@@ -4825,6 +4850,7 @@ io.on('connection', (socket) => {
     medjinx.reset(lobby);
     scanMaster.reset(lobby);
     clueLadder.reset(lobby);
+    systemSprint.reset(lobby);
 
     for (const p of lobby.players.values()) {
       p.lives = gameSettings.startingLives; p.score = 0; p.alive = true;
@@ -5047,6 +5073,8 @@ io.on('connection', (socket) => {
       scanMaster.onLeave(lobby, socket.id);
     } else if (lobby.status === 'clue_ladder') {
       clueLadder.onLeave(lobby, socket.id);
+    } else if (lobby.status === 'system_sprint') {
+      systemSprint.onLeave(lobby, socket.id);
     } else if (lobby.status === 'trivia_question') {
       if (lobby.players.size <= 1) {
         endTriviaPursuit(lobby, [...lobby.players.keys()][0]);
@@ -5073,6 +5101,33 @@ io.on('connection', (socket) => {
 // Clue Ladder's systems, case counts and the lobby choices.
 app.get('/api/clue-ladder/catalog', rateLimit(60, 60000), (req, res) => {
   res.json(clueLadder.catalog());
+});
+
+// System Sprint's systems, with question counts per exam focus.
+app.get('/api/system-sprint/catalog', rateLimit(60, 60000), (req, res) => {
+  res.json(systemSprint.catalog());
+});
+
+/**
+ * The System Sprint home page's live strip: players connected, sprint rooms
+ * open to join (with their settings, so the page can show them) and how many
+ * sprints are running right now.
+ */
+app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
+  const mine = [...lobbies.values()].filter(l => l.gameMode === 'system_sprint');
+  const rooms = mine
+    .filter(l => l.status === 'waiting' && l.openToQuickJoin !== false && l.players.size >= 1
+      && l.players.size < systemSprint.MAX_PLAYERS)
+    .slice(0, 8)
+    .map(l => {
+      const o = systemSprint.sanitizeOptions(l.ssOptions);
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count };
+    });
+  res.json({
+    online: io.engine.clientsCount,
+    rooms,
+    racing: mine.filter(l => l.status === 'system_sprint').length,
+  });
 });
 
 app.get('/api/medjinx/catalog', rateLimit(60, 60000), (req, res) => {
@@ -10936,6 +10991,7 @@ const LB_MODES = {
   medjinx:     { by: 'wins' },
   clue_ladder: { by: 'correct' },
   scan_master: { by: 'correct' },
+  system_sprint: { by: 'correct' },
 };
 
 app.get('/api/leaderboard/mode/:mode', optionalAuth, async (req, res) => {

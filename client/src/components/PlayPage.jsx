@@ -12,6 +12,9 @@ import ScanMasterLobby from './ScanMasterLobby';
 import BuzzFunLobby from './BuzzFunLobby';
 import ScanMasterHome from './ScanMasterHome';
 import ClueLadderHome, { ClueLadderLobby } from './ClueLadderHome';
+import SystemSprintHome from './SystemSprintHome';
+import { SystemSprintLobby, sendSeen } from './SystemSprint';
+import * as audio from '../audio';
 
 // Where a duel can draw its questions from. The ids are game_modes tags and
 // are whitelisted server-side — this list is the menu, not the authority.
@@ -87,6 +90,20 @@ const GAME_MODES = [
     tagline: 'Vague to obvious',
     facts: ['Six clues a case', 'Wrong guess = next clue', 'Fewest attempts wins'],
     longDescription: 'Each case opens with a brief, vague history. Guess the diagnosis — every wrong guess unlocks a sharper clue. Whoever names it in the fewest attempts wins. Reproductive, Hematology, Gastrointestinal, Endocrine and Immunology, every disease in First Aid, with a study note after each case.',
+    supportsSolo: false,
+  },
+  {
+    // Rapid-fire HY questions on one system, own bank (server/systemsprint)
+    // and own lobby settings (SystemSprintLobby): system, exam focus, length.
+    id: 'system_sprint',
+    name: 'PSYCHOSIS',
+    icon: '🌀',
+    shortDesc: 'Rapid-fire HY questions in a neon cyber ward',
+    meta: 'Solo or 2–20 players',
+    accent: '255, 63, 216',
+    tagline: 'No skips. No mercy.',
+    facts: ['20 s a question', 'Step 1 · Step 2 CK · Both', 'Skip what you did today'],
+    longDescription: 'Pick a system and race through rapid-fire high-yield questions on every part of it. Tailor the run to Step 1, Step 2 CK, or the questions both exams ask, and leave out questions you already did today or since a date you choose. Twenty seconds a question with no skipping: the answer shows when everyone has locked in or the clock runs out. Most correct answers wins. Psychiatry is open now.',
     supportsSolo: false,
   },
   {
@@ -185,6 +202,7 @@ export default function PlayPage({
   medjinxOptions, onMedjinxOptions,
   scanOptions, onScanOptions,
   clOptions, onClOptions,
+  ssOptions, onSsOptions,
   onStartGame, onAddBot, onRemoveBot, onToggleQuickJoin, onLeaveLobby,
   initialMode
 }) {
@@ -298,6 +316,41 @@ export default function PlayPage({
     if (clPending) setClPending(null);
     return undefined;
   }, [clPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // System Sprint's front door works the same way: quick join is a random
+  // open sprint room (or a new one), and the track / exam / length picked on
+  // the page are applied once the player is the host (ssPending).
+  const [ssHome, setSsHome] = useState(false);
+  const [ssPending, setSsPending] = useState(null);
+  const [ssBusy, setSsBusy] = useState(false);
+  const ssGo = (action, opts, extra = {}) => {
+    if (onClearError) onClearError();
+    setSelectedMode('system_sprint');
+    setSsPending(action === 'create' || action === 'find' ? opts || null : null);
+    setSsBusy(true);
+    onModeSelect({ mode: 'system_sprint', action, squadSize, fillTeam, exam: selectedExam, step: selectedStep, ...extra });
+  };
+  useEffect(() => {
+    if (error) { setSsPending(null); setSsBusy(false); return undefined; }
+    if (!lobbyId || lobbyGameMode !== 'system_sprint') return undefined;
+    setSsBusy(false);
+    // isHost can land a beat after the lobby itself, so keep the picks until
+    // it does; someone who quick-joined another room just never uses them.
+    if (ssPending && isHost) { onSsOptions?.(ssPending); setSsPending(null); }
+    return undefined;
+  }, [ssPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Psychosis has its own darksynth track: on from its front door through
+  // the lobby (App keeps it going into the match), back to the usual music
+  // once the player leaves both.
+  const inPsychosis = ssHome || (!!lobbyId && lobbyGameMode === 'system_sprint');
+  useEffect(() => {
+    if (inPsychosis) { audio.setPsychosisTheme(true); audio.startPsychosisMusic(); }
+    else if (audio.isPsychosisTheme()) { audio.setPsychosisTheme(false); audio.stopPsychosisMusic(); audio.startBgMusic(); }
+  }, [inPsychosis]);
+  // The server leaves out questions this browser has seen, so it needs the
+  // list as soon as the player is in a Psychosis room.
+  useEffect(() => {
+    if (lobbyId && lobbyGameMode === 'system_sprint') sendSeen(username);
+  }, [lobbyId, lobbyGameMode, username]);
   const [joinError, setJoinError] = useState('');
 
   // The lobby overlay titles itself from the lobby's OWN mode, not whatever is
@@ -417,7 +470,7 @@ export default function PlayPage({
   const isBuzz = lobbyGameMode === 'buzz_fun';
   // Buzz Fun can be played alone; every other mode needs a second player.
   // Buzz Fun and Clue Ladder can be played alone (the server agrees: minPlayersFor).
-  const minPlayers = isBuzz || lobbyGameMode === 'clue_ladder' ? 1 : 2;
+  const minPlayers = isBuzz || lobbyGameMode === 'clue_ladder' || lobbyGameMode === 'system_sprint' ? 1 : 2;
   // Topics picked, in order, as "subject::Topic" keys.
   const buzzTopics = Array.isArray(duelOptions?.topics) ? duelOptions.topics : [];
   const playerCount = lobbyPlayers?.length || 1;
@@ -650,6 +703,7 @@ export default function PlayPage({
                       if (mode.id === 'medjinx') setJinxHome(true);
                       if (mode.id === 'scan_master') setScanHome(true);
                       if (mode.id === 'clue_ladder') setClHome(true);
+                      if (mode.id === 'system_sprint') setSsHome(true);
                     }}
                     aria-pressed={active}
                     disabled={!isEnabled}
@@ -784,6 +838,20 @@ export default function PlayPage({
         document.body,
       )}
 
+      {/* ── The System Sprint front door. ── */}
+      {ssHome && createPortal(
+        <SystemSprintHome
+          username={username}
+          error={lobbyId ? '' : error}
+          busy={ssBusy}
+          onBack={() => { setSsHome(false); setSsBusy(false); if (onClearError) onClearError(); }}
+          onCreate={(opts) => ssGo('create', opts)}
+          onJoin={(code) => ssGo('join', null, { lobbyCode: code })}
+          onQuickPlay={(opts) => ssGo('find', opts)}
+        />,
+        document.body,
+      )}
+
       {scanHome && createPortal(
         <ScanMasterHome
           username={username}
@@ -843,8 +911,15 @@ export default function PlayPage({
       {/* ── LOBBY OVERLAY — shows when a lobby is active ───────────────────── */}
       {/* When the MedJinx home page is up it sits on the body, outside this
           wrapper, so the lobby has to join it there to appear on top. */}
-      {lobbyId && !mmSearching && ((node) => ((jinxHome || scanHome || clHome) ? createPortal(node, document.body) : node))(
-        <div className={`lobby-overlay${lobbyGameMode === 'medjinx' ? ' lobby-overlay--mjx' : ''}${lobbyGameMode === 'clue_ladder' ? ' lobby-overlay--cl' : ''}`}>
+      {lobbyId && !mmSearching && ((node) => ((jinxHome || scanHome || clHome || ssHome) ? createPortal(node, document.body) : node))(
+        <div className={`lobby-overlay${lobbyGameMode === 'medjinx' ? ' lobby-overlay--mjx' : ''}${lobbyGameMode === 'clue_ladder' ? ' lobby-overlay--cl' : ''}${lobbyGameMode === 'system_sprint' ? ' lobby-overlay--ss' : ''}`}>
+          {lobbyGameMode === 'system_sprint' && (
+            <div className="ss-lobby-bg" aria-hidden="true">
+              <span className="ss-lobby-ring" /><span className="ss-lobby-ring" /><span className="ss-lobby-ring" /><span className="ss-lobby-ring" />
+              <div className="ss-lobby-flare" />
+              <div className="ss-lobby-vignette" />
+            </div>
+          )}
           {/* MedJinx's lobby is a room in the same pixel night ward as the
               game, so the match looks the same from setup to podium. */}
           {lobbyGameMode === 'medjinx' && (
@@ -887,7 +962,7 @@ export default function PlayPage({
             {/* Players */}
             <div className="lobby-players-section">
               <p className="lobby-players-count">
-                {lobbyPlayers?.length || 1} / {['medjinx', 'scan_master', 'clue_ladder'].includes(lobbyGameMode) ? 20 : '∞'} players joined
+                {lobbyPlayers?.length || 1} / {['medjinx', 'scan_master', 'clue_ladder', 'system_sprint'].includes(lobbyGameMode) ? 20 : '∞'} players joined
               </p>
               <div className="lobby-players-list">
                 {(lobbyPlayers || [{ username: username, isHost: true }]).map((player, i) => (
@@ -916,6 +991,8 @@ export default function PlayPage({
               <ScanMasterLobby isHost={isHost} options={scanOptions} onChange={onScanOptions} />
             ) : lobbyGameMode === 'clue_ladder' ? (
               <ClueLadderLobby isHost={isHost} options={clOptions} onChange={onClOptions} />
+            ) : lobbyGameMode === 'system_sprint' ? (
+              <SystemSprintLobby isHost={isHost} options={ssOptions} onChange={onSsOptions} username={username} />
             ) : isBuzz ? (
               <BuzzFunLobby isHost={isHost} options={duelOptions} onChange={onDuelOptions} subjects={buzzSubjects} uworldSubjects={buzzUworldSubjects} />
             ) : (
@@ -1311,7 +1388,7 @@ export default function PlayPage({
                 >
                   {playerCount < minPlayers
                     ? '⏳ Waiting for players...'
-                    : lobbyGameMode === 'clue_ladder' ? (playerCount === 1 ? 'Start solo shift →' : 'Start the shift →') : isBuzz && playerCount === 1 ? '▶ Play solo' : '⚔️ Start Game!'}
+                    : lobbyGameMode === 'clue_ladder' ? (playerCount === 1 ? 'Start solo shift →' : 'Start the shift →') : lobbyGameMode === 'system_sprint' ? (playerCount === 1 ? '⚡ Play solo' : '⚡ Start Psychosis') : isBuzz && playerCount === 1 ? '▶ Play solo' : '⚔️ Start Game!'}
                 </button>
               ) : (
                 <div className="lobby-waiting-msg">

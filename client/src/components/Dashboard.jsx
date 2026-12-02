@@ -106,6 +106,7 @@ const GAME_MODE_ICONS = {
   buzz_fun: '🐝',
   scan_master: '🔬',
   clue_ladder: '🪜',
+  system_sprint: '🌀',
 };
 const GAME_MODE_LABELS = {
   battle_royale: 'Battle Royale',
@@ -115,6 +116,7 @@ const GAME_MODE_LABELS = {
   buzz_fun: 'Buzz Fun',
   scan_master: 'Scan Master',
   clue_ladder: 'Clue Ladder',
+  system_sprint: 'Psychosis',
 };
 
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
