@@ -151,11 +151,10 @@ export default [
   },
   {
     id: 'uwc_ca561', src: 'CA-561', chapter: 'uwc-ca-phys', tag: 'Blood pressure in exercise',
-    ask: 'Blood pressure changes?',
-    s: 'A healthy woman **runs** until her **heart rate is 90% of maximum**.',
+    ask: 'How do her blood pressures change?',
+    s: 'A healthy 24-year-old woman runs on a treadmill **until her heart rate is 90% of maximum**.',
     w: {
-      'runs': 'Dynamic exercise with muscle vasodilation.',
-      'heart rate is 90% of maximum': 'Near-maximal effort with high output.',
+      'until her heart rate is 90% of maximum': 'Dynamic exercise raises output and lowers muscle resistance.',
     },
     cols: ['Systolic', 'Diastolic', 'Pulse pressure'],
     a: '↑ | — | ↑',
@@ -165,8 +164,14 @@ export default [
       '— | ↑ | ↓': 'Not the exercise pattern.',
       '↑ | ↓ | ↓': 'Pulse pressure widens.',
     },
-    x: 'Higher stroke volume and ejection speed raise systolic pressure; falling resistance keeps diastolic pressure stable or lower, so pulse pressure widens.',
-    hy: ['Isometric exercise (lifting) raises both systolic and diastolic pressure.'],
+    ow: {
+      A: 'Systolic pressure rises with exercise.',
+      C: 'Diastolic pressure stays about the same.',
+      D: 'Systolic pressure rises.',
+      E: 'Diastolic pressure stays about the same.',
+    },
+    x: 'During dynamic exercise, cardiac output and stroke volume rise, so systolic pressure rises. Muscle arterioles dilate, lowering systemic vascular resistance, so diastolic pressure stays the same or falls slightly. Pulse pressure therefore widens. Isometric exercise raises both pressures.',
+    hy: ['Dynamic exercise: systolic up, diastolic unchanged, wider pulse pressure.', 'Exercise SVR: falls.', 'Isometric exercise: both pressures rise.', 'Exercise cardiac output: rises up to 4-5 fold.'],
   },
   {
     id: 'uwc_ca009', src: 'CA-009', chapter: 'uwc-ca-phys', tag: 'Athlete heart',
@@ -578,11 +583,12 @@ export default [
   },
   {
     id: 'uwc_ca597', src: 'CA-597', chapter: 'uwc-ca-phys', tag: 'Wedge pressure',
-    ask: 'What does the reading reflect?',
-    s: 'A **Swan-Ganz catheter balloon** is inflated to **block a small pulmonary artery branch**.',
+    ask: 'This reading most closely reflects which pressure?',
+    s: 'A 56-year-old woman with **systemic sclerosis** has exertional dyspnea and a **loud S2**. A **balloon-tipped catheter occludes a pulmonary artery branch** and measures the pressure beyond it.',
     w: {
-      'Swan-Ganz catheter balloon': 'Measures pressures in the right heart and lungs.',
-      'block a small pulmonary artery branch': 'A still column of blood links to the veins beyond.',
+      'systemic sclerosis': 'Scleroderma causes pulmonary arterial hypertension.',
+      'loud S2': 'A loud P2 from pulmonary hypertension.',
+      'balloon-tipped catheter occludes a pulmonary artery branch': 'Pulmonary capillary wedge pressure.',
     },
     a: 'Left atrial pressure',
     wrong: {
@@ -591,8 +597,16 @@ export default [
       'Left ventricular systolic pressure': 'Not measured this way.',
       'Aortic pressure': 'Not measured this way.',
     },
-    x: 'With flow stopped, the catheter senses pressure through the capillaries and veins to the left atrium. Wedge pressure estimates LA pressure and LV end-diastolic pressure.',
-    hy: ['Wedge high: left heart failure, mitral stenosis. Low: hypovolaemia.'],
+    ow: {
+      A: 'RV systolic pressure is measured in the right ventricle.',
+      B: 'Airway pressure is measured in the ventilator circuit.',
+      C: 'Pulse pressure is systolic minus diastolic.',
+      D: 'Right atrial pressure is measured in the right atrium.',
+      E: 'Intrapleural pressure is estimated with an esophageal balloon.',
+      F: 'Mean arterial pressure is measured in a systemic artery.',
+    },
+    x: 'With the balloon blocking flow, the column of blood beyond it connects to the pulmonary veins and left atrium, so the wedge pressure reflects left atrial pressure (and LVEDP if the mitral valve is normal). A normal wedge with high PA pressure separates pulmonary arterial hypertension from left heart disease.',
+    hy: ['Wedge pressure reflects: left atrial pressure.', 'PAH: high PA pressure with normal wedge.', 'Left heart failure: high wedge pressure.', 'Scleroderma lung complication: pulmonary arterial hypertension.'],
   },
 
   // ── Electrophysiology ──────────────────────────────────────────────────
@@ -692,11 +706,10 @@ export default [
   // ── Coronary flow ──────────────────────────────────────────────────────
   {
     id: 'uwc_ca618', src: 'CA-618', chapter: 'uwc-ca-phys', tag: 'Coronary flow in systole',
-    ask: 'Which tissue has this flow pattern?',
-    s: 'A blood flow curve **falls sharply during systole** and **recovers in diastole**.',
+    ask: 'Which tissue did this flow curve come from?',
+    s: 'Blood flow is studied in various tissues. One pattern (shown) has **flow falling to near zero in systole and peaking in diastole**.',
     w: {
-      'falls sharply during systole': 'Contracting muscle squeezes the vessels.',
-      'recovers in diastole': 'Flow resumes when the muscle relaxes.',
+      'flow falling to near zero in systole and peaking in diastole': 'Systolic compression of intramural vessels: left ventricular myocardium.',
     },
     a: 'Left ventricular myocardium',
     wrong: {
@@ -705,8 +718,16 @@ export default [
       'Kidney': 'Steady, high flow.',
       'Skin': 'Not squeezed in systole.',
     },
-    x: 'LV pressure during systole compresses the intramural vessels, so most LV coronary flow occurs in diastole. Tachycardia shortens diastole and reduces LV perfusion.',
-    hy: ['LV is perfused in diastole; RV in both systole and diastole.'],
+    ow: {
+      A: 'Adrenal medulla flow is steady through the cycle.',
+      B: 'Brain flow is steady through the cycle.',
+      C: 'Renal cortex flow is steady.',
+      D: 'Renal medulla flow is low but steady.',
+      E: 'RV myocardium is perfused in both systole and diastole.',
+      G: 'Subcortical flow is steady.',
+    },
+    x: 'Left ventricular contraction generates high wall pressure that compresses the intramyocardial coronary arteries, so LV flow nearly stops in systole and mostly occurs in diastole. The thin RV generates less pressure, so it is perfused in both phases. Short diastole (tachycardia) reduces LV perfusion.',
+    hy: ['LV myocardium: perfused mainly in diastole.', 'RV myocardium: perfused in systole and diastole.', 'Tachycardia reduces: LV perfusion time.', 'Subendocardium is most vulnerable to: ischemia.'],
   },
   {
     id: 'uwc_ca431', src: 'CA-431', chapter: 'uwc-ca-phys', tag: 'Tachycardia and perfusion',
@@ -761,12 +782,10 @@ export default [
   },
   {
     id: 'uwc_ca606', src: 'CA-606', chapter: 'uwc-ca-phys', tag: 'Myocardial oxygen extraction',
-    ask: 'Vein with the lowest oxygen content?',
-    s: 'At rest, **oxygen content** is compared between the **aorta** and several **veins**.',
+    ask: 'Which vessel differs most from the aorta?',
+    s: 'In a healthy man at rest, **oxygen content in the aorta is compared with several veins**.',
     w: {
-      'oxygen content': 'Reflects how much oxygen each organ extracts.',
-      'aorta': 'Fully oxygenated arterial blood.',
-      'veins': 'Drain organs with different extraction.',
+      'oxygen content in the aorta is compared with several veins': 'The largest gap is where tissue extracts the most oxygen.',
     },
     a: 'Coronary sinus',
     wrong: {
@@ -775,8 +794,15 @@ export default [
       'Jugular vein': 'Moderate extraction.',
       'Femoral vein at rest': 'Low extraction at rest.',
     },
-    x: 'The heart extracts about 75% of delivered oxygen at rest, the most of any organ, so coronary sinus blood has the lowest oxygen content.',
-    hy: ['The kidney has high flow and low extraction.'],
+    ow: {
+      A: 'Pulmonary artery blood is mixed venous blood, less extracted than coronary.',
+      B: 'The brain extracts moderately.',
+      C: 'The kidney extracts little oxygen for its high flow.',
+      E: 'Resting skeletal muscle extracts moderately.',
+      F: 'The gut extracts moderately.',
+    },
+    x: 'The heart extracts about 70-75% of the oxygen it receives even at rest, the highest of any organ, so coronary sinus blood has the lowest oxygen content. Because extraction is already near maximal, the heart can only raise oxygen supply by increasing coronary flow.',
+    hy: ['Highest resting O2 extraction: the heart (coronary sinus lowest O2).', 'Heart raises O2 supply by: increasing coronary flow.', 'Lowest O2 extraction: kidney.', 'Coronary sinus drains into: the right atrium.'],
   },
   {
     id: 'uwc_ca102', src: 'CA-102', chapter: 'uwc-ca-phys', tag: 'Coronary reserve',
@@ -870,12 +896,12 @@ export default [
   },
   {
     id: 'uwc_ca583', src: 'CA-583', chapter: 'uwc-ca-phys', tag: 'Collateral circulation',
-    ask: 'Plaque feature?',
-    s: 'A man has a **severe chronic coronary stenosis** but a **normal ejection fraction** and **no wall motion defect**.',
+    ask: 'Which plaque feature explains the lack of infarction?',
+    s: 'A 69-year-old man has **exertional chest and neck pressure**. Angiography shows **near-total LAD blockage**, but his **EF is normal with no wall motion abnormality**.',
     w: {
-      'severe chronic coronary stenosis': 'A narrowing that built up over a long time.',
-      'normal ejection fraction': 'The heart muscle is still pumping normally.',
-      'no wall motion defect': 'The territory beyond the stenosis is undamaged.',
+      'exertional chest and neck pressure': 'Stable angina from a fixed stenosis.',
+      'near-total LAD blockage': 'A severe, long-standing LAD stenosis.',
+      'EF is normal with no wall motion abnormality': 'No infarction occurred despite the severe blockage.',
     },
     a: 'Slow growth that allowed collaterals to form',
     wrong: {
@@ -884,8 +910,15 @@ export default [
       'Large lipid core': 'Prone to rupture.',
       'Sudden thrombosis': 'Causes infarction.',
     },
-    x: 'Slowly growing plaques give time for collateral vessels to develop, protecting the muscle. Unstable plaques with thin caps rupture suddenly and cause MI.',
-    hy: ['Most MIs come from plaques that were less than 50% stenotic before rupture.'],
+    ow: {
+      B: 'A thin fibrous cap makes plaques rupture and cause MI.',
+      C: 'Ostial location does not protect the myocardium.',
+      D: 'A lipid-rich core makes plaques unstable.',
+      E: 'Active inflammation makes plaques rupture.',
+      F: 'Low calcium is not what protects the muscle.',
+    },
+    x: 'A plaque that grows slowly over years gives time for collateral vessels to develop, supplying the myocardium beyond the stenosis, so no infarction occurs. Rapid occlusion from plaque rupture gives no time for collaterals, causing MI. Stable plaques tend to be fibrous with thick caps.',
+    hy: ['Slow-growing plaque: collaterals form, no infarction.', 'Sudden occlusion: no collaterals, infarction.', 'Stable plaque: thick fibrous cap, small lipid core.', 'Vulnerable plaque: thin cap, large lipid core, inflammation.'],
   },
   {
     id: 'uwc_ca158', src: 'CA-158', chapter: 'uwc-ca-anat', tag: 'Coronary dominance',
@@ -1082,12 +1115,12 @@ export default [
   },
   {
     id: 'uwc_ca574', src: 'CA-574', chapter: 'uwc-ca-anat', tag: 'Transseptal puncture',
-    ask: 'What does the catheter pass through?',
-    s: 'An **ablation catheter** goes up from the **femoral vein** to reach the **left atrium** for pulmonary vein isolation.',
+    ask: 'Which structure does the catheter pass through?',
+    s: 'A 45-year-old man has **AF ablation** via the **right femoral vein**, with the catheter **advanced to the left atrium**.',
     w: {
-      'ablation catheter': 'Burns or freezes abnormal tissue.',
-      'femoral vein': 'Leads to the right atrium via the IVC.',
-      'left atrium': 'Must be reached from the right side.',
+      'AF ablation': 'AF ablation isolates the pulmonary veins in the left atrium.',
+      'right femoral vein': 'Venous access reaches the right atrium through the IVC.',
+      'advanced to the left atrium': 'Crossing from right to left atrium needs a transseptal puncture.',
     },
     a: 'Interatrial septum (fossa ovalis)',
     wrong: {
@@ -1096,8 +1129,14 @@ export default [
       'Tricuspid valve': 'Leads to the RV.',
       'Pulmonary artery': 'Leads to the lungs.',
     },
-    x: 'From the right atrium, a needle crosses the thin fossa ovalis to reach the left atrium. The fossa is the remnant of the fetal foramen ovale.',
-    hy: ['Fossa ovalis: remnant of the foramen ovale.'],
+    ow: {
+      B: 'Crossing the tricuspid valve leads to the right ventricle.',
+      C: 'The aortic valve is reached from an artery, not a vein.',
+      D: 'The interventricular septum lies between the ventricles.',
+      E: 'The pulmonic valve leads to the pulmonary artery.',
+    },
+    x: 'From the femoral vein, a catheter travels up the IVC to the right atrium. To reach the left atrium, it crosses the interatrial septum through the fossa ovalis (transseptal puncture). AF ablation then isolates the pulmonary veins, the usual source of AF triggers.',
+    hy: ['Venous route to the left atrium: transseptal puncture at the fossa ovalis.', 'AF ablation target: pulmonary vein isolation.', 'Fossa ovalis: remnant of the foramen ovale.', 'Arterial route to the LV: retrograde across the aortic valve.'],
   },
   {
     id: 'uwc_ca644', src: 'CA-644', chapter: 'uwc-ca-anat', tag: 'Coronary sinus',
@@ -1168,13 +1207,12 @@ export default [
   },
   {
     id: 'uwc_ca560', src: 'CA-560', chapter: 'uwc-ca-anat', tag: 'Retroperitoneal bleed',
-    ask: 'Where is the blood?',
-    s: 'After **femoral artery catheterisation**, a man becomes **cold, clammy and hypotensive**. There is only a **small groin bruise**. He has **back pain**.',
+    ask: 'Where has the blood most likely collected?',
+    s: 'A 71-year-old man has catheterization with the **femoral artery punctured above the inguinal ligament**. Afterward he becomes **cold, clammy and hypotensive**, with only a **5 cm bruise**.',
     w: {
-      'femoral artery catheterisation': 'A puncture site that can bleed.',
-      'cold, clammy and hypotensive': 'Signs of haemorrhagic shock from blood loss.',
-      'small groin bruise': 'The blood is not collecting in the groin.',
-      'back pain': 'Blood tracking behind the abdomen.',
+      'femoral artery punctured above the inguinal ligament': 'High puncture cannot be compressed against the femoral head.',
+      'cold, clammy and hypotensive': 'Cold, clammy and hypotensive: hemorrhagic shock.',
+      '5 cm bruise': 'Little visible blood: the bleeding is hidden.',
     },
     a: 'Retroperitoneal space',
     wrong: {
@@ -1183,8 +1221,14 @@ export default [
       'Peritoneal cavity': 'Not reached from a groin puncture.',
       'Pleural space': 'Not connected.',
     },
-    x: 'A puncture above the inguinal ligament can bleed into the retroperitoneum with few outward signs. CT confirms it; many need transfusion or repair.',
-    hy: ['High femoral puncture: retroperitoneal bleed.'],
+    ow: {
+      A: 'The pelvic cavity is inside the peritoneum.',
+      B: 'The paracolic gutters are peritoneal spaces.',
+      C: 'A low puncture bleeds into the thigh.',
+      E: 'A small bruise cannot explain shock.',
+    },
+    x: 'Femoral puncture above the inguinal ligament enters the external iliac artery, which cannot be compressed against bone. Bleeding tracks into the retroperitoneal space, causing hypotension, back or flank pain and little visible bruising. CT confirms it. Puncture over the femoral head allows compression.',
+    hy: ['High femoral puncture: retroperitoneal hemorrhage.', 'Retroperitoneal bleed signs: hypotension, back or flank pain, little bruising.', 'Ideal puncture: common femoral over the femoral head.', 'Low puncture risk: pseudoaneurysm, AV fistula.'],
   },
   {
     id: 'uwc_ca391', src: 'CA-391', chapter: 'uwc-ca-anat', tag: 'Great saphenous vein',

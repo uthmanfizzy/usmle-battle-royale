@@ -36,12 +36,12 @@ export default [
   },
   {
     id: 'uwc_ca623', src: 'CA-623', chapter: 'uwc-ca-rx', tag: 'Lidocaine',
-    ask: 'Which drug?',
-    s: 'After a STEMI, a **ventricular arrhythmia** is treated with a drug that **acts on ischaemic fibres** while **sparing normal ones**.',
+    ask: 'Which drug was most likely given?',
+    s: 'A 49-year-old woman has an **anterior STEMI** treated with an LAD stent. She then has **sustained ventricular arrhythmias** and gets an antiarrhythmic that **binds mainly to rapidly depolarizing, ischemic ventricular tissue**.',
     w: {
-      'ventricular arrhythmia': 'Arises from damaged, ischaemic muscle.',
-      'acts on ischaemic fibres': 'Ischaemic cells are depolarised and fire more.',
-      'sparing normal ones': 'Fast unbinding spares healthy tissue.',
+      'anterior STEMI': 'Ischemic myocardium is prone to ventricular arrhythmias.',
+      'sustained ventricular arrhythmias': 'Post-MI ventricular tachycardia.',
+      'binds mainly to rapidly depolarizing, ischemic ventricular tissue': 'Class IB drugs bind inactivated sodium channels in depolarized tissue.',
     },
     a: 'Lidocaine (class IB)',
     wrong: {
@@ -50,17 +50,25 @@ export default [
       'Verapamil': 'Class IV, mainly the AV node.',
       'Digoxin': 'Not used for VT.',
     },
-    x: 'Class IB drugs bind to inactivated sodium channels, which are common in depolarised ischaemic tissue, and unbind quickly, so they spare normal tissue.',
-    hy: ['Class IB: lidocaine, mexiletine; best for ischaemic ventricular arrhythmias.'],
+    ow: {
+      A: 'Adenosine treats SVT.',
+      B: 'Digoxin is not used for ventricular arrhythmias.',
+      C: 'Diltiazem is for SVT rate control.',
+      D: 'Ibutilide treats AF and flutter.',
+      E: 'Metoprolol is not selective for ischemic tissue.',
+      F: 'Procainamide (IA) affects normal tissue too.',
+    },
+    x: 'Lidocaine (class IB) blocks sodium channels in the inactivated state, so it binds most to depolarized, ischemic tissue and fast-firing cells, with little effect on normal myocardium. It shortens the action potential. It treats ventricular arrhythmias after MI. Toxicity causes CNS effects (seizures, confusion).',
+    hy: ['Lidocaine (IB): binds inactivated sodium channels in ischemic tissue.', 'Class IB use: ventricular arrhythmias after MI.', 'Class IB effect on action potential: shortens it.', 'Lidocaine toxicity: CNS (seizures).'],
   },
   {
     id: 'uwc_ca610', src: 'CA-610', chapter: 'uwc-ca-rx', tag: 'Class IA',
-    ask: 'Which drug?',
-    s: 'A new drug **slows phase 0** and **lengthens phase 3** of the ventricular action potential. It also has **anticholinergic effects**.',
+    ask: 'Which medication is he most likely taking?',
+    s: 'A 44-year-old man has **obstructive HCM** and **paroxysmal AF**. He starts a drug; his ventricular action potential (shown) after the drug has a **slower upstroke and a longer duration**.',
     w: {
-      'slows phase 0': 'Sodium channel block slows the upstroke of phase 0.',
-      'lengthens phase 3': 'Also blocks potassium channels.',
-      'anticholinergic effects': 'Dry mouth and urinary retention.',
+      'obstructive HCM': 'Negative inotropes reduce outflow obstruction.',
+      'paroxysmal AF': 'An antiarrhythmic is also useful.',
+      'slower upstroke and a longer duration': 'Sodium and potassium channel block: a class IA drug.',
     },
     a: 'Disopyramide (class IA)',
     wrong: {
@@ -69,8 +77,16 @@ export default [
       'Sotalol': 'No sodium block.',
       'Verapamil': 'Acts on calcium channels.',
     },
-    x: 'Class IA drugs (quinidine, procainamide, disopyramide) block sodium and potassium channels, widening QRS and lengthening QT.',
-    hy: ['Class IA: "The Queen Proclaims Diso\'s pyramid".'],
+    ow: {
+      A: 'Flecainide (IC) slows phase 0 but does not prolong the action potential.',
+      B: 'Propranolol does not change the myocyte action potential shape much.',
+      C: 'Adenosine acts on the AV node.',
+      D: 'Lidocaine (IB) shortens the action potential.',
+      E: 'Digoxin shortens the action potential.',
+      F: 'Diltiazem acts on nodal tissue.',
+    },
+    x: 'Class IA drugs (quinidine, procainamide, disopyramide) block sodium channels (slower phase 0) and potassium channels (longer action potential and QT). Disopyramide is strongly negatively inotropic and anticholinergic, so it reduces outflow obstruction in HCM and helps control AF.',
+    hy: ['Class IA: slower phase 0, longer action potential (QT).', 'Class IA drugs: quinidine, procainamide, disopyramide.', 'Disopyramide in HCM: negative inotrope reduces obstruction.', 'Class IB: shorter action potential; IC: no change.'],
   },
   {
     id: 'uwc_ca072', src: 'CA-072', chapter: 'uwc-ca-rx', tag: 'Drug-induced lupus',
@@ -378,13 +394,12 @@ export default [
   },
   {
     id: 'uwc_ca588', src: 'CA-588', chapter: 'uwc-ca-rx', tag: 'Digoxin in the elderly',
-    ask: 'Age-related change responsible?',
-    s: 'An elderly man on **digoxin** has **nausea**, **confusion** and **yellow-tinted vision**. His dose is unchanged.',
+    ask: 'An age-related change in which factor explains his symptoms?',
+    s: 'A 79-year-old man has 2 days of confusion after weeks of **nausea and poor appetite**, and **sees everything yellow-tinted**. He takes **digoxin** among other drugs. Pulse 58.',
     w: {
-      'digoxin': 'Cleared mostly by the kidneys.',
-      'nausea': 'GI upset is an early sign of digoxin toxicity.',
-      'confusion': 'CNS toxicity is common in elderly patients.',
-      'yellow-tinted vision': 'Xanthopsia, a classic sign of digoxin toxicity.',
+      'nausea and poor appetite': 'GI symptoms of digoxin toxicity.',
+      'sees everything yellow-tinted': 'Yellow vision (xanthopsia): digoxin toxicity.',
+      'digoxin': 'A narrow-therapeutic-index drug cleared by the kidneys.',
     },
     a: 'Reduced renal clearance',
     wrong: {
@@ -393,8 +408,14 @@ export default [
       'More fat tissue': 'Digoxin is not fat-soluble.',
       'Higher gut absorption': 'Not the main change.',
     },
-    x: 'Digoxin is excreted unchanged by the kidney. GFR falls with age, so levels rise. Lower doses are needed in the elderly.',
-    hy: ['Drugs that raise digoxin levels: verapamil, amiodarone, quinidine.'],
+    ow: {
+      B: 'Digoxin is mostly excreted unchanged, not liver metabolized.',
+      C: 'Protein binding changes are minor for digoxin.',
+      D: 'Lower muscle mass lowers volume of distribution but kidney clearance matters most.',
+      E: 'Absorption changes little with age.',
+    },
+    x: 'Digoxin is cleared mainly unchanged by the kidneys. Glomerular filtration falls with age, often with a deceptively normal creatinine because of lower muscle mass, so digoxin accumulates. Toxicity causes nausea, confusion, yellow vision and arrhythmias.',
+    hy: ['Digoxin clearance: renal (unchanged).', 'Older adults: lower GFR, raised digoxin levels.', 'Digoxin toxicity: nausea, confusion, yellow vision, bradycardia.', 'Normal creatinine in elderly: can hide low GFR.'],
   },
 
   // ── Nitrates and vasodilators ──────────────────────────────────────────
@@ -640,12 +661,12 @@ export default [
   },
   {
     id: 'uwc_ca602', src: 'CA-602', chapter: 'uwc-ca-rx', tag: 'Extravasation of noradrenaline',
-    ask: 'Treatment?',
-    s: 'A man with **septic shock** on a **noradrenaline drip** has a **white, cold vein** and pale tissue around the IV site.',
+    ask: 'Local injection of which agent would help most?',
+    s: 'A 67-year-old man in **septic shock** gets **norepinephrine through an antecubital vein**. Hours later the **tissue around the IV becomes white, cold, hard and pale**.',
     w: {
-      'septic shock': 'Widespread vasodilation needs a vasopressor.',
-      'noradrenaline drip': 'A powerful alpha-1 agonist given through a vein.',
-      'white, cold vein': 'Intense local vasoconstriction from leaked drug.',
+      'septic shock': 'Norepinephrine is the first-line pressor.',
+      'norepinephrine through an antecubital vein': 'A peripheral IV can leak (extravasate).',
+      'tissue around the IV becomes white, cold, hard and pale': 'Extravasated norepinephrine causes intense alpha-1 vasoconstriction and ischemia.',
     },
     a: 'Local phentolamine injection',
     wrong: {
@@ -654,8 +675,14 @@ export default [
       'Stopping all pressors': 'Not safe in shock.',
       'Atropine': 'Muscarinic blocker.',
     },
-    x: 'Extravasated noradrenaline constricts vessels and can cause necrosis. Infiltrating phentolamine (alpha blocker) reverses it.',
-    hy: ['Phentolamine: extravasation and cocaine-induced hypertension.'],
+    ow: {
+      A: 'Heparin does not reverse vasoconstriction.',
+      B: 'Isoproterenol is a beta agonist and does not block alpha receptors.',
+      D: 'Lidocaine is a local anesthetic, not a vasodilator antidote.',
+      E: 'Calcium gluconate treats calcium or potassium problems.',
+    },
+    x: 'Norepinephrine extravasation causes local alpha-1-mediated vasoconstriction, blanching and tissue necrosis. The antidote is local subcutaneous phentolamine, a competitive alpha-1 blocker that reverses the vasoconstriction. Vasopressors are best given through a central line.',
+    hy: ['Norepinephrine extravasation antidote: local phentolamine.', 'Phentolamine: reversible nonselective alpha blocker.', 'Extravasation risk: tissue necrosis from alpha-1 vasoconstriction.', 'Vasopressors are best given: centrally.'],
   },
   {
     id: 'uwc_ca156', src: 'CA-156', chapter: 'uwc-ca-rx', tag: 'Dopamine',
@@ -895,12 +922,12 @@ export default [
   // ── Antihypertensives ──────────────────────────────────────────────────
   {
     id: 'uwc_ca598', src: 'CA-598', chapter: 'uwc-ca-rx', tag: 'Dihydropyridines and conduction',
-    ask: 'Drug that will not worsen the ECG?',
-    s: 'A man has **hypertension** with a **heart rate of 55** and a **PR of 280 ms**.',
+    ask: 'Which drug lowers BP without worsening his ECG?',
+    s: 'A 62-year-old man has **BP 160/92** on ramipril and chlorthalidone. ECG shows **sinus bradycardia at 55** and **PR 280 msec**.',
     w: {
-      'hypertension': 'Raised blood pressure that needs treatment.',
-      'heart rate of 55': 'Mild bradycardia, so avoid drugs that slow the SA node.',
-      'PR of 280 ms': 'First-degree AV block, so avoid AV nodal blockers.',
+      'BP 160/92': 'Uncontrolled hypertension needs a third drug.',
+      'sinus bradycardia at 55': 'Avoid drugs that slow the SA node.',
+      'PR 280 msec': 'First-degree AV block: avoid AV nodal slowing.',
     },
     a: 'Nifedipine',
     wrong: {
@@ -909,8 +936,14 @@ export default [
       'Metoprolol': 'Slows AV conduction.',
       'Clonidine': 'Slows the heart.',
     },
-    x: 'Dihydropyridines act mainly on vascular smooth muscle, not the nodes, so they do not slow conduction (they can cause reflex tachycardia).',
-    hy: ['Dihydropyridines: vessels. Non-dihydropyridines: heart.'],
+    ow: {
+      B: 'Verapamil slows the SA and AV nodes.',
+      C: 'Metoprolol slows heart rate and AV conduction.',
+      D: 'Diltiazem slows the SA and AV nodes.',
+      E: 'Sotalol slows the heart and prolongs the QT.',
+    },
+    x: 'Dihydropyridine calcium channel blockers (nifedipine, amlodipine) act mainly on vascular smooth muscle, lowering blood pressure without slowing the SA or AV node; reflex tachycardia may even occur. Verapamil, diltiazem and beta blockers would worsen bradycardia and AV block.',
+    hy: ['Hypertension with bradycardia or AV block: dihydropyridine (amlodipine, nifedipine).', 'Dihydropyridine side effects: edema, flushing, reflex tachycardia.', 'Non-dihydropyridines: slow the SA and AV nodes.', 'First-degree AV block: PR over 200 msec.'],
   },
   {
     id: 'uwc_ca024', src: 'CA-024', chapter: 'uwc-ca-rx', tag: 'CCBs spare skeletal muscle',
@@ -967,12 +1000,12 @@ export default [
   },
   {
     id: 'uwc_ca562', src: 'CA-562', chapter: 'uwc-ca-rx', tag: 'Alpha-1 blockers',
-    ask: 'Receptor blocked?',
-    s: 'An older man on a **drug for his prostate** **falls when getting out of bed**. His **BP drops on standing**.',
+    ask: 'Blockade of which receptor is contributing?',
+    s: 'A 66-year-old man on drugs for **hypertension, angina and an enlarged prostate** has **lightheadedness on getting up**. BP 120/80 lying, **90/60 standing** with pulse rising to 87.',
     w: {
-      'drug for his prostate': 'Relaxes prostate smooth muscle.',
-      'falls when getting out of bed': 'Postural hypotension on standing up.',
-      'BP drops on standing': 'Veins and arterioles cannot constrict.',
+      'hypertension, angina and an enlarged prostate': 'Alpha-1 blockers (terazosin, doxazosin) treat BPH.',
+      'lightheadedness on getting up': 'Dizziness on standing: orthostatic hypotension.',
+      '90/60 standing': 'Blood pressure falls on standing despite a reflex pulse rise.',
     },
     a: 'Alpha-1 adrenergic receptors',
     wrong: {
@@ -981,16 +1014,22 @@ export default [
       '5-alpha-reductase': 'Finasteride does not drop BP.',
       'Alpha-2 receptors': 'Clonidine.',
     },
-    x: 'Alpha-1 blockers (doxazosin, terazosin, prazosin, tamsulosin) relax prostate and vascular smooth muscle. First-dose postural hypotension is common.',
-    hy: ['Take alpha-1 blockers at bedtime to reduce falls.'],
+    ow: {
+      A: 'Beta-1 blockade would blunt the heart rate rise.',
+      B: 'Alpha-2 blockade raises sympathetic outflow.',
+      C: 'D1 blockade is not used for these conditions.',
+      D: 'Beta-2 blockade causes vasoconstriction, not orthostasis.',
+    },
+    x: 'Alpha-1 blockers relax prostatic smooth muscle and arterioles and veins. Blocking venoconstriction on standing allows blood to pool in the legs, causing orthostatic hypotension, especially with the first dose ("first-dose effect") and in older adults on other antihypertensives.',
+    hy: ['Alpha-1 blocker side effect: orthostatic hypotension (first dose).', 'Alpha-1 blockers for BPH: terazosin, doxazosin, tamsulosin.', 'Tamsulosin: more prostate-selective (alpha-1A).', 'Orthostatic hypotension: fall over 20/10 on standing.'],
   },
   {
     id: 'uwc_ca579', src: 'CA-579', chapter: 'uwc-ca-rx', tag: 'Atenolol actions',
-    ask: 'Direct effect on cAMP?',
-    s: 'A man takes **low-dose atenolol**, a **beta-1 selective** blocker.',
+    ask: 'What direct cellular effect will atenolol have?',
+    s: 'A 47-year-old man with stable angina and **BP 154/107** starts **low-dose atenolol**.',
     w: {
-      'low-dose atenolol': 'At low doses atenolol is selective for beta-1.',
-      'beta-1 selective': 'Blocks receptors on heart and JG cells.',
+      'BP 154/107': 'Hypertension with angina: a beta blocker suits both.',
+      'low-dose atenolol': 'A beta-1 selective blocker at low dose.',
     },
     cols: ['Heart', 'JG cells', 'Vessels'],
     a: '↓ | ↓ | —',
@@ -1000,8 +1039,14 @@ export default [
       '— | — | ↓': 'Heart cAMP falls.',
       '↓ | ↓ | ↓': 'Vessels use beta-2.',
     },
-    x: 'Beta-1 receptors on the heart and juxtaglomerular cells raise cAMP; blocking them lowers heart rate, contractility and renin. Vessels mainly have beta-2.',
-    hy: ['Beta-blockers lower BP partly by lowering renin.'],
+    ow: {
+      A: 'Vascular smooth muscle has beta-2 receptors, unaffected by low-dose atenolol.',
+      B: 'Atenolol lowers cAMP in beta-1 tissues.',
+      C: 'Juxtaglomerular cells have beta-1 receptors, so their cAMP falls.',
+      E: 'Juxtaglomerular cells have beta-1 receptors too.',
+    },
+    x: 'Atenolol selectively blocks beta-1 receptors (Gs-coupled) at low doses. In cardiac myocytes this lowers cAMP, reducing rate and contractility; in juxtaglomerular cells it lowers cAMP and renin release. Vascular smooth muscle relies on beta-2 receptors, which are spared at low doses.',
+    hy: ['Beta-1 receptors: heart and juxtaglomerular cells (renin).', 'Beta-2 receptors: vascular and bronchial smooth muscle.', 'Beta-1 selective blockers: atenolol, metoprolol, bisoprolol.', 'Beta blockers lower renin by: blocking JG beta-1 receptors.'],
   },
   {
     id: 'uwc_ca200', src: 'CA-200', chapter: 'uwc-ca-rx', tag: 'Beta-blocker withdrawal',
@@ -1057,13 +1102,12 @@ export default [
   // ── Diuretics ───────────────────────────────────────────────────────────
   {
     id: 'uwc_ca559', src: 'CA-559', chapter: 'uwc-ca-rx', tag: 'Sequential nephron block',
-    ask: 'Which loop effect does it exploit?',
-    s: 'A man with **HFrEF** has **refractory oedema**. **Metolazone** is added to **furosemide**.',
+    ask: 'Metolazone helps because of which furosemide effect?',
+    s: 'A 56-year-old woman with **HFrEF** keeps gaining weight and edema despite **high-dose oral furosemide**. Potassium is normal. **Metolazone** is added.',
     w: {
-      'HFrEF': 'Heart failure with fluid retention.',
-      'refractory oedema': 'Loop diuretics alone are not enough.',
-      'Metolazone': 'A thiazide-like diuretic acting on the DCT.',
-      'furosemide': 'A loop diuretic acting on the thick ascending limb.',
+      'HFrEF': 'Heart failure causes sodium retention.',
+      'high-dose oral furosemide': 'Diuretic resistance develops with long-term loop use.',
+      'Metolazone': 'A thiazide-like diuretic acting on the distal tubule.',
     },
     a: 'More sodium reaching the distal convoluted tubule',
     wrong: {
@@ -1072,8 +1116,15 @@ export default [
       'Higher aldosterone blocks': 'Not the mechanism.',
       'Direct vasodilation': 'Not the mechanism.',
     },
-    x: 'Loop diuretics deliver more sodium to the DCT, which adapts by reabsorbing it. A thiazide blocks this, giving a strong combined diuresis.',
-    hy: ['Watch for severe low potassium and sodium with this combination.'],
+    ow: {
+      A: 'Calcium delivery is not the target of metolazone.',
+      B: 'Furosemide increases, not reduces, potassium loss.',
+      C: 'Bicarbonate handling is not the reason.',
+      D: 'Glucose handling is unrelated.',
+      F: 'Uric acid handling is unrelated.',
+    },
+    x: 'Loop diuretics deliver more sodium to the distal tubule, which adapts by hypertrophy and increased reabsorption, blunting the diuresis. Adding a thiazide (metolazone) blocks this distal reabsorption: sequential nephron blockade produces a strong diuresis but risks hypokalemia and hyponatremia.',
+    hy: ['Diuretic resistance: distal tubule adapts to more sodium delivery.', 'Sequential nephron blockade: loop plus thiazide (metolazone).', 'Risks of combination: hypokalemia, hyponatremia, volume depletion.', 'Metolazone works even at: low GFR.'],
   },
   {
     id: 'uwc_ca639', src: 'CA-639', chapter: 'uwc-ca-rx', tag: 'Triamterene',
@@ -1096,12 +1147,12 @@ export default [
   },
   {
     id: 'uwc_ca466', src: 'CA-466', chapter: 'uwc-ca-rx', tag: 'Potassium-sparing diuretic',
-    ask: 'Where does the added drug act?',
-    s: 'A man with heart failure on a **loop diuretic** has **potassium 2.2**. A second diuretic is added to **spare potassium**.',
+    ask: 'Where does the added diuretic act?',
+    s: 'A 71-year-old woman with **systolic heart failure on oral diuretics** has weakness and cramps from **potassium 2.2 mEq/L**. Another diuretic is added to **prevent recurrence**.',
     w: {
-      'loop diuretic': 'Loop diuretics cause large potassium losses.',
-      'potassium 2.2': 'Dangerous hypokalaemia that risks arrhythmias.',
-      'spare potassium': 'The new drug must reduce potassium secretion.',
+      'systolic heart failure on oral diuretics': 'Loop diuretics waste potassium.',
+      'potassium 2.2 mEq/L': 'Severe hypokalemia from loop diuretic use.',
+      'prevent recurrence': 'A potassium-sparing diuretic is added.',
     },
     a: 'Cortical collecting duct',
     wrong: {
@@ -1110,8 +1161,15 @@ export default [
       'Distal convoluted tubule': 'Thiazides.',
       'Descending limb': 'Not a drug target.',
     },
-    x: 'Potassium-sparing diuretics act in the collecting duct, where aldosterone drives sodium uptake and potassium secretion.',
-    hy: ['Collecting duct: aldosterone, ENaC, ROMK.'],
+    ow: {
+      A: 'The thick ascending limb is where loop diuretics act, causing the loss.',
+      B: 'No diuretic mainly targets the proximal straight tubule.',
+      C: 'The early DCT is where thiazides act, which also waste potassium.',
+      D: 'The thin descending limb is not a diuretic target.',
+      E: 'The PCT is where acetazolamide acts.',
+    },
+    x: 'Loop and thiazide diuretics increase sodium delivery to the collecting duct, increasing potassium loss. Potassium-sparing diuretics act on the cortical collecting duct: spironolactone and eplerenone block aldosterone receptors (also improving HFrEF survival), and amiloride and triamterene block ENaC.',
+    hy: ['Potassium-sparing diuretics act on: cortical collecting duct.', 'Spironolactone in HFrEF: lowers mortality and potassium loss.', 'Loop diuretics act on: thick ascending limb (NKCC2).', 'Thiazides act on: early distal convoluted tubule (NCC).'],
   },
 
   // ── Antiplatelets and lipid drugs ──────────────────────────────────────
@@ -1258,11 +1316,11 @@ export default [
   },
   {
     id: 'uwc_ca625', src: 'CA-625', chapter: 'uwc-ca-rx', tag: 'Niacin flushing',
-    ask: 'Mediator of the flushing?',
-    s: 'A man with **severe hypertriglyceridaemia** starts a drug that causes **flushing and warmth** soon after each dose.',
+    ask: 'Which substance mainly causes these side effects?',
+    s: 'A 57-year-old man with **pancreatitis from severe hypertriglyceridemia** could not tolerate a fibrate. He starts a drug and is warned about **skin flushing and warmth**.',
     w: {
-      'severe hypertriglyceridaemia': 'Very high triglycerides that need drug treatment.',
-      'flushing and warmth': 'Facial vasodilation after doses.',
+      'pancreatitis from severe hypertriglyceridemia': 'Triglycerides need to come down.',
+      'skin flushing and warmth': 'Niacin causes prostaglandin-mediated flushing.',
     },
     a: 'Prostaglandins (aspirin before the dose helps)',
     wrong: {
@@ -1271,7 +1329,13 @@ export default [
       'Serotonin': 'Carcinoid.',
       'Leukotrienes': 'Not the cause.',
     },
-    x: 'Niacin releases prostaglandins (PGD2) in skin, causing flushing. Aspirin taken beforehand reduces it. Niacin can also raise glucose and uric acid.',
-    hy: ['Niacin: flushing, hyperglycaemia, hyperuricaemia, hepatotoxicity.'],
+    ow: {
+      B: 'Histamine causes flushing with some drugs, but not niacin\'s main effect.',
+      C: 'PAF mediates anaphylaxis and platelet activation.',
+      D: 'Serotonin causes carcinoid flushing.',
+      E: 'Substance P mediates pain and neurogenic inflammation.',
+    },
+    x: 'Niacin lowers triglycerides and LDL and raises HDL, by reducing lipolysis and hepatic VLDL synthesis. Its main side effect is flushing from prostaglandin D2 and E2 release in the skin, which aspirin taken beforehand reduces. Other effects are hyperglycemia, hyperuricemia and hepatotoxicity.',
+    hy: ['Niacin flushing: prostaglandin-mediated, prevent with aspirin.', 'Niacin effects: lower TG and LDL, higher HDL.', 'Niacin side effects: hyperglycemia, gout, hepatotoxicity.', 'Niacin does not reduce: cardiovascular events on statins.'],
   },
 ];
