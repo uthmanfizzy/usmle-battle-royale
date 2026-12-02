@@ -308,7 +308,12 @@
 .hq-subject.is-locked { opacity: 0.45; cursor: not-allowed; }
 
 /* ── Clickable clues + pop-up ─────────────────────────────────────────── */
-.hq-stem-wrap { position: relative; }
+/* z-index: the clue pop-up hangs below the stem, over the question line and
+   the choices. Those animate in with a transform that stays applied (MW
+   Concise's motion setting), which gives each its own stacking context, and
+   a later one paints over an earlier one: without a z-index here the
+   question line covered the pop-up's text. */
+.hq-stem-wrap { position: relative; z-index: 3; }
 .hq-clue {
   display: inline; padding: 0 3px; margin: 0 -1px; border: 0; border-radius: 4px; font: inherit; font-weight: 700; color: #fff; cursor: pointer;
   background: linear-gradient(transparent 58%, rgba(var(--hq-cyan-rgb), 0.45) 58%);
