@@ -406,12 +406,14 @@ export default [
   },
   {
     id: 'uwc_ob165', src: 'OB-165', chapter: 'uwc-rp-sex', tag: 'Psychogenic erectile dysfunction',
-    ask: 'Most likely cause?',
-    s: 'A 40-year-old has **sudden erectile dysfunction** during a time of **arguments with his wife**. He still has **morning erections**.',
+    ask: 'What is the most likely cause of his erectile dysfunction?',
+    s: 'A 54-year-old man has weeks of erectile dysfunction that **began suddenly one night**, yet he **still has morning erections**. He has **hypertension, coronary disease and depression**, has been **arguing with his wife since a promotion**, and takes amlodipine, lisinopril and **bupropion**.',
     w: {
-      'sudden erectile dysfunction': 'Organic ED usually develops gradually.',
-      'arguments with his wife': 'Relationship stress affects sexual function.',
-      'morning erections': 'Nerves and blood vessels work normally.',
+      'began suddenly one night': 'A sudden onset points to a psychological cause.',
+      'still has morning erections': 'Intact nerves and blood flow: not an organic cause.',
+      'hypertension, coronary disease and depression': 'Vascular risks, but organic ED develops slowly.',
+      'arguing with his wife since a promotion': 'Relationship stress triggers psychogenic ED.',
+      'bupropion': 'Bupropion rarely causes sexual side effects.',
     },
     a: 'Psychological cause',
     wrong: {
@@ -420,8 +422,14 @@ export default [
       'Diabetic neuropathy': 'Gradual onset.',
       'Medication side effect': 'No new drug.',
     },
-    x: 'Sudden ED with preserved nocturnal and morning erections and a clear stressor suggests a psychological cause. Counselling and PDE-5 inhibitors help.',
-    hy: ['Nocturnal erections present: psychogenic; absent: organic.'],
+    ow: {
+      B: 'Age causes gradual decline, not sudden onset.',
+      C: 'Bupropion is the antidepressant least likely to cause sexual dysfunction.',
+      D: 'Amlodipine and lisinopril rarely cause ED, which would also be gradual.',
+      E: 'Vascular ED is gradual and abolishes morning erections.',
+    },
+    x: 'Psychogenic erectile dysfunction starts suddenly, is often situational and preserves nocturnal and morning erections because the nerves and vessels work. Organic ED (vascular, neurologic, drug) develops gradually and affects all erections. Stress, anxiety and relationship problems are common triggers.',
+    hy: ['Psychogenic ED: sudden, situational, morning erections preserved.', 'Organic ED: gradual, no morning erections.', 'Bupropion: no sexual side effects (unlike SSRIs).', 'Most common organic ED: vascular.'],
   },
   {
     id: 'uwc_ob192', src: 'OB-192', chapter: 'uwc-rp-sex', tag: 'Premature ejaculation',
@@ -503,12 +511,12 @@ export default [
   },
   {
     id: 'uwc_ob174', src: 'OB-174', chapter: 'uwc-rp-sex', tag: 'Treating priapism',
-    ask: 'Action of the drug injected?',
-    s: 'A man has a **painful erection for 8 hours**. After **aspiration of dark blood**, a drug is **injected into the corpora** and the erection subsides.',
+    ask: 'An injection of which drug mechanism would relieve this?',
+    s: 'A 24-year-old man has a **painful erection lasting over 8 hours**, after **3 brief episodes in 2 years**. He takes no drugs. The **corpora cavernosa are engorged** and the penis is rigid and tender.',
     w: {
-      'painful erection for 8 hours': 'Ischaemic priapism risks permanent damage.',
-      'aspiration of dark blood': 'Deoxygenated, acidic blood confirms ischaemia.',
-      'injected into the corpora': 'Acts on cavernosal smooth muscle.',
+      'painful erection lasting over 8 hours': 'Ischemic priapism, a urologic emergency.',
+      '3 brief episodes in 2 years': 'Stuttering priapism often precedes a major episode.',
+      'corpora cavernosa are engorged': 'Trapped deoxygenated blood in the erectile bodies.',
     },
     a: 'Alpha-1 agonist (phenylephrine)',
     wrong: {
@@ -517,8 +525,13 @@ export default [
       'Muscarinic agonist': 'Would promote erection.',
       'Nitric oxide donor': 'Would promote erection.',
     },
-    x: 'Phenylephrine contracts the smooth muscle of the cavernous arteries and sinusoids, letting blood drain. It is selective, so cardiac effects are small.',
-    hy: ['Erection: parasympathetic (NO, cGMP); ejaculation: sympathetic.'],
+    ow: {
+      A: 'Beta-1 stimulation affects the heart, not penile vessels.',
+      C: 'Alpha-1 blockers (trazodone, prazosin) cause priapism.',
+      D: 'Beta-2 stimulation relaxes smooth muscle and worsens it.',
+    },
+    x: 'Ischemic priapism is a painful erection over 4 hours from failed venous outflow. Treatment is aspiration of corporal blood and intracavernosal phenylephrine, an alpha-1 agonist that contracts cavernosal smooth muscle and arterioles, ending the erection. Causes include sickle cell disease, trazodone and alpha blockers.',
+    hy: ['Ischemic priapism treatment: aspiration and phenylephrine.', 'Phenylephrine: alpha-1 agonist.', 'Priapism causes: sickle cell, trazodone, alpha blockers.', 'Priapism: emergency after 4 hours.'],
   },
   {
     id: 'uwc_ob207', src: 'OB-207', chapter: 'uwc-rp-sex', tag: 'Sickle cell priapism',
@@ -542,11 +555,11 @@ export default [
   },
   {
     id: 'uwc_ob178', src: 'OB-178', chapter: 'uwc-rp-sex', tag: 'Vasectomy',
-    ask: 'What to expect early on?',
-    s: 'A man has a **vasectomy**. He asks when he can **stop using other contraception**.',
+    ask: 'Which effect should he expect in the first months after vasectomy?',
+    s: 'A 42-year-old man chooses **vasectomy** for contraception and asks what to expect **in the first few months** afterward.',
     w: {
-      'vasectomy': 'The vas deferens is cut and sealed.',
-      'stop using other contraception': 'Sperm remain in the tract above the cut.',
+      'vasectomy': 'Cutting the vas blocks sperm transport from the epididymis.',
+      'in the first few months': 'Sperm stored beyond the cut remain for weeks.',
     },
     a: 'Viable sperm stay in the ejaculate for several months',
     wrong: {
@@ -555,8 +568,14 @@ export default [
       'Testosterone will fall': 'The testes still make testosterone.',
       'Erectile function will decline': 'Erections are unaffected.',
     },
-    x: 'Sperm stored in the vas and seminal vesicles take about 3 months to clear. Use other contraception until semen analysis shows no sperm.',
-    hy: ['Semen volume barely changes after vasectomy.'],
+    ow: {
+      B: 'Most ejaculate fluid comes from the seminal vesicles and prostate.',
+      C: 'Leydig cells still make testosterone normally.',
+      D: 'Erections depend on nerves and vessels, which are unaffected.',
+      E: 'Libido is unchanged because testosterone is normal.',
+    },
+    x: 'After vasectomy, sperm already stored in the vas beyond the cut and in the seminal vesicles remain viable for weeks to months. Backup contraception is needed until semen analysis (about 3 months or 20 ejaculations) shows no sperm. Ejaculate volume, testosterone, erections and libido are unchanged.',
+    hy: ['After vasectomy: viable sperm persist for weeks.', 'Confirm: semen analysis at about 3 months.', 'Vasectomy: normal ejaculate volume and testosterone.', 'Ejaculate volume: mostly seminal vesicles.'],
   },
 
   // ── Cycle, fertility and contraception ──────────────────────────────────
