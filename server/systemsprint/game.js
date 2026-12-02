@@ -37,7 +37,7 @@ const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20 })
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
-const INTRO_MS = 2500;
+const INTRO_MS = 4200; // the client plays a 3-2-1-GO countdown in this window
 const GRACE_MS = 400;
 
 // Bots: how often they are right and how long they take.
@@ -108,7 +108,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     // and give every question its own option order (the same for everyone).
     return shuffle(out).map(q => {
       const options = shuffle([q.answer, ...q.wrong]);
-      return { ...q, options, correctIndex: options.indexOf(q.answer) };
+      // why[i]: why option i is wrong (null for the right one; the explanation covers it).
+      const why = options.map(o => (o === q.answer ? null : (q.why || [])[q.wrong.indexOf(o)] || null));
+      return { ...q, options, correctIndex: options.indexOf(q.answer), whyOptions: why };
     });
   }
 
@@ -135,7 +137,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
-    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length });
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
   }
@@ -272,7 +274,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       s.totals.set(p.id, t);
       p.score = t.correct;
       if (!s.record.has(p.id)) s.record.set(p.id, []);
-      s.record.get(p.id).push({ topic: q.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: q.question, answer: q.answer });
+      s.record.get(p.id).push({ n: s.idx + 1, topic: q.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: q.question, answer: q.answer });
       results.push({
         id: p.id, username: p.username, isBot: Boolean(p.isBot),
         answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct),
@@ -282,11 +284,13 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     s.history.push({
       index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer,
       right: results.filter(r => r.correct).length, of: results.length,
+      options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, why: q.whyOptions,
+      picks: Object.fromEntries(results.filter(r => r.answered).map(r => [r.id, r.index])),
     });
     s.reveal = {
       index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
       question: q.question, options: q.options, correctIndex: q.correctIndex,
-      explanation: q.explanation, results, standings: standings(lobby),
+      explanation: q.explanation, why: q.whyOptions, results, standings: standings(lobby),
       isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000,
     };
     s.endsAt = Date.now() + EXPLAIN_MS;
@@ -308,7 +312,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     return {
       strong: topics.filter(t => t.correct === t.played).sort((a, b) => b.played - a.played).slice(0, 4),
       weak: topics.filter(t => t.correct < t.played).sort((a, b) => (a.correct / a.played) - (b.correct / b.played) || b.played - a.played).slice(0, 4),
-      missed: rows.filter(r => !r.correct).map(r => ({ question: r.question, answer: r.answer, topic: r.topic, answered: r.answered })),
+      missed: rows.filter(r => !r.correct).map(r => ({ n: r.n, question: r.question, answer: r.answer, topic: r.topic, answered: r.answered })),
     };
   }
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import socket from '../socket';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
+import { recordSprint } from './sprintStats';
 import './SystemSprint.css';
 
 /**
@@ -13,7 +14,8 @@ import './SystemSprint.css';
  *
  * Listens to ss_* socket events and asks for the current state on mount
  * (ss_sync), because the first question can arrive before this lazy
- * component mounts.
+ * component mounts. During the explanation every option can be tapped to see
+ * why it is wrong (the server sends one note per wrong option).
  */
 
 export const EXAMS = [
@@ -24,6 +26,7 @@ export const EXAMS = [
 ];
 const EXAM_TAG = { S1: 'Step 1', S2: 'Step 2 CK', B: 'Both exams' };
 const LETTERS = ['A', 'B', 'C', 'D'];
+const FALLBACK_CATALOG = { systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 };
 
 export function useSprintCatalog() {
   const [catalog, setCatalog] = useState(null);
@@ -31,10 +34,8 @@ export function useSprintCatalog() {
     let cancelled = false;
     fetch(`${SERVER_URL}/api/system-sprint/catalog`)
       .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (!cancelled && d) setCatalog(d); })
-      .catch(() => {
-        if (!cancelled) setCatalog({ systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 });
-      });
+      .then(d => { if (!cancelled) setCatalog(d || FALLBACK_CATALOG); })
+      .catch(() => { if (!cancelled) setCatalog(FALLBACK_CATALOG); });
     return () => { cancelled = true; };
   }, []);
   return catalog;
@@ -45,7 +46,7 @@ export function SystemSprintLobby({ isHost, options, onChange }) {
   const catalog = useSprintCatalog();
   const o = { system: 'psychiatry', exam: 'all', count: 20, ...(options || {}) };
   const set = (patch) => onChange?.({ ...o, ...patch });
-  const systems = catalog?.systems || [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }];
+  const systems = catalog?.systems || FALLBACK_CATALOG.systems;
   const sys = systems.find(s => s.id === o.system) || systems[0];
   const counts = catalog?.counts || [10, 20, 30, 50];
   const exam = EXAMS.find(e => e.id === o.exam) || EXAMS[3];
@@ -93,7 +94,72 @@ export function SystemSprintLobby({ isHost, options, onChange }) {
   );
 }
 
+/**
+ * The moving night track behind the home page and the game: lane lines that
+ * scroll toward you, a few glowing orbs and speed streaks. Transform and
+ * opacity only, no blur over it, so it stays cheap on phones.
+ */
+export function SprintBackdrop({ speed = 'normal' }) {
+  return (
+    <div className={`ssp-bg ssp-bg--${speed}`} aria-hidden="true">
+      <div className="ssp-bg-glow" />
+      <div className="ssp-bg-floor"><div className="ssp-bg-lanes" /></div>
+      <div className="ssp-bg-orbs">{[0, 1, 2, 3, 4].map(i => <i key={i} />)}</div>
+      <div className="ssp-bg-streaks">{[0, 1, 2, 3, 4, 5].map(i => <i key={i} />)}</div>
+    </div>
+  );
+}
+
+/** One-shot particle burst; re-key it to fire again. */
+function Burst({ kind = 'ok', count = 18 }) {
+  const bits = useMemo(() => Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+    const d = 70 + Math.random() * 90;
+    return { x: Math.cos(a) * d, y: Math.sin(a) * d - 20, r: Math.random() * 360, s: 0.6 + Math.random() * 0.7, h: i % 4 };
+  }), [count]);
+  return (
+    <span className={`ssp-burst ssp-burst--${kind}`} aria-hidden="true">
+      {bits.map((b, i) => (
+        <i key={i} className={`h${b.h}`} style={{ '--x': `${b.x}px`, '--y': `${b.y}px`, '--r': `${b.r}deg`, '--s': b.s }} />
+      ))}
+    </span>
+  );
+}
+
+/** Confetti falling over the results when you win or score well. */
+function Confetti({ count = 46 }) {
+  const bits = useMemo(() => Array.from({ length: count }, (_, i) => ({
+    left: Math.random() * 100, delay: Math.random() * 1.4, dur: 2.4 + Math.random() * 1.8,
+    drift: (Math.random() - 0.5) * 160, rot: Math.random() * 720 - 360, h: i % 5,
+  })), [count]);
+  return (
+    <div className="ssp-confetti" aria-hidden="true">
+      {bits.map((b, i) => (
+        <i key={i} className={`h${b.h}`} style={{ left: `${b.left}%`, animationDelay: `${b.delay}s`, animationDuration: `${b.dur}s`, '--dx': `${b.drift}px`, '--rot': `${b.rot}deg` }} />
+      ))}
+    </div>
+  );
+}
+
+/** Counts a number up from 0 (for the results). */
+function CountUp({ to, ms = 900 }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms);
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return <>{v}</>;
+}
+
 const secsLeft = (endsAt, now) => Math.max(0, Math.ceil((endsAt - now) / 1000));
+const STREAK_WORDS = { 3: 'On fire', 4: 'Unstoppable', 5: 'Blazing', 6: 'Untouchable', 7: 'Legendary' };
 
 export default function SystemSprintGame({ players = [], username, isHost, gameResult, muted, onToggleMute, onLeave, onPlayAgain }) {
   const [question, setQuestion] = useState(null);   // ss_question payload + endsAt
@@ -103,21 +169,38 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const [voted, setVoted] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const [count, setCount] = useState(null);         // 3, 2, 1, 'GO' before the first question
+  const [fx, setFx] = useState(null);               // { kind: 'ok' | 'bad', key }
+  const [streak, setStreak] = useState(0);
+  const [popup, setPopup] = useState(null);         // { text, key }
+  const [peek, setPeek] = useState(null);           // option index shown in the "why" panel
   const lastTick = useRef(null);
+  const timeUpFor = useRef(null);
+  const qSeen = useRef(false);
   const myId = socket.id;
 
   useEffect(() => {
     const onQ = (q) => {
+      qSeen.current = true;
       setQuestion({ ...q, endsAt: Date.now() + (q.msLeft ?? 20000) });
       setReveal(null);
       setMine(null);
       setVoted(false);
+      setPeek(null);
+      setCount(null);
       sprintSfx.question();
     };
     const onMine = (m) => setMine(m);
     const onR = (r) => {
       setReveal({ ...r, endsAt: Date.now() + (r.msLeft ?? 10000) });
       setVoted(false);
+      const me = r.results?.find(x => x.id === socket.id);
+      // Show why your own wrong pick was wrong straight away.
+      setPeek(me && me.answered && !me.correct ? me.index : null);
+      if (!me?.correct) setStreak(0);
+      const st = r.standings?.find(x => x.id === socket.id);
+      if (st) setStreak(st.streak || 0);
+      sprintSfx.reveal();
     };
     const onP = (p) => setProgress(p);
     socket.on('ss_question', onQ);
@@ -133,6 +216,19 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     };
   }, []);
 
+  // 3-2-1-GO while the server holds the first question back (about 4 s).
+  useEffect(() => {
+    if (gameResult) return undefined;
+    const steps = [[300, 3], [1300, 2], [2300, 1], [3300, 'GO']];
+    const ts = steps.map(([at, v]) => setTimeout(() => {
+      // Mounted late (rejoined mid-match) or the question beat us: no countdown.
+      if (qSeen.current) return;
+      setCount(v);
+      if (v === 'GO') sprintSfx.go(); else sprintSfx.count();
+    }, at));
+    return () => ts.forEach(clearTimeout);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // A light clock: 4 renders a second is plenty for a seconds display.
   useEffect(() => {
     if (gameResult) return undefined;
@@ -140,18 +236,21 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     return () => clearInterval(t);
   }, [gameResult]);
 
-  useEffect(() => { if (gameResult) sprintSfx.finish(); }, [gameResult]);
-
   const phase = gameResult ? 'done' : reveal ? 'explain' : question ? 'question' : 'intro';
   const total = question?.seconds || 20;
   const left = phase === 'question' ? secsLeft(question.endsAt, now) : phase === 'explain' ? secsLeft(reveal.endsAt, now) : 0;
 
-  // Stopwatch ticks in the last five seconds of a question, once per second.
+  // Last five seconds: a tick and a heartbeat, once per second.
   useEffect(() => {
     if (phase !== 'question' || mine) return;
     if (left > 0 && left <= 5 && lastTick.current !== `${question.index}-${left}`) {
       lastTick.current = `${question.index}-${left}`;
       sprintSfx.tick();
+      sprintSfx.heartbeat();
+    }
+    if (left === 0 && timeUpFor.current !== question.index) {
+      timeUpFor.current = question.index;
+      sprintSfx.timeUp();
     }
   }, [phase, left, mine, question]);
 
@@ -162,11 +261,34 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     socket.emit('ss_answer', { index: i }, (res) => {
       if (res?.ok) {
         setMine({ index: i, correct: res.correct });
-        (res.correct ? sprintSfx.right : sprintSfx.wrong)();
+        if (res.correct) {
+          sprintSfx.right();
+          setFx({ kind: 'ok', key: Date.now() });
+          setStreak(s => {
+            const n = s + 1;
+            if (n >= 3) {
+              sprintSfx.streak(n);
+              setPopup({ text: `🔥 ${n} in a row · ${STREAK_WORDS[Math.min(n, 7)]}!`, key: Date.now() });
+            } else {
+              setPopup({ text: '+1', key: Date.now() });
+            }
+            return n;
+          });
+        } else {
+          sprintSfx.wrong();
+          setFx({ kind: 'bad', key: Date.now() });
+          setStreak(0);
+        }
       } else if (res?.reason !== 'answered') {
         setMine(null);
       }
     });
+  }
+
+  function showWhy(i) {
+    if (phase !== 'explain') return;
+    setPeek(i === reveal.correctIndex ? null : i);
+    sprintSfx.peek();
   }
 
   function skip() {
@@ -176,32 +298,49 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     socket.emit('ss_skip', {}, (res) => { if (!res?.ok) setVoted(false); });
   }
 
-  // Keyboard: 1-4 / A-D to answer, S or Enter to vote skip.
+  // Keyboard: 1-4 / A-D to answer (or to see why, on the explanation), S or Enter to vote skip.
   useEffect(() => {
     const onKey = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       const idx = ['1', '2', '3', '4'].indexOf(k) >= 0 ? ['1', '2', '3', '4'].indexOf(k) : ['a', 'b', 'c', 'd'].indexOf(k);
       if (phase === 'question' && idx >= 0 && question?.options?.[idx] != null) answer(idx);
+      else if (phase === 'explain' && idx >= 0 && reveal?.options?.[idx] != null) showWhy(idx);
       else if ((k === 's' || k === 'enter') && (phase === 'question' || phase === 'explain')) skip();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Finished: a sound, and the match goes into this browser's sprint stats.
+  const recorded = useRef(false);
+  useEffect(() => {
+    if (!gameResult || recorded.current) return;
+    recorded.current = true;
+    const rows = gameResult.players || [];
+    const me = rows.find(r => r.id === myId) || rows.find(r => r.username === username);
+    if (me && rows.length > 1 && me.place === 1) sprintSfx.fanfare(); else sprintSfx.finish();
+    recordSprint(username, gameResult, me?.id || myId);
+  }, [gameResult]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const roster = useMemo(() => {
     const st = reveal?.standings;
-    if (st) return st.map(s => ({ id: s.id, username: s.username, isBot: s.isBot, correct: s.correct }));
+    if (st) return st.map(s => ({ id: s.id, username: s.username, isBot: s.isBot, correct: s.correct, streak: s.streak }));
     return players.map(p => ({ id: p.id, username: p.username, isBot: p.isBot, correct: p.score || 0 }))
       .sort((a, b) => b.correct - a.correct);
   }, [reveal, players]);
 
   const sys = question?.system || gameResult?.system || { name: 'Psychiatry', icon: '🧠' };
-  const meStanding = reveal?.standings?.find(s => s.id === myId);
+  const myScore = reveal?.standings?.find(s => s.id === myId)?.correct ?? roster.find(r => r.id === myId)?.correct ?? 0;
+  const myResult = phase === 'explain' ? reveal.results.find(r => r.id === myId) : null;
+  const myPick = phase === 'explain' ? (myResult?.answered ? myResult.index : mine?.index ?? null) : mine?.index ?? null;
+  const low = phase === 'question' && !mine && left <= 5;
 
   return (
-    <div className="ssp-root" data-phase={phase}>
-      <div className="ssp-track" aria-hidden="true" />
+    <div className={`ssp-root${low ? ' is-low' : ''}`} data-phase={phase}>
+      <SprintBackdrop speed={phase === 'question' ? (low ? 'fast' : 'normal') : 'slow'} />
+      {fx && <div key={fx.key} className={`ssp-flash ssp-flash--${fx.kind}`} aria-hidden="true" />}
+
       <header className="ssp-top">
         <div className="ssp-brand">
           <span className="ssp-brand-icon" aria-hidden="true">{sys.icon}</span>
@@ -212,16 +351,22 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
         </div>
         {question && phase !== 'done' && (
           <div className="ssp-count" aria-label={`Question ${question.index} of ${question.total}`}>
-            <b>{question.index}</b><span>/{question.total}</span>
+            <b key={question.index}>{question.index}</b><span>/{question.total}</span>
+            <span className="ssp-count-track" aria-hidden="true"><i style={{ transform: `scaleX(${question.index / question.total})` }} /></span>
           </div>
         )}
         <div className="ssp-top-actions">
-          {meStanding && <span className="ssp-mescore" title="Your correct answers">✓ {meStanding.correct}</span>}
+          {phase !== 'done' && phase !== 'intro' && (
+            <span className="ssp-mescore" title="Your correct answers">
+              <b key={myScore} className="ssp-pop">{myScore}</b> ✓
+              {streak >= 2 && <em key={`s${streak}`} className="ssp-streak-pill">🔥{streak}</em>}
+            </span>
+          )}
           <button type="button" className="ssp-icon-btn" onClick={onToggleMute} aria-label={muted ? 'Sound on' : 'Sound off'}>{muted ? '🔇' : '🔊'}</button>
           {phase !== 'done' && (
             confirmLeave ? (
               <span className="ssp-confirm">
-                Leave the sprint?
+                Leave?
                 <button type="button" className="ssp-text-btn ssp-text-btn--danger" onClick={onLeave}>Leave</button>
                 <button type="button" className="ssp-text-btn" onClick={() => setConfirmLeave(false)}>Stay</button>
               </span>
@@ -233,28 +378,40 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       {phase === 'intro' && (
         <main className="ssp-intro">
           <div className="ssp-intro-icon" aria-hidden="true">{sys.icon}</div>
-          <h1>On your marks</h1>
-          <p>20 seconds a question · 10 seconds on the answer · vote to skip when you are ready</p>
-          <div className="ssp-intro-dots" aria-hidden="true"><i /><i /><i /></div>
+          <p className="ssp-intro-kicker">{sys.name} sprint</p>
+          {count != null ? (
+            <div key={String(count)} className={`ssp-countdown${count === 'GO' ? ' is-go' : ''}`} role="status">{count}</div>
+          ) : (
+            <h1>On your marks</h1>
+          )}
+          <p className="ssp-intro-rules">
+            <span>⏱ 20 s a question</span><span>📖 10 s on the answer</span><span>⏭ vote to skip</span><span>🏆 most correct wins</span>
+          </p>
         </main>
       )}
 
       {(phase === 'question' || phase === 'explain') && question && (
         <main className="ssp-stage">
           <section className="ssp-main">
-            <div className={`ssp-timer${phase === 'explain' ? ' is-explain' : ''}${phase === 'question' && left <= 5 ? ' is-low' : ''}`}>
+            <div className={`ssp-timer${phase === 'explain' ? ' is-explain' : ''}${low ? ' is-low' : ''}`}>
               <div className="ssp-timer-bar">
                 <span
                   key={`${phase}-${question.index}`}
                   className="ssp-timer-fill"
                   style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}
                 />
+                <span key={`r-${phase}-${question.index}`} className="ssp-timer-runner" style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}>🏃</span>
               </div>
-              <span className="ssp-timer-num">{left}s</span>
-              <span className="ssp-timer-label">{phase === 'explain' ? 'explanation' : 'to answer'}</span>
+              <span key={`n-${left}`} className="ssp-timer-num">{left}s</span>
+              <span className="ssp-timer-label">{phase === 'explain' ? 'read the answer' : 'to answer'}</span>
             </div>
 
-            <article className="ssp-card">
+            <article
+              key={`card-${question.index}`}
+              className={`ssp-card${fx && phase === 'question' && fx.kind === 'bad' && mine ? ' is-shake' : ''}${phase === 'explain' ? ' is-reveal' : ''}`}
+            >
+              {fx && phase === 'question' && mine && <Burst key={fx.key} kind={fx.kind} count={fx.kind === 'ok' ? 22 : 10} />}
+              {popup && phase === 'question' && mine?.correct && <span key={popup.key} className="ssp-float">{popup.text}</span>}
               <div className="ssp-chips">
                 <span className="ssp-chip">{question.topic}</span>
                 <span className={`ssp-chip ssp-chip--exam ssp-chip--${question.exam}`}>{EXAM_TAG[question.exam] || question.exam}</span>
@@ -262,29 +419,35 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               <h2 className="ssp-q">{question.question}</h2>
               <div className="ssp-options" role="group" aria-label="Answers">
                 {question.options.map((opt, i) => {
-                  const isMine = mine?.index === i;
+                  const isMine = myPick === i;
                   const isRight = phase === 'explain' && reveal.correctIndex === i;
                   const isWrongPick = phase === 'explain' && isMine && reveal.correctIndex !== i;
+                  const isPeek = phase === 'explain' && peek === i;
                   const pickers = phase === 'explain' ? reveal.results.filter(r => r.index === i) : [];
                   const cls = ['ssp-opt'];
                   if (isMine) cls.push('is-mine');
                   if (isRight) cls.push('is-right');
                   if (isWrongPick) cls.push('is-wrong');
-                  if (phase === 'explain' && !isRight && !isMine) cls.push('is-dim');
+                  if (phase === 'explain' && !isRight && !isMine) cls.push('is-other');
+                  if (isPeek) cls.push('is-peek');
+                  if (phase === 'question' && mine && !isMine) cls.push('is-faded');
                   return (
                     <button
                       key={i}
                       type="button"
                       className={cls.join(' ')}
-                      onClick={() => answer(i)}
-                      disabled={phase !== 'question' || Boolean(mine) || left <= 0}
-                      aria-pressed={isMine}
+                      style={{ '--i': i }}
+                      onClick={() => (phase === 'explain' ? showWhy(i) : answer(i))}
+                      disabled={phase === 'question' ? (Boolean(mine) || left <= 0) : false}
+                      aria-pressed={phase === 'explain' ? isPeek : isMine}
+                      aria-label={phase === 'explain' && !isRight ? `${opt} — show why it is wrong` : undefined}
                     >
-                      <span className="ssp-opt-letter">{LETTERS[i]}</span>
+                      <span className="ssp-opt-letter">{isRight ? '✓' : isWrongPick ? '✗' : LETTERS[i]}</span>
                       <span className="ssp-opt-text">{opt}</span>
+                      {phase === 'explain' && !isRight && <span className="ssp-opt-why">{isPeek ? 'shown ↓' : 'why? ↓'}</span>}
                       {pickers.length > 0 && (
                         <span className="ssp-opt-pickers" title={pickers.map(p => p.username).join(', ')}>
-                          {pickers.slice(0, 4).map(p => <i key={p.id}>{(p.username || '?').replace(/\s*🤖$/, '').slice(0, 1).toUpperCase()}</i>)}
+                          {pickers.slice(0, 4).map(p => <i key={p.id} className={p.id === myId ? 'is-me' : ''}>{(p.username || '?').replace(/\s*🤖$/, '').slice(0, 1).toUpperCase()}</i>)}
                           {pickers.length > 4 && <i>+{pickers.length - 4}</i>}
                         </span>
                       )}
@@ -295,28 +458,45 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
 
               {phase === 'question' && mine && (
                 <p className={`ssp-locked${mine.correct === true ? ' is-right' : mine.correct === false ? ' is-wrong' : ''}`} role="status">
-                  {mine.correct == null ? 'Locked in…' : mine.correct ? '✓ Correct — locked in' : '✗ Not this one — answer shows when the clock runs out'}
+                  {mine.correct == null ? 'Locked in…' : mine.correct ? '✓ Correct! Locked in' : '✗ Not this one. The answer shows when the clock runs out'}
                 </p>
               )}
-              {phase === 'question' && !mine && left <= 0 && <p className="ssp-locked is-wrong" role="status">Time</p>}
+              {phase === 'question' && !mine && left <= 0 && <p className="ssp-locked is-wrong" role="status">⏱ Time!</p>}
 
               {phase === 'explain' && (
                 <div className="ssp-explain">
                   <p className="ssp-explain-head">
-                    {mine ? (reveal.correctIndex === mine.index ? <b className="ok">✓ You got it</b> : <b className="bad">✗ Missed</b>) : <b className="bad">⏱ No answer</b>}
+                    {myResult?.answered || mine
+                      ? (reveal.correctIndex === myPick ? <b className="ok">✓ You got it</b> : <b className="bad">✗ Missed</b>)
+                      : <b className="bad">⏱ No answer</b>}
                     <span>Answer: <strong>{reveal.options[reveal.correctIndex]}</strong></span>
                   </p>
                   <p className="ssp-explain-text">{reveal.explanation}</p>
+                  {peek != null && reveal.why?.[peek] ? (
+                    <div key={peek} className="ssp-why" role="status">
+                      <p className="ssp-why-head"><span className="ssp-why-letter">{LETTERS[peek]}</span><span>Why not <b>{reveal.options[peek]}</b>?</span></p>
+                      <p className="ssp-why-text">{reveal.why[peek]}</p>
+                    </div>
+                  ) : (
+                    <p className="ssp-why-hint">Tap any other option to see why it is wrong.</p>
+                  )}
                 </div>
               )}
             </article>
 
             <div className="ssp-skip-row">
               <button type="button" className={`ssp-skip${voted ? ' is-voted' : ''}`} onClick={skip} disabled={voted}>
-                {voted ? '✓ Voted to skip' : phase === 'explain' ? (reveal.isLast ? 'Finish ⏭' : 'Next question ⏭') : mine ? 'Skip the wait ⏭' : 'Skip question ⏭'}
+                {voted ? '✓ Voted to skip' : phase === 'explain' ? (reveal.isLast ? 'Finish 🏁' : 'Next question ⏭') : mine ? 'Skip the wait ⏭' : 'Skip question ⏭'}
               </button>
               <span className="ssp-skip-count">
-                {progress.voters > 1 ? `${progress.votes}/${progress.voters} voted to skip` : phase === 'explain' ? 'Moves on by itself when the bar runs out' : 'Skip moves straight to the answer'}
+                {progress.voters > 1 ? (
+                  <>
+                    <span className="ssp-vote-dots" aria-hidden="true">
+                      {Array.from({ length: progress.voters }, (_, i) => <i key={i} className={i < progress.votes ? 'on' : ''} />)}
+                    </span>
+                    {progress.votes}/{progress.voters} voted to skip
+                  </>
+                ) : phase === 'explain' ? 'Moves on by itself when the bar runs out' : 'Skip jumps straight to the answer'}
               </span>
             </div>
           </section>
@@ -328,14 +508,14 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                 const answered = progress.answered?.includes(p.id);
                 const res = phase === 'explain' ? reveal.results.find(r => r.id === p.id) : null;
                 return (
-                  <li key={p.id} className={`ssp-row${p.id === myId ? ' is-me' : ''}`}>
-                    <span className="ssp-row-place">{i + 1}</span>
-                    <span className="ssp-row-name">{p.username}</span>
+                  <li key={p.id} className={`ssp-row${p.id === myId ? ' is-me' : ''}${i === 0 && p.correct > 0 ? ' is-lead' : ''}`} style={{ '--i': i }}>
+                    <span className="ssp-row-place">{i === 0 && p.correct > 0 ? '👑' : i + 1}</span>
+                    <span className="ssp-row-name">{p.username}{p.streak >= 3 ? <em className="ssp-row-fire"> 🔥{p.streak}</em> : null}</span>
                     <span className="ssp-row-state">
                       {phase === 'question' ? (answered ? <i className="dot on" title="Answered" /> : <i className="dot" title="Thinking" />)
                         : res ? (res.correct ? <i className="mark ok">✓{res.seconds != null ? ` ${res.seconds}s` : ''}</i> : <i className="mark bad">{res.answered ? '✗' : '–'}</i>) : null}
                     </span>
-                    <span className="ssp-row-score">{p.correct}</span>
+                    <span key={`${p.id}-${p.correct}`} className="ssp-row-score">{p.correct}</span>
                   </li>
                 );
               })}
@@ -352,45 +532,114 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   );
 }
 
+/** One question in the results review: tap any option to see why it is wrong. */
+function ReviewItem({ h, myId, open, onToggle }) {
+  const pick = h.picks ? h.picks[myId] : undefined;
+  const right = pick != null && pick === h.correctIndex;
+  const [peek, setPeek] = useState(pick != null && !right ? pick : null);
+  const options = h.options || [];
+  return (
+    <li className={`ssp-rv${right ? ' is-right' : ' is-miss'}${open ? ' is-open' : ''}`}>
+      <button type="button" className="ssp-rv-head" onClick={onToggle} aria-expanded={open}>
+        <span className="ssp-rv-n">{h.index}</span>
+        <span className="ssp-rv-q">{h.question}</span>
+        <span className="ssp-rv-mark">{right ? '✓' : pick == null ? '–' : '✗'}</span>
+      </button>
+      {open && (
+        <div className="ssp-rv-body">
+          <div className="ssp-rv-opts">
+            {options.map((o, i) => {
+              const isRight = i === h.correctIndex;
+              const cls = ['ssp-rv-opt'];
+              if (isRight) cls.push('is-right');
+              if (i === pick && !isRight) cls.push('is-wrong');
+              if (peek === i) cls.push('is-peek');
+              return (
+                <button key={i} type="button" className={cls.join(' ')} onClick={() => { setPeek(isRight ? null : i); sprintSfx.peek(); }}>
+                  <span className="ssp-opt-letter">{isRight ? '✓' : i === pick ? '✗' : LETTERS[i]}</span>
+                  <span>{o}</span>
+                  {i === pick && <em>your pick</em>}
+                </button>
+              );
+            })}
+          </div>
+          {peek != null && h.why?.[peek]
+            ? <p className="ssp-rv-why"><b>Why not {options[peek]}?</b> {h.why[peek]}</p>
+            : <p className="ssp-rv-why ok"><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
+        </div>
+      )}
+    </li>
+  );
+}
+
 function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain }) {
   const rows = result.players || [];
   const me = rows.find(r => r.id === myId) || rows.find(r => r.username === username);
+  const meId = me?.id || myId;
   const top = rows.slice(0, 3);
   const exam = EXAMS.find(e => e.id === result.exam);
+  const pct = me && result.total ? Math.round((me.correct / result.total) * 100) : 0;
+  const won = me && rows.length > 1 && me.place === 1;
+  const party = won || pct >= 80;
+  const [filter, setFilter] = useState('missed');
+  const [open, setOpen] = useState(null);
+  const history = result.history || [];
+  const missedCount = history.filter(h => !(h.picks && h.picks[meId] === h.correctIndex)).length;
+  const shown = history.filter(h => {
+    const ok = h.picks && h.picks[meId] === h.correctIndex;
+    return filter === 'all' ? true : filter === 'missed' ? !ok : ok;
+  });
+  const verdict = pct >= 90 ? 'Photo finish perfection' : pct >= 75 ? 'Blistering pace' : pct >= 50 ? 'Solid split' : 'Warm-up lap';
+
   return (
     <main className="ssp-results">
+      {party && <Confetti />}
       <div className="ssp-results-head">
         <p className="ssp-kicker">{result.system?.icon} {result.system?.name} sprint{exam ? ` · ${exam.label}` : ''}{result.reason === 'forfeit' ? ' · ended early' : ''}</p>
-        <h1>{rows.length > 1 ? `${result.winner} wins` : 'Sprint complete'}</h1>
-        {me && <p className="ssp-results-me">You got <b>{me.correct}</b> of {result.total} right{me.bestStreak > 1 ? ` · best streak ${me.bestStreak}` : ''}</p>}
+        <h1>{rows.length > 1 ? (won ? '🏆 You win!' : `${result.winner} wins`) : '🏁 Sprint complete'}</h1>
+        {me && (
+          <div className="ssp-scorecard">
+            <div className="ssp-ring" style={{ '--p': pct }}>
+              <span><b><CountUp to={me.correct} /></b><small>/{result.total}</small></span>
+            </div>
+            <div className="ssp-scorecard-text">
+              <strong>{verdict}</strong>
+              <span>{pct}% correct{me.bestStreak > 1 ? ` · best streak 🔥${me.bestStreak}` : ''}{rows.length > 1 ? ` · ${ordinal(me.place)} of ${rows.length}` : ''}</span>
+              <small>Saved to your sprint stats</small>
+            </div>
+          </div>
+        )}
       </div>
 
       {rows.length > 1 && (
         <div className="ssp-podium">
           {[1, 0, 2].map(i => top[i] && (
-            <div key={top[i].id} className={`ssp-step ssp-step--${i + 1}`}>
+            <div key={top[i].id} className={`ssp-step ssp-step--${i + 1}${top[i].id === meId ? ' is-me' : ''}`}>
+              {i === 0 && <span className="ssp-step-crown" aria-hidden="true">👑</span>}
               <span className="ssp-step-name">{top[i].username}</span>
-              <span className="ssp-step-score">{top[i].correct}</span>
+              <span className="ssp-step-score">{top[i].correct} ✓</span>
               <span className="ssp-step-block">{i + 1}</span>
             </div>
           ))}
         </div>
       )}
 
-      <table className="ssp-table">
-        <thead><tr><th>#</th><th>Player</th><th>Correct</th><th>Accuracy</th><th>Time on correct</th></tr></thead>
-        <tbody>
-          {rows.map(r => (
-            <tr key={r.id} className={r.id === me?.id ? 'is-me' : ''}>
-              <td>{r.place}</td>
-              <td>{r.username}</td>
-              <td><b>{r.correct}</b>/{result.total}</td>
-              <td>{result.total ? Math.round((r.correct / result.total) * 100) : 0}%</td>
-              <td>{r.seconds}s</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {rows.length > 1 && (
+        <table className="ssp-table">
+          <thead><tr><th>#</th><th>Player</th><th>Correct</th><th>Accuracy</th><th>Time on correct</th></tr></thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={r.id} className={r.id === meId ? 'is-me' : ''} style={{ '--i': i }}>
+                <td>{r.place}</td>
+                <td>{r.username}</td>
+                <td><b>{r.correct}</b>/{result.total}</td>
+                <td>{result.total ? Math.round((r.correct / result.total) * 100) : 0}%</td>
+                <td>{r.seconds}s</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
 
       {me?.review && (
         <div className="ssp-review">
@@ -404,24 +653,41 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
               {me.review.weak.length ? me.review.weak.map(t => <span key={t.topic} className="ssp-tag bad">{t.topic} {t.correct}/{t.played}</span>) : <span className="ssp-muted">Nothing missed</span>}
             </div>
           </div>
-          {me.review.missed.length > 0 && (
-            <details className="ssp-missed">
-              <summary>Questions you missed ({me.review.missed.length})</summary>
-              <ul>
-                {me.review.missed.map((m, i) => (
-                  <li key={i}><span>{m.question}</span><b>{m.answer}</b></li>
-                ))}
-              </ul>
-            </details>
-          )}
         </div>
       )}
 
+      {history.length > 0 && (
+        <section className="ssp-reviewall">
+          <div className="ssp-reviewall-head">
+            <h2>Review the run</h2>
+            <div className="ssp-seg" role="group" aria-label="Which questions">
+              {[['missed', `Missed ${missedCount}`], ['right', `Right ${history.length - missedCount}`], ['all', `All ${history.length}`]].map(([id, label]) => (
+                <button key={id} type="button" className={filter === id ? 'is-on' : ''} aria-pressed={filter === id} onClick={() => { setFilter(id); setOpen(null); sprintSfx.tap(); }}>{label}</button>
+              ))}
+            </div>
+          </div>
+          <p className="ssp-muted">Open a question and tap any option to see why it is wrong.</p>
+          {shown.length ? (
+            <ol className="ssp-rv-list">
+              {shown.map(h => (
+                <ReviewItem key={h.index} h={h} myId={meId} open={open === h.index} onToggle={() => { setOpen(o => (o === h.index ? null : h.index)); sprintSfx.tap(); }} />
+              ))}
+            </ol>
+          ) : <p className="ssp-muted">{filter === 'missed' ? 'Nothing missed. Clean run!' : 'None here.'}</p>}
+        </section>
+      )}
+
       <div className="ssp-results-actions">
-        {isHost && <button type="button" className="ssp-btn ssp-btn--go" onClick={onPlayAgain}>Run it again</button>}
+        {isHost && <button type="button" className="ssp-btn ssp-btn--go" onClick={onPlayAgain}>🏃 Run it again</button>}
         {!isHost && <span className="ssp-muted">The host can start another sprint.</span>}
         <button type="button" className="ssp-btn" onClick={onLeave}>Leave</button>
       </div>
     </main>
   );
+}
+
+function ordinal(n) {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }

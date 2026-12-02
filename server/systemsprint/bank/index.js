@@ -11,7 +11,11 @@
  */
 
 const SOURCES = {
-  psychiatry: { file: require('./psychiatry'), prefix: 'PSY', name: 'Psychiatry', icon: '🧠' },
+  psychiatry: {
+    file: require('./psychiatry'), prefix: 'PSY', name: 'Psychiatry', icon: '🧠',
+    // Why each wrong option is wrong, keyed by row number, aligned to the row's wrong list.
+    why: Object.assign({}, require('./why/psychiatry-a'), require('./why/psychiatry-b'), require('./why/psychiatry-c')),
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
@@ -20,9 +24,11 @@ const questions = [];
 for (const [system, src] of Object.entries(SOURCES)) {
   src.file.forEach((row, i) => {
     const [exam, topic, question, answer, wrong, explanation] = row;
+    const n = String(i + 1).padStart(3, '0');
     questions.push({
-      id: `${src.prefix}-${String(i + 1).padStart(3, '0')}`,
+      id: `${src.prefix}-${n}`,
       system, exam, topic, question, answer, wrong, explanation,
+      why: (src.why && src.why[n]) || [],
     });
   });
 }

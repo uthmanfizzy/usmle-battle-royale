@@ -12,6 +12,7 @@ import ScanMasterLobby from './ScanMasterLobby';
 import BuzzFunLobby from './BuzzFunLobby';
 import ScanMasterHome from './ScanMasterHome';
 import ClueLadderHome, { ClueLadderLobby } from './ClueLadderHome';
+import SystemSprintHome from './SystemSprintHome';
 import { SystemSprintLobby } from './SystemSprint';
 
 // Where a duel can draw its questions from. The ids are game_modes tags and
@@ -297,6 +298,27 @@ export default function PlayPage({
     if (clPending) setClPending(null);
     return undefined;
   }, [clPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // System Sprint's front door works the same way: quick join is a random
+  // open sprint room (or a new one), and the track / exam / length picked on
+  // the page are applied once the player is the host (ssPending).
+  const [ssHome, setSsHome] = useState(false);
+  const [ssPending, setSsPending] = useState(null);
+  const [ssBusy, setSsBusy] = useState(false);
+  const ssGo = (action, opts, extra = {}) => {
+    if (onClearError) onClearError();
+    setSelectedMode('system_sprint');
+    if (action === 'create' || action === 'find') setSsPending(opts || null);
+    setSsBusy(true);
+    onModeSelect({ mode: 'system_sprint', action, squadSize, fillTeam, exam: selectedExam, step: selectedStep, ...extra });
+  };
+  useEffect(() => {
+    if (error) { setSsPending(null); setSsBusy(false); return undefined; }
+    if (!lobbyId || lobbyGameMode !== 'system_sprint') return undefined;
+    setSsBusy(false);
+    if (ssPending && isHost) onSsOptions?.(ssPending);
+    if (ssPending) setSsPending(null);
+    return undefined;
+  }, [ssPending, error, lobbyId, isHost, lobbyGameMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const [joinError, setJoinError] = useState('');
 
   // The lobby overlay titles itself from the lobby's OWN mode, not whatever is
@@ -648,6 +670,7 @@ export default function PlayPage({
                       if (mode.id === 'medjinx') setJinxHome(true);
                       if (mode.id === 'scan_master') setScanHome(true);
                       if (mode.id === 'clue_ladder') setClHome(true);
+                      if (mode.id === 'system_sprint') setSsHome(true);
                     }}
                     aria-pressed={active}
                     disabled={!isEnabled}
@@ -780,6 +803,20 @@ export default function PlayPage({
         document.body,
       )}
 
+      {/* ── The System Sprint front door. ── */}
+      {ssHome && createPortal(
+        <SystemSprintHome
+          username={username}
+          error={lobbyId ? '' : error}
+          busy={ssBusy}
+          onBack={() => { setSsHome(false); setSsBusy(false); if (onClearError) onClearError(); }}
+          onCreate={(opts) => ssGo('create', opts)}
+          onJoin={(code) => ssGo('join', null, { lobbyCode: code })}
+          onQuickPlay={(opts) => ssGo('find', opts)}
+        />,
+        document.body,
+      )}
+
       {scanHome && createPortal(
         <ScanMasterHome
           username={username}
@@ -839,7 +876,7 @@ export default function PlayPage({
       {/* ── LOBBY OVERLAY — shows when a lobby is active ───────────────────── */}
       {/* When the MedJinx home page is up it sits on the body, outside this
           wrapper, so the lobby has to join it there to appear on top. */}
-      {lobbyId && !mmSearching && ((node) => ((jinxHome || scanHome || clHome) ? createPortal(node, document.body) : node))(
+      {lobbyId && !mmSearching && ((node) => ((jinxHome || scanHome || clHome || ssHome) ? createPortal(node, document.body) : node))(
         <div className={`lobby-overlay${lobbyGameMode === 'medjinx' ? ' lobby-overlay--mjx' : ''}${lobbyGameMode === 'clue_ladder' ? ' lobby-overlay--cl' : ''}`}>
           {/* MedJinx's lobby is a room in the same pixel night ward as the
               game, so the match looks the same from setup to podium. */}

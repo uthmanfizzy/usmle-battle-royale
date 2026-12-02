@@ -4344,6 +4344,12 @@ io.on('connection', (socket) => {
       const rooms = open.filter(l => l.gameMode === 'clue_ladder');
       lobby = rooms[Math.floor(Math.random() * rooms.length)];
     }
+    // System Sprint's quick join comes from its own page: a random open
+    // sprint room, or a fresh one. Never another mode's room.
+    if (gameMode === 'system_sprint') {
+      const rooms = open.filter(l => l.gameMode === 'system_sprint');
+      lobby = rooms[Math.floor(Math.random() * rooms.length)];
+    }
 
     // Second choice is SOMEBODY ELSE'S ROOM, whatever mode it is on.
     //
@@ -4360,7 +4366,7 @@ io.on('connection', (socket) => {
     // ranked match. The host presses Start now, so an open duel is just
     // another room with someone waiting in it, and the player who lands there
     // sees the duel's settings and can leave before a single question.
-    if (!lobby && gameMode !== 'clue_ladder') lobby = open.sort(byFullest)[0];
+    if (!lobby && gameMode !== 'clue_ladder' && gameMode !== 'system_sprint') lobby = open.sort(byFullest)[0];
 
     if (lobby) {
       lobby.players.set(socket.id, {
@@ -5100,6 +5106,28 @@ app.get('/api/clue-ladder/catalog', rateLimit(60, 60000), (req, res) => {
 // System Sprint's systems, with question counts per exam focus.
 app.get('/api/system-sprint/catalog', rateLimit(60, 60000), (req, res) => {
   res.json(systemSprint.catalog());
+});
+
+/**
+ * The System Sprint home page's live strip: players connected, sprint rooms
+ * open to join (with their settings, so the page can show them) and how many
+ * sprints are running right now.
+ */
+app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
+  const mine = [...lobbies.values()].filter(l => l.gameMode === 'system_sprint');
+  const rooms = mine
+    .filter(l => l.status === 'waiting' && l.openToQuickJoin !== false && l.players.size >= 1
+      && l.players.size < systemSprint.MAX_PLAYERS)
+    .slice(0, 8)
+    .map(l => {
+      const o = systemSprint.sanitizeOptions(l.ssOptions);
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count };
+    });
+  res.json({
+    online: io.engine.clientsCount,
+    rooms,
+    racing: mine.filter(l => l.status === 'system_sprint').length,
+  });
 });
 
 app.get('/api/medjinx/catalog', rateLimit(60, 60000), (req, res) => {
@@ -10963,6 +10991,7 @@ const LB_MODES = {
   medjinx:     { by: 'wins' },
   clue_ladder: { by: 'correct' },
   scan_master: { by: 'correct' },
+  system_sprint: { by: 'correct' },
 };
 
 app.get('/api/leaderboard/mode/:mode', optionalAuth, async (req, res) => {

@@ -16,6 +16,8 @@ for (const q of questions) {
   if (!Array.isArray(q.wrong) || q.wrong.length !== 3) { say(q, 'needs exactly 3 wrong options'); continue; }
   const opts = [q.answer, ...q.wrong].map(s => String(s).trim().toLowerCase());
   if (new Set(opts).size !== 4) say(q, 'options are not all different');
+  if (!Array.isArray(q.why) || q.why.length !== 3 || q.why.some(w => typeof w !== 'string' || !w.trim())) say(q, 'needs 3 why-wrong notes (bank/why)');
+  else if (q.why.some(w => w.length > 200)) say(q, 'why-wrong note over 200 chars');
   const key = q.question.trim().toLowerCase();
   if (seenQ.has(key)) say(q, 'duplicate question text');
   seenQ.add(key);
@@ -26,7 +28,7 @@ for (const q of questions) {
   if (q.question.length > 220) say(q, `question too long to read in 20 s (${q.question.length} chars)`);
   if (q.explanation.length > 320) say(q, `explanation too long to read in 10 s (${q.explanation.length} chars)`);
   // Smart quotes break nothing here, but keep the bank plain ASCII punctuation.
-  for (const s of [q.question, q.answer, q.explanation, ...q.wrong]) {
+  for (const s of [q.question, q.answer, q.explanation, ...q.wrong, ...(q.why || [])]) {
     if (/[‘’“”]/.test(s)) { say(q, 'contains curly quotes'); break; }
   }
 }
