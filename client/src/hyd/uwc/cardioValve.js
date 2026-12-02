@@ -175,13 +175,12 @@ export default [
   },
   {
     id: 'uwc_ca453', src: 'CA-453', chapter: 'uwc-ca-valve', tag: 'Ortner syndrome',
-    ask: 'Cause of the hoarseness?',
-    s: 'A woman with **mitral stenosis** has a **loud S1**, a **diastolic rumble** and **new hoarseness**.',
+    ask: 'What is the most likely cause of her hoarseness?',
+    s: 'A 34-year-old Asian woman has exertional dyspnea, edema and PND, and **recent hoarseness**. She has a **loud S1** and a **mid-diastolic rumble at the apex**.',
     w: {
-      'mitral stenosis': 'The left atrium is under high pressure.',
-      'loud S1': 'Thick mitral leaflets close forcefully.',
-      'diastolic rumble': 'Flow across the narrow mitral valve.',
-      'new hoarseness': 'A vocal cord nerve is being stretched.',
+      'recent hoarseness': 'Compression of the left recurrent laryngeal nerve.',
+      'loud S1': 'Mitral stenosis keeps the leaflets wide open until systole.',
+      'mid-diastolic rumble at the apex': 'An apical diastolic rumble: mitral stenosis.',
     },
     a: 'Compression of the left recurrent laryngeal nerve',
     wrong: {
@@ -190,8 +189,14 @@ export default [
       'Phrenic nerve palsy': 'Affects the diaphragm.',
       'Thyroid enlargement': 'Not suggested.',
     },
-    x: 'An enlarged left atrium and pulmonary artery can compress the left recurrent laryngeal nerve, which loops under the aortic arch (Ortner syndrome).',
-    hy: ['Big LA: dysphagia (oesophagus) and hoarseness (recurrent laryngeal nerve).'],
+    ow: {
+      A: 'Laryngeal edema occurs with allergy or trauma.',
+      B: 'Vocal cord polyps come from voice overuse.',
+      C: 'Impaired arterial supply does not cause hoarseness.',
+      D: 'Epithelial sloughing does not cause hoarseness here.',
+    },
+    x: 'Rheumatic mitral stenosis enlarges the left atrium and raises pulmonary artery pressure. The enlarged left atrium or pulmonary artery can compress the left recurrent laryngeal nerve, which loops under the aortic arch, causing hoarseness (Ortner syndrome).',
+    hy: ['Ortner syndrome: hoarseness from left recurrent laryngeal nerve compression.', 'Left recurrent laryngeal nerve loops under: the aortic arch.', 'Mitral stenosis: loud S1, opening snap, diastolic rumble.', 'Enlarged LA also compresses: the esophagus.'],
   },
   {
     id: 'uwc_ca652', src: 'CA-652', chapter: 'uwc-ca-valve', tag: 'Mixed rheumatic valve disease',
@@ -831,12 +836,12 @@ export default [
   },
   {
     id: 'uwc_ca386', src: 'CA-386', chapter: 'uwc-ca-valve', tag: 'Janeway lesions',
-    ask: 'What are the palm lesions?',
-    s: 'A man has **fever**, a **new apical holosystolic murmur** and **flat, red, painless lesions on his palms**.',
+    ask: 'What do the skin lesions represent?',
+    s: 'A 32-year-old man has days of **high fever**, dyspnea and fatigue, with a **new apical holosystolic murmur** and **flat, red, nontender lesions on the palms**.',
     w: {
-      'fever': 'Bacteria are circulating in the bloodstream.',
+      'high fever': 'Bacteremia from infective endocarditis.',
       'new apical holosystolic murmur': 'Mitral regurgitation from valve destruction.',
-      'flat, red, painless lesions on his palms': 'Janeway lesions from septic emboli.',
+      'flat, red, nontender lesions on the palms': 'Painless palmar macules: Janeway lesions.',
     },
     a: 'Septic microemboli',
     wrong: {
@@ -845,8 +850,14 @@ export default [
       'Drug rash': 'Not this pattern.',
       'Haemorrhages in the retina': 'Roth spots.',
     },
-    x: 'Janeway lesions are painless septic emboli on palms and soles. Osler nodes are painful immune complex nodules on the fingertips.',
-    hy: ['FROM JANE: fever, Roth spots, Osler nodes, murmur, Janeway, anaemia, nail haemorrhages, emboli.'],
+    ow: {
+      A: 'Local vascular growth describes angiomas.',
+      B: 'Granulomas are not endocarditis skin lesions.',
+      D: 'Immune complex lesions are Osler nodes, which are painful.',
+      E: 'They are not primary infections of the skin.',
+    },
+    x: 'Janeway lesions are painless, flat, red macules on the palms and soles in infective endocarditis, caused by septic microemboli with small abscesses. Osler nodes are painful nodules on finger pads from immune complexes. Splinter hemorrhages and Roth spots are other signs.',
+    hy: ['Janeway lesions: painless, septic microemboli.', 'Osler nodes: painful, immune complexes.', 'Roth spots: retinal hemorrhages with pale centers.', 'Endocarditis: fever plus new murmur.'],
   },
   {
     id: 'uwc_ca645', src: 'CA-645', chapter: 'uwc-ca-valve', tag: 'Splinter haemorrhages',
@@ -906,11 +917,13 @@ export default [
   },
   {
     id: 'uwc_ca193', src: 'CA-193', chapter: 'uwc-ca-valve', tag: 'Libman-Sacks endocarditis',
-    ask: 'Diagnosis?',
-    s: 'A young woman dies of an MI. Autopsy shows **small sterile vegetations on both sides of the mitral leaflets** and **wire-loop glomeruli**.',
+    ask: 'Which condition did she most likely have?',
+    s: 'A 38-year-old woman dies of an MI with **LAD plaque rupture**. Autopsy shows **mitral leaflets with many small vegetations on both surfaces**, **arteriolar fibrinoid necrosis** and **wire-loop glomerular changes**.',
     w: {
-      'small sterile vegetations on both sides of the mitral leaflets': 'Libman-Sacks endocarditis of lupus.',
-      'wire-loop glomeruli': 'Diffuse proliferative lupus nephritis.',
+      'LAD plaque rupture': 'Premature atherosclerosis in a young woman.',
+      'mitral leaflets with many small vegetations on both surfaces': 'Small vegetations on both valve sides: Libman-Sacks.',
+      'arteriolar fibrinoid necrosis': 'Fibrinoid necrosis of arterioles: immune vasculitis.',
+      'wire-loop glomerular changes': 'Wire loops: diffuse proliferative lupus nephritis.',
     },
     a: 'Systemic lupus erythematosus',
     wrong: {
@@ -919,8 +932,14 @@ export default [
       'Marantic endocarditis from cancer': 'Not with lupus nephritis.',
       'Carcinoid': 'Right-sided plaques.',
     },
-    x: 'Libman-Sacks endocarditis: sterile vegetations on both surfaces of the mitral valve in SLE. Antiphospholipid antibodies raise thrombosis risk.',
-    hy: ['SLE causes LSE: Libman-Sacks endocarditis.'],
+    ow: {
+      A: 'Bacterial vegetations are large and destructive, without wire loops.',
+      B: 'Churg-Strauss causes asthma and eosinophilia.',
+      D: 'GPA causes upper airway and lung disease with crescents.',
+      E: 'Buerger disease affects smokers\' small limb vessels.',
+    },
+    x: 'Systemic lupus erythematosus causes Libman-Sacks endocarditis: small sterile vegetations on both sides of the mitral valve. Lupus also causes wire-loop lupus nephritis, vasculitis and accelerated atherosclerosis, making MI a leading cause of death in young women with lupus.',
+    hy: ['Libman-Sacks endocarditis: sterile vegetations on both sides of the mitral valve (SLE).', 'Wire-loop lesions: diffuse proliferative lupus nephritis.', 'SLE late cause of death: accelerated atherosclerosis (MI).', 'SLE antibodies: anti-dsDNA, anti-Smith.'],
   },
   {
     id: 'uwc_ca640', src: 'CA-640', chapter: 'uwc-ca-valve', tag: 'Marantic endocarditis',
