@@ -68,6 +68,7 @@ const GAME_MODES = [
   { id: 'oet',            label: 'OET',            icon: '🇬🇧', color: '#d6488e' },
   { id: 'clinical',       label: 'Clinical',       icon: '🩺', color: '#c9d6e2' },
   { id: 'amboss_200_concepts', label: 'Amboss 200 Concepts', icon: '🧭', color: '#84cc16' },
+  { id: 'medrx',          label: 'MedRx',          icon: '℞', color: '#f97316' },
 ];
 
 // The game_modes tag and its matching special folder id are the SAME string;
@@ -78,6 +79,7 @@ const SAUDI_MLE_MODE = 'saudi_mle';
 const OET_MODE = 'oet';
 const CLINICAL_MODE = 'clinical';
 const AMBOSS_200_MODE = 'amboss_200_concepts';
+const MEDRX_MODE = 'medrx';
 const MEHLMAN_MODE = 'mehlman_rapid_fire';
 // A bank split into steps lists every step's questions in its tab, and an
 // import into the tab keeps a question's own step tag rather than adding the
@@ -120,6 +122,7 @@ const FOLDERS = [
   { id: 'oet',              label: 'OET',                          icon: '🇬🇧', prefix: null,  special: true  },
   { id: 'clinical',         label: 'Clinical',                     icon: '🩺', prefix: null,  special: true  },
   { id: 'amboss_200_concepts', label: 'Amboss 200 Concepts',       icon: '🧭', prefix: null,  special: true  },
+  { id: 'medrx',            label: 'MedRx',                        icon: '℞', prefix: null,  special: true  },
   { id: 'medathon',         label: 'Medathon',                     icon: '🏁', prefix: null,  special: true  },
   { id: 'cardiology',       label: 'Cardiology',                   icon: '❤️',  prefix: 'CA',  special: false },
   { id: 'neurology',        label: 'Neurology',                    icon: '🧠', prefix: 'NE',  special: false },
@@ -11407,6 +11410,7 @@ const ADMIN_GAMES = [
   { id: 'oet',          icon: '🇬🇧', label: 'OET' },
   { id: 'clinical',     icon: '🩺', label: 'Clinical' },
   { id: 'amboss_200',   icon: '🧭', label: 'Amboss 200 Concepts' },
+  { id: 'medrx',        icon: '℞', label: 'MedRx' },
   { id: 'amboss_qbank', icon: '🗂️', label: 'Amboss Qbank' },
   // ── Online ──
   { id: 'battle_royale',  icon: '⚔️', label: 'Battle Royale',  online: true },
@@ -11743,6 +11747,21 @@ function GamesPanel({ subjects }) {
               <QuestionBankSubjectsPanel modeId={AMBOSS_200_MODE} modeLabel="Amboss 200 Concepts" subjects={subjects} />
               <QuestionBankImagesPanel modeId={AMBOSS_200_MODE} modeLabel="Amboss 200 Concepts" subjects={subjects} />
               <QuestionsPanel subjects={subjects} scopeTag={AMBOSS_200_MODE} />
+            </ErrorBoundary>
+          </>
+        )}
+        {/* MedRx: the same bank machinery, on its own tag; content arrives as a
+            pack built by tools/medrx. */}
+        {game === 'medrx'        && (
+          <>
+            <ErrorBoundary>
+              <GameModeSettingsPanel bankModeId={MEDRX_MODE} bankLabel="MedRx" />
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <QuestionBankPackImport modeId={MEDRX_MODE} modeLabel="MedRx" />
+              <QuestionBankSubjectsPanel modeId={MEDRX_MODE} modeLabel="MedRx" subjects={subjects} />
+              <QuestionBankImagesPanel modeId={MEDRX_MODE} modeLabel="MedRx" subjects={subjects} />
+              <QuestionsPanel subjects={subjects} scopeTag={MEDRX_MODE} />
             </ErrorBoundary>
           </>
         )}

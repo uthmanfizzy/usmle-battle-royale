@@ -30,6 +30,7 @@ const DUEL_SOURCES = [
   { id: 'oet',                label: 'OET' },
   { id: 'clinical',           label: 'Clinical' },
   { id: 'amboss_200_concepts', label: 'Amboss 200 Concepts' },
+  { id: 'medrx',              label: 'MedRx' },
   { id: 'battle_royale',      label: 'Battle Royale pool' },
   { id: 'all',                label: 'Everything' },
 ];

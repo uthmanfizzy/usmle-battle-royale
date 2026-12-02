@@ -63,6 +63,7 @@ export default function QuestionBankPackImport({ modeId, modeLabel }) {
       return;
     }
 
+    const uploaded = new Map();   // picture key -> its uploaded URL
     const todo = [];
     for (const it of pack.items) {
       const have = existing.get(norm(it.question));
@@ -77,19 +78,29 @@ export default function QuestionBankPackImport({ modeId, modeLabel }) {
       const questions = [];
       for (const it of chunk) {
         try {
-          let image_url;
-          if (it.image) {
-            const dataUrl = images[it.image];
-            if (!dataUrl) throw new Error(`picture ${it.image} missing from the pack`);
+          // Each picture is uploaded once per import, whatever uses it.
+          const urlFor = async (key) => {
+            if (uploaded.has(key)) return uploaded.get(key);
+            const dataUrl = images[key];
+            if (!dataUrl) throw new Error(`picture ${key} missing from the pack`);
             const mime = (dataUrl.match(/^data:([^;]+);/) || [])[1] || 'image/jpeg';
             const up = await apiCall('/admin/upload-image', {
               method: 'POST',
-              body: JSON.stringify({ base64: dataUrl, filename: `${it.image}.${mime.split('/')[1]}`, mimeType: mime }),
+              body: JSON.stringify({ base64: dataUrl, filename: `${key}.${mime.split('/')[1]}`, mimeType: mime }),
             });
             const ud = await up.json().catch(() => ({}));
             if (!up.ok || !ud.url) throw new Error(ud.error || 'picture upload failed');
-            image_url = ud.url;
-          }
+            uploaded.set(key, ud.url);
+            return ud.url;
+          };
+          const image_url = it.image ? await urlFor(it.image) : undefined;
+          // Optional extras: every stem figure, and the explanation's figures
+          // with the paragraph each one follows ({ image, pos }).
+          const stem_images = Array.isArray(it.stem_images) && it.stem_images.length > 1
+            ? await Promise.all(it.stem_images.map(urlFor)) : undefined;
+          const explanation_images = Array.isArray(it.explanation_images) && it.explanation_images.length
+            ? await Promise.all(it.explanation_images.map(async (e) => ({ url: await urlFor(e.image), pos: e.pos || 0 })))
+            : undefined;
           questions.push({
             question_id: it.question_id,
             question: it.question,
@@ -100,6 +111,8 @@ export default function QuestionBankPackImport({ modeId, modeLabel }) {
             explanation: it.explanation || '',
             game_modes: [modeId],
             ...(image_url ? { image_url } : {}),
+            ...(stem_images ? { stem_images } : {}),
+            ...(explanation_images ? { explanation_images } : {}),
           });
         } catch (err) {
           state.failed += 1; state.done += 1; state.error = err.message;

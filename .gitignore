@@ -30,3 +30,7 @@ tools/amboss-200/out/
 tools/amboss-qbank/work/
 tools/amboss-qbank/out/
 tools/amboss-qbank/node_modules/
+# MedRx: the parsed PDF questions, figures and built pack stay local too.
+# tools/medrx/parse.py, build.js and subjects.txt are the committed part.
+tools/medrx/work/
+tools/medrx/out/

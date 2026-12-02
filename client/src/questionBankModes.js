@@ -171,6 +171,24 @@ export const QUESTION_BANK_MODES = [
     // A fixed set: AMBOSS's list is exactly 200 questions.
     targetTotal: 200,
   },
+  {
+    // MedRx: a Step 1 bank of vignettes with step-by-step explanations,
+    // filed by system. Opened from Story Mode's Step 1 list; the content
+    // arrives as a question pack (tools/medrx), tagged 'medrx'.
+    id: 'medrx',
+    label: 'MedRx',
+    icon: '℞',
+    route: '/medrx',
+    tagline: 'Step 1 vignettes, system by system, each with a step-by-step explanation.',
+    paceScope: '__medrx__',
+    accentRgb: '249, 115, 22',   // MedRx orange
+    activityMode: 'medrx_practice',
+    allowSkip: true,
+    heroLabel: 'MedRx',
+    back: { route: '/?story=1', label: 'Story Mode' },
+    // The whole PDF bank: 429 questions.
+    targetTotal: 429,
+  },
 ];
 
 export const DEFAULT_QUESTION_BANK_MODE = QUESTION_BANK_MODES[0];

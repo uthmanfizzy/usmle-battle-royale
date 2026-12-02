@@ -5408,7 +5408,7 @@ const UWORLD_MODE_JSON = JSON.stringify([UWORLD_MODE]);
 // Whitelisted, never passed through: this string goes straight into a
 // game_modes containment filter, so an arbitrary one from the query would let a
 // caller scope these endpoints to any tag they liked.
-const QUESTION_BANK_MODE_IDS = ['uworld_adventure', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts'];
+const QUESTION_BANK_MODE_IDS = ['uworld_adventure', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts', 'medrx'];
 
 // Mehlman Rapid Fire is split by exam. Step 1 questions carry the bank's own
 // tag and Step 2 CK questions carry mehlman_rapid_fire_step2, so each step is
@@ -5491,6 +5491,7 @@ const QUESTION_BANK_ACTIVITY_MODE = {
   // Clinical was missing here, so its sessions were logged as UWorld.
   clinical:         'clinical_practice',
   amboss_200_concepts: 'amboss_200_concepts_practice',
+  medrx:            'medrx_practice',
 };
 
 // Questions whose explanation the student put aside to read later. A table of
@@ -9103,7 +9104,7 @@ function sanitizeQuestionCount(v) {
 const STUDY_SESSION_MODES = new Set([
   'solo', 'training_grounds', 'journey', 'question_bank_practice', 'saudi_mle_practice',
   'ore_lds_practice', 'mehlman_rapid_fire_practice', 'oet_practice',
-  'clinical_practice', 'amboss_200_concepts_practice',
+  'clinical_practice', 'amboss_200_concepts_practice', 'medrx_practice',
 ]);
 
 app.post('/api/study-session', requireAuth, async (req, res) => {
@@ -11609,6 +11610,16 @@ app.get('/admin/questions', adminAuth, async (req, res) => {
   res.json({ questions: questionBank, _debug: { supabaseAvailable: !!supabase, count: questionBank.length } });
 });
 
+// Stem and explanation figure lists from a question pack, as columns.
+function packImages(raw) {
+  const out = {};
+  if (Array.isArray(raw.stem_images) && raw.stem_images.length) Object.assign(out, stemImagesToDb(raw.stem_images));
+  if (Array.isArray(raw.explanation_images) && raw.explanation_images.length) {
+    Object.assign(out, explanationImagesToDb(raw.explanation_images));
+  }
+  return out;
+}
+
 app.post('/admin/questions/bulk', adminAuth, async (req, res) => {
   if (!supabase) return res.status(503).json({ error: 'Supabase not configured. Cannot save questions.' });
 
@@ -11718,6 +11729,10 @@ app.post('/admin/questions/bulk', adminAuth, async (req, res) => {
       tower_floor: n.tower_floor,
       buzz_type: n.buzz_type,
       topic_id: resolvedTopicId,
+      // Optional, from question packs: every stem figure, and the
+      // explanation's figures ([{ url, pos }]). Only written when sent, so an
+      // import without them never touches those columns.
+      ...packImages(raw),
     };
 
     try {
@@ -11754,6 +11769,7 @@ app.post('/admin/questions/bulk', adminAuth, async (req, res) => {
             // any image an admin had attached, and the topic went with it.
             topic_id: resolvedTopicId || existingByText.topic_id || null,
             image_url: raw.image_url || existingByText.image_url || null,
+            ...packImages(raw),
             updated_at: new Date().toISOString(),
           })
           .eq('id', existingByText.id)

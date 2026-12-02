@@ -192,6 +192,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 {/* Same component, different bank: the mode carries the tag it
                     filters on, the pace it plans and the colours it wears. */}
                 <Route path="/saudi-mle" element={<RouteErrorBoundary name="SaudiMLE"><UWorldAdventure mode={questionBankMode('saudi_mle')} /></RouteErrorBoundary>} />
+                <Route path="/medrx" element={<RouteErrorBoundary name="MedRx"><UWorldAdventure mode={questionBankMode('medrx')} /></RouteErrorBoundary>} />
                 <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><UWorldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
                 {/* Mehlman: a hub of two drills — the Rapid Fire bank and HY Arrows. */}
                 <Route path="/mehlman" element={<RouteErrorBoundary name="MehlmanHub"><MehlmanHub /></RouteErrorBoundary>} />

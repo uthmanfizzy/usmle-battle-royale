@@ -693,6 +693,22 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
+        {/* MedRx — Step 1 vignettes by system, on the question-bank machine
+            (/medrx): daily pace, the six ratings and review by rating. */}
+        {!isDentistry && !step2 && (
+        <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx'; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">℞</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">MEDRX</span>
+            <span className="ms-journey-sub">
+              Step 1 vignettes, system by system, each with a step-by-step explanation.
+            </span>
+          </div>
+        </button>
+        )}
+
         {/* Kaplan — a hub of its own sub-modes (100 HY Ethics, Qbank), so it
             opens /kaplan rather than a game. */}
         {!isDentistry && !step2 && (

@@ -1014,6 +1014,10 @@
 /* Amboss Quest — lime, the one hue still free that sits apart from both
    Saudi MLE's green and Mehlman's yellow. Shared by the Story Mode card and
    every card on the /amboss-quest hub. */
+.ms-journey-card--medrx { --ms-accent-rgb: 249, 115, 22; border-color: #f97316; box-shadow: 0 0 18px rgba(249, 115, 22, 0.24); }
+.ms-journey-card--medrx:hover { box-shadow: 0 0 28px rgba(249, 115, 22, 0.5); }
+.ms-journey-card--medrx .ms-journey-name { color: #fdba74; }
+.ms-journey-card--medrx .ms-journey-art-icon { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; }
 .ms-journey-card--amboss { --ms-accent-rgb: 132, 204, 22; border-color: #84cc16; box-shadow: 0 0 18px rgba(132, 204, 22, 0.22); }
 .ms-journey-card--amboss:hover { box-shadow: 0 0 28px rgba(132, 204, 22, 0.48); }
 .ms-journey-card--amboss .ms-journey-name { color: #c4f07a; }
