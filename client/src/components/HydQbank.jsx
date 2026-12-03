@@ -36,7 +36,7 @@ import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
 import { PR_CASES, PR_BY_ID, PR_CHAPTERS } from '../hyd/patho/repro';
 import { PH_CASES, PH_BY_ID, PH_CHAPTERS } from '../hyd/patho/heme';
 import { PI_CASES, PI_BY_ID, PI_CHAPTERS } from '../hyd/patho/immuno';
-import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
+import { useFaRatings, useMyFaRatings, useMwOriginalRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
@@ -183,6 +183,9 @@ export const BANKS = {
     mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
     reportBank: 'mw_concise', // "Report & skip" on a faulty case (QuestionIssues)
     extras: true, // display settings + the UW Original side panel (UwcExtras)
+    // Setup can pick cases by the rating their MW Original question got in
+    // Medworld (uworld_question_ratings, matched on each case's `src`).
+    origRatings: true,
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
     answerS: 40, readS: 40, sqlFile: 'uw-concise-ratings-migration.sql',
@@ -333,20 +336,24 @@ function markSeen(bank, id) {
   try { localStorage.setItem(bank.seenKey, JSON.stringify({ day: today(), ids: [...s] })); } catch { /* not remembered */ }
 }
 function readSetup(bank) {
-  const base = { subject: bank.subjects[0].id, size: 10, skip: true, chapters: [], ratings: [] };
+  const base = { subject: bank.subjects[0].id, size: 10, skip: true, chapters: [], ratings: [], orig: [] };
   let v = base;
   try { v = { ...base, ...JSON.parse(localStorage.getItem(bank.setupKey) || '{}') }; } catch { /* defaults */ }
   if (!bank.data[v.subject]) v = { ...v, subject: base.subject, chapters: [] };
   if (!Array.isArray(v.ratings)) v = { ...v, ratings: [] };
+  if (!Array.isArray(v.orig) || !bank.origRatings) v = { ...v, orig: [] };
   return v;
 }
 // `mine` is { caseId: rating } for this bank; a rating filter keeps only the
-// cases rated one of those (or never rated, for 'unrated').
-function poolFor(bank, { subject, skip, chapters, ratings = [] }, mine = {}) {
+// cases rated one of those (or never rated, for 'unrated'). `origMine` is
+// { 'NP-101': rating } from MW Original: the `orig` filter keeps only cases
+// whose original question (c.src) was rated one of those. Both filters stack.
+function poolFor(bank, { subject, skip, chapters, ratings = [], orig = [] }, mine = {}, origMine = {}) {
   const seen = readSeen(bank);
   const { cases } = dataFor(bank, subject);
   const inWards = cases.filter(c => !chapters.length || chapters.includes(c.chapter));
-  const rated = ratings.length ? inWards.filter(c => ratings.includes(mine[c.id] || 'unrated')) : inWards;
+  const byOrig = orig.length ? inWards.filter(c => c.src && orig.includes(origMine[c.src])) : inWards;
+  const rated = ratings.length ? byOrig.filter(c => ratings.includes(mine[c.id] || 'unrated')) : byOrig;
   return { inWards, rated, pool: skip ? rated.filter(c => !seen.has(c.id)) : rated, seen };
 }
 // The app scrolls inside #root, not the window, so scroll the page's own
@@ -530,13 +537,24 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
 
   const { cases, chapters } = dataFor(bank, cfg.subject);
-  const { inWards, rated, pool, seen } = poolFor(bank, cfg, mine.ratings);
+  const origMine = mine.orig?.ratings || {};
+  const { inWards, rated, pool, seen } = poolFor(bank, cfg, mine.ratings, origMine);
   const toggleRating = (key) => {
     const has = cfg.ratings.includes(key);
     save({ ...cfg, ratings: has ? cfg.ratings.filter(x => x !== key) : [...cfg.ratings, key] });
     S.tap();
   };
   const ratedCount = (key) => inWards.filter(c => (mine.ratings[c.id] || 'unrated') === key).length;
+  // MW Original ratings: pick the concise version of what you rated there.
+  const showOrig = !!(bank.origRatings && mine.signedIn);
+  const toggleOrig = (key) => {
+    const has = cfg.orig.includes(key);
+    save({ ...cfg, orig: has ? cfg.orig.filter(x => x !== key) : [...cfg.orig, key] });
+    S.tap();
+  };
+  const origCount = (key) => inWards.filter(c => c.src && origMine[c.src] === key).length;
+  const origAny = inWards.filter(c => c.src && origMine[c.src]).length;
+  const step = (n) => n + (showOrig ? 1 : 0);
   const want = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
   const doneToday = inWards.filter(c => seen.has(c.id)).length;
   const learned = Object.keys(progress).length;
@@ -660,9 +678,28 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
         </div>
       </section>
 
+      {showOrig && (
+        <section className="hq-panel">
+          <h2><span>4</span> Your MW Original ratings <small className="hq-h2-note">optional</small></h2>
+          <p className="hq-panel-note">Play the concise version of the Medworld questions you rated. Counts are for the wards picked above.</p>
+          <div className="hq-chips">
+            <button type="button" className={`hq-chip${cfg.orig.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, orig: [] }); S.tap(); }}>
+              ✨ Off <small>{origAny} rated</small>
+            </button>
+            {FA_RATINGS.map(r => (
+              <button key={r.key} type="button" className={`hq-chip${cfg.orig.includes(r.key) ? ' is-on' : ''}`} onClick={() => toggleOrig(r.key)}>
+                {r.icon} {r.label} <small>{origCount(r.key)}</small>
+              </button>
+            ))}
+          </div>
+          {mine.orig?.problem === 'missing_table' && <p className="hq-rate-warn">Medworld ratings are not available: the ratings table needs creating in the database.</p>}
+          {mine.orig?.problem === 'failed' && <p className="hq-rate-warn">Could not load your Medworld ratings. Check your connection.</p>}
+        </section>
+      )}
+
       {mine.signedIn && (
         <section className="hq-panel">
-          <h2><span>4</span> Study by your rating <small className="hq-h2-note">optional</small></h2>
+          <h2><span>{step(4)}</span> Study by your {showOrig ? 'Concise ' : ''}rating <small className="hq-h2-note">optional</small></h2>
           <div className="hq-chips">
             <button type="button" className={`hq-chip${cfg.ratings.length ? '' : ' is-on'}`} onClick={() => { save({ ...cfg, ratings: [] }); S.tap(); }}>
               ✨ Any <small>{inWards.length}</small>
@@ -678,7 +715,7 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
       )}
 
       <section className="hq-panel">
-        <h2><span>{mine.signedIn ? 5 : 4}</span> Today</h2>
+        <h2><span>{mine.signedIn ? step(5) : 4}</span> Today</h2>
         <button type="button" className={`hq-switch${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); S.tap(); }}>
           <span className="hq-switch-knob" aria-hidden="true" />
           <span>
@@ -701,7 +738,7 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
       <div className="hq-start-row">
         {pool.length === 0 ? (
           rated.length === 0
-            ? <p className="hq-empty">No questions in these wards carry that rating yet. Pick another rating, or “Any”.</p>
+            ? <p className="hq-empty">{cfg.orig.length && !(cfg.ratings.length) ? 'None of these wards’ MW Original questions carry that rating yet. Pick another rating, or “Off”.' : 'No questions in these wards carry that rating yet. Pick another rating, or “Any”.'}</p>
             : <p className="hq-empty">You have done every question in these wards today. 🎉 Turn off “Skip questions I did today” to go again.</p>
         ) : (
           <button type="button" className="hq-start" onClick={() => onStart(shuffle(pool), cfg.subject, want)}>
@@ -1697,7 +1734,9 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   // in this bank (for the setup's "study by rating" filter; reloaded on setup).
   const runIds = useMemo(() => queue.map(c => c.id), [queue]);
   const { ratings, rate, problem: rateProblem, signedIn } = useFaRatings(bank.mode, runIds);
-  const mine = useMyFaRatings(bank.mode, phase === 'setup');
+  const mineOwn = useMyFaRatings(bank.mode, phase === 'setup');
+  const origRatings = useMwOriginalRatings(!!bank.origRatings && phase === 'setup');
+  const mine = { ...mineOwn, orig: origRatings };
   if (!music.current) music.current = createHydMusic();
 
   useEffect(() => {
@@ -1761,7 +1800,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   function again() {
     const cfg = readSetup(bank);
-    const { pool } = poolFor(bank, cfg, { ...mine.ratings, ...ratings });
+    const { pool } = poolFor(bank, cfg, { ...mine.ratings, ...ratings }, mine.orig?.ratings);
     if (!pool.length) { setPhase('setup'); return; }
     start(shuffle(pool), cfg.subject, cfg.size === 0 ? pool.length : cfg.size);
   }
