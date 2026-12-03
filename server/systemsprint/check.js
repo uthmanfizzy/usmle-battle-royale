@@ -47,7 +47,7 @@ for (const q of cyber) {
   const key = String(q.question).trim().toLowerCase();
   if (seenQ.has(key)) say(q, 'duplicate question text');
   seenQ.add(key);
-  if (String(q.question).length > 220) say(q, `question too long (${q.question.length} chars)`);
+  if (String(q.question).length > 170) say(q, `question too long to read in the 10 s cyber clock (${q.question.length} chars)`);
   if (String(q.explanation).length > 320) say(q, `explanation too long (${q.explanation.length} chars)`);
 }
 
