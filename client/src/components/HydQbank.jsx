@@ -758,7 +758,6 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
   const btnRefs = useRef({});
   const popRef = useRef(null);
   const [pos, setPos] = useState(null);
-  const [room, setRoom] = useState(0);
   const parts = text.split(/\*\*(.+?)\*\*/g);
 
   useLayoutEffect(() => {
@@ -775,15 +774,8 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
     setPos({ top: B.bottom - W.top + 8, left, width, arrow });
   }, [open]);
 
-  // The pop-up hangs below the clue. Where it would reach past the stem,
-  // make room under the stem so it never covers the question line or the
-  // choices: they move down while it is open.
-  useLayoutEffect(() => {
-    const wrap = wrapRef.current, pop = popRef.current;
-    if (!pos || !wrap || !pop) { setRoom(0); return; }
-    const stemH = wrap.firstElementChild?.offsetHeight || 0;
-    setRoom(Math.max(0, Math.ceil(pos.top + pop.offsetHeight + 10 - stemH)));
-  }, [pos]);
+  // The pop-up floats over whatever is below the clue (the stem sits above
+  // the rest of the card): nothing on the page moves when it opens.
 
   // Outside tap or Escape closes it.
   useEffect(() => {
@@ -796,7 +788,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
   }, [open, setOpen]);
 
   return (
-    <div className="hq-stem-wrap" ref={wrapRef} style={room ? { paddingBottom: room } : undefined}>
+    <div className="hq-stem-wrap" ref={wrapRef}>
       <p className={`hq-stem${live ? ' is-live' : ''}${marking ? ' is-marking' : ''}`} ref={stemRef}>
         {parts.map((p, i) => {
           if (i % 2 === 0) return p;
@@ -851,9 +843,12 @@ function Lines({ text, className }) {
   return <p className={`hq-lines${className ? ` ${className}` : ''}`}>{l.map((v, i) => <span key={i}>{v}</span>)}</p>;
 }
 
-function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null }) {
+function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
-  const cards = hy.map(recallOf);
+  // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
+  // the answer's name, so every point has to be recalled before it shows.
+  const cards = hy.map(recallOf).map((cd, i, all) => (cd.key || !title ? cd
+    : { ...cd, key: all.length > 1 ? `${title} · point ${i + 1}` : title }));
   const hidden = recall ? cards.filter(cd => cd.key).length : 0;
   const [shown, setShown] = useState(() => new Set());
   const flip = (i) => { setShown(prev => { const n = new Set(prev); n.add(i); return n; }); S.flip(); };
@@ -1389,7 +1384,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
-          {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{c.a ? ', or another choice to see why it is ruled out' : ''}</p>}
+          {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{(c.a || bank.hyf) ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (
             <div className="uwc-conf" role="radiogroup" aria-label="How sure are you?">
               <span>How sure?</span>
@@ -1478,7 +1473,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
                 vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: BY_ID[vsId]?.name || vsId, text: vsText } : null}
-                rows={choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
+                rows={bank.hyf ? [] : choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
+                title={bank.hyf ? (c.orig ? correct : cols ? null : (c.name || c.a || null)) : null}
                 pick={pick}
                 showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}
               />
