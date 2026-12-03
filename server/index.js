@@ -6479,6 +6479,49 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
 });
 
 /**
+ * GET /api/uworld-questions/my-ratings
+ *
+ * Every rating this user has given a Medworld (MW Original) question, keyed
+ * by the question's TEXT id: { ratings: { 'NP-101': 'knowledge_gap', ... } }.
+ * MW Concise cases carry the id of the original they shorten (`src`), so the
+ * Concise setup can offer "the concise version of what I rated Knowledge Gap
+ * in MW Original". Paged past PostgREST's 1000-row cap, since a heavy user's
+ * rated set can be larger than one page.
+ */
+app.get('/api/uworld-questions/my-ratings', requireAuth, async (req, res) => {
+  const modeJsonTag = modeJson(modeTagFrom(req));
+  if (!supabase) return res.json({ ratings: {} });
+  const ratings = {};
+  const PAGE = 1000;
+  try {
+    for (let page = 0; page < 50; page++) {
+      let q = supabase
+        .from('uworld_question_ratings')
+        .select('question_id, rating, questions!inner(question_id, game_modes)')
+        .eq('user_id', req.userId)
+        .contains('questions.game_modes', modeJsonTag)
+        .order('question_id', { ascending: true })
+        .range(page * PAGE, page * PAGE + PAGE - 1);
+      if (hasRetirement) q = q.is('questions.retired_at', null);
+      const { data, error } = await q;
+      if (error) {
+        if (isMissingTable(error, 'uworld_question_ratings')) return res.json({ ratings: {}, ratings_unavailable: true });
+        throw error;
+      }
+      for (const r of data || []) {
+        const id = r.questions?.question_id;
+        if (id && UWORLD_RATINGS.includes(r.rating)) ratings[id] = r.rating;
+      }
+      if (!data || data.length < PAGE) break;
+    }
+    res.json({ ratings });
+  } catch (err) {
+    console.warn('[/api/uworld-questions/my-ratings] failed —', err.message);
+    res.json({ ratings: {}, failed: true });
+  }
+});
+
+/**
  * GET /api/uworld-questions/by-id/:questionId
  *
  * One question from the bank by its business id (eg NP-008), for UW Concise's

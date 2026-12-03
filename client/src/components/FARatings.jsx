@@ -103,6 +103,32 @@ export function useMyFaRatings(mode, active) {
   return { ratings, problem, signedIn };
 }
 
+/**
+ * Every rating the student gave a Medworld (MW Original) question, keyed by
+ * its TEXT id ({ 'NP-101': 'knowledge_gap' }). MW Concise uses it to serve
+ * the concise version of what was rated in MW Original (each case's `src`).
+ * Reloads each time `active` turns on.
+ */
+export function useMwOriginalRatings(active) {
+  const [ratings, setRatings] = useState({});
+  const [problem, setProblem] = useState(null);
+  useEffect(() => {
+    const h = authHeaders();
+    if (!active || !h) return undefined;
+    let live = true;
+    fetch(`${SERVER_URL}/api/uworld-questions/my-ratings`, { headers: h })
+      .then(r => r.json())
+      .then(d => {
+        if (!live) return;
+        setRatings(d.ratings || {});
+        setProblem(d.ratings_unavailable ? 'missing_table' : d.failed ? 'failed' : null);
+      })
+      .catch(() => { if (live) setProblem('failed'); });
+    return () => { live = false; };
+  }, [active]);
+  return { ratings, problem };
+}
+
 /** The six buttons, under an explanation. Picking one saves it, then moves on. */
 export function FARatingBar({ questionId, current, onRate, onNext, problem, signedIn }) {
   if (!signedIn) return null;

@@ -49,11 +49,21 @@ const THEMES = [
   { id: 'night', label: 'Night', swatch: '#151a2c' },
 ];
 const SIZES = ['S', 'M', 'L'];
+// Answer modes: classic = one pick, then the answer; retry = a wrong pick is
+// marked with why it is wrong and the student picks again until right (the
+// first pick is still what counts for the score).
+const MODES = [
+  { id: 'classic', label: 'One attempt', hint: 'Pick once, then see the answer' },
+  { id: 'retry', label: 'Keep trying', hint: 'A wrong pick shows why it is wrong, then you choose again' },
+];
 function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-    return { theme: THEMES.some(t => t.id === p.theme) ? p.theme : 'day', size: [0, 1, 2].includes(p.size) ? p.size : 1 };
-  } catch { return { theme: 'day', size: 1 }; }
+    return {
+      theme: THEMES.some(t => t.id === p.theme) ? p.theme : 'day', size: [0, 1, 2].includes(p.size) ? p.size : 1,
+      mode: MODES.some(m => m.id === p.mode) ? p.mode : 'classic',
+    };
+  } catch { return { theme: 'day', size: 1, mode: 'classic' }; }
 }
 function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch { /* not remembered */ } }
 
@@ -217,7 +227,7 @@ function TopicPicker({ system, topics, setTopics }) {
   );
 }
 
-function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, onStart, onExit }) {
+function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, onStart, onExit }) {
   const live = catalog?.systems || [];
   const system = live.find(s => s.id === systemId);
   const chosen = live.filter(s => systems.includes(s.id));
@@ -285,6 +295,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
           <span className="ic-howto-mouse"><b>Right-click</b> an option to cross it out</span>
+          {mode === 'retry' && <span><b>Keep trying</b> · your first pick is the one scored</span>}
         </div>
 
         {system && (
@@ -355,6 +366,22 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
           </div>
         </div>
 
+        <div className="ic-block">
+          <div className="ic-block-head">
+            <h2 className="ic-h2">Answer mode</h2>
+            <span className="ic-hint">{MODES.find(m => m.id === mode)?.hint}</span>
+          </div>
+          <div className="ic-chips" role="radiogroup" aria-label="Answer mode">
+            {MODES.map(m => (
+              <button key={m.id} type="button" role="radio" aria-checked={mode === m.id}
+                className={`ic-chip${mode === m.id ? ' is-on' : ''}`}
+                onClick={() => { sfx.select(); setMode(m.id); }}>
+                <span aria-hidden="true">{m.id === 'retry' ? '↻' : '①'}</span> {m.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {error && <p className="ic-error" role="alert">{error}</p>}
         <div className="ic-start-row">
           <button type="button" className="ic-start" disabled={!pool} onClick={onStart}>
@@ -370,7 +397,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
 
 // ── A question ────────────────────────────────────────────────────────────
 
-function QuestionView({ q, idx, total, results, picked, onAnswer, onNext, paused, setPaused, rating }) {
+function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating }) {
   const answered = picked !== null;
   // Picture questions get 10 extra seconds to look at the image.
   const limit = q.image ? SECONDS + IMAGE_BONUS : SECONDS;
@@ -417,6 +444,8 @@ function QuestionView({ q, idx, total, results, picked, onAnswer, onNext, paused
   }, [answered]);
 
   const right = answered && picked === q.correct;
+  // Keep-trying mode: found the answer after one or more wrong picks.
+  const late = right && tries.length > 0;
   const strike = (e, i) => {
     e.preventDefault();
     if (answered) return;
@@ -452,17 +481,26 @@ function QuestionView({ q, idx, total, results, picked, onAnswer, onNext, paused
         {q.image && <Figure src={q.image} alt={q.imageAlt || 'Question picture'} className="ic-fig--stem" />}
         <div className="ic-options" role="group" aria-label="Answer options">
           {q.options.map((o, i) => {
+            const tried = tries.includes(i);
             let cls = '';
-            if (answered) cls = i === q.correct ? ' is-right' : i === picked ? ' is-wrong' : ' is-dim';
+            if (answered) cls = i === q.correct ? ' is-right' : i === picked || tried ? ' is-wrong' : ' is-dim';
+            else if (tried) cls = ' is-wrong';
             else if (struck.has(i)) cls = ' is-struck';
             return (
-              <button key={o} type="button" className={`ic-opt${cls}`} style={{ '--i': i }}
-                disabled={answered || paused} onClick={() => onAnswer(i)} onContextMenu={(e) => strike(e, i)}>
-                <span className="ic-opt-key">{LETTERS[i]}</span>
-                <span className="ic-opt-text">{o}</span>
-                {answered && i === q.correct && <span className="ic-opt-mark" aria-label="correct answer">✓</span>}
-                {answered && i === picked && i !== q.correct && <span className="ic-opt-mark" aria-label="your answer">✗</span>}
-              </button>
+              <div key={o} className="ic-opt-wrap">
+                <button type="button" className={`ic-opt${cls}`} style={{ '--i': i }}
+                  disabled={answered || paused || tried} onClick={() => onAnswer(i)} onContextMenu={(e) => strike(e, i)}>
+                  <span className="ic-opt-key">{LETTERS[i]}</span>
+                  <span className="ic-opt-text">{o}</span>
+                  {answered && i === q.correct && <span className="ic-opt-mark" aria-label="correct answer">✓</span>}
+                  {((answered && i === picked && i !== q.correct) || tried) && <span className="ic-opt-mark" aria-label="your answer, wrong">✗</span>}
+                </button>
+                {tried && (
+                  <div className="ic-opt-why" role="note" aria-live="polite">
+                    <b>Not this one.</b> {q.why?.[i] || 'Look again at the stem: one detail rules this option out. Try another answer.'}
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
@@ -482,7 +520,10 @@ function QuestionView({ q, idx, total, results, picked, onAnswer, onNext, paused
       {answered && (
         <section ref={noteRef} className={`ic-answer${right ? ' is-right' : ' is-wrong'}`} aria-live="polite">
           <header className="ic-answer-head">
-            <span className="ic-verdict">{right ? '✓ Correct' : picked === -1 ? "⏱ Time's up" : '✗ Not quite'}</span>
+            <span className="ic-verdict">
+              {late ? `✓ Found it on try ${tries.length + 1}` : right ? '✓ Correct' : picked === -1 ? "⏱ Time's up" : '✗ Not quite'}
+              {late && <small className="ic-verdict-note"> · scored as a miss</small>}
+            </span>
             <span className="ic-answer-is">Answer: <b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></span>
           </header>
           <Explanation text={q.explanation} />
@@ -615,6 +656,9 @@ export default function InnerCircle({ onExit }) {
   const [picked, setPicked] = useState(null);
   const [results, setResults] = useState([]);
   const [paused, setPaused] = useState(false);
+  // Keep-trying mode: the wrong options picked so far on this question.
+  const [tries, setTries] = useState([]);
+  const setMode = (mode) => setPrefs(p => { const n = { ...p, mode }; savePrefs(n); return n; });
 
   const mine = useMyFaRatings(RATING_MODE, phase === 'opener');
   const rating = useFaRatings(RATING_MODE, phase === 'opener' ? null : qs.map(x => x.id));
@@ -669,7 +713,7 @@ export default function InnerCircle({ onExit }) {
       if (!d.questions?.length) throw new Error(byRating.length ? 'None of the questions with that rating are in the topics you picked.' : 'No questions came back.');
       study.flush();
       study.touch();
-      setQs(d.questions); setIdx(0); setPicked(null); setResults([]); setPaused(false);
+      setQs(d.questions); setIdx(0); setPicked(null); setTries([]); setResults([]); setPaused(false);
       setPhase('run');
       window.scrollTo(0, 0);
     } catch (err) { setError(err.message); if (retryIds) setPhase('opener'); }
@@ -677,20 +721,27 @@ export default function InnerCircle({ onExit }) {
 
   const q = qs[idx];
   const answer = useCallback((i) => {
-    if (!q || picked !== null) return;
+    if (!q || picked !== null || tries.includes(i)) return;
+    // Keep trying: a wrong pick is marked (with why) and the question stays
+    // open. The first pick is the one scored.
+    if (prefs.mode === 'retry' && i >= 0 && i !== q.correct) {
+      sfx.wrong();
+      if (!tries.length) { setResults(rs => [...rs, { q, right: false }]); study.count(false); }
+      setTries(t => [...t, i]);
+      return;
+    }
     setPicked(i);
     setPaused(false);
     const right = i === q.correct;
     if (right) sfx.correct(); else sfx.wrong();
-    setResults(rs => [...rs, { q, right }]);
-    study.count(right);
-  }, [q, picked, study]);
+    if (!tries.length) { setResults(rs => [...rs, { q, right }]); study.count(right); }
+  }, [q, picked, tries, prefs.mode, study]);
 
   const next = useCallback(() => {
     study.touch();
     if (idx + 1 >= qs.length) { sfx.fanfare(); setPhase('results'); window.scrollTo(0, 0); return; }
     sfx.next();
-    setIdx(i => i + 1); setPicked(null); setPaused(false);
+    setIdx(i => i + 1); setPicked(null); setTries([]); setPaused(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [idx, qs.length, study]);
 
@@ -730,12 +781,12 @@ export default function InnerCircle({ onExit }) {
         {phase === 'opener' && (
           <Opener catalog={catalog} error={error} systems={systems} setSystems={setSystems} systemId={systemId} setSystemId={setSystemId}
             topics={topics} setTopics={setTopics} count={count} setCount={setCount}
-            byRating={byRating} setByRating={setByRating} mine={mine}
+            byRating={byRating} setByRating={setByRating} mine={mine} mode={prefs.mode} setMode={setMode}
             onStart={() => start()} onExit={exit} />
         )}
         {phase === 'run' && q && (
           <QuestionView key={q.id} q={q} idx={idx} total={qs.length} results={results}
-            picked={picked} onAnswer={answer} onNext={next} paused={paused} setPaused={setPaused} rating={rating} />
+            picked={picked} tries={tries} onAnswer={answer} onNext={next} paused={paused} setPaused={setPaused} rating={rating} />
         )}
         {phase === 'results' && (
           <Results results={results} ratings={rating.ratings}

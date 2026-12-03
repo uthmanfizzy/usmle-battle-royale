@@ -388,6 +388,21 @@
 .ic-theme--night .ic-opt.is-right .ic-opt-key,
 .ic-theme--night .ic-opt.is-wrong .ic-opt-key { color: #0d1120; }
 
+/* Keep-trying mode: why a wrong pick is wrong, tucked under that option. */
+.ic-opt-wrap { display: flex; flex-direction: column; }
+.ic-opt-wrap .ic-opt { width: 100%; }
+.ic-opt:disabled.is-wrong { cursor: default; }
+.ic-opt-why {
+  margin: -4px 0 0 22px; padding: 12px 16px 11px;
+  background: var(--wrong-bg); border: 1.5px solid var(--wrong); border-top: 0;
+  border-radius: 0 0 12px 12px;
+  font: 400 calc(var(--fs) - 2px)/1.5 var(--read); color: var(--ink);
+  animation: ic-rise 0.22s ease both;
+}
+.ic-opt-why b { font-family: var(--ui); color: var(--wrong); margin-right: 4px; }
+.ic-opt-wrap:has(.ic-opt-why) .ic-opt { border-bottom-left-radius: 0; }
+.ic-verdict-note { font: 600 14px var(--ui); color: var(--ink-3); }
+
 .ic-paused {
   position: absolute; left: 50%; top: 120px; transform: translateX(-50%);
   width: min(420px, calc(100% - 16px)); z-index: 5;
