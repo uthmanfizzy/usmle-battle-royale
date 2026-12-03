@@ -157,6 +157,24 @@ const SYSTEMS = [
       ['Poisoning & Toxicity', './psych/toxicity'],
     ],
   },
+  {
+    id: 'msk', name: 'Rheumatology & MSK', icon: '🦴', pages: [622, 722],
+    sections: [
+      ['Arthritis & Spondyloarthritis', './msk/arthritis'],
+      ['Gout', './msk/gout'],
+      ['Lupus & Connective Tissue', './msk/connective'],
+      ['Jaw & Upper Limb', './msk/upperlimb'],
+      ['Hip, Knee, Ankle & Foot', './msk/lowerlimb'],
+      ['Spine & Back Pain', './msk/spine'],
+      ['Bone Disease & Osteomyelitis', './msk/bone'],
+      ['Fractures & Bursitis', './msk/fracture'],
+      ['Vasculitis', './msk/vasculitis'],
+      ['Myopathy, Myasthenia & Raynaud', './msk/muscle'],
+      ['Bone Drugs & Tumors', './msk/drugs_tumors'],
+      ['Miscellaneous', './msk/misc'],
+      ['Pediatric MSK', './msk/peds'],
+    ],
+  },
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);
