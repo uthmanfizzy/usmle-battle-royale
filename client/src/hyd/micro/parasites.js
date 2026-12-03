@@ -59,11 +59,13 @@ export default [
   },
   {
     id: 'mb_toxoplasma', name: 'Cerebral toxoplasmosis', chapter: 'parasite', tag: 'Toxoplasma gondii',
-    s: 'A man with **AIDS (CD4 count 70)** who has **cats** has headache, fever and a new seizure. MRI shows **several ring-enhancing lesions** in the basal ganglia. His Toxoplasma IgG is positive.',
+    s: 'A man with **AIDS (CD4 count 70)** who has **cats** has **headache, fever and a new seizure**. MRI shows **several ring-enhancing lesions** in the basal ganglia. **His Toxoplasma IgG is positive**.',
     w: {
       'AIDS (CD4 count 70)': 'Latent cysts reactivate when CD4 falls below about 100.',
       'cats': 'Toxoplasma is spread through cat faeces and undercooked meat.',
       'several ring-enhancing lesions': 'Multiple ring-enhancing abscesses favour toxoplasmosis; a single one suggests lymphoma.',
+      'headache, fever and a new seizure': 'Toxoplasma brain abscesses press on surrounding brain tissue.',
+      'His Toxoplasma IgG is positive': 'Positive IgG shows past infection; in AIDS the dormant cysts reactivate.',
     },
     x: 'Toxoplasma gondii is a protozoan spread by cat faeces and undercooked meat. In healthy people it is usually silent, but in AIDS it reactivates to cause multiple brain abscesses. In pregnancy it can cross the placenta, causing chorioretinitis, hydrocephalus and calcifications.',
     hy: ['Toxoplasmosis: multiple ring-enhancing lesions in AIDS; congenital triad of chorioretinitis, hydrocephalus and diffuse intracranial calcifications; treat with sulfadiazine plus pyrimethamine; TMP-SMX prophylaxis when CD4 <100.'],
@@ -76,11 +78,12 @@ export default [
   },
   {
     id: 'mb_chagas', name: 'Chagas disease', chapter: 'parasite', tag: 'Trypanosoma cruzi',
-    s: 'A 45-year-old from **rural Bolivia** has heart failure from a **dilated cardiomyopathy** and has trouble swallowing from **megaoesophagus**. As a child, his eyelid swelled after an insect bite.',
+    s: 'A 45-year-old from **rural Bolivia** has heart failure from a **dilated cardiomyopathy** and has trouble swallowing from **megaoesophagus**. As a child, **his eyelid swelled after an insect bite**.',
     w: {
       'rural Bolivia': 'T cruzi is spread by the reduviid ("kissing") bug in South and Central America.',
       'dilated cardiomyopathy': 'Chronic infection destroys heart muscle and its nerves.',
       'megaoesophagus': 'Destruction of the enteric nerve plexus causes achalasia-like megaoesophagus and megacolon.',
+      'his eyelid swelled after an insect bite': 'Romaña sign: the parasite enters near the eye after a bite from the kissing bug.',
     },
     x: 'Chagas disease is caused by Trypanosoma cruzi, passed in the faeces of the reduviid bug, which bites near the eyes or mouth. Acute infection may cause one-sided eyelid swelling (Romaña sign). Decades later, it causes dilated cardiomyopathy, megaoesophagus and megacolon.',
     hy: ['Chagas: reduviid (kissing) bug, Romaña sign, dilated cardiomyopathy with apical aneurysm, megacolon and megaoesophagus; treat with benznidazole or nifurtimox.'],
@@ -232,10 +235,12 @@ export default [
   },
   {
     id: 'mb_strongyloides', name: 'Strongyloides hyperinfection', chapter: 'parasite', tag: 'Strongyloides stercoralis',
-    s: 'A man from Jamaica who **walked barefoot as a child** is given **high-dose steroids**. He then develops gram-negative sepsis, diarrhoea and cough with many larvae in his sputum and stool.',
+    s: 'A man from Jamaica who **walked barefoot as a child** is given **high-dose steroids**. He then develops **gram-negative sepsis**, diarrhoea and cough with **many larvae in his sputum and stool**.',
     w: {
       'walked barefoot as a child': 'Larvae in soil penetrate the skin of bare feet.',
       'high-dose steroids': 'Steroids suppress immunity and allow the worm to multiply unchecked through autoinfection (hyperinfection).',
+      'many larvae in his sputum and stool': 'Steroids allow the worm to multiply and spread through the body (hyperinfection).',
+      'gram-negative sepsis': 'Larvae carry gut bacteria with them as they move out of the bowel.',
     },
     x: 'Strongyloides larvae enter through the skin, travel through the lungs and live in the small intestine. Uniquely, the worm can reinfect the same host (autoinfection) and persist for decades. With steroids or HTLV-1, huge numbers spread through the body, carrying gut bacteria and causing sepsis.',
     hy: ['Strongyloides: skin penetration, autoinfection, rhabditiform larvae in stool; hyperinfection with steroids; treat with ivermectin.'],

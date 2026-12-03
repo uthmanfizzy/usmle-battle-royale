@@ -41,10 +41,11 @@ export default [
   },
   {
     id: 'rn_agenesis', name: 'Unilateral renal agenesis', chapter: 'cong', tag: 'Ureteric bud never forms',
-    s: 'A healthy 30-year-old man has an ultrasound after a sports injury. **No kidney or ureter is found on the left**, and the right kidney is **larger than normal** but works well. Amniotic fluid was normal in his mother\'s pregnancy.',
+    s: 'A healthy 30-year-old man has an ultrasound after a sports injury. **No kidney or ureter is found on the left**, and the right kidney is **larger than normal** but works well. **Amniotic fluid was normal in his mother\'s pregnancy**.',
     w: {
       'No kidney or ureter is found on the left': 'The ureteric bud never developed on that side, so it never induced the metanephric mesenchyme. With no bud there is no ureter and no kidney.',
       'larger than normal': 'The single kidney does all the work, so it grows (compensatory hypertrophy).',
+      'Amniotic fluid was normal in his mother\'s pregnancy': 'One working kidney makes enough fetal urine, so amniotic fluid stays normal; bilateral agenesis gives oligohydramnios and Potter sequence.',
     },
     x: 'In unilateral renal agenesis, the ureteric bud fails to form on one side, so neither a ureter nor a kidney develops there. Because the other kidney makes urine, amniotic fluid is normal and the lungs develop. Most people have no symptoms, and the single kidney enlarges to compensate.',
     hy: ['Unilateral renal agenesis: the ureteric bud fails to develop and induce the metanephric mesenchyme, so kidney and ureter are both absent.', 'Bilateral agenesis causes oligohydramnios and Potter sequence.'],
@@ -74,10 +75,12 @@ export default [
   },
   {
     id: 'rn_duplex', name: 'Duplex collecting system', chapter: 'cong', tag: 'Bifid ureteric bud',
-    s: 'A 4-year-old girl has had three urinary infections. Imaging shows **two ureters leaving the left kidney**, and a voiding cystourethrogram shows **urine flowing back up into one of them** when she voids. The upper part of that kidney is dilated.',
+    s: 'A 4-year-old girl has had **three urinary infections**. Imaging shows **two ureters leaving the left kidney**, and a voiding cystourethrogram shows **urine flowing back up into one of them** when she voids. **The upper part of that kidney is dilated**.',
     w: {
       'two ureters leaving the left kidney': 'The ureteric bud split before reaching the metanephric blastema (or two buds formed), giving a Y-shaped or doubled ureter.',
       'urine flowing back up into one of them': 'The extra ureter often enters the bladder at an abnormal angle, so it refluxes. Reflux and obstruction cause the repeated infections.',
+      'The upper part of that kidney is dilated': 'The ureter of the upper pole usually ends in the wrong place and is blocked, so that part swells.',
+      'three urinary infections': 'Reflux carries bladder bacteria up to the kidney, so infections keep coming back.',
     },
     x: 'A duplex collecting system forms when the ureteric bud splits before it reaches the metanephric blastema, or when two buds form. The kidney then drains through two ureters or a bifid one. It is strongly linked with vesicoureteral reflux and ureteral obstruction, which cause hydronephrosis and recurrent UTIs.',
     hy: ['Duplex collecting system: bifurcation of the ureteric bud (or two buds) before it enters the metanephric blastema; associated with vesicoureteral reflux, obstruction and UTIs.'],
@@ -90,11 +93,13 @@ export default [
   },
   {
     id: 'rn_puv', name: 'Posterior urethral valves', chapter: 'cong', tag: 'Most common bladder outlet obstruction in boys',
-    s: 'A 20-week ultrasound of a **male** fetus shows **bilateral hydronephrosis**, dilated ureters and a **thick-walled, distended bladder**. Amniotic fluid is low. After birth he has a weak urinary stream.',
+    s: 'A 20-week ultrasound of a **male** fetus shows **bilateral hydronephrosis**, dilated ureters and a **thick-walled, distended bladder**. **Amniotic fluid is low**. **After birth he has a weak urinary stream**.',
     w: {
       'male': 'A membrane left over in the posterior (prostatic) urethra only occurs in boys.',
       'bilateral hydronephrosis': 'The block is below the bladder, so back-pressure dilates both ureters and both kidneys.',
       'thick-walled, distended bladder': 'The bladder pushes against the blockage, so its wall thickens while it fills and stretches.',
+      'Amniotic fluid is low': 'Fetal urine makes most amniotic fluid; a blocked outflow means less of it.',
+      'After birth he has a weak urinary stream': 'The valves in the posterior urethra still partly block urine flow.',
     },
     x: 'Posterior urethral valves are a leftover membrane in the posterior urethra of boys. They block urine leaving the bladder, causing a thick-walled distended bladder, hydroureter and bilateral hydronephrosis. Severe cases cause oligohydramnios in the fetus. It is the most common cause of bladder outlet obstruction in male infants.',
     hy: ['Posterior urethral valves: most common cause of bladder outlet obstruction in male infants; diagnosed prenatally by bilateral hydronephrosis and a dilated or thick-walled bladder.', 'Severe obstruction causes oligohydramnios and Potter sequence.'],

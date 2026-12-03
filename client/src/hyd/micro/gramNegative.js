@@ -144,11 +144,12 @@ export default [
   },
   {
     id: 'mb_ehec', name: 'Enterohemorrhagic E coli (O157:H7)', chapter: 'gneg', tag: 'Shiga-like toxin',
-    s: 'After a barbecue with **undercooked hamburgers**, a 6-year-old has bloody diarrhoea **without much fever**. A week later he is pale and passing little urine, with low platelets and schistocytes. The organism **does not ferment sorbitol**.',
+    s: 'After a barbecue with **undercooked hamburgers**, a 6-year-old has bloody diarrhoea **without much fever**. A week later he is pale and passing little urine, **with low platelets and schistocytes**. The organism **does not ferment sorbitol**.',
     w: {
       'undercooked hamburgers': 'EHEC lives in cattle; undercooked ground beef is the classic source.',
       'without much fever': 'Unlike Shigella, EHEC does not invade the gut wall, so fever is usually low.',
       'does not ferment sorbitol': 'O157:H7 does not ferment sorbitol, unlike most E coli, which helps identify it.',
+      'with low platelets and schistocytes': 'Shiga toxin damages small vessels, especially in the kidney, causing HUS.',
     },
     x: 'EHEC O157:H7 makes Shiga-like toxin, which damages the colon and small vessel linings. It causes bloody diarrhoea and can lead to haemolytic-uraemic syndrome with kidney failure, especially in children. Antibiotics may increase the risk of HUS.',
     hy: ['EHEC O157:H7: Shiga-like toxin, no sorbitol fermentation, no invasion; HUS (anaemia, thrombocytopenia, acute kidney injury) in children.'],
@@ -161,10 +162,12 @@ export default [
   },
   {
     id: 'mb_etec', name: 'Enterotoxigenic E coli (travelers\' diarrhea)', chapter: 'gneg', tag: 'Heat-labile and heat-stable toxins',
-    s: 'Three days into a holiday in Mexico, a tourist has **profuse watery diarrhoea without blood** and cramps. There is **no fever** and no invasion of the gut wall.',
+    s: '**Three days into a holiday in Mexico**, a tourist has **profuse watery diarrhoea without blood** and **cramps**. There is **no fever** and no invasion of the gut wall.',
     w: {
       'profuse watery diarrhoea without blood': 'ETEC toxins make the gut secrete water and salt without damaging the lining.',
       'no fever': 'The bacteria do not invade the gut wall.',
+      'Three days into a holiday in Mexico': 'ETEC is the most common cause of traveller\'s diarrhoea.',
+      'cramps': 'Toxin-driven secretion of fluid stretches the gut.',
     },
     x: 'ETEC is the most common cause of travellers\' diarrhoea. It makes a heat-labile toxin (raises cAMP) and a heat-stable toxin (raises cGMP), both of which pump chloride and water into the gut. The result is watery diarrhoea without blood or fever.',
     hy: ['ETEC: heat-labile toxin (cAMP up, like cholera) and heat-stable toxin (cGMP up); "Labile in the Air (cAMP), Stable on the Ground (cGMP)".'],

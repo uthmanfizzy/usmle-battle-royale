@@ -24,11 +24,13 @@ export const IMMUNO_CASES = [
   // ── B-cell ─────────────────────────────────────────────────────────────
   {
     id: 'im_bruton', name: 'X-linked (Bruton) agammaglobulinemia', chapter: 'bcell', tag: 'X-linked recessive (BTK)',
-    s: 'A 10-month-old boy has had recurrent ear infections and two pneumonias, all **starting after 6 months of age**. He has **no visible tonsils** and tiny lymph nodes. Flow cytometry shows **almost no B cells**; IgG, IgA and IgM are all very low.',
+    s: 'A 10-month-old boy has had recurrent ear infections and two pneumonias, all **starting after 6 months of age**. He has **no visible tonsils** and **tiny lymph nodes**. Flow cytometry shows **almost no B cells**; **IgG, IgA and IgM are all very low**.',
     w: {
       'starting after 6 months of age': 'The mother\'s IgG crosses the placenta and protects the baby for the first months. It fades by about 6 months, and then the infections begin.',
       'no visible tonsils': 'Tonsils and lymph nodes are mostly made of B-cell follicles. With no B cells, they barely form.',
       'almost no B cells': 'BTK is a tyrosine kinase that pre-B cells need to finish maturing. Without it, B cells never reach the blood.',
+      'tiny lymph nodes': 'Lymph node follicles are made of B cells. With no B cells, nodes and tonsils stay tiny.',
+      'IgG, IgA and IgM are all very low': 'B cells never mature, so no plasma cells form and every antibody class is missing.',
     },
     x: 'BTK is needed for B cells to mature in the bone marrow. Without it there are no mature B cells, no plasma cells and no antibodies of any class. The baby is protected by the mother\'s IgG at first, then gets repeated bacterial infections with encapsulated organisms and enteroviruses.',
     hy: ['Bruton agammaglobulinemia is X-linked recessive (BTK), so it affects boys: B cells and all immunoglobulin classes are absent.', 'Live vaccines are contraindicated, and enteroviruses (polio, echovirus) can cause chronic infection; treat with IVIG.'],
@@ -57,11 +59,13 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_cvid', name: 'Common variable immunodeficiency', chapter: 'bcell', tag: 'B-cell differentiation defect',
-    s: 'A 24-year-old woman has had four pneumonias in three years and now has **bronchiectasis** on CT, plus immune thrombocytopenia. IgG, IgA and IgM are all low, but **B cell numbers are normal**, and she makes **no antibody response to vaccines**.',
+    s: 'A 24-year-old woman has had four pneumonias in three years and now has **bronchiectasis** on CT, **plus immune thrombocytopenia**. **IgG, IgA and IgM are all low**, but **B cell numbers are normal**, and she makes **no antibody response to vaccines**.',
     w: {
       'bronchiectasis': 'Repeated bacterial lung infections damage the airway walls until they become permanently widened.',
       'B cell numbers are normal': 'B cells are made, but they fail to turn into antibody-making plasma cells.',
       'no antibody response to vaccines': 'Without plasma cells, no new antibody is made, so vaccines produce no rise in antibody levels.',
+      'plus immune thrombocytopenia': 'Immune dysregulation in CVID often brings autoimmunity, such as ITP or autoimmune haemolysis.',
+      'IgG, IgA and IgM are all low': 'The B cells are present but fail to become plasma cells, so all antibody classes fall.',
     },
     x: 'In CVID, B cells exist but cannot mature into plasma cells, so several immunoglobulin classes fall. It is usually noticed after puberty. Patients get recurrent sinus and lung infections and have higher rates of autoimmune disease and lymphoma.',
     hy: ['CVID has low plasma cells and immunoglobulins with normal B-cell counts, and an increased risk of autoimmune disease, bronchiectasis and lymphoma.'],
@@ -142,10 +146,13 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_scid', name: 'Severe combined immunodeficiency (SCID)', chapter: 'tcell', tag: 'Most often X-linked (IL-2Rγ)',
-    s: 'A 5-month-old boy has **thrush**, chronic diarrhoea, failure to thrive and Pneumocystis pneumonia. His newborn screen showed **very low TRECs**. Chest X-ray shows no thymic shadow, and T cells are almost absent.',
+    s: 'A 5-month-old boy has **thrush**, **chronic diarrhoea, failure to thrive** and **Pneumocystis pneumonia**. His newborn screen showed **very low TRECs**. Chest X-ray shows no thymic shadow, and **T cells are almost absent**.',
     w: {
       'thrush': 'With almost no T cells, nothing keeps Candida in check in the mouth.',
       'very low TRECs': 'TRECs are small DNA circles left over when new T cells rearrange their receptors in the thymus. Few new T cells means few TRECs.',
+      'Pneumocystis pneumonia': 'Pneumocystis is an opportunistic infection that only takes hold when T cells are absent.',
+      'T cells are almost absent': 'SCID is defined by a failure of T cell development, so the T count is near zero.',
+      'chronic diarrhoea, failure to thrive': 'Without T cells, gut infections never clear, so the baby cannot absorb food and grow.',
     },
     x: 'SCID is a group of defects that wipe out T cells and, with them, working antibody responses. The most common form is a defect in the common gamma chain shared by the IL-2 and several other cytokine receptors, which is X-linked. Babies get viral, bacterial, fungal and protozoal infections and fail to thrive.',
     hy: ['Causes of SCID: IL-2Rγ defect (X-linked, most common), adenosine deaminase deficiency (autosomal recessive) and RAG mutations (no VDJ recombination).', 'SCID is picked up on newborn screening by low TRECs; treat with a stem cell transplant and avoid live vaccines.'],
@@ -174,10 +181,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_hyperigm', name: 'Hyper-IgM syndrome', chapter: 'tcell', tag: 'X-linked recessive (CD40L)',
-    s: 'A 2-year-old boy has had severe bacterial pneumonias and now has **Pneumocystis pneumonia**, plus watery diarrhoea from Cryptosporidium. **IgM is high**, while IgG, IgA and IgE are very low.',
+    s: 'A 2-year-old boy has had severe bacterial pneumonias and now has **Pneumocystis pneumonia**, plus **watery diarrhoea from Cryptosporidium**. **IgM is high**, while **IgG, IgA and IgE are very low**.',
     w: {
       'Pneumocystis pneumonia': 'CD40L also lets helper T cells activate macrophages. Without it, opportunistic organisms like Pneumocystis are not controlled.',
       'IgM is high': 'B cells need the CD40L–CD40 signal from T cells to switch class. Without it they keep making only IgM.',
+      'watery diarrhoea from Cryptosporidium': 'CD40L on T cells is needed to activate macrophages; without it, Cryptosporidium and Pneumocystis take hold.',
+      'IgG, IgA and IgE are very low': 'Without CD40L signalling, B cells cannot class switch away from IgM.',
     },
     x: 'Helper T cells use CD40 ligand to tell B cells to switch from IgM to IgG, IgA and IgE. When CD40L is faulty, B cells keep making only IgM and germinal centres do not form. Children get severe pyogenic infections plus opportunistic ones like Pneumocystis, Cryptosporidium and CMV.',
     hy: ['Hyper-IgM syndrome is most often an X-linked CD40L defect that blocks class switching: normal or high IgM with very low IgG, IgA and IgE.'],
@@ -190,11 +199,13 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_wiskott', name: 'Wiskott-Aldrich syndrome', chapter: 'tcell', tag: 'X-linked recessive (WAS)',
-    s: 'A 2-year-old boy has **eczema**, recurrent ear infections and pneumonias, and **bloody diarrhoea and easy bruising**. His platelets are low and **smaller than normal** on the smear. IgE and IgA are high and IgM is low.',
+    s: 'A 2-year-old boy has **eczema**, **recurrent ear infections and pneumonias**, and **bloody diarrhoea and easy bruising**. His platelets are low and **smaller than normal** on the smear. **IgE and IgA are high and IgM is low**.',
     w: {
       'eczema': 'The faulty WAS protein upsets how immune cells are regulated, which leads to eczema and allergy.',
       'bloody diarrhoea and easy bruising': 'Low platelet numbers mean small bleeds in the gut and skin are not stopped.',
       'smaller than normal': 'Platelets need the WAS protein to build their actin skeleton, so they come out few and small.',
+      'recurrent ear infections and pneumonias': 'WAS protein is needed for T cell signalling and antibody responses to polysaccharide capsules, so encapsulated bacteria cause infections.',
+      'IgE and IgA are high and IgM is low': 'The classic antibody pattern in Wiskott-Aldrich: high IgE and IgA, low IgM.',
     },
     x: 'The WAS gene controls the actin cytoskeleton in white cells and platelets. Without it, immune cells cannot reorganise to present antigen properly, and platelets are few and small. Boys get eczema, bleeding and recurrent pyogenic infections, with a higher risk of autoimmunity and cancer.',
     hy: ['WATER: Wiskott-Aldrich: Thrombocytopenia (small platelets), Eczema, Recurrent infections; X-linked recessive.', 'There is an increased risk of autoimmune disease and malignancy such as lymphoma.'],
@@ -207,10 +218,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_bare1', name: 'MHC class I deficiency (bare lymphocyte syndrome type I)', chapter: 'tcell', tag: 'Autosomal recessive (TAP)',
-    s: 'A 15-year-old girl has had **chronic sinus and lung infections** for years and now has **ulcerating granulomas on her face**. CD8+ T cells are very low, while CD4+ cells and immunoglobulins are normal.',
+    s: 'A 15-year-old girl has had **chronic sinus and lung infections** for years and now has **ulcerating granulomas on her face**. **CD8+ T cells are very low**, while **CD4+ cells and immunoglobulins are normal**.',
     w: {
       'chronic sinus and lung infections': 'Without MHC I, CD8 T cells are few and cannot recognise virus-infected airway cells, so respiratory infections linger.',
       'ulcerating granulomas on her face': 'Skin granulomas and vasculitis are a recognised feature of TAP deficiency, thought to come from poorly controlled NK cells.',
+      'CD8+ T cells are very low': 'Without MHC class I on cells, CD8+ T cells cannot be selected in the thymus.',
+      'CD4+ cells and immunoglobulins are normal': 'MHC class II is intact, so CD4+ T cells and B cell help are spared.',
     },
     x: 'TAP pumps peptide fragments into the endoplasmic reticulum so they can be loaded onto MHC class I. With TAP broken, little MHC I reaches the cell surface. CD8 T cells, which are selected and activated on MHC I, are few, causing chronic respiratory infections and skin granulomas with normal antibodies.',
     hy: ['Bare lymphocyte syndrome type I (TAP mutation) lowers MHC I and CD8 cells; type II lowers MHC II and CD4 cells and looks like SCID.'],
@@ -223,11 +236,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_bare2', name: 'MHC class II deficiency (bare lymphocyte syndrome type II)', chapter: 'tcell', tag: 'Autosomal recessive',
-    s: 'A 6-month-old girl has failure to thrive, chronic diarrhoea and Pneumocystis pneumonia. **CD4+ T cells are very low** while CD8+ cells are present, and **immunoglobulins are low**. Her immune cells **do not express HLA-DR**.',
+    s: 'A 6-month-old girl has **failure to thrive, chronic diarrhoea and Pneumocystis pneumonia**. **CD4+ T cells are very low** while CD8+ cells are present, and **immunoglobulins are low**. Her immune cells **do not express HLA-DR**.',
     w: {
       'CD4+ T cells are very low': 'CD4 cells are selected in the thymus on MHC class II. Without MHC II, few of them develop.',
       'immunoglobulins are low': 'B cells need CD4 help (and their own MHC II to present antigen) to make antibody.',
       'do not express HLA-DR': 'HLA-DR is an MHC class II molecule. The transcription factors that switch on MHC II genes are faulty, so it is never made.',
+      'failure to thrive, chronic diarrhoea and Pneumocystis pneumonia': 'Without CD4+ helper T cells, the infections are as severe as in SCID.',
     },
     x: 'Mutations in the transcription factors that switch on MHC class II genes leave antigen-presenting cells without MHC II. CD4 helper T cells cannot be selected or activated, so B cells get no help either. The infant has SCID-like infections and low antibodies.',
     hy: ['MHC II deficiency (bare lymphocyte type II) gives low CD4 cells and low immunoglobulins; treat with a stem cell transplant and IVIG.'],
@@ -240,10 +254,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_ipex', name: 'IPEX syndrome', chapter: 'tcell', tag: 'X-linked (FOXP3)',
-    s: 'A 2-month-old boy has **severe watery diarrhoea**, an eczema-like rash and **diabetes needing insulin**. His mother\'s brother died in infancy with the same problems.',
+    s: 'A 2-month-old boy has **severe watery diarrhoea**, **an eczema-like rash** and **diabetes needing insulin**. **His mother\'s brother died in infancy with the same problems**.',
     w: {
       'severe watery diarrhoea': 'With no regulatory T cells, other T cells attack the gut lining (autoimmune enteropathy).',
       'diabetes needing insulin': 'Self-reactive T cells destroy the pancreatic beta cells because nothing holds them back.',
+      'an eczema-like rash': 'Without FOXP3 regulatory T cells, autoreactive T cells attack the skin.',
+      'His mother\'s brother died in infancy with the same problems': 'IPEX is X-linked, so it affects boys on the mother\'s side.',
     },
     x: 'FOXP3 is the master switch for regulatory T cells, which keep self-reactive T cells in check. When FOXP3 is missing, there are no working Tregs and autoimmunity starts in infancy. The classic picture is enteropathy, endocrine disease such as type 1 diabetes, and dermatitis.',
     hy: ['IPEX = Immune dysregulation, Polyendocrinopathy, Enteropathy, X-linked; caused by a FOXP3 mutation (no regulatory T cells).'],
@@ -324,11 +340,13 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_pnh', name: 'Paroxysmal nocturnal hemoglobinuria', chapter: 'phago', tag: 'Acquired (PIGA mutation)',
-    s: 'A 34-year-old man passes **dark urine that is worst in the morning** and is tired. He now has abdominal pain from a **hepatic vein clot**. He has haemolysis with low haptoglobin, and low white cells and platelets. Flow cytometry shows **red cells lacking CD55 and CD59**.',
+    s: 'A 34-year-old man passes **dark urine that is worst in the morning** and is tired. He now has abdominal pain from a **hepatic vein clot**. He has **haemolysis with low haptoglobin**, and **low white cells and platelets**. Flow cytometry shows **red cells lacking CD55 and CD59**.',
     w: {
       'dark urine that is worst in the morning': 'Complement destroys red cells inside the vessels, so haemoglobin spills into the urine; urine made overnight is most concentrated.',
       'hepatic vein clot': 'Free haemoglobin and complement-activated platelets make blood clot in unusual veins such as the hepatic vein (Budd-Chiari).',
       'red cells lacking CD55 and CD59': 'CD55 and CD59 protect cells from complement and are held on by GPI anchors, which the PIGA mutation stops being made.',
+      'low white cells and platelets': 'The PIGA mutation is in a stem cell, so white cells and platelets are also missing protective proteins and the marrow can fail.',
+      'haemolysis with low haptoglobin': 'Complement lyses red cells inside vessels; haptoglobin binds the free haemoglobin and is used up.',
     },
     x: 'An acquired PIGA mutation in a blood stem cell stops GPI anchors being made. Red cells then lose CD55 and CD59, which normally protect them from complement. Complement destroys them inside the vessels, causing haemolysis, dark urine, low blood counts and clots in unusual veins.',
     hy: ['PNH triad: haemolytic anaemia, pancytopenia and atypical venous thrombosis (Budd-Chiari, portal, cerebral).', 'Treat with eculizumab (anti-C5), which blocks the membrane attack complex; vaccinate against Neisseria first.'],
@@ -358,10 +376,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_terminal_c', name: 'Terminal complement deficiency (C5–C9)', chapter: 'phago', tag: 'Usually autosomal recessive',
-    s: 'An 18-year-old man has his **second episode of meningococcal meningitis**; his brother had gonococcal arthritis. He is otherwise well. **CH50 is undetectable**, and antibody levels are normal.',
+    s: 'An 18-year-old man has his **second episode of meningococcal meningitis**; **his brother had gonococcal arthritis**. He is otherwise well. **CH50 is undetectable**, and **antibody levels are normal**.',
     w: {
       'second episode of meningococcal meningitis': 'Neisseria are killed mainly by the membrane attack complex (C5b–9) punching holes in them. Without it they survive.',
       'CH50 is undetectable': 'CH50 needs the whole cascade, through C9, to burst the test red cells. One missing terminal part brings it to zero.',
+      'his brother had gonococcal arthritis': 'C5 to C9 deficiencies run in families and leave people open to Neisseria in particular.',
+      'antibody levels are normal': 'Antibodies are fine; the problem is the membrane attack complex needed to kill Neisseria.',
     },
     x: 'C5 to C9 form the membrane attack complex, which kills bacteria by punching holes in their membranes. Neisseria species depend on this route for clearance more than other bacteria. People missing a terminal component get recurrent Neisseria infections, often meningococcal.',
     hy: ['Terminal complement (C5–C9) deficiency causes recurrent Neisseria bacteraemia; eculizumab (anti-C5) creates the same risk.'],
@@ -374,10 +394,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_asplenia', name: 'Asplenia (post-splenectomy infection)', chapter: 'phago', tag: 'Acquired (surgical or functional)',
-    s: 'A 40-year-old man who had his **spleen removed after a car crash** becomes septic and hypotensive within hours from pneumococcus. His blood smear shows **Howell-Jolly bodies** and target cells.',
+    s: 'A 40-year-old man who had his **spleen removed after a car crash** **becomes septic and hypotensive within hours from pneumococcus**. His blood smear shows **Howell-Jolly bodies** and **target cells**.',
     w: {
       'spleen removed after a car crash': 'The spleen filters bacteria coated with antibody and makes IgM against capsules, so encapsulated bacteria are not cleared without it.',
       'Howell-Jolly bodies': 'These are leftover bits of nucleus in red cells. The spleen normally plucks them out, so they persist after splenectomy.',
+      'becomes septic and hypotensive within hours from pneumococcus': 'The spleen clears encapsulated bacteria from the blood. Without it, pneumococcus can cause overwhelming sepsis.',
+      'target cells': 'The spleen normally trims excess membrane from red cells; without it, target cells appear.',
     },
     x: 'The spleen removes bacteria coated with antibody and complement, and its macrophages clear old and damaged red cells. Without a spleen, encapsulated bacteria (pneumococcus, Hib, meningococcus) can cause overwhelming sepsis. The blood smear shows red cell inclusions the spleen would normally have removed.',
     hy: ['After splenectomy, vaccinate against S pneumoniae, Hib and N meningitidis; the smear shows Howell-Jolly bodies, target cells and thrombocytosis.', 'Sickle cell disease causes functional asplenia (autosplenectomy) with the same infection risk.'],
@@ -409,11 +431,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_serum_sickness', name: 'Serum sickness', chapter: 'hyper', tag: 'Type III hypersensitivity',
-    s: 'A 45-year-old man was given **antivenom made in horses** after a snake bite. **Ten days later** he has fever, an itchy rash, joint pains and protein in his urine. **C3 and C4 are low**.',
+    s: 'A 45-year-old man was given **antivenom made in horses** after a snake bite. **Ten days later** he has **fever, an itchy rash, joint pains and protein in his urine**. **C3 and C4 are low**.',
     w: {
       'antivenom made in horses': 'Horse proteins are foreign, so his immune system makes antibodies against them.',
       'Ten days later': 'It takes about 1–2 weeks to make enough antibody, and complexes form while the foreign protein is still circulating.',
       'C3 and C4 are low': 'The immune complexes switch on complement, which gets used up.',
+      'fever, an itchy rash, joint pains and protein in his urine': 'Immune complexes deposit in skin, joints and kidneys and activate complement (type III reaction).',
     },
     x: 'Antibodies made against a foreign protein bind it in the blood and form immune complexes. These complexes settle in vessels, joints and kidneys and activate complement. That causes fever, rash, joint pain and kidney involvement about 1–2 weeks after exposure.',
     hy: ['Serum sickness is the prototype type III (immune complex) reaction; drugs acting as haptens (such as penicillin) can cause a serum sickness-like reaction.', 'Other type III examples: SLE, post-streptococcal glomerulonephritis and IgA vasculitis.'],
@@ -426,10 +449,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_arthus', name: 'Arthus reaction', chapter: 'hyper', tag: 'Type III hypersensitivity (local)',
-    s: 'A 30-year-old woman had a tetanus booster 2 years ago and is given another today by mistake. **Eight hours later** the injection site is **red, swollen and painful, and starts to blister and die**. She has no fever or rash elsewhere.',
+    s: 'A 30-year-old woman **had a tetanus booster 2 years ago** and is given another today by mistake. **Eight hours later** the injection site is **red, swollen and painful, and starts to blister and die**. **She has no fever or rash elsewhere**.',
     w: {
       'Eight hours later': 'She already has plenty of IgG from the last booster. It meets the injected antigen in the skin and forms complexes within hours.',
       'red, swollen and painful, and starts to blister and die': 'The complexes lodge in small vessel walls, activate complement and attract neutrophils, causing a local vasculitis and tissue death.',
+      'had a tetanus booster 2 years ago': 'She already has high antibody levels, so antigen meets antibody right at the injection site.',
+      'She has no fever or rash elsewhere': 'The immune complexes form only locally, unlike serum sickness, which is systemic.',
     },
     x: 'An Arthus reaction is a local immune complex reaction. Antibodies already in the blood meet the injected antigen in the skin, form complexes in small vessel walls and activate complement. Neutrophils rush in and cause swelling, bleeding and necrosis at that one spot.',
     hy: ['The Arthus reaction is a local, subacute type III reaction, often after an extra vaccine booster; it involves antigen–antibody complexes and complement, not T cells.'],
@@ -459,11 +484,14 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_ahtr', name: 'Acute hemolytic transfusion reaction', chapter: 'hyper', tag: 'Type II hypersensitivity',
-    s: 'Fifteen minutes into a blood transfusion, a 60-year-old man has fever, **flank pain**, hypotension and **red-brown urine**, and starts **oozing from his drip sites**. The unit was meant for another patient.',
+    s: 'Fifteen minutes into a blood transfusion, a 60-year-old man has **fever**, **flank pain**, **hypotension** and **red-brown urine**, and starts **oozing from his drip sites**. **The unit was meant for another patient**.',
     w: {
       'flank pain': 'Haemoglobin and debris from burst red cells injure the kidneys, causing flank pain.',
       'red-brown urine': 'Red cells burst inside the vessels and free haemoglobin passes into the urine.',
       'oozing from his drip sites': 'Massive haemolysis sets off DIC, which uses up clotting factors and platelets, so he bleeds.',
+      'fever': 'Preformed antibodies bind the donor red cells and activate complement, releasing cytokines.',
+      'hypotension': 'Complement activation and cytokines cause vasodilation and shock.',
+      'The unit was meant for another patient': 'Clerical error giving ABO-incompatible blood is the classic cause.',
     },
     x: 'The patient\'s own anti-A or anti-B antibodies bind the ABO-incompatible donor red cells and activate complement. The cells burst inside the vessels within minutes. Free haemoglobin, shock, kidney injury and DIC follow.',
     hy: ['An acute haemolytic transfusion reaction is a type II reaction with intravascular haemolysis: positive direct Coombs test, low haptoglobin and haemoglobinuria.', 'Stop the transfusion immediately.'],
@@ -527,10 +555,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_taco', name: 'Transfusion-associated circulatory overload (TACO)', chapter: 'hyper', tag: 'Volume overload',
-    s: 'An 82-year-old woman with heart failure is given 3 units of blood quickly. Several hours later she is short of breath with a **raised JVP**, hypertension and crackles. Her **BNP is high**, and she improves with a diuretic.',
+    s: 'An 82-year-old woman with heart failure is given 3 units of blood quickly. Several hours later she is short of breath with a **raised JVP**, **hypertension and crackles**. Her **BNP is high**, and **she improves with a diuretic**.',
     w: {
       'raised JVP': 'Too much volume too fast raises pressure in the veins and the right heart.',
       'BNP is high': 'Overstretched ventricles release BNP, showing the lung fluid comes from the heart (cardiogenic).',
+      'hypertension and crackles': 'Too much volume too fast raises blood pressure and floods the lungs.',
+      'she improves with a diuretic': 'Removing the extra volume treats circulatory overload, unlike TRALI, which does not respond to diuretics.',
     },
     x: 'TACO is simply too much fluid given too fast for the heart to handle. Raised pressure in the lung vessels pushes fluid into the lungs (cardiogenic pulmonary oedema). Older patients and those with heart or kidney disease are most at risk.',
     hy: ['TACO appears about 6–12 hours after transfusion with breathlessness, pulmonary oedema, raised JVP and hypertension; treat with diuretics and slower transfusion.'],
@@ -543,10 +573,11 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_allergic_tx', name: 'Allergic (urticarial) transfusion reaction', chapter: 'hyper', tag: 'Type I hypersensitivity',
-    s: 'Twenty minutes into a plasma transfusion, a 35-year-old woman develops **itchy hives** over her chest and arms with mild wheeze. Her blood pressure and temperature are normal, and **her IgA level is normal**.',
+    s: 'Twenty minutes into a plasma transfusion, a 35-year-old woman develops **itchy hives** over her chest and arms with mild wheeze. **Her blood pressure and temperature are normal**, and **her IgA level is normal**.',
     w: {
       'itchy hives': 'She has IgE against a protein in the donor plasma, so her mast cells release histamine.',
       'her IgA level is normal': 'This rules out the severe anaphylaxis seen in IgA deficiency, where antibodies attack donor IgA.',
+      'Her blood pressure and temperature are normal': 'A mild allergic reaction is IgE-mediated against plasma proteins, without shock or fever.',
     },
     x: 'The recipient has IgE against a protein in the donor plasma. Mast cells release histamine, giving hives, itching and sometimes wheeze. It is usually mild and settles with antihistamines.',
     hy: ['Allergic transfusion reactions are type I (IgE) reactions to donor plasma proteins; true anaphylaxis suggests IgA deficiency with anti-IgA antibodies, so use washed or IgA-deficient products.'],
@@ -595,10 +626,12 @@ export const IMMUNO_CASES = [
   },
   {
     id: 'im_chronic_rej', name: 'Chronic transplant rejection', chapter: 'transplant', tag: 'Type II and IV',
-    s: 'Six years after a kidney transplant, a 52-year-old woman\'s creatinine has crept up slowly over several years. Biopsy shows **thickened, narrowed graft arteries** with **interstitial fibrosis** and tubular atrophy.',
+    s: 'Six years after a kidney transplant, a 52-year-old woman\'s **creatinine has crept up slowly over several years**. Biopsy shows **thickened, narrowed graft arteries** with **interstitial fibrosis** and **tubular atrophy**.',
     w: {
       'thickened, narrowed graft arteries': 'Cytokines from recipient T cells make the smooth muscle in the graft\'s arteries grow, narrowing them.',
       'interstitial fibrosis': 'Years of low-grade injury and poor blood supply are repaired with scar tissue.',
+      'creatinine has crept up slowly over several years': 'Chronic rejection is a slow immune and vascular injury, so function falls gradually.',
+      'tubular atrophy': 'Narrowed arteries starve the tubules of blood, so they shrink and scar.',
     },
     x: 'In chronic rejection, recipient T cells and antibodies keep reacting to donor antigens at a low level for years. Their cytokines make the smooth muscle in graft arteries grow, narrowing them, and the organ slowly scars. It is the main cause of late graft loss.',
     hy: ['Chronic rejection by organ: chronic allograft nephropathy (kidney), bronchiolitis obliterans (lung), accelerated atherosclerosis (heart) and vanishing bile duct syndrome (liver).'],

@@ -6,11 +6,13 @@ export default [
   // ── Microcytic and haem synthesis ──────────────────────────────────────
   {
     id: 'hm_iron_def', name: 'Iron deficiency anemia', chapter: 'micro', tag: 'Microcytic, hypochromic',
-    s: 'A 34-year-old woman with **very heavy periods** is tired and breathless, and she **craves ice** to chew. Her nails are spoon-shaped. Hb is low with a low MCV; **ferritin is low and TIBC is high**.',
+    s: 'A 34-year-old woman with **very heavy periods** is tired and breathless, and she **craves ice** to chew. **Her nails are spoon-shaped**. **Hb is low with a low MCV**; **ferritin is low and TIBC is high**.',
     w: {
       'very heavy periods': 'Every period loses iron in the blood. Over months, losses outpace what the diet replaces, emptying the iron stores.',
       'craves ice': 'Pica (especially for ice, called pagophagia) is a classic, poorly understood symptom of iron deficiency.',
       'ferritin is low and TIBC is high': 'Ferritin is stored iron, so it falls first. The liver makes more transferrin to grab any iron it can, so TIBC rises.',
+      'Her nails are spoon-shaped': 'Koilonychia is a sign of long-standing iron deficiency.',
+      'Hb is low with a low MCV': 'Without iron, red cells cannot fill with haemoglobin, so they are small and pale.',
     },
     x: 'Iron is needed to make haem. When iron stores run out, usually from blood loss, red cells are made smaller and paler than normal. Ferritin falls, transferrin (TIBC) rises and the patient becomes tired, pale and breathless.',
     hy: ['Iron deficiency: low ferritin, high TIBC, low serum iron and transferrin saturation; in an older adult, look for a bleeding colon cancer.', 'Plummer-Vinson syndrome is iron deficiency with oesophageal webs and glossitis.'],
@@ -23,10 +25,13 @@ export default [
   },
   {
     id: 'hm_beta_thal', name: 'Beta-thalassemia major', chapter: 'micro', tag: 'Autosomal recessive (β-globin)',
-    s: 'A 9-month-old boy of Greek parents is pale with a big spleen and **prominent cheekbones and forehead**. Hb is very low with a very low MCV and target cells. Electrophoresis shows **almost no HbA and a high HbF**.',
+    s: 'A 9-month-old boy **of Greek parents** is pale with **a big spleen** and **prominent cheekbones and forehead**. **Hb is very low with a very low MCV and target cells**. Electrophoresis shows **almost no HbA and a high HbF**.',
     w: {
       'prominent cheekbones and forehead': 'The marrow expands massively trying to make red cells, widening the skull and facial bones ("chipmunk" face, "crew-cut" skull X-ray).',
       'almost no HbA and a high HbF': 'With no beta chains, adult HbA (α2β2) cannot be made. Gamma chains still pair with alpha, so fetal HbF stays high.',
+      'a big spleen': 'The spleen removes the faulty red cells and also makes blood, so it enlarges.',
+      'Hb is very low with a very low MCV and target cells': 'Too few beta chains mean little haemoglobin per cell, giving small cells and target cells.',
+      'of Greek parents': 'Beta thalassaemia is common in Mediterranean populations.',
     },
     x: 'In beta-thalassaemia major, both beta-globin genes make little or no beta chain. Excess alpha chains clump inside red cell precursors and destroy them, so red cell production is ineffective. Symptoms start at around 6 months, when fetal haemoglobin is replaced, with severe anaemia, marrow expansion and a big spleen.',
     hy: ['Beta-thalassaemia major needs lifelong transfusions, which cause iron overload (secondary haemochromatosis) unless chelation is given.', 'Marrow expansion gives a "crew-cut" skull X-ray; parvovirus B19 can trigger an aplastic crisis.'],
@@ -39,10 +44,13 @@ export default [
   },
   {
     id: 'hm_alpha_thal', name: 'Alpha-thalassemia (HbH disease)', chapter: 'micro', tag: '3 of 4 α-globin genes deleted',
-    s: 'A 20-year-old woman of Southeast Asian descent has a moderate microcytic anaemia and a big spleen. Iron studies are normal. Her red cells show **inclusions when stained with brilliant cresyl blue**, and electrophoresis shows **tetramers of beta chains**.',
+    s: 'A 20-year-old woman of **Southeast Asian descent** has a moderate microcytic anaemia and **a big spleen**. **Iron studies are normal**. Her red cells show **inclusions when stained with brilliant cresyl blue**, and electrophoresis shows **tetramers of beta chains**.',
     w: {
       'inclusions when stained with brilliant cresyl blue': 'Unstable β4 tetramers precipitate inside the red cells and show up as "golf ball" inclusions with this supravital stain.',
       'tetramers of beta chains': 'With only one working alpha gene, extra beta chains have nothing to pair with and join up as β4 (HbH).',
+      'Southeast Asian descent': 'The cis deletion of alpha genes, which gives HbH disease, is common in Southeast Asia.',
+      'Iron studies are normal': 'The microcytosis comes from too few globin chains, not from lack of iron.',
+      'a big spleen': 'The spleen removes red cells with HbH inclusions and enlarges.',
     },
     x: 'Alpha-globin comes from four genes. In HbH disease, three of the four are deleted, so alpha chains are scarce and the extra beta chains form unstable β4 tetramers (HbH). These damage red cells, causing a moderate haemolytic microcytic anaemia.',
     hy: ['Alpha-thalassaemia by genes lost: 1 = silent carrier, 2 = trait (cis deletion more common in Asian, trans in African ancestry), 3 = HbH (β4), 4 = Hb Barts (γ4) with hydrops fetalis.'],
@@ -55,10 +63,13 @@ export default [
   },
   {
     id: 'hm_lead', name: 'Lead poisoning', chapter: 'micro', tag: 'Inhibits ferrochelatase and ALA dehydratase',
-    s: 'A 2-year-old boy living in an **old house with peeling paint** has abdominal pain, constipation and is falling behind in speech. He has a microcytic anaemia, and his smear shows **basophilic stippling** of the red cells.',
+    s: 'A 2-year-old boy living in an **old house with peeling paint** has **abdominal pain, constipation** and is **falling behind in speech**. **He has a microcytic anaemia**, and his smear shows **basophilic stippling** of the red cells.',
     w: {
       'old house with peeling paint': 'Old paint contains lead, and toddlers swallow paint chips and dust from hand-to-mouth play.',
       'basophilic stippling': 'Lead blocks the enzyme that breaks down ribosomal RNA, so RNA clumps stay in the red cells as blue dots.',
+      'abdominal pain, constipation': 'Lead colic: lead affects the gut\'s smooth muscle.',
+      'falling behind in speech': 'Lead is toxic to the developing brain.',
+      'He has a microcytic anaemia': 'Lead blocks ALA dehydratase and ferrochelatase, so haem synthesis fails.',
     },
     x: 'Lead blocks two enzymes of haem synthesis, ALA dehydratase and ferrochelatase, so haem cannot be made properly and a microcytic anaemia develops. It also damages nerves, the gut and the kidneys. Children get abdominal pain, constipation and developmental delay; adults get neuropathy such as wrist or foot drop.',
     hy: ['Lead poisoning: raised ALA and protoporphyrin, ringed sideroblasts in the marrow and basophilic stippling; lead lines on gums and long bones.', 'Chelation: succimer in children; dimercaprol and EDTA for severe poisoning.'],
@@ -122,11 +133,12 @@ export default [
   },
   {
     id: 'hm_iron_poison', name: 'Acute iron poisoning', chapter: 'micro', tag: 'Free radical injury',
-    s: 'A 3-year-old girl swallowed a handful of her mother\'s **pregnancy vitamins that look like sweets**. Two hours later she has vomiting, abdominal pain and **bloody stools**. An abdominal X-ray shows **radiopaque pills**, and she develops an anion gap acidosis.',
+    s: 'A 3-year-old girl swallowed a handful of her mother\'s **pregnancy vitamins that look like sweets**. Two hours later she has vomiting, abdominal pain and **bloody stools**. An abdominal X-ray shows **radiopaque pills**, and **she develops an anion gap acidosis**.',
     w: {
       'pregnancy vitamins that look like sweets': 'Prenatal tablets are rich in iron and brightly coated, so they are a common accidental poisoning in children.',
       'bloody stools': 'Free iron makes free radicals that directly corrode the stomach and gut lining.',
       'radiopaque pills': 'Iron is dense and shows up on X-ray, helping confirm the ingestion.',
+      'she develops an anion gap acidosis': 'Free iron damages mitochondria, so cells switch to anaerobic metabolism and lactic acid builds up.',
     },
     x: 'Large doses of iron overwhelm the body\'s binding proteins. Free iron produces free radicals and damages cell membranes, first in the gut and then in the liver and other organs. Children get vomiting and GI bleeding, then shock, metabolic acidosis and multi-organ failure; scarring can later block the gut.',
     hy: ['Treat acute iron poisoning with chelation using deferoxamine (and supportive care); chronic iron overload is treated with phlebotomy or chelation.'],
@@ -174,11 +186,12 @@ export default [
   },
   {
     id: 'hm_fanconi', name: 'Fanconi anemia', chapter: 'hemolytic', tag: 'Autosomal recessive DNA repair defect',
-    s: 'A 7-year-old boy is **short for his age**, has **café-au-lait spots** and an **underdeveloped thumb** on one hand. He now has bruising and pallor, with low red cells, white cells and platelets.',
+    s: 'A 7-year-old boy is **short for his age**, has **café-au-lait spots** and an **underdeveloped thumb** on one hand. He now has bruising and pallor, with **low red cells, white cells and platelets**.',
     w: {
       'short for his age': 'The DNA repair defect affects growth in many tissues, so children are often small.',
       'café-au-lait spots': 'Patchy pigment changes in the skin are a common associated finding.',
       'underdeveloped thumb': 'Thumb and radius defects come from abnormal limb development, a classic clue.',
+      'low red cells, white cells and platelets': 'Faulty DNA repair causes marrow stem cells to die, so all three lines fall (aplastic anaemia).',
     },
     x: 'Fanconi anaemia is an inherited defect in the repair of DNA cross-links. Cells, especially marrow stem cells, die easily, so the marrow fails in childhood. Children have short stature, skin and thumb or radius changes, and a high risk of leukaemia and other cancers.',
     hy: ['Fanconi anaemia is an autosomal recessive DNA cross-link repair defect causing aplastic anaemia, with normocytic or macrocytic red cells and a predisposition to cancer.'],
@@ -242,11 +255,13 @@ export default [
   },
   {
     id: 'hm_warm_aiha', name: 'Warm autoimmune hemolytic anemia', chapter: 'hemolytic', tag: 'IgG, extravascular',
-    s: 'A 35-year-old woman with **lupus** has fatigue and jaundice. Her smear shows **spherocytes**, LDH is high, haptoglobin is low, and the **direct Coombs test is positive for IgG**.',
+    s: 'A 35-year-old woman with **lupus** has **fatigue and jaundice**. Her smear shows **spherocytes**, **LDH is high, haptoglobin is low**, and the **direct Coombs test is positive for IgG**.',
     w: {
       'lupus': 'Autoimmune diseases such as SLE (as well as CLL and drugs like methyldopa) cause warm autoimmune haemolysis.',
       'spherocytes': 'Splenic macrophages nibble off IgG-coated membrane, so the cells round up into spheres.',
       'direct Coombs test is positive for IgG': 'The test detects antibody already stuck to the patient\'s red cells.',
+      'LDH is high, haptoglobin is low': 'Red cells are being destroyed: LDH is released and haptoglobin is used up binding free haemoglobin.',
+      'fatigue and jaundice': 'Haemolysis lowers haemoglobin and raises bilirubin.',
     },
     x: 'In warm AIHA, IgG antibodies coat red cells at body temperature. Macrophages in the spleen remove parts or all of the coated cells (extravascular haemolysis), leaving spherocytes. It is often idiopathic or linked to SLE, CLL or certain drugs.',
     hy: ['Warm AIHA is IgG-mediated, Coombs-positive extravascular haemolysis; treat with glucocorticoids, rituximab or splenectomy.'],
@@ -295,10 +310,12 @@ export default [
   // ── Bleeding and clotting ──────────────────────────────────────────────
   {
     id: 'hm_hemophilia_a', name: 'Hemophilia A', chapter: 'bleed', tag: 'X-linked recessive (factor VIII)',
-    s: 'A 2-year-old boy has a **swollen, painful knee after a minor fall** and bled for days after a tooth injury. His maternal uncle had the same. **PTT is prolonged**, while PT, platelet count and bleeding time are normal.',
+    s: 'A 2-year-old boy has a **swollen, painful knee after a minor fall** and **bled for days after a tooth injury**. **His maternal uncle had the same**. **PTT is prolonged**, while PT, platelet count and bleeding time are normal.',
     w: {
       'swollen, painful knee after a minor fall': 'Clotting factor defects cause deep bleeds into joints and muscles (haemarthrosis), unlike the skin bleeds of platelet problems.',
       'PTT is prolonged': 'Factor VIII is part of the intrinsic pathway, which the PTT measures; PT tests the extrinsic pathway and stays normal.',
+      'bled for days after a tooth injury': 'Without factor VIII, the clot that follows the platelet plug cannot form properly.',
+      'His maternal uncle had the same': 'Haemophilia A is X-linked recessive.',
     },
     x: 'Haemophilia A is a lack of clotting factor VIII, inherited on the X chromosome. The platelet plug forms, but the clotting cascade cannot make enough fibrin to secure it. Boys get deep bleeding into joints and muscles and prolonged bleeding after injury.',
     hy: ['Haemophilia A (factor VIII), B (factor IX) and C (factor XI) all prolong the PTT; treat A with factor VIII concentrate or desmopressin in mild cases, and emicizumab.'],
@@ -328,11 +345,13 @@ export default [
   },
   {
     id: 'hm_itp', name: 'Immune thrombocytopenia', chapter: 'bleed', tag: 'Anti-GpIIb/IIIa antibodies',
-    s: 'Two weeks after a cold, a 5-year-old girl develops **tiny red spots on her legs** and bleeding gums. She is otherwise well, with no big spleen. **Platelets are 12,000** but other counts are normal, and the marrow shows **plenty of megakaryocytes**.',
+    s: '**Two weeks after a cold**, a 5-year-old girl develops **tiny red spots on her legs** and bleeding gums. She is otherwise well, with **no big spleen**. **Platelets are 12,000** but other counts are normal, and the marrow shows **plenty of megakaryocytes**.',
     w: {
       'tiny red spots on her legs': 'Petechiae are pinpoint skin bleeds from tiny capillaries when platelets are very low.',
       'Platelets are 12,000': 'Antibodies coat platelets and the spleen removes them, so the count falls while other cells are untouched.',
       'plenty of megakaryocytes': 'The marrow is working hard to replace the destroyed platelets, so their parent cells increase.',
+      'Two weeks after a cold': 'Childhood ITP usually follows a viral infection that triggers antibodies against platelets.',
+      'no big spleen': 'A big spleen would point to another cause such as leukaemia or hypersplenism.',
     },
     x: 'In ITP, antibodies (usually against GpIIb/IIIa) coat platelets, and macrophages in the spleen remove them. The marrow makes more, but not enough. It often follows a viral illness in children; in adults it can be chronic or linked to SLE, HIV, HCV or CLL.',
     hy: ['ITP is isolated thrombocytopenia with increased megakaryocytes; treat with glucocorticoids, IVIG, rituximab, TPO receptor agonists (eltrombopag, romiplostim) or splenectomy if refractory.'],
@@ -345,11 +364,14 @@ export default [
   },
   {
     id: 'hm_ttp', name: 'Thrombotic thrombocytopenic purpura', chapter: 'bleed', tag: 'ADAMTS13 deficiency',
-    s: 'A 32-year-old woman has fever, **confusion** and bruising. She has low platelets and anaemia with **schistocytes** on the smear, a raised creatinine, and **normal PT and PTT**.',
+    s: 'A 32-year-old woman has **fever**, **confusion** and bruising. She has low platelets and **anaemia** with **schistocytes** on the smear, **a raised creatinine**, and **normal PT and PTT**.',
     w: {
       'confusion': 'Platelet microthrombi block small vessels in the brain, causing neurological symptoms.',
       'schistocytes': 'Red cells are sliced as they squeeze past platelet clots in small vessels, leaving fragments.',
       'normal PT and PTT': 'Only platelets are clumping; the clotting factor cascade is not being used up, which separates it from DIC.',
+      'fever': 'Fever is part of the classic TTP pentad.',
+      'a raised creatinine': 'Platelet clots in small renal vessels damage the kidney.',
+      'anaemia': 'Red cells are cut by platelet microthrombi, causing a haemolytic anaemia.',
     },
     x: 'ADAMTS13 normally cuts large von Willebrand factor multimers into smaller pieces. In TTP it is missing, often from an autoantibody, so huge vWF multimers make platelets clump in small vessels. Platelets are used up and red cells are shredded, damaging the brain and kidneys.',
     hy: ['TTP and HUS share the triad of thrombocytopenia, microangiopathic haemolytic anaemia and acute kidney injury; TTP adds fever and neurological symptoms.', 'Treat TTP urgently with plasma exchange, glucocorticoids and rituximab.'],
@@ -362,10 +384,12 @@ export default [
   },
   {
     id: 'hm_hus', name: 'Hemolytic-uremic syndrome', chapter: 'bleed', tag: 'Shiga toxin (E coli O157:H7)',
-    s: 'A week after **bloody diarrhoea following an undercooked burger**, a 4-year-old boy is pale and **passing very little urine**. He has low platelets, anaemia with schistocytes and a high creatinine. PT and PTT are normal.',
+    s: 'A week after **bloody diarrhoea following an undercooked burger**, a 4-year-old boy is pale and **passing very little urine**. **He has low platelets, anaemia with schistocytes and a high creatinine**. **PT and PTT are normal**.',
     w: {
       'bloody diarrhoea following an undercooked burger': 'Undercooked beef can carry Shiga toxin-producing E coli O157:H7, which damages gut and then vessel linings.',
       'passing very little urine': 'The toxin injures the kidney\'s capillaries, which fill with microthrombi, causing acute kidney failure.',
+      'He has low platelets, anaemia with schistocytes and a high creatinine': 'Shiga toxin damages kidney endothelium; platelet clots form there and red cells are sliced as they pass.',
+      'PT and PTT are normal': 'The clotting cascade is not consumed, which separates HUS from DIC.',
     },
     x: 'Shiga toxin from E coli O157:H7 damages the lining of small vessels, especially in the kidney. Platelets clump on the damaged lining, red cells are shredded passing through, and the kidneys fail. It is a common cause of acute kidney injury in children.',
     hy: ['HUS = thrombocytopenia, microangiopathic haemolytic anaemia and acute kidney injury after bloody diarrhoea; management is supportive (antibiotics are avoided in STEC).'],
@@ -394,10 +418,12 @@ export default [
   },
   {
     id: 'hm_glanzmann', name: 'Glanzmann thrombasthenia', chapter: 'bleed', tag: 'Autosomal recessive (GpIIb/IIIa)',
-    s: 'A 6-year-old girl of consanguineous parents has frequent nosebleeds and heavy gum bleeding. Her **platelet count and size are normal**, but bleeding time is long and the smear shows **no platelet clumping**.',
+    s: 'A 6-year-old girl of **consanguineous parents** has frequent nosebleeds and heavy gum bleeding. Her **platelet count and size are normal**, but **bleeding time is long** and the smear shows **no platelet clumping**.',
     w: {
       'platelet count and size are normal': 'The platelets are made normally; they just cannot link to each other.',
       'no platelet clumping': 'GpIIb/IIIa binds fibrinogen to bridge platelets together. Without it platelets stay single, even on the smear.',
+      'consanguineous parents': 'Glanzmann is autosomal recessive.',
+      'bleeding time is long': 'Platelets cannot stick to each other, so the platelet plug fails.',
     },
     x: 'In Glanzmann thrombasthenia, platelets lack the GpIIb/IIIa integrin that binds fibrinogen. Platelets can stick to the vessel wall but cannot link to each other, so the plug never grows. Patients have mucosal bleeding with normal platelet numbers.',
     hy: ['Glanzmann thrombasthenia is a GpIIb/IIIa defect in platelet aggregation; GpIIb/IIIa inhibitors (abciximab, eptifibatide, tirofiban) mimic it.'],
@@ -445,10 +471,12 @@ export default [
   },
   {
     id: 'hm_fvl', name: 'Factor V Leiden', chapter: 'bleed', tag: 'Autosomal dominant thrombophilia',
-    s: 'A 25-year-old woman on the **combined pill** has a DVT after a long flight. Her mother had a clot in pregnancy. Her **factor V resists inactivation by activated protein C**; platelets, PT and PTT are normal.',
+    s: 'A 25-year-old woman on the **combined pill** has a DVT **after a long flight**. **Her mother had a clot in pregnancy**. Her **factor V resists inactivation by activated protein C**; platelets, PT and PTT are normal.',
     w: {
       'combined pill': 'Oestrogen increases clotting factors, adding to an inherited tendency to clot.',
       'factor V resists inactivation by activated protein C': 'A point mutation (Arg506Gln) near the cleavage site means activated protein C cannot switch factor V off.',
+      'Her mother had a clot in pregnancy': 'Factor V Leiden is autosomal dominant and runs in families.',
+      'after a long flight': 'Stasis on a long flight adds to the hypercoagulable state.',
     },
     x: 'Factor V Leiden is a point mutation in factor V that stops activated protein C from breaking it down. Factor V stays active for longer and makes more thrombin. It is the most common inherited cause of a clotting tendency, causing DVTs, cerebral vein clots and recurrent pregnancy loss.',
     hy: ['Factor V Leiden is the most common inherited thrombophilia (autosomal dominant, Arg506Gln); other hereditary thrombophilias are prothrombin G20210A, antithrombin deficiency and protein C or S deficiency.'],
@@ -461,10 +489,11 @@ export default [
   },
   {
     id: 'hm_protein_c', name: 'Protein C deficiency', chapter: 'bleed', tag: 'Autosomal dominant thrombophilia',
-    s: 'Three days after starting **warfarin** for a DVT (without heparin cover), a 40-year-old man develops **painful, dark, dying patches of skin** on his thighs and abdomen. His brother also had unprovoked clots.',
+    s: 'Three days after starting **warfarin** for a DVT (without heparin cover), a 40-year-old man develops **painful, dark, dying patches of skin** on his thighs and abdomen. **His brother also had unprovoked clots**.',
     w: {
       'warfarin': 'Warfarin blocks vitamin K-dependent proteins. Protein C has the shortest half-life, so it falls before the clotting factors do.',
       'painful, dark, dying patches of skin': 'In the first days the blood is briefly MORE likely to clot, so small skin vessels thrombose and the skin dies (warfarin-induced skin necrosis).',
+      'His brother also had unprovoked clots': 'Protein C deficiency is inherited and causes clots in relatives.',
     },
     x: 'Protein C, with protein S, switches off factors Va and VIIIa. With an inherited deficiency, clotting is poorly controlled and clots form easily. Starting warfarin drops protein C even further before the clotting factors fall, so the skin\'s small vessels clot and the skin dies.',
     hy: ['Protein C deficiency increases the risk of warfarin-induced skin necrosis; bridge with heparin when starting warfarin. Protein C Cancels, protein S Stops coagulation.'],
@@ -477,10 +506,12 @@ export default [
   },
   {
     id: 'hm_antithrombin', name: 'Antithrombin deficiency', chapter: 'bleed', tag: 'Inherited or acquired thrombophilia',
-    s: 'A 30-year-old man with **nephrotic syndrome** develops a renal vein clot. On heparin, his **PTT barely rises** despite standard doses. Platelets are normal.',
+    s: 'A 30-year-old man with **nephrotic syndrome** **develops a renal vein clot**. On heparin, his **PTT barely rises** despite standard doses. **Platelets are normal**.',
     w: {
       'nephrotic syndrome': 'Antithrombin is a small protein lost in the urine when the kidney leaks protein, so it can be acquired this way.',
       'PTT barely rises': 'Heparin works by boosting antithrombin. With little antithrombin, heparin has little to work through.',
+      'develops a renal vein clot': 'Antithrombin is a small protein lost in the urine, so the blood becomes hypercoagulable.',
+      'Platelets are normal': 'Normal platelets make heparin-induced thrombocytopenia less likely.',
     },
     x: 'Antithrombin inactivates thrombin (IIa) and factor Xa, and heparin works by strengthening it. When antithrombin is low, clots form easily and heparin has a weak effect. It can be inherited or acquired, for example through urine loss in nephrotic syndrome.',
     hy: ['Antithrombin deficiency causes venous clots and heparin resistance; it does not change the baseline PT or PTT.'],

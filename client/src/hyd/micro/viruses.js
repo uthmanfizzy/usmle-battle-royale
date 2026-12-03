@@ -360,11 +360,13 @@ export default [
   },
   {
     id: 'mb_hep_a', name: 'Hepatitis A', chapter: 'virus', tag: 'Picornavirus, faecal-oral',
-    s: 'Four weeks after eating **raw shellfish on holiday**, a 25-year-old has fever, nausea and **jaundice**. He recovers fully in weeks. **Anti-HAV IgM** is positive.',
+    s: 'Four weeks after eating **raw shellfish on holiday**, a 25-year-old has **fever, nausea** and **jaundice**. **He recovers fully in weeks**. **Anti-HAV IgM** is positive.',
     w: {
       'raw shellfish on holiday': 'HAV spreads by the faecal-oral route, through contaminated water and shellfish.',
       'jaundice': 'The immune response to infected liver cells causes acute hepatitis.',
       'Anti-HAV IgM': 'IgM means a recent infection; IgG means past infection or vaccination.',
+      'He recovers fully in weeks': 'Hepatitis A does not become chronic.',
+      'fever, nausea': 'Viral hepatitis starts with a flu-like prodrome.',
     },
     x: 'Hepatitis A is a picornavirus spread through contaminated food and water. It causes an acute, self-limited hepatitis with no chronic infection or carrier state. A vaccine is available.',
     hy: ['Hepatitis A and E are faecal-oral ("vowels hit your bowels") and never chronic; HAV IgM = acute infection.'],

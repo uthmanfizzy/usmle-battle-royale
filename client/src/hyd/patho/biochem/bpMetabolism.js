@@ -8,12 +8,13 @@ export default [
   // ── Sugars and NADPH ───────────────────────────────────────────────────
   {
     id: 'pb_f1p', name: 'Aldolase B deficiency (fructose-1-phosphate traps phosphate)', chapter: 'pb-sugar', tag: 'Hereditary fructose intolerance',
-    s: 'A 7-month-old was well on breast milk but now **vomits, sweats and becomes drowsy** soon after starting **fruit juice**. Blood glucose is **low** and the liver is enlarged. The urine dipstick for glucose is negative, but **urine reducing substances are positive**.',
+    s: 'A 7-month-old was well on breast milk but now **vomits, sweats and becomes drowsy** soon after starting **fruit juice**. Blood glucose is **low** and **the liver is enlarged**. The urine dipstick for glucose is negative, but **urine reducing substances are positive**.',
     w: {
       'vomits, sweats and becomes drowsy': 'Adrenergic and neuroglycopenic symptoms of hypoglycaemia.',
       'fruit juice': 'Fructose (also from sucrose and sorbitol) is turned into fructose-1-phosphate by fructokinase; aldolase B should then split it.',
       'low': 'Fructose-1-phosphate builds up and ties up phosphate, leaving too little free phosphate for glycogenolysis and gluconeogenesis.',
       'urine reducing substances are positive': 'Fructose spills into urine. Dipsticks test only for glucose; a reducing-sugar test detects fructose.',
+      'the liver is enlarged': 'Fructose-1-phosphate builds up in the liver, trapping phosphate and damaging it.',
     },
     x: 'In hereditary fructose intolerance (autosomal recessive), aldolase B is deficient. After fructose, sucrose or sorbitol, fructose-1-phosphate accumulates, phosphate runs short, and glycogenolysis and gluconeogenesis stall: hypoglycaemia, vomiting, jaundice, hepatomegaly and eventually cirrhosis. Symptoms appear only after eating fruit, juice or honey. Treatment: remove fructose, sucrose and sorbitol.',
     hy: ['Hereditary fructose intolerance: aldolase B; fructose-1-phosphate traps phosphate → hypoglycaemia after fructose.'],
@@ -94,12 +95,13 @@ export default [
   },
   {
     id: 'pb_g6pd', name: 'Failure to regenerate NADPH (G6PD deficiency)', chapter: 'pb-sugar', tag: 'G6PD deficiency',
-    s: 'A 25-year-old man of West African descent develops **dark urine and jaundice** two days after starting **nitrofurantoin**. The blood smear shows **bite cells**, and a supravital stain shows **Heinz bodies**.',
+    s: 'A 25-year-old man of **West African descent** develops **dark urine and jaundice** two days after starting **nitrofurantoin**. The blood smear shows **bite cells**, and a supravital stain shows **Heinz bodies**.',
     w: {
       'dark urine and jaundice': 'Red cells break down in the vessels, releasing haemoglobin into the urine and raising bilirubin.',
       'nitrofurantoin': 'Oxidant drugs (sulfonamides, nitrofurantoin, primaquine, dapsone), fava beans and infection generate peroxides inside red cells.',
       'bite cells': 'Splenic macrophages pluck out the Heinz bodies, leaving a bite-shaped defect.',
       'Heinz bodies': 'Without NADPH from the pentose phosphate pathway, glutathione cannot be kept reduced; peroxides then denature haemoglobin, which clumps.',
+      'West African descent': 'G6PD deficiency is common in people of African descent, as it protects against malaria.',
     },
     x: 'G6PD is the rate-limiting enzyme of the pentose phosphate pathway, the red cell\'s only source of NADPH. NADPH keeps glutathione reduced so it can neutralise peroxides. G6PD deficiency (X-linked recessive, the most common human enzyme deficiency, frequent where malaria was common) causes episodes of haemolysis after oxidant stress; infection is the most common trigger.',
     hy: ['G6PD deficiency: X-linked recessive; Heinz bodies and bite cells after infection, fava beans, sulfonamides, nitrofurantoin or primaquine.'],
@@ -131,11 +133,13 @@ export default [
   },
   {
     id: 'pb_gaa', name: 'Lysosomal acid α-1,4-glucosidase deficiency', chapter: 'pb-glycogen', tag: 'Pompe disease (GSD II)',
-    s: 'A 3-month-old is **floppy**, feeds poorly and has a large tongue. Chest X-ray shows a **massive heart**, and the ECG shows huge QRS complexes. Blood glucose is **normal**.',
+    s: 'A 3-month-old is **floppy**, feeds poorly and has **a large tongue**. Chest X-ray shows a **massive heart**, and **the ECG shows huge QRS complexes**. Blood glucose is **normal**.',
     w: {
       'floppy': 'Glycogen fills the lysosomes of skeletal muscle.',
       'massive heart': 'Lysosomes in heart muscle swell with glycogen, causing cardiomyopathy and early death ("Pompe trashes the pump").',
       'normal': 'Only the small lysosomal route of glycogen breakdown is lost; glycogenolysis in the cytosol still maintains blood glucose.',
+      'a large tongue': 'Glycogen builds up in the tongue muscle.',
+      'the ECG shows huge QRS complexes': 'Thick, glycogen-filled heart muscle produces huge electrical voltages.',
     },
     x: 'Pompe disease (autosomal recessive) is a deficiency of lysosomal acid α-1,4-glucosidase (acid maltase). Glycogen accumulates in lysosomes of heart, muscle and liver: cardiomyopathy, hypotonia, exercise intolerance, an enlarged tongue and, in the infant form, early death.',
     hy: ['Pompe: lysosomal acid maltase; heart, liver and muscle; blood glucose normal.'],
@@ -202,10 +206,12 @@ export default [
   // ── Mitochondria and energy ────────────────────────────────────────────
   {
     id: 'pb_pdh', name: 'Pyruvate dehydrogenase complex deficiency', chapter: 'pb-energy', tag: 'X-linked; lactic acidosis',
-    s: 'A 2-month-old boy has poor tone, developmental delay and episodes of fast breathing. **Lactate and alanine are high**. His symptoms improve on a **ketogenic (high-fat) diet**.',
+    s: 'A 2-month-old boy has **poor tone, developmental delay** and **episodes of fast breathing**. **Lactate and alanine are high**. His symptoms improve on a **ketogenic (high-fat) diet**.',
     w: {
       'Lactate and alanine are high': 'Pyruvate cannot become acetyl-CoA, so it is shunted to lactate (by LDH) and alanine (by ALT).',
       'ketogenic (high-fat) diet': 'Fats and the purely ketogenic amino acids lysine and leucine make acetyl-CoA without going through pyruvate dehydrogenase.',
+      'poor tone, developmental delay': 'The brain depends on glucose oxidation, which needs pyruvate dehydrogenase.',
+      'episodes of fast breathing': 'Lactic acidosis drives fast breathing.',
     },
     x: 'The pyruvate dehydrogenase complex links glycolysis to the TCA cycle: pyruvate + NAD+ + CoA → acetyl-CoA + CO2 + NADH. It needs five cofactors: thiamine pyrophosphate (B1), lipoic acid, CoA (B5), FAD (B2) and NAD+ (B3). Deficiency (X-linked) causes neurologic defects, lactic acidosis and high alanine from infancy. Treatment: more ketogenic nutrients, plus thiamine and lipoic acid.',
     hy: ['PDH cofactors: thiamine pyrophosphate, lipoic acid, CoA, FAD, NAD+. α-ketoglutarate dehydrogenase uses the same five.'],
@@ -236,10 +242,12 @@ export default [
   },
   {
     id: 'pb_uncoupling', name: 'Uncoupling of oxidative phosphorylation', chapter: 'pb-energy', tag: 'Salicylate overdose',
-    s: 'A 17-year-old swallowed a bottle of aspirin. She has a **temperature of 39.8 °C** without infection, rapid breathing, ringing in the ears and an anion gap acidosis. Her **oxygen use is high but ATP production is low**.',
+    s: 'A 17-year-old swallowed a bottle of aspirin. She has a **temperature of 39.8 °C** without infection, **rapid breathing, ringing in the ears** and **an anion gap acidosis**. Her **oxygen use is high but ATP production is low**.',
     w: {
       'temperature of 39.8 °C': 'When protons leak back across the inner mitochondrial membrane without passing ATP synthase, the energy of the gradient is released as heat.',
       'oxygen use is high but ATP production is low': 'Electron transport carries on and even speeds up, but the proton gradient that should drive ATP synthase is lost.',
+      'rapid breathing, ringing in the ears': 'Aspirin stimulates the breathing centre directly and causes tinnitus.',
+      'an anion gap acidosis': 'Aspirin uncouples oxidative phosphorylation, so cells switch to anaerobic metabolism and lactic acid builds up.',
     },
     x: 'Normally, electron transport pumps protons to build a gradient, and ATP synthase uses it to make ATP. Uncouplers make the inner membrane leaky to protons: electron transport and oxygen use continue, ATP synthesis falls and heat is produced. Uncoupling proteins do this physiologically in brown fat; aspirin overdose does it pathologically and causes hyperthermia.',
     hy: ['Electron transport inhibitors (cyanide, CO) stop oxygen use and ATP; uncouplers (aspirin overdose, brown fat UCP) keep oxygen use going, stop ATP and make heat.'],
@@ -252,10 +260,12 @@ export default [
   },
   {
     id: 'pb_complex4', name: 'Inhibition of complex IV (cytochrome c oxidase)', chapter: 'pb-energy', tag: 'Cyanide / carbon monoxide',
-    s: 'A firefighter pulled from a burning furniture warehouse is confused, with a **lactate of 12 mmol/L**. His **venous blood is bright red**, with an oxygen saturation close to arterial. Pulse oximetry reads 99%.',
+    s: 'A firefighter pulled from a **burning furniture warehouse** is confused, with a **lactate of 12 mmol/L**. His **venous blood is bright red**, with an oxygen saturation close to arterial. **Pulse oximetry reads 99%**.',
     w: {
       'lactate of 12 mmol/L': 'With complex IV blocked, electrons cannot reach oxygen, oxidative phosphorylation stops, and cells fall back on anaerobic glycolysis.',
       'venous blood is bright red': 'Tissues cannot use the oxygen delivered to them, so it stays in the venous blood.',
+      'Pulse oximetry reads 99%': 'Cyanide stops cells using oxygen; the blood stays well oxygenated.',
+      'burning furniture warehouse': 'Burning plastics and foam release hydrogen cyanide.',
     },
     x: 'Complex IV (cytochrome c oxidase) hands electrons to oxygen, the final acceptor. Cyanide and carbon monoxide inhibit it, so electron transport and ATP synthesis stop and oxygen is not used. Burning plastics and furniture release both. Cyanide is treated with hydroxocobalamin, or nitrites plus thiosulfate.',
     hy: ['NADH electrons enter at complex I (≈2.5 ATP); FADH2 enters at complex II, succinate dehydrogenase (≈1.5 ATP). Complex IV is inhibited by cyanide and CO.'],
@@ -268,11 +278,12 @@ export default [
   },
   {
     id: 'pb_nadh', name: 'Raised NADH/NAD+ ratio from ethanol', chapter: 'pb-energy', tag: 'Alcohol: hypoglycaemia, lactic acidosis',
-    s: 'A 40-year-old man has drunk heavily for 3 days without eating. He is found confused with a **glucose of 40 mg/dL**, raised **lactate and ketones**, and a **fatty liver**.',
+    s: 'A 40-year-old man has **drunk heavily for 3 days without eating**. He is found confused with a **glucose of 40 mg/dL**, raised **lactate and ketones**, and a **fatty liver**.',
     w: {
       'glucose of 40 mg/dL': 'Excess NADH drives oxaloacetate to malate and pyruvate to lactate, starving gluconeogenesis of its substrates.',
       'lactate and ketones': 'NADH pushes pyruvate to lactate and slows the TCA cycle, so acetyl-CoA is diverted into ketone bodies.',
       'fatty liver': 'NADH favours conversion of DHAP to glycerol-3-phosphate, and acetyl-CoA goes into fatty acid synthesis; together they make triglycerides.',
+      'drunk heavily for 3 days without eating': 'Alcohol metabolism makes a lot of NADH, which blocks gluconeogenesis; without food, glycogen is used up.',
     },
     x: 'Alcohol dehydrogenase and acetaldehyde dehydrogenase both reduce NAD+ to NADH. The high NADH/NAD+ ratio in the liver causes lactic acidosis, fasting hypoglycaemia (less gluconeogenesis), ketoacidosis and hepatic steatosis. NAD+ is the limiting reagent, and alcohol dehydrogenase works at zero-order kinetics.',
     hy: ['Fomepizole inhibits alcohol dehydrogenase (antidote for methanol and ethylene glycol); disulfiram inhibits acetaldehyde dehydrogenase.'],
@@ -393,11 +404,13 @@ export default [
   // ── Amino acids ────────────────────────────────────────────────────────
   {
     id: 'pb_pah', name: 'Phenylalanine hydroxylase deficiency', chapter: 'pb-amino', tag: 'Phenylketonuria',
-    s: 'A 9-month-old who missed newborn screening has developmental delay, seizures and eczema, with **fair skin and hair** and a **musty smell**. Phenylalanine is very high, **tyrosine has become essential** for her, and BH4 levels are normal.',
+    s: 'A 9-month-old who missed newborn screening has **developmental delay, seizures and eczema**, with **fair skin and hair** and a **musty smell**. Phenylalanine is very high, **tyrosine has become essential** for her, and **BH4 levels are normal**.',
     w: {
       'fair skin and hair': 'Tyrosine is needed to make melanin; with little tyrosine, pigment is reduced.',
       'musty smell': 'Phenylalanine is diverted to phenyl ketones (phenylacetate, phenyllactate, phenylpyruvate), which smell musty.',
       'tyrosine has become essential': 'Phenylalanine hydroxylase normally makes tyrosine from phenylalanine.',
+      'developmental delay, seizures and eczema': 'High phenylalanine is toxic to the developing brain and skin.',
+      'BH4 levels are normal': 'Normal BH4 points to a problem with the enzyme itself (PAH deficiency).',
     },
     x: 'Phenylketonuria (autosomal recessive) is a deficiency of phenylalanine hydroxylase. Phenylalanine and phenyl ketones accumulate, and tyrosine becomes essential. Findings: intellectual disability, microcephaly, seizures, hypopigmented skin, eczema and a musty odour, now rare thanks to newborn screening. Treatment: restrict phenylalanine, increase tyrosine, avoid aspartame.',
     hy: ['Maternal PKU (untreated phenylalanine in pregnancy): fetal microcephaly, intellectual disability, growth restriction and heart defects.'],
@@ -513,11 +526,12 @@ export default [
   // ── Lipids and fat oxidation ───────────────────────────────────────────
   {
     id: 'pb_lpl', name: 'Lipoprotein lipase (or apoC-II) deficiency', chapter: 'pb-lipid', tag: 'Type I hyperchylomicronaemia',
-    s: 'A 9-year-old has repeated **acute pancreatitis**, an enlarged liver and spleen, and **itchy yellow papules on the buttocks**. A fasting blood sample left in the fridge overnight forms a **creamy layer on top**. Triglycerides are 3500 mg/dL.',
+    s: 'A 9-year-old has repeated **acute pancreatitis**, **an enlarged liver and spleen**, and **itchy yellow papules on the buttocks**. A fasting blood sample left in the fridge overnight forms a **creamy layer on top**. Triglycerides are 3500 mg/dL.',
     w: {
       'acute pancreatitis': 'Very high triglycerides are broken down in pancreatic capillaries, releasing fatty acids that injure the gland.',
       'itchy yellow papules on the buttocks': 'Eruptive xanthomas: triglyceride-laden macrophages in the skin.',
       'creamy layer on top': 'Chylomicrons are large and light, so they float; without lipoprotein lipase (activated by apoC-II), their triglycerides are never cleared.',
+      'an enlarged liver and spleen': 'Macrophages in the liver and spleen take up the extra chylomicrons.',
     },
     x: 'Type I familial dyslipidaemia (autosomal recessive) is a deficiency of lipoprotein lipase or of its cofactor apoC-II. Chylomicrons, triglycerides and cholesterol are high: pancreatitis, hepatosplenomegaly and eruptive, pruritic xanthomas, with no increase in atherosclerosis risk.',
     hy: ['Lipoprotein lipase (cofactor apoC-II) breaks down triglycerides in circulating chylomicrons and VLDL.'],
@@ -547,10 +561,11 @@ export default [
   },
   {
     id: 'pb_apoe', name: 'Defective apolipoprotein E', chapter: 'pb-lipid', tag: 'Type III dysbetalipoproteinaemia',
-    s: 'A 45-year-old man has **yellow streaks in the creases of his palms** and bumpy yellow nodules on his elbows. Cholesterol and triglycerides are both about 400 mg/dL, with **chylomicron and VLDL remnants** in excess. He is homozygous for apoE2.',
+    s: 'A 45-year-old man has **yellow streaks in the creases of his palms** and **bumpy yellow nodules on his elbows**. Cholesterol and triglycerides are both about 400 mg/dL, with **chylomicron and VLDL remnants** in excess. He is homozygous for apoE2.',
     w: {
       'yellow streaks in the creases of his palms': 'Palmar xanthomas are typical of type III.',
       'chylomicron and VLDL remnants': 'ApoE lets the liver take up chylomicron remnants and IDL; without working apoE they stay in the blood.',
+      'bumpy yellow nodules on his elbows': 'Remnant lipoproteins deposit in skin as tuberous xanthomas.',
     },
     x: 'Type III dysbetalipoproteinaemia (autosomal recessive) is a defect in apoE ("type thrEE"). Chylomicron and VLDL remnants accumulate, with high triglycerides: premature atherosclerosis and tuberoeruptive and palmar xanthomas.',
     hy: ['ApoE mediates remnant uptake (on everything except LDL); apoB-100 binds the LDL receptor; apoC-II activates lipoprotein lipase; apoA-I activates LCAT; apoB-48 lets chylomicrons out of the gut.'],
@@ -581,11 +596,12 @@ export default [
   },
   {
     id: 'pb_carnitine', name: 'Failed carnitine uptake (long-chain fatty acids cannot enter mitochondria)', chapter: 'pb-lipid', tag: 'Systemic primary carnitine deficiency',
-    s: 'A 3-year-old becomes floppy and drowsy during a stomach bug. Her glucose is **low with no ketones**. She has a **dilated cardiomyopathy** and muscle weakness. Plasma **carnitine is very low** because her cells cannot take it up.',
+    s: 'A 3-year-old becomes floppy and drowsy during a stomach bug. Her glucose is **low with no ketones**. She has a **dilated cardiomyopathy** and **muscle weakness**. Plasma **carnitine is very low** because her cells cannot take it up.',
     w: {
       'low with no ketones': 'Long-chain fatty acids cannot enter the mitochondria for β-oxidation, so there is no acetyl-CoA for ketones and no energy for gluconeogenesis.',
       'dilated cardiomyopathy': 'The heart relies on fatty acid oxidation; fats build up in the cytosol of its muscle cells.',
       'carnitine is very low': 'Cells lack the transporter that takes up carnitine, and the kidneys lose it.',
+      'muscle weakness': 'Muscles depend on fatty acid oxidation, which needs carnitine.',
     },
     x: 'Long-chain fatty acids enter the mitochondrial matrix by the carnitine shuttle (carnitine acyltransferase I is the rate-limiting step, inhibited by malonyl-CoA). In systemic primary carnitine deficiency, cells cannot take up carnitine, so long-chain fatty acids accumulate in the cytosol: weakness, hypotonia, hypoketotic hypoglycaemia and dilated cardiomyopathy.',
     hy: ['Fatty acid synthesis uses the citrate shuttle ("sytrate" = synthesis); breakdown uses the carnitine shuttle ("carnitine" = carnage of fatty acids).'],
@@ -634,10 +650,12 @@ export default [
   },
   {
     id: 'pb_folate', name: 'Folate (THF) deficiency', chapter: 'pb-cofactor', tag: 'Vitamin B9 deficiency',
-    s: 'A 45-year-old man with alcohol use disorder and a poor diet has fatigue, a smooth sore tongue and a macrocytic anaemia with hypersegmented neutrophils. **Homocysteine is high, methylmalonic acid is normal**, and his **neurological examination is normal**.',
+    s: 'A 45-year-old man with **alcohol use disorder and a poor diet** has fatigue, a smooth sore tongue and **a macrocytic anaemia with hypersegmented neutrophils**. **Homocysteine is high, methylmalonic acid is normal**, and his **neurological examination is normal**.',
     w: {
       'Homocysteine is high, methylmalonic acid is normal': 'Without methyl-THF, methionine synthase cannot remethylate homocysteine; the B12-dependent mutase pathway is unaffected.',
       'neurological examination is normal': 'Folate deficiency does not damage myelin, unlike B12 deficiency.',
+      'alcohol use disorder and a poor diet': 'Alcohol and a poor diet are the commonest causes of folate deficiency.',
+      'a macrocytic anaemia with hypersegmented neutrophils': 'Folate is needed to make DNA; without it, cells grow but cannot divide (megaloblastic).',
     },
     x: 'Folate (as tetrahydrofolate) carries one-carbon units for purine and thymidine synthesis. Stores are small and last only months. Deficiency (alcohol overuse, pregnancy, poor diet, phenytoin, trimethoprim, methotrexate) causes megaloblastic anaemia, hypersegmented neutrophils and glossitis, with high homocysteine but normal methylmalonic acid. Supplementing before conception reduces neural tube defects.',
     hy: ['Folate is absorbed in the jejunum; methotrexate, trimethoprim and phenytoin can cause deficiency.'],
@@ -650,10 +668,11 @@ export default [
   },
   {
     id: 'pb_vitk', name: 'Failed γ-carboxylation of clotting factors', chapter: 'pb-cofactor', tag: 'Vitamin K deficiency',
-    s: 'A 5-day-old baby born at home bleeds from the umbilical stump and has blood in his stool. **PT and aPTT are prolonged**, the platelet count and bleeding time are normal, and he is **exclusively breastfed and had no injection at birth**.',
+    s: 'A 5-day-old baby born at home bleeds from the umbilical stump and has blood in his stool. **PT and aPTT are prolonged**, **the platelet count and bleeding time are normal**, and he is **exclusively breastfed and had no injection at birth**.',
     w: {
       'PT and aPTT are prolonged': 'Factors II, VII, IX and X (and proteins C and S) need γ-carboxylation of glutamate residues to work; reduced vitamin K is the cofactor.',
       'exclusively breastfed and had no injection at birth': 'Breast milk contains little vitamin K, and the newborn gut is sterile, so bacteria do not make it. A vitamin K injection at birth prevents this.',
+      'the platelet count and bleeding time are normal': 'The bleeding is from low clotting factors, not from platelets.',
     },
     x: 'Vitamin K, activated by epoxide reductase, is the cofactor for γ-carboxylation of glutamic acid residues on clotting factors II, VII, IX and X and proteins C and S. Deficiency causes bleeding with a prolonged PT and aPTT but a normal bleeding time: haemorrhagic disease of the newborn, prolonged broad-spectrum antibiotics, liver disease. Warfarin blocks the same pathway.',
     hy: ['Vitamin K-dependent: factors II, VII, IX, X, proteins C and S. Warfarin inhibits vitamin K epoxide reductase.'],
@@ -666,10 +685,11 @@ export default [
   },
   {
     id: 'pb_b6', name: 'Pyridoxal phosphate (B6) deficiency', chapter: 'pb-cofactor', tag: 'Isoniazid-induced',
-    s: 'A 30-year-old started **isoniazid** for latent TB 3 months ago. She has burning feet, irritability, and a **microcytic anaemia with ring sideroblasts** in the marrow.',
+    s: 'A 30-year-old started **isoniazid** for latent TB 3 months ago. She has **burning feet**, irritability, and a **microcytic anaemia with ring sideroblasts** in the marrow.',
     w: {
       'isoniazid': 'Isoniazid lowers pyridoxine; oral contraceptives can also cause deficiency.',
       'microcytic anaemia with ring sideroblasts': 'ALA synthase, the first step of haem synthesis, needs pyridoxal phosphate; without haem, iron collects in mitochondria ringing the nucleus.',
+      'burning feet': 'Isoniazid depletes vitamin B6, which nerves need.',
     },
     x: 'Pyridoxal phosphate is the cofactor for transamination (ALT, AST), decarboxylation, glycogen phosphorylase, and synthesis of glutathione, cystathionine, haem, niacin, histamine and neurotransmitters (serotonin, adrenaline, noradrenaline, dopamine, GABA). Deficiency: convulsions, irritability, peripheral neuropathy and sideroblastic anaemia.',
     hy: ['B6 deficiency: isoniazid and oral contraceptives; convulsions, neuropathy, sideroblastic anaemia.'],
@@ -682,10 +702,11 @@ export default [
   },
   {
     id: 'pb_biotin', name: 'Failure of biotin-dependent carboxylases', chapter: 'pb-cofactor', tag: 'Biotin (B7) deficiency',
-    s: 'A 30-year-old bodybuilder who **drinks a dozen raw egg whites a day** develops a scaly red rash around his eyes, nose and mouth, **hair loss**, and diarrhoea.',
+    s: 'A 30-year-old bodybuilder who **drinks a dozen raw egg whites a day** develops a scaly red rash around his eyes, nose and mouth, **hair loss**, and **diarrhoea**.',
     w: {
       'drinks a dozen raw egg whites a day': 'Avidin in raw egg white binds biotin tightly and stops it being absorbed.',
       'hair loss': 'Alopecia is typical of biotin deficiency.',
+      'diarrhoea': 'Biotin deficiency also causes enteritis.',
     },
     x: 'Biotin is the cofactor for carboxylases that add a one-carbon group: pyruvate carboxylase (pyruvate → oxaloacetate, gluconeogenesis), acetyl-CoA carboxylase (acetyl-CoA → malonyl-CoA, fatty acid synthesis) and propionyl-CoA carboxylase (propionyl-CoA → methylmalonyl-CoA). Deficiency is rare (raw egg whites, long-term antibiotics): dermatitis, enteritis and alopecia.',
     hy: ['Biotin carries CO2: pyruvate carboxylase, acetyl-CoA carboxylase, propionyl-CoA carboxylase.'],
@@ -714,10 +735,12 @@ export default [
   },
   {
     id: 'pb_vitE', name: 'Loss of membrane antioxidant (vitamin E)', chapter: 'pb-cofactor', tag: 'Vitamin E deficiency',
-    s: 'A 14-year-old with cystic fibrosis who often skips her enzymes has an **unsteady gait with loss of vibration and position sense** and absent ankle reflexes. The blood smear shows **acanthocytes** and mild haemolysis. MCV, B12 and methylmalonic acid are normal.',
+    s: 'A 14-year-old with cystic fibrosis **who often skips her enzymes** has an **unsteady gait with loss of vibration and position sense** and absent ankle reflexes. The blood smear shows **acanthocytes** and mild haemolysis. **MCV, B12 and methylmalonic acid are normal**.',
     w: {
       'unsteady gait with loss of vibration and position sense': 'Without vitamin E, free radicals damage neuronal membranes: demyelination of the posterior columns and spinocerebellar tracts.',
       'acanthocytes': 'Oxidised red cell membranes become spiky and fragile, leading to haemolysis.',
+      'who often skips her enzymes': 'Without pancreatic enzymes, fat and fat-soluble vitamins such as E are poorly absorbed.',
+      'MCV, B12 and methylmalonic acid are normal': 'Normal B12 and MMA separate vitamin E deficiency from B12 deficiency, which causes similar spinal signs.',
     },
     x: 'Vitamin E (tocopherol) is the main lipid-soluble antioxidant protecting red cell and neuronal membranes. Deficiency follows fat malabsorption (cystic fibrosis, coeliac disease, cholestasis, abetalipoproteinaemia): haemolytic anaemia, acanthocytosis, muscle weakness and posterior column and spinocerebellar degeneration. It looks like B12 deficiency without the megaloblastic anaemia or high methylmalonic acid, and closely mimics Friedreich ataxia.',
     hy: ['Fat-soluble vitamins (A, D, E, K) need bile, pancreatic enzymes and an intact ileum for absorption.'],

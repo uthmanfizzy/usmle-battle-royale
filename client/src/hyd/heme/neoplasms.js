@@ -41,10 +41,12 @@ export default [
   },
   {
     id: 'hm_dlbcl', name: 'Diffuse large B-cell lymphoma', chapter: 'lymph', tag: 'BCL-2 / BCL-6 mutations',
-    s: 'A 67-year-old man has a **rapidly enlarging neck mass** and a mass in his stomach wall, with fever and weight loss. Biopsy shows **diffuse sheets of large B cells** that have wiped out the node structure.',
+    s: 'A 67-year-old man has a **rapidly enlarging neck mass** and **a mass in his stomach wall**, with **fever and weight loss**. Biopsy shows **diffuse sheets of large B cells** that have wiped out the node structure.',
     w: {
       'rapidly enlarging neck mass': 'This is an aggressive lymphoma that grows over weeks, often at more than one site, including outside nodes.',
       'diffuse sheets of large B cells': 'The large cells grow in sheets rather than follicles, erasing the normal lymph node pattern.',
+      'a mass in his stomach wall': 'DLBCL often arises outside lymph nodes, such as in the stomach.',
+      'fever and weight loss': 'B symptoms show an aggressive lymphoma.',
     },
     x: 'Diffuse large B-cell lymphoma is the most common non-Hodgkin lymphoma in adults. It is an aggressive tumour of large B cells that grows quickly in nodes or outside them. It can arise on its own or from an indolent lymphoma such as CLL or follicular lymphoma.',
     hy: ['DLBCL is the most common adult non-Hodgkin lymphoma; CLL can transform into it (Richter transformation).'],
@@ -192,11 +194,12 @@ export default [
   },
   {
     id: 'hm_mgus', name: 'Monoclonal gammopathy of undetermined significance', chapter: 'lymph', tag: 'Premalignant plasma cell clone',
-    s: 'A **well 68-year-old man** has a small M spike (1.2 g/dL) found on routine blood tests. Calcium, creatinine and Hb are normal, there are **no bone lesions**, and the marrow has **under 10% plasma cells**.',
+    s: 'A **well 68-year-old man** has a small M spike (1.2 g/dL) found on routine blood tests. **Calcium, creatinine and Hb are normal**, there are **no bone lesions**, and the marrow has **under 10% plasma cells**.',
     w: {
       'well 68-year-old man': 'This plasma cell clone is small and usually found by chance, causing no symptoms.',
       'no bone lesions': 'There are no CRAB features (calcium, renal, anaemia, bone), which is what separates it from myeloma.',
       'under 10% plasma cells': 'The clone is too small to qualify as myeloma, which needs 10% or more.',
+      'Calcium, creatinine and Hb are normal': 'There is no end-organ damage (no CRAB features), which separates MGUS from myeloma.',
     },
     x: 'MGUS is a small clone of plasma cells that makes a monoclonal antibody without causing organ damage. It is common in older adults and is found by chance. About 1–2% a year progress to multiple myeloma, so it is monitored.',
     hy: ['MGUS: M spike <3 g/dL, <10% marrow plasma cells and no CRAB; about 1–2% per year progress to myeloma.'],
@@ -228,11 +231,12 @@ export default [
   },
   {
     id: 'hm_cll', name: 'Chronic lymphocytic leukemia', chapter: 'leuk', tag: 'CD5+, CD23+ B cells',
-    s: 'A **well 72-year-old man** has a white cell count of 60,000 found on routine bloods, made up of small mature lymphocytes. The smear shows many **crushed, ruptured cells**, and the cells are **CD5- and CD23-positive**.',
+    s: 'A **well 72-year-old man** has a white cell count of 60,000 found on routine bloods, made up of **small mature lymphocytes**. The smear shows many **crushed, ruptured cells**, and the cells are **CD5- and CD23-positive**.',
     w: {
       'well 72-year-old man': 'CLL is often found by chance because it grows slowly and may cause no symptoms for years.',
       'crushed, ruptured cells': 'The fragile leukaemic lymphocytes break when the smear is spread: these are "smudge cells".',
       'CD5- and CD23-positive': 'This B-cell tumour carries CD5 (usually a T-cell marker) and CD23, which helps separate it from mantle cell lymphoma.',
+      'small mature lymphocytes': 'CLL is a build-up of mature-looking B cells that fail to die.',
     },
     x: 'CLL is a slow cancer of small mature B cells that build up in the blood, marrow and nodes. It is the most common leukaemia in adults and is often found incidentally. It can cause autoimmune haemolytic anaemia, low antibody levels with infections, and can transform into an aggressive lymphoma.',
     hy: ['CLL: >60 years, CD20+, CD23+, CD5+ B cells with smudge cells; complicated by warm AIHA and Richter transformation to DLBCL.'],
@@ -331,10 +335,13 @@ export default [
   },
   {
     id: 'hm_et', name: 'Essential thrombocythemia', chapter: 'leuk', tag: 'JAK2, CALR or MPL',
-    s: 'A 55-year-old woman has a clot in her leg and nosebleeds. Her **platelet count is 1.2 million**, with **large, odd-shaped platelets** on the smear. Haematocrit and white count are normal, and iron studies and inflammatory markers are normal.',
+    s: 'A 55-year-old woman has **a clot in her leg and nosebleeds**. Her **platelet count is 1.2 million**, with **large, odd-shaped platelets** on the smear. **Haematocrit and white count are normal**, and **iron studies and inflammatory markers are normal**.',
     w: {
       'platelet count is 1.2 million': 'The tumour drives megakaryocytes to make far too many platelets.',
       'large, odd-shaped platelets': 'The platelets are made abnormally, so they work poorly: they can cause both clots and bleeding.',
+      'a clot in her leg and nosebleeds': 'The many platelets work abnormally, so they can cause both clots and bleeding.',
+      'Haematocrit and white count are normal': 'Only the platelet line is raised, unlike polycythaemia vera.',
+      'iron studies and inflammatory markers are normal': 'This rules out a reactive cause of a high platelet count.',
     },
     x: 'Essential thrombocythaemia is a myeloproliferative neoplasm in which megakaryocytes multiply and make huge numbers of platelets. The platelets are abnormal, so patients get both clots and bleeding, and sometimes burning pain in the hands and feet. Other cell lines are usually normal.',
     hy: ['Essential thrombocythaemia is driven by JAK2, CALR or MPL mutations; rule out reactive causes of a high platelet count (iron deficiency, inflammation).'],
@@ -347,11 +354,13 @@ export default [
   },
   {
     id: 'hm_myelofibrosis', name: 'Primary myelofibrosis', chapter: 'leuk', tag: 'JAK2, CALR or MPL',
-    s: 'A 65-year-old man has fatigue, weight loss and a **spleen reaching his pelvis**. His smear shows **teardrop-shaped red cells** and immature cells, and the marrow aspirate is a **"dry tap"**.',
+    s: 'A 65-year-old man has **fatigue, weight loss** and a **spleen reaching his pelvis**. His smear shows **teardrop-shaped red cells** and **immature cells**, and the marrow aspirate is a **"dry tap"**.',
     w: {
       'spleen reaching his pelvis': 'With the marrow scarred, blood production moves to the spleen and liver (extramedullary haematopoiesis), enlarging them hugely.',
       'teardrop-shaped red cells': 'Red cells are squeezed out of the fibrotic marrow and deformed into teardrops.',
       '"dry tap"': 'The marrow is replaced by fibrosis, so no liquid marrow can be drawn up.',
+      'fatigue, weight loss': 'Cytokines from the abnormal clone cause wasting and fatigue.',
+      'immature cells': 'With the marrow scarred, blood is made in the spleen and liver and immature cells leak out (leukoerythroblastic picture).',
     },
     x: 'In primary myelofibrosis, abnormal megakaryocytes release TGF-β, which stimulates fibroblasts and scars the marrow. Blood production moves to the spleen and liver, which become huge. Patients have anaemia, teardrop cells, immature cells in the blood and a dry tap.',
     hy: ['Primary myelofibrosis: massive splenomegaly, teardrop RBCs and a dry tap ("the marrow cries because it is fibrosed").'],
@@ -364,11 +373,12 @@ export default [
   },
   {
     id: 'hm_mds', name: 'Myelodysplastic syndromes', chapter: 'leuk', tag: 'Ineffective haematopoiesis',
-    s: 'A 72-year-old man who had **chemotherapy for lymphoma** years ago has anaemia, low platelets and infections. The marrow is full but with **under 20% blasts**, and neutrophils have **two-lobed nuclei**.',
+    s: 'A 72-year-old man who had **chemotherapy for lymphoma** years ago has **anaemia, low platelets and infections**. The marrow is full but with **under 20% blasts**, and neutrophils have **two-lobed nuclei**.',
     w: {
       'chemotherapy for lymphoma': 'Alkylating chemotherapy, radiation and benzene damage marrow stem cell DNA.',
       'under 20% blasts': 'Fewer than 20% blasts separates this from AML, which it can turn into.',
       'two-lobed nuclei': 'Neutrophils that fail to mature properly have bilobed "pseudo-Pelger-Huët" nuclei.',
+      'anaemia, low platelets and infections': 'The marrow is busy but its cells die before they mature (ineffective haematopoiesis), so all counts are low.',
     },
     x: 'Myelodysplastic syndromes are stem cell disorders in which the marrow is busy but makes faulty, immature cells. Blood counts are low despite a full marrow (ineffective haematopoiesis). They occur mostly in older adults and after chemotherapy or radiation, and can turn into AML.',
     hy: ['Myelodysplastic syndromes have <20% marrow blasts (≥20% = AML), pseudo-Pelger-Huët neutrophils and a risk of transformation to AML.'],
@@ -399,11 +409,12 @@ export default [
   },
   {
     id: 'hm_tls', name: 'Tumor lysis syndrome', chapter: 'leuk', tag: 'Oncologic emergency',
-    s: 'Two days after **starting chemotherapy for Burkitt lymphoma**, a 16-year-old has muscle cramps, palpitations and little urine. Potassium, phosphate and uric acid are **high**, and **calcium is low**.',
+    s: 'Two days after **starting chemotherapy for Burkitt lymphoma**, a 16-year-old has **muscle cramps, palpitations and little urine**. Potassium, phosphate and uric acid are **high**, and **calcium is low**.',
     w: {
       'starting chemotherapy for Burkitt lymphoma': 'Fast-growing tumours with huge cell numbers burst open en masse when chemotherapy starts.',
       'high': 'Dying cells release potassium, phosphate and nucleic acids (broken down to uric acid) into the blood.',
       'calcium is low': 'Released phosphate binds calcium, pulling it out of the blood as calcium phosphate.',
+      'muscle cramps, palpitations and little urine': 'High potassium affects the heart, low calcium causes cramps, and uric acid crystals block the kidneys.',
     },
     x: 'When a large, fast-growing tumour is killed quickly, its cells release their contents into the blood. Potassium, phosphate and uric acid rise and calcium falls. Uric acid and calcium phosphate crystals block the kidneys, and the high potassium can cause dangerous arrhythmias.',
     hy: ['Prevent tumour lysis syndrome with aggressive hydration plus allopurinol or rasburicase (which breaks down uric acid) before treatment.'],

@@ -627,11 +627,12 @@ export default [
   },
   {
     id: 'pn_resp_acid', name: 'Delayed renal bicarbonate retention compensating for CO2', chapter: 'pn-acidbase', tag: 'Chronic respiratory acidosis',
-    s: 'A 68-year-old with **severe COPD** has an ABG of **pH 7.34, PCO2 64, bicarbonate 33**. He has been like this for months. After an **opioid** for pain, his PCO2 rises further.',
+    s: 'A 68-year-old with **severe COPD** has an ABG of **pH 7.34, PCO2 64, bicarbonate 33**. **He has been like this for months**. After an **opioid** for pain, his PCO2 rises further.',
     w: {
       'severe COPD': 'Chronic lung disease causes hypoventilation and CO2 retention.',
       'pH 7.34, PCO2 64, bicarbonate 33': 'Raised PCO2 lowers pH; over days, the kidney increases bicarbonate reabsorption, bringing pH back toward normal.',
       'opioid': 'Opioids and sedatives depress the respiratory drive and worsen hypoventilation.',
+      'He has been like this for months': 'Chronic CO2 retention lets the kidneys keep bicarbonate, so pH is nearly normal.',
     },
     x: 'Respiratory acidosis is from hypoventilation: airway obstruction, acute or chronic lung disease, opioids and sedatives, or weak respiratory muscles. pH falls and PCO2 rises. The renal compensation (increased bicarbonate reabsorption) is delayed, taking days. Metabolic compensation for metabolic disorders, by contrast, is immediate through ventilation.',
     hy: ['Respiratory disorders are compensated by the kidney (delayed); metabolic disorders are compensated by ventilation (immediate).'],

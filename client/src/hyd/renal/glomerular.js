@@ -133,11 +133,13 @@ export default [
   },
   {
     id: 'rn_mpgn', name: 'Membranoproliferative glomerulonephritis', chapter: 'nephritic', tag: 'Subendothelial immune complexes, tram-track GBM',
-    s: 'A 45-year-old man with **chronic hepatitis C** has haematuria, heavy proteinuria and oedema. **C3 is low.** Silver stain shows the GBM **split into two layers like a tram track**, with subendothelial granular IgG and C3 deposits.',
+    s: 'A 45-year-old man with **chronic hepatitis C** has **haematuria, heavy proteinuria and oedema**. **C3 is low.** Silver stain shows the GBM **split into two layers like a tram track**, with **subendothelial granular IgG and C3 deposits**.',
     w: {
       'chronic hepatitis C': 'Persistent infection with HCV (or HBV) creates immune complexes that keep depositing.',
       'C3 is low.': 'Ongoing complement activation by the deposits uses up C3.',
       'split into two layers like a tram track': 'The mesangium grows in between the endothelium and the GBM, and a new basement membrane is laid down, so it looks doubled.',
+      'haematuria, heavy proteinuria and oedema': 'MPGN can show both nephritic and nephrotic features.',
+      'subendothelial granular IgG and C3 deposits': 'Immune complexes from hepatitis C lodge under the endothelium and activate complement.',
     },
     x: 'Membranoproliferative GN can be immune-complex or monoclonal immunoglobulin mediated, often secondary to hepatitis B, hepatitis C or autoimmune disease. Deposits sit under the endothelium, and mesangial ingrowth splits the GBM into a tram-track pattern on H&E and PAS. It often gives nephritic and nephrotic features together, with low complement.',
     hy: ['MPGN: tram-track GBM splitting from mesangial ingrowth; immune-complex type is subendothelial IgG and C3, often secondary to HBV or HCV.'],
@@ -188,10 +190,13 @@ export default [
   },
   {
     id: 'rn_fsgs', name: 'Focal segmental glomerulosclerosis', chapter: 'nephrotic', tag: 'Segmental sclerosis and hyalinosis',
-    s: 'A 35-year-old Black man with **HIV** has heavy proteinuria and oedema. Light microscopy shows **scarring in parts of some glomeruli** with hyalinosis. Electron microscopy shows podocyte foot process effacement. Steroids do not help.',
+    s: 'A **35-year-old Black man** with **HIV** has heavy proteinuria and oedema. Light microscopy shows **scarring in parts of some glomeruli** with hyalinosis. **Electron microscopy shows podocyte foot process effacement**. **Steroids do not help**.',
     w: {
       'HIV': 'HIV infection is a classic secondary cause, often with collapsing variants and APOL1 risk in people of African descent.',
       'scarring in parts of some glomeruli': 'Focal means only some glomeruli; segmental means only part of each one is sclerosed.',
+      '35-year-old Black man': 'APOL1 variants, more common in people of African descent, raise the risk of FSGS, especially with HIV.',
+      'Electron microscopy shows podocyte foot process effacement': 'Damaged podocytes flatten out, so protein leaks through.',
+      'Steroids do not help': 'FSGS often resists steroids, unlike minimal change disease.',
     },
     x: 'Focal segmental glomerulosclerosis can be primary or secondary to HIV, sickle cell disease, obesity, heroin use or congenital malformations. It is more common in Black people. Some glomeruli are partly scarred with hyalinosis, and EM shows foot process effacement. It is less steroid-responsive than minimal change disease and can progress to CKD.',
     hy: ['FSGS: segmental sclerosis and hyalinosis; causes include HIV, sickle cell disease, heroin and obesity; more common in Black people and can progress to CKD.'],

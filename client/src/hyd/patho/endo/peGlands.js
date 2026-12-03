@@ -8,11 +8,13 @@ export default [
   // ── ADH and water ──────────────────────────────────────────────────────
   {
     id: 'pe_siadh', name: 'ADH secretion not suppressed by low osmolality', chapter: 'pe-water', tag: 'SIADH (drug-induced)',
-    s: 'A 70-year-old woman started **carbamazepine** for trigeminal neuralgia 3 weeks ago and is now confused. Sodium is 121 mEq/L, with **serum osmolality 255 but urine osmolality 480 mOsm/kg**. She is **euvolaemic**, and urine sodium is high.',
+    s: 'A 70-year-old woman started **carbamazepine** for trigeminal neuralgia 3 weeks ago and is now **confused**. Sodium is 121 mEq/L, with **serum osmolality 255 but urine osmolality 480 mOsm/kg**. She is **euvolaemic**, and **urine sodium is high**.',
     w: {
       'carbamazepine': 'Carbamazepine, SSRIs and cyclophosphamide increase ADH release or its effect on the kidney.',
       'serum osmolality 255 but urine osmolality 480 mOsm/kg': 'Low osmolality should switch ADH off and give dilute urine; concentrated urine means ADH is still acting on V2 receptors in the collecting duct.',
       'euvolaemic': 'Retained water lowers aldosterone and raises ANP and BNP, so sodium is excreted and extracellular volume returns to normal.',
+      'confused': 'Low sodium makes brain cells swell.',
+      'urine sodium is high': 'Sodium is lost in the urine even though blood sodium is low, which is typical of SIADH.',
     },
     x: 'SIADH is free water retention caused by ADH that is not driven by osmolality or volume: euvolaemic hyponatraemia, urine osmolality above serum osmolality, and continued urinary sodium loss. Causes: head trauma and CNS disorders, ectopic ADH (small cell lung cancer), exogenous hormones (desmopressin, oxytocin), lung disease and drugs (SSRIs, carbamazepine, cyclophosphamide). Treatment: fluid restriction first; then salt tablets, hypertonic saline, diuretics or ADH antagonists (conivaptan, tolvaptan, demeclocycline).',
     hy: ['SIADH: euvolaemic hyponatraemia, urine osmolality > serum osmolality, high urine sodium. Causes: "HEELD-up water" — head trauma, ectopic ADH, exogenous hormones, lung disease, drugs.'],
@@ -42,11 +44,13 @@ export default [
   },
   {
     id: 'pe_ndi', name: 'Renal resistance to ADH', chapter: 'pe-water', tag: 'Nephrogenic diabetes insipidus',
-    s: 'A 45-year-old who has taken **lithium** for 15 years passes large volumes of dilute urine. Sodium is 148 mEq/L and **ADH is high**. After water restriction and then **desmopressin, urine osmolality barely changes**.',
+    s: 'A 45-year-old who has taken **lithium** for 15 years **passes large volumes of dilute urine**. **Sodium is 148 mEq/L** and **ADH is high**. After water restriction and then **desmopressin, urine osmolality barely changes**.',
     w: {
       'lithium': 'Lithium enters collecting duct cells through ENaC and disrupts V2-receptor signalling, so fewer aquaporin-2 channels reach the membrane.',
       'ADH is high': 'The pituitary responds properly to the high osmolality; the kidney ignores the hormone.',
       'desmopressin, urine osmolality barely changes': 'More hormone cannot overcome resistance at the receptor or beyond it.',
+      'passes large volumes of dilute urine': 'The kidneys cannot respond to ADH, so they cannot concentrate urine.',
+      'Sodium is 148 mEq/L': 'Losing free water in the urine raises the sodium.',
     },
     x: 'Nephrogenic diabetes insipidus is renal resistance to ADH: hereditary (V2-receptor mutation), drugs (lithium, demeclocycline), hypercalcaemia or hypokalaemia. ADH is normal or high. Treatment: manage the cause, a low-solute diet, hydrochlorothiazide, amiloride (blocks lithium entry) and indomethacin.',
     hy: ['Nephrogenic DI causes: V2-receptor mutation, lithium, demeclocycline, hypercalcaemia, hypokalaemia.'],
@@ -95,11 +99,13 @@ export default [
   },
   {
     id: 'pe_prl', name: 'Prolactin excess suppressing GnRH', chapter: 'pe-pituitary', tag: 'Prolactinoma',
-    s: 'A 28-year-old woman has had **no periods for 8 months** and **milky nipple discharge**. Pregnancy test is negative. Prolactin is 220 ng/mL and MRI shows a pituitary microadenoma. Her bone density is **low for her age**.',
+    s: 'A 28-year-old woman has had **no periods for 8 months** and **milky nipple discharge**. **Pregnancy test is negative**. Prolactin is 220 ng/mL and **MRI shows a pituitary microadenoma**. Her bone density is **low for her age**.',
     w: {
       'no periods for 8 months': 'Prolactin inhibits hypothalamic GnRH, so LH and FSH fall and ovulation stops.',
       'milky nipple discharge': 'Prolactin drives milk production.',
       'low for her age': 'Low oestrogen from the suppressed gonadal axis causes bone loss.',
+      'Pregnancy test is negative': 'Pregnancy is the commonest cause of amenorrhoea and must be ruled out.',
+      'MRI shows a pituitary microadenoma': 'A prolactinoma is the commonest pituitary tumour.',
     },
     x: 'Prolactin stimulates milk production and inhibits GnRH. A prolactinoma causes amenorrhoea, galactorrhoea, osteoporosis and infertility in women, and low libido, impotence, gynaecomastia and infertility in men. Prolactin is held down mainly by dopamine from the hypothalamus, so dopamine agonists (cabergoline, bromocriptine) are first-line treatment.',
     hy: ['Prolactin is stimulated by TRH, oestrogen, pregnancy and dopamine antagonists; inhibited by dopamine. Breastfeeding raises prolactin and delays ovulation.'],
@@ -112,10 +118,12 @@ export default [
   },
   {
     id: 'pe_dopamine_block', name: 'Loss of dopamine inhibition of prolactin', chapter: 'pe-pituitary', tag: 'Antipsychotic-induced hyperprolactinaemia',
-    s: 'A 24-year-old woman started **risperidone** 3 months ago and now has milky nipple discharge and missed periods. Prolactin is 85 ng/mL; TSH and pregnancy test are normal, and the **pituitary MRI is normal**.',
+    s: 'A 24-year-old woman started **risperidone** 3 months ago and now has milky nipple discharge and **missed periods**. **Prolactin is 85 ng/mL**; TSH and pregnancy test are normal, and the **pituitary MRI is normal**.',
     w: {
       'risperidone': 'Dopamine from the tuberoinfundibular pathway continuously inhibits prolactin via D2 receptors; D2 blockers (most antipsychotics, metoclopramide) remove that brake.',
       'pituitary MRI is normal': 'There is no adenoma: a drug is acting on normal lactotrophs.',
+      'Prolactin is 85 ng/mL': 'Dopamine blockers raise prolactin modestly, usually below 200 ng/mL.',
+      'missed periods': 'High prolactin suppresses GnRH, so the cycle stops.',
     },
     x: 'Prolactin release is tonically inhibited by dopamine, which has a stronger effect on it than TRH does. Dopamine antagonists, such as most antipsychotics and metoclopramide, cause hyperprolactinaemia with galactorrhoea, amenorrhoea and infertility. Oestrogens (OCPs, pregnancy), chest wall injury, nipple stimulation and renal failure (less clearance) also raise prolactin.',
     hy: ['Dopamine antagonists (antipsychotics, metoclopramide) and oestrogens raise prolactin; dopamine agonists (cabergoline, bromocriptine) lower it.'],
@@ -128,10 +136,12 @@ export default [
   },
   {
     id: 'pe_trh_prl', name: 'Raised TRH stimulating prolactin', chapter: 'pe-pituitary', tag: 'Primary hypothyroidism with galactorrhoea',
-    s: 'A 32-year-old woman has fatigue, constipation, weight gain and **milky nipple discharge**. Prolactin is mildly raised. **TSH is 40 mU/L with a low free T4**. Both problems resolve on levothyroxine.',
+    s: 'A 32-year-old woman has **fatigue, constipation, weight gain** and **milky nipple discharge**. Prolactin is mildly raised. **TSH is 40 mU/L with a low free T4**. **Both problems resolve on levothyroxine**.',
     w: {
       'milky nipple discharge': 'TRH stimulates lactotrophs as well as thyrotrophs.',
       'TSH is 40 mU/L with a low free T4': 'Low thyroid hormone removes negative feedback, so hypothalamic TRH rises, and TRH also raises prolactin.',
+      'fatigue, constipation, weight gain': 'Low thyroid hormone slows metabolism.',
+      'Both problems resolve on levothyroxine': 'Treating the hypothyroidism lowers TRH, so prolactin falls too.',
     },
     x: 'In primary (or secondary) hypothyroidism, TRH rises and stimulates prolactin secretion, which can cause galactorrhoea and menstrual disturbance. Replacing thyroid hormone lowers TRH and corrects the prolactin.',
     hy: ['Always check TSH in hyperprolactinaemia: TRH from hypothyroidism is a reversible cause.'],
@@ -144,10 +154,12 @@ export default [
   },
   {
     id: 'pe_sheehan', name: 'Ischaemic necrosis of the enlarged pituitary', chapter: 'pe-pituitary', tag: 'Sheehan syndrome',
-    s: 'A 30-year-old woman lost 3 L of blood during delivery and needed a transfusion. Afterwards she **could not breastfeed**, her **periods never returned**, and she now feels cold and tired. Morning cortisol, free T4, LH and FSH are all low.',
+    s: 'A 30-year-old woman **lost 3 L of blood during delivery** and needed a transfusion. Afterwards she **could not breastfeed**, her **periods never returned**, and she now feels cold and tired. **Morning cortisol, free T4, LH and FSH are all low**.',
     w: {
       'could not breastfeed': 'The pituitary enlarges during pregnancy but its blood supply does not, so severe haemorrhage and hypotension infarct it. Prolactin is lost early, so lactation fails.',
       'periods never returned': 'LH and FSH are lost, so the ovaries are not stimulated.',
+      'lost 3 L of blood during delivery': 'The pituitary enlarges in pregnancy and needs a lot of blood; shock causes it to infarct.',
+      'Morning cortisol, free T4, LH and FSH are all low': 'The pituitary itself is damaged, so all its hormones and their target hormones fall.',
     },
     x: 'Hypopituitarism is undersecretion of pituitary hormones from hypothalamic disease, pituitary surgery, pituitary masses (non-secreting adenoma, craniopharyngioma), empty sella, or Sheehan syndrome: ischaemic infarction of the pregnancy-enlarged pituitary after severe postpartum haemorrhage. Sheehan syndrome presents with failure to lactate, amenorrhoea and cold intolerance; anterior hormones are mainly affected. Treatment: replace glucocorticoids, thyroxine, sex steroids and GH.',
     hy: ['Sheehan syndrome: postpartum haemorrhage → failure to lactate, amenorrhoea, cold intolerance.'],
@@ -179,10 +191,13 @@ export default [
   },
   {
     id: 'pe_tmng', name: 'Autonomous nodules working independently of TSH', chapter: 'pe-hyper', tag: 'Toxic multinodular goitre',
-    s: 'A 68-year-old woman from an iodine-poor region has atrial fibrillation and weight loss. Her thyroid is **lumpy and enlarged**. A radioiodine scan shows **several hot nodules with the rest of the gland suppressed**. There are no eye signs.',
+    s: 'A 68-year-old woman **from an iodine-poor region** has **atrial fibrillation and weight loss**. Her thyroid is **lumpy and enlarged**. A radioiodine scan shows **several hot nodules with the rest of the gland suppressed**. **There are no eye signs**.',
     w: {
       'lumpy and enlarged': 'Years of nodular goitre precede the toxic phase.',
       'several hot nodules with the rest of the gland suppressed': 'Follicular cells in these nodules make hormone without TSH (TSH-receptor mutations in about 60%), so they take up iodine while normal tissue, with TSH suppressed, goes quiet. Hot nodules are rarely malignant.',
+      'from an iodine-poor region': 'Iodine deficiency drives goitre growth, and nodules can later become autonomous.',
+      'atrial fibrillation and weight loss': 'Excess thyroid hormone speeds up the heart and metabolism.',
+      'There are no eye signs': 'Eye disease points to Graves; its absence fits a toxic nodular goitre.',
     },
     x: 'Toxic multinodular goitre is focal patches of hyperfunctioning follicular cells, distended with colloid, working independently of TSH. T3 and T4 are released in excess. Hot nodules on a radioiodine scan are rarely malignant.',
     hy: ['Smooth goitre: Graves, Hashimoto, iodine deficiency, TSH-secreting adenoma. Nodular goitre: toxic multinodular goitre, adenoma, cancer, cyst.'],
@@ -195,9 +210,10 @@ export default [
   },
   {
     id: 'pe_jodbasedow', name: 'Iodine load fuelling an autonomous thyroid', chapter: 'pe-hyper', tag: 'Jod-Basedow phenomenon',
-    s: 'A 72-year-old man with a long-standing nodular goitre, previously euthyroid, has **a CT scan with iodinated contrast**. Three weeks later he has palpitations and weight loss, with a suppressed TSH and high free T4.',
+    s: 'A 72-year-old man with **a long-standing nodular goitre**, previously euthyroid, has **a CT scan with iodinated contrast**. Three weeks later he has palpitations and weight loss, with a suppressed TSH and high free T4.',
     w: {
       'a CT scan with iodinated contrast': 'Autonomous nodules make as much hormone as iodine allows; a sudden iodine load lets them overproduce. A normal gland would shut down briefly instead.',
+      'a long-standing nodular goitre': 'Autonomous nodules make extra hormone when they suddenly get a lot of iodine (Jod-Basedow).',
     },
     x: 'Jod-Basedow phenomenon is thyrotoxicosis after an iodine load (contrast, amiodarone, supplements) in a patient with autonomous thyroid tissue or iodine deficiency. It is the opposite of the Wolff-Chaikoff effect, in which excess iodine briefly inhibits thyroid peroxidase in a normal gland.',
     hy: ['Iodine excess: Wolff-Chaikoff (↓ hormone, normal gland) vs Jod-Basedow (↑ hormone, autonomous or iodine-deficient gland).'],
@@ -280,10 +296,11 @@ export default [
   },
   {
     id: 'pe_wolff', name: 'Iodine excess switching off thyroid peroxidase', chapter: 'pe-hypo', tag: 'Wolff-Chaikoff effect (amiodarone)',
-    s: 'A 70-year-old man started **amiodarone** for atrial fibrillation 2 months ago and now feels tired and cold, with a TSH of 18 mU/L and low free T4. Each amiodarone tablet carries a **large iodine load**.',
+    s: 'A 70-year-old man started **amiodarone** for atrial fibrillation 2 months ago and now **feels tired and cold, with a TSH of 18 mU/L and low free T4**. Each amiodarone tablet carries a **large iodine load**.',
     w: {
       'amiodarone': 'Amiodarone is about one-third iodine by weight and also blocks peripheral conversion of T4 to T3.',
       'large iodine load': 'A sudden excess of iodide temporarily switches off thyroid peroxidase (organification), lowering T3 and T4 synthesis. A normal gland escapes within days; one with underlying autoimmune thyroiditis may not.',
+      'feels tired and cold, with a TSH of 18 mU/L and low free T4': 'A large iodine load blocks thyroid hormone synthesis (Wolff-Chaikoff), and some patients cannot escape it, so they become hypothyroid.',
     },
     x: 'The Wolff-Chaikoff effect is protective autoregulation: sudden exposure to excess iodine temporarily turns off thyroid peroxidase, reducing T3 and T4 production. Iodine excess, amiodarone and lithium can cause hypothyroidism; iodine deficiency is the most common cause worldwide (with goitre).',
     hy: ['Thyroid peroxidase: oxidation, organification of iodine, coupling of MIT and DIT. Inhibited by PTU and methimazole, and briefly by excess iodine.'],
@@ -296,10 +313,12 @@ export default [
   },
   {
     id: 'pe_euthyroid_sick', name: 'Reduced peripheral T4-to-T3 conversion', chapter: 'pe-hypo', tag: 'Nonthyroidal illness (euthyroid sick) syndrome',
-    s: 'A 60-year-old in intensive care with septic shock has thyroid tests sent. **Total T3 is low**, **reverse T3 is high**, and T4 and TSH are normal. He is on high-dose hydrocortisone.',
+    s: 'A 60-year-old in intensive care with septic shock has thyroid tests sent. **Total T3 is low**, **reverse T3 is high**, and **T4 and TSH are normal**. **He is on high-dose hydrocortisone**.',
     w: {
       'Total T3 is low': 'Severe illness, fasting and glucocorticoids inhibit 5′-deiodinase, so less T4 becomes active T3.',
       'reverse T3 is high': 'T4 is diverted to inactive reverse T3, and reverse T3 is cleared more slowly.',
+      'He is on high-dose hydrocortisone': 'Steroids and severe illness block T4 to T3 conversion and favour reverse T3.',
+      'T4 and TSH are normal': 'The thyroid itself is working; this is the body\'s response to illness.',
     },
     x: 'In nonthyroidal illness (euthyroid sick) syndrome, critically ill patients have low T3 with normal or low T4 and a normal TSH. Thyroid hormone is not given; the values recover with the illness. 5′-Deiodinase, which converts T4 to T3 in tissues, is activated by GH and inhibited by glucocorticoids, β-blockers and PTU.',
     hy: ['Low T3, normal TSH in a critically ill patient = euthyroid sick syndrome; do not treat.'],
@@ -382,10 +401,11 @@ export default [
   },
   {
     id: 'pe_adenoma', name: 'Encapsulated benign follicular growth', chapter: 'pe-thyca', tag: 'Thyroid (follicular) adenoma',
-    s: 'A 40-year-old woman has a single 2 cm thyroid nodule that is **"cold" on a radioiodine scan**. She is euthyroid. Lobectomy shows a nodule of normal-looking follicles with an **intact fibrous capsule and no vascular invasion**.',
+    s: 'A 40-year-old woman has a single 2 cm thyroid nodule that is **"cold" on a radioiodine scan**. **She is euthyroid**. Lobectomy shows a nodule of normal-looking follicles with an **intact fibrous capsule and no vascular invasion**.',
     w: {
       '"cold" on a radioiodine scan': 'Most adenomas are non-functioning; rarely an autonomous adenoma is "hot" and causes hyperthyroidism.',
       'intact fibrous capsule and no vascular invasion': 'No capsular or vascular invasion, unlike follicular carcinoma.',
+      'She is euthyroid': 'Most follicular adenomas do not make extra hormone.',
     },
     x: 'A thyroid adenoma is a benign solitary growth, most often follicular. Most are non-functioning ("cold"); rarely they make thyroid hormone autonomously ("hot" or "toxic"). There is no capsular or vascular invasion.',
     hy: ['Cold nodule: needs FNA to exclude cancer. Hot nodule: rarely malignant.'],
@@ -434,11 +454,13 @@ export default [
   // ── Calcium and parathyroid ────────────────────────────────────────────
   {
     id: 'pe_pth_adenoma', name: 'Autonomous PTH secretion', chapter: 'pe-calcium', tag: 'Primary hyperparathyroidism',
-    s: 'A 55-year-old woman has **kidney stones**, constipation, polyuria and low mood. Calcium is 11.8 mg/dL, **phosphate is low**, and **PTH is high**. Imaging finds a single enlarged parathyroid gland.',
+    s: 'A 55-year-old woman has **kidney stones**, **constipation, polyuria and low mood**. Calcium is 11.8 mg/dL, **phosphate is low**, and **PTH is high**. **Imaging finds a single enlarged parathyroid gland**.',
     w: {
       'kidney stones': 'So much calcium is filtered that urine calcium rises even though PTH increases reabsorption.',
       'phosphate is low': 'PTH reduces phosphate reabsorption in the proximal tubule ("phosphate-trashing hormone").',
       'PTH is high': 'High calcium should suppress PTH; an adenoma ignores calcium-sensing feedback.',
+      'constipation, polyuria and low mood': 'High calcium causes constipation, polyuria and psychiatric symptoms.',
+      'Imaging finds a single enlarged parathyroid gland': 'A single adenoma is the commonest cause of primary hyperparathyroidism.',
     },
     x: 'Primary hyperparathyroidism is usually a parathyroid adenoma or hyperplasia: hypercalcaemia, hypercalciuria (stones), polyuria, hypophosphataemia, high PTH, high ALP and high urinary cAMP. Most patients have no symptoms; others have bone pain, weakness, constipation, abdominal or flank pain and psychiatric symptoms ("stones, thrones, bones, groans, psychiatric overtones"). Osteitis fibrosa cystica: cystic bone spaces filled with brown fibrous tissue.',
     hy: ['PTH: ↑ Ca2+, ↓ phosphate, ↑ urinary phosphate and cAMP, ↑ calcitriol (1α-hydroxylase in the proximal tubule), RANK-L → osteoclasts.'],
@@ -451,10 +473,12 @@ export default [
   },
   {
     id: 'pe_casr', name: 'Insensitive calcium-sensing receptor', chapter: 'pe-calcium', tag: 'Familial hypocalciuric hypercalcaemia',
-    s: 'A healthy 30-year-old has calcium of 10.9 mg/dL on routine testing. PTH is upper-normal, and **24-hour urine calcium is very low**. Her father and sister have **the same mildly raised calcium**, with no stones or bone disease.',
+    s: 'A healthy 30-year-old has calcium of 10.9 mg/dL on routine testing. **PTH is upper-normal**, and **24-hour urine calcium is very low**. Her father and sister have **the same mildly raised calcium**, **with no stones or bone disease**.',
     w: {
       '24-hour urine calcium is very low': 'The defective receptor in the kidney also under-senses calcium, so the tubule keeps reabsorbing it.',
       'the same mildly raised calcium': 'Autosomal dominant loss of function in the G-protein-coupled calcium-sensing receptor: a higher calcium is needed to suppress PTH.',
+      'PTH is upper-normal': 'The calcium-sensing receptor is less sensitive, so PTH is not suppressed at a higher calcium.',
+      'with no stones or bone disease': 'Familial hypocalciuric hypercalcaemia is harmless and needs no surgery.',
     },
     x: 'Familial hypocalciuric hypercalcaemia is autosomal dominant: defective G-coupled calcium-sensing receptors in the parathyroids and kidneys. A higher calcium is needed to suppress PTH, and the kidneys over-reabsorb calcium, giving mild hypercalcaemia and hypocalciuria with normal to high PTH. It is benign, and parathyroidectomy does not help.',
     hy: ['High calcium with low urine calcium: think FHH before operating for primary hyperparathyroidism.'],
@@ -484,10 +508,11 @@ export default [
   },
   {
     id: 'pe_tertiary', name: 'Autonomous parathyroid hyperplasia after long CKD', chapter: 'pe-calcium', tag: 'Tertiary hyperparathyroidism',
-    s: 'A 45-year-old has been on dialysis for 12 years. His **calcium has risen to 11.5 mg/dL** even though calcitriol and calcium supplements were stopped, and his **PTH is 1500 pg/mL**.',
+    s: 'A 45-year-old has been on **dialysis for 12 years**. His **calcium has risen to 11.5 mg/dL** even though calcitriol and calcium supplements were stopped, and his **PTH is 1500 pg/mL**.',
     w: {
       'calcium has risen to 11.5 mg/dL': 'The glands no longer turn down in response to calcium.',
       'PTH is 1500 pg/mL': 'Years of stimulation make the hyperplastic glands secrete on their own.',
+      'dialysis for 12 years': 'Years of kidney failure with low calcium and high phosphate push the parathyroids to grow.',
     },
     x: 'Tertiary hyperparathyroidism is refractory, autonomous hyperparathyroidism after long-standing secondary disease in end-stage renal disease: very high PTH with high calcium. It often needs parathyroidectomy or cinacalcet.',
     hy: ['PTH vs calcium: primary — high PTH, high Ca; secondary — high PTH, low Ca; tertiary — very high PTH, high Ca; hypoparathyroidism — low PTH, low Ca.'],

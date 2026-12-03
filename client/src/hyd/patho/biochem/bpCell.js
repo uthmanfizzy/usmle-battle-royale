@@ -23,10 +23,12 @@ export default [
   },
   {
     id: 'pb_pex', name: 'Defective peroxisome biogenesis', chapter: 'pb-cell', tag: 'Zellweger syndrome (PEX genes)',
-    s: 'A newborn is **floppy** and has seizures, a high forehead and wide fontanelle, and an enlarged liver with jaundice. Plasma shows high **very-long-chain fatty acids and pipecolic acid**.',
+    s: 'A newborn is **floppy** and has **seizures, a high forehead and wide fontanelle**, and **an enlarged liver with jaundice**. Plasma shows high **very-long-chain fatty acids and pipecolic acid**.',
     w: {
       'floppy': 'Brain development and myelin need plasmalogens and other lipids that peroxisomes make; neurons also fail to migrate normally.',
       'very-long-chain fatty acids and pipecolic acid': 'Peroxisomes are the only site of β-oxidation of very-long-chain fatty acids and of pipecolic acid breakdown. With no working peroxisomes, both build up.',
+      'seizures, a high forehead and wide fontanelle': 'Without peroxisomes, brain development and plasmalogen synthesis fail, giving seizures and this face.',
+      'an enlarged liver with jaundice': 'Peroxisomes are needed to make bile acids, so the liver is damaged.',
     },
     x: 'Zellweger syndrome (autosomal recessive) is a failure to build peroxisomes because of PEX gene mutations. Peroxisomes carry out β-oxidation of very-long-chain fatty acids and α-oxidation of branched-chain fatty acids, and make bile acids and plasmalogens. Infants have hypotonia, seizures, jaundice, hepatomegaly, craniofacial dysmorphism and die early.',
     hy: ['Peroxisome jobs: β-oxidation of VLCFA, α-oxidation of branched-chain fatty acids, amino acid and ethanol breakdown, bile acid and plasmalogen synthesis.'],
@@ -39,11 +41,13 @@ export default [
   },
   {
     id: 'pb_alphaox', name: 'Defective peroxisomal α-oxidation', chapter: 'pb-cell', tag: 'Refsum disease (phytanic acid)',
-    s: 'A 25-year-old man has night blindness from **retinitis pigmentosa**, loss of smell, hearing loss, an unsteady gait with **peripheral neuropathy**, and scaly skin. Plasma **phytanic acid** is very high. A diet low in dairy and ruminant fat helps.',
+    s: 'A 25-year-old man has night blindness from **retinitis pigmentosa**, loss of smell, hearing loss, an unsteady gait with **peripheral neuropathy**, and **scaly skin**. Plasma **phytanic acid** is very high. **A diet low in dairy and ruminant fat helps**.',
     w: {
       'retinitis pigmentosa': 'Phytanic acid accumulates in retinal cells, damaging rods first, so night vision goes first.',
       'peripheral neuropathy': 'Phytanic acid builds up in myelin and nerves.',
       'phytanic acid': 'Phytanic acid (from dairy and ruminant fat) has a methyl branch that blocks β-oxidation; it must first lose one carbon by α-oxidation, which happens only in peroxisomes.',
+      'A diet low in dairy and ruminant fat helps': 'Phytanic acid comes from the diet, mostly dairy and ruminant fat, so cutting it lowers the level (Refsum disease).',
+      'scaly skin': 'Phytanic acid builds up in skin, causing ichthyosis.',
     },
     x: 'Refsum disease (autosomal recessive) is a defect in peroxisomal α-oxidation, so phytanic acid builds up. Findings: retinitis pigmentosa, anosmia, hearing loss, ataxia, peripheral neuropathy, ichthyosis and cardiac conduction defects. Treatment: a diet low in phytanic acid and plasmapheresis.',
     hy: ['α-oxidation of branched-chain fatty acids and β-oxidation of very-long-chain fatty acids are strictly peroxisomal.'],
@@ -335,11 +339,12 @@ export default [
   },
   {
     id: 'pb_galc', name: 'Galactocerebrosidase deficiency', chapter: 'pb-lysosome', tag: 'Krabbe disease',
-    s: 'A 4-month-old is extremely irritable and stiff and has **stopped following faces** (optic atrophy). Nerve conduction shows a **peripheral neuropathy**. Brain biopsy shows **globoid cells**, large multinucleated macrophages.',
+    s: 'A 4-month-old is **extremely irritable and stiff** and has **stopped following faces** (optic atrophy). Nerve conduction shows a **peripheral neuropathy**. Brain biopsy shows **globoid cells**, large multinucleated macrophages.',
     w: {
       'stopped following faces': 'Optic nerve (CN II) atrophy from demyelination.',
       'peripheral neuropathy': 'Schwann cell myelin is affected as well as central myelin.',
       'globoid cells': 'Galactocerebroside builds up in macrophages; its toxic product psychosine destroys oligodendrocytes.',
+      'extremely irritable and stiff': 'Psychosine builds up and destroys myelin in the brain, causing spasticity and irritability.',
     },
     x: 'Krabbe disease (autosomal recessive) is a deficiency of galactocerebrosidase (galactosylceramidase), so galactocerebroside and psychosine accumulate. Peripheral neuropathy, destruction of oligodendrocytes, developmental delay, optic atrophy and globoid cells.',
     hy: ['Krabbe: galactocerebrosidase, galactocerebroside and psychosine; globoid cells, optic atrophy, peripheral neuropathy.'],
@@ -352,11 +357,13 @@ export default [
   },
   {
     id: 'pb_idua', name: 'α-L-iduronidase deficiency', chapter: 'pb-lysosome', tag: 'Hurler syndrome',
-    s: 'A 2-year-old girl has coarse facial features, a large tongue, **clouded corneas**, noisy breathing, a **hunched back** and an enlarged liver and spleen. Urine contains **heparan sulfate and dermatan sulfate**.',
+    s: 'A 2-year-old girl has **coarse facial features, a large tongue**, **clouded corneas**, noisy breathing, a **hunched back** and **an enlarged liver and spleen**. Urine contains **heparan sulfate and dermatan sulfate**.',
     w: {
       'clouded corneas': 'Glycosaminoglycans deposit in the cornea; corneas stay clear in Hunter syndrome.',
       'hunched back': 'Skeletal anomalies from glycosaminoglycan storage in bone and cartilage.',
       'heparan sulfate and dermatan sulfate': 'α-L-iduronidase removes iduronic acid from these glycosaminoglycans; without it they pile up in lysosomes and spill into urine.',
+      'coarse facial features, a large tongue': 'Glycosaminoglycans build up in soft tissues and bone, giving coarse features.',
+      'an enlarged liver and spleen': 'Glycosaminoglycans fill the liver and spleen.',
     },
     x: 'Hurler syndrome (autosomal recessive) is a deficiency of α-L-iduronidase, so heparan and dermatan sulfate accumulate. Developmental delay, hirsutism, skeletal anomalies, airway obstruction, clouded corneas and hepatosplenomegaly.',
     hy: ['Mucopolysaccharidoses: Hurler (α-L-iduronidase, AR, corneal clouding) and Hunter (iduronate-2-sulfatase, XR, clear corneas, aggression); both store heparan and dermatan sulfate.'],
@@ -369,11 +376,12 @@ export default [
   },
   {
     id: 'pb_ids', name: 'Iduronate-2-sulfatase deficiency', chapter: 'pb-lysosome', tag: 'Hunter syndrome',
-    s: 'A 5-year-old boy has coarse features, stiff joints, an enlarged liver and spleen, and **aggressive behaviour**. His **corneas are clear**. A **cousin through his mother** is similarly affected. Urine heparan and dermatan sulfate are high.',
+    s: 'A 5-year-old boy has **coarse features, stiff joints**, an enlarged liver and spleen, and **aggressive behaviour**. His **corneas are clear**. A **cousin through his mother** is similarly affected. Urine heparan and dermatan sulfate are high.',
     w: {
       'aggressive behaviour': 'Typical of Hunter syndrome.',
       'corneas are clear': 'Unlike Hurler syndrome ("Hunters see clearly").',
       'cousin through his mother': 'X-linked recessive inheritance through carrier women ("aim for the X").',
+      'coarse features, stiff joints': 'Glycosaminoglycans build up in connective tissue.',
     },
     x: 'Hunter syndrome (X-linked recessive) is a deficiency of iduronate-2-sulfatase, so heparan and dermatan sulfate accumulate. It is a milder Hurler picture with aggressive behaviour and no corneal clouding.',
     hy: ['Hunter syndrome: iduronate-2 ("two")-sulfatase, X-linked recessive, no corneal clouding, aggressive behaviour.'],

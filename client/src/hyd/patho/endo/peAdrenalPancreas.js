@@ -7,11 +7,12 @@ export default [
   // ── Diabetes ───────────────────────────────────────────────────────────
   {
     id: 'pe_t1', name: 'Autoimmune destruction of β cells', chapter: 'pe-dm', tag: 'Type 1 diabetes',
-    s: 'A 12-year-old has lost weight over 3 weeks, drinks constantly and wets the bed again. Glucose is 380 mg/dL, **C-peptide is very low** and **anti-GAD65 antibodies** are positive. She has a sister with autoimmune thyroid disease and carries **HLA-DR3 and DR4**.',
+    s: 'A 12-year-old has **lost weight over 3 weeks, drinks constantly and wets the bed again**. Glucose is 380 mg/dL, **C-peptide is very low** and **anti-GAD65 antibodies** are positive. She has a sister with autoimmune thyroid disease and carries **HLA-DR3 and DR4**.',
     w: {
       'C-peptide is very low': 'β cells, which release insulin and C-peptide in equal amounts, have been destroyed.',
       'anti-GAD65 antibodies': 'Antibodies to islet antigens (GAD65, insulin, islet cell cytoplasm) mark T-cell-mediated destruction of β cells.',
       'HLA-DR3 and DR4': 'Type 1 diabetes is associated with HLA-DR3 and DR4 ("4 – 3 = 1"); its genetic link is relatively weak (about 50% concordance in identical twins).',
+      'lost weight over 3 weeks, drinks constantly and wets the bed again': 'Without insulin, glucose spills into the urine and takes water with it, and the body burns fat and muscle.',
     },
     x: 'Type 1 diabetes is autoimmune, T-cell-mediated destruction of β cells. Insulin is always needed. It usually starts before age 30, is not linked to obesity, and ketoacidosis is common. Histology shows a leukocytic infiltrate in the islets; β-cell numbers and insulin levels are low.',
     hy: ['Type 1 vs type 2: autoimmune vs insulin resistance; HLA-DR3/4 vs none; ~50% vs ~90% twin concordance; islet lymphocytes vs islet amyloid.'],
@@ -41,10 +42,11 @@ export default [
   },
   {
     id: 'pe_steroid_dm', name: 'Glucocorticoid-induced insulin resistance', chapter: 'pe-dm', tag: 'Steroid diabetes',
-    s: 'A 65-year-old woman started **prednisolone 40 mg each morning** for giant cell arteritis. Two weeks later her **afternoon glucose is 290 mg/dL**, while fasting glucose is near normal. She had no diabetes before.',
+    s: 'A 65-year-old woman started **prednisolone 40 mg each morning** for giant cell arteritis. Two weeks later her **afternoon glucose is 290 mg/dL**, while fasting glucose is near normal. **She had no diabetes before**.',
     w: {
       'prednisolone 40 mg each morning': 'Glucocorticoids raise gluconeogenesis, lipolysis and proteolysis and oppose insulin action (they are diabetogenic).',
       'afternoon glucose is 290 mg/dL': 'A morning dose peaks in the afternoon; by the next morning its effect has worn off.',
+      'She had no diabetes before': 'Steroids cause insulin resistance and raise glucose, especially in the afternoon after a morning dose.',
     },
     x: 'Hyperglycaemia can be caused by excess counter-regulatory hormones: glucocorticoids (steroid diabetes), GH and adrenaline. Cortisol raises appetite, blood pressure and insulin resistance, increases gluconeogenesis, lipolysis and proteolysis, and decreases glucose use.',
     hy: ['Cortisol effects: ↑ appetite, ↑ BP, ↑ insulin resistance, ↑ gluconeogenesis/lipolysis/proteolysis, ↓ fibroblast activity, ↓ inflammation and immunity, ↓ bone formation.'],
@@ -57,12 +59,15 @@ export default [
   },
   {
     id: 'pe_dka', name: 'Insulin deficiency driving lipolysis and ketogenesis', chapter: 'pe-dm', tag: 'Diabetic ketoacidosis',
-    s: 'A 19-year-old with type 1 diabetes skipped insulin during a chest infection. He has **deep, rapid breathing**, abdominal pain, vomiting and **fruity breath**. Glucose 520 mg/dL, bicarbonate 8 mEq/L, **anion gap 26**, and **β-hydroxybutyrate is high**.',
+    s: 'A 19-year-old with type 1 diabetes **skipped insulin during a chest infection**. He has **deep, rapid breathing**, **abdominal pain, vomiting** and **fruity breath**. Glucose 520 mg/dL, **bicarbonate 8 mEq/L**, **anion gap 26**, and **β-hydroxybutyrate is high**.',
     w: {
       'deep, rapid breathing': 'Kussmaul respiration: breathing off CO2 to compensate for the acidosis.',
       'fruity breath': 'Acetone, a ketone body, is exhaled.',
       'anion gap 26': 'Unmeasured ketoacids raise the anion gap.',
       'β-hydroxybutyrate is high': 'Without insulin, and with stress hormones high, lipolysis floods the liver with fatty acids that become ketone bodies. β-Hydroxybutyrate exceeds acetoacetate, and urine dipsticks detect only acetoacetate.',
+      'skipped insulin during a chest infection': 'Infection raises stress hormones; without insulin, fat breakdown produces ketones.',
+      'abdominal pain, vomiting': 'Ketosis causes abdominal pain and vomiting.',
+      'bicarbonate 8 mEq/L': 'Ketoacids use up bicarbonate.',
     },
     x: 'DKA follows insulin non-compliance or increased needs from stress (infection). Insulin deficiency increases lipolysis and fatty acid oxidation, producing ketone bodies. Findings: delirium, Kussmaul respiration, abdominal pain, vomiting, dehydration, fruity breath; high anion gap acidosis, leukocytosis, normal or high serum K+ with depleted body K+. Complications: mucormycosis, cerebral oedema, arrhythmias. Treatment: IV fluids, IV insulin and K+, adding glucose as the glucose falls.',
     hy: ['DKA: insulin deficient, ketones present. HHS: insulin present, ketones deficient.'],
@@ -75,11 +80,13 @@ export default [
   },
   {
     id: 'pe_hhs', name: 'Osmotic diuresis with ketogenesis still suppressed', chapter: 'pe-dm', tag: 'Hyperosmolar hyperglycaemic state',
-    s: 'An 80-year-old nursing home resident with type 2 diabetes is drowsy with a **new left-sided weakness**. Glucose is 1100 mg/dL, **serum osmolality 360 mOsm/kg**, pH 7.38, and there are **no ketones**.',
+    s: 'An 80-year-old nursing home resident with type 2 diabetes is drowsy with a **new left-sided weakness**. **Glucose is 1100 mg/dL**, **serum osmolality 360 mOsm/kg**, **pH 7.38**, and there are **no ketones**.',
     w: {
       'new left-sided weakness': 'Severe hyperosmolality dehydrates neurons, causing focal deficits and seizures.',
       'serum osmolality 360 mOsm/kg': 'Glucose causes an osmotic diuresis; an older person with limited access to water cannot keep up, so the blood becomes very concentrated.',
       'no ketones': 'Some insulin is still made; small amounts suppress lipolysis and ketogenesis even though they cannot control glucose.',
+      'pH 7.38': 'There is enough insulin to prevent ketosis, so the pH stays normal.',
+      'Glucose is 1100 mg/dL': 'Very high glucose draws water out of cells and causes huge urine losses.',
     },
     x: 'HHS is profound hyperglycaemia causing excessive osmotic diuresis, dehydration and high serum osmolality, classically in older patients with type 2 diabetes who cannot drink enough. Thirst, polyuria, lethargy, focal neurological deficits and seizures; glucose often > 600 mg/dL, osmolality > 320 mOsm/kg, normal pH and no ketones. It can progress to coma and death.',
     hy: ['HHS: glucose > 600, osmolality > 320, no acidosis, no ketones; older patients with type 2 diabetes.'],
@@ -92,10 +99,11 @@ export default [
   },
   {
     id: 'pe_k_shift', name: 'Potassium shifted out of cells despite total-body depletion', chapter: 'pe-dm', tag: 'Potassium in DKA',
-    s: 'A 22-year-old in DKA has **serum potassium 5.6 mEq/L** on arrival. Two hours after **IV insulin** is started without potassium, his potassium is 3.0 mEq/L and he has palpitations.',
+    s: 'A 22-year-old in DKA has **serum potassium 5.6 mEq/L** on arrival. Two hours after **IV insulin** is started without potassium, his potassium is 3.0 mEq/L and **he has palpitations**.',
     w: {
       'serum potassium 5.6 mEq/L': 'Insulin lack and acidosis move K+ out of cells, so serum K+ looks normal or high, while days of osmotic diuresis have lost K+ in the urine: total-body K+ is low.',
       'IV insulin': 'Insulin activates Na+/K+-ATPase and drives K+ back into cells, unmasking the deficit. Potassium must be given alongside insulin.',
+      'he has palpitations': 'Low potassium makes the heart prone to arrhythmias.',
     },
     x: 'In DKA, serum potassium is normal or high, but intracellular potassium is depleted because of the transcellular shift caused by low insulin and acidosis. The osmotic diuresis also increases urinary potassium loss, so total-body potassium is low. Insulin increases cellular K+ uptake, so potassium is replaced during treatment.',
     hy: ['Insulin drives K+ into cells (used to treat hyperkalaemia, with glucose).'],
@@ -125,10 +133,11 @@ export default [
   },
   {
     id: 'pe_unaware', name: 'Blunted autonomic warning of hypoglycaemia', chapter: 'pe-dm', tag: 'Hypoglycaemia unawareness',
-    s: 'A 70-year-old with type 2 diabetes on insulin, who also takes **propranolol**, is found confused with a glucose of 38 mg/dL. He had **no sweating, tremor or palpitations** beforehand.',
+    s: 'A 70-year-old with type 2 diabetes on insulin, who also takes **propranolol**, **is found confused with a glucose of 38 mg/dL**. He had **no sweating, tremor or palpitations** beforehand.',
     w: {
       'propranolol': 'β-blockers blunt adrenergic responses (tremor, palpitations) and can slow glucose recovery.',
       'no sweating, tremor or palpitations': 'Neurogenic (autonomic) symptoms normally warn of falling glucose. When they are blunted, by β-blockers, repeated hypoglycaemia or autonomic neuropathy, confusion and seizures come first.',
+      'is found confused with a glucose of 38 mg/dL': 'The brain needs glucose, so low sugar causes confusion.',
     },
     x: 'Hypoglycaemia in diabetes usually follows high-dose insulin or secretagogues, too little food or exercise. Neurogenic symptoms (sweating, tachycardia, tremor, anxiety, hunger) allow awareness; neuroglycopenic symptoms (confusion, seizures, death) can occur without warning when the autonomic response is blunted. Treatment: simple carbohydrates, IM glucagon or IV dextrose.',
     hy: ['β-blockers mask the adrenergic warning signs of hypoglycaemia (sweating is cholinergic and may persist).'],
@@ -143,10 +152,12 @@ export default [
   // ── Cortisol ───────────────────────────────────────────────────────────
   {
     id: 'pe_exo', name: 'Exogenous glucocorticoids suppressing ACTH', chapter: 'pe-cortisol', tag: 'Iatrogenic Cushing syndrome',
-    s: 'A 40-year-old with severe asthma on long-term oral prednisolone has a round face, central obesity, purple striae and bruises. **Serum ACTH is low** and **both adrenals are small** on CT.',
+    s: 'A 40-year-old with severe asthma on **long-term oral prednisolone** has **a round face, central obesity, purple striae and bruises**. **Serum ACTH is low** and **both adrenals are small** on CT.',
     w: {
       'Serum ACTH is low': 'Exogenous steroid suppresses hypothalamic CRH and pituitary ACTH by negative feedback.',
       'both adrenals are small': 'Without ACTH, both adrenal cortices atrophy, and can fail if the steroid is stopped suddenly.',
+      'a round face, central obesity, purple striae and bruises': 'Excess glucocorticoid redistributes fat and weakens collagen.',
+      'long-term oral prednisolone': 'Taking steroids is the commonest cause of Cushing syndrome.',
     },
     x: 'Cushing syndrome is high cortisol from any cause; exogenous glucocorticoids are the most common. Findings ("MOON FACIES"): metabolic syndrome, obesity (truncal, moon face, buffalo hump), osteoporosis, neuropsychiatric changes, facial plethora, androgen excess, cataracts, immunosuppression, ecchymoses and skin changes (thinning, striae).',
     hy: ['Cushing workup: screen with 24-h urine free cortisol, late-night salivary cortisol or overnight low-dose dexamethasone test; then ACTH separates ACTH-independent from ACTH-dependent causes.'],
@@ -176,11 +187,13 @@ export default [
   },
   {
     id: 'pe_adrenal_tumour', name: 'ACTH-independent cortisol from an adrenal tumour', chapter: 'pe-cortisol', tag: 'Adrenal adenoma or carcinoma',
-    s: 'A 45-year-old woman has new hypertension, easy bruising and weak thighs. Cortisol does not suppress on the overnight dexamethasone test, and **ACTH is undetectable**. CT shows a **4 cm mass in the left adrenal**, with the **right adrenal thin**.',
+    s: 'A 45-year-old woman has **new hypertension, easy bruising and weak thighs**. **Cortisol does not suppress on the overnight dexamethasone test**, and **ACTH is undetectable**. CT shows a **4 cm mass in the left adrenal**, with the **right adrenal thin**.',
     w: {
       'ACTH is undetectable': 'The tumour makes cortisol on its own, and the cortisol suppresses pituitary ACTH.',
       '4 cm mass in the left adrenal': 'An adrenal adenoma, hyperplasia or carcinoma is the source.',
       'right adrenal thin': 'Without ACTH, the uninvolved adrenal atrophies.',
+      'Cortisol does not suppress on the overnight dexamethasone test': 'Autonomous cortisol production confirms Cushing syndrome.',
+      'new hypertension, easy bruising and weak thighs': 'Excess cortisol raises blood pressure, thins skin and breaks down muscle.',
     },
     x: 'Primary adrenal adenoma, hyperplasia or carcinoma causes ACTH-independent Cushing syndrome: ACTH is low and the uninvolved adrenal atrophies. Adrenal CT confirms the source.',
     hy: ['Low ACTH Cushing = exogenous steroid or adrenal tumour; high ACTH = Cushing disease or ectopic ACTH.'],
@@ -193,12 +206,15 @@ export default [
   },
   {
     id: 'pe_addison', name: 'Autoimmune destruction of the adrenal cortex', chapter: 'pe-cortisol', tag: 'Primary adrenal insufficiency (Addison)',
-    s: 'A 35-year-old woman with vitiligo has fatigue, weight loss, **salt craving** and dizziness on standing. Her **gums and palm creases are dark**. Sodium is 128 and **potassium 6.0** mEq/L. **ACTH is very high**, and cortisol does not rise after ACTH is given.',
+    s: 'A 35-year-old woman with **vitiligo** has fatigue, weight loss, **salt craving** and dizziness on standing. Her **gums and palm creases are dark**. **Sodium is 128** and **potassium 6.0** mEq/L. **ACTH is very high**, and **cortisol does not rise after ACTH is given**.',
     w: {
       'salt craving': 'The whole cortex is destroyed, so aldosterone is lost as well as cortisol.',
       'gums and palm creases are dark': 'Low cortisol removes feedback, so POMC is overproduced; its product MSH darkens skin and mucosa ("primary pigments").',
       'potassium 6.0': 'Without aldosterone, K+ and H+ are retained: hyperkalaemia and metabolic acidosis.',
       'ACTH is very high': 'The pituitary is driving a gland that cannot respond.',
+      'vitiligo': 'Autoimmune disease in one organ often comes with others; autoimmune adrenalitis is the commonest cause of Addison disease.',
+      'Sodium is 128': 'Without aldosterone, sodium is lost in the urine.',
+      'cortisol does not rise after ACTH is given': 'The adrenal itself is destroyed, so it cannot respond.',
     },
     x: 'Primary adrenal insufficiency lowers cortisol and aldosterone: hypotension, hyperkalaemia, metabolic acidosis and hyperpigmentation of skin and mucosa. Addison disease is chronic primary insufficiency from adrenal atrophy or destruction, most often autoimmune adrenalitis in high-income countries and TB in low-income countries. Treatment: glucocorticoid and mineralocorticoid (fludrocortisone) replacement.',
     hy: ['Primary adrenal insufficiency: high ACTH, hyperkalaemia, hyperpigmentation. Secondary and tertiary: low ACTH, no hyperkalaemia, no pigmentation.'],
@@ -211,11 +227,12 @@ export default [
   },
   {
     id: 'pe_secondary_ai', name: 'Loss of pituitary ACTH', chapter: 'pe-cortisol', tag: 'Secondary adrenal insufficiency',
-    s: 'A 50-year-old who had radiotherapy for a pituitary tumour has fatigue, weight loss and dizziness. Morning cortisol is low and **ACTH is low**. Her **potassium is normal** and her **skin is pale, not tanned**.',
+    s: 'A 50-year-old who had **radiotherapy for a pituitary tumour** has fatigue, weight loss and dizziness. Morning cortisol is low and **ACTH is low**. Her **potassium is normal** and her **skin is pale, not tanned**.',
     w: {
       'ACTH is low': 'The adrenal is understimulated because the pituitary is failing.',
       'potassium is normal': 'Aldosterone is controlled by angiotensin II, not ACTH, so the zona glomerulosa still works.',
       'skin is pale, not tanned': 'ACTH (and its partner MSH) is low, so there is no extra pigment.',
+      'radiotherapy for a pituitary tumour': 'Radiotherapy damages the pituitary, so ACTH falls.',
     },
     x: 'Secondary adrenal insufficiency is loss of pituitary ACTH; tertiary is loss of hypothalamic CRH, most often after abrupt cessation of long-term glucocorticoids. Neither causes hyperkalaemia (aldosterone and the renin-angiotensin system are intact) or hyperpigmentation.',
     hy: ['Adrenal insufficiency workup: low morning cortisol or poor response to ACTH stimulation → measure ACTH: high = primary, low or normal = secondary or tertiary.'],
@@ -228,10 +245,12 @@ export default [
   },
   {
     id: 'pe_tertiary_ai', name: 'HPA suppression after stopping long-term steroids', chapter: 'pe-cortisol', tag: 'Tertiary adrenal insufficiency',
-    s: 'A 60-year-old took prednisolone 30 mg daily for 9 months for polymyalgia rheumatica and **stopped it abruptly** a week ago. She now has vomiting, low blood pressure and weakness. **CRH, ACTH and cortisol are all low**; potassium is normal.',
+    s: 'A 60-year-old **took prednisolone 30 mg daily for 9 months** for polymyalgia rheumatica and **stopped it abruptly** a week ago. She now has vomiting, low blood pressure and weakness. **CRH, ACTH and cortisol are all low**; **potassium is normal**.',
     w: {
       'stopped it abruptly': 'Months of exogenous steroid suppress hypothalamic CRH, and the axis takes months to recover.',
       'CRH, ACTH and cortisol are all low': 'The suppression starts at the hypothalamus ("tertiary from treatment").',
+      'took prednisolone 30 mg daily for 9 months': 'Months of steroids suppress CRH and ACTH, and the adrenals shrink.',
+      'potassium is normal': 'Aldosterone is controlled by renin, not ACTH, so potassium stays normal.',
     },
     x: 'Tertiary adrenal insufficiency is loss of hypothalamic CRH, most commonly from abrupt withdrawal of chronic glucocorticoid therapy (HPA suppression). There is no hyperkalaemia or hyperpigmentation. Long-term steroids should be tapered slowly.',
     hy: ['Tertiary adrenal insufficiency: "Tertiary from treatment" — stopping chronic steroids.'],
@@ -335,11 +354,14 @@ export default [
   },
   {
     id: 'pe_17oh', name: '17α-hydroxylase deficiency', chapter: 'pe-aldo', tag: 'CAH with hypertension and no sex steroids',
-    s: 'A 16-year-old raised as a girl has **no breast development and no periods**, and hypertension. Potassium is low. Karyotype is **46,XY** with **undescended testes**. Androstenedione is low and 11-deoxycorticosterone high.',
+    s: 'A 16-year-old raised as a girl has **no breast development and no periods**, **and hypertension**. **Potassium is low**. Karyotype is **46,XY** with **undescended testes**. **Androstenedione is low and 11-deoxycorticosterone high**.',
     w: {
       'no breast development and no periods': 'With 17α-hydroxylase blocked, no sex steroids are made at all.',
       '46,XY': 'Without testosterone the external genitalia are female or atypical; anti-Müllerian hormone from the testes still removes the uterus.',
       'undescended testes': 'Testicular descent needs androgen.',
+      'and hypertension': 'Excess 11-deoxycorticosterone acts like aldosterone, raising blood pressure.',
+      'Potassium is low': 'Mineralocorticoid excess wastes potassium in the urine.',
+      'Androstenedione is low and 11-deoxycorticosterone high': 'Blocked 17α-hydroxylase stops sex steroid synthesis and pushes precursors to mineralocorticoids.',
     },
     x: '17α-Hydroxylase deficiency lowers cortisol and sex hormones and raises 11-deoxycorticosterone, causing hypertension and hypokalaemia; aldosterone is low. 46,XY individuals have atypical genitalia and undescended testes; 46,XX individuals lack secondary sexual development.',
     hy: ['17α-hydroxylase: hypertension (starts with 1), no virilisation (does not end with 1), low androstenedione.'],
@@ -371,9 +393,10 @@ export default [
   },
   {
     id: 'pe_factitious', name: 'Exogenous insulin', chapter: 'pe-islet', tag: 'Factitious hypoglycaemia',
-    s: 'A 30-year-old nurse whose mother has diabetes has recurrent hypoglycaemia. When her glucose is 35 mg/dL, **insulin is very high but C-peptide is undetectable**.',
+    s: 'A 30-year-old **nurse whose mother has diabetes** has recurrent hypoglycaemia. When her glucose is 35 mg/dL, **insulin is very high but C-peptide is undetectable**.',
     w: {
       'insulin is very high but C-peptide is undetectable': 'Pharmaceutical insulin has no C-peptide, and the high insulin switches off the patient\'s own β cells, so C-peptide falls.',
+      'nurse whose mother has diabetes': 'Access to insulin raises suspicion of self-injection.',
     },
     x: 'Exogenous insulin lacks C-peptide, which separates factitious hypoglycaemia from endogenous insulin excess (insulinoma, sulfonylureas, meglitinides), where insulin and C-peptide are both high.',
     hy: ['C-peptide is released with endogenous insulin only.'],
@@ -419,11 +442,12 @@ export default [
   },
   {
     id: 'pe_somatostatinoma', name: 'Somatostatin excess from a δ-cell tumour', chapter: 'pe-islet', tag: 'Somatostatinoma',
-    s: 'A 60-year-old has new diabetes, **pale, greasy stools**, **gallstones** and **low stomach acid**. A pancreatic mass secretes large amounts of somatostatin.',
+    s: 'A 60-year-old has **new diabetes**, **pale, greasy stools**, **gallstones** and **low stomach acid**. A pancreatic mass secretes large amounts of somatostatin.',
     w: {
       'pale, greasy stools': 'Somatostatin blocks secretin and CCK, so pancreatic enzymes and bicarbonate are reduced.',
       'gallstones': 'Without CCK the gallbladder does not contract, so bile stagnates.',
       'low stomach acid': 'Somatostatin suppresses gastrin.',
+      'new diabetes': 'Somatostatin blocks insulin release.',
     },
     x: 'A somatostatinoma is a tumour of pancreatic δ cells that overproduces somatostatin, suppressing secretin, CCK, glucagon, insulin, gastrin and GIP. It may present with diabetes or glucose intolerance, steatorrhoea, gallstones and achlorhydria. Treatment: surgical resection; somatostatin analogues for symptoms.',
     hy: ['Somatostatin inhibits nearly every GI hormone: secretin, CCK, gastrin, insulin, glucagon, GIP (and GH, TSH).'],
@@ -436,10 +460,13 @@ export default [
   },
   {
     id: 'pe_gastrinoma', name: 'Gastrin hypersecretion', chapter: 'pe-islet', tag: 'Zollinger-Ellison syndrome',
-    s: 'A 45-year-old has **several ulcers in the duodenum and jejunum** that persist on standard PPI doses, plus fatty diarrhoea. Fasting gastrin is very high and **rises further after IV secretin**. His brother had a parathyroid adenoma.',
+    s: 'A 45-year-old has **several ulcers in the duodenum and jejunum** that persist on standard PPI doses, **plus fatty diarrhoea**. **Fasting gastrin is very high** and **rises further after IV secretin**. **His brother had a parathyroid adenoma**.',
     w: {
       'several ulcers in the duodenum and jejunum': 'Gastrin drives massive acid secretion; ulcers appear beyond the usual sites.',
       'rises further after IV secretin': 'Secretin normally inhibits gastrin release; gastrinoma cells paradoxically release more.',
+      'plus fatty diarrhoea': 'Excess acid deactivates pancreatic enzymes, so fat is poorly digested.',
+      'Fasting gastrin is very high': 'The tumour makes gastrin without feedback.',
+      'His brother had a parathyroid adenoma': 'Gastrinoma is part of MEN1, which includes parathyroid tumours.',
     },
     x: 'Zollinger-Ellison syndrome is acid hypersecretion from gastrin-secreting tumours (gastrinomas) in the duodenum (most common) or pancreas: recurrent ulcers in the duodenum and jejunum, often refractory to standard PPIs, with malabsorption because acid inactivates pancreatic enzymes. Positive secretin stimulation test; chromogranin A positive; may be part of MEN1. Treatment: high-dose PPIs; surgery for non-metastatic disease.',
     hy: ['Positive secretin stimulation test (gastrin rises) = gastrinoma.'],

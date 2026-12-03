@@ -377,11 +377,12 @@ export default [
   },
   {
     id: 'pi_tagvhd', name: 'Viable donor lymphocytes in non-irradiated blood engrafting in the recipient', chapter: 'pi-transplant', tag: 'Transfusion-associated GVHD',
-    s: 'A child with **SCID** receives a **non-irradiated red cell transfusion**. Ten days later she has a rash, diarrhoea, abnormal liver tests and **profound pancytopenia** with an empty marrow.',
+    s: 'A child with **SCID** receives a **non-irradiated red cell transfusion**. Ten days later she has **a rash, diarrhoea, abnormal liver tests** and **profound pancytopenia** with an empty marrow.',
     w: {
       'SCID': 'Without T cells, the recipient cannot destroy donor lymphocytes.',
       'non-irradiated red cell transfusion': 'Irradiation stops donor lymphocytes from dividing; without it, they can engraft and expand.',
       'profound pancytopenia': 'Unlike GVHD after marrow transplant (where the marrow is from the donor), here donor T cells also attack the host\'s own marrow, which is usually fatal.',
+      'a rash, diarrhoea, abnormal liver tests': 'Donor T cells attack the skin, gut and liver.',
     },
     x: 'Transfusion-associated GVHD occurs when donor T cells in a blood product engraft in an immunocompromised (or HLA-similar) recipient and attack the host, including the marrow. Prevent it by irradiating blood products for at-risk patients.',
     hy: ['Irradiate blood for immunocompromised recipients to prevent GVHD.'],
@@ -396,11 +397,12 @@ export default [
   // ── Cytokines & vaccines ───────────────────────────────────────────────
   {
     id: 'pi_tnf', name: 'Blocking TNF-α, which keeps granulomas intact', chapter: 'pi-cytokine', tag: 'TB reactivation on infliximab',
-    s: 'A 40-year-old with Crohn disease starts **infliximab**. Three months later she has fever, weight loss and **a cavity in the upper lobe**. Sputum shows acid-fast bacilli. She **was never screened for latent TB**.',
+    s: 'A 40-year-old with Crohn disease starts **infliximab**. Three months later she has fever, weight loss and **a cavity in the upper lobe**. **Sputum shows acid-fast bacilli**. She **was never screened for latent TB**.',
     w: {
       'infliximab': 'A monoclonal antibody that neutralises TNF-α.',
       'a cavity in the upper lobe': 'TNF-α from macrophages holds granulomas together; without it, the walled-off mycobacteria escape and multiply.',
       'was never screened for latent TB': 'Patients need an interferon-γ release assay or PPD before anti-TNF therapy.',
+      'Sputum shows acid-fast bacilli': 'TNF is needed to keep TB granulomas intact, so blocking it reactivates latent TB.',
     },
     x: 'TNF-α activates endothelium, recruits white cells, causes cachexia in cancer and maintains granulomas in TB. Blocking it (infliximab, adalimumab, etanercept) reactivates latent TB and other granulomatous infections. IL-1, IL-6 and TNF-α together drive fever and sepsis.',
     hy: ['"Hot T-bone stEAK": IL-1 fever, IL-2 T cells, IL-3 bone marrow, IL-4 IgE, IL-5 IgA and eosinophils, IL-6 acute phase.'],

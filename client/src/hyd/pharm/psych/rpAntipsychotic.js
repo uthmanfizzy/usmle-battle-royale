@@ -154,11 +154,12 @@ export default [
   {
     id: 'rp_olanzapine', name: 'Olanzapine', chapter: 'rp-antipsych', tag: 'Atypical antipsychotic',
     ask: 'Which drug most likely caused these changes?',
-    s: 'A 32-year-old man with schizophrenia is stable on an atypical antipsychotic. Over 6 months he has **gained 11 kg**, his **fasting glucose is now 128** and his **triglycerides have doubled**. His blood count is normal.',
+    s: 'A 32-year-old man with schizophrenia is stable on an atypical antipsychotic. Over 6 months he has **gained 11 kg**, his **fasting glucose is now 128** and his **triglycerides have doubled**. **His blood count is normal**.',
     w: {
       'gained 11 kg': 'H1 and 5-HT2C blockade increase appetite and weight.',
       'fasting glucose is now 128': 'Weight gain and direct effects on insulin action raise glucose.',
       'triglycerides have doubled': 'Atypical antipsychotics worsen lipids as part of metabolic syndrome.',
+      'His blood count is normal': 'A normal blood count with weight gain fits olanzapine; clozapine would also need watching for agranulocytosis.',
     },
     x: 'Olanzapine, like clozapine, causes the most weight gain and metabolic harm among antipsychotics: higher glucose, higher lipids and a waist that keeps growing. Weight, glucose and lipids should be checked before and during treatment.',
     hy: ['Antipsychotics with the most weight gain: olanzapine and clozapine.', 'Metabolic monitoring: weight, waist, glucose and lipids.', 'Antipsychotics kind to weight: aripiprazole, ziprasidone, lurasidone.', 'Olanzapine with a normal blood count: clozapine would need neutrophil checks, olanzapine does not.'],

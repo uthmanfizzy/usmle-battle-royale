@@ -71,10 +71,11 @@ export default [
   },
   {
     id: 'mb_scarlet', name: 'Scarlet fever', chapter: 'gpos', tag: 'S pyogenes erythrogenic toxin',
-    s: 'A 7-year-old with a sore throat and fever develops a **fine red rash that feels like sandpaper**, spreading from the neck to the trunk, with a **bright red bumpy tongue** and a pale area around the mouth.',
+    s: 'A 7-year-old with **a sore throat and fever** develops a **fine red rash that feels like sandpaper**, spreading from the neck to the trunk, with a **bright red bumpy tongue** and a pale area around the mouth.',
     w: {
       'fine red rash that feels like sandpaper': 'Streptococcal pyrogenic (erythrogenic) exotoxin causes a diffuse rash with tiny papules.',
       'bright red bumpy tongue': 'A "strawberry tongue" from the toxin, with enlarged red papillae.',
+      'a sore throat and fever': 'Group A strep pharyngitis is the starting point; the toxin then causes the rash.',
     },
     x: 'Scarlet fever is group A streptococcal pharyngitis plus a rash from the bacterium\'s erythrogenic toxin. The rash feels like sandpaper, spares the area around the mouth and later peels. The throat infection needs penicillin to prevent rheumatic fever.',
     hy: ['S pyogenes (group A strep) is bacitracin-sensitive, β-haemolytic and PYR-positive; M protein is its key virulence factor.'],
@@ -256,11 +257,12 @@ export default [
   },
   {
     id: 'mb_perfringens', name: 'Gas gangrene (Clostridium perfringens)', chapter: 'gpos', tag: 'Alpha toxin (lecithinase)',
-    s: 'Two days after a **deep, dirty leg wound** from a farm accident, a man has severe pain, swelling and dark, blistered skin. The skin **crackles when pressed**, and Gram stain shows **large gram-positive rods**.',
+    s: 'Two days after a **deep, dirty leg wound** from a farm accident, a man has **severe pain, swelling and dark, blistered skin**. The skin **crackles when pressed**, and Gram stain shows **large gram-positive rods**.',
     w: {
       'deep, dirty leg wound': 'C perfringens spores in soil grow in dead, oxygen-poor tissue.',
       'crackles when pressed': 'Fermentation produces gas in the tissues (crepitus).',
       'large gram-positive rods': 'C perfringens is a spore-forming anaerobic rod.',
+      'severe pain, swelling and dark, blistered skin': 'Alpha toxin destroys cell membranes and tissue.',
     },
     x: 'C perfringens causes gas gangrene (myonecrosis) after deep contaminated wounds. Its alpha toxin (lecithinase, a phospholipase) destroys cell membranes, killing muscle and causing haemolysis. Gas forms in the tissue and the infection spreads fast.',
     hy: ['C perfringens alpha toxin (lecithinase) causes myonecrosis and haemolysis (double zone of haemolysis on blood agar); it also causes a late-onset food poisoning from reheated meat.'],
@@ -290,10 +292,11 @@ export default [
   },
   {
     id: 'mb_listeria', name: 'Listeriosis', chapter: 'gpos', tag: 'Listeria monocytogenes',
-    s: 'A woman at 30 weeks of pregnancy who eats **unpasteurised soft cheese** has a flu-like illness, then preterm labour. Her baby develops meningitis, and cultures grow **gram-positive rods with tumbling motility**.',
+    s: 'A woman at 30 weeks of pregnancy who eats **unpasteurised soft cheese** has **a flu-like illness, then preterm labour**. Her baby develops meningitis, and cultures grow **gram-positive rods with tumbling motility**.',
     w: {
       'unpasteurised soft cheese': 'Listeria contaminates unpasteurised dairy and deli meats and can grow even in the fridge.',
       'gram-positive rods with tumbling motility': 'Listeria moves with tumbling motility and spreads cell to cell using "actin rockets".',
+      'a flu-like illness, then preterm labour': 'Listeria crosses the placenta, infecting the baby and triggering labour.',
     },
     x: 'Listeria monocytogenes is a facultative intracellular gram-positive rod spread by contaminated food. It is dangerous in pregnancy, newborns, the elderly and the immunosuppressed. It can cross the placenta, causing miscarriage, preterm birth and neonatal meningitis.',
     hy: ['Listeria: tumbling motility, actin rockets, grows in the cold; add ampicillin to empiric meningitis therapy for newborns, the elderly and the immunosuppressed.'],

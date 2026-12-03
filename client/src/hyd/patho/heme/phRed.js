@@ -59,11 +59,12 @@ export default [
   },
   {
     id: 'ph_steroid', name: 'Glucocorticoids demarginating neutrophils and killing lymphocytes', chapter: 'ph-smear', tag: 'Steroid-induced neutrophilia with eosinopenia',
-    s: 'A 45-year-old woman starts **high-dose prednisone** for a lupus flare. Two days later her white count has risen to 16,000/mm³ with **a high neutrophil count**, while her **lymphocytes and eosinophils are low**. She has no fever and no source of infection.',
+    s: 'A 45-year-old woman starts **high-dose prednisone** for a lupus flare. Two days later her white count has risen to 16,000/mm³ with **a high neutrophil count**, while her **lymphocytes and eosinophils are low**. **She has no fever and no source of infection**.',
     w: {
       'high-dose prednisone': 'Glucocorticoids act on almost every leucocyte, but in different directions.',
       'a high neutrophil count': 'Glucocorticoids reduce neutrophil adhesion molecules, so cells that were stuck to vessel walls (the marginated pool) are released into the circulating blood and do not leave it.',
       'lymphocytes and eosinophils are low': 'Glucocorticoids trap eosinophils in lymph nodes and push lymphocytes into apoptosis.',
+      'She has no fever and no source of infection': 'Steroids release neutrophils from the vessel walls into the blood (demargination), so the count rises without infection.',
     },
     x: 'Steroids cause a neutrophilia that is not a sign of infection: neutrophils detach from endothelium and cannot migrate into tissues. At the same time lymphocytes die and eosinophils are sequestered, giving lymphopenia and eosinopenia. The same pattern is seen in Cushing syndrome.',
     hy: ['Glucocorticoids: ↑ neutrophils, ↓ lymphocytes, ↓ eosinophils.', 'Neutropenia < 1500/mm³; severe infections become likely below 500/mm³.'],
@@ -163,10 +164,12 @@ export default [
   },
   {
     id: 'ph_bminor', name: 'One β-globin gene mutated, with extra δ chains filling in', chapter: 'ph-micro', tag: 'β-thalassaemia minor (trait)',
-    s: 'A 24-year-old Italian man has a routine blood count: Hb 12.6 g/dL, **MCV 64 fL with an RBC count of 6.1 million/µL**. Ferritin is normal. Electrophoresis shows **HbA2 of 5%**. He has no symptoms.',
+    s: 'A 24-year-old Italian man has a routine blood count: Hb 12.6 g/dL, **MCV 64 fL with an RBC count of 6.1 million/µL**. **Ferritin is normal**. Electrophoresis shows **HbA2 of 5%**. **He has no symptoms**.',
     w: {
       'MCV 64 fL with an RBC count of 6.1 million/µL': 'Mentzer index = MCV / RBC count = about 10 (< 13): the marrow makes many small cells, typical of thalassaemia trait rather than iron deficiency.',
       'HbA2 of 5%': 'With fewer β chains around, more α chains pair with δ chains, raising HbA2 (α2δ2).',
+      'Ferritin is normal': 'Iron stores are normal, so the small cells are not from iron deficiency.',
+      'He has no symptoms': 'Beta thalassaemia minor is usually mild.',
     },
     x: 'β-Thalassaemia minor is heterozygosity for a β-globin mutation. It gives a mild microcytic anaemia with a high red cell count, target cells and raised HbA2, and needs no treatment. Iron should not be given unless iron deficiency is proven.',
     hy: ['Mentzer index < 13 suggests thalassaemia trait; > 13 suggests iron deficiency.'],
@@ -373,11 +376,12 @@ export default [
   },
   {
     id: 'ph_parvo', name: 'Parvovirus B19 infecting erythroid progenitors in someone with short-lived red cells', chapter: 'ph-marrow', tag: 'Transient aplastic crisis',
-    s: 'A 6-year-old with **hereditary spherocytosis** has a **red, "slapped" rash on both cheeks** in his younger sister. He becomes very pale and tired; Hb falls from 10 to 4.5 g/dL and his **reticulocyte count is 0%**. White cells and platelets are normal.',
+    s: 'A 6-year-old with **hereditary spherocytosis** has a **red, "slapped" rash on both cheeks** in his younger sister. He becomes very pale and tired; Hb falls from 10 to 4.5 g/dL and his **reticulocyte count is 0%**. **White cells and platelets are normal**.',
     w: {
       'hereditary spherocytosis': 'His red cells survive only days to weeks, so he depends on a constant high output from the marrow.',
       'red, "slapped" rash on both cheeks': 'Erythema infectiosum (fifth disease) is caused by parvovirus B19.',
       'reticulocyte count is 0%': 'B19 enters erythroid progenitors through the P antigen and kills them, halting red cell production for about a week.',
+      'White cells and platelets are normal': 'Parvovirus targets red cell precursors, so only red cells fall.',
     },
     x: 'Parvovirus B19 briefly stops erythropoiesis. In a healthy person this is unnoticed, but in someone with short red cell survival (hereditary spherocytosis, sickle cell disease, thalassaemia) it causes a sudden, severe anaemia with no reticulocytes: aplastic crisis. In the fetus it can cause hydrops.',
     hy: ['Aplastic crisis affects red cells only; aplastic anaemia affects all three lines.'],
@@ -461,11 +465,13 @@ export default [
   },
   {
     id: 'ph_pk', name: 'No ATP from glycolysis, so the red cell becomes rigid', chapter: 'ph-intrinsic', tag: 'Pyruvate kinase deficiency',
-    s: 'A newborn has jaundice and anaemia from day 1. Coombs test is negative and the smear shows **red cells with many small, even spikes**. Despite Hb 8 g/dL she is **less breathless than expected** because her **2,3-BPG is high**. Both parents are healthy carriers.',
+    s: 'A newborn has jaundice and anaemia from day 1. **Coombs test is negative** and the smear shows **red cells with many small, even spikes**. Despite Hb 8 g/dL she is **less breathless than expected** because her **2,3-BPG is high**. **Both parents are healthy carriers**.',
     w: {
       'red cells with many small, even spikes': 'Echinocytes (burr cells): without ATP the cell cannot run its ion pumps, loses water and becomes rigid and crenated; the spleen destroys it.',
       'less breathless than expected': 'Haemoglobin gives up oxygen more easily, so tissues get more of what is there.',
       '2,3-BPG is high': 'The block at the end of glycolysis backs up intermediates, including 2,3-BPG, which lowers haemoglobin\'s affinity for oxygen.',
+      'Coombs test is negative': 'The haemolysis is not immune-mediated, so it points to a red cell defect.',
+      'Both parents are healthy carriers': 'Pyruvate kinase deficiency is autosomal recessive.',
     },
     x: 'Pyruvate kinase deficiency is autosomal recessive. Red cells have no mitochondria and depend on glycolysis for ATP; without pyruvate kinase they become rigid and are destroyed in the spleen (extravascular haemolysis). Raised 2,3-BPG shifts the oxygen curve right.',
     hy: ['PK deficiency: newborn haemolytic anaemia, burr cells, ↑ 2,3-BPG.'],
@@ -583,11 +589,13 @@ export default [
   },
   {
     id: 'ph_hdfn_rh', name: 'Maternal anti-D IgG crossing the placenta', chapter: 'ph-extrinsic', tag: 'Rh haemolytic disease of the fetus and newborn',
-    s: 'A **Rh-negative woman** in her **third pregnancy** did not receive any prophylaxis in earlier pregnancies. Her fetus, who is **Rh-positive**, has severe anaemia and hydrops on ultrasound. At birth the baby becomes jaundiced within hours.',
+    s: 'A **Rh-negative woman** in her **third pregnancy** **did not receive any prophylaxis in earlier pregnancies**. Her fetus, who is **Rh-positive**, has **severe anaemia and hydrops** on ultrasound. At birth the baby becomes jaundiced within hours.',
     w: {
       'Rh-negative woman': 'She lacks the D antigen, so fetal D-positive cells are foreign to her.',
       'third pregnancy': 'Her first exposure to fetal cells, usually at delivery, made anti-D IgM then memory IgG; later pregnancies trigger a strong IgG response.',
       'Rh-positive': 'Maternal anti-D IgG crosses the placenta and coats fetal red cells, which are destroyed.',
+      'did not receive any prophylaxis in earlier pregnancies': 'Without anti-D, the mother made antibodies against Rh-positive cells.',
+      'severe anaemia and hydrops': 'Maternal IgG crosses the placenta and destroys fetal red cells, causing heart failure.',
     },
     x: 'Rh disease occurs when an Rh-negative mother sensitised in an earlier pregnancy makes anti-D IgG that crosses the placenta and destroys the red cells of an Rh-positive fetus. It causes hydrops fetalis, jaundice and kernicterus. Prevent by giving anti-D IgG in the third trimester and after delivery, miscarriage, ectopic pregnancy, trauma or bleeding.',
     hy: ['Rh disease spares the first pregnancy; ABO disease can affect the first and is milder.'],
@@ -600,11 +608,13 @@ export default [
   },
   {
     id: 'ph_hdfn_abo', name: 'Maternal anti-A or anti-B IgG from a type O mother', chapter: 'ph-extrinsic', tag: 'ABO haemolytic disease of the newborn',
-    s: 'A **type O mother** gives birth to her **first child, who is type A**. Within **the first 24 hours** the baby becomes mildly jaundiced. The direct antiglobulin test on the baby is weakly positive and there are some spherocytes. Phototherapy is enough.',
+    s: 'A **type O mother** gives birth to her **first child, who is type A**. Within **the first 24 hours** the baby becomes mildly jaundiced. **The direct antiglobulin test on the baby is weakly positive** and there are some spherocytes. **Phototherapy is enough**.',
     w: {
       'type O mother': 'People with type O make anti-A and anti-B, partly as IgG, which can cross the placenta.',
       'first child, who is type A': 'No earlier sensitisation is needed, because the antibodies are already present.',
       'the first 24 hours': 'Haemolysis starts before birth and bilirubin rises fast once the placenta no longer clears it.',
+      'Phototherapy is enough': 'ABO disease is usually mild because A and B antigens are weak on fetal red cells.',
+      'The direct antiglobulin test on the baby is weakly positive': 'Maternal anti-A IgG coats the baby\'s red cells.',
     },
     x: 'ABO haemolytic disease occurs when a type O mother\'s preexisting anti-A or anti-B IgG crosses the placenta and destroys fetal A or B cells. It can occur in a first pregnancy, is usually mild (A and B antigens are weakly expressed on fetal cells and also absorbed by other tissues), and is treated with phototherapy or exchange transfusion.',
     hy: ['ABO HDFN: type O mother, type A or B baby, mild jaundice within 24 h.'],

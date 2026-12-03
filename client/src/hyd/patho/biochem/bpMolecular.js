@@ -8,11 +8,12 @@ export default [
   // ── DNA repair ─────────────────────────────────────────────────────────
   {
     id: 'pb_ner', name: 'Defective nucleotide excision repair', chapter: 'pb-repair', tag: 'Xeroderma pigmentosum',
-    s: 'A 6-year-old girl blisters and burns after **minutes in the sun**. She has many freckles on her face and arms, and a **squamous cell carcinoma** is removed from her lip. Her cultured skin cells cannot **cut out thymine dimers** after UV exposure.',
+    s: 'A 6-year-old girl blisters and burns after **minutes in the sun**. She has **many freckles on her face and arms**, and a **squamous cell carcinoma** is removed from her lip. Her cultured skin cells cannot **cut out thymine dimers** after UV exposure.',
     w: {
       'minutes in the sun': 'UV light links neighbouring pyrimidines into dimers that kink the helix; without repair, every exposure adds permanent damage.',
       'squamous cell carcinoma': 'Unrepaired dimers turn into mutations in skin cells, so squamous cell carcinoma, basal cell carcinoma and melanoma arise in childhood.',
       'cut out thymine dimers': 'Nucleotide excision repair uses endonucleases to cut out the short stretch of strand holding a bulky lesion; DNA polymerase and ligase then fill and seal the gap.',
+      'many freckles on her face and arms': 'UV damage that is never repaired builds up as freckles and pigment changes from early childhood.',
     },
     x: 'Nucleotide excision repair removes bulky, helix-distorting lesions, mainly UV-induced pyrimidine dimers, and works in G1. In xeroderma pigmentosum (autosomal recessive) the excision step fails, causing extreme sun sensitivity, freckling, dry skin and skin cancers at a young age.',
     hy: ['NER: specific endonucleases excise an oligonucleotide around a bulky lesion (pyrimidine dimer); defective in xeroderma pigmentosum.'],
@@ -42,11 +43,12 @@ export default [
   },
   {
     id: 'pb_ber', name: 'Defective base excision repair', chapter: 'pb-repair', tag: 'MUTYH-associated polyposis',
-    s: 'A 38-year-old woman has **about 60 colon adenomas** at colonoscopy. Neither parent has polyps, but her brother does, in an **autosomal recessive** pattern. APC testing is normal; both copies of MUTYH, a **DNA glycosylase** that removes adenine wrongly placed opposite oxidised guanine, are faulty.',
+    s: 'A 38-year-old woman has **about 60 colon adenomas** at colonoscopy. Neither parent has polyps, but her brother does, in an **autosomal recessive** pattern. **APC testing is normal**; both copies of MUTYH, a **DNA glycosylase** that removes adenine wrongly placed opposite oxidised guanine, are faulty.',
     w: {
       'about 60 colon adenomas': 'Uncorrected oxidative damage causes G:C to T:A changes in genes such as APC in colon cells, so many adenomas form.',
       'autosomal recessive': 'Both copies of MUTYH must fail; the parents are carriers, and siblings can be affected.',
       'DNA glycosylase': 'Base excision repair starts with a glycosylase that removes one altered base, leaving an AP site; an endonuclease and a lyase cut the backbone, DNA polymerase β fills the gap and ligase seals it.',
+      'APC testing is normal': 'Normal APC rules out familial adenomatous polyposis, so another polyposis gene is looked for.',
     },
     x: 'Base excision repair fixes single damaged bases from spontaneous or toxic deamination (cytosine to uracil), oxidation, alkylation and radiation, and works throughout the cell cycle. The order is glycosylase, AP endonuclease, AP lyase, DNA polymerase β, ligase.',
     hy: ['BER: glycosylase removes the altered base → AP site → endonuclease and lyase → polymerase β → ligase ("GEL PLease").'],
@@ -114,10 +116,11 @@ export default [
   },
   {
     id: 'pb_silent', name: 'Silent mutation', chapter: 'pb-mutation', tag: 'Same amino acid',
-    s: 'Sequencing of a healthy blood donor finds that codon 6 of her β-globin gene reads **GAA** instead of GAG. Her haemoglobin electrophoresis and blood count are **completely normal**.',
+    s: 'Sequencing of a healthy blood donor finds that **codon 6 of her β-globin gene** reads **GAA** instead of GAG. Her haemoglobin electrophoresis and blood count are **completely normal**.',
     w: {
       'GAA': 'GAG and GAA both code for glutamic acid. The third position is the "wobble" position, and because the code is degenerate, many changes there keep the same amino acid.',
       'completely normal': 'The protein sequence is unchanged, so its function is unchanged.',
+      'codon 6 of her β-globin gene': 'Codon 6 is where the sickle cell mutation (GAG to GTG) happens; here the change still codes for glutamate.',
     },
     x: 'A silent (synonymous) mutation changes a codon to another that codes for the same amino acid, usually at the third position. The genetic code is degenerate: most amino acids have several codons, but methionine (AUG) and tryptophan (UGG) have only one.',
     hy: ['Genetic code: unambiguous, degenerate (except Met and Trp), commaless and nonoverlapping, and nearly universal (mitochondria differ slightly).'],
@@ -147,11 +150,13 @@ export default [
   },
   {
     id: 'pb_frameshift', name: 'Frameshift mutation', chapter: 'pb-mutation', tag: 'Indel not divisible by 3',
-    s: 'A 4-year-old boy waddles, pushes on his thighs to stand up and has **large, firm calves**. His dystrophin gene has a **deletion of 2 nucleotides**, so **every codon after it is misread**; no dystrophin is seen on muscle biopsy.',
+    s: 'A 4-year-old boy waddles, **pushes on his thighs to stand up** and has **large, firm calves**. His dystrophin gene has a **deletion of 2 nucleotides**, so **every codon after it is misread**; **no dystrophin is seen on muscle biopsy**.',
     w: {
       'large, firm calves': 'Pseudohypertrophy: dead muscle fibres are replaced by fat and fibrous tissue.',
       'deletion of 2 nucleotides': 'Losing a number of bases that is not a multiple of 3 shifts the reading frame.',
       'every codon after it is misread': 'The ribosome reads triplets from a fixed start; once the frame shifts, downstream amino acids are wrong and an early stop codon usually follows.',
+      'pushes on his thighs to stand up': 'Gowers sign: weak hip and thigh muscles force him to climb up his own legs.',
+      'no dystrophin is seen on muscle biopsy': 'The frameshift leads to an early stop codon, so no working dystrophin is made (Duchenne).',
     },
     x: 'A frameshift mutation is an insertion or deletion of a number of nucleotides not divisible by 3. Everything downstream is misread, usually giving a truncated, non-functional protein. It can arise from polymerase slippage at repetitive sequences. Examples: Duchenne muscular dystrophy, Tay-Sachs disease.',
     hy: ['Duchenne: frameshift or nonsense mutation, so no dystrophin; Becker: in-frame deletion, so a shorter, partly working dystrophin.'],
@@ -164,10 +169,12 @@ export default [
   },
   {
     id: 'pb_inframe', name: 'In-frame (non-frameshift) deletion', chapter: 'pb-mutation', tag: 'Becker muscular dystrophy',
-    s: 'A 16-year-old boy has calf cramps on exercise and mild hip weakness but still walks normally. CK is high. His dystrophin gene has a **deletion of three exons totalling 459 nucleotides**, and muscle biopsy shows **reduced, shortened dystrophin**.',
+    s: 'A 16-year-old boy has **calf cramps on exercise and mild hip weakness but still walks normally**. **CK is high**. His dystrophin gene has a **deletion of three exons totalling 459 nucleotides**, and muscle biopsy shows **reduced, shortened dystrophin**.',
     w: {
       'deletion of three exons totalling 459 nucleotides': '459 is divisible by 3, so whole codons are lost and the reading frame after the deletion is kept.',
       'reduced, shortened dystrophin': 'The protein lacks a middle segment but keeps both ends, so it still partly anchors the muscle fibre to the matrix ("Becker is better").',
+      'calf cramps on exercise and mild hip weakness but still walks normally': 'Some working dystrophin is still made, so the disease is milder and later (Becker).',
+      'CK is high': 'Damaged muscle membranes still leak creatine kinase.',
     },
     x: 'When a deletion removes a multiple of 3 nucleotides, the frame is preserved and a shorter protein, missing some amino acids, is made. In Becker muscular dystrophy (X-linked recessive) this gives partly functional dystrophin and a milder disease starting in adolescence or early adulthood.',
     hy: ['Dystrophin (DMD) is the largest protein-coding human gene, so new mutations are common. Large deletions cause about two-thirds of Duchenne and Becker cases.'],
@@ -180,10 +187,11 @@ export default [
   },
   {
     id: 'pb_splice', name: 'Splice-site mutation', chapter: 'pb-mutation', tag: 'Intron kept or exon skipped',
-    s: 'A child has β-thalassaemia. The exons of the β-globin gene have no stop codon and no frameshift, but the **GU at the start of intron 1** is altered. A Northern blot shows β-globin **mRNA that is longer than normal**.',
+    s: 'A child has β-thalassaemia. The exons of the β-globin gene have **no stop codon and no frameshift**, but the **GU at the start of intron 1** is altered. A Northern blot shows β-globin **mRNA that is longer than normal**.',
     w: {
       'GU at the start of intron 1': 'Introns almost always begin with GU and end with AG; the spliceosome recognises these sites to cut the intron out.',
       'mRNA that is longer than normal': 'With the splice site lost, the intron stays in the mature mRNA (or a hidden site is used), so the transcript is the wrong size. Northern blots detect RNA, so they show splicing errors.',
+      'no stop codon and no frameshift': 'The coding sequence is fine; the fault is in how the mRNA is cut and joined.',
     },
     x: 'A splice-site mutation alters a sequence that marks an intron boundary, so an intron is kept or an exon is skipped, and the protein is faulty. Examples: some β-thalassaemias, Gaucher disease and Marfan syndrome, and rare causes of cancer, dementia and epilepsy.',
     hy: ['Blots: Southern = DNA, Northern = RNA (shows splicing errors), Western = protein, Southwestern = DNA-binding proteins.'],
@@ -198,10 +206,11 @@ export default [
   // ── Inheritance mechanisms ─────────────────────────────────────────────
   {
     id: 'pb_anticipation', name: 'Anticipation (trinucleotide repeat expansion)', chapter: 'pb-inherit', tag: 'Huntington disease (CAG)',
-    s: 'A 32-year-old man has jerky, dance-like movements and irritability. His father developed the same illness at 50. Testing shows **44 CAG repeats** in HTT, where his father has 40, and his illness **began earlier and is more severe**.',
+    s: 'A 32-year-old man has jerky, dance-like movements and irritability. **His father developed the same illness at 50**. Testing shows **44 CAG repeats** in HTT, where his father has 40, and his illness **began earlier and is more severe**.',
     w: {
       '44 CAG repeats': 'DNA polymerase slips on repetitive stretches and adds repeats (slipped strand mispairing); in Huntington disease the expansion happens mostly during sperm formation.',
       'began earlier and is more severe': 'Longer repeats make a more toxic protein, so each generation gets the disease earlier and worse.',
+      'His father developed the same illness at 50': 'Huntington is autosomal dominant; CAG repeats expand especially when passed from the father.',
     },
     x: 'In trinucleotide repeat diseases, the repeat can lengthen from one generation to the next, so onset comes earlier and severity increases: anticipation. Huntington disease (CAG, AD), myotonic dystrophy (CTG, AD), fragile X syndrome (CGG, X-linked) and Friedreich ataxia (GAA, AR).',
     hy: ['Repeat diseases: Huntington CAG, myotonic dystrophy CTG, fragile X CGG (expands during oogenesis), Friedreich ataxia GAA.'],

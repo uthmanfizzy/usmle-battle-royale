@@ -179,10 +179,11 @@ export default [
   },
   {
     id: 'mb_pasteurella', name: 'Pasteurella multocida cellulitis', chapter: 'zoo', tag: 'Cat and dog bites',
-    s: 'A few hours after being **bitten on the hand by her cat**, a woman has spreading redness, swelling and pain around the wound. Culture grows a **gram-negative coccobacillus**.',
+    s: '**A few hours** after being **bitten on the hand by her cat**, a woman has spreading redness, swelling and pain around the wound. Culture grows a **gram-negative coccobacillus**.',
     w: {
       'bitten on the hand by her cat': 'Pasteurella multocida lives in the mouths of cats and dogs; cat bites are deep punctures.',
       'gram-negative coccobacillus': 'Pasteurella is a small gram-negative coccobacillus.',
+      'A few hours': 'Pasteurella causes infection within hours of a cat or dog bite, faster than most other wound infections.',
     },
     x: 'Pasteurella multocida is part of the normal mouth flora of cats and dogs. After a bite, it causes rapid cellulitis within a day, and sometimes osteomyelitis. Amoxicillin-clavulanate is the usual treatment and prophylaxis.',
     hy: ['Pasteurella multocida: rapid cellulitis or osteomyelitis after a cat or dog bite; treat with amoxicillin-clavulanate.'],

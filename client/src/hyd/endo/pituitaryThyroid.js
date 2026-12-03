@@ -60,11 +60,13 @@ export default [
   },
   {
     id: 'en_sheehan', name: 'Sheehan syndrome', chapter: 'pit', tag: 'Postpartum pituitary infarction',
-    s: 'A 30-year-old woman had a **massive haemorrhage during delivery** needing 6 units of blood. Afterwards she **cannot breastfeed**, her **periods never return**, and she feels cold and tired. Cortisol, free T4 and TSH are all low.',
+    s: 'A 30-year-old woman had a **massive haemorrhage during delivery** needing 6 units of blood. Afterwards she **cannot breastfeed**, her **periods never return**, and **she feels cold and tired**. **Cortisol, free T4 and TSH are all low**.',
     w: {
       'massive haemorrhage during delivery': 'The pituitary grows during pregnancy, so it is very sensitive to low blood flow and infarcts with shock.',
       'cannot breastfeed': 'Dead lactotrophs make no prolactin, so milk never comes in. This is often the first sign.',
       'periods never return': 'Loss of LH and FSH leaves the ovaries unstimulated.',
+      'she feels cold and tired': 'Low TSH means low thyroid hormone, giving cold intolerance and fatigue.',
+      'Cortisol, free T4 and TSH are all low': 'The pituitary itself is damaged, so its hormones and their target hormones all fall.',
     },
     x: 'Sheehan syndrome is ischaemic infarction of the pituitary after severe postpartum haemorrhage. Pregnancy enlarges the pituitary, making it more vulnerable to hypoperfusion. It usually presents with failure to lactate, amenorrhoea and cold intolerance, because anterior pituitary hormones are mainly affected. Other causes of hypopituitarism include hypothalamic disease, pituitary surgery, nonsecreting adenomas, craniopharyngioma and empty sella. Treat with hormone replacement.',
     hy: ['Sheehan syndrome: pituitary infarction after postpartum haemorrhage (pregnancy enlarges the pituitary); failure to lactate, amenorrhoea, cold intolerance; replace hormones.'],
@@ -256,12 +258,14 @@ export default [
   },
   {
     id: 'en_euthyroid_sick', name: 'Euthyroid sick syndrome', chapter: 'thyroid', tag: 'Nonthyroidal illness syndrome',
-    s: 'A 70-year-old man in ICU with **septic shock** for a week has routine thyroid tests. **T3 is low**, T4 is low-normal and **TSH is normal**. **Reverse T3 is high**. He has no history of thyroid disease.',
+    s: 'A 70-year-old man in ICU with **septic shock** for a week has routine thyroid tests. **T3 is low**, **T4 is low-normal** and **TSH is normal**. **Reverse T3 is high**. **He has no history of thyroid disease**.',
     w: {
       'septic shock': 'Severe illness and the high cortisol of stress change how thyroid hormones are processed.',
       'T3 is low': 'Peripheral conversion of T4 to active T3 by 5-deiodinase falls in severe illness.',
       'TSH is normal': 'The thyroid and pituitary are not the problem, so TSH does not rise.',
       'Reverse T3 is high': 'More T4 is turned into inactive reverse T3 instead (glucocorticoids increase this).',
+      'T4 is low-normal': 'T4 can fall in severe illness, but the thyroid is working normally.',
+      'He has no history of thyroid disease': 'The pattern is from illness, not from thyroid disease.',
     },
     x: 'Nonthyroidal illness syndrome (euthyroid sick syndrome) occurs in critically ill patients. T3 falls because less T4 is converted to T3, while T4 and TSH are normal or low. It is an adaptation to illness, not true thyroid disease, and is not routinely treated.',
     hy: ['Euthyroid sick (nonthyroidal illness) syndrome: low T3 with normal or low T4 and TSH in critically ill patients.'],

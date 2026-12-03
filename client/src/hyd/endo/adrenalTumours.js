@@ -61,11 +61,12 @@ export default [
   },
   {
     id: 'en_cushing_exo', name: 'Exogenous (iatrogenic) Cushing syndrome', chapter: 'adrenal', tag: 'Most common cause of Cushing',
-    s: 'A 60-year-old woman has taken **prednisolone 20 mg daily for 2 years** for polymyalgia rheumatica. She has a moon face, thin skin, a vertebral fracture and new diabetes. **ACTH is low** and **both adrenals are small** on CT.',
+    s: 'A 60-year-old woman has taken **prednisolone 20 mg daily for 2 years** for polymyalgia rheumatica. She has **a moon face, thin skin, a vertebral fracture and new diabetes**. **ACTH is low** and **both adrenals are small** on CT.',
     w: {
       'prednisolone 20 mg daily for 2 years': 'Long-term glucocorticoid treatment is the most common cause of Cushing syndrome.',
       'ACTH is low': 'The drug feeds back on the hypothalamus and pituitary, switching off CRH and ACTH.',
       'both adrenals are small': 'Without ACTH, both adrenal cortices atrophy, which is why stopping steroids suddenly is dangerous.',
+      'a moon face, thin skin, a vertebral fracture and new diabetes': 'Excess glucocorticoid redistributes fat, thins skin, weakens bone and raises blood sugar.',
     },
     x: 'Exogenous glucocorticoids are the most common cause of Cushing syndrome. They suppress ACTH, leading to bilateral adrenal atrophy. Patients develop the classic features (MOON FACIES), and long-term steroids can also reactivate TB and candidiasis. Stopping them abruptly can cause tertiary adrenal insufficiency.',
     hy: ['Exogenous glucocorticoids: most common cause of Cushing syndrome; low ACTH and BILATERAL adrenal atrophy; abrupt withdrawal causes tertiary adrenal insufficiency.'],

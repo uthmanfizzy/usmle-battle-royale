@@ -23,10 +23,12 @@ export const PATHO_CASES = [
   // ── Necrosis ───────────────────────────────────────────────────────────
   {
     id: 'pa_coag', name: 'Coagulative necrosis', chapter: 'necrosis', tag: 'Ischaemia of solid organs (not brain)',
-    s: 'A 62-year-old man dies 2 days after a large anterior myocardial infarction. On microscopy of the left ventricle, the **cell outlines and tissue architecture are preserved**, but the myocytes are **intensely eosinophilic with no nuclei**. Neutrophils are streaming in at the edges.',
+    s: 'A 62-year-old man **dies 2 days after a large anterior myocardial infarction**. On microscopy of the left ventricle, the **cell outlines and tissue architecture are preserved**, but the myocytes are **intensely eosinophilic with no nuclei**. **Neutrophils are streaming in at the edges**.',
     w: {
       'cell outlines and tissue architecture are preserved': 'Ischaemia and acidosis denature the cell\'s enzymes and structural proteins, so the dead cells are not digested away: they keep their shape as "ghost" cells for days.',
       'intensely eosinophilic with no nuclei': 'Denatured cytoplasmic proteins take up eosin strongly, while the nuclei shrink (pyknosis), break up (karyorrhexis) and fade away (karyolysis).',
+      'Neutrophils are streaming in at the edges': 'One to three days after an infarct, neutrophils arrive to clear the dead tissue.',
+      'dies 2 days after a large anterior myocardial infarction': 'Ischaemia in solid organs like the heart gives coagulative necrosis.',
     },
     x: 'Coagulative necrosis is the usual pattern when blood supply is lost to a solid organ such as the heart, kidney or spleen. Proteins denature faster than enzymes can digest the cell, so the architecture survives as pale, anucleate ghosts until neutrophils and macrophages clear it.',
     hy: ['Coagulative necrosis is the pattern of ischaemic infarction in every solid organ except the brain.', 'After an MI, neutrophils arrive at about 1–3 days, macrophages at about 3–14 days, and a collagen scar matures over the following weeks to months.'],
@@ -39,10 +41,11 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_liquef', name: 'Liquefactive necrosis', chapter: 'necrosis', tag: 'Brain infarct, abscess',
-    s: 'A 70-year-old woman had an ischaemic stroke 6 weeks ago. Imaging now shows a **fluid-filled cavity** where the infarct was. Microscopy of its edge shows many **foamy macrophages full of lipid**.',
+    s: 'A 70-year-old woman had an **ischaemic stroke 6 weeks ago**. Imaging now shows a **fluid-filled cavity** where the infarct was. Microscopy of its edge shows many **foamy macrophages full of lipid**.',
     w: {
       'fluid-filled cavity': 'Brain has little supporting connective tissue and plenty of lipid, so enzymes from dying cells and microglia digest the dead tissue into fluid, leaving a cyst behind.',
       'foamy macrophages full of lipid': 'Microglia and macrophages eat the myelin-rich debris; the lipid makes their cytoplasm look bubbly.',
+      'ischaemic stroke 6 weeks ago': 'The brain has a lot of lipid and enzymes but little connective tissue, so dead tissue liquefies.',
     },
     x: 'In liquefactive necrosis, enzymatic digestion wins over protein denaturation: hydrolytic enzymes turn the dead tissue into a soft liquid mass. It is seen in brain infarcts and in bacterial abscesses, where neutrophil enzymes do the digesting and produce pus.',
     hy: ['Brain infarcts and abscesses show liquefactive necrosis; infarcts of other solid organs are coagulative.', 'An old brain infarct leaves a cystic cavity walled by reactive astrocytes (gliosis).'],
@@ -72,11 +75,12 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_fatnec', name: 'Enzymatic fat necrosis', chapter: 'necrosis', tag: 'Acute pancreatitis (lipase)',
-    s: 'A 45-year-old man who drinks heavily dies of severe acute pancreatitis. At autopsy the fat around the pancreas has **chalky white spots**. Microscopy shows shadowy outlines of fat cells with **bluish (basophilic) deposits**. His serum **calcium was low** before death.',
+    s: 'A 45-year-old man who drinks heavily dies of **severe acute pancreatitis**. At autopsy the fat around the pancreas has **chalky white spots**. Microscopy shows shadowy outlines of fat cells with **bluish (basophilic) deposits**. His serum **calcium was low** before death.',
     w: {
       'chalky white spots': 'Leaked pancreatic lipase splits triglycerides in the fat into free fatty acids, which bind calcium to form white calcium soaps (saponification).',
       'bluish (basophilic) deposits': 'The calcium soaps stain blue-purple with haematoxylin: a form of dystrophic calcification in dead tissue.',
       'calcium was low': 'So much calcium is bound into soaps in the necrotic fat that blood calcium can fall.',
+      'severe acute pancreatitis': 'Leaking pancreatic lipase digests the fat around the pancreas.',
     },
     x: 'In enzymatic fat necrosis, lipase released from an injured pancreas digests the surrounding fat. Fatty acids combine with calcium to form chalky white soaps. A similar, non-enzymatic fat necrosis follows trauma to fatty tissue such as the breast.',
     hy: ['Saponification in fat necrosis is a type of dystrophic calcification: serum calcium is normal or even low.', 'Hypocalcaemia in acute pancreatitis is a marker of severe disease.'],
@@ -89,10 +93,11 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_fibrinoid', name: 'Fibrinoid necrosis', chapter: 'necrosis', tag: 'Vessel wall injury',
-    s: 'A 52-year-old man has a blood pressure of **230/140 mm Hg**, headache, blurred vision and a rising creatinine. A kidney biopsy shows small arteries whose walls contain **bright pink, smudgy material** where the smooth muscle should be.',
+    s: 'A 52-year-old man has a blood pressure of **230/140 mm Hg**, **headache, blurred vision and a rising creatinine**. A kidney biopsy shows small arteries whose walls contain **bright pink, smudgy material** where the smooth muscle should be.',
     w: {
       '230/140 mm Hg': 'Extremely high pressure injures the endothelium and the arteriolar wall, letting plasma proteins seep into it.',
       'bright pink, smudgy material': 'Fibrin and other plasma proteins leak into the damaged wall and mix with necrotic cells; the mixture stains strongly with eosin, like fibrin.',
+      'headache, blurred vision and a rising creatinine': 'Very high pressure damages small vessels in the brain, eyes and kidneys.',
     },
     x: 'Fibrinoid necrosis is necrosis of a blood vessel wall. Immune complexes (vasculitis such as polyarteritis nodosa) or a hypertensive emergency damage the wall, and leaked plasma proteins such as fibrin deposit in it, giving a bright pink, glassy look. It is only seen under the microscope.',
     hy: ['Fibrinoid necrosis occurs in immune-mediated vasculitis (eg, polyarteritis nodosa), hypertensive emergency and preeclampsia.', 'Malignant hypertension also causes hyperplastic "onion-skin" arteriolosclerosis.'],
@@ -107,10 +112,11 @@ export const PATHO_CASES = [
   // ── Cell adaptations ───────────────────────────────────────────────────
   {
     id: 'pa_hypertrophy', name: 'Hypertrophy', chapter: 'adapt', tag: 'Bigger cells, same number',
-    s: 'A 55-year-old man has had untreated high blood pressure for years. Echo shows a **thick left ventricular wall** with a normal chamber size. Endomyocardial biopsy shows **enlarged myocytes with big, boxcar-shaped nuclei**; the number of cells has not changed.',
+    s: 'A 55-year-old man has had **untreated high blood pressure for years**. Echo shows a **thick left ventricular wall** with a normal chamber size. Endomyocardial biopsy shows **enlarged myocytes with big, boxcar-shaped nuclei**; the number of cells has not changed.',
     w: {
       'thick left ventricular wall': 'Pumping against high pressure all the time is extra work; the muscle answers by adding contractile proteins, so each cell grows.',
       'enlarged myocytes with big, boxcar-shaped nuclei': 'Hypertrophied cells make more protein and more copies of their DNA, so their nuclei grow large and rectangular. Cardiac myocytes are permanent cells and cannot divide, so they can only grow.',
+      'untreated high blood pressure for years': 'The heart works against high pressure, so muscle cells enlarge.',
     },
     x: 'Hypertrophy is an increase in organ size because each cell gets bigger, through more structural proteins and organelles. It answers increased work or hormonal signals: the heart in hypertension or aortic stenosis, skeletal muscle with weight training. Permanent cells such as cardiac and skeletal muscle can only adapt this way.',
     hy: ['Hypertrophy = larger cells; hyperplasia = more cells. Cardiac and skeletal muscle are permanent cells and can only hypertrophy.', 'Pressure overload gives concentric hypertrophy (sarcomeres added in parallel); volume overload gives eccentric hypertrophy (sarcomeres added in series).'],
@@ -140,10 +146,12 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_metaplasia', name: 'Metaplasia', chapter: 'adapt', tag: 'One mature cell type replaced by another',
-    s: 'A 50-year-old man has had **heartburn most days for 10 years**. Endoscopy shows salmon-pink patches in the distal oesophagus. Biopsy shows **columnar epithelium with goblet cells** where stratified squamous epithelium should be. The cells are orderly, with normal nuclei.',
+    s: 'A 50-year-old man has had **heartburn most days for 10 years**. Endoscopy shows **salmon-pink patches in the distal oesophagus**. Biopsy shows **columnar epithelium with goblet cells** where stratified squamous epithelium should be. **The cells are orderly, with normal nuclei**.',
     w: {
       'heartburn most days for 10 years': 'Acid and bile reflux keep injuring the lower oesophagus; it adapts by switching to a lining that withstands acid better.',
       'columnar epithelium with goblet cells': 'Stem cells are reprogrammed to make intestinal-type columnar cells, which secrete protective mucus: Barrett oesophagus.',
+      'salmon-pink patches in the distal oesophagus': 'The pink colour is from columnar epithelium replacing squamous epithelium (Barrett oesophagus).',
+      'The cells are orderly, with normal nuclei': 'There is no dysplasia, so it is metaplasia alone.',
     },
     x: 'Metaplasia is the reversible replacement of one mature cell type by another that copes better with a stress. Examples: Barrett oesophagus (squamous to intestinal columnar), the bronchi of smokers (ciliated columnar to squamous), and squamous metaplasia in the cervix. If the stress persists it can progress to dysplasia and cancer.',
     hy: ['Barrett oesophagus is intestinal metaplasia and raises the risk of oesophageal adenocarcinoma.', 'Vitamin A deficiency can also cause squamous metaplasia (eg, of the conjunctiva).'],
@@ -173,11 +181,12 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_atrophy', name: 'Atrophy', chapter: 'adapt', tag: 'Smaller and fewer cells',
-    s: 'A 35-year-old woman had her right leg in a cast for 8 weeks after a fracture. When the cast comes off, the **calf is visibly thinner** than the left. A muscle sample taken during a later operation shows **smaller muscle fibres** with **autophagic vacuoles** in the cytoplasm.',
+    s: 'A 35-year-old woman **had her right leg in a cast for 8 weeks** after a fracture. When the cast comes off, the **calf is visibly thinner** than the left. A muscle sample taken during a later operation shows **smaller muscle fibres** with **autophagic vacuoles** in the cytoplasm.',
     w: {
       'calf is visibly thinner': 'With no load on the muscle, less protein is made and more is broken down, so the muscle shrinks (disuse atrophy).',
       'smaller muscle fibres': 'Each cell loses structural proteins and organelles; with long disuse, cells can also be lost by apoptosis.',
       'autophagic vacuoles': 'Cells digest their own components in autophagic vacuoles; undigested leftovers can remain as brown lipofuscin.',
+      'had her right leg in a cast for 8 weeks': 'Disuse reduces muscle workload, so fibres shrink.',
     },
     x: 'Atrophy is shrinkage of a tissue because cells get smaller and/or fewer. Causes include disuse, loss of nerve supply, reduced blood flow, poor nutrition, loss of hormone stimulation (eg, the endometrium after menopause) and pressure. Protein breakdown rises through the ubiquitin–proteasome system and autophagy.',
     hy: ['Atrophy = reduced cell size and number, via ubiquitin–proteasome breakdown and autophagy; lipofuscin, a "wear-and-tear" pigment, builds up in atrophic cells.'],
@@ -224,11 +233,13 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_al', name: 'AL (primary) amyloidosis', chapter: 'deposits', tag: 'Ig light chains (plasma cell dyscrasia)',
-    s: 'A 64-year-old man has heavy proteinuria, an **enlarged tongue** with tooth marks along its edge, and **purple bruising around both eyes** after coughing. Serum shows a monoclonal lambda light chain. A fat pad biopsy stained with Congo red shows **apple-green birefringence under polarised light**.',
+    s: 'A 64-year-old man has **heavy proteinuria**, an **enlarged tongue** with tooth marks along its edge, and **purple bruising around both eyes** after coughing. **Serum shows a monoclonal lambda light chain**. A fat pad biopsy stained with Congo red shows **apple-green birefringence under polarised light**.',
     w: {
       'enlarged tongue': 'Amyloid fibrils infiltrate the tongue muscle, making it big and stiff (macroglossia).',
       'purple bruising around both eyes': 'Amyloid in small vessel walls makes them fragile, so they bleed with a cough or strain.',
       'apple-green birefringence under polarised light': 'Every type of amyloid is protein folded into β-pleated sheets; Congo red binds them in an ordered way that glows apple-green in polarised light.',
+      'heavy proteinuria': 'Amyloid deposits in the glomeruli and lets protein leak out.',
+      'Serum shows a monoclonal lambda light chain': 'AL amyloid comes from light chains made by a plasma cell clone.',
     },
     x: 'In AL amyloidosis, a clone of plasma cells makes excess immunoglobulin light chains, which misfold into amyloid fibrils. It can involve the kidney (nephrotic syndrome), heart (restrictive cardiomyopathy), tongue, nerves and vessels, and it can occur alone or with multiple myeloma.',
     hy: ['AL amyloid is made of Ig light chains, from a plasma cell dyscrasia such as multiple myeloma.', 'All amyloid is β-pleated sheet that stains with Congo red and shows apple-green birefringence in polarised light.'],
@@ -275,10 +286,11 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_b2m', name: 'Dialysis-related (β2-microglobulin) amyloidosis', chapter: 'deposits', tag: 'β2-microglobulin, long-term dialysis',
-    s: 'A 60-year-old woman has been on **haemodialysis for 15 years**. She wakes at night with numbness in the thumb and index finger of both hands (**carpal tunnel syndrome**) and has painful shoulders. A synovial biopsy shows Congo-red-positive deposits.',
+    s: 'A 60-year-old woman has been on **haemodialysis for 15 years**. She wakes at night with numbness in the thumb and index finger of both hands (**carpal tunnel syndrome**) and has **painful shoulders**. A synovial biopsy shows Congo-red-positive deposits.',
     w: {
       'haemodialysis for 15 years': 'β2-microglobulin, part of MHC class I, is normally cleared by the kidneys and is poorly removed by many dialysis membranes, so it builds up over years.',
       'carpal tunnel syndrome': 'The amyloid deposits in the carpal ligament and synovium, compressing the median nerve.',
+      'painful shoulders': 'Beta-2 microglobulin amyloid deposits in joints and tendons.',
     },
     x: 'β2-microglobulin, a small protein shed from MHC class I on cells, accumulates in people on long-term dialysis and forms amyloid in joints, tendons and bone: carpal tunnel syndrome, arthropathy and bone cysts.',
     hy: ['Dialysis-related amyloid is made of β2-microglobulin (part of MHC class I) and favours the musculoskeletal system.'],
@@ -293,11 +305,13 @@ export const PATHO_CASES = [
   // ── Paraneoplastic ─────────────────────────────────────────────────────
   {
     id: 'pa_pthrp', name: 'Humoral hypercalcaemia of malignancy (PTHrP)', chapter: 'paraneo', tag: 'Squamous cell carcinoma, RCC, breast',
-    s: 'A 66-year-old man who has smoked for 45 years has confusion, constipation and polyuria. He has a central lung mass; biopsy shows **keratin pearls**. Serum calcium is 14.2 mg/dL with a **low PTH** and a **high PTH-related peptide**.',
+    s: 'A 66-year-old man who has smoked for 45 years has **confusion, constipation and polyuria**. He has a central lung mass; biopsy shows **keratin pearls**. **Serum calcium is 14.2 mg/dL** with a **low PTH** and a **high PTH-related peptide**.',
     w: {
       'keratin pearls': 'Squamous cell carcinoma makes keratin; it is the lung cancer best known for secreting PTH-related peptide.',
       'low PTH': 'The high calcium switches off the parathyroid glands through the calcium-sensing receptor, so PTH itself falls.',
       'high PTH-related peptide': 'PTHrP acts on the same receptor as PTH in bone and kidney, releasing calcium from bone and holding it back from the urine.',
+      'confusion, constipation and polyuria': 'High calcium causes confusion, constipation and polyuria.',
+      'Serum calcium is 14.2 mg/dL': 'PTHrP acts like PTH and raises calcium.',
     },
     x: 'Some tumours secrete PTH-related peptide, which mimics PTH and raises calcium. Classic sources are squamous cell carcinomas (lung, head and neck), renal cell carcinoma and breast cancer. PTH is suppressed, which separates it from primary hyperparathyroidism.',
     hy: ['Hypercalcaemia of malignancy: PTHrP (squamous cell lung, RCC, breast), osteolytic bone metastases or myeloma, or calcitriol made by lymphomas.'],
@@ -310,12 +324,13 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_siadh', name: 'SIADH from small cell lung carcinoma', chapter: 'paraneo', tag: 'Ectopic ADH',
-    s: 'A 63-year-old heavy smoker becomes confused and has a seizure. **Serum sodium is 118 mEq/L** with **concentrated urine** (osmolality 600 mOsm/kg), and he appears **euvolaemic**. CT shows a **central lung mass**; biopsy shows small round blue cells that stain for neuroendocrine markers.',
+    s: 'A 63-year-old heavy smoker **becomes confused and has a seizure**. **Serum sodium is 118 mEq/L** with **concentrated urine** (osmolality 600 mOsm/kg), and he appears **euvolaemic**. CT shows a **central lung mass**; biopsy shows small round blue cells that stain for neuroendocrine markers.',
     w: {
       'Serum sodium is 118 mEq/L': 'Excess ADH makes the kidney hold on to free water, diluting the sodium in the blood.',
       'concentrated urine': 'ADH inserts aquaporin-2 water channels in the collecting duct, so water is pulled back and the urine stays concentrated even though the blood is dilute.',
       'euvolaemic': 'The extra water triggers natriuretic peptides and suppresses aldosterone, so sodium is lost in the urine and the patient does not become oedematous.',
       'central lung mass': 'Small cell carcinoma arises centrally from neuroendocrine cells, which is why it can make hormones such as ADH and ACTH.',
+      'becomes confused and has a seizure': 'Low sodium makes the brain swell.',
     },
     x: 'Small cell lung carcinoma is a neuroendocrine tumour that can secrete ADH, causing SIADH: euvolaemic hyponatraemia with inappropriately concentrated urine and a high urine sodium. Severe or rapid falls in sodium cause confusion and seizures.',
     hy: ['Small cell lung carcinoma: SIADH, ectopic ACTH (Cushing syndrome) and Lambert-Eaton syndrome.', 'Correct chronic hyponatraemia slowly to avoid osmotic demyelination syndrome.'],
@@ -346,12 +361,14 @@ export const PATHO_CASES = [
   },
   {
     id: 'pa_epo', name: 'Paraneoplastic polycythaemia (ectopic EPO)', chapter: 'paraneo', tag: 'RCC, HCC, haemangioblastoma, leiomyoma, pheo',
-    s: 'A 57-year-old man has headaches and a ruddy face. Haemoglobin is **19.5 g/dL** with a **high erythropoietin**; white cells and platelets are normal and **JAK2 testing is negative**. He has noticed **painless blood in his urine**, and a flank mass is felt.',
+    s: 'A 57-year-old man has **headaches and a ruddy face**. Haemoglobin is **19.5 g/dL** with a **high erythropoietin**; **white cells and platelets are normal** and **JAK2 testing is negative**. He has noticed **painless blood in his urine**, and a flank mass is felt.',
     w: {
       '19.5 g/dL': 'Too many red cells thicken the blood, causing headaches, a ruddy face and a risk of clots.',
       'high erythropoietin': 'The tumour makes EPO itself, which drives red cell production in the marrow; in polycythaemia vera, EPO is low.',
       'JAK2 testing is negative': 'Polycythaemia vera usually carries a JAK2 V617F mutation and often raises white cells and platelets too; secondary polycythaemia does not.',
       'painless blood in his urine': 'Renal cell carcinoma classically presents with haematuria, flank pain and a flank mass, though the full triad is uncommon.',
+      'headaches and a ruddy face': 'Too many red cells thicken the blood.',
+      'white cells and platelets are normal': 'Only red cells are raised, which points to a secondary cause, not polycythaemia vera.',
     },
     x: 'Some tumours make erythropoietin and cause secondary polycythaemia: renal cell carcinoma, hepatocellular carcinoma, haemangioblastoma, leiomyoma and pheochromocytoma. EPO is high, unlike in polycythaemia vera, where it is low.',
     hy: ['Ectopic EPO: pheochromocytoma, renal cell carcinoma, hepatocellular carcinoma, haemangioblastoma, leiomyoma ("Potentially Really High Hematocrit Levels").'],

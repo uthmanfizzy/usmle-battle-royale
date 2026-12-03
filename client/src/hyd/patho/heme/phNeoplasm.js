@@ -402,12 +402,13 @@ export default [
   },
   {
     id: 'ph_et', name: 'Clonal megakaryocyte proliferation (JAK2, CALR or MPL)', chapter: 'ph-mpn', tag: 'Essential thrombocythaemia',
-    s: 'A 55-year-old woman has a platelet count of **1.3 million/mm³**. She has had **a transient visual loss** and also **nosebleeds**. Hb and white count are normal, there is no iron deficiency or inflammation, and a **CALR mutation** is found.',
+    s: 'A 55-year-old woman has a platelet count of **1.3 million/mm³**. She has had **a transient visual loss** and also **nosebleeds**. **Hb and white count are normal**, there is no iron deficiency or inflammation, and a **CALR mutation** is found.',
     w: {
       '1.3 million/mm³': 'Megakaryocytes in the marrow are increased and large.',
       'a transient visual loss': 'Large numbers of activated platelets cause small-vessel thrombosis.',
       'nosebleeds': 'Paradoxically, very high platelet counts adsorb and clear large vWF multimers (acquired vWD), and the platelets themselves work poorly.',
       'CALR mutation': 'CALR and MPL are non-JAK drivers that still switch on JAK-STAT signalling through the thrombopoietin receptor; EPO is normal.',
+      'Hb and white count are normal': 'Only platelets are raised, which suggests essential thrombocythaemia.',
     },
     x: 'Essential thrombocythaemia is a myeloproliferative neoplasm with massive proliferation of megakaryocytes and platelets, causing both bleeding and thrombosis; erythromelalgia may occur. JAK2 is mutated in 30–50%, and CALR or MPL in many of the rest.',
     hy: ['ET: platelets ↑ only; JAK2 in 30–50%; CALR/MPL otherwise.'],

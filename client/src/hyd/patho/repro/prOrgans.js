@@ -8,11 +8,12 @@ export default [
   // ── Uterus, cervix and vagina ──────────────────────────────────────────
   {
     id: 'pr_hpv', name: 'HPV E6 and E7 inactivating p53 and Rb', chapter: 'pr-uterus', tag: 'Cervical dysplasia (CIN)',
-    s: 'A 28-year-old smoker with many sexual partners has an abnormal Pap smear. Colposcopic biopsy from the **transformation zone** shows dysplasia through two-thirds of the epithelium, with **cells that have wrinkled nuclei and a clear halo** around them. **HPV-16** is detected.',
+    s: 'A **28-year-old smoker with many sexual partners** has an abnormal Pap smear. Colposcopic biopsy from the **transformation zone** shows dysplasia through two-thirds of the epithelium, with **cells that have wrinkled nuclei and a clear halo** around them. **HPV-16** is detected.',
     w: {
       'transformation zone': 'The squamocolumnar junction is where metaplastic cells are most vulnerable to HPV; it is the area sampled by the Pap test.',
       'cells that have wrinkled nuclei and a clear halo': 'Koilocytes: raisin-like nuclei with a perinuclear halo are pathognomonic of HPV infection.',
       'HPV-16': 'High-risk HPV (16, 18) makes E6, which inactivates p53, and E7, which inactivates Rb ("6 before 7; P before R").',
+      '28-year-old smoker with many sexual partners': 'Many partners raises HPV exposure; smoking makes progression more likely.',
     },
     x: 'Cervical dysplasia is disordered squamous growth that begins at the basal layer of the transformation zone and extends outward, graded CIN 1–3. It is associated with HPV-16 and HPV-18, whose E6 and E7 products disable p53 and Rb. It may progress slowly to invasive (usually squamous cell) carcinoma. Risk factors: multiple partners, HPV, smoking, early coitarche, DES exposure, immunocompromise.',
     hy: ['Invasive cervical carcinoma can invade laterally and block the ureters → hydronephrosis and renal failure.'],
@@ -143,10 +144,12 @@ export default [
   // ── Vulva ──────────────────────────────────────────────────────────────
   {
     id: 'pr_lichen_sclerosus', name: 'Chronic inflammatory thinning of vulvar skin', chapter: 'pr-vulva', tag: 'Lichen sclerosus',
-    s: 'A 65-year-old has intense vulvar itching and pain on passing urine. There are **thin, porcelain-white plaques** around the vulva and anus in a **figure-of-eight pattern**, with small tears.',
+    s: 'A 65-year-old has **intense vulvar itching and pain on passing urine**. There are **thin, porcelain-white plaques** around the vulva and anus in a **figure-of-eight pattern**, with **small tears**.',
     w: {
       'thin, porcelain-white plaques': 'Chronic inflammation thins the epidermis and replaces the dermis with pale, homogeneous collagen.',
       'figure-of-eight pattern': 'The disease often extends from the vulva around the anus.',
+      'intense vulvar itching and pain on passing urine': 'Thin, inflamed skin itches and splits.',
+      'small tears': 'The thinned skin is fragile and tears easily.',
     },
     x: 'Lichen sclerosus is a chronic, progressive inflammatory disease with porcelain-white plaques that can bleed, erode or ulcerate and may extend to the anus. It is more common before puberty and around or after menopause. It presents with intense itching, dyspareunia, dysuria and painful defecation. Benign, but slightly raises the risk of vulvar squamous cell carcinoma (the non-HPV type).',
     hy: ['Lichen sclerosus: thin white skin, slight SCC risk. Lichen simplex chronicus: thick leathery skin from scratching, no SCC risk.'],
@@ -209,11 +212,13 @@ export default [
   // ── Ovary ──────────────────────────────────────────────────────────────
   {
     id: 'pr_serous', name: 'Malignant tumour of tubal-type surface epithelium', chapter: 'pr-ovary', tag: 'Serous carcinoma',
-    s: 'A 62-year-old woman with a **BRCA1 mutation** has bloating and early fullness. CT shows bilateral ovarian masses, ascites and omental deposits. **CA-125 is very high**, and histology shows papillae with **laminated calcifications**.',
+    s: 'A 62-year-old woman with a **BRCA1 mutation** has **bloating and early fullness**. CT shows bilateral ovarian masses, **ascites and omental deposits**. **CA-125 is very high**, and histology shows papillae with **laminated calcifications**.',
     w: {
       'BRCA1 mutation': 'BRCA1 and BRCA2 (and Lynch syndrome) raise ovarian cancer risk.',
       'CA-125 is very high': 'A marker used to monitor response and relapse; it is not good for screening.',
       'laminated calcifications': 'Psammoma bodies, typical of serous tumours.',
+      'ascites and omental deposits': 'Serous carcinoma spreads over the peritoneum.',
+      'bloating and early fullness': 'Ascites and masses fill the abdomen.',
     },
     x: 'Epithelial tumours are typically serous (lined by fallopian-tube-type epithelium, often bilateral) or mucinous. Serous carcinoma is the most common malignant ovarian tumour. Ovarian tumours present with abdominal distension, bowel obstruction and pleural effusion. Risk rises with age, more lifetime ovulations (early menarche, late menopause, nulliparity), endometriosis and BRCA or Lynch mutations; risk falls with pregnancy, breastfeeding, OCPs and tubal ligation.',
     hy: ['Serous cystadenoma: most common benign ovarian tumour. Serous carcinoma: most common malignant, psammoma bodies.'],
@@ -226,11 +231,13 @@ export default [
   },
   {
     id: 'pr_granulosa', name: 'Oestrogen-secreting granulosa cell tumour', chapter: 'pr-ovary', tag: 'Granulosa cell tumour',
-    s: 'A 55-year-old woman has **postmenopausal bleeding** and breast tenderness. Endometrial biopsy shows hyperplasia. A solid ovarian mass is found; histology shows cells around small pink fluid-filled spaces (**Call-Exner bodies**), and **serum inhibin is high**.',
+    s: 'A 55-year-old woman has **postmenopausal bleeding** and **breast tenderness**. **Endometrial biopsy shows hyperplasia**. A solid ovarian mass is found; histology shows cells around small pink fluid-filled spaces (**Call-Exner bodies**), and **serum inhibin is high**.',
     w: {
       'postmenopausal bleeding': 'The tumour makes oestrogen, which stimulates the endometrium after menopause.',
       'Call-Exner bodies': 'Granulosa cells arranged haphazardly around collections of eosinophilic fluid, resembling primordial follicles.',
       'serum inhibin is high': 'Granulosa cells normally make inhibin; it is the tumour marker.',
+      'breast tenderness': 'The tumour makes oestrogen, which stimulates breast tissue.',
+      'Endometrial biopsy shows hyperplasia': 'Unopposed oestrogen thickens the endometrium.',
     },
     x: 'Granulosa cell tumour is the most common malignant sex cord stromal tumour, mainly in women in their 50s. It often makes oestrogen and/or progesterone, causing postmenopausal bleeding, endometrial hyperplasia, breast tenderness, and precocious puberty in girls. Histology: Call-Exner bodies; marker: inhibin.',
     hy: ['Sex cord stromal: fibroma (Meigs), thecoma (oestrogen), Sertoli-Leydig (androgen), granulosa (oestrogen, inhibin, Call-Exner).'],
@@ -448,10 +455,11 @@ export default [
   },
   {
     id: 'pr_gyneco', name: 'Oestrogen excess relative to androgen in males', chapter: 'pr-breast', tag: 'Gynaecomastia',
-    s: 'A 58-year-old man with **alcoholic cirrhosis** who takes **spironolactone** for ascites has tender enlargement of both breasts. There is a rubbery disc of tissue under each areola.',
+    s: 'A 58-year-old man with **alcoholic cirrhosis** who takes **spironolactone** for ascites has tender enlargement of both breasts. **There is a rubbery disc of tissue under each areola**.',
     w: {
       'alcoholic cirrhosis': 'The damaged liver clears oestrogen poorly and makes more sex hormone-binding globulin, which binds testosterone more than oestrogen.',
       'spironolactone': 'It blocks androgen receptors and reduces testosterone synthesis.',
+      'There is a rubbery disc of tissue under each areola': 'True gynaecomastia is glandular tissue, not fat.',
     },
     x: 'Gynaecomastia is breast enlargement in males from increased oestrogen activity relative to androgen. It is physiological in newborns, at puberty and in older men, but may persist after puberty. Other causes: cirrhosis, hypogonadism (eg, Klinefelter), testicular tumours (Leydig cell, choriocarcinoma), drugs (spironolactone) and anabolic steroids.',
     hy: ['In males, more SHBG lowers free testosterone → gynaecomastia.'],
@@ -466,11 +474,13 @@ export default [
   // ── Testicular tumours ─────────────────────────────────────────────────
   {
     id: 'pr_seminoma', name: 'Germ cell tumour of uniform "fried egg" cells', chapter: 'pr-testis', tag: 'Seminoma',
-    s: 'A 32-year-old who had an **undescended testis** as a child has a **painless, uniformly enlarged testis** that does not transilluminate. **PLAP is raised**; AFP is normal. Histology shows large cells with watery cytoplasm in lobules.',
+    s: 'A 32-year-old who had an **undescended testis** as a child has a **painless, uniformly enlarged testis** that does not transilluminate. **PLAP is raised**; **AFP is normal**. Histology shows **large cells with watery cytoplasm in lobules**.',
     w: {
       'undescended testis': 'Cryptorchidism raises the risk of germ cell tumours.',
       'painless, uniformly enlarged testis': 'A homogeneous tumour that replaces the testis.',
       'PLAP is raised': 'Placental alkaline phosphatase is the seminoma marker; hCG may be mildly raised, but AFP is never raised in a pure seminoma.',
+      'AFP is normal': 'Pure seminoma does not make AFP; a raised AFP means non-seminomatous elements.',
+      'large cells with watery cytoplasm in lobules': 'Seminoma cells are large with clear cytoplasm and are separated by fibrous strands.',
     },
     x: 'Seminoma is the most common testicular tumour: a malignant, painless, homogeneous enlargement, analogous to ovarian dysgerminoma, not seen in infancy. Large cells with watery cytoplasm ("fried egg"); raised PLAP. It is highly radiosensitive, metastasises late and has an excellent prognosis. Testicular masses are not biopsied but removed by radical orchiectomy.',
     hy: ['Testicular germ cell tumour risk factors: cryptorchidism, Klinefelter syndrome.'],

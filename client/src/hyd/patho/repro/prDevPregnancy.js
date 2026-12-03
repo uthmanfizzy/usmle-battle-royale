@@ -61,10 +61,11 @@ export default [
   },
   {
     id: 'pr_mis', name: 'Absent Müllerian-inhibiting substance', chapter: 'pr-dsd', tag: 'Persistent Müllerian duct (46,XY)',
-    s: 'A 2-year-old boy with normal male external genitalia has surgery for an undescended testis. The surgeon finds a **uterus and fallopian tubes** beside the testis. Karyotype is 46,XY and testosterone is normal for age; **anti-Müllerian hormone is undetectable**.',
+    s: 'A 2-year-old boy with normal male external genitalia has surgery for an undescended testis. The surgeon finds a **uterus and fallopian tubes** beside the testis. Karyotype is 46,XY and **testosterone is normal for age**; **anti-Müllerian hormone is undetectable**.',
     w: {
       'uterus and fallopian tubes': 'Without Müllerian-inhibiting substance, the paramesonephric ducts develop as they would in a female.',
       'anti-Müllerian hormone is undetectable': 'Sertoli cells normally secrete it to make the Müllerian ducts regress; Leydig cells make testosterone separately, so male structures still form.',
+      'testosterone is normal for age': 'Testosterone is normal, so the external genitalia are male; only AMH is missing.',
     },
     x: 'In the testes, Leydig cells drive male internal and external development with testosterone (and DHT), and Sertoli cells shut down female internal development with Müllerian-inhibiting substance. In an XY individual who lacks Sertoli cells or MIS, both male and female internal genitalia develop, with male external genitalia.',
     hy: ['Leydig leads to male (internal and external); Sertoli shuts down female (internal).'],
@@ -77,13 +78,14 @@ export default [
   },
   {
     id: 'pr_mullerian', name: 'Failure of Müllerian duct development', chapter: 'pr-dsd', tag: 'Müllerian agenesis (MRKH)',
-    s: 'A 17-year-old with normal breasts and **normal pubic hair** has never had a period. The vagina ends in a **short blind pouch**, and imaging shows **no uterus** but **normal ovaries** and a **single kidney**. Karyotype is 46,XX.',
+    s: 'A 17-year-old with normal breasts and **normal pubic hair** has never had a period. The vagina ends in a **short blind pouch**, and imaging shows **no uterus** but **normal ovaries** and a **single kidney**. **Karyotype is 46,XX**.',
     w: {
       'normal pubic hair': 'Androgen action is normal, unlike androgen insensitivity.',
       'short blind pouch': 'The upper vagina comes from the Müllerian ducts; only the lower part, from the urogenital sinus, forms.',
       'no uterus': 'The paramesonephric ducts failed to develop.',
       'normal ovaries': 'Ovaries come from the gonadal ridge, not the Müllerian ducts, so they make oestrogen and secondary sex characteristics are normal.',
       'single kidney': 'Urinary tract anomalies (eg, renal agenesis) are associated.',
+      'Karyotype is 46,XX': 'Normal female karyotype with working ovaries, so only the Müllerian ducts failed.',
     },
     x: 'Müllerian agenesis (Mayer-Rokitansky-Küster-Hauser syndrome) causes primary amenorrhoea with an absent uterus and a blind vaginal pouch, but normal female external genitalia and secondary sexual characteristics (functional ovaries). It is associated with urinary tract anomalies.',
     hy: ['Paramesonephric (Müllerian) ducts → fallopian tubes, uterus, upper vagina. Mesonephric (Wolffian) ducts → seminal vesicles, epididymis, ejaculatory duct, ductus deferens.'],
@@ -96,11 +98,13 @@ export default [
   },
   {
     id: 'pr_klinefelter', name: 'Seminiferous tubule dysgenesis and Leydig failure (47,XXY)', chapter: 'pr-dsd', tag: 'Klinefelter syndrome',
-    s: 'A tall 28-year-old man is seen for infertility. He has **small, firm testes**, gynaecomastia and sparse body hair. Semen shows no sperm. **FSH and LH are high, testosterone low**, and his cells contain a **Barr body**.',
+    s: 'A tall 28-year-old man is seen for infertility. He has **small, firm testes**, **gynaecomastia and sparse body hair**. **Semen shows no sperm**. **FSH and LH are high, testosterone low**, and his cells contain a **Barr body**.',
     w: {
       'small, firm testes': 'Seminiferous tubules are hyalinised and fibrotic, so there is no sperm production.',
       'FSH and LH are high, testosterone low': 'Damaged Sertoli cells make less inhibin B, so FSH rises; failing Leydig cells make less testosterone, so LH rises.',
       'Barr body': 'An extra, inactivated X chromosome (47,XXY), usually from meiotic nondisjunction.',
+      'gynaecomastia and sparse body hair': 'Low testosterone with relatively high oestrogen causes breast growth and little body hair.',
+      'Semen shows no sperm': 'The seminiferous tubules are scarred, so no sperm are made.',
     },
     x: 'Klinefelter syndrome (47,XXY) is dysgenesis of the seminiferous tubules (↓ inhibin B → ↑ FSH) plus abnormal Leydig cell function (↓ testosterone → ↑ LH). Findings: small, firm testes, infertility, tall eunuchoid build, gynaecomastia, female hair distribution, possible developmental delay and a higher risk of breast cancer. A common cause of hypogonadism in an infertility workup.',
     hy: ['Low testosterone + high LH = primary (hypergonadotropic) hypogonadism; low testosterone + low LH = secondary (hypogonadotropic).'],
@@ -186,11 +190,12 @@ export default [
   },
   {
     id: 'pr_poi', name: 'Premature depletion of ovarian follicles', chapter: 'pr-cycle', tag: 'Primary ovarian insufficiency',
-    s: 'A 34-year-old who had normal periods now has hot flushes, night sweats and no periods for 6 months. **FSH is 85 IU/L** and **oestradiol is low**. Her brother has fragile X syndrome, and she carries a **premutation**.',
+    s: 'A 34-year-old who had normal periods now has **hot flushes, night sweats and no periods for 6 months**. **FSH is 85 IU/L** and **oestradiol is low**. Her brother has fragile X syndrome, and she carries a **premutation**.',
     w: {
       'FSH is 85 IU/L': 'With no follicles making oestrogen and inhibin, the pituitary loses negative feedback and FSH rises sharply.',
       'oestradiol is low': 'Follicles have undergone early atresia.',
       'premutation': 'An FMR1 premutation (50–200 CGG repeats) is linked to primary ovarian insufficiency.',
+      'hot flushes, night sweats and no periods for 6 months': 'Low oestrogen causes vasomotor symptoms and stops periods.',
     },
     x: 'Primary ovarian insufficiency (premature ovarian failure) is early atresia of ovarian follicles before age 40. It is most often idiopathic, but associated with chromosomal abnormalities (Turner syndrome, fragile X premutation), autoimmunity, chemotherapy and radiotherapy; karyotype screening is needed. Patients present with menopausal symptoms, low oestrogen and high LH and FSH.',
     hy: ['Very high FSH is specific for menopause or ovarian failure (loss of negative feedback). Menopause: average age 51; hot flushes, vaginal atrophy, osteoporosis, coronary artery disease, sleep disturbance.'],
@@ -203,10 +208,12 @@ export default [
   },
   {
     id: 'pr_central_pp', name: 'Early activation of hypothalamic GnRH', chapter: 'pr-cycle', tag: 'Central precocious puberty',
-    s: 'A 6-year-old girl has breast development, pubic hair and a growth spurt; her **bone age is advanced**. Basal LH is pubertal, and **LH rises sharply after a GnRH analogue**. MRI of the brain is normal.',
+    s: 'A 6-year-old girl has breast development, pubic hair and a growth spurt; her **bone age is advanced**. **Basal LH is pubertal**, and **LH rises sharply after a GnRH analogue**. **MRI of the brain is normal**.',
     w: {
       'bone age is advanced': 'Sex steroids speed up growth but also fuse the growth plates early, so adult height is reduced.',
       'LH rises sharply after a GnRH analogue': 'The pituitary has been "primed" by early GnRH pulses, proving the axis is switched on from the top.',
+      'MRI of the brain is normal': 'Most central precocious puberty in girls has no cause found.',
+      'Basal LH is pubertal': 'The hypothalamic-pituitary axis has switched on early.',
     },
     x: 'Precocious puberty is secondary sexual development before 8 in girls or 9 in boys. Central precocious puberty (raised GnRH) is most often idiopathic (early activation of the axis) or due to CNS tumours. Peripheral precocious puberty is GnRH-independent: CAH, oestrogen-secreting ovarian tumours (granulosa cell), Leydig cell tumours, McCune-Albright syndrome. Central causes are treated with continuous GnRH agonist, which desensitises the receptors.',
     hy: ['Continuous GnRH (eg, leuprolide) suppresses the axis; pulsatile GnRH stimulates it.'],
@@ -219,10 +226,11 @@ export default [
   },
   {
     id: 'pr_peripheral_pp', name: 'GnRH-independent sex steroid excess', chapter: 'pr-cycle', tag: 'Peripheral precocious puberty',
-    s: 'A 7-year-old boy has pubic hair, acne and an enlarged penis, but his **testes are still small**. Testosterone is high and **LH is suppressed**. 17-hydroxyprogesterone is very high.',
+    s: 'A 7-year-old boy has **pubic hair, acne and an enlarged penis**, but his **testes are still small**. Testosterone is high and **LH is suppressed**. 17-hydroxyprogesterone is very high.',
     w: {
       'testes are still small': 'The testes are not being stimulated by LH and FSH; the androgen is coming from elsewhere (here the adrenals).',
       'LH is suppressed': 'High sex steroids made independently of GnRH switch off the pituitary.',
+      'pubic hair, acne and an enlarged penis': 'Androgens from the adrenal cause virilisation.',
     },
     x: 'Peripheral (GnRH-independent) precocious puberty comes from increased sex hormone production or exposure: congenital adrenal hyperplasia (here, high 17-hydroxyprogesterone from 21-hydroxylase deficiency), oestrogen-secreting ovarian tumours, Leydig cell tumours, McCune-Albright syndrome or exogenous steroids. LH and FSH are low.',
     hy: ['Precocious puberty with small testes in a boy = adrenal or exogenous androgen; with one enlarged testis = Leydig cell tumour.'],
@@ -235,11 +243,13 @@ export default [
   },
   {
     id: 'pr_anabolic', name: 'Exogenous androgens suppressing the gonadal axis', chapter: 'pr-cycle', tag: 'Anabolic-androgenic steroid use',
-    s: 'A 26-year-old bodybuilder has **small testes**, a low sperm count, gynaecomastia, acne and a **haematocrit of 56%**. **LH and FSH are very low**, while his serum testosterone is high.',
+    s: 'A 26-year-old bodybuilder has **small testes**, **a low sperm count**, **gynaecomastia, acne** and a **haematocrit of 56%**. **LH and FSH are very low**, while his serum testosterone is high.',
     w: {
       'small testes': 'High circulating androgen switches off LH and FSH, so testicular testosterone (needed for sperm production) falls and the testes shrink.',
       'haematocrit of 56%': 'Androgens stimulate red cell production (erythrocytosis), raising the risk of clots.',
       'LH and FSH are very low': 'Negative feedback from the injected steroid suppresses the hypothalamus and pituitary.',
+      'gynaecomastia, acne': 'Extra androgen is converted to oestrogen (gynaecomastia) and stimulates skin oil glands (acne).',
+      'a low sperm count': 'Without FSH and LH, the testes stop making sperm.',
     },
     x: 'Anabolic-androgenic steroid use increases fat-free mass, strength and performance. In males it causes behaviour change (aggression), acne, gynaecomastia (aromatisation to oestrogen), erythrocytosis and small testes with azoospermia from suppression of the hypothalamic–pituitary–gonadal axis. Females may be virilised.',
     hy: ['High testosterone + low LH: exogenous androgens or a testosterone-secreting tumour.'],
@@ -254,11 +264,12 @@ export default [
   // ── Placenta and delivery ──────────────────────────────────────────────
   {
     id: 'pr_accreta', name: 'Trophoblast invading myometrium without decidua', chapter: 'pr-placenta', tag: 'Placenta accreta spectrum',
-    s: 'A woman with **two previous caesarean sections** delivers vaginally, but the placenta **will not separate** and comes out in pieces with **torrential bleeding**. She also had blood in her urine late in pregnancy.',
+    s: 'A woman with **two previous caesarean sections** delivers vaginally, but the placenta **will not separate** and comes out in pieces with **torrential bleeding**. **She also had blood in her urine late in pregnancy**.',
     w: {
       'two previous caesarean sections': 'Uterine scars prevent normal decidua forming, so trophoblast is not held back from the muscle.',
       'will not separate': 'The placenta is attached directly to (accreta), into (increta) or through (percreta) the myometrium.',
       'torrential bleeding': 'Trying to remove an invasive placenta tears the uterine wall and vessels.',
+      'She also had blood in her urine late in pregnancy': 'The placenta can grow through the uterus into the bladder (percreta).',
     },
     x: 'Placenta accreta spectrum is abnormal invasion of trophoblast into the uterine wall. Risk factors: prior caesarean or other uterine surgery, placenta previa, older maternal age, multiparity. Accreta attaches to myometrium (most common), increta partly invades it, percreta perforates through the serosa into nearby organs (eg, bladder, causing haematuria). It presents with failure of placental separation and severe postpartum haemorrhage; treatment is usually hysterectomy.',
     hy: ['Accreta = attaches; increta = into; percreta = perforates.'],
@@ -305,12 +316,14 @@ export default [
   },
   {
     id: 'pr_abruption', name: 'Premature separation of the placenta', chapter: 'pr-placenta', tag: 'Placental abruption',
-    s: 'At 34 weeks, a woman with **severe hypertension** who used **cocaine** hours earlier has **sudden painful bleeding** and a hard, tender uterus. Her fibrinogen is falling and she is oozing from IV sites; there are signs of **fetal distress**.',
+    s: 'At 34 weeks, a woman with **severe hypertension** who used **cocaine** hours earlier has **sudden painful bleeding** and **a hard, tender uterus**. **Her fibrinogen is falling and she is oozing from IV sites**; there are signs of **fetal distress**.',
     w: {
       'severe hypertension': 'Hypertension and preeclampsia damage the vessels at the placental bed.',
       'cocaine': 'Intense vasoconstriction can shear the placenta off the wall.',
       'sudden painful bleeding': 'Blood collects behind the separating placenta and irritates the uterus.',
       'fetal distress': 'Separation removes the surface for gas exchange.',
+      'a hard, tender uterus': 'Blood collects behind the placenta and irritates the uterus.',
+      'Her fibrinogen is falling and she is oozing from IV sites': 'Tissue factor from the placenta triggers DIC.',
     },
     x: 'Placental abruption is premature separation of the placenta from the uterus before delivery. Risk factors: maternal hypertension, preeclampsia, smoking, cocaine use and abdominal trauma. It presents with abrupt, painful third-trimester bleeding and can cause maternal hypovolaemic shock, DIC (tissue factor released from the injured placenta) and fetal hypoxia.',
     hy: ['Abruption: painful bleeding, risk of DIC.'],
@@ -425,11 +438,13 @@ export default [
   },
   {
     id: 'pr_rupture', name: 'Full-thickness tear through a uterine scar', chapter: 'pr-maternal', tag: 'Uterine rupture',
-    s: 'During labour, a woman with a **previous caesarean** has sudden severe abdominal pain and vaginal bleeding. The fetal heart rate drops, the **presenting part moves back up**, and **fetal parts can be felt easily** through the abdominal wall.',
+    s: 'During labour, a woman with a **previous caesarean** has **sudden severe abdominal pain and vaginal bleeding**. **The fetal heart rate drops**, the **presenting part moves back up**, and **fetal parts can be felt easily** through the abdominal wall.',
     w: {
       'previous caesarean': 'The scar is the weakest point and gives way under contractions in a later labour.',
       'presenting part moves back up': 'Loss of fetal station as the fetus leaves the uterus.',
       'fetal parts can be felt easily': 'The fetus is now in the abdominal cavity, covered only by the abdominal wall.',
+      'sudden severe abdominal pain and vaginal bleeding': 'The uterine wall tears, usually at the old scar.',
+      'The fetal heart rate drops': 'Blood supply to the baby is lost.',
     },
     x: 'Uterine rupture is a full-thickness tear of the uterine wall. Risk factors: prior caesarean (usually during labour in a later pregnancy) and abdominal trauma. It presents with painful bleeding, fetal heart rate abnormalities, easily palpable fetal parts and loss of fetal station; it may be life-threatening for mother and fetus.',
     hy: ['Uterine rupture: loss of fetal station and easily felt fetal parts.'],
@@ -462,11 +477,12 @@ export default [
   },
   {
     id: 'pr_partial_mole', name: 'Diandric triploidy', chapter: 'pr-gtd', tag: 'Partial hydatidiform mole',
-    s: 'A woman has bleeding at 14 weeks. Ultrasound shows a **growth-restricted fetus** with a cystic placenta. hCG is only mildly raised, uterine size matches dates, and the villi **stain positive for p57**. Karyotype is **69,XXY**.',
+    s: 'A woman has bleeding at 14 weeks. Ultrasound shows a **growth-restricted fetus** with a cystic placenta. **hCG is only mildly raised, uterine size matches dates**, and the villi **stain positive for p57**. Karyotype is **69,XXY**.',
     w: {
       'growth-restricted fetus': 'Maternal genes are present, so fetal parts form ("partial = fetal parts").',
       'stain positive for p57': 'The maternally expressed gene is present.',
       '69,XXY': 'Two sperm fertilise one egg, giving three sets of chromosomes.',
+      'hCG is only mildly raised, uterine size matches dates': 'Partial moles grow less than complete moles.',
     },
     x: 'A partial mole is triploid (69,XXX, 69,XXY or 69,XYY) from two sperm and one egg. Only some villi are hydropic with focal trophoblastic proliferation; fetal parts are present, p57 is positive, uterine size is normal and hCG only modestly raised. Risk of invasive mole is under 5%; choriocarcinoma is rare.',
     hy: ['Partial mole: Partial is P57 Positive.'],
@@ -479,12 +495,14 @@ export default [
   },
   {
     id: 'pr_chorio', name: 'Malignant trophoblast without villi', chapter: 'pr-gtd', tag: 'Choriocarcinoma',
-    s: 'Four months after evacuation of a molar pregnancy, a woman has irregular bleeding, **coughing up blood** and a **rising hCG**. Chest X-ray shows **multiple round "cannonball" nodules**. Biopsy shows sheets of cytotrophoblast and syncytiotrophoblast with **no chorionic villi**.',
+    s: '**Four months after evacuation of a molar pregnancy**, a woman has **irregular bleeding**, **coughing up blood** and a **rising hCG**. Chest X-ray shows **multiple round "cannonball" nodules**. Biopsy shows sheets of cytotrophoblast and syncytiotrophoblast with **no chorionic villi**.',
     w: {
       'coughing up blood': 'Trophoblast invades vessels and spreads through the blood to the lungs.',
       'rising hCG': 'Syncytiotrophoblast makes hCG, so it tracks tumour activity.',
       'multiple round "cannonball" nodules': 'Haematogenous lung metastases.',
       'no chorionic villi': 'This separates choriocarcinoma from a mole or invasive mole, which keep villi.',
+      'Four months after evacuation of a molar pregnancy': 'Choriocarcinoma can follow a molar pregnancy.',
+      'irregular bleeding': 'The tumour invades the uterine wall.',
     },
     x: 'Choriocarcinoma is a rare malignancy of trophoblastic tissue (cytotrophoblast, syncytiotrophoblast) without chorionic villi. It most often follows an abnormal pregnancy (mole, abortion) but can arise in the gonads. It presents with abnormal bleeding, hCG effects, dyspnoea and haemoptysis from lung metastases. It is highly responsive to methotrexate.',
     hy: ['Choriocarcinoma: high hCG, no villi, cannonball lung metastases; treat with methotrexate.'],
@@ -497,10 +515,12 @@ export default [
   },
   {
     id: 'pr_hcg_tsh', name: 'hCG stimulating the TSH receptor', chapter: 'pr-gtd', tag: 'Hyperthyroidism in molar pregnancy',
-    s: 'A woman with a complete mole has tremor, palpitations and weight loss. **Free T4 is high and TSH suppressed**, with no goitre or eye signs. Her **hCG is extremely high**, and the symptoms resolve once the mole is evacuated.',
+    s: 'A woman with a complete mole has **tremor, palpitations and weight loss**. **Free T4 is high and TSH suppressed**, **with no goitre or eye signs**. Her **hCG is extremely high**, and the symptoms resolve once the mole is evacuated.',
     w: {
       'Free T4 is high and TSH suppressed': 'The thyroid is being stimulated by something other than TSH, and the extra hormone switches TSH off.',
       'hCG is extremely high': 'hCG shares its α-subunit with TSH, LH and FSH, and its β-subunit is similar enough to TSH that very high levels activate the TSH receptor.',
+      'tremor, palpitations and weight loss': 'Excess thyroid hormone speeds metabolism.',
+      'with no goitre or eye signs': 'No eye signs makes Graves disease unlikely.',
     },
     x: 'hCG, made by syncytiotrophoblast, maintains the corpus luteum in the first trimester. It shares an α-subunit with TSH, LH and FSH; at high levels (normal peak at 8–10 weeks, multiple pregnancy, molar pregnancy, choriocarcinoma) it has TSH-like effects: raised T4 and T3 and suppressed TSH. Very high hCG is also linked with hyperemesis gravidarum and theca lutein cysts.',
     hy: ['hCG-mediated effects: hyperthyroidism, theca lutein cysts, hyperemesis gravidarum, early preeclampsia (molar pregnancy).'],

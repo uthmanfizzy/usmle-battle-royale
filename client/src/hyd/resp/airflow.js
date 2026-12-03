@@ -115,11 +115,13 @@ export default [
   },
   {
     id: 'rs_ohs', name: 'Obesity hypoventilation syndrome', chapter: 'gas', tag: 'Pickwickian syndrome',
-    s: 'A 45-year-old woman with a **BMI of 48** is sleepy all day. An awake blood gas shows **PaCO2 of 54 and PaO2 of 62**, with a raised bicarbonate. There is no lung disease, and she has **ankle oedema and a loud P2**.',
+    s: 'A 45-year-old woman with a **BMI of 48** **is sleepy all day**. An awake blood gas shows **PaCO2 of 54 and PaO2 of 62**, **with a raised bicarbonate**. There is no lung disease, and she has **ankle oedema and a loud P2**.',
     w: {
       'BMI of 48': 'A heavy chest wall and abdomen make breathing hard work, so she breathes too little.',
       'PaCO2 of 54 and PaO2 of 62': 'Too little ventilation lets CO2 build up and oxygen fall, even while awake.',
       'ankle oedema and a loud P2': 'Chronic hypoxia constricts the pulmonary arteries, causing pulmonary hypertension and right heart strain.',
+      'is sleepy all day': 'High CO2 and poor sleep cause daytime sleepiness.',
+      'with a raised bicarbonate': 'The kidneys keep bicarbonate to compensate for chronic CO2 retention.',
     },
     x: 'Obesity hypoventilation syndrome (Pickwickian syndrome) is hypoventilation caused by obesity (BMI 30 or more), with CO2 retention while awake. PaO2 falls and PaCO2 rises further during sleep. It can lead to pulmonary hypertension and cor pulmonale. Treatment is weight loss and positive airway pressure.',
     hy: ['Obesity hypoventilation (Pickwickian) syndrome: BMI 30 or more causes hypoventilation with raised PaCO2 while awake; treat with weight loss and positive airway pressure.'],
@@ -206,11 +208,12 @@ export default [
   },
   {
     id: 'rs_aerd', name: 'Aspirin-exacerbated respiratory disease', chapter: 'obst', tag: 'Samter triad',
-    s: 'A 40-year-old woman with **asthma** and **nasal polyps** has a severe attack of wheeze **an hour after taking ibuprofen** for a headache. She has had a similar reaction to aspirin.',
+    s: 'A 40-year-old woman with **asthma** and **nasal polyps** has a severe attack of wheeze **an hour after taking ibuprofen** for a headache. **She has had a similar reaction to aspirin**.',
     w: {
       'asthma': 'This is one part of the triad.',
       'nasal polyps': 'Chronic rhinosinusitis with polyps is the second part of the triad.',
       'an hour after taking ibuprofen': 'Blocking COX shunts arachidonic acid into the 5-lipoxygenase pathway, so leukotrienes surge and constrict the airways.',
+      'She has had a similar reaction to aspirin': 'COX inhibitors push arachidonic acid towards leukotrienes, which cause bronchospasm.',
     },
     x: 'Aspirin- or NSAID-exacerbated respiratory disease (Samter triad) is asthma, nasal polyps and COX-inhibitor sensitivity. Inhibiting COX pushes arachidonic acid toward leukotriene production, causing bronchoconstriction. Antileukotrienes such as montelukast are especially useful.',
     hy: ['Aspirin-exacerbated respiratory disease (Samter triad): asthma, nasal polyps and COX-inhibitor sensitivity from leukotriene overproduction; antileukotrienes help.'],

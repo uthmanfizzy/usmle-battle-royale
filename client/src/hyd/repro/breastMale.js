@@ -293,10 +293,12 @@ export default [
   },
   {
     id: 'rp_cryptorchidism', name: 'Cryptorchidism', chapter: 'male', tag: 'Undescended testis',
-    s: 'A **premature** baby boy\'s **left scrotum is empty**, and the testis can be felt in the inguinal canal. At 1 year it has still not come down.',
+    s: 'A **premature** baby boy\'s **left scrotum is empty**, and **the testis can be felt in the inguinal canal**. **At 1 year it has still not come down**.',
     w: {
       'premature': 'Testes descend late in pregnancy, so premature boys are more often affected.',
       'left scrotum is empty': 'The testis has stopped somewhere along its path down from the abdomen.',
+      'the testis can be felt in the inguinal canal': 'The testis stopped on its normal path down.',
+      'At 1 year it has still not come down': 'Most undescended testes come down in the first months; after that surgery is needed.',
     },
     x: 'Cryptorchidism is a testis that has not descended into the scrotum. Sperm develop best below body temperature, so an undescended testis makes fewer sperm, though Leydig cells still make testosterone. It raises the risk of germ cell tumours.',
     hy: ['Cryptorchidism raises the risk of infertility and germ cell tumours; orchiopexy before 2 years; testosterone is normal if unilateral, with low inhibin and high FSH.'],
@@ -428,11 +430,12 @@ export default [
   },
   {
     id: 'rp_leydig', name: 'Leydig cell tumor', chapter: 'male', tag: 'Hormone-making sex cord stromal tumour',
-    s: 'A 7-year-old boy has **early puberty** with pubic hair and a deep voice, and a testicular mass. The tumour is **golden-brown**, and its cells contain **rod-shaped pink crystals**.',
+    s: 'A 7-year-old boy has **early puberty** with pubic hair and a deep voice, and **a testicular mass**. The tumour is **golden-brown**, and its cells contain **rod-shaped pink crystals**.',
     w: {
       'early puberty': 'The tumour makes androgens, causing precocious puberty in boys (or breast enlargement in men if it makes oestrogen).',
       'golden-brown': 'The cells are rich in lipid used to make steroid hormones.',
       'rod-shaped pink crystals': 'These are Reinke crystals, typical of Leydig cells.',
+      'a testicular mass': 'Leydig cell tumours make testosterone, causing early puberty.',
     },
     x: 'A Leydig cell tumour is a usually benign sex cord stromal tumour of the testis. It makes androgens or oestrogens, causing early puberty in boys or gynaecomastia in men. It is golden-brown and contains Reinke crystals.',
     hy: ['Leydig cell tumour: golden-brown with Reinke crystals, mostly benign, makes androgens or oestrogens (precocious puberty, gynaecomastia).'],

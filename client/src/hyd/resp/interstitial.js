@@ -79,11 +79,13 @@ export default [
   },
   {
     id: 'rs_berylliosis', name: 'Berylliosis', chapter: 'restr', tag: 'Granulomatous, upper lobes',
-    s: 'A 48-year-old engineer who **machines alloys for aerospace parts** has a dry cough and breathlessness. CT shows **upper lobe** nodules and hilar nodes. Biopsy shows **non-caseating granulomas**, and his lymphocytes proliferate when exposed to the metal in the lab.',
+    s: 'A 48-year-old engineer who **machines alloys for aerospace parts** has **a dry cough and breathlessness**. CT shows **upper lobe** nodules and hilar nodes. Biopsy shows **non-caseating granulomas**, and **his lymphocytes proliferate when exposed to the metal in the lab**.',
     w: {
       'machines alloys for aerospace parts': 'Beryllium is used in aerospace and manufacturing; inhaled dust sensitises T cells.',
       'upper lobe': 'Like silica and coal, this dust from the earth affects the roof of the lung.',
       'non-caseating granulomas': 'A type IV hypersensitivity reaction to the metal forms granulomas identical to sarcoidosis.',
+      'his lymphocytes proliferate when exposed to the metal in the lab': 'The beryllium lymphocyte proliferation test shows a T cell immune response to beryllium.',
+      'a dry cough and breathlessness': 'Granulomas scar the lungs, causing a restrictive disease.',
     },
     x: 'Berylliosis follows exposure to beryllium in aerospace and manufacturing. It causes non-caseating granulomas in the upper lobes, so it can respond to glucocorticoids. It raises the risk of cancer and cor pulmonale. It looks like sarcoidosis, so the occupational history is key.',
     hy: ['Berylliosis: beryllium in aerospace and manufacturing; non-caseating granulomas in the upper lobes (sometimes steroid-responsive); increased cancer and cor pulmonale risk.'],

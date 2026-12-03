@@ -290,11 +290,12 @@ export default [
   // ── Type I & II hypersensitivity ──────────────────────────────────────
   {
     id: 'pi_anaph', name: 'Allergen cross-linking IgE on sensitised mast cells', chapter: 'pi-type12', tag: 'Anaphylaxis (type I)',
-    s: 'A 30-year-old who **was stung by a bee last summer** is stung again. Within **minutes** he has hives, wheezing, a swollen throat and a blood pressure of 70/40. **Serum tryptase is raised**.',
+    s: 'A 30-year-old who **was stung by a bee last summer** is stung again. Within **minutes** he has **hives, wheezing, a swollen throat and a blood pressure of 70/40**. **Serum tryptase is raised**.',
     w: {
       'was stung by a bee last summer': 'The first exposure made IgE (via Th2 help, IL-4, IL-13), which coats mast cells and basophils by binding their Fc receptors.',
       'minutes': 'Preformed mediators are released immediately when allergen cross-links the bound IgE: "First and Fast".',
       'Serum tryptase is raised': 'Tryptase is released from mast cell granules, a marker of mast cell activation.',
+      'hives, wheezing, a swollen throat and a blood pressure of 70/40': 'Mast cells release histamine, which causes vasodilation, leaky vessels and bronchospasm.',
     },
     x: 'Type I hypersensitivity has two phases: immediate degranulation of histamine, tryptase and leukotrienes within minutes, and a late phase hours later as chemokines bring eosinophils and other cells. Examples: anaphylaxis (food, drug, insect), allergic asthma. Tests: skin or blood IgE tests.',
     hy: ['Type I = IgE on mast cells; the only type that needs prior sensitisation with IgE.', 'Tryptase marks mast cell activation.'],
@@ -431,11 +432,12 @@ export default [
   // ── Type III & IV hypersensitivity ────────────────────────────────────
   {
     id: 'pi_serumsick', name: 'Antibodies to a foreign protein forming circulating immune complexes', chapter: 'pi-type34', tag: 'Serum sickness',
-    s: 'A man received **horse-derived antivenom** after a snakebite. **Ten days later** he has fever, an itchy rash, joint pains, swollen nodes and protein in his urine. **C3 and C4 are low**.',
+    s: 'A man received **horse-derived antivenom** after a snakebite. **Ten days later** he has **fever, an itchy rash, joint pains, swollen nodes and protein in his urine**. **C3 and C4 are low**.',
     w: {
       'horse-derived antivenom': 'Foreign proteins (antisera, chimeric monoclonal antibodies) are seen as antigens.',
       'Ten days later': 'It takes 1–2 weeks to make enough antibodies; when they meet the still-circulating antigen, complexes form.',
       'C3 and C4 are low': 'Immune complexes deposited in vessels, joints and kidneys activate complement and use it up.',
+      'fever, an itchy rash, joint pains, swollen nodes and protein in his urine': 'Immune complexes deposit in skin, joints and kidneys and activate complement.',
     },
     x: 'Type III hypersensitivity is antigen–antibody (mostly IgG) complexes that deposit in tissues, activate complement and attract neutrophils, whose enzymes damage the tissue. Serum sickness is the prototype: fever, urticaria, arthralgia, proteinuria and lymphadenopathy 1–2 weeks after exposure. Drugs (penicillin, monoclonal antibodies) and infections (hepatitis B) cause serum sickness-like reactions.',
     hy: ['Type III: SLE, reactive arthritis, polyarteritis nodosa, poststreptococcal GN, IgA vasculitis.'],

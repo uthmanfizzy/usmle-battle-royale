@@ -249,10 +249,11 @@ export default [
   },
   {
     id: 'rp_teratoma', name: 'Mature cystic teratoma', chapter: 'ovary', tag: 'Benign germ cell tumour (dermoid cyst)',
-    s: 'A 25-year-old woman has sudden pelvic pain from a twisted ovary. The removed ovarian cyst contains **hair, greasy sebum and a tooth**. A small part of it is made of **thyroid tissue**.',
+    s: 'A 25-year-old woman has **sudden pelvic pain from a twisted ovary**. The removed ovarian cyst contains **hair, greasy sebum and a tooth**. A small part of it is made of **thyroid tissue**.',
     w: {
       'hair, greasy sebum and a tooth': 'This germ cell tumour makes tissue from all three germ layers, including skin structures and teeth.',
       'thyroid tissue': 'When thyroid tissue dominates (struma ovarii), it can make thyroid hormone and cause hyperthyroidism.',
+      'sudden pelvic pain from a twisted ovary': 'A heavy cyst can twist the ovary on its blood supply (torsion).',
     },
     x: 'A mature cystic teratoma (dermoid cyst) is a benign germ cell tumour that contains tissues from all three germ layers, such as skin, hair, teeth and fat. It is the most common ovarian tumour in young women. It can twist the ovary or, rarely, turn into squamous cell carcinoma.',
     hy: ['Mature cystic teratoma (dermoid) is the most common ovarian tumour in young women; struma ovarii (thyroid tissue) can cause hyperthyroidism; immature teratoma (neural tissue) is malignant.'],
@@ -281,11 +282,13 @@ export default [
   },
   {
     id: 'rp_serous_ca', name: 'Serous carcinoma of the ovary', chapter: 'ovary', tag: 'Most common malignant ovarian tumour',
-    s: 'A 66-year-old woman with a **BRCA1 mutation** has bloating, early fullness and ascites. She has bilateral ovarian masses with **tiny round calcified bodies** on histology, and **CA-125 is high**.',
+    s: 'A 66-year-old woman with a **BRCA1 mutation** has **bloating, early fullness and ascites**. She has **bilateral ovarian masses** with **tiny round calcified bodies** on histology, and **CA-125 is high**.',
     w: {
       'BRCA1 mutation': 'BRCA1/2 mutations (and Lynch syndrome) strongly raise ovarian cancer risk.',
       'tiny round calcified bodies': 'These are psammoma bodies: layered calcium deposits typical of papillary serous tumours.',
       'CA-125 is high': 'CA-125 is used to follow response to treatment, though it is not a good screening test.',
+      'bilateral ovarian masses': 'Serous carcinoma is often bilateral.',
+      'bloating, early fullness and ascites': 'Tumour spreads over the peritoneum and causes fluid to build up.',
     },
     x: 'Serous carcinoma is the most common malignant ovarian tumour. It comes from epithelium like that of the fallopian tube, is often bilateral, and is usually found late after spreading through the abdomen. Risk rises with age, BRCA mutations and more lifetime ovulations.',
     hy: ['Serous carcinoma: psammoma bodies, often bilateral, follow with CA-125; risk falls with pregnancy, breastfeeding, OCPs and tubal ligation (fewer ovulations).'],
@@ -315,12 +318,13 @@ export default [
   },
   {
     id: 'rp_granulosa', name: 'Granulosa cell tumor', chapter: 'ovary', tag: 'Oestrogen-making sex cord stromal tumour',
-    s: 'A 55-year-old woman has **bleeding after menopause** and tender breasts, with an ovarian mass. Biopsy of the endometrium shows **hyperplasia**. The tumour shows cells around small pink fluid pools (**Call-Exner bodies**), and **inhibin is high**.',
+    s: 'A 55-year-old woman has **bleeding after menopause** and **tender breasts**, with an ovarian mass. Biopsy of the endometrium shows **hyperplasia**. The tumour shows cells around small pink fluid pools (**Call-Exner bodies**), and **inhibin is high**.',
     w: {
       'bleeding after menopause': 'The tumour makes oestrogen, which stimulates the endometrium to grow and bleed.',
       'hyperplasia': 'Excess oestrogen without progesterone makes the endometrium thicken.',
       'Call-Exner bodies': 'Granulosa cells arrange around small pools of fluid, like tiny primitive follicles.',
       'inhibin is high': 'Granulosa cells normally make inhibin, so it is the tumour marker.',
+      'tender breasts': 'The tumour makes oestrogen, which stimulates breast tissue.',
     },
     x: 'A granulosa cell tumour is the most common malignant sex cord stromal tumour of the ovary, usually in women in their 50s. It makes oestrogen, causing postmenopausal bleeding, endometrial hyperplasia and breast tenderness, or early puberty in girls. Inhibin is the tumour marker.',
     hy: ['Granulosa cell tumour: oestrogen-producing, Call-Exner bodies, raised inhibin ("Give Granny a Call"); can cause endometrial hyperplasia or carcinoma.'],

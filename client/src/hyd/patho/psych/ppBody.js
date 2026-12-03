@@ -183,11 +183,13 @@ export default [
   },
   {
     id: 'pp_ast_alt', name: 'Alcohol damaging hepatocyte mitochondria (AST > ALT)', chapter: 'pp-brain', tag: 'Alcohol use disorder',
-    s: 'A 48-year-old man with fatigue denies heavy drinking. Labs show **AST 210 and ALT 95**, a **raised GGT** and a **high MCV**. Hepatitis serology is negative.',
+    s: 'A 48-year-old man with fatigue **denies heavy drinking**. Labs show **AST 210 and ALT 95**, a **raised GGT** and a **high MCV**. **Hepatitis serology is negative**.',
     w: {
       'AST 210 and ALT 95': 'Alcohol injures mitochondria, which contain AST; and vitamin B6 deficiency lowers ALT, giving an AST:ALT ratio about 2:1.',
       'raised GGT': 'Alcohol induces GGT, a sensitive marker of heavy drinking.',
       'high MCV': 'Macrocytosis from direct toxic effects and folate deficiency.',
+      'denies heavy drinking': 'Alcohol use is often underreported; the lab pattern still points to it.',
+      'Hepatitis serology is negative': 'Viral hepatitis is ruled out, so another cause like alcohol is more likely.',
     },
     x: 'An AST about twice the ALT (ToAST 2 ALcohol) suggests alcohol-related liver injury, as alcohol damages mitochondria, which hold much of the AST. Other markers are raised GGT and macrocytosis. Complications of alcohol use disorder include thiamine deficiency, cirrhosis, hepatitis, pancreatitis, peripheral neuropathy and testicular atrophy.',
     hy: ['AST:ALT about 2:1 with raised GGT and macrocytosis suggests alcohol use.'],

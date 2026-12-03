@@ -61,11 +61,13 @@ export default [
   },
   {
     id: 'rn_atn_toxic', name: 'Acute tubular necrosis (nephrotoxic)', chapter: 'aki', tag: 'Aminoglycosides, contrast, cisplatin',
-    s: 'A 70-year-old woman is on **gentamicin** for a week for sepsis, and had **a CT with IV contrast** on day 3. Her creatinine climbs steadily. Urine shows **muddy brown casts**, and FENa is 3%.',
+    s: 'A 70-year-old woman is on **gentamicin** for a week for sepsis, and had **a CT with IV contrast** on day 3. **Her creatinine climbs steadily**. Urine shows **muddy brown casts**, and **FENa is 3%**.',
     w: {
       'gentamicin': 'Aminoglycosides are taken up by proximal tubule cells and poison them.',
       'a CT with IV contrast': 'Radiocontrast is a second direct toxin to the tubules and also narrows renal vessels.',
       'muddy brown casts': 'Toxin-killed tubular cells slough into the lumen and form granular casts.',
+      'Her creatinine climbs steadily': 'Tubular cells die, so the kidney cannot filter or concentrate properly.',
+      'FENa is 3%': 'Damaged tubules cannot reabsorb sodium, so FENa is above 2%, unlike prerenal failure.',
     },
     x: 'In nephrotoxic ATN, a toxin kills tubular cells, and the proximal tubule is especially vulnerable. Causes include aminoglycosides, radiocontrast, lead, cisplatin, ethylene glycol, uric acid in tumour lysis syndrome, myoglobin and haemoglobin. It gives the same muddy brown casts and high FENa as ischaemic ATN.',
     hy: ['Nephrotoxic ATN: aminoglycosides, radiocontrast, lead, cisplatin, ethylene glycol, uric acid (tumour lysis), myoglobinuria and haemoglobinuria; the PCT is most susceptible.'],

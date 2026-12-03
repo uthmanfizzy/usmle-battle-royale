@@ -329,11 +329,12 @@ export default [
   },
   {
     id: 'rn_scc_bladder', name: 'Squamous cell carcinoma of the bladder', chapter: 'tumour', tag: 'Chronic irritation (4 Ss)',
-    s: 'A 48-year-old man who **grew up farming along the Nile** has **painless haematuria**. As a youth he often passed blood in his urine after swimming in canals. Biopsy of a bladder mass shows **keratin pearls**.',
+    s: 'A 48-year-old man who **grew up farming along the Nile** has **painless haematuria**. As a youth **he often passed blood in his urine after swimming in canals**. Biopsy of a bladder mass shows **keratin pearls**.',
     w: {
       'grew up farming along the Nile': 'Schistosoma haematobium is common in Egypt and the Middle East, and lives in the veins around the bladder.',
       'painless haematuria': 'The tumour bleeds without pain, and there are no casts.',
       'keratin pearls': 'Chronic irritation turns the bladder lining into squamous epithelium, which then becomes squamous cell carcinoma.',
+      'he often passed blood in his urine after swimming in canals': 'Schistosoma haematobium enters through the skin in fresh water and lays eggs in the bladder wall.',
     },
     x: 'Squamous cell carcinoma of the bladder develops when chronic irritation causes squamous metaplasia, then dysplasia, then cancer. Risk factors are the 4 Ss: Schistosoma haematobium infection (Middle East), chronic cystitis, smoking and chronic stones. It presents with painless haematuria without casts.',
     hy: ['Squamous cell carcinoma of the bladder: chronic irritation; Schistosoma haematobium, chronic cystitis, smoking, stones (4 Ss); painless haematuria.'],

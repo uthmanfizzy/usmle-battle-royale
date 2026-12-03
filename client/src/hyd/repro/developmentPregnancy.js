@@ -6,11 +6,13 @@ export default [
   // ── Sex development and puberty ────────────────────────────────────────
   {
     id: 'rp_klinefelter', name: 'Klinefelter syndrome', chapter: 'sexdev', tag: '47,XXY',
-    s: 'A tall 17-year-old boy with **long arms and legs** has breast enlargement, sparse body hair and **small, firm testes**. Semen analysis shows **no sperm**. FSH and LH are high and testosterone is low.',
+    s: 'A tall 17-year-old boy with **long arms and legs** has **breast enlargement, sparse body hair** and **small, firm testes**. Semen analysis shows **no sperm**. **FSH and LH are high and testosterone is low**.',
     w: {
       'long arms and legs': 'Low testosterone delays closure of the growth plates, so the long bones keep growing (eunuchoid proportions).',
       'small, firm testes': 'The seminiferous tubules are scarred and shrunken (tubular dysgenesis).',
       'no sperm': 'Damaged tubules cannot make sperm, causing infertility; low inhibin B lets FSH rise.',
+      'breast enlargement, sparse body hair': 'Low testosterone with relatively high oestrogen causes gynaecomastia and little body hair.',
+      'FSH and LH are high and testosterone is low': 'The testes fail (primary hypogonadism), so the pituitary drives FSH and LH up.',
     },
     x: 'Klinefelter syndrome is an extra X chromosome in a male (47,XXY), usually from nondisjunction. The testes are small and scarred, so sperm and testosterone are low and FSH and LH rise. Boys are tall, with breast development and infertility.',
     hy: ['Klinefelter has a Barr body (inactivated X), high FSH and LH, low testosterone and inhibin B, and an increased risk of male breast cancer.'],
@@ -40,11 +42,12 @@ export default [
   },
   {
     id: 'rp_xyy', name: 'Double Y males (47,XYY)', chapter: 'sexdev', tag: '47,XYY',
-    s: 'A **very tall** 16-year-old boy is seen for **severe acne** and learning difficulties. His testes, hormones and **fertility are normal**.',
+    s: 'A **very tall** 16-year-old boy is seen for **severe acne** and **learning difficulties**. His testes, hormones and **fertility are normal**.',
     w: {
       'very tall': 'Extra copies of the Y chromosome carry growth genes that add height.',
       'severe acne': 'Severe acne is a recognised but unexplained association.',
       'fertility are normal': 'Testicular development is normal, unlike Klinefelter.',
+      'learning difficulties': 'XYY is linked to learning and behaviour problems but normal sexual development.',
     },
     x: 'XYY syndrome is an extra Y chromosome in a male, from nondisjunction in the father\'s sperm. Most men look normal and never know. They are very tall and may have acne, learning difficulty or autism, but have normal fertility.',
     hy: ['47,XYY males are phenotypically normal and very tall, with normal fertility; it is usually undiagnosed.'],
@@ -57,12 +60,14 @@ export default [
   },
   {
     id: 'rp_ais', name: 'Androgen insensitivity syndrome', chapter: 'sexdev', tag: '46,XY DSD (androgen receptor)',
-    s: 'A 16-year-old girl with **normal breasts** has never had a period. She has **almost no pubic or armpit hair**, a short blind vagina and **no uterus**. **Groin masses** are testes. Karyotype is 46,XY, and testosterone is high.',
+    s: 'A 16-year-old girl with **normal breasts** has never had a period. She has **almost no pubic or armpit hair**, **a short blind vagina** and **no uterus**. **Groin masses** are testes. **Karyotype is 46,XY, and testosterone is high**.',
     w: {
       'normal breasts': 'Testosterone is turned into oestrogen, and with no androgen effect to oppose it, breasts develop normally.',
       'almost no pubic or armpit hair': 'Body hair growth needs androgen signalling, which does not work.',
       'no uterus': 'The testes still make anti-Müllerian hormone, which removes the uterus and tubes.',
       'Groin masses': 'The testes are present but undescended, often in the labia or inguinal canal.',
+      'Karyotype is 46,XY, and testosterone is high': 'Testosterone is made but the receptors do not respond, so the body looks female.',
+      'a short blind vagina': 'Anti-Müllerian hormone from the testes removes the uterus and upper vagina.',
     },
     x: 'In androgen insensitivity syndrome, a 46,XY person has a faulty androgen receptor. The testes make testosterone and anti-Müllerian hormone, but the body cannot respond to testosterone, so the external genitals are female. There is no uterus, and the testes must be removed later because of cancer risk.',
     hy: ['Androgen insensitivity: female appearance with breasts, scant body hair, no uterus, and HIGH testosterone, oestrogen and LH.'],
@@ -124,11 +129,12 @@ export default [
   },
   {
     id: 'rp_mullerian', name: 'Müllerian agenesis', chapter: 'sexdev', tag: 'Mayer-Rokitansky-Küster-Hauser',
-    s: 'A 16-year-old girl has never had a period. She has **normal breasts and pubic hair**, but only a **short, blind-ending vagina**, and ultrasound shows **no uterus**. Karyotype is 46,XX and hormones are normal.',
+    s: 'A 16-year-old girl has never had a period. She has **normal breasts and pubic hair**, but only a **short, blind-ending vagina**, and ultrasound shows **no uterus**. **Karyotype is 46,XX and hormones are normal**.',
     w: {
       'normal breasts and pubic hair': 'The ovaries are normal, so oestrogen drives normal breast development, and androgen signalling gives normal hair.',
       'short, blind-ending vagina': 'The upper vagina comes from the Müllerian (paramesonephric) ducts, which failed to develop.',
       'no uterus': 'The uterus also comes from the Müllerian ducts.',
+      'Karyotype is 46,XX and hormones are normal': 'The ovaries work normally; only the Müllerian ducts failed to form.',
     },
     x: 'In Müllerian agenesis, the paramesonephric ducts fail to develop, so the uterus, cervix and upper vagina are missing. The ovaries are normal, so puberty and hormones are normal. The only problem is primary amenorrhoea.',
     hy: ['Müllerian agenesis is primary amenorrhoea with normal secondary sexual characteristics, 46,XX and normal ovaries; kidney anomalies may coexist.'],
@@ -244,10 +250,11 @@ export default [
   },
   {
     id: 'rp_pph', name: 'Postpartum hemorrhage (uterine atony)', chapter: 'preg', tag: 'Tone, Trauma, Tissue, Thrombin',
-    s: 'After a long labour with a **very large baby**, a woman keeps bleeding heavily after the placenta delivers completely. Her uterus feels **soft and boggy** above the navel.',
+    s: 'After a long labour with a **very large baby**, a woman **keeps bleeding heavily after the placenta delivers completely**. Her uterus feels **soft and boggy** above the navel.',
     w: {
       'very large baby': 'An over-stretched uterus (large baby, twins, long labour) contracts poorly afterwards.',
       'soft and boggy': 'After delivery, the uterus must clamp down to squeeze the vessels shut. A soft uterus has not contracted (atony).',
+      'keeps bleeding heavily after the placenta delivers completely': 'A complete placenta means retained tissue is unlikely; uterine atony is the most common cause.',
     },
     x: 'Postpartum haemorrhage is heavy bleeding after delivery and a leading cause of maternal death worldwide. The most common cause is uterine atony: the muscle does not contract to close the placental bed vessels. Other causes are trauma, retained tissue and clotting problems.',
     hy: ['Causes of postpartum haemorrhage: the 4 Ts — Tone (atony, most common), Trauma, Tissue (retained products), Thrombin (coagulopathy).', 'Treat with uterine massage and oxytocin; ligating the uterine or internal iliac arteries preserves fertility because the ovarian arteries supply collaterals.'],
@@ -294,11 +301,12 @@ export default [
   },
   {
     id: 'rp_partial_mole', name: 'Partial hydatidiform mole', chapter: 'preg', tag: 'Triploid (69,XXY)',
-    s: 'At 14 weeks, a woman has vaginal bleeding and a uterus about the right size. Ultrasound shows **some fetal parts** among cystic placental tissue. Karyotype is **69,XXY**, and the villi **stain for p57**.',
+    s: 'At 14 weeks, a woman has vaginal bleeding and **a uterus about the right size**. Ultrasound shows **some fetal parts** among cystic placental tissue. Karyotype is **69,XXY**, and the villi **stain for p57**.',
     w: {
       'some fetal parts': 'A maternal set of chromosomes is present, so some fetal tissue can form.',
       '69,XXY': 'Two sperm fertilise one normal egg, giving three sets of chromosomes (triploidy).',
       'stain for p57': 'p57 is made from the maternal copy of its gene, so it stains only when maternal DNA is present.',
+      'a uterus about the right size': 'Partial moles grow less than complete moles, so the uterus is often normal size.',
     },
     x: 'A partial mole forms when two sperm fertilise a normal egg, giving a triploid pregnancy. Some villi swell and some fetal tissue develops, but the fetus is not viable. hCG rises less than in a complete mole, and the risk of choriocarcinoma is low.',
     hy: ['Partial mole: triploid (2 sperm + 1 egg), fetal parts present, p57-positive, smaller hCG rise, rare progression to choriocarcinoma.'],
@@ -329,11 +337,12 @@ export default [
   },
   {
     id: 'rp_preeclampsia', name: 'Preeclampsia', chapter: 'preg', tag: 'Abnormal spiral arteries',
-    s: 'At 34 weeks, a 19-year-old in her **first pregnancy** has a blood pressure of 160/105, a **headache with blurred vision** and **protein in her urine**. She had no high blood pressure before 20 weeks.',
+    s: 'At 34 weeks, a 19-year-old in her **first pregnancy** has **a blood pressure of 160/105**, a **headache with blurred vision** and **protein in her urine**. She had no high blood pressure before 20 weeks.',
     w: {
       'first pregnancy': 'Nulliparity is a classic risk factor, as are multiple pregnancy, chronic hypertension, diabetes and kidney disease.',
       'headache with blurred vision': 'Endothelial damage and vasospasm affect the brain and retina, signs of severe disease.',
       'protein in her urine': 'Damaged glomerular endothelium leaks protein.',
+      'a blood pressure of 160/105': 'A blood pressure of 160/110 or more is a severe feature of pre-eclampsia.',
     },
     x: 'In preeclampsia, the placental spiral arteries are poorly remodelled, so the placenta is starved of blood. It releases factors that damage the mother\'s blood vessel lining, causing high blood pressure and organ damage after 20 weeks. It can lead to seizures, HELLP, abruption and kidney failure.',
     hy: ['Preeclampsia: new hypertension after 20 weeks with proteinuria or end-organ damage; give magnesium sulfate to prevent seizures, and delivery is the cure; low-dose aspirin is used for prevention.', 'Preeclampsia before 20 weeks suggests a molar pregnancy.'],

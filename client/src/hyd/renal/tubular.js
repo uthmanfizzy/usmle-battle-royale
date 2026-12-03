@@ -165,11 +165,13 @@ export default [
   },
   {
     id: 'rn_rta2', name: 'Proximal renal tubular acidosis (type 2)', chapter: 'tubule', tag: 'PCT cannot reclaim bicarbonate',
-    s: 'A 60-year-old man has been taking **acetazolamide** for glaucoma for months. He has a normal anion gap metabolic acidosis with **low potassium**. His **urine pH is 5.0 while his plasma bicarbonate is low**, but rises above 6 when bicarbonate is given IV.',
+    s: 'A 60-year-old man has been taking **acetazolamide** for glaucoma for months. He has a **normal anion gap metabolic acidosis** with **low potassium**. His **urine pH is 5.0 while his plasma bicarbonate is low**, **but rises above 6 when bicarbonate is given IV**.',
     w: {
       'acetazolamide': 'It blocks carbonic anhydrase in the proximal tubule, which the tubule needs to reabsorb bicarbonate.',
       'low potassium': 'Extra bicarbonate and sodium reaching the distal nephron increase potassium secretion.',
       'urine pH is 5.0 while his plasma bicarbonate is low': 'Once plasma bicarbonate falls below the reduced threshold, little is filtered past the PCT, and the normal distal cells can still acidify the urine.',
+      'normal anion gap metabolic acidosis': 'Bicarbonate is lost in the urine and replaced by chloride, so the anion gap stays normal.',
+      'but rises above 6 when bicarbonate is given IV': 'The proximal tubule cannot reclaim the extra bicarbonate, so it spills into the urine; the distal tubule can still acidify urine when plasma bicarbonate is low.',
     },
     x: 'In proximal (type 2) RTA the proximal tubule cannot reabsorb bicarbonate properly, so bicarbonate is lost until plasma levels fall to a new, lower threshold. The distal tubule still works, so urine pH is below 5.5 once plasma bicarbonate is low, and above 5.5 when bicarbonate is given. Potassium is low. Causes include Fanconi syndrome, multiple myeloma and carbonic anhydrase inhibitors.',
     hy: ['Proximal (type 2) RTA: defective PCT bicarbonate reabsorption; urine pH can be below 5.5 once plasma HCO3- is low; hypokalaemia.', 'Causes: Fanconi syndrome, multiple myeloma, carbonic anhydrase inhibitors; raises risk of hypophosphataemic rickets.'],
