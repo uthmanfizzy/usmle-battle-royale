@@ -27,6 +27,7 @@ import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../hyd/uwc
 import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../hyd/uwc/immuno';
 import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/uwc/cardio';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
+import { labsFromStem } from '../hyd/stemLabs';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -107,9 +108,23 @@ const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Hae
  * colour tokens (HydQbank.css). Storage keys stay as they were for Diseases
  * so nobody loses today's "done" list or their setup.
  */
+// HY Fun banks (Diseases, Pathology, Pharmacology): the MW Concise toolkit
+// (UwcExtras): the Settings sheet (look, colours, font, size, spacing, width,
+// layout, timing, sound, animation), the explanation one sentence per line
+// with "Lock it in" recall cards, and a lab table built from the labs the
+// stem states (stemLabs.js). Their own settings, kept apart from MW Concise's.
+const HYF = {
+  extras: true, hyf: true,
+  prefsKey: 'mv_hyf_prefs_v1',
+  // HY Fun's old feel: clues highlighted from the start, the explanation waits.
+  prefDefaults: { hintsDefault: true, readS: 0, confidence: false },
+  labs: (_id, c) => labsFromStem(cardOf(c)), allLabs: UWC_ALL_LABS,
+};
+
 export const BANKS = {
   diseases: {
-    mode: 'hy_diseases', label: 'HY Diseases', theme: '',
+    ...HYF,
+    mode: 'hy_diseases', label: 'HY Diseases', theme: 'hq-screen--uwc hq-screen--hyf',
     seenKey: 'mv_hyd_qb_seen', setupKey: 'mv_hyd_qb_setup',
     subjects: SUBJECTS, data: DATA,
     kicker: 'HY Diseases · Qbank', h1: ['Name the ', 'disease', '.'],
@@ -117,7 +132,8 @@ export const BANKS = {
     ask: 'Most likely diagnosis?',
   },
   patho: {
-    mode: 'hy_pathology', label: 'HY Pathology', theme: 'hq-screen--patho',
+    ...HYF,
+    mode: 'hy_pathology', label: 'HY Pathology', theme: 'hq-screen--patho hq-screen--uwc hq-screen--hyf',
     seenKey: 'mv_hyp_qb_seen', setupKey: 'mv_hyp_qb_setup',
     subjects: [
       { id: 'general', name: 'General Pathology', icon: '🔬', open: true },
@@ -144,7 +160,8 @@ export const BANKS = {
     ask: 'Which process best explains this?',
   },
   pharm: {
-    mode: 'hy_pharmacology', label: 'HY Pharmacology', theme: 'hq-screen--pharm',
+    ...HYF,
+    mode: 'hy_pharmacology', label: 'HY Pharmacology', theme: 'hq-screen--pharm hq-screen--uwc hq-screen--hyf',
     seenKey: 'mv_hyph_qb_seen', setupKey: 'mv_hyph_qb_setup',
     subjects: [
       { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
@@ -579,7 +596,7 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
         </div>
       </section>
 
-      {bank.extras ? (
+      {bank.extras && !bank.hyf ? (
         <WardList cases={cases} chapters={chapters} picked={cfg.chapters}
           onAll={() => { save({ ...cfg, chapters: [] }); S.tap(); }} onToggle={toggleWard}
           progress={progress} stats={stats} ratings={mine.ratings} signedIn={mine.signedIn} />
@@ -808,7 +825,7 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
             <span>💡 Why it happens</span>
             <button type="button" onClick={() => setOpen(null)} aria-label="Close">✕</button>
           </div>
-          <p>{notes[parts[open]]}</p>
+          <Lines text={notes[parts[open]]} />
         </div>
       )}
     </div>
@@ -828,7 +845,13 @@ function recallOf(h) {
   return m ? { key: m[1], body: m[2][0].toUpperCase() + m[2].slice(1) } : { key: null, body: h };
 }
 
-function StructuredExp({ x, hy, rows, pick, showLabel, recall = true }) {
+/** Text as one sentence per line (pop-ups, why-not boxes, contrasts). */
+function Lines({ text, className }) {
+  const l = sentences(text);
+  return <p className={`hq-lines${className ? ` ${className}` : ''}`}>{l.map((v, i) => <span key={i}>{v}</span>)}</p>;
+}
+
+function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   const cards = hy.map(recallOf);
   const hidden = recall ? cards.filter(cd => cd.key).length : 0;
@@ -843,6 +866,14 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true }) {
           <h4><span aria-hidden="true">◆</span> The answer, explained</h4>
           <ul className="uwc-exp-lines">
             {sentences(x).map((l, i) => <li key={i}>{l}</li>)}
+          </ul>
+        </section>
+      )}
+      {vs && (
+        <section className="uwc-exp-sec uwc-exp-sec--vs">
+          <h4><span aria-hidden="true">⚖</span> How it differs from {vs.name}</h4>
+          <ul className="uwc-exp-lines">
+            {sentences(vs.text).map((l, i) => <li key={i}>{l}</li>)}
           </ul>
         </section>
       )}
@@ -1093,7 +1124,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [left, setLeft] = useState(ANSWER);
   const labRows = useMemo(() => bank.labs?.(c.id, c) || null, [bank, c]);   // the case table (MW Concise)
   // The Labs mini-game needs a flag to guess; a row without one only shows in the table.
-  const labs = useMemo(() => { const g = labRows?.filter(l => l.flag); return g?.length ? g : null; }, [labRows]);
+  // Values the stem gives in words (HY Fun: "C3 is low") are not guessed.
+  const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
@@ -1348,7 +1380,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           </div>
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
           {/* MW Concise: the case's own lab values, as a table. */}
-          {tools && Array.isArray(c.labs) && labRows && (
+          {tools && labRows && (Array.isArray(c.labs) || bank.hyf) && (
             <UwcLabTable rows={labRows} live={done} hints={hints}
               showFlags={!!tools.labFlags} showRanges={!!tools.labRanges}
               onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); S.tap(); }}
@@ -1405,7 +1437,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                       <span>🚫 Why not {cols ? `choice ${LETTERS[choices.findIndex(o => o.key === why)]}` : choices.find(o => o.key === why)?.label}</span>
                       <button type="button" onClick={() => setWhy(null)} aria-label="Close">✕</button>
                     </div>
-                    <p>{whyOf(why)}</p>
+                    <Lines text={whyOf(why)} />
                     {whenOf(why) && (
                       <p className="hq-why-when"><b>✅ When it would be right</b> {whenOf(why)}</p>
                     )}
@@ -1442,9 +1474,10 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </button>
             ) : tools ? (
               <StructuredExp
-                x={q?.x}
+                x={q?.x || c.learn?.plain}
                 recall={tools?.recallCards !== false}
-                hy={q?.hy || []}
+                hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
+                vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: BY_ID[vsId]?.name || vsId, text: vsText } : null}
                 rows={choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
                 pick={pick}
                 showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}
@@ -1602,7 +1635,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const music = useRef(null);
   // UW Concise only: display preferences and the settings sheet.
   const extras = !!bank.extras;
-  const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs();
+  const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs(bank.prefsKey, bank.prefDefaults);
   const [settingsOpen, setSettingsOpen] = useState(false);
   // "Report & skip": the case being reported while the dialog is open (holds
   // the clock), and a short note once it is sent.
@@ -1639,7 +1672,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const starting = useRef(false);
   // list: the whole shuffled pool; want: how many to run.
   function start(list, subj, want = list.length) {
-    if (!extras) return begin(list.slice(0, want), subj);
+    if (!extras || bank.hyf) return begin(list.slice(0, want), subj);
     if (starting.current) return;
     starting.current = true;
     pickCases(list, want, uwcPrefs.skipArrows).then(l => { starting.current = false; begin(l, subj); });
@@ -1701,7 +1734,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
       <Backdrop flash={flash} />
       <div className="hq-wrap">
         {phase === 'setup' && (
-          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} skipArrows={extras ? !!uwcPrefs.skipArrows : null} onSkipArrows={(v) => setUwcPref({ skipArrows: v })} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} stats={stats || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
+          <Setup key={bank.mode} answerS={extras ? uwcPrefs.answerS : null} readS={extras ? uwcPrefs.readS : null} skipArrows={extras && !bank.hyf ? !!uwcPrefs.skipArrows : null} onSkipArrows={(v) => setUwcPref({ skipArrows: v })} bank={bank} onStart={start} onExit={onExit} exitLabel={exitLabel} clinic={clinic} onClinic={onClinic} progress={progress || {}} stats={stats || {}} musicOn={musicOn} toggleMusic={toggleMusic} mine={mine} onSubject={setSubject} onSettings={openSettings} />
         )}
         {phase === 'run' && queue[index] && (
           <Question
@@ -1756,7 +1789,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
         />
       )}
       {reportNote && <div className="qi-toast" role="status">⚠ {reportNote}</div>}
-      {extras && settingsOpen && <UwcSettings prefs={uwcPrefs} setPref={setUwcPref} reset={resetUwcPrefs} onClose={() => setSettingsOpen(false)} />}
+      {extras && settingsOpen && <UwcSettings prefs={uwcPrefs} setPref={setUwcPref} reset={resetUwcPrefs} onClose={() => setSettingsOpen(false)} variant={bank.hyf ? 'hyf' : 'uwc'} />}
     </div>
   );
 }

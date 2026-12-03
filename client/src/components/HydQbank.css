@@ -816,3 +816,7 @@ div.hq-labs-list { display: block; }
   .hq-ward-name { white-space: normal; flex: 1 1 100%; }
   .hq-ward-meta { margin-left: 0; }
 }
+
+/* Pop-ups and why-not boxes: one sentence per line. */
+.hq-lines span { display: block; }
+.hq-lines span + span { margin-top: 0.35em; }

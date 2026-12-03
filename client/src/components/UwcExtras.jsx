@@ -137,26 +137,28 @@ export const UWC_DEFAULTS = {
   markColour: 'yellow',
   showStreak: true,   // streak and score in the top bar
 };
-function load() {
+// key / defaults: another bank's own store and starting values (HY Fun keeps
+// its settings apart from MW Concise's).
+function baseOf(defaults) {
   const reduced = reducedBySystem();
-  const base = { ...UWC_DEFAULTS, motion: reduced ? 'reduced' : 'full', anim: reduced ? 'subtle' : 'full' };
+  return { ...UWC_DEFAULTS, motion: reduced ? 'reduced' : 'full', anim: reduced ? 'subtle' : 'full', ...defaults };
+}
+function load(key, defaults) {
+  const base = baseOf(defaults);
   try {
-    const v = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+    const v = JSON.parse(localStorage.getItem(key) || 'null');
     return v && typeof v === 'object' ? { ...base, ...v } : base;
   } catch { return base; }
 }
 
-export function useUwcPrefs() {
-  const [prefs, setPrefs] = useState(load);
+export function useUwcPrefs(key = PREFS_KEY, defaults = null) {
+  const [prefs, setPrefs] = useState(() => load(key, defaults));
   useEffect(() => {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch { /* not remembered */ }
-  }, [prefs]);
+    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch { /* not remembered */ }
+  }, [key, prefs]);
   useEffect(() => { ensureFont(prefs.font); }, [prefs.font]);
   const set = useCallback((patch) => setPrefs(p => ({ ...p, ...patch })), []);
-  const reset = useCallback(() => {
-    const reduced = reducedBySystem();
-    setPrefs({ ...UWC_DEFAULTS, motion: reduced ? 'reduced' : 'full', anim: reduced ? 'subtle' : 'full' });
-  }, []);
+  const reset = useCallback(() => setPrefs(baseOf(defaults)), [defaults]);
   return [prefs, set, reset];
 }
 
@@ -302,7 +304,8 @@ function Section({ id, title, children }) {
   );
 }
 
-export function UwcSettings({ prefs, setPref, reset, onClose }) {
+export function UwcSettings({ prefs, setPref, reset, onClose, variant = 'uwc' }) {
+  const hyf = variant === 'hyf';
   const closeRef = useRef(null);
   const bodyRef = useRef(null);
   const [active, setActive] = useState('look');
@@ -364,7 +367,7 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
             {prefs.look === 'arcade' && <div className="uwc-field">
               <span className="uwc-label">Colour theme</span>
               <div className="uwc-themes">
-                {UWC_THEMES.map(t => (
+                {UWC_THEMES.map(t => (hyf && t.id === 'system' ? { ...t, label: 'Bank colours' } : t)).map(t => (
                   <button
                     key={t.id}
                     type="button"
@@ -485,7 +488,7 @@ export function UwcSettings({ prefs, setPref, reset, onClose }) {
             <div className="uwc-field">
               <PrefToggle prefs={prefs} setPref={setPref} k="confidence" title="Confidence check" sub="Mark sure or unsure before you answer; results list lucky guesses and confident misses." />
               <PrefToggle prefs={prefs} setPref={setPref} k="hintsDefault" title="Hints on from the start" sub="Show the stem's key clues in bold on every question." />
-              <PrefToggle prefs={prefs} setPref={setPref} k="skipArrows" title="Skip arrow questions" sub="Leave questions answered with a table of ↑ / ↓ changes out of new blocks." />
+              {!hyf && <PrefToggle prefs={prefs} setPref={setPref} k="skipArrows" title="Skip arrow questions" sub="Leave questions answered with a table of ↑ / ↓ changes out of new blocks." />}
               <PrefToggle prefs={prefs} setPref={setPref} k="recallCards" title="Recall cards" sub={'"Lock it in" hides each detail until you tap. Off: every point is shown.'} />
               <small className="uwc-hint">On every question: right-click or long-press a choice to cross it out, and 🖍 Highlight to mark the stem.</small>
             </div>

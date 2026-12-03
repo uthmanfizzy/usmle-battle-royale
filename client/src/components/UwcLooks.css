@@ -188,6 +188,10 @@
 .uwc-recall-body, .uwc-exp-nots li > div { font-family: var(--uwc-font); }
 .uwc-recall-body { display: grid; gap: 4px; font-size: calc(var(--uwc-size, 18px) * 0.9); line-height: var(--uwc-lh, 1.6); color: var(--hq-text-2); }
 .uwc-recall-card:disabled { opacity: 1; }
+/* HY Fun: "How it differs" between the explanation and the why-nots. */
+.uwc-exp-sec--vs { border-left: 3px solid var(--hq-violet); }
+.uwc-exp-sec--vs h4 span { color: var(--hq-violet); }
+.uwc-exp-sec--vs .uwc-exp-lines li::before { background: var(--hq-violet); }
 
 /* ── Results by confidence ─────────────────────────────────────────────── */
 .uwc-calib { max-width: 520px; margin: 0 auto 18px; padding: 14px 16px; border-radius: 16px; text-align: left; border: 1px solid var(--hq-line); background: rgba(var(--hq-card-rgb), 0.9); }
