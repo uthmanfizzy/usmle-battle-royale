@@ -78,7 +78,7 @@ const SOUND_STYLES = [
 ];
 // Clock lengths in seconds; 0 = no clock (answer: wait; read: the explanation waits).
 const ANSWER_TIMES = [0, 20, 30, 40, 60, 90];
-const READ_TIMES = [0, 15, 30, 40, 60, 90];
+const READ_TIMES = [0, 15, 30, 45, 60, 90];
 const CHOICE_LAYOUTS = [
   { id: 'grid', label: 'Two columns' },
   { id: 'list', label: 'One column' },
@@ -121,7 +121,7 @@ export const UWC_DEFAULTS = {
   animSpeed: 'normal',
   // Timing (seconds; 0 = no clock)
   answerS: 40,
-  readS: 40,
+  readS: 45,          // was 40; load() moves a saved 40 up to 45 once
   // Sound
   soundOn: true,
   volume: 70,
@@ -147,7 +147,10 @@ function load(key, defaults) {
   const base = baseOf(defaults);
   try {
     const v = JSON.parse(localStorage.getItem(key) || 'null');
-    return v && typeof v === 'object' ? { ...base, ...v } : base;
+    if (!v || typeof v !== 'object') return base;
+    // The read clock went from 40 s to 45 s: move the old default along once.
+    if (key === PREFS_KEY && !v.read45) { if (v.readS === 40) v.readS = 45; v.read45 = true; }
+    return { ...base, ...v };
   } catch { return base; }
 }
 

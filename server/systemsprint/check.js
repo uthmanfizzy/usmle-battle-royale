@@ -1,7 +1,7 @@
 'use strict';
 
 // Sanity checks for the System Sprint bank. Run: node server/systemsprint/check.js
-const { SYSTEMS, questions } = require('./bank');
+const { SYSTEMS, questions, cyber } = require('./bank');
 const { examFits } = require('./game');
 
 const problems = [];
@@ -33,7 +33,25 @@ for (const q of questions) {
   }
 }
 
-console.log(`System Sprint bank: ${questions.length} questions`);
+// Cyberpsychosis rows: two choices, the answer and the strongest differential.
+for (const q of cyber) {
+  if (!['S1', 'S2', 'B'].includes(q.exam)) say(q, `bad exam tag "${q.exam}"`);
+  for (const k of ['topic', 'question', 'answer', 'explanation']) {
+    if (typeof q[k] !== 'string' || !q[k].trim()) say(q, `missing ${k}`);
+  }
+  const d = q.wrong[0];
+  if (typeof d !== 'string' || !d.trim()) say(q, 'missing differential');
+  else if (d.trim().toLowerCase() === String(q.answer).trim().toLowerCase()) say(q, 'differential is the answer');
+  if (typeof q.why[0] !== 'string' || !q.why[0].trim()) say(q, 'missing why-not-the-differential note');
+  else if (q.why[0].length > 200) say(q, 'why-not note over 200 chars');
+  const key = String(q.question).trim().toLowerCase();
+  if (seenQ.has(key)) say(q, 'duplicate question text');
+  seenQ.add(key);
+  if (String(q.question).length > 220) say(q, `question too long (${q.question.length} chars)`);
+  if (String(q.explanation).length > 320) say(q, `explanation too long (${q.explanation.length} chars)`);
+}
+
+console.log(`System Sprint bank: ${questions.length} questions, ${cyber.length} Cyberpsychosis`);
 for (const s of SYSTEMS) {
   const qs = questions.filter(q => q.system === s.id);
   const counts = ['step1', 'step2', 'both', 'all'].map(e => `${e} ${qs.filter(q => examFits(q.exam, e)).length}`).join(' · ');

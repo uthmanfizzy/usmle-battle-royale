@@ -1236,6 +1236,14 @@ const PSY_LEAD = [
   80, null, null, 84, null, 82, 80, null,   79, null, 80, null, 75, null, null, null,
   75, null, 77, 79, null, 82, 79, null,     77, null, null, null, null, null, null, null,
 ];
+// Cyberpsychosis change-up: 'off' (the normal track), 'breach' (drums and
+// arp drop out under the breach animation, bass low and dark) or 'on' (the
+// final-third round: 140 BPM, F phrygian Fm-Gb-Db-C, double-time hats, a
+// syncopated kick, brighter bass and stabs instead of the melody).
+const PSY_CYBER_BPM = 140;
+const PSY_CYBER_ROOTS = [41, 41, 42, 42, 37, 37, 36, 36, 41, 41, 42, 42, 37, 37, 36, 36];
+const PSY_CYBER_MINOR = { 41: true, 42: false, 37: false, 36: false };
+let psyMode = 'off';
 let psyTheme = false;
 let psyGain = null;      // the track's bus
 let psyDelay = null;
@@ -1409,6 +1417,25 @@ export function setPsychosisTheme(on) {
 }
 export function isPsychosisTheme() { return psyTheme; }
 
+/** Cyberpsychosis: 'off', 'breach' or 'on' (see psyMode). Takes effect on the next 16th. */
+export function setPsychosisCyber(mode) {
+  const m = mode === 'on' || mode === 'breach' ? mode : 'off';
+  if (m === psyMode) return;
+  const was = psyMode;
+  psyMode = m;
+  if (psyDelay) {
+    try { psyDelay.delayTime.setTargetAtTime((60 / (m === 'on' ? PSY_CYBER_BPM : PSY_BPM)) * 0.75, psyDelay.context.currentTime, 0.05); } catch { /* old browsers */ }
+  }
+  // The round starts with an impact: a big kick and a noise crash.
+  if (m === 'on' && was === 'breach' && psyGain) {
+    try {
+      const c = psyGain.context, t = c.currentTime + 0.01;
+      psyKick(c, psyGain, t);
+      psyHit(c, psyGain, t, { type: 'lowpass', freq: 5000, q: 0.4, peak: 0.5, len: 1.4 });
+    } catch { /* no audio */ }
+  }
+}
+
 export function startPsychosisMusic() {
   if (psyInterval) return;            // already playing: never restart mid-bar
   // Anything else that was playing gives way.
@@ -1444,16 +1471,24 @@ export function startPsychosisMusic() {
   dlf.connect(duck);
   psyDelay = dl;
 
-  const sixteenth = 60 / PSY_BPM / 4;
+  const sixteenthOf = () => 60 / (psyMode === 'on' ? PSY_CYBER_BPM : PSY_BPM) / 4;
   let step = 0;                        // 16 per bar, 256 per loop
   let loop = 0;
   let next = c.currentTime + 0.12;
   const tick = () => {
     if (psyGain !== bus) return;
     while (next < c.currentTime + 0.2) {
+      const sixteenth = sixteenthOf();
       const s = step % 256;
       const bar = Math.floor(s / 16);
       const inBar = s % 16;
+      if (psyMode !== 'off') {
+        cyberStep(c, bus, duck, next, bar, inBar, sixteenth);
+        next += sixteenth;
+        step += 1;
+        if (step % 256 === 0) loop += 1;
+        continue;
+      }
       const root = PSY_ROOTS[bar];
       const minor = PSY_MINOR[root];
       const intro = loop === 0 && bar < 2;   // first two bars: no drums, filter opening
@@ -1495,7 +1530,45 @@ export function startPsychosisMusic() {
   psyInterval = setInterval(tick, 25);
 }
 
+/** One 16th of the Cyberpsychosis track ('breach' or 'on'). */
+function cyberStep(c, bus, duck, t, bar, inBar, sixteenth) {
+  const root = PSY_CYBER_ROOTS[bar];
+  const minor = PSY_CYBER_MINOR[root];
+  if (psyMode === 'breach') {
+    // Under the breach: a low pulsing bass on the beat and the pad. The
+    // animation's heartbeat carries the rhythm.
+    if (inBar % 4 === 0) psyBass(c, duck, t, psyFreq(29), sixteenth * 3.5, 260);
+    if (inBar === 0 && bar % 2 === 0) psyPad(c, duck, t, root, minor, sixteenth * 32);
+    if (inBar === 8 && bar % 2 === 1) psyRiser(c, bus, t, sixteenth * 8);
+    return;
+  }
+  // 'on': the round.
+  if (inBar % 4 === 0) {
+    duck.gain.cancelScheduledValues(t);
+    duck.gain.setValueAtTime(0.25, t);
+    duck.gain.linearRampToValueAtTime(1, t + sixteenth * 3);
+  }
+  if (inBar % 4 === 0 || inBar === 14) psyKick(c, bus, t);
+  if (inBar === 4 || inBar === 12) psySnare(c, bus, t);
+  if (bar % 4 === 3 && inBar >= 12) psySnare(c, bus, t);       // fill into each 4-bar phrase
+  psyHit(c, bus, t, { type: 'highpass', freq: 8500, q: 0.5, peak: inBar % 2 ? 0.05 : 0.08, len: 0.025 });
+  if (inBar % 4 === 2) psyHit(c, bus, t, { type: 'highpass', freq: 6500, q: 0.5, peak: 0.1, len: 0.18 });
+  // Bass on every 16th the kick leaves, brighter, octave jumps.
+  if (inBar % 4 !== 0) {
+    const oct = inBar % 2 === 1 ? 12 : 0;
+    psyBass(c, duck, t, psyFreq(root - 12 + oct), sixteenth * 0.9, 1400 + 900 * ((bar % 4) / 3));
+  }
+  // Arp an octave higher than the normal track, every 16th.
+  const tones = [0, minor ? 3 : 4, 7, 12, 15, 12, 7, minor ? 3 : 4];
+  psyArp(c, duck, t, psyFreq(root + 36 + tones[inBar % 8]));
+  if (inBar === 0 && bar % 2 === 0) psyPad(c, duck, t, root, minor, sixteenth * 32);
+  // Stabs on the off-beats instead of the melody.
+  if (inBar === 3 || inBar === 6 || inBar === 10) psyLead(c, bus, t, psyFreq(root + 24 + (inBar === 6 ? 7 : 0)), sixteenth * 1.6);
+  if (bar % 4 === 3 && inBar === 0) psyRiser(c, bus, t, sixteenth * 16);
+}
+
 export function stopPsychosisMusic() {
+  psyMode = 'off';
   if (psyInterval) { clearInterval(psyInterval); psyInterval = null; }
   if (psyGain) {
     const g = psyGain;

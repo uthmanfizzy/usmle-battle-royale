@@ -18,6 +18,13 @@
  * has done today or since a date. Each browser keeps its own record and
  * sends it with ss_seen; the server only uses it to build the run.
  *
+ * Cyberpsychosis (host option, off by default): the last third of the match
+ * switches to two choices each, the answer and its strongest differential,
+ * with 10 s to answer. Before its first question the server pauses for
+ * CYBER_INTRO_MS (ss_cyber) while every client plays the breach animation
+ * and the music changes up. Cyber rows come from bank/cyber-<system>.js;
+ * normal rows fill in (answer + first wrong option) when there are too few.
+ *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
  *   step2  Step 2 CK questions + the ones both exams ask
@@ -32,6 +39,7 @@
  *   → ss_sync                     "send me where we are"
  *   ← ss_question  the question, its options, the clock
  *   ← ss_progress  who has answered (never what) and the skip votes
+ *   ← ss_cyber     the Cyberpsychosis round is next: play the breach (msLeft)
  *   ← ss_reveal    the answer, the explanation, everyone's result, standings
  *   ← game_over    the shared event, with gameMode 'system_sprint'
  */
@@ -40,7 +48,7 @@ const bank = require('./bank');
 
 const COUNT_CHOICES = [10, 20, 30, 50];
 const EXAM_CHOICES = ['step1', 'step2', 'both', 'all'];
-const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20 });
+const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false });
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
@@ -48,6 +56,12 @@ const INTRO_MS = 5000; // the client plays the 3-2-1-FIGHT countdown in this win
 const SKIP_CHOICES = ['off', 'today', 'days3', 'since'];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const GRACE_MS = 400;
+// Cyberpsychosis: the last third of the match is two choices (the answer and
+// its strongest differential) on a shorter clock, after a breach interlude
+// the client animates (CyberBreach in SystemSprint.jsx) while the server waits.
+const CYBER_QUESTION_MS = 10000;
+const CYBER_INTRO_MS = 10000; // the first cyber question lands as the transition tiles fall
+const cyberCount = (total) => (total >= 2 ? Math.max(1, Math.round(total / 3)) : 0);
 
 // Bots: how often they are right and how long they take.
 const BOT_PROFILE = {
@@ -62,6 +76,7 @@ function sanitizeOptions(raw) {
     system: bank.SYSTEMS.some(s => s.id === o.system) ? o.system : DEFAULTS.system,
     exam: EXAM_CHOICES.includes(o.exam) ? o.exam : DEFAULTS.exam,
     count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
+    cyber: o.cyber === true,
     ...skipOptions(o),
   };
 }
@@ -111,6 +126,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       exams: EXAM_CHOICES,
       seconds: QUESTION_MS / 1000,
       explainSeconds: EXPLAIN_MS / 1000,
+      cyberSeconds: CYBER_QUESTION_MS / 1000,
     };
   }
 
@@ -121,7 +137,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
    * topics so one topic never dominates a short match, then cut to length.
    */
   function buildRun(opts, exclude = new Set()) {
-    const pool = bank.questions.filter(q => q.system === opts.system && examFits(q.exam, opts.exam) && !exclude.has(q.id));
+    const fits = (q) => q.system === opts.system && examFits(q.exam, opts.exam) && !exclude.has(q.id);
+    // Cyberpsychosis: its own two-choice rows first, when the system has any.
+    const want = opts.cyber ? cyberCount(opts.count) : 0;
+    const own = want ? shuffle(bank.cyber.filter(fits)).slice(0, want) : [];
+    const pool = bank.questions.filter(fits);
     const byTopic = new Map();
     for (const q of shuffle(pool)) {
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
@@ -129,19 +149,33 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     }
     const lanes = shuffle([...byTopic.values()]);
     const out = [];
-    while (out.length < opts.count && lanes.some(l => l.length)) {
+    const room = opts.count - own.length;
+    while (out.length < room && lanes.some(l => l.length)) {
       for (const lane of lanes) {
-        if (lane.length && out.length < opts.count) out.push(lane.shift());
+        if (lane.length && out.length < room) out.push(lane.shift());
       }
     }
-    // Shuffle the round-robin so topics do not come round in a fixed order,
-    // and give every question its own option order (the same for everyone).
-    return shuffle(out).map(q => {
-      const options = shuffle([q.answer, ...q.wrong]);
-      // why[i]: why option i is wrong (null for the right one; the explanation covers it).
-      const why = options.map(o => (o === q.answer ? null : (q.why || [])[q.wrong.indexOf(o)] || null));
-      return { ...q, options, correctIndex: options.indexOf(q.answer), whyOptions: why };
-    });
+    // Shuffle the round-robin so topics do not come round in a fixed order.
+    const normal = shuffle(out);
+    // The cyber round is the last third of whatever length the match ends up;
+    // normal questions fill any part of it the cyber rows do not.
+    const borrow = opts.cyber ? Math.max(0, cyberCount(normal.length + own.length) - own.length) : 0;
+    const cyber = shuffle([...normal.splice(normal.length - borrow, borrow), ...own]);
+    // Every question gets its own option order (the same for everyone).
+    return [...normal.map(q => withOptions(q, false)), ...cyber.map(q => withOptions(q, true))];
+  }
+
+  /**
+   * Options for one question. A cyber question keeps two: the answer and the
+   * strongest differential (a cyber row's own, else the row's first wrong
+   * option, which the bank lists as the closest look-alike).
+   */
+  function withOptions(q, cyber) {
+    const wrong = cyber ? q.wrong.slice(0, 1) : q.wrong;
+    const options = shuffle([q.answer, ...wrong]);
+    // why[i]: why option i is wrong (null for the right one; the explanation covers it).
+    const why = options.map(o => (o === q.answer ? null : (q.why || [])[q.wrong.indexOf(o)] || null));
+    return { ...q, options, correctIndex: options.indexOf(q.answer), whyOptions: why, cyber };
   }
 
   function start(lobby) {
@@ -172,6 +206,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       answers: new Map(),   // playerId -> { index, correct, ms }
       votes: new Set(),
       openedAt: 0, endsAt: 0, reveal: null,
+      cyberAt: queue.findIndex(q => q.cyber), // -1 when Cyberpsychosis is off
       totals: new Map(),    // playerId -> { correct, answered, ms, streak, best }
       record: new Map(),    // playerId -> [{ topic, correct, answered }]
       history: [],
@@ -180,7 +215,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
-    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size });
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
   }
@@ -189,6 +224,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     for (const t of s.botTimers) clearTimeout(t);
     s.botTimers = [];
   }
+
+  const questionMs = (q) => (q.cyber ? CYBER_QUESTION_MS : QUESTION_MS);
 
   function questionPublic(s) {
     const q = s.queue[s.idx];
@@ -202,8 +239,10 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       question: q.question,
       options: q.options,
       msLeft: Math.max(0, s.endsAt - Date.now()),
-      seconds: QUESTION_MS / 1000,
+      seconds: questionMs(q) / 1000,
       id: q.id,
+      cyber: Boolean(q.cyber),
+      cyberAt: s.cyberAt >= 0 ? s.cyberAt + 1 : null,
     };
   }
 
@@ -225,16 +264,26 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     clearBots(s);
     s.idx += 1;
     if (s.idx >= s.queue.length) return finish(lobby, 'complete');
+    // Into the Cyberpsychosis round: everyone sees the breach first.
+    if (s.idx === s.cyberAt && s.phase !== 'cyber') {
+      s.idx -= 1;
+      s.phase = 'cyber';
+      s.endsAt = Date.now() + CYBER_INTRO_MS;
+      io.to(lobby.id).emit('ss_cyber', { msLeft: CYBER_INTRO_MS, from: s.cyberAt + 1, count: s.queue.length - s.cyberAt });
+      s.timer = setTimeout(() => next(lobby), CYBER_INTRO_MS);
+      return;
+    }
     s.phase = 'question';
     s.answers = new Map();
     s.votes = new Set();
     s.botPlans = new Map();
     s.reveal = null;
     s.openedAt = Date.now();
-    s.endsAt = s.openedAt + QUESTION_MS;
+    const qMs = questionMs(s.queue[s.idx]);
+    s.endsAt = s.openedAt + qMs;
     io.to(lobby.id).emit('ss_question', questionPublic(s));
     io.to(lobby.id).emit('ss_progress', progress(lobby));
-    s.timer = setTimeout(() => reveal(lobby), QUESTION_MS + GRACE_MS);
+    s.timer = setTimeout(() => reveal(lobby), qMs + GRACE_MS);
     for (const bot of lobby.players.values()) if (bot.isBot) scheduleBot(lobby, bot);
   }
 
@@ -242,7 +291,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const s = lobby.ss;
     const prof = BOT_PROFILE[bot.difficulty] || BOT_PROFILE.hard;
     const q = s.queue[s.idx];
-    const at = prof.ms[0] + Math.random() * (prof.ms[1] - prof.ms[0]);
+    const scale = questionMs(q) / QUESTION_MS;
+    const at = (prof.ms[0] + Math.random() * (prof.ms[1] - prof.ms[0])) * scale;
     const right = Math.random() < prof.acc;
     const wrongIdx = q.options.map((_, i) => i).filter(i => i !== q.correctIndex);
     const index = right ? q.correctIndex : wrongIdx[Math.floor(Math.random() * wrongIdx.length)];
@@ -342,7 +392,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       });
     }
     s.history.push({
-      index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer,
+      index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer, cyber: Boolean(q.cyber),
       right: results.filter(r => r.correct).length, of: results.length,
       options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, why: q.whyOptions,
       picks: Object.fromEntries(results.filter(r => r.answered).map(r => [r.id, r.index])),
@@ -351,7 +401,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
       question: q.question, options: q.options, correctIndex: q.correctIndex,
       explanation: q.explanation, why: q.whyOptions, results, standings: standings(lobby),
-      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000,
+      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(q.cyber),
     };
     s.endsAt = Date.now() + EXPLAIN_MS;
     io.to(lobby.id).emit('ss_reveal', { ...s.reveal, msLeft: EXPLAIN_MS });
@@ -448,6 +498,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       socket.emit('ss_question', questionPublic(s));
       const mine = s.answers.get(socket.id);
       if (mine) socket.emit('ss_mine', { index: mine.index, correct: mine.correct });
+    } else if (s.phase === 'cyber') {
+      socket.emit('ss_cyber', { msLeft: Math.max(0, s.endsAt - Date.now()), from: s.cyberAt + 1, count: s.queue.length - s.cyberAt });
+      return;
     } else if (s.phase === 'explain' && s.reveal) {
       socket.emit('ss_reveal', { ...s.reveal, msLeft: Math.max(0, s.endsAt - Date.now()) });
     } else {
@@ -511,7 +564,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   }
 
   return {
-    MAX_PLAYERS, QUESTION_MS, EXPLAIN_MS,
+    MAX_PLAYERS, QUESTION_MS, EXPLAIN_MS, CYBER_QUESTION_MS, CYBER_INTRO_MS,
     sanitizeOptions, start, attach, onLeave, reset, catalog,
     // exported for tests
     _buildRun: buildRun,

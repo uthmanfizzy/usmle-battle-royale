@@ -177,7 +177,7 @@ export const BANKS = {
   },
   // UW Concise: original short cases on the concepts the UW nephrology (and
   // later other) questions test. Each case carries its own answer choices
-  // (a + wrong), 40 s to answer and 40 s to read, and each system has its
+  // (a + wrong), 40 s to answer and 45 s to read, and each system has its
   // own colours (subjectTheme).
   uwc: {
     mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
@@ -185,7 +185,7 @@ export const BANKS = {
     extras: true, // display settings + the UW Original side panel (UwcExtras)
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
-    answerS: 40, readS: 40, sqlFile: 'uw-concise-ratings-migration.sql',
+    answerS: 40, readS: 45, sqlFile: 'uw-concise-ratings-migration.sql',
     labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
     subjects: [
       { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
@@ -205,7 +205,7 @@ export const BANKS = {
     },
     kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
     wordmark: ['Medworld', 'Concise'], // a plain title only: no kicker, blurb or stats
-    blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 40 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
+    blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 45 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
     ask: 'Best answer?',
   },
 };

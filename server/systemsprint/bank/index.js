@@ -15,6 +15,8 @@ const SOURCES = {
     file: require('./psychiatry'), prefix: 'PSY', name: 'Psychiatry', icon: '🧠',
     // Why each wrong option is wrong, keyed by row number, aligned to the row's wrong list.
     why: Object.assign({}, require('./why/psychiatry-a'), require('./why/psychiatry-b'), require('./why/psychiatry-c')),
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: require('./cyber-psychiatry'), cyberPrefix: 'PSYX',
   },
 };
 
@@ -33,4 +35,17 @@ for (const [system, src] of Object.entries(SOURCES)) {
   });
 }
 
-module.exports = { SYSTEMS, questions };
+// Cyberpsychosis rows: [exam, topic, question, answer, differential, explanation, whyNotDifferential].
+const cyber = [];
+for (const [system, src] of Object.entries(SOURCES)) {
+  (src.cyber || []).forEach((row, i) => {
+    const [exam, topic, question, answer, differential, explanation, whyNot] = row;
+    cyber.push({
+      id: `${src.cyberPrefix}-${String(i + 1).padStart(3, '0')}`,
+      system, exam, topic, question, answer, wrong: [differential], explanation,
+      why: [whyNot || ''], cyberOnly: true,
+    });
+  });
+}
+
+module.exports = { SYSTEMS, questions, cyber };

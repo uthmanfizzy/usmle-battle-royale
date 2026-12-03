@@ -3,7 +3,8 @@ import socket from '../socket';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
 import { recordSprint, markSeen, loadSeen, seenSince, startOfDay, todayStr } from './sprintStats';
-import { getPsychosisVolume, setPsychosisVolume } from '../audio';
+import { getPsychosisVolume, setPsychosisVolume, setPsychosisCyber } from '../audio';
+import CyberBreach from './CyberBreach';
 import './SystemSprint.css';
 
 /**
@@ -130,9 +131,17 @@ export function PsyMusicVolume({ compact = false }) {
 }
 
 /** The lobby's settings: system, exam focus, length, skip. Host edits; others read. */
+// How many questions the match will have (the pool may be smaller than the length).
+function pool0(catalog, o) {
+  const sys = catalog?.systems?.find(s => s.id === o.system);
+  const n = sys?.counts?.[o.exam];
+  return n != null ? n : o.count;
+}
+
 export function SystemSprintLobby({ isHost, options, onChange, username }) {
   const catalog = useSprintCatalog();
-  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, ...(options || {}) };
+  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, ...(options || {}) };
+  const cyberN = o.cyber ? Math.max(1, Math.round(Math.min(o.count, pool0(catalog, o)) / 3)) : 0;
   const set = (patch) => onChange?.({ ...o, ...patch });
   const systems = catalog?.systems || FALLBACK_CATALOG.systems;
   const sys = systems.find(s => s.id === o.system) || systems[0];
@@ -185,6 +194,16 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
         )}
       </div>
       <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Cyberpsychosis</span>
+        {isHost ? (
+          <div className="lobby-duel-choice">
+            {[[false, 'Off'], [true, '☠ On']].map(([v, label]) => (
+              <button key={label} type="button" className={`lobby-duel-chip${o.cyber === v ? ' is-on' : ''}${v ? ' ssp-cyber-chip' : ''}`} aria-pressed={o.cyber === v} onClick={() => set({ cyber: v })}>{label}</button>
+            ))}
+          </div>
+        ) : <span className="lobby-duel-value">{o.cyber ? '☠ On' : 'Off'}</span>}
+      </div>
+      <div className="lobby-duel-row">
         <span className="lobby-duel-label">Music</span>
         <PsyMusicVolume />
       </div>
@@ -192,6 +211,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
         {exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
         {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
         {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
+        {o.cyber ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each.` : ''}
       </p>
     </div>
   );
@@ -324,6 +344,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const [streak, setStreak] = useState(0);
   const [popup, setPopup] = useState(null);         // { text, key }
   const [peek, setPeek] = useState(null);           // option index shown in the "why" panel
+  const [cyberIntro, setCyberIntro] = useState(null); // ss_cyber payload: the breach is playing
   const lastTick = useRef(null);
   const timeUpFor = useRef(null);
   const myId = socket.id;
@@ -352,7 +373,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       sprintSfx.reveal();
     };
     const onP = (p) => setProgress(p);
+    const onCyber = (c) => setCyberIntro({ ...c, key: Date.now() });
     socket.on('ss_question', onQ);
+    socket.on('ss_cyber', onCyber);
     socket.on('ss_mine', onMine);
     socket.on('ss_reveal', onR);
     socket.on('ss_progress', onP);
@@ -362,8 +385,17 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       socket.off('ss_mine', onMine);
       socket.off('ss_reveal', onR);
       socket.off('ss_progress', onP);
+      socket.off('ss_cyber', onCyber);
     };
   }, []);
+
+  // Cyberpsychosis music: harder once the round is on (a reconnect lands
+  // here too), back to the normal track when the match ends or you leave.
+  useEffect(() => {
+    if (question?.cyber && !gameResult) setPsychosisCyber('on');
+  }, [question?.cyber, gameResult]);
+  useEffect(() => { if (gameResult) setPsychosisCyber('off'); }, [gameResult]);
+  useEffect(() => () => setPsychosisCyber('off'), []);
 
   // A light clock: 4 renders a second is plenty for a seconds display.
   useEffect(() => {
@@ -372,8 +404,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     return () => clearInterval(t);
   }, [gameResult]);
 
-  const phase = gameResult ? 'done' : reveal ? 'explain' : question ? 'question' : 'intro';
+  const phase = gameResult ? 'done' : (cyberIntro && !question?.cyber) ? 'cyber' : reveal ? 'explain' : question ? 'question' : 'intro';
   const total = question?.seconds || 20;
+  const isCyber = Boolean(question?.cyber) && phase !== 'done';
   const left = phase === 'question' ? secsLeft(question.endsAt, now) : phase === 'explain' ? secsLeft(reveal.endsAt, now) : 0;
 
   // Last five seconds: a tick and a heartbeat, once per second.
@@ -475,7 +508,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const low = phase === 'question' && !mine && left <= 5;
 
   return (
-    <div className={`ssp-root${low ? ' is-low' : ''}`} data-phase={phase}>
+    <div className={`ssp-root${low ? ' is-low' : ''}${isCyber ? ' is-cyber' : ''}`} data-phase={phase}>
       <SprintBackdrop speed={phase === 'question' ? (low ? 'fast' : 'normal') : 'slow'} />
       {fx && <div key={fx.key} className={`ssp-flash ssp-flash--${fx.kind}`} aria-hidden="true" />}
 
@@ -515,6 +548,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       </header>
 
       {phase === 'intro' && <FightCountdown />}
+      {cyberIntro && phase !== 'done' && (
+        <CyberBreach key={cyberIntro.key} msLeft={cyberIntro.msLeft} count={cyberIntro.count} onDone={() => setCyberIntro(null)} />
+      )}
 
       {(phase === 'question' || phase === 'explain') && question && (
         <main className="ssp-stage">
@@ -529,7 +565,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                 <span key={`r-${phase}-${question.index}`} className="ssp-timer-runner" style={{ animationDuration: `${phase === 'explain' ? (reveal.msLeft || 10000) : (question.msLeft || total * 1000)}ms` }}>⚡</span>
               </div>
               <span key={`n-${left}`} className="ssp-timer-num">{left}s</span>
-              <span className="ssp-timer-label">{phase === 'explain' ? 'read the answer' : 'to answer'}</span>
+              <span className="ssp-timer-label">{phase === 'explain' ? 'read the answer' : isCyber ? 'two choices' : 'to answer'}</span>
             </div>
 
             <article
@@ -539,6 +575,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               {fx && phase === 'question' && mine && <Burst key={fx.key} kind={fx.kind} count={fx.kind === 'ok' ? 22 : 10} />}
               {popup && phase === 'question' && mine?.correct && <span key={popup.key} className="ssp-float">{popup.text}</span>}
               <div className="ssp-chips">
+                {isCyber && <span className="ssp-chip ssp-chip--cyber">☠ Cyberpsychosis</span>}
                 <span className="ssp-chip">{question.topic}</span>
                 <span className={`ssp-chip ssp-chip--exam ssp-chip--${question.exam}`}>{EXAM_TAG[question.exam] || question.exam}</span>
               </div>
@@ -656,7 +693,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                 );
               })}
             </ol>
-            <p className="ssp-side-hint">Keys: 1–4 answer · S skip</p>
+            <p className="ssp-side-hint">Keys: {isCyber ? '1–2' : '1–4'} answer · S skip</p>
           </aside>
         </main>
       )}
