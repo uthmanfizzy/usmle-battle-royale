@@ -29,6 +29,7 @@ import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { labsFromStem } from '../hyd/stemLabs';
 import { recallCardsOf } from '../hyd/recallCards';
+import { strongLookalikes } from '../hyd/strongOptions';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -247,7 +248,8 @@ function choicesOf(c) {
   if (c.a) {
     return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };
   }
-  return { correct: c.id, items: [c.id, ...Object.keys(c.lookalikes)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : c.lookalikes[id] })) };
+  const look = strongLookalikes(c); // stronger differentials where the case's own were weak
+  return { correct: c.id, items: [c.id, ...Object.keys(look)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : look[id] })) };
 }
 const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
 // Table questions (UW Concise "up or down" choices): the case has `cols`, and
@@ -313,7 +315,8 @@ const cardOf = (c) => QB[c.id] || c;
 // vs is [id, text] (Biochemistry) or just an id whose why-not line is the text.
 function contrastOf(c, q) {
   if (Array.isArray(q?.vs)) return q.vs;
-  return q?.vs ? [q.vs, c.lookalikes[q.vs]] : [];
+  const look = strongLookalikes(c);
+  return q?.vs && look[q.vs] ? [q.vs, look[q.vs]] : [];
 }
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
