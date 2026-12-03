@@ -24,6 +24,8 @@ const SOURCES = {
     // Musculoskeletal incl. skin and connective tissue; why-wrong notes are inline.
     file: [...require('./msk-1'), ...require('./msk-2'), ...require('./msk-3'), ...require('./msk-4')],
     prefix: 'MSK', name: 'Musculoskeletal', icon: '🦴',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: require('./cyber-msk'), cyberPrefix: 'MSKX',
   },
 };
 
