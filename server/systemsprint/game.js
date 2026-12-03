@@ -60,6 +60,7 @@ const GRACE_MS = 400;
 // its strongest differential) on a shorter clock, after a breach interlude
 // the client animates (CyberBreach in SystemSprint.jsx) while the server waits.
 const CYBER_QUESTION_MS = 10000;
+const CYBER_POINTS = 2;        // a right cyber answer is worth double
 const CYBER_INTRO_MS = 10000; // the first cyber question lands as the transition tiles fall
 const cyberCount = (total) => (total >= 2 ? Math.max(1, Math.round(total / 3)) : 0);
 
@@ -127,6 +128,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       seconds: QUESTION_MS / 1000,
       explainSeconds: EXPLAIN_MS / 1000,
       cyberSeconds: CYBER_QUESTION_MS / 1000,
+      cyberPoints: CYBER_POINTS,
     };
   }
 
@@ -161,8 +163,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     // normal questions fill any part of it the cyber rows do not.
     const borrow = opts.cyber ? Math.max(0, cyberCount(normal.length + own.length) - own.length) : 0;
     const cyber = shuffle([...normal.splice(normal.length - borrow, borrow), ...own]);
-    // Every question gets its own option order (the same for everyone).
-    return [...normal.map(q => withOptions(q, false)), ...cyber.map(q => withOptions(q, true))];
+    // Every question gets its own option order (the same for everyone). The
+    // cyber round is short, so a coin flip each can land the answer on the
+    // same letter every time: deal the slots evenly (half A, half B) instead.
+    const slots = answerSlots(cyber.length);
+    return [...normal.map(q => withOptions(q, false)), ...cyber.map((q, i) => withOptions(q, true, slots[i]))];
   }
 
   /**
@@ -170,12 +175,31 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
    * strongest differential (a cyber row's own, else the row's first wrong
    * option, which the bank lists as the closest look-alike).
    */
-  function withOptions(q, cyber) {
+  function withOptions(q, cyber, slot = null) {
     const wrong = cyber ? q.wrong.slice(0, 1) : q.wrong;
     const options = shuffle([q.answer, ...wrong]);
+    if (slot != null && options.indexOf(q.answer) !== slot) {
+      const at = options.indexOf(q.answer);
+      [options[at], options[slot]] = [options[slot], options[at]];
+    }
     // why[i]: why option i is wrong (null for the right one; the explanation covers it).
     const why = options.map(o => (o === q.answer ? null : (q.why || [])[q.wrong.indexOf(o)] || null));
     return { ...q, options, correctIndex: options.indexOf(q.answer), whyOptions: why, cyber };
+  }
+
+  /**
+   * Where the answer sits in each two-choice cyber question: as many A as B
+   * (one extra either way when odd), shuffled, and never the same letter more
+   * than twice running, so the round cannot be beaten by always picking one.
+   */
+  function answerSlots(n) {
+    const odd = Math.random() < 0.5 ? 1 : 0; // which letter gets the spare one
+    const base = Array.from({ length: n }, (_, i) => (i + odd) % 2);
+    let slots = shuffle(base);
+    for (let tries = 0; tries < 50 && slots.some((v, i) => i >= 2 && v === slots[i - 1] && v === slots[i - 2]); tries++) {
+      slots = shuffle(base);
+    }
+    return slots;
   }
 
   function start(lobby) {
@@ -213,7 +237,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     };
     for (const p of lobby.players.values()) {
       p.score = 0;
-      lobby.ss.totals.set(p.id, { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 });
+      lobby.ss.totals.set(p.id, { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
     io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
     clearTimeout(lobby.ss.timer);
@@ -226,6 +250,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   }
 
   const questionMs = (q) => (q.cyber ? CYBER_QUESTION_MS : QUESTION_MS);
+  const questionPoints = (q) => (q.cyber ? CYBER_POINTS : 1);
 
   function questionPublic(s) {
     const q = s.queue[s.idx];
@@ -242,6 +267,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       seconds: questionMs(q) / 1000,
       id: q.id,
       cyber: Boolean(q.cyber),
+      points: questionPoints(q),
       cyberAt: s.cyberAt >= 0 ? s.cyberAt + 1 : null,
     };
   }
@@ -353,9 +379,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   function standings(lobby) {
     const s = lobby.ss;
     return [...lobby.players.values()].map(p => {
-      const t = s.totals.get(p.id) || { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 };
-      return { id: p.id, username: p.username, isBot: Boolean(p.isBot), correct: t.correct, answered: t.answered, ms: t.ms, streak: t.streak, best: t.best };
-    }).sort((a, b) => b.correct - a.correct || a.ms - b.ms || b.answered - a.answered);
+      const t = s.totals.get(p.id) || { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 };
+      return { id: p.id, username: p.username, isBot: Boolean(p.isBot), correct: t.correct, points: t.points || 0, answered: t.answered, ms: t.ms, streak: t.streak, best: t.best };
+    }).sort((a, b) => b.points - a.points || b.correct - a.correct || a.ms - b.ms || b.answered - a.answered);
   }
 
   function reveal(lobby) {
@@ -371,10 +397,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const results = [];
     for (const p of lobby.players.values()) {
       const a = s.answers.get(p.id);
-      const t = s.totals.get(p.id) || { correct: 0, answered: 0, ms: 0, streak: 0, best: 0 };
+      const t = s.totals.get(p.id) || { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 };
       if (a) t.answered += 1;
       if (a?.correct) {
         t.correct += 1;
+        t.points = (t.points || 0) + questionPoints(q);
         t.ms += a.ms;
         t.streak += 1;
         t.best = Math.max(t.best, t.streak);
@@ -382,12 +409,12 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         t.streak = 0;
       }
       s.totals.set(p.id, t);
-      p.score = t.correct;
+      p.score = t.points;
       if (!s.record.has(p.id)) s.record.set(p.id, []);
       s.record.get(p.id).push({ n: s.idx + 1, topic: q.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: q.question, answer: q.answer });
       results.push({
         id: p.id, username: p.username, isBot: Boolean(p.isBot),
-        answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct),
+        answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct), gained: a?.correct ? questionPoints(q) : 0,
         seconds: a ? Math.round(a.ms / 100) / 10 : null,
       });
     }
@@ -401,7 +428,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
       question: q.question, options: q.options, correctIndex: q.correctIndex,
       explanation: q.explanation, why: q.whyOptions, results, standings: standings(lobby),
-      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(q.cyber),
+      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(q.cyber), points: questionPoints(q),
     };
     s.endsAt = Date.now() + EXPLAIN_MS;
     io.to(lobby.id).emit('ss_reveal', { ...s.reveal, msLeft: EXPLAIN_MS });
@@ -443,7 +470,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
     const players = rows.map((r, i) => ({
       id: r.id, username: r.username, isBot: r.isBot, place: i + 1,
-      correct: r.correct, answered: r.answered, played, score: r.correct,
+      correct: r.correct, points: r.points, answered: r.answered, played, score: r.points,
       seconds: Math.round(r.ms / 100) / 10, bestStreak: r.best, lives: 0, alive: true,
       review: reviewFor(s.record.get(r.id) || []),
     }));
@@ -474,7 +501,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!Number.isInteger(index) || index < 0 || index >= s.queue[s.idx].options.length) return reply({ ok: false, reason: 'bad' });
     if (s.answers.has(socket.id)) return reply({ ok: false, reason: 'answered' });
     const correct = applyAnswer(lobby, socket.id, index);
-    reply({ ok: true, correct });
+    reply({ ok: true, correct, points: correct ? questionPoints(s.queue[s.idx]) : 0 });
   }
 
   function onSkip(socket, ack) {

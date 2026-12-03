@@ -211,7 +211,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
         {exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
         {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
         {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
-        {o.cyber ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each.` : ''}
+        {o.cyber ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
       </p>
     </div>
   );
@@ -439,7 +439,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               sprintSfx.streak(n);
               setPopup({ text: `🔥 ${n} in a row · ${STREAK_WORDS[Math.min(n, 7)]}!`, key: Date.now() });
             } else {
-              setPopup({ text: '+1', key: Date.now() });
+              setPopup({ text: `+${res.points || 1}${res.points > 1 ? ' · double' : ''}`, key: Date.now() });
             }
             return n;
           });
@@ -496,13 +496,13 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
 
   const roster = useMemo(() => {
     const st = reveal?.standings;
-    if (st) return st.map(s => ({ id: s.id, username: s.username, isBot: s.isBot, correct: s.correct, streak: s.streak }));
-    return players.map(p => ({ id: p.id, username: p.username, isBot: p.isBot, correct: p.score || 0 }))
-      .sort((a, b) => b.correct - a.correct);
+    if (st) return st.map(s => ({ id: s.id, username: s.username, isBot: s.isBot, correct: s.correct, points: s.points ?? s.correct, streak: s.streak }));
+    return players.map(p => ({ id: p.id, username: p.username, isBot: p.isBot, points: p.score || 0 }))
+      .sort((a, b) => b.points - a.points);
   }, [reveal, players]);
 
   const sys = question?.system || gameResult?.system || { name: 'Psychiatry', icon: '🧠' };
-  const myScore = reveal?.standings?.find(s => s.id === myId)?.correct ?? roster.find(r => r.id === myId)?.correct ?? 0;
+  const myScore = roster.find(r => r.id === myId)?.points ?? 0;
   const myResult = phase === 'explain' ? reveal.results.find(r => r.id === myId) : null;
   const myPick = phase === 'explain' ? (myResult?.answered ? myResult.index : mine?.index ?? null) : mine?.index ?? null;
   const low = phase === 'question' && !mine && left <= 5;
@@ -528,8 +528,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
         )}
         <div className="ssp-top-actions">
           {phase !== 'done' && phase !== 'intro' && (
-            <span className="ssp-mescore" title="Your correct answers">
-              <b key={myScore} className="ssp-pop">{myScore}</b> ✓
+            <span className="ssp-mescore" title="Your points (cyber answers count double)">
+              <b key={myScore} className="ssp-pop">{myScore}</b> pts
               {streak >= 2 && <em key={`s${streak}`} className="ssp-streak-pill">🔥{streak}</em>}
             </span>
           )}
@@ -575,7 +575,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               {fx && phase === 'question' && mine && <Burst key={fx.key} kind={fx.kind} count={fx.kind === 'ok' ? 22 : 10} />}
               {popup && phase === 'question' && mine?.correct && <span key={popup.key} className="ssp-float">{popup.text}</span>}
               <div className="ssp-chips">
-                {isCyber && <span className="ssp-chip ssp-chip--cyber">☠ Cyberpsychosis</span>}
+                {isCyber && <span className="ssp-chip ssp-chip--cyber">☠ Cyberpsychosis · 2× points</span>}
                 <span className="ssp-chip">{question.topic}</span>
                 <span className={`ssp-chip ssp-chip--exam ssp-chip--${question.exam}`}>{EXAM_TAG[question.exam] || question.exam}</span>
               </div>
@@ -681,14 +681,14 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                 const answered = progress.answered?.includes(p.id);
                 const res = phase === 'explain' ? reveal.results.find(r => r.id === p.id) : null;
                 return (
-                  <li key={p.id} className={`ssp-row${p.id === myId ? ' is-me' : ''}${i === 0 && p.correct > 0 ? ' is-lead' : ''}`} style={{ '--i': i }}>
-                    <span className="ssp-row-place">{i === 0 && p.correct > 0 ? '👑' : i + 1}</span>
+                  <li key={p.id} className={`ssp-row${p.id === myId ? ' is-me' : ''}${i === 0 && p.points > 0 ? ' is-lead' : ''}`} style={{ '--i': i }}>
+                    <span className="ssp-row-place">{i === 0 && p.points > 0 ? '👑' : i + 1}</span>
                     <span className="ssp-row-name">{p.username}{p.streak >= 3 ? <em className="ssp-row-fire"> 🔥{p.streak}</em> : null}</span>
                     <span className="ssp-row-state">
                       {phase === 'question' ? (answered ? <i className="dot on" title="Answered" /> : <i className="dot" title="Thinking" />)
                         : res ? (res.correct ? <i className="mark ok">✓{res.seconds != null ? ` ${res.seconds}s` : ''}</i> : <i className="mark bad">{res.answered ? '✗' : '–'}</i>) : null}
                     </span>
-                    <span key={`${p.id}-${p.correct}`} className="ssp-row-score">{p.correct}</span>
+                    <span key={`${p.id}-${p.points}`} className="ssp-row-score" title="Points (cyber answers count double)">{p.points}</span>
                   </li>
                 );
               })}
@@ -777,7 +777,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
             </div>
             <div className="ssp-scorecard-text">
               <strong>{verdict}</strong>
-              <span>{pct}% correct{me.bestStreak > 1 ? ` · best streak 🔥${me.bestStreak}` : ''}{rows.length > 1 ? ` · ${ordinal(me.place)} of ${rows.length}` : ''}</span>
+              <span>{me.points != null && me.points !== me.correct ? `${me.points} pts · ` : ''}{pct}% correct{me.bestStreak > 1 ? ` · best streak 🔥${me.bestStreak}` : ''}{rows.length > 1 ? ` · ${ordinal(me.place)} of ${rows.length}` : ''}</span>
               <small>Saved to your Psychosis stats</small>
             </div>
           </div>
@@ -790,7 +790,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
             <div key={top[i].id} className={`ssp-step ssp-step--${i + 1}${top[i].id === meId ? ' is-me' : ''}`}>
               {i === 0 && <span className="ssp-step-crown" aria-hidden="true">👑</span>}
               <span className="ssp-step-name">{top[i].username}</span>
-              <span className="ssp-step-score">{top[i].correct} ✓</span>
+              <span className="ssp-step-score">{top[i].points ?? top[i].correct} pts</span>
               <span className="ssp-step-block">{i + 1}</span>
             </div>
           ))}
@@ -799,13 +799,14 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
 
       {rows.length > 1 && (
         <table className="ssp-table">
-          <thead><tr><th>#</th><th>Player</th><th>Correct</th><th>Accuracy</th><th>Time on correct</th></tr></thead>
+          <thead><tr><th>#</th><th>Player</th><th>Points</th><th>Correct</th><th>Accuracy</th><th>Time on correct</th></tr></thead>
           <tbody>
             {rows.map((r, i) => (
               <tr key={r.id} className={r.id === meId ? 'is-me' : ''} style={{ '--i': i }}>
                 <td>{r.place}</td>
                 <td>{r.username}</td>
-                <td><b>{r.correct}</b>/{result.total}</td>
+                <td><b>{r.points ?? r.correct}</b></td>
+                <td>{r.correct}/{result.total}</td>
                 <td>{result.total ? Math.round((r.correct / result.total) * 100) : 0}%</td>
                 <td>{r.seconds}s</td>
               </tr>
