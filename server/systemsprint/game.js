@@ -45,7 +45,7 @@ const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
 const INTRO_MS = 5000; // the client plays the 3-2-1-FIGHT countdown in this window
-const SKIP_CHOICES = ['off', 'today', 'since'];
+const SKIP_CHOICES = ['off', 'today', 'days3', 'since'];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const GRACE_MS = 400;
 
@@ -67,7 +67,7 @@ function sanitizeOptions(raw) {
 }
 
 /**
- * "Skip questions done today / since a date". The cut-off is a timestamp the
+ * "Skip questions done today / in the last 3 days / since a date". The cut-off is a timestamp the
  * host's browser works out (its own local midnight), so "today" means the
  * host's today, not the server's. Anything odd falls back to off.
  */
@@ -77,8 +77,10 @@ function skipOptions(o) {
   const now = Date.now();
   let skipFrom = Number(o.skipFrom);
   if (!Number.isFinite(skipFrom) || skipFrom < now - 400 * DAY_MS || skipFrom > now + DAY_MS) {
-    if (skipSeen !== 'today') return { skipSeen: 'off', skipFrom: null, sinceDate: null };
-    const d = new Date(now); d.setHours(0, 0, 0, 0); skipFrom = d.getTime();
+    if (skipSeen !== 'today' && skipSeen !== 'days3') return { skipSeen: 'off', skipFrom: null, sinceDate: null };
+    const d = new Date(now); d.setHours(0, 0, 0, 0);
+    if (skipSeen === 'days3') d.setDate(d.getDate() - 2);
+    skipFrom = d.getTime();
   }
   const sinceDate = skipSeen === 'since' && /^\d{4}-\d{2}-\d{2}$/.test(String(o.sinceDate || '')) ? String(o.sinceDate) : null;
   return { skipSeen, skipFrom, sinceDate };

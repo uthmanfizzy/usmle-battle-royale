@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen } from './SystemSprint';
+import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen, PsyMusicVolume } from './SystemSprint';
 import { loadSprintStats } from './sprintStats';
 import './SystemSprint.css';
 import './SystemSprintHome.css';
@@ -92,6 +92,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
             <i className="ssh-live-dot" aria-hidden="true" />
             {live ? `${live.online} online · ${live.rooms.length} open ${live.rooms.length === 1 ? 'room' : 'rooms'}${live.racing ? ` · ${live.racing} racing now` : ''}` : 'Checking the track…'}
           </span>
+          <PsyMusicVolume />
         </div>
 
         <header className="ssh-hero">

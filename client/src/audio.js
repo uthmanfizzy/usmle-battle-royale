@@ -1210,7 +1210,22 @@ export function playScanFanfare(won = false) {
 // running while muted (the master gain is zero then), so unmuting brings the
 // music straight back.
 const PSY_BPM = 112;
-const PSY_GAIN = 0.11;
+// Twice the old level (0.11) at the default setting; the player's own music
+// volume (0–200%, kept in this browser) scales it from there.
+const PSY_GAIN = 0.22;
+const PSY_VOL_KEY = 'psy_music_vol';
+let psyVol = (() => {
+  try { const v = Number(localStorage.getItem(PSY_VOL_KEY)); return Number.isFinite(v) && localStorage.getItem(PSY_VOL_KEY) !== null ? Math.min(2, Math.max(0, v)) : 1; } catch { return 1; }
+})();
+/** Psychosis music volume, 0 to 2 (1 is the default level). */
+export function getPsychosisVolume() { return psyVol; }
+export function setPsychosisVolume(v) {
+  psyVol = Math.min(2, Math.max(0, Number(v) || 0));
+  try { localStorage.setItem(PSY_VOL_KEY, String(psyVol)); } catch { /* not persisted */ }
+  if (psyGain) {
+    try { psyGain.gain.setTargetAtTime(PSY_GAIN * psyVol, psyGain.context.currentTime, 0.05); } catch { psyGain.gain.value = PSY_GAIN * psyVol; }
+  }
+}
 // Roots per bar (MIDI): Fm Fm Db Db Ab Ab Eb Eb, twice.
 const PSY_ROOTS = [41, 41, 37, 37, 44, 44, 39, 39, 41, 41, 37, 37, 44, 44, 39, 39];
 const PSY_MINOR = { 41: true, 37: false, 44: false, 39: false };
@@ -1409,7 +1424,7 @@ export function startPsychosisMusic() {
   let c;
   try { c = getCtx(); } catch { return; }
   const bus = c.createGain();
-  bus.gain.value = PSY_GAIN;
+  bus.gain.value = PSY_GAIN * psyVol;
   bus.connect(out());
   psyGain = bus;
   // Sidechain-style pump: pad, bass and arp go through this, which dips on every kick.

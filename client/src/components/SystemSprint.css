@@ -787,3 +787,12 @@
 @media (prefers-reduced-motion: reduce) {
   .lobby-overlay--ss .ss-lobby-ring { animation: none; opacity: 0.2; }
 }
+
+/* Music volume (Psychosis): 🎵 + slider, on the home page, lobby and match. */
+.ssp-musicvol { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid rgba(0, 240, 255, 0.35); background: rgba(10, 6, 30, 0.6); color: #e8f7ff; font-size: 12px; font-weight: 700; }
+.ssp-musicvol-icon { width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(0, 240, 255, 0.14); color: inherit; font-size: 14px; cursor: pointer; display: grid; place-items: center; }
+.ssp-musicvol input[type="range"] { width: 110px; accent-color: #ff2bd6; cursor: pointer; }
+.ssp-musicvol-val { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; color: #9fe9ff; }
+.ssp-musicvol--compact { padding-right: 8px; }
+.ssp-musicvol--compact input[type="range"] { width: 72px; }
+@media (max-width: 560px) { .ssp-musicvol--compact input[type="range"] { width: 52px; } }

@@ -3,6 +3,7 @@ import socket from '../socket';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
 import { recordSprint, markSeen, loadSeen, seenSince, startOfDay, todayStr } from './sprintStats';
+import { getPsychosisVolume, setPsychosisVolume } from '../audio';
 import './SystemSprint.css';
 
 /**
@@ -44,9 +45,14 @@ export function useSprintCatalog() {
 
 export const MODE_NAME = 'Psychosis';
 
-/** The options for "skip questions done": off, today, or since a date. */
+/** The options for "skip questions done": off, today, the last 3 days, or since a date. */
 export function skipOptions(mode, date) {
   if (mode === 'today') return { skipSeen: 'today', skipFrom: startOfDay(), sinceDate: null };
+  if (mode === 'days3') {
+    // Today and the two days before it, from local midnight.
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 2);
+    return { skipSeen: 'days3', skipFrom: d.getTime(), sinceDate: null };
+  }
   if (mode === 'since') {
     const d = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : todayStr();
     return { skipSeen: 'since', skipFrom: startOfDay(d), sinceDate: d };
@@ -59,10 +65,11 @@ export function sendSeen(username) {
   try { socket.emit('ss_seen', { seen: loadSeen(username) }); } catch { /* offline */ }
 }
 
-const SKIP_LABELS = [['off', 'Off'], ['today', 'Done today'], ['since', 'Since a date']];
+const SKIP_LABELS = [['off', 'Off'], ['today', 'Done today'], ['days3', 'Last 3 days'], ['since', 'Since a date']];
+const skipLabel = (o) => (o.skipSeen === 'today' ? 'Questions done today' : o.skipSeen === 'days3' ? 'Questions done in the last 3 days' : o.skipSeen === 'since' ? `Questions done since ${o.sinceDate || 'a date'}` : 'Off');
 
 /**
- * Off / Done today / Since a date, with a date box for the last one.
+ * Off / Done today / Last 3 days / Since a date, with a date box for the last one.
  * `variant` picks the look: 'lobby' (the shared lobby chips) or 'home'.
  */
 export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', disabled = false }) {
@@ -97,10 +104,28 @@ export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', d
       </div>
       {mine != null && (
         <small className="ssp-skip-note">
-          You have done {mine} question{mine === 1 ? '' : 's'} {mode === 'today' ? 'today' : `since ${date}`}; they (and the room's) are left out.
+          You have done {mine} question{mine === 1 ? '' : 's'} {mode === 'today' ? 'today' : mode === 'days3' ? 'in the last 3 days' : `since ${date}`}; they (and the room's) are left out.
         </small>
       )}
     </div>
+  );
+}
+
+/**
+ * Psychosis music volume: 🎵 and a slider, 0–200% (100% is the default level).
+ * Saved in this browser; moves the music live. `compact` is the in-match size.
+ */
+export function PsyMusicVolume({ compact = false }) {
+  const [v, setV] = useState(() => Math.round(getPsychosisVolume() * 100));
+  const change = (n) => { setV(n); setPsychosisVolume(n / 100); };
+  return (
+    <label className={`ssp-musicvol${compact ? ' ssp-musicvol--compact' : ''}`} title={`Music volume ${v}%`}>
+      <button type="button" className="ssp-musicvol-icon" aria-label={v ? 'Music off' : 'Music on'}
+        onClick={(e) => { e.preventDefault(); change(v ? 0 : 100); }}>{v ? '🎵' : '🔈'}</button>
+      <input type="range" min="0" max="200" step="5" value={v} aria-label="Music volume"
+        onChange={(e) => change(Number(e.target.value))} />
+      {!compact && <span className="ssp-musicvol-val">{v}%</span>}
+    </label>
   );
 }
 
@@ -155,9 +180,13 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
           <SkipSeenPicker value={o} username={username} onChange={(p) => set(p)} />
         ) : (
           <span className="lobby-duel-value">
-            {o.skipSeen === 'today' ? 'Questions done today' : o.skipSeen === 'since' ? `Questions done since ${o.sinceDate || 'a date'}` : 'Off'}
+            {skipLabel(o)}
           </span>
         )}
+      </div>
+      <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Music</span>
+        <PsyMusicVolume />
       </div>
       <p className="lobby-duel-note">
         {exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
@@ -471,6 +500,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               {streak >= 2 && <em key={`s${streak}`} className="ssp-streak-pill">🔥{streak}</em>}
             </span>
           )}
+          <PsyMusicVolume compact />
           <button type="button" className="ssp-icon-btn" onClick={onToggleMute} aria-label={muted ? 'Sound on' : 'Sound off'}>{muted ? '🔇' : '🔊'}</button>
           {phase !== 'done' && (
             confirmLeave ? (
