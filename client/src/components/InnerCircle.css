@@ -388,19 +388,52 @@
 .ic-theme--night .ic-opt.is-right .ic-opt-key,
 .ic-theme--night .ic-opt.is-wrong .ic-opt-key { color: #0d1120; }
 
-/* Keep-trying mode: why a wrong pick is wrong, tucked under that option. */
+/* Why each option is (not) the answer: a panel tucked under the option.
+   Keep-trying mode opens it on a wrong pick; after the answer any option
+   with a note can be opened. */
 .ic-opt-wrap { display: flex; flex-direction: column; }
 .ic-opt-wrap .ic-opt { width: 100%; }
 .ic-opt:disabled.is-wrong { cursor: default; }
+.ic-opt-end { display: inline-flex; align-items: center; gap: 10px; }
+.ic-opt-chev {
+  font: 700 13px var(--ui); color: var(--ink-3);
+  transition: transform 0.18s ease;
+}
+.ic-opt-wrap.is-open .ic-opt-chev { transform: rotate(180deg); }
+.ic-options.is-answered .ic-opt.is-expandable { cursor: pointer; }
+.ic-options.is-answered .ic-opt.is-other { opacity: 0.78; }
+.ic-options.is-answered .ic-opt.is-other:hover,
+.ic-options.is-answered .ic-opt-wrap.is-open .ic-opt.is-other { opacity: 1; }
+.ic-options.is-answered .ic-opt.is-other .ic-opt-text { text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.ic-options.is-answered .ic-opt.is-right:hover:not(:disabled) { background: var(--right-bg); border-color: var(--right); }
+.ic-options.is-answered .ic-opt.is-wrong:hover:not(:disabled) { background: var(--wrong-bg); border-color: var(--wrong); }
+.ic-options.is-answered .ic-opt:disabled { cursor: default; }
+.ic-opt-wrap.is-open .ic-opt { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 .ic-opt-why {
-  margin: -4px 0 0 22px; padding: 12px 16px 11px;
-  background: var(--wrong-bg); border: 1.5px solid var(--wrong); border-top: 0;
+  margin: -1.5px 0 0; padding: 14px 18px 14px 22px;
+  background: var(--paper); border: 1.5px solid var(--line-2); border-top: 0;
+  border-left: 4px solid var(--wrong);
   border-radius: 0 0 12px 12px;
-  font: 400 calc(var(--fs) - 2px)/1.5 var(--read); color: var(--ink);
+  font: 400 calc(var(--fs) - 2px)/1.65 var(--read); color: var(--ink);
   animation: ic-rise 0.22s ease both;
 }
-.ic-opt-why b { font-family: var(--ui); color: var(--wrong); margin-right: 4px; }
-.ic-opt-wrap:has(.ic-opt-why) .ic-opt { border-bottom-left-radius: 0; }
+.ic-opt-why p { margin: 4px 0 0; }
+.ic-opt-why.is-right { border-left-color: var(--right); }
+.ic-why-tag {
+  display: block; font: 800 11.5px var(--ui); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--wrong);
+}
+.ic-opt-why.is-right .ic-why-tag { color: var(--right); }
+.ic-opts-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  max-width: 68ch; margin: 0 0 10px; font: 500 13.5px var(--ui); color: var(--ink-3);
+}
+.ic-opts-all {
+  padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--paper);
+  font: 700 13px var(--ui); color: var(--accent) !important;
+}
+.ic-opts-all:hover { border-color: var(--accent); background: var(--accent-soft); }
 .ic-verdict-note { font: 600 14px var(--ui); color: var(--ink-3); }
 
 .ic-paused {

@@ -72,6 +72,13 @@ function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(p))
 // digit, quote or bracket (or a == mark).
 const SENTENCE_BREAK = /(?<=[.!?](?:["”')]|==)*)\s+(?=(?:==)?["“(]?[A-Z0-9])/;
 
+// One paragraph with ==key terms== picked out (why-wrong notes).
+function Marked({ text }) {
+  return String(text || '').split('==').map((p, i) => (
+    !p ? null : i % 2 ? <mark key={i} className="ic-key">{p}</mark> : <span key={i}>{p}</span>
+  ));
+}
+
 function Explanation({ text }) {
   let open = false;
   const lines = String(text || '').split(SENTENCE_BREAK).map(sentence => sentence.split('==').map((p, i) => {
@@ -403,7 +410,17 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
   const limit = q.image ? SECONDS + IMAGE_BONUS : SECONDS;
   const [msLeft, setMsLeft] = useState(limit * 1000);
   const [struck, setStruck] = useState(() => new Set());
+  // After the answer, any option can be opened to read why it is (not) the answer.
+  const [open, setOpen] = useState(() => new Set());
   const noteRef = useRef(null);
+  const hasWhy = (i) => i === q.correct || !!q.why?.[i];
+  const toggle = (i) => {
+    if (!hasWhy(i)) return;
+    sfx.select();
+    setOpen(s => { const n = new Set(s); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  };
+  const others = q.options.map((_, i) => i).filter(i => i !== q.correct && q.why?.[i]);
+  const allOpen = others.length > 0 && others.every(i => open.has(i));
   // The clock reads the latest handler and pause state through refs, so a
   // re-render never restarts the 30 seconds and pausing banks the time left.
   const answerRef = useRef(onAnswer);
@@ -433,15 +450,19 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
       if (paused) return;
       const n = /^[1-5]$/.test(k) ? Number(k) - 1 : LETTERS.map(l => l.toLowerCase()).indexOf(k);
       if (!answered && n >= 0 && n < q.options.length) onAnswer(n);
+      else if (answered && n >= 0 && n < q.options.length && /^[1-5]$/.test(k)) toggle(n);
       else if (answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onNext(); }
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [answered, paused, onAnswer, onNext, setPaused, q]);
+  }, [answered, paused, onAnswer, onNext, setPaused, q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (answered) setTimeout(() => noteRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 260);
-  }, [answered]);
+    if (!answered) return;
+    // Your wrong pick (and earlier wrong tries) open by themselves.
+    setOpen(new Set([...tries, picked].filter(i => i >= 0 && i !== q.correct && q.why?.[i])));
+    setTimeout(() => noteRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 260);
+  }, [answered]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const right = answered && picked === q.correct;
   // Keep-trying mode: found the answer after one or more wrong picks.
@@ -479,25 +500,53 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
       <div className={`ic-card${paused ? ' is-hidden' : ''}`} aria-hidden={paused}>
         <p className="ic-stem">{q.stem}</p>
         {q.image && <Figure src={q.image} alt={q.imageAlt || 'Question picture'} className="ic-fig--stem" />}
-        <div className="ic-options" role="group" aria-label="Answer options">
+        {answered && others.length > 0 && (
+          <div className="ic-opts-bar">
+            <span>Click any option to see why it is or is not the answer.</span>
+            <button type="button" className="ic-opts-all"
+              onClick={() => { sfx.select(); setOpen(allOpen ? new Set() : new Set(others)); }}>
+              {allOpen ? 'Hide all' : 'Show all'}
+            </button>
+          </div>
+        )}
+        <div className={`ic-options${answered ? ' is-answered' : ''}`} role="group" aria-label="Answer options">
           {q.options.map((o, i) => {
             const tried = tries.includes(i);
+            const mine = i === picked || tried;
             let cls = '';
-            if (answered) cls = i === q.correct ? ' is-right' : i === picked || tried ? ' is-wrong' : ' is-dim';
+            if (answered) cls = i === q.correct ? ' is-right' : mine ? ' is-wrong' : ' is-other';
             else if (tried) cls = ' is-wrong';
             else if (struck.has(i)) cls = ' is-struck';
+            const can = answered && hasWhy(i);
+            const isOpen = (answered && open.has(i)) || (!answered && tried);
+            const panel = `ic-why-${q.id}-${i}`;
             return (
-              <div key={o} className="ic-opt-wrap">
-                <button type="button" className={`ic-opt${cls}`} style={{ '--i': i }}
-                  disabled={answered || paused || tried} onClick={() => onAnswer(i)} onContextMenu={(e) => strike(e, i)}>
+              <div key={o} className={`ic-opt-wrap${isOpen ? ' is-open' : ''}`}>
+                <button type="button" className={`ic-opt${cls}${can ? ' is-expandable' : ''}`} style={{ '--i': i }}
+                  disabled={answered ? !can : paused || tried}
+                  aria-expanded={can ? isOpen : undefined} aria-controls={can ? panel : undefined}
+                  onClick={() => (answered ? toggle(i) : onAnswer(i))} onContextMenu={(e) => strike(e, i)}>
                   <span className="ic-opt-key">{LETTERS[i]}</span>
                   <span className="ic-opt-text">{o}</span>
-                  {answered && i === q.correct && <span className="ic-opt-mark" aria-label="correct answer">✓</span>}
-                  {((answered && i === picked && i !== q.correct) || tried) && <span className="ic-opt-mark" aria-label="your answer, wrong">✗</span>}
+                  <span className="ic-opt-end">
+                    {answered && i === q.correct && <span className="ic-opt-mark" aria-label="correct answer">✓</span>}
+                    {((answered && i === picked && i !== q.correct) || tried) && <span className="ic-opt-mark" aria-label="your answer, wrong">✗</span>}
+                    {can && <span className="ic-opt-chev" aria-hidden="true">▾</span>}
+                  </span>
                 </button>
-                {tried && (
-                  <div className="ic-opt-why" role="note" aria-live="polite">
-                    <b>Not this one.</b> {q.why?.[i] || 'Look again at the stem: one detail rules this option out. Try another answer.'}
+                {isOpen && (
+                  <div id={panel} className={`ic-opt-why${i === q.correct ? ' is-right' : ''}`} role="note" aria-live="polite">
+                    {i === q.correct ? (
+                      <>
+                        <b className="ic-why-tag">Why this is the answer</b>
+                        <p><Marked text={q.takeHome} /> The full explanation is below.</p>
+                      </>
+                    ) : (
+                      <>
+                        <b className="ic-why-tag">{mine ? 'Why your pick is wrong' : 'Why this is wrong'}</b>
+                        <p><Marked text={q.why?.[i] || 'Look again at the stem: one detail rules this option out. Try another answer.'} /></p>
+                      </>
+                    )}
                   </div>
                 )}
               </div>
