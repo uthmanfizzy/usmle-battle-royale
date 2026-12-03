@@ -109,7 +109,10 @@ export default function QuestionBankPackImport({ modeId, modeLabel }) {
             category: it.category,
             difficulty: it.difficulty || 'hard',
             explanation: it.explanation || '',
-            game_modes: [modeId],
+            ...(it.why_others_wrong ? { why_others_wrong: it.why_others_wrong } : {}),
+            // A pack may list extra modes (eg Medworld questions also play in
+            // Battle Royale); this bank's own tag is always kept.
+            game_modes: [...new Set([...(Array.isArray(it.game_modes) ? it.game_modes : []), modeId])],
             ...(image_url ? { image_url } : {}),
             ...(stem_images ? { stem_images } : {}),
             ...(explanation_images ? { explanation_images } : {}),

@@ -11665,6 +11665,7 @@ function GamesPanel({ subjects }) {
               <GameModeSettingsPanel bankModeId={UWORLD_MODE} bankLabel="Medworld" />
             </ErrorBoundary>
             <ErrorBoundary>
+            <QuestionBankPackImport modeId={UWORLD_MODE} modeLabel="Medworld" />
             <QuestionPicturePackImport modeLabel="Medworld" />
             <QuestionBankSubjectsPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
             <QuestionBankImagesPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
