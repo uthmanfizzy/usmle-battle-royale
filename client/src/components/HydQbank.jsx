@@ -844,6 +844,30 @@ function Lines({ text, className }) {
   return <p className={`hq-lines${className ? ` ${className}` : ''}`}>{l.map((v, i) => <span key={i}>{v}</span>)}</p>;
 }
 
+// A short HY Fun card in MW Concise's shape: one bold question line and a
+// short answer ("Central DI: ADH" → "Low"; "Central DI treatment" →
+// "Desmopressin (DDAVP)"), the reason on its own line under it.
+function mwCard({ key, prompt, answer, more }) {
+  const topic = key.replace(/ · /g, ' ');
+  let q;
+  if (!prompt) q = topic;
+  else if (prompt === 'Treatment?') q = `${topic} treatment`;
+  else if (prompt === 'How is it diagnosed?') q = `${topic} diagnosis`;
+  else if (prompt === 'Screening test?') q = `${topic} screening test`;
+  else if (/: inheritance\?$/.test(prompt)) q = `${prompt.replace(/: inheritance\?$/, '')} inheritance`;
+  else {
+    let cue = prompt.replace(/^___\s*/, '').replace(/\s*(…|→)$/, '').replace(/:$/, '')
+      .replace(/\s+(is|are|was|were)$/, '');
+    const base = topic.replace(/\s*\(.*?\)/g, '').toLowerCase();
+    const first = base.split(/[\s-]+/)[0];
+    if (/^(it|this|they|these)\b/i.test(cue)) cue = cue.replace(/^(it|this|they|these)\b/i, topic);
+    const lc = cue.toLowerCase();
+    const low = /^[A-Z][a-z]/.test(cue) ? cue[0].toLowerCase() + cue.slice(1) : cue;
+    q = lc.includes(base) || lc.startsWith(first) || cue.startsWith(topic) ? cue : `${topic}: ${low}`;
+  }
+  return { key: q, body: more ? `${answer}. ${more}.` : answer };
+}
+
 function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
@@ -851,7 +875,7 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
   // HY Fun (title set): every point is split into short facts, one card each
   // (recallCards.js), so the answer checked is a word or a phrase.
   const cards = useMemo(() => (title
-    ? hy.flatMap(h => recallCardsOf(h, title)).map(cd => ({ ...cd, short: true }))
+    ? hy.flatMap(h => recallCardsOf(h, title)).map(mwCard)
     : hy.map(recallOf)), [hy, title]);
   const hidden = recall ? cards.filter(cd => cd.key).length : 0;
   const [shown, setShown] = useState(() => new Set());
@@ -903,19 +927,6 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
           <ol className="uwc-recall">
             {cards.map((cd, i) => {
               const open = !recall || !cd.key || shown.has(i);
-              if (cd.short) {
-                return (
-                  <li key={i} className={`is-short${open ? ' is-open' : ''}`}>
-                    <button type="button" className="uwc-recall-card" onClick={() => flip(i)} disabled={open} aria-expanded={open}>
-                      <span className="uwc-recall-key">{cd.key}</span>
-                      {cd.prompt && <b>{cd.prompt}</b>}
-                      {open
-                        ? <span className="uwc-recall-ans"><strong>{cd.answer}</strong>{cd.more && <small>{cd.more}</small>}</span>
-                        : <span className="uwc-recall-hint">{cd.prompt ? 'Tap to reveal' : 'Recall the fact, then tap'}</span>}
-                    </button>
-                  </li>
-                );
-              }
               const body = <span className="uwc-recall-body">{sentences(cd.body).map((l, j) => <span key={j}>{l}</span>)}</span>;
               if (!cd.key) return <li key={i} className="is-plain">{body}</li>;
               return (
