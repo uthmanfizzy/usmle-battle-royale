@@ -13,6 +13,12 @@
  * (an image question; it must not give the answer away), `exp` under the
  * explanation.
  * The explanation is plain full sentences; ==phrase== marks the line to remember.
+ *
+ * Why-wrong notes (optional) live beside the rows in <system>/why.js:
+ *   { '<question id>': { '<wrong option text>': 'why it is not the answer', ... } }
+ * Keyed by option text because options are shuffled per block; check.js
+ * fails a key that no longer matches a wrong option. "Keep trying" mode
+ * shows the note under each wrong pick.
  */
 
 const crypto = require('crypto');
@@ -157,13 +163,19 @@ const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : nul
 
 const ID_RE = /^ic_[a-z0-9]+-[0-9a-f]{10}$/;
 
+function loadWhy(id) {
+  try { return require(`./${id}/why`); } catch (e) { if (e.code === 'MODULE_NOT_FOUND') return {}; throw e; }
+}
+
 function build(sys) {
   const out = [];
+  const why = loadWhy(sys.id);
   for (const [section, file] of sys.sections) {
     for (const [topic, page, stem, options, explanation, takeHome, extras = {}] of require(file)) {
+      // Stable id from the stem, so a question keeps its ratings when rows move.
+      const id = `ic_${sys.id}-${crypto.createHash('sha1').update(stem).digest('hex').slice(0, 10)}`;
       out.push({
-        // Stable id from the stem, so a question keeps its ratings when rows move.
-        id: `ic_${sys.id}-${crypto.createHash('sha1').update(stem).digest('hex').slice(0, 10)}`,
+        id, why: why[id] || {},
         system: sys.id, section, topic, page, stem, answer: options[0], options, explanation, takeHome,
         image: picture(sys.id, extras.img), imageAlt: extras.alt || null,
         explanationImage: picture(sys.id, extras.exp),
@@ -239,6 +251,8 @@ function run({ system, topics, parts, count, ids, unrated, rated }) {
       id: q.id, section: q.section, topic: q.topic, page: q.page, stem: q.stem,
       options, correct: options.indexOf(q.answer), explanation: q.explanation, takeHome: q.takeHome,
       image: q.image, imageAlt: q.imageAlt, explanationImage: q.explanationImage,
+      // Aligned with the shuffled options; null for the answer or no note yet.
+      why: options.map(o => (o === q.answer ? null : q.why[o] || null)),
     };
   });
 }
