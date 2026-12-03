@@ -175,6 +175,23 @@ const SYSTEMS = [
       ['Pediatric MSK', './msk/peds'],
     ],
   },
+  {
+    id: 'gi', name: 'Gastroenterology', icon: '🍽️', pages: [467, 581],
+    sections: [
+      ['Salivary Glands & Esophagus', './gi/esophagus'],
+      ['Stomach & Dyspepsia', './gi/stomach'],
+      ['Diarrhea & Constipation', './gi/diarrhea'],
+      ['Liver', './gi/liver'],
+      ['Gallbladder & Bile Ducts', './gi/biliary'],
+      ['Pancreas & Spleen', './gi/pancreas'],
+      ['Small Bowel, IBS & IBD', './gi/smallbowel'],
+      ['Colon & Lower GI Bleeding', './gi/colon'],
+      ['Anorectal, Peritoneum & Hernia', './gi/anorectal'],
+      ['GI Tumors & Miscellaneous', './gi/tumors'],
+      ['Pediatric GI', './gi/peds'],
+      ['Surgery, Trauma & GI Bleeding', './gi/surgery'],
+    ],
+  },
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);
