@@ -192,6 +192,20 @@ const SYSTEMS = [
       ['Surgery, Trauma & GI Bleeding', './gi/surgery'],
     ],
   },
+  {
+    id: 'heme', name: 'Hematology & Oncology', icon: '🩸', pages: [582, 621],
+    sections: [
+      ['Microcytic & Macrocytic Anemia', './heme/anemia'],
+      ['Hemolytic Anemia, PNH & Porphyria', './heme/hemolysis'],
+      ['Sickle Cell Disease', './heme/sickle'],
+      ['Leukemia, Lymphoma & Myeloma', './heme/leukemia'],
+      ['Platelets & Bleeding Disorders', './heme/bleeding'],
+      ['Anticoagulants, Reversal & EPO', './heme/anticoag'],
+      ['Oncology, Cancer Pain & Tumor Lysis', './heme/oncology'],
+      ['Blood Transfusion', './heme/transfusion'],
+      ['Pediatric Hematology', './heme/peds'],
+    ],
+  },
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);
