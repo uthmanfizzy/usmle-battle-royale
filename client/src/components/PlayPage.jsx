@@ -103,7 +103,7 @@ const GAME_MODES = [
     accent: '255, 63, 216',
     tagline: 'No skips. No mercy.',
     facts: ['20 s a question', 'Step 1 · Step 2 CK · Both', 'Skip what you did today'],
-    longDescription: 'Pick a system and race through rapid-fire high-yield questions on every part of it. Tailor the run to Step 1, Step 2 CK, or the questions both exams ask, and leave out questions you already did today or since a date you choose. Twenty seconds a question with no skipping: the answer shows when everyone has locked in or the clock runs out. Most correct answers wins. Psychiatry is open now.',
+    longDescription: 'Pick a system and race through rapid-fire high-yield questions on every part of it. Tailor the run to Step 1, Step 2 CK, or the questions both exams ask, and leave out questions you already did today or since a date you choose. Twenty seconds a question with no skipping: the answer shows when everyone has locked in or the clock runs out. Most correct answers wins. Psychiatry and Musculoskeletal are open now.',
     supportsSolo: false,
   },
   {

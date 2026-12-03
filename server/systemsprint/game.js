@@ -4,7 +4,7 @@
  * Psychosis (mode id system_sprint, shown to players as "Psychosis") —
  * rapid-fire high-yield questions on one system.
  *
- * The host picks a system (Psychiatry for now), an exam focus and a length.
+ * The host picks a system (Psychiatry or Musculoskeletal), an exam focus and a length.
  * Everyone gets the same question at the same moment:
  *   • 20 s to answer (one tap, no changes),
  *   • then 10 s on the answer and its explanation,

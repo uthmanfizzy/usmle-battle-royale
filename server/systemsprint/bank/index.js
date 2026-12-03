@@ -2,7 +2,9 @@
 
 /**
  * System Sprint question bank. One file per system; each row is
- *   [exam, topic, question, answer, [wrong, wrong, wrong], explanation]
+ *   [exam, topic, question, answer, [wrong, wrong, wrong], explanation, why?]
+ * `why` (optional) is the three why-wrong notes inline; otherwise they come
+ * from the source's why map, keyed by row number.
  * exam: 'S1' (Step 1 flavoured: mechanisms, pathophysiology, psychology),
  *       'S2' (Step 2 CK flavoured: next step, best initial treatment, management),
  *       'B'  (asked on both: diagnosis, criteria, classic associations).
@@ -16,6 +18,11 @@ const SOURCES = {
     // Why each wrong option is wrong, keyed by row number, aligned to the row's wrong list.
     why: Object.assign({}, require('./why/psychiatry-a'), require('./why/psychiatry-b'), require('./why/psychiatry-c')),
   },
+  msk: {
+    // Musculoskeletal incl. skin and connective tissue; why-wrong notes are inline.
+    file: [...require('./msk-1'), ...require('./msk-2'), ...require('./msk-3'), ...require('./msk-4')],
+    prefix: 'MSK', name: 'Musculoskeletal', icon: '🦴',
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
@@ -23,12 +30,12 @@ const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, ic
 const questions = [];
 for (const [system, src] of Object.entries(SOURCES)) {
   src.file.forEach((row, i) => {
-    const [exam, topic, question, answer, wrong, explanation] = row;
+    const [exam, topic, question, answer, wrong, explanation, rowWhy] = row;
     const n = String(i + 1).padStart(3, '0');
     questions.push({
       id: `${src.prefix}-${n}`,
       system, exam, topic, question, answer, wrong, explanation,
-      why: (src.why && src.why[n]) || [],
+      why: rowWhy || (src.why && src.why[n]) || [],
     });
   });
 }
