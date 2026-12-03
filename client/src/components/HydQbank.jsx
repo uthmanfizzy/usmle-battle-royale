@@ -28,6 +28,7 @@ import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../hyd/
 import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/uwc/cardio';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { labsFromStem } from '../hyd/stemLabs';
+import { recallCardsOf } from '../hyd/recallCards';
 import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
 import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
 import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
@@ -847,8 +848,11 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
-  const cards = hy.map(recallOf).map((cd, i, all) => (cd.key || !title ? cd
-    : { ...cd, key: all.length > 1 ? `${title} · point ${i + 1}` : title }));
+  // HY Fun (title set): every point is split into short facts, one card each
+  // (recallCards.js), so the answer checked is a word or a phrase.
+  const cards = useMemo(() => (title
+    ? hy.flatMap(h => recallCardsOf(h, title)).map(cd => ({ ...cd, short: true }))
+    : hy.map(recallOf)), [hy, title]);
   const hidden = recall ? cards.filter(cd => cd.key).length : 0;
   const [shown, setShown] = useState(() => new Set());
   const flip = (i) => { setShown(prev => { const n = new Set(prev); n.add(i); return n; }); S.flip(); };
@@ -899,6 +903,19 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
           <ol className="uwc-recall">
             {cards.map((cd, i) => {
               const open = !recall || !cd.key || shown.has(i);
+              if (cd.short) {
+                return (
+                  <li key={i} className={`is-short${open ? ' is-open' : ''}`}>
+                    <button type="button" className="uwc-recall-card" onClick={() => flip(i)} disabled={open} aria-expanded={open}>
+                      <span className="uwc-recall-key">{cd.key}</span>
+                      {cd.prompt && <b>{cd.prompt}</b>}
+                      {open
+                        ? <span className="uwc-recall-ans"><strong>{cd.answer}</strong>{cd.more && <small>{cd.more}</small>}</span>
+                        : <span className="uwc-recall-hint">{cd.prompt ? 'Tap to reveal' : 'Recall the fact, then tap'}</span>}
+                    </button>
+                  </li>
+                );
+              }
               const body = <span className="uwc-recall-body">{sentences(cd.body).map((l, j) => <span key={j}>{l}</span>)}</span>;
               if (!cd.key) return <li key={i} className="is-plain">{body}</li>;
               return (

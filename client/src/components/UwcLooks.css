@@ -257,3 +257,14 @@
   .uwc-labt tbody th { width: auto; }
   .uwc-labt-range { white-space: normal; }
 }
+
+/* HY Fun Lock it in: short cards, topic label, cue, short answer. */
+.uwc-recall li.is-short .uwc-recall-card { gap: 2px; padding: 8px 12px; }
+.uwc-recall li.is-short::before { top: 8px; }
+.uwc-recall-key { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--hq-dim); }
+.uwc-recall li.is-short .uwc-recall-card b { font-size: calc(var(--uwc-size, 18px) * 0.86); }
+.uwc-recall-ans { display: grid; gap: 2px; font-family: var(--uwc-font); animation: uwc-recall-in 0.22s ease-out; }
+.uwc-recall-ans strong { font-size: calc(var(--uwc-size, 18px) * 0.9); color: var(--hq-good); line-height: 1.4; }
+.uwc-recall-ans small { font-size: calc(var(--uwc-size, 18px) * 0.72); color: var(--hq-dim); line-height: 1.45; }
+@keyframes uwc-recall-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .uwc-recall-ans { animation: none; } }
