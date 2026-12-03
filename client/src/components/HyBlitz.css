@@ -351,15 +351,6 @@
 .hb-host-tools { flex-wrap: wrap; }
 .hb-setting-note { display: block; font-size: 0.75rem; font-weight: 500; color: var(--ink-3); }
 
-/* Host setup: exam → source → subject / system. */
-.hb-pick-wrap { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; background: rgba(3, 6, 18, 0.72); backdrop-filter: blur(4px); width: auto !important; max-width: none !important; }
-.hb-pick { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg-2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); }
-.hb-pick-head { display: flex; justify-content: space-between; align-items: center; }
-.hb-pick .hb-steps { margin-top: 0; align-self: flex-start; }
-.hb-h3 { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
-.hb-lobby-deck { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.hb-btn--sm { padding: 6px 12px; font-size: 13px; }
-
 /* Results: redo chosen cards. */
 .hb-redo { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.06); }
 .hb-redo .hb-hint { margin: 0; }

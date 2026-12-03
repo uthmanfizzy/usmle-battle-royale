@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import socket from '../socket';
 import { authFetch, getCachedUser, getGuestName, getToken, setGuestName } from '../auth';
 import { hybSfx } from '../hyBlitzSfx';
 import SfxToggle from './SfxToggle';
 import './HyBlitz.css';
 import './HyBlitzFx.css';
+import './HyBlitzHome.css';
 
 /**
  * HY Blitz — two-player rapid fire. The host picks a step, source and deck (DeckPicker), opens a
@@ -173,31 +175,46 @@ export default function HyBlitz() {
       <Backdrop />
       <button className="hb-back" onClick={() => { window.location.href = '/?play=online'; }}>← Online</button>
       <header className="hb-hero">
-        <div className="hb-bolt" aria-hidden="true">⚡</div>
-        <h1 className="hb-title">HY BLITZ</h1>
-        <p className="hb-tag">One asks. One answers out loud. Rapid fire. With three or more, it is a buzzer race.</p>
+        <div className="hb-bolt" aria-hidden="true"><span>⚡</span></div>
+        <h1 className="hb-title hb-title--fx" aria-label="HY Blitz">
+          {'HY BLITZ'.split('').map((ch, i) => (
+            <span key={i} aria-hidden="true" style={{ '--i': i }} className={ch === ' ' ? 'is-gap' : ''}>{ch === ' ' ? '\u00a0' : ch}</span>
+          ))}
+        </h1>
+        <p className="hb-tag">High-yield rapid fire with your friends. One asks, one answers out loud. Three or more? It is a buzzer race.</p>
+        <ol className="hb-how" aria-label="How it plays">
+          <li style={{ '--i': 0 }}><span className="hb-how-icon" aria-hidden="true">🎤</span>Ask</li>
+          <li style={{ '--i': 1 }}><span className="hb-how-icon" aria-hidden="true">🗣️</span>Answer out loud</li>
+          <li style={{ '--i': 2 }}><span className="hb-how-icon" aria-hidden="true">🏆</span>Rate &amp; score</li>
+        </ol>
       </header>
 
       {closed && <p className="hb-note" role="status">{closed}</p>}
       {!connected && <p className="hb-note">Connecting…</p>}
 
-      <section className="hb-panel hb-panel--go">
-        <label className="hb-field">
-          <span>Your name</span>
-          <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+      <section className="hb-play-panel">
+        <label className="hb-name">
+          <Avatar name={name || '?'} />
+          <span className="hb-name-txt">
+            <span className="hb-name-label">Your player name</span>
+            <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} placeholder="Name" />
+          </span>
         </label>
-        <div className="hb-go">
-          <div className="hb-go-col">
-            <button className="hb-btn hb-btn--primary" disabled={!connected || !catalog} onClick={openSetup}>Host a lobby</button>
-            <p className="hb-hint">Pick the exam, source and subject, then ask the questions and rate the answers. With 2+ friends you are the arbiter and they buzz in.</p>
-          </div>
-          <div className="hb-or">or</div>
-          <div className="hb-go-col">
+        <div className="hb-doors">
+          <button type="button" className="hb-door hb-door--host" disabled={!connected || !catalog} onClick={openSetup}>
+            <span className="hb-door-icon" aria-hidden="true">🎤</span>
+            <span className="hb-door-title">Host a lobby</span>
+            <span className="hb-door-sub">Pick the exam, source and subject. You ask and rate; with 2+ friends you are the arbiter.</span>
+            <span className="hb-door-cta">Choose a deck →</span>
+          </button>
+          <div className="hb-door hb-door--join">
+            <span className="hb-door-icon" aria-hidden="true">🔔</span>
+            <span className="hb-door-title">Join a lobby</span>
+            <span className="hb-door-sub">Got a code from a friend? Answer out loud, or race to buzz.</span>
             <div className="hb-join">
-              <input value={joinCode} maxLength={5} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} placeholder="CODE" aria-label="Lobby code" />
-              <button className="hb-btn" disabled={!connected} onClick={join}>Join</button>
+              <input value={joinCode} maxLength={5} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} onKeyDown={(e) => { if (e.key === 'Enter') join(); }} placeholder="CODE" aria-label="Lobby code" />
+              <button className="hb-btn hb-btn--pink" disabled={!connected} onClick={join}>Join</button>
             </div>
-            <p className="hb-hint">You answer out loud (or race to buzz).</p>
           </div>
         </div>
         {error && <p className="hb-error" role="alert">{error}</p>}
@@ -259,7 +276,9 @@ function DeckPicker({ catalog, progress, title, action, start = {}, onPick, onCl
     setBusy(false);
     if (e) setErr(e);
   };
-  return (
+  // A portal on <body>: the page's own layout rules (every .hb child is
+  // position: relative) would otherwise pin the sheet into the page flow.
+  return createPortal(
     <div className="hb-pick-wrap" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="hb-pick" onClick={(e) => e.stopPropagation()}>
         <div className="hb-pick-head">
@@ -273,10 +292,10 @@ function DeckPicker({ catalog, progress, title, action, start = {}, onPick, onCl
         </div>
         <h3 className="hb-h3">2 · Question source</h3>
         <div className="hb-grid">
-          {sources.map(x => {
+          {sources.map((x, n) => {
             const live = x.decks.some(d => !d.soon);
             return (
-              <button key={x.id} className={`hb-tile${sourceId === x.id ? ' is-on' : ''}`} disabled={!live}
+              <button key={x.id} style={{ '--i': n }} className={`hb-tile${sourceId === x.id ? ' is-on' : ''}`} disabled={!live}
                 onClick={() => { setSourceId(x.id); setDeckId(firstLive(x)); }}>
                 <span className="hb-tile-icon" aria-hidden="true">{x.icon}</span>
                 <span className="hb-tile-name">{x.name}</span>
@@ -289,10 +308,10 @@ function DeckPicker({ catalog, progress, title, action, start = {}, onPick, onCl
           <>
             <h3 className="hb-h3">3 · Subject / system</h3>
             <div className="hb-grid">
-              {source.decks.map(d => {
+              {source.decks.map((d, n) => {
                 const pr = progress?.[d.id];
                 return (
-                  <button key={d.id} className={`hb-tile hb-tile--deck${deckId === d.id ? ' is-on' : ''}`} disabled={d.soon} onClick={() => setDeckId(d.id)}>
+                  <button key={`${source.id}-${d.id}`} style={{ '--i': n }} className={`hb-tile hb-tile--deck${deckId === d.id ? ' is-on' : ''}`} disabled={d.soon} onClick={() => setDeckId(d.id)}>
                     <span className="hb-tile-icon" aria-hidden="true">{d.icon}</span>
                     <span className="hb-tile-name">{d.name}</span>
                     {d.soon ? <span className="hb-chip">SOON</span> : <span className="hb-count">{d.count} cards</span>}
@@ -306,7 +325,8 @@ function DeckPicker({ catalog, progress, title, action, start = {}, onPick, onCl
         {err && <p className="hb-error" role="alert">{err}</p>}
         <button className="hb-btn hb-btn--primary hb-btn--big" disabled={!deckId || busy} onClick={go}>{busy ? 'One moment…' : action}</button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -1088,6 +1108,13 @@ function useCountUp(n, ms = 900) {
 }
 
 /** The animated night-sky behind every screen: drifting glows and a neon floor. Decoration only. */
+// Drifting high-yield icons behind every screen: [emoji, left, seconds, delay, size].
+const FLOATERS = [
+  ['🫀', '6%', '19s', '-2s', 1.1], ['🧠', '18%', '24s', '-11s', 0.9], ['💊', '31%', '21s', '-6s', 0.8],
+  ['🦠', '47%', '26s', '-15s', 1], ['🧬', '62%', '22s', '-4s', 0.9], ['🫁', '76%', '25s', '-13s', 1.1],
+  ['🦋', '88%', '20s', '-8s', 0.8], ['⚡', '95%', '23s', '-18s', 0.9],
+];
+
 function Backdrop() {
   return (
     <div className="hb-bg" aria-hidden="true">
@@ -1095,6 +1122,9 @@ function Backdrop() {
       <span className="hb-bg-glow hb-bg-glow--b" />
       <span className="hb-bg-stars" />
       <span className="hb-bg-floor" />
+      {FLOATERS.map((f, i) => (
+        <span key={i} className="hb-bg-float" style={{ '--x': f[1], '--dur': f[2], '--del': f[3], '--s': f[4] }}>{f[0]}</span>
+      ))}
     </div>
   );
 }
