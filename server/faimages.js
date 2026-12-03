@@ -249,5 +249,5 @@ module.exports = function createFaImages({ getSupabase, shuffle }) {
     });
   }
 
-  return { CHAPTERS, MODALITIES, catalog, buildRun, mount };
+  return { CHAPTERS, MODALITIES, catalog, buildRun, mount, loadBank };
 };

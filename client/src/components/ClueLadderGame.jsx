@@ -160,6 +160,38 @@ function Review({ review }) {
   );
 }
 
+/**
+ * Picture Ladder: the case's FA Images figure above the clues. Tap to see it
+ * full screen; tap again (or Esc) to close.
+ */
+function CluePicture({ src, modality }) {
+  const [big, setBig] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!big) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setBig(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [big]);
+  if (failed) return <p className="cl-pic-failed">The image did not load. Carry on with the clues.</p>;
+  return (
+    <>
+      <figure className="cl-pic">
+        <button type="button" className="cl-pic-btn" onClick={() => setBig(true)} aria-label="Enlarge the image">
+          <img src={src} alt="The case image" onError={() => setFailed(true)} />
+        </button>
+        <figcaption>{modality ? `${modality} · ` : ''}Tap to enlarge</figcaption>
+      </figure>
+      {big && (
+        <div className="cl-pic-full" role="dialog" aria-label="Case image" onClick={() => setBig(false)}>
+          <img src={src} alt="The case image, enlarged" />
+          <span>Tap anywhere to close</span>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function ClueLadderGame({ players = [], username, gameResult, onLeave, onPlayAgain, isHost, muted, onToggleMute }) {
   const [phase, setPhase] = useState('loading');     // loading | intro | playing | reveal | final
   const [round, setRound] = useState(null);
@@ -460,6 +492,8 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
 
   // ── In play ───────────────────────────────────────────────────────────────
   const clues = me?.clues || [];
+  // Picture Ladder: the figure for this case (the unblurred one on the answer screen).
+  const picture = phase === 'reveal' ? reveal?.picture : round?.picture;
   const max = round?.maxAttempts || 6;
   const lowTime = phase === 'playing' && msLeft < 10000;
   const nameFor = (id) => names[id] || (id === socket.id ? username : 'Player');
@@ -502,7 +536,9 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
         <div className="cl-intro" key={round.index}>
           <p className="cl-eyebrow">Case {round.index}</p>
           <h2>{round.hidden ? 'Topic hidden' : round.group}</h2>
-          <p>Starts vague. Every wrong guess unlocks a sharper clue. Fewest attempts wins.</p>
+          <p>{round.picture
+            ? 'An image and one vague line to start. Every wrong guess unlocks a sharper clue. Fewest attempts wins.'
+            : 'Starts vague. Every wrong guess unlocks a sharper clue. Fewest attempts wins.'}</p>
           {round.notice && <p className="cl-notice">{round.notice}</p>}
           <b className="cl-intro-count">{fmtSecs(Math.max(0, openAt - now))}</b>
         </div>
@@ -552,6 +588,13 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
       {(phase === 'playing' || phase === 'reveal') && (
         <main className="cl-main">
           <section className="cl-ladder-wrap" aria-label="Your clues">
+            {picture?.url && (
+              <CluePicture
+                key={`${round?.index}-${phase === 'reveal' ? 'r' : 'p'}`}
+                src={phase === 'reveal' && picture.reveal ? picture.reveal : picture.url}
+                modality={picture.modality}
+              />
+            )}
             <ClueSection letter="A" title="The case file" meta={phase === 'reveal' ? 'All clues' : `${clues.length} of ${max} open`} />
             <p className="cl-why-hint">
               Highlighted findings explain themselves. Tap one to see why it happens.

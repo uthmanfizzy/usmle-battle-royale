@@ -679,3 +679,14 @@
 .cl-ddx-more { padding: 1px 7px; border: 1px dashed var(--cl-ink); background: transparent; cursor: pointer; font: 600 11.5px var(--cl-mono); color: var(--cl-ink); }
 .cl-ddx--same { flex-direction: row; font: 400 12px var(--cl-mono); color: var(--cl-dim); border-left-color: rgba(27, 34, 48, 0.3); }
 .cl-ddx--same b { font-weight: 700; color: var(--cl-ink-2); }
+
+/* ── Picture Ladder: the case figure above the clues ───────────────────── */
+.cl-modes { margin-top: 16px; }
+.cl-pic { margin: 0 0 14px; border: 1.5px solid var(--cl-ink); background: #0b0b0b; box-shadow: 4px 4px 0 var(--cl-ink); }
+.cl-pic-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.cl-pic img { display: block; width: 100%; max-height: min(46vh, 420px); object-fit: contain; }
+.cl-pic figcaption { padding: 6px 10px; font: 400 11px var(--cl-mono); color: var(--cl-ink); background: var(--cl-paper); border-top: 1.5px solid var(--cl-ink); text-transform: uppercase; letter-spacing: 0.04em; }
+.cl-pic-failed { margin: 0 0 14px; padding: 10px 12px; border: 1.5px dashed var(--cl-ink-2); font: 400 12px var(--cl-mono); color: var(--cl-ink-2); }
+.cl-pic-full { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: rgba(0, 0, 0, 0.92); cursor: zoom-out; }
+.cl-pic-full img { max-width: 100%; max-height: calc(100vh - 60px); object-fit: contain; }
+.cl-pic-full span { font: 400 12px var(--cl-mono); color: #ddd; }

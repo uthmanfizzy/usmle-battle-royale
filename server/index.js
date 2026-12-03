@@ -792,6 +792,7 @@ const clueLadder = require('./clueladder/game')({
   shuffle:      (arr) => shuffle(arr),
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
   lobbyPayload: (lobby) => lobbyPayload(lobby),
+  getSupabase:  () => supabase,   // Picture Ladder: figures from FA Images
 });
 // System Sprint: rapid-fire HY questions on one system (server/systemsprint).
 // The bank is code, run its check.js.
@@ -5098,6 +5099,12 @@ io.on('connection', (socket) => {
  * tiers and the special rounds — for the lobby's settings. Never the answers:
  * those leave the server one topic at a time, after its round has closed.
  */
+// Picture Ladder: how many cases have an FA Images figure, and which neuro
+// figures match no case yet (so an admin knows what to add).
+app.get('/api/clue-ladder/picture', rateLimit(60, 60000), async (req, res) => {
+  try { res.json(await clueLadder.pictureCatalog()); }
+  catch (err) { res.status(500).json({ error: err.message, ready: 0 }); }
+});
 // Clue Ladder's systems, case counts and the lobby choices.
 app.get('/api/clue-ladder/catalog', rateLimit(60, 60000), (req, res) => {
   res.json(clueLadder.catalog());

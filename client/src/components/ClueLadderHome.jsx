@@ -19,6 +19,24 @@ export function useClueCatalog() {
   return catalog;
 }
 
+/**
+ * Picture Ladder readiness: how many cases have an FA Images figure.
+ * null while loading; { ready: 0 } when the bank is empty or unreachable.
+ */
+export function usePictureCatalog(enabled = true) {
+  const [pic, setPic] = useState(null);
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let cancelled = false;
+    fetch(`${SERVER_URL}/api/clue-ladder/picture`)
+      .then(r => (r.ok ? r.json() : { ready: 0 }))
+      .then(d => { if (!cancelled) setPic(d || { ready: 0 }); })
+      .catch(() => { if (!cancelled) setPic({ ready: 0 }); });
+    return () => { cancelled = true; };
+  }, [enabled]);
+  return pic;
+}
+
 /** A decorative barcode for the ticket stub (fixed widths, so it never jitters). */
 const BARS = [3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3];
 export function Barcode() {
@@ -108,14 +126,19 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
   const [skipDays, setSkipDays] = useState(1);
   const [hideTopic, setHideTopic] = useState(false);
   const [showDdx, setShowDdx] = useState(false);
+  const [picture, setPicture] = useState(false);   // Picture Ladder: a figure + a vague line
   const [code, setCode] = useState('');
-  const opts = { systems, count, seconds, hyOnly, skipDays, hideTopic, showDdx };
+  const pic = usePictureCatalog();
+  const opts = { systems: picture ? [] : systems, count, seconds, hyOnly, skipDays, hideTopic, showDdx, picture };
   useEffect(() => { sendClSeen(socket); }, []);
   const counts = catalog?.counts || [5, 10, 15, 20];
   const secs = catalog?.seconds || [60, 90, 120, 180];
   const sys = catalog?.systems || [];
   const picked = systems.length ? sys.filter(s => systems.includes(s.id)) : sys;
-  const pool = picked.reduce((n, s) => n + (hyOnly ? (s.hyCases ?? s.cases) : s.cases), 0);
+  const pool = picture
+    ? (pic ? (hyOnly ? pic.hyReady ?? pic.ready : pic.ready) : 0)
+    : picked.reduce((n, s) => n + (hyOnly ? (s.hyCases ?? s.cases) : s.cases), 0);
+  const picSys = pic?.systems?.length ? pic.systems : [{ id: 'neuro', name: 'Neurology', icon: '🧠' }];
   const isOn = (id) => !systems.length || systems.includes(id);
   const tap = (fn) => () => { clueSfx.tap(); fn(); };
 
@@ -132,7 +155,31 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
           cells={[['DOC', username || 'Guest'], ['SHIFT', shiftDate()]]}
         />
 
-        <ClueSection letter="A" title="Pick your ward" meta={catalog ? `${pool} cases in play` : 'Loading…'} />
+        <div className="clt-toggle cl-modes" role="group" aria-label="Game mode">
+          <button type="button" className={!picture ? 'is-on' : ''} aria-pressed={!picture} onClick={tap(() => setPicture(false))}>
+            <b>📝 Classic</b><small>Six written clues, vague to sharp</small>
+          </button>
+          <button type="button" className={picture ? 'is-on' : ''} aria-pressed={picture} onClick={tap(() => setPicture(true))}>
+            <b>🖼️ Picture</b><small>Start from an FA image and one vague line</small>
+          </button>
+        </div>
+
+        <ClueSection letter="A" title="Pick your ward" meta={picture ? (pic ? `${pool} cases with a figure` : 'Loading…') : catalog ? `${pool} cases in play` : 'Loading…'} />
+        {picture ? (
+          <div className="clt-list">
+            {picSys.map(s => (
+              <div key={s.id} className="clt-row is-on">
+                <span className="clt-row-text">
+                  <b>{s.icon} {s.name}</b>
+                  <small>{pic ? `${pic.ready} cases matched to ${pic.figures ?? 0} FA Images figures` : 'Looking up the figures…'}</small>
+                </span>
+                <span className="clt-box">On ✓</span>
+              </div>
+            ))}
+            <p className="clt-row clt-row--empty">More systems are coming. For now Picture Ladder is Neurology only.</p>
+            {pic && !pic.ready && <p className="clt-row clt-row--empty">No Neurology figure in FA Images matches a case yet, so a match cannot start. Import neuro figures in the admin panel, or play Classic.</p>}
+          </div>
+        ) : (
         <div className="clt-list">
           {sys.map(s => (
             <button
@@ -151,6 +198,7 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
           ))}
           {!catalog && <p className="clt-row clt-row--empty">Loading the case files…</p>}
         </div>
+        )}
         <div className="clt-toggle" role="group" aria-label="Which diseases">
           <button type="button" className={hyOnly ? 'is-on' : ''} aria-pressed={hyOnly} onClick={tap(() => setHyOnly(true))}>
             <b>HY only</b><small>The diseases the USMLE loves</small>
@@ -228,7 +276,7 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
         <details className="clt-how">
           <summary>How to play →</summary>
           <ol>
-            <li>Everyone gets the same first clue, a brief and vague history.</li>
+            <li>Everyone gets the same first clue, a brief and vague history. In Picture mode it comes with an FA image.</li>
             <li>Type a diagnosis. Wrong? You get the next, sharper clue. {catalog?.clues || 6} clues per case.</li>
             <li>Stuck? Tear off the next clue without guessing. It still costs an attempt.</li>
             <li>Solved on your 2nd try = 2 attempts. Not solved = 7. Fewest attempts wins.</li>
@@ -242,7 +290,7 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
 /** The host's settings inside the shared lobby panel (lobby-duel-* look). */
 export function ClueLadderLobby({ isHost, options, onChange }) {
   const catalog = useClueCatalog();
-  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, ...(options || {}) };
+  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, picture: false, ...(options || {}) };
   useEffect(() => { sendClSeen(socket); }, []);
   const set = (patch) => onChange?.({ ...o, ...patch });
   const counts = catalog?.counts || [5, 10, 15, 20];
@@ -255,6 +303,15 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
     <div className="lobby-duel-section">
       <p className="lobby-duel-title">{isHost ? 'Clue Ladder settings' : 'The host has set'}</p>
       <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Mode</span>
+        {isHost ? (
+          <div className="lobby-duel-choice">
+            <button type="button" className={`lobby-duel-chip${!o.picture ? ' is-on' : ''}`} aria-pressed={!o.picture} onClick={() => set({ picture: false, systems: [] })}>📝 Classic</button>
+            <button type="button" className={`lobby-duel-chip${o.picture ? ' is-on' : ''}`} aria-pressed={o.picture} onClick={() => set({ picture: true })}>🖼️ Picture (Neurology)</button>
+          </div>
+        ) : <span className="lobby-duel-value">{o.picture ? '🖼️ Picture: an FA image and one vague line to start (Neurology)' : '📝 Classic'}</span>}
+      </div>
+      {!o.picture && <div className="lobby-duel-row">
         <span className="lobby-duel-label">System</span>
         {isHost ? (
           <div className="lobby-duel-choice">
@@ -266,7 +323,7 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
             })}
           </div>
         ) : <span className="lobby-duel-value">{sysLabel}</span>}
-      </div>
+      </div>}
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Diseases</span>
         {isHost ? (

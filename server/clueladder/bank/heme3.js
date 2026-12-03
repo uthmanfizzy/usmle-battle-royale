@@ -81,7 +81,7 @@ module.exports = [
     'The organism behind his gastritis is found.',
     'The tumor may shrink after H pylori is eradicated; t(11;18) is linked.',
   ]],
-  ['Primary CNS lymphoma', ['primary central nervous system lymphoma', 'PCNSL'], 'Lymphoma', [
+  ['Primary CNS lymphoma', ['primary central nervous system lymphoma', 'PCNSL', 'CNS lymphoma'], 'Lymphoma', [
     'A 38-year-old man has become confused and forgetful over a few weeks.',
     'He had a seizure yesterday.',
     'His CD4 count is 30.',

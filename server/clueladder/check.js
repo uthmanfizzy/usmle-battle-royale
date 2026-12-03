@@ -33,6 +33,16 @@ for (const c of bank.cases) {
   });
 }
 
+// A diagnosis written in two systems merges into the first, silently.
+const firstSystem = new Map();
+for (const c of bank.cases) {
+  const a = bank.answers.get(c.answer);
+  if (a.system !== c.system && !firstSystem.has(`${c.answer}|${c.system}`)) {
+    firstSystem.set(`${c.answer}|${c.system}`, true);
+    problems.push(`${a.name} is written in both ${a.system} and ${c.system}; keep one`);
+  }
+}
+
 const names = new Set([...bank.answers.values()].map(a => a.name));
 for (const a of bank.answers.values()) if (!a.brief) problems.push(`${a.name} has no brief (bank/briefs-*.js)`);
 for (const n of Object.keys(bank.BRIEFS)) if (!names.has(n)) problems.push(`a brief names "${n}", which is not in the bank`);

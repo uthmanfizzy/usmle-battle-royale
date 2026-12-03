@@ -40,9 +40,18 @@
  * player never waits on bots and the bots' scores stay what they would have
  * been. When every human is ready during the reveal, the next case starts.
  *   ← game_over   the shared event, with gameMode 'clue_ladder'
+ *
+ * Picture Ladder (options.picture): the same game, but each case opens with
+ * an FA Images figure beside its vague first clue, and the clues sharpen from
+ * there. Neurology only for now (PICTURE_SYSTEMS). Figures come from the
+ * admin-imported fa_images table at match start and are matched to a case by
+ * the diagnosis name or one of its aliases; a case with no figure is left
+ * out. cl_round carries `picture` ({ url, modality }) and cl_reveal adds
+ * `picture.reveal`, the unblurred figure when the row has one.
  */
 
 const bank = require('./bank');
+const createFaImages = require('../faimages');
 
 const COUNT_CHOICES = [5, 10, 15, 20];
 const SECOND_CHOICES = [60, 90, 120, 180];
@@ -50,7 +59,9 @@ const SECOND_CHOICES = [60, 90, 120, 180];
 // 1 = today only). Each player's browser sends its own record (cl_seen);
 // the server also remembers per signed-in account, in memory.
 const SKIP_CHOICES = [0, 1, 3, 7];
-const DEFAULTS = Object.freeze({ systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false });
+const DEFAULTS = Object.freeze({ systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, picture: false });
+// The systems Picture Ladder plays (FA Images chapters with written ladders).
+const PICTURE_SYSTEMS = ['neuro'];
 const MAX_PLAYERS = 20;
 const MAX_ATTEMPTS = bank.CLUE_COUNT;      // one guess per clue
 const FAIL_ATTEMPTS = MAX_ATTEMPTS + 1;    // what an unsolved case counts
@@ -81,7 +92,7 @@ const SYSTEM_IDS = new Set(bank.SYSTEMS.map(s => s.id));
 
 function sanitizeOptions(raw) {
   const o = raw && typeof raw === 'object' ? raw : {};
-  return {
+  const out = {
     systems: Array.isArray(o.systems) ? [...new Set(o.systems.filter(s => SYSTEM_IDS.has(s)))] : [],
     count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
     seconds: SECOND_CHOICES.includes(Number(o.seconds)) ? Number(o.seconds) : DEFAULTS.seconds,
@@ -93,14 +104,71 @@ function sanitizeOptions(raw) {
     hideTopic: typeof o.hideTopic === 'boolean' ? o.hideTopic : DEFAULTS.hideTopic,
     // … and show, under every open clue, which diagnoses it narrows down to.
     showDdx: typeof o.showDdx === 'boolean' ? o.showDdx : DEFAULTS.showDdx,
+    picture: o.picture === true,
   };
+  // Picture Ladder plays its own systems only.
+  if (out.picture) out.systems = PICTURE_SYSTEMS.slice();
+  return out;
+}
+
+// ── Picture Ladder: FA Images figures matched to cases ──────────────────────
+const IMAGE_WORDS = /\b(?:on |seen on |at )?(?:mri|ct|ct scan|x ray|xray|radiograph|angiogram|angiography|fundoscopy|funduscopy|fundus|histology|histopathology|biopsy|gross|gross specimen|imaging|image|appearance|findings?|specimen|axial|sagittal|coronal|stain|micrograph)\b/g;
+
+/** The diagnosis a figure's answer names, or null. */
+function answerForFigure(text) {
+  const raw = String(text || '');
+  const tries = [raw, raw.replace(/\(.*?\)/g, ' '), ...raw.split(/[\/,;:()]|\s[-–—]\s|\bvs\.?\b|\bwith\b|\bdue to\b|\bfrom\b/i)];
+  for (const t of tries) {
+    for (const v of [t, bank.norm(t).replace(IMAGE_WORDS, ' ')]) {
+      const k = bank.resolve(v);
+      if (k) return k;
+    }
+  }
+  // Last: the longest alias written inside the label ("CT of an epidural hematoma").
+  const label = ` ${bank.norm(raw)} `;
+  let best = null, len = 0;
+  for (const a of bank.answers.values()) {
+    for (const al of a.aliases) {
+      if (al.length >= 5 && al.length > len && label.includes(` ${al} `)) { best = a.key; len = al.length; }
+    }
+  }
+  return best;
 }
 
 const pointsFor = (attempts) => Math.max(0, 100 * (FAIL_ATTEMPTS - attempts));
 const nameOf = (key) => bank.answers.get(key)?.name || key;
 
-module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobbyPayload }) {
+module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobbyPayload, getSupabase = () => null }) {
   const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
+  const fa = createFaImages({ getSupabase, shuffle });
+
+  /** answerKey -> [figure rows] for the Picture Ladder chapters, plus the labels that matched nothing. */
+  async function figures() {
+    const { rows } = await fa.loadBank();
+    const byAnswer = new Map();
+    const unmatched = [];
+    for (const r of rows) {
+      if (!PICTURE_SYSTEMS.includes(r.system)) continue;
+      const key = answerForFigure(r.answer);
+      if (!key) { unmatched.push(r.answer); continue; }
+      if (!byAnswer.has(key)) byAnswer.set(key, []);
+      byAnswer.get(key).push(r);
+    }
+    return { byAnswer, unmatched, figures: rows.filter(r => PICTURE_SYSTEMS.includes(r.system)).length };
+  }
+
+  async function pictureCatalog() {
+    const { byAnswer, unmatched, figures: n } = await figures();
+    const cases = bank.cases.filter(c => byAnswer.has(c.answer));
+    return {
+      systems: bank.SYSTEMS.filter(s => PICTURE_SYSTEMS.includes(s.id)),
+      figures: n,
+      ready: cases.length,
+      hyReady: cases.filter(c => c.hy).length,
+      diagnoses: byAnswer.size,
+      unmatched: [...new Set(unmatched)].sort(),
+    };
+  }
 
   function catalog() {
     return {
@@ -164,8 +232,12 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
    * the run is topped up with seen ones (and the room is told), rather than
    * coming up short.
    */
-  function buildRun(opts, lobby) {
-    const pool = bank.cases.filter(c => (!opts.systems.length || opts.systems.includes(c.system)) && (!opts.hyOnly || c.hy));
+  function buildRun(opts, lobby, byAnswer = null) {
+    // Picture Ladder: every case that has a figure (whatever its system, so a
+    // neuro figure of a craniopharyngioma still plays the Endocrine ladder).
+    const pool = byAnswer
+      ? bank.cases.filter(c => byAnswer.has(c.answer) && (!opts.hyOnly || c.hy))
+      : bank.cases.filter(c => (!opts.systems.length || opts.systems.includes(c.system)) && (!opts.hyOnly || c.hy));
     const seen = seenBy(lobby, opts.skipDays);
     const pick = (list, taken) => {
       const out = [];
@@ -270,15 +342,48 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
 
   function start(lobby) {
     const opts = sanitizeOptions(lobby.clOptions);
+    if (opts.picture) return startPicture(lobby, opts);
     const { queue, notice } = buildRun(opts, lobby);
     if (!queue.length) {
       io.to(lobby.id).emit('error', { message: 'No Clue Ladder cases for that choice yet.' });
       return;
     }
+    begin(lobby, opts, queue, notice, bank.answerList(opts.systems));
+  }
+
+  /** Picture Ladder: load the figures, keep the cases that have one, attach it. */
+  async function startPicture(lobby, opts) {
+    if (lobby.clStarting) return;
+    lobby.clStarting = true;
+    let found;
+    try { found = await figures(); }
+    catch (err) { found = { byAnswer: new Map() }; console.warn('[clue ladder] figures unavailable —', err.message); }
+    finally { lobby.clStarting = false; }
+    if (!lobbies.has(lobby.id) || lobby.status !== 'waiting') return;
+    const { queue, notice } = buildRun(opts, lobby, found.byAnswer);
+    if (!queue.length) {
+      io.to(lobby.id).emit('error', { message: 'No Picture Ladder cases yet: no Neurology figure in FA Images matches a case. Try Classic.' });
+      return;
+    }
+    const withFigures = queue.map(c => {
+      const list = found.byAnswer.get(c.answer);
+      const r = list[Math.floor(Math.random() * list.length)];
+      return { ...c, picture: { url: r.image_url, modality: r.modality || null, reveal: r.reveal_image_url || null } };
+    });
+    // The answer list: the picture systems' diagnoses, plus any other system's
+    // that has a figure in play (so it can be typed).
+    const list = bank.answerList(opts.systems);
+    const have = new Set(list.map(a => a.key));
+    for (const key of found.byAnswer.keys()) if (!have.has(key)) { have.add(key); list.push(...bank.answerList([bank.answers.get(key).system]).filter(a => a.key === key)); }
+    list.sort((x, y) => x.name.localeCompare(y.name));
+    begin(lobby, opts, withFigures, notice, list);
+  }
+
+  function begin(lobby, opts, queue, notice, answerList) {
     lobby.status = 'clue_ladder';
     lobby.cl = {
       opts, queue, notice, idx: -1, phase: 'intro', seconds: opts.seconds,
-      answers: bank.answerList(opts.systems).map(a => ({ name: a.name, aliases: a.aliases })),
+      answers: answerList.map(a => ({ name: a.name, aliases: a.aliases })),
       runs: new Map(), totals: new Map(), timer: null, botTimers: [],
       opensAt: 0, endsAt: 0, reveal: null, revealAt: 0, history: [],
       botPlans: new Map(), ready: new Set(),
@@ -308,6 +413,8 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       maxAttempts: MAX_ATTEMPTS,
       answers: s.answers,
       notice: s.idx === 0 ? s.notice : null,
+      // The figure shows from the first clue (the unblurred one waits for the reveal).
+      picture: c.picture ? { url: c.picture.url, modality: c.picture.modality } : null,
     };
   }
 
@@ -487,6 +594,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       brief: bank.answers.get(c.answer)?.brief || null,
       index: s.idx + 1, total: s.queue.length,
       answer: nameOf(c.answer), group: c.group, clues: c.clues, notes: c.notes || [], ddx: c.ddx || [],
+      picture: c.picture || null,
       system: (() => { const y = bank.SYSTEMS.find(x => x.id === c.system); return y ? { id: y.id, name: y.name, icon: y.icon } : null; })(),
       results, standings: standings(lobby),
       isLast: s.idx >= s.queue.length - 1, msLeft: REVEAL_MS,
@@ -653,11 +761,12 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
 
   return {
     MAX_PLAYERS, COUNT_CHOICES, SECOND_CHOICES, MAX_ATTEMPTS,
-    sanitizeOptions, start, attach, onLeave, reset, catalog,
+    sanitizeOptions, start, attach, onLeave, reset, catalog, pictureCatalog,
     // exported for tests
     _applyGuess: applyGuess, _mine: mine, _onSkip: onSkip, _reviewFor: reviewFor,
   };
 };
 
 module.exports.pointsFor = pointsFor;
+module.exports.answerForFigure = answerForFigure;
 module.exports.MAX_ATTEMPTS = MAX_ATTEMPTS;
