@@ -1210,9 +1210,10 @@ export function playScanFanfare(won = false) {
 // running while muted (the master gain is zero then), so unmuting brings the
 // music straight back.
 const PSY_BPM = 112;
-// Twice the old level (0.11) at the default setting; the player's own music
-// volume (0–200%, kept in this browser) scales it from there.
-const PSY_GAIN = 0.22;
+// About four times the original level (0.11) at the default setting, behind
+// a limiter so the loud default cannot clip; the player's own music volume
+// (0–200%, kept in this browser) scales it from there.
+const PSY_GAIN = 0.45;
 const PSY_VOL_KEY = 'psy_music_vol';
 let psyVol = (() => {
   try { const v = Number(localStorage.getItem(PSY_VOL_KEY)); return Number.isFinite(v) && localStorage.getItem(PSY_VOL_KEY) !== null ? Math.min(2, Math.max(0, v)) : 1; } catch { return 1; }
@@ -1452,7 +1453,16 @@ export function startPsychosisMusic() {
   try { c = getCtx(); } catch { return; }
   const bus = c.createGain();
   bus.gain.value = PSY_GAIN * psyVol;
-  bus.connect(out());
+  // Limiter: keeps the louder default (and 200% on the slider) clean.
+  const lim = c.createDynamicsCompressor();
+  lim.threshold.value = -8;
+  lim.knee.value = 6;
+  lim.ratio.value = 12;
+  lim.attack.value = 0.003;
+  lim.release.value = 0.2;
+  bus.connect(lim);
+  lim.connect(out());
+  bus.psyLimiter = lim;
   psyGain = bus;
   // Sidechain-style pump: pad, bass and arp go through this, which dips on every kick.
   const duck = c.createGain();
@@ -1577,8 +1587,8 @@ export function stopPsychosisMusic() {
       const c = g.context;
       g.gain.setValueAtTime(g.gain.value, c.currentTime);
       g.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.25);
-      setTimeout(() => { try { g.disconnect(); } catch (_) {} }, 400);
-    } catch { try { g.disconnect(); } catch (_) {} }
+      setTimeout(() => { try { g.disconnect(); g.psyLimiter?.disconnect(); } catch (_) {} }, 400);
+    } catch { try { g.disconnect(); g.psyLimiter?.disconnect(); } catch (_) {} }
   }
   if (psyDelay) { try { psyDelay.disconnect(); } catch (_) {} psyDelay = null; }
 }

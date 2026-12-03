@@ -113,10 +113,32 @@ function impact(bus, { at = 0, peak = 0.32, from = 160, dur = 0.5 } = {}) {
   noise(bus, { at, dur: 0.08, peak: peak * 0.4, from: 3000, to: 300, type: 'lowpass', attack: 0.002 });
 }
 
+// A limiter in front of the app's output, so the loud hits (the countdown,
+// FIGHT) can be pushed hard without clipping into harsh distortion.
+const limiters = new WeakMap(); // output node -> limiter
+function limited(bus) {
+  let lim = limiters.get(bus.out);
+  if (!lim) {
+    lim = bus.c.createDynamicsCompressor();
+    lim.threshold.value = -6;
+    lim.knee.value = 4;
+    lim.ratio.value = 14;
+    lim.attack.value = 0.002;
+    lim.release.value = 0.18;
+    lim.connect(bus.out);
+    limiters.set(bus.out, lim);
+  }
+  return { c: bus.c, out: lim };
+}
+
 const play = (fn) => (...args) => {
   const bus = sfxBus();
-  if (bus) { try { fn(bus, ...args); } catch { /* audio is a nicety */ } }
+  if (bus) { try { fn(limited(bus), ...args); } catch { /* audio is a nicety */ } }
 };
+
+// The 3-2-1-FIGHT countdown (and the FIGHT hit the cyber breach reuses) plays
+// at about twice its first level so it cuts through the music.
+const LOUD = 2.2;
 
 const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -133,25 +155,25 @@ export const sprintSfx = {
   // 3, 2, 1: a deep synth stab over a sub hit, rising a step each time.
   count: play((b, n = 3) => {
     const base = { 3: 41, 2: 43, 1: 46 }[n] || 41;
-    impact(b, { peak: 0.26, from: 140 });
+    impact(b, { peak: 0.26 * LOUD, from: 140 });
     for (const [m, det] of [[base + 24, -12], [base + 24, 12], [base + 31, 0], [base + 36, 0]]) {
-      tone(b, { freq: midi(m), dur: 0.42, peak: 0.035, type: 'sawtooth', detune: det, lp: 2200, echo: true });
+      tone(b, { freq: midi(m), dur: 0.42, peak: 0.035 * LOUD, type: 'sawtooth', detune: det, lp: 2200, echo: true });
     }
-    noise(b, { dur: 0.6, peak: 0.035, from: 6000, to: 900, q: 0.7, echo: true });
+    noise(b, { dur: 0.6, peak: 0.035 * LOUD, from: 6000, to: 900, q: 0.7, echo: true });
   }),
   // FIGHT: a huge distorted chord, a crash and a glitch stutter.
   fight: play((b) => {
-    impact(b, { peak: 0.4, from: 190, dur: 0.8 });
+    impact(b, { peak: 0.4 * LOUD, from: 190, dur: 0.8 });
     for (const [m, det] of [[53, -14], [53, 14], [60, -8], [65, 8], [68, 0], [72, 0]]) {
-      tone(b, { freq: midi(m), dur: 0.9, peak: 0.05, type: 'sawtooth', detune: det, dirty: true, echo: true });
+      tone(b, { freq: midi(m), dur: 0.9, peak: 0.05 * LOUD, type: 'sawtooth', detune: det, dirty: true, echo: true });
     }
-    noise(b, { dur: 1.1, peak: 0.12, from: 9000, to: 2500, type: 'highpass', q: 0.4, attack: 0.003 });
-    glitch(b, { at: 0.08, n: 8, peak: 0.035 });
+    noise(b, { dur: 1.1, peak: 0.12 * LOUD, from: 9000, to: 2500, type: 'highpass', q: 0.4, attack: 0.003 });
+    glitch(b, { at: 0.08, n: 8, peak: 0.035 * LOUD });
   }),
   // The white flash as the countdown hands over to the first question.
   flash: play((b) => {
-    noise(b, { dur: 0.5, peak: 0.07, from: 1200, to: 8000, q: 1.2, attack: 0.002 });
-    tone(b, { freq: 2600, dur: 0.3, peak: 0.03, type: 'sine', glide: -1800, echo: true });
+    noise(b, { dur: 0.5, peak: 0.07 * LOUD, from: 1200, to: 8000, q: 1.2, attack: 0.002 });
+    tone(b, { freq: 2600, dur: 0.3, peak: 0.03 * LOUD, type: 'sine', glide: -1800, echo: true });
   }),
   // A new question: a laser sweep in and two quick data blips.
   question: play((b) => {
