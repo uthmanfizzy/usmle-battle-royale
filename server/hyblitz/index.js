@@ -29,8 +29,8 @@
  * activity_sessions row (game_mode 'hy_blitz') and the Study Time credit,
  * through the server's own logStudySession.
  *
- * Figures: decks built from Medworld questions (mw_*) carry each question's
- * stem figures. They are looked up when a game starts (opts.imagesFor) and
+ * Figures: decks built from Medworld (mw_*) or MedRx (mrx_*) questions carry
+ * each question's stem figures (MedRx ones come from the imported MedRx pack). They are looked up when a game starts (opts.imagesFor) and
  * shown with the card to the host, and to the answerers whenever they may
  * see the question.
  *
@@ -193,11 +193,15 @@ function hintsFor(c) {
 const FLAG_REASONS = { wrong_answer: 'Answer is wrong', unclear: 'Question is unclear', more_answers: 'Another answer should count', typo: 'Typo or formatting', other: 'Something else' };
 const recentFlags = [];
 
-/** Load the figures for this game's cards (Medworld decks only), then show them. */
+// MedRx questions whose figure is the answer table of the original A–E choices:
+// the card asks in its own words, so that figure would only confuse.
+const NO_FIGURES = new Set(['MRX-336', 'MRX-2246']);
+
+/** Load the figures for this game's cards (Medworld and MedRx decks), then show them. */
 function loadImages(io, room) {
   room.images = {};
-  if (!ctx.imagesFor || !room.deck.startsWith('mw_')) return;
-  const ids = room.order.map(k => DECKS[room.deck].rows[k].id);
+  if (!ctx.imagesFor || !/^(mw|mrx)_/.test(room.deck)) return;
+  const ids = room.order.map(k => DECKS[room.deck].rows[k].id).filter(id => !NO_FIGURES.has(id));
   const startedAt = room.startedAt;
   Promise.resolve(ctx.imagesFor(ids)).then(found => {
     if (rooms.get(room.code) !== room || room.startedAt !== startedAt) return; // a newer game
@@ -332,11 +336,18 @@ function view(room, forHost, pl) {
     players: room.players.map(p => ({ pid: p.pid, name: p.name, signedIn: !!p.userId })),
     me: pl ? pl.pid : null,
     deck: { id: room.deck, name: DECKS[room.deck].name, icon: DECKS[room.deck].icon, count: DECKS[room.deck].rows.length },
-    sourceName: room.sourceName, step: room.step,
+    sourceName: room.sourceName, source: room.source, step: room.step,
     settings: { ...room.settings },
     doneToday: room.phase === 'lobby' ? doneTodayIndexes(room).size : undefined,
     answerer: room.players.length > 1 ? { signedIn: false, many: true } : standing(room, forHost ? g : pl),
     total: room.order.length, index: room.i, rated: room.done,
+    // One mark per card dealt so far, for the progress track: this viewer's
+    // latest grade on it (the last grade given, for the host), or null (skipped).
+    marks: room.phase === 'lobby' ? [] : room.order.slice(0, room.done).map((_, k) => {
+      const tries = room.log.filter(e => e.k === k);
+      const mine = pl ? tries.filter(e => e.pid === pl.pid).pop() : null;
+      return (mine || (pl && isBuzzer(room) ? null : tries[tries.length - 1]))?.grade || null;
+    }),
     score: room.players.length > 1 || isBuzzer(room) ? (pl ? scoreOf(room, pl.pid) : 0) : scoreOf(room, null),
     board: scoreboard(room),
   };
@@ -611,7 +622,47 @@ function attach(io, opts = {}) {
         if (!pool.length) return ack(cb, { ok: false, error: 'Every card here was already done today. Turn off "Skip cards done today" to play them again.' });
       }
       const take = room.settings.count ? Math.min(room.settings.count, pool.length) : pool.length;
-      room.order = shuffle(pool).slice(0, take);
+      beginGame(io, room, shuffle(pool).slice(0, take));
+      ack(cb, { ok: true });
+    });
+
+    // From the results: play the chosen cards of the game just finished again
+    // (say, every card rated Close), with the same players.
+    socket.on('hyb:redo', (p = {}, cb) => {
+      const room = hostRoom(); if (!room || room.phase !== 'done') return ack(cb, { ok: false });
+      if (!room.players.length) return ack(cb, { ok: false, error: 'Nobody is left to answer.' });
+      const want = new Set((Array.isArray(p.ids) ? p.ids : []).map(String));
+      const played = room.order.slice(0, room.done);
+      const order = [...new Set(played.filter(ix => want.has(DECKS[room.deck].rows[ix].id)))];
+      if (!order.length) return ack(cb, { ok: false, error: 'Pick at least one card to redo.' });
+      beginGame(io, room, shuffle(order));
+      ack(cb, { ok: true });
+    });
+
+    // Lobby: the host switches step, source or deck. Each answerer's progress
+    // is reloaded for the new deck.
+    socket.on('hyb:deck', (p = {}, cb) => {
+      const room = hostRoom(); if (!room || room.phase !== 'lobby') return ack(cb, { ok: false });
+      const step = p.step === 'step2' ? 'step2' : 'step1';
+      const source = (CATALOG[step] || []).find(s => s.id === p.source);
+      if (!source || !source.decks.some(d => d.id === p.deck) || !DECKS[p.deck]) return ack(cb, { ok: false, error: 'That deck is not available yet.' });
+      Object.assign(room, { step, source: source.id, sourceName: source.name, deck: p.deck, dealt: new Map() });
+      room.settings.pool = 'all';
+      for (const pl of room.players) {
+        pl.progress = null;
+        if (!pl.userId) continue;
+        loadProgress(pl.userId, room.deck).then(map => {
+          if (rooms.get(room.code) !== room || !room.players.includes(pl) || room.deck !== p.deck) return;
+          pl.progress = map;
+          broadcast(io, room);
+        });
+      }
+      ack(cb, { ok: true });
+      broadcast(io, room);
+    });
+
+    function beginGame(io, room, order) {
+      room.order = order;
       room.mode = room.players.length >= 2 ? 'buzzer' : 'classic';
       room.everyone = new Map(room.players.map(pl => [pl.pid, { name: pl.name, userId: pl.userId }]));
       room.i = 0; room.done = 0; room.log = []; room.buzz = null; room.out = new Set();
@@ -619,9 +670,8 @@ function attach(io, opts = {}) {
       room.phase = 'play'; room.askedAt = Date.now();
       room.saved = false; room.startedAt = Date.now();
       loadImages(io, room);
-      ack(cb, { ok: true });
       broadcast(io, room);
-    });
+    }
 
     // Buzzer mode: an answerer claims the card. The first buzz the server receives wins.
     socket.on('hyb:buzz', (p = {}) => {

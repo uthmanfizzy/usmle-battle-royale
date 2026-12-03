@@ -7,13 +7,13 @@ import './HyBlitz.css';
 import './HyBlitzFx.css';
 
 /**
- * HY Blitz — two-player rapid fire. The host picks a source and deck, opens a
+ * HY Blitz — two-player rapid fire. The host picks a step, source and deck (DeckPicker), opens a
  * lobby and shares the code; a friend joins. The host reads each question out
  * loud, sees the answer, and rates the friend: Got it, Close or Missed. The
  * friend's screen shows the question only if the host allows it; otherwise a
  * "say it out loud" screen. Answers reach the friend only once rated.
  *
- * Step comes from ?step=1|2 (defaults to Step 1; switchable on the page); ?join=CODE opens straight
+ * Step comes from ?step=1|2 (the default in the host picker); ?join=CODE opens straight
  * into the join box with the code filled in.
  *
  * Finished games are saved on the server (hy_blitz_games); a signed-in player
@@ -86,6 +86,7 @@ export default function HyBlitz() {
   const [connected, setConnected] = useState(socket.connected);
   const [history, setHistory] = useState([]);
   const [progress, setProgress] = useState(null);
+  const [setup, setSetup] = useState(false); // the "Host a lobby" picker
   const signedIn = !!getToken();
 
   // Recent games and progress, refreshed whenever the player is back on the home screen.
@@ -124,17 +125,19 @@ export default function HyBlitz() {
     if (!connected && state) { setState(null); setClosed('Connection lost. Open a new lobby to keep playing.'); }
   }, [connected, state]);
 
-  const sources = catalog?.[step] || [];
-  const source = sources.find(s => s.id === sourceId) || null;
-
-  const pickStep = (s) => { setStep(s); setSourceId(null); setDeckId(null); };
   const rememberName = () => { if (!getCachedUser()?.username) setGuestName(name); };
 
-  const host = async () => {
+  const openSetup = () => {
     if (!name.trim()) return setError('Enter your name first.');
+    setError(''); setSetup(true);
+  };
+  const host = async (pick) => {
     rememberName();
-    const r = await emitAck('hyb:create', { step, source: sourceId, deck: deckId, name, skipToday: readSkip() });
-    if (!r.ok) setError(r.error || 'Could not open a lobby.');
+    setStep(pick.step); setSourceId(pick.source); setDeckId(pick.deck);
+    const r = await emitAck('hyb:create', { ...pick, name, skipToday: readSkip() });
+    if (!r.ok) return r.error || 'Could not open a lobby.';
+    setSetup(false);
+    return '';
   };
 
   const join = async () => {
@@ -149,7 +152,7 @@ export default function HyBlitz() {
 
   if (state) {
     let screen;
-    if (state.phase === 'lobby') screen = <Lobby s={state} onLeave={leave} />;
+    if (state.phase === 'lobby') screen = <Lobby s={state} onLeave={leave} catalog={catalog} progress={progress} />;
     else if (state.phase === 'play') {
       if (state.mode === 'buzzer') screen = state.role === 'host' ? <ArbiterPlay s={state} /> : <BuzzPlay s={state} />;
       else screen = state.role === 'host' ? <HostPlay s={state} /> : <GuestPlay s={state} />;
@@ -173,49 +176,10 @@ export default function HyBlitz() {
         <div className="hb-bolt" aria-hidden="true">⚡</div>
         <h1 className="hb-title">HY BLITZ</h1>
         <p className="hb-tag">One asks. One answers out loud. Rapid fire. With three or more, it is a buzzer race.</p>
-        <div className="hb-steps" role="group" aria-label="Exam">
-          <button className={step === 'step1' ? 'is-on' : ''} aria-pressed={step === 'step1'} onClick={() => pickStep('step1')}>📘 Step 1</button>
-          <button className={step === 'step2' ? 'is-on' : ''} aria-pressed={step === 'step2'} onClick={() => pickStep('step2')}>🩺 Step 2 CK</button>
-        </div>
       </header>
 
       {closed && <p className="hb-note" role="status">{closed}</p>}
       {!connected && <p className="hb-note">Connecting…</p>}
-
-      <section className="hb-panel">
-        <h2 className="hb-h2">1 · Where should the questions come from?</h2>
-        <div className="hb-grid">
-          {sources.map(s => {
-            const live = s.decks.some(d => !d.soon);
-            return (
-              <button key={s.id} className={`hb-tile${sourceId === s.id ? ' is-on' : ''}`} disabled={!live}
-                onClick={() => { setSourceId(s.id); setDeckId(s.decks.find(d => !d.soon)?.id || null); }}>
-                <span className="hb-tile-icon" aria-hidden="true">{s.icon}</span>
-                <span className="hb-tile-name">{s.name}</span>
-                {!live && <span className="hb-chip">SOON</span>}
-              </button>
-            );
-          })}
-        </div>
-
-        {source && (
-          <>
-            <h2 className="hb-h2">2 · Pick a deck</h2>
-            <div className="hb-grid">
-              {source.decks.map(d => (
-                <button key={d.id} className={`hb-tile hb-tile--deck${deckId === d.id ? ' is-on' : ''}`} disabled={d.soon} onClick={() => setDeckId(d.id)}>
-                  <span className="hb-tile-icon" aria-hidden="true">{d.icon}</span>
-                  <span className="hb-tile-name">{d.name}</span>
-                  {d.soon ? <span className="hb-chip">SOON</span> : <span className="hb-count">{d.count} cards</span>}
-                  {!d.soon && progress?.[d.id]?.seen > 0 && (
-                    <span className="hb-tile-prog">{progress[d.id].seen} seen · {progress[d.id].close + progress[d.id].miss} to review</span>
-                  )}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </section>
 
       <section className="hb-panel hb-panel--go">
         <label className="hb-field">
@@ -224,8 +188,8 @@ export default function HyBlitz() {
         </label>
         <div className="hb-go">
           <div className="hb-go-col">
-            <button className="hb-btn hb-btn--primary" disabled={!deckId || !connected} onClick={host}>Host a lobby</button>
-            <p className="hb-hint">You ask the questions and rate the answers. With 2+ friends you are the arbiter and they buzz in.</p>
+            <button className="hb-btn hb-btn--primary" disabled={!connected || !catalog} onClick={openSetup}>Host a lobby</button>
+            <p className="hb-hint">Pick the exam, source and subject, then ask the questions and rate the answers. With 2+ friends you are the arbiter and they buzz in.</p>
           </div>
           <div className="hb-or">or</div>
           <div className="hb-go-col">
@@ -238,6 +202,11 @@ export default function HyBlitz() {
         </div>
         {error && <p className="hb-error" role="alert">{error}</p>}
       </section>
+
+      {setup && (
+        <DeckPicker catalog={catalog} progress={progress} title="Host a lobby" action="Open lobby ⚡"
+          start={{ step, source: sourceId, deck: deckId }} onPick={host} onClose={() => setSetup(false)} />
+      )}
 
       <ProgressPanel progress={progress} signedIn={signedIn} sources={catalog} />
 
@@ -259,8 +228,97 @@ export default function HyBlitz() {
   );
 }
 
-function Lobby({ s, onLeave }) {
+/**
+ * Choose what to play: exam step, then source, then subject / system. Used
+ * when hosting a lobby and, by the host, to switch deck inside the lobby.
+ * onPick resolves to an error message ('' when done).
+ */
+function DeckPicker({ catalog, progress, title, action, start = {}, onPick, onClose }) {
+  const firstLive = (src) => src?.decks.find(d => !d.soon)?.id || null;
+  const liveSources = (st) => (catalog?.[st] || []).filter(x => x.decks.some(d => !d.soon));
+  const [step, setStep] = useState(start.step || 'step1');
+  const [sourceId, setSourceId] = useState(() => start.source || liveSources(start.step || 'step1')[0]?.id || null);
+  const [deckId, setDeckId] = useState(() => start.deck || firstLive(liveSources(start.step || 'step1').find(x => x.id === (start.source || liveSources(start.step || 'step1')[0]?.id))));
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const sources = catalog?.[step] || [];
+  const source = sources.find(x => x.id === sourceId) || null;
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  const pickStep = (st) => {
+    setStep(st);
+    const src = liveSources(st)[0] || null;
+    setSourceId(src?.id || null); setDeckId(firstLive(src));
+  };
+  const go = async () => {
+    setBusy(true); setErr('');
+    const e = await onPick({ step, source: sourceId, deck: deckId });
+    setBusy(false);
+    if (e) setErr(e);
+  };
+  return (
+    <div className="hb-pick-wrap" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
+      <div className="hb-pick" onClick={(e) => e.stopPropagation()}>
+        <div className="hb-pick-head">
+          <h2 className="hb-h2">{title}</h2>
+          <button type="button" className="hb-link" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <h3 className="hb-h3">1 · Exam</h3>
+        <div className="hb-steps" role="group" aria-label="Exam">
+          <button className={step === 'step1' ? 'is-on' : ''} aria-pressed={step === 'step1'} onClick={() => pickStep('step1')}>📘 Step 1</button>
+          <button className={step === 'step2' ? 'is-on' : ''} aria-pressed={step === 'step2'} onClick={() => pickStep('step2')}>🩺 Step 2 CK</button>
+        </div>
+        <h3 className="hb-h3">2 · Question source</h3>
+        <div className="hb-grid">
+          {sources.map(x => {
+            const live = x.decks.some(d => !d.soon);
+            return (
+              <button key={x.id} className={`hb-tile${sourceId === x.id ? ' is-on' : ''}`} disabled={!live}
+                onClick={() => { setSourceId(x.id); setDeckId(firstLive(x)); }}>
+                <span className="hb-tile-icon" aria-hidden="true">{x.icon}</span>
+                <span className="hb-tile-name">{x.name}</span>
+                {!live && <span className="hb-chip">SOON</span>}
+              </button>
+            );
+          })}
+        </div>
+        {source && (
+          <>
+            <h3 className="hb-h3">3 · Subject / system</h3>
+            <div className="hb-grid">
+              {source.decks.map(d => {
+                const pr = progress?.[d.id];
+                return (
+                  <button key={d.id} className={`hb-tile hb-tile--deck${deckId === d.id ? ' is-on' : ''}`} disabled={d.soon} onClick={() => setDeckId(d.id)}>
+                    <span className="hb-tile-icon" aria-hidden="true">{d.icon}</span>
+                    <span className="hb-tile-name">{d.name}</span>
+                    {d.soon ? <span className="hb-chip">SOON</span> : <span className="hb-count">{d.count} cards</span>}
+                    {!d.soon && pr?.seen > 0 && <span className="hb-tile-prog">{pr.right} mastered · {pr.close + pr.miss} to review</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+        {err && <p className="hb-error" role="alert">{err}</p>}
+        <button className="hb-btn hb-btn--primary hb-btn--big" disabled={!deckId || busy} onClick={go}>{busy ? 'One moment…' : action}</button>
+      </div>
+    </div>
+  );
+}
+
+function Lobby({ s, onLeave, catalog, progress }) {
   const isHost = s.role === 'host';
+  const [picking, setPicking] = useState(false);
+  const changeDeck = async (pick) => {
+    const r = await emitAck('hyb:deck', pick);
+    if (!r.ok) return r.error || 'Could not switch deck.';
+    setPicking(false);
+    return '';
+  };
   const many = s.players.length > 1;
   const set = (patch) => socket.emit('hyb:settings', patch);
   const [msg, setMsg] = useState('');
@@ -276,8 +334,15 @@ function Lobby({ s, onLeave }) {
   return (
     <div className="hb hb-lobby">
       <button className="hb-back" onClick={onLeave}>← Leave lobby</button>
-      <p className="hb-eyebrow">{s.sourceName} · {s.deck.icon} {s.deck.name}</p>
+      <div className="hb-lobby-deck">
+        <span className="hb-eyebrow">{s.step === 'step2' ? '🩺 Step 2 CK' : '📘 Step 1'} · {s.sourceName} · {s.deck.icon} {s.deck.name} · {s.deck.count} cards</span>
+        {isHost && catalog && <button className="hb-btn hb-btn--ghost hb-btn--sm" onClick={() => setPicking(true)}>Change</button>}
+      </div>
       <h1 className="hb-title hb-title--sm">Lobby</h1>
+      {picking && (
+        <DeckPicker catalog={catalog} progress={progress} title="Change what you play" action="Use this deck"
+          start={{ step: s.step, source: s.source, deck: s.deck.id }} onPick={changeDeck} onClose={() => setPicking(false)} />
+      )}
 
       <div className="hb-code-card">
         <span className="hb-code-label">Lobby code</span>
@@ -367,12 +432,44 @@ function Lobby({ s, onLeave }) {
   );
 }
 
+/**
+ * The game's progress: which card this is, a track with one mark per card
+ * (green Got it, amber Close, red Missed, grey not answered, the current card
+ * outlined), and the counts spelled out under it.
+ */
 function Progress({ s }) {
+  const marks = s.marks || [];
+  const n = (g) => marks.filter(m => m === g).length;
+  const left = Math.max(0, s.total - marks.length);
+  const many = s.total > 40; // too many cards for one mark each: a stacked bar instead
+  const pc = (k) => `${(k / Math.max(1, s.total)) * 100}%`;
   return (
     <div className="hb-progress">
-      <span>Q {Math.min(s.index + 1, s.total)} / {s.total}</span>
-      <div className="hb-bar"><div style={{ width: `${(s.rated / Math.max(1, s.total)) * 100}%` }} /></div>
-      <span className="hb-score">{s.score} pts</span>
+      <div className="hb-progress-head">
+        <span className="hb-progress-n">Card <b>{Math.min(s.index + 1, s.total)}</b> of {s.total}</span>
+        <span className="hb-score">{s.score} pts</span>
+      </div>
+      {many ? (
+        <div className="hb-track hb-track--bar" aria-hidden="true">
+          <i className="m-right" style={{ width: pc(n('right')) }} />
+          <i className="m-close" style={{ width: pc(n('close')) }} />
+          <i className="m-miss" style={{ width: pc(n('miss')) }} />
+          <i className="m-skip" style={{ width: pc(n(null)) }} />
+        </div>
+      ) : (
+        <ol className="hb-track" aria-hidden="true">
+          {Array.from({ length: s.total }, (_, k) => (
+            <li key={k} className={k < marks.length ? `m-${marks[k] || 'skip'}` : k === s.index ? 'is-now' : ''} />
+          ))}
+        </ol>
+      )}
+      <div className="hb-progress-legend">
+        <span className="r">✓ {n('right')} got it</span>
+        <span className="c">~ {n('close')} close</span>
+        <span className="m">✗ {n('miss')} missed</span>
+        {n(null) > 0 && <span className="s">– {n(null)} not answered</span>}
+        <span className="l">{left} to go</span>
+      </div>
     </div>
   );
 }
@@ -618,6 +715,7 @@ function Results({ s, onLeave }) {
   const counts = s.results.reduce((c, r) => ({ ...c, [r.grade]: (c[r.grade] || 0) + 1 }), {});
   const shown = useCountUp(pct);
   const rank = pct >= 90 ? ['🏆', 'Legendary'] : pct >= 75 ? ['🥇', 'On fire'] : pct >= 50 ? ['⭐', 'Solid run'] : ['💪', 'Keep going'];
+  const redo = useRedo(s);
   return (
     <div className="hb hb-results">
       <p className="hb-eyebrow">{s.deck.icon} {s.deck.name} · {s.guestName || 'Your friend'} answered</p>
@@ -637,9 +735,11 @@ function Results({ s, onLeave }) {
           ? '✓ These ratings are saved to your HY Blitz progress.'
           : 'Sign in next time to keep these ratings as your progress.'}</p>
       )}
+      {redo.bar}
       <ol className="hb-list">
         {s.results.map((r, k) => (
           <li key={k} className={`hb-li hb-li--${r.grade || 'skip'}`} style={{ '--d': `${Math.min(k, 20) * 40}ms` }}>
+            {redo.box(r)}
             <span className="hb-li-grade" aria-label={r.grade ? GRADE[r.grade].label : 'Not rated'}>{r.grade ? GRADE[r.grade].icon : '–'}</span>
             <div className="hb-li-body">
               <p className="hb-li-q">{r.q}</p><p className="hb-li-a">{r.a}</p>
@@ -655,6 +755,44 @@ function Results({ s, onLeave }) {
       </div>
     </div>
   );
+}
+
+/**
+ * Results, host only: choose cards from this game to play again with the same
+ * players. Close cards are picked to start with; quick buttons pick Close, or
+ * Close + Missed, and each card in the list has its own tick box.
+ */
+function useRedo(s) {
+  const isHost = s.role === 'host';
+  const ids = (g) => s.results.filter(r => g.includes(r.grade)).map(r => r.id);
+  const [pick, setPick] = useState(() => new Set(ids(['close'])));
+  const [msg, setMsg] = useState('');
+  const toggle = (id) => setPick(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const go = async () => {
+    const r = await emitAck('hyb:redo', { ids: [...pick] });
+    if (!r.ok) setMsg(r.error || 'Could not start.');
+  };
+  const bar = !isHost ? null : (
+    <section className="hb-redo">
+      <h2 className="hb-h2">Redo cards with {s.players.length > 1 ? 'your friends' : s.guestName || 'your partner'}</h2>
+      <p className="hb-hint">Tick the cards to play again, or pick a group:</p>
+      <div className="hb-seg hb-redo-quick">
+        <button className={pick.size && ids(['close']).every(i => pick.has(i)) && pick.size === ids(['close']).length ? 'is-on' : ''} disabled={!ids(['close']).length} onClick={() => setPick(new Set(ids(['close'])))}>~ Close ({ids(['close']).length})</button>
+        <button disabled={!ids(['close', 'miss']).length} onClick={() => setPick(new Set(ids(['close', 'miss'])))}>~ Close + ✗ Missed ({ids(['close', 'miss']).length})</button>
+        <button disabled={!pick.size} onClick={() => setPick(new Set())}>Clear</button>
+      </div>
+      <button className="hb-btn hb-btn--primary" disabled={!pick.size || !s.players.length} onClick={go}>
+        {pick.size ? `Redo ${pick.size} card${pick.size === 1 ? '' : 's'} ↻` : 'Tick cards to redo'}
+      </button>
+      {msg && <p className="hb-error" role="alert">{msg}</p>}
+    </section>
+  );
+  const box = (r) => (!isHost ? null : (
+    <label className="hb-li-pick" title="Redo this card">
+      <input type="checkbox" checked={pick.has(r.id)} onChange={() => toggle(r.id)} aria-label={`Redo: ${r.q}`} />
+    </label>
+  ));
+  return { bar, box };
 }
 
 /** A card's figures (Medworld question images). Tap one to see it full screen. */
@@ -861,6 +999,7 @@ function BuzzResults({ s, onLeave }) {
   const top = s.board[0];
   const tie = s.board.length > 1 && s.board[1].score === top?.score;
   const me = s.board.find(p => p.pid === s.me);
+  const redo = useRedo(s);
   return (
     <div className="hb hb-results">
       <p className="hb-eyebrow">{s.deck.icon} {s.deck.name} · buzzer race · {s.results.length} cards</p>
@@ -873,9 +1012,11 @@ function BuzzResults({ s, onLeave }) {
           ? '✓ The arbiter’s ratings of your answers are saved to your HY Blitz progress.'
           : 'Sign in next time to keep these ratings as your progress.'}</p>
       )}
+      {redo.bar}
       <ol className="hb-list">
         {s.results.map((r, k) => (
           <li key={k} className={`hb-li hb-li--${r.attempts.length ? r.attempts[r.attempts.length - 1].grade : 'skip'}`} style={{ '--d': `${Math.min(k, 20) * 40}ms` }}>
+            {redo.box(r)}
             <span className="hb-li-grade">{r.attempts.some(a => a.grade === 'right') ? '✓' : r.attempts.length ? '✗' : '–'}</span>
             <div className="hb-li-body">
               <p className="hb-li-q">{r.q}</p>
@@ -1076,7 +1217,7 @@ function AnswererCard({ s }) {
     <div className="hb-standing">
       <span className="hb-role">{who} · {s.deck.name}</span>
       <Bar right={a.right} review={a.review} total={a.total} />
-      <span className="hb-standing-line">{a.seen} of {a.total} seen · {a.right} ✓ · {a.review} to review</span>
+      <span className="hb-standing-line"><b className="r">✓ {a.right} mastered</b> · <b className="m">{a.review} to review</b> (close or missed) · {Math.max(0, a.total - a.seen)} not seen yet</span>
     </div>
   );
 }
@@ -1112,23 +1253,38 @@ function ProgressPanel({ progress, signedIn, sources }) {
     }
   }
   if (!live.length) return null;
+  live.sort((x, y) => (y.seen > 0) - (x.seen > 0)); // started decks first
   return (
     <section className="hb-panel">
-      <h2 className="hb-h2">Your progress <span className="hb-h2-sub">rated by your friends when you answer</span></h2>
+      <h2 className="hb-h2">Your progress</h2>
+      <p className="hb-hint">Each card counts the latest rating a friend gave your answer.</p>
+      <div className="hb-legend" aria-label="Key">
+        <span><i className="k-right" /> Mastered (got it)</span>
+        <span><i className="k-close" /> Close</span>
+        <span><i className="k-miss" /> Missed</span>
+        <span><i className="k-new" /> Not seen yet</span>
+      </div>
       <ul className="hb-prog">
-        {live.map(d => (
-          <li key={d.id}>
-            <div className="hb-prog-head">
-              <span className="hb-prog-name">{d.icon} {d.name} <small>{d.source}</small></span>
-              <span className="hb-prog-pct">{d.seen ? Math.round((d.right / d.total) * 100) : 0}% mastered</span>
-            </div>
-            <Bar right={d.right} close={d.close} miss={d.miss} total={d.total} />
-            <div className="hb-prog-line">
-              {d.seen} / {d.total} seen · <b className="r">{d.right} ✓</b> · <b className="c">{d.close} ~</b> · <b className="m">{d.miss} ✗</b>
-              {d.ratedBy?.length > 0 && <> · rated by {d.ratedBy.join(', ')}</>}
-            </div>
-          </li>
-        ))}
+        {live.map(d => {
+          const pct = Math.round((d.right / Math.max(1, d.total)) * 100);
+          const unseen = Math.max(0, d.total - d.seen);
+          return (
+            <li key={d.id} className={d.seen ? '' : 'is-new'}>
+              <div className="hb-prog-head">
+                <span className="hb-prog-name">{d.icon} {d.name} <small>{d.source}</small></span>
+                <span className="hb-prog-pct">{d.seen ? <><b>{d.right}</b> of {d.total} mastered · {pct}%</> : 'Not started'}</span>
+              </div>
+              <Bar right={d.right} close={d.close} miss={d.miss} total={d.total} />
+              {d.seen > 0 && (
+                <div className="hb-prog-line">
+                  <b className="r">✓ {d.right} mastered</b> · <b className="c">~ {d.close} close</b> · <b className="m">✗ {d.miss} missed</b> · {unseen} not seen yet
+                  {d.close + d.miss > 0 && <span className="hb-prog-tip"> → {d.close + d.miss} in your review pile (“Got wrong” in the lobby)</span>}
+                  {d.ratedBy?.length > 0 && <span className="hb-prog-by"> · rated by {d.ratedBy.join(', ')}</span>}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
