@@ -204,6 +204,7 @@ export const BANKS = {
       cardio: { cases: UWC_CARDIO_CASES, chapters: UWC_CARDIO_CHAPTERS },
     },
     kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
+    wordmark: ['Medworld', 'Concise'], // a plain title only: no kicker, blurb or stats
     blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 40 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
     ask: 'Best answer?',
   },
@@ -550,11 +551,19 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
     <div className="hq-setup">
       <div className="hq-topbar">
         <button type="button" className="hq-back" onClick={onExit}>← {exitLabel}</button>
-        <span className="hq-top-title">{bank.label}</span>
+        {!bank.wordmark && <span className="hq-top-title">{bank.label}</span>}
         {onSettings && <button type="button" className="uwc-gear" onClick={onSettings} aria-label="Display settings" title="Display settings">⚙</button>}
         <MusicButton on={musicOn} onToggle={toggleMusic} />
       </div>
 
+      {bank.wordmark ? (
+        <header className="hq-hero hq-hero--wordmark">
+          <h1 className="hq-wordmark">
+            <span className="hq-wordmark-main">{bank.wordmark[0]}</span>
+            <span className="hq-wordmark-sub">{bank.wordmark[1]}</span>
+          </h1>
+        </header>
+      ) : (
       <header className="hq-hero">
         <span className="hq-kicker"><span className="hq-pulse-dot" /> {bank.kicker}</span>
         <h1>{bank.h1[0]}<em>{bank.h1[1]}</em>{bank.h1[2]}</h1>
@@ -568,6 +577,7 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
         {/* Admin only (renders nothing for anyone else): reported cases. */}
         {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
       </header>
+      )}
 
       {clinic && bank === BANKS.diseases && cfg.subject === 'biochem' && (
         <div className="hq-modes" role="radiogroup" aria-label="Style">
@@ -699,6 +709,9 @@ function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, 
           </button>
         )}
       </div>
+      {/* Admin only (renders nothing for anyone else): reported cases, kept
+          out of the wordmark header. */}
+      {bank.wordmark && bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
     </div>
   );
 }
