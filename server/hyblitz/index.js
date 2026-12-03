@@ -74,11 +74,14 @@ const mwImmuno = require('../buzzfun/uworld/immunology').map(r => ({
 }));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
 const icPsych = require('./decks/ic_psych').map(r => ({ id: hashId('psych', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));
+// MedRx endocrinology: original HY Blitz cards, one per MedRx question (MRX-nnn).
+const mrxEndo = require('./decks/mrx_endo').map(r => ({ id: r[0], topic: r[1], q: r[2], ask: r[3], a: r[4], wrong: r[5] || [], why: r[6] || '', kind: '' }));
 
 const DECKS = {
   mw_pulm: { name: 'Pulmonology', icon: '🫁', rows: mwPulm },
   mw_cardio: { name: 'Cardiology', icon: '❤️', rows: mwCardio },
   mw_immuno: { name: 'Immunology', icon: '🛡️', rows: mwImmuno },
+  mrx_endo: { name: 'Endocrinology', icon: '🦋', rows: mrxEndo },
   ic_ob: { name: 'Obstetrics', icon: '🤰', rows: icOb },
   ic_psych: { name: 'Psychiatry', icon: '💭', rows: icPsych },
 };
@@ -95,6 +98,7 @@ const CATALOG = {
         { id: 'mw_endo', name: 'Endocrinology', icon: '🦋', soon: true },
       ],
     },
+    { id: 'medrx', name: 'MedRx', icon: '💊', decks: [{ id: 'mrx_endo' }] },
     { id: 'amboss_quest', name: 'Amboss Quest', icon: '🧭', decks: [] },
   ],
   step2: [
