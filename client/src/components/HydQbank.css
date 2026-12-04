@@ -654,6 +654,33 @@
   --hq-violet-rgb: 225, 29, 72;
 }
 
+/* Hematology & Oncology: plum. */
+.hq-screen--uwc-hemonc {
+  --hq-bg: #10061a;
+  --hq-card: #1f0d30;
+  --hq-card-2: #28103d;
+  --hq-line: rgba(216, 180, 254, 0.18);
+  --hq-text: #faf5ff;
+  --hq-dim: #c9b3dc;
+  --hq-cyan: #c084fc;
+  --hq-cyan-2: #e9d5ff;
+  --hq-pink: #fb7185;
+  --hq-gold: #ffd166;
+  --hq-violet: #a21caf;
+  --hq-deep: #160822;
+  --hq-track: #33154d;
+  --hq-knob: #431c63;
+  --hq-pop: #2c1243;
+  --hq-on-cyan: #1c0430;
+  --hq-text-2: #f3e8ff;
+  --hq-bg-rgb: 16, 6, 26;
+  --hq-card-rgb: 31, 13, 48;
+  --hq-deep-rgb: 22, 8, 34;
+  --hq-cyan-rgb: 192, 132, 252;
+  --hq-pink-rgb: 251, 113, 133;
+  --hq-violet-rgb: 162, 28, 175;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
