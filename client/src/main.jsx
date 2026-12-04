@@ -32,6 +32,7 @@ const GuidePage         = lazy(() => import('./components/GuidePage'));
 const SettingsPage      = lazy(() => import('./components/SettingsPage'));
 const QuestsPage        = lazy(() => import('./components/QuestsPage'));
 const WeekPlanner       = lazy(() => import('./components/WeekPlanner'));
+const ChallengesPage    = lazy(() => import('./components/ChallengesPage'));
 const ShopPage          = lazy(() => import('./components/ShopPage'));
 const UWorldAdventure   = lazy(() => import('./components/UWorldAdventure'));
 // Not lazy: a tiny config object, and the /saudi-mle route needs it at render.
@@ -187,6 +188,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/settings"       element={<RouteErrorBoundary name="SettingsPage"><SettingsPage /></RouteErrorBoundary>} />
                 <Route path="/quests"         element={<RouteErrorBoundary name="QuestsPage"><QuestsPage /></RouteErrorBoundary>} />
                 <Route path="/planner"        element={<RouteErrorBoundary name="WeekPlanner"><WeekPlanner /></RouteErrorBoundary>} />
+                <Route path="/challenges"     element={<RouteErrorBoundary name="ChallengesPage"><ChallengesPage /></RouteErrorBoundary>} />
                 <Route path="/shop"           element={<RouteErrorBoundary name="ShopPage"><ShopPage /></RouteErrorBoundary>} />
                 <Route path="/medworld" element={<RouteErrorBoundary name="UWorldAdventure"><UWorldAdventure /></RouteErrorBoundary>} />
                 <Route path="/uworld-adventure" element={<MovedTo to="/medworld" />} />

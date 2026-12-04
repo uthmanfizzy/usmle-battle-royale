@@ -5279,6 +5279,8 @@ require('./fatrivia').mount(app, { rateLimit });
 
 // Week Planner — weekly study goals measured against activity_sessions (server/studyplan).
 require('./studyplan').mount(app, { supabase, requireAuth, rateLimit, isMissingTable });
+// Personal Challenges — multi-day goals the player sets themselves (server/challenges).
+require('./challenges').mount(app, { supabase, requireAuth, rateLimit, isMissingTable });
 // HY Arrows — Mehlman Rapid Fire's arrow tables (bank is code: server/hyarrows).
 require('./hyarrows').mount(app, { rateLimit });
 

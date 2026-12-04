@@ -1,0 +1,256 @@
+'use strict';
+
+/**
+ * Personal Challenges — goals a player sets themselves over a stretch of days:
+ * "finish all of Inner Circle in 30 days", "1,000 questions of any mode by
+ * exam day", "40 hours of study this month", "study on 25 of the next 30 days".
+ * A player can run several at once.
+ *
+ * Progress is never self-reported:
+ *   kind 'cover'     distinct questions of a bank RATED in the window
+ *                    (fa_question_ratings — Inner Circle, HY Fun Qbanks), out
+ *                    of the bank's total. countPrior = also count questions
+ *                    rated before the challenge began.
+ *   kind 'questions' questions answered in a mode (activity_sessions)
+ *   kind 'minutes'   minutes studied in a mode   (activity_sessions)
+ *   kind 'days'      days with any study in a mode (activity_sessions)
+ *
+ * The list lives in personal_challenges (personal-challenges-migration.sql, a
+ * manual Supabase run). Until that table exists the client keeps the list in
+ * the browser and sends it with each progress request (POST .../progress).
+ *
+ * Challenge shape (cleanChallenges):
+ *   { id, title, kind, scope, target, start: 'YYYY-MM-DD', end: 'YYYY-MM-DD',
+ *     countPrior, created }
+ *   scope: for 'cover' a key of coverTargets() ('inner_circle',
+ *   'inner_circle:cardio', 'hy_diseases' …); otherwise an
+ *   activity_sessions.game_mode or '_all'.
+ */
+
+const innerCircle = require('../innercircle');
+const hyFun = require('../hyfun');
+
+const DAY_MS = 86400000;
+const MAX = 20;
+
+const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
+  && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+const clampInt = (v, lo, hi) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
+};
+
+// ── What a 'cover' challenge can cover ─────────────────────────────────────
+let coverCache = null;
+/** { key: { label, icon, mode, ids: Set, total, group } } */
+function coverTargets() {
+  if (coverCache) return coverCache;
+  const out = {};
+  const cat = innerCircle.catalog();
+  const allIc = cat.systems.flatMap(s => s.ids);
+  out.inner_circle = { label: 'Inner Circle — every system', icon: '⭕', mode: 'inner_circle', ids: new Set(allIc), group: 'Inner Circle' };
+  for (const s of cat.systems) {
+    out[`inner_circle:${s.id}`] = { label: `Inner Circle — ${s.name}`, icon: s.icon || '⭕', mode: 'inner_circle', ids: new Set(s.ids), group: 'Inner Circle' };
+  }
+  const HY = { hy_diseases: ['HY Diseases', '🩺'], hy_pathology: ['HY Pathology', '🔬'], hy_pharmacology: ['HY Pharmacology', '💊'] };
+  for (const src of hyFun.SOURCES) {
+    // Ratings are stored under the case id; the pool's ids are 'hyf_' + case id.
+    const ids = hyFun.poolFor(src).map(q => String(q.id).replace(/^hyf_/, ''));
+    if (ids.length) out[src] = { label: `${HY[src][0]} — whole Qbank`, icon: HY[src][1], mode: src, ids: new Set(ids), group: 'HY Fun Qbanks' };
+  }
+  for (const v of Object.values(out)) v.total = v.ids.size;
+  coverCache = out;
+  return out;
+}
+
+const publicTargets = () => Object.entries(coverTargets())
+  .map(([key, v]) => ({ key, label: v.label, icon: v.icon, total: v.total, group: v.group }));
+
+function cleanChallenges(raw) {
+  const covers = coverTargets();
+  return (Array.isArray(raw) ? raw : []).slice(0, MAX).map(c => {
+    if (!c || typeof c !== 'object') return null;
+    const kind = ['cover', 'questions', 'minutes', 'days'].includes(c.kind) ? c.kind : null;
+    const scope = String(c.scope || '');
+    if (!kind || !isDate(c.start) || !isDate(c.end) || c.end < c.start) return null;
+    if (kind === 'cover' ? !covers[scope] : !/^[a-z0-9_]{1,60}$/.test(scope)) return null;
+    const span = Math.round((Date.parse(c.end) - Date.parse(c.start)) / DAY_MS) + 1;
+    if (span > 730) return null;
+    const target = kind === 'cover' ? covers[scope].total
+      : clampInt(c.target, 1, kind === 'days' ? span : kind === 'minutes' ? 200000 : 100000);
+    if (!target) return null;
+    return {
+      id: String(c.id || '').replace(/[^\w-]/g, '').slice(0, 40) || Math.random().toString(36).slice(2, 10),
+      title: String(c.title || '').trim().slice(0, 80),
+      kind, scope, target,
+      start: c.start, end: c.end,
+      countPrior: kind === 'cover' && !!c.countPrior,
+      created: typeof c.created === 'string' && !Number.isNaN(Date.parse(c.created)) ? new Date(c.created).toISOString() : new Date().toISOString(),
+    };
+  }).filter(Boolean);
+}
+
+// ── Progress ───────────────────────────────────────────────────────────────
+async function readSessions(supabase, userId, fromIso, toIso) {
+  const all = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    const q = (cols) => supabase.from('activity_sessions').select(cols)
+      .eq('user_id', userId).gte('ended_at', fromIso).lt('ended_at', toIso)
+      .order('ended_at', { ascending: true }).range(from, from + 999);
+    let { data, error } = await q('game_mode, duration_seconds, questions_answered, ended_at');
+    if (error && /questions_answered/i.test(`${error.message} ${error.details || ''}`)) {
+      ({ data, error } = await q('game_mode, duration_seconds, ended_at'));
+    }
+    if (error) throw error;
+    all.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return all;
+}
+
+async function readRatings(supabase, userId, mode) {
+  const all = [];
+  for (let from = 0; from < 20000; from += 1000) {
+    const { data, error } = await supabase.from('fa_question_ratings')
+      .select('question_id, updated_at').eq('user_id', userId).eq('mode', mode)
+      .order('question_id', { ascending: true }).range(from, from + 999);
+    if (error) throw error;
+    all.push(...(data || []));
+    if (!data || data.length < 1000) break;
+  }
+  return all;
+}
+
+/**
+ * { [id]: { done, today, daily: [per-day amounts from start to today/end] } }
+ * tz = getTimezoneOffset() of the player, so days are their local days.
+ */
+async function progressFor(supabase, userId, challenges, tz) {
+  const out = {};
+  if (!supabase || !challenges.length) return out;
+  const covers = coverTargets();
+  const startMs = (d) => Date.parse(`${d}T00:00:00Z`) + tz * 60000;
+  const now = Date.now();
+  const dayOf = (t, start) => Math.floor((t - startMs(start)) / DAY_MS);
+
+  const sessionChs = challenges.filter(c => c.kind !== 'cover');
+  const coverChs = challenges.filter(c => c.kind === 'cover');
+
+  if (sessionChs.length) {
+    const from = Math.min(...sessionChs.map(c => startMs(c.start)));
+    const to = Math.min(now + DAY_MS, Math.max(...sessionChs.map(c => startMs(c.end) + DAY_MS)));
+    let rows = [];
+    try { rows = await readSessions(supabase, userId, new Date(from).toISOString(), new Date(to).toISOString()); }
+    catch (err) { console.warn('[challenges] sessions read failed —', err.message); }
+    for (const c of sessionChs) {
+      const span = dayOf(startMs(c.end), c.start) + 1;
+      const daily = Array(span).fill(0);
+      for (const r of rows) {
+        if (c.scope !== '_all' && r.game_mode !== c.scope) continue;
+        const d = dayOf(Date.parse(r.ended_at), c.start);
+        if (d < 0 || d >= span) continue;
+        if (c.kind === 'questions') daily[d] += Number(r.questions_answered) || 0;
+        else if (c.kind === 'minutes') daily[d] += (Number(r.duration_seconds) || 0) / 60;
+        else if ((Number(r.duration_seconds) || 0) > 0 || (Number(r.questions_answered) || 0) > 0) daily[d] = 1;
+      }
+      out[c.id] = summarise(daily, c, startMs, now);
+    }
+  }
+
+  const byMode = new Map();
+  for (const c of coverChs) {
+    const mode = covers[c.scope].mode;
+    if (!byMode.has(mode)) {
+      byMode.set(mode, readRatings(supabase, userId, mode).catch(err => {
+        console.warn('[challenges] ratings read failed —', err.message);
+        return [];
+      }));
+    }
+  }
+  for (const c of coverChs) {
+    const t = covers[c.scope];
+    const rows = await byMode.get(t.mode);
+    const span = dayOf(startMs(c.end), c.start) + 1;
+    const daily = Array(span).fill(0);
+    let prior = 0;
+    for (const r of rows) {
+      if (!t.ids.has(r.question_id)) continue;
+      const d = dayOf(Date.parse(r.updated_at), c.start);
+      if (d >= 0 && d < span) daily[d] += 1;
+      else if (d < 0 && c.countPrior) prior += 1;
+    }
+    out[c.id] = summarise(daily, c, startMs, now, prior);
+  }
+  return out;
+}
+
+function summarise(daily, c, startMs, now, prior = 0) {
+  const todayIdx = Math.floor((now - startMs(c.start)) / DAY_MS);
+  const round = (v) => Math.round(v * 10) / 10;
+  const done = prior + daily.reduce((a, b) => a + b, 0);
+  return {
+    done: round(done),
+    prior,
+    today: todayIdx >= 0 && todayIdx < daily.length ? round(daily[todayIdx]) : 0,
+    // Only the days so far; the client draws them.
+    daily: daily.slice(0, Math.max(0, Math.min(daily.length, todayIdx + 1))).map(round),
+  };
+}
+
+function mount(app, { supabase, requireAuth, rateLimit, isMissingTable }) {
+  const tzOf = (v) => clampInt(v, -840, 840) ?? 0;
+
+  async function readStored(userId) {
+    const { data, error } = await supabase.from('personal_challenges').select('challenges')
+      .eq('user_id', userId).maybeSingle();
+    if (error) {
+      if (isMissingTable(error, 'personal_challenges')) return { missingTable: true, challenges: null };
+      throw error;
+    }
+    return { challenges: data ? cleanChallenges(data.challenges) : null };
+  }
+
+  app.get('/api/challenges/targets', rateLimit(60, 60000), (req, res) => res.json({ targets: publicTargets() }));
+
+  // The stored list and its progress.
+  app.get('/api/challenges', requireAuth, rateLimit(60, 60000), async (req, res) => {
+    const out = { challenges: null, stored: false, missingTable: false, progress: {}, targets: publicTargets() };
+    if (!supabase) return res.json(out);
+    try {
+      const s = await readStored(req.userId);
+      out.missingTable = !!s.missingTable;
+      if (s.challenges) { out.challenges = s.challenges; out.stored = true; }
+    } catch (err) {
+      console.warn('[challenges] read failed —', err.message);
+    }
+    out.progress = await progressFor(supabase, req.userId, out.challenges || [], tzOf(req.query.tz));
+    res.json(out);
+  });
+
+  // Progress for a list the client holds (browser-only until the table exists).
+  app.post('/api/challenges/progress', requireAuth, rateLimit(60, 60000), async (req, res) => {
+    const list = cleanChallenges(req.body?.challenges);
+    res.json({ progress: await progressFor(supabase, req.userId, list, tzOf(req.body?.tz)) });
+  });
+
+  app.put('/api/challenges', requireAuth, rateLimit(60, 60000), async (req, res) => {
+    const challenges = cleanChallenges(req.body?.challenges);
+    if (!supabase) return res.json({ ok: false });
+    try {
+      const { error } = await supabase.from('personal_challenges').upsert(
+        { user_id: req.userId, challenges, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id' });
+      if (error) {
+        if (isMissingTable(error, 'personal_challenges')) return res.json({ ok: false, missingTable: true });
+        console.error('[challenges] save failed —', error.message);
+        return res.json({ ok: false });
+      }
+      res.json({ ok: true, challenges });
+    } catch (err) {
+      console.error('[challenges] save threw —', err.message);
+      res.json({ ok: false });
+    }
+  });
+}
+
+module.exports = { mount, cleanChallenges, coverTargets, progressFor };

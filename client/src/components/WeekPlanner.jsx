@@ -223,6 +223,7 @@ export default function WeekPlanner() {
             <p className="wp-kicker">STUDY PLAN</p>
             <h1>Week Planner</h1>
           </div>
+          <a className="wp-btn" href="/challenges" style={{ textDecoration: 'none' }}>🏆 Challenges</a>
           <div className="wp-weeknav">
             <button type="button" className="wp-btn" aria-label="Previous week" onClick={() => setWeek(w => addWeeks(w, -1))}>‹</button>
             <span className="wp-weeklabel">{fmtDay(dates[0])} – {fmtDay(dates[6])}{isThisWeek ? <small>This week</small> : null}</span>

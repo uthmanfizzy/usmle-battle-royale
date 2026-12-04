@@ -199,6 +199,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
                 {today.items.length > 5 && <li className="ch-top-empty"><a href="/planner">+{today.items.length - 5} more</a></li>}
               </ul>
               {today.leftMin >= 1 && <p className="ch-goal-foot">≈ {fmtMinutes(today.leftMin)} of study left today</p>}
+              <p className="ch-goal-foot"><a href="/challenges">🏆 Personal challenges →</a></p>
             </div>
           </section>
         </div>
