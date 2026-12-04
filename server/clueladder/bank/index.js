@@ -16,13 +16,14 @@ const SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', rows: [...require('./immuno1')] },
   { id: 'psych', name: 'Psychiatry', icon: '🛋️', rows: [...require('./psych1')] },
   { id: 'neuro', name: 'Neurology', icon: '🧠', rows: [...require('./neuro1')] },
+  { id: 'msk', name: 'Musculoskeletal & Skin', icon: '🦴', rows: [...require('./msk1')] },
 ];
 
 // Diagnoses skipped by "HY only" (they stay guessable, they just never come up).
 const LOW_YIELD = require('./lowyield');
 
 // The brief shown after each reveal: { what, points: [..] } per diagnosis name.
-const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno'), ...require('./briefs-endo'), ...require('./briefs-psych'), ...require('./briefs-neuro') };
+const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno'), ...require('./briefs-endo'), ...require('./briefs-psych'), ...require('./briefs-neuro'), ...require('./briefs-msk') };
 
 const CLUE_COUNT = 6;
 

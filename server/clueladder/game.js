@@ -43,7 +43,8 @@
  *
  * Picture Ladder (options.picture): the same game, but each case opens with
  * an FA Images figure beside its vague first clue, and the clues sharpen from
- * there. Neurology only for now (PICTURE_SYSTEMS). Figures come from the
+ * there. Neurology and Musculoskeletal & Skin (PICTURE_SYSTEMS); the host
+ * picks which. Figures come from the
  * admin-imported fa_images table at match start and are matched to a case by
  * the diagnosis name or one of its aliases; a case with no figure is left
  * out. cl_round carries `picture` ({ url, modality }) and cl_reveal adds
@@ -61,7 +62,7 @@ const SECOND_CHOICES = [60, 90, 120, 180];
 const SKIP_CHOICES = [0, 1, 3, 7];
 const DEFAULTS = Object.freeze({ systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, picture: false });
 // The systems Picture Ladder plays (FA Images chapters with written ladders).
-const PICTURE_SYSTEMS = ['neuro'];
+const PICTURE_SYSTEMS = ['neuro', 'msk'];
 const MAX_PLAYERS = 20;
 const MAX_ATTEMPTS = bank.CLUE_COUNT;      // one guess per clue
 const FAIL_ATTEMPTS = MAX_ATTEMPTS + 1;    // what an unsolved case counts
@@ -106,12 +107,19 @@ function sanitizeOptions(raw) {
     showDdx: typeof o.showDdx === 'boolean' ? o.showDdx : DEFAULTS.showDdx,
     picture: o.picture === true,
   };
-  // Picture Ladder plays its own systems only.
-  if (out.picture) out.systems = PICTURE_SYSTEMS.slice();
+  // Picture Ladder plays its own systems only (all of them when none is picked).
+  if (out.picture) {
+    const mine = out.systems.filter(s => PICTURE_SYSTEMS.includes(s));
+    out.systems = mine.length ? mine : PICTURE_SYSTEMS.slice();
+  }
   return out;
 }
 
 // ── Picture Ladder: FA Images figures matched to cases ──────────────────────
+// Sign → answer key, for figures labelled by a sign rather than the disease.
+const FIGURE_HINTS = Object.entries(require('./bank/figure-hints'))
+  .map(([sign, name]) => [bank.norm(sign), bank.resolve(name)])
+  .filter(([, key]) => key);
 const IMAGE_WORDS = /\b(?:on |seen on |at )?(?:mri|ct|ct scan|x ray|xray|radiograph|angiogram|angiography|fundoscopy|funduscopy|fundus|histology|histopathology|biopsy|gross|gross specimen|imaging|image|appearance|findings?|specimen|axial|sagittal|coronal|stain|micrograph)\b/g;
 
 /** The diagnosis a figure's answer names, or null. */
@@ -132,6 +140,11 @@ function answerForFigure(text) {
       if (al.length >= 5 && al.length > len && label.includes(` ${al} `)) { best = a.key; len = al.length; }
     }
   }
+  if (best) return best;
+  // Then a sign the figure may be labelled with ("Heliotrope rash"); longest wins.
+  for (const [sign, key] of FIGURE_HINTS) {
+    if (sign.length > len && label.includes(` ${sign} `)) { best = key; len = sign.length; }
+  }
   return best;
 }
 
@@ -142,26 +155,38 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
   const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
   const fa = createFaImages({ getSupabase, shuffle });
 
-  /** answerKey -> [figure rows] for the Picture Ladder chapters, plus the labels that matched nothing. */
-  async function figures() {
+  /**
+   * answerKey -> [figure rows] for the chosen Picture Ladder chapters (FA
+   * Images chapter ids match the bank's system ids), plus the labels that
+   * matched nothing.
+   */
+  async function figures(chapters = PICTURE_SYSTEMS) {
     const { rows } = await fa.loadBank();
     const byAnswer = new Map();
     const unmatched = [];
     for (const r of rows) {
-      if (!PICTURE_SYSTEMS.includes(r.system)) continue;
+      if (!chapters.includes(r.system)) continue;
       const key = answerForFigure(r.answer);
       if (!key) { unmatched.push(r.answer); continue; }
       if (!byAnswer.has(key)) byAnswer.set(key, []);
       byAnswer.get(key).push(r);
     }
-    return { byAnswer, unmatched, figures: rows.filter(r => PICTURE_SYSTEMS.includes(r.system)).length };
+    const mine = rows.filter(r => chapters.includes(r.system));
+    return { byAnswer, unmatched, figures: mine.length, rows: mine };
   }
 
   async function pictureCatalog() {
-    const { byAnswer, unmatched, figures: n } = await figures();
+    const { byAnswer, unmatched, figures: n, rows } = await figures();
     const cases = bank.cases.filter(c => byAnswer.has(c.answer));
+    // Each picture system on its own, for the ward picker: the cases whose
+    // diagnosis has a figure from that chapter.
+    const bySystem = Object.fromEntries(PICTURE_SYSTEMS.map(id => {
+      const keys = new Set([...byAnswer].filter(([, list]) => list.some(r => r.system === id)).map(([k]) => k));
+      const mine = bank.cases.filter(c => keys.has(c.answer));
+      return [id, { figures: rows.filter(r => r.system === id).length, ready: mine.length, hyReady: mine.filter(c => c.hy).length }];
+    }));
     return {
-      systems: bank.SYSTEMS.filter(s => PICTURE_SYSTEMS.includes(s.id)),
+      systems: bank.SYSTEMS.filter(s => PICTURE_SYSTEMS.includes(s.id)).map(s => ({ ...s, ...bySystem[s.id] })),
       figures: n,
       ready: cases.length,
       hyReady: cases.filter(c => c.hy).length,
@@ -356,13 +381,14 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     if (lobby.clStarting) return;
     lobby.clStarting = true;
     let found;
-    try { found = await figures(); }
+    try { found = await figures(opts.systems); }
     catch (err) { found = { byAnswer: new Map() }; console.warn('[clue ladder] figures unavailable —', err.message); }
     finally { lobby.clStarting = false; }
     if (!lobbies.has(lobby.id) || lobby.status !== 'waiting') return;
     const { queue, notice } = buildRun(opts, lobby, found.byAnswer);
     if (!queue.length) {
-      io.to(lobby.id).emit('error', { message: 'No Picture Ladder cases yet: no Neurology figure in FA Images matches a case. Try Classic.' });
+      const names = bank.SYSTEMS.filter(s => opts.systems.includes(s.id)).map(s => s.name).join(' or ');
+      io.to(lobby.id).emit('error', { message: `No Picture Ladder cases yet: no ${names} figure in FA Images matches a case. Try Classic.` });
       return;
     }
     const withFigures = queue.map(c => {

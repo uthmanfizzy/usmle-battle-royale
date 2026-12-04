@@ -74,4 +74,12 @@ module.exports = new Set([
   'Pseudopseudohypoparathyroidism',
   'Tertiary hyperparathyroidism',
   'Somatostatinoma',
+
+  // Musculoskeletal & Skin
+  'Glomus tumor',
+  'Freckle',
+  'Ichthyosis vulgaris',
+  'Cherry hemangioma',
+  'Lipoma',
+  'Boxer fracture',
 ]);
