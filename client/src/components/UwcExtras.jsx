@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
 import { renderStem } from '../utils/renderStem';
 import { THEMES as ANKI_THEMES, FONTS, ensureFont } from './anki/ankiCore';
@@ -627,11 +628,15 @@ export function UwcFigures({ images }) {
           </button>
         ))}
       </div>
-      {big && (
+      {/* Rendered at the page root: inside the question card (which animates,
+          so it holds a transform) "fixed" would be trapped in the card and the
+          explanation panel would paint over the figure. */}
+      {big && createPortal(
         <div className="uwc-lightbox" role="dialog" aria-modal="true" aria-label="Figure" onClick={() => setBig(null)}>
           <img src={big} alt="Figure, full size" />
           <button type="button" className="uwc-x uwc-lightbox-x" onClick={() => setBig(null)} aria-label="Close figure">✕</button>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

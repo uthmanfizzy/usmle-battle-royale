@@ -7033,6 +7033,62 @@ app.post('/api/question-issues/resolve', moderatorAuth, async (req, res) => {
   res.json({ ok: true });
 });
 
+// ── MW Concise: "better as the MW Original question" flags ───────────────────
+// An admin flags a Concise case whose concept is better learned from the full
+// MW Original question; a student who reaches it gets a note in the bottom
+// right corner. Anyone reads the list; only the owner or a moderator changes
+// it. Table mw_concise_original_flags (mw-concise-original-flags-migration.sql);
+// until it exists, flags live in memory on this server.
+const mwOrigFlagsMem = new Map();          // question_id -> { note, flagged_by, created_at }
+let mwOrigFlagsCache = null;               // { at, flags } — the table read, briefly cached
+let mwOrigFlagsWarned = false;
+const MW_FLAG_ID = /^[A-Za-z0-9_-]{1,80}$/;
+async function readMwOrigFlags() {
+  if (mwOrigFlagsCache && Date.now() - mwOrigFlagsCache.at < 60000) return mwOrigFlagsCache;
+  const flags = {};
+  let stored = false;
+  if (supabase) {
+    const { data, error } = await supabase.from('mw_concise_original_flags').select('question_id, note').limit(5000);
+    if (!error) { stored = true; for (const r of data || []) flags[r.question_id] = r.note || ''; }
+    else if (!mwOrigFlagsWarned) { mwOrigFlagsWarned = true; console.warn(`[mw-original-flags] ${error.message} — run mw-concise-original-flags-migration.sql`); }
+  }
+  if (!stored) for (const [id, f] of mwOrigFlagsMem) flags[id] = f.note || '';
+  mwOrigFlagsCache = { at: Date.now(), flags, stored };
+  return mwOrigFlagsCache;
+}
+
+app.get('/api/mw-concise/original-flags', async (req, res) => {
+  try {
+    const { flags, stored } = await readMwOrigFlags();
+    res.json({ flags, stored });
+  } catch (err) {
+    console.warn('[mw-original-flags] read failed —', err.message);
+    res.json({ flags: {}, stored: false });
+  }
+});
+
+app.post('/api/mw-concise/original-flags', moderatorAuth, async (req, res) => {
+  const questionId = String(req.body?.question_id || '');
+  const flagged = req.body?.flagged !== false;
+  const note = clip(String(req.body?.note || '').trim(), 300) || null;
+  if (!MW_FLAG_ID.test(questionId)) return res.status(400).json({ error: 'Which question?' });
+  const by = req.moderator?.userId || req.moderator?.via || null;
+  if (flagged) mwOrigFlagsMem.set(questionId, { note, flagged_by: by, created_at: new Date().toISOString() });
+  else mwOrigFlagsMem.delete(questionId);
+  let stored = false;
+  if (supabase) {
+    const { error } = flagged
+      ? await supabase.from('mw_concise_original_flags').upsert(
+        { question_id: questionId, note, flagged_by: by ? String(by) : null, created_at: new Date().toISOString() },
+        { onConflict: 'question_id' })
+      : await supabase.from('mw_concise_original_flags').delete().eq('question_id', questionId);
+    if (!error) stored = true;
+    else console.warn('[mw-original-flags] save failed —', error.message);
+  }
+  mwOrigFlagsCache = null;
+  res.json({ ok: true, stored });
+});
+
 // The question ids this user has reported and are not fixed yet, so a set
 // does not hand the same broken question straight back to them.
 async function openIssueIdsFor(userId, bank) {

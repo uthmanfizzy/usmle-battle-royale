@@ -31,7 +31,7 @@ export const ISSUE_REASONS = [
 
 // Both credentials when present: the owner password (admin panel session) and
 // the signed-in account (a moderator). The server accepts either.
-function adminHeaders() {
+export function adminHeaders() {
   const h = { 'Content-Type': 'application/json' };
   try { const pw = localStorage.getItem('usmle_admin_session'); if (pw) h['x-admin-password'] = pw; } catch { /* private mode */ }
   const t = getToken();

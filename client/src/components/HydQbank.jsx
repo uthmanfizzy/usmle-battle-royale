@@ -42,6 +42,7 @@ import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
 import './MwSetup.css';
 import { ReportIssueDialog, QuestionIssuesBadge } from './QuestionIssues';
+import { useMwOriginalFlags, OriginalFlagButton, OriginalFlagToast } from './MwOriginalFlags';
 import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
 
 /**
@@ -1456,7 +1457,7 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
   );
 }
 
-function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport }) {
+function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport, origFlag = null }) {
   const q = cardOf(c);
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
@@ -1497,6 +1498,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
   const showOrig = !!(bank.extras && c.src);
+  // Flagged by an admin as better done as the MW Original question: a note in
+  // the bottom-right corner until dismissed (origFlag.note is '' when flagged
+  // without a note, undefined when not flagged).
+  const flaggedOrig = origFlag?.note !== undefined && origFlag?.note !== null;
+  const [flagToast, setFlagToast] = useState(true);
   const [guesses, setGuesses] = useState({});   // lab name -> 'low' | 'normal' | 'high' | 'shown'
   const labHits = labs ? labs.filter(l => guesses[l.name] && guesses[l.name] === l.flag).length : 0;
   const labsMade = labs ? labs.filter(l => guesses[l.name]).length : 0;
@@ -1744,7 +1750,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 ⚠ {done ? 'Report' : 'Report & skip'}
               </button>
             )}
+            {origFlag?.admin && (
+              <OriginalFlagButton flagged={flaggedOrig} disabled={paused} onToggle={(on, note) => origFlag.set(c.id, on, note)} />
+            )}
           </div>
+          {origFlag?.admin && origFlag.error && <p className="mwf-admin-err">{origFlag.error}</p>}
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
           {/* MW Concise: the case's own lab values, as a table. */}
           {tools && labRows && (Array.isArray(c.labs) || bank.hyf) && (
@@ -1895,6 +1905,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
         )}
 
         {origOpen && <UwcOriginal srcId={c.src} onClose={() => setOrigOpen(false)} />}
+        {flaggedOrig && flagToast && !origOpen && (
+          <OriginalFlagToast note={origFlag.note} srcId={c.src}
+            onOpen={showOrig ? () => { setFlagToast(false); setOrigOpen(true); S.tap(); } : null}
+            onClose={() => { setFlagToast(false); S.tap(); }} />
+        )}
 
         {paused && (
           <div className="hq-paused">
@@ -2003,6 +2018,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const music = useRef(null);
   // UW Concise only: display preferences and the settings sheet.
   const extras = !!bank.extras;
+  const origFlags = useMwOriginalFlags(extras && !bank.hyf);
   const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs(bank.prefsKey, bank.prefDefaults);
   const [settingsOpen, setSettingsOpen] = useState(false);
   // "Report & skip": the case being reported while the dialog is open (holds
@@ -2131,6 +2147,9 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             layout={uwcPrefs.split}
             hold={settingsOpen || !!reportC}
             onReport={bank.reportBank ? (answered) => setReportC({ c: queue[index], skipping: !answered }) : undefined}
+            origFlag={extras && !bank.hyf ? {
+              note: origFlags.flags[queue[index].id], admin: origFlags.isAdmin, set: origFlags.setFlag, error: origFlags.error,
+            } : null}
             tools={extras ? {
               confidence: uwcPrefs.confidence, labFlags: uwcPrefs.labFlags, labRanges: uwcPrefs.labRanges, setPref: setUwcPref,
               answerS: uwcPrefs.answerS, readS: uwcPrefs.readS, recallCards: uwcPrefs.recallCards,

@@ -1,0 +1,44 @@
+/* MW Concise "better as the original" flags. The toast is rendered at the
+   page root, so it carries its own colours rather than the --hq-* tokens. */
+.mwf-flag-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  border: 1px dashed rgba(220, 38, 38, 0.55); background: transparent; color: #ef4444;
+  font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+}
+.mwf-flag-btn:hover { background: rgba(239, 68, 68, 0.1); }
+.mwf-flag-btn.is-on { border-style: solid; background: rgba(239, 68, 68, 0.14); }
+.mwf-flag-btn:disabled { opacity: 0.5; cursor: default; }
+.mwf-admin-err { margin: 6px 0 0; font-size: 0.76rem; color: #ef4444; }
+
+.mwf-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900; width: min(360px, calc(100vw - 32px));
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 16px;
+  background: #ffffff; color: #1d2733; border-radius: 16px; border: 1px solid rgba(30, 45, 70, 0.12);
+  border-left: 4px solid #2f5fb3;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.12);
+  animation: mwf-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  font-size: 0.88rem; line-height: 1.4;
+}
+@keyframes mwf-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mwf-toast { animation: none; } }
+.mwf-toast-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #e8eef9; font-size: 1.1rem; }
+.mwf-toast-body { flex: 1 1 auto; min-width: 0; }
+.mwf-toast-body b { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+.mwf-toast-body p { margin: 0; color: #4b5869; }
+.mwf-toast-body code { white-space: nowrap; font-size: 0.82em; background: #eef1f5; padding: 1px 5px; border-radius: 5px; }
+.mwf-toast-note { margin-top: 6px !important; font-style: italic; }
+.mwf-toast-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.mwf-toast-go, .mwf-toast-ok { border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+.mwf-toast-go { background: #2f5fb3; color: #fff; border: 1px solid #2f5fb3; }
+.mwf-toast-go:hover { filter: brightness(1.08); }
+.mwf-toast-ok { background: transparent; color: #2f5fb3; border: 1px solid rgba(47, 95, 179, 0.35); }
+.mwf-toast-x { flex: none; background: none; border: 0; color: #8a95a5; font-size: 0.9rem; cursor: pointer; padding: 2px 4px; }
+.mwf-toast-x:hover { color: #1d2733; }
+@media (prefers-color-scheme: dark) {
+  .mwf-toast { background: #1a222d; color: #e6ebf2; border-color: rgba(160, 180, 205, 0.18); border-left-color: #7fb0f0; }
+  .mwf-toast-icon { background: #243246; }
+  .mwf-toast-body p { color: #a9b4c3; }
+  .mwf-toast-body code { background: #243246; }
+  .mwf-toast-go { background: #4f86d9; border-color: #4f86d9; }
+  .mwf-toast-ok { color: #9cc0f5; border-color: rgba(156, 192, 245, 0.35); }
+}
