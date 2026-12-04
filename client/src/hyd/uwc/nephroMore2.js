@@ -27,6 +27,12 @@ export default [
     },
     x: 'When oxygen runs short, the cell\'s ATP falls first. The actin skeleton that holds the Na/K pumps on the blood side loosens, and the pumps drift to the wrong side. The cell can no longer move sodium the right way, but this is reversible: once ATP returns, the pumps go back.',
     hy: ['First effect of low ATP: the Na/K pump fails and the cell swells.', 'Other reversible changes: membrane blebs, loss of polarity, loss of brush border.', 'Signs of irreversible injury: nuclear breakdown and membrane rupture.', 'Why GFR falls in early tubule injury: more salt reaches the macula densa, which tightens the afferent arteriole.'],
+    more: [
+      { t: "Why polarity is lost first", b: "**Polarity** means that the **apical surface** of a tubular cell, facing the tubular lumen, carries different proteins from the **basolateral surface**, facing the blood. The **actin cytoskeleton** holds the proteins in their correct places. The actin cytoskeleton is **very sensitive to ATP depletion**. Ischemia therefore **disrupts the cytoskeleton rapidly**, and the cell loses polarity early." },
+      { t: "What the disrupted cytoskeleton causes", b: "The **microvilli** on the apical surface become **blunted**, which **reduces the surface area** for transporting solutes. **Adhesion between neighbouring cells** is lost, including **tight junctions** and **adherens junctions**. Lost adhesion lets tubular fluid **leak back into the interstitium**. **Integrins**, the proteins that anchor cells to the basement membrane, **move from the basolateral to the apical surface**. Misplaced integrins promote **cell detachment**, **tubular blockage** and **cast formation**, because apical integrins stick detached cells together. **Progressive loss of basolateral integrins** leads to **cells sloughing off**. The **sodium potassium pumps** (Na K ATPases) also **move from the basolateral to the apical surface**. The misplaced pumps **break the concentration gradient** the cell needs to **reabsorb sodium**." },
+      { t: "How sodium wasting worsens the ischemia", b: "Impaired sodium reabsorption causes **sodium wasting**. More sodium therefore reaches the **macula densa**, the sensor cells further along the tubule. The macula densa triggers **inappropriate juxtaglomerular feedback**. The feedback **constricts the afferent arteriole**, the vessel entering the glomerulus. Afferent constriction **makes the kidney ischemia worse**." },
+      { t: "What reperfusion restores", b: "When blood flow returns to cells with only sublethal injury, the cells **regain their polarity**. Kidney function then **recovers**." },
+    ],
   },
   {
     id: 'uwc_np055', src: 'NP-055', chapter: 'uwc-np-aki', tag: 'NSAIDs and the afferent arteriole',
@@ -55,6 +61,11 @@ export default [
     },
     x: 'In heart failure, blood flow to the kidney is low. Prostaglandins keep the afferent arteriole open to protect filtration. Ibuprofen blocks prostaglandins, so the afferent arteriole narrows and GFR falls. Nothing is damaged, so it recovers once the drug stops.',
     hy: ['Prostaglandins at the glomerulus: dilate the afferent arteriole.', 'Who is at risk from NSAIDs: heart failure, cirrhosis, CKD, dehydration, older age.', 'Urine in NSAID haemodynamic AKI: bland.', 'Triple whammy: NSAID plus ACE inhibitor or ARB plus diuretic.'],
+    more: [
+      { t: "Why some kidneys depend on prostaglandins", b: "Prostaglandins also **dilate the afferent arteriole**, the vessel entering the glomerulus. The dilation **helps maintain blood flow to the kidney**. The dilation matters most in patients with **intravascular volume depletion**, as in **congestive heart failure, diarrhea or excessive diuresis**. The dilation also matters in patients with **chronic kidney disease**. In such patients, **extra prostaglandin production** is needed to **preserve renal blood flow and the GFR**." },
+      { t: "What happens when NSAIDs block them", b: "In patients at risk, NSAIDs **prevent afferent dilation**. Without the dilation, **glomerular filtration falls**. The fall causes **prerenal azotemia**, meaning raised blood waste levels from reduced kidney blood flow. **Creatinine and blood urea nitrogen rise**, with a **ratio above 20 to 1**." },
+      { t: "How it shows itself", b: "NSAID induced acute kidney injury is often **found by chance** on tests done for other reasons. Patients usually have **no symptoms**. The urinalysis is typically **bland**, with **no protein, blood or casts**. **Prolonged NSAID use** can cause **chronic kidney disease**, called **analgesic nephropathy**. Analgesic nephropathy results from **papillary necrosis** and **chronic interstitial nephritis**." },
+    ],
   },
   {
     id: 'uwc_np115', src: 'NP-115', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
@@ -89,6 +100,11 @@ export default [
     },
     x: 'Hard exercise in the heat broke down his muscles (rhabdomyolysis), so CK is 22,000. Myoglobin is filtered and poisons the tubules, causing ATN. Dead tubule cells clump into muddy brown granular casts.',
     hy: ['Urine microscopy in rhabdomyolysis: muddy brown granular casts, few red cells.', 'Electrolytes: high potassium, high phosphate, low calcium.', 'Why calcium is low early: it binds to damaged muscle.', 'Common triggers: exertional heat illness, crush injury, statins.'],
+    more: [
+      { t: "How it presents", b: "Patients classically have **muscle pain and weakness**, mainly in the **proximal muscles, lower back and calves**. Patients also have **dark urine**, caused by **myoglobin in the urine**. Laboratory studies show a **markedly raised creatine kinase**. Laboratory studies also show **acute kidney injury** with **high potassium**, **high phosphate**, **low calcium** and **metabolic acidosis**." },
+      { t: "How the kidney is injured", b: "Filtered **myoglobin is broken down**, releasing **heme pigment**. Heme pigment causes **acute tubular necrosis** by **direct toxicity to tubular cells** and by **constricting renal vessels**, which starves the tubules of blood. In ATN, the **injured tubular epithelial cells slough into the tubule lumen**. The sloughed cells form **granular, muddy brown casts**." },
+      { t: "Why the dipstick misleads", b: "The **heme pigment in myoglobin** reacts with the **dipstick reagent** meant to detect **hemoglobin**. The reaction gives a **false positive for blood**. Microscopy, however, shows **no red blood cells**." },
+    ],
   },
   {
     id: 'uwc_np119', src: 'NP-119', chapter: 'uwc-np-aki', tag: 'Toxic ATN',
@@ -113,6 +129,9 @@ export default [
     },
     x: 'His septic shock caused ischaemic ATN: tubule cells died from lack of blood. Severe rhabdomyolysis causes the same lesion by a toxic route. Myoglobin kills tubule cells, which slough off and form casts.',
     hy: ['Causes of toxic ATN: myoglobin, aminoglycosides, contrast, cisplatin, ethylene glycol.', 'Causes of ischaemic ATN: shock, sepsis, bleeding, surgery.', 'Shared urine findings: muddy brown casts and FENa above 2%.', 'Pattern difference: ischaemic ATN is patchy; toxic ATN hits the proximal tubule more evenly.'],
+    more: [
+      { t: "How the two patterns differ", b: "The **histologic findings** in toxic ATN are **similar** to those in ischemic ATN, but the **pattern of injury differs**. **Ischemic ATN** mainly affects the **corticomedullary junction and outer medulla**. **Toxic ATN** mainly involves the **cortex**, particularly the **S1 and S2 segments of the proximal convoluted tubule**. In rhabdomyolysis, the injury is **more proximal**, because those segments meet the **filtrate first** and **take up much of the toxic myoglobin**. The more **distal tubular cells are relatively spared**, because most of the toxin has **already been reabsorbed**." },
+    ],
   },
   {
     id: 'uwc_np121', src: 'NP-121', chapter: 'uwc-np-aki', tag: 'Haemodynamics of dehydration',
@@ -141,6 +160,11 @@ export default [
     },
     x: 'He is very dry, so blood flow to the kidney drops a lot. Angiotensin II squeezes the efferent arteriole to keep pressure in the glomerulus up. GFR falls, but less than plasma flow, so the filtration fraction rises.',
     hy: ['Dehydration pattern: RPF down a lot, GFR down a little, filtration fraction up.', 'Hormone that squeezes the efferent arteriole: angiotensin II.', 'Benefit of a higher filtration fraction: thicker blood leaving the glomerulus helps the proximal tubule reabsorb more.', 'Why his thiazide matters: it adds salt and water loss.'],
+    more: [
+      { t: "Why plasma flow falls so much", b: "The man is **severely hypovolemic** from **profuse diarrhea and vomiting**. **Arterial and cardiac baroreceptors** sense the fall in circulating blood volume. The baroreceptors trigger **systemic arteriolar vasoconstriction**. **Renal vasoconstriction** lowers the RPF further, on top of the fall already caused by the low blood volume." },
+      { t: "How the kidney protects filtration", b: "The fall in RPF **lowers glomerular perfusion pressure**, which **lowers the GFR** and **reduces sodium delivery to the distal tubule**. Low distal sodium delivery **stimulates renin secretion** and **raises angiotensin II**. Angiotensin II **preferentially constricts the efferent arteriole**. Efferent constriction **raises hydrostatic pressure in the glomerular capillaries**, which **helps maintain the GFR**. This protection is called **autoregulation**." },
+      { t: "Why the filtration fraction rises", b: "Because of the compensation, the **fall in GFR is smaller than the fall in RPF**. A smaller fall in the numerator than the denominator makes the **filtration fraction rise**. If the RPF keeps falling, the **rising glomerular oncotic pressure** eventually **overwhelms** the compensatory rise in hydrostatic pressure. At that point the **GFR drops steeply** and **renal failure follows**." },
+    ],
   },
   {
     id: 'uwc_np154', src: 'NP-154', chapter: 'uwc-np-aki', tag: 'Prerenal AKI',
@@ -166,6 +190,12 @@ export default [
     },
     x: 'Fluids fixed his low urine output, so the tubules were never damaged. Healthy tubules facing low blood flow hold on to all the sodium they can. A urine sodium below 20 proves the kidney was compensating, not failing.',
     hy: ['Prerenal AKI: urine Na below 20, FENa below 1%, concentrated urine.', 'ATN: urine Na above 40, FENa above 2%, muddy brown casts.', 'Test to use if the patient is on diuretics: fractional excretion of urea (below 35% means prerenal).', 'Sign that it was prerenal: quick recovery with fluids.'],
+    more: [
+      { t: "The three kinds of acute renal failure", b: "**Acute renal failure** is a sudden loss of kidney function, shown here by low urine output and a high BUN. Acute renal failure has three kinds of cause. **Prerenal** failure comes from reduced blood flow to the kidneys (**decreased renal perfusion**). The nephrons stay intact and the tubules keep working. Causes include volume loss such as **hemorrhage**, low heart output states such as **myocardial infarction** and **congestive heart failure**, and widespread widening of blood vessels such as **sepsis**. **Intrinsic** failure comes from damage to the tubular lining cells or to the glomeruli, so the tubules can no longer reabsorb. Causes include **acute tubular necrosis**, from kidney ischemia (for example hemorrhage or sepsis) or kidney toxins (for example aminoglycosides or radiocontrast dye). Causes also include glomerular diseases such as **glomerulonephritis** and **nephrotic syndrome**. **Postrenal** failure comes from **blockage of the urinary tract**, with normally working nephrons. Causes include **stones in both ureters**, an **enlarged prostate**, or a **kidney tumor** in someone with only one working kidney." },
+      { t: "Why this is prerenal", b: "Heavy blood loss put this man at risk for both prerenal and intrinsic failure. His **rapid improvement with fluids** points to a **prerenal (hypovolemic)** cause." },
+      { t: "How intact tubules shape the results", b: "The tubules increase **sodium reabsorption**, so **urine sodium is low** and the **fractional excretion of sodium** (FENa, the share of filtered sodium that ends up in the urine) is **low**. The tubules increase **water reabsorption**, so **urine osmolarity is high**. The tubules also increase **urea reabsorption** to help concentrate the urine, so **serum urea rises**. **Creatinine** keeps being excreted. Urea rises more than creatinine, giving the typical **BUN to creatinine ratio above 20**." },
+      { t: "How damaged tubules differ", b: "In intrinsic failure, the damaged tubules lose their ability to reabsorb. Water, sodium and urea pass out in the urine. The result is **lower urine osmolarity**, **higher urine sodium**, **higher FENa** and a **normal BUN to creatinine ratio**." },
+    ],
   },
   {
     id: 'uwc_np167', src: 'NP-167', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN sites',
@@ -195,6 +225,11 @@ export default [
     },
     x: 'During cardiac arrest the kidneys got no blood. The outer medulla is already low in oxygen. The straight proximal tubule and thick ascending limb sit there and use the most energy, so they die first.',
     hy: ['Most vulnerable segments: proximal straight tubule and thick ascending limb.', 'Why: low oxygen in the outer medulla plus high energy use.', 'Least vulnerable: glomeruli.', 'Recovery: tubule cells regrow if the basement membrane survives.'],
+    more: [
+      { t: "Where the injury falls", b: "Ischemic kidney injury mainly affects the **renal medulla**, the inner part of the kidney. The medulla has a **low blood supply even under normal conditions**, so any drop in flow hits it first." },
+      { t: "What the tubules look like", b: "Under the microscope, the tubular lining cells are **flattened** and have **lost their brush border**, the fringe of tiny projections on their inner surface. The cells then **die (necrosis)** and fall away, leaving the **tubular basement membrane bare (denudation)**. The proximal tubules become **dilated**." },
+      { t: "What shows in the urine and blood", b: "**Muddy brown casts** are made of sloughed, degenerated tubule cells. Muddy brown casts are **pathognomonic** for acute tubular necrosis, meaning they are specific enough to confirm the diagnosis. Patients often have a **rising serum creatinine**, a ratio of blood urea nitrogen to creatinine **below 20**, which points to damage inside the kidney itself, and **oliguria** (low urine output)." },
+    ],
   },
   {
     id: 'uwc_np172', src: 'NP-172', chapter: 'uwc-np-aki', tag: 'Volume depletion hormones',
@@ -228,6 +263,14 @@ export default [
     },
     x: 'Diarrhoea has drained her volume, and her BP drops on standing. The body switches on every system that squeezes vessels and saves fluid. ADH, sympathetic nerves, angiotensin II and endothelin all rise together.',
     hy: ['Volume loss raises: ADH, sympathetic activity, angiotensin II, endothelin.', 'ADH release with normal osmolality: happens when volume is low enough.', 'Hormones that make the kidney save salt and water: angiotensin II, aldosterone, ADH.', 'Urine sodium in volume loss: low, below 20.'],
+    more: [
+      { t: "Signs of low volume", b: "A dry mouth and dizziness with a **fall in blood pressure on standing (orthostatic hypotension)** show hypovolemia. Her rising creatinine shows **acute kidney injury**. Less fluid outside the cells sets off compensating changes that protect **blood pressure** and **oxygen delivery to tissues**." },
+      { t: "The renin angiotensin aldosterone system", b: "The **renin angiotensin aldosterone system** switches on. **Angiotensin II** rises. Angiotensin II is a powerful blood vessel tightener (**vasoconstrictor**). Angiotensin II also triggers release of **aldosterone** and **endothelin 1**. Aldosterone and endothelin 1 increase **sodium and water reabsorption**. Aldosterone and endothelin 1 also raise the resistance in the body's blood vessels (**systemic vascular resistance**), which helps hold blood pressure up." },
+      { t: "Vasopressin", b: "The **posterior pituitary** releases **vasopressin** (antidiuretic hormone). The triggers are **rising serum osmolarity** and **falling blood pressure**. Vasopressin makes the collecting ducts reabsorb more **urea** and **free water**." },
+      { t: "The sympathetic nervous system", b: "Increased sympathetic activity releases **norepinephrine** and other **catecholamines** into the blood. Catecholamines **tighten blood vessels throughout the body**, increase kidney **sodium and water reabsorption**, and raise the **heart rate**." },
+      { t: "What the changes achieve", b: "Together, these nerve and hormone responses **expand blood volume** and **raise blood pressure**, which keeps tissues supplied with blood." },
+      { t: "How the labs reflect the response", b: "The kidney reabsorbs sodium, water and urea. **Urine sodium is low**, below 20 mEq/L. The **fractional excretion of sodium** (the share of filtered sodium that ends up in the urine) is **below 1%**. The ratio of blood urea nitrogen to creatinine is **above 20 to 1**. The urine sediment is **bland**, or shows **hyaline casts**, which suggest concentrated urine." },
+    ],
   },
   {
     id: 'uwc_np225', src: 'NP-225', chapter: 'uwc-np-aki', tag: 'ATN recovery',
@@ -252,6 +295,12 @@ export default [
     },
     x: 'He has ATN from blood loss. The basement membrane stays intact, so surviving tubule cells nearby divide and creep over it. A month later the tubules are relined with new, working cells.',
     hy: ['Phases of ATN: injury, oliguric phase, polyuric recovery.', 'What allows recovery: an intact tubular basement membrane.', 'Danger in the polyuric phase: low potassium and dehydration.', 'Typical time to recovery: 1 to 3 weeks.'],
+    more: [
+      { t: "What the biopsy shows now", b: "In a normal kidney, the proximal tubules are lined by epithelial cells with pink staining cytoplasm (**eosinophilic cytoplasm**). In ATN, the damaged tubules have **lost their epithelial cells**." },
+      { t: "The initiation phase", b: "ATN runs through three phases. The **initiation phase** matches the original **ischemic or toxic injury** and lasts about **24 to 36 hours**. Tubular cell damage is just starting, so urine output falls **only slightly**." },
+      { t: "The maintenance phase", b: "In the **maintenance (oliguric) phase**, tubular damage is **fully established**. The damage causes **oliguria**, **fluid overload** and **electrolyte problems**, such as **high potassium (hyperkalemia)** and **metabolic acidosis**. The maintenance phase usually lasts **1 to 2 weeks**. During the maintenance phase, the **glomerular filtration rate (GFR)** stays well below normal, and **serum creatinine rises**. Light microscopy shows **dead tubular epithelial cells (tubular epithelial necrosis)**, cells **sloughing off** to leave **bare basement membranes**, and **casts** made of degenerating cells and debris." },
+      { t: "The recovery phase", b: "In the **recovery phase**, the tubules are **re lined with new epithelium**. GFR recovers **fairly quickly** as casts and debris clear from the tubules. The tubular cells recover **more slowly**. Until the tubular cells recover, the kidney reabsorbs poorly and cannot concentrate urine, which causes **temporary heavy urination (polyuria)** and **electrolyte loss**." },
+    ],
   },
   {
     id: 'uwc_np196', src: 'NP-196', chapter: 'uwc-np-aki', tag: 'Papillary necrosis in sickle trait',
@@ -279,6 +328,11 @@ export default [
     },
     x: 'He likely has sickle cell trait, like his sister\'s disease. The renal medulla is low in oxygen, very salty and acidic, so even trait cells sickle there. They block the vasa recta, and the papilla dies and bleeds.',
     hy: ['Why sickling happens in the medulla: low oxygen, high osmolality, low pH.', 'Other kidney effect of sickle trait: cannot concentrate urine (isosthenuria).', 'Rare cancer linked to sickle trait: renal medullary carcinoma.', 'Causes of papillary necrosis: sickle cell, analgesics, diabetes, pyelonephritis.'],
+    more: [
+      { t: "Conditions that cause papillary necrosis", b: "**Sickle cell disease or trait** is the first cause. Sickled cells **block small kidney vessels**, leading to **ischemia**. **Analgesic nephropathy** is the second. Many nonsteroidal anti inflammatory drugs **reduce kidney blood flow**: they lower **prostaglandin production** and **tighten the afferent arterioles**. Certain painkillers can cause ischemia in people already prone to low kidney blood flow. **Diabetes mellitus** is the third. Diabetic chemical changes, such as sugar sticking to proteins without an enzyme (**nonenzymatic glycosylation**), alter vessel walls. The damaged vessels (**renal vasculopathy**) lower kidney blood flow. **Pyelonephritis and urinary tract blockage** are the fourth. In an infected kidney, the **swollen interstitium squeezes the medullary vessels**, causing ischemia. Without fever or costovertebral angle tenderness, acute pyelonephritis is unlikely in this man." },
+      { t: "What the kidney looks like", b: "To the naked eye, the **outer two thirds of each renal pyramid** show **grey white or yellow necrosis**. Under the microscope, this is **coagulation necrosis**: the cells are dead, but the **outlines of the tubules are preserved**. Later, **scars can form on the kidney's outer surface** as areas of inflammation are replaced by **fibrous dips**." },
+      { t: "Why he has these symptoms", b: "Symptoms come from **dead papillae breaking off (sloughing)**. The pieces are sometimes seen in the urine as **flecks of tissue**. The sloughing causes **dark or bloody urine**. A sloughed papilla can **block the ureter**, causing **colicky flank pain**." },
+    ],
   },
   {
     id: 'uwc_np213', src: 'NP-213', chapter: 'uwc-np-aki', tag: 'Drug-induced AIN',
@@ -310,6 +364,10 @@ export default [
     },
     x: 'A week after ampicillin he has fever, rash and eosinophils in the urine. This is an allergic reaction to the drug in the interstitium, the tissue between the tubules. Inflammatory cells crowd that space and kidney function falls.',
     hy: ['Site of drug-induced AIN: the renal interstitium.', 'Drugs that cause it: beta-lactams, NSAIDs, PPIs, sulfa drugs, rifampin.', 'Timing: about 1 to 2 weeks after starting the drug.', 'Urine: white cells, white cell casts, sometimes eosinophils.'],
+    more: [
+      { t: "Drugs and other causes", b: "Besides beta lactams, common culprit drugs are **nonsteroidal anti inflammatory drugs (NSAIDs)**, **sulfonamides**, **rifampin**, **proton pump inhibitors** and **diuretics**. Other causes are **autoimmune diseases**, **Mycoplasma** and **Legionella**." },
+      { t: "What happens in the kidney", b: "AIN is thought to be an allergic reaction, either **IgE mediated (type I hypersensitivity)** or **cell mediated (type IV hypersensitivity)**. The reaction causes **swelling of the interstitium (interstitial edema)**. White cells pour into the interstitium, particularly **lymphocytes**, **macrophages** and **eosinophils**. Inflammatory cells often invade the tubule lining (**tubulitis**), and **granulomas**, tight clusters of immune cells, may form. A kidney biopsy shows an **inflammatory interstitial infiltrate with edema**." },
+    ],
   },
 
   // ── Acid-base and electrolytes ─────────────────────────────────────────
@@ -342,6 +400,12 @@ export default [
     },
     x: 'pH and bicarbonate are both low, so this is a metabolic acidosis; the low PaCO2 is his breathing trying to help. The anion gap is 136 minus (90 plus 12), which is 34. That high gap means an added acid such as ketones, lactate or a toxic alcohol.',
     hy: ['Anion gap formula: sodium minus (chloride plus bicarbonate).', 'Normal anion gap: about 8 to 12.', 'High gap causes: methanol, uraemia, DKA, propylene glycol, iron or isoniazid, lactate, ethylene glycol, salicylates.', 'Raised osmolar gap suggests: a toxic alcohol.'],
+    more: [
+      { t: "Step one: the pH", b: "The normal pH is **7.4**. A pH **below 7.35** is **acidemia**, and a pH **above 7.45** is **alkalemia**. The man's pH of **7.25** is acidemia." },
+      { t: "Step two: the primary process", b: "The **metabolic** side of acid base balance is the serum **bicarbonate** (HCO3), normally **24 mEq/L**. The **respiratory** side is the **PaCO2**, normally **40 mm Hg**. The value that has moved in the direction that explains the pH change is the **primary disorder**. A **low bicarbonate** means primary metabolic acidosis. A **high PaCO2** means primary respiratory acidosis. A **low PaCO2** means primary respiratory alkalosis. A **high bicarbonate** means primary metabolic alkalosis. The normal ranges vary slightly around 40 and 24, but 40 and 24 serve as the baseline for calculations. The man's bicarbonate of **12 mEq/L is low**, shifted toward acidity. The low bicarbonate shows a **primary metabolic acidosis**." },
+      { t: "Step three: the compensation", b: "A primary metabolic disorder is **quickly compensated** by changing **breathing** and **carbon dioxide removal**. The man's fast breathing is that compensation. The expected compensation for a metabolic acidosis is a **secondary respiratory alkalosis**. **Winters formula** estimates the expected PaCO2 as **1.5 times the bicarbonate, plus 8, plus or minus 2**. For a bicarbonate of 12, the expected PaCO2 is **24 to 28 mm Hg**. The man's PaCO2 of **28 mm Hg** is within the expected range. The compensation is therefore **appropriate**, and there is **no second primary respiratory disorder**. In metabolic alkalosis, PaCO2 rises about **7 mm Hg for every 10 mEq/L rise** in bicarbonate. For respiratory disorders, compensation is **metabolic** and **delayed**. Respiratory compensation is minimal in the acute setting, and full chronic compensation takes about **72 hours**. In chronic respiratory acidosis, bicarbonate rises about **4 mEq/L for every 10 mm Hg rise** in PaCO2. In respiratory alkalosis, bicarbonate falls about **4 mEq/L for every 10 mm Hg fall** in PaCO2." },
+      { t: "Step four: the anion gap", b: "The **anion gap** stands for the **unmeasured negative ions** normally present in serum. The anion gap is about **sodium minus the sum of chloride and bicarbonate**. For the man, 136 minus (90 plus 12) gives **34 mEq/L**, far above the **normal 10 to 14 mEq/L**. The raised gap shows a **high anion gap metabolic acidosis**. A high anion gap metabolic acidosis has **many causes**, remembered as **MUD PILES**: methanol, uremia, diabetic ketoacidosis, propylene glycol or paraldehyde, isoniazid or iron, lactic acidosis, ethylene glycol (antifreeze) and salicylate (aspirin). Because the list is long, **further workup** is often needed, for example for **toxic alcohol ingestion**." },
+    ],
   },
   {
     id: 'uwc_np025', src: 'NP-025', chapter: 'uwc-np-ab', tag: 'Urine in DKA',
@@ -367,6 +431,12 @@ export default [
     },
     x: 'He is in DKA, so his blood is full of acid. The kidney fights back: it reclaims all filtered bicarbonate, pumps acid into the urine and makes extra ammonium. So urine pH falls, urine bicarbonate falls and urine ammonium rises.',
     hy: ['Main way the kidney adapts to acidosis: more ammonium excretion.', 'Where ammonium comes from: glutamine breakdown in the proximal tubule.', 'Urine bicarbonate in acidosis: near zero.', 'Low urine ammonium during acidosis suggests: renal tubular acidosis.'],
+    more: [
+      { t: "How the kidney pushes out more acid", b: "The kidneys can **partly compensate** for metabolic acidosis by **increasing acid excretion**. The kidneys increase acid excretion in three main ways." },
+      { t: "More hydrogen ion secretion", b: "Acid inside the tubular cells directly **increases hydrogen ion secretion**. The extra secretion happens through **more activity of the sodium hydrogen exchanger** on the side of the cell that faces the tubular fluid. The secreted hydrogen ions **lower the urine pH**." },
+      { t: "More bicarbonate reclaimed", b: "**Carbonic anhydrase** in the proximal tubular lumen helps **reabsorb filtered bicarbonate**. Carbonic anhydrase turns hydrogen ion and bicarbonate into **water and carbon dioxide**, which the tubular cells can take back up. Each bicarbonate reabsorbed is **equivalent to secreting one hydrogen ion**. In metabolic acidosis, bicarbonate is **completely reabsorbed** from the tubular fluid. Complete reabsorption leaves **little bicarbonate in the urine**." },
+      { t: "More acid carried on buffers", b: "The urine has two main **acid buffers**: **hydrogen phosphate** and **ammonia** (NH3). The buffers **trap hydrogen ions** in the lumen as **dihydrogen phosphate** (H2PO4) and **ammonium** (NH4). Trapping on buffers **greatly increases** the amount of acid the urine can carry. In **chronic acidosis**, the proximal tubular cells **greatly increase ammonia production** to raise acid excretion capacity. Most of the excreted hydrogen ion is carried as **phosphate and ammonium**." },
+    ],
   },
   {
     id: 'uwc_np077', src: 'NP-077', chapter: 'uwc-np-ab', tag: 'Saline acidosis',
@@ -392,6 +462,10 @@ export default [
     },
     x: 'Normal saline has much more chloride than blood. Six litres of it pushes chloride up and bicarbonate down, causing a normal gap (hyperchloraemic) acidosis. The extra sodium makes the kidney excrete more sodium.',
     hy: ['Chloride in normal saline: 154, much higher than plasma.', 'Acid-base effect of lots of saline: normal gap metabolic acidosis.', 'How to avoid it: use balanced fluid such as lactated Ringer.', 'Urine sodium after saline: high.'],
+    more: [
+      { t: "Why urine sodium rises", b: "The saline also **expands intravascular volume**. The kidney responds to the extra volume by **excreting more sodium**. Urine sodium therefore **rises**." },
+      { t: "Other causes of the same acidosis", b: "Other nonanion gap metabolic acidoses usually come from **bicarbonate loss** through the **kidneys**, as in **renal tubular acidosis**. Bicarbonate can also be lost through the **gut**, as in **severe diarrhea**. In those conditions, **serum chloride rises** to make up for the lost bicarbonate. Because chloride and bicarbonate move in **opposite directions**, any nonanion gap metabolic acidosis is also called **hyperchloremic acidosis**." },
+    ],
   },
   {
     id: 'uwc_np162', src: 'NP-162', chapter: 'uwc-np-ab', tag: 'Reading a gas',
@@ -415,6 +489,11 @@ export default [
     },
     x: 'From A to B, pH and bicarbonate both fall, so the main problem is a metabolic acidosis. PaCO2 also falls, which is the lungs compensating by blowing off CO2.',
     hy: ['Winter formula: expected PaCO2 = 1.5 times bicarbonate plus 8 (plus or minus 2).', 'PaCO2 higher than expected: an added respiratory acidosis.', 'PaCO2 lower than expected: an added respiratory alkalosis.', 'Speed of compensation: lungs act in minutes, kidneys over days.'],
+    more: [
+      { t: "Step one: acid or alkaline", b: "Point B has a **lower pH** than his baseline at point A. A lower pH means **acidosis**." },
+      { t: "Step two: which system caused it", b: "The next step is to decide whether the acidosis is metabolic or respiratory. A metabolic acidosis lowers serum bicarbonate. A respiratory acidosis raises PaCO2. This man's serum bicarbonate is **decreased**, so the primary disturbance is **metabolic acidosis**." },
+      { t: "Step three: the compensation", b: "The lungs respond by breathing faster and deeper (**hyperventilation**). Hyperventilation blows off carbon dioxide, so **PaCO2 falls**. The lower PaCO2 helps bring the pH back toward normal." },
+    ],
   },
   {
     id: 'uwc_np163', src: 'NP-163', chapter: 'uwc-np-ab', tag: 'DKA treatment',
@@ -439,6 +518,12 @@ export default [
     },
     x: 'He had DKA. Insulin stops fat breakdown, so no new ketones are made, and the acid clears. Saline restores volume. Insulin also pushes potassium and glucose into cells, so potassium and osmolality fall.',
     hy: ['Mainstays of DKA treatment: IV fluids and insulin.', 'Total body potassium in DKA: low, even if blood potassium looks high.', 'Why potassium falls with treatment: insulin drives it into cells.', 'Sign that DKA has resolved: the anion gap closes.'],
+    more: [
+      { t: "What DKA looks like", b: "A raised anion gap metabolic acidosis with confusion fits DKA. People with DKA classically have **fruity smelling breath**. People with DKA often have **confusion**, **dehydration**, **abdominal pain** and **fast breathing (tachypnea)**. Lab findings include **high blood glucose**, **ketones**, **mildly low sodium**, **normal or high potassium despite a total body potassium shortage**, and **raised plasma osmolality**." },
+      { t: "How lack of insulin causes the picture", b: "Without insulin, cells cannot take up glucose. Blood glucose climbs, and the blood becomes **concentrated (hyperosmolar)**. Glucose spilling into the urine pulls water with it (**osmotic diuresis**). Sodium and potassium are lost in the urine. The body ends up **short of fluid and short of potassium**. The concentrated blood also pulls water out of cells. The extra water in the blood dilutes the sodium (**translocational hyponatremia**). Without insulin, fat is broken down (**lipolysis**), and the liver makes **ketones**. Ketones are acids, so **metabolic acidosis** follows. The acidosis moves potassium out of cells into the blood. Blood potassium looks **normal or high** even though the body is short of potassium." },
+      { t: "What insulin does", b: "Insulin lets cells **use glucose for energy** again. Lipolysis slows, and **ketone production falls**. Ketones are the main excess acid in DKA, so fewer ketones means **serum bicarbonate rises**. Insulin also **moves potassium into cells**, so **serum potassium falls**. Because of the potassium lost earlier in the urine, patients usually need **potassium replacement**." },
+      { t: "What normal saline does", b: "Normal saline supplies salt at blood strength (**isotonic sodium chloride**), which helps **bring serum sodium back to normal**. Rehydration also helps **lower blood glucose**, which **lowers serum osmolality**." },
+    ],
   },
   {
     id: 'uwc_np178', src: 'NP-178', chapter: 'uwc-np-ab', tag: 'Altitude compensation',
@@ -465,6 +550,14 @@ export default [
     },
     x: 'At altitude, low oxygen makes him breathe faster, blowing off CO2 and raising pH (respiratory alkalosis). Over the next few days, the kidneys compensate: they secrete less acid and let more bicarbonate out, nudging pH back down.',
     hy: ['First change at altitude: respiratory alkalosis from fast breathing.', 'Kidney response over days: excrete more bicarbonate, secrete less acid.', 'Drug that speeds this up: acetazolamide.', 'Other changes at altitude: more EPO and more 2,3-BPG.'],
+    more: [
+      { t: "Why he breathes faster", b: "At high altitude, the **air pressure is lower**. The **partial pressure of inspired oxygen** (PiO2), the oxygen pressure in each breath, is therefore lower. Blood oxygen falls (**hypoxemia**). Oxygen sensors called **chemoreceptors** detect the drop and increase the drive to breathe. He **hyperventilates**." },
+      { t: "Why the pH rises", b: "Hyperventilation has an unwanted side effect: it **blows off too much carbon dioxide**. Carbon dioxide acts as an acid in the blood. Losing it causes **respiratory alkalosis**, and **blood pH rises**." },
+      { t: "Why he feels unwell", b: "The low blood oxygen and the alkaline blood together cause **altitude sickness**. Altitude sickness presents with **headache**, **fatigue**, **lightheadedness**, **nausea** and **insomnia**." },
+      { t: "How the kidneys compensate", b: "The kidneys **reduce bicarbonate reabsorption** and **reduce hydrogen ion secretion**. Together, these changes create a **compensatory metabolic acidosis**. The kidney response **starts within 6 to 12 hours** and takes **several days** to complete." },
+      { t: "How oxygen delivery is protected", b: "Alkaline blood shifts the **oxygen hemoglobin dissociation curve to the left**, meaning hemoglobin holds oxygen more tightly. A left shift at first **impairs oxygen delivery** to tissues. Red cells then make more **2,3 bisphosphoglycerate** (2,3 BPG), a molecule that loosens hemoglobin's grip on oxygen. The curve shifts back to the right, and oxygen is **released more easily** in the tissues. The curve shifts left with less hydrogen ion (higher pH), less 2,3 BPG and lower temperature. The curve shifts right with the reverse of each." },
+      { t: "Longer term adaptation", b: "Ongoing low blood oxygen makes the kidneys release more **erythropoietin**. Erythropoietin raises **red blood cell production**, a process that takes **several weeks**." },
+    ],
   },
   {
     id: 'uwc_np187', src: 'NP-187', chapter: 'uwc-np-ab', tag: 'DKA gas',
@@ -490,6 +583,12 @@ export default [
     },
     x: 'Fruity breath, thirst and weight loss mean DKA. Ketoacids lower pH and use up bicarbonate. He breathes deep and fast (Kussmaul) to blow off CO2, so PaCO2 falls too.',
     hy: ['Acid-base in DKA: high anion gap metabolic acidosis.', 'Kussmaul breathing: deep, fast breathing to blow off CO2.', 'Ketones made in DKA: acetoacetate and beta-hydroxybutyrate.', 'Fruity breath comes from: acetone.'],
+    more: [
+      { t: "How DKA presents", b: "DKA causes **excessive thirst (polydipsia)**, **passing large amounts of urine (polyuria)**, and a **fruity smell on the breath or urine**. People with DKA often have **abdominal pain, nausea and vomiting**, as this man does." },
+      { t: "Why the blood becomes acidic", b: "The lab picture is a metabolic acidosis with a **raised anion gap**, caused by **ketone bodies** building up. The main ketone bodies are **beta hydroxybutyrate** and **acetoacetate**. **Acetone** breathed out and passed in urine causes the **fruity smell**." },
+      { t: "Why bicarbonate falls", b: "Serum **bicarbonate buffers the excess ketoacids**. Bicarbonate is used up in the process, so the **bicarbonate level falls**." },
+      { t: "Why PaCO2 falls", b: "The metabolic acidosis stimulates breathing through a **chemoreceptor reflex**. Faster breathing causes a **compensatory respiratory alkalosis**, which **lowers PaCO2**." },
+    ],
   },
   {
     id: 'uwc_np206', src: 'NP-206', chapter: 'uwc-np-ab', tag: 'Acute respiratory acidosis',
@@ -516,6 +615,9 @@ export default [
     },
     x: 'Opioids slowed his breathing, so CO2 built up and pH fell. This happened fast, so the kidneys have not had time to compensate. Only cell buffers act, raising bicarbonate a little: about 1 for every 10 rise in PaCO2.',
     hy: ['Acute respiratory acidosis: bicarbonate up about 1 per 10 rise in PaCO2.', 'Chronic respiratory acidosis: bicarbonate up about 3.5 per 10.', 'Why chronic is bigger: the kidney compensates over days.', 'Antidote for opioid overdose: naloxone.'],
+    more: [
+      { t: "How opioids cause the acidosis", b: "Opioids cause **sedation**. Opioids also **suppress the breathing drive** in the **medulla**, the part of the brainstem that sets the breathing rate (central respiratory depression). Slow, shallow breathing (**hypoventilation**) fails to blow off carbon dioxide. Carbon dioxide builds up in the blood (**CO2 retention**). Carbon dioxide forms acid in the blood, so the pH falls." },
+    ],
   },
   {
     id: 'uwc_np220', src: 'NP-220', chapter: 'uwc-np-ab', tag: 'Diarrhoea acidosis',
@@ -540,6 +642,10 @@ export default [
     },
     x: 'Stool is rich in bicarbonate, so three days of diarrhoea drains it away. Chloride rises to take its place, giving a normal gap acidosis. She breathes faster to blow off CO2, so PaCO2 falls too.',
     hy: ['Acid-base in diarrhoea: normal gap (hyperchloraemic) metabolic acidosis.', 'Urine anion gap in diarrhoea: negative, because the kidney excretes lots of ammonium.', 'Potassium in diarrhoea: low.', 'Vomiting vs diarrhoea: vomiting causes alkalosis, diarrhoea causes acidosis.'],
+    more: [
+      { t: "Why carbon dioxide falls", b: "The low blood pH **drives breathing harder**. Faster, deeper breathing **removes more carbon dioxide** through the lungs. PaCO2 drops **below 40 mm Hg**. The fall in carbon dioxide is a **compensatory respiratory alkalosis** that pulls pH back toward normal." },
+      { t: "Where diarrhea sits among acid base causes", b: "Causes of **metabolic acidosis with a raised anion gap** are poor tissue blood flow (**lactic acidosis**), **diabetic ketoacidosis**, **kidney failure (uremia)** and poisons such as **methanol** and **ethylene glycol**. Causes of **metabolic acidosis with a normal anion gap** are **severe diarrhea**, **renal tubular acidosis** and **too much normal saline**. **Metabolic alkalosis** comes from **stomach suction or severe vomiting**, **diuretic overuse** and **primary hyperaldosteronism**. **Respiratory acidosis** (too little breathing) comes from **opioid overdose**, **obesity hypoventilation syndrome**, **neuromuscular weakness** and **chronic obstructive pulmonary disease**. **Respiratory alkalosis** (too much breathing) comes from **sudden mismatch of air flow and blood flow in the lungs**, as in pulmonary embolism or pneumonia, and from **anxiety**, **poorly controlled pain**, **high altitude** and **pregnancy**." },
+    ],
   },
   {
     id: 'uwc_np221', src: 'NP-221', chapter: 'uwc-np-ab', tag: 'Fanconi syndrome',
@@ -568,6 +674,10 @@ export default [
     },
     x: 'Her proximal tubule leaks everything it should reabsorb: Fanconi syndrome. Losing bicarbonate causes acidosis, and chloride rises to replace it. Glucose leaks into urine while blood glucose stays normal. Losing phosphate lowers blood phosphate and causes rickets.',
     hy: ['Leaked in Fanconi syndrome: glucose, amino acids, phosphate, bicarbonate, urate.', 'Blood glucose in Fanconi: normal.', 'Most common inherited cause in children: cystinosis.', 'Drug causes in adults: tenofovir, expired tetracycline, ifosfamide.'],
+    more: [
+      { t: "What the proximal tubule normally does", b: "The proximal convoluted tubule (PCT) reabsorbs **bicarbonate**, **glucose**, **phosphate**, **potassium**, **water** and **amino acids**. Type 2 RTA often occurs as part of **generalized proximal tubule failure (Fanconi syndrome)**. In Fanconi syndrome, all of these substances are **lost in the urine**. Infants and children with Fanconi syndrome often have an underlying genetic disease, such as **cystinosis**, **galactosemia** or **Dent disease**." },
+      { t: "What each loss does", b: "Bicarbonate loss causes a **normal anion gap metabolic acidosis**. Glucose left in the tubule acts as an **osmotic diuretic**, pulling water into the urine. The extra urine causes **polyuria**, seen as the extra wet diapers, and episodes of **low blood volume (hypovolemia)**. Phosphate loss causes **low phosphate (hypophosphatemia)**, which leads to **rickets**: **widened wrists**, a **bulging forehead (frontal bossing)** and **bowed legs**. Potassium loss causes **low potassium (hypokalemia)**, which can cause **muscle weakness**. Loss of amino acids and small proteins has **little effect**, but **amino acids in the urine (aminoaciduria)** mark proximal tubule failure. Chronic acidosis, low phosphate and low potassium together cause **growth failure**, as seen here." },
+    ],
   },
   {
     id: 'uwc_np228', src: 'NP-228', chapter: 'uwc-np-ab', tag: 'Salicylate poisoning',
@@ -600,6 +710,10 @@ export default [
     },
     x: 'Fast breathing, fever and a high gap acidosis in a teenager point to aspirin overdose. Aspirin stimulates the breathing centre, then poisons the mitochondria, making heat and lactic acid.',
     hy: ['Early aspirin overdose: respiratory alkalosis.', 'Later: high anion gap metabolic acidosis on top.', 'Why fever: uncoupled mitochondria release energy as heat.', 'Treatment: IV bicarbonate to trap salicylate in the urine; dialysis if severe.'],
+    more: [
+      { t: "Who gets salicylate poisoning", b: "Poisoning in children is usually from **accidental swallowing** of salicylates, such as aspirin or **oil of wintergreen**. Adolescents and adults may take an **intentional overdose**. Symptoms begin **within a couple of hours** of ingestion." },
+      { t: "How aspirin causes each symptom", b: "**Ringing or buzzing in the ears (tinnitus)** is an **early sign** and can appear even at normal blood salicylate levels. **Nausea and vomiting** come from stimulation of the **chemoreceptor trigger zone** in the medulla. Nausea also comes from **direct stomach irritation**, caused by reduced **prostaglandin** production, which explains the **upper abdominal tenderness**. Aspirin **uncouples oxidative phosphorylation**, the process mitochondria use to make energy. Uncoupling produces **heat (hyperthermia)** and pushes cells toward **anaerobic metabolism**. Anaerobic metabolism makes **lactic acid**, which causes the raised anion gap acidosis. **Confusion** comes from the **direct effect of salicylate on the brain**. Confusion also comes from **low brain glucose (neuroglycopenia)**, because the energy failure makes the brain burn glucose faster." },
+    ],
   },
   {
     id: 'uwc_np153', src: 'NP-153', chapter: 'uwc-np-ab', tag: 'Catecholamine K shift',
@@ -627,6 +741,14 @@ export default [
     },
     x: 'Cocaine and the stress of a heart attack flood the body with adrenaline. Adrenaline stimulates beta-2 receptors, which switch on the Na/K pump. The pump pulls potassium into cells, so blood potassium falls.',
     hy: ['Push potassium into cells: insulin, beta-2 agonists, adrenaline, alkalosis.', 'Total body potassium: unchanged, it has just moved.', 'Why it matters in an MI: low potassium raises arrhythmia risk.', 'Push potassium out of cells: acidosis, beta-blockers, digoxin, cell breakdown.'],
+    more: [
+      { t: "The ways potassium can fall", b: "Low serum potassium is common. Low serum potassium can come from **eating too little**, from **loss through the kidneys or gut**, or from **potassium moving into cells**." },
+      { t: "First step: stress hormones pour out", b: "Severe physical stress, such as a **myocardial infarction** or a **head injury**, makes the body release large amounts of its own **catecholamines**, the stress hormones **norepinephrine** and **epinephrine**." },
+      { t: "Second step: epinephrine turns on the pumps", b: "Epinephrine switches on **beta 2 receptors**. Beta 2 activation speeds up the **sodium potassium ATPase pump**. Beta 2 activation also speeds up the **sodium potassium 2 chloride cotransporter**. Both carriers move **potassium into cells**." },
+      { t: "Third step: insulin adds to the shift", b: "Adrenergic activity also triggers **insulin release**. Insulin moves still more potassium into cells." },
+      { t: "Where cocaine fits", b: "Cocaine does **not directly stimulate beta 2 receptors**. Cocaine does increase **catecholamine release**, which likely makes the hypokalemia worse." },
+      { t: "Other triggers of the same shift", b: "Similar shifts into cells occur with **beta agonist medicines** such as **albuterol** and **dobutamine**. Similar shifts also occur with **sympathomimetics**, drugs that mimic the stress nerves, such as **pseudoephedrine**. People with another source of potassium loss, such as **diuretics** or **diarrhea**, are at greater risk. Potassium can also move into cells when **insulin levels rise**, when the **blood becomes alkaline (raised extracellular pH)**, or when **cell production speeds up**, as in acute leukemia." },
+    ],
   },
   {
     id: 'uwc_np224', src: 'NP-224', chapter: 'uwc-np-ab', tag: 'Vomiting alkalosis',
@@ -654,6 +776,12 @@ export default [
     },
     x: 'Vomiting loses stomach acid (HCl). Chloride falls and bicarbonate is left behind, giving an alkalosis. Low volume raises aldosterone, which makes the kidney waste potassium.',
     hy: ['Acid-base in vomiting: low chloride, low potassium, metabolic alkalosis.', 'Urine chloride after vomiting: low, below 20.', 'Treatment: normal saline with potassium.', 'Vitamin to give in hyperemesis gravidarum: thiamine, to prevent Wernicke encephalopathy.'],
+    more: [
+      { t: "Why chloride falls so far", b: "Vomiting also loses **water and salt**. Stomach acid is **hydrochloric acid**, so **more chloride than sodium** is lost. The loss of water and salt causes **volume depletion**, which keeps the alkalosis going. Low volume **reduces kidney blood flow**, which turns on the **renin angiotensin aldosterone system**. **Aldosterone** makes the distal tubules **reabsorb sodium**, with **less chloride** following passively. Chloride is therefore lost from both the stomach and the kidneys, which creates a **large chloride deficit (hypochloremia)**." },
+      { t: "Why potassium falls", b: "Aldosterone reabsorbs sodium **in exchange for potassium and acid**. Potassium is excreted by the **principal cells** of the collecting duct. Acid is excreted by the **alpha intercalated cells**. The potassium loss causes **low potassium (hypokalemia)**, and the acid loss **worsens the alkalosis**." },
+      { t: "Why the alkalosis persists", b: "The **beta intercalated cells** excrete bicarbonate through **pendrin**, a pump that swaps chloride for bicarbonate. With **little chloride in the tubule**, pendrin cannot work, so the kidney **cannot excrete the extra bicarbonate**. Chloride depletion therefore **keeps the alkalosis going**. Treatment is to **remove the cause** and **replace chloride with normal saline**, which corrects the alkalosis. **Overuse of loop or thiazide diuretics** and **stomach suction** cause the same pattern." },
+      { t: "Why sodium falls", b: "Ongoing low volume is a **non osmotic trigger for antidiuretic hormone (ADH)**. ADH release is appropriate here, because restoring blood volume is the body's priority. ADH makes the kidney **retain free water**. The retained water **dilutes the blood**, which causes **low sodium (hyponatremia)** and **deepens the hypochloremia**." },
+    ],
   },
 
   // ── Water and sodium ───────────────────────────────────────────────────
@@ -680,6 +808,10 @@ export default [
     },
     x: 'After 36 hours without water, ADH is very high and his urine is highly concentrated. ADH opens urea channels (UT-A1) in the inner medullary collecting duct. Urea leaves the duct and builds up in the deep medulla, which helps pull water out of the urine.',
     hy: ['Where ADH increases urea reabsorption: inner medullary collecting duct.', 'Urea\'s share of the inner medulla\'s saltiness: about half.', 'ADH receptor in the kidney: V2.', 'Water channel ADH inserts: aquaporin-2.'],
+    more: [
+      { t: "Why the medullary collecting duct matters most", b: "The **medullary interstitium**, the tissue around the tubules in the medulla, has the **highest osmolarity in the kidney**. When ADH is high, a large **osmotic gradient** pulls free water into the concentrated medullary interstitium. The medullary part of the collecting duct is therefore especially important for making **maximally concentrated urine**." },
+      { t: "How urea builds the gradient", b: "As water leaves the tubular fluid, the **urea left behind becomes highly concentrated**. ADH **increases the number of passive urea transporters** in the **inner medullary collecting duct**. The transporters let a large share of the concentrated urea **diffuse down its concentration gradient** into the medullary interstitium. Urea also **recirculates** from the interstitium into the **thin loop of Henle**, adding further to the gradient. With high ADH, reabsorbed urea supplies **up to 50%** of the total osmolarity of the medulla. The extra osmolarity **increases the water absorbing capacity** of the nephron." },
+    ],
   },
   {
     id: 'uwc_np033', src: 'NP-033', chapter: 'uwc-np-water', tag: 'Diluting segment',
@@ -704,6 +836,12 @@ export default [
     },
     x: 'Fluid at 110 is more dilute than blood, so the sample came from after the diluting segment. The thick ascending limb pumps out salt but never lets water follow. So fluid entering the early distal tubule is always dilute, even when ADH is high.',
     hy: ['Most dilute fluid in the nephron: early distal tubule, about 100.', 'Proximal tubule fluid: always about 300, the same as blood.', 'Most concentrated fluid: bottom of the loop, or final urine when ADH is high.', 'Effect of ADH on the diluting segment: none.'],
+    more: [
+      { t: "The descending limb", b: "In the **descending limb of the loop of Henle**, free water is **drawn out** into the kidney interstitium. The tubular fluid becomes **hypertonic**, above 300 mOsm/L. With high ADH, the fluid typically reaches **1200 mOsm/L**." },
+      { t: "The ascending limbs", b: "The **thin and thick ascending limbs** are the **main site of urine dilution**. Both ascending limbs are **impermeable to water**. **NaCl** is reabsorbed **passively** in the thin ascending limb and **actively** in the thick ascending limb. The tubular fluid becomes **more and more hypotonic**, below 300 mOsm/L." },
+      { t: "The distal convoluted tubule", b: "The distal convoluted tubule is **relatively impermeable to water**, so the fluid stays hypotonic. **Solute reabsorption continues** in the distal convoluted tubule. Fluid in the distal tubule is therefore the **most dilute** in the nephron, approaching **100 mOsm/L**." },
+      { t: "The collecting duct", b: "With ADH present, the collecting duct is **highly permeable to water**. Water leaves the tubular fluid, drawn by the **high osmolarity of the medullary interstitium**. The result is **concentrated urine**, up to **1200 mOsm/L**. The collecting duct system is the **main site of urine concentration**. Without ADH, the collecting duct stays **impermeable to water**, and its fluid can fall to **50 mOsm/L** as solutes keep being removed. In this animal, ADH is high, so the **distal convoluted tubule** has the lowest osmolarity." },
+    ],
   },
   {
     id: 'uwc_np095', src: 'NP-095', chapter: 'uwc-np-water', tag: 'Nephrogenic DI',
@@ -734,6 +872,10 @@ export default [
     },
     x: 'He has an X-linked V2 receptor mutation, so his kidneys cannot respond to ADH. He loses water, so blood sodium and osmolality rise. Urine stays dilute without water and does not change with desmopressin.',
     hy: ['Most common inherited cause of nephrogenic DI: X-linked V2 receptor mutation.', 'Response to desmopressin: none.', 'Acquired causes: lithium, demeclocycline, high calcium, low potassium.', 'Treatment: thiazide and a low-salt diet.'],
+    more: [
+      { t: "What a V2 mutation does", b: "A mutation that disables the V2 receptor causes **nephrogenic DI**, which is **resistance to ADH**. After water deprivation, the collecting ducts **cannot reabsorb water** even though **ADH levels are high**. Water **keeps being lost** in the urine. The result is **large volumes of dilute urine**, meaning **polyuria with low urine osmolality**. The water loss also causes a **high serum osmolality**, **hypernatremia** and **dehydration**. **Sodium** is a **major determinant** of serum osmolality, so a high sodium means a high serum osmolality." },
+      { t: "How desmopressin tells nephrogenic from central DI", b: "**Central DI** is caused by the **hypothalamus making too little ADH**. Central DI also causes a **high serum osmolality**, **polyuria** and **dilute urine**. In central DI, the urine also **stays dilute after water deprivation**. **Desmopressin**, an **ADH analog**, separates the two. In **nephrogenic DI**, desmopressin **cannot overcome the ADH resistance**, so urine osmolality **stays low**. In **central DI**, desmopressin **replaces the missing ADH**, so urine osmolality **rises**." },
+    ],
   },
 
   // ── Calcium, phosphate and CKD ─────────────────────────────────────────
@@ -759,6 +901,10 @@ export default [
     },
     x: 'Substance X raises blood calcium, raises urine phosphate and raises active vitamin D. That is exactly what PTH does: it frees calcium from bone, saves calcium in the kidney and dumps phosphate in the urine.',
     hy: ['PTH effect on blood calcium: raises it.', 'PTH effect on phosphate: makes the kidney excrete it.', 'PTH effect on vitamin D: switches on 1-alpha-hydroxylase to make calcitriol.', 'Teriparatide: PTH given in daily pulses builds bone in osteoporosis.'],
+    more: [
+      { t: "What PTH does in the kidney", b: "In the kidney, PTH **decreases phosphate reabsorption**. PTH lowers phosphate reabsorption by making the **type IIa sodium phosphate cotransporters** (NPT2) in the proximal tubule get **pulled inside the cell and destroyed**. PTH also **increases calcium reabsorption**. The combined bone and kidney effects **raise serum calcium** and **raise urine phosphate**." },
+      { t: "Why PTH can also build bone", b: "**Chronically high PTH**, as in hyperparathyroidism, **raises the risk of osteoporosis**. Giving a recombinant PTH analog **intermittently** has a different effect. Intermittent dosing **raises osteoblast activity more than osteoclast activity**. The imbalance produces a **net gain in new bone**. **Teriparatide** is a recombinant PTH analog used to treat osteoporosis." },
+    ],
   },
   {
     id: 'uwc_np046', src: 'NP-046', chapter: 'uwc-np-ckd', tag: 'Primary hyperparathyroidism bone',
@@ -789,6 +935,11 @@ export default [
     },
     x: 'High calcium, low phosphate and calcium stones point to primary hyperparathyroidism. Too much PTH makes osteoclasts eat away bone just under the periosteum. It shows first on the finger bones.',
     hy: ['X-ray sign of high PTH: bone loss under the periosteum on the radial side of the middle phalanges.', 'Severe bone disease from high PTH: osteitis fibrosa cystica.', 'Brown tumours: osteoclasts, fibrous tissue and old blood.', 'Usual cause of primary hyperparathyroidism: a single adenoma.'],
+    more: [
+      { t: "What causes it", b: "About **85%** of cases come from a **parathyroid adenoma**. Other cases come from **parathyroid hyperplasia**. **Parathyroid cancer** is a rare cause." },
+      { t: "How excess parathyroid hormone raises calcium", b: "Parathyroid hormone (PTH) **increases calcium reabsorption** in the renal tubules. Despite the extra reabsorption, most patients still have **net hypercalciuria**, because the **filtered calcium load is high**. PTH also **increases renal production of 1,25 dihydroxyvitamin D**. The extra 1,25 dihydroxyvitamin D **increases calcium absorption from the gut**. PTH also **increases bone resorption** by **activating osteoclasts**, the bone removing cells. Patients usually also have **hypophosphatemia**, because PTH **reduces phosphate reabsorption in the proximal tubule**." },
+      { t: "Which bone PTH attacks", b: "The extra bone resorption in PHPT often causes **osteoporosis**. The osteoporosis of **aging** mainly affects **trabecular bone**, the spongy bone inside. The osteoporosis of PHPT is instead **most marked in cortical bone**, the dense outer bone. PHPT especially affects the cortical bone of the **limb skeleton**, including the **shoulder girdle**, **pelvic girdle** and **limbs**. **Cortical thinning** is characteristic. On x ray, the cortical thinning appears as **subperiosteal erosions**. More advanced disease causes **osteitis fibrosa cystica**. Osteitis fibrosa cystica includes **granular decalcification of the skull**, **osteolytic cysts** and **brown tumors**." },
+    ],
   },
   {
     id: 'uwc_np063', src: 'NP-063', chapter: 'uwc-np-ckd', tag: 'Vitamin D receptor defect',
@@ -816,6 +967,11 @@ export default [
     },
     x: 'Her vitamin D receptor does not work, so calcitriol has no effect. Calcium and phosphate absorption fall, and rickets develops. The body keeps raising PTH and calcitriol to try harder, so calcitriol is very high, while 25-OH vitamin D is normal.',
     hy: ['Clue to a vitamin D receptor defect: rickets with hair loss.', 'Calcitriol in receptor defect: very high.', 'Calcitriol in 1-alpha-hydroxylase deficiency: low.', '25-OH vitamin D in nutritional rickets: low.'],
+    more: [
+      { t: "How vitamin D is made and activated", b: "**Ultraviolet light** converts **7 dehydrocholesterol** in the skin into **vitamin D3** (cholecalciferol). **Vitamin D2** (ergocalciferol) comes from the **diet**. **25 hydroxylase** converts vitamin D into **25 hydroxyvitamin D**. 25 hydroxyvitamin D is the **main storage form** and has only **weak activity**. In response to **PTH**, **1 alpha hydroxylase** in the kidney converts 25 hydroxyvitamin D into **1,25 dihydroxyvitamin D**, the **main active form**." },
+      { t: "What active vitamin D does", b: "1,25 dihydroxyvitamin D acts through the **vitamin D receptor**. The **major effect** is **increased calcium absorption from the gut**. 1,25 dihydroxyvitamin D also **increases calcium and phosphate reabsorption** in the kidney. 1,25 dihydroxyvitamin D also supports **bone mineralization** and remodeling. 1,25 dihydroxyvitamin D also **lowers PTH secretion**." },
+      { t: "What happens when the receptor fails", b: "With a broken receptor, as with severe nutritional vitamin D deficiency, there is **no vitamin D effect**. The gut **absorbs too little calcium**, which causes **hypocalcemia**. **PTH rises** to compensate. The high PTH increases **bone resorption** and **renal calcium reabsorption**, which **partly corrects the calcium**. The high PTH also causes **renal phosphorus wasting**, so **phosphorus falls**. The high PTH also **increases 1 alpha hydroxylase activity**, which **raises 1,25 dihydroxyvitamin D**." },
+    ],
   },
   {
     id: 'uwc_np073', src: 'NP-073', chapter: 'uwc-np-ckd', tag: 'Coeliac osteomalacia',
@@ -848,6 +1004,11 @@ export default [
     },
     x: 'Coeliac disease damages the upper small bowel, where calcium and vitamin D are absorbed. Calcium falls, so PTH rises. PTH then dumps phosphate in the urine, so phosphate falls too. Poorly mineralised bone causes pain: osteomalacia.',
     hy: ['Osteomalacia pattern: low calcium, low phosphate, high PTH, high alkaline phosphatase.', 'X-ray sign of osteomalacia: Looser zones (pseudofractures).', 'Screening test for coeliac disease: anti-tissue transglutaminase IgA.', 'Where calcium and iron are absorbed: duodenum and upper jejunum.'],
+    more: [
+      { t: "Why PTH rises", b: "Vitamin D **increases gut absorption of calcium and phosphorus**. Vitamin D deficiency **reduces calcium absorption**, which **stimulates PTH release**. Vitamin D also **directly suppresses PTH**. Losing that suppression lets PTH **rise even further**. The raised PTH is **secondary hyperparathyroidism**." },
+      { t: "What PTH does to bone and phosphate", b: "PTH **releases calcium and phosphorus from bone**, which **reduces bone mineralization**. Most body phosphorus sits in bone as **hydroxyapatite**. Circulating phosphorus is mainly **phosphate and phosphoric acids**. Serum phosphorus is **low**, because the gut **absorbs less phosphorus** and PTH makes the kidney **excrete more phosphorus**." },
+      { t: "What the other labs show", b: "**25 hydroxyvitamin D is low**, reflecting **total body vitamin D stores**. PTH increases renal conversion of 25 hydroxyvitamin D into 1,25 dihydroxyvitamin D. **1,25 dihydroxyvitamin D** may therefore stay **within the normal range**. **Alkaline phosphatase is raised**, reflecting **increased bone turnover**. At first, PTH can keep **serum calcium normal** by **reducing urinary calcium loss**. **Hypocalcemia** develops later, or in more severe cases, as **bone stores run down**." },
+    ],
   },
   {
     id: 'uwc_np090', src: 'NP-090', chapter: 'uwc-np-ckd', tag: 'PTH and phosphate',
@@ -877,6 +1038,9 @@ export default [
     },
     x: 'His PTH is high, so his calcium is high and his phosphate is low. PTH removes the sodium-phosphate carriers (NaPi-2a) from the proximal tubule. Less phosphate is reabsorbed, and more is lost in the urine.',
     hy: ['Where PTH lowers phosphate: proximal tubule.', 'Carrier PTH removes: NaPi-2a.', 'Second messenger for PTH in the kidney: cAMP.', 'Other hormone that removes the same carrier: FGF23.'],
+    more: [
+      { t: "How PTH raises calcium and lowers phosphate", b: "PTH is normally released in response to **low calcium**. PTH **raises plasma calcium** and **lowers plasma phosphorus**. In **bone**, PTH **indirectly activates osteoclasts**, which **increase bone resorption** and release **calcium and phosphorus**. In the **kidney**, PTH **decreases phosphate reabsorption in the proximal tubule**. PTH also **increases calcium reabsorption** in the **distal convoluted tubule** and **collecting duct**. PTH also **upregulates 1 alpha hydroxylase** in the kidney. 1 alpha hydroxylase converts **25 hydroxyvitamin D** into **1,25 dihydroxyvitamin D**, the **more active form**. The active vitamin D further **increases calcium absorption** in the **kidneys and small intestine**." },
+    ],
   },
   {
     id: 'uwc_np134', src: 'NP-134', chapter: 'uwc-np-ckd', tag: 'Humoral hypercalcaemia',
@@ -907,6 +1071,10 @@ export default [
     },
     x: 'She has a big lung mass, very high calcium and no bone metastases. Squamous cell lung cancer can make PTHrP, which acts on the PTH receptor. Calcium rises, and her own PTH is switched off.',
     hy: ['Tumours that make PTHrP: squamous cell lung cancer, kidney cancer, breast cancer.', 'PTH with PTHrP: low.', 'Lung cancer that makes ACTH or ADH instead: small cell.', 'Why she urinates a lot: high calcium stops the kidney responding to ADH.'],
+    more: [
+      { t: "How the tumor raises calcium", b: "**Humoral hypercalcemia of malignancy** is the **most common cause** of hypercalcemia in cancer patients. The cause is **secretion of PTHrP** by the malignant cells. PTHrP **closely resembles parathyroid hormone** at its **bioactive amino terminal region**. PTHrP therefore **increases bone resorption**, **decreases renal excretion of calcium** and **increases renal excretion of phosphorus**, which **lowers serum phosphorus**. Unlike parathyroid hormone, PTHrP does **not significantly increase 1,25 dihydroxyvitamin D production**, because the two molecules **differ in structure after the first 13 amino acids**. PTHrP causes about **80%** of hypercalcemia associated with malignancy." },
+      { t: "Which cancers do it", b: "Humoral hypercalcemia of malignancy occurs most often with **squamous cell carcinomas**, such as those of the **lung, head and neck**. It also occurs with **kidney, bladder, breast and ovarian** carcinomas. Her **heavy smoking history, weight loss and lung mass** suggest **squamous cell carcinoma of the lung**. Hypercalcemia can also come from **bone destroying metastases**, as in breast cancer or multiple myeloma, but that is **less common**, and she has **no lytic lesions** on imaging." },
+    ],
   },
   {
     id: 'uwc_np145', src: 'NP-145', chapter: 'uwc-np-ckd', tag: 'Myeloma hypercalcaemia',
@@ -941,6 +1109,13 @@ export default [
     },
     x: 'Myeloma cells release signals that switch on osteoclasts directly, punching holes in bone. Calcium pours out into the blood. That high calcium switches off PTH and calcitriol, and the extra calcium spills into the urine.',
     hy: ['Myeloma features: high calcium, kidney failure, anaemia, bone lesions (CRAB).', 'How myeloma raises calcium: cytokines (RANKL, IL-6) activate osteoclasts.', 'PTH and PTHrP in myeloma: PTH low, PTHrP normal.', 'Treatment of the high calcium: IV saline, then a bisphosphonate.'],
+    more: [
+      { t: "What multiple myeloma is", b: "Multiple myeloma is a cancer of **plasma cells**, the antibody making white cells. The cancer cells make one identical antibody (**monoclonal immunoglobulin**). The classic features are **anemia**, **bone pain with radiolucent lesions**, and **hypercalcemia** (high blood calcium), all due to tumor filling the bone marrow. **Kidney failure** can also occur. The kidney failure comes from the hypercalcemia and from **immunoglobulin light chains clogging the kidney tubules**." },
+      { t: "Why the calcium is high", b: "Myeloma cells release strong bone dissolving signalling proteins (**osteolytic cytokines**), such as **tumor necrosis factor alpha**. The cytokines free calcium from bone. Blood calcium rises." },
+      { t: "Why PTH falls", b: "High blood calcium stops the **parathyroid glands** releasing **parathyroid hormone (PTH)**. PTH falls." },
+      { t: "Why urine calcium rises", b: "PTH normally makes the kidney reabsorb calcium in the **distal tubules and collecting ducts**, where PTH acts. With PTH low, less calcium is reabsorbed there. More calcium leaves in the urine (**hypercalciuria**)." },
+      { t: "Why 1,25 dihydroxyvitamin D falls", b: "The kidney enzyme **1 alpha hydroxylase** converts **25 hydroxyvitamin D** into **1,25 dihydroxyvitamin D**, the more active form. Low PTH reduces the activity of 1 alpha hydroxylase. The kidney failure reduces 1 alpha hydroxylase activity further. Levels of 1,25 dihydroxyvitamin D fall." },
+    ],
   },
   {
     id: 'uwc_np182', src: 'NP-182', chapter: 'uwc-np-ckd', tag: 'Post-thyroidectomy PTH loss',
@@ -966,6 +1141,13 @@ export default [
     },
     x: 'Thyroid surgery damaged or removed his parathyroids, so PTH is gone. Without PTH, the distal tubule reabsorbs less calcium, so more is lost in the urine. Bone release and calcitriol also fall, and blood calcium drops.',
     hy: ['Most common cause of hypoparathyroidism: neck surgery.', 'Labs: low calcium, high phosphate, low PTH.', 'Signs of low calcium: Chvostek, Trousseau, tingling around the mouth, long QT.', 'Emergency treatment: IV calcium gluconate.'],
+    more: [
+      { t: "Why his symptoms point to low calcium", b: "Tingling around the mouth (**perioral paresthesias**) and a **positive Chvostek sign** are typical of **acute hypocalcemia**. The Chvostek sign is twitching of the facial muscles on the same side when the **facial nerve** is tapped just in front of the ear. The **Trousseau sign** is another sign of hypocalcemia: spasm of the hand and wrist (**carpopedal spasm**) when a blood pressure cuff is inflated above systolic pressure for 3 minutes." },
+      { t: "Why thyroid surgery causes it", b: "Hypocalcemia is a **common complication of thyroid surgery**. The parathyroid glands can lose their blood supply (**devascularization**) or be **removed by accident**. The result is **hypoparathyroidism**." },
+      { t: "The two hormones that control calcium", b: "Calcium and phosphate are controlled by two main hormones. **PTH** controls minute to minute levels. **Vitamin D** controls levels over the longer term." },
+      { t: "What PTH normally does", b: "PTH is a **polypeptide hormone** made by the **chief cells** of the parathyroid glands in response to low calcium. PTH has three main effects. First, PTH increases **bone breakdown by osteoclasts** (bone dissolving cells), releasing calcium and phosphate into the blood. Second, PTH increases **kidney calcium reabsorption** and reduces **kidney phosphate reabsorption**. Third, PTH increases formation of **1,25 dihydroxyvitamin D** by turning up the kidney enzyme **1 alpha hydroxylase**. 1,25 dihydroxyvitamin D increases **calcium absorption from the gut**." },
+      { t: "What happens when PTH is lost", b: "Losing PTH **reduces calcium and phosphate release from bone**. Losing PTH **reduces kidney calcium reabsorption**, so **urinary calcium excretion rises**. Losing PTH also **reduces phosphate excretion** by the kidneys. Losing PTH lowers the conversion of **25 hydroxyvitamin D** into **1,25 dihydroxyvitamin D**, the more active form, in the kidney tubule cells. With less active vitamin D, the gut **absorbs less calcium and phosphate**." },
+    ],
   },
   {
     id: 'uwc_np205', src: 'NP-205', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia history',
@@ -991,6 +1173,10 @@ export default [
     },
     x: 'Tingling around the mouth and a twitch on tapping the face mean low calcium. The most common cause is damage to the parathyroids during neck surgery. His thyroid disorder was probably treated with surgery.',
     hy: ['Chvostek sign: face twitches when the facial nerve is tapped.', 'Trousseau sign: hand spasms when a BP cuff is inflated.', 'ECG in low calcium: long QT.', 'Most common cause of low PTH: thyroid or neck surgery.'],
+    more: [
+      { t: "Why thyroid surgery lowers calcium", b: "The parathyroid glands make **parathyroid hormone (PTH)**, the hormone that holds blood calcium up. Thyroid surgery can damage the parathyroid glands by **direct trauma**, by **cutting off their blood supply (devascularization)** or by **removing them by accident**. Loss of PTH is called **hypoparathyroidism**, and hypoparathyroidism leaves calcium low." },
+      { t: "Other causes of low calcium", b: "Hypocalcemia can also come from **autoimmune hypoparathyroidism**, **sepsis**, **tumor lysis syndrome** (the chemical flood released when large numbers of cancer cells break apart), **acute pancreatitis**, and **severe vitamin D deficiency** or **severe magnesium deficiency**." },
+    ],
   },
   {
     id: 'uwc_np028', src: 'NP-028', chapter: 'uwc-np-ckd', tag: 'EPO risk',
@@ -1019,6 +1205,13 @@ export default [
     },
     x: 'EPO makes more red cells, which thickens the blood. Pushing haemoglobin up towards normal in CKD raises the risk of stroke and clotted dialysis access. That is why the target is kept around 10 to 11.5.',
     hy: ['Main risk of EPO with high haemoglobin targets: stroke and thrombosis.', 'Target haemoglobin in CKD: about 10 to 11.5.', 'Other common side effect: higher blood pressure.', 'Check before starting EPO: iron stores.'],
+    more: [
+      { t: "Why kidney disease causes anemia", b: "In chronic kidney disease, **chronic inflammation** damages the peritubular interstitial fibroblasts. The damaged fibroblasts make **too little EPO**. EPO deficiency causes a **normocytic anemia** with a **low reticulocyte count**, meaning few new red cells. The **iron studies** look like those in anemia of chronic disease. The typical pattern is **low serum iron** with a **low or normal total iron binding capacity**." },
+      { t: "What treatment fixes", b: "**Recombinant EPO** restores the signal for red cell production. Recombinant EPO **raises hemoglobin**. The higher hemoglobin **improves oxygen delivery to tissues** and **reduces mortality**." },
+      { t: "Why long term treatment causes clots", b: "Prolonged or high dose EPO can cause serious harm. EPO **thickens the blood** (raises blood viscosity). EPO also makes the **endothelium**, the lining of blood vessels, release **proinflammatory cytokines**. EPO also promotes release of **clot promoting proteins**, such as **von Willebrand factor** and **plasminogen activator inhibitor 1**. Together, the thicker blood, the cytokines and the clot promoting proteins **raise the risk of thromboembolism**." },
+      { t: "Why long term treatment raises blood pressure", b: "EPO **raises systemic vascular resistance**, meaning the resistance to blood flow through the body's vessels. The rise may come from EPO activating **EPO receptors** on the endothelial and smooth muscle cells of vessel walls. The higher resistance causes **hypertension**. The hypertension can lead to **hypertensive encephalopathy**, meaning brain dysfunction from very high blood pressure. The hypertension also **raises the risk of cardiovascular events**, such as **stroke** and **myocardial infarction**." },
+      { t: "When to stop", b: "To avoid harm, most studies recommend **stopping recombinant EPO once hemoglobin reaches 12 to 13 g/dL**. Pushing hemoglobin **above 13 g/dL** raises the risk of **adverse effects and death**." },
+    ],
   },
   {
     id: 'uwc_np039', src: 'NP-039', chapter: 'uwc-np-ckd', tag: 'Sevelamer',
@@ -1051,6 +1244,10 @@ export default [
     },
     x: 'Sevelamer is a large polymer that stays in the gut. It binds phosphate from food so it leaves in the stool instead of being absorbed. It has no calcium or aluminium in it.',
     hy: ['How sevelamer works: binds phosphate in the gut.', 'Advantage over calcium-based binders: no extra calcium load or vessel calcification.', 'When to take binders: with meals.', 'Drug that lowers PTH directly: cinacalcet.'],
+    more: [
+      { t: "How high phosphate drives the parathyroid glands", b: "High blood phosphate makes **bone release fibroblast growth factor 23** (FGF23). FGF23 **lowers calcitriol production**. Calcitriol is the active form of vitamin D. Less calcitriol means **less calcium absorbed from the gut**. The **lower circulating calcium**, together with the **high phosphate**, causes **secondary hyperparathyroidism**. Secondary hyperparathyroidism explains her **raised parathyroid hormone**." },
+      { t: "How phosphate is treated", b: "**Restricting dietary phosphorus** is recommended in CKD. When diet alone does not lower phosphate enough, **oral phosphate binders** are usually needed. Some phosphate binders contain calcium, such as **calcium carbonate** and **calcium acetate**. Other binders contain no calcium, such as **sevelamer** and **lanthanum**. Sevelamer is a **nonabsorbable anion exchange resin**. Sevelamer **binds phosphate inside the intestine**, which **reduces its absorption into the blood**. The bound complex **leaves the body in the stool**. Lowering serum phosphate in this way also **helps limit secondary hyperparathyroidism**." },
+    ],
   },
   {
     id: 'uwc_np066', src: 'NP-066', chapter: 'uwc-np-ckd', tag: 'Dialysis diffusion',
@@ -1081,6 +1278,11 @@ export default [
     },
     x: 'Dialysis removes lithium by diffusion across a membrane. By Fick law, more surface area means more diffusion. So a larger membrane clears lithium faster.',
     hy: ['Fick law: diffusion rises with area and concentration gradient, falls with thickness.', 'What keeps the gradient high: fast blood and dialysate flow in opposite directions.', 'Drugs dialysis removes well: lithium, methanol, ethylene glycol, aspirin.', 'Drugs dialysis removes poorly: digoxin, tricyclics (protein-bound or fat-soluble).'],
+    more: [
+      { t: "What causes lithium toxicity", b: "**Acute lithium toxicity** usually comes from an **intentional overdose**. **Chronic toxicity** comes from **reduced blood flow to the kidneys**, which **lowers lithium clearance**. Causes of reduced renal flow include **dehydration**, **thiazide diuretics**, **NSAIDs** and **ACE inhibitors**." },
+      { t: "How lithium toxicity shows itself", b: "Acute toxicity causes **gastrointestinal symptoms** first, including **nausea, vomiting and diarrhea**. Neurologic effects come **later** in acute toxicity. Chronic toxicity is mainly **neurologic**. Chronic toxicity causes **lethargy, confusion and agitation**. Chronic toxicity also causes **ataxia, tremor or fasciculations, and seizures**. Treatment is **intravenous hydration**, with **hemodialysis in severe cases**." },
+      { t: "What controls diffusion in dialysis", b: "In dialysis, molecules diffuse across a **semipermeable membrane** between **two well mixed compartments**, the blood and the dialysate. The number of molecules crossing each second is **proportional to the concentration difference** across the membrane. The rate is also proportional to the **membrane surface area** and to the **solubility of the substance**. The rate is **inversely proportional** to the **membrane thickness** and to the **molecular weight** of the substance. Diffusion is also faster at **higher temperatures** and with **larger pores**." },
+    ],
   },
   {
     id: 'uwc_np079', src: 'NP-079', chapter: 'uwc-np-ckd', tag: 'Vascular calcification',
@@ -1105,6 +1307,12 @@ export default [
     },
     x: 'The arrows show calcium in the vessel walls. In kidney failure, phosphate builds up. High phosphate turns vascular smooth muscle cells into bone-like cells that lay down calcium.',
     hy: ['Main driver of vessel calcification in CKD: high phosphate.', 'Painful skin death in dialysis patients: calciphylaxis.', 'Why it matters: a major reason for heart disease in dialysis.', 'How to lower phosphate: diet, binders, enough dialysis.'],
+    more: [
+      { t: "How vessel walls calcify", b: "Normally, the **smooth muscle cells** of arteries make **calcification inhibitors** that prevent calcium deposits. **Metabolic insults** can change the smooth muscle cells of the **arterial media**. Examples of metabolic insults are **electrolyte abnormalities**, **dyslipidemia**, **oxidative stress** and **uremia**. The insults turn the smooth muscle cells into **osteoblast like cells**, a process called **osteogenic differentiation**. The changed cells **actively deposit calcium salts** in the vessel wall." },
+      { t: "Why kidney disease drives calcification", b: "Vascular calcification is common in **chronic kidney disease**, especially in patients **on dialysis**. One driver is **hyperphosphatemia**, from **reduced filtration and excretion of phosphorus**. Another driver is **hypercalcemia**, usually **caused by treatment** with **calcium containing phosphate binders**. High phosphate and high calcium both **stimulate osteogenic differentiation**." },
+      { t: "How inflammation and atherosclerosis add to it", b: "**Chronic inflammation** from **uremia** or **hyperlipidemia** **suppresses the calcification inhibitors** in smooth muscle cells. Inflammation also **damages the endothelium**, which provides a **starting point for calcification**. Mineralization is itself **proinflammatory**, which **keeps the cycle going** in the vessel wall. **Lipid deposition** in the vessel wall forms **atherosclerotic lesions**, which can also **calcify** and add to the calcium burden. **Diabetes** greatly increases the risk of atherosclerosis and therefore of **atherosclerotic calcification**." },
+      { t: "Why the finding matters", b: "Vascular calcifications are thought to **raise cardiovascular risk and mortality**. Vascular calcifications are often **found incidentally**." },
+    ],
   },
   {
     id: 'uwc_np127', src: 'NP-127', chapter: 'uwc-np-ckd', tag: 'CKD mineral disorder',
@@ -1136,9 +1344,9 @@ export default [
     x: 'His kidneys are failing, so they cannot excrete phosphate or make calcitriol. High phosphate and low calcitriol lower calcium. The parathyroids respond by making more PTH, and years of high PTH cause bone pain.',
     hy: ['CKD mineral pattern: phosphate up, calcitriol down, PTH up, FGF23 up.', 'Calcium in CKD: low or low-normal.', 'Long-term result of high PTH: renal osteodystrophy and bone pain.', 'Treatment: phosphate binders, active vitamin D, cinacalcet.'],
     more: [
-      { t: 'What the high phosphate triggers', b: '**Hyperphosphatemia lowers the free calcium** in the blood. It also stimulates **osteocytes and osteoclasts** to release **fibroblast growth factor 23** (FGF23). FGF23 is a circulating peptide that **reduces phosphate reabsorption in the proximal tubule**.' },
-      { t: 'Why calcitriol falls', b: 'Both **high phosphate** and **high FGF23** reduce calcitriol production. They do so by **blocking 1-alpha-hydroxylase** in the proximal tubule, the enzyme that activates vitamin D. Less calcitriol means **less calcium and phosphate absorbed from the gut**, which worsens the hypocalcemia. It does not meaningfully help the hyperphosphatemia, because in advanced CKD the **low GFR is the limiting factor** for phosphate excretion.' },
-      { t: 'Why parathyroid hormone rises', b: '**Low calcium** and **high phosphate** both **increase PTH secretion**. PTH stimulates osteoclasts and increases bone turnover. Long-term raised PTH is **secondary hyperparathyroidism**, which can eventually cause fragile bones and **osteitis fibrosa**. Patients develop **weakness, bone pain and fractures**.' },
+      { t: "What the high phosphate triggers", b: "**Hyperphosphatemia lowers the free calcium** in the blood. Hyperphosphatemia also stimulates **osteocytes and osteoclasts** to release **fibroblast growth factor 23** (FGF23). FGF23 is a circulating peptide that **reduces phosphate reabsorption in the proximal tubule**." },
+      { t: "Why calcitriol falls", b: "Both **high phosphate** and **high FGF23** **reduce calcitriol production**. They do so by **blocking the proximal tubule's expression of 1 alpha hydroxylase**, the enzyme that activates vitamin D. Less calcitriol means **less calcium and phosphate absorbed from the gut**. Reduced absorption **worsens the hypocalcemia**. Reduced absorption does **not** meaningfully improve the hyperphosphatemia, because the **low GFR is the limiting factor** for phosphate excretion in advanced CKD." },
+      { t: "Why parathyroid hormone rises", b: "**Low calcium** and **high phosphate** both **increase PTH secretion**. PTH **stimulates osteoclasts** and **increases bone turnover**. Long term raised PTH is **secondary hyperparathyroidism**. Secondary hyperparathyroidism can eventually cause **fragile bones** and **osteitis fibrosa**. Affected patients develop **weakness, bone pain and fractures**." },
     ],
   },
   {
@@ -1168,6 +1376,14 @@ export default [
     },
     x: 'His kidneys are badly failing. They cannot excrete acids like sulfate, phosphate and urate, so these build up and widen the anion gap. He breathes faster to blow off CO2, which is why PaCO2 is low.',
     hy: ['Acidosis in early CKD: normal anion gap.', 'Acidosis in late CKD: high anion gap.', 'Anions that build up in late CKD: sulfate, phosphate, urate.', 'Benefit of oral bicarbonate in CKD: slows kidney decline and bone loss.'],
+    more: [
+      { t: "How advanced kidney disease shows itself", b: "Advanced chronic kidney disease commonly causes **fatigue** and **generalized weakness**. Advanced chronic kidney disease also causes signs of **fluid overload**, such as distended neck veins and leg swelling." },
+      { t: "What creatinine and urea tell us", b: "Chronic kidney disease is a gradual fall in **glomerular filtration rate** (GFR), the rate at which the kidneys filter blood. The fall in GFR shows as a slow rise in serum creatinine. **Urea** is made in the liver from ammonia and other nitrogen wastes left over from protein breakdown. The kidneys normally clear urea, so urea also builds up as GFR falls. In advanced chronic kidney disease, BUN becomes markedly raised, for example **above 60 mg/dL**." },
+      { t: "Why urea is only a marker", b: "Urea itself carries **no charge**. Urea therefore does not make the blood acidic and does not raise the anion gap. A high BUN (**uremia**) instead signals that the kidneys are clearing too little. Poor clearance lets **unmeasured acids** build up, such as **hydrogen phosphate**, **hydrogen sulfate** and **uric acid**." },
+      { t: "How the acids lower bicarbonate and raise the gap", b: "The unmeasured acids give off hydrogen ions. The hydrogen ions use up bicarbonate (HCO3), the blood's main base. The blood becomes acidic. The negatively charged remainder of each acid stays in the blood and **raises the anion gap** above its normal range of **10 to 14 mEq/L**." },
+      { t: "Where kidney failure fits among the acidoses", b: "A **normal anion gap** metabolic acidosis comes from **losing bicarbonate**. Common causes are severe diarrhea, renal tubular acidosis and excessive saline infusion. An **elevated anion gap** metabolic acidosis comes from **unmeasured acids building up**. Common causes are lactic acidosis, diabetic ketoacidosis, **kidney failure (uremia)**, methanol, ethylene glycol and salicylate poisoning." },
+      { t: "How the lungs respond", b: "The lungs respond to the metabolic acidosis by breathing faster and deeper (**hyperventilation**). Faster breathing **lowers PaCO2**, the carbon dioxide level in arterial blood. The lower PaCO2 helps bring the pH back toward normal." },
+    ],
   },
   {
     id: 'uwc_np166', src: 'NP-166', chapter: 'uwc-np-ckd', tag: 'EPO source',
@@ -1193,6 +1409,13 @@ export default [
     },
     x: 'Her anaemia comes from too little EPO. EPO is made by fibroblast-like cells between the tubules in the kidney cortex. They sense low oxygen through HIF. CKD destroys these cells.',
     hy: ['Cells that make EPO: peritubular interstitial fibroblasts in the cortex.', 'Oxygen sensor that switches on EPO: HIF.', 'Drugs that raise EPO by stabilising HIF: daprodustat, roxadustat.', 'Cells that make renin: juxtaglomerular cells.'],
+    more: [
+      { t: "Why kidney disease causes anemia", b: "People with **chronic kidney disease** often develop anemia with symptoms, such as **fatigue** and **breathlessness on exertion**, as their glomerular filtration rate falls. Most cases come from **too little EPO**. EPO is a **glycoprotein hormone**, a protein with sugar chains attached." },
+      { t: "What EPO does", b: "EPO acts on red cell precursor cells in the bone marrow, called **erythroid colony forming units**. EPO pushes these precursors to **mature into red blood cells** and helps them **survive**." },
+      { t: "Why diseased kidneys cannot keep up", b: "Healthy people can raise EPO levels **up to 10,000 times** in response to anemia. In chronic kidney disease, **chronic inflammation damages the EPO producing cells**. The damaged kidney often cannot make enough EPO to keep up the red cell count." },
+      { t: "How the anemia is treated", b: "People with chronic kidney disease are often treated with **synthetic EPO drugs**, such as **epoetin** and **darbepoetin**. Making new red cells uses up iron quickly. People given EPO drugs are therefore often also given **iron supplements**, to prevent **iron deficiency anemia**." },
+      { t: "Where the rest of the EPO comes from", b: "In adults, about **80% of EPO is made in the kidney**. Most of the remainder is made in the **liver**, by liver cells (**hepatocytes**) and by **Ito perisinusoidal cells**." },
+    ],
   },
   {
     id: 'uwc_np207', src: 'NP-207', chapter: 'uwc-np-ckd', tag: 'Secondary hyperparathyroidism',
@@ -1221,5 +1444,9 @@ export default [
     },
     x: 'Advanced diabetic kidney disease means phosphate is retained and calcitriol is low. Both lower free calcium. Low calcium drives the parathyroids to grow and pour out PTH: secondary hyperparathyroidism.',
     hy: ['Secondary hyperparathyroidism: high PTH, low or normal calcium.', 'Tertiary hyperparathyroidism: glands become autonomous, high PTH with high calcium.', 'Primary hyperparathyroidism: high PTH with high calcium and healthy kidneys.', 'What the glands look like: enlarged (hyperplasia).'],
+    more: [
+      { t: "What PTH normally does", b: "PTH raises serum calcium and lowers serum phosphate in three ways. PTH turns on **osteoclasts**, the cells that break down bone, which releases calcium and phosphate into the blood. PTH makes the kidney **reabsorb more calcium** and **reabsorb less phosphate**. PTH switches on the kidney enzyme **1 alpha hydroxylase**, which makes **1,25 dihydroxycholecalciferol (calcitriol)**, the active form of vitamin D. Calcitriol increases **calcium and phosphate absorption from the gut**." },
+      { t: "What failing kidneys do to calcium", b: "As the **glomerular filtration rate (GFR)**, the rate at which the kidneys filter blood, falls, the kidneys **clear less phosphate**. The retained phosphate **binds free calcium** in the blood. Bound calcium no longer counts as free calcium, so free calcium falls. Loss of healthy kidney tissue also cuts **calcitriol production**. Low calcitriol means **less calcium absorbed from the gut** and **less calcium released from bone**. The low calcium, the high phosphate and the low calcitriol together **stimulate PTH production**." },
+    ],
   },
 ];

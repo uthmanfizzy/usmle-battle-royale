@@ -1944,7 +1944,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
                 vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: BY_ID[vsId]?.name || vsId, text: vsText } : null}
-                rows={bank.hyf ? [] : choices.map((o, i) => ({ ...o, letter: LETTERS[i] })).filter(o => o.key !== correct && whyOf(o.key))}
+                rows={[] /* why-nots open by tapping a choice, not listed here */}
                 title={bank.hyf ? (c.orig ? correct : cols ? null : (c.name || c.a || null)) : null}
                 pick={pick}
                 showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}

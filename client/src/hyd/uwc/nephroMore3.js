@@ -33,6 +33,11 @@ export default [
     },
     x: 'Lisinopril relaxes the efferent arteriole, so glomerular pressure and GFR dip a little and creatinine rises. It also lowers aldosterone, so less potassium is secreted and potassium rises. A creatinine rise of up to 30% is expected.',
     hy: ['Expected creatinine rise on an ACE inhibitor: up to about 30%.', 'Rise above 30% suggests: renal artery stenosis or dehydration.', 'Why potassium rises: less aldosterone, so less potassium secretion.', 'When to recheck labs: creatinine and potassium 1 to 2 weeks after starting.'],
+    more: [
+      { t: "How ACE inhibitors lower filtration", b: "ACE inhibitors **block the conversion of angiotensin I into angiotensin II**. Without angiotensin II, the **efferent arteriole** (the vessel leaving the glomerulus) **cannot constrict more than the afferent arteriole** (the vessel entering it). The glomerular pressure therefore **falls**, and the **GFR falls** with it." },
+      { t: "What is expected and what is concerning", b: "An **initial fall in GFR** is **expected in all patients** who start an ACE inhibitor. Most clinicians are **not concerned** unless the **creatinine rises by more than 30%**. The **long term benefits** of ACE inhibitors are **well established**." },
+      { t: "Other side effects", b: "Other common side effects of ACE inhibitors are **hyperkalemia** (high potassium) and **cough**. **Angioedema**, meaning sudden deep swelling of the face and airway, is **rare but life threatening**." },
+    ],
   },
   {
     id: 'uwc_np059', src: 'NP-059', chapter: 'uwc-np-phys', tag: 'Loop diuretic ototoxicity',
@@ -60,6 +65,11 @@ export default [
     },
     x: 'She got IV furosemide for heart failure, and her CKD let the drug build up. Loop diuretics also block NKCC1 in the inner ear, which makes the fluid that hearing depends on. Hearing loss can follow, usually reversible.',
     hy: ['Why loops affect hearing: they block NKCC1 in the inner ear.', 'Risk factors: high IV doses, CKD, aminoglycosides.', 'Other loop side effects: low potassium, low magnesium, low calcium, gout.', 'Loop without sulfa, used in sulfa allergy: ethacrynic acid (most ototoxic).'],
+    more: [
+      { t: "How loop diuretics damage hearing", b: "Loop diuretics **block the Na/K/2Cl symporter** in the **ascending limb of the loop of Henle**. The inner ear has **similar symporters**. Blocking the inner ear symporters is thought to cause **ototoxicity**. Ototoxicity can show as **tinnitus** (ringing in the ears), **vertigo**, **hearing impairment** or **deafness**." },
+      { t: "Who is most at risk", b: "Ototoxicity from loop diuretics usually occurs with **higher doses**, with **preexisting chronic kidney disease** and with **rapid intravenous administration**. The risk also rises when loop diuretics are combined with **other ototoxic drugs**, such as **aminoglycosides, salicylates and cisplatin**. The symptoms are **usually reversible**. In some cases, the hearing loss is **permanent**." },
+      { t: "Other effects of loop diuretics", b: "Loop diuretics also cause **hypokalemia**, **hypomagnesemia** and **hypocalcemia**, meaning low potassium, magnesium and calcium." },
+    ],
   },
   {
     id: 'uwc_np067', src: 'NP-067', chapter: 'uwc-np-phys', tag: 'Mannitol pulmonary oedema',
@@ -86,6 +96,10 @@ export default [
     },
     x: 'Mannitol stays in the blood at first and pulls water out of cells. Blood volume jumps before the kidneys can excrete the extra. The flood of fluid backs up into the lungs as pulmonary oedema.',
     hy: ['Why mannitol causes pulmonary oedema: it expands blood volume quickly.', 'Who should not get mannitol: heart failure, pulmonary oedema, anuria.', 'Uses of mannitol: raised intracranial pressure, acute glaucoma.', 'How mannitol causes diuresis: filtered but not reabsorbed, so it holds water in the tubule.'],
+    more: [
+      { t: "Who cannot handle the extra volume", b: "Most patients **tolerate** the sudden volume increase. Patients with a **history of heart failure** are at risk of complications, including **pulmonary edema**. **Elderly patients** with **little left ventricular reserve** are also at risk." },
+      { t: "How the lungs fill with fluid", b: "A heart with little reserve **cannot keep blood moving forward** when volume rises suddenly. Blood backs up into the lungs, and the **hydrostatic pressure in the pulmonary capillaries rises abruptly**. The high capillary pressure pushes fluid into the lungs, causing **pulmonary edema**. Pulmonary edema causes **respiratory distress**, such as **tachypnea**, and **hypoxemia**. The chest x ray typically shows **infiltrates in both lungs**, in the **interstitium, the alveoli or both**." },
+    ],
   },
   {
     id: 'uwc_np071', src: 'NP-071', chapter: 'uwc-np-phys', tag: 'Thiazide hypercalcaemia',
@@ -111,6 +125,11 @@ export default [
     },
     x: 'His calcium rose with a higher diuretic dose, which points to a thiazide. Thiazides block NCC in the distal convoluted tubule. Less sodium inside the cell drives the Na/Ca exchanger, which pulls more calcium back into the blood.',
     hy: ['Site of thiazides: distal convoluted tubule.', 'Effect on blood calcium: raises it.', 'Clinical use of this effect: preventing calcium stones.', 'What thiazides can unmask: primary hyperparathyroidism.'],
+    more: [
+      { t: "Why thiazides raise calcium", b: "With less sodium entering, the **sodium level inside the distal tubule cell falls**. The low cell sodium **speeds up the basolateral Na/Ca exchanger**, which moves calcium out of the cell. The **calcium level inside the cell falls**. The low cell calcium **increases calcium absorption from the lumen** in the distal tubule. Thiazides can also cause **volume depletion**. Volume depletion **increases calcium absorption in the proximal tubule**, which adds to the hypercalcemia." },
+      { t: "Which thiazides exist and what they treat", b: "Thiazide and thiazide like diuretics include **hydrochlorothiazide, chlorothiazide, chlorthalidone, indapamide and metolazone**. The drugs differ in **potency, bioavailability and half life**. Thiazides are **less effective than loop diuretics**, because only a **small amount of filtered sodium reaches the distal tubule**. Thiazides treat **edema** from **heart failure, kidney disease and liver disease**. Thiazides are also commonly used for **hypertension**." },
+      { t: "Side effects", b: "Common thiazide side effects are **hypokalemia**, **hyponatremia** and **hypomagnesemia**. Thiazides also cause **hyperuricemia**. Less common side effects are **hypotension**, **volume depletion** and **hypercalcemia**. Unlike loop diuretics, thiazides can cause **hypercalcemia**." },
+    ],
   },
   {
     id: 'uwc_np101', src: 'NP-101', chapter: 'uwc-np-phys', tag: 'Mirabegron',
@@ -137,6 +156,10 @@ export default [
     },
     x: 'She has urge incontinence and early memory problems. Mirabegron stimulates beta-3 receptors on the detrusor, which relaxes it so the bladder holds more. Unlike antimuscarinics, it does not worsen confusion.',
     hy: ['Mirabegron: beta-3 agonist that relaxes the detrusor.', 'Why avoid oxybutynin in older adults: it crosses into the brain and causes confusion.', 'Side effect of mirabegron: raised blood pressure.', 'Two drug classes for urge incontinence: antimuscarinics and beta-3 agonists.'],
+    more: [
+      { t: "The two main drug options", b: "Drug treatment either **relaxes the detrusor** through **beta 3 adrenergic receptors** or **blocks detrusor contraction** through **muscarinic cholinergic receptors**. **Beta 3 agonists**, such as **mirabegron**, **relax the detrusor smooth muscle**. The relaxed bladder **stores more urine**, and incontinent episodes **decrease**. Beta 3 agonists are **selective**, so they are often **better tolerated** with **fewer systemic side effects**. **Antimuscarinic drugs**, such as **oxybutynin**, **block M3 receptors** on the bladder and **prevent detrusor contractions**." },
+      { t: "Why antimuscarinics are risky here", b: "Antimuscarinic drugs often act on **several types of muscarinic receptor**. Antimuscarinics should be used **with caution**, especially in **elderly patients** and in those with **cognitive impairment**. Their side effects include **reduced cognition, blurred vision and drowsiness**." },
+    ],
   },
   {
     id: 'uwc_np111', src: 'NP-111', chapter: 'uwc-np-phys', tag: 'Thiazide hypokalaemia',
@@ -162,6 +185,10 @@ export default [
     },
     x: 'Chlorthalidone, a thiazide-like diuretic, sends more sodium to the collecting duct. There it is swapped for potassium, which is lost in the urine. Low potassium causes muscle weakness and cramps.',
     hy: ['Thiazide side effects: low potassium, low sodium, high calcium, high glucose, high uric acid.', 'Signs of low potassium: cramps, weakness, U waves on ECG.', 'Who is at special risk: people on digoxin.', 'How to offset it: add a potassium-sparing diuretic or an ACE inhibitor.'],
+    more: [
+      { t: "Why potassium falls", b: "The fall in intravascular volume **activates the renin angiotensin aldosterone system**, which partly offsets the volume loss. The **rise in aldosterone**, however, **increases urinary excretion of potassium and hydrogen ions**. The result is **hypokalemia** and **metabolic alkalosis**." },
+      { t: "Why chlorthalidone in particular", b: "**Chlorthalidone** appears to be **more potent** at lowering blood pressure than other thiazides such as **hydrochlorothiazide**. Chlorthalidone is also associated with **more metabolic abnormalities**. **Significant hypokalemia** causes **muscle weakness**, **cramps** and possibly **rhabdomyolysis**." },
+    ],
   },
   {
     id: 'uwc_np135', src: 'NP-135', chapter: 'uwc-np-phys', tag: 'Acetazolamide effects',
@@ -188,6 +215,12 @@ export default [
     },
     x: 'Acetazolamide makes the proximal tubule lose bicarbonate, so the urine turns alkaline and the blood turns acidic. She breathes faster to compensate, so PaCO2 falls. More sodium reaches the collecting duct and is swapped for potassium, so urine potassium rises.',
     hy: ['Acid-base effect of acetazolamide: normal gap metabolic acidosis.', 'Urine pH on acetazolamide: alkaline.', 'Why it treats idiopathic intracranial hypertension: it lowers CSF production.', 'Stone risk: calcium phosphate.'],
+    more: [
+      { t: "Why the urine turns alkaline and the blood turns acidic", b: "Carbonic anhydrase inhibitors **block reabsorption of sodium bicarbonate** in the **proximal tubule**. Blocking reabsorption means **more bicarbonate is excreted**. Losing bicarbonate in the urine **raises the urine pH**. Losing bicarbonate from the blood **lowers the blood pH**, producing a **mild metabolic acidosis**." },
+      { t: "Why the PaCO2 falls", b: "In response to the acidosis, **ventilation increases** to **remove more carbon dioxide**. Removing carbon dioxide **lowers the PaCO2**, which is the **compensatory respiratory alkalosis**." },
+      { t: "Why potassium is lost", b: "The overall diuretic effect is **weak**, because most of the sodium blocked in the proximal tubule is **reabsorbed further along the nephron**. The **extra distal sodium reabsorption stimulates potassium excretion**. More potassium excretion means **higher urine potassium** and **mild hypokalemia**." },
+      { t: "Why calcium falls", b: "**Calcium reabsorption between the cells** of the proximal tubule is **coupled to sodium reabsorption** there. With proximal sodium reabsorption blocked, **urinary calcium excretion rises slightly**, so the **total serum calcium falls slightly**." },
+    ],
   },
   {
     id: 'uwc_np137', src: 'NP-137', chapter: 'uwc-np-phys', tag: 'Patiromer',
@@ -213,6 +246,13 @@ export default [
     },
     x: 'Patiromer is a polymer that stays in the gut. In the colon it releases calcium and grabs potassium, which leaves in the stool. It lowers potassium slowly, so it lets him stay on lisinopril.',
     hy: ['How patiromer works: swaps calcium for potassium in the colon.', 'Another potassium binder: sodium zirconium cyclosilicate.', 'Use: long-term high potassium, not emergencies.', 'Side effect: low magnesium.'],
+    more: [
+      { t: "Why this man's potassium is high", b: "High blood potassium (**hyperkalemia**) is a common complication of **chronic kidney disease**, because damaged kidneys cannot excrete potassium well. Medicines that block the **renin angiotensin aldosterone system**, the hormone chain that makes the kidney hold sodium and dump potassium, can push potassium higher. Examples are **ACE inhibitors** such as lisinopril and **mineralocorticoid blockers**. Worsening hyperkalemia often limits the use of these medicines in people with kidney disease." },
+      { t: "How patiromer removes potassium", b: "Patiromer binds potassium in the colon. The resin releases calcium in exchange. The potassium stays trapped inside the resin. The resin and its potassium pass out in the **feces**." },
+      { t: "When patiromer is used", b: "Patiromer is often used for **chronic hyperkalemia**. Patiromer takes **several hours** to start working. For that reason, patiromer is not recommended on its own for acute hyperkalemia." },
+      { t: "Side effects that follow from the mechanism", b: "Patiromer can cause gut upset, such as **diarrhea**. Patiromer can remove too much potassium, causing **hypokalemia** (low potassium). The calcium released into the gut can raise blood calcium, causing **hypercalcemia**. Patiromer also binds other positive ions it was not meant to catch, which can cause **hypomagnesemia** (low magnesium). Patiromer can also bind certain medicines, such as **ciprofloxacin** and **levothyroxine**." },
+      { t: "A related resin", b: "**Sodium zirconium cyclosilicate** is another nonabsorbable cation exchange resin. Sodium zirconium cyclosilicate binds intestinal potassium in exchange for **sodium and hydrogen**. Sodium zirconium cyclosilicate is **more selective for potassium**, so the resin does not interfere with absorption of magnesium or other medicines. The extra sodium load can be a problem for people sensitive to added sodium, such as those with **cirrhosis** or **congestive heart failure**." },
+    ],
   },
   {
     id: 'uwc_np143', src: 'NP-143', chapter: 'uwc-np-phys', tag: 'Beta-blocker and RAAS',
@@ -239,6 +279,13 @@ export default [
     },
     x: 'The juxtaglomerular cells release renin when beta-1 receptors are stimulated. A beta-blocker blocks this, so renin falls. With less renin, angiotensin I, angiotensin II and aldosterone all fall. Bradykinin is not affected.',
     hy: ['Receptor on JG cells that releases renin: beta-1.', 'Beta-blocker hormone pattern: everything in the RAAS falls.', 'Other drug that lowers renin activity: aliskiren.', 'Bradykinin rises only with: ACE inhibitors.'],
+    more: [
+      { t: "What the renin angiotensin aldosterone system does", b: "The **renin angiotensin aldosterone system** is the body's most important nerve and hormone system for controlling **sodium and fluid balance** and **arterial blood pressure**. Three main parts regulate the system. The first is the **macula densa**, a group of distal tubule cells that senses sodium. The second is **pressure sensors inside the kidney (intrarenal baroreceptors)**. The third is **beta adrenergic receptors**." },
+      { t: "How the nerves switch on renin", b: "Sympathetic nerves stimulate **beta 1 receptors** on the **juxtaglomerular cells**, the renin making cells beside the glomerulus. Stimulated juxtaglomerular cells **release renin**." },
+      { t: "What the beta blocker changes", b: "A beta blocker blocks the beta 1 receptors, so **renin release falls**. Less renin means less **angiotensinogen is converted to angiotensin I**. Less angiotensin I means less **angiotensin II**. Less angiotensin II means less **aldosterone**." },
+      { t: "How much this explains the blood pressure drop", b: "The effect on the renin angiotensin aldosterone system is **only partly responsible** for how beta blockers lower blood pressure. How well a beta blocker lowers blood pressure **correlates only weakly with plasma renin levels**." },
+      { t: "Why bradykinin stays the same", b: "Beta blockers have **no effect on ACE activity**. Bradykinin levels are therefore **not affected**." },
+    ],
   },
   {
     id: 'uwc_np188', src: 'NP-188', chapter: 'uwc-np-phys', tag: 'Primary aldosteronism drug',
@@ -270,6 +317,13 @@ export default [
     },
     x: 'High BP with low potassium and very low renin means too much aldosterone from the adrenal: primary hyperaldosteronism. Spironolactone blocks the aldosterone receptor. That fixes both his BP and his potassium.',
     hy: ['Screening test for primary aldosteronism: high aldosterone-to-renin ratio.', 'Drug treatment: spironolactone or eplerenone.', 'Surgical cure: removing a single adenoma (Conn syndrome).', 'Bilateral adrenal hyperplasia: treated with drugs, not surgery.'],
+    more: [
+      { t: "Why this is primary hyperaldosteronism", b: "He has new high blood pressure, **low potassium causing symptoms** (tiredness, muscle weakness) and **low plasma renin activity**. Together these point to primary hyperaldosteronism. Primary hyperaldosteronism means **unregulated aldosterone secretion**. The cause is usually an **adrenal adenoma**, as suggested by his one sided adrenal mass, or **overgrowth of both adrenal glands (bilateral adrenal hyperplasia)**." },
+      { t: "What aldosterone does", b: "Aldosterone is a **mineralocorticoid**, normally controlled by **angiotensin II** and by **potassium** levels. Aldosterone makes the collecting ducts **reabsorb sodium** and **secrete potassium and hydrogen ions**." },
+      { t: "What too much aldosterone causes", b: "Excess aldosterone causes the body to **retain fluid in the blood vessels** and raises blood pressure. Very high blood pressure can cause **headache**. Excess aldosterone also leads to **hypokalemia** (low potassium) and **metabolic alkalosis**." },
+      { t: "Why renin is low", b: "The high aldosterone and retained fluid **switch off the renin angiotensin aldosterone system by feedback**, so plasma renin activity falls. **Low renin** helps tell primary hyperaldosteronism apart from other causes of excess aldosterone, such as **renovascular disease**." },
+      { t: "How it is treated", b: "An adrenal adenoma is usually treated by **removing the adrenal gland (adrenalectomy)**. People who cannot have surgery, or who decline it, are treated with a **mineralocorticoid receptor antagonist**. The antagonist blocks the effects of the excess aldosterone. Blood pressure falls, and the hypokalemia and metabolic alkalosis improve. **Spironolactone** is the most commonly used. **Eplerenone** is less likely to cause hormonal side effects, such as **breast enlargement in men (gynecomastia)** and **reduced libido**." },
+    ],
   },
   {
     id: 'uwc_np202', src: 'NP-202', chapter: 'uwc-np-phys', tag: 'Acetazolamide with loop',
@@ -295,6 +349,12 @@ export default [
     },
     x: 'Loop diuretics remove salt water but leave bicarbonate behind, so bicarbonate becomes more concentrated (contraction alkalosis). In COPD, alkalosis slows breathing. Acetazolamide makes the kidney excrete bicarbonate, fixing the alkalosis and adding some diuresis.',
     hy: ['Contraction alkalosis: fluid lost without bicarbonate concentrates what is left.', 'How acetazolamide fixes it: the proximal tubule excretes bicarbonate.', 'Why it matters in COPD: alkalosis weakens the drive to breathe.', 'Extra benefit: a mild extra diuresis.'],
+    more: [
+      { t: "First route to alkalosis: aldosterone", b: "The loss of sodium and water shrinks the blood volume (**volume contraction**). The smaller volume raises **aldosterone**, a hormone that makes the kidney hold on to sodium. Aldosterone also makes the kidney **excrete more hydrogen ions and potassium**. Losing hydrogen ions leaves the blood more alkaline." },
+      { t: "Second route to alkalosis: chloride loss", b: "Loop diuretics make the body lose **more chloride than sodium**. Chloride carries a negative charge, so the body is left short of negative charge. The kidney makes up the shortfall by **keeping more bicarbonate**, the second most plentiful negatively charged particle in the body. The extra bicarbonate raises blood pH." },
+      { t: "Why the alkalosis matters", b: "Metabolic alkalosis makes the body **breathe less** to hold on to carbon dioxide and pull pH back down (compensatory hypoventilation). Slower breathing can make it harder to **wean a critically ill patient off a ventilator**." },
+      { t: "How acetazolamide corrects it", b: "Acetazolamide is a **carbonic anhydrase inhibitor**. Carbonic anhydrase inhibitors block the reabsorption of **sodium bicarbonate in the proximal tubule**, the first stretch of the kidney tubule. The kidney then passes more bicarbonate into the urine. The loss of bicarbonate creates a **metabolic acidosis**. The metabolic acidosis lowers blood alkalinity and helps bring pH back toward normal." },
+    ],
   },
   {
     id: 'uwc_np223', src: 'NP-223', chapter: 'uwc-np-phys', tag: 'Bethanechol',
@@ -321,6 +381,10 @@ export default [
     },
     x: 'Flushing, sweating, nausea, slow pulse and small pupils are signs of muscarinic stimulation. After surgery, bethanechol is given to make the detrusor contract when the bladder will not empty. These are its side effects.',
     hy: ['Bethanechol: muscarinic agonist that contracts the detrusor and gut.', 'Uses: urinary retention and ileus after surgery.', 'Never use it for: retention from obstruction.', 'Why it has few brain effects: it is quaternary and does not cross into the brain.'],
+    more: [
+      { t: "What cholinergic agonists do to the body", b: "Cholinergic agonists **raise the muscle tone of the gut**, causing **nausea**, **vomiting**, **abdominal cramps** and **diarrhea**. Cholinergic agonists **slow the heart rate**, **slow conduction** through the heart and **weaken contraction**. The heart effects can produce **bradycardia**, **partial or complete heart block** and **low blood pressure**. Cholinergic agonists also **widen peripheral blood vessels** by stimulating **nitric oxide** production in the vessel lining, which lowers blood pressure further. Cholinergic agonists **increase secretions**, causing **sweating**, **salivation** and **tearing (lacrimation)**. In the airways, cholinergic agonists **tighten airway smooth muscle (bronchoconstriction)** and **increase bronchial secretions**, which can cause **breathlessness**." },
+      { t: "Other cholinergic drugs", b: "**Carbachol** and **pilocarpine** lower **eye pressure** in **glaucoma**. The small pupil (**miosis**) pulls the iris **away from the cornea**. Pulling the iris away **widens the drainage angle** at the front of the eye (anterior chamber angle) and lets the eye fluid (**aqueous humor**) drain better." },
+    ],
   },
 
   // ── Renal physiology ───────────────────────────────────────────────────
@@ -346,6 +410,12 @@ export default [
     },
     x: 'As we age, glomeruli are slowly lost, so GFR falls about 1 mL/min a year after 40. Muscle mass also falls, so creatinine can stay normal even as GFR drops. A 62-year-old donor has less kidney reserve than a young one.',
     hy: ['GFR decline with age: about 1 mL/min a year after 40.', 'Why creatinine can look normal: older people have less muscle.', 'Other kidney changes with age: lower blood flow, less renin, poorer concentrating.', 'Practical point: dose drugs by eGFR in older people.'],
+    more: [
+      { t: "Fewer glomeruli and less kidney mass", b: "By **age 75**, the number of functional glomeruli has fallen by about **50%**. **Kidney mass also shrinks**, because tissue **atrophies** and is **replaced by fibrous tissue**. The loss of glomeruli **lowers the GFR** and the **creatinine clearance**. The loss also **reduces the ability to concentrate urine**. A reduced concentrating ability can lead to **hypovolemia** (low blood volume) during periods of stress." },
+      { t: "Less blood flow", b: "**Loss of the small kidney vessels** reduces **renal blood flow** with age. The reduced flow makes the kidney **more susceptible to ischemic injury**. Renal blood flow also becomes **more dependent on prostaglandins**. **Nonsteroidal anti inflammatory drugs** block prostaglandin formation. Older kidneys are therefore **more easily injured by these drugs**." },
+      { t: "Weaker hormone responses", b: "Aging kidneys **secrete less renin**, which **blunts the renin angiotensin aldosterone response**. Aging kidneys also **hydroxylate less vitamin D** in response to **parathyroid hormone**. Unlike in chronic kidney disease, **erythropoietin production** in response to anemia or low oxygen is **unchanged**." },
+      { t: "Less capacity to recover", b: "After an insult such as **ischemia**, a **larger share of cells in older kidneys undergo apoptosis** (programmed cell death). Older kidneys are also **less able to regenerate**." },
+    ],
   },
   {
     id: 'uwc_np062', src: 'NP-062', chapter: 'uwc-np-phys', tag: 'Kidney in heart failure',
@@ -377,6 +447,12 @@ export default [
     },
     x: 'His weak heart pumps too little blood to the kidneys. The RAAS switches on. Angiotensin II raises the filtration fraction, and the thicker blood leaving the glomerulus helps the proximal tubule reabsorb more sodium. Aldosterone and ADH hold even more.',
     hy: ['Urine sodium in heart failure: low.', 'Why the proximal tubule reabsorbs more: higher filtration fraction raises peritubular oncotic pressure.', 'Why sodium can fall in the blood: high ADH holds water.', 'Hormones switched on: renin, angiotensin II, aldosterone, ADH, noradrenaline.'],
+    more: [
+      { t: "How the kidney responds to a failing heart", b: "In decompensated heart failure, **cardiac output falls**. Low cardiac output **reduces renal blood flow**. Low renal flow and **reduced baroreceptor stretch** trigger **neurohormonal adaptations**. **RAAS activation** increases **proximal tubular sodium reabsorption**, a **direct effect of angiotensin II**. **ADH release** increases **free water reabsorption in the collecting ducts**. **Sympathetic activation** causes **systemic vasoconstriction**." },
+      { t: "Why the adaptations backfire", b: "In the short term, the adaptations **increase blood volume** and **maintain perfusion**. The kidneys can therefore keep a **fairly normal GFR** at first. Over time, the vasoconstriction **raises afterload**, and the extra salt and water **overfill the ventricles** (raise preload). The heart pumps **less efficiently**, and the failure **decompensates**. The failing heart also stretches and releases **atrial and brain natriuretic peptides**. The natriuretic peptides cause **vasodilation** and **salt and water excretion**, which counteract the failure. The natriuretic pathway is **eventually overcome**." },
+      { t: "How the kidney itself fails", b: "Kidney dysfunction, such as **acute kidney injury**, occurs in **up to 60%** of patients with decompensated heart failure. The kidney dysfunction is often **cardiorenal syndrome**. In cardiorenal syndrome, **back pressure from the failing heart** raises the **central venous and renal venous pressure**. Renal venous congestion makes fluid **leak into the kidney tissue**. The leaked fluid causes **tubulointerstitial edema**. The edema raises the **pressure inside the tubules** and the **hydrostatic pressure in the Bowman capsule**. The higher Bowman capsule pressure **shrinks the glomerular filtration gradient**. The **GFR then falls substantially**." },
+      { t: "What the labs show", b: "The lab findings reflect **RAAS activation** and a **prerenal** cause. **Urine sodium is low**, with a **fractional excretion of sodium below 1%**. The **urine sediment is bland**. **Urea passively follows sodium reabsorption** in the proximal tubule. The extra urea reabsorption raises the **blood urea nitrogen to creatinine ratio above 20 to 1**. The normal response to volume overload would be **less sodium and urea reabsorption** and **more free water excretion**. In decompensated heart failure, the kidneys **mistake low renal perfusion for volume depletion**. The kidneys therefore activate RAAS and the other adaptations instead." },
+    ],
   },
   {
     id: 'uwc_np068', src: 'NP-068', chapter: 'uwc-np-phys', tag: 'Potassium handling',
@@ -400,6 +476,11 @@ export default [
     },
     x: 'All filtered potassium enters Bowman space (100%). The proximal tubule reabsorbs about 65%, leaving 35%. The loop reabsorbs about 25% more, leaving 10%. With a high intake, the collecting duct secretes so much that urine can hold more than was filtered.',
     hy: ['Proximal tubule: reabsorbs about 65% of filtered potassium.', 'Thick ascending limb: reabsorbs about 25%.', 'Where potassium is secreted: principal cells through ROMK.', 'What raises secretion: aldosterone, high intake, high tubular flow.'],
+    more: [
+      { t: "Where potassium is regulated", b: "Potassium is regulated mainly in the **late distal tubule** and the **cortical collecting tubule**. The regulating cells are the **principal cells** and the **alpha intercalated cells**. In **hypokalemia**, the alpha intercalated cells **reabsorb potassium** through **H/K ATPase pumps** on their apical surface. The collecting tubule potassium can then fall to about **1% of the filtered load**. With a **high potassium load**, the principal cells **secrete potassium** through **apical potassium channels**, called **ROMK** (renal outer medullary potassium channels). A **high dietary potassium intake** can push the collecting duct potassium **above 100%** of the filtered load." },
+      { t: "How a potassium load boosts secretion", b: "**High extracellular potassium** directly stimulates the **basolateral Na/K pumps** of the principal cells, which **increases potassium secretion**. High potassium also **increases aldosterone secretion**. Aldosterone **further increases Na/K pump activity** in principal cells. Aldosterone also makes the apical membrane **more permeable to sodium and potassium**, so more potassium is **lost into the tubular fluid**." },
+      { t: "How aldosterone creates the pull on potassium", b: "Aldosterone increases **sodium reabsorption** through the **epithelial sodium channel** (ENaC) of principal cells. Removing sodium from the lumen leaves the lumen with a **negative charge**. The negative lumen **draws potassium out** of the principal cells. The negative lumen also helps draw out **hydrogen ions** secreted by the **H ATPase** of the alpha intercalated cells. **Amiloride** and **triamterene** block ENaC. **Spironolactone** and **eplerenone** block the aldosterone receptor." },
+    ],
   },
   {
     id: 'uwc_np091', src: 'NP-091', chapter: 'uwc-np-phys', tag: 'TF/P curves',
@@ -424,6 +505,11 @@ export default [
     },
     x: 'The proximal tubule reabsorbs water steadily. Urea is reabsorbed more slowly than water, so it slowly becomes more concentrated (rising line). Bicarbonate is reabsorbed faster than water, so its concentration falls (falling line).',
     hy: ['TF/P above 1: solute reabsorbed more slowly than water.', 'TF/P below 1: solute reabsorbed faster than water.', 'TF/P of sodium in the proximal tubule: stays about 1.', 'Steepest rising line: inulin, which is not reabsorbed at all.'],
+    more: [
+      { t: "The substances whose concentration rises", b: "**Line 1 is creatinine**. Creatinine is **freely filtered**, **actively secreted** and **not reabsorbed**, so its concentration **rises quickly**. **Line 2 is urea**. Urea is **freely filtered** and **poorly reabsorbed** in the proximal tubule. The urea concentration therefore **rises**, but **less steeply than creatinine**. Urea handling **varies** along the different parts of the tubule. Urea, a **metabolic waste product**, is ultimately **excreted in very high concentrations**." },
+      { t: "The substances whose concentration stays flat", b: "**Line 3 is sodium or potassium**. Sodium and potassium are reabsorbed **in about the same proportion as water**. Their concentration therefore **does not change**." },
+      { t: "The substances whose concentration falls", b: "**Line 4 is bicarbonate**. Bicarbonate is **actively reabsorbed** in the proximal tubule through **carbonic anhydrase on the brush border**. The bicarbonate concentration therefore **falls** along the tubule. **Line 5 is glucose or amino acids**. Glucose and amino acids are **avidly reabsorbed**, so their concentration **falls steeply**." },
+    ],
   },
   {
     id: 'uwc_np105', src: 'NP-105', chapter: 'uwc-np-phys', tag: 'Filtration fraction',
@@ -448,6 +534,10 @@ export default [
     },
     x: 'At a MAP of 120, the graph gives a renal blood flow of 1.0 and a GFR of 0.1. With a haematocrit of 0.5, renal plasma flow is half the blood flow: 0.5. Filtration fraction is GFR divided by plasma flow: 0.1 divided by 0.5 is 0.2.',
     hy: ['Filtration fraction formula: GFR divided by renal plasma flow.', 'Plasma flow from blood flow: blood flow times (1 minus haematocrit).', 'Normal filtration fraction: about 20%.', 'What keeps GFR steady across BP changes: autoregulation (myogenic response and tubuloglomerular feedback).'],
+    more: [
+      { t: "Why plasma flow is used, not blood flow", b: "**Renal blood flow** (RBF) includes the volume taken up by **red cells**. Red cells **cannot be filtered** across the glomerular capillaries. RPF measures the plasma that can actually be filtered, so RPF is **more accurate** for the calculation. RPF equals RBF **times one minus the hematocrit**." },
+      { t: "Working through the numbers", b: "At a mean arterial pressure of **120 mm Hg**, the graph shows an RBF of **1.0 L/min** and a GFR of **0.1 L/min**. With a hematocrit of **0.5**, the RPF is 1.0 L/min times 0.5, which is **0.5 L/min**. The filtration fraction is 0.1 L/min divided by 0.5 L/min, which is **0.2**." },
+    ],
   },
   {
     id: 'uwc_np112', src: 'NP-112', chapter: 'uwc-np-phys', tag: 'Creatinine and GFR',
@@ -471,6 +561,10 @@ export default [
     },
     x: 'Creatinine and GFR have an inverse, curved relationship. Early on, losing a lot of GFR barely moves creatinine. Later, small losses of GFR make creatinine shoot up. Halving GFR doubles creatinine.',
     hy: ['Halving GFR does what to creatinine: doubles it.', 'Why a normal creatinine can hide kidney damage: early GFR loss barely moves it.', 'Point where creatinine rises sharply: GFR below about 60.', 'What eGFR equations use: creatinine, age and sex.'],
+    more: [
+      { t: "Why the curve is flat at first", b: "The relationship is **nonlinear**. Serum creatinine can be **essentially normal even after a 50% loss of kidney function**, as after **kidney donation** or **removal of one kidney**. When the GFR is normal, **large falls in GFR produce only small rises in creatinine**. Serum creatinine is therefore an **insensitive indicator** of falling GFR while the creatinine is still in the normal range." },
+      { t: "Why the curve then turns steep", b: "Serum creatinine **begins to rise significantly** once the GFR falls **below 60 mL/min**, assuming muscle mass does not change. As the GFR keeps falling, the **slope of the curve steepens**. With a significantly reduced GFR, **small further falls produce large rises in creatinine**. A useful rule of thumb is that **every time the GFR halves, serum creatinine doubles**." },
+    ],
   },
   {
     id: 'uwc_np114', src: 'NP-114', chapter: 'uwc-np-phys', tag: 'Angiotensin II on GFR',
@@ -495,6 +589,11 @@ export default [
     },
     x: 'Net filtration pressure doubled, so glomerular capillary pressure rose. Angiotensin II squeezes the efferent arteriole more than the afferent. Blood backs up inside the glomerulus and pushes more fluid out.',
     hy: ['Angiotensin II at low levels: constricts the efferent arteriole more.', 'Effect: glomerular pressure and GFR up.', 'What lowers glomerular pressure: afferent constriction (alpha-agonists, NSAIDs) or efferent dilation (ACE inhibitors).', 'Very high angiotensin II: constricts both arterioles and lowers GFR.'],
+    more: [
+      { t: "The hydrostatic side", b: "The **hydrostatic pressure gradient** is the hydrostatic pressure in the **glomerular capillaries minus** that in **Bowman's space**. Capillary hydrostatic pressure is **higher** than the pressure in Bowman's space. The difference provides the **driving force pushing fluid out** of the capillaries." },
+      { t: "The oncotic side", b: "The **oncotic pressure gradient** is the oncotic pressure in the **glomerular capillaries minus** that in **Bowman's space**. Oncotic pressure comes mainly from **large plasma proteins** such as **albumin**. Albumin **does not filter freely** across the glomerular basement membrane, because of a **size barrier and a charge barrier**. The **high capillary oncotic pressure counteracts** the capillary hydrostatic pressure and **reduces net fluid movement out** of the capillaries." },
+      { t: "Why the pressure doubled", b: "Net filtration pressure rises either when the **hydrostatic gradient increases** or when the **oncotic gradient decreases**. Of the substances listed, only an **angiotensin II agonist** raises net filtration pressure. Angiotensin II **preferentially constricts the efferent arteriole**, which **raises the hydrostatic pressure gradient** and **raises net filtration pressure**." },
+    ],
   },
   {
     id: 'uwc_np155', src: 'NP-155', chapter: 'uwc-np-phys', tag: 'Proximal water reabsorption',
@@ -519,6 +618,12 @@ export default [
     },
     x: 'Even when ADH is maxed out, most filtered water is reabsorbed in the proximal tubule: about two-thirds. The collecting duct only adjusts the final few percent. That small change is enough to make urine very concentrated.',
     hy: ['Share of water reabsorbed in the proximal tubule: about 65%.', 'Share in the loop of Henle: about 15%, in the descending limb only.', 'Where ADH acts: the collecting duct.', 'Proximal tubule reabsorption: isosmotic, so fluid stays about 300.'],
+    more: [
+      { t: "How the proximal tubule moves water", b: "The proximal tubule reabsorbs water **together with solutes** such as sodium, chloride and glucose. Water follows the solutes in equal proportion (**isosmotic reabsorption**). The urine is therefore **neither concentrated nor diluted** in the proximal tubule." },
+      { t: "What dehydration switches on", b: "Without water, **plasma osmolarity rises**. The higher osmolarity stimulates sensing cells called **osmoreceptors** in the **anterior hypothalamus**. The osmoreceptors trigger more production and release of **antidiuretic hormone** (ADH)." },
+      { t: "What ADH does", b: "ADH makes the **collecting ducts more permeable to water**. More water is pulled back from the urine. The kidney can then produce **maximally concentrated urine**, up to about **1200 mOsm/L**. This man's highly concentrated urine shows his kidneys are **working properly** to conserve water." },
+      { t: "Why dehydration is still fatal without water", b: "Even at maximum reabsorption, the kidneys still produce about **0.5 L of urine per day**. Without eventual fluid replacement, dehydration therefore progresses to **death**." },
+    ],
   },
   {
     id: 'uwc_np165', src: 'NP-165', chapter: 'uwc-np-phys', tag: 'Efferent constriction',
@@ -544,6 +649,14 @@ export default [
     },
     x: 'Mildly narrowing the efferent arteriole is like pinching a hose outlet. Pressure builds in the glomerulus, so GFR rises. Plasma flow falls a little, so filtration fraction rises more.',
     hy: ['Mild efferent constriction: GFR up, filtration fraction up.', 'Severe efferent constriction: GFR falls, because flow drops too much.', 'Afferent constriction: GFR down, plasma flow down, filtration fraction unchanged.', 'Main natural efferent constrictor: angiotensin II.'],
+    more: [
+      { t: "The path of blood through the kidney", b: "Blood flows through the kidney in this order: interlobar arteries, arcuate arteries, radial arteries, **afferent arterioles** (the inflow), **glomerular capillaries**, **efferent arterioles** (the outflow), peritubular capillaries, and interlobar veins." },
+      { t: "What sets GFR", b: "**Glomerular filtration rate** (GFR) is normally about **125 mL per minute**, though GFR ranges from about **90 to 130** between sexes and between people. GFR depends on two pressure differences between the glomerular capillaries and **Bowman capsule**, the cup that collects the filtrate. The first is the **hydrostatic pressure** difference, the push of fluid. The second is the **oncotic pressure** difference, the pull of proteins that holds water in the blood." },
+      { t: "First effect: more pressure, more filtration", b: "Narrowing the efferent arteriole **cuts outflow** from the glomerulus. Blood backs up, and **glomerular capillary hydrostatic pressure rises significantly**. The higher pressure pushes more fluid out, so **GFR rises**." },
+      { t: "Second effect: less plasma flow", b: "Narrowing the efferent arteriole also **reduces renal plasma flow** (RPF), the volume of plasma passing through the kidneys." },
+      { t: "Why the filtration fraction rises", b: "The filtration fraction is the share of plasma that gets filtered, calculated as **FF = GFR ÷ RPF**. GFR has gone up and RPF has gone down. The filtration fraction therefore **rises**." },
+      { t: "What happens with stronger constriction", b: "As RPF falls, blood moves more slowly through the glomerular capillaries. The slower flow gives more time for plasma to be filtered. Proteins that cannot be filtered become **more concentrated** in the capillaries. The concentrated proteins **raise capillary oncotic pressure**, which pulls water back. Past a certain degree of constriction, the rise in oncotic pressure first opposes and then **overwhelms** the rise in hydrostatic pressure. With **severe** efferent constriction and very low RPF, GFR therefore **falls overall**. The filtration fraction **always rises** as efferent constriction increases." },
+    ],
   },
 
   // ── Stones ─────────────────────────────────────────────────────────────
@@ -569,6 +682,10 @@ export default [
     },
     x: 'He has cystinuria: the same transporter for cystine, ornithine, lysine and arginine fails in the gut and the kidney. In the kidney these amino acids are lost in the urine. Cystine does not dissolve well, so it forms stones.',
     hy: ['Amino acids lost in cystinuria: cystine, ornithine, lysine, arginine.', 'Crystal shape: hexagonal.', 'Screening test: urine nitroprusside test.', 'Why he is not malnourished: amino acids are still absorbed as small peptides.'],
+    more: [
+      { t: "What happens in the gut", b: "In the intestine, the defect causes **absent or reduced absorption** of **ornithine, lysine and arginine**. Patients **do not become deficient** in these amino acids. The amino acids are still **absorbed in adequate amounts as oligopeptides**, meaning short chains of amino acids." },
+      { t: "What happens in the kidney", b: "In the kidney, **impaired tubular reabsorption** leaves a **high cystine concentration in the urine**. The concentrated cystine forms **cystine kidney stones**. Ornithine, lysine and arginine **dissolve well in urine** and **do not form stones**. Cystine precipitates more easily with **low urine pH** (below 7), with an **existing crystal nidus** and with **urine supersaturation**. **Recurrent kidney stones** are the **only clinical feature** of cystinuria. Urinalysis shows **pathognomonic hexagonal cystine crystals**." },
+    ],
   },
   {
     id: 'uwc_np117', src: 'NP-117', chapter: 'uwc-np-stones', tag: 'Stone prevention',
@@ -595,6 +712,9 @@ export default [
     },
     x: 'Whatever the stone type, plenty of water dilutes the urine so crystals cannot form. Aim to pass more than 2.5 litres of urine a day. This single step lowers the risk of every kind of stone.',
     hy: ['Best general stone prevention: drink enough to pass over 2.5 L of urine a day.', 'Why a low-calcium diet backfires: more oxalate is absorbed from the gut.', 'Diet changes that help calcium stones: less salt, less animal protein, normal calcium.', 'Drugs for recurrent calcium stones: thiazides and potassium citrate.'],
+    more: [
+      { t: "Why fluid prevents stones", b: "Most kidney stones are **calcium based**, either **calcium oxalate** or **calcium phosphate**. Whatever the chemical makeup, **low fluid intake** makes the urine **supersaturated** with crystal forming material. Supersaturated urine **promotes stone formation**. **Increasing fluid intake reduces the risk of all types of stones**." },
+    ],
   },
   {
     id: 'uwc_np199', src: 'NP-199', chapter: 'uwc-np-stones', tag: 'Idiopathic hypercalciuria',
@@ -620,6 +740,11 @@ export default [
     },
     x: 'Most calcium stones happen in people with normal blood calcium. Their kidneys simply excrete more calcium than usual, often because the gut absorbs more. This is idiopathic hypercalciuria.',
     hy: ['Most common cause of calcium stones: idiopathic hypercalciuria.', 'Blood calcium in idiopathic hypercalciuria: normal.', 'Drug that lowers urine calcium: a thiazide.', 'Why check blood calcium: to rule out hyperparathyroidism.'],
+    more: [
+      { t: "How common calcium stones are", b: "Calcium stones make up **75% to 80% of all kidney stones**. Calcium stones are made of either **calcium oxalate** or **calcium phosphate**." },
+      { t: "Where the extra urine calcium comes from", b: "In most people, the hypercalciuria is **idiopathic**, meaning no single cause is found. Contributing factors include **more calcium absorbed from the gut**, **more calcium released from bone**, and **less calcium reabsorbed by the kidney tubules**." },
+      { t: "Why blood calcium stays normal", b: "Without an underlying metabolic disorder, such as **hyperparathyroidism**, most people stay **normocalcemic**. **Vitamin D** and **parathyroid hormone** hold blood calcium steady." },
+    ],
   },
   {
     id: 'uwc_np201', src: 'NP-201', chapter: 'uwc-np-stones', tag: 'Struvite staghorn',
@@ -645,6 +770,11 @@ export default [
     },
     x: 'The cut kidney shows a large branching staghorn stone, and she has repeated UTIs. Urease-making bacteria like Proteus split urea into ammonia. Ammonia makes the urine alkaline, and struvite falls out of solution.',
     hy: ['Bacteria that make struvite: Proteus, Klebsiella, Staph saprophyticus.', 'Urine pH: above 7.', 'Crystal shape: coffin lid.', 'Why the stone must come out completely: bacteria live inside it.'],
+    more: [
+      { t: "Why the urine turns alkaline", b: "Urease splits urea into **ammonia** and carbon dioxide. The ammonia takes up water and forms ammonium plus hydroxide. The hydroxide makes the urine **alkaline**, usually with a **pH above 7**. Magnesium ammonium phosphate crystals come out of solution in alkaline urine. Under the microscope the crystals have a **coffin lid** shape." },
+      { t: "Why the stone grows so large", b: "Urine carries large amounts of urea, so the germs have plenty of raw material for ammonia. Staghorn stones therefore **grow very fast** and fill the calyces. A stone that fills the calyces **blocks urine outflow** from the kidney. The trapped urine widens the collecting system (dilation). The kidney tissue **shrinks** (atrophy) because of repeated infection, long standing damage from the blockage (chronic obstructive nephropathy), or both." },
+      { t: "What the patient feels", b: "A staghorn stone is too large to pass into the ureter, the tube that carries urine from kidney to bladder. The stone therefore does not usually cause **acute renal colic**, the sudden severe pain of a stone moving down the ureter. Symptoms come instead from the infection: **fever**, **mild pain in the back below the ribs** (costovertebral or flank pain) and blood in the urine (hematuria)." },
+    ],
   },
   {
     id: 'uwc_np227', src: 'NP-227', chapter: 'uwc-np-stones', tag: 'Stone haematuria',
@@ -670,6 +800,10 @@ export default [
     },
     x: 'He has a ureteric stone causing hydronephrosis. The stone scrapes the ureter lining, so free red cells appear in the urine. Casts form only inside the tubules, so a stone gives red cells without casts.',
     hy: ['Urine with a stone: red cells without casts.', 'Red cell casts mean: glomerular disease.', 'Best imaging for a stone: non-contrast CT.', 'Stones that usually pass: under about 5 mm; tamsulosin helps.'],
+    more: [
+      { t: "Why the stone may not be seen", b: "Ultrasound is fairly sensitive for **widening of the ureter and calyces** behind a blocking stone (hydronephrosis). **Small stones themselves may not be visible** on ultrasound." },
+      { t: "What else the urine may show", b: "Urine sediment may contain **crystals** that match the type of stone. His **gout** and **metabolic syndrome** (obesity, diabetes, high cholesterol) are risk factors for **uric acid stones**. Urinalysis may show **many sided (polygonal) uric acid crystals**. Uric acid crystals look different from the **needle shaped monosodium urate crystals** found in joint fluid during acute gout." },
+    ],
   },
 
   // ── Obstruction and urinary tract ──────────────────────────────────────
@@ -699,6 +833,11 @@ export default [
     },
     x: 'During a hysterectomy, the ureter runs under the uterine artery near the cervix: water under the bridge. Here it can be tied by mistake. Urine backs up and the kidney swells, forming a flank mass.',
     hy: ['Where the ureter is at risk in hysterectomy: under the uterine artery.', 'Mnemonic: water (ureter) under the bridge (uterine artery).', 'Other risk point: the pelvic brim, when tying the ovarian vessels.', 'What untreated blockage does: thins the cortex and can destroy the kidney.'],
+    more: [
+      { t: "Why the ureter is at risk", b: "The ureter runs **close to the pelvic vessels**. The ureter passes **in front of the iliac vessels**. The iliac vessels are where the **pelvic lymph nodes** that drain the **uterus and cervix** are removed. Lower down, the ureter passes **just behind the uterine artery**, near the **lateral fornix of the vagina**. The ureter is therefore **vulnerable during pelvic surgery**, such as **hysterectomy with pelvic lymphadenectomy**." },
+      { t: "What the blockage causes", b: "**Unintentional ligation** of the ureter causes **obstruction**. The obstruction causes **hydronephrosis**. **Distension of the ureter and renal pelvis** causes the **flank pain**." },
+      { t: "Why kidney tests usually stay normal", b: "In most people with a **one sided obstruction**, **urine output and serum creatinine stay normal**. The **other kidney works normally** and **compensates** for the blocked one." },
+    ],
   },
   {
     id: 'uwc_np056', src: 'NP-056', chapter: 'uwc-np-stones', tag: 'Suprapubic catheter',
@@ -724,6 +863,9 @@ export default [
     },
     x: 'The bladder sits outside the peritoneum. When it is full, it rises above the pubis and pushes the peritoneum up out of the way. So a midline needle goes through skin, fat, the linea alba and fascia into the bladder without entering the abdomen.',
     hy: ['Layers crossed in a suprapubic catheter: skin, fat, linea alba, transversalis fascia, bladder.', 'Peritoneum crossed: none, which protects the bowel.', 'Why the bladder must be full: it lifts the peritoneum out of the way.', 'Below the arcuate line, the rectus sheath has: no posterior layer.'],
+    more: [
+      { t: "What the trocar passes through", b: "The abdominal wall layers, from outside in, are the **skin**, the **superficial fascia** (**Camper fascia** and **Scarpa fascia**), and the **anterior abdominal aponeuroses**. The aponeuroses are the **flat tendon sheets** of the **external oblique, internal oblique and transversus abdominis** muscles. Below the aponeuroses lie the **transversalis fascia** and the **extraperitoneal fat**, and then the **bladder wall**. In a suprapubic cystostomy, the trocar and cannula **pierce the aponeurosis** of the abdominal wall muscles. The trocar also passes through the **superficial fascia**, the **transversalis fascia** and the **extraperitoneal fat**." },
+    ],
   },
   {
     id: 'uwc_np072', src: 'NP-072', chapter: 'uwc-np-stones', tag: 'Urge incontinence drugs',
@@ -750,6 +892,10 @@ export default [
     },
     x: 'Her detrusor contracts on its own (detrusor instability). Bladder contraction is driven by M3 muscarinic receptors. Blocking them with an antimuscarinic such as oxybutynin calms the bladder.',
     hy: ['Receptor that contracts the detrusor: M3 muscarinic.', 'Antimuscarinic side effects: dry mouth, constipation, blurred vision, confusion.', 'Antimuscarinic least likely to reach the brain: trospium.', 'First-line before drugs: bladder training and timed voiding.'],
+    more: [
+      { t: "How antimuscarinic drugs help", b: "**Anticholinergic drugs**, such as **oxybutynin**, block **muscarinic receptors**. The main target is the **M3 receptor** on the **smooth muscle of the bladder**. Blocking M3 receptors **reduces IP3 production** and **calcium release** inside the muscle cells. Less calcium **relaxes the smooth muscle**. The relaxed detrusor has **fewer involuntary contractions**, the **bladder holds more**, and the **sense of urgency falls**." },
+      { t: "How to use them safely", b: "Antimuscarinic drugs often act on **several muscarinic receptor types**, so they should be used **with caution**, especially in **elderly patients**. Treatment should start at the **lowest dose** and be **increased as needed**. Slow titration limits anticholinergic side effects, such as **dry mouth, blurred vision, tachycardia, drowsiness and constipation**." },
+    ],
   },
   {
     id: 'uwc_np080', src: 'NP-080', chapter: 'uwc-np-stones', tag: 'UPJ obstruction',
@@ -774,6 +920,10 @@ export default [
     },
     x: 'The kidney\'s pelvis is swollen but the ureter below it is normal. So the block must be right where the pelvis meets the ureter: the UPJ. It is the most common cause of hydronephrosis in fetuses.',
     hy: ['Most common cause of fetal hydronephrosis: UPJ obstruction.', 'Why the UPJ: it is the last part of the ureter to open up in development.', 'Other cause: a lower-pole blood vessel crossing the ureter.', 'Bilateral hydronephrosis in a boy: posterior urethral valves.'],
+    more: [
+      { t: "How the fetal urinary tract forms", b: "The most common pathologic cause of antenatal hydronephrosis is **persistent UPJ obstruction** from an **embryologic defect**. The fetal urinary tract comes from the **metanephric blastema** and the **ureteric bud**. The ureteric bud is a **dorsal outgrowth of the mesonephric duct**. The metanephric blastema becomes **working kidney tissue by 10 weeks**. The ureteric bud forms the **renal pelvis and ureters** by **dilating and canalizing** (hollowing out) in sequence. The **UPJ is the last part of the ureter to canalize**." },
+      { t: "How UPJ obstruction arises and shows itself", b: "UPJ obstruction likely comes from **failed canalization**, which leaves the **upper ureter narrowed** (stenosed). Most cases are **unilateral**. The obstruction causes hydronephrosis with **dilated calyces and renal pelvis** but **no ureteral dilation**. If not found before birth, UPJ obstruction can present as a **palpable abdominal mass**, which is the enlarged kidney." },
+    ],
   },
   {
     id: 'uwc_np094', src: 'NP-094', chapter: 'uwc-np-stones', tag: 'Pelvic floor exercises',
@@ -800,6 +950,10 @@ export default [
     },
     x: 'Three vaginal births weakened her pelvic floor, so the urethra drops when she coughs. Pelvic floor exercises strengthen the levator ani. A stronger levator ani holds up the bladder neck and keeps the urethra shut.',
     hy: ['Muscle trained by Kegel exercises: levator ani.', 'Nerve supply: pudendal nerve and branches of S3 to S4.', 'Treatment of stress incontinence: pelvic floor exercises, then pessary or sling.', 'Target in urge incontinence: the detrusor, with drugs.'],
+    more: [
+      { t: "How stress incontinence develops", b: "**Stress urinary incontinence** is urine leakage when **abdominal pressure rises**, as with **coughing or sneezing**. The levator ani can be weakened by **chronic pressure**, as in **obesity**, or by **injury**, as from **multiple vaginal deliveries**. A weak levator ani makes the pelvic floor **weak and lax**. Chronic laxity causes **urethral hypermobility**. In urethral hypermobility, the pelvic floor **cannot hold the urethra steady** or **press it closed against the front vaginal wall** when abdominal pressure rises. Pelvic floor weakness can also let the **bladder bulge into the vagina**, which is a **cystocele** (anterior vaginal wall prolapse)." },
+      { t: "How the exercises help", b: "**First line** treatment is **pelvic floor muscle exercises**, called **Kegel exercises**. Kegel exercises **repeatedly tighten and release** the levator ani complex. The repetition **gradually strengthens and stabilizes** the pelvic floor. A strong pelvic floor gives a **stable base** against which the urethra can be **compressed**, which **maintains continence**." },
+    ],
   },
   {
     id: 'uwc_np099', src: 'NP-099', chapter: 'uwc-np-stones', tag: 'Obstruction and GFR',
@@ -826,6 +980,10 @@ export default [
     },
     x: 'The partly blocked ureter backs urine up into the right kidney. Pressure in Bowman space rises and pushes against filtration, so GFR falls. Blood flow changes less than GFR, so the filtration fraction falls too.',
     hy: ['Obstruction: GFR down, filtration fraction down.', 'Efferent constriction: GFR up, filtration fraction up.', 'What rises in obstruction: pressure in Bowman space.', 'Key imaging: hydronephrosis on ultrasound.'],
+    more: [
+      { t: "What the obstruction does to filtration", b: "An **acute ureteral obstruction** **raises the hydrostatic pressure** in the urinary tract **above the blockage**. The pressure rise is **transmitted back to Bowman's space**. The higher Bowman's space pressure **lowers the GFR**." },
+      { t: "What the obstruction does to filtration fraction", b: "The **filtration fraction** is the share of **renal plasma flow** (RPF) that is filtered into Bowman's space. The filtration fraction is the **ratio of GFR to RPF**. In the **first 12 hours** of an acute obstruction, RPF **may rise briefly**. Over time, the **efferent arteriole constricts** in response to the low GFR, and the constriction **lowers RPF**. Even at later stages, the **GFR stays depressed more than the RPF**. The filtration fraction is therefore **reduced**." },
+    ],
   },
   {
     id: 'uwc_np106', src: 'NP-106', chapter: 'uwc-np-stones', tag: 'Spastic bladder',
@@ -852,6 +1010,9 @@ export default [
     },
     x: 'A new lesion in the thoracic cord cuts the brain\'s control over the bladder reflex. The sacral reflex still works, so the detrusor contracts on its own at small volumes. The bladder becomes small, tight and overactive.',
     hy: ['Lesion above the sacral cord: spastic bladder, small capacity, urgency.', 'Lesion at the sacral cord (S2 to S4): floppy bladder with overflow.', 'Dangerous complication: detrusor-sphincter dyssynergia, which can damage the kidneys.', 'Treatment of a spastic bladder: antimuscarinics or mirabegron.'],
+    more: [
+      { t: "What the bladder does", b: "Urodynamic studies show **little or no residual urine** after emptying. The bladder **contracts normally** but **does not distend well**. The bladder cannot **relax and fill properly**, because the spinal lesion has removed the **descending inhibitory control** from the upper motor neurons. A spastic bladder causes **frequent incontinence throughout the day**, driven by **urgency**." },
+    ],
   },
   {
     id: 'uwc_np122', src: 'NP-122', chapter: 'uwc-np-stones', tag: 'Primary enuresis',
@@ -876,6 +1037,9 @@ export default [
     },
     x: 'He is dry by day and wets only at night, with normal voiding and stools. The brain\'s control over the bladder at night has simply not matured yet. Night-time ADH is often low too. Most children grow out of it.',
     hy: ['Primary enuresis: bedwetting after age 5 without ever being dry for long.', 'Best long-term treatment: a bedwetting alarm.', 'Short-term option: desmopressin at night.', 'Secondary enuresis suggests: UTI, diabetes, constipation or stress.'],
+    more: [
+      { t: "What else contributes", b: "Children with a **family history** of nocturnal enuresis are at higher risk of delayed maturation. **Boys aged 5 to 8** are most often affected. Besides delayed control, the problem may involve **increased overnight urine output**. Higher overnight output comes from **reduced antidiuretic hormone activity** or **drinking a lot in the evening**. A **reduced bladder capacity** can also contribute. Evaluation involves a **urinalysis** to exclude other causes and a **voiding diary**." },
+    ],
   },
   {
     id: 'uwc_np124', src: 'NP-124', chapter: 'uwc-np-stones', tag: 'BPH and UTI',
@@ -905,6 +1069,10 @@ export default [
     },
     x: 'BPH stops the bladder emptying fully. Urine left sitting in the bladder lets bacteria multiply. So his biggest added risk is urinary tract infection.',
     hy: ['Zone of the prostate where BPH arises: transition zone.', 'Complications of BPH: UTI, retention, bladder stones, hydronephrosis.', 'Drugs: tamsulosin relaxes the prostate; finasteride shrinks it.', 'Is BPH a precancer: no.'],
+    more: [
+      { t: "How the obstruction works", b: "**Enlargement of the prostate** causes **static obstruction**. **Contraction of the prostatic smooth muscle** causes **dynamic obstruction**. Both compress the **prostatic urethra**, so the bladder must generate **higher pressure** to overcome the resistance. As the bladder empties during urination, the **pressure inside it falls**. If the bladder pressure falls **below the compressive pressure of the prostate**, **urine flow stops**, leaving a **residual volume** behind." },
+      { t: "Why residual urine invites infection", b: "**Emptying the bladder completely** is a **defense against urinary tract infection**. When the bladder does not empty, the **residual urine acts as a growth medium** for **disease causing bacteria**. Other complications of BPH include **thickening of the bladder wall**, **hydroureter and hydronephrosis**, and **chronic kidney disease** from **obstructive uropathy**." },
+    ],
   },
   {
     id: 'uwc_np126', src: 'NP-126', chapter: 'uwc-np-stones', tag: 'Bladder dome rupture',
@@ -932,6 +1100,10 @@ export default [
     },
     x: 'A blow to a full bladder bursts it at the weakest point: the dome. The dome is the only part covered by peritoneum. So urine spills into the peritoneal cavity, showing as free fluid.',
     hy: ['Bladder injury with free peritoneal fluid: dome rupture (intraperitoneal).', 'Treatment of dome rupture: surgical repair.', 'Bladder injury with pelvic fracture: usually extraperitoneal, managed with a catheter.', 'Why BUN rises: urine in the peritoneum is reabsorbed.'],
+    more: [
+      { t: "Where the bladder sits", b: "The bladder is a **hollow pelvic organ** lying just **behind the pubic symphysis**. The bladder is **extraperitoneal**, meaning it sits outside the peritoneal cavity. The **dome**, however, is **covered by peritoneum** and **rises into the peritoneal cavity** when the bladder is **distended with urine**." },
+      { t: "How the dome ruptures", b: "**Blunt lower abdominal trauma** can **abruptly raise the pressure inside the bladder**, especially when the bladder is **full**. The high pressure ruptures the bladder at the **dome**, which is the **most stretched** and the **least supported** by surrounding structures. Urine is then **diverted into the peritoneal cavity** and shows on imaging as **free intraperitoneal fluid**. **Peritonitis** often does **not develop quickly**, because urine usually contains **no disease causing bacteria**." },
+    ],
   },
   {
     id: 'uwc_np144', src: 'NP-144', chapter: 'uwc-np-stones', tag: 'BPH haematuria',
@@ -962,6 +1134,13 @@ export default [
     },
     x: 'BPH grows new, fragile blood vessels inside the enlarging prostate. These can bleed into the urine. His cystoscopy shows a normal bladder lining, so cancer has been looked for and not found.',
     hy: ['Common cause of painless haematuria in older men: BPH.', 'Drug that reduces BPH bleeding: finasteride.', 'What must be ruled out first: bladder cancer, by cystoscopy.', 'Bladder trabeculations mean: the bladder has strained against a blocked outlet.'],
+    more: [
+      { t: "How the enlarged prostate causes symptoms", b: "In BPH, both the supporting tissue (**stroma**) and the glands of the prostate overgrow (**hyperplasia**). The overgrowth happens in the **periurethral and transitional zones**, the parts of the prostate around the urethra. The overgrown tissue presses on the urethra. The pressure causes steadily worsening **voiding symptoms**, such as hesitancy and a weak stream. The pressure also causes **storage symptoms**, such as nocturia and frequency." },
+      { t: "Why the prostate specific antigen does not help", b: "**Prostate specific antigen** (PSA), a protein made by prostate cells, can be normal or raised in BPH. PSA is therefore **not useful for diagnosing BPH**. PSA is more useful for **prostate cancer screening**." },
+      { t: "Where the blood comes from", b: "The overgrown prostate tissue forms **new blood vessels**. The new vessels are **friable**, meaning they break and bleed easily. The bleeding causes blood in the urine that is either seen only under a microscope (**microscopic hematuria**) or visible (**gross hematuria**)." },
+      { t: "Why cystoscopy was still done", b: "Blood in the urine generally warrants **cystoscopy**, a camera look inside the bladder. Cystoscopy rules out other, potentially life threatening causes, such as **bladder cancer** and **urinary stones (calculi)**." },
+      { t: "What the bladder wall shows", b: "The bladder muscle (**detrusor**) must generate more pressure to push urine past the narrowed urethra. The detrusor muscle thickens (**hypertrophy**). The thickened muscle shows up at cystoscopy as **increased trabeculations**, raised ridges in the bladder wall." },
+    ],
   },
   {
     id: 'uwc_np150', src: 'NP-150', chapter: 'uwc-np-stones', tag: 'CAUTI prevention',
@@ -986,6 +1165,12 @@ export default [
     },
     x: 'Every day a catheter stays in, bacteria grow up it in a biofilm. By day 8, infection is very likely. The best prevention is to take the catheter out as soon as it is not needed.',
     hy: ['Best way to prevent catheter UTI: remove the catheter early.', 'Why catheter bacteria resist antibiotics: they live in a biofilm.', 'Things that do not help: routine changes, irrigation, preventive antibiotics.', 'Bacteria in catheter urine without symptoms: usually no treatment.'],
+    more: [
+      { t: "How common the problem is", b: "Catheter associated urinary tract infection is a **frequent complication** in hospitalized patients." },
+      { t: "How the infection shows itself", b: "Common symptoms are **fever** and **pyuria**, meaning white blood cells in the urine. Tenderness above the pubic bone (**suprapubic tenderness**) can occur. Tenderness in the flank, or where the lowest rib meets the spine (**costovertebral angle tenderness**), can also occur. New confusion (**delirium**) can also appear, as in this man." },
+      { t: "How the diagnosis is made", b: "The diagnosis rests on a **positive urine culture**. The diagnosis also needs other infections throughout the body to be ruled out, such as **pneumonia**." },
+      { t: "The full set of preventive steps", b: "Unnecessary catheterization should be **avoided**. Catheters should be inserted using **sterile technique**. Catheters should be **removed promptly** when no longer needed." },
+    ],
   },
   {
     id: 'uwc_np156', src: 'NP-156', chapter: 'uwc-np-stones', tag: 'Ureter in the pelvis',
@@ -1010,6 +1195,13 @@ export default [
     },
     x: 'The ureter enters the pelvis by crossing the iliac vessels where the common iliac artery splits. It then runs down the pelvic wall just in front of the internal iliac artery.',
     hy: ['Where the ureter enters the pelvis: where the common iliac artery splits.', 'What the ureter lies on in the pelvis: the internal iliac artery.', 'What crosses over the ureter in women: the uterine artery.', 'What crosses over the ureter in men: the vas deferens.'],
+    more: [
+      { t: "Where the ureter starts", b: "Each ureter starts at the **renal pelvis**, the funnel where urine collects inside the kidney. Each ureter runs down toward the bladder in the **retroperitoneum**, the space behind the abdominal lining. On the way down, the ureter lies **just in front of the psoas muscle**." },
+      { t: "The first crossing", b: "About halfway between the kidney and the pelvic inlet, the ureter passes **behind the gonadal artery and vein**. In a woman, the gonadal artery and vein are the ovarian vessels." },
+      { t: "The second crossing", b: "The ureter then enters the pelvis by crossing **in front of the external iliac artery**, at or just after the fork of the common iliac artery." },
+      { t: "The last crossing near the uterus", b: "Close to the uterus, the ureter passes **behind the uterine artery**." },
+      { t: "Why the course matters", b: "Because of this winding course and all these close neighbours, the ureters are at **particular risk of injury during pelvic and abdominal surgery**." },
+    ],
   },
   {
     id: 'uwc_np160', src: 'NP-160', chapter: 'uwc-np-stones', tag: 'Reflux nephropathy',
@@ -1035,6 +1227,14 @@ export default [
     },
     x: 'Repeated fevers with belly pain were likely kidney infections. Reflux lets infected urine flow up to the kidneys. Each infection leaves scars, mostly at the poles. Scarred kidneys release renin and raise blood pressure.',
     hy: ['Cause of reflux: a short ureter tunnel through the bladder wall.', 'Where reflux scars form: the poles of the kidney.', 'Test for reflux: voiding cystourethrogram.', 'Test for scarring: DMSA scan.'],
+    more: [
+      { t: "What the fevers were", b: "Recurrent fever and abdominal pain, plus imaging showing kidney scarring (dilated calyces under thinned cortex), point to **recurrent pyelonephritis**, a kidney infection. Pyelonephritis happens when bacteria in the bladder flow backward into the ureter. From the ureter, the bacteria climb freely to the kidney." },
+      { t: "How backflow is normally stopped", b: "The ureters normally pass through the bladder wall **at a slant**. As the bladder fills, the pressure squeezes the part of the ureter inside the wall shut. The squeeze works as a **flap valve** that stops urine flowing backward." },
+      { t: "What goes wrong", b: "In some children the ureter inside the bladder wall is **congenitally short**, entering the bladder wall at a steeper, more perpendicular angle. The flap valve then fails, allowing **vesicoureteral reflux**." },
+      { t: "How reflux damages the kidney", b: "Children with vesicoureteral reflux have a **much higher risk of chronic pyelonephritis**. Kidney inflammation comes from the infections. Kidney inflammation also comes from the reflux itself, which raises **fluid pressure on the papillae**. Repeated injury **scars the kidney**." },
+      { t: "Why the poles scar most", b: "Scarring is most common at the **upper and lower poles**, where the **compound papillae** sit. Compound papillae are **always open**, unlike the **simple papillae** in the middle of the kidney. Always open papillae are more easily widened and injured." },
+      { t: "Where it leads", b: "Uncorrected chronic reflux can lead to **reflux nephropathy** and **secondary hypertension**, as in this girl." },
+    ],
   },
   {
     id: 'uwc_np192', src: 'NP-192', chapter: 'uwc-np-stones', tag: 'Transplant ureter blood supply',
@@ -1061,6 +1261,11 @@ export default [
     },
     x: 'Normally the ureter gets blood from several arteries along its length. In a transplant, only the donor renal artery supplies it, from above. The far end, next to the bladder, gets the least blood, so it can die and leak.',
     hy: ['Blood supply of a transplanted ureter: only the donor renal artery.', 'Part most at risk: the end next to the bladder.', 'Why surgeons keep the donor ureter short: to limit ischaemia.', 'Common transplant complications: ureter leak or stricture.'],
+    more: [
+      { t: "The ureter's normal blood supply", b: "The **upper (proximal) ureter** is supplied by **branches of the renal artery**. The **lower (distal) ureter** is supplied by the **superior vesical artery**. In between, the supply is **anastomotic** (vessels joining each other) and **highly variable**. Branches may come from the **gonadal**, **common iliac** and **internal iliac arteries**, the **aorta**, and the **uterine artery**." },
+      { t: "How a kidney transplant is done", b: "The patient's own kidneys are usually **left in place**. The donor kidney is placed **behind the abdominal lining (retroperitoneally)** in the **right iliac fossa**. The donor renal artery is joined to the recipient's **external iliac artery**. The **upper one third of the donor ureter** is kept to connect the kidney's collecting system to the recipient's bladder." },
+      { t: "Why the lower end dies", b: "The transplanted ureter continues to get blood only through the **donor renal artery**. The **far end** has no joining vessels to back it up, so the far end is **prone to ischemia**. Ischemia at the far end of the ureter is a **recognized complication** of kidney transplant. Ischemia at the far end of the ureter causes **urine leakage 5 to 10 days** after transplant." },
+    ],
   },
   {
     id: 'uwc_np193', src: 'NP-193', chapter: 'uwc-np-stones', tag: 'Postrenal AKI',
@@ -1090,6 +1295,12 @@ export default [
     },
     x: 'He has no urine, a full bladder and pain at both flanks: both kidneys are blocked below the bladder. In an older man, BPH squeezing the urethra is the usual cause. A catheter relieves it.',
     hy: ['Post-renal AKI needs: both kidneys blocked (or one solitary kidney).', 'Most common cause in older men: BPH.', 'First step: bladder catheter.', 'What can follow: post-obstructive diuresis with fluid and electrolyte loss.'],
+    more: [
+      { t: "What acute urinary retention is", b: "Acute urinary retention is the **inability to pass urine voluntarily**. The bladder swells, causing **pain above the pubic bone**. The swollen bladder can often be **felt above the pelvic brim**." },
+      { t: "How the kidneys are injured", b: "Urine backs up into the ureters and kidneys. The ureters, renal pelvis and calyces swell (**hydronephrosis**). Hydronephrosis causes **acute kidney injury**, **pain in both flanks** and **costovertebral angle tenderness**. Creatinine and blood urea nitrogen rise, but the **ratio between them varies**." },
+      { t: "Causes of acute urinary retention", b: "**Bladder outlet obstruction** is by far the most common cause. The obstruction is usually **urethral compression by benign prostatic hyperplasia**, especially in **men over 50**. Other obstructing causes are **transitional cell carcinoma** and **rectal or uterine cancer**. **Medicines** are another common cause, especially **anticholinergic drugs** (such as oxybutynin and atropine) and **sympathomimetics** (such as pseudoephedrine). **Nerve problems** can also cause retention. **Diabetic neuropathy**, **spinal cord injury** and **stroke** can leave a bladder that cannot empty (**neurogenic bladder**)." },
+      { t: "How the enlarged prostate leads to infection", b: "When the enlarged prostate blocks the urethra, the bladder **cannot empty**. Retained urine allows **bacterial growth**. The backed up urine can lead to **hydronephrosis and pyelonephritis**." },
+    ],
   },
   {
     id: 'uwc_np235', src: 'NP-235', chapter: 'uwc-np-stones', tag: 'Radiation stricture',
@@ -1115,5 +1326,8 @@ export default [
     },
     x: 'Radiation damages small blood vessels, and over months the tissue becomes starved of blood and scars. Scarring of the urethra or bladder neck narrows the outlet. Urine backs up into both kidneys.',
     hy: ['Late radiation damage: scarring and narrowing (fibrosis, stricture).', 'Mechanism: damage to small arteries (endarteritis).', 'When late effects appear: months to years after treatment.', 'Other late bladder effect: radiation cystitis with haematuria.'],
+    more: [
+      { t: "Which tissues radiation damages", b: "Radiotherapy can be used as **primary**, **adjuvant** (added after other treatment) or, most commonly, **palliative** treatment for many cancers. A tumor's sensitivity to radiation depends on its **rate of cell turnover**, and **fast growing tumors are more sensitive**. For the same reason, **rapidly dividing normal tissues** are also at risk. Those tissues include **blood cell precursors**, the **epithelial surfaces** of the skin, gut and urinary tract, and the **gonads**, where eggs and sperm are made." },
+    ],
   },
 ];
