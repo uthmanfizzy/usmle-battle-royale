@@ -40,6 +40,7 @@ import { useFaRatings, useMyFaRatings, useMwOriginalRatings, FA_RATING_GROUPS, F
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
+import './MwSetup.css';
 import { ReportIssueDialog, QuestionIssuesBadge } from './QuestionIssues';
 import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
 
@@ -531,7 +532,297 @@ function WardList({ cases, chapters, picked, onAll, onToggle, progress, stats, r
   );
 }
 
-function Setup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
+// ── MW Concise opener ─────────────────────────────────────────────────────
+// A calmer layout than the HY Fun opener: an overview of the whole bank,
+// subjects with how near each is to done, one ward per line, and the session
+// options beside them with the Start button always in reach.
+function Ring({ pct, size = 54, stroke = 6, children }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  return (
+    <span className="mws-ring" style={{ width: size, height: size }}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} className="mws-ring-track" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} className="mws-ring-fill" strokeWidth={stroke}
+          strokeDasharray={c} strokeDashoffset={c * (1 - Math.min(1, pct / 100))} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
+      </svg>
+      <span className="mws-ring-in">{children}</span>
+    </span>
+  );
+}
+
+const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+function MwWardRow({ ch, w, on, picking, onClick }) {
+  const s = strengthOf(w.score);
+  const right = w.tries ? Math.round((w.right / w.tries) * 100) : null;
+  const seenPct = pctOf(w.seen, w.total);
+  const tip = WARD_SEGMENTS.filter(x => w.seg[x.key]).map(x => `${x.label}: ${w.seg[x.key]}`)
+    .concat(w.total - w.seen ? [`Not seen yet: ${w.total - w.seen}`] : []).join(' · ');
+  return (
+    <button type="button" className={`mws-ward${on ? ' is-on' : ''}${picking ? ' is-picking' : ''}`} onClick={onClick}
+      aria-pressed={picking ? on : undefined} title={tip} style={ch.tint ? { '--t': ch.tint } : undefined}>
+      {picking && <span className="mws-check" aria-hidden="true">{on ? '✓' : ''}</span>}
+      <span className="mws-ward-icon" aria-hidden="true">{ch.icon}</span>
+      <span className="mws-ward-main">
+        <span className="mws-ward-name">{ch.name}</span>
+        <span className="mws-ward-sub">
+          {w.seen}/{w.total} seen
+          {right != null && <> · <b className={right >= 70 ? 'is-good' : right < 50 ? 'is-bad' : ''}>{right}%</b> right</>}
+        </span>
+      </span>
+      <span className="mws-ward-prog" aria-label={`${seenPct}% seen`}>
+        <span className="mws-bar"><i style={{ width: `${seenPct}%` }} className={seenPct === 100 ? 'is-full' : ''} /></span>
+        <small>{seenPct}%</small>
+      </span>
+      <span className={`mws-pill is-${s.id}`} title="Strength (0–100)">
+        {w.score == null ? 'New' : <><b>{w.score}</b> {s.label}</>}
+      </span>
+    </button>
+  );
+}
+
+function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, bank, onStart, onExit, exitLabel, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
+  const [cfg, setCfg] = useState(() => readSetup(bank));
+  const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
+  const [order, setOrder] = useState('book');
+  const [picking, setPicking] = useState(cfg.chapters.length > 0);
+  const [moreOpen, setMoreOpen] = useState(cfg.ratings.length > 0 || cfg.orig.length > 0);
+  const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
+
+  const { cases, chapters } = dataFor(bank, cfg.subject);
+  const ratingsMine = mine.ratings || {};
+  const origMine = mine.orig?.ratings || {};
+  const { inWards, rated, pool, seen } = poolFor(bank, cfg, ratingsMine, origMine);
+  const showOrig = !!(bank.origRatings && mine.signedIn);
+  const want = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
+  const doneToday = inWards.filter(c => seen.has(c.id)).length;
+
+  // Every subject's progress, and the bank as a whole.
+  const subjects = useMemo(() => bank.subjects.map(sub => {
+    const list = dataFor(bank, sub.id).cases;
+    return { sub, w: wardStats(list, progress, stats, ratingsMine) };
+  }), [bank, progress, stats, ratingsMine]);
+  const total = subjects.reduce((a, x) => ({ seen: a.seen + x.w.seen, total: a.total + x.w.total, tries: a.tries + x.w.tries, right: a.right + x.w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
+
+  const rows = chapters.map(ch => ({ ch, w: wardStats(cases.filter(c => c.chapter === ch.id), progress, stats, ratingsMine) }));
+  if (order === 'weakest') rows.sort((a, b) => (a.w.score ?? 999) - (b.w.score ?? 999));
+  const subjW = subjects.find(x => x.sub.id === cfg.subject)?.w;
+  const subjName = bank.subjects.find(s => s.id === cfg.subject)?.name || '';
+
+  const toggle = (key, list) => {
+    const has = cfg[list].includes(key);
+    save({ ...cfg, [list]: has ? cfg[list].filter(x => x !== key) : [...cfg[list], key] });
+    S.tap();
+  };
+  const toggleWard = (id) => {
+    if (!picking) return;
+    const has = cfg.chapters.includes(id);
+    const next = has ? cfg.chapters.filter(x => x !== id) : [...cfg.chapters, id];
+    save({ ...cfg, chapters: next });
+    S.tap();
+  };
+  const setMode = (pick) => {
+    setPicking(pick);
+    if (!pick) save({ ...cfg, chapters: [] });
+    S.tap();
+  };
+  const ratedCount = (key) => inWards.filter(c => (ratingsMine[c.id] || 'unrated') === key).length;
+  const origCount = (key) => inWards.filter(c => c.src && origMine[c.src] === key).length;
+  const origAny = inWards.filter(c => c.src && origMine[c.src]).length;
+  const filters = cfg.ratings.length + cfg.orig.length;
+  const needWard = picking && !cfg.chapters.length;
+
+  let blocked = '';
+  if (needWard) blocked = 'Tick at least one ward.';
+  else if (pool.length === 0) {
+    blocked = rated.length === 0
+      ? 'No questions here match those rating filters. Clear a filter to see more.'
+      : 'You have done every question here today. 🎉 Turn off “Skip questions I did today” to go again.';
+  }
+  const wardLabel = !picking || !cfg.chapters.length ? 'all wards' : `${cfg.chapters.length} ward${cfg.chapters.length === 1 ? '' : 's'}`;
+
+  return (
+    <div className="hq-setup mws">
+      <div className="hq-topbar">
+        <button type="button" className="hq-back" onClick={onExit}>← {exitLabel}</button>
+        {onSettings && <button type="button" className="uwc-gear" onClick={onSettings} aria-label="Display settings" title="Display settings">⚙</button>}
+        <MusicButton on={musicOn} onToggle={toggleMusic} />
+      </div>
+
+      <header className="mws-hero">
+        <h1 className="hq-wordmark">
+          <span className="hq-wordmark-main">{bank.wordmark[0]}</span>
+          <span className="hq-wordmark-sub">{bank.wordmark[1]}</span>
+        </h1>
+        <div className="mws-overview" aria-label="Your progress across the bank">
+          <div className="mws-ov-main">
+            <span className="mws-ov-big">{pctOf(total.seen, total.total)}%</span>
+            <span className="mws-ov-label">of the bank seen<small>{total.seen.toLocaleString()} of {total.total.toLocaleString()} cases</small></span>
+          </div>
+          <span className="mws-bar mws-bar--lg"><i style={{ width: `${pctOf(total.seen, total.total)}%` }} /></span>
+          <div className="mws-ov-stats">
+            <span><b>{total.tries ? `${pctOf(total.right, total.tries)}%` : '—'}</b> answered right</span>
+            <span><b>{seen.size}</b> done today</span>
+            <span><b>{answerS === 0 ? 'No' : `${answerS ?? answerSOf(bank)}s`}</b> {answerS === 0 ? 'clock' : 'per question'}</span>
+          </div>
+        </div>
+      </header>
+
+      <div className="mws-cols">
+        <div className="mws-main">
+          <section className="hq-panel mws-panel">
+            <div className="mws-head">
+              <h2><span>1</span> Choose a subject</h2>
+            </div>
+            <div className="mws-subjects">
+              {subjects.map(({ sub, w }) => {
+                const p = pctOf(w.seen, w.total);
+                const s = strengthOf(w.score);
+                return (
+                  <button key={sub.id} type="button" className={`mws-subject${cfg.subject === sub.id ? ' is-on' : ''}`}
+                    aria-pressed={cfg.subject === sub.id} disabled={!sub.open}
+                    onClick={() => { if (sub.id !== cfg.subject) { save({ ...cfg, subject: sub.id, chapters: [] }); setPicking(false); onSubject?.(sub.id); } S.tap(); }}>
+                    <Ring pct={p}><span aria-hidden="true">{sub.icon}</span></Ring>
+                    <span className="mws-subject-text">
+                      <b>{sub.name}</b>
+                      <small><strong>{p}%</strong> complete · {w.seen}/{w.total}</small>
+                      <span className={`mws-pill mws-pill--sm is-${s.id}`}>{w.score == null ? 'Not started' : `${s.label} · ${w.score}`}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="hq-panel mws-panel">
+            <div className="mws-head">
+              <h2><span>2</span> {subjName} wards</h2>
+              <div className="mws-seg" role="group" aria-label="Which wards">
+                <button type="button" className={!picking ? 'is-on' : ''} onClick={() => setMode(false)}>All wards</button>
+                <button type="button" className={picking ? 'is-on' : ''} onClick={() => setMode(true)}>Pick wards</button>
+              </div>
+            </div>
+            <div className="mws-subbar">
+              <span>
+                {picking
+                  ? (cfg.chapters.length ? <><b>{cfg.chapters.length}</b> of {chapters.length} picked · <button type="button" className="mws-link" onClick={() => { save({ ...cfg, chapters: [] }); S.tap(); }}>Clear</button></> : 'Tap the wards you want to study.')
+                  : <>All <b>{chapters.length}</b> wards · {subjW ? `${subjW.seen}/${subjW.total} seen` : ''}</>}
+              </span>
+              <span className="mws-sort">
+                Sort:
+                <button type="button" className={order === 'book' ? 'is-on' : ''} onClick={() => setOrder('book')}>In order</button>
+                <button type="button" className={order === 'weakest' ? 'is-on' : ''} onClick={() => setOrder('weakest')}>Weakest first</button>
+              </span>
+            </div>
+            <div className="mws-wards">
+              {rows.map(({ ch, w }) => (
+                <MwWardRow key={ch.id} ch={ch} w={w} picking={picking}
+                  on={picking ? cfg.chapters.includes(ch.id) : true} onClick={() => toggleWard(ch.id)} />
+              ))}
+            </div>
+            <p className="mws-note">
+              <b>Strength</b> (0–100) averages the cases you have met: your rating where you gave one{mine.signedIn ? '' : ' (sign in to rate)'}, otherwise whether you got it right last time. Hover a ward for its breakdown.
+            </p>
+          </section>
+        </div>
+
+        <aside className="mws-side">
+          <section className="hq-panel mws-panel mws-session">
+            <h2><span>3</span> Your session</h2>
+
+            <div className="mws-group">
+              <p className="mws-label">Questions</p>
+              <div className="mws-sizes">
+                {SIZES.map(n => (
+                  <button key={n} type="button" className={`mws-size${cfg.size === n && !custom ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: n }); S.tap(); }}>{n}</button>
+                ))}
+                <button type="button" className={`mws-size${cfg.size === 0 ? ' is-on' : ''}`} onClick={() => { setCustom(''); save({ ...cfg, size: 0 }); S.tap(); }}>All</button>
+                <input className={`mws-size mws-size-input${custom ? ' is-on' : ''}`} type="number" min="1" max={cases.length} inputMode="numeric"
+                  placeholder="#" aria-label="Custom number of questions" value={custom}
+                  onChange={(e) => {
+                    const v = e.target.value.replace(/\D/g, '').slice(0, 3);
+                    setCustom(v);
+                    const n = parseInt(v, 10);
+                    if (n > 0) save({ ...cfg, size: Math.min(n, cases.length) });
+                  }} />
+              </div>
+            </div>
+
+            <div className="mws-group">
+              <button type="button" className={`hq-switch mws-switch${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); S.tap(); }}>
+                <span className="hq-switch-knob" aria-hidden="true" />
+                <span><b>Skip what I did today</b><small>{doneToday} of {inWards.length} done today</small></span>
+              </button>
+              {skipArrows != null && (
+                <button type="button" className={`hq-switch mws-switch${skipArrows ? ' is-on' : ''}`} role="switch" aria-checked={skipArrows} onClick={() => { onSkipArrows?.(!skipArrows); S.tap(); }}>
+                  <span className="hq-switch-knob" aria-hidden="true" />
+                  <span><b>Skip ↑/↓ table questions</b><small>Leave out the arrow-table answers</small></span>
+                </button>
+              )}
+            </div>
+
+            {mine.signedIn && (
+              <div className="mws-group mws-more">
+                <button type="button" className="mws-more-toggle" aria-expanded={moreOpen} onClick={() => setMoreOpen(v => !v)}>
+                  <span>{moreOpen ? '▾' : '▸'} Filter by rating</span>
+                  {filters > 0 && <span className="mws-badge">{filters} on</span>}
+                </button>
+                {moreOpen && (
+                  <div className="mws-filters">
+                    <p className="mws-label">Your Concise ratings</p>
+                    <div className="mws-chips">
+                      {FA_RATING_FILTERS.map(r => (
+                        <button key={r.key} type="button" className={`mws-chip${cfg.ratings.includes(r.key) ? ' is-on' : ''}`} onClick={() => toggle(r.key, 'ratings')}>
+                          {r.icon} {r.label} <small>{ratedCount(r.key)}</small>
+                        </button>
+                      ))}
+                    </div>
+                    {mine.problem === 'missing_table' && <p className="hq-rate-warn">Ratings are not saving yet: the ratings table needs creating in the database.</p>}
+                    {showOrig && (
+                      <>
+                        <p className="mws-label">Your MW Original ratings <small>({origAny} rated here)</small></p>
+                        <div className="mws-chips">
+                          {FA_RATINGS.map(r => (
+                            <button key={r.key} type="button" className={`mws-chip${cfg.orig.includes(r.key) ? ' is-on' : ''}`} onClick={() => toggle(r.key, 'orig')}>
+                              {r.icon} {r.label} <small>{origCount(r.key)}</small>
+                            </button>
+                          ))}
+                        </div>
+                        {mine.orig?.problem === 'missing_table' && <p className="hq-rate-warn">Medworld ratings are not available: the ratings table needs creating in the database.</p>}
+                        {mine.orig?.problem === 'failed' && <p className="hq-rate-warn">Could not load your Medworld ratings. Check your connection.</p>}
+                      </>
+                    )}
+                    {filters > 0 && <button type="button" className="mws-link" onClick={() => { save({ ...cfg, ratings: [], orig: [] }); S.tap(); }}>Clear filters</button>}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="mws-go">
+              <p className="mws-go-sum">
+                {blocked ? <span className="mws-blocked">{blocked}</span> : (
+                  <><b>{want}</b> question{want === 1 ? '' : 's'} from {subjName} · {wardLabel}<small>{pool.length} available{filters ? ' with your filters' : ''}</small></>
+                )}
+              </p>
+              <button type="button" className="hq-start mws-start" disabled={!!blocked}
+                onClick={() => onStart(shuffle(pool), cfg.subject, want)}>
+                Start <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
+      {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
+    </div>
+  );
+}
+
+function Setup(props) {
+  return props.bank.wordmark ? <MwSetup {...props} /> : <ClassicSetup {...props} />;
+}
+
+function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
   const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
