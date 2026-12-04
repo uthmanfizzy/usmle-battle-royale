@@ -745,7 +745,13 @@ export default function ActivityPage() {
   // existed, and summing those as zero would quietly understate the day. So
   // only sessions that actually carry a count are added up, and the line says
   // how many it could see when that is not all of them.
-  const bankSummaries = SUMMARY_MODES.map(({ mode, label, icon }) => {
+  // The fixed order first, then every other mode the day holds (MW Concise,
+  // Inner Circle, HY Fun, minigames…) in the order they were first played,
+  // so whatever a player did gets a total line.
+  const known = new Set(SUMMARY_MODES.map(m => m.mode));
+  const extraModes = [...new Set(sessions.map(s => s.game_mode).filter(m => m && !known.has(m)))]
+    .map(mode => ({ mode, ...modeMeta(mode) }));
+  const bankSummaries = [...SUMMARY_MODES, ...extraModes].map(({ mode, label, icon }) => {
     const rows = sessions.filter(s => s.game_mode === mode);
     if (!rows.length) return null;
     const counted = rows.filter(s => Number(s.questions_answered) > 0);
