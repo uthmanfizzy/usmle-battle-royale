@@ -26,6 +26,7 @@ import { UWC_PULM_CASES, UWC_PULM_BY_ID, UWC_PULM_CHAPTERS } from '../hyd/uwc/pu
 import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../hyd/uwc/repro';
 import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../hyd/uwc/immuno';
 import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/uwc/cardio';
+import { BIGOTRY_SUBJECTS, BIGOTRY_DATA, BIGOTRY_BY_ID, BIGOTRY_CHAPTERS } from '../hyd/bigotry/bigotryCases';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { labsFromStem } from '../hyd/stemLabs';
 import { recallCardsOf } from '../hyd/recallCards';
@@ -101,10 +102,10 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...BIGOTRY_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...BIGOTRY_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology' };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job' };
 
 /**
  * The banks. `mode` is the key for Daily Activity / Study Time and for the
@@ -176,6 +177,20 @@ export const BANKS = {
     kicker: 'HY Pharmacology · Qbank', h1: ['Name the ', 'drug', '.'],
     blurb: 'Uses, mechanisms, side effects, interactions and antidotes, against the clock. Tap the drug, then tap the clues to see why.',
     ask: 'Which drug?',
+  },
+  // HY Bigotry: who walks in with what. The patient's ancestry, place or
+  // exposure is the key clue (hyd/bigotry/bigotryCases.js). Shows the ward
+  // list with progress and a per-question list with each rating.
+  bigotry: {
+    ...HYF,
+    mode: 'hy_bigotry', label: 'HY Bigotry', theme: 'hq-screen--bigotry hq-screen--uwc hq-screen--hyf',
+    seenKey: 'mv_hyb_qb_seen', setupKey: 'mv_hyb_qb_setup',
+    sqlFile: 'hy-bigotry-ratings-migration.sql',
+    wardList: true, questionList: true,
+    subjects: BIGOTRY_SUBJECTS, data: BIGOTRY_DATA,
+    kicker: 'HY Bigotry · Qbank', h1: ['Who walks ', 'in', '?'],
+    blurb: 'Every vignette tells you who the patient is before what is wrong: ancestry, where they live or travelled, what they do. Name the classic diagnosis, then tap the bold clue to see why it matters. These raise the odds; they never settle the diagnosis.',
+    ask: 'Most likely diagnosis?',
   },
   // UW Concise: original short cases on the concepts the UW nephrology (and
   // later other) questions test. Each case carries its own answer choices
@@ -823,6 +838,82 @@ function Setup(props) {
   return props.bank.wordmark ? <MwSetup {...props} /> : <ClassicSetup {...props} />;
 }
 
+// ── Every question in the picked wards, with how the student did and their
+// rating (HY Bigotry). The answer stays hidden until the question is seen.
+const QL_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'new', label: 'Not seen' },
+  { id: 'missed', label: 'Missed last time' },
+  { id: 'unrated', label: 'Seen, not rated' },
+  { id: 'weak', label: 'Weak ratings' },
+  { id: 'strong', label: 'Strong ratings' },
+];
+const WEAK_R = ['knowledge_gap', 'careless_miss', 'lucky_guess'];
+const STRONG_R = ['fully_understood', 'long_term_memory'];
+function QuestionList({ cases, chapters, progress, stats, ratings = {}, signedIn }) {
+  const [filter, setFilter] = useState('all');
+  const [open, setOpen] = useState(true);
+  const rows = cases.map(c => {
+    const st = stats[c.id];
+    const best = progress[c.id];
+    const r = ratings[c.id] && ratings[c.id] !== 'unrated' ? ratings[c.id] : null;
+    const seen = !!(st || best || r);
+    const lastRight = st ? !!st.l : best >= 3;
+    return { c, st, seen, lastRight, r, tries: st ? st.a : best ? 1 : 0, right: st ? st.c : best >= 3 ? 1 : 0 };
+  });
+  const test = {
+    all: () => true,
+    new: (x) => !x.seen,
+    missed: (x) => x.seen && !x.lastRight,
+    unrated: (x) => x.seen && !x.r,
+    weak: (x) => WEAK_R.includes(x.r),
+    strong: (x) => STRONG_R.includes(x.r),
+  };
+  const shown = rows.filter(test[filter]);
+  const ward = Object.fromEntries(chapters.map(ch => [ch.id, ch]));
+  const seenN = rows.filter(x => x.seen).length;
+  return (
+    <section className="hq-panel hq-qlist">
+      <button type="button" className="hq-qlist-head" aria-expanded={open} onClick={() => setOpen(v => !v)}>
+        <h2><span>📋</span> Your questions</h2>
+        <small>{seenN}/{rows.length} seen · {rows.filter(x => x.r).length} rated {open ? '▾' : '▸'}</small>
+      </button>
+      {open && (
+        <>
+          <div className="hq-qlist-filters" role="group" aria-label="Show">
+            {QL_FILTERS.filter(f => signedIn || !['unrated', 'weak', 'strong'].includes(f.id)).map(f => (
+              <button key={f.id} type="button" className={filter === f.id ? 'is-on' : ''} onClick={() => { setFilter(f.id); S.tap(); }}>
+                {f.label} <small>{rows.filter(test[f.id]).length}</small>
+              </button>
+            ))}
+          </div>
+          {shown.length === 0 ? <p className="hq-qlist-empty">Nothing here yet.</p> : (
+            <ol className="hq-qlist-rows">
+              {shown.map(({ c, seen, lastRight, r, tries, right }) => {
+                const rating = r && FA_RATINGS.find(x => x.key === r);
+                const ch = ward[c.chapter];
+                return (
+                  <li key={c.id} className={`hq-qrow${seen ? (lastRight ? ' is-right' : ' is-wrong') : ' is-new'}`}>
+                    <span className="hq-qrow-mark" aria-label={seen ? (lastRight ? 'Right last time' : 'Missed last time') : 'Not seen'}>{seen ? (lastRight ? '✓' : '✗') : '•'}</span>
+                    <span className="hq-qrow-main">
+                      <b>{seen ? (c.name || c.a) : 'Not seen yet'}</b>
+                      <small>{ch?.icon} {c.tag || ch?.name}</small>
+                    </span>
+                    <span className="hq-qrow-tries">{tries ? `${right}/${tries} right` : ''}</span>
+                    <span className={`hq-qrow-rating${rating ? ` is-${rating.key}` : ''}`}>
+                      {rating ? <>{rating.icon} {rating.label}</> : seen ? (signedIn ? 'Not rated' : '—') : ''}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
 function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows, bank, onStart, onExit, exitLabel, clinic, onClinic, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, onSettings }) {
   const [cfg, setCfg] = useState(() => readSetup(bank));
   const [custom, setCustom] = useState(SIZES.includes(cfg.size) || cfg.size === 0 ? '' : String(cfg.size));
@@ -920,11 +1011,15 @@ function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipA
         </div>
       </section>
 
-      {bank.extras && !bank.hyf ? (
+      {bank.extras && (!bank.hyf || bank.wardList) ? (
         <WardList cases={cases} chapters={chapters} picked={cfg.chapters}
           onAll={() => { save({ ...cfg, chapters: [] }); S.tap(); }} onToggle={toggleWard}
           progress={progress} stats={stats} ratings={mine.ratings} signedIn={mine.signedIn} />
-      ) : (
+      ) : null}
+      {bank.questionList && (
+        <QuestionList cases={inWards} chapters={chapters} progress={progress} stats={stats} ratings={mine.ratings} signedIn={mine.signedIn} />
+      )}
+      {bank.extras && (!bank.hyf || bank.wardList) ? null : (
       <section className="hq-panel">
         <h2><span>2</span> Wards</h2>
         <div className="hq-chips">

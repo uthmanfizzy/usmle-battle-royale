@@ -6221,7 +6221,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // inner_circle needs inner-circle-ratings-migration.sql (widens the mode CHECK).
 // hy_diseases / hy_pathology / hy_pharmacology (HY Fun Qbanks, question_id =
 // the case id, eg pa_coag) need hy-fun-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise'];
+// hy_bigotry (HY Bigotry Qbank, question_id = hb_<pattern id>) needs
+// hy-bigotry-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14626,6 +14628,7 @@ const FA_STUDY_MODES = {
   hy_diseases: { perItem: 120 },                 // HY Diseases Qbank: 40 s to answer + 30 s explanation + clue pop-ups
   hy_pathology: { perItem: 120 },                // HY Pathology Qbank: same machine as HY Diseases
   hy_pharmacology: { perItem: 120 },             // HY Pharmacology Qbank: same machine as HY Diseases
+  hy_bigotry: { perItem: 90 },                   // HY Bigotry Qbank: a short who-walks-in case and its explanation
   uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.

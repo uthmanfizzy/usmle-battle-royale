@@ -56,7 +56,7 @@ export const PLANNER_MODES = [
   T('murmurs', 'Murmurs', '🩺'), T('pv_loops', 'PV Loop Lab', '🫀'),
   T('clot_cascade', 'Clot Cascade', '🩸'), T('vitamin_vault', 'Vitamin Vault', '🍊'),
   T('pathway_navigator', 'Pathway Navigator', '🧭'), T('onco_atlas', 'Onco Atlas', '🎗️'),
-  T('classic_patient', 'HY Bigotry', '🌍'),
+  T('hy_bigotry', 'HY Bigotry', '🌍'),
   T('hy_diseases', 'HY Diseases', '🩺'), T('hy_pathology', 'HY Pathology', '🔬'), T('hy_pharmacology', 'HY Pharmacology', '💊'),
   T('uw_concise', 'MW Concise', '⚡'),
 ];

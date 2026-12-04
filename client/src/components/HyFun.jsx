@@ -39,7 +39,7 @@ const TILES = [
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
-    sub: 'Who walks in with what: age, sex, ancestry, place and job point to the classic diagnosis. Sarcoid, Tay-Sachs, valley fever and 100 more.',
+    sub: 'Who walks in with what: ancestry, place and job point to the classic diagnosis. 111 questions — Sarcoid, Tay-Sachs, valley fever and more.',
   },
 ];
 

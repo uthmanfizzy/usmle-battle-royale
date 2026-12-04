@@ -67,7 +67,7 @@ const PVLoops           = lazy(() => import('./components/PVLoops'));
 const ClotCascade       = lazy(() => import('./components/ClotCascade'));
 const VitaminVault      = lazy(() => import('./components/VitaminVault'));
 const OncoAtlas         = lazy(() => import('./components/OncoAtlas'));
-const ClassicPatient    = lazy(() => import('./components/ClassicPatient'));
+const HyBigotry         = lazy(() => import('./components/HyBigotry'));
 const LabRange          = lazy(() => import('./components/LabRange'));
 const MinigamesPage     = lazy(() => import('./components/MinigamesPage'));
 const FAImages          = lazy(() => import('./components/FAImages'));
@@ -254,7 +254,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/clot-cascade" element={<RouteErrorBoundary name="ClotCascade"><StudyTracked mode="clot_cascade"><ClotCascade onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
                 <Route path="/vitamin-vault" element={<RouteErrorBoundary name="VitaminVault"><StudyTracked mode="vitamin_vault"><VitaminVault onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
                 <Route path="/onco-atlas" element={<RouteErrorBoundary name="OncoAtlas"><StudyTracked mode="onco_atlas"><OncoAtlas onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
-                <Route path="/hy-bigotry" element={<RouteErrorBoundary name="HyBigotry"><StudyTracked mode="classic_patient"><ClassicPatient onExit={() => { window.location.href = '/hy-fun'; }} /></StudyTracked></RouteErrorBoundary>} />
+                <Route path="/hy-bigotry" element={<RouteErrorBoundary name="HyBigotry"><HyBigotry onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 {/* Old address (it was a minigame called Classic Patient). */}
                 <Route path="/classic-patient" element={<Navigate to="/hy-bigotry" replace />} />
                 <Route path="/username-setup" element={<UsernameSetupPage />} />

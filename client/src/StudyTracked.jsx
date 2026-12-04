@@ -35,7 +35,6 @@ export const MINIGAME_LABELS = {
   vitamin_vault: 'Vitamin Vault',
   pathway_navigator: 'Pathway Navigator',
   onco_atlas: 'Onco Atlas',
-  classic_patient: 'HY Bigotry',
   hy_diseases: 'HY Diseases',
   hy_pathology: 'HY Pathology',
   hy_pharmacology: 'HY Pharmacology',
