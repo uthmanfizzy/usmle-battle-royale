@@ -7,7 +7,7 @@ import SfxToggle from './SfxToggle';
 import './ClassicPatient.css';
 
 /**
- * Classic Patient — learn who walks in with what.
+ * HY Bigotry (was Classic Patient; part of HY Fun) — learn who walks in with what.
  *
  * Every vignette opens with the patient: age, sex, ancestry, where they live
  * or have been, what they do. Those words shift the odds on purpose, and this
@@ -225,7 +225,7 @@ export default function ClassicPatient({ onExit }) {
     <div className="cp" ref={rootRef}>
       <div className="cp-top">
         <button type="button" className="cp-back" onClick={phase === 'run' || phase === 'atlas' ? () => setPhase('intro') : onExit}>
-          {phase === 'run' ? '← Quit run' : phase === 'atlas' ? '← Back' : '← Minigames'}
+          {phase === 'run' ? '← Quit run' : phase === 'atlas' ? '← Back' : '← HY Fun'}
         </button>
         <div className="cp-hud">
           {phase === 'run' && (
@@ -243,7 +243,7 @@ export default function ClassicPatient({ onExit }) {
         <section className="cp-intro">
           <div>
             <p className="cp-kicker">Epidemiology · Pattern recognition</p>
-            <h1 className="cp-title">Classic Patient</h1>
+            <h1 className="cp-title">HY Bigotry</h1>
             <p className="cp-lede">
               Every vignette tells you <em>who</em> walks in before it tells you what is wrong — a
               35-year-old African American woman, an Ashkenazi Jewish infant, a man back from

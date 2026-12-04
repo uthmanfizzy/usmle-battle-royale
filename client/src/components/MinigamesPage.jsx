@@ -216,18 +216,6 @@ const MINIGAMES = [
     drills: 'Normal ranges off the NBME sheet',
   },
   {
-    id: 'classic-patient',
-    name: 'Classic Patient',
-    subject: 'Epidemiology',
-    icon: '🌍',
-    accent: '214, 170, 110',         // epidemiology sand
-    route: '/classic-patient',
-    blurb: 'A patient walks in — age, sex, ancestry, where they live, what '
-         + 'they do — and you name the classic diagnosis. Or see the disease '
-         + 'and pick its patient: sarcoid, Tay-Sachs, valley fever and 100 more.',
-    drills: 'Who gets what, and where',
-  },
-  {
     id: 'microbiology',
     name: 'Microbiology',
     subject: 'Microbiology',
@@ -296,9 +284,6 @@ const FOLDERS = [
   { id: 'biostats', name: 'Biostatistics', icon: '📊', accent: '255, 205, 90',
     blurb: 'Tables, tests and study design.',
     games: ['biostats-lab'] },
-  { id: 'epi', name: 'Epidemiology', icon: '🌍', accent: '214, 170, 110',
-    blurb: 'Who gets what, and where.',
-    games: ['classic-patient'] },
   { id: 'labs', name: 'Clinical Labs', icon: '🧪', accent: '46, 196, 150',
     blurb: 'Normal ranges from memory.',
     games: ['lab-values'] },

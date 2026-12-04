@@ -254,7 +254,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/clot-cascade" element={<RouteErrorBoundary name="ClotCascade"><StudyTracked mode="clot_cascade"><ClotCascade onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
                 <Route path="/vitamin-vault" element={<RouteErrorBoundary name="VitaminVault"><StudyTracked mode="vitamin_vault"><VitaminVault onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
                 <Route path="/onco-atlas" element={<RouteErrorBoundary name="OncoAtlas"><StudyTracked mode="onco_atlas"><OncoAtlas onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
-                <Route path="/classic-patient" element={<RouteErrorBoundary name="ClassicPatient"><StudyTracked mode="classic_patient"><ClassicPatient onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
+                <Route path="/hy-bigotry" element={<RouteErrorBoundary name="HyBigotry"><StudyTracked mode="classic_patient"><ClassicPatient onExit={() => { window.location.href = '/hy-fun'; }} /></StudyTracked></RouteErrorBoundary>} />
+                {/* Old address (it was a minigame called Classic Patient). */}
+                <Route path="/classic-patient" element={<Navigate to="/hy-bigotry" replace />} />
                 <Route path="/username-setup" element={<UsernameSetupPage />} />
                 <Route path="/*"              element={<App />} />
               </Routes>

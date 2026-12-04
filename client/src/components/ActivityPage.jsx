@@ -78,7 +78,7 @@ const MODE_META = {
   vitamin_vault:          { icon: '🍊', label: 'Vitamin Vault'     },
   pathway_navigator:      { icon: '🧭', label: 'Pathway Navigator' },
   onco_atlas:             { icon: '🎗️', label: 'Onco Atlas'        },
-  classic_patient:        { icon: '🌍', label: 'Classic Patient'   },
+  classic_patient:        { icon: '🌍', label: 'HY Bigotry'        },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

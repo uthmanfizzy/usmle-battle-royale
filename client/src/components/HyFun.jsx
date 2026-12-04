@@ -37,6 +37,10 @@ const TILES = [
     id: 'pharm', href: '/hy-pharmacology', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
     sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry is open.',
   },
+  {
+    id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
+    sub: 'Who walks in with what: age, sex, ancestry, place and job point to the classic diagnosis. Sarcoid, Tay-Sachs, valley fever and 100 more.',
+  },
 ];
 
 export default function HyFun({ onExit }) {
