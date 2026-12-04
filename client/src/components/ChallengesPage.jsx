@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PLANNER_MODES, modeInfo } from '../planner/plan';
 import {
   KINDS, kindInfo, challengeStatus, STATUS_LABEL, fmtAmount, useChallenges,
-  addDays, daysBetween, parseDay, today, newId,
+  addDays, daysBetween, parseDay, today, newId, isTime, fmtTime,
 } from '../challenges/challenges';
 import './ChallengesPage.css';
 
@@ -19,6 +19,8 @@ const LENGTHS = [7, 14, 30, 60, 90];
 
 const fmtDate = (s) => parseDay(s).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const fmtDateLong = (s) => parseDay(s).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+/** "Fri, 5 Dec 2026" or "Fri, 5 Dec 2026 at 1:00 PM" when a start time is set. */
+const fmtStart = (c) => fmtDateLong(c.start) + (isTime(c.startTime) ? ` at ${fmtTime(c.startTime)}` : '');
 
 function scopeOf(c, targets) {
   if (c.kind === 'cover') {
@@ -53,7 +55,7 @@ const PRESETS = [
   { label: 'Study 25 of the next 30 days', v: { kind: 'days', scope: '_all', target: 25, days: 30 } },
 ];
 
-const BLANK = { kind: 'cover', scope: 'inner_circle', target: '', days: 30, start: '', title: '', countPrior: false };
+const BLANK = { kind: 'cover', scope: 'inner_circle', target: '', days: 30, start: '', startTime: '', title: '', countPrior: false };
 
 function NewChallenge({ targets, onAdd, onCancel }) {
   const [f, setF] = useState(() => ({ ...BLANK, start: today() }));
@@ -79,6 +81,7 @@ function NewChallenge({ targets, onAdd, onCancel }) {
     : Math.round(rawTarget);
   let problem = '';
   if (!f.start) problem = 'Pick a start date.';
+  else if (f.startTime && !isTime(f.startTime)) problem = 'Pick a start time, or clear it.';
   else if (f.kind === 'cover' && !cover) problem = 'Pick a question bank.';
   else if (f.kind !== 'cover' && !(target > 0)) problem = f.kind === 'minutes' ? 'How many hours?' : f.kind === 'days' ? 'On how many days?' : 'How many questions?';
   else if (f.kind === 'days' && target > days) problem = `Only ${days} days in the challenge.`;
@@ -91,7 +94,7 @@ function NewChallenge({ targets, onAdd, onCancel }) {
     if (problem) return;
     onAdd({
       id: newId(), title: f.title.trim(), kind: f.kind, scope: f.scope, target,
-      start: f.start, end, countPrior: f.kind === 'cover' && f.countPrior, created: new Date().toISOString(),
+      start: f.start, startTime: isTime(f.startTime) ? f.startTime : '', end, countPrior: f.kind === 'cover' && f.countPrior, created: new Date().toISOString(),
     });
   };
 
@@ -159,6 +162,14 @@ function NewChallenge({ targets, onAdd, onCancel }) {
           <input type="date" value={f.start} onChange={e => set({ start: e.target.value })} />
         </label>
 
+        <label className="pc-field">
+          <span>Start time (optional)</span>
+          <span className="pc-time">
+            <input type="time" value={f.startTime} step="300" onChange={e => set({ startTime: e.target.value })} aria-label="Start time" />
+            {f.startTime && <button type="button" className="pc-link" onClick={() => set({ startTime: '' })}>Clear</button>}
+          </span>
+        </label>
+
         <div className="pc-field">
           <span>Length (days)</span>
           <div className="pc-length">
@@ -193,11 +204,12 @@ function NewChallenge({ targets, onAdd, onCancel }) {
       <p className="pc-form-sum">
         {problem ? <span className="pc-warn">{problem}</span> : (
           <>
-            {fmtDateLong(f.start)} → {fmtDateLong(end)} · {days} day{days === 1 ? '' : 's'}
+            {fmtStart(f)} → {fmtDateLong(end)} · {days} day{days === 1 ? '' : 's'}
             {perDay != null && <> · about <b>{f.kind === 'minutes' ? fmtAmount({ kind: 'minutes' }, perDay) : Math.ceil(perDay).toLocaleString() + ' Qs'}</b> a day</>}
           </>
         )}
       </p>
+      {isTime(f.startTime) && <p className="pc-hint">Only study from {fmtTime(f.startTime)} on {fmtDateLong(f.start)} onwards counts toward this challenge.</p>}
       {f.kind === 'cover' && <p className="pc-hint">A question counts once you've answered and rated it in the bank, so rate each one as you go.</p>}
 
       <div className="pc-form-actions">
@@ -231,7 +243,7 @@ function ChallengeCard({ c, p, targets, onDelete }) {
 
   let line;
   if (st.status === 'done') line = '🎉 Challenge complete!';
-  else if (st.status === 'upcoming') line = `Starts ${fmtDateLong(c.start)}. About ${fmtAmount(c, c.target / st.span, { short: c.kind !== 'minutes' })}${unit} a day.`;
+  else if (st.status === 'upcoming') line = `Starts ${c.start === today() ? `today${isTime(c.startTime) ? ` at ${fmtTime(c.startTime)}` : ''}` : fmtStart(c)}. About ${fmtAmount(c, c.target / st.span, { short: c.kind !== 'minutes' })}${unit} a day.`;
   else if (st.status === 'missed') line = `Ended ${fmtDateLong(c.end)} with ${Math.round(st.pct)}% done.`;
   else if (c.kind === 'days') line = st.doneToday >= 1 ? 'Today counts ✓' : `Study today to count it. ${fmtAmount(c, st.left)} still to go in ${st.daysLeft} days.`;
   else {
@@ -247,7 +259,7 @@ function ChallengeCard({ c, p, targets, onDelete }) {
         <span className="pc-card-icon" aria-hidden="true">{s.icon}</span>
         <div className="pc-card-title">
           <h3>{c.title || autoTitle(c, targets)}</h3>
-          <p>{kindInfo(c.kind).label} · {s.label} · {fmtDate(c.start)} – {fmtDate(c.end)}</p>
+          <p>{kindInfo(c.kind).label} · {s.label} · {fmtDate(c.start)}{isTime(c.startTime) ? ` ${fmtTime(c.startTime)}` : ''} – {fmtDate(c.end)}</p>
         </div>
         <span className={`pc-status pc-status--${st.status}`}>{STATUS_LABEL[st.status]}</span>
       </header>
@@ -296,6 +308,13 @@ export default function ChallengesPage() {
   const ch = useChallenges();
   const [adding, setAdding] = useState(false);
   const [showPast, setShowPast] = useState(false);
+  // Re-check every minute so a challenge with a start time (e.g. 13:00) goes
+  // from "Starts soon" to active on its own.
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setTick(n => n + 1), 60000);
+    return () => clearInterval(t);
+  }, []);
 
   const groups = useMemo(() => {
     const withSt = ch.list.map(c => ({ c, st: challengeStatus(c, ch.progress[c.id]) }));
@@ -303,7 +322,7 @@ export default function ChallengesPage() {
     const upcoming = withSt.filter(x => x.st.status === 'upcoming').sort((a, b) => a.c.start.localeCompare(b.c.start));
     const past = withSt.filter(x => x.st.status === 'done' || x.st.status === 'missed').sort((a, b) => b.c.end.localeCompare(a.c.end));
     return { active, upcoming, past };
-  }, [ch.list, ch.progress]);
+  }, [ch.list, ch.progress, tick]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const add = (c) => { ch.save([...ch.list, c], { refresh: true }); setAdding(false); };
   const del = (id) => ch.save(ch.list.filter(c => c.id !== id));

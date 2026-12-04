@@ -21,7 +21,9 @@
  *
  * Challenge shape (cleanChallenges):
  *   { id, title, kind, scope, target, start: 'YYYY-MM-DD', end: 'YYYY-MM-DD',
- *     countPrior, created }
+ *     startTime: 'HH:MM' | '', countPrior, created }
+ *   startTime: the player's local time on the start date when the challenge
+ *   begins; work before it does not count ('' = start of the day).
  *   scope: for 'cover' a key of coverTargets() ('inner_circle',
  *   'inner_circle:cardio', 'hy_diseases' …); otherwise an
  *   activity_sessions.game_mode or '_all'.
@@ -35,7 +37,9 @@ const MAX = 20;
 
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
   && !Number.isNaN(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
-const clampInt = (v, lo, hi) => {
+const isTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const timeMin = (s) => (isTime(s) ? Number(s.slice(0, 2)) * 60 + Number(s.slice(3)) : 0);
+const clampInt =(v, lo, hi) => {
   const n = Math.round(Number(v));
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
 };
@@ -84,6 +88,7 @@ function cleanChallenges(raw) {
       title: String(c.title || '').trim().slice(0, 80),
       kind, scope, target,
       start: c.start, end: c.end,
+      startTime: isTime(c.startTime) ? c.startTime : '',
       countPrior: kind === 'cover' && !!c.countPrior,
       created: typeof c.created === 'string' && !Number.isNaN(Date.parse(c.created)) ? new Date(c.created).toISOString() : new Date().toISOString(),
     };
@@ -132,6 +137,8 @@ async function progressFor(supabase, userId, challenges, tz) {
   const startMs = (d) => Date.parse(`${d}T00:00:00Z`) + tz * 60000;
   const now = Date.now();
   const dayOf = (t, start) => Math.floor((t - startMs(start)) / DAY_MS);
+  // The moment the challenge begins: its start date plus its start time.
+  const beginMs = (c) => startMs(c.start) + timeMin(c.startTime) * 60000;
 
   const sessionChs = challenges.filter(c => c.kind !== 'cover');
   const coverChs = challenges.filter(c => c.kind === 'cover');
@@ -147,7 +154,9 @@ async function progressFor(supabase, userId, challenges, tz) {
       const daily = Array(span).fill(0);
       for (const r of rows) {
         if (c.scope !== '_all' && r.game_mode !== c.scope) continue;
-        const d = dayOf(Date.parse(r.ended_at), c.start);
+        const t = Date.parse(r.ended_at);
+        if (t < beginMs(c)) continue;
+        const d = dayOf(t, c.start);
         if (d < 0 || d >= span) continue;
         if (c.kind === 'questions') daily[d] += Number(r.questions_answered) || 0;
         else if (c.kind === 'minutes') daily[d] += (Number(r.duration_seconds) || 0) / 60;
@@ -175,9 +184,10 @@ async function progressFor(supabase, userId, challenges, tz) {
     let prior = 0;
     for (const r of rows) {
       if (!t.ids.has(r.question_id)) continue;
-      const d = dayOf(Date.parse(r.updated_at), c.start);
-      if (d >= 0 && d < span) daily[d] += 1;
-      else if (d < 0 && c.countPrior) prior += 1;
+      const t = Date.parse(r.updated_at);
+      const d = dayOf(t, c.start);
+      if (t < beginMs(c)) { if (c.countPrior) prior += 1; }
+      else if (d < span) daily[d] += 1;
     }
     out[c.id] = summarise(daily, c, startMs, now, prior);
   }
