@@ -1135,6 +1135,11 @@ export default [
     },
     x: 'His kidneys are failing, so they cannot excrete phosphate or make calcitriol. High phosphate and low calcitriol lower calcium. The parathyroids respond by making more PTH, and years of high PTH cause bone pain.',
     hy: ['CKD mineral pattern: phosphate up, calcitriol down, PTH up, FGF23 up.', 'Calcium in CKD: low or low-normal.', 'Long-term result of high PTH: renal osteodystrophy and bone pain.', 'Treatment: phosphate binders, active vitamin D, cinacalcet.'],
+    more: [
+      { t: 'What the high phosphate triggers', b: '**Hyperphosphatemia lowers the free calcium** in the blood. It also stimulates **osteocytes and osteoclasts** to release **fibroblast growth factor 23** (FGF23). FGF23 is a circulating peptide that **reduces phosphate reabsorption in the proximal tubule**.' },
+      { t: 'Why calcitriol falls', b: 'Both **high phosphate** and **high FGF23** reduce calcitriol production. They do so by **blocking 1-alpha-hydroxylase** in the proximal tubule, the enzyme that activates vitamin D. Less calcitriol means **less calcium and phosphate absorbed from the gut**, which worsens the hypocalcemia. It does not meaningfully help the hyperphosphatemia, because in advanced CKD the **low GFR is the limiting factor** for phosphate excretion.' },
+      { t: 'Why parathyroid hormone rises', b: '**Low calcium** and **high phosphate** both **increase PTH secretion**. PTH stimulates osteoclasts and increases bone turnover. Long-term raised PTH is **secondary hyperparathyroidism**, which can eventually cause fragile bones and **osteitis fibrosa**. Patients develop **weakness, bone pain and fractures**.' },
+    ],
   },
   {
     id: 'uwc_np148', src: 'NP-148', chapter: 'uwc-np-ckd', tag: 'CKD acidosis',

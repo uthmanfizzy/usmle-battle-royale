@@ -1291,6 +1291,94 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
 }
 
 /**
+ * Deep dives (MW Concise): optional sections from the longer MW Original
+ * explanation, `c.more = [{ t: title, b: text with **bold** }]`. Each starts
+ * shut; opening one pauses the read clock until it is shut again. Each can be
+ * rated Weak / Okay / Strong, so a return visit shows what is unread,
+ * unrated, weak or strong. Kept in this browser (localStorage).
+ */
+const DEEP_KEY = 'mv_uwc_deep';
+const DEEP_RATES = [
+  { key: 'weak', label: 'Weak', icon: '🔴' },
+  { key: 'ok', label: 'Okay', icon: '🟡' },
+  { key: 'strong', label: 'Strong', icon: '🟢' },
+];
+const deepLines = (t) => String(t || '').split(/(?<=[A-Za-z0-9)%\]*][.!?])\s+(?=[A-Z0-9"(*])/).map(v => v.trim()).filter(Boolean);
+const deepSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function readDeep() {
+  try { return JSON.parse(localStorage.getItem(DEEP_KEY)) || {}; } catch { return {}; }
+}
+function Bold({ text }) {
+  return String(text).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p));
+}
+function DeepDives({ caseId, items, onOpenChange }) {
+  const [store, setStore] = useState(() => readDeep()[caseId] || {});
+  const [openSet, setOpenSet] = useState(() => new Set());
+  useEffect(() => { onOpenChange?.(openSet.size > 0); }, [openSet, onOpenChange]);
+  useEffect(() => () => onOpenChange?.(false), [onOpenChange]);
+  const save = (slug, patch) => {
+    setStore(prev => {
+      const next = { ...prev, [slug]: { ...prev[slug], ...patch } };
+      try { const all = readDeep(); all[caseId] = next; localStorage.setItem(DEEP_KEY, JSON.stringify(all)); } catch { /* storage full or off */ }
+      return next;
+    });
+  };
+  const toggle = (slug) => {
+    setOpenSet(prev => { const n = new Set(prev); if (n.has(slug)) n.delete(slug); else n.add(slug); return n; });
+    if (!store[slug]?.seen) save(slug, { seen: 1 });
+    S.flip();
+  };
+  const rate = (slug, r) => { save(slug, { seen: 1, r: store[slug]?.r === r ? null : r }); S.tap(); };
+  const slugs = items.map(it => deepSlug(it.t));
+  const count = (f) => slugs.filter(s => f(store[s] || {})).length;
+  const unread = count(v => !v.seen);
+  const unrated = count(v => v.seen && !v.r);
+  return (
+    <section className="uwc-exp-sec uwc-deep">
+      <h4>
+        <span aria-hidden="true">🔎</span> Deep dives · optional
+        <em className="uwc-deep-sum">
+          {unread > 0 && <i className="is-new">{unread} unread</i>}
+          {unrated > 0 && <i>{unrated} unrated</i>}
+          {DEEP_RATES.map(r => { const n = count(v => v.r === r.key); return n ? <i key={r.key} className={`is-${r.key}`}>{r.icon} {n} {r.label.toLowerCase()}</i> : null; })}
+        </em>
+      </h4>
+      <p className="uwc-deep-tip">More from the MW Original explanation. Opening one pauses the clock.</p>
+      <ul className="uwc-deep-list">
+        {items.map((it, i) => {
+          const slug = slugs[i];
+          const st = store[slug] || {};
+          const isOpen = openSet.has(slug);
+          return (
+            <li key={slug} className={`uwc-deep-item${isOpen ? ' is-open' : ''}${st.r ? ` is-${st.r}` : ''}`}>
+              <div className="uwc-deep-row">
+                <button type="button" className="uwc-deep-head" onClick={() => toggle(slug)} aria-expanded={isOpen}>
+                  <span className="uwc-deep-chev" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
+                  <b>{it.t}</b>
+                  {!st.seen && <small className="uwc-deep-new">new</small>}
+                </button>
+                <div className="uwc-deep-rate" role="group" aria-label={`Your confidence: ${it.t}`}>
+                  {DEEP_RATES.map(r => (
+                    <button key={r.key} type="button" className={`uwc-deep-chip is-${r.key}${st.r === r.key ? ' is-on' : ''}`} onClick={() => rate(slug, r.key)} title={r.label} aria-pressed={st.r === r.key}>
+                      <span aria-hidden="true">{r.icon}</span><span className="uwc-deep-chip-t">{r.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {isOpen && (
+                <ul className="uwc-exp-lines uwc-deep-body">
+                  {deepLines(it.b).map((l, j) => <li key={j}><Bold text={l} /></li>)}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+/**
  * The six self-ratings under an explanation. Picking one saves it and moves
  * on to the next question: the rating is the submit button.
  */
@@ -1496,6 +1584,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
   const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
+  const [deepOpen, setDeepOpen] = useState(false); // a deep-dive section is open: clock paused
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
   const showOrig = !!(bank.extras && c.src);
   // Flagged by an admin as better done as the MW Original question: a note in
@@ -1622,7 +1711,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // (HY Fun), it stops once answered and the explanation waits. Frozen while
   // paused, and while a clue or a choice pop-up is open.
   const live = useRef({});
-  live.current = { done, canRate, timeUp: () => setExpHidden(true), paused: paused || labsOpen || origOpen || hold, choose, advance, reading: open != null || why != null };
+  live.current = { done, canRate, timeUp: () => setExpHidden(true), paused: paused || labsOpen || origOpen || hold, choose, advance, reading: open != null || why != null || deepOpen };
   useEffect(() => {
     let last = performance.now();
     let shown = Math.ceil(remaining.current / 1000);
@@ -1860,7 +1949,11 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 pick={pick}
                 showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}
               />
-            ) : <>
+            ) : null}
+            {!expHidden && tools && Array.isArray(c.more) && c.more.length > 0 && (
+              <DeepDives key={c.id} caseId={c.id} items={c.more} onOpenChange={setDeepOpen} />
+            )}
+            {expHidden || tools ? null : <>
             <p className="hq-x">{q?.x || c.learn.plain}</p>
 
             <div className="hq-hy">
@@ -1888,7 +1981,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
 
             <button type="button" className="hq-next" onClick={advance}>
               <span>{index + 1 < total ? 'Submit · next question →' : 'Submit · see results ★'}</span>
-              <small className="hq-next-in">{READ ? (expHidden ? 'tap a rating above to save it and move on' : (open != null || why != null) ? 'paused while reading' : canRate ? `explanation hides in ${Math.ceil(left)}s · rate to move on` : `auto in ${Math.ceil(left)}s`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
+              <small className="hq-next-in">{READ ? (expHidden ? 'tap a rating above to save it and move on' : (open != null || why != null || deepOpen) ? 'paused while reading' : canRate ? `explanation hides in ${Math.ceil(left)}s · rate to move on` : `auto in ${Math.ceil(left)}s`) : canRate ? 'or tap a rating above to save it and move on' : 'take your time: it waits for you'}</small>
             </button>
           </section>
         )}
