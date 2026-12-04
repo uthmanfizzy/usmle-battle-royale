@@ -520,7 +520,7 @@ export function caseLabRows(c) {
 export function labsFor(id, c) {
   // MW Concise nephrology: the panel is the case's own table (taken from the
   // MW Original stem); the old invented panels are not used.
-  if (/^uwc_(np|pl|im|en|ca|ob)/.test(String(id))) return caseLabRows(c);
+  if (/^uwc_(np|pl|im|en|ca|ob|ho)/.test(String(id))) return caseLabRows(c);
   const list = LABS[id];
   if (!list) return null;
   return list.map(([name, value, flag, note]) => {
@@ -653,6 +653,40 @@ const EXTRA = {
   'Troponin I': { u: 'ng/mL', r: [null, 0.04], t: '< 0.04' },
   'BNP': { u: 'pg/mL', r: [null, 99], t: '< 100' },
   'Digoxin': { u: 'ng/mL', r: [0.5, 2.0] },
+  // Hematology & Oncology.
+  'MCHC': { u: 'g/dL', r: [31, 36] },
+  'RDW': { u: '%', r: [11.5, 14.5] },
+  'Haptoglobin': { u: 'mg/dL', r: [30, 200] },
+  'Indirect bilirubin': { u: 'mg/dL', r: [0.1, 0.8] },
+  'Direct bilirubin': { u: 'mg/dL', r: [0.0, 0.3] },
+  'Serum iron': { u: 'μg/dL', r: [50, 170] },
+  'TIBC': { u: 'μg/dL', r: [250, 400] },
+  'Vitamin B12': { u: 'pg/mL', r: [200, 800] },
+  'Folate': { u: 'ng/mL', r: [2.7, 17] },
+  'Methylmalonic acid': { u: 'μmol/L', r: [null, 0.4], t: '< 0.4' },
+  'D-dimer': { u: 'μg/mL', r: [null, 0.49], t: '< 0.5' },
+  'Neutrophils': { u: '% of WBC', r: [54, 62] },
+  'Lymphocytes': { u: '% of WBC', r: [25, 33] },
+  'Monocytes': { u: '% of WBC', r: [3, 7] },
+  'Basophils': { u: '% of WBC', r: [0, 0.75] },
+  'Absolute neutrophil count': { u: '/mm³', r: [1500, 8000] },
+  'Carboxyhemoglobin': { u: '%', r: [null, 2], t: '< 3 (non-smoker)' },
+  'Methemoglobin': { u: '%', r: [null, 1], t: '< 2' },
+  'Erythropoietin': { u: 'mU/mL', r: [4, 26] },
+  'Thrombin time': { u: 's', r: [14, 19] },
+  'Hemoglobin F': { u: '%', r: [null, 2], t: '< 2 (adult)' },
+  'Leukocyte alkaline phosphatase': { u: '', t: 'normal score' },
+  'Coombs test': { u: '', t: 'negative' },
+  'Mixing study': { u: '', t: 'corrects' },
+  'Ristocetin cofactor': { u: '', t: 'normal' },
+  'Factor VIII activity': { u: '%', r: [50, 150] },
+  'Serum protein electrophoresis': { u: '', t: 'no M spike' },
+  'Beta-2 microglobulin': { u: 'mg/L', r: [null, 2.5], t: '< 2.5' },
+  'AFP': { u: 'ng/mL', r: [null, 9], t: '< 10' },
+  'Peripheral smear': { u: '', t: 'normal cells' },
+  'Hematocrit (child)': { u: '%', r: [33, 42] },
+  'Platelets (newborn)': { u: '/mm³', r: [150000, 450000] },
+  'Hemoglobin (newborn)': { u: 'g/dL', r: [14, 24] },
 };
 const GROUPS = [
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
@@ -667,6 +701,7 @@ const GROUPS = [
   ['Lung & heart', ['Troponin I', 'BNP', 'Digoxin', 'Sweat chloride', 'Wedge pressure', 'Pulmonary artery pressure (mean)', 'Pleural triglycerides']],
   ['Urine', ['Urine sodium', 'FENa', 'Urine pH', 'Urine osmolality', 'Urine anion gap', 'Urine glucose', 'Urine calcium', 'Urine protein', 'Urine protein:creatinine', 'Urine albumin:creatinine',
     'Urine specific gravity', 'Urinalysis', 'Urine dipstick protein', 'Urine dipstick blood', 'Urine RBCs', 'Urine WBCs', 'Urine casts', 'Urine bacteria', 'Urine eosinophils', 'Urine cytology', 'Urine leukocyte esterase', 'Urine nitrites', 'Pleural fluid protein', 'Pleural fluid LDH', 'Urine potassium', 'Urine ammonium', 'Urine copper']],
+  ['Blood (more)', ['MCHC', 'RDW', 'Haptoglobin', 'Indirect bilirubin', 'Direct bilirubin', 'Serum iron', 'TIBC', 'Vitamin B12', 'Folate', 'Methylmalonic acid', 'D-dimer', 'Neutrophils', 'Lymphocytes', 'Monocytes', 'Basophils', 'Absolute neutrophil count', 'Carboxyhemoglobin', 'Methemoglobin', 'Erythropoietin', 'Thrombin time', 'Hemoglobin F', 'Leukocyte alkaline phosphatase', 'Coombs test', 'Mixing study', 'Ristocetin cofactor', 'Factor VIII activity', 'Serum protein electrophoresis', 'Beta-2 microglobulin', 'AFP', 'Peripheral smear', 'Hematocrit (child)', 'Platelets (newborn)', 'Hemoglobin (newborn)']],
   ['Other', ['Band neutrophils', 'Lipase', 'Lithium', 'eGFR', 'Iron studies', 'Bleeding time', 'Complement', 'ANA', 'Anti-PLA2R antibodies', 'Anti-tTG IgA', 'ADH (vasopressin)', 'RBC count (female)', 'CH50', 'Hemoglobin A2', 'Beta-hydroxybutyrate', 'Urine free cortisol', 'Vitamin D (25-OH)', 'Anti-TPO antibodies', 'Thyroglobulin', 'Growth hormone', 'Insulin', 'Cardiac output', 'Cardiac index', 'CVP', 'SVR', 'Mixed venous O2 saturation', 'Ejection fraction', 'QRS duration', 'QTc', 'INR', 'CK-MB', 'LV end-diastolic pressure', 'LV peak systolic pressure', 'Right atrial pressure', 'Pulmonary artery pressure (systolic)']],
 ];
 export const ALL_LABS = GROUPS.map(([group, names]) => ({
