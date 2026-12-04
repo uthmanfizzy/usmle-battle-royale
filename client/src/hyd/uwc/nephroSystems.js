@@ -31,9 +31,9 @@ export default [
     x: 'Squeezing the efferent arteriole is like pinching the exit of a hose. Pressure builds up inside the glomerulus, so more fluid is filtered (GFR up). But less blood gets through overall (RPF down). So the share of plasma filtered, the filtration fraction, goes up.',
     hy: ['Efferent constriction: GFR up, RPF down, filtration fraction up.', 'Afferent constriction: GFR down, RPF down, filtration fraction unchanged.', 'What constricts the efferent arteriole: angiotensin II.', 'What dilates the afferent arteriole: prostaglandins.'],
     more: [
-      { t: "What filtration fraction is", b: "The **filtration fraction** (FF) is the **share of the RPF** that is filtered from the glomerular capillaries into **Bowman's space**. The filtration fraction is expressed as a **percentage**. The filtration fraction equals the **glomerular filtration rate** (GFR) divided by the RPF. A **rise in GFR** or a **fall in RPF** therefore **raises the filtration fraction**." },
-      { t: "What sets the filtration rate", b: "The GFR depends on the **hydrostatic pressures** (fluid pressures) and **oncotic pressures** (protein pulling pressures) in the glomerular capillaries and in Bowman's space. **Kf** is the **filtration coefficient**. **PG** is the hydrostatic pressure in the glomerular capillaries. **PB** is the hydrostatic pressure in Bowman's space. **πG** is the oncotic pressure in the glomerular capillaries. **πB** is the oncotic pressure in Bowman's space. The GFR equals Kf multiplied by the result of PG minus PB, minus the result of πG minus πB. A **rise in PG** or a **rise in πB** **increases GFR**. A **rise in πG** or a **rise in PB** **decreases GFR**." },
-      { t: "Why efferent constriction does both", b: "Constricting the efferent arteriole **impedes blood flow out of the glomerulus**. The impeded outflow **lowers RPF**. Blood **backs up inside the glomerulus**, which **raises the glomerular capillary hydrostatic pressure**. The higher glomerular hydrostatic pressure **increases the filtration fraction**." },
+      { t: "What filtration fraction is", b: "**FF = GFR / RPF**. A **rise in GFR** or a **fall in RPF** raises FF." },
+      { t: "What sets the filtration rate", b: "GFR = Kf × [(PG - PB) - (πG - πB)]. **Raised PG or πB** increases GFR; **raised πG or PB** decreases it." },
+      { t: "Why efferent constriction does both", b: "**Efferent constriction**: RPF falls, **glomerular pressure rises** → GFR kept → **FF rises**." },
     ],
   },
   {
@@ -60,11 +60,11 @@ export default [
     x: 'Filtration fraction is the share of plasma reaching the glomerulus that gets filtered. Divide GFR by renal plasma flow: 100 divided by 500 is 0.2. So 20% is filtered, which is normal.',
     hy: ['Filtration fraction formula: GFR divided by RPF; normal about 20%.', 'Substance whose clearance equals GFR: inulin.', 'Substance whose clearance estimates RPF: PAH.', 'Renal blood flow from plasma flow: RPF divided by (1 minus haematocrit).'],
     more: [
-      { t: "What the filtration fraction is", b: "The **filtration fraction** (FF) is the share of plasma flowing through the glomeruli that is **filtered into Bowman space**. FF is the ratio of GFR to RPF: **FF = GFR ÷ RPF**." },
-      { t: "Why creatinine measures GFR", b: "**Inulin** or **creatinine** clearance measures GFR. Both are **freely filtered** at the glomerulus. Neither is reabsorbed or secreted much by the tubules. For inulin, the amount excreted equals the amount filtered." },
-      { t: "Why PAH measures RPF", b: "PAH clearance measures RPF. **Almost all PAH entering the kidneys is excreted** in the urine, **mostly by tubular secretion**. For PAH, the amount excreted is greater than the amount filtered." },
-      { t: "How clearance is calculated", b: "The clearance (C) of a substance equals its **urine concentration times the urine flow rate, divided by its plasma concentration**." },
-      { t: "Working the numbers", b: "Creatinine clearance = (110 mg/dL × 1 mL/min) ÷ 1.1 mg/dL = **100 mL/min**. PAH clearance = (100 mg/mL × 1 mL/min) ÷ 0.2 mg/mL = **500 mL/min**. FF = 100 ÷ 500 = 0.2, or **20%**. A filtration fraction of 20% is **typical of a healthy person**." },
+      { t: "What the filtration fraction is", b: "**FF = GFR / RPF**: the share of glomerular plasma filtered into Bowman space." },
+      { t: "Why creatinine measures GFR", b: "**Inulin or creatinine clearance = GFR**: freely filtered, barely reabsorbed or secreted." },
+      { t: "Why PAH measures RPF", b: "**PAH clearance = RPF**: almost all PAH is excreted, mostly by **tubular secretion**." },
+      { t: "How clearance is calculated", b: "**Clearance = (urine conc × urine flow) / plasma conc**." },
+      { t: "Working the numbers", b: "Creatinine clearance **100 mL/min**, PAH clearance **500 mL/min** → FF = **20%**, which is **normal**." },
     ],
   },
   {
@@ -95,9 +95,9 @@ export default [
     x: 'Creatinine is filtered, and a little extra is secreted into the tubule. So more creatinine ends up in the urine than filtration alone would put there. That makes creatinine clearance read 10 to 20% higher than the true GFR.',
     hy: ['Clearance above GFR means: the substance is also secreted.', 'Clearance below GFR means: the substance is reabsorbed.', 'Drugs that raise creatinine without harming GFR: trimethoprim and cimetidine, which block its secretion.', 'Clearance formula: urine concentration times urine flow, divided by plasma concentration.'],
     more: [
-      { t: "What the GFR measures", b: "The **glomerular filtration rate** (GFR) reflects the kidney's filtering function. The GFR is the **sum of the filtration rates of all the nephrons**. A normal GFR is **120 to 130 mL/min per 1.73 m2** of body surface area. The GFR varies considerably with **age, sex and body build**. The GFR falls in **chronic kidney disease**, from **loss of working nephrons**. The GFR also falls in **acute kidney injury**, for example from **reduced kidney blood flow**." },
-      { t: "Why the GFR is rarely measured directly", b: "The GFR can be measured directly with an **ideal filtration marker**. An ideal marker is **freely filtered** and is **not metabolized, secreted or reabsorbed** by the tubules. Direct measurement is **time consuming** and **invasive** and needs **multiple blood samples**. **Inulin**, the marker once used for direct measurement, is **no longer available in the United States**." },
-      { t: "Why creatinine clearance overestimates the GFR", b: "Kidney function is therefore usually estimated with **creatinine**. Creatinine is a **waste product** from the breakdown of **creatine in muscle**. Muscle releases creatinine at a **fairly constant rate**, and the kidney **does not metabolize or reabsorb** it. Besides being filtered, however, part of the creatinine is **actively secreted by the proximal tubules**. The secreted creatinine adds to what appears in the urine. Uncorrected creatinine clearance therefore **overestimates the GFR by about 10 to 20%**. Creatinine clearance is also less reliable with **low muscle mass**, as in **malnutrition** or **leg amputation**. Creatinine clearance is also less reliable with **very high or very low protein intake**." },
+      { t: "What the GFR measures", b: "Normal GFR is **120-130 mL/min/1.73 m2**. It falls in **CKD** (lost nephrons) and **AKI** (eg low renal blood flow)." },
+      { t: "Why the GFR is rarely measured directly", b: "Direct GFR needs an **ideal marker** (freely filtered, not secreted or reabsorbed) such as **inulin**; it is slow and invasive, so rarely done." },
+      { t: "Why creatinine clearance overestimates the GFR", b: "Creatinine is **partly secreted by the proximal tubule**, so creatinine clearance **overestimates GFR by 10-20%**. Less reliable with **low muscle mass** or extreme protein intake." },
     ],
   },
   {
@@ -124,9 +124,9 @@ export default [
     x: 'Muscle makes creatinine at a steady rate. A muscular person makes more, so the same blood creatinine means their kidneys are clearing more. The GFR equation assumes average muscle, so it misjudges people with more or less muscle.',
     hy: ['What sets creatinine production: muscle mass.', 'Who can hide a low GFR behind a normal creatinine: older, frail or amputee patients.', 'Alternative marker less affected by muscle: cystatin C.', 'Why the eGFR equation includes age and sex: as stand-ins for muscle mass.'],
     more: [
-      { t: "Why muscle mass matters", b: "Most creatinine comes from **muscle metabolism**. Differences in **skeletal muscle mass** therefore change **how much creatinine is made**. Muscle mass is **higher in body builders**. Muscle mass is **lower in elderly patients** and in people with **amputations**." },
-      { t: "Why diet matters", b: "Diet can **raise** creatinine, as with **creatine supplements** or a **high meat diet**. Diet can also **lower** creatinine, as with a **low protein vegetarian diet**. People with **low muscle mass** or **low meat intake** can have a **much lower GFR** for any given creatinine level." },
-      { t: "Another source of error", b: "The **proximal tubule actively secretes** some creatinine. If uncorrected, the secretion makes the GFR estimate **slightly too high**, by about **10 to 20%**." },
+      { t: "Why muscle mass matters", b: "Creatinine comes from **muscle**: high in **bodybuilders**, low in the **elderly** and **amputees**." },
+      { t: "Why diet matters", b: "**Creatine supplements** and **high meat diets** raise creatinine; **low protein vegetarian diets** lower it, so GFR can be **lower than it looks**." },
+      { t: "Another source of error", b: "Tubular **creatinine secretion** makes GFR estimates **10-20% too high**." },
     ],
   },
   {
@@ -155,9 +155,9 @@ export default [
     x: 'In pregnancy, blood volume rises and hormones relax the renal vessels. Blood flow to the kidney and GFR both rise by about half. With more creatinine filtered, blood creatinine falls, and renally cleared drugs like lamotrigine are cleared faster.',
     hy: ['GFR in pregnancy: rises by about 50%.', 'Normal creatinine in pregnancy: about 0.4 to 0.8, so 1.0 can be abnormal.', 'Why glucose can appear in the urine: filtered glucose exceeds what the tubule can reabsorb.', 'Why the right ureter dilates: progesterone relaxes it and the uterus presses on it.'],
     more: [
-      { t: "Why vessels still dilate", b: "Despite the extra **sodium and water retention** and RAAS activity, pregnancy brings **widespread vasodilation** and **more compliant arteries**. The dilation is likely due to the hormone **relaxin**, which dilates arterioles. The dilation is also likely due to **reduced sensitivity to angiotensin II and norepinephrine**." },
-      { t: "What happens to the kidney", b: "**Higher blood volume** and **higher cardiac output** change kidney blood flow. **Renal plasma flow increases** and **peaks at about 12 weeks**. The **GFR increases**, driven mainly by the higher renal plasma flow. Later in pregnancy, **serum albumin falls** from dilution. Lower albumin **lowers plasma oncotic pressure**, which **promotes filtration further**." },
-      { t: "What happens to creatinine", b: "The changes **increase creatinine clearance**. Higher clearance **lowers serum creatinine**, on average by about **0.4 mg/dL**. A creatinine of **1.0 mg/dL**, normal outside pregnancy, therefore reflects **significant kidney dysfunction** in a pregnant woman. Even a **small rise in creatinine** in pregnancy reflects a **marked loss of kidney function**." },
+      { t: "Why vessels still dilate", b: "Pregnancy brings **vasodilation** despite RAAS activation, from **relaxin** and **reduced sensitivity to angiotensin II**." },
+      { t: "What happens to the kidney", b: "**RPF rises** (peaks about **12 weeks**) → **GFR rises**. Later, **low albumin** lowers oncotic pressure and boosts filtration further." },
+      { t: "What happens to creatinine", b: "Serum creatinine falls by about **0.4 mg/dL**, so a creatinine of **1.0 in pregnancy** means **significant kidney dysfunction**." },
     ],
   },
   {
@@ -184,7 +184,7 @@ export default [
     x: 'Nothing is excreted at first, so the substance is fully reabsorbed. Once the filtered load passes 100 mg/min, every extra milligram spills into the urine. That means the carriers are saturated, which is how the kidney handles glucose.',
     hy: ['Blood glucose at which glucose starts to spill: about 200 mg/dL.', 'Transport maximum for glucose: about 375 mg/min.', 'Carrier that takes most filtered glucose: SGLT2 in the early proximal tubule.', 'Splay: some nephrons saturate early, so glucose appears before the full maximum.'],
     more: [
-      { t: "How glucose fits", b: "Glucose is filtered at the glomerulus. At normal blood levels, glucose is **completely reabsorbed in the proximal tubule**, because the filtered load is below the Tmax. Once glucose reaches its Tmax, the **excess filtered glucose passes through the tubules unabsorbed** and appears in the urine. The blood glucose level at which glucose first appears in urine (**glucosuria**) is called the **threshold of glucose** and is about **200 mg/dL**." },
+      { t: "How glucose fits", b: "Glucose is fully reabsorbed in the **proximal tubule** until **Tmax**; above it, glucose spills into urine. **Threshold about 200 mg/dL**." },
     ],
   },
   {
@@ -211,10 +211,10 @@ export default [
     x: 'Excretion is filtration plus secretion minus reabsorption. Drug Y lowers excretion without changing GFR, so it must block secretion. Probenecid works the same way: it competes with penicillin for the proximal tubule\'s organic anion transporter.',
     hy: ['Excretion formula: filtered plus secreted minus reabsorbed.', 'Transporter probenecid blocks: the organic anion transporter in the proximal tubule.', 'Use of probenecid with penicillin: keeps penicillin levels high.', 'Use of probenecid in gout: blocks urate reabsorption, so more is excreted.'],
     more: [
-      { t: "Working through the numbers", b: "The **filtered load** is the amount of drug the glomeruli filter each minute. The filtered load equals the filtration rate times the plasma level, so 100 mL/min times 0.5 mg/mL gives **50 mg/min**. Drug X alone was excreted at **75 mg/min**, which is more than the filtered load. The extra **25 mg/min** must therefore have been added by **tubular secretion**. With drug Y, excretion fell to **50 mg/min**, the same as the filtered load. The fall of 25 mg/min matches the amount that secretion had been adding." },
-      { t: "When filtration falls", b: "**Kidney disease**, such as chronic kidney disease from diabetes, reduces drug filtration. **Reduced renal blood flow** also reduces drug filtration. Examples are blood vessel narrowing caused by **NSAIDs** and **volume contraction**. **Plasma proteins** are not filtered at the glomerulus. Drugs that are **highly bound to plasma proteins** are therefore poorly filtered." },
-      { t: "When secretion falls", b: "Active secretion of drugs depends on **transporters**, such as the **organic anion transporter** and the **organic cation transporter**. Two drugs with **overlapping transporter specificity** can compete for a transporter or block it. Drug Y most likely shares transporter specificity with drug X. The shared transporter lets drug Y **limit or block the secretion** of drug X." },
-      { t: "When reabsorption rises", b: "Only the **ionized** (charged) form of a drug dissolves in water. The **nonionized** form dissolves in fat. The nonionized form can **pass back across the tubule wall** into the plasma. Changing the **urine pH** therefore changes drug excretion. **Acidifying the urine** increases reabsorption of **acidic drugs**, because more of an acidic drug stays in the nonionized form." },
+      { t: "Working through the numbers", b: "Filtered load = GFR × plasma conc = **50 mg/min**. Excretion of **75** means **25 mg/min secreted**; drug Y cut it to 50 by **blocking secretion**." },
+      { t: "When filtration falls", b: "Less filtration with **kidney disease**, **low renal blood flow** (NSAIDs, volume contraction) and **high plasma protein binding**." },
+      { t: "When secretion falls", b: "Secretion uses **organic anion and cation transporters**; drugs sharing a transporter **compete**, so one blocks the other." },
+      { t: "When reabsorption rises", b: "Only the **nonionized** form is **reabsorbed**. **Acidic urine** traps less of an **acidic drug** in ionized form → **more reabsorbed**." },
     ],
   },
   {
@@ -242,8 +242,8 @@ export default [
     x: 'He has fluid on the lungs and needs a strong diuretic, so he got furosemide. It blocks the Na-K-2Cl pump in the thick ascending limb. That segment handles about a quarter of filtered salt, so blocking it causes a big diuresis.',
     hy: ['Transporter loop diuretics block: NKCC2 in the thick ascending limb.', 'Effect on urine calcium: increases it.', 'Side effects: low potassium, metabolic alkalosis, hearing damage, gout.', 'Loop diuretic without a sulfa group: ethacrynic acid.'],
     more: [
-      { t: "How loop diuretics work", b: "Loop diuretics include **furosemide, torsemide and bumetanide**. Loop diuretics **block the Na/K/2Cl symporter** on the apical membrane of **thick ascending limb** cells. Blocking the symporter stops **sodium and chloride reabsorption** from the tubular fluid. Without that reabsorption, the **medullary concentration gradient falls**. A weaker gradient **impairs urine concentration**. The kidney therefore **excretes more sodium, chloride and water**. Loop diuretics are the **most potent diuretics** and are **first line** for **rapid symptom relief** in acute decompensated heart failure." },
-      { t: "Side effects", b: "Loop diuretics can cause **electrolyte problems**, such as **hypokalemia** and **hypomagnesemia**. Loop diuretics can also cause **ototoxicity**." },
+      { t: "How loop diuretics work", b: "Loops (**furosemide, torsemide, bumetanide**) block **Na-K-2Cl** in the **TAL** → lose the **medullary gradient** → most potent diuresis; **first line in acute heart failure**." },
+      { t: "Side effects", b: "Side effects: **hypokalemia**, **hypomagnesemia**, **ototoxicity**." },
     ],
   },
   {
@@ -276,12 +276,12 @@ export default [
     x: 'Thiazides block salt reabsorption in the distal tubule, which is where urine is diluted. So she cannot get rid of free water, and sodium falls. They also make the tubule reabsorb more calcium, so calcium rises, while potassium is lost and an alkalosis develops.',
     hy: ['Transporter thiazides block: NCC in the early distal tubule.', 'Effect on urine calcium: decreases it, so blood calcium can rise.', 'Why thiazides cause low sodium more than loops: they impair urine dilution.', 'Metabolic side effects: high glucose, lipids and uric acid.'],
     more: [
-      { t: "How strong the two main diuretics are", b: "**Loop diuretics** are the most potent diuretics. **Thiazide diuretics** come next." },
-      { t: "First step: salt and water loss", b: "Both loop and thiazide diuretics first cause **natriuresis**, meaning sodium loss in the urine. Continued sodium loss leads to significant **volume depletion**. The shrunken volume lowers the **pressure that drives filtration in the glomeruli**. Lower filtration pressure works against the diuretic effect." },
-      { t: "Second step: aldosterone switches on", b: "Lower filtration pressure also means **less sodium reaches the distal tubule**. The **macula densa**, a sodium sensing group of cells in the distal tubule, detects the drop. The macula densa switches on the **renin angiotensin aldosterone system**. **Aldosterone** acts on the collecting tubule to increase sodium reabsorption. In exchange, aldosterone drives **potassium and hydrogen loss** into the urine. Loop and thiazide diuretics therefore cause **hypokalemia** and **metabolic alkalosis** secondary to **volume contraction**." },
-      { t: "Why a thiazide lowers sodium more", b: "Loop diuretics block solute reabsorption in the **thick ascending limb** of the loop of Henle. The thick ascending limb is critical for keeping up the **corticomedullary concentration gradient**, the rising saltiness of kidney tissue from the outer cortex down to the inner medulla. Without the gradient, a person on a loop diuretic **cannot fully concentrate urine** and loses large amounts of both salt and water. A person taking a thiazide keeps a **normal concentration gradient**. When **vasopressin** (antidiuretic hormone) rises, the person on a thiazide can still **retain free water**. The retained free water dilutes the blood sodium, so **hyponatremia** is more likely with thiazides." },
-      { t: "Why a thiazide raises calcium", b: "Thiazides increase calcium reabsorption in both the **proximal and distal tubules**. The extra reabsorbed calcium raises blood calcium, causing **hypercalcemia**." },
-      { t: "Where each drug works", b: "Loop diuretics, including furosemide, torsemide, bumetanide and ethacrynic acid, block the **sodium potassium chloride cotransporter** in the thick ascending limb. Loop diuretics are used for **fluid overload** states such as congestive heart failure. Thiazide diuretics, including hydrochlorothiazide, chlorthalidone, indapamide and metolazone, block the **sodium chloride cotransporter** in the early distal convoluted tubule. Thiazides are used for **high blood pressure** and to **prevent calcium kidney stones**." },
+      { t: "How strong the two main diuretics are", b: "Potency: **loops** first, **thiazides** second." },
+      { t: "First step: salt and water loss", b: "Both cause **natriuresis** → **volume depletion** → lower filtration pressure." },
+      { t: "Second step: aldosterone switches on", b: "Less Na at the **macula densa** → **RAAS** → **aldosterone** → **hypokalemia** and **contraction alkalosis**." },
+      { t: "Why a thiazide lowers sodium more", b: "Loops **destroy the medullary gradient**; thiazides keep it, so with ADH the patient still **retains free water** → **hyponatremia is more likely with thiazides**." },
+      { t: "Why a thiazide raises calcium", b: "Thiazides increase **proximal and distal calcium reabsorption** → **hypercalcemia**." },
+      { t: "Where each drug works", b: "**Loops**: Na-K-2Cl in the **TAL**, used for **fluid overload**. **Thiazides**: NaCl in the **early DCT**, used for **hypertension** and **calcium stones**." },
     ],
   },
   {
@@ -309,9 +309,9 @@ export default [
     x: 'He has acute angle-closure glaucoma and was given acetazolamide. It blocks carbonic anhydrase in the proximal tubule. Without it the tubule cannot reclaim filtered bicarbonate, so bicarbonate spills out and the urine turns alkaline.',
     hy: ['Site of acetazolamide: proximal tubule.', 'Acid-base effect: normal anion gap metabolic acidosis.', 'Uses: glaucoma, altitude sickness, idiopathic intracranial hypertension.', 'Stone risk: calcium phosphate, because the urine is alkaline.'],
     more: [
-      { t: "What is happening in the eye", b: "Sudden pain in one eye, a headache on the same side, nausea and halos around objects point to acute angle closure glaucoma. In acute angle closure glaucoma, the fluid in the front of the eye (**aqueous humor**) cannot drain properly. The trapped fluid raises the **pressure inside the eye (intraocular pressure)**. The eye makes aqueous humor with help from **carbonic anhydrase**. Carbonic anhydrase inhibitors such as acetazolamide cut aqueous humor production, so intraocular pressure falls **rapidly**." },
-      { t: "Why the urine changes", b: "Carbonic anhydrase is also present in the **proximal tubule** of the kidney. In the proximal tubule, carbonic anhydrase drives the reactions needed to pull filtered bicarbonate back into the blood. Acetazolamide blocks those reactions, so bicarbonate stays in the tubule and leaves in the urine. The lost bicarbonate carries water with it, producing a **mild diuresis** (extra urine flow). The urine now holds more bicarbonate, so **urine pH rises**. The blood has lost bicarbonate, so a **mild metabolic acidosis** (blood becoming slightly too acidic) follows." },
-      { t: "A practical use of the same effect", b: "Loop diuretics commonly cause **metabolic alkalosis**, blood that has become too alkaline. Acetazolamide is often given to offset the metabolic alkalosis caused by loop diuretics." },
+      { t: "What is happening in the eye", b: "**Acute angle closure glaucoma**: blocked aqueous drainage. **Acetazolamide** cuts aqueous production (**carbonic anhydrase**) → pressure falls fast." },
+      { t: "Why the urine changes", b: "In the **proximal tubule** it blocks **bicarbonate reabsorption** → **alkaline urine**, mild diuresis and **mild metabolic acidosis**." },
+      { t: "A practical use of the same effect", b: "Used to **offset loop diuretic metabolic alkalosis**." },
     ],
   },
   {
@@ -339,8 +339,8 @@ export default [
     x: 'Spironolactone blocks aldosterone in the collecting duct. Normally aldosterone makes principal cells reabsorb sodium and secrete potassium, and makes intercalated cells secrete acid. Blocking it reduces potassium and acid secretion, so potassium can rise.',
     hy: ['Main risk of spironolactone: high potassium.', 'Hormonal side effect: gynaecomastia (it blocks androgen receptors).', 'Alternative without gynaecomastia: eplerenone.', 'Why it is used in heart failure with low EF: it lowers mortality.'],
     more: [
-      { t: "What aldosterone does in the kidney", b: "Aldosterone acts mainly in the **collecting duct**. Aldosterone **increases the number of basolateral Na/K ATPase pumps** and **apical sodium channels** on the **principal cells**. More pumps and channels mean **more sodium and water reabsorption**. Aldosterone also promotes **potassium secretion** from the **principal cells** and **hydrogen ion secretion** from the **intercalated cells**." },
-      { t: "What blocking the receptor does", b: "**Aldosterone receptor antagonists**, such as **spironolactone** and **eplerenone**, **block these effects**. Blocking aldosterone **reduces sodium reabsorption** and **reduces potassium and hydrogen ion secretion** in the collecting duct. The benefits are **greater diuresis** and **lower blood pressure**. The adverse effects include **hyperkalemia**, **hyponatremia** and **metabolic acidosis**. Spironolactone also causes **gynecomastia**, because it **blocks the testosterone receptor** as well." },
+      { t: "What aldosterone does in the kidney", b: "Aldosterone acts on **collecting duct principal cells** (more **ENaC** and **Na-K ATPase**) → **Na reabsorbed**, **K+ secreted**; **intercalated cells** secrete **H+**." },
+      { t: "What blocking the receptor does", b: "**Spironolactone/eplerenone** → diuresis and lower BP, but **hyperkalemia**, **hyponatremia**, **metabolic acidosis**. Spironolactone also blocks androgen receptors → **gynecomastia**." },
     ],
   },
   {
@@ -368,9 +368,9 @@ export default [
     x: 'Ramipril blocks ACE, so angiotensin I cannot become angiotensin II. Less angiotensin II means less aldosterone. With that feedback gone, renin and angiotensin I rise. ACE also breaks down bradykinin, so bradykinin builds up.',
     hy: ['ACE inhibitor hormone pattern: renin up, angiotensin I up, angiotensin II down, aldosterone down.', 'Why ACE inhibitors cause cough and angioedema: bradykinin builds up.', 'Switch for ACE inhibitor cough: an ARB, which leaves bradykinin alone.', 'When ACE inhibitors are contraindicated: pregnancy, bilateral renal artery stenosis, hereditary angioedema.'],
     more: [
-      { t: "How the system holds itself in check", b: "Angiotensin II drives **two negative feedback loops**. In the **short loop**, raised angiotensin II stimulates angiotensin receptors on the **juxtaglomerular cells**, which **inhibits renin release**. In the **long loop**, the resulting **higher blood pressure and sodium levels** reduce renin release through the **intrarenal baroreceptors** and the **macula densa**." },
-      { t: "What the ACE inhibitor changes", b: "ACE inhibitors such as ramipril **block ACE**, so **less angiotensin I is converted into angiotensin II**. Lower angiotensin II **blocks arteriolar vasoconstriction** and **blocks aldosterone secretion**. Lower angiotensin II also **interrupts both negative feedback loops**, along with the lower blood pressure and sodium levels. With the brake off, RAAS is **activated** and **renin release rises**, which also **raises angiotensin I**." },
-      { t: "Why bradykinin rises", b: "ACE also **breaks down bradykinin**. Blocking ACE therefore **raises bradykinin levels**. The raised bradykinin is thought to cause the **characteristic cough** of ACE inhibitors." },
+      { t: "How the system holds itself in check", b: "Angiotensin II **inhibits renin** directly (**short loop**) and through **higher BP and sodium** (**long loop**)." },
+      { t: "What the ACE inhibitor changes", b: "ACE inhibitors cut angiotensin II → feedback lost → **renin and angiotensin I rise**; **angiotensin II and aldosterone fall**." },
+      { t: "Why bradykinin rises", b: "ACE also breaks down **bradykinin**; raised bradykinin causes the **ACE inhibitor cough**." },
     ],
   },
   {
@@ -398,10 +398,10 @@ export default [
     x: 'After the drug, glucose spills into the urine at much lower blood levels. That means proximal tubule reabsorption of glucose was blocked. Canagliflozin does exactly this: it blocks SGLT2.',
     hy: ['What SGLT2 inhibitors do to the glucose transport maximum: lower it.', 'Common side effects: genital yeast infections and UTIs.', 'Serious side effect: DKA with near-normal glucose (euglycaemic DKA).', 'Extra benefit: protect the kidneys and heart.'],
     more: [
-      { t: "How the kidney normally handles glucose", b: "Glucose is **freely filtered** at the glomerulus, the kidney's filter. The **proximal tubule** then quickly reabsorbs the filtered glucose. The proximal tubule uses an active carrier that moves sodium and glucose in together, called **SGLT2**. The glucose then leaves the tubule cell on its blood side through a second carrier, **GLUT2**. Normally, **nearly all** filtered glucose is reabsorbed." },
-      { t: "Why the curve flattens", b: "SGLT2 reabsorption is **saturable**, meaning the carriers can only move so much glucose. At high blood glucose, more glucose is filtered than the carriers can take back. The excess glucose passes out in the urine. The flat top of each curve shows this carrier limit." },
-      { t: "What the drug does", b: "SGLT2 inhibitors, such as **canagliflozin** and **dapagliflozin**, are diabetes medicines. SGLT2 inhibitors reduce sodium coupled glucose reabsorption in the proximal tubule. **More glucose is lost in the urine**, and **blood glucose falls**. The glucose in the urine pulls water with it (**osmotic diuresis**). The extra water loss **lowers blood pressure modestly**." },
-      { t: "Why hypoglycemia is rare", b: "As blood glucose falls, less glucose is filtered. The remaining carriers can then reabsorb nearly all of the smaller filtered load again. At normal blood glucose, the drug therefore lowers glucose very little. SGLT2 inhibitors carry a **low risk of drug induced hypoglycemia** (low blood glucose)." },
+      { t: "How the kidney normally handles glucose", b: "Filtered glucose is reabsorbed in the **proximal tubule** via **SGLT2** (apical) and **GLUT2** (basolateral)." },
+      { t: "Why the curve flattens", b: "SGLT2 is **saturable**; above its limit glucose **spills into urine** (the curve flattens)." },
+      { t: "What the drug does", b: "**Canagliflozin/dapagliflozin** → **glucosuria**, lower glucose, **osmotic diuresis** and a **small BP fall**." },
+      { t: "Why hypoglycemia is rare", b: "As glucose falls, the remaining carriers reabsorb it all, so **hypoglycemia is rare**." },
     ],
   },
 
@@ -433,8 +433,8 @@ export default [
     x: 'Failing kidneys cannot excrete phosphate, so phosphate builds up. They also cannot make active vitamin D (calcitriol). High phosphate and low calcitriol both lower calcium. Low calcium drives the parathyroids to pour out PTH.',
     hy: ['CKD mineral pattern: phosphate up, calcitriol down, calcium down, PTH up.', '25-OH vitamin D in CKD: usually normal, as it is made in the liver.', 'First hormone to rise in CKD: FGF23.', 'Treatment: phosphate binders, active vitamin D, cinacalcet.'],
     more: [
-      { t: "Why calcium falls", b: "High blood phosphate makes **bone release fibroblast growth factor 23** (FGF23). FGF23 **lowers production of calcitriol**, which is **1,25 dihydroxyvitamin D**. Less calcitriol means **less calcium absorbed from the gut**. Advanced CKD also leaves **too little working kidney tissue**. The kidney therefore **converts less 25 hydroxyvitamin D** into **1,25 dihydroxyvitamin D**, the **more active form**. The combined effects cause **hypocalcemia**." },
-      { t: "Why PTH rises", b: "The **low calcium** and the **high phosphate** together **stimulate PTH secretion**. The raised PTH is **secondary hyperparathyroidism**." },
+      { t: "Why calcium falls", b: "High phosphate → **FGF23** → **less calcitriol**; failing kidneys also make less **1,25-vitamin D** → **less gut calcium** → **hypocalcemia**." },
+      { t: "Why PTH rises", b: "**Low calcium + high phosphate** → **secondary hyperparathyroidism**." },
     ],
   },
   {
@@ -465,9 +465,9 @@ export default [
     x: 'As CKD starts, each remaining nephron has more phosphate to handle. Bone cells sense this and release FGF23. FGF23 makes the kidney excrete more phosphate, which keeps blood phosphate normal for a while.',
     hy: ['Where FGF23 comes from: osteocytes in bone.', 'Two actions of FGF23: more phosphate excretion, less calcitriol.', 'Co-receptor FGF23 needs in the kidney: klotho.', 'Link of very high FGF23: left ventricular hypertrophy and death in CKD.'],
     more: [
-      { t: "Why phosphate tends to rise in CKD", b: "The kidney clears phosphate by **filtering it at the glomerulus**. In CKD, filtration falls, so the kidney **excretes too little phosphate**. The retained phosphate raises serum phosphate (**hyperphosphatemia**)." },
-      { t: "Where FGF23 comes from", b: "FGF23 is made by **osteocytes**, cells buried in bone. High phosphate and high **1,25 dihydroxyvitamin D** both increase FGF23 production. FGF23 binds the **FGF23 receptor** together with a helper protein (coreceptor) called **Klotho**." },
-      { t: "How FGF23 lowers phosphate", b: "In the kidney, FGF23 **blocks 1 alpha hydroxylase**, the enzyme that converts 25 hydroxyvitamin D into **1,25 dihydroxyvitamin D**, the more active form. Less active vitamin D means **less phosphate absorbed from the gut** and **less phosphate reabsorbed by the kidney**. FGF23 also **reduces the sodium phosphate cotransporter IIa** in the kidney tubules, the carrier that pulls phosphate back into the blood. Fewer carriers mean still **less phosphate reabsorption**. The net effect is **more phosphate lost in urine and stool**." },
+      { t: "Why phosphate tends to rise in CKD", b: "Low GFR → **phosphate retained** → **hyperphosphatemia**." },
+      { t: "Where FGF23 comes from", b: "**FGF23** comes from **osteocytes**, driven by **high phosphate and calcitriol**; it needs the coreceptor **Klotho**." },
+      { t: "How FGF23 lowers phosphate", b: "FGF23 **blocks 1-alpha-hydroxylase** (less calcitriol) and **removes NaPi-IIa** from the proximal tubule → **more phosphate excreted**." },
     ],
   },
   {
@@ -499,9 +499,9 @@ export default [
     x: 'His failing kidneys cannot excrete phosphate. The high phosphate binds calcium and lowers active vitamin D, so blood calcium drops to 6. Low calcium makes nerves fire easily, so his hand spasms when the BP cuff is inflated.',
     hy: ['Trousseau sign: hand spasm with a BP cuff, from low calcium.', 'Chvostek sign: facial twitch on tapping the cheek, from low calcium.', 'Main treatment: phosphate binders such as sevelamer.', 'Danger of a high calcium-phosphate product: calcium deposits in vessels and soft tissue.'],
     more: [
-      { t: "How high phosphate lowers calcium directly", b: "Phosphate **binds free calcium**. The calcium phosphate then **precipitates in soft tissues**. Over the long term, the deposits cause **vascular calcification and stiffness**." },
-      { t: "How high phosphate lowers calcium indirectly", b: "High phosphate triggers **bone** to release **fibroblast growth factor 23** (FGF23). FGF23 lowers phosphate partly by **blocking 1 alpha hydroxylase** in the kidney. 1 alpha hydroxylase is the enzyme that makes **1,25 dihydroxyvitamin D**, also called **calcitriol**. Less calcitriol means **less calcium absorbed from the gut**. The **loss of working kidney tissue** in CKD **reduces calcitriol production even further**. The low calcium and high phosphate together **increase parathyroid hormone production**, which is called **secondary hyperparathyroidism**." },
-      { t: "How low calcium shows itself", b: "Low calcium changes **cell membrane potentials** and makes nerves and muscles **overexcitable**. Signs include **muscle cramps**. **Chvostek sign** is twitching of the facial muscles on the same side when the **facial nerve is tapped** just in front of the ear. **Trousseau sign** is **carpal spasm** brought on by inflating a **blood pressure cuff above systolic pressure for 3 minutes**. Other signs are **brisk reflexes**, a **prolonged QTc interval** and **seizures**." },
+      { t: "How high phosphate lowers calcium directly", b: "Phosphate **binds calcium** → **soft tissue and vascular calcification**." },
+      { t: "How high phosphate lowers calcium indirectly", b: "High phosphate → **FGF23** → **less calcitriol** (worse with lost kidney tissue) → **low calcium** → **secondary hyperparathyroidism**." },
+      { t: "How low calcium shows itself", b: "Hypocalcemia makes nerves **overexcitable**: **cramps**, **Chvostek** (facial twitch on tapping), **Trousseau** (carpal spasm with a BP cuff), brisk reflexes, **long QT**, **seizures**." },
     ],
   },
   {
@@ -532,9 +532,9 @@ export default [
     x: 'Advanced CKD keeps PTH very high. PTH drives bone turnover hard, so both osteoclasts and osteoblasts increase. Bone is eaten away under the periosteum and replaced by fibrous tissue and cysts: osteitis fibrosa cystica.',
     hy: ['X-ray sign of high PTH: bone resorption under the periosteum of the middle phalanges.', 'Skull X-ray in high PTH: salt-and-pepper appearance.', 'Brown tumours: clumps of osteoclasts, fibrous tissue and old blood.', 'CKD bone disease with low PTH: adynamic bone disease.'],
     more: [
-      { t: "The two bone cells PTH controls", b: "**Osteoblasts** are bone forming cells. Osteoblasts secrete **osteoid**, the organic framework laid down before bone is mineralized. Old osteoblasts become the **bone lining cells** on the bone surface. **Osteoclasts** are bone dissolving cells that **resorb bone**. PTH increases **bone formation** by stimulating osteoblasts to **mature and work harder**. PTH also increases **bone resorption**. PTH acts on osteoblasts, and the osteoblasts in turn **signal osteoclasts to form and become active**. The two effects normally balance to give **normal bone turnover**." },
-      { t: "Why PTH stays high in CKD", b: "In CKD, the kidney makes **less active vitamin D** and **excretes less phosphate**. Both changes **lower serum calcium**. Low calcium **triggers PTH secretion** to raise calcium. PTH pulls calcium out of bone, but the failing kidneys prevent calcium from fully normalizing. PTH therefore stays **chronically high**, because the rising calcium never switches it off (**loss of negative feedback**)." },
-      { t: "What chronic PTH does to bone", b: "Chronically high PTH **increases the activity of both osteoclasts and osteoblasts**. Osteoclast activity rises **more** than osteoblast activity, so **resorption exceeds formation**. The raised alkaline phosphatase reflects the high bone turnover. High turnover can lead to **osteitis fibrosa cystica**, a form of **renal osteodystrophy** (bone disease caused by kidney failure). In osteitis fibrosa cystica, **mineralized bone is replaced by fibrous tissue**, and the bone weakens." },
+      { t: "The two bone cells PTH controls", b: "PTH stimulates **osteoblasts**, which then **signal osteoclasts**, so it raises both **formation** and **resorption**." },
+      { t: "Why PTH stays high in CKD", b: "In CKD, **low calcitriol** and **high phosphate** keep calcium low, so PTH **never switches off**." },
+      { t: "What chronic PTH does to bone", b: "Resorption outpaces formation (**high alkaline phosphatase**) → **osteitis fibrosa cystica**, a **renal osteodystrophy**: bone replaced by **fibrous tissue**." },
     ],
   },
   {
@@ -563,12 +563,12 @@ export default [
     x: 'Beta-2 microglobulin is normally cleared by the kidney. Standard dialysis removes it poorly, so after years it builds up. It forms amyloid in joints and tendons, causing shoulder pain and carpal tunnel syndrome.',
     hy: ['Protein in dialysis amyloidosis: beta-2 microglobulin.', 'What beta-2 microglobulin is: the light chain of MHC class I.', 'Classic sites: carpal tunnel and shoulders.', 'What stops it progressing: a kidney transplant.'],
     more: [
-      { t: "What amyloidosis is", b: "Amyloidosis is a group of diseases that affect many organs, all caused by **misfolded proteins**. Proteins misfold because of **too much production**, **too little clearance**, **inherited mutations**, or **deposition with age**. The misfolded proteins change shape into flat folded sheets (**beta pleated sheets**). The sheets clump and link up into **amyloid fibrils**. The fibrils resist breakdown. The fibrils build up in the tissue outside cells and damage organs. Each starting protein forms its own kind of fibril, and each kind tends to settle in particular organs. Amyloid names start with \"A\" followed by a short name for the starting protein." },
-      { t: "Where beta 2 microglobulin comes from", b: "Beta 2 microglobulin is part of the **major histocompatibility complex class I** molecules found on every cell with a nucleus. Cells shed beta 2 microglobulin into the plasma all the time." },
-      { t: "Why the protein builds up in dialysis", b: "In end stage kidney failure, beta 2 microglobulin is **not cleared well, even with dialysis**. The retained protein is deposited in tissue as **beta 2 microglobulin amyloid**." },
-      { t: "Why bones and joints are hit", b: "Connective tissue parts, such as **glycosaminoglycans** and **type 1 collagen**, stabilize beta 2 microglobulin fibrils and stop them breaking apart. Dialysis related amyloidosis therefore mostly affects **bones and joints**." },
-      { t: "The typical features", b: "Amyloid infiltrates the rotator cuff, causing painful, enlarged shoulders (**scapulohumeral periarthritis**). Amyloid in the carpal tunnel squeezes the median nerve (**carpal tunnel syndrome**). The median nerve supplies feeling to the thumb, index and middle fingers. A branch of the median nerve also moves the thumb base muscles, so compression wastes those muscles (**thenar atrophy**). Amyloid in the flexor tendons causes **contractures** (**flexor tenosynovitis**). Amyloid in bone forms **bone cysts**, which can lead to **fractures**." },
-      { t: "Who gets it", b: "Dialysis related amyloidosis becomes **more common with age** and with **longer time on dialysis**. Better dialysis membranes clear beta 2 microglobulin more effectively, but dialysis related amyloidosis is **still common**." },
+      { t: "What amyloidosis is", b: "Amyloid = **misfolded proteins** forming **beta pleated sheets** → **extracellular fibrils** that damage organs." },
+      { t: "Where beta 2 microglobulin comes from", b: "**Beta-2 microglobulin** is part of **MHC class I** on every nucleated cell." },
+      { t: "Why the protein builds up in dialysis", b: "It is **poorly cleared even by dialysis**, so it deposits as **Abeta2M amyloid**." },
+      { t: "Why bones and joints are hit", b: "Glycosaminoglycans and **collagen** stabilize the fibrils, so it targets **bones and joints**." },
+      { t: "The typical features", b: "**Shoulder pain** (scapulohumeral periarthritis), **carpal tunnel syndrome** with **thenar atrophy**, **flexor tenosynovitis**, and **bone cysts** with fractures." },
+      { t: "Who gets it", b: "More common with **age** and **longer time on dialysis**." },
     ],
   },
   {
@@ -599,7 +599,7 @@ export default [
     x: 'EPO makes more red cells, which thickens the blood and raises vascular resistance. Blood pressure rises, often within weeks. Pushing haemoglobin too high also raises the risk of clots and stroke.',
     hy: ['Most common side effect of EPO therapy: worsening hypertension.', 'Haemoglobin target in CKD: about 10 to 11.5.', 'Main reason EPO fails: iron deficiency, so check iron first.', 'Cells that normally make EPO: peritubular interstitial cells of the kidney.'],
     more: [
-      { t: "Why the drug is used", b: "ESAs such as **erythropoietin** and **darbepoetin alfa** treat the **anemia of chronic kidney disease (CKD)**. Anemia of CKD usually develops once the **glomerular filtration rate** (the rate the kidneys filter blood) falls **below 30 mL/min**. Untreated anemia in CKD and dialysis patients can cause **heart dysfunction**, **fatigue**, **weakness** and possible **mental changes**, such as reduced thinking ability. ESAs can **substantially improve the anemia** and avoid the need for **blood transfusions**." },
+      { t: "Why the drug is used", b: "**EPO and darbepoetin** treat **anemia of CKD**, which appears once **GFR is below 30**. They improve fatigue and **avoid transfusions**." },
     ],
   },
 
@@ -630,9 +630,9 @@ export default [
     x: 'With both renal arteries narrowed, the kidneys rely on angiotensin II squeezing the efferent arteriole to keep filtering. Lisinopril removes angiotensin II, so the efferent arteriole relaxes. Glomerular pressure drops, and GFR and filtration fraction fall.',
     hy: ['Sharp creatinine rise on an ACE inhibitor suggests: bilateral renal artery stenosis.', 'Why one-sided stenosis is safer: the other kidney compensates.', 'When to recheck labs after starting an ACE inhibitor: creatinine and potassium in 1 to 2 weeks.', 'Is the drop reversible: yes, once the drug is stopped.'],
     more: [
-      { t: "How angiotensin II protects filtration", b: "Angiotensin II is a **powerful vasoconstrictor** that **raises systemic blood pressure**. Angiotensin II also **preferentially constricts the efferent arteriole**, the vessel leaving the glomerulus. Efferent constriction **raises the hydrostatic pressure inside the glomerulus**, which **keeps the GFR adequate**. At the same time, **prostaglandins dilate the afferent arteriole**, the vessel entering the glomerulus. The **filtration fraction** is the ratio of GFR to **renal plasma flow** (RPF), written as GFR divided by RPF. In stenosis, the GFR stays relatively preserved while RPF falls. The filtration fraction therefore **rises**." },
-      { t: "What lisinopril changes", b: "An ACE inhibitor such as lisinopril **lowers angiotensin II**. Lower angiotensin II **reduces systemic blood pressure**. Lower angiotensin II also **relatively dilates the efferent arteriole**. In bilateral stenosis, the lower systemic pressure is **no longer high enough to push blood past the narrowings**. **Renal blood flow therefore drops**. The dilated efferent arteriole **lowers the filtration pressure inside the glomerulus**. The lower pressure **reduces the GFR and the filtration fraction**. The fall in GFR is **acute kidney injury**." },
-      { t: "How large the risk is", b: "Most patients with bilateral stenosis **tolerate an ACE inhibitor** with only a **mild creatinine rise, under 30%**. **Stopping diuretics** reduces the risk. Volume depletion from diuretics makes the kidney **more dependent on efferent constriction** to maintain GFR." },
+      { t: "How angiotensin II protects filtration", b: "In stenosis, **angiotensin II constricts the efferent arteriole** to keep **GFR** up while RPF falls → **FF rises**. **Prostaglandins** dilate the afferent." },
+      { t: "What lisinopril changes", b: "ACE inhibitor in **bilateral RAS**: systemic BP falls and the **efferent dilates** → glomerular pressure collapses → **GFR falls** = **AKI**." },
+      { t: "How large the risk is", b: "Most tolerate it with a **creatinine rise under 30%**. **Stopping diuretics** lowers the risk." },
     ],
   },
   {
@@ -664,9 +664,9 @@ export default [
     x: 'Narrowed renal arteries mean the kidney senses low pressure. It releases renin, which raises angiotensin II and aldosterone. Aldosterone holds salt and loses potassium, so BP climbs and potassium falls.',
     hy: ['High renin and high aldosterone: renal artery stenosis, renin tumour, diuretics.', 'Low renin and high aldosterone: primary hyperaldosteronism (Conn).', 'Clues to renovascular hypertension: abdominal bruit, very high or resistant BP, flash pulmonary oedema.', 'Cause in older adults vs young women: atherosclerosis vs fibromuscular dysplasia.'],
     more: [
-      { t: "What causes renal artery stenosis", b: "Renal artery stenosis has several causes, such as **fibromuscular dysplasia** in young women. **More than 90%** of cases, however, come from **atherosclerotic narrowing** of the **proximal renal artery**. Atherosclerotic stenosis is most common in **older patients** with **other atherosclerotic disease**, such as the **carotid stenosis** this man had. Atherosclerotic stenosis is also common in patients with risk factors such as **diabetes, hyperlipidemia and smoking**." },
-      { t: "How the hormone cascade responds", b: "**Reduced perfusion of the renal artery activates RAAS**. The **juxtaglomerular cells** secrete more **renin**. Renin converts **angiotensinogen**, made by the liver, into **angiotensin I**. **Angiotensin converting enzyme** converts angiotensin I into **angiotensin II**. Angiotensin II is a **potent vasoconstrictor**. The vasoconstriction **raises peripheral resistance** and **systemic blood pressure**. Angiotensin II also **stimulates aldosterone secretion**." },
-      { t: "Why potassium falls", b: "Aldosterone **increases renal sodium reabsorption**. Aldosterone also **increases excretion of potassium and hydrogen ions**. The losses cause **relative hypokalemia** and **metabolic alkalosis**." },
+      { t: "What causes renal artery stenosis", b: "Over **90%** of renal artery stenosis is **atherosclerotic** (older, **carotid disease**, diabetes, smoking). **Fibromuscular dysplasia** is the cause in **young women**." },
+      { t: "How the hormone cascade responds", b: "Low renal perfusion → **renin** → **angiotensin II** (vasoconstriction, **hypertension**) and **aldosterone**." },
+      { t: "Why potassium falls", b: "Aldosterone → **hypokalemia** and **metabolic alkalosis**." },
     ],
   },
   {
@@ -698,9 +698,9 @@ export default [
     x: 'Both renin and aldosterone are high, so something is driving renin. In a young man with severe hypertension, a renin-making tumour of the juxtaglomerular cells fits. Renin raises aldosterone, which wastes potassium.',
     hy: ['Juxtaglomerular cells: modified smooth muscle in the afferent arteriole that make renin.', 'Reninoma pattern: young patient, high renin, high aldosterone, normal renal arteries.', 'Imaging: a small cortical kidney mass.', 'Cure: removing the tumour.'],
     more: [
-      { t: "How renin and aldosterone are linked", b: "Renin is released when **blood pressure or volume falls**. Renin converts **angiotensinogen**, which comes from the liver, into **angiotensin I**. Angiotensin I becomes **angiotensin II**. Angiotensin II causes **widespread vasoconstriction** and stimulates **aldosterone** release." },
-      { t: "Primary versus secondary hyperaldosteronism", b: "Hyperaldosteronism has **primary** and **secondary** causes. **Primary hyperaldosteronism** is also called **Conn syndrome**. In primary hyperaldosteronism, an **adrenal adenoma** or **bilateral adrenal hyperplasia** makes aldosterone without control. The excess aldosterone **suppresses renin** by feedback, so **renin is low**. The man's **high renin rules out primary hyperaldosteronism**. In **secondary hyperaldosteronism**, extra aldosterone is made **because renin is high**, so **both renin and aldosterone are raised**. Causes of secondary hyperaldosteronism include **renal artery stenosis**, which is usually from **fibromuscular dysplasia** or **atherosclerosis**. Other causes are **diuretic use**, **malignant hypertension** and **renin secreting tumors**. Malignant hypertension damages small vessels and makes the kidney ischemic." },
-      { t: "What a reninoma is", b: "Renin secreting tumors are **rare, small, solitary, benign** tumors of the **juxtaglomerular cells**. A reninoma should be **strongly considered** in a patient with **very high renin and hypertension** who clearly **does not have renovascular disease**." },
+      { t: "How renin and aldosterone are linked", b: "Low BP or volume → **renin** → angiotensin I → **angiotensin II** → vasoconstriction and **aldosterone**." },
+      { t: "Primary versus secondary hyperaldosteronism", b: "**Primary (Conn)**: high aldosterone, **low renin**. **Secondary**: **both high**, eg **renal artery stenosis**, **diuretics**, **malignant hypertension**, **reninoma**." },
+      { t: "What a reninoma is", b: "**Reninoma**: rare benign **JG cell tumor**. Suspect with **very high renin + hypertension** and **no renovascular disease**." },
     ],
   },
   {
@@ -728,9 +728,9 @@ export default [
     x: 'The arteries show webs alternating with bulges: fibromuscular dysplasia. It is not atherosclerosis or inflammation. It most often narrows the renal arteries of young women, causing high blood pressure, and can also hit the carotid arteries.',
     hy: ['Fibromuscular dysplasia: young women, string-of-beads arteries.', 'Part of the renal artery affected: the distal two thirds.', 'Atherosclerotic renal artery stenosis: older adults, proximal third.', 'Treatment: angioplasty, which usually works well.'],
     more: [
-      { t: "What FMD is", b: "FMD is a **non atherosclerotic** disease. Abnormal tissue grows **inside the artery wall**. The abnormal growth leads to **narrowing (stenosis)**, **twisting (tortuosity)**, **aneurysms** or **dissections**, which are tears in the artery wall. FMD typically affects **women under 55**. Angiography, whether by catheter, CT or MRI, is **diagnostic**." },
-      { t: "Why the blood pressure rises", b: "FMD can affect any artery, but most often the **renal**, **cerebral** (carotid and vertebral) and **visceral** (gut) arteries. Renal artery stenosis **limits blood flow to the kidney**. Low kidney blood flow switches on the **renin angiotensin aldosterone system**, the hormone chain that raises blood pressure. The resulting **high blood pressure is often the earliest sign** of FMD and can be **hard to control (resistant hypertension)**." },
-      { t: "What else FMD does", b: "Other presentations depend on which artery is affected. Brain artery involvement causes **headache**, **transient ischemic attack** (a brief stroke like episode), **stroke** or **aneurysm rupture**, as in this patient. Gut artery involvement causes **mesenteric ischemia**, too little blood flow to the bowel. Limb artery involvement causes **claudication**, leg pain on walking." },
+      { t: "What FMD is", b: "**Fibromuscular dysplasia**: **non-atherosclerotic** wall overgrowth → stenosis, aneurysm, dissection. Typical in **women under 55**; diagnosed by **angiography**." },
+      { t: "Why the blood pressure rises", b: "Hits **renal**, **carotid/vertebral** and gut arteries. Renal stenosis → **RAAS** → early, **resistant hypertension**." },
+      { t: "What else FMD does", b: "Brain vessels: **headache, TIA, stroke, aneurysm rupture**. Gut: **mesenteric ischemia**. Limbs: **claudication**." },
     ],
   },
   {
@@ -771,9 +771,9 @@ export default [
     x: 'This is TTP. Without the enzyme ADAMTS13, very large von Willebrand factor strands stay in the blood. Platelets clump on them in small vessels, using up platelets and shredding red cells into schistocytes. Clotting times stay normal.',
     hy: ['Enzyme missing in TTP: ADAMTS13, which trims von Willebrand factor.', 'TTP vs DIC: PT and PTT are normal in TTP, prolonged in DIC.', 'Classic features: haemolysis with schistocytes, low platelets, fever, confusion, kidney injury.', 'Emergency treatment: plasma exchange; avoid platelet transfusion.'],
     more: [
-      { t: "What all thrombotic microangiopathies share", b: "Thrombotic microangiopathies have different causes, but they share the same features. First, **platelets are switched on** inside arterioles and capillaries. Second, **small clots form widely** in small vessels, for example in the brain, kidneys, skin and gut. Third, the blocked vessels starve organs of blood (**organ ischemia**), causing symptoms such as **headache**, **blood in the urine**, **petechial rash** and **abdominal pain**. Fourth, red cells are torn apart as they squeeze past the tiny clots. The torn cells appear as **schistocytes**, and the result is **microangiopathic hemolytic anemia**. Fifth, **platelets are used up** in the clots, causing thrombocytopenia." },
-      { t: "How TTP differs from DIC", b: "In **disseminated intravascular coagulation** (DIC), the clotting cascade is switched on throughout the body. Clotting factors are used up, so the clotting times (**PT and activated PTT**) become **prolonged**. In TTP, by contrast, **PT and activated PTT are almost always normal**." },
-      { t: "How the diagnosis is confirmed", b: "Tissue examination confirms the diagnosis. The typical finding is **clots in small blood vessels**, such as the **glomerular capillaries** and **arterioles**." },
+      { t: "What all thrombotic microangiopathies share", b: "Thrombotic microangiopathy: **platelet microthrombi** → **organ ischemia**, **schistocytes** (**MAHA**) and **thrombocytopenia**." },
+      { t: "How TTP differs from DIC", b: "**DIC** has **prolonged PT and aPTT**; **TTP has normal PT and aPTT**." },
+      { t: "How the diagnosis is confirmed", b: "Biopsy shows **microthrombi** in **glomerular capillaries and arterioles**." },
     ],
   },
   {
@@ -804,10 +804,10 @@ export default [
     x: 'The catheter scraped cholesterol off plaques in the aorta. Crystals lodged in small arteries of the toes, skin and kidneys. On biopsy the cholesterol has dissolved away, leaving empty needle-shaped clefts.',
     hy: ['Trigger for cholesterol emboli: angiography or vascular surgery.', 'Skin clues: blue toes and livedo reticularis with palpable pulses.', 'Lab clues: eosinophilia and low complement.', 'Biopsy finding: empty needle-shaped cholesterol clefts.'],
     more: [
-      { t: "What caused the emboli", b: "Invasive vessel procedures, such as **angiography**, **angioplasty** and **aortic surgery**, can knock loose **cholesterol containing debris** from atherosclerotic plaque in large arteries. During cardiac catheterization, the source is the **aorta**. A shower of **tiny emboli** enters the circulation. The emboli lodge in **small, distant arterioles** and starve the tissues they supply. Symptoms appear **days to weeks** after the procedure." },
-      { t: "Why the skin and pulses look this way", b: "**Skin findings** are the most common presenting signs, such as **livedo reticularis** and **blue toe syndrome**. **Pulses usually stay palpable**, because the large arteries are not blocked." },
-      { t: "What happens in the kidney", b: "**Acute kidney injury** is common after a procedure causes atheroembolism, with **low urine output** and **rising waste levels (azotemia)**. It is often seen in **older people with existing kidney atherosclerosis**. The emboli are **small**, so a true **kidney infarction** with flank pain and blood in the urine **does not occur**." },
-      { t: "Other organs affected", b: "Atheroemboli can also reach the **gut**, causing bowel ischemia. Atheroemboli can also reach the **central nervous system**, causing stroke, including blockage of the **retinal vessels**." },
+      { t: "What caused the emboli", b: "Catheterization or **aortic surgery** dislodges **cholesterol emboli** from aortic plaque → small arterioles block **days to weeks** later." },
+      { t: "Why the skin and pulses look this way", b: "**Livedo reticularis** and **blue toes**, with **palpable pulses**." },
+      { t: "What happens in the kidney", b: "**AKI** in older patients with atherosclerosis; emboli are too small for a true **infarct**." },
+      { t: "Other organs affected", b: "Also **bowel ischemia**, **stroke** and **retinal emboli**." },
     ],
   },
   {
@@ -841,8 +841,8 @@ export default [
     x: 'This is haemolytic uraemic syndrome after E. coli O157:H7. The bacteria release Shiga toxin, which damages the lining of small kidney vessels. Clots form there, using up platelets, shredding red cells and injuring the kidney.',
     hy: ['Classic trigger: bloody diarrhoea from E. coli O157:H7 in a child.', 'Triad: haemolytic anaemia with schistocytes, low platelets, AKI.', 'Receptor Shiga toxin binds: Gb3 on endothelial cells.', 'Why antibiotics are avoided: they may release more toxin.'],
     more: [
-      { t: "How the toxin makes clots", b: "Shiga toxin **injures the lining (endothelium)** of the **arterioles feeding the glomeruli** and of the **glomerular capillaries**. The injured lining **activates platelets**, which **clump together** and form **microthrombi**." },
-      { t: "Where each finding comes from", b: "Platelets used up in the clots cause **thrombocytopenia** (platelets below 140,000/mm3), but there is usually **no purpura or active bleeding**. Red cells squeezing past the damaged capillaries are **torn by shear forces** into fragments called **schistocytes**. Red cell destruction in small vessels is **microangiopathic hemolytic anemia**, which explains her **pale eyelids**. Extensive damage to the kidney's blood vessels causes **acute kidney injury**, with **little or no urine** (oliguria or anuria), **blood in the urine** and **rising creatinine**." },
+      { t: "How the toxin makes clots", b: "**Shiga toxin** damages **glomerular endothelium** → **platelets activate** → **microthrombi**." },
+      { t: "Where each finding comes from", b: "**Thrombocytopenia** (usually no bleeding), **schistocytes** = **MAHA** (pallor), and **AKI** with oliguria and hematuria = **HUS**." },
     ],
   },
 
@@ -871,9 +871,9 @@ export default [
     x: 'This is a sequence: one problem sets off a chain of others. Here the first problem was low amniotic fluid. Without fluid, the fetus was squashed (flat face, club feet) and the lungs could not grow.',
     hy: ['Sequence: one primary problem causes a cascade.', 'Deformation: a normal structure shaped by outside force.', 'Main cause of death in Potter sequence: small lungs (pulmonary hypoplasia).', 'Causes of low amniotic fluid: renal agenesis, ARPKD, urethral valves, ACE inhibitors in pregnancy.'],
     more: [
-      { t: "What starts Potter sequence", b: "Low amniotic fluid usually comes from a **genitourinary tract anomaly**, such as **bilateral renal agenesis**, that **impairs fetal urine production**. Low amniotic fluid can also come from **preterm prelabor rupture of membranes before 26 weeks**. Whatever the cause, too little amniotic fluid leaves the fetus **constrained and compressed**. The **abnormal mechanical force** produces the related defects of Potter sequence." },
-      { t: "The findings that follow", b: "**Pulmonary hypoplasia** means underdeveloped lungs. Restricted expansion of the fetal chest causes **alveolar collapse** and **impaired lung development**. Pulmonary hypoplasia is the **most severe consequence** of Potter sequence. Pulmonary hypoplasia shows as **respiratory distress** or **reduced breath sounds** and is **often fatal**. **Flattened facies** come from **external compression** of the face. The flattened facies include a **flat nasal bridge**, **low set ears** and a **receding chin**. **Skeletal anomalies** come from **limited fetal movement**. The skeletal anomalies include **contractures** and **clubfoot**." },
-      { t: "Why Potter sequence is not a syndrome", b: "Potter sequence has been **inaccurately called Potter syndrome**. A **syndrome** is a group of anomalies with a **known underlying cause**, usually **genetic**, as in **Down syndrome**. In a syndrome, the anomalies **develop independently of one another**. In a sequence, by contrast, each anomaly follows from the one before." },
+      { t: "What starts Potter sequence", b: "**Oligohydramnios** from **bilateral renal agenesis** (no fetal urine) or **PPROM before 26 weeks** compresses the fetus." },
+      { t: "The findings that follow", b: "**Pulmonary hypoplasia** (most severe, often fatal), **flat face**, **low set ears**, **receding chin**, **clubfoot** and **contractures**." },
+      { t: "Why Potter sequence is not a syndrome", b: "A **sequence**, not a syndrome: each defect **follows from the one before**, rather than sharing one genetic cause." },
     ],
   },
   {
@@ -903,9 +903,9 @@ export default [
     x: 'In horseshoe kidney, the lower poles of both kidneys fuse into a U shape. As the kidneys rise during development, the joined bottom gets caught under the inferior mesenteric artery. Urine drains poorly, so infections and stones are common.',
     hy: ['Artery that traps a horseshoe kidney: inferior mesenteric artery.', 'Conditions linked to horseshoe kidney: Turner syndrome and trisomies 13, 18, 21.', 'Complications: UPJ obstruction, stones, infection.', 'Kidney function: usually normal.'],
     more: [
-      { t: "How the kidneys normally rise", b: "The **metanephric blastema** is the embryonic tissue that becomes the kidney. The metanephric blastema starts out in the **sacral region**, low in the pelvis. The lower part of the fetus then **grows much faster** than the upper part. The uneven growth makes the kidneys **appear to rise**. In adults, the kidneys sit at the level of the **T12 to L3 vertebrae**." },
-      { t: "Why the horseshoe kidney gets stuck", b: "The **isthmus** is the fused central part of a horseshoe kidney. As the horseshoe kidney rises from the sacral region, the isthmus **catches on the inferior mesenteric artery**. The artery **blocks further ascent**." },
-      { t: "What the anatomy puts her at risk of", b: "A horseshoe kidney usually **causes no symptoms**. The abnormal anatomy still raises the risk of **ureteropelvic junction obstruction**, a blockage where the ureter leaves the kidney. The anatomy also raises the risk of **recurrent infection** and **nephrolithiasis** (kidney stones)." },
+      { t: "How the kidneys normally rise", b: "The kidneys form in the **sacral region** and **appear to rise** as the lower body grows, ending at **T12-L3**." },
+      { t: "Why the horseshoe kidney gets stuck", b: "A horseshoe kidney's **isthmus catches on the inferior mesenteric artery**, which stops its ascent." },
+      { t: "What the anatomy puts her at risk of", b: "Usually **asymptomatic**, but raises risk of **UPJ obstruction**, **infections** and **stones**." },
     ],
   },
   {
@@ -932,8 +932,8 @@ export default [
     x: 'The ureteric bud and the metanephric blastema signal to each other. The blastema (metanephric mesenchyme) forms the nephron itself, from glomerulus to distal tubule. The bud forms the drainage system: collecting ducts, calyces, pelvis and ureter.',
     hy: ['Metanephric mesenchyme forms: glomerulus, proximal tubule, loop of Henle, distal tubule.', 'Ureteric bud forms: collecting ducts, calyces, pelvis, ureter.', 'Most common site of obstruction in infants: the ureteropelvic junction.', 'Gene linked to kidney development and Wilms tumour: WT1.'],
     more: [
-      { t: "How the permanent kidney forms", b: "The **metanephros** forms last, from the **caudal end of the cord**. The metanephros **persists as the mature upper urinary tract**. Development begins when the **metanephric diverticulum**, also called the **ureteric bud**, grows into the **sacral intermediate mesoderm**. The ureteric bud **induces the metanephric blastema** to form. The ureteric bud and the blastema then **exchange inductive signals back and forth**. The signals drive both tissues to **differentiate into the upper urinary tract**." },
-      { t: "What each tissue becomes", b: "The **metanephric blastema** forms the **glomeruli**, **Bowman space**, **proximal tubules**, **loop of Henle** and **distal convoluted tubules**. The **ureteric bud** forms the **collecting system**. The collecting system includes the **collecting tubules and ducts**, the **major and minor calyces**, the **renal pelvis** and the **ureters**." },
+      { t: "How the permanent kidney forms", b: "The **ureteric bud** grows into the **metanephric blastema**; the two **induce each other** to form the permanent kidney." },
+      { t: "What each tissue becomes", b: "**Blastema** → glomeruli through **distal tubule**. **Ureteric bud** → **collecting ducts, calyces, pelvis, ureter**." },
     ],
   },
   {
@@ -961,8 +961,8 @@ export default [
     x: 'Before birth, the urachus links the bladder to the umbilicus. It should close into a ligament. If it stays open, urine leaks from the umbilicus, more when the baby cries and strains.',
     hy: ['Patent urachus leaks: urine.', 'Patent vitelline duct leaks: stool (meconium).', 'Closed urachal remnant: urachal cyst.', 'Cancer risk from urachal remnants: adenocarcinoma at the bladder dome.'],
     more: [
-      { t: "How the urachus normally forms", b: "In the fetus, the lower end of the **yolk sac** forms a tube shaped outpouching called the **allantois**. The allantois runs from the **embryonic bladder** to the **umbilicus**. As the bladder **descends into the fetal pelvis**, the bladder **stretches the allantois**. The stretched allantois becomes **thin and narrow**. **Growth of lining cells closes the allantois channel** by **12 weeks of gestation**. The closed allantois becomes a **fibrous cord** called the **urachus**." },
-      { t: "What happens when the channel stays open", b: "If the allantois **fails to close**, the result is a **patent urachus**. A patent urachus **connects the bladder to the umbilicus**. Urine then **drains from the umbilicus**. The drainage **increases with raised abdominal pressure**, such as **crying, straining or lying face down**. **Partial failure** of closure causes a range of defects. A **urachal sinus** is open only at the umbilicus and can produce **pus**. A **vesicourachal diverticulum** is open only at the bladder and leaves a **normal abdominal exam**. A **urachal cyst** is open only in the middle and can form a **palpable abdominal mass**." },
+      { t: "How the urachus normally forms", b: "The **allantois** links bladder to umbilicus and normally closes by **12 weeks** into the fibrous **urachus**." },
+      { t: "What happens when the channel stays open", b: "**Patent urachus**: **urine from the umbilicus**. **Urachal sinus**: open at the umbilicus (pus). **Vesicourachal diverticulum**: open at the bladder. **Urachal cyst**: closed both ends, a mass." },
     ],
   },
   {
@@ -990,9 +990,9 @@ export default [
     x: 'This is autosomal dominant polycystic kidney disease. Both kidneys fill with growing cysts and become huge. A cyst can bleed after effort, causing blood in the urine, and hypertension is common.',
     hy: ['Genes in ADPKD: PKD1 on chromosome 16 (more common, worse), PKD2 on chromosome 4.', 'Linked problems: berry aneurysms, liver cysts, mitral valve prolapse, diverticulosis.', 'Drug that slows cyst growth: tolvaptan.', 'Deadly complication: subarachnoid haemorrhage from a berry aneurysm.'],
     more: [
-      { t: "What causes the cysts", b: "ADPKD is caused by **autosomal dominant mutations** in the **polycystin genes**, **PKD1** or **PKD2**. The mutations cause the kidneys to **enlarge steadily with cysts**. ADPKD is the **most common hereditary cause of kidney failure in adults**." },
-      { t: "How the disease unfolds", b: "Patients often have **no symptoms until their 40s or 50s**. At that age, the steadily enlarging cysts begin to **impair kidney function**. **Hypertension** is often the **earliest clinical sign**. **Stretching of the renal capsule** causes **abdominal or flank pain**. **Swelling or rupture of cysts** also causes abdominal or flank pain. Cyst rupture can also cause **gross hematuria**. Kidney function worsens with age. About **50% of adults** reach **end stage renal disease by age 70**." },
-      { t: "Beyond the kidneys", b: "ADPKD also causes **liver cysts**. ADPKD also causes **intracranial aneurysms**, meaning bulging brain arteries, which **can rupture**." },
+      { t: "What causes the cysts", b: "ADPKD: **PKD1 or PKD2** mutations; the **most common inherited cause of adult kidney failure**." },
+      { t: "How the disease unfolds", b: "Symptoms in the **40s-50s**. **Hypertension is the earliest sign**; **flank pain** and **hematuria** from cysts. About **50% reach ESRD by 70**." },
+      { t: "Beyond the kidneys", b: "Extrarenal: **liver cysts** and **berry aneurysms** (can rupture)." },
     ],
   },
   {
@@ -1019,12 +1019,12 @@ export default [
     x: 'This is autosomal recessive polycystic kidney disease. The fetal kidneys are full of cysts and make little urine. Without amniotic fluid, the lungs cannot grow, so the baby will have pulmonary hypoplasia.',
     hy: ['Gene in ARPKD: PKHD1 (fibrocystin).', 'When ARPKD shows up: before or at birth.', 'Liver problem in survivors: congenital hepatic fibrosis with portal hypertension.', 'Main cause of death at birth: small lungs from low amniotic fluid.'],
     more: [
-      { t: "What the kidney disease is", b: "Enlarged kidneys full of cysts on both sides, with low amniotic fluid, point to poor fetal kidney function and low urine output. ARPKD is caused by a mutation in **fibrocystin**, a protein found in the lining cells of the kidney tubules. Without working fibrocystin, the kidneys fill with **many tiny cysts (microcysts)** and **function poorly**." },
-      { t: "How Potter sequence arises", b: "Any condition that makes the fetus produce **little or no urine**, such as ARPKD or **absence of both kidneys (bilateral renal agenesis)**, leads to **severe oligohydramnios**. Waters breaking early, before 26 weeks (**preterm prelabor rupture of membranes**), can also cause severe oligohydramnios. Severe oligohydramnios leads to **Potter sequence**, a predictable chain of anomalies caused by the **fetus being squeezed** without enough fluid around it." },
-      { t: "The face", b: "Pressure from outside **flattens the face**. The bridge of the nose is flat and depressed. The folds at the inner corners of the eyes (**epicanthal folds**) are prominent. The **ears are set low** and the **chin is recessed**." },
-      { t: "The limbs", b: "Restricted movement in the womb **deforms the limbs**. Deformities include **contractures**, **hip dislocation** and **clubfoot**." },
-      { t: "The lungs", b: "A chest that cannot expand **limits lung growth**. After birth, the baby has **breathing difficulty (respiratory distress)** and **quiet breath sounds**. Amniotic fluid is also thought to help fetal lungs make **elastin**, **collagen** and **vascular endothelial growth factor** (a signal that grows blood vessels). Oligohydramnios therefore likely leads to fewer air sacs (**reduced alveolarization**) and fewer new blood vessels (**reduced angiogenesis**)." },
-      { t: "The outlook", b: "Potter sequence is **often fatal in infancy**. Babies who survive usually develop **chronic lung disease** and **chronic kidney disease**." },
+      { t: "What the kidney disease is", b: "ARPKD: **fibrocystin** mutation → **bilateral enlarged microcystic kidneys** → little fetal urine." },
+      { t: "How Potter sequence arises", b: "No fetal urine (**ARPKD**, **renal agenesis**) or **PPROM** → **oligohydramnios** → **Potter sequence**." },
+      { t: "The face", b: "Face: **flat nose**, **epicanthal folds**, **low set ears**, **recessed chin**." },
+      { t: "The limbs", b: "Limbs: **contractures**, **hip dislocation**, **clubfoot**." },
+      { t: "The lungs", b: "**Pulmonary hypoplasia** → **respiratory distress** at birth." },
+      { t: "The outlook", b: "Often **fatal in infancy**; survivors get **chronic lung and kidney disease**." },
     ],
   },
 
@@ -1057,9 +1057,9 @@ export default [
     x: 'Clear cell renal cancer comes from losing the VHL gene on chromosome 3p. Without VHL, the protein HIF builds up as if the cell lacked oxygen. HIF switches on growth signals like VEGF, so the tumour grows and makes new vessels.',
     hy: ['Gene lost in clear cell RCC: VHL on chromosome 3p.', 'Cell of origin: proximal tubule cells.', 'Main risk factors: smoking and obesity.', 'Inherited syndrome with bilateral RCC: von Hippel-Lindau.'],
     more: [
-      { t: "Sporadic versus inherited cases", b: "Most RCCs are **sporadic** and appear as **single tumors**. Sporadic RCCs typically carry **somatic VHL mutations**, meaning mutations acquired in the tumor cells only. **Germline VHL mutations**, present in every cell from birth, also occur. Germline VHL mutations cause **von Hippel Lindau syndrome**, a **rare autosomal dominant** disorder. Von Hippel Lindau syndrome causes **clear cell renal carcinomas**, which are often **multiple and in both kidneys**. The syndrome also causes **cerebellar hemangioblastomas** (blood vessel tumors of the cerebellum) and **pheochromocytomas** (adrenal tumors that release adrenaline)." },
-      { t: "How losing VHL drives the tumor", b: "The VHL protein normally **blocks hypoxia inducible factors**, the proteins that switch on the cell's response to low oxygen. Loss of VHL leaves the hypoxia inducible factors **permanently switched on**. The active factors cause **overproduction of growth factors that build blood vessels**, such as **VEGF** and **PDGF**. The growth factors **drive tumor growth**. Tumors with VHL mutations are therefore **highly sensitive to angiogenesis inhibitors**, the drugs that block new blood vessel growth." },
-      { t: "How hereditary cancer genes behave", b: "VHL is a **tumor suppressor gene**. Tumor suppressor syndromes are **autosomal dominant**. An affected person inherits an **inactivating mutation** in one copy of the tumor suppressor gene. A **second hit** later **deletes the remaining normal copy**. The loss of the second copy is called **loss of heterozygosity**, and the loss leads to **malignant transformation**. **Proto oncogene** syndromes work differently. In a proto oncogene syndrome, an **activating (gain of function) mutation** keeps **stimulating cell division**, which predisposes to tumor growth." },
+      { t: "Sporadic versus inherited cases", b: "Most RCC is **sporadic** with **somatic VHL** loss. **Germline VHL** (autosomal dominant) → **bilateral clear cell RCC**, **cerebellar hemangioblastoma**, **pheochromocytoma**." },
+      { t: "How losing VHL drives the tumor", b: "VHL normally blocks **HIF**. Lost VHL → HIF always on → **VEGF and PDGF** → tumor growth, so these tumors respond to **angiogenesis inhibitors**." },
+      { t: "How hereditary cancer genes behave", b: "VHL is a **tumor suppressor**: inherit one bad copy, then a **second hit** (**loss of heterozygosity**). Proto-oncogenes need only **one activating mutation**." },
     ],
   },
   {
@@ -1092,7 +1092,7 @@ export default [
     x: 'Only his red cells are high, not his white cells or platelets. That points to extra EPO, not a marrow disease. Renal cell carcinoma can make EPO on its own.',
     hy: ['Hormones RCC can make: PTHrP, EPO, ACTH, renin.', 'EPO in polycythaemia from RCC: high.', 'EPO in polycythaemia vera: low.', 'Blood count in polycythaemia vera: red cells, white cells and platelets all rise.'],
     more: [
-      { t: "Why RCC raises the red cell count", b: "Renal cell carcinoma causes several **paraneoplastic syndromes**. **Erythrocytosis** is **uncommon but classic**. The erythrocytosis comes from the tumor **producing excess erythropoietin**. RCC can also cause **hypercalcemia**. The hypercalcemia comes from **overproduction of parathyroid hormone related peptide** or from **lytic bone metastases**." },
+      { t: "Why RCC raises the red cell count", b: "RCC paraneoplastic: **erythrocytosis** (**EPO**) and **hypercalcemia** (**PTHrP** or lytic metastases)." },
     ],
   },
   {
@@ -1120,8 +1120,8 @@ export default [
     x: 'Renal cell carcinoma likes to grow into the renal vein and up the inferior vena cava. A blocked IVC backs up blood from both legs, causing swelling. Blood finds a way around through veins in the abdominal wall.',
     hy: ['Vein RCC grows into: renal vein, then IVC.', 'Why left RCC can cause a left varicocele: the left gonadal vein drains into the left renal vein.', 'Lung metastases from RCC: cannonball nodules.', 'Bone metastases from RCC: lytic.'],
     more: [
-      { t: "How RCC blocks the IVC", b: "RCC is a **highly vascular tumor**. RCC **invades the renal vein in up to 25%** of cases. IVC obstruction comes from **tumor growing inside the vein** plus **clot formation**, not from the tumor mass pressing from outside. The obstruction can develop **suddenly or gradually**." },
-      { t: "Why the abdominal veins appear", b: "In **longstanding** obstruction, **collateral veins** develop, and their pattern depends on **where the blockage is**. **Prominent abdominal wall collateral veins**, as in this man, suggest obstruction of the **upper segment of the IVC**." },
+      { t: "How RCC blocks the IVC", b: "RCC **invades the renal vein** (up to 25%) and can grow up the **IVC** as **tumor thrombus**." },
+      { t: "Why the abdominal veins appear", b: "**Abdominal wall collateral veins** suggest **upper IVC obstruction**." },
     ],
   },
   {
@@ -1149,8 +1149,8 @@ export default [
     x: 'Painless visible blood in the urine in an older man means bladder cancer until proven otherwise. Working with rubber exposes people to aromatic amines, which cause urothelial cancer.',
     hy: ['Most common bladder cancer: urothelial (transitional cell) carcinoma.', 'Risk factors: smoking, aromatic amines (dyes, rubber), cyclophosphamide.', 'Bladder cancer from schistosomiasis: squamous cell carcinoma.', 'Test to do: cystoscopy.'],
     more: [
-      { t: "How it is diagnosed", b: "The diagnosis is confirmed at **cystoscopy**, which shows **red lesions** that are **sessile, nodular or papillary**. Under the microscope, the malignant epithelial cells are **pleomorphic**, meaning varied in shape. The cells have **hyperchromatic nuclei**, meaning dark staining nuclei. The cells also have an **increased nucleus to cytoplasm ratio** and **disrupted orientation and polarity** relative to the basement membrane. **Frequent mitotic figures** may be present." },
-      { t: "Who gets it", b: "Urothelial bladder cancer is most common in patients **over 60** and affects **men more often than women**. Major risk factors are **cigarette smoking** and **occupational exposure** to **rubber, plastics, aromatic amine containing dyes, textiles or leather**. **Cyclophosphamide** treatment, for example for lymphoma or autoimmune disease, also raises the risk. In **Africa and the Middle East**, infection with **Schistosoma haematobium** is associated with several cell types of bladder cancer, including urothelial and **squamous cell carcinoma**." },
+      { t: "How it is diagnosed", b: "Diagnosed at **cystoscopy**. Cells are **pleomorphic** with **dark nuclei**, **high N:C ratio** and lost polarity." },
+      { t: "Who gets it", b: "Urothelial carcinoma: **men over 60**. Risks: **smoking**, **aromatic amine dyes**, rubber, leather, **cyclophosphamide**. **Schistosoma haematobium** → **squamous cell carcinoma**." },
     ],
   },
   {
@@ -1188,8 +1188,8 @@ export default [
     x: 'This is multiple myeloma. The plasma cell clone makes huge amounts of light chains. These are filtered, join with Tamm-Horsfall protein and form hard casts that block the tubules. That is why his creatinine is high.',
     hy: ['Myeloma features: high calcium, kidney failure, anaemia, bone lesions (CRAB).', 'Why a urine dipstick misses myeloma protein: it detects albumin, not light chains.', 'Blood clue: a wide gap between total protein and albumin.', 'Test that finds the M spike: serum protein electrophoresis.'],
     more: [
-      { t: "When to suspect it", b: "Myeloma should be suspected in older patients with any combination of features. **Hypercalcemia** causes **constipation**. **Normocytic anemia** causes **fatigue**. **Bone pain**, often in the **back and ribs**, comes from **lytic lesions**. A **raised gamma gap** and **renal failure** are also suggestive. Other features are **fractures**, **weight loss**, **recurrent infections**, a **monoclonal spike** on protein studies, and **osteolytic lesions or thin bones** on imaging, caused by **osteoclast activation**." },
-      { t: "How the kidney fails", b: "Renal failure in myeloma is often caused by **light chain cast nephropathy**. **Free light chains**, also called **Bence Jones proteins**, are **filtered** by the glomerulus in small amounts and then **reabsorbed** in the tubules. When the light chain load **exceeds the reabsorptive capacity**, the light chains **precipitate with Tamm Horsfall protein**. The precipitates form **casts** that **obstruct the tubules** and **injure the tubular epithelium**, which **impairs kidney function**. Light microscopy shows **numerous large, glassy, eosinophilic casts**. Renal failure can also come from **light chain fragments depositing** in the **glomerular mesangium and capillary loops**, which is **amyloid light chain amyloidosis**." },
+      { t: "When to suspect it", b: "Myeloma (**CRAB**): **hypercalcemia**, **renal failure**, **anemia**, **lytic bone lesions**; plus a **high gamma gap**, **M spike**, infections." },
+      { t: "How the kidney fails", b: "**Light chains (Bence Jones)** overwhelm tubular reabsorption and bind **Tamm-Horsfall protein** → **cast nephropathy** (**glassy eosinophilic casts**). Light chains can also cause **AL amyloid**." },
     ],
   },
 ];

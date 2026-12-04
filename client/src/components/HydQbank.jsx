@@ -1343,7 +1343,7 @@ function DeepDives({ caseId, items, onOpenChange }) {
           {DEEP_RATES.map(r => { const n = count(v => v.r === r.key); return n ? <i key={r.key} className={`is-${r.key}`}>{r.icon} {n} {r.label.toLowerCase()}</i> : null; })}
         </em>
       </h4>
-      <p className="uwc-deep-tip">More from the MW Original explanation. Opening one pauses the clock.</p>
+      <p className="uwc-deep-tip">High-yield extras from the MW Original explanation. Opening one pauses the clock.</p>
       <ul className="uwc-deep-list">
         {items.map((it, i) => {
           const slug = slugs[i];

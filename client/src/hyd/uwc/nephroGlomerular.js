@@ -35,9 +35,9 @@ export default [
     x: 'This is post-streptococcal GN. Strep antigen and the antibodies against it form immune complexes. These lodge in the glomeruli and switch on complement, causing nephritic syndrome 2 to 4 weeks after a strep throat or skin infection.',
     hy: ['Complement in PSGN: C3 is low, then returns to normal within about 8 weeks.', 'Biopsy pattern: granular lumpy-bumpy IgG and C3 on IF, subepithelial humps on EM.', 'Proof of recent strep: ASO titre after a sore throat, anti-DNase B after impetigo.', 'Outlook: children nearly always recover; adults do worse.'],
     more: [
-      { t: "Why his eczema matters", b: "**Atopic dermatitis** predisposes children to **secondary skin infections**. Examples are **impetigo**, a crusting infection of the skin surface, and **cellulitis**, a deeper skin infection." },
-      { t: "How the immune complexes form", b: "During the infection, the body makes **IgG antibodies** against **nephritogenic antigens**. Nephritogenic antigens are proteins, carried by certain strains of **group A Streptococcus**, that can trigger kidney disease. The IgG antibodies bind the streptococcal antigens and form **immune complexes**, which are clumps of antibody and antigen. The immune complexes are deposited along the **glomerular basement membrane**, the filter wall of the glomerulus. Tissue damage from deposited antibody and antigen clumps is called **type III hypersensitivity**, also known as immune complex hypersensitivity. Other type III reactions include **serum sickness** and **lupus nephritis**." },
-      { t: "How the glomeruli get damaged", b: "The deposited immune complexes switch on the **complement cascade**, a chain of blood proteins that drives inflammation. Complement activation **recruits neutrophils**, a type of white blood cell. The neutrophils cause **inflammatory damage to the glomeruli**." },
+      { t: "Why his eczema matters", b: "**Atopic dermatitis** predisposes to **secondary skin infections**: **impetigo** (surface) and **cellulitis** (deeper)." },
+      { t: "How the immune complexes form", b: "IgG binds **nephritogenic group A strep antigens** → **immune complexes** deposit on the **GBM**. This is **type III hypersensitivity**, like **serum sickness** and **lupus nephritis**." },
+      { t: "How the glomeruli get damaged", b: "Deposited complexes activate **complement** → **neutrophils** recruited → **glomerular inflammation**." },
     ],
   },
   {
@@ -71,8 +71,8 @@ export default [
     x: 'This is IgA nephropathy. IgA immune complexes build up in the mesangium. Bouts of visible haematuria come and go, often within 1 to 2 days of a cold or gut infection, and complement stays normal.',
     hy: ['Timing vs PSGN: IgA nephropathy flares 1 to 2 days after infection; PSGN comes 2 to 4 weeks later.', 'Complement in IgA nephropathy: normal C3, which separates it from PSGN and lupus.', 'Biopsy: mesangial IgA deposits on IF.', 'Same disease in the skin and gut: IgA vasculitis (Henoch-Schonlein purpura).'],
     more: [
-      { t: "Why normal complement matters", b: "The most common cause of nephritic syndrome is **immune complex deposition**. Most immune complex nephritic syndromes involve **IgG or IgM complexes**. Examples are **poststreptococcal glomerulonephritis**, **membranoproliferative glomerulonephritis** and **lupus nephritis**. IgG and IgM complexes cause **heavy complement deposition in the glomeruli**. The deposition **uses up complement**, so the **serum complement is low**. IgA nephropathy, by contrast, has **normal serum complement**. Complement stays normal probably because **IgA fixes complement weakly** compared with IgG and IgM." },
-      { t: "How IgA nephropathy presents", b: "IgA nephropathy typically presents with **gross hematuria** that is **often recurrent**, as in this woman. The hematuria classically appears **within a few days of an upper respiratory or throat infection**, which is called **synpharyngitic hematuria**. Episodes can also occur **spontaneously**, as in this woman, so suspicion must stay high." },
+      { t: "Why normal complement matters", b: "IgG/IgM complex nephritis (**PSGN, MPGN, lupus**) uses up complement → **low C3**. **IgA nephropathy** has **normal complement**, because **IgA fixes complement weakly**." },
+      { t: "How IgA nephropathy presents", b: "Classic picture: **recurrent gross hematuria** within **days of a URI or sore throat** (**synpharyngitic**). Episodes can also be **spontaneous**." },
     ],
   },
   {
@@ -105,10 +105,10 @@ export default [
     x: 'This is IgA vasculitis (Henoch-Schonlein purpura), the most common vasculitis of childhood. After a cold, IgA immune complexes lodge in small vessels of the skin, joints, gut and kidney. In the kidney they sit in the mesangium, exactly as in IgA nephropathy.',
     hy: ['The four features: palpable purpura on buttocks and legs, joint pain, belly pain, kidney involvement.', 'Platelet count in IgA vasculitis: normal; the purpura comes from inflamed vessels, not low platelets.', 'Gut complication to watch for: intussusception.', 'What decides the long-term outlook: how badly the kidney is involved.'],
     more: [
-      { t: "How HSP shows itself", b: "HSP causes **palpable purpura or petechiae** on the **ankles, buttocks and thighs**. HSP also causes **arthralgia or arthritis**. Abdominal features include **abdominal pain**, **gastrointestinal bleeding** and **intussusception**. The kidney shows **hematuria**, with or without proteinuria. The diagnosis is **usually clinical**. A skin biopsy shows **leukocytoclastic vasculitis** with **IgA in the vessel walls**." },
-      { t: "How the kidney is injured", b: "HSP kidney disease is an **immune mediated glomerulonephritis**. Under the microscope, HSP kidney disease looks **identical to IgA nephropathy**. **IgA immune complexes deposit in the mesangium**, the support tissue between the glomerular capillaries. The deposits make **mesangial cells multiply** and lay down **extra extracellular matrix**. The deposits act mainly by increasing **platelet derived growth factor** and **transforming growth factor beta**." },
-      { t: "How the inflammation spreads", b: "The IgA complexes also **activate complement** through the **alternative and lectin pathways**. Split complement proteins such as **C5a** act as **chemokines** that **attract neutrophils**. The neutrophils make **oxidants** and release **proteases** such as **elastase**, which **damage the glomerular capillaries**. **Macrophages** may also be recruited. The macrophages cause **further capillary damage**, promote **fibrin deposition** and, in severe cases, contribute to **crescent formation**." },
-      { t: "What the kidney disease usually looks like", b: "Most children with HSP kidney disease have **mild nephritis**. The mild nephritis shows **hematuria**, **red cell casts**, **proteinuria below the nephrotic range** and a **normal creatinine**. **Severe complications** such as **nephrotic syndrome** and **acute kidney injury** can still occur." },
+      { t: "How HSP shows itself", b: "HSP: **palpable purpura** on **buttocks and legs**, **arthralgia**, **abdominal pain**, GI bleeding, **intussusception** and **hematuria**. Diagnosis is **clinical**; skin biopsy shows **leukocytoclastic vasculitis with IgA**." },
+      { t: "How the kidney is injured", b: "The kidney looks **identical to IgA nephropathy**: **IgA deposits in the mesangium** → **mesangial proliferation** and extra matrix (via **PDGF** and **TGF beta**)." },
+      { t: "How the inflammation spreads", b: "IgA activates complement by the **alternative and lectin pathways** → **C5a** attracts **neutrophils** → proteases damage capillaries. Severe cases form **crescents**." },
+      { t: "What the kidney disease usually looks like", b: "Most children get **mild nephritis**: hematuria, **RBC casts**, **sub-nephrotic proteinuria**, **normal creatinine**. Nephrotic syndrome and AKI can still occur." },
     ],
   },
   {
@@ -140,10 +140,10 @@ export default [
     x: 'This is Goodpasture syndrome (anti-GBM disease). Antibodies attack the alpha-3 chain of type IV collagen. That collagen sits in both the glomerular and the alveolar basement membrane, so the kidneys and lungs bleed together.',
     hy: ['Hypersensitivity type in anti-GBM: type II, antibody against a fixed tissue antigen.', 'IF pattern: smooth linear IgG along the GBM.', 'Why DLCO rises: blood in the alveoli soaks up the test carbon monoxide.', 'Treatment: plasmapheresis to remove the antibody, plus steroids and cyclophosphamide.'],
     more: [
-      { t: "What sets off the antibodies", b: "A preceding **viral respiratory infection** may trigger antibody formation. Most cases, however, have **no known cause (idiopathic)**." },
-      { t: "How the antibodies cause damage", b: "The antibodies set off **inflammation** of the glomerular and alveolar basement membranes. In the kidney, the inflammation causes **rapidly progressive glomerulonephritis**. In the lungs, the inflammation causes **alveolar hemorrhage**, bleeding into the air sacs." },
-      { t: "What the kidney disease looks like", b: "Rapidly progressive glomerulonephritis causes **nephritic syndrome**. Nephritic syndrome has **high blood pressure**, **edema**, **acute kidney failure**, **hematuria** (with dysmorphic red cells and red cell casts) and **proteinuria**. On kidney biopsy, light microscopy shows **crescents** in the glomeruli. Immunofluorescence shows **linear IgG and C3** along the glomerular basement membrane." },
-      { t: "What the lung disease looks like", b: "Alveolar hemorrhage causes **breathlessness**, **hemoptysis** and **infiltrates on chest x ray**. The blood in the air sacs contains hemoglobin. The extra hemoglobin soaks up the carbon monoxide used in the breathing test, so the **carbon monoxide diffusing capacity (DLCO) is high**." },
+      { t: "What sets off the antibodies", b: "Often **idiopathic**; a **viral respiratory infection** may trigger the antibodies." },
+      { t: "How the antibodies cause damage", b: "Anti-basement membrane antibodies → **RPGN** in the kidney and **alveolar hemorrhage** in the lungs." },
+      { t: "What the kidney disease looks like", b: "Kidney: **nephritic syndrome** with RBC casts. Biopsy: **crescents** on light microscopy, **linear IgG and C3** along the GBM on immunofluorescence." },
+      { t: "What the lung disease looks like", b: "Lungs: **dyspnea**, **hemoptysis**, **infiltrates**. Blood in the alveoli soaks up CO, so **DLCO is high**." },
     ],
   },
   {
@@ -179,9 +179,9 @@ export default [
     x: 'This is granulomatosis with polyangiitis (GPA). It hits the nose and sinuses, the lungs and the kidneys. The kidney shows crescents with no immune deposits (pauci-immune), and PR3-ANCA (c-ANCA) is usually positive.',
     hy: ['Three sites of GPA: upper airway (sinusitis, saddle nose), lungs (nodules, cavities), kidney (crescentic GN).', 'Antibody in GPA vs MPA and EGPA: PR3 (c-ANCA) in GPA; MPO (p-ANCA) in MPA and EGPA.', 'Pauci-immune means: little or no antibody or complement on IF.', 'Treatment: steroids plus rituximab or cyclophosphamide.'],
     more: [
-      { t: "What crescents mean", b: "**Crescents on light microscopy** diagnose **rapidly progressive (crescentic) glomerulonephritis**. Rapidly progressive glomerulonephritis is **severe glomerular injury** that progresses to **kidney failure within weeks to months**. Several different diseases can cause it." },
-      { t: "How the types are told apart", b: "Rapidly progressive glomerulonephritis is classified by its **immunofluorescence pattern**. In **immune complex** disease, antibodies (such as IgG and IgA) and complement stain in a **lumpy bumpy granular pattern**. Immune complex disease can complicate **poststreptococcal glomerulonephritis**, **systemic lupus erythematosus**, **IgA nephropathy** or **Henoch Schonlein purpura**. In **pauci immune** disease, there are **no antibody or complement deposits** on the basement membrane, as in this man. Most patients have **raised ANCA levels**." },
-      { t: "What causes pauci immune disease", b: "Pauci immune disease often comes with **vasculitis**, inflammation of blood vessels. Examples are **granulomatosis with polyangiitis** and **microscopic polyangiitis**. Pauci immune disease can also be **idiopathic**, with no cause found." },
+      { t: "What crescents mean", b: "**Crescents** = **RPGN**: kidney failure in **weeks to months**, from several causes." },
+      { t: "How the types are told apart", b: "RPGN is typed by immunofluorescence. **Granular (lumpy bumpy)** = immune complex (PSGN, **SLE**, IgA, HSP). **No deposits** = **pauci-immune**, usually **ANCA positive**." },
+      { t: "What causes pauci immune disease", b: "Pauci-immune RPGN: **GPA**, **microscopic polyangiitis**, or idiopathic." },
     ],
   },
   {
@@ -212,8 +212,8 @@ export default [
     x: 'The arrow marks a crescent. When glomerular capillaries rupture, fibrin leaks into Bowman space. The fibrin makes parietal cells and macrophages pile up into a crescent, and kidney function falls over days to weeks (RPGN).',
     hy: ['What a crescent is made of: fibrin plus parietal cells, monocytes and macrophages.', 'Linear IF crescents: anti-GBM disease.', 'Granular IF crescents: immune complexes (PSGN, lupus).', 'Negative IF crescents: ANCA vasculitis (pauci-immune).'],
     more: [
-      { t: "How a crescent forms", b: "The injury **disrupts the glomerular basement membrane**, leaving **gaps in the capillary wall**. **Clotting factors** such as **fibrinogen** pass through the gaps into Bowman's space. **Inflammatory cells**, such as **lymphocytes and macrophages**, also pass through. The clotting factors **start the coagulation cascade**, which lays down **large amounts of fibrin**. The inflammatory cells **multiply** and release **growth factors and cytokines**. The macrophages' factors **enhance fibrin deposition**. The cytokines **recruit interstitial fibroblasts** and make the **parietal cells** of Bowman's capsule **proliferate**. The glomerulus becomes **increasingly hypercellular and fibrotic**. Crescents **eventually scar**, and the kidney injury becomes **irreversible**." },
-      { t: "What RPGN is", b: "Crescents are **diagnostic of RPGN**, a syndrome of **severe kidney injury**. RPGN occurs in several diseases, such as **anti glomerular basement membrane (Goodpasture) disease** and **granulomatosis with polyangiitis**. Like other nephritic syndromes, RPGN presents with **hematuria, hypertension and progressive kidney failure**. In RPGN, however, the kidney fails and progresses to **end stage renal disease especially quickly**, over **weeks to months**." },
+      { t: "How a crescent forms", b: "**GBM ruptures** → **fibrin** and **macrophages** spill into Bowman space → **parietal cells proliferate**. Crescents then **scar**, so the damage becomes **irreversible**." },
+      { t: "What RPGN is", b: "Crescents = **RPGN** (eg **Goodpasture**, **GPA**): hematuria, hypertension, and **ESRD within weeks to months**." },
     ],
   },
   {
@@ -248,8 +248,8 @@ export default [
     x: 'This is lupus nephritis. Anti-dsDNA antibodies bind DNA to form immune complexes. These sit under the endothelium, switch on complement and inflame the glomeruli, giving red cell casts.',
     hy: ['Most common and most severe lupus kidney lesion: class IV, diffuse proliferative.', 'Light microscopy in class IV: wire-loop capillaries from subendothelial deposits.', 'IF in lupus: full house (IgG, IgA, IgM, C3, C1q).', 'Markers of a lupus flare: anti-dsDNA rises, C3 and C4 fall.'],
     more: [
-      { t: "How the kidney is injured", b: "In lupus nephritis, immune complexes of **DNA and anti DNA** form in the circulation and deposit in the **glomerulus**, the kidney's filtering tuft of capillaries. The complexes can settle in the **mesangium** (the supporting core of the glomerulus), in the **subendothelial space** (beneath the inner lining of the capillary) or in the **subepithelial space** (beneath the outer layer facing the urine). The deposits switch on **complement**, a set of blood proteins that attack tagged targets. Complement draws in **inflammatory cells**. The inflammatory cells damage the glomerulus, and **kidney function falls**. Tissue injury from deposited immune complexes is called **type III hypersensitivity**." },
-      { t: "Tracking the disease", b: "Anti DNA antibody levels often **rise before kidney disease becomes clinically apparent**. Anti DNA levels can therefore be used to **monitor disease activity**." },
+      { t: "How the kidney is injured", b: "**DNA-anti-DNA complexes** deposit in the **mesangium, subendothelial or subepithelial space** → **complement** → inflammation. This is **type III hypersensitivity**." },
+      { t: "Tracking the disease", b: "**Anti-dsDNA rises before** kidney disease shows, so it is used to **monitor activity**." },
     ],
   },
   {
@@ -278,8 +278,8 @@ export default [
     x: 'This is membranoproliferative GN (MPGN). Immune complexes build up under the endothelium. The mesangium then grows into the capillary wall and splits the GBM, which looks like a tram track. Hepatitis B and C are classic triggers.',
     hy: ['MPGN on silver stain: double-contoured tram-track GBM.', 'Infections that cause MPGN: hepatitis C (often with cryoglobulins) and hepatitis B.', 'Typical presentation: nephritic and nephrotic features together, with low complement.', 'Autoantibody in complement-driven MPGN: C3 nephritic factor.'],
     more: [
-      { t: "How MPGN presents", b: "The immune complexes **activate complement pathways**. Complement activation causes **inflammatory damage** to the glomeruli. The damage can produce features of **nephrotic syndrome**, such as **proteinuria and edema**, and of **nephritic syndrome**, such as **hematuria**." },
-      { t: "What each microscope shows", b: "**Light microscopy** shows **large, lobular glomeruli** that are **hypercellular**. The extra cells come from proliferation of **mesangial cells, endothelial cells and white blood cells**. Immune complex deposition **thickens the capillary walls** and prompts the synthesis of **new basement membrane material**. The new material gives a **split, tram track appearance** with special stains. **Immunofluorescence** shows a **granular pattern of IgG and C3** in the capillary walls and mesangium. **Electron microscopy** shows **subendothelial deposits**, meaning deposits between the basement membrane and the endothelium, plus **mesangial deposits**." },
+      { t: "How MPGN presents", b: "Complexes activate **complement** → a **mixed nephritic-nephrotic** picture: **hematuria** plus **proteinuria and edema**." },
+      { t: "What each microscope shows", b: "LM: **hypercellular, lobular glomeruli** with **tram-track** double basement membrane. IF: **granular IgG and C3**. EM: **subendothelial** and mesangial deposits." },
     ],
   },
   {
@@ -311,10 +311,10 @@ export default [
     x: 'This is minimal change disease, the most common nephrotic syndrome in children. Under the light microscope the glomeruli look normal and IF is negative. Only electron microscopy shows the lesion: flattened (effaced) podocyte foot processes.',
     hy: ['Common triggers: infection, allergy or a vaccine; Hodgkin lymphoma in adults.', 'Type of proteinuria: selective, mostly albumin.', 'First treatment: steroids, which usually work.', 'Next step if steroids fail: biopsy to look for FSGS.'],
     more: [
-      { t: "What triggers minimal change disease", b: "Minimal change disease is often **idiopathic**, meaning no cause is found. Minimal change disease can also follow a trigger. Triggers include **respiratory infections**, **immunizations** and **insect stings or bites**." },
-      { t: "How the filter starts leaking albumin", b: "After the trigger, **T cells malfunction** and produce a **glomerular permeability factor**, possibly **interleukin 13**. The permeability factor **damages the podocytes**, the cells whose foot processes cover the outside of the glomerular capillaries. The factor also **reduces the negative charge** of the **glomerular basement membrane**. Normally, the negative charge **repels albumin**, which is also negatively charged. With less negative charge, **albumin passes through the filter**. The loss is **selective for albumin**. The albumin loss causes **low blood albumin** and **edema**." },
-      { t: "What the biopsy shows", b: "Most children with minimal change disease are **diagnosed presumptively** from the clinical picture, and **biopsy is usually unnecessary**. If a biopsy is done, **light microscopy shows normal glomeruli**. **Immunofluorescence shows no immunoglobulin or complement deposits**. **Electron microscopy shows diffuse effacement and fusion of the podocyte foot processes**." },
-      { t: "What happens with treatment", b: "The foot process changes are **usually reversible with corticosteroids**. Most children **improve rapidly** and have an **excellent long term outlook**." },
+      { t: "What triggers minimal change disease", b: "Usually **idiopathic**; triggers include **URIs**, **immunizations** and **insect stings**." },
+      { t: "How the filter starts leaking albumin", b: "**T cells** release a **permeability factor** (possibly **IL-13**) → podocyte damage and **loss of GBM negative charge** → **selective albuminuria**." },
+      { t: "What the biopsy shows", b: "Biopsy usually **not needed**. LM **normal**, IF **negative**, EM **podocyte foot process effacement**." },
+      { t: "What happens with treatment", b: "Foot process changes **reverse with steroids**; excellent prognosis." },
     ],
   },
   {
@@ -345,10 +345,10 @@ export default [
     x: 'The filter is normally negatively charged, and albumin is negatively charged too, so the filter repels it. In minimal change disease this negative charge is lost. Albumin leaks through, while bigger proteins like IgG are still held back by size.',
     hy: ['Molecules that give the filter its negative charge: heparan sulfate and sialoglycoproteins.', 'Why only albumin leaks: the charge barrier is lost but the size barrier is intact.', 'Threshold for nephrotic syndrome: more than 3.5 g of protein a day.', 'The nephrotic picture: heavy proteinuria, low albumin, oedema, high lipids.'],
     more: [
-      { t: "What the disease is", b: "Generalized swelling and massive protein loss after an upper respiratory infection point to minimal change disease, the **most common cause of nephrotic syndrome in children**." },
-      { t: "Why the immune system is blamed", b: "Minimal change disease is caused by **immune dysregulation**. Four features point to this: its links with **respiratory infections**, **immunizations** and **allergic (atopic) disorders**, and its **excellent response to corticosteroids**." },
-      { t: "How the filter is damaged", b: "The immune dysfunction leads to overproduction of a **glomerular permeability factor**, possibly **interleukin 13**. The permeability factor **directly damages the podocytes**. The podocyte **foot processes flatten and fuse**. The glomerular basement membrane also **loses its negative charge**. Albumin, which is negatively charged, is **no longer repelled** and passes into the urine." },
-      { t: "What the biopsy shows", b: "Despite the dramatic illness, **light microscopy and immunofluorescence look completely normal**. The flattening of the podocyte foot processes can be seen **only with electron microscopy**." },
+      { t: "What the disease is", b: "Edema and heavy proteinuria after a URI = **minimal change disease**, the **most common nephrotic syndrome in children**." },
+      { t: "Why the immune system is blamed", b: "An **immune** cause is suggested by links to **infections**, **immunizations**, **atopy**, and the **excellent steroid response**." },
+      { t: "How the filter is damaged", b: "A **permeability factor** (possibly **IL-13**) → **foot processes fuse** and the GBM **loses negative charge** → albumin leaks." },
+      { t: "What the biopsy shows", b: "**LM and IF are normal**. Foot process effacement is seen **only on EM**." },
     ],
   },
   {
@@ -379,12 +379,12 @@ export default [
     x: 'Losing albumin in the urine lowers blood oncotic pressure. The liver responds by making more of all its proteins, including lipoproteins. Cholesterol rises, and some of the fat spills into the urine.',
     hy: ['Main cause of high lipids in nephrotic syndrome: the liver making more lipoprotein.', 'Fat in the urine under polarised light: Maltese-cross fatty casts and oval fat bodies.', 'Clot risk in nephrotic syndrome: antithrombin III is lost in the urine; renal vein thrombosis is classic.', 'Infection risk in nephrotic syndrome: IgG is lost in the urine.'],
     more: [
-      { t: "What minimal change disease looks like", b: "Minimal change disease is the **most common cause of nephrotic syndrome in children**. Minimal change disease typically starts **suddenly after an upper respiratory infection**." },
-      { t: "The four features of nephrotic syndrome", b: "The first feature is **heavy protein loss in the urine**: more than **3.5 g per day in adults** or more than **50 mg/kg per day in children**. The second is **low serum albumin**, below **3 g/dL**. The third is **generalized edema**. The fourth is **hyperlipidemia**." },
-      { t: "Two ways edema forms", b: "Two mechanisms, **underfilling** and **overfilling**, contribute to edema in nephrotic syndrome. How much each contributes **varies over time and between patients**. In **overfilling**, the kidney **retains sodium as a primary problem**. The retained sodium expands the blood volume and raises **hydrostatic pressure**, pushing fluid into the tissues. **Underfilling** is especially important in **minimal change disease in children**." },
-      { t: "Step one: protein leaks", b: "The glomerular capillaries become **more permeable to plasma proteins**. A **massive amount of protein**, mostly **albumin**, is lost in the urine." },
-      { t: "Step two: fluid leaves the vessels", b: "The large fall in serum albumin lowers the **oncotic pressure** inside the blood vessels. Fluid moves into the **interstitial space**, the tissue between cells, forming **edema**." },
-      { t: "Step three: the body retains salt and water", b: "The fluid shift leaves the blood vessels **underfilled**. Underfilling switches on the **renin angiotensin aldosterone system**, raising **aldosterone** (**secondary hyperaldosteronism**). Underfilling also raises **antidiuretic hormone** secretion. The kidneys **retain sodium and water**. Because oncotic pressure is still low, the retained fluid **leaks back out** into the tissues and **worsens the edema**." },
+      { t: "What minimal change disease looks like", b: "**Most common nephrotic syndrome in children**; starts **suddenly after a URI**." },
+      { t: "The four features of nephrotic syndrome", b: "Nephrotic syndrome: proteinuria **above 3.5 g/day** (adults) or **50 mg/kg/day** (children), **albumin below 3 g/dL**, **edema** and **hyperlipidemia**." },
+      { t: "Two ways edema forms", b: "Edema comes from **underfilling** (low oncotic pressure, key in **childhood MCD**) and **overfilling** (primary renal **sodium retention**)." },
+      { t: "Step one: protein leaks", b: "Leaky capillaries → **massive albumin loss** in the urine." },
+      { t: "Step two: fluid leaves the vessels", b: "Low albumin → **low oncotic pressure** → fluid moves into the interstitium → **edema**." },
+      { t: "Step three: the body retains salt and water", b: "Underfilled vessels → **RAAS** (**secondary hyperaldosteronism**) and **ADH** → salt and water retained, which **leaks out** and **worsens the edema**." },
     ],
   },
   {
@@ -417,8 +417,8 @@ export default [
     x: 'This is membranous nephropathy, the most common primary nephrotic syndrome in white adults. Antibodies against PLA2R on podocytes form deposits under the podocytes (subepithelial). The GBM grows up around them, giving spikes on silver stain.',
     hy: ['Antibody behind primary membranous nephropathy: anti-PLA2R.', 'Biopsy: subepithelial deposits with spike-and-dome GBM.', 'Secondary causes to look for: drugs (NSAIDs, penicillamine), hepatitis B, lupus, solid tumours.', 'Classic complication: renal vein thrombosis (sudden flank pain and haematuria).'],
     more: [
-      { t: "How the antibodies cause disease", b: "Antibodies against PLA2R, **mainly IgG4**, can cause **immune deposits in the glomerulus**. The antibodies are thought to be a **major factor** in **primary (idiopathic) membranous nephropathy**. Primary membranous nephropathy is a **common cause of nephrotic syndrome in adults**." },
-      { t: "How the antibody test is used", b: "Anti PLA2R antibodies are **highly specific** for membranous nephropathy. A **positive titer effectively rules out** other causes of nephrotic syndrome, such as focal segmental glomerulosclerosis. A positive titer **may avoid the need for a kidney biopsy**. Antibody titers also **track disease activity**. **Serial measurements** show whether **immunosuppressive treatment** is working." },
+      { t: "How the antibodies cause disease", b: "**Anti-PLA2R** (mainly **IgG4**) causes **primary membranous nephropathy**, a **common adult nephrotic syndrome**." },
+      { t: "How the antibody test is used", b: "Anti-PLA2R is **highly specific**: a positive titer **can replace biopsy**, and serial titers **track treatment response**." },
     ],
   },
   {
@@ -450,8 +450,8 @@ export default [
     x: 'Penicillamine can cause membranous nephropathy. The drug triggers immune deposits under the podocytes, which leak protein. That is why the urine now shows heavy protein and nothing else. It often improves once the drug is stopped.',
     hy: ['Drugs that cause membranous nephropathy: penicillamine, gold, NSAIDs.', 'Uses of penicillamine: Wilson disease, cystinuria, rheumatoid arthritis.', 'Other penicillamine side effects: drug-induced lupus, myasthenia, low vitamin B6.', 'Kidney effect of Wilson disease itself: proximal tubule damage (Fanconi), not glomerular disease.'],
     more: [
-      { t: "What penicillamine does to the lab trend", b: "**Penicillamine** is a **first line** treatment for Wilson disease. Penicillamine is a **copper chelating agent**, meaning a drug that grabs onto copper. Penicillamine dissolves the copper, and the kidneys then **excrete the copper in the urine**. At the start of treatment, **urine copper is high**, as in the girl's results from six months ago. As chelation continues, the toxic copper stores shrink. Urine copper therefore **falls**, although urine copper stays **above the normal level** for a healthy person. Penicillamine can **partly reverse liver damage**. Some patients still have **mildly raised transaminases**, the liver enzymes." },
-      { t: "Why the protein appeared", b: "**Kidney toxicity** is a possible side effect of penicillamine. The kidney toxicity can appear **months to years** into treatment. The kidney toxicity most often presents as **nephrotic syndrome** with **proteinuria**, caused by **membranous nephropathy**. The cause of the membranous nephropathy is **uncertain**. The biopsy shows **diffuse thickening of the glomerular capillary walls** without a marked increase in glomerular cells." },
+      { t: "What penicillamine does to the lab trend", b: "**Penicillamine chelates copper** → urine copper **high at first**, then **falls** as stores shrink (but stays above normal)." },
+      { t: "Why the protein appeared", b: "Penicillamine can cause **membranous nephropathy** (**nephrotic syndrome**) **months to years** in: **thick capillary walls** without hypercellularity." },
     ],
   },
   {
@@ -481,10 +481,10 @@ export default [
     x: 'The biopsy shows amyloid: Congo red-positive deposits that glow apple-green under polarised light. In AL amyloidosis the deposits are light chains from a plasma cell clone. Serum protein electrophoresis, with free light chains, finds that clone.',
     hy: ['Stain that proves amyloid: Congo red, apple-green under polarised light.', 'AL amyloid comes from: light chains made by a plasma cell clone (myeloma or similar).', 'AA amyloid comes from: chronic inflammation (RA, IBD, TB, familial Mediterranean fever).', 'Other organs amyloid loves: heart (restrictive cardiomyopathy), tongue, liver.'],
     more: [
-      { t: "What amyloid is", b: "Amyloidosis is a disorder of **protein folding**. Misfolded proteins form **insoluble fibrils**. The fibrils are deposited **outside cells**, causing **organ dysfunction**." },
-      { t: "Why the stain glows", b: "The fibrils line up **in parallel**. Parallel fibrils bind **Congo red** in a regular pattern. The regular binding produces the **birefringence** (a double colour shift) seen under polarized light, which is **pathognomonic** for amyloidosis." },
-      { t: "Why the kidney leaks protein", b: "Different starting proteins produce amyloid fibrils with different effects, depending on **where they are deposited**. **Kidney amyloid** is deposited in the **glomerulus**. Glomerular deposits cause protein loss, typically in the **nephrotic range**." },
-      { t: "The main types of systemic amyloidosis", b: "Amyloid names start with \"A\" followed by a short name for the starting protein. **AL (primary)** amyloid comes from **immunoglobulin light chains** made in excess by a **plasma cell dyscrasia**. AL amyloid causes **kidney disease**, an **enlarged liver and spleen**, **heart muscle disease** (more with AL than AA), **peripheral neuropathy**, an **enlarged tongue (macroglossia)** and **easy skin bruising**. **AA (secondary)** amyloid comes from **serum amyloid A**, an **acute phase reactant** made in excess during **chronic infection or inflammation**. AA amyloid shares the same organ targets as AL amyloid. **ATTR (age related)** amyloid comes from **transthyretin** (prealbumin) that builds up over time, mainly in **elderly men**. ATTR amyloid causes **heart muscle disease**, **carpal tunnel syndrome** and other **peripheral neuropathy**. ATTR also occurs in a **hereditary form** that affects **younger people**. **Dialysis related** amyloid comes from **beta 2 microglobulin** that is poorly cleared in **end stage kidney disease on dialysis**. Dialysis related amyloid causes **shoulder joint disease (scapulohumeral arthritis)** and **carpal tunnel syndrome**." },
+      { t: "What amyloid is", b: "Amyloid = **misfolded proteins** forming **insoluble extracellular fibrils** → organ dysfunction." },
+      { t: "Why the stain glows", b: "Parallel fibrils bind **Congo red** → **apple-green birefringence** under polarized light, which is **pathognomonic**." },
+      { t: "Why the kidney leaks protein", b: "Kidney amyloid deposits in the **glomerulus** → **nephrotic-range proteinuria**." },
+      { t: "The main types of systemic amyloidosis", b: "**AL**: **light chains** (plasma cell dyscrasia); **macroglossia**, bruising, heart. **AA**: **serum amyloid A** (chronic inflammation). **ATTR**: **transthyretin**; heart and **carpal tunnel** in elderly men. **Dialysis**: **beta-2 microglobulin**; shoulder and carpal tunnel." },
     ],
   },
   {
@@ -517,7 +517,7 @@ export default [
     x: 'Endocarditis keeps bacterial antigen in the blood for weeks. Antibodies bind it, and the immune complexes lodge in the glomeruli. They switch on complement and cause nephritis with red cell casts.',
     hy: ['Usual organism: Staph aureus, especially in people who inject drugs.', 'Complement in endocarditis GN: low, with granular deposits on IF.', 'Low-complement nephritis list: PSGN, endocarditis, lupus, MPGN, cryoglobulinaemia.', 'Main treatment: treat the endocarditis, and the GN usually settles.'],
     more: [
-      { t: "How endocarditis inflames the glomerulus", b: "In some patients with IE, **immune complexes**, clumps of antibody bound to bacterial antigen, form in the circulation. The complexes **deposit in the glomerular capillary wall** and cause **diffuse proliferative glomerulonephritis**. The capillary wall looks **thickened**, with deposits both **beneath the lining (subendothelial)** and **beneath the outer layer (subepithelial)**. Light microscopy shows **extra cells (hypercellularity)** similar to **poststreptococcal glomerulonephritis** or **membranoproliferative glomerulonephritis**. The glomerulonephritis can cause **acute kidney insufficiency**." },
+      { t: "How endocarditis inflames the glomerulus", b: "IE immune complexes deposit **subendothelial and subepithelial** → **diffuse proliferative GN** (hypercellular, like **PSGN**) → **AKI**." },
     ],
   },
 
@@ -554,9 +554,9 @@ export default [
     x: 'Albumin in the urine is the first sign of diabetic kidney damage. An ACE inhibitor relaxes the efferent arteriole, which lowers pressure inside the glomerulus. Less pressure means less albumin leak and slower kidney damage.',
     hy: ['Screening test for diabetic kidney disease: urine albumin-to-creatinine ratio, yearly.', 'Why a dipstick misses early disease: it cannot detect albumin at 30 to 300 mg a day.', 'Drug to add for extra kidney protection: an SGLT2 inhibitor.', 'Combination to avoid: an ACE inhibitor together with an ARB.'],
     more: [
-      { t: "How the damage unfolds over the years", b: "The glomeruli are the tiny filtering units of the kidney. The **glomerular filtration rate** (GFR) is how much blood the glomeruli filter each minute. In the first stage, **hyperfiltration**, the glomeruli enlarge (**glomerular hypertrophy**) and the GFR rises. In the next stage, **incipient nephropathy**, several changes appear together. The **mesangium**, the support tissue between the glomerular capillaries, expands. The **glomerular basement membrane**, the filter wall, thickens. Glassy material builds up in the walls of the small arteries (**arteriolar hyalinosis**). Moderately increased albuminuria and **high blood pressure** also appear at the incipient stage. In the stage of **overt nephropathy**, nodules form in the mesangium (**Kimmelstiel Wilson lesions**). Scar tissue also builds up around the tubules (**tubulointerstitial fibrosis**). Protein loss becomes obvious, **nephrotic syndrome** can develop, and the GFR falls. Without treatment, albuminuria is followed by steady loss of kidney function that ends in **end stage renal disease**, meaning kidney failure." },
-      { t: "What slows the damage", b: "Good **blood sugar control** and **blood pressure control** both slow diabetic nephropathy. **ACE inhibitors** such as lisinopril slow the damage further. **Angiotensin II receptor blockers** also slow the damage further. Angiotensin II receptor blockers are drugs that stop angiotensin II from binding its receptor." },
-      { t: "Why an ACE inhibitor protects the kidney", b: "Early diabetic nephropathy has **raised filtration pressure** inside the glomeruli. The **efferent arteriole** is the small artery leaving the glomerulus. Angiotensin II squeezes the efferent arteriole selectively, which raises glomerular pressure further. Blocking angiotensin II **lowers glomerular pressure**. In the short term, an ACE inhibitor lowers glomerular filtration. With long term use, an ACE inhibitor **reduces albumin loss** and slows progression to overt kidney failure. The protection **does not depend on lowering systemic blood pressure**, so the benefit also appears in people without high blood pressure." },
+      { t: "How the damage unfolds over the years", b: "**Hyperfiltration** (high GFR) → **mesangial expansion**, **GBM thickening**, **hyaline arteriolosclerosis**, albuminuria → **Kimmelstiel-Wilson nodules**, nephrotic syndrome → **ESRD**." },
+      { t: "What slows the damage", b: "Slow it with **glucose and BP control**, plus an **ACE inhibitor** or **ARB**." },
+      { t: "Why an ACE inhibitor protects the kidney", b: "Angiotensin II **constricts the efferent arteriole**. ACE inhibitors **lower glomerular pressure** → **less albuminuria**, even in people **without hypertension**." },
     ],
   },
   {
@@ -588,9 +588,9 @@ export default [
     x: 'Early diabetes makes the kidney filter more, not less. Extra glucose and sodium are reabsorbed together in the proximal tubule, so less salt reaches the macula densa. The kidney reads this as low flow and dilates the afferent arteriole, raising GFR.',
     hy: ['Order of diabetic kidney disease: high GFR first, then albuminuria, then falling GFR.', 'What dilates the afferent arteriole: low salt at the macula densa (tubuloglomerular feedback).', 'What constricts the efferent arteriole: angiotensin II.', 'Drugs that reduce hyperfiltration: ACE inhibitors, ARBs and SGLT2 inhibitors.'],
     more: [
-      { t: "Why extra glucose raises filtration", b: "One of the earliest changes is a rise in the **filtered glucose load**, the amount of glucose entering the tubules. In the **proximal tubule**, the **sodium glucose cotransporter** carries glucose and sodium back into the blood together. More filtered glucose therefore means **more sodium reabsorption** in the proximal tubule. Less sodium and fluid then reach the **macula densa**, a group of sensor cells further along the tubule. Low delivery to the macula densa switches on **tubuloglomerular feedback**, the kidney's system for adjusting filtration. The **afferent arteriole**, the vessel entering the glomerulus, **dilates**. The **efferent arteriole**, the vessel leaving the glomerulus, **constricts** under the **renin angiotensin system**. Together, the two changes **raise intraglomerular capillary pressure**. The higher pressure produces an **increased glomerular filtration rate** (hyperfiltration) and **glomerular hypertrophy**, meaning enlarged glomeruli." },
-      { t: "Why hyperfiltration helps at first", b: "The higher filtration rate appropriately **offsets the excess sodium reabsorption**. Offsetting the sodium reabsorption **prevents fluid retention**." },
-      { t: "What years of high pressure do", b: "Over a long period, **chronically raised glomerular pressure** changes the structure of the glomeruli. The **glomerular basement membrane thickens**. The **mesangium**, the support tissue between glomerular capillaries, **expands**. The **podocyte foot processes**, the finger like projections of the filter cells, **broaden**. The structural changes let small amounts of albumin into the urine, **30 to 300 mg/day**, called **moderately increased albuminuria**. Albuminuria is the **earliest clinical sign** of diabetic nephropathy. Albuminuria typically appears **before any appreciable rise in serum creatinine**. **Arteriolar hyalinosis** and **hypertension** also appear at the albuminuria stage. Later, **widespread glomerulosclerosis** develops and **glomerular filtration falls** while urine albumin loss rises. The late stage also brings **Kimmelstiel Wilson nodules**, **tubulointerstitial fibrosis**, overt proteinuria and **nephrotic syndrome**." },
+      { t: "Why extra glucose raises filtration", b: "More filtered glucose → more **SGLT** sodium reabsorption → **less sodium at the macula densa** → **afferent dilates**, **efferent constricts** → **hyperfiltration**." },
+      { t: "Why hyperfiltration helps at first", b: "Early hyperfiltration **offsets the extra sodium reabsorption**, preventing fluid retention." },
+      { t: "What years of high pressure do", b: "Years of high pressure → **GBM thickening**, **mesangial expansion** → **moderate albuminuria (30-300 mg/day)**, the **earliest sign**, before creatinine rises. Later: **Kimmelstiel-Wilson nodules** and falling GFR." },
     ],
   },
   {
@@ -626,8 +626,8 @@ export default [
     x: 'The biopsy shows round pink nodules in the glomeruli: Kimmelstiel-Wilson nodules. They are the classic lesion of diabetic kidney disease. Sugar sticks to proteins (glycation), thickening the GBM and expanding the mesangium into nodules.',
     hy: ['Arteriole change that points to diabetes: hyaline thickening of the efferent arteriole.', 'Kidney size in diabetic CKD: normal or large, unlike most CKD.', 'How to tell diabetic nodules from amyloid: amyloid is Congo red-positive.', 'Leading cause of end-stage kidney disease in adults: diabetes.'],
     more: [
-      { t: "How the nodules destroy the glomerulus", b: "Over time, the expanding mesangium and the growing nodules **press on the glomerular capillaries**. The compressed capillaries **lose their filtering function**. Protein loss worsens steadily. The worsening protein loss can lead to overt **nephrotic syndrome**, with swelling of the limbs, **heavy proteinuria** and **fatty casts**. **High blood pressure** and **kidney failure** can follow. The urine sediment is usually **bland**, with **no misshapen red cells** and **no red cell casts**." },
-      { t: "What the nodules mean for the future", b: "Diabetic nephropathy from either **type 1 or type 2 diabetes** is the most common cause of nodular glomerulosclerosis. Nodular glomerulosclerosis means the glomerular damage is **irreversible**. Nodular glomerulosclerosis also predicts a **rapid decline** in kidney function. Diabetic nephropathy also causes **glomerular basement membrane thickening** and **hyaline arteriolosclerosis**. Kimmelstiel Wilson nodules belong to the **overt stage** of diabetic nephropathy, which follows the hyperfiltration and incipient stages. The overt stage also brings tubulointerstitial fibrosis, overt proteinuria, nephrotic syndrome and a falling filtration rate." },
+      { t: "How the nodules destroy the glomerulus", b: "Nodules **compress the capillaries** → worsening proteinuria → **nephrotic syndrome**, then **kidney failure**. Sediment is **bland**, with no RBC casts." },
+      { t: "What the nodules mean for the future", b: "**Diabetes** (type 1 or 2) is the commonest cause of **nodular glomerulosclerosis**. The nodules mean **irreversible damage** and a **rapid decline**." },
     ],
   },
   {
@@ -655,10 +655,10 @@ export default [
     x: 'The arterioles show onion-skin layering and fibrinoid necrosis: malignant hypertension. Very high pressure injures the arteriole walls, which thicken in rings. Keeping blood pressure under control would have prevented it.',
     hy: ['Arterioles in benign hypertension: hyaline arteriolosclerosis.', 'Arterioles in malignant hypertension: hyperplastic onion-skin layers with fibrinoid necrosis.', 'Kidney surface in malignant hypertension: flea-bitten pinpoint bleeds.', 'Malignant hypertension means: BP around 180/120 or more with organ damage (papilloedema, encephalopathy, AKI).'],
     more: [
-      { t: "How very high pressure damages vessels", b: "Very high blood pressure **damages the endothelium**, the lining of the vessels. The damage causes **inflammation**, **cell necrosis** and **leakage of plasma proteins**, such as **fibrinogen and clotting factors**, out of the vessels." },
-      { t: "What the kidney shows", b: "Fibrinogen and clotting factors leak through the damaged lining and **deposit fibrin in the vessel walls**. The fibrin appears as **ring shaped, acellular, pink deposits**, called **fibrinoid necrosis**. Over time, the damaged tissue releases **growth factors**. The growth factors cause **concentric layers of collagen** and **proliferating smooth muscle cells** to form. The layers give the arteriole an **onion skin** appearance, called **hyperplastic arteriosclerosis**, as seen on this slide." },
-      { t: "What the narrowed vessels cause", b: "Both changes **narrow and eventually close off the arteriole lumens**. The narrowing **reduces glomerular perfusion and filtration**. Reduced perfusion **activates the RAAS**. RAAS activation can **raise blood pressure further** and **impair circulation to other organs**." },
-      { t: "How it is prevented", b: "Hypertensive emergency is treated with **antihypertensive therapy**, which lowers blood pressure to **prevent end organ damage**." },
+      { t: "How very high pressure damages vessels", b: "Very high BP **damages the endothelium** → plasma proteins like **fibrinogen leak** into vessel walls." },
+      { t: "What the kidney shows", b: "Acute: **fibrinoid necrosis**. Later: **onion-skin** layers of collagen and smooth muscle = **hyperplastic arteriolosclerosis**." },
+      { t: "What the narrowed vessels cause", b: "Narrowed arterioles → **low glomerular perfusion** → **RAAS** → BP rises further." },
+      { t: "How it is prevented", b: "Treat with **antihypertensives** to prevent **end organ damage**." },
     ],
   },
 ];
