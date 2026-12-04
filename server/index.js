@@ -1772,6 +1772,8 @@ async function resolveMatchPool(lobby) {
     pool = await journeyDuelPool(opts, opts.journeyTrack).catch(() => []);
   } else if (opts.source === 'all') {
     pool = questionBank.slice();
+  } else if (hyFun.SOURCES.includes(opts.source)) {
+    pool = hyFun.poolFor(opts.source);
   } else {
     pool = questionBank.filter(q => (q.game_modes || []).includes(opts.source));
   }
@@ -2134,8 +2136,11 @@ const DUEL_JOURNEY_SOURCE = 'first_aid_journey';
 // touches nothing still gets Medathon's own questions. A duel reads it as its
 // own pool, which is what its default always was.
 const MATCH_DEFAULT_SOURCE = 'default';
+// HY Diseases, HY Pathology and HY Pharmacology: client-code banks, served
+// from server/hyfun/pool.json rather than filtered out of questionBank.
+const hyFun = require('./hyfun');
 const duelSources = () => [
-  MATCH_DEFAULT_SOURCE, 'pvp_duel', 'battle_royale', 'all', DUEL_JOURNEY_SOURCE, ...QUESTION_BANK_MODE_IDS,
+  MATCH_DEFAULT_SOURCE, 'pvp_duel', 'battle_royale', 'all', DUEL_JOURNEY_SOURCE, ...QUESTION_BANK_MODE_IDS, ...hyFun.SOURCES,
 ];
 const DUEL_WIN_BY = ['hp', 'rounds'];
 const DUEL_ROUNDS_MIN = 3;

@@ -34,6 +34,10 @@ const DUEL_SOURCES = [
   { id: 'clinical',           label: 'Clinical' },
   { id: 'amboss_200_concepts', label: 'Amboss 200 Concepts' },
   { id: 'medrx',              label: 'MedRx' },
+  // The HY Fun Qbanks (server/hyfun). Offered in a Medathon only for now.
+  { id: 'hy_diseases',        label: 'HY Diseases',     modes: ['medathon'] },
+  { id: 'hy_pathology',       label: 'HY Pathology',    modes: ['medathon'] },
+  { id: 'hy_pharmacology',    label: 'HY Pharmacology', modes: ['medathon'] },
   { id: 'battle_royale',      label: 'Battle Royale pool' },
   { id: 'all',                label: 'Everything' },
 ];
@@ -1010,7 +1014,7 @@ export default function PlayPage({
                       value={duelSource}
                       onChange={(e) => onDuelOptions?.({ ...duelOptions, source: e.target.value })}
                     >
-                      {DUEL_SOURCES.map(s => (
+                      {DUEL_SOURCES.filter(s => !s.modes || s.modes.includes(lobbyGameMode)).map(s => (
                         <option key={s.id} value={s.id}>{s.label}</option>
                       ))}
                     </select>
