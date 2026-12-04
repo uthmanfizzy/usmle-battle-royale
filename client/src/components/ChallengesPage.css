@@ -143,3 +143,5 @@
   .pc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pc-title h1 { font-size: 24px; }
 }
+.pc-time { display: flex; align-items: center; gap: 8px; }
+.pc-time input { flex: 1; min-width: 0; }

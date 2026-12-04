@@ -25,6 +25,19 @@ export const addDays = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() 
 export const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / DAY_MS);
 export const today = () => ymd(new Date());
 export const newId = () => Math.random().toString(36).slice(2, 10);
+export const isTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+/** When the challenge begins: its start date at its start time (local). */
+export const startMoment = (c) => {
+  const d = parseDay(c.start);
+  if (isTime(c.startTime)) d.setHours(Number(c.startTime.slice(0, 2)), Number(c.startTime.slice(3)));
+  return d;
+};
+/** "13:00" in the player's own clock style (1:00 PM where that's usual). */
+export const fmtTime = (s) => {
+  if (!isTime(s)) return '';
+  const d = new Date(2000, 0, 1, Number(s.slice(0, 2)), Number(s.slice(3)));
+  return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+};
 
 /**
  * Everything the page shows about one challenge.
@@ -34,8 +47,10 @@ export const newId = () => Math.random().toString(36).slice(2, 10);
 export function challengeStatus(c, p) {
   const now = today();
   const span = daysBetween(c.start, c.end) + 1;
-  const dayNo = Math.min(span, Math.max(0, daysBetween(c.start, now) + 1)); // 1-based; 0 = not begun
-  const daysLeft = now > c.end ? 0 : now < c.start ? span : daysBetween(now, c.end) + 1;
+  // A start time (e.g. 13:00) keeps it "starting soon" until then on the start day.
+  const begun = Date.now() >= startMoment(c).getTime();
+  const dayNo = begun ? Math.min(span, Math.max(0, daysBetween(c.start, now) + 1)) : 0; // 1-based; 0 = not begun
+  const daysLeft = now > c.end ? 0 : !begun ? span : daysBetween(now, c.end) + 1;
   const done = p ? p.done : 0;
   const left = Math.max(0, c.target - done);
   const pct = Math.min(100, (done / c.target) * 100);
@@ -48,7 +63,7 @@ export function challengeStatus(c, p) {
 
   let status;
   if (done >= c.target) status = 'done';
-  else if (now < c.start) status = 'upcoming';
+  else if (!begun) status = 'upcoming';
   else if (now > c.end) status = 'missed';
   else if (c.kind === 'days') {
     // Can still be done only if enough days remain.
