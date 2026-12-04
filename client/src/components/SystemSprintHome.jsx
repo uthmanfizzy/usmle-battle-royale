@@ -115,7 +115,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
               {systems.map(s => (
                 <button key={s.id} type="button" className={`ssh-sys${system === s.id ? ' is-on' : ''}`} aria-pressed={system === s.id} onClick={tap(() => setSystem(s.id))}>
                   <span className="ssh-sys-icon">{s.icon}</span>
-                  <span className="ssh-sys-text"><b>{s.name}</b><small>{s.counts?.all ?? '…'} questions · {Object.keys(s.counts || {}).length ? 'FA Step 1 + Step 2 CK' : 'loading'}</small></span>
+                  <span className="ssh-sys-text"><b>{s.name}</b><small>{s.counts?.all ?? '…'} questions · {!Object.keys(s.counts || {}).length ? 'loading' : (s.counts.step2 || 0) > (s.counts.both || 0) ? 'FA Step 1 + Step 2 CK' : 'FA Step 1'}</small></span>
                   {system === s.id && <span className="ssh-check">✓</span>}
                 </button>
               ))}

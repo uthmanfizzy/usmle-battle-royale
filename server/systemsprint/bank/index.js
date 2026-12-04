@@ -27,6 +27,13 @@ const SOURCES = {
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: require('./cyber-msk'), cyberPrefix: 'MSKX',
   },
+  repro: {
+    // Reproductive (embryology, anatomy, physiology, pathology, pharmacology); why-wrong notes are inline.
+    file: [...require('./repro-1'), ...require('./repro-2'), ...require('./repro-3'), ...require('./repro-4')],
+    prefix: 'REP', name: 'Reproductive', icon: '🤰',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: require('./cyber-repro'), cyberPrefix: 'REPX',
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
