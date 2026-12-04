@@ -42,11 +42,14 @@ export const PLANNER_MODES = [
   Q('pvp_duel', 'PvP Duel', '🤺', 20, 'Online'),
   Q('scan_master', 'Scan Master', '🔬', 30, 'Online'),
   Q('hy_blitz', 'HY Blitz', '⚡', 15, 'Online'),
+  Q('clue_ladder', 'Clue Ladder', '🪜', 45, 'Online'),
+  Q('system_sprint', 'Psychosis', '🌀', 30, 'Online'),
   Q('solo', 'Solo Practice', '🧠', 60, 'Practice'),
   Q('training_grounds', 'Training Grounds', '🎯', 60, 'Practice'),
   Q('tower', 'Tower', '🏰', 75, 'Practice'),
   Q('anking', 'AnKing Flashcards', '🃏', 15, 'Practice'),
   Q('hy_flashcards', 'HY Flashcards', '⭐', 15, 'Practice'),
+  Q('anki', 'Anki', '🧠', 15, 'Practice'),
   Q('amboss_hy_ethics', 'Amboss HY Ethics', '⚖️', 60, 'Practice'),
   Q('kaplan_hy_ethics', 'Kaplan HY Ethics', '🎓', 60, 'Practice'),
   T('ecg_reader', 'ECG Reader', '💓'), T('abg_reader', 'ABG Reader', '🧪'),
@@ -56,9 +59,10 @@ export const PLANNER_MODES = [
   T('murmurs', 'Murmurs', '🩺'), T('pv_loops', 'PV Loop Lab', '🫀'),
   T('clot_cascade', 'Clot Cascade', '🩸'), T('vitamin_vault', 'Vitamin Vault', '🍊'),
   T('pathway_navigator', 'Pathway Navigator', '🧭'), T('onco_atlas', 'Onco Atlas', '🎗️'),
-  T('hy_bigotry', 'HY Bigotry', '🌍'),
-  T('hy_diseases', 'HY Diseases', '🩺'), T('hy_pathology', 'HY Pathology', '🔬'), T('hy_pharmacology', 'HY Pharmacology', '💊'),
-  T('uw_concise', 'MW Concise', '⚡'),
+  // HY Fun and MW Concise are Qbanks: each run reports its questions answered.
+  Q('hy_diseases', 'HY Diseases', '🩺', 75, 'HY Fun & Concise'), Q('hy_pathology', 'HY Pathology', '🔬', 75, 'HY Fun & Concise'),
+  Q('hy_pharmacology', 'HY Pharmacology', '💊', 75, 'HY Fun & Concise'), Q('hy_bigotry', 'HY Bigotry', '🌍', 60, 'HY Fun & Concise'),
+  Q('uw_concise', 'MW Concise', '⚡', 90, 'HY Fun & Concise'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));
 export const modeInfo = (mode) => BY_MODE[mode] || { mode, label: mode.replace(/_/g, ' '), icon: '🎮', secPerQ: 60, unit: 'questions' };

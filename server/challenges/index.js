@@ -31,6 +31,12 @@
 
 const innerCircle = require('../innercircle');
 const hyFun = require('../hyfun');
+const faHyq = require('../fahyq');
+// Client-side Qbanks (MW Concise, HY Bigotry): their case ids, built by
+// tools/challenge-banks/build.mjs.
+let clientBanks = {};
+try { ({ banks: clientBanks } = require('./banks.json')); }
+catch (err) { console.warn('[challenges] banks.json unavailable —', err.message); }
 
 const DAY_MS = 86400000;
 const MAX = 20;
@@ -62,25 +68,77 @@ function coverTargets() {
     const ids = hyFun.poolFor(src).map(q => String(q.id).replace(/^hyf_/, ''));
     if (ids.length) out[src] = { label: `${HY[src][0]} — whole Qbank`, icon: HY[src][1], mode: src, ids: new Set(ids), group: 'HY Fun Qbanks' };
   }
+  // FA HY Qs: a bank per First Aid chapter (server code).
+  const faAll = faHyq.CHAPTERS.flatMap(c => (faHyq.BANKS[c.id] || []).map(q => q.id));
+  if (faAll.length) {
+    out.fa_hy_qs = { label: 'FA HY Qs — every chapter', icon: '🎯', mode: 'fa_hy_qs', ids: new Set(faAll), group: 'First Aid' };
+    for (const c of faHyq.CHAPTERS) {
+      const ids = (faHyq.BANKS[c.id] || []).map(q => q.id);
+      if (ids.length) out[`fa_hy_qs:${c.id}`] = { label: `FA HY Qs — ${c.name}`, icon: c.icon || '🎯', mode: 'fa_hy_qs', ids: new Set(ids), group: 'First Aid' };
+    }
+  }
+  // MW Concise and HY Bigotry: whole bank, then each subject.
+  for (const [mode, b] of Object.entries(clientBanks)) {
+    const all = b.subjects.flatMap(x => x.ids);
+    if (!all.length) continue;
+    out[mode] = { label: `${b.label} — whole Qbank`, icon: b.icon, mode, ids: new Set(all), group: b.group };
+    for (const x of b.subjects) {
+      if (x.ids.length) out[`${mode}:${x.id}`] = { label: `${b.label} — ${x.name}`, icon: x.icon || b.icon, mode, ids: new Set(x.ids), group: b.group };
+    }
+  }
   for (const v of Object.values(out)) v.total = v.ids.size;
   coverCache = out;
   return out;
 }
 
-const publicTargets = () => Object.entries(coverTargets())
+// Banks that live in the database (FA Images, Amboss 200 Concepts): read
+// through the loader index.js hands to mount(), kept for 10 minutes.
+let dbLoader = null;
+let dbCache = { at: 0, targets: {} };
+let dbPending = null;
+async function dbTargets() {
+  if (!dbLoader) return {};
+  if (Date.now() - dbCache.at < 10 * 60000) return dbCache.targets;
+  if (!dbPending) {
+    dbPending = dbLoader().then(list => {
+      const targets = {};
+      for (const t of list || []) {
+        const ids = new Set((t.ids || []).map(String));
+        if (ids.size) targets[t.key] = { label: t.label, icon: t.icon, mode: t.mode, ids, total: ids.size, group: t.group };
+      }
+      dbCache = { at: Date.now(), targets };
+      return targets;
+    }).catch(err => {
+      console.warn('[challenges] database banks unavailable —', err.message);
+      return dbCache.targets;
+    }).finally(() => { dbPending = null; });
+  }
+  return dbPending;
+}
+
+const DB_SCOPE = /^(?:fa_images|amboss_200)(?::[a-z0-9_]{1,40})?$/;
+
+/** Every bank a 'cover' challenge can name. */
+async function allTargets() {
+  return { ...coverTargets(), ...(await dbTargets()) };
+}
+
+const publicTargets = (covers) => Object.entries(covers)
   .map(([key, v]) => ({ key, label: v.label, icon: v.icon, total: v.total, group: v.group }));
 
-function cleanChallenges(raw) {
-  const covers = coverTargets();
+function cleanChallenges(raw, covers = coverTargets()) {
   return (Array.isArray(raw) ? raw : []).slice(0, MAX).map(c => {
     if (!c || typeof c !== 'object') return null;
     const kind = ['cover', 'questions', 'minutes', 'days'].includes(c.kind) ? c.kind : null;
     const scope = String(c.scope || '');
     if (!kind || !isDate(c.start) || !isDate(c.end) || c.end < c.start) return null;
-    if (kind === 'cover' ? !covers[scope] : !/^[a-z0-9_]{1,60}$/.test(scope)) return null;
+    // A database bank (FA Images, Amboss 200) may be unreadable for a moment:
+    // keep such a challenge, with the size it was saved with, rather than drop it.
+    const dbScope = kind === 'cover' && !covers[scope] && DB_SCOPE.test(scope);
+    if (kind === 'cover' ? !covers[scope] && !dbScope : !/^[a-z0-9_]{1,60}$/.test(scope)) return null;
     const span = Math.round((Date.parse(c.end) - Date.parse(c.start)) / DAY_MS) + 1;
     if (span > 730) return null;
-    const target = kind === 'cover' ? covers[scope].total
+    const target = kind === 'cover' ? (dbScope ? clampInt(c.target, 1, 100000) : covers[scope].total)
       : clampInt(c.target, 1, kind === 'days' ? span : kind === 'minutes' ? 200000 : 100000);
     if (!target) return null;
     return {
@@ -130,10 +188,9 @@ async function readRatings(supabase, userId, mode) {
  * { [id]: { done, today, daily: [per-day amounts from start to today/end] } }
  * tz = getTimezoneOffset() of the player, so days are their local days.
  */
-async function progressFor(supabase, userId, challenges, tz) {
+async function progressFor(supabase, userId, challenges, tz, covers = coverTargets()) {
   const out = {};
   if (!supabase || !challenges.length) return out;
-  const covers = coverTargets();
   const startMs = (d) => Date.parse(`${d}T00:00:00Z`) + tz * 60000;
   const now = Date.now();
   const dayOf = (t, start) => Math.floor((t - startMs(start)) / DAY_MS);
@@ -168,6 +225,7 @@ async function progressFor(supabase, userId, challenges, tz) {
 
   const byMode = new Map();
   for (const c of coverChs) {
+    if (!covers[c.scope]) continue;
     const mode = covers[c.scope].mode;
     if (!byMode.has(mode)) {
       byMode.set(mode, readRatings(supabase, userId, mode).catch(err => {
@@ -178,15 +236,16 @@ async function progressFor(supabase, userId, challenges, tz) {
   }
   for (const c of coverChs) {
     const t = covers[c.scope];
+    if (!t) continue; // a database bank that could not be read just now
     const rows = await byMode.get(t.mode);
     const span = dayOf(startMs(c.end), c.start) + 1;
     const daily = Array(span).fill(0);
     let prior = 0;
     for (const r of rows) {
-      if (!t.ids.has(r.question_id)) continue;
-      const t = Date.parse(r.updated_at);
-      const d = dayOf(t, c.start);
-      if (t < beginMs(c)) { if (c.countPrior) prior += 1; }
+      if (!t.ids.has(String(r.question_id))) continue;
+      const at = Date.parse(r.updated_at);
+      const d = dayOf(at, c.start);
+      if (at < beginMs(c)) { if (c.countPrior) prior += 1; }
       else if (d < span) daily[d] += 1;
     }
     out[c.id] = summarise(daily, c, startMs, now, prior);
@@ -207,44 +266,47 @@ function summarise(daily, c, startMs, now, prior = 0) {
   };
 }
 
-function mount(app, { supabase, requireAuth, rateLimit, isMissingTable }) {
+function mount(app, { supabase, requireAuth, rateLimit, isMissingTable, loadDbTargets }) {
+  if (loadDbTargets) dbLoader = loadDbTargets;
   const tzOf = (v) => clampInt(v, -840, 840) ?? 0;
 
-  async function readStored(userId) {
+  async function readStored(userId, covers) {
     const { data, error } = await supabase.from('personal_challenges').select('challenges')
       .eq('user_id', userId).maybeSingle();
     if (error) {
       if (isMissingTable(error, 'personal_challenges')) return { missingTable: true, challenges: null };
       throw error;
     }
-    return { challenges: data ? cleanChallenges(data.challenges) : null };
+    return { challenges: data ? cleanChallenges(data.challenges, covers) : null };
   }
 
-  app.get('/api/challenges/targets', rateLimit(60, 60000), (req, res) => res.json({ targets: publicTargets() }));
+  app.get('/api/challenges/targets', rateLimit(60, 60000), async (req, res) => res.json({ targets: publicTargets(await allTargets()) }));
 
   // The stored list and its progress.
   app.get('/api/challenges', requireAuth, rateLimit(60, 60000), async (req, res) => {
-    const out = { challenges: null, stored: false, missingTable: false, progress: {}, targets: publicTargets() };
+    const covers = await allTargets();
+    const out = { challenges: null, stored: false, missingTable: false, progress: {}, targets: publicTargets(covers) };
     if (!supabase) return res.json(out);
     try {
-      const s = await readStored(req.userId);
+      const s = await readStored(req.userId, covers);
       out.missingTable = !!s.missingTable;
       if (s.challenges) { out.challenges = s.challenges; out.stored = true; }
     } catch (err) {
       console.warn('[challenges] read failed —', err.message);
     }
-    out.progress = await progressFor(supabase, req.userId, out.challenges || [], tzOf(req.query.tz));
+    out.progress = await progressFor(supabase, req.userId, out.challenges || [], tzOf(req.query.tz), covers);
     res.json(out);
   });
 
   // Progress for a list the client holds (browser-only until the table exists).
   app.post('/api/challenges/progress', requireAuth, rateLimit(60, 60000), async (req, res) => {
-    const list = cleanChallenges(req.body?.challenges);
-    res.json({ progress: await progressFor(supabase, req.userId, list, tzOf(req.body?.tz)) });
+    const covers = await allTargets();
+    const list = cleanChallenges(req.body?.challenges, covers);
+    res.json({ progress: await progressFor(supabase, req.userId, list, tzOf(req.body?.tz), covers) });
   });
 
   app.put('/api/challenges', requireAuth, rateLimit(60, 60000), async (req, res) => {
-    const challenges = cleanChallenges(req.body?.challenges);
+    const challenges = cleanChallenges(req.body?.challenges, await allTargets());
     if (!supabase) return res.json({ ok: false });
     try {
       const { error } = await supabase.from('personal_challenges').upsert(
@@ -263,4 +325,4 @@ function mount(app, { supabase, requireAuth, rateLimit, isMissingTable }) {
   });
 }
 
-module.exports = { mount, cleanChallenges, coverTargets, progressFor };
+module.exports = { mount, cleanChallenges, coverTargets, allTargets, progressFor };

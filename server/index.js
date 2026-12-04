@@ -5280,7 +5280,46 @@ require('./fatrivia').mount(app, { rateLimit });
 // Week Planner — weekly study goals measured against activity_sessions (server/studyplan).
 require('./studyplan').mount(app, { supabase, requireAuth, rateLimit, isMissingTable });
 // Personal Challenges — multi-day goals the player sets themselves (server/challenges).
-require('./challenges').mount(app, { supabase, requireAuth, rateLimit, isMissingTable });
+// Database banks a challenge can cover: FA Images (per chapter) and Amboss 200
+// Concepts. Ratings are keyed by fa_images.id and questions.question_id.
+async function challengeDbTargets() {
+  if (!supabase) return [];
+  const out = [];
+  const pages = async (read) => {
+    const all = [];
+    for (let from = 0; from < 50000; from += 1000) {
+      const { data, error } = await read().range(from, from + 999);
+      if (error) throw error;
+      all.push(...(data || []));
+      if (!data || data.length < 1000) break;
+    }
+    return all;
+  };
+  try {
+    const imgs = await pages(() => supabase.from('fa_images').select('id, system').eq('active', true).order('id'));
+    if (imgs.length) {
+      out.push({ key: 'fa_images', label: 'FA Images — every chapter', icon: '🖼️', mode: 'fa_images', group: 'First Aid', ids: imgs.map(r => r.id) });
+      const CH = { biochem: ['Biochemistry', '🧬'], immuno: ['Immunology', '🛡️'], micro: ['Microbiology', '🦠'], path: ['Pathology', '🔬'], pharm: ['Pharmacology', '💊'], cardio: ['Cardiovascular', '❤️'], endo: ['Endocrine', '🦋'], gi: ['Gastrointestinal', '🫃'], heme_onc: ['Hematology & Oncology', '🩸'], msk: ['Musculoskeletal & Skin', '🦴'], neuro: ['Neurology', '🧠'], psych: ['Psychiatry', '🗣️'], renal: ['Renal', '💧'], repro: ['Reproductive', '👶'], resp: ['Respiratory', '🫁'] };
+      const by = new Map();
+      for (const r of imgs) { if (!/^[a-z0-9_]{1,40}$/.test(r.system || '')) continue; if (!by.has(r.system)) by.set(r.system, []); by.get(r.system).push(r.id); }
+      for (const [sys, ids] of by) {
+        const [name, icon] = CH[sys] || [sys, '🖼️'];
+        out.push({ key: `fa_images:${sys}`, label: `FA Images — ${name}`, icon, mode: 'fa_images', group: 'First Aid', ids });
+      }
+    }
+  } catch (err) { if (!isMissingTable(err, 'fa_images')) console.warn('[challenges] fa_images read failed —', err.message); }
+  try {
+    const rows = await pages(() => {
+      let q = supabase.from('questions').select('question_id').contains('game_modes', AMBOSS200_TAG).order('question_id');
+      if (hasRetirement) q = q.is('retired_at', null);
+      return q;
+    });
+    const ids = rows.map(r => r.question_id).filter(Boolean);
+    if (ids.length) out.push({ key: 'amboss_200', label: 'Amboss 200 Concepts — whole bank', icon: '🧭', mode: 'amboss_200', group: 'Question banks', ids });
+  } catch (err) { console.warn('[challenges] amboss 200 read failed —', err.message); }
+  return out;
+}
+require('./challenges').mount(app, { supabase, requireAuth, rateLimit, isMissingTable, loadDbTargets: challengeDbTargets });
 // HY Arrows — Mehlman Rapid Fire's arrow tables (bank is code: server/hyarrows).
 require('./hyarrows').mount(app, { rateLimit });
 
