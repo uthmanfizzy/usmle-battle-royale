@@ -29,7 +29,7 @@ const SOURCES = {
   },
   repro: {
     // Reproductive (embryology, anatomy, physiology, pathology, pharmacology); why-wrong notes are inline.
-    file: [...require('./repro-1'), ...require('./repro-2'), ...require('./repro-3'), ...require('./repro-4')],
+    file: [...require('./repro-1'), ...require('./repro-2'), ...require('./repro-3'), ...require('./repro-4'), ...require('./repro-5'), ...require('./repro-6')],
     prefix: 'REP', name: 'Reproductive', icon: '🤰',
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: require('./cyber-repro'), cyberPrefix: 'REPX',
