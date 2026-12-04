@@ -42,6 +42,7 @@ import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import './HydQbank.css';
 import './MwSetup.css';
+import './BigotrySetup.css';
 import { ReportIssueDialog, QuestionIssuesBadge } from './QuestionIssues';
 import { useMwOriginalFlags, OriginalFlagButton, OriginalFlagToast } from './MwOriginalFlags';
 import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
@@ -186,7 +187,9 @@ export const BANKS = {
     mode: 'hy_bigotry', label: 'HY Bigotry', theme: 'hq-screen--bigotry hq-screen--uwc hq-screen--hyf',
     seenKey: 'mv_hyb_qb_seen', setupKey: 'mv_hyb_qb_setup',
     sqlFile: 'hy-bigotry-ratings-migration.sql',
-    wardList: true, questionList: true,
+    // Its own opener (BigotrySetup), no wards and no Settings sheet: fixed
+    // display prefs under their own key so HY Fun's settings never reach it.
+    caseFiles: true, noSettings: true, prefsKey: 'mv_hyb_prefs_v1', prefDefaults: { ...HYF.prefDefaults, look: 'arcade', split: 'stacked' },
     subjects: BIGOTRY_SUBJECTS, data: BIGOTRY_DATA,
     kicker: 'HY Bigotry · Qbank', h1: ['Who walks ', 'in', '?'],
     blurb: 'Every vignette tells you who the patient is before what is wrong: ancestry, where they live or travelled, what they do. Name the classic diagnosis, then tap the bold clue to see why it matters. These raise the odds; they never settle the diagnosis.',
@@ -834,7 +837,121 @@ function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows
   );
 }
 
+// ── HY Bigotry opener: a dark "case file" look of its own. No settings and no
+// wards: pick a file (Ancestry, Place & travel, Exposure & job), set the
+// session, and see every question's result and rating below.
+const HB_FILE_NOTE = {
+  ancestry: 'Who the patient is',
+  place: 'Where they live or have been',
+  exposure: 'What they do or touched',
+};
+function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, answerS = null }) {
+  const [cfg, setCfg] = useState(() => ({ ...readSetup(bank), chapters: [] }));
+  const save = (next) => { setCfg(next); try { localStorage.setItem(bank.setupKey, JSON.stringify(next)); } catch { /* fine */ } };
+  const ratingsMine = mine.ratings || {};
+  const { inWards, rated, pool, seen } = poolFor(bank, cfg, ratingsMine, {});
+  const want = cfg.size === 0 ? pool.length : Math.min(cfg.size, pool.length);
+  const doneToday = inWards.filter(c => seen.has(c.id)).length;
+
+  const files = bank.subjects.map(sub => ({ sub, w: wardStats(dataFor(bank, sub.id).cases, progress, stats, ratingsMine) }));
+  const all = files.reduce((a, { w }) => ({ seen: a.seen + w.seen, total: a.total + w.total, tries: a.tries + w.tries, right: a.right + w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
+  const ratedAll = files.reduce((n, { sub }) => n + dataFor(bank, sub.id).cases.filter(c => ratingsMine[c.id] && ratingsMine[c.id] !== 'unrated').length, 0);
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const toggleRating = (key) => {
+    const has = cfg.ratings.includes(key);
+    save({ ...cfg, ratings: has ? cfg.ratings.filter(x => x !== key) : [...cfg.ratings, key] });
+    S.tap();
+  };
+  const ratedCount = (key) => inWards.filter(c => (ratingsMine[c.id] || 'unrated') === key).length;
+  const subjName = bank.subjects.find(s => s.id === cfg.subject)?.name || '';
+
+  return (
+    <div className="hq-setup hbs">
+      <div className="hbs-top">
+        <button type="button" className="hbs-back" onClick={onExit}>← {exitLabel}</button>
+        <MusicButton on={musicOn} onToggle={toggleMusic} />
+      </div>
+
+      <header className="hbs-hero">
+        <p className="hbs-kicker"><span className="hbs-dot" /> HY BIGOTRY · CASE FILES</p>
+        <h1>Who walks <em>in</em>?</h1>
+        <p className="hbs-lede">The vignette tells you who before it tells you what. Ancestry, place and exposure raise the odds; they never settle the diagnosis.</p>
+        <dl className="hbs-stats">
+          <div><dt>Seen</dt><dd>{all.seen}<small>/{all.total}</small></dd></div>
+          <div><dt>Right</dt><dd>{all.tries ? `${pct(all.right, all.tries)}%` : '—'}</dd></div>
+          <div><dt>Rated</dt><dd>{ratedAll}</dd></div>
+          <div><dt>Today</dt><dd>{seen.size}</dd></div>
+        </dl>
+      </header>
+
+      <section className="hbs-files" aria-label="Pick a file">
+        {files.map(({ sub, w }, i) => {
+          const on = cfg.subject === sub.id;
+          const right = w.tries ? pct(w.right, w.tries) : null;
+          return (
+            <button key={sub.id} type="button" className={`hbs-file${on ? ' is-on' : ''}`} aria-pressed={on}
+              onClick={() => { if (!on) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } S.tap(); }}>
+              <span className="hbs-file-tab">FILE 0{i + 1}</span>
+              <span className="hbs-file-icon" aria-hidden="true">{sub.icon}</span>
+              <b className="hbs-file-name">{sub.name}</b>
+              <small className="hbs-file-note">{HB_FILE_NOTE[sub.id] || ''}</small>
+              <span className="hbs-meter" aria-label={`${pct(w.seen, w.total)}% seen`}><i style={{ width: `${pct(w.seen, w.total)}%` }} /></span>
+              <span className="hbs-file-nums">
+                <span><b>{w.seen}</b>/{w.total} seen</span>
+                <span>{right == null ? 'not started' : <><b>{right}%</b> right</>}</span>
+              </span>
+              {on && <span className="hbs-file-stamp" aria-hidden="true">OPEN</span>}
+            </button>
+          );
+        })}
+      </section>
+
+      <section className="hbs-session" aria-label="Session">
+        <div className="hbs-row">
+          <span className="hbs-label">Questions</span>
+          <div className="hbs-seg" role="group" aria-label="Questions">
+            {[...SIZES, 0].map(n => (
+              <button key={n} type="button" className={cfg.size === n ? 'is-on' : ''} onClick={() => { save({ ...cfg, size: n }); S.tap(); }}>{n || 'All'}</button>
+            ))}
+          </div>
+          <button type="button" className={`hbs-toggle${cfg.skip ? ' is-on' : ''}`} role="switch" aria-checked={cfg.skip} onClick={() => { save({ ...cfg, skip: !cfg.skip }); S.tap(); }}>
+            <span className="hbs-toggle-knob" aria-hidden="true" />
+            Skip today's <small>({doneToday} done)</small>
+          </button>
+        </div>
+        {mine.signedIn && (
+          <div className="hbs-row hbs-row--wrap">
+            <span className="hbs-label">By rating</span>
+            <div className="hbs-chips">
+              <button type="button" className={cfg.ratings.length ? '' : 'is-on'} onClick={() => { save({ ...cfg, ratings: [] }); S.tap(); }}>Any <small>{inWards.length}</small></button>
+              {FA_RATING_FILTERS.map(r => (
+                <button key={r.key} type="button" className={cfg.ratings.includes(r.key) ? 'is-on' : ''} onClick={() => toggleRating(r.key)}>
+                  {r.icon} {r.label} <small>{ratedCount(r.key)}</small>
+                </button>
+              ))}
+            </div>
+            {mine.problem === 'missing_table' && <p className="hq-rate-warn">Ratings are not saving yet: run {bank.sqlFile} in Supabase.</p>}
+          </div>
+        )}
+        <div className="hbs-go">
+          <p>
+            {pool.length === 0
+              ? (rated.length === 0 ? 'No questions in this file carry that rating yet.' : 'You have done every question in this file today. Turn off “Skip today’s” to go again.')
+              : <><b>{want}</b> from <b>{subjName}</b> · {answerS === 0 ? 'no clock' : `${answerS ?? answerSOf(bank)}s each`}</>}
+          </p>
+          <button type="button" className="hbs-start" disabled={pool.length === 0} onClick={() => onStart(shuffle(pool), cfg.subject, want)}>
+            Open the case{want === 1 ? '' : 's'} →
+          </button>
+        </div>
+      </section>
+
+      <QuestionList cases={inWards} chapters={dataFor(bank, cfg.subject).chapters} progress={progress} stats={stats} ratings={ratingsMine} signedIn={mine.signedIn} />
+    </div>
+  );
+}
+
 function Setup(props) {
+  if (props.bank.caseFiles) return <BigotrySetup {...props} />;
   return props.bank.wordmark ? <MwSetup {...props} /> : <ClassicSetup {...props} />;
 }
 
@@ -2213,9 +2330,9 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   // the clock), and a short note once it is sent.
   const [reportC, setReportC] = useState(null);   // { c, skipping }
   const [reportNote, setReportNote] = useState('');
-  const openSettings = extras ? () => { setSettingsOpen(true); S.tap(); } : undefined;
+  const openSettings = extras && !bank.noSettings ? () => { setSettingsOpen(true); S.tap(); } : undefined;
   const SPLIT_NEXT = { stacked: 'q-left', 'q-left': 'exp-left', 'exp-left': 'stacked' };
-  const cycleLayout = extras ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); S.tap(); } : undefined;
+  const cycleLayout = extras && !bank.noSettings ? () => { setUwcPref({ split: SPLIT_NEXT[uwcPrefs.split] || 'q-left' }); S.tap(); } : undefined;
   const screenExtra = extras ? uwcScreenProps(uwcPrefs) : {};
   activeSfx = extras ? uwcSfx : hydSfx;
   if (extras) setUwcSound(uwcPrefs);
