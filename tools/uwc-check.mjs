@@ -56,6 +56,18 @@ for (const [label, prefix, mod, casesKey, chaptersKey] of subjects) {
     if (c.x.length > 420 || !/[.!?]$/.test(c.x)) at('x must be a short full-sentence explanation');
     if (!Array.isArray(c.hy) || c.hy.length < 1 || c.hy.length > 5) at('needs 1-5 hy points');
     for (const h of c.hy || []) if (!/[.!?]$/.test(h)) at(`hy not a full sentence: ${h.slice(0, 40)}`);
+    // more: optional deep-dive sections [{ t: title, b: text }], titles unique.
+    if (c.more != null) {
+      if (!Array.isArray(c.more) || c.more.length > 6) at('more must be an array of up to 6 sections');
+      const ts = new Set();
+      for (const m of c.more || []) {
+        if (!m?.t || m.t.length > 70) at('more section needs a short title');
+        if (ts.has(m?.t)) at(`more title repeated: ${m?.t}`);
+        ts.add(m?.t);
+        if (!m?.b || m.b.length < 40 || !/[.!?]$/.test(m.b)) at(`more "${m?.t}" needs full-sentence text`);
+        if ((String(m?.b).match(/\*\*/g) || []).length % 2) at(`more "${m?.t}" has an unclosed **`);
+      }
+    }
     if (/[‘’“”]/.test(JSON.stringify(c))) at('smart quotes');
   }
   console.log(`${label}: ${cases.length} cases`, Object.fromEntries([...wards].map(w => [w, cases.filter(c => c.chapter === w).length])));

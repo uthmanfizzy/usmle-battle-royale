@@ -37,6 +37,12 @@ export default [
     },
     x: 'She is dry from days of poor intake, so less blood reaches the kidneys. The tubules themselves are healthy, so they grab back as much sodium and water as they can. That gives a urine sodium below 20 and a BUN that rises faster than creatinine. Fluids fix it.',
     hy: ['FENa in prerenal AKI vs ATN: below 1% in prerenal; above 2% in ATN.', 'BUN-to-creatinine ratio in prerenal AKI: above 20, because urea is reabsorbed along with water.', 'Urine sediment in prerenal AKI: bland, hyaline casts at most.', 'What happens if low flow lasts too long: prerenal AKI turns into ATN.'],
+    more: [
+      { t: "What prerenal injury means", b: "Prerenal AKI = **low renal perfusion** with **intact tubules**. Causes: hypovolemia, **heart failure**, **cirrhosis**, sepsis, **bilateral RAS + ACE inhibitor**, **NSAIDs**." },
+      { t: "How the kidney responds to low volume", b: "**RAAS** → urea, sodium and water reabsorbed → **BUN:Cr above 20**, **urine Na below 20**, **FENa below 1%**. **ADH** → **urine osm above 450**. Urinalysis **bland**." },
+      { t: "What triggers ADH release", b: "ADH is released for **high serum osmolality** (above about 285) and for **nonosmotic** triggers: **nausea, pain, stress, hypotension, hypovolemia, hypoxia, hypoglycemia**." },
+      { t: "How it is treated", b: "**Isotonic IV fluids** restore volume → RAAS and ADH settle → prerenal AKI **resolves**." },
+    ],
   },
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
@@ -66,6 +72,11 @@ export default [
     },
     x: 'Low blood flow around surgery starved the tubule cells of oxygen and they died: ischaemic ATN. Dead cells slough off and clump into muddy brown casts. These block the tubules, and filtrate leaks back through the damaged walls, so GFR falls.',
     hy: ['Hallmark urine finding in ATN: muddy brown granular casts.', 'Urine indices in ATN: urine Na above 40, FENa above 2%.', 'Most common cause of AKI in hospital: ATN.', 'Usual course: recovery in 1 to 3 weeks as tubule cells regrow.'],
+    more: [
+      { t: "Why the surgery put the kidneys at risk", b: "Renal hypoperfusion risks: **heavy blood loss**, **cardiopulmonary bypass**, **aortic clamping**. Worse with **age, CKD, diabetes, heart failure**." },
+      { t: "What shows up in the blood and urine", b: "Creatinine rises with **BUN:Cr below 20** (intrinsic injury) and **oliguria**." },
+      { t: "What the tubules look like under the microscope", b: "Tubule cells are **flattened**, **necrotic** and have **lost their brush border**." },
+    ],
   },
   {
     id: 'uwc_np118', src: 'NP-118', chapter: 'uwc-np-aki', tag: 'ATN: vulnerable segments',
@@ -93,6 +104,12 @@ export default [
     },
     x: 'Septic shock cut blood flow to the kidney. The outer medulla already gets little oxygen. The proximal straight tubule and thick ascending limb sit there and burn lots of ATP pumping sodium, so they die first.',
     hy: ['Segments hit by ischaemic ATN: proximal straight tubule and thick ascending limb.', 'Segment hit by toxic ATN: mainly the proximal tubule.', 'Why the outer medulla is at risk: low oxygen plus high-energy transport.', 'Usual triggers of ischaemic ATN: sepsis, bleeding, surgery.'],
+    more: [
+      { t: "Where ischemic ATN strikes", b: "Ischemic ATN hits the **S3 proximal tubule** (corticomedullary junction) and the **thick ascending limb** (outer medulla): high O2 demand, low supply." },
+      { t: "Why oxygen demand is high there", b: "Both segments do heavy **active transport**. The proximal tubule relies on **fatty acid oxidation**, so it needs lots of **oxygen**." },
+      { t: "Why oxygen supply is low there", b: "The **medulla has the lowest oxygen**: its blood has **already passed the glomeruli**. The **TAL** sits deep in it." },
+      { t: "Which cells escape", b: "**Collecting ducts are spared**: low metabolic rate and **anaerobic glycolysis**." },
+    ],
   },
   {
     id: 'uwc_np054', src: 'NP-054', chapter: 'uwc-np-aki', tag: 'Contrast nephropathy',
@@ -120,6 +137,10 @@ export default [
     },
     x: 'Contrast dye injures the kidney in two ways. It tightens the renal vessels, and it is directly toxic to proximal tubule cells. The result is a toxic form of ATN, with creatinine rising 1 to 3 days after the dye.',
     hy: ['Biggest risk factors for contrast injury: CKD and diabetes, plus dehydration and heart failure.', 'Best prevention: IV fluids and the smallest dose of contrast.', 'Usual course: creatinine peaks in a few days and recovers within 1 to 2 weeks.', 'Other look-alike after catheterisation: cholesterol emboli, which take weeks and cause blue toes and eosinophilia.'],
+    more: [
+      { t: "How contrast injures the kidney", b: "Contrast causes **direct proximal tubule toxicity** (ATN, **muddy brown casts**) and **renal vasoconstriction** (medullary ischemia)." },
+      { t: "How to prevent it", b: "Prevent with **IV normal saline**, the **least contrast** possible, and **no NSAIDs**." },
+    ],
   },
   {
     id: 'uwc_np076', src: 'NP-076', chapter: 'uwc-np-aki', tag: 'Rhabdomyolysis',
@@ -153,6 +174,12 @@ export default [
     },
     x: 'Prolonged seizures broke down muscle (rhabdomyolysis). Muscle releases myoglobin, which the dipstick reads as blood, yet no red cells are seen. Myoglobin clogs and poisons the tubules, causing ATN. Broken muscle cells also release potassium.',
     hy: ['Clue on urinalysis: dipstick positive for blood but no red cells on microscopy.', 'Lab that confirms rhabdomyolysis: very high CK.', 'Electrolytes in rhabdomyolysis: high potassium, high phosphate, low calcium early.', 'Main treatment: lots of IV fluid to flush the myoglobin out.'],
+    more: [
+      { t: "What causes rhabdomyolysis", b: "Causes: **crush injury**, **seizures**, **marathons**, **statins**, **amphetamines**, **heroin**." },
+      { t: "Why the dipstick misleads", b: "Dipstick **blood positive** but **no RBCs** on microscopy = **myoglobinuria**." },
+      { t: "How myoglobin injures the kidney", b: "Filtered myoglobin releases **heme** → **ATN** by **direct toxicity** and **vasoconstriction**." },
+      { t: "What the labs show", b: "**High CK**, **hyperkalemia**, **hyperphosphatemia**, **hyperuricemia** and **low calcium**." },
+    ],
   },
   {
     id: 'uwc_np233', src: 'NP-233', chapter: 'uwc-np-aki', tag: 'Aminoglycoside ATN',
@@ -183,6 +210,12 @@ export default [
     },
     x: 'Gentamicin is taken up by proximal tubule cells and builds up inside them until they die. This is toxic ATN, so the urine shows granular casts and a FENa above 2%. It usually appears after about a week, often without low urine output.',
     hy: ['Two classic aminoglycoside toxicities: kidney (proximal tubule) and ear (hearing and balance).', 'Timing of aminoglycoside kidney injury: after 5 to 10 days of treatment.', 'Electrolytes the injured tubule wastes: potassium and magnesium.', 'Risk goes up with: high trough levels, vancomycin, loop diuretics, older age.'],
+    more: [
+      { t: "How gentamicin reaches the tubules", b: "Aminoglycosides bind the **30S** subunit (gram-negative cover). They are filtered and **concentrate in the proximal tubule**." },
+      { t: "What the drug does to the tubules", b: "They injure tubule **lysosomes and mitochondria** → **proximal tubule ATN** with **granular casts**. Ischemic ATN, by contrast, hits the **outer medulla**." },
+      { t: "Timing and effects", b: "Appears **within about 1 week**, even with **normal blood levels**. Causes **low Mg and phosphate**, sometimes **Fanconi syndrome**, and **nonoliguric** failure." },
+      { t: "Other kidney toxins", b: "Other ATN toxins: **vancomycin**, **cidofovir**, **foscarnet**, **contrast**, **cisplatin**, **heavy metals**, **heme pigment**." },
+    ],
   },
   {
     id: 'uwc_np016', src: 'NP-016', chapter: 'uwc-np-aki', tag: 'ATN recovery phase',
@@ -208,6 +241,11 @@ export default [
     },
     x: 'He is in the recovery phase of ATN. Filtration comes back before the new tubule cells can reabsorb properly. So large amounts of dilute urine pour out, carrying potassium, magnesium and water with it.',
     hy: ['Danger in the oliguric phase of ATN: high potassium, acidosis, fluid overload.', 'Danger in the recovery (polyuric) phase: low potassium, low magnesium, dehydration.', 'Why the recovery phase is polyuric: GFR returns before tubules can reabsorb.', 'What to do in recovery: replace water and electrolytes as they are lost.'],
+    more: [
+      { t: "The initiation stage", b: "ATN has **3 stages**. **Initiation**: the insult (here hemorrhage) and onset of tubular injury." },
+      { t: "The maintenance stage", b: "**Maintenance (oliguric)**, days to weeks: **rising BUN/Cr**, **high K and phosphate**, **anion gap acidosis**, volume overload. Urine: **low osm**, **high Na**, **high FENa**." },
+      { t: "Why recovery brings potassium loss", b: "**Recovery**: GFR returns **before tubular reabsorption** → **polyuria** (can exceed 3 L/day). Main danger: **hypokalemia**; also low Mg, phosphate and calcium." },
+    ],
   },
   {
     id: 'uwc_np171', src: 'NP-171', chapter: 'uwc-np-aki', tag: 'Acute interstitial nephritis',
@@ -237,6 +275,13 @@ export default [
     },
     x: 'This is acute interstitial nephritis, an allergic reaction to a drug inside the kidney. Here the drug is indomethacin, an NSAID. The reaction brings fever, rash, white cells in the urine and a rising creatinine, usually 1 to 2 weeks after starting the drug.',
     hy: ['Common drug causes: NSAIDs, penicillins, PPIs, diuretics, rifampin, sulfa drugs.', 'Classic triad (often incomplete): fever, rash, eosinophilia.', 'Urine in AIN: white cells and white cell casts, sometimes eosinophils.', 'First step in treatment: stop the drug; steroids may help.'],
+    more: [
+      { t: "What the disease is", b: "AIN = **inflammatory cells in the interstitium**, a **hypersensitivity** reaction (IgE and T cells)." },
+      { t: "What causes it", b: "**Up to 75% are drugs**: **NSAIDs**, **penicillins**/beta lactams, **sulfonamides**, **rifampin**, **diuretics**, **PPIs**. Also autoimmune disease, Mycoplasma, Legionella." },
+      { t: "How it presents", b: "Allergic features: **fever**, **rash**, **eosinophilia**. Some have no symptoms." },
+      { t: "What the urine and biopsy show", b: "Urine: **sterile pyuria**, **WBC casts**. **Urine eosinophils** support it but are **not specific**. Biopsy: **interstitial inflammation and edema**." },
+      { t: "How it resolves", b: "Usually **resolves when the drug is stopped**." },
+    ],
   },
   {
     id: 'uwc_np014', src: 'NP-014', chapter: 'uwc-np-aki', tag: 'Papillary necrosis',
@@ -261,6 +306,10 @@ export default [
     },
     x: 'Blood is coming from one ureter, so the bleeding is in the kidney itself. In a young man, papillary necrosis fits: the tips of the medullary pyramids get little blood, die and slough off. Sickle cell trait is the classic cause at this age.',
     hy: ['Causes of papillary necrosis: sickle cell disease or trait, acute pyelonephritis, analgesics (NSAIDs), diabetes.', 'Why the papilla dies first: it is the worst-perfused part of the kidney.', 'Why sickle trait is enough: the medulla is low in oxygen and very salty, so cells sickle there.', 'What a sloughed papilla can do: block the ureter and cause colic.'],
+    more: [
+      { t: "How an upper tract cause is usually found", b: "Upper tract bleeding clues: **flank pain** = stone, **hypertension/proteinuria** = glomerular, **fever and pyuria** = pyelonephritis." },
+      { t: "Why papillary necrosis fits here", b: "No other findings → consider **papillary necrosis**: medullary infarction, papillae slough → **painless gross hematuria**. Causes: **sickle cell**, **analgesics**, **obstruction**, **diabetes**." },
+    ],
   },
   {
     id: 'uwc_np191', src: 'NP-191', chapter: 'uwc-np-aki', tag: 'Ethylene glycol',
@@ -286,6 +335,13 @@ export default [
     },
     x: 'He drank ethylene glycol (antifreeze). The liver turns it into oxalic acid. Oxalate binds calcium and forms crystals that block and poison the tubules, causing AKI.',
     hy: ['Shape of calcium oxalate crystals: envelopes.', 'Blood gases in ethylene glycol poisoning: high anion gap acidosis with a high osmolar gap.', 'Antidote: fomepizole, which blocks alcohol dehydrogenase.', 'How methanol differs: it damages the eyes (blindness), not the kidneys.'],
+    more: [
+      { t: "What ethylene glycol is", b: "Ethylene glycol is in **antifreeze**, coolants and brake fluid; drunk by accident or as an **alcohol substitute**." },
+      { t: "How the poisoning unfolds", b: "First looks **drunk**; **oliguria and flank pain** follow at **24 to 72 hours**." },
+      { t: "Why the breakdown products are the problem", b: "The damage comes from its metabolites, **glycolic acid** and **oxalic acid**." },
+      { t: "How the kidney is injured", b: "**Glycolic acid** is toxic to tubules; **oxalate crystals** block them → **ATN**. Proximal cells **balloon with vacuoles**; urine has **envelope-shaped calcium oxalate** crystals." },
+      { t: "What the tests show", b: "**High anion gap acidosis** (acid metabolites) plus a **high osmolar gap** (the parent alcohol). Urine: **casts and oxalate crystals**." },
+    ],
   },
   {
     id: 'uwc_np152', src: 'NP-152', chapter: 'uwc-np-aki', tag: 'NSAIDs in low-flow states',
@@ -311,6 +367,13 @@ export default [
     },
     x: 'In cirrhosis, blood flow to the kidney is already low. Prostaglandins keep the afferent arteriole open to protect GFR. Ibuprofen blocks prostaglandins, the afferent arteriole narrows, GFR falls and the kidney holds on to more salt and water.',
     hy: ['What prostaglandins do at the glomerulus: dilate the afferent arteriole.', 'What angiotensin II does: constricts the efferent arteriole.', 'Who should avoid NSAIDs: people with heart failure, cirrhosis, CKD or dehydration.', 'Triple whammy for AKI: NSAID plus ACE inhibitor or ARB plus diuretic.'],
+    more: [
+      { t: "How furosemide normally works", b: "**Furosemide** blocks the **Na-K-2Cl** symporter in the **thick ascending limb**." },
+      { t: "How prostaglandins help furosemide", b: "Loop diuretics release **prostaglandins** → more **renal plasma flow and GFR** → more drug delivered to the loop." },
+      { t: "What NSAIDs do", b: "NSAIDs **block prostaglandins**. Harmless when healthy, but in **cirrhosis, heart failure or dehydration** the kidney **depends on prostaglandin vasodilation**." },
+      { t: "What NSAIDs do in this man", b: "In these patients NSAIDs **cut GFR** → less salt reaches the loop → **weaker diuresis** → sodium retained → **ascites and edema**." },
+      { t: "Who should avoid NSAIDs", b: "**Avoid NSAIDs** in **CKD** or **low effective arterial volume**." },
+    ],
   },
   {
     id: 'uwc_np230', src: 'NP-230', chapter: 'uwc-np-aki', tag: 'Analgesic nephropathy',
@@ -341,6 +404,10 @@ export default [
     },
     x: 'Years of daily painkillers slowly damage the kidney interstitium and kill the papillae. The kidneys shrink and scar, and dead papillae calcify. This is analgesic nephropathy, a form of chronic interstitial nephritis.',
     hy: ['Imaging in analgesic nephropathy: small, scarred kidneys with calcified papillae.', 'Cancer risk to remember: urothelial carcinoma of the renal pelvis and bladder.', 'Classic historical culprit: phenacetin in combination painkillers.', 'Urine findings: a few white cells and mild protein, no casts of note.'],
+    more: [
+      { t: "Why the papillae take the hit", b: "NSAIDs **concentrate in the papillae**, cause **oxidative stress** and block prostaglandins → **vasoconstriction** → **ischemic papillary necrosis**." },
+      { t: "What the kidney looks like", b: "Long-term: **chronic interstitial nephritis**, **papillary necrosis**, fibrosis → **shrunken, scarred kidneys** with distorted calyces." },
+    ],
   },
 
   // ── Stones, obstruction and the urinary tract ──────────────────────────
@@ -368,6 +435,11 @@ export default [
     },
     x: 'Repeated UTIs with a big stone filling the kidney means struvite. Bacteria like Proteus make urease, which splits urea into ammonia. Ammonia makes the urine alkaline, and in alkaline urine magnesium ammonium phosphate falls out as stone.',
     hy: ['Bacteria that make struvite: urease producers (Proteus, Klebsiella, Staph saprophyticus).', 'Urine pH with struvite: alkaline, above 7.', 'Crystal shape: coffin lid.', 'Stone shape: staghorn, filling the pelvis and calyces.'],
+    more: [
+      { t: "Why the urine turns alkaline", b: "**Urease** splits urea → **ammonia** → **urine pH above 7** → **struvite** (**magnesium ammonium phosphate**) precipitates." },
+      { t: "Why the stone grows so large", b: "Plenty of urea lets struvite grow fast into a **staghorn calculus** filling the **calyces and pelvis**." },
+      { t: "How the stone shows itself", b: "Symptoms are mostly **infection**: fever, mild flank pain, hematuria. **Colic is uncommon** (too big to pass). Over time: **obstruction** and **atrophy**." },
+    ],
   },
   {
     id: 'uwc_np043', src: 'NP-043', chapter: 'uwc-np-stones', tag: 'Uric acid stones',
@@ -393,6 +465,11 @@ export default [
     },
     x: 'Her ileostomy loses lots of water and bicarbonate. So her urine is small in volume and acidic. Uric acid dissolves poorly in acid, so it crystallises into stones that do not show on a plain X-ray.',
     hy: ['Stone invisible on plain X-ray: uric acid.', 'Urine that favours uric acid stones: low volume and acidic.', 'Other causes of uric acid stones: gout, tumour lysis, high cell turnover.', 'Treatment: alkalinise the urine with potassium citrate and drink more fluid.'],
+    more: [
+      { t: "What makes uric acid precipitate", b: "Uric acid stones: **low urine pH**, **low urine volume** (dehydration, **hot climate**) and **high uric acid** (**gout**, myeloproliferative disease). **Acid urine** turns soluble urate into **insoluble uric acid**." },
+      { t: "Why her urine is acidic", b: "**Chronic diarrhea or colectomy** → **bicarbonate loss** → metabolic acidosis → kidneys excrete more H+ → **acidic urine**. **Metabolic syndrome and diabetes** also lower urine pH." },
+      { t: "How uric acid stones are treated and what else causes them", b: "Treat by **alkalinizing urine** with **potassium citrate** (can **dissolve** stones), and **low purine diet** or **allopurinol**." },
+    ],
   },
   {
     id: 'uwc_np069', src: 'NP-069', chapter: 'uwc-np-stones', tag: 'Cystinuria',
@@ -419,6 +496,11 @@ export default [
     },
     x: 'Hexagonal crystals in a young person with repeated stones means cystinuria. An inherited transporter fault stops the proximal tubule from reabsorbing four amino acids. Cystine is the one that does not dissolve, so it forms stones.',
     hy: ['Amino acids lost in cystinuria: cystine, ornithine, lysine, arginine (COLA).', 'Crystal shape: hexagonal.', 'Screening test: urine nitroprusside (cyanide-nitroprusside) test.', 'Treatment: plenty of fluid, alkalinise the urine, chelators such as tiopronin.'],
+    more: [
+      { t: "What goes wrong in cystinuria", b: "**Autosomal recessive** defect of the **dibasic amino acid transporter** (gut and **proximal tubule**) → **cystine, ornithine, lysine, arginine** lost. Only **cystine** forms stones." },
+      { t: "How cystinuria is confirmed", b: "Screen with the **sodium cyanide-nitroprusside test**: urine turns **red-purple** if cystine is high." },
+      { t: "How cystinuria is treated", b: "Treat with **hydration** and **urine alkalinization** (eg **acetazolamide**)." },
+    ],
   },
   {
     id: 'uwc_np109', src: 'NP-109', chapter: 'uwc-np-stones', tag: 'Calcium oxalate stones',
@@ -442,6 +524,10 @@ export default [
     },
     x: 'Citrate in the urine binds calcium and keeps it dissolved. With too little citrate, calcium is free to bind oxalate and form crystals. Low urine citrate and high urine calcium are the two main risks for calcium stones.',
     hy: ['Most common kidney stone: calcium oxalate.', 'Two main urine risks: high calcium and low citrate.', 'Why a low-calcium diet backfires: less oxalate is bound in the gut, so more is absorbed.', 'Why fat malabsorption causes oxalate stones: fat binds gut calcium, freeing oxalate to be absorbed.'],
+    more: [
+      { t: "What citrate normally does", b: "Urine **citrate binds calcium**, so calcium **cannot form calcium oxalate**." },
+      { t: "What happens when citrate falls", b: "**Hypocitraturia** → **calcium oxalate stones**. Seen in **chronic metabolic acidosis** (**distal RTA**, **chronic diarrhea**). Prevent with **potassium citrate**." },
+    ],
   },
   {
     id: 'uwc_np173', src: 'NP-173', chapter: 'uwc-np-stones', tag: 'Preventing calcium stones',
@@ -467,6 +553,10 @@ export default [
     },
     x: 'Thiazides make the distal tubule reabsorb more calcium. Less calcium is left in the urine, so fewer calcium stones form. Loop diuretics do the opposite and would make stones worse.',
     hy: ['Effect of thiazides on urine calcium: lower.', 'Effect of loop diuretics on urine calcium: higher.', 'Diet advice for calcium stones: more fluid, less salt, normal calcium.', 'Added drug if urine citrate is low: potassium citrate.'],
+    more: [
+      { t: "First mechanism: the distal tubule", b: "Thiazides block the **NaCl cotransporter** in the **DCT** → low cell Na → **basolateral Na-Ca exchanger** pushes Ca out → **more Ca reabsorbed** from the urine." },
+      { t: "Second mechanism: the proximal tubule", b: "Mild **volume depletion** → more proximal sodium and water reabsorption → calcium follows **paracellularly**." },
+    ],
   },
   {
     id: 'uwc_np089', src: 'NP-089', chapter: 'uwc-np-stones', tag: 'Hyperparathyroid stones',
@@ -498,6 +588,10 @@ export default [
     },
     x: 'She has high calcium with low phosphate, which points to primary hyperparathyroidism. Extra PTH raises blood calcium so much that more is filtered than the tubule can reclaim. The excess calcium in the urine forms stones.',
     hy: ['Labs in primary hyperparathyroidism: high calcium, high PTH, low phosphate.', 'Usual cause: a single parathyroid adenoma.', 'Classic symptoms: stones, bones, groans, thrones, psychiatric overtones.', 'Indications for surgery: stones, osteoporosis or markedly high calcium.'],
+    more: [
+      { t: "How hypercalcemia arises in general", b: "Hypercalcemia mediators: **PTH** (hyperparathyroidism), **PTHrP** (solid cancers), **1,25-vitamin D** (**granulomas**, **lymphoma**). Each raises bone resorption, renal reabsorption and gut absorption." },
+      { t: "How a ureteral stone presents", b: "Colicky pain when a stone **blocks drainage**. Sticks at the **UPJ** (flank pain), the **iliac artery crossing**, and the **UVJ** (groin pain). Also **hematuria, nausea, vomiting**." },
+    ],
   },
   {
     id: 'uwc_np104', src: 'NP-104', chapter: 'uwc-np-stones', tag: 'Ureteral obstruction physiology',
@@ -524,6 +618,10 @@ export default [
     },
     x: 'A stone blocks the ureter, so urine backs up into the kidney. The pressure in the tubules and Bowman space rises. That pressure pushes against filtration, so GFR in that kidney falls.',
     hy: ['Effect of obstruction on GFR: falls.', 'Effect on filtration fraction: falls, because GFR drops while plasma flow barely changes.', 'Why creatinine may stay normal: the other kidney makes up for it.', 'Three places stones get stuck: ureteropelvic junction, pelvic brim, vesicoureteric junction.'],
+    more: [
+      { t: "What the stone does", b: "A ureteral stone causes **hydroureter and hydronephrosis** → urine backs up → **tubular hydrostatic pressure rises**." },
+      { t: "Why filtration falls", b: "Glomerular capillary pressure is unchanged, so the **hydrostatic gradient shrinks** → **GFR falls**." },
+    ],
   },
   {
     id: 'uwc_np102', src: 'NP-102', chapter: 'uwc-np-stones', tag: 'Chronic obstruction',
@@ -548,6 +646,10 @@ export default [
     },
     x: 'An enlarged prostate has blocked his outflow for years. The pressure has spread back up both ureters into the kidneys. The pelvis and calyces have ballooned, squashing the kidney tissue until the cortex and medulla are thin.',
     hy: ['Ultrasound of chronic obstruction: dilated pelvis and calyces with a thin rim of cortex.', 'Common causes: BPH, stones, pregnancy, tumours, posterior urethral valves.', 'When creatinine rises: only when both kidneys (or a single kidney) are blocked.', 'What can follow relief of the block: a large post-obstructive diuresis.'],
+    more: [
+      { t: "How BPH causes symptoms", b: "BPH compresses the **prostatic urethra** → **voiding** (hesitancy, weak stream) and **storage** symptoms (frequency, **nocturia**). Later: retention with **overflow incontinence**." },
+      { t: "How BPH damages the kidneys", b: "High bladder pressure → **detrusor hypertrophy** → **bilateral hydronephrosis** and reflux → **scarring** and **CKD**." },
+    ],
   },
   {
     id: 'uwc_np050', src: 'NP-050', chapter: 'uwc-np-stones', tag: 'Stress incontinence',
@@ -573,6 +675,10 @@ export default [
     },
     x: 'Four vaginal births have weakened her pelvic floor. When she coughs, pressure in the abdomen rises, the urethra drops and the sphincter cannot hold. A small amount of urine leaks, with no urge beforehand.',
     hy: ['Stress incontinence: leak with cough, sneeze or lifting.', 'Urge incontinence: sudden need to go from an overactive detrusor.', 'Overflow incontinence: constant dribble from a bladder that does not empty.', 'First treatment for stress incontinence: pelvic floor (Kegel) exercises.'],
+    more: [
+      { t: "What stress incontinence is", b: "**Stress incontinence**: leak with **cough, sneeze, lifting**, from **low sphincter tone** or **urethral hypermobility**. Typical in **multiparous women**." },
+      { t: "How deliveries weaken the sphincter", b: "**Vaginal delivery** can injure the **sphincter or pudendal nerve**. Plus an aging lax pelvic floor → bladder pressure **beats urethral closing pressure**." },
+    ],
   },
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
@@ -606,6 +712,10 @@ export default [
     },
     x: 'MS has damaged the pathway from the brain that keeps the bladder quiet. Without that brake, the detrusor contracts on its own at small volumes. She feels a sudden urge and leaks before reaching the toilet.',
     hy: ['Lesion above the sacral cord (MS, stroke): spastic, overactive bladder with urge incontinence.', 'Lesion at the sacral cord or nerves (S2 to S4): floppy bladder that overflows.', 'Drugs for an overactive bladder: antimuscarinics (oxybutynin) or a beta-3 agonist (mirabegron).', 'Better choice in older adults with memory problems: mirabegron, as antimuscarinics can confuse.'],
+    more: [
+      { t: "How the micturition reflex works", b: "Micturition is a spinal reflex at **S2-S4**. **Parasympathetic**: **detrusor contracts**, internal sphincter relaxes. **Sympathetic**: **internal sphincter contracts**." },
+      { t: "How multiple sclerosis affects the bladder", b: "MS is autoimmune **CNS demyelination**. The **pons and cortex** normally inhibit voiding. A cord lesion **above the sacral level** removes this → **detrusor hyperreflexia** → **urge incontinence**. Late MS: **atonic bladder** → **overflow incontinence**." },
+    ],
   },
   {
     id: 'uwc_np096', src: 'NP-096', chapter: 'uwc-np-stones', tag: 'Atonic bladder',
@@ -631,6 +741,9 @@ export default [
     },
     x: 'Spinal anaesthesia has left his detrusor too weak to empty the bladder. Bethanechol stimulates muscarinic receptors on the detrusor and makes it contract. It is not broken down by cholinesterase, so the effect lasts.',
     hy: ['Bethanechol is: a muscarinic agonist.', 'Uses: non-obstructive urinary retention and postoperative ileus.', 'When never to use it: mechanical obstruction such as BPH.', 'Side effects: sweating, salivation, slow heart rate, bronchospasm.'],
+    more: [
+      { t: "How bethanechol helps", b: "**Bethanechol** (**muscarinic agonist**) **contracts the detrusor** for postoperative retention. **Alpha-1 blockers** also help." },
+    ],
   },
   {
     id: 'uwc_np093', src: 'NP-093', chapter: 'uwc-np-stones', tag: 'Primary vesicoureteral reflux',
@@ -655,6 +768,10 @@ export default [
     },
     x: 'Normally the ureter runs at a slant through the bladder wall, so a contracting bladder squeezes it shut. In infants this tunnel can be too short, so urine flows back up. As the child grows the tunnel lengthens, and the reflux often goes away.',
     hy: ['Cause of primary reflux: a short ureter tunnel through the bladder wall.', 'Test that shows reflux: voiding cystourethrogram.', 'Risk from repeated kidney infections: reflux nephropathy (scarring, hypertension, CKD).', 'Cause of secondary reflux in boys: posterior urethral valves.'],
+    more: [
+      { t: "How the short ureter causes reflux", b: "Detrusor contraction normally **compresses the intravesical ureter**. Too **short** a segment fails → **reflux** → bacteria reach the kidney → **pyelonephritis**." },
+      { t: "Why it resolved", b: "**Mild VUR resolves on its own** as the intravesical ureter **lengthens with growth**." },
+    ],
   },
   {
     id: 'uwc_np180', src: 'NP-180', chapter: 'uwc-np-stones', tag: 'Posterior urethral valves',
@@ -680,5 +797,11 @@ export default [
     },
     x: 'Posterior urethral valves are a thin flap of tissue blocking the urethra in baby boys. The bladder strains against it and thickens. Pressure backs up both ureters, causing reflux and swollen kidneys on both sides.',
     hy: ['Who gets posterior urethral valves: only boys.', 'Prenatal ultrasound sign: keyhole sign of a big bladder and dilated posterior urethra.', 'What severe blockage before birth causes: low amniotic fluid and small lungs (Potter sequence).', 'Treatment: endoscopic removal of the valves; many still develop CKD.'],
+    more: [
+      { t: "How the valves form", b: "**Incomplete canalization** of the urethra leaves a membrane blocking the **posterior urethra** (boys)." },
+      { t: "What the blockage does to the bladder", b: "Obstruction → **bladder distension** and **detrusor hypertrophy** with a **thick bladder wall**." },
+      { t: "What it does to the ureters and kidneys", b: "High bladder pressure → **bilateral vesicoureteral reflux** → **bilateral hydronephrosis**." },
+      { t: "How it is found", b: "Often seen on **prenatal ultrasound**, with **oligohydramnios** if severe. After birth: **distended bladder**, **weak stream**, **UTIs**." },
+    ],
   },
 ];

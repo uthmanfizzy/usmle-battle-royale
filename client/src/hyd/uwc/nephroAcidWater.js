@@ -37,6 +37,11 @@ export default [
     },
     x: 'His gut is dying and pouring out lactic acid, so his kidneys must excrete more acid. The proximal tubule breaks down glutamine into ammonia and new bicarbonate. Ammonia traps acid in the urine as ammonium, and this is the part of acid excretion that can scale up.',
     hy: ['Amino acid the kidney uses to make ammonia: glutamine.', 'What one glutamine yields: two ammonium and two new bicarbonate.', 'Two ways the kidney excretes acid: ammonium and titratable acid (mainly phosphate).', 'Which one increases most in chronic acidosis: ammonium.'],
+    more: [
+      { t: "Why the blood turns acidic", b: "Ischemic bowel → **anaerobic metabolism** → **lactate** → **high anion gap metabolic acidosis** (here 142 - 116 = **26**)." },
+      { t: "How the kidney clears the acid", b: "Acidosis turns on **renal ammoniagenesis**: tubule cells break down **glutamine** → **ammonium** (into the urine) and **new bicarbonate** (into the blood)." },
+      { t: "Why ammonium carries most of the extra acid", b: "Normally about **half** of urine acid is **ammonium**; the rest is **titratable acid** (mainly **phosphate**). In **chronic acidosis**, extra acid excretion is almost all **ammonium**." },
+    ],
   },
   {
     id: 'uwc_np023', src: 'NP-023', chapter: 'uwc-np-ab', tag: 'Proximal RTA (Fanconi)',
@@ -70,6 +75,9 @@ export default [
     },
     x: 'This is Fanconi syndrome. The whole proximal tubule fails to reabsorb. So glucose, phosphate, amino acids and bicarbonate all leak into the urine, causing acidosis, rickets and poor growth.',
     hy: ['Clue that separates Fanconi from diabetes: glucose in the urine with normal blood glucose.', 'Causes of Fanconi syndrome: cystinosis in children; myeloma, Wilson disease, tenofovir and old tetracyclines in adults.', 'Bone disease from phosphate loss: rickets in children, osteomalacia in adults.', 'Urine pH in proximal RTA: can still drop below 5.5 once blood bicarbonate is low.'],
+    more: [
+      { t: "How each lost substance shows up", b: "**Bicarbonate loss** → acidosis. **Phosphate loss** → **rickets** (bowed legs, rachitic rosary). **Glucosuria** with **normal blood glucose** → polyuria. **Low K** → weakness. **Aminoaciduria** → growth failure." },
+    ],
   },
   {
     id: 'uwc_np236', src: 'NP-236', chapter: 'uwc-np-ab', tag: 'Distal (type 1) RTA',
@@ -99,6 +107,11 @@ export default [
     },
     x: 'This is distal (type 1) RTA. The alpha-intercalated cells cannot pump acid into the urine. So little ammonium is excreted, the urine stays above pH 5.5, and potassium is lost. Sjogren syndrome is a classic cause.',
     hy: ['Urine pH in type 1 RTA: always above 5.5.', 'Stone type in type 1 RTA: calcium phosphate.', 'Causes of type 1 RTA: Sjogren, lupus, amphotericin B, obstruction.', 'Treatment: oral alkali such as potassium citrate.'],
+    more: [
+      { t: "What goes wrong in type 1 RTA", b: "Type 1 RTA: **alpha intercalated cells** cannot secrete H+ (failing **H+ ATPase**). Linked to **Sjogren syndrome** and other autoimmune disease." },
+      { t: "What follows from the acid secretion defect", b: "**Normal anion gap acidosis**, **hypokalemia** (weakness), and **urine pH above 5.5**." },
+      { t: "Bones and stones", b: "Acidosis pulls **calcium from bone** → **osteomalacia** and **hypercalciuria** → **calcium phosphate stones** (alkaline urine)." },
+    ],
   },
   {
     id: 'uwc_np184', src: 'NP-184', chapter: 'uwc-np-ab', tag: 'Type 4 RTA',
@@ -125,6 +138,13 @@ export default [
     },
     x: 'Diabetic kidney damage lowers renin and so lowers aldosterone (type 4 RTA). Without aldosterone, less potassium is secreted, so blood potassium rises. High potassium blocks ammonia production, so ammonium excretion falls and acid builds up.',
     hy: ['The one RTA with high potassium: type 4.', 'Classic cause: diabetes with low renin and low aldosterone.', 'Drug causes: ACE inhibitors, ARBs, spironolactone, heparin, NSAIDs, trimethoprim.', 'Why ammonium falls: high potassium blocks ammonia production in the proximal tubule.'],
+    more: [
+      { t: "Why aldosterone is low", b: "Diabetic nephropathy damages the **JG apparatus** → **low renin** → **low aldosterone** (**hyporeninemic hypoaldosteronism**)." },
+      { t: "How aldosterone normally works", b: "Aldosterone: **principal cells** reabsorb Na → negative lumen → **K+ secreted**; **alpha intercalated cells** secrete **H+**." },
+      { t: "What happens without aldosterone", b: "No aldosterone → **hyperkalemia** and **normal anion gap acidosis** = **type 4 RTA**." },
+      { t: "Why serum sodium stays normal", b: "Total body sodium falls, but **serum sodium stays normal** because **ADH adjusts**." },
+      { t: "Other causes of type 4 renal tubular acidosis", b: "Other type 4 RTA causes: **primary aldosterone deficiency**, **spironolactone/eplerenone**, **amiloride/triamterene**." },
+    ],
   },
   {
     id: 'uwc_np053', src: 'NP-053', chapter: 'uwc-np-ab', tag: 'Normal anion gap acidosis',
@@ -153,6 +173,10 @@ export default [
     },
     x: 'His anion gap is 138 minus (110 plus 18), which is 10: normal. A normal gap acidosis means bicarbonate was lost or the kidney cannot excrete acid. With no diarrhoea, an RTA is most likely.',
     hy: ['Anion gap formula: sodium minus (chloride plus bicarbonate); normal about 8 to 12.', 'The two main causes of normal gap acidosis: diarrhoea and RTA.', 'Urine anion gap in diarrhoea: negative, because the kidney excretes plenty of ammonium.', 'Urine anion gap in RTA: positive, because ammonium excretion is low.'],
+    more: [
+      { t: "How a normal gap acidosis arises", b: "NAGMA = **bicarbonate loss**: **diarrhea**, **type 2 RTA** (proximal HCO3 wasting), **types 1 and 4 RTA** (distal H+ secretion fails)." },
+      { t: "Why chloride rises", b: "NAGMA is **hyperchloremic**: **chloride rises** to replace the lost bicarbonate, so the gap stays normal." },
+    ],
   },
   {
     id: 'uwc_np130', src: 'NP-130', chapter: 'uwc-np-ab', tag: 'Salicylate toxicity',
@@ -184,6 +208,11 @@ export default [
     },
     x: 'Aspirin overdose causes two problems at once. First it drives fast breathing, giving a respiratory alkalosis. Then it poisons cell energy production, so lactic acid and ketoacids build up, giving a high gap acidosis. Together the pH ends up near normal.',
     hy: ['Early aspirin overdose: respiratory alkalosis.', 'Later aspirin overdose: high anion gap metabolic acidosis on top.', 'Other clues: ringing in the ears, vomiting, fever.', 'Treatment: IV bicarbonate to alkalinise the urine; dialysis if severe.'],
+    more: [
+      { t: "Why a second disorder must be present", b: "Bicarbonate of 13 is **far below expected compensation** for respiratory alkalosis, and the **gap is 28** → a second disorder: **anion gap metabolic acidosis**." },
+      { t: "Why salicylate produces both", b: "Salicylates **stimulate the medullary respiratory center** → **respiratory alkalosis**, and **uncouple oxidative phosphorylation** → **lactate and ketoacids** → **gap acidosis**." },
+      { t: "What the pH looks like", b: "The two disorders pull opposite ways, so **pH is often near normal**." },
+    ],
   },
   {
     id: 'uwc_np146', src: 'NP-146', chapter: 'uwc-np-ab', tag: 'Pyloric stenosis',
@@ -210,6 +239,14 @@ export default [
     },
     x: 'This is pyloric stenosis. Repeated vomiting loses stomach acid (HCl), leaving extra bicarbonate in the blood: a metabolic alkalosis. The baby breathes more slowly to hold on to CO2, so PCO2 rises.',
     hy: ['Acid-base in pyloric stenosis: low chloride, low potassium, metabolic alkalosis.', 'Classic presentation: projectile non-bilious vomiting at 3 to 6 weeks, olive-shaped mass.', 'Why the urine turns acid (paradoxical aciduria): the kidney saves sodium and swaps out H+ and K+.', 'Order of treatment: fix fluids and potassium first, then pyloromyotomy.'],
+    more: [
+      { t: "Why the baby is dry", b: "**Dry mouth**, **sunken fontanelle** and **tachycardia** = volume depletion." },
+      { t: "First step: losing hydrogen ions", b: "Vomiting loses **H+** (HCl), leaving **bicarbonate in excess**." },
+      { t: "Second step: the kidneys hold on to sodium", b: "Low volume → **RAAS** → **aldosterone** → Na reabsorbed in exchange for **H+ and K+** → alkalosis deepens." },
+      { t: "Third step: the kidneys cannot dump bicarbonate", b: "**Hypovolemia, hypokalemia and hypochloremia** stop the kidney **excreting bicarbonate**." },
+      { t: "Fourth step: potassium and hydrogen trade places", b: "Low K → cells release K+ and **take in H+** → blood becomes **more alkaline**." },
+      { t: "How the alkalosis is fixed", b: "Treat the cause and give **normal saline with potassium** to correct the **hypokalemic, hypochloremic metabolic alkalosis**." },
+    ],
   },
   {
     id: 'uwc_np151', src: 'NP-151', chapter: 'uwc-np-ab', tag: 'Working up alkalosis',
@@ -237,6 +274,13 @@ export default [
     },
     x: 'He has a metabolic alkalosis with low blood pressure. Urine chloride sorts out the cause. Low urine chloride means he lost chloride elsewhere (vomiting, or a diuretic that has worn off); high urine chloride means a diuretic is acting now.',
     hy: ['Urine chloride below 20: vomiting or past diuretic use, fixed by saline.', 'Urine chloride above 20 with low or normal BP: current diuretics, Bartter, Gitelman.', 'Urine chloride above 20 with high BP: too much mineralocorticoid.', 'Why use urine chloride, not sodium: bicarbonate in the urine drags sodium with it.'],
+    more: [
+      { t: "Reading the blood gas", b: "**pH above 7.45** with **high PaCO2** = **metabolic alkalosis** with respiratory compensation." },
+      { t: "How to find the cause", b: "Work up an unclear metabolic alkalosis with **volume status** and **urine chloride**." },
+      { t: "Causes with low urine chloride", b: "**Urine Cl below 20** = **saline responsive**: **vomiting/NG suction**, or **diuretics after they wear off** (urine Cl is high while the diuretic is acting)." },
+      { t: "Causes with high urine chloride and high blood volume", b: "**Urine Cl above 20 + hypertension** = **saline unresponsive**: **mineralocorticoid excess** (**primary hyperaldosteronism**, **Cushing**, **ectopic ACTH**)." },
+      { t: "A special case: Bartter and Gitelman syndromes", b: "**Bartter and Gitelman**: **low volume** but **high urine chloride**, because the channel defect keeps wasting chloride." },
+    ],
   },
   {
     id: 'uwc_np197', src: 'NP-197', chapter: 'uwc-np-ab', tag: 'Hidden diuretic use',
@@ -263,6 +307,14 @@ export default [
     },
     x: 'While furosemide is acting, the kidney loses sodium, chloride and potassium in the urine. So urine chloride and potassium are high, and blood chloride is low. The lost fluid concentrates the bicarbonate left behind, giving an alkalosis.',
     hy: ['Urine chloride with diuretic use: high while the drug is acting.', 'Urine chloride after vomiting: low.', 'Contraction alkalosis: losing fluid without bicarbonate concentrates the bicarbonate left.', 'Why timing matters: once the diuretic wears off, urine chloride falls.'],
+    more: [
+      { t: "Who misuses loop diuretics", b: "Loop diuretics are misused for weight loss in **anorexia** and **bulimia**." },
+      { t: "What the drug does first", b: "Blocking **Na-K-2Cl** loses **Na, Cl, K and water**, and raises H+ excretion → **metabolic alkalosis**." },
+      { t: "What volume loss adds", b: "Volume loss → **secondary hyperaldosteronism** → Na reabsorbed more than Cl → **hypochloremia**." },
+      { t: "Why potassium falls and the alkalosis worsens", b: "Aldosterone drives **K+ and H+ loss** → **hypokalemia** and worse **alkalosis**. **Angiotensin II** adds proximal bicarbonate reabsorption." },
+      { t: "Why the alkalosis persists", b: "**Beta intercalated cells** excrete bicarbonate via **pendrin** (Cl/HCO3 exchanger). **Low tubular chloride** blocks it, so the alkalosis **persists**." },
+      { t: "How timing changes the urine", b: "**Within hours of a dose**: urine **Na, Cl and K high**. After it wears off: **urine Na and Cl fall**, **urine K stays high**." },
+    ],
   },
   {
     id: 'uwc_np159', src: 'NP-159', chapter: 'uwc-np-ab', tag: 'Laxative misuse',
@@ -288,6 +340,12 @@ export default [
     },
     x: 'Chronic laxative use loses potassium in the stool and drains volume. Low volume raises aldosterone, which makes the kidney lose even more potassium and acid. The result is low potassium, high bicarbonate and high aldosterone.',
     hy: ['Acute diarrhoea causes: normal gap metabolic acidosis.', 'Chronic laxative abuse often causes: low potassium with metabolic alkalosis.', 'Why aldosterone is high: volume loss switches on renin and aldosterone.', 'Clue on colonoscopy: melanosis coli (with anthraquinone laxatives).'],
+    more: [
+      { t: "Why she feels this way", b: "Symptoms come from **laxative-induced diarrhea**, common in **bulimia**: the colon loses **potassium and water**." },
+      { t: "First route to alkalosis: potassium loss", b: "Laxatives cause **deep hypokalemia** → cells take in **H+** → acidic tubule cells make more **ammonia** and secrete more **H+** → **more bicarbonate**." },
+      { t: "Second route to alkalosis: aldosterone", b: "**Hypovolemia and hypokalemia** → **RAAS** → **aldosterone** → more H+ excreted and bicarbonate made." },
+      { t: "Why bicarbonate ends up high", b: "These **outweigh the stool bicarbonate loss**, so **serum bicarbonate rises** (alkalosis, not acidosis)." },
+    ],
   },
   {
     id: 'uwc_np186', src: 'NP-186', chapter: 'uwc-np-ab', tag: 'Beta-agonist hypokalaemia',
@@ -315,6 +373,12 @@ export default [
     },
     x: 'Albuterol stimulates beta-2 receptors, which switch on the Na/K pump in muscle. The pump pulls potassium from the blood into cells. Her total body potassium is the same; it has just moved.',
     hy: ['Shift potassium into cells: insulin, beta-2 agonists, alkalosis.', 'Shift potassium out of cells: acidosis, lack of insulin, digoxin, beta-blockers, cell breakdown.', 'How this is used in treatment: albuterol and insulin with glucose lower high potassium.', 'Lab artefact that falsely raises potassium: haemolysis.'],
+    more: [
+      { t: "The ways potassium can fall", b: "Hypokalemia: **low intake**, **renal or GI loss**, or **shift into cells**. After repeated **albuterol**, it is a **shift**." },
+      { t: "Where the body keeps its potassium", b: "**98% of potassium is inside cells**, held there by the **Na-K ATPase**." },
+      { t: "Why the potassium ratio matters", b: "The K+ gradient (**150 inside vs 4 outside**) sets the **resting membrane potential**, so K+ disorders cause **weakness** and **arrhythmias**." },
+      { t: "What else shifts potassium the same way", b: "**Beta-2 agonists**, **catecholamines**, sympathomimetics and **insulin** all stimulate the **Na-K pump** → **transient hypokalemia**." },
+    ],
   },
   {
     id: 'uwc_np231', src: 'NP-231', chapter: 'uwc-np-ab', tag: 'Refeeding hypophosphataemia',
@@ -344,6 +408,10 @@ export default [
     },
     x: 'This is refeeding syndrome. Dextrose triggers insulin, which pulls phosphate into cells to make ATP. In a malnourished person phosphate stores are already low, so blood phosphate crashes and muscles weaken.',
     hy: ['Hallmark of refeeding syndrome: low phosphate.', 'Other electrolytes that fall: potassium and magnesium.', 'Who is at risk: alcohol use disorder, anorexia nervosa, prolonged fasting.', 'Prevention: feed slowly and check and replace electrolytes.'],
+    more: [
+      { t: "What low phosphate does", b: "Phosphate is needed for **ATP**. Low cell phosphate → energy failure → refeeding features: **weakness**, **arrhythmias**, **heart failure**." },
+      { t: "Other causes of low phosphate", b: "**Shift**: **insulin/refeeding**, **respiratory alkalosis**, **hungry bone**. **Low absorption**: **Al/Mg antacids**, steatorrhea. **Renal loss**: **hyperparathyroidism**, **vitamin D deficiency**, **Fanconi**." },
+    ],
   },
 
   // ── Water and sodium balance ───────────────────────────────────────────
@@ -373,6 +441,11 @@ export default [
     },
     x: 'Small cell lung cancer can make ADH on its own (SIADH). ADH makes the kidney keep water, so blood sodium and osmolality fall. The urine stays concentrated, and slight volume expansion keeps urine sodium high.',
     hy: ['SIADH pattern: low serum osm, concentrated urine, urine Na above 40, normal volume.', 'Common causes: small cell lung cancer, brain disease, lung disease, drugs.', 'First treatment: fluid restriction.', 'Speed limit for raising sodium: about 8 to 10 a day, to avoid osmotic demyelination.'],
+    more: [
+      { t: "How ADH is normally controlled", b: "ADH is released for **high serum osmolality** or **low volume**. It makes collecting ducts **reabsorb water**, which then **switches it off**." },
+      { t: "What uncontrolled ADH does", b: "SIADH: **hyponatremia**, **low serum osm**, **high urine osm**, **high urine sodium** (natriuretic peptides)." },
+      { t: "Why body volume stays normal", b: "Patients are **euvolemic**: no JVD, normal BP, because **natriuresis** corrects the early volume gain." },
+    ],
   },
   {
     id: 'uwc_np092', src: 'NP-092', chapter: 'uwc-np-water', tag: 'Drug-induced SIADH',
@@ -404,6 +477,11 @@ export default [
     },
     x: 'Carbamazepine raises ADH release and makes the kidney more sensitive to it. She keeps water, so her sodium falls to 118 with concentrated urine and normal volume: SIADH.',
     hy: ['Drugs that cause SIADH: carbamazepine, SSRIs, cyclophosphamide, vincristine.', 'Drug that does the opposite (nephrogenic DI): lithium.', 'Drug used to treat SIADH by blocking ADH: demeclocycline or a vaptan.', 'Volume status in SIADH: normal, no oedema and no dehydration.'],
+    more: [
+      { t: "What SIADH looks like", b: "SIADH: **hypotonic hyponatremia**, **concentrated urine**, **high urine Na**, **clinically euvolemic** (no edema, no dehydration). **Mild**: nausea, forgetfulness. **Severe**: **seizures, coma**." },
+      { t: "What causes SIADH", b: "Causes: **CNS** (stroke, bleed, trauma), **lung** (**pneumonia**), **cancer** (**small cell lung**), **drugs**." },
+      { t: "Why carbamazepine fits", b: "**Carbamazepine** raises ADH and **renal ADH sensitivity**. Others: **SSRIs**, **TCAs**, **NSAIDs**, **chlorpropamide**, **MDMA**." },
+    ],
   },
   {
     id: 'uwc_np176', src: 'NP-176', chapter: 'uwc-np-water', tag: 'Central DI',
@@ -430,6 +508,12 @@ export default [
     },
     x: 'Water deprivation fails to concentrate her urine, so her kidneys are not getting ADH or not responding to it. When vasopressin is given, urine osmolality jumps from about 100 to 790. Her kidneys respond fine, so the problem is missing ADH: central DI.',
     hy: ['Central DI: urine concentrates only after desmopressin.', 'Nephrogenic DI: urine never concentrates, even with desmopressin.', 'Primary polydipsia: urine concentrates with water deprivation alone.', 'Causes of central DI: head trauma, pituitary surgery, craniopharyngioma.'],
+    more: [
+      { t: "How the collecting duct saves water", b: "ADH binds **V2 receptors** (Gs) → **aquaporin 2** inserted in the luminal membrane → water reabsorbed." },
+      { t: "What diabetes insipidus is", b: "DI: **no ADH (central)** or **no response (nephrogenic)** → **dilute urine** (low osm and specific gravity) → **dehydration and thirst**." },
+      { t: "What causes each type", b: "**Central**: pituitary tumor or surgery, **head trauma**, infiltration, metastases. **Nephrogenic**: **lithium**, amphotericin B, **hypercalcemia**, **hypokalemia**, post-obstructive diuresis." },
+      { t: "How the test separates the types", b: "Water deprivation: urine **stays dilute** in both. **Desmopressin**: urine **concentrates in central DI**, **no change in nephrogenic**." },
+    ],
   },
   {
     id: 'uwc_np181', src: 'NP-181', chapter: 'uwc-np-water', tag: 'Lithium nephrogenic DI',
@@ -456,6 +540,11 @@ export default [
     },
     x: 'Lithium for bipolar disorder enters collecting duct cells and blocks their response to ADH. Aquaporin-2 channels are not inserted, so water cannot be reabsorbed. Urine stays dilute even after 8 hours without drinking: nephrogenic DI.',
     hy: ['Site of lithium\'s effect: collecting duct principal cells.', 'How lithium gets in: through ENaC sodium channels.', 'Drug that blocks lithium entry: amiloride.', 'Other lithium side effects: hypothyroidism, high calcium, chronic kidney damage.'],
+    more: [
+      { t: "Why the specific gravity is abnormal", b: "**Polyuria and polydipsia**, and urine **specific gravity stays low** (should exceed **1.010**) after water deprivation." },
+      { t: "Why lithium is the cause", b: "Bipolar disorder → **lithium**, which **blocks vasopressin** in the collecting ducts → **nephrogenic DI**." },
+      { t: "What happens after stopping lithium", b: "Usually **reverses when lithium stops**, but can be **permanent after years** of use." },
+    ],
   },
   {
     id: 'uwc_np177', src: 'NP-177', chapter: 'uwc-np-water', tag: 'Nephrogenic DI treatment',
@@ -485,6 +574,12 @@ export default [
     },
     x: 'This baby\'s kidneys cannot respond to ADH (nephrogenic DI), so more ADH will not help. A thiazide causes mild volume loss, so the proximal tubule reabsorbs more salt and water. Less water reaches the collecting duct, and less urine is made.',
     hy: ['Paradox to remember: thiazides reduce urine output in nephrogenic DI.', 'Diet that helps: low salt and low protein.', 'Other drugs that help: NSAIDs such as indomethacin.', 'Inherited form in boys: X-linked V2 receptor mutation.'],
+    more: [
+      { t: "Where the resistance lies", b: "Nephrogenic DI: **collecting ducts resist ADH**. Adults: **lithium**. Children: **V2 receptor** or **aquaporin 2** mutations." },
+      { t: "What ADH normally does", b: "Normal ADH response: water reabsorbed → **concentrated urine**; serum sodium, serum osm and urine volume fall." },
+      { t: "Why early treatment matters", b: "Infants **cannot replace water losses** themselves; treat early to avoid **growth and developmental delay**." },
+      { t: "How the treatment works", b: "Paradoxically treated with a **thiazide**: mild volume depletion → **more proximal Na and water reabsorption** → less water reaches the collecting duct." },
+    ],
   },
   {
     id: 'uwc_np058', src: 'NP-058', chapter: 'uwc-np-water', tag: 'Primary polydipsia',
@@ -513,6 +608,11 @@ export default [
     },
     x: 'She drinks far more water than she needs. Her ADH and kidneys work normally, so when water is withheld her urine concentrates. Extra vasopressin adds little. The fix is to drink less.',
     hy: ['Serum sodium in primary polydipsia: low or low-normal.', 'Response to water deprivation: urine concentrates normally.', 'Who gets it: people with psychiatric illness such as schizophrenia.', 'How DI differs: sodium high-normal and urine stays dilute without water.'],
+    more: [
+      { t: "How sodium separates the two", b: "**Primary polydipsia** → **mild hyponatremia**. **DI** → free water loss → **hypernatremia**." },
+      { t: "How the water deprivation test works", b: "Water deprivation: **primary polydipsia concentrates urine** (own ADH works), **DI stays dilute**. **Vasopressin** then raises urine osm in DI but **not in polydipsia** (ADH already maximal)." },
+      { t: "What treatment does", b: "Treat primary polydipsia with **water restriction**." },
+    ],
   },
   {
     id: 'uwc_np026', src: 'NP-026', chapter: 'uwc-np-water', tag: 'Concentrating without ADH',
@@ -537,6 +637,13 @@ export default [
     },
     x: 'The descending limb lets water out into the salty medulla but keeps salt in. So fluid is most concentrated at the bottom of the loop. Without ADH, the collecting duct cannot reabsorb water, so the final urine stays dilute.',
     hy: ['Most concentrated point without ADH: bottom of the loop of Henle.', 'Most dilute point: early distal convoluted tubule.', 'Descending limb: lets water out, not salt.', 'Thick ascending limb: pumps salt out, not water.'],
+    more: [
+      { t: "The proximal tubule", b: "Proximal tubule: solutes and water reabsorbed together → fluid stays **isoosmotic**." },
+      { t: "The descending limb", b: "**Descending limb**: **water out, no solute** → fluid most **concentrated at the hairpin**." },
+      { t: "The thick ascending limb", b: "**Thick ascending limb**: **impermeable to water**, **Na-K-2Cl** removes salt → fluid becomes **hypotonic**." },
+      { t: "The distal convoluted tubule", b: "**Early DCT**: **NaCl symporter**, still **water impermeable** → **even more dilute**." },
+      { t: "The collecting duct without ADH", b: "**Without ADH** (overhydration, **DI**) the collecting duct stays **water impermeable** → urine as low as **50 mOsm/L**; **lowest osm in the distal collecting duct**." },
+    ],
   },
   {
     id: 'uwc_np211', src: 'NP-211', chapter: 'uwc-np-water', tag: 'Diluting segment',
@@ -563,6 +670,11 @@ export default [
     },
     x: 'The thick ascending limb and early distal tubule pump salt out but never let water follow. This is true even when ADH is very high. So fluid in the early distal tubule is always the most dilute in the nephron.',
     hy: ['The diluting segment: thick ascending limb and early distal tubule.', 'Effect of ADH on the diluting segment: none; it stays water-tight.', 'Transporters in the diluting segment: NKCC2 in the loop, NCC in the distal tubule.', 'Where ADH acts to concentrate urine: the collecting duct.'],
+    more: [
+      { t: "From filter to proximal tubule", b: "Bowman space and the proximal tubule are **isoosmotic** to plasma (about **300 mOsm/L**)." },
+      { t: "Through the loop of Henle", b: "**Descending limb** loses water → about **1,200 mOsm/L** at the bend. **Ascending limbs** pump out salt only → about **100 mOsm/L** at the **early DCT**." },
+      { t: "After the early distal tubule", b: "**Low ADH** (well hydrated): **lowest osm in the final collecting duct**. **High ADH** (dehydrated): urine reaches **1,200 to 1,400 mOsm/L**." },
+    ],
   },
   {
     id: 'uwc_np190', src: 'NP-190', chapter: 'uwc-np-water', tag: 'ADH and urea',
@@ -588,6 +700,12 @@ export default [
     },
     x: 'Her urine concentrated after desmopressin, so it was central DI. ADH does two things in the collecting duct. It inserts water channels, and it opens urea channels in the inner medulla. More urea is reabsorbed, so urea clearance falls the most.',
     hy: ['Where ADH increases urea reabsorption: inner medullary collecting duct.', 'Why the kidney recycles urea: it builds the salty gradient that concentrates urine.', 'Water channel ADH inserts: aquaporin-2.', 'Clearances ADH barely changes: inulin, creatinine, PAH, glucose.'],
+    more: [
+      { t: "Why this is central diabetes insipidus", b: "Urine dilute with water deprivation but **concentrates after desmopressin** = **central DI**." },
+      { t: "What vasopressin does to water", b: "Vasopressin via **V2** makes the collecting ducts **water permeable**, so tubular **urea becomes concentrated**." },
+      { t: "What vasopressin does to urea", b: "Vasopressin opens **urea transporters** in the **medullary collecting duct** (cortical duct is urea impermeable) → **urea clearance falls**." },
+      { t: "Where the urea goes", b: "Urea **recycles** into the medulla and loop → **strengthens the osmotic gradient**; with high ADH only **20-50%** of filtered urea is excreted." },
+    ],
   },
   {
     id: 'uwc_np035', src: 'NP-035', chapter: 'uwc-np-water', tag: 'Mannitol',
@@ -614,6 +732,12 @@ export default [
     },
     x: 'Mannitol stays in the blood at first, pulling water out of cells. That extra water dilutes the sodium. Mannitol is then filtered but not reabsorbed, so it holds water in the tubule, raising filtrate osmolality and flow.',
     hy: ['Uses of mannitol: raised intracranial pressure and acute glaucoma.', 'Main danger: the early plasma expansion can cause pulmonary oedema.', 'Avoid mannitol in: heart failure and anuria.', 'Later effect on sodium: rises as free water is lost in the urine.'],
+    more: [
+      { t: "How mannitol shrinks the brain", b: "**Mannitol** raises plasma osm and **does not cross the BBB** → pulls **water out of the brain** → **lower ICP**." },
+      { t: "Why sodium falls", b: "Water drawn into plasma **dilutes sodium** → **dilutional hyponatremia**." },
+      { t: "Why tubular flow rises", b: "Expanded plasma → more **renal blood flow and GFR** → more **tubular flow**." },
+      { t: "Why the filtrate becomes concentrated", b: "Mannitol is **filtered, not reabsorbed** → holds water in the tubule → **osmotic diuresis**." },
+    ],
   },
   {
     id: 'uwc_np103', src: 'NP-103', chapter: 'uwc-np-water', tag: 'BUN in hypovolaemia',
@@ -640,5 +764,11 @@ export default [
     },
     x: 'Bleeding has made him dry. Slow flow through the tubules and high ADH make the kidney reabsorb more urea. Creatinine is not reabsorbed, so BUN rises faster than creatinine.',
     hy: ['BUN-to-creatinine ratio above 20 means: prerenal state or upper GI bleed.', 'Why a GI bleed raises BUN: digested blood is protein, which becomes urea.', 'Where urea is reabsorbed: proximal tubule and inner medullary collecting duct.', 'Why creatinine lags: it is filtered, not reabsorbed.'],
+    more: [
+      { t: "How the body senses low volume", b: "Volume sensors in the **carotids, atria, hypothalamus and kidney** trigger compensation." },
+      { t: "The three compensating systems", b: "**RAAS** (vasoconstriction, aldosterone: Na in, K out), **hypothalamus** (**thirst**, **ADH**), and **sympathetic** activity (Na reabsorption, cardiac output)." },
+      { t: "How the kidney restores volume", b: "BP is supported fast; then the kidney retains **Na, Cl, urea and water**. ADH-driven **urea reabsorption** sharpens the medullary gradient for **maximal water retention**." },
+      { t: "What the tests show", b: "**BUN:Cr above 20**, **urine Na below 20**, **low FENa**, **urine osm above 450**, **high urine K**." },
+    ],
   },
 ];

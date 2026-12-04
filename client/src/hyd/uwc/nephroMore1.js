@@ -33,6 +33,11 @@ export default [
     },
     x: 'The biopsy shows smooth linear IgG: anti-GBM disease. Antibodies attack type IV collagen in the GBM and tear holes in the capillaries. Fibrin leaks into Bowman space, and cells pile up around it as crescents.',
     hy: ['Linear IF: anti-GBM disease.', 'Granular IF: immune complex disease (PSGN, lupus, IgA).', 'Negative IF (pauci-immune): ANCA vasculitis.', 'Complement in anti-GBM disease: normal.'],
+    more: [
+      { t: "How anti GBM antibodies damage the glomerulus", b: "**IgG against the alpha-3 chain of type IV collagen** coats the GBM evenly → **linear** IF (immune complexes give **granular**). Complement and white cells then cause **crescentic RPGN**." },
+      { t: "What rapidly progressive glomerulonephritis is", b: "RPGN: sudden **hematuria** and falling GFR (**edema**). Diagnostic finding: **crescents** of **parietal cells, macrophages and fibrin**." },
+      { t: "Why the lungs can bleed too", b: "The same antibody hits the **alveolar basement membrane** → **lung hemorrhage**. GN + lung bleeding = **Goodpasture syndrome**." },
+    ],
   },
   {
     id: 'uwc_np034', src: 'NP-034', chapter: 'uwc-np-glom', tag: 'Lupus membranous',
@@ -64,6 +69,11 @@ export default [
     },
     x: 'She has lupus with nephrotic-range protein, and the GBM shows spikes. Immune deposits sit under the podocytes, and new basement membrane grows up between them like spikes. This is membranous lupus nephritis, class V.',
     hy: ['Lupus class V: membranous, presents as nephrotic syndrome.', 'Lupus class IV: diffuse proliferative, presents as nephritic syndrome.', 'Silver stain in membranous disease: spikes of new GBM between deposits.', 'Antibody in primary (not lupus) membranous: anti-PLA2R.'],
+    more: [
+      { t: "How the deposits form", b: "Membranous: immune complexes deposit **subepithelially**, between the **GBM and podocytes**." },
+      { t: "What each type of microscopy shows", b: "LM: **thick GBM**, **no extra cells**. IF: **granular IgG and C3**. EM: subepithelial deposits; silver stain shows **spikes and domes**." },
+      { t: "Who gets membranous nephropathy", b: "Common **adult nephrotic syndrome**. Mostly **idiopathic**; secondary to **hepatitis B/C**, **syphilis**, **solid tumors** and **SLE** (as here: arthritis, mouth ulcers, ANA)." },
+    ],
   },
   {
     id: 'uwc_np052', src: 'NP-052', chapter: 'uwc-np-glom', tag: 'Subepithelial humps',
@@ -95,6 +105,11 @@ export default [
     },
     x: 'A child with oedema and high BP three weeks after a treated skin infection has post-streptococcal GN. The arrow marks a hump: an immune complex deposit sitting under the podocyte, on the outside of the GBM.',
     hy: ['Where PSGN humps sit: subepithelial, between GBM and podocyte.', 'Delay after skin infection: 3 to 6 weeks; after a sore throat: 1 to 3 weeks.', 'IF pattern: granular, starry-sky IgG and C3.', 'Hypersensitivity type: III, immune complexes.'],
+    more: [
+      { t: "How PSGN shows itself", b: "PSGN: **cola-colored urine**, **hypertension**, **periorbital edema**, **RBC casts**, raised creatinine, and high **ASO and anti-DNase B**." },
+      { t: "How the complexes cause damage", b: "Strep antigen-antibody complexes deposit on the **GBM** → **complement** → neutrophil damage = **type III hypersensitivity**." },
+      { t: "What each microscope shows", b: "EM: **subepithelial humps**. IF: **lumpy-bumpy** granular **IgG, IgM, C3**. LM: **enlarged, hypercellular glomeruli**." },
+    ],
   },
   {
     id: 'uwc_np064', src: 'NP-064', chapter: 'uwc-np-glom', tag: 'Nephrotic oedema',
@@ -119,6 +134,9 @@ export default [
     },
     x: 'Frothy urine means he is losing protein, mostly albumin. Albumin is what pulls fluid back into the capillaries (oncotic pressure). With less albumin, fluid stays in the tissues, and the ankles swell.',
     hy: ['Main protein behind plasma oncotic pressure: albumin.', 'Why the kidney adds to oedema: it holds on to sodium through ENaC in the collecting duct.', 'Where nephrotic oedema starts: around the eyes in children, the legs in adults.', 'Nephrotic threshold: more than 3.5 g of protein a day.'],
+    more: [
+      { t: "Why the ankles swell", b: "Proteinuria → **low albumin** → **low oncotic pressure** → fluid leaves capillaries → **edema**." },
+    ],
   },
   {
     id: 'uwc_np078', src: 'NP-078', chapter: 'uwc-np-glom', tag: 'PSGN after impetigo',
@@ -149,6 +167,10 @@ export default [
     },
     x: 'Red urine a month after impetigo is post-streptococcal GN. Strep antigen and antibodies form immune complexes that settle under the podocytes as humps. They switch on complement and inflame the glomeruli.',
     hy: ['EM finding in PSGN: subepithelial humps.', 'Best test after impetigo: anti-DNase B (ASO rises less after skin infection).', 'Light microscopy: big, cell-packed glomeruli full of neutrophils.', 'Does treating impetigo prevent PSGN: no.'],
+    more: [
+      { t: "How PSGN develops", b: "PSGN follows **group A strep** throat or skin infection by **2-4 weeks**; **nephritogenic antigens** form **immune complexes** on the GBM." },
+      { t: "What each type of microscopy shows", b: "LM: **hypercellular glomeruli**. EM: **subepithelial humps**. IF: **lumpy-bumpy IgG and C3**." },
+    ],
   },
   {
     id: 'uwc_np097', src: 'NP-097', chapter: 'uwc-np-glom', tag: 'Nephritic child',
@@ -181,6 +203,11 @@ export default [
     },
     x: 'He has red cell casts, puffy eyes and high blood pressure: a nephritic syndrome. Normal CK rules out muscle breakdown as the cause of the dark urine. In a child, the most common cause is post-infectious GN, which usually recovers fully.',
     hy: ['Nephritic syndrome: blood in urine, red cell casts, high BP, mild protein.', 'Where red cell casts come from: inflamed glomeruli.', 'Dark urine with normal CK: not rhabdomyolysis.', 'Treatment of PSGN: supportive, with salt restriction and loop diuretics.'],
+    more: [
+      { t: "How PSGN shows itself", b: "Can be silent. Otherwise **cola urine**, **periorbital or generalized edema** and **hypertension**." },
+      { t: "What the tests show", b: "Urine: RBCs, **RBC casts**, mild protein. Raised **anti-DNase B** (and **ASO** after pharyngitis). **Low C3**." },
+      { t: "What the biopsy shows", b: "**Hypercellular glomeruli**, RBC casts in tubules, and **subepithelial humps** on EM." },
+    ],
   },
   {
     id: 'uwc_np110', src: 'NP-110', chapter: 'uwc-np-glom', tag: 'PSGN prognosis',
@@ -205,6 +232,9 @@ export default [
     },
     x: 'Almost every child with post-streptococcal GN recovers fully. Adults do worse: some go on to rapidly progressive GN or chronic kidney disease. So adult onset is the warning sign; low C3 and the other findings are expected and not prognostic.',
     hy: ['Outlook for children with PSGN: over 95% recover fully.', 'Outlook for adults: some progress to RPGN or CKD.', 'When C3 should return to normal: within about 8 weeks.', 'C3 still low after 8 weeks suggests: MPGN or lupus instead.'],
+    more: [
+      { t: "Why age decides the outcome", b: "Typical age **5-12**; **over 95% of children recover**. **Older age is the main bad sign**: only about **60% of adults** fully recover." },
+    ],
   },
   {
     id: 'uwc_np120', src: 'NP-120', chapter: 'uwc-np-glom', tag: 'PSGN immunofluorescence',
@@ -232,6 +262,10 @@ export default [
     },
     x: 'Three weeks after a skin infection, his glomeruli are inflamed by immune complexes. On IF these show as scattered lumps of IgG and C3, called a granular or lumpy-bumpy pattern.',
     hy: ['Granular IF: immune complexes, as in PSGN, lupus and MPGN.', 'Linear IF: anti-GBM disease.', 'Negative IF: ANCA vasculitis.', 'Complement pathway PSGN mainly uses: alternative, so C3 falls.'],
+    more: [
+      { t: "How the deposits form", b: "Strep antigens activate the **alternative complement pathway** and form **immune complexes** on the GBM." },
+      { t: "What immunofluorescence shows", b: "IF: granular **IgG, IgM and C3** on the GBM and mesangium, but **rarely C1q or C4** (classical pathway) because complement runs through the **alternative pathway**." },
+    ],
   },
   {
     id: 'uwc_np168', src: 'NP-168', chapter: 'uwc-np-glom', tag: 'Low C3 in PSGN',
@@ -261,6 +295,13 @@ export default [
     },
     x: 'Post-streptococcal GN switches on complement mainly through the alternative pathway. That pathway uses up C3 but not C4. So C3 is low and C4 stays normal.',
     hy: ['Low C3, normal C4: PSGN (alternative pathway).', 'Low C3 and low C4: lupus or cryoglobulinaemia (classical pathway).', 'C3 still low after 8 weeks: think MPGN.', 'Normal complement GN: IgA nephropathy, anti-GBM, ANCA vasculitis.'],
+    more: [
+      { t: "Why this is nephritic syndrome", b: "**Nephritic**: hematuria, **RBC casts**, moderate protein, near-normal albumin, **hypertension**. **Nephrotic**: protein **above 3.5 g/day**, **low albumin**, heavy edema, fatty casts." },
+      { t: "What the biopsy shows", b: "**Hypercellular glomeruli** = **PSGN**, the **most common nephritic syndrome in children**." },
+      { t: "How the disease starts", b: "Follows **group A beta-hemolytic strep** (**S pyogenes**); immune complexes lodge in the glomeruli." },
+      { t: "Why the glomeruli fill with cells", b: "Cytokines draw in **white cells** and make **endothelial and mesangial cells** multiply, filling **every glomerulus**." },
+      { t: "Other classic findings", b: "High **ASO** and **anti-DNase B**, **low C3**. EM: **subepithelial deposits**. IF: **starry sky** granular IgG and C3." },
+    ],
   },
   {
     id: 'uwc_np128', src: 'NP-128', chapter: 'uwc-np-glom', tag: 'Cryoglobulinaemia',
@@ -296,6 +337,11 @@ export default [
     },
     x: 'Sexual risk, raised liver enzymes and palpable purpura with low complement point to hepatitis C with cryoglobulinaemia. Antibodies bind the virus, forming immune complexes. These clog small vessels and glomeruli, causing purpura, joint pain and nephritis.',
     hy: ['Hepatitis C kidney disease: MPGN with cryoglobulins.', 'Hepatitis B kidney disease: membranous nephropathy; also polyarteritis nodosa.', 'Cryoglobulins: proteins that clump in the cold.', 'Triad of cryoglobulinaemia: purpura, joint pain, weakness.'],
+    more: [
+      { t: "The three immune routes to glomerular injury", b: "Three immune routes: **in situ complexes**, **circulating complexes that deposit**, and **ANCA** activating neutrophils (few deposits)." },
+      { t: "Why hepatitis C fits", b: "**Hepatitis C** → **cryoglobulins** → circulating complexes (**low complement**) → **cryoglobulinemic vasculitis**: **MPGN**, **palpable purpura**, **arthralgia**." },
+      { t: "What the site of injury decides", b: "Injury on the **urine side (podocytes)** → **nephrotic**, no inflammation. Injury on the **blood side** (GBM, mesangium, endothelium) → **nephritic**, with RBC casts." },
+    ],
   },
   {
     id: 'uwc_np140', src: 'NP-140', chapter: 'uwc-np-glom', tag: 'Minimal change proteinuria',
@@ -320,6 +366,12 @@ export default [
     },
     x: 'In minimal change disease, the podocyte feet flatten and the filter loses its negative charge. Albumin, which is negatively charged, is no longer pushed away. So more albumin is filtered into the urine.',
     hy: ['Type of proteinuria in minimal change: selective, mainly albumin.', 'Only biopsy finding: flattened podocyte foot processes on EM.', 'Treatment: steroids, which usually work within weeks.', 'Puffiness worst in the morning: fluid shifts to the face while lying down.'],
+    more: [
+      { t: "How the kidney filter normally works", b: "Filter = **fenestrated endothelium**, **GBM**, **podocyte foot processes**; it selects by **size and charge**." },
+      { t: "Size sorting", b: "Size barrier: **GBM pores** and the **slit diaphragm**." },
+      { t: "Charge sorting", b: "Charge barrier: **heparan sulfate** repels **albumin**, which is small enough to pass but held back by its **negative charge**." },
+      { t: "What goes wrong in minimal change disease", b: "Minimal change: **T cell** permeability factor → **foot processes fuse**, GBM **loses negative charge** → **selective albuminuria**." },
+    ],
   },
   {
     id: 'uwc_np161', src: 'NP-161', chapter: 'uwc-np-glom', tag: 'Membranous nephropathy',
@@ -350,6 +402,11 @@ export default [
     },
     x: 'This is membranous nephropathy, a common cause of nephrotic syndrome in adults. Antibodies against the podocyte PLA2R form deposits on the outer side of the GBM. The GBM thickens and leaks protein.',
     hy: ['Antibody in most primary cases: anti-PLA2R.', 'EM finding: subepithelial deposits with spike and dome.', 'Classic complication: renal vein thrombosis.', 'Secondary causes: lupus, hepatitis B, solid tumours, drugs.'],
+    more: [
+      { t: "Why this is nephrotic syndrome", b: "Nephrotic syndrome: **edema**, **proteinuria above 3.5 g/day**, **hypoalbuminemia**." },
+      { t: "What other stains show", b: "LM: **evenly thick capillary walls**, no extra cells. Silver: **spikes and domes**. IF: **granular IgG and C3**." },
+      { t: "Who gets membranous nephropathy", b: "Membranous is a **leading adult nephrotic syndrome**. Primary: **anti-PLA2R** antibodies. Secondary: **SLE**, **hepatitis**, **solid tumors**." },
+    ],
   },
   {
     id: 'uwc_np170', src: 'NP-170', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
@@ -376,6 +433,14 @@ export default [
     },
     x: 'A child with palpable purpura on the buttocks, belly pain, bloody stool and red urine has IgA vasculitis. IgA immune complexes inflame small vessels in the skin, gut, kidneys and joints. Joint pain is the fourth part of the picture.',
     hy: ['Four features of IgA vasculitis: purpura, joint pain, belly pain, kidney disease.', 'Platelets: normal.', 'Gut emergency: intussusception.', 'Typical trigger: an upper respiratory infection.'],
+    more: [
+      { t: "What the disease is", b: "HSP: **IgA leukocytoclastic vasculitis**, mostly **children**, often **after a URI**." },
+      { t: "How the vessels are damaged", b: "**IgA complexes** in small vessels → **complement** → **neutrophils** damage the walls." },
+      { t: "The skin", b: "First sign: **palpable purpura on buttocks and legs**." },
+      { t: "The gut", b: "**Colicky abdominal pain**, **GI bleeding**, and **intussusception** (bowel wall swelling as a lead point)." },
+      { t: "The kidneys", b: "**Hematuria** ± protein; biopsy like **IgA nephropathy** (**mesangial IgA**)." },
+      { t: "The joints", b: "**Migratory arthralgia/arthritis** of **hips, knees, ankles**." },
+    ],
   },
   {
     id: 'uwc_np175', src: 'NP-175', chapter: 'uwc-np-glom', tag: 'NSAID minimal change',
@@ -406,6 +471,12 @@ export default [
     },
     x: 'She has heavy protein loss with no blood after months of daily ibuprofen. NSAIDs can cause minimal change disease. The glomeruli look normal on light microscopy; only EM shows flattened podocytes.',
     hy: ['Known triggers of minimal change: NSAIDs, Hodgkin lymphoma, infections.', 'NSAIDs can cause two lesions at once: minimal change disease and interstitial nephritis.', 'Light microscopy and IF in minimal change: normal.', 'Treatment: stop the NSAID; steroids if needed.'],
+    more: [
+      { t: "Why this is nephrotic syndrome", b: "Edema + heavy proteinuria + low albumin = nephrotic. **Minimal change** is commonest in **children (age 2-3)**." },
+      { t: "What triggers it", b: "Usually **idiopathic**; triggers: **NSAIDs**, **immunizations**, **Hodgkin lymphoma**." },
+      { t: "How the protein leaks", b: "**T cell** permeability factor (possibly **IL-13**) → podocyte damage and lost **negative charge** → **selective albuminuria**." },
+      { t: "How it shows itself", b: "**Weight gain**, **generalized edema**, **frothy urine**; labs: **low albumin**, **hyperlipidemia**." },
+    ],
   },
   {
     id: 'uwc_np204', src: 'NP-204', chapter: 'uwc-np-glom', tag: 'AA amyloid',
@@ -433,6 +504,11 @@ export default [
     },
     x: 'Twenty-five years of uncontrolled rheumatoid arthritis keeps the liver making serum amyloid A. This protein deposits in the glomeruli as AA amyloid, which leaks protein. On biopsy it is pink, glassy and Congo red-positive.',
     hy: ['Protein behind AA amyloid: serum amyloid A.', 'Causes of AA amyloid: RA, IBD, chronic infections, familial Mediterranean fever.', 'Stain: Congo red, apple-green under polarised light.', 'Kidney presentation: nephrotic syndrome.'],
+    more: [
+      { t: "How amyloid forms", b: "Excess **misfolded protein** (light chains, beta-2 microglobulin, transthyretin) forms **beta pleated sheets** → insoluble fibrils → organ failure." },
+      { t: "Where serum amyloid A comes from", b: "**Serum amyloid A** is an **acute phase reactant**. AA amyloid follows **rheumatoid arthritis** (commonest), **IBD**, **osteomyelitis**, **TB**, **familial Mediterranean fever**." },
+      { t: "Which organs are hit", b: "AA hits the **kidney** (**nephrotic syndrome**) and **liver**; heart involvement is **rare**." },
+    ],
   },
   {
     id: 'uwc_np212', src: 'NP-212', chapter: 'uwc-np-glom', tag: 'Full house pattern',
@@ -465,6 +541,11 @@ export default [
     },
     x: 'A full house pattern means every immunoglobulin plus complement is deposited. This is the signature of lupus nephritis. Subendothelial deposits and many cells point to class IV, diffuse proliferative.',
     hy: ['Full house IF: IgG, IgA, IgM, C3 and C1q.', 'Antibodies most specific for lupus: anti-dsDNA and anti-Smith.', 'Complement in active lupus nephritis: low C3 and C4.', 'Treatment of class IV: steroids plus mycophenolate or cyclophosphamide.'],
+    more: [
+      { t: "Why the kidney is inflamed", b: "Hematuria, protein, raised creatinine, **hypertension and edema** = **glomerulonephritis**; with arthritis, think **SLE**." },
+      { t: "Why lupus gives a full house", b: "Lost tolerance to **dsDNA** → polyclonal autoantibodies → **immune complexes** in glomeruli → **classical complement** → injury (**full house** IF)." },
+      { t: "What the microscopes show", b: "**Subendothelial deposits** sit next to blood **neutrophils** → inflammation → **endocapillary hypercellularity**." },
+    ],
   },
   {
     id: 'uwc_np219', src: 'NP-219', chapter: 'uwc-np-glom', tag: 'IgA nephropathy',
@@ -498,6 +579,11 @@ export default [
     },
     x: 'Bouts of blood in the urine during a flu-like illness, which clear on their own, are IgA nephropathy. Abnormal IgA forms immune complexes that lodge in the mesangium. Each new infection sets off another flare.',
     hy: ['Biopsy finding: mesangial IgA deposits.', 'Timing: haematuria 1 to 2 days after infection.', 'Complement: normal.', 'Most common glomerulonephritis worldwide: IgA nephropathy.'],
+    more: [
+      { t: "What IgA nephropathy is", b: "**IgA nephropathy** is the **most common GN**, in **older children and young adults**, with **normal complement**." },
+      { t: "What the biopsy shows", b: "LM: **mesangial hypercellularity**. IF: **mesangial IgA**." },
+      { t: "When IgA disease spreads beyond the kidney", b: "IgA disease with **abdominal pain, arthralgia and purpura** = **HSP**." },
+    ],
   },
 
   // ── Diabetic, hypertensive and renovascular ────────────────────────────
@@ -531,6 +617,11 @@ export default [
     },
     x: 'Fifteen years of untreated high blood pressure thicken the walls of small kidney arteries. The narrowed vessels starve the glomeruli, which scar. The kidneys slowly shrink, and the urine stays bland.',
     hy: ['Kidneys in hypertensive nephrosclerosis: small with a finely granular surface.', 'Arteriole change: hyaline arteriolosclerosis (glassy pink walls).', 'Urine sediment: bland.', 'Second most common cause of ESRD: hypertension, after diabetes.'],
+    more: [
+      { t: "How high pressure changes the arterioles", b: "Chronic hypertension → **medial hypertrophy** and leaked plasma proteins in the arteriole wall = **hyaline arteriolosclerosis**." },
+      { t: "How narrowed arterioles scar the kidney", b: "Narrowed arterioles → **glomerular ischemia** → **glomerulosclerosis** → kidneys **mildly shrunken with a finely granular surface**." },
+      { t: "How the disease behaves over time", b: "Usually **slow**; worse in **African American** patients, **severe hypertension** and **diabetes**. Urinalysis **bland** apart from proteinuria; late **anemia** (low EPO)." },
+    ],
   },
   {
     id: 'uwc_np138', src: 'NP-138', chapter: 'uwc-np-vasc', tag: 'Diabetic screening',
@@ -559,6 +650,12 @@ export default [
     },
     x: 'The first sign of diabetic kidney damage is a small amount of albumin in the urine. A standard dipstick is not sensitive enough to see it. The urine albumin-to-creatinine ratio finds it early, while it can still be slowed.',
     hy: ['Moderately raised albuminuria: 30 to 300 mg/g.', 'When to start screening: at diagnosis in type 2; 5 years after diagnosis in type 1.', 'How often: every year.', 'Drug to start if albuminuria is found: an ACE inhibitor or ARB.'],
+    more: [
+      { t: "How big a problem diabetic nephropathy is", b: "Diabetic nephropathy is the **most common cause of ESRD** in the US (type 1 and 2)." },
+      { t: "What changes first in the kidney", b: "Earliest change: **GBM thickening** with **mesangial expansion**." },
+      { t: "Why albumin starts to leak", b: "**Heparanase** degrades **heparan sulfate** → GBM **loses its negative charge** → **albuminuria**." },
+      { t: "Why catching the leak early matters", b: "An **early ACE inhibitor** cuts albuminuria and **slows progression**." },
+    ],
   },
   {
     id: 'uwc_np229', src: 'NP-229', chapter: 'uwc-np-vasc', tag: 'Hyaline arteriolosclerosis',
@@ -587,6 +684,10 @@ export default [
     },
     x: 'The arterioles have glassy, PAS-positive walls: hyaline arteriolosclerosis. Plasma proteins leak into the vessel wall and stick there. Diabetes typically does this to both the afferent and efferent arterioles.',
     hy: ['Hyaline arteriolosclerosis is seen in: diabetes and benign hypertension.', 'Efferent arteriole hyalinosis points to: diabetes.', 'Onion-skin arterioles point to: malignant hypertension.', 'Other diabetic kidney lesion: Kimmelstiel-Wilson nodules.'],
+    more: [
+      { t: "How the hyaline builds up", b: "**Hypertension or hyperglycemia** injures endothelium → **plasma leaks into the wall** and smooth muscle lays down matrix = **hyaline arteriolosclerosis**." },
+      { t: "Why he feels unwell", b: "Fatigue, weakness and **itching** are from **uremic toxins** in progressing CKD." },
+    ],
   },
   {
     id: 'uwc_np020', src: 'NP-020', chapter: 'uwc-np-vasc', tag: 'ACE inhibitor in RAS',
@@ -616,6 +717,10 @@ export default [
     },
     x: 'His weak femoral pulse and carotid bruit suggest widespread atherosclerosis, likely including the renal arteries. With low renal flow, angiotensin II squeezes the efferent arteriole to keep pressure up. Ramipril removes that squeeze, so GFR falls and creatinine rises.',
     hy: ['Creatinine rise over 30% on an ACE inhibitor suggests: renal artery stenosis.', 'Arteriole the ACE inhibitor relaxes: efferent.', 'Arteriole NSAIDs narrow: afferent (by blocking prostaglandins).', 'Is the rise permanent: no, it reverses when the drug is stopped.'],
+    more: [
+      { t: "How the kidney protects its filtration", b: "Low renal flow → **renin** → **angiotensin II** → systemic vasoconstriction, **aldosterone**, and **efferent arteriole constriction** to **restore GFR**." },
+      { t: "What the ACE inhibitor undoes", b: "ACE inhibitor **dilates the efferent** → glomerular pressure falls. Creatinine rises **up to 30%** in 2-5 days; in **bilateral RAS**, **acute renal failure**." },
+    ],
   },
   {
     id: 'uwc_np132', src: 'NP-132', chapter: 'uwc-np-vasc', tag: 'Scleroderma renal crisis',
@@ -647,6 +752,11 @@ export default [
     },
     x: 'Systemic sclerosis can suddenly thicken the walls of small kidney arteries. Less blood reaches the kidney, so it pours out renin. Renin drives very high blood pressure and kidney failure: a scleroderma renal crisis.',
     hy: ['Vessel change in scleroderma crisis: onion-skin thickening of small arteries.', 'Treatment: an ACE inhibitor such as captopril, even if creatinine rises.', 'Known trigger: high-dose steroids.', 'Urine sediment: bland.'],
+    more: [
+      { t: "Why the urine is clean", b: "Scleroderma renal crisis spares glomeruli, so urine has **no dysmorphic RBCs or RBC casts**." },
+      { t: "What happens to the vessels", b: "**Onion-skin intimal thickening**, **vasospasm** and **fibrinoid necrosis** of small renal vessels." },
+      { t: "Why the blood pressure climbs", b: "Narrowed vessels → **low renal perfusion** → **RAAS** → **severe hypertension**. First line: an **ACE inhibitor**, even with renal failure." },
+    ],
   },
   {
     id: 'uwc_np139', src: 'NP-139', chapter: 'uwc-np-vasc', tag: 'Atherosclerotic RAS',
@@ -675,6 +785,13 @@ export default [
     },
     x: 'A heavy smoker with very high BP and pain after eating has widespread atherosclerosis. Plaque has narrowed one renal artery at its origin. That kidney shrinks and releases renin, raising BP; the same disease narrows his gut arteries.',
     hy: ['Renal artery stenosis in older adults: atherosclerosis at the origin of the artery.', 'Renal artery stenosis in young women: fibromuscular dysplasia.', 'Kidney sizes: asymmetric, the narrowed side smaller.', 'Pain after eating with weight loss: mesenteric ischaemia.'],
+    more: [
+      { t: "What the abdominal pain means", b: "Pain **after meals** + weight loss + atherosclerosis = **chronic mesenteric ischemia** (**intestinal angina**)." },
+      { t: "Why the kidney artery is also narrowed", b: "Atherosclerosis is widespread (**CAD, carotid, PAD, renal artery stenosis**). Renal plaque sits at the **aorto-renal ostium**, usually **age 60-70**." },
+      { t: "The other cause of renal artery stenosis", b: "**Fibromuscular dysplasia**: **young women**, **string of beads**." },
+      { t: "Why his blood pressure is so high", b: "Low renal perfusion → **RAAS** → **resistant hypertension**. **Abdominal or flank bruit** suggests RAS." },
+      { t: "What the shrunken kidney looks like under the microscope", b: "The small kidney shows **tubular atrophy**, patchy inflammation and **fibrosis**." },
+    ],
   },
   {
     id: 'uwc_np189', src: 'NP-189', chapter: 'uwc-np-vasc', tag: 'JG cell hyperplasia',
@@ -699,6 +816,13 @@ export default [
     },
     x: 'Cutting flow to the right kidney makes its juxtaglomerular cells sense low pressure. They release renin nonstop. After six months of this, the JG cells multiply (hyperplasia).',
     hy: ['Where renin is made: juxtaglomerular cells in the afferent arteriole wall.', 'What senses salt for renin control: the macula densa.', 'Triggers for renin release: low perfusion, beta-1 stimulation, low salt at the macula densa.', 'What constant stimulation does to JG cells: makes them multiply.'],
+    more: [
+      { t: "Why the kidney senses low flow", b: "A tight renal artery narrowing cannot sustain GFR; the **juxtaglomerular apparatus** senses the low flow." },
+      { t: "What the juxtaglomerular apparatus is", b: "JGA: **macula densa** (senses **NaCl** in the distal tubule), **Lacis cells**, and **JG cells** in the **afferent arteriole** with **renin granules**." },
+      { t: "What low flow triggers", b: "Low flow → **renin** → angiotensin II (made by **lung ACE**) → vasoconstriction, **sodium retention**, **aldosterone**." },
+      { t: "Why the cells multiply", b: "Chronic stimulation → **JG cell hyperplasia** in the stenotic kidney." },
+      { t: "What happens to the whole body", b: "**Unilateral** RAS: the other kidney clears creatinine, so **no CKD**, but **hypertension** still occurs." },
+    ],
   },
   {
     id: 'uwc_np209', src: 'NP-209', chapter: 'uwc-np-vasc', tag: 'The contralateral kidney',
@@ -723,6 +847,11 @@ export default [
     },
     x: 'The clipped kidney releases renin, so blood pressure rises. The other kidney is healthy and now sees high pressure. It turns its own renin down and gets rid of more salt and water: pressure natriuresis.',
     hy: ['Pressure natriuresis: higher pressure makes the kidney excrete more salt and water.', 'Renin in the unclipped kidney: suppressed.', 'Renin in the clipped kidney: high.', 'Long-term damage to the unclipped kidney: hypertensive nephrosclerosis.'],
+    more: [
+      { t: "How the clipped kidney raises blood pressure", b: "Unilateral low perfusion → **JG cells** make **renin** → angiotensin I → **angiotensin II** (via lung **ACE**)." },
+      { t: "What angiotensin II does", b: "Angiotensin II → **arteriolar vasoconstriction** (high SVR) and **Na/water retention** (directly, plus **aldosterone** and **ADH**), keeping the clipped kidney's GFR near normal." },
+      { t: "Why the hypertension persists", b: "Hypertension **persists** from ongoing **hyperreninemia** despite pressure natriuresis in the healthy kidney." },
+    ],
   },
   {
     id: 'uwc_np217', src: 'NP-217', chapter: 'uwc-np-vasc', tag: 'Renal infarct',
@@ -753,6 +882,10 @@ export default [
     },
     x: 'Palpitations suggest atrial fibrillation. A clot formed in the left atrium, broke off and blocked a renal artery branch. The kidney tissue it fed died in a wedge shape, causing sudden flank pain and blood in the urine.',
     hy: ['Most common source of a renal infarct: clot from the heart in atrial fibrillation.', 'Shape of an infarct: a wedge with its base at the capsule.', 'Lab clue: high LDH.', 'Other sources: endocarditis, clot after an MI, aortic plaque.'],
+    more: [
+      { t: "Where the clot comes from", b: "Renal infarcts are mostly **cardioembolic**; **atrial fibrillation** is the top risk. Also **mural thrombus**, prosthetic valves, **vegetations**, dissection, **antiphospholipid syndrome**." },
+      { t: "How renal infarction presents", b: "**Flank pain**, nausea, low fever; **high LDH**, **hematuria**, mild leukocytosis. **Creatinine often normal**." },
+    ],
   },
   {
     id: 'uwc_np222', src: 'NP-222', chapter: 'uwc-np-vasc', tag: 'Bland sediment in RAS',
@@ -781,6 +914,11 @@ export default [
     },
     x: 'Renal artery stenosis cuts blood flow but does not damage the glomeruli or tubules. When ramipril removes the efferent squeeze, filtration drops. Nothing is injured, so the urine stays normal, with no protein, cells or casts.',
     hy: ['Urine in haemodynamic or prerenal AKI: bland.', 'Red cell casts mean: glomerular disease.', 'Muddy brown casts mean: tubular necrosis.', 'White cell casts mean: interstitial nephritis or pyelonephritis.'],
+    more: [
+      { t: "Why he has renal artery stenosis", b: "**Cerebral and coronary atherosclerosis** + smoking + **resistant hypertension** → think **atherosclerotic RAS**." },
+      { t: "How the narrowed kidney keeps filtering", b: "Low renal flow → **renin** → **angiotensin II** constricts the **efferent arteriole** → glomerular pressure and **GFR maintained**." },
+      { t: "What the ACE inhibitor does", b: "**ACE inhibitors/ARBs** remove that efferent tone → **GFR falls**. **Unilateral**: the other kidney compensates. **Bilateral**: **creatinine rises**." },
+    ],
   },
 
   // ── Congenital and cystic ──────────────────────────────────────────────
@@ -809,6 +947,12 @@ export default [
     },
     x: 'With no kidneys, the fetus made no urine, and urine is most of the amniotic fluid. Without fluid the baby was squashed (flat nose, club feet) and the lungs could not grow. He died of lung failure.',
     hy: ['Main source of amniotic fluid after mid-pregnancy: fetal urine.', 'Causes of Potter sequence: renal agenesis, ARPKD, urethral valves.', 'Cause of death: pulmonary hypoplasia.', 'One-sided renal agenesis: often silent.'],
+    more: [
+      { t: "How the other causes cut urine output", b: "**Posterior urethral valves** (distended bladder, **hydronephrosis**) and fetal **ACE inhibitor/ARB** exposure (**renal dysplasia**) both cut fetal urine." },
+      { t: "Why low urine means almost no amniotic fluid", b: "**Fetal urine** is most of the **amniotic fluid**, so little urine → **severe oligohydramnios**." },
+      { t: "What the missing fluid does to the body", b: "Compression → **flat facies**, **clubfoot**, and **cord compression** (**recurrent decelerations**)." },
+      { t: "What the missing fluid does to the lungs", b: "No fluid to stretch the alveoli → **bilateral pulmonary hypoplasia**; **respiratory failure** is the commonest cause of death." },
+    ],
   },
   {
     id: 'uwc_np086', src: 'NP-086', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney origin',
@@ -832,6 +976,11 @@ export default [
     },
     x: 'The CT shows a horseshoe kidney. The permanent kidney develops from the metanephros. Here the two metanephric kidneys fused at their lower poles, and the fused bridge got stuck under the inferior mesenteric artery as they rose.',
     hy: ['Embryo kidney that becomes the adult kidney: metanephros.', 'Metanephros is built from: the ureteric bud plus metanephric mesenchyme.', 'Fate of the mesonephros: temporary kidney, then male ducts.', 'Where a horseshoe kidney gets stuck: under the inferior mesenteric artery.'],
+    more: [
+      { t: "How the kidneys fuse", b: "Abnormal migration of the **metanephric blastema** → **fusion at the lower poles** → **horseshoe** shape." },
+      { t: "Why a horseshoe kidney sits low", b: "The **isthmus catches on the inferior mesenteric artery**, so the kidney sits **low**; ureters insert high and cross **in front**." },
+      { t: "Why she gets infections and stones", b: "Often **incidental**, but **UPJ obstruction** and **stasis** raise the risk of **stones**, **reflux** and **recurrent UTIs**." },
+    ],
   },
   {
     id: 'uwc_np141', src: 'NP-141', chapter: 'uwc-np-dev', tag: 'Horseshoe kidney counselling',
@@ -855,6 +1004,11 @@ export default [
     },
     x: 'Most people with a horseshoe kidney have normal kidney function and never know. Because the ureters drain awkwardly, urine can sit still. That raises the risk of infections, stones and a blocked UPJ.',
     hy: ['Kidney function with a horseshoe kidney: usually normal.', 'Complications: UTIs, stones, UPJ obstruction.', 'Trauma risk: the bridge can be crushed against the spine.', 'Associated conditions: Turner syndrome, trisomies 13, 18 and 21.'],
+    more: [
+      { t: "How the kidneys fuse", b: "Abnormal migration of the **metanephric blastema** → **inferior poles fuse**." },
+      { t: "Why the kidneys sit low", b: "The **isthmus catches under the inferior mesenteric artery**, so the kidneys stay **low**." },
+      { t: "What the child can expect", b: "Mostly **asymptomatic**; some get **UPJ obstruction** → **stasis** → **stones** and **UTIs**." },
+    ],
   },
   {
     id: 'uwc_np147', src: 'NP-147', chapter: 'uwc-np-dev', tag: 'Urachal remnant',
@@ -880,6 +1034,13 @@ export default [
     },
     x: 'Contrast running from the bladder up towards the umbilicus shows a leftover urachus. Its bladder end stayed open as a pouch (diverticulum). Urine pools there, so infections keep coming back.',
     hy: ['The urachus is a remnant of: the allantois.', 'Normal fate of the urachus: median umbilical ligament.', 'Fully open urachus: urine leaks from the umbilicus.', 'Cancer risk: adenocarcinoma at the bladder dome.'],
+    more: [
+      { t: "How the urachus forms", b: "The **allantois** (from the yolk sac) runs bladder → umbilicus and closes by **12 weeks** into the **urachus**." },
+      { t: "What happens when the channel does not close", b: "Failed closure = **patent urachus**, complete or partial." },
+      { t: "Complete patency", b: "Complete: **urine leaks from the umbilicus**." },
+      { t: "Partial patency", b: "Partial: open at the umbilicus = **urachal sinus**; at the bladder = **urachal diverticulum**; in the middle = **urachal cyst**." },
+      { t: "Why this boy keeps getting infections", b: "A **urachal diverticulum** (normal exam) causes **stasis** → **recurrent UTIs**." },
+    ],
   },
   {
     id: 'uwc_np215', src: 'NP-215', chapter: 'uwc-np-dev', tag: 'ADPKD at birth',
@@ -904,6 +1065,10 @@ export default [
     },
     x: 'In ADPKD, cysts are there from birth but too small to see. They grow slowly over decades. So the newborn scan looks normal, and symptoms start around age 30 to 40.',
     hy: ['When ADPKD symptoms usually start: 30s to 40s.', 'Kidney disease that is visible at birth: ARPKD.', 'Most common inherited kidney disease: ADPKD.', 'Problems outside the kidney: berry aneurysms, liver cysts, mitral valve prolapse.'],
+    more: [
+      { t: "How the cysts form", b: "**PKD1/PKD2** mutations → tubule cells **proliferate and secrete fluid** → cysts compress tissue → **atrophy and fibrosis**." },
+      { t: "How ADPKD presents", b: "Often silent; otherwise **flank pain**, **hematuria**, **hypertension**, **big kidneys**. **ESRD often by 70**. Extrarenal: **liver cysts**, **berry aneurysms**." },
+    ],
   },
 
   // ── Tumours ────────────────────────────────────────────────────────────
@@ -933,6 +1098,11 @@ export default [
     },
     x: 'Round lesions in both lungs with a high haematocrit point to renal cell carcinoma. RCC spreads through the blood to the lungs. It can also make EPO, which pushes up the red cell count.',
     hy: ['Why RCC cells look clear: glycogen and lipid dissolve during processing.', 'Lung metastases from RCC: round cannonball nodules.', 'Bone metastases from RCC: lytic.', 'Hormones RCC can make: EPO, PTHrP, renin, ACTH.'],
+    more: [
+      { t: "How renal cell carcinoma usually presents", b: "RCC is usually **silent**. Classic triad (**hematuria, flank pain, mass**) in **under 10%**. Often found **incidentally** or by its **metastases**." },
+      { t: "Why his blood count is high", b: "Paraneoplastic: **polycythemia** (**EPO**), **hypercalcemia** (**PTHrP**), also **ACTH** and **renin**." },
+      { t: "Where renal cell carcinoma spreads", b: "Spreads to **lungs** (**cannonball metastases**), **lytic bone lesions** and **liver**." },
+    ],
   },
   {
     id: 'uwc_np057', src: 'NP-057', chapter: 'uwc-np-tumour', tag: 'RCC risk factor',
@@ -957,6 +1127,10 @@ export default [
     },
     x: 'She has a kidney mass with lytic spine metastases: renal cell carcinoma. Smoking is the biggest risk factor you can change. Her 30 pack-year history is the strongest link.',
     hy: ['Biggest modifiable risk factor for RCC: smoking.', 'Other risks: obesity, hypertension, long-term dialysis, cadmium.', 'Inherited syndromes with RCC: von Hippel-Lindau, tuberous sclerosis.', 'Treatment of advanced RCC: VEGF inhibitors and immunotherapy, not standard chemotherapy.'],
+    more: [
+      { t: "How RCC usually presents", b: "Often **silent until advanced**, frequently **metastatic at diagnosis**. Triad in **under 10%**; fever, weight loss, bone pain; **polycythemia** and **hypercalcemia**." },
+      { t: "What raises the risk of RCC", b: "RCC risks: **smoking**, **obesity**, **hypertension**, toxins (**trichloroethylene**, asbestos, heavy metals) and **von Hippel-Lindau**." },
+    ],
   },
   {
     id: 'uwc_np085', src: 'NP-085', chapter: 'uwc-np-tumour', tag: 'Bladder cancer stage',
@@ -985,6 +1159,10 @@ export default [
     },
     x: 'In bladder cancer, how deep the tumour grows matters most. Once it reaches the muscle wall (muscularis propria), it can spread, and the bladder usually has to be removed. Tumours that stay superficial can be scraped out.',
     hy: ['Most important prognostic factor in bladder cancer: depth of invasion.', 'Treatment of superficial tumours: resection through a cystoscope plus BCG into the bladder.', 'Treatment of muscle-invasive tumours: cystectomy, often with chemotherapy.', 'Carcinoma in situ: flat but high-grade, often recurs.'],
+    more: [
+      { t: "How urothelial carcinoma looks", b: "Urothelial carcinoma: **papillary, nodular or flat red mass** at **cystoscopy**; atypical, **pleomorphic** cells. **CIS** stays above the **lamina propria**." },
+      { t: "What determines prognosis", b: "Prognosis depends on **stage**. Invasion into the **muscularis propria** (**T2+**) is **unfavorable**." },
+    ],
   },
   {
     id: 'uwc_np123', src: 'NP-123', chapter: 'uwc-np-tumour', tag: 'Urothelial cancer risk',
@@ -1014,6 +1192,9 @@ export default [
     },
     x: 'Painless haematuria with cancer cells in the urine means urothelial cancer. Cancer-causing chemicals from tobacco are filtered into the urine. They sit against the bladder lining for hours, damaging it.',
     hy: ['Biggest risk factor for bladder cancer: smoking.', 'Work-related risk: aromatic amines in dyes and rubber.', 'Drug-related risk: cyclophosphamide.', 'Schistosoma haematobium causes: squamous cell bladder cancer.'],
+    more: [
+      { t: "Who gets it", b: "Urothelial cancer: **men over 60**. Risks: **smoking**, **aromatic amine dyes**, rubber, plastics, leather, **cyclophosphamide**." },
+    ],
   },
   {
     id: 'uwc_np125', src: 'NP-125', chapter: 'uwc-np-tumour', tag: 'RCC with hypercalcaemia',
@@ -1045,6 +1226,10 @@ export default [
     },
     x: 'Haematuria, weight loss and a kidney mass mean renal cell carcinoma. The tumour can make PTHrP, a hormone that acts like PTH. It raises calcium while the body\'s own PTH is switched off.',
     hy: ['Cause of high calcium in RCC: PTHrP.', 'PTH level with PTHrP: low.', 'Other RCC hormones: EPO (polycythaemia), renin (hypertension), ACTH (Cushing).', 'Stauffer syndrome: liver dysfunction from RCC without liver metastases.'],
+    more: [
+      { t: "How RCC presents", b: "**Hematuria** is the commonest RCC symptom; **painless hematuria in an older adult** = cancer until proven otherwise." },
+      { t: "Why the calcium is high", b: "**Hypercalcemia** from **PTHrP** (or prostaglandins) and **erythrocytosis** from **ectopic EPO**." },
+    ],
   },
   {
     id: 'uwc_np183', src: 'NP-183', chapter: 'uwc-np-tumour', tag: 'Clear cells',
@@ -1070,6 +1255,11 @@ export default [
     },
     x: 'These are clear cell RCC cells. They are packed with glycogen and lipid. During processing these dissolve, leaving the cytoplasm looking empty and clear.',
     hy: ['Why the cells look clear: stored glycogen and lipid.', 'Gene lost: VHL on chromosome 3p.', 'Cut surface of the tumour: golden yellow with bleeding.', 'Most common type of RCC: clear cell.'],
+    more: [
+      { t: "Why blood in the urine is taken seriously", b: "**Painless gross hematuria** in an older adult = **urothelial carcinoma** or **RCC** until proven otherwise." },
+      { t: "What the biopsy shows", b: "**Polygonal cells with clear cytoplasm** = **clear cell carcinoma**." },
+      { t: "Where the tumor comes from", b: "Clear cell RCC arises from the **proximal tubule** epithelium." },
+    ],
   },
   {
     id: 'uwc_np208', src: 'NP-208', chapter: 'uwc-np-tumour', tag: 'RCC origin',
@@ -1096,5 +1286,10 @@ export default [
     },
     x: 'A large kidney mass in a man exposed to industrial chemicals is renal cell carcinoma. The common clear cell type arises from the lining of the proximal tubule.',
     hy: ['Origin of clear cell and papillary RCC: proximal tubule.', 'Origin of chromophobe RCC and oncocytoma: intercalated cells of the collecting duct.', 'Occupational risks: solvents such as trichloroethylene, and cadmium.', 'Tumour from the renal pelvis lining: urothelial carcinoma.'],
+    more: [
+      { t: "Who gets renal cell carcinoma", b: "RCC is the **commonest kidney cancer**, from the **cortex**, peak **age 60-70**. Risks: **smoking**, **obesity**, **hypertension**, toxins." },
+      { t: "How RCC is sorted and how it spreads", b: "**Clear cell** is **up to 85%**; it **invades the renal vein** and can reach the **IVC**." },
+      { t: "How RCC shows itself", b: "**Hematuria**, **flank pain**, **palpable mass**; paraneoplastic **polycythemia** and **hypercalcemia**." },
+    ],
   },
 ];
