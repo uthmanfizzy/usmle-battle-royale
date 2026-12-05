@@ -12,12 +12,12 @@ WORK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'work', sys.argv
 
 def pic(u): return Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('RGB')
 
-def zoomed_in(A, B, W=200):
+def zoomed_in(A, B, W=200, fmin=0.12):
     A, B = A.convert('L'), B.convert('L')
     k = W / B.width
     Bv = np.asarray(B.resize((W, max(8, int(B.height * k)))).filter(ImageFilter.GaussianBlur(0.8))).astype(float)
     best = -1
-    for f in np.arange(0.12, 1.001, 0.04):
+    for f in np.arange(fmin, 1.001, 0.04):
         w = int(W * f); h = int(A.height * w / A.width)
         if h < 10 or w < 10 or h > Bv.shape[0] or w > Bv.shape[1]: continue
         T = np.asarray(A.resize((w, h)).filter(ImageFilter.GaussianBlur(0.8))).astype(float)
@@ -66,11 +66,15 @@ def one(q):
         if timer_bar(A): drop.add(i); continue
         tA = trim(A)
         if tA is None or (tA.height < 70 and tA.width / tA.height > 5): drop.add(i); continue
-        if views[i]: continue
-        # an inline figure that is only a zoomed, cut-off piece of a captured one
+        # a zoomed, cut-off piece of another picture in the question: keep the
+        # fuller one (for an inline strip, only a capture counts as fuller)
         for j, B in enumerate(pics):
-            if j == i or j in drop or not views[j]: continue
-            if zoomed_in(tA, trim(B) or B) >= (0.8 if tA.height < 150 else 0.85):
+            if j == i or j in drop or (not views[i] and not views[j]): continue
+            tB = trim(B) or B
+            both = views[i] and views[j]     # two captures: a real zoom, judged strictly
+            if zoomed_in(tA, tB, fmin=0.35 if both else 0.12) >= (0.9 if both else 0.8 if tA.height < 150 else 0.85):
+                if views[i] and zoomed_in(tB, tA, fmin=0.35) >= 0.9 and j > i:
+                    continue          # the same picture twice: the later copy goes
                 drop.add(i); break
     ns = len(q['stem_images'])
     strip = lambda u: u.split(':', 1)[1] if u.startswith('view:') else u

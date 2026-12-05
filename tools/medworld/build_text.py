@@ -2,7 +2,9 @@
 (work/<code>/questions.json + work/<code>/overrides.json, both local only).
 
 usage: python3 build_text.py RH "Rheumatology, Orthopedics & Sports" rheumatology"""
-import json, os, re, sys
+import base64, collections, io, json, os, re, subprocess, sys
+import numpy as np
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CODE, NAME, CATEGORY = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -14,11 +16,102 @@ EXHIBIT = re.compile(r'exhibit|shown (?:below|in the|here)|(?:image|photograph|x
 
 FIXES = [(r'(?<=\w)--(?=\w)', '–'), (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) ll\b', r'\1 II'),
          (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) Ill\b', r'\1 III'), (r'\bCD([48])- (?=[Tt][ -]|cells)', r'CD\1+ '),
-         (r'\bll\b', 'II'), (r' +([,.;:])', r'\1'), (r'\s{2,}', ' ')]
+         (r'\bll\b', 'II'), (r'\b(phase|[Tt]ype) l\b', r'\1 I'), (r'\bh t e\b', 'the'), (r'\bRAis\b', 'RA is'), (r'\btransfer ed\b', 'transferred'), (r'\bmetabolical y\b', 'metabolically'),
+         (r'\bpolydac t yly\b', 'polydactyly'), (r'\bpulsa t ile\b', 'pulsatile'), (r' +([,.;:])', r'\1'), (r'\s{2,}', ' ')]
+try:
+    DICT = {w.strip().lower() for w in open('/usr/share/dict/words')}
+except OSError:
+    DICT = set()
+# Words the bank spells out intact, for repairing the PDF's broken ones.
+VOCAB = collections.Counter(w.lower() for q in items for w in re.findall(r'[A-Za-z]+', q['question'] + ' ' + q['explanation'] + ' ' + ' '.join(q['choices'])))
+
+def good(w):
+    w = w.lower()
+    return VOCAB[w] >= 2 or (len(w) >= 6 and w in DICT)
+
+def broken(tok):
+    return (len(tok) == 1 and tok.islower() and tok != 'a') or (len(tok) > 1 and tok.lower() not in DICT and VOCAB[tok.lower()] <= 1)
+
+def repair(t):
+    """The PDF's text layer splits words and drops a letter at a ligature:
+    "cel s", "typical y", "Pa t ients", "wit h". Rejoin 2-4 fragments when the
+    result is a word the bank uses intact and a fragment is not a word."""
+    parts = re.split(r'(\s+)', t)
+    words = parts[::2]
+    i, out = 0, []
+    while i < len(words):
+        done = False
+        for k in (4, 3, 2):
+            frag = words[i:i + k]
+            if len(frag) < k or not all(re.fullmatch(r'[A-Za-z]+', f) for f in frag) or not any(broken(f) for f in frag):
+                continue
+            if any(len(f) == 1 and f.isupper() for f in frag):     # a label (vitamin D, Choice B)
+                continue
+            joined = ''.join(frag)
+            cands = [joined]
+            # a lost letter sits at a break: a doubled one (cel s -> cells), or,
+            # where a longer fragment is itself broken, an l/i/r/t
+            loose = any(len(f) > 1 and broken(f) for f in frag)
+            p = 0
+            for f in frag[:-1]:
+                p += len(f)
+                for c in {joined[p - 1], joined[p]} | (set('lirt') if loose else set()):
+                    cands.append(joined[:p] + c + joined[p:])
+            hit = next((c for c in cands if len(c) >= 4 and good(c)), None)
+            if hit:
+                out.append(hit); i += k; done = True; break
+        if not done:
+            out.append(words[i]); i += 1
+    return ' '.join(w for w in out if w)
+
 def fix(t):
     t = t.replace('\xa0', ' ')
+    t = repair(t)
     for a, b in FIXES: t = re.sub(a, b, t)
     return t.strip()
+
+def clean_ui(url):
+    """Crop the exam viewer's chrome off a capture: blue title/timer bars, the
+    side toolbar and scroll lines, then white margins."""
+    im = Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('RGB')
+    a = np.asarray(im).astype(int)
+    blue = (a[..., 2] - a[..., 0] > 60) & (a[..., 2] > 100)
+    bar = blue.mean(axis=1) > 0.3
+    if 0 < bar.sum() <= 150:
+        # keep the tallest run of rows between bars
+        best, start = (0, 0, a.shape[0]), None
+        for y in range(a.shape[0] + 1):
+            if y < a.shape[0] and not bar[y]:
+                start = y if start is None else start
+            elif start is not None:
+                if y - start > best[0]: best = (y - start, start, y)
+                start = None
+        a = a[best[1]:best[2]]
+    # the viewer's "Zoom In / Zoom Out / Reset" toolbar along the bottom
+    h0 = int(a.shape[0] * 0.75)
+    buf = io.BytesIO(); Image.fromarray(a[h0:].astype('uint8')).resize(((a.shape[1]) * 2, (a.shape[0] - h0) * 2)).save(buf, 'PNG')
+    tsv = subprocess.run(['tesseract', 'stdin', 'stdout', '--psm', '11', 'tsv'], input=buf.getvalue(), capture_output=True).stdout.decode('utf8', 'ignore')
+    tops = [int(r.split('\t')[7]) // 2 for r in tsv.splitlines()[1:]
+            if len(r.split('\t')) == 12 and re.fullmatch(r'Zoom|Reset|Existing|Notes', r.split('\t')[11].strip())]
+    if tops:
+        a = a[:h0 + min(tops) - 4]
+    ink = a.min(axis=2) < 200
+    H, W = ink.shape
+    x0, x1 = 0, W
+    col = ink.mean(axis=0)
+    for x in range(int(W * 0.08)):            # toolbar / scroll line at the left edge
+        if col[x] > 0.5: x0 = x + 1
+    for x in range(W - 1, int(W * 0.92), -1):
+        if col[x] > 0.5: x1 = min(x1, x)
+    a = a[:, x0:x1]
+    ink = a.min(axis=2) < 230
+    ys, xs = np.where(ink)
+    if len(ys) < 100: return None
+    a = a[max(0, ys.min() - 6):ys.max() + 7, max(0, xs.min() - 6):xs.max() + 7]
+    out = Image.fromarray(a.astype('uint8'))
+    if out.height < 40: return None
+    buf = io.BytesIO(); out.save(buf, 'JPEG', quality=84, optimize=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 images, out, skipped = {}, [], []
 for q in items:
@@ -42,6 +135,9 @@ for q in items:
             joined.append(l)
         prev = len(l)
     stem = joined
+    # stem text the export drew as a picture: {"after": paragraph index, "text": ...}
+    for add in ov.get('stem_add', {}).get(n, []):
+        stem.insert(add['after'] + 1, add['text'])
     if rc and rc.get('columns'): stem.append('Columns: ' + rc['columns'])
     # The export files a stem's exhibit under the explanation. When the stem
     # points at a picture and has none, its first capture there is the exhibit.
@@ -54,10 +150,14 @@ for q in items:
     qid = f'MW{CODE}-{int(n):03d}'
     skeys = []
     for u in stem_imgs:
+        u = clean_ui(u)
+        if not u: continue
         k = f'{qid}-s{len(skeys) + 1}'; images[k] = u; skeys.append(k)
     eimgs = []
     for e in ex_imgs:
-        k = f'{qid}-e{len(eimgs) + 1}'; images[k] = e['image']; eimgs.append({'image': k, 'pos': e['pos']})
+        u = clean_ui(e['image'])
+        if not u: continue
+        k = f'{qid}-e{len(eimgs) + 1}'; images[k] = u; eimgs.append({'image': k, 'pos': e['pos']})
     it = {'question_id': qid, 'question': '\n'.join(stem), 'choices': choices, 'correct': correct,
           'category': CATEGORY, 'difficulty': 'hard' if pct is not None and pct < 45 else 'easy',
           'explanation': '\n'.join(fix(l) for l in q['explanation'].split('\n')), 'game_modes': ['uworld_adventure']}
