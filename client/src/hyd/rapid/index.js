@@ -14,7 +14,7 @@ import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
 
 export const RAPID_SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
-  { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS },
+  { id: 'repro', name: 'Reproductive', icon: '🌸', v2: true, items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS },
 ];
 
 /** A Concise case's own answer text, or null for a table case (cols). */
@@ -43,6 +43,8 @@ export function rapidItems(systemId) {
       why,
       k: r.k || c.hy?.[0] || '',
       x: c.x || '',
+      // The Concise case's recall points ('Prompt: answer.'), for the read-back.
+      hy: Array.isArray(c.hy) ? c.hy : [],
     };
   });
 }
