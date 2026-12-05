@@ -90,6 +90,9 @@ const BOT_PROFILE = {
 };
 
 const SYSTEM_IDS = new Set(bank.SYSTEMS.map(s => s.id));
+// Classic and Picture play disease systems; Drug Ladder plays drug systems.
+const DISEASE_SYSTEMS = bank.SYSTEMS.filter(s => s.kind !== 'drug').map(s => s.id);
+const DRUG_SYSTEMS = bank.SYSTEMS.filter(s => s.kind === 'drug').map(s => s.id);
 
 function sanitizeOptions(raw) {
   const o = raw && typeof raw === 'object' ? raw : {};
@@ -106,11 +109,19 @@ function sanitizeOptions(raw) {
     // … and show, under every open clue, which diagnoses it narrows down to.
     showDdx: typeof o.showDdx === 'boolean' ? o.showDdx : DEFAULTS.showDdx,
     picture: o.picture === true,
+    // Drug Ladder: the same game, but every case is a drug to name
+    // (clinical use → adverse effects → mechanism). Not with Picture.
+    drugs: o.drugs === true && o.picture !== true,
   };
   // Picture Ladder plays its own systems only (all of them when none is picked).
   if (out.picture) {
     const mine = out.systems.filter(s => PICTURE_SYSTEMS.includes(s));
     out.systems = mine.length ? mine : PICTURE_SYSTEMS.slice();
+  } else {
+    // Each mode plays only its own kind of system (all of them when none is picked).
+    const own = out.drugs ? DRUG_SYSTEMS : DISEASE_SYSTEMS;
+    const mine = out.systems.filter(s => own.includes(s));
+    out.systems = mine.length ? mine : own.slice();
   }
   return out;
 }
@@ -197,13 +208,15 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
 
   function catalog() {
     return {
-      systems: bank.SYSTEMS,
+      systems: bank.SYSTEMS.filter(s => s.kind !== 'drug'),
+      // Drug Ladder systems: `of` is the disease system they belong to.
+      drugSystems: bank.SYSTEMS.filter(s => s.kind === 'drug'),
       counts: COUNT_CHOICES,
       seconds: SECOND_CHOICES,
       skipDays: SKIP_CHOICES,
       clues: bank.CLUE_COUNT,
-      total: bank.cases.length,
-      hyTotal: bank.cases.filter(c => c.hy).length,
+      total: bank.cases.filter(c => DISEASE_SYSTEMS.includes(c.system)).length,
+      hyTotal: bank.cases.filter(c => c.hy && DISEASE_SYSTEMS.includes(c.system)).length,
     };
   }
 
@@ -370,7 +383,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
     if (opts.picture) return startPicture(lobby, opts);
     const { queue, notice } = buildRun(opts, lobby);
     if (!queue.length) {
-      io.to(lobby.id).emit('error', { message: 'No Clue Ladder cases for that choice yet.' });
+      io.to(lobby.id).emit('error', { message: opts.drugs ? 'No Drug Ladder cases for that choice yet.' : 'No Clue Ladder cases for that choice yet.' });
       return;
     }
     begin(lobby, opts, queue, notice, bank.answerList(opts.systems));
@@ -435,6 +448,7 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       system: hide || !sys ? null : { id: sys.id, name: sys.name, icon: sys.icon },
       hidden: hide,
       showDdx: s.opts.showDdx,
+      drugs: !!s.opts.drugs,
       seconds: s.seconds,
       maxAttempts: MAX_ATTEMPTS,
       answers: s.answers,

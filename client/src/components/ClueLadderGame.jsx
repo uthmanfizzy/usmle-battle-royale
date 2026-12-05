@@ -376,7 +376,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
     if (res?.me) setMe(res.me);
     if (!res) return;
     if (res.reason === 'unknown') {
-      setMsg({ kind: 'warn', text: 'Pick a diagnosis from the list. Nothing was used.' });
+      setMsg({ kind: 'warn', text: `Pick a ${round?.drugs ? 'drug' : 'diagnosis'} from the list. Nothing was used.` });
       return;
     }
     if (res.result === 'repeat') { setMsg({ kind: 'warn', text: 'You already tried that one.' }); return; }
@@ -549,7 +549,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
           <div className="cl-reveal-card">
             <p className="cl-eyebrow">Case {reveal.index} of {reveal.total} · {reveal.group}</p>
             <h2 className="cl-reveal-answer">{reveal.answer}</h2>
-            <span className="cl-stamp" aria-hidden="true">Diagnosed</span>
+            <span className="cl-stamp" aria-hidden="true">{round?.drugs ? 'Prescribed' : 'Diagnosed'}</span>
             {reveal.brief && (
               <div className="cl-brief">
                 <span className="cl-brief-tag">Study note</span>
@@ -598,7 +598,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
             <ClueSection letter="A" title="The case file" meta={phase === 'reveal' ? 'All clues' : `${clues.length} of ${max} open`} />
             <p className="cl-why-hint">
               Highlighted findings explain themselves. Tap one to see why it happens.
-              {(phase === 'reveal' || round?.showDdx) && ' Under each clue: the diagnoses it still allows. The list is a guide built from the case bank.'}
+              {(phase === 'reveal' || round?.showDdx) && ` Under each clue: the ${round?.drugs ? 'drugs' : 'diagnoses'} it still allows. The list is a guide built from the case bank.`}
             </p>
             <ol className="cl-ladder">
               {Array.from({ length: max }, (_, i) => {
@@ -623,7 +623,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
               })}
             </ol>
 
-            {phase === 'playing' && <ClueSection letter="B" title="Your diagnosis" />}
+            {phase === 'playing' && <ClueSection letter="B" title={round?.drugs ? 'Your drug' : 'Your diagnosis'} />}
             {phase === 'playing' && (
               <div className="cl-guess">
                 <div className="cl-attempts">
@@ -643,8 +643,8 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                         value={text}
                         onChange={e => { setText(e.target.value); clueSfx.key(); }}
                         onKeyDown={onKey}
-                        placeholder="Type a diagnosis…"
-                        aria-label="Your diagnosis"
+                        placeholder={round?.drugs ? 'Type a drug…' : 'Type a diagnosis…'}
+                        aria-label={round?.drugs ? 'Your drug' : 'Your diagnosis'}
                         autoComplete="off"
                         spellCheck={false}
                         disabled={!canAct}
@@ -665,7 +665,7 @@ export default function ClueLadderGame({ players = [], username, gameResult, onL
                       )}
                     </div>
                     <div className="cl-guess-actions">
-                      <button type="button" className="clt-cta" disabled={!canAct || !text.trim()} onClick={() => submit()}><span>Diagnose</span><i aria-hidden="true">→</i></button>
+                      <button type="button" className="clt-cta" disabled={!canAct || !text.trim()} onClick={() => submit()}><span>{round?.drugs ? 'Prescribe' : 'Diagnose'}</span><i aria-hidden="true">→</i></button>
                       <button type="button" className="cl-btn" disabled={!canAct} onClick={pass} title="Costs one attempt">Next clue ↓</button>
                     </div>
                   </>

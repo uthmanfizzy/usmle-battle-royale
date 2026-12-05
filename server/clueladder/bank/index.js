@@ -18,13 +18,16 @@ const SYSTEMS = [
   { id: 'neuro', name: 'Neurology', icon: '🧠', rows: [...require('./neuro1')] },
   { id: 'msk', name: 'Musculoskeletal & Skin', icon: '🦴', rows: [...require('./msk1')] },
   { id: 'micro', name: 'Microbiology', icon: '🦠', rows: [...require('./micro1'), ...require('./micro2')] },
+  // Drug Ladder systems (kind 'drug'): the answer is a drug, not a disease.
+  // They never come up in Classic or Picture; `of` names the disease system.
+  { id: 'micro_rx', of: 'micro', kind: 'drug', name: 'Microbiology', icon: '💊', rows: [...require('./drugs-micro')] },
 ];
 
 // Diagnoses skipped by "HY only" (they stay guessable, they just never come up).
 const LOW_YIELD = require('./lowyield');
 
 // The brief shown after each reveal: { what, points: [..] } per diagnosis name.
-const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno'), ...require('./briefs-endo'), ...require('./briefs-psych'), ...require('./briefs-neuro'), ...require('./briefs-msk'), ...require('./briefs-micro') };
+const BRIEFS = { ...require('./briefs-repro'), ...require('./briefs-heme'), ...require('./briefs-gi'), ...require('./briefs-immuno'), ...require('./briefs-endo'), ...require('./briefs-psych'), ...require('./briefs-neuro'), ...require('./briefs-msk'), ...require('./briefs-micro'), ...require('./briefs-drugs-micro') };
 
 const CLUE_COUNT = 6;
 
@@ -141,6 +144,6 @@ for (const c of cases) c.notes = c.clues.map(clue => notesFor(clue, c.answer));
 require('./ddx')({ cases, answers, notesFor, norm, CLUE_COUNT });
 
 module.exports = {
-  SYSTEMS: SYSTEMS.map(({ rows, ...s }) => ({ ...s, cases: rows.length, hyCases: rows.filter(r => !LOW_YIELD.has(r[0])).length })),
+  SYSTEMS: SYSTEMS.map(({ rows, ...s }) => ({ kind: 'disease', ...s, cases: rows.length, hyCases: rows.filter(r => !LOW_YIELD.has(r[0])).length })),
   LOW_YIELD, BRIEFS, CLUE_COUNT, cases, answers, norm, resolve, answerList, notesFor, WHY,
 };

@@ -681,7 +681,8 @@
 .cl-ddx--same b { font-weight: 700; color: var(--cl-ink-2); }
 
 /* ── Picture Ladder: the case figure above the clues ───────────────────── */
-.cl-modes { margin-top: 16px; }
+.cl-modes { margin-top: 16px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 520px) { .cl-modes { grid-template-columns: 1fr; } .cl-modes button + button { border-left: 0; border-top: 1.5px solid var(--cl-ink); } }
 .cl-pic { margin: 0 0 14px; border: 1.5px solid var(--cl-ink); background: #0b0b0b; box-shadow: 4px 4px 0 var(--cl-ink); }
 .cl-pic-btn { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .cl-pic img { display: block; width: 100%; max-height: min(46vh, 420px); object-fit: contain; }

@@ -128,9 +128,13 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
   const [showDdx, setShowDdx] = useState(false);
   const [picture, setPicture] = useState(false);   // Picture Ladder: a figure + a vague line
   const [picSystems, setPicSystems] = useState([]); // Picture Ladder wards; [] = all of them
+  const [drugs, setDrugs] = useState(false);        // Drug Ladder: name the drug, not the disease
+  const [drugSystems, setDrugSystems] = useState([]); // Drug Ladder wards; [] = all of them
   const [code, setCode] = useState('');
   const pic = usePictureCatalog();
-  const opts = { systems: picture ? picSystems : systems, count, seconds, hyOnly, skipDays, hideTopic, showDdx, picture };
+  const opts = { systems: picture ? picSystems : drugs ? drugSystems : systems, count, seconds, hyOnly, skipDays, hideTopic, showDdx, picture, drugs };
+  const setMode = (m) => { setPicture(m === 'picture'); setDrugs(m === 'drugs'); };
+  const noun = drugs ? 'drug' : 'disease';
   useEffect(() => { sendClSeen(socket); }, []);
   const counts = catalog?.counts || [5, 10, 15, 20];
   const secs = catalog?.seconds || [60, 90, 120, 180];
@@ -138,7 +142,11 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
   const picked = systems.length ? sys.filter(s => systems.includes(s.id)) : sys;
   const picSys = pic?.systems?.length ? pic.systems : [{ id: 'neuro', name: 'Neurology', icon: '🧠' }, { id: 'msk', name: 'Musculoskeletal & Skin', icon: '🦴' }];
   const picOn = (id) => !picSystems.length || picSystems.includes(id);
-  const pool = picture
+  const rxSys = catalog?.drugSystems || [];
+  const rxOn = (id) => !drugSystems.length || drugSystems.includes(id);
+  const pool = drugs
+    ? rxSys.filter(s => rxOn(s.id)).reduce((n, s) => n + (hyOnly ? (s.hyCases ?? s.cases) : s.cases), 0)
+    : picture
     ? picSys.filter(s => picOn(s.id)).reduce((n, s) => n + ((hyOnly ? s.hyReady ?? s.ready : s.ready) || 0), 0)
     : picked.reduce((n, s) => n + (hyOnly ? (s.hyCases ?? s.cases) : s.cases), 0);
   const picEmpty = pic && !picSys.some(s => picOn(s.id) && s.ready);
@@ -159,16 +167,38 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
         />
 
         <div className="clt-toggle cl-modes" role="group" aria-label="Game mode">
-          <button type="button" className={!picture ? 'is-on' : ''} aria-pressed={!picture} onClick={tap(() => setPicture(false))}>
+          <button type="button" className={!picture && !drugs ? 'is-on' : ''} aria-pressed={!picture && !drugs} onClick={tap(() => setMode('classic'))}>
             <b>📝 Classic</b><small>Six written clues, vague to sharp</small>
           </button>
-          <button type="button" className={picture ? 'is-on' : ''} aria-pressed={picture} onClick={tap(() => setPicture(true))}>
+          <button type="button" className={picture ? 'is-on' : ''} aria-pressed={picture} onClick={tap(() => setMode('picture'))}>
             <b>🖼️ Picture</b><small>Start from an FA image and one vague line</small>
+          </button>
+          <button type="button" className={drugs ? 'is-on' : ''} aria-pressed={drugs} onClick={tap(() => setMode('drugs'))}>
+            <b>💊 Drug</b><small>Name the drug: use, side effects, then mechanism</small>
           </button>
         </div>
 
-        <ClueSection letter="A" title="Pick your ward" meta={picture ? (pic ? `${pool} cases with a figure` : 'Loading…') : catalog ? `${pool} cases in play` : 'Loading…'} />
-        {picture ? (
+        <ClueSection letter="A" title="Pick your ward" meta={picture ? (pic ? `${pool} cases with a figure` : 'Loading…') : catalog ? `${pool} ${drugs ? 'drugs' : 'cases'} in play` : 'Loading…'} />
+        {drugs ? (
+          <div className="clt-list">
+            {rxSys.map(s => (
+              <button
+                key={s.id}
+                type="button"
+                className={`clt-row${rxOn(s.id) ? ' is-on' : ''}`}
+                aria-pressed={rxOn(s.id)}
+                onClick={tap(() => setDrugSystems(cur => toggleIn(cur, s.id, rxSys.map(x => x.id))))}
+              >
+                <span className="clt-row-text">
+                  <b>{s.icon} {s.name}</b>
+                  <small>{s.cases} drugs · clinical use → adverse effects → mechanism</small>
+                </span>
+                <span className="clt-box">{rxOn(s.id) ? 'On ✓' : 'Off'}</span>
+              </button>
+            ))}
+            <p className="clt-row clt-row--empty">Drug Ladder starts with Microbiology (antibiotics, antifungals, antiparasitics, antivirals). More systems are coming.</p>
+          </div>
+        ) : picture ? (
           <div className="clt-list">
             {picSys.map(s => (
               <button
@@ -210,15 +240,15 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
         )}
         <div className="clt-toggle" role="group" aria-label="Which diseases">
           <button type="button" className={hyOnly ? 'is-on' : ''} aria-pressed={hyOnly} onClick={tap(() => setHyOnly(true))}>
-            <b>HY only</b><small>The diseases the USMLE loves</small>
+            <b>HY only</b><small>The {noun}s the USMLE loves</small>
           </button>
           <button type="button" className={!hyOnly ? 'is-on' : ''} aria-pressed={!hyOnly} onClick={tap(() => setHyOnly(false))}>
-            <b>Every disease</b><small>Low-yield zebras too</small>
+            <b>Every {noun}</b><small>Low-yield zebras too</small>
           </button>
         </div>
 
         <div className="clt-panel clt-skip">
-          <span className="clt-label">Skip diseases you have already had</span>
+          <span className="clt-label">Skip {noun}s you have already had</span>
           <div className="clt-chips">
             {SKIP_CHOICES.map(([n, label]) => (
               <button key={n} type="button" className={`clt-chip clt-chip--word${skipDays === n ? ' is-on' : ''}`} aria-pressed={skipDays === n} onClick={tap(() => setSkipDays(n))}>{label}</button>
@@ -285,8 +315,8 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
         <details className="clt-how">
           <summary>How to play →</summary>
           <ol>
-            <li>Everyone gets the same first clue, a brief and vague history. In Picture mode it comes with an FA image.</li>
-            <li>Type a diagnosis. Wrong? You get the next, sharper clue. {catalog?.clues || 6} clues per case.</li>
+            <li>Everyone gets the same first clue, a brief and vague history. In Picture mode it comes with an FA image; in Drug mode it describes a drug being used.</li>
+            <li>Type a diagnosis (in Drug mode, a drug). Wrong? You get the next, sharper clue. {catalog?.clues || 6} clues per case.</li>
             <li>Stuck? Tear off the next clue without guessing. It still costs an attempt.</li>
             <li>Solved on your 2nd try = 2 attempts. Not solved = 7. Fewest attempts wins.</li>
           </ol>
@@ -299,7 +329,7 @@ export default function ClueLadderHome({ username, error, busy, onBack, onCreate
 /** The host's settings inside the shared lobby panel (lobby-duel-* look). */
 export function ClueLadderLobby({ isHost, options, onChange }) {
   const catalog = useClueCatalog();
-  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, picture: false, ...(options || {}) };
+  const o = { systems: [], count: 10, seconds: 90, hyOnly: true, skipDays: 1, hideTopic: false, showDdx: false, picture: false, drugs: false, ...(options || {}) };
   useEffect(() => { sendClSeen(socket); }, []);
   const set = (patch) => onChange?.({ ...o, ...patch });
   const counts = catalog?.counts || [5, 10, 15, 20];
@@ -309,7 +339,9 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
   // Picture Ladder plays its own wards (from /api/clue-ladder/picture).
   const pic = usePictureCatalog(o.picture);
   const picSys = pic?.systems?.length ? pic.systems : sys.filter(s => s.id === 'neuro' || s.id === 'msk');
-  const shownSys = o.picture ? picSys : sys;
+  const rxSys = catalog?.drugSystems || [];
+  const shownSys = o.picture ? picSys : o.drugs ? rxSys : sys;
+  const noun = o.drugs ? 'Drugs' : 'Diseases';
   const sysLabel = (o.systems.length ? shownSys.filter(s => o.systems.includes(s.id)) : shownSys)
     .map(s => `${s.icon} ${s.name}`).join(', ') || 'Every system';
   return (
@@ -319,10 +351,11 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
         <span className="lobby-duel-label">Mode</span>
         {isHost ? (
           <div className="lobby-duel-choice">
-            <button type="button" className={`lobby-duel-chip${!o.picture ? ' is-on' : ''}`} aria-pressed={!o.picture} onClick={() => set({ picture: false, systems: [] })}>📝 Classic</button>
-            <button type="button" className={`lobby-duel-chip${o.picture ? ' is-on' : ''}`} aria-pressed={o.picture} onClick={() => set({ picture: true, systems: [] })}>🖼️ Picture</button>
+            <button type="button" className={`lobby-duel-chip${!o.picture && !o.drugs ? ' is-on' : ''}`} aria-pressed={!o.picture && !o.drugs} onClick={() => set({ picture: false, drugs: false, systems: [] })}>📝 Classic</button>
+            <button type="button" className={`lobby-duel-chip${o.picture ? ' is-on' : ''}`} aria-pressed={o.picture} onClick={() => set({ picture: true, drugs: false, systems: [] })}>🖼️ Picture</button>
+            <button type="button" className={`lobby-duel-chip${o.drugs ? ' is-on' : ''}`} aria-pressed={o.drugs} onClick={() => set({ drugs: true, picture: false, systems: [] })}>💊 Drug</button>
           </div>
-        ) : <span className="lobby-duel-value">{o.picture ? '🖼️ Picture: an FA image and one vague line to start' : '📝 Classic'}</span>}
+        ) : <span className="lobby-duel-value">{o.picture ? '🖼️ Picture: an FA image and one vague line to start' : o.drugs ? '💊 Drug: name the drug from its use, side effects and mechanism' : '📝 Classic'}</span>}
       </div>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">System</span>
@@ -330,7 +363,7 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
           <div className="lobby-duel-choice">
             {shownSys.map(s => {
               const on = !o.systems.length || o.systems.includes(s.id);
-              const ids = o.picture ? shownSys.map(x => x.id) : allIds;
+              const ids = o.picture || o.drugs ? shownSys.map(x => x.id) : allIds;
               return (
                 <button key={s.id} type="button" className={`lobby-duel-chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => set({ systems: toggleIn(o.systems, s.id, ids) })}>{s.icon} {s.name}</button>
               );
@@ -339,13 +372,13 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
         ) : <span className="lobby-duel-value">{sysLabel}</span>}
       </div>
       <div className="lobby-duel-row">
-        <span className="lobby-duel-label">Diseases</span>
+        <span className="lobby-duel-label">{noun}</span>
         {isHost ? (
           <div className="lobby-duel-choice">
             <button type="button" className={`lobby-duel-chip${o.hyOnly ? ' is-on' : ''}`} aria-pressed={o.hyOnly} onClick={() => set({ hyOnly: true })}>HY only</button>
-            <button type="button" className={`lobby-duel-chip${!o.hyOnly ? ' is-on' : ''}`} aria-pressed={!o.hyOnly} onClick={() => set({ hyOnly: false })}>Every disease</button>
+            <button type="button" className={`lobby-duel-chip${!o.hyOnly ? ' is-on' : ''}`} aria-pressed={!o.hyOnly} onClick={() => set({ hyOnly: false })}>Every {noun.toLowerCase().slice(0, -1)}</button>
           </div>
-        ) : <span className="lobby-duel-value">{o.hyOnly ? 'HY only' : 'Every disease'}</span>}
+        ) : <span className="lobby-duel-value">{o.hyOnly ? 'HY only' : `Every ${noun.toLowerCase().slice(0, -1)}`}</span>}
       </div>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Skip</span>
@@ -355,7 +388,7 @@ export function ClueLadderLobby({ isHost, options, onChange }) {
               <button key={n} type="button" className={`lobby-duel-chip${o.skipDays === n ? ' is-on' : ''}`} aria-pressed={o.skipDays === n} onClick={() => set({ skipDays: n })}>{label}</button>
             ))}
           </div>
-        ) : <span className="lobby-duel-value">{o.skipDays ? `Diseases ${skipLabel(o.skipDays).toLowerCase()}` : 'Nothing skipped'}</span>}
+        ) : <span className="lobby-duel-value">{o.skipDays ? `${noun} ${skipLabel(o.skipDays).toLowerCase()}` : 'Nothing skipped'}</span>}
       </div>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Topic</span>
