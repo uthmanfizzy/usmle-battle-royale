@@ -33,24 +33,44 @@ def trim(im):
     return im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)) if len(ys) > 50 else None
 
 def timer_bar(im):
+    """The exam's blue "Block Time Elapsed" bar: a band of solid blue rows (a
+    photo with a blue background has far more blue rows than a bar)."""
     a = np.asarray(im).astype(int)
     blue = (a[..., 2] - a[..., 0] > 60) & (a[..., 2] > 100)
-    return (blue.mean(axis=1) > 0.5).sum() >= 4
+    rows = (blue.mean(axis=1) > 0.3).sum()
+    return 4 <= rows <= 40
+
+def stitch(a_url, b_url):
+    A, B = pic(a_url.split(':', 1)[1] if a_url.startswith('view:') else a_url), pic(b_url)
+    W = max(A.width, B.width)
+    out = Image.new('RGB', (W, A.height + B.height), 'white')
+    out.paste(A, (0, 0)); out.paste(B, (0, A.height))
+    buf = io.BytesIO(); out.save(buf, 'JPEG', quality=84, optimize=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 def one(q):
+    # A table running over a page break arrives as two inline pieces in a row.
+    ex = []
+    for e in q['explanation_images']:
+        if ex and ex[-1]['pos'] == e['pos'] and not ex[-1]['image'].startswith('view:') and not e['image'].startswith('view:'):
+            a, b = pic(ex[-1]['image']), pic(e['image'])
+            if abs(a.width - b.width) <= 0.04 * max(a.width, b.width) and min(a.width, b.width) > 600:
+                ex[-1] = dict(ex[-1], image=stitch(ex[-1]['image'], e['image'])); continue
+        ex.append(e)
+    q['explanation_images'] = ex
     urls = q['stem_images'] + [e['image'] for e in q['explanation_images']]
     pics = [pic(u) for u in urls]
     views = [u.startswith('view:') for u in urls]
     drop = set()
     for i, A in enumerate(pics):
-        if views[i] and timer_bar(A): drop.add(i); continue
+        if timer_bar(A): drop.add(i); continue
         tA = trim(A)
-        if tA is None or (tA.height < 30 and tA.width / tA.height > 5): drop.add(i); continue
+        if tA is None or (tA.height < 70 and tA.width / tA.height > 5): drop.add(i); continue
         if views[i]: continue
         # an inline figure that is only a zoomed, cut-off piece of a captured one
         for j, B in enumerate(pics):
             if j == i or j in drop or not views[j]: continue
-            if zoomed_in(tA, trim(B) or B) >= 0.85:
+            if zoomed_in(tA, trim(B) or B) >= (0.8 if tA.height < 150 else 0.85):
                 drop.add(i); break
     ns = len(q['stem_images'])
     strip = lambda u: u.split(':', 1)[1] if u.startswith('view:') else u
