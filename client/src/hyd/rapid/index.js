@@ -11,10 +11,13 @@ import IMMUNO from './immuno.js';
 import { UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno.js';
 import REPRO from './repro.js';
 import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
+import GASTRO, { GASTRO_CHAPTERS } from './gastro.js';
 
 export const RAPID_SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
   { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS },
+  // Standalone: items carry their own chapter and takeaway (no Concise bank).
+  { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
 ];
 
 /** A Concise case's own answer text, or null for a table case (cols). */
@@ -24,6 +27,21 @@ const conciseAnswer = (c) => (c && !c.cols ? c.a : null);
 export function rapidItems(systemId) {
   const sys = RAPID_SYSTEMS.find(s => s.id === systemId);
   if (!sys) return [];
+  if (sys.standalone) {
+    return sys.items.map(r => ({
+      id: `mwr_${r.id}`,
+      from: r.id,
+      system: sys.id,
+      chapter: `gi-${r.ch}`,
+      tag: null,
+      q: r.q,
+      a: r.a,
+      choices: [r.a, ...r.n],
+      why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
+      k: r.k,
+      x: r.x || '',
+    }));
+  }
   return sys.items.map((r) => {
     const c = sys.byId[r.from] || {};
     const a = r.a || conciseAnswer(c);

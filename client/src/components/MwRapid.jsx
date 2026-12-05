@@ -167,7 +167,7 @@ export default function MwRapid({ onExit }) {
           <h2 className="mwr-h2">System</h2>
           <div className="mwr-systems">
             {RAPID_SYSTEMS.map(s => (
-              <button key={s.id} className={`mwr-sys ${s.id === system.id ? 'is-on' : ''}`} onClick={() => setPref('system', s.id)}>
+              <button key={s.id} className={`mwr-sys ${s.id === system.id ? 'is-on' : ''}`} onClick={() => { setPref('system', s.id); setPref('chapters', []); }}>
                 <span className="mwr-sys-icon" aria-hidden="true">{s.icon}</span>
                 <span className="mwr-sys-name">{s.name}</span>
                 <span className="mwr-sys-sub">{s.items.length} questions · {all.seen} seen{all.acc !== null ? ` · ${all.acc}%` : ''}</span>

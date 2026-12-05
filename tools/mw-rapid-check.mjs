@@ -10,6 +10,12 @@ const problems = [];
 for (const sys of RAPID_SYSTEMS) {
   const seen = new Set();
   for (const r of sys.items) {
+    if (sys.standalone) {
+      if (seen.has(r.id)) problems.push(`${sys.id}: ${r.id} is used twice`);
+      seen.add(r.id);
+      if (!sys.chapters.some(c => c.id === `gi-${r.ch}`)) problems.push(`${sys.id}: ${r.id} has unknown chapter ${r.ch}`);
+      continue;
+    }
     if (!sys.byId[r.from]) problems.push(`${sys.id}: ${r.from} is not a MW Concise case`);
     if (seen.has(r.from)) problems.push(`${sys.id}: ${r.from} is used twice`);
     seen.add(r.from);
@@ -26,7 +32,7 @@ for (const sys of RAPID_SYSTEMS) {
     if (it.a && it.a.length > longest * 1.6 + 6) problems.push(`${tag}: answer much longer than the distractors (${it.a.length} vs ${longest})`);
   }
   const avg = Math.round(items.reduce((n, i) => n + i.q.length, 0) / Math.max(1, items.length));
-  console.log(`${sys.name}: ${items.length} items, average stem ${avg} chars, ${sys.items.length}/${Object.keys(sys.byId).length} Concise cases covered`);
+  console.log(`${sys.name}: ${items.length} items, average stem ${avg} chars, ${sys.standalone ? 'standalone' : `${sys.items.length}/${Object.keys(sys.byId).length} Concise cases covered`}`);
 }
 if (problems.length) {
   console.log(`\n${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
