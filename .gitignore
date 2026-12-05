@@ -38,3 +38,5 @@ tools/medrx/out/
 # Medworld Original packs: third-party content, local only (tools/medworld/*.py is committed).
 tools/medworld/work/
 tools/medworld/out/
+
+__pycache__/
