@@ -1,6 +1,7 @@
-"""work/<code>/raw.json -> work/<code>/questions.json: drop the export's viewport
-captures (fixed 1000x419 frames, marked 'view:') that only repeat a figure,
-zoomed and cut off, or that show the exam's timer bar. usage: dedupe_text.py CODE"""
+"""work/<code>/raw.json -> work/<code>/questions.json. The export holds each figure
+twice: whole, as a fixed 1000x419 capture (marked 'view:'), and as zoomed,
+cut-off strips of it inline. Drop the strips, rule-thin slivers and captures of
+the exam's timer bar. usage: dedupe_text.py CODE"""
 import base64, io, json, os, sys
 from multiprocessing import Pool
 import numpy as np
@@ -16,7 +17,7 @@ def zoomed_in(A, B, W=200):
     k = W / B.width
     Bv = np.asarray(B.resize((W, max(8, int(B.height * k)))).filter(ImageFilter.GaussianBlur(0.8))).astype(float)
     best = -1
-    for f in np.arange(0.15, 1.001, 0.025):
+    for f in np.arange(0.12, 1.001, 0.04):
         w = int(W * f); h = int(A.height * w / A.width)
         if h < 10 or w < 10 or h > Bv.shape[0] or w > Bv.shape[1]: continue
         T = np.asarray(A.resize((w, h)).filter(ImageFilter.GaussianBlur(0.8))).astype(float)
@@ -42,20 +43,20 @@ def one(q):
     views = [u.startswith('view:') for u in urls]
     drop = set()
     for i, A in enumerate(pics):
-        if not views[i]: continue
-        if timer_bar(A): drop.add(i); continue
+        if views[i] and timer_bar(A): drop.add(i); continue
         tA = trim(A)
-        if tA is None or tA.height < 30: drop.add(i); continue
+        if tA is None or (tA.height < 30 and tA.width / tA.height > 5): drop.add(i); continue
+        if views[i]: continue
+        # an inline figure that is only a zoomed, cut-off piece of a captured one
         for j, B in enumerate(pics):
-            if j == i or j in drop: continue
-            if not views[j] and zoomed_in(tA, trim(B) or B) >= 0.85:
-                drop.add(i); break
-            if views[j] and j < i and zoomed_in(tA, trim(B) or B) >= 0.95:   # the same capture twice
+            if j == i or j in drop or not views[j]: continue
+            if zoomed_in(tA, trim(B) or B) >= 0.85:
                 drop.add(i); break
     ns = len(q['stem_images'])
     strip = lambda u: u.split(':', 1)[1] if u.startswith('view:') else u
     q['stem_images'] = [strip(u) for k, u in enumerate(q['stem_images']) if k not in drop]
-    q['explanation_images'] = [dict(e, image=strip(e['image'])) for k, e in enumerate(q['explanation_images']) if k + ns not in drop]
+    q['explanation_images'] = [dict(e, image=strip(e['image']), view=e['image'].startswith('view:'))
+                               for k, e in enumerate(q['explanation_images']) if k + ns not in drop]
     q['dropped'] = len(drop)
     return q
 

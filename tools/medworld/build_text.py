@@ -10,6 +10,7 @@ WORK = f'{ROOT}/work/{CODE.lower()}'
 items = json.load(open(f'{WORK}/questions.json'))
 ov = json.load(open(f'{WORK}/overrides.json')) if os.path.exists(f'{WORK}/overrides.json') else {}
 L = 'ABCDEFGHIJ'
+EXHIBIT = re.compile(r'exhibit|shown (?:below|in the|here)|(?:image|photograph|x-ray|radiograph|MRI|CT scan|specimen|figure) (?:is )?(?:shown|below)|depicted|labeled|marked|shown in the image', re.I)
 
 FIXES = [(r'(?<=\w)--(?=\w)', '–'), (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) ll\b', r'\1 II'),
          (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) Ill\b', r'\1 III'), (r'\bCD([48])- (?=[Tt][ -]|cells)', r'CD\1+ '),
@@ -42,12 +43,20 @@ for q in items:
         prev = len(l)
     stem = joined
     if rc and rc.get('columns'): stem.append('Columns: ' + rc['columns'])
+    # The export files a stem's exhibit under the explanation. When the stem
+    # points at a picture and has none, its first capture there is the exhibit.
+    ex_imgs = list(q['explanation_images'])
+    stem_imgs = list(q['stem_images'])
+    if not stem_imgs and EXHIBIT.search(' '.join(stem)):
+        first = next((e for e in ex_imgs if e.get('view') and e['pos'] == 0), None)
+        if first:
+            stem_imgs.append(first['image']); ex_imgs.remove(first)
     qid = f'MW{CODE}-{int(n):03d}'
     skeys = []
-    for u in q['stem_images']:
+    for u in stem_imgs:
         k = f'{qid}-s{len(skeys) + 1}'; images[k] = u; skeys.append(k)
     eimgs = []
-    for e in q['explanation_images']:
+    for e in ex_imgs:
         k = f'{qid}-e{len(eimgs) + 1}'; images[k] = e['image']; eimgs.append({'image': k, 'pos': e['pos']})
     it = {'question_id': qid, 'question': '\n'.join(stem), 'choices': choices, 'correct': correct,
           'category': CATEGORY, 'difficulty': 'hard' if pct is not None and pct < 45 else 'easy',
