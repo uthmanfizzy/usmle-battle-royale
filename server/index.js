@@ -14669,6 +14669,7 @@ const FA_STUDY_MODES = {
   hy_pharmacology: { perItem: 120 },             // HY Pharmacology Qbank: same machine as HY Diseases
   hy_bigotry: { perItem: 90 },                   // HY Bigotry Qbank: a short who-walks-in case and its explanation
   uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
+  mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to

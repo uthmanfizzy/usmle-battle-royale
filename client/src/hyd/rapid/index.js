@@ -1,0 +1,45 @@
+/**
+ * Medworld Rapid: rapid-fire, one-concept versions of the MW Concise cases.
+ *
+ * Each system file lists short items keyed to their Concise case (`from`).
+ * rapidItems(system) merges them with the Concise case so the rapid file only
+ * holds what is new (the one-line stem, a shorter answer, the distractors,
+ * a takeaway) and the rest (chapter, why-not notes, the longer explanation)
+ * stays written once, in the Concise bank.
+ */
+import IMMUNO from './immuno.js';
+import { UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno.js';
+
+export const RAPID_SYSTEMS = [
+  { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
+];
+
+/** A Concise case's own answer text, or null for a table case (cols). */
+const conciseAnswer = (c) => (c && !c.cols ? c.a : null);
+
+/** Ready-to-play items for one system: { id, chapter, q, a, choices, why, k, x }. */
+export function rapidItems(systemId) {
+  const sys = RAPID_SYSTEMS.find(s => s.id === systemId);
+  if (!sys) return [];
+  return sys.items.map((r) => {
+    const c = sys.byId[r.from] || {};
+    const a = r.a || conciseAnswer(c);
+    const wrong = c.wrong || {};
+    const n = r.n || Object.keys(wrong).slice(0, 3);
+    // A why-not note for a distractor when the Concise case has one by that name.
+    const why = Object.fromEntries(n.map(o => [o, wrong[o] || null]));
+    return {
+      id: `mwr_${String(r.from).replace(/^uwc_/, '')}`,
+      from: r.from,
+      system: sys.id,
+      chapter: c.chapter || null,
+      tag: c.tag || null,
+      q: r.q,
+      a,
+      choices: [a, ...n],
+      why,
+      k: r.k || c.hy?.[0] || '',
+      x: c.x || '',
+    };
+  });
+}

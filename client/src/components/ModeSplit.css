@@ -1152,6 +1152,14 @@
   }
 }
 
+/* Medworld's page: four sub-modes, two by two. */
+@media (min-width: 900px) {
+  .ms-campaign-list.ms-campaign-list--quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(760px, 94vw);
+  }
+}
+
 /* FA Trivia — marquee gold on velvet, the Journey's game show. */
 .ms-journey-card--trivia {
   border-color: #f59e0b;

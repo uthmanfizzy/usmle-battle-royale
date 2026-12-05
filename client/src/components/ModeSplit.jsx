@@ -303,7 +303,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           <div className="ms-title-rule" />
         </div>
 
-        <div className="ms-campaign-list ms-campaign-list--trio">
+        <div className="ms-campaign-list ms-campaign-list--quad">
           {/* UW Original — the full bank, worked down at a daily pace. */}
           <button className="ms-journey-card ms-journey-card--blue" onClick={onUWorld}>
             <div className="ms-journey-art" aria-hidden="true">
@@ -326,6 +326,18 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
               <span className="ms-journey-name">MW CONCISE</span>
               <span className="ms-journey-sub">
                 The bank's concepts as short cases: 40 s to answer, 45 s to read. Nephrology, Endocrinology, Pulmonology, Reproductive, Immunology and Cardiology are open.
+              </span>
+            </div>
+          </button>
+          {/* MW Rapid: each Concise case cut to one concept, for volume (/mw-rapid). */}
+          <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/mw-rapid'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">🎯</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">MW RAPID</span>
+              <span className="ms-journey-sub">
+                Rapid-fire: one line, four choices, one takeaway. Many concepts in a few minutes. Immunology is open.
               </span>
             </div>
           </button>
