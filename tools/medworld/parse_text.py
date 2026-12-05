@@ -57,8 +57,10 @@ def edge_ink(page, box, which):
     a = np.frombuffer(pix.samples, dtype=np.uint8)
     return (a < 200).mean() if a.size else 0
 
-def merge(page, boxes, gap=6):
-    """Join image tiles that overlap or sit side by side."""
+def merge(boxes, gap=6):
+    """boxes: [x0,y0,x1,y1,kind]. Inline figures ('fig') come cut into row strips
+    6pt apart: rejoin stacked strips. Anything overlapping or side by side joins too.
+    Viewport captures ('view', fixed 1000x419) stay whole and separate."""
     boxes = sorted([list(b) for b in boxes], key=lambda b: b[1])
     changed = True
     while changed:
@@ -68,9 +70,11 @@ def merge(page, boxes, gap=6):
                 if i == j: continue
                 a, b = boxes[i], boxes[j]
                 xo = a[0] < b[2] and b[0] < a[2]; yo = a[1] < b[3] and b[1] < a[3]
-                side = yo and a[0] - gap <= b[2] and b[0] - gap <= a[2]
-                if side or (xo and yo):
-                    boxes[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+                same = a[4] == b[4]
+                side = same and yo and a[0] - gap <= b[2] and b[0] - gap <= a[2]
+                stack = a[4] == b[4] == 'fig' and xo and 0 <= b[1] - a[3] <= 10
+                if side or stack or (xo and yo and same):
+                    boxes[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), a[4]]
                     del boxes[j]; changed = True; break
             if changed: break
     return boxes
@@ -84,22 +88,22 @@ stream = []
 for pno, page in enumerate(doc):
     H = page.rect.height
     blocks = page.get_text('dict')['blocks']
-    parts = [b['bbox'] for b in blocks if b['type'] == 1 and b['bbox'][1] < H - 40]
-    for dr in page.get_drawings():
-        r = dr['rect']
-        if r.y0 > H - 40 or (r.height < 2.5 and r.width > 250):   # heading rules
-            continue
-        parts.append(tuple(r))
-    figs = merge(page, parts, gap=10)
+    parts = []
+    for b in blocks:
+        if b['type'] != 1 or b['bbox'][1] > H - 40: continue
+        w = b['bbox'][2] - b['bbox'][0]
+        view = (b['width'], b['height']) in ((1000, 419), (1000, 420)) or b['width'] / max(w, 1) > 1.9
+        parts.append(list(b['bbox']) + ['view' if view else 'fig'])
+    figs = merge(parts, gap=10)
     figs = [f for f in figs if f[2] - f[0] >= 25 and f[3] - f[1] >= 15]
     els = []
     for f in figs:
-        r = pymupdf.Rect(f) & page.rect
+        r = pymupdf.Rect(f[:4]) & page.rect
         pix = page.get_pixmap(clip=r, dpi=200)
-        els.append((f[1], 'img', pix.tobytes('png'), f))
+        els.append((f[1], 'img', (pix.tobytes('png'), f[4]), f[:4]))
     for b in blocks:
         if b['type'] == 1 or b['bbox'][1] > H - 40: continue
-        if any(inside(b['bbox'], f) for f in figs): continue      # a label drawn on a figure
+        if any(inside(b['bbox'], f[:4]) for f in figs): continue      # a label drawn on a figure
         lines = [line_text(l) for l in b['lines']]
         plain = [''.join(sp['text'] for sp in l['spans']) for l in b['lines']]
         els.append((b['bbox'][1], 'text', list(zip(lines, plain)), b['bbox']))
@@ -168,7 +172,9 @@ for kind, data, pno, bbox in stream:
             cur['newpara'] = not (bbox[3] > doc[pno].rect.height - 90 and not re.search(r'[.:?)]\**$', last))
     else:
         if cur is None: continue
-        url, im = enc(data)
+        url, im = enc(data[0])
+        if data[1] == 'view':
+            url = 'view:' + url
         if cur['state'] in ('stem', 'choices'):
             cur['stem_imgs'].append(url)
         elif cur['state'] == 'expl':
@@ -207,7 +213,7 @@ def drop_copies(urls):
 out = []
 for q in items:
     allu = q['stem_imgs'] + [e['image'] for e in q['imgs']]
-    drop = drop_copies(allu) if len(allu) > 1 else set()
+    drop = drop_copies(allu) if len(allu) > 1 and not os.environ.get('RAW') else set()
     ns = len(q['stem_imgs'])
     q['dropped'] = len(drop)
     q['stem_imgs'] = [u for k, u in enumerate(q['stem_imgs']) if k not in drop]
@@ -225,7 +231,7 @@ for q in items:
                     explanation='\n'.join(expl), stem_images=q['stem_imgs'], explanation_images=q['imgs'], page=q['page'], choice_img=q.get('choice_img')))
 for q in out:
     if not q['correct'] and q['tick']: q['correct'] = q['tick']
-json.dump(out, open(f'{WORK}/questions.json', 'w'))
+json.dump(out, open(f"{WORK}/{'raw' if os.environ.get('RAW') else 'questions'}.json", 'w'))
 bad = [q['n'] for q in out if len(q['choices']) < 3 or not q['correct'] or (q['tick'] and q['tick'] != q['correct']) or not q['explanation']]
 print(len(out), 'questions;', sum(len(q['explanation_images']) for q in out), 'expl images;',
       sum(len(q['stem_images']) for q in out), 'stem images; check:', bad)
