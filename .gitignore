@@ -34,3 +34,7 @@ tools/amboss-qbank/node_modules/
 # tools/medrx/parse.py, build.js and subjects.txt are the committed part.
 tools/medrx/work/
 tools/medrx/out/
+
+# Medworld Original packs: third-party content, local only (tools/medworld/*.py is committed).
+tools/medworld/work/
+tools/medworld/out/

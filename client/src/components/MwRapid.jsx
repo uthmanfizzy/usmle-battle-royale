@@ -20,6 +20,8 @@ const CLOCKS = [8, 15, 0];               // seconds per question; 0 = untimed
 const ORDERS = [['mix', 'Shuffled'], ['weak', 'Weakest first'], ['new', 'Unseen first']];
 const AUTO_NEXT_MS = 1800;               // after a right answer
 
+const today = () => new Date().toLocaleDateString('en-CA');
+
 const shuffle = (arr) => {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -32,8 +34,15 @@ const shuffle = (arr) => {
 /** Lower = needs more work. Unseen items sit in the middle. */
 const strength = (s) => (!s ? 0.5 : (s.c + 1) / (s.a + 2) + (s.l ? 0.15 : -0.15));
 
-function buildRun(items, { chapters, count, order }, stats) {
-  let pool = chapters.length ? items.filter(i => chapters.includes(i.chapter)) : items;
+/** Items in the chosen topics, minus those answered today when asked. */
+function poolFor(items, { chapters, skipToday }, stats) {
+  const d = today();
+  return items.filter(i => (!chapters.length || chapters.includes(i.chapter)) && !(skipToday && stats[i.id]?.d === d));
+}
+
+function buildRun(items, prefs, stats) {
+  const { count, order } = prefs;
+  let pool = poolFor(items, prefs, stats);
   pool = shuffle(pool);
   if (order === 'weak') pool.sort((x, y) => strength(stats[x.id]) - strength(stats[y.id]));
   if (order === 'new') pool.sort((x, y) => (stats[x.id] ? 1 : 0) - (stats[y.id] ? 1 : 0));
@@ -43,7 +52,7 @@ function buildRun(items, { chapters, count, order }, stats) {
 
 export default function MwRapid({ onExit }) {
   const [phase, setPhase] = useState('setup');            // setup | run | end
-  const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], count: 20, clock: 15, order: 'mix', ...load(PREFS, {}) }));
+  const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
   const [stats, setStats] = useState(() => load(STATS, {}));
   const [run, setRun] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -87,7 +96,7 @@ export default function MwRapid({ onExit }) {
     setStreak(s => { const n = right ? s + 1 : 0; setBest(b => Math.max(b, n)); return n; });
     setStats(s => {
       const was = s[cur.id] || { a: 0, c: 0 };
-      const n = { ...s, [cur.id]: { a: was.a + 1, c: was.c + (right ? 1 : 0), l: right ? 1 : 0 } };
+      const n = { ...s, [cur.id]: { a: was.a + 1, c: was.c + (right ? 1 : 0), l: right ? 1 : 0, d: today() } };
       save(STATS, n);
       return n;
     });
@@ -142,7 +151,8 @@ export default function MwRapid({ onExit }) {
       const c = seen.reduce((n, i) => n + stats[i.id].c, 0);
       return { seen: seen.length, acc: a ? Math.round((100 * c) / a) : null };
     };
-    const pool = prefs.chapters.length ? items.filter(i => prefs.chapters.includes(i.chapter)) : items;
+    const pool = poolFor(items, prefs, stats);
+    const doneToday = items.filter(i => stats[i.id]?.d === today() && (!prefs.chapters.length || prefs.chapters.includes(i.chapter))).length;
     const runLen = prefs.count ? Math.min(prefs.count, pool.length) : pool.length;
     const all = pct(items);
     return (
@@ -210,8 +220,13 @@ export default function MwRapid({ onExit }) {
           </div>
         </section>
 
+        <label className="mwr-skip">
+          <input type="checkbox" checked={!!prefs.skipToday} onChange={e => setPref('skipToday', e.target.checked)} />
+          <span>Skip questions done today <em>({doneToday} done today{prefs.chapters.length ? ' in these topics' : ''})</em></span>
+        </label>
+
         <button className="mwr-go" onClick={() => start()} disabled={!pool.length}>
-          Start {runLen} question{runLen === 1 ? '' : 's'}
+          {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : 'All done for today in these topics'}
         </button>
         <p className="mwr-hint">Keys: 1–4 to answer · Enter for next. A right answer moves on by itself.</p>
       </div>

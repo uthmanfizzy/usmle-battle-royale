@@ -167,3 +167,10 @@
 .mwr-missed-x { margin: 6px 4px 2px; color: var(--mwr-dim); font-size: 0.9rem; line-height: 1.5; }
 .mwr-end-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .mwr-end-btns .mwr-go { flex: 1 1 160px; }
+
+.mwr-skip {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  background: var(--mwr-card); border: 1px solid var(--mwr-line); border-radius: 12px; padding: 12px 14px;
+}
+.mwr-skip input { width: 18px; height: 18px; accent-color: var(--mwr-accent); flex: none; }
+.mwr-skip em { font-style: normal; color: var(--mwr-dim); font-size: 0.85rem; }
