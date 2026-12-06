@@ -8,11 +8,13 @@ export default [
   // ── Clotting factors ───────────────────────────────────────────────────
   {
     id: 'ph_hema', name: 'X-linked factor VIII deficiency', chapter: 'ph-coag', tag: 'Haemophilia A',
-    s: 'A 14-month-old boy starts walking and develops **a hot, swollen knee after a minor fall**. His **maternal uncle bled heavily after a tooth extraction**. **PTT is prolonged; PT, platelet count and bleeding time are normal**. A mixing study corrects the PTT.',
+    s: 'A **14-month-old boy** starts walking and develops **a hot, swollen knee after a minor fall**. His **maternal uncle bled heavily after a tooth extraction**. **PTT is prolonged; PT, platelet count and bleeding time are normal**. **A mixing study corrects the PTT**.',
     w: {
       'a hot, swollen knee after a minor fall': 'Haemarthrosis: without factor VIII the intrinsic tenase cannot make enough thrombin to build a stable fibrin clot, so bleeding into deep tissues and joints continues.',
       'maternal uncle bled heavily after a tooth extraction': 'X-linked recessive: carried by mothers, expressed in sons.',
       'PTT is prolonged; PT, platelet count and bleeding time are normal': 'PTT tests the intrinsic and common pathways; platelets (primary haemostasis) are untouched, so there is no mucosal bleeding or petechiae.',
+      '14-month-old boy': 'Haemophilia shows when a boy starts crawling and walking.',
+      'A mixing study corrects the PTT': 'Correction means a factor deficiency, not an inhibitor.',
     },
     x: 'Haemophilia A is X-linked recessive deficiency of factor VIII ("A-te", eight). It is a secondary haemostasis defect: deep bleeding into joints and muscles, and bleeding after trauma or surgery, with a prolonged PTT. Treat with factor VIII concentrate, desmopressin in mild disease (releases stored VIII), or emicizumab (bridges IXa and X).',
     hy: ['Haemophilia A = VIII (X-linked), B = IX (X-linked), C = XI (autosomal recessive).', 'Mixing study corrects a factor deficiency but not a factor inhibitor.'],
@@ -25,11 +27,14 @@ export default [
   },
   {
     id: 'ph_hemb', name: 'X-linked factor IX deficiency', chapter: 'ph-coag', tag: 'Haemophilia B (Christmas disease)',
-    s: 'A 6-year-old boy has **repeated bleeding into his elbows and ankles**. PTT is prolonged with normal PT and platelets. **Factor VIII activity is normal**, but **factor IX activity is 3%**. His brother has the same problem.',
+    s: 'A **6-year-old boy** has **repeated bleeding into his elbows and ankles**. **PTT is prolonged with normal PT and platelets**. **Factor VIII activity is normal**, but **factor IX activity is 3%**. **His brother has the same problem**.',
     w: {
       'repeated bleeding into his elbows and ankles': 'Factor IXa, with VIIIa as its cofactor, activates factor X in the intrinsic pathway; without it, joint bleeds recur.',
       'Factor VIII activity is normal': 'This rules out haemophilia A, which is otherwise indistinguishable.',
       'factor IX activity is 3%': 'Severe deficiency (< 1–5%) causes spontaneous bleeding.',
+      'PTT is prolonged with normal PT and platelets': 'The intrinsic pathway (factors VIII, IX, XI, XII) is affected.',
+      'His brother has the same problem': 'X-linked recessive: affected boys in the same family.',
+      '6-year-old boy': 'Haemophilia B is X-linked, so boys are affected.',
     },
     x: 'Haemophilia B is X-linked recessive factor IX deficiency. It presents like haemophilia A with haemarthroses and a prolonged PTT. Treat with factor IX concentrate. Haemophilia C (factor XI) is autosomal recessive and milder.',
     hy: ['Factor assays distinguish haemophilia A (VIII) from B (IX); PTT is prolonged in both.'],
@@ -42,12 +47,14 @@ export default [
   },
   {
     id: 'ph_inhibitor', name: 'An autoantibody against factor VIII', chapter: 'ph-coag', tag: 'Acquired haemophilia (factor VIII inhibitor)',
-    s: 'A 72-year-old woman with **no history of bleeding** develops **large bruises over her arms and trunk** and a big thigh haematoma. **PTT is prolonged**, and **adding normal plasma does not correct it**.',
+    s: 'A **72-year-old woman** with **no history of bleeding** develops **large bruises over her arms and trunk** and a **big thigh haematoma**. **PTT is prolonged**, and **adding normal plasma does not correct it**.',
     w: {
       'no history of bleeding': 'A new bleeding disorder in older age points to something acquired, such as an autoantibody.',
       'large bruises over her arms and trunk': 'Soft-tissue bleeding is typical of a factor VIII problem.',
       'PTT is prolonged': 'Factor VIII is in the intrinsic pathway.',
       'adding normal plasma does not correct it': 'In a mixing study, normal plasma replaces a missing factor, but an inhibitor (antibody) neutralises the added factor as well.',
+      '72-year-old woman': 'Acquired haemophilia (an autoantibody to factor VIII) occurs in older adults, postpartum women and autoimmune disease.',
+      'big thigh haematoma': 'Bleeding into muscle and soft tissue is typical of factor VIII deficiency.',
     },
     x: 'Clotting factor inhibitors are acquired antibodies, most often against factor VIII, seen in older adults, postpartum women, autoimmune disease and cancer. A mixing study separates them from deficiencies: deficiencies correct, inhibitors do not.',
     hy: ['Mixing study: corrects = factor deficiency; fails to correct = inhibitor (or lupus anticoagulant).'],
@@ -60,12 +67,14 @@ export default [
   },
   {
     id: 'ph_vitk', name: 'No γ-carboxylation of factors II, VII, IX and X', chapter: 'ph-coag', tag: 'Vitamin K deficiency bleeding',
-    s: 'A 5-day-old baby, born at home **without any injections after birth** and **exclusively breastfed**, has bleeding from the umbilical stump and blood in the stool. **PT and PTT are both prolonged**; **platelets and bleeding time are normal**.',
+    s: 'A **5-day-old baby**, born at home **without any injections after birth** and **exclusively breastfed**, has **bleeding from the umbilical stump and blood in the stool**. **PT and PTT are both prolonged**; **platelets and bleeding time are normal**.',
     w: {
       'without any injections after birth': 'Newborns are routinely given IM vitamin K because they start with very little.',
       'exclusively breastfed': 'Breast milk is low in vitamin K, and the sterile newborn gut has no bacteria to make it.',
       'PT and PTT are both prolonged': 'Vitamin K is needed to γ-carboxylate glutamate residues on II, VII, IX and X (and proteins C and S) so they can bind calcium and phospholipid. VII has the shortest half-life, so PT rises first.',
       'platelets and bleeding time are normal': 'Primary haemostasis is intact.',
+      '5-day-old baby': 'Vitamin K deficiency bleeding of the newborn appears in the first week.',
+      'bleeding from the umbilical stump and blood in the stool': 'Classic bleeding sites in vitamin K deficiency bleeding of the newborn.',
     },
     x: 'Vitamin K deficiency causes a general coagulation defect with prolonged PT and PTT and normal bleeding time. Causes: newborns without prophylaxis, fat malabsorption, long-term antibiotics (killing gut flora), and warfarin, which blocks vitamin K epoxide reductase.',
     hy: ['Vitamin K-dependent factors: II, VII, IX, X, protein C, protein S.'],
@@ -78,13 +87,14 @@ export default [
   },
   {
     id: 'ph_vwd', name: 'Too little von Willebrand factor for platelet adhesion and factor VIII carriage', chapter: 'ph-coag', tag: 'von Willebrand disease',
-    s: 'A 16-year-old girl has **very heavy periods since menarche** and frequent **nosebleeds**. Her mother has the same. **Platelet count is normal but bleeding time is prolonged**, and **PTT is slightly prolonged**. Her bleeding improves with **desmopressin**.',
+    s: 'A 16-year-old girl has **very heavy periods since menarche** and frequent **nosebleeds**. **Her mother has the same**. **Platelet count is normal but bleeding time is prolonged**, and **PTT is slightly prolonged**. Her bleeding improves with **desmopressin**.',
     w: {
       'very heavy periods since menarche': 'Mucosal bleeding is the hallmark of primary haemostasis (platelet) problems.',
       'nosebleeds': 'Epistaxis: another mucosal bleed.',
       'Platelet count is normal but bleeding time is prolonged': 'vWF bridges exposed collagen and platelet GpIb; without enough of it, platelets do not stick, though their number is normal.',
       'PTT is slightly prolonged': 'vWF also carries and protects factor VIII in plasma; less vWF means faster loss of VIII.',
       'desmopressin': 'Desmopressin releases vWF (and VIII) stored in endothelial Weibel-Palade bodies.',
+      'Her mother has the same': 'von Willebrand disease is usually autosomal dominant.',
     },
     x: 'von Willebrand disease is the most common inherited bleeding disorder, usually autosomal dominant. It is a defect in both platelet adhesion (↑ bleeding time) and the intrinsic pathway (± ↑ PTT through low factor VIII). It presents with menorrhagia and epistaxis. Treat with desmopressin or vWF concentrates.',
     hy: ['vWD: normal platelet count, ↑ bleeding time, normal or ↑ PTT, normal PT.'],
@@ -97,12 +107,13 @@ export default [
   },
   {
     id: 'ph_dic', name: 'Widespread tissue factor release consuming platelets and clotting factors', chapter: 'ph-coag', tag: 'Disseminated intravascular coagulation',
-    s: 'A 31-year-old has a **placental abruption** and is **oozing from IV sites and the incision**. **Platelets are low, PT and PTT are prolonged, fibrinogen is low**, and **D-dimer is very high**. Her smear shows schistocytes.',
+    s: 'A 31-year-old has a **placental abruption** and is **oozing from IV sites and the incision**. **Platelets are low, PT and PTT are prolonged, fibrinogen is low**, and **D-dimer is very high**. **Her smear shows schistocytes**.',
     w: {
       'placental abruption': 'Placental tissue is rich in tissue factor, which pours into the maternal circulation and switches on coagulation everywhere.',
       'oozing from IV sites and the incision': 'Clotting factors and platelets are used up in microthrombi, so none are left to stop bleeding.',
       'Platelets are low, PT and PTT are prolonged, fibrinogen is low': 'Consumption coagulopathy: every part of the system is depleted (factors V and VIII especially).',
       'D-dimer is very high': 'Plasmin breaks down the many clots, releasing fibrin degradation products.',
+      'Her smear shows schistocytes': 'Microthrombi in small vessels shear red cells.',
     },
     x: 'DIC is widespread activation of clotting, causing microthrombi and then bleeding as platelets and factors are consumed. Causes: Sepsis (gram-negative), Snake bites, heat Stroke, Trauma, Obstetric complications, acute Pancreatitis, malignancy (especially APL), nephrotic syndrome, transfusion (SSSTOP making new thrombi).',
     hy: ['DIC: ↓ platelets, ↑ PT, ↑ PTT, ↓ fibrinogen, ↑ D-dimer, schistocytes.', 'TTP/HUS have normal PT and PTT.'],
@@ -117,11 +128,13 @@ export default [
   // ── Platelets & microangiopathies ──────────────────────────────────────
   {
     id: 'ph_bss', name: 'Missing GpIb, so platelets cannot bind vWF', chapter: 'ph-platelet', tag: 'Bernard-Soulier syndrome',
-    s: 'A 9-year-old whose **parents are first cousins** has easy bruising, nosebleeds and heavy bleeding after tonsillectomy. Platelet count is mildly low, and the smear shows **very large platelets**. **Platelets do not clump with ristocetin, even when normal plasma is added**.',
+    s: 'A 9-year-old whose **parents are first cousins** has easy bruising, nosebleeds and **heavy bleeding after tonsillectomy**. **Platelet count is mildly low**, and the smear shows **very large platelets**. **Platelets do not clump with ristocetin, even when normal plasma is added**.',
     w: {
       'parents are first cousins': 'Bernard-Soulier is autosomal recessive.',
       'very large platelets': 'The GpIb-IX-V complex also anchors the platelet cytoskeleton; without it, platelets are big ("Big Suckers").',
       'Platelets do not clump with ristocetin, even when normal plasma is added': 'Ristocetin makes vWF bind GpIb; adding normal vWF does not help because the platelet receptor is missing.',
+      'Platelet count is mildly low': 'Bernard-Soulier platelets are large and fewer.',
+      'heavy bleeding after tonsillectomy': 'Mucocutaneous and surgical bleeding is typical of platelet adhesion defects.',
     },
     x: 'Bernard-Soulier syndrome is an autosomal recessive lack of GpIb, so platelets cannot adhere to vWF on exposed collagen. It gives mucosal bleeding, a prolonged bleeding time, mild thrombocytopenia and giant platelets.',
     hy: ['GpIb binds vWF (adhesion); GpIIb/IIIa binds fibrinogen (aggregation).'],
@@ -134,12 +147,14 @@ export default [
   },
   {
     id: 'ph_glanz', name: 'Missing GpIIb/IIIa, so platelets cannot link through fibrinogen', chapter: 'ph-platelet', tag: 'Glanzmann thrombasthenia',
-    s: 'A 4-year-old has gum bleeding and petechiae. **Platelet count and size are normal**, but **bleeding time is long**. The smear shows **platelets lying alone, never in clumps**, and they **fail to aggregate with ADP, collagen or epinephrine**.',
+    s: 'A **4-year-old** has **gum bleeding and petechiae**. **Platelet count and size are normal**, but **bleeding time is long**. The smear shows **platelets lying alone, never in clumps**, and they **fail to aggregate with ADP, collagen or epinephrine**.',
     w: {
       'Platelet count and size are normal': 'The problem is function, not number.',
       'bleeding time is long': 'A stable platelet plug cannot form.',
       'platelets lying alone, never in clumps': 'Integrin αIIbβ3 (GpIIb/IIIa) is the receptor that links neighbouring platelets through fibrinogen bridges.',
       'fail to aggregate with ADP, collagen or epinephrine': 'All agonists work through activating GpIIb/IIIa, so none can cause aggregation. Ristocetin, which acts through GpIb, works normally.',
+      '4-year-old': 'Glanzmann thrombasthenia is autosomal recessive and presents in childhood.',
+      'gum bleeding and petechiae': 'Mucocutaneous bleeding means a platelet problem.',
     },
     x: 'Glanzmann thrombasthenia is an autosomal recessive lack of GpIIb/IIIa, so platelets cannot aggregate. It causes mucosal bleeding with a normal platelet count and a prolonged bleeding time.',
     hy: ['Glanzmann: no aggregation, no clumping on smear. Bernard-Soulier: big platelets, no adhesion.'],
@@ -152,11 +167,13 @@ export default [
   },
   {
     id: 'ph_itp', name: 'Anti-GpIIb/IIIa antibodies, with platelets destroyed in the spleen', chapter: 'ph-platelet', tag: 'Immune thrombocytopenia',
-    s: 'A 5-year-old, **two weeks after a viral illness**, develops **petechiae on his legs and gum bleeding**. Platelets are 12,000/mm³; other counts and the smear are otherwise normal. The spleen is not enlarged. Marrow shows **plenty of megakaryocytes**.',
+    s: 'A 5-year-old, **two weeks after a viral illness**, develops **petechiae on his legs and gum bleeding**. **Platelets are 12,000/mm³**; other counts and the smear are otherwise normal. **The spleen is not enlarged**. Marrow shows **plenty of megakaryocytes**.',
     w: {
       'two weeks after a viral illness': 'In children, antibodies made against a virus can cross-react with platelet glycoproteins.',
       'petechiae on his legs and gum bleeding': 'Platelet-type (mucosal and skin) bleeding.',
       'plenty of megakaryocytes': 'The marrow is working hard; platelets are being made but destroyed peripherally, after IgG against GpIIb/IIIa marks them for splenic macrophages.',
+      'Platelets are 12,000/mm³': 'Isolated severe thrombocytopenia.',
+      'The spleen is not enlarged': 'A big spleen would suggest another cause (sequestration, leukaemia).',
     },
     x: 'ITP is destruction of platelets coated with anti-GpIIb/IIIa IgG by splenic macrophages. It is idiopathic, follows viral infection in children (usually self-limited), or is secondary to SLE, HIV, HCV, CLL or drugs. Treat with steroids, IVIG, rituximab, TPO receptor agonists (eltrombopag, romiplostim) or splenectomy.',
     hy: ['ITP: isolated ↓ platelets, ↑ megakaryocytes, normal PT/PTT.'],
@@ -188,12 +205,15 @@ export default [
   },
   {
     id: 'ph_ttp', name: 'ADAMTS13 deficiency leaving ultra-large vWF multimers', chapter: 'ph-platelet', tag: 'Thrombotic thrombocytopenic purpura',
-    s: 'A 34-year-old woman has fever, **confusion and slurred speech**, petechiae and dark urine. Platelets are 15,000/mm³ and the smear shows **many schistocytes**. Creatinine is mildly raised. **PT and PTT are normal**. She has **antibodies against a vWF-cleaving protease**.',
+    s: 'A 34-year-old woman has fever, **confusion and slurred speech**, **petechiae and dark urine**. **Platelets are 15,000/mm³** and the smear shows **many schistocytes**. **Creatinine is mildly raised**. **PT and PTT are normal**. She has **antibodies against a vWF-cleaving protease**.',
     w: {
       'confusion and slurred speech': 'Platelet microthrombi block small brain vessels.',
       'many schistocytes': 'Red cells are sliced as they pass through vessels partly blocked by platelet-rich microthrombi.',
       'PT and PTT are normal': 'The clotting cascade is not activated; the thrombi are platelets and vWF, unlike DIC.',
       'antibodies against a vWF-cleaving protease': 'ADAMTS13 normally trims huge vWF multimers made by endothelium. Without it (autoantibody or inherited), ultra-large multimers grab platelets and form microthrombi.',
+      'petechiae and dark urine': 'Low platelets and intravascular haemolysis.',
+      'Platelets are 15,000/mm³': 'Platelets are used up in widespread microthrombi.',
+      'Creatinine is mildly raised': 'Renal involvement in TTP is usually mild (severe in HUS).',
     },
     x: 'TTP is inhibition or deficiency of ADAMTS13, so large vWF multimers persist and cause platelet aggregation and microthrombi. It is typically seen in women. It causes thrombocytopenia, microangiopathic haemolytic anaemia and kidney injury, plus fever and neurological symptoms. Treat urgently with plasma exchange, steroids and rituximab.',
     hy: ['TTP: triad + fever + neurological signs. HUS: triad + bloody diarrhoea. Both: normal PT/PTT.'],
@@ -206,11 +226,13 @@ export default [
   },
   {
     id: 'ph_hus', name: 'Shiga toxin damaging glomerular endothelium', chapter: 'ph-platelet', tag: 'Haemolytic uraemic syndrome',
-    s: 'A 4-year-old had **bloody diarrhoea after eating an undercooked burger** at a fair. A week later she is pale, has **very little urine**, and her smear shows schistocytes. Platelets are 40,000/mm³. **PT and PTT are normal**.',
+    s: 'A **4-year-old** had **bloody diarrhoea after eating an undercooked burger** at a fair. A week later she is pale, has **very little urine**, and her smear shows schistocytes. **Platelets are 40,000/mm³**. **PT and PTT are normal**.',
     w: {
       'bloody diarrhoea after eating an undercooked burger': 'Shiga toxin-producing E. coli (O157:H7) from contaminated beef.',
       'very little urine': 'Shiga toxin binds Gb3 on glomerular endothelium and kills it; microthrombi form in renal capillaries, blocking flow.',
       'PT and PTT are normal': 'Thrombi form on damaged endothelium without widespread clotting factor consumption.',
+      '4-year-old': 'HUS from Shiga toxin (E. coli O157:H7) mostly hits young children.',
+      'Platelets are 40,000/mm³': 'Platelets are consumed in renal microthrombi.',
     },
     x: 'HUS is mostly caused by Shiga toxin-producing E. coli. Endothelial damage causes capillary microthrombi and renal vascular occlusion: thrombocytopenia, microangiopathic haemolytic anaemia and acute kidney injury, usually in children after bloody diarrhoea. Treatment is supportive; antibiotics may make it worse.',
     hy: ['HUS: children, E. coli O157:H7, bloody diarrhoea, then AKI.'],
@@ -223,11 +245,12 @@ export default [
   },
   {
     id: 'ph_hit', name: 'IgG against heparin–PF4 complexes activating platelets', chapter: 'ph-platelet', tag: 'Heparin-induced thrombocytopenia (type 2)',
-    s: 'A 67-year-old had knee replacement and has been on **unfractionated heparin for 7 days**. His platelets have **fallen from 250,000 to 80,000/mm³** and he has a new **painful, swollen calf with a DVT**.',
+    s: 'A 67-year-old had **knee replacement** and has been on **unfractionated heparin for 7 days**. His platelets have **fallen from 250,000 to 80,000/mm³** and he has a new **painful, swollen calf with a DVT**.',
     w: {
       'unfractionated heparin for 7 days': 'It takes 5–10 days to make IgG against complexes of heparin and platelet factor 4; long heparin chains make the risk highest with unfractionated heparin.',
       'fallen from 250,000 to 80,000/mm³': 'Antibody-coated platelets are removed by splenic macrophages.',
       'painful, swollen calf with a DVT': 'The same antibodies bind Fc receptors on platelets and activate them, releasing more PF4 and making clots.',
+      'knee replacement': 'Orthopedic surgery patients have the highest HIT risk.',
     },
     x: 'HIT type 2 is an immune reaction: IgG binds heparin–PF4 complexes, activating platelets, which causes both thrombocytopenia and thrombosis. Stop all heparin and start a non-heparin anticoagulant such as argatroban; fondaparinux is safe. HIT type 1 is a mild, non-immune drop in the first 2 days.',
     hy: ['HIT: platelets fall by > 50% 5–10 days after heparin; thrombosis, not bleeding.'],
@@ -242,11 +265,12 @@ export default [
   // ── Thrombophilias & transfusion ───────────────────────────────────────
   {
     id: 'ph_fvl', name: 'Factor V that resists cleavage by activated protein C', chapter: 'ph-thrombo', tag: 'Factor V Leiden',
-    s: 'A 26-year-old woman of European descent develops **a DVT three months after starting the oral contraceptive pill**. Her **mother had a clot in a cerebral vein**. Genetic testing shows **a point mutation changing arginine 506 to glutamine**.',
+    s: 'A 26-year-old woman of **European descent** develops **a DVT three months after starting the oral contraceptive pill**. Her **mother had a clot in a cerebral vein**. Genetic testing shows **a point mutation changing arginine 506 to glutamine**.',
     w: {
       'a DVT three months after starting the oral contraceptive pill': 'Oestrogen raises clotting factors; combined with an inherited thrombophilia, the risk of clots multiplies.',
       'mother had a clot in a cerebral vein': 'Autosomal dominant inheritance; cerebral venous thrombosis is a known complication.',
       'a point mutation changing arginine 506 to glutamine': 'Arg506 is where activated protein C cuts factor Va to switch it off; the mutant factor V stays active.',
+      'European descent': 'Factor V Leiden is most common in people of European descent.',
     },
     x: 'Factor V Leiden is the most common inherited thrombophilia in people of European descent. A G→A point mutation gives Arg506Gln near the cleavage site, so factor Va resists inactivation by activated protein C. It causes DVT, cerebral vein thrombosis and recurrent pregnancy loss.',
     hy: ['Factor V Leiden: activated protein C resistance.'],
@@ -259,12 +283,13 @@ export default [
   },
   {
     id: 'ph_protc', name: 'Protein C deficiency, made acute by warfarin', chapter: 'ph-thrombo', tag: 'Warfarin-induced skin necrosis',
-    s: 'A 42-year-old starts **warfarin without heparin cover** for a DVT. On day 3, **painful, purple-black patches** appear on her **thighs and breasts** and become necrotic. She is later found to have **inherited protein C deficiency**.',
+    s: 'A **42-year-old** starts **warfarin without heparin cover** for a DVT. On day 3, **painful, purple-black patches** appear on her **thighs and breasts** and become necrotic. She is later found to have **inherited protein C deficiency**.',
     w: {
       'warfarin without heparin cover': 'Warfarin blocks synthesis of all vitamin K-dependent proteins; protein C has a short half-life (like factor VII), so it falls before II, IX and X.',
       'painful, purple-black patches': 'For a few days the patient is hypercoagulable, and clots form in small skin vessels.',
       'thighs and breasts': 'Areas with a lot of subcutaneous fat are typically affected.',
       'inherited protein C deficiency': 'With low protein C at baseline, the early dip from warfarin is severe.',
+      '42-year-old': 'Warfarin necrosis can strike anyone starting warfarin, especially with protein C deficiency.',
     },
     x: 'Protein C (with protein S) cleaves factors Va and VIIIa. Deficiency causes venous thrombosis and raises the risk of warfarin-induced skin necrosis, because warfarin lowers protein C before the procoagulant factors. Starting heparin first ("bridging") prevents it. "Protein C Cancels, protein S Stops coagulation."',
     hy: ['Warfarin skin necrosis: start heparin before or with warfarin.'],
@@ -277,11 +302,12 @@ export default [
   },
   {
     id: 'ph_at', name: 'Loss of antithrombin in the urine', chapter: 'ph-thrombo', tag: 'Antithrombin deficiency (nephrotic syndrome)',
-    s: 'A 38-year-old with **nephrotic syndrome (proteinuria 9 g/day)** develops **a renal vein thrombosis**. He is started on heparin, but his **PTT barely rises despite large doses**.',
+    s: 'A 38-year-old with **nephrotic syndrome (proteinuria 9 g/day)** develops **a renal vein thrombosis**. **He is started on heparin**, but his **PTT barely rises despite large doses**.',
     w: {
       'nephrotic syndrome (proteinuria 9 g/day)': 'Antithrombin is a smallish protein (about the size of albumin) and leaks through the damaged glomerulus.',
       'a renal vein thrombosis': 'Without enough antithrombin, thrombin and Xa are not switched off; the renal vein is a classic site in nephrotic syndrome.',
       'PTT barely rises despite large doses': 'Heparin works by boosting antithrombin; with little antithrombin present, heparin has nothing to act through.',
+      'He is started on heparin': 'Heparin works by boosting antithrombin, which is lost in the urine.',
     },
     x: 'Antithrombin inactivates thrombin (IIa) and factor Xa. Deficiency can be inherited (autosomal dominant) or acquired through urinary loss in nephrotic syndrome or renal failure. It does not change PT, PTT or thrombin time directly, but blunts the PTT response to heparin.',
     hy: ['Antithrombin deficiency: heparin resistance; use a direct thrombin inhibitor or replace antithrombin.'],
@@ -294,11 +320,13 @@ export default [
   },
   {
     id: 'ph_prothrombin', name: 'A 3′ untranslated region mutation raising prothrombin levels', chapter: 'ph-thrombo', tag: 'Prothrombin G20210A',
-    s: 'A 33-year-old man has an **unprovoked DVT**. Protein C, protein S and antithrombin are normal, and there is **no activated protein C resistance**. Testing finds **a point mutation in the 3′ untranslated region of the prothrombin gene**.',
+    s: 'A **33-year-old man** has an **unprovoked DVT**. **Protein C, protein S and antithrombin are normal**, and there is **no activated protein C resistance**. Testing finds **a point mutation in the 3′ untranslated region of the prothrombin gene**.',
     w: {
       'unprovoked DVT': 'A clot without trauma, surgery or immobility in a young person suggests an inherited thrombophilia.',
       'no activated protein C resistance': 'This rules out factor V Leiden.',
       'a point mutation in the 3′ untranslated region of the prothrombin gene': 'The mutation stabilises the mRNA, so more prothrombin is made and plasma levels are high, tipping the balance toward venous clots.',
+      '33-year-old man': 'An unprovoked clot in a young adult calls for a thrombophilia work-up.',
+      'Protein C, protein S and antithrombin are normal': 'Normal natural anticoagulants rule out those deficiencies.',
     },
     x: 'Prothrombin G20210A is an autosomal dominant point mutation in the 3′ UTR that increases production of prothrombin, giving high plasma levels and venous thrombosis. The prothrombin protein itself is normal.',
     hy: ['Hereditary thrombophilias are autosomal dominant: factor V Leiden, prothrombin G20210A, protein C/S and antithrombin deficiency.'],
@@ -311,12 +339,13 @@ export default [
   },
   {
     id: 'ph_trali', name: 'Donor antibodies activating neutrophils in lung capillaries', chapter: 'ph-thrombo', tag: 'Transfusion-related acute lung injury',
-    s: 'Within 2 hours of a **plasma transfusion from a multiparous female donor**, a patient becomes **hypoxic with bilateral lung infiltrates**. **Blood pressure falls** and she has a fever. **Jugular venous pressure is normal** and the BNP is not raised.',
+    s: 'Within 2 hours of a **plasma transfusion from a multiparous female donor**, a patient becomes **hypoxic with bilateral lung infiltrates**. **Blood pressure falls** and she has a **fever**. **Jugular venous pressure is normal** and the BNP is not raised.',
     w: {
       'plasma transfusion from a multiparous female donor': 'Women sensitised by pregnancies may carry anti-HLA or anti-neutrophil antibodies in their plasma.',
       'hypoxic with bilateral lung infiltrates': 'Donor antibodies bind recipient neutrophils primed in lung capillaries; the neutrophils release injurious enzymes and the capillaries leak: noncardiogenic pulmonary oedema.',
       'Blood pressure falls': 'Inflammatory injury, not fluid overload, so the pressure drops.',
       'Jugular venous pressure is normal': 'The heart is not overloaded.',
+      'fever': 'Fever and hypotension come from neutrophil activation in the lungs.',
     },
     x: 'TRALI is acute hypoxia and noncardiogenic pulmonary oedema within 6 hours of a transfusion, from donor antibodies and inflammation injuring lung capillaries. It causes hypotension and fever. TACO, by contrast, is volume overload with hypertension.',
     hy: ['TRALI: hypotension, normal JVP. TACO: hypertension, raised JVP and BNP.'],
@@ -329,12 +358,13 @@ export default [
   },
   {
     id: 'ph_taco', name: 'Circulatory overload from transfused volume', chapter: 'ph-thrombo', tag: 'Transfusion-associated circulatory overload',
-    s: 'An 84-year-old woman with **heart failure** receives **three units of red cells quickly** for anaemia. She becomes breathless with crackles; **blood pressure rises to 180/95** and **neck veins are distended**.',
+    s: 'An 84-year-old woman with **heart failure** receives **three units of red cells quickly** for anaemia. She becomes **breathless with crackles**; **blood pressure rises to 180/95** and **neck veins are distended**.',
     w: {
       'heart failure': 'A weak ventricle cannot cope with a sudden increase in volume.',
       'three units of red cells quickly': 'Each unit adds about 300 mL; given fast, it raises venous pressure.',
       'blood pressure rises to 180/95': 'Volume overload raises blood pressure, unlike TRALI.',
       'neck veins are distended': 'High filling pressures push fluid into the lungs: hydrostatic (cardiogenic) pulmonary oedema.',
+      'breathless with crackles': 'Volume overload causes pulmonary oedema.',
     },
     x: 'TACO is pulmonary oedema from volume overload during transfusion, most likely in older people and those with heart or kidney disease. It causes hypertension, raised JVP and raised BNP, and responds to diuretics and slower transfusion.',
     hy: ['Each unit of packed RBCs raises Hb about 1 g/dL and Hct about 3%.'],
@@ -347,12 +377,13 @@ export default [
   },
   {
     id: 'ph_citrate', name: 'Citrate in stored blood binding calcium', chapter: 'ph-thrombo', tag: 'Hypocalcaemia after massive transfusion',
-    s: 'A trauma patient receives **12 units of blood in 2 hours**. He develops **tingling around his mouth, muscle cramps** and **a prolonged QT interval**. **Ionised calcium is low** though total calcium is near normal.',
+    s: 'A trauma patient receives **12 units of blood in 2 hours**. He develops **tingling around his mouth, muscle cramps** and **a prolonged QT interval**. **Ionised calcium is low** though **total calcium is near normal**.',
     w: {
       '12 units of blood in 2 hours': 'Stored blood contains citrate as an anticoagulant; the liver normally metabolises it, but massive transfusion outpaces this.',
       'tingling around his mouth, muscle cramps': 'Low ionised calcium makes nerves excitable.',
       'a prolonged QT interval': 'Hypocalcaemia lengthens the plateau phase of the cardiac action potential.',
       'Ionised calcium is low': 'Citrate chelates free calcium in the blood.',
+      'total calcium is near normal': 'Citrate chelates ionised calcium; total calcium can look normal.',
     },
     x: 'Massive transfusion can cause hypocalcaemia (citrate chelates calcium) and hyperkalaemia (red cells leak potassium in older units). Other risks: infection, transfusion reactions, TACO, TRALI and iron overload.',
     hy: ['Transfusion risks: hypocalcaemia (citrate), hyperkalaemia (old units), TACO, TRALI, iron overload.'],
