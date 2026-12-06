@@ -544,7 +544,9 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
           })}
         </div>
         <div className="ic-q-meta">
-          <span className="ic-crumb">{q.section} <i aria-hidden="true">›</i> <b>{q.topic}</b></span>
+          {/* The topic often names the answer ("Factitious diarrhea"), so it
+              stays hidden until the question is answered. */}
+          <span className="ic-crumb">{q.section}{answered && <> <i aria-hidden="true">›</i> <b>{q.topic}</b></>}</span>
           <span className="ic-count">Question {idx + 1} <small>of {total}</small></span>
         </div>
         <div className="ic-clock">
