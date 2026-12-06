@@ -3,6 +3,9 @@ import { RAPID_SYSTEMS, rapidItems } from '../hyd/rapid';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import { MISS_TAGS, RIGHT_TAGS } from './NbmeAnalysis';
+import { usePrefs, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
+import { sfx } from '../minigameSfx';
+import './Nbme.css';
 import './MwRapid.css';
 
 /**
@@ -14,6 +17,9 @@ import './MwRapid.css';
  * Each answer can be rated like the NBME analysis: a right answer is high or
  * low confidence, a miss is a knowledge gap, careless or pattern recognition.
  * A low-confidence right answer counts as weak for "Weakest first".
+ *
+ * The look is the NBME game mode's (nbmeShell.jsx + Nbme.css): the same
+ * colour themes, text size, sound and music, picked in either mode.
  */
 const STATS = 'mv_mwr_stats_v1';
 const PREFS = 'mv_mwr_prefs_v1';
@@ -60,6 +66,8 @@ function buildRun(items, prefs, stats) {
 }
 
 export default function MwRapid({ onExit }) {
+  const { prefs: look, update: setLook, theme } = usePrefs();
+  const music = useMusic();
   const [phase, setPhase] = useState('setup');            // setup | run | end
   const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
   const [stats, setStats] = useState(() => load(STATS, {}));
@@ -114,6 +122,7 @@ export default function MwRapid({ onExit }) {
     if (!cur || picked !== null) return;
     const right = choice === cur.a;
     setPicked(choice);
+    if (right) sfx.correct(); else sfx.wrong();
     setLog(l => [...l, { id: cur.id, right, ms: Date.now() - shownAt.current, picked: choice, tag: right ? 'confident' : null }]);
     setStreak(s => { const n = right ? s + 1 : 0; setBest(b => Math.max(b, n)); return n; });
     setStats(s => {
@@ -187,6 +196,16 @@ export default function MwRapid({ onExit }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [phase, paused, answered, cur, picked, answer, next, togglePause, rate]);
 
+  const shell = (child) => (
+    <MusicCtx.Provider value={music}>
+      <div className={`nb nb--t-${theme} nb--fs-${look.size} mwr`}>
+        <div className="nb-ambient" aria-hidden="true"><span /><span /><span /></div>
+        {child}
+      </div>
+    </MusicCtx.Provider>
+  );
+  const tools = <span className="nb-top-r"><MusicButton /><DisplayMenu prefs={look} update={setLook} simple /></span>;
+
   /* ───────────────────────── setup ───────────────────────── */
   if (phase === 'setup') {
     const chapterItems = (id) => items.filter(i => i.chapter === id);
@@ -199,26 +218,36 @@ export default function MwRapid({ onExit }) {
     const pool = poolFor(items, prefs, stats);
     const doneToday = items.filter(i => stats[i.id]?.d === today() && (!prefs.chapters.length || prefs.chapters.includes(i.chapter))).length;
     const runLen = prefs.count ? Math.min(prefs.count, pool.length) : pool.length;
-    const all = pct(items);
-    return (
+    return shell(
       <div className="mwr-screen">
-        <button className="mwr-back" onClick={onExit}>← Medworld</button>
-        <header className="mwr-head">
-          <h1 className="mwr-title"><span aria-hidden="true">⚡</span> Medworld Rapid</h1>
-          <p className="mwr-tag">One concept per question. Read, answer, take the point, move on.</p>
+        <div className="nb-topline">
+          <button type="button" className="nb-back" onClick={onExit}>← Medworld</button>
+          {tools}
+        </div>
+        <header className="nb-hero mwr-hero">
+          <span className="nb-hero-badge" aria-hidden="true">⚡</span>
+          <span className="nb-eyebrow">Medworld · Rapid fire</span>
+          <h1>Medworld <span className="nb-grad">Rapid</span></h1>
+          <p>One concept per question. Read, answer, take the point, move on.</p>
         </header>
 
         <section className="mwr-card">
           <h2 className="mwr-h2">System</h2>
           <div className="mwr-systems">
-            {RAPID_SYSTEMS.map(s => (
-              <button key={s.id} className={`mwr-sys ${s.id === system.id ? 'is-on' : ''}`} onClick={() => { setPref('system', s.id); setPref('chapters', []); }}>
-                <span className="mwr-sys-icon" aria-hidden="true">{s.icon}</span>
-                <span className="mwr-sys-name">{s.name}</span>
-                <span className="mwr-sys-sub">{s.items.length} questions · {all.seen} seen{all.acc !== null ? ` · ${all.acc}%` : ''}</span>
-              </button>
-            ))}
-            <div className="mwr-sys is-soon" aria-disabled="true">
+            {RAPID_SYSTEMS.map((s, i) => {
+              const p = pct(rapidItems(s.id));   // this system's own questions
+              const on = s.id === system.id;
+              return (
+                <button key={s.id} className={`mwr-sys ${on ? 'is-on' : ''}`} style={{ '--i': i }} aria-pressed={on}
+                  onClick={() => { setPref('system', s.id); setPref('chapters', []); sfx.select(); }}>
+                  <span className="mwr-sys-icon" aria-hidden="true">{s.icon}</span>
+                  <span className="mwr-sys-name">{s.name}</span>
+                  <span className="mwr-sys-sub">{s.items.length} questions · {p.seen ? `${p.seen} seen` : 'not started'}{p.acc !== null ? ` · ${p.acc}%` : ''}</span>
+                  <span className="mwr-sys-bar" aria-hidden="true"><i style={{ width: `${(100 * p.seen) / Math.max(1, s.items.length)}%` }} /></span>
+                </button>
+              );
+            })}
+            <div className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': RAPID_SYSTEMS.length }}>
               <span className="mwr-sys-icon" aria-hidden="true">🔒</span>
               <span className="mwr-sys-name">More systems</span>
               <span className="mwr-sys-sub">Coming soon</span>
@@ -301,11 +330,15 @@ export default function MwRapid({ onExit }) {
     ];
     const label = { untagged: 'Missed, not rated' };
     const tabN = { fix: toFix.length, missed: count.missed, unsure: count.unsure, skipped: count.skipped, all: rows.length };
-    return (
+    return shell(
       <div className="mwr-screen">
-        <header className="mwr-head">
-          <h1 className="mwr-title">{early ? 'Run ended early' : 'Run complete'}</h1>
-          <p className="mwr-tag">{system.icon} {system.name}{early ? ` · answered ${log.length} of ${run.length}` : ''}</p>
+        <div className="nb-topline">
+          <button type="button" className="nb-back" onClick={() => setPhase('setup')}>← Medworld Rapid</button>
+          {tools}
+        </div>
+        <header className="nb-hero mwr-hero mwr-hero--end">
+          <span className="nb-eyebrow">{system.icon} {system.name}{early ? ` · answered ${log.length} of ${run.length}` : ''}</span>
+          <h1>{early ? <>Run <span className="nb-grad">ended early</span></> : <>Run <span className="nb-grad">complete</span></>}</h1>
         </header>
         <div className="mwr-score">
           <div><b>{right}/{log.length}</b><span>correct</span></div>
@@ -398,7 +431,7 @@ export default function MwRapid({ onExit }) {
   const isRight = answered && picked === cur.a;
   const why = answered && !isRight && picked ? cur.why[picked] : null;
   const ch = chapterName[cur.chapter];
-  return (
+  return shell(
     <div className="mwr-screen mwr-run">
       <div className="mwr-bar">
         <button className="mwr-quit" onClick={() => { if (!paused) togglePause(); setEnding(true); }} aria-label="End run and review" title="End run and review">✕</button>
@@ -412,6 +445,7 @@ export default function MwRapid({ onExit }) {
           aria-pressed={paused} aria-label={paused ? 'Resume' : 'Pause'} title={paused ? 'Resume (P)' : 'Pause (P)'}>
           {paused ? '▶' : '❚❚'}
         </button>
+        <span className="mwr-bar-tools">{tools}</span>
       </div>
 
       {prefs.clock > 0 && (

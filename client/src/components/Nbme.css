@@ -1143,3 +1143,20 @@
 .nb-review-list button.is-skip { border-style: dashed; }
 .is-skip .nb-rl-mark { background: var(--ink-3); }
 .nb-btn-sub { font-weight: 600; opacity: .8; margin-left: 4px; font-size: .82em; }
+
+/* ── Reset a form ── */
+.nb-reset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
+.nb-reset-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  background: transparent; border: 1.5px solid var(--wrong-line); color: var(--wrong); font-weight: 700; font-size: 14px;
+  transition: background .2s, border-color .2s;
+}
+.nb-reset-btn:hover:not(:disabled) { background: var(--wrong-bg); border-color: var(--wrong); }
+.nb-reset-btn:disabled { opacity: .45; cursor: default; border-color: var(--line-2); color: var(--ink-3); }
+.nb-reset-note { color: var(--ink-3); font-size: 13.5px; }
+.nb-btn--danger { background: var(--wrong); box-shadow: 0 8px 20px -8px var(--wrong); }
+.nb-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: 12px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 14.5px;
+  box-shadow: var(--shadow-lg); animation: nb-rise .35s var(--ease) both;
+}

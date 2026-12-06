@@ -14,6 +14,7 @@ import { sfx } from '../minigameSfx';
 
 const LETTERS = 'ABCDEFGHIJ';
 const KEY = 'mv_nbme_analysis';
+export const ANALYSIS_KEY = KEY;
 
 export const MISS_TAGS = [
   {

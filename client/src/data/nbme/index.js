@@ -53,28 +53,35 @@ export function withInsights(questions, insights) {
   });
 }
 
+/**
+ * Blocks of 20, as the current NBME self-assessments are laid out. A form's
+ * questions run in their original order (Block 1 of the old 4 × 50 layout is
+ * questions 1–50, and so on), cut into blocks of BLOCK_SIZE. Blocks past the
+ * questions written so far are listed as coming soon.
+ *
+ * Block ids are s1, s2, … (the old 50-question blocks were b1–b4), so a run or
+ * score saved under the old layout is not mistaken for one of the new blocks.
+ */
+export const BLOCK_SIZE = 20;
+function blocksOf(questions, formSize) {
+  return Array.from({ length: Math.ceil(formSize / BLOCK_SIZE) }, (_, i) => {
+    const qs = questions.slice(i * BLOCK_SIZE, (i + 1) * BLOCK_SIZE);
+    return { id: `s${i + 1}`, name: `Block ${i + 1}`, questions: qs.length ? qs : null };
+  });
+}
+
 export const NBME_FORMS = [
   {
     id: 'nbme8',
     name: 'NBME 8',
     blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 8.',
-    blocks: [
-      { id: 'b1', name: 'Block 1', questions: withInsights([...BLOCK1_A, ...BLOCK1_B], NBME8_CONCEPTS) },
-      { id: 'b2', name: 'Block 2', questions: null },
-      { id: 'b3', name: 'Block 3', questions: null },
-      { id: 'b4', name: 'Block 4', questions: null },
-    ],
+    blocks: blocksOf(withInsights([...BLOCK1_A, ...BLOCK1_B], NBME8_CONCEPTS), 200),
   },
   {
     id: 'nbme13',
     name: 'NBME 13',
-    blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 13: four blocks of 50 questions with the official explanations.',
-    blocks: [
-      { id: 'b1', name: 'Block 1', questions: withInsights(NBME13_BLOCK1, NBME13_INSIGHTS) },
-      { id: 'b2', name: 'Block 2', questions: withInsights(NBME13_BLOCK2, NBME13_INSIGHTS) },
-      { id: 'b3', name: 'Block 3', questions: withInsights(NBME13_BLOCK3, NBME13_INSIGHTS) },
-      { id: 'b4', name: 'Block 4', questions: withInsights(NBME13_BLOCK4, NBME13_INSIGHTS) },
-    ],
+    blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 13: 200 questions in ten blocks of 20, with the official explanations.',
+    blocks: blocksOf([NBME13_BLOCK1, NBME13_BLOCK2, NBME13_BLOCK3, NBME13_BLOCK4].flatMap(b => withInsights(b, NBME13_INSIGHTS)), 200),
   },
   ...[6, 7, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', blocks: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));
