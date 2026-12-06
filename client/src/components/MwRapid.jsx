@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RAPID_SYSTEMS, rapidItems } from '../hyd/rapid';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
+import { MISS_TAGS, RIGHT_TAGS } from './NbmeAnalysis';
 import './MwRapid.css';
 
 /**
@@ -9,6 +10,10 @@ import './MwRapid.css';
  * stem, four short choices, then the takeaway. Built for volume: a run of 20
  * takes a few minutes. Per-item stats stay in this browser; each run reports
  * its questions and active time to Daily Activity (mode "mw_rapid").
+ *
+ * Each answer can be rated like the NBME analysis: a right answer is high or
+ * low confidence, a miss is a knowledge gap, careless or pattern recognition.
+ * A low-confidence right answer counts as weak for "Weakest first".
  */
 const STATS = 'mv_mwr_stats_v1';
 const PREFS = 'mv_mwr_prefs_v1';
@@ -19,6 +24,10 @@ const COUNTS = [10, 20, 40, 0];          // 0 = every item in the selection
 const CLOCKS = [8, 15, 0];               // seconds per question; 0 = untimed
 const ORDERS = [['mix', 'Shuffled'], ['weak', 'Weakest first'], ['new', 'Unseen first']];
 const AUTO_NEXT_MS = 1800;               // after a right answer
+const RATE_RIGHT = RIGHT_TAGS;           // confident (default) | unsure
+const RATE_MISS = MISS_TAGS;             // knowledge | careless | pattern
+const TAGS = Object.fromEntries([...RIGHT_TAGS, ...MISS_TAGS].map(t => [t.id, t]));
+const REVIEW_TABS = [['fix', 'To fix'], ['missed', 'Missed'], ['unsure', 'Low confidence'], ['skipped', 'Not reached'], ['all', 'All']];
 
 const today = () => new Date().toLocaleDateString('en-CA');
 
@@ -57,12 +66,14 @@ export default function MwRapid({ onExit }) {
   const [run, setRun] = useState([]);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState(null);             // chosen text, or '' on time-out
-  const [log, setLog] = useState([]);                     // { id, right, ms, picked }
+  const [log, setLog] = useState([]);                     // { id, right, ms, picked, tag }
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
   const [left, setLeft] = useState(0);
   const [open, setOpen] = useState(null);                 // expanded explanation on the end screen
   const [paused, setPaused] = useState(false);            // run frozen: clock, auto-next and keys stop
+  const [ending, setEnding] = useState(false);            // the pause card asks "end and review?"
+  const [tab, setTab] = useState('fix');                  // review list on the end screen
   const pausedAt = useRef(0);
   const shownAt = useRef(Date.now());
   const startedAt = useRef(Date.now());
@@ -80,7 +91,7 @@ export default function MwRapid({ onExit }) {
   const start = (list) => {
     const r = list || buildRun(items, prefs, stats);
     if (!r.length) return;
-    setRun(r); setIdx(0); setPicked(null); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false);
+    setRun(r); setIdx(0); setPicked(null); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix');
     shownAt.current = Date.now(); startedAt.current = Date.now();
     setLeft(prefs.clock);
     setPhase('run');
@@ -103,7 +114,7 @@ export default function MwRapid({ onExit }) {
     if (!cur || picked !== null) return;
     const right = choice === cur.a;
     setPicked(choice);
-    setLog(l => [...l, { id: cur.id, right, ms: Date.now() - shownAt.current, picked: choice }]);
+    setLog(l => [...l, { id: cur.id, right, ms: Date.now() - shownAt.current, picked: choice, tag: right ? 'confident' : null }]);
     setStreak(s => { const n = right ? s + 1 : 0; setBest(b => Math.max(b, n)); return n; });
     setStats(s => {
       const was = s[cur.id] || { a: 0, c: 0 };
@@ -114,14 +125,28 @@ export default function MwRapid({ onExit }) {
     study.count(right);
   }, [cur, picked, study]);
 
+  /** Rate an answer (now or on the review list). Low confidence marks the item weak. */
+  const rate = useCallback((id, tag) => {
+    setLog(l => l.map(e => (e.id === id ? { ...e, tag: e.tag === tag && !e.right ? null : tag } : e)));
+    const e = log.find(x => x.id === id);
+    if (e?.right) setStats(s => {
+      if (!s[id]) return s;
+      const n = { ...s, [id]: { ...s[id], l: tag === 'unsure' ? 0 : 1 } };
+      save(STATS, n);
+      return n;
+    });
+  }, [log]);
+
+  const end = useCallback(() => { setPaused(false); setEnding(false); setPhase('end'); study.flush(); }, [study]);
+
   const next = useCallback(() => {
-    if (idx + 1 >= run.length) { setPaused(false); setPhase('end'); study.flush(); return; }
+    if (idx + 1 >= run.length) { end(); return; }
     setIdx(i => i + 1);
     setPicked(null);
     setLeft(prefs.clock);
     shownAt.current = Date.now();
     study.touch();
-  }, [idx, run.length, prefs.clock, study]);
+  }, [idx, run.length, prefs.clock, study, end]);
 
   // The question clock.
   useEffect(() => {
@@ -132,7 +157,8 @@ export default function MwRapid({ onExit }) {
   }, [phase, paused, answered, left, prefs.clock, answer]);
 
   // A right answer moves on by itself; a wrong one waits to be read.
-  const lastRight = answered && picked === cur?.a;
+  const curLog = answered ? log[log.length - 1] : null;
+  const lastRight = answered && picked === cur?.a && curLog?.tag !== 'unsure';
   useEffect(() => {
     if (phase !== 'run' || paused || !lastRight) return undefined;
     const t = setTimeout(next, AUTO_NEXT_MS);
@@ -145,15 +171,21 @@ export default function MwRapid({ onExit }) {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
-      if (k === 'p' || k === 'escape') { e.preventDefault(); togglePause(); return; }
-      if (paused) { if (k === 'enter' || k === ' ') { e.preventDefault(); togglePause(); } return; }
+      if (k === 'p' || k === 'escape') { e.preventDefault(); setEnding(false); togglePause(); return; }
+      if (paused) { if (k === 'enter' || k === ' ') { e.preventDefault(); setEnding(false); togglePause(); } return; }
+      if (answered && '123'.includes(k)) {   // rate the answer just given
+        const opts = picked === cur.a ? RATE_RIGHT : RATE_MISS;
+        const t = opts['123'.indexOf(k)];
+        if (t) { e.preventDefault(); rate(cur.id, t.id); }
+        return;
+      }
       const n = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
       if (!answered && n >= 0 && cur?.choices[n] !== undefined) { e.preventDefault(); answer(cur.choices[n]); }
       else if (answered && (k === 'enter' || k === ' ')) { e.preventDefault(); next(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, paused, answered, cur, answer, next, togglePause]);
+  }, [phase, paused, answered, cur, picked, answer, next, togglePause, rate]);
 
   /* ───────────────────────── setup ───────────────────────── */
   if (phase === 'setup') {
@@ -241,7 +273,7 @@ export default function MwRapid({ onExit }) {
         <button className="mwr-go" onClick={() => start()} disabled={!pool.length}>
           {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : 'All done for today in these topics'}
         </button>
-        <p className="mwr-hint">Keys: 1–4 to answer · Enter for next. A right answer moves on by itself.</p>
+        <p className="mwr-hint">Keys: 1–4 to answer · 1–3 to rate it · Enter for next · P to pause. A right answer moves on by itself unless you mark it low confidence.</p>
       </div>
     );
   }
@@ -251,44 +283,106 @@ export default function MwRapid({ onExit }) {
     const right = log.filter(l => l.right).length;
     const secs = Math.round((Date.now() - startedAt.current) / 1000);
     const avg = log.length ? (log.reduce((n, l) => n + l.ms, 0) / log.length / 1000).toFixed(1) : '0';
-    const byId = Object.fromEntries(run.map(r => [r.id, r]));
-    const missed = log.filter(l => !l.right).map(l => ({ ...byId[l.id], picked: l.picked }));
+    const early = log.length < run.length;
+    const byLog = Object.fromEntries(log.map(l => [l.id, l]));
+    // Every question in the run, answered or not, in the order it came.
+    const rows = run.map((r, i) => ({ ...r, n: i + 1, e: byLog[r.id] || null }));
+    const kind = (r) => (!r.e ? 'skipped' : !r.e.right ? 'missed' : r.e.tag === 'unsure' ? 'unsure' : 'solid');
+    const count = { missed: 0, unsure: 0, skipped: 0, solid: 0 };
+    rows.forEach(r => { count[kind(r)]++; });
+    const inTab = (r) => tab === 'all' || kind(r) === tab || (tab === 'fix' && kind(r) !== 'solid');
+    const shown = rows.filter(inTab);
+    const toFix = rows.filter(r => kind(r) !== 'solid');
+    // Rating breakdown (answered questions only).
+    const bar = [
+      ['confident', count.solid], ['unsure', count.unsure],
+      ...RATE_MISS.map(t => [t.id, log.filter(l => !l.right && l.tag === t.id).length]),
+      ['untagged', log.filter(l => !l.right && !l.tag).length],
+    ];
+    const label = { untagged: 'Missed, not rated' };
+    const tabN = { fix: toFix.length, missed: count.missed, unsure: count.unsure, skipped: count.skipped, all: rows.length };
     return (
       <div className="mwr-screen">
         <header className="mwr-head">
-          <h1 className="mwr-title">Run complete</h1>
-          <p className="mwr-tag">{system.icon} {system.name}</p>
+          <h1 className="mwr-title">{early ? 'Run ended early' : 'Run complete'}</h1>
+          <p className="mwr-tag">{system.icon} {system.name}{early ? ` · answered ${log.length} of ${run.length}` : ''}</p>
         </header>
         <div className="mwr-score">
           <div><b>{right}/{log.length}</b><span>correct</span></div>
           <div><b>{log.length ? Math.round((100 * right) / log.length) : 0}%</b><span>score</span></div>
+          <div><b>{log.length ? Math.round((100 * count.solid) / log.length) : 0}%</b><span>solid (sure + right)</span></div>
           <div><b>{best}</b><span>best streak</span></div>
           <div><b>{avg} s</b><span>per question</span></div>
           <div><b>{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</b><span>total</span></div>
         </div>
 
-        {missed.length > 0 && (
+        {log.length > 0 && (
           <section className="mwr-card">
-            <h2 className="mwr-h2">Review what you missed <span className="mwr-h2-note">{missed.length}</span></h2>
-            <ul className="mwr-missed">
-              {missed.map(m => (
-                <li key={m.id}>
-                  <button className="mwr-missed-q" onClick={() => setOpen(open === m.id ? null : m.id)} aria-expanded={open === m.id}>
-                    <span className="mwr-missed-stem">{m.q}</span>
-                    <span className="mwr-missed-a">✓ {m.a}{m.picked ? <em> · you: {m.picked}</em> : <em> · time ran out</em>}</span>
-                    <span className="mwr-missed-k">💡 {m.k}</span>
-                  </button>
-                  {open === m.id && m.x && <p className="mwr-missed-x">{m.x}</p>}
+            <h2 className="mwr-h2">Your ratings</h2>
+            <div className="mwr-rbar" role="img" aria-label={bar.filter(([, n]) => n).map(([k, n]) => `${label[k] || TAGS[k].label}: ${n}`).join(', ')}>
+              {bar.map(([k, n]) => n > 0 && <span key={k} className={`mwr-rbar-seg mwr-t--${k}`} style={{ flexGrow: n }} />)}
+            </div>
+            <ul className="mwr-rlegend">
+              {bar.map(([k, n]) => (
+                <li key={k} className={n ? '' : 'is-zero'}>
+                  <span className={`mwr-dot mwr-t--${k}`} aria-hidden="true" />
+                  {label[k] || TAGS[k].label} <b>{n}</b>
                 </li>
               ))}
             </ul>
+            {bar[bar.length - 1][1] > 0 && <p className="mwr-hint mwr-hint--left">Rate your misses below: it tells you whether to read, slow down, or drill patterns.</p>}
           </section>
         )}
 
+        <section className="mwr-card">
+          <h2 className="mwr-h2">Review</h2>
+          <div className="mwr-tabs" role="tablist">
+            {REVIEW_TABS.map(([k, l]) => (tabN[k] > 0 || k === 'all') && (
+              <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => { setTab(k); setOpen(null); }}>
+                {l} <span className="mwr-tab-n">{tabN[k]}</span>
+              </button>
+            ))}
+          </div>
+          {shown.length === 0 ? <p className="mwr-hint mwr-hint--left">Nothing here: every answer was right and sure. 🎯</p> : (
+            <ul className="mwr-missed">
+              {shown.map(m => {
+                const k = kind(m);
+                const opts = !m.e ? [] : m.e.right ? RATE_RIGHT : RATE_MISS;
+                return (
+                  <li key={m.id} className={`mwr-rv mwr-rv--${k}`}>
+                    <button className="mwr-missed-q" onClick={() => setOpen(open === m.id ? null : m.id)} aria-expanded={open === m.id}>
+                      <span className="mwr-rv-n">{m.n} · {k === 'skipped' ? 'not reached' : k === 'missed' ? '✗ missed' : k === 'unsure' ? '✓ low confidence' : '✓ right'}</span>
+                      <span className="mwr-missed-stem">{m.q}</span>
+                      <span className="mwr-missed-a">✓ {m.a}{k === 'missed' && (m.e.picked ? <em> · you: {m.e.picked}</em> : <em> · time ran out</em>)}</span>
+                      <span className="mwr-missed-k">💡 {m.k}</span>
+                    </button>
+                    {open === m.id && (
+                      <div className="mwr-missed-x">
+                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>{m.e.picked}:</b> {m.why[m.e.picked]}</p>}
+                        {m.x && <p>{m.x}</p>}
+                      </div>
+                    )}
+                    {opts.length > 0 && (
+                      <div className="mwr-rate mwr-rate--sm" role="group" aria-label="Rate this answer">
+                        {opts.map(t => (
+                          <button key={t.id} className={`mwr-rate-b mwr-t--${t.id} ${m.e.tag === t.id ? 'is-on' : ''}`} aria-pressed={m.e.tag === t.id}
+                            onClick={() => rate(m.id, t.id)} title={t.desc}>
+                            <span aria-hidden="true">{t.icon}</span> {t.short}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
         <div className="mwr-end-btns">
-          {missed.length > 0 && (
-            <button className="mwr-go" onClick={() => start(shuffle(missed.map(({ picked: _p, ...m }) => ({ ...m, choices: shuffle(m.choices) }))))}>
-              Redo {missed.length} missed
+          {toFix.length > 0 && (
+            <button className="mwr-go" onClick={() => start(shuffle(toFix.map(({ n: _n, e: _e, ...m }) => ({ ...m, choices: shuffle(m.choices) }))))}>
+              Redo {toFix.length} to fix
             </button>
           )}
           <button className="mwr-go mwr-go--alt" onClick={() => start()}>New run</button>
@@ -307,7 +401,7 @@ export default function MwRapid({ onExit }) {
   return (
     <div className="mwr-screen mwr-run">
       <div className="mwr-bar">
-        <button className="mwr-quit" onClick={() => { setPaused(false); setPhase('end'); study.flush(); }} aria-label="End run">✕</button>
+        <button className="mwr-quit" onClick={() => { if (!paused) togglePause(); setEnding(true); }} aria-label="End run and review" title="End run and review">✕</button>
         <div className="mwr-prog" aria-label={`Question ${idx + 1} of ${run.length}`}>
           <div className="mwr-prog-fill" style={{ width: `${(100 * (idx + (answered ? 1 : 0))) / run.length}%` }} />
         </div>
@@ -329,12 +423,14 @@ export default function MwRapid({ onExit }) {
       {paused && (
         <div className="mwr-paused" role="dialog" aria-modal="true" aria-labelledby="mwr-paused-h">
           <div className="mwr-paused-card">
-            <span className="mwr-paused-icon" aria-hidden="true">❚❚</span>
-            <h2 id="mwr-paused-h">Paused</h2>
-            <p>Question {idx + 1} of {run.length} · ✓ {right} · 🔥 {streak}</p>
-            <p className="mwr-hint">The clock is stopped and the question is hidden.</p>
-            <button className="mwr-go" onClick={togglePause} autoFocus>Resume ▶</button>
-            <button className="mwr-go mwr-go--ghost" onClick={() => { setPaused(false); setPhase('end'); study.flush(); }}>End run</button>
+            <span className="mwr-paused-icon" aria-hidden="true">{ending ? '🏁' : '❚❚'}</span>
+            <h2 id="mwr-paused-h">{ending ? 'End this run?' : 'Paused'}</h2>
+            <p>Answered {log.length} of {run.length} · ✓ {right} · 🔥 {streak}</p>
+            <p className="mwr-hint">{ending
+              ? `You can review all ${run.length} questions, with answers, including the ${run.length - log.length} you have not reached.`
+              : 'The clock is stopped and the question is hidden.'}</p>
+            <button className="mwr-go" onClick={() => { setEnding(false); togglePause(); }} autoFocus>{ending ? 'Keep going ▶' : 'Resume ▶'}</button>
+            <button className={`mwr-go ${ending ? 'mwr-go--alt' : 'mwr-go--ghost'}`} onClick={end}>End and review</button>
           </div>
         </div>
       )}
@@ -360,6 +456,15 @@ export default function MwRapid({ onExit }) {
             <p className="mwr-fb-head">{isRight ? '✓ Correct' : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
             {why && <p className="mwr-fb-why"><b>{picked}:</b> {why}</p>}
             <p className="mwr-fb-k">💡 {cur.k}</p>
+            <div className="mwr-rate" role="group" aria-label="Rate your answer">
+              <span className="mwr-rate-h">{isRight ? 'How sure were you?' : 'Why did you miss it?'}</span>
+              {(isRight ? RATE_RIGHT : RATE_MISS).map((t, i) => (
+                <button key={t.id} className={`mwr-rate-b mwr-t--${t.id} ${curLog?.tag === t.id ? 'is-on' : ''}`} aria-pressed={curLog?.tag === t.id}
+                  onClick={() => rate(cur.id, t.id)} title={`${t.desc} (key ${i + 1})`}>
+                  <span aria-hidden="true">{t.icon}</span> {t.short}<kbd>{i + 1}</kbd>
+                </button>
+              ))}
+            </div>
             <button className="mwr-next" onClick={next}>{idx + 1 >= run.length ? 'Finish' : 'Next'} →</button>
           </div>
         )}

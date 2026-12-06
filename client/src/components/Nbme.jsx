@@ -810,6 +810,9 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
               <span aria-hidden="true">{flags[q.id] ? '🚩' : '⚑'}</span><span className="nb-flag-t">{flags[q.id] ? 'Marked' : 'Mark'}</span>
             </button>
           )}
+          <button type="button" className="nb-end-btn" onClick={() => { setConfirmEnd(true); sfx.pop(); }} title="End the block now and review every question">
+            <span aria-hidden="true">⏹</span><span className="nb-end-btn-t">End &amp; review</span><span className="nb-end-btn-s">End</span>
+          </button>
           <MusicButton />
           <DisplayMenu prefs={prefs} update={update} compact />
         </div>
@@ -853,19 +856,26 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       <div className="nb-foot-2">
         <button type="button" className="nb-link" onClick={onQuit}>Save &amp; exit</button>
         <span className="nb-hint"><kbd>A</kbd>–<kbd>F</kbd> choose · <kbd>Enter</kbd> {learn ? 'submit / next' : 'next'}{!learn && <> · <kbd>M</kbd> mark</>}</span>
-        <button type="button" className="nb-link" onClick={() => { setConfirmEnd(true); sfx.pop(); }}>{learn ? 'Finish block' : 'End block'}</button>
+        <button type="button" className="nb-link" onClick={() => { setConfirmEnd(true); sfx.pop(); }}>End &amp; review</button>
       </div>
 
       {confirmEnd && (
         <div className="nb-modal" role="dialog" aria-modal="true" aria-labelledby="nb-end-h" onClick={(e) => { if (e.target === e.currentTarget) setConfirmEnd(false); }}>
           <div className="nb-modal-card">
             <div className="nb-modal-icon" aria-hidden="true">{learn ? '🏁' : '⏹'}</div>
-            <h3 id="nb-end-h">{learn ? 'Finish this block?' : 'End this block?'}</h3>
-            {unanswered > 0 && <p>You have <strong>{unanswered}</strong> unanswered question{unanswered === 1 ? '' : 's'}.</p>}
-            {!learn && <p>Once the block is ended, you cannot change your answers. You will see your score and the full explanations.</p>}
+            <h3 id="nb-end-h">{unanswered > 0 ? 'End early and review?' : learn ? 'Finish this block?' : 'End this block?'}</h3>
+            <div className="nb-end-stats">
+              <span><b>{answeredCount}</b> answered</span>
+              <span className={unanswered ? 'is-warn' : ''}><b>{unanswered}</b> unanswered</span>
+              {!learn && <span><b>{qs.filter(x => flags[x.id]).length}</b> marked</span>}
+            </div>
+            {unanswered > 0
+              ? <p>Unanswered questions count as incorrect in your score. You can still review all {qs.length} questions with their explanations, including the ones you did not reach.</p>
+              : <p>You will see your score and can review every question with its explanation.</p>}
+            {!learn && <p className="nb-modal-note">Once the block is ended, you cannot change your answers.</p>}
             <div className="nb-modal-row">
-              <button type="button" className="nb-btn nb-btn--ghost" onClick={() => setConfirmEnd(false)}>Go back</button>
-              <button type="button" className="nb-btn nb-btn--go" onClick={finish}>{learn ? 'Finish' : 'End block'}</button>
+              <button type="button" className="nb-btn nb-btn--ghost" onClick={() => setConfirmEnd(false)}>Keep going</button>
+              <button type="button" className="nb-btn nb-btn--go" onClick={finish}>End &amp; review</button>
             </div>
           </div>
         </div>
@@ -897,6 +907,8 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
   const correct = qs.filter(q => result.answers[q.id] === q.answer).length;
   const pct = Math.round((correct / qs.length) * 100);
   const shown = useCountUp(pct);
+  const answered = qs.filter(q => result.answers[q.id] != null).length;
+  const skipped = qs.length - answered;
   useEffect(() => { const t = setTimeout(() => (pct >= 70 ? sfx.fanfare() : sfx.complete()), 350); return () => clearTimeout(t); }, [pct]);
 
   // Accuracy by topic (first part of the topic label).
@@ -912,7 +924,7 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
   }, [qs, result]);
 
   const rows = qs.map((q, i) => ({ q, i, a: result.answers[q.id], ok: result.answers[q.id] === q.answer, flag: !!result.flags?.[q.id] }))
-    .filter(r => filter === 'all' || (filter === 'wrong' && !r.ok) || (filter === 'flag' && r.flag));
+    .filter(r => filter === 'all' || (filter === 'wrong' && !r.ok && r.a != null) || (filter === 'skip' && r.a == null) || (filter === 'flag' && r.flag));
   const verdict = pct >= 80 ? 'Outstanding' : pct >= 65 ? 'Strong work' : pct >= 50 ? 'Building up' : 'Keep going';
 
   return (
@@ -930,6 +942,12 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
           <h2>{verdict}</h2>
           <p><strong>{correct}</strong> of {qs.length} correct · time {fmtTime(result.seconds)}
             {mode === 'exam' && <> of {fmtTime(qs.length * SECONDS_PER_QUESTION)}</>}</p>
+          {skipped > 0 && (
+            <p className="nb-early">
+              <span aria-hidden="true">⏹</span> Ended early: <strong>{skipped}</strong> unanswered, counted as incorrect.
+              {answered > 0 && <> On the {answered} you answered: <strong>{Math.round((correct / answered) * 100)}%</strong>.</>}
+            </p>
+          )}
           <div className="nb-row">
             <button type="button" className="nb-btn nb-btn--go" onClick={() => onReview(0)}>Review all questions</button>
             <button type="button" className="nb-btn nb-btn--ghost" onClick={onRetake}>Retake</button>
@@ -951,7 +969,7 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
       </section>
 
       <div className="nb-filter" role="group" aria-label="Filter">
-        {[['all', 'All'], ['wrong', 'Incorrect'], ['flag', 'Marked']].map(([id, label]) => (
+        {[['all', 'All'], ['wrong', 'Incorrect'], ...(skipped ? [['skip', `Unanswered (${skipped})`]] : []), ['flag', 'Marked']].map(([id, label]) => (
           <button key={id} type="button" className={filter === id ? 'is-on' : ''} onClick={() => { setFilter(id); sfx.select(); }}>{label}</button>
         ))}
       </div>
@@ -959,9 +977,9 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
       <ul className="nb-review-list">
         {rows.map(({ q, i, a, ok, flag }, n) => (
           <li key={q.id} style={{ '--i': n }}>
-            <button type="button" onClick={() => onReview(i)} className={ok ? 'is-right' : 'is-wrong'}>
+            <button type="button" onClick={() => onReview(i)} className={ok ? 'is-right' : a == null ? 'is-wrong is-skip' : 'is-wrong'}>
               <span className="nb-rl-n">{i + 1}</span>
-              <span className="nb-rl-mark" aria-label={ok ? 'correct' : 'incorrect'}>{ok ? '✓' : '✗'}</span>
+              <span className="nb-rl-mark" aria-label={ok ? 'correct' : a == null ? 'unanswered' : 'incorrect'}>{ok ? '✓' : a == null ? '–' : '✗'}</span>
               <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}</span>
               <span className="nb-rl-ans">
                 {a == null ? '—' : LETTERS[a]} <small>→ {LETTERS[q.answer]}</small>
@@ -1066,12 +1084,21 @@ export default function Nbme({ onExit }) {
     if (fresh) save(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);
     setMode(m); setRunSeed(s => s + 1); nav('run');
   }
-  function onFinish(r) {
-    const key = `${form.id}:${block.id}:${mode}`;
+  function onFinish(r, m = mode) {
+    const key = `${form.id}:${block.id}:${m}`;
     const correct = block.questions.filter(q => r.answers[q.id] === q.answer).length;
     const next = { ...scores, [key]: { correct, total: block.questions.length, at: Date.now() } };
     setScores(next); save(SCORE_KEY, next);
     setResult(r); setView('results');
+  }
+  /** End a saved, half-done block without resuming it, and go to its results. */
+  function endSaved(m) {
+    const k = `${RUN_KEY}:${form.id}:${block.id}:${m}`;
+    const s = load(k, null);
+    if (!s) return;
+    save(k, null); sfx.complete();
+    setMode(m);
+    onFinish({ answers: s.answers || {}, flags: s.flags || {}, seconds: Math.round((Date.now() - (s.startedAt || Date.now())) / 1000) }, m);
   }
 
   const shell = (child) => (
@@ -1235,7 +1262,10 @@ export default function Nbme({ onExit }) {
                   <div className="nb-row">
                     {s ? (
                       <>
-                        <button type="button" className="nb-btn nb-btn--go" onClick={() => begin(m, false)}>Resume</button>
+                        <button type="button" className="nb-btn nb-btn--go" onClick={() => begin(m, false)}>
+                          Resume <small className="nb-btn-sub">{Object.keys(s.answers || {}).length}/{block.questions.length} answered</small>
+                        </button>
+                        <button type="button" className="nb-btn nb-btn--ghost" onClick={() => endSaved(m)}>End &amp; review</button>
                         <button type="button" className="nb-btn nb-btn--ghost" onClick={() => begin(m, true)}>Start over</button>
                       </>
                     ) : (
