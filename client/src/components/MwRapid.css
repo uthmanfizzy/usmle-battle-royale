@@ -174,3 +174,26 @@
 }
 .mwr-skip input { width: 18px; height: 18px; accent-color: var(--mwr-accent); flex: none; }
 .mwr-skip em { font-style: normal; color: var(--mwr-dim); font-size: 0.85rem; }
+
+/* ── pause ── */
+.mwr-pause {
+  background: none; border: 1px solid var(--mwr-line); color: var(--mwr-dim);
+  border-radius: 8px; height: 32px; min-width: 32px; padding: 0 8px; flex: none;
+  font-size: 0.78rem; letter-spacing: -1px; font-weight: 800;
+}
+.mwr-pause:hover, .mwr-pause.is-on { border-color: var(--mwr-accent); color: var(--mwr-accent); }
+.mwr-q.is-paused { filter: blur(14px); pointer-events: none; user-select: none; }
+.mwr-paused {
+  position: fixed; inset: 0; z-index: 50; width: auto !important;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(5, 10, 20, 0.55); backdrop-filter: blur(4px);
+  animation: mwr-in 0.15s ease-out;
+}
+.mwr-paused-card {
+  width: min(360px, 100%); box-sizing: border-box; text-align: center;
+  background: var(--mwr-card); border: 1px solid var(--mwr-line); border-radius: 16px;
+  padding: 24px 20px; display: flex; flex-direction: column; gap: 10px;
+}
+.mwr-paused-card h2 { margin: 0; font-size: 1.5rem; }
+.mwr-paused-card p { margin: 0; color: var(--mwr-dim); }
+.mwr-paused-icon { font-size: 1.6rem; color: var(--mwr-accent); font-weight: 900; letter-spacing: -2px; }

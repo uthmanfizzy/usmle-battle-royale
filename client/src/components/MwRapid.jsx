@@ -62,6 +62,8 @@ export default function MwRapid({ onExit }) {
   const [best, setBest] = useState(0);
   const [left, setLeft] = useState(0);
   const [open, setOpen] = useState(null);                 // expanded explanation on the end screen
+  const [paused, setPaused] = useState(false);            // run frozen: clock, auto-next and keys stop
+  const pausedAt = useRef(0);
   const shownAt = useRef(Date.now());
   const startedAt = useRef(Date.now());
 
@@ -69,8 +71,8 @@ export default function MwRapid({ onExit }) {
   const items = useMemo(() => rapidItems(system.id), [system.id]);
   const chapterName = useMemo(() => Object.fromEntries(system.chapters.map(c => [c.id, c])), [system]);
 
-  const study = useStudySession({ mode: 'mw_rapid', active: phase === 'run', subject: system.name });
-  useStudyActivity(phase === 'run' ? 'Medworld Rapid' : null, system.name, 'mw_rapid');
+  const study = useStudySession({ mode: 'mw_rapid', active: phase === 'run' && !paused, subject: system.name });
+  useStudyActivity(phase === 'run' && !paused ? 'Medworld Rapid' : null, system.name, 'mw_rapid');
 
   const setPref = (k, v) => setPrefs(p => { const n = { ...p, [k]: v }; save(PREFS, n); return n; });
   const toggleChapter = (id) => setPref('chapters', prefs.chapters.includes(id) ? prefs.chapters.filter(c => c !== id) : [...prefs.chapters, id]);
@@ -78,7 +80,7 @@ export default function MwRapid({ onExit }) {
   const start = (list) => {
     const r = list || buildRun(items, prefs, stats);
     if (!r.length) return;
-    setRun(r); setIdx(0); setPicked(null); setLog([]); setStreak(0); setBest(0); setOpen(null);
+    setRun(r); setIdx(0); setPicked(null); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false);
     shownAt.current = Date.now(); startedAt.current = Date.now();
     setLeft(prefs.clock);
     setPhase('run');
@@ -87,6 +89,15 @@ export default function MwRapid({ onExit }) {
 
   const cur = run[idx];
   const answered = picked !== null;
+
+  // Pause: the time spent paused is not counted against the question.
+  const togglePause = useCallback(() => {
+    setPaused(p => {
+      if (p) { shownAt.current += Date.now() - pausedAt.current; study.touch(); }
+      else pausedAt.current = Date.now();
+      return !p;
+    });
+  }, [study]);
 
   const answer = useCallback((choice) => {
     if (!cur || picked !== null) return;
@@ -104,7 +115,7 @@ export default function MwRapid({ onExit }) {
   }, [cur, picked, study]);
 
   const next = useCallback(() => {
-    if (idx + 1 >= run.length) { setPhase('end'); study.flush(); return; }
+    if (idx + 1 >= run.length) { setPaused(false); setPhase('end'); study.flush(); return; }
     setIdx(i => i + 1);
     setPicked(null);
     setLeft(prefs.clock);
@@ -114,33 +125,35 @@ export default function MwRapid({ onExit }) {
 
   // The question clock.
   useEffect(() => {
-    if (phase !== 'run' || answered || !prefs.clock) return undefined;
+    if (phase !== 'run' || paused || answered || !prefs.clock) return undefined;
     if (left <= 0) { answer(''); return undefined; }
     const t = setTimeout(() => setLeft(l => Math.round((l - 0.1) * 10) / 10), 100);
     return () => clearTimeout(t);
-  }, [phase, answered, left, prefs.clock, answer]);
+  }, [phase, paused, answered, left, prefs.clock, answer]);
 
   // A right answer moves on by itself; a wrong one waits to be read.
   const lastRight = answered && picked === cur?.a;
   useEffect(() => {
-    if (phase !== 'run' || !lastRight) return undefined;
+    if (phase !== 'run' || paused || !lastRight) return undefined;
     const t = setTimeout(next, AUTO_NEXT_MS);
     return () => clearTimeout(t);
-  }, [phase, lastRight, next]);
+  }, [phase, paused, lastRight, next]);
 
-  // Keys: 1–4 / A–D answer, Enter or Space moves on.
+  // Keys: 1–4 / A–D answer, Enter or Space moves on, P or Escape pauses.
   useEffect(() => {
     if (phase !== 'run') return undefined;
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
+      if (k === 'p' || k === 'escape') { e.preventDefault(); togglePause(); return; }
+      if (paused) { if (k === 'enter' || k === ' ') { e.preventDefault(); togglePause(); } return; }
       const n = '1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : 'abcd'.indexOf(k);
       if (!answered && n >= 0 && cur?.choices[n] !== undefined) { e.preventDefault(); answer(cur.choices[n]); }
       else if (answered && (k === 'enter' || k === ' ')) { e.preventDefault(); next(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, answered, cur, answer, next]);
+  }, [phase, paused, answered, cur, answer, next, togglePause]);
 
   /* ───────────────────────── setup ───────────────────────── */
   if (phase === 'setup') {
@@ -294,13 +307,17 @@ export default function MwRapid({ onExit }) {
   return (
     <div className="mwr-screen mwr-run">
       <div className="mwr-bar">
-        <button className="mwr-quit" onClick={() => { setPhase('end'); study.flush(); }} aria-label="End run">✕</button>
+        <button className="mwr-quit" onClick={() => { setPaused(false); setPhase('end'); study.flush(); }} aria-label="End run">✕</button>
         <div className="mwr-prog" aria-label={`Question ${idx + 1} of ${run.length}`}>
           <div className="mwr-prog-fill" style={{ width: `${(100 * (idx + (answered ? 1 : 0))) / run.length}%` }} />
         </div>
         <span className="mwr-count">{idx + 1}/{run.length}</span>
         <span className="mwr-pts" title="Correct">✓ {right}</span>
         <span className={`mwr-streak ${streak >= 3 ? 'is-hot' : ''}`} title="Streak">🔥 {streak}</span>
+        <button className={`mwr-pause ${paused ? 'is-on' : ''}`} onClick={togglePause}
+          aria-pressed={paused} aria-label={paused ? 'Resume' : 'Pause'} title={paused ? 'Resume (P)' : 'Pause (P)'}>
+          {paused ? '▶' : '❚❚'}
+        </button>
       </div>
 
       {prefs.clock > 0 && (
@@ -309,7 +326,20 @@ export default function MwRapid({ onExit }) {
         </div>
       )}
 
-      <div className="mwr-q" key={cur.id}>
+      {paused && (
+        <div className="mwr-paused" role="dialog" aria-modal="true" aria-labelledby="mwr-paused-h">
+          <div className="mwr-paused-card">
+            <span className="mwr-paused-icon" aria-hidden="true">❚❚</span>
+            <h2 id="mwr-paused-h">Paused</h2>
+            <p>Question {idx + 1} of {run.length} · ✓ {right} · 🔥 {streak}</p>
+            <p className="mwr-hint">The clock is stopped and the question is hidden.</p>
+            <button className="mwr-go" onClick={togglePause} autoFocus>Resume ▶</button>
+            <button className="mwr-go mwr-go--ghost" onClick={() => { setPaused(false); setPhase('end'); study.flush(); }}>End run</button>
+          </div>
+        </div>
+      )}
+
+      <div className={`mwr-q ${paused ? 'is-paused' : ''}`} key={cur.id} aria-hidden={paused || undefined}>
         {ch && <span className="mwr-q-ch" style={{ '--tint': ch.tint }}>{ch.icon} {ch.name}</span>}
         <p className="mwr-stem">{cur.q}</p>
         <div className="mwr-choices">
