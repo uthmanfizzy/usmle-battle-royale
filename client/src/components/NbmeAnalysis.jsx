@@ -46,9 +46,9 @@ export const MISS_TAGS = [
   },
 ];
 export const RIGHT_TAGS = [
-  { id: 'confident', icon: '💪', label: 'Confident', short: 'Confident', desc: 'I knew it.' },
+  { id: 'confident', icon: '💪', label: 'Correct, high confidence', short: 'High confidence', desc: 'Got it right and was sure of it: this is knowledge you own.' },
   {
-    id: 'unsure', icon: '🎲', label: 'Correct, low confidence', short: 'Unsure',
+    id: 'unsure', icon: '🎲', label: 'Correct, low confidence', short: 'Low confidence',
     desc: 'Got it right but guessed, or was split between two options.',
     fix: [
       'Treat these as half-misses: read the full explanation so a lucky guess becomes knowledge.',
@@ -109,7 +109,7 @@ function Row({ q, n, e, set, open, onOpen }) {
       </div>
       {tags.length > 0 && (
         <div className="nba-tags" role="group" aria-label={ok ? 'How sure were you?' : 'Why did you miss it?'}>
-          <span className="nba-tags-h">{ok ? 'How sure?' : 'Why missed?'}</span>
+          <span className="nba-tags-h">{ok ? 'Confidence?' : 'Why missed?'}</span>
           {tags.map(t => {
             const on = (e?.tag || (ok ? 'confident' : null)) === t.id;
             return (
@@ -246,7 +246,7 @@ function Report({ blocks, entries, onReview, onEdit }) {
         <div className="nba-kpi">
           <span className="nba-kpi-v">{pct(solid)}%</span>
           <span className="nba-kpi-l">Solid score</span>
-          <span className="nba-kpi-s">right and confident</span>
+          <span className="nba-kpi-s">correct with high confidence</span>
         </div>
         <div className="nba-kpi nba-kpi--up">
           <span className="nba-kpi-v">{pct(right + careless)}%</span>
@@ -263,13 +263,13 @@ function Report({ blocks, entries, onReview, onEdit }) {
       <section className="nb-topics">
         <h3 className="nb-sec-h">Where the points went</h3>
         <div className="nba-stack" role="img"
-          aria-label={`Correct ${right - unsure.length}, unsure ${unsure.length}, ${MISS_TAGS.map(t => `${t.short} ${byTag[t.id].length}`).join(', ')}, untagged ${untagged.length}`}>
+          aria-label={`Correct with high confidence ${right - unsure.length}, low confidence ${unsure.length}, ${MISS_TAGS.map(t => `${t.short} ${byTag[t.id].length}`).join(', ')}, untagged ${untagged.length}`}>
           {[['confident', solid], ['unsure', unsure.length], ...MISS_TAGS.map(t => [t.id, byTag[t.id].length]), ['untagged', untagged.length]]
             .filter(([, n]) => n > 0)
             .map(([id, n]) => <i key={id} className={`nba-seg--${id}`} style={{ flexGrow: n }} title={`${TAG[id]?.label || 'Untagged miss'}: ${n}`} />)}
         </div>
         <div className="nba-legend">
-          {[['confident', 'Correct, confident', solid], ['unsure', 'Correct, unsure', unsure.length],
+          {[['confident', 'Correct, high confidence', solid], ['unsure', 'Correct, low confidence', unsure.length],
             ...MISS_TAGS.map(t => [t.id, t.label, byTag[t.id].length]), ['untagged', 'Missed, untagged', untagged.length]]
             .filter(([, , n]) => n > 0)
             .map(([id, label, n]) => (
@@ -402,7 +402,7 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
         <span className="nb-hero-badge" aria-hidden="true">🔬</span>
         <span className="nb-eyebrow">{form.name} · Already taken</span>
         <h1>Analyze <span className="nb-grad">my results</span></h1>
-        <p>Enter how each question went, then tag every miss: a <b>knowledge gap</b>, a <b>careless miss</b> or a <b>failure of pattern recognition</b>, and every right answer you were <b>not sure</b> of. You get your weak spots and a plan.</p>
+        <p>Enter how each question went, then tag every miss: a <b>knowledge gap</b>, a <b>careless miss</b> or a <b>failure of pattern recognition</b>, and every right answer as <b>high</b> or <b>low confidence</b>. You get your weak spots and a plan.</p>
       </header>
 
       <div className="nba-switch nb-filter" role="tablist">
@@ -433,7 +433,7 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
           <QuickFill key={block.id} block={block} apply={apply} />
 
           <div className="nba-guide">
-            {[...MISS_TAGS, TAG.unsure].map(t => (
+            {[...MISS_TAGS, TAG.unsure, TAG.confident].map(t => (
               <span key={t.id} className={`nba-guide-i nba-tag--${t.id}`}><span aria-hidden="true">{t.icon}</span><b>{t.label}</b>{t.desc}</span>
             ))}
           </div>

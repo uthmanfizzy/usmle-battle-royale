@@ -328,8 +328,11 @@ function ClueNote({ clue, onClose, onPlace, pos, floating }) {
       style={floating && pos ? { top: pos.top, left: pos.left, width: pos.width, '--arrow': `${pos.arrow}px` } : undefined}
       data-flip={floating && pos?.flip ? 'true' : undefined}>
       <div className="nb-note-head">
-        <span className="nb-note-icon" aria-hidden="true">🔎</span>
-        <span className="nb-note-quote">“{clue.text.length > 90 ? `${clue.text.slice(0, 88)}…` : clue.text}”</span>
+        <span className="nb-note-icon" aria-hidden="true">💡</span>
+        <span className="nb-note-quote">
+          <span className="nb-note-k">When you see this, think</span>
+          “{clue.text.length > 90 ? `${clue.text.slice(0, 88)}…` : clue.text}”
+        </span>
         {onPlace && (
           <button type="button" className="nb-note-place" onClick={onPlace}
             title={floating ? 'Open notes below the paragraph instead' : 'Open notes next to the word instead'}>
@@ -586,6 +589,12 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
           </div>
         </div>
       </div>
+      {q.concept && (
+        <div className="nb-concept">
+          <span className="nb-concept-h"><span aria-hidden="true">🎯</span> The concept</span>
+          <p><Inline text={q.concept} /></p>
+        </div>
+      )}
       <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> Explanation</h3>
       {colored && cats.length > 0 && (
         <div className="nb-legend" role="group" aria-label="Highlight colours: tap one to spotlight it">
@@ -1153,7 +1162,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-icon" aria-hidden="true">🔬</span>
             <span className="nb-analyze-t">
               <b>Already took {form.name}? Analyze my results</b>
-              <small>Enter your answers, tag each miss (knowledge gap, careless, pattern recognition) and every unsure right answer, and get your weak spots.</small>
+              <small>Enter your answers, tag each miss (knowledge gap, careless, pattern recognition) and each right answer as high or low confidence, and get your weak spots.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>

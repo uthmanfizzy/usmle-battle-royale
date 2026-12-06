@@ -68,7 +68,7 @@ export const NBME13_BLOCK4 = [
       ['Serum', '', 0],
       ['Na⁺', '133 mEq/L', 1],
       ['K⁺', '4.2 mEq/L', 1],
-      ['cl-', '91 mEq/L', 1],
+      ['Cl⁻', '91 mEq/L', 1],
       ['HCO₃⁻', '30 mEq/L', 1],
       ['Urea nitrogen', '29 mg/dL', 1],
       ['Glucose', '177 mg/dL', 1],
@@ -122,7 +122,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-3',
     topic: 'Obstetrics',
-    stem: 'A 37-year-old woman, gravida 1, para 1, comes to the physician for a postpartum examination 6 weeks after spontaneous vaginal delivery of a 3220-g (7-lb 1-0z) newborn. Delivery was complicated by a vaginal laceration, which was repaired. She states that she has had occasional fecal incontinence and flatus since delivery; she has not had urinary incontinence, fever, diarrhea, constipation, or pelvic pain. She has Crohn disease treated with prednisone; her last flare-up of symptoms was 6 months before delivery. Her temperature is 37°C (98.6°F). Physical examination shows that the sutures in the vaginal mucosa are healing well. There is a 3-cm defect in the rectal mucosa with communication with the vagina. The anal sphincter is partially torn.',
+    stem: 'A 37-year-old woman, gravida 1, para 1, comes to the physician for a postpartum examination 6 weeks after spontaneous vaginal delivery of a 3220-g (7-lb 1-oz) newborn. Delivery was complicated by a vaginal laceration, which was repaired. She states that she has had occasional fecal incontinence and flatus since delivery; she has not had urinary incontinence, fever, diarrhea, constipation, or pelvic pain. She has Crohn disease treated with prednisone; her last flare-up of symptoms was 6 months before delivery. Her temperature is 37°C (98.6°F). Physical examination shows that the sutures in the vaginal mucosa are healing well. There is a 3-cm defect in the rectal mucosa with communication with the vagina. The anal sphincter is partially torn.',
     ask: 'Without treatment, which of the following is the most likely outcome for this patient?',
     options: [
       {
@@ -282,7 +282,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-7',
     topic: 'Pediatrics / Pulmonology',
-    stem: 'A 12-month-old boy is brought to the physician by his mother for a well-child examination. His mother is concerned because she does not think he is gaining an adequate amount of weight. His diet consists of cow milk-based formula and solid foods. He has four bulky, light-colored stools and six wet diapers daily. He is at the 10th percentile for height, 5th percentile for weight, and 75th percentile for head circumference. He has had a 90-g (3-0z) weight gain since his most recent visit 3 months ago. Development is appropriate for age. Examination shows a paucity of subcutaneous fat and thin hair.',
+    stem: 'A 12-month-old boy is brought to the physician by his mother for a well-child examination. His mother is concerned because she does not think he is gaining an adequate amount of weight. His diet consists of cow milk-based formula and solid foods. He has four bulky, light-colored stools and six wet diapers daily. He is at the 10th percentile for height, 5th percentile for weight, and 75th percentile for head circumference. He has had a 90-g (3-oz) weight gain since his most recent visit 3 months ago. Development is appropriate for age. Examination shows a paucity of subcutaneous fat and thin hair.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -367,7 +367,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-9',
     topic: 'Pulmonology / Infectious Disease',
-    stem: 'An 82-year-old woman is admitted to the hospital because of a 4-day history of dyspnea, cough productive of brown sputum, nausea, fever, and chills. She has hypertension, type 2 diabetes mellitus, and hypercholesterolemia. Her medications are amlodipine, benazepril, and atorvastatin. She has no known sick contacts. One week ago, she returned from a 15-day vacation where she stayed in a hotel for 5 days and was on a 10-day Caribbean cruise. She does not smoke cigarettes, drink alcohol, or use illicit drugs. She lives alone and is able to perform activities of daily living without difficulty. She is 163 cm (5 ft 4 in) tall and weighs 70 kg (155 lb); BMI is 27 kg/m². Her temperature is 38.1°C (100.6°F), pulse is 116/min, respirations are 24/min, and blood pressure is 120/65 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Pulmonary examination shows dullness to percussion over the lower lobe of the left lung. Laboratory studies show a leukocyte count of 15,000/mm, serum urea nitrogen concentration of 19 mg/dL, and serum creatinine concentration of 0.9 mg/dL. Her hemoglobin concentration, serum electrolyte concentrations, and results of urinalysis are within the reference ranges. A chest x-ray and Gram stain of sputum are shown.',
+    stem: 'An 82-year-old woman is admitted to the hospital because of a 4-day history of dyspnea, cough productive of brown sputum, nausea, fever, and chills. She has hypertension, type 2 diabetes mellitus, and hypercholesterolemia. Her medications are amlodipine, benazepril, and atorvastatin. She has no known sick contacts. One week ago, she returned from a 15-day vacation where she stayed in a hotel for 5 days and was on a 10-day Caribbean cruise. She does not smoke cigarettes, drink alcohol, or use illicit drugs. She lives alone and is able to perform activities of daily living without difficulty. She is 163 cm (5 ft 4 in) tall and weighs 70 kg (155 lb); BMI is 27 kg/m². Her temperature is 38.1°C (100.6°F), pulse is 116/min, respirations are 24/min, and blood pressure is 120/65 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 89%. Pulmonary examination shows dullness to percussion over the lower lobe of the left lung. Laboratory studies show a leukocyte count of 15,000/mm³, serum urea nitrogen concentration of 19 mg/dL, and serum creatinine concentration of 0.9 mg/dL. Her hemoglobin concentration, serum electrolyte concentrations, and results of urinalysis are within the reference ranges. A chest x-ray and Gram stain of sputum are shown.',
     image: {
       src: '/nbme/13/s4q9.jpg',
       alt: 'Chest x-ray and Gram stain of sputum',
@@ -421,7 +421,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-10',
     topic: 'Ethics',
-    stem: 'Apreviously healthy 15-year-old girl is brought to the physician because of vaginal discharge and abdominal pain for 3 days. She has not had fever or dysuria. Menarche was at 12 years of age, and her last menstrual period was 1 week ago. She is sexually active and uses an oral contraceptive. Her temperature is 38°C (100.4°F), pulse is 80/min, respirations are 16/min, and blood pressure is 100/60 mm Hg. Abdominal examination shows normal bowel sounds with mild right lower quadrant tenderness without rebound, masses, or hepatosplenomegaly. Pelvic examination shows a friable cervix with a moderate amount of yellow discharge and scant blood. There is mild cervical motion tenderness but no adnexal tenderness or masses. Gram stain of the cervical discharge shows gram-negative intracellular diplococci. Urine β-hCG is negative. The patient does not want her parents to know that she is ill.',
+    stem: 'A previously healthy 15-year-old girl is brought to the physician because of vaginal discharge and abdominal pain for 3 days. She has not had fever or dysuria. Menarche was at 12 years of age, and her last menstrual period was 1 week ago. She is sexually active and uses an oral contraceptive. Her temperature is 38°C (100.4°F), pulse is 80/min, respirations are 16/min, and blood pressure is 100/60 mm Hg. Abdominal examination shows normal bowel sounds with mild right lower quadrant tenderness without rebound, masses, or hepatosplenomegaly. Pelvic examination shows a friable cervix with a moderate amount of yellow discharge and scant blood. There is mild cervical motion tenderness but no adnexal tenderness or masses. Gram stain of the cervical discharge shows gram-negative intracellular diplococci. Urine β-hCG is negative. The patient does not want her parents to know that she is ill.',
     ask: 'Which of the following is the most appropriate course of action?',
     options: [
       {
@@ -635,7 +635,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-15',
     topic: 'Neurology / Psychiatry',
-    stem: 'An 80-year-old man is brought to the office by his wife because of a 3-month history of "personality changes." She says he has become withdrawn and is no longer interested in socializing with friends and family. At a restaurant last night, he sexually groped a waitress. The patient has no history of serious illness and takes no medications. Vital signs are within normal limits. Physical examination shows no abnormalities. Neurologic examination shows no focal findings. On mental status examination, he has a blunted affect and describes his mood as "fine." He recalls two of three objects after 5 minutes. He makes no errors when performing serial sevens. Serum studies show a thyroid-stimulating hormone concentration of 3.8 mIU/L, thyroxine (T,) concentration of 5 g/dL, and triiodothyronine (T) concentration of 117 ng/dL; results of other laboratory studies are within the reference ranges. An MRI of the brain shows focal atrophy of the frontal and temporal lobes.',
+    stem: 'An 80-year-old man is brought to the office by his wife because of a 3-month history of "personality changes." She says he has become withdrawn and is no longer interested in socializing with friends and family. At a restaurant last night, he sexually groped a waitress. The patient has no history of serious illness and takes no medications. Vital signs are within normal limits. Physical examination shows no abnormalities. Neurologic examination shows no focal findings. On mental status examination, he has a blunted affect and describes his mood as "fine." He recalls two of three objects after 5 minutes. He makes no errors when performing serial sevens. Serum studies show a thyroid-stimulating hormone concentration of 3.8 mIU/L, thyroxine (T4) concentration of 5 µg/dL, and triiodothyronine (T3) concentration of 117 ng/dL; results of other laboratory studies are within the reference ranges. An MRI of the brain shows focal atrophy of the frontal and temporal lobes.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -1015,7 +1015,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-24',
     topic: 'Patient Safety / Ethics',
-    stem: 'A 52-year-old woman is brought to the office by her husband for evaluation of mild aphasia and change in her personality. CT scan of the head discloses a 3- cm mass in the left temporal lobe and a 5-cm mass in the right frontal lobe. She has smoked one pack of cigarettes for 30 years. Chest x-ray is reported as showing a "2-cm spiculated mass in the left subapical region." The radiologist calls the physician and says that the lesion was present on her prior chest x-rays done 10 months ago.',
+    stem: 'A 52-year-old woman is brought to the office by her husband for evaluation of mild aphasia and change in her personality. CT scan of the head discloses a 3-cm mass in the left temporal lobe and a 5-cm mass in the right frontal lobe. She has smoked one pack of cigarettes for 30 years. Chest x-ray is reported as showing a "2-cm spiculated mass in the left subapical region." The radiologist calls the physician and says that the lesion was present on her prior chest x-rays done 10 months ago.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -1095,7 +1095,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-26',
     topic: 'Gastroenterology / Oncology',
-    stem: 'A 52-year-old Chinese American woman returns to the office because of a 3-month history of heartburn. The patient has type 2 diabetes mellitus and pernicious anemia. She also has cholelithiasis, for which she has refused surgical treatment. Medications are metformin, atorvastatin, and monthly injections of vitamin B12 (cyanocobalamin). Hemoglobin A, obtained 30 days ago was 7.2%. Family history is significant for colon cancer in two first-degree relatives. The patient is 160 cm (5 ft 3 in) tall and weighs 86 kg (190 lb); BMI is 34 kg/m².',
+    stem: 'A 52-year-old Chinese American woman returns to the office because of a 3-month history of heartburn. The patient has type 2 diabetes mellitus and pernicious anemia. She also has cholelithiasis, for which she has refused surgical treatment. Medications are metformin, atorvastatin, and monthly injections of vitamin B12 (cyanocobalamin). Hemoglobin A1c obtained 30 days ago was 7.2%. Family history is significant for colon cancer in two first-degree relatives. The patient is 160 cm (5 ft 3 in) tall and weighs 86 kg (190 lb); BMI is 34 kg/m².',
     ask: 'Which of the following historical findings is the strongest risk factor for gastric carcinoma in this patient?',
     options: [
       {
@@ -1139,7 +1139,7 @@ export const NBME13_BLOCK4 = [
       ['Na⁺', '154 mEq/L', 0],
       ['K⁺', '5.2 mEq/L', 0],
       ['Cl⁻', '111 mEq/L', 0],
-      ['HCO₃⁻"', '34 mEq/L', 0],
+      ['HCO₃⁻', '34 mEq/L', 0],
       ['Urea nitrogen', '85 mg/dL', 0],
       ['Creatinine', '1.7 mg/dL', 0],
     ],
@@ -1276,7 +1276,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-30',
     topic: 'Gynecology',
-    stem: 'A previously healthy 22-year-old woman comes to the physician because of a 3-week history of intermittent episodes of stabbing pain in her right lower abdomen. Each episode lasts up to 2 hours; the most recent episode awakened her from sleep. She is currently in no pain. Menses occur at regular 28-day intervals. Her last menstrual period was 2 weeks ago and lasted 5 days. She is sexually active with one male partner and uses condoms consistently. Her temperature is 37.2°C (99°F), pulse is 68/min, respirations are 18/min, and blood pressure is 110/70 mm Hg. Examination of the abdomen shows no tenderness or distention. There is a 6-cm, mobile, right adnexal mass anterior to the uterus. Test of the stool for occult blood is negative. Her hemoglobin concentration is 11.2 g/dL, leukocyte count is 7000/mm³, and platelet count is 298,000/mm². A urine pregnancy test is negative. Pelvic ultrasonography shows a partially cystic mass in the right ovary with a single echogenic nodule and decreased blood flow.',
+    stem: 'A previously healthy 22-year-old woman comes to the physician because of a 3-week history of intermittent episodes of stabbing pain in her right lower abdomen. Each episode lasts up to 2 hours; the most recent episode awakened her from sleep. She is currently in no pain. Menses occur at regular 28-day intervals. Her last menstrual period was 2 weeks ago and lasted 5 days. She is sexually active with one male partner and uses condoms consistently. Her temperature is 37.2°C (99°F), pulse is 68/min, respirations are 18/min, and blood pressure is 110/70 mm Hg. Examination of the abdomen shows no tenderness or distention. There is a 6-cm, mobile, right adnexal mass anterior to the uterus. Test of the stool for occult blood is negative. Her hemoglobin concentration is 11.2 g/dL, leukocyte count is 7000/mm³, and platelet count is 298,000/mm³. A urine pregnancy test is negative. Pelvic ultrasonography shows a partially cystic mass in the right ovary with a single echogenic nodule and decreased blood flow.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -1357,7 +1357,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-32',
     topic: 'Musculoskeletal / Rheumatology',
-    stem: 'A 58-year-old man returns to the clinic for follow-up 2 weeks after an initial acute episode of severe pain in his right great toe that prevented him from bearing weight on the toe or wearing shoes. He had not had similar pain prior to that episode. At his initial visit 2 weeks ago, naproxen therapy was initiated. Today, he reports resolution of his symptoms. Medical history is significant for hypertension and hypertriglyceridemia. Medications are lisinopril, lovastatin, and aspirin. The patient works as a fisherman harvesting shrimp, and he frequently eats some of the shrimp he has caught. He drinks two to three 12-0z beers nightly. He does not smoke cigarettes. He is 175 cm (5 ft 9 in) tall and weighs 102 kg (225 lb); BMI is 33 kg/m². Vital signs are temperature 37.0°C (98.6°F), pulse 95/min, respirations 18/min, and blood pressure 150/80 mm Hg. Physical examination shows slight erythema of the right great toe with no swelling or pain. Results of serum laboratory studies obtained 3 months ago during a routine health maintenance examination are shown:',
+    stem: 'A 58-year-old man returns to the clinic for follow-up 2 weeks after an initial acute episode of severe pain in his right great toe that prevented him from bearing weight on the toe or wearing shoes. He had not had similar pain prior to that episode. At his initial visit 2 weeks ago, naproxen therapy was initiated. Today, he reports resolution of his symptoms. Medical history is significant for hypertension and hypertriglyceridemia. Medications are lisinopril, lovastatin, and aspirin. The patient works as a fisherman harvesting shrimp, and he frequently eats some of the shrimp he has caught. He drinks two to three 12-oz beers nightly. He does not smoke cigarettes. He is 175 cm (5 ft 9 in) tall and weighs 102 kg (225 lb); BMI is 33 kg/m². Vital signs are temperature 37.0°C (98.6°F), pulse 95/min, respirations 18/min, and blood pressure 150/80 mm Hg. Physical examination shows slight erythema of the right great toe with no swelling or pain. Results of serum laboratory studies obtained 3 months ago during a routine health maintenance examination are shown:',
     labs: [
       ['Creatinine', '1.1 mg/dL', 0],
       ['Glucose', '104 mg/dL', 0],
@@ -1462,7 +1462,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-34',
     topic: 'Biostatistics',
-    stem: 'Acclinical trial is conducted of a new drug-eluting coronary artery stent that does not require antiplatelet therapy for patency in animal models. Twenty patients who had non-ST elevation acute myocardial infarction are recruited to participate in this study; all patients have absolute contraindications for chronic anticoagulation and are not surgical candidates.',
+    stem: 'A clinical trial is conducted of a new drug-eluting coronary artery stent that does not require antiplatelet therapy for patency in animal models. Twenty patients who had non-ST elevation acute myocardial infarction are recruited to participate in this study; all patients have absolute contraindications for chronic anticoagulation and are not surgical candidates.',
     ask: 'This study design is most appropriate for evaluating which of the following?',
     options: [
       {
@@ -1511,7 +1511,7 @@ export const NBME13_BLOCK4 = [
       },
       {
         t: 'Aspiration of the ankles with Gram stain and culture',
-        why: 'Aspiration of the ankles with Gram stain and culture is the most appropriate next step when evaluating for septic arthritis.\nExamination of this patient does not disclose symptoms of septic arthritis, which commonly include fever, acute development of pain, and joint pain on passive range of motion.\nJoint aspiration analysis in rheumatoid arthritis generally shows 10,000—50,000 leukocytes/mm³, whereas septic arthritis typically shows greater than 50,000 leukocytes/mm³ along with the presence of an infectious agent (commonly Staphylococcus aureus).',
+        why: 'Aspiration of the ankles with Gram stain and culture is the most appropriate next step when evaluating for septic arthritis.\nExamination of this patient does not disclose symptoms of septic arthritis, which commonly include fever, acute development of pain, and joint pain on passive range of motion.\nJoint aspiration analysis in rheumatoid arthritis generally shows 10,000–50,000 leukocytes/mm³, whereas septic arthritis typically shows greater than 50,000 leukocytes/mm³ along with the presence of an infectious agent (commonly Staphylococcus aureus).',
       },
       {
         t: 'MRI of the ankles',
@@ -1677,7 +1677,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-39',
     topic: 'Surgery / Gastroenterology',
-    stem: 'A previously healthy 8-year-old boy is brought to the emergency department because of a 1-day history of increasingly severe abdominal pain. He has no history of serious illness and receives no medications. He appears well developed and well nourished. His temperature is 38.1°C (100.5°F), pulse is 100/min, and blood pressure is 90/70 mm Hg. Cardiopulmonary examination shows no abnormalities. Abdominal examination shows localized tenderness over the right lower quadrant; there is guarding at the McBurney point. Bowel sounds are decreased. Laboratory studies show a hemoglobin concentration of 12.5 g/dL (N=11.5—15.5) and leukocyte count of 14,500/mm³(N=4500—13,500). Urinalysis shows no abnormalities.',
+    stem: 'A previously healthy 8-year-old boy is brought to the emergency department because of a 1-day history of increasingly severe abdominal pain. He has no history of serious illness and receives no medications. He appears well developed and well nourished. His temperature is 38.1°C (100.5°F), pulse is 100/min, and blood pressure is 90/70 mm Hg. Cardiopulmonary examination shows no abnormalities. Abdominal examination shows localized tenderness over the right lower quadrant; there is guarding at the McBurney point. Bowel sounds are decreased. Laboratory studies show a hemoglobin concentration of 12.5 g/dL (N=11.5–15.5) and leukocyte count of 14,500/mm³(N=4500–13,500). Urinalysis shows no abnormalities.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -1717,7 +1717,7 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-40',
     topic: 'Immunology / Pharmacology',
-    stem: 'Apreviously healthy 47-year-old woman comes to the physician because of a 5-day history of an itchy rash. The rash initially began on her trunk but now has spread to her face, arms, and legs. She has not had fever, shortness of breath, fatigue, loss of appetite, or weight loss. She returned from a trip to Jamaica 2 days ago. She takes no medications and has no known drug allergies. She has had a peanut allergy since childhood and typically has shortness of breath and swelling of the lips when she eats peanuts. She does not recall ingesting peanuts on her trip but says that she ate food at the hotel. Her temperature is 36.9°C (98.4°F), pulse is 78/min, respirations are 14/min, and blood pressure is 110/80 mm Hg. Examination shows no abnormalities except for 1- to 2-cm, circular, blanched, raised urticarial lesions over the face, trunk, and upper and lower extremities; the rash is most prominent over the face, hands, and feet.',
+    stem: 'A previously healthy 47-year-old woman comes to the physician because of a 5-day history of an itchy rash. The rash initially began on her trunk but now has spread to her face, arms, and legs. She has not had fever, shortness of breath, fatigue, loss of appetite, or weight loss. She returned from a trip to Jamaica 2 days ago. She takes no medications and has no known drug allergies. She has had a peanut allergy since childhood and typically has shortness of breath and swelling of the lips when she eats peanuts. She does not recall ingesting peanuts on her trip but says that she ate food at the hotel. Her temperature is 36.9°C (98.4°F), pulse is 78/min, respirations are 14/min, and blood pressure is 110/80 mm Hg. Examination shows no abnormalities except for 1- to 2-cm, circular, blanched, raised urticarial lesions over the face, trunk, and upper and lower extremities; the rash is most prominent over the face, hands, and feet.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -2108,7 +2108,7 @@ export const NBME13_BLOCK4 = [
     stem: 'A 57-year-old man comes to the physician for an annual follow-up examination. He has hypertension, hyperglycemia, and hypercholesterolemia. He has had no claudication or chest pain. Current medications include atenolol, simvastatin, and lisinopril. He has smoked one-half pack of cigarettes daily for 40 years. He is 180 cm (5 ft 11 in) tall and weighs 77 kg (170 lb); BMI is 24 kg/m². His temperature is 37.1°C (98.8°F), pulse is 72/min, respirations are 12/min, and blood pressure is 125/75 mm Hg. Pedal pulses are absent on the right. There is no tenderness. The right ankle brachial index is 0.8 (N>1), and the left ankle brachial index is 1. An ECG shows a normal sinus rhythm and borderline left ventricular hypertrophy. Laboratory studies.',
     labs: [
       ['show:', '', 0],
-      ['Hemoglobin A,,', '6.5%', 1],
+      ['Hemoglobin A1c', '6.5%', 1],
       ['Serum', '', 0],
       ['Urea nitrogen', '12 mg/dL', 1],
       ['Glucose', '112 mg/dL', 1],
@@ -2181,11 +2181,11 @@ export const NBME13_BLOCK4 = [
   {
     id: '13-4-50',
     topic: 'Pediatrics / Emergency',
-    stem: 'Acomatose 2-year-old boy is brought to the emergency department by paramedics after his parents found him submerged in the family swimming pool for an unknown length of time. Cardiopulmonary resuscitation (CPR) at the scene was initiated by neighbors and continued by paramedics en route to the hospital. After a total of 20 minutes of CPR, a normal sinus rhythm is established. On arrival, the patient remains comatose. He is intubated, and mechanical ventilation is begun. At this time, arterial blood gas analysis on an Fio, of 0.6 shows:',
+    stem: 'A comatose 2-year-old boy is brought to the emergency department by paramedics after his parents found him submerged in the family swimming pool for an unknown length of time. Cardiopulmonary resuscitation (CPR) at the scene was initiated by neighbors and continued by paramedics en route to the hospital. After a total of 20 minutes of CPR, a normal sinus rhythm is established. On arrival, the patient remains comatose. He is intubated, and mechanical ventilation is begun. At this time, arterial blood gas analysis on an FiO₂ of 0.6 shows:',
     labs: [
       ['pH', '7.10', 0],
       ['PCO₂', '35 mm Hg', 0],
-      ['Poy', '120 mm Hg', 0],
+      ['PO₂', '120 mm Hg', 0],
     ],
     stem2: 'His serum sodium concentration is 135 mEq/L.',
     ask: 'This patient is at greatest risk for which of the following complications during the next 48 hours?',

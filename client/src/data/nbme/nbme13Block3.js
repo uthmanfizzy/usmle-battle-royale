@@ -7,7 +7,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-1',
     topic: 'Preventive Medicine / Hematology',
-    stem: 'A 37-year-old woman comes to the physician for a preoperative examination 2 weeks prior to undergoing a splenectomy. She received the diagnosis of immune thrombocytopenic purpura 3 months ago. Her platelet count has ranged between 5000/mm$ and 20,000/mm for the past 2 weeks despite treatment with systemic corticosteroids and intravenous immunoglobulin for 22 months. Her only current medication is prednisone. She has smoked one-half pack of cigarettes daily for 20 years. Examination shows scattered petechiae and multiple small ecchymoses over the upper and lower extremities.',
+    stem: 'A 37-year-old woman comes to the physician for a preoperative examination 2 weeks prior to undergoing a splenectomy. She received the diagnosis of immune thrombocytopenic purpura 3 months ago. Her platelet count has ranged between 5000/mm³ and 20,000/mm for the past 2 weeks despite treatment with systemic corticosteroids and intravenous immunoglobulin for 22 months. Her only current medication is prednisone. She has smoked one-half pack of cigarettes daily for 20 years. Examination shows scattered petechiae and multiple small ecchymoses over the upper and lower extremities.',
     ask: 'This patient should receive which of the following vaccines preoperatively?',
     options: [
       {
@@ -54,7 +54,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-2',
     topic: 'Gastroenterology',
-    stem: 'Apreviously healthy 15-year-old boy is brought to the emergency department because of a 3-hour history of severe abdominal pain, nausea, and vomiting. He was kicked in the abdomen while competing in a karate tournament. He initially reported only mild pain but now rates it as an 8 on a 10-point scale. Abdominal examination shows diffuse tenderness to palpation that is most severe in the epigastric region.',
+    stem: 'A previously healthy 15-year-old boy is brought to the emergency department because of a 3-hour history of severe abdominal pain, nausea, and vomiting. He was kicked in the abdomen while competing in a karate tournament. He initially reported only mild pain but now rates it as an 8 on a 10-point scale. Abdominal examination shows diffuse tenderness to palpation that is most severe in the epigastric region.',
     ask: 'Which of the following is the most likely diagnosis?',
     options: [
       {
@@ -92,7 +92,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-3',
     topic: 'Obstetrics',
-    stem: 'A 27-year-old woman, gravida 2, para 2, delivers a healthy 3345-g (7-lb 6-oz) newborn by cesarean delivery because of arrest of descent. Thirty-six hours later, she has chills, loss of appetite, and foul-smelling lochia. Temperature is 38.4°C (101.1°F), pulse is 112/min, respirations are 20/min, and blood pressure is 90/60 mm Hg. Examination shows a clean, dry incision without erythema. There is no breast tenderness or erythema. The lungs are clear to auscultation. There is no costovertebral angle tenderness. The uterine fundus is tender to palpation. Leukocyte count is 14,000/mm². Urinalysis shows no abnormalities.',
+    stem: 'A 27-year-old woman, gravida 2, para 2, delivers a healthy 3345-g (7-lb 6-oz) newborn by cesarean delivery because of arrest of descent. Thirty-six hours later, she has chills, loss of appetite, and foul-smelling lochia. Temperature is 38.4°C (101.1°F), pulse is 112/min, respirations are 20/min, and blood pressure is 90/60 mm Hg. Examination shows a clean, dry incision without erythema. There is no breast tenderness or erythema. The lungs are clear to auscultation. There is no costovertebral angle tenderness. The uterine fundus is tender to palpation. Leukocyte count is 14,000/mm³. Urinalysis shows no abnormalities.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -296,7 +296,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-8',
     topic: 'Hematology / Vascular',
-    stem: 'Apreviously healthy 22-year-old woman comes to the physician 12 hours after the onset of swelling of her left arm. She lifts weights five times weekly and has been focusing on strengthening her upper body during the past 2 weeks. Examination shows prominent superficial veins over the anterior left shoulder and chest. The left upper extremity is edematous from the shoulder to the hand. There is a bluish discoloration of the left forearm and hand. Muscle strength and sensation are intact in all extremities.',
+    stem: 'A previously healthy 22-year-old woman comes to the physician 12 hours after the onset of swelling of her left arm. She lifts weights five times weekly and has been focusing on strengthening her upper body during the past 2 weeks. Examination shows prominent superficial veins over the anterior left shoulder and chest. The left upper extremity is edematous from the shoulder to the hand. There is a bluish discoloration of the left forearm and hand. Muscle strength and sensation are intact in all extremities.',
     ask: 'Which of the following is the most likely cause of the edema?',
     options: [
       {
@@ -336,7 +336,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-9',
     topic: 'Pediatrics / Infectious Disease',
-    stem: 'Apreviously healthy 4-year-old girl is brought to the physician because of a 3-day history of noisy breathing, runny nose, and cough. Her mother says the patient has had decreased oral intake during the past 4 hours with increasingly severe cough and noisy breathing. She has not had drooling or change in the pitch or intensity of her cry. She does not appear to be cyanotic. Her temperature is 40°C (104°F), pulse is 150/min, respirations are 20/min, and blood pressure is 90/55 mm Hg. She can fully open her mouth. The uvula is midline, and the tonsils are mildly erythematous, symmetric, and moderately enlarged bilaterally. Examination shows intercostal and suprasternal retractions, inspiratory stridor, and nasal flaring. There are no crackles or expiratory wheezing. A chest x-ray shows a "shaggy" tracheal air column and peribronchial cuffing with no parenchymal densities; there is no cardiomegaly. Her symptoms show no improvement after two administrations of nebulized racemic epinephrine or with sitting upright.',
+    stem: 'A previously healthy 4-year-old girl is brought to the physician because of a 3-day history of noisy breathing, runny nose, and cough. Her mother says the patient has had decreased oral intake during the past 4 hours with increasingly severe cough and noisy breathing. She has not had drooling or change in the pitch or intensity of her cry. She does not appear to be cyanotic. Her temperature is 40°C (104°F), pulse is 150/min, respirations are 20/min, and blood pressure is 90/55 mm Hg. She can fully open her mouth. The uvula is midline, and the tonsils are mildly erythematous, symmetric, and moderately enlarged bilaterally. Examination shows intercostal and suprasternal retractions, inspiratory stridor, and nasal flaring. There are no crackles or expiratory wheezing. A chest x-ray shows a "shaggy" tracheal air column and peribronchial cuffing with no parenchymal densities; there is no cardiomegaly. Her symptoms show no improvement after two administrations of nebulized racemic epinephrine or with sitting upright.',
     ask: 'Which of the following is the most likely diagnosis?',
     options: [
       {
@@ -459,7 +459,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-12',
     topic: 'Gastroenterology / Infectious Disease',
-    stem: 'Apreviously healthy 27-year-old man comes to the physician because of nausea and vomiting for the past 36 hours. His temperature is 38°C (100.4°F). Examination shows scleral icterus and jaundice. There is tenderness to palpation of the right upper quadrant of the abdomen.',
+    stem: 'A previously healthy 27-year-old man comes to the physician because of nausea and vomiting for the past 36 hours. His temperature is 38°C (100.4°F). Examination shows scleral icterus and jaundice. There is tenderness to palpation of the right upper quadrant of the abdomen.',
     labs: [
       ['Hemoglobin', '14.2 g/dL', 0],
       ['Leukocyte count', '5800/mm³', 0],
@@ -563,7 +563,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-14',
     topic: 'Ethics',
-    stem: 'A 21-year-old man comes to the office for a routine examination. He was diagnosed with type 2 diabetes mellitus 2 years ago. His most recent hemoglobin A,, 1 month ago was 9%. His medications are metformin and glipizide. He says he does not check his blood glucose concentration regularly because "I just want to be like everyone else." He is 165 cm (5 ft 5 in) tall and weighs 77 kg (170 lb); BMI is 28 kg/m². Vital signs are within normal limits. Examination shows no other abnormalities.',
+    stem: 'A 21-year-old man comes to the office for a routine examination. He was diagnosed with type 2 diabetes mellitus 2 years ago. His most recent hemoglobin A1c 1 month ago was 9%. His medications are metformin and glipizide. He says he does not check his blood glucose concentration regularly because "I just want to be like everyone else." He is 165 cm (5 ft 5 in) tall and weighs 77 kg (170 lb); BMI is 28 kg/m². Vital signs are within normal limits. Examination shows no other abnormalities.',
     ask: 'In addition to expressing empathy, which of the following is the most appropriate physician approach to encourage better management of this patient\'s condition?',
     options: [
       {
@@ -684,7 +684,7 @@ export const NBME13_BLOCK3 = [
     labs: [
       ['Hemoglobin', '13.5 g/dL', 0],
       ['Serum', '', 0],
-      ['Ca2*', '11.7 mg/dL', 1],
+      ['Ca²⁺', '11.7 mg/dL', 1],
       ['Urea nitrogen', '25 mg/dL', 1],
       ['Creatinine', '1.5 mg/dL', 1],
       ['Parathyroid hormone, intact', '425 pg/mL (N=10-60)', 1],
@@ -825,10 +825,10 @@ export const NBME13_BLOCK3 = [
       ['Hematocrit', '36%', 0],
       ['Leukocyte count', '22,000/mm³', 0],
       ['Serum', '', 0],
-      ['Na+', '125 mEq/L', 1],
+      ['Na⁺', '125 mEq/L', 1],
       ['K⁺', '5 mEq/L', 1],
       ['Cl⁻', '93 mEq/L', 1],
-      ['HCO₃⁻"', '22 mEq/L', 1],
+      ['HCO₃⁻', '22 mEq/L', 1],
       ['Urea nitrogen', '35 mg/dL', 1],
       ['Glucose', '75 mg/dL', 1],
       ['Creatinine', '1.5 mg/dL', 1],
@@ -871,7 +871,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-21',
     topic: 'Hematology / Oncology',
-    stem: 'A 22-year-old male college student comes to the clinic because of a 3-month history of fatigue, persistent cough, chronic malaise, occasional night sweats, and a 7-kg (15-lb) weight loss despite no change in appetite. He says he has felt stressed at school and that his grades have been declining. He had infectious mononucleosis 5 years ago. He takes no medications. He appears tired. He is 178 cm (5 ft 10 in) tall and weighs 67 kg (148 lb); BMI is 21 kg/m². Pulse is 98/min and regular, respirations are 24/min, and blood pressure is 110/60 mm Hg. Cardiopulmonary examination discloses wheezing at both bases and distant heart sounds. Abdomen is soft with no tenderness; liver edge is palpated 2 cm below the right costal margin. Large, matted lymph nodes are palpated bilaterally in the supraclavicular area, axilla, and groin. Examination of a biopsy specimen of a superficial inguinal lymph node confirms the presence of Reed- Sternberg cells.',
+    stem: 'A 22-year-old male college student comes to the clinic because of a 3-month history of fatigue, persistent cough, chronic malaise, occasional night sweats, and a 7-kg (15-lb) weight loss despite no change in appetite. He says he has felt stressed at school and that his grades have been declining. He had infectious mononucleosis 5 years ago. He takes no medications. He appears tired. He is 178 cm (5 ft 10 in) tall and weighs 67 kg (148 lb); BMI is 21 kg/m². Pulse is 98/min and regular, respirations are 24/min, and blood pressure is 110/60 mm Hg. Cardiopulmonary examination discloses wheezing at both bases and distant heart sounds. Abdomen is soft with no tenderness; liver edge is palpated 2 cm below the right costal margin. Large, matted lymph nodes are palpated bilaterally in the supraclavicular area, axilla, and groin. Examination of a biopsy specimen of a superficial inguinal lymph node confirms the presence of Reed-Sternberg cells.',
     ask: 'Which of the following is the most appropriate next step in evaluation?',
     options: [
       {
@@ -909,7 +909,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-22',
     topic: 'Cardiology',
-    stem: 'A 67-year-old man comes to the emergency department 20 minutes after the sudden onset of substernal chest pain. He has not had shortness of breath. He has hypertension and hyperlipidemia. His medications are enalapril and simvastatin. On arrival, he appears pale and anxious. His pulse is 104/min, respirations are 16/min, and blood pressure is 88/64 mm Hg. Central venous pressure is estimated to be 6 cm H₂O (N=5-8). The point of maximal impulse is laterally displaced. The lungs are clear to auscultation. With the patient in the supine position, a grade 2/6 holosystolic murmur is heard best at the apex and radiates to the axilla. S1 and S2 are normal. The remainder of the examination shows no abnormalities. Serum studies show an increased troponin T concentration. An ECG shows ST-segment elevation in leads II, Ill, and aVF and in leads V4, to Vez.',
+    stem: 'A 67-year-old man comes to the emergency department 20 minutes after the sudden onset of substernal chest pain. He has not had shortness of breath. He has hypertension and hyperlipidemia. His medications are enalapril and simvastatin. On arrival, he appears pale and anxious. His pulse is 104/min, respirations are 16/min, and blood pressure is 88/64 mm Hg. Central venous pressure is estimated to be 6 cm H₂O (N=5-8). The point of maximal impulse is laterally displaced. The lungs are clear to auscultation. With the patient in the supine position, a grade 2/6 holosystolic murmur is heard best at the apex and radiates to the axilla. S1 and S2 are normal. The remainder of the examination shows no abnormalities. Serum studies show an increased troponin T concentration. An ECG shows ST-segment elevation in leads II, III, and aVF and in leads V4 to V6.',
     ask: 'Which of the following is the most appropriate initial step in management?',
     options: [
       {
@@ -935,12 +935,12 @@ export const NBME13_BLOCK3 = [
     ],
     answer: 3,
     explain: [
-      'This patient with substernal chest pain, increased troponin, and ST-segment elevation in leads II, Ill, and aVF and in leads V4p to Ver has a presentation consistent with an inferior ST-elevation myocardial infarction (STEMI) with associated right ventricular infarction.',
+      'This patient with substernal chest pain, increased troponin, and ST-segment elevation in leads II, III, and aVF and in leads V4R to V6R has a presentation consistent with an inferior ST-elevation myocardial infarction (STEMI) with associated right ventricular infarction.',
       'Acute coronary syndrome (ACS) encompasses a spectrum of disease, including unstable angina, non-ST-elevation myocardial infarction (NSTEMI), and STEMI.',
       'ACS classically presents with acute-onset chest pain, often radiating to the neck, jaw, or arm, along with shortness of breath, nausea, and light-headedness.',
       'Risk factors include a history of smoking, diabetes mellitus, hypertension, hyperlipidemia, and obesity.',
       'Diagnosis is made using clinical history, analysis of cardiac biomarkers (will be increased in both STEMI and NSTEMI, but normal in unstable angina) and an ECG that may show ST-segment elevation or depression, inverted T-waves, or Q-waves in a particular vascular distribution of the heart.',
-      'This patient has an inferior myocardial infarction evidenced by the ST-segment elevation in leads II, III, and aVF, and right ventricular infarction as evidenced by the ST elevation in V4p to Ver.',
+      'This patient has an inferior myocardial infarction evidenced by the ST-segment elevation in leads II, III, and aVF, and right ventricular infarction as evidenced by the ST elevation in V4R to V6R.',
       'Patients with right ventricular infarcts often present in cardiogenic shock resulting from the acute dysfunction of the right ventricle.',
       'These patients are preload-dependent and should be given intravenous crystalloids (eg, saline) as a part of their initial stabilization.',
       'Treatment of patients with STEMI requires the administration of antiplatelet agents (eg, aspirin, clopidogrel), anticoagulants (eg, heparin), pain medications, and ultimately coronary revascularization.',
@@ -951,7 +951,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-23',
     topic: 'Obstetrics / Hematology',
-    stem: 'A 22-year-old woman, gravida 2, para 0, aborta 1, at 9 weeks\' gestation comes to the physician because of mild vaginal bleeding for 2 days. Her first pregnancy ended in spontaneous abortion at 6 weeks\' gestation. She received Rh₀(D) immune globulin at that time. Three years ago, she underwent multiple operative repairs of injuries sustained in a motor vehicle collision and received transfusion of packed red blood cells perioperatively. She has no other history of serious illness. Her only medication is a prenatal vitamin. Examination shows a uterus consistent in size with a 9-week gestation. There is scant blood coming from the closed cervical os. Transvaginal ultrasonography shows a viable singleton intrauterine pregnancy. Routine prenatal laboratory studies are performed and Rh₀(D) immune globulin is administered. Her blood group is B12 Rh-negative. She is positive for the Kell antibody with a titer of 1:16.',
+    stem: 'A 22-year-old woman, gravida 2, para 0, aborta 1, at 9 weeks\' gestation comes to the physician because of mild vaginal bleeding for 2 days. Her first pregnancy ended in spontaneous abortion at 6 weeks\' gestation. She received Rh₀(D) immune globulin at that time. Three years ago, she underwent multiple operative repairs of injuries sustained in a motor vehicle collision and received transfusion of packed red blood cells perioperatively. She has no other history of serious illness. Her only medication is a prenatal vitamin. Examination shows a uterus consistent in size with a 9-week gestation. There is scant blood coming from the closed cervical os. Transvaginal ultrasonography shows a viable singleton intrauterine pregnancy. Routine prenatal laboratory studies are performed and Rh₀(D) immune globulin is administered. Her blood group is B, Rh-negative. She is positive for the Kell antibody with a titer of 1:16.',
     ask: 'Which of the following is the strongest predisposing risk factor for isoimmunization to the Kell erythrocyte antibody in this patient?',
     options: [
       {
@@ -1583,7 +1583,7 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-37',
     topic: 'Biostatistics',
-    stem: 'Arandomized study is conducted to compare the efficacy of an experimental operative procedure with that of conventional nonoperative treatment in patients with knee injuries. A total of 1000 patients are enrolled. Five hundred patients are assigned by a chance process to undergo the operative procedure and 400 undergo the procedure. Five hundred patients are assigned by a chance process to the conventional treatment and 50 undergo the procedure. All patients are observed for 5 years. Analysis of patient outcomes is conducted based on the treatment received by the patients.',
+    stem: 'A randomized study is conducted to compare the efficacy of an experimental operative procedure with that of conventional nonoperative treatment in patients with knee injuries. A total of 1000 patients are enrolled. Five hundred patients are assigned by a chance process to undergo the operative procedure and 400 undergo the procedure. Five hundred patients are assigned by a chance process to the conventional treatment and 50 undergo the procedure. All patients are observed for 5 years. Analysis of patient outcomes is conducted based on the treatment received by the patients.',
     ask: 'Which of the following features of this study is of greatest potential concern?',
     options: [
       {
@@ -1702,12 +1702,12 @@ export const NBME13_BLOCK3 = [
   {
     id: '13-3-40',
     topic: 'Gastroenterology / Surgery',
-    stem: 'Apreviously healthy 62-year-old woman comes to the emergency department because of a 2-day history of nausea and increasingly severe abdominal pain. She vomited once 6 hours ago but has not had constipation or diarrhea. She had a partial gastrectomy for peptic ulcer disease 20 years ago. Current medications are a multivitamin, calcium and iron supplements, and occasional intramuscular injections of vitamin B12 (cyanocobalamin). Physical examination shows abdominal distention and diffuse tenderness. Laboratory studies show:',
+    stem: 'A previously healthy 62-year-old woman comes to the emergency department because of a 2-day history of nausea and increasingly severe abdominal pain. She vomited once 6 hours ago but has not had constipation or diarrhea. She had a partial gastrectomy for peptic ulcer disease 20 years ago. Current medications are a multivitamin, calcium and iron supplements, and occasional intramuscular injections of vitamin B12 (cyanocobalamin). Physical examination shows abdominal distention and diffuse tenderness. Laboratory studies show:',
     labs: [
       ['Hemoglobin', '14.1 g/dL', 0],
       ['Hematocrit', '43%', 0],
       ['Serum', '', 0],
-      ['Na+', '135 mEq/L', 1],
+      ['Na⁺', '135 mEq/L', 1],
       ['K⁺', '3.6 mEq/L', 1],
       ['Cl⁻', '99 mEq/L', 1],
       ['HCO₃⁻', '24 mEq/L', 1],

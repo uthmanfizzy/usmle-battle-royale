@@ -262,7 +262,7 @@ export const NBME13_BLOCK1 = [
     id: '13-1-7',
     topic: 'Endocrinology',
     stem: 'A 19-year-old college student is brought to the emergency department by her roommates because of increasing confusion during the past 24 hours. She also has had decreased appetite for 2 days. On arrival, she is difficult to arouse. Her temperature is 38.9°C (102°F), and respirations are 28/min and deep. Her pulse is 124/min, and blood pressure is 80/42 mm Hg while sitting; her pulse is 100/min, and blood pressure is 110/50 mm Hg while supine. The lungs are clear to auscultation. Abdominal examination shows mild diffuse tenderness to palpation.',
-    ask: 'Serum studies show: Nat 130 mEq/L K+ 5.2 mEq/L Cl- 98 mEq/L HCO₃⁻" 7 mEq/L Glucose 700 mg/dL Arterial blood gas analysis on room air shows: pH 7.16 PCO₂ 20 mm Hg PO₂ 108 mm Hg This patient most likely has which of the following primary acid-base disorders?',
+    ask: 'Serum studies show: Na⁺ 130 mEq/L K⁺ 5.2 mEq/L Cl⁻ 98 mEq/L HCO₃⁻ 7 mEq/L Glucose 700 mg/dL Arterial blood gas analysis on room air shows: pH 7.16 PCO₂ 20 mm Hg PO₂ 108 mm Hg This patient most likely has which of the following primary acid-base disorders?',
     options: [
       {
         t: 'Metabolic acidosis',
@@ -530,7 +530,7 @@ export const NBME13_BLOCK1 = [
     labs: [
       ['RBC', '50-100/hpf', 0],
       ['WBC', '0-1/hpf', 0],
-      ['Epithelial cells', '3—5/hpf', 0],
+      ['Epithelial cells', '3–5/hpf', 0],
       ['Bacteria', 'none', 0],
     ],
     ask: 'Which of the following is the most appropriate next step in management?',
@@ -576,7 +576,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-14',
     topic: 'Hematology / Pulmonology',
-    stem: 'A 24-year-old man is being evaluated in the hospital because of increasing oxygen requirements. He was admitted earlier today because of an isolated comminuted pelvic fracture he sustained when he was pinned between a forklift and a wall while working at a warehouse. On admission, he received 6 units of packed red blood cells, 6 units of fresh frozen plasma, and 5 units of platelets for resuscitation. He underwent external pelvic fixation with right lower extremity fasciotomies for treatment of compartment syndrome. He was extubated at the completion of the operation. Medical history is unremarkable, and he takes no routine medications. Six hours later, temperature is 37.5°C (99.5°F), pulse is 120/min, respirations are 22/min, and blood pressure is 105/65 mm Hg. Pulse oximetry on an Fio, of 1.0 via non-rebreather mask shows an oxygen saturation of 80%. Physical examination discloses tachypnea. Breath sounds are coarse bilaterally. The patient is intubated and mechanically ventilated. Arterial blood gas analysis on an Fio, of 1.0 discloses a Pao, of 60 mm Hg. Chest x-ray shows bilateral patchy infiltrates.',
+    stem: 'A 24-year-old man is being evaluated in the hospital because of increasing oxygen requirements. He was admitted earlier today because of an isolated comminuted pelvic fracture he sustained when he was pinned between a forklift and a wall while working at a warehouse. On admission, he received 6 units of packed red blood cells, 6 units of fresh frozen plasma, and 5 units of platelets for resuscitation. He underwent external pelvic fixation with right lower extremity fasciotomies for treatment of compartment syndrome. He was extubated at the completion of the operation. Medical history is unremarkable, and he takes no routine medications. Six hours later, temperature is 37.5°C (99.5°F), pulse is 120/min, respirations are 22/min, and blood pressure is 105/65 mm Hg. Pulse oximetry on an FiO₂ of 1.0 via non-rebreather mask shows an oxygen saturation of 80%. Physical examination discloses tachypnea. Breath sounds are coarse bilaterally. The patient is intubated and mechanically ventilated. Arterial blood gas analysis on an FiO₂ of 1.0 discloses a PaO₂ of 60 mm Hg. Chest x-ray shows bilateral patchy infiltrates.',
     ask: 'Which of the following is the most likely cause of this patient\'s respiratory failure?',
     options: [
       {
@@ -722,7 +722,7 @@ export const NBME13_BLOCK1 = [
       },
       {
         t: 'Serum free triiodothyronine (FT) concentration',
-        why: 'Measurement of serum free triiodothyronine (FT3) concentration is an appropriate test in the assessment of a patient with signs and symptoms of hyperthyroidism or hypothyroidism.\nThyroxine (T,) is the primary hormone produced by the thyroid gland and is converted to the more active triiodothyronine (T3) in peripheral tissues.\nIn this patient, who is receiving levothyroxine supplementation—a synthetic T4 analog— measurement of serum free thyroxine (FT4) concentration is most appropriate.',
+        why: 'Measurement of serum free triiodothyronine (FT3) concentration is an appropriate test in the assessment of a patient with signs and symptoms of hyperthyroidism or hypothyroidism.\nThyroxine (T4) is the primary hormone produced by the thyroid gland and is converted to the more active triiodothyronine (T3) in peripheral tissues.\nIn this patient, who is receiving levothyroxine supplementation—a synthetic T4 analog— measurement of serum free thyroxine (FT4) concentration is most appropriate.',
       },
       {
         t: 'Serum thyroid-stimulating hormone concentration',
@@ -751,7 +751,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-18',
     topic: 'Psychiatry / Substance Use',
-    stem: 'A 64-year-old man comes to the office to request help for alcohol use disorder. He says he has tried to stop drinking alcohol on his own on a few occasions but has relapsed within several days each time. He has never had delirium tremens or other severe withdrawal symptoms. He has not consumed alcohol during the past 7 days. He reports no substantial symptoms of alcohol withdrawal at this time. He has severe degenerative spine disease, for which he is on long-term disability leave. He has been taking prescribed hydrocodone and acetaminophen for 11 years. He does not smoke cigarettes. He has been drinking six 12-0z beers daily for 9 years. He is divorced and lives alone. Vital signs are within normal limits. Examination shows decreased movement in the low back secondary to pain. No other abnormalities are noted.',
+    stem: 'A 64-year-old man comes to the office to request help for alcohol use disorder. He says he has tried to stop drinking alcohol on his own on a few occasions but has relapsed within several days each time. He has never had delirium tremens or other severe withdrawal symptoms. He has not consumed alcohol during the past 7 days. He reports no substantial symptoms of alcohol withdrawal at this time. He has severe degenerative spine disease, for which he is on long-term disability leave. He has been taking prescribed hydrocodone and acetaminophen for 11 years. He does not smoke cigarettes. He has been drinking six 12-oz beers daily for 9 years. He is divorced and lives alone. Vital signs are within normal limits. Examination shows decreased movement in the low back secondary to pain. No other abnormalities are noted.',
     ask: 'Which of the following is the most appropriate pharmacotherapy for this patient\'s alcohol use disorder?',
     options: [
       {
@@ -1451,7 +1451,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-34',
     topic: 'Biostatistics',
-    stem: 'Apediatric clinic implements a screening test for determining alcohol use in adolescent patients. The screening test has an 85% sensitivity and 95% specificity. A 15-year-old boy has a positive result prior to being examined by the physician. The prevalence of alcohol use in the adolescent patients in this clinic is 10%.',
+    stem: 'A pediatric clinic implements a screening test for determining alcohol use in adolescent patients. The screening test has an 85% sensitivity and 95% specificity. A 15-year-old boy has a positive result prior to being examined by the physician. The prevalence of alcohol use in the adolescent patients in this clinic is 10%.',
     ask: 'Which of the following best explains how the positive result on the screening test affects the probability that this patient consumes alcohol?',
     options: [
       {
@@ -1496,7 +1496,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-35',
     topic: 'Dermatology',
-    stem: 'A 27-year-old woman comes to the emergency department because of "boils" on her groin and in her armpits. She has had one previous episode during pregnancy 2 years ago requiring incision and drainage. Examination shows an inflamed, tender, foul-smelling nodule in the left axilla with seropurulent drainage and erythematous papules in the inguinal-femoral region. A 2- week course of broad-spectrum antibiotics is started, and the axillary abscess is drained.',
+    stem: 'A 27-year-old woman comes to the emergency department because of "boils" on her groin and in her armpits. She has had one previous episode during pregnancy 2 years ago requiring incision and drainage. Examination shows an inflamed, tender, foul-smelling nodule in the left axilla with seropurulent drainage and erythematous papules in the inguinal-femoral region. A 2-week course of broad-spectrum antibiotics is started, and the axillary abscess is drained.',
     ask: 'Which of the following is the most likely natural course of this disease?',
     options: [
       {
@@ -1586,7 +1586,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-37',
     topic: 'Biostatistics',
-    stem: 'Astudy is conducted to evaluate the effectiveness of testing stool for occult blood. One thousand men between the ages of 45 and 60 years who come to the physician for a routine health maintenance examination are enrolled in the study. Results show that 70 of 100 patients with colon cancer have a positive test of the stool for occult blood, and 720 of 900 patients without colon cancer have a negative test of the stool for occult blood.',
+    stem: 'A study is conducted to evaluate the effectiveness of testing stool for occult blood. One thousand men between the ages of 45 and 60 years who come to the physician for a routine health maintenance examination are enrolled in the study. Results show that 70 of 100 patients with colon cancer have a positive test of the stool for occult blood, and 720 of 900 patients without colon cancer have a negative test of the stool for occult blood.',
     ask: 'Which of the following is the most accurate conclusion regarding this study?',
     options: [
       {
@@ -1670,7 +1670,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-39',
     topic: 'Pulmonology / Infectious Disease',
-    stem: 'Apreviously healthy 22-year-old man comes to the physician because of a 1-week history of a severe, frequent, nonproductive cough. His temperature is 37.7°C (99.8°F), pulse is 104/min, respirations are 20/min, and blood pressure is 118/72 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 95%. Mild diffuse crackles are heard. The remainder of the examination shows no abnormalities. A chest x-ray shows diffuse bilateral interstitial infiltrates.',
+    stem: 'A previously healthy 22-year-old man comes to the physician because of a 1-week history of a severe, frequent, nonproductive cough. His temperature is 37.7°C (99.8°F), pulse is 104/min, respirations are 20/min, and blood pressure is 118/72 mm Hg. Pulse oximetry on room air shows an oxygen saturation of 95%. Mild diffuse crackles are heard. The remainder of the examination shows no abnormalities. A chest x-ray shows diffuse bilateral interstitial infiltrates.',
     ask: 'Which of the following is the most likely causal organism?',
     options: [
       {
@@ -1981,9 +1981,9 @@ export const NBME13_BLOCK1 = [
       ['Serum', '', 0],
       ['Na⁺', '138 mEq/L', 1],
       ['K⁺', '6 mEq/L', 1],
-      ['Ccl-', '98 mEq/L', 1],
+      ['Cl⁻', '98 mEq/L', 1],
       ['HCO₃⁻', '20 mEq/L', 1],
-      ['Ca2*', '8 mg/dL', 1],
+      ['Ca²⁺', '8 mg/dL', 1],
       ['Creatinine', '2 mg/dL', 1],
       ['Creatine kinase', '20,000 U/L', 1],
       ['Phosphorus', '4.0 mg/dL', 1],
@@ -2034,7 +2034,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-47',
     topic: 'Nephrology / Oncology',
-    stem: 'A 67-year-old man is brought to the emergency department because of a 2-day history of confusion. His wife says he is forgetful and disoriented to time and place. He has small cell carcinoma of the lung, type 2 diabetes mellitus, and hypertension. His medications are lisinopril and metformin. He smoked one and one-half packs of cigarettes daily for 45 years but quit 5 years ago. He drinks six to seven 12-0z beers weekly. On arrival, he has a generalized tonic-clonic seizure. He is unarousable. His blood pressure is 136/76 mm Hg; other vital signs are within normal limits. Examination shows normal skin turgor; there is no edema. Neurologic examination shows no focal findings. Laboratory studies show:',
+    stem: 'A 67-year-old man is brought to the emergency department because of a 2-day history of confusion. His wife says he is forgetful and disoriented to time and place. He has small cell carcinoma of the lung, type 2 diabetes mellitus, and hypertension. His medications are lisinopril and metformin. He smoked one and one-half packs of cigarettes daily for 45 years but quit 5 years ago. He drinks six to seven 12-oz beers weekly. On arrival, he has a generalized tonic-clonic seizure. He is unarousable. His blood pressure is 136/76 mm Hg; other vital signs are within normal limits. Examination shows normal skin turgor; there is no edema. Neurologic examination shows no focal findings. Laboratory studies show:',
     labs: [
       ['Serum', '', 0],
       ['Na⁺', '110 mEq/L', 1],
@@ -2181,7 +2181,7 @@ export const NBME13_BLOCK1 = [
   {
     id: '13-1-50',
     topic: 'Obstetrics / Neonatology',
-    stem: 'A 1000-g (2-lb 3-0z) newborn has no spontaneous breathing following delivery at 34 weeks\' gestation. He is intubated and mechanically ventilated, and he is admitted to the neonatal intensive care unit. Pregnancy was complicated by marked oligohydramnios. His temperature is 36.5°C (97.7°F), and pulse is 160/min. Examination shows flat facies. Breath sounds are decreased. Heart sounds are normal. There are no abdominal masses.',
+    stem: 'A 1000-g (2-lb 3-oz) newborn has no spontaneous breathing following delivery at 34 weeks\' gestation. He is intubated and mechanically ventilated, and he is admitted to the neonatal intensive care unit. Pregnancy was complicated by marked oligohydramnios. His temperature is 36.5°C (97.7°F), and pulse is 160/min. Examination shows flat facies. Breath sounds are decreased. Heart sounds are normal. There are no abdominal masses.',
     ask: 'Which of the following is the most likely cause of these findings?',
     options: [
       {

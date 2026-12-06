@@ -11,7 +11,7 @@ export const NBME13_BLOCK2 = [
     labs: [
       ['Hemoglobin', '18 g/dL', 0],
       ['Hematocrit', '56%', 0],
-      ['Mean corpuscular volume', '110 um?', 0],
+      ['Mean corpuscular volume', '110 µm³', 0],
       ['Leukocyte count', '12,000/mm³', 0],
       ['Platelet count', '550,000/mm³', 0],
       ['Serum creatinine', '1 mg/dL', 0],
@@ -59,7 +59,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-2',
     topic: 'Hematology / Pediatrics',
-    stem: 'A 15-year-old boy is brought to the emergency department 1 hour after the onset of severe abdominal pain. During the past 2 months, he has had several 30- minute episodes of mild abdominal pain after eating fatty foods. There is a family history of anemia. On arrival, the pain is resolving. His temperature is 37°C (98.6°F), pulse is 90/min, and blood pressure is 120/70 mm Hg. The spleen tip is palpated 2 cm below the left costal margin. Laboratory studies show:',
+    stem: 'A 15-year-old boy is brought to the emergency department 1 hour after the onset of severe abdominal pain. During the past 2 months, he has had several 30-minute episodes of mild abdominal pain after eating fatty foods. There is a family history of anemia. On arrival, the pain is resolving. His temperature is 37°C (98.6°F), pulse is 90/min, and blood pressure is 120/70 mm Hg. The spleen tip is palpated 2 cm below the left costal margin. Laboratory studies show:',
     labs: [
       ['Hemoglobin', '10.2 g/dL', 0],
       ['Leukocyte count', '11,000/mm³', 0],
@@ -286,7 +286,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-7',
     topic: 'Ethics / Geriatrics',
-    stem: 'An 80-year-old woman with hypertension and dementia, Alzheimer type, is brought to the emergency department by paramedics from the nursing care facility where she resides because of a 1-day history of vaginal bleeding. The patient is nonverbal. The staff member who accompanied the patient reports the patient fell 2 nights ago while moving from the shower chair to the bathtub. The bleeding was noted today while a nurse\'s aide changed the patient\'s absorbent pad this morning. Her medications are donepezil, amlodipine, and aspirin. She is 163 cm (5 ft 4 in) tall and weighs 48 kg (105 lb); BMI is 18 kg/m². Vital signs and oxygen saturation are within normal limits. Examination shows ecchymoses over the upper extremities and thighs; the ecchymoses are more severe on the right thigh than the left. Genitourinary examination shows ecchymoses over the labia majora and torn labia minora at the 7 o\'clock position with minimal bleeding. Her hemoglobin concentration is 12 g/dL and platelet count is 150,000/mm³%.',
+    stem: 'An 80-year-old woman with hypertension and dementia, Alzheimer type, is brought to the emergency department by paramedics from the nursing care facility where she resides because of a 1-day history of vaginal bleeding. The patient is nonverbal. The staff member who accompanied the patient reports the patient fell 2 nights ago while moving from the shower chair to the bathtub. The bleeding was noted today while a nurse\'s aide changed the patient\'s absorbent pad this morning. Her medications are donepezil, amlodipine, and aspirin. She is 163 cm (5 ft 4 in) tall and weighs 48 kg (105 lb); BMI is 18 kg/m². Vital signs and oxygen saturation are within normal limits. Examination shows ecchymoses over the upper extremities and thighs; the ecchymoses are more severe on the right thigh than the left. Genitourinary examination shows ecchymoses over the labia majora and torn labia minora at the 7 o\'clock position with minimal bleeding. Her hemoglobin concentration is 12 g/dL and platelet count is 150,000/mm³.',
     ask: 'Which of the following is the most likely explanation for these findings?',
     options: [
       {
@@ -702,7 +702,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-17',
     topic: 'Endocrinology',
-    stem: 'A 25-year-old woman comes to the physician because of a 3-day history of low-grade fever, sore throat, generalized muscle aches, and fatigue. She also has had moderate neck pain radiating to her jaw and ears during this period. She has no history of serious illness and takes no medications. She is alert and in no distress. Her temperature is 38.2°C (100.8°F), pulse is 110/min, respirations are 16/min, and blood pressure is 120/80 mm Hg. The thyroid gland is diffusely tender and slightly enlarged. Examination of the head, ears, eyes, nose, and oropharynx shows no abnormalities. Serum studies show a thyroid-stimulating hormone concentration of 0.5 wU/mL and a thyroxine (T,) concentration of 16 g/dL. A \'3\'l thyroid scan shows decreased uptake.',
+    stem: 'A 25-year-old woman comes to the physician because of a 3-day history of low-grade fever, sore throat, generalized muscle aches, and fatigue. She also has had moderate neck pain radiating to her jaw and ears during this period. She has no history of serious illness and takes no medications. She is alert and in no distress. Her temperature is 38.2°C (100.8°F), pulse is 110/min, respirations are 16/min, and blood pressure is 120/80 mm Hg. The thyroid gland is diffusely tender and slightly enlarged. Examination of the head, ears, eyes, nose, and oropharynx shows no abnormalities. Serum studies show a thyroid-stimulating hormone concentration of 0.5 µU/mL and a thyroxine (T4) concentration of 16 µg/dL. A ¹³¹I thyroid scan shows decreased uptake.',
     ask: 'Which of the following is the most appropriate next step in management?',
     options: [
       {
@@ -745,7 +745,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-18',
     topic: 'Pediatrics / Infectious Disease',
-    stem: 'Apreviously healthy 4-month-old girl is brought to the emergency department because of a 2-day history of fever. She has been feeding poorly and has vomited four times during the past 24 hours. She has not had diarrhea. Immunizations were up-to-date at the age of 2 months. On arrival, she appears somnolent and is irritable. She is at the 50th percentile for length and head circumference and the 25th percentile for weight. Her temperature is 39.6°C (103.3°F), pulse is 180/min, and respirations are 42/min. Examination shows a full anterior fontanel. The remainder of the examination shows no abnormalities. A lumbar puncture is performed. A Gram stain of the cerebrospinal fluid is shown.',
+    stem: 'A previously healthy 4-month-old girl is brought to the emergency department because of a 2-day history of fever. She has been feeding poorly and has vomited four times during the past 24 hours. She has not had diarrhea. Immunizations were up-to-date at the age of 2 months. On arrival, she appears somnolent and is irritable. She is at the 50th percentile for length and head circumference and the 25th percentile for weight. Her temperature is 39.6°C (103.3°F), pulse is 180/min, and respirations are 42/min. Examination shows a full anterior fontanel. The remainder of the examination shows no abnormalities. A lumbar puncture is performed. A Gram stain of the cerebrospinal fluid is shown.',
     image: {
       src: '/nbme/13/s2q18.jpg',
       alt: 'Gram stain of the cerebrospinal fluid',
@@ -795,7 +795,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-19',
     topic: 'Pulmonology',
-    stem: 'A 63-year-old man who has chronic obstructive pulmonary disease (COPD) returns to the office for a follow-up visit. His COPD has progressed during the past 3 years. He smoked cigarettes for 48 years but quit 1 year ago; he continues to have chronic cough, dyspnea on exertion, and episodes of wheezing. He says he often sleeps in his recliner so that his snoring and coughing will not bother his wife. Current medications include inhaled albuterol, budesonide, and ipratropium for the past 2 months. He received a pneumococcal polysaccharide vaccine, 23-valent, 2 years ago. He is a retired postal worker and is frustrated because he is no longer able to walk from the car to the poker room at the local community center to play cards with his friends. Today, pulse is 90/min and regular, and blood pressure is 130/78 mm Hg. He appears large and has a barrel-shaped chest. Breath sounds are decreased, and scattered wheezes are heard. No gallops or murmurs are heard on cardiac examination. Leukocyte count is 12,000/mm and hemoglobin concentration is 14 g/dL. After the patient receives nebulized albuterol, pulse oximetry on room air shows an oxygen saturation of 86%.',
+    stem: 'A 63-year-old man who has chronic obstructive pulmonary disease (COPD) returns to the office for a follow-up visit. His COPD has progressed during the past 3 years. He smoked cigarettes for 48 years but quit 1 year ago; he continues to have chronic cough, dyspnea on exertion, and episodes of wheezing. He says he often sleeps in his recliner so that his snoring and coughing will not bother his wife. Current medications include inhaled albuterol, budesonide, and ipratropium for the past 2 months. He received a pneumococcal polysaccharide vaccine, 23-valent, 2 years ago. He is a retired postal worker and is frustrated because he is no longer able to walk from the car to the poker room at the local community center to play cards with his friends. Today, pulse is 90/min and regular, and blood pressure is 130/78 mm Hg. He appears large and has a barrel-shaped chest. Breath sounds are decreased, and scattered wheezes are heard. No gallops or murmurs are heard on cardiac examination. Leukocyte count is 12,000/mm³ and hemoglobin concentration is 14 g/dL. After the patient receives nebulized albuterol, pulse oximetry on room air shows an oxygen saturation of 86%.',
     ask: 'Which of the following is the most important factor in this patient\'s history and physical examination in determining his prognosis?',
     options: [
       {
@@ -954,16 +954,16 @@ export const NBME13_BLOCK2 = [
     topic: 'Cardiology',
     stem: 'A 57-year-old woman comes to the physician because of substernal chest discomfort since awakening 3 hours ago. She has not had injury or heavy exertion. She ate a greasy meal for dinner last night. She has not had any other symptoms. She has fibromyalgia, hyperlipidemia, and major depressive disorder. Current medications include ibuprofen, atorvastatin, and fluoxetine. She has never smoked and rarely drinks alcohol. She is in mild distress. Her pulse is 80/min and regular. Examination shows mild tenderness to palpation of the chest wall. Serum studies show:',
     labs: [
-      ['Na+', '143 mEq/L', 0],
+      ['Na⁺', '143 mEq/L', 0],
       ['K⁺', '4.3 mEq/L', 0],
       ['Cl⁻', '102 mEq/L', 0],
-      ['HCO₃⁻;-', '28 mEq/L', 0],
+      ['HCO₃⁻', '28 mEq/L', 0],
       ['Urea nitrogen', '18 mg/dL', 0],
       ['Creatinine', '1.2 mg/dL', 0],
       ['Creatine kinase', '87 U/L', 0],
-      ['Troponin', '0.1 ng/mL (Ns0.04)', 0],
+      ['Troponin', '0.1 ng/mL (N≤0.04)', 0],
     ],
-    stem2: 'An ECG shows a normal sinus rhythm and 1- to 2-mm ST-segment depression in leads V, through.',
+    stem2: 'An ECG shows a normal sinus rhythm and 1- to 2-mm ST-segment depression in leads V1 through V4.',
     ask: 'Which of the following is the most likely explanation for these findings?',
     options: [
       {
@@ -1216,7 +1216,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-28',
     topic: 'Psychiatry',
-    stem: 'A 32-year-old man comes to the office because of episodes of the sensation of a racing heart, sweating, difficulty breathing and swallowing, and the fear that he is dying. His symptoms began when he started a new job 4 weeks ago. He has had four episodes during the past 2 weeks. He says these episodes are similar to episodes he had 10 years ago. He has a history of alcohol use disorder but has been abstinent for 2 years. He has no other history of serious illness and takes no medications. His father and paternal grandfather had alcohol use disorder. The patient is calm and cooperative. Pulse is 74/min, respirations are 16/min, and blood pressure is 116/72 mm Hg. Physical examination shows no abnormalities. On mental status examination, he is engaging and says he has not felt depressed. His affect is reactive, and his thought process is goal directed. Serum studies show a thyroid-stimulating hormone concentration of 3 yU/mL and thyroxine (T,) concentration of 5 g/dL.',
+    stem: 'A 32-year-old man comes to the office because of episodes of the sensation of a racing heart, sweating, difficulty breathing and swallowing, and the fear that he is dying. His symptoms began when he started a new job 4 weeks ago. He has had four episodes during the past 2 weeks. He says these episodes are similar to episodes he had 10 years ago. He has a history of alcohol use disorder but has been abstinent for 2 years. He has no other history of serious illness and takes no medications. His father and paternal grandfather had alcohol use disorder. The patient is calm and cooperative. Pulse is 74/min, respirations are 16/min, and blood pressure is 116/72 mm Hg. Physical examination shows no abnormalities. On mental status examination, he is engaging and says he has not felt depressed. His affect is reactive, and his thought process is goal directed. Serum studies show a thyroid-stimulating hormone concentration of 3 µU/mL and thyroxine (T4) concentration of 5 µg/dL.',
     ask: 'Which of the following is the most appropriate pharmacotherapy?',
     options: [
       {
@@ -1467,7 +1467,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-34',
     topic: 'Biostatistics',
-    stem: 'Arandomized clinical trial is conducted to assess the risks and benefits of surgery compared with pharmacotherapy for the treatment of symptomatic high-grade carotid artery stenosis. A total of 3000 patients are randomly assigned to undergo surgery or receive pharmacotherapy. After excluding the 98 patients who died during surgery, the investigators found that surgery is associated with a 48% reduction in stroke.',
+    stem: 'A randomized clinical trial is conducted to assess the risks and benefits of surgery compared with pharmacotherapy for the treatment of symptomatic high-grade carotid artery stenosis. A total of 3000 patients are randomly assigned to undergo surgery or receive pharmacotherapy. After excluding the 98 patients who died during surgery, the investigators found that surgery is associated with a 48% reduction in stroke.',
     ask: 'Which of the following raises the most concern regarding the validity of this conclusion?',
     options: [
       {
@@ -1598,7 +1598,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-37',
     topic: 'Biostatistics',
-    stem: 'Ameta-analysis is conducted of five randomized, blinded, placebo-controlled clinical trials to assess the effectiveness of prophylactic antibiotic use prior to IUD insertion. The number of participants in each trial ranges from 22 to 58. Trials V and W use oral doxycycline. Trials X, Y, and Z use oral clindamycin. The outcome of all trials is the development of postprocedural infection. The results are shown in the graph.',
+    stem: 'A meta-analysis is conducted of five randomized, blinded, placebo-controlled clinical trials to assess the effectiveness of prophylactic antibiotic use prior to IUD insertion. The number of participants in each trial ranges from 22 to 58. Trials V and W use oral doxycycline. Trials X, Y, and Z use oral clindamycin. The outcome of all trials is the development of postprocedural infection. The results are shown in the graph.',
     image: {
       src: '/nbme/13/s2q37.jpg',
       alt: 'Forest plot: relative risk of infection by trial',
@@ -1780,7 +1780,7 @@ export const NBME13_BLOCK2 = [
       ['showed:', '', 0],
       ['HIV antibody test', 'positive', 1],
       ['HIV Western blot assay', 'positive', 1],
-      ['CD4+ T-lymphocyte count', '250/mm³ (Normal2500)', 1],
+      ['CD4+ T-lymphocyte count', '250/mm³ (N≥500)', 1],
       ['Plasma HIV RNA viral load', '40,000 copies/mL', 1],
     ],
     stem2: 'The patient feels well and is asymptomatic. She is sexually active with multiple male partners; they use condoms inconsistently. Vital signs are within normal limits. Examination shows scattered enlarged lymph nodes in the neck and groin area.',
@@ -1986,7 +1986,7 @@ export const NBME13_BLOCK2 = [
   {
     id: '13-2-46',
     topic: 'Surgery / Trauma',
-    stem: 'Apreviously healthy 9-year-old boy is brought to the emergency department because of acute pain and swelling around the right elbow since sliding into home plate during a baseball game 30 minutes ago. On arrival, his arm is splinted in newspaper and wrapped with duct tape. He is in acute distress. Examination of the right upper extremity shows edema and severe tenderness around the elbow. There is a distal right humeral deformity. Radial pulses are decreased on the right. X-rays of the right upper extremity show a transverse fracture of the right distal humeral metaphysis with posterior displacement of the distal fragment.',
+    stem: 'A previously healthy 9-year-old boy is brought to the emergency department because of acute pain and swelling around the right elbow since sliding into home plate during a baseball game 30 minutes ago. On arrival, his arm is splinted in newspaper and wrapped with duct tape. He is in acute distress. Examination of the right upper extremity shows edema and severe tenderness around the elbow. There is a distal right humeral deformity. Radial pulses are decreased on the right. X-rays of the right upper extremity show a transverse fracture of the right distal humeral metaphysis with posterior displacement of the distal fragment.',
     ask: 'This patient is at greatest risk for which of the following sequelae?',
     options: [
       {
