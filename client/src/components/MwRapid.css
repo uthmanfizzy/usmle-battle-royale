@@ -73,6 +73,9 @@
 .mwr .mwr-chip:hover { border-color: var(--accent); }
 .mwr .mwr-chip:active { transform: scale(.96); }
 .mwr .mwr-chip.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.mwr .mwr-chip:disabled { opacity: .45; cursor: default; transform: none; }
+.mwr .mwr-chip[class*='mwr-t--'].is-on { border-color: var(--t); background: color-mix(in srgb, var(--t) 14%, var(--paper)); color: var(--ink); }
+.mwr .mwr-t--unrated { --t: var(--mwr-t-untagged); }
 .mwr .mwr-chip-n { color: var(--ink-3); font-size: 12px; font-weight: 600; }
 
 /* ── options ── */

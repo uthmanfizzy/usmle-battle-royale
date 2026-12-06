@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RAPID_SYSTEMS, rapidItems } from '../hyd/rapid';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
-import { useFaRatings, FA_RATING_GROUPS, FA_RATINGS } from './FARatings';
+import { useFaRatings, useMyFaRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
 import { usePrefs, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import { sfx } from '../minigameSfx';
 import './Nbme.css';
@@ -49,15 +49,23 @@ const shuffle = (arr) => {
 /** Lower = needs more work. Unseen items sit in the middle. */
 const strength = (s) => (!s ? 0.5 : (s.c + 1) / (s.a + 2) + (s.l ? 0.15 : -0.15));
 
-/** Items in the chosen topics, minus those answered today when asked. */
-function poolFor(items, { chapters, skipToday }, stats) {
+/** An item's latest rating ('unrated' when none). `rated` maps id → rating. */
+const ratingOf = (rated, id) => rated[id] || 'unrated';
+
+/**
+ * Items in the chosen topics and ratings, minus those answered today when
+ * asked. No ratings picked means every rating (and unrated).
+ */
+function poolFor(items, { chapters, skipToday, ratings = [] }, stats, rated = {}) {
   const d = today();
-  return items.filter(i => (!chapters.length || chapters.includes(i.chapter)) && !(skipToday && stats[i.id]?.d === d));
+  return items.filter(i => (!chapters.length || chapters.includes(i.chapter))
+    && (!ratings.length || ratings.includes(ratingOf(rated, i.id)))
+    && !(skipToday && stats[i.id]?.d === d));
 }
 
-function buildRun(items, prefs, stats) {
+function buildRun(items, prefs, stats, rated) {
   const { count, order } = prefs;
-  let pool = poolFor(items, prefs, stats);
+  let pool = poolFor(items, prefs, stats, rated);
   pool = shuffle(pool);
   if (order === 'weak') pool.sort((x, y) => strength(stats[x.id]) - strength(stats[y.id]));
   if (order === 'new') pool.sort((x, y) => (stats[x.id] ? 1 : 0) - (stats[y.id] ? 1 : 0));
@@ -69,7 +77,7 @@ export default function MwRapid({ onExit }) {
   const { prefs: look, update: setLook, theme } = usePrefs();
   const music = useMusic();
   const [phase, setPhase] = useState('setup');            // setup | run | end
-  const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
+  const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], ratings: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
   const [stats, setStats] = useState(() => load(STATS, {}));
   const [run, setRun] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -94,6 +102,13 @@ export default function MwRapid({ onExit }) {
   // Ratings are saved per question (and re-rating on the review list overwrites).
   const runIds = useMemo(() => run.map(r => r.id), [run]);
   const { rate: saveRating, problem: rateProblem } = useFaRatings('mw_rapid', runIds);
+  // Every rating given before, for "Study by rating": the account's (reloaded
+  // each time the setup screen opens) over this browser's own copy (stats.r).
+  const mine = useMyFaRatings('mw_rapid', phase === 'setup');
+  const rated = useMemo(() => {
+    const local = Object.fromEntries(Object.entries(stats).filter(([, v]) => v.r).map(([id, v]) => [id, v.r]));
+    return { ...local, ...mine.ratings };
+  }, [stats, mine.ratings]);
 
   const study = useStudySession({ mode: 'mw_rapid', active: phase === 'run' && !paused, subject: system.name });
   useStudyActivity(phase === 'run' && !paused ? 'Medworld Rapid' : null, system.name, 'mw_rapid');
@@ -102,7 +117,7 @@ export default function MwRapid({ onExit }) {
   const toggleChapter = (id) => setPref('chapters', prefs.chapters.includes(id) ? prefs.chapters.filter(c => c !== id) : [...prefs.chapters, id]);
 
   const start = (list) => {
-    const r = list || buildRun(items, prefs, stats);
+    const r = list || buildRun(items, prefs, stats, rated);
     if (!r.length) return;
     setRun(r); setIdx(0); setPicked(null); setReadLeft(READ_S); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix');
     shownAt.current = Date.now(); startedAt.current = Date.now();
@@ -144,9 +159,9 @@ export default function MwRapid({ onExit }) {
     setLog(l => l.map(e => (e.id === id ? { ...e, tag } : e)));
     saveRating(id, tag);
     const e = log.find(x => x.id === id);
-    if (e?.right) setStats(s => {
+    setStats(s => {
       if (!s[id]) return s;
-      const n = { ...s, [id]: { ...s[id], l: WEAK.includes(tag) ? 0 : 1 } };
+      const n = { ...s, [id]: { ...s[id], r: tag, ...(e?.right ? { l: WEAK.includes(tag) ? 0 : 1 } : {}) } };
       save(STATS, n);
       return n;
     });
@@ -230,7 +245,11 @@ export default function MwRapid({ onExit }) {
       const c = seen.reduce((n, i) => n + stats[i.id].c, 0);
       return { seen: seen.length, acc: a ? Math.round((100 * c) / a) : null };
     };
-    const pool = poolFor(items, prefs, stats);
+    const pool = poolFor(items, prefs, stats, rated);
+    // Ratings counted within the picked topics, so the chips match what a run would hold.
+    const inTopics = items.filter(i => !prefs.chapters.length || prefs.chapters.includes(i.chapter));
+    const ratingN = (key) => inTopics.filter(i => ratingOf(rated, i.id) === key).length;
+    const toggleRating = (key) => setPref('ratings', prefs.ratings.includes(key) ? prefs.ratings.filter(k => k !== key) : [...prefs.ratings, key]);
     const doneToday = items.filter(i => stats[i.id]?.d === today() && (!prefs.chapters.length || prefs.chapters.includes(i.chapter))).length;
     const runLen = prefs.count ? Math.min(prefs.count, pool.length) : pool.length;
     return shell(
@@ -288,6 +307,24 @@ export default function MwRapid({ onExit }) {
           </div>
         </section>
 
+        <section className="mwr-card">
+          <h2 className="mwr-h2">Study by rating <span className="mwr-h2-note">{prefs.ratings.length ? `${prefs.ratings.length} picked` : 'all'}</span></h2>
+          <div className="mwr-chips">
+            <button className={`mwr-chip ${!prefs.ratings.length ? 'is-on' : ''}`} onClick={() => setPref('ratings', [])}>All ratings</button>
+            {FA_RATING_FILTERS.map(r => {
+              const n = ratingN(r.key);
+              return (
+                <button key={r.key} className={`mwr-chip mwr-t--${r.key} ${prefs.ratings.includes(r.key) ? 'is-on' : ''}`} onClick={() => toggleRating(r.key)}
+                  aria-pressed={prefs.ratings.includes(r.key)} disabled={!n && !prefs.ratings.includes(r.key)}>
+                  <span aria-hidden="true">{r.icon}</span> {r.label}
+                  <span className="mwr-chip-n">{n}</span>
+                </button>
+              );
+            })}
+          </div>
+          {!mine.signedIn && <p className="mwr-hint mwr-hint--left">Not signed in: only ratings given in this browser are counted.</p>}
+        </section>
+
         <section className="mwr-card mwr-opts">
           <div>
             <h2 className="mwr-h2">Questions</h2>
@@ -315,7 +352,7 @@ export default function MwRapid({ onExit }) {
         </label>
 
         <button className="mwr-go" onClick={() => start()} disabled={!pool.length}>
-          {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : 'All done for today in these topics'}
+          {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : prefs.ratings.length ? 'No questions with these ratings here' : 'All done for today in these topics'}
         </button>
         <p className="mwr-hint">Keys: 1–4 to answer · 1–6 to rate · P to pause. Rate any time to move on; after {READ_S} seconds the explanation hides and only the ratings stay.</p>
       </div>
