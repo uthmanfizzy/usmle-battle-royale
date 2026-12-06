@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RAPID_SYSTEMS, rapidItems } from '../hyd/rapid';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -30,7 +30,7 @@ const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); }
 const COUNTS = [10, 20, 40, 0];          // 0 = every item in the selection
 const CLOCKS = [8, 15, 0];               // seconds per question; 0 = untimed
 const ORDERS = [['mix', 'Shuffled'], ['weak', 'Weakest first'], ['new', 'Unseen first']];
-const READ_S = 15;                       // seconds the explanation shows before it hides and only the ratings remain
+const READ_S = 20;                       // seconds the explanation shows before it hides and only the ratings remain
 const TAGS = Object.fromEntries(FA_RATINGS.map(t => [t.key, t]));
 const WEAK = FA_RATING_GROUPS[0].items.map(t => t.key);   // "Didn't have it"
 const REVIEW_TABS = [['fix', 'To fix'], ['missed', 'Missed'], ['unsure', 'Weak ratings'], ['skipped', 'Not reached'], ['all', 'All']];
@@ -89,6 +89,10 @@ export default function MwRapid({ onExit }) {
   const [readLeft, setReadLeft] = useState(READ_S);     // explanation lock, counts down once answered
   const [open, setOpen] = useState(null);                 // expanded explanation on the end screen
   const [paused, setPaused] = useState(false);            // run frozen: clock, auto-next and keys stop
+  // The "why not" note under an option once answered: undefined = the default
+  // (the wrong pick's note shows), null = closed, a choice = opened by a click,
+  // which holds the explanation clock until it is closed.
+  const [note, setNote] = useState(undefined);
   const [ending, setEnding] = useState(false);            // the pause card asks "end and review?"
   const [tab, setTab] = useState('fix');                  // review list on the end screen
   const pausedAt = useRef(0);
@@ -119,7 +123,7 @@ export default function MwRapid({ onExit }) {
   const start = (list) => {
     const r = list || buildRun(items, prefs, stats, rated);
     if (!r.length) return;
-    setRun(r); setIdx(0); setPicked(null); setReadLeft(READ_S); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix');
+    setRun(r); setIdx(0); setPicked(null); setReadLeft(READ_S); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix'); setNote(undefined);
     shownAt.current = Date.now(); startedAt.current = Date.now();
     setLeft(prefs.clock);
     setPhase('run');
@@ -173,6 +177,7 @@ export default function MwRapid({ onExit }) {
     if (idx + 1 >= run.length) { end(); return; }
     setIdx(i => i + 1);
     setPicked(null);
+    setNote(undefined);
     setReadLeft(READ_S);
     setLeft(prefs.clock);
     shownAt.current = Date.now();
@@ -193,11 +198,12 @@ export default function MwRapid({ onExit }) {
   const curLog = answered ? log[log.length - 1] : null;
   const canRate = answered;
   const expHidden = answered && readLeft <= 0;
+  const noteHeld = typeof note === 'string';
   useEffect(() => {
-    if (phase !== 'run' || paused || !answered || readLeft <= 0) return undefined;
+    if (phase !== 'run' || paused || noteHeld || !answered || readLeft <= 0) return undefined;
     const t = setTimeout(() => setReadLeft(l => Math.max(0, Math.round((l - 0.1) * 10) / 10)), 100);
     return () => clearTimeout(t);
-  }, [phase, paused, answered, readLeft]);
+  }, [phase, paused, noteHeld, answered, readLeft]);
 
   const rateAndNext = useCallback((tag) => {
     if (!cur || !canRate) return;
@@ -354,7 +360,7 @@ export default function MwRapid({ onExit }) {
         <button className="mwr-go" onClick={() => start()} disabled={!pool.length}>
           {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : prefs.ratings.length ? 'No questions with these ratings here' : 'All done for today in these topics'}
         </button>
-        <p className="mwr-hint">Keys: 1–4 to answer · 1–6 to rate · P to pause. Rate any time to move on; after {READ_S} seconds the explanation hides and only the ratings stay.</p>
+        <p className="mwr-hint">Keys: 1–4 to answer · 1–6 to rate · P to pause. Rate any time to move on; after {READ_S} seconds the explanation hides and only the ratings stay. Tap a wrong option to see why (that pauses the timer).</p>
       </div>
     );
   }
@@ -482,8 +488,8 @@ export default function MwRapid({ onExit }) {
   if (!cur) return null;
   const right = log.filter(l => l.right).length;
   const isRight = answered && picked === cur.a;
-  const why = answered && !isRight && picked ? cur.why[picked] : null;
-  const when = answered && !isRight && picked ? cur.when?.[picked] : null;
+  const hasNote = (c) => c !== cur.a && !!(cur.why?.[c] || cur.when?.[c]);
+  const noteOn = note === undefined ? (answered && !isRight && picked && !expHidden && hasNote(picked) ? picked : null) : note;
   const ch = chapterName[cur.chapter];
   return shell(
     <div className="mwr-screen mwr-run">
@@ -530,11 +536,29 @@ export default function MwRapid({ onExit }) {
           {cur.choices.map((c, i) => {
             let cls = '';
             if (answered) cls = c === cur.a ? 'is-right' : c === picked ? 'is-wrong' : 'is-dim';
+            const canNote = answered && hasNote(c);
             return (
-              <button key={c} className={`mwr-choice ${cls}`} onClick={() => answer(c)} disabled={answered}>
-                <span className="mwr-key">{'ABCD'[i]}</span>
-                <span>{c}</span>
-              </button>
+              <Fragment key={c}>
+                <button className={`mwr-choice ${cls} ${canNote ? 'has-note' : ''} ${noteOn === c ? 'is-open' : ''}`}
+                  onClick={() => { if (!answered) answer(c); else if (canNote) setNote(noteOn === c ? null : c); }}
+                  disabled={answered && !canNote} aria-expanded={canNote ? noteOn === c : undefined}
+                  title={canNote ? (noteOn === c ? 'Hide why' : 'Why not this one? (pauses the timer)') : undefined}>
+                  <span className="mwr-key">{'ABCD'[i]}</span>
+                  <span>{c}</span>
+                  {canNote && <span className="mwr-why-q" aria-hidden="true">?</span>}
+                </button>
+                {noteOn === c && (
+                  <div className="mwr-note" role="note">
+                    <div className="mwr-note-h">
+                      <span>⊘ Why not {c}</span>
+                      <button className="mwr-note-x" onClick={() => setNote(null)} aria-label="Close">✕</button>
+                    </div>
+                    {cur.why?.[c] && <p>{cur.why[c]}</p>}
+                    {cur.when?.[c] && <p className="mwr-fb-when"><b>It would be right if…</b> {cur.when[c]}</p>}
+                    {noteHeld && !expHidden && <p className="mwr-note-p">❚❚ Timer paused while this is open</p>}
+                  </div>
+                )}
+              </Fragment>
             );
           })}
         </div>
@@ -544,12 +568,6 @@ export default function MwRapid({ onExit }) {
             <p className="mwr-fb-head">{isRight ? '✓ Correct' : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
             {!expHidden && (
               <>
-                {(why || when) && (
-                  <div className="mwr-fb-wrong">
-                    {why && <p className="mwr-fb-why"><b>Why not {picked}:</b> {why}</p>}
-                    {when && <p className="mwr-fb-when"><b>It would be right if…</b> {when}</p>}
-                  </div>
-                )}
                 <p className="mwr-fb-k">💡 {cur.k}</p>
                 {cur.hy?.length > 0 ? (
                   <div className="mwr-fb-x">
@@ -561,7 +579,7 @@ export default function MwRapid({ onExit }) {
             )}
             <div className={`mwr-rate mwr-rate--six ${expHidden ? 'is-due' : ''}`} role="group" aria-label="How well did you know this?">
               <span className="mwr-rate-h">
-                {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`}
+                {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : (noteHeld ? `Timer paused · close the note to resume (${Math.ceil(readLeft)} s left)` : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`)}
               </span>
               {!expHidden && (
                 <span className="mwr-read" aria-hidden="true"><i style={{ width: `${(100 * (READ_S - readLeft)) / READ_S}%` }} /></span>
