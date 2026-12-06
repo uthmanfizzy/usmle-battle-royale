@@ -84,6 +84,7 @@ const MODE_META = {
   hy_bigotry:             { icon: '🌍', label: 'HY Bigotry'        },
   hy_risk:                { icon: '🎯', label: 'Risk Factors'      },
   hy_anatomy:             { icon: '🦴', label: 'HY Anatomy'        },
+  hy_screening:           { icon: '🩻', label: 'HY Screening'      },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

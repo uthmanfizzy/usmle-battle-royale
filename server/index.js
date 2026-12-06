@@ -6264,11 +6264,12 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy-bigotry-ratings-migration.sql.
 // hy_risk (Risk Factors Qbank, question_id = rf_<system>_<n>) needs
 // hy-risk-ratings-migration.sql. hy_anatomy (HY Anatomy Qbank, question_id =
-// an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. mw_rapid (Medworld
+// an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. hy_screening (HY
+// Screening Qbank, question_id = sc_<area>_<n>) needs hy-screening-ratings-migration.sql. mw_rapid (Medworld
 // Rapid, question_id = mwr_<case>) needs mw-rapid-ratings-migration.sql.
 // inner_circle_ca (Inner Circle Clinical Application, question_id =
 // icca_<system>-<hash>) needs inner-circle-clinical-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca'];
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14677,6 +14678,7 @@ const FA_STUDY_MODES = {
   hy_bigotry: { perItem: 90 },                   // HY Bigotry Qbank: a short who-walks-in case and its explanation
   hy_risk: { perItem: 60 },                      // Risk Factors Qbank: a one-line question and its explanation
   hy_anatomy: { perItem: 60 },                   // HY Anatomy Qbank: a one-line question and its explanation
+  hy_screening: { perItem: 60 },                 // HY Screening Qbank: a one-line question and its explanation
   uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate

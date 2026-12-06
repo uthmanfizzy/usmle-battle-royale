@@ -49,6 +49,10 @@ const TILES = [
     id: 'anatomy', href: '/hy-anatomy', icon: '🦴', name: 'HY Anatomy', tone: 'anat',
     sub: 'The 100 most important anatomy and embryology concepts: nerve injuries, landmarks, vessels, clefts and cysts, region by region. 240 quick questions.',
   },
+  {
+    id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
+    sub: 'USPSTF screening: who, when, which test, how often, the grades, and what not to screen. 107 quick questions.',
+  },
 ];
 
 export default function HyFun({ onExit }) {

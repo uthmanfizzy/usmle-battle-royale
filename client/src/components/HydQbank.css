@@ -491,6 +491,33 @@
   --hq-violet-rgb: 255, 159, 128;
 }
 
+/* HY Screening: clinic blue and mint. */
+.hq-screen--scr {
+  --hq-bg: #060d18;
+  --hq-card: #0d1a2c;
+  --hq-card-2: #112136;
+  --hq-line: rgba(130, 180, 250, 0.18);
+  --hq-text: #eef4fd;
+  --hq-dim: #a3b6d1;
+  --hq-cyan: #60a5fa;
+  --hq-cyan-2: #34d399;
+  --hq-pink: #34d399;
+  --hq-gold: #fcd34d;
+  --hq-violet: #3b82f6;
+  --hq-deep: #08121f;
+  --hq-track: #172a44;
+  --hq-knob: #1e3656;
+  --hq-pop: #13243b;
+  --hq-on-cyan: #04142a;
+  --hq-text-2: #dce8f9;
+  --hq-bg-rgb: 6, 13, 24;
+  --hq-card-rgb: 13, 26, 44;
+  --hq-deep-rgb: 8, 18, 31;
+  --hq-cyan-rgb: 96, 165, 250;
+  --hq-pink-rgb: 52, 211, 153;
+  --hq-violet-rgb: 52, 211, 153;
+}
+
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;
