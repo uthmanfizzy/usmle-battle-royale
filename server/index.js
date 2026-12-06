@@ -6264,8 +6264,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy-bigotry-ratings-migration.sql.
 // hy_risk (Risk Factors Qbank, question_id = rf_<system>_<n>) needs
 // hy-risk-ratings-migration.sql. hy_anatomy (HY Anatomy Qbank, question_id =
-// an_<region>_<n>) needs hy-anatomy-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy'];
+// an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. mw_rapid (Medworld
+// Rapid, question_id = mwr_<case>) needs mw-rapid-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {

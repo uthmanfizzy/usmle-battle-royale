@@ -10,12 +10,14 @@
 import IMMUNO from './immuno.js';
 import { UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno.js';
 import REPRO from './repro.js';
+import REPRO_HY_1 from './reproHy1.js';
+import REPRO_HY_2 from './reproHy2.js';
 import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
 import GASTRO, { GASTRO_CHAPTERS } from './gastro.js';
 
 export const RAPID_SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
-  { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS },
+  { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 } },
   // Standalone: items carry their own chapter and takeaway (no Concise bank).
   { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
 ];
@@ -23,7 +25,11 @@ export const RAPID_SYSTEMS = [
 /** A Concise case's own answer text, or null for a table case (cols). */
 const conciseAnswer = (c) => (c && !c.cols ? c.a : null);
 
-/** Ready-to-play items for one system: { id, chapter, q, a, choices, why, k, x }. */
+/**
+ * Ready-to-play items for one system: { id, chapter, q, a, choices, why, k, x, hy }.
+ * `hy` is the longer explanation (full-sentence high-yield points), keyed by
+ * the Concise case id in the system's `hy` map; empty where not written yet.
+ */
 export function rapidItems(systemId) {
   const sys = RAPID_SYSTEMS.find(s => s.id === systemId);
   if (!sys) return [];
@@ -40,6 +46,7 @@ export function rapidItems(systemId) {
       why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
       k: r.k,
       x: r.x || '',
+      hy: r.hy || [],
     }));
   }
   return sys.items.map((r) => {
@@ -61,6 +68,7 @@ export function rapidItems(systemId) {
       why,
       k: r.k || c.hy?.[0] || '',
       x: c.x || '',
+      hy: sys.hy?.[r.from] || [],
     };
   });
 }
