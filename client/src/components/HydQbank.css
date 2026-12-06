@@ -518,6 +518,33 @@
   --hq-violet-rgb: 52, 211, 153;
 }
 
+/* HY Prognosis: deep violet and amber. */
+.hq-screen--prog {
+  --hq-bg: #0e0818;
+  --hq-card: #1a1029;
+  --hq-card-2: #211533;
+  --hq-line: rgba(196, 160, 250, 0.18);
+  --hq-text: #f5f0fd;
+  --hq-dim: #b9abd1;
+  --hq-cyan: #a78bfa;
+  --hq-cyan-2: #fbbf24;
+  --hq-pink: #fbbf24;
+  --hq-gold: #fcd34d;
+  --hq-violet: #8b5cf6;
+  --hq-deep: #130b1f;
+  --hq-track: #2a1b44;
+  --hq-knob: #352356;
+  --hq-pop: #22163b;
+  --hq-on-cyan: #170a2a;
+  --hq-text-2: #e8def9;
+  --hq-bg-rgb: 14, 8, 24;
+  --hq-card-rgb: 26, 16, 41;
+  --hq-deep-rgb: 19, 11, 31;
+  --hq-cyan-rgb: 167, 139, 250;
+  --hq-pink-rgb: 251, 191, 36;
+  --hq-violet-rgb: 251, 191, 36;
+}
+
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;

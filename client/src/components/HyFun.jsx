@@ -53,6 +53,10 @@ const TILES = [
     id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
     sub: 'USPSTF screening and prevention: who, when, which test, how often, high-risk colon schedules, the grades, and what not to screen. 145 quick questions.',
   },
+  {
+    id: 'prognosis', href: '/hy-prognosis', icon: '🔮', name: 'HY Prognosis', tone: 'prog',
+    sub: 'How diseases run and end: natural course, good and bad prognostic factors, long-term risks and causes of death, and what to counsel. 120 quick questions.',
+  },
 ];
 
 export default function HyFun({ onExit }) {
