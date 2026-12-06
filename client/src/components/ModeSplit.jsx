@@ -614,6 +614,22 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </button>
         )}
 
+        {/* HY Fun for Step 2 CK (/hy-fun-step2): its own quick Qbanks, not
+            Step 1's. First: Best Next Step. */}
+        {step2 && (
+        <button className="ms-journey-card ms-journey-card--hyd" onClick={() => { window.location.href = '/hy-fun-step2'; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">🎯</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">HY FUN</span>
+            <span className="ms-journey-sub">
+              Step 2 CK&apos;s own quick games. Best Next Step: every disease&apos;s first test, confirming test, next step and treatment.
+            </span>
+          </div>
+        </button>
+        )}
+
         {/* First Aid and the flashcard decks are medical content, so a
             dentistry student's menu is the ORE/LDS campaign alone. */}
         {!isDentistry && (

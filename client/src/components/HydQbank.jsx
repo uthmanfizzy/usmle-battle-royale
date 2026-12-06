@@ -32,6 +32,7 @@ import { RISK_SUBJECTS, RISK_DATA, RISK_BY_ID, RISK_CHAPTERS } from '../hyd/risk
 import { ANAT_SUBJECTS, ANAT_DATA, ANAT_BY_ID, ANAT_CHAPTERS } from '../hyd/anatomy/anatomyCases';
 import { SCREEN_SUBJECTS, SCREEN_DATA, SCREEN_BY_ID, SCREEN_CHAPTERS } from '../hyd/screening/screeningCases';
 import { PROG_SUBJECTS, PROG_DATA, PROG_BY_ID, PROG_CHAPTERS } from '../hyd/prognosis/prognosisCases';
+import { NS_SUBJECTS, NS_DATA, NS_BY_ID, NS_CHAPTERS } from '../hyd/nextstep/nextStepCases';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { labsFromStem } from '../hyd/stemLabs';
 import { recallCardsOf } from '../hyd/recallCards';
@@ -108,10 +109,10 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...NS_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...NS_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])) };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(NS_SUBJECTS.map(x => [x.id, x.name])) };
 
 /**
  * The banks. `mode` is the key for Daily Activity / Study Time and for the
@@ -258,6 +259,20 @@ export const BANKS = {
     kicker: 'HY Prognosis · Qbank', h1: ['What happens ', 'next', '?'],
     blurb: 'The prognosis questions the boards love: how a disease runs, what predicts a good or bad outcome, the long-term risks and what to tell the patient. Tap an answer, then tap the bold clue to see why.',
     ask: 'Best answer?',
+  },
+  // Best Next Step (Step 2 CK HY Fun): every disease in the Step 2 CK GI
+  // chapter as its best initial test, most accurate test, next step or
+  // treatment (hyd/nextstep/nextStepCases.js), with the chapter's figures.
+  nextstep: {
+    ...HYF,
+    mode: 'hy_next_step', label: 'Best Next Step', theme: 'hq-screen--nstep hq-screen--uwc hq-screen--hyf',
+    seenKey: 'mv_hyns_qb_seen', setupKey: 'mv_hyns_qb_setup',
+    sqlFile: 'hy-next-step-ratings-migration.sql',
+    labs: null, allLabs: null, plainRecall: true,
+    subjects: NS_SUBJECTS, data: NS_DATA,
+    kicker: 'Best Next Step · Step 2 CK', h1: ['What do you do ', 'next', '?'],
+    blurb: 'Every Step 2 CK disease, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. Images from the chapter where they help. Tap an answer, then tap the bold clue to see why.',
+    ask: 'Best next step?',
   },
   // UW Concise: original short cases on the concepts the UW nephrology (and
   // later other) questions test. Each case carries its own answer choices
@@ -2189,6 +2204,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           )}
           {/* Nephrology: the linked UW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
+          {/* Best Next Step: the chapter's own figures for this disease. */}
+          {c.imgs?.length > 0 && <UwcFigures images={c.imgs} />}
           <p className="hq-ask">{c.ask || bank.ask}</p>
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{(c.a || bank.hyf) ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (

@@ -15,7 +15,7 @@ import './ChallengesPage.css';
 // Where to go to work on a challenge ("Play" on its card), by mode.
 const PLAY = {
   inner_circle: '/inner-circle', hy_diseases: '/hy-diseases', hy_pathology: '/hy-pathology', hy_pharmacology: '/hy-pharmacology',
-  hy_bigotry: '/hy-bigotry', hy_risk: '/hy-risk-factors', hy_anatomy: '/hy-anatomy', hy_screening: '/hy-screening', hy_prognosis: '/hy-prognosis', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
+  hy_bigotry: '/hy-bigotry', hy_risk: '/hy-risk-factors', hy_anatomy: '/hy-anatomy', hy_screening: '/hy-screening', hy_prognosis: '/hy-prognosis', hy_next_step: '/hy-next-step', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
   hy_arrows: '/hy-arrows', amboss_200: '/amboss-200-concepts', amboss_200_concepts_practice: '/amboss-200-concepts',
   amboss_qbank: '/amboss-qbank', amboss_hy_ethics: '/amboss-ethics', kaplan_hy_ethics: '/kaplan-ethics',
   question_bank_practice: '/medworld', medrx_practice: '/medrx', mehlman_rapid_fire_practice: '/mehlman-rapid-fire',
@@ -67,6 +67,7 @@ const PRESETS = [
   { label: 'HY Anatomy in 7 days', v: { kind: 'cover', scope: 'hy_anatomy', days: 7 } },
   { label: 'HY Screening in 5 days', v: { kind: 'cover', scope: 'hy_screening', days: 5 } },
   { label: 'HY Prognosis in 5 days', v: { kind: 'cover', scope: 'hy_prognosis', days: 5 } },
+  { label: 'Best Next Step in 7 days', v: { kind: 'cover', scope: 'hy_next_step', days: 7 } },
   { label: 'FA HY Qs in 30 days', v: { kind: 'cover', scope: 'fa_hy_qs', days: 30 } },
   { label: '1,000 questions in 30 days', v: { kind: 'questions', scope: '_all', target: 1000, days: 30 } },
   { label: '40 hours of study in 30 days', v: { kind: 'minutes', scope: '_all', target: 40, days: 30 } },

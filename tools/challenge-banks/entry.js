@@ -11,3 +11,4 @@ export { RISK_SUBJECTS, RISK_DATA } from '../../client/src/hyd/risk/riskCases.js
 export { ANAT_SUBJECTS, ANAT_DATA } from '../../client/src/hyd/anatomy/anatomyCases.js';
 export { SCREEN_SUBJECTS, SCREEN_DATA } from '../../client/src/hyd/screening/screeningCases.js';
 export { PROG_SUBJECTS, PROG_DATA } from '../../client/src/hyd/prognosis/prognosisCases.js';
+export { NS_SUBJECTS, NS_DATA } from '../../client/src/hyd/nextstep/nextStepCases.js';

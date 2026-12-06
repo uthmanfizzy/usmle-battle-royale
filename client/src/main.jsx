@@ -73,6 +73,7 @@ const HyRisk            = lazy(() => import('./components/HyRisk'));
 const HyAnatomy         = lazy(() => import('./components/HyAnatomy'));
 const HyScreening       = lazy(() => import('./components/HyScreening'));
 const HyPrognosis       = lazy(() => import('./components/HyPrognosis'));
+const HyNextStep        = lazy(() => import('./components/HyNextStep'));
 const LabRange          = lazy(() => import('./components/LabRange'));
 const MinigamesPage     = lazy(() => import('./components/MinigamesPage'));
 const FAImages          = lazy(() => import('./components/FAImages'));
@@ -265,6 +266,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/hy-anatomy" element={<RouteErrorBoundary name="HyAnatomy"><HyAnatomy onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-screening" element={<RouteErrorBoundary name="HyScreening"><HyScreening onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-prognosis" element={<RouteErrorBoundary name="HyPrognosis"><HyPrognosis onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                {/* HY Fun for Step 2 CK: its own hub and its own banks. */}
+                <Route path="/hy-fun-step2" element={<RouteErrorBoundary name="HyFunStep2"><HyFun step={2} onExit={() => { window.location.href = '/?story=1'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-next-step" element={<RouteErrorBoundary name="HyNextStep"><HyNextStep onExit={() => { window.location.href = '/hy-fun-step2'; }} /></RouteErrorBoundary>} />
                 {/* Old address (it was a minigame called Classic Patient). */}
                 <Route path="/classic-patient" element={<Navigate to="/hy-bigotry" replace />} />
                 <Route path="/username-setup" element={<UsernameSetupPage />} />

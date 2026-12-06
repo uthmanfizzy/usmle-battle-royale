@@ -17,6 +17,9 @@ import './HyFun.css';
  * Make it yours: the hub and all three banks share one set of display
  * settings (the MW Concise Settings sheet, stored apart from MW Concise's).
  * The hub's ⚙️ Settings opens that sheet.
+ *
+ * Step 2 CK has its own HY Fun (/hy-fun-step2, `step={2}`): the same hub with
+ * its own banks, none of Step 1's. First: Best Next Step.
  */
 const HYF = BANKS.diseases;
 const TILES = [
@@ -59,7 +62,17 @@ const TILES = [
   },
 ];
 
-export default function HyFun({ onExit }) {
+// Step 2 CK's HY Fun: its own game modes, not Step 1's.
+const TILES_STEP2 = [
+  {
+    id: 'nextstep', href: '/hy-next-step', icon: '🩺', name: 'Best Next Step', tone: 'nstep',
+    sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, with the chapter\'s images. Gastroenterology is open: 210 questions.',
+  },
+];
+
+export default function HyFun({ onExit, step = 1 }) {
+  const step2 = step === 2;
+  const tiles = step2 ? TILES_STEP2 : TILES;
   const [prefs, setPref, reset] = useUwcPrefs(HYF.prefsKey, HYF.prefDefaults);
   const [open, setOpen] = useState(false);
   return (
@@ -68,18 +81,18 @@ export default function HyFun({ onExit }) {
       <div className="hq-wrap">
         <div className="hq-topbar">
           <button type="button" className="hq-back" onClick={onExit}>← Story Mode</button>
-          <span className="hq-top-title">HY Fun</span>
+          <span className="hq-top-title">{step2 ? 'HY Fun · Step 2 CK' : 'HY Fun'}</span>
           <button type="button" className="hf-gear" onClick={() => setOpen(true)} aria-label="Settings">⚙️ <span>Settings</span></button>
         </div>
 
         <header className="hq-hero">
-          <span className="hq-kicker"><span className="hq-pulse-dot" /> HY Fun</span>
-          <h1>High yield, <em>fast</em>.</h1>
+          <span className="hq-kicker"><span className="hq-pulse-dot" /> {step2 ? 'HY Fun · Step 2 CK' : 'HY Fun'}</span>
+          {step2 ? <h1>Know the <em>next step</em>.</h1> : <h1>High yield, <em>fast</em>.</h1>}
           <p>Pick a bank. Every question ends with a short explanation and the six recall ratings, so you can come back to your knowledge gaps.</p>
         </header>
 
         <div className="hf-tiles">
-          {TILES.map((t, i) => (t.soon || t.locked ? (
+          {tiles.map((t, i) => (t.soon || t.locked ? (
             <div key={t.id} className={`hf-tile hf-tile--${t.tone} is-soon${t.locked ? ' is-locked' : ''}`} style={{ '--i': i }} aria-disabled="true">
               <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
               <span className="hf-tile-body">

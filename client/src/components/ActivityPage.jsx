@@ -86,6 +86,7 @@ const MODE_META = {
   hy_anatomy:             { icon: '🦴', label: 'HY Anatomy'        },
   hy_screening:           { icon: '🩻', label: 'HY Screening'      },
   hy_prognosis:           { icon: '🔮', label: 'HY Prognosis'      },
+  hy_next_step:           { icon: '🩺', label: 'Best Next Step'    },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

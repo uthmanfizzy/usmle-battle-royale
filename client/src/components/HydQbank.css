@@ -545,6 +545,33 @@
   --hq-violet-rgb: 251, 191, 36;
 }
 
+/* Best Next Step (Step 2 CK): scrubs teal and coral. */
+.hq-screen--nstep {
+  --hq-bg: #051413;
+  --hq-card: #0c2422;
+  --hq-card-2: #112d2a;
+  --hq-line: rgba(94, 234, 212, 0.18);
+  --hq-text: #ecfdf8;
+  --hq-dim: #a3c9c1;
+  --hq-cyan: #2dd4bf;
+  --hq-cyan-2: #fb7185;
+  --hq-pink: #fb7185;
+  --hq-gold: #fcd34d;
+  --hq-violet: #14b8a6;
+  --hq-deep: #071b19;
+  --hq-track: #15403b;
+  --hq-knob: #1d5650;
+  --hq-pop: #0f2f2b;
+  --hq-on-cyan: #04211d;
+  --hq-text-2: #d5f5ee;
+  --hq-bg-rgb: 5, 20, 19;
+  --hq-card-rgb: 12, 36, 34;
+  --hq-deep-rgb: 7, 27, 25;
+  --hq-cyan-rgb: 45, 212, 191;
+  --hq-pink-rgb: 251, 113, 133;
+  --hq-violet-rgb: 251, 113, 133;
+}
+
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;
