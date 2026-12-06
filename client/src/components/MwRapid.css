@@ -265,13 +265,14 @@
 .mwr .mwr-t--long_term_memory { --t: var(--mwr-t-ltm); }
 
 .mwr .mwr-rate--six { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
-.mwr .mwr-rate-g { display: flex; flex-direction: column; gap: 5px; }
+.mwr .mwr-rate-g { display: flex; flex-direction: column; gap: 5px; width: 100%; }
 .mwr .mwr-rate-gl { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .mwr .mwr-rate-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 @media (max-width: 520px) { .mwr .mwr-rate-row { grid-template-columns: 1fr; } }
 .mwr .mwr-rate--six .mwr-rate-b { justify-content: center; border-radius: 12px; padding: 9px 10px; text-align: center; }
 .mwr .mwr-rate-b:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.mwr .mwr-rate--six.is-locked .mwr-rate-b:hover { border-color: var(--line); }
+.mwr .mwr-rate--six.is-due { animation: nb-rise .3s var(--ease) both; }
+.mwr .mwr-rate--six.is-due .mwr-rate-h { color: var(--accent); font-size: 12.5px; }
 .mwr .mwr-read { display: block; height: 5px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
 .mwr .mwr-read i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
 .mwr .mwr-rate-warn { font-size: 13px; color: var(--mwr-t-careless); }

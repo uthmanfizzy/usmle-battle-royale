@@ -14,10 +14,10 @@ import './MwRapid.css';
  * takes a few minutes. Per-item stats stay in this browser; each run reports
  * its questions and active time to Daily Activity (mode "mw_rapid").
  *
- * After each answer the explanation stays up for at least READ_S seconds;
- * then the student picks one of the six MW Concise ratings (Knowledge Gap …
- * Long-term Memory), which saves it (mode "mw_rapid", fa_question_ratings)
- * and moves on. A "Didn't have it" rating counts as weak for "Weakest first".
+ * After each answer the explanation shows for READ_S seconds, then hides and
+ * only the six MW Concise ratings (Knowledge Gap … Long-term Memory) remain.
+ * A rating can be picked at any time; it saves (mode "mw_rapid",
+ * fa_question_ratings) and moves on. A "Didn't have it" rating counts as weak for "Weakest first".
  *
  * The look is the NBME game mode's (nbmeShell.jsx + Nbme.css): the same
  * colour themes, text size, sound and music, picked in either mode.
@@ -30,7 +30,7 @@ const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); }
 const COUNTS = [10, 20, 40, 0];          // 0 = every item in the selection
 const CLOCKS = [8, 15, 0];               // seconds per question; 0 = untimed
 const ORDERS = [['mix', 'Shuffled'], ['weak', 'Weakest first'], ['new', 'Unseen first']];
-const READ_S = 10;                       // seconds the explanation stays before a rating can be picked
+const READ_S = 15;                       // seconds the explanation shows before it hides and only the ratings remain
 const TAGS = Object.fromEntries(FA_RATINGS.map(t => [t.key, t]));
 const WEAK = FA_RATING_GROUPS[0].items.map(t => t.key);   // "Didn't have it"
 const REVIEW_TABS = [['fix', 'To fix'], ['missed', 'Missed'], ['unsure', 'Weak ratings'], ['skipped', 'Not reached'], ['all', 'All']];
@@ -172,10 +172,12 @@ export default function MwRapid({ onExit }) {
     return () => clearTimeout(t);
   }, [phase, paused, answered, left, prefs.clock, answer]);
 
-  // The explanation clock: the rating buttons unlock after READ_S seconds,
-  // and picking a rating is the only way on. Frozen while paused.
+  // The explanation clock: after READ_S seconds the explanation hides and
+  // only the ratings stay. A rating (any time) is the only way on. Frozen
+  // while paused.
   const curLog = answered ? log[log.length - 1] : null;
-  const canRate = answered && readLeft <= 0;
+  const canRate = answered;
+  const expHidden = answered && readLeft <= 0;
   useEffect(() => {
     if (phase !== 'run' || paused || !answered || readLeft <= 0) return undefined;
     const t = setTimeout(() => setReadLeft(l => Math.max(0, Math.round((l - 0.1) * 10) / 10)), 100);
@@ -315,7 +317,7 @@ export default function MwRapid({ onExit }) {
         <button className="mwr-go" onClick={() => start()} disabled={!pool.length}>
           {pool.length ? `Start ${runLen} question${runLen === 1 ? '' : 's'}` : 'All done for today in these topics'}
         </button>
-        <p className="mwr-hint">Keys: 1–4 to answer · 1–6 to rate · P to pause. Each explanation stays up for {READ_S} seconds, then pick how well you knew it to move on.</p>
+        <p className="mwr-hint">Keys: 1–4 to answer · 1–6 to rate · P to pause. Rate any time to move on; after {READ_S} seconds the explanation hides and only the ratings stay.</p>
       </div>
     );
   }
@@ -501,19 +503,23 @@ export default function MwRapid({ onExit }) {
         {answered && (
           <div className={`mwr-fb ${isRight ? 'is-right' : 'is-wrong'}`}>
             <p className="mwr-fb-head">{isRight ? '✓ Correct' : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
-            {why && <p className="mwr-fb-why"><b>{picked}:</b> {why}</p>}
-            <p className="mwr-fb-k">💡 {cur.k}</p>
-            {cur.hy?.length > 0 ? (
-              <div className="mwr-fb-x">
-                <span className="mwr-fb-x-h">High-yield points</span>
-                <ul className="mwr-hy">{cur.hy.map(h => <li key={h}>{h}</li>)}</ul>
-              </div>
-            ) : cur.x && <p className="mwr-fb-why">{cur.x}</p>}
-            <div className={`mwr-rate mwr-rate--six ${canRate ? '' : 'is-locked'}`} role="group" aria-label="How well did you know this?">
+            {!expHidden && (
+              <>
+                {why && <p className="mwr-fb-why"><b>{picked}:</b> {why}</p>}
+                <p className="mwr-fb-k">💡 {cur.k}</p>
+                {cur.hy?.length > 0 ? (
+                  <div className="mwr-fb-x">
+                    <span className="mwr-fb-x-h">High-yield points</span>
+                    <ul className="mwr-hy">{cur.hy.map(h => <li key={h}>{h}</li>)}</ul>
+                  </div>
+                ) : cur.x && <p className="mwr-fb-why">{cur.x}</p>}
+              </>
+            )}
+            <div className={`mwr-rate mwr-rate--six ${expHidden ? 'is-due' : ''}`} role="group" aria-label="How well did you know this?">
               <span className="mwr-rate-h">
-                {canRate ? 'How well did you know it? Pick one to move on' : `Read the explanation · rate in ${Math.ceil(readLeft)} s`}
+                {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`}
               </span>
-              {!canRate && (
+              {!expHidden && (
                 <span className="mwr-read" aria-hidden="true"><i style={{ width: `${(100 * (READ_S - readLeft)) / READ_S}%` }} /></span>
               )}
               {FA_RATING_GROUPS.map((g, gi) => (
@@ -524,7 +530,7 @@ export default function MwRapid({ onExit }) {
                       const n = gi * 3 + i + 1;
                       return (
                         <button key={t.key} className={`mwr-rate-b mwr-t--${t.key} ${curLog?.tag === t.key ? 'is-on' : ''}`}
-                          disabled={!canRate} onClick={() => rateAndNext(t.key)} title={`${t.label} (key ${n})`}>
+                          onClick={() => rateAndNext(t.key)} title={`${t.label} (key ${n})`}>
                           <span aria-hidden="true">{t.icon}</span> {t.label}<kbd>{n}</kbd>
                         </button>
                       );
