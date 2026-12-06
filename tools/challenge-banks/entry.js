@@ -7,3 +7,4 @@ export { UWC_REPRO_CASES } from '../../client/src/hyd/uwc/repro';
 export { UWC_IMMUNO_CASES } from '../../client/src/hyd/uwc/immuno';
 export { UWC_CARDIO_CASES } from '../../client/src/hyd/uwc/cardio';
 export { BIGOTRY_DATA, BIGOTRY_SUBJECTS } from '../../client/src/hyd/bigotry/bigotryCases';
+export { RISK_SUBJECTS, RISK_DATA } from '../../client/src/hyd/risk/riskCases.js';

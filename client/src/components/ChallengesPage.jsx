@@ -15,7 +15,7 @@ import './ChallengesPage.css';
 // Where to go to work on a challenge ("Play" on its card), by mode.
 const PLAY = {
   inner_circle: '/inner-circle', hy_diseases: '/hy-diseases', hy_pathology: '/hy-pathology', hy_pharmacology: '/hy-pharmacology',
-  hy_bigotry: '/hy-bigotry', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
+  hy_bigotry: '/hy-bigotry', hy_risk: '/hy-risk-factors', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
   hy_arrows: '/hy-arrows', amboss_200: '/amboss-200-concepts', amboss_200_concepts_practice: '/amboss-200-concepts',
   amboss_qbank: '/amboss-qbank', amboss_hy_ethics: '/amboss-ethics', kaplan_hy_ethics: '/kaplan-ethics',
   question_bank_practice: '/medworld', medrx_practice: '/medrx', mehlman_rapid_fire_practice: '/mehlman-rapid-fire',
@@ -63,6 +63,7 @@ const PRESETS = [
   { label: 'HY Diseases in 21 days', v: { kind: 'cover', scope: 'hy_diseases', days: 21 } },
   { label: 'MW Concise Nephrology in 14 days', v: { kind: 'cover', scope: 'uw_concise:nephro', days: 14 } },
   { label: 'HY Bigotry in 7 days', v: { kind: 'cover', scope: 'hy_bigotry', days: 7 } },
+  { label: 'Risk Factors in 7 days', v: { kind: 'cover', scope: 'hy_risk', days: 7 } },
   { label: 'FA HY Qs in 30 days', v: { kind: 'cover', scope: 'fa_hy_qs', days: 30 } },
   { label: '1,000 questions in 30 days', v: { kind: 'questions', scope: '_all', target: 1000, days: 30 } },
   { label: '40 hours of study in 30 days', v: { kind: 'minutes', scope: '_all', target: 40, days: 30 } },

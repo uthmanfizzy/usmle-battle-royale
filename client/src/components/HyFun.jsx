@@ -41,6 +41,10 @@ const TILES = [
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
     sub: 'Who walks in with what: ancestry, place and job point to the classic diagnosis. 111 questions — Sarcoid, Tay-Sachs, valley fever and more.',
   },
+  {
+    id: 'risk', href: '/hy-risk-factors', icon: '🎯', name: 'Risk Factors', tone: 'risk',
+    sub: '#1 risk factors, most common causes and most serious complications, system by system — plus teratogens and military medicine. 279 quick questions.',
+  },
 ];
 
 export default function HyFun({ onExit }) {

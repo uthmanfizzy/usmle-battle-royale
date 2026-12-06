@@ -1,5 +1,5 @@
 // Builds server/challenges/banks.json: the case ids of the client-side Qbanks
-// (MW Concise, HY Bigotry), per subject, so a Personal Challenge can be
+// (MW Concise, HY Bigotry, Risk Factors), per subject, so a Personal Challenge can be
 // "finish this bank". Ratings are stored under these ids. Rerun after adding
 // cases:
 //   node tools/challenge-banks/build.mjs
@@ -27,6 +27,10 @@ const banks = {
   hy_bigotry: {
     label: 'HY Bigotry', icon: '🌍', group: 'HY Fun Qbanks',
     subjects: m.BIGOTRY_SUBJECTS.map(s => ({ id: s.id, name: s.name, icon: s.icon, ids: ids(m.BIGOTRY_DATA[s.id].cases) })),
+  },
+  hy_risk: {
+    label: 'Risk Factors', icon: '🎯', group: 'HY Fun Qbanks',
+    subjects: m.RISK_SUBJECTS.map(s => ({ id: s.id, name: s.name, icon: s.icon, ids: ids(m.RISK_DATA[s.id].cases) })),
   },
 };
 const file = path.resolve(here, '../../server/challenges/banks.json');

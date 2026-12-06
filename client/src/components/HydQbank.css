@@ -434,6 +434,35 @@
   --hq-violet-rgb: 255, 200, 87;
 }
 
+/* ── HY Risk Factors: same layout, "hazard" colours ──────────────────────
+   Deep oxblood glass, warning red-orange as the lead accent, hazard amber
+   second. Only the tokens change. */
+.hq-screen--risk {
+  --hq-bg: #150707;
+  --hq-card: #2a0f0d;
+  --hq-card-2: #331411;
+  --hq-line: rgba(255, 140, 110, 0.18);
+  --hq-text: #fff3ef;
+  --hq-dim: #e0b1a5;
+  --hq-cyan: #ff7a59;
+  --hq-cyan-2: #ffc94d;
+  --hq-pink: #ffc94d;
+  --hq-gold: #ffd76e;
+  --hq-violet: #e2483a;
+  --hq-deep: #1e0a09;
+  --hq-track: #3e1914;
+  --hq-knob: #4d2019;
+  --hq-pop: #3a1512;
+  --hq-on-cyan: #2a0a05;
+  --hq-text-2: #ffe6de;
+  --hq-bg-rgb: 21, 7, 7;
+  --hq-card-rgb: 42, 15, 13;
+  --hq-deep-rgb: 30, 10, 9;
+  --hq-cyan-rgb: 255, 122, 89;
+  --hq-pink-rgb: 255, 201, 77;
+  --hq-violet-rgb: 255, 201, 77;
+}
+
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;
