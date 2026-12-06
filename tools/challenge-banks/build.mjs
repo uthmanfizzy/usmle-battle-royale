@@ -32,6 +32,10 @@ const banks = {
     label: 'Risk Factors', icon: '🎯', group: 'HY Fun Qbanks',
     subjects: m.RISK_SUBJECTS.map(s => ({ id: s.id, name: s.name, icon: s.icon, ids: ids(m.RISK_DATA[s.id].cases) })),
   },
+  hy_anatomy: {
+    label: 'HY Anatomy', icon: '🦴', group: 'HY Fun Qbanks',
+    subjects: m.ANAT_SUBJECTS.map(s => ({ id: s.id, name: s.name, icon: s.icon, ids: ids(m.ANAT_DATA[s.id].cases) })),
+  },
 };
 const file = path.resolve(here, '../../server/challenges/banks.json');
 writeFileSync(file, JSON.stringify({ built: new Date().toISOString().slice(0, 10), banks }) + '\n');

@@ -70,6 +70,7 @@ const VitaminVault      = lazy(() => import('./components/VitaminVault'));
 const OncoAtlas         = lazy(() => import('./components/OncoAtlas'));
 const HyBigotry         = lazy(() => import('./components/HyBigotry'));
 const HyRisk            = lazy(() => import('./components/HyRisk'));
+const HyAnatomy         = lazy(() => import('./components/HyAnatomy'));
 const LabRange          = lazy(() => import('./components/LabRange'));
 const MinigamesPage     = lazy(() => import('./components/MinigamesPage'));
 const FAImages          = lazy(() => import('./components/FAImages'));
@@ -259,6 +260,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/onco-atlas" element={<RouteErrorBoundary name="OncoAtlas"><StudyTracked mode="onco_atlas"><OncoAtlas onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />
                 <Route path="/hy-bigotry" element={<RouteErrorBoundary name="HyBigotry"><HyBigotry onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-risk-factors" element={<RouteErrorBoundary name="HyRisk"><HyRisk onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-anatomy" element={<RouteErrorBoundary name="HyAnatomy"><HyAnatomy onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 {/* Old address (it was a minigame called Classic Patient). */}
                 <Route path="/classic-patient" element={<Navigate to="/hy-bigotry" replace />} />
                 <Route path="/username-setup" element={<UsernameSetupPage />} />

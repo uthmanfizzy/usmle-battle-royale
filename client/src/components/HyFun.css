@@ -16,6 +16,7 @@
 .hf-tile--pharm { --a: 255, 200, 87; --b: 62, 224, 143; }
 .hf-tile--bigotry { --a: 214, 170, 110; --b: 255, 140, 90; }
 .hf-tile--risk { --a: 255, 122, 89; --b: 255, 201, 77; }
+.hf-tile--anat { --a: 79, 209, 197; --b: 255, 159, 128; }
 .hf-tile.is-soon { cursor: default; opacity: 0.6; filter: saturate(0.6); }
 .hf-tile.is-soon:hover { transform: none; border-color: rgba(var(--a), 0.4); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
 .hf-tile-icon { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 16px; font-size: 1.9rem; background: rgba(var(--a), 0.16); border: 1px solid rgba(var(--a), 0.4); }

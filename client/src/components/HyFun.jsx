@@ -45,6 +45,10 @@ const TILES = [
     id: 'risk', href: '/hy-risk-factors', icon: '🎯', name: 'Risk Factors', tone: 'risk',
     sub: '#1 risk factors, most common causes and most serious complications, system by system — plus teratogens and military medicine. 279 quick questions.',
   },
+  {
+    id: 'anatomy', href: '/hy-anatomy', icon: '🦴', name: 'HY Anatomy', tone: 'anat',
+    sub: 'The 100 most important anatomy and embryology concepts: nerve injuries, landmarks, vessels, clefts and cysts, region by region. 240 quick questions.',
+  },
 ];
 
 export default function HyFun({ onExit }) {

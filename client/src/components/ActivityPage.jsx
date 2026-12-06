@@ -82,6 +82,7 @@ const MODE_META = {
   classic_patient:        { icon: '🌍', label: 'HY Bigotry'        }, // before it became a Qbank
   hy_bigotry:             { icon: '🌍', label: 'HY Bigotry'        },
   hy_risk:                { icon: '🎯', label: 'Risk Factors'      },
+  hy_anatomy:             { icon: '🦴', label: 'HY Anatomy'        },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

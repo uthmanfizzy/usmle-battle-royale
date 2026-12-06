@@ -463,6 +463,34 @@
   --hq-violet-rgb: 255, 201, 77;
 }
 
+/* ── HY Anatomy: same layout, "dissection lab" colours ──────────────────
+   Deep teal-slate glass, bone-white text, aqua lead accent, coral second. */
+.hq-screen--anat {
+  --hq-bg: #061214;
+  --hq-card: #0d2226;
+  --hq-card-2: #11292e;
+  --hq-line: rgba(120, 220, 210, 0.18);
+  --hq-text: #eefaf8;
+  --hq-dim: #a3c9c4;
+  --hq-cyan: #4fd1c5;
+  --hq-cyan-2: #ff9f80;
+  --hq-pink: #ff9f80;
+  --hq-gold: #ffd48a;
+  --hq-violet: #2fa79b;
+  --hq-deep: #081a1d;
+  --hq-track: #16343a;
+  --hq-knob: #1d424a;
+  --hq-pop: #133037;
+  --hq-on-cyan: #04211e;
+  --hq-text-2: #dcf3f0;
+  --hq-bg-rgb: 6, 18, 20;
+  --hq-card-rgb: 13, 34, 38;
+  --hq-deep-rgb: 8, 26, 29;
+  --hq-cyan-rgb: 79, 209, 197;
+  --hq-pink-rgb: 255, 159, 128;
+  --hq-violet-rgb: 255, 159, 128;
+}
+
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;

@@ -61,7 +61,7 @@ export const PLANNER_MODES = [
   T('pathway_navigator', 'Pathway Navigator', '🧭'), T('onco_atlas', 'Onco Atlas', '🎗️'),
   // HY Fun and MW Concise are Qbanks: each run reports its questions answered.
   Q('hy_diseases', 'HY Diseases', '🩺', 75, 'HY Fun & Concise'), Q('hy_pathology', 'HY Pathology', '🔬', 75, 'HY Fun & Concise'),
-  Q('hy_pharmacology', 'HY Pharmacology', '💊', 75, 'HY Fun & Concise'), Q('hy_bigotry', 'HY Bigotry', '🌍', 60, 'HY Fun & Concise'), Q('hy_risk', 'Risk Factors', '🎯', 60, 'HY Fun & Concise'),
+  Q('hy_pharmacology', 'HY Pharmacology', '💊', 75, 'HY Fun & Concise'), Q('hy_bigotry', 'HY Bigotry', '🌍', 60, 'HY Fun & Concise'), Q('hy_risk', 'Risk Factors', '🎯', 60, 'HY Fun & Concise'), Q('hy_anatomy', 'HY Anatomy', '🦴', 60, 'HY Fun & Concise'),
   Q('uw_concise', 'MW Concise', '⚡', 90, 'HY Fun & Concise'),
   Q('mw_rapid', 'Medworld Rapid', '🎯', 25, 'HY Fun & Concise'),
 ];
