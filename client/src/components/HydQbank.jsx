@@ -1456,6 +1456,55 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
  * are explained by tapping them in the question, not repeated here.
  */
 const sentences = (t) => String(t || '').split(/(?<=[a-z0-9)%\]][.!?])\s+(?=[A-Z0-9"(])/).map(v => v.trim()).filter(Boolean);
+// A sentence that is really a list ("One deletion is silent; two give …;
+// three give …") reads as a wall of text on one bullet. Split it at its
+// top-level semicolons (not inside brackets) into one line per part; a
+// "Lead: a; b; c" sentence keeps its lead as the heading of the parts.
+function splitTop(t, ch) {
+  const out = []; let depth = 0, from = 0;
+  for (let i = 0; i < t.length; i += 1) {
+    const c = t[i];
+    if (c === '(' || c === '[') depth += 1;
+    else if ((c === ')' || c === ']') && depth > 0) depth -= 1;
+    else if (c === ch && depth === 0) { out.push(t.slice(from, i)); from = i + 1; }
+  }
+  out.push(t.slice(from));
+  return out.map(v => v.trim()).filter(Boolean);
+}
+const tidyPart = (v) => {
+  const t = v.replace(/^(and|or|but)\s+/i, '').replace(/[.;]\s*$/, '');
+  // Capitalise a plain lowercase first word ("two give…"), but leave labels
+  // like "c wave", "aVL" or "hrHPV" alone.
+  return /^[a-z]{2,}\b/.test(t) ? t[0].toUpperCase() + t.slice(1) : t;
+};
+function listOf(sentence) {
+  const parts = splitTop(sentence, ';');
+  if (parts.length < 3) return null;
+  let lead = null;
+  const first = splitTop(parts[0], ':');
+  if (first.length === 2 && first[0].length <= 60) { lead = first[0]; parts[0] = first[1]; }
+  return { lead, items: parts.map(tidyPart) };
+}
+/** Explanation sentences as list items; list-like sentences become sub-bullets. */
+function ExpLines({ text }) {
+  return sentences(text).flatMap((l, i) => {
+    const list = listOf(l);
+    if (!list) return [<li key={i}>{l}</li>];
+    if (!list.lead) return list.items.map((v, j) => <li key={`${i}-${j}`}>{v}.</li>);
+    return [(
+      <li key={i} className="uwc-exp-li--list">
+        {list.lead}:
+        <ul className="uwc-exp-sub">{list.items.map((v, j) => <li key={j}>{v}</li>)}</ul>
+      </li>
+    )];
+  });
+}
+
+// A case's name as a short title. HY Pathology names a case by its whole
+// mechanism ("Three α-globin genes deleted, so excess β chains form
+// tetramers"), which makes a clumsy heading; its tag names the disease.
+const shortName = (c) => (c && c.name && c.name.length > 40 && c.tag ? c.tag : c?.name);
+
 function recallOf(h) {
   const m = /^([^:]{3,70}):\s+(.+)$/.exec(h);
   return m ? { key: m[1], body: m[2][0].toUpperCase() + m[2].slice(1) } : { key: null, body: h };
@@ -1486,7 +1535,15 @@ function mwCard({ key, prompt, answer, more }) {
     if (/^(it|this|they|these)\b/i.test(cue)) cue = cue.replace(/^(it|this|they|these)\b/i, topic);
     const lc = cue.toLowerCase();
     const low = /^[A-Z][a-z]/.test(cue) ? cue[0].toLowerCase() + cue.slice(1) : cue;
-    q = lc.includes(base) || lc.startsWith(first) || cue.startsWith(topic) ? cue : `${topic}: ${low}`;
+    // The cue stands alone when it already names the topic ("Thalassaemias
+    // give …" under "HbH disease (α-thalassaemia)") or is a fact of its own
+    // ("α-thal → gene deletions").
+    const stem6 = (w) => w.toLowerCase().replace(/[^a-z]/g, '').slice(0, 6);
+    const topicStems = topic.split(/[\s()/-]+/).map(stem6).filter(w => w.length === 6);
+    const named = cue.split(/[\s()/-]+/).some(w => { const st = stem6(w); return st.length === 6 && topicStems.includes(st); });
+    const several = /\s/.test(cue.trim()) && !/^___/.test(prompt);
+    if (!several && !/^___/.test(prompt) && (lc.startsWith(first) || named)) q = topic; // "HbC" under "HbC disease"
+    else q = lc.includes(base) || (several && (lc.startsWith(first) || named)) || cue.startsWith(topic) || /→$/.test(prompt) ? cue : `${topic}: ${low}`;
   }
   return { key: q, body: more ? `${answer}. ${more}.` : answer };
 }
@@ -1511,7 +1568,7 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
         <section className="uwc-exp-sec uwc-exp-sec--bottom">
           <h4><span aria-hidden="true">◆</span> The answer, explained</h4>
           <ul className="uwc-exp-lines">
-            {sentences(x).map((l, i) => <li key={i}>{l}</li>)}
+            <ExpLines text={x} />
           </ul>
         </section>
       )}
@@ -1519,7 +1576,7 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
         <section className="uwc-exp-sec uwc-exp-sec--vs">
           <h4><span aria-hidden="true">⚖</span> How it differs from {vs.name}</h4>
           <ul className="uwc-exp-lines">
-            {sentences(vs.text).map((l, i) => <li key={i}>{l}</li>)}
+            <ExpLines text={vs.text} />
           </ul>
         </section>
       )}
@@ -2221,9 +2278,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 x={q?.x || c.learn?.plain}
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
-                vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: BY_ID[vsId]?.name || vsId, text: vsText } : null}
+                vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(BY_ID[vsId]) || vsId, text: vsText } : null}
                 rows={[] /* why-nots open by tapping a choice, not listed here */}
-                title={bank.hyf && !bank.plainRecall ? (c.orig ? correct : cols ? null : (c.name || c.a || null)) : null}
+                title={bank.hyf && !bank.plainRecall ? (c.orig ? correct : cols ? null : (shortName(c) || c.a || null)) : null}
                 pick={pick}
                 showLabel={(o) => (cols ? cellsFor(o.label).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ') : o.label)}
               />

@@ -16,7 +16,7 @@ export default [
       'tired and breathless': 'Anaemia reduces oxygen delivery.',
     },
     x: 'Iron is needed to make haem. When iron stores run out, usually from blood loss, red cells are made smaller and paler than normal. Ferritin falls, transferrin (TIBC) rises and the patient becomes tired, pale and breathless.',
-    hy: ['Iron deficiency: low ferritin, high TIBC, low serum iron and transferrin saturation; in an older adult, look for a bleeding colon cancer.', 'Plummer-Vinson syndrome is iron deficiency with oesophageal webs and glossitis.'],
+    hy: ['Iron deficiency: low ferritin, high TIBC', 'Iron deficiency: low serum iron and transferrin saturation', 'Iron deficiency in an older adult: look for a bleeding colon cancer', 'Plummer-Vinson syndrome: iron deficiency, oesophageal webs, glossitis'],
     lookalikes: {
       hm_acd: 'Anaemia of chronic disease has HIGH ferritin and LOW TIBC, because hepcidin locks iron away.',
       hm_beta_thal: 'Beta-thalassaemia trait or disease has a very low MCV with normal or high iron and raised HbA2.',
@@ -36,7 +36,7 @@ export default [
       '9-month-old boy': 'Symptoms start after 6 months, when HbF falls and β chains should take over.',
     },
     x: 'In beta-thalassaemia major, both beta-globin genes make little or no beta chain. Excess alpha chains clump inside red cell precursors and destroy them, so red cell production is ineffective. Symptoms start at around 6 months, when fetal haemoglobin is replaced, with severe anaemia, marrow expansion and a big spleen.',
-    hy: ['Beta-thalassaemia major needs lifelong transfusions, which cause iron overload (secondary haemochromatosis) unless chelation is given.', 'Marrow expansion gives a "crew-cut" skull X-ray; parvovirus B19 can trigger an aplastic crisis.'],
+    hy: ['β-thalassaemia major: lifelong transfusions', 'Transfusion iron overload: secondary haemochromatosis (needs chelation)', 'β-thal marrow expansion: crew-cut skull X-ray, chipmunk face', 'Parvovirus B19 in β-thalassaemia: aplastic crisis'],
     lookalikes: {
       hm_alpha_thal: 'HbH disease (alpha-thalassaemia) has excess beta chains forming β4 tetramers, not high HbF.',
       hm_iron_def: 'Iron deficiency has low ferritin and high TIBC, with normal electrophoresis.',
@@ -56,7 +56,7 @@ export default [
       'moderate microcytic anaemia': 'HbH disease (three gene deletions) gives a moderate microcytic haemolytic anaemia.',
     },
     x: 'Alpha-globin comes from four genes. In HbH disease, three of the four are deleted, so alpha chains are scarce and the extra beta chains form unstable β4 tetramers (HbH). These damage red cells, causing a moderate haemolytic microcytic anaemia.',
-    hy: ['Alpha-thalassaemia by genes lost: 1 = silent carrier, 2 = trait (cis deletion more common in Asian, trans in African ancestry), 3 = HbH (β4), 4 = Hb Barts (γ4) with hydrops fetalis.'],
+    hy: ['1 α-gene deleted: silent carrier', '2 α-genes deleted: α-thal trait (cis in Asian, trans in African ancestry)', '3 α-genes deleted: HbH disease (β4)', '4 α-genes deleted: Hb Barts (γ4), hydrops fetalis'],
     lookalikes: {
       hm_beta_thal: 'Beta-thalassaemia major lacks beta chains, so HbF is high and HbA almost absent.',
       hm_iron_def: 'Iron deficiency has low ferritin and high TIBC, with normal electrophoresis.',
@@ -76,7 +76,7 @@ export default [
       '2-year-old boy': 'Toddlers put paint chips in their mouths and absorb lead well.',
     },
     x: 'Lead blocks two enzymes of haem synthesis, ALA dehydratase and ferrochelatase, so haem cannot be made properly and a microcytic anaemia develops. It also damages nerves, the gut and the kidneys. Children get abdominal pain, constipation and developmental delay; adults get neuropathy such as wrist or foot drop.',
-    hy: ['Lead poisoning: raised ALA and protoporphyrin, ringed sideroblasts in the marrow and basophilic stippling; lead lines on gums and long bones.', 'Chelation: succimer in children; dimercaprol and EDTA for severe poisoning.'],
+    hy: ['Lead poisoning labs: raised ALA and protoporphyrin', 'Lead poisoning smear: basophilic stippling', 'Lead poisoning marrow: ringed sideroblasts', 'Lead poisoning X-ray: lead lines in long bones', 'Lead chelation in children: succimer', 'Severe lead poisoning: dimercaprol and EDTA'],
     lookalikes: {
       hm_sideroblastic: 'Sideroblastic anaemia also has ringed sideroblasts, but from an ALA synthase defect, alcohol or B6 lack, without lead exposure.',
       hm_iron_def: 'Iron deficiency has low ferritin and no basophilic stippling.',
@@ -94,7 +94,7 @@ export default [
       'microcytic anaemia': 'Haem cannot be completed, so cells are small despite plenty of iron.',
     },
     x: 'In sideroblastic anaemia, the cell has iron but cannot put it into haem. Iron then piles up in mitochondria around the nucleus, forming ringed sideroblasts. Causes include an inherited X-linked ALA synthase defect, alcohol, lead, isoniazid and copper deficiency.',
-    hy: ['Sideroblastic anaemia: high iron, normal or low TIBC and high ferritin; the X-linked form may respond to pyridoxine (B6), the cofactor for ALA synthase.'],
+    hy: ['Sideroblastic anaemia: high iron, high ferritin', 'Sideroblastic anaemia TIBC: not raised', 'X-linked sideroblastic anaemia: may respond to pyridoxine (B6)'],
     lookalikes: {
       hm_iron_def: 'Iron deficiency has LOW iron and ferritin with high TIBC.',
       hm_lead: 'Lead poisoning has ringed sideroblasts too, but with basophilic stippling, abdominal pain and neuropathy after lead exposure.',
@@ -113,7 +113,7 @@ export default [
       'weakness in her arms, anxiety and confusion': 'Neurovisceral attack: motor neuropathy and psychiatric symptoms.',
     },
     x: 'AIP is a partial lack of porphobilinogen deaminase in haem synthesis. When triggers increase ALA synthase activity, the precursors ALA and porphobilinogen build up and poison nerves. Attacks bring the 5 Ps: painful abdomen, port-wine pee, polyneuropathy, psychological symptoms and precipitation by drugs, alcohol or fasting.',
-    hy: ['Treat AIP attacks with hemin and glucose, which switch off ALA synthase; there is no photosensitivity (unlike porphyria cutanea tarda).'],
+    hy: ['AIP attack treatment: hemin and glucose (switch off ALA synthase)', 'AIP skin: no photosensitivity (unlike porphyria cutanea tarda)'],
     lookalikes: {
       hm_pct: 'Porphyria cutanea tarda causes blistering skin on sun-exposed areas, without abdominal pain or neuropathy.',
       hm_lead: 'Lead poisoning gives abdominal pain and neuropathy with a microcytic anaemia and basophilic stippling.',
@@ -151,7 +151,7 @@ export default [
       'vomiting, abdominal pain': 'Iron is corrosive to the gut mucosa.',
     },
     x: 'Large doses of iron overwhelm the body\'s binding proteins. Free iron produces free radicals and damages cell membranes, first in the gut and then in the liver and other organs. Children get vomiting and GI bleeding, then shock, metabolic acidosis and multi-organ failure; scarring can later block the gut.',
-    hy: ['Treat acute iron poisoning with chelation using deferoxamine (and supportive care); chronic iron overload is treated with phlebotomy or chelation.'],
+    hy: ['Acute iron poisoning antidote: deferoxamine', 'Chronic iron overload treatment: phlebotomy or chelation'],
     lookalikes: {
       hm_lead: 'Lead poisoning is a slow, chronic exposure with anaemia, basophilic stippling and developmental delay.',
       hm_pct: 'Porphyria cutanea tarda causes blistering skin in adults, often with iron overload but not acute poisoning.',
@@ -188,7 +188,7 @@ export default [
       'fatigue, gum bleeding and recurrent infections': 'Pancytopenia: anaemia, bleeding and infections.',
     },
     x: 'Aplastic anaemia is failure or destruction of the marrow\'s stem cells. Without them, red cells, white cells and platelets all fall, causing tiredness, infections and bleeding. Causes include radiation, viruses, drugs, Fanconi anaemia and immune attack.',
-    hy: ['Aplastic anaemia causes pancytopenia with a hypocellular, fatty marrow; treat with withdrawal of the cause, immunosuppression (antithymocyte globulin, cyclosporine) or a marrow transplant.'],
+    hy: ['Aplastic anaemia: pancytopenia, fatty hypocellular marrow', 'Aplastic anaemia treatment: remove the cause, immunosuppression (ATG, cyclosporine), marrow transplant'],
     lookalikes: {
       hm_fanconi: 'Fanconi anaemia is an inherited marrow failure in a child with short stature, café-au-lait spots and thumb defects.',
       hm_mds: 'Myelodysplastic syndrome has low counts with a FULL marrow of abnormal-looking cells.',
@@ -207,7 +207,7 @@ export default [
       'bruising and pallor': 'Marrow failure causes thrombocytopenia and anaemia.',
     },
     x: 'Fanconi anaemia is an inherited defect in the repair of DNA cross-links. Cells, especially marrow stem cells, die easily, so the marrow fails in childhood. Children have short stature, skin and thumb or radius changes, and a high risk of leukaemia and other cancers.',
-    hy: ['Fanconi anaemia is an autosomal recessive DNA cross-link repair defect causing aplastic anaemia, with normocytic or macrocytic red cells and a predisposition to cancer.'],
+    hy: ['Fanconi anaemia: autosomal recessive DNA cross-link repair defect', 'Fanconi anaemia course: aplastic anaemia and cancer predisposition'],
     lookalikes: {
       hm_aplastic: 'Acquired aplastic anaemia has no birth defects and follows drugs, viruses or radiation.',
       hm_all: 'ALL also lowers blood counts in a child, but the marrow is packed with lymphoblasts.',
@@ -246,7 +246,7 @@ export default [
       'repeated pain crises': 'Vaso-occlusive crises from sickled cells blocking small vessels.',
     },
     x: 'A single point mutation (glutamic acid to valine) in beta-globin makes HbS. When oxygen is low, HbS polymerises and the red cells sickle, block small vessels and are destroyed early. This causes haemolytic anaemia, pain crises, organ infarcts and a spleen that is lost early in life.',
-    hy: ['Sickle complications: acute chest syndrome (a common cause of death), stroke, avascular necrosis, priapism, renal papillary necrosis and aplastic crisis with parvovirus B19.', 'Hydroxyurea raises HbF and reduces crises; sickle trait protects against malaria.'],
+    hy: ['Sickle cell complications: acute chest syndrome, stroke, avascular necrosis, priapism', 'Acute chest syndrome: a common cause of death in sickle cell', 'Hydroxyurea in sickle cell: raises HbF, fewer crises', 'Sickle trait: protects against malaria'],
     lookalikes: {
       hm_hbc: 'HbC disease (Glu→Lys) gives a milder anaemia with target cells and crystals, without vaso-occlusive crises.',
       hm_spherocytosis: 'Hereditary spherocytosis gives spherocytes and a BIG spleen, without vaso-occlusion.',
@@ -323,7 +323,7 @@ export default [
       'quickly jaundiced': 'Jaundice in the first 24 hours is always pathological.',
     },
     x: 'At the first delivery, fetal Rh-positive cells enter the Rh-negative mother\'s blood and she makes anti-D antibodies. In the next Rh-positive pregnancy, her IgG crosses the placenta and destroys the baby\'s red cells. The baby can develop severe anaemia, heart failure with oedema (hydrops fetalis) and jaundice.',
-    hy: ['Give anti-D immunoglobulin (RhoGAM) to Rh-negative mothers at around 28 weeks and after delivery of an Rh-positive baby.', 'ABO haemolytic disease (an O mother with an A or B baby) can occur in a first pregnancy and is usually mild.'],
+    hy: ['Anti-D (RhoGAM) given to: Rh-negative mothers', 'Anti-D (RhoGAM) timing: 28 weeks and after delivery', 'ABO haemolytic disease: O mother, A or B baby, first pregnancy, mild'],
     lookalikes: {
       hm_cold_aiha: 'Cold agglutinin disease is the patient\'s own IgM after Mycoplasma or EBV, not maternal antibody.',
       hm_spherocytosis: 'Hereditary spherocytosis causes newborn jaundice too, but is Coombs-negative and runs in the family.',
@@ -344,7 +344,7 @@ export default [
       'PT, platelet count and bleeding time are normal': 'Only the intrinsic pathway is affected; platelets work normally.',
     },
     x: 'Haemophilia A is a lack of clotting factor VIII, inherited on the X chromosome. The platelet plug forms, but the clotting cascade cannot make enough fibrin to secure it. Boys get deep bleeding into joints and muscles and prolonged bleeding after injury.',
-    hy: ['Haemophilia A (factor VIII), B (factor IX) and C (factor XI) all prolong the PTT; treat A with factor VIII concentrate or desmopressin in mild cases, and emicizumab.'],
+    hy: ['Haemophilia PTT: prolonged (A, B and C)', 'Haemophilia A treatment: factor VIII concentrate, desmopressin if mild, emicizumab', 'Haemophilia B: factor IX', 'Haemophilia C: factor XI'],
     lookalikes: {
       hm_vwd: 'Von Willebrand disease gives mucosal bleeding (nosebleeds, heavy periods) with a long BLEEDING TIME, and affects both sexes.',
       hm_dic: 'DIC prolongs PT and PTT with low platelets and fibrinogen in a very sick patient.',
@@ -363,7 +363,7 @@ export default [
       'Platelet count is normal': 'vWF helps platelets stick, so the count is normal but function is poor.',
     },
     x: 'Von Willebrand factor does two jobs: it sticks platelets to exposed collagen and it carries and protects factor VIII. When it is low or faulty, platelets cannot adhere well and factor VIII levels fall. It is the most common inherited bleeding disorder, usually mild, causing nosebleeds and heavy periods.',
-    hy: ['Von Willebrand disease: prolonged bleeding time with normal platelets and a normal or prolonged PTT; ristocetin cofactor test is abnormal.', 'Treat with desmopressin, which releases vWF stored in endothelial cells, or vWF concentrate.'],
+    hy: ['Von Willebrand disease: long bleeding time, normal platelet count', 'vWD PTT: may be prolonged (low factor VIII)', 'vWD ristocetin cofactor test: abnormal', 'vWD treatment: desmopressin (releases stored vWF) or vWF concentrate'],
     lookalikes: {
       hm_hemophilia_a: 'Haemophilia A is boys with deep joint bleeds, a long PTT and a NORMAL bleeding time.',
       hm_bernard: 'Bernard-Soulier also has a long bleeding time, but with low, GIANT platelets.',
@@ -384,7 +384,7 @@ export default [
       'bleeding gums': 'Mucocutaneous bleeding from low platelets.',
     },
     x: 'In ITP, antibodies (usually against GpIIb/IIIa) coat platelets, and macrophages in the spleen remove them. The marrow makes more, but not enough. It often follows a viral illness in children; in adults it can be chronic or linked to SLE, HIV, HCV or CLL.',
-    hy: ['ITP is isolated thrombocytopenia with increased megakaryocytes; treat with glucocorticoids, IVIG, rituximab, TPO receptor agonists (eltrombopag, romiplostim) or splenectomy if refractory.'],
+    hy: ['ITP: isolated low platelets, increased megakaryocytes', 'ITP treatment: steroids, IVIG, rituximab, TPO agonists, splenectomy if refractory'],
     lookalikes: {
       hm_ttp: 'TTP has low platelets PLUS haemolysis with schistocytes, fever, confusion and kidney injury.',
       hm_hus: 'HUS has low platelets with haemolysis and kidney failure after bloody diarrhoea.',
@@ -406,7 +406,7 @@ export default [
       'bruising': 'Thrombocytopenia causes bruising and petechiae.',
     },
     x: 'ADAMTS13 normally cuts large von Willebrand factor multimers into smaller pieces. In TTP it is missing, often from an autoantibody, so huge vWF multimers make platelets clump in small vessels. Platelets are used up and red cells are shredded, damaging the brain and kidneys.',
-    hy: ['TTP and HUS share the triad of thrombocytopenia, microangiopathic haemolytic anaemia and acute kidney injury; TTP adds fever and neurological symptoms.', 'Treat TTP urgently with plasma exchange, glucocorticoids and rituximab.'],
+    hy: ['TTP and HUS triad: low platelets, MAHA, kidney injury', 'TTP adds: fever and neurological symptoms', 'TTP treatment: urgent plasma exchange, steroids, rituximab'],
     lookalikes: {
       hm_hus: 'HUS is usually a child with bloody diarrhoea from Shiga toxin-producing E coli, with kidney failure.',
       hm_dic: 'DIC has prolonged PT and PTT and low fibrinogen, because clotting factors are consumed.',
@@ -443,7 +443,7 @@ export default [
       'Bleeding time is prolonged': 'Platelets cannot adhere to vWF without GpIb.',
     },
     x: 'In Bernard-Soulier syndrome, platelets lack GpIb, the receptor that binds von Willebrand factor. Without it they cannot stick to damaged vessel walls, so the first platelet plug fails. Patients have mucosal bleeding, giant platelets and a mildly low count.',
-    hy: ['Bernard-Soulier: GpIb defect in platelet-to-vWF ADHESION, with big platelets and low count; Glanzmann is a GpIIb/IIIa defect in AGGREGATION.'],
+    hy: ['Bernard-Soulier: GpIb defect, no ADHESION to vWF', 'Bernard-Soulier platelets: big and few', 'Glanzmann: GpIIb/IIIa defect, no AGGREGATION'],
     lookalikes: {
       hm_glanzmann: 'Glanzmann thrombasthenia has a NORMAL platelet count and size, with no clumping on the smear (GpIIb/IIIa).',
       hm_vwd: 'Von Willebrand disease has normal-sized platelets and a ristocetin test that corrects with normal plasma.',
@@ -483,7 +483,7 @@ export default [
       'has bruises': 'Consumption of platelets and factors causes bleeding.',
     },
     x: 'In DIC, a trigger such as sepsis, trauma, obstetric problems or cancer switches on clotting throughout the body. Tiny clots block vessels while platelets and clotting factors are used up, so the patient both clots and bleeds. PT and PTT lengthen, fibrinogen falls and D-dimer rises.',
-    hy: ['Causes of DIC: SSSTOP — Sepsis (gram-negative), Snake bites, heat Stroke, Trauma, Obstetric complications, Pancreatitis (plus malignancy and transfusion).', 'Acute promyelocytic leukaemia often presents with DIC.'],
+    hy: ['Causes of DIC (SSSTOP): sepsis, snake bites, heat stroke, trauma, obstetric, pancreatitis', 'Leukaemia that presents with DIC: acute promyelocytic (APL)'],
     lookalikes: {
       hm_ttp: 'TTP has schistocytes and low platelets with NORMAL PT, PTT and fibrinogen.',
       hm_hus: 'HUS has haemolysis, low platelets and kidney failure with normal clotting times.',
@@ -501,7 +501,7 @@ export default [
       'hip replacement': 'Orthopedic surgery has the highest HIT risk.',
     },
     x: 'In HIT, IgG antibodies form against heparin bound to platelet factor 4. They activate platelets, which release more PF4 and clump, so platelet counts fall while new clots form. It usually starts 5–10 days after heparin is begun.',
-    hy: ['In HIT, stop all heparin and start a non-heparin anticoagulant such as argatroban, bivalirudin or fondaparinux; do not start warfarin until platelets recover.'],
+    hy: ['HIT: stop all heparin', 'HIT anticoagulant: argatroban, bivalirudin or fondaparinux', 'Warfarin in HIT: wait until platelets recover'],
     lookalikes: {
       hm_itp: 'ITP lowers platelets with BLEEDING, not clotting, and is not tied to heparin.',
       hm_dic: 'DIC has prolonged PT and PTT and low fibrinogen in a critically ill patient.',
@@ -520,7 +520,7 @@ export default [
       'platelets, PT and PTT are normal': 'Factor V Leiden does not change routine clotting tests.',
     },
     x: 'Factor V Leiden is a point mutation in factor V that stops activated protein C from breaking it down. Factor V stays active for longer and makes more thrombin. It is the most common inherited cause of a clotting tendency, causing DVTs, cerebral vein clots and recurrent pregnancy loss.',
-    hy: ['Factor V Leiden is the most common inherited thrombophilia (autosomal dominant, Arg506Gln); other hereditary thrombophilias are prothrombin G20210A, antithrombin deficiency and protein C or S deficiency.'],
+    hy: ['Factor V Leiden: most common inherited thrombophilia (Arg506Gln)', 'More inherited thrombophilias: prothrombin G20210A, antithrombin, protein C or S deficiency'],
     lookalikes: {
       hm_protein_c: 'Protein C deficiency also causes clots, with a high risk of warfarin-induced skin necrosis.',
       hm_antithrombin: 'Antithrombin deficiency causes clots and resistance to heparin (the PTT barely rises).',
@@ -539,7 +539,7 @@ export default [
       'on his thighs and abdomen': 'Necrosis favours fatty areas: thighs, breasts, abdomen.',
     },
     x: 'Protein C, with protein S, switches off factors Va and VIIIa. With an inherited deficiency, clotting is poorly controlled and clots form easily. Starting warfarin drops protein C even further before the clotting factors fall, so the skin\'s small vessels clot and the skin dies.',
-    hy: ['Protein C deficiency increases the risk of warfarin-induced skin necrosis; bridge with heparin when starting warfarin. Protein C Cancels, protein S Stops coagulation.'],
+    hy: ['Protein C deficiency risk: warfarin skin necrosis', 'Starting warfarin: bridge with heparin', 'Protein C vs S: C Cancels, S Stops coagulation'],
     lookalikes: {
       hm_fvl: 'Factor V Leiden causes clots with normal protein C levels and resistance to activated protein C.',
       hm_antithrombin: 'Antithrombin deficiency causes clots and a poor PTT response to heparin.',
@@ -557,7 +557,7 @@ export default [
       'Platelets are normal': 'Normal platelets make heparin-induced thrombocytopenia less likely.',
     },
     x: 'Antithrombin inactivates thrombin (IIa) and factor Xa, and heparin works by strengthening it. When antithrombin is low, clots form easily and heparin has a weak effect. It can be inherited or acquired, for example through urine loss in nephrotic syndrome.',
-    hy: ['Antithrombin deficiency causes venous clots and heparin resistance; it does not change the baseline PT or PTT.'],
+    hy: ['Antithrombin deficiency: venous clots, heparin resistance', 'Antithrombin deficiency clotting tests: PT and PTT unchanged'],
     lookalikes: {
       hm_fvl: 'Factor V Leiden causes clots with a normal heparin response.',
       hm_protein_c: 'Protein C deficiency causes clots and warfarin-induced skin necrosis.',

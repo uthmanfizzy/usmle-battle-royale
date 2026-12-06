@@ -17,7 +17,7 @@ export default [
       'A mixing study corrects the PTT': 'Correction means a factor deficiency, not an inhibitor.',
     },
     x: 'Haemophilia A is X-linked recessive deficiency of factor VIII ("A-te", eight). It is a secondary haemostasis defect: deep bleeding into joints and muscles, and bleeding after trauma or surgery, with a prolonged PTT. Treat with factor VIII concentrate, desmopressin in mild disease (releases stored VIII), or emicizumab (bridges IXa and X).',
-    hy: ['Haemophilia A = VIII (X-linked), B = IX (X-linked), C = XI (autosomal recessive).', 'Mixing study corrects a factor deficiency but not a factor inhibitor.'],
+    hy: ['Haemophilia A: factor VIII, X-linked', 'Haemophilia B: factor IX, X-linked', 'Haemophilia C: factor XI, autosomal recessive', 'Mixing study corrects: factor deficiency', 'Mixing study fails to correct: factor inhibitor'],
     lookalikes: {
       ph_hemb: 'Haemophilia B looks identical clinically but is factor IX deficiency (Christmas disease).',
       ph_vwd: 'von Willebrand disease causes mucosal bleeding with a prolonged bleeding time.',
@@ -37,7 +37,7 @@ export default [
       '6-year-old boy': 'Haemophilia B is X-linked, so boys are affected.',
     },
     x: 'Haemophilia B is X-linked recessive factor IX deficiency. It presents like haemophilia A with haemarthroses and a prolonged PTT. Treat with factor IX concentrate. Haemophilia C (factor XI) is autosomal recessive and milder.',
-    hy: ['Factor assays distinguish haemophilia A (VIII) from B (IX); PTT is prolonged in both.'],
+    hy: ['Haemophilia A vs B: factor assays (VIII vs IX)', 'PTT in haemophilia A and B: prolonged in both'],
     lookalikes: {
       ph_hema: 'Haemophilia A is factor VIII deficiency, which is five times more common.',
       ph_vitk: 'Vitamin K deficiency lowers II, VII, IX and X, so PT is prolonged too.',
@@ -57,7 +57,7 @@ export default [
       'big thigh haematoma': 'Bleeding into muscle and soft tissue is typical of factor VIII deficiency.',
     },
     x: 'Clotting factor inhibitors are acquired antibodies, most often against factor VIII, seen in older adults, postpartum women, autoimmune disease and cancer. A mixing study separates them from deficiencies: deficiencies correct, inhibitors do not.',
-    hy: ['Mixing study: corrects = factor deficiency; fails to correct = inhibitor (or lupus anticoagulant).'],
+    hy: ['Mixing study corrects: factor deficiency', 'Mixing study fails to correct: inhibitor (or lupus anticoagulant)'],
     lookalikes: {
       ph_hema: 'Inherited haemophilia A is a lifelong factor VIII deficiency that corrects on mixing.',
       ph_vitk: 'Vitamin K deficiency prolongs both PT and PTT and corrects on mixing.',
@@ -97,7 +97,7 @@ export default [
       'Her mother has the same': 'von Willebrand disease is usually autosomal dominant.',
     },
     x: 'von Willebrand disease is the most common inherited bleeding disorder, usually autosomal dominant. It is a defect in both platelet adhesion (↑ bleeding time) and the intrinsic pathway (± ↑ PTT through low factor VIII). It presents with menorrhagia and epistaxis. Treat with desmopressin or vWF concentrates.',
-    hy: ['vWD: normal platelet count, ↑ bleeding time, normal or ↑ PTT, normal PT.'],
+    hy: ['vWD: ↑ bleeding time, normal platelet count', 'vWD PTT: may be prolonged (low factor VIII)', 'vWD PT: normal'],
     lookalikes: {
       ph_bss: 'Bernard-Soulier syndrome lacks the platelet receptor (GpIb) rather than its ligand, with giant platelets.',
       ph_hema: 'Haemophilia A causes deep joint bleeds with a normal bleeding time.',
@@ -116,7 +116,7 @@ export default [
       'Her smear shows schistocytes': 'Microthrombi in small vessels shear red cells.',
     },
     x: 'DIC is widespread activation of clotting, causing microthrombi and then bleeding as platelets and factors are consumed. Causes: Sepsis (gram-negative), Snake bites, heat Stroke, Trauma, Obstetric complications, acute Pancreatitis, malignancy (especially APL), nephrotic syndrome, transfusion (SSSTOP making new thrombi).',
-    hy: ['DIC: ↓ platelets, ↑ PT, ↑ PTT, ↓ fibrinogen, ↑ D-dimer, schistocytes.', 'TTP/HUS have normal PT and PTT.'],
+    hy: ['DIC: ↓ platelets, ↑ PT, ↑ PTT, ↓ fibrinogen, ↑ D-dimer, schistocytes', 'TTP and HUS clotting times: normal PT and PTT'],
     lookalikes: {
       ph_ttp: 'TTP forms platelet-vWF microthrombi without activating the clotting cascade, so PT and PTT stay normal.',
       ph_vitk: 'Vitamin K deficiency prolongs PT and PTT without low platelets or high D-dimer.',
@@ -195,7 +195,7 @@ export default [
       'dialysis and desmopressin': 'Dialysis removes the toxins; desmopressin releases vWF to strengthen adhesion.',
     },
     x: 'In renal failure, uraemic toxins build up and interfere with platelet adhesion and aggregation. The platelet count is normal but bleeding time is prolonged. Treatment is dialysis, desmopressin, oestrogens or correcting anaemia.',
-    hy: ['All platelet disorders cause mucosal bleeding and ↑ bleeding time; the count can be normal in qualitative disorders.'],
+    hy: ['Platelet disorders: mucosal bleeding with a long bleeding time', 'Qualitative platelet disorders: normal platelet count'],
     lookalikes: {
       ph_glanz: 'Glanzmann thrombasthenia is an inherited lack of GpIIb/IIIa from childhood.',
       ph_vwd: 'von Willebrand disease is an inherited lack of vWF with a family history.',
@@ -329,7 +329,7 @@ export default [
       'Protein C, protein S and antithrombin are normal': 'Normal natural anticoagulants rule out those deficiencies.',
     },
     x: 'Prothrombin G20210A is an autosomal dominant point mutation in the 3′ UTR that increases production of prothrombin, giving high plasma levels and venous thrombosis. The prothrombin protein itself is normal.',
-    hy: ['Hereditary thrombophilias are autosomal dominant: factor V Leiden, prothrombin G20210A, protein C/S and antithrombin deficiency.'],
+    hy: ['Inherited thrombophilia inheritance: autosomal dominant', 'Inherited thrombophilias: factor V Leiden, prothrombin G20210A, protein C, S and antithrombin deficiency'],
     lookalikes: {
       ph_fvl: 'Factor V Leiden changes the factor V protein (Arg506Gln), causing APC resistance.',
       ph_at: 'Antithrombin deficiency removes the inhibitor, with heparin resistance.',
@@ -367,7 +367,7 @@ export default [
       'breathless with crackles': 'Volume overload causes pulmonary oedema.',
     },
     x: 'TACO is pulmonary oedema from volume overload during transfusion, most likely in older people and those with heart or kidney disease. It causes hypertension, raised JVP and raised BNP, and responds to diuretics and slower transfusion.',
-    hy: ['Each unit of packed RBCs raises Hb about 1 g/dL and Hct about 3%.'],
+    hy: ['One unit of packed red cells: raises Hb about 1 g/dL (Hct about 3%)', 'TACO: hypertension, raised JVP and BNP'],
     lookalikes: {
       ph_trali: 'TRALI is noncardiogenic lung injury with hypotension and normal JVP.',
       ph_citrate: 'Citrate toxicity causes perioral tingling and low ionised calcium.',

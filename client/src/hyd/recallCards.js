@@ -57,7 +57,8 @@ const INHERIT = /^(.{2,60}?)\s+(?:is|are)\s+(?:most often |usually |mostly |typi
 // "Howell-Jolly bodies = asplenia", "C5–C9 deficiency → Neisseria".
 const ARROW = /^(.{3,80}?)\s*(?:=|→|->)\s*(.{2,140})$/;
 // "gut: duodenal atresia".
-const SUBKEY = /^([A-Za-z0-9][^:,;()]{1,32}):\s+(.{2,})$/;
+const SUBKEY = /^([A-Za-z0-9α-ωΑ-Ω][^:,;()]{1,32}):\s+(.{2,})$/;
+const GENERIC = /^(main|use|uses|mechanism|side effects?|adverse|key|first|other|common|classic|treatment|toxicity|indications?|monitoring|causes?|signs?|symptoms?|labs?|diagnosis|test|risk|prognosis|complications?|onset|course|inheritance|histology|smear|marrow|blood|urine)\b/i;
 // Cue = subject + first verb; the rest is the answer.
 const VERBS = 'rises|rise|falls|fall|drops|increases|increase|decreases|decrease|improves|improve|worsens|responds to|respond to|is|are|was|were|causes|cause|gives|give|shows|show|needs|need|requires|require|involves|involve|includes|include|presents with|present with|leads to|lead to|makes|make|blocks|block|inhibits|inhibit|activates|activate|binds|bind|raises|raise|lowers|lower|has|have|affects|affect|means|mean|spares|spare|targets|target|produces|produce|secretes|secrete|contains|contain|must be|can cause|can be|may be|should be|is caused by|are caused by|is due to|are due to|is linked to|are linked to|is associated with|are associated with|is seen in|are seen in|is used for|are used for|is used in|is the|are the|separates|separate|distinguishes|distinguish|points to|suggests|predicts|occurs in|occur in';
 const LEAD = new RegExp(`^(.{2,60}?)\\s+(${VERBS})\\s+(.{3,})$`);
@@ -78,7 +79,7 @@ function cardsFor(key, fact) {
   if ((m = /^(?:diagnose(?:d)?(?: it)? (?:with|by)|diagnosis is (?:by|with)?|confirm(?:ed)? (?:with|by)|the best (?:first )?test is|screen(?:ed)? with)\s+(.{2,140})$/i.exec(f))) { const s = shorten(m[1]); return [{ key, prompt: /^screen/i.test(f) ? 'Screening test?' : 'How is it diagnosed?', answer: s.answer, more: s.more }]; }
   // A list of lab directions gives one card each.
   const parts = f.split(/,\s+(?:and\s+)?(?![^()]*\))|\s+and\s+(?=(?:very )?(?:low|high|raised|normal|absent|dilute)\b)/i);
-  if (parts.length >= 1 && parts.length <= 5 && parts.every(p => DIR.test(p))) {
+  if (parts.length >= 1 && parts.length <= 5 && parts.every(p => DIR.test(p) && !/[:=+]/.test(p))) {
     return parts.map(p => { const d = DIR.exec(p); return { key, prompt: `___ ${d[2]}`, answer: cap(d[1]), more: null }; });
   }
   if ((m = INHERIT.exec(f)) && m[1].split(/\s+/).length <= 6) {
@@ -94,7 +95,11 @@ function cardsFor(key, fact) {
   }
   if ((m = SUBKEY.exec(f)) && !/\b(is|are)\b/.test(m[1])) {
     const s = shorten(m[2]);
-    return [{ key: `${key} · ${cap(m[1])}`, prompt: null, answer: s.answer, more: s.more }];
+    // A second topic of its own ("Folate deficiency: …" after "B12
+    // deficiency: …") replaces the key; an aspect of the same topic
+    // ("gut: …", "Treatment: …") is added to it.
+    const own = /^[A-Z0-9α-ωΑ-Ω]/.test(m[1]) && !GENERIC.test(m[1]);
+    return [{ key: own ? m[1] : `${key} · ${cap(m[1])}`, prompt: null, answer: s.answer, more: s.more }];
   }
   if ((m = ARROW.exec(f)) && balanced(m[1]) && m[1].split(/\s+/).length <= 10) {
     const s = shorten(m[2]);

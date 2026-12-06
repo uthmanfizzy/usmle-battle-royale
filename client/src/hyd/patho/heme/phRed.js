@@ -17,7 +17,7 @@ export default [
       'ataxia': 'Vitamin E deficiency damages the spinocerebellar tracts and dorsal columns.',
     },
     x: 'Acanthocytes have a few spikes of uneven length at irregular intervals. They come from an altered lipid content of the red cell membrane: abetalipoproteinaemia (no apoB lipoproteins), severe liver disease and vitamin E deficiency.',
-    hy: ['Acanthocytes (spur) are asymmetric; echinocytes (burr) are even, with many small regular spikes (liver disease, ESRD, pyruvate kinase deficiency).'],
+    hy: ['Acanthocytes (spur cells): irregular spikes of different lengths', 'Echinocytes (burr cells): many small, even spikes (liver disease, ESRD, PK deficiency)'],
     lookalikes: {
       ph_pk: 'Pyruvate kinase deficiency gives burr cells (echinocytes) with small even spikes, from ATP-starved rigid cells.',
       ph_hs: 'Hereditary spherocytosis gives small round cells with no central pallor, from cytoskeleton protein defects.',
@@ -73,7 +73,7 @@ export default [
       'lupus flare': 'Glucocorticoids, not infection, explain the rise: they release marginated neutrophils into the circulating pool.',
     },
     x: 'Steroids cause a neutrophilia that is not a sign of infection: neutrophils detach from endothelium and cannot migrate into tissues. At the same time lymphocytes die and eosinophils are sequestered, giving lymphopenia and eosinopenia. The same pattern is seen in Cushing syndrome.',
-    hy: ['Glucocorticoids: ↑ neutrophils, ↓ lymphocytes, ↓ eosinophils.', 'Neutropenia < 1500/mm³; severe infections become likely below 500/mm³.'],
+    hy: ['Glucocorticoids: ↑ neutrophils, ↓ lymphocytes, ↓ eosinophils', 'Steroid neutrophilia: demargination, without toxic granulation', 'Neutropenia: below 1500/mm³ (severe infections below 500/mm³)'],
     lookalikes: {
       ph_leukemoid: 'A leukemoid reaction is a reactive neutrophilia from a real infection or inflammation, with toxic granules and Döhle bodies.',
       ph_cml: 'CML raises neutrophils, myelocytes, basophils and eosinophils together, from BCR-ABL.',
@@ -133,7 +133,7 @@ export default [
       'MCV 62 fL and splenomegaly': 'Thalassaemias give a very low MCV; HbH red cells are destroyed in the spleen, enlarging it.',
       'Iron studies are normal': 'Normal iron rules out iron deficiency and points to a globin chain problem.',
     },
-    x: 'α-Thalassaemia is caused by DELETIONS of α-globin genes on chromosome 16. One deletion is silent; two give a mild microcytic trait (cis deletions are common in Asian, trans in African populations); three give HbH disease with β4 tetramers and moderate to severe haemolytic anaemia; four give Hb Barts (γ4) and hydrops fetalis.',
+    x: 'α-Thalassaemia is caused by DELETIONS of α-globin genes on chromosome 16. Severity follows the number of genes lost: one deletion is silent; two give a mild microcytic trait (cis deletions are common in Asian, trans in African populations); three give HbH disease with β4 tetramers and moderate to severe haemolytic anaemia; four give Hb Barts (γ4) and hydrops fetalis.',
     hy: ['α-thal = gene deletions (chr 16); β-thal = point mutations in splice sites or promoter (chr 11).', 'Thalassaemias give target cells and a HIGH RBC count (Mentzer index < 13).'],
     lookalikes: {
       ph_barts: 'Hb Barts disease has all four α genes deleted, so γ4 tetramers form and the fetus becomes hydropic.',
@@ -191,7 +191,7 @@ export default [
       'Italian man': 'β-Thalassaemia trait is common in people of Mediterranean descent.',
     },
     x: 'β-Thalassaemia minor is heterozygosity for a β-globin mutation. It gives a mild microcytic anaemia with a high red cell count, target cells and raised HbA2, and needs no treatment. Iron should not be given unless iron deficiency is proven.',
-    hy: ['Mentzer index < 13 suggests thalassaemia trait; > 13 suggests iron deficiency.'],
+    hy: ['Mentzer index (MCV ÷ RBC) under 13: thalassaemia trait', 'Mentzer index over 13: iron deficiency'],
     lookalikes: {
       ph_irondef: 'Iron deficiency gives a LOW RBC count (Mentzer > 13), low ferritin and normal HbA2.',
       ph_bmajor: 'β-thalassaemia major has no β chains, severe anaemia and marrow expansion from infancy.',
@@ -251,7 +251,7 @@ export default [
       '64-year-old woman': 'Pernicious anaemia is a disease of older adults, especially women with other autoimmune disease.',
     },
     x: 'B12 is needed to regenerate tetrahydrofolate (via methionine synthase) for thymidine synthesis, and to convert methylmalonyl-CoA to succinyl-CoA. Lack of it gives megaloblastic anaemia and neurological damage. Causes: pernicious anaemia, gastrectomy, ileal disease (Crohn), pancreatic insufficiency, veganism, and the fish tapeworm. Liver stores last years.',
-    hy: ['B12 deficiency: ↑ MMA and ↑ homocysteine, with neurological signs; folate deficiency: ↑ homocysteine only.', 'Giving folate in B12 deficiency corrects the anaemia but lets the neurological damage worsen.'],
+    hy: ['B12 deficiency: MMA and homocysteine both raised', 'B12 deficiency nerves: subacute combined degeneration', 'Folate deficiency: only homocysteine raised (MMA normal)', 'Folate given in B12 deficiency: fixes the anaemia while nerve damage worsens'],
     lookalikes: {
       ph_folate: 'Folate deficiency also gives megaloblastic anaemia but with normal MMA and no neurological signs.',
       ph_orotic: 'Orotic aciduria is a pyrimidine synthesis defect in children that does not respond to B12 or folate.',
@@ -270,7 +270,7 @@ export default [
       'His neurological exam is normal': 'Folate deficiency spares the nerves; B12 deficiency (high MMA) damages them.',
     },
     x: 'Folate deficiency causes megaloblastic anaemia without neurological damage. Causes are poor intake (alcohol, malnutrition), malabsorption, drugs (methotrexate, trimethoprim, phenytoin) and greater need (pregnancy, haemolytic anaemia).',
-    hy: ['Folate deficiency: ↑ homocysteine, normal MMA, no neurological symptoms.', 'Pregnancy and chronic haemolysis raise folate needs.'],
+    hy: ['Folate deficiency: only homocysteine raised (MMA normal), no neurological signs', 'Raised folate needs: pregnancy and chronic haemolysis'],
     lookalikes: {
       ph_b12: 'B12 deficiency raises MMA too and damages the dorsal columns.',
       ph_dhfr: 'Methotrexate and trimethoprim block dihydrofolate reductase, so folate is present but cannot be recycled.',
@@ -289,7 +289,7 @@ export default [
       'mouth ulcers, MCV 108 fL': 'Methotrexate and trimethoprim both block dihydrofolate reductase: megaloblastic anaemia and mucositis.',
     },
     x: 'Drugs that impair DNA synthesis cause megaloblastic anaemia: DHFR inhibitors (methotrexate, trimethoprim, pyrimethamine), hydroxyurea (ribonucleotide reductase), phenytoin (folate absorption), sulfa drugs and long-term metformin (B12 absorption). Rapidly dividing tissues such as mucosa and marrow suffer first.',
-    hy: ['Leucovorin rescue bypasses DHFR; it does not reverse 5-FU, which it actually enhances.'],
+    hy: ['Leucovorin (folinic acid): bypasses DHFR to rescue normal cells', 'Leucovorin with 5-FU: enhances it (does not reverse it)'],
     lookalikes: {
       ph_folate: 'Dietary folate deficiency is a lack of folate itself, from alcohol or poor diet.',
       ph_orotic: 'Orotic aciduria is an inherited block in UMP synthase.',
@@ -307,7 +307,7 @@ export default [
       'failure to thrive, developmental delay and megaloblastic anaemia': 'Without UMP synthase, pyrimidines cannot be made, so DNA synthesis fails in dividing cells.',
     },
     x: 'Orotic aciduria is an autosomal recessive defect of UMP synthase. Without pyrimidines, DNA synthesis slows and a megaloblastic anaemia results that is refractory to B12 and folate. Treat with uridine monophosphate or uridine triacetate, which bypass the block.',
-    hy: ['Orotic acid with hyperammonaemia = OTC deficiency; without it = orotic aciduria.'],
+    hy: ['Orotic aciduria with hyperammonaemia: OTC deficiency (urea cycle)', 'Orotic aciduria with normal ammonia: UMP synthase deficiency'],
     lookalikes: {
       ph_dba: 'Diamond-Blackfan anaemia is an intrinsic erythroid progenitor defect with high HbF, not orotic acid.',
       ph_b12: 'B12 deficiency responds to B12 and raises MMA.',
@@ -440,7 +440,7 @@ export default [
       'Hb 8.5 g/dL, normocytic': 'Failing kidneys make too little EPO: a normocytic, hypoproliferative anaemia.',
     },
     x: 'Chronic kidney disease causes a normocytic, nonhaemolytic anaemia mainly from EPO deficiency, with contributions from inflammation (hepcidin) and uraemic toxins. Treat with ESAs after making sure iron is adequate.',
-    hy: ['Low reticulocyte production index (< 2) means the marrow is not responding properly.'],
+    hy: ['Reticulocyte production index under 2: marrow not responding (hypoproliferative)', 'Anaemia of CKD treatment: EPO (erythropoiesis-stimulating agents)'],
     lookalikes: {
       ph_acd: 'Anaemia of chronic disease is driven by hepcidin trapping iron.',
       ph_aplastic: 'Aplastic anaemia loses all three cell lines, with a high EPO.',
@@ -501,7 +501,7 @@ export default [
       'back pain': 'Back pain often accompanies acute intravascular haemolysis.',
     },
     x: 'G6PD deficiency is X-linked recessive. Less G6PD means less NADPH, less reduced glutathione and red cells that cannot handle oxidative stress. Episodes follow drugs, fava beans or infection, with both intravascular and extravascular haemolysis. G6PD levels may read falsely normal during an attack because the oldest, most deficient cells have already lysed.',
-    hy: ['"Stress makes me eat bites of fava beans with Heinz ketchup."', 'Test G6PD activity a few weeks after the episode.'],
+    hy: ['G6PD deficiency triggers: fava beans, infection, sulfa drugs, primaquine, dapsone', 'G6PD smear: bite cells and Heinz bodies', 'G6PD activity during haemolysis: falsely normal (young cells have more enzyme)'],
     lookalikes: {
       ph_pk: 'Pyruvate kinase deficiency is a glycolysis defect (no ATP) with chronic haemolysis from birth.',
       ph_pnh: 'PNH is complement lysis due to missing CD55/59, with thrombosis.',
@@ -540,7 +540,7 @@ export default [
       '16-year-old': 'A teenager with crises: in sickle cell disease the spleen has usually auto-infarcted by now (Howell-Jolly bodies).',
     },
     x: 'Sickle cell anaemia is a point mutation in β-globin (glutamic acid → valine). Deoxygenated HbS polymerises, sickling cells, which causes both haemolysis and vaso-occlusion: dactylitis, acute chest syndrome, stroke, priapism, avascular necrosis, splenic sequestration and autosplenectomy (encapsulated organisms, Salmonella osteomyelitis). Hydroxyurea raises HbF.',
-    hy: ['Newborns are protected by HbF for the first months.', 'Sickle trait (HbAS) protects against malaria and can cause renal papillary necrosis.'],
+    hy: ['Sickle cell disease in newborns: protected by HbF for the first months', 'Sickle trait (HbAS): protects against malaria', 'Sickle trait kidney: renal papillary necrosis and isosthenuria'],
     lookalikes: {
       ph_hbc: 'HbC is glutamic acid → LYSINE; it forms crystals, not polymers, and is milder.',
       ph_bmajor: 'β-thalassaemia major is a lack of β chains, with high HbA2 and microcytosis.',
@@ -656,7 +656,7 @@ export default [
       'jaundiced within hours': 'Jaundice in the first 24 hours is always pathological: think haemolytic disease of the newborn.',
     },
     x: 'Rh disease occurs when an Rh-negative mother sensitised in an earlier pregnancy makes anti-D IgG that crosses the placenta and destroys the red cells of an Rh-positive fetus. It causes hydrops fetalis, jaundice and kernicterus. Prevent by giving anti-D IgG in the third trimester and after delivery, miscarriage, ectopic pregnancy, trauma or bleeding.',
-    hy: ['Rh disease spares the first pregnancy; ABO disease can affect the first and is milder.'],
+    hy: ['Rh disease: spares the first pregnancy', 'ABO disease: often in the first pregnancy, usually mild'],
     lookalikes: {
       ph_hdfn_abo: 'ABO disease is from type O mothers whose anti-A/B IgG affects even firstborns, mildly.',
       ph_barts: 'Hb Barts causes hydrops because there are no α-globin genes, not because of antibodies.',

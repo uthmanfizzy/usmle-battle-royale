@@ -17,7 +17,7 @@ export default [
       'night sweats and weight loss': 'B symptoms, which worsen prognosis.',
     },
     x: 'Hodgkin lymphoma is a cancer of abnormal B cells called Reed-Sternberg cells, which sit among many reactive inflammatory cells. It spreads node to node in a predictable way, so stage strongly predicts outcome. It peaks in young adults and over-55s and is linked to EBV.',
-    hy: ['Reed-Sternberg cells are CD15+ and CD30+; nodular sclerosis is the most common subtype, lymphocyte-rich has the best prognosis and lymphocyte-depleted the worst.', 'Both Hodgkin and non-Hodgkin lymphomas can cause "B" symptoms: fever, night sweats and weight loss.'],
+    hy: ['Reed-Sternberg cells: CD15+ and CD30+', 'Most common Hodgkin subtype: nodular sclerosis', 'Best-prognosis Hodgkin subtype: lymphocyte-rich', 'Worst-prognosis Hodgkin subtype: lymphocyte-depleted', 'B symptoms: fever, night sweats and weight loss'],
     lookalikes: {
       hm_dlbcl: 'Diffuse large B-cell lymphoma is a fast-growing mass in an older adult, often outside lymph nodes, with sheets of large B cells.',
       hm_follicular: 'Follicular lymphoma is an older adult with painless nodes that wax and wane, t(14;18).',
@@ -55,7 +55,7 @@ export default [
       '67-year-old man': 'DLBCL is the most common non-Hodgkin lymphoma, typically in older adults.',
     },
     x: 'Diffuse large B-cell lymphoma is the most common non-Hodgkin lymphoma in adults. It is an aggressive tumour of large B cells that grows quickly in nodes or outside them. It can arise on its own or from an indolent lymphoma such as CLL or follicular lymphoma.',
-    hy: ['DLBCL is the most common adult non-Hodgkin lymphoma; CLL can transform into it (Richter transformation).'],
+    hy: ['Most common adult non-Hodgkin lymphoma: DLBCL', 'Richter transformation: CLL turning into DLBCL'],
     lookalikes: {
       hm_follicular: 'Follicular lymphoma is indolent, with nodes that wax and wane over years and a follicular pattern, t(14;18).',
       hm_burkitt: 'Burkitt lymphoma is a young patient with a "starry sky" pattern and t(8;14).',
@@ -108,7 +108,7 @@ export default [
       'low-grade lymphoma in his stomach wall': 'MALT lymphoma is a low-grade marginal zone lymphoma.',
     },
     x: 'Marginal zone lymphoma arises from B cells chronically stimulated by inflammation, such as H pylori gastritis or Sjögren syndrome. In the stomach it is called MALT lymphoma. Early disease can regress after the trigger is treated.',
-    hy: ['Marginal zone lymphoma: t(11;18), linked to chronic inflammation (Sjögren, H pylori gastritis); MALT lymphoma may regress with H pylori eradication.'],
+    hy: ['Marginal zone (MALT) lymphoma: t(11;18)', 'MALT lymphoma triggers: Sjögren, H pylori gastritis', 'Gastric MALT lymphoma: may regress with H pylori eradication'],
     lookalikes: {
       hm_dlbcl: 'Diffuse large B-cell lymphoma is aggressive and does not shrink with antibiotics.',
       hm_mantle: 'Mantle cell lymphoma is aggressive, CD5+, cyclin D1, often with gut polyps.',
@@ -127,7 +127,7 @@ export default [
       'Toxoplasma serology is negative': 'Negative serology makes toxoplasmosis unlikely.',
     },
     x: 'Primary CNS lymphoma is a B-cell lymphoma that starts in the brain, mostly in people with severe immune suppression such as AIDS. It is driven by EBV. It causes confusion, memory loss and seizures and must be told apart from toxoplasmosis.',
-    hy: ['Primary CNS lymphoma is an AIDS-defining, EBV-related lymphoma, usually a single ring-enhancing lesion; toxoplasmosis is usually multiple lesions.'],
+    hy: ['Primary CNS lymphoma: AIDS-defining and EBV-related', 'PCNSL on MRI: usually a single ring-enhancing lesion', 'Toxoplasmosis on MRI: usually multiple ring-enhancing lesions'],
     lookalikes: {
       hm_dlbcl: 'Systemic diffuse large B-cell lymphoma involves nodes and organs outside the brain.',
       hm_burkitt: 'Burkitt lymphoma is a fast jaw or abdominal mass with t(8;14).',
@@ -163,7 +163,7 @@ export default [
       '60-year-old man': 'Mycosis fungoides affects older adults.',
     },
     x: 'Mycosis fungoides is the most common cutaneous T-cell lymphoma. Malignant CD4 T cells settle in the skin, causing patches that slowly become plaques and tumours. If the cells spread to the blood, it is called Sézary syndrome.',
-    hy: ['Mycosis fungoides: CD4+ T cells in the skin with Pautrier microabscesses; Sézary syndrome is the leukaemic spread with cerebriform-nucleus T cells.'],
+    hy: ['Mycosis fungoides: skin-homing CD4+ T cells (Pautrier microabscesses)', 'Sézary syndrome: leukaemic spread with cerebriform T cells'],
     lookalikes: {
       hm_atll: 'Adult T-cell lymphoma has HTLV-1, lytic bone lesions and high calcium.',
       hm_lch: 'Langerhans cell histiocytosis is a child with skin rash and lytic bone lesions, with CD1a+ cells and Birbeck granules.',
@@ -183,7 +183,7 @@ export default [
       '70-year-old man': 'Myeloma is a disease of older adults.',
     },
     x: 'Multiple myeloma is a cancer of one plasma cell clone in the marrow that makes a monoclonal antibody, most often IgG. It dissolves bone, raises calcium, damages the kidneys with light chains and crowds out red cell production. The features are summarised as CRAB.',
-    hy: ['CRAB: hyperCalcaemia, Renal insufficiency, Anaemia, Bone lytic lesions; also rouleaux, Bence Jones proteinuria (light chains, missed by dipstick), infections and AL amyloidosis.', 'Marrow has >10% monoclonal plasma cells with "clock-face" chromatin.'],
+    hy: ['CRAB: hyperCalcaemia, Renal failure, Anaemia, Bone lytic lesions', 'Myeloma beyond CRAB: rouleaux, Bence Jones proteinuria (missed by dipstick), infections, AL amyloidosis', 'Myeloma marrow: over 10% monoclonal plasma cells (clock-face chromatin)'],
     lookalikes: {
       hm_mgus: 'MGUS has a small M spike (<3 g/dL) with no CRAB features and <10% plasma cells.',
       hm_waldenstrom: 'Waldenström makes IgM, with hyperviscosity and neuropathy but no lytic bone lesions.',
@@ -220,7 +220,7 @@ export default [
       'Calcium, creatinine and Hb are normal': 'There is no end-organ damage (no CRAB features), which separates MGUS from myeloma.',
     },
     x: 'MGUS is a small clone of plasma cells that makes a monoclonal antibody without causing organ damage. It is common in older adults and is found by chance. About 1–2% a year progress to multiple myeloma, so it is monitored.',
-    hy: ['MGUS: M spike <3 g/dL, <10% marrow plasma cells and no CRAB; about 1–2% per year progress to myeloma.'],
+    hy: ['MGUS: M spike under 3 g/dL, under 10% plasma cells, no CRAB', 'MGUS to myeloma: about 1–2% per year'],
     lookalikes: {
       hm_myeloma: 'Multiple myeloma has CRAB features (calcium, renal failure, anaemia, bone lesions) and ≥10% plasma cells.',
       hm_waldenstrom: 'Waldenström makes IgM with hyperviscosity symptoms.',
@@ -240,7 +240,7 @@ export default [
       'fever, pallor, bruising': 'Marrow failure: no normal neutrophils, red cells or platelets.',
     },
     x: 'ALL is a cancer of immature lymphocytes (lymphoblasts) that fill the marrow. Normal blood cell production fails, causing anaemia, bleeding and infections. It is the most common childhood cancer and responds well to treatment, but can spread to the CNS and testes.',
-    hy: ['ALL: most common in children, TdT+ and CD10+ (pre-B); t(12;21) has a better prognosis and t(9;22) (Philadelphia) a worse one.', 'T-cell ALL can present as a mediastinal mass with SVC-like syndrome.'],
+    hy: ['ALL: children, TdT+ and CD10+ (pre-B)', 'ALL with t(12;21): better prognosis', 'ALL with t(9;22) (Philadelphia): worse prognosis', 'T-cell ALL: mediastinal mass with SVC-like syndrome'],
     lookalikes: {
       hm_aml: 'AML is myeloid blasts with Auer rods and myeloperoxidase, usually in older adults.',
       hm_cll: 'CLL is mature small lymphocytes with smudge cells in an older adult.',
@@ -298,7 +298,7 @@ export default [
       '40-year-old woman': 'APL affects younger adults than most AML.',
     },
     x: 'AML is a cancer of immature myeloid cells that fill the marrow. In the acute promyelocytic subtype, t(15;17) blocks maturation at the promyelocyte stage, and the abnormal granules trigger DIC. All-trans retinoic acid (vitamin A) and arsenic make the cells mature, which makes it very treatable.',
-    hy: ['AML: Auer rods, myeloperoxidase-positive blasts; risk factors include alkylating chemotherapy, radiation, benzene and Down syndrome (megakaryoblastic subtype).', 'APL = t(15;17) PML-RARα, presents with DIC, treated with all-trans retinoic acid and arsenic trioxide.'],
+    hy: ['AML: Auer rods, myeloperoxidase-positive blasts', 'AML risk factors: alkylating chemo, radiation, benzene, Down syndrome', 'APL: t(15;17) PML-RARα, presents with DIC', 'APL treatment: all-trans retinoic acid and arsenic trioxide'],
     lookalikes: {
       hm_all: 'ALL blasts are TdT+ lymphoblasts without Auer rods, usually in children.',
       hm_cml: 'CML has many mature and maturing granulocytes with basophilia and t(9;22).',
@@ -355,7 +355,7 @@ export default [
       'headaches': 'Hyperviscosity causes headaches and dizziness.',
     },
     x: 'Polycythaemia vera is a myeloproliferative neoplasm, usually from an acquired JAK2 mutation that makes marrow cells grow without signals. Red cells rise most, thickening the blood and causing clots, headaches and itching. EPO is low, which separates it from secondary polycythaemia.',
-    hy: ['Polycythaemia vera: JAK2 V617F, low EPO, risk of thrombosis (including Budd-Chiari); treat with phlebotomy, hydroxyurea or ruxolitinib.', 'Secondary polycythaemia (lung disease, altitude, EPO-secreting tumours like RCC) has HIGH EPO.'],
+    hy: ['Polycythaemia vera: JAK2 V617F, low EPO', 'Polycythaemia vera danger: thrombosis (including Budd-Chiari)', 'Polycythaemia vera treatment: phlebotomy, hydroxyurea or ruxolitinib', 'Secondary polycythaemia: HIGH EPO (lung disease, altitude, RCC)'],
     lookalikes: {
       hm_et: 'Essential thrombocythaemia raises mainly platelets, with a normal haematocrit.',
       hm_cml: 'CML raises granulocytes with basophilia and the Philadelphia chromosome.',
@@ -374,7 +374,7 @@ export default [
       'iron studies and inflammatory markers are normal': 'This rules out a reactive cause of a high platelet count.',
     },
     x: 'Essential thrombocythaemia is a myeloproliferative neoplasm in which megakaryocytes multiply and make huge numbers of platelets. The platelets are abnormal, so patients get both clots and bleeding, and sometimes burning pain in the hands and feet. Other cell lines are usually normal.',
-    hy: ['Essential thrombocythaemia is driven by JAK2, CALR or MPL mutations; rule out reactive causes of a high platelet count (iron deficiency, inflammation).'],
+    hy: ['Essential thrombocythaemia mutations: JAK2, CALR or MPL', 'Essential thrombocythaemia: a diagnosis of exclusion', 'Reactive thrombocytosis causes: iron deficiency, inflammation, infection'],
     lookalikes: {
       hm_pv: 'Polycythaemia vera raises the haematocrit, with aquagenic itching and low EPO.',
       hm_myelofibrosis: 'Primary myelofibrosis gives a dry tap, teardrop cells and a huge spleen.',
@@ -413,7 +413,7 @@ export default [
       'The marrow is full': 'A cellular marrow that fails to make normal cells.',
     },
     x: 'Myelodysplastic syndromes are stem cell disorders in which the marrow is busy but makes faulty, immature cells. Blood counts are low despite a full marrow (ineffective haematopoiesis). They occur mostly in older adults and after chemotherapy or radiation, and can turn into AML.',
-    hy: ['Myelodysplastic syndromes have <20% marrow blasts (≥20% = AML), pseudo-Pelger-Huët neutrophils and a risk of transformation to AML.'],
+    hy: ['MDS blasts: under 20% (20% or more = AML)', 'MDS smear: pseudo-Pelger-Huët neutrophils', 'MDS danger: transformation to AML'],
     lookalikes: {
       hm_aml: 'AML has 20% or more blasts, with Auer rods.',
       hm_aplastic: 'Aplastic anaemia has low counts with an EMPTY, fatty marrow.',
@@ -433,7 +433,7 @@ export default [
       'recurrent ear infections': 'Mastoid and temporal bone involvement causes recurrent otitis.',
     },
     x: 'Langerhans cell histiocytosis is a group of disorders in which immature Langerhans cells (skin antigen-presenting cells) multiply. They infiltrate skin, bone and other organs. Children present with rashes, lytic bone lesions or ear and mastoid disease.',
-    hy: ['Langerhans cell histiocytosis: S-100+, CD1a+, CD207+ cells with Birbeck granules ("tennis rackets") on electron microscopy.'],
+    hy: ['Langerhans cell histiocytosis markers: S-100, CD1a, CD207', 'Birbeck granules: tennis-racket shape on electron microscopy'],
     lookalikes: {
       hm_myeloma: 'Multiple myeloma gives punched-out skull lesions in an older adult with an M spike.',
       hm_mycosis: 'Mycosis fungoides is skin patches in an adult from malignant CD4 T cells.',
@@ -452,7 +452,7 @@ export default [
       '16-year-old': 'Burkitt lymphoma is the classic cause of tumour lysis, with its huge cell turnover.',
     },
     x: 'When a large, fast-growing tumour is killed quickly, its cells release their contents into the blood. Potassium, phosphate and uric acid rise and calcium falls. Uric acid and calcium phosphate crystals block the kidneys, and the high potassium can cause dangerous arrhythmias.',
-    hy: ['Prevent tumour lysis syndrome with aggressive hydration plus allopurinol or rasburicase (which breaks down uric acid) before treatment.'],
+    hy: ['Tumour lysis prevention: hydration with allopurinol or rasburicase', 'Rasburicase: breaks down uric acid'],
     lookalikes: {
       hm_myeloma: 'Multiple myeloma raises CALCIUM and damages kidneys with light chains, without high potassium or phosphate.',
       hm_dic: 'DIC causes bleeding and clotting with prolonged PT and PTT.',

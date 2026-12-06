@@ -212,7 +212,7 @@ export default [
       'back pain': 'Lytic bone lesions of myeloma.',
     },
     x: 'Multiple myeloma damages the kidney in several ways: light chain casts (myeloma kidney), hypercalcaemia, AL amyloid and light chain deposition. Urine protein electrophoresis and immunofixation are needed to detect light chains, because the dipstick misses them.',
-    hy: ['Dipstick sees albumin only: a big gap between dipstick and measured protein suggests light chains.'],
+    hy: ['Urine dipstick: detects albumin only, misses light chains', 'Gap between dipstick and 24-h protein: light chains (Bence Jones)'],
     lookalikes: {
       ph_amyloid: 'AL amyloidosis deposits light chains as β-pleated sheets in glomeruli, causing nephrotic syndrome.',
       ph_tls: 'Tumour lysis causes AKI from uric acid and calcium phosphate crystals after chemotherapy.',
@@ -506,7 +506,7 @@ export default [
       '61-year-old smoker': 'Smoking is the main risk factor for renal cell carcinoma.',
     },
     x: 'Inappropriate absolute polycythaemia is a raised red cell mass with high EPO but normal oxygen saturation. Causes: EPO-secreting tumours (RCC, HCC), exogenous EPO (blood doping) and androgen supplements.',
-    hy: ['Inappropriate polycythaemia: ↑ EPO with normal SaO2 (RCC, HCC, doping, androgens).'],
+    hy: ['Inappropriate polycythaemia: EPO raised despite normal oxygen saturation', 'Inappropriate polycythaemia causes: RCC, HCC, EPO doping, androgens'],
     lookalikes: {
       ph_secpoly: 'Appropriate polycythaemia has low SaO2 driving the high EPO.',
       ph_pv: 'Polycythaemia vera has LOW EPO and raises all three lines.',
