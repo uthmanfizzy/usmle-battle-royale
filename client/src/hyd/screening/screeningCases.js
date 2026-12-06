@@ -41,8 +41,8 @@ const ANSWER_OF = new Map();
 ROWS.forEach(([, , s, a]) => { if (!ANSWER_OF.has(a)) ANSWER_OF.set(a, plain(s)); });
 function whyNot(name, row) {
   const elsewhere = ANSWER_OF.get(name);
-  // Grade letters and "Do not screen" answer many cards: no cross-reference for those.
-  if (elsewhere && elsewhere !== plain(row[2]) && name.length > 12) return `That is the answer for: ${elsewhere}`;
+  // Grade letters, "Do not screen" and intervals answer many cards: no cross-reference for those.
+  if (elsewhere && elsewhere !== plain(row[2]) && name.length > 12 && !/^Every /.test(name)) return `That is the answer for: ${elsewhere}`;
   return null;
 }
 
