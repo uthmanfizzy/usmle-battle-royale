@@ -1,10 +1,12 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import NbmeAnalysis, { analysisAnswers, ANALYSIS_KEY } from './NbmeAnalysis';
 import './Nbme.css';
+
+const NbmeImages = lazy(() => import('./NbmeImages'));
 
 export { NB_THEMES };
 
@@ -854,7 +856,7 @@ export default function Nbme({ onExit }) {
   const [formId, setFormId] = useState(null);
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
-  const [view, setView] = useState('forms'); // forms | blocks | mode | run | results | review | analyze
+  const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
   const [result, setResult] = useState(null);
   const [reviewStart, setReviewStart] = useState(0);
   const [runSeed, setRunSeed] = useState(0);
@@ -939,6 +941,13 @@ export default function Nbme({ onExit }) {
   if (view === 'review' && result && block) {
     return shell(<Review key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
   }
+  if (view === 'images') {
+    return shell(
+      <Suspense fallback={<div className="nb-page"><p className="nbi-note">Loading images…</p></div>}>
+        <NbmeImages {...shared} onBack={() => nav('forms')} />
+      </Suspense>,
+    );
+  }
   if (view === 'analyze' && form) {
     return shell(
       <NbmeAnalysis form={form} topRight={<><MusicButton /><DisplayMenu {...shared} /></>} onBack={() => nav('blocks')}
@@ -964,6 +973,14 @@ export default function Nbme({ onExit }) {
             <h1>NBME <span className="nb-grad">Practice Forms</span></h1>
             <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
           </header>
+          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => nav('images')}>
+            <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
+            <span className="nb-analyze-t">
+              <b>HY NBME Images</b>
+              <small>Every high-yield picture from the NBME forms, the CMS forms and the Free 120, each with a question stem. Reveal the answer and rate it, from knowledge gap to long-term memory.</small>
+            </span>
+            <span className="nb-analyze-go" aria-hidden="true">→</span>
+          </button>
           <div className="nb-cards">
             {NBME_FORMS.map((f, i) => (
               f.blocks ? (

@@ -18,7 +18,7 @@ export default function HyScreening({ onExit }) {
     <HydQbank
       bank="screening"
       onExit={onExit}
-      exitLabel="HY Fun"
+      exitLabel="HY Fun · Step 2"
       progress={progress}
       stats={stats}
       onResult={(id, right) => {

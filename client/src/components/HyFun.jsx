@@ -53,10 +53,6 @@ const TILES = [
     sub: 'The 100 most important anatomy and embryology concepts: nerve injuries, landmarks, vessels, clefts and cysts, region by region. 240 quick questions.',
   },
   {
-    id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
-    sub: 'USPSTF screening and prevention: who, when, which test, how often, high-risk colon schedules, the grades, and what not to screen. 145 quick questions.',
-  },
-  {
     id: 'prognosis', href: '/hy-prognosis', icon: '🔮', name: 'HY Prognosis', tone: 'prog',
     sub: 'How diseases run and end: natural course, good and bad prognostic factors, long-term risks and causes of death, and what to counsel. 120 quick questions.',
   },
@@ -67,6 +63,10 @@ const TILES_STEP2 = [
   {
     id: 'nextstep', href: '/hy-next-step', icon: '🩺', name: 'Best Next Step', tone: 'nstep',
     sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, with the chapter\'s images. Gastroenterology is open: 210 questions.',
+  },
+  {
+    id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
+    sub: 'USPSTF screening and prevention: who, when, which test, how often, high-risk colon schedules, the grades, and what not to screen. 145 quick questions.',
   },
 ];
 

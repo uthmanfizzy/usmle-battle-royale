@@ -615,7 +615,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         )}
 
         {/* HY Fun for Step 2 CK (/hy-fun-step2): its own quick Qbanks, not
-            Step 1's. First: Best Next Step. */}
+            Step 1's: Best Next Step and HY Screening. */}
         {step2 && (
         <button className="ms-journey-card ms-journey-card--hyd" onClick={() => { window.location.href = '/hy-fun-step2'; }}>
           <div className="ms-journey-art" aria-hidden="true">
@@ -624,7 +624,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           <div className="ms-journey-body">
             <span className="ms-journey-name">HY FUN</span>
             <span className="ms-journey-sub">
-              Step 2 CK&apos;s own quick games. Best Next Step: every disease&apos;s first test, confirming test, next step and treatment.
+              Step 2 CK&apos;s own quick games. Best Next Step (every disease&apos;s first test, confirming test, next step and treatment) and HY Screening (USPSTF screening and prevention).
             </span>
           </div>
         </button>
