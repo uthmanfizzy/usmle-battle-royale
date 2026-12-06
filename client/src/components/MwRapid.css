@@ -192,6 +192,13 @@
 .mwr .mwr-fb.is-right .mwr-fb-head { color: var(--right); }
 .mwr .mwr-fb.is-wrong .mwr-fb-head { color: var(--wrong); }
 .mwr .mwr-fb-why { color: var(--ink-2); font-size: 15px; }
+.mwr .mwr-fb-wrong {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px;
+  background: var(--wrong-bg); border: 1px solid var(--wrong-line);
+}
+.mwr .mwr-fb-wrong .mwr-fb-why { color: var(--ink); }
+.mwr .mwr-fb-when { color: var(--ink-2); font-size: 15px; }
+.mwr .mwr-fb-when b { color: var(--right); }
 .mwr .mwr-fb-k {
   font-weight: 700; padding: 10px 12px; border-radius: 12px;
   background: var(--note-bg); border: 1px solid var(--note-line); color: var(--ink);

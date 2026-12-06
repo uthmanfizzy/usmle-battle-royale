@@ -443,7 +443,8 @@ export default function MwRapid({ onExit }) {
                     </button>
                     {open === m.id && (
                       <div className="mwr-missed-x">
-                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>{m.e.picked}:</b> {m.why[m.e.picked]}</p>}
+                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> {m.why[m.e.picked]}</p>}
+                        {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> {m.when[m.e.picked]}</p>}
                         {m.hy?.length ? <ul className="mwr-hy">{m.hy.map(h => <li key={h}>{h}</li>)}</ul> : m.x && <p>{m.x}</p>}
                       </div>
                     )}
@@ -482,6 +483,7 @@ export default function MwRapid({ onExit }) {
   const right = log.filter(l => l.right).length;
   const isRight = answered && picked === cur.a;
   const why = answered && !isRight && picked ? cur.why[picked] : null;
+  const when = answered && !isRight && picked ? cur.when?.[picked] : null;
   const ch = chapterName[cur.chapter];
   return shell(
     <div className="mwr-screen mwr-run">
@@ -542,7 +544,12 @@ export default function MwRapid({ onExit }) {
             <p className="mwr-fb-head">{isRight ? '✓ Correct' : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
             {!expHidden && (
               <>
-                {why && <p className="mwr-fb-why"><b>{picked}:</b> {why}</p>}
+                {(why || when) && (
+                  <div className="mwr-fb-wrong">
+                    {why && <p className="mwr-fb-why"><b>Why not {picked}:</b> {why}</p>}
+                    {when && <p className="mwr-fb-when"><b>It would be right if…</b> {when}</p>}
+                  </div>
+                )}
                 <p className="mwr-fb-k">💡 {cur.k}</p>
                 {cur.hy?.length > 0 ? (
                   <div className="mwr-fb-x">

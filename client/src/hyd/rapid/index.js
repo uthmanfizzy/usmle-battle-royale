@@ -19,12 +19,16 @@ import GASTRO_HY_4 from './gastroHy4.js';
 import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
 import GASTRO, { GASTRO_CHAPTERS } from './gastro.js';
 import HEMONC from './hemonc.js';
+import HEMONC_MORE_1 from './hemoncMore1.js';
+import HEMONC_MORE_2 from './hemoncMore2.js';
+import HEMONC_MORE_3 from './hemoncMore3.js';
+import HEMONC_MORE_4 from './hemoncMore4.js';
 import { UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc.js';
 
 export const RAPID_SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
   { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 } },
-  { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', items: HEMONC, byId: UWC_HEMONC_BY_ID, chapters: UWC_HEMONC_CHAPTERS },
+  { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', items: HEMONC, byId: UWC_HEMONC_BY_ID, chapters: UWC_HEMONC_CHAPTERS, more: { ...HEMONC_MORE_1, ...HEMONC_MORE_2, ...HEMONC_MORE_3, ...HEMONC_MORE_4 } },
   // Standalone: items carry their own chapter and takeaway (no Concise bank).
   { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, hy: { ...GASTRO_HY_1, ...GASTRO_HY_2, ...GASTRO_HY_3, ...GASTRO_HY_4 }, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
 ];
@@ -33,7 +37,9 @@ export const RAPID_SYSTEMS = [
 const conciseAnswer = (c) => (c && !c.cols ? c.a : null);
 
 /**
- * Ready-to-play items for one system: { id, chapter, q, a, choices, why, k, x, hy }.
+ * Ready-to-play items for one system: { id, chapter, q, a, choices, why, when, k, x, hy }.
+ * `why` says why each distractor is wrong here; `when` (where written, from the
+ * system's `more` map) says in what scenario that distractor WOULD be right.
  * `hy` is the longer explanation (full-sentence high-yield points), keyed by
  * the Concise case id in the system's `hy` map; empty where not written yet.
  */
@@ -62,7 +68,9 @@ export function rapidItems(systemId) {
     const wrong = c.wrong || {};
     const n = r.n || Object.keys(wrong).slice(0, 3);
     // A why-not note for a distractor when the Concise case has one by that name.
-    const why = Object.fromEntries(n.map(o => [o, wrong[o] || null]));
+    const more = sys.more?.[r.from] || {};
+    const why = Object.fromEntries(n.map(o => [o, more.n?.[o]?.[0] || wrong[o] || null]));
+    const when = Object.fromEntries(n.map(o => [o, more.n?.[o]?.[1] || null]));
     return {
       id: `mwr_${String(r.from).replace(/^uwc_/, '')}`,
       from: r.from,
@@ -73,9 +81,10 @@ export function rapidItems(systemId) {
       a,
       choices: [a, ...n],
       why,
+      when,
       k: r.k || c.hy?.[0] || '',
       x: c.x || '',
-      hy: sys.hy?.[r.from] || [],
+      hy: sys.hy?.[r.from] || more.hy || [],
     };
   });
 }
