@@ -307,10 +307,28 @@ function run({ system, topics, parts, count, ids, unrated, rated }) {
 }
 
 function mount(app, { rateLimit }) {
-  app.get('/api/inner-circle/catalog', rateLimit(60, 60000), (req, res) => res.json(catalog()));
-  const idList = (v) => (Array.isArray(v) ? v : []).map(String).filter(x => ID_RE.test(x)).slice(0, 5000);
+  // ?track=clinical serves the Clinical Application bank (./clinical.js);
+  // anything else is Rapid Recall, the original bank.
+  const clinical = require('./clinical');
+  const isClinical = (req) => req.query.track === 'clinical' || req.body?.track === 'clinical';
+  app.get('/api/inner-circle/catalog', rateLimit(60, 60000), (req, res) => res.json(isClinical(req) ? clinical.catalog() : catalog()));
+  const idList = (v, re = ID_RE) => (Array.isArray(v) ? v : []).map(String).filter(x => re.test(x)).slice(0, 5000);
+  const partList = (v) => (Array.isArray(v) ? v : []).slice(0, 30)
+    .filter(x => x && typeof x.system === 'string')
+    .map(x => ({ system: x.system, topics: (Array.isArray(x.topics) ? x.topics : []).map(String).slice(0, 500) }));
+  app.post('/api/inner-circle/again', rateLimit(60, 60000), (req, res) => {
+    const b = req.body || {};
+    const q = clinical.again(String(b.id || ''), idList(b.exclude, clinical.ID_RE));
+    res.json({ question: q });
+  });
   app.post('/api/inner-circle/run', rateLimit(30, 60000), (req, res) => {
     const b = req.body || {};
+    if (isClinical(req)) {
+      return res.json({ questions: clinical.run({
+        parts: partList(b.parts), count: b.count, ids: idList(b.ids, clinical.ID_RE),
+        unrated: b.unrated === true, rated: idList(b.rated, clinical.ID_RE),
+      }) });
+    }
     res.json({ questions: run({
       system: String(b.system || 'endo'),
       topics: (Array.isArray(b.topics) ? b.topics : []).map(String).slice(0, 500),

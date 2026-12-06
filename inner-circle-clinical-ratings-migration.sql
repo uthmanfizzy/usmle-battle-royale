@@ -1,0 +1,57 @@
+-- ─────────────────────────────────────────────────────────────────────────
+-- Inner Circle Clinical Application: recall ratings
+-- Self-contained: paste the whole file into the Supabase SQL editor and press
+-- Run. It is safe to run more than once.
+--
+-- Inner Circle Clinical Application saves the same six recall ratings as
+-- Rapid Recall in fa_question_ratings, under its own mode 'inner_circle_ca', so
+-- the two tracks are tracked apart. question_id is eg 'icca_gi-0a1b2c3d4e'.
+--
+-- This script creates fa_question_ratings if it is missing, then replaces
+-- the CHECK on `mode` with one that also allows 'inner_circle_ca' (every mode the
+-- server already uses is kept).
+-- ─────────────────────────────────────────────────────────────────────────
+
+CREATE TABLE IF NOT EXISTS fa_question_ratings (
+  id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id     UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  mode        TEXT        NOT NULL,
+  question_id TEXT        NOT NULL,
+  rating      TEXT        NOT NULL CHECK (rating IN ('knowledge_gap', 'careless_miss', 'lucky_guess', 'somewhat_know', 'fully_understood', 'long_term_memory')),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_fa_question_ratings_user_mode_q ON fa_question_ratings(user_id, mode, question_id);
+CREATE INDEX IF NOT EXISTS idx_fa_question_ratings_user_rating ON fa_question_ratings(user_id, mode, rating);
+
+ALTER TABLE fa_question_ratings ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "server_full_access_fa_question_ratings" ON fa_question_ratings;
+CREATE POLICY "server_full_access_fa_question_ratings"
+  ON fa_question_ratings FOR ALL USING (true) WITH CHECK (true);
+
+-- Drop every CHECK constraint that mentions the mode column, whatever its name.
+DO $$
+DECLARE c record;
+BEGIN
+  FOR c IN
+    SELECT con.conname
+    FROM pg_constraint con
+    JOIN pg_class rel ON rel.oid = con.conrelid
+    WHERE rel.relname = 'fa_question_ratings'
+      AND con.contype = 'c'
+      AND pg_get_constraintdef(con.oid) ILIKE '%mode%'
+  LOOP
+    EXECUTE format('ALTER TABLE fa_question_ratings DROP CONSTRAINT %I', c.conname);
+  END LOOP;
+END $$;
+
+ALTER TABLE fa_question_ratings
+  ADD CONSTRAINT fa_question_ratings_mode_check
+  CHECK (mode IN (
+    'fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle',
+    'hy_diseases', 'hy_pathology', 'hy_pharmacology',
+    'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid',
+    'inner_circle_ca'
+  ));
+
+NOTIFY pgrst, 'reload schema';

@@ -6266,7 +6266,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy-risk-ratings-migration.sql. hy_anatomy (HY Anatomy Qbank, question_id =
 // an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. mw_rapid (Medworld
 // Rapid, question_id = mwr_<case>) needs mw-rapid-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid'];
+// inner_circle_ca (Inner Circle Clinical Application, question_id =
+// icca_<system>-<hash>) needs inner-circle-clinical-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14661,6 +14663,7 @@ const FA_STUDY_MODES = {
   fa_images: { perItem: 90 },     // 20 s clock + reading the explanation and figure
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
+  inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation
   amboss_200_concepts_practice: { perItem: 180 }, // a long vignette and its HY explanation

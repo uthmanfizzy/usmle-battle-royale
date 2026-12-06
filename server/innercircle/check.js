@@ -65,5 +65,34 @@ for (const sys of SYSTEMS) {
   const topics = Object.keys(topicSection).length;
   console.log(`${sys.name}: ${bank.length} questions (${bank.filter(q => q.image).length} with a picture), ${topics} topics, ${sys.sections.length} sections; answer is longest ${Math.round((longest / bank.length) * 100)}%, shortest ${Math.round((shortest / bank.length) * 100)}%; why-wrong notes ${notes}/${bank.length * 4}`);
 }
+// ── Clinical Application (./clinical.js) ──
+const CA = require('./clinical');
+const sentence = (t) => /[.!?)]$/.test(String(t || '').trim());
+for (const sys of CA.SYSTEMS) {
+  const bank = CA.BANKS[sys.id];
+  const stems = new Set();
+  const concepts = {};
+  let longest = 0;
+  for (const q of bank) {
+    const f = (msg) => fail({ system: `${sys.id}·CA`, section: q.section, topic: q.topic, stem: q.stem }, msg);
+    if (q.options.length !== 5) f(`has ${q.options.length} options`);
+    if (new Set(q.options.map(o => o.toLowerCase())).size !== q.options.length) f('duplicate option');
+    if (stems.has(q.stem)) f('duplicate stem');
+    stems.add(q.stem);
+    if (!(q.page >= sys.pages[0] && q.page <= sys.pages[1])) f(`page ${q.page} outside ${sys.pages}`);
+    for (const k of ['reason', 'clue', 'take']) if (!sentence(q[k])) f(`${k} missing or not a full sentence`);
+    for (const o of q.options.slice(1)) if (!sentence(q.why[o])) f(`no full-sentence why note for "${o}"`);
+    if (/[‘’“”]/.test(q.options.join('') + q.stem)) f('curly quote in stem/options');
+    const lines = Math.ceil(q.stem.length / 95) + (q.stem.match(/\n/g) || []).length;
+    if (q.stem.length < 120 || lines > 10) f(`stem length ${q.stem.length} chars (~${lines} lines) outside the 3-7 line vignette`);
+    if (q.answer.length > 12 && q.stem.toLowerCase().includes(q.answer.toLowerCase())) f('answer appears in the stem');
+    (concepts[q.concept] ||= []).push(q);
+    if (q.answer.length > Math.max(...q.options.slice(1).map(o => o.length))) longest += 1;
+  }
+  const single = Object.entries(concepts).filter(([, v]) => v.length < 2).map(([k]) => k);
+  if (single.length) console.log(`  ! ${sys.id} CA concepts with no second scenario (Ask me again): ${single.join(', ')}`);
+  console.log(`${sys.name} · Clinical Application: ${bank.length} questions, ${Object.keys(concepts).length} concepts; answer is longest ${Math.round((longest / bank.length) * 100)}%`);
+}
+
 if (bad) { console.log(`\n${bad} problem(s).`); process.exit(1); }
 console.log('OK');

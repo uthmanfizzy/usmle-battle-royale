@@ -579,3 +579,70 @@
 .ic-sys-tabs { margin-bottom: 12px; }
 @media (max-width: 860px) { .ic-rail-hint { display: none; } }
 .ic-rail-row.is-on:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+
+/* ── Tracks: Rapid Recall · Clinical Application · Challenge ──────────────── */
+.ic-tracks {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 22px;
+}
+.ic-track {
+  display: flex; gap: 12px; align-items: flex-start; text-align: left;
+  padding: 14px 14px 16px; border-radius: 14px;
+  background: var(--paper); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  animation: ic-fade 0.35s ease both; animation-delay: calc(var(--i) * 60ms);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.ic-track:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+.ic-track.is-on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset, var(--shadow); }
+.ic-track.is-soon { opacity: 0.6; }
+.ic-track-icon { font-size: 20px; line-height: 1.2; flex: none; }
+.ic-track-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ic-track-name { font: 700 15.5px/1.3 var(--ui); color: var(--ink); }
+.ic-track.is-on .ic-track-name { color: var(--accent); }
+.ic-track-soon {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font: 700 10.5px/1.6 var(--ui); letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--paper-2); color: var(--ink-3); vertical-align: 2px;
+}
+.ic-track-meta { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.ic-track-purpose { font: 400 13px/1.45 var(--read); color: var(--ink-2); }
+.ic-track-purpose b { color: var(--ink); }
+@media (max-width: 760px) {
+  .ic-tracks { grid-template-columns: 1fr; }
+  .ic-track-purpose { display: none; }
+  .ic-track.is-on .ic-track-purpose { display: block; }
+}
+
+/* A Clinical Application vignette keeps its lab lines. */
+.ic-stem--vignette { white-space: pre-line; }
+
+/* ── Clinical Application explanation ───────────────────────────────────── */
+.ic-ca { max-width: 68ch; }
+.ic-ca-part { margin: 0 0 16px; }
+.ic-ca-h {
+  margin: 0 0 6px; font: 800 12px/1.3 var(--ui); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ic-ca-answer { margin: 0; font: 400 var(--fs)/1.5 var(--read); color: var(--right); }
+.ic-ca .ic-expl { margin: 0; }
+.ic-ca-clue {
+  padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); border-left: 4px solid var(--accent);
+}
+.ic-ca-clue .ic-ca-h { color: var(--accent); }
+.ic-ca-clue p { margin: 0; font: 600 calc(var(--fs) - 1px)/1.5 var(--read); color: var(--ink); }
+.ic-ca-why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ic-ca-why li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 14px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--line);
+}
+.ic-ca-why li.is-mine { border-color: var(--wrong-line); background: var(--wrong-bg); }
+.ic-ca-why b { font: 700 15px/1.4 var(--ui); color: var(--ink); }
+.ic-ca-why b small { font-weight: 700; color: var(--wrong); }
+.ic-ca-why span { font: 400 calc(var(--fs) - 2px)/1.55 var(--read); color: var(--ink-2); }
+.ic-verify {
+  margin: 0 0 12px; padding: 10px 14px; border-radius: 10px;
+  border: 1px dashed var(--amber); color: var(--ink-2); font: 400 14px/1.5 var(--read);
+}
+.ic-verify b { color: var(--amber); }
+.ic-again { margin: 4px 0 14px; }
+.ic-again-btn { width: 100%; justify-content: center; }
+.ic-again-note { margin: 0; font: 600 14px/1.5 var(--ui); color: var(--ink-3); }

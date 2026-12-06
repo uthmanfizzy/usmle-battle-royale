@@ -30,7 +30,28 @@ const SECONDS = 30;
 const IMAGE_BONUS = 10;   // extra seconds on a picture question
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const COUNT_LABEL = { 0: 'All' };
-const RATING_MODE = 'inner_circle';
+
+// The three Inner Circle tracks. Each keeps its own ratings and study time
+// (rating mode / study mode), so Clinical Application performance is tracked
+// apart from Rapid Recall.
+const TRACKS = [
+  {
+    id: 'rapid', label: 'Rapid Recall', icon: '⚡', lines: '1–2 lines', kind: 'Direct conceptual recall',
+    purpose: 'Know the facts, diagnostic clues, thresholds, mechanisms and first-line treatments from Inner Circle.',
+    seconds: SECONDS, mode: 'inner_circle',
+  },
+  {
+    id: 'clinical', label: 'Clinical Application', icon: '🩺', lines: '3–5 lines', kind: 'Up to 7 with labs',
+    purpose: 'Recognize diagnoses, interpret findings, distinguish close differentials and apply management principles.',
+    seconds: 75, mode: 'inner_circle_ca',
+  },
+  {
+    id: 'challenge', label: 'Challenge', icon: '🧩', lines: '5–8 lines', kind: 'Up to 10 with labs',
+    purpose: 'Integrate multiple clinical findings, interpret investigations and make difficult next-best-step decisions.',
+    soon: true,
+  },
+];
+const trackOf = (id) => TRACKS.find(t => t.id === id && !t.soon) || TRACKS[0];
 
 // First Aid for the Step 2 CK-style system list; live ones come from the server.
 const ALL_SYSTEMS = [
@@ -62,8 +83,9 @@ function loadPrefs() {
     return {
       theme: THEMES.some(t => t.id === p.theme) ? p.theme : 'day', size: [0, 1, 2].includes(p.size) ? p.size : 1,
       mode: MODES.some(m => m.id === p.mode) ? p.mode : 'classic',
+      track: trackOf(p.track).id,
     };
-  } catch { return { theme: 'day', size: 1, mode: 'classic' }; }
+  } catch { return { theme: 'day', size: 1, mode: 'classic', track: 'rapid' }; }
 }
 function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch { /* not remembered */ } }
 
@@ -234,7 +256,31 @@ function TopicPicker({ system, topics, setTopics }) {
   );
 }
 
-function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, onStart, onExit }) {
+function TrackPicker({ track, setTrack }) {
+  return (
+    <div className="ic-tracks" role="radiogroup" aria-label="Question type">
+      {TRACKS.map((t, i) => {
+        const on = track === t.id;
+        return (
+          <button key={t.id} type="button" role="radio" aria-checked={on} disabled={t.soon} style={{ '--i': i }}
+            className={`ic-track${on ? ' is-on' : ''}${t.soon ? ' is-soon' : ''}`}
+            onClick={() => { if (!on) { sfx.select(); setTrack(t.id); } }}>
+            <span className="ic-track-icon" aria-hidden="true">{t.icon}</span>
+            <span className="ic-track-body">
+              <b className="ic-track-name">{t.label}{t.soon && <small className="ic-track-soon">Coming soon</small>}</b>
+              <span className="ic-track-meta">{t.lines} · {t.kind}</span>
+              <span className="ic-track-purpose"><b>Purpose:</b> {t.purpose}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, track, setTrack, onStart, onExit }) {
+  const T = trackOf(track);
+  const clinical = T.id === 'clinical';
   const live = catalog?.systems || [];
   const system = live.find(s => s.id === systemId);
   const chosen = live.filter(s => systems.includes(s.id));
@@ -288,16 +334,28 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
       </aside>
 
       <div className="ic-setup">
-        <span className="ic-eyebrow">STEP 2 CK · QBANK</span>
+        <TrackPicker track={T.id} setTrack={setTrack} />
+        <span className="ic-eyebrow">STEP 2 CK · {T.label.toUpperCase()}</span>
         <h1 className="ic-title">{title}</h1>
-        <p className="ic-lede">
-          Short clinical vignettes on every high-yield concept in the Inner Circle notes. Thirty seconds a question,
-          then a clear explanation in full sentences and one line to take home. Rate how well you knew each one, and
-          come back to your knowledge gaps later.
-        </p>
+        {clinical ? (
+          <p className="ic-lede">
+            Step 2 CK-style vignettes that make you use each Inner Circle concept: the diagnosis, the next best step,
+            the right test or the first-line treatment. Each explanation walks through the clinical reasoning, names
+            the deciding clue and says when each wrong option would have been right. Missed one? Ask for a different
+            scenario of the same concept.
+          </p>
+        ) : (
+          <p className="ic-lede">
+            Short clinical vignettes on every high-yield concept in the Inner Circle notes. Thirty seconds a question,
+            then a clear explanation in full sentences and one line to take home. Rate how well you knew each one, and
+            come back to your knowledge gaps later.
+          </p>
+        )}
+        {clinical && !live.length && catalog && <p className="ic-note">No Clinical Application questions yet.</p>}
 
         <div className="ic-howto" aria-label="How it works">
-          <span><b>30 s</b> per question</span>
+          <span><b>{T.seconds} s</b> per question</span>
+          {clinical && <span><b>Ask me again</b> · a new scenario, same concept</span>}
           {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions · <b>+10 s</b> each</span>}
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
@@ -392,7 +450,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         {error && <p className="ic-error" role="alert">{error}</p>}
         <div className="ic-start-row">
           <button type="button" className="ic-start" disabled={!pool} onClick={onStart}>
-            {pool ? <>Start block <span className="ic-start-n">{blockN} questions · ~{Math.max(1, Math.round((blockN * 75) / 60))} min</span></>
+            {pool ? <>Start block <span className="ic-start-n">{blockN} questions · ~{Math.max(1, Math.round((blockN * (clinical ? 150 : 75)) / 60))} min</span></>
               : !catalog ? 'Loading…' : byRating.length ? 'No questions with that rating here' : 'No questions here yet'}
           </button>
           <button type="button" className="ic-link" onClick={onExit}>← Story Mode</button>
@@ -404,10 +462,13 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
 
 // ── A question ────────────────────────────────────────────────────────────
 
-function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating }) {
+function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating, onAskAgain, again }) {
   const answered = picked !== null;
-  // Picture questions get 10 extra seconds to look at the image.
-  const limit = q.image ? SECONDS + IMAGE_BONUS : SECONDS;
+  const clinical = q.track === 'clinical';
+  // Picture questions get 10 extra seconds to look at the image; a Clinical
+  // Application vignette is longer, so it has its own clock.
+  const base = clinical ? trackOf('clinical').seconds : SECONDS;
+  const limit = q.image ? base + IMAGE_BONUS : base;
   const [msLeft, setMsLeft] = useState(limit * 1000);
   const [struck, setStruck] = useState(() => new Set());
   // After the answer, any option can be opened to read why it is (not) the answer.
@@ -498,7 +559,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
       </div>
 
       <div className={`ic-card${paused ? ' is-hidden' : ''}`} aria-hidden={paused}>
-        <p className="ic-stem">{q.stem}</p>
+        <p className={`ic-stem${clinical ? ' ic-stem--vignette' : ''}`}>{q.stem}</p>
         {q.image && <Figure src={q.image} alt={q.imageAlt || 'Question picture'} className="ic-fig--stem" />}
         {answered && others.length > 0 && (
           <div className="ic-opts-bar">
@@ -575,15 +636,34 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
             </span>
             <span className="ic-answer-is">Answer: <b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></span>
           </header>
-          <Explanation text={q.explanation} />
-          {q.explanationImage && (
-            <Figure src={q.explanationImage} alt={`Notes figure for ${q.topic}`} caption={`From the notes · ${q.topic}`} className="ic-fig--expl" />
+          {clinical ? <ClinicalExplanation q={q} picked={picked} /> : (
+            <>
+              <Explanation text={q.explanation} />
+              {q.explanationImage && (
+                <Figure src={q.explanationImage} alt={`Notes figure for ${q.topic}`} caption={`From the notes · ${q.topic}`} className="ic-fig--expl" />
+              )}
+              <div className="ic-takehome">
+                <span className="ic-eyebrow">TAKE-HOME</span>
+                <p>{q.takeHome}</p>
+              </div>
+              <span className="ic-source">Inner Circle notes · p. {q.page} · {q.topic}</span>
+            </>
           )}
-          <div className="ic-takehome">
-            <span className="ic-eyebrow">TAKE-HOME</span>
-            <p>{q.takeHome}</p>
-          </div>
-          <span className="ic-source">Inner Circle notes · p. {q.page} · {q.topic}</span>
+          {clinical && (
+            <div className="ic-again">
+              {again?.queued ? (
+                <p className="ic-again-note" role="status">✓ A different scenario on this concept is added at the end of the block.</p>
+              ) : again?.none || !q.variants ? (
+                <p className="ic-again-note">No other scenario for this concept yet.</p>
+              ) : (
+                <button type="button" className="ic-ghost ic-again-btn" disabled={again?.loading}
+                  onClick={() => { sfx.select(); onAskAgain(q); }}>
+                  ↻ {again?.loading ? 'Finding a new scenario…' : 'Ask me again: a new scenario, same concept'}
+                </button>
+              )}
+              {again?.error && <p className="ic-warn">{again.error}</p>}
+            </div>
+          )}
           <RatingBar q={q} rating={rating} onNext={onNext} />
           <button type="button" className="ic-start ic-next" onClick={onNext} autoFocus>
             {idx + 1 >= total ? 'See my results' : 'Next question'} <kbd>Enter</kbd>
@@ -594,7 +674,55 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
   );
 }
 
+/**
+ * Clinical Application explanation, in the order the student needs it: the
+ * answer, how the findings lead there, the one clue that decides it, why each
+ * other option is wrong (and when it would be right), the take-away line and
+ * where it is in the notes.
+ */
+function ClinicalExplanation({ q, picked }) {
+  const SYSTEM_NAMES = Object.fromEntries(ALL_SYSTEMS.map(x => [x.id, x.name]));
+  return (
+    <div className="ic-ca">
+      <section className="ic-ca-part">
+        <h3 className="ic-ca-h">Correct answer</h3>
+        <p className="ic-ca-answer"><b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></p>
+      </section>
+      <section className="ic-ca-part">
+        <h3 className="ic-ca-h">Clinical reasoning</h3>
+        <Explanation text={q.reason} />
+      </section>
+      <section className="ic-ca-part ic-ca-clue">
+        <h3 className="ic-ca-h"><span aria-hidden="true">🔑</span> Decisive clue</h3>
+        <p>{q.clue}</p>
+      </section>
+      <section className="ic-ca-part">
+        <h3 className="ic-ca-h">Why the other options are incorrect</h3>
+        <ul className="ic-ca-why">
+          {q.options.map((o, i) => (i === q.correct ? null : (
+            <li key={o} className={i === picked ? 'is-mine' : ''}>
+              <b>{LETTERS[i]}. {o}{i === picked && <small> · your answer</small>}</b>
+              <span>{q.why?.[i]}</span>
+            </li>
+          )))}
+        </ul>
+      </section>
+      <div className="ic-takehome">
+        <span className="ic-eyebrow">INNER CIRCLE TAKEAWAY</span>
+        <p>{q.takeHome}</p>
+      </div>
+      {q.verify && (
+        <p className="ic-verify" role="note"><b>⚑ Verify:</b> {q.verify}</p>
+      )}
+      <span className="ic-source">
+        Source: Inner Circle · {SYSTEM_NAMES[q.system] || q.system} · {q.section} · {q.topic} · p. {q.page}
+      </span>
+    </div>
+  );
+}
+
 function RatingBar({ q, rating, onNext }) {
+  const sql = q.track === 'clinical' ? 'inner-circle-clinical-ratings-migration.sql' : 'inner-circle-ratings-migration.sql';
   if (!rating.signedIn) return <p className="ic-note">Sign in to rate your recall and build a Knowledge Gap list.</p>;
   const current = rating.ratings[q.id];
   return (
@@ -614,8 +742,7 @@ function RatingBar({ q, rating, onNext }) {
           </div>
         </div>
       ))}
-      {rating.problem === 'missing_mode' && <p className="ic-warn">Ratings are not saving yet — inner-circle-ratings-migration.sql needs running in the database.</p>}
-      {rating.problem === 'missing_table' && <p className="ic-warn">Ratings are not saving yet — inner-circle-ratings-migration.sql needs running in the database.</p>}
+      {['missing_mode', 'missing_table'].includes(rating.problem) && <p className="ic-warn">Ratings are not saving yet — {sql} needs running in the database.</p>}
       {rating.problem === 'failed' && <p className="ic-warn">That rating did not save — check your connection.</p>}
     </div>
   );
@@ -691,7 +818,13 @@ function Results({ results, ratings, onRetry, onAgain, onExit }) {
 export default function InnerCircle({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const [prefs, setPrefs] = useState(loadPrefs);
-  const [catalog, setCatalog] = useState(null);
+  const T = trackOf(prefs.track);
+  const RATING_MODE = T.mode;
+  // One catalog per track, fetched the first time the track is opened.
+  const [catalogs, setCatalogs] = useState({});
+  const catalog = catalogs[T.id] || null;
+  // "Ask me again" state per question id: { loading, queued, none, error }.
+  const [again, setAgain] = useState({});
   const [error, setError] = useState('');
   // The systems in the block (one or more) and the one whose topics are shown.
   const [systems, setSystems] = useState(['endo']);
@@ -708,6 +841,10 @@ export default function InnerCircle({ onExit }) {
   // Keep-trying mode: the wrong options picked so far on this question.
   const [tries, setTries] = useState([]);
   const setMode = (mode) => setPrefs(p => { const n = { ...p, mode }; savePrefs(n); return n; });
+  const setTrack = (track) => {
+    setPrefs(p => { const n = { ...p, track }; savePrefs(n); return n; });
+    setTopics([]); setByRating([]); setError('');
+  };
 
   const mine = useMyFaRatings(RATING_MODE, phase === 'opener');
   const rating = useFaRatings(RATING_MODE, phase === 'opener' ? null : qs.map(x => x.id));
@@ -718,15 +855,28 @@ export default function InnerCircle({ onExit }) {
   const chosenNames = (catalog?.systems || []).filter(s => systems.includes(s.id)).map(s => s.name);
   const systemName = chosenNames.length ? chosenNames.join(' + ') : null;
   const study = useStudySession({ mode: RATING_MODE, active: phase === 'run' && !paused, subject: systemName });
-  useStudyActivity(phase === 'run' ? 'Inner Circle' : null, systemName, RATING_MODE);
+  useStudyActivity(phase === 'run' ? (T.id === 'clinical' ? 'Inner Circle · Clinical' : 'Inner Circle') : null, systemName, RATING_MODE);
   useEffect(() => { if (phase === 'results') study.flush(); }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    fetch(`${SERVER_URL}/api/inner-circle/catalog`)
+    if (catalogs[T.id]) return;
+    fetch(`${SERVER_URL}/api/inner-circle/catalog${T.id === 'rapid' ? '' : `?track=${T.id}`}`)
       .then(r => r.json())
-      .then(setCatalog)
+      .then(c => setCatalogs(m => ({ ...m, [T.id]: c })))
       .catch(() => setError('Could not reach the question bank. Check your connection and try again.'));
-  }, []);
+  }, [T.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A track may not have every system yet: keep the picked systems to the
+  // ones this track has (or its first one).
+  useEffect(() => {
+    const live = (catalog?.systems || []).map(x => x.id);
+    if (!live.length) return;
+    const keep = systems.filter(id => live.includes(id));
+    if (keep.length === systems.length) return;
+    const next = keep.length ? keep : [live[0]];
+    setSystems(next);
+    if (!next.includes(systemId)) setSystemId(next[0]);
+  }, [catalog]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Leaving the tab mid-question pauses the clock.
   useEffect(() => {
@@ -755,6 +905,7 @@ export default function InnerCircle({ onExit }) {
         if (byRating.length && !unrated && !ids.length) throw new Error('No questions here have that rating yet.');
         body = { parts, count, ids, unrated, rated: unrated ? all.filter(id => mine.ratings[id]) : [] };
       }
+      body.track = T.id;
       const r = await fetch(`${SERVER_URL}/api/inner-circle/run`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
@@ -762,7 +913,7 @@ export default function InnerCircle({ onExit }) {
       if (!d.questions?.length) throw new Error(byRating.length ? 'None of the questions with that rating are in the topics you picked.' : 'No questions came back.');
       study.flush();
       study.touch();
-      setQs(d.questions); setIdx(0); setPicked(null); setTries([]); setResults([]); setPaused(false);
+      setQs(d.questions); setIdx(0); setPicked(null); setTries([]); setResults([]); setPaused(false); setAgain({});
       setPhase('run');
       window.scrollTo(0, 0);
     } catch (err) { setError(err.message); if (retryIds) setPhase('opener'); }
@@ -794,6 +945,24 @@ export default function InnerCircle({ onExit }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [idx, qs.length, study]);
 
+  // "Ask me again": a different scenario on the same concept, added to the
+  // end of this block (never one already in it).
+  const askAgain = useCallback(async (cur) => {
+    setAgain(a => ({ ...a, [cur.id]: { loading: true } }));
+    try {
+      const r = await fetch(`${SERVER_URL}/api/inner-circle/again`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: cur.id, exclude: qs.map(x => x.id) }),
+      });
+      const d = await r.json();
+      if (!d.question) { setAgain(a => ({ ...a, [cur.id]: { none: true } })); return; }
+      setQs(list => [...list, d.question]);
+      setAgain(a => ({ ...a, [cur.id]: { queued: true } }));
+    } catch {
+      setAgain(a => ({ ...a, [cur.id]: { error: 'Could not fetch a new scenario. Check your connection.' } }));
+    }
+  }, [qs]);
+
   const sysName = chosenNames.length > 2 ? `${chosenNames.length} systems` : (systemName || 'Endocrinology');
   // Back: from a block (or its results) to the topic list, from the topic list to Story Mode.
   const goBack = () => {
@@ -813,7 +982,7 @@ export default function InnerCircle({ onExit }) {
         <button type="button" className="ic-brand" onClick={goBack}
           title={phase === 'opener' ? 'Back to Story Mode' : 'Back to the topic list'}>
           <span className="ic-logo" aria-hidden="true"><i /><i /><i /></span>
-          <span className="ic-brand-t"><b>INNER CIRCLE</b><small>Step 2 CK · {sysName}</small></span>
+          <span className="ic-brand-t"><b>INNER CIRCLE</b><small>{T.label} · {sysName}</small></span>
         </button>
         <div className="ic-bar-right">
           <ReadingPrefs prefs={prefs} setPrefs={setPrefs} />
@@ -831,11 +1000,13 @@ export default function InnerCircle({ onExit }) {
           <Opener catalog={catalog} error={error} systems={systems} setSystems={setSystems} systemId={systemId} setSystemId={setSystemId}
             topics={topics} setTopics={setTopics} count={count} setCount={setCount}
             byRating={byRating} setByRating={setByRating} mine={mine} mode={prefs.mode} setMode={setMode}
+            track={T.id} setTrack={setTrack}
             onStart={() => start()} onExit={exit} />
         )}
         {phase === 'run' && q && (
           <QuestionView key={q.id} q={q} idx={idx} total={qs.length} results={results}
-            picked={picked} tries={tries} onAnswer={answer} onNext={next} paused={paused} setPaused={setPaused} rating={rating} />
+            picked={picked} tries={tries} onAnswer={answer} onNext={next} paused={paused} setPaused={setPaused} rating={rating}
+            onAskAgain={askAgain} again={again[q.id]} />
         )}
         {phase === 'results' && (
           <Results results={results} ratings={rating.ratings}
