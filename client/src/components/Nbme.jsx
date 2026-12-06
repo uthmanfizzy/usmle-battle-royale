@@ -3,6 +3,7 @@ import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx, sfxEnabled, setSfxEnabled, onSfxChange } from '../minigameSfx';
 import { createNbmeMusic, loadMusicPrefs, saveMusicPrefs } from '../nbmeMusic';
+import NbmeAnalysis, { analysisAnswers } from './NbmeAnalysis';
 import './Nbme.css';
 
 /**
@@ -1036,11 +1037,12 @@ export default function Nbme({ onExit }) {
   const [formId, setFormId] = useState(null);
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
-  const [view, setView] = useState('forms'); // forms | blocks | mode | run | results | review
+  const [view, setView] = useState('forms'); // forms | blocks | mode | run | results | review | analyze
   const [result, setResult] = useState(null);
   const [reviewStart, setReviewStart] = useState(0);
   const [runSeed, setRunSeed] = useState(0);
   const [scores, setScores] = useState(() => load(SCORE_KEY, {}));
+  const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
 
   const form = NBME_FORMS.find(f => f.id === formId);
   const block = form?.blocks?.find(b => b.id === blockId);
@@ -1082,12 +1084,22 @@ export default function Nbme({ onExit }) {
   if (view === 'results' && result) {
     return shell(
       <Results form={form} block={block} mode={mode} result={result} {...shared}
-        onReview={(i) => { setReviewStart(i); nav('review'); }}
+        onReview={(i) => { setReviewStart(i); setReviewFrom('results'); nav('review'); }}
         onRetake={() => begin(mode, true)} onBack={() => nav('blocks')} />,
     );
   }
-  if (view === 'review' && result) {
-    return shell(<Review form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav('results')} />);
+  if (view === 'review' && result && block) {
+    return shell(<Review key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
+  }
+  if (view === 'analyze' && form) {
+    return shell(
+      <NbmeAnalysis form={form} topRight={<><MusicButton /><DisplayMenu {...shared} /></>} onBack={() => nav('blocks')}
+        onReview={(bid, i, entries) => {
+          const b = form.blocks.find(x => x.id === bid);
+          setBlockId(bid); setResult({ answers: analysisAnswers(b, entries), flags: {} });
+          setReviewStart(i); setReviewFrom('analyze'); nav('review');
+        }} />,
+    );
   }
 
   return shell(
@@ -1137,6 +1149,14 @@ export default function Nbme({ onExit }) {
             <h1><span className="nb-grad">{form.name}</span></h1>
             <p>{form.blurb}</p>
           </header>
+          <button type="button" className="nb-analyze-cta" onClick={() => nav('analyze')}>
+            <span className="nb-analyze-icon" aria-hidden="true">🔬</span>
+            <span className="nb-analyze-t">
+              <b>Already took {form.name}? Analyze my results</b>
+              <small>Enter your answers, tag each miss (knowledge gap, careless, pattern recognition) and every unsure right answer, and get your weak spots.</small>
+            </span>
+            <span className="nb-analyze-go" aria-hidden="true">→</span>
+          </button>
           <div className="nb-cards nb-cards--blocks">
             {form.blocks.map((b, i) => {
               if (!b.questions) {
