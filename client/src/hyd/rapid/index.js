@@ -18,10 +18,13 @@ import GASTRO_HY_3 from './gastroHy3.js';
 import GASTRO_HY_4 from './gastroHy4.js';
 import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
 import GASTRO, { GASTRO_CHAPTERS } from './gastro.js';
+import HEMONC from './hemonc.js';
+import { UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc.js';
 
 export const RAPID_SYSTEMS = [
   { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
   { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 } },
+  { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', items: HEMONC, byId: UWC_HEMONC_BY_ID, chapters: UWC_HEMONC_CHAPTERS },
   // Standalone: items carry their own chapter and takeaway (no Concise bank).
   { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, hy: { ...GASTRO_HY_1, ...GASTRO_HY_2, ...GASTRO_HY_3, ...GASTRO_HY_4 }, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
 ];
