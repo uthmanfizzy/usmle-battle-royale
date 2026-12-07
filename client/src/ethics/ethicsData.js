@@ -16,14 +16,14 @@
  */
 
 export const PRINCIPLES = {
-  autonomy: { label: 'Autonomy', icon: '🗽', hue: '132, 204, 22' },
-  beneficence: { label: 'Beneficence', icon: '💚', hue: '45, 212, 191' },
-  nonmaleficence: { label: 'Non-maleficence', icon: '🛡️', hue: '96, 165, 250' },
-  justice: { label: 'Justice', icon: '⚖️', hue: '250, 204, 21' },
-  confidentiality: { label: 'Confidentiality', icon: '🔒', hue: '167, 139, 250' },
-  professionalism: { label: 'Professionalism', icon: '🎓', hue: '251, 146, 60' },
-  capacity: { label: 'Capacity', icon: '🧠', hue: '244, 114, 182' },
-  safety: { label: 'Safety', icon: '🚨', hue: '248, 113, 113' },
+  autonomy: { def: "A capable adult decides what happens to their own body, even when you disagree. Inform, check understanding, respect the choice.", label: 'Autonomy', icon: '🗽', hue: '132, 204, 22' },
+  beneficence: { def: "Act in the patient's best interest. On the exam it rarely overrides a capable patient's wishes, but it guides children and emergencies.", label: 'Beneficence', icon: '💚', hue: '45, 212, 191' },
+  nonmaleficence: { def: "First, do no harm. Weigh every intervention's harms against its benefits, and do not offer care that cannot help.", label: 'Non-maleficence', icon: '🛡️', hue: '96, 165, 250' },
+  justice: { def: "Treat patients fairly: care is not withheld or rationed by insurance, status, behaviour or who they are.", label: 'Justice', icon: '⚖️', hue: '250, 204, 21' },
+  confidentiality: { def: "What a patient tells you stays private unless they allow it or a narrow legal exception applies (serious threat, reportable disease, abuse).", label: 'Confidentiality', icon: '🔒', hue: '167, 139, 250' },
+  professionalism: { def: "Honesty, boundaries and duty to patients come before your own interests or comfort. Address problems directly and through proper channels.", label: 'Professionalism', icon: '🎓', hue: '251, 146, 60' },
+  capacity: { def: "Capacity is decision-specific and judged by the physician: understands, appreciates, reasons, and states a consistent choice. Without it, a surrogate decides.", label: 'Capacity', icon: '🧠', hue: '244, 114, 182' },
+  safety: { def: "When someone is in danger (abuse, threats, impaired driving), protecting them can override confidentiality. Report to the right authority.", label: 'Safety', icon: '🚨', hue: '248, 113, 113' },
 };
 
 export const CHAPTERS = [

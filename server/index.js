@@ -6271,11 +6271,14 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // HY Fun, question_id = ns_<area>_<n>) needs hy-next-step-ratings-migration.sql.
 // nbme_images (HY NBME Images, question_id = nbi<nnn>) needs
 // nbme-images-ratings-migration.sql.
+// amboss_ethics (Amboss HY Ethics, question_id = scenario id, eg b1) and
+// kaplan_ethics (Kaplan 100 HY Ethics, question_id = case id, eg cap1) need
+// ethics-ratings-migration.sql.
 // mw_rapid (Medworld
 // Rapid, question_id = mwr_<case>) needs mw-rapid-ratings-migration.sql.
 // inner_circle_ca (Inner Circle Clinical Application, question_id =
 // icca_<system>-<hash>) needs inner-circle-clinical-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images'];
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {

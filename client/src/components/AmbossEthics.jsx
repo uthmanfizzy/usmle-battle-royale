@@ -4,6 +4,8 @@ import { sfx } from '../minigameSfx';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
+import { useFaRatings, useMyFaRatings } from './FARatings';
+import { RateBar, RateChip, StudyByRating, WEAK, weakRank } from './EthicsRate';
 import './AmbossEthics.css';
 
 /**
@@ -18,8 +20,17 @@ import './AmbossEthics.css';
  *                 option or one of the wrong ones), so it drills the rules.
  *   RULEBOOK      every rule, room by room, for a quick review.
  *
- * The scenarios are original (ethics/ethicsData.js). Progress is per device.
+ * Built for learning: every option explains itself once you answer, the rule
+ * card names the principle and what it means, and each patient can be rated
+ * with the six recall ratings (fa_question_ratings, mode 'amboss_ethics',
+ * question_id = scenario id). The hub studies by rating or replays misses;
+ * Right/Wrong pauses on a miss until the reason is read; the Rulebook has a
+ * cover-the-rule quiz.
+ *
+ * The scenarios are original (ethics/ethicsData.js). Stars and misses are per device.
  */
+
+const MODE = 'amboss_ethics';
 
 const PROG_KEY = 'mv_ethics_progress';
 const LETTERS = 'ABCD';
@@ -55,7 +66,10 @@ function useTypewriter(text, speed = 18) {
 }
 
 // ── Hub ─────────────────────────────────────────────────────────────────────
-function Hub({ prog, onMode }) {
+function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
+  const [picked, setPicked] = useState(['knowledge_gap', 'careless_miss', 'lucky_guess']);
+  const missed = SCENARIOS.filter(sc => prog._missed?.[sc.id]);
+  const ids = useMemo(() => SCENARIOS.map(sc => sc.id), []);
   const cleared = CHAPTERS.filter(c => (prog[c.id]?.stars || 0) > 0).length;
   const stars = CHAPTERS.reduce((n, c) => n + (prog[c.id]?.stars || 0), 0);
   return (
@@ -91,9 +105,18 @@ function Hub({ prog, onMode }) {
         <button type="button" className="ae-mode ae-mode--book" onClick={() => onMode('book')}>
           <span className="ae-mode-ic">📖</span>
           <span className="ae-mode-name">Rulebook</span>
-          <span className="ae-mode-sub">Every rule on one page for a last look before the exam.</span>
+          <span className="ae-mode-sub">Every rule on one page. Cover the rule and quiz yourself.</span>
+        </button>
+        <button type="button" className="ae-mode ae-mode--review" disabled={!missed.length}
+          onClick={() => onStudy(shuffle(missed), 'Review your misses')}>
+          <span className="ae-mode-ic">🔁</span>
+          <span className="ae-mode-name">Review misses</span>
+          <span className="ae-mode-sub">{missed.length ? `${missed.length} patient${missed.length === 1 ? '' : 's'} you handled badly. Get them right to clear them.` : 'Nothing to review. Miss one and it waits here.'}</span>
         </button>
       </div>
+      <StudyByRating ids={ids} ratings={ratings} picked={picked} onPick={setPicked} signedIn={signedIn} problem={problem} noun="patients"
+        onStart={(pool) => onStudy(shuffle(SCENARIOS.filter(sc => pool.includes(sc.id))), 'Study by rating')}
+        onWeakest={() => onStudy(SCENARIOS.slice().sort((a, b) => weakRank(ratings[a.id]) - weakRank(ratings[b.id]) || Math.random() - 0.5).slice(0, 12), 'Weakest first')} />
     </div>
   );
 }
@@ -129,7 +152,7 @@ function Ward({ prog, onRoom, onAll }) {
 }
 
 // ── Encounter ───────────────────────────────────────────────────────────────
-function Encounter({ sc, idx, total, onDone, trust }) {
+function Encounter({ sc, idx, total, onDone, trust, rating, onRate, signedIn, problem }) {
   const opts = useMemo(() => shuffle(sc.opts.map((o, i) => ({ ...o, ok: i === 0 }))), [sc]);
   const [pick, setPick] = useState(null);
   const [said, typed] = useTypewriter(sc.says);
@@ -205,6 +228,14 @@ function Encounter({ sc, idx, total, onDone, trust }) {
             <p className="ae-rule-label">The rule</p>
             <p className="ae-rule-text">{sc.rule}</p>
             {sc.hy?.length > 0 && <ul className="ae-rule-hy">{sc.hy.map((h, i) => <li key={i}>{h}</li>)}</ul>}
+            {PRINCIPLES[sc.tag]?.def && (
+              <div className="ae-principle">
+                <p className="ae-rule-label">The principle · {PRINCIPLES[sc.tag].label}</p>
+                <p>{PRINCIPLES[sc.tag].def}</p>
+              </div>
+            )}
+            {!ok && <p className="ae-rule-yours"><b>Your pick:</b> {opts[pick].t} <span>✗ {opts[pick].why}</span></p>}
+            <RateBar id={sc.id} current={rating} onRate={onRate} signedIn={signedIn} problem={problem} />
             <button type="button" className="ae-go" onClick={() => onDone(ok)}>{idx + 1 >= total ? 'Finish the room →' : 'Next patient →'}</button>
           </aside>
         )}
@@ -213,7 +244,8 @@ function Encounter({ sc, idx, total, onDone, trust }) {
   );
 }
 
-function RoomDone({ title, results, onBack, onAgain }) {
+function RoomDone({ title, results, onBack, onAgain, ratings, onReview }) {
+  const fix = results.filter(r => !r.ok || WEAK.includes(ratings[r.sc.id])).map(r => r.sc);
   const right = results.filter(r => r.ok).length;
   const pct = results.length ? right / results.length : 0;
   const n = starsFor(pct);
@@ -226,16 +258,18 @@ function RoomDone({ title, results, onBack, onAgain }) {
         <Stars n={n} big />
         <div className="ae-done-actions">
           <button type="button" className="ae-go" onClick={onAgain}>Replay room</button>
+          {fix.length > 0 && <button type="button" className="ae-ghost" onClick={() => onReview(fix)}>Review {fix.length} to fix</button>}
           <button type="button" className="ae-ghost" onClick={onBack}>Back to the ward</button>
         </div>
       </div>
       <div className="ae-learned">
         <h3>Rules from this room</h3>
+        <p className="ae-muted">“To fix” = handled badly, or rated as not solid yet.</p>
         {results.map(({ sc, ok }) => (
           <div key={sc.id} className={`ae-learned-row ${ok ? 'ok' : 'bad'}`}>
             <span>{ok ? '✓' : '✗'}</span>
             <span className="ae-learned-who">{sc.who}</span>
-            <span>{sc.rule}</span>
+            <span>{sc.rule} {ratings[sc.id] && <RateChip rating={ratings[sc.id]} />}</span>
           </div>
         ))}
       </div>
@@ -262,10 +296,11 @@ function Swipe({ onExit }) {
   const [log, setLog] = useState([]);
   const [fly, setFly] = useState(null);
   const [drag, setDrag] = useState(0);
+  const [hold, setHold] = useState(null);   // a missed card, shown until "Got it" (clock paused)
   const start0 = useRef(null);
 
   useEffect(() => {
-    if (phase !== 'play') return undefined;
+    if (phase !== 'play' || hold) return undefined;
     if (time <= 0) {
       setPhase('over'); sfx.complete();
       setBest(b => { const nb = Math.max(b, score); try { localStorage.setItem('mv_ethics_swipe_best', String(nb)); } catch { /* */ } return nb; });
@@ -273,29 +308,33 @@ function Swipe({ onExit }) {
     }
     const t = setTimeout(() => setTime(x => x - 1), 1000);
     return () => clearTimeout(t);
-  }, [phase, time, score]);
+  }, [phase, time, score, hold]);
 
   const answer = useCallback((saysGood) => {
-    if (phase !== 'play' || fly) return;
+    if (phase !== 'play' || fly || hold) return;
     const right = saysGood === card.good;
     setLog(l => [{ ...card, right }, ...l].slice(0, 40));
     if (right) { const s = streak + 1; setStreak(s); setScore(x => x + 10 * (s >= 5 ? 3 : s >= 3 ? 2 : 1)); sfx.correct(); }
     else { setStreak(0); sfx.wrong(); }
     setFly({ dir: saysGood ? 'r' : 'l', right });
-    setTimeout(() => { setCard(makeCard()); setFly(null); setDrag(0); }, 380);
-  }, [phase, fly, card, streak]);
+    setTimeout(() => {
+      if (!right) setHold(card);
+      setCard(makeCard()); setFly(null); setDrag(0);
+    }, 380);
+  }, [phase, fly, hold, card, streak]);
 
   useEffect(() => {
     function key(e) {
       if (phase !== 'play') return;
+      if (hold) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHold(null); } return; }
       if (e.key === 'ArrowRight') answer(true);
       if (e.key === 'ArrowLeft') answer(false);
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [phase, answer]);
+  }, [phase, answer, hold]);
 
-  const begin = () => { setPhase('play'); setTime(SWIPE_TIME); setScore(0); setStreak(0); setLog([]); setCard(makeCard()); sfx.sparkle?.(); };
+  const begin = () => { setHold(null); setPhase('play'); setTime(SWIPE_TIME); setScore(0); setStreak(0); setLog([]); setCard(makeCard()); sfx.sparkle?.(); };
 
   const onDown = (e) => { if (phase === 'play') start0.current = e.clientX; };
   const onMove = (e) => { if (start0.current !== null) setDrag(e.clientX - start0.current); };
@@ -311,6 +350,7 @@ function Swipe({ onExit }) {
         <div className="ae-big-ic">⚡</div>
         <h2>Right or Wrong?</h2>
         <p>A situation and a response appear. Is it the <b>ethical move</b>? Swipe right (or →) for yes, left (or ←) for no. Three in a row doubles your points, five triples them.</p>
+        <p className="ae-muted">Miss one and the clock stops while you read why.</p>
         <button type="button" className="ae-go" onClick={begin}>Start the clock</button>
         {best > 0 && <p className="ae-muted">Best: {best}</p>}
       </div>
@@ -346,6 +386,24 @@ function Swipe({ onExit }) {
   }
 
   const tilt = fly ? 0 : drag / 14;
+  if (hold) {
+    return (
+      <div className="ae-swipe">
+        <div className="ae-hold">
+          <p className="ae-hold-kicker">✗ Missed · clock paused</p>
+          <div className="ae-card-who"><span>{hold.sc.who}</span>{hold.sc.name}</div>
+          <p className="ae-card-says">“{hold.sc.says}”</p>
+          <p className="ae-card-label">The response was:</p>
+          <p className="ae-card-resp">{hold.text}</p>
+          <p className={`ae-hold-verdict ${hold.good ? 'ok' : 'bad'}`}>{hold.good ? '✓ That was the ethical move.' : '✗ That was not ethical.'}</p>
+          <p className="ae-hold-why">{hold.why}</p>
+          {!hold.good && <p className="ae-hold-best"><b>Best move:</b> {hold.sc.best}</p>}
+          <p className="ae-hold-rule"><b>Rule:</b> {hold.sc.rule}</p>
+          <button type="button" className="ae-go" onClick={() => setHold(null)}>Got it, resume →</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="ae-swipe">
       <div className="ae-swipe-hud">
@@ -381,29 +439,51 @@ function Swipe({ onExit }) {
 }
 
 // ── Rulebook ────────────────────────────────────────────────────────────────
-function Rulebook() {
+function Rulebook({ ratings, prog }) {
   const [open, setOpen] = useState(CHAPTERS[0].id);
+  const [quiz, setQuiz] = useState(false);
+  const [shown, setShown] = useState({});
+  const [weakOnly, setWeakOnly] = useState(false);
+  const keep = (sc) => !weakOnly || prog._missed?.[sc.id] || WEAK.includes(ratings[sc.id]);
   return (
     <div className="ae-book">
       <h2>Rulebook</h2>
+      <div className="ae-book-tools">
+        <button type="button" className={`ae-toggle${quiz ? ' is-on' : ''}`} aria-pressed={quiz} onClick={() => { setQuiz(q => !q); setShown({}); }}>
+          🙈 Quiz me: cover the answers
+        </button>
+        <button type="button" className={`ae-toggle${weakOnly ? ' is-on' : ''}`} aria-pressed={weakOnly} onClick={() => setWeakOnly(w => !w)}>
+          🎯 Only misses and weak ratings
+        </button>
+      </div>
+      {quiz && <p className="ae-muted">Read the situation, say the best move to yourself, then tap to check.</p>}
       {CHAPTERS.map(c => (
         <div key={c.id} className={`ae-book-ch${open === c.id ? ' is-open' : ''}`}>
           <button type="button" className="ae-book-head" onClick={() => { sfx.select(); setOpen(open === c.id ? null : c.id); }}>
-            <span>{c.icon}</span><span className="ae-book-name">{c.name}</span><span className="ae-book-n">{SCENARIOS_BY_CH[c.id].length}</span><span>{open === c.id ? '−' : '+'}</span>
+            <span>{c.icon}</span><span className="ae-book-name">{c.name}</span><span className="ae-book-n">{SCENARIOS_BY_CH[c.id].filter(keep).length}</span><span>{open === c.id ? '−' : '+'}</span>
           </button>
           {open === c.id && (
             <div className="ae-book-body">
-              {SCENARIOS_BY_CH[c.id].map(sc => (
-                <div key={sc.id} className="ae-book-rule">
-                  <span className="ae-book-who">{sc.who}</span>
-                  <div>
-                    <p className="ae-book-sit"><b>{sc.name}:</b> “{sc.says}”</p>
-                    <p className="ae-book-do">→ {sc.best}</p>
-                    <p className="ae-book-r">{sc.rule}</p>
-                    {sc.hy?.map((h, i) => <p key={i} className="ae-book-hy">• {h}</p>)}
+              {SCENARIOS_BY_CH[c.id].filter(keep).map(sc => {
+                const hidden = quiz && !shown[sc.id];
+                return (
+                  <div key={sc.id} className="ae-book-rule">
+                    <span className="ae-book-who">{sc.who}</span>
+                    <div>
+                      <p className="ae-book-sit"><b>{sc.name}:</b> “{sc.says}” {ratings[sc.id] && <RateChip rating={ratings[sc.id]} />}{prog._missed?.[sc.id] && <span className="ae-book-miss">missed</span>}</p>
+                      {hidden ? (
+                        <button type="button" className="ae-reveal" onClick={() => setShown(m => ({ ...m, [sc.id]: true }))}>Show the best move and rule</button>
+                      ) : (
+                        <>
+                          <p className="ae-book-do">→ {sc.best}</p>
+                          <p className="ae-book-r">{sc.rule}</p>
+                          {sc.hy?.map((h, i) => <p key={i} className="ae-book-hy">• {h}</p>)}
+                        </>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -420,6 +500,10 @@ export default function AmbossEthics() {
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState([]);
   const study = useStudySession({ mode: 'amboss_hy_ethics', active: view === 'room' || view === 'swipe', subject: 'ethics' });
+  const mine = useMyFaRatings(MODE, view === 'hub' || view === 'book');
+  const runIds = useMemo(() => (room ? room.list.map(sc => sc.id) : []), [room]);
+  const run = useFaRatings(MODE, runIds);
+  const ratings = useMemo(() => ({ ...mine.ratings, ...run.ratings }), [mine.ratings, run.ratings]);
   useStudyActivity(view === 'room' || view === 'swipe' ? 'Amboss HY Ethics' : null, null, 'amboss_hy_ethics');
 
   const trust = results.filter(r => r.ok).length * 10;
@@ -430,17 +514,23 @@ export default function AmbossEthics() {
     setIdx(0); setResults([]); setView('room'); sfx.select(); study.touch();
     window.scrollTo(0, 0);
   };
-  const openMixed = () => {
-    setRoom({ id: null, title: 'Mixed round', list: shuffle(SCENARIOS).slice(0, 10) });
+  const openList = (list, title) => {
+    setRoom({ id: null, title, list });
     setIdx(0); setResults([]); setView('room'); sfx.select(); study.touch();
     window.scrollTo(0, 0);
   };
+  const openMixed = () => openList(shuffle(SCENARIOS).slice(0, 10), 'Mixed round');
 
   const done = useCallback((ok) => {
     study.count(ok); study.touch();
     const sc = room.list[idx];
     const next = [...results, { sc, ok }];
     setResults(next);
+    setProg(p => {
+      const m = { ...(p._missed || {}) };
+      if (ok) delete m[sc.id]; else m[sc.id] = true;
+      const np = { ...p, _missed: m }; saveProg(np); return np;
+    });
     if (idx + 1 >= room.list.length) {
       if (room.id) {
         const pct = next.filter(r => r.ok).length / next.length;
@@ -458,7 +548,7 @@ export default function AmbossEthics() {
   }, [room, idx, results, study]);
 
   const back = () => {
-    if (view === 'room' || view === 'done') setView('ward');
+    if (view === 'room' || view === 'done') setView(room?.id ? 'ward' : 'hub');
     else if (view === 'hub') window.location.href = '/amboss-quest';
     else setView('hub');
     if (view === 'swipe') study.flush();
@@ -471,17 +561,20 @@ export default function AmbossEthics() {
         <div className="ae-floor" />
       </div>
       <header className="ae-top">
-        <button type="button" className="ae-back" onClick={back}>← {view === 'hub' ? 'Amboss Quest' : view === 'room' || view === 'done' ? 'Ward' : 'Ethics Ward'}</button>
+        <button type="button" className="ae-back" onClick={back}>← {view === 'hub' ? 'Amboss Quest' : (view === 'room' || view === 'done') && room?.id ? 'Ward' : 'Ethics Ward'}</button>
         <span className="ae-brand">⚖️ <b>HY Ethics</b></span>
         <SfxToggle />
       </header>
       <main className="ae-main" key={view}>
-        {view === 'hub' && <Hub prog={prog} onMode={(m) => { sfx.select(); setView(m); }} />}
+        {view === 'hub' && <Hub prog={prog} onMode={(m) => { sfx.select(); setView(m); }} ratings={ratings} signedIn={run.signedIn} problem={mine.problem} onStudy={openList} />}
         {view === 'ward' && <Ward prog={prog} onRoom={openRoom} onAll={openMixed} />}
-        {view === 'room' && room && <Encounter key={room.list[idx].id + idx} sc={room.list[idx]} idx={idx} total={room.list.length} onDone={done} trust={trust} />}
-        {view === 'done' && room && <RoomDone title={room.title} results={results} onBack={() => setView('ward')} onAgain={() => (room.id ? openRoom(room.id) : openMixed())} />}
+        {view === 'room' && room && <Encounter key={room.list[idx].id + idx} sc={room.list[idx]} idx={idx} total={room.list.length} onDone={done} trust={trust}
+          rating={ratings[room.list[idx].id]} onRate={run.rate} signedIn={run.signedIn} problem={run.problem} />}
+        {view === 'done' && room && <RoomDone title={room.title} results={results} onBack={() => setView(room.id ? 'ward' : 'hub')}
+          onAgain={() => (room.id ? openRoom(room.id) : openList(shuffle(room.list), room.title))}
+          ratings={ratings} onReview={(list) => openList(shuffle(list), 'Review: to fix')} />}
         {view === 'swipe' && <Swipe onExit={() => setView('hub')} />}
-        {view === 'book' && <Rulebook />}
+        {view === 'book' && <Rulebook ratings={ratings} prog={prog} />}
       </main>
     </div>
   );

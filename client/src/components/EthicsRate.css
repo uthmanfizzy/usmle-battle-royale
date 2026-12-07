@@ -1,0 +1,30 @@
+/* Shared rating bar + study-by-rating panel for the two ethics pages.
+   The page sets --er-accent (r, g, b) and the text colour. */
+.er-rate { margin-top: 14px; padding: 12px; border-radius: 14px; border: 1px dashed rgba(var(--er-accent), 0.4); background: rgba(0, 0, 0, 0.2); }
+.er-rate-head { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--er-accent)); }
+.er-rate-group { margin-top: 6px; }
+.er-rate-label { display: block; font-size: 12px; opacity: 0.7; margin-bottom: 4px; }
+.er-rate-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.er-rate-btn, .er-filter {
+  display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(var(--er-accent), 0.3); background: rgba(255, 255, 255, 0.04); font-size: 13px; line-height: 1.2;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.er-rate-btn:hover, .er-filter:hover:not(:disabled) { background: rgba(var(--er-accent), 0.14); }
+.er-rate-btn:active { transform: scale(0.96); }
+.er-rate-btn.is-on, .er-filter.is-on { background: rgba(var(--er-accent), 0.26); border-color: rgb(var(--er-accent)); font-weight: 700; }
+.er-filter:disabled { opacity: 0.4; cursor: default; }
+.er-filter b { font-weight: 800; margin-left: 2px; }
+.er-warn { margin: 8px 0 0; font-size: 12.5px; color: rgb(255, 180, 160); }
+.er-muted { margin: 0 0 10px; font-size: 13.5px; opacity: 0.72; }
+.er-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: rgba(var(--er-accent), 0.16); border: 1px solid rgba(var(--er-accent), 0.35); white-space: nowrap; }
+.er-chip.is-weak { background: rgba(255, 140, 120, 0.14); border-color: rgba(255, 140, 120, 0.45); }
+.er-study { margin-top: 18px; padding: 16px; border-radius: 18px; border: 1px solid rgba(var(--er-accent), 0.25); background: rgba(0, 0, 0, 0.22); }
+.er-study h3 { margin: 0 0 4px; font-size: 17px; font-weight: 900; }
+.er-study-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.er-study-go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.er-go, .er-ghost { padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; }
+.er-go { border: 0; background: rgb(var(--er-accent)); color: #10140f !important; }
+.er-ghost { border: 1px solid rgba(var(--er-accent), 0.45); background: transparent; }
+.er-go:disabled, .er-ghost:disabled { opacity: 0.45; cursor: default; }

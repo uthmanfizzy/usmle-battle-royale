@@ -4,6 +4,8 @@ import { sfx } from '../minigameSfx';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
+import { useFaRatings, useMyFaRatings } from './FARatings';
+import { RateBar, RateChip, StudyByRating, WEAK, weakRank } from './EthicsRate';
 import './KaplanEthics.css';
 
 /**
@@ -19,8 +21,16 @@ import './KaplanEthics.css';
  *   RETRIAL        only the cases you have lost, until you win them.
  *   PRECEDENTS     every rule, searchable, with the ones you've won ticked.
  *
- * Cases are original (kaplanEthics/). Progress is saved per device.
+ * Built for learning: after a ruling, every motion shows why it fails right
+ * under it, and the case can be rated with the six recall ratings
+ * (fa_question_ratings, mode 'kaplan_ethics', question_id = case id). The hub
+ * studies by rating; Rapid Rulings pauses on a miss until the reason is read;
+ * Precedents has a cover-the-rule quiz and a weak-only filter.
+ *
+ * Cases are original (kaplanEthics/). Seals and wins are saved per device.
  */
+
+const MODE = 'kaplan_ethics';
 
 const PROG_KEY = 'mv_kaplan_ethics_v1';
 const LETTERS = 'ABCD';
@@ -51,7 +61,9 @@ function Seal({ tier, size = 'md' }) {
 }
 
 // ── Hub ─────────────────────────────────────────────────────────────────────
-function Hub({ prog, onMode }) {
+function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
+  const [picked, setPicked] = useState(['knowledge_gap', 'careless_miss', 'lucky_guess']);
+  const ids = useMemo(() => CASES.map(c => c.id), []);
   const won = Object.keys(prog.won).length;
   const lost = Object.keys(prog.lost).length;
   const sealed = DOCKETS.filter(d => prog.seals[d.id]).length;
@@ -101,9 +113,12 @@ function Hub({ prog, onMode }) {
         <button type="button" className="ke-mode" onClick={() => onMode('book')}>
           <span className="ke-mode-icon" aria-hidden="true">📜</span>
           <span className="ke-mode-name">Precedents</span>
-          <span className="ke-mode-sub">Every rule in one book, searchable.</span>
+          <span className="ke-mode-sub">Every rule in one book. Search it, or cover the rules and quiz yourself.</span>
         </button>
       </div>
+      <StudyByRating ids={ids} ratings={ratings} picked={picked} onPick={setPicked} signedIn={signedIn} problem={problem}
+        onStart={(pool) => onStudy(shuffle(CASES.filter(c => pool.includes(c.id))), 'Study by rating')}
+        onWeakest={() => onStudy(CASES.slice().sort((a, b) => weakRank(ratings[a.id]) - weakRank(ratings[b.id]) || Math.random() - 0.5).slice(0, 12), 'Weakest first')} />
     </div>
   );
 }
@@ -139,7 +154,7 @@ function DocketBoard({ prog, onOpen, onMixed }) {
 }
 
 // ── A hearing: one case ─────────────────────────────────────────────────────
-function Hearing({ c, idx, total, merit, streak, onDone }) {
+function Hearing({ c, idx, total, merit, streak, onDone, rating, onRate, signedIn, problem }) {
   const d = docketOf(c);
   const motions = useMemo(() => shuffle(c.opts.map((o, i) => ({ ...o, ok: i === 0 }))), [c]);
   const [pick, setPick] = useState(null);
@@ -213,7 +228,10 @@ function Hearing({ c, idx, total, merit, streak, onDone }) {
               onClick={() => { setPick(i); sfx.select(); }}
             >
               <span className="ke-motion-letter">{LETTERS[i]}</span>
-              <span className="ke-motion-text">{m.t}</span>
+              <span className="ke-motion-text">{m.t}
+                {ruled && !m.ok && <em className="ke-motion-why">✘ {m.why}</em>}
+                {ruled && m.ok && <em className="ke-motion-why is-ok">✔ The right motion: {c.rule}</em>}
+              </span>
               {ruled && <span className="ke-motion-mark" aria-hidden="true">{m.ok ? '✔' : pick === i ? '✘' : ''}</span>}
             </button>
           );
@@ -246,11 +264,14 @@ function Hearing({ c, idx, total, merit, streak, onDone }) {
             <p>{c.rule}</p>
           </div>
           <p className="ke-pearl"><b>Pearl ·</b> {c.pearl}</p>
-          <ul className="ke-whys">
-            {motions.filter(m => !m.ok).map(m => (
-              <li key={m.t}><b>{m.t}</b> {m.why}</li>
-            ))}
-          </ul>
+          {!ok && (
+            <div className="ke-yours">
+              <span className="ke-precedent-label">Your motion</span>
+              <p><b>{motions[pick].t}</b> {motions[pick].why}</p>
+            </div>
+          )}
+          <p className="ke-reread">Each motion above now shows why it stands or fails. Read the ones you did not pick too.</p>
+          <RateBar id={c.id} current={rating} onRate={onRate} signedIn={signedIn} problem={problem} />
           <button type="button" className="ke-next" onClick={() => onDone({ c, ok, delta, stake })}>
             {idx + 1 >= total ? 'Close the session' : 'Next case'} →
           </button>
@@ -261,7 +282,8 @@ function Hearing({ c, idx, total, merit, streak, onDone }) {
 }
 
 // ── Session summary ─────────────────────────────────────────────────────────
-function Adjourned({ session, results, seal, onAgain, onBack }) {
+function Adjourned({ session, results, seal, onAgain, onBack, ratings, onReview }) {
+  const fix = results.filter(r => !r.ok || WEAK.includes(ratings[r.c.id])).map(r => r.c);
   const right = results.filter(r => r.ok).length;
   const merit = results.reduce((n, r) => n + r.delta, 0);
   const certain = results.filter(r => r.stake === 'certain');
@@ -291,12 +313,13 @@ function Adjourned({ session, results, seal, onAgain, onBack }) {
         {results.map(r => (
           <li key={r.c.id} className={r.ok ? 'ok' : 'no'}>
             <span className="ke-adj-mark">{r.ok ? '✔' : '✘'}</span>
-            <span><b>{r.c.title}</b><small>{r.c.rule}</small></span>
+            <span><b>{r.c.title} {ratings[r.c.id] && <RateChip rating={ratings[r.c.id]} />}</b><small>{r.c.rule}</small></span>
           </li>
         ))}
       </ol>
       <div className="ke-adj-actions">
         <button type="button" className="ke-next" onClick={onAgain}>Rehear this session</button>
+        {fix.length > 0 && <button type="button" className="ke-ghost" onClick={() => onReview(fix)}>Review {fix.length} to fix</button>}
         <button type="button" className="ke-ghost" onClick={onBack}>Back</button>
       </div>
     </div>
@@ -321,15 +344,17 @@ function Rapid({ onExit, onAnswer }) {
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
-  const [flash, setFlash] = useState(null); // { ok, why }
+  const [flash, setFlash] = useState(null); // { ok, why }; a miss stays until "Got it" (clock paused)
   const [log, setLog] = useState([]);
   const over = time <= 0;
 
   useEffect(() => {
     if (over) { sfx.complete(); return undefined; }
+    if (flash && !flash.ok) return undefined;
     const id = setInterval(() => setTime(t => t - 1), 1000);
     return () => clearInterval(id);
-  }, [over]);
+  }, [over, flash]);
+  const resume = useCallback(() => { setFlash(null); setI(n => n + 1); }, []);
 
   const answer = useCallback((saysEthical) => {
     if (over || flash) return;
@@ -343,17 +368,18 @@ function Rapid({ onExit, onAnswer }) {
     onAnswer(ok);
     if (ok) sfx.correct(); else sfx.wrong();
     setFlash({ ok, why: card.why });
-    setTimeout(() => { setFlash(null); setI(n => n + 1); }, ok ? 650 : 1700);
+    if (ok) setTimeout(() => { setFlash(null); setI(n => n + 1); }, 650);
   }, [over, flash, deck, i, streak, onAnswer]);
 
   useEffect(() => {
     const onKey = (e) => {
+      if (flash && !flash.ok) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resume(); } return; }
       if (e.key === 'ArrowLeft') answer(false);
       if (e.key === 'ArrowRight') answer(true);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [answer]);
+  }, [answer, flash, resume]);
 
   if (over) {
     const right = log.filter(x => x.ok).length;
@@ -395,9 +421,16 @@ function Rapid({ onExit, onAnswer }) {
         <span className="ke-file-no">{docketOf(card.c).icon} {card.c.title}</span>
         <p className="ke-rapid-lead">{card.lead}</p>
         <p className="ke-rapid-move">“{card.t}”</p>
-        {flash && !flash.ok && <p className="ke-rapid-why">{card.ethical ? 'It was ethical — ' : ''}{flash.why}</p>}
+        {flash && !flash.ok && (
+          <div className="ke-rapid-why">
+            <p className="ke-rapid-paused">✘ Missed · clock paused</p>
+            <p><b>{card.ethical ? 'That was the ethical move.' : 'That was not ethical.'}</b> {flash.why}</p>
+            {!card.ethical && <p><b>Precedent:</b> {card.c.rule}</p>}
+            <button type="button" className="ke-next" onClick={resume}>Got it, resume →</button>
+          </div>
+        )}
       </article>
-      <div className="ke-rapid-btns">
+      <div className={`ke-rapid-btns${flash && !flash.ok ? ' is-held' : ''}`}>
         <button type="button" className="ke-rule-btn ke-rule-btn--no" onClick={() => answer(false)}>✘ Unethical <small>←</small></button>
         <button type="button" className="ke-rule-btn ke-rule-btn--yes" onClick={() => answer(true)}>✔ Ethical <small>→</small></button>
       </div>
@@ -406,11 +439,15 @@ function Rapid({ onExit, onAnswer }) {
 }
 
 // ── Precedents ──────────────────────────────────────────────────────────────
-function Precedents({ prog }) {
+function Precedents({ prog, ratings }) {
   const [q, setQ] = useState('');
   const [dk, setDk] = useState('all');
+  const [quiz, setQuiz] = useState(false);
+  const [shown, setShown] = useState({});
+  const [weakOnly, setWeakOnly] = useState(false);
   const needle = q.trim().toLowerCase();
   const list = CASES.filter(c => (dk === 'all' || c.docket === dk)
+    && (!weakOnly || prog.lost[c.id] || WEAK.includes(ratings[c.id]))
     && (!needle || `${c.title} ${c.rule} ${c.pearl}`.toLowerCase().includes(needle)));
   return (
     <div className="ke-book">
@@ -422,6 +459,11 @@ function Precedents({ prog }) {
           {DOCKETS.map(d => <option key={d.id} value={d.id}>{d.icon} {d.name}</option>)}
         </select>
       </div>
+      <div className="ke-book-toggles">
+        <button type="button" className={`ke-toggle${quiz ? ' is-on' : ''}`} aria-pressed={quiz} onClick={() => { setQuiz(v => !v); setShown({}); }}>🙈 Quiz me: cover the rules</button>
+        <button type="button" className={`ke-toggle${weakOnly ? ' is-on' : ''}`} aria-pressed={weakOnly} onClick={() => setWeakOnly(v => !v)}>🎯 Only lost and weak ratings</button>
+      </div>
+      {quiz && <p className="ke-book-count">Read the case, say the rule to yourself, then tap to check.</p>}
       <p className="ke-book-count">{list.length} precedent{list.length === 1 ? '' : 's'}</p>
       <ol className="ke-book-list">
         {list.map(c => {
@@ -430,9 +472,17 @@ function Precedents({ prog }) {
             <li key={c.id} style={{ '--dh': d.hue }} className={prog.won[c.id] ? 'is-won' : ''}>
               <span className="ke-book-no">№ {caseNo(c)}</span>
               <div>
-                <span className="ke-book-meta">{d.icon} {d.name} · {c.title}{prog.won[c.id] ? ' · ✔ won' : ''}</span>
-                <p className="ke-book-rule">{c.rule}</p>
-                <p className="ke-book-pearl">{c.pearl}</p>
+                <span className="ke-book-meta">{d.icon} {d.name} · {c.title}{prog.won[c.id] ? ' · ✔ won' : prog.lost[c.id] ? ' · ✘ lost' : ''} {ratings[c.id] && <RateChip rating={ratings[c.id]} />}</span>
+                {quiz && <p className="ke-book-file">{c.file} <i>{c.ask}</i></p>}
+                {quiz && !shown[c.id] ? (
+                  <button type="button" className="ke-reveal" onClick={() => setShown(m => ({ ...m, [c.id]: true }))}>Show the precedent</button>
+                ) : (
+                  <>
+                    {quiz && <p className="ke-book-best">→ {c.opts[0].t}</p>}
+                    <p className="ke-book-rule">{c.rule}</p>
+                    <p className="ke-book-pearl">{c.pearl}</p>
+                  </>
+                )}
               </div>
             </li>
           );
@@ -453,6 +503,10 @@ export default function KaplanEthics() {
   const playing = view === 'hearing' || view === 'rapid';
   const study = useStudySession({ mode: 'kaplan_hy_ethics', active: playing, subject: 'ethics' });
   useStudyActivity(playing ? 'Kaplan HY Ethics' : null, null, 'kaplan_hy_ethics');
+  const mine = useMyFaRatings(MODE, view === 'hub' || view === 'book');
+  const runIds = useMemo(() => (session ? session.list.map(c => c.id) : []), [session]);
+  const run = useFaRatings(MODE, runIds);
+  const ratings = useMemo(() => ({ ...mine.ratings, ...run.ratings }), [mine.ratings, run.ratings]);
 
   const start = (s) => {
     setSession(s); setIdx(0); setResults([]); setSeal(null); setView('hearing');
@@ -525,21 +579,24 @@ export default function KaplanEthics() {
         <SfxToggle />
       </header>
       <main className="ke-main" key={view + (session?.title || '')}>
-        {view === 'hub' && <Hub prog={prog} onMode={(m) => {
+        {view === 'hub' && <Hub prog={prog} ratings={ratings} signedIn={run.signedIn} problem={mine.problem}
+          onStudy={(list, title) => start({ title, docket: null, list })} onMode={(m) => {
           sfx.select();
           if (m === 'retrial') openRetrial(); else setView(m);
         }} />}
         {view === 'docket' && <DocketBoard prog={prog} onOpen={openDocket} onMixed={openMixed} />}
         {view === 'hearing' && session && (
-          <Hearing key={session.list[idx].id + idx} c={session.list[idx]} idx={idx} total={session.list.length} merit={merit} streak={streak} onDone={done} />
+          <Hearing key={session.list[idx].id + idx} c={session.list[idx]} idx={idx} total={session.list.length} merit={merit} streak={streak} onDone={done}
+            rating={ratings[session.list[idx].id]} onRate={run.rate} signedIn={run.signedIn} problem={run.problem} />
         )}
         {view === 'adjourned' && session && (
           <Adjourned session={session} results={results} seal={seal}
-            onAgain={() => (session.docket ? openDocket(session.docket) : session.title === 'Retrial' ? openRetrial() : openMixed())}
+            ratings={ratings} onReview={(list) => start({ title: 'Review: to fix', docket: null, list: shuffle(list) })}
+            onAgain={() => (session.docket ? openDocket(session.docket) : session.title === 'Retrial' ? openRetrial() : session.title === 'Mixed session' ? openMixed() : start({ ...session, list: shuffle(session.list) }))}
             onBack={() => setView(session.docket ? 'docket' : 'hub')} />
         )}
         {view === 'rapid' && <Rapid onExit={() => { study.flush(); setView('hub'); }} onAnswer={(ok) => { study.count(ok); study.touch(); }} />}
-        {view === 'book' && <Precedents prog={prog} />}
+        {view === 'book' && <Precedents prog={prog} ratings={ratings} />}
       </main>
     </div>
   );

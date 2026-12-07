@@ -580,3 +580,25 @@
   .ke-motion-text { font-size: 14px; }
   .ke-bench-merit { margin-left: 0; }
 }
+
+/* ── Learning additions: inline reasons, ratings, rapid pause, precedent quiz ── */
+.ke { --er-accent: 196, 181, 253; }
+.ke-motion-why { display: block; margin-top: 6px; font-style: normal; font-size: 13.5px; line-height: 1.45; color: #fecaca; }
+.ke-motion-why.is-ok { color: #bbf7d0; }
+.ke-motion.is-dim { opacity: 0.85 !important; }
+.ke-yours { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.25); }
+.ke-yours p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ke-dim); }
+.ke-yours b { color: #fecaca; display: block; }
+.ke-reread { margin: 12px 0 0; font-size: 12.5px; color: var(--ke-faint); }
+.ke-rapid-why p { margin: 4px 0 0; }
+.ke-rapid-paused { font-size: 11.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #b91c1c; }
+.ke-rapid-why .ke-next { margin-top: 10px; width: 100%; }
+.ke-rapid-btns.is-held { opacity: 0.35; pointer-events: none; }
+.ke-book-toggles { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.ke-toggle { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--ke-line); background: var(--ke-panel); cursor: pointer; font-size: 13.5px; }
+.ke-toggle.is-on { border-color: #c4b5fd; background: rgba(124, 58, 237, 0.3); font-weight: 700; }
+.ke-book-file { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ke-dim); }
+.ke-book-file i { color: var(--ke-ink); }
+.ke-book-best { margin: 6px 0 0; font-size: 14px; color: #bbf7d0; }
+.ke-reveal { margin-top: 8px; padding: 8px 12px; border-radius: 10px; border: 1px dashed rgba(196, 181, 253, 0.5); background: rgba(124, 58, 237, 0.12); cursor: pointer; font-size: 13.5px; }
+.ke .er-study { position: relative; z-index: 1; }
