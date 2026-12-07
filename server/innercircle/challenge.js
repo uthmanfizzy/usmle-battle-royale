@@ -63,4 +63,8 @@ const SYSTEMS = [
   },
 ];
 
-module.exports = makeTrack({ track: 'challenge', prefix: 'icch', systems: SYSTEMS });
+// Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit
+// flags that retired them; their ratings follow the concept to the new question.
+const legacy = require('./challenge/legacy.json');
+
+module.exports = makeTrack({ track: 'challenge', prefix: 'icch', systems: SYSTEMS, legacy });

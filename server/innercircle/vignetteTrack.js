@@ -21,7 +21,7 @@ function shuffle(a) {
   return r;
 }
 
-function makeTrack({ track, prefix, systems }) {
+function makeTrack({ track, prefix, systems, legacy = {} }) {
   const ID_RE = new RegExp(`^${prefix}_[a-z0-9]+-[0-9a-f]{10}$`);
 
   function build(sys) {
@@ -38,6 +38,12 @@ function makeTrack({ track, prefix, systems }) {
           reason: r.reason, clue: r.clue, take: r.take, verify: r.verify || null,
           steps: Array.isArray(r.steps) ? r.steps : null,
           trap: r.trap || null,
+          // Challenge only: what kind of decision it tests, the distracting
+          // findings and why they do not decide it, and the closest wrong option.
+          kind: r.kind || null,
+          noise: Array.isArray(r.noise) ? r.noise : null,
+          near: r.near ? r.options[r.near] : null,
+          closest: r.closest || null,
         });
       }
     }
@@ -52,9 +58,17 @@ function makeTrack({ track, prefix, systems }) {
     BY_CONCEPT.get(q.concept).push(q);
   }
 
+  // Questions that were retired or regenerated keep their ratings: an old id
+  // points at the current question of the same concept (nothing is deleted).
+  const ALIASES = {};
+  for (const [old, info] of Object.entries(legacy)) {
+    const now = BY_CONCEPT.get(info.concept);
+    if (now && !BY_ID.has(old)) ALIASES[old] = now[0].id;
+  }
+
   function catalog() {
     return {
-      track,
+      track, aliases: ALIASES,
       systems: systems.filter(s => BANKS[s.id].length).map(s => {
         const bank = BANKS[s.id];
         return {
@@ -86,6 +100,8 @@ function makeTrack({ track, prefix, systems }) {
       why: options.map(o => (o === q.answer ? null : q.why[o] || null)),
       reason: q.reason, clue: q.clue, takeHome: q.take, verify: q.verify,
       steps: q.steps, trap: q.trap,
+      kind: q.kind, noise: q.noise, closest: q.closest,
+      near: q.near ? options.indexOf(q.near) : null,
       // How many other scenarios test this concept ("Ask me again").
       variants: BY_CONCEPT.get(q.concept).length - 1,
     };

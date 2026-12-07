@@ -95,14 +95,25 @@ for (const sys of CA.SYSTEMS) {
 }
 
 // ── Challenge (./challenge.js) ──
+// The NBME-level standard (Dec 2026): no maximum length but at least 7 lines;
+// purposeful distracting findings, each explained; a named closest wrong
+// option; wrong-option notes that say when that option becomes right; a mix
+// of decision types; and never a Clinical Application stem made longer.
 const CH = require('./challenge');
+const KINDS = ['diagnosis', 'next-step', 'sequence', 'escalation', 'exception', 'priority', 'interpretation', 'complication', 'prognosis', 'prevention', 'ethics'];
+const words = (t) => new Set(String(t).toLowerCase().match(/[a-z0-9]+/g) || []);
+const jaccard = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n += 1; return n / (a.size + b.size - n || 1); };
+const caStems = Object.values(CA.BANKS).flat().map(q => words(q.stem));
+const regen = [];
 for (const sys of CH.SYSTEMS) {
   const bank = CH.BANKS[sys.id];
   const stems = new Set();
   const concepts = new Set();
+  const kinds = {};
   let longest = 0;
+  let totalLines = 0;
   for (const q of bank) {
-    const f = (msg) => fail({ system: `${sys.id}·CH`, section: q.section, topic: q.topic, stem: q.stem }, msg);
+    const f = (msg) => { regen.push(`${sys.id}/${q.section}/${q.topic}: ${msg}`); fail({ system: `${sys.id}·CH`, section: q.section, topic: q.topic, stem: q.stem }, msg); };
     if (q.options.length !== 5) f(`has ${q.options.length} options`);
     if (new Set(q.options.map(o => o.toLowerCase())).size !== q.options.length) f('duplicate option');
     if (stems.has(q.stem)) f('duplicate stem');
@@ -110,18 +121,38 @@ for (const sys of CH.SYSTEMS) {
     if (concepts.has(q.concept)) f(`concept ${q.concept} used twice`);
     concepts.add(q.concept);
     if (!(q.page >= sys.pages[0] && q.page <= sys.pages[1])) f(`page ${q.page} outside ${sys.pages}`);
-    for (const k of ['reason', 'clue', 'take']) if (!sentence(q[k])) f(`${k} missing or not a full sentence`);
-    if (!q.trap || !sentence(q.trap)) f('trap missing or not a full sentence');
-    if (!Array.isArray(q.steps) || q.steps.length < 3 || q.steps.some(x => !sentence(x))) f('needs 3+ full-sentence steps');
-    for (const o of q.options.slice(1)) if (!sentence(q.why[o])) f(`no full-sentence why note for "${o}"`);
+    if (!KINDS.includes(q.kind)) f(`kind "${q.kind}" is not one of ${KINDS.join(', ')}`);
+    kinds[q.kind] = (kinds[q.kind] || 0) + 1;
+    for (const k of ['reason', 'clue', 'take', 'closest']) if (!sentence(q[k])) f(`${k} missing or not a full sentence`);
+    if (!q.near || !q.options.slice(1).includes(q.near)) f('near must name one of the wrong options (index 1-4)');
+    if (!Array.isArray(q.noise) || !q.noise.length || q.noise.some(x => !sentence(x))) f('needs 1+ full-sentence distracting-information notes');
+    if (!Array.isArray(q.steps) || q.steps.length < 3 || q.steps.some(x => !sentence(x))) f('needs 3+ full-sentence reasoning steps');
+    for (const o of q.options.slice(1)) {
+      const w = q.why[o];
+      if (!sentence(w)) f(`no full-sentence why note for "${o}"`);
+      else if (!/\b(if|when|would|once|after|before|unless|only|reserved|indicated|used|considered|treats?|for (a|an|the)|is for|are for|first-line|such as|fits?|suits?|causes?|gives?|shows?|is diagnosed|typically|helps?|acceptable|appropriate|recommended|needed|required|suspected|likely)\b/i.test(w)) f(`why note for "${o}" does not say when it becomes right`);
+    }
     if (/[‘’“”]/.test(q.options.join('') + q.stem)) f('curly quote in stem/options');
     const lines = q.stem.split('\n').reduce((n, l) => n + Math.ceil(l.length / 95), 0);
-    if (lines < 5 || lines > 11) f(`stem ~${lines} lines, outside the 5-10 line vignette`);
+    totalLines += lines;
+    if (lines < 7 || q.stem.length < 600) f(`stem ~${lines} lines / ${q.stem.length} chars, under the 7-line minimum`);
     if (q.answer.length > 12 && q.stem.toLowerCase().includes(q.answer.toLowerCase())) f('answer appears in the stem');
+    const w = words(q.stem);
+    const near = Math.max(0, ...caStems.map(c => jaccard(w, c)));
+    if (near > 0.45) f(`stem overlaps a Clinical Application stem (${Math.round(near * 100)}%)`);
     if (q.answer.length > Math.max(...q.options.slice(1).map(o => o.length))) longest += 1;
   }
-  console.log(`${sys.name} · Challenge: ${bank.length} questions, ${concepts.size} concepts; answer is longest ${Math.round((longest / bank.length) * 100)}%`);
+  for (const [k, n] of Object.entries(kinds)) {
+    if (n / bank.length > 0.4) { bad += 1; console.log(`✗ ${sys.id}·CH: ${Math.round((n / bank.length) * 100)}% of questions are "${k}"; mix the decision types`); }
+  }
+  console.log(`${sys.name} · Challenge: ${bank.length} questions, ${concepts.size} concepts, ~${Math.round(totalLines / (bank.length || 1))} lines a stem; answer is longest ${Math.round((longest / bank.length) * 100)}%`);
+  console.log(`  kinds: ${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ')}`);
 }
+const legacy = require('./challenge/legacy.json');
+const aliased = Object.keys(CH.catalog().aliases).length;
+const retired = Object.keys(legacy).filter(id => !Object.values(CH.BANKS).flat().some(q => q.id === id)).length;
+console.log(`Challenge audit: ${retired} retired question ids, ${aliased} carry their ratings to a rewritten question${retired - aliased ? `, ${retired - aliased} concept(s) dropped (ratings kept, unlinked)` : ''}.`);
+if (regen.length) console.log(`Challenge: ${regen.length} problem(s) flagged for regeneration.`);
 
 if (bad) { console.log(`\n${bad} problem(s).`); process.exit(1); }
 console.log('OK');

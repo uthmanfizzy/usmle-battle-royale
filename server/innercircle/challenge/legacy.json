@@ -1,0 +1,1457 @@
+{
+ "icch_gi-0e7472c7c0": {
+  "concept": "gi:pseudoachalasia",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "Pseudoachalasia",
+  "page": 472,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-2d96b31662": {
+  "concept": "gi:boerhaave",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "Esophageal perforation",
+  "page": 475,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-d9c7edd093": {
+  "concept": "gi:eoe",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "Eosinophilic esophagitis",
+  "page": 476,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-bb8fae2635": {
+  "concept": "gi:oropharyngeal-dysphagia",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "Dysphagia evaluation",
+  "page": 472,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-c8ec23ec75": {
+  "concept": "gi:gerd-alarm",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "GERD management",
+  "page": 474,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-efb03af680": {
+  "concept": "gi:gerd-ph-monitoring",
+  "section": "Salivary Glands & Esophagus",
+  "topic": "GERD management",
+  "page": 474,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-69fb0646af": {
+  "concept": "gi:goo-alkalosis",
+  "section": "Stomach & Dyspepsia",
+  "topic": "Gastric outlet obstruction",
+  "page": 484,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7304707430": {
+  "concept": "gi:hp-test-of-cure",
+  "section": "Stomach & Dyspepsia",
+  "topic": "H pylori",
+  "page": 479,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-ce82b7aff9": {
+  "concept": "gi:gastroparesis",
+  "section": "Stomach & Dyspepsia",
+  "topic": "Gastroparesis",
+  "page": 484,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-9a6b92bac2": {
+  "concept": "gi:stress-ulcer",
+  "section": "Stomach & Dyspepsia",
+  "topic": "Stress ulcer prophylaxis",
+  "page": 477,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-0b56bfb54e": {
+  "concept": "gi:perforated-ulcer",
+  "section": "Stomach & Dyspepsia",
+  "topic": "Peptic ulcer disease",
+  "page": 479,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-6ffe137676": {
+  "concept": "gi:hp-regimen",
+  "section": "Stomach & Dyspepsia",
+  "topic": "H pylori treatment",
+  "page": 479,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-bd93af08c3": {
+  "concept": "gi:laxative-abuse",
+  "section": "Diarrhea & Constipation",
+  "topic": "Factitious diarrhea",
+  "page": 481,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-98150f2eb0": {
+  "concept": "gi:bile-acid-ileal",
+  "section": "Diarrhea & Constipation",
+  "topic": "Bile acid diarrhea",
+  "page": 482,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-ca69b8e149": {
+  "concept": "gi:oic",
+  "section": "Diarrhea & Constipation",
+  "topic": "Opioid constipation",
+  "page": 483,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-0266181ea7": {
+  "concept": "gi:overflow",
+  "section": "Diarrhea & Constipation",
+  "topic": "Fecal impaction",
+  "page": 483,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-13bec003f7": {
+  "concept": "gi:stool-osmotic-gap",
+  "section": "Diarrhea & Constipation",
+  "topic": "Secretory vs osmotic diarrhea",
+  "page": 480,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-f04a7ae0cb": {
+  "concept": "gi:nocturnal-organic",
+  "section": "Diarrhea & Constipation",
+  "topic": "Chronic diarrhea evaluation",
+  "page": 481,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-c75775113a": {
+  "concept": "gi:he-precipitant",
+  "section": "Liver",
+  "topic": "Hepatic encephalopathy",
+  "page": 491,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-a44cd462fd": {
+  "concept": "gi:apap-staggered",
+  "section": "Liver",
+  "topic": "Acute liver failure",
+  "page": 486,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-62d78ad4dc": {
+  "concept": "gi:budd-chiari",
+  "section": "Liver",
+  "topic": "Budd-Chiari syndrome",
+  "page": 492,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7ada53f932": {
+  "concept": "gi:varices-primary",
+  "section": "Liver",
+  "topic": "Varices",
+  "page": 489,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-f7b2e9100d": {
+  "concept": "gi:hrs",
+  "section": "Liver",
+  "topic": "Hepatorenal syndrome",
+  "page": 492,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-ab182a83ac": {
+  "concept": "gi:amoebic-abscess",
+  "section": "Liver",
+  "topic": "Liver abscess",
+  "page": 493,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-aa08acd98e": {
+  "concept": "gi:cholangitis-ercp",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Acute cholangitis",
+  "page": 496,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-46097ee7be": {
+  "concept": "gi:gs-pancreatitis-timing",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Gallstone pancreatitis",
+  "page": 494,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-a985f23ac4": {
+  "concept": "gi:cbd-intermediate",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Gallstone management",
+  "page": 494,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-85992d72b7": {
+  "concept": "gi:acalculous",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Acalculous cholecystitis",
+  "page": 495,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-c0e6a831a9": {
+  "concept": "gi:psc-stricture",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Primary sclerosing cholangitis",
+  "page": 497,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-9b6e77b038": {
+  "concept": "gi:bile-leak",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Post-cholecystectomy complications",
+  "page": 500,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-437d96bb0f": {
+  "concept": "gi:sphincter-oddi",
+  "section": "Gallbladder & Bile Ducts",
+  "topic": "Post-cholecystectomy syndrome",
+  "page": 500,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-2b618e9e29": {
+  "concept": "gi:infected-necrosis",
+  "section": "Pancreas & Spleen",
+  "topic": "Infected necrosis",
+  "page": 502,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-59078bd808": {
+  "concept": "gi:ipmn-worrisome",
+  "section": "Pancreas & Spleen",
+  "topic": "Pancreatic cyst",
+  "page": 504,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-9755c6bffa": {
+  "concept": "gi:pseudocyst-symptomatic",
+  "section": "Pancreas & Spleen",
+  "topic": "Pancreatic pseudocyst",
+  "page": 504,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-afab3f8930": {
+  "concept": "gi:pancreatic-ascites",
+  "section": "Pancreas & Spleen",
+  "topic": "Chronic pancreatitis complications",
+  "page": 506,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-b6bf102295": {
+  "concept": "gi:pancreatogenic-dm",
+  "section": "Pancreas & Spleen",
+  "topic": "Chronic pancreatitis complications",
+  "page": 506,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7d9eac907f": {
+  "concept": "gi:splenic-abscess",
+  "section": "Pancreas & Spleen",
+  "topic": "Splenic abscess",
+  "page": 506,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-2477ea1a5d": {
+  "concept": "gi:sbo-strangulation",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "Small bowel obstruction",
+  "page": 515,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-646d559735": {
+  "concept": "gi:sibo-scleroderma",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "SIBO",
+  "page": 512,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-62cc1cc7fd": {
+  "concept": "gi:celiac-iga",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "Celiac disease",
+  "page": 511,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-6fc2a2e8fa": {
+  "concept": "gi:ibs-d-celiac",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "Irritable bowel syndrome",
+  "page": 509,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-c7e41b7194": {
+  "concept": "gi:uc-pregnancy",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "Ulcerative colitis",
+  "page": 509,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-931bb2ba93": {
+  "concept": "gi:celiac-dxa",
+  "section": "Small Bowel, IBS & IBD",
+  "topic": "Celiac disease",
+  "page": 511,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-4b68e6b8f1": {
+  "concept": "gi:diverticular-abscess",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Diverticulitis",
+  "page": 519,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-de539716e8": {
+  "concept": "gi:ogilvie",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Ogilvie syndrome",
+  "page": 524,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-9b631bbf17": {
+  "concept": "gi:sigmoid-volvulus",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Sigmoid volvulus",
+  "page": 524,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-98b61ce9b8": {
+  "concept": "gi:toxic-megacolon",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Toxic megacolon",
+  "page": 522,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-48c23abb0d": {
+  "concept": "gi:fulminant-cdi",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "C difficile",
+  "page": 523,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-0bb3724242": {
+  "concept": "gi:microscopic-colitis",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Microscopic colitis",
+  "page": 526,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-03f45ae92f": {
+  "concept": "gi:colovesical-fistula",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Colovesical fistula",
+  "page": 521,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-b9dd68ba30": {
+  "concept": "gi:ischemic-colitis",
+  "section": "Colon & Lower GI Bleeding",
+  "topic": "Ischemic colitis",
+  "page": 526,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-23aa5f93c2": {
+  "concept": "gi:lateral-fissure",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Anal fissure",
+  "page": 528,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-dd3f53d237": {
+  "concept": "gi:ami-embolus",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Acute mesenteric ischemia",
+  "page": 532,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-49aafe6ee4": {
+  "concept": "gi:perirectal-abscess",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Anorectal abscess",
+  "page": 530,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7fcdb78b31": {
+  "concept": "gi:pd-peritonitis",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Peritoneal dialysis peritonitis",
+  "page": 533,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-10de9430fb": {
+  "concept": "gi:rectus-sheath",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Rectus sheath hematoma",
+  "page": 577,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7cc1cd3998": {
+  "concept": "gi:proctalgia-fugax",
+  "section": "Anorectal, Peritoneum & Hernia",
+  "topic": "Proctalgia fugax",
+  "page": 527,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-03819e9898": {
+  "concept": "gi:barrett-lgd",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Barrett esophagus",
+  "page": 536,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-ac78a6e8e7": {
+  "concept": "gi:malt",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "MALT lymphoma",
+  "page": 543,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-5be9b039de": {
+  "concept": "gi:hepatic-adenoma",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Liver masses",
+  "page": 542,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-942dd0e86f": {
+  "concept": "gi:double-duct",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Pancreatic cancer",
+  "page": 538,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-d08beda6ab": {
+  "concept": "gi:crc-family",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Colon cancer screening",
+  "page": 540,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-3fb5fa91d6": {
+  "concept": "gi:trousseau",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Pancreatic cancer",
+  "page": 538,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-d82d165f34": {
+  "concept": "gi:palliative-stent",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Pancreatic cancer",
+  "page": 539,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-08f3cc4754": {
+  "concept": "gi:fap-child",
+  "section": "GI Tumors & Miscellaneous",
+  "topic": "Familial adenomatous polyposis",
+  "page": 540,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-7276f2b597": {
+  "concept": "gi:malrotation",
+  "section": "Pediatric GI",
+  "topic": "Midgut volvulus",
+  "page": 556,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-3306a90473": {
+  "concept": "gi:intussusception",
+  "section": "Pediatric GI",
+  "topic": "Intussusception",
+  "page": 563,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-9a9a33ea1c": {
+  "concept": "gi:pyloric-alkalosis",
+  "section": "Pediatric GI",
+  "topic": "Pyloric stenosis",
+  "page": 557,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-8a13583cfd": {
+  "concept": "gi:hirschsprung",
+  "section": "Pediatric GI",
+  "topic": "Hirschsprung disease",
+  "page": 562,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-3bb7a1bc01": {
+  "concept": "gi:biliary-atresia",
+  "section": "Pediatric GI",
+  "topic": "Biliary atresia",
+  "page": 560,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-904d6635c8": {
+  "concept": "gi:button-battery",
+  "section": "Pediatric GI",
+  "topic": "Foreign body ingestion",
+  "page": 547,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-d741957e6b": {
+  "concept": "gi:fpiap",
+  "section": "Pediatric GI",
+  "topic": "Food protein-induced proctocolitis",
+  "page": 552,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-d714468300": {
+  "concept": "gi:splenic-blush",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Splenic laceration",
+  "page": 576,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-8210226476": {
+  "concept": "gi:duodenal-hematoma",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Duodenal hematoma",
+  "page": 576,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-bec9cafaf2": {
+  "concept": "gi:variceal-bleed",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Variceal bleeding",
+  "page": 580,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis",
+   "numbers beyond the notes (verify)"
+  ]
+ },
+ "icch_gi-397f1530eb": {
+  "concept": "gi:internal-hernia",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Gastric bypass complications",
+  "page": 570,
+  "flags": [
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-b57b0edb01": {
+  "concept": "gi:brisk-hematochezia",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Hematochezia",
+  "page": 581,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-41cc7c4094": {
+  "concept": "gi:ulcer-visible-vessel",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Upper GI bleeding",
+  "page": 580,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-24f84c74ca": {
+  "concept": "gi:acs",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Abdominal compartment syndrome",
+  "page": 545,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-145142ac21": {
+  "concept": "gi:dumping",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Dumping syndrome",
+  "page": 570,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_gi-0e3ad8f7a2": {
+  "concept": "gi:anastomotic-leak",
+  "section": "Surgery, Trauma & GI Bleeding",
+  "topic": "Gastric bypass complications",
+  "page": 570,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-3a4c2a8843": {
+  "concept": "endo:prl-secondary",
+  "section": "Pituitary",
+  "topic": "Hyperprolactinemia",
+  "page": 277,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-7beaa065fe": {
+  "concept": "endo:acromegaly-ogtt",
+  "section": "Pituitary",
+  "topic": "Acromegaly",
+  "page": 279,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-a04f3da6d8": {
+  "concept": "endo:siadh-restriction",
+  "section": "Pituitary",
+  "topic": "SIADH",
+  "page": 280,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-a9bd611060": {
+  "concept": "endo:primary-polydipsia",
+  "section": "Pituitary",
+  "topic": "Polyuria evaluation",
+  "page": 281,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-7bee8961a1": {
+  "concept": "endo:sheehan",
+  "section": "Pituitary",
+  "topic": "Hypopituitarism",
+  "page": 282,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-145529661c": {
+  "concept": "endo:raiu-cause",
+  "section": "Thyroid",
+  "topic": "Hyperthyroidism",
+  "page": 282,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-2bf8dd285e": {
+  "concept": "endo:factitious-thyrotoxicosis",
+  "section": "Thyroid",
+  "topic": "Hyperthyroidism",
+  "page": 282,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-3f93971356": {
+  "concept": "endo:graves-ophthalmopathy",
+  "section": "Thyroid",
+  "topic": "Graves disease treatment",
+  "page": 284,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-d1c09be6bf": {
+  "concept": "endo:thyroid-storm",
+  "section": "Thyroid",
+  "topic": "Thyroid storm",
+  "page": 286,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-377e485927": {
+  "concept": "endo:levo-pregnancy",
+  "section": "Thyroid",
+  "topic": "Hypothyroidism in pregnancy",
+  "page": 287,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-6543442326": {
+  "concept": "endo:ptu-first-trimester",
+  "section": "Thyroid",
+  "topic": "Hyperthyroidism in pregnancy",
+  "page": 287,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-6f848fae0b": {
+  "concept": "endo:subclinical-elderly",
+  "section": "Thyroid",
+  "topic": "Subclinical hypothyroidism",
+  "page": 289,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-8d75837411": {
+  "concept": "endo:euthyroid-sick",
+  "section": "Thyroid",
+  "topic": "Euthyroid sick syndrome",
+  "page": 290,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-894732a198": {
+  "concept": "endo:fhh",
+  "section": "Parathyroid",
+  "topic": "Hypercalcemia",
+  "page": 291,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-53152c367a": {
+  "concept": "endo:phpt-young",
+  "section": "Parathyroid",
+  "topic": "Primary hyperparathyroidism",
+  "page": 291,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-050966916b": {
+  "concept": "endo:tertiary-hpt",
+  "section": "Parathyroid",
+  "topic": "Tertiary hyperparathyroidism",
+  "page": 292,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-117e56b4a0": {
+  "concept": "endo:maternal-fhh-neonate",
+  "section": "Parathyroid",
+  "topic": "Neonatal hypocalcemia",
+  "page": 291,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-7f9497058d": {
+  "concept": "endo:conn-thiazide",
+  "section": "Adrenal",
+  "topic": "Primary hyperaldosteronism",
+  "page": 293,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-8eca84e440": {
+  "concept": "endo:conn-bilateral",
+  "section": "Adrenal",
+  "topic": "Primary hyperaldosteronism",
+  "page": 293,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-f1ea842a38": {
+  "concept": "endo:cushing-screen",
+  "section": "Adrenal",
+  "topic": "Cushing syndrome",
+  "page": 295,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-0eff3c9984": {
+  "concept": "endo:pai-cosyntropin",
+  "section": "Adrenal",
+  "topic": "Adrenal insufficiency",
+  "page": 296,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-b473776c05": {
+  "concept": "endo:adrenal-crisis",
+  "section": "Adrenal",
+  "topic": "Adrenal crisis",
+  "page": 297,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-2c894c749d": {
+  "concept": "endo:etomidate",
+  "section": "Adrenal",
+  "topic": "Adrenal insufficiency",
+  "page": 296,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-c9d62f76c4": {
+  "concept": "endo:dka-low-k",
+  "section": "Pancreas & Diabetes",
+  "topic": "Diabetic ketoacidosis",
+  "page": 302,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-0bd80dec65": {
+  "concept": "endo:dka-dextrose",
+  "section": "Pancreas & Diabetes",
+  "topic": "Diabetic ketoacidosis",
+  "page": 302,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-9b1e4b9370": {
+  "concept": "endo:dka-transition",
+  "section": "Pancreas & Diabetes",
+  "topic": "Diabetic ketoacidosis",
+  "page": 302,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-71538b8a4e": {
+  "concept": "endo:mealtime-insulin",
+  "section": "Pancreas & Diabetes",
+  "topic": "Type 2 diabetes treatment",
+  "page": 303,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-9eaf444c28": {
+  "concept": "endo:sglt2-ascvd",
+  "section": "Pancreas & Diabetes",
+  "topic": "Type 2 diabetes and cardiovascular disease",
+  "page": 304,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-ee56571d5a": {
+  "concept": "endo:somogyi",
+  "section": "Pancreas & Diabetes",
+  "topic": "Insulin therapy problems",
+  "page": 305,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-d2ff901060": {
+  "concept": "endo:metformin-aki",
+  "section": "Pancreas & Diabetes",
+  "topic": "Diabetes in acute illness",
+  "page": 305,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-3ff2993cde": {
+  "concept": "endo:nephropathy-acei",
+  "section": "Pancreas & Diabetes",
+  "topic": "Diabetic kidney disease",
+  "page": 308,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-3e508e46d7": {
+  "concept": "endo:papillary-extent",
+  "section": "Endocrine Tumors",
+  "topic": "Thyroid cancer",
+  "page": 310,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-65c5005676": {
+  "concept": "endo:thyroglobulin-marker",
+  "section": "Endocrine Tumors",
+  "topic": "Thyroid cancer",
+  "page": 311,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-9fd79d1c3d": {
+  "concept": "endo:vipoma",
+  "section": "Endocrine Tumors",
+  "topic": "VIPoma",
+  "page": 311,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-bc01291c8f": {
+  "concept": "endo:gastrinoma-secretin",
+  "section": "Endocrine Tumors",
+  "topic": "Zollinger-Ellison syndrome",
+  "page": 312,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-5214ad52a1": {
+  "concept": "endo:neuroblastoma",
+  "section": "Endocrine Tumors",
+  "topic": "Neuroblastoma",
+  "page": 313,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-be9d59828c": {
+  "concept": "endo:pheo-alpha",
+  "section": "Endocrine Tumors",
+  "topic": "Pheochromocytoma",
+  "page": 313,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-5a4ef7fd12": {
+  "concept": "endo:pheo-postop-glucose",
+  "section": "Endocrine Tumors",
+  "topic": "Pheochromocytoma",
+  "page": 314,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-04ff303b44": {
+  "concept": "endo:antithyroid-agranulocytosis",
+  "section": "Endocrine Drugs",
+  "topic": "Antithyroid drugs",
+  "page": 314,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-c9da702a90": {
+  "concept": "endo:levo-absorption",
+  "section": "Endocrine Drugs",
+  "topic": "Levothyroxine interactions",
+  "page": 315,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-97cbfde1e7": {
+  "concept": "endo:levo-estrogen",
+  "section": "Endocrine Drugs",
+  "topic": "Levothyroxine interactions",
+  "page": 315,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-7de8aa2d0b": {
+  "concept": "endo:euglycemic-dka",
+  "section": "Endocrine Drugs",
+  "topic": "SGLT-2 inhibitors",
+  "page": 305,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-a09114e407": {
+  "concept": "endo:antithyroid-monitoring",
+  "section": "Endocrine Drugs",
+  "topic": "Antithyroid drugs",
+  "page": 284,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-f37fffe739": {
+  "concept": "endo:milk-alkali",
+  "section": "Miscellaneous",
+  "topic": "Milk-alkali syndrome",
+  "page": 315,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-76931a0007": {
+  "concept": "endo:haaf",
+  "section": "Miscellaneous",
+  "topic": "Hypoglycemia unawareness",
+  "page": 316,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-daa0ca60ee": {
+  "concept": "endo:exogenous-insulin",
+  "section": "Miscellaneous",
+  "topic": "Hypoglycemia evaluation",
+  "page": 310,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-15bc9c75ff": {
+  "concept": "endo:hypoglycemia-sampling",
+  "section": "Miscellaneous",
+  "topic": "Hypoglycemia evaluation",
+  "page": 310,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-ec0feb832e": {
+  "concept": "endo:neonatal-thyrotoxicosis",
+  "section": "Pediatric Endocrine",
+  "topic": "Neonatal thyrotoxicosis",
+  "page": 317,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-c41ae06677": {
+  "concept": "endo:congenital-hypothyroid",
+  "section": "Pediatric Endocrine",
+  "topic": "Congenital hypothyroidism",
+  "page": 318,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-451a9b106f": {
+  "concept": "endo:cah-salt-wasting",
+  "section": "Pediatric Endocrine",
+  "topic": "Congenital adrenal hyperplasia",
+  "page": 318,
+  "flags": [
+   "stem under 7 lines (5)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ },
+ "icch_endo-46fceaa2a2": {
+  "concept": "endo:nonclassic-cah",
+  "section": "Pediatric Endocrine",
+  "topic": "Congenital adrenal hyperplasia",
+  "page": 318,
+  "flags": [
+   "stem under 7 lines (6)",
+   "no distracting-information analysis",
+   "no closest-incorrect-option analysis"
+  ]
+ }
+}

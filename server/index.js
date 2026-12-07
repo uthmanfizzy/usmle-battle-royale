@@ -14676,7 +14676,7 @@ const FA_STUDY_MODES = {
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
-  inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: a 5-10 line vignette, reasoning steps and a 6-part explanation
+  inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: an NBME-length vignette and a 7-part explanation
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation
   amboss_200_concepts_practice: { perItem: 180 }, // a long vignette and its HY explanation

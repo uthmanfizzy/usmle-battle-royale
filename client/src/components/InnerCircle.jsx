@@ -46,8 +46,8 @@ const TRACKS = [
     seconds: 75, mode: 'inner_circle_ca',
   },
   {
-    id: 'challenge', label: 'Challenge', icon: '🧩', lines: '5–8 lines', kind: 'Up to 10 with labs',
-    purpose: 'Integrate multiple clinical findings, interpret investigations and make difficult next-best-step decisions.',
+    id: 'challenge', label: 'Challenge', icon: '🧩', lines: '7+ lines', kind: 'NBME-length, set by the case',
+    purpose: 'Act on the findings that matter despite competing diagnoses, uncertainty and distracting details.',
     seconds: 120, mode: 'inner_circle_ch',
   },
 ];
@@ -340,10 +340,10 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         <h1 className="ic-title">{title}</h1>
         {challenge ? (
           <p className="ic-lede">
-            Long Step 2 CK vignettes, with labs, that make you put several findings together and choose the hard next
-            step, where the obvious answer is often the trap. After you answer, the explanation walks the reasoning one
-            finding at a time, names the deciding clue and the trap, and says why each wrong option is wrong here and
-            when it would have been right.
+            NBME-style Step 2 CK vignettes, as long as the case needs, with the histories, labs, imaging and
+            incidental findings of a real chart. Some details decide the answer and some are there to distract: pick
+            out what matters, weigh the competing diagnoses and choose what to do now. Each explanation names the
+            decisive clues, the distracting findings, the closest wrong option and when each other option would be right.
           </p>
         ) : clinical ? (
           <p className="ic-lede">
@@ -364,7 +364,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         <div className="ic-howto" aria-label="How it works">
           <span><b>{T.seconds} s</b> per question</span>
           {clinical && !challenge && <span><b>Ask me again</b> · a new scenario, same concept</span>}
-          {challenge && <span><b>Step by step</b> reasoning · the trap named</span>}
+          {challenge && <span><b>Reasoning pathway</b> · decisive clues · distractors named</span>}
           {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions · <b>+10 s</b> each</span>}
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
@@ -647,7 +647,8 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
             </span>
             <span className="ic-answer-is">Answer: <b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></span>
           </header>
-          {clinical ? <ClinicalExplanation q={q} picked={picked} /> : (
+          {q.track === 'challenge' && q.closest ? <ChallengeExplanation q={q} picked={picked} />
+            : clinical ? <ClinicalExplanation q={q} picked={picked} /> : (
             <>
               <Explanation text={q.explanation} />
               {q.explanationImage && (
@@ -738,6 +739,70 @@ function ClinicalExplanation({ q, picked }) {
       </div>
       {q.verify && (
         <p className="ic-verify" role="note"><b>⚑ Verify:</b> {q.verify}</p>
+      )}
+      <span className="ic-source">
+        Source: Inner Circle · {SYSTEM_NAMES[q.system] || q.system} · {q.section} · {q.topic} · p. {q.page}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Challenge explanation, NBME style, in seven parts: why the answer is the
+ * best decision, the reasoning pathway, the decisive clues, the distracting
+ * findings, the closest wrong option, when each other option becomes right,
+ * and the takeaway. The two longer lists fold away so the screen stays calm.
+ */
+function ChallengeExplanation({ q, picked }) {
+  const SYSTEM_NAMES = Object.fromEntries(ALL_SYSTEMS.map(x => [x.id, x.name]));
+  const fold = (title, children, open = false) => (
+    <details className="ic-ca-part ic-ca-fold" open={open}>
+      <summary className="ic-ca-h">{title}</summary>
+      {children}
+    </details>
+  );
+  return (
+    <div className="ic-ca">
+      <section className="ic-ca-part">
+        <h3 className="ic-ca-h">1 · Correct answer: why it is the best decision</h3>
+        <p className="ic-ca-answer"><b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></p>
+        <Explanation text={q.reason} />
+      </section>
+      {q.steps?.length > 0 && (
+        <section className="ic-ca-part">
+          <h3 className="ic-ca-h">2 · Clinical reasoning pathway</h3>
+          <ol className="ic-ca-steps">
+            {q.steps.map((st, i) => <li key={i} style={{ '--i': i }}>{st}</li>)}
+          </ol>
+        </section>
+      )}
+      <section className="ic-ca-part ic-ca-clue">
+        <h3 className="ic-ca-h"><span aria-hidden="true">🔑</span> 3 · Decisive clues</h3>
+        <p>{q.clue}</p>
+      </section>
+      {q.noise?.length > 0 && fold('4 · Distracting information', (
+        <ul className="ic-ca-noise">{q.noise.map((n, i) => <li key={i}>{n}</li>)}</ul>
+      ))}
+      <section className="ic-ca-part ic-ca-trap">
+        <h3 className="ic-ca-h"><span aria-hidden="true">⚖️</span> 5 · Closest incorrect option{q.near >= 0 && q.near !== null ? `: ${LETTERS[q.near]}. ${q.options[q.near]}` : ''}</h3>
+        <p>{q.closest}</p>
+      </section>
+      {fold('6 · When the other options become correct', (
+        <ul className="ic-ca-why">
+          {q.options.map((o, i) => (i === q.correct ? null : (
+            <li key={o} className={i === picked ? 'is-mine' : ''}>
+              <b>{LETTERS[i]}. {o}{i === picked && <small> · your answer</small>}</b>
+              <span>{q.why?.[i]}</span>
+            </li>
+          )))}
+        </ul>
+      ), picked !== q.correct && picked >= 0)}
+      <div className="ic-takehome">
+        <span className="ic-eyebrow">7 · HIGH-YIELD TAKEAWAY</span>
+        <p>{q.takeHome}</p>
+      </div>
+      {q.verify && (
+        <p className="ic-verify" role="note"><b>⚑ Verify against a current guideline:</b> {q.verify}</p>
       )}
       <span className="ic-source">
         Source: Inner Circle · {SYSTEM_NAMES[q.system] || q.system} · {q.section} · {q.topic} · p. {q.page}
@@ -871,7 +936,16 @@ export default function InnerCircle({ onExit }) {
     setTopics([]); setByRating([]); setError('');
   };
 
-  const mine = useMyFaRatings(RATING_MODE, phase === 'opener');
+  const mineRaw = useMyFaRatings(RATING_MODE, phase === 'opener');
+  // A rewritten question keeps the rating its concept's retired version had
+  // (catalog.aliases: old id -> current id); the saved rows are never changed.
+  const mine = useMemo(() => {
+    const al = catalog?.aliases;
+    if (!al || !mineRaw?.ratings) return mineRaw;
+    const ratings = { ...mineRaw.ratings };
+    for (const [old, now] of Object.entries(al)) if (ratings[old] && !ratings[now]) ratings[now] = ratings[old];
+    return { ...mineRaw, ratings };
+  }, [mineRaw, catalog]);
   const rating = useFaRatings(RATING_MODE, phase === 'opener' ? null : qs.map(x => x.id));
   // Study time counts only while a question or its explanation is on screen
   // and not paused.
