@@ -4,31 +4,9 @@
 
 module.exports = [
   {
-    c: 'hrs', topic: 'Hepatorenal syndrome', page: 492,
-    stem: "A 57-year-old man with alcohol-related cirrhosis and tense ascites is admitted with confusion. His creatinine was 1.0 mg/dL a month ago. His diuretics were stopped on admission, and he received IV albumin 1 g/kg daily for 2 days. Diagnostic paracentesis showed 90 neutrophils/mm3. Blood pressure is 96/58 mm Hg; he is not in shock and has had no nephrotoxins or contrast.\nCreatinine: 2.6 mg/dL (2.4 on admission). Urine sodium: under 10 mEq/L. Urinalysis: bland, no protein or blood. Renal ultrasound: normal.",
-    options: ["Terlipressin with IV albumin", "Continue IV albumin alone for 3 more days", "Restart furosemide and spironolactone", "Large-volume IV normal saline", "Hemodialysis"],
-    why: [
-      "Albumin alone is the volume challenge that defines HRS; once it fails, a vasoconstrictor must be added.",
-      "Diuretics worsen renal perfusion and must stay stopped in acute kidney injury.",
-      "Saline adds to ascites and edema; volume expansion is done with albumin.",
-      "Dialysis is a bridge to transplant for HRS that fails drug therapy, or for usual urgent indications.",
-    ],
-    steps: [
-      "Cirrhosis + ascites + AKI: stop diuretics and nephrotoxins, give albumin for 2 days.",
-      "No response, no shock, no nephrotoxins, bland urine, normal ultrasound = HRS-AKI.",
-      "Treat with a vasoconstrictor plus albumin: terlipressin (or norepinephrine in ICU; midodrine + octreotide if neither).",
-      "Definitive treatment is liver transplant.",
-    ],
-    reason: "Acute kidney injury in cirrhosis with ascites that does not improve after 2 days of stopping diuretics and giving albumin is hepatorenal syndrome, provided there is no shock, no nephrotoxins and no structural kidney disease. HRS is caused by severe renal vasoconstriction. Treatment is a vasoconstrictor with albumin: terlipressin, or norepinephrine in the ICU. Liver transplant is the only cure.",
-    clue: "Creatinine still rising after 2 days of albumin, with a bland urine and urine sodium under 10.",
-    trap: "Giving more volume or more albumin alone once the volume challenge has already failed.",
-    take: "HRS-AKI: stop diuretics, albumin for 2 days; no response: terlipressin (or norepinephrine) + albumin; cure = transplant.",
-    verify: "Terlipressin has been approved in the US since 2022; midodrine with octreotide is a weaker alternative where it is unavailable.",
-  },
-  {
-    c: 'he-precipitant', topic: 'Hepatic encephalopathy', page: 491,
+    c: "he-precipitant", topic: "Hepatic encephalopathy", page: 491,
     stem: "A 61-year-old woman with cirrhosis from hepatitis C is brought in by her husband because she has been sleepy and confused for 2 days. She takes lactulose and has 3 soft stools a day, and he confirms she has not missed doses. She has no vomiting, melena or new medications. Temperature is 37.8 C. She is disoriented, with asterixis and moderate ascites with mild diffuse tenderness. There are no focal neurological signs.\nSodium: 133 mEq/L. Potassium: 3.9 mEq/L. Glucose: 104 mg/dL. Creatinine: 1.2 mg/dL. Hemoglobin: stable.",
-    options: ["Diagnostic paracentesis", "CT of the head", "Serum ammonia level", "Add rifaximin and discharge", "Restrict protein intake"],
+    options: ["Diagnostic paracentesis","CT of the head","Serum ammonia level","Add rifaximin and discharge","Restrict protein intake"],
     why: [
       "Head CT is for focal signs, head trauma, or no response to treatment; she has typical encephalopathy with asterixis.",
       "Ammonia levels correlate poorly with severity and do not change management in known cirrhosis.",
@@ -47,9 +25,9 @@ module.exports = [
     take: "Hepatic encephalopathy: find the precipitant; with ascites, always tap for SBP.",
   },
   {
-    c: 'apap-staggered', topic: 'Acute liver failure', page: 486,
+    c: "apap-staggered", topic: "Acute liver failure", page: 486,
     stem: "A 33-year-old woman is brought in drowsy. Over the last 3 days she took extra-strength acetaminophen tablets repeatedly for a dental abscess, perhaps 8 g a day, with wine. She vomited twice yesterday. She is confused and has asterixis.\nAST: 6800 U/L. ALT: 5400 U/L. Bilirubin: 3.4 mg/dL. INR: 3.1. Glucose: 58 mg/dL. Creatinine: 1.9 mg/dL. Lactate: 4.2 mmol/L. Arterial pH: 7.28. Acetaminophen level: 18 mcg/mL.",
-    options: ["Start IV N-acetylcysteine and contact a liver transplant center", "Plot the level on the Rumack-Matthew nomogram to decide on N-acetylcysteine", "Activated charcoal", "Fresh frozen plasma to correct the INR", "Observe because the acetaminophen level is low"],
+    options: ["Start IV N-acetylcysteine and contact a liver transplant center","Plot the level on the Rumack-Matthew nomogram to decide on N-acetylcysteine","Activated charcoal","Fresh frozen plasma to correct the INR","Observe because the acetaminophen level is low"],
     why: [
       "The nomogram is valid only for a single ingestion with a known time; it cannot be used after repeated doses over days.",
       "Charcoal helps only within a few hours of an ingestion.",
@@ -66,11 +44,12 @@ module.exports = [
     clue: "Staggered overdose over days, with encephalopathy, an INR of 3.1 and acidosis.",
     trap: "Using the nomogram or a low level to withhold NAC after a staggered ingestion.",
     take: "Staggered acetaminophen overdose with liver injury: NAC regardless of level; ALF: call a transplant center early.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
   },
   {
-    c: 'budd-chiari', topic: 'Budd-Chiari syndrome', page: 492,
+    c: "budd-chiari", topic: "Budd-Chiari syndrome", page: 492,
     stem: "A 36-year-old woman has 3 weeks of right upper quadrant pain and increasing abdominal girth. She has had itching after hot showers for a year. Examination shows tender hepatomegaly and moderate ascites; there is no jugular venous distension and no peripheral edema.\nHemoglobin: 18.4 g/dL. Platelets: 620,000/mm3. AST: 210 U/L. ALT: 240 U/L. Bilirubin: 2.1 mg/dL. Albumin: 3.5 g/dL.\nAscitic fluid: SAAG 1.9 g/dL, total protein 3.4 g/dL.",
-    options: ["Hepatic vein Doppler ultrasound", "Liver biopsy", "Echocardiogram", "Upper endoscopy for varices", "Serum ceruloplasmin and slit-lamp exam"],
+    options: ["Hepatic vein Doppler ultrasound","Liver biopsy","Echocardiogram","Upper endoscopy for varices","Serum ceruloplasmin and slit-lamp exam"],
     why: [
       "Biopsy is rarely needed and carries bleeding risk; imaging makes the diagnosis.",
       "A high SAAG and high protein can be cardiac ascites, but there is no raised JVP or edema, and the other clues point to the hepatic veins.",
@@ -89,9 +68,9 @@ module.exports = [
     take: "RUQ pain + hepatomegaly + ascites in a hypercoagulable patient: Doppler of the hepatic veins (Budd-Chiari).",
   },
   {
-    c: 'varices-primary', topic: 'Varices', page: 489,
+    c: "varices-primary", topic: "Varices", page: 489,
     stem: "A 52-year-old man with compensated cirrhosis from nonalcoholic steatohepatitis has screening endoscopy. It shows three large esophageal varices with red wale marks, which have never bled. He has no ascites or encephalopathy.\nBlood pressure: 136/84 mm Hg. Pulse: 82/min. Platelets: 88,000/mm3. INR: 1.3. Albumin: 3.6 g/dL. Bilirubin: 1.1 mg/dL.\nHe has no asthma and takes no other medications.",
-    options: ["Carvedilol", "Isosorbide mononitrate", "Transjugular intrahepatic portosystemic shunt", "Repeat endoscopy in 2 years", "Metoprolol"],
+    options: ["Carvedilol","Isosorbide mononitrate","Transjugular intrahepatic portosystemic shunt","Repeat endoscopy in 2 years","Metoprolol"],
     why: [
       "Nitrates alone do not prevent bleeding and are no longer recommended.",
       "TIPS is for refractory ascites or variceal bleeding that cannot be controlled, not primary prophylaxis.",
@@ -108,5 +87,47 @@ module.exports = [
     clue: "Large varices with red wale marks that have never bled.",
     trap: "Choosing metoprolol: only nonselective beta-blockers reduce portal pressure.",
     take: "Large or high-risk varices, never bled: nonselective beta-blocker (carvedilol) or band ligation.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
+  },
+  {
+    c: "hrs", topic: "Hepatorenal syndrome", page: 492,
+    stem: "A 58-year-old man with alcohol-related cirrhosis and tense ascites is admitted with confusion and a rising creatinine. His furosemide and spironolactone were stopped, and he received IV albumin for 2 days. His blood pressure is 104/62 mm Hg, and he takes no NSAIDs.\nCreatinine: 1.1 mg/dL last month, 2.6 mg/dL today. Urine Na: under 10 mEq/L. FeNa: 0.4%. Urinalysis: no protein, red cells or casts. Renal ultrasound: normal.",
+    options: ["Midodrine and octreotide with IV albumin","Further IV crystalloid boluses until urine output improves","IV furosemide to improve urine output","Kidney biopsy","Restart spironolactone at a lower dose"],
+    why: [
+      "Hepatorenal syndrome by definition does not improve with volume, and more fluid worsens his ascites.",
+      "Diuretics are a precipitant and must stay stopped.",
+      "With no protein, blood or casts and normal kidneys on ultrasound, there is no structural disease to biopsy.",
+      "Spironolactone is a diuretic too; diuretics are a precipitant and must stay stopped.",
+    ],
+    steps: [
+      "Rising creatinine in advanced cirrhosis with a low urine sodium points to prerenal physiology.",
+      "No tubular injury on urinalysis and no response to albumin and stopping diuretics points to hepatorenal syndrome.",
+      "Treatment is splanchnic vasoconstrictors with albumin, and liver transplantation is definitive.",
+    ],
+    reason: "His creatinine is rising with a FeNa under 1%, a bland urinalysis and normal kidneys, and it did not improve after stopping diuretics and giving albumin. That separates hepatorenal syndrome from hypovolemic kidney injury, which improves with fluids. The notes list splanchnic vasoconstrictors (midodrine, octreotide, norepinephrine) with IV albumin as treatment, and liver transplantation as the definitive cure.",
+    clue: "A prerenal picture that did not improve after diuretics were stopped and albumin was given.",
+    trap: "Giving more fluid because the urine sodium is low.",
+    take: "Hepatorenal syndrome: splanchnic vasoconstrictors with albumin, and refer for transplant.",
+    verify: "The notes list midodrine, octreotide and norepinephrine; terlipressin is also used where available. Check current local practice.",
+  },
+  {
+    c: "amoebic-abscess", topic: "Liver abscess", page: 493,
+    stem: "A 34-year-old man returned 6 weeks ago from 4 months working in rural Mexico. He has 10 days of fever and right upper quadrant pain that is worse when he breathes in. He had a short episode of bloody diarrhea while abroad. He is alert and hemodynamically stable. CT shows a single 5-cm hypoattenuating lesion in the right lobe of the liver. Serology for Entamoeba histolytica is positive. Blood cultures are negative so far.",
+    options: ["Oral metronidazole","CT-guided percutaneous drainage with IV antibiotics","Surgical resection of the lesion","Diagnostic needle aspiration of the lesion","IV ceftriaxone alone"],
+    why: [
+      "Drainage with antibiotics is the treatment for a pyogenic abscess; an amoebic abscess usually resolves with drug treatment alone.",
+      "Surgery is not needed for an uncomplicated amoebic abscess.",
+      "Positive serology with the travel history makes the diagnosis; needling the lesion adds risk without changing treatment.",
+      "Ceftriaxone does not treat Entamoeba histolytica.",
+    ],
+    steps: [
+      "Travel to an endemic area and prior dysentery suggest amoebiasis.",
+      "A single right-lobe lesion with positive serology confirms an amoebic liver abscess.",
+      "Treat with metronidazole; drain only if it fails to improve or is very large.",
+    ],
+    reason: "Fever, right upper quadrant pain and a single liver lesion after time in an endemic area, with positive Entamoeba serology, is an amoebic liver abscess. The notes contrast it with a pyogenic abscess, which needs blood cultures, antibiotics and percutaneous drainage. An amoebic abscess is treated with metronidazole and is not drained unless it fails to improve or is very large.",
+    clue: "Positive Entamoeba serology after a long stay in rural Mexico.",
+    trap: "Draining it automatically as if it were a pyogenic abscess.",
+    take: "Amoebic liver abscess: metronidazole, without routine drainage.",
   },
 ];

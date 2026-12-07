@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'laxative-abuse', topic: 'Factitious diarrhea', page: 481,
+    c: "laxative-abuse", topic: "Factitious diarrhea", page: 481,
     stem: "A 29-year-old nurse has 4 months of watery diarrhea, 6 to 8 times a day, and has lost 5 kg. Colonoscopy with random biopsies and celiac serology are normal. The diarrhea stops on the second day of a supervised fast and returns once she eats. She denies taking any medications. She appears anxious about her weight.\nStool sodium: 28 mEq/L. Stool potassium: 22 mEq/L. Stool osmolality: 290 mOsm/kg. Stool magnesium: high.",
-    options: ["Surreptitious magnesium laxative use", "Vasoactive intestinal peptide-secreting tumor", "Lactose intolerance", "Microscopic colitis", "Carcinoid syndrome"],
+    options: ["Surreptitious magnesium laxative use","Vasoactive intestinal peptide-secreting tumor","Lactose intolerance","Microscopic colitis","Carcinoid syndrome"],
     why: [
       "VIPoma causes secretory diarrhea with a small osmotic gap that continues during fasting; it would fit a gap under 50.",
       "Lactose intolerance gives an osmotic diarrhea that stops with fasting, but stool magnesium is normal and stool pH is acidic.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Osmotic gap over 125 that stops with fasting + high stool Mg: surreptitious magnesium laxative.",
   },
   {
-    c: 'bile-acid-ileal', topic: 'Bile acid diarrhea', page: 482,
+    c: "bile-acid-ileal", topic: "Bile acid diarrhea", page: 482,
     stem: "A 34-year-old man with Crohn disease had 35 cm of terminal ileum resected 3 months ago. He now has watery, urgent diarrhea 5 times a day, mostly after meals. Stools are not greasy, and he has no weight loss, fever or abdominal pain. Colonoscopy shows a healthy anastomosis with no active Crohn disease. CRP and fecal calprotectin are normal. Stool cultures and C difficile testing are negative.",
-    options: ["Cholestyramine", "Low-fat diet with medium-chain triglycerides", "Adalimumab", "Oral vancomycin", "Loperamide alone indefinitely"],
+    options: ["Cholestyramine","Low-fat diet with medium-chain triglycerides","Adalimumab","Oral vancomycin","Loperamide alone indefinitely"],
     why: [
       "A low-fat diet with MCTs is for steatorrhea after a long ileal resection (over 100 cm), when the bile acid pool is depleted.",
       "There is no active Crohn disease (normal colonoscopy, CRP and calprotectin) to justify escalation.",
@@ -46,30 +46,9 @@ module.exports = [
     take: "Ileal resection under 100 cm: bile acid diarrhea, treat with cholestyramine; over 100 cm: steatorrhea, low-fat diet with MCT.",
   },
   {
-    c: 'vipoma', topic: 'Secretory diarrhea', page: 480,
-    stem: "A 52-year-old woman has 3 months of profuse watery diarrhea, about 4 liters a day, that continues overnight and during a 48-hour fast. She feels weak and has flushing episodes. She has lost 7 kg. Colonoscopy and biopsies are normal.\nK: 2.6 mEq/L. HCO3: 16 mEq/L. Calcium: 11.2 mg/dL. Glucose: 168 mg/dL.\nStool Na: 120 mEq/L. Stool K: 30 mEq/L. Stool osmolality: 290 mOsm/kg. Gastric pH: 7.",
-    options: ["Fasting serum VIP level", "24-hour urine 5-HIAA", "Serum gastrin level", "Stool magnesium level", "Hydrogen breath test for lactose"],
-    why: [
-      "5-HIAA tests for carcinoid; carcinoid flushing is common, but carcinoid does not cause achlorhydria or such severe hypokalemia.",
-      "Gastrinoma causes acid hypersecretion with ulcers; her gastric pH of 7 shows the opposite.",
-      "Stool magnesium is for osmotic diarrhea from laxatives; her gap is small.",
-      "Lactose intolerance is osmotic and stops with fasting.",
-    ],
-    steps: [
-      "Osmotic gap = 290 - 2 x (120 + 30) = -10: secretory diarrhea, and it continues during fasting.",
-      "Large volume + hypokalemia + achlorhydria = WDHA (watery diarrhea, hypokalemia, achlorhydria).",
-      "Hyperglycemia, hypercalcemia and flushing also fit VIP excess.",
-      "Next: fasting serum VIP, then imaging of the pancreas.",
-    ],
-    reason: "The osmotic gap is near zero and the diarrhea continues during fasting, so it is secretory. Large-volume secretory diarrhea with hypokalemia and achlorhydria is the WDHA syndrome of a VIPoma. Hyperglycemia, hypercalcemia and flushing are also typical. A fasting serum VIP level confirms it before imaging the pancreas.",
-    clue: "Secretory diarrhea that continues while fasting with hypokalemia and a gastric pH of 7.",
-    trap: "Ordering 5-HIAA because of flushing: achlorhydria and massive hypokalemia point to VIP.",
-    take: "Secretory diarrhea (gap under 50, persists fasting) + hypokalemia + achlorhydria: measure VIP.",
-  },
-  {
-    c: 'oic', topic: 'Opioid constipation', page: 483,
+    c: "oic", topic: "Opioid constipation", page: 483,
     stem: "A 64-year-old man with metastatic prostate cancer takes long-acting oxycodone for bone pain. For 4 weeks he has had 1 hard bowel movement a week despite taking senna twice daily and polyethylene glycol daily as directed for the past 2 weeks. He has no abdominal distension or vomiting, and he is passing gas. Abdominal x-ray shows stool throughout the colon without dilated loops. Rectal exam shows no impaction.",
-    options: ["Add a peripherally acting opioid antagonist", "Stop the oxycodone", "Add a docusate stool softener", "Switch to oral naloxone at a dose that reverses analgesia", "Colonoscopy"],
+    options: ["Add a peripherally acting opioid antagonist","Stop the oxycodone","Add a docusate stool softener","Switch to oral naloxone at a dose that reverses analgesia","Colonoscopy"],
     why: [
       "His pain needs the opioid; stopping it would leave him in pain for a treatable side effect.",
       "Docusate adds little to stimulant and osmotic laxatives and is not effective on its own.",
@@ -88,9 +67,9 @@ module.exports = [
     take: "Opioid constipation failing laxatives: PAMORA (methylnaltrexone, naloxegol); not if obstructed.",
   },
   {
-    c: 'overflow', topic: 'Fecal impaction', page: 483,
+    c: "overflow", topic: "Fecal impaction", page: 483,
     stem: "An 86-year-old woman in a nursing home has had 5 days of frequent small, loose stools and incontinence. Her staff started loperamide yesterday. She has dementia, takes amitriptyline and calcium carbonate, and recently became less mobile after a fall. She has mild lower abdominal discomfort, and her appetite is poor. She is afebrile. The abdomen is soft and mildly distended, with a firm mass in the left lower quadrant.",
-    options: ["Digital rectal examination", "Stool test for C difficile toxin", "Increase the loperamide dose", "CT of the abdomen and pelvis", "Colonoscopy"],
+    options: ["Digital rectal examination","Stool test for C difficile toxin","Increase the loperamide dose","CT of the abdomen and pelvis","Colonoscopy"],
     why: [
       "C difficile testing is reasonable in new diarrhea, but she has no antibiotic exposure or fever and has clear features of impaction; the bedside exam comes first.",
       "Loperamide would worsen an impaction and the overflow.",
@@ -107,5 +86,45 @@ module.exports = [
     clue: "Small loose stools with incontinence in an immobile older adult on constipating drugs, with a firm left lower quadrant mass.",
     trap: "Treating 'diarrhea' with loperamide when it is overflow around an impaction.",
     take: "Elderly with new loose stools and incontinence: rectal exam for impaction (overflow diarrhea) first.",
+  },
+  {
+    c: "stool-osmotic-gap", topic: "Secretory vs osmotic diarrhea", page: 480,
+    stem: "A 52-year-old man has had 3 months of large-volume watery diarrhea, up to 3 liters a day. It wakes him at night and continued unchanged during a 48-hour hospital fast. He takes no laxatives, and a urine laxative screen is negative. Stool tests for infection are negative.\nSerum osmolality: 290 mOsm/kg. Stool Na: 95 mEq/L. Stool K: 45 mEq/L. Serum K: 2.9 mEq/L.\nStool volume during the fast: 2.4 L/day. Fecal fat: normal.",
+    options: ["A secretory process","An osmotic process","Lactose intolerance","Fat malabsorption","Irritable bowel syndrome"],
+    why: [
+      "Osmotic diarrhea gives a high gap (over 125) and stops with fasting.",
+      "Lactose intolerance is an osmotic diarrhea, which stops when the patient fasts.",
+      "Fat malabsorption causes bulky, greasy stools rather than liters of watery diarrhea that continue during fasting.",
+      "Nocturnal diarrhea and diarrhea that continues during fasting are organic features that argue against a functional disorder.",
+    ],
+    steps: [
+      "Stool osmotic gap = serum osmolality minus 2 times (stool Na + stool K).",
+      "290 minus 2 times 140 gives 10, which is under 50.",
+      "A low gap with diarrhea that persists during fasting means secretory diarrhea.",
+    ],
+    reason: "The stool osmotic gap is the serum osmolality minus twice the sum of stool sodium and potassium: 290 minus 2 times 140 gives 10 mOsm/kg. The notes put a gap under 50 in secretory diarrhea and over 125 in osmotic diarrhea. Diarrhea that continues during fasting and sleep is also secretory. The causes listed include chronic infection, microscopic colitis, bile acid diarrhea and hormone-secreting tumors.",
+    clue: "Diarrhea that does not stop with a 48-hour fast, and a calculated osmotic gap of 10.",
+    trap: "Forgetting to double the sum of stool sodium and potassium when calculating the gap.",
+    take: "Stool osmotic gap under 50 and diarrhea during fasting: secretory.",
+  },
+  {
+    c: "nocturnal-organic", topic: "Chronic diarrhea evaluation", page: 481,
+    stem: "A 31-year-old nurse has had loose stools 4 to 5 times a day for 5 months, with crampy pain and bloating. Several times a week she wakes at night to open her bowels, and she has lost 6 kg. She takes no regular medicines. Examination shows mild pallor and a soft abdomen. Her primary care physician thinks this is irritable bowel syndrome.\nHemoglobin: 10.9 g/dL. MCV: 77 fL. CRP: normal. Stool culture: negative.",
+    options: ["Celiac serology and stool parasite tests","Confirm irritable bowel syndrome and start loperamide","Trial of a low-FODMAP diet","Urine and stool laxative screen","Low-dose amitriptyline"],
+    why: [
+      "Nocturnal symptoms, weight loss and anemia are features of organic disease, so a diagnosis of irritable bowel syndrome is not safe.",
+      "Dietary trials are for functional symptoms without red flags.",
+      "Laxative abuse fits a healthcare worker, but it typically causes no weight loss, unlike celiac disease.",
+      "A neuromodulator treats functional pain; it does not explain or address weight loss and anemia.",
+    ],
+    steps: [
+      "Nocturnal diarrhea, weight loss and anemia point to an organic cause.",
+      "The notes call for work-up for malabsorption (eg, celiac disease) and chronic parasitic infection.",
+      "Weight loss also helps to separate celiac disease from factitious diarrhea.",
+    ],
+    reason: "Chronic diarrhea is functional or organic. The notes list features that suggest an organic cause, including nocturnal symptoms, systemic symptoms such as weight loss, and laboratory abnormalities. With weight loss and night-time diarrhea, she needs work-up for malabsorption such as celiac disease and for chronic parasitic infection such as Giardia. Weight loss also argues against laxative abuse.",
+    clue: "Diarrhea that wakes her at night, with weight loss and microcytic anemia.",
+    trap: "Accepting a label of irritable bowel syndrome despite red flags.",
+    take: "Nocturnal diarrhea with weight loss: look for celiac disease and chronic infection.",
   },
 ];

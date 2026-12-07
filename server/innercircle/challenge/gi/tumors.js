@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'barrett-lgd', topic: 'Barrett esophagus', page: 536,
+    c: "barrett-lgd", topic: "Barrett esophagus", page: 536,
     stem: "A 61-year-old man with long-standing reflux on daily omeprazole has surveillance endoscopy for a 5 cm segment of Barrett esophagus. The mucosa looks flat without nodules or ulcers. Random four-quadrant biopsies show low-grade dysplasia, and a second, expert gastrointestinal pathologist agrees. His reflux symptoms are controlled. He is otherwise healthy and wants to know the best option.",
-    options: ["Endoscopic eradication therapy, such as radiofrequency ablation", "Repeat endoscopy in 3 to 5 years", "Esophagectomy", "Laparoscopic Nissen fundoplication to make the dysplasia regress", "Stop the omeprazole"],
+    options: ["Endoscopic eradication therapy, such as radiofrequency ablation","Repeat endoscopy in 3 to 5 years","Esophagectomy","Laparoscopic Nissen fundoplication to make the dysplasia regress","Stop the omeprazole"],
     why: [
       "Every 3 to 5 years is the interval for Barrett esophagus without dysplasia.",
       "Esophagectomy is for invasive cancer beyond the submucosa or when endoscopic therapy is not possible.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Barrett: no dysplasia, scope every 3-5 years; confirmed LGD or HGD, endoscopic eradication.",
   },
   {
-    c: 'malt', topic: 'MALT lymphoma', page: 543,
+    c: "malt", topic: "MALT lymphoma", page: 543,
     stem: "A 58-year-old woman has 4 months of dyspepsia. Endoscopy shows thickened, ulcerated gastric folds in the antrum. Biopsies show a dense infiltrate of small B lymphocytes with lymphoepithelial lesions, CD20-positive, with H pylori organisms. Staging CT and endoscopic ultrasound show disease confined to the gastric mucosa and submucosa without lymph node involvement. Testing for the t(11;18) translocation is negative. She has no fevers or night sweats.",
-    options: ["H pylori eradication therapy", "R-CHOP chemotherapy", "Total gastrectomy", "Involved-site radiation therapy as the first treatment", "Rituximab monotherapy"],
+    options: ["H pylori eradication therapy","R-CHOP chemotherapy","Total gastrectomy","Involved-site radiation therapy as the first treatment","Rituximab monotherapy"],
     why: [
       "R-CHOP treats diffuse large B-cell lymphoma, not a localized low-grade MALT lymphoma.",
       "Gastrectomy is rarely needed; the stomach can usually be preserved.",
@@ -46,9 +46,9 @@ module.exports = [
     take: "Localized H pylori-positive gastric MALT lymphoma: eradicate H pylori first.",
   },
   {
-    c: 'hepatic-adenoma', topic: 'Liver masses', page: 542,
+    c: "hepatic-adenoma", topic: "Liver masses", page: 542,
     stem: "A 31-year-old woman who has taken oral contraceptives for 12 years has an episode of right upper quadrant pain. She is hemodynamically stable. Liver tests and AFP are normal, and she has no liver disease.\nMRI with hepatobiliary contrast: a 6.5 cm well-defined lesion in the right lobe with arterial enhancement, a small area of old hemorrhage and no central scar; it is hypointense on the hepatobiliary phase.\nShe wants to know her options.",
-    options: ["Stop the oral contraceptive and refer for surgical resection", "Stop the oral contraceptive and repeat MRI in 6 months only", "Percutaneous biopsy", "Reassure her; no follow-up is needed", "Start tamoxifen"],
+    options: ["Stop the oral contraceptive and refer for surgical resection","Stop the oral contraceptive and repeat MRI in 6 months only","Percutaneous biopsy","Reassure her; no follow-up is needed","Start tamoxifen"],
     why: [
       "Stopping estrogen and repeating imaging is appropriate for adenomas under 5 cm; at 6.5 cm, with bleeding, the risk of rupture and cancer justifies removal.",
       "Biopsy risks bleeding and is rarely needed when MRI is characteristic.",
@@ -67,30 +67,9 @@ module.exports = [
     take: "Hepatic adenoma: stop estrogen; resect if over 5 cm, bleeding, or in a man.",
   },
   {
-    c: 'hcc-lirads', topic: 'Hepatocellular carcinoma', page: 543,
-    stem: "A 63-year-old man with cirrhosis from hepatitis C has surveillance ultrasound that shows a new 2.6 cm nodule in segment 6. He feels well.\nAFP: 42 ng/mL. Bilirubin: 1.3 mg/dL. Albumin: 3.5 g/dL. INR: 1.2. Platelets: 98,000/mm3.\nMultiphase contrast CT: the nodule shows arterial phase hyperenhancement with washout in the portal venous phase and an enhancing capsule. There are no other lesions and no vascular invasion.",
-    options: ["Stage and refer for treatment without biopsy", "Percutaneous biopsy to confirm the diagnosis", "Repeat ultrasound and AFP in 6 months", "PET scan", "Repeat CT in 3 months"],
-    why: [
-      "Biopsy is needed only when imaging is indeterminate; it adds bleeding and seeding risk when imaging is diagnostic.",
-      "Surveillance has already found a lesion; it now needs treatment, not more surveillance.",
-      "PET is poorly sensitive for HCC and is not part of the diagnosis.",
-      "Waiting delays treatment of a diagnosed cancer.",
-    ],
-    steps: [
-      "Cirrhosis + a nodule 1 cm or more on surveillance = multiphase CT or MRI.",
-      "Arterial hyperenhancement + washout (+ capsule), 1 cm or more = LI-RADS 5: definite HCC.",
-      "In cirrhosis, characteristic imaging is diagnostic; no biopsy needed.",
-      "Stage (BCLC) and choose resection, ablation, transplant or other therapy.",
-    ],
-    reason: "In a patient with cirrhosis, a nodule of 1 cm or more that shows arterial phase hyperenhancement and washout on multiphase CT or MRI is hepatocellular carcinoma (LI-RADS 5). Imaging alone is diagnostic, and biopsy is reserved for indeterminate lesions. He should be staged and discussed at a tumor board for resection, ablation or transplant.",
-    clue: "Arterial hyperenhancement with washout in a nodule over 1 cm in cirrhosis.",
-    trap: "Insisting on a biopsy when the imaging pattern is already diagnostic.",
-    take: "Cirrhosis + nodule 1 cm or more with arterial enhancement and washout: HCC without biopsy.",
-  },
-  {
-    c: 'double-duct', topic: 'Pancreatic cancer', page: 538,
+    c: "double-duct", topic: "Pancreatic cancer", page: 538,
     stem: "A 68-year-old man has 3 weeks of painless jaundice, itching and dark urine, and he has lost 6 kg. He was diagnosed with diabetes 4 months ago. On examination, he is jaundiced, and a nontender gallbladder is palpable.\nBilirubin: 9.2 mg/dL (direct 7.8). ALP: 620 U/L. CA 19-9: 340 U/mL.\nPancreas-protocol CT: dilation of both the common bile duct and the pancreatic duct to the pancreatic head, with no clearly visible mass.",
-    options: ["Endoscopic ultrasound with fine-needle aspiration", "Repeat CT in 3 months", "Pancreaticoduodenectomy without further tests", "Hepatitis serology", "Diagnose chronic pancreatitis and start enzyme replacement"],
+    options: ["Endoscopic ultrasound with fine-needle aspiration","Repeat CT in 3 months","Pancreaticoduodenectomy without further tests","Hepatitis serology","Diagnose chronic pancreatitis and start enzyme replacement"],
     why: [
       "A likely cancer should not wait 3 months.",
       "Surgery for a mass not yet seen or characterized is premature; EUS defines it and its relation to vessels.",
@@ -109,9 +88,9 @@ module.exports = [
     take: "Painless jaundice + double duct sign + no mass on CT: EUS with FNA.",
   },
   {
-    c: 'crc-family', topic: 'Colon cancer screening', page: 540,
+    c: "crc-family", topic: "Colon cancer screening", page: 540,
     stem: "A 37-year-old woman asks about colon cancer screening. Her father was diagnosed with colon cancer at age 52. No other relatives have had colon, endometrial or other cancers, and her father's tumor showed normal mismatch repair protein expression. She has no symptoms, normal bowel habits and no rectal bleeding. Her physical examination and complete blood count are normal. She has read online that screening starts at 45 and asks whether that applies to her.",
-    options: ["Colonoscopy starting at age 40, repeated every 5 years", "Colonoscopy starting at age 45, repeated every 10 years", "Annual fecal immunochemical testing starting at age 45", "Colonoscopy now and every 1 to 2 years", "No screening until age 50"],
+    options: ["Colonoscopy starting at age 40, repeated every 5 years","Colonoscopy starting at age 45, repeated every 10 years","Annual fecal immunochemical testing starting at age 45","Colonoscopy now and every 1 to 2 years","No screening until age 50"],
     why: [
       "Starting at 45 every 10 years is for average-risk adults.",
       "Stool tests are an average-risk option; a first-degree relative diagnosed under 60 calls for colonoscopy.",
@@ -128,5 +107,65 @@ module.exports = [
     clue: "A father diagnosed at 52 (first-degree relative under 60) with normal mismatch repair.",
     trap: "Picking 42 (10 years before) instead of the earlier of 40 or 10 years before.",
     take: "First-degree relative with CRC under 60: colonoscopy at 40 or 10 years earlier (whichever first), every 5 years.",
+  },
+  {
+    c: "trousseau", topic: "Pancreatic cancer", page: 538,
+    stem: "A 67-year-old man who has smoked for 45 years has painful, red, tender cords along a vein on his left forearm. Two weeks ago a similar streak on his chest settled by itself. He has had vague epigastric discomfort for a month and has lost 3 kg. He has had no recent IV lines or injuries. Examination is otherwise normal.\nHemoglobin, liver tests and lipase: normal. Ultrasound of the forearm vein: superficial thrombophlebitis.",
+    options: ["CT of the abdomen","Abdominal ultrasound","CA 19-9 level","Warm compresses and NSAIDs only","Upper endoscopy"],
+    why: [
+      "Ultrasound is less sensitive for the pancreatic body and tail because bowel gas gets in the way, and he is not jaundiced.",
+      "CA 19-9 is not a screening or diagnostic test.",
+      "Treating the vein alone misses the underlying cancer that migratory thrombophlebitis signals.",
+      "Endoscopy looks at the stomach, but the pancreas is the main organ to image in this setting.",
+    ],
+    steps: [
+      "Superficial thrombophlebitis that moves from site to site with no obvious cause is Trousseau syndrome.",
+      "It signals a hidden visceral cancer, most classically of the pancreas.",
+      "Without jaundice, CT of the abdomen is the imaging of choice.",
+    ],
+    reason: "Migratory superficial thrombophlebitis at unusual sites is Trousseau syndrome. The notes link it to hidden visceral cancer, especially pancreatic cancer, which smoking strongly predisposes to. In the notes' worked example, the next step for this patient is CT of the abdomen. Ultrasound is used if the patient is jaundiced, and CT is preferred otherwise because it shows the pancreatic body and tail better.",
+    clue: "Superficial thrombophlebitis that moves around, in a long-term smoker with epigastric pain.",
+    trap: "Treating the vein and missing the cancer behind it.",
+    take: "Migratory thrombophlebitis in a smoker: CT of the abdomen for pancreatic cancer.",
+  },
+  {
+    c: "palliative-stent", topic: "Pancreatic cancer", page: 539,
+    stem: "A 71-year-old woman has painless jaundice, severe itching and dark urine. CT shows a 4-cm mass in the head of the pancreas that encases the superior mesenteric artery, with several liver metastases. Biopsy confirms adenocarcinoma. She has decided on care focused on comfort, but the itching is stopping her from sleeping.\nBilirubin: 14.2 mg/dL (direct 12.0). ALP: 640 U/L.",
+    options: ["Endoscopic biliary stent placement","Pancreaticoduodenectomy","Surgical biliary bypass","Cholestyramine alone","Liver transplantation"],
+    why: [
+      "Encasement of the superior mesenteric artery and metastases make the tumor unresectable.",
+      "Surgical bypass is a second-line option when stenting is technically impossible.",
+      "Cholestyramine may ease the itch slightly but does not relieve the obstruction or the risk of cholangitis.",
+      "Metastatic pancreatic cancer is not treated with transplantation.",
+    ],
+    steps: [
+      "Pancreatic head cancer blocks the common bile duct and causes cholestatic jaundice and itching.",
+      "Encasement of the superior mesenteric artery and metastases mean it cannot be removed.",
+      "Relieve the blockage with an endoscopic stent, which is less invasive and safer than surgery.",
+    ],
+    reason: "Advanced pancreatic adenocarcinoma can block the common bile duct, causing jaundice, itching and a risk of cholangitis. Encasement of the superior mesenteric artery is a contraindication to surgery. With unresectable disease, palliation is the goal. The notes stress that endoscopic stent placement relieves the bile duct obstruction in most patients and is less invasive and less risky than surgical bypass, which is a second-line option.",
+    clue: "Unresectable tumor with distressing itching and obstructive jaundice.",
+    trap: "Choosing a surgical bypass first for palliation.",
+    take: "Unresectable pancreatic cancer with biliary obstruction: endoscopic stent.",
+  },
+  {
+    c: "fap-child", topic: "Familial adenomatous polyposis", page: 540,
+    stem: "A 9-year-old boy is seen because his father was diagnosed with familial adenomatous polyposis at age 32. Genetic testing shows the boy carries the same APC mutation. His first colonoscopy showed about 40 small adenomas scattered through the colon, all under 5 mm, with no high-grade dysplasia. He has no bleeding, anemia or symptoms, and he is growing normally.\nHemoglobin: 12.8 g/dL. Upper endoscopy: a few small fundic gland polyps.",
+    options: ["Colonoscopy every year until after puberty","Total proctocolectomy now","Daily aspirin to prevent cancer","Colonoscopy again at age 20","Upper endoscopy only"],
+    why: [
+      "In a young child without cancer or high-grade dysplasia, colectomy is usually delayed until after puberty.",
+      "Aspirin lowers colorectal cancer risk in average-risk people but does not change the risk in familial adenomatous polyposis.",
+      "Waiting 11 years is far too long; his surveillance should be yearly.",
+      "The colon is the main cancer risk and must be watched.",
+    ],
+    steps: [
+      "Familial adenomatous polyposis carries a very high colorectal cancer risk.",
+      "Total proctocolectomy is planned for the late teens or early twenties, after puberty.",
+      "Until then, yearly colonoscopy; operate earlier only for cancer, high-grade dysplasia, symptoms or fast polyp growth.",
+    ],
+    reason: "Because of the very high cancer risk, patients with classic familial adenomatous polyposis need an elective total proctocolectomy in their late teens or early twenties. The notes say that in young children, such as a 9-year-old, surgery is usually delayed in favor of frequent colonoscopy until puberty is complete. Urgent surgery is for cancer, high-grade dysplasia, severe symptoms or a large jump in polyp number.",
+    clue: "A 9-year-old with small adenomas and no high-grade dysplasia.",
+    trap: "Operating at once because the diagnosis is familial adenomatous polyposis.",
+    take: "Familial adenomatous polyposis in a child: yearly colonoscopy, with colectomy after puberty unless there are red flags.",
   },
 ];

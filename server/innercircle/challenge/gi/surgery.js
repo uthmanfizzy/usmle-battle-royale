@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'splenic-blush', topic: 'Splenic laceration', page: 576,
+    c: "splenic-blush", topic: "Splenic laceration", page: 576,
     stem: "A 27-year-old man is brought in after a motorcycle crash. He has left upper quadrant pain and left lower rib tenderness. On arrival, pulse is 108/min and blood pressure 112/70 mm Hg, improving to pulse 92 and 124/78 after 1 L of crystalloid, and he stays stable over the next hour. FAST shows fluid in the left upper quadrant.\nHemoglobin: 12.6 g/dL.\nCT with IV contrast: a grade III splenic laceration with a contrast blush (active extravasation) and moderate hemoperitoneum; no other injuries.",
-    options: ["Splenic artery angioembolization", "Immediate splenectomy", "Observation only with serial hemoglobin", "Diagnostic peritoneal lavage", "Discharge with activity restriction"],
+    options: ["Splenic artery angioembolization","Immediate splenectomy","Observation only with serial hemoglobin","Diagnostic peritoneal lavage","Discharge with activity restriction"],
     why: [
       "Splenectomy is for hemodynamic instability, peritonitis or failed nonoperative management; he is stable.",
       "Observation alone is for stable injuries without active bleeding; a contrast blush has a high failure rate without embolization.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Stable splenic injury: nonoperative; contrast blush: angioembolization; unstable: splenectomy.",
   },
   {
-    c: 'duodenal-hematoma', topic: 'Duodenal hematoma', page: 576,
+    c: "duodenal-hematoma", topic: "Duodenal hematoma", page: 576,
     stem: "A 9-year-old boy fell onto his bicycle handlebar 2 days ago. Since yesterday he has had upper abdominal pain and repeated bilious vomiting. He is afebrile, with pulse 96/min and normal blood pressure. There is epigastric tenderness and a bruise in the shape of the handlebar end, with no guarding or rebound.\nAmylase: mildly raised. Hemoglobin: stable.\nCT with oral and IV contrast: an intramural hematoma of the second and third parts of the duodenum, narrowing the lumen; no free air and no extravasation of oral contrast.",
-    options: ["Nasogastric decompression and parenteral nutrition", "Emergency laparotomy with evacuation of the hematoma", "Gastrojejunostomy", "Upper endoscopy", "Discharge with oral fluids"],
+    options: ["Nasogastric decompression and parenteral nutrition","Emergency laparotomy with evacuation of the hematoma","Gastrojejunostomy","Upper endoscopy","Discharge with oral fluids"],
     why: [
       "Surgery is for perforation or obstruction that persists after 2-3 weeks of nonoperative care.",
       "A bypass is not needed for an obstruction that usually resolves as the hematoma reabsorbs.",
@@ -46,9 +46,9 @@ module.exports = [
     take: "Duodenal hematoma without perforation: NG decompression + TPN; surgery only if it fails.",
   },
   {
-    c: 'variceal-bleed', topic: 'Variceal bleeding', page: 580,
+    c: "variceal-bleed", topic: "Variceal bleeding", page: 580,
     stem: "A 54-year-old man with alcohol-related cirrhosis is brought in after vomiting a large amount of bright red blood. Pulse is 116/min and blood pressure 94/60 mm Hg. Two large-bore IV lines are placed and crystalloid started. He is confused but protecting his airway.\nHemoglobin: 6.7 g/dL. Platelets: 72,000/mm3. INR: 1.6. Bilirubin: 2.8 mg/dL. Creatinine: 1.1 mg/dL.\nBlood products are being prepared.",
-    options: ["IV octreotide, IV ceftriaxone and band ligation within 12 hours", "Transfuse to a hemoglobin of 10 g/dL and give IV propranolol", "Transjugular intrahepatic portosystemic shunt as the first treatment", "Balloon tamponade as definitive treatment", "Fresh frozen plasma to normalize the INR before endoscopy"],
+    options: ["IV octreotide, IV ceftriaxone and band ligation within 12 hours","Transfuse to a hemoglobin of 10 g/dL and give IV propranolol","Transjugular intrahepatic portosystemic shunt as the first treatment","Balloon tamponade as definitive treatment","Fresh frozen plasma to normalize the INR before endoscopy"],
     why: [
       "Transfusing to 10 g/dL raises portal pressure and rebleeding; beta-blockers lower blood pressure and are withheld in acute bleeding.",
       "TIPS is a rescue for uncontrolled bleeding (or early TIPS in selected high-risk patients after endoscopy), not the first step.",
@@ -67,9 +67,9 @@ module.exports = [
     take: "Variceal bleed: restrictive transfusion (Hb 7-8), octreotide, ceftriaxone, band ligation within 12 h.",
   },
   {
-    c: 'internal-hernia', topic: 'Gastric bypass complications', page: 570,
+    c: "internal-hernia", topic: "Gastric bypass complications", page: 570,
     stem: "A 38-year-old woman had a laparoscopic Roux-en-Y gastric bypass 20 months ago and has lost 45 kg. For 2 months she has had intermittent episodes of severe, cramping periumbilical pain after meals, each lasting a few hours, and one episode of vomiting. Between episodes she feels well. She is now in pain again. Vital signs are normal and the abdomen is mildly tender without peritonism.\nWBC, lipase and liver tests: normal.\nCT: a swirl of the mesenteric vessels near the jejunojejunostomy; no clear obstruction.",
-    options: ["Diagnostic laparoscopy", "Reassure her that this is irritable bowel syndrome", "Start a proton pump inhibitor", "Upper endoscopy", "Repeat CT only if the pain returns"],
+    options: ["Diagnostic laparoscopy","Reassure her that this is irritable bowel syndrome","Start a proton pump inhibitor","Upper endoscopy","Repeat CT only if the pain returns"],
     why: [
       "Labelling recurrent post-prandial pain after bypass as functional risks missing strangulation.",
       "PPIs treat a marginal ulcer, which causes epigastric burning pain and bleeding, not intermittent colicky pain with a mesenteric swirl.",
@@ -88,9 +88,9 @@ module.exports = [
     take: "Post-gastric bypass intermittent colicky pain: internal hernia until proven otherwise; diagnostic laparoscopy.",
   },
   {
-    c: 'brisk-hematochezia', topic: 'Hematochezia', page: 581,
+    c: "brisk-hematochezia", topic: "Hematochezia", page: 581,
     stem: "A 67-year-old man has passed a large amount of maroon and bright red blood per rectum three times in 2 hours. He takes naproxen daily for back pain. Pulse is 124/min and blood pressure 88/56 mm Hg, improving to 102/64 after 2 units of blood. He has no known liver disease and has never had a colonoscopy. He has mild epigastric discomfort.\nHemoglobin: 7.4 g/dL. BUN: 52 mg/dL. Creatinine: 0.9 mg/dL. INR: 1.0.",
-    options: ["Upper endoscopy", "Colonoscopy after bowel preparation", "Tagged red blood cell scan", "Emergency subtotal colectomy", "CT colonography"],
+    options: ["Upper endoscopy","Colonoscopy after bowel preparation","Tagged red blood cell scan","Emergency subtotal colectomy","CT colonography"],
     why: [
       "Colonoscopy is the main test for lower GI bleeding, but an upper source must be excluded first in an unstable patient with a high BUN.",
       "A tagged red cell scan localizes slow bleeding; it does not treat and is slow.",
@@ -109,9 +109,9 @@ module.exports = [
     take: "Hematochezia with shock or high BUN/Cr: exclude an upper GI source with endoscopy first.",
   },
   {
-    c: 'ulcer-visible-vessel', topic: 'Upper GI bleeding', page: 580,
+    c: "ulcer-visible-vessel", topic: "Upper GI bleeding", page: 580,
     stem: "A 70-year-old woman who takes aspirin and ibuprofen has had black stools for 2 days and fainted at home. After resuscitation with fluids and 1 unit of blood, pulse is 96/min and blood pressure 118/70 mm Hg. An IV proton pump inhibitor was started.\nHemoglobin: 7.6 g/dL (now 8.3). BUN: 48 mg/dL.\nUpper endoscopy (within 24 hours): a 1.5 cm ulcer on the posterior wall of the duodenal bulb with a raised, non-bleeding visible vessel.",
-    options: ["Endoscopic hemostasis, then high-dose PPI", "High-dose IV PPI alone, no endoscopic treatment", "Angiographic embolization as the first treatment", "Surgical oversewing of the ulcer", "Discharge tomorrow on oral PPI"],
+    options: ["Endoscopic hemostasis, then high-dose PPI","High-dose IV PPI alone, no endoscopic treatment","Angiographic embolization as the first treatment","Surgical oversewing of the ulcer","Discharge tomorrow on oral PPI"],
     why: [
       "A PPI alone is enough for a clean-based ulcer or a flat spot, which have a low risk of rebleeding.",
       "Embolization is for bleeding that endoscopy cannot control.",
@@ -130,9 +130,9 @@ module.exports = [
     take: "Ulcer with active bleeding or visible vessel: endoscopic hemostasis + high-dose PPI for 72 h.",
   },
   {
-    c: 'acs', topic: 'Abdominal compartment syndrome', page: 545,
+    c: "acs", topic: "Abdominal compartment syndrome", page: 545,
     stem: "A 46-year-old man is in the intensive care unit after damage-control surgery for a ruptured abdominal aortic aneurysm. He received 12 L of fluid and 14 units of blood products. Over 6 hours his abdomen has become tense and distended. He is on volume-control ventilation.\nPeak airway pressure: rose from 24 to 42 cm H2O. Urine output: 5 mL/hour for 3 hours. Blood pressure: 92/60 mm Hg on norepinephrine. Lactate: rising.\nBladder pressure: 29 mm Hg.",
-    options: ["Decompressive laparotomy", "IV furosemide", "More IV fluids to improve renal perfusion", "Increase the ventilator tidal volume", "Hemodialysis"],
+    options: ["Decompressive laparotomy","IV furosemide","More IV fluids to improve renal perfusion","Increase the ventilator tidal volume","Hemodialysis"],
     why: [
       "Diuretics cannot work when the kidneys are compressed and poorly perfused.",
       "More fluid increases bowel edema and abdominal pressure.",
@@ -149,5 +149,45 @@ module.exports = [
     clue: "Bladder pressure of 29 mm Hg with oliguria and rising airway pressures.",
     trap: "Treating oliguria with fluids or diuretics when the abdomen is compressing the kidneys.",
     take: "Bladder pressure over 20 + new organ dysfunction: abdominal compartment syndrome, decompressive laparotomy.",
+  },
+  {
+    c: "dumping", topic: "Dumping syndrome", page: 570,
+    stem: "A 58-year-old man had a partial gastrectomy for a bleeding gastric ulcer 3 months ago. Since then, about 20 minutes after meals he gets cramping abdominal pain, diarrhea, sweating, a racing heart and lightheadedness. Episodes are worst after sweet foods and drinks. He is eating normally otherwise and his wound has healed. Examination between episodes is normal.\nPulse during an episode: 118/min. Glucose during an episode: 104 mg/dL.",
+    options: ["Small, frequent meals with complex carbohydrates","Upper endoscopy with balloon dilation","Revision of the anastomosis","Metoclopramide before meals","High-sugar drinks to prevent lightheadedness"],
+    why: [
+      "Dilation treats an anastomotic stricture, which causes vomiting and dysphagia, not this pattern.",
+      "Surgery is not the first step for a condition managed by diet.",
+      "A prokinetic speeds emptying, which is already too fast here.",
+      "Simple sugars set off episodes and should be replaced, not added.",
+    ],
+    steps: [
+      "Pyloric function is lost after gastric resection, so hypertonic contents empty rapidly.",
+      "Abdominal and vasomotor symptoms 15 to 30 minutes after meals suggest dumping syndrome.",
+      "Manage with small, frequent meals, complex carbohydrates, and fiber- and protein-rich foods.",
+    ],
+    reason: "Dumping syndrome follows destruction or bypass of the pylorus, which lets hypertonic gastric contents empty rapidly into the small bowel. The notes list abdominal pain, diarrhea and nausea with hypotension or tachycardia, dizziness and sweating, 15 to 30 minutes after meals. It is a clinical diagnosis. Management is small, frequent meals, replacing simple sugars with complex carbohydrates, and adding high-fiber and protein-rich foods.",
+    clue: "Cramping, diarrhea and sweating 20 minutes after meals, worse after sweets, following gastric surgery.",
+    trap: "Treating it as a stricture and scheduling endoscopy.",
+    take: "Dumping syndrome: small, frequent meals and complex carbohydrates instead of simple sugars.",
+  },
+  {
+    c: "anastomotic-leak", topic: "Gastric bypass complications", page: 570,
+    stem: "A 39-year-old woman had a laparoscopic Roux-en-Y gastric bypass 3 days ago. Today she has new abdominal pain, shortness of breath and a feeling of unease. Temperature is 38.3 C, pulse 128/min, respiratory rate 26/min and blood pressure 118/74 mm Hg. Oxygen saturation is 96% on room air. Her abdomen is tender around the port sites without rigidity. Her legs are not swollen.\nWBC: 16,800/mm3. Lactate: 2.1 mmol/L.",
+    options: ["CT of the abdomen with oral contrast","Upper endoscopy with balloon dilation","Right upper quadrant ultrasound","Small, frequent meals and reassurance","Repeat clinical review in 24 hours"],
+    why: [
+      "A stricture of the anastomosis causes progressive vomiting and dysphagia, usually weeks to months after surgery.",
+      "Gallstones after rapid weight loss are a later complication and do not explain sepsis on day 3.",
+      "Dietary advice is for dumping syndrome, which does not cause fever and sepsis.",
+      "A heart rate over 120 after bariatric surgery should never be watched overnight without imaging.",
+    ],
+    steps: [
+      "Fever, abdominal pain, tachypnea and tachycardia in the first week after bariatric surgery.",
+      "A heart rate over 120 is the most sensitive sign of an anastomotic leak.",
+      "Confirm with imaging using oral contrast (CT or upper GI series), then repair surgically without delay.",
+    ],
+    reason: "An anastomotic leak typically presents within the first week after bariatric surgery with fever, abdominal pain, tachypnea and tachycardia. The notes highlight a heart rate over 120 as the most sensitive predictor. The diagnosis is best confirmed with oral contrast-enhanced imaging (abdominal CT or an upper GI series), and treatment is urgent surgical repair. Pulmonary embolism also deserves thought with tachycardia and tachypnea, but fever and abdominal pain point to a leak.",
+    clue: "A heart rate of 128 with fever and abdominal pain on day 3 after gastric bypass.",
+    trap: "Putting the tachycardia down to pain or anxiety after surgery.",
+    take: "Tachycardia over 120 in the first week after bariatric surgery: look for a leak with oral contrast imaging.",
   },
 ];

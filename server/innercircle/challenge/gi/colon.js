@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'diverticular-abscess', topic: 'Diverticulitis', page: 519,
+    c: "diverticular-abscess", topic: "Diverticulitis", page: 519,
     stem: "A 63-year-old man has 5 days of left lower quadrant pain and fever. He is eating a little. Temperature is 38.7 C, pulse 98/min and blood pressure 132/80 mm Hg. There is left lower quadrant tenderness with localized guarding; the rest of the abdomen is soft.\nWBC: 16,400/mm3. Lactate: normal.\nCT: sigmoid diverticulitis with a 6 cm rim-enhancing pelvic abscess; no free air or free fluid.",
-    options: ["IV antibiotics and CT-guided percutaneous drainage", "Oral antibiotics as an outpatient", "Emergency sigmoid colectomy with end colostomy", "IV antibiotics alone", "Colonoscopy now"],
+    options: ["IV antibiotics and CT-guided percutaneous drainage","Oral antibiotics as an outpatient","Emergency sigmoid colectomy with end colostomy","IV antibiotics alone","Colonoscopy now"],
     why: [
       "Outpatient oral treatment is for uncomplicated diverticulitis in a patient who can eat and has no abscess.",
       "Emergency surgery (Hartmann procedure) is for generalized peritonitis, free perforation, or failure of drainage.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Diverticular abscess: under 4 cm antibiotics; 4 cm or more drain; peritonitis surgery; colonoscopy in 6-8 weeks.",
   },
   {
-    c: 'ogilvie', topic: 'Ogilvie syndrome', page: 524,
+    c: "ogilvie", topic: "Ogilvie syndrome", page: 524,
     stem: "A 79-year-old man is 4 days after hip fracture surgery. He has had increasing abdominal distension for 3 days but little pain. He takes oxycodone. Over the last 48 hours he has been kept nil by mouth with a nasogastric tube and a rectal tube, his opioids were reduced and his electrolytes corrected. The abdomen is tympanic and distended but not tender.\nK: 4.1 mEq/L. Mg: 2.0 mg/dL. WBC: 9,200/mm3. Heart rate: 76/min, sinus rhythm.\nCT: diffuse colonic dilation to the rectum, cecum 12 cm, no transition point, no pneumatosis.",
-    options: ["IV neostigmine with cardiac monitoring", "Emergency right hemicolectomy", "Continue conservative care for another week", "Water-soluble contrast enema as treatment", "Increase the opioid dose for comfort"],
+    options: ["IV neostigmine with cardiac monitoring","Emergency right hemicolectomy","Continue conservative care for another week","Water-soluble contrast enema as treatment","Increase the opioid dose for comfort"],
     why: [
       "Surgery is for perforation or ischemia, or when decompression fails.",
       "With a cecum over 12 cm after 48 hours, the perforation risk is too high to keep waiting.",
@@ -46,9 +46,9 @@ module.exports = [
     take: "Ogilvie: conservative 24-48 h; fails or cecum 12 cm or more: neostigmine, then colonoscopic decompression.",
   },
   {
-    c: 'sigmoid-volvulus', topic: 'Sigmoid volvulus', page: 524,
+    c: "sigmoid-volvulus", topic: "Sigmoid volvulus", page: 524,
     stem: "An 84-year-old woman in a nursing home with Parkinson disease and chronic constipation has 2 days of abdominal distension, cramping and no bowel movement or gas. Temperature is 37.2 C, pulse 92/min and blood pressure 134/78 mm Hg. The abdomen is markedly distended and tympanic, mildly tender, with no guarding or rebound.\nWBC: 10,200/mm3. Lactate: 1.4 mmol/L.\nAbdominal x-ray: a large inverted U-shaped loop arising from the pelvis toward the right upper quadrant.",
-    options: ["Endoscopic detorsion, then sigmoidectomy this admission", "Emergency sigmoid resection with end colostomy", "IV neostigmine", "Observation with laxatives", "Endoscopic detorsion alone, with no further treatment"],
+    options: ["Endoscopic detorsion, then sigmoidectomy this admission","Emergency sigmoid resection with end colostomy","IV neostigmine","Observation with laxatives","Endoscopic detorsion alone, with no further treatment"],
     why: [
       "Emergency resection is for peritonitis, gangrene, perforation, or failed endoscopic detorsion.",
       "Neostigmine is for pseudo-obstruction; it is contraindicated in mechanical obstruction.",
@@ -67,9 +67,9 @@ module.exports = [
     take: "Sigmoid volvulus without ischemia: endoscopic detorsion, then sigmoidectomy in the same admission.",
   },
   {
-    c: 'toxic-megacolon', topic: 'Toxic megacolon', page: 523,
+    c: "toxic-megacolon", topic: "Toxic megacolon", page: 522,
     stem: "A 29-year-old woman with ulcerative colitis was admitted 3 days ago with a severe flare and has been on IV methylprednisolone, bowel rest and IV antibiotics. Today she is more unwell. Temperature is 39.2 C, pulse 128/min and blood pressure 96/60 mm Hg. The abdomen is distended and diffusely tender, with fewer bowel sounds; there is no rigidity.\nWBC: 23,000/mm3. Hemoglobin: 8.8 g/dL. Albumin: 2.4 g/dL.\nAbdominal x-ray: transverse colon 9 cm (6.5 cm yesterday), no free air.",
-    options: ["Subtotal colectomy with end ileostomy", "Start infliximab and reassess in 5 days", "Colonoscopy to assess severity", "Loperamide to slow the stool output", "Barium enema"],
+    options: ["Subtotal colectomy with end ileostomy","Start infliximab and reassess in 5 days","Colonoscopy to assess severity","Loperamide to slow the stool output","Barium enema"],
     why: [
       "Rescue therapy is for steroid failure without megacolon; with a dilating colon and worsening toxicity after 72 hours, the risk of perforation is too high.",
       "Colonoscopy in toxic megacolon can cause perforation.",
@@ -88,9 +88,9 @@ module.exports = [
     take: "Toxic megacolon worsening or not better in 24-72 h: subtotal colectomy with end ileostomy.",
   },
   {
-    c: 'fulminant-cdi', topic: 'C difficile', page: 522,
+    c: "fulminant-cdi", topic: "C difficile", page: 523,
     stem: "A 72-year-old woman was treated with clindamycin for cellulitis 2 weeks ago. For 4 days she has had watery diarrhea, now fewer stools but increasing abdominal distension and pain. Temperature is 38.9 C, pulse 120/min and blood pressure 84/50 mm Hg, needing norepinephrine. The abdomen is distended with absent bowel sounds.\nWBC: 34,000/mm3. Creatinine: 2.4 mg/dL (baseline 0.9). Lactate: 4.1 mmol/L. Stool C difficile PCR and toxin: positive.\nCT: diffuse colonic wall thickening, colon 6.8 cm, no free air.",
-    options: ["Oral and rectal vancomycin plus IV metronidazole", "Oral fidaxomicin alone for 10 days", "Oral metronidazole", "Fecal microbiota transplantation now", "IV vancomycin plus IV metronidazole"],
+    options: ["Oral and rectal vancomycin plus IV metronidazole","Oral fidaxomicin alone for 10 days","Oral metronidazole","Fecal microbiota transplantation now","IV vancomycin plus IV metronidazole"],
     why: [
       "Fidaxomicin alone is for non-fulminant infection; in fulminant disease with ileus, drug delivery to the colon is poor and combined therapy is needed.",
       "Oral metronidazole is no longer recommended except for mild disease when other drugs are unavailable.",
@@ -109,9 +109,9 @@ module.exports = [
     take: "Fulminant C difficile: oral + rectal vancomycin and IV metronidazole; early surgical consultation.",
   },
   {
-    c: 'microscopic-colitis', topic: 'Microscopic colitis', page: 526,
+    c: "microscopic-colitis", topic: "Microscopic colitis", page: 526,
     stem: "A 66-year-old woman has 4 months of watery, non-bloody diarrhea, 6 to 8 times a day, including at night. She has mild weight loss. She takes lansoprazole, sertraline and daily naproxen for knee osteoarthritis. She has hypothyroidism on levothyroxine with a normal TSH. Celiac serology and stool studies are negative. Colonoscopy shows a normal-looking mucosa, and random biopsies show a thickened subepithelial collagen band with intraepithelial lymphocytes.",
-    options: ["Stop the triggers and start oral budesonide", "Oral mesalamine 2.4 g daily for 8 weeks", "Oral prednisone 40 mg daily", "Gluten-free diet", "Reassure her; the colonoscopy was normal"],
+    options: ["Stop the triggers and start oral budesonide","Oral mesalamine 2.4 g daily for 8 weeks","Oral prednisone 40 mg daily","Gluten-free diet","Reassure her; the colonoscopy was normal"],
     why: [
       "Mesalamine is less effective than budesonide for inducing remission.",
       "Budesonide works as well with far fewer systemic side effects; prednisone is not first-line.",
@@ -128,5 +128,45 @@ module.exports = [
     clue: "A normal-looking colon but a thickened subepithelial collagen band on random biopsies.",
     trap: "Accepting a normal-looking colonoscopy without random biopsies.",
     take: "Microscopic colitis: random biopsies; stop NSAIDs, PPIs, SSRIs; oral budesonide.",
+  },
+  {
+    c: "colovesical-fistula", topic: "Colovesical fistula", page: 521,
+    stem: "A 68-year-old man has had three urinary tract infections in 4 months, each growing a mixture of gut organisms. He has noticed bubbles in his urine at the end of urination, and once a brown sediment. He had an episode of left lower quadrant pain and fever 6 months ago that was treated with oral antibiotics. Prostate examination is normal. Creatinine is normal.\nUrine culture: E coli, Enterococcus and Bacteroides. Hemoglobin: 13.0 g/dL.",
+    options: ["CT with oral or rectal contrast","CT of the abdomen with IV contrast only","Prolonged antibiotics guided by urine culture","Transrectal prostate ultrasound","Repeat urine culture in 3 months"],
+    why: [
+      "Contrast must pass through the bowel to show a bowel-to-bladder tract; IV contrast alone is not the test described.",
+      "Antibiotics treat each infection but leave the fistula that keeps causing them.",
+      "The prostate is normal, and prostatitis does not explain gas and fecal matter in the urine.",
+      "Waiting ignores the cause, and the infections will keep coming back.",
+    ],
+    steps: [
+      "Air and fecal matter in the urine with recurrent infections growing mixed gut organisms mean a colovesical fistula.",
+      "Diverticular disease of the sigmoid is the most common cause.",
+      "Diagnose with CT using oral or rectal contrast, then colonoscopy to exclude cancer.",
+    ],
+    reason: "Pneumaturia, fecaluria and recurrent urinary infections with mixed flora are the presentation of a colovesical fistula. Sigmoid diverticular disease is the most common cause, which fits his earlier episode of probable diverticulitis. Crohn disease and cancer are other causes. The notes give CT of the abdomen with oral or rectal (not intravenous) contrast for diagnosis, and colonoscopy to exclude colonic cancer.",
+    clue: "Bubbles in the urine and recurrent infections growing gut organisms.",
+    trap: "Treating each urinary infection without asking why the bowel flora keep reaching the bladder.",
+    take: "Pneumaturia with mixed-flora urinary infections: CT with oral or rectal contrast for a colovesical fistula.",
+  },
+  {
+    c: "ischemic-colitis", topic: "Ischemic colitis", page: 526,
+    stem: "A 74-year-old woman with peripheral artery disease is 2 days into a hospital stay for sepsis from pneumonia, during which she was hypotensive for several hours. She now has moderate left-sided abdominal pain and has passed bright red blood mixed with loose stool three times. She is tender in the left abdomen without guarding or rebound. Blood pressure is now 124/70 mm Hg.\nLactate: 2.4 mmol/L. CT: wall thickening and fat stranding of the descending colon. No free air.",
+    options: ["IV fluids, bowel rest and antibiotics","Emergency left hemicolectomy","Mesenteric angiography with thrombolysis","IV methylprednisolone","Oral vancomycin"],
+    why: [
+      "Surgery is for necrosis or perforation, which there are no signs of.",
+      "Colonic ischemia is usually nonocclusive, from low flow, so there is no clot to dissolve.",
+      "Steroids treat inflammatory bowel disease, not ischemia.",
+      "Nothing points to C difficile; the timing after hypotension, the location and the CT findings fit ischemia.",
+    ],
+    steps: [
+      "A period of low blood flow, then abdominal pain and bloody diarrhea.",
+      "Colonic ischemia is usually nonocclusive watershed ischemia in a patient with atherosclerosis.",
+      "CT shows wall thickening and fat stranding; treat with fluids, bowel rest and antibiotics, and resect only if necrosis develops.",
+    ],
+    reason: "Moderate pain with hematochezia after a period of hypotension, in a patient with atherosclerosis, is colonic ischemia. It is usually nonocclusive watershed ischemia from low blood flow. The notes describe colonic wall thickening and fat stranding on CT. Management is IV fluids, bowel rest and antibiotics with enteric coverage. Colonic resection is reserved for necrosis.",
+    clue: "Bloody diarrhea after hours of hypotension, with a thickened descending colon on CT.",
+    trap: "Treating it like acute mesenteric ischemia from an embolus and rushing to angiography.",
+    take: "Colonic ischemia without necrosis: fluids, bowel rest and antibiotics.",
   },
 ];

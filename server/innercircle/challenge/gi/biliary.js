@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'cholangitis-ercp', topic: 'Acute cholangitis', page: 496,
+    c: "cholangitis-ercp", topic: "Acute cholangitis", page: 496,
     stem: "A 74-year-old woman is brought in with 1 day of fever, rigors and right upper quadrant pain, and she is now confused. Temperature is 39.4 C, pulse 118/min and blood pressure 88/54 mm Hg, improving to 104/62 after 2 L of crystalloid. She is jaundiced and tender in the right upper quadrant. Blood cultures have been drawn and IV piperacillin-tazobactam started.\nWBC: 19,800/mm3. Bilirubin: 5.6 mg/dL. ALP: 410 U/L. Lipase: normal.\nUltrasound: gallstones; common bile duct 11 mm.",
-    options: ["Urgent ERCP with stone extraction or stenting", "Laparoscopic cholecystectomy today", "MRCP to confirm a bile duct stone", "HIDA scan", "Continue antibiotics alone and reassess in 72 hours"],
+    options: ["Urgent ERCP with stone extraction or stenting","Laparoscopic cholecystectomy today","MRCP to confirm a bile duct stone","HIDA scan","Continue antibiotics alone and reassess in 72 hours"],
     why: [
       "Cholecystectomy treats the gallbladder later; it does not drain an infected, obstructed duct in a septic patient.",
       "MRCP only images the duct; she already meets criteria and needs drainage, not more imaging.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Severe cholangitis: fluids, antibiotics, urgent ERCP; PTC if ERCP fails.",
   },
   {
-    c: 'gs-pancreatitis-timing', topic: 'Gallstone pancreatitis', page: 500,
+    c: "gs-pancreatitis-timing", topic: "Gallstone pancreatitis", page: 494,
     stem: "A 47-year-old woman was admitted 3 days ago with epigastric pain radiating to the back and a lipase 12 times the upper limit of normal. Ultrasound showed gallstones and a 5 mm common bile duct. She had no organ failure. Her pain has now resolved and she is eating a low-fat diet.\nToday: Bilirubin: 0.9 mg/dL (2.3 on admission). ALT: 62 U/L (310 on admission). WBC: 8,900/mm3. Temperature: 36.8 C.",
-    options: ["Laparoscopic cholecystectomy before discharge", "Discharge and elective cholecystectomy in 6 to 8 weeks", "ERCP with sphincterotomy before discharge", "Ursodeoxycholic acid and discharge", "CT of the abdomen to look for necrosis"],
+    options: ["Laparoscopic cholecystectomy before discharge","Discharge and elective cholecystectomy in 6 to 8 weeks","ERCP with sphincterotomy before discharge","Ursodeoxycholic acid and discharge","CT of the abdomen to look for necrosis"],
     why: [
       "Delaying surgery after mild gallstone pancreatitis carries a high risk of recurrence before the operation; a delay is only for severe, necrotizing pancreatitis.",
       "ERCP is for cholangitis or persistent bile duct obstruction; her bilirubin and enzymes are normalizing.",
@@ -46,9 +46,9 @@ module.exports = [
     take: "Mild gallstone pancreatitis: cholecystectomy in the same admission; ERCP only for cholangitis or persistent obstruction.",
   },
   {
-    c: 'cbd-intermediate', topic: 'Gallstone management', page: 494,
+    c: "cbd-intermediate", topic: "Gallstone management", page: 494,
     stem: "A 58-year-old man has had three episodes of postprandial right upper quadrant pain over 2 months, the last one 2 days ago. He is now pain-free and afebrile, and the abdomen is soft.\nBilirubin: 2.4 mg/dL. ALP: 280 U/L. ALT: 140 U/L. Lipase: normal. WBC: normal.\nUltrasound: multiple gallbladder stones without wall thickening; common bile duct 8 mm with no stone seen.",
-    options: ["MRCP or endoscopic ultrasound", "ERCP with sphincterotomy", "Laparoscopic cholecystectomy without further imaging", "HIDA scan", "Repeat liver tests in 3 months"],
+    options: ["MRCP or endoscopic ultrasound","ERCP with sphincterotomy","Laparoscopic cholecystectomy without further imaging","HIDA scan","Repeat liver tests in 3 months"],
     why: [
       "ERCP is for high-risk patients (a stone seen on ultrasound, cholangitis, or bilirubin over 4 with a dilated duct); its complication risk is not justified here.",
       "Cholecystectomy alone is for low-risk patients with normal liver tests and a normal duct.",
@@ -65,11 +65,12 @@ module.exports = [
     clue: "Bilirubin under 4 with a dilated duct but no stone seen on ultrasound.",
     trap: "Going straight to ERCP, which has a real risk of pancreatitis, in an intermediate-risk patient.",
     take: "Suspected CBD stone: high risk ERCP; intermediate MRCP or EUS; low risk cholecystectomy.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
   },
   {
-    c: 'acalculous', topic: 'Acalculous cholecystitis', page: 495,
+    c: "acalculous", topic: "Acalculous cholecystitis", page: 495,
     stem: "A 67-year-old man is on day 12 in the intensive care unit after extensive burns. He is on mechanical ventilation, receives total parenteral nutrition, and needs norepinephrine. He develops a new fever of 39.0 C and rising WBC. He winces when the right upper quadrant is pressed.\nWBC: 22,000/mm3. Bilirubin: 2.2 mg/dL. ALP: 190 U/L.\nBedside ultrasound: distended gallbladder with a 6 mm thickened wall and pericholecystic fluid, no stones.",
-    options: ["Percutaneous cholecystostomy and antibiotics", "Emergency open cholecystectomy and antibiotics", "Ursodeoxycholic acid", "ERCP", "Repeat ultrasound in 48 hours"],
+    options: ["Percutaneous cholecystostomy and antibiotics","Emergency open cholecystectomy and antibiotics","Ursodeoxycholic acid","ERCP","Repeat ultrasound in 48 hours"],
     why: [
       "Cholecystectomy is definitive, but he is unstable on vasopressors; surgery would be right in a patient fit for it.",
       "Ursodiol has no role in acute inflammation.",
@@ -88,9 +89,9 @@ module.exports = [
     take: "Acalculous cholecystitis in an unstable patient: percutaneous cholecystostomy + antibiotics.",
   },
   {
-    c: 'psc-stricture', topic: 'Primary sclerosing cholangitis', page: 497,
+    c: "psc-stricture", topic: "Primary sclerosing cholangitis", page: 497,
     stem: "A 42-year-old man with ulcerative colitis and primary sclerosing cholangitis diagnosed 8 years ago has new itching and dark urine for 3 weeks, with 4 kg weight loss. He has no fever.\nBilirubin: 4.8 mg/dL (1.2 six months ago). ALP: 820 U/L. CA 19-9: 210 U/mL.\nMRCP: the known beaded intrahepatic ducts, and a new dominant stricture at the hepatic duct bifurcation with upstream dilation.",
-    options: ["ERCP with brush cytology and biopsy of the stricture", "High-dose ursodeoxycholic acid", "Prednisone 40 mg daily", "Repeat MRCP in 12 months", "List for liver transplantation without further tests"],
+    options: ["ERCP with brush cytology and biopsy of the stricture","High-dose ursodeoxycholic acid","Prednisone 40 mg daily","Repeat MRCP in 12 months","List for liver transplantation without further tests"],
     why: [
       "High-dose ursodiol does not improve outcomes in PSC and may cause harm.",
       "Steroids treat IgG4-related cholangitis, which should be considered, but a new dominant stricture in long-standing PSC must first be checked for cancer.",
@@ -107,5 +108,45 @@ module.exports = [
     clue: "A new dominant stricture with rising bilirubin, weight loss and CA 19-9 in long-standing PSC.",
     trap: "Treating it as simple progression of PSC without excluding cholangiocarcinoma.",
     take: "PSC with a new dominant stricture: ERCP with brushings and biopsy to exclude cholangiocarcinoma.",
+  },
+  {
+    c: "bile-leak", topic: "Post-cholecystectomy complications", page: 500,
+    stem: "A 47-year-old woman had a laparoscopic cholecystectomy for symptomatic gallstones 6 days ago and went home the next day. She now returns with worsening right upper quadrant pain, fever of 38.4 C and reduced appetite. She is tender in the right upper quadrant without peritonism.\nBilirubin: 3.1 mg/dL. ALP: 220 U/L. Lipase: normal. Ultrasound: normal-caliber intrahepatic and common bile ducts, and a fluid collection in the gallbladder fossa.",
+    options: ["Bile leak","Retained common bile duct stone","Sphincter of Oddi dysfunction","Acute pancreatitis","Postoperative ileus"],
+    why: [
+      "A retained stone obstructs the duct, so the bile ducts would usually be dilated.",
+      "Sphincter of Oddi dysfunction causes recurrent episodic pain with a dilated duct, not fever and a collection within a week of surgery.",
+      "A normal lipase argues against pancreatitis.",
+      "Ileus does not cause fever, a raised bilirubin and a fluid collection.",
+    ],
+    steps: [
+      "Pain, fever and right upper quadrant tenderness 2 to 10 days after laparoscopic cholecystectomy.",
+      "Raised bilirubin with normal-caliber ducts argues against obstruction.",
+      "A collection in the gallbladder fossa makes a bile leak most likely.",
+    ],
+    reason: "The notes say a bile leak should be suspected with persistent abdominal pain, fever and right upper quadrant tenderness 2 to 10 days after laparoscopic cholecystectomy. Liver tests are raised, especially bilirubin, but the bile ducts look normal, often with a fluid collection in the abdomen. A retained stone would usually dilate the ducts.",
+    clue: "A raised bilirubin with normal-caliber ducts and a collection in the gallbladder fossa a week after surgery.",
+    trap: "Assuming every raised bilirubin after cholecystectomy is a retained stone.",
+    take: "Fever and pain 2 to 10 days after laparoscopic cholecystectomy, with undilated ducts and a collection: bile leak.",
+  },
+  {
+    c: "sphincter-oddi", topic: "Post-cholecystectomy syndrome", page: 500,
+    stem: "A 44-year-old woman had her gallbladder removed 2 years ago. She now has recurrent episodes of right upper quadrant and epigastric pain lasting several hours. One episode began soon after she was given morphine for a dental abscess. Between episodes she is well.\nDuring episodes: AST 180 U/L, ALT 210 U/L, then normal within days. Ultrasound: dilated common bile duct. MRCP: dilated duct, no stones and no mass.",
+    options: ["Sphincter of Oddi manometry","ERCP with stone extraction","HIDA scan","Empirical PPI for 8 weeks","Repeat ultrasound in 6 months"],
+    why: [
+      "MRCP shows no stones, so there is nothing to extract.",
+      "Her gallbladder is gone, so a test of gallbladder filling and emptying does not answer the question.",
+      "Acid suppression does not explain transaminase spikes and a dilated duct.",
+      "Waiting does not help with recurrent episodes that already have an explanation to test for.",
+    ],
+    steps: [
+      "Recurrent pain after cholecystectomy suggests post-cholecystectomy syndrome.",
+      "Episodic enzyme rises, a dilated duct with no stones, and pain set off by opioids suggest sphincter of Oddi dysfunction.",
+      "Sphincter of Oddi manometry is the gold-standard test.",
+    ],
+    reason: "Pain that persists or recurs after cholecystectomy is evaluated as post-cholecystectomy syndrome. Imaging is done first, then direct visualization. Sphincter of Oddi dysfunction causes recurrent episodic right upper quadrant or epigastric pain with raised AST and ALT. A dilated common bile duct without stones favors it, and opioids can set off episodes. The notes give sphincter of Oddi manometry as the gold-standard diagnostic test.",
+    clue: "A dilated duct without stones and an episode set off by morphine.",
+    trap: "Doing ERCP for a stone that MRCP has already excluded.",
+    take: "Post-cholecystectomy pain with a dilated duct and no stones: sphincter of Oddi manometry.",
   },
 ];

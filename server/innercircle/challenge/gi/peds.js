@@ -4,9 +4,9 @@
 
 module.exports = [
   {
-    c: 'malrotation', topic: 'Midgut volvulus', page: 556,
+    c: "malrotation", topic: "Midgut volvulus", page: 556,
     stem: "A 6-day-old boy born at term has had 4 episodes of green vomiting since this morning. He fed well and passed meconium on day 1. He is alert and pink. Pulse is 150/min, capillary refill 2 seconds, and blood pressure normal for age. The abdomen is soft and not distended, and he does not seem tender. There is no blood in the diaper.\nAbdominal x-ray: normal bowel gas pattern, no free air.",
-    options: ["Upper gastrointestinal contrast study", "Abdominal ultrasound for pyloric stenosis", "Discharge with reflux precautions", "Contrast enema", "Observation and repeat x-ray in 12 hours"],
+    options: ["Upper gastrointestinal contrast study","Abdominal ultrasound for pyloric stenosis","Discharge with reflux precautions","Contrast enema","Observation and repeat x-ray in 12 hours"],
     why: [
       "Pyloric stenosis causes non-bilious vomiting at 2-8 weeks of age.",
       "Bilious vomiting in a newborn is never reflux until proven otherwise.",
@@ -25,9 +25,9 @@ module.exports = [
     take: "Neonatal bilious vomiting: urgent upper GI series if stable; laparotomy if unstable.",
   },
   {
-    c: 'intussusception', topic: 'Intussusception', page: 563,
+    c: "intussusception", topic: "Intussusception", page: 563,
     stem: "A 9-month-old girl has had episodes of inconsolable crying for 12 hours, during which she draws up her legs, followed by periods of lethargy. She vomited twice and passed a stool with mucus and a little blood. After a 20 mL/kg fluid bolus, pulse is 140/min and capillary refill 2 seconds. The abdomen is soft with a sausage-shaped mass in the right upper quadrant and no guarding.\nAbdominal x-ray: no free air.\nUltrasound: a target-shaped mass in the right upper quadrant.",
-    options: ["Air or hydrostatic contrast enema reduction", "Emergency laparotomy", "CT of the abdomen", "Observation with repeat ultrasound in 6 hours", "Stool culture and IV antibiotics"],
+    options: ["Air or hydrostatic contrast enema reduction","Emergency laparotomy","CT of the abdomen","Observation with repeat ultrasound in 6 hours","Stool culture and IV antibiotics"],
     why: [
       "Surgery is for peritonitis, perforation, shock that does not respond, or a failed enema.",
       "Ultrasound has already made the diagnosis; CT adds radiation without benefit.",
@@ -46,9 +46,9 @@ module.exports = [
     take: "Intussusception, stable: enema reduction; peritonitis, free air or failure: surgery.",
   },
   {
-    c: 'pyloric-alkalosis', topic: 'Pyloric stenosis', page: 557,
+    c: "pyloric-alkalosis", topic: "Pyloric stenosis", page: 557,
     stem: "A 5-week-old firstborn boy has 5 days of forceful, non-bilious vomiting after every feed. He seems hungry right after vomiting. He has had fewer wet diapers. He looks thin, with a sunken fontanelle. An olive-shaped mass is felt in the epigastrium after he vomits.\nNa: 133 mEq/L. K: 2.9 mEq/L. Cl: 86 mEq/L. HCO3: 34 mEq/L.\nUltrasound: pyloric muscle 5 mm thick, channel 19 mm long.",
-    options: ["Correct fluids and electrolytes, then pyloromyotomy", "Pyloromyotomy today, correcting fluids during surgery", "Upper gastrointestinal contrast study", "Thicken the feeds and observe", "IV ranitidine"],
+    options: ["Correct fluids and electrolytes, then pyloromyotomy","Pyloromyotomy today, correcting fluids during surgery","Upper gastrointestinal contrast study","Thicken the feeds and observe","IV ranitidine"],
     why: [
       "Operating with an uncorrected alkalosis risks post-operative apnea; surgery is never an emergency here.",
       "Ultrasound has confirmed the diagnosis; a contrast study is for unclear cases.",
@@ -67,9 +67,9 @@ module.exports = [
     take: "Pyloric stenosis: correct the alkalosis and dehydration first, then pyloromyotomy.",
   },
   {
-    c: 'hirschsprung', topic: 'Hirschsprung disease', page: 562,
+    c: "hirschsprung", topic: "Hirschsprung disease", page: 562,
     stem: "A 3-day-old boy born at term has not passed meconium. Since yesterday he has had increasing abdominal distension and two episodes of bilious vomiting. He has Down syndrome. On rectal examination, the rectum is empty and tight, and withdrawing the finger releases an explosive gush of stool and gas.\nAbdominal x-ray: dilated loops of bowel throughout, no air in the rectum.\nContrast enema: a narrow rectum with a cone-shaped transition to dilated sigmoid colon.",
-    options: ["Rectal suction biopsy", "Sweat chloride test", "Repeat contrast enema in 1 week", "Anorectal manometry as the definitive test", "Thyroid function tests"],
+    options: ["Rectal suction biopsy","Sweat chloride test","Repeat contrast enema in 1 week","Anorectal manometry as the definitive test","Thyroid function tests"],
     why: [
       "A sweat test looks for cystic fibrosis (meconium ileus), which shows microcolon and inspissated meconium in the ileum, not a transition zone.",
       "The enema suggests the diagnosis; tissue confirms it now.",
@@ -88,9 +88,9 @@ module.exports = [
     take: "Suspected Hirschsprung: rectal suction biopsy (no ganglion cells) confirms it.",
   },
   {
-    c: 'biliary-atresia', topic: 'Biliary atresia', page: 560,
+    c: "biliary-atresia", topic: "Biliary atresia", page: 560,
     stem: "A 5-week-old girl born at term is brought in for jaundice that has persisted since the first week of life. She is feeding and gaining weight well. Her stools have become pale, and her urine stains the diaper yellow. The liver is firm and palpable 3 cm below the costal margin.\nTotal bilirubin: 8.1 mg/dL. Direct bilirubin: 6.2 mg/dL. GGT: 680 U/L.\nUltrasound: small, irregular gallbladder; triangular cord sign at the porta hepatis.\nHepatobiliary scan: no excretion into the bowel at 24 hours.",
-    options: ["Intraoperative cholangiogram and Kasai procedure", "Phototherapy", "Stop breastfeeding for 48 hours and recheck", "Repeat bilirubin in 2 weeks", "Liver transplantation as the first operation"],
+    options: ["Intraoperative cholangiogram and Kasai procedure","Phototherapy","Stop breastfeeding for 48 hours and recheck","Repeat bilirubin in 2 weeks","Liver transplantation as the first operation"],
     why: [
       "Phototherapy treats unconjugated hyperbilirubinemia; this is conjugated.",
       "Breast milk jaundice is unconjugated and does not cause pale stools.",
@@ -107,5 +107,45 @@ module.exports = [
     clue: "Conjugated jaundice with pale stools and no excretion into the bowel on HIDA.",
     trap: "Treating prolonged jaundice as unconjugated (breast milk or physiological) without checking the direct bilirubin.",
     take: "Conjugated jaundice + pale stools in an infant: biliary atresia; cholangiogram and Kasai before 60 days.",
+  },
+  {
+    c: "button-battery", topic: "Foreign body ingestion", page: 547,
+    stem: "A 2-year-old boy was found 1 hour ago holding a remote control with its battery cover open. His mother thinks he may have swallowed something. He is playing, breathing comfortably and drinking without drooling. Examination is normal.\nChest x-ray: a round radiopaque object in the upper esophagus showing a double-ring (halo) outline.",
+    options: ["Immediate endoscopic removal","Observation and repeat x-ray in 24 hours","Give a laxative to speed passage","Bronchoscopy","Discharge with stool checks for the object"],
+    why: [
+      "Observation is for a coin or for a battery that has already passed beyond the esophagus.",
+      "The object is stuck in the esophagus; laxatives do not move it.",
+      "Bronchoscopy is for an object in the airway; this one is in the esophagus.",
+      "A battery lodged in the esophagus causes electrical and chemical injury within hours.",
+    ],
+    steps: [
+      "A double-ring outline on x-ray means a button battery.",
+      "A button battery in the esophagus is high risk even without symptoms.",
+      "It needs immediate endoscopic removal.",
+    ],
+    reason: "The notes list a button battery in the esophagus as a high-risk foreign body because of electrical and chemical injury, so immediate endoscopic removal is needed even in an asymptomatic child. This contrasts with a coin, where an asymptomatic child may be observed. It also contrasts with a battery that has already reached the stomach, which usually passes and can be observed for 24 to 48 hours.",
+    clue: "A double-ring object in the esophagus in a child who looks completely well.",
+    trap: "Watching and waiting because the child has no symptoms.",
+    take: "Button battery in the esophagus: remove it endoscopically now.",
+  },
+  {
+    c: "fpiap", topic: "Food protein-induced proctocolitis", page: 552,
+    stem: "A 5-week-old girl who is exclusively breastfed has had streaks of blood and mucus in otherwise normal stools for 4 days. She feeds well, is gaining weight along her centile and has no vomiting or fever. Her mother has eczema and asthma. The baby has mild eczema on her cheeks. Abdominal examination is normal, and there is no anal fissure. Hemoglobin and platelets are normal.\nWeight: 4.3 kg (birth weight 3.2 kg). Stool: blood-streaked, otherwise soft and yellow.",
+    options: ["Remove dairy and soy from the mother's diet","Stop breastfeeding and start standard formula","Technetium-99m pertechnetate scan","Stool culture and empirical antibiotics","Flexible sigmoidoscopy now"],
+    why: [
+      "Breastfeeding continues; hypoallergenic formula is for infants who are already formula-fed.",
+      "A Meckel diverticulum is very rare under 6 months, and she is thriving with streaks of blood only.",
+      "She is well and afebrile, and the picture is allergic, not infectious.",
+      "Sigmoidoscopy is considered only if the bleeding does not settle after the trigger is removed.",
+    ],
+    steps: [
+      "A well-appearing infant under 6 months with blood-streaked stools and a normal examination.",
+      "Family history of atopy and eczema suggest food protein-induced allergic proctocolitis.",
+      "In a breastfed infant, remove dairy and soy from the mother's diet and continue breastfeeding.",
+    ],
+    reason: "Food protein-induced allergic proctocolitis presents at 2 to 8 weeks with painless blood-streaked stools in a well, thriving infant, often with eczema and a family history of allergy. In the notes' management, breastfed infants continue breastfeeding while dairy and soy are removed from the mother's diet. Formula-fed infants switch to a hydrolyzed formula. The offending protein is reintroduced around age 1.",
+    clue: "Painless streaks of blood in a thriving, breastfed infant with eczema.",
+    trap: "Stopping breastfeeding or searching for a Meckel diverticulum.",
+    take: "Blood-streaked stools in a well breastfed infant: remove dairy and soy from the mother's diet.",
   },
 ];

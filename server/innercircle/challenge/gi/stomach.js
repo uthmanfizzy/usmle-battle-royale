@@ -4,30 +4,9 @@
 
 module.exports = [
   {
-    c: 'zes', topic: 'Zollinger-Ellison syndrome', page: 479,
-    stem: "A 44-year-old woman has had three duodenal ulcers in 2 years, and endoscopy now also shows an ulcer in the proximal jejunum. She has had watery diarrhea for 6 months that improves when she takes omeprazole. She takes no NSAIDs, and biopsies were negative for H pylori. Her PPI was replaced by an H2 blocker for 1 week under supervision.\nFasting gastrin: 410 pg/mL (normal under 100). Gastric pH: 1.4. Calcium: 9.4 mg/dL.",
-    options: ["Secretin stimulation test", "CT of the abdomen to localize the tumor", "Somatostatin receptor PET scan", "Distal pancreatectomy", "Repeat H pylori testing with a urea breath test"],
-    why: [
-      "Imaging localizes a gastrinoma only after the diagnosis is made biochemically.",
-      "Somatostatin receptor imaging is the most sensitive way to localize a gastrinoma, but again only after the diagnosis is confirmed.",
-      "Surgery is planned once a gastrinoma is confirmed and localized; most are in the duodenum or pancreatic head, not the tail.",
-      "Biopsies were already negative, and H pylori does not explain jejunal ulcers with diarrhea.",
-    ],
-    steps: [
-      "Multiple ulcers, an ulcer beyond the duodenum, and diarrhea that improves on a PPI = suspect gastrinoma.",
-      "Gastrin is only meaningful with an acidic stomach: pH 1.4 confirms acid.",
-      "Gastrin over 1000 with pH under 2 is diagnostic; between 100 and 1000 is equivocal.",
-      "Equivocal: secretin test (gastrin rises paradoxically in gastrinoma), then localize.",
-    ],
-    reason: "Refractory or multiple peptic ulcers, an ulcer beyond the duodenal bulb, and diarrhea point to Zollinger-Ellison syndrome. A raised gastrin is only meaningful when the stomach is acidic, which pH 1.4 confirms. A gastrin over 1000 pg/mL would be diagnostic. At 410 pg/mL the result is equivocal, so a secretin stimulation test is next: gastrin rises in gastrinoma but not in other causes.",
-    clue: "Gastrin raised but under 1000 pg/mL with an acidic gastric pH.",
-    trap: "Imaging before the diagnosis is secured biochemically.",
-    take: "Gastrin 100-1000 with gastric pH under 2: secretin stimulation test before localizing.",
-  },
-  {
-    c: 'goo-alkalosis', topic: 'Gastric outlet obstruction', page: 484,
+    c: "goo-alkalosis", topic: "Gastric outlet obstruction", page: 484,
     stem: "A 63-year-old man has 10 days of vomiting large amounts of undigested food several hours after eating. He has a long history of peptic ulcer disease treated intermittently. He appears dry. Pulse is 108/min and blood pressure 102/64 mm Hg. A splashing sound is heard over the upper abdomen when he is rocked.\nNa: 131 mEq/L. K: 2.8 mEq/L. Cl: 82 mEq/L. HCO3: 37 mEq/L. Creatinine: 1.6 mg/dL. Urine chloride: 8 mEq/L.",
-    options: ["IV saline with KCl and an NG tube", "Urgent upper endoscopy with balloon dilation", "Gastrojejunostomy", "IV metoclopramide", "IV acetazolamide"],
+    options: ["IV saline with KCl and an NG tube","Urgent upper endoscopy with balloon dilation","Gastrojejunostomy","IV metoclopramide","IV acetazolamide"],
     why: [
       "Endoscopy will be needed to find the cause and possibly dilate, but only after volume and electrolytes are corrected.",
       "Surgery is for obstruction that does not respond to dilation or is caused by cancer; he is not fit for it now.",
@@ -46,9 +25,9 @@ module.exports = [
     take: "Gastric outlet obstruction: correct volume, chloride and potassium with saline + KCl first, NG tube, then endoscopy.",
   },
   {
-    c: 'hp-test-of-cure', topic: 'H pylori', page: 479,
+    c: "hp-test-of-cure", topic: "H pylori", page: 479,
     stem: "A 46-year-old woman with a duodenal ulcer was treated for H pylori with bismuth quadruple therapy for 14 days. Because of ongoing heartburn, she has continued omeprazole 40 mg daily since finishing the antibiotics. Five weeks after treatment, a stool antigen test is negative. She asks whether she can be told she is cured. She has no alarm symptoms. Her heartburn is well controlled, and she would prefer to stop the omeprazole if possible.",
-    options: ["Stop omeprazole for 2 weeks, then retest", "Confirm eradication and stop follow-up", "Give a second course with different antibiotics", "Serum H pylori antibody test", "Upper endoscopy with biopsy culture"],
+    options: ["Stop omeprazole for 2 weeks, then retest","Confirm eradication and stop follow-up","Give a second course with different antibiotics","Serum H pylori antibody test","Upper endoscopy with biopsy culture"],
     why: [
       "A negative test on a PPI may be a false negative, so eradication cannot be declared yet.",
       "There is no evidence of treatment failure; retreating without a valid positive test is unjustified.",
@@ -65,11 +44,12 @@ module.exports = [
     clue: "The negative test was done while she was still taking a PPI.",
     trap: "Accepting a negative result obtained on a PPI as proof of cure.",
     take: "H pylori test of cure: 4 weeks after antibiotics and 2 weeks off PPI; serology cannot confirm cure.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
   },
   {
-    c: 'gastroparesis', topic: 'Gastroparesis', page: 484,
+    c: "gastroparesis", topic: "Gastroparesis", page: 484,
     stem: "A 38-year-old woman with type 1 diabetes for 22 years has 6 months of early satiety, bloating and nausea, with vomiting of food eaten the day before. Her HbA1c is 9.6%. She has peripheral neuropathy and retinopathy. She takes insulin only and has had several episodes of hypoglycemia after meals. Upper endoscopy is normal with no obstruction. A 4-hour solid-meal gastric emptying study shows 32% retention at 4 hours (normal under 10%).",
-    options: ["Diet changes, glucose control and metoclopramide", "Long-term oral erythromycin as maintenance therapy", "Endoscopic botulinum toxin injection into the pylorus", "Gastric electrical stimulator", "Laparoscopic pyloroplasty"],
+    options: ["Diet changes, glucose control and metoclopramide","Long-term oral erythromycin as maintenance therapy","Endoscopic botulinum toxin injection into the pylorus","Gastric electrical stimulator","Laparoscopic pyloroplasty"],
     why: [
       "Erythromycin works short term, but tolerance develops within weeks; it is used for flares, not as maintenance.",
       "Pyloric botox has not shown benefit over placebo in trials; it is not first-line.",
@@ -88,9 +68,9 @@ module.exports = [
     take: "Gastroparesis: diet and glucose control, then metoclopramide; erythromycin only short term.",
   },
   {
-    c: 'stress-ulcer', topic: 'Stress ulcer prophylaxis', page: 477,
+    c: "stress-ulcer", topic: "Stress ulcer prophylaxis", page: 477,
     stem: "A 58-year-old man is in the intensive care unit on day 3 of mechanical ventilation for severe community-acquired pneumonia with septic shock. He is on norepinephrine. He is not yet receiving enteral feeds. He has no history of peptic ulcer disease.\nPlatelets: 46,000/mm3. INR: 1.9. Hemoglobin: 10.8 g/dL, stable. Creatinine: 1.4 mg/dL.\nThe team is reviewing his medications.",
-    options: ["Start an IV proton pump inhibitor", "No prophylaxis because he has never had an ulcer", "Sucralfate only once he starts eating", "Start oral misoprostol", "Check H pylori serology and treat only if positive"],
+    options: ["Start an IV proton pump inhibitor","No prophylaxis because he has never had an ulcer","Sucralfate only once he starts eating","Start oral misoprostol","Check H pylori serology and treat only if positive"],
     why: [
       "Stress ulcers result from mucosal ischemia in critical illness, not from prior ulcer disease; his risk factors are clear.",
       "Sucralfate needs an enteral route and is less effective; prophylaxis is needed now.",
@@ -107,5 +87,47 @@ module.exports = [
     clue: "Mechanical ventilation over 48 hours plus coagulopathy.",
     trap: "Thinking no ulcer history means no risk: stress ulcers come from critical illness itself.",
     take: "Stress ulcer prophylaxis: ventilation over 48 h, coagulopathy, shock, burns, head injury; stop when risk resolves.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
+  },
+  {
+    c: "perforated-ulcer", topic: "Peptic ulcer disease", page: 479,
+    stem: "A 66-year-old man takes naproxen daily for knee osteoarthritis. Two hours ago he had sudden, severe epigastric pain that spread across his whole abdomen. He is lying very still and does not want to move. Temperature is 38.1 C, pulse 118/min and blood pressure 108/70 mm Hg. The abdomen is rigid with guarding and rebound in all quadrants, and bowel sounds are absent. IV access has been placed and fluids started.",
+    options: ["Upright chest x-ray","Serum lipase","Urgent upper endoscopy","IV PPI and repeat examination in 6 hours","H pylori stool antigen"],
+    why: [
+      "Pancreatitis is in the differential, but free air has to be looked for first because perforation needs surgery now.",
+      "Insufflating air during endoscopy can enlarge a perforation; it is not the first test with peritonitis.",
+      "Observation delays the diagnosis of a perforation that needs an operation.",
+      "H pylori status matters later for preventing ulcer recurrence, not for the emergency.",
+    ],
+    steps: [
+      "Sudden severe pain with a rigid abdomen and fever means peritonitis.",
+      "With NSAID use, a perforated peptic ulcer is the leading cause.",
+      "An upright chest x-ray showing air under the diaphragm confirms it quickly.",
+      "Get it before lipase and lactate, because a perforation needs immediate surgery.",
+    ],
+    reason: "Peptic ulcer perforation causes acute, severe pain, a systemic inflammatory response and peritonitis, as here. A patient with peritonitis lies still to avoid moving the peritoneum. The notes say an upright chest x-ray showing free air (pneumoperitoneum) identifies perforation and should be done before tests such as lipase, because perforation needs immediate surgery.",
+    clue: "Sudden pain that becomes generalized, with a rigid abdomen, in a man taking daily NSAIDs.",
+    trap: "Ordering lipase first and treating it as pancreatitis.",
+    take: "Suspected viscus perforation: upright chest x-ray for free air first.",
+  },
+  {
+    c: "hp-regimen", topic: "H pylori treatment", page: 479,
+    stem: "A 49-year-old woman has a duodenal ulcer on endoscopy, and antral biopsies show H pylori. She developed hives and lip swelling after amoxicillin as a child. Last winter she took a 5-day course of azithromycin for bronchitis. She has not taken metronidazole before. She is not pregnant and has normal kidney and liver function. She asks which antibiotics she will need.\nVital signs are normal. Hemoglobin: 13.1 g/dL. Creatinine: 0.8 mg/dL.",
+    options: ["PPI, bismuth, tetracycline and metronidazole","PPI, clarithromycin and amoxicillin","PPI, clarithromycin and metronidazole","PPI alone for 8 weeks","H pylori serology before choosing any antibiotics"],
+    why: [
+      "She has a true penicillin allergy, so amoxicillin cannot be used.",
+      "Prior macrolide exposure predicts clarithromycin resistance, so any clarithromycin-based triple therapy is a poor choice.",
+      "Healing the ulcer without eradicating H pylori leaves a high risk of the ulcer coming back.",
+      "Biopsy already shows active infection, and serology cannot tell active from past infection.",
+    ],
+    steps: [
+      "Ask first about prior macrolide exposure for any reason.",
+      "Azithromycin last winter counts, so clarithromycin-based triple therapy is avoided.",
+      "Bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole) is the choice.",
+    ],
+    reason: "In the notes' H pylori algorithm, the first question is whether there is any prior macrolide exposure, for any reason. Her azithromycin course counts, so clarithromycin-based triple therapy is avoided. Bismuth quadruple therapy (a PPI, bismuth, tetracycline and metronidazole) is used instead. It also avoids amoxicillin, which matters because of her penicillin allergy.",
+    clue: "Azithromycin taken for an unrelated infection last winter.",
+    trap: "Choosing clarithromycin triple therapy because the macrolide was given for something unrelated.",
+    take: "Any prior macrolide exposure: bismuth quadruple therapy for H pylori.",
   },
 ];
