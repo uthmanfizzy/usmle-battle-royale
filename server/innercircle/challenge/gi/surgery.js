@@ -65,6 +65,7 @@ module.exports = [
     clue: "Hematemesis with shock in a patient with cirrhosis.",
     trap: "Transfusing to a normal hemoglobin or correcting the INR with plasma.",
     take: "Variceal bleed: restrictive transfusion (Hb 7-8), octreotide, ceftriaxone, band ligation within 12 h.",
+    verify: "Some numbers or criteria in this question go beyond the Inner Circle notes; check them against a current guideline.",
   },
   {
     c: "internal-hernia", topic: "Gastric bypass complications", page: 570,

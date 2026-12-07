@@ -47,6 +47,20 @@ const SYSTEMS = [
       sec('Surgery, Trauma & GI Bleeding', 'gi/surgery'),
     ],
   },
+  {
+    id: 'endo', name: 'Endocrinology', icon: '🦋', pages: [276, 319],
+    sections: [
+      sec('Pituitary', 'endo/pituitary'),
+      sec('Thyroid', 'endo/thyroid'),
+      sec('Parathyroid', 'endo/parathyroid'),
+      sec('Adrenal', 'endo/adrenal'),
+      sec('Pancreas & Diabetes', 'endo/diabetes'),
+      sec('Endocrine Tumors', 'endo/tumors'),
+      sec('Endocrine Drugs', 'endo/drugs'),
+      sec('Miscellaneous', 'endo/misc'),
+      sec('Pediatric Endocrine', 'endo/peds'),
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'challenge', prefix: 'icch', systems: SYSTEMS });

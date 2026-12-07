@@ -1,0 +1,126 @@
+'use strict';
+
+// Inner Circle · Challenge · Endocrine · Adrenal (notes pp. 293-297).
+
+module.exports = [
+  {
+    c: "conn-thiazide", topic: "Primary hyperaldosteronism", page: 293,
+    stem: "A 34-year-old man was found to have a blood pressure of 162/98 mm Hg at a work health check. He was started on low-dose hydrochlorothiazide. Two weeks later he has severe muscle cramps and weakness in his legs. He has no edema. He does not use licorice or decongestants.\nNa: 145 mEq/L. K: 2.6 mEq/L. HCO3: 33 mEq/L. Creatinine: 0.9 mg/dL. Glucose: normal.\nPulse: 84/min. Repeat blood pressure: 158/96 mm Hg.",
+    options: ["Plasma aldosterone and renin activity","Renal artery duplex ultrasound","CT of the adrenal glands","24-hour urine metanephrines","Overnight dexamethasone suppression test"],
+    why: [
+      "Renovascular disease raises renin too, which the aldosterone/renin ratio will show first.",
+      "Adrenal imaging comes after the biochemical diagnosis of primary hyperaldosteronism.",
+      "Pheochromocytoma causes episodic symptoms and does not explain marked hypokalemia from a small thiazide dose.",
+      "Cushing syndrome is not suggested; he has no features of cortisol excess.",
+    ],
+    steps: [
+      "Young-onset hypertension with severe hypokalemia after a low-dose thiazide.",
+      "Metabolic alkalosis and mild hypernatremia fit aldosterone excess.",
+      "Screen with plasma aldosterone and renin activity; imaging comes later.",
+    ],
+    reason: "Hypertension with hypokalemia is evaluated by measuring plasma renin activity and plasma aldosterone concentration. The notes give this exact case: a young hypertensive patient who develops severe weakness and cramps after a low-dose thiazide has primary hyperaldosteronism. In mild disease the electrolyte changes may only appear once a thiazide is started. Metabolic alkalosis and mild hypernatremia are also seen.",
+    clue: "Profound hypokalemia and alkalosis after only a small dose of thiazide.",
+    trap: "Blaming the thiazide alone and simply replacing potassium.",
+    take: "Hypertension with hypokalemia: plasma aldosterone and renin activity first.",
+  },
+  {
+    c: "conn-bilateral", topic: "Primary hyperaldosteronism", page: 293,
+    stem: "A 51-year-old woman has hypertension that is not controlled on three drugs, and hypokalemia. Her plasma aldosterone/renin ratio is 46 with an aldosterone of 24 ng/dL, and aldosterone did not suppress after an oral salt load. Adrenal CT shows both adrenal glands are mildly and evenly thickened with no nodule. Adrenal venous sampling shows no difference in aldosterone between the two sides.\nK: 3.1 mEq/L. Creatinine: 0.8 mg/dL.",
+    options: ["Spironolactone","Left adrenalectomy","Bilateral adrenalectomy","Dexamethasone","Add hydrochlorothiazide"],
+    why: [
+      "One-sided surgery is for a unilateral adenoma, which sampling did not show.",
+      "Removing both adrenals would cause lifelong adrenal insufficiency, and medical treatment works here.",
+      "Glucocorticoids are not the treatment for bilateral adrenal hyperplasia.",
+      "A thiazide will worsen her hypokalemia.",
+    ],
+    steps: [
+      "A high aldosterone/renin ratio that does not suppress with salt confirms primary hyperaldosteronism.",
+      "CT and adrenal venous sampling show bilateral disease, not a unilateral adenoma.",
+      "Bilateral adrenal hyperplasia is treated with a mineralocorticoid receptor antagonist.",
+    ],
+    reason: "Primary hyperaldosteronism is confirmed by a high aldosterone with low renin (ratio over 20) and failure to suppress aldosterone with a saline load. CT and, if needed, adrenal venous sampling separate the causes. A unilateral adenoma shows a large difference between sides, while bilateral hyperplasia shows none. The notes treat bilateral hyperplasia with a mineralocorticoid receptor antagonist such as spironolactone, and a unilateral adenoma with resection.",
+    clue: "Evenly thickened adrenals and no difference between sides on venous sampling.",
+    trap: "Operating on one adrenal without proof of a one-sided source.",
+    take: "Bilateral adrenal hyperplasia: spironolactone; unilateral adenoma: surgery.",
+  },
+  {
+    c: "cushing-screen", topic: "Cushing syndrome", page: 295,
+    stem: "A 39-year-old woman has gained 14 kg over a year, mostly around her abdomen, and has new hypertension. She has wide purple stretch marks on her abdomen, easy bruising and difficulty climbing stairs. Her face has become round. She takes no steroid tablets, inhalers, creams or injections. Her periods have become irregular.\nGlucose (fasting): 132 mg/dL. K: 3.6 mEq/L.",
+    options: ["Late-night salivary cortisol","Morning serum cortisol","Plasma ACTH level","CT of the adrenal glands","MRI of the pituitary"],
+    why: [
+      "A morning cortisol is used to look for adrenal insufficiency, not excess.",
+      "ACTH is measured after cortisol excess is confirmed, to find the source.",
+      "Imaging comes only after the biochemical diagnosis is made.",
+      "Imaging comes only after the biochemical diagnosis is made and the source is shown to be ACTH-dependent.",
+    ],
+    steps: [
+      "Central obesity, wide purple striae, bruising, proximal weakness and new glucose intolerance suggest Cushing syndrome.",
+      "She has no exogenous steroid exposure.",
+      "Screen with late-night salivary cortisol, 24-hour urinary cortisol or a low-dose dexamethasone test.",
+    ],
+    reason: "Her features match the notes' list for Cushing syndrome. The diagnosis is made with a 24-hour urinary cortisol, a late-night salivary cortisol or a low-dose dexamethasone suppression test. The notes contrast this with the morning cortisol used for adrenal insufficiency. Only after cortisol excess is confirmed is ACTH measured and imaging chosen.",
+    clue: "Wide purple striae, proximal weakness and new hyperglycemia with no steroid use.",
+    trap: "Imaging the pituitary or adrenals before proving cortisol excess.",
+    take: "Suspected Cushing syndrome: confirm cortisol excess first (salivary, urinary or dexamethasone test).",
+  },
+  {
+    c: "pai-cosyntropin", topic: "Adrenal insufficiency", page: 296,
+    stem: "A 41-year-old man from the Philippines finished treatment for pulmonary tuberculosis a year ago. He now has 3 months of fatigue, weight loss, nausea, salt craving and dizziness when he stands. His skin and gums have darkened. Blood pressure is 96/60 mm Hg lying and 80/50 mm Hg standing.\nNa: 128 mEq/L. K: 5.8 mEq/L. Glucose: 64 mg/dL. Eosinophils: 8%. Random cortisol: 4 mcg/dL.",
+    options: ["Cosyntropin stimulation test","CT of the adrenal glands","MRI of the pituitary","24-hour urinary cortisol","Plasma aldosterone and renin activity only"],
+    why: [
+      "Imaging looks for a cause, but the adrenal failure has to be confirmed first.",
+      "Hyperpigmentation and hyperkalemia point to a primary adrenal problem, not a pituitary one.",
+      "Urinary cortisol is a test for cortisol excess.",
+      "Aldosterone and renin alone do not confirm cortisol deficiency.",
+    ],
+    steps: [
+      "Hyponatremia, hyperkalemia, eosinophilia, hypoglycemia and hyperpigmentation after tuberculosis suggest primary adrenal insufficiency.",
+      "The cosyntropin (ACTH stimulation) test is the most specific test of adrenal function.",
+      "Measure ACTH at the same time: a high ACTH with no cortisol rise means primary disease.",
+    ],
+    reason: "Tuberculosis is the most common cause of primary adrenal insufficiency worldwide, and he has its typical features. The notes call the cosyntropin (ACTH stimulation) test the most specific test of adrenal function. Because the ACTH assay takes days, the stimulation test is done at the same time. A low basal cortisol with high ACTH and minimal response to cosyntropin means primary adrenal insufficiency.",
+    clue: "Hyperpigmentation with hyperkalemia and eosinophilia after tuberculosis.",
+    trap: "Relying on a single random cortisol, or imaging before confirming the diagnosis.",
+    take: "Suspected adrenal insufficiency: cosyntropin test with cortisol and ACTH.",
+  },
+  {
+    c: "adrenal-crisis", topic: "Adrenal crisis", page: 297,
+    stem: "A 56-year-old woman with Addison disease takes hydrocortisone and fludrocortisone. She has had vomiting and diarrhea for 2 days and could not keep her tablets down. She is drowsy. Temperature is 38.2 C, pulse 124/min and blood pressure 74/40 mm Hg. Two liters of saline have been given, and her blood pressure is unchanged.\nNa: 126 mEq/L. K: 5.9 mEq/L. Glucose: 49 mg/dL.",
+    options: ["IV hydrocortisone","Start norepinephrine and wait for cultures","Cosyntropin stimulation test first","Restart her usual oral doses","IV fludrocortisone"],
+    why: [
+      "Vasopressors will not work well until the missing cortisol is replaced.",
+      "Her diagnosis is known; testing would only delay life-saving treatment.",
+      "She cannot keep tablets down, and she needs stress doses intravenously.",
+      "Fludrocortisone is not given intravenously, and the glucocorticoid is the priority.",
+    ],
+    steps: [
+      "A known adrenal insufficiency patient with an acute illness and missed doses.",
+      "Hypotension that does not respond to fluids, with hypoglycemia, is adrenal crisis.",
+      "Give IV hydrocortisone with rapid fluid replacement and dextrose.",
+    ],
+    reason: "In patients with chronic adrenal insufficiency, an acute stressor such as illness, surgery or trauma can trigger adrenal crisis. It presents with hypoglycemia and severe hypotension that often does not respond to the first fluid boluses. The notes give hydrocortisone (or dexamethasone) with rapid intravenous volume replacement as treatment.",
+    clue: "Shock that does not respond to fluids, with hypoglycemia, in a patient with Addison disease who missed doses.",
+    trap: "Adding vasopressors without replacing cortisol.",
+    take: "Adrenal crisis: IV hydrocortisone and rapid fluids, without waiting for tests.",
+  },
+  {
+    c: "etomidate", topic: "Adrenal insufficiency", page: 296,
+    stem: "An 81-year-old man in the intensive care unit was intubated yesterday for pneumonia with respiratory failure. A single anesthetic induction agent was used. Since then his blood pressure has been low despite fluids and antibiotics, and he needs rising doses of norepinephrine. Cultures are pending. He has no history of steroid use.\nNa: 131 mEq/L. Glucose: 66 mg/dL. Eosinophils: 7%. Random cortisol: 5 mcg/dL.",
+    options: ["Etomidate given at intubation","Bilateral adrenal hemorrhage","Pituitary apoplexy","Abrupt withdrawal of long-term steroids","Tuberculous adrenalitis"],
+    why: [
+      "Hemorrhage is possible in sepsis but is not the specific, well-known effect of the induction agent used here.",
+      "Apoplexy presents with sudden headache and visual loss.",
+      "He has never taken steroids.",
+      "Tuberculous adrenalitis develops over months, not overnight after intubation.",
+    ],
+    steps: [
+      "Critically ill, elderly, and newly hypotensive after intubation.",
+      "Low cortisol, hypoglycemia and eosinophilia suggest adrenal insufficiency.",
+      "Etomidate blocks 11-beta-hydroxylase and causes adrenal insufficiency, especially in elderly and critically ill patients.",
+    ],
+    reason: "The notes name etomidate as the anesthetic linked to adrenal insufficiency, especially in elderly and critically ill patients, because it inhibits 11-beta-hydroxylase. He became hypotensive after intubation despite fluids, with a low cortisol, hypoglycemia and eosinophilia. Eosinophilia is a recognized nonspecific clue, since cortisol normally moves eosinophils from blood into tissues.",
+    clue: "Shock that worsened after intubation, with a low cortisol and eosinophilia.",
+    trap: "Putting all of the hypotension down to sepsis.",
+    take: "Hypotension after etomidate induction: think of adrenal insufficiency from 11-beta-hydroxylase inhibition.",
+  },
+];
