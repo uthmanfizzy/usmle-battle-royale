@@ -8,14 +8,23 @@
  * stays written once, in the Concise bank.
  */
 import IMMUNO from './immuno.js';
+import IMMUNO_NOTES_1 from './immunoNotes.js';
+import IMMUNO_NOTES_2 from './immunoNotes2.js';
 import { UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno.js';
 import REPRO from './repro.js';
+import REPRO_NOTES_1 from './reproNotes.js';
+import REPRO_NOTES_2 from './reproNotes2.js';
+import REPRO_NOTES_3 from './reproNotes3.js';
 import REPRO_HY_1 from './reproHy1.js';
 import REPRO_HY_2 from './reproHy2.js';
 import GASTRO_HY_1 from './gastroHy1.js';
 import GASTRO_HY_2 from './gastroHy2.js';
 import GASTRO_HY_3 from './gastroHy3.js';
 import GASTRO_HY_4 from './gastroHy4.js';
+import GASTRO_NOTES_1 from './gastroNotes1.js';
+import GASTRO_NOTES_2 from './gastroNotes2.js';
+import GASTRO_NOTES_3 from './gastroNotes3.js';
+import GASTRO_NOTES_4 from './gastroNotes4.js';
 import { UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
 import GASTRO, { GASTRO_CHAPTERS } from './gastro.js';
 import HEMONC from './hemonc.js';
@@ -26,11 +35,11 @@ import HEMONC_MORE_4 from './hemoncMore4.js';
 import { UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc.js';
 
 export const RAPID_SYSTEMS = [
-  { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS },
-  { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 } },
+  { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS, notes: { ...IMMUNO_NOTES_1, ...IMMUNO_NOTES_2 } },
+  { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 }, notes: { ...REPRO_NOTES_1, ...REPRO_NOTES_2, ...REPRO_NOTES_3 } },
   { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', items: HEMONC, byId: UWC_HEMONC_BY_ID, chapters: UWC_HEMONC_CHAPTERS, more: { ...HEMONC_MORE_1, ...HEMONC_MORE_2, ...HEMONC_MORE_3, ...HEMONC_MORE_4 } },
   // Standalone: items carry their own chapter and takeaway (no Concise bank).
-  { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, hy: { ...GASTRO_HY_1, ...GASTRO_HY_2, ...GASTRO_HY_3, ...GASTRO_HY_4 }, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
+  { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, hy: { ...GASTRO_HY_1, ...GASTRO_HY_2, ...GASTRO_HY_3, ...GASTRO_HY_4 }, notes: { ...GASTRO_NOTES_1, ...GASTRO_NOTES_2, ...GASTRO_NOTES_3, ...GASTRO_NOTES_4 }, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
 ];
 
 /** A Concise case's own answer text, or null for a table case (cols). */
@@ -56,7 +65,8 @@ export function rapidItems(systemId) {
       q: r.q,
       a: r.a,
       choices: [r.a, ...r.n],
-      why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
+      why: Object.fromEntries(r.n.map(o => [o, sys.notes?.[r.id]?.[o]?.[0] || r.w?.[o] || null])),
+      when: Object.fromEntries(r.n.map(o => [o, sys.notes?.[r.id]?.[o]?.[1] || null])),
       k: r.k,
       x: r.x || '',
       hy: sys.hy?.[r.id] || r.hy || [],
@@ -68,9 +78,11 @@ export function rapidItems(systemId) {
     const wrong = c.wrong || {};
     const n = r.n || Object.keys(wrong).slice(0, 3);
     // A why-not note for a distractor when the Concise case has one by that name.
+    // `more` (Hem/Onc) and `notes` (the rest) add [why, when] per distractor; an empty why keeps the Concise note.
     const more = sys.more?.[r.from] || {};
-    const why = Object.fromEntries(n.map(o => [o, more.n?.[o]?.[0] || wrong[o] || null]));
-    const when = Object.fromEntries(n.map(o => [o, more.n?.[o]?.[1] || null]));
+    const note = (o) => more.n?.[o] || sys.notes?.[r.from]?.[o] || [];
+    const why = Object.fromEntries(n.map(o => [o, note(o)[0] || wrong[o] || null]));
+    const when = Object.fromEntries(n.map(o => [o, note(o)[1] || null]));
     return {
       id: `mwr_${String(r.from).replace(/^uwc_/, '')}`,
       from: r.from,
