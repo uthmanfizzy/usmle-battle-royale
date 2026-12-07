@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Anorectal, Peritoneum & Hernia (notes pp. 527-535).
+
+module.exports = [
+  {
+    c: 'lateral-fissure', topic: 'Anal fissure', page: 528,
+    stem: "A 24-year-old man has 2 months of sharp pain during bowel movements with bright red blood on the toilet paper. He also reports 4 months of intermittent loose stools, crampy right lower quadrant pain and a 5 kg weight loss. On examination, there is a fissure at the 3 o'clock position (lateral), with a skin tag next to it. There is no abscess.\nHemoglobin: 11.8 g/dL. CRP: 34 mg/L. Platelets: 460,000/mm3.",
+    options: ["Colonoscopy with intubation of the terminal ileum", "Lateral internal sphincterotomy", "Topical nifedipine and fiber", "Botulinum toxin injection into the internal sphincter", "Fistulotomy"],
+    why: [
+      "Sphincterotomy treats chronic idiopathic posterior fissures after medical therapy fails; in Crohn disease it risks incontinence and poor healing.",
+      "Topical therapy and fiber suit a typical posterior midline fissure; this one is a sign of systemic disease.",
+      "Botox is a second-line option for typical chronic fissures, not the first step here.",
+      "There is no fistula to open.",
+    ],
+    steps: [
+      "Typical fissures are posterior midline (or anterior in women after childbirth).",
+      "Lateral, multiple or painless fissures = secondary cause: Crohn disease, HIV, TB, syphilis, cancer.",
+      "His diarrhea, RLQ pain, weight loss and raised CRP point to Crohn disease.",
+      "Next: colonoscopy with ileal intubation and biopsies.",
+    ],
+    reason: "Most anal fissures are in the posterior midline. A lateral fissure suggests a secondary cause such as Crohn disease, HIV, tuberculosis, syphilis or cancer. With chronic loose stools, right lower quadrant pain, weight loss, anemia and a raised CRP, Crohn disease is the likely cause, so colonoscopy with ileal intubation and biopsies is next.",
+    clue: "A lateral fissure with systemic features of inflammatory bowel disease.",
+    trap: "Treating it as a routine fissure because of its typical symptoms, ignoring its position.",
+    take: "Anal fissure off the midline: look for Crohn disease, HIV, TB, syphilis or cancer.",
+  },
+  {
+    c: 'fournier', topic: 'Anorectal abscess', page: 530,
+    stem: "A 61-year-old man with poorly controlled type 2 diabetes has 3 days of perianal pain that has spread to his scrotum. Today he feels very unwell. Temperature is 39.3 C, pulse 124/min and blood pressure 92/56 mm Hg. The perineum and scrotum are swollen, red and dusky in places, with crepitus. The pain is far worse than the skin changes suggest.\nWBC: 26,000/mm3. Sodium: 129 mEq/L. Glucose: 412 mg/dL. Creatinine: 2.0 mg/dL. CRP: 280 mg/L.",
+    options: ["Emergency surgical debridement and IV antibiotics", "Incision and drainage at the bedside and oral antibiotics", "CT of the pelvis before deciding on surgery", "IV antibiotics alone and reassess in 24 hours", "Hyperbaric oxygen as the main treatment"],
+    why: [
+      "Bedside drainage is for a simple perianal abscess; this is spreading necrotizing infection.",
+      "Imaging can show gas but must not delay surgery when the diagnosis is clinically clear.",
+      "Antibiotics cannot penetrate dead tissue; delay increases mortality.",
+      "Hyperbaric oxygen is at most an adjunct; it does not replace debridement.",
+    ],
+    steps: [
+      "Perianal infection spreading to the scrotum in a diabetic = Fournier gangrene.",
+      "Crepitus, dusky skin, pain out of proportion, sepsis = necrotizing soft tissue infection.",
+      "This is a surgical emergency.",
+      "Resuscitate, broad-spectrum IV antibiotics (including anti-MRSA and anaerobic cover), and immediate debridement.",
+    ],
+    reason: "Spreading perineal and scrotal infection with crepitus, dusky skin, pain out of proportion and sepsis in a diabetic patient is Fournier gangrene, a necrotizing soft tissue infection. It is a surgical emergency: resuscitation, broad-spectrum IV antibiotics and immediate, extensive surgical debridement, usually repeated. Imaging should not delay the operation.",
+    clue: "Crepitus and pain out of proportion spreading from the perianal area to the scrotum.",
+    trap: "Treating it as a simple perianal abscess, or waiting for imaging.",
+    take: "Fournier gangrene: resuscitate, broad IV antibiotics and emergency debridement; imaging must not delay surgery.",
+  },
+  {
+    c: 'secondary-peritonitis', topic: 'Secondary peritonitis', page: 533,
+    stem: "A 59-year-old man with alcohol-related cirrhosis and ascites has 2 days of abdominal pain and fever. Temperature is 38.6 C. The abdomen is distended and diffusely tender, more on the left. He had a colonoscopy with polypectomy 3 days ago. He takes propranolol and spironolactone.\nAscitic fluid: neutrophils 6,200/mm3, total protein 2.4 g/dL, glucose 22 mg/dL, LDH 640 U/L (serum upper limit 250). Gram stain: many gram-negative rods, gram-positive cocci and yeast.",
+    options: ["CT of the abdomen to look for a perforation", "IV cefotaxime alone and repeat paracentesis in 48 hours", "IV cefotaxime plus IV albumin", "Long-term norfloxacin", "Large-volume paracentesis"],
+    why: [
+      "Cefotaxime alone is the treatment for spontaneous bacterial peritonitis, which is usually a single organism.",
+      "Albumin with cefotaxime is right for SBP; this fluid points to a surgical cause that antibiotics alone will not fix.",
+      "Prophylactic quinolones prevent SBP; they do not treat a perforation.",
+      "Large-volume paracentesis treats tense ascites, not infection.",
+    ],
+    steps: [
+      "Neutrophils 250 or more = peritonitis. Spontaneous or secondary?",
+      "Runyon criteria for secondary: 2 of protein over 1 g/dL, glucose under 50 mg/dL, LDH above the serum normal.",
+      "Polymicrobial Gram stain (with yeast) also points to a perforation.",
+      "CT now, broad-spectrum antibiotics (including anaerobes) and surgical review.",
+    ],
+    reason: "Ascitic neutrophils over 250 indicate peritonitis. Total protein over 1 g/dL, glucose under 50 mg/dL and LDH above the upper limit for serum suggest secondary peritonitis from a perforated viscus rather than spontaneous bacterial peritonitis. A polymicrobial Gram stain makes it more likely. CT is needed urgently to find the perforation, with broad-spectrum antibiotics and a surgical consultation.",
+    clue: "Ascitic glucose under 50, high LDH and protein over 1, with many organisms on Gram stain.",
+    trap: "Treating every infected ascites as SBP: secondary peritonitis needs surgery.",
+    take: "Ascitic protein over 1, glucose under 50, high LDH or polymicrobial: secondary peritonitis, CT and surgery.",
+  },
+  {
+    c: 'femoral-hernia', topic: 'Hernia', page: 534,
+    stem: "A 74-year-old woman notices a small painless lump in her right groin when she stands, present for 2 months. She has no nausea, vomiting or change in bowel habit. On examination there is a 2 cm soft, reducible swelling below and lateral to the pubic tubercle, below the inguinal ligament. It is not tender, and the overlying skin is normal. She is otherwise well and active, with controlled hypertension.",
+    options: ["Elective femoral hernia repair", "Watchful waiting with review in 6 months", "Truss and observation", "Emergency surgery today", "Ultrasound-guided aspiration"],
+    why: [
+      "Watchful waiting is acceptable for minimally symptomatic inguinal hernias in men, not femoral hernias, which strangulate often.",
+      "A truss does not prevent strangulation and is not recommended.",
+      "There are no signs of incarceration or strangulation, so the operation can be planned rather than done today.",
+      "A hernia contains bowel or omentum; aspiration is dangerous.",
+    ],
+    steps: [
+      "Lump below the inguinal ligament, lateral to the pubic tubercle = femoral hernia.",
+      "More common in older women.",
+      "Narrow neck = high risk of incarceration and strangulation.",
+      "All femoral hernias should be repaired, electively if reducible, urgently if not.",
+    ],
+    reason: "A groin lump below the inguinal ligament and lateral to the pubic tubercle in an older woman is a femoral hernia. Because the femoral canal is narrow, femoral hernias have a high risk of incarceration and strangulation. Unlike minimally symptomatic inguinal hernias, they should all be repaired, electively when reducible and as an emergency when incarcerated.",
+    clue: "A reducible lump below the inguinal ligament, lateral to the pubic tubercle.",
+    trap: "Applying watchful waiting, which is for small inguinal hernias, to a femoral hernia.",
+    take: "Femoral hernia: always repair (high strangulation risk), even if painless and reducible.",
+  },
+  {
+    c: 'ami-embolus', topic: 'Acute mesenteric ischemia', page: 532,
+    stem: "A 76-year-old woman with atrial fibrillation, who stopped apixaban a month ago because of nosebleeds, has sudden severe periumbilical pain that began 5 hours ago, followed by vomiting and a loose stool. On arrival she was writhing, but the abdomen was soft. Now, the abdomen is tender with guarding and rebound. Pulse is 124/min, irregular; blood pressure 102/60 mm Hg.\nWBC: 21,000/mm3. Lactate: 5.8 mmol/L.\nCT angiography: an embolus in the proximal superior mesenteric artery.",
+    options: ["Heparin and emergency laparotomy", "Catheter-directed thrombolysis", "IV heparin alone and serial lactate", "Colonoscopy", "Restart apixaban and observe"],
+    why: [
+      "Endovascular therapy is considered in selected patients without peritonitis; with peritoneal signs the bowel must be inspected.",
+      "Anticoagulation alone is insufficient once bowel infarction is suggested.",
+      "Colonoscopy is for ischemic colitis, which affects watershed colon, not an SMA embolus.",
+      "Oral anticoagulation will not save ischemic bowel.",
+    ],
+    steps: [
+      "Atrial fibrillation (off anticoagulation) + sudden pain out of proportion to exam = SMA embolism.",
+      "Now peritonitis and high lactate = probable bowel infarction.",
+      "Diagnosis: CT angiography (done).",
+      "Treat: heparin + emergency laparotomy: revascularize (embolectomy), resect dead bowel, second-look surgery.",
+    ],
+    reason: "Sudden severe pain out of proportion to the examination in a patient with atrial fibrillation is acute mesenteric ischemia from an embolus. CT angiography confirms an SMA embolus. Peritoneal signs and a high lactate suggest infarction, so after heparin she needs emergency laparotomy for embolectomy, assessment of bowel viability, resection of dead bowel and often a planned second look.",
+    clue: "An SMA embolus with new peritoneal signs and a lactate of 5.8.",
+    trap: "Choosing a less invasive option when peritonitis means the bowel must be inspected.",
+    take: "Acute mesenteric ischemia with peritonitis: heparin + laparotomy (revascularize, resect, second look).",
+  },
+];

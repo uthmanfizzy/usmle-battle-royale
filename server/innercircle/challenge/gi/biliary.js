@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Gallbladder & Bile Ducts (notes pp. 493-500).
+
+module.exports = [
+  {
+    c: 'cholangitis-ercp', topic: 'Acute cholangitis', page: 496,
+    stem: "A 74-year-old woman is brought in with 1 day of fever, rigors and right upper quadrant pain, and she is now confused. Temperature is 39.4 C, pulse 118/min and blood pressure 88/54 mm Hg, improving to 104/62 after 2 L of crystalloid. She is jaundiced and tender in the right upper quadrant. Blood cultures have been drawn and IV piperacillin-tazobactam started.\nWBC: 19,800/mm3. Bilirubin: 5.6 mg/dL. ALP: 410 U/L. Lipase: normal.\nUltrasound: gallstones; common bile duct 11 mm.",
+    options: ["Urgent ERCP with stone extraction or stenting", "Laparoscopic cholecystectomy today", "MRCP to confirm a bile duct stone", "HIDA scan", "Continue antibiotics alone and reassess in 72 hours"],
+    why: [
+      "Cholecystectomy treats the gallbladder later; it does not drain an infected, obstructed duct in a septic patient.",
+      "MRCP only images the duct; she already meets criteria and needs drainage, not more imaging.",
+      "HIDA tests for cystic duct obstruction (acute cholecystitis), not bile duct obstruction.",
+      "Severe cholangitis with shock and confusion needs drainage within 24 hours; antibiotics alone fail.",
+    ],
+    steps: [
+      "Fever + jaundice + RUQ pain (Charcot) plus hypotension and confusion (Reynolds pentad) = severe cholangitis.",
+      "Resuscitate, cultures, broad-spectrum antibiotics.",
+      "Source control = biliary drainage: ERCP (urgently when severe).",
+      "If ERCP fails or anatomy is altered: percutaneous transhepatic drainage; cholecystectomy later.",
+    ],
+    reason: "Fever, jaundice and right upper quadrant pain with hypotension and confusion is Reynolds pentad, severe acute cholangitis. Infected bile under pressure is the source, so after resuscitation and antibiotics the key step is urgent biliary drainage by ERCP. Percutaneous drainage is the alternative if ERCP fails. Cholecystectomy is done once she recovers.",
+    clue: "Charcot triad with hypotension and confusion.",
+    trap: "Ordering more imaging when the diagnosis is clear and the patient needs drainage.",
+    take: "Severe cholangitis: fluids, antibiotics, urgent ERCP; PTC if ERCP fails.",
+  },
+  {
+    c: 'gs-pancreatitis-timing', topic: 'Gallstone pancreatitis', page: 500,
+    stem: "A 47-year-old woman was admitted 3 days ago with epigastric pain radiating to the back and a lipase 12 times the upper limit of normal. Ultrasound showed gallstones and a 5 mm common bile duct. She had no organ failure. Her pain has now resolved and she is eating a low-fat diet.\nToday: Bilirubin: 0.9 mg/dL (2.3 on admission). ALT: 62 U/L (310 on admission). WBC: 8,900/mm3. Temperature: 36.8 C.",
+    options: ["Laparoscopic cholecystectomy before discharge", "Discharge and elective cholecystectomy in 6 to 8 weeks", "ERCP with sphincterotomy before discharge", "Ursodeoxycholic acid and discharge", "CT of the abdomen to look for necrosis"],
+    why: [
+      "Delaying surgery after mild gallstone pancreatitis carries a high risk of recurrence before the operation; a delay is only for severe, necrotizing pancreatitis.",
+      "ERCP is for cholangitis or persistent bile duct obstruction; her bilirubin and enzymes are normalizing.",
+      "Ursodiol dissolves stones slowly and incompletely; it does not prevent early recurrence.",
+      "CT is for diagnostic doubt or a patient who fails to improve after 48-72 hours; she is better.",
+    ],
+    steps: [
+      "Mild gallstone pancreatitis, recovered.",
+      "Recurrence risk is high (up to 1 in 3 within weeks) if the gallbladder stays.",
+      "Mild: cholecystectomy during the same admission.",
+      "Severe or necrotizing: wait until collections resolve (about 6 weeks). ERCP only for cholangitis or ongoing obstruction.",
+    ],
+    reason: "After mild gallstone pancreatitis, cholecystectomy during the same admission prevents recurrence, which is common and can be severe if surgery is delayed. ERCP is reserved for cholangitis or persistent bile duct obstruction; here her liver tests are normalizing, suggesting the stone has passed. Delayed surgery is used only after severe, necrotizing pancreatitis.",
+    clue: "Mild gallstone pancreatitis that has resolved, with falling bilirubin.",
+    trap: "Sending her home for interval surgery: early recurrence is common.",
+    take: "Mild gallstone pancreatitis: cholecystectomy in the same admission; ERCP only for cholangitis or persistent obstruction.",
+  },
+  {
+    c: 'cbd-intermediate', topic: 'Gallstone management', page: 494,
+    stem: "A 58-year-old man has had three episodes of postprandial right upper quadrant pain over 2 months, the last one 2 days ago. He is now pain-free and afebrile, and the abdomen is soft.\nBilirubin: 2.4 mg/dL. ALP: 280 U/L. ALT: 140 U/L. Lipase: normal. WBC: normal.\nUltrasound: multiple gallbladder stones without wall thickening; common bile duct 8 mm with no stone seen.",
+    options: ["MRCP or endoscopic ultrasound", "ERCP with sphincterotomy", "Laparoscopic cholecystectomy without further imaging", "HIDA scan", "Repeat liver tests in 3 months"],
+    why: [
+      "ERCP is for high-risk patients (a stone seen on ultrasound, cholangitis, or bilirubin over 4 with a dilated duct); its complication risk is not justified here.",
+      "Cholecystectomy alone is for low-risk patients with normal liver tests and a normal duct.",
+      "HIDA tests for acute cholecystitis, which he does not have.",
+      "Raised bilirubin and a dilated duct need evaluation now, not watchful waiting.",
+    ],
+    steps: [
+      "Risk of a bile duct stone guides the test.",
+      "High risk (stone on US, cholangitis, or bilirubin over 4 with dilated duct): ERCP.",
+      "Intermediate (abnormal liver tests, age over 55, or dilated duct alone): MRCP or EUS first.",
+      "Low risk: cholecystectomy. He is intermediate.",
+    ],
+    reason: "Before cholecystectomy, the chance of a common bile duct stone is estimated. He has abnormal liver tests, age over 55 and a dilated duct but no visible stone and a bilirubin under 4. That is intermediate risk, so MRCP or endoscopic ultrasound is next; ERCP follows only if a stone is found. High-risk patients go straight to ERCP, and low-risk ones straight to cholecystectomy.",
+    clue: "Bilirubin under 4 with a dilated duct but no stone seen on ultrasound.",
+    trap: "Going straight to ERCP, which has a real risk of pancreatitis, in an intermediate-risk patient.",
+    take: "Suspected CBD stone: high risk ERCP; intermediate MRCP or EUS; low risk cholecystectomy.",
+  },
+  {
+    c: 'acalculous', topic: 'Acalculous cholecystitis', page: 495,
+    stem: "A 67-year-old man is on day 12 in the intensive care unit after extensive burns. He is on mechanical ventilation, receives total parenteral nutrition, and needs norepinephrine. He develops a new fever of 39.0 C and rising WBC. He winces when the right upper quadrant is pressed.\nWBC: 22,000/mm3. Bilirubin: 2.2 mg/dL. ALP: 190 U/L.\nBedside ultrasound: distended gallbladder with a 6 mm thickened wall and pericholecystic fluid, no stones.",
+    options: ["Percutaneous cholecystostomy and antibiotics", "Emergency open cholecystectomy and antibiotics", "Ursodeoxycholic acid", "ERCP", "Repeat ultrasound in 48 hours"],
+    why: [
+      "Cholecystectomy is definitive, but he is unstable on vasopressors; surgery would be right in a patient fit for it.",
+      "Ursodiol has no role in acute inflammation.",
+      "ERCP drains the bile duct, not the gallbladder; there is no duct obstruction.",
+      "Acalculous cholecystitis can quickly become gangrenous or perforate; waiting is dangerous.",
+    ],
+    steps: [
+      "Critically ill (burns, ventilation, TPN, vasopressors) + fever + RUQ pain + no stones = acalculous cholecystitis.",
+      "Ultrasound: thickened wall, distension, pericholecystic fluid.",
+      "High risk of gangrene and perforation.",
+      "Too unstable for surgery: percutaneous cholecystostomy and antibiotics.",
+    ],
+    reason: "Acalculous cholecystitis occurs in critically ill patients from bile stasis and gallbladder ischemia, with risk factors such as burns, TPN, ventilation and vasopressors. Ultrasound shows a thick-walled, distended gallbladder without stones. It progresses quickly to gangrene and perforation. In an unstable patient, percutaneous cholecystostomy with antibiotics is the treatment; cholecystectomy is for patients fit for surgery.",
+    clue: "Thickened, distended gallbladder without stones in an unstable ICU patient on TPN.",
+    trap: "Waiting for stones to appear, or operating on a patient on vasopressors.",
+    take: "Acalculous cholecystitis in an unstable patient: percutaneous cholecystostomy + antibiotics.",
+  },
+  {
+    c: 'psc-stricture', topic: 'Primary sclerosing cholangitis', page: 497,
+    stem: "A 42-year-old man with ulcerative colitis and primary sclerosing cholangitis diagnosed 8 years ago has new itching and dark urine for 3 weeks, with 4 kg weight loss. He has no fever.\nBilirubin: 4.8 mg/dL (1.2 six months ago). ALP: 820 U/L. CA 19-9: 210 U/mL.\nMRCP: the known beaded intrahepatic ducts, and a new dominant stricture at the hepatic duct bifurcation with upstream dilation.",
+    options: ["ERCP with brush cytology and biopsy of the stricture", "High-dose ursodeoxycholic acid", "Prednisone 40 mg daily", "Repeat MRCP in 12 months", "List for liver transplantation without further tests"],
+    why: [
+      "High-dose ursodiol does not improve outcomes in PSC and may cause harm.",
+      "Steroids treat IgG4-related cholangitis, which should be considered, but a new dominant stricture in long-standing PSC must first be checked for cancer.",
+      "Rising bilirubin, weight loss and CA 19-9 need assessment now, not in a year.",
+      "Transplant listing depends on whether this is cholangiocarcinoma; tissue is needed first.",
+    ],
+    steps: [
+      "PSC carries a high lifetime risk of cholangiocarcinoma.",
+      "Red flags: new dominant stricture, rising bilirubin, weight loss, rising CA 19-9.",
+      "ERCP gives tissue (brushings, biopsy, FISH) and can dilate or stent the stricture.",
+      "The result decides between dilation, cancer treatment and transplant evaluation.",
+    ],
+    reason: "Primary sclerosing cholangitis has a high risk of cholangiocarcinoma. A new dominant stricture with rising bilirubin, weight loss and a raised CA 19-9 must be evaluated with ERCP, which allows brush cytology and biopsy and can relieve obstruction by dilation or stenting. Ursodiol at high dose is not recommended in PSC.",
+    clue: "A new dominant stricture with rising bilirubin, weight loss and CA 19-9 in long-standing PSC.",
+    trap: "Treating it as simple progression of PSC without excluding cholangiocarcinoma.",
+    take: "PSC with a new dominant stricture: ERCP with brushings and biopsy to exclude cholangiocarcinoma.",
+  },
+];

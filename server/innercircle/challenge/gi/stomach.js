@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Stomach & Dyspepsia (notes pp. 476-484).
+
+module.exports = [
+  {
+    c: 'zes', topic: 'Zollinger-Ellison syndrome', page: 479,
+    stem: "A 44-year-old woman has had three duodenal ulcers in 2 years, and endoscopy now also shows an ulcer in the proximal jejunum. She has had watery diarrhea for 6 months that improves when she takes omeprazole. She takes no NSAIDs, and biopsies were negative for H pylori. Her PPI was replaced by an H2 blocker for 1 week under supervision.\nFasting gastrin: 410 pg/mL (normal under 100). Gastric pH: 1.4. Calcium: 9.4 mg/dL.",
+    options: ["Secretin stimulation test", "CT of the abdomen to localize the tumor", "Somatostatin receptor PET scan", "Distal pancreatectomy", "Repeat H pylori testing with a urea breath test"],
+    why: [
+      "Imaging localizes a gastrinoma only after the diagnosis is made biochemically.",
+      "Somatostatin receptor imaging is the most sensitive way to localize a gastrinoma, but again only after the diagnosis is confirmed.",
+      "Surgery is planned once a gastrinoma is confirmed and localized; most are in the duodenum or pancreatic head, not the tail.",
+      "Biopsies were already negative, and H pylori does not explain jejunal ulcers with diarrhea.",
+    ],
+    steps: [
+      "Multiple ulcers, an ulcer beyond the duodenum, and diarrhea that improves on a PPI = suspect gastrinoma.",
+      "Gastrin is only meaningful with an acidic stomach: pH 1.4 confirms acid.",
+      "Gastrin over 1000 with pH under 2 is diagnostic; between 100 and 1000 is equivocal.",
+      "Equivocal: secretin test (gastrin rises paradoxically in gastrinoma), then localize.",
+    ],
+    reason: "Refractory or multiple peptic ulcers, an ulcer beyond the duodenal bulb, and diarrhea point to Zollinger-Ellison syndrome. A raised gastrin is only meaningful when the stomach is acidic, which pH 1.4 confirms. A gastrin over 1000 pg/mL would be diagnostic. At 410 pg/mL the result is equivocal, so a secretin stimulation test is next: gastrin rises in gastrinoma but not in other causes.",
+    clue: "Gastrin raised but under 1000 pg/mL with an acidic gastric pH.",
+    trap: "Imaging before the diagnosis is secured biochemically.",
+    take: "Gastrin 100-1000 with gastric pH under 2: secretin stimulation test before localizing.",
+  },
+  {
+    c: 'goo-alkalosis', topic: 'Gastric outlet obstruction', page: 484,
+    stem: "A 63-year-old man has 10 days of vomiting large amounts of undigested food several hours after eating. He has a long history of peptic ulcer disease treated intermittently. He appears dry. Pulse is 108/min and blood pressure 102/64 mm Hg. A splashing sound is heard over the upper abdomen when he is rocked.\nNa: 131 mEq/L. K: 2.8 mEq/L. Cl: 82 mEq/L. HCO3: 37 mEq/L. Creatinine: 1.6 mg/dL. Urine chloride: 8 mEq/L.",
+    options: ["IV saline with KCl and an NG tube", "Urgent upper endoscopy with balloon dilation", "Gastrojejunostomy", "IV metoclopramide", "IV acetazolamide"],
+    why: [
+      "Endoscopy will be needed to find the cause and possibly dilate, but only after volume and electrolytes are corrected.",
+      "Surgery is for obstruction that does not respond to dilation or is caused by cancer; he is not fit for it now.",
+      "Prokinetics are contraindicated in mechanical obstruction.",
+      "Acetazolamide treats alkalosis from volume overload; he is volume-depleted and hypokalemic, so it would worsen both.",
+    ],
+    steps: [
+      "Vomiting of old food + succussion splash + ulcer history = gastric outlet obstruction.",
+      "Losing gastric HCl gives hypochloremic, hypokalemic metabolic alkalosis.",
+      "Low urine chloride means it is saline-responsive.",
+      "First: saline + KCl and NG decompression; then endoscopy for the cause.",
+    ],
+    reason: "Delayed vomiting of undigested food with a succussion splash in a man with peptic ulcer disease is gastric outlet obstruction. Loss of gastric acid causes hypochloremic, hypokalemic metabolic alkalosis, and a low urine chloride confirms it is saline-responsive. The first step is IV normal saline with potassium and nasogastric decompression. Endoscopy follows, to find the cause and to dilate or biopsy.",
+    clue: "Hypochloremic, hypokalemic metabolic alkalosis with a low urine chloride.",
+    trap: "Jumping to endoscopy or surgery before fixing a dangerous potassium and volume deficit.",
+    take: "Gastric outlet obstruction: correct volume, chloride and potassium with saline + KCl first, NG tube, then endoscopy.",
+  },
+  {
+    c: 'hp-test-of-cure', topic: 'H pylori', page: 479,
+    stem: "A 46-year-old woman with a duodenal ulcer was treated for H pylori with bismuth quadruple therapy for 14 days. Because of ongoing heartburn, she has continued omeprazole 40 mg daily since finishing the antibiotics. Five weeks after treatment, a stool antigen test is negative. She asks whether she can be told she is cured. She has no alarm symptoms. Her heartburn is well controlled, and she would prefer to stop the omeprazole if possible.",
+    options: ["Stop omeprazole for 2 weeks, then retest", "Confirm eradication and stop follow-up", "Give a second course with different antibiotics", "Serum H pylori antibody test", "Upper endoscopy with biopsy culture"],
+    why: [
+      "A negative test on a PPI may be a false negative, so eradication cannot be declared yet.",
+      "There is no evidence of treatment failure; retreating without a valid positive test is unjustified.",
+      "Antibodies stay positive for months to years after cure, so serology cannot confirm eradication.",
+      "Endoscopy is for alarm symptoms or for culture after repeated failures; she has neither.",
+    ],
+    steps: [
+      "Test of cure is required after H pylori treatment.",
+      "Valid tests: urea breath test, stool antigen or biopsy, at least 4 weeks after antibiotics.",
+      "PPIs suppress the bacteria and cause false negatives: stop for 2 weeks before testing (bismuth too).",
+      "Her test was done on a PPI, so repeat it off the PPI (an H2 blocker can cover symptoms).",
+    ],
+    reason: "Eradication must be confirmed with a urea breath test, stool antigen or biopsy at least 4 weeks after antibiotics and at least 2 weeks off a PPI. PPIs suppress H pylori and cause false-negative results. Her test was done while still on omeprazole, so it cannot be trusted. She should stop the PPI for 2 weeks (an H2 blocker can control symptoms) and repeat the test.",
+    clue: "The negative test was done while she was still taking a PPI.",
+    trap: "Accepting a negative result obtained on a PPI as proof of cure.",
+    take: "H pylori test of cure: 4 weeks after antibiotics and 2 weeks off PPI; serology cannot confirm cure.",
+  },
+  {
+    c: 'gastroparesis', topic: 'Gastroparesis', page: 484,
+    stem: "A 38-year-old woman with type 1 diabetes for 22 years has 6 months of early satiety, bloating and nausea, with vomiting of food eaten the day before. Her HbA1c is 9.6%. She has peripheral neuropathy and retinopathy. She takes insulin only and has had several episodes of hypoglycemia after meals. Upper endoscopy is normal with no obstruction. A 4-hour solid-meal gastric emptying study shows 32% retention at 4 hours (normal under 10%).",
+    options: ["Diet changes, glucose control and metoclopramide", "Long-term oral erythromycin as maintenance therapy", "Endoscopic botulinum toxin injection into the pylorus", "Gastric electrical stimulator", "Laparoscopic pyloroplasty"],
+    why: [
+      "Erythromycin works short term, but tolerance develops within weeks; it is used for flares, not as maintenance.",
+      "Pyloric botox has not shown benefit over placebo in trials; it is not first-line.",
+      "Gastric stimulation is for refractory nausea and vomiting after medical therapy fails.",
+      "Pyloric surgery is reserved for refractory cases at specialist centers.",
+    ],
+    steps: [
+      "Diabetic with other microvascular complications + delayed vomiting = suspect gastroparesis.",
+      "First exclude obstruction (normal endoscopy), then confirm delayed emptying on scintigraphy.",
+      "Treat: diet (small, low-fat, low-fiber meals), glucose control (hyperglycemia slows emptying).",
+      "Then a prokinetic: metoclopramide is the only FDA-approved one (watch for tardive dyskinesia).",
+    ],
+    reason: "Long-standing diabetes with neuropathy and retinopathy, delayed vomiting and a normal endoscopy point to diabetic gastroparesis, which is confirmed by more than 10% retention at 4 hours. Treatment starts with small, frequent low-fat, low-fiber meals and better glycemic control, because hyperglycemia itself slows emptying. Metoclopramide is the first-line prokinetic, used at the lowest dose for the shortest time because of the risk of tardive dyskinesia.",
+    clue: "Over 10% retention at 4 hours with a normal endoscopy.",
+    trap: "Using erythromycin as a long-term drug: it loses effect within weeks.",
+    take: "Gastroparesis: diet and glucose control, then metoclopramide; erythromycin only short term.",
+  },
+  {
+    c: 'stress-ulcer', topic: 'Stress ulcer prophylaxis', page: 477,
+    stem: "A 58-year-old man is in the intensive care unit on day 3 of mechanical ventilation for severe community-acquired pneumonia with septic shock. He is on norepinephrine. He is not yet receiving enteral feeds. He has no history of peptic ulcer disease.\nPlatelets: 46,000/mm3. INR: 1.9. Hemoglobin: 10.8 g/dL, stable. Creatinine: 1.4 mg/dL.\nThe team is reviewing his medications.",
+    options: ["Start an IV proton pump inhibitor", "No prophylaxis because he has never had an ulcer", "Sucralfate only once he starts eating", "Start oral misoprostol", "Check H pylori serology and treat only if positive"],
+    why: [
+      "Stress ulcers result from mucosal ischemia in critical illness, not from prior ulcer disease; his risk factors are clear.",
+      "Sucralfate needs an enteral route and is less effective; prophylaxis is needed now.",
+      "Misoprostol prevents NSAID ulcers; it is not used for ICU stress ulcer prophylaxis.",
+      "H pylori is not the mechanism of stress ulceration and testing would only delay protection.",
+    ],
+    steps: [
+      "Stress ulcer prophylaxis is not for everyone in the ICU.",
+      "Main indications: mechanical ventilation over 48 hours and coagulopathy (platelets under 50,000 or INR over 1.5).",
+      "Others: shock, head injury, burns, high-dose steroids, prior GI bleed.",
+      "He meets several: give a PPI (or H2 blocker) and stop it when the risk goes.",
+    ],
+    reason: "Critically ill patients develop stress ulcers from mucosal ischemia. Prophylaxis is indicated for mechanical ventilation over 48 hours, coagulopathy, shock, severe head injury or burns, and a history of GI bleeding. He has ventilation for 3 days, coagulopathy and shock, so a PPI or H2 blocker is indicated. It should be stopped once the risk factors resolve, to limit pneumonia and C difficile risk.",
+    clue: "Mechanical ventilation over 48 hours plus coagulopathy.",
+    trap: "Thinking no ulcer history means no risk: stress ulcers come from critical illness itself.",
+    take: "Stress ulcer prophylaxis: ventilation over 48 h, coagulopathy, shock, burns, head injury; stop when risk resolves.",
+  },
+];

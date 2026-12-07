@@ -1,0 +1,52 @@
+'use strict';
+
+/**
+ * Inner Circle · Challenge — the hardest of the three Inner Circle tracks
+ * (Rapid Recall · Clinical Application · Challenge). Each question is a 5–8
+ * line Step 2 CK vignette (up to 10 with labs) that makes the student
+ * INTEGRATE several findings, interpret investigations and make a difficult
+ * next-best-step decision, often where the obvious answer is the trap.
+ *
+ * Banks are CODE in challenge/<system>/<section>.js; run
+ * `node server/innercircle/check.js` after editing. Row shape is Clinical
+ * Application's (see ./clinical.js) plus two teaching fields:
+ *
+ *   {
+ *     c, topic, page, stem, options: [correct, wrong x4],
+ *     why: [why wrong 1..4],     // why it is wrong here AND when it would be right
+ *     steps: [...],              // the reasoning chain, one finding at a time
+ *     reason, clue,              // clinical reasoning; the decisive finding
+ *     trap,                      // the tempting mistake this question is built on
+ *     take, verify?,
+ *   }
+ *
+ * Question ids are icch_<system>-<hash>; ratings and study time are tracked
+ * apart under mode 'inner_circle_ch'.
+ */
+
+const path = require('path');
+const { makeTrack } = require('./vignetteTrack');
+
+const sec = (name, file) => [name, path.join(__dirname, 'challenge', file)];
+
+const SYSTEMS = [
+  {
+    id: 'gi', name: 'Gastroenterology', icon: '🍽️', pages: [467, 581],
+    sections: [
+      sec('Salivary Glands & Esophagus', 'gi/esophagus'),
+      sec('Stomach & Dyspepsia', 'gi/stomach'),
+      sec('Diarrhea & Constipation', 'gi/diarrhea'),
+      sec('Liver', 'gi/liver'),
+      sec('Gallbladder & Bile Ducts', 'gi/biliary'),
+      sec('Pancreas & Spleen', 'gi/pancreas'),
+      sec('Small Bowel, IBS & IBD', 'gi/smallbowel'),
+      sec('Colon & Lower GI Bleeding', 'gi/colon'),
+      sec('Anorectal, Peritoneum & Hernia', 'gi/anorectal'),
+      sec('GI Tumors & Miscellaneous', 'gi/tumors'),
+      sec('Pediatric GI', 'gi/peds'),
+      sec('Surgery, Trauma & GI Bleeding', 'gi/surgery'),
+    ],
+  },
+];
+
+module.exports = makeTrack({ track: 'challenge', prefix: 'icch', systems: SYSTEMS });

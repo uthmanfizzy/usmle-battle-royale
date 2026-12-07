@@ -1,0 +1,112 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Liver (notes pp. 485-493).
+
+module.exports = [
+  {
+    c: 'hrs', topic: 'Hepatorenal syndrome', page: 492,
+    stem: "A 57-year-old man with alcohol-related cirrhosis and tense ascites is admitted with confusion. His creatinine was 1.0 mg/dL a month ago. His diuretics were stopped on admission, and he received IV albumin 1 g/kg daily for 2 days. Diagnostic paracentesis showed 90 neutrophils/mm3. Blood pressure is 96/58 mm Hg; he is not in shock and has had no nephrotoxins or contrast.\nCreatinine: 2.6 mg/dL (2.4 on admission). Urine sodium: under 10 mEq/L. Urinalysis: bland, no protein or blood. Renal ultrasound: normal.",
+    options: ["Terlipressin with IV albumin", "Continue IV albumin alone for 3 more days", "Restart furosemide and spironolactone", "Large-volume IV normal saline", "Hemodialysis"],
+    why: [
+      "Albumin alone is the volume challenge that defines HRS; once it fails, a vasoconstrictor must be added.",
+      "Diuretics worsen renal perfusion and must stay stopped in acute kidney injury.",
+      "Saline adds to ascites and edema; volume expansion is done with albumin.",
+      "Dialysis is a bridge to transplant for HRS that fails drug therapy, or for usual urgent indications.",
+    ],
+    steps: [
+      "Cirrhosis + ascites + AKI: stop diuretics and nephrotoxins, give albumin for 2 days.",
+      "No response, no shock, no nephrotoxins, bland urine, normal ultrasound = HRS-AKI.",
+      "Treat with a vasoconstrictor plus albumin: terlipressin (or norepinephrine in ICU; midodrine + octreotide if neither).",
+      "Definitive treatment is liver transplant.",
+    ],
+    reason: "Acute kidney injury in cirrhosis with ascites that does not improve after 2 days of stopping diuretics and giving albumin is hepatorenal syndrome, provided there is no shock, no nephrotoxins and no structural kidney disease. HRS is caused by severe renal vasoconstriction. Treatment is a vasoconstrictor with albumin: terlipressin, or norepinephrine in the ICU. Liver transplant is the only cure.",
+    clue: "Creatinine still rising after 2 days of albumin, with a bland urine and urine sodium under 10.",
+    trap: "Giving more volume or more albumin alone once the volume challenge has already failed.",
+    take: "HRS-AKI: stop diuretics, albumin for 2 days; no response: terlipressin (or norepinephrine) + albumin; cure = transplant.",
+    verify: "Terlipressin has been approved in the US since 2022; midodrine with octreotide is a weaker alternative where it is unavailable.",
+  },
+  {
+    c: 'he-precipitant', topic: 'Hepatic encephalopathy', page: 491,
+    stem: "A 61-year-old woman with cirrhosis from hepatitis C is brought in by her husband because she has been sleepy and confused for 2 days. She takes lactulose and has 3 soft stools a day, and he confirms she has not missed doses. She has no vomiting, melena or new medications. Temperature is 37.8 C. She is disoriented, with asterixis and moderate ascites with mild diffuse tenderness. There are no focal neurological signs.\nSodium: 133 mEq/L. Potassium: 3.9 mEq/L. Glucose: 104 mg/dL. Creatinine: 1.2 mg/dL. Hemoglobin: stable.",
+    options: ["Diagnostic paracentesis", "CT of the head", "Serum ammonia level", "Add rifaximin and discharge", "Restrict protein intake"],
+    why: [
+      "Head CT is for focal signs, head trauma, or no response to treatment; she has typical encephalopathy with asterixis.",
+      "Ammonia levels correlate poorly with severity and do not change management in known cirrhosis.",
+      "Rifaximin is added for recurrent encephalopathy, but the cause of this episode must be found first.",
+      "Protein restriction is no longer advised; it worsens malnutrition.",
+    ],
+    steps: [
+      "Hepatic encephalopathy almost always has a precipitant: infection, GI bleed, dehydration, electrolytes, sedatives, missed lactulose.",
+      "She takes lactulose, no bleed, normal electrolytes and kidneys.",
+      "Low-grade fever + ascites + tenderness = possible SBP.",
+      "Every cirrhotic with ascites admitted with encephalopathy needs a diagnostic paracentesis.",
+    ],
+    reason: "Episodes of hepatic encephalopathy usually have a trigger, and treating the trigger is as important as lactulose. Lactulose adherence, bleeding, electrolytes and the kidneys are all fine here. With ascites, low-grade fever and tenderness, spontaneous bacterial peritonitis is the likely cause. Any patient with cirrhosis and ascites who is admitted, especially with encephalopathy, needs a diagnostic paracentesis.",
+    clue: "Encephalopathy despite lactulose, with ascites, low-grade fever and abdominal tenderness.",
+    trap: "Ordering an ammonia level or head CT instead of looking for the precipitant.",
+    take: "Hepatic encephalopathy: find the precipitant; with ascites, always tap for SBP.",
+  },
+  {
+    c: 'apap-staggered', topic: 'Acute liver failure', page: 486,
+    stem: "A 33-year-old woman is brought in drowsy. Over the last 3 days she took extra-strength acetaminophen tablets repeatedly for a dental abscess, perhaps 8 g a day, with wine. She vomited twice yesterday. She is confused and has asterixis.\nAST: 6800 U/L. ALT: 5400 U/L. Bilirubin: 3.4 mg/dL. INR: 3.1. Glucose: 58 mg/dL. Creatinine: 1.9 mg/dL. Lactate: 4.2 mmol/L. Arterial pH: 7.28. Acetaminophen level: 18 mcg/mL.",
+    options: ["Start IV N-acetylcysteine and contact a liver transplant center", "Plot the level on the Rumack-Matthew nomogram to decide on N-acetylcysteine", "Activated charcoal", "Fresh frozen plasma to correct the INR", "Observe because the acetaminophen level is low"],
+    why: [
+      "The nomogram is valid only for a single ingestion with a known time; it cannot be used after repeated doses over days.",
+      "Charcoal helps only within a few hours of an ingestion.",
+      "Plasma is given only for bleeding or procedures; correcting the INR hides the best marker of liver function.",
+      "A low level is expected days after the last dose; injury is already established.",
+    ],
+    steps: [
+      "Encephalopathy + INR over 1.5 + no prior liver disease = acute liver failure.",
+      "Repeated supratherapeutic doses with alcohol: nomogram does not apply; any detectable level or raised AST needs NAC.",
+      "NAC helps even late in acetaminophen injury (and in non-acetaminophen ALF).",
+      "pH under 7.3 after resuscitation is a King's College criterion: early transplant referral.",
+    ],
+    reason: "Encephalopathy and an INR over 1.5 without prior liver disease define acute liver failure. After repeated supratherapeutic acetaminophen doses, the nomogram cannot be used, and any detectable level or raised aminotransferases is an indication for N-acetylcysteine, which still helps late. Her arterial pH under 7.3 is a King's College criterion for poor prognosis, so a transplant center must be contacted now.",
+    clue: "Staggered overdose over days, with encephalopathy, an INR of 3.1 and acidosis.",
+    trap: "Using the nomogram or a low level to withhold NAC after a staggered ingestion.",
+    take: "Staggered acetaminophen overdose with liver injury: NAC regardless of level; ALF: call a transplant center early.",
+  },
+  {
+    c: 'budd-chiari', topic: 'Budd-Chiari syndrome', page: 492,
+    stem: "A 36-year-old woman has 3 weeks of right upper quadrant pain and increasing abdominal girth. She has had itching after hot showers for a year. Examination shows tender hepatomegaly and moderate ascites; there is no jugular venous distension and no peripheral edema.\nHemoglobin: 18.4 g/dL. Platelets: 620,000/mm3. AST: 210 U/L. ALT: 240 U/L. Bilirubin: 2.1 mg/dL. Albumin: 3.5 g/dL.\nAscitic fluid: SAAG 1.9 g/dL, total protein 3.4 g/dL.",
+    options: ["Hepatic vein Doppler ultrasound", "Liver biopsy", "Echocardiogram", "Upper endoscopy for varices", "Serum ceruloplasmin and slit-lamp exam"],
+    why: [
+      "Biopsy is rarely needed and carries bleeding risk; imaging makes the diagnosis.",
+      "A high SAAG and high protein can be cardiac ascites, but there is no raised JVP or edema, and the other clues point to the hepatic veins.",
+      "Variceal screening may come later; it does not establish the diagnosis.",
+      "Wilson disease presents younger with neurologic or psychiatric signs and hemolysis, not polycythemia.",
+    ],
+    steps: [
+      "Triad: RUQ pain, hepatomegaly, ascites.",
+      "SAAG over 1.1 = portal hypertension; protein over 2.5 = post-sinusoidal (heart failure or hepatic vein obstruction).",
+      "Normal JVP excludes the heart; aquagenic itching, high hemoglobin and platelets = polycythemia vera (JAK2), a hypercoagulable state.",
+      "Diagnose hepatic vein thrombosis with Doppler ultrasound, then anticoagulate.",
+    ],
+    reason: "Right upper quadrant pain, hepatomegaly and ascites form the Budd-Chiari triad. A SAAG over 1.1 with protein over 2.5 g/dL means post-sinusoidal portal hypertension, from either the heart or the hepatic veins, and a normal JVP points away from the heart. Itching after hot showers and high hemoglobin and platelets suggest polycythemia vera, the most common cause. Doppler ultrasound of the hepatic veins is the first test.",
+    clue: "High SAAG, high-protein ascites with a normal JVP and features of polycythemia vera.",
+    trap: "Attributing high-protein, high-SAAG ascites to the heart without a raised JVP.",
+    take: "RUQ pain + hepatomegaly + ascites in a hypercoagulable patient: Doppler of the hepatic veins (Budd-Chiari).",
+  },
+  {
+    c: 'varices-primary', topic: 'Varices', page: 489,
+    stem: "A 52-year-old man with compensated cirrhosis from nonalcoholic steatohepatitis has screening endoscopy. It shows three large esophageal varices with red wale marks, which have never bled. He has no ascites or encephalopathy.\nBlood pressure: 136/84 mm Hg. Pulse: 82/min. Platelets: 88,000/mm3. INR: 1.3. Albumin: 3.6 g/dL. Bilirubin: 1.1 mg/dL.\nHe has no asthma and takes no other medications.",
+    options: ["Carvedilol", "Isosorbide mononitrate", "Transjugular intrahepatic portosystemic shunt", "Repeat endoscopy in 2 years", "Metoprolol"],
+    why: [
+      "Nitrates alone do not prevent bleeding and are no longer recommended.",
+      "TIPS is for refractory ascites or variceal bleeding that cannot be controlled, not primary prophylaxis.",
+      "Large varices with red signs carry a high bleeding risk; they need prophylaxis now, not surveillance.",
+      "Selective beta-1 blockers do not lower portal pressure; only nonselective ones (propranolol, nadolol, carvedilol) work.",
+    ],
+    steps: [
+      "Large varices or red wale signs = high risk of first bleed.",
+      "Primary prophylaxis: a nonselective beta-blocker (carvedilol, propranolol, nadolol) OR endoscopic band ligation.",
+      "Beta-blockers also lower decompensation risk; carvedilol is often preferred.",
+      "Selective blockers and nitrates alone do not work.",
+    ],
+    reason: "Large varices, especially with red wale marks, have a high risk of a first bleed. Primary prophylaxis is a nonselective beta-blocker or endoscopic band ligation. Nonselective beta-blockers such as carvedilol lower portal pressure by reducing cardiac output and causing splanchnic vasoconstriction, and they may also prevent decompensation. Selective beta-1 blockers like metoprolol do not lower portal pressure.",
+    clue: "Large varices with red wale marks that have never bled.",
+    trap: "Choosing metoprolol: only nonselective beta-blockers reduce portal pressure.",
+    take: "Large or high-risk varices, never bled: nonselective beta-blocker (carvedilol) or band ligation.",
+  },
+];

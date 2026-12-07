@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Diarrhea & Constipation (notes pp. 480-484).
+
+module.exports = [
+  {
+    c: 'laxative-abuse', topic: 'Factitious diarrhea', page: 481,
+    stem: "A 29-year-old nurse has 4 months of watery diarrhea, 6 to 8 times a day, and has lost 5 kg. Colonoscopy with random biopsies and celiac serology are normal. The diarrhea stops on the second day of a supervised fast and returns once she eats. She denies taking any medications. She appears anxious about her weight.\nStool sodium: 28 mEq/L. Stool potassium: 22 mEq/L. Stool osmolality: 290 mOsm/kg. Stool magnesium: high.",
+    options: ["Surreptitious magnesium laxative use", "Vasoactive intestinal peptide-secreting tumor", "Lactose intolerance", "Microscopic colitis", "Carcinoid syndrome"],
+    why: [
+      "VIPoma causes secretory diarrhea with a small osmotic gap that continues during fasting; it would fit a gap under 50.",
+      "Lactose intolerance gives an osmotic diarrhea that stops with fasting, but stool magnesium is normal and stool pH is acidic.",
+      "Microscopic colitis is secretory and the random biopsies were normal.",
+      "Carcinoid diarrhea is secretory with flushing, and continues with fasting.",
+    ],
+    steps: [
+      "Stool osmotic gap = 290 - 2 x (Na + K) = 290 - 100 = 190: osmotic diarrhea (gap over 125).",
+      "Osmotic diarrhea stops with fasting: it does.",
+      "Causes: carbohydrate malabsorption or an ingested osmotic agent (magnesium, PEG, sorbitol).",
+      "High stool magnesium in a health worker with a normal workup = laxative misuse.",
+    ],
+    reason: "The stool osmotic gap is 290 minus twice the sum of sodium and potassium, which is 190 mOsm/kg. A gap over 125 means osmotic diarrhea, which stops with fasting, as here. With a normal workup, a high stool magnesium and a health care job, the cause is a magnesium laxative taken in secret. A gap under 50 would point to secretory diarrhea.",
+    clue: "Osmotic gap of 190 with a high stool magnesium.",
+    trap: "Diagnosing VIPoma from watery diarrhea alone: secretory diarrhea has a small gap and persists during fasting.",
+    take: "Osmotic gap over 125 that stops with fasting + high stool Mg: surreptitious magnesium laxative.",
+  },
+  {
+    c: 'bile-acid-ileal', topic: 'Bile acid diarrhea', page: 482,
+    stem: "A 34-year-old man with Crohn disease had 35 cm of terminal ileum resected 3 months ago. He now has watery, urgent diarrhea 5 times a day, mostly after meals. Stools are not greasy, and he has no weight loss, fever or abdominal pain. Colonoscopy shows a healthy anastomosis with no active Crohn disease. CRP and fecal calprotectin are normal. Stool cultures and C difficile testing are negative.",
+    options: ["Cholestyramine", "Low-fat diet with medium-chain triglycerides", "Adalimumab", "Oral vancomycin", "Loperamide alone indefinitely"],
+    why: [
+      "A low-fat diet with MCTs is for steatorrhea after a long ileal resection (over 100 cm), when the bile acid pool is depleted.",
+      "There is no active Crohn disease (normal colonoscopy, CRP and calprotectin) to justify escalation.",
+      "C difficile testing is negative.",
+      "Loperamide may help symptoms, but it ignores a specific, treatable cause.",
+    ],
+    steps: [
+      "Ileal resection = less bile acid reabsorption.",
+      "Under 100 cm: bile acids spill into the colon and cause secretory (watery) diarrhea; the liver can still make enough for fat absorption.",
+      "Over 100 cm: the bile acid pool is lost, causing fat malabsorption (steatorrhea).",
+      "35 cm, watery, no steatorrhea: a bile acid binder.",
+    ],
+    reason: "After a short terminal ileal resection, unabsorbed bile acids reach the colon and cause a watery secretory diarrhea. The liver can still make enough bile acids to digest fat, so there is no steatorrhea. A bile acid binder such as cholestyramine treats it. After a resection over 100 cm, the bile acid pool runs out and steatorrhea dominates, and binders would make it worse.",
+    clue: "A short (under 100 cm) ileal resection with watery, non-greasy diarrhea.",
+    trap: "Treating as a Crohn flare when the inflammatory markers and colonoscopy are normal.",
+    take: "Ileal resection under 100 cm: bile acid diarrhea, treat with cholestyramine; over 100 cm: steatorrhea, low-fat diet with MCT.",
+  },
+  {
+    c: 'vipoma', topic: 'Secretory diarrhea', page: 480,
+    stem: "A 52-year-old woman has 3 months of profuse watery diarrhea, about 4 liters a day, that continues overnight and during a 48-hour fast. She feels weak and has flushing episodes. She has lost 7 kg. Colonoscopy and biopsies are normal.\nK: 2.6 mEq/L. HCO3: 16 mEq/L. Calcium: 11.2 mg/dL. Glucose: 168 mg/dL.\nStool Na: 120 mEq/L. Stool K: 30 mEq/L. Stool osmolality: 290 mOsm/kg. Gastric pH: 7.",
+    options: ["Fasting serum VIP level", "24-hour urine 5-HIAA", "Serum gastrin level", "Stool magnesium level", "Hydrogen breath test for lactose"],
+    why: [
+      "5-HIAA tests for carcinoid; carcinoid flushing is common, but carcinoid does not cause achlorhydria or such severe hypokalemia.",
+      "Gastrinoma causes acid hypersecretion with ulcers; her gastric pH of 7 shows the opposite.",
+      "Stool magnesium is for osmotic diarrhea from laxatives; her gap is small.",
+      "Lactose intolerance is osmotic and stops with fasting.",
+    ],
+    steps: [
+      "Osmotic gap = 290 - 2 x (120 + 30) = -10: secretory diarrhea, and it continues during fasting.",
+      "Large volume + hypokalemia + achlorhydria = WDHA (watery diarrhea, hypokalemia, achlorhydria).",
+      "Hyperglycemia, hypercalcemia and flushing also fit VIP excess.",
+      "Next: fasting serum VIP, then imaging of the pancreas.",
+    ],
+    reason: "The osmotic gap is near zero and the diarrhea continues during fasting, so it is secretory. Large-volume secretory diarrhea with hypokalemia and achlorhydria is the WDHA syndrome of a VIPoma. Hyperglycemia, hypercalcemia and flushing are also typical. A fasting serum VIP level confirms it before imaging the pancreas.",
+    clue: "Secretory diarrhea that continues while fasting with hypokalemia and a gastric pH of 7.",
+    trap: "Ordering 5-HIAA because of flushing: achlorhydria and massive hypokalemia point to VIP.",
+    take: "Secretory diarrhea (gap under 50, persists fasting) + hypokalemia + achlorhydria: measure VIP.",
+  },
+  {
+    c: 'oic', topic: 'Opioid constipation', page: 483,
+    stem: "A 64-year-old man with metastatic prostate cancer takes long-acting oxycodone for bone pain. For 4 weeks he has had 1 hard bowel movement a week despite taking senna twice daily and polyethylene glycol daily as directed for the past 2 weeks. He has no abdominal distension or vomiting, and he is passing gas. Abdominal x-ray shows stool throughout the colon without dilated loops. Rectal exam shows no impaction.",
+    options: ["Add a peripherally acting opioid antagonist", "Stop the oxycodone", "Add a docusate stool softener", "Switch to oral naloxone at a dose that reverses analgesia", "Colonoscopy"],
+    why: [
+      "His pain needs the opioid; stopping it would leave him in pain for a treatable side effect.",
+      "Docusate adds little to stimulant and osmotic laxatives and is not effective on its own.",
+      "Systemic opioid reversal would bring back his bone pain and may cause withdrawal.",
+      "There is no alarm sign or obstruction; this is a known drug effect.",
+    ],
+    steps: [
+      "Opioid constipation does not resolve with tolerance.",
+      "First-line: stimulant plus osmotic laxatives (he is on both).",
+      "Failure despite adequate laxatives = refractory opioid-induced constipation.",
+      "Next: a PAMORA (methylnaltrexone, naloxegol, naldemedine), which blocks gut receptors without reversing analgesia. Contraindicated in obstruction.",
+    ],
+    reason: "Opioid-induced constipation does not improve with tolerance, so laxatives are started with the opioid. When a stimulant plus an osmotic laxative fails, a peripherally acting mu-opioid receptor antagonist is next. These drugs do not cross the blood-brain barrier, so they relieve constipation without affecting pain control. They must not be used if there is a bowel obstruction, which the x-ray excludes.",
+    clue: "Refractory constipation on an opioid despite stimulant and osmotic laxatives, with no obstruction.",
+    trap: "Stopping or reversing the opioid instead of blocking only the gut receptors.",
+    take: "Opioid constipation failing laxatives: PAMORA (methylnaltrexone, naloxegol); not if obstructed.",
+  },
+  {
+    c: 'overflow', topic: 'Fecal impaction', page: 483,
+    stem: "An 86-year-old woman in a nursing home has had 5 days of frequent small, loose stools and incontinence. Her staff started loperamide yesterday. She has dementia, takes amitriptyline and calcium carbonate, and recently became less mobile after a fall. She has mild lower abdominal discomfort, and her appetite is poor. She is afebrile. The abdomen is soft and mildly distended, with a firm mass in the left lower quadrant.",
+    options: ["Digital rectal examination", "Stool test for C difficile toxin", "Increase the loperamide dose", "CT of the abdomen and pelvis", "Colonoscopy"],
+    why: [
+      "C difficile testing is reasonable in new diarrhea, but she has no antibiotic exposure or fever and has clear features of impaction; the bedside exam comes first.",
+      "Loperamide would worsen an impaction and the overflow.",
+      "CT is not needed when a simple examination can diagnose impaction; it is used if there are signs of perforation or obstruction.",
+      "Colonoscopy cannot be done through impacted stool and is not a first step.",
+    ],
+    steps: [
+      "Elderly, immobile, on constipating drugs (anticholinergic, calcium) = high risk of impaction.",
+      "Small loose stools with incontinence can be liquid stool leaking around a hard mass (overflow).",
+      "Left-sided firm mass supports retained stool.",
+      "Rectal exam first; treat with manual disimpaction and enemas, and stop loperamide.",
+    ],
+    reason: "In an immobile elderly patient on anticholinergic and constipating drugs, frequent small loose stools with incontinence are often overflow around a fecal impaction. A digital rectal exam usually confirms it at the bedside. Treatment is manual disimpaction and enemas, followed by a bowel regimen. Antidiarrheals make it worse.",
+    clue: "Small loose stools with incontinence in an immobile older adult on constipating drugs, with a firm left lower quadrant mass.",
+    trap: "Treating 'diarrhea' with loperamide when it is overflow around an impaction.",
+    take: "Elderly with new loose stools and incontinence: rectal exam for impaction (overflow diarrhea) first.",
+  },
+];

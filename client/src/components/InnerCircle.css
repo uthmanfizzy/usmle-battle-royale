@@ -629,6 +629,23 @@
 }
 .ic-ca-clue .ic-ca-h { color: var(--accent); }
 .ic-ca-clue p { margin: 0; font: 600 calc(var(--fs) - 1px)/1.5 var(--read); color: var(--ink); }
+/* Challenge: the reasoning chain, one finding per numbered step. */
+.ic-ca-steps { list-style: none; counter-reset: icstep; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ic-ca-steps li {
+  counter-increment: icstep; position: relative; padding: 8px 12px 8px 44px; border-radius: 10px;
+  background: var(--paper-2); border: 1px solid var(--line);
+  font: 400 calc(var(--fs) - 1px)/1.5 var(--read); color: var(--ink);
+  animation: ic-step-in 0.35s both; animation-delay: calc(var(--i) * 70ms);
+}
+.ic-ca-steps li::before {
+  content: counter(icstep); position: absolute; left: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; font: 800 12px/1 var(--ui); color: var(--paper); background: var(--ink-2);
+}
+@keyframes ic-step-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ic-ca-steps li { animation: none; } }
+/* The tempting mistake: neutral (red/green stay for right/wrong only). */
+.ic-ca-trap { padding: 12px 16px; border-radius: 12px; border: 1.5px dashed var(--ink-3); background: var(--paper-2); }
+.ic-ca-trap p { margin: 0; font: 600 calc(var(--fs) - 1px)/1.5 var(--read); color: var(--ink); }
 .ic-ca-why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ic-ca-why li {
   display: flex; flex-direction: column; gap: 2px;

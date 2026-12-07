@@ -94,5 +94,34 @@ for (const sys of CA.SYSTEMS) {
   console.log(`${sys.name} · Clinical Application: ${bank.length} questions, ${Object.keys(concepts).length} concepts; answer is longest ${Math.round((longest / bank.length) * 100)}%`);
 }
 
+// ── Challenge (./challenge.js) ──
+const CH = require('./challenge');
+for (const sys of CH.SYSTEMS) {
+  const bank = CH.BANKS[sys.id];
+  const stems = new Set();
+  const concepts = new Set();
+  let longest = 0;
+  for (const q of bank) {
+    const f = (msg) => fail({ system: `${sys.id}·CH`, section: q.section, topic: q.topic, stem: q.stem }, msg);
+    if (q.options.length !== 5) f(`has ${q.options.length} options`);
+    if (new Set(q.options.map(o => o.toLowerCase())).size !== q.options.length) f('duplicate option');
+    if (stems.has(q.stem)) f('duplicate stem');
+    stems.add(q.stem);
+    if (concepts.has(q.concept)) f(`concept ${q.concept} used twice`);
+    concepts.add(q.concept);
+    if (!(q.page >= sys.pages[0] && q.page <= sys.pages[1])) f(`page ${q.page} outside ${sys.pages}`);
+    for (const k of ['reason', 'clue', 'take']) if (!sentence(q[k])) f(`${k} missing or not a full sentence`);
+    if (!q.trap || !sentence(q.trap)) f('trap missing or not a full sentence');
+    if (!Array.isArray(q.steps) || q.steps.length < 3 || q.steps.some(x => !sentence(x))) f('needs 3+ full-sentence steps');
+    for (const o of q.options.slice(1)) if (!sentence(q.why[o])) f(`no full-sentence why note for "${o}"`);
+    if (/[‘’“”]/.test(q.options.join('') + q.stem)) f('curly quote in stem/options');
+    const lines = q.stem.split('\n').reduce((n, l) => n + Math.ceil(l.length / 95), 0);
+    if (lines < 5 || lines > 11) f(`stem ~${lines} lines, outside the 5-10 line vignette`);
+    if (q.answer.length > 12 && q.stem.toLowerCase().includes(q.answer.toLowerCase())) f('answer appears in the stem');
+    if (q.answer.length > Math.max(...q.options.slice(1).map(o => o.length))) longest += 1;
+  }
+  console.log(`${sys.name} · Challenge: ${bank.length} questions, ${concepts.size} concepts; answer is longest ${Math.round((longest / bank.length) * 100)}%`);
+}
+
 if (bad) { console.log(`\n${bad} problem(s).`); process.exit(1); }
 console.log('OK');

@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Small Bowel, IBS & IBD (notes pp. 507-517).
+
+module.exports = [
+  {
+    c: 'crohn-abscess', topic: 'Crohn disease', page: 509,
+    stem: "A 26-year-old woman with ileocolonic Crohn disease on mesalamine has 10 days of worsening right lower quadrant pain and fever. She has lost 3 kg. Temperature is 38.6 C. There is a tender, firm mass in the right lower quadrant without guarding elsewhere.\nWBC: 17,500/mm3. CRP: 96 mg/L. Stool C difficile: negative.\nCT: thickened terminal ileum with a 4.5 cm rim-enhancing fluid collection next to it; no free air.",
+    options: ["Percutaneous drainage and IV antibiotics", "Start infliximab now to close the fistula", "IV methylprednisolone for the inflammation", "Emergency ileocecal resection", "Increase the mesalamine dose"],
+    why: [
+      "Anti-TNF therapy is started only after the abscess is drained and controlled; giving it with an undrained abscess risks sepsis.",
+      "Steroids with an undrained abscess increase the risk of sepsis and perforation.",
+      "Resection may be needed later, but draining first lets her have elective surgery in better condition.",
+      "Mesalamine has little effect in Crohn disease and does not treat an abscess.",
+    ],
+    steps: [
+      "Crohn disease + fever + tender mass + rim-enhancing collection = intra-abdominal abscess.",
+      "Treat infection first: antibiotics + drainage (percutaneous if over 3 cm and accessible).",
+      "No immunosuppression (steroids, anti-TNF) until the abscess is controlled.",
+      "Then plan biologic therapy or elective resection.",
+    ],
+    reason: "Fever, a tender mass and a rim-enhancing collection next to diseased ileum is a Crohn abscess, caused by a penetrating fistula. The infection must be controlled first, with antibiotics and percutaneous drainage for abscesses over about 3 cm. Steroids or biologics are withheld until it is drained because they increase the risk of sepsis. Afterwards, biologic therapy or an elective resection is planned.",
+    clue: "A rim-enhancing collection next to inflamed terminal ileum in a febrile patient.",
+    trap: "Escalating immunosuppression before draining the abscess.",
+    take: "Crohn abscess: antibiotics + percutaneous drainage first; immunosuppression only once controlled.",
+  },
+  {
+    c: 'asuc-rescue', topic: 'Ulcerative colitis', page: 509,
+    stem: "A 31-year-old man with ulcerative colitis is on day 3 of IV methylprednisolone 60 mg daily for a severe flare. He still has 9 bloody stools a day. Temperature is 37.9 C and pulse 102/min. The abdomen is mildly tender but not distended.\nCRP: 74 mg/L (88 on admission). Albumin: 2.8 g/dL. Hemoglobin: 10.1 g/dL. Stool C difficile: negative.\nFlexible sigmoidoscopy biopsies: no CMV inclusions.\nAbdominal x-ray: transverse colon 4.5 cm.",
+    options: ["Infliximab", "Continue IV steroids for 7 more days", "Oral mesalamine added to the steroids", "Total colectomy today", "Methotrexate"],
+    why: [
+      "Patients who have not responded by day 3 rarely do with more steroids; waiting increases colectomy risk.",
+      "Oral mesalamine is too weak to rescue acute severe colitis.",
+      "Colectomy is for failure of rescue therapy, toxic megacolon, perforation or massive bleeding, none of which is present.",
+      "Methotrexate is not effective for inducing remission in ulcerative colitis.",
+    ],
+    steps: [
+      "Acute severe UC: 6 or more bloody stools a day plus systemic toxicity.",
+      "Exclude C difficile and CMV; start IV steroids, VTE prophylaxis.",
+      "Assess on day 3: still over 8 stools, or 3-8 with CRP over 45 = steroid failure.",
+      "Rescue: infliximab or cyclosporine; colectomy if rescue fails.",
+    ],
+    reason: "Acute severe ulcerative colitis is first treated with IV steroids after excluding C difficile and CMV. Response is judged on day 3: more than 8 stools a day, or 3 to 8 with a CRP over 45 mg/L, predicts steroid failure. Medical rescue with infliximab or cyclosporine is then given, and colectomy is done if rescue fails or a complication develops.",
+    clue: "More than 8 bloody stools a day on day 3 of IV steroids.",
+    trap: "Giving steroids more time, or going straight to colectomy without a rescue attempt.",
+    take: "Acute severe UC not responding by day 3 of IV steroids: infliximab or cyclosporine; colectomy if rescue fails.",
+  },
+  {
+    c: 'sbo-strangulation', topic: 'Small bowel obstruction', page: 515,
+    stem: "A 66-year-old woman who had a hysterectomy 10 years ago has 14 hours of colicky abdominal pain and vomiting. The pain has become constant in the last 3 hours. She has not passed gas. Temperature is 38.2 C, pulse 118/min and blood pressure 108/66 mm Hg. The abdomen is distended with focal tenderness and guarding in the lower abdomen.\nWBC: 18,200/mm3. Lactate: 3.6 mmol/L.\nCT: a closed loop of small bowel with reduced wall enhancement and mesenteric fluid.",
+    options: ["Emergency laparotomy", "Nasogastric decompression and water-soluble contrast challenge", "Observe with IV fluids for 72 hours", "Colonoscopy", "IV neostigmine"],
+    why: [
+      "Decompression and a contrast challenge are for uncomplicated adhesive obstruction without signs of ischemia.",
+      "A trial of nonoperative care is unsafe with signs of strangulation; bowel can die within hours.",
+      "Colonoscopy has no role in small bowel obstruction.",
+      "Neostigmine treats colonic pseudo-obstruction and is contraindicated in mechanical obstruction.",
+    ],
+    steps: [
+      "Prior surgery + colicky pain + vomiting + obstipation = adhesive small bowel obstruction.",
+      "Look for strangulation: fever, tachycardia, constant pain, peritonism, leukocytosis, raised lactate.",
+      "CT signs: closed loop, reduced wall enhancement, mesenteric fluid.",
+      "Any of these = emergency surgery; none = NG tube, fluids, contrast challenge.",
+    ],
+    reason: "Most adhesive small bowel obstructions settle with nasogastric decompression and fluids. But a change to constant pain, fever, tachycardia, focal peritonism, leukocytosis and a raised lactate indicate strangulation. A closed loop with poor wall enhancement on CT confirms ischemia. That needs emergency laparotomy before the bowel becomes gangrenous.",
+    clue: "A closed loop with reduced wall enhancement plus fever, tachycardia and raised lactate.",
+    trap: "Continuing conservative management when there are signs of ischemia.",
+    take: "SBO with signs of strangulation (fever, tachycardia, peritonism, lactate, closed loop): surgery now.",
+  },
+  {
+    c: 'sibo-scleroderma', topic: 'SIBO', page: 512,
+    stem: "A 54-year-old woman with systemic sclerosis for 9 years has 6 months of bloating, flatulence and loose, foul-smelling stools. She has lost 4 kg. She has Raynaud phenomenon and sclerodactyly. She takes a proton pump inhibitor for reflux.\nHemoglobin: 10.9 g/dL. MCV: 104 fL. Vitamin B12: low. Folate: high. Celiac serology: negative.\nStool cultures: negative.",
+    options: ["Glucose hydrogen breath test or empiric rifaximin", "Colonoscopy with random biopsies for colitis", "Gluten-free diet", "Pancreatic enzyme replacement with each meal", "Loperamide"],
+    why: [
+      "Random colon biopsies look for microscopic colitis, which causes watery, not fatty, diarrhea and does not explain the B12 and folate pattern.",
+      "Celiac serology is negative.",
+      "Pancreatic insufficiency causes steatorrhea, but folate would not be high and she has no pancreatic disease.",
+      "Slowing transit further would worsen bacterial overgrowth.",
+    ],
+    steps: [
+      "Scleroderma causes small bowel dysmotility; PPIs remove the acid barrier.",
+      "Bloating, diarrhea, steatorrhea and weight loss = malabsorption.",
+      "Bacteria consume B12 (low) and make folate (high): classic SIBO pattern.",
+      "Confirm with a breath test or treat empirically with rifaximin.",
+    ],
+    reason: "Systemic sclerosis slows small bowel motility, and her PPI removes acid protection, both risks for small intestinal bacterial overgrowth. Bacteria use up vitamin B12 and produce folate, so a low B12 with a high folate is characteristic. A glucose or lactulose hydrogen breath test confirms it, or an empiric course of rifaximin is reasonable when suspicion is high.",
+    clue: "Low B12 with high folate in a patient with scleroderma.",
+    trap: "Missing the B12-low, folate-high pattern and chasing other causes of steatorrhea.",
+    take: "Dysmotility (scleroderma, diabetes) + bloating + low B12 + high folate: SIBO; breath test or rifaximin.",
+  },
+  {
+    c: 'celiac-iga', topic: 'Celiac disease', page: 510,
+    stem: "A 24-year-old woman has 1 year of bloating, loose stools and fatigue. She also has recurrent sinus infections. Her sister has celiac disease. She eats a normal diet including wheat. She has no rash, and her examination is normal apart from pallor.\nHemoglobin: 10.6 g/dL. MCV: 74 fL. Ferritin: 6 ng/mL. ALT: 58 U/L.\nTissue transglutaminase IgA: negative. Total serum IgA: under 7 mg/dL (low).",
+    options: ["tTG IgG or deamidated gliadin peptide IgG", "Celiac disease excluded; reassure her", "Start a gluten-free diet without further testing", "HLA-DQ2 and DQ8 testing to confirm celiac disease", "Oral iron and repeat testing in a year"],
+    why: [
+      "A negative IgA test is meaningless when she makes no IgA; celiac disease is not excluded.",
+      "Starting the diet before testing makes later serology and biopsy falsely negative.",
+      "HLA testing can rule celiac disease out if negative, but a positive result cannot confirm it.",
+      "Iron treats the deficiency but ignores a likely cause of malabsorption.",
+    ],
+    steps: [
+      "Iron deficiency, raised ALT and a family history = strong pretest probability of celiac.",
+      "tTG-IgA is the screening test only if total IgA is normal.",
+      "IgA deficiency (common in celiac; recurrent sinus infections fit) = falsely negative tTG-IgA.",
+      "Use IgG-based tests (tTG-IgG or DGP-IgG), then duodenal biopsy if positive, all while eating gluten.",
+    ],
+    reason: "Celiac disease is likely: iron deficiency anemia, raised ALT, bloating and an affected sister. The tTG-IgA test is falsely negative in IgA deficiency, which is more common in celiac disease and fits her recurrent sinus infections. IgG-based tests, tTG-IgG or deamidated gliadin peptide IgG, are used instead, followed by duodenal biopsy if positive, all while she still eats gluten.",
+    clue: "Negative tTG-IgA with a low total IgA.",
+    trap: "Taking a negative tTG-IgA at face value without checking total IgA.",
+    take: "Celiac screening: always check total IgA; if low, use tTG-IgG or DGP-IgG.",
+  },
+];

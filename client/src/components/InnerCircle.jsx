@@ -48,7 +48,7 @@ const TRACKS = [
   {
     id: 'challenge', label: 'Challenge', icon: '🧩', lines: '5–8 lines', kind: 'Up to 10 with labs',
     purpose: 'Integrate multiple clinical findings, interpret investigations and make difficult next-best-step decisions.',
-    soon: true,
+    seconds: 120, mode: 'inner_circle_ch',
   },
 ];
 const trackOf = (id) => TRACKS.find(t => t.id === id && !t.soon) || TRACKS[0];
@@ -280,7 +280,8 @@ function TrackPicker({ track, setTrack }) {
 
 function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, track, setTrack, onStart, onExit }) {
   const T = trackOf(track);
-  const clinical = T.id === 'clinical';
+  const clinical = T.id !== 'rapid';
+  const challenge = T.id === 'challenge';
   const live = catalog?.systems || [];
   const system = live.find(s => s.id === systemId);
   const chosen = live.filter(s => systems.includes(s.id));
@@ -337,7 +338,14 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         <TrackPicker track={T.id} setTrack={setTrack} />
         <span className="ic-eyebrow">STEP 2 CK · {T.label.toUpperCase()}</span>
         <h1 className="ic-title">{title}</h1>
-        {clinical ? (
+        {challenge ? (
+          <p className="ic-lede">
+            Long Step 2 CK vignettes, with labs, that make you put several findings together and choose the hard next
+            step, where the obvious answer is often the trap. After you answer, the explanation walks the reasoning one
+            finding at a time, names the deciding clue and the trap, and says why each wrong option is wrong here and
+            when it would have been right.
+          </p>
+        ) : clinical ? (
           <p className="ic-lede">
             Step 2 CK-style vignettes that make you use each Inner Circle concept: the diagnosis, the next best step,
             the right test or the first-line treatment. Each explanation walks through the clinical reasoning, names
@@ -351,11 +359,12 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
             come back to your knowledge gaps later.
           </p>
         )}
-        {clinical && !live.length && catalog && <p className="ic-note">No Clinical Application questions yet.</p>}
+        {clinical && !live.length && catalog && <p className="ic-note">No {T.label} questions yet.</p>}
 
         <div className="ic-howto" aria-label="How it works">
           <span><b>{T.seconds} s</b> per question</span>
-          {clinical && <span><b>Ask me again</b> · a new scenario, same concept</span>}
+          {clinical && !challenge && <span><b>Ask me again</b> · a new scenario, same concept</span>}
+          {challenge && <span><b>Step by step</b> reasoning · the trap named</span>}
           {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions · <b>+10 s</b> each</span>}
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
@@ -450,7 +459,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         {error && <p className="ic-error" role="alert">{error}</p>}
         <div className="ic-start-row">
           <button type="button" className="ic-start" disabled={!pool} onClick={onStart}>
-            {pool ? <>Start block <span className="ic-start-n">{blockN} questions · ~{Math.max(1, Math.round((blockN * (clinical ? 150 : 75)) / 60))} min</span></>
+            {pool ? <>Start block <span className="ic-start-n">{blockN} questions · ~{Math.max(1, Math.round((blockN * (challenge ? 240 : clinical ? 150 : 75)) / 60))} min</span></>
               : !catalog ? 'Loading…' : byRating.length ? 'No questions with that rating here' : 'No questions here yet'}
           </button>
           <button type="button" className="ic-link" onClick={onExit}>← Story Mode</button>
@@ -464,10 +473,10 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
 
 function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating, onAskAgain, again }) {
   const answered = picked !== null;
-  const clinical = q.track === 'clinical';
-  // Picture questions get 10 extra seconds to look at the image; a Clinical
-  // Application vignette is longer, so it has its own clock.
-  const base = clinical ? trackOf('clinical').seconds : SECONDS;
+  const clinical = q.track === 'clinical' || q.track === 'challenge';
+  // Picture questions get 10 extra seconds to look at the image; Clinical
+  // Application and Challenge vignettes are longer, so each has its own clock.
+  const base = clinical ? trackOf(q.track).seconds : SECONDS;
   const limit = q.image ? base + IMAGE_BONUS : base;
   const [msLeft, setMsLeft] = useState(limit * 1000);
   const [struck, setStruck] = useState(() => new Set());
@@ -651,7 +660,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
               <span className="ic-source">Inner Circle notes · p. {q.page} · {q.topic}</span>
             </>
           )}
-          {clinical && (
+          {q.track === 'clinical' && (
             <div className="ic-again">
               {again?.queued ? (
                 <p className="ic-again-note" role="status">✓ A different scenario on this concept is added at the end of the block.</p>
@@ -694,10 +703,24 @@ function ClinicalExplanation({ q, picked }) {
         <h3 className="ic-ca-h">Clinical reasoning</h3>
         <Explanation text={q.reason} />
       </section>
+      {q.steps?.length > 0 && (
+        <section className="ic-ca-part">
+          <h3 className="ic-ca-h">Step by step</h3>
+          <ol className="ic-ca-steps">
+            {q.steps.map((st, i) => <li key={i} style={{ '--i': i }}>{st}</li>)}
+          </ol>
+        </section>
+      )}
       <section className="ic-ca-part ic-ca-clue">
         <h3 className="ic-ca-h"><span aria-hidden="true">🔑</span> Decisive clue</h3>
         <p>{q.clue}</p>
       </section>
+      {q.trap && (
+        <section className="ic-ca-part ic-ca-trap">
+          <h3 className="ic-ca-h"><span aria-hidden="true">⚠️</span> The trap</h3>
+          <p>{q.trap}</p>
+        </section>
+      )}
       <section className="ic-ca-part">
         <h3 className="ic-ca-h">Why the other options are incorrect</h3>
         <ul className="ic-ca-why">
@@ -724,7 +747,7 @@ function ClinicalExplanation({ q, picked }) {
 }
 
 function RatingBar({ q, rating, onNext }) {
-  const sql = q.track === 'clinical' ? 'inner-circle-clinical-ratings-migration.sql' : 'inner-circle-ratings-migration.sql';
+  const sql = { clinical: 'inner-circle-clinical-ratings-migration.sql', challenge: 'inner-circle-challenge-ratings-migration.sql' }[q.track] || 'inner-circle-ratings-migration.sql';
   if (!rating.signedIn) return <p className="ic-note">Sign in to rate your recall and build a Knowledge Gap list.</p>;
   const current = rating.ratings[q.id];
   return (
@@ -857,7 +880,7 @@ export default function InnerCircle({ onExit }) {
   const chosenNames = (catalog?.systems || []).filter(s => systems.includes(s.id)).map(s => s.name);
   const systemName = chosenNames.length ? chosenNames.join(' + ') : null;
   const study = useStudySession({ mode: RATING_MODE, active: phase === 'run' && !paused, subject: systemName });
-  useStudyActivity(phase === 'run' ? (T.id === 'clinical' ? 'Inner Circle · Clinical' : 'Inner Circle') : null, systemName, RATING_MODE);
+  useStudyActivity(phase === 'run' ? ({ clinical: 'Inner Circle · Clinical', challenge: 'Inner Circle · Challenge' }[T.id] || 'Inner Circle') : null, systemName, RATING_MODE);
   useEffect(() => { if (phase === 'results') study.flush(); }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

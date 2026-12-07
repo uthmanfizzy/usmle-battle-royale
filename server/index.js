@@ -6278,7 +6278,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // Rapid, question_id = mwr_<case>) needs mw-rapid-ratings-migration.sql.
 // inner_circle_ca (Inner Circle Clinical Application, question_id =
 // icca_<system>-<hash>) needs inner-circle-clinical-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics'];
+// inner_circle_ch (Inner Circle Challenge, question_id = icch_<system>-<hash>)
+// needs inner-circle-challenge-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14674,6 +14676,7 @@ const FA_STUDY_MODES = {
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
+  inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: a 5-10 line vignette, reasoning steps and a 6-part explanation
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation
   amboss_200_concepts_practice: { perItem: 180 }, // a long vignette and its HY explanation

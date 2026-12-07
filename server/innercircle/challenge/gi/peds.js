@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Pediatric GI (notes pp. 546-566).
+
+module.exports = [
+  {
+    c: 'malrotation', topic: 'Midgut volvulus', page: 556,
+    stem: "A 6-day-old boy born at term has had 4 episodes of green vomiting since this morning. He fed well and passed meconium on day 1. He is alert and pink. Pulse is 150/min, capillary refill 2 seconds, and blood pressure normal for age. The abdomen is soft and not distended, and he does not seem tender. There is no blood in the diaper.\nAbdominal x-ray: normal bowel gas pattern, no free air.",
+    options: ["Upper gastrointestinal contrast study", "Abdominal ultrasound for pyloric stenosis", "Discharge with reflux precautions", "Contrast enema", "Observation and repeat x-ray in 12 hours"],
+    why: [
+      "Pyloric stenosis causes non-bilious vomiting at 2-8 weeks of age.",
+      "Bilious vomiting in a newborn is never reflux until proven otherwise.",
+      "A contrast enema helps in distal obstruction (Hirschsprung, meconium ileus) with distension and delayed meconium.",
+      "Waiting risks bowel infarction; a normal x-ray does not exclude volvulus.",
+    ],
+    steps: [
+      "Bilious vomiting in a newborn = malrotation with midgut volvulus until proven otherwise.",
+      "A normal exam and x-ray do not exclude it.",
+      "Stable: urgent upper GI contrast study (duodenojejunal junction position, corkscrew sign).",
+      "Unstable or peritonitis: straight to surgery (Ladd procedure).",
+    ],
+    reason: "Bilious vomiting in a newborn is malrotation with midgut volvulus until proven otherwise, because the bowel can infarct within hours. A normal examination and x-ray do not exclude it. In a stable infant, an urgent upper GI contrast study shows an abnormally placed duodenojejunal junction or a corkscrew duodenum. An unstable infant goes directly to surgery for a Ladd procedure.",
+    clue: "Bilious vomiting in a stable newborn with a normal x-ray.",
+    trap: "Being reassured by a well-looking baby and a normal x-ray.",
+    take: "Neonatal bilious vomiting: urgent upper GI series if stable; laparotomy if unstable.",
+  },
+  {
+    c: 'intussusception', topic: 'Intussusception', page: 563,
+    stem: "A 9-month-old girl has had episodes of inconsolable crying for 12 hours, during which she draws up her legs, followed by periods of lethargy. She vomited twice and passed a stool with mucus and a little blood. After a 20 mL/kg fluid bolus, pulse is 140/min and capillary refill 2 seconds. The abdomen is soft with a sausage-shaped mass in the right upper quadrant and no guarding.\nAbdominal x-ray: no free air.\nUltrasound: a target-shaped mass in the right upper quadrant.",
+    options: ["Air or hydrostatic contrast enema reduction", "Emergency laparotomy", "CT of the abdomen", "Observation with repeat ultrasound in 6 hours", "Stool culture and IV antibiotics"],
+    why: [
+      "Surgery is for peritonitis, perforation, shock that does not respond, or a failed enema.",
+      "Ultrasound has already made the diagnosis; CT adds radiation without benefit.",
+      "Waiting risks bowel ischemia and perforation.",
+      "Blood and mucus here come from venous congestion of the bowel, not infection.",
+    ],
+    steps: [
+      "Colicky pain, lethargy, red-currant stool, sausage mass, 6 months to 3 years = intussusception.",
+      "Ultrasound target sign confirms it.",
+      "Stable without peritonitis or free air: air or contrast enema (diagnostic and therapeutic).",
+      "Perforation, peritonitis, instability or failed enema: surgery.",
+    ],
+    reason: "Episodic crying with drawn-up legs, lethargy, bloody mucoid stool and a sausage-shaped mass in an infant is intussusception, confirmed by a target sign on ultrasound. In a stable child without peritonitis or free air, an air or contrast enema both confirms and reduces it. Surgery is reserved for perforation, peritonitis, instability or a failed enema.",
+    clue: "Target sign on ultrasound in a child who is stable after fluids, with no free air.",
+    trap: "Going to surgery when an enema can reduce it.",
+    take: "Intussusception, stable: enema reduction; peritonitis, free air or failure: surgery.",
+  },
+  {
+    c: 'pyloric-alkalosis', topic: 'Pyloric stenosis', page: 557,
+    stem: "A 5-week-old firstborn boy has 5 days of forceful, non-bilious vomiting after every feed. He seems hungry right after vomiting. He has had fewer wet diapers. He looks thin, with a sunken fontanelle. An olive-shaped mass is felt in the epigastrium after he vomits.\nNa: 133 mEq/L. K: 2.9 mEq/L. Cl: 86 mEq/L. HCO3: 34 mEq/L.\nUltrasound: pyloric muscle 5 mm thick, channel 19 mm long.",
+    options: ["Correct fluids and electrolytes, then pyloromyotomy", "Pyloromyotomy today, correcting fluids during surgery", "Upper gastrointestinal contrast study", "Thicken the feeds and observe", "IV ranitidine"],
+    why: [
+      "Operating with an uncorrected alkalosis risks post-operative apnea; surgery is never an emergency here.",
+      "Ultrasound has confirmed the diagnosis; a contrast study is for unclear cases.",
+      "Feed thickening is for reflux; this is a mechanical obstruction.",
+      "Acid suppression does not relieve the obstruction.",
+    ],
+    steps: [
+      "Projectile non-bilious vomiting, hungry baby, 2-8 weeks, firstborn boy, olive mass = pyloric stenosis.",
+      "Ultrasound: muscle 3-4 mm or more, channel 15-17 mm or more.",
+      "Vomiting HCl causes hypochloremic, hypokalemic metabolic alkalosis.",
+      "Correct fluids and electrolytes first (bicarbonate under 30, chloride over 100), then pyloromyotomy.",
+    ],
+    reason: "Projectile non-bilious vomiting in a hungry 5-week-old firstborn boy with an olive mass is pyloric stenosis, confirmed by ultrasound. Loss of gastric acid causes hypochloremic, hypokalemic metabolic alkalosis. Surgery must wait until fluids and electrolytes are corrected, because alkalosis increases the risk of apnea after anesthesia. Pyloromyotomy follows.",
+    clue: "Hypochloremic, hypokalemic metabolic alkalosis with a bicarbonate of 34.",
+    trap: "Rushing to theater: pyloric stenosis is a medical emergency, not a surgical one.",
+    take: "Pyloric stenosis: correct the alkalosis and dehydration first, then pyloromyotomy.",
+  },
+  {
+    c: 'hirschsprung', topic: 'Hirschsprung disease', page: 562,
+    stem: "A 3-day-old boy born at term has not passed meconium. Since yesterday he has had increasing abdominal distension and two episodes of bilious vomiting. He has Down syndrome. On rectal examination, the rectum is empty and tight, and withdrawing the finger releases an explosive gush of stool and gas.\nAbdominal x-ray: dilated loops of bowel throughout, no air in the rectum.\nContrast enema: a narrow rectum with a cone-shaped transition to dilated sigmoid colon.",
+    options: ["Rectal suction biopsy", "Sweat chloride test", "Repeat contrast enema in 1 week", "Anorectal manometry as the definitive test", "Thyroid function tests"],
+    why: [
+      "A sweat test looks for cystic fibrosis (meconium ileus), which shows microcolon and inspissated meconium in the ileum, not a transition zone.",
+      "The enema suggests the diagnosis; tissue confirms it now.",
+      "Manometry can support the diagnosis but is less reliable in newborns; biopsy is the gold standard.",
+      "Hypothyroidism causes constipation but not a transition zone with failure to pass meconium.",
+    ],
+    steps: [
+      "No meconium in 48 hours + distension + bilious vomiting + explosive stool after rectal exam = Hirschsprung disease.",
+      "Down syndrome is a risk factor.",
+      "Contrast enema: narrow distal segment with a transition zone.",
+      "Confirm with rectal suction biopsy (absent ganglion cells), then surgical pull-through.",
+    ],
+    reason: "Failure to pass meconium in the first 48 hours, distension, bilious vomiting and an explosive release of stool after rectal examination suggest Hirschsprung disease, which is more common in Down syndrome. A contrast enema showing a transition zone supports it. The diagnosis is confirmed by rectal suction biopsy showing absent ganglion cells and hypertrophied nerve fibers.",
+    clue: "A transition zone on contrast enema and an explosive gush after rectal exam.",
+    trap: "Treating the enema as the definitive test: biopsy confirms the diagnosis.",
+    take: "Suspected Hirschsprung: rectal suction biopsy (no ganglion cells) confirms it.",
+  },
+  {
+    c: 'biliary-atresia', topic: 'Biliary atresia', page: 560,
+    stem: "A 5-week-old girl born at term is brought in for jaundice that has persisted since the first week of life. She is feeding and gaining weight well. Her stools have become pale, and her urine stains the diaper yellow. The liver is firm and palpable 3 cm below the costal margin.\nTotal bilirubin: 8.1 mg/dL. Direct bilirubin: 6.2 mg/dL. GGT: 680 U/L.\nUltrasound: small, irregular gallbladder; triangular cord sign at the porta hepatis.\nHepatobiliary scan: no excretion into the bowel at 24 hours.",
+    options: ["Intraoperative cholangiogram and Kasai procedure", "Phototherapy", "Stop breastfeeding for 48 hours and recheck", "Repeat bilirubin in 2 weeks", "Liver transplantation as the first operation"],
+    why: [
+      "Phototherapy treats unconjugated hyperbilirubinemia; this is conjugated.",
+      "Breast milk jaundice is unconjugated and does not cause pale stools.",
+      "Every week of delay lowers the success of the Kasai procedure; it works best before 60 days.",
+      "Transplant is for failed Kasai or late presentation with cirrhosis.",
+    ],
+    steps: [
+      "Jaundice beyond 2 weeks: check direct bilirubin.",
+      "Direct (conjugated) bilirubin over 1 mg/dL, pale stools, dark urine = cholestasis: biliary atresia until excluded.",
+      "Ultrasound (abnormal gallbladder, triangular cord) and HIDA (no excretion) support it.",
+      "Confirm with intraoperative cholangiogram and proceed to Kasai, ideally before 60 days.",
+    ],
+    reason: "Jaundice beyond 2 weeks with a raised direct bilirubin, pale stools and dark urine is neonatal cholestasis, and biliary atresia must be excluded quickly. An abnormal gallbladder, the triangular cord sign and no excretion on hepatobiliary scan support it. An intraoperative cholangiogram confirms the diagnosis and a Kasai portoenterostomy is done at once; it works best before about 60 days of age.",
+    clue: "Conjugated jaundice with pale stools and no excretion into the bowel on HIDA.",
+    trap: "Treating prolonged jaundice as unconjugated (breast milk or physiological) without checking the direct bilirubin.",
+    take: "Conjugated jaundice + pale stools in an infant: biliary atresia; cholangiogram and Kasai before 60 days.",
+  },
+];

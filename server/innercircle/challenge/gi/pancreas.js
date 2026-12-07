@@ -1,0 +1,111 @@
+'use strict';
+
+// Inner Circle · Challenge · GI · Pancreas & Spleen (notes pp. 500-507).
+
+module.exports = [
+  {
+    c: 'infected-necrosis', topic: 'Infected necrosis', page: 502,
+    stem: "A 56-year-old man is on day 16 of admission for severe alcohol-related acute pancreatitis. He was improving on nasojejunal feeds but now has a new fever of 38.9 C and rising WBC. He is hemodynamically stable and his kidneys are working.\nWBC: 21,000/mm3. CRP: rising. Blood cultures: pending.\nContrast CT: a 10 cm heterogeneous collection replacing the pancreatic body, with gas bubbles inside and an incomplete wall.",
+    options: ["IV meropenem, delaying drainage until walled off", "Open surgical necrosectomy now to remove the infected tissue", "Stop the nasojejunal feeds", "CT-guided fine-needle aspiration before any antibiotics", "Prophylactic fluconazole only"],
+    why: [
+      "Early open necrosectomy has high mortality; intervention is delayed until about 4 weeks when the wall matures, unless the patient deteriorates.",
+      "Enteral feeding protects the gut barrier and should continue.",
+      "FNA is not needed when gas in the collection already shows infection.",
+      "Fungal prophylaxis is not routine and does not treat bacterial infected necrosis.",
+    ],
+    steps: [
+      "Severe pancreatitis + fever after the first week + gas in necrosis = infected necrosis.",
+      "Start antibiotics that penetrate necrosis (carbapenem, or quinolone + metronidazole).",
+      "Step-up approach: delay intervention until the collection walls off (around 4 weeks).",
+      "Then endoscopic or percutaneous drainage, and necrosectomy only if needed.",
+    ],
+    reason: "Gas within a necrotic collection after the first week of severe pancreatitis means infected necrosis. Antibiotics that penetrate necrosis, such as a carbapenem, are started. If the patient is stable, drainage is delayed until the collection develops a wall, at about 4 weeks, and then done endoscopically or percutaneously in a step-up approach. Early open surgery carries high mortality.",
+    clue: "Gas bubbles in the necrotic collection with new fever in the second to third week.",
+    trap: "Rushing to surgery: early open necrosectomy has worse outcomes than a delayed step-up approach.",
+    take: "Infected necrosis: carbapenem, delay intervention about 4 weeks (walled off), then step-up drainage.",
+  },
+  {
+    c: 'htg-pancreatitis', topic: 'Causes of pancreatitis', page: 501,
+    stem: "A 39-year-old man with poorly controlled type 2 diabetes is admitted with severe epigastric pain radiating to the back and vomiting. He drinks rarely. His serum looks milky when drawn. He is alert, with pulse 104/min and blood pressure 128/80 mm Hg.\nLipase: 6 times normal. Triglycerides: 2,400 mg/dL. Glucose: 342 mg/dL. Anion gap: normal. Calcium: 8.6 mg/dL.\nUltrasound: no gallstones; normal bile duct.",
+    options: ["IV insulin infusion with dextrose as needed", "Oral fenofibrate as the only treatment", "ERCP", "Start atorvastatin", "Oral pancrelipase"],
+    why: [
+      "Fibrates are started for long-term prevention once he can eat; they do not lower triglycerides fast enough acutely.",
+      "There are no gallstones or duct dilation; ERCP has no role.",
+      "Statins lower LDL, not severely raised triglycerides.",
+      "Enzyme replacement treats exocrine insufficiency in chronic pancreatitis.",
+    ],
+    steps: [
+      "No gallstones, no alcohol, milky serum, triglycerides over 1000 = hypertriglyceridemic pancreatitis.",
+      "Usual supportive care (fluids, analgesia, early feeding when able).",
+      "Lower triglycerides fast: IV insulin (activates lipoprotein lipase), with dextrose to avoid hypoglycemia.",
+      "Plasmapheresis if severe and insulin fails; then fibrate, diet and diabetes control.",
+    ],
+    reason: "Triglycerides over 1000 mg/dL with no gallstones or alcohol mean hypertriglyceridemic pancreatitis, the third most common cause. Alongside supportive care, an IV insulin infusion lowers triglycerides quickly by activating lipoprotein lipase; dextrose is added if glucose falls. Plasmapheresis is an option in severe cases. Long term, a fibrate, diet and glucose control prevent recurrence.",
+    clue: "Triglycerides of 2,400 mg/dL with milky serum and no gallstones.",
+    trap: "Relying on an oral fibrate to fix an acute triglyceride crisis.",
+    take: "Pancreatitis with triglycerides over 1000: IV insulin (with dextrose); later fibrate.",
+  },
+  {
+    c: 'ipmn-worrisome', topic: 'Pancreatic cyst', page: 504,
+    stem: "A 72-year-old woman has a CT for kidney stones that shows a cystic lesion in the head of the pancreas. MRI with MRCP shows a 3.4 cm cyst communicating with a main pancreatic duct that is dilated to 7 mm. There is no enhancing solid component. She has no abdominal pain, weight loss, jaundice or history of pancreatitis.\nCA 19-9: 28 U/mL. Bilirubin: normal. Lipase: normal.",
+    options: ["Endoscopic ultrasound with fine-needle aspiration", "Pancreaticoduodenectomy now", "Repeat MRI in 2 years", "No follow-up because she has no symptoms", "ERCP with pancreatic duct stent"],
+    why: [
+      "Surgery is for high-risk stigmata: jaundice, an enhancing solid component, or a main duct of 10 mm or more.",
+      "Two-year imaging is for small cysts without worrisome features.",
+      "Asymptomatic cysts can still be precancerous; a cyst with worrisome features needs evaluation.",
+      "ERCP has no diagnostic or therapeutic role for an asymptomatic cyst.",
+    ],
+    steps: [
+      "A cyst communicating with the duct = probably an IPMN (a precursor of cancer).",
+      "Worrisome features: cyst 3 cm or more, main duct 5-9 mm, thick walls, rising CA 19-9.",
+      "High-risk stigmata (surgery): jaundice, enhancing solid part, main duct 10 mm or more.",
+      "Worrisome features without stigmata = EUS with FNA.",
+    ],
+    reason: "A pancreatic cyst communicating with the duct suggests an intraductal papillary mucinous neoplasm, which can become cancer. A cyst of 3 cm or more and a main duct of 5 to 9 mm are worrisome features, so endoscopic ultrasound with fine-needle aspiration is next. High-risk stigmata, such as jaundice, an enhancing solid component or a main duct of 10 mm or more, would justify going straight to surgery.",
+    clue: "A cyst 3 cm or more with a main duct of 7 mm (worrisome features, not high-risk stigmata).",
+    trap: "Operating on worrisome features alone, or dismissing a cyst because it causes no symptoms.",
+    take: "Pancreatic cyst with worrisome features: EUS-FNA; high-risk stigmata: surgery.",
+  },
+  {
+    c: 'pseudocyst-symptomatic', topic: 'Pancreatic pseudocyst', page: 504,
+    stem: "A 45-year-old man had acute alcohol-related pancreatitis 9 weeks ago. Since discharge he has had early satiety, postprandial pain and vomiting, and has lost 6 kg. He is afebrile. Examination shows a tender epigastric fullness.\nLipase: mildly raised. Bilirubin: normal. WBC: normal.\nCT: a 9 cm round fluid collection with a well-defined wall, no solid debris, compressing the back of the stomach.",
+    options: ["Endoscopic transmural drainage into the stomach", "Percutaneous external catheter drainage", "Observation and repeat CT in 6 weeks", "Distal pancreatectomy", "IV antibiotics"],
+    why: [
+      "External percutaneous drains risk a long-term pancreaticocutaneous fistula; they are used for unwalled or infected collections in unstable patients.",
+      "Observation is for asymptomatic pseudocysts, whatever the size; he has symptoms.",
+      "Resection is far more invasive and not needed for a benign fluid collection.",
+      "There are no signs of infection.",
+    ],
+    steps: [
+      "Over 4 weeks after pancreatitis + a walled fluid collection without debris = pseudocyst.",
+      "Asymptomatic: observe (many resolve).",
+      "Symptomatic (pain, gastric outlet obstruction, infection, bleeding): drain.",
+      "Best route when it abuts the stomach: endoscopic transmural (cystgastrostomy).",
+    ],
+    reason: "A walled-off fluid collection more than 4 weeks after pancreatitis, with no solid debris, is a pseudocyst. Asymptomatic pseudocysts are observed, whatever their size. This one causes early satiety, pain and vomiting by compressing the stomach, so it needs drainage. Endoscopic transmural drainage into the stomach is preferred because it avoids an external fistula and surgery.",
+    clue: "A symptomatic, walled pseudocyst pressing on the stomach 9 weeks after pancreatitis.",
+    trap: "Draining based on size alone, or choosing an external drain that can leave a fistula.",
+    take: "Pseudocyst: observe if asymptomatic; if symptomatic, endoscopic cystgastrostomy.",
+  },
+  {
+    c: 'idiopathic-recurrent', topic: 'Idiopathic recurrent pancreatitis', page: 501,
+    stem: "A 61-year-old woman has her second episode of acute pancreatitis in 8 months; both were mild. She does not drink alcohol, takes no medications, and has never smoked. Her gallbladder is in place.\nTriglycerides: 160 mg/dL. Calcium: 9.3 mg/dL. IgG4: normal.\nUltrasound (twice): no gallstones or sludge; normal bile duct.\nContrast CT after recovery: mild peripancreatic edema only, no mass.",
+    options: ["Endoscopic ultrasound", "Empiric cholecystectomy", "ERCP with sphincterotomy", "Genetic testing for PRSS1 and CFTR as the first step", "Reassure her that no further tests are needed"],
+    why: [
+      "Empiric cholecystectomy may be considered later, but small tumors and microlithiasis should be looked for first.",
+      "ERCP has a significant risk of pancreatitis and is not a diagnostic test in this setting.",
+      "Genetic testing is more useful in younger patients; at 61 a hidden tumor is a bigger concern.",
+      "Recurrent unexplained pancreatitis after age 40 needs a search for a small tumor.",
+    ],
+    steps: [
+      "Common causes excluded: gallstones (US twice), alcohol, triglycerides, calcium, drugs, IgG4.",
+      "Next most likely: microlithiasis or a small tumor (pancreatic cancer, IPMN) causing duct obstruction.",
+      "EUS sees small stones, sludge and small masses that CT misses.",
+      "Younger patients: also consider genetic causes.",
+    ],
+    reason: "When gallstones, alcohol, hypertriglyceridemia, hypercalcemia, drugs and autoimmune disease are excluded, recurrent pancreatitis is often due to microlithiasis or, in older adults, a small pancreatic tumor that obstructs the duct. Endoscopic ultrasound is the best next test because it detects tiny stones and small masses missed by CT and ultrasound.",
+    clue: "Recurrent pancreatitis over age 40 with all common causes excluded.",
+    trap: "Labelling it idiopathic without EUS, and missing a small obstructing tumor.",
+    take: "Unexplained recurrent pancreatitis, especially over 40: EUS for microlithiasis or a small tumor.",
+  },
+];

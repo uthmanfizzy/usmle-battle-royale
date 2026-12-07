@@ -43,6 +43,7 @@ const MODE_META = {
   fa_hy_qs:               { icon: '🎯', label: 'FA HY Qs'          },
   inner_circle:           { icon: '⭕', label: 'Inner Circle'      },
   inner_circle_ca:        { icon: '🩺', label: 'Inner Circle · Clinical' },
+  inner_circle_ch:        { icon: '🧩', label: 'Inner Circle · Challenge' },
   fa_trivia:              { icon: '🎪', label: 'FA Trivia'         },
   hy_arrows:              { icon: '↕️', label: 'HY Arrows'         },
   anki:                   { icon: '🧠', label: 'Anki'              },
