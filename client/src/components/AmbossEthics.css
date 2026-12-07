@@ -73,13 +73,13 @@
 @keyframes ae-tilt { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
 @keyframes ae-counter { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-10deg); } }
 
-.ae-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.ae-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 @media (max-width: 820px) { .ae-modes { grid-template-columns: minmax(0, 1fr); } }
 .ae-mode { position: relative; overflow: hidden; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 22px; cursor: pointer;
   border: 1px solid var(--line); background: var(--card); transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; animation: ae-in 0.5s both; }
 .ae-mode:nth-child(2) { animation-delay: 0.08s; } .ae-mode:nth-child(3) { animation-delay: 0.16s; }
 .ae-mode::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 90% 0%, rgba(var(--mc), 0.25), rgba(0, 0, 0, 0) 60%); }
-.ae-mode--rounds { --mc: var(--lime); } .ae-mode--swipe { --mc: 251, 191, 36; } .ae-mode--book { --mc: var(--teal); } .ae-mode--review { --mc: 255, 140, 120; }
+.ae-mode--rounds { --mc: var(--lime); } .ae-mode--swipe { --mc: 251, 191, 36; } .ae-mode--qbank { --mc: var(--teal); }
 .ae-mode:disabled { opacity: 0.55; cursor: default; transform: none; }
 .ae-mode:hover { transform: translateY(-4px); border-color: rgba(var(--mc), 0.7); box-shadow: 0 14px 40px rgba(var(--mc), 0.2); }
 .ae-mode > * { position: relative; }
@@ -246,20 +246,6 @@
 .ae-last.ok { background: rgba(var(--ok), 0.1); } .ae-last.bad { background: rgba(var(--bad), 0.1); }
 
 /* ── Rulebook ────────────────────────────────────────────────────────────── */
-.ae-book { margin-top: 8px; }
-.ae-book-ch { border-radius: 18px; border: 1px solid var(--line); background: var(--card); margin-bottom: 10px; overflow: hidden; animation: ae-in 0.35s both; }
-.ae-book-ch.is-open { border-color: rgba(var(--lime), 0.45); }
-.ae-book-head { width: 100%; display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: none; border: 0; cursor: pointer; text-align: left; font-size: 16px; }
-.ae-book-name { flex: 1; font-weight: 900; }
-.ae-book-n { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(var(--lime), 0.15); color: rgb(var(--lime-lt)); }
-.ae-book-body { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
-.ae-book-rule { display: flex; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.2); animation: ae-in 0.3s both; }
-.ae-book-who { font-size: 26px; }
-.ae-book-rule p { margin: 0; font-size: 14px; line-height: 1.45; }
-.ae-book-sit { color: var(--muted); }
-.ae-book-do { margin-top: 4px !important; color: rgb(var(--ok)); font-weight: 600; }
-.ae-book-r { margin-top: 6px !important; font-weight: 800; color: rgb(var(--lime-lt)); }
-.ae-book-hy { color: var(--muted); font-size: 13px !important; }
 
 @media (max-width: 640px) {
   .ae-hero { flex-direction: column; text-align: center; }
@@ -286,8 +272,3 @@
 .ae-hold-why, .ae-hold-best, .ae-hold-rule { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
 .ae-hold-rule { padding: 10px 12px; border-radius: 12px; background: rgba(132, 204, 22, 0.16); }
 .ae-hold .ae-go { margin-top: 16px; width: 100%; }
-.ae-book-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.ae-toggle { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 13.5px; }
-.ae-toggle.is-on { border-color: rgb(var(--lime)); background: rgba(132, 204, 22, 0.18); font-weight: 700; }
-.ae-reveal { margin-top: 8px; padding: 8px 12px; border-radius: 10px; border: 1px dashed rgba(196, 240, 122, 0.5); background: rgba(132, 204, 22, 0.08); cursor: pointer; font-size: 13.5px; }
-.ae-book-miss { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(255, 120, 110, 0.18); color: rgb(255, 170, 160); }

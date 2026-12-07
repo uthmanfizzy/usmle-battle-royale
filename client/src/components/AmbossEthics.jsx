@@ -6,6 +6,8 @@ import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { useFaRatings, useMyFaRatings } from './FARatings';
 import { RateBar, RateChip, StudyByRating, WEAK, weakRank } from './EthicsRate';
+import EthicsQbank from './EthicsQbank';
+import { AMBOSS_QBANK } from '../ethicsQbank';
 import './AmbossEthics.css';
 
 /**
@@ -18,14 +20,15 @@ import './AmbossEthics.css';
  *   RIGHT/WRONG   a 60-second swipe round: a situation and a response — is it
  *                 the ethical move? Built from the same scenarios (the right
  *                 option or one of the wrong ones), so it drills the rules.
- *   RULEBOOK      every rule, room by room, for a quick review.
+ *   QBANK         exam-style vignettes (A–E), built to teach: a nudge before
+ *                 you answer, and after it every option explains why it is
+ *                 right or wrong, plus how to work it out and one line to keep.
  *
  * Built for learning: every option explains itself once you answer, the rule
  * card names the principle and what it means, and each patient can be rated
  * with the six recall ratings (fa_question_ratings, mode 'amboss_ethics',
- * question_id = scenario id). The hub studies by rating or replays misses;
- * Right/Wrong pauses on a miss until the reason is read; the Rulebook has a
- * cover-the-rule quiz.
+ * question_id = scenario id). The hub studies by rating;
+ * Right/Wrong pauses on a miss until the reason is read.
  *
  * The scenarios are original (ethics/ethicsData.js). Stars and misses are per device.
  */
@@ -68,7 +71,6 @@ function useTypewriter(text, speed = 18) {
 // ── Hub ─────────────────────────────────────────────────────────────────────
 function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
   const [picked, setPicked] = useState(['knowledge_gap', 'careless_miss', 'lucky_guess']);
-  const missed = SCENARIOS.filter(sc => prog._missed?.[sc.id]);
   const ids = useMemo(() => SCENARIOS.map(sc => sc.id), []);
   const cleared = CHAPTERS.filter(c => (prog[c.id]?.stars || 0) > 0).length;
   const stars = CHAPTERS.reduce((n, c) => n + (prog[c.id]?.stars || 0), 0);
@@ -102,16 +104,10 @@ function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
           <span className="ae-mode-name">Right or Wrong?</span>
           <span className="ae-mode-sub">60 seconds. Is that the ethical move? Swipe or tap — fast.</span>
         </button>
-        <button type="button" className="ae-mode ae-mode--book" onClick={() => onMode('book')}>
-          <span className="ae-mode-ic">📖</span>
-          <span className="ae-mode-name">Rulebook</span>
-          <span className="ae-mode-sub">Every rule on one page. Cover the rule and quiz yourself.</span>
-        </button>
-        <button type="button" className="ae-mode ae-mode--review" disabled={!missed.length}
-          onClick={() => onStudy(shuffle(missed), 'Review your misses')}>
-          <span className="ae-mode-ic">🔁</span>
-          <span className="ae-mode-name">Review misses</span>
-          <span className="ae-mode-sub">{missed.length ? `${missed.length} patient${missed.length === 1 ? '' : 's'} you handled badly. Get them right to clear them.` : 'Nothing to review. Miss one and it waits here.'}</span>
+        <button type="button" className="ae-mode ae-mode--qbank" onClick={() => onMode('qbank')}>
+          <span className="ae-mode-ic">📝</span>
+          <span className="ae-mode-name">Ethics Qbank</span>
+          <span className="ae-mode-sub">{AMBOSS_QBANK.length} exam-style questions. Every option explains why it’s right or wrong.</span>
         </button>
       </div>
       <StudyByRating ids={ids} ratings={ratings} picked={picked} onPick={setPicked} signedIn={signedIn} problem={problem} noun="patients"
@@ -438,73 +434,20 @@ function Swipe({ onExit }) {
   );
 }
 
-// ── Rulebook ────────────────────────────────────────────────────────────────
-function Rulebook({ ratings, prog }) {
-  const [open, setOpen] = useState(CHAPTERS[0].id);
-  const [quiz, setQuiz] = useState(false);
-  const [shown, setShown] = useState({});
-  const [weakOnly, setWeakOnly] = useState(false);
-  const keep = (sc) => !weakOnly || prog._missed?.[sc.id] || WEAK.includes(ratings[sc.id]);
-  return (
-    <div className="ae-book">
-      <h2>Rulebook</h2>
-      <div className="ae-book-tools">
-        <button type="button" className={`ae-toggle${quiz ? ' is-on' : ''}`} aria-pressed={quiz} onClick={() => { setQuiz(q => !q); setShown({}); }}>
-          🙈 Quiz me: cover the answers
-        </button>
-        <button type="button" className={`ae-toggle${weakOnly ? ' is-on' : ''}`} aria-pressed={weakOnly} onClick={() => setWeakOnly(w => !w)}>
-          🎯 Only misses and weak ratings
-        </button>
-      </div>
-      {quiz && <p className="ae-muted">Read the situation, say the best move to yourself, then tap to check.</p>}
-      {CHAPTERS.map(c => (
-        <div key={c.id} className={`ae-book-ch${open === c.id ? ' is-open' : ''}`}>
-          <button type="button" className="ae-book-head" onClick={() => { sfx.select(); setOpen(open === c.id ? null : c.id); }}>
-            <span>{c.icon}</span><span className="ae-book-name">{c.name}</span><span className="ae-book-n">{SCENARIOS_BY_CH[c.id].filter(keep).length}</span><span>{open === c.id ? '−' : '+'}</span>
-          </button>
-          {open === c.id && (
-            <div className="ae-book-body">
-              {SCENARIOS_BY_CH[c.id].filter(keep).map(sc => {
-                const hidden = quiz && !shown[sc.id];
-                return (
-                  <div key={sc.id} className="ae-book-rule">
-                    <span className="ae-book-who">{sc.who}</span>
-                    <div>
-                      <p className="ae-book-sit"><b>{sc.name}:</b> “{sc.says}” {ratings[sc.id] && <RateChip rating={ratings[sc.id]} />}{prog._missed?.[sc.id] && <span className="ae-book-miss">missed</span>}</p>
-                      {hidden ? (
-                        <button type="button" className="ae-reveal" onClick={() => setShown(m => ({ ...m, [sc.id]: true }))}>Show the best move and rule</button>
-                      ) : (
-                        <>
-                          <p className="ae-book-do">→ {sc.best}</p>
-                          <p className="ae-book-r">{sc.rule}</p>
-                          {sc.hy?.map((h, i) => <p key={i} className="ae-book-hy">• {h}</p>)}
-                        </>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // ── Page ────────────────────────────────────────────────────────────────────
 export default function AmbossEthics() {
-  const [view, setView] = useState('hub'); // hub | ward | room | done | swipe | book
+  const [view, setView] = useState('hub'); // hub | ward | room | done | swipe | qbank
   const [prog, setProg] = useState(loadProg);
   const [room, setRoom] = useState(null); // { id, title, list }
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState([]);
-  const study = useStudySession({ mode: 'amboss_hy_ethics', active: view === 'room' || view === 'swipe', subject: 'ethics' });
-  const mine = useMyFaRatings(MODE, view === 'hub' || view === 'book');
+  const [qPlaying, setQPlaying] = useState(false);
+  const study = useStudySession({ mode: 'amboss_hy_ethics', active: view === 'room' || view === 'swipe' || (view === 'qbank' && qPlaying), subject: 'ethics' });
+  const mine = useMyFaRatings(MODE, view === 'hub');
   const runIds = useMemo(() => (room ? room.list.map(sc => sc.id) : []), [room]);
   const run = useFaRatings(MODE, runIds);
   const ratings = useMemo(() => ({ ...mine.ratings, ...run.ratings }), [mine.ratings, run.ratings]);
-  useStudyActivity(view === 'room' || view === 'swipe' ? 'Amboss HY Ethics' : null, null, 'amboss_hy_ethics');
+  useStudyActivity(view === 'room' || view === 'swipe' || (view === 'qbank' && qPlaying) ? 'Amboss HY Ethics' : null, null, 'amboss_hy_ethics');
 
   const trust = results.filter(r => r.ok).length * 10;
 
@@ -526,11 +469,6 @@ export default function AmbossEthics() {
     const sc = room.list[idx];
     const next = [...results, { sc, ok }];
     setResults(next);
-    setProg(p => {
-      const m = { ...(p._missed || {}) };
-      if (ok) delete m[sc.id]; else m[sc.id] = true;
-      const np = { ...p, _missed: m }; saveProg(np); return np;
-    });
     if (idx + 1 >= room.list.length) {
       if (room.id) {
         const pct = next.filter(r => r.ok).length / next.length;
@@ -551,7 +489,8 @@ export default function AmbossEthics() {
     if (view === 'room' || view === 'done') setView(room?.id ? 'ward' : 'hub');
     else if (view === 'hub') window.location.href = '/amboss-quest';
     else setView('hub');
-    if (view === 'swipe') study.flush();
+    if (view === 'swipe' || view === 'qbank') study.flush();
+    setQPlaying(false);
   };
 
   return (
@@ -574,7 +513,8 @@ export default function AmbossEthics() {
           onAgain={() => (room.id ? openRoom(room.id) : openList(shuffle(room.list), room.title))}
           ratings={ratings} onReview={(list) => openList(shuffle(list), 'Review: to fix')} />}
         {view === 'swipe' && <Swipe onExit={() => setView('hub')} />}
-        {view === 'book' && <Rulebook ratings={ratings} prog={prog} />}
+        {view === 'qbank' && <EthicsQbank bank={AMBOSS_QBANK} topics={CHAPTERS} ratingMode={MODE} storeKey="mv_amboss_ethics_qbank" title="Amboss HY Ethics"
+          onAnswer={(ok) => { study.count(ok); study.touch(); }} onPlaying={setQPlaying} />}
       </main>
     </div>
   );

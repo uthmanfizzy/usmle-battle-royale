@@ -6,6 +6,8 @@ import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { useFaRatings, useMyFaRatings } from './FARatings';
 import { RateBar, RateChip, StudyByRating, WEAK, weakRank } from './EthicsRate';
+import EthicsQbank from './EthicsQbank';
+import { KAPLAN_QBANK } from '../ethicsQbank';
 import './KaplanEthics.css';
 
 /**
@@ -99,6 +101,11 @@ function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
           <span className="ke-mode-icon" aria-hidden="true">📂</span>
           <span className="ke-mode-name">Case Docket</span>
           <span className="ke-mode-sub">Twelve dockets. Rule on every case and earn a seal for each docket.</span>
+        </button>
+        <button type="button" className="ke-mode ke-mode--main ke-mode--qbank" onClick={() => onMode('qbank')}>
+          <span className="ke-mode-icon" aria-hidden="true">📝</span>
+          <span className="ke-mode-name">Ethics Qbank</span>
+          <span className="ke-mode-sub">{KAPLAN_QBANK.length} exam-style vignettes. Get a nudge if you’re stuck; after you answer, every option explains why it’s right or wrong.</span>
         </button>
         <button type="button" className="ke-mode" onClick={() => onMode('rapid')}>
           <span className="ke-mode-icon" aria-hidden="true">⏱️</span>
@@ -494,13 +501,14 @@ function Precedents({ prog, ratings }) {
 
 // ── Page ────────────────────────────────────────────────────────────────────
 export default function KaplanEthics() {
-  const [view, setView] = useState('hub'); // hub | docket | hearing | adjourned | rapid | book
+  const [view, setView] = useState('hub'); // hub | docket | hearing | adjourned | rapid | book | qbank
   const [prog, setProg] = useState(loadProg);
   const [session, setSession] = useState(null); // { title, docket, list }
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState([]);
   const [seal, setSeal] = useState(null);
-  const playing = view === 'hearing' || view === 'rapid';
+  const [qPlaying, setQPlaying] = useState(false);
+  const playing = view === 'hearing' || view === 'rapid' || (view === 'qbank' && qPlaying);
   const study = useStudySession({ mode: 'kaplan_hy_ethics', active: playing, subject: 'ethics' });
   useStudyActivity(playing ? 'Kaplan HY Ethics' : null, null, 'kaplan_hy_ethics');
   const mine = useMyFaRatings(MODE, view === 'hub' || view === 'book');
@@ -555,7 +563,8 @@ export default function KaplanEthics() {
   }, [results, idx, session, study]);
 
   const back = () => {
-    if (view === 'rapid') study.flush();
+    if (view === 'rapid' || view === 'qbank') study.flush();
+    setQPlaying(false);
     if (view === 'hearing' || view === 'adjourned') setView(session?.docket ? 'docket' : 'hub');
     else if (view === 'hub') window.location.href = '/kaplan';
     else setView('hub');
@@ -597,6 +606,8 @@ export default function KaplanEthics() {
         )}
         {view === 'rapid' && <Rapid onExit={() => { study.flush(); setView('hub'); }} onAnswer={(ok) => { study.count(ok); study.touch(); }} />}
         {view === 'book' && <Precedents prog={prog} ratings={ratings} />}
+        {view === 'qbank' && <EthicsQbank bank={KAPLAN_QBANK} topics={DOCKETS} ratingMode={MODE} storeKey="mv_kaplan_ethics_qbank" title="Kaplan 100 HY Ethics"
+          onAnswer={(ok) => { study.count(ok); study.touch(); }} onPlaying={setQPlaying} />}
       </main>
     </div>
   );
