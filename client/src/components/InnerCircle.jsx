@@ -462,7 +462,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
             {pool ? <>Start block <span className="ic-start-n">{blockN} questions · ~{Math.max(1, Math.round((blockN * (challenge ? 240 : clinical ? 150 : 75)) / 60))} min</span></>
               : !catalog ? 'Loading…' : byRating.length ? 'No questions with that rating here' : 'No questions here yet'}
           </button>
-          <button type="button" className="ic-link" onClick={onExit}>← Story Mode</button>
+          <button type="button" className="ic-link" onClick={onExit}>← Training Grounds</button>
         </div>
       </div>
     </div>
@@ -870,7 +870,7 @@ function Results({ results, ratings, onRetry, onAgain, onExit }) {
         <div className="ic-score-actions">
           {missed.length > 0 && <button type="button" className="ic-start" onClick={() => onRetry(missed.map(m => m.q.id))}>Retry the {missed.length} I missed</button>}
           <button type="button" className={missed.length ? 'ic-ghost' : 'ic-start'} onClick={onAgain}>New block</button>
-          <button type="button" className="ic-link" onClick={onExit}>← Story Mode</button>
+          <button type="button" className="ic-link" onClick={onExit}>← Training Grounds</button>
         </div>
       </div>
 
@@ -1074,12 +1074,12 @@ export default function InnerCircle({ onExit }) {
     <div className={`ic ic-theme--${prefs.theme} ic-size--${prefs.size}`}>
       <header className="ic-bar-top">
         <button type="button" className="ic-back" onClick={goBack}
-          aria-label={phase === 'opener' ? 'Back to Story Mode' : 'Back to the topic list'}
-          title={phase === 'opener' ? 'Back to Story Mode' : 'Back to the topic list'}>
-          <span aria-hidden="true">←</span> <span className="ic-back-t">{phase === 'opener' ? 'Story Mode' : 'Topics'}</span>
+          aria-label={phase === 'opener' ? 'Back to Training Grounds' : 'Back to the topic list'}
+          title={phase === 'opener' ? 'Back to Training Grounds' : 'Back to the topic list'}>
+          <span aria-hidden="true">←</span> <span className="ic-back-t">{phase === 'opener' ? 'Training Grounds' : 'Topics'}</span>
         </button>
         <button type="button" className="ic-brand" onClick={goBack}
-          title={phase === 'opener' ? 'Back to Story Mode' : 'Back to the topic list'}>
+          title={phase === 'opener' ? 'Back to Training Grounds' : 'Back to the topic list'}>
           <span className="ic-logo" aria-hidden="true"><i /><i /><i /></span>
           <span className="ic-brand-t"><b>INNER CIRCLE</b><small>{T.label} · {sysName}</small></span>
         </button>

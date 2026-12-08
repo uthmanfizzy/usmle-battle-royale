@@ -12,7 +12,7 @@ export default function AmbossQuest() {
   return (
     <div className="ms-screen">
       <button className="ms-back-btn" onClick={() => { window.location.href = '/?story=1'; }}>
-        ← Story Mode
+        ← Training Grounds
       </button>
 
       <div className="ms-banner">

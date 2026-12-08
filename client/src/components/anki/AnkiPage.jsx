@@ -210,7 +210,7 @@ function Library({ step, prefs, go, onSettings, onHelp }) {
     <div className="ak-screen ak-library">
       <header className="ak-topbar ak-reveal" style={{ '--i': 0 }}>
         <button type="button" className="ak-back" onClick={() => { sfx.click(); window.location.href = '/?story=1'; }} onPointerEnter={() => sfx.hover()}>
-          <span aria-hidden="true">←</span> Story Mode
+          <span aria-hidden="true">←</span> Training Grounds
         </button>
         <div className="ak-topbar-actions">
           <IconButton label="Keyboard shortcuts" onClick={onHelp}>⌨</IconButton>

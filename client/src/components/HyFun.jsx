@@ -80,7 +80,7 @@ export default function HyFun({ onExit, step = 1 }) {
       <Backdrop />
       <div className="hq-wrap">
         <div className="hq-topbar">
-          <button type="button" className="hq-back" onClick={onExit}>← Story Mode</button>
+          <button type="button" className="hq-back" onClick={onExit}>← Training Grounds</button>
           <span className="hq-top-title">{step2 ? 'HY Fun · Step 2 CK' : 'HY Fun'}</span>
           <button type="button" className="hf-gear" onClick={() => setOpen(true)} aria-label="Settings">⚙️ <span>Settings</span></button>
         </div>

@@ -61,6 +61,7 @@ function PathCard({ variant, icon, title, sub, art, onClick, locked, cta }) {
 // eslint-disable-next-line no-unused-vars
 export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, onBack }) {
   const art = useModeArt();
+  const isAdmin = useAdminAccess();
 
   // Pressing Online plays a short "pulled into the arena" transition before
   // the page changes: the wall zooms into the Online card, streaks converge
@@ -126,17 +127,18 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
       </header>
 
       <div className="cyp-list">
+        {/* Training Grounds holds the solo campaigns (Journey, Flashcards,
+            Medworld, ...) that used to be Story Mode's: it opens the same
+            menu (the story_menu phase). */}
         <PathCard
-          variant="story"
-          icon="📖"
-          title="Story Mode"
+          variant="training"
+          icon="🎯"
+          title="Training Grounds"
           sub="Solo campaigns — Journey, Flashcards & more"
-          cta="Begin your journey"
-          art={art.path_story_art}
+          cta="Start training"
+          art={art.path_training_art}
           onClick={onStory}
         />
-        {/* Training Grounds is still closed; re-enable by dropping `locked`
-            and passing onClick={onTraining} plus cta="Start training". */}
         <PathCard
           variant="online"
           icon="⚔️"
@@ -146,13 +148,17 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
           art={art.path_online_art}
           onClick={goOnline}
         />
+        {/* Story Mode is now the walkable world (/story-mode). Admins only
+            while it is being built; locked for everyone else. */}
         <PathCard
-          variant="training"
-          icon="🎯"
-          title="Training Grounds"
-          sub="Study by topic · Watch videos"
-          art={art.path_training_art}
-          locked
+          variant="story"
+          icon="📖"
+          title="Story Mode"
+          sub="Walk the realm of Medvale"
+          cta="Begin your journey"
+          art={art.path_story_art}
+          onClick={() => { window.location.href = '/story-mode'; }}
+          locked={isAdmin !== true}
         />
         {/* Minigames — short games that drill one skill at a time. They used
             to sit inside Story Mode; they are a path of their own now. */}
@@ -295,7 +301,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
   if (sub === 'uw') {
     return (
       <div className="ms-screen ms-story">
-        <button className="ms-back-btn" onClick={closeSub}>← Story Mode</button>
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
 
         <div className="ms-banner">
           <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📊</span> <span className="ms-title-text">MEDWORLD</span></h1>
@@ -352,7 +358,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
     const isFa = sub === 'fa';
     return (
       <div className="ms-screen ms-story">
-        <button className="ms-back-btn" onClick={closeSub}>← Story Mode</button>
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
 
         <div className="ms-banner">
           <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">{isFa ? '🚑' : '🃏'}</span> <span className="ms-title-text">{isFa ? 'FIRST AID JOURNEY' : 'FLASHCARDS'}</span></h1>
@@ -513,7 +519,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
       <button className="ms-back-btn" onClick={onBack}>← Back</button>
 
       <div className="ms-banner">
-        <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📖</span> <span className="ms-title-text">STORY MODE</span></h1>
+        <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">🎯</span> <span className="ms-title-text">TRAINING GROUNDS</span></h1>
         <p className="ms-tagline">Choose your campaign.</p>
         <div className="ms-title-rule" />
 

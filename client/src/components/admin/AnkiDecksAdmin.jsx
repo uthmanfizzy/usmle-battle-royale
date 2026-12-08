@@ -59,7 +59,7 @@ export default function AnkiDecksAdmin() {
       <header className="aka-head">
         <div>
           <h2>🧠 Anki Decks</h2>
-          <p>Decks shown in Story Mode → Step 2 CK → Anki. Students rate each card from Knowledge Gap to Long-term Memory, and that rating schedules its next review.</p>
+          <p>Decks shown in Training Grounds → Step 2 CK → Anki. Students rate each card from Knowledge Gap to Long-term Memory, and that rating schedules its next review.</p>
         </div>
         {toast && <div className="aka-toast">{toast}</div>}
       </header>

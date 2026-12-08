@@ -809,10 +809,10 @@ function MedworldAdventurePage({ mode, steps, step, setStep }) {
         </div>
 
         {/* A bank that lives inside a hub (Amboss Quest's 200 Concepts) goes
-            back to that hub; every other bank goes back to Story Mode. */}
+            back to that hub; every other bank goes back to Training Grounds. */}
         {RF && <SfxToggle className="rf-sfx-toggle" />}
         <button type="button" className="uwa-hero-back" onClick={() => { window.location.href = mode.back?.route || '/?story=1'; }}>
-          ← {mode.back?.label || 'Story Mode'}
+          ← {mode.back?.label || 'Training Grounds'}
         </button>
 
         <div className="uwa-hero-inner">

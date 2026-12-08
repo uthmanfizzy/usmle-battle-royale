@@ -964,7 +964,7 @@ export default function Nbme({ onExit }) {
       {view === 'forms' && (
         <>
           <div className="nb-topline">
-            <button type="button" className="nb-back" onClick={exit}>← Story Mode</button>
+            <button type="button" className="nb-back" onClick={exit}>← Training Grounds</button>
             <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">

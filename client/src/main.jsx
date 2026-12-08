@@ -76,6 +76,7 @@ const HyPrognosis       = lazy(() => import('./components/HyPrognosis'));
 const HyNextStep        = lazy(() => import('./components/HyNextStep'));
 const LabRange          = lazy(() => import('./components/LabRange'));
 const MinigamesPage     = lazy(() => import('./components/MinigamesPage'));
+const StoryWorld        = lazy(() => import('./components/StoryWorld'));
 const FAImages          = lazy(() => import('./components/FAImages'));
 const FAHYQs            = lazy(() => import('./components/FAHYQs'));
 const InnerCircle       = lazy(() => import('./components/InnerCircle'));
@@ -245,6 +246,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/fa-trivia" element={<RouteErrorBoundary name="FATrivia"><FATrivia /></RouteErrorBoundary>} />
                 <Route path="/fa-images" element={<RouteErrorBoundary name="FAImages"><FAImages /></RouteErrorBoundary>} />
                 <Route path="/minigames" element={<RouteErrorBoundary name="MinigamesPage"><MinigamesPage /></RouteErrorBoundary>} />
+                <Route path="/story-mode" element={<RouteErrorBoundary name="StoryWorld"><StoryWorld /></RouteErrorBoundary>} />
                 {/* Leaving the navigator now goes back to the shelf it was
                     launched from, not to the Journey it used to live in. */}
                 <Route path="/pathway-navigator" element={<RouteErrorBoundary name="PathwayNavigator"><StudyTracked mode="pathway_navigator"><PathwayNavigator onExit={() => { window.location.href = '/minigames'; }} /></StudyTracked></RouteErrorBoundary>} />

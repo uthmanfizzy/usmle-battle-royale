@@ -1,0 +1,142 @@
+/* Story Mode: Autumn Crossing (StoryWorld.jsx). */
+.sw-page {
+  position: fixed;
+  inset: 0;
+  background: #171518;
+  color: #f3e6cf;
+  font-family: 'Cinzel', Georgia, serif;
+  overflow: hidden;
+}
+.sw-view {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.sw-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: 50% 50%;
+}
+.sw-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.sw-hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  /* He is dark purple on a dark, busy picture: a pale rim and a violet glow
+     keep him readable everywhere. */
+  filter: drop-shadow(0 0 1.5px rgba(255, 240, 220, 0.95)) drop-shadow(0 0 10px rgba(170, 130, 255, 0.9));
+  will-change: transform;
+}
+.sw-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+  will-change: transform;
+}
+.sw-debug {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sw-debug polygon { fill: rgba(0, 255, 120, 0.22); stroke: #00ff88; stroke-width: 2; }
+.sw-debug .sw-debug-block { fill: rgba(255, 0, 0, 0.35); stroke: #ff3b3b; stroke-width: 2; }
+
+.sw-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 8px 14px;
+  border: 1px solid rgba(232, 190, 110, 0.55);
+  border-radius: 999px;
+  background: rgba(23, 18, 14, 0.78);
+  color: #f3e6cf;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.sw-back:hover { border-color: #e8be6e; }
+
+.sw-place {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 2;
+  padding: 8px 22px;
+  border: 1px solid rgba(232, 190, 110, 0.6);
+  border-radius: 6px;
+  background: rgba(23, 18, 14, 0.8);
+  color: #f6d48f;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.sw-place.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+.sw-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(23, 18, 14, 0.78);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.sw-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+}
+
+.sw-locked {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.sw-locked > span { font-size: 40px; }
+.sw-locked h1 { margin: 0; color: #f6d48f; letter-spacing: 0.1em; }
+.sw-locked p { margin: 0; font-family: Inter, system-ui, sans-serif; color: #d9cbb3; }
+
+@media (max-width: 600px) {
+  .sw-hint { font-size: 11px; white-space: normal; width: 86%; text-align: center; }
+  .sw-place { font-size: 14px; }
+}
