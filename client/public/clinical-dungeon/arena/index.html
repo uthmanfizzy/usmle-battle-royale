@@ -6,7 +6,9 @@
 <link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
 <script src="../vendor/react.js"></script>
 <script src="../vendor/react-dom.js"></script>
-<script src="../cd.js?v=1"></script>
+<script src="../cd.js?v=2"></script>
+<script src="../vendor/socket.io.min.js?v=483"></script>
+<script src="../cdnet.js?v=1"></script>
 <script src="../support.js"></script>
 </head>
 <body>
@@ -113,6 +115,18 @@ body{margin:0;background:#140a3a}
 .lbgo{margin-top:28px;min-height:56px;padding:0 44px;border:3px solid #fff;background:#b3207f;color:#fff;font-family:'Silkscreen',monospace;font-size:20px;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 0 #3a2a78,0 0 18px rgba(255,90,214,.6)}
 .lbgo:hover{filter:brightness(1.15)}.lbgo:focus-visible{outline:3px solid #7fdcff;outline-offset:3px}
 .goagain:hover{filter:brightness(1.15)}.goagain:focus-visible{outline:3px solid #7fdcff;outline-offset:3px}
+.cstimer{margin:10px 0 0;font-size:18px;letter-spacing:.12em;color:#7fdcff}
+.csteams{display:flex;align-items:stretch;gap:18px;margin:22px 0 0}
+.cst{flex:1;padding:12px 14px;border:2px solid;background:rgba(40,18,90,.55)}
+.cst h2{margin:0 0 4px;font-size:20px;letter-spacing:.06em}
+.csp{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 12px;border:2px solid;background:rgba(16,6,40,.7);font-size:16px;text-align:left}
+.cspn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.csph{font-weight:700}
+.csps{min-width:110px;text-align:right;font-size:13px;letter-spacing:.08em}
+.csmsg{margin:16px 0 0;min-height:24px;font-family:'Pixelify Sans','Silkscreen',monospace;font-size:19px;color:#ffd27a}
+.csbtns{display:flex;gap:18px;justify-content:center;align-items:flex-end}
+.lbhero[aria-disabled="true"]{cursor:default;opacity:.6}
+.nettoast{position:absolute;left:50%;top:96px;transform:translateX(-50%);padding:8px 22px;border:2px solid;background:rgba(16,6,40,.92);font-family:'Silkscreen',monospace;font-size:17px;letter-spacing:.06em;pointer-events:none;white-space:nowrap}
 .ld{position:absolute;left:0;top:0;width:1671px;height:941px;overflow:hidden;background:#140a3a}
 .ldimg{position:absolute;inset:0;background:url(./assets/1defa63f485b68d6517d84bbb0b748c7.webp) center/1671px 941px no-repeat;transform-origin:50% 62%}
 .ldsweep{position:absolute;top:-40px;left:0;width:180px;height:1020px;background:linear-gradient(90deg,transparent,rgba(255,220,255,.22),transparent);mix-blend-mode:screen;pointer-events:none}
@@ -318,11 +332,11 @@ body{margin:0;background:#140a3a}
 <div><dt>Mana earned</dt><dd>{{over.mana}}</dd></div>
 <div><dt>Round time</dt><dd>{{over.time}}</dd></div>
 <div><dt>{{over.lName}} damage</dt><dd>{{over.dL}}</dd></div>
-<div><dt>Taren's team damage</dt><dd>{{over.dR}}</dd></div>
+<div><dt>{{over.rName}} damage</dt><dd>{{over.dR}}</dd></div>
 </dl>
 <div class="gobtns">
-<button type="button" class="goagain" onClick="{{playAgain}}">Play again</button>
-<button type="button" class="golobby" onClick="{{toLobby}}">Return to lobby</button>
+<button type="button" class="goagain" onClick="{{playAgain}}">{{againLabel}}</button>
+<button type="button" class="golobby" onClick="{{toLobby}}">{{lobbyLabel}}</button>
 </div>
 </section>
 </div>
@@ -341,7 +355,7 @@ body{margin:0;background:#140a3a}
 </div>
 <div class="vs" aria-hidden="true">VS</div>
 <div style="position: absolute; left: 1027px; top: 18px; width: 620px; display: flex; flex-direction: column; gap: 6px">
-<div class="hud-h"><span>{{teamR.num}} / 200</span><span style="color: #ff9ee8">TAREN'S TEAM</span></div>
+<div class="hud-h"><span>{{teamR.num}} / 200</span><span style="color: #ff9ee8">{{teamRName}}</span></div>
 <div class="hpbar" role="meter" aria-label="Taren's team health" aria-valuemin="0" aria-valuemax="200" aria-valuenow="{{teamR.num}}" style="height: 22px"><i style="left: {{teamR.ll}}%; width: {{teamR.lw}}%; background: #fff4fb"></i><i style="left: {{teamR.fl}}%; width: {{teamR.w}}%; background: linear-gradient(90deg, #c77dff, #ff6ad5)"></i></div>
 <div class="mrow"><span class="mnum">{{teamR.mana}}</span><div class="hpbar mbar" role="meter" aria-label="Taren's team mana" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{teamR.mana}}"><i style="left: {{teamR.mfl}}%; width: {{teamR.mw}}%"></i></div><span class="mlab">MANA</span></div>
 <div style="display: flex; gap: 8px">
@@ -451,7 +465,7 @@ body{margin:0;background:#140a3a}
 <div class="lbteams">
 <div class="lbteam" style="border-color: #7fdcff"><h2 style="color: #7fdcff">{{teamLName}}</h2><p><span style="color: {{heroAC}}">{{heroAName}}</span><span style="color: #d070ff">MIRA</span></p></div>
 <p class="lbvs" aria-hidden="true">VS</p>
-<div class="lbteam" style="border-color: #ff8ee0"><h2 style="color: #ff8ee0">TAREN'S TEAM</h2><p><span style="color: #ff6ad5">TAREN</span><span style="color: #7f6bff">DAXEN</span></p></div>
+<div class="lbteam" style="border-color: #ff8ee0"><h2 style="color: #ff8ee0">{{teamRName}}</h2><p><span style="color: #ff6ad5">TAREN</span><span style="color: #7f6bff">DAXEN</span></p></div>
 </div>
 <div class="lbpick" role="group" aria-labelledby="lbpickh">
 <h2 id="lbpickh">CHOOSE THE LEFT TEAM'S FRONT FIGHTER</h2>
@@ -471,6 +485,48 @@ body{margin:0;background:#140a3a}
 <li>A wrong answer lets the other team strike back.</li>
 </ol>
 <div style="display:flex;gap:18px;justify-content:center;align-items:flex-end"><button type="button" class="golobby" onClick="{{toDungeon}}">Back to dungeon</button><button type="button" class="lbgo" onClick="{{startGame}}">Start battle</button></div>
+</section>
+</div>
+</sc-if>
+
+<!-- online: the other players' answers, as they come in -->
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{ false }}">
+<div class="nettoast" role="status" style="border-color: {{toast.c}}; color: {{toast.c}}">{{toast.text}}</div>
+</sc-if>
+
+<!-- online: character select, before the battle -->
+<sc-if value="{{cs.show}}" hint-placeholder-val="{{ false }}">
+<div class="lb">
+<section class="lbpanel" aria-labelledby="cstitle">
+<p class="lbkick">{{cs.kick}}</p>
+<h1 id="cstitle" class="lbtitle">CHOOSE YOUR FIGHTER</h1>
+<p class="cstimer" role="timer">{{cs.timer}}</p>
+<div class="csteams">
+<div class="cst" style="border-color: #7fdcff"><h2 style="color: #7fdcff">{{cs.t1Name}}</h2>
+<sc-for list="{{cs.t1}}" as="p" hint-placeholder-count="2"><div class="csp" style="border-color: {{p.bd}}"><span class="cspn">{{p.name}}</span><span class="csph" style="color: {{p.hc}}">{{p.hero}}</span><span class="csps" style="color: {{p.sc}}">{{p.status}}</span></div></sc-for>
+</div>
+<p class="lbvs" aria-hidden="true">VS</p>
+<div class="cst" style="border-color: #ff8ee0"><h2 style="color: #ff8ee0">{{cs.t2Name}}</h2>
+<sc-for list="{{cs.t2}}" as="p" hint-placeholder-count="2"><div class="csp" style="border-color: {{p.bd}}"><span class="cspn">{{p.name}}</span><span class="csph" style="color: {{p.hc}}">{{p.hero}}</span><span class="csps" style="color: {{p.sc}}">{{p.status}}</span></div></sc-for>
+</div>
+</div>
+<div class="lbpick" role="group" aria-labelledby="cspickh">
+<h2 id="cspickh">{{cs.pickHead}}</h2>
+<div class="lbheroes">
+<sc-for list="{{cs.heroes}}" as="h" hint-placeholder-count="4">
+<button type="button" class="lbhero" aria-pressed="{{h.pressed}}" aria-disabled="{{h.dis}}" onClick="{{h.pick}}" style="border-color: {{h.bd}}; background: {{h.bg}}">
+<span class="lbport" aria-hidden="true"><div class="{{h.cls}}" style="width: {{h.fw}}px; height: {{h.fh}}px; margin-left: -{{h.fw}}px; background-position: -{{h.sbx}}px -{{h.sby}}px; transform: translateX(50%) scale({{h.sc}})"></div></span>
+<span><span class="lbhn" style="color: {{h.c}}">{{h.name}}</span><span class="lbhm">{{h.moves}}</span><span class="lbhm" style="color: #7fdcff">{{h.taken}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<p class="csmsg" role="status">{{cs.msg}}</p>
+<div class="csbtns">
+<button type="button" class="golobby" onClick="{{cs.leave}}">Leave room</button>
+<sc-if value="{{cs.host}}" hint-placeholder-val="{{ false }}"><button type="button" class="golobby" onClick="{{cs.startNow}}">Start now</button></sc-if>
+<sc-if value="{{cs.canLock}}" hint-placeholder-val="{{ true }}"><button type="button" class="lbgo" onClick="{{cs.lock}}">{{cs.lockLabel}}</button></sc-if>
+</div>
 </section>
 </div>
 </sc-if>
@@ -1780,14 +1836,20 @@ const HEROES = {
   kurogane: { name: 'KUROGANE', col: '#6f8dff', imp: 'slash', moves: MOVES_K, sp: SP8, cls: 'chr8', idle: 'kidle', tall: 1 }
 };
 const HERO = { A: 'kael' };
+// online play (?room=CODE): who sits where. Every screen draws its own player as the front-left fighter A and their partner as C;
+// the other team is B (front) and D. Room seats 0-1 are team 1, 2-3 team 2.
+const NET = { on: false, room: null, my: -1, myTeam: 0, map: {}, inv: {}, names: {}, teamNames: null };
+const QS = new URLSearchParams(location.search);
+const ROOM = (QS.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+const BOSS = String(QS.get('boss') || '').toUpperCase().slice(0, 40);
 function setHero(k) {
   if (!HEROES[k]) k = 'kael';
   HERO.A = k;
   const h = HEROES[k];
-  ROSTER.A.name = h.name; ROSTER.A.col = h.col; ROSTER.A.imp = h.imp;
+  ROSTER.A.name = NET.names.A || h.name; ROSTER.A.col = h.col; ROSTER.A.imp = h.imp;
 }
 const heroA = () => HEROES[HERO.A];
-const teamName = (side) => (side === 'L' ? `${ROSTER.A.name}'S TEAM` : "TAREN'S TEAM");
+const teamName = (side) => (NET.teamNames ? NET.teamNames[side] : side === 'L' ? `${ROSTER.A.name}'S TEAM` : BOSS || "TAREN'S TEAM");
 const FULL = { A: 100, B: 100, C: 100, D: 100 };
 // fixed click areas around each fighter's home spot
 const PICKS = (() => {
@@ -1845,6 +1907,7 @@ const QORDER = (() => { const a = QUESTIONS.map((_, i) => i); for (let i = a.len
 // Clinical Dungeon: swap the built-in cardiology set for questions from the app's bank
 // once they arrive (the built-in set stays as the fallback if the server is unreachable)
 (function loadBank() {
+  if (new URLSearchParams(location.search).get('room')) return; // online: the room's deck is used
   try {
     const mode = new URLSearchParams(location.search).get('system') || '';
     fetch((window.CD_SERVER || '') + '/api/clinical-dungeon/questions' + (mode ? '?system=' + encodeURIComponent(mode) : ''))
@@ -1950,18 +2013,247 @@ class Component extends DCLogic {
       tgt: { A: 'B', C: 'B', B: 'A', D: 'A' }, forfeitArm: -1e9, forfeit: null,
       stats: { asked: 0, right: 0, mana: 0, dmg: { L: 0, R: 0 } }, startAt: 0, loadAt: null, lobby: true, heroA: 'kael',
       sel: 'A', sound: true, hp: { ...FULL }, lag: { ...FULL }, winner: null, winAt: 0,
-      quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, mana: { L: 0, R: 0 }, queue: [], pops: [] };
+      quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, mana: { L: 0, R: 0 }, queue: [], pops: [], netPhase: ROOM ? 'connecting' : null, room: null, feed: null };
+    if (ROOM) this.state.lobby = true;
+    this.pend = [];
     this.prevI = {};
     this.acc = {};
     this.last = 0;
   }
   // a new game: full health, no mana, the next question, the match-starting screen from t2
   fresh(t2) {
+    this.recorded = false; this.overSent = false; this.netHp = null; this.netOver = null;
     return { hp: { ...FULL }, lag: { ...FULL }, mana: { L: 0, R: 0 }, winner: null, forfeit: null, forfeitArm: -1e9, lobby: false,
       aMove: null, bMove: null, cMove: null, dMove: null, queue: [], pops: [], endAt: t2, startAt: t2 + LOAD_MS, loadAt: t2, stats: { asked: 0, right: 0, mana: 0, dmg: { L: 0, R: 0 } },
       quiz: { phase: 'ask', n: this.state.quiz.n + 1, pick: -1, gain: 0 } };
   }
+  // ---- online (?room=CODE): character select, then a battle kept in step with the other players ----
+  netN() { return window.CD_NET || null; }
+  netSend(d) { const N = this.netN(); if (N && NET.on) N.send('cd:act', d); }
+  netHuman(i) { const s = NET.room && NET.room.slots[i]; return !!s && s.kind === 'human'; }
+  netLeader(t) {
+    const r = NET.room; if (!r) return -1;
+    const pair = t === 0 ? [0, 1] : [2, 3];
+    const hostAt = r.slots.findIndex((s) => s && s.kind === 'human' && s.pid === r.host);
+    if (hostAt >= 0 && pair.includes(hostAt)) return hostAt;
+    const h = pair.filter((i) => this.netHuman(i));
+    return h.length ? h[0] : hostAt; // a team of bots is run by the host
+  }
+  netLead() { return this.netLeader(NET.myTeam) === NET.my; }
+  netAI() { const foe = NET.myTeam === 0 ? [2, 3] : [0, 1]; return !foe.some((i) => this.netHuman(i)) && this.netLeader(1 - NET.myTeam) === NET.my; }
+  ctl(k) { return !NET.on || k === 'A' || (k === 'C' && !this.netHuman(NET.inv.C)); }
+  // a move made with another fighter's list: the move of the same (or nearest) cost in this fighter's list
+  mapMove(k, id) {
+    const list = listOf(k);
+    if (list.some((m) => m.id === id)) return id;
+    const c = COST[id] || 30;
+    return list.reduce((b, m) => (Math.abs(COST[m.id] - c) < Math.abs(COST[b.id] - c) ? m : b), list[0]).id;
+  }
+  winOf(h) {
+    const w = h.A <= 0 && h.C <= 0 ? 'R' : h.B <= 0 && h.D <= 0 ? 'L' : null;
+    if (!w || !NET.on) return w;
+    const loser = w === 'R' ? NET.myTeam : 1 - NET.myTeam;
+    if (NET.my !== this.netLeader(loser)) return null; // the losing team's own screen calls it
+    if (!this.overSent) { this.overSent = true; this.netSend({ type: 'over', loser }); }
+    return w;
+  }
+  record(win) {
+    if (this.recorded) return;
+    this.recorded = true;
+    const st = this.state, r = NET.room;
+    const title = NET.on && r ? 'Online ' + r.mode + ' · ' + r.name : BOSS ? 'Boss: ' + BOSS : 'Arena battle';
+    try {
+      const a = JSON.parse(localStorage.getItem('cdRecords') || '[]');
+      a.unshift({ win, title, asked: st.stats.asked, right: st.stats.right, at: Date.now() });
+      localStorage.setItem('cdRecords', JSON.stringify(a.slice(0, 50)));
+      const l = JSON.parse(localStorage.getItem('cdLog') || '[]');
+      l.unshift({ text: (win ? 'You won: ' : 'You lost: ') + title, at: Date.now() });
+      localStorage.setItem('cdLog', JSON.stringify(l.slice(0, 30)));
+    } catch (e) {}
+  }
+  onNetRoom(r) {
+    const N = this.netN();
+    if (!r || N.mySlot(r) < 0) { if (this.state.netPhase !== 'battle' || !this.state.winner) this.setState({ netPhase: 'gone', room: null }); return; }
+    NET.room = r;
+    if (r.now) this.skew = Date.now() - r.now;
+    if (r.phase === 'select') this.setState({ netPhase: 'select', room: r });
+    else if (r.phase === 'battle') { if (this.state.netPhase !== 'battle') this.startNetBattle(r); else this.setState({ room: r }); }
+    else if (r.phase === 'lobby') {
+      if (this.state.netPhase !== 'battle') window.CD_GO('index.html', { room: r.code });
+      else this.setState({ room: r });
+    }
+  }
+  startNetBattle(r) {
+    const N = this.netN(), my = N.mySlot(r), mt = my < 2 ? 0 : 1, pair = (t) => (t === 0 ? [0, 1] : [2, 3]);
+    const mate = pair(mt).find((i) => i !== my), foes = pair(1 - mt);
+    NET.on = true; NET.my = my; NET.myTeam = mt;
+    NET.map = { [my]: 'A', [mate]: 'C', [foes[0]]: 'B', [foes[1]]: 'D' };
+    NET.inv = { A: my, C: mate, B: foes[0], D: foes[1] };
+    const nm = (i, d) => { const s = r.slots[i]; return s ? String(s.name).toUpperCase().slice(0, 12) : d; };
+    NET.names.A = nm(my, 'YOU'); ROSTER.C.name = nm(mate, 'MIRA'); ROSTER.B.name = nm(foes[0], 'TAREN'); ROSTER.D.name = nm(foes[1], 'DAXEN');
+    NET.teamNames = { L: 'TEAM ' + (mt + 1), R: 'TEAM ' + (2 - mt) };
+    const deck = ((r.match && r.match.deck) || []).filter((x) => x && x.q && Array.isArray(x.o) && x.o.length >= 2 && x.a >= 0 && x.a < x.o.length && DIFF[x.d]);
+    if (deck.length >= 5) { QUESTIONS.splice(0, QUESTIONS.length, ...deck); QORDER.splice(0, QORDER.length, ...deck.map((_, i) => i)); }
+    else QORDER.sort((a, b) => a - b); // same built-in order on every screen
+    const hero = (r.slots[my] && r.slots[my].hero) || 'kael';
+    setHero(hero);
+    const t2 = performance.now();
+    this.pend = [];
+    this.setState({ ...this.fresh(t2), quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, heroA: hero, sel: 'A', lobby: false, netPhase: 'battle', room: r, tgt: { A: 'B', C: 'B', B: 'A', D: 'A' } });
+  }
+  onAct(d) {
+    if (!NET.on || !d) return;
+    const st = this.state, now = performance.now();
+    if (d.type === 'round') {
+      if (d.team !== NET.myTeam || this.netLead() || st.winner) return;
+      const q = st.quiz;
+      if (d.n < q.n || (q.n === d.n && q.askAt != null)) return;
+      const c = d.count === 2 ? 2 : 1;
+      this.lastSec = 99;
+      this.setState({ quiz: { phase: 'ask', n: d.n, pick: -1, askAt: now, count: c, mySide: 'L', foeSide: 'R', picks: Array(c).fill(-1), gains: Array(c).fill(0), shots: 0, foes: [] } });
+      setTimeout(() => this.flushPicks(), 40);
+    } else if (d.type === 'pick') {
+      if (d.team === NET.myTeam) { this.pend.push(d); this.flushPicks(); return; }
+      const Q = qOf(d.n + d.i), ok = d.j === Q.a, mana = { ...st.mana };
+      if (ok) mana.R = Math.min(MANA_MAX, mana.R + DIFF[Q.d].gain);
+      if (st.sound) sfx(ok ? 'correct' : 'buzz', 0.5);
+      this.setState({ mana, feed: { ok, at: now, who: ROSTER[NET.map[d.from]] ? ROSTER[NET.map[d.from]].name : '' } });
+    } else if (d.type === 'feed') {
+      if (d.team === NET.myTeam) return;
+      const mana = { ...st.mana }; mana.R = Math.min(MANA_MAX, mana.R + (d.gain || 0));
+      this.setState({ mana, feed: { ok: !!d.ok, at: now, who: '' } });
+    } else if (d.type === 'mv') {
+      const who = NET.map[d.slot], tg = NET.map[d.tg];
+      if (!who || !tg || st.winner) return;
+      const mv = this.mapMove(who, d.mv), side = ROSTER[who].side, mana = { ...st.mana };
+      mana[side] = Math.max(0, mana[side] - COST[mv]);
+      const patch = { mana, queue: [...(st.queue || []), { who, mv, tg, at: side === 'R' ? now + FOE_REVEAL : 0 }] };
+      if (side === 'L' && !d.ai && st.quiz.shots > 0) { const q2 = { ...st.quiz, shots: st.quiz.shots - 1 }; patch.quiz = { ...q2, phase: phaseAfter(q2) }; }
+      this.setState(patch);
+    } else if (d.type === 'hp') {
+      const h = {};
+      Object.entries(d.hp || {}).forEach(([i, v]) => { const k = NET.map[i]; if (k && !((ROSTER[k].side === 'L' && this.netLead()) || (ROSTER[k].side === 'R' && this.netAI()))) h[k] = Math.max(0, Math.min(100, Number(v) || 0)); });
+      this.netHp = { ...(this.netHp || {}), ...h };
+    } else if (d.type === 'over') {
+      this.netOver = { loser: d.loser, forfeit: !!d.forfeit, at: now };
+    } else if (d.type === 'left') {
+      const t = d.slot < 2 ? 0 : 1, pair = t === 0 ? [0, 1] : [2, 3];
+      if (t !== NET.myTeam && !pair.some((i) => i !== d.slot && this.netHuman(i))) this.netOver = { loser: t, forfeit: true, left: true, at: now };
+    }
+  }
+  flushPicks() {
+    const q = this.state.quiz;
+    if (!this.pend || !this.pend.length || q.askAt == null) return;
+    const keep = [];
+    this.pend.forEach((p) => {
+      if (p.n !== q.n) { if (p.n > q.n) keep.push(p); return; }
+      if (!this.answer(p.i, p.j, true)) keep.push(p);
+    });
+    this.pend = keep.filter((p) => p.n >= q.n);
+  }
+  // an answer to question slot i of this round: from this player, or (remote) from a teammate
+  answer(i, j, remote) {
+    const q = this.state.quiz;
+    if (q.phase !== 'ask' || q.askAt == null || !q.picks || q.picks[i] >= 0) return false;
+    const Q = qOf(q.n + i), D = DIFF[Q.d];
+    if (!remote) ac();
+    if (this.state.sound) sfx(j === Q.a ? 'correct' : 'buzz', remote ? 0.6 : 1);
+    const ok = j === Q.a, side = q.mySide, mana = { ...this.state.mana };
+    const gain = ok ? Math.min(MANA_MAX, mana[side] + D.gain) - mana[side] : 0;
+    mana[side] += gain;
+    const ps = q.picks.slice(), gs = q.gains.slice(); ps[i] = j; gs[i] = gain;
+    const q2 = { ...q, picks: ps, gains: gs, shots: q.shots + (ok ? 1 : 0) };
+    const ss = this.state.stats;
+    this.setState({ mana, stats: remote ? ss : { ...ss, asked: ss.asked + 1, right: ss.right + (ok ? 1 : 0), mana: ss.mana + gain }, quiz: { ...q2, phase: phaseAfter(q2) } });
+    if (NET.on && !remote) this.netSend({ type: 'pick', team: NET.myTeam, n: q.n, i, j });
+    return true;
+  }
+  // runs at the end of every frame while online
+  netFrame(st, patch, now, busyNow) {
+    const hpNow = patch.hp || st.hp, idle = !busyNow && !((patch.queue || st.queue || []).length);
+    const won = patch.winner || st.winner;
+    if (this.netHp && idle && !won) {
+      const hp = { ...hpNow }, lag = { ...(patch.lag || st.lag) };
+      Object.entries(this.netHp).forEach(([k, v]) => { if (Math.abs(hp[k] - v) > 0.01) { hp[k] = v; if (lag[k] < v) lag[k] = v; } });
+      patch.hp = hp; patch.lag = lag; this.netHp = null;
+    }
+    if (this.netOver && !won && (idle || now - this.netOver.at > 6000)) {
+      const o = this.netOver, w = o.loser === NET.myTeam ? 'R' : 'L';
+      this.netOver = null;
+      Object.assign(patch, { winner: w, winAt: now, forfeit: o.forfeit ? (w === 'L' ? 'R' : 'L') : null, queue: [] });
+      if (st.sound) sfx(w === 'L' ? 'win' : 'ko');
+    }
+    // health: each team's own leader (and the host for a team of bots) has the final word
+    if (!won && now - (this.hpAt || 0) > 400) {
+      this.hpAt = now;
+      const out = {}, h = patch.hp || st.hp;
+      if (this.netLead()) { out[NET.inv.A] = Math.round(h.A * 10) / 10; out[NET.inv.C] = Math.round(h.C * 10) / 10; }
+      if (this.netAI()) { out[NET.inv.B] = Math.round(h.B * 10) / 10; out[NET.inv.D] = Math.round(h.D * 10) / 10; }
+      const key = JSON.stringify(out);
+      if (Object.keys(out).length && (key !== this.hpKey || now - (this.hpFull || 0) > 3000)) { this.hpKey = key; this.hpFull = now; this.netSend({ type: 'hp', hp: out }); }
+    }
+  }
+  csVals(st) {
+    if (!ROOM || st.netPhase === 'battle') return { show: false };
+    const N = this.netN(), r = st.room;
+    const base = { show: true, kick: 'ROOM ' + ROOM, timer: '', t1Name: 'TEAM 1', t2Name: 'TEAM 2', t1: [], t2: [], heroes: [], pickHead: '', host: false, canLock: false, lockLabel: '', lock: () => {}, startNow: () => {},
+      leave: () => { ac(); if (N) N.send('cd:leave'); window.CD_GO('index.html'); } };
+    if (st.netPhase === 'gone') return { ...base, msg: 'This room is closed, or you are no longer in it. Head back to the dungeon to make or join another.' };
+    if (!r || st.netPhase === 'connecting') return { ...base, msg: N && N.connected ? 'Joining the room…' : 'Connecting to the game server…' };
+    const my = N.mySlot(r), mine = r.slots[my] || {}, host = r.host === N.pid, two = r.mode === '2v2';
+    const act = (i) => two || i % 2 === 0;
+    const left = r.match && r.match.selectEnds ? Math.max(0, Math.ceil((r.match.selectEnds + (this.skew || 0) - Date.now()) / 1000)) : 0;
+    const row = (i) => {
+      const s = r.slots[i];
+      if (!s) return { name: 'Empty', hero: '', hc: '#8f88c8', status: '', sc: '#8f88c8', bd: '#3a3266' };
+      const h = s.hero && HEROES[s.hero];
+      return {
+        name: s.name + (i === my ? ' (YOU)' : ''), hero: h ? h.name : 'CHOOSING…', hc: h ? h.col : '#8f88c8',
+        status: s.kind === 'bot' ? 'BOT' : s.ready ? 'LOCKED IN' : s.online === false ? 'AWAY' : 'PICKING',
+        sc: s.kind === 'bot' ? '#7fdcff' : s.ready ? '#7dffb0' : '#ffd27a', bd: i === my ? '#7fdcff' : '#4b2f8f'
+      };
+    };
+    const humansWaiting = r.slots.filter((s, i) => act(i) && s && s.kind === 'human' && !s.ready).map((s) => s.name);
+    const heroes = ['kael', 'akuma', 'vermilion', 'kurogane'].map((k) => {
+      const h = HEROES[k], f = h.sp[h.idle + '1'], on = mine.hero === k, sc = Math.round((140 / f[3]) * 1000) / 1000;
+      const takers = r.slots.filter((s, i) => s && i !== my && act(i) && s.hero === k).map((s) => s.name);
+      return {
+        name: h.name, c: h.col, pressed: on ? 'true' : 'false', dis: mine.ready ? 'true' : 'false', cls: h.cls,
+        bd: on ? h.col : '#4b2f8f', bg: on ? 'rgba(60,20,110,.85)' : 'rgba(30,10,64,.6)', sbx: f[0], sby: f[1], sc, fw: f[2], fh: f[3],
+        moves: h.moves.map((m) => m.name).join(' · '), taken: takers.length ? 'Also picked by ' + takers.join(', ') : '',
+        pick: () => { if (mine.ready) return; ac(); if (this.state.sound) sfx('blip', 1.4); N.send('cd:pick', { hero: k }); }
+      };
+    });
+    return {
+      ...base, kick: (r.name || 'ROOM') + ' · ' + r.mode + ' · ROOM ' + r.code,
+      timer: r.phase === 'select' ? `LOCKS IN ${left}s` : 'STARTING…',
+      t1: [0, 1].filter(act).map(row), t2: [2, 3].filter(act).map(row),
+      t1Name: my < 2 ? 'TEAM 1 (YOURS)' : 'TEAM 1', t2Name: my >= 2 ? 'TEAM 2 (YOURS)' : 'TEAM 2',
+      pickHead: mine.ready ? 'LOCKED IN: WAITING FOR THE OTHERS' : 'PICK YOUR FIGHTER: YOU FIGHT AT THE FRONT OF YOUR TEAM',
+      heroes, host, canLock: true,
+      lockLabel: mine.ready ? 'Change fighter' : 'Lock in',
+      lock: () => {
+        ac();
+        if (!mine.ready && !mine.hero) { this.setState({ csMsg: 'Pick a fighter first.', csMsgAt: Date.now() }); return; }
+        if (this.state.sound) sfx('charge', 0.6);
+        N.send('cd:ready', { ready: !mine.ready });
+      },
+      startNow: () => { ac(); N.send('cd:launch'); },
+      msg: st.csMsg && Date.now() - st.csMsgAt < 3000 ? st.csMsg
+        : humansWaiting.length ? 'Waiting for ' + humansWaiting.join(', ') + ' to lock in.' + (host ? ' Or press Start now.' : '')
+        : 'Everyone is in. Get ready…'
+    };
+  }
   componentDidMount() {
+    const N = this.netN();
+    if (ROOM) {
+      if (!N) this.setState({ netPhase: 'gone' });
+      else {
+        this.offs = [N.on('room', (r) => this.onNetRoom(r)), N.on('cd:act', (d) => this.onAct(d)),
+          N.on('connect', () => { if (!N.room) this.onNetRoom(null); })];
+        if (N.connected) this.onNetRoom(N.room);
+      }
+    }
     const loop = (now) => {
       setHero(this.state.heroA);
       const st = this.state, sp = this.props.speed ?? 1;
@@ -1972,9 +2264,13 @@ class Component extends DCLogic {
       const loading = st.loadAt == null || now - st.loadAt < LOAD_MS;
       if (st.quiz.phase === 'ask' && !st.winner && !loading) {
         if (st.quiz.askAt == null) {
-          const mySide = ROSTER[st.sel].side, foeSide = mySide === 'L' ? 'R' : 'L', count = qCount(st.hp, mySide);
-          patch.quiz = { ...st.quiz, askAt: now, count, mySide, foeSide, picks: Array(count).fill(-1), gains: Array(count).fill(0), shots: 0, foes: makeFoes(st, foeSide) };
-          this.lastSec = 99;
+          // online, only the team's leader starts a round; the teammate follows its 'round'
+          if (!NET.on || this.netLead()) {
+            const mySide = NET.on ? 'L' : ROSTER[st.sel].side, foeSide = mySide === 'L' ? 'R' : 'L', count = qCount(st.hp, mySide);
+            patch.quiz = { ...st.quiz, askAt: now, count, mySide, foeSide, picks: Array(count).fill(-1), gains: Array(count).fill(0), shots: 0, foes: NET.on && !this.netAI() ? [] : makeFoes(st, foeSide) };
+            this.lastSec = 99;
+            if (NET.on) { this.netSend({ type: 'round', team: NET.myTeam, n: st.quiz.n, count }); setTimeout(() => this.flushPicks(), 40); }
+          }
         }
         else {
           const left = Q_MS - (now - st.quiz.askAt), sec = Math.ceil(left / 1000);
@@ -2036,7 +2332,7 @@ class Component extends DCLogic {
         patch.hp = hp;
         patch.stats = { ...st.stats, dmg: { L: st.stats.dmg.L + dealt.L, R: st.stats.dmg.R + dealt.R } };
         if (!st.winner) {
-          const w = hp.A <= 0 && hp.C <= 0 ? 'R' : hp.B <= 0 && hp.D <= 0 ? 'L' : null;
+          const w = this.winOf(hp);
           if (w) { patch.winner = w; patch.winAt = now; if (st.sound) sfx('win'); }
         }
       }
@@ -2067,7 +2363,7 @@ class Component extends DCLogic {
             const sd = ROSTER[src].side, ss = patch.stats || st.stats;
             patch.stats = { ...ss, dmg: { ...ss.dmg, [sd]: ss.dmg[sd] + before - hp2[k] } };
             if (hp2[k] <= 0 && st.sound) sfx('ko');
-            const w = hp2.A <= 0 && hp2.C <= 0 ? 'R' : hp2.B <= 0 && hp2.D <= 0 ? 'L' : null;
+            const w = this.winOf(hp2);
             if (w) { patch.winner = w; patch.winAt = now; if (st.sound) sfx('win'); }
           }
           delete this.acc[pid];
@@ -2091,12 +2387,16 @@ class Component extends DCLogic {
             mana[q.foeSide] = r.pool - (r.mv ? COST[r.mv] : 0);
             if (st.sound) sfx(r.ok ? 'correct' : 'buzz', 0.6);
             if (r.mv) queue = [...queue, { who: r.who, mv: r.mv, tg: r.tg, at: now + FOE_REVEAL }];
+            if (NET.on) {
+              this.netSend({ type: 'feed', team: 1 - NET.myTeam, ok: r.ok, gain: r.gain });
+              if (r.mv) this.netSend({ type: 'mv', slot: NET.inv[r.who], mv: r.mv, tg: NET.inv[r.tg], ai: true });
+            }
             foes[i] = { ...f, res: r }; moved = true;
           });
           if (moved) { q = { ...q, foes }; patch.mana = mana; patch.quiz = q; patch.queue = queue; }
         }
         // a fighter left on their own takes over: select them if the selected one is down
-        if (hp[st.sel] <= 0) { const mate = Object.keys(ROSTER).find((k) => k !== st.sel && ROSTER[k].side === ROSTER[st.sel].side && hp[k] > 0); if (mate) patch.sel = mate; }
+        if (hp[st.sel] <= 0) { const mate = Object.keys(ROSTER).find((k) => k !== st.sel && ROSTER[k].side === ROSTER[st.sel].side && hp[k] > 0 && this.ctl(k)); if (mate) patch.sel = mate; }
         // attacks play one at a time, in the order they were made
         if (queue.length && !busy(patch) && now >= queue[0].at && (now - (patch.endAt || st.endAt)) * sp > 350) {
           const [j, ...rest] = queue, hp0 = st.hp, tg = liveTarget(hp0, j.who, j.tg);
@@ -2111,7 +2411,7 @@ class Component extends DCLogic {
           queue = rest; patch.queue = queue;
         }
         // next question once both teams are done and every attack has played
-        if (q.phase === 'done' && foesDone(q) && !queue.length && !busy(patch) && now - lastRes(q).at > FOE_SHOW && (now - (patch.endAt || st.endAt)) * sp > 600) {
+        if (q.phase === 'done' && foesDone(q) && !queue.length && !busy(patch) && (lastRes(q) ? now - lastRes(q).at : 1e9) > FOE_SHOW && (now - (patch.endAt || st.endAt)) * sp > 600) {
           patch.quiz = { phase: 'ask', n: q.n + (q.count || 1), pick: -1 };
         }
       }
@@ -2126,12 +2426,15 @@ class Component extends DCLogic {
           break;
         }
       }
+      if (NET.on && st.netPhase === 'battle' && !loading) this.netFrame(st, patch, now, busy(patch));
+      const W = patch.winner || st.winner;
+      if (W && !this.recorded && !st.lobby) this.record(W === 'L');
       this.setState(patch);
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
   }
-  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); (this.offs || []).forEach((f) => f()); }
   quizVals(st, sel, auto, winner, hp, sound) {
     const qz = st.quiz, me = ROSTER[sel];
     const mySide = qz.mySide || me.side, foeSide = qz.foeSide || (mySide === 'L' ? 'R' : 'L'), foeTeam = teamName(foeSide);
@@ -2148,19 +2451,7 @@ class Component extends DCLogic {
         else if (answered) o = 0.55;
         return {
           letter: 'ABCDE'[j], text, bg, bd, lbg, mark, o, dis: answered || qz.phase !== 'ask' ? 'true' : 'false',
-          pick: () => {
-            const q = this.state.quiz;
-            if (q.phase !== 'ask' || q.askAt == null || !q.picks || q.picks[i] >= 0) return;
-            ac();
-            if (this.state.sound) sfx(j === Q.a ? 'correct' : 'buzz');
-            const ok = j === Q.a, side = q.mySide, mana = { ...this.state.mana };
-            const gain = ok ? Math.min(MANA_MAX, mana[side] + D.gain) - mana[side] : 0;
-            mana[side] += gain;
-            const ps = q.picks.slice(), gs = q.gains.slice(); ps[i] = j; gs[i] = gain;
-            const q2 = { ...q, picks: ps, gains: gs, shots: q.shots + (ok ? 1 : 0) };
-            const ss = this.state.stats;
-            this.setState({ mana, stats: { ...ss, asked: ss.asked + 1, right: ss.right + (ok ? 1 : 0), mana: ss.mana + gain }, quiz: { ...q2, phase: phaseAfter(q2) } });
-          }
+          pick: () => { this.answer(i, j, false); }
         };
       });
       const g = (qz.gains || [])[i] || 0;
@@ -2182,6 +2473,8 @@ class Component extends DCLogic {
         const fs = qz.foes || [], team = foeTeam, r = lastRes(qz), done = fs.filter((f) => f.res).length;
         const dots = '.'.repeat(1 + Math.floor((st.now / 350) % 3));
         const mk = (f) => (!f.res ? '…' : f.res.ok ? '✓' : '✗');
+        const fd = NET.on && !fs.length && st.feed && st.now - st.feed.at < 6000 ? st.feed : null;
+        if (NET.on && !fs.length) return { qFoe: fd ? `${team}: ${fd.ok ? '✓ correct' : '✗ wrong'}` : `${team}: answering${dots}`, qFoeC: fd ? (fd.ok ? '#d02f4f' : '#1f9d55') : '#6b5a9a', foeShow: false };
         const qFoe = !fs.length ? `${team}: thinking${dots}` : fs.length > 1 ? `${team}, 2 QUESTIONS: ${fs.map(mk).join(' ')}`
           : !r ? `${team}: thinking${dots}` : r.ok ? `${team}: ✓ correct` : r.late ? `${team}: ✗ out of time` : `${team}: ✗ wrong`;
         const qFoeC = fs.some((f) => f.res && f.res.ok) ? '#d02f4f' : done < fs.length || !fs.length ? '#6b5a9a' : '#1f9d55';
@@ -2353,6 +2646,7 @@ class Component extends DCLogic {
         const s0 = this.state.sel, queue = [...(this.state.queue || []), { who: s0, mv: x.id, tg: aimAt(s0), at: 0 }];
         const q2 = { ...q, shots: q.shots - 1 };
         this.setState({ queue, mana, quiz: { ...q2, phase: phaseAfter(q2) } });
+        if (NET.on) this.netSend({ type: 'mv', slot: NET.inv[s0], mv: x.id, tg: NET.inv[aimAt(s0)] });
       }
     });
     const curMove = { A: aMove, B: bMove, C: cMove, D: dMove }[sel];
@@ -2374,7 +2668,7 @@ class Component extends DCLogic {
     const selOff = hp[sel] <= 0 || !!winner || (!auto && !((qz.phase === 'ask' || qz.phase === 'right') && (qz.shots || 0) > 0));
     const myMana = st.mana[R.side];
     const selMoves = listOf(sel).map((x) => btn(x, curMove === x.id, { [R.key + 'Move']: x.id, [R.key + 'Start']: performance.now() }, selOff || (!auto && myMana < COST[x.id])));
-    const pick = (k) => () => { ac(); if (sound) sfx('blip'); this.setState({ sel: k }); };
+    const pick = (k) => () => { if (!this.ctl(k)) return; ac(); if (sound) sfx('blip'); this.setState({ sel: k }); };
     const fighter = (k) => {
       const F = ROSTER[k], v = hp[k], L = F.side === 'L';
       return {
@@ -2401,7 +2695,7 @@ class Component extends DCLogic {
       flash: Math.round(fl.flash * 100) / 100, flashC: fl.flashC,
       shx: r1(sh * Math.sin(now * 0.09)), shy: r1(sh * Math.cos(now * 0.117)), shs: sh > 0.2 ? 1.015 : 1,
       // move names drop below the question board while it is up, so an attack never covers the question
-      callT: !auto && !winner && (qz.phase === 'ask' || qz.phase === 'right' || qz.phase === 'wrong' || (qz.phase === 'done' && qz.foes && (!foesDone(qz) || st.now - lastRes(qz).at < FOE_SHOW))) ? 500 : 150,
+      callT: !auto && !winner && (qz.phase === 'ask' || qz.phase === 'right' || qz.phase === 'wrong' || (qz.phase === 'done' && qz.foes && (!foesDone(qz) || (lastRes(qz) ? st.now - lastRes(qz).at : 1e9) < FOE_SHOW))) ? 500 : 150,
       pops,
       callName, callC, callO: Math.round(callO * 100) / 100, callS: Math.round(callS * 1000) / 1000,
       reticle: (() => { const [x, y] = feet[myTgt]; return { l: r1(x - 80), t: r1(y - 22), show: !winner && hp[sel] > 0 }; })(),
@@ -2413,7 +2707,8 @@ class Component extends DCLogic {
         if (s2.winner) return;
         ac();
         if (t2 - s2.forfeitArm >= 3000) { this.setState({ forfeitArm: t2 }); return; }
-        const loser = ROSTER[s2.sel].side, win = loser === 'L' ? 'R' : 'L';
+        const loser = NET.on ? 'L' : ROSTER[s2.sel].side, win = loser === 'L' ? 'R' : 'L';
+        if (NET.on) { this.overSent = true; this.netSend({ type: 'over', loser: NET.myTeam, forfeit: true }); }
         if (s2.sound) sfx('ko');
         this.setState({ winner: win, winAt: t2, forfeit: loser, forfeitArm: -1e9, aMove: null, bMove: null, cMove: null, dMove: null, queue: [], endAt: t2 });
       },
@@ -2427,14 +2722,30 @@ class Component extends DCLogic {
           asked: String(S2.asked), right: S2.asked ? `${S2.right} (${Math.round((100 * S2.right) / S2.asked)}%)` : '0',
           mana: String(S2.mana), time: `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`,
           lName: teamName('L').replace(/(^|\s)(\S)(\S*)/g, (m, sp, c, rest) => sp + c + rest.toLowerCase()).replace("'S", "'s"),
-          dL: String(Math.round(S2.dmg.L)), dR: String(Math.round(S2.dmg.R))
+          dL: String(Math.round(S2.dmg.L)), dR: String(Math.round(S2.dmg.R)),
+          rName: teamName('R').replace(/(^|\s)(\S)(\S*)/g, (m, sp, c, rest) => sp + c + rest.toLowerCase()).replace("'S", "'s")
         };
       })(),
-      playAgain: () => { ac(); const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState(this.fresh(t2)); },
+      playAgain: () => {
+        ac();
+        if (ROOM) { const N = this.netN(); if (N) N.send('cd:lobby'); window.CD_GO('index.html', { room: ROOM }); return; }
+        const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState(this.fresh(t2));
+      },
+      againLabel: ROOM ? 'Back to room' : 'Play again', lobbyLabel: ROOM ? 'Leave room' : 'Return to lobby',
       startGame: () => { ac(); const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState(this.fresh(t2)); },
       toDungeon: () => { ac(); window.CD_GO('index.html'); },
-      toLobby: () => { ac(); if (this.state.sound) sfx('blip', 1.4); this.setState({ ...this.fresh(performance.now()), lobby: true, loadAt: null }); },
-      lobby: { show: !!st.lobby },
+      toLobby: () => {
+        ac();
+        if (ROOM) { const N = this.netN(); if (N) N.send('cd:leave'); window.CD_GO('index.html'); return; }
+        if (this.state.sound) sfx('blip', 1.4); this.setState({ ...this.fresh(performance.now()), lobby: true, loadAt: null });
+      },
+      lobby: { show: !!st.lobby && !ROOM },
+      toast: (() => {
+        const f = st.feed;
+        if (!NET.on || !f || st.winner || now - f.at > 2600) return { show: false };
+        return { show: true, c: f.ok ? '#ff8ee0' : '#7dffb0', text: `${teamName('R')} ${f.ok ? 'answered right: brace!' : 'answered wrong'}` };
+      })(),
+      cs: this.csVals(st),
       heroes: ['kael', 'akuma', 'vermilion', 'kurogane'].map((k) => {
         const h = HEROES[k], f = h.sp[h.idle + '1'], on = (st.heroA || 'kael') === k, sc = Math.round((140 / f[3]) * 1000) / 1000;
         return {
@@ -2444,7 +2755,7 @@ class Component extends DCLogic {
           pick: () => { ac(); if (this.state.sound) sfx('blip', 1.4); this.setState({ heroA: k }); }
         };
       }),
-      teamLName: teamName('L'), teamLLower: teamName('L').toLowerCase(), heroAName: ROSTER.A.name, heroAC: ROSTER.A.col,
+      teamRName: teamName('R'), teamLName: teamName('L'), teamLLower: teamName('L').toLowerCase(), heroAName: ROSTER.A.name, heroAC: ROSTER.A.col,
       load: (() => {
         const tl = st.loadAt == null ? 0 : now - st.loadAt, end = st.loadAt == null ? LOAD_MS : LOAD_MS;
         return {

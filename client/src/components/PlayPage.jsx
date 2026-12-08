@@ -721,7 +721,13 @@ export default function PlayPage({
                     style={{ '--ac': mode.accent || '214, 161, 63', '--d': `${0.06 * i}s` }}
                     onClick={() => {
                       if (!isEnabled) return;
-                      if (mode.href) { window.location.href = mode.href; return; }
+                      if (mode.href) {
+                        // Clinical Dungeon shows this name to the other players in its online rooms
+                        window.location.href = mode.id === 'clinical_dungeon' && username
+                          ? `${mode.href}&name=${encodeURIComponent(username)}`
+                          : mode.href;
+                        return;
+                      }
                       setSelectedMode(mode.id);
                       if (mode.id === 'medjinx') setJinxHome(true);
                       if (mode.id === 'scan_master') setScanHome(true);

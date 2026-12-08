@@ -7381,9 +7381,12 @@ app.get('/api/questions', async (req, res) => {
 // own battle engine. It asks here for a deck in its own compact shape:
 // { d: easy|medium|hard, q, o: [options], a: index of the answer, why }.
 // Only plain text questions: the arena has no room for pictures or audio.
-app.get('/api/clinical-dungeon/questions', (req, res) => {
-  const system = String(req.query.system || '').toLowerCase();
-  const n = Math.min(120, Math.max(10, parseInt(req.query.n, 10) || 80));
+// `system` is one of the fifteen system ids (cardio, pulm, ...: see
+// MEDATHON_SYSTEMS) or a bank subject; empty means every subject.
+function clinicalDungeonDeck(system, n) {
+  const want = medathonSubjectKey(system);
+  const sysDef = MEDATHON_SYSTEMS.find((s) => s.id === want);
+  const subjects = sysDef ? sysDef.subjects.map(medathonSubjectKey) : want ? [want] : null;
   const plain = (t) => String(t || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const brief = (t) => {
     const s = plain(t);
@@ -7391,23 +7394,36 @@ app.get('/api/clinical-dungeon/questions', (req, res) => {
     const cut = s.slice(0, 420), dot = cut.lastIndexOf('. ');
     return (dot > 200 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…');
   };
-  const deck = [];
-  for (const q of questionBank) {
-    if ((q.question_type || 'mcq') !== 'mcq' || q.buzz_type) continue;
-    if (q.image_url || q.stem_images || q.option_images || q.stem_audio_url) continue;
-    if (system && String(q.subject || '').toLowerCase() !== system) continue;
-    const o = Array.isArray(q.options) ? q.options.map(plain) : [];
-    if (o.length < 4 || o.length > 5 || o.some((x) => !x)) continue;
-    const c = String(q.correct || '').trim();
-    let a = /^[A-E]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : o.indexOf(plain(c));
-    if (!(a >= 0 && a < o.length)) continue;
-    const text = plain(q.question);
-    if (text.length < 12) continue;
-    const d = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
-    deck.push({ id: q.id, d, q: text, o, a, why: brief(q.explanation) });
-  }
-  res.json({ questions: shuffle(deck).slice(0, n) });
+  const build = (subs) => {
+    const deck = [];
+    for (const q of questionBank) {
+      if ((q.question_type || 'mcq') !== 'mcq' || q.buzz_type) continue;
+      if (q.image_url || q.stem_images || q.option_images || q.stem_audio_url) continue;
+      if (subs && !subs.includes(medathonSubjectKey(q.subject))) continue;
+      const o = Array.isArray(q.options) ? q.options.map(plain) : [];
+      if (o.length < 4 || o.length > 5 || o.some((x) => !x)) continue;
+      const c = String(q.correct || '').trim();
+      const a = /^[A-E]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : o.indexOf(plain(c));
+      if (!(a >= 0 && a < o.length)) continue;
+      const text = plain(q.question);
+      if (text.length < 12) continue;
+      const d = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
+      deck.push({ id: q.id, d, q: text, o, a, why: brief(q.explanation) });
+    }
+    return deck;
+  };
+  let deck = build(subjects);
+  // a system with too few plain-text questions falls back to the whole bank
+  if (subjects && deck.length < 10) deck = build(null);
+  return shuffle(deck).slice(0, Math.min(150, Math.max(10, n || 80)));
+}
+
+app.get('/api/clinical-dungeon/questions', (req, res) => {
+  res.json({ questions: clinicalDungeonDeck(String(req.query.system || ''), parseInt(req.query.n, 10) || 80) });
 });
+
+// Rooms, matchmaking, character select and the battle relay (socket events cd:*)
+require('./clinicalDungeon')(io, { makeDeck: clinicalDungeonDeck });
 
 // ── Explanation Highlights (stage 1: per-user / private) ────────────────────────
 // Highlights anchor to VISIBLE-TEXT character offsets (see client
