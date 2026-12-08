@@ -53,7 +53,9 @@ a{color:#2ee6ff}a:hover{color:#ff4fe0}
 @keyframes load{from{width:0}to{width:100%}}
 .hb{border:0;padding:0;background:transparent;cursor:pointer;transition:background .15s}
 .hb:hover{background:rgba(150,240,255,.16)}.hb:active{background:rgba(255,255,255,.3)}
-.hb:focus-visible,.cb:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.hb:focus-visible,.cb:focus-visible,.qp:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.qp{border:3px solid #7ff7ff;border-radius:14px;background:linear-gradient(#0f3a7a,#1a0c55);color:#fff;cursor:pointer;text-shadow:0 0 10px #2ee6ff;box-shadow:0 0 26px rgba(46,230,255,.75),inset 0 0 18px rgba(46,230,255,.35);animation:pinkpulse 2.2s ease-in-out infinite;transition:filter .15s}
+.qp:hover{filter:brightness(1.25)}.qp:active{filter:brightness(1.5)}
 input[type=range]{accent-color:#ff4fe0;width:100%}
 </style>
 </helmet>
@@ -375,6 +377,13 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 <div class="bg5" style="position: absolute; left: 1475px; top: 848px; width: 30px; height: 28px; background-position: -1475px -848px; filter: brightness(1.8); animation: blink 1.5s ease-in-out infinite"></div>
 <div style="position: absolute; left: 1408px; top: 16px; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 10px 3px #ff3d6e; animation: pinkpulse 1s ease-in-out infinite; pointer-events: none"></div>
 
+<!-- quick play: a seat in any open room -->
+<button class="qp" onClick="{{quickPlay}}" onMouseEnter="{{hover}}" style="position: absolute; left: 590px; top: 170px; width: 420px; height: 84px">
+<span style="display: block; font: italic 800 38px 'Exo 2', sans-serif; letter-spacing: 3px">⚡ {{qpLabel}}</span>
+<span style="display: block; font: 600 15px 'Exo 2', sans-serif; letter-spacing: 2px; color: #bff8ff">JOIN ANY OPEN ROOM</span>
+</button>
+<div style="position: absolute; left: 92px; top: 849px; width: 244px; height: 28px; background: #0b0626; display: flex; align-items: center; font: 600 17px 'Exo 2', sans-serif; letter-spacing: 1px; color: #fff; pointer-events: none">{{onlineLabel}}</div>
+
 <!-- hit areas -->
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
 <button class="hb" onClick="{{t.pick}}" onMouseEnter="{{hover}}" aria-label="{{t.label}}" aria-pressed="{{t.on}}" style="position: absolute; left: {{t.x}}px; top: 330px; width: {{t.w}}px; height: 76px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)"></button>
@@ -460,6 +469,7 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 <sc-if value="{{cgJoinErrOn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; color: #ff9ab8">{{cgJoinErr}}</p></sc-if>
 <button type="submit" class="cb" onMouseEnter="{{hover}}" style="height: 50px; border: 2px solid #ff5ae6; border-radius: 10px; background: linear-gradient(#7a1468, #3e0a40); color: #fff; font: italic 800 22px 'Exo 2', sans-serif; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 16px rgba(255,90,230,.6)">{{cgJoinLabel}}</button>
 </form>
+<button type="button" class="cb" onClick="{{quickPlay}}" onMouseEnter="{{hover}}" style="height: 44px; border: 2px solid #7ff7ff; border-radius: 10px; background: linear-gradient(#0f3a7a, #1a0c55); color: #fff; font: italic 800 19px 'Exo 2', sans-serif; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 14px rgba(46,230,255,.6)">⚡ {{qpLabel}}: ANY ROOM</button>
 <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #a69ee0">Ask the host for their 6-character room code. You'll land in the first open slot. Or browse open rooms with the Friends button up top.</p>
 </div>
 </sc-if>
@@ -681,7 +691,10 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     const N = this.net();
-    this.tick = setInterval(() => { if (this.state.mm && this.state.panel === 'online') this.setState({ now: Date.now() }); }, 1000);
+    this.tick = setInterval(() => {
+      if (this.state.mm && this.state.panel === 'online') this.setState({ now: Date.now() });
+      if (this.state.screen === 'online' && Date.now() - (this.countAt || 0) > 10000) { this.countAt = Date.now(); this.countOnline(); }
+    }, 1000);
     const qs = new URLSearchParams(location.search);
     const back = qs.get('room'), join = (qs.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     if (back || join) this.setState({ screen: 'custom', started: true, cgTab: join && !back ? 'join' : 'create', cgJoin: join });
@@ -734,6 +747,27 @@ class Component extends DCLogic {
     this.log('You joined room ' + code + '.');
     this.setState({ cgJoining: false, cgTab: 'create', cgJoin: '', cgJoinPw: '', cgJoinNeedPw: false, screen: 'custom', panel: null });
     this.onRoom(r.room);
+  }
+  quickPlay() {
+    const N = this.net();
+    if (!this.ac) this.startAudio();
+    if (!N || !N.connected) { this.sfx('back'); this.setState({ screen: 'custom', cgTab: 'join', panel: null, cgJoinErr: 'Can’t reach the game server. Check your connection and try again.' }); return; }
+    if (this.state.qpBusy) return;
+    this.sfx('play');
+    this.setState({ qpBusy: true, started: true });
+    N.emit('cd:quick', { mode: ['1v1', '2v2'][this.state.modeIdx] }).then((r) => {
+      this.setState({ qpBusy: false });
+      if (!r.ok) { this.sfx('back'); this.setState({ screen: 'custom', cgTab: 'join', panel: null, cgJoinErr: r.error || 'Quick play is unavailable right now.' }); return; }
+      this.log(r.created ? 'Quick play: you opened room ' + r.room.code + '.' : 'Quick play: you joined ' + r.room.name + ' (' + r.room.code + ').');
+      this.setState({ screen: 'custom', cgTab: 'create', panel: null, cgJoinErr: '',
+        cgNote: r.created ? 'No open rooms right now, so this one is yours: others who press Quick Play land here.' : 'Quick play found you a seat. Say hi!', cgNoteAt: Date.now() });
+      this.onRoom(r.room);
+    });
+  }
+  countOnline() {
+    const N = this.net();
+    if (!N || !N.connected) return;
+    N.emit('cd:list').then((r) => { if (r && r.online != null) this.setState({ onlineN: r.online, openRooms: (r.rooms || []).length }); });
   }
   leaveRoom() {
     const N = this.net();
@@ -893,6 +927,9 @@ class Component extends DCLogic {
           a.slice(0, 8).map((x) => ({ text: x.text, sub: ago(x.at), hasBtn: false })));
       },
       openFriends: showRooms,
+      quickPlay: () => this.quickPlay(),
+      qpLabel: st.qpBusy ? 'FINDING…' : 'QUICK PLAY',
+      onlineLabel: st.onlineN == null ? 'CONNECTING…' : st.onlineN + (st.onlineN === 1 ? ' PLAYER ONLINE' : ' PLAYERS ONLINE'),
       petals: this.petals, infoTitle: st.infoTitle, infoBody: st.infoBody, infoRows: st.infoRows || []
     };
   }
@@ -1033,7 +1070,7 @@ class Component extends DCLogic {
       rewards: this.rewards, falls: this.falls, chevrons: this.chevrons,
       levelTag: st.levelTag, levelName: st.levelName,
       bossName: st.bossName,
-      pickOnline: () => { if (!this.ac) this.startAudio(); this.sfx('play'); this.setState({ screen: 'online', started: true, panel: null }); },
+      pickOnline: () => { if (!this.ac) this.startAudio(); this.sfx('play'); this.setState({ screen: 'online', started: true, panel: null }); this.countAt = Date.now(); this.countOnline(); },
       ...this.onlineVals(st),
       ...this.customVals(st),
       goOnline: () => { this.sfx('back'); this.leaveRoom(); this.setState({ screen: 'online', panel: null }); },

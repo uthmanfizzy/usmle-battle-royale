@@ -18,7 +18,8 @@
  */
 'use strict';
 
-const HEROES = ['kael', 'akuma', 'vermilion', 'kurogane'];
+const HEROES = ['kael', 'akuma', 'vermilion', 'kurogane']; // bots pick from these (they fit the front-left fighter)
+const PICKS = HEROES.concat(['mira', 'taren', 'daxen']); // every character a player may choose
 const BOT_NAMES = ['Dr. Byte', 'Nurse Pixel', 'MedBot 3000', 'Dr. Glitch', 'Scalpel.exe', 'Dr. Debug'];
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const GRACE_MS = 30000;          // a seat survives a page change or a short drop
@@ -257,6 +258,35 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       reply(ack, { ok: true, room: view(room) });
     });
 
+    // Quick play: a seat in a random open public room, or a new public room others can quick-join
+    socket.on('cd:quick', (d, ack) => {
+      if (!me()) return reply(ack, { ok: false, error: 'Not connected to the server yet.' });
+      const cur = where.get(me()) && rooms.get(where.get(me()));
+      const seatAt = (r) => {
+        const open = firstOpen(r);
+        return open !== undefined ? open : [0, 2, 1, 3].find((i) => active(r, i) && r.slots[i] && r.slots[i].kind === 'bot');
+      };
+      const open = [...rooms.values()].filter((r) => r !== cur && !r.priv && !r.auto && r.phase === 'lobby' && humans(r).length && seatAt(r) !== undefined);
+      unqueue(me());
+      if (!open.length) {
+        if (cur) removeFromRoom(me());
+        const room = makeRoom(me(), socket.cdName, { name: 'Quick Play', mode: d && d.mode === '1v1' ? '1v1' : '2v2' });
+        sys(room, 'Waiting for players: anyone who presses Quick Play lands here.');
+        emitRoom(room);
+        return reply(ack, { ok: true, created: true, room: view(room) });
+      }
+      // fullest room first, so quick players end up together
+      open.sort((a, b) => humans(b).length - humans(a).length || Math.random() - 0.5);
+      const top = open.filter((r) => humans(r).length === humans(open[0]).length);
+      const room = top[Math.floor(Math.random() * top.length)];
+      if (cur) removeFromRoom(me());
+      const at = seatAt(room);
+      seat(room, me(), socket.cdName, at);
+      sys(room, socket.cdName + ' quick-joined Team ' + team(at) + '.');
+      emitRoom(room);
+      reply(ack, { ok: true, created: false, room: view(room) });
+    });
+
     socket.on('cd:leave', (d, ack) => {
       if (me()) { unqueue(me()); removeFromRoom(me()); }
       reply(ack, { ok: true });
@@ -343,7 +373,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       const room = myRoom();
       if (!room || room.phase !== 'select') return;
       const i = seatOf(room, me());
-      if (i < 0 || !HEROES.includes(d && d.hero)) return;
+      if (i < 0 || !PICKS.includes(d && d.hero)) return;
       if (room.slots[i].ready) return; // locked in
       room.slots[i].hero = d.hero;
       emitRoom(room);

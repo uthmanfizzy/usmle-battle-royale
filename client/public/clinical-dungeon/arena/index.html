@@ -97,26 +97,27 @@ body{margin:0;background:#140a3a}
 .lbpanel{width:1240px;box-sizing:border-box;padding:34px 44px 36px;text-align:center;background:rgba(16,6,40,.94);border:3px solid #b86bff;box-shadow:0 0 0 3px #1c1140,0 0 44px rgba(184,107,255,.5),inset 0 0 24px rgba(160,90,255,.3);font-family:'Silkscreen',monospace;color:#f6eeff}
 .lbkick{margin:0;font-size:16px;letter-spacing:.2em;color:#ff8ee0}
 .lbtitle{margin:8px 0 0;font-size:48px;font-weight:700;line-height:1.1;letter-spacing:.04em;color:#fff;text-shadow:0 0 12px #ff5ad6,0 0 30px #b86bff,4px 4px 0 #1a0638;text-wrap:balance}
-.lbteams{display:flex;align-items:center;gap:18px;margin:28px 0 0}
+.lbteams{display:flex;align-items:center;gap:18px;margin:18px 0 0}
 .lbteam{flex:1;padding:14px 16px;border:2px solid;background:rgba(40,18,90,.55)}
 .lbteam h2{margin:0;font-size:20px;letter-spacing:.06em}
 .lbteam p{display:flex;justify-content:center;gap:22px;margin:10px 0 0;font-size:18px;font-weight:700}
 .lbvs{margin:0;font-size:30px;font-weight:700;color:#fff;text-shadow:0 0 12px #b86bff}
 .lbpick{margin:24px 0 0}
 .lbpick h2{margin:0;font-size:16px;letter-spacing:.14em;color:#d8c8ff}
-.lbheroes{display:flex;justify-content:center;gap:14px;margin-top:12px}
-.lbhero{display:flex;align-items:center;gap:8px;width:268px;min-height:150px;padding:10px 14px;border:3px solid;cursor:pointer;text-align:left;color:#f6eeff;font-family:'Silkscreen',monospace}
+.lbheroes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+.lbhero{display:flex;align-items:center;gap:8px;width:272px;min-height:128px;padding:6px 12px;border:3px solid;cursor:pointer;text-align:left;color:#f6eeff;font-family:'Silkscreen',monospace}
 .lbhero:hover{filter:brightness(1.2)}.lbhero:focus-visible{outline:3px solid #7fdcff;outline-offset:3px}
-.lbport{position:relative;flex:none;width:80px;height:150px;overflow:hidden}
+.lbport{position:relative;flex:none;width:80px;height:128px;overflow:hidden}
 .lbport>div{position:absolute;left:50%;bottom:0;transform-origin:50% 100%}
 .lbhn{display:block;font-size:18px;font-weight:700}
 .lbhm{display:block;margin-top:6px;font-family:'Pixelify Sans','Silkscreen',monospace;font-size:12px;line-height:1.35;color:#d8c8ff}
-.lbhow{margin:26px auto 0;padding:0 0 0 24px;max-width:560px;text-align:left;font-family:'Pixelify Sans','Silkscreen',monospace;font-size:18px;line-height:1.55;color:#d8c8ff}
-.lbgo{margin-top:28px;min-height:56px;padding:0 44px;border:3px solid #fff;background:#b3207f;color:#fff;font-family:'Silkscreen',monospace;font-size:20px;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 0 #3a2a78,0 0 18px rgba(255,90,214,.6)}
+.lbhow{margin:16px auto 0;padding:0 0 0 24px;max-width:560px;text-align:left;font-family:'Pixelify Sans','Silkscreen',monospace;font-size:18px;line-height:1.55;color:#d8c8ff}
+.lbgo{margin-top:18px;min-height:56px;padding:0 44px;border:3px solid #fff;background:#b3207f;color:#fff;font-family:'Silkscreen',monospace;font-size:20px;font-weight:700;letter-spacing:.08em;cursor:pointer;box-shadow:0 4px 0 #3a2a78,0 0 18px rgba(255,90,214,.6)}
 .lbgo:hover{filter:brightness(1.15)}.lbgo:focus-visible{outline:3px solid #7fdcff;outline-offset:3px}
 .goagain:hover{filter:brightness(1.15)}.goagain:focus-visible{outline:3px solid #7fdcff;outline-offset:3px}
 .cstimer{margin:10px 0 0;font-size:18px;letter-spacing:.12em;color:#7fdcff}
-.csteams{display:flex;align-items:stretch;gap:18px;margin:22px 0 0}
+.csteams{display:flex;align-items:stretch;gap:18px;margin:14px 0 0}
+.cslineup{margin:10px 0 0;font-size:14px;letter-spacing:.08em;color:#d8c8ff}
 .cst{flex:1;padding:12px 14px;border:2px solid;background:rgba(40,18,90,.55)}
 .cst h2{margin:0 0 4px;font-size:20px;letter-spacing:.06em}
 .csp{display:flex;align-items:center;gap:12px;margin-top:8px;padding:8px 12px;border:2px solid;background:rgba(16,6,40,.7);font-size:16px;text-align:left}
@@ -468,12 +469,12 @@ body{margin:0;background:#140a3a}
 <div class="lbteam" style="border-color: #ff8ee0"><h2 style="color: #ff8ee0">{{teamRName}}</h2><p><span style="color: #ff6ad5">TAREN</span><span style="color: #7f6bff">DAXEN</span></p></div>
 </div>
 <div class="lbpick" role="group" aria-labelledby="lbpickh">
-<h2 id="lbpickh">CHOOSE THE LEFT TEAM'S FRONT FIGHTER</h2>
+<h2 id="lbpickh">CHOOSE YOUR FIGHTER</h2>
 <div class="lbheroes">
 <sc-for list="{{heroes}}" as="h" hint-placeholder-count="2">
 <button type="button" class="lbhero" aria-pressed="{{h.pressed}}" onClick="{{h.pick}}" style="border-color: {{h.bd}}; background: {{h.bg}}">
 <span class="lbport" aria-hidden="true"><div class="{{h.cls}}" style="width: {{h.fw}}px; height: {{h.fh}}px; margin-left: -{{h.fw}}px; background-position: -{{h.sbx}}px -{{h.sby}}px; transform: translateX(50%) scale({{h.sc}})"></div></span>
-<span><span class="lbhn" style="color: {{h.c}}">{{h.name}}</span><span class="lbhm">{{h.moves}}</span></span>
+<span><span class="lbhn" style="color: {{h.c}}">{{h.name}}</span><span class="lbhm">{{h.moves}}</span><span class="lbhm" style="color: #7fdcff">{{h.taken}}</span></span>
 </button>
 </sc-for>
 </div>
@@ -510,6 +511,7 @@ body{margin:0;background:#140a3a}
 <sc-for list="{{cs.t2}}" as="p" hint-placeholder-count="2"><div class="csp" style="border-color: {{p.bd}}"><span class="cspn">{{p.name}}</span><span class="csph" style="color: {{p.hc}}">{{p.hero}}</span><span class="csps" style="color: {{p.sc}}">{{p.status}}</span></div></sc-for>
 </div>
 </div>
+<p class="cslineup">{{cs.lineup}}</p>
 <div class="lbpick" role="group" aria-labelledby="cspickh">
 <h2 id="cspickh">{{cs.pickHead}}</h2>
 <div class="lbheroes">
@@ -1838,7 +1840,8 @@ const HEROES = {
 const HERO = { A: 'kael' };
 // online play (?room=CODE): who sits where. Every screen draws its own player as the front-left fighter A and their partner as C;
 // the other team is B (front) and D. Room seats 0-1 are team 1, 2-3 team 2.
-const NET = { on: false, room: null, my: -1, myTeam: 0, map: {}, inv: {}, names: {}, teamNames: null };
+const NET = { on: false, room: null, my: -1, myTeam: 0, side: 'L', map: {}, inv: {}, names: {}, teamNames: null };
+const FOE = () => (NET.side === 'L' ? 'R' : 'L');
 const QS = new URLSearchParams(location.search);
 const ROOM = (QS.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 const BOSS = String(QS.get('boss') || '').toUpperCase().slice(0, 40);
@@ -1849,7 +1852,39 @@ function setHero(k) {
   ROSTER.A.name = NET.names.A || h.name; ROSTER.A.col = h.col; ROSTER.A.imp = h.imp;
 }
 const heroA = () => HEROES[HERO.A];
-const teamName = (side) => (NET.teamNames ? NET.teamNames[side] : side === 'L' ? `${ROSTER.A.name}'S TEAM` : BOSS || "TAREN'S TEAM");
+// every character a player can choose. Each one is drawn in its own spot of the arena: the four heroes at the front left (A),
+// Mira behind them (C), Taren at the front right (B) and Daxen behind him (D).
+const CHARS = (() => {
+  const h = (k) => ({ name: HEROES[k].name, col: HEROES[k].col, cls: HEROES[k].cls, f: HEROES[k].sp[HEROES[k].idle + '1'], moves: HEROES[k].moves, rig: 'A' });
+  return { kael: h('kael'), akuma: h('akuma'), vermilion: h('vermilion'), kurogane: h('kurogane'),
+    mira: { name: 'MIRA', col: '#d070ff', cls: 'chr3', f: SP3.idle1, moves: MOVES_C, rig: 'C' },
+    taren: { name: 'TAREN', col: '#ff6ad5', cls: 'chr2', f: SP2.idle1, moves: MOVES_B, rig: 'B' },
+    daxen: { name: 'DAXEN', col: '#7f6bff', cls: 'chr4', f: SP4.idle1, moves: MOVES_D, rig: 'D' } };
+})();
+const CHAR_IDS = ['kael', 'akuma', 'vermilion', 'kurogane', 'mira', 'taren', 'daxen'];
+const RIG_SIDE = { A: 'L', C: 'L', B: 'R', D: 'R' };
+const RIG_CHAR = { C: 'mira', B: 'taren', D: 'daxen' };
+const SOLO = { side: 'L' }; // single player: the side the player fights on
+// online: where everyone stands, worked out the same way on every screen. A team goes to the side its players' characters
+// belong to (team 1 takes the left on a tie); each player gets their character's spot if it is on that side and free,
+// otherwise the team's other spot. Bots and empty seats take what is left.
+function layout(room) {
+  const slots = room.slots, act = (i) => room.mode === '2v2' || i % 2 === 0;
+  const want = (i) => { const s = slots[i]; return s && s.kind === 'human' && act(i) && CHARS[s.hero] ? CHARS[s.hero].rig : null; };
+  const score = (t) => (t ? [2, 3] : [0, 1]).reduce((a, i) => { const w = want(i); return a + (!w ? 0 : RIG_SIDE[w] === 'L' ? 1 : -1); }, 0);
+  const t0Left = score(0) >= score(1), map = {}, inv = {}, as = {};
+  [0, 1].forEach((t) => {
+    const free = ((t === 0) === t0Left ? ['A', 'C'] : ['B', 'D']).slice(), seats = t ? [2, 3] : [0, 1];
+    const take = (i, k) => { map[i] = k; inv[k] = i; free.splice(free.indexOf(k), 1); };
+    seats.forEach((i) => { const w = want(i); if (w && free.includes(w)) take(i, w); });
+    seats.forEach((i) => { if (map[i] == null && slots[i] && slots[i].kind === 'human' && act(i)) take(i, free[0]); });
+    seats.forEach((i) => { if (map[i] == null) take(i, free[0]); });
+  });
+  const sa = slots[inv.A], heroA = sa && HEROES[sa.hero] ? sa.hero : 'kael';
+  [0, 1, 2, 3].forEach((i) => { as[i] = map[i] === 'A' ? heroA : RIG_CHAR[map[i]]; });
+  return { map, inv, heroA, as, leftTeam: t0Left ? 0 : 1 };
+}
+const teamName = (side) => (NET.teamNames ? NET.teamNames[side] : BOSS && side !== SOLO.side ? BOSS : side === 'L' ? `${ROSTER.A.name}'S TEAM` : "TAREN'S TEAM");
 const FULL = { A: 100, B: 100, C: 100, D: 100 };
 // fixed click areas around each fighter's home spot
 const PICKS = (() => {
@@ -2013,7 +2048,7 @@ class Component extends DCLogic {
       tgt: { A: 'B', C: 'B', B: 'A', D: 'A' }, forfeitArm: -1e9, forfeit: null,
       stats: { asked: 0, right: 0, mana: 0, dmg: { L: 0, R: 0 } }, startAt: 0, loadAt: null, lobby: true, heroA: 'kael',
       sel: 'A', sound: true, hp: { ...FULL }, lag: { ...FULL }, winner: null, winAt: 0,
-      quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, mana: { L: 0, R: 0 }, queue: [], pops: [], netPhase: ROOM ? 'connecting' : null, room: null, feed: null };
+      quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, mana: { L: 0, R: 0 }, queue: [], pops: [], netPhase: ROOM ? 'connecting' : null, room: null, feed: null, pick: 'kael' };
     if (ROOM) this.state.lobby = true;
     this.pend = [];
     this.prevI = {};
@@ -2041,7 +2076,7 @@ class Component extends DCLogic {
   }
   netLead() { return this.netLeader(NET.myTeam) === NET.my; }
   netAI() { const foe = NET.myTeam === 0 ? [2, 3] : [0, 1]; return !foe.some((i) => this.netHuman(i)) && this.netLeader(1 - NET.myTeam) === NET.my; }
-  ctl(k) { return !NET.on || k === 'A' || (k === 'C' && !this.netHuman(NET.inv.C)); }
+  ctl(k) { return !NET.on || (ROSTER[k].side === NET.side && (NET.inv[k] === NET.my || !this.netHuman(NET.inv[k]))); }
   // a move made with another fighter's list: the move of the same (or nearest) cost in this fighter's list
   mapMove(k, id) {
     const list = listOf(k);
@@ -2052,7 +2087,7 @@ class Component extends DCLogic {
   winOf(h) {
     const w = h.A <= 0 && h.C <= 0 ? 'R' : h.B <= 0 && h.D <= 0 ? 'L' : null;
     if (!w || !NET.on) return w;
-    const loser = w === 'R' ? NET.myTeam : 1 - NET.myTeam;
+    const loser = (w === 'R' ? 'L' : 'R') === NET.side ? NET.myTeam : 1 - NET.myTeam;
     if (NET.my !== this.netLeader(loser)) return null; // the losing team's own screen calls it
     if (!this.overSent) { this.overSent = true; this.netSend({ type: 'over', loser }); }
     return w;
@@ -2087,19 +2122,19 @@ class Component extends DCLogic {
     const N = this.netN(), my = N.mySlot(r), mt = my < 2 ? 0 : 1, pair = (t) => (t === 0 ? [0, 1] : [2, 3]);
     const mate = pair(mt).find((i) => i !== my), foes = pair(1 - mt);
     NET.on = true; NET.my = my; NET.myTeam = mt;
-    NET.map = { [my]: 'A', [mate]: 'C', [foes[0]]: 'B', [foes[1]]: 'D' };
-    NET.inv = { A: my, C: mate, B: foes[0], D: foes[1] };
+    const L = layout(r);
+    NET.map = L.map; NET.inv = L.inv; NET.side = RIG_SIDE[L.map[my]];
     const nm = (i, d) => { const s = r.slots[i]; return s ? String(s.name).toUpperCase().slice(0, 12) : d; };
-    NET.names.A = nm(my, 'YOU'); ROSTER.C.name = nm(mate, 'MIRA'); ROSTER.B.name = nm(foes[0], 'TAREN'); ROSTER.D.name = nm(foes[1], 'DAXEN');
-    NET.teamNames = { L: 'TEAM ' + (mt + 1), R: 'TEAM ' + (2 - mt) };
+    NET.names.A = nm(L.inv.A, HEROES[L.heroA].name); ROSTER.C.name = nm(L.inv.C, 'MIRA'); ROSTER.B.name = nm(L.inv.B, 'TAREN'); ROSTER.D.name = nm(L.inv.D, 'DAXEN');
+    NET.teamNames = { [NET.side]: 'TEAM ' + (mt + 1), [FOE()]: 'TEAM ' + (2 - mt) };
     const deck = ((r.match && r.match.deck) || []).filter((x) => x && x.q && Array.isArray(x.o) && x.o.length >= 2 && x.a >= 0 && x.a < x.o.length && DIFF[x.d]);
     if (deck.length >= 5) { QUESTIONS.splice(0, QUESTIONS.length, ...deck); QORDER.splice(0, QORDER.length, ...deck.map((_, i) => i)); }
     else QORDER.sort((a, b) => a - b); // same built-in order on every screen
-    const hero = (r.slots[my] && r.slots[my].hero) || 'kael';
+    const hero = L.heroA;
     setHero(hero);
     const t2 = performance.now();
     this.pend = [];
-    this.setState({ ...this.fresh(t2), quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, heroA: hero, sel: 'A', lobby: false, netPhase: 'battle', room: r, tgt: { A: 'B', C: 'B', B: 'A', D: 'A' } });
+    this.setState({ ...this.fresh(t2), quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, heroA: hero, sel: L.map[my], lobby: false, netPhase: 'battle', room: r, tgt: { A: 'B', C: 'B', B: 'A', D: 'A' } });
   }
   onAct(d) {
     if (!NET.on || !d) return;
@@ -2110,29 +2145,29 @@ class Component extends DCLogic {
       if (d.n < q.n || (q.n === d.n && q.askAt != null)) return;
       const c = d.count === 2 ? 2 : 1;
       this.lastSec = 99;
-      this.setState({ quiz: { phase: 'ask', n: d.n, pick: -1, askAt: now, count: c, mySide: 'L', foeSide: 'R', picks: Array(c).fill(-1), gains: Array(c).fill(0), shots: 0, foes: [] } });
+      this.setState({ quiz: { phase: 'ask', n: d.n, pick: -1, askAt: now, count: c, mySide: NET.side, foeSide: FOE(), picks: Array(c).fill(-1), gains: Array(c).fill(0), shots: 0, foes: [] } });
       setTimeout(() => this.flushPicks(), 40);
     } else if (d.type === 'pick') {
       if (d.team === NET.myTeam) { this.pend.push(d); this.flushPicks(); return; }
       const Q = qOf(d.n + d.i), ok = d.j === Q.a, mana = { ...st.mana };
-      if (ok) mana.R = Math.min(MANA_MAX, mana.R + DIFF[Q.d].gain);
+      if (ok) mana[FOE()] = Math.min(MANA_MAX, mana[FOE()] + DIFF[Q.d].gain);
       if (st.sound) sfx(ok ? 'correct' : 'buzz', 0.5);
       this.setState({ mana, feed: { ok, at: now, who: ROSTER[NET.map[d.from]] ? ROSTER[NET.map[d.from]].name : '' } });
     } else if (d.type === 'feed') {
       if (d.team === NET.myTeam) return;
-      const mana = { ...st.mana }; mana.R = Math.min(MANA_MAX, mana.R + (d.gain || 0));
+      const mana = { ...st.mana }; mana[FOE()] = Math.min(MANA_MAX, mana[FOE()] + (d.gain || 0));
       this.setState({ mana, feed: { ok: !!d.ok, at: now, who: '' } });
     } else if (d.type === 'mv') {
       const who = NET.map[d.slot], tg = NET.map[d.tg];
       if (!who || !tg || st.winner) return;
       const mv = this.mapMove(who, d.mv), side = ROSTER[who].side, mana = { ...st.mana };
       mana[side] = Math.max(0, mana[side] - COST[mv]);
-      const patch = { mana, queue: [...(st.queue || []), { who, mv, tg, at: side === 'R' ? now + FOE_REVEAL : 0 }] };
-      if (side === 'L' && !d.ai && st.quiz.shots > 0) { const q2 = { ...st.quiz, shots: st.quiz.shots - 1 }; patch.quiz = { ...q2, phase: phaseAfter(q2) }; }
+      const patch = { mana, queue: [...(st.queue || []), { who, mv, tg, at: side !== NET.side ? now + FOE_REVEAL : 0 }] };
+      if (side === NET.side && !d.ai && st.quiz.shots > 0) { const q2 = { ...st.quiz, shots: st.quiz.shots - 1 }; patch.quiz = { ...q2, phase: phaseAfter(q2) }; }
       this.setState(patch);
     } else if (d.type === 'hp') {
       const h = {};
-      Object.entries(d.hp || {}).forEach(([i, v]) => { const k = NET.map[i]; if (k && !((ROSTER[k].side === 'L' && this.netLead()) || (ROSTER[k].side === 'R' && this.netAI()))) h[k] = Math.max(0, Math.min(100, Number(v) || 0)); });
+      Object.entries(d.hp || {}).forEach(([i, v]) => { const k = NET.map[i]; if (k && !((ROSTER[k].side === NET.side && this.netLead()) || (ROSTER[k].side !== NET.side && this.netAI()))) h[k] = Math.max(0, Math.min(100, Number(v) || 0)); });
       this.netHp = { ...(this.netHp || {}), ...h };
     } else if (d.type === 'over') {
       this.netOver = { loser: d.loser, forfeit: !!d.forfeit, at: now };
@@ -2178,44 +2213,56 @@ class Component extends DCLogic {
       patch.hp = hp; patch.lag = lag; this.netHp = null;
     }
     if (this.netOver && !won && (idle || now - this.netOver.at > 6000)) {
-      const o = this.netOver, w = o.loser === NET.myTeam ? 'R' : 'L';
+      const o = this.netOver, w = o.loser === NET.myTeam ? FOE() : NET.side;
       this.netOver = null;
       Object.assign(patch, { winner: w, winAt: now, forfeit: o.forfeit ? (w === 'L' ? 'R' : 'L') : null, queue: [] });
-      if (st.sound) sfx(w === 'L' ? 'win' : 'ko');
+      if (st.sound) sfx(w === NET.side ? 'win' : 'ko');
     }
     // health: each team's own leader (and the host for a team of bots) has the final word
     if (!won && now - (this.hpAt || 0) > 400) {
       this.hpAt = now;
       const out = {}, h = patch.hp || st.hp;
-      if (this.netLead()) { out[NET.inv.A] = Math.round(h.A * 10) / 10; out[NET.inv.C] = Math.round(h.C * 10) / 10; }
-      if (this.netAI()) { out[NET.inv.B] = Math.round(h.B * 10) / 10; out[NET.inv.D] = Math.round(h.D * 10) / 10; }
+      const mine = NET.side === 'L' ? ['A', 'C'] : ['B', 'D'], theirs = NET.side === 'L' ? ['B', 'D'] : ['A', 'C'];
+      if (this.netLead()) mine.forEach((k) => { out[NET.inv[k]] = Math.round(h[k] * 10) / 10; });
+      if (this.netAI()) theirs.forEach((k) => { out[NET.inv[k]] = Math.round(h[k] * 10) / 10; });
       const key = JSON.stringify(out);
       if (Object.keys(out).length && (key !== this.hpKey || now - (this.hpFull || 0) > 3000)) { this.hpKey = key; this.hpFull = now; this.netSend({ type: 'hp', hp: out }); }
     }
   }
+  // single player: put the player on the chosen character
+  soloSeat() {
+    const k = CHARS[this.state.pick] ? this.state.pick : 'kael', sel = CHARS[k].rig;
+    SOLO.side = RIG_SIDE[sel];
+    return { sel, heroA: HEROES[k] ? k : this.state.heroA };
+  }
   csVals(st) {
     if (!ROOM || st.netPhase === 'battle') return { show: false };
     const N = this.netN(), r = st.room;
-    const base = { show: true, kick: 'ROOM ' + ROOM, timer: '', t1Name: 'TEAM 1', t2Name: 'TEAM 2', t1: [], t2: [], heroes: [], pickHead: '', host: false, canLock: false, lockLabel: '', lock: () => {}, startNow: () => {},
+    const base = { show: true, lineup: '', kick: 'ROOM ' + ROOM, timer: '', t1Name: 'TEAM 1', t2Name: 'TEAM 2', t1: [], t2: [], heroes: [], pickHead: '', host: false, canLock: false, lockLabel: '', lock: () => {}, startNow: () => {},
       leave: () => { ac(); if (N) N.send('cd:leave'); window.CD_GO('index.html'); } };
     if (st.netPhase === 'gone') return { ...base, msg: 'This room is closed, or you are no longer in it. Head back to the dungeon to make or join another.' };
     if (!r || st.netPhase === 'connecting') return { ...base, msg: N && N.connected ? 'Joining the room…' : 'Connecting to the game server…' };
     const my = N.mySlot(r), mine = r.slots[my] || {}, host = r.host === N.pid, two = r.mode === '2v2';
     const act = (i) => two || i % 2 === 0;
     const left = r.match && r.match.selectEnds ? Math.max(0, Math.ceil((r.match.selectEnds + (this.skew || 0) - Date.now()) / 1000)) : 0;
+    const lay = layout(r);
     const row = (i) => {
       const s = r.slots[i];
       if (!s) return { name: 'Empty', hero: '', hc: '#8f88c8', status: '', sc: '#8f88c8', bd: '#3a3266' };
-      const h = s.hero && HEROES[s.hero];
+      // bots fill whatever spot is left, so they are shown as the character they will be
+      const shown = s.kind === 'bot' ? CHARS[lay.as[i]] : CHARS[s.hero], moved = s.kind === 'human' && CHARS[s.hero] && lay.as[i] !== s.hero;
       return {
-        name: s.name + (i === my ? ' (YOU)' : ''), hero: h ? h.name : 'CHOOSING…', hc: h ? h.col : '#8f88c8',
-        status: s.kind === 'bot' ? 'BOT' : s.ready ? 'LOCKED IN' : s.online === false ? 'AWAY' : 'PICKING',
-        sc: s.kind === 'bot' ? '#7fdcff' : s.ready ? '#7dffb0' : '#ffd27a', bd: i === my ? '#7fdcff' : '#4b2f8f'
+        name: s.name + (i === my ? ' (YOU)' : ''), hero: shown ? shown.name : 'CHOOSING…', hc: shown ? shown.col : '#8f88c8',
+        status: s.kind === 'bot' ? 'BOT' : moved ? 'AS ' + CHARS[lay.as[i]].name : s.ready ? 'LOCKED IN' : s.online === false ? 'AWAY' : 'PICKING',
+        sc: s.kind === 'bot' ? '#7fdcff' : moved ? '#ff9ab8' : s.ready ? '#7dffb0' : '#ffd27a', bd: i === my ? '#7fdcff' : '#4b2f8f'
       };
     };
+    const side = (t) => (lay.leftTeam === t ? 'left' : 'right');
+    const lineup = 'IN THE ARENA: TEAM 1 ON THE ' + side(0).toUpperCase() + ', TEAM 2 ON THE ' + side(1).toUpperCase()
+      + (mine.hero && CHARS[mine.hero] && lay.as[my] !== mine.hero ? ' · THAT SPOT IS TAKEN, SO YOU FIGHT AS ' + CHARS[lay.as[my]].name : '');
     const humansWaiting = r.slots.filter((s, i) => act(i) && s && s.kind === 'human' && !s.ready).map((s) => s.name);
-    const heroes = ['kael', 'akuma', 'vermilion', 'kurogane'].map((k) => {
-      const h = HEROES[k], f = h.sp[h.idle + '1'], on = mine.hero === k, sc = Math.round((140 / f[3]) * 1000) / 1000;
+    const heroes = CHAR_IDS.map((k) => {
+      const h = CHARS[k], f = h.f, on = mine.hero === k, sc = Math.round((124 / f[3]) * 1000) / 1000;
       const takers = r.slots.filter((s, i) => s && i !== my && act(i) && s.hero === k).map((s) => s.name);
       return {
         name: h.name, c: h.col, pressed: on ? 'true' : 'false', dis: mine.ready ? 'true' : 'false', cls: h.cls,
@@ -2229,7 +2276,7 @@ class Component extends DCLogic {
       timer: r.phase === 'select' ? `LOCKS IN ${left}s` : 'STARTING…',
       t1: [0, 1].filter(act).map(row), t2: [2, 3].filter(act).map(row),
       t1Name: my < 2 ? 'TEAM 1 (YOURS)' : 'TEAM 1', t2Name: my >= 2 ? 'TEAM 2 (YOURS)' : 'TEAM 2',
-      pickHead: mine.ready ? 'LOCKED IN: WAITING FOR THE OTHERS' : 'PICK YOUR FIGHTER: YOU FIGHT AT THE FRONT OF YOUR TEAM',
+      lineup, pickHead: mine.ready ? 'LOCKED IN: WAITING FOR THE OTHERS' : 'PICK YOUR FIGHTER: TAREN AND DAXEN TAKE YOUR TEAM TO THE RIGHT SIDE',
       heroes, host, canLock: true,
       lockLabel: mine.ready ? 'Change fighter' : 'Lock in',
       lock: () => {
@@ -2266,7 +2313,7 @@ class Component extends DCLogic {
         if (st.quiz.askAt == null) {
           // online, only the team's leader starts a round; the teammate follows its 'round'
           if (!NET.on || this.netLead()) {
-            const mySide = NET.on ? 'L' : ROSTER[st.sel].side, foeSide = mySide === 'L' ? 'R' : 'L', count = qCount(st.hp, mySide);
+            const mySide = NET.on ? NET.side : ROSTER[st.sel].side, foeSide = mySide === 'L' ? 'R' : 'L', count = qCount(st.hp, mySide);
             patch.quiz = { ...st.quiz, askAt: now, count, mySide, foeSide, picks: Array(count).fill(-1), gains: Array(count).fill(0), shots: 0, foes: NET.on && !this.netAI() ? [] : makeFoes(st, foeSide) };
             this.lastSec = 99;
             if (NET.on) { this.netSend({ type: 'round', team: NET.myTeam, n: st.quiz.n, count }); setTimeout(() => this.flushPicks(), 40); }
@@ -2428,7 +2475,7 @@ class Component extends DCLogic {
       }
       if (NET.on && st.netPhase === 'battle' && !loading) this.netFrame(st, patch, now, busy(patch));
       const W = patch.winner || st.winner;
-      if (W && !this.recorded && !st.lobby) this.record(W === 'L');
+      if (W && !this.recorded && !st.lobby) this.record(W === (NET.on ? NET.side : SOLO.side));
       this.setState(patch);
       this.raf = requestAnimationFrame(loop);
     };
@@ -2707,7 +2754,7 @@ class Component extends DCLogic {
         if (s2.winner) return;
         ac();
         if (t2 - s2.forfeitArm >= 3000) { this.setState({ forfeitArm: t2 }); return; }
-        const loser = NET.on ? 'L' : ROSTER[s2.sel].side, win = loser === 'L' ? 'R' : 'L';
+        const loser = NET.on ? NET.side : ROSTER[s2.sel].side, win = loser === 'L' ? 'R' : 'L';
         if (NET.on) { this.overSent = true; this.netSend({ type: 'over', loser: NET.myTeam, forfeit: true }); }
         if (s2.sound) sfx('ko');
         this.setState({ winner: win, winAt: t2, forfeit: loser, forfeitArm: -1e9, aMove: null, bMove: null, cMove: null, dMove: null, queue: [], endAt: t2 });
@@ -2729,10 +2776,10 @@ class Component extends DCLogic {
       playAgain: () => {
         ac();
         if (ROOM) { const N = this.netN(); if (N) N.send('cd:lobby'); window.CD_GO('index.html', { room: ROOM }); return; }
-        const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState(this.fresh(t2));
+        const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState({ ...this.fresh(t2), ...this.soloSeat() });
       },
       againLabel: ROOM ? 'Back to room' : 'Play again', lobbyLabel: ROOM ? 'Leave room' : 'Return to lobby',
-      startGame: () => { ac(); const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState(this.fresh(t2)); },
+      startGame: () => { ac(); const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState({ ...this.fresh(t2), ...this.soloSeat() }); },
       toDungeon: () => { ac(); window.CD_GO('index.html'); },
       toLobby: () => {
         ac();
@@ -2743,16 +2790,17 @@ class Component extends DCLogic {
       toast: (() => {
         const f = st.feed;
         if (!NET.on || !f || st.winner || now - f.at > 2600) return { show: false };
-        return { show: true, c: f.ok ? '#ff8ee0' : '#7dffb0', text: `${teamName('R')} ${f.ok ? 'answered right: brace!' : 'answered wrong'}` };
+        return { show: true, c: f.ok ? '#ff8ee0' : '#7dffb0', text: `${teamName(FOE())} ${f.ok ? 'answered right: brace!' : 'answered wrong'}` };
       })(),
       cs: this.csVals(st),
-      heroes: ['kael', 'akuma', 'vermilion', 'kurogane'].map((k) => {
-        const h = HEROES[k], f = h.sp[h.idle + '1'], on = (st.heroA || 'kael') === k, sc = Math.round((140 / f[3]) * 1000) / 1000;
+      heroes: CHAR_IDS.map((k) => {
+        const h = CHARS[k], f = h.f, on = (st.pick || 'kael') === k, sc = Math.round((124 / f[3]) * 1000) / 1000;
         return {
           name: h.name, c: h.col, pressed: on ? 'true' : 'false', cls: h.cls, bd: on ? h.col : '#4b2f8f', bg: on ? 'rgba(60,20,110,.85)' : 'rgba(30,10,64,.6)',
-          sw: r1(f[2] * sc), sh: r1(f[3] * sc), sbx: f[0], sby: f[1], sc, fw: f[2], fh: f[3],
+          sbx: f[0], sby: f[1], sc, fw: f[2], fh: f[3],
           moves: h.moves.map((m) => m.name).join(' · '),
-          pick: () => { ac(); if (this.state.sound) sfx('blip', 1.4); this.setState({ heroA: k }); }
+          taken: h.rig === 'A' ? 'Leads the left team' : h.rig === 'C' ? 'Backs up the left team' : h.rig === 'B' ? 'Leads the right team' : 'Backs up the right team',
+          pick: () => { ac(); if (this.state.sound) sfx('blip', 1.4); this.setState({ pick: k, heroA: HEROES[k] ? k : this.state.heroA }); }
         };
       }),
       teamRName: teamName('R'), teamLName: teamName('L'), teamLLower: teamName('L').toLowerCase(), heroAName: ROSTER.A.name, heroAC: ROSTER.A.col,
