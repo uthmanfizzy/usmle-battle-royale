@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Rheumatology & MSK · Vasculitis (notes pp. 690-698).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "gca-treat-first", topic: "Giant cell arteritis", page: 691, kind: "sequence",
+    stem: "A 76-year-old woman has 3 weeks of a new right-sided headache, scalp tenderness when she brushes her hair, and aching in her jaw that comes on after a few minutes of chewing and settles when she stops. She has also had stiffness in both shoulders each morning and has lost 3 kg. She has no visual symptoms. Temperature is 37.8 C and blood pressure is equal in both arms. The right temporal artery is thickened and tender with a reduced pulse. Visual acuity, fields and fundoscopy are normal.\nHemoglobin: 10.9 g/dL (normocytic). ESR: 92 mm/h. CRP: 61 mg/L.\nThe vascular surgeon can perform a temporal artery biopsy next Thursday, 8 days from now.\nThe ward team suggests waiting for the biopsy so that steroids do not affect the result.",
+    options: ["Start oral prednisone today, then biopsy next week", "Wait for the biopsy and start prednisone after the result", "IV methylprednisolone 1 g daily for 3 days, then biopsy", "Low-dose prednisone 15 mg daily for presumed PMR alone", "Start aspirin alone and repeat the ESR in 2 weeks' time"],
+    why: [
+      "Delaying steroids for the biopsy would risk sudden permanent vision loss, and the biopsy stays positive for weeks on treatment.",
+      "Pulse IV steroids are reserved for GCA with vision loss, which she does not have.",
+      "Low-dose prednisone treats PMR alone; jaw claudication and an abnormal temporal artery mean she has GCA too.",
+      "Aspirin alone does not treat GCA and would leave her at risk of blindness.",
+    ],
+    near: 1,
+    closest: "Waiting for tissue before treatment looks rigorous. But GCA can cause sudden irreversible blindness, and steroids do not erase the biopsy findings for at least 1-2 weeks. Intermediate- to high-dose oral prednisone (40-60 mg daily) should be started as soon as GCA is suspected, with the biopsy done afterward.",
+    steps: [
+      "New temporal headache, jaw claudication and a tender temporal artery in an older woman suggest GCA.",
+      "Shoulder stiffness, anemia and a very high ESR support it.",
+      "She has no vision loss, so oral rather than IV steroids are appropriate.",
+      "Start prednisone now; the biopsy can follow within the next 1-2 weeks.",
+    ],
+    reason: "GCA causes temporal headache, jaw claudication (the most specific symptom), PMR symptoms, normochromic anemia and elevated ESR/CRP; AION is the most common ocular manifestation. Treatment: GCA with intermediate- to high-dose oral glucocorticoids (prednisone 40-60 mg); GCA with vision loss with pulse IV methylprednisolone; PMR alone with low-dose prednisone. Temporal artery biopsy confirms the diagnosis.",
+    clue: "Jaw claudication and a tender temporal artery with a biopsy 8 days away.",
+    noise: [
+      "Her shoulder stiffness tempts a diagnosis of PMR alone, but PMR often coexists with GCA.",
+      "Equal arm blood pressures make Takayasu-like large-vessel involvement less likely and do not change treatment.",
+    ],
+    take: "Suspected GCA: start steroids first, then biopsy.",
+  },
+  {
+    c: "pan-hbv", topic: "Polyarteritis nodosa", page: 694, kind: "diagnosis",
+    stem: "A 44-year-old man who emigrated from West Africa 2 years ago has 3 months of fever, weight loss and aching muscles. Two weeks ago he developed a right foot drop, and this week he cannot extend his left wrist. He has crampy abdominal pain 30 minutes after meals. He has no cough, sinus symptoms, asthma or hemoptysis. Blood pressure is 172/104 mm Hg. There is a lacy purple mottling of the legs and several tender subcutaneous nodules on the calves.\nCreatinine: 1.9 mg/dL. Urinalysis: 1+ protein, no red cell casts.\nHBsAg: positive. Anti-HCV: negative.\nANCA (PR3 and MPO): negative. ANA: negative. Complement: normal.\nChest x-ray: clear.",
+    options: ["Polyarteritis nodosa", "Microscopic polyangiitis", "Mixed cryoglobulinemia", "Granulomatosis with polyangiitis", "Eosinophilic granulomatosis with polyangiitis"],
+    why: [
+      "Microscopic polyangiitis typically causes glomerulonephritis with red cell casts and is usually MPO-ANCA positive.",
+      "Mixed cryoglobulinemia is linked mainly to hepatitis C and causes palpable purpura with low C4.",
+      "GPA would involve the sinuses and lungs and is usually PR3-ANCA positive.",
+      "EGPA would come with asthma and eosinophilia, which he does not have.",
+    ],
+    near: 1,
+    closest: "Microscopic polyangiitis also causes systemic vasculitis with neuropathy and kidney involvement. But PAN spares the lungs and glomeruli, so it gives hypertension and renal insufficiency from arterial involvement without red cell casts. Together with hepatitis B, negative ANCA, mononeuritis multiplex, livedo, nodules and postprandial abdominal pain, this is PAN.",
+    steps: [
+      "Foot drop and wrist drop in separate nerves indicate mononeuritis multiplex.",
+      "Hypertension, renal insufficiency without casts and postprandial abdominal pain suggest medium-vessel disease.",
+      "Livedo and subcutaneous nodules support it, and the lungs are spared.",
+      "Hepatitis B with negative ANCA and ANA fits polyarteritis nodosa.",
+    ],
+    reason: "PAN is linked to hepatitis B/C immune complexes and causes fibrinoid necrosis with microaneurysms. Features include constitutional symptoms, skin nodules and livedo, hypertension and renal insufficiency, mononeuritis multiplex, mesenteric ischemia and myalgias. ANCA and ANA are negative; angiography shows microaneurysms and biopsy shows nongranulomatous transmural inflammation.",
+    clue: "Hepatitis B with mononeuritis multiplex, hypertension and negative ANCA.",
+    noise: [
+      "His country of origin explains the hepatitis B but is not itself a clue to the vasculitis.",
+      "Mild proteinuria without casts points to vascular rather than glomerular kidney disease.",
+    ],
+    take: "Hepatitis B + mononeuritis multiplex + hypertension, ANCA negative, lungs spared: PAN.",
+  },
+  {
+    c: "kawasaki-live-vaccine", topic: "Kawasaki disease", page: 693, kind: "prevention",
+    stem: "A 13-month-old girl comes for a well-child visit. Four months ago she was admitted with 6 days of fever, bilateral nonexudative conjunctivitis, cracked red lips, a polymorphous rash and swollen hands. She was treated with IV immunoglobulin and high-dose aspirin, and the fever settled within 36 hours. Her echocardiogram at diagnosis and the repeat study at 7 weeks both showed normal coronary arteries. She now takes no medications and is growing well. Examination is normal.\nShe is due for her measles-mumps-rubella and varicella vaccines today.\nHer mother has a 3-week-old baby at home.\nHer immunization record is otherwise up to date.",
+    options: ["Defer MMR and varicella until 11 months after the IVIG", "Give MMR and varicella vaccines today as scheduled", "Give the vaccines today and repeat them 1 month later", "Give MMR today and defer only the varicella vaccine", "Skip MMR and varicella vaccines permanently after Kawasaki"],
+    why: [
+      "Giving them today would be appropriate if she had not received IVIG; pooled antibodies would neutralize the live vaccines.",
+      "Repeating after a month would not help, because the passive antibodies persist for many months.",
+      "Deferring only one would fit if just one were live, but MMR and varicella are both live vaccines.",
+      "Live vaccines are only delayed, not withheld permanently; they should be given once the window has passed.",
+    ],
+    near: 1,
+    closest: "She is well, her coronaries are normal and the vaccines are due, so giving them on schedule looks right. But IVIG contains pooled antibodies that can neutralize live vaccines. After Kawasaki treatment with IVIG, live vaccines such as MMR and varicella are deferred for 11 months, and inactivated vaccines can still be given.",
+    steps: [
+      "She had Kawasaki disease treated with IVIG 4 months ago.",
+      "IVIG contains pooled antibodies that blunt the response to live vaccines.",
+      "MMR and varicella are live vaccines.",
+      "Delay them until 11 months after IVIG; inactivated vaccines stay on schedule.",
+    ],
+    reason: "Kawasaki disease is treated with IVIG and aspirin; echocardiography is done at diagnosis and again 6-8 weeks later to look for coronary aneurysms. Because IVIG contains pooled antibodies that alter the response to live vaccines, live vaccines should not be given for 11 months after treatment.",
+    clue: "Live vaccines due 4 months after IVIG for Kawasaki disease.",
+    noise: [
+      "Normal coronary arteries are reassuring but do not affect vaccine timing.",
+      "The newborn sibling is not a reason to give live vaccines early.",
+    ],
+    take: "After IVIG for Kawasaki disease, delay live vaccines for 11 months.",
+  },
+  {
+    c: "hsp-late-renal", topic: "IgA vasculitis", page: 697, kind: "prognosis",
+    stem: "A 7-year-old boy had a sore throat 2 weeks ago. Five days ago he developed a raised purple rash over his buttocks and the backs of his legs, aching ankles and intermittent cramping abdominal pain. He is eating and drinking normally and has no blood in his stool. Temperature is 37.3 C and blood pressure is 98/60 mm Hg. Palpable purpura covers the lower legs and buttocks; the ankles are mildly swollen. The abdomen is soft without a mass.\nPlatelets: 310,000/mm3. PT and aPTT: normal. Creatinine: 0.4 mg/dL.\nUrinalysis today: no blood, no protein.\nHis parents are relieved that the urine is normal and ask whether any further follow-up is needed once the rash fades.",
+    options: ["Kidney disease can appear months later; repeat urinalyses", "A normal urinalysis now means the kidneys will be spared", "Check urine only if he develops visible hematuria at home", "Start a prednisone course now to prevent kidney involvement", "Arrange a renal biopsy now to look for early IgA deposits"],
+    why: [
+      "A normal urinalysis would only be reassuring if renal disease always appeared at onset, which it does not.",
+      "Waiting for visible blood would miss microscopic hematuria and proteinuria.",
+      "Glucocorticoids are used for severe symptoms and do not prevent nephritis.",
+      "Biopsy is reserved for significant proteinuria or declining kidney function.",
+    ],
+    near: 1,
+    closest: "A normal urinalysis is reassuring today, so discharge without follow-up is tempting. But kidney disease in IgA vasculitis may not be evident at first and can develop months after onset. Serial urinalyses and blood pressure checks are needed over the following months.",
+    steps: [
+      "Palpable purpura with arthralgia and abdominal pain after a URI fits IgA vasculitis.",
+      "Normal platelets and clotting exclude a bleeding disorder.",
+      "Kidney involvement may be absent at onset and appear later.",
+      "Arrange serial urinalyses over the next months.",
+    ],
+    reason: "IgA vasculitis (HSP) is a leukocytoclastic vasculitis with IgA deposition, causing palpable purpura, arthritis, abdominal pain (with ileoileal intussusception) and renal disease similar to IgA nephropathy. Platelets and coagulation are normal. Most patients need supportive care only. Renal disease may not be evident initially and can develop months later, so serial urinalyses are done.",
+    clue: "IgA vasculitis with a normal urinalysis at presentation.",
+    noise: [
+      "The preceding sore throat is a common trigger and does not suggest post-streptococcal glomerulonephritis here.",
+      "The absence of blood in the stool does not exclude later intussusception but does not change follow-up.",
+    ],
+    take: "IgA vasculitis: renal disease can appear months later, so check serial urinalyses.",
+  },
+  {
+    c: "cryo-two-stage", topic: "Mixed cryoglobulinemia", page: 696, kind: "sequence",
+    stem: "A 57-year-old man with untreated chronic hepatitis C has 6 weeks of weakness, joint aches and a rash on both legs. He now has burning numbness in both feet. Blood pressure is 158/94 mm Hg. Palpable purpura covers both lower legs, and there is reduced pin-prick sensation to the ankles.\nCreatinine: 2.6 mg/dL (1.1 mg/dL 2 months ago).\nUrinalysis: 3+ blood with red cell casts; 2+ protein.\nC3: low-normal. C4: very low. Rheumatoid factor: positive.\nCryoglobulins: positive (mixed, IgM-kappa with polyclonal IgG).\nHCV RNA: 2.1 million IU/mL. HBsAg: negative.\nThe hepatology fellow wants to start direct-acting antivirals now and add nothing else.",
+    options: ["Rituximab plus glucocorticoids now, then antivirals", "Direct-acting antivirals alone, starting today", "Plasma exchange alone without other therapy", "Glucocorticoids alone, with no plan for antivirals", "Cyclophosphamide alone, then reassess in 6 months"],
+    why: [
+      "Antivirals alone would suit mild disease without organ threat, but they act too slowly for rapidly progressive glomerulonephritis.",
+      "Plasma exchange is used as an adjunct for hyperviscosity or catastrophic disease, not as sole therapy.",
+      "Steroids alone would leave the HCV driving cryoglobulin production.",
+      "Cyclophosphamide was used in the past; rituximab plus steroids is preferred and the virus must still be treated.",
+    ],
+    near: 1,
+    closest: "Treating the hepatitis C removes the trigger, so antivirals alone look logical. But he has rapidly worsening glomerulonephritis and neuropathy. Mixed cryoglobulinemia with organ damage is treated in two stages: immunosuppression with rituximab and prednisone to stabilize end-organ damage, followed by therapy against the underlying hepatitis C.",
+    steps: [
+      "Purpura, glomerulonephritis, neuropathy and low C4 in HCV point to mixed cryoglobulinemia.",
+      "Creatinine has more than doubled in 2 months, so organs are threatened.",
+      "First stabilize with rituximab and glucocorticoids.",
+      "Then treat the underlying hepatitis C.",
+    ],
+    reason: "Mixed cryoglobulinemia (types II/III) is linked to chronic viremia such as HCV, with IgM RF bound to polyclonal IgG forming immune complexes that cause purpura, GN, arthralgia and neuropathy; cryocrit is positive and C4 low. Treatment has 2 stages: initial immunosuppression with rituximab plus prednisone to stabilize end-organ damage, then treatment of the underlying disease.",
+    clue: "HCV with purpura, rising creatinine, red cell casts and very low C4.",
+    noise: [
+      "A positive rheumatoid factor reflects the IgM component, not rheumatoid arthritis.",
+      "The fellow's plan treats the cause but not the active organ damage.",
+    ],
+    take: "Mixed cryoglobulinemia with organ damage: rituximab + steroids first, then treat the HCV.",
+  },
+  {
+    c: "behcet-thrombosis", topic: "Behcet disease", page: 695, kind: "complication",
+    stem: "A 27-year-old man of Turkish descent has had painful mouth ulcers three or four times a year since his teens and two episodes of painful scrotal ulcers. Last year he had an episode of red, painful eye with blurred vision treated by an ophthalmologist. Small pustules appeared at sites where blood was drawn. For 4 days his left leg has been swollen and aching from the thigh down. He does not smoke and has not traveled recently. Temperature is 37.2 C. The left thigh and calf are 4 cm larger than the right, with pitting edema and dilated superficial veins.\nPlatelets: 290,000/mm3. PT and aPTT: normal.\nCompression ultrasound: occlusive thrombus in the left femoral and popliteal veins.",
+    options: ["Venous thrombosis from Behcet vasculitis", "Antiphospholipid syndrome with venous thrombosis", "Factor V Leiden thrombophilia", "Superficial thrombophlebitis without deep clot", "Occult malignancy causing a hypercoagulable state"],
+    why: [
+      "Antiphospholipid syndrome would be suspected with prolonged aPTT, pregnancy losses or SLE, not with oral, genital and eye ulcers.",
+      "Factor V Leiden causes clots but would not explain ulcers, uveitis or pathergy.",
+      "The ultrasound shows deep vein occlusion, not a superficial clot alone.",
+      "Malignancy would be considered in an older patient with weight loss; his other features have a unifying cause.",
+    ],
+    near: 1,
+    closest: "Antiphospholipid syndrome is the classic acquired cause of clots in a young adult. But this man also has recurrent oral and genital ulcers, uveitis and pathergy, which define Behcet disease. Thrombosis, both venous and arterial, is a major cause of morbidity in Behcet.",
+    steps: [
+      "Recurrent oral and genital ulcers with uveitis in a man of Turkish descent suggest Behcet disease.",
+      "Pustules at needle sticks show pathergy.",
+      "He now has an unprovoked femoral and popliteal DVT.",
+      "Venous and arterial thrombosis is a major complication of Behcet disease.",
+    ],
+    reason: "Behcet disease affects young adults of Turkish, Middle Eastern or Asian descent, with recurrent painful oral and genital ulcers, uveitis, skin lesions and thrombosis. Pathergy (exaggerated ulceration after minor trauma) supports the diagnosis. Thrombosis, both venous and arterial, is a major cause of morbidity.",
+    clue: "Oral and genital ulcers, uveitis and pathergy with a new DVT.",
+    noise: [
+      "Normal clotting tests argue against a lupus anticoagulant.",
+      "The absence of smoking or travel removes the usual provoking factors.",
+    ],
+    take: "Behcet disease: ulcers + uveitis + pathergy; thrombosis is a major complication.",
+  },
+];

@@ -76,6 +76,24 @@ const SYSTEMS = [
       ['Chest Surgery & Trauma', path.join(__dirname, 'clinical/pulm/surgery')],
     ],
   },
+  {
+    id: 'msk', name: 'Rheumatology & MSK', icon: '🦴', pages: [622, 722],
+    sections: [
+      ['Arthritis & Spondyloarthritis', path.join(__dirname, 'clinical/msk/arthritis')],
+      ['Gout & Bursitis', path.join(__dirname, 'clinical/msk/gout')],
+      ['Lupus & Connective Tissue', path.join(__dirname, 'clinical/msk/connective')],
+      ['Jaw & Upper Limb', path.join(__dirname, 'clinical/msk/upperlimb')],
+      ['Hip, Knee, Ankle & Foot', path.join(__dirname, 'clinical/msk/lowerlimb')],
+      ['Spine & Back Pain', path.join(__dirname, 'clinical/msk/spine')],
+      ['Bone Disease & Osteomyelitis', path.join(__dirname, 'clinical/msk/bone')],
+      ['Fractures', path.join(__dirname, 'clinical/msk/fracture')],
+      ['Vasculitis', path.join(__dirname, 'clinical/msk/vasculitis')],
+      ['Myopathy, Myasthenia & Raynaud', path.join(__dirname, 'clinical/msk/muscle')],
+      ['Bone Drugs & Tumors', path.join(__dirname, 'clinical/msk/drugs_tumors')],
+      ['Miscellaneous', path.join(__dirname, 'clinical/msk/misc')],
+      ['Pediatric MSK', path.join(__dirname, 'clinical/msk/peds')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });

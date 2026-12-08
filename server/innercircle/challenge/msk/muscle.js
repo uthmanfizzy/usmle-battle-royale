@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Rheumatology & MSK · Myopathy, Myasthenia & Raynaud (notes pp. 698-703).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "steroid-myopathy-vs-pmr", topic: "Glucocorticoid myopathy", page: 700, kind: "interpretation",
+    stem: "A 73-year-old woman was diagnosed with giant cell arteritis 5 months ago and started on prednisone 60 mg daily. Her headache and jaw pain resolved within days. Because her ESR rose briefly 2 months ago, the dose was kept at 40 mg. Over the last 6 weeks she has had increasing difficulty rising from a low chair and climbing the stairs to her bedroom. She has no muscle pain, morning stiffness, headache or visual change. Her face is round and her skin bruises easily. Hip flexor and shoulder abductor strength is 4/5 bilaterally; the thighs look thin. Reflexes and sensation are normal.\nESR: 12 mm/h. CRP: 3 mg/L. Creatine kinase: 64 U/L (normal).\nTSH: normal. Potassium: 3.9 mEq/L.\nHer daughter asks whether the arteritis has come back and needs a higher dose.",
+    options: ["Glucocorticoid-induced myopathy", "Relapse of polymyalgia rheumatica", "Polymyositis triggered by her arteritis", "Hypothyroid myopathy with a normal TSH", "Statin-associated myopathy from a new drug"],
+    why: [
+      "PMR would cause pain and stiffness of the shoulders and hips with a raised ESR, and it improves rapidly on steroids.",
+      "Polymyositis would typically raise the creatine kinase and cause tender muscles.",
+      "Hypothyroid myopathy is diagnosed with abnormal thyroid tests and delayed reflexes, which she does not have.",
+      "Statin myopathy would only fit if she were taking a statin, and it often raises CK.",
+    ],
+    near: 1,
+    closest: "In a patient with GCA, new proximal symptoms suggest PMR returning. But PMR causes pain and stiffness, not weakness, with an elevated ESR. This woman has painless proximal weakness with thigh atrophy, normal ESR and CK, and cushingoid features after months of high-dose prednisone. That is steroid myopathy, which improves as the dose is lowered.",
+    steps: [
+      "She has painless proximal weakness, worst in the legs, with thigh atrophy.",
+      "ESR and CRP are normal, so the arteritis and PMR are quiet.",
+      "Creatine kinase is normal, which argues against inflammatory myositis.",
+      "Months of high-dose prednisone with cushingoid features point to steroid myopathy.",
+    ],
+    reason: "Glucocorticoid myopathy causes painless proximal weakness (lower limbs most affected) with prominent atrophy and normal ESR and CK. PMR causes stiffness and pain more than weakness, an elevated ESR and rapid improvement with steroids. Polymyositis/dermatomyositis cause weakness with raised CK.",
+    clue: "Painless proximal weakness with normal ESR and CK on long-term prednisone.",
+    noise: [
+      "The daughter's worry about relapse pulls toward increasing the dose, which would worsen the myopathy.",
+      "The brief ESR rise 2 months ago has since normalized.",
+    ],
+    take: "Painless proximal weakness on steroids, normal ESR and CK: steroid myopathy.",
+  },
+  {
+    c: "dm-malignancy", topic: "Dermatomyositis", page: 700, kind: "next-step",
+    stem: "A 56-year-old woman has 2 months of difficulty lifting her arms to wash her hair and getting out of the bath. She has a violet rash around both eyelids and raised red scaly papules over the knuckles. She has had mild bloating and early satiety for 6 weeks. Shoulder and hip girdle strength is 3+/5; distal strength is normal. The abdomen is mildly distended without a palpable mass.\nCreatine kinase: 4,800 U/L. Aldolase: elevated. AST: 112 U/L.\nAnti-Mi-2 antibody: positive.\nChest x-ray: normal. Her last mammogram (8 months ago) and colonoscopy (3 years ago) were normal.\nPrednisone 1 mg/kg has just been started. The team agrees on the diagnosis and wants to know what else is needed now.",
+    options: ["Screen for occult cancer with CT and pelvic ultrasound", "Muscle biopsy to confirm the diagnosis before going on", "Electromyography of the proximal limb muscles", "Repeat creatine kinase in 4 weeks to judge response", "Increase prednisone and add no further investigation"],
+    why: [
+      "Muscle biopsy is used when the diagnosis is uncertain; her rash, CK and antibody already make it clear.",
+      "EMG helps only when the diagnosis is in doubt.",
+      "Following CK is needed to monitor treatment, but it does not address an underlying cancer.",
+      "Higher steroid doses would be considered only for failure to respond, and they leave the malignancy question open.",
+    ],
+    near: 1,
+    closest: "A biopsy is the traditional confirmation of inflammatory myopathy. But it is reserved for diagnostic uncertainty, and her heliotrope rash, Gottron papules, raised CK and anti-Mi-2 leave little doubt. All patients with dermatomyositis need screening for occult malignancy, most often ovarian, lung, pancreatic, gastric or colorectal cancer or non-Hodgkin lymphoma. Her bloating raises concern for ovarian cancer.",
+    steps: [
+      "Proximal weakness, heliotrope rash and Gottron papules with high CK establish dermatomyositis.",
+      "The diagnosis is clear, so biopsy and EMG are not needed.",
+      "Dermatomyositis is associated with occult cancer, especially ovarian in women.",
+      "Screen with CT of the chest, abdomen and pelvis plus pelvic ultrasound.",
+    ],
+    reason: "Dermatomyositis causes symmetric proximal weakness, Gottron papules and heliotrope rash, with raised CK, aldolase and LDH and antibodies such as anti-Jo-1 and anti-Mi-2. EMG and biopsy are reserved for diagnostic uncertainty. Management is high-dose glucocorticoids plus a steroid-sparing agent, and all patients should be screened for occult malignancy.",
+    clue: "Clear dermatomyositis in a 56-year-old woman with new bloating.",
+    noise: [
+      "Recent normal mammogram and colonoscopy do not cover ovarian, lung or pancreatic cancer.",
+      "The raised AST comes from muscle, not the liver.",
+    ],
+    take: "Dermatomyositis: screen every patient for occult malignancy (ovarian, lung, GI, NHL).",
+  },
+  {
+    c: "mg-crisis-airway", topic: "Myasthenic crisis", page: 701, kind: "priority",
+    stem: "A 34-year-old woman with generalized myasthenia gravis, controlled on pyridostigmine and azathioprine, has had 4 days of fever and a productive cough. Since yesterday her voice has become nasal, she chokes on her saliva and she cannot finish a sentence without pausing for breath. Temperature is 38.6 C, pulse 118/min, respiratory rate 30/min and SpO2 95% on 2 L of oxygen. She has bilateral ptosis, a weak cough and pools secretions in her mouth. She cannot lift her head off the pillow.\nArterial blood gas: pH 7.36, PaCO2 47 mm Hg, PaO2 82 mm Hg.\nForced vital capacity: 13 mL/kg, falling from 20 mL/kg 4 hours ago.\nChest x-ray: right lower lobe consolidation.",
+    options: ["Elective intubation and mechanical ventilation", "Double the pyridostigmine dose and observe closely", "Start IVIG on the ward and recheck FVC in 4 hours", "BiPAP and start levofloxacin for the pneumonia", "Edrophonium test to separate myasthenic from cholinergic crisis"],
+    why: [
+      "More pyridostigmine would add airway secretions and could precipitate cholinergic weakness.",
+      "IVIG or plasmapheresis is needed, but it takes days to work and should not delay securing the airway.",
+      "BiPAP may be used in early crisis without bulbar weakness, and fluoroquinolones would worsen myasthenia.",
+      "Edrophonium testing is rarely used because of false positives, and it delays airway management.",
+    ],
+    near: 2,
+    closest: "Plasmapheresis or IVIG is the specific treatment for myasthenic crisis. But her FVC has fallen to 13 mL/kg, her CO2 is rising and she cannot handle her secretions. Deteriorating respiratory status calls for intubation first; immunotherapy follows, and pyridostigmine is held after intubation to reduce secretions.",
+    steps: [
+      "Infection has triggered a myasthenic crisis with bulbar and respiratory weakness.",
+      "FVC is falling rapidly and PaCO2 is rising despite normal oxygen saturation.",
+      "She cannot protect her airway from secretions.",
+      "Intubate first, then give plasmapheresis or IVIG plus steroids and hold pyridostigmine.",
+    ],
+    reason: "Myasthenic crisis is precipitated by infection, surgery, pregnancy, tapering immunosuppression or drugs. It causes generalized and oropharyngeal weakness with respiratory insufficiency. Treatment is intubation for deteriorating respiratory status, plus plasmapheresis or IVIG and corticosteroids. After intubation, pyridostigmine is temporarily held to reduce airway secretions and aspiration risk.",
+    clue: "Falling FVC, rising CO2 and pooled secretions in myasthenia.",
+    noise: [
+      "SpO2 of 95% is falsely reassuring; oxygenation fails late in neuromuscular respiratory failure.",
+      "The pneumonia needs antibiotics, but not a fluoroquinolone.",
+    ],
+    take: "Myasthenic crisis with falling FVC or bulbar failure: intubate first, then IVIG or plasmapheresis.",
+  },
+  {
+    c: "mg-antibiotic-choice", topic: "Myasthenia gravis", page: 701, kind: "exception",
+    stem: "A 61-year-old man with ocular and mild generalized myasthenia gravis, stable for 2 years on pyridostigmine and prednisone 10 mg, has 3 days of fever and a cough with rusty sputum. He has type 2 diabetes and stage 3 chronic kidney disease. He took amoxicillin for sinusitis 6 weeks ago. Temperature is 38.4 C, pulse 98/min, respiratory rate 20/min and SpO2 95% on room air. Crackles are heard at the left base. Ptosis and diplopia are unchanged from baseline, his voice is normal and he swallows well.\nChest x-ray: left lower lobe infiltrate. Creatinine: 1.6 mg/dL.\nHe will be treated as an outpatient. The urgent care protocol for a patient with comorbidities and recent antibiotics recommends levofloxacin.",
+    options: ["Amoxicillin-clavulanate plus doxycycline", "Levofloxacin alone, as the protocol says", "Moxifloxacin alone, which is a once-daily dose", "Gentamicin plus a single dose of ceftriaxone", "No antibiotics; observe for 48 hours and recheck"],
+    why: [
+      "Levofloxacin would be first-line in most patients with comorbidities, but fluoroquinolones block neuromuscular transmission and can trigger crisis.",
+      "Moxifloxacin would carry the same risk, because it is also a fluoroquinolone.",
+      "Aminoglycosides such as gentamicin also impair neuromuscular transmission and are avoided.",
+      "Withholding antibiotics would let the pneumonia worsen and itself precipitate a crisis.",
+    ],
+    near: 1,
+    closest: "Following the protocol and giving a respiratory fluoroquinolone looks standard for an outpatient with comorbidities. But fluoroquinolones (and aminoglycosides) block neuromuscular transmission and can tip myasthenia into crisis. A beta-lactam such as amoxicillin-clavulanate with doxycycline treats the pneumonia without that risk.",
+    steps: [
+      "He has community-acquired pneumonia with comorbidities and recent antibiotics.",
+      "Standard outpatient options include a respiratory fluoroquinolone.",
+      "Fluoroquinolones and aminoglycosides worsen myasthenia gravis.",
+      "Choose a beta-lactam combined with doxycycline instead.",
+    ],
+    reason: "Medications to avoid in myasthenia gravis include fluoroquinolones and aminoglycosides, magnesium sulfate, neuromuscular blocking agents, beta blockers and CNS depressants. Fluoroquinolones such as moxifloxacin exacerbate myasthenia by blocking neuromuscular transmission and should be avoided.",
+    clue: "Pneumonia needing antibiotics in a patient with myasthenia gravis.",
+    noise: [
+      "His CKD is a dosing issue that does not change the drug class to avoid.",
+      "His stable ptosis and diplopia show he is not in crisis now.",
+    ],
+    take: "Myasthenia: avoid fluoroquinolones and aminoglycosides; pick a different antibiotic.",
+  },
+  {
+    c: "lems-vs-mg", topic: "Lambert-Eaton syndrome", page: 702, kind: "diagnosis",
+    stem: "A 64-year-old man who has smoked a pack a day for 45 years has 3 months of difficulty climbing stairs and rising from chairs. He says his legs feel heavy at first but loosen up after he has walked a short distance. He also has a dry mouth, constipation and erectile dysfunction. He has noticed mild drooping of his eyelids late in the day but no double vision or trouble swallowing. Hip flexor strength is 4-/5 at rest but improves after 10 seconds of sustained effort. Knee and ankle reflexes are absent, but the knee reflex appears after brief maximal contraction of the quadriceps. Sensation is normal.\nCreatine kinase: normal.\nAcetylcholine receptor antibodies: negative.\nChest x-ray: right hilar mass.",
+    options: ["Lambert-Eaton myasthenic syndrome", "Generalized myasthenia gravis", "Polymyositis linked to lung cancer", "Amyotrophic lateral sclerosis", "Chronic inflammatory demyelinating polyneuropathy"],
+    why: [
+      "Myasthenia gravis would show fatigable weakness that worsens with use, prominent ocular signs and usually AChR antibodies.",
+      "Polymyositis would raise the creatine kinase and does not cause autonomic symptoms.",
+      "ALS causes mixed upper and lower motor neuron signs, such as fasciculations and brisk reflexes.",
+      "CIDP would usually cause sensory loss alongside weakness.",
+    ],
+    near: 1,
+    closest: "Ptosis and proximal weakness suggest myasthenia gravis. But here strength and reflexes improve with repeated effort, reflexes are absent and he has autonomic symptoms, all of which point to presynaptic voltage-gated calcium channel antibodies. With a hilar mass in a heavy smoker, this is paraneoplastic Lambert-Eaton syndrome, usually from small cell lung cancer.",
+    steps: [
+      "Proximal leg weakness improves after brief exercise.",
+      "Reflexes are absent but return after sustained contraction.",
+      "Dry mouth, constipation and erectile dysfunction show autonomic involvement.",
+      "A heavy smoker with a hilar mass suggests paraneoplastic LEMS from small cell carcinoma.",
+    ],
+    reason: "Lambert-Eaton syndrome targets presynaptic voltage-gated calcium channels, causing proximal weakness, autonomic dysfunction (dry mouth), cranial nerve involvement such as ptosis, and reduced or absent reflexes. Myasthenia gravis targets postsynaptic acetylcholine receptors and causes fluctuating fatigable ocular, bulbar and limb weakness. LEMS is treated with 3,4-diaminopyridine and immunotherapy if refractory.",
+    clue: "Weakness and reflexes that improve after exercise with dry mouth in a smoker.",
+    noise: [
+      "Late-day ptosis overlaps with myasthenia and is a deliberate distractor.",
+      "Negative AChR antibodies argue against generalized myasthenia.",
+    ],
+    take: "Proximal weakness that improves with effort + areflexia + autonomic signs: LEMS.",
+  },
+  {
+    c: "secondary-raynaud", topic: "Raynaud phenomenon", page: 703, kind: "interpretation",
+    stem: "A 47-year-old woman has 8 months of episodes in which her fingers turn white, then blue, then red when she goes into the cold or holds a cold drink. The episodes have recently become longer and more painful. She has also noticed that her fingers look puffy in the mornings and that solid food sometimes sticks behind her sternum. She does not smoke and takes no medications. Blood pressure is 132/84 mm Hg. Radial and ulnar pulses are normal. A healed pitting scar is present on the tip of the right index finger, and the skin of the fingers is slightly thickened.\nCBC and metabolic panel: normal.\nHer sister, aged 24, has had white fingers in winter since age 15 and is otherwise healthy.",
+    options: ["The pitting scar on her fingertip", "The color change from white to blue to red", "Triggering of attacks by cold exposure", "Symmetric involvement of both hands", "Normal radial and ulnar pulses on exam"],
+    why: [
+      "The triphasic color change typically occurs in both primary and secondary Raynaud.",
+      "Cold typically triggers attacks in both forms.",
+      "Symmetric involvement is typical of primary Raynaud and does not suggest a secondary cause.",
+      "Normal pulses are expected in both forms; absent pulses would suggest an occlusive vascular cause.",
+    ],
+    near: 1,
+    closest: "The classic white-blue-red sequence is the most recognizable sign of Raynaud, so it looks like the key feature. But it is shared by primary and secondary forms. Tissue injury, such as a digital pitting scar or ulcer, is the strongest sign of secondary Raynaud. Her puffy, thickened fingers and dysphagia suggest systemic sclerosis.",
+    steps: [
+      "Primary Raynaud usually affects young women and causes no tissue injury.",
+      "She has onset at 47, worsening attacks and a digital pitting scar.",
+      "Puffy, thickened fingers and esophageal dysphagia point to systemic sclerosis.",
+      "Tissue injury marks secondary Raynaud and calls for ANA and further workup.",
+    ],
+    reason: "Primary Raynaud typically affects women under 30, causes no tissue injury and has negative ANA and ESR. Secondary Raynaud occurs with connective tissue disease, occlusive vascular disease, sympathomimetic drugs, vibrating tools or hyperviscosity; it is suggested by older age, symptoms of the underlying disease, tissue injury or digital ulcers and abnormal nailfold capillaries.",
+    clue: "Digital pitting scar with puffy fingers and dysphagia at age 47.",
+    noise: [
+      "Her sister's teenage-onset Raynaud is a classic primary pattern that does not explain her disease.",
+      "Normal blood counts and chemistry do not exclude a connective tissue disease.",
+    ],
+    take: "Digital ulcers or pitting scars = tissue injury = secondary Raynaud.",
+  },
+];

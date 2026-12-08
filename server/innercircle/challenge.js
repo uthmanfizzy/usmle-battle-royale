@@ -90,6 +90,24 @@ const SYSTEMS = [
       sec('Chest Surgery & Trauma', 'pulm/surgery'),
     ],
   },
+  {
+    id: 'msk', name: 'Rheumatology & MSK', icon: '🦴', pages: [622, 722],
+    sections: [
+      sec('Arthritis & Spondyloarthritis', 'msk/arthritis'),
+      sec('Gout & Bursitis', 'msk/gout'),
+      sec('Lupus & Connective Tissue', 'msk/connective'),
+      sec('Jaw & Upper Limb', 'msk/upperlimb'),
+      sec('Hip, Knee, Ankle & Foot', 'msk/lowerlimb'),
+      sec('Spine & Back Pain', 'msk/spine'),
+      sec('Bone Disease & Osteomyelitis', 'msk/bone'),
+      sec('Fractures', 'msk/fracture'),
+      sec('Vasculitis', 'msk/vasculitis'),
+      sec('Myopathy, Myasthenia & Raynaud', 'msk/muscle'),
+      sec('Bone Drugs & Tumors', 'msk/drugs_tumors'),
+      sec('Miscellaneous', 'msk/misc'),
+      sec('Pediatric MSK', 'msk/peds'),
+    ],
+  },
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

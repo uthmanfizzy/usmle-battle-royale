@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Rheumatology & MSK · Lupus & Connective Tissue (notes pp. 638-642).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "sle-fever-complement", topic: "SLE flare vs infection", page: 638, kind: "interpretation",
+    stem: "A 32-year-old woman with SLE on hydroxychloroquine and prednisone 10 mg daily has 4 days of fever to 38.6 C (101.5 F), knee and wrist pain and sharp chest pain that is worse lying flat. She has no cough, dysuria or diarrhea. Her niece has strep throat. She has a faint malar rash. A soft pericardial rub is heard. Her rheumatologist must decide whether to increase immunosuppression.\nWBC: 3,100/mm3 (lymphocytes 600/mm3). Platelets: 118,000/microL.\nC3: 48 mg/dL (baseline 102). C4: 6 mg/dL (baseline 22).\nAnti-dsDNA: 380 IU/mL (baseline 60).\nUrinalysis: no casts. Blood and urine cultures: no growth at 48 hours. Chest x-ray: clear lungs.",
+    options: ["SLE flare with serositis", "Bacterial infection on immunosuppression", "Streptococcal pharyngitis with pericarditis", "Drug-induced lupus", "Viral pericarditis"],
+    why: [
+      "Infection would be favored if complement were normal or high and cultures grew organisms; here complement has fallen.",
+      "Strep infection would be suspected with sore throat and exudate, not falling complement and rising anti-dsDNA.",
+      "Drug-induced lupus would be considered with antihistone antibodies on a culprit drug, with normal complement.",
+      "Viral pericarditis would not consume complement or raise anti-dsDNA.",
+    ],
+    near: 1,
+    closest: "Fever on prednisone always raises the fear of infection, and the immunosuppression decision hinges on it. But C3 and C4 have halved from baseline, anti-dsDNA has risen sixfold, she has cytopenias and serositis, and cultures are negative. Complement is consumed in a lupus flare and tends to rise in infection, so this is a flare.",
+    steps: [
+      "Fever in SLE on steroids could be infection or a flare; the treatments are opposite.",
+      "Complement has fallen sharply and anti-dsDNA has risen, both markers of active lupus.",
+      "Cultures are negative and there is no focal infection.",
+      "This is a lupus flare with serositis, so immunosuppression can be increased.",
+    ],
+    reason: "Complement levels fall in an SLE flare (consumption by immune complexes) and rise in infection (acute-phase reactant). Anti-dsDNA follows disease activity.",
+    clue: "Halved C3/C4 and sixfold anti-dsDNA rise with negative cultures.",
+    noise: [
+      "The niece's strep throat is a distraction; she has no pharyngitis.",
+      "Leukopenia could suggest overwhelming sepsis, but it is typical of active SLE.",
+    ],
+    take: "SLE with fever: low complement + rising anti-dsDNA = flare; normal/high complement = think infection.",
+  },
+  {
+    c: "lupus-vs-preeclampsia", topic: "SLE in pregnancy", page: 639, kind: "diagnosis",
+    stem: "A 29-year-old woman, gravida 2 para 1, at 27 weeks of gestation has 1 week of swelling of her face and legs. She has SLE, quiet for 2 years on hydroxychloroquine, which she stopped when she found out she was pregnant. She now has painful swollen knuckles and a red rash over her cheeks. Her first pregnancy was complicated by mild preeclampsia at 38 weeks. Blood pressure is 146/94 mm Hg. She has no headache or visual change.\nUrinalysis: 3+ protein, 25 RBC/hpf, red cell casts and white cell casts.\nC3: 41 mg/dL (low). ANA titer: 1:1280 (previously 1:160).\nPlatelets: 202,000/microL. AST/ALT: normal. Uric acid: 4.2 mg/dL.",
+    options: ["Lupus nephritis flare", "Preeclampsia with severe features", "HELLP syndrome", "Chronic hypertension", "Acute pyelonephritis"],
+    why: [
+      "Preeclampsia would cause hypertension and proteinuria after 20 weeks, but not red cell casts, falling complement or active rash and arthritis.",
+      "HELLP would need hemolysis, raised transaminases and low platelets.",
+      "Chronic hypertension would predate 20 weeks and lacks an active sediment.",
+      "Pyelonephritis would cause fever, flank pain and bacteriuria.",
+    ],
+    near: 1,
+    closest: "Hypertension and proteinuria at 27 weeks in a woman with prior preeclampsia make preeclampsia the reflex diagnosis. But red cell casts, low complement, a rising ANA titer and active rash and arthritis after stopping hydroxychloroquine point to a lupus nephritis flare, which needs different treatment; renal biopsy confirms it.",
+    steps: [
+      "She has SLE and stopped hydroxychloroquine, a major flare trigger.",
+      "Rash and arthritis signal systemic lupus activity.",
+      "Red cell casts and falling complement indicate glomerulonephritis, which preeclampsia does not cause.",
+      "This is a lupus nephritis flare, not preeclampsia.",
+    ],
+    reason: "An SLE flare in pregnancy is distinguished from preeclampsia by red cell casts on urinalysis and classic SLE symptoms (joint pain, malar rash), along with decreased complement and increased ANA titers. Renal biopsy confirms nephritis.",
+    clue: "Red cell casts, low C3 and rising ANA with rash and arthritis in pregnancy.",
+    noise: [
+      "Her history of preeclampsia anchors toward that diagnosis.",
+      "Normal platelets and liver enzymes help exclude HELLP rather than confirm preeclampsia.",
+    ],
+    take: "Pregnant SLE patient with HTN and proteinuria: red cell casts + low complement = lupus nephritis.",
+  },
+  {
+    c: "aps-pregnancy-anticoag", topic: "Antiphospholipid syndrome", page: 640, kind: "exception",
+    stem: "A 33-year-old woman takes warfarin for antiphospholipid syndrome diagnosed after a left femoral DVT 2 years ago, with lupus anticoagulant and anticardiolipin IgG positive on two occasions. Her INR has been stable at 2.4. She had one unexplained loss at 12 weeks before her diagnosis. A home pregnancy test is positive; by dates she is 5 weeks pregnant. She feels well. A friend told her that aspirin alone is safest in pregnancy.\nHemoglobin: 12.9 g/dL. Platelets: 164,000/microL.\nCreatinine: 0.7 mg/dL.\nUrine hCG: positive. Ultrasound: intrauterine gestational sac with cardiac activity.\nShe asks what to do with her warfarin now that she is pregnant.",
+    options: ["Switch to heparin plus low-dose aspirin", "Continue warfarin with closer INR checks", "Stop anticoagulation; aspirin alone", "Switch to rivaroxaban", "Stop all antithrombotics until 12 weeks"],
+    why: [
+      "Warfarin would be continued outside pregnancy, but it is teratogenic and contraindicated in pregnancy.",
+      "Aspirin alone would be inadequate with prior thrombosis.",
+      "Direct oral anticoagulants would be avoided in pregnancy and in high-risk APS.",
+      "Stopping antithrombotics would expose her to thrombosis and pregnancy loss.",
+    ],
+    near: 1,
+    closest: "Warfarin controls her APS well and her INR is stable, so continuing it with monitoring seems safest. But warfarin is contraindicated in pregnancy because it is teratogenic. The recommended treatment for a pregnant woman with APS is heparin plus low-dose aspirin, started now.",
+    steps: [
+      "She has confirmed APS with prior thrombosis, needing lifelong anticoagulation.",
+      "She is now pregnant, and warfarin is teratogenic in early pregnancy.",
+      "Heparin does not cross the placenta and is safe.",
+      "Switch to heparin plus low-dose aspirin.",
+    ],
+    reason: "APS needs one clinical and one laboratory criterion. It is managed with anticoagulation (heparin, warfarin). In pregnancy, aspirin and heparin are recommended; warfarin is contraindicated.",
+    clue: "Warfarin for APS with a new positive pregnancy test.",
+    noise: [
+      "The friend's advice about aspirin alone ignores her thrombosis history.",
+      "Her stable INR is irrelevant once she is pregnant.",
+    ],
+    take: "APS + pregnancy: heparin + low-dose aspirin; stop warfarin.",
+  },
+  {
+    c: "src-acei-creatinine", topic: "Scleroderma renal crisis", page: 642, kind: "escalation",
+    stem: "A 45-year-old woman with diffuse systemic sclerosis diagnosed 9 months ago was admitted yesterday with headache, blurred vision and a blood pressure of 204/118 mm Hg. She was started on captopril. Today her blood pressure is 168/100 mm Hg but her creatinine has risen further. She took prednisone 30 mg daily for a month for myositis before admission. The night team suggests stopping the ACE inhibitor because of the creatinine and switching to a calcium channel blocker.\nCreatinine: 1.1 mg/dL on admission, 1.9 mg/dL today.\nHemoglobin: 9.4 g/dL; schistocytes on smear; platelets 88,000/microL.\nUrinalysis: 2+ protein, 10 RBC/hpf.\nFundoscopy: bilateral papilledema.",
+    options: ["Increase the ACE inhibitor dose", "Stop captopril and start amlodipine", "Plasma exchange for TTP", "High-dose IV methylprednisolone", "Start hemodialysis today"],
+    why: [
+      "A calcium channel blocker would be added if blood pressure stayed high despite a maximal ACE inhibitor, not instead of it.",
+      "Plasma exchange would be used for TTP, which does not cause abrupt malignant hypertension in early diffuse scleroderma.",
+      "High-dose steroids would worsen the crisis; recent steroid use likely helped trigger it.",
+      "Dialysis would be needed only for refractory renal failure or life-threatening complications.",
+    ],
+    near: 1,
+    closest: "A rising creatinine on an ACE inhibitor usually prompts stopping it, which is what the night team suggests. In scleroderma renal crisis, the ACE inhibitor is the disease-modifying therapy and is titrated up even if creatinine rises at first. Stopping it worsens kidney and overall outcomes.",
+    steps: [
+      "Early diffuse scleroderma, malignant hypertension, papilledema, MAHA and rising creatinine define renal crisis.",
+      "Recent moderate-dose prednisone is a known trigger.",
+      "ACE inhibitors reduce renin-angiotensin activity and are the key treatment.",
+      "A rising creatinine is expected early; the ACE inhibitor dose is increased, not stopped.",
+    ],
+    reason: "Scleroderma renal crisis presents with sudden hypertension, papilledema, azotemia, microangiopathic hemolytic anemia and hematuria/proteinuria. ACE inhibitors reduce RAAS activity and improve renal function and blood pressure.",
+    clue: "Renal crisis with rising creatinine on captopril.",
+    noise: [
+      "Schistocytes and low platelets tempt a diagnosis of TTP.",
+      "The partial fall in blood pressure might seem like enough treatment.",
+    ],
+    take: "Scleroderma renal crisis: keep and up-titrate the ACE inhibitor even if creatinine rises.",
+  },
+  {
+    c: "drug-lupus-hydralazine", topic: "Drug-induced lupus", page: 639, kind: "next-step",
+    stem: "A 68-year-old man has 3 weeks of fever, aching joints in both hands and knees, and sharp left chest pain that is worse with deep breaths. He started hydralazine and isosorbide 5 months ago for heart failure with reduced ejection fraction. He also takes metoprolol, furosemide and spironolactone. He has no rash, oral ulcers or hematuria. Temperature is 37.9 C (100.2 F). There is a left pleural friction rub.\nANA: positive, 1:640, homogeneous. Antihistone antibody: positive.\nAnti-dsDNA: negative. C3 and C4: normal.\nCreatinine: 1.2 mg/dL (stable). Urinalysis: normal.\nChest x-ray: small left pleural effusion.",
+    options: ["Stop hydralazine", "Start hydroxychloroquine and continue all drugs", "Start cyclophosphamide", "Kidney biopsy", "Check acetylator status before deciding"],
+    why: [
+      "Hydroxychloroquine would be used for idiopathic SLE; here removing the cause is enough.",
+      "Cyclophosphamide would be reserved for severe idiopathic lupus with organ damage.",
+      "Biopsy would be done if there were active urinary sediment, which there is not.",
+      "Acetylator status helps explain risk but would not change the need to stop the drug.",
+    ],
+    near: 1,
+    closest: "A positive ANA with serositis and arthritis looks like SLE, and hydroxychloroquine is SLE's foundation. But antihistone antibodies with negative anti-dsDNA and normal complement after 5 months of hydralazine point to drug-induced lupus, which resolves when the drug is withdrawn.",
+    steps: [
+      "Acute fever, arthralgia and pleuritis began months after starting hydralazine.",
+      "ANA and antihistone antibodies are positive; anti-dsDNA and complement are normal.",
+      "There is no renal involvement.",
+      "This is drug-induced lupus; stop hydralazine.",
+    ],
+    reason: "Drug-induced lupus presents acutely with constitutional symptoms, arthralgias and serositis; rash is less common. Antihistone antibodies are present in over 90%. Procainamide, hydralazine and penicillamine are most common; risk rises with high dose, use over 3 months and slow acetylation.",
+    clue: "Serositis with antihistone antibody and normal complement on hydralazine.",
+    noise: [
+      "His heart failure drugs other than hydralazine are not lupus triggers.",
+      "The pleural effusion could suggest heart failure, but the rub, fever and serology point to lupus.",
+    ],
+    take: "Lupus-like illness + antihistone Ab on hydralazine/procainamide: stop the drug.",
+  },
+  {
+    c: "sjogren-lymphoma", topic: "Sjogren syndrome", page: 641, kind: "complication",
+    stem: "A 57-year-old woman has had primary Sjogren syndrome for 12 years, with anti-Ro and anti-La antibodies and a positive lip biopsy. She manages dry eyes and mouth with artificial tears and pilocarpine. Over 4 months her left parotid gland has become persistently, firmly enlarged and nontender, unlike the soft, intermittent swelling she had in the past. She has had night sweats and lost 5 kg. Her dentist has been treating her for frequent caries. There is a palpable purpura on her shins and a 2-cm left cervical lymph node.\nWBC: 4,200/mm3. Hemoglobin: 11.2 g/dL.\nC4: low. Cryoglobulins: positive.\nSerum protein electrophoresis: small monoclonal IgM band.",
+    options: ["Non-Hodgkin lymphoma", "Bacterial parotitis", "Sarcoidosis of the parotid", "Mumps parotitis", "Pleomorphic adenoma"],
+    why: [
+      "Bacterial parotitis would be acutely painful and tender with pus from the duct.",
+      "Sarcoidosis would be considered with hilar nodes, uveitis and raised ACE.",
+      "Mumps would cause acute, painful bilateral swelling with fever.",
+      "A pleomorphic adenoma would be a slow, painless, discrete mass without B symptoms or cryoglobulins.",
+    ],
+    near: 4,
+    closest: "A firm, painless parotid mass is classically a pleomorphic adenoma. But in long-standing Sjogren syndrome, a persistent firm parotid enlargement with B symptoms, lymphadenopathy, low C4, cryoglobulinemic purpura and a monoclonal band is the warning picture of non-Hodgkin lymphoma, a recognized extraglandular complication. Biopsy is needed.",
+    steps: [
+      "She has long-standing primary Sjogren syndrome.",
+      "The parotid swelling has changed from intermittent and soft to persistent and firm.",
+      "Night sweats, weight loss, lymphadenopathy, low C4, cryoglobulins and a monoclonal band are lymphoma risk markers.",
+      "This suggests non-Hodgkin lymphoma; the gland or node needs biopsy.",
+    ],
+    reason: "Extraglandular features of Sjogren syndrome include Raynaud phenomenon, cutaneous vasculitis, arthralgia, interstitial lung disease and non-Hodgkin lymphoma.",
+    clue: "Persistent firm parotid enlargement with B symptoms and a monoclonal band in long-standing Sjogren.",
+    noise: [
+      "Frequent caries are expected in Sjogren and do not point to the new problem.",
+      "Her past intermittent parotid swelling makes the new swelling seem familiar.",
+    ],
+    take: "Sjogren with persistent firm parotid swelling, B symptoms, low C4: think lymphoma.",
+  },
+];
