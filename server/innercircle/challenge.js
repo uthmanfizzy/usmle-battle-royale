@@ -76,6 +76,20 @@ const SYSTEMS = [
       sec('GU Trauma & Surgery', 'renal/trauma'),
     ],
   },
+  {
+    id: 'pulm', name: 'Pulmonology', icon: '🫁', pages: [63, 161],
+    sections: [
+      sec('Physiology & Toxic Gases', 'pulm/physiology'),
+      sec('Head, Neck & Nose', 'pulm/ent'),
+      sec('Obstructive Disease', 'pulm/obstructive'),
+      sec('Restrictive & Pulmonary Vascular', 'pulm/restrictive'),
+      sec('Pneumonia & Pleura', 'pulm/pneumonia'),
+      sec('Embolism & ARDS', 'pulm/embolism'),
+      sec('Lung & Head-Neck Cancer', 'pulm/cancer'),
+      sec('Pediatric Pulmonology', 'pulm/peds'),
+      sec('Chest Surgery & Trauma', 'pulm/surgery'),
+    ],
+  },
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

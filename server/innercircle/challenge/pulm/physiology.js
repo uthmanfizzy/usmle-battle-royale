@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Pulmonology · Physiology & Toxic Gases (notes pp. 65-77).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "auto-peep", topic: "Airway pressures", page: 72, kind: "interpretation",
+    stem: "A 66-year-old man with severe COPD was intubated 3 hours ago for hypercapnic respiratory failure after a failed trial of noninvasive ventilation. He is on volume assist-control with tidal volume 500 mL, set rate 24/min and set PEEP 5 cm H2O. Over the last 20 minutes his blood pressure has drifted from 118/70 to 84/50 mm Hg and his heart rate has risen to 122/min. Breath sounds are equal and diminished bilaterally with prolonged expiration and diffuse wheeze; the trachea is midline. The flow waveform shows that expiratory flow has not returned to zero before each new breath begins.\nPeak inspiratory pressure: 46 cm H2O (32 at intubation).\nPlateau pressure: 31 cm H2O.\nSpO2: 92% on FiO2 50%.\nChest x-ray: hyperinflated lungs, no pneumothorax, tube 4 cm above the carina.",
+    options: ["Measure pressure with an end-expiratory hold", "Bilateral needle decompression", "Increase the set PEEP to 15 cm H2O", "Increase the respiratory rate to 30/min", "Bolus of 2 L crystalloid and start norepinephrine"],
+    why: [
+      "Needle decompression is used when tension pneumothorax is suspected, with unilateral absent breath sounds or tracheal shift; his x-ray shows no pneumothorax.",
+      "Raising set PEEP is used for hypoxemia from alveolar collapse, such as ARDS, not for air trapping.",
+      "A faster rate would shorten expiratory time and is only appropriate when CO2 is high without air trapping.",
+      "Volume and pressors are used for hypovolemic or distributive shock; they would not correct the cause here.",
+    ],
+    near: 4,
+    closest: "Fluid and pressors would treat the low blood pressure, but they ignore why it fell: air trapped behind narrowed airways is raising intrathoracic pressure and cutting venous return. The first step is to confirm and quantify intrinsic PEEP with an end-expiratory hold, so the rate and expiratory time can be corrected.",
+    steps: [
+      "Obstructive lung disease prevents the alveoli from emptying completely before the next breath.",
+      "This leaves pressure in the alveoli at end-expiration, called intrinsic or auto-PEEP.",
+      "Auto-PEEP raises intrathoracic pressure, lowers venous return and can cause hypotension.",
+      "An end-expiratory hold maneuver measures auto-PEEP, guiding a lower rate and longer expiratory time.",
+    ],
+    reason: "In obstructive disease the alveoli cannot empty completely, giving higher than normal end-expiratory pressure: intrinsic PEEP. A high set rate in COPD worsens it, raising peak and plateau pressures and lowering blood pressure. The end-expiration hold maneuver measures auto-PEEP.",
+    clue: "Expiratory flow never returns to zero before the next breath in a ventilated COPD patient.",
+    noise: [
+      "Wheeze and high peak pressure suggest bronchospasm, which contributes but does not explain the hypotension alone.",
+      "The plateau pressure is raised because trapped air adds to elastic pressure, not because the lung has a new stiff lesion.",
+    ],
+    take: "Ventilated COPD with hypotension and incomplete exhalation: measure auto-PEEP with an end-expiratory hold.",
+  },
+  {
+    c: "smoke-antidote-choice", topic: "Cyanide poisoning", page: 74, kind: "exception",
+    stem: "A 52-year-old woman is carried from a burning apartment block after 20 minutes in a smoke-filled stairwell. In the ambulance she becomes drowsy and has a brief generalized seizure. She has soot around her nostrils and in her mouth but no stridor. Pulse is 128/min, blood pressure 88/52 mm Hg and respiratory rate 30/min. Pulse oximetry reads 98% on a nonrebreather mask. The rural hospital pharmacy reports that it stocks both of the standard cyanide antidote kits. The paramedics gave 100% oxygen throughout the 25-minute transfer, and her airway is being watched closely by the anesthetist.\nArterial pH: 7.06; bicarbonate 8 mEq/L; anion gap 27.\nLactate: 13 mmol/L.\nCarboxyhemoglobin: 26%.\nGlucose: 142 mg/dL.",
+    options: ["Hydroxocobalamin", "Sodium nitrite plus sodium thiosulfate", "Methylene blue", "Sodium bicarbonate infusion alone", "Wait for a cyanide level before treating"],
+    why: [
+      "Nitrite plus thiosulfate is an alternative cyanide treatment when hydroxocobalamin is unavailable and there is no carbon monoxide exposure.",
+      "Methylene blue is used for methemoglobinemia, which would be suspected after an oxidizing drug with a saturation gap.",
+      "Bicarbonate alone is not appropriate; it treats the number, not the blocked oxidative phosphorylation.",
+      "Waiting is only acceptable when cyanide is unlikely; smoke inhalation victims are treated empirically because the level takes hours.",
+    ],
+    near: 1,
+    closest: "Nitrites with thiosulfate do treat cyanide, but nitrites work by creating methemoglobin, which cannot carry oxygen. With a carboxyhemoglobin of 26%, she already has too little functioning hemoglobin, so inducing methemoglobinemia could be fatal; hydroxocobalamin binds cyanide without that cost.",
+    steps: [
+      "Smoke from burning plastics releases both carbon monoxide and cyanide.",
+      "Profound lactic acidosis, seizure and shock point to cyanide blocking oxidative phosphorylation.",
+      "She also has significant carbon monoxide poisoning (carboxyhemoglobin 26%).",
+      "Nitrites induce methemoglobinemia and are contraindicated with carbon monoxide poisoning, so hydroxocobalamin is used.",
+    ],
+    reason: "Victims of smoke inhalation are treated empirically for cyanide to prevent cardiorespiratory arrest and permanent brain injury. Hydroxocobalamin (with or without thiosulfate) is preferred. Sodium nitrite plus thiosulfate is an alternative but is contraindicated in carbon monoxide poisoning, because methemoglobin further reduces oxygen delivery.",
+    clue: "Cyanide picture plus a carboxyhemoglobin of 26%.",
+    noise: [
+      "The pulse oximetry of 98% is falsely reassuring because it cannot tell carboxyhemoglobin from oxyhemoglobin.",
+      "Soot without stridor means her airway needs close watching but does not change the antidote choice.",
+    ],
+    take: "Smoke inhalation with cyanide features: hydroxocobalamin; never nitrites when CO poisoning coexists.",
+  },
+  {
+    c: "co-myocardial-injury", topic: "Carbon monoxide poisoning", page: 75, kind: "diagnosis",
+    stem: "A 61-year-old man is found by his son in a closed garage where a generator had been running to power a freezer during a storm. He has chest pressure, headache and nausea and was briefly confused at the scene. He has hypertension and smokes 10 cigarettes a day. Pulse is 108/min, blood pressure 146/88 mm Hg and SpO2 97% on room air. He has bibasilar crackles. An ECG shows 1.5-mm ST depressions in V4-V6. Emergency coronary angiography shows mild, nonobstructive plaque without occlusion.\nTroponin I: 1.8 ng/mL (normal under 0.04).\nCarboxyhemoglobin: 31%.\nChest x-ray: patchy bilateral infiltrates.\nHemoglobin: 15.2 g/dL.",
+    options: ["Myocardial injury from carbon monoxide", "Type 1 myocardial infarction from plaque rupture", "Takotsubo cardiomyopathy", "Acute pericarditis", "Pulmonary embolism"],
+    why: [
+      "A plaque-rupture infarction is diagnosed when angiography shows an occluded or thrombosed coronary artery.",
+      "Takotsubo is suspected after emotional stress with apical ballooning on imaging.",
+      "Pericarditis is likely when there is positional pleuritic pain, a rub and diffuse ST elevation.",
+      "PE would be likely with acute dyspnea, leg findings and right heart strain, not a toxic exposure with a high carboxyhemoglobin.",
+    ],
+    near: 1,
+    closest: "Chest pain, ECG changes and a raised troponin in a hypertensive smoker look like a classic infarction, but the angiogram shows no acute coronary occlusion. The generator in a closed garage and a carboxyhemoglobin of 31% explain the ischemia: oxygen delivery to the heart failed, not the coronary artery.",
+    steps: [
+      "A generator in an enclosed space is a classic source of carbon monoxide.",
+      "A carboxyhemoglobin of 31% confirms significant poisoning.",
+      "Severe CO poisoning causes myocardial ischemia and arrhythmia by reducing oxygen delivery.",
+      "Normal coronaries with ischemic changes and infiltrates fit CO-induced myocardial injury.",
+    ],
+    reason: "Carbon monoxide poisoning can induce myocardial infarction: chest pain, ECG changes, raised troponin and bilateral infiltrates without acute coronary occlusion. Severe poisoning (myocardial ischemia, confusion) is treated with high-flow 100% oxygen, intubation or hyperbaric oxygen.",
+    clue: "Ischemic ECG and troponin with clean coronaries after a generator in a closed garage.",
+    noise: [
+      "His smoking and hypertension raise the prior probability of coronary disease, which the angiogram then excludes.",
+      "Normal SpO2 is expected in CO poisoning because standard oximetry reads carboxyhemoglobin as oxyhemoglobin.",
+    ],
+    take: "Troponin rise without coronary occlusion after an enclosed-space exposure: CO-induced myocardial injury.",
+  },
+  {
+    c: "massive-hemoptysis-sequence", topic: "Hemoptysis", page: 77, kind: "sequence",
+    stem: "A 44-year-old man with cystic fibrosis is admitted for a pulmonary exacerbation. Overnight he coughs up about 250 mL of bright red blood over 90 minutes and continues to bleed. A CT from last month shows severe bronchiectasis worst in the right upper lobe. He is anxious, speaking in short sentences, and the nurse hears gurgling over the right chest. Pulse is 124/min, blood pressure 98/62 mm Hg and SpO2 87% on 6 L nasal cannula. His platelet count and coagulation studies from this morning were normal, and he received his last dose of enoxaparin prophylaxis 6 hours ago. The resident has paged interventional radiology, and a CT angiogram slot is available in 20 minutes if he can be moved.",
+    options: ["Right side down, then secure the airway", "Bronchial artery embolization, then intubation", "CT angiography, then airway management", "Left side down, then bronchoscopy", "Tranexamic acid, then observe on the ward"],
+    why: [
+      "Embolization is the definitive way to stop bronchial bleeding, used once the airway and circulation are secured.",
+      "CT angiography is used to localize bleeding in a patient who is stable enough to travel.",
+      "Left side down would be correct if the bleeding were from the left lung.",
+      "Tranexamic acid may be considered as an adjunct but is not appropriate as the main plan for ongoing massive bleeding.",
+    ],
+    near: 1,
+    closest: "Embolization is the step that stops the bleeding, but taking a hypoxemic patient who is flooding his airway to the angiography suite first risks asphyxia. The bleeding lung is placed dependent and the airway secured before stabilization and embolization.",
+    steps: [
+      "Bleeding over 100 mL/hour with hypoxemia is life-threatening hemoptysis.",
+      "Death comes from asphyxiation, so protecting the good lung comes first.",
+      "The bleeding right lung is placed dependent (right side down) to keep blood out of the left lung.",
+      "The airway is then secured, the patient stabilized, and bleeding stopped by bronchoscopy or embolization.",
+    ],
+    reason: "In massive hemoptysis the patient is placed bleeding side down to avoid spillover into the opposite lung, then the airway is secured, the patient is stabilized and bleeding is stopped by bronchoscopic intervention, embolization or resection.",
+    clue: "Ongoing heavy bleeding from known right upper lobe bronchiectasis with hypoxemia.",
+    noise: [
+      "The enoxaparin dose should be held, but it is not the first priority over the airway.",
+      "Normal coagulation studies point away from a bleeding disorder as the cause.",
+    ],
+    take: "Massive hemoptysis: bleeding side down, secure airway, stabilize, then stop the bleeding.",
+  },
+  {
+    c: "ppv-preload-prevention", topic: "Positive pressure effects", page: 68, kind: "prevention",
+    stem: "A 29-year-old woman is brought in after a motor vehicle crash with a pelvic fracture and a large thigh hematoma. She is agitated, combative and pulling at her oxygen mask, with a Glasgow Coma Scale of 11. Pulse is 136/min, blood pressure 82/48 mm Hg and her neck veins are flat. A pelvic binder is applied. The team plans rapid sequence intubation because of her agitation and the need for CT. Two large-bore IV lines are in place and uncrossmatched blood is in the room. She has no known medical problems and takes no regular medications, and her airway looks easy to manage on inspection.\nHemoglobin: 8.1 g/dL.\nLactate: 5.8 mmol/L.\nFAST: no free fluid.\nChest x-ray: no pneumothorax.",
+    options: ["Transfuse and resuscitate before inducing", "Intubate first, then transfuse", "Use higher PEEP after intubation", "Avoid sedation and intubate awake", "Give furosemide to prevent edema"],
+    why: [
+      "Intubating before resuscitation is only acceptable when the airway is immediately threatened, which risks collapse here.",
+      "Higher PEEP is used for hypoxemic lungs; in hypovolemia it further cuts venous return.",
+      "Awake intubation is considered for an anticipated difficult airway, not as a way to avoid hemodynamic collapse.",
+      "Furosemide is used for fluid overload and would worsen hypovolemia.",
+    ],
+    near: 1,
+    closest: "Securing the airway quickly is tempting in an agitated trauma patient, but she is in hemorrhagic shock with flat neck veins. The switch to positive pressure ventilation abruptly lowers right ventricular preload and can cause cardiac arrest, so volume (blood) should be restored first when the airway allows.",
+    steps: [
+      "She is in hemorrhagic shock with low central venous pressure.",
+      "Positive pressure ventilation raises intrathoracic pressure and lowers venous return.",
+      "In hypovolemia this acute loss of right ventricular preload can cause sudden cardiac death.",
+      "Resuscitating with blood before induction prevents peri-intubation collapse.",
+    ],
+    reason: "Positive pressure ventilation acutely raises intrathoracic pressure; in the setting of decreased CVP (hypovolemic shock) this can cause acute loss of right ventricular preload with sudden cardiac death. Volume resuscitation before or during intubation prevents it.",
+    clue: "Flat neck veins and hemorrhagic shock before planned intubation.",
+    noise: [
+      "A negative FAST points the bleeding toward the pelvis and thigh, not the abdomen.",
+      "Her agitation is likely from shock, which also improves with resuscitation.",
+    ],
+    take: "Before intubating a hypovolemic patient, restore volume: positive pressure cuts RV preload.",
+  },
+  {
+    c: "shunt-oxygen-response", topic: "Causes of hypoxemia", page: 73, kind: "interpretation",
+    stem: "A 34-year-old woman who immigrated from rural Central America has had progressive exertional dyspnea and fatigue for 3 years. As a child she was told she had a heart murmur but was never treated. She has central cyanosis and clubbing of the fingers and toes, a loud single second heart sound and no murmur now. Her lungs are clear. On room air her SpO2 is 81%. After 15 minutes on a nonrebreather mask, her SpO2 is 83%. She has never smoked, has no history of lung disease, and has never been treated for any heart condition since childhood.\nArterial blood gas on room air: pH 7.42, PaCO2 34 mm Hg, PaO2 47 mm Hg.\nHematocrit: 63%.\nChest x-ray: enlarged central pulmonary arteries, clear lung fields.",
+    options: ["Right-to-left intracardiac shunt", "Alveolar hypoventilation", "Diffusion limitation from fibrosis", "Ventilation-perfusion mismatch from COPD", "Reduced inspired oxygen"],
+    why: [
+      "Hypoventilation fits when PaCO2 is high and the A-a gradient is normal, which corrects with oxygen.",
+      "Diffusion limitation is suspected with interstitial disease and corrects with supplemental oxygen.",
+      "V/Q mismatch would be likely with airway disease such as COPD, which improves substantially with oxygen.",
+      "Low inspired oxygen would be likely at high altitude, with a normal A-a gradient.",
+    ],
+    near: 3,
+    closest: "Low V/Q states also cause hypoxemia with a raised A-a gradient, but they respond well to supplemental oxygen because some ventilation reaches the affected units. Her saturation barely moves on high-flow oxygen with clear lungs, which means blood is bypassing ventilated alveoli entirely, as in Eisenmenger syndrome.",
+    steps: [
+      "Her PaO2 is low with a low PaCO2, so the A-a gradient is increased.",
+      "Hypoxemia that does not correct with 100% oxygen indicates a shunt.",
+      "Her lungs are clear, so the shunt is not intrapulmonary consolidation or edema.",
+      "An untreated childhood murmur with cyanosis, clubbing and polycythemia fits an intracardiac right-to-left shunt (Eisenmenger).",
+    ],
+    reason: "Hypoxemia from shunt (V/Q = 0) has an increased A-a gradient and does not correct with supplemental oxygen. Intrapulmonary causes include pneumonia, edema and atelectasis; intracardiac causes include tetralogy of Fallot and Eisenmenger syndrome. Hypoventilation, diffusion limitation and V/Q mismatch all correct with oxygen.",
+    clue: "Saturation barely improves on high-flow oxygen with clear lungs.",
+    noise: [
+      "The disappearance of her murmur reflects equalized pressures as the shunt reversed, not a closed defect.",
+      "Polycythemia is a response to chronic hypoxemia and does not identify the mechanism by itself.",
+    ],
+    take: "Hypoxemia not corrected by oxygen with clear lungs: intracardiac right-to-left shunt.",
+  },
+];

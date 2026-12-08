@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Pulmonology · Lung & Head-Neck Cancer, Miscellaneous (notes pp. 138-145).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "lobectomy-candidacy", topic: "Lung cancer surgery", page: 138, kind: "prognosis",
+    stem: "A 66-year-old man has a 2.8-cm biopsy-proven adenocarcinoma in the right lower lobe with no nodal or distant spread on PET-CT. He quit smoking 5 years ago and has mild COPD. He walks 3 km daily without stopping and climbs two flights of stairs comfortably. His surgeon is deciding whether he can tolerate a lobectomy and asks which results best predict how he will do after resection. He has no chest pain, takes a LAMA inhaler daily and has had no COPD exacerbations in 3 years. His BMI is 26 kg/m2 and he has no other medical problems apart from treated hypertension.\nPreoperative FEV1: 2.1 L (72% of predicted).\nDLCO: 74% of predicted.\nECG: normal sinus rhythm.\nResting SpO2: 96%.\nHemoglobin: 14.2 g/dL.",
+    options: ["FEV1 and DLCO", "Resting oxygen saturation", "Tumor size on CT", "Hemoglobin concentration", "Smoking pack-years"],
+    why: [
+      "Resting saturation is used to assess need for oxygen, but is normal in many patients who do poorly after resection.",
+      "Tumor size helps with staging, not with predicting tolerance of resection.",
+      "Hemoglobin is checked before surgery but does not predict pulmonary outcomes.",
+      "Pack-years help estimate cancer risk, not postoperative lung function.",
+    ],
+    near: 1,
+    closest: "A normal resting saturation is reassuring, but it says little about how much lung reserve remains once a lobe is removed. FEV1 and DLCO from preoperative pulmonary function testing are the best predictors of postoperative outcome, and his values (FEV1 above 1.5 L, DLCO above 60%) mean he can tolerate a lobectomy.",
+    steps: [
+      "Lobectomy is the standard surgical approach for an early lung cancer.",
+      "Preoperative PFTs predict how much function will remain after resection.",
+      "FEV1 and DLCO are the best predictors of postoperative outcomes.",
+      "FEV1 over 1.5 L and DLCO over 60% indicate he can tolerate a lobectomy.",
+    ],
+    reason: "Lobectomy is the standard approach to surgical management of lung cancer and can be tolerated if FEV1 is above 1.5 L and DLCO above 60%. FEV1 and DLCO from preoperative pulmonary function testing are the best predictors of postoperative outcomes after lung resection.",
+    clue: "Surgeon asks what predicts outcome after lobectomy.",
+    noise: [
+      "His exercise tolerance is reassuring but is not the main predictor tested.",
+      "Mild COPD does not exclude lobectomy when FEV1 and DLCO are adequate.",
+    ],
+    take: "Lung resection outcomes: FEV1 (over 1.5 L) and DLCO (over 60%).",
+  },
+  {
+    c: "lung-cancer-paraneoplastic", topic: "Lung cancer types", page: 139, kind: "diagnosis",
+    stem: "A 62-year-old woman with a 50 pack-year smoking history has 2 months of cough, 6 kg weight loss and progressive weakness. She has trouble climbing stairs and rising from a chair, which improves slightly after repeated effort, and she has a dry mouth. Her eyelids droop in the evening. Deep tendon reflexes are reduced but increase after brief exercise. Sensation is normal. She has no rash. Her daughter noticed her face looks fuller over the last month, and her blood pressure today is 152/94 mm Hg.\nSodium: 128 mEq/L with inappropriately concentrated urine.\nCalcium: 9.4 mg/dL.\nChest CT: a large central mass at the left hilum with bulky mediastinal nodes.\nAcetylcholine receptor antibodies: negative.",
+    options: ["Small cell carcinoma", "Squamous cell carcinoma", "Adenocarcinoma", "Bronchial carcinoid", "Large cell carcinoma"],
+    why: [
+      "Squamous cell carcinoma would fit a central tumor with hypercalcemia from PTHrP, not SIADH or Lambert-Eaton.",
+      "Adenocarcinoma is typically peripheral and is linked to clubbing and hypertrophic osteoarthropathy.",
+      "Carcinoid is likely in younger patients with an endobronchial vascular mass.",
+      "Large cell carcinoma typically is peripheral, with gynecomastia and galactorrhea.",
+    ],
+    near: 1,
+    closest: "Squamous cell carcinoma is also central and common in heavy smokers, but its classic paraneoplastic syndrome is hypercalcemia, and her calcium is normal. A central tumor with SIADH and Lambert-Eaton syndrome (proximal weakness improving with effort, dry mouth, reflexes rising after exercise) points to small cell carcinoma.",
+    steps: [
+      "She has a central mass with bulky nodes in a heavy smoker.",
+      "Hyponatremia with concentrated urine is SIADH.",
+      "Proximal weakness that improves with use, autonomic symptoms and post-exercise reflex facilitation are Lambert-Eaton syndrome.",
+      "Central location with SIADH and Lambert-Eaton fits small cell carcinoma.",
+    ],
+    reason: "Small cell carcinoma is central and associated with Cushing syndrome, SIADH and Lambert-Eaton syndrome. Squamous cell carcinoma is central with hypercalcemia and cavitation. Adenocarcinoma is peripheral with clubbing and hypertrophic osteoarthropathy. Large cell carcinoma is peripheral, linked to gynecomastia and galactorrhea.",
+    clue: "Central tumor with SIADH and Lambert-Eaton features.",
+    noise: [
+      "Negative acetylcholine receptor antibodies point away from myasthenia gravis.",
+      "Evening ptosis can occur in Lambert-Eaton, not only myasthenia.",
+    ],
+    take: "Central lung tumor + SIADH or Lambert-Eaton: small cell carcinoma.",
+  },
+  {
+    c: "laryngeal-hoarseness", topic: "Head and neck cancer", page: 141, kind: "next-step",
+    stem: "A 64-year-old man has had a hoarse voice for 7 weeks. He thought it was from a cold, but it has not improved. He smokes 30 cigarettes a day and drinks 4-5 beers a night. He has mild throat discomfort and occasional pain in his left ear. He has no fever, cough or reflux symptoms. His primary care doctor prescribed a 2-week course of omeprazole, which did not help. Oral and ear examinations are normal. There is a firm, 1.5-cm left mid-neck lymph node. He works as a long-distance truck driver and has not seen a doctor for several years before this illness. He has no difficulty swallowing and has not lost weight.\nThyroid function: normal.\nChest x-ray: hyperinflation, no mass.",
+    options: ["Laryngoscopy", "A longer trial of omeprazole", "Voice rest and review in 3 months", "Oral antibiotics for laryngitis", "Speech therapy referral"],
+    why: [
+      "Extending acid suppression is reasonable for reflux laryngitis without red flags, which he does not fit.",
+      "Voice rest is used for vocal strain, but waiting delays a possible cancer diagnosis.",
+      "Antibiotics are used for bacterial infection, which is not suggested.",
+      "Speech therapy is used long-term for vocal cord dysfunction, not as the first step for possible cancer.",
+    ],
+    near: 1,
+    closest: "Reflux is a common cause of hoarseness and an empiric PPI trial is often tried, but he has red flags: heavy smoking and drinking, hoarseness over a month, referred ear pain and a neck node. Persistent hoarseness must be evaluated by laryngoscopy so a laryngeal carcinoma is not missed.",
+    steps: [
+      "Hoarseness persisting for weeks needs direct evaluation of the larynx.",
+      "He has major risk factors for head and neck cancer (smoking, alcohol).",
+      "Referred otalgia (CN X) and a neck node suggest a laryngeal or pharyngeal tumor.",
+      "Laryngoscopy visualizes the larynx and allows biopsy.",
+    ],
+    reason: "A laryngeal ulcer in a smoker is likely squamous cell carcinoma. Persistent hoarseness should always be evaluated by laryngoscopy to avoid delay in diagnosing cancer. Head and neck cancer can present with cervical lymphadenopathy or referred otalgia via CN IX and X.",
+    clue: "Seven weeks of hoarseness in a heavy smoker with referred ear pain and a neck node.",
+    noise: [
+      "Failure of a PPI trial makes reflux less likely but is not needed to proceed.",
+      "A normal chest x-ray does not exclude a laryngeal primary.",
+    ],
+    take: "Persistent hoarseness, especially in a smoker: laryngoscopy.",
+  },
+  {
+    c: "pediatric-chronic-cough", topic: "Chronic cough", page: 142, kind: "sequence",
+    stem: "A 9-year-old boy has had a cough for 7 weeks, worse at night and after running at recess. His mother says he gets 'chest colds' every winter that last longer than his siblings'. He has eczema. He has no fever, weight loss, choking episodes or paroxysmal whooping cough. He has never smoked and nobody at home smokes. Examination is normal apart from scattered end-expiratory wheezes. He is growing along the 60th percentile, plays soccer, and his school attendance has been good apart from this cough. His father has hay fever. There are no pets at home.\nSpirometry: FEV1/FVC 74%, FEV1 82% of predicted, improving by 14% after albuterol.\nChest x-ray: not yet done.",
+    options: ["Trial of SABA plus ICS, then x-ray if no improvement", "Chest x-ray first, then spirometry", "Watch and wait without treatment", "CT of the chest", "Sweat chloride test, then flexible bronchoscopy with lavage"],
+    why: [
+      "A chest x-ray first is used when spirometry is normal or there are focal or red-flag findings.",
+      "Watchful waiting is appropriate after a normal spirometry and normal chest x-ray.",
+      "CT is reserved for suspected structural disease, such as bronchiectasis.",
+      "Sweat chloride testing is used when CF is suspected, with poor growth and suppurative disease.",
+    ],
+    near: 1,
+    closest: "A chest x-ray is a standard step in chronic cough, but in children spirometry comes first; his already shows reversible obstruction. The next step is a trial of SABA plus ICS, with a chest x-ray only if he does not improve.",
+    steps: [
+      "Chronic cough in children (over 4 weeks) is evaluated with spirometry.",
+      "His spirometry shows obstruction that reverses after albuterol.",
+      "Evidence of airway obstruction leads to a trial of SABA plus ICS.",
+      "If he improves, he is treated for asthma; if not, a chest x-ray follows.",
+    ],
+    reason: "Approach to chronic cough in children: spirometry first. Evidence of airway obstruction leads to a trial of SABA plus ICS; improvement means asthma is treated, while no improvement leads to a chest x-ray, with abnormal findings treated and normal findings watched. Paroxysmal cough (pertussis), choking (foreign body) and red flags change the approach.",
+    clue: "Child with chronic cough and reversible obstruction on spirometry.",
+    noise: [
+      "Eczema and prolonged winter colds support atopy but do not change the sequence.",
+      "No choking or whoop makes foreign body and pertussis less likely.",
+    ],
+    take: "Child chronic cough with obstruction: SABA + ICS trial, then CXR if no response.",
+  },
+  {
+    c: "decompression-field-care", topic: "Decompression sickness", page: 144, kind: "priority",
+    stem: "A 41-year-old diver surfaces rapidly from 35 m after his regulator fails. Within 40 minutes, on the boat, he develops itchy mottled skin on his chest, aching in both knees, then numbness and weakness of both legs and difficulty passing urine. He is alert. Pulse is 104/min, blood pressure 108/70 mm Hg and SpO2 95% on room air. The nearest hyperbaric chamber is a 2-hour boat and road trip away. A helicopter could reach a general hospital without a chamber in 20 minutes but would fly at 2,000 m without pressurization. He has made more than 200 dives in the past and had no problems before this one. He drank only water and coffee on the boat today, and he has no chest pain or shortness of breath.",
+    options: ["100% oxygen, IV fluids and transfer to a hyperbaric chamber", "Helicopter to the nearest general hospital", "NSAIDs and observation on the boat", "Return to depth to recompress in the water", "Oral fluids and rest on deck, waiting to see if the symptoms settle"],
+    why: [
+      "Unpressurized flight lowers ambient pressure and would enlarge nitrogen bubbles; air transport is used only at low altitude or with cabin pressure at sea level.",
+      "NSAIDs treat joint pain only and are not appropriate for spinal cord involvement.",
+      "In-water recompression is not recommended; it risks drowning and hypothermia.",
+      "Waiting is not acceptable with neurologic symptoms, which need definitive treatment.",
+    ],
+    near: 1,
+    closest: "Getting to a hospital fast seems right, but an unpressurized flight at altitude lowers ambient pressure further, enlarges the bubbles and can worsen his spinal cord injury. He needs 100% oxygen and IV fluids now, then hyperbaric oxygen as soon as possible.",
+    steps: [
+      "Rapid ascent with skin, joint and spinal cord symptoms is decompression sickness, type 2.",
+      "Reduced ambient pressure (as in air travel) worsens bubble formation.",
+      "Emergency treatment is IV hydration and 100% oxygen.",
+      "Definitive treatment is hyperbaric oxygen as soon as possible.",
+    ],
+    reason: "Decompression sickness is nitrogen bubble formation from an abrupt fall in ambient pressure. Air travel soon after diving may further reduce ambient pressure. Type 2 is neurologic or pulmonary. Treatment is IV fluids and 100% oxygen, then hyperbaric oxygen therapy as soon as possible.",
+    clue: "Spinal cord symptoms after rapid ascent, with an unpressurized flight offered.",
+    noise: [
+      "A faster arrival at a hospital without a chamber does not provide definitive treatment.",
+      "His alertness does not make the spinal symptoms minor.",
+    ],
+    take: "Decompression sickness: 100% O2, fluids, hyperbaric oxygen; avoid unpressurized flight.",
+  },
+  {
+    c: "hape-treatment", topic: "High-altitude illness", page: 144, kind: "escalation",
+    stem: "A 28-year-old man on a trek reached 4,500 m two days ago after a fast ascent. Yesterday he had a headache and fatigue. Today he is breathless at rest, coughing pink frothy sputum and cannot keep up with his group. He is alert, oriented and walks normally. Temperature is 37.8 C, pulse 124/min and SpO2 68% on room air, rising to 84% with the expedition's limited oxygen. There are crackles in both lungs. The group has acetazolamide, dexamethasone and nifedipine, and a trail down is open; weather allows a descent of 1,000 m today. He is otherwise fit, takes no medications and had no illness before the trip. His companions are well. He is still able to walk with help.",
+    options: ["Descend while giving oxygen", "Stay at altitude and start acetazolamide", "Stay at altitude and give dexamethasone", "Rest for 24 hours before deciding", "Start antibiotics for pneumonia and stay"],
+    why: [
+      "Acetazolamide is used to prevent or treat acute mountain sickness, not established pulmonary edema.",
+      "Dexamethasone is used for cerebral edema, which would show confusion or ataxia.",
+      "Resting at altitude is only acceptable for mild acute mountain sickness without lung or neurologic signs.",
+      "Antibiotics would be considered for pneumonia, which is less likely with recent ascent and rapid oxygen response.",
+    ],
+    near: 1,
+    closest: "Acetazolamide is the familiar altitude drug, but it is for acute mountain sickness. He has high-altitude pulmonary edema, which can be fatal. Descent is the definitive treatment for all high-altitude illness, with supplemental oxygen during descent.",
+    steps: [
+      "Fast ascent above 2,500 m followed by dyspnea at rest, cough and pink sputum suggests HAPE.",
+      "He has no confusion or ataxia, so HACE is not present.",
+      "Descent is the definitive treatment for all high-altitude illness.",
+      "Supplemental oxygen is given while descending.",
+    ],
+    reason: "High-altitude illness comes from reduced inspired oxygen above about 2,500 m. HAPE follows uneven hypoxic vasoconstriction and causes dyspnea, cough, hemoptysis and respiratory distress. Treatment is supplemental oxygen, with acetazolamide for AMS and dexamethasone for HACE, and descent is the definitive treatment for all of them.",
+    clue: "Pink frothy sputum and hypoxemia at 4,500 m with a safe route down.",
+    noise: [
+      "A low-grade temperature is common in HAPE and does not mean pneumonia.",
+      "Yesterday's headache was acute mountain sickness preceding the pulmonary edema.",
+    ],
+    take: "HAPE: descend with oxygen.",
+  },
+];

@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Pulmonology · Head, Neck & Nose (notes pp. 77-94).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "adult-epiglottitis", topic: "Epiglottitis", page: 82, kind: "sequence",
+    stem: "A 47-year-old man comes to the emergency department with 10 hours of severe sore throat, painful swallowing and fever. He has stopped swallowing his saliva and is spitting into a cup. His voice is muffled and he prefers to sit upright. He has no cough. He was vaccinated as a child. Temperature is 39.4 C, pulse 116/min and SpO2 95% on room air, with soft inspiratory stridor. The oropharynx looks only mildly red. There is marked tenderness over the larynx when it is moved side to side. He has no drug allergies and no significant past medical history, and he took ibuprofen at home without relief.\nWhite cell count: 19,800/mm3.\nLateral neck x-ray taken at the bedside: a swollen, rounded epiglottis.",
+    options: ["Secure airway, then IV ceftriaxone plus vancomycin", "Oral amoxicillin-clavulanate and discharge", "Rapid strep test, then penicillin", "Nebulized racemic epinephrine, then dexamethasone", "CT of the neck with contrast, then decide on antibiotics"],
+    why: [
+      "Oral therapy and discharge would only be appropriate for uncomplicated pharyngitis without airway signs.",
+      "Rapid strep testing is used for exudative pharyngitis with Centor features, not airway compromise.",
+      "Racemic epinephrine and dexamethasone are used for croup, which has a barky cough and no drooling.",
+      "CT is used for suspected deep neck abscess in a stable patient; it delays airway control here.",
+    ],
+    near: 4,
+    closest: "Imaging is reasonable when a deep neck abscess is suspected in a stable patient, but this man already has stridor, drooling and a swollen epiglottis on a bedside film. Sending him to CT risks complete obstruction lying flat away from airway equipment; the airway is secured first, then IV antibiotics.",
+    steps: [
+      "Drooling, muffled voice, stridor and laryngeal tenderness with a mild pharynx suggest epiglottitis.",
+      "A swollen epiglottis on lateral neck x-ray supports it.",
+      "Epiglottitis is rapidly progressive and can obstruct the airway.",
+      "The airway is secured early, followed by IV ceftriaxone plus vancomycin.",
+    ],
+    reason: "Infectious epiglottitis (S pneumoniae, H influenzae; adult cases occur despite vaccination) causes fever, sore throat, drooling, muffled voice and stridor with laryngotracheal tenderness. Diagnosis is by direct visualization or lateral neck x-ray. Management is an early artificial airway when needed and IV ceftriaxone plus vancomycin.",
+    clue: "Drooling and stridor with a near-normal-looking pharynx.",
+    noise: [
+      "Childhood vaccination lowers but does not remove the risk of epiglottitis in adults.",
+      "A mildly red pharynx is typical, because the swelling is below what the eye can see.",
+    ],
+    take: "Epiglottitis: airway first, then IV ceftriaxone + vancomycin.",
+  },
+  {
+    c: "deep-neck-spread", topic: "Peritonsillar abscess", page: 86, kind: "next-step",
+    stem: "A 25-year-old woman has 6 days of worsening left-sided sore throat, fever and pain on swallowing. She can open her mouth only partly and her voice is muffled. The left soft palate bulges and the uvula is pushed to the right. Since yesterday she has had pain and stiffness when she tilts her head back, swelling under the left jaw and a new ache behind the sternum. She is breathing comfortably, can lie flat, and has no stridor or drooling. Temperature is 39.1 C, pulse 112/min and blood pressure 118/74 mm Hg. She took ibuprofen for 3 days without improvement and has no drug allergies or significant past medical history.\nWhite cell count: 21,400/mm3 with 88% neutrophils.\nRapid strep test: negative.",
+    options: ["CT of the neck with contrast", "Needle aspiration of the left tonsillar bulge", "Oral penicillin and review in 48 hours", "Secure the airway in the operating room", "Monospot test and supportive care"],
+    why: [
+      "Needle aspiration is the usual treatment for a peritonsillar abscess when there are no signs of deep neck space spread.",
+      "Oral antibiotics alone would only fit simple tonsillitis without trismus or abscess.",
+      "Airway securing comes first when there is impending obstruction, such as stridor, tripod position or inability to lie flat.",
+      "Monospot testing is used when mononucleosis is suspected, with posterior nodes and fatigue.",
+    ],
+    near: 1,
+    closest: "Trismus and uvular deviation make a peritonsillar abscess very likely, and drainage would normally follow. But neck pain on extension, swelling under the jaw and chest pain are signs of deep neck space infection, which may have spread toward the mediastinum; CT with contrast is needed before drainage plans are made.",
+    steps: [
+      "Trismus, uvular deviation and a bulging palate indicate peritonsillar abscess.",
+      "She has no impending airway obstruction, so airway securing is not the first step.",
+      "Neck stiffness on extension, neck swelling and chest pain suggest deep neck space spread.",
+      "Signs of deep neck space infection call for CT of the neck with contrast.",
+    ],
+    reason: "In suspected peritonsillar abscess, impending airway obstruction (tripod, cannot lie flat, distress) is handled first. If absent, signs of deep neck space infection (neck pain or stiffness on extension, neck swelling, posterior pharyngeal bulge, chest pain) prompt CT of the neck with contrast. Only without these is the abscess drained directly.",
+    clue: "Peritonsillar abscess plus neck stiffness, jaw swelling and chest pain.",
+    noise: [
+      "A negative rapid strep test does not exclude a peritonsillar abscess.",
+      "Her ability to lie flat and lack of stridor rule out an immediate airway emergency.",
+    ],
+    take: "PTA with neck stiffness, neck swelling or chest pain: CT neck before drainage.",
+  },
+  {
+    c: "pediatric-strep-negative", topic: "Pharyngitis", page: 81, kind: "next-step",
+    stem: "An 8-year-old girl has had fever to 39 C and a sore throat for 2 days, with a headache and mild abdominal pain. She has no cough, runny nose, conjunctivitis or mouth ulcers. Her tonsils are enlarged with patchy white exudates and she has tender anterior cervical nodes. Two classmates were treated for strep throat last week. Her mother asks for antibiotics so she can return to school. A rapid streptococcal antigen test performed in the office is negative. She has no drug allergies and no history of rheumatic fever. Her vaccinations are up to date, she looks well hydrated, and her abdomen is soft and nontender without hepatosplenomegaly. Her temperature in the office is 38.8 C.",
+    options: ["Throat culture", "Start amoxicillin anyway", "Reassure: viral pharyngitis", "Repeat the rapid test tomorrow", "Antistreptolysin O titer"],
+    why: [
+      "Empiric amoxicillin is acceptable only for adults meeting all four Centor criteria, not before a child's negative rapid test is confirmed.",
+      "Reassurance alone would be appropriate after a negative throat culture, or when viral features such as cough and rhinorrhea are present.",
+      "Repeating the rapid test would only be considered if the first sample was inadequate; culture is the confirmation test.",
+      "ASO titers are used to look back for recent strep infection when rheumatic fever or glomerulonephritis is suspected.",
+    ],
+    near: 1,
+    closest: "Her picture is strongly bacterial and the mother wants antibiotics, but children should not be treated without a confirmed diagnosis. A negative rapid test in a child is confirmed with throat culture, because the test can miss cases and the risk of rheumatic fever is high.",
+    steps: [
+      "She has bacterial features (fever, exudates, tender nodes, no cough) and no viral features.",
+      "In children, group A strep must be confirmed before antibiotics.",
+      "Rapid antigen tests have limited sensitivity.",
+      "A negative rapid test in a child is followed by throat culture.",
+    ],
+    reason: "Group A strep pharyngitis in children should always be confirmed by rapid antigen testing or throat culture before antibiotics. Because the risk of rheumatic fever is high, negative rapid results in children are confirmed by throat culture; positive results are treated with penicillin or amoxicillin.",
+    clue: "A child with a negative rapid strep test but strong bacterial features.",
+    noise: [
+      "Classmates with strep raise suspicion but do not replace testing.",
+      "Abdominal pain and headache are common in childhood strep and do not change the workup.",
+    ],
+    take: "Child with negative rapid strep test: confirm with throat culture.",
+  },
+  {
+    c: "cf-sinusitis", topic: "Sinusitis", page: 87, kind: "exception",
+    stem: "A 17-year-old boy with cystic fibrosis has 3 weeks of nasal blockage, thick green nasal discharge, facial pressure worse on bending forward and a new fever for 4 days. He has had several sinus infections before, and his sputum has grown mucoid gram-negative rods for 2 years. He took a 10-day course of amoxicillin-clavulanate prescribed by an urgent care clinic and is no better. Temperature is 38.6 C. There is tenderness over both maxillary sinuses and purulent drainage in the middle meatus. He has nasal polyps on both sides. Chest examination is at his baseline. His lung function last month was at his usual baseline, and he uses inhaled dornase alfa and hypertonic saline daily.",
+    options: ["Antibiotics covering Pseudomonas", "Another course of amoxicillin-clavulanate", "Oral azithromycin", "Intranasal steroid spray alone", "Antibiotics covering MRSA alone"],
+    why: [
+      "Amoxicillin-clavulanate is first-line for typical bacterial sinusitis from H influenzae and S pneumoniae.",
+      "Macrolides are not recommended for sinusitis because of resistance.",
+      "A nasal steroid alone would only be used as supportive care for viral or allergic disease.",
+      "MRSA coverage is used for pneumonia in young CF children or S aureus chronic sinusitis, but misses his known organism.",
+    ],
+    near: 1,
+    closest: "Amoxicillin-clavulanate is the right first-line choice for ordinary acute bacterial sinusitis, where nontypeable H influenzae and S pneumoniae dominate. In cystic fibrosis, however, Pseudomonas is a major sinus pathogen, his sputum already grows it, and he has failed the standard drug.",
+    steps: [
+      "He meets criteria for bacterial sinusitis (purulent drainage, facial pain, fever, persistent symptoms).",
+      "Most acute bacterial sinusitis is H influenzae or S pneumoniae, treated with amoxicillin-clavulanate.",
+      "In cystic fibrosis, Pseudomonas is the key exception.",
+      "He failed amoxicillin-clavulanate and is colonized with mucoid gram-negative rods, so antipseudomonal coverage is needed.",
+    ],
+    reason: "The most common organisms in acute bacterial rhinosinusitis are nontypeable H influenzae and S pneumoniae (then Moraxella), and first-line therapy is amoxicillin-clavulanate. Pseudomonas is the typical organism in cystic fibrosis patients, and S aureus in chronic sinusitis over 12 weeks.",
+    clue: "Sinusitis failing amoxicillin-clavulanate in a CF patient with mucoid gram-negative rods.",
+    noise: [
+      "Nasal polyps are common in CF and do not by themselves need surgery now.",
+      "His chest is at baseline, so this is not a pulmonary exacerbation.",
+    ],
+    take: "Bacterial sinusitis in cystic fibrosis: cover Pseudomonas.",
+  },
+  {
+    c: "thyroglossal-only-thyroid", topic: "Neck masses", page: 92, kind: "complication",
+    stem: "A 7-year-old girl had a midline neck cyst removed 4 months ago at another hospital after it became infected twice. The cyst moved upward when she stuck out her tongue. No imaging or blood tests were done before surgery, and the pathology report described thyroid follicles within the cyst wall. Since then she has become tired and constipated, is always cold, and her teacher says she is slower in class. Her growth has fallen from the 50th to the 25th percentile for height. There is a healed scar over the hyoid and no palpable thyroid tissue in the lower neck.\nTSH: 46 microU/mL.\nFree T4: 0.4 ng/dL.",
+    options: ["Removed ectopic thyroid was her only thyroid", "Hashimoto thyroiditis", "Postoperative hypoparathyroidism", "Recurrent thyroglossal duct cyst", "Central hypothyroidism from pituitary injury during anesthesia"],
+    why: [
+      "Hashimoto thyroiditis would be likely with a firm goiter and positive antibodies, and a normal gland in the lower neck.",
+      "Hypoparathyroidism causes tetany and low calcium, and is a complication of thyroid surgery in the lower neck.",
+      "A recurrent cyst would present as a new midline mass, often after a URI.",
+      "Central hypothyroidism shows a low or normal TSH, not a TSH of 46.",
+    ],
+    near: 1,
+    closest: "Hashimoto thyroiditis is the most common cause of hypothyroidism in children, but it develops in a normally placed gland. She has no thyroid tissue in the lower neck, the removed cyst contained thyroid follicles, and her symptoms began after surgery: the cyst held her only functioning thyroid.",
+    steps: [
+      "A midline cyst moving with tongue protrusion is a thyroglossal duct cyst.",
+      "Thyroglossal duct cysts can be associated with ectopic thyroid tissue.",
+      "No thyroid tissue was confirmed before surgery, and none is palpable now.",
+      "Primary hypothyroidism after excision means the cyst contained her only functioning thyroid.",
+    ],
+    reason: "Thyroglossal duct cysts form along the path of thyroid descent and can contain ectopic thyroid tissue. Before resection of the cyst, tract and central hyoid, normal thyroid tissue must be confirmed; otherwise excision can remove all functioning thyroid and cause hypothyroidism.",
+    clue: "Hypothyroidism after cyst excision with thyroid follicles in the specimen and no gland in the neck.",
+    noise: [
+      "Slowing growth and school performance are effects of hypothyroidism, not separate problems.",
+      "Prior infections explain why surgery was done but not the new symptoms.",
+    ],
+    take: "Always confirm normal thyroid before removing a thyroglossal duct cyst.",
+  },
+  {
+    c: "velopharyngeal-insufficiency", topic: "Velopharyngeal insufficiency", page: 78, kind: "diagnosis",
+    stem: "A 5-year-old boy is referred because his preschool teachers struggle to understand him. His speech sounds very nasal and air escapes audibly through his nose when he says 'p' and 'b'. He had a cleft palate repaired at 11 months. He has no hearing loss on screening and his vocabulary and comprehension are age-appropriate. His parents also notice milk occasionally comes out of his nose when he drinks quickly. Examination shows a healed palate that looks short, with an intact palatal surface and normal tonsils. He snores only when he has a cold. His parents are worried he is being teased at school and ask whether his speech will simply improve as he gets older. His dental bite is normal.",
+    options: ["Velopharyngeal insufficiency", "Adenoid hypertrophy", "Expressive language disorder of childhood", "Choanal atresia", "Vocal cord paralysis"],
+    why: [
+      "Adenoid hypertrophy causes nasal obstruction and hyponasal speech, typically with mouth breathing and snoring.",
+      "An expressive language disorder would be likely with a limited vocabulary and grammar problems, not nasal air escape.",
+      "Unilateral choanal atresia causes chronic one-sided nasal discharge and obstruction.",
+      "Vocal cord paralysis gives a weak, breathy voice and is often seen after neck or chest surgery.",
+    ],
+    near: 1,
+    closest: "Adenoid hypertrophy is the most common cause of nasal symptoms in children, but it blocks the nose and makes speech sound hyponasal, as if congested. This boy has the opposite: air escaping through the nose and hypernasal speech, because the shortened repaired palate cannot close off the nasopharynx.",
+    steps: [
+      "He has hypernasal speech with nasal air escape on pressure consonants.",
+      "Nasal regurgitation of liquids also suggests incomplete closure between the nose and mouth.",
+      "He had a cleft palate repair and now has a short palate.",
+      "Inability to close the velopharyngeal port after cleft palate is velopharyngeal insufficiency.",
+    ],
+    reason: "Velopharyngeal insufficiency is a common sequela of cleft palate, with or without repair. A shortened palate or persistent defect prevents closure of the velopharyngeal port during speech, causing high-pitched, hypernasal or whistling speech with reduced intelligibility.",
+    clue: "Hypernasal speech and nasal air escape after cleft palate repair.",
+    noise: [
+      "Normal vocabulary and comprehension point away from a language disorder.",
+      "Snoring only with colds does not suggest significant adenoid hypertrophy.",
+    ],
+    take: "Hypernasal speech after cleft palate repair: velopharyngeal insufficiency.",
+  },
+];

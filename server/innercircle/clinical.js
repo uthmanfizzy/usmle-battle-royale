@@ -62,6 +62,20 @@ const SYSTEMS = [
       ['GU Trauma & Surgery', path.join(__dirname, 'clinical/renal/trauma')],
     ],
   },
+  {
+    id: 'pulm', name: 'Pulmonology', icon: '🫁', pages: [63, 161],
+    sections: [
+      ['Physiology & Toxic Gases', path.join(__dirname, 'clinical/pulm/physiology')],
+      ['Head, Neck & Nose', path.join(__dirname, 'clinical/pulm/ent')],
+      ['Obstructive Disease', path.join(__dirname, 'clinical/pulm/obstructive')],
+      ['Restrictive & Pulmonary Vascular', path.join(__dirname, 'clinical/pulm/restrictive')],
+      ['Pneumonia & Pleura', path.join(__dirname, 'clinical/pulm/pneumonia')],
+      ['Embolism & ARDS', path.join(__dirname, 'clinical/pulm/embolism')],
+      ['Lung & Head-Neck Cancer', path.join(__dirname, 'clinical/pulm/cancer')],
+      ['Pediatric Pulmonology', path.join(__dirname, 'clinical/pulm/peds')],
+      ['Chest Surgery & Trauma', path.join(__dirname, 'clinical/pulm/surgery')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });
