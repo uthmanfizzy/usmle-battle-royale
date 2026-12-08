@@ -16,6 +16,7 @@ const subjects = [
   ['immuno', 'uwc_im', await load('immuno.js'), 'UWC_IMMUNO_CASES', 'UWC_IMMUNO_CHAPTERS'],
   ['cardio', 'uwc_ca', await load('cardio.js'), 'UWC_CARDIO_CASES', 'UWC_CARDIO_CHAPTERS'],
   ['hemonc', 'uwc_ho', await load('hemonc.js'), 'UWC_HEMONC_CASES', 'UWC_HEMONC_CHAPTERS'],
+  ['micro', 'uwc_mi', await load('micro.js'), 'UWC_MICRO_CASES', 'UWC_MICRO_CHAPTERS'],
 ];
 const { caseLabRows } = await load('labs.js');
 const errs = [];

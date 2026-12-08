@@ -27,6 +27,7 @@ import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../hyd/uwc
 import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../hyd/uwc/immuno';
 import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/uwc/cardio';
 import { UWC_HEMONC_CASES, UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../hyd/uwc/hemonc';
+import { UWC_MICRO_CASES, UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../hyd/uwc/micro';
 import { BIGOTRY_SUBJECTS, BIGOTRY_DATA, BIGOTRY_BY_ID, BIGOTRY_CHAPTERS } from '../hyd/bigotry/bigotryCases';
 import { RISK_SUBJECTS, RISK_DATA, RISK_BY_ID, RISK_CHAPTERS } from '../hyd/risk/riskCases';
 import { ANAT_SUBJECTS, ANAT_DATA, ANAT_BY_ID, ANAT_CHAPTERS } from '../hyd/anatomy/anatomyCases';
@@ -109,8 +110,8 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...NS_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...NS_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...NS_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...UWC_MICRO_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...NS_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
 const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(NS_SUBJECTS.map(x => [x.id, x.name])) };
 
@@ -285,7 +286,7 @@ export const BANKS = {
     // Setup can pick cases by the rating their MW Original question got in
     // Medworld (uworld_question_ratings, matched on each case's `src`).
     origRatings: true,
-    subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc' },
+    subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
     answerS: 40, readS: 45, sqlFile: 'uw-concise-ratings-migration.sql',
     labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
@@ -297,6 +298,7 @@ export const BANKS = {
       { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
       { id: 'cardio', name: 'Cardiology', icon: '🫀', open: true },
       { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', open: true },
+      { id: 'micro', name: 'Microbiology', icon: '🦠', open: false }, // no cases yet
     ],
     data: {
       nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
@@ -306,6 +308,7 @@ export const BANKS = {
       immuno: { cases: UWC_IMMUNO_CASES, chapters: UWC_IMMUNO_CHAPTERS },
       cardio: { cases: UWC_CARDIO_CASES, chapters: UWC_CARDIO_CHAPTERS },
       hemonc: { cases: UWC_HEMONC_CASES, chapters: UWC_HEMONC_CHAPTERS },
+      micro: { cases: UWC_MICRO_CASES, chapters: UWC_MICRO_CHAPTERS },
     },
     kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
     wordmark: ['Medworld', 'Concise'], // a plain title only: no kicker, blurb or stats

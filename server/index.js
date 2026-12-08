@@ -6599,7 +6599,7 @@ app.get('/api/uworld-questions/my-ratings', requireAuth, async (req, res) => {
  */
 app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res) => {
   const id = String(req.params.questionId || '').trim();
-  if (!/^[A-Z]{2,3}-\d{1,5}$/.test(id)) return res.status(400).json({ error: 'invalid id' });
+  if (!/^[A-Z]{2,4}-\d{1,5}$/.test(id)) return res.status(400).json({ error: 'invalid id' });
   let q = questionBank.find(x => x.id === id);
   if (!q && supabase) {
     try {
@@ -6631,7 +6631,7 @@ const stemImagesOf = (q) => (Array.isArray(q.stem_images) && q.stem_images.lengt
  * Supabase for ids it lacks. Ids without figures are left out.
  */
 async function stemImagesByIds(ids) {
-  const want = new Set((ids || []).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(String(x))));
+  const want = new Set((ids || []).filter(x => /^[A-Z]{2,4}-\d{1,5}$/.test(String(x))));
   const out = {};
   for (const q of questionBank) {
     if (want.has(q.id)) { const im = stemImagesOf(q); if (im.length) out[q.id] = im; want.delete(q.id); }
@@ -6650,7 +6650,7 @@ async function stemImagesByIds(ids) {
   return out;
 }
 app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
-  const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,3}-\d{1,5}$/.test(x)).slice(0, 100);
+  const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,4}-\d{1,5}$/.test(x)).slice(0, 100);
   const out = {};
   const want = new Set(ids);
   for (const q of questionBank) {
