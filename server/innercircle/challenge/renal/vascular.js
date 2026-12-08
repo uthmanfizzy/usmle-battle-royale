@@ -1,0 +1,142 @@
+'use strict';
+
+// Inner Circle · Challenge · Nephrology · Cysts & Renovascular (notes pp. 24-26, 46-47).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "ras-ace-rise", topic: "Renal artery stenosis", page: 46, kind: "next-step",
+    stem: "A 69-year-old man with coronary artery disease, carotid stenosis and a 50 pack-year smoking history has hypertension that is poorly controlled on amlodipine and chlorthalidone. Ten days ago lisinopril was added. At follow-up he feels well. Blood pressure is now 134/82 mm Hg (was 172/96). He has no edema. An abdominal systolic-diastolic bruit is heard to the left of the midline. He takes aspirin and atorvastatin and denies NSAID use.\nCreatinine: 1.9 mg/dL (1.3 before lisinopril).\nPotassium: 5.0 mEq/L. Sodium: 139 mEq/L.\nUrinalysis: no blood or protein; bland sediment.\nRenal ultrasound 2 years ago: left kidney 9.1 cm, right kidney 11.0 cm.",
+    options: ["Stop lisinopril; renal artery Doppler", "Continue lisinopril; recheck creatinine in 3 months", "Add spironolactone for resistant hypertension", "Kidney biopsy", "Increase the chlorthalidone dose"],
+    why: [
+      "Continuing is appropriate when creatinine rises less than 30% after starting an ACE inhibitor; his rose about 46%.",
+      "Spironolactone is the usual fourth drug for resistant hypertension once secondary causes are considered; it would also add to the hyperkalemia.",
+      "Biopsy is used for unexplained parenchymal disease with an active sediment or proteinuria; his sediment is bland.",
+      "A higher thiazide dose is used when volume drives the hypertension; it would worsen prerenal injury here.",
+    ],
+    near: 1,
+    closest: "A small creatinine rise after an ACE inhibitor is expected and acceptable, which is why continuing is tempting. But a rise over 30%, together with diffuse atherosclerosis, asymmetric kidneys and an abdominal bruit, points to significant renal artery stenosis; the drug should be stopped and the stenosis imaged.",
+    steps: [
+      "Creatinine rose from 1.3 to 1.9 (about 46%) within 10 days of an ACE inhibitor.",
+      "A rise over 30% is unacceptable and suggests GFR that depends on angiotensin II, as in renal artery stenosis.",
+      "Supporting clues: diffuse atherosclerosis, a lateralizing systolic-diastolic bruit and kidneys differing by about 1.9 cm.",
+      "Stop the ACE inhibitor and confirm with renal Doppler ultrasound.",
+    ],
+    reason: "In renal artery stenosis, glomerular filtration in the affected kidney depends on angiotensin II constricting the efferent arteriole. An ACE inhibitor removes that support, so creatinine rises. ACE inhibitors remain first-line in RAS when the creatinine rise stays under 30%, but a larger rise means the drug should be stopped and the stenosis evaluated, starting with renal Doppler ultrasound.",
+    clue: "Creatinine up about 46% after lisinopril with a lateralizing bruit and a small left kidney.",
+    noise: [
+      "The improved blood pressure shows the drug works, not that it is safe for his kidneys.",
+      "A potassium of 5.0 is borderline and supports stopping the drug, but it is not the deciding finding.",
+      "Carotid and coronary disease are risk markers for atherosclerotic RAS rather than separate problems to address now.",
+    ],
+    take: "Creatinine rise over 30% after an ACE inhibitor: stop it and image the renal arteries.",
+  },
+  {
+    c: "fmd-cerebrovascular", topic: "Fibromuscular dysplasia", page: 25, kind: "diagnosis",
+    stem: "A 42-year-old woman has had a whooshing sound in her right ear in time with her pulse for 6 months, recurrent headaches, and one 10-minute episode last week in which she lost vision in her left eye 'like a curtain coming down'. She has hypertension diagnosed at age 33 that now needs two drugs. She does not smoke, has normal lipids and does not use oral contraceptives. On examination there is a bruit below the right ear and a faint epigastric bruit. Neurologic examination is normal now.\nBlood pressure: 158/98 mm Hg. Potassium: 3.6 mEq/L. Creatinine: 0.8 mg/dL.\nLDL: 98 mg/dL. HbA1c: 5.3%.\nECG: sinus rhythm. Echocardiogram: normal, no thrombus or shunt.",
+    options: ["Fibromuscular dysplasia", "Atherosclerotic carotid stenosis", "Giant cell arteritis", "Takayasu arteritis", "Carotid artery dissection after trauma"],
+    why: [
+      "Atherosclerosis is the usual cause of carotid stenosis in older patients with smoking, diabetes or high lipids, none of which she has.",
+      "Giant cell arteritis is suspected in patients over 50 with jaw claudication, scalp tenderness and a high ESR.",
+      "Takayasu arteritis typically causes absent arm pulses, unequal arm pressures and systemic inflammation in young women.",
+      "Dissection would be likely after neck trauma or manipulation with sudden neck pain and Horner syndrome; she had none.",
+    ],
+    near: 3,
+    closest: "Takayasu arteritis also affects young women and can narrow both renal and carotid vessels, so it is the closest alternative. But it is an inflammatory disease of the aorta and its main branches, with systemic symptoms, absent or unequal arm pulses and high inflammatory markers. Pulsatile tinnitus, a subauricular bruit and early-onset hypertension in a well woman point to FMD.",
+    steps: [
+      "Young woman with no atherosclerotic risk factors and hypertension starting before age 35.",
+      "Carotid involvement: pulsatile tinnitus, headaches, a subauricular bruit and amaurosis fugax.",
+      "Renal involvement: hypertension with an epigastric bruit.",
+      "Non-inflammatory, non-atherosclerotic disease of the carotid and renal arteries is fibromuscular dysplasia; confirm with CT angiography.",
+    ],
+    reason: "Fibromuscular dysplasia is a non-inflammatory, non-atherosclerotic arteriopathy that affects the renal, carotid and vertebral arteries, mostly in women. Carotid disease causes headache, pulsatile tinnitus, a subauricular bruit and transient ischemia such as amaurosis fugax; renal disease causes early or resistant hypertension with an abdominal bruit. CT angiography is the preferred test for cerebrovascular FMD.",
+    clue: "Pulsatile tinnitus, a subauricular bruit and amaurosis fugax in a woman with hypertension since age 33.",
+    noise: [
+      "A potassium of 3.6 is normal; renal FMD can cause hypokalemia through secondary hyperaldosteronism, but it is not needed for the diagnosis.",
+      "The normal echocardiogram excludes a cardiac source for the visual episode.",
+      "Normal LDL and HbA1c argue against atherosclerosis rather than for any vasculitis.",
+    ],
+    take: "Young woman with pulsatile tinnitus, subauricular bruit and early hypertension: fibromuscular dysplasia.",
+  },
+  {
+    c: "fmd-followup", topic: "Fibromuscular dysplasia", page: 26, kind: "prevention",
+    stem: "A 38-year-old woman was diagnosed with renal fibromuscular dysplasia 6 months ago after CT angiography for hypertension that began at age 31. The angiogram showed a beaded right renal artery without aneurysm or dissection, and no carotid or vertebral involvement. Her blood pressure is now controlled at 124/78 mm Hg on losartan alone, and she prefers not to have angioplasty while her blood pressure is controlled. She has no headaches, tinnitus or neurologic symptoms. She works as a teacher, exercises regularly and plans no pregnancy in the next 2 years. She asks how she should be monitored.\nCreatinine: 0.8 mg/dL (stable). Potassium: 4.4 mEq/L.\nUrinalysis: normal.",
+    options: ["Regular BP, creatinine and renal ultrasound", "No follow-up needed while blood pressure is controlled", "Catheter angiography every year", "Renal biopsy to stage the disease", "Repeat CT angiography every 3 months"],
+    why: [
+      "Stopping follow-up would be reasonable only if the disease could not progress; FMD can progress silently.",
+      "Catheter angiography is used for inconclusive noninvasive testing or for treatment, not routine surveillance.",
+      "Biopsy is used for parenchymal kidney disease, not arterial disease.",
+      "CT angiography is used for the initial diagnosis or a change in symptoms; repeating it every 3 months adds contrast and radiation.",
+    ],
+    near: 1,
+    closest: "With her blood pressure controlled on one drug, it is tempting to stop monitoring. But stenosis in FMD can progress and threaten the kidney even when pressure looks good, so medically treated patients need regular blood pressure and creatinine checks and periodic renal ultrasound.",
+    steps: [
+      "Renal FMD is being treated medically with an ARB, which is first-line.",
+      "Disease can progress without symptoms, causing renal atrophy or loss of blood pressure control.",
+      "Medically treated patients need blood pressure and creatinine every 3-4 months.",
+      "Renal ultrasound every 6-12 months tracks kidney size and the stenosis without radiation.",
+    ],
+    reason: "Medically treated fibromuscular dysplasia needs surveillance because the stenosis can progress. The notes recommend blood pressure and creatinine every 3-4 months and renal ultrasound every 6-12 months. Angioplasty is considered if blood pressure becomes resistant or kidney size or function declines.",
+    clue: "Medically treated renal FMD with controlled blood pressure.",
+    noise: [
+      "Her preference to avoid angioplasty is reasonable while her blood pressure is controlled; it does not remove the need for monitoring.",
+      "No carotid involvement means no extra neurovascular imaging schedule is needed now.",
+      "A potassium of 4.4 on losartan is normal.",
+    ],
+    take: "Medically treated FMD: BP and creatinine every 3-4 months, renal ultrasound every 6-12 months.",
+  },
+  {
+    c: "adpkd-sah", topic: "Polycystic kidney disease", page: 25, kind: "priority",
+    stem: "A 41-year-old man with autosomal dominant polycystic kidney disease is brought to the emergency department 90 minutes after a sudden, severe headache that began while he was lifting weights; he calls it the worst headache of his life. He vomited twice. He has had mild morning headaches for months, which he blamed on his blood pressure. He also has known liver cysts and mitral valve prolapse. He is alert with mild neck stiffness and no focal deficits.\nBlood pressure: 178/104 mm Hg. Pulse: 64/min.\nCreatinine: 1.6 mg/dL (stable). Potassium: 4.6 mEq/L.\nHe takes lisinopril. His mother died suddenly at 49 'of a stroke'.",
+    options: ["Noncontrast CT of the head", "IV labetalol and discharge with outpatient MRA", "Renal ultrasound to look for cyst hemorrhage", "Lumbar puncture before any imaging", "Increase lisinopril and reassure him it is a hypertensive headache"],
+    why: [
+      "Lowering blood pressure is part of management once hemorrhage is confirmed; outpatient imaging would be used only for an asymptomatic patient.",
+      "Cyst hemorrhage causes flank pain and hematuria, not a thunderclap headache with neck stiffness.",
+      "Lumbar puncture is used when CT is negative but suspicion of subarachnoid hemorrhage remains.",
+      "A hypertensive headache would be considered only after a bleed has been excluded.",
+    ],
+    near: 4,
+    closest: "His blood pressure is high and he has had headaches before, so a hypertensive headache seems plausible. But a sudden 'worst headache of my life' with vomiting and neck stiffness in ADPKD, with a family history of sudden death, is a ruptured berry aneurysm until proved otherwise. Noncontrast CT comes first.",
+    steps: [
+      "ADPKD is associated with intracranial berry aneurysms.",
+      "Thunderclap headache with exertion, vomiting and neck stiffness suggests subarachnoid hemorrhage.",
+      "A family history of sudden death from 'stroke' raises his aneurysm risk.",
+      "First step: noncontrast head CT; lumbar puncture if CT is negative.",
+    ],
+    reason: "Berry aneurysm is a key extrarenal complication of ADPKD, and rupture causes subarachnoid hemorrhage. Routine screening is not recommended for all patients, but a thunderclap headache demands urgent noncontrast CT of the head. His mother's sudden death suggests a family history of aneurysm, which is when screening would have been considered.",
+    clue: "Sudden worst headache with neck stiffness in a patient with ADPKD.",
+    noise: [
+      "Months of morning headaches fit hypertension in ADPKD and are a separate, chronic problem.",
+      "Liver cysts and mitral valve prolapse are other extrarenal features and do not change the urgent step.",
+      "A stable creatinine of 1.6 reflects his CKD.",
+    ],
+    take: "ADPKD with thunderclap headache: noncontrast head CT for subarachnoid hemorrhage.",
+  },
+  {
+    c: "rvt-thrombolysis", topic: "Renal vein thrombosis", page: 47, kind: "escalation",
+    stem: "A 39-year-old woman with nephrotic syndrome from biopsy-proven membranous nephropathy has 2 days of bilateral flank pain, visible hematuria and falling urine output. She has edema to the thighs. She started tacrolimus 3 weeks ago and is not anticoagulated. Blood pressure is 136/86 mm Hg. She has no fever.\nCreatinine: 3.4 mg/dL (1.1 a week ago). Albumin: 1.7 g/dL. LDH: 610 U/L (high).\nPotassium: 5.2 mEq/L. Urine output: 300 mL in the past 24 hours.\nPlatelets: 290,000/mm3. INR: 1.0.\nCT venography: occlusive thrombus in both renal veins extending into the inferior vena cava; both kidneys are enlarged.",
+    options: ["Anticoagulation plus local thrombolysis", "Oral warfarin alone with outpatient INR follow-up", "IV fluids and stop tacrolimus", "Urgent bilateral nephrectomy", "High-dose IV methylprednisolone"],
+    why: [
+      "Anticoagulation alone is the standard treatment when renal vein thrombosis causes no kidney injury.",
+      "Fluids would be used for prerenal AKI; this AKI is from venous occlusion, and she is already edematous.",
+      "Nephrectomy is considered only for a nonviable, infarcted kidney with uncontrolled complications.",
+      "Steroids treat the membranous nephropathy over weeks; they do not clear the clot causing the AKI.",
+    ],
+    near: 1,
+    closest: "Anticoagulation is the main treatment for renal vein thrombosis and would be enough for a single, stable thrombus. But bilateral occlusion with acute kidney injury and oliguria threatens both kidneys, so local thrombolysis or thrombectomy is added to restore venous flow.",
+    steps: [
+      "Membranous nephropathy is the nephrotic syndrome most associated with renal vein thrombosis.",
+      "Acute RVT presents like renal infarction: flank pain, hematuria, high LDH and enlarged kidneys.",
+      "All patients need anticoagulation.",
+      "When RVT causes acute kidney injury, local thrombolysis or thrombectomy is added.",
+    ],
+    reason: "Hypercoagulability in nephrotic syndrome, especially membranous nephropathy with albumin under 2 g/dL, leads to renal vein thrombosis. Treatment is anticoagulation. When the thrombosis causes AKI, as here with bilateral occlusion and oliguria, catheter-directed thrombolysis or thrombectomy is added.",
+    clue: "Bilateral renal vein thrombosis with oliguric AKI.",
+    noise: [
+      "Tacrolimus can raise creatinine, but it does not explain the flank pain, hematuria, high LDH and venous clot.",
+      "Potassium of 5.2 reflects the AKI and does not need dialysis yet.",
+      "A normal INR and platelet count simply mean there is no bleeding contraindication.",
+    ],
+    take: "Renal vein thrombosis: anticoagulate; add local thrombolysis or thrombectomy if there is AKI.",
+  },
+];

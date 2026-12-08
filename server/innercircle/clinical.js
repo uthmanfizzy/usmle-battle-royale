@@ -47,6 +47,21 @@ const SYSTEMS = [
       ['Surgery, Trauma & GI Bleeding', path.join(__dirname, 'clinical/gi/surgery')],
     ],
   },
+  {
+    id: 'renal', name: 'Nephrology', icon: '💧', pages: [7, 62],
+    sections: [
+      ['Acid-Base', path.join(__dirname, 'clinical/renal/acidbase')],
+      ['Electrolytes', path.join(__dirname, 'clinical/renal/electrolytes')],
+      ['Cysts & Renovascular', path.join(__dirname, 'clinical/renal/vascular')],
+      ['AKI, Dialysis & CKD', path.join(__dirname, 'clinical/renal/aki')],
+      ['Stones & Urinary Infection', path.join(__dirname, 'clinical/renal/stones')],
+      ['Glomerular & Interstitial', path.join(__dirname, 'clinical/renal/glomerular')],
+      ['Urinary Incontinence', path.join(__dirname, 'clinical/renal/bladder')],
+      ['Hematuria, Cancer & Drugs', path.join(__dirname, 'clinical/renal/hematuria')],
+      ['Pediatric Renal', path.join(__dirname, 'clinical/renal/peds')],
+      ['GU Trauma & Surgery', path.join(__dirname, 'clinical/renal/trauma')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });

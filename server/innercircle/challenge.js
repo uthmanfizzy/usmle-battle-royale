@@ -61,6 +61,21 @@ const SYSTEMS = [
       sec('Pediatric Endocrine', 'endo/peds'),
     ],
   },
+  {
+    id: 'renal', name: 'Nephrology', icon: '💧', pages: [7, 62],
+    sections: [
+      sec('Acid-Base', 'renal/acidbase'),
+      sec('Electrolytes', 'renal/electrolytes'),
+      sec('Cysts & Renovascular', 'renal/vascular'),
+      sec('AKI, Dialysis & CKD', 'renal/aki'),
+      sec('Stones & Urinary Infection', 'renal/stones'),
+      sec('Glomerular & Interstitial', 'renal/glomerular'),
+      sec('Urinary Incontinence', 'renal/bladder'),
+      sec('Hematuria, Cancer & Drugs', 'renal/hematuria'),
+      sec('Pediatric Renal', 'renal/peds'),
+      sec('GU Trauma & Surgery', 'renal/trauma'),
+    ],
+  },
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

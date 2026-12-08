@@ -1,0 +1,118 @@
+'use strict';
+
+// Inner Circle · Clinical Application · Nephrology · Urinary Incontinence (notes pp. 44-46).
+
+module.exports = [
+  {
+    c: 'stress-ui', topic: 'Stress incontinence', page: 46,
+    stem: "A 47-year-old woman with three vaginal deliveries leaks small amounts of urine when she coughs, laughs or lifts her children. She has no urgency or nocturia. Urinalysis is normal and post-void residual is 30 mL. A Q-tip test shows urethral movement of 45 degrees with straining.",
+    options: ["Pelvic floor muscle exercises", "Oxybutynin", "Bethanechol", "Midurethral sling now", "Intermittent self-catheterization"],
+    why: [
+      "Antimuscarinics treat urge incontinence from detrusor overactivity.",
+      "Cholinergic agonists are for overflow incontinence with poor detrusor contraction.",
+      "Surgery is for stress incontinence that persists after conservative treatment or pessary.",
+      "Self-catheterization treats overflow incontinence with a high residual.",
+    ],
+    reason: "Leakage with rises in abdominal pressure and urethral hypermobility (Q-tip angle over 30 degrees) is stress incontinence. First-line treatment for any incontinence is pelvic floor (Kegel) exercises and lifestyle change; a pessary or midurethral sling comes next.",
+    clue: "Leakage with cough and lifting, with a hypermobile urethra.",
+    take: "Stress incontinence: Kegel exercises first, then pessary, then midurethral sling.",
+  },
+  {
+    c: 'stress-ui', topic: 'Stress incontinence', page: 46,
+    stem: "A 29-year-old woman delivered vaginally 3 weeks ago. Since then she has leaked urine when she sneezes or coughs. She has no fever, dysuria or urgency. Urinalysis is normal. She is worried this will be permanent.",
+    options: ["Reassurance and pelvic floor exercises", "Midurethral sling", "Urodynamic testing", "Oxybutynin", "Continence pessary fitted now"],
+    why: [
+      "Surgery is not considered in the early postpartum period, when most cases resolve.",
+      "Urodynamics are for complex or refractory cases.",
+      "Antimuscarinics treat urge incontinence.",
+      "A pessary may be used for persistent stress incontinence, but early postpartum leakage usually resolves.",
+    ],
+    reason: "Postpartum stress incontinence is usually self-limited as the pelvic floor and pudendal nerve heal. Patients under 6 weeks postpartum are managed with reassurance and Kegel exercises.",
+    clue: "Stress leakage 3 weeks after delivery.",
+    take: "Postpartum stress incontinence under 6 weeks: reassure and Kegels.",
+  },
+  {
+    c: 'urge-ui', topic: 'Urge incontinence', page: 46,
+    stem: "A 66-year-old woman has a sudden strong need to void several times a day and often leaks before she reaches the toilet. She voids 12 times a day and twice at night. Urinalysis and post-void residual are normal. She has already tried bladder training and Kegel exercises for 3 months without enough benefit.",
+    options: ["Antimuscarinic drug", "Midurethral sling", "Bethanechol", "Indwelling catheter", "Pessary"],
+    why: [
+      "A sling treats stress incontinence from urethral hypermobility.",
+      "Bethanechol stimulates the detrusor and is for an underactive bladder.",
+      "Catheters are for retention or as a last resort.",
+      "A pessary supports the urethra for stress incontinence or prolapse.",
+    ],
+    reason: "Urgency with leakage is urge incontinence from detrusor overactivity. After bladder training and pelvic floor exercises fail, antimuscarinic drugs (or a beta-3 agonist) relax the detrusor.",
+    clue: "Urgency with leakage despite bladder training.",
+    take: "Urge incontinence: bladder training first, then an antimuscarinic.",
+  },
+  {
+    c: 'overflow-ui', topic: 'Overflow incontinence', page: 44,
+    stem: "A 62-year-old man with long-standing type 2 diabetes and peripheral neuropathy has constant dribbling of urine and a sense that his bladder never empties. He has had two UTIs this year. The bladder is palpable. Post-void residual is 520 mL. Prostate is mildly enlarged.",
+    options: ["Clean intermittent self-catheterization", "Oxybutynin", "Kegel exercises alone", "Indwelling urethral catheter long term", "Midurethral sling"],
+    why: [
+      "Antimuscarinics further weaken detrusor contraction and worsen retention.",
+      "Pelvic floor exercises do not help a bladder that cannot contract.",
+      "Long-term indwelling catheters carry a higher infection risk than intermittent catheterization.",
+      "Slings treat stress incontinence and would worsen obstruction.",
+    ],
+    reason: "Diabetic autonomic neuropathy causes an underactive detrusor, incomplete emptying and continuous dribbling. Clean intermittent catheterization every 4-6 hours empties the bladder and reduces catheter-associated infection compared with an indwelling catheter.",
+    clue: "Dribbling with a post-void residual of 520 mL in diabetic neuropathy.",
+    take: "Overflow incontinence (neurogenic bladder): clean intermittent catheterization.",
+  },
+  {
+    c: 'elderly-ui', topic: 'Incontinence in the elderly', page: 45,
+    stem: "An 86-year-old woman with dementia in a nursing home has had new urinary incontinence for 5 days. She has been less active and sleeping more, and is more confused than usual. She has no fever. Vital signs are normal and she has no focal neurologic signs.",
+    options: ["Urinalysis with urine culture", "Start oxybutynin", "Head CT", "Urodynamic testing", "Indwelling catheter"],
+    why: [
+      "Antimuscarinics worsen confusion in dementia and do not treat a reversible cause.",
+      "Head imaging is for focal signs or trauma.",
+      "Urodynamics are not needed before excluding reversible causes.",
+      "Catheters treat retention and add infection risk.",
+    ],
+    reason: "UTI is the most common cause of new incontinence in older patients and often presents without dysuria or fever, sometimes only as delirium. Reversible causes are excluded first, starting with urinalysis and culture.",
+    clue: "New incontinence with worse confusion and lethargy in an older woman.",
+    take: "Acute incontinence in an elderly patient: urinalysis and culture first.",
+  },
+  {
+    c: 'urge-ui', topic: 'Mixed incontinence', page: 44,
+    stem: "A 58-year-old woman leaks urine both when she coughs and when she has a sudden urge she cannot hold. She is not sure which happens more. She drinks four cups of coffee a day and has a BMI of 33. Urinalysis and post-void residual are normal.",
+    options: ["Voiding diary", "Urodynamic testing", "Cystoscopy", "Midurethral sling", "Pelvic MRI"],
+    why: [
+      "Urodynamics are for unclear or refractory cases or before surgery.",
+      "Cystoscopy is for hematuria or suspected bladder lesions.",
+      "Surgery would address only the stress component and is premature.",
+      "MRI is not part of incontinence evaluation.",
+    ],
+    reason: "Mixed incontinence has stress and urge features. A voiding diary records intake, output and leaks to show which type predominates and guide treatment. All patients get bladder training, lifestyle change (weight loss, less caffeine) and pelvic floor exercises.",
+    clue: "Both stress and urge leakage with an unclear predominant type.",
+    take: "Mixed incontinence: start with a voiding diary to find the predominant type.",
+  },
+  {
+    c: "overflow-ui", topic: "Overflow incontinence", page: 44,
+    stem: "A 35-year-old woman with multiple sclerosis has frequent leakage, a weak stream and recurrent UTIs. Post-void residual is 380 mL. She has good hand function and wants to stay independent.",
+    options: ["Clean intermittent self-catheterization", "Long-term indwelling Foley catheter", "Oxybutynin", "Midurethral sling", "Pelvic floor exercises alone"],
+    why: [
+      "Indwelling catheters carry a higher risk of catheter-associated infection.",
+      "Antimuscarinics reduce detrusor contraction and increase retention.",
+      "A sling treats stress incontinence and would increase outflow resistance.",
+      "Exercises do not empty a bladder with a large residual.",
+    ],
+    reason: "A neurogenic bladder with a large residual causes overflow leakage and infections. Clean intermittent catheterization every 4-6 hours, done by the patient or a caregiver, empties the bladder and has the lowest risk of catheter-associated UTI.",
+    clue: "Multiple sclerosis with a residual of 380 mL and recurrent UTIs.",
+    take: "Neurogenic bladder with retention: clean intermittent catheterization.",
+  },
+  {
+    c: "elderly-ui", topic: "Incontinence in the elderly", page: 45,
+    stem: "A 79-year-old woman has new urinary incontinence for 2 weeks. She cannot reach the toilet in time. She recently started furosemide for leg edema and terazosin for blood pressure. Urinalysis and culture are negative. Post-void residual is 40 mL.",
+    options: ["Review and adjust her medications", "Start oxybutynin", "Urodynamic testing", "Midurethral sling", "Indwelling catheter to keep her dry"],
+    why: [
+      "Adding an antimuscarinic treats symptoms but leaves the drug cause and adds confusion risk.",
+      "Urodynamics come after reversible causes are excluded.",
+      "Surgery is for confirmed stress incontinence.",
+      "A catheter is for retention, which she does not have.",
+    ],
+    reason: "Reversible causes of incontinence in older patients include medications. Diuretics increase urine volume and urgency, and alpha blockers relax the bladder outlet. Infection has been excluded, so the new drugs should be reviewed first.",
+    clue: "Incontinence began after starting a diuretic and an alpha blocker.",
+    take: "New incontinence in an older patient: look for reversible causes, including drugs (diuretics, alpha blockers).",
+  },
+];

@@ -1,0 +1,142 @@
+'use strict';
+
+// Inner Circle · Challenge · Nephrology · Pediatric Renal (notes pp. 52-59).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "enuresis-spinal", topic: "Nocturnal enuresis", page: 55, kind: "next-step",
+    stem: "A 7-year-old girl has started wetting herself during the day as well as at night, after being dry for 2 years. She also leaks stool once or twice a week. Her parents have tried a reward chart and limiting evening drinks. She has had no fever or dysuria. Her teacher has noticed she now trips when running at recess. She has no family stressors and is doing well at school.\nExamination: a tuft of hair and a small dimple over the lower sacrum; decreased ankle reflexes and mild weakness of ankle dorsiflexion on the left.\nUrinalysis: normal. Urine culture: negative.\nPost-void residual on bladder scan: 140 mL.\nAbdomen: no palpable stool mass.",
+    options: ["MRI of the lumbosacral spine", "Enuresis alarm", "Desmopressin at bedtime", "Voiding cystourethrogram", "Laxatives and a bowel and bladder diary"],
+    why: [
+      "An alarm is used for primary nocturnal enuresis with no daytime symptoms or neurologic signs.",
+      "Desmopressin is used for nocturnal enuresis from high night-time urine output; it does nothing for a neurogenic bladder.",
+      "A VCUG is used to look for reflux after recurrent febrile UTIs or an abnormal ultrasound.",
+      "Bowel treatment is used when constipation drives the wetting, which is suspected with hard stools and a palpable fecal mass.",
+    ],
+    near: 4,
+    closest: "Constipation is the most common treatable cause of daytime wetting and soiling, so laxatives are tempting. But she has no fecal mass, and a sacral hair tuft and dimple with leg weakness, reduced reflexes and a raised residual are red flags for a spinal cord anomaly such as a tethered cord. She needs spinal MRI.",
+    steps: [
+      "Daytime and nighttime wetting with soiling after a dry period: secondary, with bladder dysfunction.",
+      "Urinalysis is negative, so infection and diabetes are excluded.",
+      "Red flags: cutaneous lumbosacral abnormality, lower limb weakness and hyporeflexia.",
+      "Red flags for a spinal cord anomaly call for spinal MRI to look for dysraphism.",
+    ],
+    reason: "In children with bladder dysfunction, a negative urinalysis is followed by a check for red flags of a spinal cord anomaly: neurologic deficits such as lower limb weakness, hypotonia or hyporeflexia, or a cutaneous lumbosacral abnormality. If present, spinal MRI is obtained for occult spinal dysraphism (eg, tethered cord). Otherwise reflux, constipation and behavioral causes are considered.",
+    clue: "Sacral hair tuft and dimple with leg weakness and reduced reflexes.",
+    noise: [
+      "Soiling suggests constipation, but there is no stool mass, and the soiling also fits neurogenic bowel.",
+      "Doing well at school with no stressors argues against a psychological cause.",
+      "A residual of 140 mL supports a neurogenic bladder.",
+    ],
+    take: "Wetting with lumbosacral skin marks or leg neuro signs: spinal MRI for tethered cord.",
+  },
+  {
+    c: "enuresis-osa", topic: "Nocturnal enuresis", page: 55, kind: "diagnosis",
+    stem: "A 6-year-old boy who had been dry at night for a year has wet the bed 3-4 nights a week for 4 months. His parents say he snores loudly every night with pauses in his breathing, sleeps with his mouth open, and is restless. His teacher reports he is inattentive and hyperactive, and an ADHD evaluation is planned. He is dry during the day and has soft daily stools. He drinks normally and has no weight loss.\nGrowth: weight and height on the 50th percentile.\nExamination: mouth breathing, grade 4 tonsils, no lumbosacral abnormality, normal neurologic examination.\nUrinalysis: specific gravity 1.022, no glucose, protein or white cells.",
+    options: ["Obstructive sleep apnea", "Primary nocturnal enuresis", "Diabetes insipidus", "Type 1 diabetes mellitus", "ADHD with behavioral regression"],
+    why: [
+      "Primary enuresis is diagnosed in children who have never had a prolonged dry period; he was dry for a year.",
+      "Diabetes insipidus is suspected with polyuria, polydipsia and a low urine specific gravity.",
+      "Type 1 diabetes is suspected with glucosuria, polydipsia and weight loss.",
+      "ADHD would be considered once sleep-disordered breathing, which causes the same daytime symptoms, is treated.",
+    ],
+    near: 4,
+    closest: "Inattention and hyperactivity suggest ADHD, and stress or behavioral regression can cause secondary enuresis. But loud snoring with apneas, mouth breathing and large tonsils point to obstructive sleep apnea, which causes both the enuresis and the daytime behavior. Treating the airway often resolves both.",
+    steps: [
+      "Bedwetting after a year of dryness: secondary enuresis, so look for a cause.",
+      "Normal urinalysis with concentrated urine excludes diabetes mellitus, diabetes insipidus and infection.",
+      "Snoring, witnessed apneas, mouth breathing and grade 4 tonsils indicate obstructive sleep apnea.",
+      "OSA causes enuresis and hyperactivity or inattention; refer for a sleep study and ENT evaluation.",
+    ],
+    reason: "Secondary enuresis is more likely to be due to a medical condition. Obstructive sleep apnea, usually from adenotonsillar hypertrophy in children, causes snoring, dry mouth, fatigue, hyperactivity and irritability, along with enuresis. A concentrated urine without glucose argues against diabetes. The next step is a sleep study and ENT referral.",
+    clue: "Loud snoring with apneas, grade 4 tonsils and new bedwetting.",
+    noise: [
+      "Normal growth argues against chronic disease.",
+      "Soft daily stools exclude constipation.",
+      "The planned ADHD evaluation is a distractor; inattention here likely comes from poor sleep.",
+    ],
+    take: "Secondary enuresis with snoring and large tonsils: obstructive sleep apnea.",
+  },
+  {
+    c: "vur-mild-prognosis", topic: "Vesicoureteral reflux", page: 56, kind: "prognosis",
+    stem: "A 14-month-old girl had her first febrile UTI 6 weeks ago with E coli and recovered on oral cephalexin. A renal and bladder ultrasound showed mild left pelvic fullness, so a voiding cystourethrogram was done. It shows contrast refluxing into a non-dilated left ureter and renal pelvis, with normal calyces and no ureteral dilation (grade II). The right side is normal. She is growing well, and her stools are soft. Her parents are worried she will need surgery and ask what is likely to happen. Her older brother had no urinary problems, and she attends daycare.\nBlood pressure: normal for age.\nCreatinine: normal for age.\nUrinalysis now: normal.",
+    options: ["Likely to resolve on its own as she grows", "Will need ureteral reimplantation within a year", "Will progress to chronic kidney disease", "Will need lifelong antibiotic prophylaxis", "Likely to worsen to grade V by school age"],
+    why: [
+      "Surgery is considered for severe reflux (grades III-V) or breakthrough febrile UTIs despite prophylaxis.",
+      "Renal scarring and CKD would be expected with severe reflux left untreated, not mild reflux.",
+      "Prophylaxis is used for a limited period in selected children, not for life.",
+      "Worsening would be suspected only with bladder or bowel dysfunction or repeated infections, which she does not have.",
+    ],
+    near: 1,
+    closest: "Surgery is tempting because reflux sounds like an anatomic defect. But grade II reflux is mild, and most mild reflux resolves spontaneously by about age 5 as the intravesical ureter lengthens with growth. Surgery is kept for severe grades or breakthrough infections.",
+    steps: [
+      "First febrile UTI under 2 years, abnormal ultrasound, so VCUG was appropriate.",
+      "Grade II: reflux into the pelvis and calyces without dilation is mild.",
+      "Mild reflux is managed by observation (with or without prophylaxis) and treating any bladder or bowel dysfunction.",
+      "Most mild reflux resolves spontaneously with growth, usually by age 5.",
+    ],
+    reason: "Primary vesicoureteral reflux comes from a short intravesical ureter. Mild reflux (grades I-II) usually resolves spontaneously as the child grows, because the intravesical segment lengthens; spontaneous resolution by age 5 is common. Severe reflux (grades III-V) without intervention leads to renal scarring and CKD, which is why it may need surgery.",
+    clue: "Grade II reflux with normal growth and renal function after a single febrile UTI.",
+    noise: [
+      "Mild pelvic fullness on ultrasound prompted the VCUG and is consistent with low-grade reflux.",
+      "Soft stools mean no bowel dysfunction to treat.",
+      "Normal blood pressure and creatinine show no renal damage so far.",
+    ],
+    take: "Mild VUR (grades I-II): usually resolves spontaneously by about age 5.",
+  },
+  {
+    c: "dmsa-scarring", topic: "Vesicoureteral reflux", page: 57, kind: "next-step",
+    stem: "A 4-year-old girl has grade IV vesicoureteral reflux on the right, diagnosed at age 2 after recurrent febrile UTIs. She has been on antibiotic prophylaxis and had one breakthrough febrile UTI 4 months ago. Her urologist is planning a ureteral reimplantation and wants to know whether the right kidney already has permanent damage before surgery. She is well now, with normal blood pressure. She is toilet trained and has no daytime wetting or constipation.\nCreatinine: normal for age.\nUrinalysis: normal.\nRecent renal ultrasound: right kidney slightly smaller than the left with mild hydronephrosis; no stones.\nShe has had two VCUGs already.",
+    options: ["DMSA renal scintigraphy", "Repeat voiding cystourethrogram", "Contrast CT of the abdomen", "Kidney biopsy", "Repeat renal ultrasound"],
+    why: [
+      "A VCUG is used to diagnose and grade reflux, which is already known; it does not measure scarring.",
+      "CT is used for trauma, stones or masses, and adds radiation and contrast in a child.",
+      "Biopsy is used for glomerular disease, not to assess reflux scarring.",
+      "Ultrasound is used for screening and to show hydronephrosis, but it is insensitive for cortical scars.",
+    ],
+    near: 4,
+    closest: "Another ultrasound is easy and avoids radiation, and it already hints that the right kidney is smaller. But ultrasound is not sensitive for cortical scars. A DMSA scan shows functional cortical defects directly and is the preferred test for long-term assessment of scarring.",
+    steps: [
+      "Severe reflux with breakthrough febrile UTIs is at risk of renal scarring.",
+      "The question is about permanent cortical damage, not the reflux itself.",
+      "DMSA binds functioning proximal tubular cells, so scars show as photopenic defects.",
+      "DMSA scintigraphy is the preferred modality for long-term evaluation of renal scarring.",
+    ],
+    reason: "Renal scintigraphy with dimercaptosuccinic acid (DMSA) is the preferred test for long-term evaluation of renal scarring in children with reflux. It shows cortical defects and the split function of each kidney, which helps plan surgery. The VCUG is the definitive test for the reflux itself.",
+    clue: "The urologist wants to know about permanent renal damage from reflux.",
+    noise: [
+      "Normal creatinine does not exclude unilateral scarring, because the other kidney compensates.",
+      "Mild hydronephrosis is expected with grade IV reflux.",
+      "Normal blood pressure is reassuring but does not exclude scarring.",
+    ],
+    take: "Renal scarring in reflux: DMSA renal scintigraphy.",
+  },
+  {
+    c: "pseudomonas-catheter", topic: "Pediatric UTI", page: 58, kind: "exception",
+    stem: "A 12-year-old boy with spina bifida and a neurogenic bladder uses an indwelling urethral catheter while recovering from spinal surgery. He now has fever of 38.8 C (101.8 F), suprapubic discomfort and cloudy urine. He has had several UTIs before. He is alert and drinking. Blood pressure and heart rate are normal for age. He has no drug allergies.\nUrinalysis (new catheter sample): positive leukocyte esterase, many white cells.\nUrine culture: more than 100,000 CFU/mL of Pseudomonas aeruginosa, resistant to trimethoprim-sulfamethoxazole and cephalexin, sensitive to ciprofloxacin, ceftazidime and piperacillin-tazobactam.\nCreatinine: normal for age.\nRenal ultrasound: no hydronephrosis or stones.",
+    options: ["Oral ciprofloxacin", "Oral cephalexin", "Oral trimethoprim-sulfamethoxazole", "Oral nitrofurantoin", "Oral amoxicillin"],
+    why: [
+      "Cephalexin is used first for most pediatric UTIs, but this organism is resistant.",
+      "TMP-SMX is used for susceptible gram-negative organisms; this Pseudomonas is resistant.",
+      "Nitrofurantoin is used for lower tract infection from susceptible organisms; it does not cover Pseudomonas or reach adequate levels with fever.",
+      "Amoxicillin is used for susceptible organisms such as enterococci; Pseudomonas is intrinsically resistant.",
+    ],
+    near: 1,
+    closest: "Fluoroquinolones are usually avoided in children, and a cephalosporin such as cephalexin is the usual choice. But ciprofloxacin is reserved precisely for this: Pseudomonas UTI, typically in patients with an indwelling catheter, when the organism is resistant to the usual oral agents and the child can take oral therapy.",
+    steps: [
+      "Febrile UTI in a child with an indwelling catheter.",
+      "Culture grows Pseudomonas aeruginosa resistant to the usual oral agents.",
+      "He is well enough for oral therapy, and ciprofloxacin is the oral drug with antipseudomonal activity.",
+      "Ciprofloxacin is reserved in children for UTIs caused by Pseudomonas, usually with indwelling catheters.",
+    ],
+    reason: "Cephalosporins are the usual antibiotics for UTI in children. Ciprofloxacin is generally avoided because of concerns about tendon and cartilage effects, but it is reserved for UTIs caused by Pseudomonas aeruginosa, which typically occur in patients with an indwelling catheter. Ideally the catheter is also changed or removed when possible.",
+    clue: "Pseudomonas UTI in a child with an indwelling catheter, sensitive to ciprofloxacin.",
+    noise: [
+      "Spina bifida explains the neurogenic bladder and catheter, not the drug choice.",
+      "Normal ultrasound excludes obstruction or stones as a complicating source.",
+      "IV ceftazidime would also work, but he is well enough for oral therapy.",
+    ],
+    take: "Pediatric UTI from Pseudomonas (indwelling catheter): ciprofloxacin is the exception.",
+  },
+];
