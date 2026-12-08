@@ -28,6 +28,7 @@ const SELECT_MS = 45000;         // character select locks everyone in after thi
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const sysId = (v) => (/^[a-z_]{1,20}$/.test(String(v || '')) ? String(v) : ''); // '' = every system
 
 module.exports = function attachClinicalDungeon(io, { makeDeck }) {
   const rooms = new Map();   // code -> room
@@ -52,7 +53,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
   function view(room) {
     return {
       code: room.code, name: room.name, mode: room.mode, priv: room.priv, hasPw: !!room.pw,
-      host: room.host, phase: room.phase, auto: !!room.auto, now: Date.now(),
+      host: room.host, phase: room.phase, auto: !!room.auto, system: room.system || '', now: Date.now(),
       slots: room.slots.map((s, i) => (s ? {
         kind: s.kind, pid: s.kind === 'human' ? s.pid : null, name: s.name, hero: s.hero || null,
         ready: !!s.ready, online: s.kind === 'bot' || sockOf.has(s.pid), team: team(i)
@@ -123,7 +124,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
     const room = {
       code, name: clean(opts.name, 18) || 'My Room', mode: opts.mode === '1v1' ? '1v1' : '2v2',
       priv: !!opts.priv, pw: opts.priv ? clean(opts.pw, 16) : '', host: hostPid, phase: 'lobby',
-      slots: [null, null, null, null], chat: [], match: null, auto: !!opts.auto, created: Date.now()
+      slots: [null, null, null, null], chat: [], match: null, auto: !!opts.auto, system: sysId(opts.system), created: Date.now()
     };
     rooms.set(code, room);
     if (hostPid) {
@@ -183,12 +184,15 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
   function runQueues() {
     const now = Date.now();
     for (const mode of ['1v1', '2v2']) {
-      const q = queues[mode].filter((e) => sockOf.has(e.pid));
-      queues[mode] = q;
+      queues[mode] = queues[mode].filter((e) => sockOf.has(e.pid));
       const need = mode === '1v1' ? 2 : 4;
+      // players are only matched with others who chose the same system
+      for (const system of [...new Set(queues[mode].map((e) => e.system))]) {
+      const q = queues[mode].filter((e) => e.system === system);
       while (q.length >= need || (mode === '2v2' && q.length >= 2 && now - q[0].at >= QUEUE_BOT_FILL_MS)) {
         const group = q.splice(0, Math.min(need, q.length));
-        const room = makeRoom(null, null, { name: (group[0].queue === 'ranked' ? 'Ranked ' : 'Casual ') + mode, mode, auto: true });
+        queues[mode] = queues[mode].filter((e) => !group.includes(e));
+        const room = makeRoom(null, null, { name: (group[0].queue === 'ranked' ? 'Ranked ' : 'Casual ') + mode, mode, auto: true, system });
         room.host = group[0].pid;
         // split the players across the two teams, bots fill the rest
         const order = mode === '1v1' ? [0, 2] : [0, 2, 1, 3];
@@ -197,6 +201,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
         sys(room, 'Match found: ' + group.map((e) => e.name).join(', ') + '.');
         group.forEach((e) => { const s = sockOf.get(e.pid); if (s) s.emit('cd:matched', { code: room.code }); });
         startSelect(room);
+      }
       }
     }
     const waiting = queues['1v1'].length + queues['2v2'].length;
@@ -266,11 +271,13 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
         const open = firstOpen(r);
         return open !== undefined ? open : [0, 2, 1, 3].find((i) => active(r, i) && r.slots[i] && r.slots[i].kind === 'bot');
       };
-      const open = [...rooms.values()].filter((r) => r !== cur && !r.priv && !r.auto && r.phase === 'lobby' && humans(r).length && seatAt(r) !== undefined);
+      const want = sysId(d && d.system); // '' joins a room of any system
+      const open = [...rooms.values()].filter((r) => r !== cur && !r.priv && !r.auto && r.phase === 'lobby' && humans(r).length && seatAt(r) !== undefined
+        && (!want || (r.system || '') === want));
       unqueue(me());
       if (!open.length) {
         if (cur) removeFromRoom(me());
-        const room = makeRoom(me(), socket.cdName, { name: 'Quick Play', mode: d && d.mode === '1v1' ? '1v1' : '2v2' });
+        const room = makeRoom(me(), socket.cdName, { name: 'Quick Play', mode: d && d.mode === '1v1' ? '1v1' : '2v2', system: want });
         sys(room, 'Waiting for players: anyone who presses Quick Play lands here.');
         emitRoom(room);
         return reply(ack, { ok: true, created: true, room: view(room) });
@@ -298,6 +305,10 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       if (d.name != null) room.name = clean(d.name, 18) || 'Untitled Room';
       if (d.priv != null) { room.priv = !!d.priv; sys(room, room.priv ? 'Room is now private.' : 'Room is now public.'); if (!room.priv) room.pw = ''; }
       if (d.pw != null && room.priv) room.pw = clean(d.pw, 16);
+      if (d.system != null && sysId(d.system) !== (room.system || '')) {
+        room.system = sysId(d.system);
+        sys(room, 'Questions: ' + (d.systemName ? clean(d.systemName, 30) : room.system || 'all systems') + '.');
+      }
       if (d.mode === '1v1' || d.mode === '2v2') {
         if (d.mode !== room.mode) {
           room.mode = d.mode;
@@ -364,7 +375,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       if (room.phase !== 'lobby') return reply(ack, { ok: false, error: 'The match has already started.' });
       const open = room.slots.filter((s, i) => active(room, i) && !s).length;
       if (open) return reply(ack, { ok: false, error: 'Fill every seat first: add bots to the open ones.' });
-      room.system = clean(d && d.system, 30);
+      if (d && d.system != null) room.system = sysId(d.system);
       startSelect(room);
       reply(ack, { ok: true });
     });
@@ -424,10 +435,10 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       const mode = d && d.mode === '1v1' ? '1v1' : '2v2';
       if (where.get(me())) removeFromRoom(me());
       unqueue(me());
-      queues[mode].push({ pid: me(), name: socket.cdName, at: Date.now(), queue: d && d.queue === 'ranked' ? 'ranked' : 'casual' });
+      queues[mode].push({ pid: me(), name: socket.cdName, at: Date.now(), queue: d && d.queue === 'ranked' ? 'ranked' : 'casual', system: sysId(d && d.system) });
       if (!queueTimer) queueTimer = setInterval(runQueues, 1000);
       runQueues();
-      reply(ack, { ok: true, waiting: queues[mode].length });
+      reply(ack, { ok: true, waiting: queues[mode].filter((e) => e.system === sysId(d && d.system)).length });
     });
 
     socket.on('cd:unqueue', (d, ack) => { if (me()) unqueue(me()); reply(ack, { ok: true }); });
@@ -436,7 +447,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
     socket.on('cd:list', (d, ack) => {
       const list = [...rooms.values()]
         .filter((r) => !r.priv && !r.auto && r.phase === 'lobby')
-        .map((r) => ({ code: r.code, name: r.name, mode: r.mode, players: r.slots.filter(Boolean).length, cap: cap(r),
+        .map((r) => ({ code: r.code, name: r.name, mode: r.mode, system: r.system || '', players: r.slots.filter(Boolean).length, cap: cap(r),
           open: r.slots.some((s, i) => active(r, i) && (!s || s.kind === 'bot')), host: (r.slots.find((s) => s && s.pid === r.host) || {}).name || '' }))
         .filter((r) => r.open)
         .slice(0, 20);

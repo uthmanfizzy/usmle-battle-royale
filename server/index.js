@@ -7383,8 +7383,26 @@ app.get('/api/questions', async (req, res) => {
 // Only plain text questions: the arena has no room for pictures or audio.
 // `system` is one of the fifteen system ids (cardio, pulm, ...: see
 // MEDATHON_SYSTEMS) or a bank subject; empty means every subject.
+// Short questions written for the Clinical Dungeon, by system (server/cddungeon).
+// [difficulty, stem, [correct, ...distractors], why]; options are shuffled per deal.
+const CD_BANKS = { neuro: require('./cddungeon/neuro') };
+function clinicalDungeonOwn(sysId) {
+  const ids = sysId ? (CD_BANKS[sysId] ? [sysId] : []) : Object.keys(CD_BANKS);
+  const out = [];
+  for (const id of ids) {
+    CD_BANKS[id].forEach(([d, q, opts, why], i) => {
+      const o = shuffle(opts.slice());
+      out.push({ id: 'cd-' + id + '-' + i, d, q, o, a: o.indexOf(opts[0]), why });
+    });
+  }
+  return out;
+}
+
 function clinicalDungeonDeck(system, n) {
   const want = medathonSubjectKey(system);
+  const count = Math.min(150, Math.max(10, n || 80));
+  // a system with its own Clinical Dungeon set plays only those short questions
+  if (CD_BANKS[want]) return shuffle(clinicalDungeonOwn(want)).slice(0, count);
   const sysDef = MEDATHON_SYSTEMS.find((s) => s.id === want);
   const subjects = sysDef ? sysDef.subjects.map(medathonSubjectKey) : want ? [want] : null;
   const plain = (t) => String(t || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -7415,7 +7433,8 @@ function clinicalDungeonDeck(system, n) {
   let deck = build(subjects);
   // a system with too few plain-text questions falls back to the whole bank
   if (subjects && deck.length < 10) deck = build(null);
-  return shuffle(deck).slice(0, Math.min(150, Math.max(10, n || 80)));
+  if (!subjects) deck = deck.concat(clinicalDungeonOwn(''));
+  return shuffle(deck).slice(0, count);
 }
 
 app.get('/api/clinical-dungeon/questions', (req, res) => {

@@ -22,10 +22,36 @@
   if (!name) name = 'Doctor ' + pid.slice(1, 5).toUpperCase();
   keep('cdName', name);
 
+  // the systems a game can draw its questions from ('' = every system); ids match the server's
+  window.CD_SYSTEMS = [
+    { id: '', name: 'All systems', short: 'ALL', icon: '🎲' },
+    { id: 'neuro', name: 'Neurology', short: 'NEURO', icon: '🧠', tag: 'NEW SET' },
+    { id: 'cardio', name: 'Cardiovascular', short: 'CARDIO', icon: '❤️' },
+    { id: 'pulm', name: 'Pulmonary', short: 'PULM', icon: '🫁' },
+    { id: 'renal', name: 'Renal', short: 'RENAL', icon: '💧' },
+    { id: 'gi', name: 'Gastrointestinal', short: 'GI', icon: '🫃' },
+    { id: 'msk', name: 'Musculoskeletal', short: 'MSK', icon: '🦴' },
+    { id: 'derm', name: 'Dermatology', short: 'DERM', icon: '🩹' },
+    { id: 'heme_onc', name: 'Heme / Onc', short: 'HEME/ONC', icon: '🩸' },
+    { id: 'immuno', name: 'Immunology', short: 'IMMUNO', icon: '🛡️' },
+    { id: 'endo', name: 'Endocrine', short: 'ENDO', icon: '🦋' },
+    { id: 'repro', name: 'Reproductive', short: 'REPRO', icon: '👶' },
+    { id: 'psych', name: 'Behavioural / Psych', short: 'PSYCH', icon: '🗣️' },
+    { id: 'micro', name: 'Microbiology', short: 'MICRO', icon: '🦠' },
+    { id: 'biostats', name: 'Biostats / Ethics', short: 'BIOSTATS', icon: '📊' },
+    { id: 'multisystem', name: 'Multisystem', short: 'MULTI', icon: '🩺' }
+  ];
+  window.CD_SYS = function (id) {
+    for (var i = 0; i < window.CD_SYSTEMS.length; i++) if (window.CD_SYSTEMS[i].id === (id || '')) return window.CD_SYSTEMS[i];
+    return window.CD_SYSTEMS[0];
+  };
+
   var subs = {};
   var fire = function (ev, a) { (subs[ev] || []).slice().forEach(function (fn) { try { fn(a); } catch (e) { console.error(e); } }); };
   var N = window.CD_NET = {
     pid: pid, name: name, room: null, connected: false, socket: null,
+    system: window.CD_SYS(keep('cdSys') || '').id, // this player's chosen system
+    setSystem: function (id) { N.system = window.CD_SYS(id).id; keep('cdSys', N.system); },
     on: function (ev, fn) { (subs[ev] = subs[ev] || []).push(fn); return function () { subs[ev] = (subs[ev] || []).filter(function (f) { return f !== fn; }); }; },
     emit: function (ev, data) {
       return new Promise(function (resolve) {

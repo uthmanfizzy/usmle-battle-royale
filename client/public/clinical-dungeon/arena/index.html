@@ -8,7 +8,7 @@
 <script src="../vendor/react-dom.js"></script>
 <script src="../cd.js?v=2"></script>
 <script src="../vendor/socket.io.min.js?v=483"></script>
-<script src="../cdnet.js?v=1"></script>
+<script src="../cdnet.js?v=2"></script>
 <script src="../support.js"></script>
 </head>
 <body>
@@ -103,6 +103,10 @@ body{margin:0;background:#140a3a}
 .lbteam p{display:flex;justify-content:center;gap:22px;margin:10px 0 0;font-size:18px;font-weight:700}
 .lbvs{margin:0;font-size:30px;font-weight:700;color:#fff;text-shadow:0 0 12px #b86bff}
 .lbpick{margin:24px 0 0}
+.lbsys{margin:16px 0 0}.lbsys h2{margin:0;font-size:16px;letter-spacing:.14em;color:#d8c8ff}
+.lbsyschips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.lbchip{min-height:36px;padding:0 12px;border:2px solid #4a3d9e;background:rgba(40,18,90,.55);color:#f6eeff;font-family:'Silkscreen',monospace;font-size:13px;cursor:pointer}
+.lbchip:hover{border-color:#7fdcff}.lbchip[aria-pressed="true"]{border-color:#ff5ad6;background:#5a1a7a;box-shadow:0 0 12px rgba(255,90,214,.6)}.lbchip:focus-visible{outline:3px solid #7fdcff;outline-offset:2px}
 .lbpick h2{margin:0;font-size:16px;letter-spacing:.14em;color:#d8c8ff}
 .lbheroes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
 .lbhero{display:flex;align-items:center;gap:8px;width:272px;min-height:128px;padding:6px 12px;border:3px solid;cursor:pointer;text-align:left;color:#f6eeff;font-family:'Silkscreen',monospace}
@@ -479,6 +483,16 @@ body{margin:0;background:#140a3a}
 </sc-for>
 </div>
 </div>
+<sc-if value="{{sysChipsOn}}" hint-placeholder-val="{{ true }}">
+<div class="lbsys" role="group" aria-labelledby="lbsysh">
+<h2 id="lbsysh">QUESTIONS FROM</h2>
+<div class="lbsyschips">
+<sc-for list="{{sysChips}}" as="c" hint-placeholder-count="16">
+<button type="button" class="lbchip" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><span aria-hidden="true">{{c.icon}}</span> {{c.name}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <ol class="lbhow">
 <li>Answer each question within 15 seconds.</li>
 <li>A right answer earns mana. Harder questions earn more.</li>
@@ -546,7 +560,7 @@ body{margin:0;background:#140a3a}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.25,"max":3,"step":0.05,"unit":"×"},"volume":{"editor":"range","default":0.6,"min":0,"max":1,"step":0.05},"showPetals":{"editor":"boolean","default":true},"$preview":{"width":1671,"height":941}}'>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.25,"max":3,"step":0.05,"unit":"×"},"volume":{"editor":"range","default":0.15,"min":0,"max":1,"step":0.05},"showPetals":{"editor":"boolean","default":true},"$preview":{"width":1671,"height":941}}'>
 const SP = {"idle1":[0,0,98,250,50,248],"idle2":[100,0,98,250,49,248],"idle3":[200,0,98,250,47,248],"idle4":[300,0,95,248,47,248],"cast1":[397,0,98,246,49,245],"cast2":[497,0,99,250,56,245],"cast3":[598,0,93,232,54,228],"cast4":[693,0,105,242,56,239],"cast5":[800,0,104,240,59,239],"cast6":[906,0,115,237,54,237],"cast7":[1023,0,129,240,51,240],"cast8":[1154,0,130,237,54,237],"conv1":[1286,0,155,197,80,195],"conv2":[1443,0,166,197,77,195],"conv3":[1611,0,174,193,75,192],"conv4":[1787,0,177,197,76,195],"conv5":[0,252,184,197,78,195],"conv6":[186,252,193,197,76,195],"conv7":[381,252,200,198,78,195],"conv8":[583,252,200,198,76,195],"conv9":[785,252,197,197,78,195],"conv10":[984,252,197,197,78,195],"conv11":[1183,252,219,200,83,198],"conv12":[1404,252,203,197,86,195],"form1":[1609,252,179,185,70,182],"form2":[1790,252,181,185,72,184],"form3":[0,454,197,189,90,187],"form4":[199,454,169,189,70,187],"form5":[370,454,184,187,87,185],"form6":[556,454,185,189,91,187],"form7":[743,454,184,189,86,187],"form8":[929,454,166,193,78,190],"rel1":[1097,454,150,180,59,179],"rel2":[1249,454,188,181,59,179],"rel3":[1439,454,202,183,65,182],"rel4":[1643,454,202,191,80,188],"follow1":[1847,454,182,233,68,232],"follow2":[0,689,149,233,60,232],"follow3":[151,689,164,239,47,232],"follow4":[317,689,123,237,52,234],"recov1":[442,689,108,248,50,246],"recov2":[552,689,106,238,47,236],"recov3":[660,689,104,240,45,238],"recov4":[766,689,108,240,49,238]};
 const VX = {"sphere":[0,0,174,183],"ring":[176,0,155,183],"swirl":[333,0,155,183],"comet":[490,0,228,140],"star":[720,0,155,183],"spark":[877,0,132,183],"smoke":[1011,0,198,183],"halo":[1211,0,195,101],"blast":[1408,0,217,208],"tail":[1627,0,170,208]};
 const SP2 = {"idle1":[0,0,175,258,75,256],"idle2":[177,0,167,258,67,256],"idle3":[346,0,169,258,71,256],"idle4":[517,0,167,258,68,256],"dash1":[686,0,169,255,67,245],"dash2":[857,0,211,228,109,220],"dash3":[1070,0,213,198,107,196],"dash4":[1285,0,213,196,112,194],"dash5":[1500,0,213,201,101,200],"dash6":[1715,0,215,194,107,194],"dash7":[0,260,222,194,107,196],"dash8":[224,260,236,203,114,205],"combo1":[462,260,217,194,116,192],"combo2":[681,260,249,184,116,182],"combo3":[932,260,241,247,109,245],"combo4":[1175,260,228,224,104,222],"combo5":[1405,260,255,247,115,245],"combo6":[1662,260,255,232,104,230],"combo7":[0,509,255,179,127,177],"combo8":[257,509,256,182,113,180],"combo9":[515,509,264,209,148,207],"combo10":[781,509,268,245,128,245],"combo11":[1051,509,258,247,124,245],"combo12":[1311,509,255,232,108,230],"form1":[1568,509,173,209,86,206],"form2":[1743,509,194,200,90,195],"form3":[0,758,205,255,102,250],"form4":[207,758,205,217,100,214],"form5":[414,758,205,222,98,221],"form6":[621,758,203,238,102,237],"form7":[826,758,203,249,98,250],"form8":[1031,758,192,251,98,250],"rel1":[1225,758,232,247,102,243],"rel2":[1459,758,232,179,105,177],"rel3":[1693,758,239,200,104,198],"rel4":[0,1015,222,234,115,236],"follow1":[224,1015,200,215,92,214],"follow2":[426,1015,200,230,96,227],"follow3":[628,1015,198,226,97,225],"follow4":[828,1015,144,215,85,212],"recov1":[974,1015,158,220,76,218],"recov2":[1134,1015,141,226,72,224],"recov3":[1277,1015,142,243,62,241],"recov4":[1421,1015,158,253,72,251]};
@@ -1941,15 +1955,18 @@ const QUESTIONS = [
 const QORDER = (() => { const a = QUESTIONS.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
 // Clinical Dungeon: swap the built-in cardiology set for questions from the app's bank
 // once they arrive (the built-in set stays as the fallback if the server is unreachable)
-(function loadBank() {
+// the system solo games draw from: the link's (boss levels) or this player's last choice
+let SOLO_SYS = new URLSearchParams(location.search).get('system') || (window.CD_NET && window.CD_NET.system) || '';
+let BANK_REQ = 0;
+function loadBank(mode) {
   if (new URLSearchParams(location.search).get('room')) return; // online: the room's deck is used
+  const req = ++BANK_REQ;
   try {
-    const mode = new URLSearchParams(location.search).get('system') || '';
     fetch((window.CD_SERVER || '') + '/api/clinical-dungeon/questions' + (mode ? '?system=' + encodeURIComponent(mode) : ''))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         const qs = ((d && d.questions) || []).filter((x) => x && x.q && Array.isArray(x.o) && x.o.length >= 2 && x.o.length <= 5 && x.a >= 0 && x.a < x.o.length && DIFF[x.d]);
-        if (qs.length < 10) return;
+        if (qs.length < 10 || req !== BANK_REQ) return;
         QUESTIONS.splice(0, QUESTIONS.length, ...qs);
         const a = QUESTIONS.map((_, i) => i);
         for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -1957,7 +1974,8 @@ const QORDER = (() => { const a = QUESTIONS.map((_, i) => i); for (let i = a.len
       })
       .catch(() => {});
   } catch (e) { /* keep the built-in set */ }
-})();
+}
+loadBank(SOLO_SYS);
 
 // harder questions pay more mana; stronger moves cost more
 const DIFF = {
@@ -2229,6 +2247,10 @@ class Component extends DCLogic {
       if (Object.keys(out).length && (key !== this.hpKey || now - (this.hpFull || 0) > 3000)) { this.hpKey = key; this.hpFull = now; this.netSend({ type: 'hp', hp: out }); }
     }
   }
+  sfxVol() {
+    try { const v = localStorage.getItem('cdSfx'); if (v != null && v !== '' && !isNaN(v)) return Math.max(0, Math.min(1, Number(v) / 100)); } catch (e) {}
+    return this.props.volume ?? 0.15;
+  }
   // single player: put the player on the chosen character
   soloSeat() {
     const k = CHARS[this.state.pick] ? this.state.pick : 'kael', sel = CHARS[k].rig;
@@ -2272,7 +2294,7 @@ class Component extends DCLogic {
       };
     });
     return {
-      ...base, kick: (r.name || 'ROOM') + ' · ' + r.mode + ' · ROOM ' + r.code,
+      ...base, kick: (r.name || 'ROOM') + ' · ' + r.mode + ' · ' + (window.CD_SYS ? window.CD_SYS(r.system).short : 'ALL') + ' · ROOM ' + r.code,
       timer: r.phase === 'select' ? `LOCKS IN ${left}s` : 'STARTING…',
       t1: [0, 1].filter(act).map(row), t2: [2, 3].filter(act).map(row),
       t1Name: my < 2 ? 'TEAM 1 (YOURS)' : 'TEAM 1', t2Name: my >= 2 ? 'TEAM 2 (YOURS)' : 'TEAM 2',
@@ -2334,7 +2356,7 @@ class Component extends DCLogic {
       }
       const S = snap(st, now, sp);
       const snd = st.sound && dtR > 0;
-      if (snd) setVol(this.props.volume ?? 0.6);
+      if (snd) setVol(this.sfxVol());
 
       // timeline sound cues
       if (snd) {
@@ -2781,6 +2803,9 @@ class Component extends DCLogic {
       againLabel: ROOM ? 'Back to room' : 'Play again', lobbyLabel: ROOM ? 'Leave room' : 'Return to lobby',
       startGame: () => { ac(); const t2 = performance.now(); if (this.state.sound) sfx('charge', 0.6); this.setState({ ...this.fresh(t2), ...this.soloSeat() }); },
       toDungeon: () => { ac(); window.CD_GO('index.html'); },
+      sysChipsOn: !BOSS && !!window.CD_SYSTEMS,
+      sysChips: (window.CD_SYSTEMS || []).map((x) => ({ icon: x.icon, name: x.short, on: x.id === (st.soloSys != null ? st.soloSys : SOLO_SYS) ? 'true' : 'false',
+        pick: () => { ac(); if (this.state.sound) sfx('blip'); SOLO_SYS = x.id; if (window.CD_NET) window.CD_NET.setSystem(x.id); loadBank(x.id); this.setState({ soloSys: x.id }); } })),
       toLobby: () => {
         ac();
         if (ROOM) { const N = this.netN(); if (N) N.send('cd:leave'); window.CD_GO('index.html'); return; }

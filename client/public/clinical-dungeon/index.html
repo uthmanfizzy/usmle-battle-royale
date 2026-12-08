@@ -8,7 +8,7 @@
 <script src="./vendor/react-dom.js"></script>
 <script src="./cd.js?v=2"></script>
 <script src="./vendor/socket.io.min.js?v=483"></script>
-<script src="./cdnet.js?v=1"></script>
+<script src="./cdnet.js?v=2"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -56,6 +56,14 @@ a{color:#2ee6ff}a:hover{color:#ff4fe0}
 .hb:focus-visible,.cb:focus-visible,.qp:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .qp{border:3px solid #7ff7ff;border-radius:14px;background:linear-gradient(#0f3a7a,#1a0c55);color:#fff;cursor:pointer;text-shadow:0 0 10px #2ee6ff;box-shadow:0 0 26px rgba(46,230,255,.75),inset 0 0 18px rgba(46,230,255,.35);animation:pinkpulse 2.2s ease-in-out infinite;transition:filter .15s}
 .qp:hover{filter:brightness(1.25)}.qp:active{filter:brightness(1.5)}
+.sysb{border:3px solid #ff8ef0;border-radius:14px;background:linear-gradient(#3a0f6e,#1a0c55);color:#fff;cursor:pointer;text-align:left;padding:0 18px;box-shadow:0 0 20px rgba(255,61,240,.55),inset 0 0 14px rgba(255,61,240,.3);transition:filter .15s}
+.sysb:hover{filter:brightness(1.25)}.sysb:focus-visible,.sysi:focus-visible{outline:3px solid #fff;outline-offset:3px}.sysb:disabled{cursor:default;filter:saturate(.4) brightness(.85)}
+.sysk{display:block;font:600 13px 'Exo 2',sans-serif;letter-spacing:3px;color:#ffc6f6}
+.sysv{display:block;font:italic 800 26px 'Exo 2',sans-serif;letter-spacing:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sysgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sysi{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px;border:2px solid #4a3d9e;border-radius:8px;background:#120a3a;color:#fff;font:700 18px 'Exo 2',sans-serif;text-align:left;cursor:pointer}
+.sysi:hover{border-color:#2ee6ff}.sysi[aria-pressed="true"]{border-color:#ff5ae6;background:#3a0c55;box-shadow:0 0 14px rgba(255,90,230,.6)}
+.sysi small{display:block;font:700 11px 'Exo 2',sans-serif;letter-spacing:2px;color:#7ff7ff}
 input[type=range]{accent-color:#ff4fe0;width:100%}
 </style>
 </helmet>
@@ -380,7 +388,10 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 <!-- quick play: a seat in any open room -->
 <button class="qp" onClick="{{quickPlay}}" onMouseEnter="{{hover}}" style="position: absolute; left: 590px; top: 170px; width: 420px; height: 84px">
 <span style="display: block; font: italic 800 38px 'Exo 2', sans-serif; letter-spacing: 3px">⚡ {{qpLabel}}</span>
-<span style="display: block; font: 600 15px 'Exo 2', sans-serif; letter-spacing: 2px; color: #bff8ff">JOIN ANY OPEN ROOM</span>
+<span style="display: block; font: 600 15px 'Exo 2', sans-serif; letter-spacing: 2px; color: #bff8ff">{{qpSub}}</span>
+</button>
+<button class="sysb" onClick="{{openSystems}}" onMouseEnter="{{hover}}" aria-label="Choose the system for questions: {{sysName}}" style="position: absolute; left: 1030px; top: 178px; width: 300px; height: 68px">
+<span class="sysk">QUESTIONS FROM</span><span class="sysv">{{sysIcon}} {{sysShort}} ▾</span>
 </button>
 <div style="position: absolute; left: 92px; top: 849px; width: 244px; height: 28px; background: #0b0626; display: flex; align-items: center; font: 600 17px 'Exo 2', sans-serif; letter-spacing: 1px; color: #fff; pointer-events: none">{{onlineLabel}}</div>
 
@@ -454,6 +465,13 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 <sc-if value="{{cgPwLocked}}" hint-placeholder-val="{{ true }}">
 <div style="position: absolute; left: 126px; top: 580px; width: 340px; height: 44px; background: rgba(7,4,25,.62); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; box-sizing: border-box; font: 600 13px 'Exo 2', sans-serif; letter-spacing: 1px; color: #b7afe8">TURN ON PRIVATE ROOM</div>
 </sc-if>
+</sc-if>
+
+<!-- the system this room's questions come from -->
+<sc-if value="{{cgCreateTab}}" hint-placeholder-val="{{ true }}">
+<button class="sysb" onClick="{{openSystems}}" onMouseEnter="{{hover}}" disabled="{{sysLocked}}" aria-label="Choose the system for this room's questions: {{sysName}}" style="position: absolute; left: 118px; top: 652px; width: 356px; height: 66px">
+<span class="sysk">{{sysKicker}}</span><span class="sysv">{{sysIcon}} {{sysShort}}{{sysCaret}}</span>
+</button>
 </sc-if>
 
 <!-- left: join form -->
@@ -602,6 +620,15 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 </div>
 </sc-for>
 </sc-if>
+<sc-if value="{{panelSystems}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 26px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff; line-height: 1.4">CHOOSE A SYSTEM</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.4; color: #d9d4ff">{{sysHelp}}</p>
+<div class="sysgrid" role="group" aria-label="Systems">
+<sc-for list="{{sysRows}}" as="r" hint-placeholder-count="16">
+<button type="button" class="sysi" aria-pressed="{{r.on}}" onClick="{{r.pick}}" onMouseEnter="{{hover}}"><span aria-hidden="true" style="font-size: 24px">{{r.icon}}</span><span>{{r.name}}<small>{{r.tag}}</small></span></button>
+</sc-for>
+</div>
+</sc-if>
 <sc-if value="{{panelOnline}}" hint-placeholder-val="{{ false }}">
 <p style="margin: 0; font: 700 22px 'Pixelify Sans', sans-serif; letter-spacing: 2px; color: #ff9ff0">{{matchTag}}</p>
 <h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff; line-height: 1.4">{{mmTitle}}</h2>
@@ -626,7 +653,7 @@ const BOSS_SYS = { ENDOCRINOLOGY: 'endo', CARDIOLOGY: 'cardio', PULMONOLOGY: 'pu
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { screen: 'title', cgTab: 'create', cgName: 'My Room', cgMode: '2v2', cgPriv: false, cgPw: '', cgShowPw: false, room: null, online: false, mm: null, cgNote: '', cgNoteAt: 0, cgJoinPw: '', cgJoinNeedPw: false, cgJoining: false, infoRows: [], myName: (window.CD_NET && window.CD_NET.name) || '', cgDraft: '', cgJoin: '', cgJoinErr: '', cgCopied: false, tab: 'ranked', modeIdx: 1, infoTitle: '', infoBody: '', bossName: '', levelTag: '', levelName: '', started: false, muted: false, panel: null, musicVol: 5, sfxVol: 70 };
+    this.state = { screen: 'title', cgTab: 'create', cgName: 'My Room', cgMode: '2v2', cgPriv: false, cgPw: '', cgShowPw: false, room: null, online: false, mm: null, cgNote: '', cgNoteAt: 0, cgJoinPw: '', cgJoinNeedPw: false, cgJoining: false, infoRows: [], myName: (window.CD_NET && window.CD_NET.name) || '', cgDraft: '', cgJoin: '', cgJoinErr: '', cgCopied: false, tab: 'ranked', modeIdx: 1, infoTitle: '', infoBody: '', bossName: '', levelTag: '', levelName: '', started: false, muted: false, panel: null, musicVol: this.savedVol('cdMusic', 5), sfxVol: this.savedVol('cdSfx', 15), sys: (window.CD_NET && window.CD_NET.system) || '' };
     let seed = 7;
     const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     const cols = ['#4ff6ff', '#ff5ae6', '#ffffff', '#b9a8ff'];
@@ -724,7 +751,7 @@ class Component extends DCLogic {
     if (N.room && N.mySlot(N.room) >= 0) { this.onRoom(N.room); return; }
     if (st.cgTab !== 'create' || st.screen !== 'custom') return;
     this.making = true;
-    N.emit('cd:create', { name: st.cgName, mode: st.cgMode, priv: st.cgPriv, pw: st.cgPw }).then((r) => {
+    N.emit('cd:create', { name: st.cgName, mode: st.cgMode, priv: st.cgPriv, pw: st.cgPw, system: st.sys }).then((r) => {
       this.making = false;
       if (r.ok) { this.log('You opened room ' + r.room.code + '.'); this.onRoom(r.room); }
       else this.setState({ cgNote: r.error || 'Could not open a room.', cgNoteAt: Date.now() });
@@ -754,7 +781,7 @@ class Component extends DCLogic {
     if (this.state.qpBusy) return;
     this.sfx('play');
     this.setState({ qpBusy: true, started: true });
-    N.emit('cd:quick', { mode: ['1v1', '2v2'][this.state.modeIdx] }).then((r) => {
+    N.emit('cd:quick', { mode: ['1v1', '2v2'][this.state.modeIdx], system: this.state.sys }).then((r) => {
       this.setState({ qpBusy: false });
       if (!r.ok) { this.sfx('back'); this.setState({ screen: 'custom', cgTab: 'join', panel: null, cgJoinErr: r.error || 'Quick play is unavailable right now.' }); return; }
       this.log(r.created ? 'Quick play: you opened room ' + r.room.code + '.' : 'Quick play: you joined ' + r.room.name + ' (' + r.room.code + ').');
@@ -762,6 +789,32 @@ class Component extends DCLogic {
         cgNote: r.created ? 'No open rooms right now, so this one is yours: others who press Quick Play land here.' : 'Quick play found you a seat. Say hi!', cgNoteAt: Date.now() });
       this.onRoom(r.room);
     });
+  }
+  savedVol(k, d) {
+    try { const v = localStorage.getItem(k); return v != null && v !== '' && !isNaN(v) ? Math.max(0, Math.min(100, Number(v))) : d; } catch (e) { return d; }
+  }
+  // the system a game draws questions from: a room's own setting, else this player's choice
+  curSys() {
+    const N = this.net(), room = this.state.room;
+    return room && N && N.mySlot(room) >= 0 ? room.system || '' : this.state.sys;
+  }
+  pickSys(id) {
+    const N = this.net(), room = this.state.room, S = window.CD_SYS(id);
+    this.sfx('click');
+    if (N) N.setSystem(S.id);
+    this.setState({ sys: S.id, panel: null });
+    if (room && N && N.mySlot(room) >= 0 && room.host === N.pid && room.phase === 'lobby') N.send('cd:update', { system: S.id, systemName: S.name });
+  }
+  sysVals(st) {
+    const N = this.net(), room = st.room, inRoom = !!(room && N && N.mySlot(room) >= 0);
+    const cur = window.CD_SYS(this.curSys()), locked = inRoom && room.host !== N.pid;
+    return {
+      sysName: cur.name, sysShort: cur.short, sysIcon: cur.icon, sysLocked: locked, sysCaret: locked ? '' : ' ▾',
+      sysKicker: locked ? 'QUESTIONS FROM · SET BY HOST' : inRoom ? 'ROOM QUESTIONS FROM' : 'QUESTIONS FROM',
+      sysHelp: inRoom ? 'Every question in this room’s matches comes from the system you pick.' : 'Quick Play, Find Match and new rooms use questions from this system. Quick Play only joins rooms on the same system (All systems joins any).',
+      openSystems: () => { if (locked) { this.sfx('back'); return; } this.open('systems'); },
+      sysRows: window.CD_SYSTEMS.map((x) => ({ icon: x.icon, name: x.name, tag: x.tag || (x.id ? '' : 'MIXED'), on: x.id === cur.id ? 'true' : 'false', pick: () => this.pickSys(x.id) }))
+    };
   }
   countOnline() {
     const N = this.net();
@@ -906,17 +959,17 @@ class Component extends DCLogic {
       tabX: cur.x - 2, tabW: cur.w + 4, rankedOff: st.tab !== 'ranked',
       modeLabel: mode, modeChanged: st.modeIdx !== 1,
       modePrev: () => step(-1), modeNext: () => step(1),
-      matchTag: (mm ? mm.queue : st.tab).toUpperCase() + ' · ' + (mm ? mm.mode : mode),
+      matchTag: (mm ? mm.queue : st.tab).toUpperCase() + ' · ' + (mm ? mm.mode : mode) + ' · ' + window.CD_SYS(st.sys).short,
       mmTitle: mm && mm.found ? 'MATCH FOUND!' : 'FINDING A MATCH',
       mmText: !mm ? '' : mm.found ? 'Heading to character select…' : mm.err ? mm.err
         : secs < 20 ? 'Searching for players… ' + clock : 'Still searching (' + clock + '). Nobody else is queuing right now: keep waiting, or play against bots.',
       mmBotsOn: !!mm && !mm.found && (!!mm.err || secs >= 20),
-      mmBots: () => { const m = this.state.mm; if (N) N.send('cd:unqueue'); this.setState({ mm: { ...m, found: true } }); this.sfx('play'); this.toArena({ mode: m.mode, queue: m.queue }); },
+      mmBots: () => { const m = this.state.mm; if (N) N.send('cd:unqueue'); this.setState({ mm: { ...m, found: true } }); this.sfx('play'); this.toArena({ mode: m.mode, queue: m.queue, system: this.state.sys }); },
       findMatch: () => {
         const m = { mode, queue: st.tab, since: Date.now() };
         this.open('online', 'play'); this.setState({ mm: m });
         if (!N || !N.connected) { this.setState({ mm: { ...m, err: 'Can’t reach the game server, so online matchmaking is off. You can still play against bots.' } }); return; }
-        N.emit('cd:queue', { mode, queue: st.tab }).then((r) => { if (!r.ok && this.state.mm === m) this.setState({ mm: { ...m, err: r.error || 'Matchmaking is unavailable right now.' } }); });
+        N.emit('cd:queue', { mode, queue: st.tab, system: st.sys }).then((r) => { if (!r.ok && this.state.mm === m) this.setState({ mm: { ...m, err: r.error || 'Matchmaking is unavailable right now.' } }); });
       },
       openNotifs: () => {
         let a = [];
@@ -927,7 +980,9 @@ class Component extends DCLogic {
       },
       openFriends: showRooms,
       quickPlay: () => this.quickPlay(),
+      ...this.sysVals(st),
       qpLabel: st.qpBusy ? 'FINDING…' : 'QUICK PLAY',
+      qpSub: this.curSys() ? 'JOIN ANY OPEN ' + window.CD_SYS(this.curSys()).short + ' ROOM' : 'JOIN ANY OPEN ROOM',
       onlineLabel: st.onlineN == null ? 'CONNECTING…' : st.onlineN + (st.onlineN === 1 ? ' PLAYER ONLINE' : ' PLAYERS ONLINE'),
       petals: this.petals, infoTitle: st.infoTitle, infoBody: st.infoBody, infoRows: st.infoRows || []
     };
@@ -1047,7 +1102,7 @@ class Component extends DCLogic {
       showHint: !st.started,
       soundOff: st.muted, soundLabel: st.muted ? 'Turn sound on' : 'Mute sound',
       musicVol: st.musicVol, sfxVol: st.sfxVol,
-      showPanel: !!p, panelSettings: p === 'settings', panelBoard: p === 'board', panelHow: p === 'how', panelBoss: p === 'boss', panelOnline: p === 'online', onTitle: st.screen === 'title', onMode: st.screen === 'mode', onBoss: st.screen === 'boss', onCustom: st.screen === 'custom', onOnline: st.screen === 'online', panelInfo: p === 'info', onPulmo: st.screen === 'pulmo', panelLevel: p === 'level', panelQuit: p === 'quit',
+      showPanel: !!p, panelSettings: p === 'settings', panelBoard: p === 'board', panelHow: p === 'how', panelBoss: p === 'boss', panelOnline: p === 'online', panelSystems: p === 'systems', onTitle: st.screen === 'title', onMode: st.screen === 'mode', onBoss: st.screen === 'boss', onCustom: st.screen === 'custom', onOnline: st.screen === 'online', panelInfo: p === 'info', onPulmo: st.screen === 'pulmo', panelLevel: p === 'level', panelQuit: p === 'quit',
       menu: [
         { label: 'Leaderboard', y: 574, open: () => this.open('board') },
         { label: 'How to play', y: 656, open: () => this.open('how') },
@@ -1100,8 +1155,8 @@ class Component extends DCLogic {
         this.setBus(this.master, muted ? 0 : 1);
         this.setState({ muted, started: true });
       },
-      setMusic: (e) => { const v = Number(e.target.value); this.setBus(this.music, v / 100 * 0.7); this.setState({ musicVol: v }); },
-      setSfx: (e) => { const v = Number(e.target.value); this.setBus(this.sfxBus, v / 100); this.setState({ sfxVol: v }); this.sfx('hover'); }
+      setMusic: (e) => { const v = Number(e.target.value); this.setBus(this.music, v / 100 * 0.7); this.setState({ musicVol: v }); try { localStorage.setItem('cdMusic', v); } catch (x) {} },
+      setSfx: (e) => { const v = Number(e.target.value); this.setBus(this.sfxBus, v / 100); this.setState({ sfxVol: v }); this.sfx('hover'); try { localStorage.setItem('cdSfx', v); } catch (x) {} }
     };
   }
 }
