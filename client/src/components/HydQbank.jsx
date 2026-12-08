@@ -298,7 +298,7 @@ export const BANKS = {
       { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
       { id: 'cardio', name: 'Cardiology', icon: '🫀', open: true },
       { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', open: true },
-      { id: 'micro', name: 'Microbiology', icon: '🦠', open: false }, // no cases yet
+      { id: 'micro', name: 'Microbiology', icon: '🦠', open: true },
     ],
     data: {
       nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
