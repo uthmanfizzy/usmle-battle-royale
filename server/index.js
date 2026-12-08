@@ -7376,6 +7376,39 @@ app.get('/api/questions', async (req, res) => {
   res.json({ questions: shuffle(pool.length >= 5 ? pool : questionBank), empty: false });
 });
 
+// ── Clinical Dungeon ────────────────────────────────────────────────────────────
+// The arena (client/public/clinical-dungeon/arena) is a static page with its
+// own battle engine. It asks here for a deck in its own compact shape:
+// { d: easy|medium|hard, q, o: [options], a: index of the answer, why }.
+// Only plain text questions: the arena has no room for pictures or audio.
+app.get('/api/clinical-dungeon/questions', (req, res) => {
+  const system = String(req.query.system || '').toLowerCase();
+  const n = Math.min(120, Math.max(10, parseInt(req.query.n, 10) || 80));
+  const plain = (t) => String(t || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const brief = (t) => {
+    const s = plain(t);
+    if (s.length <= 420) return s;
+    const cut = s.slice(0, 420), dot = cut.lastIndexOf('. ');
+    return (dot > 200 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…');
+  };
+  const deck = [];
+  for (const q of questionBank) {
+    if ((q.question_type || 'mcq') !== 'mcq' || q.buzz_type) continue;
+    if (q.image_url || q.stem_images || q.option_images || q.stem_audio_url) continue;
+    if (system && String(q.subject || '').toLowerCase() !== system) continue;
+    const o = Array.isArray(q.options) ? q.options.map(plain) : [];
+    if (o.length < 4 || o.length > 5 || o.some((x) => !x)) continue;
+    const c = String(q.correct || '').trim();
+    let a = /^[A-E]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : o.indexOf(plain(c));
+    if (!(a >= 0 && a < o.length)) continue;
+    const text = plain(q.question);
+    if (text.length < 12) continue;
+    const d = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
+    deck.push({ id: q.id, d, q: text, o, a, why: brief(q.explanation) });
+  }
+  res.json({ questions: shuffle(deck).slice(0, n) });
+});
+
 // ── Explanation Highlights (stage 1: per-user / private) ────────────────────────
 // Highlights anchor to VISIBLE-TEXT character offsets (see client
 // explanationHighlights.js). Stage 2 will add scope='official' (admin/developer

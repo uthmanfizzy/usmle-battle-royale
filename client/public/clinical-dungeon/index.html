@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clinical Dungeon — Title Screen</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./cd.js?v=1"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Pixelify+Sans:wght@500;700&amp;family=Exo+2:ital,wght@0,500;0,600;0,700;1,500;1,700;1,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05030f}
+a{color:#2ee6ff}a:hover{color:#ff4fe0}
+.bg{background-image:url(./assets/be9f365a7cba165ba62b15b422768bfb.webp);background-size:1600px 900px;background-repeat:no-repeat}
+.bg2{background-image:url(./assets/89857c4603e28a25765f19ea33a5bb86.webp);background-size:1600px 900px;background-repeat:no-repeat}
+@keyframes fadein{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.hc{border:0;padding:0;background:transparent;cursor:pointer;transition:background .2s}.hc:hover{background:rgba(255,255,255,.07)}
+.bg3{background-image:url(./assets/3cc135cf676e5567c798140f3b74f858.webp);background-size:1600px 900px;background-repeat:no-repeat}
+@keyframes iconfloat{0%,100%{transform:translateY(0) scale(1.02)}50%{transform:translateY(-5px) scale(1.07)}}
+.bg4{background-image:url(./assets/d5b054fa18c710f20fdc056ab8788673.webp);background-size:1600px 900px;background-repeat:no-repeat}
+@keyframes breathe2{0%,100%{transform:scale(1)}45%{transform:scale(1.06,1.08)}}
+.vsweep{-webkit-mask-image:linear-gradient(transparent 0,transparent 40%,#000 47%,#000 53%,transparent 60%,transparent 100%);mask-image:linear-gradient(transparent 0,transparent 40%,#000 47%,#000 53%,transparent 60%,transparent 100%);-webkit-mask-size:100% 300%;mask-size:100% 300%;animation:vmsk 1.6s linear infinite}
+@keyframes vmsk{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.bg5{background-image:url(./assets/e5abb0e6abe5fbb7b90d73eb7d4e056a.webp);background-size:1600px 900px;background-repeat:no-repeat}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes petal{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(-260px,300px) rotate(540deg);opacity:0}}
+.bg6{background-image:url(./assets/97c61de5354cdb5ade104308365e7f99.webp);background-size:1600px 900px;background-repeat:no-repeat}
+.cgi{border:0;outline:0;background:transparent;color:#fff;font-family:'Exo 2',sans-serif;box-sizing:border-box}.cgi::placeholder{color:#8d85c9}.cgi:focus{box-shadow:0 0 0 2px #ff5ae6}.cgi:disabled{opacity:.5}
+.soft{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.sweep{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 48%,#000 52%,transparent 60%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 48%,#000 52%,transparent 60%,transparent 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:msk 2.5s linear infinite}
+@keyframes msk{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes beat{0%,50%,100%{transform:scale(1)}8%{transform:scale(1.1)}16%{transform:scale(1.01)}24%{transform:scale(1.06)}36%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-170px);opacity:0}}
+@keyframes floatp{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translateY(-140px);opacity:0}}
+@keyframes flick{0%,88%,100%{opacity:0}89%{opacity:.85}91%{opacity:0}94%{opacity:.6}96%{opacity:0}}
+@keyframes glitch{0%,86%,100%{opacity:0;transform:none}87%{opacity:1;transform:translate(-9px,2px) skewX(-6deg);filter:hue-rotate(70deg)}89%{opacity:1;transform:translate(7px,-2px);filter:hue-rotate(-50deg)}91%{opacity:0;transform:none}}
+@keyframes fog{0%,100%{transform:translateX(0)}50%{transform:translateX(90px)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes blink{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes drip{0%{transform:translateY(0);opacity:0}10%,80%{opacity:1}100%{transform:translateY(38px);opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-200}}
+@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(1000px)}}
+@keyframes pinkpulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes load{from{width:0}to{width:100%}}
+.hb{border:0;padding:0;background:transparent;cursor:pointer;transition:background .15s}
+.hb:hover{background:rgba(150,240,255,.16)}.hb:active{background:rgba(255,255,255,.3)}
+.hb:focus-visible,.cb:focus-visible{outline:3px solid #fff;outline-offset:4px}
+input[type=range]{accent-color:#ff4fe0;width:100%}
+</style>
+</helmet>
+<div onPointerDown="{{unlock}}" style="position: relative; width: 1600px; height: 900px; overflow: hidden; background: #07051a; font-family: 'Pixelify Sans', sans-serif; color: #fff; user-select: none">
+<!-- ===== TITLE SCREEN ===== -->
+<sc-if value="{{onTitle}}" hint-placeholder-val="{{ true }}">
+<div class="bg" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .4s ease-out">
+
+<!-- neon strips flicker (dimmed copies) -->
+<div class="bg" style="position: absolute; left: 478px; top: 14px; width: 34px; height: 130px; background-position: -478px -14px; filter: brightness(.35); animation: flick 5s infinite"></div>
+<div class="bg" style="position: absolute; left: 1092px; top: 14px; width: 34px; height: 130px; background-position: -1092px -14px; filter: brightness(.35); animation: flick 7s 1.6s infinite"></div>
+
+<!-- top rings -->
+<svg aria-hidden="true" width="600" height="220" viewBox="0 0 600 220" style="position: absolute; left: 500px; top: 0; mix-blend-mode: screen">
+<ellipse cx="300" cy="58" rx="212" ry="38" fill="none" stroke="#7ff7ff" stroke-width="3" stroke-dasharray="50 30 8 30" opacity=".8" style="animation: dash 6s linear infinite"></ellipse>
+<ellipse cx="300" cy="162" rx="196" ry="26" fill="none" stroke="#7ff7ff" stroke-width="2" stroke-dasharray="30 20" opacity=".6" style="animation: dash 4s linear infinite reverse"></ellipse>
+</svg>
+
+<!-- heart beat -->
+<div style="position: absolute; left: 700px; top: 10px; width: 210px; height: 200px; border-radius: 50%; background: radial-gradient(#ff3df0 0, rgba(255,61,240,0) 65%); mix-blend-mode: screen; animation: pinkpulse 1.25s ease-out infinite"></div>
+<div class="bg soft" style="position: absolute; left: 715px; top: 12px; width: 180px; height: 192px; background-position: -715px -12px; transform-origin: 50% 55%; animation: beat 1.25s ease-out infinite"></div>
+
+<!-- ECG pulses -->
+<div class="bg sweep" style="position: absolute; left: 270px; top: 180px; width: 260px; height: 145px; background-position: -270px -180px; filter: brightness(2.2) saturate(1.3)"></div>
+<div class="bg sweep" style="position: absolute; left: 1070px; top: 180px; width: 260px; height: 145px; background-position: -1070px -180px; filter: brightness(2.2) saturate(1.3); animation-delay: -1.25s"></div>
+<div class="bg sweep" style="position: absolute; left: 1240px; top: 440px; width: 185px; height: 130px; background-position: -1240px -440px; filter: brightness(2.4)"></div>
+
+<!-- title glitch -->
+<div class="bg" style="position: absolute; left: 470px; top: 180px; width: 700px; height: 215px; background-position: -470px -180px; animation: glitch 6s infinite"></div>
+<div class="bg" style="position: absolute; left: 470px; top: 180px; width: 700px; height: 215px; background-position: -470px -180px; filter: brightness(1.5); animation: glow 3s ease-in-out infinite; opacity: .4"></div>
+
+<!-- stasis pods -->
+<sc-for list="{{pods}}" as="pod" hint-placeholder-count="2">
+<div style="position: absolute; left: {{pod.x}}px; top: {{pod.y}}px; width: {{pod.w}}px; height: {{pod.h}}px; overflow: hidden">
+<div class="bg" style="position: absolute; inset: 0; background-position: -{{pod.x}}px -{{pod.y}}px; filter: brightness(1.35); animation: glow 3.5s {{pod.delay}}s ease-in-out infinite"></div>
+<sc-for list="{{pod.bubbles}}" as="b" hint-placeholder-count="5"><div style="position: absolute; left: {{b.x}}%; bottom: 0; width: {{b.s}}px; height: {{b.s}}px; border: 2px solid rgba(255,255,255,.85); box-sizing: border-box; animation: rise {{b.d}}s {{b.delay}}s linear infinite"></div></sc-for>
+</div>
+</sc-for>
+
+<!-- doctor breathing -->
+<div class="bg" style="position: absolute; left: 0; top: 380px; width: 500px; height: 520px; background-position: 0 -380px; transform-origin: 220px 520px; animation: breathe 3.6s ease-in-out infinite; -webkit-mask-image: radial-gradient(ellipse 52% 60% at 42% 62%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 52% 60% at 42% 62%, #000 72%, transparent 100%)"></div>
+
+<!-- drone hover -->
+<div class="bg soft" style="position: absolute; left: 1318px; top: 232px; width: 170px; height: 136px; background-position: -1318px -232px; animation: bob 3s ease-in-out infinite"></div>
+<div style="position: absolute; left: 1358px; top: 293px; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(#bffcff 0, #2ee6ff 35%, rgba(46,230,255,0) 70%); mix-blend-mode: screen; animation: glow 1.6s infinite, bob 3s ease-in-out infinite"></div>
+
+<!-- IV drip -->
+<div style="position: absolute; left: 1490px; top: 514px; width: 5px; height: 7px; border-radius: 2px; background: #ffb3f4; box-shadow: 0 0 6px #ff4fe0; animation: drip 1.25s linear infinite"></div>
+
+<!-- arrows by PLAY -->
+<div class="bg" style="position: absolute; left: 522px; top: 498px; width: 66px; height: 48px; background-position: -522px -498px; filter: brightness(2); animation: blink 1s ease-in-out infinite"></div>
+<div class="bg" style="position: absolute; left: 1012px; top: 498px; width: 66px; height: 48px; background-position: -1012px -498px; filter: brightness(2); animation: blink 1s ease-in-out infinite"></div>
+<div style="position: absolute; left: 604px; top: 482px; width: 392px; height: 72px; border-radius: 10px; box-shadow: 0 0 26px 6px #ff3df0; animation: pinkpulse 2.5s ease-in-out infinite"></div>
+
+<!-- floor portal -->
+<svg aria-hidden="true" width="700" height="110" viewBox="0 0 700 110" style="position: absolute; left: 450px; top: 776px; mix-blend-mode: screen">
+<ellipse cx="350" cy="55" rx="290" ry="36" fill="none" stroke="#7ff7ff" stroke-width="3" stroke-dasharray="80 30 10 30" style="animation: dash 5s linear infinite"></ellipse>
+<ellipse cx="350" cy="55" rx="200" ry="22" fill="none" stroke="#2ee6ff" stroke-width="2" stroke-dasharray="20 12" style="animation: dash 3s linear infinite reverse"></ellipse>
+</svg>
+
+<!-- particles -->
+<sc-for list="{{particles}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; background: {{p.c}}; box-shadow: 0 0 8px {{p.c}}; animation: floatp {{p.d}}s {{p.delay}}s linear infinite"></div>
+</sc-for>
+
+<!-- fog -->
+<div style="position: absolute; left: -140px; top: 740px; width: 640px; height: 240px; border-radius: 50%; background: #9a5cff; opacity: .28; filter: blur(46px); animation: fog 9s ease-in-out infinite"></div>
+<div style="position: absolute; left: 1100px; top: 760px; width: 640px; height: 240px; border-radius: 50%; background: #a05cff; opacity: .26; filter: blur(46px); animation: fog 11s 2s ease-in-out infinite reverse"></div>
+
+<!-- buttons (invisible hit areas over the artwork) -->
+<button class="hb" onClick="{{openPlay}}" onMouseEnter="{{hover}}" aria-label="Play" style="position: absolute; left: 602px; top: 480px; width: 396px; height: 76px; clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%)"></button>
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="3">
+<button class="hb" onClick="{{m.open}}" onMouseEnter="{{hover}}" aria-label="{{m.label}}" style="position: absolute; left: 604px; top: {{m.y}}px; width: 392px; height: 68px; clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0 50%)"></button>
+</sc-for>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1386px; top: 36px; width: 76px; height: 74px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)"></button>
+<button class="hb" onClick="{{toggleMute}}" onMouseEnter="{{hover}}" aria-label="{{soundLabel}}" style="position: absolute; left: 1489px; top: 36px; width: 78px; height: 74px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)"></button>
+<sc-if value="{{soundOff}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="78" height="74" viewBox="0 0 78 74" style="position: absolute; left: 1489px; top: 36px; pointer-events: none"><path d="M18 18 L60 56" stroke="#ff5ae6" stroke-width="6" stroke-linecap="round" style="filter: drop-shadow(0 0 6px #ff3df0)"></path></svg>
+</sc-if>
+
+<!-- start hint -->
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 500px; top: 862px; width: 600px; text-align: center; font: 500 18px 'Pixelify Sans', sans-serif; letter-spacing: 3px; color: #e6fdff; text-shadow: 0 0 8px #2ee6ff, 0 2px 4px #000; animation: glow 1.4s infinite; pointer-events: none">CLICK ANYWHERE TO START THE MUSIC</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<!-- ===== MODE SELECT SCREEN ===== -->
+<sc-if value="{{onMode}}" hint-placeholder-val="{{ false }}">
+<div class="bg2" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .45s ease-out">
+
+<!-- top orb -->
+<div style="position: absolute; left: 735px; top: 0; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(#ff6ff0 0, rgba(255,61,240,0) 65%); mix-blend-mode: screen; animation: pinkpulse 1.25s ease-out infinite"></div>
+<div class="bg2 soft" style="position: absolute; left: 752px; top: 16px; width: 96px; height: 96px; background-position: -752px -16px; animation: beat 1.25s ease-out infinite"></div>
+
+<!-- ECG pulses + title glitch -->
+<div class="bg2 sweep" style="position: absolute; left: 280px; top: 95px; width: 205px; height: 100px; background-position: -280px -95px; filter: brightness(2.2) saturate(1.3)"></div>
+<div class="bg2 sweep" style="position: absolute; left: 1112px; top: 95px; width: 210px; height: 100px; background-position: -1112px -95px; filter: brightness(2.2) saturate(1.3); animation-delay: -1.25s"></div>
+<div class="bg2 sweep" style="position: absolute; left: 32px; top: 318px; width: 98px; height: 115px; background-position: -32px -318px; filter: brightness(2.4)"></div>
+<div class="bg2" style="position: absolute; left: 485px; top: 92px; width: 625px; height: 96px; background-position: -485px -92px; animation: glitch 7s 1s infinite"></div>
+
+<!-- card glows -->
+<div style="position: absolute; left: 274px; top: 218px; width: 496px; height: 484px; border-radius: 14px; box-shadow: 0 0 34px 6px #ff3df0; animation: pinkpulse 2.6s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: 837px; top: 218px; width: 500px; height: 484px; border-radius: 14px; box-shadow: 0 0 34px 6px #2ee6ff; animation: pinkpulse 2.6s -1.3s ease-in-out infinite; pointer-events: none"></div>
+
+<!-- boss art: breathing + lightning flashes -->
+<div style="position: absolute; left: 290px; top: 228px; width: 466px; height: 326px; overflow: hidden">
+<div class="bg2" style="position: absolute; left: 0; top: 0; width: 466px; height: 326px; background-position: -290px -228px; transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite"></div>
+<div class="bg2" style="position: absolute; left: 0; top: 0; width: 466px; height: 326px; background-position: -290px -228px; filter: brightness(1.8) saturate(1.4); animation: flick 4.5s infinite"></div>
+</div>
+<div style="position: absolute; left: 488px; top: 278px; width: 70px; height: 44px; border-radius: 50%; background: radial-gradient(#fff 0, #ff4fe0 30%, rgba(255,79,224,0) 70%); mix-blend-mode: screen; animation: glow 2s ease-in-out infinite"></div>
+
+<!-- online art: breathing, globe shimmer, orbit, VS pulse -->
+<div style="position: absolute; left: 852px; top: 228px; width: 476px; height: 326px; overflow: hidden">
+<div class="bg2" style="position: absolute; left: 0; top: 0; width: 476px; height: 326px; background-position: -852px -228px; transform-origin: 50% 100%; animation: breathe 3.4s -1.2s ease-in-out infinite"></div>
+</div>
+<div class="bg2 sweep" style="position: absolute; left: 998px; top: 208px; width: 190px; height: 185px; background-position: -998px -208px; filter: brightness(1.8); animation-duration: 3.5s"></div>
+<svg aria-hidden="true" width="340" height="110" viewBox="0 0 340 110" style="position: absolute; left: 922px; top: 248px; mix-blend-mode: screen; pointer-events: none">
+<ellipse cx="170" cy="55" rx="155" ry="34" fill="none" stroke="#7ff7ff" stroke-width="3" stroke-dasharray="40 24 8 24" style="animation: dash 4s linear infinite"></ellipse>
+</svg>
+<div style="position: absolute; left: 1030px; top: 380px; width: 130px; height: 110px; border-radius: 50%; background: radial-gradient(#bffcff 0, rgba(46,230,255,.6) 30%, rgba(46,230,255,0) 70%); mix-blend-mode: screen; animation: pinkpulse 1.25s ease-out infinite"></div>
+<div class="bg2 soft" style="position: absolute; left: 1036px; top: 388px; width: 116px; height: 92px; background-position: -1036px -388px; animation: beat 1.25s ease-out infinite"></div>
+
+<!-- select buttons glow + chevrons -->
+<div style="position: absolute; left: 366px; top: 726px; width: 322px; height: 70px; border-radius: 10px; box-shadow: 0 0 24px 5px #ff3df0; animation: pinkpulse 2s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: 919px; top: 726px; width: 322px; height: 70px; border-radius: 10px; box-shadow: 0 0 24px 5px #2ee6ff; animation: pinkpulse 2s -1s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg2" style="position: absolute; left: 428px; top: 740px; width: 52px; height: 44px; background-position: -428px -740px; filter: brightness(2); animation: blink 1s ease-in-out infinite"></div>
+<div class="bg2" style="position: absolute; left: 980px; top: 740px; width: 52px; height: 44px; background-position: -980px -740px; filter: brightness(2); animation: blink 1s .5s ease-in-out infinite"></div>
+
+<!-- coin glint, IV drip, floor portal -->
+<div class="bg2 soft" style="position: absolute; left: 1312px; top: 37px; width: 50px; height: 50px; background-position: -1312px -37px; filter: brightness(1.9); animation: blink 2.2s ease-in-out infinite"></div>
+<div style="position: absolute; left: 1482px; top: 442px; width: 5px; height: 7px; border-radius: 2px; background: #ffb3f4; box-shadow: 0 0 6px #ff4fe0; animation: drip 1.25s linear infinite"></div>
+<svg aria-hidden="true" width="500" height="70" viewBox="0 0 500 70" style="position: absolute; left: 550px; top: 796px; mix-blend-mode: screen; pointer-events: none">
+<ellipse cx="250" cy="35" rx="210" ry="20" fill="none" stroke="#7ff7ff" stroke-width="3" stroke-dasharray="60 24 8 24" style="animation: dash 5s linear infinite"></ellipse>
+</svg>
+
+<!-- particles + fog -->
+<sc-for list="{{particles}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; background: {{p.c}}; box-shadow: 0 0 8px {{p.c}}; animation: floatp {{p.d}}s {{p.delay}}s linear infinite; pointer-events: none"></div>
+</sc-for>
+<div style="position: absolute; left: -160px; top: 730px; width: 600px; height: 240px; border-radius: 50%; background: #9a5cff; opacity: .3; filter: blur(46px); animation: fog 9s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: 1160px; top: 730px; width: 600px; height: 240px; border-radius: 50%; background: #a05cff; opacity: .28; filter: blur(46px); animation: fog 11s 2s ease-in-out infinite reverse; pointer-events: none"></div>
+
+<!-- hit areas -->
+<button class="hc" onClick="{{pickBoss}}" onMouseEnter="{{hover}}" aria-label="Fight a boss" tabindex="-1" style="position: absolute; left: 276px; top: 220px; width: 492px; height: 480px; border-radius: 12px"></button>
+<button class="hc" onClick="{{pickOnline}}" onMouseEnter="{{hover}}" aria-label="Play online" tabindex="-1" style="position: absolute; left: 839px; top: 220px; width: 496px; height: 480px; border-radius: 12px"></button>
+<button class="hb" onClick="{{pickBoss}}" onMouseEnter="{{hover}}" aria-label="Select fight a boss" style="position: absolute; left: 362px; top: 722px; width: 330px; height: 78px; clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{pickOnline}}" onMouseEnter="{{hover}}" aria-label="Select play online" style="position: absolute; left: 915px; top: 722px; width: 330px; height: 78px; clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{goBack}}" onMouseEnter="{{hover}}" aria-label="Back to title screen" style="position: absolute; left: 42px; top: 32px; width: 168px; height: 60px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1504px; top: 30px; width: 66px; height: 66px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)"></button>
+</div>
+</sc-if>
+
+<!-- ===== BOSS SELECTION SCREEN ===== -->
+<sc-if value="{{onBoss}}" hint-placeholder-val="{{ false }}">
+<div class="bg3" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .45s ease-out">
+
+<!-- top heart -->
+<div style="position: absolute; left: 730px; top: -10px; width: 140px; height: 120px; border-radius: 50%; background: radial-gradient(#ff6ff0 0, rgba(255,61,240,0) 65%); mix-blend-mode: screen; animation: pinkpulse 1.25s ease-out infinite"></div>
+<div class="bg3 soft" style="position: absolute; left: 742px; top: 0; width: 116px; height: 96px; background-position: -742px 0; transform-origin: 50% 45%; animation: beat 1.25s ease-out infinite"></div>
+
+<!-- header glitch + subtitle sweep -->
+<div class="bg3" style="position: absolute; left: 445px; top: 84px; width: 715px; height: 84px; background-position: -445px -84px; animation: glitch 7s 2s infinite"></div>
+<div class="bg3 sweep" style="position: absolute; left: 450px; top: 172px; width: 705px; height: 44px; background-position: -450px -172px; filter: brightness(1.9); animation-duration: 4s"></div>
+
+<!-- side monitors + IV drips -->
+<div class="bg3 sweep" style="position: absolute; left: 6px; top: 458px; width: 104px; height: 110px; background-position: -6px -458px; filter: brightness(2.4)"></div>
+<div class="bg3 sweep" style="position: absolute; left: 1490px; top: 470px; width: 104px; height: 100px; background-position: -1490px -470px; filter: brightness(2.4); animation-delay: -1.25s"></div>
+<div style="position: absolute; left: 42px; top: 352px; width: 5px; height: 7px; border-radius: 2px; background: #ffb3f4; box-shadow: 0 0 6px #ff4fe0; animation: drip 1.25s linear infinite"></div>
+<div style="position: absolute; left: 1531px; top: 390px; width: 5px; height: 7px; border-radius: 2px; background: #ffb3f4; box-shadow: 0 0 6px #ff4fe0; animation: drip 1.25s .6s linear infinite"></div>
+
+<!-- cards: glow, pad ring, floating icon -->
+<sc-for list="{{bosses}}" as="c" hint-placeholder-count="15">
+<div style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; width: {{c.w}}px; height: {{c.h}}px; border-radius: 12px; box-shadow: 0 0 22px 3px {{c.col}}; animation: pinkpulse 2.8s {{c.d}}s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: {{c.px}}px; top: {{c.py}}px; width: 150px; height: 30px; border-radius: 50%; background: radial-gradient(rgba(140,245,255,.9) 0, rgba(46,230,255,0) 70%); mix-blend-mode: screen; animation: glow 2s {{c.d}}s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg3 soft" style="position: absolute; left: {{c.ix}}px; top: {{c.iy}}px; width: 150px; height: 118px; background-position: -{{c.ix}}px -{{c.iy}}px; transform-origin: 50% 90%; animation: {{c.anim}} {{c.dur}}s {{c.d}}s ease-in-out infinite; pointer-events: none"></div>
+</sc-for>
+
+<!-- tip bar -->
+<div style="position: absolute; left: 428px; top: 804px; width: 750px; height: 66px; border-radius: 12px; box-shadow: 0 0 22px 3px #ff3df0; animation: pinkpulse 3s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg3" style="position: absolute; left: 468px; top: 812px; width: 52px; height: 50px; background-position: -468px -812px; filter: brightness(1.9); animation: blink 1.1s ease-in-out infinite; pointer-events: none"></div>
+
+<!-- coin glint -->
+<div class="bg3 soft" style="position: absolute; left: 1322px; top: 27px; width: 52px; height: 52px; background-position: -1322px -27px; filter: brightness(1.9); animation: blink 2.2s ease-in-out infinite"></div>
+
+<!-- particles + fog -->
+<sc-for list="{{particles}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; background: {{p.c}}; box-shadow: 0 0 8px {{p.c}}; animation: floatp {{p.d}}s {{p.delay}}s linear infinite; pointer-events: none"></div>
+</sc-for>
+<div style="position: absolute; left: -200px; top: 780px; width: 560px; height: 220px; border-radius: 50%; background: #9a5cff; opacity: .24; filter: blur(46px); animation: fog 9s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: 1240px; top: 780px; width: 560px; height: 220px; border-radius: 50%; background: #a05cff; opacity: .22; filter: blur(46px); animation: fog 11s 2s ease-in-out infinite reverse; pointer-events: none"></div>
+
+<!-- hit areas -->
+<sc-for list="{{bosses}}" as="c" hint-placeholder-count="15">
+<button class="hb" onClick="{{c.pick}}" onMouseEnter="{{hover}}" aria-label="{{c.name}}" style="position: absolute; left: {{c.x}}px; top: {{c.y}}px; width: {{c.w}}px; height: {{c.h}}px; border-radius: 12px"></button>
+</sc-for>
+<button class="hb" onClick="{{goMode}}" onMouseEnter="{{hover}}" aria-label="Back to choose your mode" style="position: absolute; left: 38px; top: 25px; width: 168px; height: 58px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1512px; top: 22px; width: 64px; height: 64px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)"></button>
+</div>
+</sc-if>
+
+<!-- ===== PULMONOLOGY CHAPTER SCREEN ===== -->
+<sc-if value="{{onPulmo}}" hint-placeholder-val="{{ false }}">
+<div class="bg4" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .45s ease-out">
+
+<!-- header: lungs breathe, title glitch, subtitle shine, ECG -->
+<div class="bg4 soft" style="position: absolute; left: 562px; top: 32px; width: 106px; height: 86px; background-position: -562px -32px; transform-origin: 50% 80%; animation: breathe2 3.2s ease-in-out infinite"></div>
+<div class="bg4" style="position: absolute; left: 688px; top: 38px; width: 352px; height: 66px; background-position: -688px -38px; animation: glitch 7s 1.5s infinite"></div>
+<div class="bg4 sweep" style="position: absolute; left: 655px; top: 104px; width: 330px; height: 42px; background-position: -655px -104px; filter: brightness(1.9); animation-duration: 4s"></div>
+<div class="bg4 sweep" style="position: absolute; left: 440px; top: 40px; width: 100px; height: 85px; background-position: -440px -40px; filter: brightness(2.2)"></div>
+<div class="bg4 sweep" style="position: absolute; left: 1090px; top: 40px; width: 100px; height: 85px; background-position: -1090px -40px; filter: brightness(2.2); animation-delay: -1.25s"></div>
+
+<!-- left panel: big lungs breathe + rewards bob -->
+<div style="position: absolute; left: 62px; top: 132px; width: 240px; height: 205px; overflow: hidden">
+<div class="bg4" style="position: absolute; inset: 0; background-position: -62px -132px; transform-origin: 50% 75%; animation: breathe2 3.2s ease-in-out infinite"></div>
+<div class="bg4" style="position: absolute; inset: 0; background-position: -62px -132px; filter: brightness(1.9) saturate(1.3); animation: flick 5s 1s infinite"></div>
+</div>
+<sc-for list="{{rewards}}" as="r" hint-placeholder-count="3">
+<div class="bg4 soft" style="position: absolute; left: {{r.x}}px; top: 632px; width: 76px; height: 66px; background-position: -{{r.x}}px -632px; animation: iconfloat 2.6s {{r.d}}s ease-in-out infinite"></div>
+</sc-for>
+
+<!-- waterfalls flow -->
+<sc-for list="{{falls}}" as="f" hint-placeholder-count="4">
+<div class="bg4 vsweep" style="position: absolute; left: {{f.x}}px; top: {{f.y}}px; width: {{f.w}}px; height: {{f.h}}px; background-position: -{{f.x}}px -{{f.y}}px; filter: brightness(1.8); animation-delay: {{f.d}}s"></div>
+</sc-for>
+
+<!-- path chevrons flowing toward the boss -->
+<sc-for list="{{chevrons}}" as="v" hint-placeholder-count="9">
+<div class="bg4" style="position: absolute; left: {{v.x}}px; top: {{v.y}}px; width: {{v.w}}px; height: {{v.h}}px; background-position: -{{v.x}}px -{{v.y}}px; filter: brightness(2.1); animation: blink 1.8s {{v.d}}s ease-in-out infinite"></div>
+</sc-for>
+
+<!-- level nodes: glow + floating icon -->
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="9">
+<div style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; width: {{l.w}}px; height: {{l.h}}px; border-radius: 26%; box-shadow: 0 0 22px 3px #2ee6ff; animation: pinkpulse 2.8s {{l.d}}s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg4 soft" style="position: absolute; left: {{l.ix}}px; top: {{l.iy}}px; width: 96px; height: 76px; background-position: -{{l.ix}}px -{{l.iy}}px; animation: iconfloat 3s {{l.d}}s ease-in-out infinite; pointer-events: none"></div>
+</sc-for>
+
+<!-- boss lair -->
+<div style="position: absolute; left: 1250px; top: 84px; width: 330px; height: 196px; overflow: hidden">
+<div class="bg4" style="position: absolute; inset: 0; background-position: -1250px -84px; transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite"></div>
+<div class="bg4" style="position: absolute; inset: 0; background-position: -1250px -84px; filter: brightness(1.8) saturate(1.4); animation: flick 4s .7s infinite"></div>
+</div>
+<div style="position: absolute; left: 1378px; top: 134px; width: 64px; height: 40px; border-radius: 50%; background: radial-gradient(#fff 0, #ff4fe0 30%, rgba(255,79,224,0) 70%); mix-blend-mode: screen; animation: glow 1.8s ease-in-out infinite"></div>
+<div style="position: absolute; left: 1282px; top: 278px; width: 262px; height: 110px; border-radius: 14px; box-shadow: 0 0 26px 5px #ff3df0; animation: pinkpulse 2s ease-in-out infinite; pointer-events: none"></div>
+<svg aria-hidden="true" width="380" height="90" viewBox="0 0 380 90" style="position: absolute; left: 1212px; top: 376px; mix-blend-mode: screen; pointer-events: none">
+<ellipse cx="190" cy="45" rx="160" ry="30" fill="none" stroke="#ff8af0" stroke-width="3" stroke-dasharray="50 24 8 24" style="animation: dash 4s linear infinite"></ellipse>
+<ellipse cx="190" cy="45" rx="100" ry="17" fill="none" stroke="#ff4fe0" stroke-width="2" stroke-dasharray="18 10" style="animation: dash 2.5s linear infinite reverse"></ellipse>
+</svg>
+
+<!-- coin glint -->
+<div class="bg4 soft" style="position: absolute; left: 1346px; top: 18px; width: 52px; height: 52px; background-position: -1346px -18px; filter: brightness(1.9); animation: blink 2.2s ease-in-out infinite"></div>
+
+<!-- particles + fog -->
+<sc-for list="{{particles}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; background: {{p.c}}; box-shadow: 0 0 8px {{p.c}}; animation: floatp {{p.d}}s {{p.delay}}s linear infinite; pointer-events: none"></div>
+</sc-for>
+<div style="position: absolute; left: -160px; top: 780px; width: 700px; height: 240px; border-radius: 50%; background: #9a5cff; opacity: .3; filter: blur(46px); animation: fog 9s ease-in-out infinite; pointer-events: none"></div>
+<div style="position: absolute; left: 1000px; top: 780px; width: 760px; height: 240px; border-radius: 50%; background: #a05cff; opacity: .28; filter: blur(46px); animation: fog 11s 2s ease-in-out infinite reverse; pointer-events: none"></div>
+
+<!-- hit areas -->
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="9">
+<button class="hb" onClick="{{l.pick}}" onMouseEnter="{{hover}}" aria-label="{{l.label}}" style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; width: {{l.w}}px; height: {{l.h}}px; border-radius: 26%"></button>
+</sc-for>
+<button class="hb" onClick="{{pickPulmoBoss}}" onMouseEnter="{{hover}}" aria-label="Boss level: The Respiratory Overlord" style="position: absolute; left: 1250px; top: 90px; width: 320px; height: 300px; border-radius: 40% 40% 14px 14px"></button>
+<button class="hb" onClick="{{goBoss}}" onMouseEnter="{{hover}}" aria-label="Back to boss selection" style="position: absolute; left: 30px; top: 20px; width: 140px; height: 50px; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1518px; top: 14px; width: 60px; height: 58px; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)"></button>
+</div>
+</sc-if>
+
+<!-- ===== PLAY ONLINE SCREEN ===== -->
+<sc-if value="{{onOnline}}" hint-placeholder-val="{{ false }}">
+<div class="bg5" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .45s ease-out">
+
+<!-- storm sky: lightning flashes -->
+<div class="bg5" style="position: absolute; left: 0; top: 60px; width: 800px; height: 420px; background-position: 0 -60px; filter: brightness(1.9) saturate(1.3); animation: flick 5s infinite; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent)"></div>
+<div class="bg5" style="position: absolute; left: 800px; top: 60px; width: 800px; height: 420px; background-position: -800px -60px; filter: brightness(1.9) saturate(1.3); animation: flick 6.5s 2.2s infinite; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent)"></div>
+<div class="bg5 sweep" style="position: absolute; left: 0; top: 60px; width: 1600px; height: 280px; background-position: 0 -60px; filter: brightness(1.5); animation-duration: 9s"></div>
+
+<!-- header: globe spin, title glitch, slashes -->
+<div class="bg5" style="position: absolute; left: 596px; top: 10px; width: 52px; height: 52px; border-radius: 50%; background-position: -596px -10px; animation: spin 8s linear infinite"></div>
+<div class="bg5" style="position: absolute; left: 660px; top: 8px; width: 350px; height: 56px; background-position: -660px -8px; animation: glitch 7s 1s infinite"></div>
+<div class="bg5 sweep" style="position: absolute; left: 455px; top: 14px; width: 105px; height: 40px; background-position: -455px -14px; filter: brightness(2); animation-duration: 1.6s"></div>
+<div class="bg5 sweep" style="position: absolute; left: 1040px; top: 14px; width: 110px; height: 40px; background-position: -1040px -14px; filter: brightness(2); animation-duration: 1.6s; animation-direction: reverse"></div>
+
+<!-- tabs: selection glow, greyed ranked when not chosen -->
+<sc-if value="{{rankedOff}}" hint-placeholder-val="{{ false }}">
+<div class="bg5" style="position: absolute; left: 266px; top: 322px; width: 366px; height: 92px; background-position: -266px -322px; filter: saturate(.15) brightness(.75)"></div>
+</sc-if>
+<div style="position: absolute; left: {{tabX}}px; top: 330px; width: {{tabW}}px; height: 76px; border-radius: 10px; box-shadow: 0 0 26px 5px #d94bff, inset 0 0 18px rgba(217,75,255,.5); animation: pinkpulse 2s ease-in-out infinite; pointer-events: none; transition: left .25s, width .25s"></div>
+
+<!-- rank badge -->
+<div style="position: absolute; left: 300px; top: 430px; width: 170px; height: 140px; border-radius: 50%; background: radial-gradient(rgba(200,140,255,.9) 0, rgba(140,80,255,0) 65%); mix-blend-mode: screen; animation: pinkpulse 2.4s ease-in-out infinite"></div>
+<div class="bg5 soft" style="position: absolute; left: 270px; top: 440px; width: 230px; height: 165px; background-position: -270px -440px; animation: iconfloat 3.2s ease-in-out infinite"></div>
+
+<!-- match settings shine, mode override, find match glow -->
+<div class="bg5 sweep" style="position: absolute; left: 760px; top: 452px; width: 360px; height: 32px; background-position: -760px -452px; filter: brightness(2); animation-duration: 3.5s"></div>
+<sc-if value="{{modeChanged}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 846px; top: 531px; width: 148px; height: 36px; background: linear-gradient(#1b0b48, #2f0f74); display: flex; align-items: center; justify-content: center; font: italic 800 38px 'Exo 2', sans-serif; color: #fff; text-shadow: 0 0 8px rgba(255,255,255,.4); pointer-events: none">{{modeLabel}}</div>
+</sc-if>
+<div style="position: absolute; left: 645px; top: 600px; width: 496px; height: 62px; border-radius: 12px; box-shadow: 0 0 30px 6px #ff3df0; animation: pinkpulse 1.6s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg5" style="position: absolute; left: 690px; top: 608px; width: 56px; height: 46px; background-position: -690px -608px; filter: brightness(2); animation: blink 1s ease-in-out infinite"></div>
+<div class="bg5" style="position: absolute; left: 1056px; top: 608px; width: 56px; height: 46px; background-position: -1056px -608px; filter: brightness(2); animation: blink 1s .5s ease-in-out infinite"></div>
+
+<!-- sunset, water, waterfalls, lanterns -->
+<div style="position: absolute; left: 680px; top: 640px; width: 240px; height: 200px; border-radius: 50%; background: radial-gradient(rgba(255,200,90,.85) 0, rgba(255,90,140,.35) 40%, rgba(255,90,140,0) 70%); mix-blend-mode: screen; animation: glow 4s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg5 sweep" style="position: absolute; left: 560px; top: 790px; width: 480px; height: 80px; background-position: -560px -790px; filter: brightness(1.8); animation-duration: 3s"></div>
+<div class="bg5 vsweep" style="position: absolute; left: 292px; top: 742px; width: 76px; height: 80px; background-position: -292px -742px; filter: brightness(1.8)"></div>
+<div class="bg5 vsweep" style="position: absolute; left: 1266px; top: 746px; width: 82px; height: 76px; background-position: -1266px -746px; filter: brightness(1.8); animation-delay: -.8s"></div>
+<div class="bg5" style="position: absolute; left: 0; top: 600px; width: 250px; height: 230px; background-position: 0 -600px; filter: brightness(1.5) saturate(1.3); animation: glow 2.2s ease-in-out infinite; opacity: .5; pointer-events: none"></div>
+
+<!-- cherry petals -->
+<sc-for list="{{petals}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; border-radius: 60% 0; background: #ffb6e8; box-shadow: 0 0 6px #ff7ad8; animation: petal {{p.d}}s {{p.delay}}s linear infinite; pointer-events: none"></div>
+</sc-for>
+
+<!-- status: online dot, ping bars, bell badge -->
+<div style="position: absolute; left: 76px; top: 856px; width: 13px; height: 13px; border-radius: 50%; background: #2fe36b; box-shadow: 0 0 10px #2fe36b; animation: glow 1.2s ease-in-out infinite"></div>
+<div class="bg5" style="position: absolute; left: 1475px; top: 848px; width: 30px; height: 28px; background-position: -1475px -848px; filter: brightness(1.8); animation: blink 1.5s ease-in-out infinite"></div>
+<div style="position: absolute; left: 1408px; top: 16px; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 10px 3px #ff3d6e; animation: pinkpulse 1s ease-in-out infinite; pointer-events: none"></div>
+
+<!-- hit areas -->
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button class="hb" onClick="{{t.pick}}" onMouseEnter="{{hover}}" aria-label="{{t.label}}" aria-pressed="{{t.on}}" style="position: absolute; left: {{t.x}}px; top: 330px; width: {{t.w}}px; height: 76px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)"></button>
+</sc-for>
+<button class="hb" onClick="{{modePrev}}" onMouseEnter="{{hover}}" aria-label="Previous mode" style="position: absolute; left: 790px; top: 528px; width: 56px; height: 44px; border-radius: 8px"></button>
+<button class="hb" onClick="{{modeNext}}" onMouseEnter="{{hover}}" aria-label="Next mode" style="position: absolute; left: 1000px; top: 528px; width: 56px; height: 44px; border-radius: 8px"></button>
+<button class="hb" onClick="{{findMatch}}" onMouseEnter="{{hover}}" aria-label="Find match" style="position: absolute; left: 638px; top: 597px; width: 510px; height: 68px; clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 30px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{goMode}}" onMouseEnter="{{hover}}" aria-label="Back to choose your mode" style="position: absolute; left: 25px; top: 15px; width: 130px; height: 44px; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{openNotifs}}" onMouseEnter="{{hover}}" aria-label="Notifications" style="position: absolute; left: 1372px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+<button class="hb" onClick="{{openFriends}}" onMouseEnter="{{hover}}" aria-label="Friends" style="position: absolute; left: 1447px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1522px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+</div>
+</sc-if>
+
+<!-- ===== CUSTOM GAME SCREEN ===== -->
+<sc-if value="{{onCustom}}" hint-placeholder-val="{{ false }}">
+<div class="bg6" style="position: absolute; inset: 0; background-position: 0 0; animation: fadein .45s ease-out; font-family: 'Exo 2', sans-serif">
+
+<!-- scenery: lightning, sun, water, falls, lanterns, petals -->
+<div class="bg6" style="position: absolute; left: 0; top: 60px; width: 520px; height: 620px; background-position: 0 -60px; filter: brightness(1.9) saturate(1.3); animation: flick 5s infinite; -webkit-mask-image: linear-gradient(90deg, #000 18%, transparent 24%); mask-image: linear-gradient(90deg, #000 18%, transparent 24%)"></div>
+<div class="bg6" style="position: absolute; left: 1080px; top: 0; width: 520px; height: 680px; background-position: -1080px 0; filter: brightness(1.9) saturate(1.3); animation: flick 6.5s 2.2s infinite; -webkit-mask-image: linear-gradient(90deg, transparent 76%, #000 84%); mask-image: linear-gradient(90deg, transparent 76%, #000 84%)"></div>
+<div style="position: absolute; left: 680px; top: 680px; width: 240px; height: 200px; border-radius: 50%; background: radial-gradient(rgba(255,200,90,.85) 0, rgba(255,90,140,.35) 40%, rgba(255,90,140,0) 70%); mix-blend-mode: screen; animation: glow 4s ease-in-out infinite; pointer-events: none"></div>
+<div class="bg6 sweep" style="position: absolute; left: 560px; top: 820px; width: 480px; height: 70px; background-position: -560px -820px; filter: brightness(1.8); animation-duration: 3s"></div>
+<div class="bg6 vsweep" style="position: absolute; left: 290px; top: 772px; width: 86px; height: 80px; background-position: -290px -772px; filter: brightness(1.8)"></div>
+<div class="bg6 vsweep" style="position: absolute; left: 1264px; top: 778px; width: 88px; height: 74px; background-position: -1264px -778px; filter: brightness(1.8); animation-delay: -.8s"></div>
+<div class="bg6" style="position: absolute; left: 0; top: 650px; width: 250px; height: 220px; background-position: 0 -650px; filter: brightness(1.5) saturate(1.3); animation: glow 2.2s ease-in-out infinite; opacity: .5; pointer-events: none"></div>
+<sc-for list="{{petals}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.s}}px; height: {{p.s}}px; border-radius: 60% 0; background: #ffb6e8; box-shadow: 0 0 6px #ff7ad8; animation: petal {{p.d}}s {{p.delay}}s linear infinite; pointer-events: none"></div>
+</sc-for>
+
+<!-- header -->
+<div class="bg6" style="position: absolute; left: 662px; top: 8px; width: 360px; height: 56px; background-position: -662px -8px; animation: glitch 7s 1s infinite"></div>
+<div class="bg6 sweep" style="position: absolute; left: 455px; top: 14px; width: 105px; height: 40px; background-position: -455px -14px; filter: brightness(2); animation-duration: 1.6s"></div>
+<div class="bg6 sweep" style="position: absolute; left: 1040px; top: 14px; width: 110px; height: 40px; background-position: -1040px -14px; filter: brightness(2); animation-duration: 1.6s; animation-direction: reverse"></div>
+<div style="position: absolute; left: 1408px; top: 16px; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 10px 3px #ff3d6e; animation: pinkpulse 1s ease-in-out infinite; pointer-events: none"></div>
+
+<!-- left: create / join tabs -->
+<sc-if value="{{cgJoinTab}}" hint-placeholder-val="{{ false }}">
+<div class="bg6" style="position: absolute; left: 112px; top: 122px; width: 360px; height: 80px; background-position: -112px -122px; filter: saturate(.15) brightness(.75)"></div>
+</sc-if>
+<div style="position: absolute; left: {{cgTabGlowX}}px; top: {{cgTabGlowY}}px; width: 340px; height: 62px; border-radius: 12px; box-shadow: 0 0 26px 5px #d94bff; animation: pinkpulse 2s ease-in-out infinite; pointer-events: none; transition: top .25s"></div>
+<button class="hb" onClick="{{cgPickCreate}}" onMouseEnter="{{hover}}" aria-label="Create room" aria-pressed="{{cgCreatePressed}}" style="position: absolute; left: 118px; top: 128px; width: 348px; height: 66px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)"></button>
+<button class="hb" onClick="{{cgPickJoin}}" onMouseEnter="{{hover}}" aria-label="Join room" aria-pressed="{{cgJoinPressed}}" style="position: absolute; left: 120px; top: 210px; width: 346px; height: 63px; clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%)"></button>
+
+<!-- left: room settings (create) -->
+<sc-if value="{{cgCreateTab}}" hint-placeholder-val="{{ true }}">
+<label for="cg-name" style="position: absolute; left: 137px; top: 363px; width: 282px; height: 34px; background: #140c3d; display: flex; align-items: center">
+<input id="cg-name" class="cgi" maxlength="18" value="{{cgName}}" onChange="{{cgSetName}}" aria-label="Room name" style="width: 100%; padding: 0 10px; font-size: 21px">
+</label>
+<label for="cg-name" aria-label="Edit room name" style="position: absolute; left: 420px; top: 364px; width: 34px; height: 32px; cursor: text"></label>
+<div style="position: absolute; left: 306px; top: 421px; width: 118px; height: 33px; background: #0c0628; display: flex; align-items: center; justify-content: center; font: italic 800 26px 'Exo 2', sans-serif; pointer-events: none">{{cgMode}}</div>
+<button class="hb" onClick="{{cgToggleMode}}" onMouseEnter="{{hover}}" aria-label="Previous mode" style="position: absolute; left: 272px; top: 420px; width: 34px; height: 36px; border-radius: 6px"></button>
+<button class="hb" onClick="{{cgToggleMode}}" onMouseEnter="{{hover}}" aria-label="Next mode" style="position: absolute; left: 424px; top: 420px; width: 34px; height: 36px; border-radius: 6px"></button>
+<div style="position: absolute; left: 274px; top: 477px; width: 183px; height: 33px; background: #0c0628; display: flex; align-items: center; justify-content: center; gap: 10px; pointer-events: none">
+<span style="font: italic 800 26px 'Exo 2', sans-serif">{{cgCap}}</span><span style="font: 600 12px 'Exo 2', sans-serif; letter-spacing: 1px; color: #9b93d6">SET BY MODE</span>
+</div>
+<div style="position: absolute; left: 394px; top: 532px; width: 68px; height: 38px; background: #0e0832"></div>
+<button onClick="{{cgTogglePriv}}" onMouseEnter="{{hover}}" role="switch" aria-checked="{{cgPrivAria}}" aria-label="Private room" style="position: absolute; left: 398px; top: 536px; width: 60px; height: 30px; padding: 0; border: 2px solid {{cgSwBorder}}; border-radius: 15px; background: {{cgSwTrack}}; cursor: pointer; box-shadow: {{cgSwGlow}}; transition: background .2s">
+<span style="position: absolute; top: 3px; left: {{cgKnobX}}px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s"></span>
+</button>
+<div style="position: absolute; left: 324px; top: 588px; width: 104px; height: 28px; background: #100937; display: flex; align-items: center">
+<input class="cgi" type="{{cgPwType}}" maxlength="16" value="{{cgPw}}" onChange="{{cgSetPw}}" placeholder="Set one" disabled="{{cgPwDisabled}}" aria-label="Room password" style="width: 100%; padding: 0 6px; font-size: 17px">
+</div>
+<button class="hb" onClick="{{cgTogglePw}}" onMouseEnter="{{hover}}" aria-label="{{cgEyeLabel}}" style="position: absolute; left: 426px; top: 586px; width: 30px; height: 32px; border-radius: 6px"></button>
+<sc-if value="{{cgPwLocked}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 126px; top: 580px; width: 340px; height: 44px; background: rgba(7,4,25,.62); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; box-sizing: border-box; font: 600 13px 'Exo 2', sans-serif; letter-spacing: 1px; color: #b7afe8">TURN ON PRIVATE ROOM</div>
+</sc-if>
+</sc-if>
+
+<!-- left: join form -->
+<sc-if value="{{cgJoinTab}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 114px; top: 290px; width: 362px; height: 336px; box-sizing: border-box; padding: 18px 16px; background: #110a35; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; text-align: center; font: italic 700 19px 'Exo 2', sans-serif; letter-spacing: 5px; color: #e3d9ff">— JOIN A ROOM —</p>
+<form onSubmit="{{cgJoinSubmit}}" style="display: flex; flex-direction: column; gap: 12px; margin: 0">
+<label for="cg-code" style="font: 600 16px 'Exo 2', sans-serif; letter-spacing: 1px; color: #e9e6ff">ROOM CODE</label>
+<input id="cg-code" class="cgi" value="{{cgJoin}}" onChange="{{cgSetJoin}}" placeholder="e.g. K7Q2XM" maxlength="6" autocomplete="off" style="height: 46px; padding: 0 14px; border: 2px solid #8b5cf6; border-radius: 8px; background: #140c3d; font: italic 800 26px 'Exo 2', sans-serif; letter-spacing: 6px">
+<sc-if value="{{cgJoinErrOn}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; color: #ff9ab8">{{cgJoinErr}}</p></sc-if>
+<button type="submit" class="cb" onMouseEnter="{{hover}}" style="height: 50px; border: 2px solid #ff5ae6; border-radius: 10px; background: linear-gradient(#7a1468, #3e0a40); color: #fff; font: italic 800 22px 'Exo 2', sans-serif; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 16px rgba(255,90,230,.6)">JOIN ROOM</button>
+</form>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #a69ee0">Ask the host for their 6-character room code. You'll land in the first open slot.</p>
+</div>
+</sc-if>
+
+<!-- room header: name, code, count, mode chip -->
+<div style="position: absolute; left: 532px; top: 114px; width: 240px; height: 46px; background: #0d072b; display: flex; align-items: center; gap: 12px; padding-left: 10px; box-sizing: border-box">
+<span style="font: italic 800 33px 'Exo 2', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px">{{cgNameShown}}</span>
+<label for="cg-name" aria-label="Edit room name" style="display: flex; cursor: pointer"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z M14 6 L18 10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"></path></svg></label>
+</div>
+<div style="position: absolute; left: 860px; top: 118px; height: 40px; display: flex; align-items: center; gap: 12px">
+<span style="font: 600 13px 'Exo 2', sans-serif; letter-spacing: 2px; color: #a69ee0">ROOM CODE</span>
+<span style="font: italic 800 24px 'Exo 2', sans-serif; letter-spacing: 3px; color: #7ff7ff; text-shadow: 0 0 8px #2ee6ff">{{cgCode}}</span>
+<button class="cb" onClick="{{cgCopy}}" onMouseEnter="{{hover}}" style="min-height: 34px; padding: 4px 12px; border: 2px solid #2ee6ff; border-radius: 6px; background: #0b1a44; color: #fff; font: 700 14px 'Exo 2', sans-serif; letter-spacing: 1px; cursor: pointer">{{cgCopyLabel}}</button>
+</div>
+<div style="position: absolute; left: 1264px; top: 120px; width: 72px; height: 34px; background: #0d072b; display: flex; align-items: center; font: 600 25px 'Exo 2', sans-serif; letter-spacing: 1px">{{cgCount}}</div>
+<div style="position: absolute; left: 1366px; top: 121px; width: 100px; height: 34px; background: #0f0930; display: flex; align-items: center; justify-content: center; font: italic 800 27px 'Exo 2', sans-serif">{{cgMode}}</div>
+
+<!-- team slots -->
+<sc-for list="{{cgRows}}" as="r" hint-placeholder-count="4">
+<div style="position: absolute; left: {{r.x}}px; top: {{r.y}}px; width: 430px; height: 54px; box-sizing: border-box; border: 2px solid {{r.border}}; border-radius: 8px; background: {{r.bg}}; display: flex; align-items: center; gap: 12px; padding: 0 10px; opacity: {{r.op}}">
+<sc-if value="{{r.you}}" hint-placeholder-val="{{ false }}">
+<svg aria-label="Host" role="img" width="32" height="26" viewBox="0 0 32 26"><path d="M3 22 L1 6 L9 12 L16 2 L23 12 L31 6 L29 22 Z" fill="#ffc531" stroke="#a86c00" stroke-width="1.5"></path></svg>
+</sc-if>
+<sc-if value="{{r.notYou}}" hint-placeholder-val="{{ true }}"><span style="width: 32px"></span></sc-if>
+<svg aria-hidden="true" width="28" height="30" viewBox="0 0 28 30"><circle cx="14" cy="9" r="7" fill="{{r.avatar}}"></circle><path d="M1 29 Q2 18 14 18 Q26 18 27 29 Z" fill="{{r.avatar}}"></path></svg>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: {{r.font}}; color: {{r.color}}">{{r.label}}</span>
+<sc-if value="{{r.bot}}" hint-placeholder-val="{{ false }}">
+<span style="padding: 2px 8px; border: 1px solid #2ee6ff; border-radius: 4px; font: 700 12px 'Exo 2', sans-serif; letter-spacing: 1px; color: #7ff7ff">BOT</span>
+<button class="cb" onClick="{{r.remove}}" onMouseEnter="{{hover}}" aria-label="Remove {{r.label}}" style="width: 34px; height: 34px; padding: 0; border: 2px solid #ff7ab0; border-radius: 6px; background: transparent; color: #fff; font: 700 20px 'Exo 2', sans-serif; cursor: pointer">×</button>
+</sc-if>
+<sc-if value="{{r.you}}" hint-placeholder-val="{{ false }}">
+<button class="cb" onClick="{{cgSwap}}" onMouseEnter="{{hover}}" aria-label="Switch team" title="Switch team" style="height: 34px; padding: 0 10px; border: 2px solid #8b8cff; border-radius: 6px; background: transparent; color: #fff; font: 700 13px 'Exo 2', sans-serif; letter-spacing: 1px; cursor: pointer">⇄ SWAP</button>
+<svg aria-label="Connection good" role="img" width="26" height="22" viewBox="0 0 26 22"><rect x="1" y="14" width="4" height="7" fill="#2fe36b"></rect><rect x="8" y="10" width="4" height="11" fill="#2fe36b"></rect><rect x="15" y="6" width="4" height="15" fill="#2fe36b"></rect><rect x="22" y="1" width="4" height="20" fill="#2fe36b"></rect></svg>
+</sc-if>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ true }}">
+<button class="cb" onClick="{{r.add}}" onMouseEnter="{{hover}}" aria-label="Add a bot to this slot" title="Add bot" style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 2px solid #fff; border-radius: 6px; background: transparent; color: #fff; font: 700 13px 'Exo 2', sans-serif; letter-spacing: 1px; cursor: pointer"><span style="font-size: 22px; line-height: 1">+</span>BOT</button>
+</sc-if>
+</div>
+</sc-for>
+
+<!-- chat -->
+<div style="position: absolute; left: 532px; top: 424px; width: 942px; height: 134px; background: #110b32; box-sizing: border-box; padding: 10px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; overflow: hidden" aria-live="polite">
+<sc-if value="{{cgNoMsgs}}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #8d79d8">
+<svg aria-hidden="true" width="56" height="44" viewBox="0 0 56 44"><path d="M3 3 H36 V24 H16 L8 31 V24 H3 Z M20 28 V34 H40 L48 41 V34 H53 V13 H40" fill="none" stroke="#7c66c9" stroke-width="3" stroke-linejoin="round"></path></svg>
+<span style="font: 600 18px 'Exo 2', sans-serif">No messages yet. Say hi to your squad.</span>
+</div>
+</sc-if>
+<sc-for list="{{cgMsgs}}" as="m" hint-placeholder-count="0">
+<p style="margin: 0; font: {{m.font}}; color: {{m.color}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: {{m.whoColor}}; font-weight: 700">{{m.who}}</span>{{m.text}}</p>
+</sc-for>
+</div>
+<form onSubmit="{{cgSend}}" style="margin: 0">
+<div style="position: absolute; left: 600px; top: 580px; width: 790px; height: 32px; background: #0f0930; display: flex; align-items: center">
+<input class="cgi" value="{{cgDraft}}" onChange="{{cgSetDraft}}" placeholder="Type a message…" maxlength="120" aria-label="Chat message" autocomplete="off" style="width: 100%; padding: 0 12px; font: italic 500 18px 'Exo 2', sans-serif">
+</div>
+<button type="submit" class="hb" onMouseEnter="{{hover}}" aria-label="Send message" style="position: absolute; left: 1408px; top: 576px; width: 70px; height: 40px; border-radius: 8px"></button>
+</form>
+
+<!-- start match -->
+<div style="position: absolute; left: 556px; top: 660px; width: 500px; height: 66px; border-radius: 12px; box-shadow: 0 0 30px 6px {{cgStartGlow}}; animation: pinkpulse 1.6s ease-in-out infinite; pointer-events: none"></div>
+<sc-if value="{{cgNotReady}}" hint-placeholder-val="{{ true }}">
+<div class="bg6" style="position: absolute; left: 545px; top: 652px; width: 522px; height: 82px; background-position: -545px -652px; filter: saturate(.2) brightness(.6); pointer-events: none"></div>
+<p style="position: absolute; left: 500px; top: 738px; width: 600px; margin: 0; text-align: center; font: 700 17px 'Exo 2', sans-serif; letter-spacing: 1px; color: #fff; text-shadow: 0 0 6px #000, 0 2px 4px #000">{{cgNeed}}</p>
+</sc-if>
+<button class="hb" onClick="{{cgStart}}" onMouseEnter="{{hover}}" aria-label="Start match" aria-disabled="{{cgStartDisabled}}" style="position: absolute; left: 548px; top: 657px; width: 514px; height: 72px; clip-path: polygon(30px 0, calc(100% - 30px) 0, 100% 50%, calc(100% - 30px) 100%, 30px 100%, 0 50%)"></button>
+
+<!-- top bar -->
+<button class="hb" onClick="{{goOnline}}" onMouseEnter="{{hover}}" aria-label="Back to play online" style="position: absolute; left: 25px; top: 15px; width: 130px; height: 44px; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%)"></button>
+<button class="hb" onClick="{{openNotifs}}" onMouseEnter="{{hover}}" aria-label="Notifications" style="position: absolute; left: 1372px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+<button class="hb" onClick="{{openFriends}}" onMouseEnter="{{hover}}" aria-label="Friends" style="position: absolute; left: 1447px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+<button class="hb" onClick="{{openSettings}}" onMouseEnter="{{hover}}" aria-label="Settings" style="position: absolute; left: 1522px; top: 12px; width: 58px; height: 50px; border-radius: 10px"></button>
+</div>
+</sc-if>
+
+<!-- CRT -->
+<sc-if value="{{scanlines}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(rgba(0,0,0,0) 0 2px, rgba(0,0,0,.12) 2px 4px)"></div>
+<div style="position: absolute; left: 0; top: 0; width: 1600px; height: 120px; pointer-events: none; background: linear-gradient(rgba(120,240,255,0), rgba(120,240,255,.06), rgba(120,240,255,0)); animation: scan 7s linear infinite"></div>
+</sc-if>
+
+<!-- panels -->
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,3,20,.72)">
+<div style="width: 600px; box-sizing: border-box; padding: 36px 44px; border: 4px solid #2ee6ff; border-radius: 12px; background: linear-gradient(#141050, #0a0828); box-shadow: 0 0 40px #19b8e6, inset 0 0 30px rgba(46,230,255,.15); display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{panelSettings}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">SETTINGS</h2>
+<label style="display: flex; flex-direction: column; gap: 10px; font-size: 24px">Music volume: {{musicVol}}<input type="range" min="0" max="100" value="{{musicVol}}" onChange="{{setMusic}}"></label>
+<label style="display: flex; flex-direction: column; gap: 10px; font-size: 24px">Sound effects: {{sfxVol}}<input type="range" min="0" max="100" value="{{sfxVol}}" onChange="{{setSfx}}"></label>
+</sc-if>
+<sc-if value="{{panelBoard}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">LEADERBOARD</h2>
+<p style="margin: 0; font-size: 24px; line-height: 1.4; color: #d9d4ff">No runs recorded yet. Clear a floor of the dungeon to set the first score.</p>
+</sc-if>
+<sc-if value="{{panelHow}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">HOW TO PLAY</h2>
+<p style="margin: 0; font-size: 24px; line-height: 1.4; color: #d9d4ff">Descend ward by ward. Examine each patient, read the monitors and make the right call to unlock the next floor. Wrong calls cost you health.</p>
+</sc-if>
+<sc-if value="{{panelBoss}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #ff5ae6; text-shadow: 0 0 12px #ff3df0; line-height: 1.4">{{bossName}}</h2>
+<div style="height: 22px; border: 3px solid #ff5ae6; padding: 3px"><div style="height: 100%; background: linear-gradient(90deg, #ff5ae6, #c56bff); animation: load 2.5s linear infinite"></div></div>
+<p style="margin: 0; font-size: 22px; color: #d9d4ff">Summoning the boss… [YOUR BOSS FIGHT STARTS HERE]</p>
+</sc-if>
+<sc-if value="{{panelLevel}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font: 700 22px 'Pixelify Sans', sans-serif; letter-spacing: 2px; color: #ff9ff0">{{levelTag}}</p>
+<h2 style="margin: 0; font: 400 26px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff; line-height: 1.4">{{levelName}}</h2>
+<div style="height: 22px; border: 3px solid #2ee6ff; padding: 3px"><div style="height: 100%; background: linear-gradient(90deg, #2ee6ff, #ff5ae6); animation: load 2.5s linear infinite"></div></div>
+<p style="margin: 0; font-size: 22px; color: #d9d4ff">[YOUR LEVEL STARTS HERE]</p>
+</sc-if>
+<sc-if value="{{panelInfo}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 26px 'Press Start 2P', monospace; color: #d58bff; text-shadow: 0 0 12px #b04bff; line-height: 1.4">{{infoTitle}}</h2>
+<p style="margin: 0; font-size: 22px; color: #d9d4ff">{{infoBody}}</p>
+</sc-if>
+<sc-if value="{{panelOnline}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font: 700 22px 'Pixelify Sans', sans-serif; letter-spacing: 2px; color: #ff9ff0">{{matchTag}}</p>
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">FINDING A MATCH</h2>
+<div style="height: 22px; border: 3px solid #2ee6ff; padding: 3px"><div style="height: 100%; background: linear-gradient(90deg, #2ee6ff, #7a7bff); animation: load 2.5s linear infinite"></div></div>
+<p style="margin: 0; font-size: 22px; color: #d9d4ff">Opening the arena…</p>
+</sc-if>
+<sc-if value="{{panelQuit}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #ff5ae6; text-shadow: 0 0 12px #ff3df0">SHIFT ENDED</h2>
+<p style="margin: 0; font-size: 24px; line-height: 1.4; color: #d9d4ff">The dungeon will be waiting, doctor.</p>
+</sc-if>
+<button class="cb" onClick="{{closePanel}}" onMouseEnter="{{hover}}" style="align-self: flex-end; min-height: 48px; padding: 8px 28px; border: 3px solid #ff5ae6; border-radius: 6px; background: #3a0c40; color: #fff; font: 700 24px 'Pixelify Sans', sans-serif; letter-spacing: 2px; cursor: pointer">BACK</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bpm":{"editor":"int","default":96,"min":60,"max":160,"section":"Music"},"scanlines":{"editor":"boolean","default":true,"section":"Look"},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'title', cgTab: 'create', cgName: 'My Room', cgMode: '2v2', cgPriv: false, cgPw: '', cgShowPw: false, cgSlots: [{ kind: 'you' }, null, null, null], cgMsgs: [], cgDraft: '', cgJoin: '', cgJoinErr: '', cgCopied: false, cgBotN: 0, tab: 'ranked', modeIdx: 1, infoTitle: '', infoBody: '', bossName: '', levelTag: '', levelName: '', started: false, muted: false, panel: null, musicVol: 60, sfxVol: 70 };
+    let seed = 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const cols = ['#4ff6ff', '#ff5ae6', '#ffffff', '#b9a8ff'];
+    this.particles = Array.from({ length: 24 }, (_, i) => ({
+      x: Math.round(rnd() * 1580), y: Math.round(80 + rnd() * 760), s: 4 + Math.round(rnd() * 6),
+      c: cols[i % 4], d: (5 + rnd() * 6).toFixed(1), delay: (-rnd() * 10).toFixed(1)
+    }));
+    const bub = () => Array.from({ length: 6 }, () => ({ x: Math.round(15 + rnd() * 65), s: 4 + Math.round(rnd() * 5), d: (2.5 + rnd() * 2.5).toFixed(1), delay: (-rnd() * 4).toFixed(1) }));
+    const NAMES = ['ENDOCRINOLOGY', 'CARDIOLOGY', 'PULMONOLOGY', 'GASTROENTEROLOGY', 'NEPHROLOGY', 'HEMATOLOGY & ONCOLOGY', 'INFECTIOUS DISEASE', 'NEUROLOGY', 'PSYCHIATRY', 'OBSTETRICS', 'GYNECOLOGY', 'PEDIATRICS', 'RHEUMATOLOGY & MSK', 'DERMATOLOGY', 'ETHICS & BIOSTATISTICS'];
+    const CX = [143, 413, 678, 943, 1210], CW = [252, 245, 244, 247, 252], RY = [232, 412, 598], RH = [168, 170, 172];
+    this.bossCards = NAMES.map((name, i) => {
+      const r = Math.floor(i / 5), c = i % 5, x = CX[c], y = RY[r], w = CW[c], mid = Math.round(x + w / 2);
+      return { name, x, y, w, h: RH[r], col: (r + c) % 2 === 0 ? '#2ee6ff' : '#ff3df0', ix: mid - 75, iy: y + 4, px: mid - 75, py: y + 84,
+        anim: name === 'CARDIOLOGY' ? 'beat' : 'iconfloat', dur: name === 'CARDIOLOGY' ? 1.25 : 3, d: (-i * 0.37).toFixed(2) };
+    });
+    const LV = [
+      ['The Airways', 410, 628, 162, 162, 442, 652], ['Lung Infections', 705, 618, 160, 158, 737, 640], ['Obstructive Diseases', 1002, 598, 160, 152, 1036, 618],
+      ['Restrictive Diseases', 540, 415, 145, 145, 565, 436], ['Pulmonary Vascular', 782, 413, 143, 147, 806, 434], ['Sleep & Ventilation', 1033, 410, 142, 145, 1055, 430],
+      ['Interstitial Lung Disease', 585, 230, 135, 140, 605, 250], ['Pleural Diseases', 808, 212, 137, 143, 829, 230], ['Acute Respiratory Care', 1025, 198, 135, 142, 1045, 216]
+    ];
+    this.pulmoLevels = LV.map((a, i) => ({ n: i + 1, label: 'Level ' + (i + 1) + ': ' + a[0], name: a[0], x: a[1], y: a[2], w: a[3], h: a[4], ix: a[5], iy: a[6], d: (-i * 0.31).toFixed(2) }));
+    this.rewards = [{ x: 50, d: 0 }, { x: 140, d: -0.8 }, { x: 226, d: -1.6 }];
+    this.falls = [{ x: 418, y: 520, w: 46, h: 90, d: 0 }, { x: 1525, y: 640, w: 60, h: 130, d: -0.5 }, { x: 900, y: 790, w: 50, h: 100, d: -1 }, { x: 360, y: 160, w: 40, h: 90, d: -0.3 }];
+    const CV = [[345, 708, 60, 46], [582, 700, 112, 40], [690, 482, 92, 36], [925, 478, 98, 36], [720, 296, 84, 36], [945, 278, 60, 32], [1165, 264, 78, 34], [866, 682, 128, 40], [1165, 660, 52, 40]];
+    const ORDER = [0, 1, 7, 8, 2, 3, 4, 5, 6];
+    this.chevrons = CV.map((c, i) => ({ x: c[0], y: c[1], w: c[2], h: c[3], d: (-1.8 + ORDER.indexOf(i) * 0.2).toFixed(2) }));
+    this.petals = Array.from({ length: 16 }, () => ({ x: Math.round(1250 + rnd() * 380), y: Math.round(380 + rnd() * 260), s: 5 + Math.round(rnd() * 5), d: (5 + rnd() * 4).toFixed(1), delay: (-rnd() * 9).toFixed(1) }));
+    const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    this.roomCode = Array.from({ length: 6 }, () => AL[Math.floor(Math.random() * AL.length)]).join('');
+    this.timers = [];
+    this.pods = [
+      { x: 40, y: 218, w: 82, h: 185, delay: 0, bubbles: bub() },
+      { x: 166, y: 258, w: 74, h: 158, delay: 1.5, bubbles: bub() }
+    ];
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+    (this.timers || []).forEach((t) => clearTimeout(t));
+    if (this.ac) { try { this.ac.close(); } catch (e) {} }
+  }
+  startAudio() {
+    if (this.ac) { if (this.ac.state === 'suspended') this.ac.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = this.ac = new AC();
+    this.startedAt = performance.now();
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
+    this.master = ac.createGain(); this.master.gain.value = this.state.muted ? 0 : 1; this.master.connect(comp);
+    this.music = ac.createGain(); this.music.gain.value = this.state.musicVol / 100 * 0.7; this.music.connect(this.master);
+    this.sfxBus = ac.createGain(); this.sfxBus.gain.value = this.state.sfxVol / 100; this.sfxBus.connect(this.master);
+    this.delay = ac.createDelay(1); this.delay.delayTime.value = 60 / this.bpm() * 0.75;
+    const fb = ac.createGain(); fb.gain.value = 0.38; const wet = ac.createGain(); wet.gain.value = 0.35;
+    this.delay.connect(fb); fb.connect(this.delay); this.delay.connect(wet); wet.connect(this.music);
+    this.drums = ac.createGain(); this.drums.gain.value = 0.75; this.drums.connect(this.music);
+    const len = ac.sampleRate; this.nbuf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = this.nbuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    this.step = 0; this.nextT = ac.currentTime + 0.12;
+    this.timer = setInterval(() => this.schedule(), 25);
+  }
+  bpm() { return Math.max(60, Math.min(160, this.props.bpm ?? 96)); }
+  mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  voice(type, freq, t, dur, gain, dest, o) {
+    o = o || {};
+    const ac = this.ac, osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t); if (o.detune) osc.detune.value = o.detune;
+    if (o.slide) osc.frequency.exponentialRampToValueAtTime(o.slide, t + dur);
+    const a = o.a || 0.005;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let node = osc;
+    if (o.cut) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(o.cut, t); if (o.cutEnd) f.frequency.exponentialRampToValueAtTime(o.cutEnd, t + dur); f.Q.value = o.q || 1; osc.connect(f); node = f; }
+    node.connect(g); g.connect(dest); if (o.send) g.connect(o.send);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+  noise(t, dur, gain, type, freq, dest) {
+    const ac = this.ac, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = this.nbuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(dest); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
+  }
+  schedule() {
+    const ac = this.ac; if (!ac) return;
+    const six = 60 / this.bpm() / 4;
+    while (this.nextT < ac.currentTime + 0.15) {
+      try { this.playStep(this.step, this.nextT, six); } catch (e) {}
+      this.nextT += six; this.step = (this.step + 1) % 256;
+    }
+  }
+  playStep(step, t, six) {
+    const PROG = [[45, 0], [41, 1], [48, 1], [43, 1], [45, 0], [41, 1], [38, 0], [40, 1]];
+    const MEL = [
+      [[0, 76, 4], [4, 72, 2], [6, 74, 2], [8, 76, 6], [14, 79, 2]],
+      [[0, 77, 6], [6, 76, 2], [8, 72, 8]],
+      [[0, 79, 4], [4, 76, 2], [6, 74, 2], [8, 72, 6], [14, 74, 2]],
+      [[0, 74, 8], [8, 71, 4], [12, 74, 4]],
+      [[0, 76, 4], [4, 72, 2], [6, 74, 2], [8, 76, 6], [14, 81, 2]],
+      [[0, 81, 4], [4, 79, 2], [6, 77, 2], [8, 76, 8]],
+      [[0, 77, 4], [4, 74, 4], [8, 77, 4], [12, 81, 4]],
+      [[0, 80, 8], [8, 76, 4], [12, 71, 4]]
+    ];
+    const bar = Math.floor(step / 16) % 8, s = step % 16, loop = Math.floor(step / 128);
+    const root = PROG[bar][0], ints = PROG[bar][1] ? [0, 4, 7] : [0, 3, 7];
+    const M = this.music;
+    if (s === 0) ints.concat([12]).forEach((iv) => {
+      const f = this.mtof(root + 24 + iv);
+      this.voice('sawtooth', f, t, six * 16, 0.028, M, { a: 0.35, cut: 1400, cutEnd: 500, detune: -9 });
+      this.voice('sawtooth', f, t, six * 16, 0.028, M, { a: 0.35, cut: 1400, cutEnd: 500, detune: 9 });
+    });
+    if (s % 2 === 0) this.voice('sawtooth', this.mtof(root + (s % 4 === 2 ? 12 : 0)), t, six * 1.6, 0.2, M, { cut: 1100, cutEnd: 160, q: 6 });
+    const tones = [ints[0], ints[1], ints[2], 12], pat = [0, 1, 2, 3, 2, 1, 2, 3];
+    this.voice('square', this.mtof(root + 36 + tones[pat[s % 8]]), t, six * 0.9, 0.022, M, { cut: 3200, send: this.delay });
+    MEL[bar].forEach((n) => {
+      if (n[0] !== s) return;
+      const f = this.mtof(n[1]), dur = n[2] * six * 0.95;
+      this.voice('triangle', f, t, dur, 0.13, M, { a: 0.02, send: this.delay });
+      if (loop % 2 === 1) this.voice('square', f, t, dur, 0.03, M, { a: 0.02, cut: 2400, detune: 6 });
+    });
+    const D = this.drums;
+    if (s === 0 || s === 8 || (s === 14 && bar % 2 === 1)) this.voice('sine', 150, t, 0.32, 0.9, D, { slide: 42 });
+    if (s === 4 || s === 12) { this.noise(t, 0.18, 0.3, 'bandpass', 1900, D); this.voice('triangle', 190, t, 0.1, 0.18, D); }
+    if (s % 2 === 1) this.noise(t, 0.04, s % 4 === 3 ? 0.12 : 0.06, 'highpass', 7500, D);
+    if (s === 0 || s === 8) this.voice('sine', 1046.5, t, 0.11, 0.045, M);
+  }
+  sfx(kind) {
+    if (!this.ac) return;
+    const t = this.ac.currentTime + 0.005, B = this.sfxBus;
+    try {
+      if (kind === 'hover') this.voice('square', 880, t, 0.06, 0.05, B, { cut: 3500 });
+      if (kind === 'click') { this.voice('square', 660, t, 0.07, 0.09, B, { cut: 4000 }); this.voice('square', 990, t + 0.06, 0.1, 0.09, B, { cut: 4000 }); }
+      if (kind === 'back') { this.voice('square', 880, t, 0.07, 0.08, B, { cut: 3000 }); this.voice('square', 587, t + 0.06, 0.12, 0.08, B, { cut: 3000 }); }
+      if (kind === 'play') [523.3, 659.3, 784, 1046.5, 1318.5].forEach((f, i) => { this.voice('square', f, t + i * 0.07, 0.16, 0.08, B, { cut: 5000 }); this.voice('triangle', f / 2, t + i * 0.07, 0.2, 0.12, B); });
+    } catch (e) {}
+  }
+  setBus(bus, v) { if (bus && this.ac) bus.gain.setTargetAtTime(v, this.ac.currentTime, 0.05); }
+  open(panel, kind) {
+    if (!this.ac) this.startAudio();
+    this.sfx(kind || 'click');
+    this.setState({ panel, started: true });
+  }
+  onlineVals(st) {
+    const MODES = ['1v1', '2v2'], TABS = [
+      { id: 'ranked', label: 'Ranked', x: 270, w: 358 }, { id: 'casual', label: 'Casual', x: 640, w: 345 }, { id: 'custom', label: 'Custom: create or join a room', x: 1000, w: 328 }];
+    const cur = TABS.find((t) => t.id === st.tab) || TABS[0], mode = MODES[st.modeIdx];
+    const step = (d) => { this.sfx('hover'); this.setState({ modeIdx: (this.state.modeIdx + d + 2) % 2 }); };
+    const info = (infoTitle, infoBody) => { this.open('info'); this.setState({ infoTitle, infoBody }); };
+    return {
+      tabs: TABS.map((t) => ({ ...t, on: t.id === st.tab ? 'true' : 'false', pick: t.id === 'custom'
+        ? () => { this.sfx('play'); this.setState({ screen: 'custom', panel: null }); }
+        : () => { this.sfx('click'); this.setState({ tab: t.id }); } })),
+      tabX: cur.x - 2, tabW: cur.w + 4, rankedOff: st.tab !== 'ranked',
+      modeLabel: mode, modeChanged: st.modeIdx !== 1,
+      modePrev: () => step(-1), modeNext: () => step(1),
+      matchTag: st.tab.toUpperCase() + ' · ' + mode,
+      findMatch: () => { this.open('online', 'play'); this.timers.push(setTimeout(() => window.CD_GO('arena/index.html', { mode: mode, queue: st.tab }), 1800)); },
+      openNotifs: () => info('NOTIFICATIONS', '[YOUR NOTIFICATIONS GO HERE]'),
+      openFriends: () => info('FRIENDS', '[YOUR FRIENDS LIST GOES HERE]'),
+      petals: this.petals, infoTitle: st.infoTitle, infoBody: st.infoBody
+    };
+  }
+  customVals(st) {
+    const two = st.cgMode === '2v2', active = (i) => two || i % 2 === 0, cap = two ? 4 : 2;
+    const S = st.cgSlots, filled = S.filter((x, i) => x && active(i)).length, ready = filled === cap;
+    const BOTS = ['Dr. Byte', 'Nurse Pixel', 'MedBot 3000', 'Dr. Glitch', 'Scalpel.exe', 'Dr. Debug'];
+    const REPLIES = ['gl hf!', 'Scrubbing in…', 'Vitals stable. Ready.', 'Let\'s clear this ward.', 'Beep boop. Ready to operate.'];
+    const sys = (text, extra) => [...this.state.cgMsgs, { sys: true, text }].concat(extra || []).slice(-30);
+    const team = (i) => (i < 2 ? 'Team 1' : 'Team 2');
+    const info = (infoTitle, infoBody) => { this.open('info'); this.setState({ infoTitle, infoBody }); };
+    const later = (fn, ms) => { this.timers.push(setTimeout(fn, ms)); };
+    const addBot = (i) => {
+      const n = this.state.cgBotN, name = BOTS[n % BOTS.length], s = this.state.cgSlots.slice();
+      s[i] = { kind: 'bot', name }; this.sfx('click');
+      this.setState({ cgSlots: s, cgBotN: n + 1, cgMsgs: sys(name + ' joined ' + team(i) + '.') });
+    };
+    const removeBot = (i) => {
+      const s = this.state.cgSlots.slice(), b = s[i]; s[i] = null; this.sfx('back');
+      this.setState({ cgSlots: s, cgMsgs: sys(b.name + ' left the room.') });
+    };
+    const ROWS = [[545, 250], [545, 315], [1030, 250], [1030, 315]];
+    const cgRows = ROWS.map(([x, y], i) => {
+      const o = S[i], on = active(i), t1 = i < 2, you = !!o && o.kind === 'you', bot = !!o && o.kind === 'bot';
+      return {
+        x, y, you, notYou: !you, bot, open: on && !o,
+        border: !on ? '#3a3266' : you ? '#7f8cff' : t1 ? '#5160d8' : '#b04bd0',
+        bg: you ? '#17206e' : t1 ? '#12104a' : '#1a0b3a', op: on ? 1 : 0.55,
+        avatar: o ? '#ffffff' : '#9a94c8',
+        label: !on ? 'Closed in 1v1' : you ? 'Player 1 (You)' : bot ? o.name : 'Empty',
+        font: o ? "600 21px 'Exo 2', sans-serif" : "italic 500 21px 'Exo 2', sans-serif",
+        color: o ? '#ffffff' : '#8f88c8',
+        add: () => addBot(i), remove: () => removeBot(i)
+      };
+    });
+    const msgs = st.cgMsgs.slice(-4).map((m) => m.sys
+      ? { who: '', text: '› ' + m.text, font: "italic 500 16px 'Exo 2', sans-serif", color: '#9c93d8', whoColor: '#9c93d8' }
+      : { who: m.who + ': ', text: m.text, font: "500 18px 'Exo 2', sans-serif", color: '#ffffff', whoColor: m.me ? '#7ff7ff' : '#ff9ff0' });
+    return {
+      cgCreateTab: st.cgTab === 'create', cgJoinTab: st.cgTab === 'join',
+      cgCreatePressed: st.cgTab === 'create' ? 'true' : 'false', cgJoinPressed: st.cgTab === 'join' ? 'true' : 'false',
+      cgTabGlowX: 122, cgTabGlowY: st.cgTab === 'create' ? 130 : 211,
+      cgPickCreate: () => { this.sfx('click'); this.setState({ cgTab: 'create' }); },
+      cgPickJoin: () => { this.sfx('click'); this.setState({ cgTab: 'join', cgJoinErr: '' }); },
+      cgName: st.cgName, cgNameShown: st.cgName.trim() || 'Untitled Room',
+      cgSetName: (e) => this.setState({ cgName: e.target.value }),
+      cgMode: st.cgMode, cgCap: cap, cgCount: filled + ' / ' + cap,
+      cgToggleMode: () => {
+        const m = this.state.cgMode === '2v2' ? '1v1' : '2v2', s = this.state.cgSlots.slice();
+        if (m === '1v1') [[0, 1], [2, 3]].forEach(([a, b]) => {
+          const keep = [s[a], s[b]].filter(Boolean).sort((p, q) => (q.kind === 'you') - (p.kind === 'you'));
+          s[a] = keep[0] || null; s[b] = null;
+        });
+        this.sfx('click'); this.setState({ cgMode: m, cgSlots: s, cgMsgs: sys('Mode set to ' + m + '.') });
+      },
+      cgPrivAria: st.cgPriv ? 'true' : 'false', cgKnobX: st.cgPriv ? 33 : 3,
+      cgSwTrack: st.cgPriv ? 'linear-gradient(90deg,#b0209a,#ff5ae6)' : '#241a52', cgSwBorder: st.cgPriv ? '#ff9ff0' : '#6d64a8',
+      cgSwGlow: st.cgPriv ? '0 0 12px #ff3df0' : 'none',
+      cgTogglePriv: () => { const v = !this.state.cgPriv; this.sfx('click'); this.setState({ cgPriv: v, cgMsgs: sys(v ? 'Room is now private.' : 'Room is now public.') }); },
+      cgPw: st.cgPw, cgSetPw: (e) => this.setState({ cgPw: e.target.value }), cgPwDisabled: !st.cgPriv, cgPwLocked: !st.cgPriv,
+      cgPwType: st.cgShowPw ? 'text' : 'password', cgEyeLabel: st.cgShowPw ? 'Hide password' : 'Show password',
+      cgTogglePw: () => this.setState({ cgShowPw: !this.state.cgShowPw }),
+      cgJoin: st.cgJoin, cgJoinErr: st.cgJoinErr, cgJoinErrOn: !!st.cgJoinErr,
+      cgSetJoin: (e) => this.setState({ cgJoin: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6), cgJoinErr: '' }),
+      cgJoinSubmit: (e) => {
+        e.preventDefault();
+        const c = this.state.cgJoin;
+        if (c.length !== 6) { this.sfx('back'); this.setState({ cgJoinErr: 'Room codes are 6 letters or numbers.' }); return; }
+        this.sfx('play'); info('JOINING ' + c, 'Connecting to the host… [YOUR ONLINE ROOMS GO HERE]');
+      },
+      cgCode: this.roomCode, cgCopyLabel: st.cgCopied ? 'COPIED ✓' : 'COPY',
+      cgCopy: () => {
+        try { navigator.clipboard && navigator.clipboard.writeText(this.roomCode).catch(() => {}); } catch (e) {}
+        this.sfx('click'); this.setState({ cgCopied: true }); later(() => this.setState({ cgCopied: false }), 1600);
+      },
+      cgRows, cgSwap: () => {
+        const s = this.state.cgSlots.slice(), me = s.findIndex((x) => x && x.kind === 'you');
+        const t = (me < 2 ? [2, 3] : [0, 1]).find((i) => active(i) && !s[i]);
+        if (t === undefined) { this.sfx('back'); this.setState({ cgMsgs: sys('No open slot on the other team.') }); return; }
+        s[t] = s[me]; s[me] = null; this.sfx('click');
+        this.setState({ cgSlots: s, cgMsgs: sys('You moved to ' + team(t) + '.') });
+      },
+      cgNoMsgs: st.cgMsgs.length === 0, cgMsgs: msgs,
+      cgDraft: st.cgDraft, cgSetDraft: (e) => this.setState({ cgDraft: e.target.value }),
+      cgSend: (e) => {
+        e.preventDefault();
+        const text = this.state.cgDraft.trim(); if (!text) return;
+        this.sfx('hover');
+        this.setState({ cgDraft: '', cgMsgs: [...this.state.cgMsgs, { who: 'Player 1', me: true, text }].slice(-30) });
+        const bots = this.state.cgSlots.filter((x) => x && x.kind === 'bot');
+        if (bots.length) {
+          const b = bots[Math.floor(Math.random() * bots.length)], r = REPLIES[Math.floor(Math.random() * REPLIES.length)];
+          later(() => this.setState({ cgMsgs: [...this.state.cgMsgs, { who: b.name, text: r }].slice(-30) }), 900);
+        }
+      },
+      cgNotReady: !ready, cgStartDisabled: ready ? 'false' : 'true', cgStartGlow: ready ? '#ff3df0' : 'rgba(120,100,180,.5)',
+      cgNeed: 'Fill every slot to start — use + BOT for open slots (' + filled + ' / ' + cap + ')',
+      cgStart: () => {
+        if (!ready) { this.sfx('back'); return; }
+        this.sfx('play'); info('MATCH STARTING', (st.cgName.trim() || 'Untitled Room') + ' · ' + st.cgMode + ' — entering the arena…');
+        this.timers.push(setTimeout(() => window.CD_GO('arena/index.html', { mode: st.cgMode, room: st.cgName.trim() || 'Untitled Room' }), 1400));
+      }
+    };
+  }
+  renderVals() {
+    const st = this.state, p = st.panel;
+    return {
+      particles: this.particles, pods: this.pods,
+      scanlines: this.props.scanlines ?? true,
+      showHint: !st.started,
+      soundOff: st.muted, soundLabel: st.muted ? 'Turn sound on' : 'Mute sound',
+      musicVol: st.musicVol, sfxVol: st.sfxVol,
+      showPanel: !!p, panelSettings: p === 'settings', panelBoard: p === 'board', panelHow: p === 'how', panelBoss: p === 'boss', panelOnline: p === 'online', onTitle: st.screen === 'title', onMode: st.screen === 'mode', onBoss: st.screen === 'boss', onCustom: st.screen === 'custom', onOnline: st.screen === 'online', panelInfo: p === 'info', onPulmo: st.screen === 'pulmo', panelLevel: p === 'level', panelQuit: p === 'quit',
+      menu: [
+        { label: 'Leaderboard', y: 574, open: () => this.open('board') },
+        { label: 'How to play', y: 656, open: () => this.open('how') },
+        { label: 'Quit', y: 736, open: () => { this.open('quit', 'back'); this.timers.push(setTimeout(() => window.CD_HOME(), 1400)); } }
+      ],
+      unlock: () => { if (!this.ac) { this.startAudio(); this.setState({ started: true }); } else if (this.ac.state === 'suspended') this.ac.resume(); },
+      hover: () => this.sfx('hover'),
+      openPlay: () => { if (!this.ac) this.startAudio(); this.sfx('play'); this.setState({ screen: 'mode', started: true, panel: null }); },
+      goBack: () => { this.sfx('back'); this.setState({ screen: 'title', panel: null }); },
+      pickBoss: () => { if (!this.ac) this.startAudio(); this.sfx('play'); this.setState({ screen: 'boss', started: true, panel: null }); },
+      goMode: () => { this.sfx('back'); this.setState({ screen: 'mode', panel: null }); },
+      bosses: this.bossCards.map((b) => ({ ...b, pick: b.name === 'PULMONOLOGY'
+        ? () => { this.sfx('play'); this.setState({ screen: 'pulmo', panel: null }); }
+        : () => { this.open('boss', 'play'); this.setState({ bossName: b.name }); } })),
+      goBoss: () => { this.sfx('back'); this.setState({ screen: 'boss', panel: null }); },
+      levels: this.pulmoLevels.map((l) => ({ ...l, pick: () => { this.open('level', 'play'); this.setState({ levelTag: 'PULMONOLOGY · LV.' + l.n, levelName: l.name.toUpperCase() }); } })),
+      pickPulmoBoss: () => { this.open('level', 'play'); this.setState({ levelTag: 'PULMONOLOGY · BOSS LEVEL', levelName: 'THE RESPIRATORY OVERLORD' }); },
+      rewards: this.rewards, falls: this.falls, chevrons: this.chevrons,
+      levelTag: st.levelTag, levelName: st.levelName,
+      bossName: st.bossName,
+      pickOnline: () => { if (!this.ac) this.startAudio(); this.sfx('play'); this.setState({ screen: 'online', started: true, panel: null }); },
+      ...this.onlineVals(st),
+      ...this.customVals(st),
+      goOnline: () => { this.sfx('back'); this.setState({ screen: 'online', panel: null }); },
+      openSettings: () => this.open('settings'),
+      closePanel: () => { this.sfx('back'); this.setState({ panel: null }); },
+      toggleMute: () => {
+        if (this.startedAt && performance.now() - this.startedAt < 500) { this.setState({ muted: false, started: true }); return; }
+        if (!this.ac) this.startAudio();
+        const muted = !this.state.muted;
+        this.setBus(this.master, muted ? 0 : 1);
+        this.setState({ muted, started: true });
+      },
+      setMusic: (e) => { const v = Number(e.target.value); this.setBus(this.music, v / 100 * 0.7); this.setState({ musicVol: v }); },
+      setSfx: (e) => { const v = Number(e.target.value); this.setBus(this.sfxBus, v / 100); this.setState({ sfxVol: v }); this.sfx('hover'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

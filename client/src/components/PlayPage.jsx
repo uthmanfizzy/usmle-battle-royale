@@ -15,6 +15,7 @@ import ClueLadderHome, { ClueLadderLobby } from './ClueLadderHome';
 import SystemSprintHome from './SystemSprintHome';
 import { SystemSprintLobby, sendSeen } from './SystemSprint';
 import * as audio from '../audio';
+import SERVER_URL from '../serverUrl';
 
 // Where a duel can draw its questions from. The ids are game_modes tags and
 // are whitelisted server-side — this list is the menu, not the authority.
@@ -181,6 +182,24 @@ const GAME_MODES = [
     facts: ['Step 1 & Step 2 CK', 'Answer out loud', 'Buzzer race with 3+'],
     longDescription: 'Rapid-fire high-yield cards with a friend. One reads the card, the other answers out loud, and the reader rates it. With three or more it becomes a buzzer race. Step 1 draws from Medworld, Step 2 CK from Inner Circle.',
     href: '/hy-blitz',
+    enterLabel: 'Enter HY Blitz ›',
+    supportsSolo: false,
+  },
+  {
+    // A neon pixel dungeon on its own pages (client/public/clinical-dungeon):
+    // the title screen, then the 2v2 quiz battle arena it opens from its
+    // Online menu. Questions come from /api/clinical-dungeon/questions.
+    id: 'clinical_dungeon',
+    name: 'CLINICAL DUNGEON',
+    icon: '🫀',
+    shortDesc: '2v2 quiz battles in a neon pixel dungeon.',
+    meta: '2V2',
+    accent: '79, 246, 255',
+    tagline: 'Answer, charge, strike',
+    facts: ['2v2 battle', 'Mana from answers', '15 s a question'],
+    longDescription: 'Pick your front fighter and team up for a 2v2 battle in the Neon Healer’s Terrace. Every right answer charges your team’s mana. Harder questions charge more. Spend it on a move and choose which enemy takes the hit. A wrong answer lets the other team strike back. Knock out both rivals to win.',
+    href: `/clinical-dungeon/index.html?server=${encodeURIComponent(SERVER_URL)}`,
+    enterLabel: 'Enter the dungeon ›',
     supportsSolo: false,
   },
   {
@@ -747,7 +766,7 @@ export default function PlayPage({
                       {!isEnabled
                         ? <><span aria-hidden="true">🔒</span> Coming soon</>
                         : mode.href
-                          ? 'Enter HY Blitz ›'
+                          ? (mode.enterLabel || 'Enter ›')
                           : active
                           ? <><span aria-hidden="true">✓</span> Selected — deploy below</>
                           : mode.id === 'medjinx' ? 'Enter MedJinx ›'
