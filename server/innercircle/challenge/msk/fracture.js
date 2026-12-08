@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Rheumatology & MSK · Fractures (notes pp. 682-688).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "scaphoid-occult", topic: "Scaphoid fracture", page: 684, kind: "next-step",
+    stem: "A 23-year-old man who works as a professional pianist slipped on ice yesterday and landed on his outstretched right hand. He has aching pain on the radial side of the wrist that is worse when he grips. There is no deformity or swelling of the forearm. Pressing in the anatomic snuffbox and pushing the thumb along its axis toward the wrist both reproduce sharp pain. Radial pulse, capillary refill and median nerve sensation are normal.\nWrist x-rays, including a dedicated scaphoid view: no fracture line.\nHe has a concert tour starting in 3 weeks and asks whether he can simply strap the wrist and keep practicing.\nHe has no medical problems and takes no medications.",
+    options: ["CT or MRI of the wrist now", "Elastic wrist strap and return to playing", "Open reduction and internal fixation", "Short arm cast for 1 week and no further imaging", "Bone scan in 6 weeks if pain persists at that point"],
+    why: [
+      "A strap and return to play would only fit a sprain after a fracture has been excluded; a missed scaphoid fracture risks nonunion.",
+      "ORIF is reserved for a confirmed fracture displaced more than 1 mm.",
+      "A brief cast is only acceptable when it is followed by repeat imaging in 7-10 days.",
+      "Waiting 6 weeks without a diagnosis would expose the proximal pole to osteonecrosis.",
+    ],
+    near: 3,
+    closest: "Immobilizing the wrist is part of the right answer, so a short cast looks sensible. But the cast alone is not enough: early x-rays miss many scaphoid fractures, so either CT or MRI is done now or the wrist is placed in a thumb spica splint and re-imaged in 7-10 days. For a patient who needs a definite answer quickly, cross-sectional imaging now is best.",
+    steps: [
+      "A fall on the outstretched hand with snuffbox tenderness and pain on axial thumb loading suggests a scaphoid fracture.",
+      "Initial x-rays have low sensitivity for scaphoid fractures.",
+      "A missed fracture risks nonunion and osteonecrosis of the proximal fragment.",
+      "Image now with CT or MRI (or splint and repeat x-rays in 7-10 days).",
+    ],
+    reason: "X-ray at the time of injury has low sensitivity for scaphoid fracture. If initial films are negative, CT or MRI of the wrist is recommended; alternatively, immobilize in a thumb spica splint and repeat imaging in 7-10 days. Nondisplaced fractures are casted and followed with serial x-rays for osteonecrosis and nonunion; fractures displaced more than 1 mm need ORIF.",
+    clue: "Snuffbox tenderness after a FOOSH with normal x-rays.",
+    noise: [
+      "His job and upcoming tour push toward a quick return, which does not change the need to exclude a fracture.",
+      "Normal pulses and median nerve function exclude other FOOSH injuries but not a scaphoid fracture.",
+    ],
+    take: "Snuffbox tenderness, negative x-ray: CT/MRI now or spica splint and repeat imaging in 7-10 days.",
+  },
+  {
+    c: "hip-fracture-timing", topic: "Hip fracture", page: 684, kind: "priority",
+    stem: "An 81-year-old woman tripped on a rug at home and could not get up. Her right leg is shortened and externally rotated, and any hip movement is very painful. Before the fall she walked a mile each morning and climbed two flights of stairs without chest pain or dyspnea. She has hypertension treated with amlodipine and hypothyroidism on levothyroxine. Temperature is 36.8 C, blood pressure 148/82 mm Hg, pulse 88/min and SpO2 97% on room air. Heart sounds are normal and lungs are clear.\nHemoglobin: 12.1 g/dL. Creatinine: 0.9 mg/dL. ECG: sinus rhythm, no ischemic changes.\nX-ray: displaced right femoral neck fracture.\nThe medical consultant wants a stress test and a 1-week period of bed rest before any operation.",
+    options: ["Arthroplasty as soon as possible, ideally within 48 hours", "Stress test first and surgery in about a week", "Nonoperative care with bed rest, analgesia and early sitting", "Coronary angiography before any operation", "Skin traction for 6 weeks, then a repeat x-ray"],
+    why: [
+      "Preoperative stress testing would be needed only if she had active cardiac symptoms or poor functional capacity.",
+      "Nonoperative care is reserved for patients who were nonambulatory or have end-stage disease, because it raises mortality.",
+      "Angiography would be indicated for an acute coronary syndrome, which nothing here suggests.",
+      "Prolonged traction is not used for femoral neck fractures and carries the risks of immobility.",
+    ],
+    near: 1,
+    closest: "Cardiac evaluation before surgery sounds cautious. But she had good functional capacity (more than 4 METs), no cardiac symptoms and a normal ECG, so testing would only delay repair. Older patients with hip fractures should go to surgery as soon as reasonably possible; a delay of up to 72 hours is acceptable only to stabilize real medical problems.",
+    steps: [
+      "A shortened, externally rotated leg after a fall indicates a hip fracture; x-ray shows a displaced femoral neck fracture.",
+      "She was fully active before the fall, so surgery is the goal.",
+      "She has good functional capacity, no cardiac symptoms and a normal ECG.",
+      "Operate as soon as reasonably possible; extra testing only delays care.",
+    ],
+    reason: "Femoral neck fractures are managed with ORIF or arthroplasty. Definitive surgery should occur as soon as reasonably possible; it may be delayed up to 72 hours to evaluate surgical risk and ensure medical stability. Nonoperative management carries higher mortality and is reserved for nonambulatory patients or those with end-stage disease.",
+    clue: "Active older woman with a displaced femoral neck fracture and no cardiac symptoms.",
+    noise: [
+      "Hypertension and hypothyroidism are controlled and do not justify delay.",
+      "The consultant's plan is the trap: bed rest itself raises the risk of pneumonia, clots and pressure injury.",
+    ],
+    take: "Hip fracture in a medically stable older adult: surgery as soon as possible (within 72 hours at most).",
+  },
+  {
+    c: "pelvic-binder", topic: "Pelvic fracture", page: 688, kind: "priority",
+    stem: "A 38-year-old motorcyclist is brought to the emergency department after a high-speed crash. He is confused but protecting his airway. Blood pressure is 78/44 mm Hg and pulse 136/min after 2 L of crystalloid, and two units of blood are being started. Breath sounds are equal and the chest x-ray shows no hemothorax or pneumothorax. The FAST scan shows no intraperitoneal fluid. The pelvis is tender and moves when the iliac wings are gently pressed together. There is blood at the urethral meatus.\nPortable pelvic x-ray: widening of the pubic symphysis with disruption of the pelvic ring (open-book pattern).\nThe surgical resident suggests taking him to CT first so the injuries can be mapped.",
+    options: ["Apply a pelvic binder over the greater trochanters", "CT of the abdomen and pelvis with contrast", "Exploratory laparotomy to pack the abdomen", "Insert a Foley catheter to monitor urine output", "Angiography and embolization first, followed by a pelvic binder"],
+    why: [
+      "CT is used only once a patient is hemodynamically stable; taking an unstable patient to the scanner is dangerous.",
+      "Laparotomy would be indicated if the FAST showed intraperitoneal blood.",
+      "Blood at the meatus suggests urethral injury, so a catheter would be avoided until a retrograde urethrogram is done.",
+      "Angiography can be considered after binding if arterial bleeding continues, but it should not delay the binder.",
+    ],
+    near: 4,
+    closest: "Angioembolization does stop pelvic arterial bleeding, so going to angiography looks decisive. But most bleeding from an open-book fracture comes from the torn presacral and lumbar venous plexus. A binder over the greater trochanters is applied immediately, reduces pelvic volume and tamponades that venous bleeding. Angiography is for ongoing instability afterward.",
+    steps: [
+      "He is in hemorrhagic shock with a negative FAST and a clear chest.",
+      "An unstable open-book pelvic fracture is the likely bleeding source.",
+      "The bleeding is mostly venous, from the presacral and lumbar plexus.",
+      "Apply a pelvic binder now to reduce pelvic volume and tamponade bleeding.",
+    ],
+    reason: "Severe pelvic fractures such as the open-book type risk life-threatening hemorrhage from the thin-walled venous plexus. In a hemodynamically unstable patient, a pelvic binder should be applied as soon as possible to decrease pelvic volume and tamponade venous bleeding.",
+    clue: "Shock with a negative FAST and an open-book pelvic fracture.",
+    noise: [
+      "Blood at the urethral meatus is a real injury but is managed later; it mainly matters for catheter placement.",
+      "Confusion may reflect shock or head injury and does not change the first step.",
+    ],
+    take: "Unstable patient with an open-book pelvic fracture: pelvic binder first.",
+  },
+  {
+    c: "supracondylar-compartment", topic: "Supracondylar fracture", page: 685, kind: "complication",
+    stem: "A 6-year-old boy fell from monkey bars onto his outstretched left arm. X-ray showed a displaced supracondylar humerus fracture, which was reduced and pinned yesterday afternoon. The arm was placed in a long-arm splint with the elbow flexed. Overnight he has needed three doses of morphine and is now crying constantly despite them. His forearm is swollen and firm beneath the splint. Passive extension of his fingers causes him to scream. The radial pulse is palpable and his hand is pink with brisk capillary refill. He reports tingling in his fingers but can still oppose his thumb to his index finger.\nTemperature: 37.4 C. Pulse: 128/min.\nThe night nurse thinks the pain reflects normal postoperative discomfort and the pins.",
+    options: ["Acute compartment syndrome of the forearm", "Brachial artery injury with limb ischemia", "Complete median nerve transection", "Pin site infection with early cellulitis", "Expected postoperative pain from the pins"],
+    why: [
+      "Arterial injury would give a pale, cool hand with absent pulses and slow capillary refill.",
+      "Nerve transection would cause numbness and loss of thumb opposition without escalating pain or swelling.",
+      "Pin site infection typically appears after several days with drainage and fever.",
+      "Expected pain would ease with analgesia rather than escalate with pain on passive stretch.",
+    ],
+    near: 1,
+    closest: "Supracondylar fractures classically injure the brachial artery, so a vascular problem comes to mind. But his hand is pink with a palpable pulse and brisk refill. Pain out of proportion that escalates despite opioids, a tense forearm and pain on passive finger extension point to compartment syndrome, and pulses are usually preserved until late. He needs the splint released and fasciotomy.",
+    steps: [
+      "He has a displaced supracondylar fracture, which risks neurovascular injury and compartment syndrome.",
+      "Pain is escalating despite repeated opioids, with a tense forearm.",
+      "Pain on passive finger extension is an early sign of compartment syndrome.",
+      "A pink hand with a pulse does not exclude it; loss of pulses is a late, uncommon finding.",
+    ],
+    reason: "Supracondylar fractures can be complicated by neurovascular injury and compartment syndrome. Early compartment syndrome causes progressive severe pain, tense swelling, pain with passive stretch and paresthesia; loss of pulses is uncommon and late. A child whose pain increases despite multiple analgesics should be presumed to have compartment syndrome.",
+    clue: "Escalating pain despite opioids and pain on passive finger extension.",
+    noise: [
+      "The palpable pulse and pink hand tempt reassurance but do not exclude compartment syndrome.",
+      "The nurse's view that this is ordinary postoperative pain is the trap.",
+    ],
+    take: "Pain out of proportion + pain on passive stretch after a supracondylar fracture: compartment syndrome.",
+  },
+  {
+    c: "neonatal-clavicle", topic: "Neonatal clavicle fracture", page: 685, kind: "prognosis",
+    stem: "A 2-day-old boy weighing 4.6 kg was born at 41 weeks by vacuum-assisted vaginal delivery complicated by shoulder dystocia. His mother has gestational diabetes. Nurses note that he cries when his right arm is moved while dressing him. There is crepitus and a small bump over the middle of the right clavicle. The Moro reflex is weaker on the right because he does not abduct the arm fully, but he grasps well with both hands and flexes both elbows against gravity when stimulated.\nClavicle x-ray: displaced fracture of the middle third of the right clavicle.\nThe parents ask how long the arm will take to heal and whether he will need a brace or surgery.\nPulse is 140/min and respiratory rate 42/min.",
+    options: ["Heals within about 7-10 days with gentle handling", "Needs a figure-of-8 brace for 6 weeks", "Needs open reduction once he is 1 month old", "Likely permanent weakness from a brachial plexus injury", "Needs physical therapy for several months to regain motion"],
+    why: [
+      "A figure-of-8 brace is used for older children and adults with midshaft fractures, not newborns.",
+      "Surgery would only be considered for open or neurovascularly complicated fractures, which this is not.",
+      "A brachial plexus injury would cause a limp arm, often with loss of elbow flexion or grasp, which he does not have.",
+      "Prolonged therapy is not needed because neonatal fractures heal quickly without residual weakness.",
+    ],
+    near: 1,
+    closest: "Midshaft clavicle fractures in older patients are treated with a figure-of-8 brace, so a brace seems logical. In neonates no splint is needed. The arm is handled gently, the sleeve can be pinned to the chest with the elbow at 90 degrees, analgesia is given, and the fracture heals within about 7-10 days.",
+    steps: [
+      "Macrosomia, vacuum delivery and shoulder dystocia are risk factors for clavicle fracture.",
+      "Crepitus, pain with movement and an asymmetric Moro reflex are typical.",
+      "Intact grasp and elbow flexion argue against a brachial plexus injury.",
+      "Neonatal clavicle fractures heal in 7-10 days with gentle handling and no splint.",
+    ],
+    reason: "Neonatal clavicle fracture is linked to macrosomia, instrumental delivery and shoulder dystocia, and causes crying with passive movement, crepitus and an asymmetric Moro reflex. Treatment is reassurance, gentle handling, analgesics and pinning the sleeve to the chest with the elbow flexed. Fractures heal in 7-10 days and no splint is necessary.",
+    clue: "Newborn with crepitus over the clavicle after shoulder dystocia and normal grasp.",
+    noise: [
+      "The weaker Moro reflex tempts a brachial plexus diagnosis, but it reflects pain, not paralysis.",
+      "Maternal diabetes explains the macrosomia and does not change management.",
+    ],
+    take: "Neonatal clavicle fracture: gentle handling, heals in 7-10 days, no splint.",
+  },
+  {
+    c: "stress-fracture-high-risk", topic: "Stress fracture", page: 687, kind: "exception",
+    stem: "A 19-year-old woman on a college track team has 5 weeks of pain in the front of her left shin that started when her coach doubled her weekly mileage. The pain began only during runs but now aches while she walks to class. She has not had a period for 7 months and has lost 6 kg this season. BMI is 17.4 kg/m2. There is point tenderness over the mid-anterior tibia; the rest of the shin is not tender. Hopping on the left leg reproduces the pain.\nTibia x-ray: a horizontal lucent line in the anterior cortex of the mid-tibia (the 'dreaded black line').\nUrine hCG: negative. TSH and prolactin: normal.\nHer coach asks whether 2 weeks of rest and then a gradual return would be enough.",
+    options: ["Non-weight bearing and orthopedic referral", "Two weeks of rest, then a gradual return", "Diffuse shin pain from shin splints; ice and stretching", "Continue running with cushioned shoes and NSAIDs", "Calcium and vitamin D alone, without any other changes"],
+    why: [
+      "Rest and graded return is the usual plan for low-risk stress fractures, such as most metatarsal fractures.",
+      "Shin splints cause diffuse tenderness along the tibia rather than a single point with a cortical line.",
+      "Continued running would risk completion of the fracture; shoes help only for prevention.",
+      "Nutritional support is needed for her low bone density, but it does not treat a high-risk fracture.",
+    ],
+    near: 1,
+    closest: "Most stress fractures are treated with analgesia and reduced weight bearing, so rest and a gradual return sounds standard. But the anterior tibial cortex is a high-risk site prone to delayed union and complete fracture. It requires strict offloading and referral to an orthopedic surgeon. Her amenorrhea and low weight also need treatment.",
+    steps: [
+      "A sudden increase in training with point tenderness suggests a stress fracture.",
+      "Amenorrhea and low weight point to low bone mineral density.",
+      "The anterior tibial cortex is a high-risk site, with a lucent line already visible.",
+      "High-risk stress fractures need orthopedic referral, not routine rest and return.",
+    ],
+    reason: "Stress fractures follow repetitive activity or an abrupt increase in volume, with risk raised by low BMD (eg, functional hypothalamic amenorrhea). They cause localized pain and point tenderness, and x-rays are often negative for 2-3 weeks. Management is analgesia and reduced weight bearing, but high-risk fractures (eg, anterior tibial cortex, 5th metatarsal) need orthopedic referral.",
+    clue: "Point tenderness with a cortical line in the anterior tibia.",
+    noise: [
+      "Her amenorrhea is part of the cause and needs care, but it does not decide fracture management.",
+      "Normal hCG, TSH and prolactin point to functional hypothalamic amenorrhea.",
+    ],
+    take: "Anterior tibial cortex stress fracture: high risk, so offload and refer to orthopedics.",
+  },
+];
