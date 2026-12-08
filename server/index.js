@@ -15,6 +15,7 @@ const path       = require('path');
 const multer     = require('multer');
 const AdmZip     = require('adm-zip');
 const os         = require('os');
+const { attachStoryWorld } = require('./storyWorld');
 const { fromDb, toDb, toPublicQuestion, answerResultPayload, normalizeImport, withShuffledOptions,
   RENAMED_MODE_IDS, currentModeId, currentGameModes,
   MAX_OPTION_IMAGES, normalizeOptionImages, optionImagesToDb,
@@ -4188,6 +4189,24 @@ const onlineUsers = new Map(); // userId -> socketId
 
 io.on('connection', (socket) => {
   console.log('[+] connected:', socket.id, socket.userId ? `(user ${socket.userId})` : '');
+
+  // Story Mode: admins walking Autumn Crossing see each other (server/storyWorld.js).
+  attachStoryWorld(io, socket, {
+    isAdmin: async (s, adminPassword) => {
+      if (adminPassword) {
+        const req = { headers: { 'x-admin-password': adminPassword }, ip: s.handshake.address };
+        if (isOwnerPassword(req)) return true;
+      }
+      if (!s.tokenUserId || !supabase) return false;
+      const { data, error } = await supabase.from('users').select('is_admin').eq('id', s.tokenUserId).maybeSingle();
+      return !error && !!data?.is_admin;
+    },
+    nameOf: async (userId) => {
+      if (!supabase) return null;
+      const { data } = await supabase.from('users').select('username').eq('id', userId).maybeSingle();
+      return data?.username || null;
+    },
+  });
 
   // Handle user coming online
   socket.on('user_online', async (claimedId) => {

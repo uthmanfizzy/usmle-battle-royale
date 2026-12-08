@@ -76,12 +76,42 @@ function walkable(x, y) {
   return WALKABLE.some(p => inPoly(x, y, p));
 }
 // Further down the picture is nearer the viewer, so he grows a little.
-const scaleAt = (y) => 0.36 + 0.14 * (y / WORLD_H);
+const scaleAt = (y) => 0.55 + 0.2 * (y / WORLD_H);
 
-const KEYS = {
-  ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
-  ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
+// Directions by key. `code` is the physical key; `key` is the fallback for
+// keyboards and browsers that report no code.
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const BY_CODE = {
+  ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
 };
+const BY_KEY = {
+  arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down',
+  arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right',
+};
+const dirOf = (e) => BY_CODE[e.code] || BY_KEY[String(e.key || '').toLowerCase()] || null;
+
+const SEND_MS = 100; // how often this player's position goes to the others
+
+// Draws one walker (sprite + shadow + optional name) from a state object
+// { x, y, face, anim, t }.
+function paint(els, s) {
+  const k = s.anim === 'walk' ? FRAMES.walk : FRAMES.idle;
+  const [fx, fy, w, h, ax, ay] = k[Math.floor(s.t * FPS[s.anim]) % k.length];
+  const sc = scaleAt(s.y);
+  const el = els.hero;
+  el.style.width = `${w}px`;
+  el.style.height = `${h}px`;
+  el.style.backgroundPosition = `-${fx}px -${fy}px`;
+  el.style.transformOrigin = `${ax}px ${ay}px`;
+  el.style.transform = `translate(${s.x - ax}px, ${s.y - ay}px) scale(${sc * s.face}, ${sc})`;
+  el.style.zIndex = String(10 + Math.round(s.y));
+  els.shadow.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -50%) scale(${sc / 0.36})`;
+  if (els.name) {
+    els.name.style.transform = `translate(${s.x}px, ${s.y - 232 * sc - 10}px) translate(-50%, -100%)`;
+    els.name.style.zIndex = String(2000 + Math.round(s.y));
+  }
+}
 
 function World() {
   const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
@@ -89,10 +119,13 @@ function World() {
   const stageRef = useRef(null);
   const heroRef = useRef(null);
   const shadowRef = useRef(null);
-  const st = useRef({ ...START, face: 1, keys: new Set(), target: null, anim: 'idle', t: 0, fit: 1 });
+  const st = useRef({ ...START, face: 1, dirs: new Set(), tapped: new Set(), target: null, anim: 'idle', t: 0, fit: 1 });
+  const others = useRef(new Map()); // socket id -> { x, y, tx, ty, face, moving, anim, t, els }
   const [place, setPlace] = useState(null);
   const [loaded, setLoaded] = useState(false);
   const [hint, setHint] = useState(true);
+  const [count, setCount] = useState(0); // other admins here
+  const [online, setOnline] = useState('connecting'); // connecting | on | off
 
   // Fit the whole picture on screen.
   useEffect(() => {
@@ -104,47 +137,126 @@ function World() {
       stageRef.current.style.transform = `translate(-50%, -50%) scale(${s})`;
     }
     fit();
+    viewRef.current?.focus();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
+  }, []);
+
+  // Other admins in the world, over the site's socket (server/storyWorld.js).
+  useEffect(() => {
+    const s = st.current;
+    const stage = stageRef.current;
+    const map = others.current;
+    let alive = true;
+    let socket = null;
+    let weConnected = false;
+
+    function add(p) {
+      if (map.has(p.id)) return;
+      const make = (cls) => { const e = document.createElement('span'); e.className = cls; stage.appendChild(e); return e; };
+      const els = { shadow: make('sw-shadow'), hero: make('sw-hero sw-hero--other'), name: make('sw-name') };
+      els.hero.style.backgroundImage = `url(${SHEET})`;
+      els.name.textContent = p.name;
+      const o = { x: p.x, y: p.y, tx: p.x, ty: p.y, face: p.face, moving: p.moving, anim: 'idle', t: 0, els };
+      map.set(p.id, o);
+      paint(els, o);
+      setCount(map.size);
+    }
+    function remove(id) {
+      const o = map.get(id);
+      if (!o) return;
+      Object.values(o.els).forEach(e => e.remove());
+      map.delete(id);
+      setCount(map.size);
+    }
+
+    const onState = (list) => { (list || []).forEach(add); setOnline('on'); };
+    const onJoined = (p) => add(p);
+    const onMoved = (p) => {
+      const o = map.get(p.id);
+      if (!o) { add(p); return; }
+      o.tx = p.x; o.ty = p.y; o.face = p.face; o.moving = p.moving;
+    };
+    const onLeft = ({ id }) => remove(id);
+    const onDenied = () => setOnline('off');
+    const join = () => {
+      let adminPassword;
+      try { adminPassword = localStorage.getItem('usmle_admin_session') || undefined; } catch { /* storage blocked */ }
+      socket.emit('story_join', { adminPassword, x: s.x, y: s.y, face: s.face });
+    };
+    // A reconnect gets a fresh socket id: start the others over.
+    const onConnect = () => { [...map.keys()].forEach(remove); join(); };
+    const onDisconnect = () => setOnline('connecting');
+
+    import('../socket').then(({ default: sock }) => {
+      if (!alive) return;
+      socket = sock;
+      s.socket = sock;
+      sock.on('story_state', onState);
+      sock.on('story_joined', onJoined);
+      sock.on('story_moved', onMoved);
+      sock.on('story_left', onLeft);
+      sock.on('story_denied', onDenied);
+      sock.on('connect', onConnect);
+      sock.on('disconnect', onDisconnect);
+      if (sock.connected) join();
+      else { weConnected = true; sock.connect(); }
+    }).catch(() => setOnline('off'));
+
+    return () => {
+      alive = false;
+      [...map.keys()].forEach(remove);
+      if (!socket) return;
+      socket.emit('story_leave');
+      socket.off('story_state', onState);
+      socket.off('story_joined', onJoined);
+      socket.off('story_moved', onMoved);
+      socket.off('story_left', onLeft);
+      socket.off('story_denied', onDenied);
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+      if (weConnected) socket.disconnect();
+      s.socket = null;
+    };
   }, []);
 
   useEffect(() => {
     const s = st.current;
     if (debug) window.__storyWorld = s; // ?debug=1: inspect position from the console
+    const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') || e.target?.isContentEditable;
     const down = (e) => {
-      if (!KEYS[e.code]) return;
+      const d = dirOf(e);
+      if (!d || e.ctrlKey || e.metaKey || e.altKey || typing(e)) return;
       e.preventDefault();
-      s.keys.add(e.code);
+      s.dirs.add(d);
+      s.tapped.add(d); // counts for one frame even if released before it
       s.target = null;
       setHint(false);
     };
-    const up = (e) => s.keys.delete(e.code);
-    const blur = () => s.keys.clear();
-    window.addEventListener('keydown', down);
-    window.addEventListener('keyup', up);
+    const up = (e) => { const d = dirOf(e); if (d) s.dirs.delete(d); };
+    const blur = () => s.dirs.clear();
+    // Capture phase, so nothing further down can swallow the keys first.
+    window.addEventListener('keydown', down, true);
+    window.addEventListener('keyup', up, true);
     window.addEventListener('blur', blur);
 
     let raf = 0;
     let last = performance.now();
     let lastPlace = null;
-    function draw() {
-      const k = s.anim === 'walk' ? FRAMES.walk : FRAMES.idle;
-      const [fx, fy, w, h, ax, ay] = k[Math.floor(s.t * FPS[s.anim]) % k.length];
-      const sc = scaleAt(s.y);
-      const el = heroRef.current;
-      el.style.width = `${w}px`;
-      el.style.height = `${h}px`;
-      el.style.backgroundPosition = `-${fx}px -${fy}px`;
-      el.style.transformOrigin = `${ax}px ${ay}px`;
-      el.style.transform = `translate(${s.x - ax}px, ${s.y - ay}px) scale(${sc * s.face}, ${sc})`;
-      shadowRef.current.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -50%) scale(${sc / 0.36})`;
-    }
+    let lastSent = 0;
+    let sentMoving = false;
+    const mine = { hero: heroRef.current, shadow: shadowRef.current };
     function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      // A slow frame still moves him the right distance; only a long stall
+      // (a backgrounded tab) is cut short.
+      const dt = Math.min(0.25, (now - last) / 1000);
       last = now;
       let dx = 0;
       let dy = 0;
-      s.keys.forEach((c) => { dx += KEYS[c][0]; dy += KEYS[c][1]; });
+      // Held keys, plus any pressed and let go since the last frame (a quick tap
+      // on a slow frame would otherwise never be seen).
+      new Set([...s.dirs, ...s.tapped]).forEach((d) => { dx += DIRS[d][0]; dy += DIRS[d][1]; });
+      s.tapped.clear();
       if (!dx && !dy && s.target) {
         dx = s.target.x - s.x;
         dy = s.target.y - s.y;
@@ -153,7 +265,8 @@ function World() {
       const len = Math.hypot(dx, dy);
       let moved = false;
       if (len > 0) {
-        const step = (SPEED * dt * (0.8 + scaleAt(s.y))) / len;
+        const want = SPEED * dt * (0.6 + scaleAt(s.y));
+        const step = Math.min(want, s.target && !s.dirs.size ? len : want) / len;
         const nx = s.x + dx * step;
         const ny = s.y + dy * step;
         // Slide along edges: try the full step, then each axis on its own.
@@ -167,20 +280,40 @@ function World() {
       const anim = moved ? 'walk' : 'idle';
       if (anim !== s.anim) { s.anim = anim; s.t = 0; }
       s.t += dt;
-      draw();
+      paint(mine, s);
+
+      // Tell the others: while walking, a few times a second; once on stopping.
+      if (s.socket?.connected && ((moved && now - lastSent > SEND_MS) || (!moved && sentMoving))) {
+        s.socket.emit('story_move', { x: Math.round(s.x), y: Math.round(s.y), face: s.face, moving: moved });
+        lastSent = now;
+        sentMoving = moved;
+      }
+
+      // The others glide to where they last said they were.
+      const k = 1 - Math.exp(-dt * 10);
+      others.current.forEach((o) => {
+        o.x += (o.tx - o.x) * k;
+        o.y += (o.ty - o.y) * k;
+        const walking = o.moving || Math.hypot(o.tx - o.x, o.ty - o.y) > 2;
+        const a = walking ? 'walk' : 'idle';
+        if (a !== o.anim) { o.anim = a; o.t = 0; }
+        o.t += dt;
+        paint(o.els, o);
+      });
+
       const p = PLACES.find(q => (s.x - q.x) ** 2 + (s.y - q.y) ** 2 < q.r * q.r) || null;
       if (p !== lastPlace) { lastPlace = p; setPlace(p ? p.name : null); }
       raf = requestAnimationFrame(tick);
     }
-    draw();
+    paint(mine, s);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('keydown', down);
-      window.removeEventListener('keyup', up);
+      window.removeEventListener('keydown', down, true);
+      window.removeEventListener('keyup', up, true);
       window.removeEventListener('blur', blur);
     };
-  }, []);
+  }, [debug]);
 
   // Click or tap somewhere: he walks there (and stops at the edge of the path).
   function onPointer(e) {
@@ -190,15 +323,16 @@ function World() {
     const y = (e.clientY - r.top) / f;
     if (debug) console.log(`[${Math.round(x)}, ${Math.round(y)}]`);
     st.current.target = { x, y };
+    viewRef.current?.focus();
     setHint(false);
   }
 
   return (
-    <div className="sw-view" ref={viewRef} onPointerDown={onPointer}>
+    <div className="sw-view" ref={viewRef} tabIndex={-1} onPointerDown={onPointer}>
       <div className="sw-stage" ref={stageRef} style={{ width: WORLD_W, height: WORLD_H }}>
         <img className="sw-scene" src={SCENE} width={WORLD_W} height={WORLD_H} alt="Autumn Crossing: a woodland crossroads with a rope bridge over a waterfall, a shrine, an infirmary and a medic's tent." onLoad={() => setLoaded(true)} draggable={false} />
         <span className="sw-shadow" ref={shadowRef} aria-hidden="true" />
-        <span className="sw-hero" ref={heroRef} style={{ backgroundImage: `url(${SHEET})` }} role="img" aria-label="Daxen" />
+        <span className="sw-hero" ref={heroRef} style={{ backgroundImage: `url(${SHEET})` }} role="img" aria-label="Daxen (you)" />
         {debug && (
           <svg className="sw-debug" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} aria-hidden="true">
             {WALKABLE.map((p, i) => <polygon key={i} points={p.map(q => q.join(',')).join(' ')} />)}
@@ -208,6 +342,11 @@ function World() {
       </div>
       {!loaded && <div className="sw-loading">Entering Autumn Crossing…</div>}
       <div className={`sw-place${place ? ' is-on' : ''}`} aria-live="polite">{place}</div>
+      <div className={`sw-online sw-online--${online}`} aria-live="polite">
+        {online === 'on' && (count ? `${count} other admin${count === 1 ? '' : 's'} here` : 'Only you here')}
+        {online === 'connecting' && 'Connecting…'}
+        {online === 'off' && 'Offline: others cannot see you'}
+      </div>
       {hint && loaded && <div className="sw-hint">Walk with WASD or the arrow keys, or tap where to go</div>}
     </div>
   );

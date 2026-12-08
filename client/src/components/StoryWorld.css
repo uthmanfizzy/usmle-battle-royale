@@ -140,3 +140,40 @@
   .sw-hint { font-size: 11px; white-space: normal; width: 86%; text-align: center; }
   .sw-place { font-size: 14px; }
 }
+
+/* Other admins in the world: the same Daxen, a cooler glow, a name above. */
+.sw-hero--other {
+  filter: drop-shadow(0 0 1.5px rgba(220, 240, 255, 0.95)) drop-shadow(0 0 10px rgba(90, 190, 255, 0.85));
+}
+.sw-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(14, 20, 30, 0.82);
+  border: 1px solid rgba(120, 200, 255, 0.6);
+  color: #e6f4ff;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 20px;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+.sw-view:focus { outline: none; }
+
+.sw-online {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(23, 18, 14, 0.78);
+  border: 1px solid rgba(232, 190, 110, 0.4);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  pointer-events: none;
+}
+.sw-online--on { border-color: rgba(120, 220, 150, 0.6); }
+.sw-online--off { border-color: rgba(255, 120, 120, 0.6); color: #ffb3b3; }
