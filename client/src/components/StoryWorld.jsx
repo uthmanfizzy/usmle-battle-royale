@@ -12,7 +12,10 @@ import './StoryWorld.css';
 
 const WORLD_W = 1448;
 const WORLD_H = 1086;
-const SCENE = '/story/autumn-crossing.webp';
+const SCENE = '/story/autumn-crossing.webp'; // animated, 96 frames, 14 MB
+const SCENE_STILL = '/story/autumn-crossing-still.webp'; // its first frame, under 1 MB
+const ANIM_KEY = 'mv_story_scene_anim'; // 'on' | 'off' | unset (automatic)
+const SLOW_FPS = 20;
 const SHEET = '/clinical-dungeon/arena/assets/7bc7b277559f57d5e77b0326f2f5dae9.webp';
 
 // [x, y, w, h, anchorX, anchorY] — the anchor is between his feet.
@@ -109,7 +112,10 @@ const SEND_MS = 100; // how often this player's position goes to the others
 // { x, y, face, anim, t }.
 function paint(els, s) {
   const k = s.anim === 'walk' ? FRAMES.walk : FRAMES.idle;
-  const [fx, fy, w, h, ax, ay] = k[Math.floor(s.t * FPS[s.anim]) % k.length];
+  // Never index with a negative number: k[-1] is undefined and the destructure
+  // below would throw, which used to kill the whole animation loop.
+  const i = Math.floor(Math.max(0, s.t) * FPS[s.anim]) % k.length;
+  const [fx, fy, w, h, ax, ay] = k[i] || k[0];
   const sc = scaleAt(s.y);
   const el = els.hero;
   el.style.width = `${w}px`;
@@ -139,6 +145,14 @@ function World() {
   const [hint, setHint] = useState(true);
   const [count, setCount] = useState(0); // other admins here
   const [online, setOnline] = useState('connecting'); // connecting | on | off
+  // The animated scene is heavy to draw. It sits over the still one and is
+  // dropped automatically if the device cannot keep up; the toggle overrides.
+  const [animPref, setAnimPref] = useState(() => { try { return localStorage.getItem(ANIM_KEY); } catch { return null; } });
+  const [autoOff, setAutoOff] = useState(false);
+  const [animReady, setAnimReady] = useState(false);
+  const animOn = animPref === 'on' || (animPref !== 'off' && !autoOff);
+  const watchFps = useRef(false);
+  watchFps.current = animOn && animReady && animPref !== 'on';
 
   // Fit the whole picture on screen.
   useEffect(() => {
@@ -258,12 +272,35 @@ function World() {
     let lastPlace = null;
     let lastSent = 0;
     let sentMoving = false;
+    let fpsFrames = 0;
+    let fpsSince = 0;
     const mine = { hero: heroRef.current, shadow: shadowRef.current, name: youRef.current };
     function tick(now) {
+      // Book the next frame first: whatever goes wrong below, the loop (and so
+      // your own movement) keeps running.
+      raf = requestAnimationFrame(tick);
+      try { step(now); } catch (err) {
+        if (!s.lastError) console.warn('[story] frame error —', err);
+        s.lastError = String(err?.message || err);
+      }
+    }
+    function step(now) {
       // A slow frame still moves him the right distance; only a long stall
-      // (a backgrounded tab) is cut short.
-      const dt = Math.min(0.25, (now - last) / 1000);
-      last = now;
+      // (a backgrounded tab) is cut short. The first frame's timestamp can be a
+      // hair EARLIER than the time taken at mount, so never let dt go negative.
+      const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
+      last = Math.max(last, now);
+      // Too slow with the animated scene? Fall back to the still one.
+      if (watchFps.current) {
+        if (!fpsSince) fpsSince = now;
+        fpsFrames += 1;
+        if (now - fpsSince > 4000) {
+          const fps = (fpsFrames * 1000) / (now - fpsSince);
+          fpsFrames = 0;
+          fpsSince = now;
+          if (fps < SLOW_FPS && !document.hidden) setAutoOff(true);
+        }
+      } else { fpsFrames = 0; fpsSince = 0; }
       let dx = 0;
       let dy = 0;
       // Held keys, plus any pressed and let go since the last frame (a quick tap
@@ -320,7 +357,6 @@ function World() {
 
       const p = PLACES.find(q => (s.x - q.x) ** 2 + (s.y - q.y) ** 2 < q.r * q.r) || null;
       if (p !== lastPlace) { lastPlace = p; setPlace(p ? p.name : null); }
-      raf = requestAnimationFrame(tick);
     }
     paint(mine, s);
     raf = requestAnimationFrame(tick);
@@ -347,7 +383,10 @@ function World() {
   return (
     <div className="sw-view" ref={viewRef} tabIndex={-1} onPointerDown={onPointer}>
       <div className="sw-stage" ref={stageRef} style={{ width: WORLD_W, height: WORLD_H }}>
-        <img className="sw-scene" src={SCENE} width={WORLD_W} height={WORLD_H} alt="Autumn Crossing: a woodland crossroads with a rope bridge over a waterfall, a shrine, an infirmary and a medic's tent." onLoad={() => setLoaded(true)} draggable={false} />
+        <img className="sw-scene" src={SCENE_STILL} width={WORLD_W} height={WORLD_H} alt="Autumn Crossing: a woodland crossroads with a rope bridge over a waterfall, a shrine, an infirmary and a medic's tent." onLoad={() => setLoaded(true)} draggable={false} />
+        {animOn && (
+          <img className={`sw-scene sw-scene--anim${animReady ? ' is-ready' : ''}`} src={SCENE} width={WORLD_W} height={WORLD_H} alt="" aria-hidden="true" onLoad={() => setAnimReady(true)} draggable={false} />
+        )}
         <span className="sw-shadow" ref={shadowRef} aria-hidden="true" />
         <span className="sw-hero" ref={heroRef} style={{ backgroundImage: `url(${SHEET})` }} role="img" aria-label="Daxen (you)" />
         <span className="sw-name sw-name--you" ref={youRef} aria-hidden="true">You</span>
@@ -365,6 +404,20 @@ function World() {
         {online === 'connecting' && 'Connecting…'}
         {online === 'off' && 'Offline: others cannot see you'}
       </div>
+      <button
+        type="button"
+        className="sw-anim-toggle"
+        onPointerDown={e => e.stopPropagation()}
+        onClick={() => {
+          const next = animOn ? 'off' : 'on';
+          try { localStorage.setItem(ANIM_KEY, next); } catch { /* not remembered */ }
+          setAnimPref(next);
+          if (next === 'on') setAutoOff(false);
+        }}
+        title={autoOff && animPref !== 'on' ? 'Turned off because this device was running slowly' : undefined}
+      >
+        Scenery: {animOn ? 'Animated' : 'Still'}{autoOff && animPref !== 'on' ? ' (auto)' : ''}
+      </button>
       {hint && loaded && <div className="sw-hint">Walk with WASD or the arrow keys, or tap where to go</div>}
     </div>
   );
