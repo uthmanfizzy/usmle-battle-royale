@@ -17,7 +17,16 @@ EXHIBIT = re.compile(r'exhibit|shown (?:below|in the|here)|(?:image|photograph|x
 FIXES = [(r'(?<=\w)--(?=\w)', '–'), (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) ll\b', r'\1 II'),
          (r'\b(phase|[Tt]ype|[Cc]lass|[Gg]rade|[Ss]tage) Ill\b', r'\1 III'), (r'\bCD([48])- (?=[Tt][ -]|cells)', r'CD\1+ '),
          (r'\bll\b', 'II'), (r'\b(phase|[Tt]ype) l\b', r'\1 I'), (r'\bh t e\b', 'the'), (r'\bRAis\b', 'RA is'), (r'\btransfer ed\b', 'transferred'), (r'\bmetabolical y\b', 'metabolically'),
-         (r'\bpolydac t yly\b', 'polydactyly'), (r'\bpulsa t ile\b', 'pulsatile'), (r' +([,.;:])', r'\1'), (r'\s{2,}', ' ')]
+         (r'\bpolydac t yly\b', 'polydactyly'), (r'\bpulsa t ile\b', 'pulsatile'),
+         # OCR'd exports: a brace for a parenthesis, broken organism names, UTls
+         (r'\{(?=[^{}]*\))', '('), (r'\bClostndi', 'Clostridi'), (r'\bC/ostridi', 'Clostridi'), (r'\bUTls\b', 'UTIs'), (r'\bUTl\b', 'UTI'),
+         (r'(?<=[a-z] )1s\b', 'is'), (r'\blg([MGAED])\b', r'Ig\1'), (r'\bAntigenie\b', 'Antigenic'), (r'\bCyst0scopy\b', 'Cystoscopy'),
+         (r'\blsoniazid\b', 'Isoniazid'), (r' +([,.;:])', r'\1'), (r'\s{2,}', ' ')]
+# "**(Choice** A)" / "**(Choices** A **and** C)" -> "**(Choice A)**", as the other packs read
+CHOICE_HEAD = re.compile(r'^(?:\*\*)?\((Choices?\b(?:[^()]|\*\*)*?)\)(?:\*\*)?')
+def choice_head(l):
+    return CHOICE_HEAD.sub(lambda m: '**(' + re.sub(r'\s+', ' ', m.group(1).replace('**', '')).strip() + ')**', l)
+# "Subject: Microbiology · System: … · Topic: …" closes each question; anything after it is stray
 try:
     DICT = {w.strip().lower() for w in open('/usr/share/dict/words')}
 except OSError:
@@ -113,6 +122,23 @@ def clean_ui(url):
     buf = io.BytesIO(); out.save(buf, 'JPEG', quality=84, optimize=True)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
+def footer(url):
+    """The screenshot exports end with a "Subject / System / Topic · Copyright" strip."""
+    im = Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('L')
+    if im.height >= 160 or im.width / im.height <= 3: return False
+    buf = io.BytesIO(); im.resize((im.width * 2, im.height * 2)).save(buf, 'PNG')
+    t = subprocess.run(['tesseract', 'stdin', 'stdout', '--psm', '6'], input=buf.getvalue(), capture_output=True).stdout.decode('utf8', 'ignore')
+    return bool(re.search(r'Subject\s+System\s+Topic|Copyri', t))
+
+def hide_answer(url, left, right):
+    """A screenshot of picture choices shows the reviewer's tick/cross at the left
+    and each choice's % at the right: paint those columns white."""
+    im = Image.open(io.BytesIO(base64.b64decode(url.split(',', 1)[1]))).convert('RGB')
+    a = np.asarray(im).copy(); W = a.shape[1]
+    a[:, :int(W * left)] = 255; a[:, int(W * right):] = 255
+    buf = io.BytesIO(); Image.fromarray(a).save(buf, 'JPEG', quality=84, optimize=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
+
 images, out, skipped = {}, [], []
 for q in items:
     n = str(q['n'])
@@ -120,16 +146,18 @@ for q in items:
     choices, correct, pct = q['choices'], q['correct'], q['pct']
     if rc: choices, correct, pct = rc['choices'], rc['correct'], rc.get('pct', pct)
     for k, v in ov.get('choice_fix', {}).get(n, {}).items(): choices[L.index(k)] = v
-    choices = [fix(c) for c in choices]
+    choices = [re.sub(r'\s*[({]\d+\s*%\)\s*$', '', fix(c)) for c in choices]   # a "(12%)" the parser missed
     if len(choices) < 3 or not correct or L.index(correct) >= len(choices) or not q['explanation']:
         skipped.append(q['n']); continue
-    stem = [fix(l) for l in q['question'].split('\n') if l.strip()]
+    stem_text = ov.get('stem_replace', {}).get(n, q['question'])
+    stem = [fix(l) for l in stem_text.split('\n') if l.strip()]
+    stem = [l for i, l in enumerate(stem) if not (i and stem[i - 1].endswith(l))]   # a line the export printed twice
     qs = [i for i, l in enumerate(stem) if l.rstrip().endswith('?')]
     if qs: stem = stem[:qs[-1] + 1]          # drop stray text the export leaves after the question
     # rejoin hard-wrapped stem lines (a wrapped line runs near the full width); lab rows stay separate
     joined, prev = [], 0
     for l in stem:
-        if joined and prev >= 80:
+        if joined and prev >= 80 and n not in ov.get('stem_replace', {}):   # a typed stem is already in paragraphs
             joined[-1] += ' ' + l
         else:
             joined.append(l)
@@ -141,8 +169,18 @@ for q in items:
     if rc and rc.get('columns'): stem.append('Columns: ' + rc['columns'])
     # The export files a stem's exhibit under the explanation. When the stem
     # points at a picture and has none, its first capture there is the exhibit.
-    ex_imgs = list(q['explanation_images'])
-    stem_imgs = list(q['stem_images'])
+    ex_imgs = [e for k, e in enumerate(q['explanation_images']) if k not in ov.get('expl_drop_images', {}).get(n, [])]
+    stem_imgs = [] if n in ov.get('drop_stem_images', []) else list(q['stem_images'])   # stem typed into stem_replace
+    if n in ov.get('stem_images_to_expl', []):          # an explanation figure the export drew mid-stem
+        ex_imgs = [{'image': u, 'pos': 0} for u in stem_imgs] + ex_imgs; stem_imgs = []
+    if rc and rc.get('choice_image') and q.get('choice_img'):   # choices that are pictures (graphs)
+        u = clean_ui(q['choice_img'])
+        if u: stem_imgs.append(hide_answer(u, *rc.get('hide', (0.07, 0.86))))
+    expl = q['explanation'].split('\n')
+    cut = next((i for i, l in enumerate(expl) if re.match(r'^Subject:.*·', l)), None)
+    if cut is not None: expl = expl[:cut]
+    if n in ov.get('expl_replace_first', {}): expl[0] = ov['expl_replace_first'][n]
+    ex_imgs = [dict(e, pos=min(e['pos'], len(expl))) for e in ex_imgs]
     if not stem_imgs and EXHIBIT.search(' '.join(stem)):
         first = next((e for e in ex_imgs if e.get('view') and e['pos'] == 0), None)
         if first:
@@ -156,11 +194,11 @@ for q in items:
     eimgs = []
     for e in ex_imgs:
         u = clean_ui(e['image'])
-        if not u: continue
+        if not u or footer(u): continue
         k = f'{qid}-e{len(eimgs) + 1}'; images[k] = u; eimgs.append({'image': k, 'pos': e['pos']})
     it = {'question_id': qid, 'question': '\n'.join(stem), 'choices': choices, 'correct': correct,
           'category': CATEGORY, 'difficulty': 'hard' if pct is not None and pct < 45 else 'easy',
-          'explanation': '\n'.join(fix(l) for l in q['explanation'].split('\n')), 'game_modes': ['uworld_adventure']}
+          'explanation': '\n'.join(choice_head(fix(l)) for l in expl), 'game_modes': ['uworld_adventure']}
     if skeys: it['image'] = skeys[0]
     if len(skeys) > 1: it['stem_images'] = skeys
     if eimgs: it['explanation_images'] = eimgs
