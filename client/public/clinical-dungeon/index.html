@@ -567,7 +567,6 @@ input[type=range]{accent-color:#ff4fe0;width:100%}
 <h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">SETTINGS</h2>
 <label style="display: flex; flex-direction: column; gap: 10px; font-size: 24px">Music volume: {{musicVol}}<input type="range" min="0" max="100" value="{{musicVol}}" onChange="{{setMusic}}"></label>
 <label style="display: flex; flex-direction: column; gap: 10px; font-size: 24px">Sound effects: {{sfxVol}}<input type="range" min="0" max="100" value="{{sfxVol}}" onChange="{{setSfx}}"></label>
-<label style="display: flex; flex-direction: column; gap: 10px; font-size: 24px">Your name online<input class="cgi" maxlength="18" value="{{myName}}" onChange="{{setMyName}}" onBlur="{{saveMyName}}" aria-label="Your name online" style="height: 44px; padding: 0 12px; border: 2px solid #2ee6ff; border-radius: 6px; background: #140c3d; font-size: 22px"></label>
 </sc-if>
 <sc-if value="{{panelBoard}}" hint-placeholder-val="{{ false }}">
 <h2 style="margin: 0; font: 400 28px 'Press Start 2P', monospace; color: #4ff6ff; text-shadow: 0 0 12px #2ee6ff">LEADERBOARD</h2>
@@ -627,7 +626,7 @@ const BOSS_SYS = { ENDOCRINOLOGY: 'endo', CARDIOLOGY: 'cardio', PULMONOLOGY: 'pu
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { screen: 'title', cgTab: 'create', cgName: 'My Room', cgMode: '2v2', cgPriv: false, cgPw: '', cgShowPw: false, room: null, online: false, mm: null, cgNote: '', cgNoteAt: 0, cgJoinPw: '', cgJoinNeedPw: false, cgJoining: false, infoRows: [], myName: (window.CD_NET && window.CD_NET.name) || '', cgDraft: '', cgJoin: '', cgJoinErr: '', cgCopied: false, tab: 'ranked', modeIdx: 1, infoTitle: '', infoBody: '', bossName: '', levelTag: '', levelName: '', started: false, muted: false, panel: null, musicVol: 60, sfxVol: 70 };
+    this.state = { screen: 'title', cgTab: 'create', cgName: 'My Room', cgMode: '2v2', cgPriv: false, cgPw: '', cgShowPw: false, room: null, online: false, mm: null, cgNote: '', cgNoteAt: 0, cgJoinPw: '', cgJoinNeedPw: false, cgJoining: false, infoRows: [], myName: (window.CD_NET && window.CD_NET.name) || '', cgDraft: '', cgJoin: '', cgJoinErr: '', cgCopied: false, tab: 'ranked', modeIdx: 1, infoTitle: '', infoBody: '', bossName: '', levelTag: '', levelName: '', started: false, muted: false, panel: null, musicVol: 5, sfxVol: 70 };
     let seed = 7;
     const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
     const cols = ['#4ff6ff', '#ff5ae6', '#ffffff', '#b9a8ff'];
@@ -1083,9 +1082,6 @@ class Component extends DCLogic {
         this.setState({ panel: null, mm: null });
       },
       closeLabel: st.panel === 'online' && st.mm && !st.mm.found ? 'CANCEL' : 'BACK',
-      myName: st.myName,
-      setMyName: (e) => this.setState({ myName: e.target.value.slice(0, 18) }),
-      saveMyName: () => { const N = this.net(); if (N) { N.setName(this.state.myName); this.setState({ myName: N.name }); } },
       ...(() => {
         let rec = [];
         try { rec = JSON.parse(localStorage.getItem('cdRecords') || '[]'); } catch (e) {}
