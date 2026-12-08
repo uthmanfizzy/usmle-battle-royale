@@ -50,9 +50,9 @@ const crypto = require('crypto');
 const KIND = { MECHANISM: 'Mechanism', ASSOCIATION: 'Association', BUZZWORD: 'Buzzword', TRIAD: 'Triad', DEFICIENCY: 'Deficiency', SIDE_EFFECT: 'Side effect' };
 const hashId = (prefix, text) => `${prefix}-${crypto.createHash('sha1').update(text).digest('hex').slice(0, 10)}`;
 
-// Medworld pulmonology: one Buzz Fun card per Medworld (UWorld Adventure)
+// Medworld pulmonology: one Buzz Fun card per Medworld
 // pulmonology question, already cut down to its single concept
-// (server/buzzfun/uworld/pulmonology.js). Built from that file, so a card fixed
+// (server/buzzfun/medworld/pulmonology.js). Built from that file, so a card fixed
 // there is fixed here too. Card id = the Medworld question id (PL-nnn).
 // `wrong` (the Buzz Fun card's three wrong answers) feeds the arbiter's
 // "one of these four" hint.
@@ -61,15 +61,15 @@ const hashId = (prefix, text) => `${prefix}-${crypto.createHash('sha1').update(t
 const ASKS = {
   ...require('./asks/pulmonology'), ...require('./asks/cardiology1'), ...require('./asks/cardiology2'), ...require('./asks/immunology'),
 };
-const mwPulm = require('../buzzfun/uworld/pulmonology').map(r => ({
+const mwPulm = require('../buzzfun/medworld/pulmonology').map(r => ({
   id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
-// Medworld cardiology: the same, from server/buzzfun/uworld/cardiology.js (CA-nnn).
-const mwCardio = require('../buzzfun/uworld/cardiology').map(r => ({
+// Medworld cardiology: the same, from server/buzzfun/medworld/cardiology.js (CA-nnn).
+const mwCardio = require('../buzzfun/medworld/cardiology').map(r => ({
   id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
-// Medworld immunology: the same, from server/buzzfun/uworld/immunology.js (IM-nnn).
-const mwImmuno = require('../buzzfun/uworld/immunology').map(r => ({
+// Medworld immunology: the same, from server/buzzfun/medworld/immunology.js (IM-nnn).
+const mwImmuno = require('../buzzfun/medworld/immunology').map(r => ({
   id: r[0], topic: r[2], q: r[3], ask: ASKS[r[0]] || '', a: r[4], why: (r[6] || [])[0] || '', kind: KIND[r[1]] || '', wrong: r[5] || [],
 }));
 const icOb = require('./decks/ic_ob').map(r => ({ id: hashId('ob', r[1]), topic: r[0], q: r[1], a: r[2], why: r[3] || '', kind: '' }));

@@ -1,8 +1,8 @@
 'use strict';
 /**
- * UWorld Buzz Fun — Pulmonology.
+ * Medworld Buzz Fun — Pulmonology.
  *
- * One card per UWorld Adventure pulmonology question: the long case is cut
+ * One card per Medworld pulmonology question: the long case is cut
  * down to the one concept it tests, so a player learns what the question
  * teaches without wading through the vignette. Written in our own words —
  * no stem or explanation text is copied.
@@ -15,7 +15,7 @@
  * the mechanism behind it, and why the tempting alternative is wrong or the
  * related fact the exam asks next.
  *
- * sourceId is the UWorld Adventure question it was built from (PL-nnn); the
+ * sourceId is the Medworld question it was built from (PL-nnn); the
  * card id is BFU-<sourceId>. Run `node server/buzzfun/check.js` after editing.
  */
 module.exports = [

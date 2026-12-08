@@ -197,7 +197,7 @@ html[data-study="on"] .solo-body .rr-explanation > strong {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   LAYER 1 — UWorld-style two-pane SoloGame answer screen
+   LAYER 1 — Medworld-style two-pane SoloGame answer screen
    SoloGame only (.solo-screen / .solo-body). Everything gated behind
    html[data-study="on"]; the two-pane grid additionally requires the
    data-expl-layout attribute, which SoloGame only sets when study is on.

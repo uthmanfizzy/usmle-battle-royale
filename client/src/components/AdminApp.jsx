@@ -54,9 +54,9 @@ const GAME_MODES = [
   // Optional: the Medathon already draws on the Battle Royale pool, so this
   // tag is only needed to put a question in the marathon and nowhere else.
   { id: 'medathon',       label: 'Medathon',       icon: '🏁', color: '#d6a13f' },
-  // /uworld-adventure serves ONLY questions carrying this tag — see
-  // UWORLD_MODE below and the game_modes filter on GET /api/questions/unseen.
-  { id: 'uworld_adventure', label: 'Medworld', icon: '🌍', color: '#3f7fd6' },
+  // /medworld serves ONLY questions carrying this tag — see
+  // MEDWORLD_MODE below and the game_modes filter on GET /api/questions/unseen.
+  { id: 'medworld', label: 'Medworld', icon: '🌍', color: '#3f7fd6' },
   { id: 'saudi_mle',        label: 'Saudi MLE',        icon: '🇸🇦', color: '#16895a' },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire', icon: '⚡', color: '#e2aa20' },
   // Rapid Fire's Step 2 CK pool. The plain tag above is Step 1.
@@ -73,7 +73,7 @@ const GAME_MODES = [
 
 // The game_modes tag and its matching special folder id are the SAME string;
 // keeping one constant makes the folder/tag pairing impossible to desync.
-const UWORLD_MODE = 'uworld_adventure';
+const MEDWORLD_MODE = 'medworld';
 const ORE_LDS_MODE = 'ore_lds';
 const SAUDI_MLE_MODE = 'saudi_mle';
 const OET_MODE = 'oet';
@@ -89,7 +89,7 @@ const inBankScope = (q, tag) => (q.game_modes || []).some(t => (BANK_TAG_FAMILY[
 // Folders that scope by game_modes TAG rather than by subject/category.
 // Anything true of one is true of the other, so they are listed once here
 // instead of being special-cased separately at each site below.
-const QUESTION_BANK_FOLDERS = [UWORLD_MODE, SAUDI_MLE_MODE, MEHLMAN_MODE, OET_MODE];
+const QUESTION_BANK_FOLDERS = [MEDWORLD_MODE, SAUDI_MLE_MODE, MEHLMAN_MODE, OET_MODE];
 
 const TOWER_ZONE_LABELS = [
   'Zone 1 — Biochemistry',
@@ -116,7 +116,7 @@ const FOLDERS = [
   { id: '__needs_update__', label: 'Needs an update',              icon: '✏️', prefix: null,  special: true  },
   { id: 'buzz_fun',         label: 'Buzz Fun',                     icon: '⚡', prefix: 'BF',  special: true  },
   { id: 'scan_master',      label: 'Scan Master',                  icon: '🔬', prefix: 'SM',  special: true  },
-  { id: 'uworld_adventure', label: 'Medworld',             icon: '🌍', prefix: null,  special: true  },
+  { id: 'medworld', label: 'Medworld',             icon: '🌍', prefix: null,  special: true  },
   { id: 'saudi_mle',        label: 'Saudi MLE',                    icon: '🇸🇦', prefix: null,  special: true  },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire',         icon: '⚡', prefix: null,  special: true  },
   { id: 'oet',              label: 'OET',                          icon: '🇬🇧', prefix: null,  special: true  },
@@ -1925,7 +1925,7 @@ function RowImageDrop({ questionId, field, label, url, onUploaded, basePath = '/
  */
 /**
  * Which subjects one question bank shows to players. Per BANK, not global: the
- * old global subjects.active flag governed every mode at once, so UWorld
+ * old global subjects.active flag governed every mode at once, so Medworld
  * Adventure and Saudi MLE could not offer different subject sets.
  *
  * Stored in gameSettings.questionBankSubjects[modeId], so no migration — the
@@ -2831,7 +2831,7 @@ function QuestionsPanel({ subjects = [], scopeTag = null }) {
     : searched.filter(q => (q.game_modes || []).includes(gameModeFilter));
 
   // Step 6 — subject filter. ANDs with everything above, so the special folders
-  // stay useful: "UWorld Adventure + Biochemistry" narrows the tagged pool to
+  // stay useful: "Medworld + Biochemistry" narrows the tagged pool to
   // one subject rather than replacing the folder's own filter.
   // Matches on subject OR category with the same case-insensitive fallbacks the
   // Step 1 folder matcher uses — the two must agree on what "is this subject"
@@ -2891,7 +2891,7 @@ function QuestionsPanel({ subjects = [], scopeTag = null }) {
   );
 
   return (
-    <div className={`ap-questions${scopeTag ? ' ap-uworld' : ''}`}>
+    <div className={`ap-questions${scopeTag ? ' ap-medworld' : ''}`}>
       <div className={`ap-qm-layout${sideOpen ? '' : ' ap-qm-layout--wide'}`}>
 
         {/* ── Folder Sidebar ───────────────────────────────────────── */}
@@ -3576,7 +3576,7 @@ function QuestionsPanel({ subjects = [], scopeTag = null }) {
                       <th>Image</th>
                       {/* Game modes, topic and tower floor carry no information in
                           the Medworld view: every question there is tagged
-                          uworld_adventure by definition, topics are unused, and a
+                          medworld by definition, topics are unused, and a
                           tagged question is never a tower question. Three columns
                           of the same badge and two dashes. */}
                       {!scopeTag && <th>Game Modes</th>}
@@ -6476,7 +6476,7 @@ function LevelVideosField({ levelId }) {
 let activeImageLibraryChapter = null;
 
 // `bank` = { mode, subject } switches the same library to a question bank's
-// subject (UWorld Adventure / Saudi MLE) instead of a Journey chapter.
+// subject (Medworld / Saudi MLE) instead of a Journey chapter.
 function ChapterImageLibrary({ chapterId, bank = null }) {
   const libKey = bank ? `bank:${bank.mode}:${bank.subject}` : chapterId;
   const listUrl = bank
@@ -11122,9 +11122,9 @@ function JourneyPageEditor() {
  */
 // What a bank's clocks are when nobody has overridden them, so the control can
 // show the real number rather than an empty slider. Read from the modes config
-// itself; the +10 is UWorld Adventure's own bonus in SoloGame, mirrored here.
+// itself; the +10 is Medworld's own bonus in SoloGame, mirrored here.
 const QUESTION_BANK_FALLBACK = Object.fromEntries(QUESTION_BANK_MODES.map(m => {
-  const bonus = m.id === 'uworld_adventure' ? 10 : 0;
+  const bonus = m.id === 'medworld' ? 10 : 0;
   return [m.id, {
     question: m.questionSeconds ?? (70 + bonus),
     explanation: m.explanationSeconds ?? (75 + bonus),
@@ -11400,7 +11400,7 @@ const ADMIN_GAMES = [
   { id: 'journey_rapid', icon: '⚡', label: 'First Aid Journey', sub: 'Concise',  track: 'rapid' },
   { id: 'saudi_mle',    icon: '📗', label: 'SMLE' },
   { id: 'hyflashcards', icon: '🎴', label: 'HY Flashcards' },
-  { id: 'uworld',       icon: '🌍', label: 'Medworld' },
+  { id: 'medworld',       icon: '🌍', label: 'Medworld' },
   { id: 'medathon',     icon: '🏁', label: 'Medathon' },
   { id: 'anking',       icon: '🃏', label: 'AnKing' },
   { id: 'anki_decks',   icon: '🧠', label: 'Anki Decks', sub: 'Step 2 CK' },
@@ -11659,21 +11659,21 @@ function GamesPanel({ subjects }) {
           </ErrorBoundary>
           </>
         )}
-        {game === 'uworld'       && (
+        {game === 'medworld'       && (
           <>
             <ErrorBoundary>
-              <GameModeSettingsPanel bankModeId={UWORLD_MODE} bankLabel="Medworld" />
+              <GameModeSettingsPanel bankModeId={MEDWORLD_MODE} bankLabel="Medworld" />
             </ErrorBoundary>
             <ErrorBoundary>
-            <QuestionBankPackImport modeId={UWORLD_MODE} modeLabel="Medworld" />
+            <QuestionBankPackImport modeId={MEDWORLD_MODE} modeLabel="Medworld" />
             <QuestionPicturePackImport modeLabel="Medworld" />
-            <QuestionBankSubjectsPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
-            <QuestionBankImagesPanel modeId={UWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
-            <QuestionsPanel subjects={subjects} scopeTag={UWORLD_MODE} />
+            <QuestionBankSubjectsPanel modeId={MEDWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
+            <QuestionBankImagesPanel modeId={MEDWORLD_MODE} modeLabel="Medworld" subjects={subjects} />
+            <QuestionsPanel subjects={subjects} scopeTag={MEDWORLD_MODE} />
           </ErrorBoundary>
           </>
         )}
-        {/* The dental bank: the same question-bank machine as UWorld and SMLE,
+        {/* The dental bank: the same question-bank machine as Medworld and SMLE,
             pointed at its own tag. Shown to students whose course is Dentistry. */}
         {game === 'ore_lds'      && (
           <>

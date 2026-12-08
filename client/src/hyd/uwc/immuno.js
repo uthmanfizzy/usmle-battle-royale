@@ -1,5 +1,5 @@
 /**
- * UW Concise · Immunology.
+ * MW Concise · Immunology.
  *
  * A shorter version of each MW Original immunology question (its IM id is
  * `src`), same rules as nephrology and pulmonology: facts as the original

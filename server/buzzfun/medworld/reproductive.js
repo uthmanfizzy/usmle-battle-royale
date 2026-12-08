@@ -1,10 +1,10 @@
 'use strict';
 /**
- * UWorld Buzz Fun — Reproductive.
+ * Medworld Buzz Fun — Reproductive.
  *
- * One card per UWorld Adventure reproductive question (192, OB-024 … OB-215),
+ * One card per Medworld reproductive question (192, OB-024 … OB-215),
  * cut down to the one concept it tests. Written in our own words — no stem or
- * explanation text is copied. Same rules as the other UWorld decks: the answer
+ * explanation text is copied. Same rules as the other Medworld decks: the answer
  * matches the wrong answers in style and length, and the explanation is three
  * full sentences.
  *

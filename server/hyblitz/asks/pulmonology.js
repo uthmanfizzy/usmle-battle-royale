@@ -1,7 +1,7 @@
 'use strict';
 /**
  * HY Blitz · Medworld Pulmonology — the question each card asks, shown under
- * the clue. Keyed by card id (PL-nnn, as in server/buzzfun/uworld/pulmonology.js).
+ * the clue. Keyed by card id (PL-nnn, as in server/buzzfun/medworld/pulmonology.js).
  * Original wording. `node server/hyblitz/check.js` fails if a card has none.
  *
  * Each question says exactly what kind of answer is wanted (a drug, an

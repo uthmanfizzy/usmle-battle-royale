@@ -41,7 +41,7 @@ const SYSTEM_ICON = {
 const iconFor = (id) => SYSTEM_ICON[id] || '🧭';
 const LETTERS = 'ABCDEFGHIJ';
 const COUNTS = [10, 20, 40, 0]; // 0 = every question that matches
-// The UWorld Adventure clocks: 80 s to answer, 85 s on the explanation.
+// The Medworld clocks: 80 s to answer, 85 s on the explanation.
 const TIME_LIMIT = 80;
 const EXPL_LIMIT = 85;
 const TIMED_KEY = 'mv_amboss200_timed';
@@ -301,7 +301,7 @@ function RateBar({ current, onRate, problem }) {
 // ── Expedition ──────────────────────────────────────────────────────────────
 function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed, combo, score, rating, onRate, rateProblem, signedIn }) {
   const q = qs[idx];
-  // Two clocks, as in UWorld Adventure: the question's, then the
+  // Two clocks, as in Medworld: the question's, then the
   // explanation's. The explanation clock can be paused; when it runs out an
   // unrated question waits for a rating (rating is what moves you on), and
   // anyone who cannot rate is moved on.
@@ -331,7 +331,7 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
     setTimeout(onNext, 700);
   }
 
-  // Highlighting, as in UWorld Adventure.
+  // Highlighting, as in Medworld.
   const rights = useHighlightRights();
   const hl = useQuestionHighlights(q?.id, rights);
   const stemRef = useRef(null);

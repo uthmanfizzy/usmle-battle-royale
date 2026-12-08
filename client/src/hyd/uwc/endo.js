@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology.
+ * MW Concise · Endocrinology.
  *
  * A shorter version of each MW Original endocrinology question (its EN id is
  * `src`), same rules as nephrology, pulmonology and immunology: facts as the

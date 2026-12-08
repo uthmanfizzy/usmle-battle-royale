@@ -120,10 +120,10 @@
   box-shadow: 0 0 28px rgba(193, 41, 30, 0.45);
 }
 
-/* Blue variant — UWorld Adventure. The mockup deliberately sets this campaign
+/* Blue variant — Medworld. The mockup deliberately sets this campaign
    apart from its red siblings: blue rule + glow, blue title, and cooler stripes
    in the art panel. Same geometry as the base card, colour only. Kept in step
-   with the /uworld-adventure page, which is blue end to end. */
+   with the /medworld page, which is blue end to end. */
 .ms-journey-card--blue {
   border-color: #3f7fd6;
   box-shadow: 0 0 18px rgba(47, 111, 209, 0.2);
@@ -139,7 +139,7 @@
 
 
 
-/* Orange variant — Flashcards. Same treatment as the blue UWorld variant:
+/* Orange variant — Flashcards. Same treatment as the blue Medworld variant:
    coloured rule + glow, coloured title, warmer stripes in the art panel. */
 .ms-journey-card--orange {
   border-color: #d6813f;
@@ -684,7 +684,7 @@
    two up whatever the copy does. */
 .ms-cards:not(.ms-cards--story) { align-items: stretch; }
 
-/* Green variant — Saudi MLE. Same treatment as the blue UWorld variant it sits
+/* Green variant — Saudi MLE. Same treatment as the blue Medworld variant it sits
    beside: coloured rule + glow, coloured title, tinted stripes in the art
    panel. Green after the Saudi flag, and far enough from the blue above that
    the two question-bank modes are never mistaken for each other. */
@@ -784,7 +784,7 @@
    and would leave these uncoloured, which is the whole point of the block. */
 .ms-journey-card                 { --ms-accent-rgb: 193, 41, 30; }   /* red — First Aid Journey */
 .ms-journey-card--orange         { --ms-accent-rgb: 240, 168, 96; }  /* amber — Flashcards */
-.ms-journey-card--blue           { --ms-accent-rgb: 63, 127, 214; }  /* blue — UWorld Adventure */
+.ms-journey-card--blue           { --ms-accent-rgb: 63, 127, 214; }  /* blue — Medworld */
 .ms-journey-card--green          { --ms-accent-rgb: 31, 158, 106; }  /* green — Saudi MLE */
 .ms-journey-card--yellow         { --ms-accent-rgb: 226, 170, 32; }  /* yellow — Mehlman Rapid Fire */
 .ms-journey-card--violet         { --ms-accent-rgb: 150, 106, 232; } /* violet — Minigames */
@@ -902,7 +902,7 @@
        auto-fit the cards may occupy one row or two, so pinning it to row 2
        would overlap them as soon as the grid wrapped. */
     grid-column: 1 / -1;
-    /* The decks sit BETWEEN the Flashcards card and UWorld in the DOM, so as a
+    /* The decks sit BETWEEN the Flashcards card and Medworld in the DOM, so as a
        row-spanning grid item they split the row and pushed the last two
        campaigns onto a third. `order` moves them past every card without
        moving the markup, which keeps the panel next to its own button in the
@@ -1006,7 +1006,7 @@
   .ms-course-btn { flex: 1; justify-content: center; padding: 9px 10px; }
 }
 
-/* UKMLA / PLAB — the UK's navy: a deep royal blue, darker than UWorld's blue
+/* UKMLA / PLAB — the UK's navy: a deep royal blue, darker than Medworld's blue
    so the two never read as one campaign. */
 .ms-journey-card--ukmla { --ms-accent-rgb: 64, 96, 200; border-color: #4060c8; box-shadow: 0 0 18px rgba(64, 96, 200, 0.22); }
 .ms-journey-card--ukmla .ms-journey-name { color: #a9bcff; }

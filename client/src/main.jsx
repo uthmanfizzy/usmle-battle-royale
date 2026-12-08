@@ -2,7 +2,7 @@ import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
-// Old addresses (Medworld was UWorld Adventure): send them to the new one,
+// Old addresses (Medworld was Medworld): send them to the new one,
 // keeping any ?query and #hash, so bookmarks and shared links still work.
 function MovedTo({ to }) {
   const { search, hash } = useLocation();
@@ -34,7 +34,7 @@ const QuestsPage        = lazy(() => import('./components/QuestsPage'));
 const WeekPlanner       = lazy(() => import('./components/WeekPlanner'));
 const ChallengesPage    = lazy(() => import('./components/ChallengesPage'));
 const ShopPage          = lazy(() => import('./components/ShopPage'));
-const UWorldAdventure   = lazy(() => import('./components/UWorldAdventure'));
+const MedworldAdventure   = lazy(() => import('./components/MedworldAdventure'));
 // Not lazy: a tiny config object, and the /saudi-mle route needs it at render.
 import { questionBankMode } from './questionBankModes';
 const HYFlashcards      = lazy(() => import('./components/HYFlashcards'));
@@ -196,25 +196,25 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/planner"        element={<RouteErrorBoundary name="WeekPlanner"><WeekPlanner /></RouteErrorBoundary>} />
                 <Route path="/challenges"     element={<RouteErrorBoundary name="ChallengesPage"><ChallengesPage /></RouteErrorBoundary>} />
                 <Route path="/shop"           element={<RouteErrorBoundary name="ShopPage"><ShopPage /></RouteErrorBoundary>} />
-                <Route path="/medworld" element={<RouteErrorBoundary name="UWorldAdventure"><UWorldAdventure /></RouteErrorBoundary>} />
+                <Route path="/medworld" element={<RouteErrorBoundary name="MedworldAdventure"><MedworldAdventure /></RouteErrorBoundary>} />
                 <Route path="/uworld-adventure" element={<MovedTo to="/medworld" />} />
                 {/* Same component, different bank: the mode carries the tag it
                     filters on, the pace it plans and the colours it wears. */}
-                <Route path="/saudi-mle" element={<RouteErrorBoundary name="SaudiMLE"><UWorldAdventure mode={questionBankMode('saudi_mle')} /></RouteErrorBoundary>} />
-                <Route path="/medrx" element={<RouteErrorBoundary name="MedRx"><UWorldAdventure mode={questionBankMode('medrx')} /></RouteErrorBoundary>} />
-                <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><UWorldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
+                <Route path="/saudi-mle" element={<RouteErrorBoundary name="SaudiMLE"><MedworldAdventure mode={questionBankMode('saudi_mle')} /></RouteErrorBoundary>} />
+                <Route path="/medrx" element={<RouteErrorBoundary name="MedRx"><MedworldAdventure mode={questionBankMode('medrx')} /></RouteErrorBoundary>} />
+                <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><MedworldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
                 {/* Mehlman: a hub of two drills — the Rapid Fire bank and HY Arrows. */}
                 <Route path="/mehlman" element={<RouteErrorBoundary name="MehlmanHub"><MehlmanHub /></RouteErrorBoundary>} />
                 <Route path="/anki" element={<RouteErrorBoundary name="Anki"><AnkiPage /></RouteErrorBoundary>} />
                 <Route path="/hy-arrows" element={<RouteErrorBoundary name="HYArrows"><HYArrows /></RouteErrorBoundary>} />
-                <Route path="/mehlman-rapid-fire" element={<RouteErrorBoundary name="MehlmanRapidFire"><UWorldAdventure mode={questionBankMode('mehlman_rapid_fire')} /></RouteErrorBoundary>} />
+                <Route path="/mehlman-rapid-fire" element={<RouteErrorBoundary name="MehlmanRapidFire"><MedworldAdventure mode={questionBankMode('mehlman_rapid_fire')} /></RouteErrorBoundary>} />
                 {/* Clinical: patient cases start to finish, admin-only for now. The
                     older Clinical question bank keeps its own address. */}
                 <Route path="/clinical" element={<RouteErrorBoundary name="Clinical"><ClinicalHub /></RouteErrorBoundary>} />
                 <Route path="/clinical/:specialty" element={<RouteErrorBoundary name="ClinicalSpecialty"><ClinicalHub /></RouteErrorBoundary>} />
                 <Route path="/clinical/:specialty/:caseId" element={<RouteErrorBoundary name="ClinicalCase"><ClinicalCase /></RouteErrorBoundary>} />
-                <Route path="/clinical-qbank" element={<RouteErrorBoundary name="ClinicalQbank"><UWorldAdventure mode={questionBankMode('clinical')} /></RouteErrorBoundary>} />
-                <Route path="/oet" element={<RouteErrorBoundary name="OET"><UWorldAdventure mode={questionBankMode('oet')} /></RouteErrorBoundary>} />
+                <Route path="/clinical-qbank" element={<RouteErrorBoundary name="ClinicalQbank"><MedworldAdventure mode={questionBankMode('clinical')} /></RouteErrorBoundary>} />
+                <Route path="/oet" element={<RouteErrorBoundary name="OET"><MedworldAdventure mode={questionBankMode('oet')} /></RouteErrorBoundary>} />
                 {/* Amboss Quest: a hub of sub-modes. 200 Concepts is a normal bank. */}
                 <Route path="/amboss-quest" element={<RouteErrorBoundary name="AmbossQuest"><AmbossQuest /></RouteErrorBoundary>} />
                 <Route path="/amboss-200-concepts" element={<RouteErrorBoundary name="Amboss200Concepts"><Amboss200 /></RouteErrorBoundary>} />

@@ -1,10 +1,10 @@
 /**
- * UW Concise · Nephrology.
+ * MW Concise · Nephrology.
  *
- * Short, original cases on the concepts the UW Original nephrology questions
- * test, for a faster revision pass. Nothing is copied from UWorld: each case
+ * Short, original cases on the concepts the MW Original nephrology questions
+ * test, for a faster revision pass. Nothing is copied from Medworld: each case
  * is written fresh around the concept in our own Buzz Fun nephrology card
- * (server/buzzfun/uworld/nephrology.js), whose NP id it keeps as `src`.
+ * (server/buzzfun/medworld/nephrology.js), whose NP id it keeps as `src`.
  *
  * A case:
  *   id      uwc_np<nnn>          src   the NP id it covers

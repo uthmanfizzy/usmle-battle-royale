@@ -1,5 +1,5 @@
 /**
- * HY Prognosis rows, from the "Prognosis" notes (86 items: UWorld, MTB and
+ * HY Prognosis rows, from the "Prognosis" notes (86 items: Medworld, MTB and
  * NBME prognosis points).
  * Row: [subject, kind, stem with **key words**, answer, [3 distractors, "Name|why not"], note]
  * Kinds: course (natural course), factors (prognostic factors),

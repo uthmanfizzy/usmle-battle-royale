@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Week Planner — a player's study goals for one week ("40 UWorld Adventure
+ * Week Planner — a player's study goals for one week ("40 Medworld
  * questions, 80 Buzz Fun questions, 3 h of ECG Reader") and how far along
  * they are.
  *

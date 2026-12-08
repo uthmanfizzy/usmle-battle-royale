@@ -1,5 +1,5 @@
-/* UWorldAdventure — standalone /uworld-adventure route, styled to
-   `Medvale UWorld Adventure.dc.html`. Own lazy chunk, so nothing else's CSS
+/* MedworldAdventure — standalone /medworld route, styled to
+   `Medvale Medworld.dc.html`. Own lazy chunk, so nothing else's CSS
    loads here and everything is self-scoped (same precedent as QuestsPage /
    SettingsPage).
 
@@ -718,7 +718,7 @@
 }
 
 /* ══ Per-mode accent ══════════════════════════════════════════════════════════
-   The page is shared by every question-bank mode (UWorld Adventure, Saudi MLE),
+   The page is shared by every question-bank mode (Medworld, Saudi MLE),
    which differ only in the questions they filter for and the colour they wear.
    --uwa-accent-rgb is set inline from questionBankModes.js; the rules below are
    the handful of places the old fixed blue was baked in.
@@ -860,7 +860,7 @@
   text-transform: uppercase;
 }
 
-/* ══ UWorld Adventure — navy edition ═══════════════════════════════════════
+/* ══ Medworld — navy edition ═══════════════════════════════════════
    Deep navy page, glass panels with a cool blue rim, one warm accent kept for
    "done" states. Every tint is a static rgba (never color-mix), per the token
    rules, and the whole page reads on one palette:

@@ -1,5 +1,5 @@
 /**
- * HY Prognosis · Qbank — the "Prognosis" notes (86 UWorld / MTB / NBME
+ * HY Prognosis · Qbank — the "Prognosis" notes (86 Medworld / MTB / NBME
  * prognosis points) as fast HY Fun cards.
  *
  * Each row (prognosisRows.js): [subject, kind, stem, answer, distractors, note]

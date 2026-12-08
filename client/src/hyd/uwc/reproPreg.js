@@ -1,5 +1,5 @@
 /**
- * UW Concise · Reproductive: pregnancy complications, pregnancy physiology,
+ * MW Concise · Reproductive: pregnancy complications, pregnancy physiology,
  * and teratogens, screening and the newborn.
  * Each case is a shorter version of its MW Original question (src = OB id),
  * same facts. Format and rules: see ./repro.js and ./nephro.js.

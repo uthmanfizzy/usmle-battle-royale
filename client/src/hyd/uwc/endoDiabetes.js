@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology: diabetes, its drugs and complications.
+ * MW Concise · Endocrinology: diabetes, its drugs and complications.
  * Each case is a shorter version of its MW Original question (src = EN id),
  * same facts. Format and rules: see ./endo.js and ./nephro.js.
  */

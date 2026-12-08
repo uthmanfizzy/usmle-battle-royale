@@ -1,10 +1,10 @@
 'use strict';
 /**
- * UWorld Buzz Fun — Cardiology.
+ * Medworld Buzz Fun — Cardiology.
  *
- * One card per UWorld Adventure cardiology question (421, CA-005 … CA-696),
+ * One card per Medworld cardiology question (421, CA-005 … CA-696),
  * cut down to the one concept it tests. Written in our own words — no stem or
- * explanation text is copied. Same rules as the other UWorld decks: the answer
+ * explanation text is copied. Same rules as the other Medworld decks: the answer
  * matches the wrong answers in style and length, and the explanation is three
  * full sentences.
  *

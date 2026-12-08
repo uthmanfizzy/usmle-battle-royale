@@ -1,5 +1,5 @@
 /**
- * UW Concise · Hematology & Oncology, batch F. Format: see ./nephro.js.
+ * MW Concise · Hematology & Oncology, batch F. Format: see ./nephro.js.
  */
 export default [
   {

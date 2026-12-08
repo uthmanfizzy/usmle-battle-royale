@@ -5,7 +5,7 @@ import { getToken } from './auth';
 //
 // Every signed-in tab sends a small heartbeat to the server every 30s saying
 // which study mode (if any) is on screen. Study pages declare themselves with
-// useStudyActivity(); when several are mounted at once (UWorld's subject page
+// useStudyActivity(); when several are mounted at once (Medworld's subject page
 // with its game on top) the most recently mounted one wins, and unmounting
 // falls back to the one underneath.
 
@@ -52,7 +52,7 @@ export function startPresenceHeartbeat() {
 
 /**
  * Declare what this screen is studying while it is mounted.
- * `label` is the mode ("UWorld Adventure"), `detail` the subject/deck/level.
+ * `label` is the mode ("Medworld"), `detail` the subject/deck/level.
  * Pass a null label to declare nothing.
  */
 export function useStudyActivity(label, detail = null, mode = null) {

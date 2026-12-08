@@ -1,15 +1,15 @@
 'use strict';
 /**
- * UWorld Buzz Fun — Endocrinology.
+ * Medworld Buzz Fun — Endocrinology.
  *
- * One card per UWorld Adventure endocrinology question, cut down to the one
+ * One card per Medworld endocrinology question, cut down to the one
  * concept it tests. Written in our own words — no stem or explanation text
- * is copied. Same rules as the other UWorld decks: the answer matches the
+ * is copied. Same rules as the other Medworld decks: the answer matches the
  * wrong answers in style and length, and the explanation is three full
  * sentences.
  *
  * (The Vanilla bank has its own, separate endocrinology deck in
- * ../endocrinology.js; this one is only played when the host picks UWorld.)
+ * ../endocrinology.js; this one is only played when the host picks Medworld.)
  *
  * Row: [sourceId, type, topic, clue, answer, [3 wrong answers], [points]]
  * Card id is BFU-<sourceId> (EN-nnn). Run `node server/buzzfun/check.js`.

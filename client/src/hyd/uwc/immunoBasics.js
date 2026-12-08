@@ -1,5 +1,5 @@
 /**
- * UW Concise · Immunology: lymphocytes, antigen presentation and antibodies; innate immunity and complement.
+ * MW Concise · Immunology: lymphocytes, antigen presentation and antibodies; innate immunity and complement.
  * Each case is a shorter version of its MW Original question (src = IM id),
  * same facts. Format and rules: see ./immuno.js and ./nephro.js.
  */

@@ -1244,8 +1244,8 @@ body:has(.solo-screen) .calc-button.equals-btn {
   box-shadow: var(--shadow), inset 0 1px 0 rgba(var(--jm-glow-a), 0.1);
 }
 
-/* ── Recall rating (the six UWorld Adventure ratings, in the Journey) ─────
-   The buttons come from SoloGameUWorld.css's .uw-rate-* rules, which paint
+/* ── Recall rating (the six Medworld ratings, in the Journey) ─────
+   The buttons come from SoloGameMedworld.css's .uw-rate-* rules, which paint
    with the exam skin's --uwq-* colours. Here those are pointed at the
    Journey's own theme tokens, so the row sits in the same dark glass as the
    explanation above it and takes on each theme's accent — every theme is
@@ -1269,7 +1269,7 @@ body:has(.solo-screen) .calc-button.equals-btn {
 }
 .jm-rate-row .uw-rate-btn { font-size: 13px; }
 /* Glass instead of the exam skin's white — but only at rest. Hovered and
-   picked buttons are left to the per-rating tints in SoloGameUWorld.css,
+   picked buttons are left to the per-rating tints in SoloGameMedworld.css,
    and this selector outranks the white base whichever file loads first. */
 .jm-rate-row .uw-rate-btn:not(:disabled):not(:hover) { background: rgba(255, 255, 255, 0.05); }
 .jm-rate-row .uw-rate-btn:disabled { opacity: 0.55; }

@@ -614,7 +614,7 @@ ALTER TABLE activity_sessions ADD COLUMN IF NOT EXISTS questions_answered INT;
 -- /api/questions/unseen (page-scan anti-join, same pattern as ankingScanNewCards
 -- since PostgREST has no NOT EXISTS).
 --
--- CONSUMED BY: the UWorld Adventure page (/uworld-adventure) — see
+-- CONSUMED BY: the Medworld page (/medworld) — see
 -- user_prep_pace below.
 
 -- ── user_prep_pace (DOCUMENTATION ONLY — already live in Supabase) ─────────────
@@ -622,7 +622,7 @@ ALTER TABLE activity_sessions ADD COLUMN IF NOT EXISTS questions_answered INT;
 -- block documents the live shape so schema.sql stays in sync; do NOT re-run it.
 --
 -- One row per (user, subject): how many questions per day that user has
--- committed to for the UWorld Adventure pacing page. A personal preference, not
+-- committed to for the Medworld pacing page. A personal preference, not
 -- a stat — nothing else reads it and nothing is derived from it server-side.
 --
 -- CREATE TABLE IF NOT EXISTS user_prep_pace (
@@ -649,15 +649,15 @@ ALTER TABLE activity_sessions ADD COLUMN IF NOT EXISTS questions_answered INT;
 --       once at rest. Fail-soft: a lost write returns { ok: false } and the page
 --       keeps working with the value already on screen.
 --
--- The UWorld Adventure page pairs this with the user_question_seen readers above
+-- The Medworld page pairs this with the user_question_seen readers above
 -- (question-bank-progress for real total/seen/unseen, /api/questions/unseen for
 -- the day's set) and writes one activity_sessions row per finished run via POST
 -- /api/question-bank-session (game_mode 'question_bank_practice'). It shows the
 -- four ACTIVE subjects only, fetched live from /api/subjects, and deliberately
 -- has no "Systems" facet — no real data backs one.
 
--- ── uworld_question_ratings ─────────────────────────────────────────────────
--- Self-assessment rating shown below the explanation on every UWorld Adventure
+-- ── medworld_question_ratings ─────────────────────────────────────────────────
+-- Self-assessment rating shown below the explanation on every Medworld
 -- question (Knowledge Gap / Careless Miss / Lucky Guess / Somewhat Know /
 -- Fully Understood), whether the question was just answered fresh or is being
 -- reviewed again from the "Review Rated Questions" pile picker. Deliberately
@@ -672,7 +672,7 @@ ALTER TABLE activity_sessions ADD COLUMN IF NOT EXISTS questions_answered INT;
 -- once through the normal unseen flow, review sessions can never move the
 -- 3,659-question completion total either way.
 
-CREATE TABLE IF NOT EXISTS uworld_question_ratings (
+CREATE TABLE IF NOT EXISTS medworld_question_ratings (
   id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id     UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   question_id UUID        NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
@@ -680,15 +680,15 @@ CREATE TABLE IF NOT EXISTS uworld_question_ratings (
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS idx_uworld_question_ratings_user_q ON uworld_question_ratings(user_id, question_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_medworld_question_ratings_user_q ON medworld_question_ratings(user_id, question_id);
 -- Powers the rating-group filters (rating-counts, by-rating) without a table scan.
-CREATE INDEX IF NOT EXISTS idx_uworld_question_ratings_user_rating ON uworld_question_ratings(user_id, rating);
+CREATE INDEX IF NOT EXISTS idx_medworld_question_ratings_user_rating ON medworld_question_ratings(user_id, rating);
 
-ALTER TABLE uworld_question_ratings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE medworld_question_ratings ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS "server_full_access_uworld_question_ratings" ON uworld_question_ratings;
-CREATE POLICY "server_full_access_uworld_question_ratings"
-  ON uworld_question_ratings FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "server_full_access_medworld_question_ratings" ON medworld_question_ratings;
+CREATE POLICY "server_full_access_medworld_question_ratings"
+  ON medworld_question_ratings FOR ALL USING (true) WITH CHECK (true);
 
 -- ─────────────────────────────────────────────────────────────────────────────
 -- MODERATOR PERMISSIONS + QUESTION RETIREMENT (doc-only — run in the SQL editor)
@@ -1213,7 +1213,7 @@ CREATE POLICY "server_full_access_journey_chapter_images"
   ON journey_chapter_images FOR ALL USING (true) WITH CHECK (true);
 
 -- ── question_bank_images ────────────────────────────────────────────────────
--- UWorld Adventure / Saudi MLE picture library: images attached to a SUBJECT
+-- Medworld / Saudi MLE picture library: images attached to a SUBJECT
 -- within a bank (mode), not to any question. Dropped in from the admin Games
 -- tab, picked mid-game for a question's stem or explanation. Deleting a row
 -- removes the library entry only; the stored file (and any question using it)
@@ -1398,7 +1398,7 @@ ALTER TABLE boss_questions    ADD COLUMN IF NOT EXISTS option_images JSONB;
 NOTIFY pgrst, 'reload schema';
 
 -- ──────────────────────────────────────────────────────────────────────────────
--- uworld_saved_explanations — "I'll read that one later"
+-- medworld_saved_explanations — "I'll read that one later"
 --
 -- A shelf for questions whose explanation the student could not face reading
 -- in the moment. Its own table rather than a sixth rating value: a rating is
@@ -1414,7 +1414,7 @@ NOTIFY pgrst, 'reload schema';
 -- Until this runs, the Save button reports that it could not save rather than
 -- going quiet, and the shelf on the system menu says the table is missing.
 -- ──────────────────────────────────────────────────────────────────────────────
-CREATE TABLE IF NOT EXISTS uworld_saved_explanations (
+CREATE TABLE IF NOT EXISTS medworld_saved_explanations (
   id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id     UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   question_id UUID        NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
@@ -1422,21 +1422,21 @@ CREATE TABLE IF NOT EXISTS uworld_saved_explanations (
 );
 
 -- ON CONFLICT needs this; without it every upsert fails with 42P10.
-CREATE UNIQUE INDEX IF NOT EXISTS idx_uworld_saved_expl_user_q ON uworld_saved_explanations(user_id, question_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_medworld_saved_expl_user_q ON medworld_saved_explanations(user_id, question_id);
 -- The shelf is read oldest-first per user.
-CREATE INDEX IF NOT EXISTS idx_uworld_saved_expl_user_at ON uworld_saved_explanations(user_id, saved_at);
+CREATE INDEX IF NOT EXISTS idx_medworld_saved_expl_user_at ON medworld_saved_explanations(user_id, saved_at);
 
-ALTER TABLE uworld_saved_explanations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE medworld_saved_explanations ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS "server_full_access_uworld_saved_explanations" ON uworld_saved_explanations;
-CREATE POLICY "server_full_access_uworld_saved_explanations"
-  ON uworld_saved_explanations FOR ALL USING (true) WITH CHECK (true);
+DROP POLICY IF EXISTS "server_full_access_medworld_saved_explanations" ON medworld_saved_explanations;
+CREATE POLICY "server_full_access_medworld_saved_explanations"
+  ON medworld_saved_explanations FOR ALL USING (true) WITH CHECK (true);
 
 NOTIFY pgrst, 'reload schema';
 
 
 -- ──────────────────────────────────────────────────────────────────────────────
--- uworld_question_ratings: a sixth bucket, Long-term Memory
+-- medworld_question_ratings: a sixth bucket, Long-term Memory
 --
 -- Where a question goes once it is simply KNOWN, rather than another shade of
 -- "nearly". The column carries a CHECK constraint listing the allowed values,
@@ -1447,8 +1447,8 @@ NOTIFY pgrst, 'reload schema';
 -- ALTER CONSTRAINT for a CHECK, and the name is the one the original CREATE
 -- TABLE gave it.
 -- ──────────────────────────────────────────────────────────────────────────────
-ALTER TABLE uworld_question_ratings DROP CONSTRAINT IF EXISTS uworld_question_ratings_rating_check;
-ALTER TABLE uworld_question_ratings ADD CONSTRAINT uworld_question_ratings_rating_check
+ALTER TABLE medworld_question_ratings DROP CONSTRAINT IF EXISTS medworld_question_ratings_rating_check;
+ALTER TABLE medworld_question_ratings ADD CONSTRAINT medworld_question_ratings_rating_check
   CHECK (rating IN ('knowledge_gap', 'careless_miss', 'lucky_guess',
                     'somewhat_know', 'fully_understood', 'long_term_memory'));
 
@@ -1462,13 +1462,13 @@ NOTIFY pgrst, 'reload schema';
 -- again later would sweep up whatever has since been rated Fully Understood,
 -- which is NOT the same thing. Check the count first, run it, check it is zero.
 --
---   SELECT count(*) FROM uworld_question_ratings WHERE rating = 'fully_understood';
+--   SELECT count(*) FROM medworld_question_ratings WHERE rating = 'fully_understood';
 --
---   UPDATE uworld_question_ratings
+--   UPDATE medworld_question_ratings
 --      SET rating = 'long_term_memory', updated_at = NOW()
 --    WHERE rating = 'fully_understood';
 --
---   SELECT rating, count(*) FROM uworld_question_ratings GROUP BY rating ORDER BY 2 DESC;
+--   SELECT rating, count(*) FROM medworld_question_ratings GROUP BY rating ORDER BY 2 DESC;
 
 
 -- ──────────────────────────────────────────────────────────────────────────────

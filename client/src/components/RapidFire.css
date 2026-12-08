@@ -4,7 +4,7 @@
    electric-yellow and hot-pink accents. Sounds live in rapidFireSfx.js.
 
    Scoped twice and nowhere else:
-     .uwa.rf-skin   the chooser page (UWorldAdventure adds rf-skin for this bank)
+     .uwa.rf-skin   the chooser page (MedworldAdventure adds rf-skin for this bank)
      .rf-modal      the system menu, portalled to <body>
      .uw-theme-mehlman_rapid_fire  the exam skin (SoloGame), under html[data-study]
    so every other bank keeps its own appearance.

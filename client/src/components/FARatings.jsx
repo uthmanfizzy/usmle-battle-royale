@@ -4,7 +4,7 @@ import { SERVER_URL } from '../serverUrl';
 
 /**
  * Recall ratings for FA Images and FA HY Qs — the same six self-assessments
- * UWorld Adventure and the First Aid Journey use, picked under each
+ * Medworld and the First Aid Journey use, picked under each
  * explanation. Saved per (user, mode, question) in fa_question_ratings
  * (fa-question-ratings-migration.sql); re-rating overwrites.
  */
@@ -116,7 +116,7 @@ export function useMwOriginalRatings(active) {
     const h = authHeaders();
     if (!active || !h) return undefined;
     let live = true;
-    fetch(`${SERVER_URL}/api/uworld-questions/my-ratings`, { headers: h })
+    fetch(`${SERVER_URL}/api/medworld-questions/my-ratings`, { headers: h })
       .then(r => r.json())
       .then(d => {
         if (!live) return;

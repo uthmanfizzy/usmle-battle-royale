@@ -1,4 +1,4 @@
-// Sanity check for UW Concise (client/src/hyd/uwc).
+// Sanity check for MW Concise (client/src/hyd/uwc).
 //   node tools/uwc-check.mjs
 // Every case: a known ward, a stem under 360 characters with highlighted
 // clues, a why-note (30+ characters) for every clue and no note without a

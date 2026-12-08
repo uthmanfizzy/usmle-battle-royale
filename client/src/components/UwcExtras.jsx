@@ -9,10 +9,10 @@ import './UwcMotion.css';
 import { uwcSfx } from '../uwcSfx';
 
 /**
- * UW Concise extras, used by HydQbank only for the "uwc" bank:
+ * MW Concise extras, used by HydQbank only for the "uwc" bank:
  *  - display preferences (colour theme, font, size, spacing, width, motion),
  *    the same palettes and choices as the Anki mode, kept in this browser;
- *  - the "UW Original" side panel, which loads the bank question a Concise
+ *  - the "MW Original" side panel, which loads the bank question a Concise
  *    case was written around (its `src`, eg NP-008).
  */
 const PREFS_KEY = 'mv_uwc_prefs_v1';
@@ -516,7 +516,7 @@ export function UwcOriginal({ srcId, onClose }) {
   useEffect(() => {
     let alive = true;
     setState({ status: 'loading' }); setShowAnswer(false);
-    authFetch(`/api/uworld-questions/by-id/${encodeURIComponent(srcId)}`)
+    authFetch(`/api/medworld-questions/by-id/${encodeURIComponent(srcId)}`)
       .then(async r => {
         if (!alive) return;
         if (r.status === 401) return setState({ status: 'signin' });
@@ -580,8 +580,8 @@ export function UwcOriginal({ srcId, onClose }) {
   );
 }
 
-// Attach each case's UW Original answer options (c.orig = { options, correct })
-// so the run's choices match the UW Original game mode. Cases whose question
+// Attach each case's MW Original answer options (c.orig = { options, correct })
+// so the run's choices match the MW Original game mode. Cases whose question
 // is missing, or a failed / slow request (4 s), keep their own choices.
 export async function withOriginalOptions(list) {
   const ids = [...new Set(list.map(c => c.src).filter(Boolean))];
@@ -591,7 +591,7 @@ export async function withOriginalOptions(list) {
   try {
     const found = {};
     for (let i = 0; i < ids.length; i += 100) {
-      const r = await authFetch(`/api/uworld-questions/options?ids=${encodeURIComponent(ids.slice(i, i + 100).join(','))}`, { signal: ctl.signal });
+      const r = await authFetch(`/api/medworld-questions/options?ids=${encodeURIComponent(ids.slice(i, i + 100).join(','))}`, { signal: ctl.signal });
       if (!r.ok) break;
       Object.assign(found, (await r.json()).options || {});
     }

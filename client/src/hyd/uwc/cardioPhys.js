@@ -1,5 +1,5 @@
 /**
- * UW Concise · Cardiology: physiology, ECG and arrhythmias.
+ * MW Concise · Cardiology: physiology, ECG and arrhythmias.
  * Each case is a shorter version of its MW Original question (src = CA id),
  * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */

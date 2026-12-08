@@ -27,7 +27,7 @@ const DUEL_SOURCES = [
   { id: 'default',            label: "This mode's own questions" },
   { id: 'pvp_duel',           label: 'PvP Arenas pool' },
   { id: DUEL_JOURNEY,         label: 'First Aid Journey' },
-  { id: 'uworld_adventure',   label: 'Medworld' },
+  { id: 'medworld',   label: 'Medworld' },
   { id: 'mehlman_rapid_fire', label: 'Mehlman Rapid Fire' },
   { id: 'saudi_mle',          label: 'Saudi MLE' },
   { id: 'ore_lds',            label: 'ORE / LDS' },
@@ -459,8 +459,8 @@ export default function PlayPage({
 
   // Buzz Fun's playable systems, with how many cards each has.
   const [buzzSubjects, setBuzzSubjects] = useState(null);
-  // UWorld Buzz Fun's systems (the cards made from UWorld Adventure questions).
-  const [buzzUworldSubjects, setBuzzUworldSubjects] = useState(null);
+  // Medworld Buzz Fun's systems (the cards made from Medworld questions).
+  const [buzzMedworldSubjects, setBuzzMedworldSubjects] = useState(null);
   useEffect(() => {
     if (!lobbyId || lobbyGameMode !== 'buzz_fun' || buzzSubjects) return undefined;
     let cancelled = false;
@@ -479,9 +479,9 @@ export default function PlayPage({
         if (cancelled) return;
         const list = Array.isArray(d?.subjects) ? d.subjects : [];
         setBuzzSubjects(list.length ? list : fallback);
-        setBuzzUworldSubjects(Array.isArray(d?.banks?.uworld) ? d.banks.uworld : []);
+        setBuzzMedworldSubjects(Array.isArray(d?.banks?.medworld) ? d.banks.medworld : []);
       })
-      .catch(() => { if (!cancelled) { setBuzzSubjects(fallback); setBuzzUworldSubjects([]); } });
+      .catch(() => { if (!cancelled) { setBuzzSubjects(fallback); setBuzzMedworldSubjects([]); } });
     return () => { cancelled = true; };
   }, [lobbyId, lobbyGameMode, buzzSubjects]);
 
@@ -1023,7 +1023,7 @@ export default function PlayPage({
             ) : lobbyGameMode === 'system_sprint' ? (
               <SystemSprintLobby isHost={isHost} options={ssOptions} onChange={onSsOptions} username={username} />
             ) : isBuzz ? (
-              <BuzzFunLobby isHost={isHost} options={duelOptions} onChange={onDuelOptions} subjects={buzzSubjects} uworldSubjects={buzzUworldSubjects} />
+              <BuzzFunLobby isHost={isHost} options={duelOptions} onChange={onDuelOptions} subjects={buzzSubjects} medworldSubjects={buzzMedworldSubjects} />
             ) : (
               <div className="lobby-duel-section">
                 <p className="lobby-duel-title">

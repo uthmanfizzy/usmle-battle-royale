@@ -2,7 +2,7 @@
 /**
  * HY Blitz · Medworld Immunology — the question each card asks, shown under
  * the clue so the answerer knows exactly what is wanted. Keyed by card id
- * (IM-nnn, the same ids as server/buzzfun/uworld/immunology.js). Original
+ * (IM-nnn, the same ids as server/buzzfun/medworld/immunology.js). Original
  * wording. `node server/hyblitz/check.js` fails if a card has none.
  */
 module.exports = {

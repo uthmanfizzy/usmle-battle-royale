@@ -52,13 +52,13 @@ const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 /**
  * What identifies this run, or null for a run that must NOT be resumed.
  *
- * UWorld Adventure is deliberately excluded: its completion handler owns the
+ * Medworld is deliberately excluded: its completion handler owns the
  * daily-block bookkeeping, and leaving a block already spends it. Resuming
  * into a block the day's count has already been charged for would hand back
  * questions the mode thinks are gone.
  */
-export function runKeyFor({ uworldSkin, questionsUrl, subject, topicId, difficulty }) {
-  if (uworldSkin) return null;
+export function runKeyFor({ medworldSkin, questionsUrl, subject, topicId, difficulty }) {
+  if (medworldSkin) return null;
   // A journey level and a training topic both carry their identity in the
   // url they are fetched from; plain solo is identified by what it asked for.
   if (questionsUrl) return `url:${questionsUrl}`;

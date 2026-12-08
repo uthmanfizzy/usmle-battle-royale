@@ -1,5 +1,5 @@
 /**
- * UW Concise · Cardiology: vascular and congenital heart disease.
+ * MW Concise · Cardiology: vascular and congenital heart disease.
  * Each case is a shorter version of its MW Original question (src = CA id),
  * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */

@@ -1,9 +1,9 @@
-/* ── UWorld Adventure exam skin ─────────────────────────────────────────────
-   Re-skins SoloGame to `Medvale UWorld Adventure Question.dc.html`: a light
+/* ── Medworld exam skin ─────────────────────────────────────────────
+   Re-skins SoloGame to `Medvale Medworld Question.dc.html`: a light
    exam sheet between two navy bars.
 
    Every rule is gated on `.uw-exam`, which SoloGame only adds when
-   `uworldSkin` is set — solo, training, Battle Royale and Journey are all
+   `medworldSkin` is set — solo, training, Battle Royale and Journey are all
    untouched by this file.
 
    Prefixed with html[data-study="on"] to outrank study.css's own
@@ -848,7 +848,7 @@ html[data-study="on"] .screen.solo-screen.uw-exam.uw-timeup .uw-rate-row {
    redefines the --uwq-* variables the whole skin already reads; nothing here
    restates a rule.
 
-   Green rather than the UWorld navy/blue, after the Saudi flag. The page stays
+   Green rather than the Medworld navy/blue, after the Saudi flag. The page stays
    a light exam sheet — the point of the skin is that it reads like a real exam,
    which a dark theme would undo. */
 html[data-study="on"] .screen.solo-screen.uw-exam.uw-theme-saudi_mle {
@@ -931,7 +931,7 @@ html[data-study="on"] .screen.solo-screen.uw-exam .explanation-line:last-child {
    Now it is the SHEET, paused: the page colour, opaque, so the question is
    still hidden (the whole point of pausing) and the card edge disappears into
    the page around it. The button uses the mode's own accent, so it is green on
-   Saudi MLE and blue on UWorld without a second rule. */
+   Saudi MLE and blue on Medworld without a second rule. */
 /* Fixed to the viewport, not absolute to the card: the sheet is capped at
    1100px and left-aligned, so a card-sized cover put "Paused" well left of
    centre on a wide screen. Sits under the sticky header and fixed status bar

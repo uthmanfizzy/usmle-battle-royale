@@ -1,31 +1,31 @@
 // Question-bank modes — the "pick a subject, commit to a daily pace, work the
-// bank down" family. UWorld Adventure was the first; Saudi MLE is the same
+// bank down" family. Medworld was the first; Saudi MLE is the same
 // machine pointed at a differently-tagged pool of questions.
 //
 // Single source of truth, imported by the player page, SoloGame's exam skin,
 // the router and the admin panel, so a new mode is one entry here rather than a
 // copy of an 845-line component. The tag IS the id: questions belong to a mode
-// by carrying it in game_modes, exactly as uworld_adventure already worked.
+// by carrying it in game_modes, exactly as medworld already worked.
 //
 // `accentRgb` is an "r, g, b" triple rather than a hex because the exam skin
 // builds both solid colours and tinted washes from it — rgba(var(--x), .14)
 // works everywhere, while color-mix() ships broken to older browsers.
 //
 // `questionSeconds` / `explanationSeconds` are this bank's own clocks. Absent
-// means "whatever the exam skin gives everyone" (70 and 75, plus UWorld's own
+// means "whatever the exam skin gives everyone" (70 and 75, plus Medworld's own
 // +10). These are the DEFAULTS: an admin can override either per bank from
 // the Games tab, and that override wins — see questionBankTimers in
 // server/index.js.
 
 export const QUESTION_BANK_MODES = [
   {
-    id: 'uworld_adventure',
+    id: 'medworld',
     label: 'Medworld',
     icon: '🌍',
     route: '/medworld',
     tagline: 'A high-yield board-review expedition through the wards of Medvale.',
     // Each mode plans its own daily pace. Sharing one scope would let a target
-    // set for UWorld silently govern Saudi MLE and double-count today's work.
+    // set for Medworld silently govern Saudi MLE and double-count today's work.
     paceScope: '__adventure__',
     accentRgb: '47, 111, 201',   // the exam blue this mode already used
     // Same bargain as rapid fire: a question you cannot answer is better
@@ -47,8 +47,8 @@ export const QUESTION_BANK_MODES = [
     // in a week. null means "no known final size — plan against whatever is
     // actually there", which is what a bank still being built needs.
     targetTotal: 3659,
-    // UWorld Adventure is now a chooser in Story Mode (UW Original, UW
-    // Concise, UWSA); this bank is UW Original, and its back pill returns to
+    // Medworld is now a chooser in Story Mode (MW Original, MW
+    // Concise, UWSA); this bank is MW Original, and its back pill returns to
     // the chooser.
     heroLabel: 'MW Original',
     back: { route: '/?story=mw', label: 'Medworld' },
@@ -138,7 +138,7 @@ export const QUESTION_BANK_MODES = [
     // better passed over than guessed at.
     allowSkip: true,
     // No published total: the plan tracks the live count and grows as
-    // procedures are added, the way every bank after UWorld started.
+    // procedures are added, the way every bank after Medworld started.
     targetTotal: null,
   },
   {
@@ -151,7 +151,7 @@ export const QUESTION_BANK_MODES = [
     accentRgb: '214, 72, 142',    // OET magenta
     activityMode: 'oet_practice',
     // No published total: the plan tracks the live count and grows as
-    // questions are added, the way every bank after UWorld started.
+    // questions are added, the way every bank after Medworld started.
     targetTotal: null,
   },
   {

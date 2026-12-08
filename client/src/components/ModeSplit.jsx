@@ -218,7 +218,7 @@ export function LockedCard({ variant, icon, name, sub, chip = 'LOCKED' }) {
   );
 }
 
-export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, onMehlman, onMinigames, onOET, onClinical, course, initialSub }) {
+export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE, onMehlman, onMinigames, onOET, onClinical, course, initialSub }) {
   // Dentistry students get the ORE/LDS bank in place of the medical licensing
   // ones; everything else (First Aid, flashcards) is shared, so their menu is
   // the same list with the board-exam campaign swapped. Medicine — and anyone
@@ -254,7 +254,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
   // First Aid Journey and Flashcards each open a page of their own with their
   // sub-modes on it. A step in the browser's history too, so the phone's back
   // gesture returns to the campaign list instead of leaving Play.
-  // UWorld Adventure does the same: UW Original, UW Concise and UWSA.
+  // Medworld does the same: MW Original, MW Concise and UWSA.
   const [sub, setSub] = useState(initialSub || null); // null | 'fa' | 'flash' | 'uw'
   // First Aid Journey is split by exam: Step 1 is everything built so far,
   // Step 2 CK is the Step 2 CK book. Remembered on this device so the back
@@ -304,8 +304,8 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </div>
 
         <div className="ms-campaign-list ms-campaign-list--quad">
-          {/* UW Original — the full bank, worked down at a daily pace. */}
-          <button className="ms-journey-card ms-journey-card--blue" onClick={onUWorld}>
+          {/* MW Original — the full bank, worked down at a daily pace. */}
+          <button className="ms-journey-card ms-journey-card--blue" onClick={onMedworld}>
             <div className="ms-journey-art" aria-hidden="true">
               <span className="ms-journey-art-icon">🌍</span>
             </div>
@@ -317,7 +317,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             </div>
           </button>
 
-          {/* UW Concise: short original cases on the bank's concepts (/uw-concise). */}
+          {/* MW Concise: short original cases on the bank's concepts (/uw-concise). */}
           <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/mw-concise'; }}>
             <div className="ms-journey-art" aria-hidden="true">
               <span className="ms-journey-art-icon">⚡</span>
@@ -672,7 +672,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           </button>
         )}
 
-        {/* A standalone ROUTE, not a phase, so onUWorld navigates. */}
+        {/* A standalone ROUTE, not a phase, so onMedworld navigates. */}
         {!isDentistry && !step2 && (
         <button className="ms-journey-card ms-journey-card--blue" onClick={() => openSub('uw')}>
           <div className="ms-journey-art" aria-hidden="true">

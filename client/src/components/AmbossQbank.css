@@ -205,7 +205,7 @@
   .aqb-fig img { max-height: 240px; }
 }
 
-/* Recall ratings (the six UWorld/Journey self-assessments) */
+/* Recall ratings (the six Medworld/Journey self-assessments) */
 .aqb-rate { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(255, 255, 255, 0.02); }
 .aqb-rate-head { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 800; color: rgb(var(--lime-lt)); margin-bottom: 4px; }
 .aqb-rate-group { margin-top: 8px; }

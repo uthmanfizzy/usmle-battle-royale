@@ -22,7 +22,7 @@ import { toVisibleText, resolveHighlights, normalizeHighlightRow, captureContext
 import { getToken } from '../auth';
 import './SoloGameJourney.css';
 import { JOURNEY_THEMES, loadJourneyTheme, saveJourneyTheme } from '../journeyThemes';
-import './SoloGameUWorld.css';
+import './SoloGameMedworld.css';
 
 const LABELS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
@@ -48,7 +48,7 @@ const optionImageIndex = (field) => {
 import { SERVER_URL } from '../serverUrl';
 import { ReportIssueDialog } from './QuestionIssues';
 
-// Self-assessment buckets shown below the explanation on every UWorld
+// Self-assessment buckets shown below the explanation on every Medworld
 // Adventure question — same five categories and exact value strings as HY
 // Flashcards' own rating picker, kept identical for a familiar UX. Order
 // here is the order the buttons render in.
@@ -56,7 +56,7 @@ import { ReportIssueDialog } from './QuestionIssues';
 // ways a question can go wrong, the bottom row the ways it can go right, and
 // each row runs left to right from least to most confident. Laid out as a
 // grid in that order, the row you want is the row you are already in.
-const UWORLD_RATING_GROUPS = [
+const MEDWORLD_RATING_GROUPS = [
   {
     id: 'missed',
     label: 'Didn’t have it',
@@ -79,7 +79,7 @@ const UWORLD_RATING_GROUPS = [
 
 // The flat list the rest of the file still works from, built from the groups
 // so the two can never disagree about which ratings exist.
-const UWORLD_RATINGS = UWORLD_RATING_GROUPS.flatMap(g => g.items);
+const MEDWORLD_RATINGS = MEDWORLD_RATING_GROUPS.flatMap(g => g.items);
 
 // Strip a single baked-in letter prefix ("A. ", "B) ", "C: " …) from stored
 // option text so the DISPLAY letter we prepend doesn't produce "B. C. text".
@@ -114,7 +114,7 @@ function postQuestionSeen(q, { answered, correct }) {
   }).catch(() => {});
 }
 
-// UWorld Adventure only: the self-assessment rating chosen below the
+// Medworld only: the self-assessment rating chosen below the
 // explanation. Fire-and-forget, same contract as postQuestionSeen — a lost
 // rating never blocks advancing (the button that triggers this has already
 // advanced by the time the request settles).
@@ -123,7 +123,7 @@ function postQuestionRating(q, rating) {
   if (!questionId) return Promise.resolve({ ok: false, reason: 'no_question_id' });
   const token = getToken();
   if (!token) return Promise.resolve({ ok: false, reason: 'not_signed_in' });
-  return fetch(`${SERVER_URL}/api/uworld-questions/${questionId}/rate`, {
+  return fetch(`${SERVER_URL}/api/medworld-questions/${questionId}/rate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ rating }),
@@ -157,9 +157,9 @@ const JOURNEY_RATING_ERROR_TEXT = {
 const journeyRatingErrorText = reason =>
   JOURNEY_RATING_ERROR_TEXT[reason] || 'That rating was not saved.';
 
-// UWorld Adventure only: put this question's explanation aside to read later,
+// Medworld only: put this question's explanation aside to read later,
 // or take it back off the shelf. Deliberately NOT a rating — see
-// uworld_saved_explanations in schema.sql — and deliberately not fire-and-
+// medworld_saved_explanations in schema.sql — and deliberately not fire-and-
 // forget either: unlike a rating, this button does not advance the question,
 // so there is nothing to lose by waiting for the answer and everything to
 // gain from telling the student it did not save.
@@ -168,7 +168,7 @@ function postSaveExplanation(q, saved) {
   if (!questionId) return Promise.resolve({ ok: false, reason: 'no_question_id' });
   const token = getToken();
   if (!token) return Promise.resolve({ ok: false, reason: 'not_signed_in' });
-  return fetch(`${SERVER_URL}/api/uworld-questions/${questionId}/save-explanation`, {
+  return fetch(`${SERVER_URL}/api/medworld-questions/${questionId}/save-explanation`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ saved }),
@@ -178,8 +178,8 @@ function postSaveExplanation(q, saved) {
 }
 
 const SAVE_EXPL_ERROR_TEXT = {
-  missing_table:        'Not saved — the uworld_saved_explanations table is missing from the database.',
-  missing_unique_index: 'Not saved — uworld_saved_explanations is missing its (user_id, question_id) unique index.',
+  missing_table:        'Not saved — the medworld_saved_explanations table is missing from the database.',
+  missing_unique_index: 'Not saved — medworld_saved_explanations is missing its (user_id, question_id) unique index.',
   not_signed_in:        'Sign in to keep a question for later.',
   no_question_id:       'This question has no bank id, so it cannot be kept.',
   network:              'Could not reach the server — that one was not kept.',
@@ -191,9 +191,9 @@ const saveExplErrorText = reason =>
 // keeps rating, the review piles stay empty, and nothing ever says why. Every
 // reason here used to present as silence.
 const RATING_ERROR_TEXT = {
-  missing_table:        'Ratings are not saving — the uworld_question_ratings table is missing from the database.',
-  missing_unique_index: 'Ratings are not saving — uworld_question_ratings is missing its (user_id, question_id) unique index.',
-  missing_column:       'Ratings are not saving — a column is missing from uworld_question_ratings.',
+  missing_table:        'Ratings are not saving — the medworld_question_ratings table is missing from the database.',
+  missing_unique_index: 'Ratings are not saving — medworld_question_ratings is missing its (user_id, question_id) unique index.',
+  missing_column:       'Ratings are not saving — a column is missing from medworld_question_ratings.',
   unknown_question:     'This question is not in the main bank, so its rating cannot be stored.',
   bad_rating_value:     'Ratings are not saving — the database is rejecting this rating value.',
   not_signed_in:        'Sign in to save your ratings — this one was not stored.',
@@ -378,22 +378,22 @@ function DevImageSlot({ field, label, qid, armed, busy, message, currentUrl, onA
   );
 }
 
-export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, uworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
+export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, medworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
   // Questions that cannot be left until they are rated: the exam skin always,
   // and the First Aid Journey in free practice.
-  const mustRate = uworldSkin || (isJourney && journeyMustRate);
+  const mustRate = medworldSkin || (isJourney && journeyMustRate);
   // Tell friends what this run is. Declared first so it runs whatever the
   // component returns below.
   const prettySubject = studySubjectName
     || (subject && subject !== 'all' ? String(subject).replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : null);
   useStudyActivity(
-    uworldSkin ? (examTheme?.label || 'Question Bank')
+    medworldSkin ? (examTheme?.label || 'Question Bank')
       : isJourney ? 'First Aid Journey'
       : topicId ? 'Training Grounds'
       : 'Solo Practice',
-    uworldSkin ? (levelLabel || prettySubject)
+    medworldSkin ? (levelLabel || prettySubject)
       : [prettySubject, levelLabel].filter(Boolean).join(' · ') || null,
-    uworldSkin ? (examTheme?.id || 'question_bank') : isJourney ? 'journey' : topicId ? 'training' : 'solo',
+    medworldSkin ? (examTheme?.id || 'question_bank') : isJourney ? 'journey' : topicId ? 'training' : 'solo',
   );
   const { settings } = useGameSettings();
   const { study: studyPref } = useTheme();   // Layer 1 chrome renders only when study mode is on
@@ -403,14 +403,14 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // look. SoloGameJourney.css replicates the layout rules (which normally live
   // behind html[data-study="on"]) under .jm-vibrant and overrides the study
   // colours at higher specificity. Solo/training still respect the preference.
-  // UWorld Adventure renders the same chrome for the same reason — the exam
+  // Medworld renders the same chrome for the same reason — the exam
   // layout IS the mockup's layout (item counter, timer, prev/pause/next footer,
   // Lab Values + Calculator), so it only needs re-skinning, not rebuilding.
-  const study = (isJourney || uworldSkin) ? true : studyPref;
-  // Per-mode skin gates: SoloGameJourney.css / SoloGameUWorld.css apply solely
+  const study = (isJourney || medworldSkin) ? true : studyPref;
+  // Per-mode skin gates: SoloGameJourney.css / SoloGameMedworld.css apply solely
   // under their class, so solo/training/BR keep their normal (dark or study) look.
   // The exam skin is shared by every question-bank mode; examTheme is what
-  // makes a Saudi MLE block green instead of UWorld blue. Absent, it renders
+  // makes a Saudi MLE block green instead of Medworld blue. Absent, it renders
   // exactly as it always did.
   // Journey's colour theme: the student's own pick, remembered between
   // sessions. It only ever restates background and accent tokens — see
@@ -420,14 +420,14 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
 
   // Mehlman Rapid Fire: its own arcade sounds and hit effects on top of the
   // exam skin (paint in RapidFire.css). Every other bank is untouched.
-  const rfMode = uworldSkin && examTheme?.id === 'mehlman_rapid_fire';
+  const rfMode = medworldSkin && examTheme?.id === 'mehlman_rapid_fire';
   const rfModeRef = useRef(rfMode);
   rfModeRef.current = rfMode;
   // The last verdict, keyed so each answer replays its burst animation.
   const [rfFx, setRfFx] = useState(null);
 
-  const screenClass = `screen solo-screen${isJourney ? ' jm-vibrant' : ''}${uworldSkin ? ' uw-exam' : ''}` +
-    (uworldSkin && examTheme ? ` uw-theme-${examTheme.id}` : '') +
+  const screenClass = `screen solo-screen${isJourney ? ' jm-vibrant' : ''}${medworldSkin ? ' uw-exam' : ''}` +
+    (medworldSkin && examTheme ? ` uw-theme-${examTheme.id}` : '') +
     (isJourney ? ` jm-theme-${jmTheme}` : '');
 
   // The study LAYOUT rules live behind html[data-study="on"], which follows the
@@ -435,7 +435,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // instead turns the attribute on for the length of the session and puts it
   // back afterwards, so there is one copy of the layout rather than three.
   useEffect(() => {
-    if (!uworldSkin) return;
+    if (!medworldSkin) return;
     const root = document.documentElement;
     const had = root.dataset.study;
     root.dataset.study = 'on';
@@ -443,11 +443,11 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
       if (had) root.dataset.study = had;
       else delete root.dataset.study;
     };
-  }, [uworldSkin]);
+  }, [medworldSkin]);
 
   // Hard mode and easy mode each use their own admin-configured timer / explanation
   // time / hide-explanations setting (falling back to legacy generic keys, then literals).
-  // UWorld Adventure gets its own fixed, exam-paced timings instead — it always runs
+  // Medworld gets its own fixed, exam-paced timings instead — it always runs
   // with difficulty="easy", so it would otherwise share (and be skewed by) whatever
   // admins configure for easy mode across Solo/Training.
   const isHardMode = difficulty === 'hard';
@@ -457,15 +457,15 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // overrides, so admin-configured timings still move them.
   const JOURNEY_QUESTION_BONUS_S    = 10;
   const JOURNEY_EXPLANATION_BONUS_S = 20;
-  // UWorld Adventure gets 10s more on both phases than the exam skin's base.
-  const UWA_BONUS_S = (uworldSkin && (!examTheme || examTheme.id === 'uworld_adventure')) ? 10 : 0;
+  // Medworld gets 10s more on both phases than the exam skin's base.
+  const UWA_BONUS_S = (medworldSkin && (!examTheme || examTheme.id === 'medworld')) ? 10 : 0;
   // A bank's own clocks, in order of who gets the last word:
   //   1. the admin's override for this bank (Games tab), if set
   //   2. the bank's own default in questionBankModes.js
   //   3. the exam skin's, which is what every bank had before any of this
   // An override of 0 or nonsense is not an override — it falls through rather
   // than handing someone a zero-second question.
-  const bankOverride = (uworldSkin && examTheme?.id)
+  const bankOverride = (medworldSkin && examTheme?.id)
     ? (settings.questionBankTimers || {})[examTheme.id] || {}
     : {};
   const pickSeconds = (over, own) => {
@@ -474,13 +474,13 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     const d = Number(own);
     return Number.isFinite(d) && d > 0 ? d : null;
   };
-  const bankQuestionSeconds = uworldSkin
+  const bankQuestionSeconds = medworldSkin
     ? pickSeconds(bankOverride.questionSeconds, examTheme?.questionSeconds)
     : null;
-  const bankExplanationSeconds = uworldSkin
+  const bankExplanationSeconds = medworldSkin
     ? pickSeconds(bankOverride.explanationSeconds, examTheme?.explanationSeconds)
     : null;
-  const defaultTimer = (uworldSkin
+  const defaultTimer = (medworldSkin
     ? (bankQuestionSeconds ?? (70 + UWA_BONUS_S))
     : isHardMode
       ? (settings.hardModeTimer || 30)
@@ -488,7 +488,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   ) + (isJourney ? JOURNEY_QUESTION_BONUS_S : 0);
   const defaultLives = isJourney ? 5 : (settings.battleRoyaleLives || 3);
   const maxLives = defaultLives;   // heart slots shown = max lives for this mode (5 in journey)
-  const explanationTime = (uworldSkin
+  const explanationTime = (medworldSkin
     ? (bankExplanationSeconds ?? (75 + UWA_BONUS_S))
     : isHardMode
       ? (settings.hardModeExplanationTime || 20)
@@ -524,10 +524,10 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   const [marked, setMarked] = useState(() => new Set());
   // Walking away mid-level used to cost you the level. The position is kept
   // so Home is a pause rather than a loss — see utils/runSave.js for what is
-  // stored and why UWorld Adventure is left out of it.
+  // stored and why Medworld is left out of it.
   const runKey = useMemo(
-    () => runKeyFor({ uworldSkin, questionsUrl, subject, topicId, difficulty }),
-    [uworldSkin, questionsUrl, subject, topicId, difficulty],
+    () => runKeyFor({ medworldSkin, questionsUrl, subject, topicId, difficulty }),
+    [medworldSkin, questionsUrl, subject, topicId, difficulty],
   );
   const [resumed, setResumed] = useState(false);
   // Exam skin only: "End Block" asks for confirmation first — a stray tap used
@@ -695,7 +695,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // through the main-bank route always 404'd with "Question not found". This
   // is the one signal available client-side to tell them apart: questionsUrl
   // is the fetch URL JourneyMode hands SoloGame, and it names its own endpoint.
-  // Everything else (plain subject Solo, Training Grounds by topic, UWorld
+  // Everything else (plain subject Solo, Training Grounds by topic, Medworld
   // Adventure's providedQuestions) reads from the main `questions` table.
   const retireEndpoint = questionsUrl?.includes('boss-questions')
     ? 'boss-questions'
@@ -961,7 +961,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     const finish = () => {
       postStudyTimeRef.current(true);
       // Teardown deliberately does NOT go through endRunEarly: that can fire
-      // onComplete, which sets state on the parent (and for UWorld navigates) —
+      // onComplete, which sets state on the parent (and for Medworld navigates) —
       // unsafe from an unmount cleanup. The timeline row is the part that would
       // otherwise be lost, and logRunSession is a plain fire-and-forget POST.
       // Its own runLoggedRef keeps pagehide-then-unmount to a single row.
@@ -980,12 +980,12 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
 
   // Which activity_sessions.game_mode this run belongs to. Derived rather than
   // passed: every distinguishing prop is already here, and the two call sites
-  // (App.jsx, UWorldAdventure.jsx) would otherwise both need a new prop that
+  // (App.jsx, MedworldAdventure.jsx) would otherwise both need a new prop that
   // could drift out of step with the skin flags they already send.
   // examTheme carries the bank's own activity mode, so a Saudi MLE block is not
-  // logged (and shown on Daily Activity) as UWorld Adventure. Falls back to the
-  // original value, which is also what UWorld itself still uses.
-  const activityMode = uworldSkin ? (examTheme?.activityMode || 'question_bank_practice')
+  // logged (and shown on Daily Activity) as Medworld. Falls back to the
+  // original value, which is also what Medworld itself still uses.
+  const activityMode = medworldSkin ? (examTheme?.activityMode || 'question_bank_practice')
     : isJourney ? 'journey'
     : topicId ? 'training_grounds'
     : 'solo';
@@ -1053,11 +1053,11 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     const total = answeredCountRef.current;
     const c     = correctCountRef.current;
     const pct   = total ? Math.round((c / total) * 100) : 0;
-    // UWorld Adventure's own completion handler writes its activity row AND the
+    // Medworld's own completion handler writes its activity row AND the
     // daily-block bookkeeping the mode depends on, so it stays the owner of
     // that path. Journey/Training deliberately do NOT go through onComplete
     // here — theirs carries progress the player hasn't earned.
-    if (uworldSkin && onCompleteRef.current) {
+    if (medworldSkin && onCompleteRef.current) {
       dropRunSessionRef.current();
       onCompleteRef.current({ correct: c, total, pct, activeSeconds: activeSecondsRef.current });
       return;
@@ -1927,9 +1927,9 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Journey only: the chapter's image library, for the in-game picker. The
   // level id is the one handle this component has on where it is in the
   // journey — the server walks level → chapter from it.
-  // UWorld Adventure / Saudi MLE use the bank's per-subject library instead.
-  const bankLibraryUrl = uworldSkin && subject && subject !== 'all'
-    ? `${SERVER_URL}/api/question-bank-images?mode=${encodeURIComponent(examTheme?.id || 'uworld_adventure')}&subject=${encodeURIComponent(subject)}`
+  // Medworld / Saudi MLE use the bank's per-subject library instead.
+  const bankLibraryUrl = medworldSkin && subject && subject !== 'all'
+    ? `${SERVER_URL}/api/question-bank-images?mode=${encodeURIComponent(examTheme?.id || 'medworld')}&subject=${encodeURIComponent(subject)}`
     : null;
   useEffect(() => {
     const libraryUrl = journeyLevelId
@@ -1960,7 +1960,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   }, [musicOn, isPaused, loading, gameOver]);
 
   useEffect(() => {
-    // Pre-fetched pool (UWorld Adventure): play exactly this array and skip the
+    // Pre-fetched pool (Medworld): play exactly this array and skip the
     // fetch entirely. The caller owns the selection — which questions, in which
     // order — so nothing here re-derives it.
     //
@@ -1990,7 +1990,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
       setQuestions(fetched);
     };
 
-    // The array reference MUST be stable across renders (UWorldAdventure holds it
+    // The array reference MUST be stable across renders (MedworldAdventure holds it
     // in state, set once per session start); a freshly-built array every render
     // would re-fire this effect and reset the run mid-question.
     if (providedQuestions) {
@@ -2169,7 +2169,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Per mode, not per bank: the flag lives on the mode's own config, so
   // turning it on elsewhere later is one line there rather than a condition
   // here that names one bank.
-  const canSkip = uworldSkin && !!examTheme?.allowSkip;
+  const canSkip = medworldSkin && !!examTheme?.allowSkip;
   const skippedCountRef = useRef(0);
   const [skipNote, setSkipNote] = useState('');
   const handleSkipQuestion = useCallback((note) => {
@@ -2269,7 +2269,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
       // A question bank is not a survival game: in the exam skin a wrong answer
       // costs nothing but the mark, and the block runs to its last item. Without
       // this, a player's daily set could end three questions in.
-      if (!uworldSkin) newLives = Math.max(0, newLives - 1);
+      if (!medworldSkin) newLives = Math.max(0, newLives - 1);
       newStreak = 0;
       if (rfModeRef.current) {
         if (label !== null) rapidSfx.wrong(); else rapidSfx.timeout();
@@ -2525,7 +2525,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     // First Aid Journey: rating is optional there (the explanation timer still
     // moves on by itself), so picking one saves it and then does exactly what
     // Next does.
-    if (!uworldSkin) {
+    if (!medworldSkin) {
       postJourneyRating(q, ratingKey, retireEndpoint === 'boss-questions' ? 'boss' : 'journey').then(r => {
         if (r && r.ok === false) setRatingSaveError(journeyRatingErrorText(r.reason));
       });
@@ -2577,7 +2577,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Exam skin, explanation time up: the explanation just vanished and the page
   // got shorter, so bring the question back into view — the player sees what
   // they answered (and whether it was right) before rating it.
-  const timeUpNow = uworldSkin && explanationExpired && !rated;
+  const timeUpNow = medworldSkin && explanationExpired && !rated;
   useEffect(() => {
     if (!timeUpNow) return;
     const card = screenRef.current?.querySelector('.question-card');
@@ -2737,8 +2737,8 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
         <div className="solo-gameover">
           {/* "Game Over" is a survival-game word, and nothing was survived here
               — the block simply ran out of items. */}
-          <h2>{uworldSkin ? (endedEarly ? 'Block Ended' : 'Block Complete') : 'Game Over'}</h2>
-          {uworldSkin && marked.size > 0 && (
+          <h2>{medworldSkin ? (endedEarly ? 'Block Ended' : 'Block Complete') : 'Game Over'}</h2>
+          {medworldSkin && marked.size > 0 && (
             <p className="sgo-level-label">
               ⚑ {marked.size} item{marked.size === 1 ? '' : 's'} marked for review
             </p>
@@ -2799,7 +2799,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
           {onTryAgain      && <button className="btn-start"    onClick={onTryAgain}>Try Again</button>}
           {onBackToTopics  && <button className="btn-secondary" onClick={onBackToTopics}>Back to Topics</button>}
           <button className="btn-secondary" onClick={onBack}>
-            {uworldSkin ? 'Back to subjects' : 'Home'}
+            {medworldSkin ? 'Back to subjects' : 'Home'}
           </button>
         </div>
       </div>
@@ -3039,12 +3039,12 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
 
   // Exam skin, explanation time expired, still unrated: the question is closed,
   // so the stem, the options and the explanation are all withdrawn and only the
-  // rating row is left (see .uw-timeup in SoloGameUWorld.css). Hiding the
+  // rating row is left (see .uw-timeup in SoloGameMedworld.css). Hiding the
   // content — rather than trying to pin the scroll position — is what actually
   // makes it unreachable: the rating row is the LAST element on the page, so
   // there is no way to scroll it to the top and push the question off-screen,
   // and a scroll lock would still leave the stem sitting in view above it.
-  const timeUpLock = uworldSkin && explanationExpired && !rated;
+  const timeUpLock = medworldSkin && explanationExpired && !rated;
 
   // Both image endpoints now take EITHER the owner password or a moderator's
   // token, so holding admin permissions is enough — a moderator used to see the
@@ -3387,9 +3387,9 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
               <div className="shd-meta">
                 <span className="stb-count">Item {qIdx + 1} of {questions.length}</span>
                 {isJourney && levelLabel && <span className="stb-id">{levelLabel}</span>}
-                {uworldSkin && q?.id && <span className="stb-id">Question Id: {q.id}</span>}
+                {medworldSkin && q?.id && <span className="stb-id">Question Id: {q.id}</span>}
               </div>
-              {uworldSkin && (
+              {medworldSkin && (
                 <button
                   type="button"
                   className={`uw-mark${marked.has(qIdx) ? ' is-marked' : ''}`}
@@ -3404,7 +3404,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   Mark
                 </button>
               )}
-              {uworldSkin && reportBank && q?.id && (
+              {medworldSkin && reportBank && q?.id && (
                 <button
                   type="button"
                   className="uw-mark qi-trigger"
@@ -3441,7 +3441,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   </span>
                 </div>
               )}
-              {uworldSkin ? (
+              {medworldSkin ? (
                 <button type="button" className="uw-endblock" onClick={() => setShowEndBlockConfirm(true)} title={uwaReview ? 'End this review' : 'End this block'}>
                   <span className="uw-endblock-icon" aria-hidden="true">⬢</span>
                   {uwaReview ? 'End Review' : 'End Block'}
@@ -3470,7 +3470,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
             adventure's daily pace still owed as of this block's START) minus
             what THIS block has answered so far, so it stays accurate as the
             block plays without another server round trip. */}
-        {uworldSkin && showEndBlockConfirm && (
+        {medworldSkin && showEndBlockConfirm && (
           <div className="uw-endblock-overlay" onClick={() => setShowEndBlockConfirm(false)}>
             <div className="uw-endblock-card" onClick={e => e.stopPropagation()}>
               <h3 className="uw-endblock-title">{uwaReview ? 'End this review?' : 'End this block?'}</h3>
@@ -3547,7 +3547,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
               inside it reads as off-centre against a footer that spans the
               page: there the paused screen covers the window instead. */}
           {canPause && isPaused && !revealed && (
-            <div className={`pause-overlay${uworldSkin ? ' pause-overlay--full' : ''}`}>
+            <div className={`pause-overlay${medworldSkin ? ' pause-overlay--full' : ''}`}>
               <div className="pause-overlay-inner">
                 <div className="pause-overlay-icon">⏸</div>
                 <div className="pause-overlay-title">Paused</div>
@@ -3734,7 +3734,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
               onFile={uploadDevImage}
               reusable={reusableDevImages}
               onReuse={saveDevImage}
-              libraryName={uworldSkin ? 'subject' : 'chapter'}
+              libraryName={medworldSkin ? 'subject' : 'chapter'}
               onPickingChange={onImgPickingChange}
               holding={devImgHolding}
               onResume={() => { setImgArmHold(false); setImgPicking({}); }}
@@ -3756,7 +3756,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
               onFile={uploadDevImage}
               reusable={reusableDevImages}
               onReuse={saveDevImage}
-              libraryName={uworldSkin ? 'subject' : 'chapter'}
+              libraryName={medworldSkin ? 'subject' : 'chapter'}
               onPickingChange={onImgPickingChange}
               holding={devImgHolding}
               onResume={() => { setImgArmHold(false); setImgPicking({}); }}
@@ -3916,7 +3916,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                       onFile={uploadDevImage}
                       reusable={reusableDevImages}
                       onReuse={saveDevImage}
-                      libraryName={uworldSkin ? 'subject' : 'chapter'}
+                      libraryName={medworldSkin ? 'subject' : 'chapter'}
                       onPickingChange={onImgPickingChange}
                       holding={devImgHolding}
                       onResume={() => { setImgArmHold(false); setImgPicking({}); }}
@@ -3963,14 +3963,14 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
             <span className="srs-mark">{selected === q.correct ? '✓ Correct' : '✗ Incorrect'}</span>
             {timeSpent != null && <span className="srs-time">Time spent: {timeSpent}s</span>}
             {/* Reuses rr-skip-btn so every skin's existing theming (base/Journey/
-                UWorld) applies for free; .srs-next-btn only adds the push to the
+                Medworld) applies for free; .srs-next-btn only adds the push to the
                 far right (the strip is already a flex row in every skin). Same
                 handler as the button below the explanation — this is just a
                 closer way to reach it without scrolling past the explanation
                 first. Omitted in the exam skin: rating (below the explanation)
                 is the only way to advance there, so a shortcut past it would
                 defeat the point. */}
-            {!uworldSkin && (
+            {!medworldSkin && (
               <button className="rr-skip-btn srs-next-btn" onClick={handleSkip}>Next Question →</button>
             )}
           </div>
@@ -4211,7 +4211,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   onFile={uploadDevImage}
                   reusable={reusableDevImages}
                   onReuse={saveDevImage}
-                  libraryName={uworldSkin ? 'subject' : 'chapter'}
+                  libraryName={medworldSkin ? 'subject' : 'chapter'}
                   onPickingChange={onImgPickingChange}
                   holding={devImgHolding}
                   onResume={() => { setImgArmHold(false); setImgPicking({}); }}
@@ -4232,7 +4232,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   onFile={uploadDevImage}
                   reusable={reusableDevImages}
                   onReuse={saveDevImage}
-                  libraryName={uworldSkin ? 'subject' : 'chapter'}
+                  libraryName={medworldSkin ? 'subject' : 'chapter'}
                   onPickingChange={onImgPickingChange}
                   holding={devImgHolding}
                   onResume={() => { setImgArmHold(false); setImgPicking({}); }}
@@ -4254,7 +4254,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                 rating IS the advance action (rate()), same as HY Flashcards.
                 An unrated question also never auto-advances (doAdvance's own
                 guard), so this row is the only way off the screen. */}
-            {uworldSkin ? (
+            {medworldSkin ? (
               <div
                 ref={rateRowRef}
                 className={`uw-rate-row${explanationExpired && !rated ? ' uw-rate-row--due' : ''}`}
@@ -4312,7 +4312,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   <p className="uw-savelater-err" role="alert">{savedExplError}</p>
                 )}
                 <div className="uw-rate-groups">
-                  {UWORLD_RATING_GROUPS.map(g => (
+                  {MEDWORLD_RATING_GROUPS.map(g => (
                     <div className={`uw-rate-group uw-rate-group--${g.id}`} key={g.id}>
                       <span className="uw-rate-group-label" aria-hidden="true">{g.label}</span>
                       <div className="uw-rate-buttons" role="group" aria-label={g.label}>
@@ -4335,7 +4335,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
               </div>
             ) : (
               <>
-              {/* First Aid Journey: the same six ratings as UWorld Adventure.
+              {/* First Aid Journey: the same six ratings as Medworld.
                   Optional here — picking one saves it and moves on, Next
                   below still skips without rating. */}
               {isJourney && (
@@ -4355,7 +4355,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                     </p>
                   </div>
                   <div className="uw-rate-groups">
-                    {UWORLD_RATING_GROUPS.map(g => (
+                    {MEDWORLD_RATING_GROUPS.map(g => (
                       <div className={`uw-rate-group uw-rate-group--${g.id}`} key={g.id}>
                         <span className="uw-rate-group-label" aria-hidden="true">{g.label}</span>
                         <div className="uw-rate-buttons" role="group" aria-label={g.label}>

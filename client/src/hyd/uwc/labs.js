@@ -1,5 +1,5 @@
 /**
- * UW Concise · lab panels for the "Labs" mini-game.
+ * MW Concise · lab panels for the "Labs" mini-game.
  *
  * Each case that has labs lists them as [name, value] or, when the value has
  * no fixed normal range (urine studies, hormones read in context),
@@ -7,7 +7,7 @@
  * range; with a numeric range the flag (low | normal | high) is worked out
  * here, so it always matches the range shown.
  *
- * Every UW Concise system keeps its lab panels here.
+ * Every MW Concise system keeps its lab panels here.
  * Labs repeat or round out the stem. They never show a value that one of the
  * answer choices asks about (eg no serum K on a case whose table asks for it).
  * Ranges: the USMLE standard lab values where one exists.

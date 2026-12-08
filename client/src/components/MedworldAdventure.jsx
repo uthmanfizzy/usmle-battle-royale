@@ -7,7 +7,7 @@ import { useStudyActivity } from '../studyPresence';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
 import { JOURNEY_SUBJECTS } from '../journeySubjects';
 import { DEFAULT_QUESTION_BANK_MODE, subjectOwner } from '../questionBankModes';
-import './UWorldAdventure.css';
+import './MedworldAdventure.css';
 import { rapidSfx } from '../rapidFireSfx';
 import SfxToggle from './SfxToggle';
 import RapidFireDecor from './RapidFireDecor';
@@ -22,11 +22,11 @@ const PACE_DEFAULT = 15;
 const PACE_SAVE_DEBOUNCE_MS = 600;
 
 // "Review Rated Questions" pile picker — same five self-assessment buckets
-// SoloGame's rating row writes (see UWORLD_RATINGS there and server-side),
+// SoloGame's rating row writes (see MEDWORLD_RATINGS there and server-side),
 // plus two synthetic piles the server's by-rating endpoint also understands:
-// 'all' (every UWorld question this user has ever been served) and 'unrated'
+// 'all' (every Medworld question this user has ever been served) and 'unrated'
 // (served, never rated). Order here is render order.
-const UWORLD_RATING_PILES = [
+const MEDWORLD_RATING_PILES = [
   { key: 'all',               label: 'Study All',       icon: '📚' },
   { key: 'knowledge_gap',     label: 'Knowledge Gap',    icon: '🧠' },
   { key: 'careless_miss',     label: 'Careless Miss',    icon: '😅' },
@@ -38,7 +38,7 @@ const UWORLD_RATING_PILES = [
 ];
 // A review pull is capped the same as any other session request — see
 // UNSEEN_MAX_LIMIT server-side.
-const UWORLD_REVIEW_LIMIT = 100;
+const MEDWORLD_REVIEW_LIMIT = 100;
 
 // Star field for the ambient backdrop — position, size and animation offsets
 // straight from the mockup. Static data, so it lives outside the component and
@@ -103,7 +103,7 @@ const PACE_SAVE_MAX = 200;
 // (PACE_SCOPE is now per-mode — see questionBankModes.js.)
 
 /**
- * UWorld Adventure — pick a subject, commit to a daily pace, and see honestly
+ * Medworld — pick a subject, commit to a daily pace, and see honestly
  * how long the remaining question bank will take at that rate.
  *
  * Everything on this page is real: subjects come from the live `active` flag (so
@@ -206,7 +206,7 @@ function subjectArt(s) {
 // chosen step here and remounts the page under it, so every count, pace and
 // session below belongs to that step's pool and nothing carries across.
 const STEP_KEY = 'mr_bank_step_';
-export default function UWorldAdventure({ mode = DEFAULT_QUESTION_BANK_MODE }) {
+export default function MedworldAdventure({ mode = DEFAULT_QUESTION_BANK_MODE }) {
   const steps = mode.steps || null;
   const [step, setStepState] = useState(() => {
     if (!steps) return null;
@@ -219,10 +219,10 @@ export default function UWorldAdventure({ mode = DEFAULT_QUESTION_BANK_MODE }) {
     setStepState(id);
     try { localStorage.setItem(STEP_KEY + mode.id, id); } catch { /* per-viewer nicety only */ }
   };
-  return <UWorldAdventurePage key={step || 'all'} mode={mode} steps={steps} step={step} setStep={setStep} />;
+  return <MedworldAdventurePage key={step || 'all'} mode={mode} steps={steps} step={step} setStep={setStep} />;
 }
 
-function UWorldAdventurePage({ mode, steps, step, setStep }) {
+function MedworldAdventurePage({ mode, steps, step, setStep }) {
   // Which bank this page is working through. Everything below is the same
   // machine — only the tag it filters on, the pace it plans and the colours
   // it wears change.
@@ -389,7 +389,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
 
   // Whole-adventure progress: the same endpoint with NO subject sums every
   // active subject. The pace card plans against this, not the open subject —
-  // "when do I finish UWorld Adventure" is a question about all of it. Also
+  // "when do I finish Medworld" is a question about all of it. Also
   // carries the client's own local date + zone offset, so `done_today` (how
   // much of today's pace is already spent) is bucketed by the player's own
   // calendar day rather than server UTC — same convention AnKing's daily new-
@@ -440,7 +440,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
   // stays adventure-wide; that one genuinely is a whole-adventure number.)
   const loadRatingCounts = useCallback(async (subjectId) => {
     if (!user?.id || !subjectId) return null;
-    const res = await authFetch(`/api/uworld-questions/rating-counts?subject=${encodeURIComponent(subjectId)}&mode=${TAG}`);
+    const res = await authFetch(`/api/medworld-questions/rating-counts?subject=${encodeURIComponent(subjectId)}&mode=${TAG}`);
     return res.json();
   }, [user?.id]);
 
@@ -592,7 +592,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
     setStarting(false);
   }
 
-  // Rating-group review: pulls up to UWORLD_REVIEW_LIMIT questions from one
+  // Rating-group review: pulls up to MEDWORLD_REVIEW_LIMIT questions from one
   // pile and plays them through the SAME exam skin, minus its consequences —
   // SoloGame's uwaReview prop skips postQuestionSeen entirely for this
   // session, so nothing here can move the 3,659-question total or the daily
@@ -613,8 +613,8 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
           `&tz_offset=${now.getTimezoneOffset()}`
         : '';
       const res = await authFetch(
-        `/api/uworld-questions/by-rating?rating=${encodeURIComponent(ratingKey)}` +
-        `&subject=${encodeURIComponent(selected)}&limit=${UWORLD_REVIEW_LIMIT}&mode=${TAG}${fresh}`
+        `/api/medworld-questions/by-rating?rating=${encodeURIComponent(ratingKey)}` +
+        `&subject=${encodeURIComponent(selected)}&limit=${MEDWORLD_REVIEW_LIMIT}&mode=${TAG}${fresh}`
       );
       const data = await res.json();
       const qs = data.questions || [];
@@ -697,7 +697,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
         username={user?.username}
         difficulty="easy"
         providedQuestions={sessionQuestions}
-        uworldSkin
+        medworldSkin
         examTheme={mode}
         uwaReview={reviewSession}
         onComplete={handleComplete}
@@ -713,7 +713,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
         uwaRemainingToday={remainingToday}
         uwaCompletionLabel={plannedRemaining > 0 ? formatDate(completionDate) : null}
         // MW Original: "Report & skip" for a faulty question.
-        reportBank={mode.id === 'uworld_adventure' ? 'mw_original' : null}
+        reportBank={mode.id === 'medworld' ? 'mw_original' : null}
       />
     );
   }
@@ -791,7 +791,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
             <svg className="uwa-ridge" viewBox="0 0 1200 320" preserveAspectRatio="none">
               {/* The fills are classed rather than hardcoded so a mode can
                   wear its own sky — each class defaults to the exact navy it
-                  has always had, in UWorldAdventure.css. */}
+                  has always had, in MedworldAdventure.css. */}
               <defs>
                 <linearGradient id="uwaSky" x1="0" y1="0" x2="0" y2="1">
                   <stop className="uwa-ridge-sky-top" offset="0%" />
@@ -872,7 +872,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
           )}
 
           {/* Admin only (renders nothing for anyone else): reported questions. */}
-          {mode.id === 'uworld_adventure' && (
+          {mode.id === 'medworld' && (
             <div className="qi-badge-row"><QuestionIssuesBadge bank="mw_original" /></div>
           )}
         </div>
@@ -1268,7 +1268,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
               if (unavailable) {
                 return (
                   <p className="uwa-modal-warn" role="alert">
-                    ⚠ Read Later is not saving — the <code>uworld_saved_explanations</code> table
+                    ⚠ Read Later is not saving — the <code>medworld_saved_explanations</code> table
                     is missing from the database.
                   </p>
                 );
@@ -1302,7 +1302,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
                 whole point: the second one looks exactly like the first. */}
             {ratingCounts?.ratings_unavailable && (
               <p className="uwa-modal-warn" role="alert">
-                ⚠ Ratings are not being saved — the <code>uworld_question_ratings</code> table
+                ⚠ Ratings are not being saved — the <code>medworld_question_ratings</code> table
                 is missing from the database, so the rating piles below stay empty.
                 Redo Whole System and Study All still work.
               </p>
@@ -1347,7 +1347,7 @@ function UWorldAdventurePage({ mode, steps, step, setStep }) {
                   </button>
                 );
               })()}
-              {UWORLD_RATING_PILES.map(p => {
+              {MEDWORLD_RATING_PILES.map(p => {
                 const count = ratingCounts ? (ratingCounts[p.key === 'all' ? 'total' : p.key] ?? 0) : 0;
                 // An empty pile is not a choice — it is a dead row that reads as
                 // broken. 'Not Yet Rated' is the usual one: the exam skin makes

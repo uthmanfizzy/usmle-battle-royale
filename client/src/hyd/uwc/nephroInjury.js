@@ -1,7 +1,7 @@
 /**
- * UW Concise · Nephrology — acute kidney injury and tubulointerstitial
+ * MW Concise · Nephrology — acute kidney injury and tubulointerstitial
  * disease, and stones, obstruction and the urinary tract. Original short
- * cases on the concepts of the UW nephrology questions (src = NP id).
+ * cases on the concepts of the MW nephrology questions (src = NP id).
  * Format: see ./nephro.js. All wording is original.
  */
 export default [

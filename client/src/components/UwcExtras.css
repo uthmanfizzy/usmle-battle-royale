@@ -1,5 +1,5 @@
-/* UW Concise: display preferences, roomier layout, Anki palettes, and the
-   UW Original drawer. Everything is scoped to .hq-screen--uwc so the other
+/* MW Concise: display preferences, roomier layout, Anki palettes, and the
+   MW Original drawer. Everything is scoped to .hq-screen--uwc so the other
    banks on the HydQbank engine are untouched. */
 
 /* ── Spacing scale (set by the Spacing preference) ─────────────────────── */
@@ -240,7 +240,7 @@
 .uwc-layout { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
 @media (max-width: 999px) { .uwc-layout { display: none; } }
 
-/* ── Figures from the UW Original question ─────────────────────────────── */
+/* ── Figures from the MW Original question ─────────────────────────────── */
 .uwc-figs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 var(--uwc-gap, 16px); }
 .uwc-fig {
   position: relative; padding: 0; border: 1px solid var(--hq-line); border-radius: 12px; overflow: hidden;

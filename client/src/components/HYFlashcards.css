@@ -1,7 +1,7 @@
 /* HYFlashcards — standalone /hy-flashcards route. Own lazy chunk, self-scoped
-   (same precedent as UWorldAdventure/QuestsPage/SettingsPage). Uses the app's
+   (same precedent as MedworldAdventure/QuestsPage/SettingsPage). Uses the app's
    normal red/gold palette (--mv-red / --mv-gold) rather than inventing a new
-   theme — unlike UWorld Adventure, this isn't a flagship distinct surface.
+   theme — unlike Medworld, this isn't a flagship distinct surface.
 
    Colors are routed through --hyf-* custom properties (scoped to .hyf-page)
    so a single class, `.is-light`, can flip the whole surface to a light
@@ -12,7 +12,7 @@
    down) a student picks for themselves. Each one only has to restate the
    surfaces and the two accents, because the accents are carried as RGB
    triplets — rgba(var(--hyf-accent-rgb), 0.4) — rather than as finished
-   colours, the same trick UWorld Adventure uses for its per-subject tints. */
+   colours, the same trick Medworld uses for its per-subject tints. */
 
 .hyf-page {
   /* The two accents: --hyf-accent dresses the chrome (carets, titles, the

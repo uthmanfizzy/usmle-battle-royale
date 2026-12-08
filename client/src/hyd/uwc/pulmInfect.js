@@ -1,6 +1,6 @@
 /**
- * UW Concise · Pulmonology — pneumonia, and TB and fungal lung infection.
- * Original short cases on the concepts of the UW pulmonology questions
+ * MW Concise · Pulmonology — pneumonia, and TB and fungal lung infection.
+ * Original short cases on the concepts of the MW pulmonology questions
  * (src = PL id). Format: see ./nephro.js. All wording is original.
  */
 export default [

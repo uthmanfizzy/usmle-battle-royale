@@ -124,14 +124,14 @@ for q in items:
         ex_imgs.append({'image': key, 'pos': newpos[min(e['pos'], len(newpos) - 1)]})
     it = {'question_id': qid, 'question': '\n'.join(stem), 'choices': choices, 'correct': correct,
           'category': CATEGORY, 'difficulty': 'hard' if pct is not None and pct < 45 else 'easy',
-          'explanation': '\n'.join(expl), 'game_modes': ['uworld_adventure']}
+          'explanation': '\n'.join(expl), 'game_modes': ['medworld']}
     if stem_keys: it['image'] = stem_keys[0]
     if len(stem_keys) > 1: it['stem_images'] = stem_keys
     if ex_imgs: it['explanation_images'] = ex_imgs
     out.append(it)
 
 import os; os.makedirs(OUT, exist_ok=True)
-pack = {'format': 'question-bank-pack', 'tag': 'uworld_adventure', 'name': f'Medworld — {NAME}', 'images': images, 'items': out}
+pack = {'format': 'question-bank-pack', 'tag': 'medworld', 'name': f'Medworld — {NAME}', 'images': images, 'items': out}
 path = f'{OUT}/medworld-{code}-pack.json'
 json.dump(pack, open(path, 'w'), ensure_ascii=False)
 print(f'{len(out)} questions, {len(images)} images, skipped {skipped}, {os.path.getsize(path) / 1e6:.1f} MB -> {path}')

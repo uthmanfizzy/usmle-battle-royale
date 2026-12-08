@@ -745,7 +745,7 @@ export default function ActivityPage() {
         : `id:${s.id}`),
   ).size;
   // Each question bank played today, with its own time and its own question
-  // count. UWorld Adventure is the one that prompted this, but the banks are
+  // count. Medworld is the one that prompted this, but the banks are
   // one family running on one machine, so a day that mixed two of them gets a
   // line for each rather than one figure that silently merges them.
   //

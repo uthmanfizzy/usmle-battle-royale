@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology: calcium and bone, sex hormones, and lipids.
+ * MW Concise · Endocrinology: calcium and bone, sex hormones, and lipids.
  * Each case is a shorter version of its MW Original question (src = EN id),
  * same facts. Format and rules: see ./endo.js and ./nephro.js.
  */

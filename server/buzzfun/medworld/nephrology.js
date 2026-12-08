@@ -1,8 +1,8 @@
 'use strict';
 /**
- * UWorld Buzz Fun — Nephrology.
+ * Medworld Buzz Fun — Nephrology.
  *
- * One card per UWorld Adventure nephrology question, cut down to the one
+ * One card per Medworld nephrology question, cut down to the one
  * concept it tests. Written in our own words — no stem or explanation text
  * is copied. Same rules as pulmonology.js: the answer matches the wrong
  * answers in style and length, and the explanation is three full sentences.

@@ -1,5 +1,5 @@
 /**
- * UW Concise · Microbiology.
+ * MW Concise · Microbiology.
  *
  * A shorter version of each MW Original microbiology question (its MWMI id is
  * `src`, the question_id of tools/medworld's Microbiology pack), same rules as

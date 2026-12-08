@@ -628,7 +628,7 @@
   .hq-qrow-tries { display: none; }
 }
 
-/* ── UW Concise ─────────────────────────────────────────────────────────
+/* ── MW Concise ─────────────────────────────────────────────────────────
    Each system gets its own colours (nephro amber now; cardio red, pulm sky
    and so on as they open). Same tokens as the HY themes above. */
 .hq-screen--uwc-nephro {
@@ -891,7 +891,7 @@
   .hq-tcell { font-size: 1rem; }
 }
 
-/* ── Labs mini-game (UW Concise) ──────────────────────────────────────────
+/* ── Labs mini-game (MW Concise) ──────────────────────────────────────────
    A "Labs" chip on the card opens the case's lab values; the clock freezes
    while it is open. Each value is called low / normal / high, then shows its
    reference range. */

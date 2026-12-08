@@ -1,5 +1,5 @@
 /**
- * UW Concise · Immunology: autoimmunity, vasculitis and transplant, and immunosuppressive drugs and vaccines.
+ * MW Concise · Immunology: autoimmunity, vasculitis and transplant, and immunosuppressive drugs and vaccines.
  * Each case is a shorter version of its MW Original question (src = IM id),
  * same facts. Format and rules: see ./immuno.js and ./nephro.js.
  */

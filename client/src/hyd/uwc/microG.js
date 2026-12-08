@@ -1,5 +1,5 @@
 /**
- * UW Concise · Microbiology, batch G. Format: see ./nephro.js.
+ * MW Concise · Microbiology, batch G. Format: see ./nephro.js.
  */
 export default [
 ];
