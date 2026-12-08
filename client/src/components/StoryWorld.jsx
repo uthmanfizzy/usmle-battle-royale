@@ -60,6 +60,18 @@ const PLACES = [
 ];
 
 const START = { x: 760, y: 500 };
+// Everyone arriving at the same pixel made two identical Daxens sit on top of
+// each other, and you could not tell which one was you. Arrive a little apart.
+function spawnPoint() {
+  for (let i = 0; i < 40; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = 30 + Math.random() * 90;
+    const x = START.x + Math.cos(a) * r;
+    const y = START.y + Math.sin(a) * r * 0.6;
+    if (walkable(x, y)) return { x, y };
+  }
+  return { ...START };
+}
 
 function inPoly(x, y, poly) {
   let inside = false;
@@ -119,7 +131,8 @@ function World() {
   const stageRef = useRef(null);
   const heroRef = useRef(null);
   const shadowRef = useRef(null);
-  const st = useRef({ ...START, face: 1, dirs: new Set(), tapped: new Set(), target: null, anim: 'idle', t: 0, fit: 1 });
+  const youRef = useRef(null);
+  const st = useRef({ ...spawnPoint(), face: 1, dirs: new Set(), tapped: new Set(), target: null, anim: 'idle', t: 0, fit: 1 });
   const others = useRef(new Map()); // socket id -> { x, y, tx, ty, face, moving, anim, t, els }
   const [place, setPlace] = useState(null);
   const [loaded, setLoaded] = useState(false);
@@ -157,7 +170,7 @@ function World() {
       const els = { shadow: make('sw-shadow'), hero: make('sw-hero sw-hero--other'), name: make('sw-name') };
       els.hero.style.backgroundImage = `url(${SHEET})`;
       els.name.textContent = p.name;
-      const o = { x: p.x, y: p.y, tx: p.x, ty: p.y, face: p.face, moving: p.moving, anim: 'idle', t: 0, els };
+      const o = { x: p.x, y: p.y, tx: p.x, ty: p.y, face: p.face, moving: p.moving, heard: performance.now(), anim: 'idle', t: 0, els };
       map.set(p.id, o);
       paint(els, o);
       setCount(map.size);
@@ -175,7 +188,7 @@ function World() {
     const onMoved = (p) => {
       const o = map.get(p.id);
       if (!o) { add(p); return; }
-      o.tx = p.x; o.ty = p.y; o.face = p.face; o.moving = p.moving;
+      o.tx = p.x; o.ty = p.y; o.face = p.face; o.moving = p.moving; o.heard = performance.now();
     };
     const onLeft = ({ id }) => remove(id);
     const onDenied = () => setOnline('off');
@@ -245,7 +258,7 @@ function World() {
     let lastPlace = null;
     let lastSent = 0;
     let sentMoving = false;
-    const mine = { hero: heroRef.current, shadow: shadowRef.current };
+    const mine = { hero: heroRef.current, shadow: shadowRef.current, name: youRef.current };
     function tick(now) {
       // A slow frame still moves him the right distance; only a long stall
       // (a backgrounded tab) is cut short.
@@ -283,7 +296,8 @@ function World() {
       paint(mine, s);
 
       // Tell the others: while walking, a few times a second; once on stopping.
-      if (s.socket?.connected && ((moved && now - lastSent > SEND_MS) || (!moved && sentMoving))) {
+      // Also every 2 s while standing still, so anything lost on the way heals.
+      if (s.socket?.connected && ((moved && now - lastSent > SEND_MS) || (!moved && sentMoving) || now - lastSent > 2000)) {
         s.socket.emit('story_move', { x: Math.round(s.x), y: Math.round(s.y), face: s.face, moving: moved });
         lastSent = now;
         sentMoving = moved;
@@ -294,7 +308,10 @@ function World() {
       others.current.forEach((o) => {
         o.x += (o.tx - o.x) * k;
         o.y += (o.ty - o.y) * k;
-        const walking = o.moving || Math.hypot(o.tx - o.x, o.ty - o.y) > 2;
+        // Walking only while updates keep coming: if they stop (a lost "stopped"
+        // message, a frozen tab), the figure stands still rather than walking on the spot.
+        const fresh = now - (o.heard || 0) < 600;
+        const walking = (o.moving && fresh) || Math.hypot(o.tx - o.x, o.ty - o.y) > 2;
         const a = walking ? 'walk' : 'idle';
         if (a !== o.anim) { o.anim = a; o.t = 0; }
         o.t += dt;
@@ -333,6 +350,7 @@ function World() {
         <img className="sw-scene" src={SCENE} width={WORLD_W} height={WORLD_H} alt="Autumn Crossing: a woodland crossroads with a rope bridge over a waterfall, a shrine, an infirmary and a medic's tent." onLoad={() => setLoaded(true)} draggable={false} />
         <span className="sw-shadow" ref={shadowRef} aria-hidden="true" />
         <span className="sw-hero" ref={heroRef} style={{ backgroundImage: `url(${SHEET})` }} role="img" aria-label="Daxen (you)" />
+        <span className="sw-name sw-name--you" ref={youRef} aria-hidden="true">You</span>
         {debug && (
           <svg className="sw-debug" viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} aria-hidden="true">
             {WALKABLE.map((p, i) => <polygon key={i} points={p.map(q => q.join(',')).join(' ')} />)}

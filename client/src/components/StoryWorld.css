@@ -177,3 +177,10 @@
 }
 .sw-online--on { border-color: rgba(120, 220, 150, 0.6); }
 .sw-online--off { border-color: rgba(255, 120, 120, 0.6); color: #ffb3b3; }
+/* Your own marker: gold, so you never mistake another admin's Daxen for yours. */
+.sw-name--you {
+  border-color: rgba(246, 212, 143, 0.85);
+  background: rgba(40, 28, 10, 0.85);
+  color: #f6d48f;
+  font-weight: 600;
+}
