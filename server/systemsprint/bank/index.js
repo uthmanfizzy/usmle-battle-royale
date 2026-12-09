@@ -41,6 +41,13 @@ const SOURCES = {
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: require('./cyber-cardio'), cyberPrefix: 'CVSX',
   },
+  neuro: {
+    // Neurology (embryology, anatomy, physiology, pathology, pharmacology, Step 2 CK management); why-wrong notes are inline.
+    file: [...require('./neuro-1'), ...require('./neuro-2'), ...require('./neuro-3'), ...require('./neuro-4'), ...require('./neuro-5'), ...require('./neuro-6')],
+    prefix: 'NEU', name: 'Neurology', icon: '⚡',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: [...require('./cyber-neuro-1'), ...require('./cyber-neuro-2')], cyberPrefix: 'NEUX',
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
