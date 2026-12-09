@@ -12,6 +12,8 @@ import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
 import MICRO_2 from './micro2.js';
+import NEURO_1 from './neuro1.js';
+import NEURO_2 from './neuro2.js';
 import NEURO_S2_A from './neuroS2a.js';
 import NEURO_S2_B from './neuroS2b.js';
 import NEURO_S2_C from './neuroS2c.js';
@@ -44,6 +46,20 @@ const MICRO_CHAPTERS = [
   { id: 'hm-drug', name: 'Antimicrobial words', icon: '💊', tint: '253, 186, 116' },
 ];
 
+const NEURO_CHAPTERS = [
+  { id: 'hn-dev', name: 'Development & malformations', icon: '🧬', tint: '125, 211, 252' },
+  { id: 'hn-brain', name: 'Brain lesions & strokes', icon: '🧠', tint: '248, 113, 113' },
+  { id: 'hn-bleed', name: 'Bleeds, herniation & newborn', icon: '🩸', tint: '220, 38, 38' },
+  { id: 'hn-move', name: 'Movement disorders', icon: '🫨', tint: '251, 146, 60' },
+  { id: 'hn-dem', name: 'Dementia & CSF', icon: '🧓', tint: '167, 139, 250' },
+  { id: 'hn-demy', name: 'Demyelination & nerves', icon: '🔌', tint: '96, 165, 250' },
+  { id: 'hn-cord', name: 'Spinal cord & cranial nerves', icon: '🦴', tint: '148, 163, 184' },
+  { id: 'hn-tumor', name: 'Tumours & neurocutaneous', icon: '🎗️', tint: '244, 114, 182' },
+  { id: 'hn-seiz', name: 'Seizures, headache & heat', icon: '⚡', tint: '253, 224, 71' },
+  { id: 'hn-eye', name: 'Eye', icon: '👁️', tint: '45, 212, 191' },
+  { id: 'hn-ear', name: 'Ear', icon: '👂', tint: '74, 222, 128' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_WORDS_SYSTEMS = [
@@ -53,8 +69,7 @@ export const HY_WORDS_SYSTEMS = [
   soon('pulm', 'Pulmonology', '🫁'),
   soon('gi', 'Gastroenterology', '🍽️'),
   soon('renal', 'Renal', '🫘'),
-  soon('neuro', 'Neurology', '🧠'),
-
+  { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2], chapters: NEURO_CHAPTERS },
 ];
 
 // Step 2 CK HY Words: the card is the clue, the answer is the NEXT STEP
