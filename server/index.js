@@ -11551,7 +11551,10 @@ app.post('/api/friends/request', requireAuth, rateLimit(30, 60 * 1000), async (r
     });
     if (insErr) {
       console.error('[Friends] Request insert failed —', insErr.code, insErr.message);
-      return res.status(500).json({ success: false, message: 'The request could not be saved. Please try again.' });
+      // The database's own reason goes back with the message: requests had
+      // been failing silently, and the logs are not always to hand.
+      const why = [insErr.code, insErr.message, insErr.details, insErr.hint].filter(Boolean).join(' — ').slice(0, 300);
+      return res.status(500).json({ success: false, message: `The request could not be saved (${why || 'unknown database error'}).` });
     }
 
     res.json({ success: true, message: 'Friend request sent!' });
