@@ -64,6 +64,7 @@ export const PLANNER_MODES = [
   Q('hy_pharmacology', 'HY Pharmacology', '💊', 75, 'HY Fun & Concise'), Q('hy_bigotry', 'HY Bigotry', '🌍', 60, 'HY Fun & Concise'), Q('hy_risk', 'Risk Factors', '🎯', 60, 'HY Fun & Concise'), Q('hy_anatomy', 'HY Anatomy', '🦴', 60, 'HY Fun & Concise'), Q('hy_screening', 'HY Screening', '🩻', 60, 'HY Fun & Concise'), Q('hy_prognosis', 'HY Prognosis', '🔮', 60, 'HY Fun & Concise'), Q('hy_next_step', 'Best Next Step', '🩺', 75, 'HY Fun & Concise'),
   Q('uw_concise', 'MW Concise', '⚡', 90, 'HY Fun & Concise'),
   Q('mw_rapid', 'Medworld Rapid', '🎯', 25, 'HY Fun & Concise'),
+  Q('medrx_rapid', 'MedRx Rapid', '℞', 25, 'Question banks'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));
 export const modeInfo = (mode) => BY_MODE[mode] || { mode, label: mode.replace(/_/g, ' '), icon: '🎮', secPerQ: 60, unit: 'questions' };

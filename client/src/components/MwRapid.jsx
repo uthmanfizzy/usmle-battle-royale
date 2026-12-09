@@ -22,8 +22,27 @@ import './MwRapid.css';
  * The look is the NBME game mode's (nbmeShell.jsx + Nbme.css): the same
  * colour themes, text size, sound and music, picked in either mode.
  */
-const STATS = 'mv_mwr_stats_v1';
-const PREFS = 'mv_mwr_prefs_v1';
+/**
+ * What makes this Medworld Rapid. MedRx Rapid (MedRxRapid.jsx) passes its
+ * own config with the same keys: its systems, ratings mode, storage keys
+ * and wording.
+ */
+export const MW_RAPID_CONFIG = {
+  systems: RAPID_SYSTEMS,
+  itemsFor: rapidItems,
+  defaultSystem: 'immuno',
+  mode: 'mw_rapid',
+  activityLabel: 'Medworld Rapid',
+  statsKey: 'mv_mwr_stats_v1',
+  prefsKey: 'mv_mwr_prefs_v1',
+  backLabel: 'Medworld',
+  eyebrow: 'Medworld · Rapid fire',
+  title: 'Medworld',
+  badge: '⚡',
+  tagline: 'One concept per question. Read, answer, take the point, move on.',
+  migration: 'mw-rapid-ratings-migration.sql',
+  rootClass: '',
+};
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const save = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* private mode */ } };
 
@@ -73,11 +92,12 @@ function buildRun(items, prefs, stats, rated) {
   return picked.map(it => ({ ...it, choices: shuffle(it.choices) }));
 }
 
-export default function MwRapid({ onExit }) {
+export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
+  const { systems: SYSTEMS, itemsFor, mode: MODE, statsKey: STATS, prefsKey: PREFS } = config;
   const { prefs: look, update: setLook, theme } = usePrefs();
   const music = useMusic();
   const [phase, setPhase] = useState('setup');            // setup | run | end
-  const [prefs, setPrefs] = useState(() => ({ system: 'immuno', chapters: [], ratings: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
+  const [prefs, setPrefs] = useState(() => ({ system: config.defaultSystem, chapters: [], ratings: [], count: 20, clock: 15, order: 'mix', skipToday: false, ...load(PREFS, {}) }));
   const [stats, setStats] = useState(() => load(STATS, {}));
   const [run, setRun] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -99,23 +119,23 @@ export default function MwRapid({ onExit }) {
   const shownAt = useRef(Date.now());
   const startedAt = useRef(Date.now());
 
-  const system = RAPID_SYSTEMS.find(s => s.id === prefs.system) || RAPID_SYSTEMS[0];
-  const items = useMemo(() => rapidItems(system.id), [system.id]);
+  const system = SYSTEMS.find(s => s.id === prefs.system) || SYSTEMS[0];
+  const items = useMemo(() => itemsFor(system.id), [itemsFor, system.id]);
   const chapterName = useMemo(() => Object.fromEntries(system.chapters.map(c => [c.id, c])), [system]);
 
   // Ratings are saved per question (and re-rating on the review list overwrites).
   const runIds = useMemo(() => run.map(r => r.id), [run]);
-  const { rate: saveRating, problem: rateProblem } = useFaRatings('mw_rapid', runIds);
+  const { rate: saveRating, problem: rateProblem } = useFaRatings(MODE, runIds);
   // Every rating given before, for "Study by rating": the account's (reloaded
   // each time the setup screen opens) over this browser's own copy (stats.r).
-  const mine = useMyFaRatings('mw_rapid', phase === 'setup');
+  const mine = useMyFaRatings(MODE, phase === 'setup');
   const rated = useMemo(() => {
     const local = Object.fromEntries(Object.entries(stats).filter(([, v]) => v.r).map(([id, v]) => [id, v.r]));
     return { ...local, ...mine.ratings };
   }, [stats, mine.ratings]);
 
-  const study = useStudySession({ mode: 'mw_rapid', active: phase === 'run' && !paused, subject: system.name });
-  useStudyActivity(phase === 'run' && !paused ? 'Medworld Rapid' : null, system.name, 'mw_rapid');
+  const study = useStudySession({ mode: MODE, active: phase === 'run' && !paused, subject: system.name });
+  useStudyActivity(phase === 'run' && !paused ? config.activityLabel : null, system.name, MODE);
 
   const setPref = (k, v) => setPrefs(p => { const n = { ...p, [k]: v }; save(PREFS, n); return n; });
   const toggleChapter = (id) => setPref('chapters', prefs.chapters.includes(id) ? prefs.chapters.filter(c => c !== id) : [...prefs.chapters, id]);
@@ -234,7 +254,7 @@ export default function MwRapid({ onExit }) {
 
   const shell = (child) => (
     <MusicCtx.Provider value={music}>
-      <div className={`nb nb--t-${theme} nb--fs-${look.size} mwr`}>
+      <div className={`nb nb--t-${theme} nb--fs-${look.size} mwr ${config.rootClass || ''}`}>
         <div className="nb-ambient" aria-hidden="true"><span /><span /><span /></div>
         {child}
       </div>
@@ -261,21 +281,21 @@ export default function MwRapid({ onExit }) {
     return shell(
       <div className="mwr-screen">
         <div className="nb-topline">
-          <button type="button" className="nb-back" onClick={onExit}>← Medworld</button>
+          <button type="button" className="nb-back" onClick={onExit}>← {config.backLabel}</button>
           {tools}
         </div>
         <header className="nb-hero mwr-hero">
-          <span className="nb-hero-badge" aria-hidden="true">⚡</span>
-          <span className="nb-eyebrow">Medworld · Rapid fire</span>
-          <h1>Medworld <span className="nb-grad">Rapid</span></h1>
-          <p>One concept per question. Read, answer, take the point, move on.</p>
+          <span className="nb-hero-badge" aria-hidden="true">{config.badge}</span>
+          <span className="nb-eyebrow">{config.eyebrow}</span>
+          <h1>{config.title} <span className="nb-grad">Rapid</span></h1>
+          <p>{config.tagline}</p>
         </header>
 
         <section className="mwr-card">
           <h2 className="mwr-h2">System</h2>
           <div className="mwr-systems">
-            {RAPID_SYSTEMS.map((s, i) => {
-              const p = pct(rapidItems(s.id));   // this system's own questions
+            {SYSTEMS.map((s, i) => {
+              const p = pct(itemsFor(s.id));   // this system's own questions
               const on = s.id === system.id;
               return (
                 <button key={s.id} className={`mwr-sys ${on ? 'is-on' : ''}`} style={{ '--i': i }} aria-pressed={on}
@@ -287,7 +307,7 @@ export default function MwRapid({ onExit }) {
                 </button>
               );
             })}
-            <div className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': RAPID_SYSTEMS.length }}>
+            <div className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': SYSTEMS.length }}>
               <span className="mwr-sys-icon" aria-hidden="true">🔒</span>
               <span className="mwr-sys-name">More systems</span>
               <span className="mwr-sys-sub">Coming soon</span>
@@ -390,7 +410,7 @@ export default function MwRapid({ onExit }) {
     return shell(
       <div className="mwr-screen">
         <div className="nb-topline">
-          <button type="button" className="nb-back" onClick={() => setPhase('setup')}>← Medworld Rapid</button>
+          <button type="button" className="nb-back" onClick={() => setPhase('setup')}>← {config.activityLabel}</button>
           {tools}
         </div>
         <header className="nb-hero mwr-hero mwr-hero--end">
@@ -421,7 +441,7 @@ export default function MwRapid({ onExit }) {
               ))}
             </ul>
             {bar[bar.length - 1][1] > 0 && <p className="mwr-hint mwr-hint--left">Rate the rest below: it decides what comes back first in "Weakest first".</p>}
-            {rateProblem === 'missing_mode' && <p className="mwr-hint mwr-hint--left">Ratings are not saving to your account yet: run mw-rapid-ratings-migration.sql in Supabase.</p>}
+            {rateProblem === 'missing_mode' && <p className="mwr-hint mwr-hint--left">Ratings are not saving to your account yet: run {config.migration} in Supabase.</p>}
           </section>
         )}
 
@@ -600,7 +620,7 @@ export default function MwRapid({ onExit }) {
                   </div>
                 </div>
               ))}
-              {rateProblem === 'missing_mode' && <span className="mwr-rate-warn">Ratings are not saving to your account yet: run mw-rapid-ratings-migration.sql in Supabase.</span>}
+              {rateProblem === 'missing_mode' && <span className="mwr-rate-warn">Ratings are not saving to your account yet: run {config.migration} in Supabase.</span>}
             </div>
           </div>
         )}

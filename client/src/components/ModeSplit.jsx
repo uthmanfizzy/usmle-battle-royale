@@ -354,6 +354,47 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
     );
   }
 
+  if (sub === 'medrx') {
+    return (
+      <div className="ms-screen ms-story">
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
+
+        <div className="ms-banner">
+          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">℞</span> <span className="ms-title-text">MEDRX</span></h1>
+          <p className="ms-tagline">Pick your pace.</p>
+          <div className="ms-title-rule" />
+        </div>
+
+        <div className="ms-campaign-list">
+          {/* MedRx Qbank: the full Step 1 vignettes on the question-bank machine (/medrx). */}
+          <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">℞</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">MEDRX QBANK</span>
+              <span className="ms-journey-sub">
+                Step 1 vignettes, system by system, each with a step-by-step explanation.
+              </span>
+            </div>
+          </button>
+          {/* MedRx Rapid: each vignette cut to one concept (/medrx-rapid). */}
+          <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx-rapid'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">⚡</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">MEDRX RAPID</span>
+              <span className="ms-journey-sub">
+                Rapid-fire: one line, four choices, why each wrong answer is wrong. Hematology & Oncology is open.
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (sub === 'fa' || sub === 'flash') {
     const isFa = sub === 'fa';
     return (
@@ -712,14 +753,14 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
         {/* MedRx — Step 1 vignettes by system, on the question-bank machine
             (/medrx): daily pace, the six ratings and review by rating. */}
         {!isDentistry && !step2 && (
-        <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx'; }}>
+        <button className="ms-journey-card ms-journey-card--medrx" onClick={() => openSub('medrx')}>
           <div className="ms-journey-art" aria-hidden="true">
             <span className="ms-journey-art-icon">℞</span>
           </div>
           <div className="ms-journey-body">
             <span className="ms-journey-name">MEDRX</span>
             <span className="ms-journey-sub">
-              Step 1 vignettes, system by system, each with a step-by-step explanation.
+              MedRx Qbank and MedRx Rapid — Step 1 vignettes, full length or cut to one line.
             </span>
           </div>
         </button>

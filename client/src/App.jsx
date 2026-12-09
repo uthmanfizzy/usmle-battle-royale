@@ -221,9 +221,11 @@ export default function App() {
     // ?story=fa does the same for First Aid Journey (the back link of its modes).
     // 'mw' is Medworld; 'uw' (its old name) still works for old links.
     const toMedworld = params.get('story') === 'mw' || params.get('story') === 'uw';
-    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa';
+    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa' || params.get('story') === 'medrx';
     if (toMedworld) setStoryInitialSub('uw');
     if (params.get('story') === 'fa') setStoryInitialSub('fa');
+    // ?story=medrx: the MedRx chooser (Qbank / Rapid), the back link of both.
+    if (params.get('story') === 'medrx') setStoryInitialSub('medrx');
 
     if (authError) {
       window.history.replaceState({}, '', '/');

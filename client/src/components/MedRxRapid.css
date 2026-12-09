@@ -1,0 +1,7 @@
+/* MedRx Rapid: the Medworld Rapid screen with MedRx's orange Rx badge. */
+.mwr.mrr .nb-hero-badge {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: #fdba74;
+}
+.mwr.mrr .nb-eyebrow { color: #fb923c; }
