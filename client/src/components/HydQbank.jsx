@@ -272,7 +272,7 @@ export const BANKS = {
     labs: null, allLabs: null, plainRecall: true,
     subjects: NS_SUBJECTS, data: NS_DATA,
     kicker: 'Best Next Step · Step 2 CK', h1: ['What do you do ', 'next', '?'],
-    blurb: 'Every Step 2 CK disease, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. Images from the chapter where they help. Tap an answer, then tap the bold clue to see why.',
+    blurb: 'Step 2 CK, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. The GI chapter in full, plus every card from your Anki deck (marked 🃏 Also in your Anki). Tap an answer, then tap the bold clue to see why.',
     ask: 'Best next step?',
   },
   // MW Concise: original short cases on the concepts the MW nephrology (and
@@ -2209,6 +2209,13 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
           {/* Best Next Step: the chapter's own figures for this disease. */}
           {c.imgs?.length > 0 && <UwcFigures images={c.imgs} />}
+          {/* Best Next Step: this card is also in the student's own Anki deck. */}
+          {c.anki && (
+            <span className="hq-anki-badge" title="This question is also a card in your Anki deck “STEP 2: NEXT BEST STEP”"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 0 8px', padding: '3px 10px', borderRadius: 999, fontSize: '0.78rem', fontWeight: 700, color: '#bfe3ff', background: 'rgba(56, 149, 255, 0.16)', border: '1px solid rgba(120, 190, 255, 0.45)' }}>
+              <span aria-hidden="true">🃏</span> Also in your Anki
+            </span>
+          )}
           <p className="hq-ask">{c.ask || bank.ask}</p>
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{(c.a || bank.hyf) ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (

@@ -70,7 +70,7 @@ const TILES = [
 const TILES_STEP2 = [
   {
     id: 'nextstep', href: '/hy-next-step', icon: '🩺', name: 'Best Next Step', tone: 'nstep',
-    sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, with the chapter\'s images. Gastroenterology is open: 210 questions.',
+    sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, plus every card from your Anki deck. 347 questions: all of GI and 12 more systems.',
   },
   {
     id: 'words2', href: '/hy-words-step2', icon: '💬', name: 'HY Words', tone: 'words',
