@@ -36,10 +36,14 @@ function flush(keepalive = false) {
 
 if (typeof window !== 'undefined') window.addEventListener('pagehide', () => flush(true));
 
+/** Fired on window for each noteAnswered() (detail = n): the Study Tracker box ticks at once. */
+export const ANSWERED_EVENT = 'mv-answered';
+
 /** One (or more) questions answered just now. */
 export function noteAnswered(n = 1) {
   if (!getToken()) return;
   pending += n;
+  try { window.dispatchEvent(new CustomEvent(ANSWERED_EVENT, { detail: n })); } catch { /* old browser */ }
   if (!timer) timer = setTimeout(() => flush(), FLUSH_MS);
 }
 

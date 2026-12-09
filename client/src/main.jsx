@@ -15,6 +15,7 @@ import ScreenComfortOverlay from './screenComfort';
 import RouteErrorBoundary from './components/RouteErrorBoundary';
 import DevModeBanner from './components/DevModeBanner';
 import { startPresenceHeartbeat } from './studyPresence';
+import StudyTrackerBox from './components/StudyTrackerBox';
 import './styles/designTokens.css';
 import './App.css';
 import './themes.css';
@@ -179,6 +180,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <BrowserRouter>
             <DevModeBanner />
             <PresenceHeartbeat />
+            {/* Friends study tracker: top-right box on every page once a friend is picked. */}
+            <StudyTrackerBox />
             {/* The night-time dimmer and blue-light filter. One layer over
                 everything, so it covers modals and the exam skin's own fixed
                 bars too; renders nothing at all while both are off. */}

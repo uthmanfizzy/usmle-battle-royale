@@ -1,0 +1,65 @@
+/* Friends drop-down (FriendsDropdown.jsx) — Celestial palette. */
+.fd {
+  position: relative;
+  width: min(340px, calc(100vw - 20px));
+  box-sizing: border-box;
+  padding: 12px 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(160, 110, 255, 0.45);
+  background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  color: #ece4ff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  text-align: left;
+}
+.fd button { font: inherit; }
+.fd-head { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.fd-head > span { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c9b3ff; }
+.fd-all, .fd-link { border: 0; background: none; padding: 0; color: #e6a8ff; cursor: pointer; font-size: 13px; }
+.fd-all:hover, .fd-link:hover { text-decoration: underline; }
+.fd-tip { margin: 2px 6px 8px; font-size: 12px; color: #9c8dd0; }
+
+.fd-list { list-style: none; margin: 0; padding: 0; max-height: min(380px, 60vh); overflow-y: auto; }
+.fd-empty { padding: 12px 6px; color: #b39dfc; }
+
+.fd-row {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto auto; align-items: center; gap: 10px;
+  padding: 7px 6px; border-radius: 9px; cursor: context-menu; user-select: none;
+}
+.fd-row:hover, .fd-row:focus-visible { background: rgba(140, 100, 255, 0.16); outline: none; }
+.fd-row.is-tracked { background: rgba(90, 140, 255, 0.14); }
+
+.fd-av {
+  position: relative; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid #a05cf0; background: #2a1a5e; display: grid; place-items: center;
+  font-weight: 700; color: #f3ebff;
+}
+.fd-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.fd-dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #120d30; background: #6b6290; }
+.fd-row--online .fd-dot { background: #4ade80; }
+.fd-row--match .fd-dot { background: #f5b73b; }
+.fd-row--studying .fd-dot { background: #60a5fa; }
+
+.fd-main { display: flex; flex-direction: column; min-width: 0; }
+.fd-name { display: flex; align-items: center; gap: 6px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fd-tag { font-style: normal; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #3b5bdb; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+.fd-status { font-size: 12px; color: #a99bd9; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fd-row--studying .fd-status { color: #8fc4ff; }
+.fd-count { font-size: 12px; color: #9e8fd6; white-space: nowrap; }
+.fd-count b { font-size: 15px; color: #8fd3ff; }
+.fd-unread { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #e052ff; color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+.fd-more { color: #8f80c8; font-size: 18px; line-height: 1; padding: 0 2px; }
+
+.fd-ctx {
+  position: absolute; z-index: 5; min-width: 180px; padding: 6px;
+  border-radius: 10px; border: 1px solid rgba(160, 110, 255, 0.5);
+  background: #1a1342; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  display: flex; flex-direction: column;
+}
+.fd-ctx-head { padding: 4px 8px 6px; font-size: 12px; font-weight: 700; color: #b39dfc; border-bottom: 1px solid rgba(160, 110, 255, 0.25); margin-bottom: 4px; }
+.fd-ctx button {
+  padding: 8px 10px; border: 0; border-radius: 7px; background: none; color: #ece4ff;
+  text-align: left; cursor: pointer; font-size: 14px;
+}
+.fd-ctx button:hover, .fd-ctx button:focus-visible { background: rgba(140, 100, 255, 0.25); outline: none; }

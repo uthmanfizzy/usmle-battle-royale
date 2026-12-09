@@ -111,7 +111,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
           </div>
         </div>
 
-        <CelestialTopbar user={user} reward={reward} onNews={() => onTab?.('announcements')} />
+        <CelestialTopbar user={user} reward={reward} onNews={() => onTab?.('announcements')} onFriends={() => onTab?.('friends')} />
       </section>
 
       <div className="ch-body">
