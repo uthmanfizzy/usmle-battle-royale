@@ -74,7 +74,7 @@ const TILES_STEP2 = [
   },
   {
     id: 'words2', href: '/hy-words-step2', icon: '💬', name: 'HY Words', tone: 'words',
-    sub: 'See the clue, know the next step: a phrase from a stem, the test or treatment it calls for, and the disease behind it. Neurology is open: 112 cards.',
+    sub: 'See the clue, know the next step: a phrase from a stem, the test or treatment it calls for, and the disease behind it. Neurology is open: 215 cards.',
   },
   {
     id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',

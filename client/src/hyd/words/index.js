@@ -14,6 +14,8 @@ import MICRO_1 from './micro1.js';
 import MICRO_2 from './micro2.js';
 import NEURO_S2_A from './neuroS2a.js';
 import NEURO_S2_B from './neuroS2b.js';
+import NEURO_S2_C from './neuroS2c.js';
+import NEURO_S2_D from './neuroS2d.js';
 
 const HEME_CHAPTERS = [
   { id: 'hw-smear', name: 'Smear findings', icon: '🔍', tint: '125, 211, 252' },
@@ -62,8 +64,10 @@ const NEURO_S2_CHAPTERS = [
   { id: 's2-stroke', name: 'Stroke & bleeds', icon: '🧠', tint: '248, 113, 113' },
   { id: 's2-head', name: 'Headache & pressure', icon: '🤕', tint: '251, 146, 60' },
   { id: 's2-seiz', name: 'Seizures & coma', icon: '⚡', tint: '253, 224, 71' },
+  { id: 's2-ams', name: 'Confusion & encephalopathy', icon: '🌀', tint: '251, 191, 36' },
   { id: 's2-cord', name: 'Spinal cord', icon: '🦴', tint: '148, 163, 184' },
   { id: 's2-demy', name: 'Demyelinating & NMJ', icon: '🔌', tint: '96, 165, 250' },
+  { id: 's2-nerve', name: 'Muscle & nerve', icon: '💪', tint: '52, 211, 153' },
   { id: 's2-degen', name: 'Dementia & movement', icon: '🧓', tint: '167, 139, 250' },
   { id: 's2-infx', name: 'CNS infections', icon: '🦠', tint: '74, 222, 128' },
   { id: 's2-onc', name: 'Tumours & neurocutaneous', icon: '🎗️', tint: '244, 114, 182' },
@@ -72,7 +76,7 @@ const NEURO_S2_CHAPTERS = [
 ];
 
 export const HY_WORDS_STEP2_SYSTEMS = [
-  { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_S2_A, ...NEURO_S2_B], chapters: NEURO_S2_CHAPTERS },
+  { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_S2_A, ...NEURO_S2_B, ...NEURO_S2_C, ...NEURO_S2_D], chapters: NEURO_S2_CHAPTERS },
   soon('cardio', 'Cardiology', '🫀'),
   soon('pulm', 'Pulmonology', '🫁'),
   soon('gi', 'Gastroenterology', '🍽️'),
