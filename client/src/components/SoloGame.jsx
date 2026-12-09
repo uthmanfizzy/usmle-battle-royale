@@ -1,4 +1,5 @@
 import { useStudyActivity } from '../studyPresence';
+import { noteAnswered } from '../liveQuestions';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useGameSettings } from '../contexts/GameSettingsContext';
 import { useTheme } from '../theme';
@@ -2240,6 +2241,8 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     // already-rated question must never move the 3,659-question completion
     // total or the daily pace, and this POST is the only thing that would.
     if (!uwaReview) postQuestionSeen(q, { answered: label !== null, correct });
+    // Friends' live counter: a real answer, not a timeout or a review pass.
+    if (!uwaReview && label !== null) noteAnswered();
     const tl = timeLeftRef.current;
     setTimeSpent(defaultTimer - tl);   // Layer 1: additive only — no flow/timer/scoring change
     // Study time, answering phase: inherently capped at defaultTimer, so an

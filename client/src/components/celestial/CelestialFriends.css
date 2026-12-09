@@ -1,0 +1,74 @@
+/* Home page Friends panel (CelestialFriends.jsx) — Celestial palette. */
+
+.ch-friends { flex: 1 1 100%; background: linear-gradient(135deg, #3a2485 0%, #2a1a5e 82%, #4d7cff 100%); }
+.cf-in { background: linear-gradient(160deg, #0f0c28 0%, #0e0b25 60%, #101a3a 100%) !important; padding-bottom: 16px; }
+
+.cf-summary, .cf-note { margin: 2px 29px 10px; font-size: 14.5px; color: #ddd0ff; }
+.cf-summary b { color: #8fd3ff; }
+
+.cf-empty { margin: 4px 29px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; color: #ddd0ff; font-size: 15px; }
+.cf-empty p { margin: 0; flex: 1 1 260px; }
+
+.cf-optin {
+  margin: 0 22px 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  border: 1px solid rgba(110, 160, 255, 0.35); border-radius: 10px; background: rgba(40, 70, 160, 0.18);
+  font-size: 14.5px; color: #dbe6ff;
+}
+.cf-optin span { flex: 1 1 260px; }
+
+.cf-btn {
+  flex: none; padding: 8px 16px; border: 0; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(90deg, #5b7cff, #a04dff); color: #fff; font: inherit; font-size: 14px; font-weight: 600;
+}
+.cf-btn:hover:not(:disabled) { filter: brightness(1.15); }
+.cf-btn:disabled { opacity: 0.6; cursor: default; }
+
+.cf-list {
+  list-style: none; margin: 0 22px; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 0 18px;
+}
+.cf-row {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
+  min-height: 56px; padding: 6px 4px; border-top: 1px solid rgba(124, 92, 220, 0.18);
+}
+.cf-av {
+  position: relative; width: 40px; height: 40px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid #a05cf0; background: #2a1a5e; display: grid; place-items: center;
+  color: #f3ebff; font-weight: 700; font-size: 16px;
+}
+.cf-av img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.cf-dot { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0f0c28; background: #6b6290; }
+.cf-row--online .cf-dot { background: #4ade80; }
+.cf-row--match .cf-dot { background: #f5b73b; }
+.cf-row--studying .cf-dot { background: #60a5fa; box-shadow: 0 0 0 0 rgba(96, 165, 250, .6); animation: cf-pulse 1.8s ease-out infinite; }
+@keyframes cf-pulse { 0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, .6); } 100% { box-shadow: 0 0 0 7px rgba(96, 165, 250, 0); } }
+@media (prefers-reduced-motion: reduce) { .cf-row--studying .cf-dot { animation: none; } }
+
+.cf-main { display: flex; flex-direction: column; min-width: 0; }
+.cf-name { font-size: 15px; font-weight: 600; color: #f3ebff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf-status { font-size: 13px; color: #b39dfc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf-row--studying .cf-status { color: #8fc4ff; }
+
+.cf-count { display: flex; flex-direction: column; align-items: center; line-height: 1; font-variant-numeric: tabular-nums; }
+.cf-count b { font-size: 19px; color: #8fd3ff; }
+.cf-count small { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #9e8fd6; margin-top: 2px; }
+
+.cf-msg {
+  position: relative; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(160, 120, 255, 0.35); border-radius: 9px; background: rgba(60, 40, 130, 0.35); color: #d9c8ff;
+}
+.cf-msg:hover { background: rgba(90, 60, 180, 0.5); color: #fff; }
+.cf-msg svg { width: 18px; height: 18px; fill: currentColor; }
+.cf-unread {
+  position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 99px; background: #e052ff; color: #fff; font-size: 10.5px; font-weight: 800; line-height: 17px; text-align: center;
+}
+
+.cf-more { margin: 8px 29px 0; padding: 0; border: 0; background: none; color: #e6a8ff; font: inherit; font-size: 13.5px; cursor: pointer; }
+.cf-more:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .cf-summary, .cf-note, .cf-empty { margin-left: 16px; margin-right: 16px; }
+  .cf-optin, .cf-list { margin-left: 12px; margin-right: 12px; }
+  .cf-more { margin-left: 16px; }
+}

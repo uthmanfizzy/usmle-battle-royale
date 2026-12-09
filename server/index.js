@@ -2970,6 +2970,8 @@ async function awardXP(lobby, sorted) {
         // timeline entry over it would be worse.
         const { error: actErr } = await sessionWrite(row, (r) =>
           supabase.from('activity_sessions').insert(r));
+        // The match's questions go on the player's live counter for friends.
+        if (row.questions_answered > 0) social.addAnswered(sock.userId, row.questions_answered, { date: socketLocalDate(sock), tz: sock.tzOffset });
         if (actErr) {
           console.error(`[activity_sessions] insert failed for ${player.username} —`, actErr.message);
         }
@@ -5109,7 +5111,7 @@ io.on('connection', (socket) => {
         const elapsed = Math.round((Date.now() - lobby.sessionStartedAt) / 1000);
         const seconds = Math.min(elapsed, Math.max(1, rounds) * MEDJINX_MAX_SECONDS_PER_ROUND);
         if (seconds >= 15) {
-          logStudySession({
+          logStudySessionCounted({
             userId: socket.userId, gameMode: 'medjinx', subject: lobby.subject || null,
             seconds, questions: rounds, outcomeType: 'win_loss', isWin: false,
             studyDate: resolveLocalDate(socketLocalDate(socket)),
@@ -5315,7 +5317,14 @@ require('./fahyq').mount(app, { rateLimit });
 // Inner Circle — the Step 2 CK Story Mode campaign; its Qbank banks are code (server/innercircle).
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
-require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, logStudySession, imagesFor: (ids) => stemImagesByIds(ids) });
+// Friends: direct messages + the opt-in live "questions today" counter (server/social).
+const social = require('./social')({ app, supabase, requireAuth, rateLimit });
+// Matches counted on the server go on the live counter when they are logged.
+const logStudySessionCounted = (o) => {
+  if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });
+  return logStudySession(o);
+};
+require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, logStudySession: logStudySessionCounted, imagesFor: (ids) => stemImagesByIds(ids) });
 // FA Trivia — quick-fire First Aid trivia per chapter (bank is code: server/fatrivia).
 require('./fatrivia').mount(app, { rateLimit });
 

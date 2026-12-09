@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { getToken } from './auth';
 import { SERVER_URL } from './serverUrl';
+import { noteAnswered } from './liveQuestions';
 
 /**
  * Study time for the self-paced study modes that have no server session of
@@ -46,6 +47,7 @@ export function useStudySession({ mode, active, subject = null }) {
     s.items += 1;
     if (right) s.correct += 1;
     s.lastTouch = Date.now();
+    noteAnswered();
   }, []);
 
   /** Send what has been studied since the last flush, then start afresh. */

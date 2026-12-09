@@ -806,7 +806,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
   }
 
   if (isCelestial) {
-    const navKey = { home: 'home', friends: 'home', leaderboard: 'leaderboard', clans: 'clans', announcements: 'news' }[dashTab] || 'home';
+    const navKey = { home: 'home', friends: 'friends', leaderboard: 'leaderboard', clans: 'clans', announcements: 'news' }[dashTab] || 'home';
     const goTab = (tab) => {
       if (tab === 'announcements') handleAnnouncementsTab();
       else setDashTab(tab);

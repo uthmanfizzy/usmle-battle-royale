@@ -1,0 +1,59 @@
+/* Chat window (FriendChat.jsx) — sits on the Friends page's modal styles. */
+
+.fp-modal.fc { max-width: 560px; height: min(640px, calc(100vh - 100px)); gap: 10px; }
+
+.fc-head { gap: 12px; }
+.fc-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fc-av {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--fp-gold); background: #1b2220;
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 18px;
+}
+.fc-av img { width: 100%; height: 100%; object-fit: cover; }
+.fc-who-text { display: flex; flex-direction: column; min-width: 0; }
+.fc-who-text h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 20px !important; }
+.fc-live { font-size: 15px; color: #93c5fd; }
+
+.fc-list {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 10px 4px; border-top: 1px solid var(--fp-line); border-bottom: 1px solid var(--fp-line);
+}
+.fc-msg { display: flex; flex-direction: column; align-items: flex-start; }
+.fc-msg.is-mine { align-items: flex-end; }
+.fc-time { align-self: center; margin: 8px 0 4px; font-size: 13px; color: rgba(241, 237, 228, 0.5); }
+.fc-bubble {
+  max-width: 78%; padding: 7px 12px; border-radius: 14px 14px 14px 4px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--fp-line);
+  font-size: 17px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.fc-msg.is-mine .fc-bubble {
+  border-radius: 14px 14px 4px 14px;
+  background: rgba(22, 90, 50, 0.55); border-color: rgba(74, 222, 128, 0.4);
+}
+
+.fc-error { font-size: 15px; color: #fca5a5; }
+
+.fc-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.fc-chip {
+  flex-shrink: 0; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--fp-line); background: rgba(255, 255, 255, 0.05);
+  font-size: 14px !important; white-space: nowrap;
+}
+.fc-chip:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.fc-chip:disabled { opacity: 0.5; cursor: default; }
+
+.fc-compose { display: flex; gap: 8px; align-items: flex-end; }
+.fc-compose textarea {
+  flex: 1; resize: none; min-height: 42px; max-height: 120px; box-sizing: border-box;
+  padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.35); color: #f1ede4;
+  font-family: 'Crimson Text', Georgia, serif; font-size: 17px;
+}
+.fc-compose textarea:focus { outline: none; border-color: rgba(232, 176, 75, 0.6); }
+
+@media (max-width: 600px) {
+  .fp-modal-overlay:has(.fc) { padding-top: 14px; }
+  .fp-modal.fc { height: calc(100dvh - 28px); max-height: none; }
+}
