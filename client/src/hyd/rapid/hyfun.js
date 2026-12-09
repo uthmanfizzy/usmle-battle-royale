@@ -6,11 +6,16 @@
  *
  * Items stand alone: { id, ch, q, a, n[3], k, w{distractor: why} }, with `ch`
  * one of the system's chapter ids. HY Pathology Heme & Onc uses the full
- * bank's case ids (ph_*) and ward ids (ph-*). Run `node tools/hy-rapid-check.mjs`.
+ * bank's case ids (ph_*) and ward ids (ph-*). A system's `notes` map holds
+ * the longer explanation per item id: { hy: [full-sentence points],
+ * when: { distractor: the scenario where it WOULD be right } }. Run `node tools/hy-rapid-check.mjs`.
  */
 import PATHO_HEME_1 from './patho/heme1.js';
 import PATHO_HEME_2 from './patho/heme2.js';
 import PATHO_HEME_3 from './patho/heme3.js';
+import PATHO_HEME_NOTES_1 from './patho/hemeNotes1.js';
+import PATHO_HEME_NOTES_2 from './patho/hemeNotes2.js';
+import PATHO_HEME_NOTES_3 from './patho/hemeNotes3.js';
 
 // The HY Pathology heme wards (same ids as hyd/patho/heme/index.js).
 const PH_CHAPTERS = [
@@ -42,7 +47,8 @@ export const HY_RAPID_BANKS = {
     soon('micro', 'Microbiology', '🦠'),
   ],
   patho: [
-    { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS },
+    { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
+      notes: { ...PATHO_HEME_NOTES_1, ...PATHO_HEME_NOTES_2, ...PATHO_HEME_NOTES_3 } },
     soon('general', 'General Pathology', '🔬'),
     soon('biochem', 'Biochemistry', '🧪'),
     soon('endo', 'Endocrinology', '🦋'),
@@ -66,9 +72,9 @@ export function hyRapidItems(bank, systemId) {
     a: r.a,
     choices: [r.a, ...r.n],
     why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
-    when: Object.fromEntries(r.n.map(o => [o, null])),
+    when: Object.fromEntries(r.n.map(o => [o, sys.notes?.[r.id]?.when?.[o] || null])),
     k: r.k,
     x: r.x || '',
-    hy: r.hy || [],
+    hy: sys.notes?.[r.id]?.hy || r.hy || [],
   }));
 }

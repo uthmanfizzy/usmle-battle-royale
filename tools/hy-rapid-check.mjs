@@ -4,7 +4,10 @@
 //   - has no answer, not exactly 3 distractors, or a repeated choice;
 //   - has a stem over 120 characters or no takeaway;
 //   - lacks a why-not note for a distractor;
-//   - has an answer much longer than its distractors (a giveaway).
+//   - has an answer much longer than its distractors (a giveaway);
+//   - (systems with a `notes` map) has fewer than 3 high-yield points, a
+//     "would be right if" note missing for a distractor, or a note keyed to
+//     text that is not one of its distractors; or a note for an unknown id.
 import { HY_RAPID_BANKS, hyRapidItems } from '../client/src/hyd/rapid/hyfun.js';
 
 const problems = [];
@@ -17,7 +20,14 @@ for (const [bank, systems] of Object.entries(HY_RAPID_BANKS)) for (const sys of 
     if (!chapters.has(r.ch)) problems.push(`${sys.id}: ${r.id} has unknown chapter ${r.ch}`);
     if (!Array.isArray(r.n) || r.n.length !== 3) problems.push(`${sys.id} ${r.id}: need 3 distractors`);
     for (const o of r.n || []) if (!r.w?.[o]) problems.push(`${sys.id} ${r.id}: no why-not note for "${o}"`);
+    if (sys.notes) {
+      const note = sys.notes[r.id];
+      if (!note || !Array.isArray(note.hy) || note.hy.length < 3) problems.push(`${sys.id} ${r.id}: needs 3+ high-yield points`);
+      for (const o of r.n || []) if (!note?.when?.[o]) problems.push(`${sys.id} ${r.id}: no "would be right if" note for "${o}"`);
+      for (const o of Object.keys(note?.when || {})) if (!(r.n || []).includes(o)) problems.push(`${sys.id} ${r.id}: note for "${o}", which is not a distractor`);
+    }
   }
+  for (const id of Object.keys(sys.notes || {})) if (!seen.has(id)) problems.push(`${sys.id}: notes for unknown item ${id}`);
   const items = hyRapidItems(bank, sys.id);
   let longest = 0;
   for (const it of items) {
