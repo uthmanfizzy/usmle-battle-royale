@@ -3,6 +3,7 @@ import { getToken } from '../auth';
 import { SERVER_URL } from '../serverUrl';
 import { useFriendsLive, useUnreadMessages } from '../liveQuestions';
 import { getTrackedFriend, trackFriend } from '../studyTracker';
+import { useFriendRequests, FRIEND_REQUESTS_EVENT } from '../friendRequests';
 import FriendChat from './FriendChat';
 import './FriendsDropdown.css';
 
@@ -21,6 +22,13 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
   const live = useFriendsLive(10000, Boolean(user?.id));
   const unread = useUnreadMessages(20000);
   const panelRef = useRef(null);
+  const reqs = useFriendRequests(user);
+  const [reload, setReload] = useState(0);
+  useEffect(() => {
+    const r = () => setReload(n => n + 1);
+    window.addEventListener(FRIEND_REQUESTS_EVENT, r);
+    return () => window.removeEventListener(FRIEND_REQUESTS_EVENT, r);
+  }, []);
 
   useEffect(() => {
     if (!user?.id) { setFriends([]); return; }
@@ -30,7 +38,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
       .then(d => { if (!off) setFriends((Array.isArray(d) ? d : []).map(f => (f.user_id === user.id ? f.friend : f.requester))); })
       .catch(() => { if (!off) setFriends([]); });
     return () => { off = true; };
-  }, [user?.id]);
+  }, [user?.id, reload]);
 
   const idsKey = (friends || []).map(f => f.id).sort().join(',');
   useEffect(() => {
@@ -86,6 +94,21 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
         <span>Friends</span>
         <button type="button" className="fd-all" onClick={() => { onClose?.(); onViewAll?.(); }}>View all</button>
       </div>
+      {reqs.requests.length > 0 && (
+        <div className="fd-reqs">
+          <div className="fd-reqs-title">Friend requests ({reqs.requests.length})</div>
+          {reqs.requests.map(r => (
+            <div key={r.id} className="fd-req">
+              <span className="fd-av">
+                {r.requester?.avatar_url ? <img src={r.requester.avatar_url} alt="" referrerPolicy="no-referrer" /> : (r.requester?.username?.[0]?.toUpperCase() || '?')}
+              </span>
+              <span className="fd-name">{r.requester?.username || 'Someone'}</span>
+              <button type="button" className="fd-accept" onClick={() => reqs.accept(r.id)}>Accept</button>
+              <button type="button" className="fd-decline" onClick={() => reqs.decline(r.id)} aria-label={`Decline ${r.requester?.username || 'request'}`}>✕</button>
+            </div>
+          ))}
+        </div>
+      )}
       <p className="fd-tip">Right-click a friend for the study tracker</p>
 
       <ul className="fd-list">

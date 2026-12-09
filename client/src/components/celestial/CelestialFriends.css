@@ -72,3 +72,11 @@
   .cf-optin, .cf-list { margin-left: 12px; margin-right: 12px; }
   .cf-more { margin-left: 16px; }
 }
+
+/* Incoming friend requests */
+.cf-reqs { margin: 0 22px 12px; display: flex; flex-direction: column; gap: 8px; }
+.cf-req { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(224, 82, 255, 0.45); background: rgba(160, 60, 220, 0.16); font-size: 14.5px; color: #f1e6ff; }
+.cf-req b { color: #fff; }
+.cf-req-btns { display: flex; gap: 8px; }
+.cf-btn--ghost { background: none; border: 1px solid rgba(200, 170, 255, 0.45); }
+@media (max-width: 760px) { .cf-reqs { margin-left: 12px; margin-right: 12px; } }

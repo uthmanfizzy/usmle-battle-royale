@@ -11448,7 +11448,7 @@ app.get('/api/friends/requests/:userId', async (req, res) => {
   if (!supabase) return res.json([]);
   try {
     const { userId } = req.params;
-    const { data } = await supabase
+    const { data, error: reqErr } = await supabase
       .from('friends')
       .select(`
         id,
@@ -11459,6 +11459,7 @@ app.get('/api/friends/requests/:userId', async (req, res) => {
       `)
       .eq('friend_id', userId)
       .eq('status', 'pending');
+    if (reqErr) console.error('[Friends] Requests read failed —', reqErr.message);
 
     if (!data || data.length === 0) return res.json([]);
 
@@ -11511,26 +11512,46 @@ app.post('/api/friends/request', requireAuth, rateLimit(30, 60 * 1000), async (r
       return res.json({ success: false, message: 'Cannot add yourself as friend' });
     }
 
-    // Check if friendship already exists in either direction
-    const { data: existing } = await supabase
+    // Any friendship rows already between the two, in either direction. A
+    // list, not maybeSingle(): a duplicate pair made maybeSingle() error,
+    // which read as "none" and inserted yet another row.
+    const { data: existing, error: exErr } = await supabase
       .from('friends')
-      .select('id, status')
-      .or(`and(user_id.eq.${userId},friend_id.eq.${friendId}),and(user_id.eq.${friendId},friend_id.eq.${userId})`)
-      .maybeSingle();
-
-    if (existing) {
-      if (existing.status === 'accepted') {
-        return res.json({ success: false, message: 'Already friends' });
+      .select('id, status, user_id')
+      .or(`and(user_id.eq.${userId},friend_id.eq.${friendId}),and(user_id.eq.${friendId},friend_id.eq.${userId})`);
+    if (exErr) {
+      console.error('[Friends] Request lookup failed —', exErr.message);
+      return res.status(500).json({ success: false, message: 'Could not send the request. Please try again.' });
+    }
+    const rows = existing || [];
+    if (rows.some(r => r.status === 'accepted')) {
+      return res.json({ success: false, message: 'You are already friends' });
+    }
+    // They already asked you: both want it, so accept their request.
+    const theirs = rows.find(r => r.status === 'pending' && r.user_id === friendId);
+    if (theirs) {
+      const { error: accErr } = await supabase.from('friends').update({ status: 'accepted' }).eq('id', theirs.id);
+      if (accErr) {
+        console.error('[Friends] Auto-accept failed —', accErr.message);
+        return res.status(500).json({ success: false, message: 'They already sent you a request. Accept it in your Requests tab.' });
       }
-      return res.json({ success: false, message: 'Friend request already sent' });
+      return res.json({ success: true, accepted: true, message: 'They had already sent you a request, so you are now friends!' });
+    }
+    if (rows.length) {
+      return res.json({ success: false, alreadySent: true, message: 'Request already sent. It is waiting in their Requests.' });
     }
 
-    // Create new friend request
-    await supabase.from('friends').insert({
+    // Create the request, and say so honestly if the database refused it:
+    // this used to answer "sent" whatever happened.
+    const { error: insErr } = await supabase.from('friends').insert({
       user_id: userId,
       friend_id: friendId,
       status: 'pending'
     });
+    if (insErr) {
+      console.error('[Friends] Request insert failed —', insErr.code, insErr.message);
+      return res.status(500).json({ success: false, message: 'The request could not be saved. Please try again.' });
+    }
 
     res.json({ success: true, message: 'Friend request sent!' });
   } catch(e) {

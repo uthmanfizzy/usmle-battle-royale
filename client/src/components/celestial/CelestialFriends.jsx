@@ -3,6 +3,7 @@ import { getToken } from '../../auth';
 import { SERVER_URL } from '../../serverUrl';
 import { useFriendsLive, useUnreadMessages, setLiveShare } from '../../liveQuestions';
 import FriendChat from '../FriendChat';
+import { useFriendRequests, FRIEND_REQUESTS_EVENT } from '../../friendRequests';
 import { PanelHead } from './CelestialShell';
 import './CelestialFriends.css';
 
@@ -22,6 +23,13 @@ export default function CelestialFriends({ user, onOpenFriends }) {
   const signedIn = Boolean(user?.id && getToken());
   const live = useFriendsLive(10000, signedIn);
   const unread = useUnreadMessages(20000);
+  const reqs = useFriendRequests(signedIn ? user : null);
+  const [reload, setReload] = useState(0);
+  useEffect(() => {
+    const r = () => setReload(n => n + 1);
+    window.addEventListener(FRIEND_REQUESTS_EVENT, r);
+    return () => window.removeEventListener(FRIEND_REQUESTS_EVENT, r);
+  }, []);
 
   useEffect(() => {
     if (!signedIn) { setFriends([]); return; }
@@ -34,7 +42,7 @@ export default function CelestialFriends({ user, onOpenFriends }) {
       })
       .catch(() => { if (!cancelled) setFriends([]); });
     return () => { cancelled = true; };
-  }, [signedIn, user?.id]);
+  }, [signedIn, user?.id, reload]);
 
   const idsKey = (friends || []).map(f => f.id).sort().join(',');
   useEffect(() => {
@@ -84,6 +92,20 @@ export default function CelestialFriends({ user, onOpenFriends }) {
     <section aria-labelledby="ch-friends" className="cs-panel ch-friends">
       <div className="cs-panel-in cf-in">
         <PanelHead id="ch-friends" title="Friends" onLink={onOpenFriends} linkLabel="All friends" />
+
+        {reqs.requests.length > 0 && (
+          <div className="cf-reqs">
+            {reqs.requests.map(r => (
+              <div key={r.id} className="cf-req">
+                <span>👋 <b>{r.requester?.username || 'Someone'}</b> sent you a friend request</span>
+                <span className="cf-req-btns">
+                  <button type="button" className="cf-btn" onClick={() => reqs.accept(r.id)}>Accept</button>
+                  <button type="button" className="cf-btn cf-btn--ghost" onClick={() => reqs.decline(r.id)}>Decline</button>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
 
         {friends === null ? (
           <p className="cf-note">Loading…</p>

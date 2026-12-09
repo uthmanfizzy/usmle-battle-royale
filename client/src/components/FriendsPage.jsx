@@ -4,6 +4,7 @@ import { authFetch, getToken } from '../auth';
 import { GroupGlyph } from './HomeGlyphs';
 import FriendChat from './FriendChat';
 import { useFriendsLive, useUnreadMessages, setLiveShare } from '../liveQuestions';
+import { friendRequestsChanged, FRIEND_REQUESTS_EVENT } from '../friendRequests';
 import './FriendsPage.css';
 
 import { SERVER_URL } from '../serverUrl';
@@ -147,6 +148,13 @@ export default function FriendsPage({ user, bannerArt }) {
     Promise.all([loadFriends(), loadRequests()]).finally(() => setLoading(false));
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Accepted / declined from the top bar drop-down or the home panel.
+  useEffect(() => {
+    const r = () => { loadFriends(); loadRequests(); };
+    window.addEventListener(FRIEND_REQUESTS_EVENT, r);
+    return () => window.removeEventListener(FRIEND_REQUESTS_EVENT, r);
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Presence for the current friend list, refreshed while the page is open.
   const idsKey = friends.map(f => f.id).sort().join(',');
   useEffect(() => {
@@ -220,11 +228,11 @@ export default function FriendsPage({ user, bannerArt }) {
         method: 'POST', body: JSON.stringify({ requestId: id }),
       });
       flash('Friend added!');
-      loadFriends(); loadRequests();
+      loadFriends(); loadRequests(); friendRequestsChanged();
     } catch { flash('Could not accept that request.'); }
   };
   const decline = async (id) => {
-    try { await authFetch(`/api/friends/${id}`, { method: 'DELETE' }); loadRequests(); }
+    try { await authFetch(`/api/friends/${id}`, { method: 'DELETE' }); loadRequests(); friendRequestsChanged(); }
     catch { flash('Could not decline that request.'); }
   };
   const remove = async (f) => {
@@ -373,7 +381,7 @@ export default function FriendsPage({ user, bannerArt }) {
         <div className="fp-banner-sub">Play together. Go further.</div>
       </div>
 
-      {showAdd && <AddFriendsModal user={user} onClose={() => setShowAdd(false)} onSent={flash} friends={friends} />}
+      {showAdd && <AddFriendsModal user={user} onClose={() => setShowAdd(false)} onSent={flash} onAccepted={() => { loadFriends(); loadRequests(); friendRequestsChanged(); }} friends={friends} />}
       {profile && <ProfileModal user={profile} onClose={() => setProfile(null)} />}
       {chatWith && (
         <FriendChat
@@ -388,7 +396,7 @@ export default function FriendsPage({ user, bannerArt }) {
   );
 }
 
-function AddFriendsModal({ user, onClose, onSent, friends }) {
+function AddFriendsModal({ user, onClose, onSent, onAccepted, friends }) {
   const [q, setQ] = useState('');
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
@@ -424,9 +432,11 @@ function AddFriendsModal({ user, onClose, onSent, friends }) {
         method: 'POST',
         body: JSON.stringify({ friendId: target.id }),
       });
-      const data = await res.json();
-      setSent(prev => new Set(prev).add(target.id));
-      onSent(data.message || `Request sent to ${target.username}!`);
+      const data = await res.json().catch(() => ({}));
+      // Only mark it sent when the server really saved it (or already had it).
+      if (data.success || data.alreadySent) setSent(prev => new Set(prev).add(target.id));
+      if (data.accepted) onAccepted?.();
+      onSent(data.message || (res.ok ? `Request sent to ${target.username}!` : 'Could not send that request.'));
     } catch { onSent('Could not send that request.'); }
   };
 

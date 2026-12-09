@@ -4,6 +4,7 @@ import { SERVER_URL } from '../../serverUrl';
 import NotificationsDropdown from '../NotificationsDropdown';
 import SettingsDropdown from '../SettingsDropdown';
 import FriendsDropdown from '../FriendsDropdown';
+import { useFriendRequests } from '../../friendRequests';
 import './CelestialShell.css';
 
 // Same read-state store NotificationsDropdown and the News page use.
@@ -71,6 +72,8 @@ export function CelestialTopbar({ user, reward, onNews, onFriends }) {
   const notifRef = useRef(null);
   const setRef = useRef(null);
   const friendsRef = useRef(null);
+  // Incoming friend requests: a count on the friends button, so they are seen.
+  const { requests: friendReqs } = useFriendRequests(user);
   const [unread, setUnread] = useState(0);
   useEffect(() => {
     if (!menu) return undefined;
@@ -128,9 +131,10 @@ export function CelestialTopbar({ user, reward, onNews, onFriends }) {
       </div>
       {user?.id && (
         <div className="cs-tb-wrap friends-wrapper" ref={friendsRef}>
-          <button type="button" className={`cs-tb-btn${menu === 'friends' ? ' is-on' : ''}`} aria-label="Friends"
-            aria-expanded={menu === 'friends'} title="Friends" onClick={() => toggle('friends')}>
+          <button type="button" className={`cs-tb-btn${menu === 'friends' ? ' is-on' : ''}`} aria-label={friendReqs.length ? `Friends, ${friendReqs.length} friend request${friendReqs.length === 1 ? '' : 's'}` : 'Friends'}
+            aria-expanded={menu === 'friends'} title={friendReqs.length ? `${friendReqs.length} friend request${friendReqs.length === 1 ? '' : 's'}` : 'Friends'} onClick={() => toggle('friends')}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6" /><path d="M2.6 20c0-3.9 2.9-6.4 6.4-6.4s6.4 2.5 6.4 6.4" /><path d="M15.6 4.6a3.4 3.4 0 0 1 0 6.6M17.6 13.9c2.2.6 3.8 2.8 3.8 6.1" /></svg>
+            {friendReqs.length > 0 && <span className="cs-tb-count" aria-hidden="true">{friendReqs.length > 9 ? '9+' : friendReqs.length}</span>}
           </button>
           {menu === 'friends' && (
             <div className="cs-tb-drop">
