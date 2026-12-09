@@ -1,5 +1,5 @@
 -- ─────────────────────────────────────────────────────────────────────────
--- Friends: direct messages + the live "questions today" counter.
+-- Friends: the friends table, direct messages + the live "questions today" counter.
 -- Run this in the Supabase SQL editor. Safe to run more than once.
 -- Until it runs, Chat says it needs setup and the live counter stays off.
 --
@@ -10,6 +10,20 @@
 -- If the server runs on the anon key instead, messaging will not work —
 -- give the server the service-role key rather than opening these tables.
 -- ─────────────────────────────────────────────────────────────────────────
+
+-- The friendships themselves. This table was never created in the live
+-- database (PGRST205), so friend requests had been failing silently.
+-- One row per pair: user_id sent the request to friend_id.
+CREATE TABLE IF NOT EXISTS friends (
+  id         UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  friend_id  UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status     TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CHECK (user_id <> friend_id),
+  UNIQUE (user_id, friend_id)
+);
+CREATE INDEX IF NOT EXISTS friends_friend_idx ON friends (friend_id, status);
 
 CREATE TABLE IF NOT EXISTS direct_messages (
   id           UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -36,8 +50,13 @@ CREATE TABLE IF NOT EXISTS live_question_counts (
   updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE friends              ENABLE ROW LEVEL SECURITY;
 ALTER TABLE direct_messages      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE live_question_counts ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "service_only_friends" ON friends;
+CREATE POLICY "service_only_friends"
+  ON friends FOR ALL TO service_role USING (true) WITH CHECK (true);
 
 DROP POLICY IF EXISTS "service_only_direct_messages" ON direct_messages;
 CREATE POLICY "service_only_direct_messages"
@@ -46,3 +65,6 @@ CREATE POLICY "service_only_direct_messages"
 DROP POLICY IF EXISTS "service_only_live_question_counts" ON live_question_counts;
 CREATE POLICY "service_only_live_question_counts"
   ON live_question_counts FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- Make the API see the new tables straight away.
+NOTIFY pgrst, 'reload schema';
