@@ -52,3 +52,11 @@
   .stb.is-mini { width: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .stb-bar-me { transition: none; } }
+
+/* Today's questions by length: you | kind | friend. */
+.stb-kinds { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12px; }
+.stb-kinds tr + tr { border-top: 1px solid rgba(140, 170, 255, 0.14); }
+.stb-kinds th { padding: 3px 4px; font-weight: 600; color: #b8c0e0; text-align: center; white-space: nowrap; cursor: help; }
+.stb-k-n { width: 30%; padding: 3px 2px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd27a; opacity: 0.75; }
+.stb-k-n.is-me { color: #7ee2a8; }
+.stb-k-n.is-up { opacity: 1; }

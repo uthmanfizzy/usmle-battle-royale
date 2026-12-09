@@ -17,18 +17,47 @@ const FLUSH_MS = 1500;
 let pending = 0;
 let timer = null;
 
+/**
+ * Question LENGTH, so friends can see what kind of work a count is:
+ *   quick  — one-line rapid recall (Inner Circle Rapid Recall, Medworld
+ *            Rapid, MedRx Rapid, the HY Fun Rapid banks),
+ *   medium — short vignettes (Medworld Concise, Inner Circle Clinical
+ *            Application),
+ *   long   — full vignettes (Medworld Original, Inner Circle Challenge).
+ * Anything else counts toward the total only.
+ */
+export const QUESTION_LENGTHS = ['quick', 'medium', 'long'];
+const LENGTH_OF_MODE = {
+  inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick',
+  hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
+  uw_concise: 'medium', inner_circle_ca: 'medium',
+  medworld: 'long', inner_circle_ch: 'long',
+};
+/** 'quick' | 'medium' | 'long' | null for a study mode id. */
+export const questionLength = (mode) => LENGTH_OF_MODE[mode] || null;
+let pendingKinds = { quick: 0, medium: 0, long: 0 };
+
 function flush(keepalive = false) {
   clearTimeout(timer);
   timer = null;
   const token = getToken();
+  const kindsLeft = pendingKinds;
+  pendingKinds = { quick: 0, medium: 0, long: 0 };
   if (!pending || !token) { pending = 0; return; }
   while (pending > 0) {
     const n = Math.min(pending, 50);
     pending -= n;
+    // Hand out this batch's share of each length (never more than n in all).
+    let room = n;
+    const kinds = {};
+    for (const k of QUESTION_LENGTHS) {
+      const take = Math.min(kindsLeft[k], room);
+      if (take > 0) { kinds[k] = take; kindsLeft[k] -= take; room -= take; }
+    }
     fetch(`${SERVER_URL}/api/live/answered`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ n, date: new Date().toLocaleDateString('en-CA'), tz: new Date().getTimezoneOffset() }),
+      body: JSON.stringify({ n, kinds, date: new Date().toLocaleDateString('en-CA'), tz: new Date().getTimezoneOffset() }),
       ...(keepalive ? { keepalive: true } : {}),
     }).catch(() => {});
   }
@@ -36,14 +65,15 @@ function flush(keepalive = false) {
 
 if (typeof window !== 'undefined') window.addEventListener('pagehide', () => flush(true));
 
-/** Fired on window for each noteAnswered() (detail = n): the Study Tracker box ticks at once. */
+/** Fired on window for each noteAnswered() (detail = { n, kind }): the Study Tracker box ticks at once. */
 export const ANSWERED_EVENT = 'mv-answered';
 
-/** One (or more) questions answered just now. */
-export function noteAnswered(n = 1) {
+/** One (or more) questions answered just now; `kind` = 'quick' | 'medium' | 'long' when known. */
+export function noteAnswered(n = 1, kind = null) {
   if (!getToken()) return;
   pending += n;
-  try { window.dispatchEvent(new CustomEvent(ANSWERED_EVENT, { detail: n })); } catch { /* old browser */ }
+  if (QUESTION_LENGTHS.includes(kind)) pendingKinds[kind] += n;
+  try { window.dispatchEvent(new CustomEvent(ANSWERED_EVENT, { detail: { n, kind } })); } catch { /* old browser */ }
   if (!timer) timer = setTimeout(() => flush(), FLUSH_MS);
 }
 
@@ -61,7 +91,7 @@ export async function setLiveShare(share) {
 
 /**
  * Friends' live counts, polled while mounted.
- * → { loading, available, share, me, friends: { [userId]: { today, lastAnswerAt } }, refresh }
+ * → { loading, available, share, me, meKinds, friends: { [userId]: { today, kinds, lastAnswerAt } }, refresh }
  */
 export function useFriendsLive(pollMs = 10000, enabled = true) {
   const [state, setState] = useState({ loading: true, available: true, share: false, me: 0, friends: {} });

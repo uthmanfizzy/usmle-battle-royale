@@ -1,10 +1,29 @@
 import { useEffect, useRef, useState } from 'react';
 import { getToken, authFetch } from '../auth';
 import { getTrackedFriend, onTrackedFriendChange, trackFriend } from '../studyTracker';
-import { ANSWERED_EVENT, setLiveShare } from '../liveQuestions';
+import { ANSWERED_EVENT, QUESTION_LENGTHS, setLiveShare } from '../liveQuestions';
 import './StudyTrackerBox.css';
 
 const POLL_MS = 5000;
+
+// Question lengths (see liveQuestions.js), shown under the totals so you can
+// tell 40 one-liners from 40 full vignettes.
+const LENGTH_ROWS = [
+  { id: 'quick', icon: '⚡', label: 'Quick', hint: 'Rapid recall: Inner Circle Rapid Recall, Medworld Rapid, MedRx Rapid, HY Rapid' },
+  { id: 'medium', icon: '📄', label: 'Medium', hint: 'Short vignettes: Medworld Concise, Inner Circle Clinical Application' },
+  { id: 'long', icon: '📚', label: 'Long', hint: 'Full vignettes: Medworld Original, Inner Circle Challenge' },
+];
+const zeroKinds = () => ({ quick: 0, medium: 0, long: 0 });
+const keepMax = (local, server) => {
+  if (!server) return null;
+  const out = zeroKinds();
+  for (const k of QUESTION_LENGTHS) {
+    const s = server[k] || 0;
+    const l = local?.[k] || 0;
+    out[k] = s < l && l - s <= 10 ? l : s;
+  }
+  return out;
+};
 
 /**
  * The Study Tracker: a small box in the top right of every page comparing
@@ -14,7 +33,7 @@ const POLL_MS = 5000;
  */
 export default function StudyTrackerBox() {
   const [friend, setFriend] = useState(getTrackedFriend);
-  const [data, setData] = useState(null);   // { available, share, me, them, themShares }
+  const [data, setData] = useState(null);   // { available, share, me, them, themShares, meKinds, themKinds }
   const [mini, setMini] = useState(false);
   const [busy, setBusy] = useState(false);
   const lastServerMe = useRef(0);
@@ -39,6 +58,9 @@ export default function StudyTrackerBox() {
         me: d && d.share && serverMe < d.me && d.me - serverMe <= 10 ? d.me : serverMe,
         them: f?.today || 0,
         themShares: Boolean(f),
+        // null = the server doesn't keep the split yet (live-kinds-migration.sql).
+        meKinds: keepMax(d?.meKinds, j.meKinds),
+        themKinds: f?.kinds || null,
       }));
     } catch { /* keep last */ }
   };
@@ -53,7 +75,13 @@ export default function StudyTrackerBox() {
 
   // Your count ticks the moment you answer, before the server hears of it.
   useEffect(() => {
-    const on = (e) => setData(d => (d ? { ...d, me: d.me + (e.detail || 1) } : d));
+    const on = (e) => setData(d => {
+      if (!d) return d;
+      const n = (typeof e.detail === 'object' ? e.detail?.n : e.detail) || 1;
+      const kind = typeof e.detail === 'object' ? e.detail?.kind : null;
+      const meKinds = d.meKinds && QUESTION_LENGTHS.includes(kind) ? { ...d.meKinds, [kind]: d.meKinds[kind] + n } : d.meKinds;
+      return { ...d, me: d.me + n, meKinds };
+    });
     window.addEventListener(ANSWERED_EVENT, on);
     return () => window.removeEventListener(ANSWERED_EVENT, on);
   }, []);
@@ -110,6 +138,23 @@ export default function StudyTrackerBox() {
                 <i className="stb-bar-me" style={{ width: `${(me / total) * 100}%` }} />
               </div>
               <p className="stb-lead">{lead} today</p>
+              {data.meKinds && (
+                <table className="stb-kinds" aria-label="Questions today by length">
+                  <tbody>
+                    {LENGTH_ROWS.map(r => {
+                      const a = data.meKinds?.[r.id] || 0;
+                      const b = data.themKinds?.[r.id] || 0;
+                      return (
+                        <tr key={r.id} title={r.hint}>
+                          <td className={`stb-k-n is-me${a > b ? ' is-up' : ''}`}>{a}</td>
+                          <th scope="row"><span aria-hidden="true">{r.icon}</span> {r.label}</th>
+                          <td className={`stb-k-n${b > a ? ' is-up' : ''}`}>{data.themKinds ? b : '—'}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
             </>
           ) : (
             <p className="stb-note">{friend.username} hasn't turned on their live counter yet, so their count is hidden.</p>

@@ -12,6 +12,10 @@
 //    the player's count for THEIR local day. Opt-in and reciprocal: you only
 //    see a friend's count once you share yours, and only friends who share
 //    theirs are shown. Off by default, like Daily Activity.
+//    The day's count is also split by question LENGTH (kinds: quick /
+//    medium / long, see client liveQuestions.js) so a friend can tell 40
+//    one-liners from 40 full vignettes. That needs the `kinds` column
+//    (live-kinds-migration.sql); until it exists only the total is kept.
 //
 // Both tables come from friends-social-migration.sql (manual Supabase run).
 // Until it runs, the endpoints answer { available: false } instead of failing.
@@ -49,9 +53,18 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   // The server is the only writer, so an in-memory copy of each row is
   // authoritative once loaded; every change is written through. Writes for one
   // player are chained so two quick batches can't overwrite each other.
-  const live = new Map();       // userId -> { share, day, count, tz, lastAt }
+  const live = new Map();       // userId -> { share, day, count, kinds, tz, lastAt }
   const chains = new Map();     // userId -> Promise (write queue)
   let liveAvailable = true;
+  let kindsAvailable = true;    // false once the kinds column turns out to be missing
+  const KINDS = ['quick', 'medium', 'long'];
+  const noKinds = () => ({ quick: 0, medium: 0, long: 0 });
+  const cleanKinds = (k) => {
+    const out = noKinds();
+    for (const key of KINDS) out[key] = Math.max(0, Math.min(100000, Math.round(Number(k?.[key]) || 0)));
+    return out;
+  };
+  const kindsMissing = (err) => /kinds/i.test(`${err?.message || ''} ${err?.details || ''}`) && /(does not exist|schema cache|Could not find)/i.test(`${err?.message || ''}`);
 
   const localDay = (tz) => (Number.isFinite(tz)
     ? new Date(Date.now() - tz * 60000).toISOString().slice(0, 10)
@@ -61,6 +74,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     share: Boolean(r?.share),
     day: r?.day || null,
     count: Math.max(0, Number(r?.count) || 0),
+    kinds: cleanKinds(r?.kinds),
     tz: Number.isFinite(r?.tz_offset) ? r.tz_offset : null,
     lastAt: r?.last_answer_at || null,
   });
@@ -68,10 +82,15 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   async function loadMany(ids) {
     const want = ids.filter(id => UUID_RE.test(String(id)) && !live.has(id));
     if (want.length && supabase && liveAvailable) {
-      const { data, error } = await supabase
+      const cols = 'user_id, share, day, count, tz_offset, last_answer_at';
+      let { data, error } = await supabase
         .from('live_question_counts')
-        .select('user_id, share, day, count, tz_offset, last_answer_at')
+        .select(kindsAvailable ? `${cols}, kinds` : cols)
         .in('user_id', want);
+      if (error && kindsAvailable && kindsMissing(error)) {
+        kindsAvailable = false;
+        ({ data, error } = await supabase.from('live_question_counts').select(cols).in('user_id', want));
+      }
       if (error) {
         if (isMissing(error, 'live_question_counts')) liveAvailable = false;
         else console.warn('[live counts] read failed —', error.message);
@@ -86,7 +105,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   function persist(userId) {
     const e = live.get(userId);
     if (!e || !supabase || !liveAvailable) return Promise.resolve();
-    return supabase.from('live_question_counts').upsert({
+    const row = {
       user_id: userId,
       share: e.share,
       day: e.day,
@@ -94,7 +113,14 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
       tz_offset: e.tz,
       last_answer_at: e.lastAt,
       updated_at: new Date().toISOString(),
-    }, { onConflict: 'user_id' }).then(({ error }) => {
+    };
+    const write = () => supabase.from('live_question_counts')
+      .upsert(kindsAvailable ? { ...row, kinds: e.kinds } : row, { onConflict: 'user_id' });
+    return write().then(async ({ error }) => {
+      if (error && kindsAvailable && kindsMissing(error)) {
+        kindsAvailable = false;
+        ({ error } = await write());
+      }
       if (!error) return;
       if (isMissing(error, 'live_question_counts')) liveAvailable = false;
       else console.warn('[live counts] write failed —', error.message);
@@ -110,17 +136,20 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   }
 
   // What a friend sees: today's count, or 0 once the player's own day rolled over.
-  function todayOf(e) {
-    if (!e?.day) return 0;
+  function isToday(e) {
+    if (!e?.day) return false;
     const now = localDay(e.tz);
-    return !now || now === e.day ? e.count : 0;
+    return !now || now === e.day;
   }
+  function todayOf(e) { return isToday(e) ? e.count : 0; }
+  // Today's split by length; null when the server can't keep it (no column).
+  function kindsOf(e) { return kindsAvailable ? (isToday(e) ? cleanKinds(e.kinds) : noKinds()) : null; }
 
   /**
    * Add answered questions to a player's day. `date` is their local
    * YYYY-MM-DD when known; `tz` their getTimezoneOffset() minutes.
    */
-  function addAnswered(userId, n, { date = null, tz = null } = {}) {
+  function addAnswered(userId, n, { date = null, tz = null, kinds = null } = {}) {
     const k = Math.round(Number(n));
     if (!UUID_RE.test(String(userId)) || !Number.isFinite(k) || k <= 0) return Promise.resolve();
     return queue(userId, async () => {
@@ -128,8 +157,17 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
       const tzOk = Number.isFinite(tz) && Math.abs(tz) <= 14 * 60 ? Math.round(tz) : e.tz;
       const day = (typeof date === 'string' && DATE_RE.test(date)) ? date
         : (localDay(tzOk) || new Date().toISOString().slice(0, 10));
-      if (e.day !== day) { e.day = day; e.count = 0; }
-      e.count = Math.min(100000, e.count + Math.min(k, 1000));
+      if (e.day !== day) { e.day = day; e.count = 0; e.kinds = noKinds(); }
+      const add = Math.min(k, 1000);
+      e.count = Math.min(100000, e.count + add);
+      // The batch's lengths, never more than the batch itself.
+      let room = add;
+      e.kinds = cleanKinds(e.kinds);
+      for (const key of KINDS) {
+        const take = Math.max(0, Math.min(room, Math.round(Number(kinds?.[key]) || 0)));
+        e.kinds[key] = Math.min(100000, e.kinds[key] + take);
+        room -= take;
+      }
       e.tz = tzOk;
       e.lastAt = new Date().toISOString();
       live.set(userId, e);
@@ -143,13 +181,14 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     const n = Math.round(Number(req.body?.n));
     if (!Number.isFinite(n) || n < 1 || n > 50) return res.status(400).json({ error: 'n must be 1–50.' });
     const tz = Number(req.body?.tz);
-    await addAnswered(req.userId, n, { date: req.body?.date, tz: Number.isFinite(tz) ? tz : null });
+    const kinds = req.body?.kinds && typeof req.body.kinds === 'object' ? req.body.kinds : null;
+    await addAnswered(req.userId, n, { date: req.body?.date, tz: Number.isFinite(tz) ? tz : null, kinds });
     res.json({ ok: true, available: liveAvailable });
   });
 
   app.get('/api/live/me', requireAuth, async (req, res) => {
     const e = await loadOne(req.userId);
-    res.json({ available: liveAvailable, share: e.share, today: todayOf(e) });
+    res.json({ available: liveAvailable, share: e.share, today: todayOf(e), kinds: kindsOf(e) });
   });
 
   app.put('/api/live/share', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
@@ -176,9 +215,9 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
       for (const id of ids) {
         const e = live.get(id);
         if (!e?.share) continue;
-        friends[id] = { today: todayOf(e), lastAnswerAt: e.lastAt };
+        friends[id] = { today: todayOf(e), kinds: kindsOf(e), lastAnswerAt: e.lastAt };
       }
-      res.json({ available: true, share: true, me: todayOf(me), friends });
+      res.json({ available: true, share: true, me: todayOf(me), meKinds: kindsOf(me), friends });
     } catch (err) {
       console.warn('[/api/live/friends] failed —', err.message);
       res.status(500).json({ error: 'Could not load friends.' });
