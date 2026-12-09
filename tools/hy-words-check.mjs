@@ -5,15 +5,17 @@
 //   - has a word (stem) over 120 characters or no takeaway;
 //   - lacks a buzzword note for a distractor;
 //   - has an answer much longer than its distractors (a giveaway).
-import { HY_WORDS_SYSTEMS, hyWordsItems } from '../client/src/hyd/words/index.js';
+import { HY_WORDS_SYSTEMS, hyWordsItems, HY_WORDS_STEP2_SYSTEMS, hyWordsStep2Items } from '../client/src/hyd/words/index.js';
 
 const problems = [];
-for (const sys of HY_WORDS_SYSTEMS.filter(s => !s.soon)) {
+const allIds = new Set();
+for (const [systems, itemsOf, label] of [[HY_WORDS_SYSTEMS, hyWordsItems, 'Step 1'], [HY_WORDS_STEP2_SYSTEMS, hyWordsStep2Items, 'Step 2 CK']]) for (const sys of systems.filter(s => !s.soon)) {
   const ids = new Set();
   const words = new Set();
   const chapters = new Set(sys.chapters.map(c => c.id));
   for (const r of sys.items) {
-    if (ids.has(r.id)) problems.push(`${sys.id}: ${r.id} is used twice`);
+    if (ids.has(r.id) || allIds.has(r.id)) problems.push(`${sys.id}: ${r.id} is used twice`);
+    allIds.add(r.id);
     ids.add(r.id);
     const w = r.q.toLowerCase();
     if (words.has(w)) problems.push(`${sys.id} ${r.id}: the word "${r.q}" is used twice`);
@@ -23,7 +25,7 @@ for (const sys of HY_WORDS_SYSTEMS.filter(s => !s.soon)) {
     for (const o of r.n || []) if (!r.w?.[o]) problems.push(`${sys.id} ${r.id}: no note for "${o}"`);
     for (const o of Object.keys(r.w || {})) if (!(r.n || []).includes(o)) problems.push(`${sys.id} ${r.id}: note for "${o}", which is not a distractor`);
   }
-  const items = hyWordsItems(sys.id);
+  const items = itemsOf(sys.id);
   let longest = 0;
   for (const it of items) {
     const tag = `${sys.id} ${it.from}`;
@@ -35,7 +37,7 @@ for (const sys of HY_WORDS_SYSTEMS.filter(s => !s.soon)) {
     if (it.a.length > maxWrong * 1.6 + 6) problems.push(`${tag}: answer much longer than the distractors (${it.a.length} vs ${maxWrong})`);
     if (it.a.length > maxWrong) longest++;
   }
-  console.log(`${sys.name}: ${items.length} words, answer is the longest option in ${Math.round((100 * longest) / Math.max(1, items.length))}%`);
+  console.log(`${label} ${sys.name}: ${items.length} words, answer is the longest option in ${Math.round((100 * longest) / Math.max(1, items.length))}%`);
   console.log(`  ${sys.chapters.map(c => `${c.id} ${sys.items.filter(r => r.ch === c.id).length}`).join(', ')}`);
 }
 if (problems.length) {

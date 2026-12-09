@@ -86,9 +86,12 @@ async function clientBanks(modes) {
   }
   // HY Words.
   if (want.has('hy_words')) {
-    jobs.push(import('../hyd/words').then(({ HY_WORDS_SYSTEMS, hyWordsItems }) => {
+    jobs.push(import('../hyd/words').then(({ HY_WORDS_SYSTEMS, hyWordsItems, HY_WORDS_STEP2_SYSTEMS, hyWordsStep2Items }) => {
       for (const s of HY_WORDS_SYSTEMS.filter(x => !x.soon)) {
         for (const it of hyWordsItems(s.id)) add('hy_words', it.id, { q: `When I see "${plain(it.q)}", I should think…`, a: plain(it.a, 160), topic: null, system: s.name });
+      }
+      for (const s of HY_WORDS_STEP2_SYSTEMS.filter(x => !x.soon)) {
+        for (const it of hyWordsStep2Items(s.id)) add('hy_words', it.id, { q: `Step 2 CK: "${plain(it.q)}" - next step?`, a: plain(`${it.a} (${it.k})`, 220), topic: null, system: `${s.name} (Step 2 CK)` });
       }
     }).catch(() => {}));
   }

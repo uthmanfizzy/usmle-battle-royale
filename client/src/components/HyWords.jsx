@@ -1,5 +1,5 @@
 import MwRapid from './MwRapid';
-import { HY_WORDS_SYSTEMS, hyWordsItems } from '../hyd/words';
+import { HY_WORDS_SYSTEMS, hyWordsItems, HY_WORDS_STEP2_SYSTEMS, hyWordsStep2Items } from '../hyd/words';
 import './HyWords.css';
 
 /**
@@ -28,6 +28,24 @@ export const HY_WORDS_CONFIG = {
   rootClass: 'hyw',
 };
 
-export default function HyWords({ onExit }) {
-  return <MwRapid onExit={onExit} config={HY_WORDS_CONFIG} />;
+/**
+ * Step 2 CK (/hy-words-step2, a tile on HY Fun · Step 2 CK): the card is a
+ * clue from a stem, the answer is the NEXT STEP (test or treatment), and
+ * the takeaway names the disease. Same rating mode, ids 'hyw2_'.
+ */
+export const HY_WORDS_STEP2_CONFIG = {
+  ...HY_WORDS_CONFIG,
+  systems: HY_WORDS_STEP2_SYSTEMS,
+  itemsFor: hyWordsStep2Items,
+  defaultSystem: 'neuro',
+  statsKey: 'mv_hyw2_stats_v1',
+  prefsKey: 'mv_hyw2_prefs_v1',
+  backLabel: 'HY Fun · Step 2 CK',
+  eyebrow: 'HY Fun · Step 2 CK · HY Words · See it, act on it',
+  tagline: 'See the clue, know the next step. Each card is a phrase from a Step 2 CK stem; pick the test or treatment, and the explanation names the disease.',
+  rootClass: 'hyw hyw--s2',
+};
+
+export default function HyWords({ onExit, step = 1 }) {
+  return <MwRapid onExit={onExit} config={step === 2 ? HY_WORDS_STEP2_CONFIG : HY_WORDS_CONFIG} />;
 }

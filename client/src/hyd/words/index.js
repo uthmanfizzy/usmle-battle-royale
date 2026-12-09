@@ -12,6 +12,8 @@ import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
 import MICRO_2 from './micro2.js';
+import NEURO_S2_A from './neuroS2a.js';
+import NEURO_S2_B from './neuroS2b.js';
 
 const HEME_CHAPTERS = [
   { id: 'hw-smear', name: 'Smear findings', icon: '🔍', tint: '125, 211, 252' },
@@ -53,12 +55,35 @@ export const HY_WORDS_SYSTEMS = [
 
 ];
 
-/** Ready-to-play items of one system, in MwRapid's item shape. */
-export function hyWordsItems(systemId) {
-  const sys = HY_WORDS_SYSTEMS.find(s => s.id === systemId);
+// Step 2 CK HY Words: the card is the clue, the answer is the NEXT STEP
+// (test or treatment); the takeaway names the disease. Own page
+// (/hy-words-step2), same rating mode with 'hyw2_' ids.
+const NEURO_S2_CHAPTERS = [
+  { id: 's2-stroke', name: 'Stroke & bleeds', icon: '🧠', tint: '248, 113, 113' },
+  { id: 's2-head', name: 'Headache & pressure', icon: '🤕', tint: '251, 146, 60' },
+  { id: 's2-seiz', name: 'Seizures & coma', icon: '⚡', tint: '253, 224, 71' },
+  { id: 's2-cord', name: 'Spinal cord', icon: '🦴', tint: '148, 163, 184' },
+  { id: 's2-demy', name: 'Demyelinating & NMJ', icon: '🔌', tint: '96, 165, 250' },
+  { id: 's2-degen', name: 'Dementia & movement', icon: '🧓', tint: '167, 139, 250' },
+  { id: 's2-infx', name: 'CNS infections', icon: '🦠', tint: '74, 222, 128' },
+  { id: 's2-onc', name: 'Tumours & neurocutaneous', icon: '🎗️', tint: '244, 114, 182' },
+  { id: 's2-eye', name: 'Eye', icon: '👁️', tint: '45, 212, 191' },
+  { id: 's2-ear', name: 'Ear & vertigo', icon: '👂', tint: '125, 211, 252' },
+];
+
+export const HY_WORDS_STEP2_SYSTEMS = [
+  { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_S2_A, ...NEURO_S2_B], chapters: NEURO_S2_CHAPTERS },
+  soon('cardio', 'Cardiology', '🫀'),
+  soon('pulm', 'Pulmonology', '🫁'),
+  soon('gi', 'Gastroenterology', '🍽️'),
+  soon('obgyn', 'Obstetrics & Gynecology', '🤰'),
+  soon('peds', 'Pediatrics', '🧸'),
+];
+
+function toItems(sys, prefix) {
   if (!sys || sys.soon) return [];
   return sys.items.map(r => ({
-    id: `hyw_${r.id}`,
+    id: `${prefix}${r.id}`,
     from: r.id,
     system: sys.id,
     chapter: r.ch,
@@ -73,3 +98,8 @@ export function hyWordsItems(systemId) {
     hy: [],
   }));
 }
+
+/** Ready-to-play items of one system, in MwRapid's item shape. */
+export const hyWordsItems = (systemId) => toItems(HY_WORDS_SYSTEMS.find(s => s.id === systemId), 'hyw_');
+/** Step 2 CK: the same, ids 'hyw2_'. */
+export const hyWordsStep2Items = (systemId) => toItems(HY_WORDS_STEP2_SYSTEMS.find(s => s.id === systemId), 'hyw2_');

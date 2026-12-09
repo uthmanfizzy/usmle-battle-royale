@@ -240,6 +240,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 {/* HY Fun Rapid: one-line versions of the three banks (⚡ Rapid beside each tile). */}
                 {/* HY Words: see the word, think the disease (a tile on HY Fun). */}
+                <Route path="/hy-words-step2" element={<RouteErrorBoundary name="HyWordsStep2"><HyWords step={2} onExit={() => { window.location.href = '/hy-fun-step2'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-words" element={<RouteErrorBoundary name="HyWords"><HyWords onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-diseases-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="diseases" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pathology-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="patho" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />

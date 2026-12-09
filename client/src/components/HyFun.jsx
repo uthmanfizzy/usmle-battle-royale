@@ -73,6 +73,10 @@ const TILES_STEP2 = [
     sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, with the chapter\'s images. Gastroenterology is open: 210 questions.',
   },
   {
+    id: 'words2', href: '/hy-words-step2', icon: '💬', name: 'HY Words', tone: 'words',
+    sub: 'See the clue, know the next step: a phrase from a stem, the test or treatment it calls for, and the disease behind it. Neurology is open: 112 cards.',
+  },
+  {
     id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
     sub: 'USPSTF screening and prevention: who, when, which test, how often, high-risk colon schedules, the grades, and what not to screen. 145 quick questions.',
   },
