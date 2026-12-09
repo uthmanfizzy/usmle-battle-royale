@@ -55,7 +55,7 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       code: room.code, name: room.name, mode: room.mode, priv: room.priv, hasPw: !!room.pw,
       host: room.host, phase: room.phase, auto: !!room.auto, system: room.system || '', now: Date.now(),
       slots: room.slots.map((s, i) => (s ? {
-        kind: s.kind, pid: s.kind === 'human' ? s.pid : null, name: s.name, hero: s.hero || null,
+        kind: s.kind, pid: s.kind === 'human' ? s.pid : null, name: s.name, hero: s.hero || null, pickAt: s.pickAt || null,
         ready: !!s.ready, online: s.kind === 'bot' || sockOf.has(s.pid), team: team(i)
       } : null)),
       chat: room.chat.slice(-30),
@@ -386,7 +386,8 @@ module.exports = function attachClinicalDungeon(io, { makeDeck }) {
       const i = seatOf(room, me());
       if (i < 0 || !PICKS.includes(d && d.hero)) return;
       if (room.slots[i].ready) return; // locked in
-      room.slots[i].hero = d.hero;
+      // the order of picks decides who gets a contested arena spot (first come, first served)
+      if (room.slots[i].hero !== d.hero) { room.slots[i].hero = d.hero; room.slots[i].pickAt = Date.now(); }
       emitRoom(room);
     });
 

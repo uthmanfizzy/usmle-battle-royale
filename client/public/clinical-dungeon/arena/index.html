@@ -43,7 +43,7 @@ body{margin:0;background:#140a3a}
 .qtag{font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;color:#8a2c9c}
 .qtext{margin:4px 0 2px;font-size:19px;line-height:1.35;font-weight:700;color:#1a1238;text-wrap:pretty}
 .qline{position:relative;height:6px;margin:6px 0 8px;background:#d8cdef;border-radius:3px;overflow:hidden}.qline>i{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:3px}
-.qfoechip{margin-left:auto}.qclock{min-width:42px;text-align:right;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.qfoechip{margin-left:auto}.qzoom{display:flex;gap:4px}.qzb{min-width:34px;height:26px;padding:0 6px;border:2px solid #3a2a78;border-radius:6px;background:#fff;color:#3a2a78;font:800 13px 'Segoe UI',system-ui,sans-serif;cursor:pointer}.qzb:hover{background:#ffbfe9}.qzb:focus-visible{outline:2px solid #ff3fcf;outline-offset:1px}.qclock{min-width:42px;text-align:right;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
 .qo{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px 0 0;margin:0;border:3px solid;border-radius:10px;font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:600;line-height:1.3;color:#1f1240;text-align:left;cursor:pointer;overflow:hidden;transition:box-shadow .12s}
 .qo:hover:not([aria-disabled=true]){background:#ffbfe9!important;border-color:#ff3fcf!important;box-shadow:0 0 14px rgba(255,63,207,.75)}
@@ -383,7 +383,7 @@ body{margin:0;background:#140a3a}
 <section class="qb" aria-label="Question board" style="left: {{qbL}}px; width: {{qbW}}px">
 <div class="qclip" aria-hidden="true"><i></i></div>
 <div class="qin">
-<div class="qhead"><span class="qtag qalone">{{qTitle}}</span><span class="qfoechip" style="color: {{qFoeC}}; border-color: {{qFoeC}}">{{qFoe}}</span><span class="qclock" role="timer" aria-label="Seconds left to answer" style="color: {{qClockC}}">{{qClock}}</span></div>
+<div class="qhead"><span class="qtag qalone">{{qTitle}}</span><span class="qfoechip" style="color: {{qFoeC}}; border-color: {{qFoeC}}">{{qFoe}}</span><span class="qzoom"><button type="button" class="qzb" onClick="{{qZoomOut}}" aria-label="Smaller question text">A−</button><button type="button" class="qzb" onClick="{{qZoomIn}}" aria-label="Bigger question text">A+</button></span><span class="qclock" role="timer" aria-label="Seconds left to answer" style="color: {{qClockC}}">{{qClock}}</span></div>
 <div class="qline" aria-hidden="true" style="opacity: {{qClockO}}"><i style="width: {{qClockW}}%; background: {{qClockC}}"></i></div>
 <div class="qcols" style="grid-template-columns: {{qCols}}">
 <div class="qcol">
@@ -1879,16 +1879,19 @@ const CHAR_IDS = ['kael', 'akuma', 'vermilion', 'kurogane', 'mira', 'taren', 'da
 const RIG_SIDE = { A: 'L', C: 'L', B: 'R', D: 'R' };
 const RIG_CHAR = { C: 'mira', B: 'taren', D: 'daxen' };
 const SOLO = { side: 'L' }; // single player: the side the player fights on
-// online: where everyone stands, worked out the same way on every screen. A team goes to the side its players' characters
-// belong to (team 1 takes the left on a tie); each player gets their character's spot if it is on that side and free,
-// otherwise the team's other spot. Bots and empty seats take what is left.
+// online: where everyone stands, worked out the same way on every screen. First come, first served, so a pick never
+// changes because of someone who picked later: the earliest pick decides which side its team stands on, then each
+// player (in pick order) gets their character's spot if it is on their side and free, otherwise the team's other spot.
+// Bots and empty seats take what is left.
 function layout(room) {
   const slots = room.slots, act = (i) => room.mode === '2v2' || i % 2 === 0;
   const want = (i) => { const s = slots[i]; return s && s.kind === 'human' && act(i) && CHARS[s.hero] ? CHARS[s.hero].rig : null; };
-  const score = (t) => (t ? [2, 3] : [0, 1]).reduce((a, i) => { const w = want(i); return a + (!w ? 0 : RIG_SIDE[w] === 'L' ? 1 : -1); }, 0);
-  const t0Left = score(0) >= score(1), map = {}, inv = {}, as = {};
+  const at = (i) => (slots[i] && slots[i].pickAt) || Infinity;
+  const order = (a) => a.slice().sort((x, y) => at(x) - at(y) || x - y);
+  const first = order([0, 1, 2, 3].filter(want))[0];
+  const t0Left = first == null ? true : (first < 2) === (RIG_SIDE[want(first)] === 'L'), map = {}, inv = {}, as = {};
   [0, 1].forEach((t) => {
-    const free = ((t === 0) === t0Left ? ['A', 'C'] : ['B', 'D']).slice(), seats = t ? [2, 3] : [0, 1];
+    const free = ((t === 0) === t0Left ? ['A', 'C'] : ['B', 'D']).slice(), seats = order(t ? [2, 3] : [0, 1]);
     const take = (i, k) => { map[i] = k; inv[k] = i; free.splice(free.indexOf(k), 1); };
     seats.forEach((i) => { const w = want(i); if (w && free.includes(w)) take(i, w); });
     seats.forEach((i) => { if (map[i] == null && slots[i] && slots[i].kind === 'human' && act(i)) take(i, free[0]); });
@@ -2009,7 +2012,7 @@ function makeFoes(st, side) {
   const c = qCount(st.hp, side), lim = Q_MS + (c === 2 ? ALONE_MS : 0);
   return Array.from({ length: c }, (_, i) => {
     const d = qOf(st.quiz.n + i).d, [lo, hi] = FOE_MS[d];
-    return { d, ms: lo + Math.random() * (hi - lo), ok: Math.random() < FOE_HIT[d], res: null, lim };
+    return { d, ms: lo + Math.random() * (hi - lo), ok: Math.random() < FOE_HIT[d], res: null, lim, qi: st.quiz.n + i };
   });
 }
 function rollFoe(st, mana, side, foe, now) {
@@ -2022,7 +2025,9 @@ function rollFoe(st, mana, side, foe, now) {
     if (COST[m.id] <= pool && (!best || COST[m.id] > COST[best.m.id] || (COST[m.id] === COST[best.m.id] && Math.random() < 0.5))) best = { k, m };
   }));
   const tg = them[Math.floor(Math.random() * them.length)];
-  return { d, ok, late: foe.ms > lim, gain, pool, who: best && best.k, mv: best && best.m.id, name: best && best.m.name, tg, at: now };
+  const Q = qOf(foe.qi || 0), wr = Q.o.map((_, x) => x).filter((x) => x !== Q.a);
+  const j = foe.ms > lim ? -1 : ok ? Q.a : wr[Math.floor(Math.random() * wr.length)];
+  return { d, ok, j, late: foe.ms > lim, gain, pool, who: best && best.k, mv: best && best.m.id, name: best && best.m.name, tg, at: now };
 }
 const foesDone = (q) => !!q.foes && q.foes.every((f) => f.res);
 const lastRes = (q) => (q.foes || []).reduce((a, f) => (f.res && (!a || f.res.at >= a.at) ? f.res : a), null);
@@ -2078,7 +2083,7 @@ class Component extends DCLogic {
     this.state = { now: 0, aMove: null, aStart: 0, bMove: null, bStart: 0, cMove: null, cStart: 0, dMove: null, dStart: 0, auto: false, autoIdx: 0, endAt: 0,
       tgt: { A: 'B', C: 'B', B: 'A', D: 'A' }, forfeitArm: -1e9, forfeit: null,
       stats: { asked: 0, right: 0, mana: 0, dmg: { L: 0, R: 0 } }, startAt: 0, loadAt: null, lobby: true, heroA: 'kael',
-      sel: 'A', sound: true, hp: { ...FULL }, lag: { ...FULL }, winner: null, winAt: 0,
+      sel: 'A', sound: true, hp: { ...FULL }, lag: { ...FULL }, winner: null, winAt: 0, qZoom: (() => { try { const z = Number(localStorage.getItem('cdQZoom')); return z >= 0.8 && z <= 1.6 ? z : 1; } catch (e) { return 1; } })(), watch: null, foeRd: null,
       quiz: { phase: 'ask', n: 0, pick: -1, gain: 0 }, mana: { L: 0, R: 0 }, queue: [], pops: [], netPhase: ROOM ? 'connecting' : null, room: null, feed: null, pick: 'kael' };
     if (ROOM) this.state.lobby = true;
     this.pend = [];
@@ -2182,7 +2187,12 @@ class Component extends DCLogic {
     if (!NET.on || !d) return;
     const st = this.state, now = performance.now();
     if (d.type === 'round') {
-      if (d.team !== NET.myTeam || this.netLead() || st.winner) return;
+      if (d.team !== NET.myTeam) {
+        const c = d.count === 2 ? 2 : 1;
+        this.setState({ foeRd: { n: d.n, count: c, own: Array.isArray(d.own) && d.own.length === c ? d.own : null, lim: d.lim || Q_MS, askAt: now, picks: Array(c).fill(-1), gains: Array(c).fill(0) } });
+        return;
+      }
+      if (this.netLead() || st.winner) return;
       const q = st.quiz;
       if (d.n < q.n || (q.n === d.n && q.askAt != null)) return;
       const c = d.count === 2 ? 2 : 1, own = Array.isArray(d.own) && d.own.length === c ? d.own : Array(c).fill(null);
@@ -2195,7 +2205,8 @@ class Component extends DCLogic {
       const Q = qOf(d.n + d.i), ok = d.j === Q.a, mana = { ...st.mana };
       if (ok) mana[FOE()] = Math.min(MANA_MAX, mana[FOE()] + DIFF[Q.d].gain);
       if (st.sound) sfx(ok ? 'correct' : 'buzz', 0.5);
-      this.setState({ mana, feed: { ok, at: now, who: ROSTER[NET.map[d.from]] ? ROSTER[NET.map[d.from]].name : '' } });
+      const fr = st.foeRd && st.foeRd.n === d.n && st.foeRd.picks[d.i] < 0 ? { ...st.foeRd, picks: st.foeRd.picks.map((p, x) => (x === d.i ? d.j : p)), gains: st.foeRd.gains.map((g, x) => (x === d.i && ok ? DIFF[Q.d].gain : g)) } : st.foeRd;
+      this.setState({ foeRd: fr, mana, feed: { ok, at: now, who: ROSTER[NET.map[d.from]] ? ROSTER[NET.map[d.from]].name : '' } });
     } else if (d.type === 'feed') {
       if (d.team === NET.myTeam) return;
       const mana = { ...st.mana }; mana[FOE()] = Math.min(MANA_MAX, mana[FOE()] + (d.gain || 0));
@@ -2311,11 +2322,16 @@ class Component extends DCLogic {
     const heroes = CHAR_IDS.map((k) => {
       const h = CHARS[k], f = h.f, on = mine.hero === k, sc = Math.round((124 / f[3]) * 1000) / 1000;
       const takers = r.slots.filter((s, i) => s && i !== my && act(i) && s.hero === k).map((s) => s.name);
+      // would picking it now (as the latest pick) actually give this player that character?
+      const tryLay = on ? lay : layout({ ...r, slots: r.slots.map((s, i) => (i === my ? { ...s, hero: k, pickAt: Infinity } : s)) });
+      const can = on || tryLay.as[my] === k;
+      const holder = !can && r.slots[lay.inv[h.rig]], mySideNow = RIG_SIDE[lay.map[my]];
+      const why = can ? '' : RIG_SIDE[h.rig] !== mySideNow ? `Your team fights on the ${mySideNow === 'L' ? 'left' : 'right'}` : holder && holder.kind === 'human' ? `Spot taken by ${holder.name}` : 'Spot taken';
       return {
-        name: h.name, c: h.col, pressed: on ? 'true' : 'false', dis: mine.ready ? 'true' : 'false', cls: h.cls,
+        name: h.name, c: h.col, pressed: on ? 'true' : 'false', dis: mine.ready || !can ? 'true' : 'false', cls: h.cls,
         bd: on ? h.col : '#4b2f8f', bg: on ? 'rgba(60,20,110,.85)' : 'rgba(30,10,64,.6)', sbx: f[0], sby: f[1], sc, fw: f[2], fh: f[3],
-        moves: h.moves.map((m) => m.name).join(' · '), taken: takers.length ? 'Also picked by ' + takers.join(', ') : '',
-        pick: () => { if (mine.ready) return; ac(); if (this.state.sound) sfx('blip', 1.4); N.send('cd:pick', { hero: k }); }
+        moves: h.moves.map((m) => m.name).join(' · '), taken: why || (takers.length ? 'Also picked by ' + takers.join(', ') : ''),
+        pick: () => { if (mine.ready || !can) return; ac(); if (this.state.sound) sfx('blip', 1.4); N.send('cd:pick', { hero: k }); }
       };
     });
     return {
@@ -2543,8 +2559,22 @@ class Component extends DCLogic {
     const mateWait = !!mate && !qz.timeout && picks[mate.i] < 0 && !ownerDown(qz, mate.i, hp);
     const canAct = !auto && hp[sel] > 0 && shots > 0 && (qz.phase === 'ask' || qz.phase === 'right');
     // one question slot: its text, answers and, once answered, whether it was right
-    const slot = (i) => {
-      const Q = qOf(qz.n + i), D = DIFF[Q.d], pk = picks[i], answered = pk >= 0 || !!qz.timeout, right = pk === Q.a;
+    // knocked out online: watch a standing fighter (the partner unless another is clicked) answer their own question
+    const spec = NET.on && !auto && !winner && qz.askAt != null && !this.canAnswer();
+    let watch = null, wR = null, wIdx = [];
+    if (spec) {
+      const alive = Object.keys(ROSTER).filter((k) => hp[k] > 0);
+      watch = st.watch && hp[st.watch] > 0 ? st.watch : alive.find((k) => ROSTER[k].side === NET.side) || alive[0] || null;
+      if (watch && ROSTER[watch].side === NET.side) wR = qz;
+      else if (watch && st.foeRd) wR = st.foeRd;
+      else if (watch && qz.foes && qz.foes.length) wR = { n: qz.n, askAt: qz.askAt, lim: (qz.foes[0] && qz.foes[0].lim) || Q_MS, own: null, timeout: foesDone(qz), picks: qz.foes.map((f) => (f.res ? f.res.j : -1)), gains: qz.foes.map((f) => (f.res ? f.res.gain : 0)) };
+      const seatW = watch != null ? NET.inv[watch] : null;
+      if (wR) wIdx = (wR.picks || []).map((_, i) => i).filter((i) => !wR.own || wR.own[i] == null || wR.own[i] === seatW);
+    }
+    const watchName = watch ? ROSTER[watch].name : '';
+    const slot = (i, RR) => {
+      const R0 = RR || qz, ro = !!RR, rp = R0.picks || picks;
+      const Q = qOf(R0.n + i), D = DIFF[Q.d], pk = rp[i], answered = pk >= 0 || !!R0.timeout, right = pk === Q.a;
       const opts = Q.o.map((text, j) => {
         const isA = j === Q.a, isP = j === pk;
         let bg = '#e8def8', bd = '#4b2f8f', lbg = '#b3207f', mark = '', o = 1;
@@ -2552,25 +2582,27 @@ class Component extends DCLogic {
         else if (answered && isP) { bg = '#ffc6d0'; bd = '#d02f4f'; lbg = '#d02f4f'; mark = '✗'; }
         else if (answered) o = 0.55;
         return {
-          letter: 'ABCDE'[j], text, bg, bd, lbg, mark, o, dis: answered || qz.phase !== 'ask' ? 'true' : 'false',
-          pick: () => { this.answer(i, j, false); }
+          letter: 'ABCDE'[j], text, bg, bd, lbg, mark, o, dis: ro || answered || qz.phase !== 'ask' ? 'true' : 'false',
+          pick: () => { if (!ro) this.answer(i, j, false); }
         };
       });
-      const g = (qz.gains || [])[i] || 0;
+      const g = (R0.gains || [])[i] || 0, who = ro ? watchName + ': ' : '';
       return {
-        Num: qz.n + i + 1, Text: Q.q, Opts: opts, Diff: `${D.label} ${D.stars}`, DiffC: D.c, Gain: `+${D.gain} MANA`, Done: answered,
-        FbTitle: right ? (g > 0 ? `Correct! +${g} mana.` : 'Correct! Mana is full.') : pk < 0 ? "Time's up." : 'Not quite.', FbC: right ? '#1f9d55' : '#d02f4f', Why: Q.why
+        Num: R0.n + i + 1, Text: Q.q, Opts: opts, Diff: `${D.label} ${D.stars}`, DiffC: D.c, Gain: `+${D.gain} MANA`, Done: answered,
+        FbTitle: who + (right ? (ro ? 'Correct!' : g > 0 ? `Correct! +${g} mana.` : 'Correct! Mana is full.') : pk < 0 ? "Time's up." : ro ? 'Wrong.' : 'Not quite.'), FbC: right ? '#1f9d55' : '#d02f4f', Why: Q.why
       };
     };
     const pre = (o, k) => Object.fromEntries(Object.entries(o).map(([key, v]) => [k + key, v]));
-    const two = mi.length === 2;
-    const status = auto ? 'Auto battle is on' : !mi.length && qz.askAt != null ? (hp[sel] <= 0 ? `Knocked out: ${mateName} answers alone` : 'Waiting for the next round')
+    const vIdx = spec ? wIdx : mi, vR = spec ? wR : null;
+    const two = vIdx.length === 2, zoom = st.qZoom || 1;
+    const status = auto ? 'Auto battle is on' : spec ? (watch ? `Knocked out: watching ${watchName}. Click a fighter to watch them` : 'Knocked out')
+      : !mi.length && qz.askAt != null ? (hp[sel] <= 0 ? `Knocked out: ${mateName} answers alone` : 'Waiting for the next round')
       : hp[sel] <= 0 ? 'Knocked out until the next round'
       : canAct ? (qz.phase === 'ask' ? 'Correct! Attack now, or answer the other question' : shots > 1 ? `Correct! ${shots} attacks to use` : 'Correct! Pick an attack')
       : qz.phase === 'ask' ? (two ? 'Partner down: answer both questions' : 'Answer the question to earn mana')
       : qz.phase === 'wrong' ? 'Wrong answer: no attack' : mateWait ? `Waiting for ${mateName} to answer` : qz.foes && !foesDone(qz) ? 'Waiting for the other team' : 'Attacking...';
     return {
-      qShow: !auto && !winner && mi.length > 0 && (!NET.on || qz.askAt != null) && (qz.phase === 'ask' || qz.phase === 'right' || qz.phase === 'wrong'),
+      qShow: spec ? vIdx.length > 0 : !auto && !winner && mi.length > 0 && (!NET.on || qz.askAt != null) && (qz.phase === 'ask' || qz.phase === 'right' || qz.phase === 'wrong'),
       ...(() => {
         // the other team's answers: a chip on the question board, and a card while the player waits for them
         const fs = qz.foes || [], team = foeTeam, r = lastRes(qz), done = fs.filter((f) => f.res).length;
@@ -2582,7 +2614,7 @@ class Component extends DCLogic {
           : !r ? `${team}: thinking${dots}` : r.ok ? `${team}: ✓ correct` : r.late ? `${team}: ✗ out of time` : `${team}: ✗ wrong`;
         const qFoeC = fs.some((f) => f.res && f.res.ok) ? '#d02f4f' : done < fs.length || !fs.length ? '#6b5a9a' : '#1f9d55';
         const fresh = r && st.now - r.at < (r.mv ? FOE_REVEAL : FOE_SHOW);
-        const wait = !auto && !winner && qz.phase === 'done' && fs.length && (done < fs.length || fresh);
+        const wait = !spec && !auto && !winner && qz.phase === 'done' && fs.length && (done < fs.length || fresh);
         if (!wait) return { qFoe, qFoeC, foeShow: false };
         const more = fs.length > 1 && done < fs.length ? ` (${done} of ${fs.length} answered)` : '';
         if (!fresh) return { qFoe, qFoeC, foeShow: true, foeTitle: `WAITING FOR ${team}`, foeLine: `Still answering${dots}${more}`, foeC: '#8a2c9c', foeSub: '' };
@@ -2590,13 +2622,16 @@ class Component extends DCLogic {
         return { qFoe, qFoeC, foeShow: true, foeTitle: team, foeLine: (r.gain > 0 ? `Correct! +${r.gain} mana.` : 'Correct! Mana is full.') + more, foeC: '#d02f4f',
           foeSub: r.mv ? `${ROSTER[r.who].name} uses ${r.name}!` : `Not enough for a move yet: saving ${r.pool} mana.` };
       })(),
-      ...pre(slot(mi[0] || 0), 'q1'), ...(two ? pre(slot(mi[1]), 'q2') : {}), q2Show: two,
-      qTitle: two ? `${me.name} FIGHTS ALONE: ANSWER BOTH (+${ALONE_MS / 1000}s)` : mate ? (mateWait ? `${mateName}: answering their own question` : `${mateName}: answered`) : '', qbL: two ? 70 : 396, qbW: two ? 1531 : 880, qCols: two ? '1fr 1fr' : '1fr', qFs: two ? 16 : 19, qOs: two ? 14 : 16,
+      ...pre(slot(vIdx[0] || 0, vR), 'q1'), ...(two ? pre(slot(vIdx[1], vR), 'q2') : {}), q2Show: two,
+      qZoomIn: () => { const z = Math.min(1.6, Math.round(((this.state.qZoom || 1) + 0.1) * 10) / 10); try { localStorage.setItem('cdQZoom', String(z)); } catch (e) {} ac(); this.setState({ qZoom: z }); },
+      qZoomOut: () => { const z = Math.max(0.8, Math.round(((this.state.qZoom || 1) - 0.1) * 10) / 10); try { localStorage.setItem('cdQZoom', String(z)); } catch (e) {} ac(); this.setState({ qZoom: z }); },
+      qTitle: spec ? (watch ? `WATCHING ${watchName}` : '') : two ? `${me.name} FIGHTS ALONE: ANSWER BOTH (+${ALONE_MS / 1000}s)` : mate ? (mateWait ? `${mateName}: answering their own question` : `${mateName}: answered`) : '', qbL: two ? 70 : 396, qbW: two ? 1531 : 880, qCols: two ? '1fr 1fr' : '1fr', qFs: Math.round((two ? 16 : 19) * zoom), qOs: Math.round((two ? 14 : 16) * zoom),
       ...(() => {
-        const left = qz.phase !== 'ask' ? (qz.timeout ? 0 : null) : qz.askAt == null ? qLim(qz) : Math.max(0, qLim(qz) - (st.now - qz.askAt));
+        const left = spec ? (!vR || vR.askAt == null || vR.timeout || vIdx.every((i) => vR.picks[i] >= 0) ? null : Math.max(0, qLim(vR) - (st.now - vR.askAt)))
+          : qz.phase !== 'ask' ? (qz.timeout ? 0 : null) : qz.askAt == null ? qLim(qz) : Math.max(0, qLim(qz) - (st.now - qz.askAt));
         if (left == null) return { qClock: '', qClockW: 100, qClockC: '#3a2a78', qClockO: 0.35 };
         const low = left <= 5000;
-        return { qClock: `${Math.ceil(left / 1000)}s`, qClockW: r1((100 * left) / qLim(qz)), qClockC: low ? '#e0234d' : '#7a3fd0', qClockO: 1 };
+        return { qClock: `${Math.ceil(left / 1000)}s`, qClockW: r1((100 * left) / qLim(spec && vR ? vR : qz)), qClockC: low ? '#e0234d' : '#7a3fd0', qClockO: 1 };
       })(),
       qDone: qz.phase === 'right' || qz.phase === 'wrong', qRight: qz.phase === 'right', qWrong: qz.phase === 'wrong',
       qNextC: qz.phase === 'right' ? '#1f9d55' : '#d02f4f',
@@ -2771,7 +2806,10 @@ class Component extends DCLogic {
     const selOff = hp[sel] <= 0 || !!winner || (!auto && !((qz.phase === 'ask' || qz.phase === 'right') && (qz.shots || 0) > 0));
     const myMana = st.mana[R.side];
     const selMoves = listOf(sel).map((x) => btn(x, curMove === x.id, { [R.key + 'Move']: x.id, [R.key + 'Start']: performance.now() }, selOff || (!auto && myMana < COST[x.id])));
-    const pick = (k) => () => { if (!this.ctl(k)) return; ac(); if (sound) sfx('blip'); this.setState({ sel: k }); };
+    const pick = (k) => () => {
+      if (NET.on && !this.canAnswer() && !winner) { if (hp[k] <= 0) return; ac(); if (sound) sfx('blip'); this.setState({ watch: k }); return; }
+      if (!this.ctl(k)) return; ac(); if (sound) sfx('blip'); this.setState({ sel: k });
+    };
     const fighter = (k) => {
       const F = ROSTER[k], v = hp[k], L = F.side === 'L';
       return {
