@@ -12,6 +12,8 @@ import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
 import MICRO_2 from './micro2.js';
+import GASTRO_1 from './gastro1.js';
+import GASTRO_2 from './gastro2.js';
 import NEURO_1 from './neuro1.js';
 import NEURO_2 from './neuro2.js';
 import NEURO_S2_A from './neuroS2a.js';
@@ -46,6 +48,17 @@ const MICRO_CHAPTERS = [
   { id: 'hm-drug', name: 'Antimicrobial words', icon: '💊', tint: '253, 186, 116' },
 ];
 
+const GASTRO_CHAPTERS = [
+  { id: 'hg-eso', name: 'Mouth & esophagus', icon: '👄', tint: '251, 146, 60' },
+  { id: 'hg-stom', name: 'Stomach', icon: '🫃', tint: '248, 113, 113' },
+  { id: 'hg-malab', name: 'Malabsorption', icon: '🌾', tint: '253, 224, 71' },
+  { id: 'hg-bowel', name: 'Bowel & IBD', icon: '🌀', tint: '167, 139, 250' },
+  { id: 'hg-polyp', name: 'Polyps & colorectal cancer', icon: '🎗️', tint: '244, 114, 182' },
+  { id: 'hg-liver', name: 'Liver', icon: '🟤', tint: '180, 83, 9' },
+  { id: 'hg-bili', name: 'Bilirubin & biliary tree', icon: '🟡', tint: '74, 222, 128' },
+  { id: 'hg-panc', name: 'Pancreas', icon: '🧪', tint: '96, 165, 250' },
+];
+
 const NEURO_CHAPTERS = [
   { id: 'hn-dev', name: 'Development & malformations', icon: '🧬', tint: '125, 211, 252' },
   { id: 'hn-brain', name: 'Brain lesions & strokes', icon: '🧠', tint: '248, 113, 113' },
@@ -67,7 +80,7 @@ export const HY_WORDS_SYSTEMS = [
   { id: 'micro', name: 'Microbiology', icon: '🦠', items: [...MICRO_1, ...MICRO_2], chapters: MICRO_CHAPTERS },
   soon('cardio', 'Cardiology', '🫀'),
   soon('pulm', 'Pulmonology', '🫁'),
-  soon('gi', 'Gastroenterology', '🍽️'),
+  { id: 'gi', name: 'Gastroenterology', icon: '🍽️', items: [...GASTRO_1, ...GASTRO_2], chapters: GASTRO_CHAPTERS },
   soon('renal', 'Renal', '🫘'),
   { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2], chapters: NEURO_CHAPTERS },
 ];

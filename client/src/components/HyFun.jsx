@@ -46,7 +46,7 @@ const TILES = [
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
-    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135) and Neurology (161) are open.',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121) and Neurology (161) are open.',
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
