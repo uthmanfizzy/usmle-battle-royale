@@ -127,6 +127,20 @@ const SYSTEMS = [
       sec('Ear', 'neuro/ear'),
     ],
   },
+  {
+    id: 'cardio', name: 'Cardiology', icon: '🫀', pages: [163, 275],
+    sections: [
+      sec('Hypertension & Lipids', 'cardio/htn'),
+      sec('Endocarditis & Rheumatic Fever', 'cardio/endocarditis'),
+      sec('Aorta & Carotids', 'cardio/aorta'),
+      sec('Coronary Disease', 'cardio/coronary'),
+      sec('Murmurs & Valves', 'cardio/valves'),
+      sec('Arrhythmias & Arrest', 'cardio/arrhythmia'),
+      sec('Heart Failure & Pericardium', 'cardio/heartfailure'),
+      sec('Vascular, Shock & Drugs', 'cardio/vascular'),
+      sec('Pediatric, Surgery & Trauma', 'cardio/peds_surgery'),
+    ],
+  },
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

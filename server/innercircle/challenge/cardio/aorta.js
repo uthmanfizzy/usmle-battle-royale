@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Cardiology · Aorta & Carotids (notes pp. 177-186).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "dissection-with-stemi", topic: "Aortic dissection", page: 179, kind: "priority",
+    stem: "A 63-year-old man with poorly controlled hypertension develops abrupt, severe chest pain that he describes as ripping and that went straight through to his back. He is diaphoretic and nauseated. BP is 172/96 mm Hg in the right arm and 148/84 mm Hg in the left; pulse is 58/min. There is a soft early diastolic murmur at the right sternal border. The paramedics gave aspirin 325 mg on the way. The emergency physician has activated the cath lab and the nurse is drawing up a heparin bolus.\nECG: 2 mm ST elevation in II, III and aVF.\nChest x-ray: mediastinum 9 cm, blurred aortic knob.\nCreatinine: 1.0 mg/dL. Troponin: pending.",
+    options: ["Hold heparin; urgent CT angiography of the aorta", "Give the heparin bolus and proceed to PCI", "Give IV alteplase", "Give clopidogrel 600 mg and proceed to PCI", "Sublingual nitroglycerin and serial troponins"],
+    why: [
+      "Heparin and PCI would be correct for a primary inferior STEMI, but here the ST elevation is likely from a dissection flap occluding the RCA ostium.",
+      "Thrombolysis would be indicated for STEMI only when dissection is not suspected; in dissection it can be fatal.",
+      "A loading dose of a P2Y12 inhibitor would be given for ACS but would worsen bleeding and delay surgery here.",
+      "Nitroglycerin alone would be used for ischemic chest pain and causes reflex tachycardia that raises aortic wall stress.",
+    ],
+    near: 1,
+    closest: "Inferior ST elevation usually means an RCA thrombus, so heparin and PCI seem automatic. But tearing pain to the back, a 24 mm Hg arm BP difference, a new AR murmur and a wide mediastinum mean an ascending dissection that has extended into the right coronary ostium. Antithrombotic therapy must be held and the aorta imaged urgently.",
+    steps: [
+      "Tearing chest-to-back pain with an arm BP difference over 20 mm Hg suggests aortic dissection.",
+      "A new diastolic murmur and a widened mediastinum support ascending (type A) involvement.",
+      "Dissection extending into the coronary ostia causes myocardial infarction, usually inferior (RCA).",
+      "Anticoagulants, antiplatelets and thrombolytics are withheld; imaging and surgery are the priority.",
+    ],
+    reason: "Extension of an acute aortic dissection into the coronary ostia causes myocardial ischemia or infarction. Recognizing dissection before giving antithrombotic or fibrinolytic therapy is essential; confirmation is by CT angiography (or TEE) and type A dissection needs emergency surgery.",
+    clue: "Inferior STEMI with tearing back pain, unequal arm pressures and a new AR murmur.",
+    noise: [
+      "The heart rate of 58 fits RCA involvement and does not argue against dissection.",
+      "The aspirin already given cannot be undone but should not be compounded.",
+    ],
+    take: "STEMI + features of dissection: stop antithrombotics, image the aorta first.",
+  },
+  {
+    c: "aortic-trauma-bp", topic: "Aortic trauma", page: 178, kind: "next-step",
+    stem: "A 29-year-old woman was the restrained driver in a head-on collision at high speed. She has chest pain and is anxious. BP is 168/102 mm Hg and pulse 118/min. She has a seat-belt bruise across the chest and a tender left clavicle. Breath sounds are slightly reduced at the left base. FAST is negative for abdominal fluid and shows no pericardial effusion. She has received 1 L of saline and morphine for pain. The vascular surgeon will take her to the operating room within the hour.\nCT angiography: contained injury of the descending thoracic aorta just beyond the left subclavian artery with a small left hemothorax.\nHemoglobin: 11.8 g/dL. Lactate: 2.4 mmol/L.",
+    options: ["IV esmolol to keep SBP under 100 mm Hg", "More IV fluid to normalize the heart rate", "Emergency thoracotomy in the trauma bay", "Repeat CT in 6 hours before deciding", "Left chest tube as the definitive treatment"],
+    why: [
+      "More fluid would be appropriate for hemorrhagic shock, but here it raises pressure on a contained aortic tear.",
+      "ED thoracotomy is reserved for traumatic arrest or near-arrest.",
+      "A repeat scan would delay definitive repair of an injury that can rupture at any time.",
+      "A chest tube would be used to drain a large hemothorax but does not treat the aortic injury.",
+    ],
+    near: 1,
+    closest: "Her tachycardia makes more fluid tempting, and in most trauma patients that would be right. But she is hypertensive with a contained aortic injury; raising BP risks free rupture. Anti-impulse therapy with an IV beta blocker keeps systolic pressure under about 100 mm Hg while she waits for repair.",
+    steps: [
+      "High-speed deceleration with chest bruising raises concern for blunt aortic injury.",
+      "CT angiography confirms a contained descending aortic injury.",
+      "Until repair, the risk is extension and rupture, driven by heart rate and BP.",
+      "An IV beta blocker such as esmolol lowers shear stress and BP while awaiting surgery.",
+    ],
+    reason: "In blunt thoracic aortic injury, systolic BP is kept low (generally under 100 mm Hg) to prevent extension and rebleeding while awaiting operative repair, using anti-impulse therapy such as esmolol.",
+    clue: "Confirmed contained aortic injury in a hypertensive, tachycardic patient awaiting repair.",
+    noise: [
+      "The small left hemothorax is expected with this injury and does not need a chest tube first.",
+      "The clavicle tenderness is a minor associated injury.",
+    ],
+    take: "Contained blunt aortic injury: beta blocker to SBP under 100 mm Hg while awaiting repair.",
+  },
+  {
+    c: "aaa-unknown-unstable", topic: "Abdominal aortic aneurysm", page: 182, kind: "sequence",
+    stem: "A 74-year-old man who smokes is brought in after collapsing at home. He has 2 hours of severe abdominal pain going into his back and left groin. He has never had abdominal imaging and his family does not know of any aneurysm. BP is 84/52 mm Hg and pulse 126/min despite 1 L of saline. He is pale and clammy. The abdomen is distended and tender, and a pulsatile mass is difficult to judge because of his obesity. There is bruising over the left flank. His creatinine was normal last month. The surgical team asks for CT before going to the operating room.\nHemoglobin: 9.8 g/dL. Lactate: 4.6 mmol/L.\nECG: sinus tachycardia, no ST elevation.",
+    options: ["Bedside focused abdominal ultrasound", "CT angiography of the abdomen", "Emergency laparotomy without imaging", "Renal ultrasound for a stone", "MRI of the lumbar spine"],
+    why: [
+      "CT would be the right test for a symptomatic but hemodynamically stable patient.",
+      "Going straight to surgery would be correct with a known aneurysm, but here the diagnosis is not established.",
+      "A renal stone does not cause shock and flank ecchymosis.",
+      "Spine MRI would be used for cord compression and takes far too long in shock.",
+    ],
+    near: 1,
+    closest: "CT gives the best anatomic detail and surgeons like it before repair. But an unstable patient cannot leave the resuscitation area for CT. Without a known aneurysm, a bedside focused ultrasound quickly confirms the AAA so he can go straight to emergency repair.",
+    steps: [
+      "Abdominal, back and groin pain with flank ecchymosis and shock suggests a ruptured AAA.",
+      "He is hemodynamically unstable, so a trip to CT is unsafe.",
+      "He has no known AAA, so the diagnosis needs bedside confirmation.",
+      "Focused ultrasound confirms the aneurysm; emergency repair follows immediately.",
+    ],
+    reason: "In suspected unstable AAA, a hemodynamically stable patient gets CT; an unstable patient with a known AAA goes straight to emergency repair; an unstable patient without a known AAA gets a focused bedside ultrasound, and emergency repair if an aneurysm is found.",
+    clue: "Shock with back and groin pain and flank bruising, no known aneurysm.",
+    noise: [
+      "Obesity makes the pulsatile mass hard to feel but does not change the algorithm.",
+      "His normal creatinine last month is irrelevant to the choice of test in shock.",
+    ],
+    take: "Unstable suspected AAA, not known: bedside ultrasound, then emergency repair.",
+  },
+  {
+    c: "carotid-women", topic: "Carotid disease", page: 185, kind: "exception",
+    stem: "A 69-year-old woman had a 20-minute episode of left arm and face numbness 3 weeks ago that fully resolved. She has hypertension and hyperlipidemia. She now takes aspirin, atorvastatin 80 mg and lisinopril, and her BP is 126/78 mm Hg. Carotid duplex and CT angiography both show 60% stenosis of the right internal carotid artery and 20% on the left. MRI shows no infarct. She is independent, plays golf and has no major comorbidities; her estimated perioperative stroke and death risk is low. She has read that surgery prevents strokes and asks to be booked for an operation.\nLDL: 64 mg/dL. HbA1c: 5.6%.",
+    options: ["Continue intensive medical therapy", "Right carotid endarterectomy", "Left carotid endarterectomy", "Right carotid stenting", "Add warfarin to aspirin"],
+    why: [
+      "Endarterectomy would be recommended at 70-99% symptomatic stenosis, and at 50-69% mainly for select men with low surgical risk.",
+      "The left side is asymptomatic at 20% and would never be operated on.",
+      "Stenting shares the indications of endarterectomy and would not be preferred here.",
+      "Anticoagulation would be used for a cardioembolic source such as AF, not carotid atherosclerosis.",
+    ],
+    near: 1,
+    closest: "Her TIA is on the right side and she is a low-risk surgical candidate, so endarterectomy seems logical. But for symptomatic 50-69% stenosis, CEA benefits only select patients: men likely benefit, while women likely benefit from intensive medical therapy only.",
+    steps: [
+      "Left-sided sensory symptoms localize the TIA to the right hemisphere, matching the 60% right ICA stenosis.",
+      "Symptomatic stenosis of 50-69% is the intermediate band.",
+      "In this band CEA is recommended for select patients, mainly men with low perioperative risk.",
+      "Women in this band likely benefit from intensive medical therapy alone, which she already has.",
+    ],
+    reason: "For symptomatic carotid stenosis: under 50%, no CEA benefit; 50-69%, CEA in select patients (men likely benefit, women likely benefit from intensive medical therapy only); 70-99%, CEA recommended.",
+    clue: "Symptomatic 60% stenosis in a woman on optimal medical therapy.",
+    noise: [
+      "Her low surgical risk and active lifestyle are real but do not overcome the lack of benefit in women at this degree of stenosis.",
+      "Her request for surgery should be addressed by explaining the evidence.",
+    ],
+    take: "Symptomatic 50-69% carotid stenosis in a woman: intensive medical therapy.",
+  },
+  {
+    c: "carotid-no-benefit", topic: "Carotid disease", page: 186, kind: "prognosis",
+    stem: "A 78-year-old man was admitted 10 days ago with a left middle cerebral artery stroke. He now has dense right hemiplegia, global aphasia and needs help with all activities of daily living. He also has metastatic prostate cancer on hormonal therapy, with bone metastases diagnosed a year ago. Carotid CT angiography shows complete (100%) occlusion of the left internal carotid artery and 45% stenosis on the right. His family has heard that carotid surgery prevents strokes and asks whether an operation would help him. He takes aspirin and atorvastatin and his BP is 138/80 mm Hg. He is in sinus rhythm on telemetry and echocardiography showed no cardiac source of embolism. His oncologist estimates his survival at 1-2 years.",
+    options: ["Endarterectomy would not help him", "Left endarterectomy would prevent recurrence", "Right endarterectomy would help", "Left stenting would restore flow", "Bypass to the left carotid would help"],
+    why: [
+      "Endarterectomy would help a symptomatic 70-99% stenosis in a patient with a reasonable deficit and life expectancy, not a complete occlusion.",
+      "The right side is under 50% and asymptomatic, where surgery shows no benefit.",
+      "Stenting would be considered for the same stenosis range as CEA, not a chronic complete occlusion.",
+      "Surgical bypass for carotid occlusion has not been shown to help and is not used here.",
+    ],
+    near: 1,
+    closest: "The left carotid is the culprit for his left MCA stroke, so operating on it seems reasonable. But patients with a disabling deficit, a 100% occlusion or a life expectancy under 5 years are unlikely to benefit from endarterectomy, and he has all three.",
+    steps: [
+      "His stroke is in the left carotid territory and the left ICA is completely occluded.",
+      "A completely occluded artery cannot be opened by endarterectomy.",
+      "His deficit is disabling and metastatic cancer limits life expectancy to under 5 years.",
+      "The right side is under 50% and asymptomatic, so there is no benefit there either.",
+    ],
+    reason: "Carotid endarterectomy is considered for symptomatic patients with 70-99% stenosis to reduce future stroke risk. Patients with disabling deficits, 100% occlusion of the carotid artery or a life expectancy under 5 years are unlikely to benefit.",
+    clue: "Disabling stroke, complete occlusion and metastatic cancer.",
+    noise: [
+      "The 45% right stenosis invites an operation on the other side, but it is asymptomatic and below threshold.",
+      "His BP and statin are already appropriate.",
+    ],
+    take: "No CEA benefit with disabling stroke, 100% occlusion or life expectancy under 5 years.",
+  },
+  {
+    c: "carotid-pencil", topic: "Carotid dissection", page: 186, kind: "diagnosis",
+    stem: "A 5-year-old boy tripped while running with a pencil in his mouth 6 hours ago. He cried, had a small amount of bleeding from the back of his throat and seemed fine afterward, so his parents did not seek care. Over the last 2 hours he has become weak on his right side and is not speaking properly. He is alert. There is a small laceration of the left posterior pharyngeal wall. He has right facial droop, right arm weakness and expressive aphasia. Temperature is 37.1 C (98.8 F). He has no history of seizures and had no seizure today.\nGlucose: 96 mg/dL.\nNoncontrast CT of the head: no hemorrhage, early loss of gray-white differentiation in the left frontal region.",
+    options: ["Internal carotid artery dissection", "Retropharyngeal abscess", "Todd paralysis after an unwitnessed seizure", "Bacterial meningitis", "Conversion disorder"],
+    why: [
+      "A retropharyngeal abscess would be likely days later with fever, neck stiffness and drooling, not a focal deficit at 6 hours.",
+      "Todd paralysis follows a seizure and resolves over hours; CT here shows early infarction.",
+      "Meningitis would cause fever and meningism, not a focal deficit without fever.",
+      "Conversion disorder would be diagnosed only after organic causes are excluded, and CT shows an infarct.",
+    ],
+    near: 1,
+    closest: "A posterior pharyngeal wound from a pencil makes a deep neck infection a natural thought, and it is a real later complication. But a gradual hemiplegia and aphasia within hours, with early infarct on CT, is ischemic: the internal carotid artery has been torn and dissected or thrombosed. CT or MR angiography confirms it.",
+    steps: [
+      "A fall with an object in the mouth can injure the internal carotid artery behind the pharynx.",
+      "Intimal tearing leads to dissection and thrombus formation.",
+      "The result is a gradual-onset hemiplegia and aphasia hours later.",
+      "CT shows early infarction; CT or MR angiography confirms the arterial injury.",
+    ],
+    reason: "Penetrating or blunt posterior pharyngeal trauma, such as a fall with a toothbrush or pencil in the mouth, can tear the intima of the internal carotid artery, causing dissection with gradual-onset hemiplegia, aphasia and neck pain. Diagnosis is by CT or MR angiography.",
+    clue: "Hemiparesis and aphasia hours after a fall with a pencil in the mouth.",
+    noise: [
+      "The small pharyngeal bleed that stopped is the clue to the mechanism, not a sign of infection.",
+      "The lucid interval of several hours is typical of dissection with evolving thrombosis.",
+    ],
+    take: "Fall with an object in the mouth then hemiparesis: internal carotid dissection.",
+  },
+];

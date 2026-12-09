@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Cardiology · Murmurs & Valves (notes pp. 203-216).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "avr-with-cabg", topic: "Aortic stenosis", page: 209, kind: "exception",
+    stem: "A 71-year-old man is admitted with an NSTEMI. Angiography shows severe left main and three-vessel disease, and the cardiac surgeon accepts him for coronary artery bypass grafting next week. Before the event he walked 2 miles a day without chest pain, dyspnea or lightheadedness, and he has never fainted. On examination there is a grade 3/6 late-peaking crescendo-decrescendo murmur at the right upper sternal border radiating to the carotids. Echocardiography shows a calcified trileaflet aortic valve.\nAortic jet velocity: 4.3 m/sec. Mean gradient: 46 mm Hg. Valve area: 0.8 cm2.\nLV ejection fraction: 58%.\nThe surgical resident says the valve should be left alone because he has no valve symptoms, and he can be followed with yearly echocardiograms.",
+    options: ["Replace the aortic valve during the CABG", "Leave the valve; repeat echo in 1 year", "Balloon aortic valvuloplasty first", "Transcatheter valve replacement in 5 years", "Treat the valve with a beta blocker"],
+    why: [
+      "Watchful waiting would fit asymptomatic severe AS with a normal EF when no other cardiac surgery is planned.",
+      "Balloon valvuloplasty is used only in young patients with noncalcified valves, or as a bridge.",
+      "Delaying would mean a second, riskier operation later, when the valve could be replaced now.",
+      "Beta blockers would be avoided in severe AS because they can worsen heart failure by lowering contractility.",
+    ],
+    near: 1,
+    closest: "Asymptomatic severe AS with a normal EF is usually watched. But undergoing other cardiac surgery such as CABG is itself an indication for valve replacement in severe AS, because the chest is already open and the valve will only progress.",
+    steps: [
+      "Velocity of at least 4.0 m/sec and mean gradient of at least 40 mm Hg confirm severe AS.",
+      "He has no AS symptoms and his EF is above 50%.",
+      "He is undergoing CABG, which is a separate indication for valve replacement.",
+      "The valve is therefore replaced at the same operation.",
+    ],
+    reason: "Severe AS is defined by an aortic jet velocity of 4.0 m/sec or more or a mean gradient of 40 mm Hg or more. Valve replacement is indicated for severe AS with any of: onset of symptoms, LV ejection fraction below 50%, or undergoing other cardiac surgery such as CABG.",
+    clue: "Severe AS by echo in a patient already going for CABG.",
+    noise: [
+      "His good exercise tolerance before the MI tempts you toward watchful waiting.",
+      "The valve area is not required to define severe AS once velocity and gradient meet criteria.",
+    ],
+    take: "Severe AS + CABG planned: replace the valve at the same operation, even without valve symptoms.",
+  },
+  {
+    c: "as-before-stress-test", topic: "Aortic stenosis", page: 210, kind: "sequence",
+    stem: "A 78-year-old woman reports 3 months of chest heaviness when she climbs the stairs to her apartment, relieved by rest within a few minutes. Once last month she felt lightheaded and had to sit on the stairs. She has hypertension and hyperlipidemia. Her primary care physician has ordered an exercise treadmill ECG for next week to look for coronary disease. BP is 132/80 mm Hg and pulse 72/min. Carotid upstrokes are weak and delayed. There is a grade 3/6 late-peaking systolic murmur at the right second intercostal space, and S2 is soft and single.\nResting ECG: sinus rhythm with left ventricular hypertrophy by voltage.\nTroponin: undetectable.\nLDL: 142 mg/dL.",
+    options: ["Echocardiography first", "Proceed with the treadmill ECG", "Coronary CT angiography", "Start metoprolol and repeat ECG", "Dobutamine stress test"],
+    why: [
+      "A treadmill test would be appropriate for exertional angina from CAD once severe AS is excluded, but it is contraindicated in severe AS.",
+      "CT angiography would help assess coronaries only after the valve has been evaluated.",
+      "A beta blocker would treat angina from CAD, but it can worsen heart failure in severe AS.",
+      "A pharmacologic stress test is still a stress test and would wait until the valve is assessed.",
+    ],
+    near: 1,
+    closest: "Exertional chest pain in an older woman with risk factors suggests CAD, and a treadmill test seems natural. But her weak delayed carotids, late-peaking murmur and soft single S2 point to severe AS, where exercise testing is contraindicated. In older patients with angina, AS is ruled out first with echocardiography.",
+    steps: [
+      "Angina and near-syncope on exertion are classic symptoms of severe AS.",
+      "Pulsus parvus et tardus, a late-peaking murmur and a soft single S2 suggest severity.",
+      "Exercise testing is contraindicated in severe AS.",
+      "Echocardiography is therefore done first.",
+    ],
+    reason: "In older patients with angina, AS should be ruled out with echocardiography before assuming CAD. A treadmill test is contraindicated in severe AS. Signs of severe AS include diminished and delayed carotid pulses, a late-peaking murmur and a soft single S2.",
+    clue: "Exertional angina with weak delayed carotids and a soft single S2, booked for a treadmill test.",
+    noise: [
+      "Her high LDL and hypertension make CAD likely too, but they do not change what is done first.",
+      "LVH on ECG fits either long-standing hypertension or AS.",
+    ],
+    take: "Older patient with angina and AS signs: echo first; treadmill is contraindicated in severe AS.",
+  },
+  {
+    c: "bicuspid-valvuloplasty", topic: "Aortic stenosis", page: 210, kind: "next-step",
+    stem: "A 24-year-old woman comes for advice because she and her husband plan to start a family next year. She was told in childhood that she had a heart murmur but has never been followed. She is a keen runner and has no chest pain, syncope or dyspnea. On examination there is an ejection click followed by a harsh systolic murmur at the right second intercostal space radiating to the carotids. There is no diastolic murmur.\nEchocardiography: bicuspid aortic valve with no significant calcification; no aortic regurgitation; peak gradient 62 mm Hg; LV ejection fraction 64%; aortic root normal.\nShe asks whether anything needs to be done before she becomes pregnant, because she has read that pregnancy increases cardiac output.",
+    options: ["Balloon aortic valvuloplasty", "Mechanical aortic valve replacement", "Observe through pregnancy", "Start a beta blocker", "Endocarditis prophylaxis only"],
+    why: [
+      "A mechanical valve would require warfarin, which is teratogenic, and is not needed when valvuloplasty is suitable.",
+      "Observation would suit a lower gradient, but pregnancy increases cardiac output and stresses a stenotic valve.",
+      "A beta blocker would only slow the heart rate; it does not relieve fixed valvular obstruction.",
+      "Prophylaxis is reserved for prosthetic valves, prior endocarditis and some congenital lesions, and does not treat stenosis.",
+    ],
+    near: 3,
+    closest: "She has no symptoms, so watching seems safe. But balloon valvuloplasty is indicated even in asymptomatic young adults who plan pregnancy or competitive sport, when the peak gradient exceeds 50 mm Hg and there is no significant calcification or regurgitation. She meets every criterion.",
+    steps: [
+      "Bicuspid aortic valve is the commonest cause of AS in young patients.",
+      "She plans pregnancy, which raises cardiac output across the valve.",
+      "Peak gradient is above 50 mm Hg, without calcification or regurgitation.",
+      "Balloon valvuloplasty is indicated before pregnancy.",
+    ],
+    reason: "Balloon valvuloplasty is indicated in symptomatic young adults, and in asymptomatic ones who plan to become pregnant or play competitive sports, when there is aortic stenosis, no significant valve calcification or aortic regurgitation, and a peak gradient above 50 mm Hg.",
+    clue: "Young woman with a noncalcified bicuspid valve, peak gradient 62 mm Hg, planning pregnancy.",
+    noise: [
+      "Her lack of symptoms seems to argue for observation.",
+      "Her running is a further reason to intervene, not a reassurance.",
+    ],
+    take: "Young, noncalcified AS with gradient >50 mm Hg planning pregnancy or sport: balloon valvuloplasty.",
+  },
+  {
+    c: "mech-avr-af-inr", topic: "Prosthetic valves", page: 205, kind: "prevention",
+    stem: "A 63-year-old man had a mechanical bileaflet aortic valve replacement 4 years ago for a bicuspid valve. He has taken warfarin since with a goal INR of 2.0-3.0 and aspirin 81 mg daily. Over the past month he has noticed an irregular heartbeat. He has no history of stroke, and his last echocardiogram showed a normally functioning prosthesis. There is a crisp mechanical closing click. ECG shows atrial fibrillation with a ventricular rate of 82/min.\nINR: 2.3.\nEchocardiography: well-seated prosthesis, normal gradients, LV ejection fraction 55%, left atrium mildly dilated.\nHe asks whether he can switch from warfarin to apixaban now that he has AF, because a friend with AF takes it.",
+    options: ["Continue warfarin; raise the goal INR to 2.5-3.5", "Switch to apixaban", "Keep the goal INR at 2.0-3.0", "Stop aspirin and keep the INR at 2.0", "Add clopidogrel to aspirin instead of raising the INR"],
+    why: [
+      "A DOAC would be used for AF without a mechanical valve, but DOACs are contraindicated with mechanical valves.",
+      "A goal of 2.0-3.0 is only appropriate for a mechanical aortic valve without risk factors.",
+      "Lowering the target would increase his thrombotic risk now that he has AF.",
+      "Dual antiplatelet therapy does not replace adequate anticoagulation for a mechanical valve.",
+    ],
+    near: 2,
+    closest: "His INR target has been 2.0-3.0, which is correct for a mechanical aortic valve alone. But atrial fibrillation is a risk factor that raises the target to 2.5-3.5, as it would for a mitral prosthesis.",
+    steps: [
+      "Mechanical valves need warfarin; DOACs are contraindicated.",
+      "A mechanical aortic valve with no risk factors has a goal INR of 2.0-3.0.",
+      "AF, LV dysfunction, prior thromboembolism or a hypercoagulable state are risk factors.",
+      "With a risk factor the goal becomes 2.5-3.5.",
+    ],
+    reason: "For a mechanical aortic valve without risk factors the goal INR is 2.0-3.0. For a mitral valve, an older-generation aortic valve or an aortic valve with at least one risk factor (atrial fibrillation, LV systolic dysfunction, prior thromboembolism or a hypercoagulable state), the goal is 2.5-3.5.",
+    clue: "Mechanical aortic valve with new atrial fibrillation.",
+    noise: [
+      "The question about apixaban distracts from the real change, which is the INR target.",
+      "Normal prosthesis function does not remove the added risk from AF.",
+    ],
+    take: "Mechanical AVR + AF (or other risk factor): warfarin with INR 2.5-3.5, never a DOAC.",
+  },
+  {
+    c: "as-beta-blocker-hf", topic: "Aortic stenosis", page: 209, kind: "complication",
+    stem: "A 76-year-old woman with known moderate-to-severe aortic stenosis is followed in clinic. Six weeks ago, at another clinic, she was started on atenolol 50 mg daily for palpitations and blood pressure. Since then she has had progressive exertional dyspnea, two-pillow orthopnea and ankle swelling. She has no chest pain and has not fainted. BP is 112/68 mm Hg and pulse 54/min. JVP is 9 cm. There are bibasilar crackles and a late-peaking systolic murmur at the right upper sternal border. Her weight is up 3 kg.\nECG: sinus bradycardia, LVH.\nEchocardiography today: aortic valve area 0.9 cm2, mean gradient 42 mm Hg; LV ejection fraction 44% (58% six months ago).\nBNP: 860 pg/mL.",
+    options: ["Atenolol has worsened heart failure in severe AS", "Natural progression of AS unrelated to drugs", "Atenolol-induced bronchospasm", "New dilated cardiomyopathy", "Hypothyroidism"],
+    why: [
+      "Disease progression would be likely if nothing had changed, but the decline began with atenolol.",
+      "Bronchospasm would cause wheeze, not crackles, edema and a falling EF.",
+      "A cardiomyopathy would be considered only if the valve were not severely stenotic.",
+      "Hypothyroidism could cause bradycardia, but it does not explain the timing with the new drug.",
+    ],
+    near: 1,
+    closest: "AS does progress, and her valve now meets severe criteria. But the clear trigger is atenolol: beta blockers reduce contractility in a ventricle already pushing against a fixed obstruction, lowering ejection fraction and precipitating heart failure.",
+    steps: [
+      "She has severe AS by area and gradient.",
+      "Heart failure began after atenolol was started.",
+      "Beta blockade lowers contractility and heart rate against a fixed outflow obstruction.",
+      "Her EF has fallen and she is in heart failure; she now also needs valve replacement.",
+    ],
+    reason: "Atenolol, a cardioselective beta blocker, may exacerbate symptoms of heart failure in patients with aortic stenosis by reducing ejection fraction. Aortic valve replacement is indicated for severe AS causing symptoms or LV systolic dysfunction.",
+    clue: "Heart failure and a fall in EF within weeks of starting atenolol in severe AS.",
+    noise: [
+      "Her palpitations were the reason for the drug but are not part of the current problem.",
+      "The bradycardia is from atenolol, not a sign of thyroid disease.",
+    ],
+    take: "Beta blockers can precipitate heart failure in severe AS by lowering EF.",
+  },
+  {
+    c: "as-severity-exam", topic: "Aortic stenosis", page: 210, kind: "interpretation",
+    stem: "A 74-year-old man is seen before a hernia repair. He reports mild fatigue but denies chest pain or syncope. Two examiners disagree about his murmur. The first notes a grade 2/6 systolic murmur at the right upper sternal border and calls it mild. The second notes that the murmur peaks late in systole, that the carotid upstroke is weak and delayed, and that S2 is soft and does not split on inspiration. The point of maximal impulse is sustained but not displaced. BP is 118/78 mm Hg. The murmur becomes softer when he stands up from squatting.\nECG: sinus rhythm with LVH and repolarization changes.\nThe team asks which examination finding best indicates severe disease before echocardiography is done.",
+    options: ["Late-peaking murmur with delayed carotid upstroke", "Loudness of the murmur (grade 2/6 at the right upper sternal border)", "Murmur softer on standing", "Radiation to the carotids", "A sustained apical impulse alone"],
+    why: [
+      "Loudness would be misleading because a failing ventricle can make severe AS quieter.",
+      "Softening on standing shows reduced preload, which fits AS, but it does not indicate severity.",
+      "Radiation to the carotids typically occurs at any severity.",
+      "A sustained impulse shows LVH, which is only indirect evidence of severity.",
+    ],
+    near: 1,
+    closest: "A grade 2/6 murmur sounds mild. But murmur intensity does not track severity in AS and can fall as the ventricle fails. Pulsus parvus et tardus, a late-peaking murmur and a soft single S2 are the findings that suggest severe stenosis.",
+    steps: [
+      "Severe AS delays and weakens the carotid upstroke.",
+      "The murmur peaks later as the gradient takes longer to develop.",
+      "The aortic component of S2 becomes soft, leaving a single S2.",
+      "These findings, not murmur loudness, indicate severity.",
+    ],
+    reason: "Examination findings suggesting severe aortic stenosis include diminished and delayed carotid pulses (pulsus parvus et tardus), a late-peaking crescendo-decrescendo systolic murmur and a soft, single S2 during inspiration. Decreased preload lowers the intensity of the AS murmur.",
+    clue: "Late-peaking murmur, weak delayed carotids and a soft single S2.",
+    noise: [
+      "The two examiners' disagreement about grade is a red herring.",
+      "The murmur softening on standing fits AS rather than HCM, which would get louder.",
+    ],
+    take: "AS severity on exam: late peak, pulsus parvus et tardus, soft single S2; not loudness.",
+  },
+];

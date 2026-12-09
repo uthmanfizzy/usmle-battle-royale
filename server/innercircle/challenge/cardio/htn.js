@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Cardiology · Hypertension & Lipids (notes pp. 164-177).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "isolated-systolic-elderly", topic: "Hypertension treatment", page: 167, kind: "next-step",
+    stem: "An 81-year-old woman comes for follow-up after three office readings over 6 weeks of 168/74, 172/70 and 166/72 mm Hg; home readings average 164/72 mm Hg. She lives alone, walks to the shops daily and has mild osteoarthritis treated with acetaminophen. She has no headaches, chest pain or palpitations and has never been treated for blood pressure. She is worried because her neighbor had a stroke. Pulse is 72/min and regular. There is no diastolic murmur, the pulse is not collapsing and there is no tremor. Fundi show arteriolar narrowing only. She has no orthostatic drop.\nCreatinine: 0.9 mg/dL. Potassium: 4.4 mEq/L. TSH: 2.1 mU/L.\nECG: sinus rhythm, voltage criteria for LVH.",
+    options: ["Start a thiazide or a dihydropyridine CCB", "Reassure: high systolic BP is normal at her age", "Echocardiography to look for aortic regurgitation", "Plasma metanephrines", "Start clonidine at bedtime"],
+    why: [
+      "Reassurance would be wrong because isolated systolic hypertension carries real cardiovascular risk at any age.",
+      "Echo would be appropriate if a diastolic murmur or wide, collapsing pulse suggested aortic regurgitation.",
+      "Metanephrines are for paroxysmal symptoms such as headache, sweating and palpitations.",
+      "Clonidine is reserved for resistant hypertension and causes sedation and rebound hypertension in older adults.",
+    ],
+    near: 1,
+    closest: "Many patients and some clinicians assume a high systolic reading is simply part of aging. It does reflect age-related arterial stiffening, but isolated systolic hypertension increases cardiovascular morbidity and mortality and is managed the same way as primary hypertension, with first-line drugs such as a thiazide or CCB.",
+    steps: [
+      "Repeated office and home readings confirm hypertension, systolic only.",
+      "No diastolic murmur, collapsing pulse or thyrotoxic signs, and TSH is normal, so AR and hyperthyroidism are unlikely causes.",
+      "In the elderly, isolated systolic hypertension reflects increased stiffness of the arterial wall.",
+      "It is treated like primary hypertension with a first-line agent; LVH shows end-organ effect already.",
+    ],
+    reason: "Isolated systolic hypertension in older adults results from stiffening of the arterial wall and is associated with increased cardiovascular morbidity and mortality. It should be managed in the same way as primary hypertension; aortic regurgitation and hyperthyroidism are the other causes to exclude.",
+    clue: "Persistent systolic-only hypertension in an older woman with normal TSH and no AR signs.",
+    noise: [
+      "Her neighbor's stroke is emotional context and does not change the evidence for treatment.",
+      "Arteriolar narrowing on fundoscopy is a chronic change, not a hypertensive emergency.",
+    ],
+    take: "Isolated systolic HTN in the elderly (arterial stiffness): treat like primary hypertension.",
+  },
+  {
+    c: "tg-moderate", topic: "Lipids", page: 177, kind: "priority",
+    stem: "A 52-year-old man is referred after routine labs. He had an inferior MI 2 years ago treated with a stent and takes aspirin, metoprolol and atorvastatin 80 mg. He has type 2 diabetes with an HbA1c of 7.0% on metformin. He drinks 4-5 beers on most evenings and says it helps him unwind after shift work. He has never had abdominal pain or pancreatitis. He has no family history of lipid disorders. His last triglyceride level, 3 years ago, was 240 mg/dL, before his drinking increased with a change to night shifts. BMI is 31. There are no xanthomas and the abdomen is soft and nontender.\nFasting lipids: LDL 68 mg/dL, HDL 34 mg/dL, triglycerides 760 mg/dL.\nLipase: normal. ALT: 52 U/L (mild rise).",
+    options: ["Stop alcohol entirely", "Start fenofibrate and keep drinking moderately", "Switch atorvastatin to rosuvastatin", "Start insulin infusion", "Add ezetimibe"],
+    why: [
+      "A fibrate would be considered at this level, but continuing to drink leaves the main driver untreated.",
+      "Switching statins would be pointless because his LDL is already at goal.",
+      "An insulin infusion is used for triglyceride-induced pancreatitis, which he does not have.",
+      "Ezetimibe is for LDL above goal, not triglycerides.",
+    ],
+    near: 1,
+    closest: "A fibrate is reasonable at 500-999 mg/dL in some patients, and many reach for a drug first. But alcohol is the obvious, reversible cause here, and at triglyceride levels of 500 mg/dL or more the specific measure in every patient is to abstain from alcohol; omega-3 fatty acids or fibrates are added depending on ASCVD risk.",
+    steps: [
+      "Triglycerides of 760 mg/dL fall in the 500-999 mg/dL band.",
+      "The first step is to look for secondary causes: heavy alcohol use, obesity and diabetes are present.",
+      "At this level abstinence from alcohol is the key specific measure, with general measures (weight loss, glycemic control).",
+      "Omega-3 fatty acids or a fibrate are then chosen by ASCVD risk; his statin continues because of his MI.",
+    ],
+    reason: "Hypertriglyceridemia is first evaluated for secondary causes. For 500-999 mg/dL, the specific measures are complete alcohol abstinence and omega-3 fatty acids or fibrates depending on ASCVD risk, alongside weight loss, glycemic control and statins based on ASCVD risk.",
+    clue: "Triglycerides of 760 mg/dL in a man drinking 4-5 beers nightly.",
+    noise: [
+      "His LDL of 68 mg/dL is already at goal, so his statin need not change.",
+      "The mild ALT rise fits alcohol and fatty liver and is not a reason to stop the statin.",
+    ],
+    take: "TG 500-999: stop alcohol entirely; add omega-3 or fibrate by ASCVD risk.",
+  },
+  {
+    c: "statin-after-rhabdo", topic: "Lipids", page: 176, kind: "exception",
+    stem: "A 64-year-old man with a prior CABG was admitted 3 months ago with rhabdomyolysis (CK 48,000 U/L) and acute kidney injury while taking simvastatin 40 mg with amiodarone. He recovered fully and his creatinine is back to 1.0 mg/dL. He has stopped amiodarone after an ablation for atrial flutter. He feels well, has no muscle pain or weakness and exercises 3 times a week. He has read that some people restart statins safely and would prefer that to new medicines. His cardiologist is keen to restart cholesterol-lowering therapy because his LDL is now 148 mg/dL. He asks whether he can try a different statin at a low dose.\nCK today: 140 U/L. TSH: normal.",
+    options: ["Use a nonstatin LDL-lowering drug", "Restart a low-dose statin", "Restart simvastatin now that amiodarone is stopped", "Rosuvastatin every other day", "No lipid therapy is needed"],
+    why: [
+      "A low-dose or different statin is appropriate after mild myalgia, not after statin rhabdomyolysis.",
+      "Re-exposure to the same statin would be the highest-risk choice after rhabdomyolysis.",
+      "Intermittent dosing is used for statin myalgia, not after rhabdomyolysis.",
+      "Lipid therapy is still needed because he has established ASCVD with a high LDL.",
+    ],
+    near: 1,
+    closest: "Most statin muscle problems are mild and a different statin, often at moderate intensity, is well tolerated, so a rechallenge is the usual answer. The exception is rhabdomyolysis: patients who develop it should discontinue statins entirely, and LDL is lowered with nonstatin therapy.",
+    steps: [
+      "He has established ASCVD (prior CABG) and an LDL of 148 mg/dL, so lowering LDL matters.",
+      "His previous reaction was rhabdomyolysis with kidney injury, not mild myalgia.",
+      "After statin-induced rhabdomyolysis, statins are stopped entirely even if a drug interaction contributed.",
+      "A nonstatin agent such as ezetimibe is used to lower LDL.",
+    ],
+    reason: "Rhabdomyolysis is a rare result of severe statin myopathy, and patients who develop it should discontinue statin use entirely. Milder muscle toxicity, by contrast, usually allows a different statin to be tried.",
+    clue: "Prior statin rhabdomyolysis with AKI.",
+    noise: [
+      "Stopping amiodarone removes the interaction but does not make another statin exposure safe.",
+      "His normal CK today shows recovery, not tolerance of statins.",
+    ],
+    take: "Statin rhabdomyolysis: stop statins permanently; use nonstatin LDL lowering.",
+  },
+  {
+    c: "chol-emboli-sediment", topic: "Cholesterol embolism", page: 175, kind: "diagnosis",
+    stem: "A 76-year-old man with hypertension, type 2 diabetes and hyperlipidemia had a coronary angiogram with stenting 4 weeks ago through the femoral artery. He now has fatigue, poor appetite and painful dusky spots on two toes of the left foot. His creatinine was 1.2 mg/dL before the procedure, 1.3 mg/dL at 48 hours and is now 2.6 mg/dL. He has been on aspirin, clopidogrel, lisinopril and atorvastatin. Temperature is 37.2 C (99 F). Pedal pulses are strong. There is lacy purple mottling over both knees.\nUrinalysis: 2+ protein, blood positive, a few RBCs and granular casts, no red cell casts.\nCBC: eosinophils 11%. Complement C3: low.",
+    options: ["Cholesterol crystal embolism", "Contrast-induced nephropathy", "Drug-induced interstitial nephritis", "Postinfectious glomerulonephritis", "Lisinopril-related prerenal injury"],
+    why: [
+      "Contrast nephropathy would appear within 1-3 days and was excluded by the normal 48-hour creatinine.",
+      "Interstitial nephritis would be likely with a new drug, rash and fever, but not with blue toes and livedo.",
+      "Postinfectious GN follows an infection and typically shows red cell casts with edema and hypertension.",
+      "Prerenal injury from an ACE inhibitor would be expected early after starting it and without skin findings.",
+    ],
+    near: 2,
+    closest: "Eosinophilia and eosinophiluria tempt a diagnosis of drug-induced interstitial nephritis, and he is taking several drugs. But he has had them for a long time, and the combination of livedo reticularis, blue toes with strong pulses, low complement and a subacute creatinine rise weeks after an arterial procedure points to atheroembolism. Proteinuria, blood and granular casts on urinalysis can occur with cholesterol emboli.",
+    steps: [
+      "The kidney injury began weeks after the procedure, not within days, so it is not contrast nephropathy.",
+      "Livedo reticularis and blue toes with preserved pulses mean small-vessel occlusion, not large-artery disease.",
+      "Eosinophilia and hypocomplementemia support atheroembolism.",
+      "A urinalysis with protein, blood and granular casts does not exclude it; biopsy would show needle-shaped clefts.",
+    ],
+    reason: "Cholesterol crystal embolism follows cardiac catheterization or vascular procedures in patients with atherosclerosis. It causes livedo, blue toes and ulcers, subacute kidney injury, eosinophilia and low complement. Urinalysis is usually bland but an active sediment with proteinuria, blood and granular casts has been described.",
+    clue: "Blue toes with strong pulses, livedo, eosinophilia and low C3 weeks after catheterization.",
+    noise: [
+      "The 2+ protein and granular casts can occur with cholesterol emboli and should not redirect toward a glomerulonephritis.",
+      "Taking several drugs is a distractor because none were new.",
+    ],
+    take: "Subacute AKI + livedo + eosinophilia weeks after cath: cholesterol emboli, even with an active sediment.",
+  },
+  {
+    c: "htn-hyperpara", topic: "Secondary hypertension", page: 166, kind: "interpretation",
+    stem: "A 54-year-old woman has hypertension that was diagnosed 2 years ago and is now 152/94 mm Hg on amlodipine 10 mg. Her primary care physician wants to add hydrochlorothiazide. She has had two calcium-containing kidney stones in the past 18 months and complains of constipation, low mood and vague abdominal pain. She takes no calcium, vitamin D or other supplements and has never had a fracture. She has no headaches, sweating spells or daytime sleepiness. There is no thyroid enlargement, no cushingoid habitus and no abdominal bruit.\nCalcium: 11.2 mg/dL. Phosphate: 2.3 mg/dL. Creatinine: 0.9 mg/dL.\nPotassium: 4.2 mEq/L. Bicarbonate: 25 mEq/L.\nPTH: 98 pg/mL (normal 10-65).",
+    options: ["Primary hyperparathyroidism", "Primary hyperaldosteronism", "Pheochromocytoma", "Renovascular hypertension", "Thiazide-induced hypercalcemia"],
+    why: [
+      "Hyperaldosteronism would be suspected with hypokalemia and metabolic alkalosis.",
+      "Pheochromocytoma typically causes paroxysmal hypertension with headache, sweating and palpitations.",
+      "Renovascular disease would be likely with an abdominal bruit or a creatinine rise on an ACE inhibitor.",
+      "Thiazide hypercalcemia would only be considered after a thiazide is started, and she has not taken one.",
+    ],
+    near: 4,
+    closest: "Thiazides do raise calcium, and it is a common cause of mild hypercalcemia in hypertensive patients. But she has never taken a thiazide, and a high calcium with a high PTH, low phosphate and recurrent stones is primary hyperparathyroidism. Starting a thiazide now would worsen the hypercalcemia.",
+    steps: [
+      "Hypertension with hypercalcemia, kidney stones, abdominal pain and mood change suggests hyperparathyroidism.",
+      "A high PTH with high calcium and low phosphate confirms primary hyperparathyroidism.",
+      "Normal potassium and bicarbonate make aldosteronism unlikely.",
+      "She has not taken a thiazide, so drug-induced hypercalcemia does not explain it.",
+    ],
+    reason: "Hyperparathyroidism is a cause of secondary hypertension and should be suspected in patients with hypertension plus hypercalcemia, kidney stones, abdominal pain or neuropsychiatric symptoms.",
+    clue: "Hypercalcemia with high PTH and recurrent stones in a hypertensive patient.",
+    noise: [
+      "The planned hydrochlorothiazide is the trap: it would raise her calcium further.",
+      "Amlodipine is unrelated to her calcium or stones.",
+    ],
+    take: "HTN + hypercalcemia + stones + high PTH: primary hyperparathyroidism.",
+  },
+  {
+    c: "htn-lifestyle-smoking", topic: "Hypertension treatment", page: 167, kind: "prevention",
+    stem: "A 47-year-old man has stage 1 hypertension averaging 136/86 mm Hg on home monitoring. His 10-year ASCVD risk is 8%. He smokes 15 cigarettes a day, drinks 1 beer on weekends and already follows the DASH diet closely after his wife's heart attack. He sits at a desk all day and his BMI is 34 (weight 108 kg). He wants to avoid tablets and asks which single change will lower his blood pressure the most. He says he is willing to quit smoking but believes that will fix his blood pressure. His fasting glucose, lipids, creatinine and urinalysis are normal, and an ECG shows no LVH. His physical examination is otherwise unremarkable apart from central obesity.",
+    options: ["Lose about 10-15 kg of weight", "Stop smoking", "Cut out the weekend beer", "Take a daily multivitamin", "Drink green tea"],
+    why: [
+      "Smoking cessation is recommended to reduce overall cardiovascular risk but has not been shown to significantly lower blood pressure.",
+      "One beer a week is already within the recommended limit, so cutting it would change little.",
+      "Vitamins would only help if he had a deficiency; they have no proven blood pressure benefit.",
+      "Green tea has no meaningful effect and is not a recommended intervention.",
+    ],
+    near: 1,
+    closest: "Quitting smoking is the most important step for his overall cardiovascular risk and should be strongly encouraged. But it has not been shown to significantly reduce blood pressure. Since he already follows the DASH diet, weight loss is the change that will lower his BP most, about 6 mm Hg per 10 kg lost.",
+    steps: [
+      "Stage 1 hypertension without diabetes, CKD, ASCVD or 10-year risk over 10% is treated with lifestyle changes.",
+      "He already follows the DASH diet, the largest single lifestyle effect.",
+      "His BMI of 34 means weight loss offers the next largest drop (about 5-8 mm Hg).",
+      "Smoking cessation is still essential for overall risk, even though it does not lower BP much.",
+    ],
+    reason: "Weight loss reduces systolic BP by about 6 mm Hg per 10 kg lost (5-8 mm Hg), aerobic exercise by about 5 mm Hg and alcohol limitation by about 5 mm Hg. Smoking cessation is a distractor for BP lowering but is recommended to reduce cardiovascular complications.",
+    clue: "Obese man already on the DASH diet asking what lowers BP the most.",
+    noise: [
+      "His wife's heart attack explains why he already follows the DASH diet.",
+      "His belief that quitting smoking will fix his BP is a misconception to correct, not the answer.",
+    ],
+    take: "Smoking cessation lowers CV risk but not BP; weight loss lowers BP about 6 mm Hg per 10 kg.",
+  },
+];

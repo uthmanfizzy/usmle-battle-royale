@@ -113,6 +113,20 @@ const SYSTEMS = [
       ['Ear', path.join(__dirname, 'clinical/neuro/ear')],
     ],
   },
+  {
+    id: 'cardio', name: 'Cardiology', icon: '🫀', pages: [163, 275],
+    sections: [
+      ['Hypertension & Lipids', path.join(__dirname, 'clinical/cardio/htn')],
+      ['Endocarditis & Rheumatic Fever', path.join(__dirname, 'clinical/cardio/endocarditis')],
+      ['Aorta & Carotids', path.join(__dirname, 'clinical/cardio/aorta')],
+      ['Coronary Disease', path.join(__dirname, 'clinical/cardio/coronary')],
+      ['Murmurs & Valves', path.join(__dirname, 'clinical/cardio/valves')],
+      ['Arrhythmias & Arrest', path.join(__dirname, 'clinical/cardio/arrhythmia')],
+      ['Heart Failure & Pericardium', path.join(__dirname, 'clinical/cardio/heartfailure')],
+      ['Vascular, Shock & Drugs', path.join(__dirname, 'clinical/cardio/vascular')],
+      ['Pediatric, Surgery & Trauma', path.join(__dirname, 'clinical/cardio/peds_surgery')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });
