@@ -1,10 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { getToken, authFetch } from '../auth';
-import { getTrackedFriend, onTrackedFriendChange, trackFriend } from '../studyTracker';
+import { getTrackedFriend, onTrackedFriendChange, trackFriend, getSince, advanceSince, sinceValue, getTrackerView, setTrackerView } from '../studyTracker';
+import { SERVER_URL } from '../serverUrl';
 import { ANSWERED_EVENT, QUESTION_LENGTHS, setLiveShare } from '../liveQuestions';
 import './StudyTrackerBox.css';
 
 const POLL_MS = 5000;
+const PRESENCE_MS = 15000;
+
+/** "5m" / "2h 10m" */
+const span = (ms) => {
+  const m = Math.floor(ms / 60000);
+  if (!Number.isFinite(m) || m < 1) return 'just now';
+  return m < 60 ? `${m}m` : m < 60 * 24 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 1440)}d`;
+};
+const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+/** The friend's presence line: online, what they're on, or when last seen. */
+function presenceOf(p) {
+  if (!p) return null;
+  if (p.inMatch) return { kind: 'match', text: 'In a match', sub: p.gameMode ? String(p.gameMode).replace(/_/g, ' ') : null };
+  if (p.online && p.studying?.label) {
+    const what = [p.studying.label, p.studying.detail].filter(Boolean).join(' · ');
+    const since = p.studying.since ? span(Date.now() - new Date(p.studying.since).getTime()) : null;
+    return { kind: 'studying', text: 'Online · studying', sub: since && since !== 'just now' ? `${what} · ${since}` : what };
+  }
+  if (p.online) return { kind: 'online', text: 'Online', sub: 'Not studying right now' };
+  const seen = p.lastSeen ? new Date(p.lastSeen).getTime() : 0;
+  return { kind: 'offline', text: 'Offline', sub: seen ? `Last seen ${span(Date.now() - seen)}${span(Date.now() - seen) === 'just now' ? '' : ' ago'}` : null };
+}
 
 // Where the box sits once dragged ({ x, y } = its top-left, in px). Saved in
 // this browser; null = the default top-right corner.
@@ -56,6 +80,9 @@ export default function StudyTrackerBox() {
   const [data, setData] = useState(null);   // { available, share, me, them, themShares, meKinds, themKinds }
   const [mini, setMini] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState(getTrackerView);     // 'start' | 'today'
+  const [since, setSince] = useState(() => (friend ? getSince(friend.id) : null));
+  const [presence, setPresence] = useState(null);
   const lastServerMe = useRef(0);
   const boxRef = useRef(null);
   const [pos, setPos] = useState(loadPos);
@@ -121,6 +148,17 @@ export default function StudyTrackerBox() {
       const f = j.friends?.[friend.id];
       const serverMe = j.me || 0;
       lastServerMe.current = serverMe;
+      // Running totals since the tracker opened (server counts only).
+      if (j.share) {
+        const mk = j.meKinds || null;
+        const tk = f?.kinds || null;
+        setSince(advanceSince(friend.id, {
+          me: serverMe,
+          them: f ? (f.today || 0) : null,
+          me_quick: mk ? mk.quick || 0 : null, me_medium: mk ? mk.medium || 0 : null, me_long: mk ? mk.long || 0 : null,
+          them_quick: tk ? tk.quick || 0 : null, them_medium: tk ? tk.medium || 0 : null, them_long: tk ? tk.long || 0 : null,
+        }));
+      }
       // Your own answers show at once (see the event below); the server
       // can lag a second behind, so never step backwards on the same day.
       setData(d => ({
@@ -136,9 +174,33 @@ export default function StudyTrackerBox() {
     } catch { /* keep last */ }
   };
 
+  // Is the friend online, and what are they on? (Friends get the detail.)
+  useEffect(() => {
+    if (!friend) { setPresence(null); return undefined; }
+    setPresence(null);
+    let gone = false;
+    const poll = async () => {
+      const token = getToken();
+      if (!token || document.hidden) return;
+      try {
+        const res = await fetch(`${SERVER_URL}/api/users/online-status`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ userIds: [friend.id] }),
+        });
+        const j = await res.json();
+        if (!gone && res.ok) setPresence(j?.[friend.id] || null);
+      } catch { /* keep last */ }
+    };
+    poll();
+    const t = setInterval(poll, PRESENCE_MS);
+    return () => { gone = true; clearInterval(t); };
+  }, [friend?.id]);
+
   useEffect(() => {
     if (!friend) { setData(null); return undefined; }
     setData(null);
+    setSince(getSince(friend.id));
     load.current();
     const t = setInterval(() => { if (!document.hidden) load.current(); }, POLL_MS);
     return () => clearInterval(t);
@@ -165,11 +227,19 @@ export default function StudyTrackerBox() {
     setBusy(false);
   };
 
-  const me = data?.me ?? 0;
-  const them = data?.them ?? 0;
+  // Today's numbers, or the running totals since the tracker opened.
+  const fromStart = view === 'start';
+  const pick = (k, todayVal) => (fromStart ? sinceValue(since, k, todayVal) : todayVal);
+  const me = pick('me', data?.me ?? 0);
+  const them = pick('them', data?.them ?? 0);
+  const meKinds = data?.meKinds ? Object.fromEntries(QUESTION_LENGTHS.map(k => [k, pick(`me_${k}`, data.meKinds[k] || 0)])) : null;
+  const themKinds = data?.themKinds ? Object.fromEntries(QUESTION_LENGTHS.map(k => [k, pick(`them_${k}`, data.themKinds[k] || 0)])) : null;
   const ready = data && data.available && data.share && data.themShares;
   const total = Math.max(1, me + them);
   const lead = me === them ? 'Neck and neck' : me > them ? `You're ${me - them} ahead` : `${friend.username} is ${them - me} ahead`;
+  const when = fromStart ? (since?.startedAt ? `since ${clock(since.startedAt)}` : 'since the start') : 'today';
+  const pres = presenceOf(presence);
+  const chooseView = (v) => { setView(v); setTrackerView(v); };
 
   return (
     <aside ref={boxRef} className={`stb${mini ? ' is-mini' : ''}${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`}
@@ -182,6 +252,23 @@ export default function StudyTrackerBox() {
           <button type="button" onClick={() => trackFriend(null)} aria-label="Close study tracker" title="Close">✕</button>
         </span>
       </div>
+
+      {pres && (
+        <p className={`stb-pres is-${pres.kind}`} title={pres.sub || undefined}>
+          <i className="stb-dot" aria-hidden="true" />
+          <span className="stb-pres-t">{pres.text}</span>
+          {pres.sub && !mini && <span className="stb-pres-s">{pres.sub}</span>}
+        </p>
+      )}
+
+      {data && data.available && data.share && !mini && (
+        <div className="stb-view" role="group" aria-label="Compare from">
+          <button type="button" className={fromStart ? 'is-on' : ''} aria-pressed={fromStart} onClick={() => chooseView('start')}
+            title={since?.startedAt ? `Counted from when you opened the tracker (${clock(since.startedAt)})` : 'Counted from when you opened the tracker'}>Since start</button>
+          <button type="button" className={!fromStart ? 'is-on' : ''} aria-pressed={!fromStart} onClick={() => chooseView('today')}
+            title="Counted from midnight">Today</button>
+        </div>
+      )}
 
       {!data ? (
         <p className="stb-note">Loading…</p>
@@ -210,18 +297,18 @@ export default function StudyTrackerBox() {
               <div className="stb-bar" aria-hidden="true">
                 <i className="stb-bar-me" style={{ width: `${(me / total) * 100}%` }} />
               </div>
-              <p className="stb-lead">{lead} today</p>
-              {data.meKinds && (
-                <table className="stb-kinds" aria-label="Questions today by length">
+              <p className="stb-lead">{lead} {when}</p>
+              {meKinds && (
+                <table className="stb-kinds" aria-label={`Questions ${when} by length`}>
                   <tbody>
                     {LENGTH_ROWS.map(r => {
-                      const a = data.meKinds?.[r.id] || 0;
-                      const b = data.themKinds?.[r.id] || 0;
+                      const a = meKinds?.[r.id] || 0;
+                      const b = themKinds?.[r.id] || 0;
                       return (
                         <tr key={r.id} title={r.hint}>
                           <td className={`stb-k-n is-me${a > b ? ' is-up' : ''}`}>{a}</td>
                           <th scope="row"><span aria-hidden="true">{r.icon}</span> {r.label}</th>
-                          <td className={`stb-k-n${b > a ? ' is-up' : ''}`}>{data.themKinds ? b : '—'}</td>
+                          <td className={`stb-k-n${b > a ? ' is-up' : ''}`}>{themKinds ? b : '—'}</td>
                         </tr>
                       );
                     })}

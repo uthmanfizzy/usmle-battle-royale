@@ -68,3 +68,18 @@
 .stb.is-placed { right: auto; }
 @media (max-width: 760px) { .stb.is-placed { right: auto; } }
 .stb-head .stb-btns button { cursor: pointer; }
+
+/* The friend's presence: online / studying what / last seen. */
+.stb-pres { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin: 0 0 7px; font-size: 12px; line-height: 1.35; }
+.stb-dot { flex: none; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: #6f7aa8; }
+.stb-pres.is-online .stb-dot, .stb-pres.is-studying .stb-dot { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18); }
+.stb-pres.is-match .stb-dot { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); }
+.stb-pres-t { font-weight: 700; color: #dfe5ff; }
+.stb-pres.is-offline .stb-pres-t { color: #9aa3c7; }
+.stb-pres-s { flex-basis: 100%; padding-left: 14px; color: #b8c0e0; overflow-wrap: anywhere; }
+
+/* Since start | Today */
+.stb-view { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 0 0 8px; padding: 3px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); }
+.stb-view button { padding: 4px 6px; border: 0; border-radius: 6px; cursor: pointer; background: transparent; color: #a9b3d9; font-size: 11.5px; font-weight: 700; }
+.stb-view button:hover { color: #fff; }
+.stb-view button.is-on { background: linear-gradient(90deg, #5b7cff, #a04dff); color: #fff; }
