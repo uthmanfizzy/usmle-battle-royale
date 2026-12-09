@@ -40,10 +40,18 @@ const upload = multer({
   },
 });
 
-module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAuth, optionalAuth, isMissingTable }) {
+module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAuth, optionalAuth, isMissingTable, isMissingColumn }) {
   const db = () => getSupabase();
   const missing = (err) => isMissingTable(err, 'anki_decks') || isMissingTable(err, 'anki_cards') || isMissingTable(err, 'anki_card_states');
   const MIGRATION_MSG = 'The Anki tables are missing. Run anki-decks-migration.sql in the Supabase SQL editor.';
+  // Personal decks (anki-my-cards-migration.sql adds anki_decks.owner_id).
+  // Until it runs, every query falls back to the shared-decks-only behaviour.
+  const noOwnerCol = (err) => {
+    if (!err) return false;
+    const msg = `${err.message || ''} ${err.details || ''}`.toLowerCase();
+    return msg.includes('owner_id') && (msg.includes('does not exist') || msg.includes('could not find') || err.code === '42703' || err.code === 'PGRST204');
+  };
+  const OWNER_MSG = 'Run anki-my-cards-migration.sql in Supabase to turn on your own flashcards.';
 
   async function fetchAll(build) {
     const out = [];
@@ -79,14 +87,22 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
     if (!db()) return res.json({ decks: [] });
     const step = STEPS.includes(req.query.step) ? req.query.step : null;
     try {
-      let q = db().from('anki_decks')
-        .select('id, name, description, step, icon, color, card_count, subdecks, sort_order, updated_at')
-        .eq('published', true)
-        .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: true });
-      if (step && step !== 'both') q = q.in('step', [step, 'both']);
-      const { data: decks, error } = await q;
+      const build = (withOwner) => {
+        let q = db().from('anki_decks')
+          .select(`id, name, description, step, icon, color, card_count, subdecks, sort_order, updated_at${withOwner ? ', owner_id' : ''}`)
+          .eq('published', true)
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: true });
+        if (step && step !== 'both') q = q.in('step', [step, 'both']);
+        if (withOwner) q = req.userId ? q.or(`owner_id.is.null,owner_id.eq.${req.userId}`) : q.is('owner_id', null);
+        return q;
+      };
+      let { data: decks, error } = await build(true);
+      if (error && noOwnerCol(error)) ({ data: decks, error } = await build(false));
       if (error) throw error;
+      // Your own deck first, marked so the page can label it.
+      decks = (decks || []).map(({ owner_id, ...d }) => ({ ...d, mine: !!owner_id && owner_id === req.userId }))
+        .sort((a, b) => Number(b.mine) - Number(a.mine));
       const states = await userStates(req.userId, (decks || []).map(d => d.id), 'deck_id, rating, due_at, interval_days');
       const byDeck = new Map();
       for (const s of states) {
@@ -122,9 +138,10 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
       return res.status(401).json({ error: 'Sign in to study by rating.' });
     }
     try {
-      const { data: deck, error: dErr } = await db().from('anki_decks').select('id, name, published').eq('id', deckId).maybeSingle();
+      let { data: deck, error: dErr } = await db().from('anki_decks').select('id, name, published, owner_id').eq('id', deckId).maybeSingle();
+      if (dErr && noOwnerCol(dErr)) ({ data: deck, error: dErr } = await db().from('anki_decks').select('id, name, published').eq('id', deckId).maybeSingle());
       if (dErr) throw dErr;
-      if (!deck || !deck.published) return res.status(404).json({ error: 'Deck not found.' });
+      if (!deck || !deck.published || (deck.owner_id && deck.owner_id !== req.userId)) return res.status(404).json({ error: 'Deck not found.' });
 
       let index = await fetchAll(() => db().from('anki_cards').select('id, position, subdeck').eq('deck_id', deckId).order('position', { ascending: true }));
       if (subdeck) index = index.filter(c => c.subdeck === subdeck || (c.subdeck || '').startsWith(subdeck + '::'));
@@ -198,13 +215,127 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
     }
   });
 
+  // ── My cards: flashcards a student makes mid-game (FlashcardBox.jsx) ────
+  // One personal deck per user (owner_id), studied like any other deck.
+
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const toHtml = (t) => esc(t.trim()).replace(/\r?\n/g, '<br>');
+  const MAX_SIDE = 4000;
+
+  async function myDeck(userId, create) {
+    const { data, error } = await db().from('anki_decks').select('id, card_count').eq('owner_id', userId).maybeSingle();
+    if (error) throw error;
+    if (data || !create) return data;
+    const { data: made, error: mErr } = await db().from('anki_decks').insert({
+      name: 'My cards', description: 'Flashcards you made while studying.', step: 'both',
+      icon: '✍️', color: '#22c58b', published: true, sort_order: -1, owner_id: userId,
+    }).select('id, card_count').single();
+    if (!mErr) return made;
+    // Two saves at once: the other one made it (unique index on owner_id).
+    const again = await db().from('anki_decks').select('id, card_count').eq('owner_id', userId).maybeSingle();
+    if (again.data) return again.data;
+    throw mErr;
+  }
+
+  async function recountMyDeck(deckId) {
+    const { count, error } = await db().from('anki_cards').select('id', { count: 'exact', head: true }).eq('deck_id', deckId);
+    if (error) throw error;
+    await db().from('anki_decks').update({ card_count: count || 0, updated_at: new Date().toISOString() }).eq('id', deckId);
+    return count || 0;
+  }
+
+  function myFail(res, err, what) {
+    if (noOwnerCol(err)) return res.status(503).json({ error: OWNER_MSG, reason: 'missing_column' });
+    if (missing(err)) return res.status(503).json({ error: MIGRATION_MSG, reason: 'missing_table' });
+    console.warn(`[anki my-cards ${what}] failed —`, err.message);
+    return res.status(500).json({ error: 'Something went wrong. Try again.' });
+  }
+
+  /** GET /api/anki/my-cards → { deck: { id, card_count, stats } | null, recent: [...] } */
+  app.get('/api/anki/my-cards', requireAuth, async (req, res) => {
+    if (!db()) return res.status(503).json({ error: 'Database not configured.' });
+    try {
+      const deck = await myDeck(req.userId, false);
+      if (!deck) return res.json({ deck: null, recent: [] });
+      const [states, recent] = await Promise.all([
+        userStates(req.userId, [deck.id], 'deck_id, rating, due_at, interval_days'),
+        db().from('anki_cards').select('id, front_html, back_html, created_at').eq('deck_id', deck.id)
+          .order('created_at', { ascending: false }).limit(20),
+      ]);
+      if (recent.error) throw recent.error;
+      res.json({ deck: { ...deck, stats: statsFor(deck, states) }, recent: recent.data || [] });
+    } catch (err) { myFail(res, err, 'list'); }
+  });
+
+  /** POST /api/anki/my-cards { front, back, source? } */
+  app.post('/api/anki/my-cards', requireAuth, async (req, res) => {
+    if (!db()) return res.status(503).json({ error: 'Database not configured.' });
+    const front = typeof req.body?.front === 'string' ? req.body.front : '';
+    const back = typeof req.body?.back === 'string' ? req.body.back : '';
+    if (!front.trim()) return res.status(400).json({ error: 'The front of the card is empty.' });
+    if (front.length > MAX_SIDE || back.length > MAX_SIDE) return res.status(400).json({ error: 'That card is too long.' });
+    const source = typeof req.body?.source === 'string' ? req.body.source.replace(/[^\w/-]/g, '').slice(0, 60) : '';
+    try {
+      const deck = await myDeck(req.userId, true);
+      const { data: card, error } = await db().from('anki_cards').insert({
+        deck_id: deck.id,
+        note_id: Date.now() * 1000 + crypto.randomInt(1000),
+        ord: 0,
+        front_html: toHtml(front),
+        back_html: back.trim() ? toHtml(back) : '',
+        tags: source ? ['made-in-game', `from:${source}`] : ['made-in-game'],
+        position: (deck.card_count || 0),
+      }).select('id, front_html, back_html, created_at').single();
+      if (error) throw error;
+      const count = await recountMyDeck(deck.id);
+      res.json({ ok: true, card, deckId: deck.id, count });
+    } catch (err) { myFail(res, err, 'add'); }
+  });
+
+  /** PUT /api/anki/my-cards/:id { front, back } — fix a card you made. */
+  app.put('/api/anki/my-cards/:id', requireAuth, async (req, res) => {
+    if (!db()) return res.status(503).json({ error: 'Database not configured.' });
+    const front = typeof req.body?.front === 'string' ? req.body.front : '';
+    const back = typeof req.body?.back === 'string' ? req.body.back : '';
+    if (!front.trim()) return res.status(400).json({ error: 'The front of the card is empty.' });
+    if (front.length > MAX_SIDE || back.length > MAX_SIDE) return res.status(400).json({ error: 'That card is too long.' });
+    try {
+      const deck = await myDeck(req.userId, false);
+      if (!deck) return res.status(404).json({ error: 'Card not found.' });
+      const { data, error } = await db().from('anki_cards')
+        .update({ front_html: toHtml(front), back_html: back.trim() ? toHtml(back) : '' })
+        .eq('id', req.params.id).eq('deck_id', deck.id).select('id, front_html, back_html, created_at').maybeSingle();
+      if (error) throw error;
+      if (!data) return res.status(404).json({ error: 'Card not found.' });
+      res.json({ ok: true, card: data });
+    } catch (err) { myFail(res, err, 'edit'); }
+  });
+
+  /** DELETE /api/anki/my-cards/:id */
+  app.delete('/api/anki/my-cards/:id', requireAuth, async (req, res) => {
+    if (!db()) return res.status(503).json({ error: 'Database not configured.' });
+    try {
+      const deck = await myDeck(req.userId, false);
+      if (!deck) return res.status(404).json({ error: 'Card not found.' });
+      const { error } = await db().from('anki_cards').delete().eq('id', req.params.id).eq('deck_id', deck.id);
+      if (error) throw error;
+      const count = await recountMyDeck(deck.id);
+      res.json({ ok: true, count });
+    } catch (err) { myFail(res, err, 'delete'); }
+  });
+
   // ── Admin ───────────────────────────────────────────────────────────────
 
   app.get('/api/admin/anki/decks', adminAuth, async (_req, res) => {
     if (!db()) return res.json({ decks: [] });
     try {
-      const { data, error } = await db().from('anki_decks').select('*')
-        .order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+      const build = (withOwner) => {
+        const q = db().from('anki_decks').select('*')
+          .order('sort_order', { ascending: true }).order('created_at', { ascending: true });
+        return withOwner ? q.is('owner_id', null) : q;
+      };
+      let { data, error } = await build(true);
+      if (error && noOwnerCol(error)) ({ data, error } = await build(false));
       if (error) throw error;
       res.json({ decks: data || [] });
     } catch (err) {

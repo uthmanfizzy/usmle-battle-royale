@@ -14807,7 +14807,7 @@ app.post('/api/hy-flashcards/session-complete', requireAuth, async (req, res) =>
 
 // ── Anki decks (server/anki): admin .apkg imports, rating-driven review ─────
 require('./anki/routes')(app, {
-  getSupabase: () => supabase, adminAuth, requireAuth, optionalAuth, isMissingTable,
+  getSupabase: () => supabase, adminAuth, requireAuth, optionalAuth, isMissingTable, isMissingColumn,
 });
 
 /**

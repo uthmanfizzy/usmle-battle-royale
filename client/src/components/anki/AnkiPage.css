@@ -312,6 +312,7 @@
 .ak-chip b { color: var(--ak-text); font-variant-numeric: tabular-nums; }
 .ak-chip--due b { color: var(--ak-accent2); }
 .ak-chip--new b { color: var(--ak-accent); }
+.ak-chip--mine { color: #22c58b; border-color: rgba(34, 197, 139, 0.45); font-weight: 700; }
 /* 10 — expand on hover: details slide open. */
 .ak-deck-more {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
