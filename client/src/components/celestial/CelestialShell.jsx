@@ -178,6 +178,7 @@ export function CelestialTopbar({ user, reward, onNews, onFriends }) {
           <div className="cs-menu" role="menu">
             <div className="cs-menu-head">{user?.username || 'Player'}<small>Level {user?.level || 1}</small></div>
             <a role="menuitem" href="/progress">Profile</a>
+            <a role="menuitem" href="/my-gaps">My gaps → ChatGPT</a>
             <a role="menuitem" href="/settings">Settings</a>
             <button role="menuitem" type="button" onClick={logout}>Log out</button>
           </div>

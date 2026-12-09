@@ -33,6 +33,7 @@ const GuidePage         = lazy(() => import('./components/GuidePage'));
 const SettingsPage      = lazy(() => import('./components/SettingsPage'));
 const QuestsPage        = lazy(() => import('./components/QuestsPage'));
 const WeekPlanner       = lazy(() => import('./components/WeekPlanner'));
+const MyGaps            = lazy(() => import('./components/MyGaps'));
 const ChallengesPage    = lazy(() => import('./components/ChallengesPage'));
 const ShopPage          = lazy(() => import('./components/ShopPage'));
 const MedworldAdventure   = lazy(() => import('./components/MedworldAdventure'));
@@ -200,6 +201,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/settings"       element={<RouteErrorBoundary name="SettingsPage"><SettingsPage /></RouteErrorBoundary>} />
                 <Route path="/quests"         element={<RouteErrorBoundary name="QuestsPage"><QuestsPage /></RouteErrorBoundary>} />
                 <Route path="/planner"        element={<RouteErrorBoundary name="WeekPlanner"><WeekPlanner /></RouteErrorBoundary>} />
+                {/* My knowledge gaps → ChatGPT: weak ratings turned into a tutoring message. */}
+                <Route path="/my-gaps"        element={<RouteErrorBoundary name="MyGaps"><MyGaps onExit={() => { if (window.history.length > 1) window.history.back(); else window.location.href = '/'; }} /></RouteErrorBoundary>} />
                 <Route path="/challenges"     element={<RouteErrorBoundary name="ChallengesPage"><ChallengesPage /></RouteErrorBoundary>} />
                 <Route path="/shop"           element={<RouteErrorBoundary name="ShopPage"><ShopPage /></RouteErrorBoundary>} />
                 <Route path="/medworld" element={<RouteErrorBoundary name="MedworldAdventure"><MedworldAdventure /></RouteErrorBoundary>} />

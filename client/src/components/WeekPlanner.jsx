@@ -224,6 +224,7 @@ export default function WeekPlanner() {
             <h1>Week Planner</h1>
           </div>
           <a className="wp-btn" href="/challenges" style={{ textDecoration: 'none' }}>🏆 Challenges</a>
+          <a className="wp-btn" href="/my-gaps" style={{ textDecoration: 'none' }} title="Talk to ChatGPT about the questions you rated as weak">🧠 My gaps → ChatGPT</a>
           <div className="wp-weeknav">
             <button type="button" className="wp-btn" aria-label="Previous week" onClick={() => setWeek(w => addWeeks(w, -1))}>‹</button>
             <span className="wp-weeklabel">{fmtDay(dates[0])} – {fmtDay(dates[6])}{isThisWeek ? <small>This week</small> : null}</span>
