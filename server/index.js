@@ -6332,8 +6332,10 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // inner_circle_ch (Inner Circle Challenge, question_id = icch_<system>-<hash>)
 // needs inner-circle-challenge-ratings-migration.sql.
 // medrx_rapid (MedRx Rapid, question_id = mrr_<item>, eg mrr_ho141) needs
-// medrx-rapid-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid'];
+// medrx-rapid-ratings-migration.sql. hy_diseases_rapid, hy_pathology_rapid and
+// hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
+// hy-rapid-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14841,6 +14843,9 @@ const FA_STUDY_MODES = {
   uw_concise: { perItem: 90 },                   // MW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
   medrx_rapid: { perItem: 30 },                  // MedRx Rapid: the same one-line format
+  hy_diseases_rapid: { perItem: 30 },            // HY Fun Rapid banks: the same one-line format
+  hy_pathology_rapid: { perItem: 30 },
+  hy_pharmacology_rapid: { perItem: 30 },
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to

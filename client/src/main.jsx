@@ -56,6 +56,7 @@ const HyPharmacology    = lazy(() => import('./components/HyPharmacology'));
 const UwConcise         = lazy(() => import('./components/UwConcise'));
 const MwRapid           = lazy(() => import('./components/MwRapid'));
 const MedRxRapid        = lazy(() => import('./components/MedRxRapid'));
+const HyRapid           = lazy(() => import('./components/HyRapid'));
 const ReelsPage         = lazy(() => import('./components/ReelsPage'));
 const PathwayNavigator  = lazy(() => import('./components/PathwayNavigator'));
 const ECGReader         = lazy(() => import('./components/ECGReader'));
@@ -233,6 +234,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 {/* HY Diseases: a hub of subjects; Biochemistry is "Clinic Rounds". */}
                 <Route path="/hy-diseases" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                {/* HY Fun Rapid: one-line versions of the three banks (⚡ Rapid beside each tile). */}
+                <Route path="/hy-diseases-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="diseases" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-pathology-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="patho" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
+                <Route path="/hy-pharmacology-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="pharm" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pathology" element={<RouteErrorBoundary name="HyPathology"><HyPathology onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pharmacology" element={<RouteErrorBoundary name="HyPharmacology"><HyPharmacology onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/uw-concise" element={<MovedTo to="/mw-concise" />} />

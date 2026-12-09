@@ -1,0 +1,74 @@
+/**
+ * HY Fun Rapid: rapid-fire versions of HY Diseases, HY Pathology and HY
+ * Pharmacology, on the Medworld Rapid engine (components/MwRapid.jsx via
+ * components/HyRapid.jsx). Each bank lists its systems; a system with
+ * `soon: true` shows as a locked tile until its items are written.
+ *
+ * Items stand alone: { id, ch, q, a, n[3], k, w{distractor: why} }, with `ch`
+ * one of the system's chapter ids. HY Pathology Heme & Onc uses the full
+ * bank's case ids (ph_*) and ward ids (ph-*). Run `node tools/hy-rapid-check.mjs`.
+ */
+import PATHO_HEME_1 from './patho/heme1.js';
+import PATHO_HEME_2 from './patho/heme2.js';
+import PATHO_HEME_3 from './patho/heme3.js';
+
+// The HY Pathology heme wards (same ids as hyd/patho/heme/index.js).
+const PH_CHAPTERS = [
+  { id: 'ph-smear', name: 'Blood cells & smear', icon: '🔍', tint: '125, 211, 252' },
+  { id: 'ph-micro', name: 'Microcytic anaemias', icon: '🔻', tint: '248, 113, 113' },
+  { id: 'ph-macro', name: 'Macrocytic anaemias', icon: '🔺', tint: '96, 165, 250' },
+  { id: 'ph-marrow', name: 'Marrow & chronic disease', icon: '🦴', tint: '251, 191, 36' },
+  { id: 'ph-intrinsic', name: 'Haemolysis: inside the cell', icon: '🔴', tint: '244, 114, 182' },
+  { id: 'ph-extrinsic', name: 'Haemolysis: outside the cell', icon: '🛡️', tint: '232, 121, 249' },
+  { id: 'ph-porph', name: 'Porphyrias & iron', icon: '🧲', tint: '167, 139, 250' },
+  { id: 'ph-coag', name: 'Clotting factors', icon: '🧵', tint: '251, 146, 60' },
+  { id: 'ph-platelet', name: 'Platelets & microangiopathy', icon: '🩹', tint: '253, 186, 116' },
+  { id: 'ph-thrombo', name: 'Thrombophilia & transfusion', icon: '🩸', tint: '220, 38, 38' },
+  { id: 'ph-lymphoma', name: 'Lymphomas', icon: '🫘', tint: '74, 222, 128' },
+  { id: 'ph-plasma', name: 'Plasma cells', icon: '🧪', tint: '45, 212, 191' },
+  { id: 'ph-leuk', name: 'Leukaemias', icon: '🧫', tint: '253, 224, 71' },
+  { id: 'ph-mpn', name: 'Myeloproliferative & polycythaemia', icon: '📈', tint: '253, 164, 175' },
+  { id: 'ph-other', name: 'MDS, histiocytes & emergencies', icon: '🚨', tint: '148, 163, 184' },
+];
+
+const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
+
+export const HY_RAPID_BANKS = {
+  diseases: [
+    soon('biochem', 'Biochemistry', '🧪'),
+    soon('immuno', 'Immunology', '🛡️'),
+    soon('heme', 'Heme & Onc', '🩸'),
+    soon('repro', 'Reproductive', '🌸'),
+    soon('micro', 'Microbiology', '🦠'),
+  ],
+  patho: [
+    { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS },
+    soon('general', 'General Pathology', '🔬'),
+    soon('biochem', 'Biochemistry', '🧪'),
+    soon('endo', 'Endocrinology', '🦋'),
+  ],
+  pharm: [
+    soon('psych', 'Psychiatry', '🧠'),
+  ],
+};
+
+/** Ready-to-play items of one bank's system, in MwRapid's item shape. */
+export function hyRapidItems(bank, systemId) {
+  const sys = (HY_RAPID_BANKS[bank] || []).find(s => s.id === systemId);
+  if (!sys || sys.soon) return [];
+  return sys.items.map(r => ({
+    id: `hyr_${bank}_${r.id}`,
+    from: r.id,
+    system: sys.id,
+    chapter: r.ch,
+    tag: null,
+    q: r.q,
+    a: r.a,
+    choices: [r.a, ...r.n],
+    why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
+    when: Object.fromEntries(r.n.map(o => [o, null])),
+    k: r.k,
+    x: r.x || '',
+    hy: r.hy || [],
+  }));
+}

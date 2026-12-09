@@ -119,7 +119,9 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
   const shownAt = useRef(Date.now());
   const startedAt = useRef(Date.now());
 
-  const system = SYSTEMS.find(s => s.id === prefs.system) || SYSTEMS[0];
+  // A system with `soon: true` is a locked tile (no items yet); a bank may have none open.
+  const openSystems = SYSTEMS.filter(s => !s.soon);
+  const system = openSystems.find(s => s.id === prefs.system) || openSystems[0] || SYSTEMS[0];
   const items = useMemo(() => itemsFor(system.id), [itemsFor, system.id]);
   const chapterName = useMemo(() => Object.fromEntries(system.chapters.map(c => [c.id, c])), [system]);
 
@@ -263,6 +265,35 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
   const tools = <span className="nb-top-r"><MusicButton /><DisplayMenu prefs={look} update={setLook} simple /></span>;
 
   /* ───────────────────────── setup ───────────────────────── */
+  if (phase === 'setup' && !openSystems.length) {
+    return shell(
+      <div className="mwr-screen">
+        <div className="nb-topline">
+          <button type="button" className="nb-back" onClick={onExit}>← {config.backLabel}</button>
+          {tools}
+        </div>
+        <header className="nb-hero mwr-hero">
+          <span className="nb-hero-badge" aria-hidden="true">{config.badge}</span>
+          <span className="nb-eyebrow">{config.eyebrow}</span>
+          <h1>{config.title} <span className="nb-grad">Rapid</span></h1>
+          <p>{config.tagline}</p>
+        </header>
+        <section className="mwr-card">
+          <h2 className="mwr-h2">Systems</h2>
+          <div className="mwr-systems">
+            {SYSTEMS.map((s, i) => (
+              <div key={s.id} className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': i }}>
+                <span className="mwr-sys-icon" aria-hidden="true">{s.icon}</span>
+                <span className="mwr-sys-name">{s.name}</span>
+                <span className="mwr-sys-sub">🔒 Coming soon</span>
+              </div>
+            ))}
+          </div>
+          <p className="mwr-hint mwr-hint--left">The first rapid set for this bank is being written. Until then, the full version has every question.</p>
+        </section>
+      </div>
+    );
+  }
   if (phase === 'setup') {
     const chapterItems = (id) => items.filter(i => i.chapter === id);
     const pct = (list) => {
@@ -295,6 +326,15 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
           <h2 className="mwr-h2">System</h2>
           <div className="mwr-systems">
             {SYSTEMS.map((s, i) => {
+              if (s.soon) {
+                return (
+                  <div key={s.id} className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': i }}>
+                    <span className="mwr-sys-icon" aria-hidden="true">{s.icon}</span>
+                    <span className="mwr-sys-name">{s.name}</span>
+                    <span className="mwr-sys-sub">🔒 Coming soon</span>
+                  </div>
+                );
+              }
               const p = pct(itemsFor(s.id));   // this system's own questions
               const on = s.id === system.id;
               return (
@@ -307,11 +347,11 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
                 </button>
               );
             })}
-            <div className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': SYSTEMS.length }}>
+            {openSystems.length === SYSTEMS.length && <div className="mwr-sys is-soon" aria-disabled="true" style={{ '--i': SYSTEMS.length }}>
               <span className="mwr-sys-icon" aria-hidden="true">🔒</span>
               <span className="mwr-sys-name">More systems</span>
               <span className="mwr-sys-sub">Coming soon</span>
-            </div>
+            </div>}
           </div>
         </section>
 
