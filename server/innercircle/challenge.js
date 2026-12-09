@@ -108,6 +108,25 @@ const SYSTEMS = [
       sec('Pediatric MSK', 'msk/peds'),
     ],
   },
+  {
+    id: 'neuro', name: 'Neurology', icon: '🧠', pages: [788, 933],
+    sections: [
+      sec('Headache & Intracranial Pressure', 'neuro/headache'),
+      sec('Seizures & Consciousness', 'neuro/seizures'),
+      sec('Movement & Gait', 'neuro/movement'),
+      sec('Stroke & Hemorrhage', 'neuro/stroke'),
+      sec('Spinal Cord & Motor Neuron', 'neuro/spine'),
+      sec('Demyelinating & Neuropathy', 'neuro/demyelinating'),
+      sec('Dementia & Neurodegeneration', 'neuro/dementia'),
+      sec('Tumors & Neurocutaneous', 'neuro/tumors'),
+      sec('CNS Infection', 'neuro/infection'),
+      sec('Trauma & Neurocritical Care', 'neuro/trauma'),
+      sec('Neuro Drugs & Anesthesia', 'neuro/anesthesia'),
+      sec('Pediatric Neurology', 'neuro/pediatric'),
+      sec('Eye', 'neuro/eye'),
+      sec('Ear', 'neuro/ear'),
+    ],
+  },
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

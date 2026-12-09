@@ -94,6 +94,25 @@ const SYSTEMS = [
       ['Pediatric MSK', path.join(__dirname, 'clinical/msk/peds')],
     ],
   },
+  {
+    id: 'neuro', name: 'Neurology', icon: '🧠', pages: [788, 933],
+    sections: [
+      ['Headache & Intracranial Pressure', path.join(__dirname, 'clinical/neuro/headache')],
+      ['Seizures & Consciousness', path.join(__dirname, 'clinical/neuro/seizures')],
+      ['Movement & Gait', path.join(__dirname, 'clinical/neuro/movement')],
+      ['Stroke & Hemorrhage', path.join(__dirname, 'clinical/neuro/stroke')],
+      ['Spinal Cord & Motor Neuron', path.join(__dirname, 'clinical/neuro/spine')],
+      ['Demyelinating & Neuropathy', path.join(__dirname, 'clinical/neuro/demyelinating')],
+      ['Dementia & Neurodegeneration', path.join(__dirname, 'clinical/neuro/dementia')],
+      ['Tumors & Neurocutaneous', path.join(__dirname, 'clinical/neuro/tumors')],
+      ['CNS Infection', path.join(__dirname, 'clinical/neuro/infection')],
+      ['Trauma & Neurocritical Care', path.join(__dirname, 'clinical/neuro/trauma')],
+      ['Neuro Drugs & Anesthesia', path.join(__dirname, 'clinical/neuro/anesthesia')],
+      ['Pediatric Neurology', path.join(__dirname, 'clinical/neuro/pediatric')],
+      ['Eye', path.join(__dirname, 'clinical/neuro/eye')],
+      ['Ear', path.join(__dirname, 'clinical/neuro/ear')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });
