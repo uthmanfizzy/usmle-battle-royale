@@ -138,8 +138,10 @@ const KEY_RE = /^mvg_[A-Za-z0-9_-]{40,}$/;
 
 function gptAuth(getSupabase) {
   return async (req, res, next) => {
+    // The key comes as a Bearer header (Actions) or in the URL (/mcp/<key>):
+    // ChatGPT plugins can not send a typed-in API key to an MCP server.
     const auth = req.headers.authorization || '';
-    const key = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
+    const key = req.params?.key ? String(req.params.key).trim() : auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     if (!KEY_RE.test(key)) return res.status(401).json({ error: 'Missing or malformed Medvale ChatGPT key. Make one on the My gaps page.' });
     const supabase = getSupabase();
     if (!supabase) return res.status(503).json({ error: 'Database unavailable' });
@@ -241,6 +243,62 @@ function openapi(serverUrl) {
   };
 }
 
+// ── MCP server for ChatGPT plugins (Streamable HTTP, JSON responses) ─────
+//
+// POST /mcp/<key> speaks just enough MCP for ChatGPT's "Add custom MCP
+// server" (No authentication): initialize, tools/list, tools/call, ping.
+// One read-only tool. The key in the path is the same mvg_ key as above.
+
+const MCP_INSTRUCTIONS = "You are the student's USMLE tutor. Their study app, Medvale, records how well they knew each question: Knowledge Gap = did not know it; Careless Miss = knew it but slipped; Lucky Guess = right without knowing why; Somewhat Know = shaky. Whenever they ask about their gaps, weak areas, what to study, or to be quizzed, call get_my_knowledge_gaps first (narrow with area, search, days or rating when they are specific) and never invent gaps. Start with the patterns, teach the weakest area first (mechanism, classic presentation, look-alikes), then quiz ONE short question at a time and wait for the answer. Keep it high-yield and short: they often study in bed or by voice.";
+
+const MCP_TOOLS = [{
+  name: 'get_my_knowledge_gaps',
+  title: 'My Medvale knowledge gaps',
+  description: "The student's weak self-ratings from Medvale: their weakest areas and topics, plus the weakest questions with the correct answers. Sorted weakest first, then newest.",
+  inputSchema: {
+    type: 'object',
+    properties: {
+      area: { type: 'string', description: 'Only this organ system / subject / topic / source (case-insensitive substring), e.g. "cardio", "renal", "Inner Circle".' },
+      search: { type: 'string', description: 'Only questions whose text, answer or topic contains this word, e.g. "anemia".' },
+      rating: { type: 'string', description: 'Comma-separated: knowledge_gap, careless_miss, lucky_guess, somewhat_know. Default: all four.' },
+      days: { type: 'integer', description: 'Only ratings from the last N days. Default: all time.' },
+      limit: { type: 'integer', description: 'How many questions to write out (1-150, default 40).' },
+    },
+    additionalProperties: false,
+  },
+  annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
+}];
+
+async function mcpOne(msg, ctx) {
+  const { id, method, params } = msg || {};
+  const ok = (result) => ({ jsonrpc: '2.0', id, result });
+  const fail = (code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
+  if (!msg || msg.jsonrpc !== '2.0' || typeof method !== 'string') return fail(-32600, 'Invalid request');
+  if (id === undefined) return null; // a notification (e.g. notifications/initialized): no reply
+  switch (method) {
+    case 'initialize':
+      return ok({
+        protocolVersion: params?.protocolVersion || '2025-06-18',
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: { name: 'medvale-gaps', title: 'Medvale knowledge gaps', version: '1.0.0' },
+        instructions: MCP_INSTRUCTIONS,
+      });
+    case 'ping': return ok({});
+    case 'tools/list': return ok({ tools: MCP_TOOLS });
+    case 'tools/call': {
+      if (params?.name !== 'get_my_knowledge_gaps') return fail(-32602, `Unknown tool: ${params?.name}`);
+      try {
+        const view = gptView(await collectGaps(ctx.supabase, ctx.userId), params.arguments || {});
+        return ok({ content: [{ type: 'text', text: JSON.stringify(view) }], structuredContent: view, isError: false });
+      } catch (e) {
+        console.warn('[mcp] gaps —', e.message);
+        return ok({ content: [{ type: 'text', text: 'Could not read the gaps right now. Try again in a moment.' }], isError: true });
+      }
+    }
+    default: return fail(-32601, `Method not found: ${method}`);
+  }
+}
+
 module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit }) {
   app.get('/api/gaps/mine', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
     const supabase = getSupabase();
@@ -279,9 +337,23 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit 
   app.get('/api/gpt/gaps', rateLimit(60, 60 * 1000), gptAuth(getSupabase), async (req, res) => {
     res.json(gptView(await collectGaps(getSupabase(), req.userId), req.query));
   });
+  // MCP for ChatGPT plugins: https://<server>/mcp/<key>
+  app.post('/mcp/:key', rateLimit(120, 60 * 1000), gptAuth(getSupabase), async (req, res) => {
+    const ctx = { supabase: getSupabase(), userId: req.userId };
+    const body = req.body;
+    const replies = Array.isArray(body)
+      ? (await Promise.all(body.map(m => mcpOne(m, ctx)))).filter(Boolean)
+      : [await mcpOne(body, ctx)].filter(Boolean);
+    if (!replies.length) return res.status(202).end();
+    res.json(Array.isArray(body) ? replies : replies[0]);
+  });
+  // No server-to-client stream and no sessions: say so plainly.
+  app.get('/mcp/:key', (req, res) => res.status(405).set('Allow', 'POST').json({ error: 'Use POST' }));
+  app.delete('/mcp/:key', (req, res) => res.status(405).set('Allow', 'POST').json({ error: 'Use POST' }));
+
   app.get('/api/gpt/openapi.json', (req, res) => {
     res.json(openapi(`${req.protocol}://${req.get('host')}`));
   });
 };
 
-module.exports._test = { gptView, hashKey, KEY_RE };
+module.exports._test = { gptView, hashKey, KEY_RE, mcpOne };
