@@ -60,3 +60,11 @@
 .stb-k-n { width: 30%; padding: 3px 2px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd27a; opacity: 0.75; }
 .stb-k-n.is-me { color: #7ee2a8; }
 .stb-k-n.is-up { opacity: 1; }
+
+/* Moving it: drag the header; once placed, left/top come from the inline style. */
+.stb-head { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stb.is-dragging .stb-head { cursor: grabbing; }
+.stb.is-dragging { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65); opacity: 0.96; }
+.stb.is-placed { right: auto; }
+@media (max-width: 760px) { .stb.is-placed { right: auto; } }
+.stb-head .stb-btns button { cursor: pointer; }

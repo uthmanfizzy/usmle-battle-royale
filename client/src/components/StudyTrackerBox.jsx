@@ -6,6 +6,26 @@ import './StudyTrackerBox.css';
 
 const POLL_MS = 5000;
 
+// Where the box sits once dragged ({ x, y } = its top-left, in px). Saved in
+// this browser; null = the default top-right corner.
+const POS_KEY = 'mv_study_tracker_pos_v1';
+const MARGIN = 6;
+function loadPos() {
+  try {
+    const p = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? p : null;
+  } catch { return null; }
+}
+/** Keep the whole box on screen. */
+function clampPos(p, el) {
+  const w = el?.offsetWidth || 236;
+  const h = el?.offsetHeight || 120;
+  return {
+    x: Math.round(Math.min(Math.max(MARGIN, p.x), Math.max(MARGIN, window.innerWidth - w - MARGIN))),
+    y: Math.round(Math.min(Math.max(MARGIN, p.y), Math.max(MARGIN, window.innerHeight - h - MARGIN))),
+  };
+}
+
 // Question lengths (see liveQuestions.js), shown under the totals so you can
 // tell 40 one-liners from 40 full vignettes.
 const LENGTH_ROWS = [
@@ -37,6 +57,57 @@ export default function StudyTrackerBox() {
   const [mini, setMini] = useState(false);
   const [busy, setBusy] = useState(false);
   const lastServerMe = useRef(0);
+  const boxRef = useRef(null);
+  const [pos, setPos] = useState(loadPos);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef(null);
+
+  // Drag by the header (mouse, touch or pen). Buttons in the header still click.
+  const onDragStart = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest('button')) return;
+    const box = boxRef.current;
+    if (!box) return;
+    const r = box.getBoundingClientRect();
+    drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top, id: e.pointerId };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* old browser */ }
+    setDragging(true);
+    e.preventDefault();
+  };
+  const onDragMove = (e) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    setPos(clampPos({ x: e.clientX - d.dx, y: e.clientY - d.dy }, boxRef.current));
+  };
+  const onDragEnd = (e) => {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    drag.current = null;
+    setDragging(false);
+    setPos(p => {
+      if (p) { try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch { /* private mode */ } }
+      return p;
+    });
+  };
+  // Double-click the header: back to the default corner.
+  const resetPos = (e) => {
+    if (e.target.closest('button')) return;
+    setPos(null);
+    try { localStorage.removeItem(POS_KEY); } catch { /* private mode */ }
+  };
+
+  // A smaller window (or the box growing) must not push it off screen.
+  useEffect(() => {
+    if (!pos) return undefined;
+    const fit = () => setPos(p => {
+      if (!p) return p;
+      const c = clampPos(p, boxRef.current);
+      return c.x === p.x && c.y === p.y ? p : c;
+    });
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [pos === null, mini, friend?.id, Boolean(data)]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => onTrackedFriendChange(setFriend), []);
 
@@ -101,8 +172,10 @@ export default function StudyTrackerBox() {
   const lead = me === them ? 'Neck and neck' : me > them ? `You're ${me - them} ahead` : `${friend.username} is ${them - me} ahead`;
 
   return (
-    <aside className={`stb${mini ? ' is-mini' : ''}`} aria-label={`Study tracker with ${friend.username}`}>
-      <div className="stb-head">
+    <aside ref={boxRef} className={`stb${mini ? ' is-mini' : ''}${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`}
+      style={pos ? { left: pos.x, top: pos.y } : undefined} aria-label={`Study tracker with ${friend.username}`}>
+      <div className="stb-head" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
+        onDoubleClick={resetPos} title="Drag to move · double-click to put it back">
         <span className="stb-title">📘 Study tracker</span>
         <span className="stb-btns">
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
