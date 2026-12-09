@@ -84,3 +84,20 @@
   .mg-area { grid-template-columns: 1fr auto; }
   .mg-area-bar { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ── Ask ChatGPT from your phone (GptConnect) ── */
+.gc { margin-top: 18px; }
+.gc-lead { margin: 0 0 12px; color: #c9d0f0; font-size: 0.9rem; line-height: 1.5; }
+.gc-status .mg-actions { margin-top: 8px; }
+.gc-key { margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px solid rgba(16, 163, 127, 0.45); background: rgba(16, 163, 127, 0.08); }
+.gc-copyrow { margin: 8px 0; }
+.gc-copyhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; color: #a9bcff; font-size: 0.8rem; font-weight: 700; }
+.gc-mini { padding: 4px 10px !important; font-size: 0.75rem !important; }
+.gc-copyrow input, .gc-copyrow textarea {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid rgba(140, 170, 255, 0.3); background: rgba(8, 12, 30, 0.6); color: #e6ebff;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical;
+}
+.gc-steps ol { margin: 10px 0 0; padding-left: 20px; color: #dfe5ff; font-size: 0.88rem; line-height: 1.55; }
+.gc-steps li { margin-bottom: 8px; }
+.gc-steps a { color: #7ee2c4; }

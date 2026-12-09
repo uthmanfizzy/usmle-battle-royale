@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getToken } from '../auth';
 import { loadGaps, weakAreas, buildPrompt, chatgptLink, WEAK_RATINGS, MODE_NAMES } from '../gaps/gaps';
+import GptConnect from './GptConnect';
 import './MyGaps.css';
 
 /**
@@ -172,6 +173,8 @@ export default function MyGaps({ onExit }) {
             </section>
           </>
         )}
+
+        {signedIn && <GptConnect />}
       </div>
     </div>
   );
