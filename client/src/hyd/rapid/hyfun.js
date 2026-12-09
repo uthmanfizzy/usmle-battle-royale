@@ -8,7 +8,8 @@
  * one of the system's chapter ids. HY Pathology Heme & Onc uses the full
  * bank's case ids (ph_*) and ward ids (ph-*). A system's `notes` map holds
  * the longer explanation per item id: { hy: [full-sentence points],
- * when: { distractor: the scenario where it WOULD be right } }. Run `node tools/hy-rapid-check.mjs`.
+ * when: { distractor: the scenario where it WOULD be right } }; items may
+ * instead carry hy/when inline (HY Pharmacology Heme & Onc). Run `node tools/hy-rapid-check.mjs`.
  */
 import PATHO_HEME_1 from './patho/heme1.js';
 import PATHO_HEME_2 from './patho/heme2.js';
@@ -16,6 +17,8 @@ import PATHO_HEME_3 from './patho/heme3.js';
 import PATHO_HEME_NOTES_1 from './patho/hemeNotes1.js';
 import PATHO_HEME_NOTES_2 from './patho/hemeNotes2.js';
 import PATHO_HEME_NOTES_3 from './patho/hemeNotes3.js';
+import PHARM_HEME_1 from './pharm/heme1.js';
+import PHARM_HEME_2 from './pharm/heme2.js';
 
 // The HY Pathology heme wards (same ids as hyd/patho/heme/index.js).
 const PH_CHAPTERS = [
@@ -36,6 +39,19 @@ const PH_CHAPTERS = [
   { id: 'ph-other', name: 'MDS, histiocytes & emergencies', icon: '🚨', tint: '148, 163, 184' },
 ];
 
+// HY Pharmacology Heme & Onc drug groups (items carry hy/when inline).
+const XH_CHAPTERS = [
+  { id: 'xh-anticoag', name: 'Heparins & warfarin', icon: '💉', tint: '251, 146, 60' },
+  { id: 'xh-doac', name: 'Direct inhibitors & reversal', icon: '🎯', tint: '253, 186, 116' },
+  { id: 'xh-antiplat', name: 'Antiplatelets & thrombolytics', icon: '🩹', tint: '244, 114, 182' },
+  { id: 'xh-antimet', name: 'Antimetabolites', icon: '🧬', tint: '96, 165, 250' },
+  { id: 'xh-abx', name: 'Antitumor antibiotics', icon: '💊', tint: '248, 113, 113' },
+  { id: 'xh-alkyl', name: 'Alkylators & platinum', icon: '⛓️', tint: '167, 139, 250' },
+  { id: 'xh-mitosis', name: 'Microtubule & topoisomerase', icon: '🌀', tint: '45, 212, 191' },
+  { id: 'xh-target', name: 'Hormonal & targeted therapy', icon: '🎗️', tint: '74, 222, 128' },
+  { id: 'xh-support', name: 'Supportive & rescue drugs', icon: '🛟', tint: '253, 224, 71' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_RAPID_BANKS = {
@@ -54,6 +70,7 @@ export const HY_RAPID_BANKS = {
     soon('endo', 'Endocrinology', '🦋'),
   ],
   pharm: [
+    { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PHARM_HEME_1, ...PHARM_HEME_2], chapters: XH_CHAPTERS },
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };
@@ -72,7 +89,7 @@ export function hyRapidItems(bank, systemId) {
     a: r.a,
     choices: [r.a, ...r.n],
     why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
-    when: Object.fromEntries(r.n.map(o => [o, sys.notes?.[r.id]?.when?.[o] || null])),
+    when: Object.fromEntries(r.n.map(o => [o, sys.notes?.[r.id]?.when?.[o] || r.when?.[o] || null])),
     k: r.k,
     x: r.x || '',
     hy: sys.notes?.[r.id]?.hy || r.hy || [],

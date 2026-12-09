@@ -20,8 +20,8 @@ for (const [bank, systems] of Object.entries(HY_RAPID_BANKS)) for (const sys of 
     if (!chapters.has(r.ch)) problems.push(`${sys.id}: ${r.id} has unknown chapter ${r.ch}`);
     if (!Array.isArray(r.n) || r.n.length !== 3) problems.push(`${sys.id} ${r.id}: need 3 distractors`);
     for (const o of r.n || []) if (!r.w?.[o]) problems.push(`${sys.id} ${r.id}: no why-not note for "${o}"`);
-    if (sys.notes) {
-      const note = sys.notes[r.id];
+    if (sys.notes || r.hy || r.when) {
+      const note = sys.notes ? sys.notes[r.id] : { hy: r.hy, when: r.when };
       if (!note || !Array.isArray(note.hy) || note.hy.length < 3) problems.push(`${sys.id} ${r.id}: needs 3+ high-yield points`);
       for (const o of r.n || []) if (!note?.when?.[o]) problems.push(`${sys.id} ${r.id}: no "would be right if" note for "${o}"`);
       for (const o of Object.keys(note?.when || {})) if (!(r.n || []).includes(o)) problems.push(`${sys.id} ${r.id}: note for "${o}", which is not a distractor`);
