@@ -38,13 +38,11 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   }
   async function areFriends(a, b) {
     if (!supabase || !UUID_RE.test(String(a)) || !UUID_RE.test(String(b))) return false;
-    const { data } = await supabase
-      .from('friends')
-      .select('id')
-      .or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`)
-      .eq('status', 'accepted')
-      .limit(1);
-    return Boolean(data && data.length);
+    // Two plain queries: a nested or(and(...)) filter fails on the live DB.
+    const one = (x, y) => supabase.from('friends').select('id').eq('user_id', x).eq('friend_id', y).eq('status', 'accepted').limit(1);
+    const [r1, r2] = await Promise.all([one(a, b), one(b, a)]);
+    if (r1.error || r2.error) console.warn('[social] friendship check failed —', (r1.error || r2.error).message);
+    return Boolean((r1.data && r1.data.length) || (r2.data && r2.data.length));
   }
 
   // ══ Live question counter ═════════════════════════════════════════════════
@@ -224,17 +222,27 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     const other = String(req.params.friendId || '');
     if (!supabase) return res.json({ messages: [] });
     if (!UUID_RE.test(other) || !(await areFriends(me, other))) return res.status(403).json({ error: 'You can only message friends.' });
-    let q = supabase
-      .from('direct_messages')
-      .select('id, sender_id, recipient_id, body, created_at, read_at')
-      .or(`and(sender_id.eq.${me},recipient_id.eq.${other}),and(sender_id.eq.${other},recipient_id.eq.${me})`)
-      .order('created_at', { ascending: false })
-      .limit(100);
+    // One query per direction, merged: a nested or(and(...)) filter fails
+    // on the live database.
     const after = String(req.query.after || '');
-    if (after && !Number.isNaN(Date.parse(after))) q = q.gt('created_at', new Date(after).toISOString());
-    const { data, error } = await q;
+    const since = after && !Number.isNaN(Date.parse(after)) ? new Date(after).toISOString() : null;
+    const side = (from, to) => {
+      let q = supabase
+        .from('direct_messages')
+        .select('id, sender_id, recipient_id, body, created_at, read_at')
+        .eq('sender_id', from)
+        .eq('recipient_id', to)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (since) q = q.gt('created_at', since);
+      return q;
+    };
+    const [mine, theirs] = await Promise.all([side(me, other), side(other, me)]);
+    const error = mine.error || theirs.error;
     if (error) return dmFail(res, error, 'read');
-    const messages = (data || []).reverse();
+    const messages = [...(mine.data || []), ...(theirs.data || [])]
+      .sort((x, y) => (x.created_at < y.created_at ? -1 : x.created_at > y.created_at ? 1 : 0))
+      .slice(-100);
     if (messages.some(m => m.sender_id === other && !m.read_at)) {
       const { error: upErr } = await supabase
         .from('direct_messages')

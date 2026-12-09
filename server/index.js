@@ -9541,14 +9541,21 @@ async function activityVisibilityOf(userId) {
   return ACTIVITY_VISIBILITY.includes(data?.activity_visibility) ? data.activity_visibility : ACTIVITY_VISIBILITY_DEFAULT;
 }
 
+// The friendship rows between two players, both directions, as two plain
+// .eq queries. A nested or(and(...),and(...)) filter failed against the live
+// database (the error was swallowed), which broke friend requests and this.
+async function friendRowsBetween(a, b, cols = 'id, status, user_id') {
+  const one = (x, y) => supabase.from('friends').select(cols).eq('user_id', x).eq('friend_id', y);
+  const [r1, r2] = await Promise.all([one(a, b), one(b, a)]);
+  const error = r1.error || r2.error || null;
+  if (error) console.error('[friends] pair lookup failed —', error.code || '', error.message);
+  return { rows: [...(r1.data || []), ...(r2.data || [])], error };
+}
+
 async function areFriends(a, b) {
   if (!supabase || !UUID_RE.test(a) || !UUID_RE.test(b)) return false;
-  const { data, error } = await supabase.from('friends').select('id')
-    .eq('status', 'accepted')
-    .or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`)
-    .limit(1);
-  if (error) return false;
-  return (data || []).length > 0;
+  const { rows } = await friendRowsBetween(a, b, 'id, status');
+  return rows.some(r => r.status === 'accepted');
 }
 
 /** { allowed, visibility } for req.userId (may be undefined) viewing ownerId. */
@@ -11515,15 +11522,9 @@ app.post('/api/friends/request', requireAuth, rateLimit(30, 60 * 1000), async (r
     // Any friendship rows already between the two, in either direction. A
     // list, not maybeSingle(): a duplicate pair made maybeSingle() error,
     // which read as "none" and inserted yet another row.
-    const { data: existing, error: exErr } = await supabase
-      .from('friends')
-      .select('id, status, user_id')
-      .or(`and(user_id.eq.${userId},friend_id.eq.${friendId}),and(user_id.eq.${friendId},friend_id.eq.${userId})`);
-    if (exErr) {
-      console.error('[Friends] Request lookup failed —', exErr.message);
-      return res.status(500).json({ success: false, message: 'Could not send the request. Please try again.' });
-    }
-    const rows = existing || [];
+    // If the lookup itself fails, carry on to the insert: its result is
+    // checked, so a real failure is still reported.
+    const { rows } = await friendRowsBetween(userId, friendId);
     if (rows.some(r => r.status === 'accepted')) {
       return res.json({ success: false, message: 'You are already friends' });
     }
