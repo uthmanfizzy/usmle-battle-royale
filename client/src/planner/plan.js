@@ -65,6 +65,7 @@ export const PLANNER_MODES = [
   Q('uw_concise', 'MW Concise', '⚡', 90, 'HY Fun & Concise'),
   Q('mw_rapid', 'Medworld Rapid', '🎯', 25, 'HY Fun & Concise'),
   Q('hy_pathology_rapid', 'HY Pathology Rapid', '⚡', 25, 'HY Fun & Concise'),
+  Q('hy_words', 'HY Words', '💬', 20, 'HY Fun & Concise'),
   Q('medrx_rapid', 'MedRx Rapid', '℞', 25, 'Question banks'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));

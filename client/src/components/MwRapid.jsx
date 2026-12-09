@@ -275,7 +275,7 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
         <header className="nb-hero mwr-hero">
           <span className="nb-hero-badge" aria-hidden="true">{config.badge}</span>
           <span className="nb-eyebrow">{config.eyebrow}</span>
-          <h1>{config.title} <span className="nb-grad">Rapid</span></h1>
+          <h1>{config.title} <span className="nb-grad">{config.titleAccent ?? 'Rapid'}</span></h1>
           <p>{config.tagline}</p>
         </header>
         <section className="mwr-card">
@@ -318,7 +318,7 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
         <header className="nb-hero mwr-hero">
           <span className="nb-hero-badge" aria-hidden="true">{config.badge}</span>
           <span className="nb-eyebrow">{config.eyebrow}</span>
-          <h1>{config.title} <span className="nb-grad">Rapid</span></h1>
+          <h1>{config.title} <span className="nb-grad">{config.titleAccent ?? 'Rapid'}</span></h1>
           <p>{config.tagline}</p>
         </header>
 

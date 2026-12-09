@@ -15,7 +15,7 @@ import './ChallengesPage.css';
 // Where to go to work on a challenge ("Play" on its card), by mode.
 const PLAY = {
   inner_circle: '/inner-circle', hy_diseases: '/hy-diseases', hy_pathology: '/hy-pathology', hy_pharmacology: '/hy-pharmacology',
-  hy_bigotry: '/hy-bigotry', hy_risk: '/hy-risk-factors', hy_anatomy: '/hy-anatomy', hy_screening: '/hy-screening', hy_prognosis: '/hy-prognosis', hy_next_step: '/hy-next-step', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', medrx_rapid: '/medrx-rapid', hy_diseases_rapid: '/hy-diseases-rapid', hy_pathology_rapid: '/hy-pathology-rapid', hy_pharmacology_rapid: '/hy-pharmacology-rapid', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
+  hy_bigotry: '/hy-bigotry', hy_risk: '/hy-risk-factors', hy_anatomy: '/hy-anatomy', hy_screening: '/hy-screening', hy_prognosis: '/hy-prognosis', hy_next_step: '/hy-next-step', uw_concise: '/mw-concise', mw_rapid: '/mw-rapid', medrx_rapid: '/medrx-rapid', hy_diseases_rapid: '/hy-diseases-rapid', hy_pathology_rapid: '/hy-pathology-rapid', hy_pharmacology_rapid: '/hy-pharmacology-rapid', hy_words: '/hy-words', fa_hy_qs: '/fa-hy-qs', fa_images: '/fa-images', fa_trivia: '/fa-trivia',
   hy_arrows: '/hy-arrows', amboss_200: '/amboss-200-concepts', amboss_200_concepts_practice: '/amboss-200-concepts',
   amboss_qbank: '/amboss-qbank', amboss_hy_ethics: '/amboss-ethics', kaplan_hy_ethics: '/kaplan-ethics',
   question_bank_practice: '/medworld', medrx_practice: '/medrx', mehlman_rapid_fire_practice: '/mehlman-rapid-fire',

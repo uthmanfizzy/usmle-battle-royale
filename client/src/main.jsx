@@ -58,6 +58,7 @@ const UwConcise         = lazy(() => import('./components/UwConcise'));
 const MwRapid           = lazy(() => import('./components/MwRapid'));
 const MedRxRapid        = lazy(() => import('./components/MedRxRapid'));
 const HyRapid           = lazy(() => import('./components/HyRapid'));
+const HyWords           = lazy(() => import('./components/HyWords'));
 const ReelsPage         = lazy(() => import('./components/ReelsPage'));
 const PathwayNavigator  = lazy(() => import('./components/PathwayNavigator'));
 const ECGReader         = lazy(() => import('./components/ECGReader'));
@@ -238,6 +239,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/hy-diseases" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-diseases/biochem" element={<RouteErrorBoundary name="HyDiseasesBio"><HyDiseasesBio onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 {/* HY Fun Rapid: one-line versions of the three banks (⚡ Rapid beside each tile). */}
+                {/* HY Words: see the word, think the disease (a tile on HY Fun). */}
+                <Route path="/hy-words" element={<RouteErrorBoundary name="HyWords"><HyWords onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-diseases-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="diseases" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pathology-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="patho" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />
                 <Route path="/hy-pharmacology-rapid" element={<RouteErrorBoundary name="HyRapid"><HyRapid bank="pharm" onExit={() => { window.location.href = '/hy-fun'; }} /></RouteErrorBoundary>} />

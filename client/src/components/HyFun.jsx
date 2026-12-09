@@ -45,6 +45,10 @@ const TILES = [
     sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry is open.',
   },
   {
+    id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc is open: 110 words.',
+  },
+  {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
     sub: 'Who walks in with what: ancestry, place and job point to the classic diagnosis. 111 questions — Sarcoid, Tay-Sachs, valley fever and more.',
   },

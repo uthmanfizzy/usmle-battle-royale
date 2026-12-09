@@ -6337,7 +6337,7 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // medrx-rapid-ratings-migration.sql. hy_diseases_rapid, hy_pathology_rapid and
 // hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
 // hy-rapid-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid'];
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14848,6 +14848,7 @@ const FA_STUDY_MODES = {
   hy_diseases_rapid: { perItem: 30 },            // HY Fun Rapid banks: the same one-line format
   hy_pathology_rapid: { perItem: 30 },
   hy_pharmacology_rapid: { perItem: 30 },
+  hy_words: { perItem: 20 },                     // HY Words: one buzzword per card
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to

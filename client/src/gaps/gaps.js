@@ -26,7 +26,7 @@ export const MODE_NAMES = {
   inner_circle: 'Inner Circle Rapid Recall', inner_circle_ca: 'Inner Circle Clinical Application', inner_circle_ch: 'Inner Circle Challenge',
   hy_diseases: 'HY Diseases', hy_pathology: 'HY Pathology', hy_pharmacology: 'HY Pharmacology',
   hy_diseases_rapid: 'HY Diseases Rapid', hy_pathology_rapid: 'HY Pathology Rapid', hy_pharmacology_rapid: 'HY Pharmacology Rapid',
-  hy_bigotry: 'HY Bigotry', hy_risk: 'Risk Factors', hy_anatomy: 'HY Anatomy', hy_screening: 'HY Screening',
+  hy_words: 'HY Words', hy_bigotry: 'HY Bigotry', hy_risk: 'Risk Factors', hy_anatomy: 'HY Anatomy', hy_screening: 'HY Screening',
   hy_prognosis: 'HY Prognosis', hy_next_step: 'Best Next Step',
   fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', nbme_images: 'NBME Images',
   amboss_200: 'Amboss 200 Concepts', amboss_ethics: 'Amboss HY Ethics', kaplan_ethics: 'Kaplan Ethics',
@@ -81,6 +81,14 @@ async function clientBanks(modes) {
         for (const s of systems.filter(x => !x.soon)) {
           for (const it of hyRapidItems(bank, s.id)) add(modeOf[bank], it.id, { q: plain(it.q), a: plain(it.a, 160), topic: null, system: s.name });
         }
+      }
+    }).catch(() => {}));
+  }
+  // HY Words.
+  if (want.has('hy_words')) {
+    jobs.push(import('../hyd/words').then(({ HY_WORDS_SYSTEMS, hyWordsItems }) => {
+      for (const s of HY_WORDS_SYSTEMS.filter(x => !x.soon)) {
+        for (const it of hyWordsItems(s.id)) add('hy_words', it.id, { q: `When I see "${plain(it.q)}", I should think…`, a: plain(it.a, 160), topic: null, system: s.name });
       }
     }).catch(() => {}));
   }

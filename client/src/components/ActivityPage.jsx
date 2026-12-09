@@ -75,6 +75,7 @@ const MODE_META = {
   hy_diseases_rapid:      { icon: '⚡', label: 'HY Diseases Rapid' },
   hy_pathology_rapid:     { icon: '⚡', label: 'HY Pathology Rapid' },
   hy_pharmacology_rapid:  { icon: '⚡', label: 'HY Pharmacology Rapid' },
+  hy_words:               { icon: '💬', label: 'HY Words' },
   hy_blitz:               { icon: '⚡', label: 'HY Blitz'          },
   genetics_roulette:      { icon: '🧬', label: 'Genetics Roulette' },
   drug_match:             { icon: '💊', label: 'Drug Mechanism Match' },
