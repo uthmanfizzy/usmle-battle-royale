@@ -29,10 +29,14 @@ let timer = null;
 export const QUESTION_LENGTHS = ['quick', 'medium', 'long'];
 const LENGTH_OF_MODE = {
   inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick',
-  hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick', hy_words: 'quick',
+  hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
   uw_concise: 'medium', inner_circle_ca: 'medium',
   medworld: 'long', inner_circle_ch: 'long',
 };
+/** Modes whose cards are not questions (buzzword drills): they never reach
+ *  the Study Tracker's question counts. */
+const NOT_QUESTIONS = new Set(['hy_words']);
+export const countsAsQuestion = (mode) => !NOT_QUESTIONS.has(mode);
 /** 'quick' | 'medium' | 'long' | null for a study mode id. */
 export const questionLength = (mode) => LENGTH_OF_MODE[mode] || null;
 let pendingKinds = { quick: 0, medium: 0, long: 0 };

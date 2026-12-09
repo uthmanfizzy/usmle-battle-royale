@@ -10,6 +10,8 @@
  */
 import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
+import MICRO_1 from './micro1.js';
+import MICRO_2 from './micro2.js';
 
 const HEME_CHAPTERS = [
   { id: 'hw-smear', name: 'Smear findings', icon: '🔍', tint: '125, 211, 252' },
@@ -24,16 +26,31 @@ const HEME_CHAPTERS = [
   { id: 'hw-onc', name: 'Tumour markers & paraneoplastic', icon: '🎗️', tint: '167, 139, 250' },
 ];
 
+const MICRO_CHAPTERS = [
+  { id: 'hm-lab', name: 'Lab, stains & culture', icon: '🧫', tint: '125, 211, 252' },
+  { id: 'hm-gpc', name: 'Gram-positive cocci', icon: '🟣', tint: '167, 139, 250' },
+  { id: 'hm-gpr', name: 'Gram-positive rods & mycobacteria', icon: '🦯', tint: '96, 165, 250' },
+  { id: 'hm-gn', name: 'Gram-negatives', icon: '🔴', tint: '248, 113, 113' },
+  { id: 'hm-zoo', name: 'Spirochetes, zoonoses & atypicals', icon: '🐾', tint: '251, 146, 60' },
+  { id: 'hm-fungi', name: 'Fungi', icon: '🍄', tint: '253, 224, 71' },
+  { id: 'hm-para', name: 'Parasites', icon: '🪱', tint: '74, 222, 128' },
+  { id: 'hm-dna', name: 'DNA viruses', icon: '🧬', tint: '45, 212, 191' },
+  { id: 'hm-rna', name: 'RNA viruses', icon: '🦠', tint: '244, 114, 182' },
+  { id: 'hm-hiv', name: 'HIV & opportunists', icon: '🎗️', tint: '220, 38, 38' },
+  { id: 'hm-drug', name: 'Antimicrobial words', icon: '💊', tint: '253, 186, 116' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_WORDS_SYSTEMS = [
   { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...HEME_1, ...HEME_2], chapters: HEME_CHAPTERS },
+  { id: 'micro', name: 'Microbiology', icon: '🦠', items: [...MICRO_1, ...MICRO_2], chapters: MICRO_CHAPTERS },
   soon('cardio', 'Cardiology', '🫀'),
   soon('pulm', 'Pulmonology', '🫁'),
   soon('gi', 'Gastroenterology', '🍽️'),
   soon('renal', 'Renal', '🫘'),
   soon('neuro', 'Neurology', '🧠'),
-  soon('micro', 'Microbiology', '🦠'),
+
 ];
 
 /** Ready-to-play items of one system, in MwRapid's item shape. */

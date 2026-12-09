@@ -46,7 +46,7 @@ const TILES = [
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
-    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc is open: 110 words.',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110) and Microbiology (135) are open.',
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
