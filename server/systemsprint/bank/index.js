@@ -48,6 +48,13 @@ const SOURCES = {
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: [...require('./cyber-neuro-1'), ...require('./cyber-neuro-2')], cyberPrefix: 'NEUX',
   },
+  micro: {
+    // Microbiology (basic and clinical bacteriology, mycology, parasitology, virology, antimicrobials); why-wrong notes are inline.
+    file: [...require('./micro-1'), ...require('./micro-2'), ...require('./micro-3'), ...require('./micro-4'), ...require('./micro-5'), ...require('./micro-6'), ...require('./micro-7'), ...require('./micro-8')],
+    prefix: 'MIC', name: 'Microbiology', icon: '🦠',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: require('./cyber-micro'), cyberPrefix: 'MICX',
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
