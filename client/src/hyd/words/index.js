@@ -16,6 +16,8 @@ import GASTRO_1 from './gastro1.js';
 import GASTRO_2 from './gastro2.js';
 import NEURO_1 from './neuro1.js';
 import NEURO_2 from './neuro2.js';
+import MSK_1 from './msk1.js';
+import MSK_2 from './msk2.js';
 import NEURO_S2_A from './neuroS2a.js';
 import NEURO_S2_B from './neuroS2b.js';
 import NEURO_S2_C from './neuroS2c.js';
@@ -73,6 +75,20 @@ const NEURO_CHAPTERS = [
   { id: 'hn-ear', name: 'Ear', icon: '👂', tint: '74, 222, 128' },
 ];
 
+const MSK_CHAPTERS = [
+  { id: 'hk-arm', name: 'Upper limb nerves & injuries', icon: '💪', tint: '125, 211, 252' },
+  { id: 'hk-leg', name: 'Lower limb, knee & back', icon: '🦵', tint: '96, 165, 250' },
+  { id: 'hk-peds', name: 'Childhood & fractures', icon: '🧸', tint: '251, 146, 60' },
+  { id: 'hk-bone', name: 'Bone disorders & tumours', icon: '🦴', tint: '226, 232, 240' },
+  { id: 'hk-joint', name: 'Arthritis & crystals', icon: '🦿', tint: '248, 113, 113' },
+  { id: 'hk-auto', name: 'Autoimmune & muscle', icon: '🛡️', tint: '167, 139, 250' },
+  { id: 'hk-vasc', name: 'Vasculitis', icon: '🩸', tint: '220, 38, 38' },
+  { id: 'hk-skin', name: 'Skin terms & common rashes', icon: '🧴', tint: '253, 224, 71' },
+  { id: 'hk-blister', name: 'Blisters & drug reactions', icon: '🫧', tint: '244, 114, 182' },
+  { id: 'hk-onc', name: 'Skin infections & tumours', icon: '🎗️', tint: '74, 222, 128' },
+  { id: 'hk-drug', name: 'MSK & skin drugs', icon: '💊', tint: '45, 212, 191' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_WORDS_SYSTEMS = [
@@ -83,6 +99,7 @@ export const HY_WORDS_SYSTEMS = [
   { id: 'gi', name: 'Gastroenterology', icon: '🍽️', items: [...GASTRO_1, ...GASTRO_2], chapters: GASTRO_CHAPTERS },
   soon('renal', 'Renal', '🫘'),
   { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2], chapters: NEURO_CHAPTERS },
+  { id: 'msk', name: 'MSK, Skin & Connective Tissue', icon: '🦴', items: [...MSK_1, ...MSK_2], chapters: MSK_CHAPTERS },
 ];
 
 // Step 2 CK HY Words: the card is the clue, the answer is the NEXT STEP
