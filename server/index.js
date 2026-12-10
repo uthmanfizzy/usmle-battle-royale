@@ -9635,7 +9635,9 @@ app.get('/api/users/:userId/study-time/calendar', optionalAuth, async (req, res)
 
   try {
     const access = await activityAccess(req.userId, req.params.userId);
-    if (!access.allowed) return res.json({ year, month, days: [], hidden: true, visibility: access.visibility });
+    // The calendar itself (seconds per day) is always shown; a private
+    // player's days just don't open their Daily Activity log (locked).
+    const locked = !access.allowed;
     const { data, error } = await supabase
       .from('study_time_daily')
       .select('study_date, seconds')
@@ -9654,6 +9656,7 @@ app.get('/api/users/:userId/study-time/calendar', optionalAuth, async (req, res)
       month,
       days: (data || []).map(r => ({ date: r.study_date, seconds: r.seconds || 0 })),
       visibility: access.visibility,
+      locked,
     });
   } catch (err) {
     console.warn('[/api/users/:userId/study-time/calendar] unavailable —', err.message);

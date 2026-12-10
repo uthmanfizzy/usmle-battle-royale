@@ -4,7 +4,6 @@ import './StudyCalendar.css';
 
 import { SERVER_URL } from '../serverUrl';
 import { authHeaders } from '../auth';
-import { HiddenActivity } from './ActivityPrivacyNote';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -48,7 +47,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
   const [dayMap, setDayMap]     = useState({});                   // 'YYYY-MM-DD' -> seconds
   const [loading, setLoading]   = useState(true);
   const [selected, setSelected] = useState(null);                 // { date, day, seconds }
-  const [hidden, setHidden]     = useState(null);                 // the owner's visibility when we may not see it
+  const [locked, setLocked]     = useState(false);                // days are shown but do not open the private Daily Activity log
 
   useEffect(() => {
     if (!userId) return;
@@ -59,7 +58,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
       .then(r => (r.ok ? r.json() : { days: [] }))
       .then(d => {
         if (cancelled) return;
-        setHidden(d.hidden ? (d.visibility || 'private') : null);
+        setLocked(Boolean(d.locked || d.hidden));
         const map = {};
         for (const row of d.days || []) map[row.date] = row.seconds || 0;
         setDayMap(map);
@@ -92,7 +91,6 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
   for (let i = 0; i < leadBlanks; i++) cells.push(null);
   for (let d = 1; d <= daysInMonth; d++) cells.push(d);
 
-  if (hidden) return <HiddenActivity visibility={hidden} what="study calendar" />;
 
   if (celestial) {
     // Month totals: average and "days studied" count only the days that have
@@ -139,9 +137,9 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
                 disabled={future}
                 onClick={() => {
                   setSelected({ date: dateKey(d), day: d, seconds: secs });
-                  if (secs > 0 && userId) window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
+                  if (secs > 0 && userId && !locked) window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
                 }}
-                title={secs > 0 ? `${formatStudyTime(secs)} studied — open this day's activity` : 'No study time recorded'}
+                title={secs > 0 ? (locked ? `${formatStudyTime(secs)} studied` : `${formatStudyTime(secs)} studied — open this day's activity`) : 'No study time recorded'}
               >
                 <span className="scc-num">{d}</span>
                 {isToday && <span className="scc-today">Today</span>}
@@ -152,8 +150,8 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
         </div>
         <div className="scc-foot">
           <p className="scc-detail">
-            {sel && <><b>{selDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</b> · {sel.seconds > 0 ? formatStudyTime(sel.seconds) : 'no study time'}</>}
-            {onSeeActivity && (
+            {sel && <><b>{selDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</b> · {sel.seconds > 0 ? formatStudyTime(sel.seconds) : 'no study time'}{locked && sel.seconds > 0 ? ' · 🔒 activity log is private' : ''}</>}
+            {onSeeActivity && !locked && (
               <button type="button" className="scc-link" onClick={onSeeActivity}>
                 See daily activity
                 <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" /></svg>
@@ -191,18 +189,18 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
           return (
             <button
               key={d}
-              className={`sc-cell sc-day sc-lvl-${lvl}${sel ? ' sc-day--sel' : ''}${secs > 0 ? ' sc-day--open' : ''}`}
+              className={`sc-cell sc-day sc-lvl-${lvl}${sel ? ' sc-day--sel' : ''}${secs > 0 && !locked ? ' sc-day--open' : ''}`}
               // A day with time opens its own activity log; a day without has
               // nothing to show, so it only selects and says so below rather
               // than sending you to an empty page.
               onClick={() => {
                 setSelected({ date: dateKey(d), day: d, seconds: secs });
-                if (secs > 0 && userId) {
+                if (secs > 0 && userId && !locked) {
                   window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
                 }
               }}
               title={secs > 0
-                ? `${formatStudyTime(secs)} studied — open this day's activity`
+                ? (locked ? `${formatStudyTime(secs)} studied` : `${formatStudyTime(secs)} studied — open this day's activity`)
                 : 'No study time recorded'}
             >
               <span className="sc-day-num">{d}</span>
@@ -218,7 +216,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
         ) : selected ? (
           selected.seconds > 0 ? (
             <span>
-              <strong>{MONTHS[month - 1].slice(0, 3)} {selected.day}</strong> — {formatStudyTime(selected.seconds)} studied
+              <strong>{MONTHS[month - 1].slice(0, 3)} {selected.day}</strong> — {formatStudyTime(selected.seconds)} studied{locked && <span className="sc-detail-muted"> · 🔒 activity log is private</span>}
             </span>
           ) : (
             <span className="sc-detail-muted">
