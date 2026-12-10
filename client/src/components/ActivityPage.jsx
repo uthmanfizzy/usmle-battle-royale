@@ -41,6 +41,7 @@ const MODE_META = {
   hy_flashcards:          { icon: '⭐', label: 'HY Flashcards'     },
   fa_images:              { icon: '🖼️', label: 'FA Images'         },
   fa_hy_qs:               { icon: '🎯', label: 'FA HY Qs'          },
+  fa_journey:             { icon: '🧭', label: 'FA Clinical Journeys' },
   inner_circle:           { icon: '⭕', label: 'Inner Circle'      },
   inner_circle_ca:        { icon: '🩺', label: 'Inner Circle · Clinical' },
   inner_circle_ch:        { icon: '🧩', label: 'Inner Circle · Challenge' },

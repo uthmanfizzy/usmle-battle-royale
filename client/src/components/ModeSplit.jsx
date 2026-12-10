@@ -420,8 +420,8 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
         <div className={`ms-campaign-list ${isFa ? 'ms-campaign-list--trio' : 'ms-campaign-list--pair'}`}>
           {isFa && faStep === 2 ? (
             <>
-              {/* Step 2 CK: FA HY Qs is the first mode with Step 2 content
-                  (First Aid for the Step 2 CK chapters); the rest follow. */}
+              {/* Step 2 CK: FA HY Qs (First Aid for the Step 2 CK chapters),
+                  the FA Qbank as clinical journeys (/fa-journey), FA Trivia. */}
               <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/fa-hy-qs?step=2'; }}>
                 <div className="ms-journey-art" aria-hidden="true">
                   <span className="ms-journey-art-icon">🎯</span>
@@ -433,8 +433,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
                   </span>
                 </div>
               </button>
-              <LockedCard variant="blue" icon="📝" name="FA QBANK" chip="SOON"
-                sub="First Aid for the Step 2 CK, chapter by chapter." />
+              <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/fa-journey?step=2'; }}>
+                <div className="ms-journey-art" aria-hidden="true">
+                  <span className="ms-journey-art-icon">🧭</span>
+                </div>
+                <div className="ms-journey-body">
+                  <span className="ms-journey-name">FA QBANK</span>
+                  <span className="ms-journey-sub">
+                    Clinical journeys: know the fact, understand the finding, change the variables, then face the exam vignette.
+                  </span>
+                </div>
+              </button>
               <LockedCard variant="violet" icon="🖼️" name="FA IMAGES" chip="SOON"
                 sub="The Step 2 CK book's photos, scans and tracings." />
               <button className="ms-journey-card ms-journey-card--trivia" onClick={() => { window.location.href = '/fa-trivia?step=2'; }}>
@@ -687,7 +696,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
           <div className="ms-journey-body">
             <span className="ms-journey-name">FIRST AID JOURNEY</span>
             <span className="ms-journey-sub">
-              {step2 ? 'First Aid for the Step 2 CK — FA HY Qs and FA Trivia.' : <>A field medic&apos;s first steps — FA Qbank and FA Images.</>}
+              {step2 ? 'First Aid for the Step 2 CK — FA HY Qs, the FA Qbank journeys and FA Trivia.' : <>A field medic&apos;s first steps — FA Qbank and FA Images.</>}
             </span>
           </div>
         </button>

@@ -5314,6 +5314,9 @@ require('./faimages')({ getSupabase: () => supabase, shuffle: (arr) => shuffle(a
   .mount(app, { rateLimit, adminAuth });
 // FA HY Qs — high-yield vignettes per First Aid chapter (bank is code: server/fahyq).
 require('./fahyq').mount(app, { rateLimit });
+// FA Clinical Journeys — First Aid Journey's Step 2 CK Qbank: four-layer journeys
+// (bank is code: server/fajourney; per-layer progress in fa_journey_progress).
+require('./fajourney').mount(app, { rateLimit, requireAuth, getSupabase: () => supabase, isMissingTable });
 // Inner Circle — the Step 2 CK Story Mode campaign; its Qbank banks are code (server/innercircle).
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
@@ -6336,8 +6339,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // medrx_rapid (MedRx Rapid, question_id = mrr_<item>, eg mrr_ho141) needs
 // medrx-rapid-ratings-migration.sql. hy_diseases_rapid, hy_pathology_rapid and
 // hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
-// hy-rapid-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words'];
+// hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
+// the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -14823,6 +14827,7 @@ require('./anki/routes')(app, {
 const FA_STUDY_MODES = {
   fa_images: { perItem: 90 },     // 20 s clock + reading the explanation and figure
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
+  fa_journey: { perItem: 180 },   // one journey layer: a question or an Algorithm Lab, and its reasoning
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
   inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: an NBME-length vignette and a 7-part explanation

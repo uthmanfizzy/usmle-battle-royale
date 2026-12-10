@@ -85,6 +85,7 @@ const MinigamesPage     = lazy(() => import('./components/MinigamesPage'));
 const StoryWorld        = lazy(() => import('./components/StoryWorld'));
 const FAImages          = lazy(() => import('./components/FAImages'));
 const FAHYQs            = lazy(() => import('./components/FAHYQs'));
+const FAJourney         = lazy(() => import('./components/FAJourney'));
 const InnerCircle       = lazy(() => import('./components/InnerCircle'));
 const HyBlitz           = lazy(() => import('./components/HyBlitz'));
 const Nbme              = lazy(() => import('./components/Nbme'));
@@ -257,6 +258,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/hy-flashcards" element={<RouteErrorBoundary name="HYFlashcards"><HYFlashcards /></RouteErrorBoundary>} />
                 <Route path="/reels"          element={<RouteErrorBoundary name="ReelsPage"><ReelsPage /></RouteErrorBoundary>} />
                 <Route path="/fa-hy-qs" element={<RouteErrorBoundary name="FAHYQs"><FAHYQs /></RouteErrorBoundary>} />
+                <Route path="/fa-journey" element={<RouteErrorBoundary name="FAJourney"><FAJourney /></RouteErrorBoundary>} />
                 {/* Inner Circle — Story Mode's Step 2 CK campaign; its Qbank, system by system. */}
                 <Route path="/inner-circle" element={<RouteErrorBoundary name="InnerCircle"><InnerCircle /></RouteErrorBoundary>} />
                 {/* HY Blitz — Online, Step 1 and Step 2 CK: two-player rapid-fire HY questions. */}
