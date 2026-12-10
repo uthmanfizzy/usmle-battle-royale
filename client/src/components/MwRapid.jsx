@@ -82,12 +82,12 @@ function poolFor(items, { chapters, skipToday, ratings = [] }, stats, rated = {}
     && !(skipToday && stats[i.id]?.d === d));
 }
 
-function buildRun(items, prefs, stats, rated) {
+function buildRun(items, prefs, stats, rated = {}) {
   const { count, order } = prefs;
   let pool = poolFor(items, prefs, stats, rated);
   pool = shuffle(pool);
   if (order === 'weak') pool.sort((x, y) => strength(stats[x.id]) - strength(stats[y.id]));
-  if (order === 'new') pool.sort((x, y) => (stats[x.id] ? 1 : 0) - (stats[y.id] ? 1 : 0));
+  if (order === 'new') pool.sort((x, y) => (stats[x.id] || rated[x.id] ? 1 : 0) - (stats[y.id] || rated[y.id] ? 1 : 0));
   const picked = count ? pool.slice(0, count) : pool;
   return picked.map(it => ({ ...it, choices: shuffle(it.choices) }));
 }
@@ -297,10 +297,15 @@ export default function MwRapid({ onExit, config = MW_RAPID_CONFIG }) {
   if (phase === 'setup') {
     const chapterItems = (id) => items.filter(i => i.chapter === id);
     const pct = (list) => {
-      const seen = list.filter(i => stats[i.id]);
-      const a = seen.reduce((n, i) => n + stats[i.id].a, 0);
-      const c = seen.reduce((n, i) => n + stats[i.id].c, 0);
-      return { seen: seen.length, acc: a ? Math.round((100 * c) / a) : null };
+      // Seen = answered in this browser OR rated on the account. Every answer
+      // needs a rating to move on, so the account ratings also cover runs done
+      // on another device or before this browser's history was cleared.
+      // Accuracy can only come from this browser's own answer counts.
+      const local = list.filter(i => stats[i.id]);
+      const seenN = list.filter(i => stats[i.id] || mine.ratings[i.id]).length;
+      const a = local.reduce((n, i) => n + stats[i.id].a, 0);
+      const c = local.reduce((n, i) => n + stats[i.id].c, 0);
+      return { seen: seenN, acc: a ? Math.round((100 * c) / a) : null };
     };
     const pool = poolFor(items, prefs, stats, rated);
     // Ratings counted within the picked topics, so the chips match what a run would hold.
