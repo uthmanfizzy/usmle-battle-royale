@@ -416,5 +416,20 @@ export const RISK_DATA = Object.fromEntries(RISK_SUBJECTS.map(({ id: subj }) => 
   }];
 }));
 
+// "All systems · mixed": every card in one shuffled pool across all systems. Its wards are
+// the kinds of fact across every system (copies of the cards filed under
+// rf-all-<kind>; ids unchanged, so progress and ratings are shared with the
+// system-by-system view). Added after RISK_DATA is built so it is not a system itself.
+{
+  const kindOf = (c) => Object.keys(KINDS).find(k => c.chapter.endsWith(`-${k}`));
+  const kinds = Object.keys(KINDS).filter(k => RISK_CASES.some(c => kindOf(c) === k));
+  RISK_DATA.all = {
+    cases: RISK_CASES.map(c => ({ ...c, chapter: `rf-all-${kindOf(c)}` })),
+    chapters: kinds.map(k => ({ id: `rf-all-${k}`, name: KINDS[k].name, icon: KINDS[k].icon, tint: KINDS[k].tint, blurb: `All systems · mixed: ${KINDS[k].name.toLowerCase()}` })),
+  };
+  RISK_SUBJECTS.unshift({ id: 'all', name: 'All systems · mixed', icon: '🎲', open: true });
+}
+
+
 export const RISK_BY_ID = Object.fromEntries(RISK_CASES.map(c => [c.id, { ...c, name: c.a }]));
 export const RISK_CHAPTERS = Object.values(RISK_DATA).flatMap(d => d.chapters);

@@ -125,5 +125,20 @@ export const BIGOTRY_DATA = Object.fromEntries(Object.keys(CATEGORIES).map(cat =
   }];
 }));
 
+// "All files · mixed": every case in one shuffled pool across ancestry, place
+// and exposure. Its wards are the groups across all three (copies filed under
+// hb-all-<group>; ids unchanged, so progress and ratings are shared). Added
+// after BIGOTRY_DATA is built so it is not a file of its own cases.
+{
+  const groupOf = (c) => c.chapter.slice(`hb-${c.cat}-`.length);
+  const groups = ORDER.filter(g => BIGOTRY_CASES.some(c => groupOf(c) === g));
+  BIGOTRY_DATA.all = {
+    cases: BIGOTRY_CASES.map(c => ({ ...c, chapter: `hb-all-${groupOf(c)}` })),
+    chapters: groups.map(g => ({ id: `hb-all-${g}`, name: GROUPS[g].name, icon: GROUPS[g].icon, tint: GROUPS[g].tint })),
+  };
+  BIGOTRY_SUBJECTS.unshift({ id: 'all', name: 'All files · mixed', icon: '🎲', open: true });
+}
+
+
 export const BIGOTRY_BY_ID = Object.fromEntries(BIGOTRY_CASES.map(c => [c.id, { ...c, name: c.a }]));
 export const BIGOTRY_CHAPTERS = Object.values(BIGOTRY_DATA).flatMap(d => d.chapters);

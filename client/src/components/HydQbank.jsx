@@ -928,6 +928,7 @@ const HB_FILE_NOTE = {
   ancestry: 'Who the patient is',
   place: 'Where they live or have been',
   exposure: 'What they do or touched',
+  all: 'Every file, shuffled together',
 };
 function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, answerS = null }) {
   const [cfg, setCfg] = useState(() => ({ ...readSetup(bank), chapters: [] }));
@@ -938,8 +939,10 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
   const doneToday = inWards.filter(c => seen.has(c.id)).length;
 
   const files = bank.subjects.map(sub => ({ sub, w: wardStats(dataFor(bank, sub.id).cases, progress, stats, ratingsMine) }));
-  const all = files.reduce((a, { w }) => ({ seen: a.seen + w.seen, total: a.total + w.total, tries: a.tries + w.tries, right: a.right + w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
-  const ratedAll = files.reduce((n, { sub }) => n + dataFor(bank, sub.id).cases.filter(c => ratingsMine[c.id] && ratingsMine[c.id] !== 'unrated').length, 0);
+  // The header totals count each case once: "All files" repeats the others.
+  const real = files.filter(({ sub }) => sub.id !== 'all');
+  const all = real.reduce((a, { w }) => ({ seen: a.seen + w.seen, total: a.total + w.total, tries: a.tries + w.tries, right: a.right + w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
+  const ratedAll = real.reduce((n, { sub }) => n + dataFor(bank, sub.id).cases.filter(c => ratingsMine[c.id] && ratingsMine[c.id] !== 'unrated').length, 0);
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const toggleRating = (key) => {
     const has = cfg.ratings.includes(key);
@@ -975,7 +978,7 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
           return (
             <button key={sub.id} type="button" className={`hbs-file${on ? ' is-on' : ''}`} aria-pressed={on}
               onClick={() => { if (!on) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } S.tap(); }}>
-              <span className="hbs-file-tab">FILE 0{i + 1}</span>
+              <span className="hbs-file-tab">{sub.id === 'all' ? 'ALL FILES' : `FILE 0${files[0]?.sub.id === 'all' ? i : i + 1}`}</span>
               <span className="hbs-file-icon" aria-hidden="true">{sub.icon}</span>
               <b className="hbs-file-name">{sub.name}</b>
               <small className="hbs-file-note">{HB_FILE_NOTE[sub.id] || ''}</small>
