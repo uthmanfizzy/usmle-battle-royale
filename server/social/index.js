@@ -49,6 +49,9 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     return Boolean((r1.data && r1.data.length) || (r2.data && r2.data.length));
   }
 
+  // Study tracker sessions (request → accept), fed by addAnswered below.
+  const study = require('./studySessions')({ app, supabase, requireAuth, rateLimit, areFriends });
+
   // ══ Live question counter ═════════════════════════════════════════════════
   // The server is the only writer, so an in-memory copy of each row is
   // authoritative once loaded; every change is written through. Writes for one
@@ -152,6 +155,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   function addAnswered(userId, n, { date = null, tz = null, kinds = null } = {}) {
     const k = Math.round(Number(n));
     if (!UUID_RE.test(String(userId)) || !Number.isFinite(k) || k <= 0) return Promise.resolve();
+    study.noteAnswered(userId, k, kinds);
     return queue(userId, async () => {
       const e = await loadOne(userId);
       const tzOk = Number.isFinite(tz) && Math.abs(tz) <= 14 * 60 ? Math.round(tz) : e.tz;

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getToken } from '../auth';
 import { SERVER_URL } from '../serverUrl';
 import { useFriendsLive, useUnreadMessages } from '../liveQuestions';
-import { getTrackedFriend, trackFriend } from '../studyTracker';
+import { useStudyTracker, sendStudyRequest, cancelStudyRequest } from '../studyTracker';
 import { useFriendRequests, FRIEND_REQUESTS_EVENT } from '../friendRequests';
 import FriendChat from './FriendChat';
 import './FriendsDropdown.css';
@@ -10,15 +10,20 @@ import './FriendsDropdown.css';
 /**
  * The friends drop-down from the top bar's friends button. Lists friends with
  * their status (and questions today, when sharing). Right-click a friend — or
- * its ⋮ button, for touch screens — for: Study tracker (the top-right box
- * comparing your questions today with theirs), Message, View all friends.
+ * its ⋮ button, for touch screens — for: Send study request (they accept, then
+ * the top-right Study Tracker box counts you both from that moment), Message,
+ * View all friends.
  */
 export default function FriendsDropdown({ user, onClose, onViewAll }) {
   const [friends, setFriends] = useState(null);
   const [presence, setPresence] = useState({});
   const [menu, setMenu] = useState(null);       // { friend, x, y }
   const [chatWith, setChatWith] = useState(null);
-  const [tracked, setTracked] = useState(() => getTrackedFriend()?.id || null);
+  const study = useStudyTracker();
+  const [studyMsg, setStudyMsg] = useState('');
+  const inSession = new Set((study.session?.members || []).map(m => m.id));
+  const invited = new Set((study.session?.invites || []).map(i => i.id));
+  const studyTag = (id) => (inSession.has(id) ? 'studying' : invited.has(id) ? 'request sent' : null);
   const live = useFriendsLive(10000, Boolean(user?.id));
   const unread = useUnreadMessages(20000);
   const panelRef = useRef(null);
@@ -81,11 +86,10 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
   const rows = (friends || []).map(f => ({ ...f, st: statusOf(f), today: live.share ? live.friends[f.id]?.today : undefined }))
     .sort((a, b) => rank[a.st.kind] - rank[b.st.kind] || (b.today || 0) - (a.today || 0) || (a.username || '').localeCompare(b.username || ''));
 
-  const startTracker = (f) => {
-    trackFriend(f);
-    setTracked(f.id);
+  const requestStudy = async (f) => {
     setMenu(null);
-    onClose?.();
+    const s = await sendStudyRequest(f.id);
+    setStudyMsg(s.error || `Study request sent to ${f.username}. Counting starts when they accept.`);
   };
 
   return (
@@ -109,7 +113,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
           ))}
         </div>
       )}
-      <p className="fd-tip">Right-click a friend for the study tracker</p>
+      <p className="fd-tip">{studyMsg || 'Right-click a friend to send a study request'}</p>
 
       <ul className="fd-list">
         {friends === null && <li className="fd-empty">Loading…</li>}
@@ -118,7 +122,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
         )}
         {rows.map(f => (
           <li key={f.id}>
-            <div className={`fd-row fd-row--${f.st.kind}${tracked === f.id ? ' is-tracked' : ''}`}
+            <div className={`fd-row fd-row--${f.st.kind}${inSession.has(f.id) ? ' is-tracked' : ''}`}
               onContextMenu={(e) => openMenu(e, f)}
               onClick={(e) => openMenu(e, f)}
               role="button" tabIndex={0} aria-haspopup="menu"
@@ -128,7 +132,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
                 <i className="fd-dot" aria-hidden="true" />
               </span>
               <span className="fd-main">
-                <span className="fd-name">{f.username}{tracked === f.id && <em className="fd-tag">tracking</em>}</span>
+                <span className="fd-name">{f.username}{studyTag(f.id) && <em className="fd-tag">{studyTag(f.id)}</em>}</span>
                 <span className="fd-status">{f.st.text}</span>
               </span>
               {f.today != null && <span className="fd-count" title="Questions today"><b>{f.today}</b> today</span>}
@@ -142,11 +146,14 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
       {menu && (
         <div className="fd-ctx" role="menu" style={{ left: Math.max(8, menu.x), top: menu.y }}>
           <div className="fd-ctx-head">{menu.friend.username}</div>
-          <button type="button" role="menuitem" onClick={() => startTracker(menu.friend)}>
-            📘 {tracked === menu.friend.id ? 'Study tracker (on)' : 'Study tracker'}
-          </button>
-          {tracked === menu.friend.id && (
-            <button type="button" role="menuitem" onClick={() => { trackFriend(null); setTracked(null); setMenu(null); }}>✕ Stop tracking</button>
+          {inSession.has(menu.friend.id) ? (
+            <button type="button" role="menuitem" disabled>📘 Studying together</button>
+          ) : invited.has(menu.friend.id) ? (
+            <button type="button" role="menuitem" onClick={() => { cancelStudyRequest(menu.friend.id); setStudyMsg(''); setMenu(null); }}>✕ Withdraw study request</button>
+          ) : (
+            <button type="button" role="menuitem" onClick={() => requestStudy(menu.friend)}>
+              📘 {study.session?.startedAt ? 'Invite to study session' : 'Send study request'}
+            </button>
           )}
           <button type="button" role="menuitem" onClick={() => { setChatWith(menu.friend); setMenu(null); }}>💬 Message</button>
           <button type="button" role="menuitem" onClick={() => { setMenu(null); onClose?.(); onViewAll?.(); }}>👥 View all friends</button>

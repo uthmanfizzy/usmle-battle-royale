@@ -1,34 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { getToken, authFetch } from '../auth';
-import { getTrackedFriend, onTrackedFriendChange, trackFriend, getSince, advanceSince, sinceValue, getTrackerView, setTrackerView } from '../studyTracker';
+import { getToken, getCachedUser } from '../auth';
 import { SERVER_URL } from '../serverUrl';
-import { ANSWERED_EVENT, QUESTION_LENGTHS, setLiveShare } from '../liveQuestions';
+import { ANSWERED_EVENT, QUESTION_LENGTHS } from '../liveQuestions';
+import {
+  useStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession,
+} from '../studyTracker';
 import './StudyTrackerBox.css';
 
-const POLL_MS = 5000;
 const PRESENCE_MS = 15000;
-
-/** "5m" / "2h 10m" */
-const span = (ms) => {
-  const m = Math.floor(ms / 60000);
-  if (!Number.isFinite(m) || m < 1) return 'just now';
-  return m < 60 ? `${m}m` : m < 60 * 24 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 1440)}d`;
-};
 const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-
-/** The friend's presence line: online, what they're on, or when last seen. */
-function presenceOf(p) {
-  if (!p) return null;
-  if (p.inMatch) return { kind: 'match', text: 'In a match', sub: p.gameMode ? String(p.gameMode).replace(/_/g, ' ') : null };
-  if (p.online && p.studying?.label) {
-    const what = [p.studying.label, p.studying.detail].filter(Boolean).join(' · ');
-    const since = p.studying.since ? span(Date.now() - new Date(p.studying.since).getTime()) : null;
-    return { kind: 'studying', text: 'Online · studying', sub: since && since !== 'just now' ? `${what} · ${since}` : what };
-  }
-  if (p.online) return { kind: 'online', text: 'Online', sub: 'Not studying right now' };
-  const seen = p.lastSeen ? new Date(p.lastSeen).getTime() : 0;
-  return { kind: 'offline', text: 'Offline', sub: seen ? `Last seen ${span(Date.now() - seen)}${span(Date.now() - seen) === 'just now' ? '' : ' ago'}` : null };
-}
+const ordinal = (n) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th'}`;
 
 // Where the box sits once dragged ({ x, y } = its top-left, in px). Saved in
 // this browser; null = the default top-right corner.
@@ -50,44 +31,91 @@ function clampPos(p, el) {
   };
 }
 
-// Question lengths (see liveQuestions.js), shown under the totals so you can
-// tell 40 one-liners from 40 full vignettes.
-const LENGTH_ROWS = [
-  { id: 'quick', icon: '⚡', label: 'Quick', hint: 'Rapid recall: Inner Circle Rapid Recall, Medworld Rapid, MedRx Rapid, HY Rapid' },
-  { id: 'medium', icon: '📄', label: 'Medium', hint: 'Short vignettes: Medworld Concise, Inner Circle Clinical Application' },
-  { id: 'long', icon: '📚', label: 'Long', hint: 'Full vignettes: Medworld Original, Inner Circle Challenge' },
+// Question lengths (see liveQuestions.js), so 40 one-liners and 40 full
+// vignettes don't look the same.
+const LENGTHS = [
+  { id: 'quick', icon: '⚡', hint: 'Quick: rapid recall' },
+  { id: 'medium', icon: '📄', hint: 'Medium: short vignettes' },
+  { id: 'long', icon: '📚', hint: 'Long: full vignettes' },
 ];
-const zeroKinds = () => ({ quick: 0, medium: 0, long: 0 });
-const keepMax = (local, server) => {
-  if (!server) return null;
-  const out = zeroKinds();
-  for (const k of QUESTION_LENGTHS) {
-    const s = server[k] || 0;
-    const l = local?.[k] || 0;
-    out[k] = s < l && l - s <= 10 ? l : s;
-  }
-  return out;
-};
+
+function Avatar({ p }) {
+  return (
+    <span className="stb-av">
+      {p?.avatar_url ? <img src={p.avatar_url} alt="" referrerPolicy="no-referrer" /> : (p?.username?.[0]?.toUpperCase() || '?')}
+    </span>
+  );
+}
+
+/** Your friends who could be invited (not already in or asked). */
+function InvitePicker({ me, session, onClose }) {
+  const [friends, setFriends] = useState(null);
+  const [busy, setBusy] = useState('');
+  const [msg, setMsg] = useState('');
+  useEffect(() => {
+    if (!me?.id) { setFriends([]); return undefined; }
+    let off = false;
+    fetch(`${SERVER_URL}/api/friends/${me.id}`)
+      .then(r => r.json())
+      .then(d => { if (!off) setFriends((Array.isArray(d) ? d : []).map(f => (f.user_id === me.id ? f.friend : f.requester)).filter(Boolean)); })
+      .catch(() => { if (!off) setFriends([]); });
+    return () => { off = true; };
+  }, [me?.id]);
+  const taken = new Set([...(session?.members || []).map(m => m.id), ...(session?.invites || []).map(i => i.id)]);
+  const list = (friends || []).filter(f => !taken.has(f.id));
+  const invite = async (f) => {
+    setBusy(f.id); setMsg('');
+    const s = await sendStudyRequest(f.id);
+    setBusy('');
+    if (s.error) setMsg(s.error); else onClose();
+  };
+  return (
+    <div className="stb-pick" role="dialog" aria-label="Invite a friend">
+      <div className="stb-pick-head">
+        <span>Invite a friend</span>
+        <button type="button" onClick={onClose} aria-label="Close">✕</button>
+      </div>
+      {friends === null && <p className="stb-note">Loading…</p>}
+      {friends && list.length === 0 && <p className="stb-note">{friends.length ? 'All your friends are already in or invited.' : 'Add friends first to study together.'}</p>}
+      <ul>
+        {list.map(f => (
+          <li key={f.id}>
+            <button type="button" disabled={Boolean(busy)} onClick={() => invite(f)}>
+              <Avatar p={f} /> <span className="stb-pick-name">{f.username}</span>
+              <em>{busy === f.id ? 'Sending…' : 'Invite'}</em>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {msg && <p className="stb-err">{msg}</p>}
+    </div>
+  );
+}
 
 /**
- * The Study Tracker: a small box in the top right of every page comparing
- * your questions today with one friend's, live. Opened from the friends
- * drop-down (right-click a friend → Study tracker); ✕ closes it.
- * Mounted once in main.jsx.
+ * The Study Tracker box (top right, every page). It appears when someone
+ * sends you a study request (Accept / Decline) and, once a request is
+ * accepted, compares everyone's questions since that moment, live. Anyone in
+ * the session can invite another friend. Mounted once in main.jsx.
  */
 export default function StudyTrackerBox() {
-  const [friend, setFriend] = useState(getTrackedFriend);
-  const [data, setData] = useState(null);   // { available, share, me, them, themShares, meKinds, themKinds }
+  const st = useStudyTracker();
+  const me = getCachedUser();
   const [mini, setMini] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [view, setView] = useState(getTrackerView);     // 'start' | 'today'
-  const [since, setSince] = useState(() => (friend ? getSince(friend.id) : null));
-  const [presence, setPresence] = useState(null);
-  const lastServerMe = useRef(0);
+  const [presence, setPresence] = useState({});
+  const [mine, setMine] = useState(null);     // { count, kinds } shown ahead of the server
   const boxRef = useRef(null);
   const [pos, setPos] = useState(loadPos);
   const [dragging, setDragging] = useState(false);
   const drag = useRef(null);
+
+  const session = st.session;
+  const started = Boolean(session?.startedAt);
+  const myId = me?.id;
+  const others = (session?.members || []).filter(m => m.id !== myId);
+  const otherKey = others.map(m => m.id).sort().join(',');
 
   // Drag by the header (mouse, touch or pen). Buttons in the header still click.
   const onDragStart = (e) => {
@@ -116,14 +144,11 @@ export default function StudyTrackerBox() {
       return p;
     });
   };
-  // Double-click the header: back to the default corner.
   const resetPos = (e) => {
     if (e.target.closest('button')) return;
     setPos(null);
     try { localStorage.removeItem(POS_KEY); } catch { /* private mode */ }
   };
-
-  // A smaller window (or the box growing) must not push it off screen.
   useEffect(() => {
     if (!pos) return undefined;
     const fit = () => setPos(p => {
@@ -134,50 +159,11 @@ export default function StudyTrackerBox() {
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [pos === null, mini, friend?.id, Boolean(data)]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pos === null, mini, session?.id, st.incoming.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => onTrackedFriendChange(setFriend), []);
-
-  const load = useRef(async () => {});
-  load.current = async () => {
-    if (!friend || !getToken()) return;
-    try {
-      const res = await authFetch('/api/live/friends');
-      if (!res.ok) { setData(d => d || { available: res.status !== 404, share: false, me: 0, them: 0, themShares: false }); return; }
-      const j = await res.json();
-      const f = j.friends?.[friend.id];
-      const serverMe = j.me || 0;
-      lastServerMe.current = serverMe;
-      // Running totals since the tracker opened (server counts only).
-      if (j.share) {
-        const mk = j.meKinds || null;
-        const tk = f?.kinds || null;
-        setSince(advanceSince(friend.id, {
-          me: serverMe,
-          them: f ? (f.today || 0) : null,
-          me_quick: mk ? mk.quick || 0 : null, me_medium: mk ? mk.medium || 0 : null, me_long: mk ? mk.long || 0 : null,
-          them_quick: tk ? tk.quick || 0 : null, them_medium: tk ? tk.medium || 0 : null, them_long: tk ? tk.long || 0 : null,
-        }));
-      }
-      // Your own answers show at once (see the event below); the server
-      // can lag a second behind, so never step backwards on the same day.
-      setData(d => ({
-        available: j.available !== false,
-        share: Boolean(j.share),
-        me: d && d.share && serverMe < d.me && d.me - serverMe <= 10 ? d.me : serverMe,
-        them: f?.today || 0,
-        themShares: Boolean(f),
-        // null = the server doesn't keep the split yet (live-kinds-migration.sql).
-        meKinds: keepMax(d?.meKinds, j.meKinds),
-        themKinds: f?.kinds || null,
-      }));
-    } catch { /* keep last */ }
-  };
-
-  // Is the friend online, and what are they on? (Friends get the detail.)
+  // Who in the session is online right now.
   useEffect(() => {
-    if (!friend) { setPresence(null); return undefined; }
-    setPresence(null);
+    if (!otherKey) { setPresence({}); return undefined; }
     let gone = false;
     const poll = async () => {
       const token = getToken();
@@ -186,141 +172,137 @@ export default function StudyTrackerBox() {
         const res = await fetch(`${SERVER_URL}/api/users/online-status`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ userIds: [friend.id] }),
+          body: JSON.stringify({ userIds: otherKey.split(',') }),
         });
         const j = await res.json();
-        if (!gone && res.ok) setPresence(j?.[friend.id] || null);
+        if (!gone && res.ok) setPresence(j || {});
       } catch { /* keep last */ }
     };
     poll();
     const t = setInterval(poll, PRESENCE_MS);
     return () => { gone = true; clearInterval(t); };
-  }, [friend?.id]);
+  }, [otherKey]);
 
+  // Your count ticks the moment you answer, before the server hears of it;
+  // the server can lag a few seconds, so never step backwards.
+  const serverMe = session?.members?.find(m => m.id === myId);
   useEffect(() => {
-    if (!friend) { setData(null); return undefined; }
-    setData(null);
-    setSince(getSince(friend.id));
-    load.current();
-    const t = setInterval(() => { if (!document.hidden) load.current(); }, POLL_MS);
-    return () => clearInterval(t);
-  }, [friend?.id]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Your count ticks the moment you answer, before the server hears of it.
+    setMine(m => {
+      if (!serverMe) return null;
+      if (!m || serverMe.count >= m.count || m.count - serverMe.count > 10) return { count: serverMe.count, kinds: { ...serverMe.kinds } };
+      return m;
+    });
+  }, [serverMe?.count, session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    const on = (e) => setData(d => {
-      if (!d) return d;
+    if (!started) return undefined;
+    const on = (e) => setMine(m => {
+      if (!m) return m;
       const n = (typeof e.detail === 'object' ? e.detail?.n : e.detail) || 1;
       const kind = typeof e.detail === 'object' ? e.detail?.kind : null;
-      const meKinds = d.meKinds && QUESTION_LENGTHS.includes(kind) ? { ...d.meKinds, [kind]: d.meKinds[kind] + n } : d.meKinds;
-      return { ...d, me: d.me + n, meKinds };
+      return { count: m.count + n, kinds: QUESTION_LENGTHS.includes(kind) ? { ...m.kinds, [kind]: (m.kinds[kind] || 0) + n } : m.kinds };
     });
     window.addEventListener(ANSWERED_EVENT, on);
     return () => window.removeEventListener(ANSWERED_EVENT, on);
-  }, []);
+  }, [started]);
 
-  if (!friend || !getToken()) return null;
+  if (!getToken() || !st.loaded || (!session && !st.incoming.length)) return null;
 
-  const turnOn = async () => {
-    setBusy(true);
-    try { await setLiveShare(true); await load.current(); } catch { /* stays */ }
-    setBusy(false);
-  };
-
-  // Today's numbers, or the running totals since the tracker opened.
-  const fromStart = view === 'start';
-  const pick = (k, todayVal) => (fromStart ? sinceValue(since, k, todayVal) : todayVal);
-  const me = pick('me', data?.me ?? 0);
-  const them = pick('them', data?.them ?? 0);
-  const meKinds = data?.meKinds ? Object.fromEntries(QUESTION_LENGTHS.map(k => [k, pick(`me_${k}`, data.meKinds[k] || 0)])) : null;
-  const themKinds = data?.themKinds ? Object.fromEntries(QUESTION_LENGTHS.map(k => [k, pick(`them_${k}`, data.themKinds[k] || 0)])) : null;
-  const ready = data && data.available && data.share && data.themShares;
-  const total = Math.max(1, me + them);
-  const lead = me === them ? 'Neck and neck' : me > them ? `You're ${me - them} ahead` : `${friend.username} is ${them - me} ahead`;
-  const when = fromStart ? (since?.startedAt ? `since ${clock(since.startedAt)}` : 'since the start') : 'today';
-  const pres = presenceOf(presence);
-  const chooseView = (v) => { setView(v); setTrackerView(v); };
+  const act = async (fn) => { setBusy(true); await fn(); setBusy(false); };
+  const rows = (session?.members || [])
+    .map(m => (m.id === myId && mine ? { ...m, count: mine.count, kinds: mine.kinds } : m))
+    .sort((a, b) => b.count - a.count || (a.id === myId ? -1 : b.id === myId ? 1 : 0));
+  const top = Math.max(1, ...rows.map(r => r.count));
+  const myRank = rows.findIndex(r => r.id === myId) + 1;
+  let lead = '';
+  if (started && rows.length === 2) {
+    const [a, b] = [rows.find(r => r.id === myId), rows.find(r => r.id !== myId)];
+    lead = a.count === b.count ? 'Neck and neck' : a.count > b.count ? `You're ${a.count - b.count} ahead` : `${b.username} is ${b.count - a.count} ahead`;
+  } else if (started && rows.length > 2) {
+    lead = rows[0].count === rows[1].count && myRank <= 2 ? 'Tied for the lead' : `You're ${ordinal(myRank)} of ${rows.length}`;
+  }
+  const waitingFor = (session?.invites || []).map(i => i.username);
 
   return (
     <aside ref={boxRef} className={`stb${mini ? ' is-mini' : ''}${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`}
-      style={pos ? { left: pos.x, top: pos.y } : undefined} aria-label={`Study tracker with ${friend.username}`}>
+      style={pos ? { left: pos.x, top: pos.y } : undefined} aria-label="Study tracker">
       <div className="stb-head" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
         onDoubleClick={resetPos} title="Drag to move · double-click to put it back">
         <span className="stb-title">📘 Study tracker</span>
         <span className="stb-btns">
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
-          <button type="button" onClick={() => trackFriend(null)} aria-label="Close study tracker" title="Close">✕</button>
+          {session && (
+            <button type="button" disabled={busy} onClick={() => act(leaveStudySession)}
+              aria-label={started ? 'Leave the study session' : 'Cancel the request'} title={started ? 'Leave' : 'Cancel request'}>✕</button>
+          )}
         </span>
       </div>
 
-      {pres && (
-        <p className={`stb-pres is-${pres.kind}`} title={pres.sub || undefined}>
-          <i className="stb-dot" aria-hidden="true" />
-          <span className="stb-pres-t">{pres.text}</span>
-          {pres.sub && !mini && <span className="stb-pres-s">{pres.sub}</span>}
+      {/* Requests sent to you. */}
+      {st.incoming.map(r => (
+        <div key={r.sessionId} className="stb-req" role="alert">
+          <Avatar p={r.from} />
+          <p>
+            <b>{r.from?.username}</b> wants to study together
+            {r.members.filter(n => n !== r.from?.username).length > 0 && <> with {r.members.filter(n => n !== r.from?.username).join(', ')}</>}.
+            {session && <small> Accepting leaves your current session.</small>}
+          </p>
+          <div className="stb-req-btns">
+            <button type="button" className="stb-on" disabled={busy} onClick={() => act(() => answerStudyRequest(r.sessionId, true))}>Accept</button>
+            <button type="button" className="stb-off" disabled={busy} onClick={() => act(() => answerStudyRequest(r.sessionId, false))}>Decline</button>
+          </div>
+        </div>
+      ))}
+
+      {session && !started && (
+        <p className="stb-note">
+          Waiting for {waitingFor.join(', ') || 'a reply'} to accept. Counting starts when they do.
         </p>
       )}
 
-      {data && data.available && data.share && !mini && (
-        <div className="stb-view" role="group" aria-label="Compare from">
-          <button type="button" className={fromStart ? 'is-on' : ''} aria-pressed={fromStart} onClick={() => chooseView('start')}
-            title={since?.startedAt ? `Counted from when you opened the tracker (${clock(since.startedAt)})` : 'Counted from when you opened the tracker'}>Since start</button>
-          <button type="button" className={!fromStart ? 'is-on' : ''} aria-pressed={!fromStart} onClick={() => chooseView('today')}
-            title="Counted from midnight">Today</button>
-        </div>
-      )}
-
-      {!data ? (
-        <p className="stb-note">Loading…</p>
-      ) : !data.available ? (
-        <p className="stb-note">The live counter isn't set up on the server yet.</p>
-      ) : !data.share ? (
-        <div className="stb-note">
-          Turn on your live counter to compare with {friend.username}.
-          <button type="button" className="stb-on" disabled={busy} onClick={turnOn}>{busy ? 'Turning on…' : 'Turn on'}</button>
-        </div>
-      ) : (
+      {session && started && (
         <>
-          <div className="stb-vs">
-            <div className="stb-side is-me">
-              <b>{me}</b>
-              <small>You</small>
-            </div>
-            <span className="stb-x">vs</span>
-            <div className="stb-side">
-              <b>{data.themShares ? them : '—'}</b>
-              <small title={friend.username}>{friend.username}</small>
-            </div>
-          </div>
-          {!mini && (ready ? (
-            <>
-              <div className="stb-bar" aria-hidden="true">
-                <i className="stb-bar-me" style={{ width: `${(me / total) * 100}%` }} />
-              </div>
-              <p className="stb-lead">{lead} {when}</p>
-              {meKinds && (
-                <table className="stb-kinds" aria-label={`Questions ${when} by length`}>
-                  <tbody>
-                    {LENGTH_ROWS.map(r => {
-                      const a = meKinds?.[r.id] || 0;
-                      const b = themKinds?.[r.id] || 0;
-                      return (
-                        <tr key={r.id} title={r.hint}>
-                          <td className={`stb-k-n is-me${a > b ? ' is-up' : ''}`}>{a}</td>
-                          <th scope="row"><span aria-hidden="true">{r.icon}</span> {r.label}</th>
-                          <td className={`stb-k-n${b > a ? ' is-up' : ''}`}>{themKinds ? b : '—'}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              )}
-            </>
-          ) : (
-            <p className="stb-note">{friend.username} hasn't turned on their live counter yet, so their count is hidden.</p>
-          ))}
+          {!mini && <p className="stb-lead">{lead} <span>since {clock(session.startedAt)}</span></p>}
+          <ol className="stb-board">
+            {(mini ? rows.slice(0, 3) : rows).map(r => {
+              const p = presence[r.id];
+              const on = r.id === myId || p?.online;
+              const what = r.id === myId ? null : p?.inMatch ? 'In a match' : p?.online && p?.studying?.label ? p.studying.label : p?.online ? 'Online' : 'Offline';
+              return (
+                <li key={r.id} className={r.id === myId ? 'is-me' : ''}>
+                  <span className="stb-who" title={what || undefined}>
+                    <i className={`stb-dot${on ? ' is-on' : ''}${p?.inMatch ? ' is-match' : ''}`} aria-hidden="true" />
+                    <span className="stb-name">{r.id === myId ? 'You' : r.username}</span>
+                    <b>{r.count}</b>
+                  </span>
+                  {!mini && (
+                    <>
+                      <span className="stb-meter" aria-hidden="true"><i style={{ width: `${(r.count / top) * 100}%` }} /></span>
+                      <span className="stb-kinds-row">
+                        {LENGTHS.map(k => <span key={k.id} title={k.hint}>{k.icon} {r.kinds?.[k.id] || 0}</span>)}
+                        {what && <em>{what}</em>}
+                      </span>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {!mini && waitingFor.length > 0 && <p className="stb-note stb-small">Invited: {waitingFor.join(', ')} (waiting)</p>}
         </>
       )}
+
+      {session && !mini && (
+        <div className="stb-actions">
+          <button type="button" className="stb-invite" onClick={() => setPicking(v => !v)}>＋ Invite</button>
+          {(session.invites || []).filter(i => i.from === myId).map(i => (
+            <button key={i.id} type="button" className="stb-off" disabled={busy} onClick={() => act(() => cancelStudyRequest(i.id))}
+              title={`Withdraw the request to ${i.username}`}>Cancel {i.username}</button>
+          ))}
+          {started && <button type="button" className="stb-off" disabled={busy} onClick={() => act(leaveStudySession)}>Leave</button>}
+        </div>
+      )}
+      {picking && session && <InvitePicker me={me} session={session} onClose={() => setPicking(false)} />}
+      {st.error && !mini && <p className="stb-err">{st.error}</p>}
     </aside>
   );
 }

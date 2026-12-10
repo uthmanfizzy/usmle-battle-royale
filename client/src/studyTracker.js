@@ -1,82 +1,81 @@
-// Which friend the Study Tracker box (top right, every page) is comparing you
-// with. Chosen from the friends drop-down's right-click menu; kept in
-// localStorage so it survives page changes and reloads until closed.
+import { useEffect, useState } from 'react';
+import { getToken, authFetch } from './auth';
 
-const KEY = 'mv_study_tracker';
-const EVT = 'mv-study-tracker';
+// The Study Tracker is a shared session: you send a study request to a
+// friend, and counting starts for both of you only when they accept. Anyone
+// in the session can invite another friend. The server keeps the session
+// (server/social/studySessions.js); this module polls it once for the whole
+// page so the tracker box and the friends menu read the same state.
+//
+// The server holds sessions in memory, so a redeploy forgets them. The last
+// state is kept here and, when the server comes back with a new boot id and
+// no session, it is handed back via /api/study/resume.
 
-export function getTrackedFriend() {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return v && v.id ? v : null;
-  } catch { return null; }
-}
+const POLL_MS = 5000;
+const CACHE_KEY = 'mv_study_session_v2';
+const EMPTY = { loaded: false, session: null, incoming: [], error: '' };
 
-export function trackFriend(friend) {
-  const v = friend ? { id: friend.id, username: friend.username || 'Friend', avatar_url: friend.avatar_url || null } : null;
-  try {
-    // Opening (or closing) the tracker starts the "since start" count afresh.
-    localStorage.removeItem(SINCE_KEY);
-    if (v) localStorage.setItem(KEY, JSON.stringify(v));
-    else localStorage.removeItem(KEY);
-  } catch { /* private window: still works for this page */ }
-  window.dispatchEvent(new CustomEvent(EVT, { detail: v }));
-}
+let state = EMPTY;
+const subs = new Set();
+let timer = null;
 
-export function onTrackedFriendChange(fn) {
-  const h = (e) => fn(e.detail ?? null);
-  const s = (e) => { if (e.key === KEY) fn(getTrackedFriend()); };
-  window.addEventListener(EVT, h);
-  window.addEventListener('storage', s);
-  return () => { window.removeEventListener(EVT, h); window.removeEventListener('storage', s); };
-}
+const emit = () => subs.forEach(fn => fn(state));
+const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { return null; } };
+const writeCache = (v) => { try { if (v) localStorage.setItem(CACHE_KEY, JSON.stringify(v)); else localStorage.removeItem(CACHE_KEY); } catch { /* private mode */ } };
 
-// ── "Since the tracker started" ─────────────────────────────────────────────
-// The server only knows TODAY's counts. To compare from the moment the
-// tracker was opened, the box keeps a running total here: every poll adds
-// how much each count moved since the last one (a count that drops means
-// that player's day rolled over at midnight, so the new count is all new).
-// Kept with the friend, so it survives reloads; opening the tracker again
-// (or on another friend) starts afresh.
-const SINCE_KEY = 'mv_study_tracker_since_v1';
-const VIEW_KEY = 'mv_study_tracker_view_v1';
-export const SINCE_FIELDS = ['me', 'them', 'me_quick', 'me_medium', 'me_long', 'them_quick', 'them_medium', 'them_long'];
-
-export function getSince(friendId) {
-  try {
-    const v = JSON.parse(localStorage.getItem(SINCE_KEY) || 'null');
-    return v && v.friendId === friendId ? v : null;
-  } catch { return null; }
-}
-
-/** Fold the latest server counts ({ field: number | null }) into the running totals. */
-export function advanceSince(friendId, cur) {
-  const prev = getSince(friendId) || { friendId, startedAt: Date.now(), last: {}, acc: {} };
-  const s = { ...prev, last: { ...prev.last }, acc: { ...prev.acc } };
-  for (const k of SINCE_FIELDS) {
-    const v = cur[k];
-    if (v == null || !Number.isFinite(v)) continue;   // not known yet: no baseline
-    const l = s.last[k];
-    if (l == null) { s.last[k] = v; s.acc[k] = s.acc[k] || 0; continue; }
-    s.acc[k] = (s.acc[k] || 0) + (v >= l ? v - l : v);
-    s.last[k] = v;
+async function take(res, { resumeOk = true } = {}) {
+  let j = null;
+  try { j = await res.json(); } catch { /* not JSON */ }
+  if (!j || !('session' in j)) {
+    state = { ...state, loaded: true, error: j?.error || (res.ok ? '' : 'The study tracker is unavailable right now.') };
+    emit();
+    return state;
   }
-  try { localStorage.setItem(SINCE_KEY, JSON.stringify(s)); } catch { /* private mode */ }
+  const cached = readCache();
+  if (resumeOk && !j.session && cached?.session?.startedAt && cached.boot && cached.boot !== j.boot
+      && (cached.session.members || []).length >= 2) {
+    // The server restarted and forgot the session: rebuild it once.
+    writeCache(null);
+    const r = await authFetch('/api/study/resume', { method: 'POST', body: JSON.stringify(cached.session) }).catch(() => null);
+    if (r) return take(r, { resumeOk: false });
+  }
+  writeCache(j.session ? { boot: j.boot, session: j.session } : null);
+  state = { loaded: true, session: j.session, incoming: j.incoming || [], error: res.ok ? '' : (j.error || '') };
+  emit();
+  return state;
+}
+
+export async function refreshStudy() {
+  if (!getToken()) { state = { ...EMPTY, loaded: true }; emit(); return state; }
+  try { return await take(await authFetch('/api/study/state')); } catch { return state; }
+}
+const post = async (path, body) => {
+  try { return await take(await authFetch(path, { method: 'POST', body: JSON.stringify(body || {}) })); } catch {
+    state = { ...state, error: 'Could not reach the server.' }; emit(); return state;
+  }
+};
+
+/** Send a study request to a friend (or invite them into your running session). */
+export const sendStudyRequest = (userId) => post('/api/study/invite', { userId });
+export const answerStudyRequest = (sessionId, accept) => post('/api/study/respond', { sessionId, accept });
+export const cancelStudyRequest = (userId) => post('/api/study/cancel', { userId });
+export const leaveStudySession = () => post('/api/study/leave');
+
+function start() {
+  if (timer) return;
+  refreshStudy();
+  timer = setInterval(() => { if (!document.hidden) refreshStudy(); }, POLL_MS);
+}
+function stop() { clearInterval(timer); timer = null; }
+
+/** → { loaded, session, incoming, error } kept live while mounted. */
+export function useStudyTracker() {
+  const [s, setS] = useState(state);
+  useEffect(() => {
+    subs.add(setS);
+    setS(state);
+    start();
+    return () => { subs.delete(setS); if (!subs.size) stop(); };
+  }, []);
   return s;
-}
-
-/** The running total for one field, with `shown` (today, maybe ahead of the server) on top. */
-export function sinceValue(s, k, shown) {
-  if (!s) return 0;
-  const l = s.last?.[k];
-  const extra = l != null && Number.isFinite(shown) && shown >= l ? shown - l : 0;
-  return (s.acc?.[k] || 0) + extra;
-}
-
-/** 'start' (since the tracker opened, the default) or 'today'. */
-export function getTrackerView() {
-  try { return localStorage.getItem(VIEW_KEY) === 'today' ? 'today' : 'start'; } catch { return 'start'; }
-}
-export function setTrackerView(v) {
-  try { localStorage.setItem(VIEW_KEY, v === 'today' ? 'today' : 'start'); } catch { /* private mode */ }
 }
