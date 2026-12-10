@@ -232,6 +232,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 {/* Amboss Quest: a hub of sub-modes. 200 Concepts is a normal bank. */}
                 <Route path="/amboss-quest" element={<RouteErrorBoundary name="AmbossQuest"><AmbossQuest /></RouteErrorBoundary>} />
                 <Route path="/amboss-200-concepts" element={<RouteErrorBoundary name="Amboss200Concepts"><Amboss200 /></RouteErrorBoundary>} />
+                <Route path="/amboss-200-concise" element={<RouteErrorBoundary name="Amboss200Concise"><Amboss200 concise /></RouteErrorBoundary>} />
                 <Route path="/amboss-ethics" element={<RouteErrorBoundary name="AmbossEthics"><AmbossEthics /></RouteErrorBoundary>} />
                 <Route path="/amboss-qbank" element={<RouteErrorBoundary name="AmbossQbank"><AmbossQbank /></RouteErrorBoundary>} />
                 <Route path="/kaplan" element={<RouteErrorBoundary name="KaplanHub"><KaplanHub /></RouteErrorBoundary>} />

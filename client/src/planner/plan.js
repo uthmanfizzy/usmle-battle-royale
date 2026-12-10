@@ -21,6 +21,7 @@ export const PLANNER_MODES = [
   Q('question_bank_practice', 'Medworld', '📚', 90, 'Question banks'),
   Q('amboss_qbank', 'Amboss Qbank', '🗂️', 120, 'Question banks'),
   Q('amboss_200_concepts_practice', 'Amboss 200 Concepts', '🧭', 120, 'Question banks'),
+  Q('amboss_200_concise', 'Amboss 200 Concepts Concise', '✂️', 75, 'Question banks'),
   Q('medrx_practice', 'MedRx', '℞', 120, 'Question banks'),
   Q('mehlman_rapid_fire_practice', 'Mehlman Rapid Fire', '⚡', 30, 'Question banks'),
   Q('saudi_mle_practice', 'Saudi MLE', '📗', 90, 'Question banks'),

@@ -44,6 +44,8 @@ const COUNTS = [10, 20, 40, 0]; // 0 = every question that matches
 // The Medworld clocks: 80 s to answer, 85 s on the explanation.
 const TIME_LIMIT = 80;
 const EXPL_LIMIT = 85;
+// Concise: the short stems need less time to read (as Medworld Concise).
+const CONCISE_TIME_LIMIT = 40;
 const TIMED_KEY = 'mv_amboss200_timed';
 const SEL_KEY = 'mv_amboss200_systems';
 const RATE_KEY = 'mv_amboss200_ratings';
@@ -108,7 +110,7 @@ function Ring({ value, size = 44, stroke = 5, children }) {
 }
 
 // ── Basecamp ────────────────────────────────────────────────────────────────
-function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, count, setCount, timed, setTimed, onStart, starting, startError }) {
+function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, count, setCount, timed, setTimed, onStart, starting, startError, concise, answerLimit }) {
   const systems = catalog || [];
   const chosen = systems.filter(s => picked.includes(s.id));
   const ratingCount = (k) => chosen.reduce((n, s) => n + ((s.ratings || {})[k] || 0), 0);
@@ -129,8 +131,10 @@ function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, coun
         </div>
         <div className="a2-hero-text">
           <p className="a2-kicker">Amboss Quest · Expedition</p>
-          <h1 className="a2-title">200 Concepts</h1>
-          <p className="a2-sub">The concepts that turn up on every Step 1 exam. Pick your route, answer each one, and collect the high-yield facts on the way.</p>
+          <h1 className="a2-title">200 Concepts{concise && <> · Concise</>}</h1>
+          <p className="a2-sub">{concise
+            ? 'The same 200 concepts with the stems cut down to the clues that decide the answer. Same choices, same high-yield cards.'
+            : 'The concepts that turn up on every Step 1 exam. Pick your route, answer each one, and collect the high-yield facts on the way.'}</p>
           {catalog && (
             <div className="a2-overall">
               <Ring value={total ? charted / total : 0} size={54} stroke={6}><b>{total ? Math.round((charted / total) * 100) : 0}%</b></Ring>
@@ -196,7 +200,7 @@ function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, coun
           <h2>4 · Pace</h2>
           <div className="a2-seg">
             <button type="button" className={!timed ? 'is-on' : ''} onClick={() => { sfx.select(); setTimed(false); }}>Untimed</button>
-            <button type="button" className={timed ? 'is-on' : ''} onClick={() => { sfx.select(); setTimed(true); }}>⏱ Timed · {TIME_LIMIT}s + {EXPL_LIMIT}s review</button>
+            <button type="button" className={timed ? 'is-on' : ''} onClick={() => { sfx.select(); setTimed(true); }}>⏱ Timed · {answerLimit}s + {EXPL_LIMIT}s review</button>
           </div>
         </div>
       </section>
@@ -299,17 +303,17 @@ function RateBar({ current, onRate, problem }) {
 }
 
 // ── Expedition ──────────────────────────────────────────────────────────────
-function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed, combo, score, rating, onRate, rateProblem, signedIn }) {
+function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed, combo, score, rating, onRate, rateProblem, signedIn, concise, answerLimit }) {
   const q = qs[idx];
   // Two clocks, as in Medworld: the question's, then the
   // explanation's. The explanation clock can be paused; when it runs out an
   // unrated question waits for a rating (rating is what moves you on), and
   // anyone who cannot rate is moved on.
-  const [time, setTime] = useState(TIME_LIMIT);
+  const [time, setTime] = useState(answerLimit);
   const [explTime, setExplTime] = useState(EXPL_LIMIT);
   const [explPaused, setExplPaused] = useState(false);
   const [rated, setRated] = useState(false);
-  useEffect(() => { setTime(TIME_LIMIT); setExplTime(EXPL_LIMIT); setExplPaused(false); setRated(false); }, [idx]);
+  useEffect(() => { setTime(answerLimit); setExplTime(EXPL_LIMIT); setExplPaused(false); setRated(false); }, [idx, answerLimit]);
   useEffect(() => {
     if (!timed || picked !== null) return undefined;
     if (time <= 0) { onAnswer(-1); return undefined; }
@@ -338,7 +342,9 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
   const hyRef = useRef(null);
   const stemVisible = useMemo(() => toStemVisibleText(q.question || ''), [q]);
   const hyVisible = useMemo(() => hyModel(q).visible, [q]);
-  const stemShown = useMemo(() => resolveHighlights(stemVisible, hl.rows.filter(h => h.region === 'question')), [stemVisible, hl.rows]);
+  // Stem highlights are offsets into the full stem, so a concise stem shows
+  // none and cannot be marked; the HY card is the same in both, so its marks stay.
+  const stemShown = useMemo(() => (concise ? [] : resolveHighlights(stemVisible, hl.rows.filter(h => h.region === 'question'))), [concise, stemVisible, hl.rows]);
   const hyShown = useMemo(() => resolveHighlights(hyVisible, hl.rows.filter(h => (h.region || 'explanation') === 'explanation')), [hyVisible, hl.rows]);
   const hySegments = useMemo(() => offsetsToSegments(hyVisible, hyShown), [hyVisible, hyShown]);
   const canMarkExpl = rights.loggedIn || rights.isAdmin;
@@ -384,7 +390,7 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
         </div>
       </div>
       {timed && picked === null && (
-        <div className={`a2-timer${time <= 5 ? ' is-low' : time <= 10 ? ' is-mid' : ''}`}><div style={{ width: `${(time / TIME_LIMIT) * 100}%` }} /><span>{time}s</span></div>
+        <div className={`a2-timer${time <= 5 ? ' is-low' : time <= 10 ? ' is-mid' : ''}`}><div style={{ width: `${(time / answerLimit) * 100}%` }} /><span>{time}s</span></div>
       )}
       {hl.error && <p className="a2-hl-error" role="alert">{hl.error}</p>}
 
@@ -405,7 +411,7 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
           <div className="a2-stem">
             <div className="stem-text" ref={stemRef}>{renderStem(q.question, { highlights: stemShown })}</div>
           </div>
-          {rights.authoringOfficial && (
+          {rights.authoringOfficial && !concise && (
             <ExplanationHighlightToolbar
               containerRef={stemRef}
               highlights={stemShown}
@@ -557,7 +563,9 @@ function Summit({ results, score, bestCombo, onAgain, onMissed, ratings }) {
 }
 
 // ── Page ────────────────────────────────────────────────────────────────────
-export default function Amboss200() {
+export default function Amboss200({ concise = false }) {
+  const answerLimit = concise ? CONCISE_TIME_LIMIT : TIME_LIMIT;
+  const studyMode = concise ? 'amboss_200_concise' : 'amboss_200_concepts_practice';
   const [catalog, setCatalog] = useState(null);
   const [error, setError] = useState('');
   const [picked, setPicked] = useState(() => { try { return JSON.parse(localStorage.getItem(SEL_KEY)) || []; } catch { return []; } });
@@ -578,8 +586,8 @@ export default function Amboss200() {
   const [flash, setFlash] = useState(null);
 
   const q = qs[idx];
-  const study = useStudySession({ mode: 'amboss_200_concepts_practice', active: phase === 'run', subject: q?.subject || null });
-  useStudyActivity(phase === 'run' ? 'Amboss 200 Concepts' : null, null, 'amboss_200_concepts_practice');
+  const study = useStudySession({ mode: studyMode, active: phase === 'run', subject: q?.subject || null });
+  useStudyActivity(phase === 'run' ? (concise ? 'Amboss 200 Concepts Concise' : 'Amboss 200 Concepts') : null, null, studyMode);
 
   const loadCatalog = useCallback(() => {
     if (!getToken()) { setError('Sign in to start an expedition — your progress is saved to your account.'); return; }
@@ -616,6 +624,7 @@ export default function Amboss200() {
     try {
       const qsParams = new URLSearchParams({ subjects: picked.join(','), count: String(count || 200) });
       if (rateSel.length) qsParams.set('ratings', rateSel.join(','));
+      if (concise) qsParams.set('concise', '1');
       const r = await authFetch(`/api/amboss200/run?${qsParams}`);
       const d = await r.json();
       if (!d.questions?.length) throw new Error(rateSel.length ? 'No questions in those systems have that rating.' : 'No questions came back.');
@@ -676,19 +685,19 @@ export default function Amboss200() {
 
       <header className="a2-top">
         <button type="button" className="a2-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>
-        <span className="a2-brand">🧭 <b>200 Concepts</b></span>
+        <span className="a2-brand">🧭 <b>200 Concepts{concise ? ' · Concise' : ''}</b></span>
         <SfxToggle />
       </header>
 
       <main className="a2-main">
         {phase === 'camp' && (
           <Basecamp catalog={catalog} error={error} picked={picked} setPicked={setPicked} rateSel={rateSel} setRateSel={setRateSel}
-            count={count} setCount={setCount} timed={timed} setTimed={setTimed} onStart={start} starting={starting} startError={startError} />
+            count={count} setCount={setCount} timed={timed} setTimed={setTimed} onStart={start} starting={starting} startError={startError} concise={concise} answerLimit={answerLimit} />
         )}
         {phase === 'run' && q && (
           <Expedition qs={qs} idx={idx} results={results} picked={choice} onAnswer={answer} onNext={next} onQuit={quit}
             timed={timed} combo={combo} score={score}
-            rating={ratings[q.id] || null} onRate={(k) => saveRating(q.id, k)} rateProblem={rateProblem} signedIn={signedIn} />
+            rating={ratings[q.id] || null} onRate={(k) => saveRating(q.id, k)} rateProblem={rateProblem} signedIn={signedIn} concise={concise} answerLimit={answerLimit} />
         )}
         {phase === 'summit' && (
           <Summit results={results.filter(Boolean)} score={score} bestCombo={bestCombo} ratings={ratings}

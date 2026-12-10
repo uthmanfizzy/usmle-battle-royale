@@ -54,6 +54,21 @@ export default function AmbossQuest() {
 
         <button
           className="ms-journey-card ms-journey-card--amboss"
+          onClick={() => { window.location.href = '/amboss-200-concise'; }}
+        >
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">✂️</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">200 CONCEPTS · CONCISE</span>
+            <span className="ms-journey-sub">
+              The same 200 concepts with short stems: just the clues that decide the answer, same HY cards.
+            </span>
+          </div>
+        </button>
+
+        <button
+          className="ms-journey-card ms-journey-card--amboss"
           onClick={() => { window.location.href = '/amboss-ethics'; }}
         >
           <div className="ms-journey-art" aria-hidden="true">

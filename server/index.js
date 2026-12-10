@@ -5860,6 +5860,16 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
  */
 const AMBOSS200_TAG = JSON.stringify(['amboss_200_concepts']);
 const AMBOSS200_HY = require('./amboss200/hy');
+// 200 Concepts · Concise: a short stem per question (?concise=1 on /run).
+const AMBOSS200_CONCISE = require('./amboss200/concise');
+// The concise stem, with {table} filled from the full stem's table rows.
+function amboss200ConciseStem(id, full) {
+  const short = AMBOSS200_CONCISE[id];
+  if (!short) return full;
+  if (!short.includes('{table}')) return short;
+  const rows = String(full || '').split(/\r?\n/).filter(l => l.includes('|'));
+  return short.replace('{table}', rows.join('\n'));
+}
 
 // The catalog only needs these; the full rows carry data:-URI figures.
 const AMBOSS200_LIGHT = 'id, question_id, category';
@@ -5919,6 +5929,7 @@ app.get('/api/amboss200/run', requireAuth, async (req, res) => {
   const count = Math.min(200, Math.max(1, parseInt(req.query.count, 10) || 20));
   // Optional "study by my rating": any of the six ratings and/or 'unrated'.
   const ratingFilter = String(req.query.ratings || '').split(',').filter(k => MEDWORLD_RATINGS.includes(k) || k === 'unrated');
+  const concise = req.query.concise === '1';
   try {
     let rows = await amboss200Rows(subjects);
     if (ratingFilter.length) {
@@ -5934,7 +5945,10 @@ app.get('/api/amboss200/run', requireAuth, async (req, res) => {
     }
     const picked = shuffle(rows).slice(0, count).map(r => {
       const q = fromDb(r);
-      return { ...q, hy: AMBOSS200_HY[q.id] || null };
+      const out = { ...q, hy: AMBOSS200_HY[q.id] || null };
+      // Concise swaps only the stem: choices, answer, figure and HY card stay.
+      if (concise) out.question = amboss200ConciseStem(q.id, q.question);
+      return out;
     });
     res.json({ questions: picked });
   } catch (err) {
@@ -14888,6 +14902,7 @@ const FA_STUDY_MODES = {
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation
   amboss_200_concepts_practice: { perItem: 180 }, // a long vignette and its HY explanation
+  amboss_200_concise: { perItem: 120 },          // 200 Concepts Concise: a short stem and the same HY explanation
   amboss_hy_ethics: { perItem: 90 },             // an ethics dilemma and its rule card
   amboss_qbank: { perItem: 240 },                // a vignette, the hint and every choice's explanation
   kaplan_hy_ethics: { perItem: 90 },             // a Kaplan ethics case file and its verdict

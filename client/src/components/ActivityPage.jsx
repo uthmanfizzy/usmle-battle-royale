@@ -55,6 +55,7 @@ const MODE_META = {
   oet_practice:           { icon: '🇬🇧', label: 'OET'               },
   clinical_practice:      { icon: '🩺', label: 'Clinical'          },
   amboss_200_concepts_practice: { icon: '🧭', label: 'Amboss 200 Concepts' },
+  amboss_200_concise: { icon: '✂️', label: 'Amboss 200 Concepts Concise' },
   medrx_practice:         { icon: '℞', label: 'MedRx'             },
   amboss_hy_ethics:       { icon: '⚖️', label: 'Amboss HY Ethics'  },
   amboss_qbank:           { icon: '🗂️', label: 'Amboss Qbank'      },
