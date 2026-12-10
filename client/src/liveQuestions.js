@@ -22,7 +22,7 @@ let timer = null;
  *   quick  — one-line rapid recall (Inner Circle Rapid Recall, Medworld
  *            Rapid, MedRx Rapid, the HY Fun Rapid banks),
  *   medium — short vignettes (Medworld Concise, Inner Circle Clinical
- *            Application),
+ *            Application, the HY Diseases / Pathology / Pharmacology qbanks),
  *   long   — full vignettes (Medworld Original, Inner Circle Challenge).
  * Anything else counts toward the total only.
  */
@@ -31,6 +31,7 @@ const LENGTH_OF_MODE = {
   inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick',
   hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
   uw_concise: 'medium', inner_circle_ca: 'medium',
+  hy_diseases: 'medium', hy_pathology: 'medium', hy_pharmacology: 'medium',
   medworld: 'long', inner_circle_ch: 'long',
 };
 /** Modes whose cards are not questions (buzzword drills): they never reach
