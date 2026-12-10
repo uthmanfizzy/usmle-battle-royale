@@ -3,45 +3,6 @@
  * notes, part 3 (cases 137-204). Same shape as hemoncMore1.js.
  */
 export default {
-  uwc_ho137: {
-    hy: [
-      'CD20 is a surface marker on mature B cells.',
-      'Rituximab is an anti-CD20 monoclonal antibody.',
-      'R-CHOP (rituximab plus CHOP) is standard for diffuse large B-cell lymphoma.',
-      'Screen for hepatitis B first, because rituximab can reactivate it.',
-    ],
-    n: {
-      'Infliximab': ['Infliximab blocks TNF-alpha.', 'Crohn disease or rheumatoid arthritis.'],
-      'Interleukin-2': ['IL-2 (aldesleukin) stimulates T cells.', 'Metastatic melanoma or renal cell carcinoma.'],
-      'Imatinib': ['Imatinib inhibits BCR-ABL and c-KIT, not CD20.', 'CML with t(9;22), or a c-KIT mutant GIST.'],
-    },
-  },
-  uwc_ho138: {
-    hy: [
-      'Endemic Burkitt lymphoma presents as a fast-growing jaw mass in African children and young adults.',
-      't(8;14) places MYC next to the IgH locus.',
-      'Very high proliferation and apoptosis give a starry-sky pattern.',
-      'It is strongly EBV associated.',
-    ],
-    n: {
-      'BCL2 overexpression': ['BCL2 is the follicular lymphoma lesion.', 'Slow-growing follicular lymphoma.'],
-      'BCR-ABL1 fusion': ['That is CML.', 'Chronic myeloid leukemia.'],
-      'BRAF mutation': ['BRAF V600E is in hairy cell leukemia, melanoma and papillary thyroid cancer.', 'Hairy cell leukemia or melanoma.'],
-    },
-  },
-  uwc_ho139: {
-    hy: [
-      'EBV infects B cells via CD21 and drives proliferation.',
-      'HIV weakens T-cell control of EBV-infected B cells.',
-      'This leads to Burkitt, DLBCL and primary CNS lymphoma.',
-      'HIV-associated Burkitt often involves the gut.',
-    ],
-    n: {
-      'Helicobacter pylori': ['H. pylori causes gastric MALT lymphoma.', 'Low-grade gastric lymphoma.'],
-      'Hepatitis B virus': ['HBV causes liver cancer, not lymphoma.', 'Hepatocellular carcinoma.'],
-      'Human herpesvirus 8': ['HHV-8 causes Kaposi sarcoma and primary effusion lymphoma.', 'Lymphoma confined to a pleural or peritoneal effusion in AIDS.'],
-    },
-  },
   uwc_ho140: {
     hy: [
       'Stored blood contains citrate as an anticoagulant.',
@@ -131,32 +92,6 @@ export default {
       'Apoptosis inhibition': ['That is BCL2 in follicular lymphoma.', 'Follicular lymphoma.'],
       'DNA repair': ['MYC does not repair DNA.', 'BRCA or mismatch repair defects.'],
       'G1-to-S transition': ['That is cyclin D1 in mantle cell lymphoma.', 'Mantle cell lymphoma.'],
-    },
-  },
-  uwc_ho147: {
-    hy: [
-      'EBV causes infectious mononucleosis (heterophile positive).',
-      'EBV is linked to nasopharyngeal carcinoma, Burkitt, Hodgkin and post-transplant lymphoma.',
-      'Nasopharyngeal carcinoma is common in southern China.',
-      'EBV also causes oral hairy leukoplakia in HIV.',
-    ],
-    n: {
-      'Cervical carcinoma': ['Cervical cancer is caused by HPV, not EBV.', 'Woman with postcoital bleeding and high-risk HPV 16/18.'],
-      'Hepatocellular carcinoma': ['That is HBV or HCV.', 'Chronic viral hepatitis.'],
-      'Kaposi sarcoma': ['That is HHV-8.', 'AIDS with purple skin lesions.'],
-    },
-  },
-  uwc_ho148: {
-    hy: [
-      'BCL2 prevents release of cytochrome c from mitochondria.',
-      'It blocks BAX and BAK pore formation.',
-      'Cytochrome c normally activates caspase 9 via the apoptosome.',
-      'Overexpression in follicular lymphoma lets B cells survive too long.',
-    ],
-    n: {
-      'DNA mismatch accumulation': ['That is mismatch repair (MSH2, MLH1).', 'Lynch syndrome.'],
-      'Nuclear transcription': ['BCL2 does not control transcription.', 'MYC or other transcription factors.'],
-      'RAS-induced signaling': ['RAS is controlled by GTPase activating proteins (NF1).', 'Neurofibromatosis type 1.'],
     },
   },
   uwc_ho149: {
@@ -328,19 +263,6 @@ export default {
       'Low EPO, low retics, normal MCV': ['EPO is high, not low, in aplastic anemia.', 'Anemia of chronic kidney disease.'],
     },
   },
-  uwc_ho162: {
-    hy: [
-      'A lymph node with a mixed reactive background and owl-eye cells is classic Hodgkin lymphoma.',
-      'Reed-Sternberg cells come from germinal center B cells, so the tumor is lymphoid.',
-      'They are CD15+ and CD30+ and usually lose B-cell markers such as CD20.',
-      'Hodgkin spreads in order to neighbouring node groups, which guides staging and radiation fields.',
-    ],
-    n: {
-      'Respiratory epithelium': ['The tissue is a lymph node full of lymphocytes, not lung.', 'Lung carcinoma in a smoker with keratin or glands on biopsy.'],
-      'Thyroid gland': ['The neck swelling is a node, not thyroid tissue.', 'Papillary thyroid cancer with Orphan Annie nuclei and psammoma bodies.'],
-      'Myeloid precursors': ['Reed-Sternberg cells are B-cell derived.', 'AML or a myeloid sarcoma with MPO-positive cells.'],
-    },
-  },
   uwc_ho163: {
     hy: [
       'Lead poisoning: colicky abdominal pain, constipation, neuropathy, cognitive change and anemia.',
@@ -352,19 +274,6 @@ export default {
       'Acute intermittent porphyria': ['AIP causes pain but no anemia or basophilic stippling.', 'Young woman with pain, neuropsychiatric signs and dark urine after fasting or a CYP inducer.'],
       'Acute leukemia': ['Leukemia shows blasts, not stippled small red cells.', 'Fatigue, bleeding and infection with blasts on the smear.'],
       'Atrophic gastritis': ['Atrophic gastritis causes B12 deficiency with large cells.', 'Pernicious anemia with macrocytes and neuropathy.'],
-    },
-  },
-  uwc_ho164: {
-    hy: [
-      't(14;18) moves BCL2 next to the IgH enhancer, so BCL2 is overexpressed.',
-      'BCL2 blocks the mitochondrial (intrinsic) apoptosis pathway.',
-      'Cells survive too long rather than divide fast, so follicular lymphoma is indolent.',
-      'Painless nodes wax and wane; transformation to DLBCL is the main risk.',
-    ],
-    n: {
-      'HER2 overexpression': ['HER2 is amplified in breast and gastric cancer, not lymphoma.', 'HER2-positive breast cancer treated with trastuzumab.'],
-      'BCR-ABL1 hybrid': ['BCR-ABL1 comes from t(9;22).', 'CML with massive splenomegaly and basophilia.'],
-      'MYC overexpression': ['MYC comes from t(8;14).', 'Burkitt lymphoma with a starry-sky pattern.'],
     },
   },
   uwc_ho165: {
@@ -508,19 +417,6 @@ export default {
       'Bone marrow': ['The marrow responds to EPO but does not sense oxygen.', 'A question about where EPO acts (CFU-E in the marrow).'],
       'Brain': ['The brainstem senses CO2 to drive breathing, not EPO release.', 'Central chemoreceptor control of ventilation.'],
       'Liver': ['The liver is the main EPO source only in the fetus.', 'Fetal erythropoietin production, or EPO from hepatocellular carcinoma.'],
-    },
-  },
-  uwc_ho177: {
-    hy: [
-      'Multiple myeloma: hyperCalcemia, Renal failure, Anemia and Bone lesions (CRAB).',
-      'A monoclonal M spike in the gamma region on SPEP.',
-      'Light chains in urine (Bence Jones protein) cause cast nephropathy.',
-      'Smear shows rouleaux; marrow has 10% or more clonal plasma cells.',
-    ],
-    n: {
-      'Iron deficiency': ['Iron deficiency does not cause an M spike or lytic bone lesions.', 'Microcytic anemia with low ferritin from blood loss.'],
-      'Cobalamin deficiency': ['B12 deficiency causes macrocytosis and neuropathy, not an M spike.', 'Pernicious anemia or vegan diet with megaloblasts.'],
-      'Chronic lymphocytic leukemia': ['CLL causes lymphocytosis and usually low, not monoclonal, gamma globulins.', 'Older adult with smudge cells and CD5+ B cells.'],
     },
   },
   uwc_ho178: {
@@ -679,19 +575,6 @@ export default {
       'Direct thrombin inhibitor': ['Thrombin inhibitors prolong the thrombin time.', 'Dabigatran or argatroban with a long thrombin time.'],
     },
   },
-  uwc_ho190: {
-    hy: [
-      'Rouleaux are red cells stacked like coins.',
-      'High plasma proteins neutralize the negative surface charge that keeps cells apart.',
-      'Paraproteins in myeloma or Waldenström macroglobulinemia are the classic cause.',
-      'Rouleaux raise the ESR; check SPEP and free light chains.',
-    ],
-    n: {
-      'Chronic GI blood loss': ['Blood loss causes small pale cells, not stacking.', 'Microcytic iron deficiency from colon cancer.'],
-      'Cold agglutinin production': ['Cold agglutinins cause irregular clumps that vanish on warming.', 'Mycoplasma infection or EBV with cold hemolysis.'],
-      'Mechanical red cell injury': ['Mechanical injury causes schistocytes.', 'Prosthetic valve, TTP or DIC.'],
-    },
-  },
   uwc_ho191: {
     hy: [
       'Each unit transfused adds iron that the body cannot excrete.',
@@ -703,32 +586,6 @@ export default {
       'Erythropoietin': ['EPO is already very high in thalassemia; more does not remove iron.', 'Anemia of chronic kidney disease.'],
       'Cobalamin': ['B12 treats megaloblastic anemia, not iron overload.', 'Pernicious anemia with neuropathy.'],
       'Ascorbic acid': ['Vitamin C increases iron absorption and can worsen overload.', 'Scurvy, or helping iron absorption in iron deficiency.'],
-    },
-  },
-  uwc_ho192: {
-    hy: [
-      'EBV infects B cells through CD21.',
-      'Infected B cells present viral antigen on MHC I.',
-      'CD8+ cytotoxic T cells expand to kill them; these are the atypical lymphocytes.',
-      'They are large with abundant cytoplasm that scallops around red cells.',
-    ],
-    n: {
-      'CD4+ helper lymphocytes': ['Helper cells help but are not the expanded atypical cells.', 'HIV infection, which depletes CD4+ cells.'],
-      'CD14+ monocytes': ['Monocytes are not lymphocytes.', 'Monocytosis in TB or recovery from infection.'],
-      'CD21+ lymphocytes': ['CD21+ B cells are the infected cells, a small fraction.', 'Question about the EBV receptor.'],
-    },
-  },
-  uwc_ho193: {
-    hy: [
-      'Primary myelofibrosis: JAK2 (or CALR/MPL) mutation with marrow fibrosis.',
-      'Massive splenomegaly from extramedullary hematopoiesis.',
-      'Teardrop cells and a leukoerythroblastic smear; dry tap on aspiration.',
-      'Symptoms: weight loss, night sweats, early satiety; ruxolitinib helps.',
-    ],
-    n: {
-      'Acute promyelocytic leukemia': ['APL presents acutely with DIC, not a massive spleen.', 'Bleeding with promyelocytes full of Auer rods.'],
-      'Chronic lymphocytic leukemia': ['CLL is a lymphocytosis without JAK2 mutation.', 'Older adult with smudge cells and nodes.'],
-      'High-grade non-Hodgkin lymphoma': ['High-grade lymphoma presents with growing nodes or masses.', 'Rapidly enlarging node with sheets of large B cells.'],
     },
   },
   uwc_ho194: {
@@ -757,19 +614,6 @@ export default {
       'Clonal plasma cells': ['That is myeloma.', 'Older adult with an M spike, bone pain and renal failure.'],
     },
   },
-  uwc_ho196: {
-    hy: [
-      'EML4-ALK fusion creates a constitutively active tyrosine kinase.',
-      'CML’s BCR-ABL is also a constitutively active tyrosine kinase.',
-      'Both respond to small-molecule kinase inhibitors.',
-      'Crizotinib/alectinib for ALK; imatinib for BCR-ABL.',
-    ],
-    n: {
-      'Burkitt lymphoma': ['Burkitt is driven by MYC, a transcription factor.', 'A cancer driven by transcription factor overexpression.'],
-      'Follicular lymphoma': ['Follicular lymphoma is driven by BCL2, blocking apoptosis.', 'A cancer driven by failed apoptosis.'],
-      'Li-Fraumeni syndrome': ['Li-Fraumeni is TP53 tumor suppressor loss.', 'Family with sarcoma, breast cancer and brain tumors at young ages.'],
-    },
-  },
   uwc_ho197: {
     hy: [
       'Rasburicase is recombinant urate oxidase.',
@@ -796,32 +640,6 @@ export default {
       'Tumor suppressor protein': ['JAK2 is an oncogene, activated by gain-of-function.', 'TP53, RB or APC loss.'],
     },
   },
-  uwc_ho199: {
-    hy: [
-      'Leukemoid reaction: WBC over 50,000 with left shift from infection or inflammation.',
-      'High LAP score separates it from CML.',
-      'Döhle bodies, toxic granulation and vacuoles are typical.',
-      'It resolves when the infection is treated.',
-    ],
-    n: {
-      'Basophilic stippling': ['Stippling reflects clumped ribosomes in red cells, not an infection response.', 'Lead poisoning (renovation worker with colic) or thalassemia.'],
-      'Hypersegmented neutrophils': ['These mean impaired DNA synthesis, not an infection response.', 'B12 or folate deficiency with macrocytic anemia.'],
-      'Blasts with Auer rods': ['A high LAP and left shift mean a reactive, not leukemic, picture.', 'AML: many myeloblasts (20% or more) with Auer rods, often with cytopenias.'],
-    },
-  },
-  uwc_ho200: {
-    hy: [
-      'Bortezomib reversibly blocks the 26S proteasome.',
-      'Ubiquitinated misfolded proteins build up inside cells.',
-      'ER stress and the unfolded protein response trigger apoptosis.',
-      'Myeloma cells, which make huge amounts of protein, are especially sensitive.',
-    ],
-    n: {
-      'Augmented cytotoxic T-cell response': ['That is checkpoint inhibitors.', 'Melanoma or lung cancer on anti-PD-1.'],
-      'Decreased DNA methylation': ['That is azacitidine or decitabine.', 'MDS treated with hypomethylating agents.'],
-      'Impaired RNA splicing': ['Bortezomib does not target the spliceosome.', 'MDS with SF3B1 spliceosome mutation.'],
-    },
-  },
   uwc_ho201: {
     hy: [
       'HER2 is a transmembrane receptor tyrosine kinase of the EGFR family.',
@@ -846,32 +664,6 @@ export default {
       'Abnormal neurologic exam': ['Neuro signs are common but not required.', 'Part of the classic pentad.'],
       'Elevated aminotransferases': ['Liver injury is not a feature of TTP.', 'HELLP syndrome in pregnancy.'],
       'Fever': ['Fever is part of the pentad but not required.', 'Part of the classic pentad.'],
-    },
-  },
-  uwc_ho203: {
-    hy: [
-      'Hairy cell leukemia: middle-aged man, pancytopenia, massive spleen, no nodes.',
-      'Dry tap from marrow fibrosis.',
-      'Cells have hair-like projections, TRAP+, CD11c+, CD103+, BRAF V600E.',
-      'Purine analogs such as cladribine are very effective.',
-    ],
-    n: {
-      'Intraerythrocytic ring forms': ['Ring forms are malaria parasites; malaria causes fever and hemolysis, not a dry tap.', 'Cyclic fevers after travel to an endemic area, with ring forms on a thick smear.'],
-      'Myeloid cells with Auer rods': ['Auer rods mean AML, which rarely gives a massive spleen with a dry tap.', 'Older adult with fatigue and bleeding and MPO-positive blasts.'],
-      'Positive heterophile antibodies': ['A positive Monospot means EBV mono, which does not cause pancytopenia with a dry tap.', 'Teen with fever, sore throat, posterior nodes and atypical lymphocytes.'],
-    },
-  },
-  uwc_ho204: {
-    hy: [
-      'Primary myelofibrosis: dry tap and reticulin/collagen fibrosis.',
-      'Clusters of atypical megakaryocytes secrete TGF-beta and PDGF.',
-      'Massive hepatosplenomegaly from extramedullary hematopoiesis.',
-      'Teardrop cells on the smear.',
-    ],
-    n: {
-      'Sheets of plasma cells': ['That is myeloma.', 'Bone pain, M spike and hypercalcemia.'],
-      'Dysplasia in all 3 lineages': ['That is MDS, usually without massive splenomegaly.', 'Cytopenias after chemotherapy with pseudo-Pelger cells.'],
-      'Marrow replaced by fat': ['That is aplastic anemia, with no big spleen.', 'Pancytopenia after a drug or virus.'],
     },
   },
 };

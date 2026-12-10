@@ -120,7 +120,6 @@ export default [
   { from: 'uwc_ho115', q: 'Abdominal pain, confusion and darkening urine improved by IV dextrose. Pathway?' },
   { from: 'uwc_ho116', q: 'Hemoglobin mutation lowers P50 to 20 mm Hg. Consequence?' },
   { from: 'uwc_ho117', q: 'Which shifts the oxygen dissociation curve to the LEFT?' },
-  { from: 'uwc_ho119', q: 'Leukemic cells mature with all-trans retinoic acid in culture. Condition?' },
   { from: 'uwc_ho122', q: 'Isolated single beta subunits: shape of their oxygen curve?', a: 'Hyperbolic, high affinity', n: ['Sigmoid, high affinity', 'Sigmoid, normal affinity', 'Sigmoid, low affinity'] },
   { from: 'uwc_ho124', q: 'Cyanide fumes treated with hydroxocobalamin. How does it help?', a: 'Binds cyanide away from cytochrome iron', n: ['Increases anaerobic glycolysis', 'Provides sulfur donors', 'Induces methemoglobin'] },
   { from: 'uwc_ho125', q: 'Nitrite exposure with cyanosis that does not improve on oxygen. Which value stays normal?', a: 'PaO2', n: ['Oxygen saturation', 'Oxygen content', 'Oxygen delivery'] },

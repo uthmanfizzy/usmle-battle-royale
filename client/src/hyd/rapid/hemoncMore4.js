@@ -133,19 +133,6 @@ export default {
       'Tumor-driven osteoblast activation': ['Osteoblastic lesions are sclerotic, not lytic.', 'Prostate cancer metastases with sclerotic bone lesions.'],
     },
   },
-  uwc_ho215: {
-    hy: [
-      'In myelofibrosis, the scarred marrow cannot make blood.',
-      'Hematopoiesis moves to the spleen and liver (extramedullary hematopoiesis).',
-      'The spleen shows islands of erythroid, myeloid and megakaryocytic precursors.',
-      'Teardrop cells and a leukoerythroblastic smear complete the picture.',
-    ],
-    n: {
-      'Macrophages with fibrillary cytoplasm': ['Tissue-paper macrophages are Gaucher cells.', 'Gaucher disease: glucocerebrosidase deficiency with bone crises.'],
-      'Noncaseating granulomas': ['Granulomas mean sarcoidosis or similar.', 'Sarcoidosis with hilar nodes and splenic granulomas.'],
-      'Hemosiderin-laden fibrous nodules': ['Gamna-Gandy bodies form in congestive splenomegaly.', 'Portal hypertension with a congested spleen.'],
-    },
-  },
   uwc_ho216: {
     hy: [
       'Reactive thrombocytosis follows infection, inflammation, iron deficiency or splenectomy.',
@@ -185,19 +172,6 @@ export default {
       'Low ADAMTS13': ['Low ADAMTS13 is TTP, with MAHA and neurologic signs.', 'Fever, confusion, schistocytes and low platelets.'],
     },
   },
-  uwc_ho220: {
-    hy: [
-      'Urine dipsticks detect albumin and miss light chains.',
-      'A negative dipstick with high 24-h protein means light chains.',
-      'Lambda and kappa free light chains are small enough to filter.',
-      'They form casts in distal tubules (myeloma kidney).',
-    ],
-    n: {
-      'Gamma heavy chains': ['Free heavy chains are not filtered as Bence Jones protein.', 'Rare heavy chain disease.'],
-      'Immunoglobulin A': ['Intact IgA is too large to filter normally.', 'Serum M spike in IgA myeloma.'],
-      'Immunoglobulin G': ['Intact IgG is too large to filter normally.', 'Serum M spike in IgG myeloma.'],
-    },
-  },
   uwc_ho222: {
     hy: [
       'Trastuzumab is IgG1 against HER2.',
@@ -222,19 +196,6 @@ export default {
       'Cardiomyopathy': ['Cardiomyopathy is the trastuzumab and anthracycline toxicity.', 'Doxorubicin or trastuzumab therapy.'],
       'Immune-mediated toxicity': ['That follows checkpoint inhibitors.', 'Colitis or pneumonitis on anti-PD-1 therapy.'],
       'Peripheral neuropathy': ['That follows vinca alkaloids, taxanes or platinum drugs.', 'Vincristine or paclitaxel therapy.'],
-    },
-  },
-  uwc_ho224: {
-    hy: [
-      'FISH uses fluorescent DNA probes for specific chromosomes or genes.',
-      'It counts chromosome copies (trisomy 12) in interphase nuclei.',
-      'It also detects CLL deletions (13q, 11q, 17p).',
-      '17p deletion (TP53 loss) predicts a poor prognosis.',
-    ],
-    n: {
-      'Flow cytometry': ['Flow measures surface proteins, not chromosome number.', 'Confirming CD5+ CD23+ B cells in CLL.'],
-      'Gene sequencing': ['Sequencing detects base changes, not whole chromosome copies.', 'Finding TP53 point mutations or IGHV status.'],
-      'Western blot': ['Western blot detects proteins.', 'Confirming a specific protein, eg HIV antibodies (historically).'],
     },
   },
   uwc_ho225: {
@@ -302,19 +263,6 @@ export default {
       'Ticagrelor': ['Ticagrelor is a P2Y12 blocker, not a Xa inhibitor.', 'Bleeding on ticagrelor after stenting.'],
     },
   },
-  uwc_ho230: {
-    hy: [
-      'Myeloma plasma cells make one useless paraprotein.',
-      'Normal polyclonal antibody production falls.',
-      'Patients get infections with encapsulated bacteria.',
-      'Infection is a leading cause of death in myeloma.',
-    ],
-    n: {
-      'Defective leukocyte adhesion': ['That is LAD (CD18 defect) from infancy.', 'Delayed umbilical cord separation and no pus.'],
-      'Impaired membrane attack complex': ['That is C5-C9 deficiency.', 'Recurrent Neisseria infections.'],
-      'Impaired superoxide generation': ['That is chronic granulomatous disease.', 'Child with catalase-positive infections.'],
-    },
-  },
   uwc_ho231: {
     hy: [
       'Factor VIIIa normally bridges factor IXa to factor X.',
@@ -326,19 +274,6 @@ export default {
       'Binds VIIa to activate X': ['That is recombinant factor VIIa.', 'Bypassing therapy for hemophilia with inhibitors during acute bleeding.'],
       'Anchors platelets to collagen': ['That is the role of vWF.', 'von Willebrand factor replacement.'],
       'Cross-links fibrin': ['That is factor XIII.', 'Factor XIII deficiency.'],
-    },
-  },
-  uwc_ho232: {
-    hy: [
-      'Infection releases cytokines (IL-1, TNF, G-CSF).',
-      'These release the marrow reserve of neutrophils and bands.',
-      'The left shift shows real marrow mobilization.',
-      'C. difficile colitis can cause very high WBC counts.',
-    ],
-    n: {
-      'Autonomous myeloid proliferation': ['That is CML, persistent and BCR-ABL positive.', 'CML with basophilia.'],
-      'Demargination alone': ['Demargination does not produce bands.', 'Leukocytosis right after steroids or epinephrine.'],
-      'Lymphoid-to-myeloid switch': ['That is not a mechanism of leukocytosis.', 'Mixed-phenotype or lineage-switch leukemia.'],
     },
   },
   uwc_ho233: {
@@ -404,19 +339,6 @@ export default {
       'Dietary folate deficiency': ['That gives megaloblasts, not viral inclusions.', 'Megaloblastic anemia.'],
       'Medication adverse effect': ['Drugs do not cause viral inclusions.', 'Drug-induced aplastic anemia.'],
       'Secondary iron overload': ['That causes organ damage, not aplasia.', 'Transfusion hemosiderosis.'],
-    },
-  },
-  uwc_ho238: {
-    hy: [
-      'Most enlarged neck nodes in children are reactive to throat and respiratory infections.',
-      'Supraclavicular nodes drain the chest (right) and abdomen (left, Virchow node).',
-      'A supraclavicular node carries the highest risk of malignancy at any age.',
-      'Biopsy early if supraclavicular, hard, fixed, over 2 cm or with B symptoms.',
-    ],
-    n: {
-      'Anterior cervical': ['Anterior cervical nodes are usually reactive to throat infections.', 'Tender node with streptococcal pharyngitis or a cold.'],
-      'Posterior cervical': ['Posterior nodes commonly enlarge with viral illness.', 'EBV mononucleosis or scalp infection.'],
-      'Submandibular': ['Submandibular nodes drain the mouth and teeth.', 'Dental abscess or oral infection.'],
     },
   },
   uwc_ho239: {
