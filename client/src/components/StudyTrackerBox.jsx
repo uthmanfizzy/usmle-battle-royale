@@ -34,9 +34,9 @@ function clampPos(p, el) {
 // Question lengths (see liveQuestions.js), so 40 one-liners and 40 full
 // vignettes don't look the same.
 const LENGTHS = [
-  { id: 'quick', icon: '⚡', hint: 'Quick: rapid recall' },
-  { id: 'medium', icon: '📄', hint: 'Medium: short vignettes' },
-  { id: 'long', icon: '📚', hint: 'Long: full vignettes' },
+  { id: 'quick', icon: '⚡', label: 'Quick', hint: 'Quick: rapid recall' },
+  { id: 'medium', icon: '📄', label: 'Medium', hint: 'Medium: short vignettes' },
+  { id: 'long', icon: '📚', label: 'Long', hint: 'Long: full vignettes' },
 ];
 
 function Avatar({ p }) {
@@ -92,6 +92,22 @@ function InvitePicker({ me, session, onClose }) {
   );
 }
 
+// Two looks for a running session, picked with the ◐ button and kept in this
+// browser: 'board' = everyone ranked; 'classic' = the original You vs friend
+// face-off (big numbers, tug-of-war bar, quick/medium/long table).
+const LOOK_KEY = 'mv_study_tracker_look';
+const loadLook = () => { try { return localStorage.getItem(LOOK_KEY) === 'classic' ? 'classic' : 'board'; } catch { return 'board'; } };
+
+/** The classic presence line for the friend you're up against. */
+function presenceLine(p) {
+  if (!p) return null;
+  if (p.inMatch) return { kind: 'match', text: 'In a match', sub: p.gameMode ? String(p.gameMode).replace(/_/g, ' ') : null };
+  if (p.online && p.idle) return { kind: 'idle', text: 'Idle', sub: p.studying?.label ? `Left ${p.studying.label} open` : 'Site open in the background' };
+  if (p.online && p.studying?.label) return { kind: 'studying', text: 'Online · studying', sub: [p.studying.label, p.studying.detail].filter(Boolean).join(' · ') };
+  if (p.online) return { kind: 'online', text: 'Online', sub: 'Not studying right now' };
+  return { kind: 'offline', text: 'Offline', sub: null };
+}
+
 /**
  * The Study Tracker box (top right, every page). It appears when someone
  * sends you a study request (Accept / Decline) and, once a request is
@@ -105,6 +121,7 @@ export default function StudyTrackerBox() {
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [presence, setPresence] = useState({});
+  const [look, setLook] = useState(loadLook);
   const [mine, setMine] = useState(null);     // { count, kinds } shown ahead of the server
   const boxRef = useRef(null);
   const [pos, setPos] = useState(loadPos);
@@ -221,6 +238,18 @@ export default function StudyTrackerBox() {
     lead = rows[0].count === rows[1].count && myRank <= 2 ? 'Tied for the lead' : `You're ${ordinal(myRank)} of ${rows.length}`;
   }
   const waitingFor = (session?.invites || []).map(i => i.username);
+  const switchLook = () => setLook(l => {
+    const next = l === 'classic' ? 'board' : 'classic';
+    try { localStorage.setItem(LOOK_KEY, next); } catch { /* private mode */ }
+    return next;
+  });
+  // Classic look: you against the strongest of the others.
+  const meRow = rows.find(r => r.id === myId) || { count: 0, kinds: {} };
+  const rival = rows.find(r => r.id !== myId) || null;
+  const rest = rows.filter(r => r.id !== myId && r !== rival);
+  const classicLead = !rival ? '' : meRow.count === rival.count ? 'Neck and neck'
+    : meRow.count > rival.count ? `You're ${meRow.count - rival.count} ahead` : `${rival.username} is ${rival.count - meRow.count} ahead`;
+  const rivalPres = rival ? presenceLine(presence[rival.id]) : null;
 
   return (
     <aside ref={boxRef} className={`stb${mini ? ' is-mini' : ''}${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`}
@@ -229,6 +258,10 @@ export default function StudyTrackerBox() {
         onDoubleClick={resetPos} title="Drag to move · double-click to put it back">
         <span className="stb-title">📘 Study tracker</span>
         <span className="stb-btns">
+          {started && (
+            <button type="button" onClick={switchLook} aria-label="Switch tracker look"
+              title={look === 'classic' ? 'Switch to the leaderboard look' : 'Switch to the classic look'}>◐</button>
+          )}
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
           {session && (
             <button type="button" disabled={busy} onClick={() => act(leaveStudySession)}
@@ -259,7 +292,51 @@ export default function StudyTrackerBox() {
         </p>
       )}
 
-      {session && started && (
+      {session && started && look === 'classic' && rival && (
+        <>
+          {rivalPres && (
+            <p className={`stb-pres is-${rivalPres.kind}`} title={rivalPres.sub || undefined}>
+              <i className="stb-dot" aria-hidden="true" />
+              <span className="stb-pres-t">{rivalPres.text}</span>
+              {rivalPres.sub && !mini && <span className="stb-pres-s">{rivalPres.sub}</span>}
+            </p>
+          )}
+          <div className="stb-vs">
+            <div className="stb-side is-me"><b>{meRow.count}</b><small>You</small></div>
+            <span className="stb-x">vs</span>
+            <div className="stb-side"><b>{rival.count}</b><small title={rival.username}>{rival.username}</small></div>
+          </div>
+          {!mini && (
+            <>
+              <div className="stb-bar" aria-hidden="true">
+                <i className="stb-bar-me" style={{ width: `${(meRow.count / Math.max(1, meRow.count + rival.count)) * 100}%` }} />
+              </div>
+              <p className="stb-lead">{classicLead} <span>since {clock(session.startedAt)}</span></p>
+              <table className="stb-kinds" aria-label="Questions by length">
+                <tbody>
+                  {LENGTHS.map(k => {
+                    const a = meRow.kinds?.[k.id] || 0;
+                    const b = rival.kinds?.[k.id] || 0;
+                    return (
+                      <tr key={k.id} title={k.hint}>
+                        <td className={`stb-k-n is-me${a > b ? ' is-up' : ''}`}>{a}</td>
+                        <th scope="row"><span aria-hidden="true">{k.icon}</span> {k.label}</th>
+                        <td className={`stb-k-n${b > a ? ' is-up' : ''}`}>{b}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {rest.length > 0 && (
+                <p className="stb-note stb-small">Also in: {rest.map(r => `${r.username} ${r.count}`).join(' · ')}</p>
+              )}
+              {waitingFor.length > 0 && <p className="stb-note stb-small">Invited: {waitingFor.join(', ')} (waiting)</p>}
+            </>
+          )}
+        </>
+      )}
+
+      {session && started && (look !== 'classic' || !rival) && (
         <>
           {!mini && <p className="stb-lead">{lead} <span>since {clock(session.startedAt)}</span></p>}
           <ol className="stb-board">

@@ -74,6 +74,7 @@
 .stb-dot { flex: none; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: #6f7aa8; }
 .stb-pres.is-online .stb-dot, .stb-pres.is-studying .stb-dot { background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18); }
 .stb-pres.is-match .stb-dot { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18); }
+.stb-pres.is-idle .stb-dot { background: transparent; box-shadow: inset 0 0 0 2px #4ade80; }
 .stb-pres-t { font-weight: 700; color: #dfe5ff; }
 .stb-pres.is-offline .stb-pres-t { color: #9aa3c7; }
 .stb-pres-s { flex-basis: 100%; padding-left: 14px; color: #b8c0e0; overflow-wrap: anywhere; }
