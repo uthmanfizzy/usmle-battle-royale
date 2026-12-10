@@ -213,3 +213,13 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-day--open:hover { transform: none; }
 }
+
+/* Hour colour key (shared by the classic and Celestial calendars). */
+.hour-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.hour-key .hour-key-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12px; }
+.hour-key .hour-key-item i { width: 12px; height: 12px; display: inline-block; border-radius: 2px; border: 1px solid transparent; }
+/* Day tiles take their hour colour for the border too, except where the
+   Today / selected outline needs to show. */
+.scc-day[style*="--hc"]:not(.is-today):not(.is-sel),
+.sc-day[style*="--hc"]:not(.sc-day--sel) { border-color: var(--hc); }
+.sc-day[style*="--hc"] { animation: none; box-shadow: none; }

@@ -23,6 +23,43 @@ function intensity(seconds) {
   return 5;
 }
 
+// One colour per whole hour studied: index 0 = under 1h, 1 = 1h–2h, …,
+// 10 = 10h or more. Runs cool → hot so a long day stands out at a glance.
+// Every colour keeps white text readable.
+const HOUR_COLORS = [
+  '#3a2a78', // < 1h   dusk violet
+  '#2f4fd1', // 1h     royal blue
+  '#1d7fc4', // 2h     sky blue
+  '#0f8f8f', // 3h     teal
+  '#15883f', // 4h     green
+  '#5c8a10', // 5h     olive lime
+  '#a87a06', // 6h     amber
+  '#c85a10', // 7h     orange
+  '#c62828', // 8h     red
+  '#c2185b', // 9h     raspberry
+  '#9c1fc4', // 10h+   magenta
+];
+const hourIndex = secs => Math.min(HOUR_COLORS.length - 1, Math.floor((secs || 0) / 3600));
+const hourLabel = i => (i === 0 ? '<1h' : i === HOUR_COLORS.length - 1 ? `${i}h+` : `${i}h`);
+/** Inline colour for a day tile with study time; nothing for an empty day. */
+function hourStyle(secs) {
+  if (!secs || secs <= 0) return undefined;
+  const c = HOUR_COLORS[hourIndex(secs)];
+  return { background: c, color: '#fff', '--hc': c };
+}
+
+function HourKey({ className }) {
+  return (
+    <span className={className} aria-label="Colour key: hours studied">
+      {HOUR_COLORS.map((c, i) => (
+        <span key={c} className="hour-key-item">
+          <i style={{ background: c, borderColor: c }} />{hourLabel(i)}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // A duration short enough for a calendar tile. Minutes are dropped past the
 // hour mark only when they are zero, so "3h" and "3h 5m" both read cleanly.
 function compactTime(seconds) {
@@ -135,6 +172,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
                 type="button"
                 className={`scc-day scc-lvl-${lvl}${isToday ? ' is-today' : ''}${future ? ' is-future' : ''}${selected?.day === d ? ' is-sel' : ''}`}
                 disabled={future}
+                style={future ? undefined : hourStyle(secs)}
                 onClick={() => {
                   setSelected({ date: dateKey(d), day: d, seconds: secs });
                   if (secs > 0 && userId && !locked) window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
@@ -159,7 +197,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
             )}
           </p>
           <span className="scc-legend" aria-hidden="true">
-            Less <i className="scc-lvl-0" /><i className="scc-lvl-1" /><i className="scc-lvl-2" /><i className="scc-lvl-3" /><i className="scc-lvl-4" /> More
+            <HourKey className="hour-key" />
           </span>
         </div>
       </div>
@@ -189,6 +227,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
           return (
             <button
               key={d}
+              style={hourStyle(secs)}
               className={`sc-cell sc-day sc-lvl-${lvl}${sel ? ' sc-day--sel' : ''}${secs > 0 && !locked ? ' sc-day--open' : ''}`}
               // A day with time opens its own activity log; a day without has
               // nothing to show, so it only selects and says so below rather
@@ -224,14 +263,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
             </span>
           )
         ) : (
-          <span className="sc-legend">
-            <span className="sc-legend-swatch sc-lvl-0" /> none
-            <span className="sc-legend-swatch sc-lvl-1" /> &lt;30m
-            <span className="sc-legend-swatch sc-lvl-2" /> 30m–2h
-            <span className="sc-legend-swatch sc-lvl-3" /> 2h–3h
-            <span className="sc-legend-swatch sc-lvl-4" /> 3h+
-            <span className="sc-legend-swatch sc-lvl-5" /> 4h+
-          </span>
+          <HourKey className="sc-legend hour-key" />
         )}
       </div>
     </div>
