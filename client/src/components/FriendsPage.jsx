@@ -189,6 +189,9 @@ export default function FriendsPage({ user, bannerArt }) {
   const statusOf = (f) => {
     const p = presence[f.id];
     if (p?.inMatch) return { kind: 'match', label: 'In Match', sub: p.gameMode ? `In ${MODE_LABELS[p.gameMode] || 'a match'}` : null, rank: 0 };
+    if (p?.online && p.idle) {
+      return { kind: 'idle', label: 'Idle', sub: p.studying?.label ? `Left ${p.studying.label} open in the background` : 'Site open in a background tab', rank: 1.5 };
+    }
     if (p?.online && p.studying?.label) {
       const what = [p.studying.label, p.studying.detail].filter(Boolean).join(' · ');
       const mins = Math.floor((Date.now() - new Date(p.studying.since).getTime()) / 60000);

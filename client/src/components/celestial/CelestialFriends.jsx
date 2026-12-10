@@ -67,11 +67,13 @@ export default function CelestialFriends({ user, onOpenFriends }) {
   const rows = useMemo(() => (friends || []).map(f => {
     const p = presence[f.id] || {};
     const today = live.share ? live.friends[f.id]?.today ?? null : null;
-    const studying = Boolean(p.online && p.studying?.label);
+    const idle = Boolean(p.online && p.idle && !p.inMatch);
+    const studying = Boolean(p.online && !idle && p.studying?.label);
     const status = p.inMatch ? 'In a match'
-      : studying ? [p.studying.label, p.studying.detail].filter(Boolean).join(' · ')
-        : p.online ? 'Online' : 'Offline';
-    const kind = p.inMatch ? 'match' : studying ? 'studying' : p.online ? 'online' : 'offline';
+      : idle ? (p.studying?.label ? `Idle · ${p.studying.label}` : 'Idle')
+        : studying ? [p.studying.label, p.studying.detail].filter(Boolean).join(' · ')
+          : p.online ? 'Online' : 'Offline';
+    const kind = p.inMatch ? 'match' : idle ? 'idle' : studying ? 'studying' : p.online ? 'online' : 'offline';
     return { ...f, today, status, kind, active: p.inMatch || studying };
   }).sort((a, b) => (b.active - a.active) || ((b.today || 0) - (a.today || 0))
     || ((a.kind === 'offline') - (b.kind === 'offline')) || (a.username || '').localeCompare(b.username || '')),

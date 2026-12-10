@@ -18,13 +18,17 @@ let timer = null;
 
 const current = () => (stack.length ? stack[stack.length - 1].activity : null);
 
-function beat() {
+// One id per open tab, so a background tab can't hide the one in front: the
+// server reads someone as "idle" only when every tab they have open is hidden.
+const TAB_ID = Math.random().toString(36).slice(2, 12);
+
+function beat(closing = false) {
   const token = getToken();
   if (!token) return;
   fetch(`${SERVER_URL}/api/presence/heartbeat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ activity: current() }),
+    body: JSON.stringify({ activity: current(), tab: TAB_ID, hidden: document.hidden, closing }),
     keepalive: true,
   }).catch(() => {});
 }
@@ -41,12 +45,17 @@ export function startPresenceHeartbeat() {
   if (timer) return () => {};
   beat();
   timer = setInterval(() => beat(), BEAT_MS);
-  const onVisible = () => { if (!document.hidden) beat(); };
+  // Going to the background and coming back both report at once, so friends
+  // see Idle / Online flip without waiting for the next beat.
+  const onVisible = () => beat();
+  const onLeave = () => beat(true);
   document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('pagehide', onLeave);
   return () => {
     clearInterval(timer);
     timer = null;
     document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('pagehide', onLeave);
   };
 }
 

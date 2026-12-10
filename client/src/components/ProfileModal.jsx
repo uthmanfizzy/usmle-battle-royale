@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react';
 import './ProfileModal.css';
 
 import { SERVER_URL } from '../serverUrl';
+import { authHeaders } from '../auth';
 
 const ZERO_STATS = { total_seconds: 0, today_seconds: 0, week_seconds: 0, streak_days: 0 };
+// Shown in place of day-by-day numbers the player keeps private (Settings -> Privacy).
+export const LOCK = '🔒';
 
 // "Xh Ym" for >= 1h, "Xm" below that; never blank (sub-minute shows "0m").
 export function formatStudyTime(totalSeconds) {
@@ -23,7 +26,7 @@ export default function ProfileModal({ user, onClose }) {
   useEffect(() => {
     if (!user?.id) return;
     let cancelled = false;
-    fetch(`${SERVER_URL}/api/users/${user.id}/study-stats`)
+    fetch(`${SERVER_URL}/api/users/${user.id}/study-stats`, { headers: authHeaders() })
       .then(r => r.json())
       .then(d => { if (!cancelled) setStats({ ...ZERO_STATS, ...d }); })
       .catch(() => { if (!cancelled) setStats(ZERO_STATS); });
@@ -66,15 +69,15 @@ export default function ProfileModal({ user, onClose }) {
             <span className="pm-stat-key">Total</span>
           </div>
           <div className="pm-stat">
-            <span className="pm-stat-value">{formatStudyTime(s.today_seconds)}</span>
+            <span className="pm-stat-value">{s.hidden ? LOCK : formatStudyTime(s.today_seconds)}</span>
             <span className="pm-stat-key">Today</span>
           </div>
           <div className="pm-stat">
-            <span className="pm-stat-value">{formatStudyTime(s.week_seconds)}</span>
+            <span className="pm-stat-value">{s.hidden ? LOCK : formatStudyTime(s.week_seconds)}</span>
             <span className="pm-stat-key">This Week</span>
           </div>
           <div className="pm-stat">
-            <span className="pm-stat-value">🔥 {s.streak_days || 0}d</span>
+            <span className="pm-stat-value">{s.hidden ? LOCK : `🔥 ${s.streak_days || 0}d`}</span>
             <span className="pm-stat-key">Streak</span>
           </div>
         </div>

@@ -40,6 +40,7 @@
 .fd-row--online .fd-dot { background: #4ade80; }
 .fd-row--match .fd-dot { background: #f5b73b; }
 .fd-row--studying .fd-dot { background: #60a5fa; }
+.fd-row--idle .fd-dot { background: #120d30; box-shadow: inset 0 0 0 2px #4ade80; }
 
 .fd-main { display: flex; flex-direction: column; min-width: 0; }
 .fd-name { display: flex; align-items: center; gap: 6px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

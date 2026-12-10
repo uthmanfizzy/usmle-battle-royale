@@ -9579,11 +9579,16 @@ async function activityAccess(viewerId, ownerId) {
 
 // Public (no auth) like /api/leaderboard/players — anyone viewing a profile
 // sees these stats. Fails soft to zeros so a profile view never breaks.
-app.get('/api/users/:userId/study-stats', async (req, res) => {
+// Today / this week / streak are day-by-day activity, so they follow the
+// owner's Daily Activity privacy setting like the timeline and calendar do;
+// only the lifetime total stays public.
+app.get('/api/users/:userId/study-stats', optionalAuth, async (req, res) => {
   const zeros = { total_seconds: 0, today_seconds: 0, week_seconds: 0, streak_days: 0 };
   if (!supabase) return res.json(zeros);
+  res.set('Cache-Control', 'no-store');
 
   try {
+    const access = await activityAccess(req.userId, req.params.userId);
     const { data, error } = await supabase.rpc('get_study_stats', { p_user_id: req.params.userId });
     if (error) {
       console.warn('[/api/users/:userId/study-stats] rpc failed —', error.message);
@@ -9591,11 +9596,15 @@ app.get('/api/users/:userId/study-stats', async (req, res) => {
     }
     // The RPC returns a single-row table; supabase-js hands it back as an array.
     const row = Array.isArray(data) ? data[0] : data;
+    if (!access.allowed) {
+      return res.json({ ...zeros, total_seconds: Number(row?.total_seconds) || 0, hidden: true, visibility: access.visibility });
+    }
     res.json({
       total_seconds: Number(row?.total_seconds) || 0,
       today_seconds: Number(row?.today_seconds) || 0,
       week_seconds:  Number(row?.week_seconds)  || 0,
       streak_days:   Number(row?.streak_days)   || 0,
+      visibility: access.visibility,
     });
   } catch (err) {
     console.warn('[/api/users/:userId/study-stats] unavailable —', err.message);
@@ -10566,8 +10575,28 @@ app.get('/api/clans', async (req, res) => {
 // socket, so a signed-in tab also sends a small heartbeat saying what it is on.
 // Kept in memory only: it is "right now" information, and a restart losing it
 // just means everyone reads as offline until their next beat (<= 30s).
-const PRESENCE_TTL_MS = 75 * 1000;
-const studyPresence = new Map(); // userId -> { beat, activity: { mode, label, detail } | null, since }
+// Background tabs are throttled by the browser (as rarely as once a minute),
+// so the TTL leaves room for that; a closing tab says so straight away.
+const PRESENCE_TTL_MS = 150 * 1000;
+// userId -> { lastBeat, tabs: Map<tabId, { beat, hidden, activity, since }> }
+// Each open tab beats on its own and says whether it is in the background.
+// Someone is "idle" when every tab they have open is hidden.
+const studyPresence = new Map();
+
+/** Live view of a user's tabs: { beat, idle, activity, since }, { beat, gone } or null. */
+function presenceOf(userId, now = Date.now()) {
+  const entry = studyPresence.get(userId);
+  if (!entry) return null;
+  let latest = null, visible = null;
+  for (const [id, t] of entry.tabs) {
+    if (now - t.beat >= PRESENCE_TTL_MS) { entry.tabs.delete(id); continue; }
+    if (!latest || t.beat > latest.beat) latest = t;
+    if (!t.hidden && (!visible || t.beat > visible.beat)) visible = t;
+  }
+  if (!latest) return { beat: entry.lastBeat || 0, gone: true };
+  const shown = visible || latest;   // what's on screen, else the last tab used
+  return { beat: latest.beat, idle: !visible, activity: shown.activity, since: shown.since };
+}
 
 const cleanPresenceText = (v, max) => {
   if (v == null) return null;
@@ -10584,19 +10613,28 @@ app.post('/api/presence/heartbeat', requireAuth, rateLimit(120, 60 * 1000), (req
         detail: cleanPresenceText(raw.detail, 80),
       }
     : null;
-  const prev = studyPresence.get(req.userId);
-  const same = prev?.activity && activity
-    && prev.activity.mode === activity.mode && prev.activity.label === activity.label
-    && prev.activity.detail === activity.detail;
-  studyPresence.set(req.userId, {
-    beat: Date.now(),
-    activity: activity?.label ? activity : null,
-    since: same ? prev.since : Date.now(),
-  });
+  const tabId = String(req.body?.tab || 'default').replace(/[^\w-]/g, '').slice(0, 40) || 'default';
+  let entry = studyPresence.get(req.userId);
+  if (!entry) { entry = { tabs: new Map(), lastBeat: 0 }; studyPresence.set(req.userId, entry); }
+  const now = Date.now();
+  entry.lastBeat = now;
+  if (req.body?.closing === true) {
+    entry.tabs.delete(tabId);
+  } else {
+    const prev = entry.tabs.get(tabId);
+    const act = activity?.label ? activity : null;
+    const same = prev?.activity && act
+      && prev.activity.mode === act.mode && prev.activity.label === act.label
+      && prev.activity.detail === act.detail;
+    entry.tabs.set(tabId, { beat: now, hidden: req.body?.hidden === true, activity: act, since: same ? prev.since : now });
+    if (entry.tabs.size > 20) entry.tabs.delete(entry.tabs.keys().next().value);
+  }
   // Sweep stale entries now and then so the map can't grow without bound.
   if (studyPresence.size > 500 && Math.random() < 0.05) {
-    const cutoff = Date.now() - PRESENCE_TTL_MS;
-    for (const [id, v] of studyPresence) if (v.beat < cutoff) studyPresence.delete(id);
+    for (const [id, e] of studyPresence) {
+      const p = presenceOf(id, now);
+      if (p?.gone && now - e.lastBeat > PRESENCE_TTL_MS) studyPresence.delete(id);
+    }
   }
   res.json({ ok: true });
 });
@@ -10638,19 +10676,23 @@ app.post('/api/users/online-status', async (req, res) => {
     const now = Date.now();
     data?.forEach(u => {
       const socketId = onlineUsers.get(u.id);
-      const beat = studyPresence.get(u.id);
-      const beating = Boolean(beat && now - beat.beat < PRESENCE_TTL_MS);
+      const beat = presenceOf(u.id, now);
+      const beating = Boolean(beat && !beat.gone);
       const studying = beating && beat.activity && friendSet.has(u.id)
         ? { ...beat.activity, since: new Date(beat.since).toISOString() }
         : null;
+      // Idle = the site is open, but only in background tabs. A live socket
+      // with no heartbeat says nothing about the tab, so that reads online.
+      const idle = Boolean(beating && beat.idle);
       statusMap[u.id] = {
         // is_online alone goes stale: a server restart never runs the
         // disconnect handler, leaving it true forever. The live socket map and
         // the heartbeat map are the authority on this (single) instance.
         online: Boolean((u.is_online && socketId) || beating),
+        idle,
         // A heartbeat is fresher than the column, which only moves on socket
         // connect/disconnect.
-        lastSeen: beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : u.last_seen,
+        lastSeen: beat?.beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : u.last_seen,
         inMatch: Boolean(socketId && inMatchBySocket.has(socketId)),
         gameMode: socketId ? inMatchBySocket.get(socketId) || null : null,
         studying,

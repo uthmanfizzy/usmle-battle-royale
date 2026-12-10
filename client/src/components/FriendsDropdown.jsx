@@ -78,11 +78,12 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
   const statusOf = (f) => {
     const p = presence[f.id] || {};
     if (p.inMatch) return { kind: 'match', text: 'In a match' };
+    if (p.online && p.idle) return { kind: 'idle', text: p.studying?.label ? `Idle · ${p.studying.label}` : 'Idle' };
     if (p.online && p.studying?.label) return { kind: 'studying', text: [p.studying.label, p.studying.detail].filter(Boolean).join(' · ') };
     if (p.online) return { kind: 'online', text: 'Online' };
     return { kind: 'offline', text: 'Offline' };
   };
-  const rank = { studying: 0, match: 0, online: 1, offline: 2 };
+  const rank = { studying: 0, match: 0, online: 1, idle: 2, offline: 3 };
   const rows = (friends || []).map(f => ({ ...f, st: statusOf(f), today: live.share ? live.friends[f.id]?.today : undefined }))
     .sort((a, b) => rank[a.st.kind] - rank[b.st.kind] || (b.today || 0) - (a.today || 0) || (a.username || '').localeCompare(b.username || ''));
 

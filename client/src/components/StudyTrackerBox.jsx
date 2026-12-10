@@ -266,11 +266,12 @@ export default function StudyTrackerBox() {
             {(mini ? rows.slice(0, 3) : rows).map(r => {
               const p = presence[r.id];
               const on = r.id === myId || p?.online;
-              const what = r.id === myId ? null : p?.inMatch ? 'In a match' : p?.online && p?.studying?.label ? p.studying.label : p?.online ? 'Online' : 'Offline';
+              const idle = r.id !== myId && p?.online && p?.idle && !p?.inMatch;
+              const what = r.id === myId ? null : p?.inMatch ? 'In a match' : idle ? 'Idle' : p?.online && p?.studying?.label ? p.studying.label : p?.online ? 'Online' : 'Offline';
               return (
                 <li key={r.id} className={r.id === myId ? 'is-me' : ''}>
                   <span className="stb-who" title={what || undefined}>
-                    <i className={`stb-dot${on ? ' is-on' : ''}${p?.inMatch ? ' is-match' : ''}`} aria-hidden="true" />
+                    <i className={`stb-dot${on ? ' is-on' : ''}${idle ? ' is-idle' : ''}${p?.inMatch ? ' is-match' : ''}`} aria-hidden="true" />
                     <span className="stb-name">{r.id === myId ? 'You' : r.username}</span>
                     <b>{r.count}</b>
                   </span>
