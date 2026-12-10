@@ -824,7 +824,7 @@ export default function ActivityPage() {
 
         {/* Day navigation — Next Day is disabled on the current UTC date so the
             log can never be scrolled into the future (StudyCalendar convention). */}
-        <div className="da-daynav">
+        {!hidden && <div className="da-daynav">
           <button
             type="button"
             className="da-daynav-btn"
@@ -846,7 +846,7 @@ export default function ActivityPage() {
           >
             Next Day →
           </button>
-        </div>
+        </div>}
 
         {isOwn && ownVis && <OwnVisibilityNote visibility={ownVis} />}
         {loading ? (
