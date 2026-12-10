@@ -356,19 +356,6 @@ export default {
       'BCR-ABL fusion': ['BCR-ABL is t(9;22) in CML.', 'CML with a huge spleen and basophilia.'],
     },
   },
-  uwc_ho028: {
-    hy: [
-      'Promyelocytes packed with needle-like Auer rods are APL.',
-      'APL granules release tissue factor and annexin II, causing DIC and fibrinolysis.',
-      'Look for oozing from IV sites, low fibrinogen, high D-dimer and prolonged PT/aPTT.',
-      'Start ATRA right away when APL is suspected, even before genetic confirmation.',
-    ],
-    n: {
-      't(9;22)': ['t(9;22) is CML, which does not usually cause DIC at diagnosis.', 'CML in chronic phase.'],
-      't(8;14)': ['t(8;14) is Burkitt lymphoma.', 'Starry-sky jaw or abdominal mass.'],
-      't(14;18)': ['t(14;18) is follicular lymphoma.', 'Indolent waxing and waning nodes.'],
-    },
-  },
   uwc_ho029: {
     hy: [
       'Multiple myeloma: CRAB features (hyperCalcemia, Renal failure, Anemia, Bone lesions).',

@@ -172,19 +172,6 @@ export default {
       'Denatured hemoglobin': ['Denatured hemoglobin forms Heinz bodies.', 'G6PD deficiency after oxidant drugs.'],
     },
   },
-  uwc_ho218: {
-    hy: [
-      'CD19 is expressed on all B cells, normal and malignant.',
-      'Anti-CD19 CAR T cells destroy normal B cells too (B-cell aplasia).',
-      'This causes long-term hypogammaglobulinemia; replace with IVIG.',
-      'Acute risks: cytokine release syndrome and neurotoxicity.',
-    ],
-    n: {
-      'Autoimmune endocrinopathy': ['That follows checkpoint inhibitors.', 'Thyroiditis or hypophysitis on ipilimumab or nivolumab.'],
-      'Graft-versus-host disease': ['CAR T cells are the patient’s own (autologous).', 'Allogeneic stem cell transplant with donor T cells.'],
-      'Myelofibrosis': ['CAR T therapy does not scar the marrow.', 'JAK2-mutant myeloproliferative neoplasm.'],
-    },
-  },
   uwc_ho219: {
     hy: [
       'HIT: platelet fall and new thrombosis 5-10 days after heparin.',
@@ -209,19 +196,6 @@ export default {
       'Gamma heavy chains': ['Free heavy chains are not filtered as Bence Jones protein.', 'Rare heavy chain disease.'],
       'Immunoglobulin A': ['Intact IgA is too large to filter normally.', 'Serum M spike in IgA myeloma.'],
       'Immunoglobulin G': ['Intact IgG is too large to filter normally.', 'Serum M spike in IgG myeloma.'],
-    },
-  },
-  uwc_ho221: {
-    hy: [
-      'T-ALL: TdT+ (immature) and CD3+ (T lineage) blasts.',
-      'Typical patient: adolescent boy with a mediastinal mass.',
-      'The mass can cause stridor, dysphagia or SVC syndrome.',
-      'MPO negativity rules out AML.',
-    ],
-    n: {
-      'Acute myeloid leukemia': ['AML blasts are MPO positive and CD3 negative.', 'Adult with MPO-positive blasts and Auer rods.'],
-      'B-lymphoblastic leukemia': ['B-ALL is CD19+ and CD10+, not CD3+.', 'Young child with CD10+ CD19+ TdT+ blasts.'],
-      'Burkitt lymphoma': ['Burkitt cells are mature B cells, TdT negative.', 'Jaw or abdominal mass with starry-sky histology.'],
     },
   },
   uwc_ho222: {

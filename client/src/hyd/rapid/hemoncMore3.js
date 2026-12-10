@@ -497,19 +497,6 @@ export default {
       'Disseminated intravascular coagulation': ['DIC prolongs the PT and PTT.', 'Septic patient oozing with low fibrinogen.'],
     },
   },
-  uwc_ho175: {
-    hy: [
-      'Needle-shaped azurophilic granules are Auer rods; bundles in promyelocytes mean APL.',
-      'APL carries t(15;17), the PML-RARA fusion.',
-      'Leukemic cells express tissue factor and annexin II, causing DIC and hyperfibrinolysis.',
-      'Treat at once with ATRA plus arsenic trioxide.',
-    ],
-    n: {
-      't(8;14)': ['t(8;14) is Burkitt lymphoma.', 'Child with a rapid jaw or abdominal mass and starry-sky histology.'],
-      't(9;22)': ['t(9;22) is CML.', 'Massive splenomegaly with basophilia and a low LAP score.'],
-      't(11;14)': ['t(11;14) is mantle cell lymphoma or some myeloma.', 'Older man with CD5+ cyclin D1+ B-cell lymphoma.'],
-    },
-  },
   uwc_ho176: {
     hy: [
       'Renal cortical peritubular fibroblasts sense oxygen and make erythropoietin.',

@@ -754,38 +754,6 @@ export default [
     ],
   },
   {
-    id: 'uwc_ho175', src: 'HO-175', chapter: 'uwc-ho-leuk', tag: 'APL with DIC: t(15;17)',
-    ask: 'Chromosomal abnormality in these cells?',
-    s: 'A 42-year-old man has fever and sore throat, with **truncal bruises** and **oozing from IV sites**. Marrow: **immature myeloid cells with many azurophilic, needle-shaped granules**.',
-    w: {
-      'truncal bruises': 'Bruising reflects thrombocytopenia and coagulopathy.',
-      'oozing from IV sites': 'Oozing from line sites signals DIC.',
-      'immature myeloid cells with many azurophilic, needle-shaped granules': 'Promyelocytes packed with Auer rods mean APL.',
-    },
-    labs: [
-      ['Fibrinogen', 110, 'low', null, '150-400'],
-    ],
-    a: 't(15;17)',
-    wrong: {
-      't(8;14)': 'That is Burkitt lymphoma.',
-      't(9;22)': 'That is CML.',
-      't(11;14)': 'That is mantle cell lymphoma.',
-      't(14;18)': 'That is follicular lymphoma.',
-    },
-    ow: {
-      A: 't(8;14) puts MYC next to IgH in Burkitt lymphoma.',
-      B: 't(9;22) creates BCR-ABL in CML.',
-      C: 't(11;14) overexpresses cyclin D1 in mantle cell lymphoma.',
-      E: 't(14;18) overexpresses BCL2 in follicular lymphoma.',
-    },
-    x: 'Promyelocytes with many needle-shaped Auer rods, plus bleeding with low fibrinogen, are acute promyelocytic leukemia with DIC. APL carries t(15;17), fusing RARA with PML. Leukemic cells express tissue factor, triggering consumptive coagulopathy with low fibrinogen and high fibrin degradation products.',
-    hy: ['APL: t(15;17), PML-RARA.', 'APL cells: promyelocytes, many Auer rods, bilobed nuclei.', 'APL bleeding: DIC from tissue factor.', 'APL treatment: ATRA (plus arsenic trioxide).'],
-    more: [
-      { t: 'Why needle-shaped granules point to APL', b: '**Abnormal promyelocytes** with **many Auer rods** (fused lysosomal granules), **bilobed nuclei**; **t(15;17)** → **PML-RARA**.' },
-      { t: 'Why he bleeds', b: 'Leukemic cells express **tissue factor** → **DIC** → **low fibrinogen**, high **FDPs**, oozing at venipuncture sites.' },
-    ],
-  },
-  {
     id: 'uwc_ho176', src: 'HO-176', chapter: 'uwc-ho-marrow', tag: 'OSA polycythemia: kidneys sense hypoxia',
     ask: 'Organ sensing low arterial O2?',
     s: 'A 34-year-old man with **obesity** has fatigue, **daytime sleepiness** and headaches; his wife sleeps elsewhere because of his **loud snoring**. **BP 160/90**. **Normal WBC and platelets**, no splenomegaly.',

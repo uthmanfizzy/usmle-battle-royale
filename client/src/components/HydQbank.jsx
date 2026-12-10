@@ -2182,7 +2182,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </button>
             )}
             {hintsOk && !done && (
-              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { setHints(v => !v); S.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
+              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { const v = !hints; setHints(v); tools?.setPref?.({ hintsDefault: v }); S.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
                 💡 Hints
               </button>
             )}

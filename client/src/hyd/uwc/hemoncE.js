@@ -548,33 +548,6 @@ export default [
     ],
   },
   {
-    id: 'uwc_ho218', src: 'HO-218', chapter: 'uwc-ho-chemo', tag: 'Anti-CD19 CAR-T: hypogammaglobulinemia',
-    ask: 'Complication most likely?',
-    s: 'Patient **T cells are engineered with a chimeric antigen receptor**, expanded and reinfused to destroy cancer. Here the receptor **recognizes CD19**.',
-    w: {
-      'T cells are engineered with a chimeric antigen receptor': 'CAR-T cells kill any cell with the target antigen.',
-      'recognizes CD19': 'CD19 is on all B cells, healthy or malignant.',
-    },
-    a: 'Hypogammaglobulinemia',
-    wrong: {
-      'Autoimmune endocrinopathy': 'That is checkpoint inhibitors.',
-      'Graft-versus-host disease': 'The T cells are the patient\'s own.',
-      'Myelofibrosis': 'Not a CAR-T effect.',
-      'Prolonged myelosuppression': 'Not the specific effect of CD19 targeting.',
-    },
-    ow: {
-      A: 'Autoimmune endocrinopathies follow checkpoint inhibitors such as anti-PD-1.',
-      B: 'Autologous CAR-T cells come from the patient, so GVHD is not expected.',
-      D: 'Myelofibrosis is a myeloproliferative disease, not a CAR-T complication.',
-      E: 'Cytopenias can occur, but loss of B cells is the specific CD19 effect.',
-    },
-    x: 'CD19 is a transmembrane protein unique to B lymphocytes, often overexpressed by B-ALL and diffuse large B-cell lymphoma. Anti-CD19 CAR-T cells destroy healthy B cells as well as malignant ones, so plasma cells are not replenished and antibody levels fall, needing IVIG replacement.',
-    hy: ['Anti-CD19 CAR-T: B-cell aplasia, hypogammaglobulinemia.', 'CAR-T acute toxicity: cytokine release syndrome (IL-6, treat with tocilizumab).', 'CAR-T: neurotoxicity (ICANS).', 'CD19: B-cell marker.'],
-    more: [
-      { t: 'Why CD19 targeting removes antibody makers', b: '**CD19** = **B-cell-only** marker; overexpressed by **B-ALL**, **DLBCL**. CAR-T kills **all B cells** → **hypogammaglobulinemia** → IVIG.' },
-    ],
-  },
-  {
     id: 'uwc_ho219', src: 'HO-219', chapter: 'uwc-ho-clot', tag: 'HITT: anti-PF4/heparin antibodies',
     ask: 'What predisposed her to this condition?',
     s: 'A 26-year-old woman at **8 weeks gestation** with a **prior PE** started **prophylactic LMWH 6 days ago**. Now she has left leg swelling and a **tender calf**; Doppler: **acute left femoral vein clot**. **Platelets normal before heparin**.',
@@ -644,38 +617,6 @@ export default [
     more: [
       { t: 'Why light chains reach the urine', b: '**Intact Ig** too big to filter; **free light chains** filtered → overwhelm **proximal tubule** → bind **Tamm-Horsfall** → **casts** → **AKI**.' },
       { t: 'Why the dipstick is negative', b: 'Dipstick → **albumin only**. Use **24-h protein**, **UPEP** or **sulfosalicylic acid** to detect light chains.' },
-    ],
-  },
-  {
-    id: 'uwc_ho221', src: 'HO-221', chapter: 'uwc-ho-leuk', tag: 'T-ALL: TdT and CD3',
-    ask: 'Most likely diagnosis?',
-    s: 'A 15-year-old boy has **progressive dyspnea**, tachycardia and diminished breath sounds, with **bilateral cervical lymphadenopathy**. CXR: **large mediastinal mass**. **High WBC** with abnormal cells: **TdT and CD3 positive**, **CD19 and MPO negative**.',
-    w: {
-      'progressive dyspnea': 'A mediastinal mass can compress the airways.',
-      'bilateral cervical lymphadenopathy': 'Nodal involvement is common in T-ALL.',
-      'large mediastinal mass': 'A thymic mass in a teen points to T-lymphoblastic disease.',
-      'High WBC': 'Blasts circulating in blood mean acute leukemia.',
-      'TdT and CD3 positive': 'TdT means lymphoblasts; CD3 means T lineage.',
-      'CD19 and MPO negative': 'The blasts are neither B-lineage nor myeloid.',
-    },
-    a: 'T-lymphoblastic leukemia',
-    wrong: {
-      'Acute myeloid leukemia': 'Blasts would be MPO positive.',
-      'B-lymphoblastic leukemia': 'Blasts would be CD19 positive.',
-      'Burkitt lymphoma': 'Mature B cells, TdT negative.',
-      'Hodgkin lymphoma': 'Reed-Sternberg cells, CD15/CD30.',
-    },
-    ow: {
-      A: 'AML blasts are myeloperoxidase positive.',
-      B: 'B-ALL blasts express CD19 and CD10.',
-      C: 'Burkitt cells are mature B cells, TdT negative and CD19 positive.',
-      E: 'Hodgkin lymphoma has CD15/CD30 RS cells and no circulating blasts.',
-    },
-    x: 'Blasts (large nuclei, scant cytoplasm, fine chromatin) in blood mean acute leukemia. MPO negativity makes them lymphoid, TdT marks them as immature lymphoblasts, and CD3 with CD19 negativity marks T lineage. A mediastinal (thymic) mass in an adolescent is classic for T-ALL.',
-    hy: ['T-ALL: adolescent male, mediastinal mass, TdT + CD3.', 'B-ALL: young child, TdT + CD10, CD19.', 'MPO: myeloid blasts.', 'Mediastinal mass risk: airway and SVC compression.'],
-    more: [
-      { t: 'How the stains identify the cells', b: '**MPO-** → lymphoid. **TdT+** (V(D)J) → **lymphoblast**. **CD3+**, CD19- → **T lineage**.' },
-      { t: 'Why a mediastinal mass fits', b: 'T cells mature in the **thymus** → **T-ALL** presents as a **mediastinal mass** in **adolescents**.' },
     ],
   },
   {
