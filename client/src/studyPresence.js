@@ -22,13 +22,17 @@ const current = () => (stack.length ? stack[stack.length - 1].activity : null);
 // server reads someone as "idle" only when every tab they have open is hidden.
 const TAB_ID = Math.random().toString(36).slice(2, 12);
 
+// Away = the tab is hidden (minimised, another tab in front) or the window has
+// lost focus (clicked into another app or window).
+const isAway = () => document.hidden || (typeof document.hasFocus === 'function' && !document.hasFocus());
+
 function beat(closing = false) {
   const token = getToken();
   if (!token) return;
   fetch(`${SERVER_URL}/api/presence/heartbeat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ activity: current(), tab: TAB_ID, hidden: document.hidden, closing }),
+    body: JSON.stringify({ activity: current(), tab: TAB_ID, hidden: isAway(), closing }),
     keepalive: true,
   }).catch(() => {});
 }
@@ -48,13 +52,20 @@ export function startPresenceHeartbeat() {
   // Going to the background and coming back both report at once, so friends
   // see Idle / Online flip without waiting for the next beat.
   const onVisible = () => beat();
+  // Focus can flicker (a dialog, an alert), so focus changes report a moment
+  // later, once things settle.
+  const onFocusChange = () => beatSoon();
   const onLeave = () => beat(true);
   document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('focus', onFocusChange);
+  window.addEventListener('blur', onFocusChange);
   window.addEventListener('pagehide', onLeave);
   return () => {
     clearInterval(timer);
     timer = null;
     document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('focus', onFocusChange);
+    window.removeEventListener('blur', onFocusChange);
     window.removeEventListener('pagehide', onLeave);
   };
 }

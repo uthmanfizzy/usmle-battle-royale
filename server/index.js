@@ -10643,17 +10643,19 @@ app.post('/api/presence/heartbeat', requireAuth, rateLimit(120, 60 * 1000), (req
 });
 
 app.post('/api/users/online-status', async (req, res) => {
-  if (!supabase) return res.json({});
   try {
-    const { userIds } = req.body;
-    if (!Array.isArray(userIds) || !userIds.length) return res.json({});
+    const { userIds: rawIds } = req.body || {};
+    if (!Array.isArray(rawIds) || !rawIds.length) return res.json({});
+    // Only real account ids: one bad value in .in() fails the whole query.
+    const userIds = [...new Set(rawIds.map(String).filter(id => UUID_RE.test(id)))].slice(0, 300);
+    if (!userIds.length) return res.json({});
 
     // What someone is studying is only told to their friends. The online dot
     // stays public, as before.
     let friendSet = new Set();
     const auth = req.headers.authorization;
     const viewer = auth?.startsWith('Bearer ') ? verifyToken(auth.slice(7))?.userId : null;
-    if (viewer && UUID_RE.test(String(viewer))) {
+    if (supabase && viewer && UUID_RE.test(String(viewer))) {
       const { data: fr } = await supabase
         .from('friends')
         .select('user_id, friend_id')
@@ -10662,10 +10664,16 @@ app.post('/api/users/online-status', async (req, res) => {
       friendSet = new Set((fr || []).map(f => (f.user_id === viewer ? f.friend_id : f.user_id)));
     }
 
-    const { data } = await supabase
-      .from('users')
-      .select('id, is_online, last_seen')
-      .in('id', userIds);
+    // The columns are only a fallback for "last seen"; the live socket and
+    // heartbeat maps decide who is online. A failed read (a missing column)
+    // used to blank the whole answer, so everyone showed offline.
+    let rows = [];
+    for (const cols of supabase ? ['id, is_online, last_seen', 'id, last_seen', 'id'] : []) {
+      const { data, error } = await supabase.from('users').select(cols).in('id', userIds);
+      if (!error) { rows = data || []; break; }
+      console.warn(`[online-status] users read (${cols}) failed —`, error.message);
+    }
+    const rowById = new Map(rows.map(r => [r.id, r]));
 
     // Which sockets are in a match right now: a lobby past 'waiting' and not
     // finished. Built once per request from the in-memory lobbies.
@@ -10677,7 +10685,8 @@ app.post('/api/users/online-status', async (req, res) => {
 
     const statusMap = {};
     const now = Date.now();
-    data?.forEach(u => {
+    userIds.forEach(id => {
+      const u = rowById.get(id) || { id };
       const socketId = onlineUsers.get(u.id);
       const beat = presenceOf(u.id, now);
       const beating = Boolean(beat && !beat.gone);
@@ -10691,11 +10700,11 @@ app.post('/api/users/online-status', async (req, res) => {
         // is_online alone goes stale: a server restart never runs the
         // disconnect handler, leaving it true forever. The live socket map and
         // the heartbeat map are the authority on this (single) instance.
-        online: Boolean((u.is_online && socketId) || beating),
+        online: Boolean(socketId || beating),
         idle,
         // A heartbeat is fresher than the column, which only moves on socket
         // connect/disconnect.
-        lastSeen: beat?.beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : u.last_seen,
+        lastSeen: beat?.beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : (u.last_seen || null),
         inMatch: Boolean(socketId && inMatchBySocket.has(socketId)),
         gameMode: socketId ? inMatchBySocket.get(socketId) || null : null,
         studying,
