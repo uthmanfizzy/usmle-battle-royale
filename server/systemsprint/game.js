@@ -25,6 +25,10 @@
  * and the music changes up. Cyber rows come from bank/cyber-<system>.js;
  * normal rows fill in (answer + first wrong option) when there are too few.
  *
+ * Image mode (host option): every question is about a figure (bank/img-*.js),
+ * on the image systems only. A figure plays only once its picture has been
+ * imported (gameSettings.psychosisImages, read through getImageUrls).
+ *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
  *   step2  Step 2 CK questions + the ones both exams ask
@@ -48,7 +52,7 @@ const bank = require('./bank');
 
 const COUNT_CHOICES = [10, 20, 30, 50];
 const EXAM_CHOICES = ['step1', 'step2', 'both', 'all'];
-const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false });
+const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false, images: false });
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
@@ -73,8 +77,11 @@ const BOT_PROFILE = {
 
 function sanitizeOptions(raw) {
   const o = raw && typeof raw === 'object' ? raw : {};
+  const images = o.images === true && bank.IMAGE_SYSTEMS.length > 0;
+  const systems = images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS;
   return {
-    system: bank.SYSTEMS.some(s => s.id === o.system) ? o.system : DEFAULTS.system,
+    images,
+    system: systems.some(s => s.id === o.system) ? o.system : (images ? systems[0].id : DEFAULTS.system),
     exam: EXAM_CHOICES.includes(o.exam) ? o.exam : DEFAULTS.exam,
     count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
     cyber: o.cyber === true,
@@ -111,8 +118,17 @@ function examFits(tag, exam) {
   return false;
 }
 
-module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload }) {
+module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload, getImageUrls = () => ({}) }) {
   const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
+
+  /** Image questions whose figure has been imported, with its URLs filled in. */
+  function playableImages() {
+    const urls = getImageUrls() || {};
+    const ok = (u) => typeof u === 'string' && /^https:\/\//.test(u);
+    return bank.imageQuestions
+      .filter(q => ok(urls[q.imageKey]))
+      .map(q => ({ ...q, image: urls[q.imageKey], revealImage: ok(urls[`${q.imageKey}-full`]) ? urls[`${q.imageKey}-full`] : null }));
+  }
 
   function catalog() {
     return {
@@ -123,6 +139,19 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
           counts: Object.fromEntries(EXAM_CHOICES.map(e => [e, qs.filter(q => examFits(q.exam, e)).length])),
         };
       }),
+      // Image mode: systems with figure questions. `count` is how many can be
+      // played now (picture imported), `total` how many the bank has.
+      imageSystems: (() => {
+        const ready = playableImages();
+        return bank.IMAGE_SYSTEMS.map(s => {
+          const mine = ready.filter(q => q.system === s.id);
+          return {
+            id: s.id, name: s.name, icon: s.icon, count: mine.length,
+            total: bank.imageQuestions.filter(q => q.system === s.id).length,
+            counts: Object.fromEntries(EXAM_CHOICES.map(e => [e, mine.filter(q => examFits(q.exam, e)).length])),
+          };
+        });
+      })(),
       counts: COUNT_CHOICES,
       exams: EXAM_CHOICES,
       seconds: QUESTION_MS / 1000,
@@ -141,9 +170,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   function buildRun(opts, exclude = new Set()) {
     const fits = (q) => q.system === opts.system && examFits(q.exam, opts.exam) && !exclude.has(q.id);
     // Cyberpsychosis: its own two-choice rows first, when the system has any.
-    const want = opts.cyber ? cyberCount(opts.count) : 0;
+    // Image mode has no cyber rows of its own: its two-choice round uses the
+    // figure questions' answer and first wrong option.
+    const want = opts.cyber && !opts.images ? cyberCount(opts.count) : 0;
     const own = want ? shuffle(bank.cyber.filter(fits)).slice(0, want) : [];
-    const pool = bank.questions.filter(fits);
+    const pool = (opts.images ? playableImages() : bank.questions).filter(fits);
     const byTopic = new Map();
     for (const q of shuffle(pool)) {
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
@@ -218,11 +249,13 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       io.to(lobby.id).emit('error', {
         message: exclude.size
           ? 'The room has already done every question in this pool for that period. Change the skip setting or the exam focus.'
-          : 'No Psychosis questions for that choice yet.',
+          : opts.images
+            ? 'No Psychosis image questions are ready for that system yet. An admin has to import its picture pack first.'
+            : 'No Psychosis questions for that choice yet.',
       });
       return;
     }
-    const sys = bank.SYSTEMS.find(s => s.id === opts.system);
+    const sys = (opts.images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS).find(s => s.id === opts.system);
     lobby.status = 'system_sprint';
     lobby.ss = {
       opts, queue, idx: -1, phase: 'intro', timer: null, botTimers: [], botPlans: new Map(),
@@ -239,7 +272,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
-    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', images: opts.images, total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
   }
@@ -262,6 +295,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       examFocus: s.opts.exam,
       topic: q.topic,
       question: q.question,
+      image: q.image || null,
       options: q.options,
       msLeft: Math.max(0, s.endsAt - Date.now()),
       seconds: questionMs(q) / 1000,
@@ -420,6 +454,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     }
     s.history.push({
       index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer, cyber: Boolean(q.cyber),
+      image: q.image || null, revealImage: q.revealImage || null,
       right: results.filter(r => r.correct).length, of: results.length,
       options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, why: q.whyOptions,
       picks: Object.fromEntries(results.filter(r => r.answered).map(r => [r.id, r.index])),
@@ -427,6 +462,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     s.reveal = {
       index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
       question: q.question, options: q.options, correctIndex: q.correctIndex,
+      image: q.image || null, revealImage: q.revealImage || null,
       explanation: q.explanation, why: q.whyOptions, results, standings: standings(lobby),
       isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(q.cyber), points: questionPoints(q),
     };
@@ -477,7 +513,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     io.to(lobby.id).emit('game_over', {
       gameMode: 'system_sprint', reason,
       winner: players[0]?.username || null,
-      players, total: played, system: s.system, exam: s.opts.exam, history: s.history,
+      players, total: played, system: s.system, exam: s.opts.exam, images: s.opts.images, history: s.history,
     });
     awardXP(lobby, sorted).catch(err => console.error('[awardXP system sprint]', err.message));
   }

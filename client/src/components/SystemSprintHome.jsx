@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen, PsyMusicVolume } from './SystemSprint';
+import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen, PsyMusicVolume, sprintSystems } from './SystemSprint';
 import { loadSprintStats } from './sprintStats';
 import './SystemSprint.css';
 import './SystemSprintHome.css';
@@ -62,18 +62,22 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
   const top = useTopSprinters();
   const stats = useMemo(() => loadSprintStats(username), [username]);
   const [system, setSystem] = useState('psychiatry');
+  const [images, setImages] = useState(false);   // Image only mode
   const [exam, setExam] = useState('all');
   const [count, setCount] = useState(20);
   const [code, setCode] = useState('');
   const [skip, setSkip] = useState(() => skipOptions('off'));
-  const opts = { system, exam, count, ...skip };
+  const opts = { system, exam: images ? 'all' : exam, count, images, ...skip };
   // The server needs this browser's done-questions for the skip setting.
   useEffect(() => { sendSeen(username); }, [username]);
 
-  const systems = catalog?.systems || [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }];
+  const systems = sprintSystems(catalog, images);
   const sys = systems.find(s => s.id === system) || systems[0];
   const counts = catalog?.counts || [10, 20, 30, 50];
-  const pool = sys?.counts?.[exam];
+  const pool = sys?.counts?.[images ? 'all' : exam];
+  const imageSystems = catalog?.imageSystems || [];
+  // Switching mode swaps the track list, so start on that mode's first track.
+  const pickMode = (on) => { setImages(on); setSystem(on ? (imageSystems[0]?.id || system) : 'psychiatry'); };
   const tap = (fn) => () => { sprintSfx.tap(); fn(); };
 
   const accuracy = stats.seen ? Math.round((stats.correct / stats.seen) * 100) : 0;
@@ -111,8 +115,22 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
         <section className="ssh-grid">
           <div className="ssh-panel ssh-setup">
             <h2 className="ssh-h"><b>1</b> Pick your track</h2>
+            <div className="ssh-modes" role="group" aria-label="Question type">
+              {[[false, '📝', 'Questions', 'Rapid-fire text questions'], [true, '🖼', 'Image only', 'Every question is a First Aid figure']].map(([v, icon, label, hint]) => (
+                <button key={label} type="button" className={`ssh-mode${images === v ? ' is-on' : ''}`} aria-pressed={images === v}
+                  disabled={v && !imageSystems.length} onClick={tap(() => pickMode(v))}>
+                  <b><span aria-hidden="true">{icon}</span> {label}</b><small>{hint}</small>
+                </button>
+              ))}
+            </div>
             <div className="ssh-systems">
-              {systems.map(s => (
+              {systems.map(s => images ? (
+                <button key={s.id} type="button" className={`ssh-sys${system === s.id ? ' is-on' : ''}`} aria-pressed={system === s.id} onClick={tap(() => setSystem(s.id))}>
+                  <span className="ssh-sys-icon">{s.icon}</span>
+                  <span className="ssh-sys-text"><b>{s.name}</b><small>{s.count ? `${s.count} image questions · FA figures` : 'Pictures not imported yet'}</small></span>
+                  {system === s.id && <span className="ssh-check">✓</span>}
+                </button>
+              ) : (
                 <button key={s.id} type="button" className={`ssh-sys${system === s.id ? ' is-on' : ''}`} aria-pressed={system === s.id} onClick={tap(() => setSystem(s.id))}>
                   <span className="ssh-sys-icon">{s.icon}</span>
                   <span className="ssh-sys-text"><b>{s.name}</b><small>{s.counts?.all ?? '…'} questions · {!Object.keys(s.counts || {}).length ? 'loading' : (s.counts.step2 || 0) > (s.counts.both || 0) ? 'FA Step 1 + Step 2 CK' : 'FA Step 1'}</small></span>
@@ -125,8 +143,8 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
               </div>
             </div>
 
-            <h2 className="ssh-h"><b>2</b> Exam focus</h2>
-            <div className="ssh-exams">
+            {!images && <h2 className="ssh-h"><b>2</b> Exam focus</h2>}
+            {!images && <div className="ssh-exams">
               {EXAMS.map(e => (
                 <button key={e.id} type="button" className={`ssh-exam${exam === e.id ? ' is-on' : ''}`} aria-pressed={exam === e.id} onClick={tap(() => setExam(e.id))}>
                   <span className="ssh-exam-top"><span aria-hidden="true">{EXAM_ICON[e.id]}</span> {e.label}</span>
@@ -134,9 +152,9 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                   <em>{sys?.counts?.[e.id] != null ? `${sys.counts[e.id]} q` : '…'}</em>
                 </button>
               ))}
-            </div>
+            </div>}
 
-            <h2 className="ssh-h"><b>3</b> Distance</h2>
+            <h2 className="ssh-h"><b>{images ? 2 : 3}</b> Distance</h2>
             <div className="ssh-counts">
               {counts.map(n => (
                 <button key={n} type="button" className={`ssh-count${count === n ? ' is-on' : ''}`} aria-pressed={count === n} onClick={tap(() => setCount(n))}>
@@ -146,7 +164,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
             </div>
             {pool != null && pool < count && <p className="ssh-note">Only {pool} questions in this pool, so the match will be {pool} long.</p>}
 
-            <h2 className="ssh-h"><b>4</b> Skip questions you have done</h2>
+            <h2 className="ssh-h"><b>{images ? 3 : 4}</b> Skip questions you have done</h2>
             <SkipSeenPicker value={skip} onChange={setSkip} username={username} variant="home" />
           </div>
 

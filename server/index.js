@@ -824,6 +824,8 @@ const systemSprint = require('./systemsprint/game')({
   shuffle:      (arr) => shuffle(arr),
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
   lobbyPayload: (lobby) => lobbyPayload(lobby),
+  // Image mode's figures, imported through Admin (never in this repo).
+  getImageUrls: () => gameSettings.psychosisImages || {},
 });
 const globalLeaderboard = new Map(); // username → { wins, gamesPlayed, highScore }
 
@@ -5177,7 +5179,7 @@ app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
     .slice(0, 8)
     .map(l => {
       const o = systemSprint.sanitizeOptions(l.ssOptions);
-      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count };
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images };
     });
   res.json({
     online: io.engine.clientsCount,
@@ -11886,6 +11888,21 @@ app.post('/admin/settings', adminAuth, async (req, res) => {
       else if (typeof url === 'string' && url.length <= 600 && /^https:\/\/\S+$/.test(url)) next[id] = url;
     }
     gameSettings.murmurAudio = next;
+  }
+
+  // Psychosis image mode: { figureKey: publicUrl } for the figures its image
+  // bank uses (keys whitelisted against server/systemsprint/bank, https only,
+  // because this map is served to every player). A null removes one. Merged,
+  // so importing part of a pack never drops the rest.
+  if (b.psychosisImages && typeof b.psychosisImages === 'object' && !Array.isArray(b.psychosisImages)) {
+    const { IMAGE_KEYS } = require('./systemsprint/bank');
+    const next = { ...(gameSettings.psychosisImages || {}) };
+    for (const [key, url] of Object.entries(b.psychosisImages)) {
+      if (!IMAGE_KEYS.has(key)) continue;
+      if (url === null || url === '') delete next[key];
+      else if (typeof url === 'string' && url.length <= 600 && /^https:\/\/\S+$/.test(url)) next[key] = url;
+    }
+    gameSettings.psychosisImages = next;
   }
 
   // Hero background dimming

@@ -1,14 +1,15 @@
 'use strict';
 
 // Sanity checks for the System Sprint bank. Run: node server/systemsprint/check.js
-const { SYSTEMS, questions, cyber } = require('./bank');
+const { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions } = require('./bank');
 const { examFits } = require('./game');
 
 const problems = [];
 const say = (q, msg) => problems.push(`${q.id}: ${msg}`);
 const seenQ = new Set();
 
-for (const q of questions) {
+for (const q of [...questions, ...imageQuestions]) {
+  if (q.imageOnly && !/^[a-z0-9-]{1,70}$/.test(q.imageKey || '')) say(q, 'image row needs an imageKey (lowercase letters, digits, dashes)');
   if (!['S1', 'S2', 'B'].includes(q.exam)) say(q, `bad exam tag "${q.exam}"`);
   for (const k of ['topic', 'question', 'answer', 'explanation']) {
     if (typeof q[k] !== 'string' || !q[k].trim()) say(q, `missing ${k}`);
@@ -64,6 +65,12 @@ for (const s of SYSTEMS) {
   console.log(`    topics: ${[...topics].map(([t, n]) => `${t} ${n}`).join(', ')}`);
   const longestAns = qs.filter(q => q.answer.length > Math.max(...q.wrong.map(w => w.length))).length;
   console.log(`    answer is the longest option in ${Math.round(100 * longestAns / qs.length)}% of questions`);
+}
+
+for (const s of IMAGE_SYSTEMS) {
+  const qs = imageQuestions.filter(q => q.system === s.id);
+  const longestAns = qs.filter(q => q.answer.length > Math.max(...q.wrong.map(w => w.length))).length;
+  console.log(`  ${s.icon} ${s.name} (image mode): ${qs.length} questions on ${new Set(qs.map(q => q.imageKey)).size} figures; answer is the longest option in ${Math.round(100 * longestAns / Math.max(1, qs.length))}%`);
 }
 
 if (problems.length) {

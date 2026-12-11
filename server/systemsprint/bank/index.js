@@ -85,4 +85,35 @@ for (const [system, src] of Object.entries(SOURCES)) {
   });
 }
 
-module.exports = { SYSTEMS, questions, cyber };
+// Image mode: every question is about a figure. Rows are
+//   [exam, topic, imageKey, question, answer, [wrong, wrong, wrong], explanation, [why x3]]
+// The figures come from the player's own First Aid chapters, so they are NOT
+// in this (public) repository: an admin imports them as a pack (Admin ->
+// Game Settings -> Psychosis images) and the server keeps { imageKey: url } in
+// gameSettings.psychosisImages. A blurred figure may also have an unblurred
+// copy under '<imageKey>-full', shown with the explanation.
+const IMAGE_SOURCES = {
+  heme: {
+    // Hematology & Oncology figures from FA Step 1 (Hemat.pdf).
+    file: require('./img-heme'), prefix: 'HEMI', name: 'Hematology & Oncology', icon: '🩸',
+  },
+};
+
+const IMAGE_SYSTEMS = Object.entries(IMAGE_SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
+
+const imageQuestions = [];
+for (const [system, src] of Object.entries(IMAGE_SOURCES)) {
+  src.file.forEach((row, i) => {
+    const [exam, topic, imageKey, question, answer, wrong, explanation, why] = row;
+    imageQuestions.push({
+      id: `${src.prefix}-${String(i + 1).padStart(3, '0')}`,
+      system, exam, topic, imageKey, question, answer, wrong, explanation, why: why || [], imageOnly: true,
+    });
+  });
+}
+
+// Every figure key the image bank uses, and their unblurred copies: the only
+// keys the admin import may store.
+const IMAGE_KEYS = new Set(imageQuestions.flatMap(q => [q.imageKey, `${q.imageKey}-full`]));
+
+module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS };

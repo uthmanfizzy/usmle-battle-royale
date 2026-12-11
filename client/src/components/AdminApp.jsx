@@ -9,6 +9,7 @@ import QuestionBankPackImport from './admin/QuestionBankPackImport';
 import AmbossQbankImport from './admin/AmbossQbankImport';
 import QuestionPicturePackImport from './admin/QuestionPicturePackImport';
 import MurmurAudioAdmin from './admin/MurmurAudioAdmin';
+import PsychosisImagesAdmin from './admin/PsychosisImagesAdmin';
 import JourneyMode from './JourneyMode';
 import QuestionParser from './QuestionParser';
 import { parseRichText } from '../utils/parseRichText';
@@ -10248,6 +10249,13 @@ function SettingsPanel() {
       <div className="ap-settings-section">
         <ErrorBoundary>
           <MurmurAudioAdmin />
+        </ErrorBoundary>
+      </div>
+
+      {/* ── Psychosis image mode pictures ─────────────────────────────────── */}
+      <div className="ap-settings-section">
+        <ErrorBoundary>
+          <PsychosisImagesAdmin />
         </ErrorBoundary>
       </div>
 

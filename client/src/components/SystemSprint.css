@@ -848,3 +848,31 @@
 
 /* Lobby: the Cyberpsychosis "On" chip. */
 .lobby-duel-chip.ssp-cyber-chip.is-on { background: #ff2a4d; border-color: #ff2a4d; color: #fff; box-shadow: 0 0 14px rgba(255, 42, 77, .55); }
+
+
+/* Image mode: the question's figure, tap to enlarge. White book pages, so a
+   light frame; the picture keeps its own colours. */
+.ssp-fig {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 100%; margin: 0 0 14px; padding: 8px;
+  background: #fff; border: 1px solid var(--ssp-line); border-radius: 14px;
+  cursor: zoom-in; font: inherit; color: inherit;
+}
+.ssp-fig img { display: block; max-width: 100%; max-height: min(34vh, 340px); object-fit: contain; border-radius: 8px; user-select: none; }
+/* The explanation needs the room: the figure steps back (tap still enlarges it). */
+.ssp-card.is-reveal .ssp-fig { padding: 6px; margin-bottom: 10px; }
+.ssp-card.is-reveal .ssp-fig img { max-height: min(20vh, 200px); }
+.ssp-fig-hint { font-size: 11px; color: #5b6488; letter-spacing: 0.04em; }
+.ssp-fig-missing { padding: 30px 10px; color: #5b6488; font-size: 14px; }
+.ssp-zoom {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; border: 0; background: rgba(4, 7, 18, 0.92); cursor: zoom-out; color: var(--ssp-text); font: inherit;
+}
+.ssp-zoom img { max-width: 96vw; max-height: 84vh; object-fit: contain; background: #fff; border-radius: 10px; }
+.ssp-zoom-close { font-size: 13px; font-weight: 700; opacity: 0.8; }
+.ssp-rv-fig { display: block; max-width: 100%; max-height: 220px; margin: 0 auto 10px; background: #fff; border-radius: 8px; object-fit: contain; }
+@media (max-width: 640px) {
+  .ssp-fig img { max-height: 28vh; }
+  .ssp-card.is-reveal .ssp-fig img { max-height: 16vh; }
+}
