@@ -97,6 +97,14 @@ const IMAGE_SOURCES = {
     // Hematology & Oncology figures from FA Step 1 (Hemat.pdf).
     file: require('./img-heme'), prefix: 'HEMI', name: 'Hematology & Oncology', icon: '🩸',
   },
+  micro: {
+    // Microbiology figures from FA Step 1 (Microbiology.pdf), in four parts.
+    file: [
+      ...require('./img-micro-1'), ...require('./img-micro-2'),
+      ...require('./img-micro-3'), ...require('./img-micro-4'),
+    ],
+    prefix: 'MICI', name: 'Microbiology', icon: '🦠',
+  },
 };
 
 const IMAGE_SYSTEMS = Object.entries(IMAGE_SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
