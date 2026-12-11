@@ -24,8 +24,8 @@ for (const q of questions) {
   // The answer must not give itself away by length.
   const longestWrong = Math.max(...q.wrong.map(w => w.length));
   if (q.answer.length > longestWrong * 1.5 + 8) say(q, `answer much longer than the options (${q.answer.length} vs ${longestWrong})`);
-  // Microbiology is held to the tighter rule: the answer may not stand out as the longest option.
-  if (q.system === 'micro' && q.answer.length > longestWrong + Math.max(4, longestWrong * 0.15)) say(q, `answer longer than every option (${q.answer.length} vs ${longestWrong})`);
+  // Tighter rule for every system: the answer may not stand out as the clearly longest option.
+  if (q.answer.length > longestWrong + Math.max(4, longestWrong * 0.15)) say(q, `answer longer than every option (${q.answer.length} vs ${longestWrong})`);
   if (!/[.?!)]$/.test(q.explanation.trim())) say(q, 'explanation should end with punctuation');
   if (q.question.length > 220) say(q, `question too long to read in 20 s (${q.question.length} chars)`);
   if (q.explanation.length > 320) say(q, `explanation too long to read in 10 s (${q.explanation.length} chars)`);
