@@ -50,7 +50,7 @@ const SOURCES = {
   },
   micro: {
     // Microbiology (basic and clinical bacteriology, mycology, parasitology, virology, antimicrobials); why-wrong notes are inline.
-    file: [...require('./micro-1'), ...require('./micro-2'), ...require('./micro-3'), ...require('./micro-4'), ...require('./micro-5'), ...require('./micro-6'), ...require('./micro-7'), ...require('./micro-8')],
+    file: [...require('./micro-1'), ...require('./micro-2'), ...require('./micro-3'), ...require('./micro-4'), ...require('./micro-5'), ...require('./micro-6'), ...require('./micro-7'), ...require('./micro-8'), ...require('./micro-9'), ...require('./micro-10'), ...require('./micro-11'), ...require('./micro-12')],
     prefix: 'MIC', name: 'Microbiology', icon: '🦠',
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: require('./cyber-micro'), cyberPrefix: 'MICX',

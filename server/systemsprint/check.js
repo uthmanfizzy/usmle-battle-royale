@@ -24,6 +24,8 @@ for (const q of questions) {
   // The answer must not give itself away by length.
   const longestWrong = Math.max(...q.wrong.map(w => w.length));
   if (q.answer.length > longestWrong * 1.5 + 8) say(q, `answer much longer than the options (${q.answer.length} vs ${longestWrong})`);
+  // Microbiology is held to the tighter rule: the answer may not stand out as the longest option.
+  if (q.system === 'micro' && q.answer.length > longestWrong + Math.max(4, longestWrong * 0.15)) say(q, `answer longer than every option (${q.answer.length} vs ${longestWrong})`);
   if (!/[.?!)]$/.test(q.explanation.trim())) say(q, 'explanation should end with punctuation');
   if (q.question.length > 220) say(q, `question too long to read in 20 s (${q.question.length} chars)`);
   if (q.explanation.length > 320) say(q, `explanation too long to read in 10 s (${q.explanation.length} chars)`);
@@ -59,6 +61,8 @@ for (const s of SYSTEMS) {
   for (const q of qs) topics.set(q.topic, (topics.get(q.topic) || 0) + 1);
   console.log(`  ${s.icon} ${s.name}: ${qs.length} (S1 ${qs.filter(q => q.exam === 'S1').length}, S2 ${qs.filter(q => q.exam === 'S2').length}, both ${qs.filter(q => q.exam === 'B').length}) -> ${counts}`);
   console.log(`    topics: ${[...topics].map(([t, n]) => `${t} ${n}`).join(', ')}`);
+  const longestAns = qs.filter(q => q.answer.length > Math.max(...q.wrong.map(w => w.length))).length;
+  console.log(`    answer is the longest option in ${Math.round(100 * longestAns / qs.length)}% of questions`);
 }
 
 if (problems.length) {
