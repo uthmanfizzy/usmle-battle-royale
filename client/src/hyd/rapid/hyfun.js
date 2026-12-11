@@ -19,6 +19,9 @@ import PATHO_HEME_NOTES_2 from './patho/hemeNotes2.js';
 import PATHO_HEME_NOTES_3 from './patho/hemeNotes3.js';
 import PHARM_HEME_1 from './pharm/heme1.js';
 import PHARM_HEME_2 from './pharm/heme2.js';
+import PATHO_NEURO_1 from './patho/neuro1.js';
+import PATHO_NEURO_2 from './patho/neuro2.js';
+import PATHO_NEURO_3 from './patho/neuro3.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
 import NEURO_3 from './diseases/neuro3.js';
@@ -72,6 +75,20 @@ const ND_CHAPTERS = [
   { id: 'nd-eye-back', name: 'Retina, pupils & eye movements', icon: '🔭', tint: '167, 139, 250' },
 ];
 
+// HY Pathology Neurology chapters (mechanism items, hy/when inline via diseases/row.js).
+const PN_CHAPTERS = [
+  { id: 'pn-cells', name: 'Neurons, glia & injury', icon: '🔬', tint: '125, 211, 252' },
+  { id: 'pn-dev', name: 'Development & malformations', icon: '🧬', tint: '196, 181, 253' },
+  { id: 'pn-vasc', name: 'Stroke, edema & bleeding', icon: '🩸', tint: '248, 113, 113' },
+  { id: 'pn-circuit', name: 'Circuits, hypothalamus & sleep', icon: '🔀', tint: '251, 191, 36' },
+  { id: 'pn-degen', name: 'Neurodegeneration & dementia', icon: '🌀', tint: '244, 114, 182' },
+  { id: 'pn-demy', name: 'Demyelination & neuropathy', icon: '🧵', tint: '251, 146, 60' },
+  { id: 'pn-tumor', name: 'Tumors & neurocutaneous genes', icon: '🎗️', tint: '74, 222, 128' },
+  { id: 'pn-cord', name: 'Spinal cord & motor neuron', icon: '🦴', tint: '226, 232, 240' },
+  { id: 'pn-ictal', name: 'Seizures, headache & CSF', icon: '⚡', tint: '253, 224, 71' },
+  { id: 'pn-sense', name: 'Ear & eye', icon: '👁️', tint: '45, 212, 191' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_RAPID_BANKS = {
@@ -86,6 +103,7 @@ export const HY_RAPID_BANKS = {
   patho: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
       notes: { ...PATHO_HEME_NOTES_1, ...PATHO_HEME_NOTES_2, ...PATHO_HEME_NOTES_3 } },
+    { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PATHO_NEURO_1, ...PATHO_NEURO_2, ...PATHO_NEURO_3], chapters: PN_CHAPTERS },
     soon('general', 'General Pathology', '🔬'),
     soon('biochem', 'Biochemistry', '🧪'),
     soon('endo', 'Endocrinology', '🦋'),
