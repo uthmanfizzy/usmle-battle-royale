@@ -44,6 +44,7 @@ for (const q of cyber) {
   const d = q.wrong[0];
   if (typeof d !== 'string' || !d.trim()) say(q, 'missing differential');
   else if (d.trim().toLowerCase() === String(q.answer).trim().toLowerCase()) say(q, 'differential is the answer');
+  else if (q.answer.length > d.length + Math.max(4, d.length * 0.15)) say(q, `answer clearly longer than the differential (${q.answer.length} vs ${d.length})`);
   if (typeof q.why[0] !== 'string' || !q.why[0].trim()) say(q, 'missing why-not-the-differential note');
   else if (q.why[0].length > 200) say(q, 'why-not note over 200 chars');
   const key = String(q.question).trim().toLowerCase();
