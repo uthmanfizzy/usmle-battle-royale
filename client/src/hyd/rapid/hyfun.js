@@ -19,6 +19,8 @@ import PATHO_HEME_NOTES_2 from './patho/hemeNotes2.js';
 import PATHO_HEME_NOTES_3 from './patho/hemeNotes3.js';
 import PHARM_HEME_1 from './pharm/heme1.js';
 import PHARM_HEME_2 from './pharm/heme2.js';
+import PHARM_NEURO_1 from './pharm/neuro1.js';
+import PHARM_NEURO_2 from './pharm/neuro2.js';
 import PATHO_NEURO_1 from './patho/neuro1.js';
 import PATHO_NEURO_2 from './patho/neuro2.js';
 import PATHO_NEURO_3 from './patho/neuro3.js';
@@ -75,6 +77,18 @@ const ND_CHAPTERS = [
   { id: 'nd-eye-back', name: 'Retina, pupils & eye movements', icon: '🔭', tint: '167, 139, 250' },
 ];
 
+// HY Pharmacology Neurology drug groups (hy/when inline via diseases/row.js).
+const XN_CHAPTERS = [
+  { id: 'xn-seizure', name: 'Anticonvulsants', icon: '⚡', tint: '253, 224, 71' },
+  { id: 'xn-sedative', name: 'Sedatives & sleep drugs', icon: '😴', tint: '167, 139, 250' },
+  { id: 'xn-headache', name: 'Migraine & headache', icon: '🤕', tint: '248, 113, 113' },
+  { id: 'xn-parkinson', name: 'Parkinson & neurodegeneration', icon: '🌀', tint: '244, 114, 182' },
+  { id: 'xn-anesth', name: 'Local & general anesthetics', icon: '💉', tint: '125, 211, 252' },
+  { id: 'xn-nmb', name: 'Neuromuscular blockers & relaxants', icon: '💪', tint: '251, 146, 60' },
+  { id: 'xn-opioid', name: 'Opioids & pain', icon: '💊', tint: '74, 222, 128' },
+  { id: 'xn-glaucoma', name: 'Glaucoma drugs', icon: '👁️', tint: '45, 212, 191' },
+];
+
 // HY Pathology Neurology chapters (mechanism items, hy/when inline via diseases/row.js).
 const PN_CHAPTERS = [
   { id: 'pn-cells', name: 'Neurons, glia & injury', icon: '🔬', tint: '125, 211, 252' },
@@ -110,6 +124,7 @@ export const HY_RAPID_BANKS = {
   ],
   pharm: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PHARM_HEME_1, ...PHARM_HEME_2], chapters: XH_CHAPTERS },
+    { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PHARM_NEURO_1, ...PHARM_NEURO_2], chapters: XN_CHAPTERS },
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };
