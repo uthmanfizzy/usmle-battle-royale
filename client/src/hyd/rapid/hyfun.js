@@ -19,6 +19,10 @@ import PATHO_HEME_NOTES_2 from './patho/hemeNotes2.js';
 import PATHO_HEME_NOTES_3 from './patho/hemeNotes3.js';
 import PHARM_HEME_1 from './pharm/heme1.js';
 import PHARM_HEME_2 from './pharm/heme2.js';
+import NEURO_1 from './diseases/neuro1.js';
+import NEURO_2 from './diseases/neuro2.js';
+import NEURO_3 from './diseases/neuro3.js';
+import NEURO_4 from './diseases/neuro4.js';
 
 // The HY Pathology heme wards (same ids as hyd/patho/heme/index.js).
 const PH_CHAPTERS = [
@@ -52,6 +56,22 @@ const XH_CHAPTERS = [
   { id: 'xh-support', name: 'Supportive & rescue drugs', icon: '🛟', tint: '253, 224, 71' },
 ];
 
+// HY Diseases Neurology chapters (items carry hy/when inline, built by diseases/row.js).
+const ND_CHAPTERS = [
+  { id: 'nd-dev', name: 'Development & malformations', icon: '🧬', tint: '196, 181, 253' },
+  { id: 'nd-stroke', name: 'Stroke syndromes', icon: '🧠', tint: '96, 165, 250' },
+  { id: 'nd-bleed', name: 'Bleeds, trauma & herniation', icon: '🩸', tint: '248, 113, 113' },
+  { id: 'nd-cortex', name: 'Lesion syndromes & aphasia', icon: '🗣️', tint: '251, 191, 36' },
+  { id: 'nd-ictal', name: 'Seizures, headache & CSF', icon: '⚡', tint: '253, 224, 71' },
+  { id: 'nd-neurodeg', name: 'Movement disorders & dementia', icon: '🌀', tint: '244, 114, 182' },
+  { id: 'nd-demy', name: 'Demyelination & nerves', icon: '🧵', tint: '251, 146, 60' },
+  { id: 'nd-tumor', name: 'Tumors & neurocutaneous', icon: '🎗️', tint: '74, 222, 128' },
+  { id: 'nd-cord', name: 'Spinal cord & motor neuron', icon: '🦴', tint: '226, 232, 240' },
+  { id: 'nd-ear', name: 'Ear & vertigo', icon: '👂', tint: '45, 212, 191' },
+  { id: 'nd-eye-front', name: 'Eye: lids, lens & pressure', icon: '👁️', tint: '125, 211, 252' },
+  { id: 'nd-eye-back', name: 'Retina, pupils & eye movements', icon: '🔭', tint: '167, 139, 250' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_RAPID_BANKS = {
@@ -61,6 +81,7 @@ export const HY_RAPID_BANKS = {
     soon('heme', 'Heme & Onc', '🩸'),
     soon('repro', 'Reproductive', '🌸'),
     soon('micro', 'Microbiology', '🦠'),
+    { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
   ],
   patho: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
