@@ -6,6 +6,8 @@ import { STEP2_JULY_2023_B } from './step2July2023b';
 import { RECALLS_2014 } from './recalls2014';
 import { RECALL_SET_1 } from './recallSet1';
 import { RECALLS_2014_Q1 } from './recalls2014q1';
+import { RECALL_SET_2 } from './recallSet2';
+import { RECALL_SET_3 } from './recallSet3';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
    and are part of every rating's question_id, so never rename one. month is 1-12, or null when the source gives only the
@@ -67,6 +69,18 @@ export const PAPERS = [
     title: 'Recall set 1',
     source: 'Undated list of Step 1 recalls with answers (recall compilation)',
     questions: RECALL_SET_1,
+  },
+  {
+    id: 's1-x02', step: 1, year: 0, month: null, order: 2,
+    title: 'Recall set 2',
+    source: 'Undated notes from one Step 1 sitting (recall compilation)',
+    questions: RECALL_SET_2,
+  },
+  {
+    id: 's1-x03', step: 1, year: 0, month: null, order: 3,
+    title: 'Recall set 3',
+    source: 'Undated notes from one Step 1 sitting (recall compilation)',
+    questions: RECALL_SET_3,
   },
 ];
 
