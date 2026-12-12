@@ -8,6 +8,8 @@ import { RECALL_SET_1 } from './recallSet1';
 import { RECALLS_2014_Q1 } from './recalls2014q1';
 import { RECALL_SET_2 } from './recallSet2';
 import { RECALL_SET_3 } from './recallSet3';
+import { RECALL_SET_4 } from './recallSet4';
+import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
    and are part of every rating's question_id, so never rename one. month is 1-12, or null when the source gives only the
@@ -81,6 +83,18 @@ export const PAPERS = [
     title: 'Recall set 3',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
     questions: RECALL_SET_3,
+  },
+  {
+    id: 's1-x04', step: 1, year: 0, month: null, order: 4,
+    title: 'Recall set 4',
+    source: 'Undated notes from one Step 1 sitting (recall compilation)',
+    questions: RECALL_SET_4,
+  },
+  {
+    id: 's1-2016-a', step: 1, year: 2016, month: null,
+    title: '2016', label: 'Sitting of 2/3/2016',
+    source: 'One student\'s recalls of a Step 1 sitting dated 2/3/2016 (recall compilation)',
+    questions: RECALLS_2016,
   },
 ];
 
