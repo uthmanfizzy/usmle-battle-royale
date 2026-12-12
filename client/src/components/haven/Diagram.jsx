@@ -5,9 +5,9 @@ const colors = { primary: 'var(--trace)', secondary: 'var(--second)', highlight:
 
 export function Legend({ game, reference = true }) {
   return <div className="mh-legend">
-    {reference && <span><i className="mh-dash"/>Normal</span>}
+    {reference && <span><i className="mh-dash"/>{game === 'pv' ? 'Before (normal)' : 'Normal'}</span>}
     {game === 'flow' ? <><span><i/>Cardiac output</span><span><i className="mh-second"/>Venous return</span></>
-      : <span><i/>{game === 'node' ? 'SA node' : 'Case'}</span>}
+      : <span><i/>{game === 'pv' ? 'After (changed)' : game === 'node' ? 'SA node' : 'Case'}</span>}
     {game === 'node' && <span><i className="mh-highlight"/>Target</span>}
   </div>;
 }
@@ -55,16 +55,22 @@ function Membrane({ phase, channel }) {
 }
 
 function Readout({ plot, active, setActive }) {
-  const regions = { edv:'ivc', esv:'ivr', edp:'fill', sv:'width', ef:'width', peak:'ej' };
+  const regions = { edv:'ivc', esv:'ivr', edp:'fill', sv:'width', ef:'fraction', peak:'ej' };
   return <>
-    <div className="mh-metrics">{plot.changes.map(({key,label,normal,v,unit,arrow}) => {
-      const select = () => setActive(regions[key]);
-      return <button key={key} onMouseEnter={select} onFocus={select} onClick={select}
-        title={label + ' · normal ' + normal + unit} aria-pressed={active === regions[key]}>
-        <b>{key === 'peak' ? 'Peak LV' : (plot.regurg && key === 'sv' ? 'Total SV' : key.toUpperCase())} <em>{arrow}</em></b>
-        <span>{v}{unit}</span>
-      </button>;
-    })}</div>
+    <div className="mh-compare">
+      <div className="mh-compare-row"><span>Measurement</span><span>Before</span><span>After</span><span>Shift</span></div>
+      {plot.changes.map(({key,label,normal,v,unit,arrow}) => {
+        const select = () => setActive(regions[key]);
+        const name = key === 'sv' && plot.regurg ? 'Total stroke volume' : label;
+        return <button key={key} className="mh-compare-row" onMouseEnter={select} onFocus={select} onClick={select}
+          aria-pressed={active === regions[key]}>
+          <span>{name} {key !== 'peak' && <small>({key.toUpperCase()})</small>}</span>
+          <span>{normal}{unit}</span><b>{v}{unit}</b>
+          <strong aria-label={arrow === '↔' ? 'About the same' : arrow === '↑' ? 'Increased' : 'Decreased'}>{arrow}</strong>
+        </button>;
+      })}
+    </div>
+    <p className="mh-shift-key">↑ Higher · ↓ Lower · ↔ Within 5% of baseline</p>
     {plot.regurg && <div className="mh-forward">Effective forward SV ↓ &nbsp;·&nbsp; Total SV minus regurgitant volume</div>}
   </>;
 }
@@ -111,7 +117,7 @@ export default function Diagram({ question, id = question.figure, mini = false, 
         {plot.arrows?.map((ends,i) => <Arrow ends={ends} key={i}/>)}
         {plot.threshold && <path stroke="currentColor" opacity=".7" strokeDasharray="5 4" d={'M63 '+plot.threshold[1]+'H'+plot.threshold[0]}/>}
         {plot.intersection && <path stroke="currentColor" opacity=".7" strokeDasharray="5 4" d={'M63 '+plot.intersection[1]+'H'+plot.intersection[0]+'V257'}/>}
-        {plot.width && <g {...select('width')} style={{color:active==='width' ? colors.highlight : 'var(--ink)'}}>
+        {plot.width && <g {...select('width')} style={{color:['width','fraction'].includes(active) ? colors.highlight : 'var(--ink)'}}>
           <Arrow ends={plot.width} both/>
           <path d={'M'+plot.width.join('L')} className="mh-hit"/>
         </g>}
@@ -130,12 +136,12 @@ export default function Diagram({ question, id = question.figure, mini = false, 
       </g>}
     </svg>
     {revealed && <div className="mh-explore">
-      {plot.changes && <Readout plot={plot} active={active} setActive={setActive}/>}
       {!plot.changes && <div className="mh-parts">{options.map(k =>
         <button key={k} aria-pressed={k === active} {...select(k)}>{plot.tips[k][0]}</button>)}</div>}
       <div className="mh-tip" role="status"><b>{title}</b> {body}
         {game === 'jvp' && plot.dots.some(d => d.key === active && d.absent) && <strong> Absent in this tracing.</strong>}
       </div>
+      {plot.changes && <Readout plot={plot} active={active} setActive={setActive}/>}
       {game === 'node' && <Membrane phase={active} channel={focus.includes(active) ? question.channel : null}/>}
     </div>}
   </div>;

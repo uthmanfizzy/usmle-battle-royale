@@ -91,6 +91,7 @@ function Lobby({ start, profile, timed, setTimed, open }) {
             aria-pressed={value === timed}><Icon name={value ? 'timer' : 'practice'} size={17}/>{value ? 'Timed' : 'Practice'}</button>)}
         </div>
       </div>
+      <p className="mh-intro">Pick a game below for 5 questions. After each answer, tap the graph to see why it changed.</p>
       <div className="mh-cards">
         {Object.entries(games).map(([key,g],i) => {
           const pb = best(key);
@@ -137,6 +138,18 @@ function Choice({ q, option, index, submit, revealed, pick }) {
   </button>;
 }
 
+function ReadingGuide({ question }) {
+  const { game, predict } = question;
+  const instructions = {
+    pv: 'Read volume left to right and pressure bottom to top. A wider loop means more blood leaves the ventricle per beat.',
+    cell: 'Compare the solid line with the dashed normal trace from left to right.',
+    node: 'Focus on the highlighted section. Follow the voltage from left to right.',
+    jvp: 'Follow the peaks and dips over two beats. The wave labels appear after you answer.',
+    flow: 'Find where the two curves cross. Read pressure below the crossing and flow to its left.',
+  };
+  return <p className="mh-reading">{instructions[game]} <b>{predict ? 'Choose the graph that fits.' : 'Choose one answer.'}</b></p>;
+}
+
 function Round({ run, index, review, stats, submit, advance, paused }) {
   const [enlarged, setEnlarged] = useState(false);
   const { deck, picks, deadline, timed, mode } = run;
@@ -171,6 +184,7 @@ function Round({ run, index, review, stats, submit, advance, paused }) {
     <div className="mh-task">
       <div className="mh-kicker">{games[q.game].title} &nbsp;/&nbsp; {difficulty[q.level]}</div>
       <h2 aria-live="polite">{q.ask}</h2>
+      {!revealed && <ReadingGuide question={q}/>}
     </div>
     {graphs ? <div className={'mh-predict'+(enlarged ? ' mh-zoom' : '')}>
       <div className="mh-row">
@@ -194,10 +208,10 @@ function Round({ run, index, review, stats, submit, advance, paused }) {
             {q.predict && <details><summary>
               {pick && !hit && <span className="mh-bad">You chose {letters[q.choices.indexOf(pick)]} · </span>}
               Compare the four graphs
-            </summary>{choices}</details>}
+            </summary><Legend game={q.game}/>{choices}</details>}
             <p>{q.why}</p>
             {q.clinical && <p className="mh-clinical"><b>Clinical link</b> {q.clinical}</p>}
-            <p className="mh-hint">Tap or hover over the diagram to explore.</p>
+            <p className="mh-hint">{q.game === 'pv' ? 'Tap a measurement to highlight it on the loop.' : 'Tap the graph or a label for more detail.'}</p>
             <button className="mh-primary" onClick={advance}>
               {review ? 'Back to results' : index+1 === deck.length ? 'See results' : 'Next question'}<Icon name="arrow"/>
             </button>
@@ -307,11 +321,12 @@ function Haven() {
           <Round key={review ?? run.index} {...{run,stats,submit,advance}} index={review ?? run.index} review={review !== null} paused={!!modal}/>}
     </div>
     {modal === 'loops' && <Modal title="PV Loops" close={() => setModal('')}>
-      <p>5 questions · {timed ? seconds+' seconds each' : 'Untimed practice'}</p>
+      <p>Pressure–volume loops · 5 questions · {timed ? seconds+' seconds each' : 'Untimed practice'}</p>
+      <Legend game="pv"/>
       {['identify','predict'].map(mode => {
         const pb = profile.records[recordKey(mode,timed)];
         return <button className="mh-mode" key={mode} onClick={() => start(mode)}>
-          <span><b>{titleOf(mode)}</b>{mode === 'identify' ? 'Read the loop and choose its cause.' : 'Read the case and pick one of four loops.'}
+          <span><b>{titleOf(mode)}</b>{mode === 'identify' ? 'Compare the two loops. Choose the cause of the change.' : 'Read the case. Pick the graph that shows the expected change.'}
           {pb != null && <em>Best {pb} XP</em>}</span><Icon name="arrow"/>
         </button>;
       })}
