@@ -1103,7 +1103,7 @@ function lobbyPayload(lobby) {
       : null,
     // System Sprint: which system, which exam, how many questions.
     ssOptions:       lobby.gameMode === 'system_sprint'
-      ? systemSprint.sanitizeOptions(lobby.ssOptions)
+      ? { ...systemSprint.sanitizeOptions(lobby.ssOptions), picks: systemSprint.picksOf(lobby) }
       : null,
     players:         [...lobby.players.values()].map(p => ({
       id: p.id, username: p.username, clanTag: p.clanTag || null,
@@ -5297,7 +5297,7 @@ app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
     .slice(0, 8)
     .map(l => {
       const o = systemSprint.sanitizeOptions(l.ssOptions);
-      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images };
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images, hy: o.hy };
     });
   res.json({
     online: io.engine.clientsCount,
@@ -6457,8 +6457,7 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. hy_screening (HY
 // Screening Qbank, question_id = sc_<area>_<n>) needs hy-screening-ratings-migration.sql.
 // hy_prognosis (HY Prognosis Qbank, question_id = pg_<system>_<n>) needs
-// hy-prognosis-ratings-migration.sql. past_usmle (Past USMLE Qbank, question_id =
-// pu_<source>_<n>) needs past-usmle-ratings-migration.sql. hy_next_step (Best Next Step, Step 2 CK
+// hy-prognosis-ratings-migration.sql. hy_next_step (Best Next Step, Step 2 CK
 // HY Fun, question_id = ns_<area>_<n>) needs hy-next-step-ratings-migration.sql.
 // nbme_images (HY NBME Images, question_id = nbi<nnn>) needs
 // nbme-images-ratings-migration.sql.
@@ -6476,6 +6475,8 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
 // hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
 // the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
+// past_usmle (Past USMLE, question_id = <paper id>-<index>, eg s1-2023-06-12)
+// needs past-usmle-ratings-migration.sql.
 const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
@@ -15128,8 +15129,8 @@ const FA_STUDY_MODES = {
   hy_anatomy: { perItem: 60 },                   // HY Anatomy Qbank: a one-line question and its explanation
   hy_screening: { perItem: 60 },                 // HY Screening Qbank: a one-line question and its explanation
   hy_prognosis: { perItem: 60 },                 // HY Prognosis Qbank: a one-line question and its explanation
-  past_usmle: { perItem: 60 },                   // Past USMLE Qbank: a one-line recalled question and its explanation
   hy_next_step: { perItem: 75 },                 // Best Next Step: a short vignette, sometimes a figure, and its explanation
+  past_usmle: { perItem: 120 },                  // Past USMLE: a recalled exam question, its explanation and a rating
   uw_concise: { perItem: 90 },                   // MW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
   medrx_rapid: { perItem: 30 },                  // MedRx Rapid: the same one-line format
@@ -15146,6 +15147,7 @@ const FA_STUDY_MODES = {
     'ecg_reader', 'abg_reader', 'muscle_mapper', 'biostats_lab', 'spot_the_diagnosis',
     'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops',
     'clot_cascade', 'vitamin_vault', 'pathway_navigator', 'onco_atlas', 'classic_patient',
+    'past_step1',
   ].map(m => [m, { perItem: 60, timeOnly: true }])),
 };
 app.post('/api/fa-study-session', requireAuth, async (req, res) => {

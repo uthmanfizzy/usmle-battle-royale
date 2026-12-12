@@ -65,8 +65,8 @@ const TILES = [
     sub: 'How diseases run and end: natural course, good and bad prognostic factors, long-term risks and causes of death, and what to counsel. 120 quick questions.',
   },
   {
-    id: 'pastusmle', href: '/past-usmle', icon: '📜', name: 'Past USMLE', tone: 'pastu',
-    sub: 'What Step 1 actually asked: questions recalled by students after their exam, rebuilt as quick cards with the answer and why, by discipline.',
+    id: 'past', href: '/past-usmle?step=1', icon: '📜', name: 'Past USMLE', tone: 'past',
+    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: April 2023 (182), June 2023 (66) and July 2023 (129). Step 2 CK: 15 July 2023 (815) and 28 July 2023 (117). Checked answers, simple explanations and recall ratings.',
   },
 ];
 
@@ -83,6 +83,10 @@ const TILES_STEP2 = [
   {
     id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
     sub: 'USPSTF screening and prevention: who, when, which test, how often, high-risk colon schedules, the grades, and what not to screen. 145 quick questions.',
+  },
+  {
+    id: 'past2', href: '/past-usmle?step=2', icon: '📜', name: 'Past USMLE', tone: 'past',
+    sub: 'Step 2 CK questions rebuilt from recalls of real sittings: choose the year and month, then play the paper. Open: 15 July 2023 (815 questions) and 28 July 2023 (117, with exam pictures), with checked answers, simple explanations and recall ratings.',
   },
 ];
 

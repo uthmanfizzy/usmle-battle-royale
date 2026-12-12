@@ -33,7 +33,6 @@ import { RISK_SUBJECTS, RISK_DATA, RISK_BY_ID, RISK_CHAPTERS } from '../hyd/risk
 import { ANAT_SUBJECTS, ANAT_DATA, ANAT_BY_ID, ANAT_CHAPTERS } from '../hyd/anatomy/anatomyCases';
 import { SCREEN_SUBJECTS, SCREEN_DATA, SCREEN_BY_ID, SCREEN_CHAPTERS } from '../hyd/screening/screeningCases';
 import { PROG_SUBJECTS, PROG_DATA, PROG_BY_ID, PROG_CHAPTERS } from '../hyd/prognosis/prognosisCases';
-import { PU_SUBJECTS, PU_DATA, PU_BY_ID, PU_CHAPTERS } from '../hyd/pastusmle/pastUsmleCases';
 import { NS_SUBJECTS, NS_DATA, NS_BY_ID, NS_CHAPTERS } from '../hyd/nextstep/nextStepCases';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
 import { labsFromStem } from '../hyd/stemLabs';
@@ -111,10 +110,10 @@ const DATA = {
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
 };
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...PU_BY_ID, ...NS_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...UWC_MICRO_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...PU_CHAPTERS, ...NS_CHAPTERS];
+const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...NS_BY_ID };
+const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...UWC_MICRO_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...NS_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PU_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(NS_SUBJECTS.map(x => [x.id, x.name])) };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(NS_SUBJECTS.map(x => [x.id, x.name])) };
 
 /**
  * The banks. `mode` is the key for Daily Activity / Study Time and for the
@@ -260,20 +259,6 @@ export const BANKS = {
     subjects: PROG_SUBJECTS, data: PROG_DATA,
     kicker: 'HY Prognosis · Qbank', h1: ['What happens ', 'next', '?'],
     blurb: 'The prognosis questions the boards love: how a disease runs, what predicts a good or bad outcome, the long-term risks and what to tell the patient. Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best answer?',
-  },
-  // Past USMLE: recalled questions from past USMLE Step 1 exams as quick
-  // cards (hyd/pastusmle/pastUsmleCases.js). Subjects are the disciplines,
-  // wards are the recall collections.
-  pastusmle: {
-    ...HYF,
-    mode: 'past_usmle', label: 'Past USMLE', theme: 'hq-screen--pastu hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hypu_qb_seen', setupKey: 'mv_hypu_qb_setup',
-    sqlFile: 'past-usmle-ratings-migration.sql',
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: PU_SUBJECTS, data: PU_DATA,
-    kicker: 'Past USMLE · Step 1', h1: ['What did the exam ', 'ask', '?'],
-    blurb: 'Questions recalled by students who sat USMLE Step 1, rebuilt as quick cards: the fact the exam asked, the answer and why. Tap an answer, then tap the bold clue to see why.',
     ask: 'Best answer?',
   },
   // Best Next Step (Step 2 CK HY Fun): every disease in the Step 2 CK GI

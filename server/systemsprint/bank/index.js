@@ -124,4 +124,18 @@ for (const [system, src] of Object.entries(IMAGE_SOURCES)) {
 // keys the admin import may store.
 const IMAGE_KEYS = new Set(imageQuestions.flatMap(q => [q.imageKey, `${q.imageKey}-full`]));
 
-module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS };
+// HY mode: the Past USMLE recall papers (HY Fun), one pool with no systems;
+// the host only picks Step 1, Step 2 CK or a mix. past-usmle.json is built
+// from the client banks by `node tools/past-usmle-pool/build.mjs`.
+const HY_SYSTEM = { id: 'hy', name: 'HY · Past USMLE', icon: '🔥' };
+let hyQuestions = [];
+try {
+  hyQuestions = require('./past-usmle.json').questions.map(q => ({
+    id: q.id, system: 'hy', exam: q.exam, topic: q.topic, question: q.question,
+    // Figures live in the client's public folder, so the path is relative.
+    image: q.img || null, imageAlt: q.imgAlt || null,
+    answer: q.answer, wrong: q.wrong, explanation: q.explanation, why: [], hy: true,
+  }));
+} catch (err) { console.warn('[psychosis] past-usmle.json unavailable —', err.message); }
+
+module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS, HY_SYSTEM, hyQuestions };

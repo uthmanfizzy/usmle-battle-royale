@@ -1,11 +1,11 @@
 -- ─────────────────────────────────────────────────────────────────────────
--- Past USMLE: recall ratings
+-- Past USMLE (HY Fun): recall ratings
 -- Self-contained: paste the whole file into the Supabase SQL editor and press
 -- Run. It is safe to run more than once.
 --
--- Past USMLE (HY Fun Qbank) saves the same six recall ratings as the other
--- HY Fun Qbanks in fa_question_ratings, under its own mode 'past_usmle'.
--- question_id is eg 'pu_m14_17'.
+-- Past USMLE (Step 1 and Step 2 CK recall papers) saves the same six recall
+-- ratings as the other HY Fun Qbanks in fa_question_ratings, under its own
+-- mode 'past_usmle'. question_id is <paper id>-<index>, eg 's2-2023-07-12'.
 --
 -- This script creates fa_question_ratings if it is missing, then replaces
 -- the CHECK on `mode` with one that also allows 'past_usmle' (every mode the
@@ -52,9 +52,9 @@ ALTER TABLE fa_question_ratings
     'hy_diseases', 'hy_pathology', 'hy_pharmacology',
     'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid',
     'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step',
-    'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid',
-    'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey',
-    'past_usmle'
+    'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch',
+    'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid',
+    'hy_words', 'fa_journey', 'past_usmle'
   ));
 
 NOTIFY pgrst, 'reload schema';

@@ -572,33 +572,6 @@
   --hq-violet-rgb: 251, 113, 133;
 }
 
-/* Past USMLE: midnight navy and parchment gold. */
-.hq-screen--pastu {
-  --hq-bg: #070b16;
-  --hq-card: #0f1627;
-  --hq-card-2: #141d33;
-  --hq-line: rgba(148, 178, 240, 0.18);
-  --hq-text: #eef3fd;
-  --hq-dim: #a7b4cf;
-  --hq-cyan: #7aa2f7;
-  --hq-cyan-2: #e9c46a;
-  --hq-pink: #e9c46a;
-  --hq-gold: #f2d58a;
-  --hq-violet: #5b7fd6;
-  --hq-deep: #0a1020;
-  --hq-track: #1b2742;
-  --hq-knob: #263556;
-  --hq-pop: #162038;
-  --hq-on-cyan: #08101f;
-  --hq-text-2: #dce5f7;
-  --hq-bg-rgb: 7, 11, 22;
-  --hq-card-rgb: 15, 22, 39;
-  --hq-deep-rgb: 10, 16, 32;
-  --hq-cyan-rgb: 122, 162, 247;
-  --hq-pink-rgb: 233, 196, 106;
-  --hq-violet-rgb: 233, 196, 106;
-}
-
 /* HY Bigotry: warm sand and terracotta. */
 .hq-screen--bigotry {
   --hq-bg: #130d07;
