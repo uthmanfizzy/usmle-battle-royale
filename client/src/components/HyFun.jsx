@@ -64,6 +64,10 @@ const TILES = [
     id: 'prognosis', href: '/hy-prognosis', icon: '🔮', name: 'HY Prognosis', tone: 'prog',
     sub: 'How diseases run and end: natural course, good and bad prognostic factors, long-term risks and causes of death, and what to counsel. 120 quick questions.',
   },
+  {
+    id: 'pastusmle', href: '/past-usmle', icon: '📜', name: 'Past USMLE', tone: 'pastu',
+    sub: 'What Step 1 actually asked: questions recalled by students after their exam, rebuilt as quick cards with the answer and why, by discipline.',
+  },
 ];
 
 // Step 2 CK's HY Fun: its own game modes, not Step 1's.

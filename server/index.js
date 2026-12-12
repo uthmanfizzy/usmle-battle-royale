@@ -6457,7 +6457,8 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // an_<region>_<n>) needs hy-anatomy-ratings-migration.sql. hy_screening (HY
 // Screening Qbank, question_id = sc_<area>_<n>) needs hy-screening-ratings-migration.sql.
 // hy_prognosis (HY Prognosis Qbank, question_id = pg_<system>_<n>) needs
-// hy-prognosis-ratings-migration.sql. hy_next_step (Best Next Step, Step 2 CK
+// hy-prognosis-ratings-migration.sql. past_usmle (Past USMLE Qbank, question_id =
+// pu_<source>_<n>) needs past-usmle-ratings-migration.sql. hy_next_step (Best Next Step, Step 2 CK
 // HY Fun, question_id = ns_<area>_<n>) needs hy-next-step-ratings-migration.sql.
 // nbme_images (HY NBME Images, question_id = nbi<nnn>) needs
 // nbme-images-ratings-migration.sql.
@@ -6475,7 +6476,7 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
 // hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
 // the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey'];
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -15127,6 +15128,7 @@ const FA_STUDY_MODES = {
   hy_anatomy: { perItem: 60 },                   // HY Anatomy Qbank: a one-line question and its explanation
   hy_screening: { perItem: 60 },                 // HY Screening Qbank: a one-line question and its explanation
   hy_prognosis: { perItem: 60 },                 // HY Prognosis Qbank: a one-line question and its explanation
+  past_usmle: { perItem: 60 },                   // Past USMLE Qbank: a one-line recalled question and its explanation
   hy_next_step: { perItem: 75 },                 // Best Next Step: a short vignette, sometimes a figure, and its explanation
   uw_concise: { perItem: 90 },                   // MW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
