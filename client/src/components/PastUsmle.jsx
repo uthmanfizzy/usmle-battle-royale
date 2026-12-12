@@ -36,6 +36,10 @@ const load = () => {
 };
 const qid = (paper, i) => `${paper.id}-${i}`;
 const monthName = (p) => (p.month ? MONTHS[p.month - 1] : 'Whole year');
+// Recall collections with no date carry year 0 and are listed as "Undated",
+// one paper per collection, each shown by its title.
+const yearName = (y) => (y ? String(y) : 'Undated');
+const paperName = (p) => (p.year ? monthName(p) : p.title);
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -66,7 +70,7 @@ export default function PastUsmle({ onExit }) {
   const years = useMemo(() => [...new Set(stepPapers.map(p => p.year))].sort((a, b) => b - a), [stepPapers]);
   // One year only: no need to make the player choose it.
   const shownYear = year ?? (years.length === 1 ? years[0] : null);
-  const papersOfYear = shownYear == null ? [] : stepPapers.filter(p => p.year === shownYear).sort((a, b) => (b.month || 0) - (a.month || 0));
+  const papersOfYear = shownYear == null ? [] : stepPapers.filter(p => p.year === shownYear).sort((a, b) => (b.month || 0) - (a.month || 0) || (a.order || 0) - (b.order || 0));
 
   const item = run?.items[run.i];
   const done = run && !item;
@@ -216,7 +220,7 @@ export default function PastUsmle({ onExit }) {
     const anyRated = byRating.some(r => r.key !== 'unrated' && r.n);
     body = (
       <div className="ps1-paper">
-        <span className="ps1-kick">{stepInfo?.name} · {paper.year} · {monthName(paper)}</span>
+        <span className="ps1-kick">{stepInfo?.name} · {yearName(paper.year)} · {paperName(paper)}</span>
         <h2>{paper.title}</h2>
         <p className="ps1-dim">{paper.source}. {paper.questions.length} questions rebuilt from the recall notes, each with the answer checked and a short explanation.</p>
         <div className="ps1-subjects">{subjects.map(s => <span key={s} className="ps1-chip ps1-chip--dim">{s}</span>)}</div>
@@ -279,7 +283,7 @@ export default function PastUsmle({ onExit }) {
             const k = stepPapers.filter(p => p.year === y).length;
             return (
               <button key={y} type="button" className={`ps1-year${y === shownYear ? ' is-on' : ''}`} onClick={() => setYear(y)}>
-                <b>{y}</b>
+                <b>{yearName(y)}</b>
                 <span>{k} paper{k === 1 ? '' : 's'}</span>
               </button>
             );
@@ -287,13 +291,13 @@ export default function PastUsmle({ onExit }) {
         </div>
         {shownYear != null && (
           <>
-            <h3 className="ps1-step">3 · Choose the month</h3>
+            <h3 className="ps1-step">{shownYear ? '3 · Choose the month' : '3 · Choose the recall set'}</h3>
             <div className="ps1-months">
               {papersOfYear.map(p => {
                 const sc = paperScore(p);
                 return (
                   <button key={p.id} type="button" className="ps1-month" onClick={() => setPaper(p)}>
-                    <span className="ps1-month-name">{monthName(p)}</span>
+                    <span className="ps1-month-name">{paperName(p)}</span>
                     <span className="ps1-dim">{p.day ? `Sitting of ${p.day} ${monthName(p)} · ` : ''}{p.questions.length} questions</span>
                     {sc.seen > 0 && <span className="ps1-month-score">{sc.right}/{sc.seen} right</span>}
                   </button>

@@ -4,10 +4,12 @@ import { APRIL_2023 } from './april2023';
 import { STEP2_JULY_2023 } from './step2July2023';
 import { STEP2_JULY_2023_B } from './step2July2023b';
 import { RECALLS_2014 } from './recalls2014';
+import { RECALL_SET_1 } from './recallSet1';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
    and are part of every rating's question_id, so never rename one. month is 1-12, or null when the source gives only the
-   year (the chooser then shows "Whole year"). Add a paper: write its bank
+   year (the chooser then shows "Whole year"). year 0 means the source gives
+   no date: those papers are listed under "Undated" by title, in `order`. Add a paper: write its bank
    file next to this one, put its figures in public/past-step1/<id>/, and
    add an entry here. */
 export const STEPS = [
@@ -51,6 +53,12 @@ export const PAPERS = [
     title: '2014',
     source: 'Recalls from Step 1 sittings in 2014 (recall compilation, first list)',
     questions: RECALLS_2014,
+  },
+  {
+    id: 's1-x01', step: 1, year: 0, month: null, order: 1,
+    title: 'Recall set 1',
+    source: 'Undated list of Step 1 recalls with answers (recall compilation)',
+    questions: RECALL_SET_1,
   },
 ];
 
