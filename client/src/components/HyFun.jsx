@@ -66,7 +66,7 @@ const TILES = [
   },
   {
     id: 'past', href: '/past-usmle?step=1', icon: '📜', name: 'Past USMLE', tone: 'past',
-    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: June 2023 (66) and July 2023 (129). Step 2 CK: July 2023 (815). Checked answers, simple explanations and recall ratings.',
+    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: June 2023 (66) and July 2023 (129). Step 2 CK: 15 July 2023 (815) and 28 July 2023 (117). Checked answers, simple explanations and recall ratings.',
   },
 ];
 
@@ -86,7 +86,7 @@ const TILES_STEP2 = [
   },
   {
     id: 'past2', href: '/past-usmle?step=2', icon: '📜', name: 'Past USMLE', tone: 'past',
-    sub: 'Step 2 CK questions rebuilt from recalls of real sittings: choose the year and month, then play the paper. Open: July 2023 (815 questions), with checked answers, simple explanations and recall ratings.',
+    sub: 'Step 2 CK questions rebuilt from recalls of real sittings: choose the year and month, then play the paper. Open: 15 July 2023 (815 questions) and 28 July 2023 (117, with exam pictures), with checked answers, simple explanations and recall ratings.',
   },
 ];
 

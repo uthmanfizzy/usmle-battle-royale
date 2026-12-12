@@ -1,6 +1,7 @@
 import { JUNE_2023 } from './june2023';
 import { JULY_2023 } from './july2023';
 import { STEP2_JULY_2023 } from './step2July2023';
+import { STEP2_JULY_2023_B } from './step2July2023b';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
    and are part of every rating's question_id, so never rename one. month is 1-12, or null when the source gives only the
@@ -13,6 +14,12 @@ export const STEPS = [
 ];
 
 export const PAPERS = [
+  {
+    id: 's2-2023-07-28', step: 2, year: 2023, month: 7, day: 28,
+    title: 'July 2023 (28th)',
+    source: 'Recalls from a Step 2 CK sitting, 28 July 2023',
+    questions: STEP2_JULY_2023_B,
+  },
   {
     id: 's2-2023-07', step: 2, year: 2023, month: 7, day: 15,
     title: 'July 2023',
