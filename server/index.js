@@ -6475,7 +6475,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
 // hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
 // the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey'];
+// past_usmle (Past USMLE, question_id = <paper id>-<index>, eg s1-2023-06-12)
+// needs past-usmle-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -15128,6 +15130,7 @@ const FA_STUDY_MODES = {
   hy_screening: { perItem: 60 },                 // HY Screening Qbank: a one-line question and its explanation
   hy_prognosis: { perItem: 60 },                 // HY Prognosis Qbank: a one-line question and its explanation
   hy_next_step: { perItem: 75 },                 // Best Next Step: a short vignette, sometimes a figure, and its explanation
+  past_usmle: { perItem: 120 },                  // Past USMLE: a recalled exam question, its explanation and a rating
   uw_concise: { perItem: 90 },                   // MW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
   medrx_rapid: { perItem: 30 },                  // MedRx Rapid: the same one-line format

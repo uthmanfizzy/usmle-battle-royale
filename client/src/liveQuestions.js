@@ -23,7 +23,7 @@ let timer = null;
  *            Rapid, MedRx Rapid, the HY Fun Rapid banks),
  *   medium — short vignettes (Medworld Concise, Inner Circle Clinical
  *            Application, the HY Diseases / Pathology / Pharmacology qbanks,
- *            Amboss 200 Concepts Concise),
+ *            Amboss 200 Concepts Concise, Past USMLE),
  *   long   — full vignettes (Medworld Original, Inner Circle Challenge,
  *            Amboss 200 Concepts).
  * Anything else counts toward the total only.
@@ -34,7 +34,7 @@ const LENGTH_OF_MODE = {
   hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
   uw_concise: 'medium', inner_circle_ca: 'medium',
   hy_diseases: 'medium', hy_pathology: 'medium', hy_pharmacology: 'medium',
-  amboss_200_concise: 'medium',
+  amboss_200_concise: 'medium', past_usmle: 'medium',
   medworld: 'long', inner_circle_ch: 'long', amboss_200_concepts_practice: 'long',
 };
 /** Modes whose cards are not questions (buzzword drills): they never reach

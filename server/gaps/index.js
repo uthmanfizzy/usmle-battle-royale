@@ -83,7 +83,7 @@ const MODE_NAMES = {
   hy_diseases: 'HY Diseases', hy_pathology: 'HY Pathology', hy_pharmacology: 'HY Pharmacology',
   hy_diseases_rapid: 'HY Diseases Rapid', hy_pathology_rapid: 'HY Pathology Rapid', hy_pharmacology_rapid: 'HY Pharmacology Rapid',
   hy_words: 'HY Words', hy_bigotry: 'HY Bigotry', hy_risk: 'Risk Factors', hy_anatomy: 'HY Anatomy', hy_screening: 'HY Screening',
-  hy_prognosis: 'HY Prognosis', hy_next_step: 'Best Next Step',
+  hy_prognosis: 'HY Prognosis', hy_next_step: 'Best Next Step', past_usmle: 'Past USMLE',
   fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', fa_journey: 'FA Clinical Journeys', nbme_images: 'NBME Images',
   amboss_200: 'Amboss 200 Concepts', amboss_ethics: 'Amboss HY Ethics', kaplan_ethics: 'Kaplan Ethics',
 };

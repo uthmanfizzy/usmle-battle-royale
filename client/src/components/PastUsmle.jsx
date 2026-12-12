@@ -1,0 +1,322 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Backdrop } from './HydQbank';
+import { PAPERS, MONTHS, STEPS } from '../hyd/pastStep1';
+import { useStudySession } from '../studySession';
+import { useFaRatings, useMyFaRatings, FARatingBar, FA_RATING_FILTERS } from './FARatings';
+import './HydQbank.css';
+import './PastUsmle.css';
+
+/**
+ * Past USMLE (HY Fun): questions rebuilt from recalls of real USMLE sittings
+ * (hyd/pastStep1). The player picks the exam (Step 1 or Step 2 CK), the year,
+ * then the month (when the source gives one), then plays the paper: tap an
+ * answer, read why, rate how well they knew it, next.
+ *
+ * Choices are shuffled per run, so the right answer is not always in the same
+ * place. Each question's last result is kept in this browser
+ * (mv_past_step1_v1), for the "missed" filter and the paper's score.
+ *
+ * Ratings: the six recall ratings, saved in fa_question_ratings under mode
+ * 'past_usmle' (past-usmle-ratings-migration.sql), question_id =
+ * `<paper id>-<index>`, eg s1-2023-06-12. The paper screen can start a run
+ * from the questions given one rating ("study by rating").
+ *
+ * Study time + Study Tracker: useStudySession mode 'past_usmle', counted as
+ * MEDIUM questions (liveQuestions.js).
+ */
+const MODE = 'past_usmle';
+const STORE = 'mv_past_step1_v1';
+const LETTERS = 'ABCDEFGH';
+// Results saved before papers had a step prefix ('2023-06-4') are Step 1's.
+const load = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE)) || {};
+    return Object.fromEntries(Object.entries(raw).map(([k, v]) => [/^\d{4}-/.test(k) ? `s1-${k}` : k, v]));
+  } catch { return {}; }
+};
+const qid = (paper, i) => `${paper.id}-${i}`;
+const monthName = (p) => (p.month ? MONTHS[p.month - 1] : 'Whole year');
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// One question of a run, with its choices in a shuffled order.
+function makeItem(paper, i) {
+  const q = paper.questions[i];
+  return { key: qid(paper, i), q, order: shuffle(q.o.map((_, k) => k)) };
+}
+
+export default function PastUsmle({ onExit }) {
+  const [results, setResults] = useState(load);
+  const startStep = Number(new URLSearchParams(window.location.search).get('step')) || null;
+  const [step, setStep] = useState(STEPS.some(s => s.id === startStep) ? startStep : null);
+  const [year, setYear] = useState(null);
+  const [paper, setPaper] = useState(null);
+  const [run, setRun] = useState(null); // { items, i, picked, right }
+  const [zoom, setZoom] = useState(false);
+
+  const stepInfo = STEPS.find(s => s.id === step);
+  const stepPapers = useMemo(() => PAPERS.filter(p => p.step === step), [step]);
+  const years = useMemo(() => [...new Set(stepPapers.map(p => p.year))].sort((a, b) => b - a), [stepPapers]);
+  // One year only: no need to make the player choose it.
+  const shownYear = year ?? (years.length === 1 ? years[0] : null);
+  const papersOfYear = shownYear == null ? [] : stepPapers.filter(p => p.year === shownYear).sort((a, b) => (b.month || 0) - (a.month || 0));
+
+  const item = run?.items[run.i];
+  const done = run && !item;
+  const study = useStudySession({ mode: MODE, active: Boolean(run) && !done, subject: stepInfo?.short || null });
+  const runIds = useMemo(() => (run ? run.items.map(it => it.key) : []), [run?.items]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { ratings, rate, problem, signedIn } = useFaRatings(MODE, runIds);
+  const mine = useMyFaRatings(MODE, Boolean(paper) && !run);
+
+  const paperScore = (p) => {
+    let seen = 0, right = 0;
+    p.questions.forEach((_, i) => { const r = results[qid(p, i)]; if (r != null) { seen++; right += r; } });
+    return { seen, right, total: p.questions.length };
+  };
+
+  // which: 'all' | 'missed' | a rating key ('unrated' = never rated).
+  const pickIdx = (p, which) => {
+    const all = p.questions.map((_, i) => i);
+    if (which === 'all') return all;
+    if (which === 'missed') return all.filter(i => results[qid(p, i)] === 0);
+    if (which === 'unrated') return all.filter(i => !mine.ratings[qid(p, i)]);
+    return all.filter(i => mine.ratings[qid(p, i)] === which);
+  };
+  const start = (p, which = 'all') => {
+    const idx = pickIdx(p, which);
+    if (!idx.length) return;
+    setPaper(p);
+    setRun({ items: idx.map(i => makeItem(p, i)), i: 0, picked: null, right: 0 });
+    window.scrollTo({ top: 0 });
+  };
+
+  const pick = (k) => {
+    if (!run || run.picked != null) return;
+    const ok = k === item.q.a;
+    study.count(ok);
+    setRun(r => ({ ...r, picked: k, right: r.right + (ok ? 1 : 0) }));
+    setResults(prev => {
+      const next = { ...prev, [item.key]: ok ? 1 : 0 };
+      try { localStorage.setItem(STORE, JSON.stringify(next)); } catch { /* private mode */ }
+      return next;
+    });
+  };
+  // Moves on from question `from` only, so a rating's delayed auto-advance
+  // and a Next click on the same question never skip one.
+  const next = (from = run?.i) => {
+    setZoom(false);
+    setRun(r => (r && r.i === from && r.picked != null ? { ...r, i: r.i + 1, picked: null } : r));
+    window.scrollTo({ top: 0 });
+  };
+  useEffect(() => { if (done) study.flush(); }, [done, study]);
+
+  // Keys: 1-5 / A-E answer, Enter or → for next.
+  useEffect(() => {
+    if (!item) return undefined;
+    const onKey = (e) => {
+      if (e.target.closest?.('input, textarea')) return;
+      if (run.picked == null) {
+        const n = /^[1-9]$/.test(e.key) ? +e.key - 1 : LETTERS.indexOf(e.key.toUpperCase());
+        if (n >= 0 && n < item.order.length) pick(item.order[n]);
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') next(run.i);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const back = () => {
+    if (run) { if (!done) study.flush(); setRun(null); setZoom(false); return; }
+    if (paper) { setPaper(null); return; }
+    if (year != null && years.length > 1) { setYear(null); return; }
+    if (step != null) { setStep(null); setYear(null); return; }
+    onExit();
+  };
+  const backLabel = run ? '← Paper' : paper ? '← Months' : (year != null && years.length > 1) ? '← Years' : step != null ? '← Exams' : '← HY Fun';
+
+  let body;
+  if (run && item) {
+    const { q } = item;
+    const answered = run.picked != null;
+    const ok = run.picked === q.a;
+    body = (
+      <div className="ps1-quiz">
+        <div className="ps1-meta">
+          <span className="ps1-chip">{stepInfo?.short} · {paper.title}</span>
+          <span className="ps1-chip ps1-chip--dim">Recall #{q.n} · {q.s}</span>
+          <span className="ps1-count">{run.i + 1} / {run.items.length}</span>
+        </div>
+        <div className="ps1-bar"><i style={{ width: `${((run.i + (answered ? 1 : 0)) / run.items.length) * 100}%` }} /></div>
+
+        <p className="ps1-stem">{q.q}</p>
+        {q.img && (
+          <button type="button" className={`ps1-fig${zoom ? ' is-zoom' : ''}`} onClick={() => setZoom(z => !z)} aria-label={zoom ? 'Shrink the figure' : 'Enlarge the figure'}>
+            <img src={q.img} alt={q.imgAlt || 'Figure from the recall notes'} />
+            <span className="ps1-fig-cap">Figure from the recall notes · tap to {zoom ? 'shrink' : 'enlarge'}</span>
+          </button>
+        )}
+
+        <div className="ps1-opts">
+          {item.order.map((k, pos) => {
+            let cls = 'ps1-opt';
+            if (answered) {
+              if (k === q.a) cls += ' is-right';
+              else if (k === run.picked) cls += ' is-wrong';
+              else cls += ' is-dim';
+            }
+            return (
+              <button key={k} type="button" className={cls} onClick={() => pick(k)} disabled={answered}>
+                <span className="ps1-letter">{LETTERS[pos]}</span>
+                <span>{q.o[k]}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {answered && (
+          <div className={`ps1-exp ${ok ? 'is-right' : 'is-wrong'}`}>
+            <div className="ps1-verdict">{ok ? '✅ Correct' : `❌ The answer is ${LETTERS[item.order.indexOf(q.a)]}: ${q.o[q.a]}`}</div>
+            <p className="ps1-why"><b>Why:</b> {q.why}</p>
+            {q.note && <p className="ps1-note"><b>From the recall:</b> {q.note}</p>}
+            <FARatingBar questionId={item.key} current={ratings[item.key]} onRate={rate} onNext={() => next(run.i)} problem={problem} signedIn={signedIn} />
+            {problem === 'missing_mode' && <p className="ps1-warn">Ratings are not saving yet: past-usmle-ratings-migration.sql needs running in the database.</p>}
+            <button type="button" className="ps1-next" onClick={() => next(run.i)} autoFocus>
+              {run.i + 1 < run.items.length ? 'Next question →' : 'See my score →'}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  } else if (done) {
+    const pct = Math.round((run.right / run.items.length) * 100);
+    const missed = pickIdx(paper, 'missed').length;
+    body = (
+      <div className="ps1-done">
+        <div className="ps1-ring" style={{ '--p': pct }}><span>{pct}%</span></div>
+        <h2>{run.right} of {run.items.length} right</h2>
+        <p className="ps1-dim">{stepInfo?.short} · {paper.title} · {paper.source}</p>
+        <div className="ps1-actions">
+          {missed > 0 && <button type="button" className="ps1-next" onClick={() => start(paper, 'missed')}>Retry the {missed} I missed</button>}
+          <button type="button" className="ps1-ghost" onClick={() => start(paper, 'all')}>Play the whole paper again</button>
+          <button type="button" className="ps1-ghost" onClick={() => setRun(null)}>Back to the paper</button>
+        </div>
+      </div>
+    );
+  } else if (paper) {
+    const sc = paperScore(paper);
+    const missed = pickIdx(paper, 'missed').length;
+    const subjects = [...new Set(paper.questions.map(q => q.s))];
+    const byRating = FA_RATING_FILTERS.map(r => ({ ...r, n: pickIdx(paper, r.key).length }));
+    const anyRated = byRating.some(r => r.key !== 'unrated' && r.n);
+    body = (
+      <div className="ps1-paper">
+        <span className="ps1-kick">{stepInfo?.name} · {paper.year} · {monthName(paper)}</span>
+        <h2>{paper.title}</h2>
+        <p className="ps1-dim">{paper.source}. {paper.questions.length} questions rebuilt from the recall notes, each with the answer checked and a short explanation.</p>
+        <div className="ps1-subjects">{subjects.map(s => <span key={s} className="ps1-chip ps1-chip--dim">{s}</span>)}</div>
+        {sc.seen > 0 && <p className="ps1-dim">Done so far: {sc.seen} of {sc.total}, {sc.right} right.</p>}
+        <div className="ps1-actions">
+          <button type="button" className="ps1-next" onClick={() => start(paper, 'all')}>Start the paper →</button>
+          {missed > 0 && <button type="button" className="ps1-ghost" onClick={() => start(paper, 'missed')}>Only the {missed} I missed</button>}
+        </div>
+        {mine.signedIn && anyRated && (
+          <div className="ps1-byrating">
+            <h3 className="ps1-step">Study by your rating</h3>
+            <div className="ps1-rate-chips">
+              {byRating.map(r => (
+                <button key={r.key} type="button" className="ps1-rate-chip" disabled={!r.n} onClick={() => start(paper, r.key)}>
+                  <span aria-hidden="true">{r.icon}</span> {r.label} <b>{r.n}</b>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {mine.problem === 'missing_table' && <p className="ps1-warn">Ratings are not saving yet: the ratings table needs creating in the database.</p>}
+        <p className="ps1-fine">Recalls are students' memories of the exam, not the real questions. Choices that were not remembered were added, and anything changed is marked "From the recall".</p>
+      </div>
+    );
+  } else if (step == null) {
+    body = (
+      <>
+        <header className="hq-hero">
+          <span className="hq-kicker"><span className="hq-pulse-dot" /> HY Fun · Past USMLE</span>
+          <h1>Real exams, <em>remembered</em>.</h1>
+          <p>Questions rebuilt from recalls of past USMLE sittings. Choose the exam, the year and the month, then play the paper.</p>
+        </header>
+        <h3 className="ps1-step">1 · Choose the exam</h3>
+        <div className="ps1-exams">
+          {STEPS.map(s => {
+            const ps = PAPERS.filter(p => p.step === s.id);
+            const n = ps.reduce((t, p) => t + p.questions.length, 0);
+            return (
+              <button key={s.id} type="button" className={`ps1-exam ps1-exam--${s.id}`} disabled={!ps.length} onClick={() => { setStep(s.id); setYear(null); }}>
+                <span className="ps1-exam-icon" aria-hidden="true">{s.icon}</span>
+                <b>{s.name}</b>
+                <span>{ps.length ? `${ps.length} paper${ps.length === 1 ? '' : 's'} · ${n} questions` : 'Coming soon'}</span>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  } else {
+    body = (
+      <>
+        <header className="hq-hero">
+          <span className="hq-kicker"><span className="hq-pulse-dot" /> Past USMLE · {stepInfo.name}</span>
+          <h1>{stepInfo.name}, <em>remembered</em>.</h1>
+          <p>Choose the year, then the month, and play the paper.</p>
+        </header>
+        <h3 className="ps1-step">2 · Choose the year</h3>
+        <div className="ps1-years">
+          {years.map(y => {
+            const k = stepPapers.filter(p => p.year === y).length;
+            return (
+              <button key={y} type="button" className={`ps1-year${y === shownYear ? ' is-on' : ''}`} onClick={() => setYear(y)}>
+                <b>{y}</b>
+                <span>{k} paper{k === 1 ? '' : 's'}</span>
+              </button>
+            );
+          })}
+        </div>
+        {shownYear != null && (
+          <>
+            <h3 className="ps1-step">3 · Choose the month</h3>
+            <div className="ps1-months">
+              {papersOfYear.map(p => {
+                const sc = paperScore(p);
+                return (
+                  <button key={p.id} type="button" className="ps1-month" onClick={() => setPaper(p)}>
+                    <span className="ps1-month-name">{monthName(p)}</span>
+                    <span className="ps1-dim">{p.day ? `Sitting of ${p.day} ${monthName(p)} · ` : ''}{p.questions.length} questions</span>
+                    {sc.seen > 0 && <span className="ps1-month-score">{sc.right}/{sc.seen} right</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <div className="hq-screen hq-screen--uwc hq-screen--hyf ps1-screen" onPointerDown={study.touch} onKeyDown={study.touch}>
+      <Backdrop />
+      <div className="hq-wrap">
+        <div className="hq-topbar">
+          <button type="button" className="hq-back" onClick={back}>{backLabel}</button>
+          <span className="hq-top-title">Past USMLE</span>
+          <span className="ps1-spacer" />
+        </div>
+        {body}
+      </div>
+    </div>
+  );
+}

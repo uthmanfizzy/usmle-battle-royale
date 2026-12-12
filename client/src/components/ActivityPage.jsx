@@ -95,7 +95,8 @@ const MODE_META = {
   hy_screening:           { icon: '🩻', label: 'HY Screening'      },
   hy_prognosis:           { icon: '🔮', label: 'HY Prognosis'      },
   hy_next_step:           { icon: '🩺', label: 'Best Next Step'    },
-  past_step1:             { icon: '📜', label: 'Past Step 1'       },
+  past_step1:             { icon: '📜', label: 'Past USMLE'        }, // before it counted questions
+  past_usmle:             { icon: '📜', label: 'Past USMLE'        },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

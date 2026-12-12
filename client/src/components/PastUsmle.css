@@ -86,3 +86,43 @@
   .ps1-stem { font-size: 1rem; }
   .ps1-paper { padding: 18px; }
 }
+
+/* Exam chooser (Step 1 / Step 2 CK) */
+.ps1-exams { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.ps1-exam {
+  --e: 244, 114, 182;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 20px; border-radius: 20px;
+  font: inherit; color: var(--hq-text); text-align: left; cursor: pointer;
+  border: 1.5px solid rgba(var(--e), 0.4);
+  background: linear-gradient(135deg, rgba(var(--e), 0.18), rgba(var(--ps-b), 0.1)), rgba(var(--hq-card-rgb), 0.92);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); transition: transform 0.18s, border-color 0.18s;
+  animation: hq-in 0.45s ease both;
+}
+.ps1-exam--2 { --e: 45, 212, 191; }
+.ps1-exam:not(:disabled):hover { transform: translateY(-2px); border-color: rgb(var(--e)); }
+.ps1-exam:disabled { opacity: 0.55; cursor: default; }
+.ps1-exam-icon { font-size: 1.8rem; }
+.ps1-exam b { font-size: 1.4rem; font-weight: 900; }
+.ps1-exam span:last-child { color: var(--hq-dim); font-size: 0.88rem; }
+
+/* Recall ratings (FARatingBar) restyled for the night-shift theme */
+.ps1-screen .fai-rate { margin: 6px 0 14px; padding: 12px; border-radius: 14px; border: 1px dashed var(--hq-line); background: rgba(255, 255, 255, 0.03); }
+.ps1-screen .fai-rate-head { display: block; font-weight: 900; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--ps-a)); margin-bottom: 4px; }
+.ps1-screen .fai-rate-group { margin-top: 8px; }
+.ps1-screen .fai-rate-label { display: block; font-size: 0.78rem; color: var(--hq-dim); margin-bottom: 5px; }
+.ps1-screen .fai-rate-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps1-screen .fai-rate-btn { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 7px 11px; border-radius: 10px; cursor: pointer; color: var(--hq-text); background: rgba(62, 224, 143, 0.08); border: 1px solid rgba(62, 224, 143, 0.35); transition: transform 0.15s, background 0.15s; }
+.ps1-screen .fai-rate-group:first-of-type .fai-rate-btn { background: rgba(255, 93, 108, 0.08); border-color: rgba(255, 93, 108, 0.35); }
+.ps1-screen .fai-rate-btn:hover { transform: translateY(-1px); }
+.ps1-screen .fai-rate-btn.is-on { background: var(--hq-good); color: #04121a; border-color: transparent; }
+.ps1-screen .fai-rate-group:first-of-type .fai-rate-btn.is-on { background: var(--hq-bad); color: #fff; }
+.ps1-screen .fai-rate-was, .ps1-screen .fai-rate-warn { display: block; margin-top: 8px; font-size: 0.82rem; color: var(--hq-dim); }
+.ps1-screen .fai-rate-warn, .ps1-warn { color: var(--hq-bad); font-size: 0.85rem; }
+
+/* Study by rating */
+.ps1-byrating { margin-top: 6px; }
+.ps1-rate-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ps1-rate-chip { font: inherit; font-size: 0.85rem; font-weight: 700; padding: 8px 12px; border-radius: 12px; cursor: pointer; color: var(--hq-text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--hq-line); }
+.ps1-rate-chip b { margin-left: 4px; color: rgb(var(--ps-a)); }
+.ps1-rate-chip:not(:disabled):hover { border-color: rgba(var(--ps-a), 0.8); }
+.ps1-rate-chip:disabled { opacity: 0.4; cursor: default; }
