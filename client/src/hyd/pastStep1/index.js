@@ -14,6 +14,8 @@ import { RECALL_SET_6 } from './recallSet6';
 import { RECALL_SET_7 } from './recallSet7';
 import { RECALL_SET_8 } from './recallSet8';
 import { RECALLS_2015_NOV } from './recalls2015nov';
+import { RECALLS_2018_MAY } from './recalls2018may';
+import { RECALL_SET_9 } from './recallSet9';
 import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
@@ -124,6 +126,18 @@ export const PAPERS = [
     title: 'November 2015',
     source: 'Notes from a Step 1 sitting in Miami, November 2015 (recall compilation)',
     questions: RECALLS_2015_NOV,
+  },
+  {
+    id: 's1-x09', step: 1, year: 0, month: null, order: 9,
+    title: 'Recall set 9',
+    source: 'Undated notes from one Step 1 sitting, partly in Nepali (recall compilation)',
+    questions: RECALL_SET_9,
+  },
+  {
+    id: 's1-2018-05', step: 1, year: 2018, month: 5, day: 20,
+    title: 'May 2018',
+    source: 'Notes from a Step 1 sitting on 20 May 2018 (recall compilation)',
+    questions: RECALLS_2018_MAY,
   },
   {
     id: 's1-2016-a', step: 1, year: 2016, month: null,
