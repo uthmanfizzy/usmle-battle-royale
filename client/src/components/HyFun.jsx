@@ -66,7 +66,7 @@ const TILES = [
   },
   {
     id: 'past', href: '/past-step1', icon: '📜', name: 'Past Step 1', tone: 'past',
-    sub: 'Questions rebuilt from recalls of real Step 1 sittings: choose the year and month, then play the paper. June 2023 is open: 66 questions with checked answers and simple explanations.',
+    sub: 'Questions rebuilt from recalls of real Step 1 sittings: choose the year and month, then play the paper. Open: June 2023 (66 questions) and July 2023 (129), with checked answers and simple explanations.',
   },
 ];
 

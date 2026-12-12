@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" font-family="Arial, sans-serif" font-size="13">
+<rect width="420" height="300" fill="#fff"/>
+<line x1="50" y1="150" x2="390" y2="150" stroke="#333" stroke-width="1.5"/>
+<line x1="50" y1="20" x2="50" y2="285" stroke="#333" stroke-width="1.5"/>
+<text x="56" y="30" fill="#333">Receptor activity ↑</text><text x="56" y="282" fill="#333">↓ below baseline</text>
+<text x="300" y="166" fill="#333">Drug dose →</text>
+<path d="M50 150 C 120 150, 150 40, 360 40" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><text x="366" y="44" font-weight="bold">A</text>
+<path d="M50 150 C 130 150, 160 90, 360 90" fill="none" stroke="#1d4ed8" stroke-width="2.5"/><text x="366" y="94" font-weight="bold">B</text>
+<path d="M50 150 C 130 150, 160 200, 360 200" fill="none" stroke="#b91c1c" stroke-width="2.5"/><text x="366" y="204" font-weight="bold">C</text>
+<path d="M50 150 C 120 150, 150 260, 360 260" fill="none" stroke="#b91c1c" stroke-width="2.5"/><text x="366" y="264" font-weight="bold">D</text>
+</svg>

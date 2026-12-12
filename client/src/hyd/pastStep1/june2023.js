@@ -501,16 +501,3 @@ export const JUNE_2023 = [
     why: 'A single (monoclonal) light chain in urine is Bence Jones protein, made by a clone of plasma cells: multiple myeloma or a plasmacytoma. Plasma cells in bone release factors that switch on osteoclasts, punching out lytic lesions. Langerhans cell histiocytosis also makes lytic bone lesions but no monoclonal protein.',
   },
 ];
-
-/* The papers, newest first. month is 1-12, or null when the source gives only
-   the year. Add a new paper by adding an entry here. */
-export const PAPERS = [
-  {
-    id: '2023-06', year: 2023, month: 6, day: 30,
-    title: 'June 2023',
-    source: 'Recalls from a Step 1 sitting, 30 June 2023',
-    questions: JUNE_2023,
-  },
-];
-
-export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

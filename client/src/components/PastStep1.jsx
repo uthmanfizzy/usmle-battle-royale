@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Backdrop } from './HydQbank';
-import { PAPERS, MONTHS } from '../hyd/pastStep1/june2023';
+import { PAPERS, MONTHS } from '../hyd/pastStep1';
 import './HydQbank.css';
 import './PastStep1.css';
 
