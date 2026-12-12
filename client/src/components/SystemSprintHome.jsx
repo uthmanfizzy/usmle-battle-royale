@@ -65,13 +65,14 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
   const [system, setSystem] = useState('psychiatry');
   const [images, setImages] = useState(false);   // Image only mode
   const [hy, setHy] = useState(false);           // HY mode: Past USMLE papers, no systems
+  const [hyEach, setHyEach] = useState(false);   // HY: each player picks their own exam
   const [exam, setExam] = useState('all');
   const [count, setCount] = useState(20);
   const [code, setCode] = useState('');
   const [skip, setSkip] = useState(() => skipOptions('off'));
   const hyExam = ['step1', 'step2'].includes(exam) ? exam : 'all';
   const opts = hy
-    ? { system: 'hy', exam: hyExam, count, images: false, hy: true, cyber: false, ...skip }
+    ? { system: 'hy', exam: hyEach ? 'each' : hyExam, myExam: hyExam, count, images: false, hy: true, cyber: false, ...skip }
     : { system, exam: images ? 'all' : exam, count, images, hy: false, ...skip };
   // The server needs this browser's done-questions for the skip setting.
   useEffect(() => { sendSeen(username); }, [username]);
@@ -147,6 +148,10 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                     </button>
                   ))}
                 </div>
+                <label className="ssh-each">
+                  <input type="checkbox" checked={hyEach} onChange={(e) => { sprintSfx.tap(); setHyEach(e.target.checked); }} />
+                  <span><b>👥 Each player picks their own</b><small>{hyEach ? `You play ${examLabel(hyExam, true)}; everyone else picks Step 1, Step 2 CK or Mix in the lobby and gets their own questions, on the same clock.` : 'Everyone gets the same questions.'}</small></span>
+                </label>
               </>
             ) : <div className="ssh-systems">
               {systems.map(s => images ? (

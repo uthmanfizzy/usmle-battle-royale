@@ -5,6 +5,7 @@ import { sprintSfx } from '../sprintSfx';
 import { recordSprint, markSeen, loadSeen, seenSince, startOfDay, todayStr } from './sprintStats';
 import { getPsychosisVolume, setPsychosisVolume, setPsychosisCyber } from '../audio';
 import CyberBreach from './CyberBreach';
+import { arrowTable } from './arrowTable';
 import './SystemSprint.css';
 
 /**
@@ -33,8 +34,11 @@ export const HY_EXAMS = [
   { id: 'step2', label: 'Step 2 CK', hint: 'Past Step 2 CK recall papers' },
   { id: 'all', label: 'Mix', hint: 'Step 1 and Step 2 CK papers, mixed' },
 ];
+// The host's HY choice can also leave it to each player: everyone picks
+// Step 1, Step 2 CK or Mix for themselves and gets their own questions.
+const HY_FOCUS = [...HY_EXAMS, { id: 'each', label: 'Each player picks', hint: 'Everyone picks Step 1, Step 2 CK or Mix for themselves and gets their own questions, on the same clock' }];
 /** The label of an exam focus; HY mode calls 'all' a mix. */
-export const examLabel = (id, hy) => ((hy ? HY_EXAMS : EXAMS).find(e => e.id === id) || {}).label;
+export const examLabel = (id, hy) => ((hy ? HY_FOCUS : EXAMS).find(e => e.id === id) || {}).label;
 const EXAM_TAG = { S1: 'Step 1', S2: 'Step 2 CK', B: 'Both exams' };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const FALLBACK_CATALOG = { systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], imageSystems: [], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 };
@@ -166,7 +170,10 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
   const mode = o.hy ? 'hy' : o.images ? 'images' : 'questions';
   const MODES = [['questions', '📝 Questions'], ['images', '🖼 Image only'], ['hy', '🔥 HY']];
   const counts = catalog?.counts || [10, 20, 30, 50];
-  const examList = o.hy ? HY_EXAMS : EXAMS;
+  const examList = o.hy ? HY_FOCUS : EXAMS;
+  // HY "each picks": this player's own track, kept by the server (picks).
+  const myTrack = o.picks?.[socket.id] || 'all';
+  const pickTrack = (exam) => { sprintSfx.tap(); socket.emit('ss_pick_exam', { exam }); };
   const exam = examList.find(e => e.id === o.exam) || examList[examList.length - 1];
   const pool = sys?.counts?.[o.exam];
   return (
@@ -204,6 +211,16 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{exam.label}</span>}
+      </div>}
+      {o.hy && o.exam === 'each' && <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Your exam</span>
+        <div className="lobby-duel-choice">
+          {HY_EXAMS.map(e => (
+            <button key={e.id} type="button" className={`lobby-duel-chip${myTrack === e.id ? ' is-on' : ''}`} aria-pressed={myTrack === e.id} onClick={() => pickTrack(e.id)}>
+              {e.label}{catalog?.hy?.counts?.[e.id] != null ? ` · ${catalog.hy.counts[e.id]}` : ''}
+            </button>
+          ))}
+        </div>
       </div>}
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Questions</span>
@@ -541,6 +558,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const myPick = phase === 'explain' ? (myResult?.answered ? myResult.index : mine?.index ?? null) : mine?.index ?? null;
   // HY (Past USMLE) questions have one explanation and no per-option notes.
   const hasWhy = Boolean(reveal?.why?.some(Boolean));
+  // Options that are all "X ↑, Y ↓…" become a table: one column per thing.
+  const table = useMemo(() => (question ? arrowTable(question.options) : null), [question]);
   const low = phase === 'question' && !mine && left <= 5;
 
   return (
@@ -629,7 +648,13 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                 />
               )}
               <h2 className="ssp-q">{question.question}</h2>
-              <div className="ssp-options" role="group" aria-label="Answers">
+              <div className={`ssp-options${table ? ' is-table' : ''}`} role="group" aria-label="Answers" style={table ? { '--cols': table.columns.length } : undefined}>
+                {table && (
+                  <div className="ssp-arrow-head" aria-hidden="true">
+                    <span className="ssp-arrow-gap" />
+                    <span className="ssp-arrow-cells">{table.columns.map(c => <b key={c}>{c}</b>)}</span>
+                  </div>
+                )}
                 {question.options.map((opt, i) => {
                   const isMine = myPick === i;
                   const isRight = phase === 'explain' && reveal.correctIndex === i;
@@ -655,7 +680,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                       aria-label={phase === 'explain' && !isRight ? `${opt} — show why it is wrong` : undefined}
                     >
                       <span className="ssp-opt-letter">{isRight ? '✓' : isWrongPick ? '✗' : LETTERS[i]}</span>
-                      <span className="ssp-opt-text">{opt}</span>
+                      {table
+                        ? <span className="ssp-opt-text ssp-arrow-cells" title={opt}>{table.rows[i].map((v, c) => <i key={c} className={`ssp-arrow ssp-arrow--${v === '↑' ? 'up' : v === '↓' ? 'down' : 'same'}`} aria-label={`${table.columns[c]} ${v}`}>{v}</i>)}</span>
+                        : <span className="ssp-opt-text">{opt}</span>}
                       {phase === 'explain' && !isRight && hasWhy && <span className="ssp-opt-why">{isPeek ? 'shown ↓' : 'why? ↓'}</span>}
                       {pickers.length > 0 && (
                         <span className="ssp-opt-pickers" title={pickers.map(p => p.username).join(', ')}>

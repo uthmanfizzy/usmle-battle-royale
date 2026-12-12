@@ -1103,7 +1103,7 @@ function lobbyPayload(lobby) {
       : null,
     // System Sprint: which system, which exam, how many questions.
     ssOptions:       lobby.gameMode === 'system_sprint'
-      ? systemSprint.sanitizeOptions(lobby.ssOptions)
+      ? { ...systemSprint.sanitizeOptions(lobby.ssOptions), picks: systemSprint.picksOf(lobby) }
       : null,
     players:         [...lobby.players.values()].map(p => ({
       id: p.id, username: p.username, clanTag: p.clanTag || null,

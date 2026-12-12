@@ -31,7 +31,9 @@
  *
  * HY mode (host option): the Past USMLE recall papers from HY Fun
  * (bank/past-usmle.json), no systems; the exam focus is step1, step2 or
- * all (a mix). Rows have 3-5 options and no why-wrong notes; Cyberpsychosis
+ * all (a mix), or each: every player picks their own (Step 1, Step 2 CK or
+ * Mix) and gets that track's questions on the shared clock (s.tracks, one
+ * queue per track in use, all the same length). Rows have 3-5 options and no why-wrong notes; Cyberpsychosis
  * is off in this mode (the first wrong option is not a chosen differential).
  *
  * Exam focus (each bank row is tagged S1, S2 or B):
@@ -59,6 +61,7 @@ const COUNT_CHOICES = [10, 20, 30, 50];
 const EXAM_CHOICES = ['step1', 'step2', 'both', 'all'];
 const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false, images: false, hy: false });
 const HY_EXAMS = ['step1', 'step2', 'all'];
+const HY_FOCUS = [...HY_EXAMS, 'each']; // 'each': every player picks their own track
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
@@ -87,7 +90,7 @@ function sanitizeOptions(raw) {
   if (hy) {
     return {
       images: false, hy: true, system: bank.HY_SYSTEM.id,
-      exam: HY_EXAMS.includes(o.exam) ? o.exam : 'all',
+      exam: HY_FOCUS.includes(o.exam) ? o.exam : 'all',
       count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
       cyber: false,
       ...skipOptions(o),
@@ -265,7 +268,22 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         for (const [id, ts] of seen) if (ts >= opts.skipFrom) exclude.add(id);
       }
     }
-    const queue = buildRun(opts, exclude);
+    // HY "each picks": one run per track in use, cut to the shortest so
+    // everyone's question n arrives together. Bots play the Mix track.
+    let tracks = null;
+    let trackOf = null;
+    let queue;
+    if (opts.hy && opts.exam === 'each') {
+      const picks = lobby.ssPicks || new Map();
+      trackOf = new Map([...lobby.players.values()].map(p => [p.id, !p.isBot && HY_EXAMS.includes(picks.get(p.id)) ? picks.get(p.id) : 'all']));
+      tracks = {};
+      for (const t of new Set(trackOf.values())) tracks[t] = buildRun({ ...opts, exam: t }, exclude);
+      const len = Math.min(...Object.values(tracks).map(q => q.length));
+      for (const t of Object.keys(tracks)) tracks[t] = tracks[t].slice(0, len);
+      queue = Object.values(tracks)[0];
+    } else {
+      queue = buildRun(opts, exclude);
+    }
     if (!queue.length) {
       io.to(lobby.id).emit('error', {
         message: exclude.size
@@ -285,6 +303,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       votes: new Set(),
       openedAt: 0, endsAt: 0, reveal: null,
       cyberAt: queue.findIndex(q => q.cyber), // -1 when Cyberpsychosis is off
+      tracks, trackOf,      // HY "each picks" only; else null
+      trackHistory: tracks ? Object.fromEntries(Object.keys(tracks).map(t => [t, []])) : null,
       totals: new Map(),    // playerId -> { correct, answered, ms, streak, best }
       record: new Map(),    // playerId -> [{ topic, correct, answered }]
       history: [],
@@ -303,17 +323,27 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     s.botTimers = [];
   }
 
+  /** A player's track ('each picks' only), and the question in front of them. */
+  const trackFor = (s, playerId) => (s.tracks ? (s.trackOf.get(playerId) || Object.keys(s.tracks)[0]) : null);
+  const qFor = (s, playerId) => (s.tracks ? (s.tracks[trackFor(s, playerId)] || s.queue)[s.idx] : s.queue[s.idx]);
+  /** Send one event per player when the players have different questions. */
+  function emitEach(lobby, event, build) {
+    const s = lobby.ss;
+    if (!s.tracks) { io.to(lobby.id).emit(event, build(null)); return; }
+    for (const p of lobby.players.values()) if (!p.isBot) io.to(p.id).emit(event, build(p.id));
+  }
+
   const questionMs = (q) => (q.cyber ? CYBER_QUESTION_MS : QUESTION_MS);
   const questionPoints = (q) => (q.cyber ? CYBER_POINTS : 1);
 
-  function questionPublic(s) {
-    const q = s.queue[s.idx];
+  function questionPublic(s, playerId = null) {
+    const q = qFor(s, playerId);
     return {
       index: s.idx + 1,
       total: s.queue.length,
       system: s.system,
       exam: q.exam,
-      examFocus: s.opts.exam,
+      examFocus: s.tracks ? trackFor(s, playerId) : s.opts.exam,
       topic: q.topic,
       question: q.question,
       image: q.image || null,
@@ -363,7 +393,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     s.openedAt = Date.now();
     const qMs = questionMs(s.queue[s.idx]);
     s.endsAt = s.openedAt + qMs;
-    io.to(lobby.id).emit('ss_question', questionPublic(s));
+    emitEach(lobby, 'ss_question', (pid) => questionPublic(s, pid));
     io.to(lobby.id).emit('ss_progress', progress(lobby));
     s.timer = setTimeout(() => reveal(lobby), qMs + GRACE_MS);
     for (const bot of lobby.players.values()) if (bot.isBot) scheduleBot(lobby, bot);
@@ -372,7 +402,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   function scheduleBot(lobby, bot) {
     const s = lobby.ss;
     const prof = BOT_PROFILE[bot.difficulty] || BOT_PROFILE.hard;
-    const q = s.queue[s.idx];
+    const q = qFor(s, bot.id);
     const scale = questionMs(q) / QUESTION_MS;
     const at = (prof.ms[0] + Math.random() * (prof.ms[1] - prof.ms[0])) * scale;
     const right = Math.random() < prof.acc;
@@ -399,7 +429,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   function applyAnswer(lobby, playerId, index, { ms = null, quiet = false } = {}) {
     const s = lobby.ss;
     if (s.answers.has(playerId)) return null;
-    const q = s.queue[s.idx];
+    const q = qFor(s, playerId);
     const correct = index === q.correctIndex;
     s.answers.set(playerId, { index, correct, ms: ms ?? Math.max(0, Date.now() - s.openedAt) });
     if (!quiet) {
@@ -453,11 +483,12 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const results = [];
     for (const p of lobby.players.values()) {
       const a = s.answers.get(p.id);
+      const pq = qFor(s, p.id);
       const t = s.totals.get(p.id) || { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 };
       if (a) t.answered += 1;
       if (a?.correct) {
         t.correct += 1;
-        t.points = (t.points || 0) + questionPoints(q);
+        t.points = (t.points || 0) + questionPoints(pq);
         t.ms += a.ms;
         t.streak += 1;
         t.best = Math.max(t.best, t.streak);
@@ -467,29 +498,45 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       s.totals.set(p.id, t);
       p.score = t.points;
       if (!s.record.has(p.id)) s.record.set(p.id, []);
-      s.record.get(p.id).push({ n: s.idx + 1, topic: q.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: q.question, answer: q.answer });
+      s.record.get(p.id).push({ n: s.idx + 1, topic: pq.topic, correct: Boolean(a?.correct), answered: Boolean(a), question: pq.question, answer: pq.answer });
       results.push({
-        id: p.id, username: p.username, isBot: Boolean(p.isBot),
-        answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct), gained: a?.correct ? questionPoints(q) : 0,
+        id: p.id, username: p.username, isBot: Boolean(p.isBot), track: trackFor(s, p.id),
+        answered: Boolean(a), index: a ? a.index : null, correct: Boolean(a?.correct), gained: a?.correct ? questionPoints(pq) : 0,
         seconds: a ? Math.round(a.ms / 100) / 10 : null,
       });
     }
-    s.history.push({
-      index: s.idx + 1, topic: q.topic, exam: q.exam, question: q.question, answer: q.answer, cyber: Boolean(q.cyber),
-      image: q.image || null, revealImage: q.revealImage || null,
-      right: results.filter(r => r.correct).length, of: results.length,
-      options: q.options, correctIndex: q.correctIndex, explanation: q.explanation, why: q.whyOptions,
-      picks: Object.fromEntries(results.filter(r => r.answered).map(r => [r.id, r.index])),
-    });
-    s.reveal = {
-      index: s.idx + 1, total: s.queue.length, topic: q.topic, exam: q.exam,
-      question: q.question, options: q.options, correctIndex: q.correctIndex,
-      image: q.image || null, revealImage: q.revealImage || null,
-      explanation: q.explanation, why: q.whyOptions, results, standings: standings(lobby),
-      isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(q.cyber), points: questionPoints(q),
+    // One history row and one reveal per question shown: a single one
+    // normally, one per track when each player picked their own.
+    const revealOf = (tq, track) => {
+      // Picks on another track's question mean nothing here: keep only
+      // whether they got theirs right.
+      const mine = track ? results.map(r => (r.track === track ? r : { ...r, index: null })) : results;
+      const same = track ? results.filter(r => r.track === track) : results;
+      const row = {
+        index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
+        image: tq.image || null, revealImage: tq.revealImage || null,
+        right: same.filter(r => r.correct).length, of: same.length,
+        options: tq.options, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,
+        picks: Object.fromEntries(same.filter(r => r.answered).map(r => [r.id, r.index])),
+      };
+      if (track) s.trackHistory[track].push(row); else s.history.push(row);
+      return {
+        index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
+        question: tq.question, options: tq.options, correctIndex: tq.correctIndex,
+        image: tq.image || null, revealImage: tq.revealImage || null,
+        explanation: tq.explanation, why: tq.whyOptions, results: mine, standings: standings(lobby),
+        isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(tq.cyber), points: questionPoints(tq),
+      };
     };
+    if (s.tracks) {
+      s.reveals = Object.fromEntries(Object.keys(s.tracks).map(t => [t, revealOf(s.tracks[t][s.idx], t)]));
+      s.reveal = s.reveals[Object.keys(s.tracks)[0]];
+      s.history.push(s.reveal); // keeps the count of questions played
+    } else {
+      s.reveal = revealOf(q, null);
+    }
     s.endsAt = Date.now() + EXPLAIN_MS;
-    io.to(lobby.id).emit('ss_reveal', { ...s.reveal, msLeft: EXPLAIN_MS });
+    emitEach(lobby, 'ss_reveal', (pid) => ({ ...(s.tracks ? s.reveals[trackFor(s, pid)] : s.reveal), msLeft: EXPLAIN_MS }));
     io.to(lobby.id).emit('ss_progress', progress(lobby));
     s.timer = setTimeout(() => next(lobby), EXPLAIN_MS + GRACE_MS);
   }
@@ -532,11 +579,14 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       seconds: Math.round(r.ms / 100) / 10, bestStreak: r.best, lives: 0, alive: true,
       review: reviewFor(s.record.get(r.id) || []),
     }));
-    io.to(lobby.id).emit('game_over', {
+    const over = (pid) => ({
       gameMode: 'system_sprint', reason,
       winner: players[0]?.username || null,
-      players, total: played, system: s.system, exam: s.opts.exam, images: s.opts.images, hy: s.opts.hy, history: s.history,
+      players, total: played, system: s.system, images: s.opts.images, hy: s.opts.hy,
+      exam: s.tracks ? trackFor(s, pid) : s.opts.exam,
+      history: s.tracks ? s.trackHistory[trackFor(s, pid)] : s.history,
     });
+    emitEach(lobby, 'game_over', over);
     awardXP(lobby, sorted).catch(err => console.error('[awardXP system sprint]', err.message));
   }
 
@@ -556,10 +606,10 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const { lobby, s } = r;
     if (s.phase !== 'question' || Date.now() > s.endsAt + GRACE_MS) return reply({ ok: false, reason: 'closed' });
     const index = Number(payload?.index);
-    if (!Number.isInteger(index) || index < 0 || index >= s.queue[s.idx].options.length) return reply({ ok: false, reason: 'bad' });
+    if (!Number.isInteger(index) || index < 0 || index >= qFor(s, socket.id).options.length) return reply({ ok: false, reason: 'bad' });
     if (s.answers.has(socket.id)) return reply({ ok: false, reason: 'answered' });
     const correct = applyAnswer(lobby, socket.id, index);
-    reply({ ok: true, correct, points: correct ? questionPoints(s.queue[s.idx]) : 0 });
+    reply({ ok: true, correct, points: correct ? questionPoints(qFor(s, socket.id)) : 0 });
   }
 
   function onSkip(socket, ack) {
@@ -580,14 +630,15 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!r) return;
     const { lobby, s } = r;
     if (s.phase === 'question') {
-      socket.emit('ss_question', questionPublic(s));
+      socket.emit('ss_question', questionPublic(s, socket.id));
       const mine = s.answers.get(socket.id);
       if (mine) socket.emit('ss_mine', { index: mine.index, correct: mine.correct });
     } else if (s.phase === 'cyber') {
       socket.emit('ss_cyber', { msLeft: Math.max(0, s.endsAt - Date.now()), from: s.cyberAt + 1, count: s.queue.length - s.cyberAt });
       return;
     } else if (s.phase === 'explain' && s.reveal) {
-      socket.emit('ss_reveal', { ...s.reveal, msLeft: Math.max(0, s.endsAt - Date.now()) });
+      const rv = s.tracks ? s.reveals[trackFor(s, socket.id)] : s.reveal;
+      socket.emit('ss_reveal', { ...rv, msLeft: Math.max(0, s.endsAt - Date.now()) });
     } else {
       return;
     }
@@ -613,6 +664,14 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     }
   }
 
+  function setPick(lobby, playerId, exam) {
+    if (!lobby.ssPicks) lobby.ssPicks = new Map();
+    lobby.ssPicks.set(playerId, exam);
+  }
+
+  /** The players' own HY tracks, for the lobby. */
+  const picksOf = (lobby) => Object.fromEntries([...(lobby.ssPicks || new Map())].filter(([id]) => lobby.players.has(id)));
+
   function reset(lobby) {
     const s = lobby.ss;
     if (!s) return;
@@ -629,8 +688,21 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (lobby.hostId !== socket.id) return reply({ ok: false, error: 'Only the host can change the settings.' });
       if (lobby.status !== 'waiting') return reply({ ok: false, error: 'The match has already started.' });
       lobby.ssOptions = sanitizeOptions(options);
+      // The host's own track for HY "each picks", chosen on the home page.
+      if (HY_EXAMS.includes(options?.myExam)) setPick(lobby, socket.id, options.myExam);
       io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
       reply({ ok: true, options: lobby.ssOptions });
+    });
+    // HY "each picks": this player's own track (Step 1, Step 2 CK or Mix).
+    socket.on('ss_pick_exam', ({ exam } = {}, ack) => {
+      const reply = typeof ack === 'function' ? ack : () => {};
+      const lobby = lobbies.get(socket.lobbyId);
+      if (!lobby || lobby.gameMode !== 'system_sprint' || !lobby.players.has(socket.id)) return reply({ ok: false });
+      if (lobby.status !== 'waiting') return reply({ ok: false, error: 'The match has already started.' });
+      if (!HY_EXAMS.includes(exam)) return reply({ ok: false });
+      setPick(lobby, socket.id, exam);
+      io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
+      reply({ ok: true });
     });
     socket.on('ss_answer', (payload, ack) => onAnswer(socket, payload, ack));
     socket.on('ss_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack));
@@ -641,7 +713,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (!seen || typeof seen !== 'object') return;
       const now = Date.now();
       const rows = Object.entries(seen)
-        .filter(([id, ts]) => /^[A-Z]{2,5}-\d{3,4}$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
+        .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-\d{2,4}){2,3}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
         .sort((a, b) => Number(b[1]) - Number(a[1]))
         .slice(0, 4000);
       socket.ssSeen = new Map(rows.map(([id, ts]) => [id, Number(ts)]));
@@ -650,7 +722,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   return {
     MAX_PLAYERS, QUESTION_MS, EXPLAIN_MS, CYBER_QUESTION_MS, CYBER_INTRO_MS,
-    sanitizeOptions, start, attach, onLeave, reset, catalog,
+    sanitizeOptions, start, attach, onLeave, reset, catalog, picksOf,
     // exported for tests
     _buildRun: buildRun,
   };
