@@ -22,6 +22,7 @@ import { RECALL_SET_12 } from './recallSet12';
 import { RECALL_SET_13 } from './recallSet13';
 import { RECALL_SET_14 } from './recallSet14';
 import { RECALL_SET_15 } from './recallSet15';
+import { RECALL_SET_16 } from './recallSet16';
 import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
@@ -174,6 +175,12 @@ export const PAPERS = [
     title: 'Recall set 15',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
     questions: RECALL_SET_15,
+  },
+  {
+    id: 's1-x16', step: 1, year: 0, month: null, order: 16,
+    title: 'Recall set 16 (Tutti Frutti)',
+    source: 'Undated notes from one Step 1 sitting (recall compilation)',
+    questions: RECALL_SET_16,
   },
   {
     id: 's1-2018-05', step: 1, year: 2018, month: 5, day: 20,
