@@ -1006,6 +1006,7 @@ function makeLobby(hostSocketId, subject = 'all', gameMode = 'battle_royale', di
   const lobby = {
     id,
     hostId: hostSocketId,
+    createdAt: Date.now(),
     status: 'waiting',
     subject,
     gameMode,
@@ -11645,6 +11646,74 @@ app.post('/api/lobby/invite', requireAuth, rateLimit(20, 60 * 1000), async (req,
 });
 
 // ── Admin API ──────────────────────────────────────────────────────────────────
+
+// Every live online game: the in-memory lobbies (all multiplayer modes) plus
+// HY Blitz rooms, which keep their own store. Read-only snapshot.
+app.get('/admin/online-games', adminAuth, (req, res) => {
+  const now = Date.now();
+  const stateOf = (st) => (st === 'waiting' ? 'waiting' : st === 'game_over' ? 'finished' : 'in_progress');
+  const games = [];
+  for (const lobby of lobbies.values()) {
+    const players = [...lobby.players.entries()].map(([sid, p]) => ({
+      username: p.username,
+      userId: io.sockets.sockets.get(sid)?.userId || null,
+      isHost: sid === lobby.hostId,
+      isBot: Boolean(p.isBot),
+      isGuest: Boolean(p.isGuest),
+      connected: p.isBot ? true : io.sockets.sockets.has(sid),
+      alive: p.alive !== false,
+      lives: p.lives ?? null,
+      score: p.score ?? null,
+    }));
+    games.push({
+      kind: 'lobby',
+      code: lobby.id,
+      gameMode: lobby.gameMode,
+      state: stateOf(lobby.status),
+      phase: lobby.status,
+      subject: lobby.subject,
+      difficulty: lobby.difficulty,
+      openToQuickJoin: lobby.openToQuickJoin !== false,
+      createdAt: lobby.createdAt ? new Date(lobby.createdAt).toISOString() : null,
+      round: lobby.round || 0,
+      totalQuestions: Array.isArray(lobby.questionQueue) ? lobby.questionQueue.length : 0,
+      capacity: Number.isFinite(lobbyCapacity(lobby.gameMode)) ? lobbyCapacity(lobby.gameMode) : null,
+      players,
+    });
+  }
+  try {
+    const hyb = require('./hyblitz');
+    for (const room of hyb.rooms.values()) {
+      const players = [
+        { username: room.hostName, userId: room.hostUserId || null, isHost: true, isBot: false, isGuest: !room.hostUserId, connected: io.sockets.sockets.has(room.hostId) },
+        ...room.players.map(pl => ({ username: pl.name, userId: pl.userId || null, isHost: false, isBot: false, isGuest: !pl.userId, connected: io.sockets.sockets.has(pl.id) })),
+      ];
+      games.push({
+        kind: 'hy_blitz',
+        code: room.code,
+        gameMode: 'hy_blitz',
+        state: room.phase === 'lobby' ? 'waiting' : room.phase === 'done' ? 'finished' : 'in_progress',
+        phase: room.phase,
+        subject: room.sourceName || room.source,
+        difficulty: null,
+        createdAt: room.startedAt ? new Date(room.startedAt).toISOString() : null,
+        round: room.phase === 'lobby' ? 0 : (room.i || 0) + 1,
+        totalQuestions: room.order?.length || 0,
+        capacity: hyb.MAX_PLAYERS ? hyb.MAX_PLAYERS + 1 : null,
+        players,
+      });
+    }
+  } catch (e) { console.error('[admin/online-games] hyblitz:', e.message); }
+
+  const order = { in_progress: 0, waiting: 1, finished: 2 };
+  games.sort((a, b) => order[a.state] - order[b.state] || String(b.createdAt).localeCompare(String(a.createdAt)));
+  res.json({
+    generatedAt: new Date(now).toISOString(),
+    onlineUsers: onlineUsers.size,
+    connectedSockets: io.sockets.sockets.size,
+    games,
+  });
+});
 
 app.get('/admin/stats', adminAuth, async (req, res) => {
   const stats = {

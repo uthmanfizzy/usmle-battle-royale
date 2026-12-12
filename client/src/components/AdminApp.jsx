@@ -11947,6 +11947,9 @@ export default function AdminApp() {
         <button className={`ap-nav-btn ${tab === 'faimages'      ? 'active' : ''}`} onClick={() => setTab('faimages')}>
           📕 FA Images
         </button>
+        <button className={`ap-nav-btn ${tab === 'onlinegames'   ? 'active' : ''}`} onClick={() => setTab('onlinegames')}>
+          🌐 Online Games
+        </button>
         <button className={`ap-nav-btn ${tab === 'reports'       ? 'active' : ''}`} onClick={() => setTab('reports')}>
           🔍 Game Reports
         </button>
@@ -11985,6 +11988,7 @@ export default function AdminApp() {
         {tab === 'journeyeditor' && <JourneyPageEditor />}
         {tab === 'announcements' && <AnnouncementsPanel />}
         {tab === 'guide'         && <GuidePanel />}
+        {tab === 'onlinegames'   && <OnlineGamesPanel />}
         {tab === 'reports'       && <GameReportsPanel />}
         {tab === 'hybflags'      && <HyBlitzFlagsPanel />}
         {tab === 'medjinx'       && <MedJinxAdmin />}
@@ -12096,6 +12100,134 @@ function HyBlitzFlagsPanel() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+// ── Online Games: every live lobby / match on the server ─────────────────────
+
+const ONLINE_MODE_LABELS = {
+  battle_royale: '⚔️ Battle Royale', speed_race: '⚡ Speed Race', trivia_pursuit: '🎯 Trivia Pursuit',
+  buzz_fun: '⚡ Buzz Fun', scan_master: '🔬 Scan Master', pvp_duel: '🤺 PvP Duel', medjinx: '🧪 MedJinx',
+  clue_ladder: '🪜 Clue Ladder', system_sprint: '🏁 System Sprint', medathon: '🏁 Medathon', hy_blitz: '🔥 HY Blitz',
+};
+const ONLINE_STATE = {
+  in_progress: { label: 'In progress', cls: 'og-state--live' },
+  waiting:     { label: 'Waiting',     cls: 'og-state--wait' },
+  finished:    { label: 'Finished',    cls: 'og-state--done' },
+};
+
+function ogAge(iso) {
+  const t = new Date(iso).getTime();
+  if (!iso || !Number.isFinite(t)) return '—';
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  return `${Math.floor(m / 60)}h ${m % 60}m ago`;
+}
+
+function OnlineGamesPanel() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [stateFilter, setStateFilter] = useState('all');
+  const [modeFilter, setModeFilter] = useState('all');
+  const [auto, setAuto] = useState(true);
+
+  const load = useCallback(() => {
+    apiCall('/admin/online-games')
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(d => { setData(d); setError(''); })
+      .catch(() => setError('Failed to load online games.'));
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!auto) return undefined;
+    const t = setInterval(load, 5000);
+    return () => clearInterval(t);
+  }, [auto, load]);
+
+  if (!data && error) return <div className="ap-error">{error}</div>;
+  if (!data) return <div className="ap-loading">Loading online games…</div>;
+
+  const games = data.games || [];
+  const modes = [...new Set(games.map(g => g.gameMode))].sort();
+  const shown = games.filter(g => (stateFilter === 'all' || g.state === stateFilter) && (modeFilter === 'all' || g.gameMode === modeFilter));
+  const count = (st) => games.filter(g => g.state === st).length;
+  const humans = games.reduce((n, g) => n + g.players.filter(p => !p.isBot).length, 0);
+
+  return (
+    <div className="ap-stats og">
+      <div className="og-head">
+        <h2 className="ap-section-title og-title">🌐 Online Games</h2>
+        <div className="og-controls">
+          <label className="og-auto"><input type="checkbox" checked={auto} onChange={e => setAuto(e.target.checked)} /> Auto-refresh (5s)</label>
+          <button type="button" className="og-chip" onClick={load}>↻ Refresh</button>
+        </div>
+      </div>
+      {error && <div className="ap-error">{error}</div>}
+
+      <div className="ap-hero-cards og-hero">
+        <div className="ap-hero-card"><div className="ap-hero-val">{games.length}</div><div className="ap-hero-lbl">Total games</div></div>
+        <div className="ap-hero-card"><div className="ap-hero-val">{count('in_progress')}</div><div className="ap-hero-lbl">In progress</div></div>
+        <div className="ap-hero-card"><div className="ap-hero-val">{count('waiting')}</div><div className="ap-hero-lbl">Waiting</div></div>
+        <div className="ap-hero-card"><div className="ap-hero-val">{humans}</div><div className="ap-hero-lbl">Players in games</div></div>
+        <div className="ap-hero-card"><div className="ap-hero-val">{data.onlineUsers}</div><div className="ap-hero-lbl">Users online</div></div>
+      </div>
+
+      <div className="og-filters">
+        {['all', 'in_progress', 'waiting', 'finished'].map(st => (
+          <button type="button" key={st} className={`og-chip${stateFilter === st ? ' is-on' : ''}`} onClick={() => setStateFilter(st)}>
+            {st === 'all' ? `All (${games.length})` : `${ONLINE_STATE[st].label} (${count(st)})`}
+          </button>
+        ))}
+        <select className="og-select" value={modeFilter} onChange={e => setModeFilter(e.target.value)} aria-label="Filter by mode">
+          <option value="all">All modes</option>
+          {modes.map(m => <option key={m} value={m}>{ONLINE_MODE_LABELS[m] || m}</option>)}
+        </select>
+        <span className="og-updated">Updated {new Date(data.generatedAt).toLocaleTimeString()}</span>
+      </div>
+
+      {shown.length === 0 ? (
+        <div className="og-empty">{games.length === 0 ? 'No online games right now.' : 'No games match these filters.'}</div>
+      ) : (
+        <div className="og-grid">
+          {shown.map(g => {
+            const st = ONLINE_STATE[g.state] || ONLINE_STATE.in_progress;
+            return (
+              <div className="og-card" key={`${g.kind}:${g.code}`}>
+                <div className="og-card-top">
+                  <span className="og-mode">{ONLINE_MODE_LABELS[g.gameMode] || g.gameMode}</span>
+                  <span className={`og-state ${st.cls}`}>{st.label}</span>
+                </div>
+                <div className="og-meta">
+                  <span>Code <b className="og-code">{g.code}</b></span>
+                  <span>{g.players.length}{g.capacity ? ` / ${g.capacity}` : ''} {g.players.length === 1 && !g.capacity ? 'player' : 'players'}</span>
+                  {g.state === 'in_progress' && g.totalQuestions > 0 && <span>Q {Math.min(g.round || 0, g.totalQuestions)} / {g.totalQuestions}</span>}
+                  {g.subject && g.subject !== 'all' && <span>{g.subject}</span>}
+                  {g.difficulty && <span>{g.difficulty}</span>}
+                  {g.kind === 'lobby' && g.state === 'waiting' && <span>{g.openToQuickJoin ? 'Quick join on' : 'Private'}</span>}
+                  <span title={g.createdAt || ''}>{g.kind === 'hy_blitz' ? 'Started' : 'Created'} {ogAge(g.createdAt)}</span>
+                  <span className="og-phase">phase: {g.phase}</span>
+                </div>
+                <ul className="og-players">
+                  {g.players.map((p, i) => (
+                    <li key={i} className={`og-player${p.connected === false ? ' is-gone' : ''}${p.alive === false ? ' is-out' : ''}`}>
+                      <span className="og-pname">{p.username}</span>
+                      {p.isHost && <span className="og-tag og-tag--host">HOST</span>}
+                      {p.isBot && <span className="og-tag">BOT</span>}
+                      {p.isGuest && !p.isBot && <span className="og-tag">GUEST</span>}
+                      {p.connected === false && <span className="og-tag og-tag--warn">DISCONNECTED</span>}
+                      {p.alive === false && <span className="og-tag og-tag--warn">OUT</span>}
+                      {g.state !== 'waiting' && p.score != null && <span className="og-score">{p.score} pts{p.lives != null && g.gameMode === 'battle_royale' ? ` · ${p.lives}❤️` : ''}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
