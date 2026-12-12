@@ -14,7 +14,7 @@ import './SystemSprint.css';
  *
  * The server (server/systemsprint/game.js) owns the clock and the scoring:
  * 20 s to answer, 10 s on the explanation, and either phase ends early when
- * every human has voted to skip. Most correct answers wins.
+ * every human has voted to skip. Most points wins.
  *
  * Listens to ss_* socket events and asks for the current state on mount
  * (ss_sync), because the first question can arrive before this lazy
@@ -88,10 +88,16 @@ const skipLabel = (o) => (o.skipSeen === 'today' ? 'Questions done today' : o.sk
  * Off / Done today / Last 3 days / Since a date, with a date box for the last one.
  * `variant` picks the look: 'lobby' (the shared lobby chips) or 'home'.
  */
-export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', disabled = false }) {
+export function SkipSeenPicker({ value, onChange, username, players = [], variant = 'lobby', disabled = false }) {
   const mode = value?.skipSeen || 'off';
   const date = value?.sinceDate || todayStr();
   const mine = mode !== 'off' && value?.skipFrom ? seenSince(username, value.skipFrom) : null;
+  const people = variant === 'home' ? [{ id:'host', username:'Just me' }] : players.filter(p => !p.isBot);
+  const chosen = value?.skipPlayers?.filter(id => people.some(p => p.id === id));
+  const select = skipPlayers => {
+    sprintSfx.tap();
+    onChange({ skipSeen:mode, skipFrom:value.skipFrom, sinceDate:value.sinceDate, skipPlayers });
+  };
   const chip = variant === 'home' ? 'ssh-skip-chip' : 'lobby-duel-chip';
   return (
     <div className={`ssp-skip-pick ssp-skip-pick--${variant}`}>
@@ -103,7 +109,7 @@ export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', d
             disabled={disabled}
             className={`${chip}${mode === id ? ' is-on' : ''}`}
             aria-pressed={mode === id}
-            onClick={() => { sprintSfx.tap(); onChange(skipOptions(id, date)); }}
+            onClick={() => { sprintSfx.tap(); onChange({ ...skipOptions(id, date), skipPlayers:id === 'off' ? null : chosen }); }}
           >{label}</button>
         ))}
         {mode === 'since' && (
@@ -114,15 +120,34 @@ export function SkipSeenPicker({ value, onChange, username, variant = 'lobby', d
             max={todayStr()}
             disabled={disabled}
             aria-label="Skip questions done since this date"
-            onChange={(e) => e.target.value && onChange(skipOptions('since', e.target.value))}
+            onChange={(e) => e.target.value && onChange({ ...skipOptions('since', e.target.value), skipPlayers:chosen })}
           />
         )}
       </div>
-      {mine != null && (
+      {mode !== 'off' && <>
+        <strong className="ssp-skip-note">Whose completed questions should we skip?</strong>
+        <div className={variant === 'home' ? 'ssh-skip-chips' : 'lobby-duel-choice'} role="group" aria-label="Skip history for">
+          <button type="button" disabled={disabled} className={chip + (!chosen ? ' is-on' : '')}
+            aria-pressed={!chosen} onClick={() => select(null)}>Everyone</button>
+          {people.map(p => {
+            const active = !!chosen?.includes(p.id);
+            return <button key={p.id} type="button" disabled={disabled}
+              className={chip + (active ? ' is-on' : '')} aria-pressed={active}
+              onClick={() => select(active ? (chosen.length === 1 ? null : chosen.filter(id => id !== p.id))
+                : [...(chosen || []),p.id])}>
+              {active && '✓ '}{p.username}{p.id === socket.id && ' (you)'}
+            </button>;
+          })}
+        </div>
         <small className="ssp-skip-note">
-          You have done {mine} question{mine === 1 ? '' : 's'} {mode === 'today' ? 'today' : mode === 'days3' ? 'in the last 3 days' : `since ${date}`}; they (and the room's) are left out.
+          {!chosen ? 'Skip a question if anyone in the room has seen it.'
+            : !chosen.length ? 'Your selection left. Pick a name or Everyone.'
+            : variant === 'home' ? 'Only your history counts. You can pick more players in the lobby.'
+            : 'Only the selected players’ histories count. Tap more names to include them.'}
+          {mine != null && (!chosen || chosen.includes(variant === 'home' ? 'host' : socket.id)) &&
+            ' You’ve seen ' + mine + ' in this period on this device.'}
         </small>
-      )}
+      </>}
     </div>
   );
 }
@@ -153,7 +178,7 @@ function pool0(catalog, o) {
   return n != null ? n : o.count;
 }
 
-export function SystemSprintLobby({ isHost, options, onChange, username }) {
+export function SystemSprintLobby({ isHost, options, onChange, username, players = [] }) {
   const catalog = useSprintCatalog();
   const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, images: false, hy: false, ...(options || {}) };
   const cyberN = o.cyber ? Math.max(1, Math.round(Math.min(o.count, pool0(catalog, o)) / 3)) : 0;
@@ -165,7 +190,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
   // Switching mode swaps the system list, so pick that mode's first system.
   // HY has no systems: only Step 1 / Step 2 CK / Mix.
   const setMode = (mode) => set(mode === 'hy'
-    ? { hy: true, images: false, cyber: false, system: 'hy', exam: ['step1', 'step2'].includes(o.exam) ? o.exam : 'all' }
+    ? { hy: true, images: false, system: 'hy', exam: ['step1', 'step2'].includes(o.exam) ? o.exam : 'all' }
     : { hy: false, images: mode === 'images', system: mode === 'images' ? (imageSystems[0]?.id || o.system) : 'psychiatry', exam: mode === 'images' ? 'all' : o.exam });
   const mode = o.hy ? 'hy' : o.images ? 'images' : 'questions';
   const MODES = [['questions', '📝 Questions'], ['images', '🖼 Image only'], ['hy', '🔥 HY']];
@@ -235,14 +260,16 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Skip done</span>
         {isHost ? (
-          <SkipSeenPicker value={o} username={username} onChange={(p) => set(p)} />
+          <SkipSeenPicker players={players} value={o} username={username} onChange={(p) => set(p)} />
         ) : (
           <span className="lobby-duel-value">
-            {skipLabel(o)}
+            {skipLabel(o)}{o.skipSeen !== 'off' && ' · ' + (o.skipPlayers
+              ? players.filter(p => o.skipPlayers.includes(p.id)).map(p => p.username).join(', ') || 'Waiting for selection'
+              : 'Everyone')}
           </span>
         )}
       </div>
-      {!o.hy && <div className="lobby-duel-row">
+      <div className="lobby-duel-row">
         <span className="lobby-duel-label">Cyberpsychosis</span>
         {isHost ? (
           <div className="lobby-duel-choice">
@@ -251,16 +278,16 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{o.cyber ? '☠ On' : 'Off'}</span>}
-      </div>}
+      </div>
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Music</span>
         <PsyMusicVolume />
       </div>
       <p className="lobby-duel-note">
         {o.hy ? `HY: questions from the Past USMLE recall papers (HY Fun). ${exam.hint}` : o.images ? `Image only: every question shows a First Aid figure to read${sys && !sys.count ? '. No pictures have been imported for this system yet, so it cannot start' : ''}` : exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
-        {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
-        {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
-        {o.cyber && !o.hy ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
+        {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most points wins.
+        {o.skipSeen !== 'off' ? ' Skipping seen questions can shorten the match.' : ''}
+        {o.cyber ? ` Cyberpsychosis ends the game with up to ${cyberN} question${cyberN === 1 ? '' : 's'}, two choices, ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
       </p>
     </div>
   );

@@ -138,4 +138,9 @@ try {
   }));
 } catch (err) { console.warn('[psychosis] past-usmle.json unavailable —', err.message); }
 
-module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS, HY_SYSTEM, hyQuestions };
+const { prepare } = require('./psychosis');
+module.exports = {
+  SYSTEMS, questions: prepare(questions), cyber: prepare(cyber),
+  IMAGE_SYSTEMS, imageQuestions: prepare(imageQuestions), IMAGE_KEYS,
+  HY_SYSTEM, hyQuestions: prepare(hyQuestions), hyCyber: prepare(require('./cyber-hy')),
+};

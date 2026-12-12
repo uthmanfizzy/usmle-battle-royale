@@ -11,10 +11,10 @@
  *   • then the next question.
  * A question ends early once every HUMAN has answered (there is no skip on
  * a question); the explanation ends early when every human votes to move
- * on. Bots never hold a room up. Most correct answers wins; a tie goes to
+ * on. Bots never hold a room up. Most points wins; a tie goes to
  * the player whose correct answers were faster in total.
  *
- * Skip questions done: the host can leave out questions anyone in the room
+ * Skip questions done: the host can leave out questions selected players in the room
  * has done today or since a date. Each browser keeps its own record and
  * sends it with ss_seen; the server only uses it to build the run.
  *
@@ -34,7 +34,7 @@
  * all (a mix), or each: every player picks their own (Step 1, Step 2 CK or
  * Mix) and gets that track's questions on the shared clock (s.tracks, one
  * queue per track in use, all the same length). Rows have 3-5 options and no why-wrong notes; Cyberpsychosis
- * is off in this mode (the first wrong option is not a chosen differential).
+ * draws from a dedicated short bank for each exam.
  *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
@@ -92,7 +92,7 @@ function sanitizeOptions(raw) {
       images: false, hy: true, system: bank.HY_SYSTEM.id,
       exam: HY_FOCUS.includes(o.exam) ? o.exam : 'all',
       count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
-      cyber: false,
+      cyber: o.cyber === true,
       ...skipOptions(o),
     };
   }
@@ -125,7 +125,11 @@ function skipOptions(o) {
     skipFrom = d.getTime();
   }
   const sinceDate = skipSeen === 'since' && /^\d{4}-\d{2}-\d{2}$/.test(String(o.sinceDate || '')) ? String(o.sinceDate) : null;
-  return { skipSeen, skipFrom, sinceDate };
+  // null means everyone, including later arrivals. A list follows specific players.
+  const skipPlayers = Array.isArray(o.skipPlayers)
+    ? [...new Set(o.skipPlayers.filter(id => typeof id === 'string' && id.length <= 80))].slice(0, MAX_PLAYERS)
+    : null;
+  return { skipSeen, skipFrom, sinceDate, skipPlayers };
 }
 
 /** Does a question tagged `tag` belong in a match with exam focus `exam`? */
@@ -259,10 +263,15 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function start(lobby) {
     const opts = sanitizeOptions(lobby.ssOptions);
-    // Questions anyone in the room has already done since the cut-off.
+    // Only the selected humans contribute history, never bots.
     const exclude = new Set();
     if (opts.skipSeen !== 'off' && opts.skipFrom) {
-      for (const p of humans(lobby)) {
+      const selected = humans(lobby).filter(p => !opts.skipPlayers || opts.skipPlayers.includes(p.id));
+      if (!selected.length) {
+        io.to(lobby.id).emit('error', { message:'Choose whose questions to skip or select Everyone.' });
+        return;
+      }
+      for (const p of selected) {
         const seen = io.sockets.sockets.get(p.id)?.ssSeen;
         if (!seen) continue;
         for (const [id, ts] of seen) if (ts >= opts.skipFrom) exclude.add(id);
@@ -273,21 +282,39 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     let tracks = null;
     let trackOf = null;
     let queue;
-    if (opts.hy && opts.exam === 'each') {
-      const picks = lobby.ssPicks || new Map();
-      trackOf = new Map([...lobby.players.values()].map(p => [p.id, !p.isBot && HY_EXAMS.includes(picks.get(p.id)) ? picks.get(p.id) : 'all']));
-      tracks = {};
-      for (const t of new Set(trackOf.values())) tracks[t] = buildRun({ ...opts, exam: t }, exclude);
-      const len = Math.min(...Object.values(tracks).map(q => q.length));
-      for (const t of Object.keys(tracks)) tracks[t] = tracks[t].slice(0, len);
-      queue = Object.values(tracks)[0];
+    if (opts.hy) {
+      // Allocate both phases across every active exam before shuffling. A
+      // depleted track must never give another track a different clock or score.
+      if (opts.exam === 'each') {
+        const picks = lobby.ssPicks || new Map();
+        trackOf = new Map([...lobby.players.values()].map(p =>
+          [p.id, !p.isBot && HY_EXAMS.includes(picks.get(p.id)) ? picks.get(p.id) : 'all']));
+      }
+      const exams = trackOf ? [...new Set(trackOf.values())] : [opts.exam];
+      const available = (pool, exam) => pool.filter(q => examFits(q.exam, exam) && !exclude.has(q.id));
+      const fast = exams.map(t => available(bank.hyCyber, t));
+      const regular = Math.min(...exams.map(t => available(bank.hyQuestions, t).length));
+      const nFast = opts.cyber ? Math.min(cyberCount(opts.count), ...fast.map(q => q.length)) : 0;
+      const nRegular = Math.min(regular, opts.count - nFast);
+      const runs = exams.map((exam,i) => {
+        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, exclude);
+        const slots = answerSlots(nFast);
+        const quick = shuffle(fast[i]).slice(0,nFast).map((q,j) => withOptions(q,true,slots[j]));
+        return [...normal, ...quick];
+      });
+      if (trackOf) tracks = Object.fromEntries(exams.map((t,i) => [t,runs[i]]));
+      queue = runs[0];
     } else {
       queue = buildRun(opts, exclude);
+    }
+    if (opts.hy && opts.cyber && !queue.some(q => q.cyber)) {
+      io.to(lobby.id).emit('error', { message:'No fresh Cyberpsychosis questions for this exam. Change Skip done or turn off Cyberpsychosis.' });
+      return;
     }
     if (!queue.length) {
       io.to(lobby.id).emit('error', {
         message: exclude.size
-          ? 'The room has already done every question in this pool for that period. Change the skip setting or the exam focus.'
+          ? 'The selected players have already seen every question in this pool for that period. Change the skip setting or the exam focus.'
           : opts.images
             ? 'No Psychosis image questions are ready for that system yet. An admin has to import its picture pack first.'
             : 'No Psychosis questions for that choice yet.',
@@ -687,7 +714,12 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (!lobby || lobby.gameMode !== 'system_sprint') return reply({ ok: false });
       if (lobby.hostId !== socket.id) return reply({ ok: false, error: 'Only the host can change the settings.' });
       if (lobby.status !== 'waiting') return reply({ ok: false, error: 'The match has already started.' });
-      lobby.ssOptions = sanitizeOptions(options);
+      const opts = sanitizeOptions(options);
+      if (opts.skipPlayers) {
+        const ids = new Set(opts.skipPlayers.map(id => id === 'host' ? socket.id : id));
+        opts.skipPlayers = humans(lobby).filter(p => ids.has(p.id)).map(p => p.id);
+      }
+      lobby.ssOptions = opts;
       // The host's own track for HY "each picks", chosen on the home page.
       if (HY_EXAMS.includes(options?.myExam)) setPick(lobby, socket.id, options.myExam);
       io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
@@ -713,9 +745,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (!seen || typeof seen !== 'object') return;
       const now = Date.now();
       const rows = Object.entries(seen)
-        .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-\d{2,4}){2,3}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
+        .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-[a-z0-9]{1,8}){1,4}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
         .sort((a, b) => Number(b[1]) - Number(a[1]))
-        .slice(0, 4000);
+        .slice(0, 15000);
       socket.ssSeen = new Map(rows.map(([id, ts]) => [id, Number(ts)]));
     });
   }

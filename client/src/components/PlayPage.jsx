@@ -1011,7 +1011,7 @@ export default function PlayPage({
             ) : lobbyGameMode === 'clue_ladder' ? (
               <ClueLadderLobby isHost={isHost} options={clOptions} onChange={onClOptions} />
             ) : lobbyGameMode === 'system_sprint' ? (
-              <SystemSprintLobby isHost={isHost} options={ssOptions} onChange={onSsOptions} username={username} />
+              <SystemSprintLobby players={lobbyPlayers || []} isHost={isHost} options={ssOptions} onChange={onSsOptions} username={username} />
             ) : isBuzz ? (
               <BuzzFunLobby isHost={isHost} options={duelOptions} onChange={onDuelOptions} subjects={buzzSubjects} medworldSubjects={buzzMedworldSubjects} />
             ) : (
