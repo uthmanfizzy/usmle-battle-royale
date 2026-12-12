@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './AdminApp.css';
 import PlayPageAdmin from './admin/PlayPageAdmin';
+import { ONLINE_MODES } from '../onlineModes';
 import AnKingAdmin from './admin/AnKingAdmin';
 import AnkiDecksAdmin from './admin/AnkiDecksAdmin';
 import MedJinxAdmin from './admin/MedJinxAdmin';
@@ -12140,6 +12141,8 @@ function OnlineGamesPanel() {
   const [stateFilter, setStateFilter] = useState('all');
   const [modeFilter, setModeFilter] = useState('all');
   const [auto, setAuto] = useState(true);
+  const [busyMode, setBusyMode] = useState(null);
+  const [modeMsg, setModeMsg] = useState('');
 
   const load = useCallback(() => {
     apiCall('/admin/online-games')
@@ -12157,6 +12160,23 @@ function OnlineGamesPanel() {
 
   if (!data && error) return <div className="ap-error">{error}</div>;
   if (!data) return <div className="ap-loading">Loading online games…</div>;
+
+  const toggleMode = async (mode, enabled) => {
+    const live = (data.games || []).filter(g => g.gameMode === mode.id && g.state !== 'finished').length;
+    if (!enabled && !window.confirm(`Turn off ${mode.name}?\n\nPlayers won't be able to start or join a new ${mode.name} game.${live ? ` The ${live} game${live === 1 ? '' : 's'} already open will carry on, but nobody new can join.` : ''}`)) return;
+    setBusyMode(mode.id);
+    setModeMsg('');
+    try {
+      const r = await apiCall(`/admin/game-modes/${mode.id}`, { method: 'POST', body: JSON.stringify({ enabled }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Could not change that game.');
+      setData(prev => ({ ...prev, modes: { ...(prev.modes || {}), [mode.id]: d.enabled } }));
+      setModeMsg(`${mode.name} is now ${d.enabled ? 'active' : 'turned off'}.`);
+    } catch (e) {
+      setModeMsg(e.message || 'Could not change that game.');
+    }
+    setBusyMode(null);
+  };
 
   const games = data.games || [];
   const modes = [...new Set(games.map(g => g.gameMode))].sort();
@@ -12183,6 +12203,38 @@ function OnlineGamesPanel() {
         <div className="ap-hero-card"><div className="ap-hero-val">{data.onlineUsers}</div><div className="ap-hero-lbl">Users online</div></div>
       </div>
 
+      <div className="og-modes-head">
+        <h3 className="ap-section-title og-subtitle">Games on the Online page</h3>
+        <span className="og-updated">{Object.values(data.modes || {}).filter(Boolean).length} of {ONLINE_MODES.length} active</span>
+      </div>
+      {modeMsg && <div className="og-mode-msg" role="status">{modeMsg}</div>}
+      <div className="og-modes">
+        {ONLINE_MODES.map(m => {
+          const on = Boolean(data.modes?.[m.id]);
+          const live = games.filter(g => g.gameMode === m.id && g.state !== 'finished').length;
+          return (
+            <div className={`og-mode-card${on ? '' : ' is-off'}`} key={m.id}>
+              <span className="og-mode-icon" aria-hidden="true">{m.icon}</span>
+              <span className="og-mode-text">
+                <span className="og-mode-name">{m.name}</span>
+                <span className="og-mode-sub">
+                  <span className={`og-dot${on ? ' is-on' : ''}`} />{on ? 'Active' : 'Turned off'}
+                  {live > 0 && <> · {live} live game{live === 1 ? '' : 's'}</>}
+                </span>
+              </span>
+              <button type="button" role="switch" aria-checked={on}
+                aria-label={`${m.name} ${on ? 'active' : 'turned off'}`}
+                className={`og-switch${on ? ' is-on' : ''}`}
+                disabled={busyMode === m.id}
+                onClick={() => toggleMode(m, !on)}>
+                <span className="og-switch-knob" />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      <h3 className="ap-section-title og-subtitle">Live games</h3>
       <div className="og-filters">
         {['all', 'in_progress', 'waiting', 'finished'].map(st => (
           <button type="button" key={st} className={`og-chip${stateFilter === st ? ' is-on' : ''}`} onClick={() => setStateFilter(st)}>

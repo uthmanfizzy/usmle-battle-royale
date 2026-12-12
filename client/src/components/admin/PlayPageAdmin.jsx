@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { isModeEnabled } from '../../onlineModes';
 import './PlayPageAdmin.css';
 
 import { SERVER_URL as API } from '../../serverUrl';
@@ -460,7 +461,7 @@ function GameModesTab() {
     setConfig(prev => ({
       ...prev,
       [modeId]: {
-        enabled: !(prev[modeId]?.enabled ?? true),
+        enabled: !isModeEnabled(prev, modeId),
         image: prev[modeId]?.image || ''
       },
     }));
@@ -502,7 +503,7 @@ function GameModesTab() {
       setConfig(prev => ({
         ...prev,
         [modeId]: {
-          enabled: prev[modeId]?.enabled ?? true,
+          enabled: isModeEnabled(prev, modeId),
           image: data.image_url
         }
       }));
@@ -527,7 +528,7 @@ function GameModesTab() {
     setConfig(prev => ({
       ...prev,
       [modeId]: {
-        enabled: prev[modeId]?.enabled ?? true,
+        enabled: isModeEnabled(prev, modeId),
         image: ''
       }
     }));
@@ -545,7 +546,7 @@ function GameModesTab() {
 
       <div className="pp-modes-list">
         {GAME_MODES.map(mode => {
-          const isEnabled = config[mode.id]?.enabled ?? true;
+          const isEnabled = isModeEnabled(config, mode.id);
           const modeImage = config[mode.id]?.image || '';
           const isUploading = uploading[mode.id];
 

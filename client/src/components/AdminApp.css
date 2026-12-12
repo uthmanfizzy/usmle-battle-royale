@@ -6410,3 +6410,23 @@
 .og-tag--host { background: rgba(232, 176, 75, 0.18); color: #e8b04b; }
 .og-tag--warn { background: rgba(231, 76, 60, 0.18); color: #e74c3c; }
 .og-score { margin-left: auto; color: var(--text-dim); font-size: 12px; }
+
+/* Online Games: per-mode on/off switches */
+.og-subtitle { font-size: 16px; margin: 0; }
+.og-modes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); }
+.og-modes-head .og-subtitle { border: 0; }
+.og-mode-msg { font-size: 13px; color: var(--gold); }
+.og-modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.og-mode-card { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.og-mode-card.is-off { opacity: 0.7; }
+.og-mode-icon { font-size: 22px; width: 28px; text-align: center; }
+.og-mode-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.og-mode-name { font-weight: 700; font-size: 14px; }
+.og-mode-sub { font-size: 12px; color: var(--text-dim); display: inline-flex; align-items: center; gap: 6px; }
+.og-dot { width: 8px; height: 8px; border-radius: 50%; background: #e74c3c; display: inline-block; }
+.og-dot.is-on { background: #3ddc84; }
+.og-switch { position: relative; flex: 0 0 auto; width: 44px; height: 24px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.12); cursor: pointer; padding: 0; transition: background 0.15s; }
+.og-switch.is-on { background: #2fbf71; border-color: #2fbf71; }
+.og-switch:disabled { opacity: 0.5; cursor: wait; }
+.og-switch-knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.og-switch.is-on .og-switch-knob { transform: translateX(20px); }

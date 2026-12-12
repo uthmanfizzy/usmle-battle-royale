@@ -4196,6 +4196,21 @@ const onlineUsers = new Map(); // userId -> socketId
 // Every signed-in socket sits in a `user_<id>` room, so an invite reaches every
 // tab the friend has open, whichever socket happens to be in onlineUsers.
 
+// Online game modes an admin can switch on and off (Admin → Online Games).
+// Stored in gameSettings.game_modes_config as { modeId: { enabled, image } },
+// the same map the Play page reads. A mode the admin has never set falls back
+// to its default here, which must match comingSoon in client/src/onlineModes.js.
+const ONLINE_MODE_IDS = [
+  'battle_royale', 'speed_race', 'scan_master', 'clue_ladder', 'system_sprint', 'buzz_fun',
+  'medathon', 'medjinx', 'trivia_pursuit', 'hy_blitz', 'clinical_dungeon', 'pvp_duel',
+];
+const ONLINE_MODES_OFF_BY_DEFAULT = new Set(['battle_royale']);
+function modeEnabled(modeId) {
+  const set = gameSettings.game_modes_config?.[modeId]?.enabled;
+  return typeof set === 'boolean' ? set : !ONLINE_MODES_OFF_BY_DEFAULT.has(modeId);
+}
+const MODE_OFF_ERROR = 'This game is turned off right now.';
+
 // How many players a waiting lobby of this mode can hold (Infinity = uncapped).
 function lobbyCapacity(gameMode) {
   if (gameMode === 'pvp_duel') return PVP_DUEL_MAX_PLAYERS;
@@ -4228,6 +4243,7 @@ async function sendLobbyInvite(fromUserId, toUserId, lobby) {
   if (!fromUserId) return { ok: false, error: 'Sign in to invite friends.' };
   if (!lobby) return { ok: false, error: 'You are not in a lobby.' };
   if (lobby.status !== 'waiting') return { ok: false, error: 'The match has already started.' };
+  if (!modeEnabled(lobby.gameMode)) return { ok: false, error: MODE_OFF_ERROR };
   const inLobby = [...lobby.players.keys()].some(sid => io.sockets.sockets.get(sid)?.userId === fromUserId);
   if (!inLobby) return { ok: false, error: 'You are not in that lobby.' };
   if (lobby.players.size >= lobbyCapacity(lobby.gameMode)) return { ok: false, error: 'The lobby is full.' };
@@ -4381,6 +4397,7 @@ io.on('connection', (socket) => {
   socket.on('create_lobby', ({ username, subject = 'all', gameMode = 'battle_royale', difficulty = 'easy', clanTag = null, isGuest = false, duelOptions = null }, ack) => {
     const name = (username ?? '').trim().slice(0, 20);
     if (!name) return ack({ ok: false, error: 'Username required.' });
+    if (!modeEnabled(gameMode)) return ack({ ok: false, error: MODE_OFF_ERROR });
 
     const lobby = makeLobby(socket.id, subject, gameMode, difficulty);
     // Only a duel carries these, and only the defaults until the host says
@@ -4405,6 +4422,7 @@ io.on('connection', (socket) => {
     const lobby = lobbies.get((lobbyId ?? '').toUpperCase().trim());
     if (!lobby)                       return ack({ ok: false, error: 'Lobby not found. Check the code and try again.' });
     if (lobby.status !== 'waiting')   return ack({ ok: false, error: 'This game has already started.' });
+    if (!modeEnabled(lobby.gameMode)) return ack({ ok: false, error: MODE_OFF_ERROR });
     // 1v1 cap: a duel holds exactly 2 players (other modes stay uncapped)
     if (lobby.gameMode === 'pvp_duel' && lobby.players.size >= PVP_DUEL_MAX_PLAYERS)
       return ack({ ok: false, error: 'This duel is full.' });
@@ -4467,6 +4485,7 @@ io.on('connection', (socket) => {
   socket.on('quick_join', ({ username, gameMode = 'battle_royale', clanTag = null, isGuest = false }, ack) => {
     const name = (username ?? '').trim().slice(0, 20);
     if (!name) return ack({ ok: false, error: 'Username required.' });
+    if (!modeEnabled(gameMode)) return ack({ ok: false, error: MODE_OFF_ERROR });
 
     // A lobby anyone can be dropped into: waiting, open to quick join, has
     // somebody in it, no username clash, and not a duel that is already full.
@@ -5430,7 +5449,7 @@ const logStudySessionCounted = (o) => {
   if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });
   return logStudySession(o);
 };
-require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, logStudySession: logStudySessionCounted, imagesFor: (ids) => stemImagesByIds(ids) });
+require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, isEnabled: () => modeEnabled('hy_blitz'), logStudySession: logStudySessionCounted, imagesFor: (ids) => stemImagesByIds(ids) });
 // FA Trivia — quick-fire First Aid trivia per chapter (bank is code: server/fatrivia).
 require('./fatrivia').mount(app, { rateLimit });
 
@@ -11827,6 +11846,21 @@ app.post('/api/lobby/invite', requireAuth, rateLimit(20, 60 * 1000), async (req,
 
 // ── Admin API ──────────────────────────────────────────────────────────────────
 
+// Turn one online game mode on or off. Merged into game_modes_config on the
+// server, so a mode's card image (set from the Play Page admin) is kept and
+// the other modes are never overwritten by a stale copy.
+app.post('/admin/game-modes/:modeId', adminAuth, async (req, res) => {
+  const { modeId } = req.params;
+  if (!ONLINE_MODE_IDS.includes(modeId)) return res.status(400).json({ error: 'Unknown game mode.' });
+  if (typeof req.body?.enabled !== 'boolean') return res.status(400).json({ error: 'enabled must be true or false.' });
+  const cfg = { ...(gameSettings.game_modes_config || {}) };
+  cfg[modeId] = { ...(cfg[modeId] || {}), enabled: req.body.enabled };
+  gameSettings.game_modes_config = cfg;
+  const err = await persistSettingsToDB();
+  if (err) return res.status(500).json({ error: 'Changed, but could not save to the database: ' + err.message });
+  res.json({ ok: true, modeId, enabled: modeEnabled(modeId) });
+});
+
 // Every live online game: the in-memory lobbies (all multiplayer modes) plus
 // HY Blitz rooms, which keep their own store. Read-only snapshot.
 app.get('/admin/online-games', adminAuth, (req, res) => {
@@ -11889,6 +11923,7 @@ app.get('/admin/online-games', adminAuth, (req, res) => {
   games.sort((a, b) => order[a.state] - order[b.state] || String(b.createdAt).localeCompare(String(a.createdAt)));
   res.json({
     generatedAt: new Date(now).toISOString(),
+    modes: Object.fromEntries(ONLINE_MODE_IDS.map(id => [id, modeEnabled(id)])),
     onlineUsers: onlineUsers.size,
     connectedSockets: io.sockets.sockets.size,
     games,

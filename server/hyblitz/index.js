@@ -486,6 +486,9 @@ function attach(io, opts = {}) {
   ctx.db = db;
   ctx.logStudySession = opts.logStudySession || null;
   ctx.imagesFor = opts.imagesFor || null;
+  // Admin → Online Games can turn HY Blitz off: no new rooms, no joining.
+  const enabled = typeof opts.isEnabled === 'function' ? opts.isEnabled : () => true;
+  const OFF = 'HY Blitz is turned off right now.';
   if (opts.app && opts.requireAuth) {
     const limit = opts.rateLimit ? opts.rateLimit(30, 60000) : (_q, _r, next) => next();
     // The signed-in player's recent games, as asker or answerer.
@@ -553,6 +556,7 @@ function attach(io, opts = {}) {
     socket.on('hyb:catalog', (_p, cb) => ack(cb, { ok: true, catalog: catalog() }));
 
     socket.on('hyb:create', (p = {}, cb) => {
+      if (!enabled()) return ack(cb, { ok: false, error: OFF });
       const step = p.step === 'step2' ? 'step2' : 'step1';
       const source = (CATALOG[step] || []).find(s => s.id === p.source);
       if (!source || !source.decks.some(d => d.id === p.deck) || !DECKS[p.deck]) return ack(cb, { ok: false, error: 'That deck is not available yet.' });
@@ -575,6 +579,7 @@ function attach(io, opts = {}) {
     socket.on('hyb:join', (p = {}, cb) => {
       const room = rooms.get(clean(p.code, 8).toUpperCase());
       if (!room) return ack(cb, { ok: false, error: 'No lobby with that code.' });
+      if (!enabled() && room.phase === 'lobby') return ack(cb, { ok: false, error: OFF });
       if (room.hostId === socket.id) return ack(cb, { ok: false, error: 'You are the host of this lobby.' });
       if (room.players.some(x => x.id === socket.id)) return ack(cb, { ok: true, code: room.code });
       if (room.phase !== 'lobby') return ack(cb, { ok: false, error: 'That game has already started. Ask the host to open the lobby again.' });
