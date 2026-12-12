@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { EXAMS, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen, PsyMusicVolume, sprintSystems } from './SystemSprint';
+import { EXAMS, HY_EXAMS, examLabel, SprintBackdrop, useSprintCatalog, SkipSeenPicker, skipOptions, sendSeen, PsyMusicVolume, sprintSystems } from './SystemSprint';
 import { loadSprintStats } from './sprintStats';
 import './SystemSprint.css';
 import './SystemSprintHome.css';
@@ -18,6 +18,7 @@ import './SystemSprintHome.css';
  */
 
 const EXAM_ICON = { step1: '🧬', step2: '🩺', both: '🎯', all: '🌀' };
+const HY_ICON = { step1: '🧬', step2: '🩺', all: '🔀' };
 
 function useHomeLive() {
   const [live, setLive] = useState(null);
@@ -63,21 +64,32 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
   const stats = useMemo(() => loadSprintStats(username), [username]);
   const [system, setSystem] = useState('psychiatry');
   const [images, setImages] = useState(false);   // Image only mode
+  const [hy, setHy] = useState(false);           // HY mode: Past USMLE papers, no systems
   const [exam, setExam] = useState('all');
   const [count, setCount] = useState(20);
   const [code, setCode] = useState('');
   const [skip, setSkip] = useState(() => skipOptions('off'));
-  const opts = { system, exam: images ? 'all' : exam, count, images, ...skip };
+  const hyExam = ['step1', 'step2'].includes(exam) ? exam : 'all';
+  const opts = hy
+    ? { system: 'hy', exam: hyExam, count, images: false, hy: true, cyber: false, ...skip }
+    : { system, exam: images ? 'all' : exam, count, images, hy: false, ...skip };
   // The server needs this browser's done-questions for the skip setting.
   useEffect(() => { sendSeen(username); }, [username]);
 
   const systems = sprintSystems(catalog, images);
-  const sys = systems.find(s => s.id === system) || systems[0];
+  const sys = hy ? catalog?.hy : systems.find(s => s.id === system) || systems[0];
   const counts = catalog?.counts || [10, 20, 30, 50];
-  const pool = sys?.counts?.[images ? 'all' : exam];
+  const pool = sys?.counts?.[hy ? hyExam : images ? 'all' : exam];
   const imageSystems = catalog?.imageSystems || [];
+  const hyCounts = catalog?.hy?.counts || null;
   // Switching mode swaps the track list, so start on that mode's first track.
-  const pickMode = (on) => { setImages(on); setSystem(on ? (imageSystems[0]?.id || system) : 'psychiatry'); };
+  const mode = hy ? 'hy' : images ? 'images' : 'questions';
+  const pickMode = (m) => {
+    setHy(m === 'hy');
+    setImages(m === 'images');
+    if (m === 'hy') return;
+    setSystem(m === 'images' ? (imageSystems[0]?.id || system) : 'psychiatry');
+  };
   const tap = (fn) => () => { sprintSfx.tap(); fn(); };
 
   const accuracy = stats.seen ? Math.round((stats.correct / stats.seen) * 100) : 0;
@@ -116,14 +128,27 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
           <div className="ssh-panel ssh-setup">
             <h2 className="ssh-h"><b>1</b> Pick your track</h2>
             <div className="ssh-modes" role="group" aria-label="Question type">
-              {[[false, '📝', 'Questions', 'Rapid-fire text questions'], [true, '🖼', 'Image only', 'Every question is a First Aid figure']].map(([v, icon, label, hint]) => (
-                <button key={label} type="button" className={`ssh-mode${images === v ? ' is-on' : ''}`} aria-pressed={images === v}
-                  disabled={v && !imageSystems.length} onClick={tap(() => pickMode(v))}>
+              {[['questions', '📝', 'Questions', 'Rapid-fire text questions'], ['images', '🖼', 'Image only', 'Every question is a First Aid figure'], ['hy', '🔥', 'HY', 'Past USMLE recall papers']].map(([v, icon, label, hint]) => (
+                <button key={v} type="button" className={`ssh-mode${mode === v ? ' is-on' : ''}`} aria-pressed={mode === v}
+                  disabled={(v === 'images' && !imageSystems.length) || (v === 'hy' && !hyCounts?.all)} onClick={tap(() => pickMode(v))}>
                   <b><span aria-hidden="true">{icon}</span> {label}</b><small>{hint}</small>
                 </button>
               ))}
             </div>
-            <div className="ssh-systems">
+            {hy ? (
+              <>
+                <h2 className="ssh-h"><b>2</b> Which exam</h2>
+                <div className="ssh-exams ssh-exams--hy">
+                  {HY_EXAMS.map(e => (
+                    <button key={e.id} type="button" className={`ssh-exam${hyExam === e.id ? ' is-on' : ''}`} aria-pressed={hyExam === e.id} onClick={tap(() => setExam(e.id))}>
+                      <span className="ssh-exam-top"><span aria-hidden="true">{HY_ICON[e.id]}</span> {e.label}</span>
+                      <small>{e.hint}</small>
+                      <em>{hyCounts?.[e.id] != null ? `${hyCounts[e.id]} q` : '…'}</em>
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : <div className="ssh-systems">
               {systems.map(s => images ? (
                 <button key={s.id} type="button" className={`ssh-sys${system === s.id ? ' is-on' : ''}`} aria-pressed={system === s.id} onClick={tap(() => setSystem(s.id))}>
                   <span className="ssh-sys-icon">{s.icon}</span>
@@ -141,10 +166,10 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                 <span className="ssh-sys-icon">🫀</span>
                 <span className="ssh-sys-text"><b>More systems</b><small>Coming soon</small></span>
               </div>
-            </div>
+            </div>}
 
-            {!images && <h2 className="ssh-h"><b>2</b> Exam focus</h2>}
-            {!images && <div className="ssh-exams">
+            {!images && !hy && <h2 className="ssh-h"><b>2</b> Exam focus</h2>}
+            {!images && !hy && <div className="ssh-exams">
               {EXAMS.map(e => (
                 <button key={e.id} type="button" className={`ssh-exam${exam === e.id ? ' is-on' : ''}`} aria-pressed={exam === e.id} onClick={tap(() => setExam(e.id))}>
                   <span className="ssh-exam-top"><span aria-hidden="true">{EXAM_ICON[e.id]}</span> {e.label}</span>
@@ -199,7 +224,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
                   {live.rooms.map((r, i) => (
                     <li key={i} style={{ '--i': i }}>
                       <span className="ssh-room-host">{r.host || 'Room'}</span>
-                      <span className="ssh-room-meta">{(EXAMS.find(e => e.id === r.exam) || {}).label} · {r.count} q</span>
+                      <span className="ssh-room-meta">{r.hy ? '🔥 HY · ' : ''}{examLabel(r.exam, r.hy)} · {r.count} q</span>
                       <span className="ssh-room-n">👥 {r.players}</span>
                     </li>
                   ))}

@@ -29,6 +29,11 @@
  * on the image systems only. A figure plays only once its picture has been
  * imported (gameSettings.psychosisImages, read through getImageUrls).
  *
+ * HY mode (host option): the Past USMLE recall papers from HY Fun
+ * (bank/past-usmle.json), no systems; the exam focus is step1, step2 or
+ * all (a mix). Rows have 3-5 options and no why-wrong notes; Cyberpsychosis
+ * is off in this mode (the first wrong option is not a chosen differential).
+ *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
  *   step2  Step 2 CK questions + the ones both exams ask
@@ -52,7 +57,8 @@ const bank = require('./bank');
 
 const COUNT_CHOICES = [10, 20, 30, 50];
 const EXAM_CHOICES = ['step1', 'step2', 'both', 'all'];
-const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false, images: false });
+const DEFAULTS = Object.freeze({ system: 'psychiatry', exam: 'all', count: 20, cyber: false, images: false, hy: false });
+const HY_EXAMS = ['step1', 'step2', 'all'];
 const MAX_PLAYERS = 20;
 const QUESTION_MS = 20000;
 const EXPLAIN_MS = 10000;
@@ -77,10 +83,20 @@ const BOT_PROFILE = {
 
 function sanitizeOptions(raw) {
   const o = raw && typeof raw === 'object' ? raw : {};
+  const hy = o.hy === true && bank.hyQuestions.length > 0;
+  if (hy) {
+    return {
+      images: false, hy: true, system: bank.HY_SYSTEM.id,
+      exam: HY_EXAMS.includes(o.exam) ? o.exam : 'all',
+      count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
+      cyber: false,
+      ...skipOptions(o),
+    };
+  }
   const images = o.images === true && bank.IMAGE_SYSTEMS.length > 0;
   const systems = images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS;
   return {
-    images,
+    images, hy: false,
     system: systems.some(s => s.id === o.system) ? o.system : (images ? systems[0].id : DEFAULTS.system),
     exam: EXAM_CHOICES.includes(o.exam) ? o.exam : DEFAULTS.exam,
     count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
@@ -152,6 +168,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
           };
         });
       })(),
+      // HY mode: the Past USMLE papers, one pool, counted per exam focus.
+      hy: {
+        ...bank.HY_SYSTEM,
+        counts: Object.fromEntries(HY_EXAMS.map(e => [e, bank.hyQuestions.filter(q => examFits(q.exam, e)).length])),
+      },
       counts: COUNT_CHOICES,
       exams: EXAM_CHOICES,
       seconds: QUESTION_MS / 1000,
@@ -172,9 +193,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     // Cyberpsychosis: its own two-choice rows first, when the system has any.
     // Image mode has no cyber rows of its own: its two-choice round uses the
     // figure questions' answer and first wrong option.
-    const want = opts.cyber && !opts.images ? cyberCount(opts.count) : 0;
+    const want = opts.cyber && !opts.images && !opts.hy ? cyberCount(opts.count) : 0;
     const own = want ? shuffle(bank.cyber.filter(fits)).slice(0, want) : [];
-    const pool = (opts.images ? playableImages() : bank.questions).filter(fits);
+    const pool = (opts.hy ? bank.hyQuestions : opts.images ? playableImages() : bank.questions).filter(fits);
     const byTopic = new Map();
     for (const q of shuffle(pool)) {
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
@@ -255,7 +276,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       });
       return;
     }
-    const sys = (opts.images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS).find(s => s.id === opts.system);
+    const sys = opts.hy ? bank.HY_SYSTEM : (opts.images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS).find(s => s.id === opts.system);
     lobby.status = 'system_sprint';
     lobby.ss = {
       opts, queue, idx: -1, phase: 'intro', timer: null, botTimers: [], botPlans: new Map(),
@@ -272,7 +293,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
-    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', images: opts.images, total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
+    io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', images: opts.images, hy: opts.hy, total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
   }
@@ -296,6 +317,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       topic: q.topic,
       question: q.question,
       image: q.image || null,
+      imageAlt: q.imageAlt || null,
       options: q.options,
       msLeft: Math.max(0, s.endsAt - Date.now()),
       seconds: questionMs(q) / 1000,
@@ -513,7 +535,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     io.to(lobby.id).emit('game_over', {
       gameMode: 'system_sprint', reason,
       winner: players[0]?.username || null,
-      players, total: played, system: s.system, exam: s.opts.exam, images: s.opts.images, history: s.history,
+      players, total: played, system: s.system, exam: s.opts.exam, images: s.opts.images, hy: s.opts.hy, history: s.history,
     });
     awardXP(lobby, sorted).catch(err => console.error('[awardXP system sprint]', err.message));
   }

@@ -27,8 +27,16 @@ export const EXAMS = [
   { id: 'both', label: 'Both exams', hint: 'Only what both exams ask' },
   { id: 'all', label: 'Everything', hint: 'The whole system, mixed' },
 ];
+// HY mode (Past USMLE papers): no systems, just which exam, or a mix of both.
+export const HY_EXAMS = [
+  { id: 'step1', label: 'Step 1', hint: 'Past Step 1 recall papers' },
+  { id: 'step2', label: 'Step 2 CK', hint: 'Past Step 2 CK recall papers' },
+  { id: 'all', label: 'Mix', hint: 'Step 1 and Step 2 CK papers, mixed' },
+];
+/** The label of an exam focus; HY mode calls 'all' a mix. */
+export const examLabel = (id, hy) => ((hy ? HY_EXAMS : EXAMS).find(e => e.id === id) || {}).label;
 const EXAM_TAG = { S1: 'Step 1', S2: 'Step 2 CK', B: 'Both exams' };
-const LETTERS = ['A', 'B', 'C', 'D'];
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const FALLBACK_CATALOG = { systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], imageSystems: [], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 };
 
 /** The systems for a mode: image mode has its own (figure questions only). */
@@ -136,23 +144,30 @@ export function PsyMusicVolume({ compact = false }) {
 /** The lobby's settings: system, exam focus, length, skip. Host edits; others read. */
 // How many questions the match will have (the pool may be smaller than the length).
 function pool0(catalog, o) {
-  const sys = sprintSystems(catalog, o.images).find(s => s.id === o.system);
+  const sys = o.hy ? catalog?.hy : sprintSystems(catalog, o.images).find(s => s.id === o.system);
   const n = sys?.counts?.[o.exam];
   return n != null ? n : o.count;
 }
 
 export function SystemSprintLobby({ isHost, options, onChange, username }) {
   const catalog = useSprintCatalog();
-  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, images: false, ...(options || {}) };
+  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, images: false, hy: false, ...(options || {}) };
   const cyberN = o.cyber ? Math.max(1, Math.round(Math.min(o.count, pool0(catalog, o)) / 3)) : 0;
   const set = (patch) => onChange?.({ ...o, ...patch });
   const imageSystems = catalog?.imageSystems || [];
+  const hyOn = Boolean(catalog?.hy?.counts?.all);
   const systems = sprintSystems(catalog, o.images);
-  const sys = systems.find(s => s.id === o.system) || systems[0];
+  const sys = o.hy ? catalog?.hy : systems.find(s => s.id === o.system) || systems[0];
   // Switching mode swaps the system list, so pick that mode's first system.
-  const setMode = (images) => set({ images, system: images ? (imageSystems[0]?.id || o.system) : 'psychiatry', exam: images ? 'all' : o.exam });
+  // HY has no systems: only Step 1 / Step 2 CK / Mix.
+  const setMode = (mode) => set(mode === 'hy'
+    ? { hy: true, images: false, cyber: false, system: 'hy', exam: ['step1', 'step2'].includes(o.exam) ? o.exam : 'all' }
+    : { hy: false, images: mode === 'images', system: mode === 'images' ? (imageSystems[0]?.id || o.system) : 'psychiatry', exam: mode === 'images' ? 'all' : o.exam });
+  const mode = o.hy ? 'hy' : o.images ? 'images' : 'questions';
+  const MODES = [['questions', '📝 Questions'], ['images', '🖼 Image only'], ['hy', '🔥 HY']];
   const counts = catalog?.counts || [10, 20, 30, 50];
-  const exam = EXAMS.find(e => e.id === o.exam) || EXAMS[3];
+  const examList = o.hy ? HY_EXAMS : EXAMS;
+  const exam = examList.find(e => e.id === o.exam) || examList[examList.length - 1];
   const pool = sys?.counts?.[o.exam];
   return (
     <div className="lobby-duel-section ssp-lobby">
@@ -161,14 +176,14 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
         <span className="lobby-duel-label">Mode</span>
         {isHost ? (
           <div className="lobby-duel-choice">
-            {[[false, '📝 Questions'], [true, '🖼 Image only']].map(([v, label]) => (
-              <button key={label} type="button" className={`lobby-duel-chip${o.images === v ? ' is-on' : ''}`} aria-pressed={o.images === v}
-                disabled={v && !imageSystems.length} onClick={() => setMode(v)}>{label}</button>
+            {MODES.map(([v, label]) => (
+              <button key={v} type="button" className={`lobby-duel-chip${mode === v ? ' is-on' : ''}`} aria-pressed={mode === v}
+                disabled={(v === 'images' && !imageSystems.length) || (v === 'hy' && !hyOn)} onClick={() => setMode(v)}>{label}</button>
             ))}
           </div>
-        ) : <span className="lobby-duel-value">{o.images ? '🖼 Image only' : '📝 Questions'}</span>}
+        ) : <span className="lobby-duel-value">{MODES.find(m => m[0] === mode)[1]}</span>}
       </div>
-      <div className="lobby-duel-row">
+      {!o.hy && <div className="lobby-duel-row">
         <span className="lobby-duel-label">System</span>
         {isHost ? (
           <div className="lobby-duel-choice">
@@ -177,12 +192,12 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{sys ? `${sys.icon} ${sys.name}` : 'Psychiatry'}</span>}
-      </div>
+      </div>}
       {!o.images && <div className="lobby-duel-row">
         <span className="lobby-duel-label">Exam</span>
         {isHost ? (
           <div className="lobby-duel-choice">
-            {EXAMS.map(e => (
+            {examList.map(e => (
               <button key={e.id} type="button" className={`lobby-duel-chip${o.exam === e.id ? ' is-on' : ''}`} aria-pressed={o.exam === e.id} onClick={() => set({ exam: e.id })}>
                 {e.label}{sys?.counts?.[e.id] != null ? ` · ${sys.counts[e.id]}` : ''}
               </button>
@@ -210,7 +225,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
           </span>
         )}
       </div>
-      <div className="lobby-duel-row">
+      {!o.hy && <div className="lobby-duel-row">
         <span className="lobby-duel-label">Cyberpsychosis</span>
         {isHost ? (
           <div className="lobby-duel-choice">
@@ -219,16 +234,16 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{o.cyber ? '☠ On' : 'Off'}</span>}
-      </div>
+      </div>}
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Music</span>
         <PsyMusicVolume />
       </div>
       <p className="lobby-duel-note">
-        {o.images ? `Image only: every question shows a First Aid figure to read${sys && !sys.count ? '. No pictures have been imported for this system yet, so it cannot start' : ''}` : exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
+        {o.hy ? `HY: questions from the Past USMLE recall papers (HY Fun). ${exam.hint}` : o.images ? `Image only: every question shows a First Aid figure to read${sys && !sys.count ? '. No pictures have been imported for this system yet, so it cannot start' : ''}` : exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
         {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
         {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
-        {o.cyber ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
+        {o.cyber && !o.hy ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
       </p>
     </div>
   );
@@ -524,6 +539,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const myScore = roster.find(r => r.id === myId)?.points ?? 0;
   const myResult = phase === 'explain' ? reveal.results.find(r => r.id === myId) : null;
   const myPick = phase === 'explain' ? (myResult?.answered ? myResult.index : mine?.index ?? null) : mine?.index ?? null;
+  // HY (Past USMLE) questions have one explanation and no per-option notes.
+  const hasWhy = Boolean(reveal?.why?.some(Boolean));
   const low = phase === 'question' && !mine && left <= 5;
 
   return (
@@ -536,7 +553,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
           <span className="ssp-brand-icon" aria-hidden="true">{sys.icon}</span>
           <span className="ssp-brand-text">
             <strong>{MODE_NAME}</strong>
-            <small>{sys.name}{question?.examFocus ? ` · ${(EXAMS.find(e => e.id === question.examFocus) || {}).label}` : ''}</small>
+            <small>{sys.name}{question?.examFocus ? ` · ${examLabel(question.examFocus, sys.id === 'hy')}` : ''}</small>
           </span>
         </div>
         {question && phase !== 'done' && (
@@ -639,7 +656,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                     >
                       <span className="ssp-opt-letter">{isRight ? '✓' : isWrongPick ? '✗' : LETTERS[i]}</span>
                       <span className="ssp-opt-text">{opt}</span>
-                      {phase === 'explain' && !isRight && <span className="ssp-opt-why">{isPeek ? 'shown ↓' : 'why? ↓'}</span>}
+                      {phase === 'explain' && !isRight && hasWhy && <span className="ssp-opt-why">{isPeek ? 'shown ↓' : 'why? ↓'}</span>}
                       {pickers.length > 0 && (
                         <span className="ssp-opt-pickers" title={pickers.map(p => p.username).join(', ')}>
                           {pickers.slice(0, 4).map(p => <i key={p.id} className={p.id === myId ? 'is-me' : ''}>{(p.username || '?').replace(/\s*🤖$/, '').slice(0, 1).toUpperCase()}</i>)}
@@ -672,9 +689,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                       <p className="ssp-why-head"><span className="ssp-why-letter">{LETTERS[peek]}</span><span>Why not <b>{reveal.options[peek]}</b>?</span></p>
                       <p className="ssp-why-text">{reveal.why[peek]}</p>
                     </div>
-                  ) : (
+                  ) : hasWhy ? (
                     <p className="ssp-why-hint">Tap any other option to see why it is wrong.</p>
-                  )}
+                  ) : null}
                 </div>
               )}
             </article>
@@ -800,7 +817,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
   const me = rows.find(r => r.id === myId) || rows.find(r => r.username === username);
   const meId = me?.id || myId;
   const top = rows.slice(0, 3);
-  const exam = EXAMS.find(e => e.id === result.exam);
+  const exam = (result.hy ? HY_EXAMS : EXAMS).find(e => e.id === result.exam);
   const pct = me && result.total ? Math.round((me.correct / result.total) * 100) : 0;
   const won = me && rows.length > 1 && me.place === 1;
   const party = won || pct >= 80;

@@ -82,7 +82,7 @@
 .ssh-note { margin: 10px 0 0; color: var(--ssp-warn); font-size: 13px; }
 
 /* Questions / Image only switch above the track list. */
-.ssh-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.ssh-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
 .ssh-mode {
   display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; text-align: left;
   border-radius: 12px; border: 1.5px solid var(--ssp-line); background: rgba(255, 255, 255, 0.03);
@@ -110,6 +110,7 @@
 .ssh-sys--soon { opacity: 0.45; cursor: default; border-style: dashed; }
 
 .ssh-exams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ssh-exams--hy { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 4px; }
 .ssh-exam {
   position: relative; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 12px;
   border-radius: 14px; border: 1.5px solid var(--ssp-line); background: rgba(255, 255, 255, 0.04);
@@ -262,6 +263,7 @@
   .ssh-body { padding: 12px 14px 48px; gap: 14px; }
   .ssh-systems, .ssh-stats-cols { grid-template-columns: minmax(0, 1fr); }
   .ssh-exams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ssh-exams.ssh-exams--hy { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ssh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ssh-counts { gap: 6px; }
   .ssh-panel { padding: 14px; border-radius: 16px; }

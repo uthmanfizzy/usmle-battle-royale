@@ -5297,7 +5297,7 @@ app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
     .slice(0, 8)
     .map(l => {
       const o = systemSprint.sanitizeOptions(l.ssOptions);
-      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images };
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images, hy: o.hy };
     });
   res.json({
     online: io.engine.clientsCount,
