@@ -4202,7 +4202,7 @@ const onlineUsers = new Map(); // userId -> socketId
 // to its default here, which must match comingSoon in client/src/onlineModes.js.
 const ONLINE_MODE_IDS = [
   'battle_royale', 'speed_race', 'scan_master', 'clue_ladder', 'system_sprint', 'buzz_fun',
-  'medathon', 'medjinx', 'trivia_pursuit', 'hy_blitz', 'clinical_dungeon', 'pvp_duel',
+  'medathon', 'medjinx', 'trivia_pursuit', 'hy_blitz', 'clinical_dungeon', 'pvp_duel', 'minigame_haven',
 ];
 const ONLINE_MODES_OFF_BY_DEFAULT = new Set(['battle_royale']);
 function modeEnabled(modeId) {
@@ -15145,7 +15145,7 @@ const FA_STUDY_MODES = {
   // credit is capped at a minute each.
   ...Object.fromEntries([
     'ecg_reader', 'abg_reader', 'muscle_mapper', 'biostats_lab', 'spot_the_diagnosis',
-    'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops',
+    'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops', 'minigame_haven',
     'clot_cascade', 'vitamin_vault', 'pathway_navigator', 'onco_atlas', 'classic_patient',
     'past_step1',
   ].map(m => [m, { perItem: 60, timeOnly: true }])),

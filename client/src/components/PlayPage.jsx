@@ -87,6 +87,20 @@ const GAME_MODES = [
     supportsSolo: false,
   },
   {
+    id: 'minigame_haven',
+    name: 'MINIGAME HAVEN',
+    icon: '🎮',
+    shortDesc: 'Read the curves of the heart.',
+    meta: 'Solo · Step 1',
+    accent: '172, 142, 255',
+    tagline: 'Cardiology arcade',
+    facts: ['5 games', 'Mixed marathon', 'Timed or practice'],
+    longDescription: 'Read pressure–volume loops, trace electrical signals and predict changes in blood flow. Play one game or take on the Cardiology Marathon. Every answer unlocks an interactive diagram.',
+    href: '/minigame-haven',
+    enterLabel: 'Enter Minigame Haven ›',
+    supportsSolo: true,
+  },
+  {
     id: 'clue_ladder',
     name: 'CLUE LADDER',
     icon: '🪜',
@@ -391,7 +405,7 @@ export default function PlayPage({
     const current = GAME_MODES.find(m => m.id === selectedMode);
     // A mode with no tile (Story Mode's AnKing) is not ours to second-guess.
     if (!current || open(current)) return;
-    const first = GAME_MODES.find(open);
+    const first = GAME_MODES.find(m => !m.href && open(m));
     if (first) setSelectedMode(first.id);
   }, [gameModesConfig, selectedMode]);
 

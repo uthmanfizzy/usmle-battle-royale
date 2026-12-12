@@ -90,6 +90,7 @@ const FAHYQs            = lazy(() => import('./components/FAHYQs'));
 const FAJourney         = lazy(() => import('./components/FAJourney'));
 const InnerCircle       = lazy(() => import('./components/InnerCircle'));
 const HyBlitz           = lazy(() => import('./components/HyBlitz'));
+const MinigameHaven     = lazy(() => import('./components/haven/MinigameHaven'));
 const Nbme              = lazy(() => import('./components/Nbme'));
 const FATrivia          = lazy(() => import('./components/FATrivia'));
 const MehlmanHub        = lazy(() => import('./components/MehlmanHub'));
@@ -268,6 +269,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 <Route path="/inner-circle" element={<RouteErrorBoundary name="InnerCircle"><InnerCircle /></RouteErrorBoundary>} />
                 {/* HY Blitz — Online, Step 1 and Step 2 CK: two-player rapid-fire HY questions. */}
                 <Route path="/hy-blitz" element={<RouteErrorBoundary name="HyBlitz"><HyBlitz /></RouteErrorBoundary>} />
+                <Route path="/minigame-haven" element={<RouteErrorBoundary name="MinigameHaven"><MinigameHaven /></RouteErrorBoundary>} />
                 {/* NBME self-assessments — Story Mode's Step 2 CK list; Learn and Exam modes. */}
                 <Route path="/nbme" element={<RouteErrorBoundary name="Nbme"><Nbme /></RouteErrorBoundary>} />
                 <Route path="/fa-trivia" element={<RouteErrorBoundary name="FATrivia"><FATrivia /></RouteErrorBoundary>} />

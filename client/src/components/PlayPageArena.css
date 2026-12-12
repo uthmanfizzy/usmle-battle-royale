@@ -480,6 +480,13 @@
 }
 .arena-card[data-mode="scan_master"] .arena-card-medal { border-radius: 10px; }
 
+.arena-card[data-mode="minigame_haven"] .arena-card-art {
+  background: linear-gradient(90deg, #110d28 5%, rgba(18, 12, 42, .35)),
+    url('./haven/cardiology.webp') 76% center / cover;
+  filter: brightness(.65);
+}
+.arena-card[data-mode="minigame_haven"] .arena-card-mark { display: none; }
+
 /* Buzz Fun — a burst thrown from the corner. */
 .arena-card[data-mode="buzz_fun"] .arena-card-art {
   background: repeating-conic-gradient(
