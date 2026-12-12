@@ -9,6 +9,7 @@ import { RECALLS_2014_Q1 } from './recalls2014q1';
 import { RECALL_SET_2 } from './recallSet2';
 import { RECALL_SET_3 } from './recallSet3';
 import { RECALL_SET_4 } from './recallSet4';
+import { RECALL_SET_5 } from './recallSet5';
 import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
@@ -89,6 +90,12 @@ export const PAPERS = [
     title: 'Recall set 4',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
     questions: RECALL_SET_4,
+  },
+  {
+    id: 's1-x05', step: 1, year: 0, month: null, order: 5,
+    title: 'Recall set 5 (5 July)',
+    source: 'Notes from a Step 1 sitting on 5 July, year not given (recall compilation)',
+    questions: RECALL_SET_5,
   },
   {
     id: 's1-2016-a', step: 1, year: 2016, month: null,
