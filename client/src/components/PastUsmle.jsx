@@ -39,7 +39,8 @@ const monthName = (p) => (p.month ? MONTHS[p.month - 1] : 'Whole year');
 // Recall collections with no date carry year 0 and are listed as "Undated",
 // one paper per collection, each shown by its title.
 const yearName = (y) => (y ? String(y) : 'Undated');
-const paperName = (p) => (p.year ? monthName(p) : p.title);
+// A paper may carry a label (e.g. "1st quarter") to name it within its year.
+const paperName = (p) => p.label || (p.year ? monthName(p) : p.title);
 
 function shuffle(arr) {
   const a = arr.slice();
