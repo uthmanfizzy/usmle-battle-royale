@@ -6,6 +6,7 @@ import './PlayPageArena.css';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
 import AnKingMode from './AnKingMode';
 import MedJinxLobby from './MedJinxLobby';
+import InviteFriendsModal from './InviteFriendsModal';
 import MedJinxHome from './MedJinxHome';
 import MedJinxScene from './MedJinxScene';
 import ScanMasterLobby from './ScanMasterLobby';
@@ -231,6 +232,7 @@ export default function PlayPage({
 }) {
   // Default preserves the existing behavior exactly (Online passes no initialMode)
   const [selectedMode, setSelectedMode] = useState(initialMode || 'battle_royale');
+  const [showInvite, setShowInvite] = useState(false);
   // Arrived through Choose Your Path's "dragged into the arena" transition:
   // land out of the same black it ended on. Read once, then cleared.
   // Cleared in an effect, not the initializer: StrictMode runs initializers
@@ -980,6 +982,12 @@ export default function PlayPage({
                   Copy
                 </button>
               </div>
+              {user?.id && (
+                <button type="button" className="gi-invite-trigger" onClick={() => setShowInvite(true)}>
+                  👥 Invite Friends
+                </button>
+              )}
+              {showInvite && <InviteFriendsModal lobbyPlayers={lobbyPlayers || []} onClose={() => setShowInvite(false)} />}
             </div>
 
             {/* Players */}

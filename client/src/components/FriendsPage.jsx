@@ -3,6 +3,7 @@ import ProfileModal from './ProfileModal';
 import { authFetch, getToken } from '../auth';
 import { GroupGlyph } from './HomeGlyphs';
 import './FriendsPage.css';
+import { requestJoinLobby, requestInviteToNewLobby, MODE_NAMES } from '../gameInvites';
 
 import { SERVER_URL } from '../serverUrl';
 const POLL_MS = 30000;
@@ -70,8 +71,9 @@ function Avatar({ person }) {
  * presence from POST /api/users/online-status (online = has a live socket;
  * in match = that socket is in a started lobby).
  *
- * Chat and Invite are shown, per the design, as coming-soon: there is no
- * messaging system, and no invite delivery path clients listen for yet.
+ * Chat is shown, per the design, as coming-soon: there is no messaging
+ * system. Invite opens the online play page and invites the friend to the
+ * lobby you create; Join appears when a friend sits in a lobby with room.
  */
 export default function FriendsPage({ user, bannerArt }) {
   const [tab, setTab] = useState('friends');        // 'friends' | 'requests'
@@ -150,6 +152,7 @@ export default function FriendsPage({ user, bannerArt }) {
       const dur = Number.isFinite(mins) && mins >= 1 ? ` · ${mins < 60 ? `${mins}m` : `${Math.floor(mins / 60)}h ${mins % 60}m`}` : '';
       return { kind: 'studying', label: 'Studying', sub: `${what}${dur}`, rank: 0 };
     }
+    if (p?.online && p.lobby) return { kind: 'online', label: 'In Lobby', sub: `Waiting in ${MODE_NAMES[p.lobby.gameMode] || 'a lobby'} · ${p.lobby.players} joined`, rank: 0, lobby: p.lobby };
     if (p?.online) return { kind: 'online', label: 'Online', sub: 'Not studying right now', rank: 1 };
     return { kind: 'offline', label: 'Offline', sub: lastOnline(p?.lastSeen), rank: 2, seen: new Date(p?.lastSeen || 0).getTime() };
   };
@@ -252,10 +255,20 @@ export default function FriendsPage({ user, bannerArt }) {
                   <ChatIcon className="fp-act-icon" /><span className="fp-act-label">Chat</span>
                   <span className="fp-soon">Soon</span>
                 </button>
-                <button type="button" className="fp-act" disabled title="Game invites are coming soon">
-                  <SwordsIcon className="fp-act-icon" /><span className="fp-act-label">Invite</span>
-                  <span className="fp-soon">Soon</span>
-                </button>
+                {f.status.lobby ? (
+                  <button type="button" className="fp-act fp-act--accept"
+                    title={`Join ${f.username}'s ${MODE_NAMES[f.status.lobby.gameMode] || 'lobby'}`}
+                    onClick={() => requestJoinLobby(f.status.lobby.code)}>
+                    <SwordsIcon className="fp-act-icon" /><span className="fp-act-label">Join</span>
+                  </button>
+                ) : (
+                  <button type="button" className="fp-act"
+                    disabled={f.status.kind === 'offline'}
+                    title={f.status.kind === 'offline' ? `${f.username} is offline` : `Create a lobby and invite ${f.username}`}
+                    onClick={() => requestInviteToNewLobby(f)}>
+                    <SwordsIcon className="fp-act-icon" /><span className="fp-act-label">Invite</span>
+                  </button>
+                )}
                 <span className="fp-menu-wrap">
                   <button type="button" className="fp-more" aria-label={`More for ${f.username}`}
                     aria-expanded={menuFor === f.friendshipId}

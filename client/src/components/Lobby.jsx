@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { SUBJECTS } from './SubjectSelect';
+import { getToken } from '../auth';
+import InviteFriendsModal from './InviteFriendsModal';
 
 const MODE_INFO = {
   battle_royale: {
@@ -49,6 +51,7 @@ export default function Lobby({
 }) {
   const [copied,      setCopied]      = useState(false);
   const [showBotMenu, setShowBotMenu] = useState(false);
+  const [showInvite,  setShowInvite]  = useState(false);
 
   function handleCopy() {
     navigator.clipboard.writeText(lobbyId).then(() => {
@@ -104,6 +107,12 @@ export default function Lobby({
               {copied ? '✓ Copied!' : 'Copy'}
             </button>
           </div>
+          {getToken() && (
+            <button type="button" className="gi-invite-trigger" onClick={() => setShowInvite(true)}>
+              👥 Invite Friends
+            </button>
+          )}
+          {showInvite && <InviteFriendsModal lobbyPlayers={players} onClose={() => setShowInvite(false)} />}
         </div>
 
         {/* Player list */}

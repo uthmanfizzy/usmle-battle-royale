@@ -4163,8 +4163,115 @@ io.use((socket, next) => {
 // Track online users
 const onlineUsers = new Map(); // userId -> socketId
 
+// ── Friend game invites ────────────────────────────────────────────────────────
+// Every signed-in socket sits in a `user_<id>` room, so an invite reaches every
+// tab the friend has open, whichever socket happens to be in onlineUsers.
+
+// How many players a waiting lobby of this mode can hold (Infinity = uncapped).
+function lobbyCapacity(gameMode) {
+  if (gameMode === 'pvp_duel') return PVP_DUEL_MAX_PLAYERS;
+  if (gameMode === 'medjinx') return medjinx.MAX_PLAYERS;
+  if (gameMode === 'scan_master') return scanMaster.MAX_PLAYERS;
+  if (gameMode === 'clue_ladder') return clueLadder.MAX_PLAYERS;
+  if (gameMode === 'system_sprint') return systemSprint.MAX_PLAYERS;
+  return Infinity;
+}
+
+// userId → the lobby one of their sockets is in. Read from the lobbies
+// themselves, so it holds whichever tab is in the room.
+function lobbiesByUser() {
+  const out = new Map();
+  for (const lobby of lobbies.values()) {
+    for (const sid of lobby.players.keys()) {
+      const uid = io.sockets.sockets.get(sid)?.userId;
+      if (uid && (!out.has(uid) || lobby.status !== 'waiting')) out.set(uid, lobby);
+    }
+  }
+  return out;
+}
+
+async function areFriends(a, b) {
+  if (!supabase || !a || !b || a === b) return false;
+  if (!UUID_RE.test(String(a)) || !UUID_RE.test(String(b))) return false;
+  const { data } = await supabase
+    .from('friends')
+    .select('id')
+    .eq('status', 'accepted')
+    .or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`)
+    .limit(1);
+  return Boolean(data?.length);
+}
+
+// Sends `fromUserId`'s lobby invite to `toUserId`. The sender must be in the
+// (still waiting) lobby and be friends with the one they invite.
+const inviteCooldown = new Map(); // `${from}:${to}` → last sent (ms)
+async function sendLobbyInvite(fromUserId, toUserId, lobby) {
+  if (!fromUserId) return { ok: false, error: 'Sign in to invite friends.' };
+  if (!lobby) return { ok: false, error: 'You are not in a lobby.' };
+  if (lobby.status !== 'waiting') return { ok: false, error: 'The match has already started.' };
+  const inLobby = [...lobby.players.keys()].some(sid => io.sockets.sockets.get(sid)?.userId === fromUserId);
+  if (!inLobby) return { ok: false, error: 'You are not in that lobby.' };
+  if (lobby.players.size >= lobbyCapacity(lobby.gameMode)) return { ok: false, error: 'The lobby is full.' };
+  if (!(await areFriends(fromUserId, toUserId))) return { ok: false, error: 'You can only invite friends.' };
+
+  const room = io.sockets.adapter.rooms.get(`user_${toUserId}`);
+  if (!room || room.size === 0) return { ok: false, error: 'That friend is offline.' };
+
+  const key = `${fromUserId}:${toUserId}`;
+  const last = inviteCooldown.get(key) || 0;
+  if (Date.now() - last < 10 * 1000) return { ok: false, error: 'Invite already sent — give them a moment.' };
+  inviteCooldown.set(key, Date.now());
+
+  let fromUsername = null;
+  let fromAvatar = null;
+  try {
+    const { data } = await supabase.from('users').select('username, avatar_url').eq('id', fromUserId).maybeSingle();
+    fromUsername = data?.username || null;
+    fromAvatar = data?.avatar_url || null;
+  } catch { /* fall back to the lobby name below */ }
+  if (!fromUsername) {
+    const sid = [...lobby.players.keys()].find(s => io.sockets.sockets.get(s)?.userId === fromUserId);
+    fromUsername = lobby.players.get(sid)?.username || 'A friend';
+  }
+
+  io.to(`user_${toUserId}`).emit('lobby_invite', {
+    inviteId: `${lobby.id}:${fromUserId}:${Date.now()}`,
+    fromUserId,
+    fromUsername,
+    fromAvatar,
+    lobbyCode: lobby.id,
+    gameMode: lobby.gameMode,
+    players: lobby.players.size,
+    timestamp: new Date().toISOString(),
+  });
+  return { ok: true };
+}
+
 io.on('connection', (socket) => {
   console.log('[+] connected:', socket.id, socket.userId ? `(user ${socket.userId})` : '');
+  if (socket.tokenUserId) socket.join(`user_${socket.tokenUserId}`);
+
+  // Invite a friend to the lobby this socket is in.
+  socket.on('invite_friend', async ({ friendId } = {}, ack) => {
+    const reply = typeof ack === 'function' ? ack : () => {};
+    try {
+      reply(await sendLobbyInvite(socket.tokenUserId, friendId, lobbies.get(socket.lobbyId)));
+    } catch (e) {
+      console.error('[invite_friend]', e.message);
+      reply({ ok: false, error: 'Could not send the invite.' });
+    }
+  });
+
+  // The invited friend turned it down: tell whoever sent it.
+  socket.on('decline_invite', async ({ fromUserId } = {}) => {
+    if (!socket.tokenUserId || !fromUserId || !(await areFriends(socket.tokenUserId, fromUserId).catch(() => false))) return;
+    let username = 'Your friend';
+    try {
+      const { data } = await supabase.from('users').select('username').eq('id', socket.tokenUserId).maybeSingle();
+      if (data?.username) username = data.username;
+    } catch { /* keep the fallback */ }
+    io.to(`user_${fromUserId}`).emit('lobby_invite_declined', { userId: socket.tokenUserId, username });
+  });
 
   // Handle user coming online
   socket.on('user_online', async (claimedId) => {
@@ -4175,6 +4282,7 @@ io.on('connection', (socket) => {
     if (!userId || (claimedId && claimedId !== userId)) return;
     onlineUsers.set(userId, socket.id);
     socket.userId = userId;
+    socket.join(`user_${userId}`);
 
     // Update last_seen and is_online in database
     if (supabase) {
@@ -10532,9 +10640,17 @@ app.post('/api/users/online-status', async (req, res) => {
       for (const sid of lobby.players.keys()) inMatchBySocket.set(sid, lobby.gameMode);
     }
 
+    // A friend sitting in a lobby that is still waiting (and has room) can be
+    // joined straight from the Friends page. Only friends see the code.
+    const lobbyByUser = friendSet.size ? lobbiesByUser() : new Map();
+
     const statusMap = {};
     const now = Date.now();
     data?.forEach(u => {
+      const fl = friendSet.has(u.id) ? lobbyByUser.get(u.id) : null;
+      const joinableLobby = fl && fl.status === 'waiting' && fl.players.size < lobbyCapacity(fl.gameMode)
+        ? { code: fl.id, gameMode: fl.gameMode, players: fl.players.size }
+        : null;
       const socketId = onlineUsers.get(u.id);
       const beat = studyPresence.get(u.id);
       const beating = Boolean(beat && now - beat.beat < PRESENCE_TTL_MS);
@@ -10552,6 +10668,7 @@ app.post('/api/users/online-status', async (req, res) => {
         inMatch: Boolean(socketId && inMatchBySocket.has(socketId)),
         gameMode: socketId ? inMatchBySocket.get(socketId) || null : null,
         studying,
+        lobby: joinableLobby,
       };
     });
 
@@ -11515,31 +11632,15 @@ app.delete('/api/friends/:friendshipId', requireAuth, async (req, res) => {
 
 app.post('/api/lobby/invite', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
   try {
-    // Sender is the token owner. This route was unauthenticated and inserted a
-    // row into the public ANNOUNCEMENTS table on every call — anyone could post
-    // to every player's news feed and notifications.
-    const fromUserId = req.userId;
-    const { fromUsername, toUserId, lobbyCode, gameMode } = req.body || {};
-
-    // Store invite notification in announcements or a new invites concept
-    // For now emit via socket if available
-    const io = req.app.get('io') || global.io;
-    if (io) {
-      io.to(`user_${toUserId}`).emit('lobby_invite', {
-        fromUserId,
-        fromUsername,
-        lobbyCode,
-        gameMode,
-        timestamp: new Date().toISOString()
-      });
-    }
-
-    // (No database write: announcements are admin-authored content only.)
- // don't fail if table structure differs
-
-    res.json({ success: true });
+    // Sender is the token owner; the invite goes out only if they are in that
+    // (waiting) lobby and the one invited is their friend. Sockets use the
+    // 'invite_friend' event; this is the same thing over HTTP.
+    const { toUserId, lobbyCode } = req.body || {};
+    const lobby = lobbies.get(String(lobbyCode || '').toUpperCase().trim());
+    const result = await sendLobbyInvite(req.userId, toUserId, lobby);
+    res.status(result.ok ? 200 : 400).json({ success: result.ok, error: result.error });
   } catch(e) {
-    res.status(500).json({ success: false, error: e.message });
+    res.status(500).json({ success: false, error: 'Could not send the invite.' });
   }
 });
 
