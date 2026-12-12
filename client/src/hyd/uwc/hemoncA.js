@@ -1,5 +1,5 @@
 /**
- * UW Concise · Hematology & Oncology, batch A. Format: see ./nephro.js.
+ * MW Concise · Hematology & Oncology, batch A. Format: see ./nephro.js.
  */
 export default [
   {
@@ -833,38 +833,6 @@ export default [
     more: [
       { t: 'Why the IgH gene matters', b: 'The **IgH** gene on chr 14 is read constantly in B cells → any gene moved beside it (BCL2, MYC, cyclin D1) is **overexpressed**.' },
       { t: 'Slow but relentless', b: 'BCL2 blocks **BAX/BAK** → no apoptosis → cells **accumulate** without fast division → indolent course.' },
-    ],
-  },
-  {
-    id: 'uwc_ho028', src: 'HO-028', chapter: 'uwc-ho-leuk', tag: 'APL with DIC',
-    ask: 'Chromosomal abnormality?',
-    s: 'A 42-year-old man has fever and sore throat. Temp 38.3 C. **Bruises on his trunk** and **blood oozing from IV sites**. Marrow: mostly **immature myeloid cells with many needle-shaped azurophilic granules**.',
-    w: {
-      'Bruises on his trunk': 'Bruising reflects low platelets and consumed clotting factors.',
-      'blood oozing from IV sites': 'Oozing from puncture sites is a red flag for DIC.',
-      'immature myeloid cells with many needle-shaped azurophilic granules': 'Many Auer rods in promyelocytes mean APL.',
-    },
-    labs: [
-      ['Fibrinogen', 110, null, 'Low fibrinogen shows it is being consumed in DIC.', '150-400'],
-    ],
-    a: 't(15;17)',
-    wrong: {
-      't(9;22)': 't(9;22) is CML.',
-      't(8;14)': 't(8;14) is Burkitt lymphoma.',
-      't(14;18)': 't(14;18) is follicular lymphoma.',
-      't(11;14)': 't(11;14) is mantle cell lymphoma.',
-    },
-    ow: {
-      A: 't(8;14) is Burkitt lymphoma.',
-      B: 't(9;22) is the Philadelphia chromosome of CML.',
-      C: 't(11;14) is mantle cell lymphoma.',
-      D: 't(14;18) is follicular lymphoma.',
-    },
-    x: 'Promyelocytes full of Auer rods plus oozing and a low fibrinogen mean APL with DIC. The granules release tissue factor, which sets off clotting everywhere and uses up factors and fibrinogen. APL is t(15;17), and ATRA is started at once.',
-    hy: ['APL: t(15;17), PML-RARA.', 'APL DIC trigger: tissue factor from promyelocyte granules.', 'APL treatment: ATRA right away, before cytogenetics return.', 'DIC labs: low fibrinogen and platelets, long PT and PTT, high D-dimer.'],
-    more: [
-      { t: 'How APL causes DIC', b: 'Promyelocyte granules release **tissue factor** → clotting **everywhere** → factors and **fibrinogen consumed** → bleeding and oozing.' },
-      { t: 'Why treat at once', b: 'Fatal **hemorrhage** risk is high → start **ATRA** before the **t(15;17)** result returns.' },
     ],
   },
   {

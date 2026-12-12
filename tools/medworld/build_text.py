@@ -198,7 +198,7 @@ for q in items:
         k = f'{qid}-e{len(eimgs) + 1}'; images[k] = u; eimgs.append({'image': k, 'pos': e['pos']})
     it = {'question_id': qid, 'question': '\n'.join(stem), 'choices': choices, 'correct': correct,
           'category': CATEGORY, 'difficulty': 'hard' if pct is not None and pct < 45 else 'easy',
-          'explanation': '\n'.join(choice_head(fix(l)) for l in expl), 'game_modes': ['uworld_adventure']}
+          'explanation': '\n'.join(choice_head(fix(l)) for l in expl), 'game_modes': ['medworld']}
     if skeys: it['image'] = skeys[0]
     if len(skeys) > 1: it['stem_images'] = skeys
     if eimgs: it['explanation_images'] = eimgs
@@ -206,6 +206,6 @@ for q in items:
 
 os.makedirs(f'{ROOT}/out', exist_ok=True)
 path = f'{ROOT}/out/medworld-{CODE.lower()}-pack.json'
-json.dump({'format': 'question-bank-pack', 'tag': 'uworld_adventure', 'name': f'Medworld — {NAME}', 'images': images, 'items': out},
+json.dump({'format': 'question-bank-pack', 'tag': 'medworld', 'name': f'Medworld — {NAME}', 'images': images, 'items': out},
           open(path, 'w'), ensure_ascii=False)
 print(f'{len(out)} questions, {len(images)} images, skipped {skipped}, {os.path.getsize(path) / 1e6:.1f} MB -> {path}')

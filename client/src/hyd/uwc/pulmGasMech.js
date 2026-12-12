@@ -1,7 +1,7 @@
 /**
- * UW Concise · Pulmonology — gas exchange, acid-base and altitude; lung
+ * MW Concise · Pulmonology — gas exchange, acid-base and altitude; lung
  * mechanics and structure; and ARDS, sleep and shock. Original short cases
- * on the concepts of the UW pulmonology questions (src = PL id). Format:
+ * on the concepts of the MW pulmonology questions (src = PL id). Format:
  * see ./nephro.js. All wording is original.
  */
 export default [

@@ -29,7 +29,10 @@ export const EXAMS = [
 ];
 const EXAM_TAG = { S1: 'Step 1', S2: 'Step 2 CK', B: 'Both exams' };
 const LETTERS = ['A', 'B', 'C', 'D'];
-const FALLBACK_CATALOG = { systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 };
+const FALLBACK_CATALOG = { systems: [{ id: 'psychiatry', name: 'Psychiatry', icon: '🧠', counts: {} }], imageSystems: [], counts: [10, 20, 30, 50], seconds: 20, explainSeconds: 10 };
+
+/** The systems for a mode: image mode has its own (figure questions only). */
+export const sprintSystems = (catalog, images) => (images ? catalog?.imageSystems || [] : catalog?.systems || FALLBACK_CATALOG.systems);
 
 export function useSprintCatalog() {
   const [catalog, setCatalog] = useState(null);
@@ -133,18 +136,21 @@ export function PsyMusicVolume({ compact = false }) {
 /** The lobby's settings: system, exam focus, length, skip. Host edits; others read. */
 // How many questions the match will have (the pool may be smaller than the length).
 function pool0(catalog, o) {
-  const sys = catalog?.systems?.find(s => s.id === o.system);
+  const sys = sprintSystems(catalog, o.images).find(s => s.id === o.system);
   const n = sys?.counts?.[o.exam];
   return n != null ? n : o.count;
 }
 
 export function SystemSprintLobby({ isHost, options, onChange, username }) {
   const catalog = useSprintCatalog();
-  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, ...(options || {}) };
+  const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, images: false, ...(options || {}) };
   const cyberN = o.cyber ? Math.max(1, Math.round(Math.min(o.count, pool0(catalog, o)) / 3)) : 0;
   const set = (patch) => onChange?.({ ...o, ...patch });
-  const systems = catalog?.systems || FALLBACK_CATALOG.systems;
+  const imageSystems = catalog?.imageSystems || [];
+  const systems = sprintSystems(catalog, o.images);
   const sys = systems.find(s => s.id === o.system) || systems[0];
+  // Switching mode swaps the system list, so pick that mode's first system.
+  const setMode = (images) => set({ images, system: images ? (imageSystems[0]?.id || o.system) : 'psychiatry', exam: images ? 'all' : o.exam });
   const counts = catalog?.counts || [10, 20, 30, 50];
   const exam = EXAMS.find(e => e.id === o.exam) || EXAMS[3];
   const pool = sys?.counts?.[o.exam];
@@ -152,16 +158,27 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
     <div className="lobby-duel-section ssp-lobby">
       <p className="lobby-duel-title">{isHost ? `${MODE_NAME} settings` : 'The host has set'}</p>
       <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Mode</span>
+        {isHost ? (
+          <div className="lobby-duel-choice">
+            {[[false, '📝 Questions'], [true, '🖼 Image only']].map(([v, label]) => (
+              <button key={label} type="button" className={`lobby-duel-chip${o.images === v ? ' is-on' : ''}`} aria-pressed={o.images === v}
+                disabled={v && !imageSystems.length} onClick={() => setMode(v)}>{label}</button>
+            ))}
+          </div>
+        ) : <span className="lobby-duel-value">{o.images ? '🖼 Image only' : '📝 Questions'}</span>}
+      </div>
+      <div className="lobby-duel-row">
         <span className="lobby-duel-label">System</span>
         {isHost ? (
           <div className="lobby-duel-choice">
             {systems.map(s => (
-              <button key={s.id} type="button" className={`lobby-duel-chip${o.system === s.id ? ' is-on' : ''}`} aria-pressed={o.system === s.id} onClick={() => set({ system: s.id })}>{s.icon} {s.name}</button>
+              <button key={s.id} type="button" className={`lobby-duel-chip${o.system === s.id ? ' is-on' : ''}`} aria-pressed={o.system === s.id} onClick={() => set({ system: s.id })}>{s.icon} {s.name}{o.images ? ` · ${s.count}` : ''}</button>
             ))}
           </div>
         ) : <span className="lobby-duel-value">{sys ? `${sys.icon} ${sys.name}` : 'Psychiatry'}</span>}
       </div>
-      <div className="lobby-duel-row">
+      {!o.images && <div className="lobby-duel-row">
         <span className="lobby-duel-label">Exam</span>
         {isHost ? (
           <div className="lobby-duel-choice">
@@ -172,7 +189,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
             ))}
           </div>
         ) : <span className="lobby-duel-value">{exam.label}</span>}
-      </div>
+      </div>}
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Questions</span>
         {isHost ? (
@@ -208,7 +225,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username }) {
         <PsyMusicVolume />
       </div>
       <p className="lobby-duel-note">
-        {exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
+        {o.images ? `Image only: every question shows a First Aid figure to read${sys && !sys.count ? '. No pictures have been imported for this system yet, so it cannot start' : ''}` : exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
         {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most correct answers wins.
         {o.skipSeen !== 'off' ? ' Questions anyone in the room has already done in that period are left out, so the match may be shorter.' : ''}
         {o.cyber ? ` Cyberpsychosis: the last ${cyberN} question${cyberN === 1 ? '' : 's'} switch to a faster, harder round: two choices (the answer and its strongest differential), ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
@@ -344,6 +361,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const [streak, setStreak] = useState(0);
   const [popup, setPopup] = useState(null);         // { text, key }
   const [peek, setPeek] = useState(null);           // option index shown in the "why" panel
+  const [zoom, setZoom] = useState(null);           // image mode: the figure shown full screen
   const [cyberIntro, setCyberIntro] = useState(null); // ss_cyber payload: the breach is playing
   const lastTick = useRef(null);
   const timeUpFor = useRef(null);
@@ -356,6 +374,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       setMine(null);
       setVoted(false);
       setPeek(null);
+      setZoom(null);
       // Counts as done for "skip questions done today / since a date".
       if (q.id) markSeen(username, q.id);
       sprintSfx.question();
@@ -548,6 +567,12 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
       </header>
 
       {phase === 'intro' && <FightCountdown />}
+      {zoom && phase !== 'done' && (
+        <button type="button" className="ssp-zoom" onClick={() => setZoom(null)} aria-label="Close the enlarged figure">
+          <img src={zoom} alt="Enlarged figure" draggable={false} />
+          <span className="ssp-zoom-close">✕ Close</span>
+        </button>
+      )}
       {cyberIntro && phase !== 'done' && (
         <CyberBreach key={cyberIntro.key} msLeft={cyberIntro.msLeft} count={cyberIntro.count} onDone={() => setCyberIntro(null)} />
       )}
@@ -577,8 +602,15 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               <div className="ssp-chips">
                 {isCyber && <span className="ssp-chip ssp-chip--cyber">☠ Cyberpsychosis · 2× points</span>}
                 <span className="ssp-chip">{question.topic}</span>
-                <span className={`ssp-chip ssp-chip--exam ssp-chip--${question.exam}`}>{EXAM_TAG[question.exam] || question.exam}</span>
+                {!question.image && <span className={`ssp-chip ssp-chip--exam ssp-chip--${question.exam}`}>{EXAM_TAG[question.exam] || question.exam}</span>}
               </div>
+              {question.image && (
+                <Figure
+                  src={phase === 'explain' ? (reveal.revealImage || reveal.image || question.image) : question.image}
+                  labelled={phase === 'explain' && Boolean(reveal.revealImage)}
+                  onZoom={setZoom}
+                />
+              )}
               <h2 className="ssp-q">{question.question}</h2>
               <div className="ssp-options" role="group" aria-label="Answers">
                 {question.options.map((opt, i) => {
@@ -705,6 +737,23 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   );
 }
 
+/**
+ * Image mode's figure. Tap to see it full screen. During the explanation a
+ * figure whose labels were blurred shows its unblurred copy instead.
+ */
+function Figure({ src, labelled, onZoom }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [src]);
+  return (
+    <button type="button" className="ssp-fig" onClick={() => onZoom(src)} aria-label="Enlarge the figure">
+      {failed
+        ? <span className="ssp-fig-missing">The picture did not load.</span>
+        : <img key={src} src={src} alt="Figure for this question" draggable={false} onError={() => setFailed(true)} />}
+      <span className="ssp-fig-hint">{labelled ? 'Labels shown · tap to enlarge' : 'Tap to enlarge'}</span>
+    </button>
+  );
+}
+
 /** One question in the results review: tap any option to see why it is wrong. */
 function ReviewItem({ h, myId, open, onToggle }) {
   const pick = h.picks ? h.picks[myId] : undefined;
@@ -720,6 +769,7 @@ function ReviewItem({ h, myId, open, onToggle }) {
       </button>
       {open && (
         <div className="ssp-rv-body">
+          {(h.revealImage || h.image) && <img className="ssp-rv-fig" src={h.revealImage || h.image} alt="The question's figure" loading="lazy" />}
           <div className="ssp-rv-opts">
             {options.map((o, i) => {
               const isRight = i === h.correctIndex;

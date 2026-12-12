@@ -15,6 +15,14 @@
  *   wire-format change across all game-mode clients.
  */
 
+// Medworld was once tagged "uworld_adventure" (and its Buzz Fun bank "uworld").
+// Question packs saved before the rename, and browser tabs still running the old
+// page, can still send the old ids, so every bank id that comes in goes through
+// currentModeId. Safe to delete once no old packs are left to import.
+const RENAMED_MODE_IDS = { uworld_adventure: 'medworld', uworld: 'medworld' };
+const currentModeId = (m) => (typeof m === 'string' && RENAMED_MODE_IDS[m]) || m;
+const currentGameModes = (list) => (Array.isArray(list) ? [...new Set(list.map(currentModeId))] : list);
+
 /**
  * Explanation pictures — one list, however many images.
  *
@@ -192,7 +200,7 @@ function fromDb(row) {
     // Omitted rather than sent as [] when there are none, so the overwhelming
     // majority of questions carry no extra bytes for this.
     option_images: normalizeOptionImages(row).length ? normalizeOptionImages(row) : undefined,
-    game_modes: row.game_modes || ['battle_royale', 'speed_race', 'trivia_pursuit'],
+    game_modes: currentGameModes(row.game_modes) || ['battle_royale', 'speed_race', 'trivia_pursuit'],
     image_url: row.image_url || undefined,
     // A sound the question is about — a murmur, a breath sound.
     stem_audio_url: row.stem_audio_url || undefined,
@@ -231,7 +239,7 @@ function toDb(question) {
     ...explanationImagesToDb(mergeExplanationImages(question, question)),
     category: question.subject,
     difficulty: question.difficulty || 'easy',
-    game_modes: question.game_modes || ['battle_royale', 'speed_race', 'trivia_pursuit'],
+    game_modes: currentGameModes(question.game_modes) || ['battle_royale', 'speed_race', 'trivia_pursuit'],
     image_url: question.image_url || null,
     tower_floor: question.tower_floor || null,
     topic_id: question.topic_id || null,
@@ -336,7 +344,7 @@ function normalizeImport(raw, { defaultCategory, defaultDifficulty } = {}) {
   }
 
   const game_modes = Array.isArray(raw.game_modes) && raw.game_modes.length > 0
-    ? raw.game_modes
+    ? currentGameModes(raw.game_modes)
     : ['battle_royale', 'speed_race', 'trivia_pursuit'];
 
   return {
@@ -486,4 +494,5 @@ module.exports = {
   explanationImagesToDb, mergeExplanationImages,
   MAX_OPTION_IMAGES, normalizeOptionImages, optionImagesToDb,
   MAX_STEM_IMAGES, normalizeStemImages, stemImagesToDb, mergeStemImages,
-  fromDb, toDb, toPublicQuestion, answerResultPayload, normalizeImport, shuffleQuestionOptions, withShuffledOptions };
+  fromDb, toDb, toPublicQuestion, answerResultPayload, normalizeImport, shuffleQuestionOptions, withShuffledOptions,
+  RENAMED_MODE_IDS, currentModeId, currentGameModes };

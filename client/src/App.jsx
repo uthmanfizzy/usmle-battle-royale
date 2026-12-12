@@ -229,14 +229,16 @@ export default function App() {
     const toOnline  = params.get('play') === 'online' || Boolean(joinCode) || Boolean(inviteId);
     const autoPlay  = params.get('play') === '1' || toOnline;
     const autoTraining = params.get('training') === '1';
-    // ?story=uw lands on the UWorld Adventure chooser inside Story Mode (the
-    // back pill of UW Original).
+    // ?story=uw lands on the Medworld chooser inside Story Mode (the
+    // back pill of MW Original).
     // ?story=fa does the same for First Aid Journey (the back link of its modes).
     // 'mw' is Medworld; 'uw' (its old name) still works for old links.
     const toMedworld = params.get('story') === 'mw' || params.get('story') === 'uw';
-    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa';
+    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa' || params.get('story') === 'medrx';
     if (toMedworld) setStoryInitialSub('uw');
     if (params.get('story') === 'fa') setStoryInitialSub('fa');
+    // ?story=medrx: the MedRx chooser (Qbank / Rapid), the back link of both.
+    if (params.get('story') === 'medrx') setStoryInitialSub('medrx');
 
     if (authError) {
       window.history.replaceState({}, '', '/');
@@ -267,7 +269,7 @@ export default function App() {
     }
 
     if (autoStory) {
-      // Arrived from the /uworld-adventure "Back to Story Mode" pill → land on
+      // Arrived from the /medworld "Back to Story Mode" pill → land on
       // the story menu itself. Same shape as the play/training bridges above;
       // Story Mode is a phase, not a route, so it needs one of these to be
       // linkable from a real page.
@@ -1293,7 +1295,7 @@ export default function App() {
           onAnKing={() => { setPlayInitialMode('anking'); setPhase('play_page'); }}
           // A real route, not a phase — same navigation style as the /dashboard
           // links above.
-          onUWorld={() => { window.location.href = '/medworld'; }}
+          onMedworld={() => { window.location.href = '/medworld'; }}
           onSaudiMLE={() => { window.location.href = '/saudi-mle'; }}
           onMehlman={() => { window.location.href = '/mehlman'; }}
           onMinigames={() => { window.location.href = '/minigames'; }}

@@ -1,5 +1,5 @@
 /**
- * UW Concise · Immunology: immunodeficiency, and hypersensitivity and allergy.
+ * MW Concise · Immunology: immunodeficiency, and hypersensitivity and allergy.
  * Each case is a shorter version of its MW Original question (src = IM id),
  * same facts. Format and rules: see ./immuno.js and ./nephro.js.
  */

@@ -42,19 +42,6 @@ export default {
       'γ4': ['Hb Barts forms only when alpha chains are missing.', 'Alpha thalassemia, especially hydrops fetalis with no alpha genes.'],
     },
   },
-  uwc_ho072: {
-    hy: [
-      'Alcohol is a leading cause of folate deficiency: poor intake, malabsorption and poor storage.',
-      'Folate stores last only months, so deficiency develops quickly.',
-      'Without tetrahydrofolate, thymidine synthesis fails, giving megaloblasts and hypersegmented neutrophils.',
-      'No neurologic signs and normal methylmalonic acid favor folate over B12.',
-    ],
-    n: {
-      'Vitamin B12 deficiency': ['B12 deficiency takes years and usually brings neurologic signs.', 'Vegan, pernicious anemia or post-gastrectomy patient with neuropathy and high MMA.'],
-      'Chronic blood loss': ['Blood loss gives microcytic iron deficiency.', 'Microcytic anemia with low ferritin from GI bleeding.'],
-      'Myelodysplasia': ['MDS gives hyposegmented, not hypersegmented, neutrophils.', 'Older adult with cytopenias and dysplasia, often after chemotherapy.'],
-    },
-  },
   uwc_ho073: {
     hy: [
       'Hereditary spherocytosis: Coombs-negative hemolysis with spherocytes and high osmotic fragility.',
@@ -276,19 +263,6 @@ export default {
       'Argatroban': ['Argatroban inhibits thrombin directly.', 'Heparin-induced thrombocytopenia.'],
     },
   },
-  uwc_ho090: {
-    hy: [
-      'Follicular lymphoma: painless nodes that wax and wane over months to years.',
-      'It comes from germinal center B cells, with t(14;18) and BCL2 overexpression.',
-      'It is indolent but hard to cure, and can transform to DLBCL.',
-      'An infection before the node is a coincidence, not the cause.',
-    ],
-    n: {
-      'Diffuse large B-cell lymphoma': ['DLBCL grows steadily and fast; it does not wax and wane.', 'Rapid growth of a node over weeks in an older adult.'],
-      'Burkitt lymphoma': ['Burkitt grows in days.', 'Child with a jaw or abdominal mass.'],
-      'Reactive lymphadenitis': ['Reactive nodes shrink within weeks, not persist a year.', 'A node that resolves after the infection.'],
-    },
-  },
   uwc_ho091: {
     hy: [
       'Protamine sulfate is positively charged and binds negatively charged heparin.',
@@ -352,19 +326,6 @@ export default {
       'Beta globin': ['Beta chains are what he cannot make.', 'Normal adult hemoglobin.'],
       'Delta globin': ['Delta chains make up only about 2% of adult hemoglobin (HbA2).', 'Raised HbA2 in beta thalassemia trait.'],
       'Zeta globin': ['Zeta chains are made only in the early embryo.', 'Embryonic hemoglobins of the first trimester.'],
-    },
-  },
-  uwc_ho096: {
-    hy: [
-      'X-linked agammaglobulinemia: BTK mutation blocks pre-B cell maturation.',
-      'No B cells means no follicles or germinal centers, and tiny tonsils.',
-      'All antibody classes are low; T cells are normal.',
-      'Infections start after 6 months, when maternal IgG fades; give IVIG.',
-    ],
-    n: {
-      'Paracortex': ['The paracortex is the T-cell zone, intact here.', 'DiGeorge or SCID, with absent T cells.'],
-      'Medullary sinuses': ['Sinuses carry lymph and are not B-cell dependent.', 'Lymph drainage within the node.'],
-      'Trabeculae': ['Trabeculae are connective tissue framework.', 'Node structure, unaffected by immune disease.'],
     },
   },
   uwc_ho097: {
@@ -640,58 +601,6 @@ export default {
       'Severe anemia': ['Anemia raises 2,3-BPG, shifting right.', 'Right shift to improve tissue oxygen delivery.'],
     },
   },
-  uwc_ho118: {
-    hy: [
-      't(15;17) fuses PML with RARA, the retinoic acid receptor alpha.',
-      'The fusion protein blocks transcription of genes needed for maturation.',
-      'Promyelocytes accumulate and release procoagulants, causing DIC.',
-      'ATRA and arsenic trioxide degrade PML-RARA and drive maturation.',
-    ],
-    n: {
-      'EGF receptor': ['EGFR mutations drive lung adenocarcinoma, not APL.', 'Nonsmoker with lung adenocarcinoma treated with erlotinib.'],
-      'GTP-binding protein': ['RAS is a GTP-binding oncogene.', 'KRAS-mutant pancreatic or colon cancer.'],
-      'PDGF receptor': ['PDGFR mutations occur in GIST and some MPNs.', 'GIST without KIT mutation, or eosinophilic MPN.'],
-    },
-  },
-  uwc_ho119: {
-    hy: [
-      'APL (AML M3) is the subtype that matures with ATRA.',
-      'ATRA overcomes the PML-RARA repression and induces differentiation.',
-      'Arsenic trioxide also degrades PML-RARA.',
-      'APL now has a cure rate above 90%.',
-    ],
-    n: {
-      'Acute lymphocytic leukemia': ['ALL blasts do not respond to ATRA.', 'Child with TdT-positive blasts.'],
-      'Chronic lymphocytic leukemia': ['CLL cells are already mature B cells.', 'Older adult with smudge cells.'],
-      'Chronic myeloid leukemia': ['CML is treated with tyrosine kinase inhibitors.', 'BCR-ABL positive leukemia.'],
-    },
-  },
-  uwc_ho120: {
-    hy: [
-      'Promyelocytes with many Auer rods (faggot cells) are typical of APL.',
-      'APL presents with bleeding from DIC and marrow failure.',
-      't(15;17) fuses PML and RARA.',
-      'Start ATRA as soon as APL is suspected.',
-    ],
-    n: {
-      't(8;14)': ['t(8;14) is Burkitt lymphoma.', 'Rapid jaw or abdominal mass with a starry-sky pattern.'],
-      't(9;22)': ['t(9;22) is CML or Ph+ ALL.', 'CML with basophilia.'],
-      't(11;14)': ['t(11;14) is mantle cell lymphoma.', 'Older man with a CD5+ cyclin D1+ B-cell lymphoma.'],
-    },
-  },
-  uwc_ho121: {
-    hy: [
-      'Auer rods are fused azurophilic granules.',
-      'They stain with myeloperoxidase, confirming myeloid lineage.',
-      'They are found in AML, not ALL.',
-      'They are most abundant in APL.',
-    ],
-    n: {
-      'Major basic protein': ['That is in eosinophil granules.', 'Eosinophils in helminth infection.'],
-      'Platelet-derived growth factor': ['PDGF is in platelet alpha granules.', 'Platelet granule contents or myelofibrosis.'],
-      'TRAP': ['TRAP stains hairy cells, not Auer rods.', 'Hairy cell leukemia with a dry tap and massive spleen.'],
-    },
-  },
   uwc_ho122: {
     hy: [
       'Cooperative binding between four subunits gives hemoglobin a sigmoid curve.',
@@ -703,19 +612,6 @@ export default {
       'Sigmoid, high affinity': ['A sigmoid curve needs cooperativity, which one subunit lacks.', 'A high-affinity tetrameric hemoglobin variant.'],
       'Sigmoid, normal affinity': ['That describes normal HbA.', 'Normal adult hemoglobin.'],
       'Sigmoid, low affinity': ['That describes a right-shifted HbA.', 'Hemoglobin in acidosis or high 2,3-BPG.'],
-    },
-  },
-  uwc_ho123: {
-    hy: [
-      'B-ALL is the most common cancer of childhood.',
-      'Blasts are TdT+, CD10+, CD19+ and MPO negative.',
-      'It presents with marrow failure, bone pain, nodes and hepatosplenomegaly.',
-      'CNS and testes are sanctuary sites; prognosis is good in children.',
-    ],
-    n: {
-      'Acute promyelocytic leukemia': ['APL blasts are MPO positive and TdT negative.', 'Adult with DIC and promyelocytes full of Auer rods.'],
-      'Disseminated Burkitt lymphoma': ['Burkitt cells are mature B cells, TdT negative.', 'Starry-sky lymphoma with t(8;14).'],
-      'Mature T-cell leukemia': ['Mature T cells are TdT negative and CD19 negative.', 'Adult T-cell leukemia from HTLV-1.'],
     },
   },
   uwc_ho124: {
@@ -809,32 +705,6 @@ export default {
       'COHb 40%, PaO2 95, MetHb 25%': ['MetHb should be normal in CO poisoning.', 'Combined CO and nitrite exposure.'],
     },
   },
-  uwc_ho131: {
-    hy: [
-      'CML shows high WBC with all stages of myeloid cells.',
-      'Low LAP score, basophilia and eosinophilia support CML.',
-      'Confirm with BCR-ABL (t(9;22)).',
-      'Treat with imatinib or other tyrosine kinase inhibitors.',
-    ],
-    n: {
-      'Acute myelogenous leukemia': ['AML has 20% or more blasts.', 'Blasts with Auer rods.'],
-      'Chronic lymphocytic leukemia': ['CLL expands lymphocytes, not myelocytes.', 'Lymphocytosis with smudge cells.'],
-      'Fungal superinfection': ['Infection causes a leukemoid reaction with a high LAP.', 'Leukemoid reaction with toxic granulation.'],
-    },
-  },
-  uwc_ho132: {
-    hy: [
-      'Auer rods prove myeloid blasts: AML.',
-      'AML is mainly a disease of older adults.',
-      'It presents with fatigue, bleeding and infection.',
-      'Nodes and organomegaly are less common than in ALL.',
-    ],
-    n: {
-      'Acute lymphoblastic leukemia': ['ALL blasts never have Auer rods.', 'Child with TdT-positive blasts.'],
-      'Chronic lymphocytic leukemia': ['CLL cells are mature, without blasts.', 'Older adult with lymphocytosis.'],
-      'Chronic myeloid leukemia': ['CML has mainly maturing cells.', 'High WBC with basophilia and BCR-ABL.'],
-    },
-  },
   uwc_ho133: {
     hy: [
       'Relative erythrocytosis: plasma volume falls, red cell mass normal.',
@@ -859,32 +729,6 @@ export default {
       'Impaired globin chain synthesis': ['That is thalassemia, with microcytosis.', 'Microcytic anemia with target cells.'],
       'Impaired pyruvate decarboxylation': ['That is thiamine deficiency, not anemia.', 'Wernicke encephalopathy or beriberi.'],
       'Reduced transamination': ['That is vitamin B6 function.', 'Sideroblastic anemia or neuropathy.'],
-    },
-  },
-  uwc_ho135: {
-    hy: [
-      'Reed-Sternberg cells mean classic Hodgkin lymphoma.',
-      'They are CD15+ CD30+, derived from B cells.',
-      'B symptoms (fever, night sweats, weight loss) worsen the prognosis.',
-      'Hodgkin spreads to adjacent nodes in order.',
-    ],
-    n: {
-      'Burkitt lymphoma': ['Burkitt shows starry-sky sheets of B cells.', 'Child with a jaw or abdominal mass.'],
-      'Follicular lymphoma': ['Follicular shows packed follicles.', 'Indolent waxing nodes.'],
-      'Diffuse large B-cell lymphoma': ['DLBCL shows sheets of large B cells.', 'Rapid node enlargement in an older adult.'],
-    },
-  },
-  uwc_ho136: {
-    hy: [
-      'Uniform back-to-back follicles without polarity mean follicular lymphoma.',
-      'About 85% carry t(14;18), overexpressing BCL2.',
-      'BCL2 is a mitochondrial anti-apoptotic protein.',
-      'Follicular lymphoma can transform to DLBCL.',
-    ],
-    n: {
-      'BCR-ABL1 fusion': ['That is CML.', 'Chronic myeloid leukemia.'],
-      'HER2 overexpression': ['HER2 is a breast and gastric cancer marker.', 'HER2-positive breast cancer.'],
-      'MYC overexpression': ['MYC is Burkitt lymphoma.', 'Starry-sky lymphoma.'],
     },
   },
 };

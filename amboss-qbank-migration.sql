@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS amboss_qbank_answers (
 );
 
 -- Recall rating (added after the first release; safe on an existing table):
--- the same six self-assessments as UWorld Adventure and the Journey.
+-- the same six self-assessments as Medworld and the Journey.
 ALTER TABLE amboss_qbank_answers ADD COLUMN IF NOT EXISTS rating TEXT;
 DO $$
 BEGIN

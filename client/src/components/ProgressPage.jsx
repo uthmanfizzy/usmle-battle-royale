@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { getToken, fetchMe, getCachedUser, setCachedUser, authFetch } from '../auth';
+import { getToken, fetchMe, getCachedUser, setCachedUser, authFetch, authHeaders } from '../auth';
 import UsernameChangeModal from './UsernameChangeModal';
-import { formatStudyTime } from './ProfileModal';
+import { formatStudyTime, LOCK } from './ProfileModal';
 import { evaluateAchievements, LEVEL_MILESTONES } from '../utils/achievements';
 import { getMasteryColor } from '../utils/masteryColors';
 import StudyCalendar from './StudyCalendar';
@@ -156,7 +156,7 @@ export default function ProgressPage() {
     Promise.all([
       fetch(`${SERVER_URL}/api/users/${viewedId}/mastery`)
         .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); }),
-      fetch(`${SERVER_URL}/api/users/${viewedId}/study-stats`)
+      fetch(`${SERVER_URL}/api/users/${viewedId}/study-stats`, { headers: authHeaders() })
         .then(r => (r.ok ? r.json() : null))
         .catch(() => null),
       fetch(`${SERVER_URL}/api/users/${viewedId}/game-stats`)
@@ -318,15 +318,15 @@ export default function ProgressPage() {
             <span className="pp-stat-key">Total</span>
           </div>
           <div className="pp-stat">
-            <span className="pp-stat-value">{formatStudyTime(study?.today_seconds)}</span>
+            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(study?.today_seconds)}</span>
             <span className="pp-stat-key">Today</span>
           </div>
           <div className="pp-stat">
-            <span className="pp-stat-value">{formatStudyTime(study?.week_seconds)}</span>
+            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(study?.week_seconds)}</span>
             <span className="pp-stat-key">This Week</span>
           </div>
           <div className="pp-stat">
-            <span className="pp-stat-value">🔥 {study?.streak_days || 0}d</span>
+            <span className="pp-stat-value">{study?.hidden ? LOCK : `🔥 ${study?.streak_days || 0}d`}</span>
             <span className="pp-stat-key">Streak</span>
           </div>
         </div>
@@ -448,7 +448,7 @@ export default function ProgressPage() {
               <div className="pp-tile-label">TOWER FLOOR</div>
             </div>
             <div className="pp-tile">
-              <div className="pp-tile-value">🔥 {study?.streak_days || 0}d</div>
+              <div className="pp-tile-value">{study?.hidden ? LOCK : `🔥 ${study?.streak_days || 0}d`}</div>
               <div className="pp-tile-label">DAILY STREAK</div>
             </div>
           </div>
@@ -581,7 +581,7 @@ export default function ProgressPage() {
                 <h1 className="cpp-name" title={u.username}><span>{name[0]}</span><span className="cpp-sc">{name.slice(1)}</span></h1>
                 <p className="cpp-streak">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.5c.6 3.6-1 5.4-2.8 7.4-1.2-1-1.7-2.2-1.7-3.6C5.6 7.4 4 10.4 4 13.6 4 18.2 7.6 22 12 22s8-3.6 8-8.2c0-5-3.4-9.3-7.4-12.3zM12 19.4c-1.8 0-3.2-1.4-3.2-3.2 0-1.6 1-2.7 2.1-3.9.5.8 1.2 1.3 2 1.5.3-1.1.2-2.1-.2-3.2 1.7 1.4 2.6 3.4 2.6 5.4 0 1.9-1.5 3.4-3.3 3.4z" /></svg>
-                  <span>{streak} day{streak === 1 ? '' : 's'} study streak</span>
+                  <span>{study?.hidden ? 'Study streak hidden' : `${streak} day${streak === 1 ? '' : 's'} study streak`}</span>
                 </p>
                 <p className="cpp-meta">
                   Level {level} · {(u.xp || 0).toLocaleString()} XP

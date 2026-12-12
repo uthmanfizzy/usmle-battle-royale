@@ -2192,7 +2192,7 @@ export default function JourneyMode({
           <div className="jm-chapter-list">
             <p className="jm-chapters-tagline" {...ek('chapters.tagline')}>{t('chapters.tagline', 'Choose a chapter to begin.')}</p>
             {/* The Metabolic Pathway Navigator used to sit here, above
-                Biochemistry's chapters. It has moved to Story Mode →
+                Biochemistry's chapters. It has moved to Training Grounds →
                 Minigames, where it reads as what it is: its own small game
                 rather than part of this campaign. The route it opens
                 (/pathway-navigator) is unchanged. */}

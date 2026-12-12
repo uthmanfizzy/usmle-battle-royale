@@ -2,6 +2,9 @@ import { useState, useEffect, useMemo, useRef } from 'react';
 import ProfileModal from './ProfileModal';
 import { authFetch, getToken } from '../auth';
 import { GroupGlyph } from './HomeGlyphs';
+import FriendChat from './FriendChat';
+import { useFriendsLive, useUnreadMessages, setLiveShare } from '../liveQuestions';
+import { friendRequestsChanged, FRIEND_REQUESTS_EVENT } from '../friendRequests';
 import './FriendsPage.css';
 import { requestJoinLobby, requestInviteToNewLobby, MODE_NAMES } from '../gameInvites';
 
@@ -71,9 +74,11 @@ function Avatar({ person }) {
  * presence from POST /api/users/online-status (online = has a live socket;
  * in match = that socket is in a started lobby).
  *
- * Chat is shown, per the design, as coming-soon: there is no messaging
- * system. Invite opens the online play page and invites the friend to the
- * lobby you create; Join appears when a friend sits in a lobby with room.
+ * Chat opens FriendChat (direct messages, friends only). The live counter
+ * card turns on sharing "questions today" (liveQuestions.js): opt-in and
+ * reciprocal — you see friends' counts once you share yours.
+ * Invite opens the online play page and invites the friend to the lobby you
+ * create; Join appears when a friend sits in a lobby with room.
  */
 export default function FriendsPage({ user, bannerArt }) {
   const [tab, setTab] = useState('friends');        // 'friends' | 'requests'
@@ -86,6 +91,39 @@ export default function FriendsPage({ user, bannerArt }) {
   const [profile, setProfile] = useState(null);
   const [showAdd, setShowAdd] = useState(false);
   const [toast, setToast] = useState('');
+  const [chatWith, setChatWith] = useState(null);
+  const [savingShare, setSavingShare] = useState(false);
+  const live = useFriendsLive(10000);
+  const unread = useUnreadMessages(15000);
+
+  // Which friends' counts just went up, for a brief highlight.
+  const prevCounts = useRef({});
+  const [bumped, setBumped] = useState({});
+  useEffect(() => {
+    const up = {};
+    for (const [id, v] of Object.entries(live.friends)) {
+      const before = prevCounts.current[id];
+      if (before != null && v.today > before) up[id] = v.today - before;
+      prevCounts.current[id] = v.today;
+    }
+    if (Object.keys(up).length) {
+      setBumped(up);
+      const t = setTimeout(() => setBumped({}), 2500);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [live.friends]);
+
+  const toggleShare = async () => {
+    setSavingShare(true);
+    try {
+      const r = await setLiveShare(!live.share);
+      if (r.available === false) flash('The live counter needs a one-time database setup first.');
+      else flash(r.share ? 'Live counter on — friends who share can see your questions today.' : 'Live counter off.');
+      await live.refresh();
+    } catch { flash('Could not change that setting.'); }
+    setSavingShare(false);
+  };
 
   const flash = (msg) => { setToast(msg); setTimeout(() => setToast(''), 3000); };
 
@@ -110,6 +148,13 @@ export default function FriendsPage({ user, bannerArt }) {
   useEffect(() => {
     if (!user?.id) return;
     Promise.all([loadFriends(), loadRequests()]).finally(() => setLoading(false));
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Accepted / declined from the top bar drop-down or the home panel.
+  useEffect(() => {
+    const r = () => { loadFriends(); loadRequests(); };
+    window.addEventListener(FRIEND_REQUESTS_EVENT, r);
+    return () => window.removeEventListener(FRIEND_REQUESTS_EVENT, r);
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Presence for the current friend list, refreshed while the page is open.
@@ -146,6 +191,9 @@ export default function FriendsPage({ user, bannerArt }) {
   const statusOf = (f) => {
     const p = presence[f.id];
     if (p?.inMatch) return { kind: 'match', label: 'In Match', sub: p.gameMode ? `In ${MODE_LABELS[p.gameMode] || 'a match'}` : null, rank: 0 };
+    if (p?.online && p.idle) {
+      return { kind: 'idle', label: 'Idle', sub: p.studying?.label ? `Left ${p.studying.label} open in the background` : 'Site open in a background tab', rank: 1.5 };
+    }
     if (p?.online && p.studying?.label) {
       const what = [p.studying.label, p.studying.detail].filter(Boolean).join(' · ');
       const mins = Math.floor((Date.now() - new Date(p.studying.since).getTime()) / 60000);
@@ -162,10 +210,22 @@ export default function FriendsPage({ user, bannerArt }) {
     .filter(f => !q || (f.username || '').toLowerCase().includes(q))
     .map(f => ({ ...f, status: statusOf(f) }))
     .sort((a, b) => a.status.rank - b.status.rank
+      || (live.friends[b.id]?.today || 0) - (live.friends[a.id]?.today || 0)
       || (b.status.seen || 0) - (a.status.seen || 0)
       || (a.username || '').localeCompare(b.username || '')),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [friends, presence, q]);
+  [friends, presence, q, live.friends]);
+
+  // /dashboard?tab=friends&chat=<friendId> (the home page's Friends panel)
+  // opens that chat once the list has loaded.
+  const chatParam = useRef(new URLSearchParams(window.location.search).get('chat'));
+  useEffect(() => {
+    const id = chatParam.current;
+    if (!id || !friends.length) return;
+    const f = friends.find(x => x.id === id);
+    chatParam.current = null;
+    if (f) setChatWith(f);
+  }, [friends]);
   const shownRequests = requests.filter(r => !q || (r.requester?.username || '').toLowerCase().includes(q));
 
   const accept = async (id) => {
@@ -174,11 +234,11 @@ export default function FriendsPage({ user, bannerArt }) {
         method: 'POST', body: JSON.stringify({ requestId: id }),
       });
       flash('Friend added!');
-      loadFriends(); loadRequests();
+      loadFriends(); loadRequests(); friendRequestsChanged();
     } catch { flash('Could not accept that request.'); }
   };
   const decline = async (id) => {
-    try { await authFetch(`/api/friends/${id}`, { method: 'DELETE' }); loadRequests(); }
+    try { await authFetch(`/api/friends/${id}`, { method: 'DELETE' }); loadRequests(); friendRequestsChanged(); }
     catch { flash('Could not decline that request.'); }
   };
   const remove = async (f) => {
@@ -201,6 +261,24 @@ export default function FriendsPage({ user, bannerArt }) {
       </div>
 
       {toast && <div className="fp-toast" role="status">{toast}</div>}
+
+      <div className={`fp-live${live.share ? ' is-on' : ''}`}>
+        <div className="fp-live-text">
+          <span className="fp-live-title">📘 Live study counter</span>
+          <span className="fp-live-sub">
+            {!live.available
+              ? 'Needs a one-time database setup before it can be used.'
+              : live.share
+                ? <>Friends who share can see your count, and you see theirs. You: <b>{live.me}</b> question{live.me === 1 ? '' : 's'} today.</>
+                : 'Share how many questions you answer today, live, and see which friends are studying right now.'}
+          </span>
+        </div>
+        <button type="button" role="switch" aria-checked={live.share} className="fp-switch"
+          disabled={savingShare || live.loading || !live.available} onClick={toggleShare}
+          aria-label="Share my questions today with friends">
+          <span className="fp-switch-knob" />
+        </button>
+      </div>
 
       <div className="fp-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === 'friends'}
@@ -247,13 +325,19 @@ export default function FriendsPage({ user, bannerArt }) {
                     <span className="fp-status-dot" />{f.status.label}
                   </span>
                   {f.status.sub && <span className="fp-status-sub">{f.status.sub}</span>}
+                  {live.share && live.friends[f.id] && (
+                    <span className={`fp-count${bumped[f.id] ? ' is-bumped' : ''}`}>
+                      📘 <b>{live.friends[f.id].today}</b> question{live.friends[f.id].today === 1 ? '' : 's'} today
+                      {bumped[f.id] ? <i className="fp-count-up">+{bumped[f.id]}</i> : null}
+                    </span>
+                  )}
                 </span>
               </button>
 
               <div className="fp-actions">
-                <button type="button" className="fp-act" disabled title="Chat is coming soon">
+                <button type="button" className="fp-act" onClick={() => setChatWith(f)} title={`Message ${f.username}`}>
                   <ChatIcon className="fp-act-icon" /><span className="fp-act-label">Chat</span>
-                  <span className="fp-soon">Soon</span>
+                  {unread.counts[f.id] > 0 && <span className="fp-unread" aria-label={`${unread.counts[f.id]} unread`}>{unread.counts[f.id] > 9 ? '9+' : unread.counts[f.id]}</span>}
                 </button>
                 {f.status.lobby ? (
                   <button type="button" className="fp-act fp-act--accept"
@@ -313,13 +397,22 @@ export default function FriendsPage({ user, bannerArt }) {
         <div className="fp-banner-sub">Play together. Go further.</div>
       </div>
 
-      {showAdd && <AddFriendsModal user={user} onClose={() => setShowAdd(false)} onSent={flash} friends={friends} />}
+      {showAdd && <AddFriendsModal user={user} onClose={() => setShowAdd(false)} onSent={flash} onAccepted={() => { loadFriends(); loadRequests(); friendRequestsChanged(); }} friends={friends} />}
       {profile && <ProfileModal user={profile} onClose={() => setProfile(null)} />}
+      {chatWith && (
+        <FriendChat
+          me={user}
+          friend={chatWith}
+          liveToday={live.share && live.friends[chatWith.id] ? live.friends[chatWith.id].today : null}
+          onRead={unread.clear}
+          onClose={() => { setChatWith(null); unread.refresh(); }}
+        />
+      )}
     </div>
   );
 }
 
-function AddFriendsModal({ user, onClose, onSent, friends }) {
+function AddFriendsModal({ user, onClose, onSent, onAccepted, friends }) {
   const [q, setQ] = useState('');
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
@@ -355,9 +448,11 @@ function AddFriendsModal({ user, onClose, onSent, friends }) {
         method: 'POST',
         body: JSON.stringify({ friendId: target.id }),
       });
-      const data = await res.json();
-      setSent(prev => new Set(prev).add(target.id));
-      onSent(data.message || `Request sent to ${target.username}!`);
+      const data = await res.json().catch(() => ({}));
+      // Only mark it sent when the server really saved it (or already had it).
+      if (data.success || data.alreadySent) setSent(prev => new Set(prev).add(target.id));
+      if (data.accepted) onAccepted?.();
+      onSent(data.message || (res.ok ? `Request sent to ${target.username}!` : 'Could not send that request.'));
     } catch { onSent('Could not send that request.'); }
   };
 

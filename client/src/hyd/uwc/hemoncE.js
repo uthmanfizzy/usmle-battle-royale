@@ -1,5 +1,5 @@
 /**
- * UW Concise · Hematology & Oncology, batch E. Format: see ./nephro.js.
+ * MW Concise · Hematology & Oncology, batch E. Format: see ./nephro.js.
  */
 export default [
   {
@@ -59,71 +59,6 @@ export default [
     more: [
       { t: 'Why only anemia and low platelets are required', b: 'Classic **pentad** is rare: **no neuro signs** in up to 1/3, **normal kidneys** in 1/2, **fever** in 1/5. Need **thrombocytopenia** + **MAHA**; **low ADAMTS13** confirms.' },
       { t: 'How TTP produces these findings', b: '**Platelet microthrombi** → **consume platelets** and **shear red cells** → **schistocytes**.' },
-    ],
-  },
-  {
-    id: 'uwc_ho203', src: 'HO-203', chapter: 'uwc-ho-leuk', tag: 'Hairy cell leukemia',
-    ask: 'Most likely finding?',
-    s: 'A healthy 54-year-old man has 2 months of weakness, **early satiety** and abdominal discomfort. **Pale**, with **massive splenomegaly crossing the midline** and **no lymphadenopathy**. **Pancytopenia**. **No marrow can be aspirated**.',
-    w: {
-      'early satiety': 'A huge spleen compresses the stomach.',
-      'Pale': 'Pallor reflects anemia from marrow failure and sequestration.',
-      'massive splenomegaly crossing the midline': 'Hairy cells infiltrate the red pulp of the spleen.',
-      'no lymphadenopathy': 'Hairy cell leukemia typically spares lymph nodes.',
-      'Pancytopenia': 'Marrow fibrosis and splenic sequestration lower all lines.',
-      'No marrow can be aspirated': 'A dry tap comes from marrow fibrosis.',
-    },
-    a: 'Lymphocytes with cytoplasmic projections',
-    wrong: {
-      'Intraerythrocytic ring forms': 'That is malaria.',
-      'Myeloid cells with Auer rods': 'That is AML.',
-      'Positive heterophile antibodies': 'That is mononucleosis.',
-      'Ring sideroblasts': 'That is sideroblastic anemia or MDS.',
-    },
-    ow: {
-      A: 'Ring forms in red cells mean malaria; he has not traveled.',
-      B: 'Auer rods mean AML, which does not cause a massive spleen like this.',
-      D: 'Heterophile antibodies mean infectious mononucleosis.',
-      E: 'Ring sideroblasts suggest sideroblastic anemia or myelodysplasia.',
-    },
-    x: 'Pancytopenia, massive splenomegaly, no nodes and a dry tap in a middle-aged man are hairy cell leukemia, an indolent mature B-cell cancer usually from an activating BRAF mutation. The cells infiltrate marrow and spleen and release cytokines that cause marrow fibrosis. Hairy projections are seen on the smear.',
-    hy: ['Hairy cell leukemia: BRAF V600E, mature B cells.', 'HCL: TRAP positive, CD11c, CD25, CD103.', 'HCL: massive splenomegaly, dry tap, no nodes.', 'HCL treatment: cladribine (purine analog).'],
-    more: [
-      { t: 'Why the marrow cannot be aspirated', b: '**BRAF** → B cells survive and **infiltrate marrow** → cytokines → **fibrosis** → **pancytopenia**, **dry tap**. Smear: **hairy projections**.' },
-      { t: 'Why the spleen is huge', b: 'Hairy cells fill the **splenic red pulp** → **massive splenomegaly**, often without nodes.' },
-    ],
-  },
-  {
-    id: 'uwc_ho204', src: 'HO-204', chapter: 'uwc-ho-mpn', tag: 'Myelofibrosis marrow',
-    ask: 'Biopsy most likely shows?',
-    s: 'A 68-year-old man has months of fatigue and **6.8 kg weight loss**. **Pale without jaundice**, **mild hepatomegaly** and **marked splenomegaly**. **Stool guaiac negative**. **Pancytopenia**; **aspiration yields no marrow**.',
-    w: {
-      '6.8 kg weight loss': 'Constitutional symptoms are common in myelofibrosis.',
-      'Pale without jaundice': 'Anemia without hemolysis points to marrow failure.',
-      'mild hepatomegaly': 'Extramedullary hematopoiesis enlarges the liver.',
-      'marked splenomegaly': 'Extramedullary hematopoiesis enlarges the spleen.',
-      'Stool guaiac negative': 'No GI bleeding to explain the anemia.',
-      'Pancytopenia': 'Fibrosis crowds out normal blood production.',
-      'aspiration yields no marrow': 'A dry tap suggests marrow fibrosis.',
-    },
-    a: 'Diffusely fibrotic marrow with megakaryocyte clusters',
-    wrong: {
-      'Hypercellular marrow of plasma cells': 'That is multiple myeloma.',
-      'Increased storage iron in macrophages': 'That is anemia of inflammation.',
-      'Dysplastic cells of all 3 lineages': 'That is myelodysplastic syndrome.',
-      'Hypocellular marrow replaced by fat': 'That is aplastic anemia, without splenomegaly.',
-    },
-    ow: {
-      A: 'Plasma cell clusters mean multiple myeloma, which rarely causes massive splenomegaly.',
-      B: 'Increased storage iron fits anemia of chronic inflammation.',
-      C: 'Trilineage dysplasia is myelodysplastic syndrome.',
-      D: 'Fatty hypocellular marrow is aplastic anemia, which lacks splenomegaly.',
-    },
-    x: 'Pancytopenia, hepatosplenomegaly and a dry tap are primary myelofibrosis. Clonal megakaryocytes secrete TGF-beta, which stimulates fibroblasts to fill the marrow with collagen. Blood production shifts to the spleen and liver (extramedullary hematopoiesis), which is inefficient, causing cytopenias and teardrop cells.',
-    hy: ['Myelofibrosis marrow: fibrosis + atypical megakaryocyte clusters.', 'Fibrosis driver: TGF-beta from megakaryocytes.', 'Myelofibrosis smear: teardrop cells, leukoerythroblastic.', 'Myelofibrosis: massive splenomegaly from EMH.'],
-    more: [
-      { t: 'Why the marrow fills with scar', b: 'Clonal **megakaryocytes** → **TGF-beta** → fibroblasts lay down **collagen**.' },
-      { t: 'What the fibrosis causes', b: '**Extramedullary hematopoiesis** in **spleen** and **liver** → **marked splenomegaly**; inefficient → **cytopenias**, **teardrop cells**.' },
     ],
   },
   {
@@ -452,37 +387,6 @@ export default [
     ],
   },
   {
-    id: 'uwc_ho215', src: 'HO-215', chapter: 'uwc-ho-mpn', tag: 'Myelofibrosis: splenic hematopoiesis',
-    ask: 'Spleen histology most likely shows?',
-    s: 'A 65-year-old man has months of fatigue, **early satiety** and weight loss. **Mild hepatomegaly** and a **spleen tip near the midline**. **Pancytopenia**; smear: **immature granulocytes, nucleated red cells and teardrop cells**. **Dry tap**.',
-    w: {
-      'early satiety': 'A massive spleen compresses the stomach.',
-      'Mild hepatomegaly': 'The liver is a site of extramedullary hematopoiesis.',
-      'spleen tip near the midline': 'Massive splenomegaly from extramedullary hematopoiesis.',
-      'Pancytopenia': 'Fibrosis crowds out marrow blood production.',
-      'immature granulocytes, nucleated red cells and teardrop cells': 'A leukoerythroblastic smear with teardrops means marrow fibrosis.',
-      'Dry tap': 'A fibrotic marrow cannot be aspirated.',
-    },
-    a: 'Large islands of hematopoietic progenitor cells',
-    wrong: {
-      'Macrophages with fibrillary cytoplasm': 'That is Gaucher disease.',
-      'Neutrophilic infiltration and necrosis': 'That is acute splenitis or abscess.',
-      'Fibrous nodules with hemosiderin': 'That is portal hypertension (Gamna-Gandy).',
-      'Noncaseating granulomas': 'That is sarcoidosis.',
-    },
-    ow: {
-      B: 'Macrophages with wrinkled, fibrillary cytoplasm are Gaucher cells.',
-      C: 'Neutrophil infiltration with follicular necrosis suggests acute infection.',
-      D: 'Dilated sinusoids with hemosiderin nodules suggest congestive splenomegaly.',
-      E: 'Noncaseating granulomas suggest sarcoidosis.',
-    },
-    x: 'Pancytopenia, massive splenomegaly, teardrop cells, a leukoerythroblastic smear and a dry tap are primary myelofibrosis. Clonal megakaryocytes release TGF-beta, driving marrow fibrosis. Stem and progenitor cells move to the spleen and liver, where red cell, myeloid and megakaryocyte progenitors form large islands of extramedullary hematopoiesis.',
-    hy: ['Myelofibrosis smear: teardrop cells, leukoerythroblastic.', 'Myelofibrosis spleen: extramedullary hematopoiesis.', 'Gaucher cells: crumpled tissue-paper cytoplasm.', 'Myelofibrosis: JAK2, CALR or MPL mutations.'],
-    more: [
-      { t: 'Why the spleen fills with progenitor cells', b: 'Clonal **megakaryocytes** → **TGF-beta** → **fibrosis** → stem cells move to **spleen** and **liver** → **islands** of red, myeloid and megakaryocyte progenitors.' },
-    ],
-  },
-  {
     id: 'uwc_ho216', src: 'HO-216', chapter: 'uwc-ho-marrow', tag: 'Reactive thrombocytosis: IL-6',
     ask: 'Cause of his high platelet count?',
     s: 'A 60-year-old man had pneumonia a month ago and **never filled his antibiotics**. He now has fever, cough and right chest pain; imaging shows **loculated right pleural fluid**. **Platelets 580,000**, **WBC 17,200**. **Counts were normal a month ago**.',
@@ -548,33 +452,6 @@ export default [
     ],
   },
   {
-    id: 'uwc_ho218', src: 'HO-218', chapter: 'uwc-ho-chemo', tag: 'Anti-CD19 CAR-T: hypogammaglobulinemia',
-    ask: 'Complication most likely?',
-    s: 'Patient **T cells are engineered with a chimeric antigen receptor**, expanded and reinfused to destroy cancer. Here the receptor **recognizes CD19**.',
-    w: {
-      'T cells are engineered with a chimeric antigen receptor': 'CAR-T cells kill any cell with the target antigen.',
-      'recognizes CD19': 'CD19 is on all B cells, healthy or malignant.',
-    },
-    a: 'Hypogammaglobulinemia',
-    wrong: {
-      'Autoimmune endocrinopathy': 'That is checkpoint inhibitors.',
-      'Graft-versus-host disease': 'The T cells are the patient\'s own.',
-      'Myelofibrosis': 'Not a CAR-T effect.',
-      'Prolonged myelosuppression': 'Not the specific effect of CD19 targeting.',
-    },
-    ow: {
-      A: 'Autoimmune endocrinopathies follow checkpoint inhibitors such as anti-PD-1.',
-      B: 'Autologous CAR-T cells come from the patient, so GVHD is not expected.',
-      D: 'Myelofibrosis is a myeloproliferative disease, not a CAR-T complication.',
-      E: 'Cytopenias can occur, but loss of B cells is the specific CD19 effect.',
-    },
-    x: 'CD19 is a transmembrane protein unique to B lymphocytes, often overexpressed by B-ALL and diffuse large B-cell lymphoma. Anti-CD19 CAR-T cells destroy healthy B cells as well as malignant ones, so plasma cells are not replenished and antibody levels fall, needing IVIG replacement.',
-    hy: ['Anti-CD19 CAR-T: B-cell aplasia, hypogammaglobulinemia.', 'CAR-T acute toxicity: cytokine release syndrome (IL-6, treat with tocilizumab).', 'CAR-T: neurotoxicity (ICANS).', 'CD19: B-cell marker.'],
-    more: [
-      { t: 'Why CD19 targeting removes antibody makers', b: '**CD19** = **B-cell-only** marker; overexpressed by **B-ALL**, **DLBCL**. CAR-T kills **all B cells** → **hypogammaglobulinemia** → IVIG.' },
-    ],
-  },
-  {
     id: 'uwc_ho219', src: 'HO-219', chapter: 'uwc-ho-clot', tag: 'HITT: anti-PF4/heparin antibodies',
     ask: 'What predisposed her to this condition?',
     s: 'A 26-year-old woman at **8 weeks gestation** with a **prior PE** started **prophylactic LMWH 6 days ago**. Now she has left leg swelling and a **tender calf**; Doppler: **acute left femoral vein clot**. **Platelets normal before heparin**.',
@@ -607,75 +484,6 @@ export default [
     more: [
       { t: 'How the antibodies cause clots', b: '**PF4** (alpha granules) binds **heparin** → **IgG** against the complex → **Fc** binds platelets → more PF4 → **widespread activation** → **arterial and venous** clots.' },
       { t: 'When HITT occurs', b: '**5-10 days** after heparin, sooner with recent exposure; platelets fall **>50%**.' },
-    ],
-  },
-  {
-    id: 'uwc_ho220', src: 'HO-220', chapter: 'uwc-ho-lymph', tag: 'Myeloma: urine light chains',
-    ask: 'Urine electrophoresis will detect?',
-    s: 'A 64-year-old man has fatigue, **low back pain**, pallor and bone tenderness. **Lytic bone lesions**. **Anemia**, **raised creatinine and calcium**. **Urine dipstick negative for protein**, but **24-h urine protein is raised**.',
-    w: {
-      'low back pain': 'Vertebral lytic lesions cause back pain in myeloma.',
-      'Lytic bone lesions': 'Punched-out lesions are typical of myeloma.',
-      'Anemia': 'Marrow infiltration by plasma cells causes anemia.',
-      'raised creatinine and calcium': 'Light-chain kidney injury and bone resorption.',
-      'Urine dipstick negative for protein': 'The dipstick detects only albumin, missing light chains.',
-      '24-h urine protein is raised': 'Total urine protein catches non-albumin proteins such as light chains.',
-    },
-    labs: [
-      ['Hemoglobin (male)', 8.8],
-      ['Creatinine', 3.0],
-      ['Calcium', 10.8],
-    ],
-    a: 'Lambda light chains',
-    wrong: {
-      'Gamma heavy chains': 'Heavy chains are not freely filtered.',
-      'Immunoglobulin A': 'Intact Ig is too large to filter.',
-      'Immunoglobulin G': 'Intact Ig is too large to filter.',
-      'Immunoglobulin M': 'IgM is far too large to filter.',
-    },
-    ow: {
-      A: 'Free heavy chains are not the protein found in myeloma urine.',
-      B: 'Intact IgA is too large to pass the glomerulus.',
-      C: 'Intact IgG is too large to pass the glomerulus.',
-      D: 'IgM is a large pentamer and is not filtered.',
-    },
-    x: 'Myeloma kidney is mostly light chain cast nephropathy. Intact immunoglobulins are too large to filter, but excess free kappa or lambda light chains are filtered, overwhelm proximal tubule reabsorption, and combine with Tamm-Horsfall protein to form obstructive casts. The dipstick detects only albumin, so it misses them.',
-    hy: ['Bence Jones protein: free light chains in urine.', 'Dipstick: detects albumin only.', 'Myeloma kidney: light chain cast nephropathy (Tamm-Horsfall).', 'Dipstick negative, 24-h protein high: think light chains.'],
-    more: [
-      { t: 'Why light chains reach the urine', b: '**Intact Ig** too big to filter; **free light chains** filtered → overwhelm **proximal tubule** → bind **Tamm-Horsfall** → **casts** → **AKI**.' },
-      { t: 'Why the dipstick is negative', b: 'Dipstick → **albumin only**. Use **24-h protein**, **UPEP** or **sulfosalicylic acid** to detect light chains.' },
-    ],
-  },
-  {
-    id: 'uwc_ho221', src: 'HO-221', chapter: 'uwc-ho-leuk', tag: 'T-ALL: TdT and CD3',
-    ask: 'Most likely diagnosis?',
-    s: 'A 15-year-old boy has **progressive dyspnea**, tachycardia and diminished breath sounds, with **bilateral cervical lymphadenopathy**. CXR: **large mediastinal mass**. **High WBC** with abnormal cells: **TdT and CD3 positive**, **CD19 and MPO negative**.',
-    w: {
-      'progressive dyspnea': 'A mediastinal mass can compress the airways.',
-      'bilateral cervical lymphadenopathy': 'Nodal involvement is common in T-ALL.',
-      'large mediastinal mass': 'A thymic mass in a teen points to T-lymphoblastic disease.',
-      'High WBC': 'Blasts circulating in blood mean acute leukemia.',
-      'TdT and CD3 positive': 'TdT means lymphoblasts; CD3 means T lineage.',
-      'CD19 and MPO negative': 'The blasts are neither B-lineage nor myeloid.',
-    },
-    a: 'T-lymphoblastic leukemia',
-    wrong: {
-      'Acute myeloid leukemia': 'Blasts would be MPO positive.',
-      'B-lymphoblastic leukemia': 'Blasts would be CD19 positive.',
-      'Burkitt lymphoma': 'Mature B cells, TdT negative.',
-      'Hodgkin lymphoma': 'Reed-Sternberg cells, CD15/CD30.',
-    },
-    ow: {
-      A: 'AML blasts are myeloperoxidase positive.',
-      B: 'B-ALL blasts express CD19 and CD10.',
-      C: 'Burkitt cells are mature B cells, TdT negative and CD19 positive.',
-      E: 'Hodgkin lymphoma has CD15/CD30 RS cells and no circulating blasts.',
-    },
-    x: 'Blasts (large nuclei, scant cytoplasm, fine chromatin) in blood mean acute leukemia. MPO negativity makes them lymphoid, TdT marks them as immature lymphoblasts, and CD3 with CD19 negativity marks T lineage. A mediastinal (thymic) mass in an adolescent is classic for T-ALL.',
-    hy: ['T-ALL: adolescent male, mediastinal mass, TdT + CD3.', 'B-ALL: young child, TdT + CD10, CD19.', 'MPO: myeloid blasts.', 'Mediastinal mass risk: airway and SVC compression.'],
-    more: [
-      { t: 'How the stains identify the cells', b: '**MPO-** → lymphoid. **TdT+** (V(D)J) → **lymphoblast**. **CD3+**, CD19- → **T lineage**.' },
-      { t: 'Why a mediastinal mass fits', b: 'T cells mature in the **thymus** → **T-ALL** presents as a **mediastinal mass** in **adolescents**.' },
     ],
   },
   {
@@ -735,34 +543,6 @@ export default [
     more: [
       { t: 'Why the marrow takes the hit', b: 'Generally well tolerated, but blocks other **rapidly dividing** cells → **marrow suppression**: **neutropenia**, anemia, thrombocytopenia.' },
       { t: 'How the cell cycle is controlled', b: '**G1, S, G2, M** with **checkpoints**. **G1→S**: **cyclin D-CDK4/6** phosphorylates **RB** → **E2F** released → DNA replication.' },
-    ],
-  },
-  {
-    id: 'uwc_ho224', src: 'HO-224', chapter: 'uwc-ho-leuk', tag: 'FISH detects trisomy 12',
-    ask: 'Best technique to identify trisomy 12?',
-    s: 'Researchers study **chronic lymphocytic leukemia**, which is indolent in some and aggressive in others. They test whether leukemic cells with **trisomy 12** predict a more favorable course.',
-    w: {
-      'chronic lymphocytic leukemia': 'CLL prognosis depends on cytogenetic changes.',
-      'trisomy 12': 'An extra whole chromosome is detected by FISH probes.',
-    },
-    a: 'Fluorescence in situ hybridization',
-    wrong: {
-      'Flow cytometry': 'That detects surface proteins.',
-      'Gene sequencing': 'That detects point mutations.',
-      'Northern blotting': 'That detects RNA.',
-      'Targeted mutation analysis': 'That detects known point mutations.',
-    },
-    ow: {
-      B: 'Flow cytometry identifies cell-surface markers, not chromosome number.',
-      C: 'Gene sequencing finds base changes, not whole-chromosome gains.',
-      D: 'Northern blotting measures RNA, not chromosome copies.',
-      E: 'Targeted mutation analysis looks for specific known point mutations.',
-    },
-    x: 'FISH uses fluorescently labeled DNA probes, often tens to hundreds of kilobases long, matched to a target such as the chromosome 12 centromere. After denaturing, the probes bind their matching DNA and can be counted: three signals instead of two reveal trisomy 12. It is sensitive and specific but finds only targeted changes.',
-    hy: ['FISH: known chromosomal gains, losses, translocations.', 'Karyotype: whole-genome chromosome survey, needs dividing cells.', 'Flow cytometry: surface markers (CD).', 'CLL markers: CD5, CD19, CD20, CD23; smudge cells.'],
-    more: [
-      { t: 'How FISH finds trisomy 12', b: '**Fluorescent probes** match the target (e.g. **chr 12 centromere**) → bind denatured DNA → count signals: **3 = trisomy**.' },
-      { t: 'Strengths and limits of FISH', b: '**Sensitive, specific, works on nondividing cells**, but only finds the **targeted** abnormality.' },
     ],
   },
   {
@@ -938,36 +718,6 @@ export default [
     ],
   },
   {
-    id: 'uwc_ho230', src: 'HO-230', chapter: 'uwc-ho-lymph', tag: 'Myeloma: functional hypogammaglobulinemia',
-    ask: 'Cause of her susceptibility to infection?',
-    s: 'A 68-year-old woman has months of **recurrent sinusitis, pneumonia and UTIs**, with **no childhood infections**. Exam normal. **Normocytic anemia**. Her **marrow aspirate is shown**.',
-    w: {
-      'recurrent sinusitis, pneumonia and UTIs': 'Recurrent bacterial infections suggest low functional antibodies.',
-      'no childhood infections': 'An acquired, not congenital, immune defect.',
-      'Normocytic anemia': 'Marrow crowding by plasma cells causes anemia.',
-      'marrow aspirate is shown': 'Many plasma cells with clock-face chromatin suggest myeloma.',
-    },
-    a: 'Decreased functional immunoglobulin production',
-    wrong: {
-      'Aberrant lysosomal transport': 'That is Chediak-Higashi.',
-      'Defective leukocyte adhesion': 'That is LAD.',
-      'Impaired membrane attack complex': 'That is terminal complement deficiency.',
-      'Impaired superoxide generation': 'That is chronic granulomatous disease.',
-    },
-    ow: {
-      B: 'Aberrant lysosomal fusion is Chediak-Higashi syndrome, presenting in childhood.',
-      C: 'Defective adhesion is leukocyte adhesion deficiency, presenting in infancy.',
-      D: 'MAC deficiency causes recurrent Neisseria infections.',
-      E: 'Impaired superoxide generation is chronic granulomatous disease.',
-    },
-    x: 'The marrow is full of plasma cells (blue cytoplasm, perinuclear clearing, clock-face chromatin); over 10% suggests multiple myeloma. The clone crowds out normal B-cell development, so despite a high monoclonal protein there are few diverse, functional antibodies, causing recurrent bacterial infections.',
-    hy: ['Myeloma infections: functional hypogammaglobulinemia.', 'Myeloma: most common cause of death is infection.', 'Plasma cell: eccentric nucleus, clock-face chromatin, perinuclear halo (Golgi).', 'Myeloma marrow: >10% clonal plasma cells.'],
-    more: [
-      { t: 'What the marrow shows', b: 'Many **plasma cells**: **blue cytoplasm**, **perinuclear clearing** (Golgi), **clock-face** chromatin. **>10%** → myeloma.' },
-      { t: 'Why myeloma causes infections', b: 'Clone **crowds marrow** → fewer normal **B cells** → less **antibody diversity** → **recurrent bacterial** infections.' },
-    ],
-  },
-  {
     id: 'uwc_ho231', src: 'HO-231', chapter: 'uwc-ho-bleed', tag: 'Emicizumab bridges IXa and X',
     ask: 'How the new drug works?',
     s: 'An 18-year-old man with **hemophilia A** has recurrent joint and mucosal bleeds despite factor VIII prophylaxis. He has developed **inhibitor alloantibodies to factor VIII**. A new drug **mimics factor VIII function**.',
@@ -994,38 +744,6 @@ export default [
     more: [
       { t: 'What factor VIII normally does', b: '**Bridges** protease **IXa** and substrate **X** → amplifies **Xa** → fibrin clot.' },
       { t: 'How emicizumab mimics factor VIII', b: '**Bispecific**: one arm **IXa**, one arm **X** → held together → **X → Xa**. Works with **factor VIII inhibitors**.' },
-    ],
-  },
-  {
-    id: 'uwc_ho232', src: 'HO-232', chapter: 'uwc-ho-marrow', tag: 'Neutrophilia: marrow reserve release',
-    ask: 'Most likely cause of her leukocytosis?',
-    s: 'A 66-year-old woman has a day of **cramps and watery diarrhea** after **broad-spectrum antibiotics** 2 weeks ago. T 38.3 C. **WBC 32,000** with **bands and a few metamyelocytes**; **counts normal at discharge**. **C. difficile positive**.',
-    w: {
-      'cramps and watery diarrhea': 'Diarrhea after antibiotics suggests C. difficile colitis.',
-      'broad-spectrum antibiotics': 'Antibiotics disrupt gut flora, allowing C. difficile overgrowth.',
-      'WBC 32,000': 'C. difficile colitis can cause marked leukocytosis.',
-      'bands and a few metamyelocytes': 'Young neutrophils show early release of marrow reserves.',
-      'counts normal at discharge': 'A recent rise points to a reactive cause, not a clonal one.',
-      'C. difficile positive': 'The infection drives cytokine release and neutrophilia.',
-    },
-    a: 'Cytokine-mediated release of marrow reserves',
-    wrong: {
-      'Autonomous myeloid proliferation': 'That is CML, not an acute rise.',
-      'Defective leukocyte transmigration': 'That is LAD, from infancy.',
-      'Shift from circulating to marginated pool': 'That would lower the count.',
-      'Lymphoid-to-myeloid lineage switch': 'Not a real mechanism.',
-    },
-    ow: {
-      A: 'Autonomous myeloid proliferation (CML) would not appear in 2 weeks with infection.',
-      C: 'Defective transmigration is leukocyte adhesion deficiency, seen from infancy.',
-      D: 'Moving cells into the marginated pool would lower the blood count.',
-      E: 'Lymphoid progenitors do not switch to myeloid lineage in infection.',
-    },
-    x: 'Most mature neutrophils are held in the marrow reserve or the marginated pool. Infection releases endotoxin, complement (C3a, C5a) and cytokines (TNF-alpha, G-CSF, GM-CSF) that rapidly mobilize marrow neutrophils, including bands. C. difficile colitis can produce a very high, reactive count.',
-    hy: ['Neutrophilia in infection: release of marrow reserve.', 'Demargination: glucocorticoids, catecholamines, exercise.', 'C. difficile: WBC can exceed 15,000 (severe).', 'Left shift: bands and metamyelocytes in blood.'],
-    more: [
-      { t: 'Where neutrophils are normally kept', b: 'Most in **marrow reserve**; others in the **marginated pool** on vessel walls.' },
-      { t: 'How infection empties the reserve', b: '**Endotoxin**, **C3a/C5a**, **TNF-alpha**, **G-CSF/GM-CSF** → rapid **release** of marrow neutrophils (**left shift**). Steroids also mobilize.' },
     ],
   },
   {
@@ -1204,35 +922,6 @@ export default [
     more: [
       { t: 'How parvovirus stops red cell production', b: 'B19 enters progenitors via **P antigen** → **giant pronormoblasts** with **glassy inclusions** → production stops **1-2 weeks** → severe anemia in **sickle cell**.' },
       { t: 'Ruling out the others', b: '**Folate** → megaloblasts, hypersegmented neutrophils. **Hydroxyurea** → macrocytosis. **Toxins** → all lines.' },
-    ],
-  },
-  {
-    id: 'uwc_ho238', src: 'HO-238', chapter: 'uwc-ho-onc', tag: 'Supraclavicular nodes: think cancer',
-    ask: 'Node site most concerning for cancer?',
-    s: 'A 3-year-old boy has had **intermittent fevers for 3 weeks**, starting with a cold; **day-care classmates had colds**. Fever returned last week. **Enlarged neck lymph nodes**.',
-    w: {
-      'intermittent fevers for 3 weeks': 'Prolonged fever raises concern beyond a simple viral illness.',
-      'day-care classmates had colds': 'Viral exposure makes reactive nodes likely.',
-      'Enlarged neck lymph nodes': 'Most childhood neck nodes are reactive to infection.',
-    },
-    a: 'Supraclavicular',
-    wrong: {
-      'Anterior cervical': 'Drains the throat; usually infection.',
-      'Posterior cervical': 'Often viral, such as EBV.',
-      'Submandibular': 'Drains the mouth and teeth.',
-      'Submental': 'Drains the lower lip and chin.',
-    },
-    ow: {
-      A: 'Anterior cervical nodes drain the throat and usually enlarge with infection.',
-      B: 'Posterior cervical nodes often enlarge with viral infections such as EBV.',
-      C: 'Submandibular nodes drain the mouth and teeth.',
-      D: 'Submental nodes drain the lower lip, chin and floor of mouth.',
-    },
-    x: 'Most enlarged neck nodes in children are reactive to throat and respiratory infections. Supraclavicular nodes drain the chest (lungs, mediastinum) and abdomen, not the head and throat, so common infections rarely enlarge them; an enlarged supraclavicular node always needs a cancer work-up.',
-    hy: ['Supraclavicular node: always investigate for malignancy.', 'Left supraclavicular (Virchow): abdominal cancer.', 'Right supraclavicular: thoracic (lung, mediastinal) cancer.', 'Worrying nodes: >2 cm, firm, fixed, painless, growing, B symptoms.'],
-    more: [
-      { t: 'Why neck nodes are usually infection', b: 'Frequent **throat** and **respiratory** infections → **reactive** nodes; cancer less common.' },
-      { t: 'Features that suggest cancer', b: '**Supraclavicular** or **generalized**; **firm, fixed, nontender**; **>2 cm** or growing; **B symptoms**. Supraclavicular drains **chest** and **abdomen**.' },
     ],
   },
   {

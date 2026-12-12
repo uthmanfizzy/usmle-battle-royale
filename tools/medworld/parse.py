@@ -32,7 +32,7 @@ OUT = os.path.join(ROOT, 'out')
 REPO = os.path.dirname(os.path.dirname(ROOT))
 
 SRC, CATEGORY, CODE, NAME = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-TAG = 'uworld_adventure'
+TAG = 'medworld'
 
 # ── OCR words ──────────────────────────────────────────────────────────────
 def load_words(page):

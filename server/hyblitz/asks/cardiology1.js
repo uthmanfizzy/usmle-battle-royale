@@ -2,7 +2,7 @@
 /**
  * HY Blitz · Medworld Cardiology (part 1) — the question each card asks,
  * shown under the clue. Keyed by card id (CA-nnn, as in
- * server/buzzfun/uworld/cardiology.js). Original wording.
+ * server/buzzfun/medworld/cardiology.js). Original wording.
  */
 module.exports = {
   'CA-005': 'What will the biopsy show?',

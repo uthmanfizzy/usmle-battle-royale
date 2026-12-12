@@ -7,7 +7,7 @@
  * come from the same topic. Add new cards at the END so ids (BF-REP-nnn)
  * stay stable. Run server/buzzfun/check.js after editing.
  *
- * (The UWorld bank has its own reproductive deck in uworld/reproductive.js;
+ * (The Medworld bank has its own reproductive deck in medworld/reproductive.js;
  * this one is played when the host picks Vanilla.)
  */
 module.exports = [

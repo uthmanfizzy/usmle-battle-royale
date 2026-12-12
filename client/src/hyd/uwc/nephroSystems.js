@@ -1,8 +1,8 @@
 /**
- * UW Concise · Nephrology — renal physiology and pharmacology, CKD and
+ * MW Concise · Nephrology — renal physiology and pharmacology, CKD and
  * calcium-phosphate, renovascular disease, congenital and cystic kidney
  * disease, and renal and bladder tumours. Original short cases on the
- * concepts of the UW nephrology questions (src = NP id). Format: see
+ * concepts of the MW nephrology questions (src = NP id). Format: see
  * ./nephro.js. All wording is original.
  */
 export default [

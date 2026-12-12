@@ -1,5 +1,5 @@
 /**
- * UW Concise · Cardiology: ischemic heart disease and heart failure.
+ * MW Concise · Cardiology: ischemic heart disease and heart failure.
  * Each case is a shorter version of its MW Original question (src = CA id),
  * same facts. Format and rules: see ./cardio.js and ./nephro.js.
  */

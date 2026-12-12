@@ -1,5 +1,5 @@
 /**
- * UW Concise · Nephrology — remaining cards, part 2: AKI and interstitial
+ * MW Concise · Nephrology — remaining cards, part 2: AKI and interstitial
  * disease, acid-base and electrolytes, water balance, calcium, phosphate and
  * CKD. Original short cases (src = NP id). Format: see ./nephro.js.
  */

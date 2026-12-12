@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology: the thyroid.
+ * MW Concise · Endocrinology: the thyroid.
  * Each case is a shorter version of its MW Original question (src = EN id),
  * same facts. Format and rules: see ./endo.js and ./nephro.js.
  */

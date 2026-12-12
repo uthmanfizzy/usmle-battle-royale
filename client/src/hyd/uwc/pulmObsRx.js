@@ -1,7 +1,7 @@
 /**
- * UW Concise · Pulmonology — asthma and COPD, respiratory pharmacology and
+ * MW Concise · Pulmonology — asthma and COPD, respiratory pharmacology and
  * allergy, and cystic fibrosis and the newborn lung. Original short cases
- * on the concepts of the UW pulmonology questions (src = PL id). Format:
+ * on the concepts of the MW pulmonology questions (src = PL id). Format:
  * see ./nephro.js. All wording is original.
  */
 export default [

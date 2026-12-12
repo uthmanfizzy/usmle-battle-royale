@@ -61,6 +61,7 @@ function PathCard({ variant, icon, title, sub, art, onClick, locked, cta }) {
 // eslint-disable-next-line no-unused-vars
 export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, onBack }) {
   const art = useModeArt();
+  const isAdmin = useAdminAccess();
 
   // Pressing Online plays a short "pulled into the arena" transition before
   // the page changes: the wall zooms into the Online card, streaks converge
@@ -126,17 +127,18 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
       </header>
 
       <div className="cyp-list">
+        {/* Training Grounds holds the solo campaigns (Journey, Flashcards,
+            Medworld, ...) that used to be Story Mode's: it opens the same
+            menu (the story_menu phase). */}
         <PathCard
-          variant="story"
-          icon="📖"
-          title="Story Mode"
+          variant="training"
+          icon="🎯"
+          title="Training Grounds"
           sub="Solo campaigns — Journey, Flashcards & more"
-          cta="Begin your journey"
-          art={art.path_story_art}
+          cta="Start training"
+          art={art.path_training_art}
           onClick={onStory}
         />
-        {/* Training Grounds is still closed; re-enable by dropping `locked`
-            and passing onClick={onTraining} plus cta="Start training". */}
         <PathCard
           variant="online"
           icon="⚔️"
@@ -146,13 +148,17 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
           art={art.path_online_art}
           onClick={goOnline}
         />
+        {/* Story Mode is now the walkable world (/story-mode). Admins only
+            while it is being built; locked for everyone else. */}
         <PathCard
-          variant="training"
-          icon="🎯"
-          title="Training Grounds"
-          sub="Study by topic · Watch videos"
-          art={art.path_training_art}
-          locked
+          variant="story"
+          icon="📖"
+          title="Story Mode"
+          sub="Walk the realm of Medvale"
+          cta="Begin your journey"
+          art={art.path_story_art}
+          onClick={() => { window.location.href = '/story-mode'; }}
+          locked={isAdmin !== true}
         />
         {/* Minigames — short games that drill one skill at a time. They used
             to sit inside Story Mode; they are a path of their own now. */}
@@ -218,7 +224,7 @@ export function LockedCard({ variant, icon, name, sub, chip = 'LOCKED' }) {
   );
 }
 
-export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, onMehlman, onMinigames, onOET, onClinical, course, initialSub }) {
+export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE, onMehlman, onMinigames, onOET, onClinical, course, initialSub }) {
   // Dentistry students get the ORE/LDS bank in place of the medical licensing
   // ones; everything else (First Aid, flashcards) is shared, so their menu is
   // the same list with the board-exam campaign swapped. Medicine — and anyone
@@ -254,7 +260,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
   // First Aid Journey and Flashcards each open a page of their own with their
   // sub-modes on it. A step in the browser's history too, so the phone's back
   // gesture returns to the campaign list instead of leaving Play.
-  // UWorld Adventure does the same: UW Original, UW Concise and UWSA.
+  // Medworld does the same: MW Original, MW Concise and UWSA.
   const [sub, setSub] = useState(initialSub || null); // null | 'fa' | 'flash' | 'uw'
   // First Aid Journey is split by exam: Step 1 is everything built so far,
   // Step 2 CK is the Step 2 CK book. Remembered on this device so the back
@@ -295,7 +301,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
   if (sub === 'uw') {
     return (
       <div className="ms-screen ms-story">
-        <button className="ms-back-btn" onClick={closeSub}>← Story Mode</button>
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
 
         <div className="ms-banner">
           <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📊</span> <span className="ms-title-text">MEDWORLD</span></h1>
@@ -304,8 +310,8 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         </div>
 
         <div className="ms-campaign-list ms-campaign-list--quad">
-          {/* UW Original — the full bank, worked down at a daily pace. */}
-          <button className="ms-journey-card ms-journey-card--blue" onClick={onUWorld}>
+          {/* MW Original — the full bank, worked down at a daily pace. */}
+          <button className="ms-journey-card ms-journey-card--blue" onClick={onMedworld}>
             <div className="ms-journey-art" aria-hidden="true">
               <span className="ms-journey-art-icon">🌍</span>
             </div>
@@ -317,7 +323,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
             </div>
           </button>
 
-          {/* UW Concise: short original cases on the bank's concepts (/uw-concise). */}
+          {/* MW Concise: short original cases on the bank's concepts (/uw-concise). */}
           <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/mw-concise'; }}>
             <div className="ms-journey-art" aria-hidden="true">
               <span className="ms-journey-art-icon">⚡</span>
@@ -348,11 +354,52 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
     );
   }
 
+  if (sub === 'medrx') {
+    return (
+      <div className="ms-screen ms-story">
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
+
+        <div className="ms-banner">
+          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">℞</span> <span className="ms-title-text">MEDRX</span></h1>
+          <p className="ms-tagline">Pick your pace.</p>
+          <div className="ms-title-rule" />
+        </div>
+
+        <div className="ms-campaign-list">
+          {/* MedRx Qbank: the full Step 1 vignettes on the question-bank machine (/medrx). */}
+          <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">℞</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">MEDRX QBANK</span>
+              <span className="ms-journey-sub">
+                Step 1 vignettes, system by system, each with a step-by-step explanation.
+              </span>
+            </div>
+          </button>
+          {/* MedRx Rapid: each vignette cut to one concept (/medrx-rapid). */}
+          <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx-rapid'; }}>
+            <div className="ms-journey-art" aria-hidden="true">
+              <span className="ms-journey-art-icon">⚡</span>
+            </div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">MEDRX RAPID</span>
+              <span className="ms-journey-sub">
+                Rapid-fire: one line, four choices, why each wrong answer is wrong. Hematology & Oncology is open.
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (sub === 'fa' || sub === 'flash') {
     const isFa = sub === 'fa';
     return (
       <div className="ms-screen ms-story">
-        <button className="ms-back-btn" onClick={closeSub}>← Story Mode</button>
+        <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
 
         <div className="ms-banner">
           <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">{isFa ? '🚑' : '🃏'}</span> <span className="ms-title-text">{isFa ? 'FIRST AID JOURNEY' : 'FLASHCARDS'}</span></h1>
@@ -373,8 +420,8 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         <div className={`ms-campaign-list ${isFa ? 'ms-campaign-list--trio' : 'ms-campaign-list--pair'}`}>
           {isFa && faStep === 2 ? (
             <>
-              {/* Step 2 CK: FA HY Qs is the first mode with Step 2 content
-                  (First Aid for the Step 2 CK chapters); the rest follow. */}
+              {/* Step 2 CK: FA HY Qs (First Aid for the Step 2 CK chapters),
+                  the FA Qbank as clinical journeys (/fa-journey), FA Trivia. */}
               <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/fa-hy-qs?step=2'; }}>
                 <div className="ms-journey-art" aria-hidden="true">
                   <span className="ms-journey-art-icon">🎯</span>
@@ -386,8 +433,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
                   </span>
                 </div>
               </button>
-              <LockedCard variant="blue" icon="📝" name="FA QBANK" chip="SOON"
-                sub="First Aid for the Step 2 CK, chapter by chapter." />
+              <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/fa-journey?step=2'; }}>
+                <div className="ms-journey-art" aria-hidden="true">
+                  <span className="ms-journey-art-icon">🧭</span>
+                </div>
+                <div className="ms-journey-body">
+                  <span className="ms-journey-name">FA QBANK</span>
+                  <span className="ms-journey-sub">
+                    Clinical journeys: know the fact, understand the finding, change the variables, then face the exam vignette.
+                  </span>
+                </div>
+              </button>
               <LockedCard variant="violet" icon="🖼️" name="FA IMAGES" chip="SOON"
                 sub="The Step 2 CK book's photos, scans and tracings." />
               <button className="ms-journey-card ms-journey-card--trivia" onClick={() => { window.location.href = '/fa-trivia?step=2'; }}>
@@ -513,7 +569,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
       <button className="ms-back-btn" onClick={onBack}>← Back</button>
 
       <div className="ms-banner">
-        <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">📖</span> <span className="ms-title-text">STORY MODE</span></h1>
+        <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">🎯</span> <span className="ms-title-text">TRAINING GROUNDS</span></h1>
         <p className="ms-tagline">Choose your campaign.</p>
         <div className="ms-title-rule" />
 
@@ -640,7 +696,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           <div className="ms-journey-body">
             <span className="ms-journey-name">FIRST AID JOURNEY</span>
             <span className="ms-journey-sub">
-              {step2 ? 'First Aid for the Step 2 CK — FA HY Qs and FA Trivia.' : <>A field medic&apos;s first steps — FA Qbank and FA Images.</>}
+              {step2 ? 'First Aid for the Step 2 CK — FA HY Qs, the FA Qbank journeys and FA Trivia.' : <>A field medic&apos;s first steps — FA Qbank and FA Images.</>}
             </span>
           </div>
         </button>
@@ -672,7 +728,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
           </button>
         )}
 
-        {/* A standalone ROUTE, not a phase, so onUWorld navigates. */}
+        {/* A standalone ROUTE, not a phase, so onMedworld navigates. */}
         {!isDentistry && !step2 && (
         <button className="ms-journey-card ms-journey-card--blue" onClick={() => openSub('uw')}>
           <div className="ms-journey-art" aria-hidden="true">
@@ -706,14 +762,14 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onUWorld, onSaudiMLE, o
         {/* MedRx — Step 1 vignettes by system, on the question-bank machine
             (/medrx): daily pace, the six ratings and review by rating. */}
         {!isDentistry && !step2 && (
-        <button className="ms-journey-card ms-journey-card--medrx" onClick={() => { window.location.href = '/medrx'; }}>
+        <button className="ms-journey-card ms-journey-card--medrx" onClick={() => openSub('medrx')}>
           <div className="ms-journey-art" aria-hidden="true">
             <span className="ms-journey-art-icon">℞</span>
           </div>
           <div className="ms-journey-body">
             <span className="ms-journey-name">MEDRX</span>
             <span className="ms-journey-sub">
-              Step 1 vignettes, system by system, each with a step-by-step explanation.
+              MedRx Qbank and MedRx Rapid — Step 1 vignettes, full length or cut to one line.
             </span>
           </div>
         </button>

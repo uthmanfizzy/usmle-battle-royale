@@ -56,23 +56,23 @@ function build() {
 
 const BUZZ_BANK = build();
 
-// ── UWorld Buzz Fun ─────────────────────────────────────────────────────────
+// ── Medworld Buzz Fun ─────────────────────────────────────────────────────────
 // A second bank, played instead of the one above when the host picks
-// "UWorld" in the lobby (duelOptions.buzzBank). One card per UWorld Adventure
+// "Medworld" in the lobby (duelOptions.buzzBank). One card per Medworld
 // question, so the id carries the source question: BFU-<question id>.
-const UWORLD_SOURCES = {
-  pulmonology: require("./uworld/pulmonology"),
-  nephrology: require("./uworld/nephrology"),
-  endocrinology: require("./uworld/endocrinology"),
-  cardiology: require("./uworld/cardiology"),
-  immunology: require("./uworld/immunology"),
-  reproductive: require("./uworld/reproductive"),
+const MEDWORLD_SOURCES = {
+  pulmonology: require("./medworld/pulmonology"),
+  nephrology: require("./medworld/nephrology"),
+  endocrinology: require("./medworld/endocrinology"),
+  cardiology: require("./medworld/cardiology"),
+  immunology: require("./medworld/immunology"),
+  reproductive: require("./medworld/reproductive"),
 };
-const UWORLD_NAMES = { pulmonology: "Pulmonology", nephrology: "Nephrology", endocrinology: "Endocrinology", cardiology: "Cardiology", immunology: "Immunology", reproductive: "Reproductive" };
+const MEDWORLD_NAMES = { pulmonology: "Pulmonology", nephrology: "Nephrology", endocrinology: "Endocrinology", cardiology: "Cardiology", immunology: "Immunology", reproductive: "Reproductive" };
 
-function buildUworld() {
+function buildMedworld() {
   const cards = [];
-  for (const [subject, rows] of Object.entries(UWORLD_SOURCES)) {
+  for (const [subject, rows] of Object.entries(MEDWORLD_SOURCES)) {
     for (const [sourceId, type, topic, clue, answer, wrong, why] of rows) {
       cards.push({
         id: `BFU-${sourceId}`,
@@ -86,7 +86,7 @@ function buildUworld() {
         buzz_type: type,
         topic,
         builtin: true,
-        bank: "uworld",
+        bank: "medworld",
         source_question_id: sourceId,
       });
     }
@@ -94,14 +94,14 @@ function buildUworld() {
   return cards;
 }
 
-const BUZZ_UWORLD_BANK = buildUworld();
-const BUZZ_BANKS = ["vanilla", "uworld"];
+const BUZZ_MEDWORLD_BANK = buildMedworld();
+const BUZZ_BANKS = ["vanilla", "medworld"];
 
 module.exports = {
   BUZZ_BANK,
-  BUZZ_UWORLD_BANK,
+  BUZZ_MEDWORLD_BANK,
   BUZZ_BANKS,
-  BUZZ_UWORLD_SUBJECT_NAMES: UWORLD_NAMES,
+  BUZZ_MEDWORLD_SUBJECT_NAMES: MEDWORLD_NAMES,
   BUZZ_SUBJECTS: Object.keys(SOURCES),
   BUZZ_SUBJECT_NAMES: NAMES,
   BUZZ_TYPES: TYPES,

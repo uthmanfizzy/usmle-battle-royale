@@ -1,0 +1,4 @@
+/* HY Fun Rapid: the Medworld Rapid screen, tinted per bank. */
+.mwr.hyr--diseases .nb-eyebrow { color: #5eead4; }
+.mwr.hyr--patho .nb-eyebrow { color: #f9a8d4; }
+.mwr.hyr--pharm .nb-eyebrow { color: #a5b4fc; }

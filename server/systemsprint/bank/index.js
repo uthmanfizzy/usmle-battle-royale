@@ -41,6 +41,20 @@ const SOURCES = {
     // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
     cyber: require('./cyber-cardio'), cyberPrefix: 'CVSX',
   },
+  neuro: {
+    // Neurology (embryology, anatomy, physiology, pathology, pharmacology, Step 2 CK management); why-wrong notes are inline.
+    file: [...require('./neuro-1'), ...require('./neuro-2'), ...require('./neuro-3'), ...require('./neuro-4'), ...require('./neuro-5'), ...require('./neuro-6')],
+    prefix: 'NEU', name: 'Neurology', icon: '⚡',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: [...require('./cyber-neuro-1'), ...require('./cyber-neuro-2')], cyberPrefix: 'NEUX',
+  },
+  micro: {
+    // Microbiology (basic and clinical bacteriology, mycology, parasitology, virology, antimicrobials); why-wrong notes are inline.
+    file: [...require('./micro-1'), ...require('./micro-2'), ...require('./micro-3'), ...require('./micro-4'), ...require('./micro-5'), ...require('./micro-6'), ...require('./micro-7'), ...require('./micro-8'), ...require('./micro-9'), ...require('./micro-10'), ...require('./micro-11'), ...require('./micro-12')],
+    prefix: 'MIC', name: 'Microbiology', icon: '🦠',
+    // Cyberpsychosis round: two-choice rows (answer vs the strongest differential).
+    cyber: require('./cyber-micro'), cyberPrefix: 'MICX',
+  },
 };
 
 const SYSTEMS = Object.entries(SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
@@ -71,4 +85,43 @@ for (const [system, src] of Object.entries(SOURCES)) {
   });
 }
 
-module.exports = { SYSTEMS, questions, cyber };
+// Image mode: every question is about a figure. Rows are
+//   [exam, topic, imageKey, question, answer, [wrong, wrong, wrong], explanation, [why x3]]
+// The figures come from the player's own First Aid chapters, so they are NOT
+// in this (public) repository: an admin imports them as a pack (Admin ->
+// Game Settings -> Psychosis images) and the server keeps { imageKey: url } in
+// gameSettings.psychosisImages. A blurred figure may also have an unblurred
+// copy under '<imageKey>-full', shown with the explanation.
+const IMAGE_SOURCES = {
+  heme: {
+    // Hematology & Oncology figures from FA Step 1 (Hemat.pdf).
+    file: require('./img-heme'), prefix: 'HEMI', name: 'Hematology & Oncology', icon: '🩸',
+  },
+  micro: {
+    // Microbiology figures from FA Step 1 (Microbiology.pdf), in four parts.
+    file: [
+      ...require('./img-micro-1'), ...require('./img-micro-2'),
+      ...require('./img-micro-3'), ...require('./img-micro-4'),
+    ],
+    prefix: 'MICI', name: 'Microbiology', icon: '🦠',
+  },
+};
+
+const IMAGE_SYSTEMS = Object.entries(IMAGE_SOURCES).map(([id, s]) => ({ id, name: s.name, icon: s.icon }));
+
+const imageQuestions = [];
+for (const [system, src] of Object.entries(IMAGE_SOURCES)) {
+  src.file.forEach((row, i) => {
+    const [exam, topic, imageKey, question, answer, wrong, explanation, why] = row;
+    imageQuestions.push({
+      id: `${src.prefix}-${String(i + 1).padStart(3, '0')}`,
+      system, exam, topic, imageKey, question, answer, wrong, explanation, why: why || [], imageOnly: true,
+    });
+  });
+}
+
+// Every figure key the image bank uses, and their unblurred copies: the only
+// keys the admin import may store.
+const IMAGE_KEYS = new Set(imageQuestions.flatMap(q => [q.imageKey, `${q.imageKey}-full`]));
+
+module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS };

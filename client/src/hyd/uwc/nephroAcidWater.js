@@ -1,6 +1,6 @@
 /**
- * UW Concise · Nephrology — acid-base and electrolytes, and water and
- * sodium balance. Original short cases on the concepts of the UW nephrology
+ * MW Concise · Nephrology — acid-base and electrolytes, and water and
+ * sodium balance. Original short cases on the concepts of the MW nephrology
  * questions (src = NP id). Format: see ./nephro.js. All wording is original.
  */
 export default [

@@ -1247,7 +1247,7 @@ body.dev-mode-banner-active { padding-top: 40px; }
 }
 
 /* Pushes the strip's own copy of this button to the far right — the strip
-   is a flex row in every skin (base study, Journey vibrant, UWorld exam), so
+   is a flex row in every skin (base study, Journey vibrant, Medworld exam), so
    one rule covers all three. */
 .srs-next-btn { margin-left: auto; flex-shrink: 0; }
 
@@ -3509,7 +3509,7 @@ table.lb-table tr:last-child td { border-bottom: none; }
 }
 
 /* colour: INHERIT, never a fixed white. Explanations render on a dark app
-   background AND on the UWorld exam sheet / light themes, so hardcoding white
+   background AND on the Medworld exam sheet / light themes, so hardcoding white
    made every bold phrase invisible on the light ones. Emphasis should be the
    surrounding text, only heavier. */
 .explanation-rich strong {

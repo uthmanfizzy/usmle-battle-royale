@@ -5046,11 +5046,11 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   UWORLD ADVENTURE TAB — blue, to match the player page and to read at a glance
-   as a different job from Question Manager. Scoped under .ap-uworld so nothing
+   MEDWORLD ADVENTURE TAB — blue, to match the player page and to read at a glance
+   as a different job from Question Manager. Scoped under .ap-medworld so nothing
    here can leak into the Manager.
    ══════════════════════════════════════════════════════════════════════════════ */
-.ap-uworld {
+.ap-medworld {
   --uw-blue: #3f7fd6;
   --uw-blue-light: #7fb0e0;
 }
@@ -5128,28 +5128,28 @@
 }
 
 /* Recolour the reused Question Manager chrome from red/gold to the mode's blue. */
-.ap-uworld .ap-folder-btn.active {
+.ap-medworld .ap-folder-btn.active {
   background: rgba(63, 127, 214, 0.16) !important;
   border-color: var(--uw-blue) !important;
 }
 
-.ap-uworld .ap-folder-count {
+.ap-medworld .ap-folder-count {
   background: rgba(63, 127, 214, 0.2);
   color: var(--uw-blue-light);
 }
 
-.ap-uworld .ap-fh-count {
+.ap-medworld .ap-fh-count {
   background: rgba(63, 127, 214, 0.2);
   color: var(--uw-blue-light);
 }
 
-.ap-uworld .ap-btn-pri {
+.ap-medworld .ap-btn-pri {
   background: rgba(63, 127, 214, 0.9);
   border-color: var(--uw-blue);
   color: #fff;
 }
 
-.ap-uworld .ap-btn-pri:hover { background: var(--uw-blue); }
+.ap-medworld .ap-btn-pri:hover { background: var(--uw-blue); }
 
 @media (max-width: 700px) {
   .ap-uw-head { padding: 14px 16px; }

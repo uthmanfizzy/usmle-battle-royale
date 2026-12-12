@@ -356,19 +356,6 @@ export default {
       'BCR-ABL fusion': ['BCR-ABL is t(9;22) in CML.', 'CML with a huge spleen and basophilia.'],
     },
   },
-  uwc_ho028: {
-    hy: [
-      'Promyelocytes packed with needle-like Auer rods are APL.',
-      'APL granules release tissue factor and annexin II, causing DIC and fibrinolysis.',
-      'Look for oozing from IV sites, low fibrinogen, high D-dimer and prolonged PT/aPTT.',
-      'Start ATRA right away when APL is suspected, even before genetic confirmation.',
-    ],
-    n: {
-      't(9;22)': ['t(9;22) is CML, which does not usually cause DIC at diagnosis.', 'CML in chronic phase.'],
-      't(8;14)': ['t(8;14) is Burkitt lymphoma.', 'Starry-sky jaw or abdominal mass.'],
-      't(14;18)': ['t(14;18) is follicular lymphoma.', 'Indolent waxing and waning nodes.'],
-    },
-  },
   uwc_ho029: {
     hy: [
       'Multiple myeloma: CRAB features (hyperCalcemia, Renal failure, Anemia, Bone lesions).',
@@ -707,32 +694,6 @@ export default {
       'Vitamin deficiency': ['B12 or folate deficiency gives macrocytes and hypersegmented neutrophils.', 'Malnourished patient with megaloblastic pancytopenia.'],
     },
   },
-  uwc_ho055: {
-    hy: [
-      'Foreign DNA inside tumor nuclei means an integrating DNA virus: hepatitis B.',
-      'HBV-related HCC can arise without cirrhosis.',
-      'Paraneoplastic hypercoagulability helps explain a fatal pulmonary embolus.',
-      'HBV vaccination is the most effective way to prevent hepatocellular carcinoma worldwide.',
-    ],
-    n: {
-      'Hepatitis C virus': ['HCV is an RNA virus that never integrates into host DNA.', 'HCC on cirrhosis in a patient with chronic HCV.'],
-      'Epstein-Barr virus': ['EBV does not cause liver cancer.', 'Nasopharyngeal carcinoma or Burkitt lymphoma.'],
-      'HHV-8': ['HHV-8 causes Kaposi sarcoma.', 'Purple vascular skin lesions in AIDS.'],
-    },
-  },
-  uwc_ho056: {
-    hy: [
-      'Hemosiderin is aggregated, partly degraded ferritin.',
-      'It is golden-brown on H&E and blue with Prussian blue stain.',
-      'Transfusion iron loads macrophages first (Kupffer cells), then parenchymal cells.',
-      'Chelation therapy (deferasirox, deferoxamine) prevents organ damage.',
-    ],
-    n: {
-      'Glycolipid': ['Glycolipids build up in lysosomal storage disease (eg Gaucher), not from transfusions.', 'Gaucher disease with crinkled tissue-paper macrophages.'],
-      'Bilirubin': ['Bilirubin is excreted in bile, not stored in Kupffer cells.', 'Cholestasis with bile plugs.'],
-      'Lipofuscin': ['Lipofuscin is an aging pigment, Prussian blue negative.', 'Brown atrophy of the heart in old age.'],
-    },
-  },
   uwc_ho057: {
     hy: [
       'Ristocetin makes vWF bind platelet GP Ib; no agglutination means vWF or GP Ib is missing.',
@@ -861,19 +822,6 @@ export default {
       'Intestinal epithelial cells': ['Enterocytes absorb iron but do not secrete hepcidin.', 'A question about where ferroportin exports dietary iron.'],
       'Renal tubular cells': ['The kidney makes erythropoietin, not hepcidin (peritubular interstitial cells).', 'Erythropoietin production in response to hypoxia.'],
       'Bone marrow macrophages': ['Macrophages store and recycle iron; they are a target of hepcidin.', 'Iron trapped in marrow macrophages in anemia of chronic disease.'],
-    },
-  },
-  uwc_ho067: {
-    hy: [
-      'Clock-face plasma cells in the marrow mean multiple myeloma.',
-      'Excess light chains can form AL amyloid.',
-      'AL amyloid affects heart, kidneys, nerves, tongue (macroglossia) and skin (periorbital purpura).',
-      'Renal involvement presents as nephrotic syndrome.',
-    ],
-    n: {
-      'Splenic rupture': ['Myeloma does not cause massive splenomegaly.', 'EBV mononucleosis with splenomegaly and contact sports.'],
-      'Hepatic failure': ['Myeloma rarely causes liver failure.', 'Acetaminophen overdose or fulminant hepatitis.'],
-      'Cardiac tamponade': ['Pericardial effusion is not typical of myeloma.', 'Malignant pericardial effusion from lung or breast cancer.'],
     },
   },
   uwc_ho068: {

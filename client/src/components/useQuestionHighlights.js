@@ -5,7 +5,7 @@ import { normalizeHighlightRow } from '../utils/explanationHighlights';
 
 /**
  * Highlights and bold for one `questions` row, outside SoloGame: the same
- * explanation_highlights table and the same rules as UWorld Adventure.
+ * explanation_highlights table and the same rules as Medworld.
  *
  *   stem ('question' region)     official only: an admin (password) or a
  *                                moderator in Developer Mode bolds, italicises

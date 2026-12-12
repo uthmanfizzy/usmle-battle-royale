@@ -1,8 +1,8 @@
 'use strict';
 // node server/buzzfun/check.js — sanity checks for the built-in bank.
-const { BUZZ_BANK: VANILLA, BUZZ_UWORLD_BANK, BUZZ_TYPES, BUZZ_EXTRA } = require('./index');
-// Both banks: the vanilla decks and the UWorld cards.
-const BUZZ_BANK = [...VANILLA, ...BUZZ_UWORLD_BANK];
+const { BUZZ_BANK: VANILLA, BUZZ_MEDWORLD_BANK, BUZZ_TYPES, BUZZ_EXTRA } = require('./index');
+// Both banks: the vanilla decks and the Medworld cards.
+const BUZZ_BANK = [...VANILLA, ...BUZZ_MEDWORLD_BANK];
 let bad = 0;
 const seen = new Map();
 for (const c of BUZZ_BANK) {
@@ -16,12 +16,12 @@ for (const c of BUZZ_BANK) {
   // A few high-yield points each, one per line.
   const lines = c.explanation.split('\n');
   if (lines.length < 3) { console.log('fewer than 3 HY points', where, lines.length); bad++; }
-  // UWorld cards explain in full sentences, so they get a little more room.
-  const maxPoint = c.bank === 'uworld' ? 280 : 220;
+  // Medworld cards explain in full sentences, so they get a little more room.
+  const maxPoint = c.bank === 'medworld' ? 280 : 220;
   if (lines.some(l => l.length > maxPoint)) { console.log('point too long', where); bad++; }
-  // The right answer must not stand out from the wrong ones. (UWorld bank:
+  // The right answer must not stand out from the wrong ones. (Medworld bank:
   // the vanilla decks predate this rule.)
-  if (c.bank === 'uworld') {
+  if (c.bank === 'medworld') {
     const [answer, ...wrong] = c.options;
     if (/[([]/.test(answer) && !wrong.some(o => /[([]/.test(o))) { console.log('answer alone has brackets', where); bad++; }
     const longestWrong = Math.max(...wrong.map(o => o.length));
@@ -38,7 +38,7 @@ for (const [deck, map] of Object.entries(BUZZ_EXTRA)) {
   for (const id of Object.keys(map)) if (!ids.has(id)) { console.log('extra for unknown card', deck, id); bad++; }
 }
 const by = {};
-for (const c of BUZZ_BANK) { const k = (c.bank === 'uworld' ? 'uworld:' : '') + c.subject; by[k] = (by[k] || 0) + 1; }
+for (const c of BUZZ_BANK) { const k = (c.bank === 'medworld' ? 'medworld:' : '') + c.subject; by[k] = (by[k] || 0) + 1; }
 const topics = {};
 for (const c of BUZZ_BANK) topics[c.subject + ' · ' + c.topic] = (topics[c.subject + ' · ' + c.topic] || 0) + 1;
 console.log(by);

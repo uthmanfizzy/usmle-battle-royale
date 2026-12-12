@@ -4,7 +4,6 @@ import './StudyCalendar.css';
 
 import { SERVER_URL } from '../serverUrl';
 import { authHeaders } from '../auth';
-import { HiddenActivity } from './ActivityPrivacyNote';
 
 const MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -22,6 +21,43 @@ function intensity(seconds) {
   if (seconds <= 3 * 3600) return 3;
   if (seconds <= 4 * 3600) return 4;
   return 5;
+}
+
+// One colour per whole hour studied: index 0 = under 1h, 1 = 1h–2h, …,
+// 10 = 10h or more. Runs cool → hot so a long day stands out at a glance.
+// Every colour keeps white text readable.
+const HOUR_COLORS = [
+  '#3a2a78', // < 1h   dusk violet
+  '#2f4fd1', // 1h     royal blue
+  '#1d7fc4', // 2h     sky blue
+  '#0f8f8f', // 3h     teal
+  '#15883f', // 4h     green
+  '#5c8a10', // 5h     olive lime
+  '#a87a06', // 6h     amber
+  '#c85a10', // 7h     orange
+  '#c62828', // 8h     red
+  '#c2185b', // 9h     raspberry
+  '#9c1fc4', // 10h+   magenta
+];
+const hourIndex = secs => Math.min(HOUR_COLORS.length - 1, Math.floor((secs || 0) / 3600));
+const hourLabel = i => (i === 0 ? '<1h' : i === HOUR_COLORS.length - 1 ? `${i}h+` : `${i}h`);
+/** Inline colour for a day tile with study time; nothing for an empty day. */
+function hourStyle(secs) {
+  if (!secs || secs <= 0) return undefined;
+  const c = HOUR_COLORS[hourIndex(secs)];
+  return { background: c, color: '#fff', '--hc': c };
+}
+
+function HourKey({ className }) {
+  return (
+    <span className={className} aria-label="Colour key: hours studied">
+      {HOUR_COLORS.map((c, i) => (
+        <span key={c} className="hour-key-item">
+          <i style={{ background: c, borderColor: c }} />{hourLabel(i)}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 // A duration short enough for a calendar tile. Minutes are dropped past the
@@ -48,7 +84,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
   const [dayMap, setDayMap]     = useState({});                   // 'YYYY-MM-DD' -> seconds
   const [loading, setLoading]   = useState(true);
   const [selected, setSelected] = useState(null);                 // { date, day, seconds }
-  const [hidden, setHidden]     = useState(null);                 // the owner's visibility when we may not see it
+  const [locked, setLocked]     = useState(false);                // days are shown but do not open the private Daily Activity log
 
   useEffect(() => {
     if (!userId) return;
@@ -59,7 +95,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
       .then(r => (r.ok ? r.json() : { days: [] }))
       .then(d => {
         if (cancelled) return;
-        setHidden(d.hidden ? (d.visibility || 'private') : null);
+        setLocked(Boolean(d.locked || d.hidden));
         const map = {};
         for (const row of d.days || []) map[row.date] = row.seconds || 0;
         setDayMap(map);
@@ -92,7 +128,6 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
   for (let i = 0; i < leadBlanks; i++) cells.push(null);
   for (let d = 1; d <= daysInMonth; d++) cells.push(d);
 
-  if (hidden) return <HiddenActivity visibility={hidden} what="study calendar" />;
 
   if (celestial) {
     // Month totals: average and "days studied" count only the days that have
@@ -137,11 +172,12 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
                 type="button"
                 className={`scc-day scc-lvl-${lvl}${isToday ? ' is-today' : ''}${future ? ' is-future' : ''}${selected?.day === d ? ' is-sel' : ''}`}
                 disabled={future}
+                style={future ? undefined : hourStyle(secs)}
                 onClick={() => {
                   setSelected({ date: dateKey(d), day: d, seconds: secs });
-                  if (secs > 0 && userId) window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
+                  if (secs > 0 && userId && !locked) window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
                 }}
-                title={secs > 0 ? `${formatStudyTime(secs)} studied — open this day's activity` : 'No study time recorded'}
+                title={secs > 0 ? (locked ? `${formatStudyTime(secs)} studied` : `${formatStudyTime(secs)} studied — open this day's activity`) : 'No study time recorded'}
               >
                 <span className="scc-num">{d}</span>
                 {isToday && <span className="scc-today">Today</span>}
@@ -152,8 +188,8 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
         </div>
         <div className="scc-foot">
           <p className="scc-detail">
-            {sel && <><b>{selDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</b> · {sel.seconds > 0 ? formatStudyTime(sel.seconds) : 'no study time'}</>}
-            {onSeeActivity && (
+            {sel && <><b>{selDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</b> · {sel.seconds > 0 ? formatStudyTime(sel.seconds) : 'no study time'}{locked && sel.seconds > 0 ? ' · 🔒 activity log is private' : ''}</>}
+            {onSeeActivity && !locked && (
               <button type="button" className="scc-link" onClick={onSeeActivity}>
                 See daily activity
                 <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" /></svg>
@@ -161,7 +197,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
             )}
           </p>
           <span className="scc-legend" aria-hidden="true">
-            Less <i className="scc-lvl-0" /><i className="scc-lvl-1" /><i className="scc-lvl-2" /><i className="scc-lvl-3" /><i className="scc-lvl-4" /> More
+            <HourKey className="hour-key" />
           </span>
         </div>
       </div>
@@ -191,18 +227,19 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
           return (
             <button
               key={d}
-              className={`sc-cell sc-day sc-lvl-${lvl}${sel ? ' sc-day--sel' : ''}${secs > 0 ? ' sc-day--open' : ''}`}
+              style={hourStyle(secs)}
+              className={`sc-cell sc-day sc-lvl-${lvl}${sel ? ' sc-day--sel' : ''}${secs > 0 && !locked ? ' sc-day--open' : ''}`}
               // A day with time opens its own activity log; a day without has
               // nothing to show, so it only selects and says so below rather
               // than sending you to an empty page.
               onClick={() => {
                 setSelected({ date: dateKey(d), day: d, seconds: secs });
-                if (secs > 0 && userId) {
+                if (secs > 0 && userId && !locked) {
                   window.location.href = `/activity/${userId}?date=${dateKey(d)}`;
                 }
               }}
               title={secs > 0
-                ? `${formatStudyTime(secs)} studied — open this day's activity`
+                ? (locked ? `${formatStudyTime(secs)} studied` : `${formatStudyTime(secs)} studied — open this day's activity`)
                 : 'No study time recorded'}
             >
               <span className="sc-day-num">{d}</span>
@@ -218,7 +255,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
         ) : selected ? (
           selected.seconds > 0 ? (
             <span>
-              <strong>{MONTHS[month - 1].slice(0, 3)} {selected.day}</strong> — {formatStudyTime(selected.seconds)} studied
+              <strong>{MONTHS[month - 1].slice(0, 3)} {selected.day}</strong> — {formatStudyTime(selected.seconds)} studied{locked && <span className="sc-detail-muted"> · 🔒 activity log is private</span>}
             </span>
           ) : (
             <span className="sc-detail-muted">
@@ -226,14 +263,7 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
             </span>
           )
         ) : (
-          <span className="sc-legend">
-            <span className="sc-legend-swatch sc-lvl-0" /> none
-            <span className="sc-legend-swatch sc-lvl-1" /> &lt;30m
-            <span className="sc-legend-swatch sc-lvl-2" /> 30m–2h
-            <span className="sc-legend-swatch sc-lvl-3" /> 2h–3h
-            <span className="sc-legend-swatch sc-lvl-4" /> 3h+
-            <span className="sc-legend-swatch sc-lvl-5" /> 4h+
-          </span>
+          <HourKey className="sc-legend hour-key" />
         )}
       </div>
     </div>

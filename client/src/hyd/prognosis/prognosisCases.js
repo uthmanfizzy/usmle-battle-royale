@@ -1,5 +1,5 @@
 /**
- * HY Prognosis · Qbank — the "Prognosis" notes (86 UWorld / MTB / NBME
+ * HY Prognosis · Qbank — the "Prognosis" notes (86 Medworld / MTB / NBME
  * prognosis points) as fast HY Fun cards.
  *
  * Each row (prognosisRows.js): [subject, kind, stem, answer, distractors, note]
@@ -83,6 +83,21 @@ export const PROG_DATA = Object.fromEntries(PROG_SUBJECTS.map(({ id: subj }) => 
     chapters: kinds.map(k => ({ id: `pg-${subj}-${k}`, name: KINDS[k].name, icon: KINDS[k].icon, tint: KINDS[k].tint, blurb: `${SUBJ_OF[subj].name}: ${KINDS[k].name.toLowerCase()}` })),
   }];
 }));
+
+// "All systems · mixed": every card in one shuffled pool across all systems. Its wards are
+// the kinds of fact across every system (copies of the cards filed under
+// pg-all-<kind>; ids unchanged, so progress and ratings are shared with the
+// system-by-system view). Added after PROG_DATA is built so it is not a system itself.
+{
+  const kindOf = (c) => Object.keys(KINDS).find(k => c.chapter.endsWith(`-${k}`));
+  const kinds = Object.keys(KINDS).filter(k => PROG_CASES.some(c => kindOf(c) === k));
+  PROG_DATA.all = {
+    cases: PROG_CASES.map(c => ({ ...c, chapter: `pg-all-${kindOf(c)}` })),
+    chapters: kinds.map(k => ({ id: `pg-all-${k}`, name: KINDS[k].name, icon: KINDS[k].icon, tint: KINDS[k].tint, blurb: `All systems · mixed: ${KINDS[k].name.toLowerCase()}` })),
+  };
+  PROG_SUBJECTS.unshift({ id: 'all', name: 'All systems · mixed', icon: '🎲', open: true });
+}
+
 
 export const PROG_BY_ID = Object.fromEntries(PROG_CASES.map(c => [c.id, { ...c, name: c.a }]));
 export const PROG_CHAPTERS = Object.values(PROG_DATA).flatMap(d => d.chapters);

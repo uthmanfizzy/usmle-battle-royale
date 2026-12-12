@@ -15,7 +15,9 @@ const path       = require('path');
 const multer     = require('multer');
 const AdmZip     = require('adm-zip');
 const os         = require('os');
+const { attachStoryWorld } = require('./storyWorld');
 const { fromDb, toDb, toPublicQuestion, answerResultPayload, normalizeImport, withShuffledOptions,
+  RENAMED_MODE_IDS, currentModeId, currentGameModes,
   MAX_OPTION_IMAGES, normalizeOptionImages, optionImagesToDb,
   MAX_STEM_IMAGES, normalizeStemImages, stemImagesToDb, mergeStemImages,
         normalizeExplanationImages, explanationImagesToDb, mergeExplanationImages,
@@ -118,6 +120,15 @@ app.options('*', cors(corsOptions));
 app.set('trust proxy', 1); // needed for secure cookies behind Railway's proxy
 app.use(compression()); // gzip compress all responses
 app.use(express.json({ limit: '10mb' }));
+
+// Medworld's API used to live under /api/uworld-questions/. A tab still running
+// the old page keeps calling those addresses until it reloads, so they are
+// answered by the new routes rather than failing.
+const OLD_MEDWORLD_API = '/api/uworld-questions/';
+app.use((req, _res, next) => {
+  if (req.url.startsWith(OLD_MEDWORLD_API)) req.url = '/api/medworld-questions/' + req.url.slice(OLD_MEDWORLD_API.length);
+  next();
+});
 
 // Simple per-IP rate limit for endpoints that write on a user's behalf, so a
 // script can't hammer them. In-memory: fine for this single instance.
@@ -564,7 +575,7 @@ let gameSettings = {
   // changes until an admin actually sets one.
   questionBankTimers: {},
   // Which subjects each question-bank mode shows, keyed by mode id:
-  // { uworld_adventure: ['cardiology', ...], saudi_mle: [...] }.
+  // { medworld: ['cardiology', ...], saudi_mle: [...] }.
   // A mode ABSENT here falls back to the global subjects.active flag, so
   // nothing changes until an admin configures that mode — and each bank can
   // then show a different set without a second copy of the subject list.
@@ -579,12 +590,12 @@ let gameSettings = {
   // them as complements and ticking a subject back on actually brings it
   // back.
   //
-  // UWorld Adventure ships without Anatomy, Genetics & Embryology and
+  // Medworld ships without Anatomy, Genetics & Embryology and
   // Haematology. Haematology & Oncology is a DIFFERENT subject and stays.
   // Only this bank: the same three are untouched in Saudi MLE, ORE/LDS,
   // Mehlman and everywhere else.
   questionBankHiddenSubjects: {
-    uworld_adventure: ['anatomy', 'genetics', 'haematology'],
+    medworld: ['anatomy', 'genetics', 'haematology'],
   },
   // Section 3: Lobby
   maxPlayersPerLobby: 10,
@@ -697,6 +708,18 @@ async function loadSettingsFromDB() {
         loadedSettings.hardModeExplanationTime = loadedSettings.hard_mode_explanation_time;
       }
 
+      // Per-bank settings saved before Medworld's rename are keyed by its old
+      // id. Move them to the new one (questionBankSubjects, questionBankTimers,
+      // questionBankHiddenSubjects, ...); the next save persists the new keys.
+      for (const value of Object.values(loadedSettings)) {
+        if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+        for (const [oldId, newId] of Object.entries(RENAMED_MODE_IDS)) {
+          if (!(oldId in value)) continue;
+          if (!(newId in value)) value[newId] = value[oldId];
+          delete value[oldId];
+        }
+      }
+
       gameSettings = { ...gameSettings, ...loadedSettings };
 
       // One-time migration: journey unlock threshold default dropped 80 → 50.
@@ -801,6 +824,8 @@ const systemSprint = require('./systemsprint/game')({
   shuffle:      (arr) => shuffle(arr),
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
   lobbyPayload: (lobby) => lobbyPayload(lobby),
+  // Image mode's figures, imported through Admin (never in this repo).
+  getImageUrls: () => gameSettings.psychosisImages || {},
 });
 const globalLeaderboard = new Map(); // username → { wins, gamesPlayed, highScore }
 
@@ -1176,7 +1201,7 @@ function streakSnapshot(lobby) {
 
 const BUZZ_FUN_ROUNDS = 30;
 // The built-in card bank (server/buzzfun): high-yield buzzwords by subject.
-const { BUZZ_BANK, BUZZ_UWORLD_BANK, BUZZ_BANKS } = require('./buzzfun');
+const { BUZZ_BANK, BUZZ_MEDWORLD_BANK, BUZZ_BANKS } = require('./buzzfun');
 
 /**
  * Buzz Fun's own pool: the built-in cards plus any an admin has tagged
@@ -1185,15 +1210,15 @@ const { BUZZ_BANK, BUZZ_UWORLD_BANK, BUZZ_BANKS } = require('./buzzfun');
  * or the lobby's single subject. Narrowing is skipped if it would leave too
  * few cards for a game.
  *
- * With the host's bank set to "uworld" (duelOptions.buzzBank) the pool is the
- * UWorld Buzz Fun cards instead — one per UWorld Adventure question — and
+ * With the host's bank set to "medworld" (duelOptions.buzzBank) the pool is the
+ * Medworld Buzz Fun cards instead — one per Medworld question — and
  * admin cards are left out.
  */
 function buzzFunOwnPool(lobby) {
   const opts = lobby.duelOptions ? sanitizeDuelOptions(lobby.duelOptions) : null;
   let pool;
-  if (opts && opts.buzzBank === 'uworld') {
-    pool = [...BUZZ_UWORLD_BANK];
+  if (opts && opts.buzzBank === 'medworld') {
+    pool = [...BUZZ_MEDWORLD_BANK];
   } else {
     const admin = questionBank.filter(q => (q.game_modes || []).includes('buzz_fun'));
     const seen = new Set(admin.map(q => String(q.question || '').trim().toLowerCase()));
@@ -1264,8 +1289,8 @@ function buzzFunWrongPool(lobby, days) {
   const wrong = buzzLobbyWrong(lobby, days);
   if (!wrong.size) return [];
   let pool;
-  if (opts && opts.buzzBank === 'uworld') {
-    pool = [...BUZZ_UWORLD_BANK];
+  if (opts && opts.buzzBank === 'medworld') {
+    pool = [...BUZZ_MEDWORLD_BANK];
   } else {
     const admin = questionBank.filter(q => (q.game_modes || []).includes('buzz_fun'));
     const seen = new Set(admin.map(q => String(q.question || '').trim().toLowerCase()));
@@ -1387,7 +1412,7 @@ function buzzScopeLabel(lobby, cards) {
     const names = opts.topics.map(k => k.split('::')[1]).filter(Boolean);
     return names.length === 1 ? names[0] : `these ${names.length} topics`;
   }
-  const names = opts && opts.buzzBank === 'uworld' ? BUZZ_UWORLD_SUBJECT_NAMES : BUZZ_SUBJECT_NAMES;
+  const names = opts && opts.buzzBank === 'medworld' ? BUZZ_MEDWORLD_SUBJECT_NAMES : BUZZ_SUBJECT_NAMES;
   const subs = [...new Set(cards.map(q => String(q.subject || '').toLowerCase()).filter(Boolean))];
   if (!subs.length || subs.length > 3) return 'this selection';
   const words = subs.map(x => names[x] || x.charAt(0).toUpperCase() + x.slice(1));
@@ -1646,7 +1671,7 @@ function processBuzzFunAnswers(lobby) {
         score: player.score, explanation,
         streak: sr.streak, onFire: sr.onFire, pointsEarned,
         // So the browser can keep its own list of missed cards.
-        buzzCard: { id: q.id == null ? null : String(q.id), subject: String(q.subject || '').toLowerCase(), bank: lobby.duelOptions?.buzzBank === 'uworld' ? 'uworld' : 'vanilla' },
+        buzzCard: { id: q.id == null ? null : String(q.id), subject: String(q.subject || '').toLowerCase(), bank: lobby.duelOptions?.buzzBank === 'medworld' ? 'medworld' : 'vanilla' },
       },
     });
     if (!player.isBot && lobby.buzzLastAnswer) lobby.buzzLastAnswer.set(player.id, payload);
@@ -2224,8 +2249,9 @@ function sanitizeDuelOptions(raw) {
         .map(t => t.trim().slice(0, 100)))].slice(0, 40)
     : [];
   // Buzz Fun's card bank: the original ("vanilla") decks, or the cards made
-  // from UWorld Adventure questions. Anything else is vanilla.
-  const buzzBank = BUZZ_BANKS.includes(o.buzzBank) ? o.buzzBank : 'vanilla';
+  // from Medworld questions. Anything else is vanilla.
+  const askedBank = currentModeId(o.buzzBank);
+  const buzzBank = BUZZ_BANKS.includes(askedBank) ? askedBank : 'vanilla';
   // Buzz Fun: how many cards the host wants. null = the default (30 mixed,
   // up to 60 in topic focus); 0 = every card available; otherwise 5–300.
   const bc = Number.parseInt(o.buzzCards, 10);
@@ -2430,7 +2456,7 @@ function beginPvpDuel(lobby, journeyPool) {
     gameMode: 'pvp_duel', message: 'Duel begins!', startingHp: PVP_DUEL_STARTING_HP,
     duelOptions: opts,
     // What the pool ACTUALLY was. When it differs from what was asked for,
-    // the client says so rather than leaving the host to wonder why a UWorld
+    // the client says so rather than leaving the host to wonder why a Medworld
     // duel is serving Battle Royale questions.
     duelSource: usedSource,
     // What the systems filter actually came to. Empty either because the host
@@ -2947,6 +2973,8 @@ async function awardXP(lobby, sorted) {
         // timeline entry over it would be worse.
         const { error: actErr } = await sessionWrite(row, (r) =>
           supabase.from('activity_sessions').insert(r));
+        // The match's questions go on the player's live counter for friends.
+        if (row.questions_answered > 0) social.addAnswered(sock.userId, row.questions_answered, { date: socketLocalDate(sock), tz: sock.tzOffset });
         if (actErr) {
           console.error(`[activity_sessions] insert failed for ${player.username} —`, actErr.message);
         }
@@ -3065,11 +3093,11 @@ async function recordQuestionSeen(userId, question, { answered, correct }) {
  *
  * ── A match does not spend a question bank ──────────────────────────────
  *
- * A question that belongs to a bank — UWorld Adventure, Saudi MLE, Mehlman
+ * A question that belongs to a bank — Medworld, Saudi MLE, Mehlman
  * Rapid Fire, ORE/LDS, OET — is NOT recorded here, because this table is
  * what those banks mean by "met": it drives the unseen pool, the completion
  * total and the daily pace. Since online modes can be pointed at a bank's
- * questions, a Medathon or a duel was quietly spending the UWorld Adventure
+ * questions, a Medathon or a duel was quietly spending the Medworld
  * plan — questions you raced through once, against a clock, with no
  * explanation and no rating, were being struck off a bank you had not
  * actually studied. The bank is a syllabus; a match is not a study session
@@ -3103,7 +3131,7 @@ function trackPlayerAnswer(playerId, question, { answered, correct }) {
   // activity row. Counted BEFORE the bank gate below on purpose: the two
   // are different books. "You answered 38 questions in a duel today" is
   // true and worth showing on Daily Activity; "those 38 are struck off the
-  // UWorld Adventure syllabus" is not. A match should show its work without
+  // Medworld syllabus" is not. A match should show its work without
   // spending a bank's plan.
   if (answered) {
     const lobby = lobbies.get(sock.lobbyId);
@@ -4191,17 +4219,7 @@ function lobbiesByUser() {
   return out;
 }
 
-async function areFriends(a, b) {
-  if (!supabase || !a || !b || a === b) return false;
-  if (!UUID_RE.test(String(a)) || !UUID_RE.test(String(b))) return false;
-  const { data } = await supabase
-    .from('friends')
-    .select('id')
-    .eq('status', 'accepted')
-    .or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`)
-    .limit(1);
-  return Boolean(data?.length);
-}
+// areFriends(a, b) is defined further down (hoisted).
 
 // Sends `fromUserId`'s lobby invite to `toUserId`. The sender must be in the
 // (still waiting) lobby and be friends with the one they invite.
@@ -4272,6 +4290,24 @@ io.on('connection', (socket) => {
       if (data?.username) username = data.username;
     } catch { /* keep the fallback */ }
     io.to(`user_${fromUserId}`).emit('lobby_invite_declined', { userId: socket.tokenUserId, username });
+  });
+
+  // Story Mode: admins walking Autumn Crossing see each other (server/storyWorld.js).
+  attachStoryWorld(io, socket, {
+    isAdmin: async (s, adminPassword) => {
+      if (adminPassword) {
+        const req = { headers: { 'x-admin-password': adminPassword }, ip: s.handshake.address };
+        if (isOwnerPassword(req)) return true;
+      }
+      if (!s.tokenUserId || !supabase) return false;
+      const { data, error } = await supabase.from('users').select('is_admin').eq('id', s.tokenUserId).maybeSingle();
+      return !error && !!data?.is_admin;
+    },
+    nameOf: async (userId) => {
+      if (!supabase) return null;
+      const { data } = await supabase.from('users').select('username').eq('id', userId).maybeSingle();
+      return data?.username || null;
+    },
   });
 
   // Handle user coming online
@@ -5176,7 +5212,7 @@ io.on('connection', (socket) => {
         const elapsed = Math.round((Date.now() - lobby.sessionStartedAt) / 1000);
         const seconds = Math.min(elapsed, Math.max(1, rounds) * MEDJINX_MAX_SECONDS_PER_ROUND);
         if (seconds >= 15) {
-          logStudySession({
+          logStudySessionCounted({
             userId: socket.userId, gameMode: 'medjinx', subject: lobby.subject || null,
             seconds, questions: rounds, outcomeType: 'win_loss', isWin: false,
             studyDate: resolveLocalDate(socketLocalDate(socket)),
@@ -5242,7 +5278,7 @@ app.get('/api/system-sprint/home', rateLimit(120, 60000), (req, res) => {
     .slice(0, 8)
     .map(l => {
       const o = systemSprint.sanitizeOptions(l.ssOptions);
-      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count };
+      return { players: l.players.size, host: l.players.get(l.hostId)?.username || null, system: o.system, exam: o.exam, count: o.count, images: o.images };
     });
   res.json({
     online: io.engine.clientsCount,
@@ -5379,10 +5415,22 @@ require('./faimages')({ getSupabase: () => supabase, shuffle: (arr) => shuffle(a
   .mount(app, { rateLimit, adminAuth });
 // FA HY Qs — high-yield vignettes per First Aid chapter (bank is code: server/fahyq).
 require('./fahyq').mount(app, { rateLimit });
+// FA Clinical Journeys — First Aid Journey's Step 2 CK Qbank: four-layer journeys
+// (bank is code: server/fajourney; per-layer progress in fa_journey_progress).
+require('./fajourney').mount(app, { rateLimit, requireAuth, getSupabase: () => supabase, isMissingTable });
 // Inner Circle — the Step 2 CK Story Mode campaign; its Qbank banks are code (server/innercircle).
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
-require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, logStudySession, imagesFor: (ids) => stemImagesByIds(ids) });
+// Friends: direct messages + the opt-in live "questions today" counter (server/social).
+const social = require('./social')({ app, supabase, requireAuth, rateLimit });
+// My knowledge gaps, for "Talk to ChatGPT about my gaps" (/my-gaps).
+require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
+// Matches counted on the server go on the live counter when they are logged.
+const logStudySessionCounted = (o) => {
+  if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });
+  return logStudySession(o);
+};
+require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, logStudySession: logStudySessionCounted, imagesFor: (ids) => stemImagesByIds(ids) });
 // FA Trivia — quick-fire First Aid trivia per chapter (bank is code: server/fatrivia).
 require('./fatrivia').mount(app, { rateLimit });
 
@@ -5603,11 +5651,11 @@ const QUESTION_SEEN_MAX_BATCH = 100;
 const UNSEEN_DEFAULT_LIMIT    = 20;
 const UNSEEN_MAX_LIMIT        = 100;
 
-// The game_modes tag that scopes the UWorld Adventure pool. Both readers below
+// The game_modes tag that scopes the Medworld pool. Both readers below
 // (/api/questions/unseen and question-bank-progress) MUST apply it — if only one
 // did, the pacing maths would count a pool the session never serves. Mirrors the
-// admin's UWORLD_MODE constant and its special folder id.
-const UWORLD_MODE = 'uworld_adventure';
+// admin's MEDWORLD_MODE constant and its special folder id.
+const MEDWORLD_MODE = 'medworld';
 
 // JSONB CONTAINMENT TRAP: `game_modes` is jsonb, and supabase-js serializes a
 // JS array argument as a POSTGRES array literal ({x}) — which errors against a
@@ -5615,9 +5663,9 @@ const UWORLD_MODE = 'uworld_adventure';
 // be pre-serialized as JSON (["x"]) instead. Verified both ways against the live
 // table: the array form errors, this form matches. Use this constant for every
 // game_modes containment filter; never pass a bare array.
-const UWORLD_MODE_JSON = JSON.stringify([UWORLD_MODE]);
+const MEDWORLD_MODE_JSON = JSON.stringify([MEDWORLD_MODE]);
 
-// Question-bank modes: the "pick a subject, pace the bank down" family. UWorld
+// Question-bank modes: the "pick a subject, pace the bank down" family. Medworld
 // Adventure was the first, Saudi MLE the second — the SAME endpoints pointed at
 // a differently-tagged pool, which is why the tag is a request parameter rather
 // than a constant. Mirrors client/src/questionBankModes.js.
@@ -5625,7 +5673,7 @@ const UWORLD_MODE_JSON = JSON.stringify([UWORLD_MODE]);
 // Whitelisted, never passed through: this string goes straight into a
 // game_modes containment filter, so an arbitrary one from the query would let a
 // caller scope these endpoints to any tag they liked.
-const QUESTION_BANK_MODE_IDS = ['uworld_adventure', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts', 'medrx'];
+const QUESTION_BANK_MODE_IDS = ['medworld', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts', 'medrx'];
 
 // Mehlman Rapid Fire is split by exam. Step 1 questions carry the bank's own
 // tag and Step 2 CK questions carry mehlman_rapid_fire_step2, so each step is
@@ -5648,17 +5696,17 @@ function mergeGameModes(existing, incoming) {
 }
 
 function modeTagFrom(req) {
-  const m = (req.query.mode || '').toString();
-  return QUESTION_BANK_MODE_IDS.includes(m) ? m : UWORLD_MODE;
+  const m = currentModeId((req.query.mode || '').toString());
+  return QUESTION_BANK_MODE_IDS.includes(m) ? m : MEDWORLD_MODE;
 }
 
-// Same jsonb containment rule as UWORLD_MODE_JSON above — pre-serialized JSON,
+// Same jsonb containment rule as MEDWORLD_MODE_JSON above — pre-serialized JSON,
 // never a bare array.
 const modeJson = (tag) => JSON.stringify([tag]);
 
-// The activity_sessions.game_mode each bank logs under. UWorld keeps its
+// The activity_sessions.game_mode each bank logs under. Medworld keeps its
 // original value so every row already written keeps its Daily Activity label;
-// a new bank gets its own, or it would show up as "UWorld Adventure".
+// a new bank gets its own, or it would show up as "Medworld".
 // Mirrors activityMode in client/src/questionBankModes.js.
 // The subject ids one bank shows, or null when that bank has no configuration
 // and should fall back to the global active flag. An empty array is treated as
@@ -5699,13 +5747,13 @@ function bankShowsSubject(modeId, subject) {
 }
 
 const QUESTION_BANK_ACTIVITY_MODE = {
-  uworld_adventure: 'question_bank_practice',
+  medworld: 'question_bank_practice',
   saudi_mle:        'saudi_mle_practice',
   ore_lds:          'ore_lds_practice',
   mehlman_rapid_fire: 'mehlman_rapid_fire_practice',
   mehlman_rapid_fire_step2: 'mehlman_rapid_fire_practice',
   oet:              'oet_practice',
-  // Clinical was missing here, so its sessions were logged as UWorld.
+  // Clinical was missing here, so its sessions were logged as Medworld.
   clinical:         'clinical_practice',
   amboss_200_concepts: 'amboss_200_concepts_practice',
   medrx:            'medrx_practice',
@@ -5717,9 +5765,9 @@ const QUESTION_BANK_ACTIVITY_MODE = {
 // different questions. Keeping them apart also means a question can be rated
 // AND shelved, which is the common case — you rate to move on, precisely
 // because you have not read the thing.
-const SAVED_EXPL_TABLE = 'uworld_saved_explanations';
+const SAVED_EXPL_TABLE = 'medworld_saved_explanations';
 
-// Self-assessment buckets a UWorld Adventure question can be rated into after
+// Self-assessment buckets a Medworld question can be rated into after
 // answering — same five categories (and exact value strings) HY Flashcards
 // already uses for its own rating pile picker, kept identical for a familiar
 // UX and because the client renders both from the same icon/label list.
@@ -5728,7 +5776,7 @@ const SAVED_EXPL_TABLE = 'uworld_saved_explanations';
 // CHECK constraint on this column, so adding it here alone is not enough: the
 // constraint block at the end of server/schema.sql has to be run or every
 // rating into it is rejected.
-const UWORLD_RATINGS = ['knowledge_gap', 'careless_miss', 'lucky_guess', 'somewhat_know', 'fully_understood', 'long_term_memory'];
+const MEDWORLD_RATINGS = ['knowledge_gap', 'careless_miss', 'lucky_guess', 'somewhat_know', 'fully_understood', 'long_term_memory'];
 
 // ON CONFLICT needs a unique index on (user_id, question_id). A part-run
 // migration can leave the table there but the index absent, and Postgres then
@@ -5744,7 +5792,7 @@ function isMissingUniqueIndex(error) {
 // Every branch here is a cause that used to present identically: nothing saved,
 // nothing reported, empty piles.
 function describeRatingWriteError(error) {
-  if (isMissingTable(error, 'uworld_question_ratings')) return 'missing_table';
+  if (isMissingTable(error, 'medworld_question_ratings')) return 'missing_table';
   if (isMissingUniqueIndex(error))                      return 'missing_unique_index';
   if (isMissingColumn(error))                           return 'missing_column';
   if (error?.code === '23503')                          return 'unknown_question';
@@ -5833,7 +5881,7 @@ app.post('/api/questions/seen', requireAuth, async (req, res) => {
  * future caller can hand these straight to SoloGame. Fails soft to [].
  */
 app.get('/api/questions/unseen', requireAuth, async (req, res) => {
-  // Which bank this request is about — UWorld Adventure or Saudi MLE.
+  // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
   if (!supabase) return res.json({ questions: [] });
 
@@ -5849,14 +5897,14 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
     const PAGE = 200;
     // MW Original: questions this player reported as faulty stay out of their
     // sets until an admin marks them fixed.
-    const reported = modeTagFrom(req) === 'uworld_adventure'
+    const reported = modeTagFrom(req) === 'medworld'
       ? await openIssueIdsFor(req.userId, 'mw_original').catch(() => new Set())
       : new Set();
     for (let page = 0; out.length < limit; page++) {
       let q = supabase
         .from('questions')
         .select('*')
-        // EXCLUSIVE to tagged content: a question must carry the UWorld tag AND
+        // EXCLUSIVE to tagged content: a question must carry the Medworld tag AND
         // match the subject. Untagged questions are invisible here even when
         // their category matches, so the mode's pool is only what an admin has
         // deliberately put in it. JSONB containment, served by the existing
@@ -5913,6 +5961,16 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
  */
 const AMBOSS200_TAG = JSON.stringify(['amboss_200_concepts']);
 const AMBOSS200_HY = require('./amboss200/hy');
+// 200 Concepts · Concise: a short stem per question (?concise=1 on /run).
+const AMBOSS200_CONCISE = require('./amboss200/concise');
+// The concise stem, with {table} filled from the full stem's table rows.
+function amboss200ConciseStem(id, full) {
+  const short = AMBOSS200_CONCISE[id];
+  if (!short) return full;
+  if (!short.includes('{table}')) return short;
+  const rows = String(full || '').split(/\r?\n/).filter(l => l.includes('|'));
+  return short.replace('{table}', rows.join('\n'));
+}
 
 // The catalog only needs these; the full rows carry data:-URI figures.
 const AMBOSS200_LIGHT = 'id, question_id, category';
@@ -5971,7 +6029,8 @@ app.get('/api/amboss200/run', requireAuth, async (req, res) => {
   const scope = ['unseen', 'missed'].includes(req.query.scope) ? req.query.scope : 'all';
   const count = Math.min(200, Math.max(1, parseInt(req.query.count, 10) || 20));
   // Optional "study by my rating": any of the six ratings and/or 'unrated'.
-  const ratingFilter = String(req.query.ratings || '').split(',').filter(k => UWORLD_RATINGS.includes(k) || k === 'unrated');
+  const ratingFilter = String(req.query.ratings || '').split(',').filter(k => MEDWORLD_RATINGS.includes(k) || k === 'unrated');
+  const concise = req.query.concise === '1';
   try {
     let rows = await amboss200Rows(subjects);
     if (ratingFilter.length) {
@@ -5987,7 +6046,10 @@ app.get('/api/amboss200/run', requireAuth, async (req, res) => {
     }
     const picked = shuffle(rows).slice(0, count).map(r => {
       const q = fromDb(r);
-      return { ...q, hy: AMBOSS200_HY[q.id] || null };
+      const out = { ...q, hy: AMBOSS200_HY[q.id] || null };
+      // Concise swaps only the stem: choices, answer, figure and HY card stay.
+      if (concise) out.question = amboss200ConciseStem(q.id, q.question);
+      return out;
     });
     res.json({ questions: picked });
   } catch (err) {
@@ -6029,7 +6091,7 @@ async function aqbSelectAll(build) {
   }
 }
 
-// amboss_qbank_answers.rating (the six recall ratings, UWORLD_RATINGS) came
+// amboss_qbank_answers.rating (the six recall ratings, MEDWORLD_RATINGS) came
 // after the first release: read it optimistically and stop asking for good
 // once a query proves the column missing, so answers keep working meanwhile.
 let hasAqbRating = true;
@@ -6133,7 +6195,7 @@ app.get('/api/amboss-qbank/questions', requireAuth, async (req, res) => {
   if (legacy) for (const n of String(req.query.blocks || '').split(',').slice(0, 50)) add(legacy, n);
   const scope = AQB_SCOPES.includes(req.query.scope) ? req.query.scope : 'all';
   // Optional "study by my rating": any of the six ratings and/or 'unrated'.
-  const ratingFilter = String(req.query.ratings || '').split(',').filter(k => UWORLD_RATINGS.includes(k) || k === 'unrated');
+  const ratingFilter = String(req.query.ratings || '').split(',').filter(k => MEDWORLD_RATINGS.includes(k) || k === 'unrated');
   if (!picks.size) return res.status(400).json({ error: 'Pick at least one system or block.' });
   try {
     const sysList = [...picks.keys()];
@@ -6190,7 +6252,7 @@ app.post('/api/amboss-qbank/rate', requireAuth, async (req, res) => {
   const id = String(req.body?.question_id || '');
   const rating = String(req.body?.rating || '');
   if (!/^AQB-[A-Z0-9-]+$/.test(id)) return res.status(400).json({ error: 'Bad question id.' });
-  if (!UWORLD_RATINGS.includes(rating)) return res.status(400).json({ error: `rating must be one of: ${UWORLD_RATINGS.join(', ')}` });
+  if (!MEDWORLD_RATINGS.includes(rating)) return res.status(400).json({ error: `rating must be one of: ${MEDWORLD_RATINGS.join(', ')}` });
   try {
     const { data, error } = await supabase.from('amboss_qbank_answers')
       .update({ rating }).eq('user_id', req.userId).eq('question_id', id).select('question_id');
@@ -6247,9 +6309,9 @@ app.get('/admin/amboss-qbank/summary', adminAuth, async (req, res) => {
 });
 
 /**
- * POST /api/uworld-questions/:questionId/rate   { rating }
+ * POST /api/medworld-questions/:questionId/rate   { rating }
  *
- * Self-assessment rating for a UWorld Adventure question, shown on the
+ * Self-assessment rating for a Medworld question, shown on the
  * confirm-style prompt below the explanation. One row per (user, question) —
  * re-rating overwrites in place (no history), same design as
  * hy_flashcard_ratings: a rating always reflects the student's MOST RECENT
@@ -6262,10 +6324,10 @@ app.get('/admin/amboss-qbank/summary', adminAuth, async (req, res) => {
  * pre-validating (this is a single write, not a batch, so there is nothing
  * else in the request that a bad id could take down with it).
  */
-app.post('/api/uworld-questions/:questionId/rate', requireAuth, async (req, res) => {
+app.post('/api/medworld-questions/:questionId/rate', requireAuth, async (req, res) => {
   const rating = (req.body?.rating ?? '').toString();
-  if (!UWORLD_RATINGS.includes(rating)) {
-    return res.status(400).json({ error: `rating must be one of: ${UWORLD_RATINGS.join(', ')}` });
+  if (!MEDWORLD_RATINGS.includes(rating)) {
+    return res.status(400).json({ error: `rating must be one of: ${MEDWORLD_RATINGS.join(', ')}` });
   }
   if (!supabase) return res.json({ ok: false, reason: 'no_supabase' });
   const row = {
@@ -6276,17 +6338,17 @@ app.post('/api/uworld-questions/:questionId/rate', requireAuth, async (req, res)
   };
   try {
     const { error } = await supabase
-      .from('uworld_question_ratings')
+      .from('medworld_question_ratings')
       .upsert(row, { onConflict: 'user_id,question_id' });
     if (!error) return res.json({ ok: true });
-    console.error('[uworld rate] upsert failed —', error.code, error.message);
+    console.error('[medworld rate] upsert failed —', error.code, error.message);
 
     // Missing unique index: do by hand what ON CONFLICT cannot. Update first,
     // insert only if nothing was there — so ratings keep working (and keep one
     // row per user+question) on a database that never got the index.
     if (isMissingUniqueIndex(error)) {
       const upd = await supabase
-        .from('uworld_question_ratings')
+        .from('medworld_question_ratings')
         .update({ rating, updated_at: row.updated_at })
         .eq('user_id', row.user_id)
         .eq('question_id', row.question_id)
@@ -6296,22 +6358,22 @@ app.post('/api/uworld-questions/:questionId/rate', requireAuth, async (req, res)
         // so it is guaranteed to exist.
         .select('user_id');
       if (upd.error) {
-        console.error('[uworld rate] fallback update failed —', upd.error.code, upd.error.message);
+        console.error('[medworld rate] fallback update failed —', upd.error.code, upd.error.message);
         return res.json({ ok: false, reason: describeRatingWriteError(upd.error) });
       }
       if (Array.isArray(upd.data) && upd.data.length > 0) {
         return res.json({ ok: true, degraded: 'missing_unique_index' });
       }
-      const ins = await supabase.from('uworld_question_ratings').insert(row);
+      const ins = await supabase.from('medworld_question_ratings').insert(row);
       if (ins.error) {
-        console.error('[uworld rate] fallback insert failed —', ins.error.code, ins.error.message);
+        console.error('[medworld rate] fallback insert failed —', ins.error.code, ins.error.message);
         return res.json({ ok: false, reason: describeRatingWriteError(ins.error) });
       }
       return res.json({ ok: true, degraded: 'missing_unique_index' });
     }
     res.json({ ok: false, reason: describeRatingWriteError(error) });
   } catch (err) {
-    console.warn('[/api/uworld-questions/:questionId/rate] failed —', err.message);
+    console.warn('[/api/medworld-questions/:questionId/rate] failed —', err.message);
     res.json({ ok: false, reason: 'exception' });
   }
 });
@@ -6319,10 +6381,10 @@ app.post('/api/uworld-questions/:questionId/rate', requireAuth, async (req, res)
 /**
  * POST /api/journey-questions/:questionId/rate   { rating, source? }
  *
- * The same six self-assessment ratings as UWorld Adventure, for First Aid
+ * The same six self-assessment ratings as Medworld, for First Aid
  * Journey questions. Journey and boss questions live in their own tables
  * (journey_questions, boss_questions) with their own UUIDs, so they cannot go
- * in uworld_question_ratings (whose FK points at `questions`). One row per
+ * in medworld_question_ratings (whose FK points at `questions`). One row per
  * (user, question), re-rating overwrites — the most recent judgement wins.
  * `source` records which table the id belongs to ('journey' or 'boss').
  *
@@ -6331,8 +6393,8 @@ app.post('/api/uworld-questions/:questionId/rate', requireAuth, async (req, res)
  */
 app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res) => {
   const rating = (req.body?.rating ?? '').toString();
-  if (!UWORLD_RATINGS.includes(rating)) {
-    return res.status(400).json({ error: `rating must be one of: ${UWORLD_RATINGS.join(', ')}` });
+  if (!MEDWORLD_RATINGS.includes(rating)) {
+    return res.status(400).json({ error: `rating must be one of: ${MEDWORLD_RATINGS.join(', ')}` });
   }
   const questionId = String(req.params.questionId || '');
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(questionId)) return res.json({ ok: false, reason: 'no_question_id' });
@@ -6389,7 +6451,12 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // icca_<system>-<hash>) needs inner-circle-clinical-ratings-migration.sql.
 // inner_circle_ch (Inner Circle Challenge, question_id = icch_<system>-<hash>)
 // needs inner-circle-challenge-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch'];
+// medrx_rapid (MedRx Rapid, question_id = mrr_<item>, eg mrr_ho141) needs
+// medrx-rapid-ratings-migration.sql. hy_diseases_rapid, hy_pathology_rapid and
+// hy_pharmacology_rapid (HY Fun Rapid, question_id = hyr_<bank>_<item>) need
+// hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
+// the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -6397,7 +6464,7 @@ app.post('/api/fa-ratings', requireAuth, async (req, res) => {
   const rating = String(req.body?.rating || '');
   const questionId = String(req.body?.question_id || '');
   if (!FA_RATING_MODES.includes(mode)) return res.status(400).json({ error: 'Unknown mode.' });
-  if (!UWORLD_RATINGS.includes(rating)) return res.status(400).json({ error: `rating must be one of: ${UWORLD_RATINGS.join(', ')}` });
+  if (!MEDWORLD_RATINGS.includes(rating)) return res.status(400).json({ error: `rating must be one of: ${MEDWORLD_RATINGS.join(', ')}` });
   if (!FA_QID.test(questionId)) return res.status(400).json({ error: 'Bad question id.' });
   if (!supabase) return res.json({ ok: false, reason: 'no_supabase' });
   try {
@@ -6468,7 +6535,7 @@ app.get('/api/fa-ratings', requireAuth, async (req, res) => {
 });
 
 /**
- * POST /api/uworld-questions/:questionId/save-explanation   { saved }
+ * POST /api/medworld-questions/:questionId/save-explanation   { saved }
  *
  * Put a question's explanation aside to read later, or take it back off the
  * shelf. One row per (user, question); saving twice is not an error and does
@@ -6481,7 +6548,7 @@ app.get('/api/fa-ratings', requireAuth, async (req, res) => {
  * student to find out later that their shelf is empty — the same lesson the
  * ratings route already learned.
  */
-app.post('/api/uworld-questions/:questionId/save-explanation', requireAuth, async (req, res) => {
+app.post('/api/medworld-questions/:questionId/save-explanation', requireAuth, async (req, res) => {
   const saved = req.body?.saved !== false;   // default true: the button's usual direction
   if (!supabase) return res.json({ ok: false, reason: 'no_supabase' });
   try {
@@ -6532,27 +6599,27 @@ app.post('/api/uworld-questions/:questionId/save-explanation', requireAuth, asyn
 });
 
 /**
- * GET /api/uworld-questions/rating-counts
+ * GET /api/medworld-questions/rating-counts
  *
- * How many UWorld Adventure questions this user has rated into each bucket,
+ * How many Medworld questions this user has rated into each bucket,
  * for the "Review Rated Questions" pile picker — { total, unrated,
  * knowledge_gap, careless_miss, lucky_guess, somewhat_know, fully_understood }.
  * Adventure-wide (no subject filter), matching the daily pace's own scope —
  * there is one pace and one set of piles for the whole adventure, not one
  * per subject.
  *
- * `total` is every UWorld-tagged question this user has ever been served
+ * `total` is every Medworld-tagged question this user has ever been served
  * (same definition question-bank-progress's `seen` uses). `unrated` is
  * derived (total minus the sum of the five rated buckets) rather than
- * queried directly, since "no row in uworld_question_ratings" has nothing
+ * queried directly, since "no row in medworld_question_ratings" has nothing
  * to count against.
  *
  * All counts are head+exact — never row scans, per the 1000-row-cap lesson
  * (see question-bank-progress above): a heavy user's rated set can run past
  * PostgREST's row cap long before their COUNT does.
  */
-app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => {
-  // Which bank this request is about — UWorld Adventure or Saudi MLE.
+app.get('/api/medworld-questions/rating-counts', requireAuth, async (req, res) => {
+  // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
   const zeros = { total: 0, unrated: 0, knowledge_gap: 0, careless_miss: 0, lucky_guess: 0, somewhat_know: 0, fully_understood: 0, long_term_memory: 0, system_total: 0, saved_explanations: 0 };
   if (!supabase) return res.json(zeros);
@@ -6571,9 +6638,9 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
       .contains('questions.game_modes', modeJsonTag));
     if (hasRetirement) totalQ = totalQ.is('questions.retired_at', null);
 
-    const bucketQueries = UWORLD_RATINGS.map((r) => {
+    const bucketQueries = MEDWORLD_RATINGS.map((r) => {
       let q = scoped(supabase
-        .from('uworld_question_ratings')
+        .from('medworld_question_ratings')
         .select('question_id, questions!inner(game_modes, category)', { count: 'exact', head: true })
         .eq('user_id', req.userId)
         .eq('rating', r)
@@ -6623,7 +6690,7 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
     }
     let ratedSum = 0;
     let ratingsUnavailable = false;
-    UWORLD_RATINGS.forEach((r, i) => {
+    MEDWORLD_RATINGS.forEach((r, i) => {
       const e = bucketRes[i].error;
       if (e) {
         // A missing ratings table must not take the whole picker down with it.
@@ -6631,7 +6698,7 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
         // throwing here zeroed them too — turning "you have not rated anything
         // yet" into "this system has no questions", which is a different and
         // untrue statement, and disabled Redo Whole System along with it.
-        if (isMissingTable(e, 'uworld_question_ratings')) {
+        if (isMissingTable(e, 'medworld_question_ratings')) {
           ratingsUnavailable = true;
           counts[r] = 0;
           return;
@@ -6648,13 +6715,13 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
     if (ratingsUnavailable) counts.ratings_unavailable = true;
     res.json(counts);
   } catch (err) {
-    console.warn('[/api/uworld-questions/rating-counts] failed —', err.message);
+    console.warn('[/api/medworld-questions/rating-counts] failed —', err.message);
     res.json(zeros);
   }
 });
 
 /**
- * GET /api/uworld-questions/my-ratings
+ * GET /api/medworld-questions/my-ratings
  *
  * Every rating this user has given a Medworld (MW Original) question, keyed
  * by the question's TEXT id: { ratings: { 'NP-101': 'knowledge_gap', ... } }.
@@ -6663,7 +6730,7 @@ app.get('/api/uworld-questions/rating-counts', requireAuth, async (req, res) => 
  * in MW Original". Paged past PostgREST's 1000-row cap, since a heavy user's
  * rated set can be larger than one page.
  */
-app.get('/api/uworld-questions/my-ratings', requireAuth, async (req, res) => {
+app.get('/api/medworld-questions/my-ratings', requireAuth, async (req, res) => {
   const modeJsonTag = modeJson(modeTagFrom(req));
   if (!supabase) return res.json({ ratings: {} });
   const ratings = {};
@@ -6671,7 +6738,7 @@ app.get('/api/uworld-questions/my-ratings', requireAuth, async (req, res) => {
   try {
     for (let page = 0; page < 50; page++) {
       let q = supabase
-        .from('uworld_question_ratings')
+        .from('medworld_question_ratings')
         .select('question_id, rating, questions!inner(question_id, game_modes)')
         .eq('user_id', req.userId)
         .contains('questions.game_modes', modeJsonTag)
@@ -6680,33 +6747,33 @@ app.get('/api/uworld-questions/my-ratings', requireAuth, async (req, res) => {
       if (hasRetirement) q = q.is('questions.retired_at', null);
       const { data, error } = await q;
       if (error) {
-        if (isMissingTable(error, 'uworld_question_ratings')) return res.json({ ratings: {}, ratings_unavailable: true });
+        if (isMissingTable(error, 'medworld_question_ratings')) return res.json({ ratings: {}, ratings_unavailable: true });
         throw error;
       }
       for (const r of data || []) {
         const id = r.questions?.question_id;
-        if (id && UWORLD_RATINGS.includes(r.rating)) ratings[id] = r.rating;
+        if (id && MEDWORLD_RATINGS.includes(r.rating)) ratings[id] = r.rating;
       }
       if (!data || data.length < PAGE) break;
     }
     res.json({ ratings });
   } catch (err) {
-    console.warn('[/api/uworld-questions/my-ratings] failed —', err.message);
+    console.warn('[/api/medworld-questions/my-ratings] failed —', err.message);
     res.json({ ratings: {}, failed: true });
   }
 });
 
 /**
- * GET /api/uworld-questions/by-id/:questionId
+ * GET /api/medworld-questions/by-id/:questionId
  *
- * One question from the bank by its business id (eg NP-008), for UW Concise's
- * "UW Original" side panel: each Concise case keeps the id of the bank
+ * One question from the bank by its business id (eg NP-008), for MW Concise's
+ * "MW Original" side panel: each Concise case keeps the id of the bank
  * question it was written around (`src`). Signed-in only, like the rest of
- * the UWorld routes. Read from the in-memory bank (retired rows are not in
+ * the Medworld routes. Read from the in-memory bank (retired rows are not in
  * it), falling back to the table so a question added since the last reload
  * still opens.
  */
-app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res) => {
+app.get('/api/medworld-questions/by-id/:questionId', requireAuth, async (req, res) => {
   const id = String(req.params.questionId || '').trim();
   if (!/^[A-Z]{2,4}-\d{1,5}$/.test(id)) return res.status(400).json({ error: 'invalid id' });
   let q = questionBank.find(x => x.id === id);
@@ -6715,7 +6782,7 @@ app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res)
       const { data } = await supabase.from('questions').select('*').eq('question_id', id).is('retired_at', null).limit(1);
       if (data && data[0]) q = fromDb(data[0]);
     } catch (err) {
-      console.warn('[/api/uworld-questions/by-id] failed —', err.message);
+      console.warn('[/api/medworld-questions/by-id] failed —', err.message);
     }
   }
   if (!q) return res.status(404).json({ error: 'not found' });
@@ -6723,11 +6790,11 @@ app.get('/api/uworld-questions/by-id/:questionId', requireAuth, async (req, res)
 });
 
 /**
- * GET /api/uworld-questions/options?ids=NP-001,NP-002
+ * GET /api/medworld-questions/options?ids=NP-001,NP-002
  *
  * The answer choices (and the correct letter) of up to 100 bank questions,
- * for UW Concise: a run loads its cases' UW Original options up front so the
- * choices match the UW Original game mode exactly. Missing ids are left out;
+ * for MW Concise: a run loads its cases' MW Original options up front so the
+ * choices match the MW Original game mode exactly. Missing ids are left out;
  * the client keeps a case's own choices for those.
  */
 // The stem figures of a question (fromDb shape): stem_images when it has
@@ -6758,7 +6825,7 @@ async function stemImagesByIds(ids) {
   }
   return out;
 }
-app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
+app.get('/api/medworld-questions/options', requireAuth, async (req, res) => {
   const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,4}-\d{1,5}$/.test(x)).slice(0, 100);
   const out = {};
   const want = new Set(ids);
@@ -6774,18 +6841,18 @@ app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
         if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct, images: stemImagesOf(q) };
       }
     } catch (err) {
-      console.warn('[/api/uworld-questions/options] failed —', err.message);
+      console.warn('[/api/medworld-questions/options] failed —', err.message);
     }
   }
   res.json({ options: out });
 });
 
 /**
- * GET /api/uworld-questions/by-rating?rating=<key>&limit=<n>
+ * GET /api/medworld-questions/by-rating?rating=<key>&limit=<n>
  *
  * Up to `limit` questions for one pile of the "Review Rated Questions"
- * picker. `rating` is one of the five UWORLD_RATINGS keys, or the two
- * synthetic buckets the client's picker also shows: 'all' (every UWorld
+ * picker. `rating` is one of the five MEDWORLD_RATINGS keys, or the two
+ * synthetic buckets the client's picker also shows: 'all' (every Medworld
  * question ever served to this user, rated or not) and 'unrated' (served,
  * never rated). Adventure-wide, same as rating-counts.
  *
@@ -6793,7 +6860,7 @@ app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
  * /api/questions/unseen pages through the UNSEEN pool — the only DB-side
  * concept of "questions this user has met" is that table, ordered by
  * seen_at since it has no other stable column of its own. A specific
- * rating key instead queries uworld_question_ratings directly (bounded by
+ * rating key instead queries medworld_question_ratings directly (bounded by
  * how much this one user has actually rated, no pagination needed).
  *
  * Deliberately returns full question objects (fromDb shape), not ids — the
@@ -6806,7 +6873,7 @@ app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
  * hour ago measures the hour, not the fact — the pile reads as better known
  * than it is.
  *
- * "Gone through today" is read from uworld_question_ratings.updated_at,
+ * "Gone through today" is read from medworld_question_ratings.updated_at,
  * which needs no new table and no migration: in the exam skin a rating IS
  * the advance, so every question a review actually serves gets its rating
  * row touched. Two things it will not catch, both honest: a question
@@ -6816,16 +6883,16 @@ app.get('/api/uworld-questions/options', requireAuth, async (req, res) => {
  * Ignored for 'system' (an explicit redo of everything) and 'saved' (the
  * shelf, which is ordered by when you put things on it).
  */
-app.get('/api/uworld-questions/by-rating', requireAuth, async (req, res) => {
-  // Which bank this request is about — UWorld Adventure or Saudi MLE.
+app.get('/api/medworld-questions/by-rating', requireAuth, async (req, res) => {
+  // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
   if (!supabase) return res.json({ questions: [] });
   const rating = (req.query.rating || '').toString();
-  // 'system' is a third synthetic pile: every UWorld question in the subject,
+  // 'system' is a third synthetic pile: every Medworld question in the subject,
   // seen or not — "redo this system" rather than "revisit what I've done".
   // 'saved' is the shelf — questions whose explanation was put aside to read
   // later. Synthetic like the other three: it is not a rating value.
-  const validKeys = ['all', 'unrated', 'system', 'saved', ...UWORLD_RATINGS];
+  const validKeys = ['all', 'unrated', 'system', 'saved', ...MEDWORLD_RATINGS];
   if (!validKeys.includes(rating)) return res.status(400).json({ error: 'invalid rating', questions: [] });
   const parsed = parseInt(req.query.limit, 10);
   const limit  = Math.min(UNSEEN_MAX_LIMIT, Math.max(1, Number.isFinite(parsed) ? parsed : UNSEEN_DEFAULT_LIMIT));
@@ -6901,7 +6968,7 @@ app.get('/api/uworld-questions/by-rating', requireAuth, async (req, res) => {
         let todaySet = new Set();
         if (rating === 'unrated' || dayStart) {
           let rq = supabase
-            .from('uworld_question_ratings')
+            .from('medworld_question_ratings')
             .select('question_id, updated_at')
             .eq('user_id', req.userId)
             .in('question_id', data.map((r) => r.question_id));
@@ -6924,7 +6991,7 @@ app.get('/api/uworld-questions/by-rating', requireAuth, async (req, res) => {
     }
 
     let q = scoped(supabase
-      .from('uworld_question_ratings')
+      .from('medworld_question_ratings')
       .select('question_id, updated_at, questions!inner(*)')
       .eq('user_id', req.userId)
       .eq('rating', rating)
@@ -6942,7 +7009,7 @@ app.get('/api/uworld-questions/by-rating', requireAuth, async (req, res) => {
       ...(freshOnly ? { excluded_today: true } : {}),
     });
   } catch (err) {
-    console.error('[/api/uworld-questions/by-rating] failed —', err.message);
+    console.error('[/api/medworld-questions/by-rating] failed —', err.message);
     res.json({ questions: [] });
   }
 });
@@ -7490,9 +7557,30 @@ app.get('/api/questions', async (req, res) => {
 // own battle engine. It asks here for a deck in its own compact shape:
 // { d: easy|medium|hard, q, o: [options], a: index of the answer, why }.
 // Only plain text questions: the arena has no room for pictures or audio.
-app.get('/api/clinical-dungeon/questions', (req, res) => {
-  const system = String(req.query.system || '').toLowerCase();
-  const n = Math.min(120, Math.max(10, parseInt(req.query.n, 10) || 80));
+// `system` is one of the fifteen system ids (cardio, pulm, ...: see
+// MEDATHON_SYSTEMS) or a bank subject; empty means every subject.
+// Short questions written for the Clinical Dungeon, by system (server/cddungeon).
+// [difficulty, stem, [correct, ...distractors], why]; options are shuffled per deal.
+const CD_BANKS = { neuro: require('./cddungeon/neuro') };
+function clinicalDungeonOwn(sysId) {
+  const ids = sysId ? (CD_BANKS[sysId] ? [sysId] : []) : Object.keys(CD_BANKS);
+  const out = [];
+  for (const id of ids) {
+    CD_BANKS[id].forEach(([d, q, opts, why], i) => {
+      const o = shuffle(opts.slice());
+      out.push({ id: 'cd-' + id + '-' + i, d, q, o, a: o.indexOf(opts[0]), why });
+    });
+  }
+  return out;
+}
+
+function clinicalDungeonDeck(system, n) {
+  const want = medathonSubjectKey(system);
+  const count = Math.min(150, Math.max(10, n || 80));
+  // a system with its own Clinical Dungeon set plays only those short questions
+  if (CD_BANKS[want]) return shuffle(clinicalDungeonOwn(want)).slice(0, count);
+  const sysDef = MEDATHON_SYSTEMS.find((s) => s.id === want);
+  const subjects = sysDef ? sysDef.subjects.map(medathonSubjectKey) : want ? [want] : null;
   const plain = (t) => String(t || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const brief = (t) => {
     const s = plain(t);
@@ -7500,23 +7588,37 @@ app.get('/api/clinical-dungeon/questions', (req, res) => {
     const cut = s.slice(0, 420), dot = cut.lastIndexOf('. ');
     return (dot > 200 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…');
   };
-  const deck = [];
-  for (const q of questionBank) {
-    if ((q.question_type || 'mcq') !== 'mcq' || q.buzz_type) continue;
-    if (q.image_url || q.stem_images || q.option_images || q.stem_audio_url) continue;
-    if (system && String(q.subject || '').toLowerCase() !== system) continue;
-    const o = Array.isArray(q.options) ? q.options.map(plain) : [];
-    if (o.length < 4 || o.length > 5 || o.some((x) => !x)) continue;
-    const c = String(q.correct || '').trim();
-    let a = /^[A-E]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : o.indexOf(plain(c));
-    if (!(a >= 0 && a < o.length)) continue;
-    const text = plain(q.question);
-    if (text.length < 12) continue;
-    const d = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
-    deck.push({ id: q.id, d, q: text, o, a, why: brief(q.explanation) });
-  }
-  res.json({ questions: shuffle(deck).slice(0, n) });
+  const build = (subs) => {
+    const deck = [];
+    for (const q of questionBank) {
+      if ((q.question_type || 'mcq') !== 'mcq' || q.buzz_type) continue;
+      if (q.image_url || q.stem_images || q.option_images || q.stem_audio_url) continue;
+      if (subs && !subs.includes(medathonSubjectKey(q.subject))) continue;
+      const o = Array.isArray(q.options) ? q.options.map(plain) : [];
+      if (o.length < 4 || o.length > 5 || o.some((x) => !x)) continue;
+      const c = String(q.correct || '').trim();
+      const a = /^[A-E]$/i.test(c) ? c.toUpperCase().charCodeAt(0) - 65 : o.indexOf(plain(c));
+      if (!(a >= 0 && a < o.length)) continue;
+      const text = plain(q.question);
+      if (text.length < 12) continue;
+      const d = ['easy', 'medium', 'hard'].includes(q.difficulty) ? q.difficulty : 'medium';
+      deck.push({ id: q.id, d, q: text, o, a, why: brief(q.explanation) });
+    }
+    return deck;
+  };
+  let deck = build(subjects);
+  // a system with too few plain-text questions falls back to the whole bank
+  if (subjects && deck.length < 10) deck = build(null);
+  if (!subjects) deck = deck.concat(clinicalDungeonOwn(''));
+  return shuffle(deck).slice(0, count);
+}
+
+app.get('/api/clinical-dungeon/questions', (req, res) => {
+  res.json({ questions: clinicalDungeonDeck(String(req.query.system || ''), parseInt(req.query.n, 10) || 80) });
 });
+
+// Rooms, matchmaking, character select and the battle relay (socket events cd:*)
+require('./clinicalDungeon')(io, { makeDeck: clinicalDungeonDeck });
 
 // ── Explanation Highlights (stage 1: per-user / private) ────────────────────────
 // Highlights anchor to VISIBLE-TEXT character offsets (see client
@@ -9126,7 +9228,7 @@ app.post('/api/study-time', requireAuth, async (req, res) => {
  * client's own calendar day — see resolveDayStart), scoped the same way as
  * `total`/`seen`. Called with no `subject`, this is the adventure-wide count the
  * daily pace (set once for the whole adventure, not per subject) is planned
- * against — UWorldAdventure uses it to cap a session at the pace still owed
+ * against — MedworldAdventure uses it to cap a session at the pace still owed
  * today rather than re-issuing the full daily pace on every block.
  *
  * All three counts are head+exact COUNTS, never row scans: PostgREST caps
@@ -9203,7 +9305,7 @@ app.get('/api/question-bank-progress/by-subject', requireAuth, async (req, res) 
 });
 
 app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, res) => {
-  // Which bank this request is about — UWorld Adventure or Saudi MLE.
+  // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
   const zeros = { total: 0, seen: 0, unseen: 0, done_today: 0 };
   if (!supabase) return res.json(zeros);
@@ -9285,7 +9387,7 @@ app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, re
   }
 });
 
-// ── UWorld Adventure pacing (user_prep_pace) ──────────────────────────────────
+// ── Medworld pacing (user_prep_pace) ──────────────────────────────────
 // How many questions per day a user has committed to for a given subject. A
 // personal setting, not a public stat — so unlike study-stats / mastery, both
 // endpoints are own-data-only: a :userId that isn't the caller is 403, never
@@ -9359,7 +9461,7 @@ app.post('/api/prep-pace', requireAuth, async (req, res) => {
 /**
  * POST /api/question-bank-session  { subject, pct, seconds }
  *
- * One activity_sessions row per finished UWorld Adventure run. Same additive,
+ * One activity_sessions row per finished Medworld run. Same additive,
  * fail-soft shape as the Training Grounds / Journey inserts: its own try/catch,
  * the returned error is checked, and a failure logs without disturbing the
  * completion flow the client has already shown the player.
@@ -9373,11 +9475,10 @@ app.post('/api/question-bank-session', requireAuth, async (req, res) => {
 
   const subject = (req.body?.subject ?? '').toString().trim() || null;
   // Which bank this session belongs to. Whitelisted through the same helper the
-  // read endpoints use, so an unknown value logs as UWorld rather than writing
+  // read endpoints use, so an unknown value logs as Medworld rather than writing
   // an arbitrary game_mode into activity_sessions.
-  const bankMode = QUESTION_BANK_MODE_IDS.includes((req.body?.mode ?? '').toString())
-    ? req.body.mode.toString()
-    : UWORLD_MODE;
+  const askedMode = currentModeId((req.body?.mode ?? '').toString());
+  const bankMode = QUESTION_BANK_MODE_IDS.includes(askedMode) ? askedMode : MEDWORLD_MODE;
   const activityGameMode = QUESTION_BANK_ACTIVITY_MODE[bankMode] || 'question_bank_practice';
   let pct = Number(req.body?.pct);
   if (!Number.isFinite(pct)) return res.status(400).json({ error: 'pct must be a number.' });
@@ -9565,14 +9666,21 @@ async function activityVisibilityOf(userId) {
   return ACTIVITY_VISIBILITY.includes(data?.activity_visibility) ? data.activity_visibility : ACTIVITY_VISIBILITY_DEFAULT;
 }
 
+// The friendship rows between two players, both directions, as two plain
+// .eq queries. A nested or(and(...),and(...)) filter failed against the live
+// database (the error was swallowed), which broke friend requests and this.
+async function friendRowsBetween(a, b, cols = 'id, status, user_id') {
+  const one = (x, y) => supabase.from('friends').select(cols).eq('user_id', x).eq('friend_id', y);
+  const [r1, r2] = await Promise.all([one(a, b), one(b, a)]);
+  const error = r1.error || r2.error || null;
+  if (error) console.error('[friends] pair lookup failed —', error.code || '', error.message);
+  return { rows: [...(r1.data || []), ...(r2.data || [])], error };
+}
+
 async function areFriends(a, b) {
   if (!supabase || !UUID_RE.test(a) || !UUID_RE.test(b)) return false;
-  const { data, error } = await supabase.from('friends').select('id')
-    .eq('status', 'accepted')
-    .or(`and(user_id.eq.${a},friend_id.eq.${b}),and(user_id.eq.${b},friend_id.eq.${a})`)
-    .limit(1);
-  if (error) return false;
-  return (data || []).length > 0;
+  const { rows } = await friendRowsBetween(a, b, 'id, status');
+  return rows.some(r => r.status === 'accepted');
 }
 
 /** { allowed, visibility } for req.userId (may be undefined) viewing ownerId. */
@@ -9586,11 +9694,16 @@ async function activityAccess(viewerId, ownerId) {
 
 // Public (no auth) like /api/leaderboard/players — anyone viewing a profile
 // sees these stats. Fails soft to zeros so a profile view never breaks.
-app.get('/api/users/:userId/study-stats', async (req, res) => {
+// Today / this week / streak are day-by-day activity, so they follow the
+// owner's Daily Activity privacy setting like the timeline and calendar do;
+// only the lifetime total stays public.
+app.get('/api/users/:userId/study-stats', optionalAuth, async (req, res) => {
   const zeros = { total_seconds: 0, today_seconds: 0, week_seconds: 0, streak_days: 0 };
   if (!supabase) return res.json(zeros);
+  res.set('Cache-Control', 'no-store');
 
   try {
+    const access = await activityAccess(req.userId, req.params.userId);
     const { data, error } = await supabase.rpc('get_study_stats', { p_user_id: req.params.userId });
     if (error) {
       console.warn('[/api/users/:userId/study-stats] rpc failed —', error.message);
@@ -9598,11 +9711,15 @@ app.get('/api/users/:userId/study-stats', async (req, res) => {
     }
     // The RPC returns a single-row table; supabase-js hands it back as an array.
     const row = Array.isArray(data) ? data[0] : data;
+    if (!access.allowed) {
+      return res.json({ ...zeros, total_seconds: Number(row?.total_seconds) || 0, hidden: true, visibility: access.visibility });
+    }
     res.json({
       total_seconds: Number(row?.total_seconds) || 0,
       today_seconds: Number(row?.today_seconds) || 0,
       week_seconds:  Number(row?.week_seconds)  || 0,
       streak_days:   Number(row?.streak_days)   || 0,
+      visibility: access.visibility,
     });
   } catch (err) {
     console.warn('[/api/users/:userId/study-stats] unavailable —', err.message);
@@ -9633,7 +9750,9 @@ app.get('/api/users/:userId/study-time/calendar', optionalAuth, async (req, res)
 
   try {
     const access = await activityAccess(req.userId, req.params.userId);
-    if (!access.allowed) return res.json({ year, month, days: [], hidden: true, visibility: access.visibility });
+    // The calendar itself (seconds per day) is always shown; a private
+    // player's days just don't open their Daily Activity log (locked).
+    const locked = !access.allowed;
     const { data, error } = await supabase
       .from('study_time_daily')
       .select('study_date, seconds')
@@ -9652,6 +9771,7 @@ app.get('/api/users/:userId/study-time/calendar', optionalAuth, async (req, res)
       month,
       days: (data || []).map(r => ({ date: r.study_date, seconds: r.seconds || 0 })),
       visibility: access.visibility,
+      locked,
     });
   } catch (err) {
     console.warn('[/api/users/:userId/study-time/calendar] unavailable —', err.message);
@@ -10569,12 +10689,32 @@ app.get('/api/clans', async (req, res) => {
 
 // ── ONLINE STATUS ─────────────────────────────────────
 // ── Study presence ──────────────────────────────────────────────────────────
-// Most study pages (UWorld, SMLE, HY Flashcards, the dashboard) never open a
+// Most study pages (Medworld, SMLE, HY Flashcards, the dashboard) never open a
 // socket, so a signed-in tab also sends a small heartbeat saying what it is on.
 // Kept in memory only: it is "right now" information, and a restart losing it
 // just means everyone reads as offline until their next beat (<= 30s).
-const PRESENCE_TTL_MS = 75 * 1000;
-const studyPresence = new Map(); // userId -> { beat, activity: { mode, label, detail } | null, since }
+// Background tabs are throttled by the browser (as rarely as once a minute),
+// so the TTL leaves room for that; a closing tab says so straight away.
+const PRESENCE_TTL_MS = 150 * 1000;
+// userId -> { lastBeat, tabs: Map<tabId, { beat, hidden, activity, since }> }
+// Each open tab beats on its own and says whether it is in the background.
+// Someone is "idle" when every tab they have open is hidden.
+const studyPresence = new Map();
+
+/** Live view of a user's tabs: { beat, idle, activity, since }, { beat, gone } or null. */
+function presenceOf(userId, now = Date.now()) {
+  const entry = studyPresence.get(userId);
+  if (!entry) return null;
+  let latest = null, visible = null;
+  for (const [id, t] of entry.tabs) {
+    if (now - t.beat >= PRESENCE_TTL_MS) { entry.tabs.delete(id); continue; }
+    if (!latest || t.beat > latest.beat) latest = t;
+    if (!t.hidden && (!visible || t.beat > visible.beat)) visible = t;
+  }
+  if (!latest) return { beat: entry.lastBeat || 0, gone: true };
+  const shown = visible || latest;   // what's on screen, else the last tab used
+  return { beat: latest.beat, idle: !visible, activity: shown.activity, since: shown.since };
+}
 
 const cleanPresenceText = (v, max) => {
   if (v == null) return null;
@@ -10591,35 +10731,46 @@ app.post('/api/presence/heartbeat', requireAuth, rateLimit(120, 60 * 1000), (req
         detail: cleanPresenceText(raw.detail, 80),
       }
     : null;
-  const prev = studyPresence.get(req.userId);
-  const same = prev?.activity && activity
-    && prev.activity.mode === activity.mode && prev.activity.label === activity.label
-    && prev.activity.detail === activity.detail;
-  studyPresence.set(req.userId, {
-    beat: Date.now(),
-    activity: activity?.label ? activity : null,
-    since: same ? prev.since : Date.now(),
-  });
+  const tabId = String(req.body?.tab || 'default').replace(/[^\w-]/g, '').slice(0, 40) || 'default';
+  let entry = studyPresence.get(req.userId);
+  if (!entry) { entry = { tabs: new Map(), lastBeat: 0 }; studyPresence.set(req.userId, entry); }
+  const now = Date.now();
+  entry.lastBeat = now;
+  if (req.body?.closing === true) {
+    entry.tabs.delete(tabId);
+  } else {
+    const prev = entry.tabs.get(tabId);
+    const act = activity?.label ? activity : null;
+    const same = prev?.activity && act
+      && prev.activity.mode === act.mode && prev.activity.label === act.label
+      && prev.activity.detail === act.detail;
+    entry.tabs.set(tabId, { beat: now, hidden: req.body?.hidden === true, activity: act, since: same ? prev.since : now });
+    if (entry.tabs.size > 20) entry.tabs.delete(entry.tabs.keys().next().value);
+  }
   // Sweep stale entries now and then so the map can't grow without bound.
   if (studyPresence.size > 500 && Math.random() < 0.05) {
-    const cutoff = Date.now() - PRESENCE_TTL_MS;
-    for (const [id, v] of studyPresence) if (v.beat < cutoff) studyPresence.delete(id);
+    for (const [id, e] of studyPresence) {
+      const p = presenceOf(id, now);
+      if (p?.gone && now - e.lastBeat > PRESENCE_TTL_MS) studyPresence.delete(id);
+    }
   }
   res.json({ ok: true });
 });
 
 app.post('/api/users/online-status', async (req, res) => {
-  if (!supabase) return res.json({});
   try {
-    const { userIds } = req.body;
-    if (!Array.isArray(userIds) || !userIds.length) return res.json({});
+    const { userIds: rawIds } = req.body || {};
+    if (!Array.isArray(rawIds) || !rawIds.length) return res.json({});
+    // Only real account ids: one bad value in .in() fails the whole query.
+    const userIds = [...new Set(rawIds.map(String).filter(id => UUID_RE.test(id)))].slice(0, 300);
+    if (!userIds.length) return res.json({});
 
     // What someone is studying is only told to their friends. The online dot
     // stays public, as before.
     let friendSet = new Set();
     const auth = req.headers.authorization;
     const viewer = auth?.startsWith('Bearer ') ? verifyToken(auth.slice(7))?.userId : null;
-    if (viewer && UUID_RE.test(String(viewer))) {
+    if (supabase && viewer && UUID_RE.test(String(viewer))) {
       const { data: fr } = await supabase
         .from('friends')
         .select('user_id, friend_id')
@@ -10628,10 +10779,16 @@ app.post('/api/users/online-status', async (req, res) => {
       friendSet = new Set((fr || []).map(f => (f.user_id === viewer ? f.friend_id : f.user_id)));
     }
 
-    const { data } = await supabase
-      .from('users')
-      .select('id, is_online, last_seen')
-      .in('id', userIds);
+    // The columns are only a fallback for "last seen"; the live socket and
+    // heartbeat maps decide who is online. A failed read (a missing column)
+    // used to blank the whole answer, so everyone showed offline.
+    let rows = [];
+    for (const cols of supabase ? ['id, is_online, last_seen', 'id, last_seen', 'id'] : []) {
+      const { data, error } = await supabase.from('users').select(cols).in('id', userIds);
+      if (!error) { rows = data || []; break; }
+      console.warn(`[online-status] users read (${cols}) failed —`, error.message);
+    }
+    const rowById = new Map(rows.map(r => [r.id, r]));
 
     // Which sockets are in a match right now: a lobby past 'waiting' and not
     // finished. Built once per request from the in-memory lobbies.
@@ -10647,25 +10804,30 @@ app.post('/api/users/online-status', async (req, res) => {
 
     const statusMap = {};
     const now = Date.now();
-    data?.forEach(u => {
+    userIds.forEach(id => {
+      const u = rowById.get(id) || { id };
       const fl = friendSet.has(u.id) ? lobbyByUser.get(u.id) : null;
       const joinableLobby = fl && fl.status === 'waiting' && fl.players.size < lobbyCapacity(fl.gameMode)
         ? { code: fl.id, gameMode: fl.gameMode, players: fl.players.size }
         : null;
       const socketId = onlineUsers.get(u.id);
-      const beat = studyPresence.get(u.id);
-      const beating = Boolean(beat && now - beat.beat < PRESENCE_TTL_MS);
+      const beat = presenceOf(u.id, now);
+      const beating = Boolean(beat && !beat.gone);
       const studying = beating && beat.activity && friendSet.has(u.id)
         ? { ...beat.activity, since: new Date(beat.since).toISOString() }
         : null;
+      // Idle = the site is open, but only in background tabs. A live socket
+      // with no heartbeat says nothing about the tab, so that reads online.
+      const idle = Boolean(beating && beat.idle);
       statusMap[u.id] = {
         // is_online alone goes stale: a server restart never runs the
         // disconnect handler, leaving it true forever. The live socket map and
         // the heartbeat map are the authority on this (single) instance.
-        online: Boolean((u.is_online && socketId) || beating),
+        online: Boolean(socketId || beating),
+        idle,
         // A heartbeat is fresher than the column, which only moves on socket
         // connect/disconnect.
-        lastSeen: beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : u.last_seen,
+        lastSeen: beat?.beat ? new Date(Math.max(beat.beat, new Date(u.last_seen || 0).getTime())).toISOString() : (u.last_seen || null),
         inMatch: Boolean(socketId && inMatchBySocket.has(socketId)),
         gameMode: socketId ? inMatchBySocket.get(socketId) || null : null,
         studying,
@@ -11481,7 +11643,7 @@ app.get('/api/friends/requests/:userId', async (req, res) => {
   if (!supabase) return res.json([]);
   try {
     const { userId } = req.params;
-    const { data } = await supabase
+    const { data, error: reqErr } = await supabase
       .from('friends')
       .select(`
         id,
@@ -11492,6 +11654,7 @@ app.get('/api/friends/requests/:userId', async (req, res) => {
       `)
       .eq('friend_id', userId)
       .eq('status', 'pending');
+    if (reqErr) console.error('[Friends] Requests read failed —', reqErr.message);
 
     if (!data || data.length === 0) return res.json([]);
 
@@ -11544,26 +11707,43 @@ app.post('/api/friends/request', requireAuth, rateLimit(30, 60 * 1000), async (r
       return res.json({ success: false, message: 'Cannot add yourself as friend' });
     }
 
-    // Check if friendship already exists in either direction
-    const { data: existing } = await supabase
-      .from('friends')
-      .select('id, status')
-      .or(`and(user_id.eq.${userId},friend_id.eq.${friendId}),and(user_id.eq.${friendId},friend_id.eq.${userId})`)
-      .maybeSingle();
-
-    if (existing) {
-      if (existing.status === 'accepted') {
-        return res.json({ success: false, message: 'Already friends' });
+    // Any friendship rows already between the two, in either direction. A
+    // list, not maybeSingle(): a duplicate pair made maybeSingle() error,
+    // which read as "none" and inserted yet another row.
+    // If the lookup itself fails, carry on to the insert: its result is
+    // checked, so a real failure is still reported.
+    const { rows } = await friendRowsBetween(userId, friendId);
+    if (rows.some(r => r.status === 'accepted')) {
+      return res.json({ success: false, message: 'You are already friends' });
+    }
+    // They already asked you: both want it, so accept their request.
+    const theirs = rows.find(r => r.status === 'pending' && r.user_id === friendId);
+    if (theirs) {
+      const { error: accErr } = await supabase.from('friends').update({ status: 'accepted' }).eq('id', theirs.id);
+      if (accErr) {
+        console.error('[Friends] Auto-accept failed —', accErr.message);
+        return res.status(500).json({ success: false, message: 'They already sent you a request. Accept it in your Requests tab.' });
       }
-      return res.json({ success: false, message: 'Friend request already sent' });
+      return res.json({ success: true, accepted: true, message: 'They had already sent you a request, so you are now friends!' });
+    }
+    if (rows.length) {
+      return res.json({ success: false, alreadySent: true, message: 'Request already sent. It is waiting in their Requests.' });
     }
 
-    // Create new friend request
-    await supabase.from('friends').insert({
+    // Create the request, and say so honestly if the database refused it:
+    // this used to answer "sent" whatever happened.
+    const { error: insErr } = await supabase.from('friends').insert({
       user_id: userId,
       friend_id: friendId,
       status: 'pending'
     });
+    if (insErr) {
+      console.error('[Friends] Request insert failed —', insErr.code, insErr.message);
+      // The database's own reason goes back with the message: requests had
+      // been failing silently, and the logs are not always to hand.
+      const why = [insErr.code, insErr.message, insErr.details, insErr.hint].filter(Boolean).join(' — ').slice(0, 300);
+      return res.status(500).json({ success: false, message: `The request could not be saved (${why || 'unknown database error'}).` });
+    }
 
     res.json({ success: true, message: 'Friend request sent!' });
   } catch(e) {
@@ -11870,6 +12050,21 @@ app.post('/admin/settings', adminAuth, async (req, res) => {
     gameSettings.murmurAudio = next;
   }
 
+  // Psychosis image mode: { figureKey: publicUrl } for the figures its image
+  // bank uses (keys whitelisted against server/systemsprint/bank, https only,
+  // because this map is served to every player). A null removes one. Merged,
+  // so importing part of a pack never drops the rest.
+  if (b.psychosisImages && typeof b.psychosisImages === 'object' && !Array.isArray(b.psychosisImages)) {
+    const { IMAGE_KEYS } = require('./systemsprint/bank');
+    const next = { ...(gameSettings.psychosisImages || {}) };
+    for (const [key, url] of Object.entries(b.psychosisImages)) {
+      if (!IMAGE_KEYS.has(key)) continue;
+      if (url === null || url === '') delete next[key];
+      else if (typeof url === 'string' && url.length <= 600 && /^https:\/\/\S+$/.test(url)) next[key] = url;
+    }
+    gameSettings.psychosisImages = next;
+  }
+
   // Hero background dimming
   if (b.hero_bg_dim_enabled !== undefined) gameSettings.hero_bg_dim_enabled = Boolean(b.hero_bg_dim_enabled);
   if (b.hero_bg_dim_opacity !== undefined) gameSettings.hero_bg_dim_opacity = Number(b.hero_bg_dim_opacity);
@@ -11985,7 +12180,7 @@ app.get('/admin/questions', adminAuth, async (req, res) => {
           explanation_image_url: q.explanation_image_url || undefined,
           explanation_images: normalizeExplanationImages(q),
           explanation_image_pos: q.explanation_image_pos ?? undefined,
-          game_modes: q.game_modes || ['battle_royale', 'speed_race', 'trivia_pursuit'],
+          game_modes: currentGameModes(q.game_modes) || ['battle_royale', 'speed_race', 'trivia_pursuit'],
           image_url: q.image_url || undefined,
           tower_floor: q.tower_floor || undefined,
           topic_id: q.topic_id || undefined,
@@ -12192,7 +12387,7 @@ app.post('/admin/questions/bulk', adminAuth, async (req, res) => {
             category: subject,
             difficulty: difficulty,
             // MERGE the modes, never replace them. Replacing meant re-importing a
-            // question into Saudi MLE silently removed it from UWorld Adventure
+            // question into Saudi MLE silently removed it from Medworld
             // (or any other bank it was in) — while reporting "tagged".
             game_modes: mergeGameModes(existingByText.game_modes, gameModes),
             // Only overwrite when this import actually supplies one. The parser
@@ -12920,7 +13115,7 @@ app.delete('/api/journey-chapter-images/:id', moderatorAuth, async (req, res) =>
 });
 
 // ── Question-bank subject image library ─────────────────────────────────────
-// The UWorld Adventure / Saudi MLE counterpart of the Journey chapter library:
+// The Medworld / Saudi MLE counterpart of the Journey chapter library:
 // pictures attached to a SUBJECT within a bank rather than to any question,
 // dropped in from the admin panel and picked mid-game for a stem or explanation.
 //
@@ -12933,7 +13128,7 @@ const bankImageKey = (v, max = 60) => {
 
 app.get('/api/question-bank-images', async (req, res) => {
   if (!supabase) return res.json({ images: [] });
-  const mode = bankImageKey(req.query.mode);
+  const mode = bankImageKey(currentModeId(req.query.mode));
   const subject = bankImageKey(req.query.subject);
   if (!mode || !subject) return res.json({ images: [] });
   try {
@@ -12957,7 +13152,7 @@ app.get('/api/question-bank-images', async (req, res) => {
 });
 
 app.post('/api/question-bank-images', moderatorAuth, async (req, res) => {
-  const mode = bankImageKey(req.body?.mode);
+  const mode = bankImageKey(currentModeId(req.body?.mode));
   const subject = bankImageKey(req.body?.subject);
   const url = (req.body?.url || '').toString().trim();
   if (!mode || !subject) return res.status(400).json({ error: 'mode and subject required' });
@@ -13554,7 +13749,7 @@ app.post('/admin/questions', adminAuth, async (req, res) => {
     return res.status(400).json({ error: 'Missing required fields (options must be array of 2-10)' });
 
   const questionId = nextQuestionId(subject);
-  const gameModes = Array.isArray(game_modes) && game_modes.length > 0 ? game_modes : ['battle_royale', 'speed_race', 'trivia_pursuit'];
+  const gameModes = Array.isArray(game_modes) && game_modes.length > 0 ? currentGameModes(game_modes) : ['battle_royale', 'speed_race', 'trivia_pursuit'];
 
   const record = {
     question_id: questionId,
@@ -14800,7 +14995,7 @@ app.get('/api/hy-flashcards/ratings', requireAuth, async (req, res) => {
  *
  * Mirrors /api/anking/session-complete exactly: one activity_sessions row for
  * the activity feed, plus a credit to the SAME study_time_daily table Solo/
- * Training Grounds/Journey/UWorld/AnKing all feed — flashcard study is study
+ * Training Grounds/Journey/Medworld/AnKing all feed — flashcard study is study
  * time too, and a student who only ever does HY Flashcards should not show a
  * hollow "Study Time" stat.
  */
@@ -14861,7 +15056,7 @@ app.post('/api/hy-flashcards/session-complete', requireAuth, async (req, res) =>
 
 // ── Anki decks (server/anki): admin .apkg imports, rating-driven review ─────
 require('./anki/routes')(app, {
-  getSupabase: () => supabase, adminAuth, requireAuth, optionalAuth, isMissingTable,
+  getSupabase: () => supabase, adminAuth, requireAuth, optionalAuth, isMissingTable, isMissingColumn,
 });
 
 /**
@@ -14877,12 +15072,14 @@ require('./anki/routes')(app, {
 const FA_STUDY_MODES = {
   fa_images: { perItem: 90 },     // 20 s clock + reading the explanation and figure
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
+  fa_journey: { perItem: 180 },   // one journey layer: a question or an Algorithm Lab, and its reasoning
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
   inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: an NBME-length vignette and a 7-part explanation
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation
   amboss_200_concepts_practice: { perItem: 180 }, // a long vignette and its HY explanation
+  amboss_200_concise: { perItem: 120 },          // 200 Concepts Concise: a short stem and the same HY explanation
   amboss_hy_ethics: { perItem: 90 },             // an ethics dilemma and its rule card
   amboss_qbank: { perItem: 240 },                // a vignette, the hint and every choice's explanation
   kaplan_hy_ethics: { perItem: 90 },             // a Kaplan ethics case file and its verdict
@@ -14896,8 +15093,13 @@ const FA_STUDY_MODES = {
   hy_screening: { perItem: 60 },                 // HY Screening Qbank: a one-line question and its explanation
   hy_prognosis: { perItem: 60 },                 // HY Prognosis Qbank: a one-line question and its explanation
   hy_next_step: { perItem: 75 },                 // Best Next Step: a short vignette, sometimes a figure, and its explanation
-  uw_concise: { perItem: 90 },                   // UW Concise: 30 s to answer + 30 s to read + pop-ups
+  uw_concise: { perItem: 90 },                   // MW Concise: 30 s to answer + 30 s to read + pop-ups
   mw_rapid: { perItem: 30 },                     // Medworld Rapid: a one-line stem, four short choices, a takeaway
+  medrx_rapid: { perItem: 30 },                  // MedRx Rapid: the same one-line format
+  hy_diseases_rapid: { perItem: 30 },            // HY Fun Rapid banks: the same one-line format
+  hy_pathology_rapid: { perItem: 30 },
+  hy_pharmacology_rapid: { perItem: 30 },
+  hy_words: { perItem: 20 },                     // HY Words: one buzzword per card
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to
@@ -16712,15 +16914,15 @@ seedSubjects();
  * GET /api/buzz-fun/subjects — the systems Buzz Fun actually has cards for,
  * with counts, so a lobby offers only systems that can be played.
  * `subjects` stays the vanilla list so an older client keeps working; `banks`
- * carries both banks for the lobby's Vanilla / UWorld choice.
+ * carries both banks for the lobby's Vanilla / Medworld choice.
  */
-const { BUZZ_SUBJECT_NAMES, BUZZ_UWORLD_SUBJECT_NAMES } = require('./buzzfun');
+const { BUZZ_SUBJECT_NAMES, BUZZ_MEDWORLD_SUBJECT_NAMES } = require('./buzzfun');
 app.get('/api/buzz-fun/subjects', (req, res) => {
   const vanilla = buzzSubjectsFor('vanilla');
-  res.json({ subjects: vanilla, banks: { vanilla, uworld: buzzSubjectsFor('uworld') } });
+  res.json({ subjects: vanilla, banks: { vanilla, medworld: buzzSubjectsFor('medworld') } });
 });
 function buzzSubjectsFor(bank) {
-  const names = bank === 'uworld' ? BUZZ_UWORLD_SUBJECT_NAMES : BUZZ_SUBJECT_NAMES;
+  const names = bank === 'medworld' ? BUZZ_MEDWORLD_SUBJECT_NAMES : BUZZ_SUBJECT_NAMES;
   const counts = new Map();
   const topicsBySubject = new Map();   // id -> Map(topic -> count), in bank order
   for (const q of buzzFunOwnPool({ duelOptions: { buzzBank: bank } })) {
@@ -17821,7 +18023,7 @@ async function journeyRatingsFor(userId, questionIds) {
 }
 
 /** The buckets a player can ask for. 'unrated' is the questions never judged. */
-const JOURNEY_RATING_FILTERS = [...UWORLD_RATINGS, 'unrated'];
+const JOURNEY_RATING_FILTERS = [...MEDWORLD_RATINGS, 'unrated'];
 
 // Public level questions in the exact solo wire shape (client-judged).
 // optionalAuth: public as ever, but a signed-in player can narrow the run to

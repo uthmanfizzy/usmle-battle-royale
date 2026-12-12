@@ -2,15 +2,15 @@
 -- First Aid Journey: per-question recall ratings
 -- Run this once in the Supabase SQL editor.
 --
--- The same six self-assessment ratings UWorld Adventure uses (Knowledge Gap,
+-- The same six self-assessment ratings Medworld uses (Knowledge Gap,
 -- Careless Miss, Lucky Guess, Somewhat Know, Fully Understood, Long-term
 -- Memory), picked under the explanation of every Journey question.
 --
 -- Journey and boss questions live in their own tables (journey_questions,
--- boss_questions), so their ids cannot go in uworld_question_ratings, whose
+-- boss_questions), so their ids cannot go in medworld_question_ratings, whose
 -- foreign key points at `questions`. `source` says which table an id is from.
 -- One row per (user, question): re-rating overwrites, the latest judgement
--- wins — exactly like uworld_question_ratings.
+-- wins — exactly like medworld_question_ratings.
 -- ─────────────────────────────────────────────────────────────────────────
 
 CREATE TABLE IF NOT EXISTS journey_question_ratings (

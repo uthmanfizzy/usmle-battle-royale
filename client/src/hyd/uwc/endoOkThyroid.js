@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology · thyroid: for each wrong MW Original choice
+ * MW Concise · Endocrinology · thyroid: for each wrong MW Original choice
  * (by letter, as in `ow`), the scenario in which it WOULD be the right answer.
  * Merged into the cases as `ok` by ./endo.js.
  */

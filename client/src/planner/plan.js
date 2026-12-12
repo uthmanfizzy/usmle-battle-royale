@@ -21,6 +21,7 @@ export const PLANNER_MODES = [
   Q('question_bank_practice', 'Medworld', '📚', 90, 'Question banks'),
   Q('amboss_qbank', 'Amboss Qbank', '🗂️', 120, 'Question banks'),
   Q('amboss_200_concepts_practice', 'Amboss 200 Concepts', '🧭', 120, 'Question banks'),
+  Q('amboss_200_concise', 'Amboss 200 Concepts Concise', '✂️', 75, 'Question banks'),
   Q('medrx_practice', 'MedRx', '℞', 120, 'Question banks'),
   Q('mehlman_rapid_fire_practice', 'Mehlman Rapid Fire', '⚡', 30, 'Question banks'),
   Q('saudi_mle_practice', 'Saudi MLE', '📗', 90, 'Question banks'),
@@ -64,6 +65,9 @@ export const PLANNER_MODES = [
   Q('hy_pharmacology', 'HY Pharmacology', '💊', 75, 'HY Fun & Concise'), Q('hy_bigotry', 'HY Bigotry', '🌍', 60, 'HY Fun & Concise'), Q('hy_risk', 'Risk Factors', '🎯', 60, 'HY Fun & Concise'), Q('hy_anatomy', 'HY Anatomy', '🦴', 60, 'HY Fun & Concise'), Q('hy_screening', 'HY Screening', '🩻', 60, 'HY Fun & Concise'), Q('hy_prognosis', 'HY Prognosis', '🔮', 60, 'HY Fun & Concise'), Q('hy_next_step', 'Best Next Step', '🩺', 75, 'HY Fun & Concise'),
   Q('uw_concise', 'MW Concise', '⚡', 90, 'HY Fun & Concise'),
   Q('mw_rapid', 'Medworld Rapid', '🎯', 25, 'HY Fun & Concise'),
+  Q('hy_pathology_rapid', 'HY Pathology Rapid', '⚡', 25, 'HY Fun & Concise'),
+  Q('hy_words', 'HY Words', '💬', 20, 'HY Fun & Concise'),
+  Q('medrx_rapid', 'MedRx Rapid', '℞', 25, 'Question banks'),
 ];
 const BY_MODE = Object.fromEntries(PLANNER_MODES.map(m => [m.mode, m]));
 export const modeInfo = (mode) => BY_MODE[mode] || { mode, label: mode.replace(/_/g, ' '), icon: '🎮', secPerQ: 60, unit: 'questions' };

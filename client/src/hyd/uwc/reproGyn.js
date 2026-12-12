@@ -1,5 +1,5 @@
 /**
- * UW Concise · Reproductive: cervix and genital infections, sexual health,
+ * MW Concise · Reproductive: cervix and genital infections, sexual health,
  * the cycle, fertility and contraception, and pelvic anatomy.
  * Each case is a shorter version of its MW Original question (src = OB id),
  * same facts. Format and rules: see ./repro.js and ./nephro.js.

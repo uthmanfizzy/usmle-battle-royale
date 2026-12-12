@@ -2,7 +2,7 @@
 -- FA Images + FA HY Qs: per-question recall ratings
 -- Run this once in the Supabase SQL editor.
 --
--- The same six self-assessment ratings as UWorld Adventure and the First Aid
+-- The same six self-assessment ratings as Medworld and the First Aid
 -- Journey (Knowledge Gap, Careless Miss, Lucky Guess, Somewhat Know, Fully
 -- Understood, Long-term Memory), picked under each explanation.
 --

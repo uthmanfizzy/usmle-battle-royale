@@ -16,6 +16,7 @@
  * tract; wards are the kind of step.
  */
 import { ROWS } from './nextStepRows.js';
+import { ANKI_ROWS, ANKI_ALSO } from './nextStepAnkiRows.js';
 
 export const NS_SUBJECTS = [
   { id: 'nesoph', name: 'Mouth & Esophagus', icon: '👄', open: true },
@@ -26,6 +27,19 @@ export const NS_SUBJECTS = [
   { id: 'nbiliary', name: 'Gallbladder & Bile Ducts', icon: '🟢', open: true },
   { id: 'nliver', name: 'Liver', icon: '🍷', open: true },
   { id: 'npanc', name: 'Pancreas', icon: '🧪', open: true },
+  // From the student's Anki deck "STEP 2: NEXT BEST STEP" (nextStepAnkiRows.js).
+  { id: 'ncardio', name: 'Heart & Vessels', icon: '🫀', open: true },
+  { id: 'npulm', name: 'Lungs & Critical Care', icon: '🫁', open: true },
+  { id: 'nneuro', name: 'Brain & Nerves', icon: '🧠', open: true },
+  { id: 'npsych', name: 'Psychiatry', icon: '🧩', open: true },
+  { id: 'nob', name: 'Pregnancy & Delivery', icon: '🤰', open: true },
+  { id: 'ngyn', name: 'Gynecology & Breast', icon: '🌸', open: true },
+  { id: 'npeds', name: 'Pediatrics', icon: '🧸', open: true },
+  { id: 'nid', name: 'Infections', icon: '🦠', open: true },
+  { id: 'nendo', name: 'Hormones, Kidneys & Electrolytes', icon: '🦋', open: true },
+  { id: 'nmsk', name: 'Bones, Joints & Rheum', icon: '🦴', open: true },
+  { id: 'nsurg', name: 'Trauma, Surgery & Emergencies', icon: '🚑', open: true },
+  { id: 'nsense', name: 'Eyes, Ears, Nose & Skin', icon: '👁️', open: true },
 ];
 
 const KINDS = {
@@ -48,7 +62,7 @@ const firstBold = (s) => (s.match(/\*\*(.+?)\*\*/) || [])[1];
 const imgUrl = (f) => `/hy-next-step/${f}.jpg`;
 
 const ANSWER_OF = new Map();
-ROWS.forEach(([, , dz, , a]) => { if (!ANSWER_OF.has(a)) ANSWER_OF.set(a, dz); });
+[...ROWS, ...ANKI_ROWS].forEach(([, , dz, , a]) => { if (!ANSWER_OF.has(a)) ANSWER_OF.set(a, dz); });
 function whyNot(name, row) {
   const elsewhere = ANSWER_OF.get(name);
   if (elsewhere && elsewhere !== row[2] && name.length > 10) return `That is the answer for ${elsewhere}.`;
@@ -57,11 +71,18 @@ function whyNot(name, row) {
 
 const SUBJ_OF = Object.fromEntries(NS_SUBJECTS.map(s => [s.id, s]));
 const counters = {};
+const ankiCounters = {};
+const alsoInAnki = (subj, s) => ANKI_ALSO.some(([sj, bit]) => sj === subj && s.includes(bit));
 
-export const NS_CASES = ROWS.map((row) => {
+// First Aid rows keep their ids (ns_<subject>_<n>); Anki rows count apart
+// (ns_<subject>_a<n>) so new First Aid rows never shift them.
+const ALL_ROWS = [...ROWS.map(r => [r, false]), ...ANKI_ROWS.map(r => [r, true])];
+
+export const NS_CASES = ALL_ROWS.map(([row, fromAnki]) => {
   const [subj, kind, dz, s, a, ds, note, img] = row;
-  counters[subj] = (counters[subj] || 0) + 1;
-  const id = `ns_${subj.slice(1)}_${counters[subj]}`;
+  const ctr = fromAnki ? ankiCounters : counters;
+  ctr[subj] = (ctr[subj] || 0) + 1;
+  const id = `ns_${subj.slice(1)}_${fromAnki ? 'a' : ''}${ctr[subj]}`;
   const wrong = Object.fromEntries(ds.map((d) => {
     const [name, why] = d.split('|');
     return [name, why || whyNot(name, row)];
@@ -80,6 +101,8 @@ export const NS_CASES = ROWS.map((row) => {
     x: note,
     imgs,
     hy: [`${dz} — ${SHORT[kind]}: ${a}`],
+    // "Also in your Anki" badge (HydQbank shows it above the question).
+    ...(fromAnki || alsoInAnki(subj, s) ? { anki: true } : {}),
   };
 });
 

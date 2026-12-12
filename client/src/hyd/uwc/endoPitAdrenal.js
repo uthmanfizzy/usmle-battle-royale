@@ -1,5 +1,5 @@
 /**
- * UW Concise · Endocrinology: the pituitary, hypothalamus and adrenal glands.
+ * MW Concise · Endocrinology: the pituitary, hypothalamus and adrenal glands.
  * Each case is a shorter version of its MW Original question (src = EN id),
  * same facts. Format and rules: see ./endo.js and ./nephro.js.
  */

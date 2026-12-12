@@ -1,7 +1,7 @@
 /**
- * UW Concise · Pulmonology — interstitial lung disease and transplant,
+ * MW Concise · Pulmonology — interstitial lung disease and transplant,
  * pulmonary vascular disease, and lung cancer and the pleura. Original
- * short cases on the concepts of the UW pulmonology questions (src = PL
+ * short cases on the concepts of the MW pulmonology questions (src = PL
  * id). Format: see ./nephro.js. All wording is original.
  */
 export default [

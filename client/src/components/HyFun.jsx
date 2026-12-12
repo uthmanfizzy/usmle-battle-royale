@@ -14,6 +14,10 @@ import './HyFun.css';
  * Diseases, and stays locked for everyone until it is built (`locked` below;
  * when it opens, swap that for a check of HY Diseases completion).
  *
+ * HY Diseases, HY Pathology and HY Pharmacology each have a Rapid version
+ * (one-line questions, components/HyRapid.jsx): a small ⚡ Rapid button
+ * beside the tile (`rapid` below).
+ *
  * Make it yours: the hub and all three banks share one set of display
  * settings (the MW Concise Settings sheet, stored apart from MW Concise's).
  * The hub's ⚙️ Settings opens that sheet.
@@ -24,7 +28,7 @@ import './HyFun.css';
 const HYF = BANKS.diseases;
 const TILES = [
   {
-    id: 'diseases', href: '/hy-diseases', icon: '🩺', name: 'HY Diseases', tone: 'diseases',
+    id: 'diseases', href: '/hy-diseases', rapid: '/hy-diseases-rapid', icon: '🩺', name: 'HY Diseases', tone: 'diseases',
     sub: 'Fast disease cases, system by system: tap the diagnosis, learn why, beat the clock.',
   },
   {
@@ -33,12 +37,16 @@ const TILES = [
     sub: 'The advanced round: atypical, layered presentations that make you work for the diagnosis.',
   },
   {
-    id: 'patho', href: '/hy-pathology', icon: '🔬', name: 'HY Pathology', tone: 'patho',
+    id: 'patho', href: '/hy-pathology', rapid: '/hy-pathology-rapid', icon: '🔬', name: 'HY Pathology', tone: 'patho',
     sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry and Renal.',
   },
   {
-    id: 'pharm', href: '/hy-pharmacology', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
+    id: 'pharm', href: '/hy-pharmacology', rapid: '/hy-pharmacology-rapid', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
     sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry is open.',
+  },
+  {
+    id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121), Neurology (161) and MSK & Skin (147) are open.',
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
@@ -62,7 +70,11 @@ const TILES = [
 const TILES_STEP2 = [
   {
     id: 'nextstep', href: '/hy-next-step', icon: '🩺', name: 'Best Next Step', tone: 'nstep',
-    sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, with the chapter\'s images. Gastroenterology is open: 210 questions.',
+    sub: 'Every Step 2 CK disease: the best initial test, the most accurate test, the next step or the treatment, plus every card from your Anki deck. 347 questions: all of GI and 12 more systems.',
+  },
+  {
+    id: 'words2', href: '/hy-words-step2', icon: '💬', name: 'HY Words', tone: 'words',
+    sub: 'See the clue, know the next step: a phrase from a stem, the test or treatment it calls for, and the disease behind it. Neurology is open: 215 cards.',
   },
   {
     id: 'screening', href: '/hy-screening', icon: '🩻', name: 'HY Screening', tone: 'scr',
@@ -80,7 +92,7 @@ export default function HyFun({ onExit, step = 1 }) {
       <Backdrop />
       <div className="hq-wrap">
         <div className="hq-topbar">
-          <button type="button" className="hq-back" onClick={onExit}>← Story Mode</button>
+          <button type="button" className="hq-back" onClick={onExit}>← Training Grounds</button>
           <span className="hq-top-title">{step2 ? 'HY Fun · Step 2 CK' : 'HY Fun'}</span>
           <button type="button" className="hf-gear" onClick={() => setOpen(true)} aria-label="Settings">⚙️ <span>Settings</span></button>
         </div>
@@ -102,14 +114,23 @@ export default function HyFun({ onExit, step = 1 }) {
               </span>
             </div>
           ) : (
-            <button key={t.id} type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { window.location.href = t.href; }}>
-              <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
-              <span className="hf-tile-body">
-                <span className="hf-tile-name">{t.name}</span>
-                <span className="hf-tile-sub">{t.sub}</span>
-              </span>
-              <span className="hf-tile-go" aria-hidden="true">→</span>
-            </button>
+            <div key={t.id} className={t.rapid ? 'hf-row' : 'hf-row hf-row--solo'}>
+              <button type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { window.location.href = t.href; }}>
+                <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
+                <span className="hf-tile-body">
+                  <span className="hf-tile-name">{t.name}</span>
+                  <span className="hf-tile-sub">{t.sub}</span>
+                </span>
+                <span className="hf-tile-go" aria-hidden="true">→</span>
+              </button>
+              {t.rapid && (
+                <button type="button" className={`hf-rapid hf-rapid--${t.tone}`} style={{ '--i': i }}
+                  onClick={() => { window.location.href = t.rapid; }} aria-label={`${t.name} Rapid`} title={`${t.name} Rapid: one-line questions`}>
+                  <span className="hf-rapid-bolt" aria-hidden="true">⚡</span>
+                  <span className="hf-rapid-label">Rapid</span>
+                </button>
+              )}
+            </div>
           )))}
         </div>
       </div>

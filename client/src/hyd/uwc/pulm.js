@@ -1,5 +1,5 @@
 /**
- * UW Concise · Pulmonology.
+ * MW Concise · Pulmonology.
  *
  * A shorter version of each MW Original pulmonology question (its PL id is
  * `src`), same rules as nephrology: facts as the original gives them, filler

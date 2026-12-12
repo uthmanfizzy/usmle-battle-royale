@@ -1,5 +1,5 @@
 /**
- * UW Concise · Nephrology — remaining cards, part 3: renal physiology and
+ * MW Concise · Nephrology — remaining cards, part 3: renal physiology and
  * drugs, stones, obstruction and the lower urinary tract. Original short
  * cases (src = NP id). Format: see ./nephro.js.
  */

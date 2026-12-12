@@ -6,8 +6,8 @@ import './BuzzFunLobby.css';
  * Buzz Fun's own match settings, in the hive theme — in place of the generic
  * "Match settings" sheet.
  *
- * First the bank — Vanilla (the original Buzz Fun decks) or UWorld (one card
- * per UWorld Adventure question, cut down to the concept it teaches) — then
+ * First the bank — Vanilla (the original Buzz Fun decks) or Medworld (one card
+ * per Medworld question, cut down to the concept it teaches) — then
  * three steps, top to bottom, the way a host thinks about it:
  *   1. Systems  — big tiles with card and topic counts.
  *   2. Cards    — Mixed (30 random) or Focus topics (pick and order them).
@@ -30,9 +30,9 @@ const CARD_CHOICES = [10, 20, 30, 50, 100];
 const WRONG_DAY_CHOICES = [1, 3, 7, 14];
 const DEFAULT_WRONG_DAYS = 3;
 
-export default function BuzzFunLobby({ isHost, options, onChange, subjects: vanillaSubjects, uworldSubjects }) {
-  const bank = options?.buzzBank === 'uworld' ? 'uworld' : 'vanilla';
-  const subjects = bank === 'uworld' ? uworldSubjects : vanillaSubjects;
+export default function BuzzFunLobby({ isHost, options, onChange, subjects: vanillaSubjects, medworldSubjects }) {
+  const bank = options?.buzzBank === 'medworld' ? 'medworld' : 'vanilla';
+  const subjects = bank === 'medworld' ? medworldSubjects : vanillaSubjects;
   const chosenSubjects = Array.isArray(options?.subjects) ? options.subjects : [];
   const topics = Array.isArray(options?.topics) ? options.topics : [];
   const [focusOpen, setFocusOpen] = useState(topics.length > 0);
@@ -102,7 +102,7 @@ export default function BuzzFunLobby({ isHost, options, onChange, subjects: vani
     setFocusOpen(false);
     set({ buzzBank: next, subjects: [], topics: [] });
   };
-  const uworldCount = (uworldSubjects || []).reduce((n, s) => n + (s.count || 0), 0);
+  const medworldCount = (medworldSubjects || []).reduce((n, s) => n + (s.count || 0), 0);
 
   const q = query.trim().toLowerCase();
 
@@ -121,7 +121,7 @@ export default function BuzzFunLobby({ isHost, options, onChange, subjects: vani
                 : `Mixed — ${cards} random cards`}
             {' · '}
             {chosenSubjects.length ? inPlay.map(s => s.name).join(' + ') : 'every system'}
-            {bank === 'uworld' ? ' · Medworld cards' : ''}
+            {bank === 'medworld' ? ' · Medworld cards' : ''}
           </p>
         </div>
         <div className="bfl-stats">
@@ -139,12 +139,12 @@ export default function BuzzFunLobby({ isHost, options, onChange, subjects: vani
             <span className="bfl-mode-name">Vanilla</span>
             <span className="bfl-mode-sub">The original Buzz Fun decks — buzzwords, triads and mechanisms</span>
           </button>
-          <button type="button" className={`bfl-mode${bank === 'uworld' ? ' is-on' : ''}`} aria-pressed={bank === 'uworld'} onClick={() => isHost && pickBank('uworld')} disabled={!isHost}>
+          <button type="button" className={`bfl-mode${bank === 'medworld' ? ' is-on' : ''}`} aria-pressed={bank === 'medworld'} onClick={() => isHost && pickBank('medworld')} disabled={!isHost}>
             <span className="bfl-mode-icon" aria-hidden="true">📘</span>
             <span className="bfl-mode-name">Medworld</span>
             <span className="bfl-mode-sub">
               Medworld questions cut down to the one concept each teaches
-              {uworldCount ? ` — ${uworldCount} cards` : ''}
+              {medworldCount ? ` — ${medworldCount} cards` : ''}
             </span>
           </button>
         </div>

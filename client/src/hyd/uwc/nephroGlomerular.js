@@ -1,7 +1,7 @@
 /**
- * UW Concise · Nephrology — glomerular disease, and the diabetic and
- * hypertensive kidney. Original short cases on the concepts of the UW
- * nephrology questions (src = the NP id in server/buzzfun/uworld/nephrology.js).
+ * MW Concise · Nephrology — glomerular disease, and the diabetic and
+ * hypertensive kidney. Original short cases on the concepts of the MW
+ * nephrology questions (src = the NP id in server/buzzfun/medworld/nephrology.js).
  * Format: see ./nephro.js. All wording is original.
  */
 export default [

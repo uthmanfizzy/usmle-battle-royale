@@ -213,3 +213,6 @@
 /* Dashboard tabs (leaderboard, clans, news, friends) inside the Celestial frame:
    no fixed old-style header here, so drop its clearance. */
 .cs-tabhost { position: relative; min-height: 100vh; padding: 24px 0 40px !important; background: transparent !important; }
+
+/* Friend-request count on the top bar friends button. */
+.cs-tb-count { position: absolute; top: 3px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: #e052ff; color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 8px #e052ff; border: 1.5px solid #130c2e; }

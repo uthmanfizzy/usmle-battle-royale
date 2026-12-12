@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Cardiology · Vascular, Shock & Drugs (notes pp. 247-258).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "nonviable-limb", topic: "Acute limb ischemia", page: 248, kind: "prognosis",
+    stem: "An 81-year-old woman with atrial fibrillation who stopped her warfarin 2 months ago is found on her kitchen floor by her son. She thinks she fell the evening before and could not get up because of pain in her right leg. The right leg is cold and mottled from mid-calf down with fixed, nonblanching staining of the skin. She cannot move her toes or ankle and has no sensation below the knee. The calf muscles are hard and tender. There is no capillary refill.\nHandheld Doppler: no arterial or venous signal at the right ankle.\nCreatinine kinase: 18,400 U/L. Potassium: 5.8 mEq/L.\nThe vascular registrar asks the family about emergency embolectomy to restore flow.",
+    options: ["Primary amputation", "Emergency embolectomy", "Catheter-directed thrombolysis", "Heparin and angiography tomorrow", "Restart warfarin and observe"],
+    why: [
+      "Embolectomy would suit a threatened limb, with audible venous Doppler and partial deficits.",
+      "Thrombolysis would be considered only for a viable or marginally threatened limb.",
+      "Delayed angiography would suit a viable limb, which this is not.",
+      "Anticoagulation alone would not help tissue that is already dead.",
+    ],
+    near: 1,
+    closest: "An embolus from AF is the cause, and embolectomy is the usual operation. But this limb has complete paralysis and anesthesia, fixed staining and absent arterial and venous Doppler signals: it is nonviable. Reperfusing dead muscle would release potassium and myoglobin; primary amputation is indicated.",
+    steps: [
+      "Stopping warfarin in AF caused an acute arterial embolus.",
+      "Complete motor and sensory loss with fixed staining means permanent damage.",
+      "Absent arterial and venous Doppler signals confirm a nonviable limb.",
+      "A nonviable limb is managed with amputation.",
+    ],
+    reason: "Acute limb ischemia is graded as viable, threatened or nonviable. A nonviable limb has permanent tissue damage, severe or complete sensory and motor deficit, and absent arterial and venous Doppler signals, and is managed with amputation; a threatened limb needs emergency revascularization.",
+    clue: "Paralyzed, anesthetic limb with fixed staining and no arterial or venous Doppler signal.",
+    noise: [
+      "The high CK and potassium warn of reperfusion injury if flow is restored.",
+      "The time on the floor explains how long the ischemia lasted.",
+    ],
+    take: "Nonviable limb (no arterial or venous Doppler, complete deficit): amputation.",
+  },
+  {
+    c: "anaphylaxis-dialysis", topic: "Anaphylaxis", page: 249, kind: "diagnosis",
+    stem: "A 64-year-old man with end-stage kidney disease is 10 minutes into a hemodialysis session with a new brand of dialyzer. He suddenly feels warm, has a burning sensation in his hands and becomes short of breath with a cough. He has no rash or lip swelling. BP falls from 148/86 to 84/50 mm Hg and pulse rises to 118/min. There is scattered wheeze. He takes metoprolol and sevelamer and has never had an allergic reaction. The nurse thinks this is the usual intradialytic hypotension from removing fluid too quickly and plans to slow the ultrafiltration and give saline. His ultrafiltration so far is 200 mL.\nSpO2: 89% on room air.",
+    options: ["Anaphylaxis", "Intradialytic hypotension", "Air embolism", "Dialysis disequilibrium", "Acute coronary syndrome"],
+    why: [
+      "Ultrafiltration hypotension would be likely after large fluid removal, typically late in a session, not after 200 mL.",
+      "Air embolism would cause sudden neurologic signs or cardiac arrest, not wheeze.",
+      "Disequilibrium typically causes headache, confusion and seizures after dialysis.",
+      "ACS would be suspected with chest pain and ischemic ECG changes.",
+    ],
+    near: 1,
+    closest: "Hypotension on dialysis is common and usually from fluid removal. But only 200 mL has been removed, and he has wheeze, hypoxia and a burning sensation within minutes of a new dialyzer. Anaphylaxis can present without skin signs, and hemodialysis and beta blockers make it harder to recognize.",
+    steps: [
+      "Rapid onset after exposure to a new dialyzer suggests an allergen.",
+      "Two organ systems are involved: respiratory and cardiovascular.",
+      "Absent hives and a first episode are known nonclassic features.",
+      "This is anaphylaxis; epinephrine is needed, and his beta blocker may blunt the response.",
+    ],
+    reason: "Anaphylaxis is likely with rapid onset and involvement of 2 or more organ systems after exposure to a likely allergen. Diagnostic challenges include a first episode, absence of cutaneous signs, ongoing physiologic shifts such as hemodialysis, and drugs such as beta blockers that interfere with the epinephrine effect.",
+    clue: "Wheeze and hypotension minutes into dialysis with a new dialyzer, before much fluid was removed.",
+    noise: [
+      "The absence of rash tempts you away from anaphylaxis.",
+      "His metoprolol may make the reaction more severe and harder to treat.",
+    ],
+    take: "Hypotension and wheeze early in dialysis with a new dialyzer: anaphylaxis, even without skin signs.",
+  },
+  {
+    c: "tongue-bite-seizure", topic: "Syncope", page: 256, kind: "interpretation",
+    stem: "A 22-year-old man is brought in after collapsing at a bus stop. A bystander says he went stiff and his arms jerked for about a minute; she is not sure whether he looked pale first. He had slept 3 hours the night before after a long shift. He remembers nothing of the event and was confused and sleepy for 20 minutes afterward. He wet himself. Pulse is 92/min and BP 124/76 mm Hg; there is no orthostatic drop. ECG shows sinus rhythm with a normal QTc and no preexcitation. Glucose is 96 mg/dL.\nExamination: a laceration on the left lateral border of the tongue.\nThe intern says convulsive jerks and incontinence also occur in syncope and asks which finding best separates seizure from syncope.",
+    options: ["Lateral tongue bite", "Urinary incontinence", "Brief limb jerking", "Loss of consciousness", "Poor sleep the night before"],
+    why: [
+      "Incontinence would point to seizure, but it also occurs with syncope.",
+      "Clonic jerks would suggest seizure, but they can occur in syncope with prolonged cerebral hypoperfusion.",
+      "Loss of consciousness is common to both and does not help.",
+      "Sleep deprivation would be a seizure trigger, but it is history rather than a specific finding.",
+    ],
+    near: 1,
+    closest: "Incontinence is often taught as a seizure sign. But it also occurs with syncope, as can brief jerks. Lateral tongue biting is the most reliable distinguishing finding: low sensitivity but about 96% specificity for epileptic seizure.",
+    steps: [
+      "Stiffening, jerking and postictal confusion suggest seizure.",
+      "Several features overlap with convulsive syncope.",
+      "Lateral tongue laceration is highly specific for seizure.",
+      "This favors an epileptic seizure triggered by sleep deprivation.",
+    ],
+    reason: "Evidence of lateral tongue biting is the most reliable finding to differentiate epileptic seizure from syncope. It has low sensitivity (33%) but high specificity (96%). Seizures also show triggers such as lack of sleep, aura and a prolonged postictal phase.",
+    clue: "A lacerated lateral tongue border after a collapse with jerking.",
+    noise: [
+      "The normal ECG and lack of orthostasis make cardiac syncope less likely but are not the question.",
+      "The uncertain pallor from the bystander is unreliable history.",
+    ],
+    take: "Lateral tongue bite is the most specific sign of seizure over syncope.",
+  },
+  {
+    c: "cvc-malposition", topic: "Central venous catheter", page: 253, kind: "complication",
+    stem: "A 70-year-old woman in the ICU with septic shock has a right internal jugular central venous catheter placed without ultrasound because the machine is in use. The operator reports the guidewire passed easily. Norepinephrine is to be started through it. She is on mechanical ventilation with an FiO2 of 0.5 and a PEEP of 8 cm H2O. Her platelet count is 140,000/mm3 and INR 1.3. BP is 88/54 mm Hg, and breath sounds are equal on both sides. There is no hematoma at the site.\nChest x-ray: the catheter tip curves upward and lies in the right subclavian vein; no pneumothorax.\nThe nurse asks whether the catheter can be used as it is, since blood draws back freely from all ports.",
+    options: ["Reposition the catheter before use", "Use it as placed", "Remove it and place a peripheral IV only", "Advance it blindly 5 cm", "Get a CT chest"],
+    why: [
+      "Use would be acceptable only if the tip were in the lower superior vena cava.",
+      "A peripheral line would only be a temporary bridge; pressors need central access.",
+      "Advancing would only be acceptable under sterile guidance; done blindly it risks infection and does not redirect the tip.",
+      "CT would add nothing; chest x-ray already shows the position.",
+    ],
+    near: 1,
+    closest: "Free blood return is reassuring, and the line seems usable. But the tip lies in a small vein, the subclavian, and tip placement in smaller veins predisposes to venous perforation. The ideal position is the lower superior vena cava, so it should be repositioned.",
+    steps: [
+      "Chest x-ray confirms CVC tip position.",
+      "The ideal tip position is the lower SVC.",
+      "Tips in smaller veins (subclavian, jugular, azygos) risk perforation.",
+      "The catheter should be repositioned before vasopressors are infused.",
+    ],
+    reason: "Chest x-ray confirms CVC tip placement, though it may be omitted after uncomplicated ultrasound-guided placement. The ideal position is the lower superior vena cava; placement in smaller veins predisposes to venous perforation, and misplaced tips may also cause pneumothorax or myocardial perforation with tamponade.",
+    clue: "CVC tip in the subclavian vein on chest x-ray.",
+    noise: [
+      "Free blood return from all ports does not show a safe position.",
+      "The absence of pneumothorax excludes one complication but not malposition.",
+    ],
+    take: "CVC tip belongs in the lower SVC; a tip in a smaller vein needs repositioning.",
+  },
+  {
+    c: "child-burn-fluids", topic: "Burns", page: 252, kind: "next-step",
+    stem: "A 6-year-old girl weighing 20 kg is brought in 1 hour after her dress caught fire at a barbecue. She has partial- and full-thickness burns over the anterior trunk, both arms and the right thigh, estimated at 30% of body surface area. She is crying and alert, with no stridor, hoarseness or soot in the mouth. BP is 98/60 mm Hg, pulse 140/min. Two peripheral IV lines are in place. A Foley catheter is inserted.\nThe resident has written for 2,400 mL of normal saline over 24 hours, half in the first 8 hours, using the Parkland formula and nothing else.\nShe has no other injuries and her immunizations are up to date.\nGlucose: 112 mg/dL. Sodium: 139 mEq/L.",
+    options: ["Lactated Ringer: Parkland plus maintenance", "Normal saline: Parkland only", "Lactated Ringer: Parkland only", "Normal saline: maintenance only", "5% albumin: Parkland only"],
+    why: [
+      "Saline would be avoided because it is not suitable for burn fluid losses and causes acidosis.",
+      "Parkland alone would be enough only in adults; children also need maintenance fluid.",
+      "Maintenance alone would grossly under-resuscitate a 30% burn.",
+      "Colloid would be considered only later; it is not the initial fluid of choice in burns.",
+    ],
+    near: 3,
+    closest: "Lactated Ringer by Parkland is the adult regimen and is right in fluid choice. But children have proportionally larger maintenance needs, so the total is Parkland plus maintenance (4-2-1 rule): 2,400 mL plus about 1,440 mL, roughly 3.8 L over 24 hours.",
+    steps: [
+      "Parkland: 4 mL x 30 (%BSA) x 20 kg = 2,400 mL.",
+      "Maintenance by 4-2-1: 40 + 20 = 60 mL/h, or 1,440 mL/day.",
+      "Children receive Parkland plus maintenance; adults Parkland only.",
+      "Lactated Ringer is the fluid of choice.",
+    ],
+    reason: "Lactated Ringer is the fluid of choice in burns because it resembles extracellular fluid and lactate reduces metabolic acidosis; normal saline is not used. In children the total is Parkland (4 mL x %BSA x weight) plus maintenance by the 4-2-1 formula; adults require only the Parkland formula.",
+    clue: "A 20-kg child with a 30% burn and a plan for saline by Parkland alone.",
+    noise: [
+      "Her tachycardia is expected with pain and fluid loss.",
+      "The lack of airway signs means no early intubation is needed.",
+    ],
+    take: "Child burn: Lactated Ringer, Parkland + maintenance (4-2-1). Adult: Parkland only.",
+  },
+  {
+    c: "sepsis-hold-diuretic", topic: "Shock", page: 254, kind: "priority",
+    stem: "An 82-year-old woman with heart failure with preserved ejection fraction is sent from her nursing home with 2 days of fever, dysuria and confusion. She takes furosemide 40 mg twice daily, lisinopril and amlodipine, and the morning doses were given before transfer. Temperature is 38.9 C (102 F), BP 82/46 mm Hg, pulse 118/min. JVP is not visible lying flat. Her lungs are clear, and there is mild ankle edema. Mucous membranes are dry.\nLactate: 4.2 mmol/L. Creatinine: 2.0 mg/dL (1.1 mg/dL last month). BNP: 180 pg/mL.\nUrinalysis: pyuria and nitrites.\nThe nurse asks whether the furosemide should be given tonight as usual, because the family is worried about her heart failure.",
+    options: ["Hold diuretics; give IV fluid boluses", "Continue furosemide as prescribed", "Give fluids only after an echocardiogram", "Start norepinephrine without fluids", "Restrict fluids to 1 L/day"],
+    why: [
+      "Diuretics would be continued only if she were congested and perfusing well.",
+      "An echo would be useful later, but delaying fluids in septic shock worsens outcomes.",
+      "Pressors would be added if hypotension persisted after an initial fluid bolus.",
+      "Fluid restriction is used for chronic hyponatremia or congestion, not septic shock.",
+    ],
+    near: 3,
+    closest: "Her heart failure history makes the team cautious with fluid, and pressors without fluid seem safer. But she is hypotensive, dry and has a high lactate with clear lungs and a flat JVP. Patients with hypotension or impaired perfusion from sepsis need immediate fluid resuscitation, and diuretics and antihypertensives must be held.",
+    steps: [
+      "Urinary source, fever, hypotension and lactate over 4 mean septic shock.",
+      "Flat JVP, dry mucosa and clear lungs show she is volume depleted.",
+      "Diuretics and antihypertensives worsen hypoperfusion and are held.",
+      "Immediate IV fluid boluses are given, with antibiotics.",
+    ],
+    reason: "Adequate fluid resuscitation is an essential component of managing severe sepsis and septic shock. Patients with hypotension or evidence of impaired perfusion should receive immediate fluid resuscitation; diuretics and antihypertensives are held.",
+    clue: "Septic shock with a flat JVP and dry mucosa in a patient on twice-daily furosemide.",
+    noise: [
+      "The HFpEF label tempts you to withhold fluids.",
+      "Mild ankle edema is chronic and does not mean she is volume overloaded.",
+    ],
+    take: "Septic shock on diuretics: hold diuretics, give immediate IV fluids.",
+  },
+];

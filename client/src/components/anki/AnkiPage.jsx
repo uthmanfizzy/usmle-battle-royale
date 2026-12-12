@@ -210,7 +210,7 @@ function Library({ step, prefs, go, onSettings, onHelp }) {
     <div className="ak-screen ak-library">
       <header className="ak-topbar ak-reveal" style={{ '--i': 0 }}>
         <button type="button" className="ak-back" onClick={() => { sfx.click(); window.location.href = '/?story=1'; }} onPointerEnter={() => sfx.hover()}>
-          <span aria-hidden="true">←</span> Story Mode
+          <span aria-hidden="true">←</span> Training Grounds
         </button>
         <div className="ak-topbar-actions">
           <IconButton label="Keyboard shortcuts" onClick={onHelp}>⌨</IconButton>
@@ -288,6 +288,7 @@ function DeckCard({ deck, index, prefs, onOpen }) {
         <span className="ak-chip ak-chip--due"><b>{(s.due || 0).toLocaleString()}</b> due</span>
         <span className="ak-chip ak-chip--new"><b>{(s.new || 0).toLocaleString()}</b> new</span>
         <span className="ak-chip"><b>{(deck.card_count || 0).toLocaleString()}</b> cards</span>
+        {deck.mine && <span className="ak-chip ak-chip--mine" title="Cards you made with the floating 🃏 button">Yours</span>}
       </span>
       <RatingBar ratings={s.ratings} total={s.seen} />
       {/* 10 — expands on hover with what's inside and the call to action. */}

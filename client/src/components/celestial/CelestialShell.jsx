@@ -3,6 +3,8 @@ import { clearToken } from '../../auth';
 import { SERVER_URL } from '../../serverUrl';
 import NotificationsDropdown from '../NotificationsDropdown';
 import SettingsDropdown from '../SettingsDropdown';
+import FriendsDropdown from '../FriendsDropdown';
+import { useFriendRequests } from '../../friendRequests';
 import './CelestialShell.css';
 
 // Same read-state store NotificationsDropdown and the News page use.
@@ -33,6 +35,7 @@ const I = {
   clans: <><circle cx="12" cy="7.4" r="3.3" /><path d="M5.6 20.4c0-3.8 2.9-6.1 6.4-6.1s6.4 2.3 6.4 6.1z" /><circle cx="4.8" cy="9.6" r="2.4" /><circle cx="19.2" cy="9.6" r="2.4" /><path d="M.6 19.4c0-3 1.8-4.9 4.3-4.9.5 0 1 .1 1.5.2-1.4 1.2-2.2 2.8-2.3 4.7z" /><path d="M23.4 19.4c0-3-1.8-4.9-4.3-4.9-.5 0-1 .1-1.5.2 1.4 1.2 2.2 2.8 2.3 4.7z" /></>,
   quests: <path d="M4 20 14.5 9.5M14 4l6 6M3.5 14.5l6 6M9.5 3.5 20.5 14.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
   shop: <><path d="M3 4h2.6l2.2 11.2h11L21 7.4H6.6" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" strokeLinecap="round" /><circle cx="9" cy="19.5" r="1.7" /><circle cx="17.5" cy="19.5" r="1.7" /></>,
+  friends: <><circle cx="9" cy="7.6" r="3.9" /><path d="M1.6 20.6c0-4.3 3.2-7 7.4-7s7.4 2.7 7.4 7z" /><circle cx="17.2" cy="8.6" r="3" /><path d="M17.6 20.6h4.8c0-3.4-2.2-5.7-5.2-5.9 1 1.5 1.5 3.4 1.5 5.4z" /></>,
   news: <><path d="M4.6 4.4h12.6v15.2H6.4a1.8 1.8 0 0 1-1.8-1.8z" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M17.2 8.4h2.4v9.4a1.8 1.8 0 0 1-3.6 0" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M7.6 8h6.6v2H7.6zM7.6 12h6.6v1.6H7.6zM7.6 15.2h4.4v1.6H7.6z" /></>,
 };
 
@@ -41,6 +44,7 @@ export const NAV = [
   { key: 'profile',     label: 'Profile',      href: '/progress' },
   { key: 'play',        label: 'Play',         href: '/?play=1' },
   { key: 'leaderboard', label: 'Leaderboards', href: '/dashboard?tab=leaderboard',     tab: 'leaderboard' },
+  { key: 'friends',     label: 'Friends',      href: '/dashboard?tab=friends',         tab: 'friends' },
   { key: 'clans',       label: 'Clans',        href: '/dashboard?tab=clans',           tab: 'clans' },
   { key: 'quests',      label: 'Quests',       href: '/quests' },
   { key: 'shop',        label: 'Shop',         href: '/shop' },
@@ -58,8 +62,8 @@ function logout() {
 }
 
 /** Gems, coins and the avatar menu — top right of the home hero and the profile banner. */
-export function CelestialTopbar({ user, reward, onNews }) {
-  // Which drop-down is open: 'acct' | 'notif' | 'settings' | null.
+export function CelestialTopbar({ user, reward, onNews, onFriends }) {
+  // Which drop-down is open: 'acct' | 'notif' | 'friends' | 'settings' | null.
   const [menu, setMenu] = useState(null);
   const open = menu === 'acct';
   const setOpen = (fn) => setMenu(m => ((typeof fn === 'function' ? fn(m === 'acct') : fn) ? 'acct' : null));
@@ -67,14 +71,20 @@ export function CelestialTopbar({ user, reward, onNews }) {
   const ref = useRef(null);
   const notifRef = useRef(null);
   const setRef = useRef(null);
+  const friendsRef = useRef(null);
+  // Incoming friend requests: a count on the friends button, so they are seen.
+  const { requests: friendReqs } = useFriendRequests(user);
   const [unread, setUnread] = useState(0);
   useEffect(() => {
     if (!menu) return undefined;
     const close = (e) => {
-      const box = menu === 'acct' ? ref : menu === 'notif' ? notifRef : setRef;
+      // A chat window opened from the friends drop-down lives on <body>;
+      // clicking in it must not close the drop-down underneath.
+      if (e.target.closest?.('.fp-modal-overlay')) return;
+      const box = menu === 'acct' ? ref : menu === 'notif' ? notifRef : menu === 'friends' ? friendsRef : setRef;
       if (box.current && !box.current.contains(e.target)) setMenu(null);
     };
-    const esc = (e) => { if (e.key === 'Escape') setMenu(null); };
+    const esc = (e) => { if (e.key === 'Escape' && !document.querySelector('.fp-modal-overlay')) setMenu(null); };
     document.addEventListener('mousedown', close);
     document.addEventListener('keydown', esc);
     return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
@@ -89,6 +99,7 @@ export function CelestialTopbar({ user, reward, onNews }) {
     return () => { off = true; };
   }, []);
   const openNews = () => { if (onNews) onNews(); else window.location.href = '/dashboard?tab=announcements'; };
+  const openFriends = () => { if (onFriends) onFriends(); else window.location.href = '/dashboard?tab=friends'; };
 
   return (
     <div className="cs-topbar">
@@ -118,6 +129,20 @@ export function CelestialTopbar({ user, reward, onNews }) {
         <span>{(user?.coins || 0).toLocaleString()}</span>
         <a className="cs-cur-add" href="/shop" aria-label="Get coins"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" /></svg></a>
       </div>
+      {user?.id && (
+        <div className="cs-tb-wrap friends-wrapper" ref={friendsRef}>
+          <button type="button" className={`cs-tb-btn${menu === 'friends' ? ' is-on' : ''}`} aria-label={friendReqs.length ? `Friends, ${friendReqs.length} friend request${friendReqs.length === 1 ? '' : 's'}` : 'Friends'}
+            aria-expanded={menu === 'friends'} title={friendReqs.length ? `${friendReqs.length} friend request${friendReqs.length === 1 ? '' : 's'}` : 'Friends'} onClick={() => toggle('friends')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.6" /><path d="M2.6 20c0-3.9 2.9-6.4 6.4-6.4s6.4 2.5 6.4 6.4" /><path d="M15.6 4.6a3.4 3.4 0 0 1 0 6.6M17.6 13.9c2.2.6 3.8 2.8 3.8 6.1" /></svg>
+            {friendReqs.length > 0 && <span className="cs-tb-count" aria-hidden="true">{friendReqs.length > 9 ? '9+' : friendReqs.length}</span>}
+          </button>
+          {menu === 'friends' && (
+            <div className="cs-tb-drop">
+              <FriendsDropdown user={user} onClose={() => setMenu(null)} onViewAll={openFriends} />
+            </div>
+          )}
+        </div>
+      )}
       <div className="cs-tb-wrap notif-wrapper" ref={notifRef}>
         <button type="button" className={`cs-tb-btn${menu === 'notif' ? ' is-on' : ''}`} aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
           aria-expanded={menu === 'notif'} title="Notifications" onClick={() => toggle('notif')}>
@@ -153,6 +178,7 @@ export function CelestialTopbar({ user, reward, onNews }) {
           <div className="cs-menu" role="menu">
             <div className="cs-menu-head">{user?.username || 'Player'}<small>Level {user?.level || 1}</small></div>
             <a role="menuitem" href="/progress">Profile</a>
+            <a role="menuitem" href="/my-gaps">My gaps → ChatGPT</a>
             <a role="menuitem" href="/settings">Settings</a>
             <button role="menuitem" type="button" onClick={logout}>Log out</button>
           </div>

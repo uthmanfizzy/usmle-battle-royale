@@ -1,5 +1,5 @@
 /**
- * UW Concise · Microbiology, batch A (MWMI-001..038). Format: see ./nephro.js.
+ * MW Concise · Microbiology, batch A (MWMI-001..038). Format: see ./nephro.js.
  * `wrong` holds the concise distractors (by text); `ow` holds a note for each
  * MW Original choice letter, so the original question can be opened with notes.
  */

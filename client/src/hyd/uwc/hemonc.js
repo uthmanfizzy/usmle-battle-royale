@@ -1,5 +1,5 @@
 /**
- * UW Concise · Hematology & Oncology.
+ * MW Concise · Hematology & Oncology.
  *
  * A shorter version of each MW Original Hem/Onc question (its HO id is
  * `src`), same rules as the other converted systems: facts as the original

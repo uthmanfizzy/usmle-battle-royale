@@ -1,5 +1,5 @@
 /**
- * UW Concise · Reproductive.
+ * MW Concise · Reproductive.
  *
  * A shorter version of each MW Original reproductive question (its OB id is
  * `src`), same rules as the other converted systems: facts as the original

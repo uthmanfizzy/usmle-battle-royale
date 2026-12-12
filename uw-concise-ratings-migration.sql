@@ -1,9 +1,9 @@
 -- ─────────────────────────────────────────────────────────────────────────
--- UW Concise: recall ratings
+-- MW Concise: recall ratings
 -- Self-contained: paste the whole file into the Supabase SQL editor and press
 -- Run. It is safe to run more than once.
 --
--- UW Concise saves the same six recall ratings as the HY Fun Qbanks
+-- MW Concise saves the same six recall ratings as the HY Fun Qbanks
 -- (Knowledge Gap, Careless Miss, Lucky Guess, Somewhat Know, Fully
 -- Understood, Long-term Memory) in fa_question_ratings, under mode
 -- 'uw_concise'. question_id is the case id (eg 'uwc_np008'). One row per

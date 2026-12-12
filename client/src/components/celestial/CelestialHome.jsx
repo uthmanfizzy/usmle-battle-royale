@@ -1,5 +1,6 @@
 import { useTodayGoals, fmtMinutes } from '../../planner/plan';
 import { ART, CelestialTopbar, NavIcon, PanelHead } from './CelestialShell';
+import CelestialFriends from './CelestialFriends';
 import './CelestialHome.css';
 
 /**
@@ -9,7 +10,9 @@ import './CelestialHome.css';
  *    "Events" — there is no events feature, so it became News);
  *  - "Latest news" (the design's "Upcoming event") shows the newest
  *    announcement; "Today's goals" is today's share of the Week Planner
- *    (/planner) goals plus today's tasks.
+ *    (/planner) goals plus today's tasks;
+ *  - "Friends" (CelestialFriends) shows who is studying and their live
+ *    questions-today count, with quick messages.
  */
 
 const CARDS = [
@@ -108,7 +111,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
           </div>
         </div>
 
-        <CelestialTopbar user={user} reward={reward} onNews={() => onTab?.('announcements')} />
+        <CelestialTopbar user={user} reward={reward} onNews={() => onTab?.('announcements')} onFriends={() => onTab?.('friends')} />
       </section>
 
       <div className="ch-body">
@@ -202,6 +205,9 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
               <p className="ch-goal-foot"><a href="/challenges">🏆 Personal challenges →</a></p>
             </div>
           </section>
+
+          {/* ── Friends: studying now + live questions today ─────────── */}
+          <CelestialFriends user={user} onOpenFriends={() => onTab?.('friends')} />
         </div>
       </div>
     </div>

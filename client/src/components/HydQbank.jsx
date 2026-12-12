@@ -272,19 +272,19 @@ export const BANKS = {
     labs: null, allLabs: null, plainRecall: true,
     subjects: NS_SUBJECTS, data: NS_DATA,
     kicker: 'Best Next Step · Step 2 CK', h1: ['What do you do ', 'next', '?'],
-    blurb: 'Every Step 2 CK disease, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. Images from the chapter where they help. Tap an answer, then tap the bold clue to see why.',
+    blurb: 'Step 2 CK, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. The GI chapter in full, plus every card from your Anki deck (marked 🃏 Also in your Anki). Tap an answer, then tap the bold clue to see why.',
     ask: 'Best next step?',
   },
-  // UW Concise: original short cases on the concepts the UW nephrology (and
+  // MW Concise: original short cases on the concepts the MW nephrology (and
   // later other) questions test. Each case carries its own answer choices
   // (a + wrong), 40 s to answer and 45 s to read, and each system has its
   // own colours (subjectTheme).
   uwc: {
     mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
     reportBank: 'mw_concise', // "Report & skip" on a faulty case (QuestionIssues)
-    extras: true, // display settings + the UW Original side panel (UwcExtras)
+    extras: true, // display settings + the MW Original side panel (UwcExtras)
     // Setup can pick cases by the rating their MW Original question got in
-    // Medworld (uworld_question_ratings, matched on each case's `src`).
+    // Medworld (medworld_question_ratings, matched on each case's `src`).
     origRatings: true,
     subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro' },
     seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
@@ -340,11 +340,11 @@ function timedBlurb(text, answerS, readS) {
   return t;
 }
 const themeOf = (bank, subject) => bank.subjectTheme?.[subject] || bank.theme;
-// The choices on a card: HY cases offer their look-alike cases; UW Concise
+// The choices on a card: HY cases offer their look-alike cases; MW Concise
 // cases carry their own (a = the answer, wrong = { choice: why it is ruled out }).
 const LETTERS = 'ABCDEFGHIJ';
 function choicesOf(c) {
-  // UW Concise case with its UW Original question's options loaded (c.orig):
+  // MW Concise case with its MW Original question's options loaded (c.orig):
   // those options, in their order, with the original correct letter. A
   // Concise why-not note still shows where the option text matches.
   if (c.orig) {
@@ -360,7 +360,7 @@ function choicesOf(c) {
   return { correct: c.id, items: [c.id, ...Object.keys(look)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : look[id] })) };
 }
 const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
-// Table questions (UW Concise "up or down" choices): the case has `cols`, and
+// Table questions (MW Concise "up or down" choices): the case has `cols`, and
 // each choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑').
 const cellsOf = (key) => String(key).split(' | ');
 const tableText = (c, key) => c.cols.map((h, i) => `${h} ${cellsOf(key)[i] ?? ''}`).join(' · ');
@@ -928,6 +928,7 @@ const HB_FILE_NOTE = {
   ancestry: 'Who the patient is',
   place: 'Where they live or have been',
   exposure: 'What they do or touched',
+  all: 'Every file, shuffled together',
 };
 function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, musicOn, toggleMusic, mine, onSubject, answerS = null }) {
   const [cfg, setCfg] = useState(() => ({ ...readSetup(bank), chapters: [] }));
@@ -938,8 +939,10 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
   const doneToday = inWards.filter(c => seen.has(c.id)).length;
 
   const files = bank.subjects.map(sub => ({ sub, w: wardStats(dataFor(bank, sub.id).cases, progress, stats, ratingsMine) }));
-  const all = files.reduce((a, { w }) => ({ seen: a.seen + w.seen, total: a.total + w.total, tries: a.tries + w.tries, right: a.right + w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
-  const ratedAll = files.reduce((n, { sub }) => n + dataFor(bank, sub.id).cases.filter(c => ratingsMine[c.id] && ratingsMine[c.id] !== 'unrated').length, 0);
+  // The header totals count each case once: "All files" repeats the others.
+  const real = files.filter(({ sub }) => sub.id !== 'all');
+  const all = real.reduce((a, { w }) => ({ seen: a.seen + w.seen, total: a.total + w.total, tries: a.tries + w.tries, right: a.right + w.right }), { seen: 0, total: 0, tries: 0, right: 0 });
+  const ratedAll = real.reduce((n, { sub }) => n + dataFor(bank, sub.id).cases.filter(c => ratingsMine[c.id] && ratingsMine[c.id] !== 'unrated').length, 0);
   const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
   const toggleRating = (key) => {
     const has = cfg.ratings.includes(key);
@@ -975,7 +978,7 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
           return (
             <button key={sub.id} type="button" className={`hbs-file${on ? ' is-on' : ''}`} aria-pressed={on}
               onClick={() => { if (!on) { save({ ...cfg, subject: sub.id, chapters: [] }); onSubject?.(sub.id); } S.tap(); }}>
-              <span className="hbs-file-tab">FILE 0{i + 1}</span>
+              <span className="hbs-file-tab">{sub.id === 'all' ? 'ALL FILES' : `FILE 0${files[0]?.sub.id === 'all' ? i : i + 1}`}</span>
               <span className="hbs-file-icon" aria-hidden="true">{sub.icon}</span>
               <b className="hbs-file-name">{sub.name}</b>
               <small className="hbs-file-note">{HB_FILE_NOTE[sub.id] || ''}</small>
@@ -1761,7 +1764,7 @@ function RatingBar({ current, onRate, problem, sqlFile = 'hy-fun-ratings-migrati
   );
 }
 
-// The Labs panel (UW Concise), with two tabs. "Guess": the mini-game, where
+// The Labs panel (MW Concise), with two tabs. "Guess": the mini-game, where
 // each of the case's lab values is called low, normal or high before its
 // range shows. "Lab values": the case's labs shown straight away at the top,
 // then the whole reference sheet (searchable). The clock is frozen while it
@@ -1903,7 +1906,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
   const { correct, items } = useMemo(() => choicesOf(c), [c]);
-  // UW Original options keep their order; Concise's own choices are shuffled.
+  // MW Original options keep their order; Concise's own choices are shuffled.
   const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
   // Table choices: Concise's own `cols` options, or MW Original list answers.
   const table = useMemo(() => (c.orig ? origTable(c) : c.cols ? { cols: c.cols, cells: null } : null), [c]);
@@ -1936,7 +1939,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // Values the stem gives in words (HY Fun: "C3 is low") are not guessed.
   const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
-  const [origOpen, setOrigOpen] = useState(false); // UW Original side panel
+  const [origOpen, setOrigOpen] = useState(false); // MW Original side panel
   const [deepOpen, setDeepOpen] = useState(false); // a deep-dive section is open: clock paused
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
   const showOrig = !!(bank.extras && c.src);
@@ -2059,7 +2062,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     advance();
   }
 
-  // One clock. It times the answer; then, in a bank with a read time (UW
+  // One clock. It times the answer; then, in a bank with a read time (MW
   // Concise), it times the explanation and moves on at zero. Without one
   // (HY Fun), it stops once answered and the explanation waits. Frozen while
   // paused, and while a clue or a choice pop-up is open.
@@ -2114,7 +2117,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // Keys: 1–4 or A–D answer; Enter / → moves on; P or Space pauses.
   useEffect(() => {
     const onKey = (e) => {
-      if (origOpen || hold) return;       // a UW Concise panel is open
+      if (origOpen || hold) return;       // a MW Concise panel is open
       if (e.target.closest?.('input, textarea, .hq-clue, .hq-pop')) return;
       const k = e.key.toLowerCase();
       if (labsOpen) {
@@ -2179,7 +2182,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               </button>
             )}
             {hintsOk && !done && (
-              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { setHints(v => !v); S.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
+              <button type="button" className={`uwc-mark-btn uwc-hints-btn${hints ? ' is-on' : ''}`} onClick={() => { const v = !hints; setHints(v); tools?.setPref?.({ hintsDefault: v }); S.tap(); }} aria-pressed={hints} title="Show the key clues in bold">
                 💡 Hints
               </button>
             )}
@@ -2205,10 +2208,17 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); S.tap(); }}
               onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); S.tap(); }} />
           )}
-          {/* Nephrology: the linked UW Original question's figures, if it has any. */}
+          {/* Nephrology: the linked MW Original question's figures, if it has any. */}
           {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
           {/* Best Next Step: the chapter's own figures for this disease. */}
           {c.imgs?.length > 0 && <UwcFigures images={c.imgs} />}
+          {/* Best Next Step: this card is also in the student's own Anki deck. */}
+          {c.anki && (
+            <span className="hq-anki-badge" title="This question is also a card in your Anki deck “STEP 2: NEXT BEST STEP”"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, margin: '0 0 8px', padding: '3px 10px', borderRadius: 999, fontSize: '0.78rem', fontWeight: 700, color: '#bfe3ff', background: 'rgba(56, 149, 255, 0.16)', border: '1px solid rgba(120, 190, 255, 0.45)' }}>
+              <span aria-hidden="true">🃏</span> Also in your Anki
+            </span>
+          )}
           <p className="hq-ask">{c.ask || bank.ask}</p>
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{(c.a || bank.hyf) ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (
@@ -2464,7 +2474,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const [subject, setSubject] = useState(() => readSetup(bank).subject);
   const [musicOn, setMusicOn] = useState(hydMusicPref);
   const music = useRef(null);
-  // UW Concise only: display preferences and the settings sheet.
+  // MW Concise only: display preferences and the settings sheet.
   const extras = !!bank.extras;
   const origFlags = useMwOriginalFlags(extras && !bank.hyf);
   const [uwcPrefs, setUwcPref, resetUwcPrefs] = useUwcPrefs(bank.prefsKey, bank.prefDefaults);
@@ -2502,7 +2512,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
 
   function toggleMusic() { const n = !musicOn; setMusicOn(n); setHydMusicPref(n); }
 
-  // UW Concise loads its cases' UW Original options first (a moment's wait).
+  // MW Concise loads its cases' MW Original options first (a moment's wait).
   const starting = useRef(false);
   // list: the whole shuffled pool; want: how many to run.
   function start(list, subj, want = list.length) {

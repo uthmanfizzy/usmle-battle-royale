@@ -105,5 +105,20 @@ export const ANAT_DATA = Object.fromEntries(ANAT_SUBJECTS.map(({ id: subj }) => 
   }];
 }));
 
+// "All regions · mixed": every card in one shuffled pool across all regions. Its wards are
+// the kinds of fact across every region (copies of the cards filed under
+// an-all-<kind>; ids unchanged, so progress and ratings are shared with the
+// region-by-region view). Added after ANAT_DATA is built so it is not a region itself.
+{
+  const kindOf = (c) => Object.keys(KINDS).find(k => c.chapter.endsWith(`-${k}`));
+  const kinds = Object.keys(KINDS).filter(k => ANAT_CASES.some(c => kindOf(c) === k));
+  ANAT_DATA.all = {
+    cases: ANAT_CASES.map(c => ({ ...c, chapter: `an-all-${kindOf(c)}` })),
+    chapters: kinds.map(k => ({ id: `an-all-${k}`, name: KINDS[k].name, icon: KINDS[k].icon, tint: KINDS[k].tint, blurb: `All regions · mixed: ${KINDS[k].name.toLowerCase()}` })),
+  };
+  ANAT_SUBJECTS.unshift({ id: 'all', name: 'All regions · mixed', icon: '🎲', open: true });
+}
+
+
 export const ANAT_BY_ID = Object.fromEntries(ANAT_CASES.map(c => [c.id, { ...c, name: c.a }]));
 export const ANAT_CHAPTERS = Object.values(ANAT_DATA).flatMap(d => d.chapters);

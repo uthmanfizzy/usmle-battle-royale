@@ -1,5 +1,5 @@
 /**
- * UW Concise · Nephrology — remaining cards, part 1: glomerular disease,
+ * MW Concise · Nephrology — remaining cards, part 1: glomerular disease,
  * diabetic/hypertensive and renovascular disease, congenital and cystic
  * disease, tumours. Original short cases (src = NP id). Format: see ./nephro.js.
  */

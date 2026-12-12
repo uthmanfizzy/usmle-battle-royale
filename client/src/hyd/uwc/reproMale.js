@@ -1,5 +1,5 @@
 /**
- * UW Concise · Reproductive: male hormones and development, the prostate,
+ * MW Concise · Reproductive: male hormones and development, the prostate,
  * and the testis and scrotum.
  * Each case is a shorter version of its MW Original question (src = OB id),
  * same facts. Format and rules: see ./repro.js and ./nephro.js.

@@ -1,5 +1,5 @@
 /**
- * UW Concise · Cardiology.
+ * MW Concise · Cardiology.
  *
  * A shorter version of each MW Original cardiology question (its CA id is
  * `src`), same rules as the other converted systems: facts as the original

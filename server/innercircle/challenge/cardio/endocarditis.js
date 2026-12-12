@@ -1,0 +1,163 @@
+'use strict';
+
+// Inner Circle · Challenge · Cardiology · Endocarditis & Rheumatic Fever (notes pp. 168-174).
+// Row shape: see ../../challenge.js (NBME-level standard, Dec 2026).
+
+module.exports = [
+  {
+    c: "ie-persistent-bacteremia", topic: "Infective endocarditis", page: 170, kind: "escalation",
+    stem: "A 47-year-old man with a bicuspid aortic valve was admitted 9 days ago with methicillin-sensitive Staphylococcus aureus endocarditis. He has received IV cefazolin at full dose since the first culture result, and his dental and skin examinations found no other source. He still has daily fevers to 38.6 C (101.5 F). Blood cultures drawn on days 3, 5 and 8 all grow MSSA. He has mild exertional dyspnea but no orthopnea. BP is 128/62 mm Hg and pulse 98/min. There is a grade 2/6 early diastolic murmur.\nTEE (day 8): 14 mm mobile vegetation on the aortic valve, moderate aortic regurgitation, no abscess.\nECG: sinus rhythm, PR 168 msec. Creatinine: 1.1 mg/dL. CT of the spine and abdomen: no abscess.",
+    options: ["Refer for valve surgery", "Switch cefazolin to vancomycin", "Add rifampin and gentamicin", "Continue cefazolin for 6 more weeks", "Repeat TEE in 2 weeks"],
+    why: [
+      "Switching to vancomycin would be appropriate for MRSA, but it is inferior for MSSA and does not fix the source.",
+      "Adding rifampin and gentamicin is considered for prosthetic valve infection; it adds toxicity without solving persistent bacteremia here.",
+      "Simply extending the course would be used if bacteremia had cleared; persistence on correct therapy is a surgical indication.",
+      "Waiting 2 weeks would be appropriate only if cultures had cleared and the vegetation were small.",
+    ],
+    near: 1,
+    closest: "When bacteremia persists, broadening antibiotics feels natural. But cefazolin is the drug of choice for MSSA, and changing to vancomycin would worsen coverage. Persistent bacteremia despite appropriate antibiotics, together with a large mobile vegetation, is an indication for surgery.",
+    steps: [
+      "MSSA is being treated with the best agent, cefazolin, at full dose.",
+      "Cultures remain positive after more than a week, and other sources such as spinal or abdominal abscess are excluded.",
+      "The vegetation is large (over 10 mm) and mobile, with embolic risk.",
+      "Persistent bacteremia on antibiotics and a large vegetation are surgical indications.",
+    ],
+    reason: "Common surgical indications in infective endocarditis are acute heart failure from valve regurgitation, extension of infection (abscess, fistula, heart block), difficult-to-eradicate organisms, persistent bacteremia on antibiotics, and a large vegetation or persistent septic emboli.",
+    clue: "Positive cultures on day 8 of correct therapy with a 14 mm vegetation.",
+    noise: [
+      "The normal PR interval argues against abscess but does not remove the surgical indication.",
+      "His moderate AR without heart failure is not by itself the reason to operate today.",
+    ],
+    take: "IE with persistent bacteremia on correct antibiotics or a large vegetation: surgery.",
+  },
+  {
+    c: "duke-criteria", topic: "Infective endocarditis", page: 171, kind: "interpretation",
+    stem: "A 39-year-old woman who injects heroin has 2 weeks of fevers and fatigue. Temperature is 38.7 C (101.7 F). She has no murmur. There are painless red macules on both soles and tender purple nodules on two finger pads. A urinalysis shows microscopic hematuria with 2+ protein. Her rheumatoid factor is positive at a high titer, and her primary care physician has suggested lupus or rheumatoid arthritis. Two of four blood culture bottles from a single venipuncture grow coagulase-negative staphylococci.\nTransthoracic echo: no vegetation seen; image quality fair.\nESR: 88 mm/h. CRP: elevated. ANA: negative.",
+    options: ["Possible IE; repeat cultures and TEE", "Definite IE; start 6 weeks of vancomycin", "IE excluded by the negative echo", "Rheumatoid vasculitis; start prednisone", "Contaminated cultures; repeat them in 1 month"],
+    why: [
+      "A definite diagnosis would need 2 major, or 1 major plus 3 minor, criteria, which she does not yet have.",
+      "A negative TTE would be insufficient to exclude IE because TEE is far more sensitive.",
+      "Prednisone would be considered for vasculitis, but RF is a nonspecific finding in endocarditis and steroids could be harmful.",
+      "Waiting a month would only be acceptable if suspicion were low; she has several minor criteria now.",
+    ],
+    near: 1,
+    closest: "She has many classic signs, so calling it definite endocarditis is tempting. But coagulase-negative staph from one venipuncture is not a typical organism and does not meet the major criterion, and the TTE shows no vegetation. She has only minor criteria (IV drug use, fever, embolic and immunologic phenomena) and needs proper cultures from separate sites and a TEE.",
+    steps: [
+      "Minor criteria: injection drug use, fever, Janeway lesions (embolic), Osler nodes and glomerulonephritis (immunologic).",
+      "Coagulase-negative staph from a single draw is not a typical organism, so it is a minor criterion at most.",
+      "That gives 3 or more minor criteria and no major criterion: possible IE.",
+      "Three culture sets from different sites and a TEE can supply the major criteria.",
+    ],
+    reason: "Definite IE by the modified Duke criteria requires 2 major, or 1 major and 3 minor criteria; possible IE requires 1 major and 1 minor, or 3 minor. Major criteria are a typical organism in blood cultures and a vegetation on echo. Rheumatoid factor may be elevated in endocarditis and should not distract from the diagnosis.",
+    clue: "Only minor criteria so far, with an atypical single-draw culture and a fair-quality negative TTE.",
+    noise: [
+      "The positive rheumatoid factor is a nonspecific immunologic finding of endocarditis.",
+      "The negative ANA and absent murmur do not lower suspicion in a right-sided infection.",
+    ],
+    take: "3 minor Duke criteria = possible IE: get 3 proper culture sets and a TEE; RF can be positive in IE.",
+  },
+  {
+    c: "arf-treat", topic: "Rheumatic fever", page: 173, kind: "next-step",
+    stem: "A 13-year-old girl who recently arrived from Ethiopia has 1 week of fever and painful swelling that moved from her right ankle to her left knee and then her wrists. Her mother says she had a sore throat about a month ago that was not treated. Temperature is 38.5 C (101.3 F). There are pink rings with pale centers on her trunk that come and go and a few firm, painless nodules over her elbows. A soft apical holosystolic murmur is heard.\nAntistreptolysin O titer: markedly elevated. Throat culture: negative.\nESR: 95 mm/h. ECG: PR interval 0.22 sec.\nEcho: mild mitral regurgitation with thickened leaflet tips.",
+    options: ["IM benzathine penicillin G now", "No antibiotics because the culture is negative", "Oral penicillin only if a sore throat recurs", "IV ceftriaxone for 4 weeks", "Tonsillectomy"],
+    why: [
+      "Antibiotics would be withheld only if streptococcus were truly gone; a negative culture weeks later does not remove the need to eradicate it.",
+      "Treating only future sore throats would miss silent infections that trigger recurrence.",
+      "A 4-week IV course would be used for endocarditis, not rheumatic fever.",
+      "Tonsillectomy is not indicated and does not prevent rheumatic fever.",
+    ],
+    near: 1,
+    closest: "The throat culture is negative now, so antibiotics seem unnecessary. But acute rheumatic fever is still treated with long-acting IM benzathine penicillin G to eradicate any residual group A streptococcus, and that is followed by secondary prophylaxis because she has carditis with valve involvement.",
+    steps: [
+      "Major criteria: migratory polyarthritis, carditis (MR murmur, valve thickening), erythema marginatum and subcutaneous nodules.",
+      "Evidence of recent GAS infection is a high ASO titer.",
+      "This meets the Jones criteria for acute rheumatic fever.",
+      "Treatment includes IM benzathine penicillin G, then secondary prophylaxis (10 years or until age 40 given valve disease).",
+    ],
+    reason: "Acute rheumatic fever requires 2 major Jones criteria, or 1 major and 2 minor, with evidence of GAS infection. It should still be treated with long-acting IM benzathine penicillin G, followed by secondary prophylaxis whose length depends on carditis and valve disease.",
+    clue: "Jones criteria met with a high ASO and a negative throat culture.",
+    noise: [
+      "The prolonged PR is a minor criterion and is not counted as carditis on its own.",
+      "Her recent arrival explains the untreated sore throat, not a different disease.",
+    ],
+    take: "ARF: treat with IM benzathine penicillin G even if the throat culture is negative, then prophylaxis.",
+  },
+  {
+    c: "ie-prophylaxis-transplant", topic: "Infective endocarditis", page: 170, kind: "exception",
+    stem: "A 58-year-old man had a heart transplant 6 years ago for dilated cardiomyopathy. Surveillance echo shows moderate mitral regurgitation from a thickened, prolapsing transplanted mitral valve. He is otherwise well on tacrolimus and mycophenolate. He has no prosthetic valve, no prior endocarditis and no congenital heart disease. He is scheduled for a dental extraction with gingival manipulation next week. He has no drug allergies. His dentist believes prophylaxis is only for prosthetic valves and plans to proceed without it. His transplant team notes that his last biopsy showed no rejection and his coronary angiogram last year was normal. His creatinine is 1.3 mg/dL and his blood pressure is 134/82 mm Hg on amlodipine. Examination shows a grade 2/6 apical holosystolic murmur and good dentition apart from one fractured molar.",
+    options: ["Amoxicillin 30-60 minutes before the extraction", "No prophylaxis needed", "Vancomycin for 7 days afterward", "Prophylaxis only if he develops a fever", "Cancel all dental care while immunosuppressed"],
+    why: [
+      "Omitting prophylaxis would be acceptable for most patients without high-risk conditions, but a valve abnormality in a transplanted heart is one.",
+      "Vancomycin is used for surgery on infected skin or muscle, and prophylaxis is a single preprocedure dose.",
+      "Waiting for fever would be treatment, not prevention, and is never how prophylaxis is used.",
+      "Avoiding dental care would worsen oral sources of bacteremia; prophylaxis makes it safe.",
+    ],
+    near: 1,
+    closest: "Most acquired valve disease does not need dental prophylaxis, and the dentist's rule holds for most patients. The exception list includes a structural valve abnormality in a transplanted heart, along with prosthetic valves, prior IE and certain congenital heart disease, so he needs amoxicillin before gingival manipulation.",
+    steps: [
+      "The procedure (gingival manipulation) is a high-risk procedure for bacteremia.",
+      "High-risk conditions include a structural valve abnormality in a transplanted heart.",
+      "So he qualifies for prophylaxis even without a prosthetic valve or prior IE.",
+      "A single dose of amoxicillin 30-60 minutes before the procedure is used.",
+    ],
+    reason: "Antimicrobial prophylaxis is indicated for high-risk patients (prosthetic valve, previous IE, valvulopathy in a transplanted heart, unrepaired cyanotic congenital heart disease, repaired CHD with residual defect) undergoing high-risk procedures such as gingival manipulation, usually as one dose 30-60 minutes beforehand.",
+    clue: "Valve abnormality in a transplanted heart before gingival manipulation.",
+    noise: [
+      "His immunosuppression is not itself an indication for prophylaxis.",
+      "Moderate MR alone would not qualify him outside the transplant setting.",
+    ],
+    take: "Valvulopathy in a transplanted heart is a high-risk condition: give dental prophylaxis.",
+  },
+  {
+    c: "arf-primary-prevention", topic: "Rheumatic fever", page: 173, kind: "prevention",
+    stem: "A 7-year-old boy has 2 days of fever, sore throat and painful swallowing. He has tender anterior cervical nodes, tonsillar exudate and no cough or runny nose. A rapid antigen test for group A streptococcus is positive. His parents are worried because a cousin developed kidney inflammation after strep throat last year and they ask whether antibiotics will protect him from heart and kidney complications. He has no drug allergies. He looks well, is drinking fluids and his examination is otherwise normal. There is no rash, no hepatosplenomegaly and no periorbital edema. His urinalysis today is normal. He has had two sore throats in the past year, both mild and untreated. His vaccinations are up to date and he attends a crowded primary school where several classmates have been sick.",
+    options: ["Penicillin V; prevents ARF, not PSGN", "No antibiotics; complications cannot be prevented", "Antibiotics; prevent both ARF and PSGN", "Wait for a throat culture before any treatment", "Tonsillectomy to prevent future infections"],
+    why: [
+      "Withholding treatment would be wrong because treating streptococcal pharyngitis does prevent rheumatic fever.",
+      "This would be a common misconception: poststreptococcal glomerulonephritis occurs with or without treatment.",
+      "Waiting for a culture would be used only if the rapid test were negative in a child.",
+      "Tonsillectomy is reserved for very frequent recurrent tonsillitis and does not prevent these complications.",
+    ],
+    near: 2,
+    closest: "It seems logical that treating strep throat prevents all its complications. Antibiotics do prevent acute rheumatic fever, but post-streptococcal glomerulonephritis can occur with or without treatment, so the parents should be told that accurately.",
+    steps: [
+      "A positive rapid test confirms streptococcal pharyngitis.",
+      "Treatment with oral penicillin V prevents acute rheumatic fever.",
+      "PSGN is not prevented by antibiotic treatment of pharyngitis.",
+      "The parents should be counseled accurately while he is treated.",
+    ],
+    reason: "Acute rheumatic fever can be prevented by treating streptococcal pharyngitis (for example with oral penicillin V), whereas post-streptococcal glomerulonephritis can occur with or without treatment.",
+    clue: "Confirmed strep pharyngitis and parents asking about heart and kidney complications.",
+    noise: [
+      "The cousin's kidney disease is the source of the parents' question, not a risk factor for this child.",
+      "The absence of cough and rhinorrhea simply supports a bacterial cause.",
+    ],
+    take: "Treating strep pharyngitis prevents rheumatic fever, not PSGN.",
+  },
+  {
+    c: "ie-neuro-complication", topic: "Infective endocarditis", page: 168, kind: "complication",
+    stem: "A 44-year-old man is on day 10 of IV ampicillin and ceftriaxone for Enterococcus faecalis mitral valve endocarditis. He was improving, with fever gone and cultures cleared. This morning he had a sudden severe headache, vomited twice and is now drowsy. BP is 148/90 mm Hg. He has a new left homonymous field defect. He was admitted with fever and a new murmur after a urologic procedure, and blood cultures grew Enterococcus in all sets. He takes no anticoagulants, but the team had been discussing starting heparin for a small left atrial appendage thrombus seen on TEE. His platelet count is normal.\nINR: 1.1. Glucose: 112 mg/dL.\nECG: sinus rhythm.",
+    options: ["Noncontrast CT of the head", "Start IV heparin for the atrial thrombus", "IV alteplase for embolic stroke", "Lumbar puncture", "Change antibiotics to vancomycin"],
+    why: [
+      "Heparin would be dangerous if this is a hemorrhage, which must be excluded first.",
+      "Thrombolysis would be considered for embolic stroke in other settings, but it is contraindicated in endocarditis because of hemorrhage from mycotic aneurysms.",
+      "A lumbar puncture would be considered only after imaging excludes a mass effect or bleed.",
+      "Changing antibiotics would be needed if cultures were still positive; they have cleared.",
+    ],
+    near: 1,
+    closest: "The plan to anticoagulate for the atrial thrombus makes heparin tempting, and embolic stroke is a frequent IE complication. But sudden severe headache, vomiting and drowsiness suggest intracranial hemorrhage, for example from a ruptured mycotic aneurysm, so a noncontrast CT must come before any antithrombotic decision.",
+    steps: [
+      "Neurologic complications of IE include embolic stroke, cerebral hemorrhage, mycotic aneurysm and abscess.",
+      "Thunderclap headache with vomiting and drowsiness suggests bleeding.",
+      "Anticoagulation or thrombolysis would be catastrophic if there is hemorrhage.",
+      "Noncontrast CT is the first step; angiography follows if a mycotic aneurysm is suspected.",
+    ],
+    reason: "Neurologic complications of infective endocarditis include embolic stroke, cerebral hemorrhage, mycotic aneurysm rupture, brain abscess and meningoencephalitis. Any new deficit needs urgent imaging before antithrombotic decisions.",
+    clue: "Sudden severe headache and drowsiness during IE treatment.",
+    noise: [
+      "The atrial thrombus tempts anticoagulation but is not the emergency.",
+      "Cleared cultures show the antibiotics are working and are not relevant to the new event.",
+    ],
+    take: "New headache or deficit in IE: noncontrast CT first; no thrombolysis.",
+  },
+];

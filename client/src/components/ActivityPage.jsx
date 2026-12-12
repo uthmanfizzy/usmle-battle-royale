@@ -41,6 +41,7 @@ const MODE_META = {
   hy_flashcards:          { icon: '⭐', label: 'HY Flashcards'     },
   fa_images:              { icon: '🖼️', label: 'FA Images'         },
   fa_hy_qs:               { icon: '🎯', label: 'FA HY Qs'          },
+  fa_journey:             { icon: '🧭', label: 'FA Clinical Journeys' },
   inner_circle:           { icon: '⭕', label: 'Inner Circle'      },
   inner_circle_ca:        { icon: '🩺', label: 'Inner Circle · Clinical' },
   inner_circle_ch:        { icon: '🧩', label: 'Inner Circle · Challenge' },
@@ -54,6 +55,7 @@ const MODE_META = {
   oet_practice:           { icon: '🇬🇧', label: 'OET'               },
   clinical_practice:      { icon: '🩺', label: 'Clinical'          },
   amboss_200_concepts_practice: { icon: '🧭', label: 'Amboss 200 Concepts' },
+  amboss_200_concise: { icon: '✂️', label: 'Amboss 200 Concepts Concise' },
   medrx_practice:         { icon: '℞', label: 'MedRx'             },
   amboss_hy_ethics:       { icon: '⚖️', label: 'Amboss HY Ethics'  },
   amboss_qbank:           { icon: '🗂️', label: 'Amboss Qbank'      },
@@ -71,6 +73,11 @@ const MODE_META = {
   hy_pharmacology:        { icon: '💊', label: 'HY Pharmacology'   },
   uw_concise:             { icon: '⚡', label: 'MW Concise'        },
   mw_rapid:               { icon: '🎯', label: 'Medworld Rapid'    },
+  medrx_rapid:            { icon: '℞', label: 'MedRx Rapid'       },
+  hy_diseases_rapid:      { icon: '⚡', label: 'HY Diseases Rapid' },
+  hy_pathology_rapid:     { icon: '⚡', label: 'HY Pathology Rapid' },
+  hy_pharmacology_rapid:  { icon: '⚡', label: 'HY Pharmacology Rapid' },
+  hy_words:               { icon: '💬', label: 'HY Words' },
   hy_blitz:               { icon: '⚡', label: 'HY Blitz'          },
   genetics_roulette:      { icon: '🧬', label: 'Genetics Roulette' },
   drug_match:             { icon: '💊', label: 'Drug Mechanism Match' },
@@ -745,7 +752,7 @@ export default function ActivityPage() {
         : `id:${s.id}`),
   ).size;
   // Each question bank played today, with its own time and its own question
-  // count. UWorld Adventure is the one that prompted this, but the banks are
+  // count. Medworld is the one that prompted this, but the banks are
   // one family running on one machine, so a day that mixed two of them gets a
   // line for each rather than one figure that silently merges them.
   //
@@ -818,7 +825,7 @@ export default function ActivityPage() {
 
         {/* Day navigation — Next Day is disabled on the current UTC date so the
             log can never be scrolled into the future (StudyCalendar convention). */}
-        <div className="da-daynav">
+        {!hidden && <div className="da-daynav">
           <button
             type="button"
             className="da-daynav-btn"
@@ -840,7 +847,7 @@ export default function ActivityPage() {
           >
             Next Day →
           </button>
-        </div>
+        </div>}
 
         {isOwn && ownVis && <OwnVisibilityNote visibility={ownVis} />}
         {loading ? (
