@@ -25,6 +25,7 @@ import { RECALL_SET_15 } from './recallSet15';
 import { RECALL_SET_16 } from './recallSet16';
 import { RECALL_SET_17 } from './recallSet17';
 import { RECALL_SET_18 } from './recallSet18';
+import { RECALL_SET_19 } from './recallSet19';
 import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
@@ -195,6 +196,12 @@ export const PAPERS = [
     title: 'Recall set 18',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
     questions: RECALL_SET_18,
+  },
+  {
+    id: 's1-x19', step: 1, year: 0, month: null, order: 19,
+    title: 'Recall set 19',
+    source: 'Three short undated recall lists (recall compilation)',
+    questions: RECALL_SET_19,
   },
   {
     id: 's1-2018-05', step: 1, year: 2018, month: 5, day: 20,
