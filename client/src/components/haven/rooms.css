@@ -1,0 +1,45 @@
+.mh-launch {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);gap:20px}
+.mh-launch .mh-hero {padding:32px 5%}
+.mh-launch .mh-art {background-size:auto 89%; background-position:calc(50% + 5vw) center;mask-image:linear-gradient(transparent,#000 10%,#000 89%,transparent)}
+.mh-launch h1 {font-size:clamp(44px,4.5vw,66px)}
+.mh-launch .mh-hero:before {background:linear-gradient(90deg,#151130 0%,#110d2aaa 38%,transparent 81%)}
+.mh-match {display:flex;flex-direction:column;gap:14px;justify-content:center}
+.mh-match small,.mh-match p,.mh-match label {font-size:13px;color:var(--muted)}
+.mh-match h2 {font-size:22px}
+.mh-match input,.mh-match select {display:block;min-width:0;width:100%;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:14px}
+.mh-match select {margin-top:6px}
+.mh-pair,.mh-match form {display:flex;gap:10px}
+.mh-match .mh-pair button {flex:1;padding:10px 4px;font-size:14px}
+.mh-match form button.mh-secondary {min-height:43px;padding:8px 20px}
+.mh-match button:disabled,.mh-results button:disabled {opacity:.55}
+.mh-open {max-height:105px;overflow:auto}
+.mh-open button {display:flex;width:100%;justify-content:space-between;padding:9px;font-size:13px;background:var(--raised);margin-bottom:4px}
+.mh-open b {color:var(--purple);white-space:nowrap}
+.mh-players {display:flex;flex-wrap:wrap;gap:7px;margin:16px 0;font-size:13px}
+.mh-results .mh-players {justify-content:center}
+.mh-players span {display:flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);overflow-wrap:anywhere}
+.mh-players .mh-self {border-color:var(--purple)}
+.mh-players b,.mh-code {color:var(--purple)}
+.mh-code {font-size:36px;font-weight:750;letter-spacing:.14em;margin:19px 0}
+.mh-match button:hover,.mh-results button:hover {filter:brightness(1.16)}
+.mh-learn details p {margin-top:10px;color:var(--muted);font-size:14px}
+.mh-learn .mh-secondary {margin-top:12px;width:100%}
+@media(max-width:1000px){
+  .mh-launch {grid-template-columns:1fr}
+  .mh-launch .mh-art {background-position:calc(50% + 8vw) center}
+}
+@media(max-width:620px){
+  .mh-launch {gap:15px}
+  .mh-launch .mh-hero {padding:22px 16px}
+  .mh-launch h1 {font-size:clamp(30px,8vw,45px)}
+  .mh-launch .mh-art {background-size:auto 67%;background-position:calc(50% + 6vw) 7%;mask-image:linear-gradient(#000 50%,transparent 71%)}
+  .mh-match {gap:10px;padding:15px}
+  .mh-match .mh-pair button {font-size:13px;gap:4px}
+}
+.mh-near {
+  position:fixed;z-index:9000;pointer-events:none;width:max-content;max-width:min(260px,86vw);
+  padding:12px 15px;background:var(--raised);border:1px solid var(--purple);border-radius:13px;
+  color:var(--ink);font-size:14px;line-height:1.45;box-shadow:0 8px 32px #04041559;
+  animation:mh-in .14s both
+}
+.mh-near b {display:block;color:var(--purple);margin-bottom:3px}

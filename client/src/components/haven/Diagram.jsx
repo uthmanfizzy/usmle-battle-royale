@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useMemo, useState, useLayoutEffect, useRef } from 'react';
 import { axes, figureFor } from './figures';
 
 const colors = { primary: 'var(--trace)', secondary: 'var(--second)', highlight: 'var(--highlight)' };
@@ -54,15 +55,56 @@ function Membrane({ phase, channel }) {
   </div>;
 }
 
-function Readout({ plot, active, setActive }) {
+// Before the answer, explain how to read the line without naming the diagnosis.
+const reading = {
+  pv: { ivc:'Look at the right edge to see how much blood the heart starts with.',
+    ej:'The higher this line goes, the harder the heart has to push.',
+    ivr:'The left edge shows how much blood is left after the heart squeezes.',
+    fill:'The heart fills here. Moving right means more blood inside.' },
+  node: {4:'The slow climb leads up to the next beat.',0:'The cell fires. Its voltage rises quickly.',3:'The voltage falls as the cell resets.'},
+  cell: {0:'The electrical signal starts here.',1:'Look for a small dip after the peak.',2:'This is the flat part. See how long it lasts.',3:'The voltage falls back towards its starting level.',4:'The cell rests here until the next signal.'},
+  jvp: {a:'Look for the first bump in each beat.', c:'Look for a small bump just after the first peak.',x:'Look for a dip before the last peak.',v:'This is where the last peak of the beat usually appears.',y:'Look for a drop just after the last peak.'},
+  flow: {output:'This line shows how much blood the heart pumps out each minute.',return:'This line shows how much blood comes back to the heart each minute.'},
+};
+
+function NearbyTip({ anchor, title, body, close }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const tip = ref.current;
+    const { width, height } = tip.getBoundingClientRect();
+    const left = anchor.x + width + 24 < innerWidth ? anchor.x+15 : anchor.x-width-15;
+    const top = anchor.y > height+28 ? anchor.y-height-14 : anchor.y+22;
+    tip.style.left = Math.max(8,Math.min(innerWidth-width-8,left))+'px';
+    tip.style.top = Math.max(8,Math.min(innerHeight-height-8,top))+'px';
+  },[anchor,title,body]);
+  useLayoutEffect(() => {
+    const dismiss = e => { if (e.type!=='keydown' || e.key==='Escape') close(null); };
+    window.addEventListener('scroll',dismiss,true);
+    window.addEventListener('resize',dismiss);
+    window.addEventListener('pointerdown',dismiss,true);
+    window.addEventListener('keydown',dismiss);
+    return () => {
+      window.removeEventListener('scroll',dismiss,true);
+      window.removeEventListener('resize',dismiss);
+      window.removeEventListener('pointerdown',dismiss,true);
+      window.removeEventListener('keydown',dismiss);
+    };
+  },[close]);
+  return createPortal(<div className="mh-near" ref={ref} role="tooltip">
+    <b>{title}</b>{body}
+  </div>,anchor.root);
+}
+
+function Readout({ plot, active, select }) {
   const regions = { edv:'ivc', esv:'ivr', edp:'fill', sv:'width', ef:'fraction', peak:'ej' };
   return <>
+    <p className="mh-shift-key">Tap a row to find it on the loop.</p>
     <div className="mh-compare">
       <div className="mh-compare-row"><span>Measurement</span><span>Before</span><span>After</span><span>Shift</span></div>
       {plot.changes.map(({key,label,normal,v,unit,arrow}) => {
-        const select = () => setActive(regions[key]);
+
         const name = key === 'sv' && plot.regurg ? 'Total stroke volume' : label;
-        return <button key={key} className="mh-compare-row" onMouseEnter={select} onFocus={select} onClick={select}
+        return <button key={key} className="mh-compare-row" {...select(regions[key])}
           aria-pressed={active === regions[key]}>
           <span>{name} {key !== 'peak' && <small>({key.toUpperCase()})</small>}</span>
           <span>{normal}{unit}</span><b>{v}{unit}</b>
@@ -70,8 +112,8 @@ function Readout({ plot, active, setActive }) {
         </button>;
       })}
     </div>
-    <p className="mh-shift-key">↑ Higher · ↓ Lower · ↔ Within 5% of baseline</p>
-    {plot.regurg && <div className="mh-forward">Effective forward SV ↓ &nbsp;·&nbsp; Total SV minus regurgitant volume</div>}
+    <p className="mh-shift-key">↑ Higher · ↓ Lower · ↔ About the same (within 5%)</p>
+    {plot.regurg && <div className="mh-forward">Less blood reaches the body. Subtract the amount that leaks back from the total pumped out.</div>}
   </>;
 }
 
@@ -84,15 +126,35 @@ export default function Diagram({ question, id = question.figure, mini = false, 
   const reference = (game !== 'jvp' || revealed) && !(game === 'node' && id === 'normal');
   const morph = revealed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [title,body] = plot.tips[active];
+  const [anchor,setAnchor] = useState(null);
   const select = key => {
-    if (!revealed) return {};
-    const show = () => setActive(key);
-    return { onMouseEnter: show, onClick: show, onFocus: show };
+
+    const show = event => {
+      const el = event.currentTarget;
+      const box = el.getBoundingClientRect();
+      const centered = event.type==='focus' || (event.type==='click' && !event.detail);
+      if (revealed && key!=='base') setActive(key);
+      setAnchor({
+        hint:key==='base' ? ['Before', 'The dashed line shows the normal shape. Compare it with the solid line.']
+          : !revealed ? [game==='pv' ? 'After' : 'Reading the curve', reading[game][key]] : null,
+        root:el.closest('.mh'),
+        x:centered ? box.left+box.width/2 : event.clientX,
+        y:centered ? box.top : event.clientY,
+      });
+    };
+    const hide = () => setAnchor(null);
+    return {
+      onPointerEnter:e=>{if(e.pointerType!=='touch') show(e);},
+      onPointerMove:e=>{if(e.pointerType==='mouse') show(e);},
+      onPointerLeave:e=>{if(e.pointerType!=='touch') hide();},
+      onClick:show, onFocus:show, onBlur:hide,
+    };
   };
   const target = k => (revealed || game === 'node') && focus.includes(k);
   const options = Object.keys(plot.tips).map(k => isNaN(k) ? k : Number(k));
   const strokeColor = s => target(s.key) ? colors.highlight : s.secondary ? colors.secondary : colors.primary;
   return <div className={'mh-diagram'+(mini ? ' mh-mini' : '')}>
+    {anchor && <NearbyTip anchor={anchor} title={anchor.hint?.[0] ?? title} body={anchor.hint?.[1] ?? body} close={setAnchor}/>}
     {!mini && <div className="mh-chart-head"><Legend game={game} reference={reference}/>
       {morph && id !== 'normal' && <button onClick={() => setReplay(n => n+1)} aria-label="Replay graph transition">↻ Replay</button>}
     </div>}
@@ -113,6 +175,10 @@ export default function Diagram({ question, id = question.figure, mini = false, 
       {plot.intersection && <circle className="mh-intersection" cx={plot.intersection[0]} cy={plot.intersection[1]} r={mini ? 9 : 6}>
         {morph && ['cx','cy'].map((key,i) => <animate key={key} attributeName={key} from={base.intersection[i]} to={plot.intersection[i]} dur=".85s"/>)}
       </circle>}
+      {reference && !mini && base.strokes.map((s,i) =>
+        <path key={i} className="mh-hit" d={s.d} {...select('base')}/>)}
+      {!revealed && !mini && plot.strokes.map((s,i) =>
+        <path key={i} className="mh-hit" d={s.d} {...select(s.key)}/>)}
       {revealed && <g className="mh-annotations">
         {plot.arrows?.map((ends,i) => <Arrow ends={ends} key={i}/>)}
         {plot.threshold && <path stroke="currentColor" opacity=".7" strokeDasharray="5 4" d={'M63 '+plot.threshold[1]+'H'+plot.threshold[0]}/>}
@@ -141,7 +207,7 @@ export default function Diagram({ question, id = question.figure, mini = false, 
       <div className="mh-tip" role="status"><b>{title}</b> {body}
         {game === 'jvp' && plot.dots.some(d => d.key === active && d.absent) && <strong> Absent in this tracing.</strong>}
       </div>
-      {plot.changes && <Readout plot={plot} active={active} setActive={setActive}/>}
+      {plot.changes && <Readout plot={plot} active={active} select={select}/>}
       {game === 'node' && <Membrane phase={active} channel={focus.includes(active) ? question.channel : null}/>}
     </div>}
   </div>;

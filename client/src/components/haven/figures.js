@@ -35,16 +35,16 @@ function pv(id, { point, line }) {
   const regurg = id === 'ar' || id === 'mr';
   const as = id === 'as';
   const tips = {
-    ivc: ['Contraction', delta('edv') + (regurg ? 'Volume changes even during the pressure rise because the valve leaks.' : 'The right edge marks EDV. Both valves are shut until LV pressure exceeds aortic pressure.')],
-    ej: ['Ejection', delta('peak') + (as ? 'The LV must overcome the pressure gradient across the stenotic aortic valve.' : 'The upper arc shows LV pressure as blood leaves. Its highest point is peak systolic pressure.')],
-    ivr: ['Relaxation', delta('esv') + (as ? 'Obstruction limits emptying and moves the left edge to the right.' : id === 'ar' ? 'Blood starts returning from the aorta before the mitral valve opens.' : id === 'mr' ? 'Blood still escapes into the atrium as pressure falls.' : 'The left border shows residual volume while pressure falls with both valves closed.')],
-    fill: ['Filling', delta('edp') + (as || id === 'hfpef' ? 'Reduced compliance steepens the filling curve. A given volume costs more pressure.' : id === 'ms' ? 'Obstruction limits inflow even though left atrial pressure rises.' : 'The lower curve relates filling volume to diastolic pressure. A steeper curve means less compliance.')],
-    fraction: ['Ejection fraction', delta('ef') + 'The fraction of the filled ventricle emptied in one beat. Divide stroke volume by end-diastolic volume and multiply by 100.' + (regurg ? ' This counts blood that leaks back too.' : '')],
-    width: ['Loop width', delta('sv') + (regurg ? 'Total SV = maximum minus minimum volume. Subtract regurgitant volume for effective forward SV, which is reduced in this case.' : 'Stroke volume = EDV − ESV. Divide by EDV to get the ejection fraction.')],
-    mc: ['End diastole', 'The LV starts developing pressure here. ' + (id === 'mr' ? 'The mitral leaflets fail to seal.' : 'The mitral valve normally closes here.')],
-    ao: ['Aortic opening', 'LV pressure exceeds aortic pressure and forward ejection begins at about ' + Math.round(m.pOpen) + ' mmHg.'],
-    ac: ['End of ejection', id === 'ar' ? 'The aortic valve fails to seal. Reversed flow immediately adds LV volume.' : 'Aortic pressure overtakes falling LV pressure and the aortic valve closes.'],
-    mo: ['Mitral opening', 'LV pressure falls below left atrial pressure. Blood now enters from the atrium.'],
+    ivc: ['Before the squeeze', delta('edv') + (regurg ? 'A leaky valve lets blood move while pressure rises.' : 'The right edge shows how much blood filled the ventricle.')],
+    ej: ['Pushing blood out', delta('peak') + (as ? 'The exit valve is narrow. The heart needs more pressure to push blood through.' : 'The top of the loop shows the highest pressure during the squeeze.')],
+    ivr: ['Blood left behind', delta('esv') + (as ? 'The narrow valve makes it harder to empty the heart.' : id === 'ar' ? 'Blood leaks back from the aorta as the heart relaxes.' : id === 'mr' ? 'Some blood still leaks back into the atrium.' : 'The left edge shows how much blood is left after the squeeze.')],
+    fill: ['Filling pressure', delta('edp') + (as || id === 'hfpef' ? 'A stiff heart needs more pressure to fill.' : id === 'ms' ? 'The narrow inlet slows blood entering the heart.' : 'The bottom line shows pressure rising as the ventricle fills.')],
+    fraction: ['Ejection fraction', delta('ef') + 'This is the percentage of blood pumped out each beat.' + (regurg ? ' It includes blood that leaks back.' : '')],
+    width: ['Blood pumped per beat', delta('sv') + (regurg ? 'Some blood leaks back. Less reaches the body than this width suggests.' : 'Subtract the blood left behind from the amount you started with.')],
+    mc: ['Filling ends', id === 'mr' ? 'The inlet valve fails to close tightly.' : 'The inlet valve closes. The ventricle starts to squeeze.'],
+    ao: ['Blood flows out', 'Pressure opens the exit valve at about ' + Math.round(m.pOpen) + ' mmHg.'],
+    ac: ['Forward flow stops', id === 'ar' ? 'The exit valve leaks. Blood flows back into the heart.' : 'The exit valve closes as the heart relaxes.'],
+    mo: ['Filling starts', 'The inlet valve opens. Blood moves from the left atrium into the ventricle.'],
   };
   const strokes = PHASE_ORDER.map((key, i) => {
     const part = pts.filter(p => p.phase === key);
@@ -75,11 +75,11 @@ function cell(id, { point, curve }) {
     { key: 4, d: curve([end,rest],[end+12,rest],[490,rest],[500,rest]) },
   ];
   return { strokes, tips: {
-    0: ['Phase 0', 'Fast Na⁺ channels open. The inward Na⁺ current determines upstroke velocity and helps set conduction speed. Upstroke time is expanded for clarity.'],
-    1: ['Phase 1', 'Fast Na⁺ channels inactivate. Transient outward K⁺ current produces the small early repolarisation notch.'],
-    2: ['Phase 2', 'Inward L-type Ca²⁺ current balances outward K⁺ current. This plateau couples electrical activation to contraction.'],
-    3: ['Phase 3', 'Ca²⁺ current wanes. Delayed rectifier K⁺ efflux dominates repolarisation, with inward rectifier channels contributing near rest.'],
-    4: ['Phase 4', 'High resting K⁺ conductance through inward rectifier channels stabilises voltage near the potassium equilibrium potential.'],
+    0: ['Phase 0', 'Sodium rushes in. The voltage shoots up.'],
+    1: ['Phase 1', 'Sodium stops rushing in. A little potassium leaves, so the voltage dips.'],
+    2: ['Phase 2', 'Calcium enters while potassium leaves. These balance out, keeping the line nearly flat.'],
+    3: ['Phase 3', 'Less calcium enters. Potassium keeps leaving, so the voltage drops.'],
+    4: ['Phase 4', 'The voltage stays steady until the next signal arrives. Potassium channels help keep it there.'],
   }, dots: [[start,rest],[top,peak],[dip,notch],[knee,level],[end,rest]].map(([x,y],i) => ({ key: i, xy: point(x,y), label: i })) };
 }
 
@@ -91,9 +91,9 @@ function node(id, { point, curve }) {
     { key: 3, d: curve([t+68,11],[t+145,11],[t+147,floor],[t+235,floor]) },
   ];
   return { strokes, tips: {
-    4: ['Phase 4', 'HCN channels conduct a net inward mixed current. As K⁺ efflux declines, the membrane drifts upward. T-type Ca²⁺ entry helps reach threshold.'],
-    0: ['Phase 0', 'Opening L-type Ca²⁺ channels admits positive charge. Calcium carries this slow nodal upstroke.'],
-    3: ['Phase 3', 'L-type channels inactivate. K⁺ exits via delayed rectifiers, repolarising the cell and reactivating HCN channels.'],
+    4: ['Phase 4', 'Positive charge slowly builds up inside. The cell gets ready to start another beat.'],
+    0: ['Phase 0', 'Calcium rushes in. This makes the voltage rise quickly.'],
+    3: ['Phase 3', 'Potassium leaves. The voltage falls and the cell resets.'],
   }, dots: [
     { key: 4, xy: point(t*.5, (threshold+floor)/2), label: 4 },
     { key: 0, xy: point(t+24.625, threshold*.5+8.875), label: 0 },
@@ -132,11 +132,11 @@ function jvp(id, { point, curve }) {
     }
   }
   return { strokes, dots, tips: {
-    a: ['a wave', 'Right atrial contraction normally raises pressure just before ventricular systole. A missing a wave suggests loss of organised atrial contraction.'],
-    c: ['c wave', 'During early right ventricular contraction the closed tricuspid valve bulges back towards the atrium.'],
-    x: ['x descent', 'Atrial relaxation and systolic downward movement of the tricuspid annulus lower right atrial pressure. Systolic regurgitation can erase this fall.'],
-    v: ['v wave', 'Venous inflow fills the right atrium while the tricuspid valve is closed. Regurgitant flow can add a large systolic pressure wave.'],
-    y: ['y descent', 'Tricuspid opening lets the right atrium empty. Rapid early filling deepens this fall. Restricted filling blunts it.'],
+    a: ['a wave', 'The right atrium squeezes. This normally gives a small pressure peak.'],
+    c: ['c wave', 'The right ventricle starts squeezing. Its closed inlet valve bulges back a little.'],
+    x: ['x descent', 'The atrium relaxes and the valve moves down. Pressure drops.'],
+    v: ['v wave', 'Blood fills the atrium while the valve is closed. Pressure builds up.'],
+    y: ['y descent', 'The valve opens. Blood leaves the atrium, so its pressure falls.'],
   }};
 }
 
@@ -165,10 +165,10 @@ function flow(id, { point, line }) {
   ], intersection: point(rap,co), dots: [
     { key: 'rap', xy: point(rap,0) }, { key: 'pms', xy: point(pms,0) },
   ], tips: {
-    output: ['Cardiac output', 'The rising curve gives pump output at each right atrial pressure. Its intersection with venous return sets flow at ' + co.toFixed(1) + ' L/min here (baseline 5).'],
-    return: ['Venous return', 'Flow back to the heart equals cardiac output at equilibrium. The pressure gradient is mean systemic filling pressure minus RAP. Venous collapse limits flow at very low RAP.'],
-    rap: ['Right atrial pressure', 'Project the crossing onto the horizontal axis. RAP is ' + rap.toFixed(1) + ' mmHg here (baseline 2). It reflects the balance between pumping and venous return.'],
-    pms: ['Mean systemic filling pressure', 'At the venous curve’s intercept, return is zero. This pressure is ' + pms + ' mmHg here (baseline 7). More stressed blood volume shifts it right.'],
+    output: ['Cardiac output', 'The heart pumps ' + co.toFixed(1) + ' litres per minute here. Before, it pumped 5.'],
+    return: ['Venous return', 'This line shows how much blood comes back. At the crossing, that equals how much the heart pumps out.'],
+    rap: ['Right atrial pressure', 'Look straight down from the crossing. Pressure in the right atrium is ' + rap.toFixed(1) + ' mmHg. It started at 2.'],
+    pms: ['Mean systemic filling pressure', 'Here the pressure pushing blood towards the heart is balanced. Return stops at ' + pms + ' mmHg. It used to stop at 7.'],
   }};
 }
 

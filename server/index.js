@@ -4282,6 +4282,8 @@ async function sendLobbyInvite(fromUserId, toUserId, lobby) {
   return { ok: true };
 }
 
+require('./havenRooms')(io, () => modeEnabled('minigame_haven'));
+
 io.on('connection', (socket) => {
   console.log('[+] connected:', socket.id, socket.userId ? `(user ${socket.userId})` : '');
   if (socket.tokenUserId) socket.join(`user_${socket.tokenUserId}`);

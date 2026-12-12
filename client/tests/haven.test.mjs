@@ -91,3 +91,18 @@ test('A timeout breaks the streak. Retry includes only missed items and retains 
   assert.deepEqual(new Set(retry.map(q => q.answer)), new Set([deck[2].answer,deck[3].answer]));
   assert.equal(score(retry,retry.map(q => q.answer)).accuracy, 100);
 });
+
+test('Room players get identical questions and the server scores the same answer as the browser', async () => {
+  const { simpleWhy } = await load('plain');
+  for (const q of questions) {
+    assert.ok(simpleWhy(q) && simpleWhy(q) !== q.why, q.ask);
+    assert.equal(q.choices[0], q.answer, q.ask);
+  }
+  for (const mode of ['mixed','identify','predict','cell','node','jvp','flow']) {
+    const match = { seed:42, orders:Array.from({length:mode==='mixed'?10:5}, () => [2,3,0,1]) };
+    const deck = makeDeck(mode,null,match);
+    assert.deepEqual(deck,makeDeck(mode,null,match));
+    assert.equal(deck.length,match.orders.length);
+    assert.equal(score(deck,deck.map(q=>q.choices[2])).correct,deck.length);
+  }
+});
