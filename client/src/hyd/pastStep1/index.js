@@ -1,5 +1,6 @@
 import { JUNE_2023 } from './june2023';
 import { JULY_2023 } from './july2023';
+import { APRIL_2023 } from './april2023';
 import { STEP2_JULY_2023 } from './step2July2023';
 import { STEP2_JULY_2023_B } from './step2July2023b';
 
@@ -31,6 +32,12 @@ export const PAPERS = [
     title: 'July 2023',
     source: 'Recalls from a Step 1 sitting, 19 July 2023',
     questions: JULY_2023,
+  },
+  {
+    id: 's1-2023-04', step: 1, year: 2023, month: 4, day: 23,
+    title: 'April 2023',
+    source: 'Recalls from a Step 1 sitting, 23 April 2023',
+    questions: APRIL_2023,
   },
   {
     id: 's1-2023-06', step: 1, year: 2023, month: 6, day: 30,
