@@ -1,3 +1,5 @@
+import { isModeEnabled } from '../onlineModes';
+import { useOnlineSettings } from '../useOnlineSettings';
 import { useState, useEffect, Fragment } from 'react';
 import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
@@ -267,7 +269,9 @@ export default function PlayPage({
   const [selectedExam] = useState('usmle');
   const [selectedStep] = useState('step1');
   const [fillTeam] = useState(false);
-  const [gameModesConfig, setGameModesConfig] = useState({});
+  const { settings, failed, retry } = useOnlineSettings();
+  const visibleModes = GAME_MODES.filter(m => settings && isModeEnabled(settings.game_modes_config, m.id));
+  const canDeploy = visibleModes.some(m => m.id === selectedMode && !m.href);
   // Every system a duel could be narrowed to. Fetched once and only when a
   // duel lobby is actually open — the rest of this page has no use for it.
   const [subjects, setSubjects] = useState([]);
@@ -396,35 +400,18 @@ export default function PlayPage({
   // selected behind it: joining by code puts you in someone else's room.
   const lobbyModeData = GAME_MODES.find(m => m.id === (lobbyGameMode || selectedMode)) || null;
 
-  // Never sit on a battlefield that isn't open. The default selection is made
-  // before the admin config arrives, and Battle Royale — the default — is one
-  // of the modes currently marked coming soon, so without this the page could
-  // open with a locked mode selected and Deploy would act on it.
+  // Keep Story Mode's separate AnKing entry intact.
+  const firstLobby = visibleModes.find(m => !m.href)?.id;
   useEffect(() => {
-    const open = (m) => gameModesConfig[m.id]?.enabled ?? !m.comingSoon;
-    const current = GAME_MODES.find(m => m.id === selectedMode);
-    // A mode with no tile (Story Mode's AnKing) is not ours to second-guess.
-    if (!current || open(current)) return;
-    const first = GAME_MODES.find(m => !m.href && open(m));
-    if (first) setSelectedMode(first.id);
-  }, [gameModesConfig, selectedMode]);
+    if (selectedMode !== 'anking' && !canDeploy && firstLobby) setSelectedMode(firstLobby);
+  }, [selectedMode, canDeploy, firstLobby]);
 
-  // Fetch game-modes config (drives the COMING SOON state per admin settings)
-  // and the optional page background image.
   useEffect(() => {
-    async function loadConfigs() {
-      try {
-        const res = await authFetch('/api/game-settings');
-        const data = await res.json();
-        setGameModesConfig(data.game_modes_config || {});
-        rememberImageMap('play', { play_page_background: data.play_page_background || '' });
-        setPlayBgImage(data.play_page_background || '');
-      } catch (err) {
-        console.error('Failed to load configs:', err);
-      }
-    }
-    loadConfigs();
-  }, []);
+    if (!settings) return;
+    const background = settings.play_page_background || '';
+    rememberImageMap('play', { play_page_background: background });
+    setPlayBgImage(background);
+  }, [settings]);
 
   function handleCreateLobby() {
     onModeSelect({
@@ -719,24 +706,20 @@ export default function PlayPage({
                    the same frame and type scale; what makes each its own is
                    its colour, its emblem and the art behind it (data-mode in
                    PlayPageArena.css). ─────────────────────────────────── */}
+            {failed ? <p className="arena-sub" role="alert">Couldn’t load games. <button type="button" onClick={retry}>Try again</button></p>
+              : !settings ? <p className="arena-sub" role="status">Loading games…</p>
+              : !visibleModes.length && <p className="arena-sub">No games are open right now.</p>}
             <div className="arena-grid">
-              {GAME_MODES
-                // Admin config wins; a mode it says nothing about falls back
-                // to its own comingSoon flag. Playable modes first, the
-                // locked ones at the end of the wall.
-                .map(mode => ({ mode, isEnabled: gameModesConfig[mode.id]?.enabled ?? !mode.comingSoon }))
-                .sort((a, b) => Number(b.isEnabled) - Number(a.isEnabled))
-                .map(({ mode, isEnabled }, i) => {
+              {visibleModes.map((mode, i) => {
                 const active = selectedMode === mode.id;
                 return (
                   <button
                     type="button"
                     key={mode.id}
                     data-mode={mode.id}
-                    className={`arena-card${active ? ' is-active' : ''}${isEnabled ? '' : ' is-locked'}`}
+                    className={`arena-card${active ? ' is-active' : ''}`}
                     style={{ '--ac': mode.accent || '214, 161, 63', '--d': `${0.06 * i}s` }}
                     onClick={() => {
-                      if (!isEnabled) return;
                       if (mode.href) {
                         // Clinical Dungeon shows this name to the other players in its online rooms
                         window.location.href = mode.id === 'clinical_dungeon' && username
@@ -751,25 +734,12 @@ export default function PlayPage({
                       if (mode.id === 'system_sprint') setSsHome(true);
                     }}
                     aria-pressed={active}
-                    disabled={!isEnabled}
-                    title={isEnabled ? mode.longDescription : `${mode.name} is locked — coming soon`}
+                    title={mode.longDescription}
                   >
                     <span className="arena-card-art" aria-hidden="true" />
                     <span className="arena-card-sheen" aria-hidden="true" />
                     <span className="arena-card-rail" aria-hidden="true" />
-                    {/* Locked is said with a badge, not by draining the card's
-                        colour — greying five of six made the whole wall look
-                        like one repeated card. */}
                     <span className="arena-card-mark" aria-hidden="true">{mode.icon}</span>
-                    {!isEnabled && (
-                      <span className="arena-card-lockveil" aria-hidden="true">
-                        <span className="arena-card-lockbadge">
-                          <span className="arena-card-lockicon">🔒</span>
-                          <span>Locked</span>
-                        </span>
-                        <span className="arena-card-lockribbon">Coming soon</span>
-                      </span>
-                    )}
                     <span className="arena-card-head">
                       <span className="arena-card-medal" aria-hidden="true">{mode.icon}</span>
                       <span className="arena-card-titles">
@@ -785,9 +755,7 @@ export default function PlayPage({
                       </span>
                     )}
                     <span className="arena-card-foot">
-                      {!isEnabled
-                        ? <><span aria-hidden="true">🔒</span> Coming soon</>
-                        : mode.href
+                      {mode.href
                           ? (mode.enterLabel || 'Enter ›')
                           : active
                           ? <><span aria-hidden="true">✓</span> Selected — deploy below</>
@@ -801,7 +769,7 @@ export default function PlayPage({
             </div>
 
             {/* ── Deploy ──────────────────────────────────────────────── */}
-            <div className="arena-deploy">
+            {canDeploy && <div className="arena-deploy">
               <button type="button" className="arena-go" onClick={handleCreateLobby}>
                 <span className="arena-go-icon" aria-hidden="true">⚔️</span>
                 <span className="arena-go-text">
@@ -839,7 +807,7 @@ export default function PlayPage({
                 </div>
                 {joinError && <p className="join-lobby-error">{joinError}</p>}
               </div>
-            </div>
+            </div>}
 
             {error && <p className="pp-error">{error}</p>}
           </>

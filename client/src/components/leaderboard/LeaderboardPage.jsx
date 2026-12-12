@@ -1,3 +1,5 @@
+import { isModeEnabled } from '../../onlineModes';
+import { useOnlineSettings } from '../../useOnlineSettings';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch } from '../../auth';
 import ProfileModal, { formatStudyTime } from '../ProfileModal';
@@ -21,42 +23,6 @@ const plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`
 
 const BOARDS = [
   {
-    id: 'global',
-    label: 'Global',
-    icon: '🌍',
-    blurb: 'Total XP earned from matches and quests.',
-    url: () => '/api/leaderboard/players',
-    value: (p) => p.xp,
-    show: (v) => num(v),
-    unit: 'XP',
-    gap: (d) => `${num(d)} XP`,
-    stats: [
-      { label: 'Wins', get: (p) => num(p.games_won) },
-      { label: 'Win rate', get: (p) => pct(p.win_rate) },
-      { label: 'Study', get: (p) => formatStudyTime(p.total_study_seconds) },
-    ],
-    empty: 'Nobody has earned XP yet.',
-    join: 'Play a ranked match or finish a quest to earn XP and get on the board.',
-  },
-  {
-    id: 'wins',
-    label: 'Victories',
-    icon: '⚔️',
-    blurb: 'Matches won. The same wins from fewer games ranks higher.',
-    url: () => '/api/leaderboard/players?sort=wins',
-    value: (p) => p.games_won,
-    show: (v) => num(v),
-    unit: 'wins',
-    gap: (d) => plural(d, 'win'),
-    stats: [
-      { label: 'Played', get: (p) => num(p.games_played) },
-      { label: 'Win rate', get: (p) => pct(p.win_rate) },
-      { label: 'XP', get: (p) => num(p.xp) },
-    ],
-    empty: 'No one has won a match yet.',
-    join: 'Win an online match to get on this board.',
-  },
-  {
     id: 'study',
     label: 'Study',
     icon: '📚',
@@ -77,34 +43,6 @@ const BOARDS = [
     ],
     empty: 'No study time logged in this window yet.',
     join: 'Answer questions in any mode and your study time is counted automatically.',
-  },
-  {
-    id: 'journey',
-    label: 'Journey',
-    icon: '🚑',
-    blurb: 'First Aid Journey levels completed, then average best score.',
-    url: () => '/api/leaderboard/journey',
-    value: (p) => p.levels_completed,
-    show: (v) => num(v),
-    unit: 'levels',
-    gap: (d) => plural(d, 'level'),
-    stats: [{ label: 'Avg score', get: (p) => pct(p.avg_score) }],
-    empty: 'No one has completed a Journey level yet.',
-    join: 'Complete a First Aid Journey level to get ranked.',
-  },
-  {
-    id: 'smle',
-    label: 'Saudi MLE',
-    icon: '📗',
-    blurb: 'Distinct Saudi MLE questions answered, then accuracy.',
-    url: () => '/api/leaderboard/saudi-mle',
-    value: (p) => p.questions_answered,
-    show: (v) => num(v),
-    unit: 'questions',
-    gap: (d) => plural(d, 'question'),
-    stats: [{ label: 'Accuracy', get: (p) => pct(p.accuracy) }],
-    empty: 'No one has answered a Saudi MLE question yet.',
-    join: 'Answer Saudi MLE questions to get ranked.',
   },
   {
     id: 'clue_ladder',
@@ -357,7 +295,7 @@ function Skeleton() {
 
 export default function LeaderboardPage({ user, onBack }) {
   const userId = user?.id;
-  const [boardId, setBoardId] = useState(() => readPref(BOARD_KEY, 'global', BOARDS.map(b => b.id)));
+  const [boardId, setBoardId] = useState(() => readPref(BOARD_KEY, 'study', BOARDS.map(b => b.id)));
   const [period, setPeriod] = useState(() => readPref(PERIOD_KEY, 'week', ['week', 'month', 'all']));
   const [state, setState] = useState({ status: 'loading', data: null, key: null });
   const [query, setQuery] = useState('');
@@ -366,7 +304,10 @@ export default function LeaderboardPage({ user, onBack }) {
   const cache = useRef(new Map()); // fetch key → { at, data }
   const meRowRef = useRef(null);
 
-  const board = BOARDS.find(b => b.id === boardId) || BOARDS[0];
+  const { settings, failed, retry } = useOnlineSettings();
+  const boards = BOARDS.filter(b => b.id === 'study' || b.id === 'friends' ||
+    (settings && isModeEnabled(settings.game_modes_config, b.id)));
+  const board = boards.find(b => b.id === boardId) || boards[0];
   const fetchKey = board.periods ? `${board.id}:${period}` : board.id;
 
   const load = useCallback(async (force = false) => {
@@ -401,7 +342,7 @@ export default function LeaderboardPage({ user, onBack }) {
   const pickBoard = (id) => { setBoardId(id); writePref(BOARD_KEY, id); };
   const pickPeriod = (id) => { setPeriod(id); writePref(PERIOD_KEY, id); };
 
-  const data = state.data;
+  const data = state.key === fetchKey ? state.data : null;
   const players = data?.players || [];
   const max = players.length ? Math.max(...players.map(p => board.value(p) || 0)) : 0;
   const searching = query.trim().length > 0;
@@ -434,12 +375,12 @@ export default function LeaderboardPage({ user, onBack }) {
       </header>
 
       <nav className="lbx-boards" aria-label="Choose a leaderboard">
-        {BOARDS.map(b => (
+        {boards.map(b => (
           <button
             key={b.id}
             type="button"
-            className={`lbx-board${b.id === boardId ? ' lbx-board--on' : ''}`}
-            aria-pressed={b.id === boardId}
+            className={`lbx-board${b.id === board.id ? ' lbx-board--on' : ''}`}
+            aria-pressed={b.id === board.id}
             onClick={() => pickBoard(b.id)}
           >
             <span className="lbx-board-icon" aria-hidden="true">{b.icon}</span>
@@ -487,6 +428,7 @@ export default function LeaderboardPage({ user, onBack }) {
         </div>
       </div>
 
+      {failed && <p role="alert">Couldn’t load game boards. <button type="button" onClick={retry}>Try again</button></p>}
       {state.status === 'error' ? (
         <div className="lbx-empty">
           <span className="lbx-empty-icon" aria-hidden="true">⚠️</span>
@@ -497,7 +439,7 @@ export default function LeaderboardPage({ user, onBack }) {
         <Skeleton />
       ) : (
         <div className={`lbx-content${state.status === 'loading' ? ' lbx-content--stale' : ''}`}>
-          <Standing data={data} board={board} user={user} onJump={jumpToMe} onOpen={setProfileUser} />
+          {user && <Standing data={data} board={board} user={user} onJump={jumpToMe} onOpen={setProfileUser} />}
 
           {players.length === 0 ? (
             <div className="lbx-empty">
