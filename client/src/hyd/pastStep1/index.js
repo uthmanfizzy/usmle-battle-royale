@@ -28,6 +28,7 @@ import { RECALL_SET_18 } from './recallSet18';
 import { RECALL_SET_19 } from './recallSet19';
 import { RECALL_SET_20 } from './recallSet20';
 import { RECALL_SET_21 } from './recallSet21';
+import { RECALL_SET_22 } from './recallSet22';
 import { RECALLS_2016 } from './recalls2016';
 
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
@@ -216,6 +217,12 @@ export const PAPERS = [
     title: 'Recall set 21',
     source: 'Undated notes from one Step 1 sitting, around 2017 (recall compilation)',
     questions: RECALL_SET_21,
+  },
+  {
+    id: 's1-x22', step: 1, year: 0, month: null, order: 22,
+    title: 'Recall set 22 (May, Beirut)',
+    source: 'Notes from a May Step 1 sitting in Beirut, year not given (recall compilation)',
+    questions: RECALL_SET_22,
   },
   {
     id: 's1-2018-05', step: 1, year: 2018, month: 5, day: 20,
