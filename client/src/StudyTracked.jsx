@@ -31,6 +31,7 @@ export const MINIGAME_LABELS = {
   lab_range: 'Lab Range',
   murmurs: 'Murmurs',
   pv_loops: 'PV Loop Lab',
+  minigame_haven: 'Minigame Haven',
   clot_cascade: 'Clot Cascade',
   vitamin_vault: 'Vitamin Vault',
   pathway_navigator: 'Pathway Navigator',

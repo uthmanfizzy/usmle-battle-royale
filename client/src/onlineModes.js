@@ -7,6 +7,7 @@ export const ONLINE_MODES = [
   { id: 'battle_royale',    name: 'Battle Royale',         icon: '💀', comingSoon: true },
   { id: 'speed_race',       name: 'Speed Race',            icon: '⚡' },
   { id: 'scan_master',      name: 'Scan Master',           icon: '🔬' },
+  { id: 'minigame_haven',   name: 'Minigame Haven',        icon: '🎮' },
   { id: 'clue_ladder',      name: 'Clue Ladder',           icon: '🪜' },
   { id: 'system_sprint',    name: 'Psychosis',             icon: '🌀' },
   { id: 'buzz_fun',         name: 'Buzz Fun',              icon: '🧠' },

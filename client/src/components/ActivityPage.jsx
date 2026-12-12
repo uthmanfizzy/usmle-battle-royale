@@ -84,6 +84,7 @@ const MODE_META = {
   lab_range:              { icon: '🧫', label: 'Lab Range'         },
   murmurs:                { icon: '🩺', label: 'Murmurs'           },
   pv_loops:               { icon: '🫀', label: 'PV Loop Lab'       },
+  minigame_haven:         { icon: '🎮', label: 'Minigame Haven'     },
   clot_cascade:           { icon: '🩸', label: 'Clot Cascade'      },
   vitamin_vault:          { icon: '🍊', label: 'Vitamin Vault'     },
   pathway_navigator:      { icon: '🧭', label: 'Pathway Navigator' },
