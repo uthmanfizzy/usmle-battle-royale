@@ -39,6 +39,7 @@ export const MINIGAME_LABELS = {
   hy_pathology: 'HY Pathology',
   hy_pharmacology: 'HY Pharmacology',
   uw_concise: 'MW Concise',
+  past_step1: 'Past Step 1',
 };
 
 export function useTimeStudy(mode) {

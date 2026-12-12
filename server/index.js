@@ -15144,6 +15144,7 @@ const FA_STUDY_MODES = {
     'ecg_reader', 'abg_reader', 'muscle_mapper', 'biostats_lab', 'spot_the_diagnosis',
     'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops',
     'clot_cascade', 'vitamin_vault', 'pathway_navigator', 'onco_atlas', 'classic_patient',
+    'past_step1',
   ].map(m => [m, { perItem: 60, timeOnly: true }])),
 };
 app.post('/api/fa-study-session', requireAuth, async (req, res) => {

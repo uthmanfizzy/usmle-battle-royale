@@ -64,6 +64,10 @@ const TILES = [
     id: 'prognosis', href: '/hy-prognosis', icon: '🔮', name: 'HY Prognosis', tone: 'prog',
     sub: 'How diseases run and end: natural course, good and bad prognostic factors, long-term risks and causes of death, and what to counsel. 120 quick questions.',
   },
+  {
+    id: 'past', href: '/past-step1', icon: '📜', name: 'Past Step 1', tone: 'past',
+    sub: 'Questions rebuilt from recalls of real Step 1 sittings: choose the year and month, then play the paper. June 2023 is open: 66 questions with checked answers and simple explanations.',
+  },
 ];
 
 // Step 2 CK's HY Fun: its own game modes, not Step 1's.
