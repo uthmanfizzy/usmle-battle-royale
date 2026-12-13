@@ -155,6 +155,7 @@ const SYSTEMS = [
       ['Pediatric Hematology', path.join(__dirname, 'challenge/heme/peds')],
     ],
   },
+  require('./micro/system')('challenge'),
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

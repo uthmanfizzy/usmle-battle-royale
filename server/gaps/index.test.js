@@ -6,10 +6,12 @@ const attach = require('./index');
 
 test('My Gaps can request strong ratings and Journey while the default stays weak only', async t => {
   const app = express();
+  const micro = require('../innercircle/clinical').BANKS.micro[0];
   const tables = {
     fa_question_ratings: [
       { user_id: 'me', mode: 'hy_words', question_id: '1', rating: 'knowledge_gap' },
       { user_id: 'me', mode: 'hy_words', question_id: '2', rating: 'fully_understood' },
+      { user_id: 'me', mode: 'inner_circle_ca', question_id: micro.id, rating: 'long_term_memory' },
       { user_id: 'other', mode: 'hy_words', question_id: '3', rating: 'knowledge_gap' },
     ],
     medworld_question_ratings: [{ user_id: 'me', question_id: '4', rating: 'long_term_memory',
@@ -36,8 +38,10 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
   assert.equal(weak.medworld.length, 0);
   const all = await (await fetch(url + '?scope=all')).json();
   assert.deepEqual(all.problems, []);
-  assert.deepEqual(all.fa.map(r => r.id), ['1', '2', '5']);
-  assert.equal(all.fa[2].system, 'Renal');
-  assert.equal(all.fa[2].a, 'test');
+  assert.deepEqual(all.fa.map(r => r.id), ['1', '2', micro.id, '5']);
+  assert.equal(all.fa[2].system, 'Microbiology & Infectious Disease');
+  assert.equal(all.fa[2].a, micro.answer);
+  assert.equal(all.fa[3].system, 'Renal');
+  assert.equal(all.fa[3].a, 'test');
   assert.equal(all.medworld[0].a, 'b');
 });

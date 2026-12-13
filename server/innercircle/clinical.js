@@ -141,6 +141,7 @@ const SYSTEMS = [
       ['Pediatric Hematology', path.join(__dirname, 'clinical/heme/peds')],
     ],
   },
+  require('./micro/system')('clinical'),
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });
