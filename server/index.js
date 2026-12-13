@@ -110,7 +110,7 @@ const corsOptions = {
     callback(null, true);
   },
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
-  allowedHeaders: ["Content-Type", "Authorization", "x-admin-password", "x-admin-key"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-admin-password", "x-admin-key", "x-note-device"],
   credentials: false
 };
 
@@ -940,7 +940,7 @@ function optionalAuth(req, _res, next) {
 //   OWNER      — the x-admin-password header. Unlocks the whole admin panel,
 //                including granting/revoking the flag below. Unchanged.
 //   MODERATOR  — a signed-in user with users.is_admin. Deliberately NOT panel
-//                access: exactly two powers, official highlights and retiring a
+//                access: official highlights, question notes and retiring a
 //                bad question. Nothing here can reach settings, users, imports
 //                or anything else, so a compromised moderator account can only
 //                affect question content — and retiring is reversible.
@@ -5468,6 +5468,7 @@ require('./innercircle').mount(app, { rateLimit });
 const social = require('./social')({ app, supabase, requireAuth, rateLimit });
 // My knowledge gaps, for "Talk to ChatGPT about my gaps" (/my-gaps).
 require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
+require('./questionNotes')({ app, getSupabase: () => supabase, optionalAuth, moderatorFrom, rateLimit });
 // Matches counted on the server go on the live counter when they are logged.
 const logStudySessionCounted = (o) => {
   if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });

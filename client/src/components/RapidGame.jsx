@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -606,6 +607,7 @@ export default function RapidGame({ onExit, config }) {
                 ) : cur.x && <p className="mwr-fb-why">{cur.x}</p>}
               </>
             )}
+            <QuestionNotes bank={MODE} id={cur.id} />
             <div className={`mwr-rate mwr-rate--six ${expHidden ? 'is-due' : ''}`} role="group" aria-label="How well did you know this?">
               <span className="mwr-rate-h">
                 {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : (noteHeld ? `Timer paused · close the note to resume (${Math.ceil(readLeft)} s left)` : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`)}

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { getToken } from '../auth';
@@ -428,6 +429,7 @@ function Report({ j, played, state, run, onRevisit, onNext, lastInBlock, rating 
           })}
         </tbody>
       </table>
+      <QuestionNotes bank="fa_journey" id={j.id} />
       <FARatingBar questionId={j.id} current={rating.ratings[j.id]} onRate={rating.rate}
         problem={rating.problem} signedIn={rating.signedIn} />
       <details className="fj-sources">

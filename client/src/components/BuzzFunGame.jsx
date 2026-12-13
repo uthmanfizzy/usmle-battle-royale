@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useState, useEffect, useRef } from 'react';
 import './BuzzFunGame.css';
 import ExplanationText from './ExplanationText';
@@ -239,6 +240,7 @@ export default function BuzzFunGame({
                 <Explanation text={roundResults.explanation} />
               </div>
             )}
+            <QuestionNotes id={question?.id} />
 
             {onSkip && (
               <NextVote

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { hydSfx } from '../hydSfx';
 import { uwcSfx, setUwcSound } from '../uwcSfx';
@@ -2038,6 +2039,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
             </>}
 
+            <QuestionNotes bank={bank.mode} id={c.id} />
             {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} sqlFile={bank.sqlFile} />}
 
             <button type="button" className="hq-next" onClick={advance}>

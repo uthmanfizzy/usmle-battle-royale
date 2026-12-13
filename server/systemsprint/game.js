@@ -584,7 +584,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const mine = track ? results.map(r => (r.track === track ? r : { ...r, index: null })) : results;
       const same = track ? results.filter(r => r.track === track) : results;
       const row = {
-        index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
+        id: tq.id, index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
         image: tq.image || null, revealImage: tq.revealImage || null,
         right: same.filter(r => r.correct).length, of: same.length,
         options: tq.options, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,

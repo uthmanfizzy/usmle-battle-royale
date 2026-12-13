@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CASES, CASES_BY_DOCKET, DOCKETS, docketOf } from '../kaplanEthics/kaplanEthicsData';
 import { sfx } from '../minigameSfx';
@@ -278,6 +279,7 @@ function Hearing({ c, idx, total, merit, streak, onDone, rating, onRate, signedI
             </div>
           )}
           <p className="ke-reread">Each motion above now shows why it stands or fails. Read the ones you did not pick too.</p>
+          <QuestionNotes bank={MODE} id={c.id} />
           <RateBar id={c.id} current={rating} onRate={onRate} signedIn={signedIn} problem={problem} />
           <button type="button" className="ke-next" onClick={() => onDone({ c, ok, delta, stake })}>
             {idx + 1 >= total ? 'Close the session' : 'Next case'} →

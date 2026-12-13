@@ -1,0 +1,18 @@
+.qnote {
+  font: 14px/1.5 system-ui,sans-serif; text-align:left; color:#e5f5ff; background:#132538;
+  border-left:3px solid #50d6b7; border-radius:8px; padding:10px 12px; margin:12px 0;
+  min-width:0; max-width:100%; box-sizing:border-box; text-transform:none; letter-spacing:normal;
+}
+.qnote strong { font-size:12px; color:#8fead6; }
+.qnote-body { white-space:pre-wrap; overflow-wrap:anywhere; margin:3px 0 8px; }
+.qnote fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; padding:0; border:0; margin:0; }
+.qnote textarea, .qnote select, .qnote button, .qnote-retry {
+  color:#e2efff; background:#1e354a; border:1px solid #496379; border-radius:7px; padding:7px 10px; font:inherit;
+}
+.qnote textarea { flex:1 0 100%; box-sizing:border-box; width:100%; background:#0b1827; resize:vertical; }
+.qnote button, .qnote-retry { font-size:13px; font-weight:600; cursor:pointer; }
+.qnote button:hover { border-color:#8fead6; }
+.qnote button:disabled { opacity:.5; }
+.qnote .qnote-save { background:#8fead6; color:#082437; }
+.qnote .qnote-delete, .qnote [role=alert] { color:#ffb4ad; }
+.qnote small { flex-basis:100%; }

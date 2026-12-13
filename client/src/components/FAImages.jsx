@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sfx } from '../minigameSfx';
@@ -265,6 +266,7 @@ function FigurePage({ q, idx, total, seconds, score, streak, onAnswer, onNext, p
                   <figcaption>The full figure, unblurred · click to enlarge</figcaption>
                 </figure>
               )}
+              <QuestionNotes bank="fa_images" id={q.id} />
               <FARatingBar questionId={q.id} current={rating.ratings[q.id]} onRate={rating.rate}
                 onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} />
               <button type="button" className="fai-next" onClick={onNext} autoFocus>

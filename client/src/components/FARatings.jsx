@@ -74,7 +74,7 @@ export function useFaRatings(mode, ids) {
       .catch(() => setProblem('failed'));
   }, [mode]);
 
-  return { ratings, rate, problem, signedIn: Boolean(getToken()) };
+  return { mode, ratings, rate, problem, signedIn: Boolean(getToken()) };
 }
 
 /**

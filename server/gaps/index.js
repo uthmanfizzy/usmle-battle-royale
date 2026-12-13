@@ -2,7 +2,7 @@
 
 // ── My knowledge gaps (for "Talk to ChatGPT about my gaps") ─────────────────
 //
-// GET /api/gaps/mine — every question the signed-in student rated as a weak
+// GET /api/gaps/mine (scope=all also includes strong and Journey ratings) — every question the signed-in student rated as a weak
 // recall (Knowledge Gap, Careless Miss, Lucky Guess, Somewhat Know), across
 // the rating tables:
 //   • fa_question_ratings (FA Images, HY Fun, Inner Circle, MW Concise, the
@@ -88,8 +88,54 @@ const MODE_NAMES = {
   amboss_200: 'Amboss 200 Concepts', amboss_ethics: 'Amboss HY Ethics', kaplan_ethics: 'Kaplan Ethics',
 };
 
+// The interactive page can request all six ratings. Keep the external
+// ChatGPT endpoints on the original weak-only scope.
+async function fillExtraBanks(db, userId, out, ratings) {
+  try {
+    for (let from = 0; from < MAX_ROWS; from += 1000) {
+      const { data, error } = await db.from('journey_question_ratings')
+        .select('question_id, source, rating, updated_at').eq('user_id', userId)
+        .in('rating', ratings).order('updated_at', { ascending: false })
+        .order('question_id').range(from, from + 999);
+      if (error) throw error;
+      for (const r of data) out.fa.push({
+        mode: r.source === 'boss' ? 'journey_boss' : 'journey',
+        id: r.question_id, rating: r.rating, at: r.updated_at,
+      });
+      if (data.length < 1000) break;
+    }
+  } catch { out.problems.push('journey_question_ratings'); }
+
+  async function fill(mode, table, key, fields, subject) {
+    const rows = out.fa.filter(r => r.mode === mode);
+    try {
+      for (let i = 0; i < rows.length; i += 75) {
+        const batch = rows.slice(i, i + 75);
+        const { data, error } = await db.from(table).select(fields).in(key, batch.map(r => r.id));
+        if (error) throw error;
+        const byId = new Map(data.map(q => [q[key], q]));
+        for (const r of batch) {
+          const q = byId.get(r.id);
+          if (!q) continue;
+          r.system = subject(q);
+          r.q = clip(q.question || q.prompt || 'Identify the First Aid figure', 400);
+          r.a = clip(q.answer || correctText(q.options || q.choices, q.correct), 160);
+        }
+      }
+    } catch { out.problems.push(table); }
+  }
+  await Promise.all([
+    fill('journey', 'journey_questions', 'id', 'id,question,options,correct,journey_levels(journey_chapters(subject,name))',
+      q => q.journey_levels?.journey_chapters?.subject || q.journey_levels?.journey_chapters?.name),
+    fill('journey_boss', 'boss_questions', 'id', 'id,question,options,correct,subject', q => q.subject),
+    fill('amboss_200', 'questions', 'question_id', 'question_id,question,choices,correct,category', q => q.category),
+    fill('fa_images', 'fa_images', 'id', 'id,prompt,answer,system', q => q.system),
+  ]);
+}
+
 /** Every weak rating of one student → { fa: [...], medworld: [...], problems: [...] }. */
-async function collectGaps(supabase, userId) {
+async function collectGaps(supabase, userId, all = false) {
+  const ratings = all ? [...WEAK, 'fully_understood', 'long_term_memory'] : WEAK;
   const out = { fa: [], medworld: [], problems: [] };
   const banks = serverBanks();
 
@@ -98,8 +144,8 @@ async function collectGaps(supabase, userId) {
     for (let from = 0; from < MAX_ROWS; from += 1000) {
       const { data, error } = await supabase.from('fa_question_ratings')
         .select('mode, question_id, rating, updated_at')
-        .eq('user_id', userId).in('rating', WEAK)
-        .order('updated_at', { ascending: false }).range(from, from + 999);
+        .eq('user_id', userId).in('rating', ratings)
+        .order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
       if (error) { out.problems.push('fa_question_ratings'); break; }
       for (const r of data || []) {
         const known = banks.get(`${r.mode}:${r.question_id}`);
@@ -117,8 +163,8 @@ async function collectGaps(supabase, userId) {
     for (let from = 0; from < MAX_ROWS; from += 1000) {
       const { data, error } = await supabase.from('medworld_question_ratings')
         .select('question_id, rating, updated_at, questions!inner(question, choices, correct, category)')
-        .eq('user_id', userId).in('rating', WEAK)
-        .order('updated_at', { ascending: false }).range(from, from + 999);
+        .eq('user_id', userId).in('rating', ratings)
+        .order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
       if (error) { out.problems.push('medworld_question_ratings'); break; }
       for (const r of data || []) {
         const q = r.questions || {};
@@ -131,6 +177,7 @@ async function collectGaps(supabase, userId) {
     }
   } catch (e) { out.problems.push('medworld_question_ratings'); console.warn('[gaps] medworld ratings —', e.message); }
 
+  if (all) await fillExtraBanks(supabase, userId, out, ratings);
   return out;
 }
 
@@ -311,7 +358,8 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit 
   app.get('/api/gaps/mine', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
     const supabase = getSupabase();
     if (!supabase) return res.json({ fa: [], medworld: [] });
-    res.json(await collectGaps(supabase, req.userId));
+    res.set('Cache-Control', 'private, no-store');
+    res.json(await collectGaps(supabase, req.userId, req.query.scope === 'all'));
   });
 
   // ChatGPT key: status / make (replaces any old one) / disconnect.

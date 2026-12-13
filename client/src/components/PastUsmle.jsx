@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useEffect, useMemo, useState } from 'react';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { Backdrop } from './HydBackdrop';
@@ -201,6 +202,7 @@ export default function PastUsmle({ onExit }) {
                 {q.comments.map((comment, i) => <div key={i}>{comment}</div>)}
               </section>
             )}
+            <QuestionNotes bank={MODE} id={item.key} />
             <FARatingBar questionId={item.key} current={ratings[item.key]} onRate={rate} onNext={() => next(run.i)} problem={problem} signedIn={signedIn} />
             {problem === 'missing_mode' && <p className="ps1-warn">Ratings are not saving yet: past-usmle-ratings-migration.sql needs running in the database.</p>}
             <button type="button" className="ps1-next" onClick={() => next(run.i)} autoFocus>
