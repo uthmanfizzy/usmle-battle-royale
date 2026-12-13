@@ -34,3 +34,33 @@ test('reload preserves an overdue task or a snooze and tolerates bad storage', t
   values.a = JSON.stringify({ ...active, next });
   assert.equal(readTasks('a').next, next);
 });
+
+import { takeDue, snooze } from '../src/tasks/store.mjs';
+
+test('personal schedules are independent through edits, snooze and default changes', () => {
+  const initial = schedule({ ...active, items: [
+    ...active.items, { id: 'b', minutes: 1440 }, { id: 'c', minutes: 0 },
+  ] }, 100);
+  const { list, due } = takeDue(initial, initial.next);
+  assert.deepEqual(due.map(t => t.id), ['a']);
+  const delayed = snooze(list, due, initial.next);
+  assert.equal(delayed.next, initial.next + 10 * MINUTE);
+  assert.equal(delayed.items[1].next, 100 + 1440 * MINUTE);
+  const defaultsOff = schedule({ ...delayed, minutes: 0 }, 500, true);
+  assert.equal(defaultsOff.next, initial.items[1].next);
+  assert.equal(defaultsOff.items[2].next, 0);
+});
+
+test('missed repeats produce one notification, a one-off expires and inactive tasks stay off', () => {
+  const now = 100 + 150 * MINUTE;
+  const initial = schedule({ minutes: 30, items: [
+    { id: 'hour', next: 100, minutes: 60 },
+    { id: 'once', next: 100, minutes: 0, once: true },
+    { id: 'done', next: 100, done: true },
+  ] }, now);
+  const { list, due } = takeDue(initial, now);
+  assert.deepEqual(due.map(t => t.id), ['hour', 'once']);
+  assert.equal(list.next, 100 + 180 * MINUTE);
+  assert.equal(list.items[1].next, 0);
+  assert.equal(takeDue(list, now).due.length, 0);
+});

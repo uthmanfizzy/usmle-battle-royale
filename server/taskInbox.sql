@@ -9,7 +9,7 @@ create table public.task_requests (
   body text not null check (length(body) between 1 and 160),
   deadline timestamptz,
   created_at timestamptz not null default now(),
-  minutes integer not null default 30 check (minutes in (0,5,15,30,60,120)),
+  minutes integer not null default 30 check (minutes between 0 and 525600),
   next_at timestamptz,
   reminded_at timestamptz,
   done boolean not null default false

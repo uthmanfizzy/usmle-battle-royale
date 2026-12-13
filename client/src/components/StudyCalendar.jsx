@@ -1,3 +1,4 @@
+import { todayLocal } from '../utils/activityDay.mjs';
 import { useState, useEffect } from 'react';
 import { formatStudyTime } from './ProfileModal';
 import './StudyCalendar.css';
@@ -76,7 +77,7 @@ function compactTime(seconds) {
 // variant="celestial" is the Celestial theme's Profile design: a titled panel
 // with month totals, uppercase weekdays, a "Today" tile and a Less→More key.
 // The data, navigation and day links are the same.
-export default function StudyCalendar({ userId, variant, onSeeActivity }) {
+export default function StudyCalendar({ userId, variant, onSeeActivity, onToday }) {
   const celestial = variant === 'celestial';
   const today = new Date();
   const [year, setYear]         = useState(today.getFullYear());
@@ -92,18 +93,23 @@ export default function StudyCalendar({ userId, variant, onSeeActivity }) {
     setLoading(true);
     setSelected(null);
     fetch(`${SERVER_URL}/api/users/${userId}/study-time/calendar?year=${year}&month=${month}`, { headers: authHeaders() })
-      .then(r => (r.ok ? r.json() : { days: [] }))
+      .then(r => (r.ok ? r.json() : {}))
       .then(d => {
         if (cancelled) return;
         setLocked(Boolean(d.locked || d.hidden));
         const map = {};
         for (const row of d.days || []) map[row.date] = row.seconds || 0;
+        const day = todayLocal();
+        if (onToday && !d.locked && !d.hidden && Array.isArray(d.days) &&
+            day.startsWith(year + '-' + String(month).padStart(2, '0') + '-')) {
+          onToday({ day, userId, seconds: map[day] || 0 });
+        }
         setDayMap(map);
         setLoading(false);
       })
       .catch(() => { if (!cancelled) { setDayMap({}); setLoading(false); } });
     return () => { cancelled = true; };
-  }, [userId, year, month]);
+  }, [userId, year, month, onToday]);
 
   const isCurrentMonth =
     year === today.getFullYear() && month === today.getMonth() + 1;

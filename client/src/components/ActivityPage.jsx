@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { shiftDate, readActivityDay } from '../utils/activityDay.mjs';
+import { useLocalToday } from '../utils/useLocalToday';
 import { useParams } from 'react-router-dom';
 import { getToken, fetchMe, getCachedUser, authHeaders } from '../auth';
 import { HiddenActivity, OwnVisibilityNote } from './ActivityPrivacyNote';
@@ -11,8 +13,7 @@ import { SERVER_URL } from '../serverUrl';
 // Standalone Daily Activity page: one day of activity_sessions rows, in the
 // order they happened. Reads the public
 // GET /api/users/:userId/activity-sessions?date=YYYY-MM-DD endpoint, which
-// buckets by ended_at in UTC — so the day boundaries here are UTC too, matching
-// what the server considers "today".
+// buckets sessions by end time between the two local midnights.
 //
 // Coverage note: activity_sessions is populated for the six multiplayer modes,
 // Journey and Training Grounds. Plain Solo and AnKing write no session rows at
@@ -178,15 +179,6 @@ const SUMMARY_MODES = [
   ...BANK_SUMMARY_MODES,
   ...LIVE_SUMMARY_MODE_IDS.map(id => ({ mode: id, ...modeMeta(id) })),
 ];
-
-// The player's LOCAL date: the server windows each day by the offset sent with it.
-const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const tzParam = () => `tz=${new Date().getTimezoneOffset()}`;
-
-// Shift a YYYY-MM-DD string by whole days without tripping over local timezones.
-function shiftDate(ymd, days) {
-  return new Date(Date.parse(`${ymd}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
-}
 
 function prettyDate(ymd) {
   const d = new Date(`${ymd}T00:00:00Z`);
@@ -609,7 +601,9 @@ export default function ActivityPage() {
   // hands off when a tile is clicked. Validated rather than trusted: anything
   // that is not a plain date falls back to today, so a hand-edited URL cannot
   // put the page into a state its own controls could not reach.
-  const [date, setDate]         = useState(() => {
+  const today = useLocalToday();
+  // A null selection follows local midnight. Historical days stay pinned.
+  const [selectedDate, setDate] = useState(() => {
     try {
       const q = new URLSearchParams(window.location.search).get('date');
       if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) {
@@ -617,11 +611,12 @@ export default function ActivityPage() {
         // parses fine and silently ROLLS OVER to March 2, which would show the
         // wrong day under a date that does not exist.
         const d = new Date(`${q}T00:00:00Z`);
-        if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === q) return q;
+        if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === q && q < today) return q;
       }
     } catch { /* no URL access — fall through to today */ }
-    return todayLocal();
+    return null;
   });
+  const date = selectedDate || today;
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading]   = useState(true);
   const [hidden, setHidden]     = useState(null); // owner's visibility when this viewer may not see it
@@ -654,8 +649,8 @@ export default function ActivityPage() {
     if (!viewedId) return;
     let cancelled = false;
     setLoading(true);
-    fetch(`${SERVER_URL}/api/users/${viewedId}/activity-sessions?date=${date}&${tzParam()}`, { headers: authHeaders() })
-      .then(r => (r.ok ? r.json() : null))
+    setSessions([]);
+    readActivityDay(`${SERVER_URL}/api/users/${viewedId}/activity-sessions`, date, authHeaders())
       .then(data => {
         if (cancelled) return;
         setHidden(data?.hidden ? (data.visibility || 'private') : null);
@@ -670,14 +665,12 @@ export default function ActivityPage() {
   // Gap notes are owner-only on the server, so there's nothing to fetch when
   // viewing someone else — skipping the call keeps the page working for guests.
   useEffect(() => {
-    if (!isOwn) { setNotes({}); setKinds({}); return; }
+    setNotes({}); setKinds({});
+    if (!isOwn) return;
     const token = getToken();
     if (!token) { setNotes({}); setKinds({}); return; }
     let cancelled = false;
-    fetch(`${SERVER_URL}/api/activity/gap-notes?date=${date}&${tzParam()}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then(r => (r.ok ? r.json() : null))
+    readActivityDay(`${SERVER_URL}/api/activity/gap-notes`, date, authHeaders())
       .then(d => { if (!cancelled) { setNotes(d?.notes || {}); setKinds(d?.kinds || {}); } })
       .catch(() => { if (!cancelled) { setNotes({}); setKinds({}); } });
     return () => { cancelled = true; };
@@ -734,7 +727,7 @@ export default function ActivityPage() {
     }
   }
 
-  const isToday = date === todayLocal();
+  const isToday = date === today;
   const totalSeconds = sessions.reduce((a, s) => a + (Number(s.duration_seconds) || 0), 0);
 
   // Journey levels finished today. Counted by level, not by session: a level
@@ -826,13 +819,13 @@ export default function ActivityPage() {
         <h1 className="da-title">Daily Activity</h1>
         {!isOwn && <p className="da-sub">Viewing another player&apos;s activity</p>}
 
-        {/* Day navigation — Next Day is disabled on the current UTC date so the
+        {/* Day navigation — Next Day is disabled on the current local date so the
             log can never be scrolled into the future (StudyCalendar convention). */}
         {!hidden && <div className="da-daynav">
           <button
             type="button"
             className="da-daynav-btn"
-            onClick={() => setDate(d => shiftDate(d, -1))}
+            onClick={() => setDate(shiftDate(date, -1))}
           >
             ← Previous Day
           </button>
@@ -843,7 +836,7 @@ export default function ActivityPage() {
           <button
             type="button"
             className="da-daynav-btn"
-            onClick={() => setDate(d => shiftDate(d, 1))}
+            onClick={() => setDate(shiftDate(date, 1) >= today ? null : shiftDate(date, 1))}
             disabled={isToday}
             aria-disabled={isToday}
             title={isToday ? 'No activity beyond today' : undefined}

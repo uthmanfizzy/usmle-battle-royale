@@ -115,7 +115,6 @@
 .mvt-received > strong, .mvt-due { display: block; margin-bottom: 4px; }
 .mvt-received button { margin: 3px 4px 3px 0; }
 .mvt-received li { flex-wrap: wrap; }
-.mvt-received li .mvt-repeat { flex: 1 0 100%; justify-content: space-between; color: #b4c3d8; }
 .mvt-received input[readonly] { width: 100%; background: #080f1d; padding: 8px; border: 1px solid #35455f; }
 .mvt-send {
   position: fixed; inset: 0; overflow: auto; display: grid; place-items: safe center;
@@ -133,3 +132,20 @@
 .mvt-send button { background: #91e8c7; color: #072926; font-weight: 700; margin: 20px 0 0; cursor: pointer; }
 .mvt-send button:disabled { opacity: .55; }
 .mvt-send [role=alert] { color: #ffd597; }
+
+.mvt-items li { flex-wrap: wrap; }
+.mvt-schedule { flex: 1 0 100%; min-width: 0; padding: 2px 0 4px; }
+.mvt-schedule label, .mvt-units { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; }
+.mvt-schedule select { max-width: 75%; }
+.mvt-schedule input { min-width: 0; background: #080f1d; border: 1px solid #35455f; padding: 7px; border-radius: 8px; }
+.mvt-schedule .mvt-start { display: grid; margin: 8px 0; }
+.mvt-schedule small { display: block; margin-top: 4px; }
+.mvt-units { margin-top: 8px; }
+.mvt-units input { flex: 1; }
+.mvt-panel .mvt-schedule label { cursor: default; }
+
+dialog.mvt-send { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; background: #050a15aa; }
+dialog.mvt-send:not([open]) { display: none; }
+dialog.mvt-send::backdrop { background: #050a1577; }
+dialog.mvt-send h1 { overflow-wrap: anywhere; }
+dialog.mvt-send .mvt-close { float: right; width: auto; padding: 5px 10px; margin: 0; background: #243447; color: white; }
