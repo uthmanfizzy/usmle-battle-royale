@@ -29,7 +29,8 @@ function makeTrack({ track, prefix, systems, legacy = {} }) {
     for (const [section, file] of sys.sections) {
       let rows;
       try { rows = require(file); } catch (e) { if (e.code === 'MODULE_NOT_FOUND' && String(e.message).includes(file)) continue; throw e; }
-      for (const r of rows) {
+      // Some sections share a differential between rapid and clinical prompts.
+      for (const r of rows[track] ?? rows) {
         const id = `${prefix}_${sys.id}-${crypto.createHash('sha1').update(r.stem).digest('hex').slice(0, 10)}`;
         out.push({
           id, system: sys.id, section, concept: `${sys.id}:${r.c}`, topic: r.topic, page: r.page,

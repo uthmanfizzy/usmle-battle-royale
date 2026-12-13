@@ -10,6 +10,7 @@ const banks = [
   { id: 'psych', start: 934, clinical: [140, 14, 0], challenge: [24, 12, 1] },
   { id: 'ob', start: 391, clinical: [150, 15, 6], challenge: [24, 12, 4] },
   { id: 'gyn', start: 320, clinical: [150, 15, 1], challenge: [24, 12, 3] },
+  { id: 'derm', start: 723, clinical: [150, 15, 26], challenge: [24, 12, 7] },
 ];
 
 for (const bank of banks) {
@@ -58,3 +59,24 @@ for (const bank of banks) {
     });
   }
 }
+
+test('Dermatology · Rapid Recall topics, answer feedback and independent ratings', () => {
+  const rapid = require('./index');
+  const system = 'derm';
+  const catalog = rapid.catalog().systems.find(s => s.id === system);
+  const clinical = require('./clinical').BANKS.derm;
+  const questions = rapid.run({ system, count: 0 });
+  assert.equal(catalog.sections.length, 15);
+  assert.equal(questions.length, 75);
+  assert.equal(new Set([...questions, ...clinical].map(q => q.stem)).size, 225);
+  for (const q of questions) {
+    const pair = clinical.filter(row => row.topic === q.topic);
+    assert.equal(pair.length, 2);
+    assert.equal(q.options[q.correct], pair[0].answer);
+    assert.equal(q.explanationImage, pair[0].explanationImage);
+    assert.equal(q.why[q.correct], null);
+    assert.equal(q.why.filter(Boolean).length, 4);
+    assert.deepEqual(rapid.run({ system, topics: [q.topic], ids: [q.id] }).map(r => r.id), [q.id]);
+    assert.equal(rapid.run({ system, topics: [q.topic], unrated: true, rated: [q.id] }).length, 0);
+  }
+});

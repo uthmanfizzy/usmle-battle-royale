@@ -14,7 +14,7 @@
  * explanation.
  * The explanation is plain full sentences; ==phrase== marks the line to remember.
  *
- * Why-wrong notes (optional) live beside the rows in <system>/why.js:
+ * Why-wrong notes can be inline in extras.why or in <system>/why.js:
  *   { '<question id>': { '<wrong option text>': 'why it is not the answer', ... } }
  * Keyed by option text because options are shuffled per block; check.js
  * fails a key that no longer matches a wrong option. "Keep trying" mode
@@ -206,6 +206,7 @@ const SYSTEMS = [
       ['Pediatric Hematology', './heme/peds'],
     ],
   },
+  require('./derm/system')('rapid'),
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);
@@ -220,11 +221,12 @@ function build(sys) {
   const out = [];
   const why = loadWhy(sys.id);
   for (const [section, file] of sys.sections) {
-    for (const [topic, page, stem, options, explanation, takeHome, extras = {}] of require(file)) {
+    const rows = require(file);
+    for (const [topic, page, stem, options, explanation, takeHome, extras = {}] of rows.rapid ?? rows) {
       // Stable id from the stem, so a question keeps its ratings when rows move.
       const id = `ic_${sys.id}-${crypto.createHash('sha1').update(stem).digest('hex').slice(0, 10)}`;
       out.push({
-        id, why: why[id] || {},
+        id, why: why[id] || extras.why || {},
         system: sys.id, section, topic, page, stem, answer: options[0], options, explanation, takeHome,
         image: picture(sys.id, extras.img), imageAlt: extras.alt || null,
         explanationImage: picture(sys.id, extras.exp),
