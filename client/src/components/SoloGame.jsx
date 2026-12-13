@@ -379,7 +379,7 @@ function DevImageSlot({ field, label, qid, armed, busy, message, currentUrl, onA
   );
 }
 
-export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, medworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
+export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, medworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, onBankRating, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
   // Questions that cannot be left until they are rated: the exam skin always,
   // and the First Aid Journey in free practice.
   const mustRate = medworldSkin || (isJourney && journeyMustRate);
@@ -2540,9 +2540,9 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
       doAdvanceRef.current?.();
       return;
     }
-    // Advancing does not wait on this (a lost rating must never block the run),
-    // but a failure is now reported rather than swallowed.
-    postQuestionRating(q, ratingKey).then(r => {
+    // The bank page survives a block ending, including a pending last rating.
+    if (onBankRating) onBankRating(q?._supabase_id, ratingKey);
+    else postQuestionRating(q, ratingKey).then(r => {
       if (r && r.ok === false) setRatingSaveError(ratingErrorText(r.reason));
     });
     if (skipTimerRef.current) { clearTimeout(skipTimerRef.current); skipTimerRef.current = null; }
