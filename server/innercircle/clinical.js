@@ -127,6 +127,20 @@ const SYSTEMS = [
       ['Pediatric, Surgery & Trauma', path.join(__dirname, 'clinical/cardio/peds_surgery')],
     ],
   },
+  {
+    id: 'heme', name: 'Hematology & Oncology', icon: '🩸', pages: [582, 621],
+    sections: [
+      ['Microcytic & Macrocytic Anemia', path.join(__dirname, 'clinical/heme/anemia')],
+      ['Hemolytic Anemia, PNH & Porphyria', path.join(__dirname, 'clinical/heme/hemolysis')],
+      ['Sickle Cell Disease', path.join(__dirname, 'clinical/heme/sickle')],
+      ['Leukemia, Lymphoma & Myeloma', path.join(__dirname, 'clinical/heme/leukemia')],
+      ['Platelets & Bleeding Disorders', path.join(__dirname, 'clinical/heme/bleeding')],
+      ['Anticoagulants & Reversal', path.join(__dirname, 'clinical/heme/anticoag')],
+      ['Oncology & Tumor Lysis', path.join(__dirname, 'clinical/heme/oncology')],
+      ['Blood Transfusion', path.join(__dirname, 'clinical/heme/transfusion')],
+      ['Pediatric Hematology', path.join(__dirname, 'clinical/heme/peds')],
+    ],
+  },
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });
