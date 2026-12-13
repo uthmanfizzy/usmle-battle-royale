@@ -77,7 +77,7 @@ export default function AmbossQuest() {
           <div className="ms-journey-body">
             <span className="ms-journey-name">HY ETHICS</span>
             <span className="ms-journey-sub">
-              The Ethics Ward — talk each patient through their dilemma and learn the rule behind it.
+              Make quick ethical decisions and practise exam questions with detailed explanations.
             </span>
           </div>
         </button>
