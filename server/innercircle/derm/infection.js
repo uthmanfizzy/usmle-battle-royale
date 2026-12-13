@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "nonbullous-impetigo",
+    dx: "Nonbullous impetigo",
+    page: 726,
+    exp: "p004_1",
+    img: "q_5_1",
+    alt: "Crusted shallow erosions on a child's cheek.",
+    rapid: "Which childhood infection leaves golden crusts around the nostrils?",
+    finding: "Superficial erosions beneath honey-colored crust",
+    contrast: "Small fragile pustules rupture and leave golden crust on exposed skin.",
+    take: "Look for crust rather than deep swelling.",
+    first: "A 6-year-old develops several painless lesions on the cheek after a week of rhinorrhea. The appearance is shown. A sibling now has similar lesions and both children are otherwise well. What is most likely?",
+    clue: "The eruption spreads by contact and remains superficial.",
+    second: "A child scratches a mosquito bite and several nearby pustules appear. Which change after rupture supports the common nonblistering form of impetigo?",
+    link: "The exudate dries on the skin surface.",
+    follow: "Serous material dries into a yellow crust over shallow erosions. Staphylococci and group A streptococci can cause this presentation."
+  },
+  {
+    key: "bullous-impetigo",
+    dx: "Bullous impetigo",
+    page: 726,
+    exp: "p004_1",
+    rapid: "Which localized childhood infection produces loose bullae through cleavage of desmoglein 1?",
+    finding: "Localized flaccid blisters with a residual rim of scale",
+    contrast: "Staphylococcal exfoliative toxin acting locally produces thin-roofed blisters.",
+    take: "Distinguish localized blisters from widespread tender peeling.",
+    first: "An otherwise well infant has thin-walled blisters confined to one axilla. Several have collapsed into moist round erosions with peripheral scale. The skin elsewhere is nontender. What is most likely?",
+    clue: "The blistering is restricted to a small area.",
+    second: "A toddler develops a localized toxin-mediated staphylococcal eruption in a skin fold. Which lesion pattern distinguishes this from deeper infection?",
+    link: "The split lies high in the epidermis.",
+    follow: "A superficial split leaves a fragile roof. Its remnants form a collarette around the erosion when the blister collapses."
+  },
+  {
+    key: "erysipelas",
+    dx: "Erysipelas",
+    page: 727,
+    exp: "p005_0",
+    rapid: "Which bacterial infection of superficial dermal lymphatics has a sharply raised border?",
+    finding: "An elevated advancing edge with sharp demarcation",
+    contrast: "Infection of superficial dermis and lymphatics creates a raised distinct border.",
+    take: "A raised border helps identify erysipelas.",
+    first: "A woman develops fever and a tender sharply demarcated red facial eruption. The inflamed area extends onto the pinna and ends abruptly at a palpable ridge. Which infection best fits?",
+    clue: "Ear involvement favors a superficial process.",
+    second: "An older adult with impaired lymphatic drainage develops a bright painful patch on one leg. Which border finding favors superficial lymphatic infection over deeper cellulitis?",
+    link: "Examine the height and definition of the margin.",
+    follow: "Edema in the upper dermis makes the leading border perceptibly raised and distinct from adjacent normal skin."
+  },
+  {
+    key: "nonpurulent-cellulitis",
+    dx: "Nonpurulent cellulitis",
+    page: 727,
+    exp: "p005_0",
+    rapid: "Which bacterial infection spreads through the deep dermis with indistinct margins and no collection?",
+    finding: "Diffuse warmth fading gradually into surrounding skin",
+    contrast: "Deeper dermal and subcutaneous inflammation creates poorly defined edema without a focal pus cavity.",
+    take: "Examine the toe webs for a correctable entry point.",
+    first: "After painful cracks form between his toes, a man develops a warm expanding area of tenderness on one shin. The margins blur into adjacent skin and ultrasound shows edema without fluid collection. What is most likely?",
+    clue: "The toe fissures provide a portal of entry.",
+    second: "A patient with chronic leg edema develops unilateral tenderness and fever. Which appearance supports diffuse deeper infection rather than erysipelas or a drainable abscess?",
+    link: "There is no discrete raised rim or central pocket.",
+    follow: "Spread through deeper tissue produces a broad transition in color and warmth. A focal collection would change management."
+  },
+  {
+    key: "cutaneous-abscess",
+    dx: "Cutaneous abscess",
+    page: 727,
+    exp: "p005_0",
+    rapid: "Which focal skin infection produces a drainable collection of pus?",
+    finding: "A fluctuant center with a discrete fluid pocket",
+    contrast: "A focal collection of pus causes a painful swelling with a soft center.",
+    take: "Distinguish a fluid pocket from surrounding induration.",
+    first: "A patient reports a painful enlarging bump on the thigh. It has a firm rim and a soft shifting center. Ultrasound shows a defined cavity with mobile internal echoes. Which diagnosis fits?",
+    clue: "The inflammation surrounds a cavity.",
+    second: "A tender red lump persists despite treatment directed at diffuse cellulitis. Which new finding indicates that source control may be required?",
+    link: "Palpate for a localized change in consistency.",
+    follow: "A walled-off collection contains infected material that may need drainage. Tissue edema alone does not establish a collection."
+  }
+]);

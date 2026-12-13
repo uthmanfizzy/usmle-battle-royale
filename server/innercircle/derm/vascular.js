@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "pyogenic-granuloma",
+    dx: "Pyogenic granuloma",
+    page: 768,
+    exp: "p046_1",
+    rapid: "Which rapidly growing bleeding papule is also called a lobular capillary hemangioma?",
+    finding: "Lobular capillary proliferation with easy contact bleeding",
+    contrast: "A rapidly appearing friable red papule can bleed repeatedly after minimal contact.",
+    take: "The name is misleading because this is a vascular proliferation.",
+    first: "A pregnant patient develops a small red gingival nodule that enlarges over three weeks and bleeds with brushing. Examination shows a friable pedunculated lesion without pus. Which diagnosis fits?",
+    clue: "The dominant feature is easy bleeding rather than infection.",
+    second: "A bright red finger nodule grows after minor injury and bleeds through dressings. Which tissue finding best explains this behavior?",
+    link: "The apparent granulation tissue is highly vascular.",
+    follow: "Lobules of delicate capillaries lie near the surface and bleed with friction. Atypical lesions merit histologic confirmation."
+  },
+  {
+    key: "bacillary-angiomatosis",
+    dx: "Bacillary angiomatosis",
+    page: 769,
+    exp: "p047_0",
+    img: "q_47_1",
+    alt: "Bright red vascular nodules near the eyebrow.",
+    rapid: "Which vascular mimic of Kaposi sarcoma contains organisms highlighted by Warthin-Starry stain?",
+    finding: "Neutrophil-rich vascular growth with silver-staining bacilli",
+    contrast: "Bartonella can produce red vascular nodules and fever in advanced immunosuppression.",
+    take: "Fever and neutrophils favor bacillary angiomatosis.",
+    first: "A patient with advanced HIV and frequent kitten scratches has fever and multiple tender bright red nodules. One is shown. Biopsy reveals proliferating vessels with many neutrophils. What is most likely?",
+    clue: "Systemic illness and neutrophils support an infectious mimic.",
+    second: "An immunocompromised patient has friable papules after cat exposure. Which biopsy finding supports Bartonella-associated angioproliferation over a spindle cell neoplasm?",
+    link: "Look for bacterial aggregates among inflammatory cells.",
+    follow: "A silver stain may highlight clumps of bacilli accompanied by neutrophils. This distinction matters because the infection is treatable."
+  },
+  {
+    key: "kaposi-sarcoma",
+    dx: "Kaposi sarcoma",
+    page: 769,
+    exp: "p047_2",
+    img: "q_47_3",
+    alt: "Clusters of dark violaceous nodules on the skin.",
+    rapid: "Which vascular neoplasm is associated with HHV-8 and violaceous oral plaques?",
+    finding: "HHV-8-positive spindle cells with slit-like vascular spaces",
+    contrast: "HHV-8-associated vascular tumors produce persistent violaceous patches, plaques or nodules.",
+    take: "Tissue examination distinguishes vascular tumors from infectious mimics.",
+    first: "A patient with untreated HIV has slowly enlarging painless purple nodules as shown and similar lesions on the hard palate. There is no fever. Which diagnosis is most likely?",
+    clue: "Mucosal lesions accompany persistent violaceous skin lesions.",
+    second: "A transplant recipient develops purple leg plaques after prolonged immunosuppression. Which biopsy result supports a herpesvirus-associated spindle cell tumor?",
+    link: "The vascular spaces may contain extravasated erythrocytes.",
+    follow: "Spindle cells forming irregular slit-like channels and nuclear HHV-8 staining support Kaposi sarcoma. Extravasated blood contributes to its color."
+  },
+  {
+    key: "secondary-angiosarcoma",
+    dx: "Secondary angiosarcoma",
+    page: 768,
+    exp: "p046_0",
+    rapid: "Which malignant vascular tumor can arise in irradiated breast skin years after treatment?",
+    finding: "Infiltrative atypical vessels within a prior radiation field",
+    contrast: "An enlarging bruise-like lesion years after radiotherapy may be an aggressive endothelial malignancy.",
+    take: "An evolving bruise-like plaque after radiation is a warning sign.",
+    first: "Eight years after breast-conserving surgery and radiation a patient develops a spreading purple patch with firm red nodules confined to treated skin. There is no injury. What must be suspected?",
+    clue: "A presumed bruise continues to expand in an irradiated area.",
+    second: "A growing ecchymotic plaque on a chronically swollen irradiated limb undergoes biopsy. What result would establish a malignant endothelial process?",
+    link: "Assess how abnormal vessels infiltrate the dermis.",
+    follow: "Atypical endothelial cells line irregular infiltrating channels. Persistent expanding lesions in irradiated skin require prompt tissue evaluation."
+  },
+  {
+    key: "actinic-purpura",
+    dx: "Actinic purpura",
+    page: 760,
+    exp: "p038_0",
+    rapid: "Which benign age-related purpura favors sun-exposed dorsal hands and forearms?",
+    finding: "Flat forearm ecchymoses with normal platelet and coagulation tests",
+    contrast: "Fragile chronically sun-damaged dermis permits bruising after trivial trauma in older adults.",
+    take: "Location and a reassuring bleeding history support actinic purpura.",
+    first: "An 83-year-old reports recurrent painless purple patches on the backs of both hands after minor knocks. The skin is thin, lesions fade and there is no mucosal bleeding. Which diagnosis fits?",
+    clue: "The bruises occur only on exposed fragile skin.",
+    second: "An older gardener develops recurrent bruising after light contact with shrubs. Which combination supports loss of connective tissue support around superficial vessels?",
+    link: "Distinguish localized fragility from generalized bleeding.",
+    follow: "Reduced dermal support allows minor trauma to rupture small vessels despite normal hemostasis. The distribution is typically limited to sun-damaged skin."
+  }
+]);

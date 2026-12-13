@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "acne-vulgaris",
+    dx: "Acne vulgaris",
+    page: 737,
+    exp: "p015_1",
+    rapid: "Which common facial eruption is distinguished from rosacea by comedones?",
+    finding: "Open and closed comedones mixed with inflammatory lesions",
+    contrast: "Follicular plugging creates comedones alongside papules, pustules or nodules.",
+    take: "Comedones anchor the diagnosis.",
+    first: "A teenager has blackheads, small white bumps and inflamed papules on the forehead, chest and back. Some deeper lesions have left scars. Which diagnosis fits?",
+    clue: "Multiple stages of follicular obstruction coexist.",
+    second: "A patient has recurrent inflammatory lesions in sebaceous areas. Which finding most directly supports a disorder of follicular keratin plugging?",
+    link: "Look for noninflamed lesions between pustules.",
+    follow: "Keratin and sebum form plugs in follicles. A plug exposed to air appears dark while a closed follicle forms a white bump."
+  },
+  {
+    key: "drug-induced-acneiform-eruption",
+    dx: "Drug-induced acneiform eruption",
+    page: 739,
+    exp: "p017_0",
+    rapid: "Which eruption can appear as nearly identical pustules after a course of systemic steroids?",
+    finding: "Uniform truncal papules after systemic glucocorticoids",
+    contrast: "A medication can produce an abrupt crop of lesions at the same stage of development.",
+    take: "Review recent medicines when lesions are monomorphic.",
+    first: "A 41-year-old begins prednisone for inflammatory disease. Within weeks many similar papules and pustules appear on the upper trunk despite no prior acne. There are almost no comedones. Which diagnosis fits?",
+    clue: "The onset follows a new medication.",
+    second: "A patient develops a sudden follicular rash during immunosuppressive therapy. Which pattern favors a steroid-associated eruption over typical adolescent acne?",
+    link: "Compare the age and appearance of individual lesions.",
+    follow: "Medication-associated acneiform lesions often erupt together and look alike. Timing and distribution help distinguish them from mixed comedonal disease."
+  },
+  {
+    key: "rosacea",
+    dx: "Rosacea",
+    page: 746,
+    exp: "p024_0",
+    img: "q_24_2",
+    alt: "Central facial erythema across the cheeks and nose.",
+    rapid: "Which facial disorder links heat-triggered flushing to recurrent blepharitis?",
+    finding: "Flushing, facial telangiectasia and ocular irritation",
+    contrast: "Central facial flushing and inflammatory papules occur without comedones and may accompany eye symptoms.",
+    take: "Ask about eye symptoms in persistent facial flushing.",
+    first: "A 45-year-old develops persistent cheek redness after hot drinks and spicy food. The distribution is shown. Fine vessels and pustules are present but there are no blackheads. What is most likely?",
+    clue: "Triggers produce transient flushing on a persistently red background.",
+    second: "A patient with recurrent centrofacial papules complains of gritty eyes. Which combination supports a single inflammatory condition affecting both face and eyelids?",
+    link: "Ask about vascular triggers and lid symptoms.",
+    follow: "Rosacea can involve eyelid margins and the ocular surface. Flushing and visible vessels help distinguish it from acne."
+  },
+  {
+    key: "pseudofolliculitis-barbae",
+    dx: "Pseudofolliculitis barbae",
+    page: 760,
+    exp: "p038_1",
+    rapid: "Which beard eruption results from shaved hair growing back into the skin?",
+    finding: "Curved hairs re-entering skin after close shaving",
+    contrast: "Cut hair shafts can penetrate adjacent skin and provoke a foreign-body reaction.",
+    take: "Check for ingrown hairs along the shaving line.",
+    first: "A man develops painful bumps under the jaw after switching to a close razor shave. Several looped hairs enter nearby papules and dark spots remain after healing. Which diagnosis fits?",
+    clue: "Each bump follows the path of a hair.",
+    second: "A patient has recurrent beard papules despite negative bacterial testing. Which finding explains improvement after avoiding very close shaving?",
+    link: "The trigger is mechanical rather than hormonal.",
+    follow: "Short curved shafts can pierce nearby epidermis as they grow. This provokes inflammation without requiring a primary infection."
+  },
+  {
+    key: "keratosis-pilaris",
+    dx: "Keratosis pilaris",
+    page: 761,
+    exp: "p039_0",
+    img: "q_39_0",
+    alt: "Small rough papules centered on hair follicles.",
+    rapid: "Which benign follicular disorder gives the upper arms a persistent rough gooseflesh texture?",
+    finding: "Firm keratin plugs over posterolateral upper arms",
+    contrast: "Small painless follicular plugs create a sandpaper texture, especially in dry weather.",
+    take: "Rough painless follicular bumps are usually benign.",
+    first: "A teenager has symmetric rough bumps on the backs of both upper arms as shown. The skin feels like sandpaper in winter without tenderness, drainage or pustules. What is most likely?",
+    clue: "The roughness is centered on follicles.",
+    second: "A child with dry skin has a persistent bumpy texture over the arms and thighs. Which finding explains the lack of pus or systemic illness?",
+    link: "The follicular openings contain solid material.",
+    follow: "Retained keratin forms small plugs rather than infected pustules. Moisturizers and gentle keratolytics can improve the texture."
+  }
+]);

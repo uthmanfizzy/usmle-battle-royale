@@ -159,6 +159,7 @@ const SYSTEMS = [
   require('./psych/system')('challenge'),
   require('./ob/system')('challenge'),
   require('./gyn/system')('challenge'),
+  require('./derm/system')('challenge'),
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit

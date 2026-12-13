@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "pemphigus-vulgaris",
+    dx: "Pemphigus vulgaris",
+    page: 754,
+    exp: "p032_0",
+    rapid: "Which blistering disease targets desmogleins and causes suprabasal acantholysis?",
+    finding: "Intercellular IgG in a netlike epidermal pattern",
+    contrast: "Loss of adhesion between keratinocytes causes fragile bullae and painful mucosal erosions.",
+    take: "Fragile blisters with mouth involvement suggest loss of cell-to-cell adhesion.",
+    first: "A 48-year-old has painful oral ulcers for weeks before fragile blisters appear on the trunk. Gentle lateral pressure shears the skin. Histology shows suprabasal separation. What is the diagnosis?",
+    clue: "Oral erosions preceded flaccid blisters.",
+    second: "An adult has extensive oral erosions and easily ruptured blisters. Which direct immunofluorescence pattern on perilesional skin supports a desmosomal antibody disorder?",
+    link: "Desmosomes link neighboring cells.",
+    follow: "IgG outlining adjacent keratinocytes gives a fishnet pattern. Loss of these junctions creates an intraepidermal split."
+  },
+  {
+    key: "bullous-pemphigoid",
+    dx: "Bullous pemphigoid",
+    page: 754,
+    exp: "p032_1",
+    rapid: "Which disease typically causes tense itchy blisters in older adults with relative oral sparing?",
+    finding: "Linear IgG and C3 at the basement membrane in an older adult",
+    contrast: "Autoimmunity against hemidesmosomal proteins produces tense itchy bullae beneath the epidermis.",
+    take: "A deeper split leaves a stronger blister roof.",
+    first: "An 82-year-old develops intense pruritus and urticarial plaques followed by firm intact bullae on the abdomen and limbs. Oral examination is normal. Which disorder fits?",
+    clue: "The blister roof resists rupture.",
+    second: "An older patient has subepidermal blisters with numerous eosinophils after weeks of itching. What perilesional immunofluorescence result supports the leading diagnosis?",
+    link: "The immune target anchors basal cells to underlying tissue.",
+    follow: "Antibodies against the attachment complex produce a continuous band of immune deposits at the dermal-epidermal junction."
+  },
+  {
+    key: "pemphigoid-gestationis",
+    dx: "Pemphigoid gestationis",
+    page: 755,
+    exp: "p033_1",
+    rapid: "Which pregnancy-associated bullous disorder may flare around delivery and involves BP180?",
+    finding: "Complement along the basement membrane with periumbilical onset in pregnancy",
+    contrast: "An autoimmune pregnancy eruption often begins around the umbilicus and progresses to tense blisters.",
+    take: "Ask where a pregnancy rash started.",
+    first: "At 33 weeks of pregnancy a patient develops intense itching around the umbilicus followed by tense blisters spreading across the abdomen. A similar flare occurred immediately after her last delivery. What is most likely?",
+    clue: "The eruption centers on the navel.",
+    second: "A pregnant patient has itchy abdominal plaques progressing to bullae. Which paired finding favors an autoimmune blistering eruption over a benign eruption beginning in abdominal striae?",
+    link: "Compare the umbilical distribution with tissue immune deposits.",
+    follow: "Linear C3 along the basement membrane supports pemphigoid gestationis. Its periumbilical distribution helps separate it from polymorphic eruption of pregnancy."
+  },
+  {
+    key: "porphyria-cutanea-tarda",
+    dx: "Porphyria cutanea tarda",
+    page: 758,
+    exp: "p036_0",
+    img: "q_36_1",
+    alt: "Fragile skin with shallow erosions on the back of the hand.",
+    rapid: "Which photosensitive blistering disease is associated with reduced uroporphyrinogen decarboxylase activity?",
+    finding: "Elevated urinary uroporphyrins with sun-exposed fragility",
+    contrast: "Reduced uroporphyrinogen decarboxylase activity leads to photosensitive blistering and scarring.",
+    take: "Dorsal hand blisters with milia suggest a cutaneous porphyria.",
+    first: "A man with chronic hepatitis C develops recurrent painless blisters and tiny white scars on the backs of the hands as shown. Covered areas are spared. Which diagnosis fits?",
+    clue: "Fragility is confined to sites exposed to sunlight.",
+    second: "An adult with iron overload has facial hypertrichosis and fragile dorsal hand skin. Which result supports a defect in hepatic porphyrin metabolism?",
+    link: "Light activates accumulated porphyrins.",
+    follow: "Excess urinary uroporphyrins reflect impaired decarboxylation. Photoactivated porphyrins damage exposed skin and cause blistering."
+  },
+  {
+    key: "inherited-epidermolysis-bullosa",
+    dx: "Inherited epidermolysis bullosa",
+    page: 756,
+    exp: "p034_0",
+    rapid: "Which inherited group causes blistering after minimal mechanical trauma from infancy?",
+    finding: "Recurrent mechanical blistering from infancy at friction sites",
+    contrast: "Inherited structural protein defects reduce skin resistance to ordinary friction.",
+    take: "Early onset and reproducible friction injury suggest inherited fragility.",
+    first: "An infant develops blisters where socks and adhesive dressings rub. Similar lesions have recurred since birth without fever, and a parent describes lifelong friction blisters. What is most likely?",
+    clue: "Normal handling is enough to trigger injury.",
+    second: "A child is evaluated for a genetic disorder of epidermal attachment. Which history favors inherited fragility over a newly acquired autoimmune eruption?",
+    link: "Ask about symptoms before the current illness.",
+    follow: "Abnormal structural proteins allow layers of skin to separate under low mechanical stress. The cleavage level depends on the subtype."
+  }
+]);

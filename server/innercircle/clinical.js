@@ -145,6 +145,7 @@ const SYSTEMS = [
   require('./psych/system')('clinical'),
   require('./ob/system')('clinical'),
   require('./gyn/system')('clinical'),
+  require('./derm/system')('clinical'),
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });

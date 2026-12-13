@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "stevens-johnson-syndrome",
+    dx: "Stevens-Johnson syndrome",
+    page: 757,
+    exp: "p035_0",
+    rapid: "Which severe mucocutaneous drug reaction has epidermal detachment below ten percent of body surface area?",
+    finding: "Painful mucositis with less than 10% epidermal detachment",
+    contrast: "Drug-associated epidermal necrosis with limited detachment can still cause extensive mucosal damage.",
+    take: "Small detached area does not mean minor illness.",
+    first: "Two weeks after starting a new antiseizure drug an adult develops fever, painful dusky macules and erosions of the mouth and eyes. Detached or detachable skin totals 6%. Which category fits?",
+    clue: "Count epidermal loss separately from the full rash.",
+    second: "A patient with medication-associated full-thickness epidermal necrosis has painful oral erosions. Which extent of skin loss places the condition at the limited end of the SJS/TEN spectrum?",
+    link: "Use the area that is detached or detachable.",
+    follow: "Less than 10% detachment defines SJS. Severe mucosal illness remains an emergency even with a small skin percentage."
+  },
+  {
+    key: "toxic-epidermal-necrolysis",
+    dx: "Toxic epidermal necrolysis",
+    page: 757,
+    exp: "p035_0",
+    rapid: "Which diagnosis is used when epidermal loss in the SJS spectrum exceeds thirty percent?",
+    finding: "Full-thickness epidermal necrosis with over 30% detachment",
+    contrast: "Extensive medication-related epidermal death produces widespread painful denudation and mucosal erosions.",
+    take: "Use skin loss rather than all visible erythema for classification.",
+    first: "A patient recently started allopurinol and now has fever, painful mucosal erosions and sheets of detached skin covering 42% of body surface. Which diagnosis describes this extent of injury?",
+    clue: "More than a third of the surface has detached.",
+    second: "A patient has severe dusky skin pain after a new drug. Which pathology and extent distinguish the most extensive form of epidermal necrolysis from a superficial toxin-mediated split?",
+    link: "Both depth and area matter.",
+    follow: "Widespread keratinocyte death involves the entire epidermis. Above 30% detached or detachable surface the reaction is classified as TEN."
+  },
+  {
+    key: "staphylococcal-scalded-skin-syndrome",
+    dx: "Staphylococcal scalded skin syndrome",
+    page: 757,
+    exp: "p035_2",
+    rapid: "Which childhood exfoliative illness targets desmoglein 1 but usually leaves the oral lining intact?",
+    finding: "Superficial granular-layer split with spared mucous membranes",
+    contrast: "Exfoliative toxin can cause diffuse tender peeling in a young child while sparing oral mucosa.",
+    take: "Young age, superficial peeling and oral sparing are key.",
+    first: "A febrile 2-year-old with recent crusting around the nose develops diffuse skin tenderness and superficial sheets of peeling in the neck folds. The oral mucosa is intact. What is most likely?",
+    clue: "The child has generalized tenderness rather than a few localized bullae.",
+    second: "A toddler develops widespread superficial flaccid blisters after a remote bacterial infection. Which combination distinguishes the toxin effect from full-thickness drug injury?",
+    link: "The target protein is concentrated in superficial skin.",
+    follow: "Cleavage of desmoglein 1 creates a high epidermal split. Other adhesion proteins help preserve mucosal integrity."
+  },
+  {
+    key: "eczema-herpeticum",
+    dx: "Eczema herpeticum",
+    page: 740,
+    exp: "p018_0",
+    rapid: "Which infection complicating eczema produces crops of painful punched-out lesions?",
+    finding: "Monomorphic punched-out erosions on atopic skin",
+    contrast: "Disseminated cutaneous herpes on an impaired barrier causes painful uniform erosions and fever.",
+    take: "A sudden painful eruption on eczema is a red flag.",
+    first: "A child with longstanding eczema develops fever and sudden painful clusters of nearly identical vesicles and round erosions over the cheeks and neck. A parent recently had a cold sore. What is most likely?",
+    clue: "The new lesions are painful and uniform.",
+    second: "A patient with chronic dermatitis develops rapidly spreading HSV infection. What appearance distinguishes this complication from an ordinary pruritic flare?",
+    link: "Many lesions evolve together.",
+    follow: "Similar-sized vesicles break down into sharply excavated erosions. Suspected disease requires urgent antiviral assessment, especially near the eyes."
+  },
+  {
+    key: "acute-urticaria",
+    dx: "Acute urticaria",
+    page: 743,
+    exp: "p021_0",
+    img: "q_21_1",
+    alt: "Multiple raised pink plaques on the legs.",
+    rapid: "Which eruption produces intensely itchy wheals that disappear without marks within twenty-four hours?",
+    finding: "Migrating wheals that vanish individually within a day",
+    contrast: "Transient mast cell-mediated dermal edema produces itchy raised lesions without skin loss.",
+    take: "Ask how long a single wheal lasts.",
+    first: "During a viral illness a teenager develops the itchy raised lesions shown. The morning lesions disappear by lunch and new ones arise elsewhere. There is no lip swelling or breathing difficulty. Which diagnosis fits?",
+    clue: "Each spot has a much shorter lifespan than the entire rash.",
+    second: "An adult develops episodic histamine-mediated skin swelling over three days. Which time course of individual lesions supports uncomplicated hives?",
+    link: "Follow one marked lesion rather than counting new ones.",
+    follow: "Transient dermal edema resolves as mediator effects fade. Fixed painful lesions with bruising would suggest another process."
+  }
+]);

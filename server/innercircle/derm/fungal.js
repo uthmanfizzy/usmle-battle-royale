@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "tinea-capitis",
+    dx: "Tinea capitis",
+    page: 733,
+    exp: "p011_2",
+    img: "q_11_3",
+    alt: "Scaly patch of broken hairs on the scalp.",
+    rapid: "Which scalp infection needs systemic therapy because the organism involves hair shafts?",
+    finding: "Fungal invasion of hair shafts with focal breakage",
+    contrast: "Scalp dermatophytes cause patchy hair loss with scaling and broken hairs.",
+    take: "Scaling plus broken hairs suggests scalp fungus.",
+    first: "A 7-year-old shares combs with siblings and has the scalp lesion shown. There are short broken hairs, fine scale and enlarged posterior cervical nodes. What is the likely diagnosis?",
+    clue: "The patch is scaly rather than smooth.",
+    second: "A schoolchild has black dots within a patch of alopecia and affected classmates. Which finding explains why shampoo alone is insufficient?",
+    link: "Some hairs have snapped at the scalp surface.",
+    follow: "Dermatophytes involve the hair shaft and follicle. Systemic treatment reaches infected structures that surface treatment alone cannot reliably clear."
+  },
+  {
+    key: "tinea-pedis",
+    dx: "Tinea pedis",
+    page: 735,
+    exp: "p013_0",
+    rapid: "Which infection can cause both fourth toe-web fissures and a moccasin distribution?",
+    finding: "Interdigital maceration with branching septate hyphae",
+    contrast: "Dermatophytes favor moist toe webs and may extend around the plantar surface.",
+    take: "Treat the source of recurrent toe-web breakdown.",
+    first: "A swimmer develops itching and whitish peeling between the fourth and fifth toes. Dry scale now extends around the sides of both soles. Which diagnosis fits?",
+    clue: "The process involves the toe webs and soles.",
+    second: "A patient with recurrent leg cellulitis has itching between the toes. Which skin finding with microscopy points to a fungal portal of entry?",
+    link: "Persistent fissures disrupt the barrier.",
+    follow: "Hyphae in macerated interdigital scale support dermatophyte infection. Fissures permit secondary bacterial entry."
+  },
+  {
+    key: "tinea-cruris",
+    dx: "Tinea cruris",
+    page: 734,
+    exp: "p012_0",
+    rapid: "Which groin infection often spares the scrotum and coexists with athlete's foot?",
+    finding: "An advancing scaly thigh border with relative scrotal sparing",
+    contrast: "A dermatophyte groin eruption usually advances onto the upper inner thigh with a distinct scaly edge.",
+    take: "Inspect the feet when groin tinea returns.",
+    first: "A runner with longstanding scaling of the soles develops itchy arcs spreading down the proximal inner thighs. Their margins are raised and scaly while the scrotum is clear. What is most likely?",
+    clue: "An untreated foot infection can reseed the groin.",
+    second: "A patient has recurrent groin itching after sweating. Which distribution favors a dermatophyte over candidal intertrigo?",
+    link: "Compare the advancing edge with the fold itself.",
+    follow: "The active dermatophyte border extends onto the thigh and often leaves the scrotum uninvolved. Candida more often affects the moist fold diffusely."
+  },
+  {
+    key: "pityriasis-versicolor",
+    dx: "Pityriasis versicolor",
+    page: 733,
+    exp: "p011_0",
+    img: "q_11_1",
+    alt: "Microscopy of scale showing clusters of small round elements and short filaments.",
+    rapid: "Which superficial disorder gives the classic spaghetti-and-meatballs appearance on microscopy?",
+    finding: "Clusters of yeast with short curved hyphae",
+    contrast: "Malassezia overgrowth produces finely scaling pale or dark macules on the upper trunk.",
+    take: "Fine scale helps separate this disorder from vitiligo.",
+    first: "A student notices pale patches on the upper chest that became more obvious after tanning. Light scraping produces fine scale. The microscopy is shown. Which diagnosis fits?",
+    clue: "Pigment is reduced but not completely absent.",
+    second: "An adult develops recurrent finely scaling tan macules across the shoulders in humid weather. What would a potassium hydroxide preparation most likely show?",
+    link: "The organism can be seen in two growth forms.",
+    follow: "Malassezia appears as round yeast clusters alongside short hyphae. Color changes can persist after the scale resolves."
+  },
+  {
+    key: "candidal-intertrigo",
+    dx: "Candidal intertrigo",
+    page: 730,
+    exp: "p008_0",
+    rapid: "Which fold infection produces small peripheral pustules beyond a beefy red plaque?",
+    finding: "Moist confluent redness with peripheral satellite pustules",
+    contrast: "Candida thrives within opposing moist surfaces and may produce satellite lesions.",
+    take: "Look for satellites around an inflamed fold.",
+    first: "An adult with diabetes develops burning beneath an abdominal fold after antibiotics. The deepest crease is bright red and small pustules lie beyond its margins. What is most likely?",
+    clue: "The deepest part of the fold is involved.",
+    second: "A patient develops discomfort beneath the breasts in hot weather. Which morphology supports yeast overgrowth rather than simple friction?",
+    link: "Inspect beyond the confluent plaque.",
+    follow: "Small satellite lesions outside a moist central eruption support Candida. Budding yeast and pseudohyphae may be seen on microscopy."
+  }
+]);

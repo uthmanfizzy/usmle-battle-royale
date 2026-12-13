@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "telogen-effluvium",
+    dx: "Telogen effluvium",
+    page: 759,
+    exp: "p037_0",
+    rapid: "Which hair disorder often begins two to three months after childbirth or major illness?",
+    finding: "Diffuse club-hair shedding months after systemic stress",
+    contrast: "A stressor shifts many follicles into the resting phase, causing delayed diffuse shedding.",
+    take: "Look several months back for the trigger.",
+    first: "Three months after intensive care for pneumonia a patient notices handfuls of hair in the shower. The scalp looks normal and thinning is diffuse without bald patches. What is the most likely cause?",
+    clue: "The trigger preceded visible loss by several months.",
+    second: "A postpartum patient has a positive hair pull test across the scalp with preserved follicular openings. What type of shedding fits a synchronized transition into the resting phase?",
+    link: "Resting hairs are released after a delay.",
+    follow: "Many follicles enter telogen together after a stressor. Club hairs then shed as the cycle progresses, often with subsequent recovery."
+  },
+  {
+    key: "alopecia-areata",
+    dx: "Alopecia areata",
+    page: 759,
+    exp: "p037_1",
+    img: "q_37_2",
+    alt: "Magnified view of short hairs narrowing near their base.",
+    rapid: "Which nonscarring hair disorder is associated with exclamation-point hairs?",
+    finding: "Short hairs tapering toward the scalp at a smooth patch edge",
+    contrast: "Autoimmune attack on active follicles produces sharply defined smooth patches without scarring.",
+    take: "A smooth patch with tapered hairs suggests an autoimmune process.",
+    first: "A patient with autoimmune thyroid disease develops a round bald patch without scale or redness. Magnification of the border is shown. Which diagnosis fits?",
+    clue: "The remaining short hairs narrow toward their roots.",
+    second: "A child has smooth discrete areas of nonscarring hair loss and occasional nail pits. What feature at the active margin would support an autoimmune follicular attack?",
+    link: "The newest portion of the shaft is weakest.",
+    follow: "Inflammation impairs production near the follicle, leaving a narrower proximal shaft and a wider distal tip."
+  },
+  {
+    key: "female-pattern-hair-loss",
+    dx: "Female pattern hair loss",
+    page: 758,
+    exp: "p036_2",
+    rapid: "Which common type of hair loss gradually widens the central part while sparing the frontal fringe?",
+    finding: "Gradual widening of the central part with a preserved frontal fringe",
+    contrast: "Progressive follicle miniaturization reduces density over the crown with relative preservation of the leading hairline.",
+    take: "Distribution helps distinguish thinning from abrupt shedding.",
+    first: "A 49-year-old reports five years of slowly decreasing crown density. Her mother had a similar pattern. There is no scale, inflammation or recent increase in shedding. What is most likely?",
+    clue: "The change is gradual and regional.",
+    second: "A patient has nonscarring follicular miniaturization on the vertex. Which distribution best supports a typical female pattern rather than diffuse stress-related loss?",
+    link: "Compare the crown with the frontal edge.",
+    follow: "Miniaturized hairs contribute less coverage over the central scalp while the anterior hairline commonly remains visible."
+  },
+  {
+    key: "vitiligo",
+    dx: "Vitiligo",
+    page: 736,
+    exp: "p014_1",
+    rapid: "Which acquired pigment disorder causes complete loss of pigment without scale?",
+    finding: "Sharply depigmented patches accentuated under a Wood lamp",
+    contrast: "Loss of melanocytes creates chalk-white nonscaling areas that can extend to hair follicles.",
+    take: "Complete depigmentation and a smooth surface favor vitiligo.",
+    first: "An adult with autoimmune thyroiditis develops symmetric white patches on the fingers and around the mouth. The surfaces are smooth and some hairs within the patches turn white. What is most likely?",
+    clue: "The color loss is complete.",
+    second: "A patient has new pale macules without itch or scale. Which examination pattern favors melanocyte loss over the partial pigment alteration of versicolor?",
+    link: "Inspect for complete rather than partial loss of pigment.",
+    follow: "Depigmented skin becomes more sharply visible under a Wood lamp. The absence of scale helps distinguish it from superficial yeast overgrowth."
+  },
+  {
+    key: "discoid-lupus-erythematosus",
+    dx: "Discoid lupus erythematosus",
+    page: 737,
+    exp: "p015_0",
+    rapid: "Which cutaneous lupus variant causes scaly plaques that heal with atrophy and permanent hair loss?",
+    finding: "Scarring alopecia with adherent scale and follicular plugs",
+    contrast: "Chronic inflammatory plaques on exposed sites can destroy follicles and leave atrophic dyspigmented scars.",
+    take: "Missing follicular openings suggest scarring.",
+    first: "A patient has photosensitive plaques on the ears and scalp. Thick adherent scale lifts away with keratin plugs. Older areas are pale, depressed and lack follicular openings. Which diagnosis fits?",
+    clue: "Hair loss occurs within an inflammatory scar.",
+    second: "An adult develops chronic sun-sensitive scalp lesions. Which pattern indicates a destructive cutaneous process rather than uncomplicated autoimmune nonscarring alopecia?",
+    link: "Inspect the follicular openings in older plaques.",
+    follow: "Persistent inflammation damages follicles and replaces them with scar tissue. Early dermatologic assessment can help limit permanent loss."
+  }
+]);
