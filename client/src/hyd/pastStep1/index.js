@@ -239,6 +239,12 @@ export const PAPERS = [
     source: 'Step 1 questions reconstructed from undated handwritten notes, with selected comments from the writer',
     count: 150, load: () => import('./recallSet28.js').then(m => m.RECALL_SET_28),
   },
+  {
+    id: 's1-x29', step: 1, year: 0, month: null, order: 29,
+    title: 'Recall set 29 (Spiral notebook)',
+    source: 'Step 1 questions reconstructed from an undated spiral notebook, with selected comments from the writer',
+    count: 150, load: () => import('./recallSet29.js').then(m => m.RECALL_SET_29),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
