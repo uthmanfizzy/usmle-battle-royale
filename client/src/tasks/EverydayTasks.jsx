@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getIdentity, subscribeIdentity } from '../auth';
 import { INTERVALS, MINUTE, readTasks, schedule } from './store.mjs';
+import { chime, listenForAudio, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
 import './tasks.css';
@@ -13,7 +14,9 @@ export default function EverydayTasks() {
 
 function TaskList({ storageKey, visitor, owner }) {
   const account = owner.startsWith('account:') ? owner : null;
+  useEffect(listenForAudio, []);
   const inbox = useInbox(account);
+  const alert = inbox.alert && taskSender(inbox.alert);
   const [list, setList] = useState(() => readTasks(storageKey));
   const [open, setOpen] = useState(location.hash === '#everyday-tasks');
   const count = inbox.items.filter(t => !t.done).length + list.items.filter(t => !t.done).length;
@@ -61,6 +64,7 @@ function TaskList({ storageKey, visitor, owner }) {
       }
       save(schedule(list, Date.now(), true));
       setNotice(true);
+      chime();
     }
     check();
     document.addEventListener('visibilitychange', check);
@@ -158,8 +162,8 @@ function TaskList({ storageKey, visitor, owner }) {
         </section>
       )}
       {inbox.alert && !open && <aside className="mvt-notice">
-        <div role="status"><strong>Task from someone else</strong>
-          <p>{inbox.alert.body}</p><Deadline task={inbox.alert} />
+        <div role="status"><strong>{inbox.alert.reminded_at ? 'Reminder' : 'New task'}{alert.name && ' from ' + alert.name}</strong>
+          <p>{alert.text}</p><Deadline task={inbox.alert} />
         </div>
         <footer>
           <button className="mvt-accent" onClick={show}>View task</button>

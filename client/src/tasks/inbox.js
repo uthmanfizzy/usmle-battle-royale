@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import { getToken, subscribeToken } from '../auth';
+import { askForAlerts, chime } from './alerts.mjs';
 import { SERVER_URL } from '../serverUrl';
 
 const api = SERVER_URL + '/api/task-inbox';
@@ -34,7 +35,7 @@ export async function toggleDevice(publicKey, owner, enabled, token) {
     localStorage.removeItem(deviceKey);
     return;
   }
-  if (await Notification.requestPermission() !== 'granted') throw new Error('Allow notifications in browser settings first.');
+  await askForAlerts(Notification);
   const registration = await navigator.serviceWorker.register('/task-alerts.js', { scope });
   const worker = registration.installing || registration.waiting;
   if (!registration.active && worker) await new Promise((resolve, reject) => {
@@ -57,6 +58,7 @@ export function useInbox(owner) {
   const [alert, setAlert] = useState(null);
   const [error, setError] = useState('');
   const [device, setDevice] = useState(false);
+  const pushActive = useRef(false);
   const [token, setToken] = useState(() => owner && getToken());
   useEffect(() => {
     if (!owner) return;
@@ -87,6 +89,10 @@ export function useInbox(owner) {
         const fresh = pending.find(item => item.id === announced) ||
           pending.find(item => previous[item.id] !== item.reminded_at);
         announced = null;
+        // Subscribed devices use the system sound. Otherwise chime once,
+        // even when a socket event and a refresh both see the same task.
+        if (fresh && previous[fresh.id] !== fresh.reminded_at &&
+            (!pushActive.current || window.Notification?.permission !== 'granted')) chime();
         previous = Object.fromEntries(data.items.map(item => [item.id, item.reminded_at]));
         try { localStorage.setItem(seenKey, JSON.stringify(previous)); } catch {}
         setInbox(data);
@@ -105,7 +111,7 @@ export function useInbox(owner) {
     const timer = setInterval(() => { refresh(); }, 30000);
     if (localStorage.getItem(deviceKey) === owner && 'serviceWorker' in navigator)
       navigator.serviceWorker.getRegistration(scope).then(reg => reg?.pushManager.getSubscription())
-        .then(sub => { if (live) setDevice(!!sub); }).catch(() => {});
+        .then(sub => { if (live) { pushActive.current = !!sub; setDevice(!!sub); } }).catch(() => {});
     return () => {
       live = false;
       socket.disconnect();
@@ -122,6 +128,7 @@ export function useInbox(owner) {
   return { ...inbox, alert, dismiss: () => setAlert(null), error, update, device,
     toggle: async () => {
       await toggleDevice(inbox.publicKey, owner, !device, token);
+      pushActive.current = !device;
       setDevice(!device);
     } };
 }
