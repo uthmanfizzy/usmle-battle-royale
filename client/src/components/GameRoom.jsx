@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useState, useEffect, useRef } from 'react';
 import PowerupBar from './PowerupBar';
 import ExplanationText from './ExplanationText';
@@ -331,6 +332,7 @@ function RoundResult({ answerResult, roundResults, isAlive, question }) {
       <div className="rr-explanation">
         <strong>Correct answer: {roundResults.correctAnswer}{correctText ? `. ${correctText}` : ''}</strong>
         <ExplanationText text={roundResults.explanation} />
+        <QuestionNotes id={question?.id} />
       </div>
 
       {roundResults.why_others_wrong && (

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './AdminApp.css';
 import PlayPageAdmin from './admin/PlayPageAdmin';
@@ -1227,6 +1228,7 @@ function QuestionModal({ question, defaultSubject = 'cardiology', onSave, onClos
           <button className="ap-modal-x" onClick={onClose}>✕</button>
         </div>
         <form onSubmit={handleSubmit} className="ap-qform">
+          {isEdit && <QuestionNotes id={question.id} />}
 
           {/* Question Type Toggle */}
           <div className="ap-field">

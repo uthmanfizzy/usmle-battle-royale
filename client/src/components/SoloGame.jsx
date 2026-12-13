@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useStudyActivity } from '../studyPresence';
 import { noteAnswered } from '../liveQuestions';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
@@ -3184,6 +3185,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                     );
                   })}
                 </ul>
+                <QuestionNotes bank={retireEndpoint} id={pq.id} />
                 {pq.explanation && (
                   <div className="jm-peek-expl">
                     <ExplanationText text={pq.explanation} />
@@ -4108,6 +4110,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   ) : null}
                 />
               )}
+              {!hideExplanations && <QuestionNotes bank={retireEndpoint} id={q.id} />}
               {!hideExplanations && canHighlight && (
                 <ExplanationHighlightToolbar
                   containerRef={explContainerRef}

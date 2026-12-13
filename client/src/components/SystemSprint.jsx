@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { sendSeen } from './sendSprintSeen';
 export { sendSeen };
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -758,6 +759,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                     <span>Answer: <strong>{reveal.options[reveal.correctIndex]}</strong></span>
                   </p>
                   <p className="ssp-explain-text">{reveal.explanation}</p>
+                  <QuestionNotes bank="system_sprint" id={question?.id} readOnly />
                   {reveal.hyPoints?.length > 0 && (
                     <ul className="ssp-hy">{reveal.hyPoints.map((h, k) => <li key={k}><b>HY</b> {h}</li>)}</ul>
                   )}
@@ -883,6 +885,7 @@ function ReviewItem({ h, myId, open, onToggle }) {
           {peek != null && h.why?.[peek]
             ? <p className="ssp-rv-why"><b>Why not {options[peek]}?</b> {h.why[peek]}</p>
             : <p className="ssp-rv-why ok"><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
+          <QuestionNotes bank="system_sprint" id={h.id} />
           {h.hyPoints?.length > 0 && <ul className="ssp-hy">{h.hyPoints.map((p, k) => <li key={k}><b>HY</b> {p}</li>)}</ul>}
         </div>
       )}

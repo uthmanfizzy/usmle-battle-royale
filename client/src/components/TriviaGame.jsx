@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useState, useEffect, useRef } from 'react';
 import TriviaBoard from './TriviaBoard';
 import ExplanationText from './ExplanationText';
@@ -255,6 +256,7 @@ export default function TriviaGame({
                       <ExplanationText text={triviaResult.explanation} />
                     </div>
                   )}
+                  <QuestionNotes id={question?.id} />
                   <p className="trf-next">Next player's turn…</p>
                 </div>
               )}

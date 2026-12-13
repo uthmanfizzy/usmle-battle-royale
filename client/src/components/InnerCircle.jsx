@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sfx } from '../minigameSfx';
@@ -676,6 +677,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
               {again?.error && <p className="ic-warn">{again.error}</p>}
             </div>
           )}
+          <QuestionNotes bank={rating.mode} id={q.id} />
           <RatingBar q={q} rating={rating} onNext={onNext} />
           <button type="button" className="ic-start ic-next" onClick={onNext} autoFocus>
             {idx + 1 >= total ? 'See my results' : 'Next question'} <kbd>Enter</kbd>

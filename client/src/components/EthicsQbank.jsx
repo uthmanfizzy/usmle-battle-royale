@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sfx } from '../minigameSfx';
 import { useFaRatings, useMyFaRatings, FA_RATING_FILTERS } from './FARatings';
@@ -126,7 +127,7 @@ function Setup({ bank, topics, last, ratings, signedIn, ratingProblem, onStart, 
 }
 
 // ── One question ────────────────────────────────────────────────────────────
-function Question({ q, idx, total, topic, rating, onRate, signedIn, ratingProblem, onDone, results }) {
+function Question({ ratingMode, q, idx, total, topic, rating, onRate, signedIn, ratingProblem, onDone, results }) {
   const opts = useMemo(() => shuffle(q.opts.map((o, i) => ({ ...o, ok: i === 0 }))), [q]);
   const [pick, setPick] = useState(null);
   const [done, setDone] = useState(false);
@@ -234,6 +235,7 @@ function Question({ q, idx, total, topic, rating, onRate, signedIn, ratingProble
             <span>Remember</span>
             <p>{q.remember}</p>
           </div>
+          <QuestionNotes bank={ratingMode} id={q.id} />
           <RateBar id={q.id} current={rating} onRate={onRate} signedIn={signedIn} problem={ratingProblem} />
           <button type="button" className="eq-go eq-next" onClick={next}>{idx + 1 >= total ? 'Finish block →' : 'Next question →'}</button>
         </section>
@@ -321,7 +323,7 @@ export default function EthicsQbank({ bank, topics, ratingMode, storeKey, title,
     <div className="eq">
       {phase === 'setup' && <Setup bank={bank} topics={topics} last={last} ratings={ratings} signedIn={run.signedIn} ratingProblem={mine.problem} onStart={start} title={title} />}
       {phase === 'run' && list[idx] && (
-        <Question key={list[idx].id + idx} q={list[idx]} idx={idx} total={list.length} topic={topicOf(list[idx].topic)} results={results}
+        <Question ratingMode={ratingMode} key={list[idx].id + idx} q={list[idx]} idx={idx} total={list.length} topic={topicOf(list[idx].topic)} results={results}
           rating={ratings[list[idx].id]} onRate={run.rate} signedIn={run.signedIn} ratingProblem={run.problem} onDone={done} />
       )}
       {phase === 'done' && <Summary results={results} topics={topics} ratings={ratings} onReview={(qs) => start(shuffle(qs))} onNew={() => setPhase('setup')} />}

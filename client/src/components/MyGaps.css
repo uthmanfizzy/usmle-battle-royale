@@ -46,19 +46,6 @@
 }
 .mg-focus { margin-bottom: 14px; }
 
-.mg-areas { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.mg-area {
-  width: 100%; display: grid; grid-template-columns: minmax(120px, 1.1fr) 1.4fr auto; align-items: center; gap: 4px 12px;
-  padding: 9px 12px; border-radius: 12px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.04);
-  color: #e8ecff; font: inherit; text-align: left; cursor: pointer;
-}
-.mg-area:hover { border-color: rgba(140, 170, 255, 0.35); }
-.mg-area.is-on { border-color: #10a37f; background: rgba(16, 163, 127, 0.14); }
-.mg-area-name { font-weight: 800; font-size: 0.92rem; }
-.mg-area-bar { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-.mg-area-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f59e0b, #ef4444); }
-.mg-area-n { font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd27a; }
-.mg-area-topics { grid-column: 1 / -1; font-size: 0.78rem; color: #8f98c0; line-height: 1.4; }
 
 .mg-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .mg-go, .mg-copy {
@@ -80,10 +67,6 @@
 }
 .mg-reset { margin-top: 6px; padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(140, 170, 255, 0.3); background: transparent; color: #b8c0e0; cursor: pointer; font: inherit; font-size: 0.8rem; }
 
-@media (max-width: 560px) {
-  .mg-area { grid-template-columns: 1fr auto; }
-  .mg-area-bar { grid-column: 1 / -1; grid-row: 2; }
-}
 
 /* ── Ask ChatGPT from your phone (GptConnect) ── */
 .gc { margin-top: 18px; }
@@ -101,3 +84,18 @@
 .gc-steps ol { margin: 10px 0 0; padding-left: 20px; color: #dfe5ff; font-size: 0.88rem; line-height: 1.55; }
 .gc-steps li { margin-bottom: 8px; }
 .gc-steps a { color: #7ee2c4; }
+
+.mg-filters label { flex:1 1 240px; min-width:0; }
+.mg-filters select { width:100%; }
+.mg-ratings { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+.mg-chip { border-radius:10px; padding:11px; }
+.mg-chip em { margin-left:auto; }
+.mg-chip:disabled { opacity:.52; cursor:default; }
+.mg-tools { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:14px; font-size:.85rem; }
+.mg-tools button { background:none; border:0; color:#afc4ff; cursor:pointer; font:inherit; padding:4px; }
+.mg-tools strong { margin-left:auto; color:#8fead6; }
+.mg-list { max-height:280px; overflow:auto; padding:0 8px 0 28px; line-height:1.5; }
+.mg-list li { margin-bottom:12px; font-size:.9rem; overflow-wrap:anywhere; }
+.mg-list small { color:#acb8d8; }
+.mg-list strong { color:#8fead6; }
+.mg-card .mg-focus { margin-top:14px; }

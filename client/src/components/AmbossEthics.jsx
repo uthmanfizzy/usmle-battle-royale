@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHAPTERS, PRINCIPLES, SCENARIOS } from '../ethics/ethicsData';
 import { sfx } from '../minigameSfx';
@@ -185,6 +186,7 @@ function Encounter({ sc, idx, total, onDone, trust, rating, onRate, signedIn, pr
               </div>
             )}
             {!ok && <p className="ae-rule-yours"><b>Your pick:</b> {opts[pick].t} <span>✗ {opts[pick].why}</span></p>}
+            <QuestionNotes bank={MODE} id={sc.id} />
             <RateBar id={sc.id} current={rating} onRate={onRate} signedIn={signedIn} problem={problem} />
             <button type="button" className="ae-go" onClick={() => onDone(ok)}>{idx + 1 >= total ? 'Finish review →' : 'Next patient →'}</button>
           </aside>
