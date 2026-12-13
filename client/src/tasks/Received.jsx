@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { taskSender } from './alerts.mjs';
 import { INTERVALS } from './store.mjs';
 
 export function Deadline({ task }) {
@@ -28,11 +29,12 @@ export default function Received({ inbox }) {
   });
   const change = (task, data) => run(() => inbox.update('/' + task.id, data));
   function row(task) {
+    const { name, text } = taskSender(task);
     return <li key={task.id}>
       <label>
         <input type="checkbox" checked={task.done} disabled={busy}
           onChange={() => change(task, { done: !task.done })} />
-        <span>{task.body}<Deadline task={task} /></span>
+        <span>{name && <small className="mvt-due">From {name}</small>}{text}<Deadline task={task} /></span>
       </label>
       <button disabled={busy} aria-label={'Delete ' + task.body} onClick={() => change(task, { remove: true })}>×</button>
       {!task.done && <label className="mvt-repeat">Remind me
@@ -60,7 +62,10 @@ export default function Received({ inbox }) {
       <button disabled={busy} onClick={() => { if (confirm('Replace the link? The old link will stop working.')) link(); }}>Replace link</button>
     </div>}
     {inbox.token && ('PushManager' in window && 'Notification' in window && 'serviceWorker' in navigator ?
-      <button disabled={busy} onClick={() => run(inbox.toggle)}>{inbox.device ? 'Disable device alerts' : 'Enable device alerts'}</button>
+      <button disabled={busy} onClick={() => run(async () => {
+        await inbox.toggle();
+        setMessage(inbox.device ? 'Device alerts disabled.' : 'Device alerts enabled. Sound follows your device settings.');
+      })}>{inbox.device ? 'Disable device alerts' : 'Enable device alerts'}</button>
       : <small>Keep Medvale open for alerts on this browser.</small>)}
     {message && <p role="status">{message}</p>}
     <ul>{inbox.items.filter(t => !t.done).map(row)}</ul>
