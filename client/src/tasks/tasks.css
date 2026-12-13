@@ -149,3 +149,6 @@ dialog.mvt-send:not([open]) { display: none; }
 dialog.mvt-send::backdrop { background: #050a1577; }
 dialog.mvt-send h1 { overflow-wrap: anywhere; }
 dialog.mvt-send .mvt-close { float: right; width: auto; padding: 5px 10px; margin: 0; background: #243447; color: white; }
+
+.mvt-trash li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: #adbbcf; }
+.mvt-trash .mvt-due { margin: 2px 0 0; }

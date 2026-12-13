@@ -8,10 +8,12 @@ export function readTasks(key) {
     const saved = JSON.parse(localStorage.getItem(key));
     if (Array.isArray(saved?.items) && valid(saved.minutes)) {
       const items = saved.items.filter(t => typeof t?.id === 'string' && typeof t.text === 'string' && t.text.trim());
-      return schedule({ ...saved, items });
+      const trash = purgeTrash(Array.isArray(saved.trash) ? saved.trash.filter(t =>
+        typeof t?.id === 'string' && typeof t.text === 'string' && Number.isFinite(t.deletedAt)) : []);
+      return schedule({ ...saved, items, trash });
     }
   } catch { /* Storage may be unavailable in private browsing. */ }
-  return { items: [], minutes: 30, next: 0 };
+  return { items: [], trash: [], minutes: 30, next: 0 };
 }
 
 // Legacy lists shared one timer. Preserve its outstanding snooze on upgrade.
@@ -48,4 +50,26 @@ export function snooze(list, due, now = Date.now()) {
   const ids = new Set(due.map(t => t.id));
   return schedule({ ...list, items: list.items.map(t => ids.has(t.id) && !t.done
     ? { ...t, next: now + 10 * MINUTE, once: t.minutes === 0 } : t) }, now);
+}
+
+// Deleted tasks wait a day in the bin, then go for good.
+export const TRASH_MS = 24 * 60 * MINUTE;
+export function purgeTrash(trash = [], now = Date.now()) {
+  return trash.filter(t => now - t.deletedAt < TRASH_MS);
+}
+
+export function trashTask(list, id, now = Date.now()) {
+  const task = list.items.find(t => t.id === id);
+  if (!task) return list;
+  return { ...list, items: list.items.filter(t => t.id !== id),
+    trash: [{ ...task, deletedAt: now }, ...purgeTrash(list.trash, now)] };
+}
+
+// Restored reminders restart from now rather than firing at once for the missed time.
+export function restoreTask(list, id, now = Date.now()) {
+  const task = (list.trash || []).find(t => t.id === id);
+  if (!task) return list;
+  const { deletedAt, ...rest } = task;
+  return schedule({ ...list, trash: purgeTrash(list.trash.filter(t => t.id !== id), now),
+    items: [...list.items, { ...rest, next: 0 }] }, now);
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getIdentity, subscribeIdentity } from '../auth';
-import { INTERVALS, readTasks, schedule, takeDue, snooze } from './store.mjs';
+import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, trashTask, restoreTask } from './store.mjs';
 import { chime, listenForAudio, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
@@ -39,6 +39,7 @@ function TaskList({ storageKey, visitor, owner }) {
   const trigger = useRef(null);
   const pending = list.items.filter(t => !t.done);
   const completed = list.items.filter(t => t.done);
+  const trash = list.trash || [];
 
   function save(next) {
     const value = schedule(next);
@@ -92,6 +93,15 @@ function TaskList({ storageKey, visitor, owner }) {
     return () => clearTimeout(timer);
   }, [notice]);
 
+  // Empty the bin as each deleted task reaches a day old.
+  useEffect(() => {
+    if (!trash.length) return;
+    const oldest = Math.min(...trash.map(t => t.deletedAt));
+    const timer = setTimeout(() => save({ ...list, trash: purgeTrash(list.trash) }),
+      Math.max(0, oldest + TRASH_MS - Date.now()) + 1000);
+    return () => clearTimeout(timer);
+  }, [list]);
+
   function show() {
     setNotice(false);
     inbox.dismiss();
@@ -129,8 +139,9 @@ function TaskList({ storageKey, visitor, owner }) {
         <button onClick={() => { setEditing(task.id); setText(task.text); input.current.focus(); }}
           aria-label={'Edit ' + task.text}>Edit</button>
         <button aria-label={'Delete ' + task.text} onClick={() => {
+          if (!confirm('Are you sure you want to delete "' + task.text + '"? It stays in Deleted for a day.')) return;
           if (editing === task.id) resetForm();
-          save({ ...list, items: list.items.filter(t => t.id !== task.id) });
+          save(trashTask(list, task.id));
         }}>×</button>
         {!task.done && <Reminder title={task.text} minutes={task.minutes} next={task.next} defaultMinutes={list.minutes}
           onSave={(minutes, at) => save({ ...list, items: list.items.map(t => t.id === task.id
@@ -167,6 +178,13 @@ function TaskList({ storageKey, visitor, owner }) {
           <div className="mvt-items">
             {pending.length ? <ul>{pending.map(row)}</ul> : <p>No outstanding tasks</p>}
             {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
+            {!!trash.length && <details className="mvt-trash"><summary>Deleted ({trash.length})</summary>
+              <small>Deleted tasks are removed for good after a day.</small>
+              <ul>{trash.map(task => <li key={task.id}>
+                <span>{task.text}<small className="mvt-due">{leftLabel(task.deletedAt + TRASH_MS - Date.now())}</small></span>
+                <button onClick={() => save(restoreTask(list, task.id))}>Restore</button>
+              </li>)}</ul>
+            </details>}
           </div>
           <label className="mvt-timing">Personal default
             <select value={list.minutes} onChange={e => save(schedule({ ...list, minutes: Number(e.target.value) }, Date.now(), true))}>
@@ -202,4 +220,9 @@ function TaskList({ storageKey, visitor, owner }) {
       {unsaved && <div className="mvt-warning" role="alert">Tasks could not be saved. Changes will be lost on reload.</div>}
     </div>
   );
+}
+
+function leftLabel(ms) {
+  const hours = Math.floor(ms / 3600000);
+  return 'Deletes in ' + (hours >= 1 ? hours + 'h' : Math.max(1, Math.ceil(ms / 60000)) + 'm');
 }

@@ -3,7 +3,7 @@ import { getToken, getCachedUser } from '../auth';
 import { SERVER_URL } from '../serverUrl';
 import { ANSWERED_EVENT, QUESTION_LENGTHS } from '../liveQuestions';
 import {
-  useStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession,
+  useStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession, restartStudySession,
 } from '../studyTracker';
 import './StudyTrackerBox.css';
 
@@ -206,17 +206,19 @@ export default function StudyTrackerBox() {
   useEffect(() => {
     setMine(m => {
       if (!serverMe) return null;
-      if (!m || serverMe.count >= m.count || m.count - serverMe.count > 10) return { count: serverMe.count, kinds: { ...serverMe.kinds } };
+      const fresh = { count: serverMe.count, kinds: { ...serverMe.kinds }, since: session?.startedAt };
+      // A restart moves startedAt: take the server's zeroed count at once.
+      if (!m || m.since !== session?.startedAt || serverMe.count >= m.count || m.count - serverMe.count > 10) return fresh;
       return m;
     });
-  }, [serverMe?.count, session?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [serverMe?.count, session?.id, session?.startedAt]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!started) return undefined;
     const on = (e) => setMine(m => {
       if (!m) return m;
       const n = (typeof e.detail === 'object' ? e.detail?.n : e.detail) || 1;
       const kind = typeof e.detail === 'object' ? e.detail?.kind : null;
-      return { count: m.count + n, kinds: QUESTION_LENGTHS.includes(kind) ? { ...m.kinds, [kind]: (m.kinds[kind] || 0) + n } : m.kinds };
+      return { ...m, count: m.count + n, kinds: QUESTION_LENGTHS.includes(kind) ? { ...m.kinds, [kind]: (m.kinds[kind] || 0) + n } : m.kinds };
     });
     window.addEventListener(ANSWERED_EVENT, on);
     return () => window.removeEventListener(ANSWERED_EVENT, on);
@@ -376,6 +378,10 @@ export default function StudyTrackerBox() {
             <button key={i.id} type="button" className="stb-off" disabled={busy} onClick={() => act(() => cancelStudyRequest(i.id))}
               title={`Withdraw the request to ${i.username}`}>Cancel {i.username}</button>
           ))}
+          {started && (
+            <button type="button" className="stb-off" disabled={busy} title="Reset everyone's count to 0 and start again from now"
+              onClick={() => { if (confirm('Restart the counter? Everyone in this session goes back to 0.')) act(restartStudySession); }}>↻ Restart</button>
+          )}
           {started && <button type="button" className="stb-off" disabled={busy} onClick={() => act(leaveStudySession)}>Leave</button>}
         </div>
       )}

@@ -60,6 +60,8 @@ export const sendStudyRequest = (userId) => post('/api/study/invite', { userId }
 export const answerStudyRequest = (sessionId, accept) => post('/api/study/respond', { sessionId, accept });
 export const cancelStudyRequest = (userId) => post('/api/study/cancel', { userId });
 export const leaveStudySession = () => post('/api/study/leave');
+/** Reset everyone's count in the running session to 0, starting now. */
+export const restartStudySession = () => post('/api/study/restart');
 
 function start() {
   if (timer) return;
