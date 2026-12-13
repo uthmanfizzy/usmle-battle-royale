@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { authFetch } from '../auth';
 import { RATINGS, previewInterval, describeInterval, sanitizeCardHtml } from './anki/ankiCore';
+import { OPEN_FLASHCARDS } from './QuickMenu';
 import './FlashcardBox.css';
 
 /**
@@ -77,6 +78,12 @@ export default function FlashcardBox() {
   const [rv, setRv] = useState({ loading: false, queue: [], done: 0, flipped: false, error: null, started: false });
 
   useEffect(() => { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* private mode */ } }, [open]);
+  // Opened from the menu circle (QuickMenu), which replaced the 🃏 button.
+  useEffect(() => {
+    const show = () => { setOpen(true); setMini(false); };
+    window.addEventListener(OPEN_FLASHCARDS, show);
+    return () => window.removeEventListener(OPEN_FLASHCARDS, show);
+  }, []);
 
   // Remember what was highlighted on the page (not inside the box), so it
   // can be dropped into a side after the click moves focus to the box.
@@ -260,16 +267,7 @@ export default function FlashcardBox() {
   const count = mine.deck?.card_count || 0;
   const due = mine.deck?.stats?.due || 0;
 
-  if (!open) {
-    return (
-      <button ref={boxRef} type="button" className={`fcb-fab${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`} style={style}
-        onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
-        aria-label="Open flashcards" title="Flashcards: make or review a card (drag to move)">
-        <span aria-hidden="true">🃏</span>
-      </button>
-    );
-  }
+  if (!open) return null;
 
   const card = rv.queue[0];
   const missingSetup = /migration/i.test(mine.error || '');

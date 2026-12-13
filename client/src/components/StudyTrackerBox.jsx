@@ -5,6 +5,7 @@ import { ANSWERED_EVENT, QUESTION_LENGTHS } from '../liveQuestions';
 import {
   useStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession, restartStudySession,
 } from '../studyTracker';
+import { OPEN_STUDY_TRACKER } from './QuickMenu';
 import './StudyTrackerBox.css';
 
 const PRESENCE_MS = 15000;
@@ -118,6 +119,7 @@ export default function StudyTrackerBox() {
   const st = useStudyTracker();
   const me = getCachedUser();
   const [mini, setMini] = useState(false);
+  const [shown, setShown] = useState(false);   // opened from the menu circle with no session
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [presence, setPresence] = useState({});
@@ -127,6 +129,12 @@ export default function StudyTrackerBox() {
   const [pos, setPos] = useState(loadPos);
   const [dragging, setDragging] = useState(false);
   const drag = useRef(null);
+
+  useEffect(() => {
+    const show = () => { setShown(true); setMini(false); };
+    window.addEventListener(OPEN_STUDY_TRACKER, show);
+    return () => window.removeEventListener(OPEN_STUDY_TRACKER, show);
+  }, []);
 
   const session = st.session;
   const started = Boolean(session?.startedAt);
@@ -224,7 +232,7 @@ export default function StudyTrackerBox() {
     return () => window.removeEventListener(ANSWERED_EVENT, on);
   }, [started]);
 
-  if (!getToken() || !st.loaded || (!session && !st.incoming.length)) return null;
+  if (!getToken() || !st.loaded || (!session && !st.incoming.length && !shown)) return null;
 
   const act = async (fn) => { setBusy(true); await fn(); setBusy(false); };
   const rows = (session?.members || [])
@@ -265,6 +273,9 @@ export default function StudyTrackerBox() {
               title={look === 'classic' ? 'Switch to the leaderboard look' : 'Switch to the classic look'}>◐</button>
           )}
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
+          {!session && (
+            <button type="button" onClick={() => { setShown(false); setPicking(false); }} aria-label="Close the study tracker" title="Close">✕</button>
+          )}
           {session && (
             <button type="button" disabled={busy} onClick={() => act(leaveStudySession)}
               aria-label={started ? 'Leave the study session' : 'Cancel the request'} title={started ? 'Leave' : 'Cancel request'}>✕</button>
@@ -371,10 +382,14 @@ export default function StudyTrackerBox() {
         </>
       )}
 
-      {session && !mini && (
+      {!session && shown && !st.incoming.length && (
+        <p className="stb-note">Not studying with anyone yet. Invite a friend: counting starts when they accept.</p>
+      )}
+
+      {(session || shown) && !mini && (
         <div className="stb-actions">
           <button type="button" className="stb-invite" onClick={() => setPicking(v => !v)}>＋ Invite</button>
-          {(session.invites || []).filter(i => i.from === myId).map(i => (
+          {(session?.invites || []).filter(i => i.from === myId).map(i => (
             <button key={i.id} type="button" className="stb-off" disabled={busy} onClick={() => act(() => cancelStudyRequest(i.id))}
               title={`Withdraw the request to ${i.username}`}>Cancel {i.username}</button>
           ))}
@@ -385,7 +400,7 @@ export default function StudyTrackerBox() {
           {started && <button type="button" className="stb-off" disabled={busy} onClick={() => act(leaveStudySession)}>Leave</button>}
         </div>
       )}
-      {picking && session && <InvitePicker me={me} session={session} onClose={() => setPicking(false)} />}
+      {picking && (session || shown) && <InvitePicker me={me} session={session} onClose={() => setPicking(false)} />}
       {st.error && !mini && <p className="stb-err">{st.error}</p>}
     </aside>
   );
