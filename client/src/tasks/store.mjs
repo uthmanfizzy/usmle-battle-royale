@@ -3,6 +3,21 @@ export const MINUTE = 60000;
 export const MAX_MINUTES = 525600;
 const valid = n => Number.isInteger(n) && n >= 0 && n <= MAX_MINUTES;
 
+// Personal schedules use milliseconds, received tasks use ISO timestamps.
+// Sort a display copy only, preserving storage order for equal reminder times.
+export function groupPending(tasks) {
+  const scheduled = [];
+  const off = [];
+  for (const task of tasks) {
+    if (task.done) continue;
+    const at = task.next ?? Date.parse(task.next_at);
+    if (Number.isFinite(at) && at > 0) scheduled.push({ task, at });
+    else off.push(task);
+  }
+  scheduled.sort((a, b) => a.at - b.at);
+  return { scheduled: scheduled.map(entry => entry.task), off };
+}
+
 export function readTasks(key) {
   try {
     const saved = JSON.parse(localStorage.getItem(key));

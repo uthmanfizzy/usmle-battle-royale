@@ -5,7 +5,7 @@ import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, 
 import { chime, listenForAudio, systemNotify, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
-import Reminder, { intervalLabel } from './Reminder';
+import Reminder, { intervalLabel, PendingTasks } from './Reminder';
 import SendTask from './SendTask';
 import { useOverlayPrefs, OPEN_TASKS, DOCK_TASKS, getTasksDock } from '../overlayPrefs';
 import './tasks.css';
@@ -243,7 +243,7 @@ function TaskList({ storageKey, visitor, owner }) {
             {editing && <button type="button" onClick={resetForm}>Cancel</button>}
           </form>
           <div className="mvt-items">
-            {pending.length ? <ul>{pending.map(row)}</ul> : <p>No outstanding tasks</p>}
+            <PendingTasks tasks={pending} row={row} empty={<p>No outstanding tasks</p>} />
             {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
             {!!trash.length && <details className="mvt-trash"><summary>Deleted ({trash.length})</summary>
               <small>Deleted tasks are removed for good after a day.</small>

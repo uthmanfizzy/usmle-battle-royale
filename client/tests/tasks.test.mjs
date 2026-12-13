@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MINUTE, readTasks, schedule } from '../src/tasks/store.mjs';
+import { groupPending, MINUTE, readTasks, schedule } from '../src/tasks/store.mjs';
 
 const active = { items: [{ id: 'a', text: 'Call home', done: false }], minutes: 30 };
 
@@ -63,4 +63,26 @@ test('missed repeats produce one notification, a one-off expires and inactive ta
   assert.equal(list.next, 100 + 180 * MINUTE);
   assert.equal(list.items[1].next, 0);
   assert.equal(takeDue(list, now).due.length, 0);
+});
+
+test('pending reminders use actual next time, keep ties stable and separate disabled tasks', () => {
+  const tasks = [
+    { id: 'off', next: 0 },
+    { id: 'long', minutes: 5, next: 8000 },
+    { id: 'once', minutes: 0, next: 4000 },
+    { id: 'repeat', minutes: 60, next: 4000 },
+    { id: 'done', done: true, next: 1000 },
+  ];
+  const before = structuredClone(tasks);
+  assert.deepEqual(groupPending(tasks), {
+    scheduled: [tasks[2], tasks[3], tasks[1]], off: [tasks[0]],
+  });
+  assert.deepEqual(tasks, before);
+});
+
+test('received reminders sort across time zones and leave unscheduled requests last', () => {
+  const off = { next_at: null };
+  const early = { next_at: '2026-12-14T01:00:00+03:00' };
+  const late = { next_at: '2026-12-13T23:00:00Z' };
+  assert.deepEqual(groupPending([late, off, early]), { scheduled: [early, late], off: [off] });
 });
