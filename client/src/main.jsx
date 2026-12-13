@@ -25,6 +25,8 @@ import './styles/moonlitTheme.css';
 
 const App               = lazy(() => import('./App'));
 const LandingPage       = lazy(() => import('./components/LandingPage'));
+const SendTask = lazy(() => import('./tasks/SendTask'));
+const taskLink = window.location.hash.match(/^#send-task=(.*)$/);
 const EverydayTasks     = lazy(() => import('./tasks/EverydayTasks'));
 const AccountTools      = lazy(() => import('./components/AccountTools'));
 const AdminApp          = lazy(() => import('./components/AdminApp'));
@@ -213,6 +215,7 @@ function SignedInTools() {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <GlobalErrorBoundary>
+      {taskLink ? <Suspense fallback={<PageSpinner />}><SendTask token={taskLink[1]} /></Suspense> :
       <GameSettingsProvider>
         <ThemeProvider>
           <BrowserRouter>
@@ -337,7 +340,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             </Suspense>
           </BrowserRouter>
         </ThemeProvider>
-      </GameSettingsProvider>
+      </GameSettingsProvider>}
     </GlobalErrorBoundary>
   </React.StrictMode>
 );

@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getIdentity, subscribeIdentity } from '../auth';
 import { INTERVALS, MINUTE, readTasks, schedule } from './store.mjs';
+import { useInbox } from './inbox';
+import Received, { Deadline } from './Received';
 import './tasks.css';
 
 export default function EverydayTasks() {
   const owner = useSyncExternalStore(subscribeIdentity, getIdentity);
   if (!owner) return null;
-  return <TaskList key={owner} storageKey={'mv_tasks_v1:' + owner} visitor={owner === 'visitor'} />;
+  return <TaskList key={owner} owner={owner} storageKey={'mv_tasks_v1:' + owner} visitor={owner === 'visitor'} />;
 }
 
-function TaskList({ storageKey, visitor }) {
+function TaskList({ storageKey, visitor, owner }) {
+  const account = owner.startsWith('account:') ? owner : null;
+  const inbox = useInbox(account);
   const [list, setList] = useState(() => readTasks(storageKey));
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(location.hash === '#everyday-tasks');
+  const count = inbox.items.filter(t => !t.done).length + list.items.filter(t => !t.done).length;
   const [notice, setNotice] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
   const [text, setText] = useState('');
@@ -73,10 +78,12 @@ function TaskList({ storageKey, visitor }) {
 
   function show() {
     setNotice(false);
+    inbox.dismiss();
     setOpen(true);
   }
   function close() {
     if (list.next && list.next <= Date.now()) save(schedule(list, Date.now(), true));
+    inbox.dismiss();
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }
@@ -119,17 +126,19 @@ function TaskList({ storageKey, visitor }) {
       e.stopPropagation();
       if (e.key === 'Escape' && open) close();
     }} onKeyUp={e => e.stopPropagation()}>
-      <button ref={trigger} className="mvt-trigger" title="Everyday tasks" aria-label={'Tasks, ' + pending.length + ' outstanding'}
+      <button ref={trigger} className="mvt-trigger" title="Everyday tasks" aria-label={'Tasks, ' + count + ' outstanding'}
         aria-expanded={open} onClick={open ? close : show}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m3 6 2 2 4-5m3 3h9M3 14l2 2 4-5m3 3h9M12 20h9" />
         </svg>
         Tasks
-        {!!pending.length && <b>{pending.length}</b>}
+        {!!count && <b>{count}</b>}
       </button>
       {open && (
         <section className="mvt-panel" aria-label="Everyday tasks">
           <header><strong>Everyday tasks</strong><button aria-label="Close tasks" onClick={close}>×</button></header>
+          {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks by link.</small>}
+          <strong>Personal tasks</strong>
           <form onSubmit={submit}>
             <input ref={input} autoFocus value={text} maxLength={160} placeholder="What do you need to do?"
               aria-label="Task description" onChange={e => setText(e.target.value)} />
@@ -145,10 +154,19 @@ function TaskList({ storageKey, visitor }) {
               {INTERVALS.map(m => <option key={m} value={m}>{m ? 'Every ' + m + ' min' : 'Off'}</option>)}
             </select>
           </label>
-          <small>{visitor ? 'Shared visitor list on this browser. Sign in for a separate list.' : 'Saved in this browser only.'} Reminders appear while Medvale is open, even during games.</small>
+          <small>{visitor ? 'Shared visitor list on this browser. Sign in for a separate list.' : 'Personal tasks stay on this browser.'} Reminders appear while Medvale is open, even during games.</small>
         </section>
       )}
-      {notice && pending.length > 0 && (
+      {inbox.alert && !open && <aside className="mvt-notice">
+        <div role="status"><strong>Task from someone else</strong>
+          <p>{inbox.alert.body}</p><Deadline task={inbox.alert} />
+        </div>
+        <footer>
+          <button className="mvt-accent" onClick={show}>View task</button>
+          <button aria-label="Dismiss task alert" onClick={inbox.dismiss}>×</button>
+        </footer>
+      </aside>}
+      {!inbox.alert && notice && pending.length > 0 && (
         <aside className="mvt-notice">
           <div role="status">
             <strong>{pending.length} outstanding {pending.length === 1 ? 'task' : 'tasks'}</strong>
