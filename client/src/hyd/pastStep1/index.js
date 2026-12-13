@@ -269,6 +269,12 @@ export const PAPERS = [
     source: 'Undated Step 1 recalls reconstructed with clinical details and selected comments',
     count: 112, load: () => import('./recallSet32.js').then(m => m.RECALL_SET_32),
   },
+  {
+    id: 's1-x33', step: 1, year: 0, month: null, order: 33,
+    title: 'Recall set 33 (Short recalls)',
+    source: 'Step 1 practice questions reconstructed from short undated recall lists, with illustrative examples and selected comments',
+    count: 162, load: () => import('./recallSet33.js').then(m => m.RECALL_SET_33),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
