@@ -26,9 +26,9 @@ export const OPEN_FLASHCARDS = 'mv-open-flashcards';
 export const OPEN_STUDY_TRACKER = 'mv-open-study-tracker';
 
 const POS_KEY = 'mv_quick_menu_pos_v1';
-const SIZE = 54;
+const SIZE = 42;
 const MARGIN = 8;
-const PANEL_W = 340;
+const PANEL_W = 300;
 
 function loadPos() {
   try {

@@ -72,6 +72,14 @@ export default function FriendsDropdown({ user, onClose, onViewAll, inlineChat =
     const box = panelRef.current.getBoundingClientRect();
     const x = (e.clientX || e.currentTarget.getBoundingClientRect().right) - box.left;
     const y = (e.clientY || e.currentTarget.getBoundingClientRect().bottom) - box.top;
+    // In the menu circle's panel (which scrolls), float the menu over the
+    // page at the click, kept inside the window, so nothing clips it.
+    if (inlineChat) {
+      const r = e.currentTarget.getBoundingClientRect();
+      const cx = e.clientX || r.right, cy = e.clientY || r.bottom;
+      setMenu({ friend, fixed: true, x: Math.max(8, Math.min(cx, window.innerWidth - 200)), y: Math.max(8, Math.min(cy, window.innerHeight - 190)) });
+      return;
+    }
     setMenu({ friend, x: Math.min(x, box.width - 190), y });
   };
 
@@ -153,7 +161,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll, inlineChat =
       </ul>
 
       {menu && (
-        <div className="fd-ctx" role="menu" style={{ left: Math.max(8, menu.x), top: menu.y }}>
+        <div className="fd-ctx" role="menu" style={{ position: menu.fixed ? 'fixed' : undefined, zIndex: menu.fixed ? 1700 : undefined, left: Math.max(8, menu.x), top: menu.y }}>
           <div className="fd-ctx-head">{menu.friend.username}</div>
           {inSession.has(menu.friend.id) ? (
             <button type="button" role="menuitem" disabled>📘 Studying together</button>
