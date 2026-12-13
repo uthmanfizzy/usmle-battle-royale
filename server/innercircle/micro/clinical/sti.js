@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "primary-syphilis",
     dx: "Primary syphilis",
+    rapidDx: "Which STI classically causes a single firm painless chancre with nontender lymph nodes?",
+    rapidFinding: "What does the classic initial lesion of syphilis look like and how do the regional nodes feel?",
     page: 1087,
     exp: "p60_0",
     finding: "Firm, clean-based ulcer with painless regional nodes",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "genital-herpes",
     dx: "Genital herpes",
+    rapidDx: "Which recurrent STI causes burning followed by painful clusters of genital blisters?",
+    rapidFinding: "How do typical genital HSV lesions evolve after the initial tingling?",
     page: 1087,
     exp: "p60_0",
     finding: "Grouped painful vesicles becoming shallow erosions",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "chancroid",
     dx: "Chancroid",
+    rapidDx: "Which STI causes painful ragged genital ulcers with a purulent base and tender inguinal nodes?",
+    rapidFinding: "Which ulcer morphology favors Haemophilus ducreyi over a syphilitic chancre?",
     page: 1087,
     exp: "p60_0",
     finding: "Deep tender ulcers with ragged purulent bases",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "lymphogranuloma-venereum",
     dx: "Lymphogranuloma venereum",
+    rapidDx: "Which invasive chlamydial syndrome causes a fleeting painless genital lesion before painful inguinal swelling?",
+    rapidFinding: "What sequence characterizes the classic inguinal presentation of LGV?",
     page: 1087,
     exp: "p60_0",
     finding: "Transient painless erosion followed by tender buboes",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "condylomata-acuminata",
     dx: "Condylomata acuminata",
+    rapidDx: "Which genital lesions are classically linked to low-risk HPV types 6 and 11?",
+    rapidFinding: "What is the typical appearance of external anogenital warts?",
     page: 1065,
     exp: "p38_0",
     finding: "Soft exophytic papules with a papillary surface",

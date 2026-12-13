@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "primary-pulmonary-tuberculosis",
     dx: "Primary pulmonary tuberculosis",
+    rapidDx: "Which form of TB classically causes enlarged hilar nodes soon after a young child's first exposure?",
+    rapidFinding: "Which chest finding is especially characteristic of primary TB in children?",
     page: 1035,
     exp: "p08_1",
     finding: "Prominent hilar lymphadenopathy",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "reactivation-pulmonary-tuberculosis",
     dx: "Reactivation pulmonary tuberculosis",
+    rapidDx: "Which form of pulmonary TB classically causes apical cavities years after the initial infection?",
+    rapidFinding: "Which chest finding is typical of postprimary TB in an immunocompetent adult?",
     page: 1033,
     exp: "p06_0",
     finding: "Upper-lobe cavitation",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "miliary-tuberculosis",
     dx: "Miliary tuberculosis",
+    rapidDx: "Which form of TB results from bloodstream spread and produces the diffuse pattern shown?",
+    rapidFinding: "What distribution of lung lesions gives miliary TB its name?",
     page: 1032,
     exp: "p05_1",
     img: "q_05_2",
@@ -51,6 +57,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "legionella-pneumonia",
     dx: "Legionella pneumonia",
+    rapidDx: "Which atypical pneumonia classically combines confusion, loose stools and low serum sodium?",
+    rapidFinding: "Which combination of gastrointestinal and electrolyte findings suggests Legionella?",
     page: 1040,
     exp: "p13_0",
     finding: "Hyponatremia with watery diarrhea",
@@ -66,6 +74,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "mycoplasma-pneumonia",
     dx: "Mycoplasma pneumonia",
+    rapidDx: "Which pneumonia is linked to a prolonged dry cough and cold-reactive red cell antibodies in students?",
+    rapidFinding: "Which blood complication can accompany Mycoplasma pneumoniae infection?",
     page: 1044,
     exp: "p17_1",
     finding: "Cold agglutinin-mediated hemolysis",

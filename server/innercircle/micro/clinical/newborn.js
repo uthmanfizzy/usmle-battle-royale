@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "congenital-cytomegalovirus-infection",
     dx: "Congenital cytomegalovirus infection",
+    rapidDx: "Which congenital infection fits this brain scan in a newborn with petechiae and microcephaly?",
+    rapidFinding: "Which sensory complication of congenital CMV can develop despite a normal newborn screen?",
     page: 1064,
     exp: "p37_0",
     img: "q_37_1",
@@ -21,6 +23,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "early-onset-group-b-streptococcal-disease",
     dx: "Early-onset group B streptococcal disease",
+    rapidDx: "Which GBS syndrome causes respiratory distress and shock hours after delivery following prolonged membrane rupture?",
+    rapidFinding: "Which presentation is typical of invasive GBS acquired around delivery and manifesting within hours?",
     page: 1030,
     exp: "p03_0",
     finding: "Respiratory distress and sepsis in the first day",
@@ -36,6 +40,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "neonatal-tetanus",
     dx: "Neonatal tetanus",
+    rapidDx: "Which neonatal illness causes loss of suck, jaw stiffness and spasms triggered by touch after a symptom-free interval?",
+    rapidFinding: "Which motor findings distinguish neonatal tetanus from a flaccid paralysis?",
     page: 1030,
     exp: "p03_2",
     finding: "Stimulus-induced rigid spasms with trismus",
@@ -51,6 +57,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "neonatal-varicella",
     dx: "Neonatal varicella",
+    rapidDx: "Which neonatal infection can cause a widespread blistering rash when maternal chickenpox starts two days before delivery?",
+    rapidFinding: "Which skin and lung manifestations suggest severe perinatal VZV infection?",
     page: 1062,
     exp: "p35_2",
     finding: "Generalized vesicles with pneumonitis",
@@ -66,6 +74,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "late-onset-group-b-streptococcal-disease",
     dx: "Late-onset group B streptococcal disease",
+    rapidDx: "Which GBS syndrome explains bacterial meningitis at six weeks despite maternal intrapartum prophylaxis?",
+    rapidFinding: "Which presentation fits invasive GBS beginning after the first week of life?",
     page: 1030,
     exp: "p03_0",
     finding: "Meningitis in a previously well 5-week-old",

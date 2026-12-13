@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "ebv-infectious-mononucleosis",
     dx: "EBV infectious mononucleosis",
+    rapidDx: "Which illness combines exudative pharyngitis, posterior cervical nodes and a diffuse rash after amoxicillin?",
+    rapidFinding: "Which blood and abdominal findings support glandular fever due to EBV?",
     page: 1063,
     exp: "p36_0",
     finding: "Atypical lymphocytosis with splenomegaly",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "toxic-shock-syndrome",
     dx: "Toxic shock syndrome",
+    rapidDx: "Which syndrome combines high fever, diffuse sunburn-like redness, hypotension and multiorgan dysfunction after prolonged tampon use?",
+    rapidFinding: "Which delayed skin change can occur during recovery from staphylococcal toxic shock?",
     page: 1082,
     exp: "p55_0",
     finding: "Delayed peeling of the palms and soles",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "invasive-meningococcal-disease",
     dx: "Invasive meningococcal disease",
+    rapidDx: "Which infection is suggested by fever, meningismus and rapidly expanding purpura in a dormitory resident?",
+    rapidFinding: "Which skin change suggests fulminant meningococcemia in a febrile young adult?",
     page: 1038,
     exp: "p11_0",
     finding: "Rapidly spreading nonblanching purpura",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "disseminated-gonococcal-infection",
     dx: "Disseminated gonococcal infection",
+    rapidDx: "Which sexually acquired infection causes a syndrome of migratory arthralgia, tendon sheath inflammation and scattered pustules?",
+    rapidFinding: "What triad characterizes the arthritis-dermatitis form of disseminated gonorrhea?",
     page: 1037,
     exp: "p10_0",
     finding: "Migrating joint pain, tenosynovitis and sparse pustules",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "herpes-simplex-encephalitis",
     dx: "Herpes simplex encephalitis",
+    rapidDx: "Which cause of acute febrile encephalitis classically targets the temporal lobes and causes behavioral change and seizures?",
+    rapidFinding: "Which imaging finding supports HSV encephalitis in an adult with sudden memory changes and fever?",
     page: 1058,
     exp: "p31_1",
     finding: "Temporal lobe signal abnormalities on MRI",

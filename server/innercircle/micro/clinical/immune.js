@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "pneumocystis-pneumonia",
     dx: "Pneumocystis pneumonia",
+    rapidDx: "Which opportunistic pneumonia causes subacute dry cough, exertional hypoxemia and diffuse infiltrates at a CD4 count of 80?",
+    rapidFinding: "Which chest CT pattern is typical of Pneumocystis infection in advanced HIV?",
     page: 1053,
     exp: "p26_0",
     finding: "Bilateral ground-glass lung opacities",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "disseminated-mycobacterium-avium-complex",
     dx: "Disseminated Mycobacterium avium complex",
+    rapidDx: "Which disseminated opportunistic infection classically causes wasting, anemia and high alkaline phosphatase at CD4 counts below 50?",
+    rapidFinding: "Which blood test pattern supports disseminated MAC in advanced HIV?",
     page: 1036,
     exp: "p09_0",
     finding: "Anemia with a marked alkaline phosphatase elevation",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "esophageal-candidiasis",
     dx: "Esophageal candidiasis",
+    rapidDx: "Which cause of painful swallowing in HIV is associated with oral thrush and white plaques on endoscopy?",
+    rapidFinding: "What is the characteristic endoscopic appearance of Candida infection in the esophagus?",
     page: 1075,
     exp: "p48_0",
     finding: "Adherent white esophageal plaques",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "cytomegalovirus-esophagitis",
     dx: "Cytomegalovirus esophagitis",
+    rapidDx: "Which viral infection classically causes large longitudinal distal esophageal ulcers in advanced HIV?",
+    rapidFinding: "What endoscopic pattern favors CMV over Candida in a patient with painful swallowing?",
     page: 1075,
     exp: "p48_0",
     finding: "Large linear ulcers in the distal esophagus",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "post-transplant-lymphoproliferative-disorder",
     dx: "Post-transplant lymphoproliferative disorder",
+    rapidDx: "Which EBV-associated disorder causes an expanding extranodal B-cell mass after organ transplantation?",
+    rapidFinding: "Which tissue finding supports a B-cell form of PTLD in a transplant recipient?",
     page: 1028,
     exp: "p01_0",
     finding: "An extranodal mass containing proliferating B cells",

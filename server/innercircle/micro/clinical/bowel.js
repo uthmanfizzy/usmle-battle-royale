@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "norovirus-gastroenteritis",
     dx: "Norovirus gastroenteritis",
+    rapidDx: "Which illness classically causes a brief outbreak of vomiting and watery stools among cruise ship passengers?",
+    rapidFinding: "What symptom sequence is typical of acute norovirus illness?",
     page: 1083,
     exp: "p56_0",
     finding: "Abrupt vomiting followed by brief watery diarrhea",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "shiga-toxin-producing-e-coli-infection",
     dx: "Shiga toxin-producing E. coli infection",
+    rapidDx: "Which infection links bloody diarrhea after undercooked beef to subsequent hemolytic uremic syndrome?",
+    rapidFinding: "Which laboratory triad signals HUS after bloody diarrhea?",
     page: 1085,
     exp: "p58_1",
     finding: "Falling platelets, fragmented red cells and acute kidney injury",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "clostridioides-difficile-colitis",
     dx: "Clostridioides difficile colitis",
+    rapidDx: "Which infection causes antibiotic-associated diarrhea with pseudomembranes in the colon?",
+    rapidFinding: "Which colonic finding is classically associated with symptomatic C. difficile infection?",
     page: 1083,
     exp: "p56_1",
     finding: "Adherent yellow-white colonic pseudomembranes",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "cryptosporidiosis",
     dx: "Cryptosporidiosis",
+    rapidDx: "Which protozoal illness causes prolonged watery diarrhea with small acid-fast oocysts in advanced AIDS?",
+    rapidFinding: "Which bowel pattern is typical of severe intestinal Cryptosporidium infection?",
     page: 1086,
     exp: "p59_0",
     finding: "Persistent high-volume watery stools in advanced HIV",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "enterotoxigenic-e-coli-diarrhea",
     dx: "Enterotoxigenic E. coli diarrhea",
+    rapidDx: "Which common bacterial cause of traveler's diarrhea produces watery stools through heat-labile or heat-stable toxins?",
+    rapidFinding: "Which clinical course is most typical of uncomplicated ETEC infection?",
     page: 1084,
     exp: "p57_0",
     finding: "Short-lived watery diarrhea during recent travel",

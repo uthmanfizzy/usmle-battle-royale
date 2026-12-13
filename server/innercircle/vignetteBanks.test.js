@@ -84,3 +84,32 @@ test('Dermatology · Rapid Recall topics, answer feedback and independent rating
     assert.equal(rapid.run({ system, topics: [q.topic], unrated: true, rated: [q.id] }).length, 0);
   }
 });
+
+test('Microbiology · Rapid Recall diagnosis and finding pairs, feedback and ratings', () => {
+  const rapid = require('./index');
+  const system = 'micro';
+  const catalog = rapid.catalog().systems.find(s => s.id === system);
+  const clinical = require('./clinical').BANKS.micro;
+  const topics = catalog.sections.flatMap(s => s.topics);
+  assert.equal(catalog.sections.length, 12);
+  assert.equal(topics.length, 60);
+  assert.equal(catalog.images, 3);
+  assert.equal(new Set(catalog.ids).size, 120);
+  assert.equal(new Set([...rapid.BANKS.micro, ...clinical].map(q => q.stem)).size, 240);
+  for (const topic of topics) {
+    const filter = { system, topics: [topic.id], count: 0 };
+    const pair = rapid.run(filter);
+    const cases = clinical.filter(q => q.topic === topic.id);
+    assert.equal(pair.length, 2);
+    assert.deepEqual(pair.map(q => q.options[q.correct]).sort(), cases.map(q => q.answer).sort());
+    for (const q of pair) {
+      assert.equal(q.explanationImage, cases[0].explanationImage);
+      assert.equal(q.why[q.correct], null);
+      assert.equal(q.why.filter(Boolean).length, 4);
+      assert.deepEqual(rapid.run({ ...filter, ids: [q.id] }).map(row => row.id), [q.id]);
+      const unseen = rapid.run({ ...filter, unrated: true, rated: [q.id, ...cases.map(c => c.id)] });
+      assert.equal(unseen.length, 1);
+      assert.notEqual(unseen[0].id, q.id);
+    }
+  }
+});

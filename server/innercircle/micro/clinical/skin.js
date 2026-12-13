@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "pseudomonas-folliculitis",
     dx: "Pseudomonas folliculitis",
+    rapidDx: "Which rash produces itchy follicular pustules under a bathing suit after hot tub use?",
+    rapidFinding: "Which eruption is typical of hot tub folliculitis?",
     page: 1041,
     exp: "p14_0",
     finding: "Follicular pustules beneath swimwear",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "tinea-capitis",
     dx: "Tinea capitis",
+    rapidDx: "Which infection causes scaly patches of scalp hair loss with black dots in children?",
+    rapidFinding: "Which paired findings support scalp ringworm over alopecia areata?",
     page: 1050,
     exp: "p23_0",
     finding: "Broken hairs and occipital nodes",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "lymphocutaneous-sporotrichosis",
     dx: "Lymphocutaneous sporotrichosis",
+    rapidDx: "Which fungal illness causes a line of nodules extending up the arm after a thorn injury?",
+    rapidFinding: "How do the skin lesions of lymphocutaneous sporotrichosis typically spread?",
     page: 1052,
     exp: "p25_1",
     finding: "Ascending chain of subcutaneous nodules",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "cat-scratch-disease",
     dx: "Cat-scratch disease",
+    rapidDx: "Which illness causes tender axillary nodes weeks after a kitten scratches the hand?",
+    rapidFinding: "What sequence of skin and node changes is typical of Bartonella henselae infection after a scratch?",
     page: 1088,
     exp: "p61_0",
     finding: "Regional adenopathy following a small papule",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "hansen-disease",
     dx: "Hansen disease",
+    rapidDx: "Which chronic infection causes hypopigmented patches with numbness and thickened peripheral nerves?",
+    rapidFinding: "Which examination finding favors leprosy over vitiligo?",
     page: 1032,
     exp: "p05_0",
     finding: "Loss of sensation in a pale patch",
