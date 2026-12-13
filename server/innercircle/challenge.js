@@ -156,6 +156,7 @@ const SYSTEMS = [
     ],
   },
   require('./micro/system')('challenge'),
+  require('./psych/system')('challenge'),
 ];
 
 // Ids of questions retired by the NBME-level rewrite (Dec 2026), with the audit
