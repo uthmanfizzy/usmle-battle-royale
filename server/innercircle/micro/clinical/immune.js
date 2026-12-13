@@ -1,6 +1,6 @@
 'use strict';
 
-module.exports = require('../pair')([
+module.exports = require('../../vignettePair')([
   {
     key: "pneumocystis-pneumonia",
     dx: "Pneumocystis pneumonia",

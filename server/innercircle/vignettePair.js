@@ -1,6 +1,6 @@
 'use strict';
 
-// Each differential has five diagnoses. A second independent case asks for a
+// Each differential has five alternatives. A second independent case asks for a
 // supporting finding, so "Ask me again" changes both the patient and the task.
 // Store the explanation with its alternative to keep them paired on shuffle.
 module.exports = function pair(cases) {
