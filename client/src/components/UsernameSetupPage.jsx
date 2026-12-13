@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { getToken, fetchMe, authFetch } from '../auth';
+import { authFetch } from '../auth';
+import { useProfile } from '../app/useProfile';
+import ProfileRetry from './ProfileRetry';
 import './UsernameSetupPage.css';
 
 import { SERVER_URL } from '../serverUrl';
@@ -15,7 +17,7 @@ function makeSuggestions(email) {
 }
 
 export default function UsernameSetupPage() {
-  const [user,      setUser]      = useState(null);
+  const { user, status, retry } = useProfile();
   const [username,  setUsername]  = useState('');
   const [checking,  setChecking]  = useState(false);
   const [available, setAvailable] = useState(null); // null | true | false
@@ -28,13 +30,9 @@ export default function UsernameSetupPage() {
   const [course,    setCourse]    = useState(null);
 
   useEffect(() => {
-    if (!getToken()) { window.location.href = '/'; return; }
-    fetchMe().then(me => {
-      if (!me)          { window.location.href = '/'; return; }
-      if (me.username)  { window.location.href = '/dashboard'; return; }
-      setUser(me);
-    });
-  }, []);
+    if (status === 'guest') window.location.replace('/');
+    else if (user?.username) window.location.replace('/dashboard');
+  }, [status, user]);
 
   const trimmed    = username.trim();
   const validLen   = trimmed.length >= 3 && trimmed.length <= 20;
@@ -46,17 +44,19 @@ export default function UsernameSetupPage() {
     if (!isFormatOk) { setAvailable(null); setChecking(false); return; }
     setChecking(true);
     setAvailable(null);
+    const controller = new AbortController();
+    const { signal } = controller;
     const t = setTimeout(async () => {
       try {
-        const res  = await fetch(`${SERVER_URL}/api/username/check?username=${encodeURIComponent(trimmed)}`);
+        const res  = await fetch(`${SERVER_URL}/api/username/check?username=${encodeURIComponent(trimmed)}`, { signal });
         const data = await res.json();
-        setAvailable(data.available);
+        if (!signal.aborted) setAvailable(res.ok ? data.available : null);
       } catch {
-        setAvailable(null);
+        if (!signal.aborted) setAvailable(null);
       }
-      setChecking(false);
+      if (!signal.aborted) setChecking(false);
     }, 600);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); controller.abort(); };
   }, [trimmed, isFormatOk]);
 
   async function handleSubmit(e) {
@@ -95,7 +95,8 @@ export default function UsernameSetupPage() {
     window.location.href = '/guide?onboarding=1';
   }
 
-  if (!user) {
+  if (status === 'failed') return <ProfileRetry onRetry={retry} />;
+  if (!user || user.username) {
     return (
       <div className="usp-screen">
         <div className="spinner" style={{ width: 52, height: 52 }} />

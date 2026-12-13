@@ -31,12 +31,15 @@ export function GameSettingsProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    console.log('[GameSettings] Fetching settings from server...');
-    fetch(`${SERVER_URL}/api/game-settings`)
-      .then(r => r.json())
+    const controller = new AbortController();
+    const { signal } = controller;
+    fetch(`${SERVER_URL}/api/game-settings`, { signal })
+      .then(r => {
+        if (!r.ok) throw new Error(`Settings request failed (${r.status})`);
+        return r.json();
+      })
       .then(data => {
-        console.log('[GameSettings] Settings loaded:', data);
-
+        if (signal.aborted) return;
         // Normalize keys for backwards compatibility
         const normalized = { ...data };
         if (data.hard_mode_timer !== undefined && data.hardModeTimer === undefined) {
@@ -46,18 +49,15 @@ export function GameSettingsProvider({ children }) {
           normalized.hardModeExplanationTime = data.hard_mode_explanation_time;
         }
 
-        console.log('[GameSettings] Normalized hard mode settings:', {
-          hardModeTimer: normalized.hardModeTimer,
-          hardModeExplanationTime: normalized.hardModeExplanationTime
-        });
-
         setSettings(prevSettings => ({ ...prevSettings, ...normalized }));
         setLoading(false);
       })
       .catch(e => {
+        if (signal.aborted) return;
         console.error('[GameSettings] Failed to load settings:', e);
         setLoading(false);
       });
+    return () => controller.abort();
   }, []);
 
   return (

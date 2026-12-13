@@ -3,28 +3,47 @@ const USER_KEY   = 'user';
 import { SERVER_URL } from './serverUrl';
 
 export function getToken()              { return localStorage.getItem(TOKEN_KEY); }
-export function setToken(token)         { localStorage.setItem(TOKEN_KEY, token); }
+export function setToken(token) {
+  if (token !== getToken()) localStorage.removeItem(USER_KEY);
+  localStorage.setItem(TOKEN_KEY, token);
+}
 /** { Authorization } when signed in, else {}: for public endpoints that answer differently for the viewer (Daily Activity privacy). */
 export function authHeaders()           { const t = getToken(); return t ? { Authorization: `Bearer ${t}` } : {}; }
 export function clearToken()            { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); }
 export function getCachedUser()         { try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; } }
 export function setCachedUser(user)     { localStorage.setItem(USER_KEY, JSON.stringify(user)); }
 
-export async function fetchMe() {
+export async function fetchMe({ signal } = {}) {
   const token = getToken();
   if (!token) return null;
+  const request = new AbortController();
+  const cancel = () => request.abort();
+  if (signal?.aborted) return null;
+  signal?.addEventListener('abort', cancel);
+  const timeout = setTimeout(cancel, 15000);
+  const obsolete = () => request.signal.aborted || token !== getToken();
   try {
     const res = await fetch(`${SERVER_URL}/auth/me`, {
+      signal: request.signal,
       headers: { Authorization: `Bearer ${token}` },
     });
-    if (!res.ok) { clearToken(); return null; }
+    // A delayed response must never clear or overwrite a newer login.
+    if (obsolete()) return null;
+    if (!res.ok) {
+      if (res.status === 401) clearToken();
+      return null;
+    }
     const user = await res.json();
+    if (obsolete() || !user?.id) return null;
     setCachedUser(user);
     // Cross-device theme sync — ThemeProvider listens and adopts server prefs
     try { window.dispatchEvent(new CustomEvent('mr-prefs-sync', { detail: user })); } catch {}
     return user;
   } catch {
     return null;
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', cancel);
   }
 }
 
