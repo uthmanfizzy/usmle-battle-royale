@@ -253,7 +253,7 @@ export const PAPERS = [
   },
   {
     id: 's1-2019-02-05', step: 1, year: 2019, month: 2, day: 5,
-    title: 'February 2019 (5th)',
+    title: 'February 2019 (5th)', label: '5 February',
     source: 'Reconstructed Step 1 questions from a sitting on 5 February 2019',
     count: 51, load: () => import('./february2019.js').then(m => m.FEBRUARY_2019),
   },
@@ -274,6 +274,18 @@ export const PAPERS = [
     title: 'Recall set 33 (Short recalls)',
     source: 'Step 1 practice questions reconstructed from short undated recall lists, with illustrative examples and selected comments',
     count: 162, load: () => import('./recallSet33.js').then(m => m.RECALL_SET_33),
+  },
+  {
+    id: 's1-2019-02-02', step: 1, year: 2019, month: 2, day: 2,
+    title: 'February 2019 (2nd)', label: '2 February',
+    source: 'Reconstructed Step 1 questions from a sitting on 2 February 2019',
+    count: 64, load: () => import('./february2019a.js').then(m => m.FEBRUARY_2019_A),
+  },
+  {
+    id: 's1-x34', step: 1, year: 0, month: null, order: 34,
+    title: 'Recall set 34 (Mixed notes)',
+    source: 'Step 1 practice questions reconstructed from undated notes, with illustrative examples and selected comments',
+    count: 97, load: () => import('./recallSet34.js').then(m => m.RECALL_SET_34),
   },
 ];
 
