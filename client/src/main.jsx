@@ -25,6 +25,7 @@ import './styles/moonlitTheme.css';
 
 const App               = lazy(() => import('./App'));
 const LandingPage       = lazy(() => import('./components/LandingPage'));
+const EverydayTasks     = lazy(() => import('./tasks/EverydayTasks'));
 const AccountTools      = lazy(() => import('./components/AccountTools'));
 const AdminApp          = lazy(() => import('./components/AdminApp'));
 const AuthCallback      = lazy(() => import('./components/AuthCallback'));
@@ -218,6 +219,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <DevModeBanner />
             <PresenceHeartbeat />
             <SignedInTools />
+            <RouteErrorBoundary name="Tasks">
+              <Suspense fallback={null}><EverydayTasks /></Suspense>
+            </RouteErrorBoundary>
             {/* The night-time dimmer and blue-light filter. One layer over
                 everything, so it covers modals and the exam skin's own fixed
                 bars too; renders nothing at all while both are off. */}
