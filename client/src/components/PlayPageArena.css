@@ -25,10 +25,6 @@
   height: 70%;
   transform: translateX(-50%);
   background: radial-gradient(50% 50% at 50% 50%, rgba(214, 161, 63, 0.16) 0%, rgba(193, 41, 30, 0.07) 45%, rgba(0, 0, 0, 0) 72%);
-  animation: arena-breathe 7s ease-in-out infinite;
-}
-@keyframes arena-breathe {
-  50% { opacity: 0.62; transform: translateX(-50%) scale(1.06); }
 }
 /* A perspective floor made of two gradients — cheap, and it gives the page a
    horizon to sit on. */
@@ -198,7 +194,7 @@
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: rgba(214, 161, 63, 0.85);
-  animation: arena-in 0.5s ease both;
+  animation: arena-in 180ms ease-out backwards;
 }
 .arena-title {
   margin: 0;
@@ -208,10 +204,10 @@
   letter-spacing: 0.02em;
   color: #f7f2e9;
   text-shadow: 0 4px 26px rgba(214, 161, 63, 0.35);
-  animation: arena-in 0.55s 0.05s ease both;
+  animation: arena-in 180ms ease-out backwards;
 }
 @keyframes arena-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .arena-rule {
@@ -220,11 +216,11 @@
   gap: 12px;
   width: min(340px, 72vw);
   color: rgba(214, 161, 63, 0.75);
-  animation: arena-in 0.6s 0.1s ease both;
+  animation: arena-in 180ms ease-out backwards;
 }
 .arena-rule span { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(214, 161, 63, 0), rgba(214, 161, 63, 0.6), rgba(214, 161, 63, 0)); }
 .arena-rule i { font-style: normal; font-size: 13px; }
-.arena-sub { margin: 0; font-size: 13.5px; color: rgba(241, 236, 228, 0.62); animation: arena-in 0.65s 0.15s ease both; }
+.arena-sub { margin: 0; font-size: 13.5px; color: rgba(241, 236, 228, 0.62); animation: arena-in 180ms ease-out backwards; }
 
 /* ── The card wall ─────────────────────────────────────────────────────────
    Six modes, one frame. Everything structural is shared — the same border,
@@ -271,10 +267,10 @@
   overflow: hidden;
   isolation: isolate;
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-  animation: arena-card-in 0.45s var(--d, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation: arena-card-in 180ms ease-out backwards;
 }
 @keyframes arena-card-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
 .arena-card:hover:not(:disabled) {
@@ -420,12 +416,8 @@
 .arena-card.is-active {
   border-color: rgba(var(--ac), 0.95);
   box-shadow: 0 0 0 1px rgba(var(--ac), 0.4), 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 30px rgba(var(--ac), 0.3);
-  animation: arena-card-in 0.45s var(--d, 0s) cubic-bezier(0.2, 0.9, 0.3, 1) both, arena-pulse 2.6s 0.6s ease-in-out infinite;
 }
 .arena-card.is-active .arena-card-foot { color: rgba(var(--ac), 1); }
-@keyframes arena-pulse {
-  50% { box-shadow: 0 0 0 1px rgba(var(--ac), 0.5), 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 46px rgba(var(--ac), 0.45); }
-}
 
 /* Not open yet: still legible, still says what it will be, but plainly not a
    choice you can make. */
@@ -981,7 +973,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(var(--ac), 0.35));
+  text-shadow: 0 0 10px rgba(var(--ac), 0.25);
 }
 
 /* A huge faded emblem in the corner, the quickest tell between cards. */
@@ -995,7 +987,6 @@
   opacity: 0.11;
   rotate: -14deg;
   pointer-events: none;
-  filter: saturate(1.4) drop-shadow(0 0 30px rgba(var(--ac), 0.8));
   transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.5s ease, opacity 0.3s ease;
 }
 .arena-card:hover:not(:disabled) .arena-card-mark { rotate: -4deg; scale: 1.1; opacity: 0.2; }
@@ -1004,25 +995,13 @@
 .arena-card[data-mode="trivia_pursuit"] .arena-card-mark { right: -10px; bottom: -14px; rotate: 20deg; }
 .arena-card[data-mode="pvp_duel"] .arena-card-mark       { right: 50%; translate: 50% 0; bottom: -30px; rotate: 0deg; }
 
-/* Medal: breathes at rest, pops on hover. */
+/* Keep the medal still until the card is hovered. */
 .arena-card-medal {
   transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-  animation: arena-medal 3.8s ease-in-out infinite;
-  animation-delay: calc(var(--d, 0s) * -8);
-}
-@keyframes arena-medal {
-  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 0 rgba(var(--ac), 0); }
-  50%      { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 18px rgba(var(--ac), 0.55); }
 }
 .arena-card:hover:not(:disabled) .arena-card-medal { scale: 1.12; }
 
-/* Per-mode motion: every face moves differently. */
-.arena-card[data-mode="battle_royale"] .arena-card-art { animation: arena-br 4s ease-in-out infinite; transform-origin: 78% 18%; }
-@keyframes arena-br { 50% { transform: scale(0.94); filter: brightness(1.3); } }
-
-.arena-card[data-mode="speed_race"] .arena-card-art { animation: arena-speed 0.9s linear infinite; }
-@keyframes arena-speed { to { background-position: -60px 0; } }
-
+/* Keep the mode artwork without continuously repainting every card. */
 .arena-card[data-mode="buzz_fun"] .arena-card-art { overflow: hidden; }
 .arena-card[data-mode="buzz_fun"] .arena-card-art::after {
   content: "";
@@ -1033,12 +1012,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   background: repeating-conic-gradient(rgba(230, 126, 34, 0.12) 0deg 4deg, rgba(230, 126, 34, 0) 4deg 14deg);
-  animation: arena-spin 40s linear infinite;
 }
-@keyframes arena-spin { to { rotate: 360deg; } }
-
-.arena-card[data-mode="medathon"] .arena-card-art { animation: arena-flag 6s linear infinite; }
-@keyframes arena-flag { to { background-position: 56px 0, 0 calc(100% - 20px); } }
 
 .arena-card[data-mode="medjinx"] .arena-card-art::after {
   content: "";
@@ -1052,18 +1026,6 @@
   background-size: 100% 140px;
   -webkit-mask-image: linear-gradient(0deg, #000, transparent 90%);
   mask-image: linear-gradient(0deg, #000, transparent 90%);
-  animation: arena-bubbles 5s linear infinite;
-}
-@keyframes arena-bubbles { to { background-position: 0 -140px; } }
-
-.arena-card[data-mode="trivia_pursuit"] .arena-card-art { animation: arena-wheel 7s ease-in-out infinite; }
-@keyframes arena-wheel { 50% { filter: hue-rotate(60deg) brightness(1.2); } }
-
-.arena-card[data-mode="pvp_duel"] .arena-card-art { animation: arena-clash 3s ease-in-out infinite; }
-@keyframes arena-clash {
-  0%, 70%, 100% { filter: none; transform: none; }
-  76% { filter: brightness(2.2); transform: scale(1.03); }
-  84% { filter: brightness(1.2); transform: none; }
 }
 
 /* ── Locked: plainly not playable ─────────────────────────────────────── */
@@ -1137,56 +1099,10 @@
   color: #120c08;
 }
 
-/* ── Landing: out of the black the warp ended on ───────────────────────── */
-.play-page-wrapper > .arena-land-fx {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-}
-.arena-land-fx span { position: absolute; }
-.arena-land-fx span:first-child {
-  inset: 0;
-  background: radial-gradient(circle at 50% 45%, rgba(255, 90, 60, 0.55), #050000 55%);
-  animation: arena-land-black 0.9s ease-out both;
-}
-.arena-land-fx span:last-child {
-  left: 50%;
-  top: 45%;
-  width: 40px;
-  height: 40px;
-  margin: -20px 0 0 -20px;
-  border-radius: 50%;
-  border: 3px solid rgba(255, 140, 100, 0.9);
-  box-shadow: 0 0 30px rgba(255, 80, 50, 0.9), inset 0 0 20px rgba(255, 80, 50, 0.7);
-  animation: arena-shockwave 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 0.15s both;
-}
-@keyframes arena-land-black {
-  0%   { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes arena-shockwave {
-  0%   { transform: scale(0.2); opacity: 1; }
-  100% { transform: scale(60); opacity: 0; border-width: 1px; }
-}
-.arena-landing .arena-col,
-.arena-landing .arena-top { animation: arena-land 0.95s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@keyframes arena-land {
-  0%   { transform: scale(1.35); filter: blur(12px) brightness(2); opacity: 0; }
-  45%  { transform: scale(0.985); filter: blur(0) brightness(1.1); opacity: 1; }
-  55%  { transform: scale(1.005) translate(-3px, 2px); }
-  65%  { transform: translate(3px, -2px); }
-  75%  { transform: translate(-1px, 1px); }
-  100% { transform: none; filter: none; opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .arena-card-art,
   .arena-card-art::after,
   .arena-card-medal,
-  .arena-landing .arena-col,
-  .arena-landing .arena-top,
-  .arena-land-fx span { animation: none !important; }
-  .arena-land-fx { display: none; }
+  .arena-card[data-mode] .arena-card-art::after { animation: none; }
   .arena-card:hover:not(:disabled) { transform: none; }
 }

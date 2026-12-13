@@ -1,8 +1,10 @@
+import { sendSeen } from './sendSprintSeen';
+export { sendSeen };
 import { useEffect, useMemo, useRef, useState } from 'react';
 import socket from '../socket';
 import { SERVER_URL } from '../serverUrl';
 import { sprintSfx } from '../sprintSfx';
-import { recordSprint, markSeen, loadSeen, seenSince, startOfDay, todayStr } from './sprintStats';
+import { recordSprint, markSeen, seenSince, startOfDay, todayStr } from './sprintStats';
 import { getPsychosisVolume, setPsychosisVolume, setPsychosisCyber } from '../audio';
 import CyberBreach from './CyberBreach';
 import { arrowTable } from './arrowTable';
@@ -74,11 +76,6 @@ export function skipOptions(mode, date) {
     return { skipSeen: 'since', skipFrom: startOfDay(d), sinceDate: d };
   }
   return { skipSeen: 'off', skipFrom: null, sinceDate: null };
-}
-
-/** Send this browser's done-questions to the server (for the skip setting). */
-export function sendSeen(username) {
-  try { socket.emit('ss_seen', { seen: loadSeen(username) }); } catch { /* offline */ }
 }
 
 const SKIP_LABELS = [['off', 'Off'], ['today', 'Done today'], ['days3', 'Last 3 days'], ['since', 'Since a date']];
