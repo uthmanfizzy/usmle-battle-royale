@@ -14,7 +14,7 @@ import './FriendsDropdown.css';
  * the top-right Study Tracker box counts you both from that moment), Message,
  * View all friends.
  */
-export default function FriendsDropdown({ user, onClose, onViewAll }) {
+export default function FriendsDropdown({ user, onClose, onViewAll, inlineChat = false }) {
   const [friends, setFriends] = useState(null);
   const [presence, setPresence] = useState({});
   const [menu, setMenu] = useState(null);       // { friend, x, y }
@@ -92,6 +92,14 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
     const s = await sendStudyRequest(f.id);
     setStudyMsg(s.error || `Study request sent to ${f.username}. Counting starts when they accept.`);
   };
+
+  if (inlineChat && chatWith) {
+    return (
+      <FriendChat inline me={user} friend={chatWith}
+        liveToday={live.share ? live.friends[chatWith.id]?.today ?? null : null}
+        onRead={unread.clear} onClose={() => { setChatWith(null); unread.refresh(); }} />
+    );
+  }
 
   return (
     <div className="fd" ref={panelRef} role="dialog" aria-label="Friends">

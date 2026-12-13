@@ -27,7 +27,7 @@ function timeLabel(iso) {
 /** Friend ids whose chat window is open, so message pings can skip them. */
 export const openChats = new Set();
 
-export default function FriendChat({ me, friend, liveToday = null, onClose, onRead }) {
+export default function FriendChat({ me, friend, liveToday = null, onClose, onRead, inline = false }) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -115,10 +115,12 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
 
   // Portalled to <body>: panels on the home page clip or transform their
   // children, which would trap a fixed overlay inside the panel.
-  return createPortal(
-    <div className="fp-modal-overlay mv-plain" onClick={onClose}>
-      <div className="fp-modal fc" role="dialog" aria-modal="true" aria-label={`Chat with ${friend.username}`} onClick={e => e.stopPropagation()}>
+  // `inline`: drawn in place (the menu circle's panel), not over the page.
+  const chat = (
+      <div className={`fp-modal fc${inline ? ' fc-inline' : ''}`} role={inline ? 'region' : 'dialog'} aria-modal={inline ? undefined : true}
+        aria-label={`Chat with ${friend.username}`} onClick={e => e.stopPropagation()}>
         <div className="fp-modal-head fc-head">
+          {inline && <button type="button" className="fc-back" onClick={onClose} aria-label="Back">‹</button>}
           <div className="fc-who">
             <span className="fc-av">
               {friend.avatar_url ? <img src={friend.avatar_url} alt="" referrerPolicy="no-referrer" /> : (friend.username?.[0]?.toUpperCase() || '?')}
@@ -128,7 +130,7 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
               {liveToday != null && <span className="fc-live">📘 {liveToday} question{liveToday === 1 ? '' : 's'} today</span>}
             </span>
           </div>
-          <button type="button" className="fp-modal-close" onClick={onClose} aria-label="Close">✕</button>
+          {!inline && <button type="button" className="fp-modal-close" onClick={onClose} aria-label="Close">✕</button>}
         </div>
 
         <div className="fc-list" ref={listRef} aria-live="polite">
@@ -171,7 +173,10 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
           <button type="submit" className="fp-act fp-act--accept" disabled={sending || !draft.trim()}>Send</button>
         </form>
       </div>
-    </div>,
+  );
+  if (inline) return chat;
+  return createPortal(
+    <div className="fp-modal-overlay mv-plain" onClick={onClose}>{chat}</div>,
     document.body,
   );
 }

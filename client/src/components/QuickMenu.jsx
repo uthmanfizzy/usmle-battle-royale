@@ -5,6 +5,7 @@ import { SERVER_URL } from '../serverUrl';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
+import { useOverlayPrefs, setOverlayPref, OPEN_TASKS } from '../overlayPrefs';
 import FriendsDropdown from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import './QuickMenu.css';
@@ -16,6 +17,9 @@ import './QuickMenu.css';
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
  *   Flashcards     – opens the Flashcards box
+ *   Tasks          – opens Everyday Tasks
+ * Chats open inside the panel. Its foot turns the Tasks button and the
+ * Flashcards circle on or off.
  */
 
 export const OPEN_FLASHCARDS = 'mv-open-flashcards';
@@ -61,6 +65,7 @@ function Messages({ me, unread }) {
   }, [me?.id]);
   const rows = (friends || []).slice().sort((a, b) =>
     (unread.counts[b.id] || 0) - (unread.counts[a.id] || 0) || (a.username || '').localeCompare(b.username || ''));
+  if (chat) return <FriendChat inline me={me} friend={chat} onRead={unread.clear} onClose={() => { setChat(null); unread.refresh(); }} />;
   return (
     <div className="fd" role="region" aria-label="Messages">
       <div className="fd-head"><span>Messages</span></div>
@@ -81,7 +86,6 @@ function Messages({ me, unread }) {
           </li>
         ))}
       </ul>
-      {chat && <FriendChat me={me} friend={chat} onRead={unread.clear} onClose={() => { setChat(null); unread.refresh(); }} />}
     </div>
   );
 }
@@ -97,6 +101,7 @@ export default function QuickMenu() {
   const unread = useUnreadMessages(20000);
   const study = useStudyTracker();
   const reqs = useFriendRequests(me);
+  const prefs = useOverlayPrefs();
 
   // Stay on screen when the window changes size.
   useLayoutEffect(() => {
@@ -157,6 +162,7 @@ export default function QuickMenu() {
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
     { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
     { id: 'cards', icon: '🃏', label: 'Flashcards', run: () => launch(OPEN_FLASHCARDS) },
+    { id: 'tasks', icon: '✅', label: 'Tasks', run: () => launch(OPEN_TASKS) },
   ];
 
   return (
@@ -187,8 +193,13 @@ export default function QuickMenu() {
           </nav>
           <div className="qm-body">
             {tab === 'friends'
-              ? <FriendsDropdown user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
+              ? <FriendsDropdown inlineChat user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
               : <Messages me={me} unread={unread} />}
+          </div>
+          <div className="qm-prefs" role="group" aria-label="Show on screen">
+            <span>Show on screen</span>
+            <label><input type="checkbox" checked={prefs.tasks} onChange={e => setOverlayPref('tasks', e.target.checked)} /> Tasks button</label>
+            <label><input type="checkbox" checked={prefs.cardCircle} onChange={e => setOverlayPref('cardCircle', e.target.checked)} /> Flashcards circle</label>
           </div>
         </div>
       )}
