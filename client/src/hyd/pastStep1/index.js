@@ -263,6 +263,12 @@ export const PAPERS = [
     source: 'Reconstructed questions from several undated Step 1 recall lists with selected comments',
     count: 123, load: () => import('./recallSet31.js').then(m => m.RECALL_SET_31),
   },
+  {
+    id: 's1-x32', step: 1, year: 0, month: null, order: 32,
+    title: 'Recall set 32 (Bifurcated Beard)',
+    source: 'Undated Step 1 recalls reconstructed with clinical details and selected comments',
+    count: 112, load: () => import('./recallSet32.js').then(m => m.RECALL_SET_32),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
