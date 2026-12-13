@@ -10,7 +10,7 @@ const banks = [
   { id: 'psych', start: 934, clinical: [140, 14, 0], challenge: [24, 12, 1] },
   { id: 'ob', start: 391, clinical: [150, 15, 6], challenge: [24, 12, 4] },
   { id: 'gyn', start: 320, clinical: [150, 15, 1], challenge: [24, 12, 3] },
-  { id: 'derm', start: 723, clinical: [150, 15, 26], challenge: [24, 12, 7] },
+  { id: 'derm', start: 723, clinical: [160, 16, 26], challenge: [32, 16, 12] },
 ];
 
 for (const bank of banks) {
@@ -66,9 +66,13 @@ test('Dermatology · Rapid Recall topics, answer feedback and independent rating
   const catalog = rapid.catalog().systems.find(s => s.id === system);
   const clinical = require('./clinical').BANKS.derm;
   const questions = rapid.run({ system, count: 0 });
-  assert.equal(catalog.sections.length, 15);
-  assert.equal(questions.length, 75);
-  assert.equal(new Set([...questions, ...clinical].map(q => q.stem)).size, 225);
+  assert.equal(catalog.sections.length, 16);
+  for (const track of [require('./clinical'), require('./challenge')]) {
+    const derm = track.catalog().systems.find(s => s.id === system);
+    assert.deepEqual(derm.sections.map(s => s.id), catalog.sections.map(s => s.id));
+  }
+  assert.equal(questions.length, 80);
+  assert.equal(new Set([...questions, ...clinical].map(q => q.stem)).size, 240);
   for (const q of questions) {
     const pair = clinical.filter(row => row.topic === q.topic);
     assert.equal(pair.length, 2);
