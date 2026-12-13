@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { taskSender } from './alerts.mjs';
-import Reminder from './Reminder';
+import Reminder, { PendingTasks } from './Reminder';
 
 export function Deadline({ task }) {
   if (!task.deadline) return null;
@@ -64,7 +64,7 @@ export default function Received({ inbox }) {
       })}>{inbox.device ? 'Disable device alerts' : 'Enable device alerts'}</button>
       : <small>Keep Medvale open for alerts on this browser.</small>)}
     {message && <p role="status">{message}</p>}
-    <ul>{inbox.items.filter(t => !t.done).map(row)}</ul>
+    <PendingTasks tasks={inbox.items} row={row} />
     {!!completed.length && <details><summary>Completed requests ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
   </div>;
 }
