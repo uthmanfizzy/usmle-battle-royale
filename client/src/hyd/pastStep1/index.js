@@ -249,7 +249,19 @@ export const PAPERS = [
     id: 's1-x30', step: 1, year: 0, month: null, order: 30,
     title: 'Recall set 30 (23 October)',
     source: 'Step 1 questions reconstructed from handwritten notes dated 23 October (year unknown), with selected comments from the writer',
-    count: 153, load: () => import('./recallSet30.js').then(m => m.RECALL_SET_30),
+    count: 165, load: () => import('./recallSet30.js').then(m => m.RECALL_SET_30),
+  },
+  {
+    id: 's1-2019-02-05', step: 1, year: 2019, month: 2, day: 5,
+    title: 'February 2019 (5th)',
+    source: 'Reconstructed Step 1 questions from a sitting on 5 February 2019',
+    count: 51, load: () => import('./february2019.js').then(m => m.FEBRUARY_2019),
+  },
+  {
+    id: 's1-x31', step: 1, year: 0, month: null, order: 31,
+    title: 'Recall set 31 (Mixed recalls)',
+    source: 'Reconstructed questions from several undated Step 1 recall lists with selected comments',
+    count: 123, load: () => import('./recallSet31.js').then(m => m.RECALL_SET_31),
   },
 ];
 
