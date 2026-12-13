@@ -186,3 +186,17 @@ test('account tools react to sign in, sign out and other tabs without polling', 
   window.dispatchEvent(Object.assign(new Event('storage'), { key: null }));
   assert.deepEqual(tokens, [null, 'second', 'third']);
 });
+
+test('task list identities stay separate for visitors, guests and accounts', () => {
+  assert.equal(auth.getIdentity(), 'account:1');
+  auth.setToken('another');
+  assert.equal(auth.getIdentity(), null);
+  auth.setCachedUser({ id: 2 });
+  assert.equal(auth.getIdentity(), 'account:2');
+  auth.clearToken();
+  assert.equal(auth.getIdentity(), 'visitor');
+  auth.setGuestName('2');
+  assert.equal(auth.getIdentity(), 'guest:2');
+  auth.clearGuestName();
+  assert.equal(auth.getIdentity(), 'visitor');
+});

@@ -35,7 +35,10 @@ export function subscribeToken(listener) {
 }
 
 export function getCachedUser()         { try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; } }
-export function setCachedUser(user)     { localStorage.setItem(USER_KEY, JSON.stringify(user)); }
+export function setCachedUser(user) {
+  localStorage.setItem(USER_KEY, JSON.stringify(user));
+  notifyIdentityChange();
+}
 
 export async function fetchMe({ signal } = {}) {
   const token = getToken();
@@ -102,9 +105,38 @@ export function getGuestName() {
 }
 
 export function setGuestName(name) {
-  try { localStorage.setItem(GUEST_KEY, String(name || '').slice(0, 20)); } catch { /* not remembered */ }
+  try { localStorage.setItem(GUEST_KEY, String(name || '').slice(0, 20)); notifyIdentityChange(); } catch { /* not remembered */ }
 }
 
 export function clearGuestName() {
-  try { localStorage.removeItem(GUEST_KEY); } catch { /* nothing to clear */ }
+  try { localStorage.removeItem(GUEST_KEY); notifyIdentityChange(); } catch { /* nothing to clear */ }
+}
+
+// Profile details may arrive after the token, and guests can join without a reload.
+const identityListeners = new Set();
+function notifyIdentityChange() {
+  for (const listener of identityListeners) listener();
+}
+
+export function subscribeIdentity(listener) {
+  const offToken = subscribeToken(listener);
+  const onStorage = e => {
+    if (e.key === USER_KEY || e.key === GUEST_KEY) listener();
+  };
+  identityListeners.add(listener);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    offToken();
+    identityListeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export function getIdentity() {
+  if (getToken()) {
+    const id = getCachedUser()?.id;
+    return id == null ? null : 'account:' + id;
+  }
+  const guest = getGuestName();
+  return guest ? 'guest:' + guest : 'visitor';
 }
