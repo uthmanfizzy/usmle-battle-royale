@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import socket, { connectSocket } from './socket';
+import { setInOnlineMatch } from './questionShare';
 import { rememberSeat } from './app/sprintRecovery';
 import { useLaunch } from './app/useLaunch';
 import { gameEvents } from './app/gameEvents';
@@ -60,6 +61,8 @@ const TRAINING_GROUNDS_LOCKED = true;
 
 export default function App({ launch }) {
   const [phase,    setPhase]    = useState('loading');
+  // A friend's shared question waits while a live online match is running.
+  useEffect(() => { setInOnlineMatch(phase === 'game'); return () => setInOnlineMatch(false); }, [phase]);
   const [user,     setUser]     = useState(null);   // logged-in Google user
   const [username, setUsername] = useState('');
   const [lobbyId,  setLobbyId]  = useState('');

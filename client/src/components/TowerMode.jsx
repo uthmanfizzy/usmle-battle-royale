@@ -853,7 +853,7 @@ export default function TowerMode({ username, onBack }) {
                   <div className="tw-rv-expl">
                     <strong>Correct answer: {q.correct}. {q.options[q.correct.charCodeAt(0) - 65]}</strong>
                     <ExplanationText text={q.explanation} />
-                    <QuestionNotes id={q.id} />
+                    <QuestionNotes id={q.id} question={q} source="Tower" />
                   </div>
                   <div className="rr-skip-row">
                     <button className="rr-skip-btn" onClick={handleSkip}>Skip →</button>

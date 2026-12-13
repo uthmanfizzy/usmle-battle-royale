@@ -33,3 +33,13 @@ export function useOverlayPrefs() {
 
 /** Open the Everyday Tasks panel from anywhere (e.g. the menu circle). */
 export const OPEN_TASKS = 'mv-open-tasks';
+
+// The menu circle's Tasks tab hands Everyday Tasks a spot to draw its list
+// in (or null to take it back). Kept here too for a list that mounts later.
+export const DOCK_TASKS = 'mv-dock-tasks';
+let dock = null;
+export const getTasksDock = () => dock;
+export function dockTasks(el) {
+  dock = el;
+  window.dispatchEvent(new CustomEvent(DOCK_TASKS, { detail: el }));
+}

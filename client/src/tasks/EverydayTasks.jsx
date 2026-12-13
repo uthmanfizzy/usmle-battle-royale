@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { getIdentity, subscribeIdentity } from '../auth';
 import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, trashTask, restoreTask } from './store.mjs';
 import { chime, listenForAudio, systemNotify, taskSender } from './alerts.mjs';
@@ -6,7 +7,7 @@ import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
 import Reminder, { intervalLabel } from './Reminder';
 import SendTask from './SendTask';
-import { useOverlayPrefs, OPEN_TASKS } from '../overlayPrefs';
+import { useOverlayPrefs, OPEN_TASKS, DOCK_TASKS, getTasksDock } from '../overlayPrefs';
 import './tasks.css';
 
 export default function EverydayTasks() {
@@ -39,6 +40,13 @@ function TaskList({ storageKey, visitor, owner }) {
   const input = useRef(null);
   const trigger = useRef(null);
   const prefs = useOverlayPrefs();
+  // Drawn inside the menu circle's panel while its Tasks tab is showing.
+  const [dock, setDock] = useState(getTasksDock);
+  useEffect(() => {
+    const on = (e) => setDock(e.detail || null);
+    window.addEventListener(DOCK_TASKS, on);
+    return () => window.removeEventListener(DOCK_TASKS, on);
+  }, []);
   // The Tasks button can be dragged anywhere; its spot is kept in this browser.
   const [pos, setPos] = useState(loadPos);
   const drag = useRef(null);
@@ -129,6 +137,11 @@ function TaskList({ storageKey, visitor, owner }) {
     return () => clearTimeout(timer);
   }, [list]);
 
+  // Docked: the same list, drawn into the menu panel (styles need .mv-tasks).
+  function wrap(panel) {
+    return dock ? createPortal(<div className="mv-tasks is-docked">{panel}</div>, dock) : panel;
+  }
+
   function show() {
     setNotice(false);
     inbox.dismiss();
@@ -218,9 +231,9 @@ function TaskList({ storageKey, visitor, owner }) {
         Tasks
         {!!count && <b>{count}</b>}
       </button>}
-      {open && (
-        <section className="mvt-panel" aria-label="Everyday tasks" style={pos ? panelStyle(pos) : undefined}>
-          <header><strong>Everyday tasks</strong><button aria-label="Close tasks" onClick={close}>×</button></header>
+      {(open || dock) && wrap(
+        <section className={'mvt-panel' + (dock ? ' is-docked' : '')} aria-label="Everyday tasks" style={pos && !dock ? panelStyle(pos) : undefined}>
+          <header><strong>Everyday tasks</strong>{!dock && <button aria-label="Close tasks" onClick={close}>×</button>}</header>
           {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks from friends or by link.</small>}
           <strong>Personal tasks</strong>
           <form onSubmit={submit}>

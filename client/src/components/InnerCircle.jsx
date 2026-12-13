@@ -677,7 +677,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
               {again?.error && <p className="ic-warn">{again.error}</p>}
             </div>
           )}
-          <QuestionNotes bank={rating.mode} id={q.id} />
+          <QuestionNotes bank={rating.mode} id={q.id} question={q} source="Inner Circle" />
           <RatingBar q={q} rating={rating} onNext={onNext} />
           <button type="button" className="ic-start ic-next" onClick={onNext} autoFocus>
             {idx + 1 >= total ? 'See my results' : 'Next question'} <kbd>Enter</kbd>

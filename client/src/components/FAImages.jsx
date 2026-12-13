@@ -1,4 +1,5 @@
 import QuestionNotes from './QuestionNotes';
+import { PAUSE_EVENT } from '../questionShare';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sfx } from '../minigameSfx';
@@ -266,7 +267,7 @@ function FigurePage({ q, idx, total, seconds, score, streak, onAnswer, onNext, p
                   <figcaption>The full figure, unblurred · click to enlarge</figcaption>
                 </figure>
               )}
-              <QuestionNotes bank="fa_images" id={q.id} />
+              <QuestionNotes bank="fa_images" id={q.id} question={q} source="FA Images" />
               <FARatingBar questionId={q.id} current={rating.ratings[q.id]} onRate={rating.rate}
                 onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} />
               <button type="button" className="fai-next" onClick={onNext} autoFocus>
@@ -346,6 +347,12 @@ export default function FAImages({ onExit }) {
   const [results, setResults] = useState([]);
   const [flip, setFlip] = useState(false);
   const [paused, setPaused] = useState(false);
+  // A friend's shared question opened over this: pause (resume as usual).
+  useEffect(() => {
+    const pause = () => setPaused(true);
+    window.addEventListener(PAUSE_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_EVENT, pause);
+  }, []);
   const [musicOn, setMusicOn] = useState(musicPref);
   // "Study by your rating": every rating given in this mode, reloaded whenever
   // the opener is shown so ratings from a run just finished count straight away.

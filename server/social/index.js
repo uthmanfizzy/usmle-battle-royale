@@ -51,6 +51,8 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
 
   // Study tracker sessions (request → accept), fed by addAnswered below.
   const study = require('./studySessions')({ app, supabase, requireAuth, rateLimit, areFriends });
+  // Share a question with a friend (question pops up for them).
+  require('./questionShares')({ app, supabase, requireAuth, rateLimit, areFriends, io });
 
   // ══ Live question counter ═════════════════════════════════════════════════
   // The server is the only writer, so an in-memory copy of each row is

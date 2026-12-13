@@ -1,4 +1,5 @@
 import QuestionNotes from './QuestionNotes';
+import { PAUSE_EVENT } from '../questionShare';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { hydSfx } from '../hydSfx';
 import { uwcSfx, setUwcSound } from '../uwcSfx';
@@ -2168,6 +2169,12 @@ export default function HydQbank({ bank, onExit, exitLabel = 'HY Fun', clinic, o
   const [best, setBest] = useState(0);
   const [flash, setFlash] = useState(null);
   const [paused, setPaused] = useState(false);
+  // A friend's shared question opened over this: pause (resume as usual).
+  useEffect(() => {
+    const pause = () => setPaused(true);
+    window.addEventListener(PAUSE_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_EVENT, pause);
+  }, []);
   const [subject, setSubject] = useState(() => readSetup(bank).subject);
   const [musicOn, setMusicOn] = useState(hydMusicPref);
   const music = useRef(null);

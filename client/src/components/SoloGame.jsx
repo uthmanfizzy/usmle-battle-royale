@@ -1,4 +1,5 @@
 import QuestionNotes from './QuestionNotes';
+import { usePauseHold } from '../questionShare';
 import { useStudyActivity } from '../studyPresence';
 import { noteAnswered } from '../liveQuestions';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
@@ -514,6 +515,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Royale uses GameRoom not SoloGame). Freezes the countdown + covers the question.
   const canPause = isJourney || !!topicId || !!questionsUrl || !!providedQuestions;
   const [isPaused, setIsPaused] = useState(false);
+  const shareHold = usePauseHold();   // a friend's shared question is open over the game
   // "Report & skip" (MW Original): the question being reported, while the
   // dialog is open. Holds the question clock like a pause does.
   const [reportQ, setReportQ] = useState(null);   // { id, subject, snippet, skipping }
@@ -1150,7 +1152,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     || peekIdx !== null;
   // The question countdown's interval skips ticks while this is true, so a
   // picture hold freezes it exactly like the pause button (without the cover).
-  pausedRef.current = isPaused || devImgHolding || !!reportQ;
+  pausedRef.current = isPaused || devImgHolding || !!reportQ || shareHold;
   const [devImgMsg,   setDevImgMsg]   = useState(null);        // { field, kind: 'ok'|'err', text }
   // Every picture this explanation carries, in reading order: [{ url, pos }].
   // `pos` is where one sits in the explanation — 0 (the default) above the
@@ -3185,7 +3187,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                     );
                   })}
                 </ul>
-                <QuestionNotes bank={retireEndpoint} id={pq.id} />
+                <QuestionNotes bank={retireEndpoint} id={pq.id} question={pq} />
                 {pq.explanation && (
                   <div className="jm-peek-expl">
                     <ExplanationText text={pq.explanation} />
@@ -4110,7 +4112,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   ) : null}
                 />
               )}
-              {!hideExplanations && <QuestionNotes bank={retireEndpoint} id={q.id} />}
+              {!hideExplanations && <QuestionNotes bank={retireEndpoint} id={q.id} question={q} />}
               {!hideExplanations && canHighlight && (
                 <ExplanationHighlightToolbar
                   containerRef={explContainerRef}

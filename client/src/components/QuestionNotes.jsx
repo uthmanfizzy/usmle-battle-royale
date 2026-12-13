@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { adminHeaders } from './QuestionIssues';
 import { SERVER_URL } from '../serverUrl';
+import ShareQuestion from './ShareQuestion';
 import './QuestionNotes.css';
 
 function credentials() {
@@ -18,10 +19,13 @@ function credentials() {
   return h;
 }
 
-export default function QuestionNotes({ bank = 'questions', id, readOnly = false }) {
-  if (id == null || id === '') return null;
+// `question` (optional): the question object on screen, which adds a
+// "Share with a friend" button when its shape can be shared.
+export default function QuestionNotes({ bank = 'questions', id, readOnly = false, question = null, source = '' }) {
+  const share = question ? <ShareQuestion question={question} source={source} /> : null;
+  if (id == null || id === '') return share;
   const url = SERVER_URL + '/api/question-notes/' + encodeURIComponent(bank) + '/' + encodeURIComponent(id);
-  return <Panel key={url} url={url} readOnly={readOnly} />;
+  return <>{share}<Panel key={url} url={url} readOnly={readOnly} /></>;
 }
 
 function Panel({ url, readOnly }) {

@@ -885,7 +885,7 @@ function ReviewItem({ h, myId, open, onToggle }) {
           {peek != null && h.why?.[peek]
             ? <p className="ssp-rv-why"><b>Why not {options[peek]}?</b> {h.why[peek]}</p>
             : <p className="ssp-rv-why ok"><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
-          <QuestionNotes bank="system_sprint" id={h.id} />
+          <QuestionNotes bank="system_sprint" id={h.id} question={h} source="System Sprint" />
           {h.hyPoints?.length > 0 && <ul className="ssp-hy">{h.hyPoints.map((p, k) => <li key={k}><b>HY</b> {p}</li>)}</ul>}
         </div>
       )}

@@ -5,7 +5,7 @@ import { SERVER_URL } from '../serverUrl';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
-import { useOverlayPrefs, setOverlayPref, OPEN_TASKS } from '../overlayPrefs';
+import { useOverlayPrefs, setOverlayPref, dockTasks } from '../overlayPrefs';
 import FriendsDropdown from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import './QuickMenu.css';
@@ -17,7 +17,7 @@ import './QuickMenu.css';
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
  *   Flashcards     – opens the Flashcards box
- *   Tasks          – opens Everyday Tasks
+ *   Tasks          – your Everyday Tasks, right in the panel
  * Chats open inside the panel. Its foot turns the Tasks button and the
  * Flashcards circle on or off.
  */
@@ -88,6 +88,16 @@ function Messages({ me, unread }) {
       </ul>
     </div>
   );
+}
+
+/** A spot in the panel that Everyday Tasks draws its list into. */
+function TasksDock() {
+  const ref = useRef(null);
+  useEffect(() => {
+    dockTasks(ref.current);
+    return () => dockTasks(null);
+  }, []);
+  return <div ref={ref} className="qm-tasks" />;
 }
 
 export default function QuickMenu() {
@@ -162,7 +172,7 @@ export default function QuickMenu() {
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
     { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
     { id: 'cards', icon: '🃏', label: 'Flashcards', run: () => launch(OPEN_FLASHCARDS) },
-    { id: 'tasks', icon: '✅', label: 'Tasks', run: () => launch(OPEN_TASKS) },
+    { id: 'tasks', icon: '✅', label: 'Tasks' },
   ];
 
   return (
@@ -192,7 +202,7 @@ export default function QuickMenu() {
             ))}
           </nav>
           <div className="qm-body">
-            {tab === 'friends'
+            {tab === 'tasks' ? <TasksDock /> : tab === 'friends'
               ? <FriendsDropdown inlineChat user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
               : <Messages me={me} unread={unread} />}
           </div>
