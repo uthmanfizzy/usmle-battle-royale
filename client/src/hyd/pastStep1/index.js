@@ -347,6 +347,12 @@ export const PAPERS = [
     source: 'Step 1 practice questions reconstructed from 2019 notes 1–106 (month unclear in the heading), with illustrative details and selected comments',
     count: 106, load: () => import('./recallSet42.js').then(m => m.RECALL_SET_42),
   },
+  {
+    id: 's1-2019-23-b', step: 1, year: 2019, month: null, order: 2,
+    title: '2019 recalls (part 2)', label: '2019 · Part 2 (month unclear)',
+    source: 'Step 1 practice questions reconstructed from 2019 notes 107–218 (month unclear in the heading), with illustrative details and selected comments',
+    count: 110, load: () => import('./recallSet43.js').then(m => m.RECALL_SET_43),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
