@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getIdentity, subscribeIdentity } from '../auth';
-import { INTERVALS, MINUTE, readTasks, schedule } from './store.mjs';
+import { INTERVALS, readTasks, schedule, takeDue, snooze } from './store.mjs';
 import { chime, listenForAudio, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
+import Reminder, { intervalLabel } from './Reminder';
+import SendTask from './SendTask';
 import './tasks.css';
 
 export default function EverydayTasks() {
@@ -20,6 +22,15 @@ function TaskList({ storageKey, visitor, owner }) {
   const [list, setList] = useState(() => readTasks(storageKey));
   const [open, setOpen] = useState(location.hash === '#everyday-tasks');
   const count = inbox.items.filter(t => !t.done).length + list.items.filter(t => !t.done).length;
+  const [friend, setFriend] = useState(null);
+  // The dashboard dropdown closes on outside clicks. Keep the composer here
+  // so using the form never loses the selected friend or an unsent draft.
+  useEffect(() => {
+    if (!account) return;
+    const compose = event => { setOpen(false); setFriend(event.detail); };
+    window.addEventListener('mv-send-task', compose);
+    return () => window.removeEventListener('mv-send-task', compose);
+  }, [account]);
   const [notice, setNotice] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
   const [text, setText] = useState('');
@@ -32,7 +43,7 @@ function TaskList({ storageKey, visitor, owner }) {
   function save(next) {
     const value = schedule(next);
     setList(value);
-    if (!value.next) setNotice(false);
+    if (!value.items.some(t => !t.done)) setNotice(false);
     try {
       localStorage.setItem(storageKey, JSON.stringify(value));
       setUnsaved(false);
@@ -49,7 +60,7 @@ function TaskList({ storageKey, visitor, owner }) {
     return () => window.removeEventListener('storage', sync);
   }, [storageKey]);
 
-  // Keep one deadline across reloads and route changes. A background tab
+  // Wake at the earliest individual deadline. A background tab
   // waits until it is visible, then shows at most one overdue reminder.
   useEffect(() => {
     if (!list.next || open) return;
@@ -62,8 +73,9 @@ function TaskList({ storageKey, visitor, owner }) {
         timer = setTimeout(check, Math.min(remaining, 2147483647));
         return;
       }
-      save(schedule(list, Date.now(), true));
-      setNotice(true);
+      const result = takeDue(list);
+      save(result.list);
+      setNotice(result.due);
       chime();
     }
     check();
@@ -86,7 +98,6 @@ function TaskList({ storageKey, visitor, owner }) {
     setOpen(true);
   }
   function close() {
-    if (list.next && list.next <= Date.now()) save(schedule(list, Date.now(), true));
     inbox.dismiss();
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
@@ -121,6 +132,9 @@ function TaskList({ storageKey, visitor, owner }) {
           if (editing === task.id) resetForm();
           save({ ...list, items: list.items.filter(t => t.id !== task.id) });
         }}>×</button>
+        {!task.done && <Reminder title={task.text} minutes={task.minutes} next={task.next} defaultMinutes={list.minutes}
+          onSave={(minutes, at) => save({ ...list, items: list.items.map(t => t.id === task.id
+            ? { ...t, minutes, next: at ? Date.parse(at) : 0, once: minutes === 0 && !!at } : t) })} />}
       </li>
     );
   }
@@ -130,6 +144,7 @@ function TaskList({ storageKey, visitor, owner }) {
       e.stopPropagation();
       if (e.key === 'Escape' && open) close();
     }} onKeyUp={e => e.stopPropagation()}>
+      {friend && <SendTask friend={friend} onClose={() => setFriend(null)} />}
       <button ref={trigger} className="mvt-trigger" title="Everyday tasks" aria-label={'Tasks, ' + count + ' outstanding'}
         aria-expanded={open} onClick={open ? close : show}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -141,7 +156,7 @@ function TaskList({ storageKey, visitor, owner }) {
       {open && (
         <section className="mvt-panel" aria-label="Everyday tasks">
           <header><strong>Everyday tasks</strong><button aria-label="Close tasks" onClick={close}>×</button></header>
-          {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks by link.</small>}
+          {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks from friends or by link.</small>}
           <strong>Personal tasks</strong>
           <form onSubmit={submit}>
             <input ref={input} autoFocus value={text} maxLength={160} placeholder="What do you need to do?"
@@ -153,9 +168,9 @@ function TaskList({ storageKey, visitor, owner }) {
             {pending.length ? <ul>{pending.map(row)}</ul> : <p>No outstanding tasks</p>}
             {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
           </div>
-          <label className="mvt-timing">Remind me
+          <label className="mvt-timing">Personal default
             <select value={list.minutes} onChange={e => save(schedule({ ...list, minutes: Number(e.target.value) }, Date.now(), true))}>
-              {INTERVALS.map(m => <option key={m} value={m}>{m ? 'Every ' + m + ' min' : 'Off'}</option>)}
+              {INTERVALS.map(m => <option key={m} value={m}>{intervalLabel(m)}</option>)}
             </select>
           </label>
           <small>{visitor ? 'Shared visitor list on this browser. Sign in for a separate list.' : 'Personal tasks stay on this browser.'} Reminders appear while Medvale is open, even during games.</small>
@@ -173,13 +188,13 @@ function TaskList({ storageKey, visitor, owner }) {
       {!inbox.alert && notice && pending.length > 0 && (
         <aside className="mvt-notice">
           <div role="status">
-            <strong>{pending.length} outstanding {pending.length === 1 ? 'task' : 'tasks'}</strong>
-            {pending.slice(0, 3).map(t => <p key={t.id}>{t.text}</p>)}
-            {pending.length > 3 && <small>+ {pending.length - 3} more</small>}
+            <strong>{notice.length} {notice.length === 1 ? 'task reminder' : 'task reminders'}</strong>
+            {notice.slice(0, 3).map(t => <p key={t.id}>{t.text}</p>)}
+            {notice.length > 3 && <small>+ {notice.length - 3} more</small>}
           </div>
           <footer>
             <button className="mvt-accent" onClick={show}>View tasks</button>
-            <button onClick={() => { save({ ...list, next: Date.now() + 10 * MINUTE }); setNotice(false); }}>Snooze 10 min</button>
+            <button onClick={() => { save(snooze(list, notice)); setNotice(false); }}>Snooze 10 min</button>
             <button aria-label="Dismiss reminder" onClick={() => setNotice(false)}>×</button>
           </footer>
         </aside>

@@ -1,3 +1,4 @@
+import { useLocalToday } from '../utils/useLocalToday';
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { getToken, fetchMe, getCachedUser, setCachedUser, authFetch, authHeaders } from '../auth';
@@ -116,6 +117,8 @@ export default function ProgressPage() {
   const [viewedId, setViewedId] = useState(paramId || null);
   const [myId]                  = useState(() => getCachedUser()?.id || null);
   const [data,  setData]  = useState(null);   // /api/users/:id/mastery response
+  const localToday = useLocalToday();
+  const [calendarToday, setCalendarToday] = useState(null);
   const [study, setStudy] = useState(null);   // /api/users/:id/study-stats response
   const [gameStats, setGameStats] = useState(null); // /api/users/:id/game-stats response
   const [gear,  setGear]  = useState([]);     // /api/users/:id/gear response (shop collection)
@@ -169,7 +172,7 @@ export default function ProgressPage() {
       .then(([m, s, g, gr]) => { if (!cancelled) { setData(m); setStudy(s); setGameStats(g); setGear(gr?.gear || []); setLoading(false); } })
       .catch(() => { if (!cancelled) { setError('Player not found.'); setLoading(false); } });
     return () => { cancelled = true; };
-  }, [viewedId]);
+  }, [viewedId, localToday]);
 
   const isOwn = !!viewedId && !!myId && viewedId === myId;
 
@@ -318,7 +321,7 @@ export default function ProgressPage() {
             <span className="pp-stat-key">Total</span>
           </div>
           <div className="pp-stat">
-            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(study?.today_seconds)}</span>
+            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(calendarToday?.day === localToday && calendarToday?.userId === viewedId ? calendarToday.seconds : study?.today_seconds)}</span>
             <span className="pp-stat-key">Today</span>
           </div>
           <div className="pp-stat">
@@ -331,7 +334,7 @@ export default function ProgressPage() {
           </div>
         </div>
 
-        <StudyCalendar userId={viewedId} />
+        <StudyCalendar key={localToday} userId={viewedId} onToday={setCalendarToday} />
 
         {/* The calendar shows how MUCH was studied per day; the activity log
             shows WHAT was played on a given day. Carries viewedId so the link
@@ -598,7 +601,7 @@ export default function ProgressPage() {
           <div className="pp-page cpp-page">
             <section className="cs-panel cpp-study" aria-label="Study time">
               <div className="cs-panel-in">
-                <StudyCalendar
+                <StudyCalendar key={localToday}
                   userId={viewedId}
                   variant="celestial"
                   onSeeActivity={() => document.getElementById('cpp-activity')?.scrollIntoView({ behavior: 'smooth' })}

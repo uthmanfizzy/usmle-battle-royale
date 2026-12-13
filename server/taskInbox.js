@@ -2,7 +2,13 @@ const { randomBytes, randomUUID } = require('node:crypto');
 const { taskPush, allowedEndpoint } = require('./taskPush');
 
 const token = () => randomBytes(32).toString('base64url');
-const next = minutes => minutes ? new Date(Date.now() + minutes * 60000).toISOString() : null;
+// Keep the original clock time even if a scan fires late or the server was down.
+function next(minutes, previous = null, now = Date.now()) {
+  if (!minutes) return null;
+  const interval = minutes * 60000;
+  const anchor = previous ? Date.parse(previous) : now;
+  return new Date(anchor + (Math.floor((now - anchor) / interval) + 1) * interval).toISOString();
+}
 
 function submission({ text, deadline } = {}) {
   if (typeof text !== 'string' || !text.trim() || text.length > 160) return null;
@@ -16,8 +22,11 @@ function change(task, action) {
   if (typeof action.done === 'boolean') {
     return { done: action.done, next_at: action.done ? null : next(task.minutes) };
   }
-  if (!task.done && [0, 5, 15, 30, 60, 120].includes(action.minutes)) {
-    return { minutes: action.minutes, next_at: next(action.minutes) };
+  if (!task.done && Number.isInteger(action.minutes) && action.minutes >= 0 && action.minutes <= 525600) {
+    const first = action.firstAt;
+    if (first != null && (typeof first !== 'string' || !(Date.parse(first) > Date.now()) ||
+        new Date(first).toISOString() !== first)) return null;
+    return { minutes: action.minutes, next_at: first ?? next(action.minutes) };
   }
   return null;
 }
@@ -86,6 +95,32 @@ function attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret
     res.status(201).json({ sent: true });
   }));
 
+  app.post(api + '/friend', requireAuth, rateLimit(10, 60000), route(async (req, res, sender) => {
+    const { recipient, text, deadline } = req.body;
+    if (typeof recipient !== 'string' || recipient === sender || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(recipient))
+      return res.status(403).json({ error: 'Choose a friend.' });
+    // Either party may have initiated the friendship. An invitation alone
+    // never grants permission to send a task.
+    const accepted = (a, b) => read(supabase.from('friends').select('id')
+      .eq('user_id', a).eq('friend_id', b).eq('status', 'accepted').limit(1));
+    const pairs = await Promise.all([accepted(sender, recipient), accepted(recipient, sender)]);
+    if (!pairs.some(rows => rows.length))
+      return res.status(403).json({ error: 'You can only send tasks to accepted friends.' });
+    const profile = await read(supabase.from('users').select('username').eq('id', sender).single());
+    const name = (profile.username || 'Friend').trim().replace(/\s+/g, ' ').slice(0, 40);
+    const task = submission({ text, deadline });
+    if (!task) return res.status(400).json({ error: 'Enter a task and use a future deadline or leave it blank.' });
+    task.body = 'From ' + name + '\n' + task.body;
+    if (task.body.length > 160)
+      return res.status(400).json({ error: 'Shorten the task by ' + (task.body.length - 160) + ' characters.' });
+
+    // Create a recipient inbox if needed without rotating or exposing any link.
+    await read(links().upsert({ owner: recipient, token: token() }, { onConflict: 'owner', ignoreDuplicates: true }));
+    await read(tasks().insert({ ...task, owner: recipient }));
+    notify(recipient, task.id);
+    res.status(201).json({ sent: true });
+  }));
+
   app.post(api + '/device', requireAuth, rateLimit(20, 60000), route(async (req, res, owner) => {
     const { endpoint, enabled } = req.body;
     if (!allowedEndpoint(endpoint) || typeof enabled !== 'boolean')
@@ -104,8 +139,11 @@ function attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret
     } else {
       const patch = change(task, req.body);
       if (!patch) return res.sendStatus(400);
-      const updated = await read(mine(tasks().update(patch)).eq('done', task.done)
-        .eq('minutes', task.minutes).select('id').maybeSingle());
+      const update = mine(tasks().update(patch)).eq('done', task.done).eq('minutes', task.minutes);
+      const current = task.next_at ? update.eq('next_at', task.next_at) : update.is('next_at', null);
+      const { data: updated, error } = await current.select('id').maybeSingle();
+      if (error?.code === '23514') return res.status(409).json({ error: 'This interval needs the task reminder database update.' });
+      if (error) throw error;
       if (!updated) return res.sendStatus(409);
     }
     events.to(owner).emit('changed');
@@ -119,7 +157,7 @@ function attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret
         const due = await read(tasks().select('id,owner,minutes,next_at').eq('done', false)
           .lte('next_at', new Date().toISOString()).order('next_at').limit(100));
         await Promise.all(due.map(async task => {
-          const claimed = await read(tasks().update({ next_at: next(task.minutes), reminded_at: new Date().toISOString() })
+          const claimed = await read(tasks().update({ next_at: next(task.minutes, task.next_at), reminded_at: new Date().toISOString() })
             .eq('id', task.id).eq('done', false).eq('next_at', task.next_at).select('id').maybeSingle());
           if (claimed) notify(task.owner, task.id);
         }));
@@ -130,4 +168,4 @@ function attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret
   }
 }
 
-module.exports = { attach, submission, change };
+module.exports = { attach, submission, change, next };

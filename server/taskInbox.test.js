@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { attach, change, submission } = require('./taskInbox');
+const { attach, change, submission, next } = require('./taskInbox');
 const { taskPush, allowedEndpoint } = require('./taskPush');
 
 test('submission validates text and optional deadline, ignores sender settings', t => {
@@ -22,7 +22,7 @@ test('hourly changes reset the timer, off and completion stop it, reopen respect
   const hourly = change({ done: false }, { minutes: 60 });
   assert.equal(Date.parse(hourly.next_at), 3610000);
   assert.equal(change(hourly, { minutes: 0 }).next_at, null);
-  assert.equal(change(hourly, { minutes: 1 }), null);
+  assert.equal(change(hourly, { minutes: -1 }), null);
   const done = { ...hourly, ...change(hourly, { done: true }) };
   assert.equal(done.next_at, null);
   assert.equal(change(done, { minutes: 5 }), null);
@@ -70,4 +70,70 @@ test('push uses a stable key, restricts destinations and drops expired subscript
     return { status: 410 };
   });
   assert.equal(await service.send('https://fcm.googleapis.com/test'), false);
+});
+
+test('custom and one-off schedules validate, preserve cadence and skip missed intervals', t => {
+  t.mock.timers.enable({ apis: ['Date'], now: 10000 });
+  const firstAt = '2026-12-14T09:30:00.000Z';
+  assert.equal(change({}, { minutes: 1440, firstAt }).next_at, firstAt);
+  assert.equal(change({}, { minutes: 0, firstAt }).next_at, firstAt);
+  assert.equal(next(0, firstAt), null);
+  assert.equal(next(1440, firstAt, Date.parse('2026-12-17T09:30:12Z')), '2026-12-18T09:30:00.000Z');
+  assert.equal(Date.parse(change({}, { minutes: 47 }).next_at), 10000 + 47 * 60000);
+  for (const minutes of [null, -10, 1.5, 525601, '60']) assert.equal(change({}, { minutes }), null);
+  for (const firstAt of ['bad', 456, '1970-01-01T00:00:00.000Z']) assert.equal(change({}, { minutes: 0, firstAt }), null);
+});
+
+test('friend tasks require an accepted relationship, use the signed-in name and preserve existing links', async () => {
+  const posts = {};
+  const auth = () => {};
+  const events = [];
+  const room = { use() {}, on() {}, to: owner => ({ emit: (...args) => events.push([owner, ...args]) }) };
+  let inserted;
+  const friend = 'f0000000-0000-0000-0000-000000000001';
+  const pending = 'f0000000-0000-0000-0000-000000000002';
+  const db = {
+    friends: { select() {
+      const filters = {};
+      return {
+        eq(key, value) { filters[key] = value; return this; },
+        limit() {
+          assert.equal(filters.status, 'accepted');
+          return { data: filters.user_id === friend && filters.friend_id === 'me' ? [{ id: 1 }] : [] };
+        },
+      };
+    } },
+    users: { select: () => ({ eq: (key, sender) => {
+      assert.equal(sender, 'me');
+      return { single: () => ({ data: { username: 'Jamie' } }) };
+    } }) },
+    task_links: { upsert(row, opts) {
+      assert.equal(row.owner, friend);
+      assert.equal(opts.ignoreDuplicates, true);
+      return {};
+    } },
+    task_requests: { insert: row => { inserted = row; return {}; } },
+    task_devices: { select: () => ({ eq: () => ({ data: [] }) }) },
+  };
+  const app = { get() {}, patch() {}, post(path, ...handlers) { posts[path] = handlers; } };
+  attach({ app, io: { of: () => room }, secret: 'test', rateLimit: () => {}, requireAuth: auth,
+    supabase: { from: name => db[name] } });
+  const handlers = posts['/api/task-inbox/friend'];
+  assert.equal(handlers[0], auth);
+  const res = { set() {}, status(code) { this.code = code; return this; }, json(data) { this.data = data; } };
+  const send = recipient => handlers.at(-1)({ userId: 'me', body: {
+    recipient, text: 'Call home', name: 'spoof', owner: 'other', minutes: 1,
+  } }, res);
+  for (const id of ['me', 'stranger', pending]) {
+    await send(id);
+    assert.equal(res.code, 403);
+    assert.equal(inserted, undefined);
+  }
+  await send(friend);
+  assert.equal(res.code, 201);
+  assert.deepEqual(res.data, { sent: true });
+  assert.equal(inserted.body, 'From Jamie\nCall home');
+  assert.equal(inserted.owner, friend);
+  assert.equal(inserted.minutes, undefined);
+  assert.deepEqual(events, [[friend, 'changed', inserted.id]]);
 });

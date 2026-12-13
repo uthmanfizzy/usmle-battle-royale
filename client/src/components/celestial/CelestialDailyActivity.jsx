@@ -1,3 +1,5 @@
+import { useLocalToday } from '../../utils/useLocalToday';
+import { readActivityDay, shiftDate } from '../../utils/activityDay.mjs';
 import { useEffect, useState } from 'react';
 import { SERVER_URL } from '../../serverUrl';
 import { authHeaders } from '../../auth';
@@ -15,10 +17,6 @@ import './CelestialDailyActivity.css';
  */
 
 const DAYS = 7;
-// Local calendar dates, so "today" here is the same day the study calendar
-// above marks as today.
-const ymd = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-
 function dur(secs) {
   const m = Math.round((secs || 0) / 60);
   if (m < 60) return `${m}m`;
@@ -46,23 +44,22 @@ function shape(sessions) {
 }
 
 export default function CelestialDailyActivity({ userId, anchorId }) {
+  const today = useLocalToday();
   const [days, setDays] = useState(null);
 
   useEffect(() => {
     if (!userId) return undefined;
     let off = false;
-    const now = Date.now();
-    const dates = Array.from({ length: DAYS }, (_, i) => ymd(now - i * 86400000));
+    setDays(null);
+    const dates = Array.from({ length: DAYS }, (_, i) => shiftDate(today, -i));
     Promise.all(dates.map(date =>
-      fetch(`${SERVER_URL}/api/users/${userId}/activity-sessions?date=${date}&tz=${new Date().getTimezoneOffset()}`, { headers: authHeaders() })
-        .then(r => (r.ok ? r.json() : { sessions: [] }))
+      readActivityDay(`${SERVER_URL}/api/users/${userId}/activity-sessions`, date, authHeaders())
         .then(d => ({ date, sessions: shape(d.sessions), hidden: d.hidden ? (d.visibility || 'private') : null }))
         .catch(() => ({ date, sessions: [] })),
     )).then(list => { if (!off) setDays(list); });
     return () => { off = true; };
-  }, [userId]);
+  }, [userId, today]);
 
-  const today = ymd(Date.now());
   const last = days?.[0]?.date || today;
   const label = new Date(`${last}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
@@ -90,9 +87,9 @@ export default function CelestialDailyActivity({ userId, anchorId }) {
             <div className="cda-main">
               <div className="cda-track" aria-hidden="true">
                 {sessions.map(s => {
-                  const a = dayFrac(s.start);
+                  const a = dayFrac(Math.max(s.start, Date.parse(date + 'T00:00:00')));
                   let b = dayFrac(s.end);
-                  if (b < a) b = 1;   // ran past midnight
+                  if (b < a) b = a;   // repeated hour during a clock change
                   return <span key={s.id} className="cda-bar" style={{ left: `${a * 100}%`, width: `max(10px, ${(b - a) * 100}%)` }} />;
                 })}
               </div>

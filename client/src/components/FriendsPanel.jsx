@@ -195,6 +195,9 @@ export default function FriendsPanel({ user, onClose, onInviteToGame, isDropdown
                   </div>
                 </div>
                 <div className="friend-actions">
+                  <button type="button" className="friend-action-btn" title="Send task"
+                    aria-label={`Send task to ${friend.username}`}
+                    onClick={() => window.dispatchEvent(new CustomEvent('mv-send-task', { detail: friend }))}>☑</button>
                   {onInviteToGame && (
                     <button
                       className="friend-action-btn friend-action-btn--invite"

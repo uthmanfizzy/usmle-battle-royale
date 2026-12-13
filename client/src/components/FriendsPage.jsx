@@ -339,6 +339,10 @@ export default function FriendsPage({ user, bannerArt }) {
                   <ChatIcon className="fp-act-icon" /><span className="fp-act-label">Chat</span>
                   {unread.counts[f.id] > 0 && <span className="fp-unread" aria-label={`${unread.counts[f.id]} unread`}>{unread.counts[f.id] > 9 ? '9+' : unread.counts[f.id]}</span>}
                 </button>
+                <button type="button" className="fp-act" aria-label={`Send task to ${f.username}`} title="Send task"
+                  onClick={() => window.dispatchEvent(new CustomEvent('mv-send-task', { detail: f }))}>
+                  <span aria-hidden="true">☑</span><span className="fp-act-label">Task</span>
+                </button>
                 {f.status.lobby ? (
                   <button type="button" className="fp-act fp-act--accept"
                     title={`Join ${f.username}'s ${MODE_NAMES[f.status.lobby.gameMode] || 'lobby'}`}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { taskSender } from './alerts.mjs';
-import { INTERVALS } from './store.mjs';
+import Reminder from './Reminder';
 
 export function Deadline({ task }) {
   if (!task.deadline) return null;
@@ -19,8 +19,8 @@ export default function Received({ inbox }) {
   async function run(action) {
     setBusy(true);
     setMessage('');
-    try { await action(); }
-    catch (err) { setMessage(err.message); }
+    try { await action(); return true; }
+    catch (err) { setMessage(err.message); return false; }
     finally { setBusy(false); }
   }
   const link = () => run(async () => {
@@ -37,12 +37,8 @@ export default function Received({ inbox }) {
         <span>{name && <small className="mvt-due">From {name}</small>}{text}<Deadline task={task} /></span>
       </label>
       <button disabled={busy} aria-label={'Delete ' + task.body} onClick={() => change(task, { remove: true })}>×</button>
-      {!task.done && <label className="mvt-repeat">Remind me
-        <select disabled={busy} value={task.minutes} aria-label={'Reminder for ' + task.body}
-          onChange={e => change(task, { minutes: Number(e.target.value) })}>
-          {INTERVALS.map(m => <option key={m} value={m}>{m === 60 ? 'Every hour' : m ? 'Every ' + m + ' min' : 'Off'}</option>)}
-        </select>
-      </label>}
+      {!task.done && <Reminder title={text} minutes={task.minutes} next={task.next_at} disabled={busy}
+        onSave={(minutes, firstAt) => change(task, { minutes, firstAt })} />}
     </li>;
   }
   const completed = inbox.items.filter(t => t.done);
