@@ -1,4 +1,4 @@
-import socket from './socket';
+import socket, { connectSocket } from './socket';
 import { getToken } from './auth';
 
 // Joining a friend's lobby from anywhere in the app. The game itself lives in
@@ -36,12 +36,7 @@ export function inviteFriend(friendId) {
 // Signed-in pages that are not the game still need a live socket to receive
 // invites. Safe to call repeatedly.
 export function ensureInviteSocket() {
-  const token = getToken();
-  if (!token) return;
-  if (!socket.connected) {
-    socket.auth = { token, tzOffset: new Date().getTimezoneOffset() };
-    socket.connect();
-  }
+  if (getToken()) connectSocket();
 }
 
 export const MODE_NAMES = {

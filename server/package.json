@@ -2,6 +2,7 @@
   "name": "usmle-battle-royale-server",
   "version": "1.0.0",
   "scripts": {
+    "test": "node --test",
     "start": "node index.js",
     "dev": "nodemon index.js"
   },

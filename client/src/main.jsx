@@ -203,7 +203,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
               <Routes>
                 <Route path="/admin/*"        element={<AdminApp />} />
                 <Route path="/auth/callback"  element={<AuthCallback />} />
-                <Route path="/dashboard"      element={<DashboardPage />} />
+                <Route path="/dashboard"      element={<RouteErrorBoundary name="Dashboard"><DashboardPage /></RouteErrorBoundary>} />
                 <Route path="/stats"          element={<RouteErrorBoundary name="StatsPage"><StatsPage /></RouteErrorBoundary>} />
                 <Route path="/progress/:userId?" element={<RouteErrorBoundary name="ProgressPage"><ProgressPage /></RouteErrorBoundary>} />
                 <Route path="/activity/:userId?" element={<RouteErrorBoundary name="ActivityPage"><ActivityPage /></RouteErrorBoundary>} />

@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import Dashboard from './Dashboard';
 import DashboardNew from './DashboardNew';
 import { useGameSettings } from '../contexts/GameSettingsContext';
 import { useTheme } from '../theme';
-import { getToken, clearToken, fetchMe, getCachedUser, setCachedUser, redirectToGoogle } from '../auth';
+import { clearToken, setCachedUser, redirectToGoogle } from '../auth';
+
+import { useProfile } from '../app/useProfile';
+import ProfileRetry from './ProfileRetry';
 
 export default function DashboardPage() {
-  const [user, setUser] = useState(getCachedUser);
-  const [isGuest, setIsGuest] = useState(false);
+  const { user, setUser, status, retry } = useProfile();
   // Admin-toggled dashboard shell: false/absent = current UI (default),
   // true = new bottom-nav shell (DashboardNew). Switchable anytime in /admin.
   const { settings } = useGameSettings();
@@ -16,24 +18,10 @@ export default function DashboardPage() {
   const { theme } = useTheme() || {};
 
   useEffect(() => {
-    const token = getToken();
-    if (!token) {
-      setIsGuest(true);
-      return;
-    }
-    fetchMe().then(me => {
-      if (me && !me.username) {
-        // Signed up but never picked a name (closed the tab on the setup page,
-        // or came straight here) — pick one before anything else.
-        window.location.replace('/username-setup');
-      } else if (me) {
-        setUser(me);
-      } else {
-        clearToken();
-        window.location.href = '/';
-      }
-    });
-  }, []);
+    if (user && !user.username) window.location.replace('/username-setup');
+  }, [user]);
+
+  if (status === 'failed') return <ProfileRetry onRetry={retry} />;
 
   function handlePlayNow() {
     window.location.href = '/?play=1';
@@ -49,7 +37,7 @@ export default function DashboardPage() {
     setCachedUser(updatedUser);
   }
 
-  if (isGuest) {
+  if (status === 'guest') {
     return (
       <div className="screen entry-screen">
         <div className="entry-card" style={{ textAlign: 'center' }}>
@@ -81,7 +69,7 @@ export default function DashboardPage() {
     );
   }
 
-  if (!user) {
+  if (!user?.username) {
     return (
       <div className="screen entry-screen">
         <div className="spinner" style={{ width: 52, height: 52 }} />

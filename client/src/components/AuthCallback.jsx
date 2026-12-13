@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { setToken, fetchMe } from '../auth';
+import { setToken, fetchMe, getToken } from '../auth';
+import ProfileRetry from './ProfileRetry';
 import WelcomeOverlay from './WelcomeOverlay';
 
 export default function AuthCallback() {
@@ -7,6 +8,9 @@ export default function AuthCallback() {
   // the overlay's hold; `username` is empty for a brand-new account that still
   // has to pick one, which WelcomeOverlay renders as "Your saga begins."
   const [welcome, setWelcome] = useState(null);
+
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -19,7 +23,9 @@ export default function AuthCallback() {
     }
 
     setToken(token);
-    fetchMe().then(user => {
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(user => {
+      if (controller.signal.aborted) return;
       if (user) {
         // Auth has genuinely succeeded here — this is the earliest honest
         // point to welcome them, and the first point the real username exists.
@@ -27,11 +33,19 @@ export default function AuthCallback() {
           username: user.username || '',
           to: user.username ? '/dashboard' : '/username-setup',
         });
+      } else if (getToken()) {
+        setFailed(true);
       } else {
         window.location.replace('/?auth_error=profile_failed');
       }
     });
-  }, []);
+    return () => controller.abort();
+  }, [attempt]);
+
+  if (failed) return <ProfileRetry onRetry={() => {
+    setFailed(false);
+    setAttempt(n => n + 1);
+  }} />;
 
   if (welcome) {
     return (

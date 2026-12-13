@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { getToken, clearToken, fetchMe, authFetch } from '../auth';
+import { useProfile } from '../app/useProfile';
+import ProfileRetry from './ProfileRetry';
+import { authFetch } from '../auth';
 import { getMasteryColor, getRingColor } from '../utils/masteryColors';
 import './StatsPage.css';
 
@@ -775,38 +777,36 @@ function LoadingScreen() {
 // ── Main ───────────────────────────────────────────────────────────────────────
 
 export default function StatsPage() {
-  const [user,        setUser]        = useState(null);
+  const { user, status, retry } = useProfile();
   const [globalRank,  setGlobalRank]  = useState(null);
   const [xpHistory,   setXpHistory]   = useState(null);
   const [globalStats, setGlobalStats] = useState(null);
-  const [ready,       setReady]       = useState(false);
 
   useEffect(() => {
-    if (!getToken()) { window.location.href = '/'; return; }
+    if (status === 'guest') window.location.replace('/');
+    if (!user) return;
+    let active = true;
+    playAchievementSound();
 
-    fetchMe().then(me => {
-      if (!me) { clearToken(); window.location.href = '/'; return; }
-      setUser(me);
-      setReady(true);
-      playAchievementSound();
+    // Parallel fetch: rank, XP history, global stats
+    Promise.all([
+      authFetch('/api/leaderboard/players').then(r => r.ok ? r.json() : null),
+      authFetch('/api/stats/xp-history').then(r => r.ok ? r.json() : null),
+      authFetch('/api/stats/global').then(r => r.ok ? r.json() : null),
+    ]).then(([lb, hist, global]) => {
+      if (!active) return;
+      if (lb?.players) {
+        const found = lb.players.find(p => p.id === user.id);
+        if (found) setGlobalRank(found.rank);
+      }
+      if (hist?.days)  setXpHistory(hist.days);
+      if (global)      setGlobalStats(global);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [user, status]);
 
-      // Parallel fetch: rank, XP history, global stats
-      Promise.all([
-        authFetch('/api/leaderboard/players').then(r => r.ok ? r.json() : null),
-        authFetch('/api/stats/xp-history').then(r => r.ok ? r.json() : null),
-        authFetch('/api/stats/global').then(r => r.ok ? r.json() : null),
-      ]).then(([lb, hist, global]) => {
-        if (lb?.players) {
-          const found = lb.players.find(p => p.id === me.id);
-          if (found) setGlobalRank(found.rank);
-        }
-        if (hist?.days)  setXpHistory(hist.days);
-        if (global)      setGlobalStats(global);
-      }).catch(() => {});
-    });
-  }, []);
-
-  if (!ready) return <LoadingScreen />;
+  if (status === 'failed') return <ProfileRetry onRetry={retry} />;
+  if (!user) return <LoadingScreen />;
 
   return (
     <div className="sp">
