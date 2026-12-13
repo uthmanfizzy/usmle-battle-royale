@@ -195,6 +195,12 @@ export default function PastUsmle({ onExit }) {
             <div className="ps1-verdict">{ok ? '✅ Correct' : `❌ The answer is ${LETTERS[item.order.indexOf(q.a)]}: ${q.o[q.a]}`}</div>
             <p className="ps1-why"><b>Why:</b> {q.why}</p>
             {q.note && <p className="ps1-note"><b>From the recall:</b> {q.note}</p>}
+            {q.comments?.length > 0 && (
+              <section className="ps1-note" aria-label="Comments">
+                <b>Comments</b>
+                {q.comments.map((comment, i) => <div key={i}>{comment}</div>)}
+              </section>
+            )}
             <FARatingBar questionId={item.key} current={ratings[item.key]} onRate={rate} onNext={() => next(run.i)} problem={problem} signedIn={signedIn} />
             {problem === 'missing_mode' && <p className="ps1-warn">Ratings are not saving yet: past-usmle-ratings-migration.sql needs running in the database.</p>}
             <button type="button" className="ps1-next" onClick={() => next(run.i)} autoFocus>
