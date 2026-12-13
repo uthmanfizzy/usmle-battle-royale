@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Backdrop, BANKS } from './HydQbank';
+import { Backdrop } from './HydBackdrop';
+import { HY_PREFERENCES } from '../hyd/preferences';
 import { useUwcPrefs, uwcScreenProps, UwcSettings } from './UwcExtras';
 import './HydQbank.css';
 import './HyFun.css';
@@ -25,7 +26,6 @@ import './HyFun.css';
  * Step 2 CK has its own HY Fun (/hy-fun-step2, `step={2}`): the same hub with
  * its own banks, none of Step 1's. First: Best Next Step.
  */
-const HYF = BANKS.diseases;
 const TILES = [
   {
     id: 'diseases', href: '/hy-diseases', rapid: '/hy-diseases-rapid', icon: '🩺', name: 'HY Diseases', tone: 'diseases',
@@ -93,7 +93,7 @@ const TILES_STEP2 = [
 export default function HyFun({ onExit, step = 1 }) {
   const step2 = step === 2;
   const tiles = step2 ? TILES_STEP2 : TILES;
-  const [prefs, setPref, reset] = useUwcPrefs(HYF.prefsKey, HYF.prefDefaults);
+  const [prefs, setPref, reset] = useUwcPrefs(HY_PREFERENCES.prefsKey, HY_PREFERENCES.prefDefaults);
   const [open, setOpen] = useState(false);
   return (
     <div className="hq-screen hq-screen--uwc hq-screen--hyf hf-screen" {...uwcScreenProps(prefs)}>

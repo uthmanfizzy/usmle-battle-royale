@@ -90,6 +90,7 @@ export default function LandingHero({ onEnter, onTrailer, onNav }) {
       <div className="lh-art" ref={artRef}>
         <img
           src="/assets/medvale-hero-medic.webp"
+          width="1152" height="907" fetchpriority="high"
           alt="A Medvale medic seen from behind in a tattered black cloak, holding a thorned staff crowned with a burning green crystal"
         />
         <div className="lh-glow" aria-hidden="true" />
@@ -100,7 +101,7 @@ export default function LandingHero({ onEnter, onTrailer, onNav }) {
 
       <header className="lh-header">
         <a className="lh-link lh-logo" href="#top" onClick={(e) => nav(e, 'top')} onMouseEnter={() => sfx('hover')}>
-          <img src="/assets/medvale-logo.webp" alt="Medvale" />
+          <img src="/assets/medvale-logo-560.webp" width="560" height="222" alt="Medvale" />
         </a>
         <nav className="lh-nav" aria-label="Primary">
           <a className="lh-link lh-nav-link" href="#lore" onClick={(e) => nav(e, 'lore')} onMouseEnter={() => sfx('hover')}>Story</a>

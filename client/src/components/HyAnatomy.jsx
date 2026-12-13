@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/anatomy';
 
 /**
  * HY Anatomy: the HY Fun Qbank on the "100 most important D&GA conceptions"
@@ -16,7 +17,7 @@ export default function HyAnatomy({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="anatomy"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun"
       progress={progress}

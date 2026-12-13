@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Backdrop } from './HydQbank';
+import { useStudyLoader } from '../app/useStudyLoader';
+import { Backdrop } from './HydBackdrop';
 import { PAPERS, MONTHS, STEPS } from '../hyd/pastStep1';
 import { useStudySession } from '../studySession';
 import { useFaRatings, useMyFaRatings, FARatingBar, FA_RATING_FILTERS } from './FARatings';
@@ -63,6 +64,7 @@ export default function PastUsmle({ onExit }) {
   const [step, setStep] = useState(STEPS.some(s => s.id === startStep) ? startStep : null);
   const [year, setYear] = useState(null);
   const [paper, setPaper] = useState(null);
+  const papers = useStudyLoader();
   const [run, setRun] = useState(null); // { items, i, picked, right }
   const [zoom, setZoom] = useState(false);
 
@@ -82,8 +84,11 @@ export default function PastUsmle({ onExit }) {
 
   const paperScore = (p) => {
     let seen = 0, right = 0;
-    p.questions.forEach((_, i) => { const r = results[qid(p, i)]; if (r != null) { seen++; right += r; } });
-    return { seen, right, total: p.questions.length };
+    for (let i = 0; i < p.count; i++) {
+      const r = results[qid(p, i)];
+      if (r != null) { seen++; right += r; }
+    }
+    return { seen, right, total: p.count };
   };
 
   // which: 'all' | 'missed' | a rating key ('unrated' = never rated).
@@ -137,6 +142,7 @@ export default function PastUsmle({ onExit }) {
   });
 
   const back = () => {
+    papers.cancel();
     if (run) { if (!done) study.flush(); setRun(null); setZoom(false); return; }
     if (paper) { setPaper(null); return; }
     if (year != null && years.length > 1) { setYear(null); return; }
@@ -258,7 +264,7 @@ export default function PastUsmle({ onExit }) {
         <div className="ps1-exams">
           {STEPS.map(s => {
             const ps = PAPERS.filter(p => p.step === s.id);
-            const n = ps.reduce((t, p) => t + p.questions.length, 0);
+            const n = ps.reduce((t, p) => t + p.count, 0);
             return (
               <button key={s.id} type="button" className={`ps1-exam ps1-exam--${s.id}`} disabled={!ps.length} onClick={() => { setStep(s.id); setYear(null); }}>
                 <span className="ps1-exam-icon" aria-hidden="true">{s.icon}</span>
@@ -283,7 +289,7 @@ export default function PastUsmle({ onExit }) {
           {years.map(y => {
             const k = stepPapers.filter(p => p.year === y).length;
             return (
-              <button key={y} type="button" className={`ps1-year${y === shownYear ? ' is-on' : ''}`} onClick={() => setYear(y)}>
+              <button key={y} type="button" className={`ps1-year${y === shownYear ? ' is-on' : ''}`} onClick={() => { papers.cancel(); setYear(y); }}>
                 <b>{yearName(y)}</b>
                 <span>{k} paper{k === 1 ? '' : 's'}</span>
               </button>
@@ -293,13 +299,15 @@ export default function PastUsmle({ onExit }) {
         {shownYear != null && (
           <>
             <h3 className="ps1-step">{shownYear ? '3 · Choose the month' : '3 · Choose the recall set'}</h3>
+            {papers.error && <p className="ps1-warn" role="alert">{papers.error}</p>}
             <div className="ps1-months">
               {papersOfYear.map(p => {
                 const sc = paperScore(p);
                 return (
-                  <button key={p.id} type="button" className="ps1-month" onClick={() => setPaper(p)}>
-                    <span className="ps1-month-name">{paperName(p)}</span>
-                    <span className="ps1-dim">{p.day ? `Sitting of ${p.day} ${monthName(p)} · ` : ''}{p.questions.length} questions</span>
+                  <button key={p.id} type="button" className="ps1-month" disabled={!!papers.pending}
+                    onClick={() => papers.open(p, questions => setPaper({ ...p, questions }))}>
+                    <span className="ps1-month-name" aria-live="polite">{papers.pending === p.id ? 'Loading…' : paperName(p)}</span>
+                    <span className="ps1-dim">{p.day ? `Sitting of ${p.day} ${monthName(p)} · ` : ''}{p.count} questions</span>
                     {sc.seen > 0 && <span className="ps1-month-score">{sc.right}/{sc.seen} right</span>}
                   </button>
                 );

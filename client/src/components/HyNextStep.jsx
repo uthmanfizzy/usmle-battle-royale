@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/nextstep';
 
 /**
  * Best Next Step: the Step 2 CK HY Fun Qbank on every GI disease's next step
@@ -16,7 +17,7 @@ export default function HyNextStep({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="nextstep"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun · Step 2"
       progress={progress}

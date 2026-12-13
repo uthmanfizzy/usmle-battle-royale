@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/prognosis';
 
 /**
  * HY Prognosis: the HY Fun Qbank on the board prognosis points
@@ -16,7 +17,7 @@ export default function HyPrognosis({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="prognosis"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun"
       progress={progress}

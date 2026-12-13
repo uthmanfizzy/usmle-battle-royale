@@ -8,16 +8,14 @@ function MovedTo({ to }) {
   const { search, hash } = useLocation();
   return <Navigate replace to={`${to}${search}${hash}`} />;
 }
-import App from './App';
+import { parseLaunch } from './app/launch';
+import { getGuestName, getToken, subscribeToken } from './auth';
 import { ThemeProvider } from './theme';
 import { GameSettingsProvider } from './contexts/GameSettingsContext';
 import ScreenComfortOverlay from './screenComfort';
 import RouteErrorBoundary from './components/RouteErrorBoundary';
 import DevModeBanner from './components/DevModeBanner';
-import GameInviteToasts from './components/GameInviteToasts';
 import { startPresenceHeartbeat } from './studyPresence';
-import StudyTrackerBox from './components/StudyTrackerBox';
-import FlashcardBox from './components/FlashcardBox';
 import './styles/designTokens.css';
 import './App.css';
 import './themes.css';
@@ -25,6 +23,9 @@ import './study.css';
 import './styles/celestialTheme.css';
 import './styles/moonlitTheme.css';
 
+const App               = lazy(() => import('./App'));
+const LandingPage       = lazy(() => import('./components/LandingPage'));
+const AccountTools      = lazy(() => import('./components/AccountTools'));
 const AdminApp          = lazy(() => import('./components/AdminApp'));
 const AuthCallback      = lazy(() => import('./components/AuthCallback'));
 const DashboardPage     = lazy(() => import('./components/DashboardPage'));
@@ -181,6 +182,33 @@ function PresenceHeartbeat() {
   return null;
 }
 
+// Capture invitation and study links before useLaunch clears the query.
+// Public visitors only need the game client after choosing to sign in.
+function Home() {
+  const [launch] = React.useState(() => parseLaunch(window.location.search));
+  const [landing, setLanding] = React.useState(() =>
+    !launch.phase && !launch.authError && !getToken() && !getGuestName()
+  );
+  if (!landing) return <App launch={launch} />;
+  return (
+    <RouteErrorBoundary name="LandingPage">
+      <div style={{ minHeight: '100vh', overflow: 'auto' }}>
+        <LandingPage onSignIn={() => setLanding(false)} />
+      </div>
+    </RouteErrorBoundary>
+  );
+}
+
+function SignedInTools() {
+  const token = React.useSyncExternalStore(subscribeToken, getToken);
+  if (!token) return null;
+  return (
+    <RouteErrorBoundary name="AccountTools">
+      <Suspense fallback={null}><AccountTools /></Suspense>
+    </RouteErrorBoundary>
+  );
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <GlobalErrorBoundary>
@@ -189,12 +217,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <BrowserRouter>
             <DevModeBanner />
             <PresenceHeartbeat />
-            {/* Friends' game invites, on every page. */}
-            <GameInviteToasts />
-            {/* Friends study tracker: top-right box on every page once a friend is picked. */}
-            <StudyTrackerBox />
-            {/* Flashcards: floating 🃏 button to make / review your own Anki cards mid-game. */}
-            <FlashcardBox />
+            <SignedInTools />
             {/* The night-time dimmer and blue-light filter. One layer over
                 everything, so it covers modals and the exam skin's own fixed
                 bars too; renders nothing at all while both are off. */}
@@ -305,7 +328,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                 {/* Old address (it was a minigame called Classic Patient). */}
                 <Route path="/classic-patient" element={<Navigate to="/hy-bigotry" replace />} />
                 <Route path="/username-setup" element={<UsernameSetupPage />} />
-                <Route path="/*"              element={<App />} />
+                <Route path="/*"              element={<Home />} />
               </Routes>
             </Suspense>
           </BrowserRouter>

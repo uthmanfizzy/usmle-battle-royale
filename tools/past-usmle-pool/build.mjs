@@ -19,7 +19,9 @@ const { PAPERS } = await import(pathToFileURL(out).href);
 const questions = [];
 const skipped = [];
 for (const p of PAPERS) {
-  p.questions.forEach((q, i) => {
+  const items = await p.load();
+  if (items.length !== p.count) throw new Error(`Update the count for ${p.id} in pastStep1/index.js`);
+  items.forEach((q, i) => {
     const id = `PU-${p.id}-${String(i + 1).padStart(3, '0')}`;
     const opts = Array.isArray(q.o) ? q.o.map(o => String(o).trim()) : [];
     const answer = opts[q.a];
@@ -40,7 +42,7 @@ for (const p of PAPERS) {
   });
 }
 const file = path.resolve(here, '../../server/systemsprint/bank/past-usmle.json');
-writeFileSync(file, JSON.stringify({ built: new Date().toISOString().slice(0, 10), papers: PAPERS.map(p => ({ id: p.id, step: p.step, title: p.title, count: p.questions.length })), questions }) + '\n');
+writeFileSync(file, JSON.stringify({ built: new Date().toISOString().slice(0, 10), papers: PAPERS.map(p => ({ id: p.id, step: p.step, title: p.title, count: p.count })), questions }) + '\n');
 const n = (e) => questions.filter(q => q.exam === e).length;
 console.log(`wrote ${questions.length} questions: Step 1 ${n('S1')}, Step 2 CK ${n('S2')}`);
 if (skipped.length) console.log(`skipped ${skipped.length}: ${skipped.slice(0, 20).join(', ')}`);

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/patho';
 
 /**
  * HY Pathology: the HY Fun Qbank on the pathology bank, in its own colours
@@ -13,7 +14,7 @@ export default function HyPathology({ onExit }) {
   const [progress, setProgress] = useState(load);
   return (
     <HydQbank
-      bank="patho"
+      bank={bank}
       onExit={onExit}
       progress={progress}
       onResult={(id, right) => setProgress(p => {

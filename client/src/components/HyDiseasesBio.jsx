@@ -3,6 +3,7 @@ import { BIO_CASES, BIO_BY_ID, BIO_CHAPTERS, INHERIT_LABEL } from '../hyd/bioCas
 import HydPatient from '../hyd/HydPatient';
 import ExamInset from '../hyd/ExamInset';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/diseases';
 import { useAdminAccess } from './useAdminAccess';
 import { sfx } from '../minigameSfx';
 import SfxToggle from './SfxToggle';
@@ -379,6 +380,7 @@ export default function HyDiseasesBio({ onExit }) {
   if (!isAdmin || style === 'qbank') {
     return (
       <HydQbank
+        bank={bank}
         onExit={onExit}
         clinic={isAdmin}
         onClinic={() => setStyle('clinic')}
