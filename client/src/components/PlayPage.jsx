@@ -1,26 +1,30 @@
 import { isModeEnabled } from '../onlineModes';
 import { useOnlineSettings } from '../useOnlineSettings';
-import { useState, useEffect, useRef, Fragment } from 'react';
+import { useState, useEffect, useRef, Fragment, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
 import './PlayPage.css';
 import './PlayPageArena.css';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
-import AnKingMode from './AnKingMode';
-import MedJinxLobby from './MedJinxLobby';
-import InviteFriendsModal from './InviteFriendsModal';
-import MedJinxHome from './MedJinxHome';
-import MedJinxScene from './MedJinxScene';
-import ScanMasterLobby from './ScanMasterLobby';
-import BuzzFunLobby from './BuzzFunLobby';
-import ScanMasterHome from './ScanMasterHome';
-import ClueLadderHome, { ClueLadderLobby } from './ClueLadderHome';
-import SystemSprintHome from './SystemSprintHome';
-import { SystemSprintLobby, sendSeen } from './SystemSprint';
 import * as audio from '../audio';
 import { GAME_MODES } from './play/modes';
-import MatchSettings from './play/MatchSettings';
+import { sendSeen } from './sendSprintSeen';
 import LobbyCode from './play/LobbyCode';
+
+// Keep game-specific code and styles out of the Online picker.
+const AnKingMode = lazy(() => import('./AnKingMode'));
+const MedJinxLobby = lazy(() => import('./MedJinxLobby'));
+const InviteFriendsModal = lazy(() => import('./InviteFriendsModal'));
+const MedJinxHome = lazy(() => import('./MedJinxHome'));
+const MedJinxScene = lazy(() => import('./MedJinxScene'));
+const ScanMasterLobby = lazy(() => import('./ScanMasterLobby'));
+const BuzzFunLobby = lazy(() => import('./BuzzFunLobby'));
+const ScanMasterHome = lazy(() => import('./ScanMasterHome'));
+const ClueLadderHome = lazy(() => import('./ClueLadderHome'));
+const ClueLadderLobby = lazy(() => import('./ClueLadderHome').then(m => ({ default: m.ClueLadderLobby })));
+const SystemSprintHome = lazy(() => import('./SystemSprintHome'));
+const SystemSprintLobby = lazy(() => import('./SystemSprint').then(m => ({ default: m.SystemSprintLobby })));
+const MatchSettings = lazy(() => import('./play/MatchSettings'));
 
 export default function PlayPage({
   user, username, onModeSelect, onBack, error, onClearError,
@@ -36,16 +40,6 @@ export default function PlayPage({
   // Default preserves the existing behavior exactly (Online passes no initialMode)
   const [selectedMode, setSelectedMode] = useState(initialMode || 'battle_royale');
   const [showInvite, setShowInvite] = useState(false);
-  // Arrived through Choose Your Path's "dragged into the arena" transition:
-  // land out of the same black it ended on. Read once, then cleared.
-  // Cleared in an effect, not the initializer: StrictMode runs initializers
-  // twice, and the second run would find the flag already gone.
-  const [landing] = useState(() => {
-    try { return sessionStorage.getItem('arenaWarp') === '1'; } catch { return false; }
-  });
-  useEffect(() => {
-    try { sessionStorage.removeItem('arenaWarp'); } catch { /* private mode */ }
-  }, []);
   // Party sizes are gone from the page, so every room is a solo entry. Kept as
   // a value rather than dropped so the lobby payload's shape is unchanged.
   const squadSize = 'solo';
@@ -303,11 +297,10 @@ export default function PlayPage({
   // clipped anything past the fold — the deploy row and the join-by-code
   // field, on a short window. Everything here scrolls now; the modifier
   // outranks that rule (see .play-page-wrapper--scroll in PlayPage.css).
-  const wrapperClass = `play-page-wrapper play-page-wrapper--scroll${landing ? ' arena-landing' : ''}`;
 
   return (
     <div
-      className={wrapperClass}
+      className="play-page-wrapper play-page-wrapper--scroll"
       style={{
         backgroundImage: playBgImage ? `url(${playBgImage})` : 'none',
         backgroundSize: 'cover',
@@ -317,11 +310,10 @@ export default function PlayPage({
     >
       {/* ── The arena: embers over a vignette, drawn in CSS so the page
              still weighs nothing. ─────────────────────────────────────── */}
-      {landing && <div className="arena-land-fx" aria-hidden="true"><span /><span /></div>}
       <div className="arena-bg" aria-hidden="true">
         <span className="arena-glow" />
         <span className="arena-floor" />
-        {Array.from({ length: 14 }).map((_, i) => (
+        {Array.from({ length: 7 }).map((_, i) => (
           <span key={i} className={`arena-ember arena-ember--${i % 7}`} />
         ))}
       </div>
@@ -362,12 +354,14 @@ export default function PlayPage({
 
         {selectedMode === 'anking' ? (
           <div className="pp-anking">
+            <Suspense fallback={<p role="status">Loading AnKing…</p>}>
             <AnKingMode
               user={user}
               config={{ limit: 20 }}
               onBack={() => setSelectedMode('battle_royale')}
               onComplete={() => setSelectedMode('battle_royale')}
             />
+            </Suspense>
           </div>
         ) : (
           <>
@@ -382,7 +376,7 @@ export default function PlayPage({
               : !settings ? <p className="arena-sub" role="status">Loading games…</p>
               : !visibleModes.length && <p className="arena-sub">No games are open right now.</p>}
             <div className="arena-grid">
-              {visibleModes.map((mode, i) => {
+              {visibleModes.map(mode => {
                 const active = selectedMode === mode.id;
                 return (
                   <button
@@ -390,7 +384,7 @@ export default function PlayPage({
                     key={mode.id}
                     data-mode={mode.id}
                     className={`arena-card${active ? ' is-active' : ''}`}
-                    style={{ '--ac': mode.accent || '214, 161, 63', '--d': `${0.06 * i}s` }}
+                    style={{ '--ac': mode.accent || '214, 161, 63' }}
                     onClick={() => {
                       if (mode.href) {
                         // Clinical Dungeon shows this name to the other players in its online rooms
@@ -486,6 +480,7 @@ export default function PlayPage({
         )}
       </div>
 
+      <Suspense fallback={<div className="lobby-overlay" role="status">Loading game…</div>}>
       {/* ── The MedJinx front door: over the card wall, under the lobby
              overlay, which opens on top of it. ── */}
       {/* Portalled onto the body. As a child of this wrapper it was caught by
@@ -704,7 +699,7 @@ export default function PlayPage({
           </div>
         </div>
       )}
-
+      </Suspense>
     </div>
   );
 }
