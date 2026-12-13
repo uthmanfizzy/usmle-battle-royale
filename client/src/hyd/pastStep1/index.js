@@ -299,6 +299,12 @@ export const PAPERS = [
     source: 'Step 1 practice questions reconstructed from undated Unified notes, with illustrative details and selected comments',
     count: 145, load: () => import('./recallSet35.js').then(m => m.RECALL_SET_35),
   },
+  {
+    id: 's1-2016-b', step: 1, year: 2016, month: null, order: 2,
+    title: '2016 (Mixed recalls)', label: 'Mixed recalls',
+    source: 'Step 1 practice questions reconstructed from 2016 notes, with illustrative details and selected comments',
+    count: 113, load: () => import('./recalls2016b.js').then(m => m.RECALLS_2016_B),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
