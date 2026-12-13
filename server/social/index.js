@@ -29,7 +29,7 @@ const isMissing = (err, table) => {
   return m.includes(table) && /(does not exist|schema cache|Could not find)/i.test(m);
 };
 
-module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }) {
+module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, io }) {
   // ── friendship helpers ────────────────────────────────────────────────────
   async function friendIdsOf(userId) {
     if (!supabase || !UUID_RE.test(String(userId))) return [];
@@ -313,6 +313,13 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
       .single();
     if (error) return dmFail(res, error, 'send');
     res.json({ available: true, message: data });
+    // Ping the recipient on any page they have open (top-right card).
+    if (io) {
+      try {
+        const { data: from } = await supabase.from('users').select('id, username, avatar_url').eq('id', me).maybeSingle();
+        io.to(`user_${to}`).emit('direct_message', { ...data, from: from || { id: me } });
+      } catch (e) { console.warn('[messages] ping failed —', e.message); }
+    }
   });
 
   return { addAnswered, get dmAvailable() { return dmAvailable; } };

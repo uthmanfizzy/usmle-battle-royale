@@ -24,6 +24,9 @@ function timeLabel(iso) {
  * `liveToday` (optional) shows the friend's live "questions today" in the
  * header, so a nudge can come with the number that prompted it.
  */
+/** Friend ids whose chat window is open, so message pings can skip them. */
+export const openChats = new Set();
+
 export default function FriendChat({ me, friend, liveToday = null, onClose, onRead }) {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -66,6 +69,11 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
     const t = setInterval(() => { if (!document.hidden) load(false); }, POLL_MS);
     return () => { cancelled = true; clearInterval(t); };
   }, [friend.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    openChats.add(friend.id);
+    return () => openChats.delete(friend.id);
+  }, [friend.id]);
 
   // Stick to the newest message.
   useEffect(() => {

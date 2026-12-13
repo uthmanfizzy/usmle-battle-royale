@@ -5465,7 +5465,7 @@ require('./fajourney').mount(app, { rateLimit, requireAuth, getSupabase: () => s
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
 // Friends: direct messages + the opt-in live "questions today" counter (server/social).
-const social = require('./social')({ app, supabase, requireAuth, rateLimit });
+const social = require('./social')({ app, supabase, requireAuth, rateLimit, io });
 // My knowledge gaps, for "Talk to ChatGPT about my gaps" (/my-gaps).
 require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
 require('./questionNotes')({ app, getSupabase: () => supabase, optionalAuth, moderatorFrom, rateLimit });

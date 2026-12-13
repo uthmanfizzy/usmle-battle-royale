@@ -1,4 +1,5 @@
 import GameInviteToasts from './GameInviteToasts';
+import MessageToasts from './MessageToasts';
 import StudyTrackerBox from './StudyTrackerBox';
 import FlashcardBox from './FlashcardBox';
 
@@ -7,6 +8,7 @@ export default function AccountTools() {
   return (
     <>
       <GameInviteToasts />
+      <MessageToasts />
       <StudyTrackerBox />
       <FlashcardBox />
     </>
