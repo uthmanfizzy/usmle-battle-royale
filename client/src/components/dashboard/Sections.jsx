@@ -1,5 +1,22 @@
-import LeaderboardPage from '../leaderboard/LeaderboardPage';
-import NewsPage from '../news/NewsPage';
+import { lazy, Suspense } from 'react';
+
+// Keep the shell and its navigation usable while a tab is downloading.
+function lazySection(load) {
+  const Page = lazy(load);
+  return function Section(props) {
+    return (
+      <Suspense fallback={<div className="spinner" role="status" aria-label="Loading" />}>
+        <Page {...props} />
+      </Suspense>
+    );
+  };
+}
+
+export const LeaderboardSection = lazySection(() => import('../leaderboard/LeaderboardPage'));
+export const AnnouncementsSection = lazySection(() => import('../news/NewsPage'));
+export const FriendsSection = lazySection(() => import('../FriendsPage'));
+export const ClansSection = lazySection(() => import('../ClansPage'));
+export const ShortsSection = lazySection(() => import('../ShortsFeed'));
 
 export function HomeSection({ user, homeImages, navCards, onViewAllNews, withWelcome, announcements = [] }) {
   return (
@@ -77,12 +94,4 @@ export function HomeSection({ user, homeImages, navCards, onViewAllNews, withWel
       </div>
     </div>
   );
-}
-
-export function LeaderboardSection({ user, onBack }) {
-  return <LeaderboardPage user={user} onBack={onBack} />;
-}
-
-export function AnnouncementsSection({ onBack }) {
-  return <NewsPage onBack={onBack} />;
 }

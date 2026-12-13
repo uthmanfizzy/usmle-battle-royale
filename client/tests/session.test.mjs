@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 
 const vite = await createServer({
   configFile: false, appType: 'custom',
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 });
 after(() => vite.close());
 const { parseLaunch } = await vite.ssrLoadModule('/src/app/launch.js');
@@ -165,4 +165,24 @@ test('aborted profile loads cannot update the cache after unmount', async () => 
   controller.abort();
   assert.equal(await request, null);
   assert.deepEqual(auth.getCachedUser(), { id: 1 });
+});
+
+test('account tools react to sign in, sign out and other tabs without polling', (t) => {
+  const previous = globalThis.window;
+  globalThis.window = new EventTarget();
+  t.after(() => {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+  });
+  const tokens = [];
+  const unsubscribe = auth.subscribeToken(() => tokens.push(auth.getToken()));
+  auth.clearToken();
+  auth.setToken('second');
+  localStorage.setItem('authToken', 'third');
+  window.dispatchEvent(Object.assign(new Event('storage'), { key: 'user' }));
+  window.dispatchEvent(Object.assign(new Event('storage'), { key: 'authToken' }));
+  unsubscribe();
+  auth.clearToken();
+  window.dispatchEvent(Object.assign(new Event('storage'), { key: null }));
+  assert.deepEqual(tokens, [null, 'second', 'third']);
 });

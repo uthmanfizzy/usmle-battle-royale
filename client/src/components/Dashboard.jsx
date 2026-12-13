@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { isImageReady } from '../utils/cachedImages';
 import { useDailyReward } from './dashboard/useDailyReward';
-import { HomeSection, LeaderboardSection, AnnouncementsSection } from './dashboard/Sections';
+import { HomeSection, LeaderboardSection, AnnouncementsSection, FriendsSection } from './dashboard/Sections';
 import { useDashboardData, useDropdown } from './dashboard/useDashboard';
-import FriendsPage from './FriendsPage';
 import NotificationsDropdown from './NotificationsDropdown';
 import SettingsDropdown from './SettingsDropdown';
 import FriendsPanel from './FriendsPanel';
@@ -112,7 +111,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
     const titles = { leaderboard: 'Leaderboards', clans: 'Clans', announcements: 'News', friends: 'Friends' };
     return (
       <MoonlitTabFrame title={titles[dashTab]} onBack={() => goTab('home')}>
-        {dashTab === 'friends' && <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />}
+        {dashTab === 'friends' && <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />}
         {dashTab === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} />}
         {dashTab === 'clans' && <UnderDevelopment title="Clans" icon="🛡️" />}
         {dashTab === 'announcements' && <AnnouncementsSection />}
@@ -147,7 +146,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
           />
         ) : (
           <div className="dashboard-screen cs-tabhost">
-            {dashTab === 'friends' && <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />}
+            {dashTab === 'friends' && <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />}
             {dashTab === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} onBack={() => goTab('home')} />}
             {dashTab === 'clans' && <UnderDevelopment title="Clans" icon="🛡️" />}
             {dashTab === 'announcements' && <AnnouncementsSection onBack={() => goTab('home')} />}
@@ -494,7 +493,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
             <button type="button" className="dash-back-pill" onClick={() => setDashTab('home')}>
               ← Back
             </button>
-            <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />
+            <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />
           </div>
         )}
         {dashTab === 'leaderboard' && (

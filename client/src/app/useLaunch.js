@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import { getToken, getGuestName, getCachedUser, clearGuestName, fetchMe } from '../auth';
-import { parseLaunch } from './launch';
 import { connectSocket } from '../socket';
 
 export function useLaunch({
+  launch,
   setPhase, setUser, setUsername, setError, setPendingJoin, pendingInviteRef, setStoryInitialSub,
 }) {
-  // Capture before stripping the query. React can replay the effect in development.
-  const [launch] = useState(() => parseLaunch(window.location.search));
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -60,7 +58,7 @@ export function useLaunch({
       setUsername(guest);
       connectSocket();
     }
-    setPhase(guest ? 'mode_split' : 'landing');
+    setPhase(guest ? 'mode_split' : 'entry');
   }, [launch, attempt, setPhase, setUser, setUsername, setError, setPendingJoin, pendingInviteRef, setStoryInitialSub]);
 
   return () => {

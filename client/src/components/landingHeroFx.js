@@ -184,8 +184,32 @@ export function startHeroFx(cv, getArt, { consumeBurst } = {}) {
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   }
-  raf = requestAnimationFrame(frame);
-  return () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  // Stop the full-screen redraws when the visitor scrolls past the hero.
+  let visible = true;
+  function syncAnimation() {
+    if (!visible || document.hidden) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    } else if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  const observer = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(entries => {
+        visible = entries[entries.length - 1].isIntersecting;
+        syncAnimation();
+      })
+    : null;
+  observer?.observe(cv);
+  document.addEventListener('visibilitychange', syncAnimation);
+  syncAnimation();
+  return () => {
+    visible = false;
+    observer?.disconnect();
+    document.removeEventListener('visibilitychange', syncAnimation);
+    cancelAnimationFrame(raf);
+  };
 }
 
 // ── Sound: wind + low drone bed, chimes, crackle, and UI cues ─────────────────

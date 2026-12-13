@@ -1,4 +1,4 @@
-import MwRapid from './MwRapid';
+import RapidGame from './RapidGame';
 import { MEDRX_RAPID_SYSTEMS, medrxRapidItems } from '../medrx/rapid';
 import './MedRxRapid.css';
 
@@ -26,5 +26,5 @@ const MEDRX_RAPID_CONFIG = {
 };
 
 export default function MedRxRapid({ onExit }) {
-  return <MwRapid onExit={onExit} config={MEDRX_RAPID_CONFIG} />;
+  return <RapidGame onExit={onExit} config={MEDRX_RAPID_CONFIG} />;
 }

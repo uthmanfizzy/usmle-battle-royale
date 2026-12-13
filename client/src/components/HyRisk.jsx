@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/risk';
 
 /**
  * Risk Factors: the HY Fun Qbank on the "#1 risk factor / most common cause /
@@ -16,7 +17,7 @@ export default function HyRisk({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="risk"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun"
       progress={progress}

@@ -28,7 +28,7 @@ export default function UsernameEntry({ onJoin, onGoogleLogin, error }) {
   return (
     <div className="screen entry-screen">
       <div className="entry-outer">
-        <img className="entry-wordmark-img" src="/assets/medvale-logo.webp" alt="Medvale" />
+        <img className="entry-wordmark-img" src="/assets/medvale-logo-560.webp" width="560" height="222" alt="Medvale" />
         <div className="entry-card">
           <h1 className="entry-heading">Enter Medvale</h1>
           <p className="entry-tagline">Sign in to continue your saga.</p>

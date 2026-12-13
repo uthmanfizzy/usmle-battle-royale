@@ -6,10 +6,34 @@ export function getToken()              { return localStorage.getItem(TOKEN_KEY)
 export function setToken(token) {
   if (token !== getToken()) localStorage.removeItem(USER_KEY);
   localStorage.setItem(TOKEN_KEY, token);
+  notifyTokenChange();
 }
 /** { Authorization } when signed in, else {}: for public endpoints that answer differently for the viewer (Daily Activity privacy). */
 export function authHeaders()           { const t = getToken(); return t ? { Authorization: `Bearer ${t}` } : {}; }
-export function clearToken()            { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); }
+export function clearToken() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+  notifyTokenChange();
+}
+
+// The browser's storage event only fires in other tabs.
+const tokenListeners = new Set();
+function notifyTokenChange() {
+  for (const listener of tokenListeners) listener();
+}
+
+export function subscribeToken(listener) {
+  const onStorage = e => {
+    if (e.key === TOKEN_KEY || e.key === null) listener();
+  };
+  tokenListeners.add(listener);
+  window.addEventListener('storage', onStorage);
+  return () => {
+    tokenListeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
 export function getCachedUser()         { try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; } }
 export function setCachedUser(user)     { localStorage.setItem(USER_KEY, JSON.stringify(user)); }
 

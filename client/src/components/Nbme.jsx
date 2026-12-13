@@ -1,5 +1,7 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { useStudyLoader } from '../app/useStudyLoader';
+import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
@@ -853,7 +855,8 @@ export default function Nbme({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const { prefs, update, theme } = usePrefs();
   const music = useMusic();
-  const [formId, setFormId] = useState(null);
+  const [form, setForm] = useState(null);
+  const forms = useStudyLoader();
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
   const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
@@ -865,7 +868,6 @@ export default function Nbme({ onExit }) {
   const [resetDone, setResetDone] = useState(null);       // form name, for the "reset" toast
   const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
 
-  const form = NBME_FORMS.find(f => f.id === formId);
   const block = form?.blocks?.find(b => b.id === blockId);
   const runKey = form && block && mode ? `${RUN_KEY}:${form.id}:${block.id}:${mode}` : null;
   const saved = runKey ? load(runKey, null) : null;
@@ -874,6 +876,14 @@ export default function Nbme({ onExit }) {
   useEffect(() => { document.getElementById('root')?.scrollTo?.(0, 0); window.scrollTo(0, 0); }, [view]);
 
   const nav = (v) => { setView(v); sfx.next(); };
+
+  function openForm(f) {
+    forms.open(f, blocks => {
+      setForm({ ...f, blocks });
+      nav('blocks');
+    });
+  }
+
   function begin(m, fresh) {
     if (fresh) save(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);
     setMode(m); setRunSeed(s => s + 1); nav('run');
@@ -973,7 +983,7 @@ export default function Nbme({ onExit }) {
             <h1>NBME <span className="nb-grad">Practice Forms</span></h1>
             <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
           </header>
-          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => nav('images')}>
+          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
             <span className="nb-analyze-t">
               <b>HY NBME Images</b>
@@ -981,15 +991,17 @@ export default function Nbme({ onExit }) {
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
+          {forms.error && <p role="alert">{forms.error}</p>}
           <div className="nb-cards">
             {NBME_FORMS.map((f, i) => (
-              f.blocks ? (
-                <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} onClick={() => { setFormId(f.id); nav('blocks'); }}>
+              f.load ? (
+                <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
+                  onClick={() => openForm(f)}>
                   <span className="nb-card-chip">Open</span>
                   <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
                   <span className="nb-card-name">{f.name}</span>
-                  <span className="nb-card-sub">{f.blocks.filter(b => b.questions).length} of {f.blocks.length} blocks ready</span>
-                  <span className="nb-card-cta">Open form <span aria-hidden="true">→</span></span>
+                  <span className="nb-card-sub">{Math.ceil(f.count / BLOCK_SIZE)} blocks ready</span>
+                  <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
                 </button>
               ) : (
                 <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">

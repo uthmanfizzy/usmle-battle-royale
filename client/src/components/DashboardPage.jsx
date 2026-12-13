@@ -42,7 +42,7 @@ export default function DashboardPage() {
       <div className="screen entry-screen">
         <div className="entry-card" style={{ textAlign: 'center' }}>
           <div className="logo">
-            <img className="logo-mark" src="/assets/medvale-logo.webp" alt="Medvale" />
+            <img className="logo-mark" src="/assets/medvale-logo-560.webp" width="560" height="222" alt="Medvale" />
           </div>
           <p style={{ color: 'var(--text-dim)', fontSize: 15, lineHeight: 1.6, marginBottom: 24 }}>
             Sign in with Google to save your progress and access your dashboard!

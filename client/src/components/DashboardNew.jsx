@@ -2,9 +2,7 @@ import { useState, lazy, Suspense } from 'react';
 import FriendsPanel from './FriendsPanel';
 import NotificationsDropdown from './NotificationsDropdown';
 import SettingsDropdown from './SettingsDropdown';
-import ClansPage from './ClansPage';
-import ShortsFeed from './ShortsFeed';
-import { HomeSection, LeaderboardSection, AnnouncementsSection } from './dashboard/Sections';
+import { HomeSection, LeaderboardSection, AnnouncementsSection, ClansSection, ShortsSection } from './dashboard/Sections';
 import { useDashboardData, useDropdown } from './dashboard/useDashboard';
 import './DashboardNew.css';
 // New dashboard shell. Bottom nav: Home · Stats · Shorts · Play.
@@ -179,7 +177,7 @@ export default function DashboardNew({ user, onPlayNow, onLogout }) {
               <span className="dn-subhead-title">{HOME_VIEW_TITLES[homeView]}</span>
             </div>
             {homeView === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} />}
-            {homeView === 'clans'       && <ClansPage user={user} />}
+            {homeView === 'clans'       && <ClansSection user={user} />}
             {homeView === 'news'        && <AnnouncementsSection />}
           </>
         )}
@@ -192,7 +190,7 @@ export default function DashboardNew({ user, onPlayNow, onLogout }) {
           </div>
         )}
 
-        {tab === 'shorts' && <ShortsFeed />}
+        {tab === 'shorts' && <ShortsSection />}
       </main>
 
       {/* ── Bottom nav: Home · Stats · Shorts · Play ── */}

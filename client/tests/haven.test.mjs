@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 
 const vite = await createServer({
   configFile: false, appType: 'custom',
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 });
 after(() => vite.close());
 const load = file => vite.ssrLoadModule('/src/components/haven/' + file + '.js');

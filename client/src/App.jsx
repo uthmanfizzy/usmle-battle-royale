@@ -36,7 +36,6 @@ const MedJinxGame = lazy(() => import('./components/MedJinxGame'));
 const ScanMasterGame = lazy(() => import('./components/ScanMasterGame'));
 const ClueLadderGame = lazy(() => import('./components/ClueLadderGame'));
 const SystemSprintGame = lazy(() => import('./components/SystemSprint'));
-const LandingPage = lazy(() => import('./components/LandingPage'));
 const TrainingGrounds = lazy(() => import('./components/TrainingGrounds'));
 const PlayPage = lazy(() => import('./components/PlayPage'));
 // Styles for the Training Grounds 'under development' screen, which can be
@@ -58,7 +57,7 @@ const JourneyMode = lazy(() => import('./components/JourneyMode'));
 // Training Grounds is closed while it is under development (see its phase render).
 const TRAINING_GROUNDS_LOCKED = true;
 
-export default function App() {
+export default function App({ launch }) {
   const [phase,    setPhase]    = useState('loading');
   const [user,     setUser]     = useState(null);   // logged-in Google user
   const [username, setUsername] = useState('');
@@ -220,6 +219,7 @@ export default function App() {
   }, []);
   const [lobby] = useState(() => createLobbySession(socket));
   const retryProfile = useLaunch({
+    launch,
     setPhase, setUser, setUsername, setError, setPendingJoin, pendingInviteRef, setStoryInitialSub,
   });
 
@@ -631,7 +631,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!pendingJoin || !username || phase === 'loading' || phase === 'landing' || phase === 'entry') return;
+    if (!pendingJoin || !username || phase === 'loading' || phase === 'entry') return;
     if (['game', 'solo_game', 'scan_solo', 'tower', 'journey'].includes(phase)) {
       showToast('Finish what you are playing first, then join from the Friends page.');
       setPendingJoin(null);
@@ -666,15 +666,6 @@ export default function App() {
 
   function handleGoogleLogin() {
     redirectToGoogle();
-  }
-
-  // Landing "Enter" (logged-out) → show the styled sign-in card (UsernameEntry)
-  // so the visitor can pick Google or Guest, instead of jumping straight to
-  // Google OAuth. Reuses the existing 'entry' phase (same card the auth_error /
-  // logout / logged-out ?play deep-links already land on).
-  function handleShowSignIn() {
-    setError('');
-    setPhase('entry');
   }
 
   function handleLogout() {
@@ -993,10 +984,6 @@ export default function App() {
       )}
 
       {phase === 'profile_failed' && <ProfileRetry onRetry={retryProfile} />}
-
-      {phase === 'landing' && (
-        <RouteErrorBoundary name="LandingPage"><LandingPage onSignIn={handleShowSignIn} /></RouteErrorBoundary>
-      )}
 
       {phase === 'loading' && (
         <div className="screen entry-screen">

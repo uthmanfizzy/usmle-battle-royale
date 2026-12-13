@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getToken, authFetch } from '../auth';
+import { authFetch } from '../auth';
 import { RATINGS, previewInterval, describeInterval, sanitizeCardHtml } from './anki/ankiCore';
 import './FlashcardBox.css';
 
@@ -52,7 +52,6 @@ async function readJson(res) {
 
 export default function FlashcardBox() {
   const { pathname } = useLocation();
-  const [signedIn, setSignedIn] = useState(() => Boolean(getToken()));
   const [open, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } });
   const [mini, setMini] = useState(false);
   const [tab, setTab] = useState('make');
@@ -77,11 +76,6 @@ export default function FlashcardBox() {
   // Review
   const [rv, setRv] = useState({ loading: false, queue: [], done: 0, flipped: false, error: null, started: false });
 
-  // Sign in / out happens without a reload; a cheap check keeps up.
-  useEffect(() => {
-    const t = setInterval(() => setSignedIn(Boolean(getToken())), 2000);
-    return () => clearInterval(t);
-  }, []);
   useEffect(() => { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* private mode */ } }, [open]);
 
   // Remember what was highlighted on the page (not inside the box), so it
@@ -158,7 +152,7 @@ export default function FlashcardBox() {
     }
   }, []);
 
-  useEffect(() => { if (open && signedIn) loadMine(); }, [open, signedIn, loadMine]);
+  useEffect(() => { if (open) loadMine(); }, [open, loadMine]);
 
   const say = (tone, text) => {
     setFlash({ tone, text });
@@ -260,7 +254,7 @@ export default function FlashcardBox() {
     }
   };
 
-  if (!signedIn || pathname.startsWith('/admin')) return null;
+  if (pathname.startsWith('/admin')) return null;
 
   const style = pos ? { left: pos.x, top: pos.y } : undefined;
   const count = mine.deck?.card_count || 0;

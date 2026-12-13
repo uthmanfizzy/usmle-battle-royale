@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/screening';
 
 /**
  * HY Screening: the HY Fun Qbank on the USPSTF screening recommendations
@@ -16,7 +17,7 @@ export default function HyScreening({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="screening"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun · Step 2"
       progress={progress}

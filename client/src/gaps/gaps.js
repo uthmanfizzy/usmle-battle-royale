@@ -12,6 +12,7 @@
  * questions themselves (most recent and weakest first).
  */
 import { authFetch } from '../auth';
+import { bankLoaders } from '../hyd/banks/loaders';
 
 export const WEAK_RATINGS = [
   { key: 'knowledge_gap', label: 'Knowledge Gap', icon: '🧠', weight: 4 },
@@ -38,25 +39,23 @@ const plain = (s, n = 400) => {
 };
 
 /** mode:id -> { q, a, topic, system } for the banks that live in client code. */
-async function clientBanks(modes) {
+async function clientBanks(rows) {
   const out = new Map();
-  const want = new Set(modes);
+  const want = new Set(rows.map(r => r.mode));
   const add = (mode, id, v) => out.set(`${mode}:${id}`, v);
   const jobs = [];
 
-  // HY Fun banks and MW Concise (HydQbank's BANKS).
-  if ([...want].some(m => /^hy_(?!.*_rapid$)|^uw_concise$/.test(m))) {
-    jobs.push(import('../components/HydQbank').then(({ BANKS }) => {
-      for (const bank of Object.values(BANKS)) {
-        if (!want.has(bank.mode)) continue;
-        const subjectName = Object.fromEntries((bank.subjects || []).map(s => [s.id, s.name]));
-        for (const [subj, d] of Object.entries(bank.data || {})) {
-          for (const c of d.cases || []) {
-            add(bank.mode, c.id, {
-              q: plain(c.s || c.q || c.stem), a: plain(c.a || c.name, 160),
-              topic: c.tag || null, system: subjectName[subj] || subj,
-            });
-          }
+  // Download only the banks with weak ratings.
+  for (const [mode, load] of Object.entries(bankLoaders)) {
+    if (!want.has(mode)) continue;
+    jobs.push(load().then(({ default: bank }) => {
+      const subjectName = Object.fromEntries((bank.subjects || []).map(s => [s.id, s.name]));
+      for (const [subj, d] of Object.entries(bank.data || {})) {
+        for (const c of d.cases || []) {
+          add(bank.mode, c.id, {
+            q: plain(bank.cards?.[c.id]?.s || c.s || c.q || c.stem), a: plain(c.a || c.name, 160),
+            topic: c.tag || null, system: subjectName[subj] || subj,
+          });
         }
       }
     }).catch(() => {}));
@@ -86,12 +85,15 @@ async function clientBanks(modes) {
   }
   // Past USMLE (question_id = <paper id>-<index>).
   if (want.has('past_usmle')) {
-    jobs.push(import('../hyd/pastStep1').then(({ PAPERS, STEPS }) => {
-      for (const p of PAPERS) {
-        const step = (STEPS.find(s => s.id === p.step) || {}).name || '';
-        p.questions.forEach((q, i) => add('past_usmle', `${p.id}-${i}`, { q: plain(q.q), a: plain(q.o[q.a], 160), topic: null, system: `${q.s} (${step})` }));
-      }
-    }).catch(() => {}));
+    const ids = new Set(rows.filter(r => r.mode === 'past_usmle')
+      .map(r => String(r.id).replace(/-\d+$/, '')));
+    jobs.push(import('../hyd/pastStep1').then(({ PAPERS, STEPS }) =>
+      Promise.allSettled(PAPERS.filter(p => ids.has(p.id)).map(async p => {
+        const step = STEPS.find(s => s.id === p.step)?.name || '';
+        const questions = await p.load();
+        questions.forEach((q, i) => add('past_usmle', `${p.id}-${i}`, { q: plain(q.q), a: plain(q.o[q.a], 160), topic: null, system: `${q.s} (${step})` }));
+      }))
+    ).catch(() => {}));
   }
   // HY Words.
   if (want.has('hy_words')) {
@@ -118,7 +120,7 @@ export async function loadGaps() {
   if (!res.ok) throw new Error('failed');
   const j = await res.json();
   const fa = j.fa || [];
-  const lookup = await clientBanks([...new Set(fa.filter(r => !r.q).map(r => r.mode))]);
+  const lookup = await clientBanks(fa.filter(r => !r.q));
   const items = [
     ...fa.map(r => (r.q ? r : { ...r, ...(lookup.get(`${r.mode}:${r.id}`) || {}) })),
     ...(j.medworld || []).map(r => ({ ...r, mode: 'medworld' })),
