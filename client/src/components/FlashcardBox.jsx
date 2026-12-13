@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { authFetch } from '../auth';
 import { RATINGS, previewInterval, describeInterval, sanitizeCardHtml } from './anki/ankiCore';
 import { OPEN_FLASHCARDS } from './QuickMenu';
+import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
 import './FlashcardBox.css';
 
 /**
@@ -55,6 +56,7 @@ export default function FlashcardBox() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } });
   const [mini, setMini] = useState(false);
+  const prefs = useOverlayPrefs();
   const [tab, setTab] = useState('make');
   const [pos, setPos] = useState(loadPos);
   const [dragging, setDragging] = useState(false);
@@ -267,7 +269,20 @@ export default function FlashcardBox() {
   const count = mine.deck?.card_count || 0;
   const due = mine.deck?.stats?.due || 0;
 
-  if (!open) return null;
+  // Closed: a small 🃏 circle you can drag around, if turned on (menu circle
+  // or the ◯ button below); otherwise nothing, and the menu opens it.
+  if (!open) {
+    if (!prefs.cardCircle) return null;
+    return (
+      <button ref={boxRef} type="button" className={`fcb-fab${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`} style={style}
+        onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
+        onDoubleClick={() => { setPos(null); savePos(null); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
+        aria-label="Open flashcards" title="Flashcards · drag to move · turn the circle off in the menu">
+        <span aria-hidden="true">🃏</span>
+      </button>
+    );
+  }
 
   const card = rv.queue[0];
   const missingSetup = /migration/i.test(mine.error || '');
@@ -280,6 +295,8 @@ export default function FlashcardBox() {
         <span className="fcb-title">🃏 Flashcards</span>
         <span className="fcb-btns">
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
+          <button type="button" onClick={() => { setOverlayPref('cardCircle', true); setOpen(false); }}
+            aria-label="Shrink to a circle" title="Shrink to a small circle you can move">◯</button>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close flashcards" title="Close">✕</button>
         </span>
       </div>

@@ -6,6 +6,7 @@ import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
 import Reminder, { intervalLabel } from './Reminder';
 import SendTask from './SendTask';
+import { useOverlayPrefs, OPEN_TASKS } from '../overlayPrefs';
 import './tasks.css';
 
 export default function EverydayTasks() {
@@ -37,6 +38,21 @@ function TaskList({ storageKey, visitor, owner }) {
   const [editing, setEditing] = useState(null);
   const input = useRef(null);
   const trigger = useRef(null);
+  const prefs = useOverlayPrefs();
+  // The Tasks button can be dragged anywhere; its spot is kept in this browser.
+  const [pos, setPos] = useState(loadPos);
+  const drag = useRef(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    const fit = () => setPos(p => p && clampPos(p));
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+  useEffect(() => {
+    const open = () => show();
+    window.addEventListener(OPEN_TASKS, open);
+    return () => window.removeEventListener(OPEN_TASKS, open);
+  });
   const pending = list.items.filter(t => !t.done);
   const completed = list.items.filter(t => t.done);
   const trash = list.trash || [];
@@ -162,21 +178,48 @@ function TaskList({ storageKey, visitor, owner }) {
   }
 
   return (
-    <div className="mv-tasks" onKeyDown={e => {
+    <div className="mv-tasks" style={pos ? { left: pos.x, top: pos.y, bottom: 'auto' } : undefined} onKeyDown={e => {
       e.stopPropagation();
       if (e.key === 'Escape' && open) close();
     }} onKeyUp={e => e.stopPropagation()}>
       {friend && <SendTask friend={friend} onClose={() => setFriend(null)} />}
-      <button ref={trigger} className="mvt-trigger" title="Everyday tasks" aria-label={'Tasks, ' + count + ' outstanding'}
-        aria-expanded={open} onClick={open ? close : show}>
+      {(prefs.tasks || !account) && <button ref={trigger} className="mvt-trigger"
+        title="Everyday tasks · drag to move · double-click to put it back" aria-label={'Tasks, ' + count + ' outstanding'}
+        aria-expanded={open}
+        onPointerDown={e => {
+          if (e.button) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          drag.current = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
+          try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* old browser */ }
+        }}
+        onPointerMove={e => {
+          const d = drag.current;
+          if (!d || d.id !== e.pointerId) return;
+          if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
+          d.moved = true;
+          setPos(clampPos({ x: e.clientX - d.dx, y: e.clientY - d.dy }));
+        }}
+        onPointerUp={e => {
+          const d = drag.current;
+          if (!d || d.id !== e.pointerId) return;
+          drag.current = null;
+          moved.current = d.moved;
+          if (d.moved) setPos(p => { savePos(p); return p; });
+        }}
+        onPointerCancel={() => { drag.current = null; }}
+        onDoubleClick={() => { savePos(null); setPos(null); }}
+        onClick={() => {
+          if (moved.current) { moved.current = false; return; }
+          (open ? close : show)();
+        }}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m3 6 2 2 4-5m3 3h9M3 14l2 2 4-5m3 3h9M12 20h9" />
         </svg>
         Tasks
         {!!count && <b>{count}</b>}
-      </button>
+      </button>}
       {open && (
-        <section className="mvt-panel" aria-label="Everyday tasks">
+        <section className="mvt-panel" aria-label="Everyday tasks" style={pos ? panelStyle(pos) : undefined}>
           <header><strong>Everyday tasks</strong><button aria-label="Close tasks" onClick={close}>×</button></header>
           {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks from friends or by link.</small>}
           <strong>Personal tasks</strong>
@@ -236,4 +279,34 @@ function TaskList({ storageKey, visitor, owner }) {
 function leftLabel(ms) {
   const hours = Math.floor(ms / 3600000);
   return 'Deletes in ' + (hours >= 1 ? hours + 'h' : Math.max(1, Math.ceil(ms / 60000)) + 'm');
+}
+
+const POS_KEY = 'mv_tasks_pos_v1';
+const BTN = 46;
+function clampPos(p) {
+  return {
+    x: Math.round(Math.min(Math.max(8, p.x), Math.max(8, window.innerWidth - BTN - 8))),
+    y: Math.round(Math.min(Math.max(8, p.y), Math.max(8, window.innerHeight - BTN - 8))),
+  };
+}
+function loadPos() {
+  try {
+    const p = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? clampPos(p) : null;
+  } catch { return null; }
+}
+function savePos(p) {
+  try { if (p) localStorage.setItem(POS_KEY, JSON.stringify(p)); else localStorage.removeItem(POS_KEY); } catch { /* private mode */ }
+}
+// Open the panel towards the roomier side of a moved button.
+function panelStyle(p) {
+  const width = Math.min(352, window.innerWidth - 16);
+  const right = p.x + BTN / 2 > window.innerWidth / 2;
+  const below = p.y + BTN / 2 < window.innerHeight / 2;
+  return {
+    width,
+    left: Math.min(Math.max(8, right ? p.x + BTN - width : p.x), window.innerWidth - width - 8),
+    ...(below ? { top: p.y + BTN + 10, bottom: 'auto', maxHeight: window.innerHeight - p.y - BTN - 20 }
+      : { bottom: window.innerHeight - p.y + 10, top: 'auto', maxHeight: Math.min(560, p.y - 20) }),
+  };
 }
