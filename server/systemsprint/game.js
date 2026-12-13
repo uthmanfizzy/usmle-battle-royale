@@ -544,6 +544,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         image: tq.image || null, revealImage: tq.revealImage || null,
         right: same.filter(r => r.correct).length, of: same.length,
         options: tq.options, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,
+        hyPoints: tq.hyPoints || [],
         picks: Object.fromEntries(same.filter(r => r.answered).map(r => [r.id, r.index])),
       };
       if (track) s.trackHistory[track].push(row); else s.history.push(row);
@@ -551,7 +552,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
         question: tq.question, options: tq.options, correctIndex: tq.correctIndex,
         image: tq.image || null, revealImage: tq.revealImage || null,
-        explanation: tq.explanation, why: tq.whyOptions, results: mine, standings: standings(lobby),
+        explanation: tq.explanation, hyPoints: tq.hyPoints || [], why: tq.whyOptions, results: mine, standings: standings(lobby),
         isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(tq.cyber), points: questionPoints(tq),
       };
     };

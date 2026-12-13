@@ -738,6 +738,9 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                     <span>Answer: <strong>{reveal.options[reveal.correctIndex]}</strong></span>
                   </p>
                   <p className="ssp-explain-text">{reveal.explanation}</p>
+                  {reveal.hyPoints?.length > 0 && (
+                    <ul className="ssp-hy">{reveal.hyPoints.map((h, k) => <li key={k}><b>HY</b> {h}</li>)}</ul>
+                  )}
                   {peek != null && reveal.why?.[peek] ? (
                     <div key={peek} className="ssp-why" role="status">
                       <p className="ssp-why-head"><span className="ssp-why-letter">{LETTERS[peek]}</span><span>Why not <b>{reveal.options[peek]}</b>?</span></p>
@@ -860,6 +863,7 @@ function ReviewItem({ h, myId, open, onToggle }) {
           {peek != null && h.why?.[peek]
             ? <p className="ssp-rv-why"><b>Why not {options[peek]}?</b> {h.why[peek]}</p>
             : <p className="ssp-rv-why ok"><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
+          {h.hyPoints?.length > 0 && <ul className="ssp-hy">{h.hyPoints.map((p, k) => <li key={k}><b>HY</b> {p}</li>)}</ul>}
         </div>
       )}
     </li>
