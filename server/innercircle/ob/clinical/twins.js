@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('../../vignettePair')([
+  {
+    key: "dichorionic-diamniotic-twins",
+    dx: "Dichorionic diamniotic twins",
+    page: 418,
+    exp: "p028_2",
+    img: "q_lambda_us",
+    alt: "First-trimester ultrasound of a twin pregnancy with placental tissue tapering into a wedge at the base of the dividing membrane between two fetuses.",
+    finding: "A wedge of chorionic tissue between two amniotic layers",
+    contrast: "Two chorions form a triangular projection at the membrane insertion.",
+    take: "A first-trimester twin peak supports dichorionicity.",
+    first: "At twelve weeks a sonographer identifies two fetuses and the membrane insertion shown. The placental masses appear contiguous. Which arrangement best fits this scan?",
+    clue: "Trace the thick septum back to its base.",
+    reason: "Two chorions form a triangular projection at the membrane insertion.",
+    second: "A twin pregnancy has a lambda sign despite what looks like one placental mass. What produces this ultrasound appearance?",
+    link: "Adjacent placentas may fuse.",
+    follow: "Chorion projects into the membrane base, forming the twin peak. Counting apparent placental masses alone can be misleading."
+  },
+  {
+    key: "monochorionic-diamniotic-twins",
+    dx: "Monochorionic diamniotic twins",
+    page: 418,
+    exp: "p028_1",
+    finding: "A thin membrane meeting one placenta in a T shape",
+    contrast: "Two amniotic sacs share a chorion and their separating membrane lacks intervening chorionic tissue.",
+    take: "One chorion can enclose two sacs.",
+    first: "A first-trimester scan shows twins separated by a thin two-layer septum inserting at right angles into the single placental plate. Fluid is normal in both sacs. What arrangement is present?",
+    clue: "The septum has no triangular base.",
+    reason: "Two amniotic sacs share a chorion and their separating membrane lacks intervening chorionic tissue.",
+    second: "A twin pair shares a chorion but each fetus moves within its own amniotic cavity. Which first-trimester sonographic feature is expected?",
+    link: "Only the two amniotic layers separate the fetuses.",
+    follow: "Without a chorionic wedge the two membranes approach the placental plate directly, producing a T sign."
+  },
+  {
+    key: "monochorionic-monoamniotic-twins",
+    dx: "Monochorionic monoamniotic twins",
+    page: 418,
+    exp: "p028_0",
+    finding: "Entangled cords without an intervening septum",
+    contrast: "Sharing a single amniotic compartment allows the two cords to intertwine.",
+    take: "Establish amnionicity to assess cord risk.",
+    first: "Repeated expert imaging at fourteen weeks shows two fetuses with one placental plate and no dividing membrane. Color Doppler shows crossing, intertwined cords. Which arrangement fits?",
+    clue: "Both fetuses occupy the same fluid space.",
+    reason: "Sharing a single amniotic compartment allows the two cords to intertwine.",
+    second: "A twin pregnancy is confirmed to have only one amniotic cavity. Which finding illustrates a mechanical risk specific to the absence of a dividing membrane?",
+    link: "The cords have access to the same space.",
+    follow: "Without a partition the cords may become entangled and blood flow may be compromised by compression."
+  },
+  {
+    key: "twin-twin-transfusion-syndrome",
+    dx: "Twin-twin transfusion syndrome",
+    page: 418,
+    exp: "p028_0",
+    finding: "A donor with scant fluid and a recipient with excess fluid",
+    contrast: "Unbalanced placental vascular connections produce discordant urine output in twins sharing a placenta.",
+    take: "Compare fluid and bladders in each sac.",
+    first: "At 21 weeks a shared placenta supplies two sacs. One twin has an almost empty sac and a persistently invisible bladder. The other has a distended bladder and a deepest pocket of 12 cm. Which complication fits?",
+    clue: "The bladders indicate opposite volume states.",
+    reason: "Unbalanced placental vascular connections produce discordant urine output in twins sharing a placenta.",
+    second: "A monochorionic twin pair has net blood transfer across placental anastomoses. Which paired ultrasound pattern would follow if one fetus loses circulating volume while the other gains it?",
+    link: "Fetal renal perfusion controls urine production.",
+    follow: "The donor conserves fluid and produces less urine. The volume-loaded recipient produces more urine, expanding its sac."
+  },
+  {
+    key: "hydrops-fetalis",
+    dx: "Hydrops fetalis",
+    page: 421,
+    exp: "p031_1",
+    finding: "Ascites and bilateral pleural effusions in one fetus",
+    contrast: "Abnormal fluid in two or more fetal compartments defines hydrops.",
+    take: "Count at least two affected fetal compartments.",
+    first: "An alloimmunized patient has a singleton with profound anemia. Ultrasound reveals generalized skin edema, a pericardial effusion and abdominal free fluid. What syndrome has developed?",
+    clue: "Fluid has accumulated inside and outside the body cavities.",
+    reason: "Abnormal fluid in two or more fetal compartments defines hydrops.",
+    second: "A fetus at risk of high-output failure is assessed for generalized pathologic fluid accumulation. Which finding meets the two-compartment definition?",
+    link: "Count fetal compartments rather than placental thickness.",
+    follow: "Abdominal and pleural fluid occupy distinct abnormal spaces. Excess amniotic fluid alone would not meet the definition."
+  }
+]);

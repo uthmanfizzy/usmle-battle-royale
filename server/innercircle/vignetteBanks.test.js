@@ -8,6 +8,7 @@ const path = require('node:path');
 const banks = [
   { id: 'micro', start: 1028, clinical: [120, 12, 3], challenge: [24, 12, 3] },
   { id: 'psych', start: 934, clinical: [140, 14, 0], challenge: [24, 12, 1] },
+  { id: 'ob', start: 391, clinical: [150, 15, 6], challenge: [24, 12, 4] },
 ];
 
 for (const bank of banks) {

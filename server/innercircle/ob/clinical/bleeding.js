@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('../../vignettePair')([
+  {
+    key: "placenta-previa",
+    dx: "Placenta previa",
+    page: 440,
+    exp: "p050_0",
+    finding: "Placental tissue over the internal cervical os",
+    contrast: "Low implantation across the os can bleed painlessly as the lower uterine segment changes.",
+    take: "Locate the placenta before digital examination in unexplained late bleeding.",
+    first: "At 32 weeks a patient with two prior cesareans has recurrent bright bleeding without pain. The uterus is soft, the presenting part remains high and the tracing is reassuring. Which cause is most likely?",
+    clue: "Bleeding occurs without tenderness or membrane rupture.",
+    reason: "Low implantation across the os can bleed painlessly as the lower uterine segment changes.",
+    second: "A patient with recurrent painless third-trimester bleeding undergoes transvaginal imaging before any digital cervical examination. Which finding confirms a placental cause at the cervical opening?",
+    link: "Identify the leading placental edge.",
+    follow: "Placental parenchyma covering the internal os defines previa. Color Doppler can distinguish adjacent fetal vessels."
+  },
+  {
+    key: "vasa-previa",
+    dx: "Vasa previa",
+    page: 441,
+    exp: "p051_0",
+    finding: "Unprotected fetal vessels traversing the os",
+    contrast: "Membrane rupture can tear exposed fetal vessels and cause abrupt fetal blood loss.",
+    take: "Bleeding with acute fetal deterioration after rupture suggests fetal vessel injury.",
+    first: "A woman with a velamentous insertion develops painless bleeding immediately after her membranes rupture. The fetal rate drops to 65/min while maternal pulse and pressure remain normal. What is the likely cause?",
+    clue: "Fetal compromise is out of proportion to maternal symptoms.",
+    reason: "Membrane rupture can tear exposed fetal vessels and cause abrupt fetal blood loss.",
+    second: "A resolved low placenta and accessory lobe prompt transvaginal color Doppler assessment. What finding identifies a risk of fetal exsanguination with rupture of membranes?",
+    link: "Track vessels between the lobes.",
+    follow: "Vessels running in membranes lack protection from placental tissue or cord jelly. A fetal-rate waveform helps identify their origin."
+  },
+  {
+    key: "placental-abruption",
+    dx: "Placental abruption",
+    page: 442,
+    exp: "p052_0",
+    finding: "A concealed retroplacental blood collection",
+    contrast: "Premature placental separation can cause painful uterine hypertonus with little visible bleeding.",
+    take: "Pain and tone help distinguish concealed separation from previa.",
+    first: "After a collision at 34 weeks a patient develops constant abdominal pain, frequent contractions and a tense tender uterus. External bleeding is scant but the fetal tracing worsens. Which diagnosis fits?",
+    clue: "Visible blood may underestimate the loss.",
+    reason: "Premature placental separation can cause painful uterine hypertonus with little visible bleeding.",
+    second: "A hypertensive patient with sudden pain and a rigid uterus develops falling hemoglobin despite minimal vaginal loss. What finding would support the suspected mechanism if visible on imaging?",
+    link: "Consider where blood can accumulate before reaching the cervix.",
+    follow: "Blood may collect behind a separating placenta. A normal ultrasound cannot exclude this clinical diagnosis."
+  },
+  {
+    key: "uterine-rupture",
+    dx: "Uterine rupture",
+    page: 441,
+    exp: "p051_1",
+    img: "q_rupture_fhr",
+    alt: "Fetal heart rate tracing with a normal baseline that falls abruptly to about 80/min, above a contraction channel in which the contractions become progressively weaker and then disappear.",
+    finding: "Loss of fetal station after disruption of a uterine scar",
+    contrast: "Scar separation can produce sudden fetal bradycardia and recession of the presenting part.",
+    take: "Fetal bradycardia with lost station after uterine surgery is an emergency.",
+    first: "During labor after a prior cesarean a patient reports sudden persistent abdominal pain. The tracing is shown. The fetal head, previously at +1, is now difficult to reach. Which emergency fits?",
+    clue: "The presenting part has moved back up.",
+    reason: "Scar separation can produce sudden fetal bradycardia and recession of the presenting part.",
+    second: "During a trial of labor a patient develops persistent fetal bradycardia, new abdominal tenderness and weakening contractions. Which additional change most strongly supports full-thickness uterine disruption?",
+    link: "Compare the current examination with the previous station.",
+    follow: "When the uterine wall opens, the fetus may move out of the pelvis. Sudden loss of station is an ominous clue."
+  },
+  {
+    key: "placenta-accreta-spectrum",
+    dx: "Placenta accreta spectrum",
+    page: 457,
+    exp: "p067_1",
+    finding: "Placental lacunae with loss of the retroplacental clear zone",
+    contrast: "Defective decidua over a uterine scar permits abnormal villous attachment or invasion.",
+    take: "A low placenta over a scar warrants assessment for invasion.",
+    first: "A patient with three prior cesareans has an anterior low placenta, numerous irregular vascular spaces and bridging vessels toward the bladder. Which disorder must the delivery team anticipate beyond placental location alone?",
+    clue: "The uteroplacental interface is abnormal.",
+    reason: "Defective decidua over a uterine scar permits abnormal villous attachment or invasion.",
+    second: "A placenta implanted over an old hysterotomy scar later fails to separate normally. Which prenatal ultrasound combination could have warned of pathologic adherence?",
+    link: "Assess both vascular spaces and the myometrial border.",
+    follow: "Irregular lacunae and an indistinct interface suggest abnormal attachment. Prior uterine surgery increases pretest probability."
+  }
+]);
