@@ -819,7 +819,12 @@ const clueLadder = require('./clueladder/game')({
 });
 // System Sprint: rapid-fire HY questions on one system (server/systemsprint).
 // The bank is code, run its check.js.
+const sprintSecret = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || JWT_SECRET;
 const systemSprint = require('./systemsprint/game')({
+  secret: sprintSecret,
+  store: require('./systemsprint/checkpoints').createStore(
+    process.env.SUPABASE_SERVICE_ROLE_KEY && supabase?.storage, sprintSecret
+  ),
   io, lobbies,
   shuffle:      (arr) => shuffle(arr),
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
@@ -827,6 +832,17 @@ const systemSprint = require('./systemsprint/game')({
   // Image mode's figures, imported through Admin (never in this repo).
   getImageUrls: () => gameSettings.psychosisImages || {},
 });
+// Railway replaces the process during deploys. Close transports first so
+// disconnect handlers freeze the clocks, then drain outstanding writes.
+process.once('SIGTERM', () => {
+  const deadline = setTimeout(() => process.exit(0), 4000);
+  io.close();
+  systemSprint.flush().finally(() => {
+    clearTimeout(deadline);
+    process.exit(0);
+  });
+});
+
 const globalLeaderboard = new Map(); // username → { wins, gamesPlayed, highScore }
 
 // ── Admin auth ─────────────────────────────────────────────────────────────────
@@ -5035,6 +5051,9 @@ io.on('connection', (socket) => {
   socket.on('disconnect', async () => {
     console.log('[-] disconnected:', socket.id);
 
+    // Reserve the seat before awaiting presence writes. A replacement socket
+    // may already be rejoining while the database is still responding.
+    const heldSprint = systemSprint.disconnect(socket);
     // Update user online status
     const userId = socket.userId;
     if (userId) {
@@ -5053,6 +5072,8 @@ io.on('connection', (socket) => {
 
       socket.broadcast.emit('user_status_change', { userId, online: false });
     }
+
+    if (heldSprint) return;
 
     // Buzz Fun holds the seat for a minute: a dropped connection (a phone
     // that locked, a Wi-Fi blip) comes back as a NEW socket, and dropping
@@ -5175,6 +5196,7 @@ io.on('connection', (socket) => {
     lobby.answers.delete(socket.id);
 
     if (lobby.players.size === 0) {
+      if (lobby.ss) systemSprint.reset(lobby);
       clearTimer(lobby);
       lobbies.delete(lobby.id);
       console.log(`Lobby ${lobby.id} closed (empty)`);

@@ -422,9 +422,13 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const lastTick = useRef(null);
   const timeUpFor = useRef(null);
   const myId = socket.id;
+  const activeRound = useRef(null);
 
   useEffect(() => {
     const onQ = (q) => {
+      activeRound.current = q.index;
+      setNow(Date.now());
+      if (q.streak != null) setStreak(q.streak);
       setQuestion({ ...q, endsAt: Date.now() + (q.msLeft ?? 20000) });
       setReveal(null);
       setMine(null);
@@ -437,8 +441,12 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
     };
     const onMine = (m) => setMine(m);
     const onR = (r) => {
+      activeRound.current = null;
+      // Recover even if the preceding question packet was missed.
+      setQuestion(q => q?.index === r.index ? q : { ...r, system: q?.system });
+      setCyberIntro(null);
       setReveal({ ...r, endsAt: Date.now() + (r.msLeft ?? 10000) });
-      setVoted(false);
+      setVoted(Boolean(r.voted));
       const me = r.results?.find(x => x.id === socket.id);
       // Show why your own wrong pick was wrong straight away.
       setPeek(me && me.answered && !me.correct ? me.index : null);
@@ -484,6 +492,16 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   const isCyber = Boolean(question?.cyber) && phase !== 'done';
   const left = phase === 'question' ? secsLeft(question.endsAt, now) : phase === 'explain' ? secsLeft(reveal.endsAt, now) : 0;
 
+  // Recover a missed phase change without waiting for a socket reconnect.
+  useEffect(() => {
+    if (phase === 'done') return;
+    const end = phase === 'question' ? question.endsAt : phase === 'explain' ? reveal.endsAt : Date.now() + 12000;
+    const timer = setTimeout(() => {
+      if (socket.connected) socket.emit('ss_sync');
+    }, Math.max(0, end - Date.now()) + 1800);
+    return () => clearTimeout(timer);
+  }, [phase, question, reveal]);
+
   // Last five seconds: a tick and a heartbeat, once per second.
   useEffect(() => {
     if (phase !== 'question' || mine) return;
@@ -499,10 +517,15 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   }, [phase, left, mine, question]);
 
   function answer(i) {
-    if (phase !== 'question' || mine || left <= 0) return;
+    if (!socket.connected || phase !== 'question' || mine || left <= 0) return;
     setMine({ index: i, correct: null });
     sprintSfx.lock();
-    socket.emit('ss_answer', { index: i }, (res) => {
+    socket.timeout(3500).emit('ss_answer', { index: i, round: question.index }, (err, res) => {
+      if (activeRound.current !== question.index) return;
+      if (err) {
+        if (socket.connected) socket.emit('ss_sync');
+        return;
+      }
       if (res?.ok) {
         setMine({ index: i, correct: res.correct });
         if (res.correct) {
@@ -536,10 +559,10 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   }
 
   function skip() {
-    if (voted) return;
+    if (voted || !socket.connected) return;
     setVoted(true);
     sprintSfx.vote();
-    socket.emit('ss_skip', {}, (res) => { if (!res?.ok) setVoted(false); });
+    socket.emit('ss_skip', { round: reveal.index }, (res) => { if (!res?.ok) setVoted(false); });
   }
 
   // Keyboard: 1-4 / A-D to answer (or to see why, on the explanation), S or Enter to move on from the explanation.

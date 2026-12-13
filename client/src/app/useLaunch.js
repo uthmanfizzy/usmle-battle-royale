@@ -21,6 +21,12 @@ export function useLaunch({
       if (launch.join) setPendingJoin(launch.join);
       if (launch.invite) pendingInviteRef.current = launch.invite;
       if (launch.sub) setStoryInitialSub(launch.sub);
+      if (launch.seat) {
+        // The server checks the private ticket and supplies the seat name.
+        setUser(token ? getCachedUser() : null);
+        connectSocket();
+        return;
+      }
       if (!token) {
         setPhase('entry');
         return;
