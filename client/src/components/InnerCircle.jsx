@@ -58,7 +58,7 @@ const trackOf = (id) => TRACKS.find(t => t.id === id && !t.soon) || TRACKS[0];
 const ALL_SYSTEMS = [
   ['endo', 'Endocrinology', '🦋'], ['cardio', 'Cardiology', '🫀'], ['pulm', 'Pulmonology', '🫁'],
   ['gi', 'Gastroenterology', '🍽️'], ['renal', 'Nephrology', '💧'], ['heme', 'Hematology & Oncology', '🩸'],
-  ['id', 'Infectious Disease', '🦠'], ['neuro', 'Neurology', '🧠'], ['psych', 'Psychiatry', '💭'],
+  ['micro', 'Microbiology & Infectious Disease', '🦠'], ['neuro', 'Neurology', '🧠'], ['psych', 'Psychiatry', '💭'],
   ['ob', 'Obstetrics', '🤰'], ['gyn', 'Gynecology', '🌸'], ['peds', 'Pediatrics', '🧸'],
   ['msk', 'Rheumatology & MSK', '🦴'], ['derm', 'Dermatology', '🧴'], ['ethics', 'Ethics & Biostatistics', '⚖️'],
 ].map(([id, name, icon]) => ({ id, name, icon }));

@@ -38,7 +38,7 @@ function serverBanks() {
     for (const [sys, items] of Object.entries(ic.BANKS)) add('inner_circle', items, () => name(sys));
     for (const [file, mode] of [['../innercircle/clinical', 'inner_circle_ca'], ['../innercircle/challenge', 'inner_circle_ch']]) {
       const t = require(file);
-      for (const [sys, items] of Object.entries(t.BANKS)) add(mode, items, () => name(sys));
+      for (const system of t.SYSTEMS) add(mode, t.BANKS[system.id], () => system.name);
     }
   } catch (e) { console.warn('[gaps] Inner Circle banks unavailable —', e.message); }
   try {
