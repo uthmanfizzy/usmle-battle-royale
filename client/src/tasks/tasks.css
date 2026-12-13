@@ -109,3 +109,27 @@
 @media (max-height: 540px) {
   .mvt-panel { top: 8px; bottom: auto; max-height: calc(100dvh - 16px); }
 }
+
+.mvt-panel > * { flex-shrink: 0; }
+.mvt-received { border-bottom: 1px solid #ffffff21; padding-bottom: 10px; }
+.mvt-received > strong, .mvt-due { display: block; margin-bottom: 4px; }
+.mvt-received button { margin: 3px 4px 3px 0; }
+.mvt-received li { flex-wrap: wrap; }
+.mvt-received li .mvt-repeat { flex: 1 0 100%; justify-content: space-between; color: #b4c3d8; }
+.mvt-received input[readonly] { width: 100%; background: #080f1d; padding: 8px; border: 1px solid #35455f; }
+.mvt-send {
+  position: fixed; inset: 0; overflow: auto; display: grid; place-items: safe center;
+  padding: 20px; color: #eff5ff; background: #080f1d; color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif; text-align: left;
+}
+.mvt-send * { box-sizing: border-box; }
+.mvt-send section { width: min(440px, 100%); min-width: 0; border: 1px solid #35455f; border-radius: 20px; background: #101929; padding: 24px; }
+.mvt-send small { color: #91e8c7; }
+.mvt-send h1 { font-size: 26px; margin: 8px 0 20px; }
+.mvt-send :is(input, textarea, button) {
+  display: block; width: 100%; min-width: 0; font: inherit; border-radius: 10px;
+  background: #080f1d; padding: 12px; color: inherit; border: 1px solid #35455f; margin: 6px 0 14px;
+}
+.mvt-send button { background: #91e8c7; color: #072926; font-weight: 700; margin: 20px 0 0; cursor: pointer; }
+.mvt-send button:disabled { opacity: .55; }
+.mvt-send [role=alert] { color: #ffd597; }

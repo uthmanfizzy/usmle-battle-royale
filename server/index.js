@@ -8841,6 +8841,7 @@ app.get('/auth/google', (req, res, next) => {
 });
 
 const FRONTEND_URL = 'https://client-flax-psi-53.vercel.app';
+require('./taskInbox').attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret: JWT_SECRET, subject: FRONTEND_URL });
 
 app.get('/auth/google/callback', (req, res) => {
   if (!process.env.GOOGLE_CLIENT_ID) {
