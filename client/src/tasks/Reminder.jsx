@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { INTERVALS, MAX_MINUTES } from './store.mjs';
+import { offerNotifications } from './alerts.mjs';
+
+// One-off reminders: "remind me in 30 minutes".
+const IN = [5, 10, 15, 30, 60, 120];
+const inLabel = m => 'Once in ' + (m < 60 ? m + ' min' : m / 60 + (m === 60 ? ' hour' : ' hours'));
 
 export function intervalLabel(minutes) {
   if (!minutes) return 'Off';
@@ -22,6 +27,12 @@ export default function Reminder({ title, minutes, next, defaultMinutes, disable
   function choose(e) {
     const choice = e.target.value;
     setError('');
+    if (choice !== 'default' && choice !== '0') offerNotifications();
+    if (choice.startsWith('in:')) {
+      setCustom(false);
+      onSave(0, new Date(Date.now() + Number(choice.slice(3)) * 60000).toISOString());
+      return;
+    }
     setCustom(choice === 'custom');
     if (choice !== 'custom') onSave(choice === 'default' ? null : Number(choice), null);
   }
@@ -32,6 +43,7 @@ export default function Reminder({ title, minutes, next, defaultMinutes, disable
     if ((!unit || start) && !(Date.parse(start) > Date.now()))
       return setError('Choose a future date and time.');
     setError('');
+    offerNotifications();
     if (await onSave(interval, start ? new Date(start).toISOString() : null) !== false) setCustom(false);
   }
   return <div className="mvt-schedule">
@@ -40,7 +52,12 @@ export default function Reminder({ title, minutes, next, defaultMinutes, disable
         {defaultMinutes != null && <option value="default">Default · {intervalLabel(defaultMinutes)}</option>}
         {once && <option value="once">Once</option>}
         {minutes != null && !INTERVALS.includes(minutes) && <option value={minutes}>{intervalLabel(minutes)}</option>}
-        {INTERVALS.map(m => <option key={m} value={m}>{intervalLabel(m)}</option>)}
+        <optgroup label="Once">
+          {IN.map(m => <option key={'in' + m} value={'in:' + m}>{inLabel(m)}</option>)}
+        </optgroup>
+        <optgroup label="Repeat">
+          {INTERVALS.map(m => <option key={m} value={m}>{intervalLabel(m)}</option>)}
+        </optgroup>
         <option value="custom">Custom…</option>
       </select>
     </label>

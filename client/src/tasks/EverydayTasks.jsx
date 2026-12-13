@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getIdentity, subscribeIdentity } from '../auth';
 import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, trashTask, restoreTask } from './store.mjs';
-import { chime, listenForAudio, taskSender } from './alerts.mjs';
+import { chime, listenForAudio, systemNotify, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
 import Reminder, { intervalLabel } from './Reminder';
@@ -63,12 +63,13 @@ function TaskList({ storageKey, visitor, owner }) {
 
   // Wake at the earliest individual deadline. A background tab
   // waits until it is visible, then shows at most one overdue reminder.
+  // Fires whether or not the panel is open or the tab is in the background:
+  // a sound, the on-screen card, and a system notification when hidden.
   useEffect(() => {
-    if (!list.next || open) return;
+    if (!list.next) return;
     let timer;
     function check() {
       clearTimeout(timer);
-      if (document.hidden) return;
       const remaining = list.next - Date.now();
       if (remaining > 0) {
         timer = setTimeout(check, Math.min(remaining, 2147483647));
@@ -76,8 +77,11 @@ function TaskList({ storageKey, visitor, owner }) {
       }
       const result = takeDue(list);
       save(result.list);
+      if (!result.due.length) return;
       setNotice(result.due);
       chime();
+      if (document.hidden) systemNotify(result.due.length === 1 ? 'Task reminder' : result.due.length + ' task reminders',
+        result.due.map(t => t.text).join('\n'), 'mv-task-reminder');
     }
     check();
     document.addEventListener('visibilitychange', check);
@@ -85,12 +89,19 @@ function TaskList({ storageKey, visitor, owner }) {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', check);
     };
-  }, [list, open]);
+  }, [list]);
 
+  // The card stays until it has been on a visible screen for 30 seconds.
   useEffect(() => {
     if (!notice) return;
-    const timer = setTimeout(() => setNotice(false), 15000);
-    return () => clearTimeout(timer);
+    let timer;
+    const arm = () => {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(() => setNotice(false), 30000);
+    };
+    arm();
+    document.addEventListener('visibilitychange', arm);
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', arm); };
   }, [notice]);
 
   // Empty the bin as each deleted task reaches a day old.

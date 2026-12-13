@@ -43,8 +43,14 @@ export function listenForAudio() {
   };
 }
 
-export function chime() {
-  if (context?.state !== 'running') return;
+// A paused context (background tab, OS sleep) is resumed first, so the ping
+// still sounds as long as the page was clicked once since it loaded.
+export async function chime() {
+  if (!context || context.state === 'closed') return;
+  if (context.state !== 'running') {
+    try { await Promise.race([context.resume(), new Promise(r => setTimeout(r, 1500))]); } catch { /* blocked */ }
+    if (context.state !== 'running') return;
+  }
   // Coalesce duplicate socket events and simultaneous reminders across tabs.
   try {
     const last = Number(localStorage.getItem('mv_task_chime'));
@@ -66,4 +72,20 @@ export function chime() {
       tone.stop(start + 0.5);
     });
   } catch { /* Audio loss must never interrupt task delivery. */ }
+}
+
+// A system notification as well, for when Medvale is in a background tab.
+export function systemNotify(title, body, tag) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    const n = new Notification(title, { body, tag, renotify: true });
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch { /* Some mobile browsers only allow this from a service worker. */ }
+}
+
+// Ask once, from the click that sets a reminder (browsers need a gesture).
+export function offerNotifications() {
+  try {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+  } catch { /* unsupported */ }
 }

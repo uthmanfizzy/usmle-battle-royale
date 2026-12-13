@@ -96,7 +96,8 @@
 .mvt-timing { border-top: 1px solid #ffffff21; padding-top: 12px; }
 .mv-tasks small, .mvt-items p { color: #b4c3d8; font-size: 12px; }
 .mvt-notice, .mvt-warning { top: max(14px, env(safe-area-inset-top)); }
-.mvt-notice { width: min(308px, calc(100vw - 2 * var(--edge))); pointer-events: none; }
+.mvt-notice { width: min(308px, calc(100vw - 2 * var(--edge))); pointer-events: none; animation: mvt-ping .5s ease-out 3; border-color: var(--mint); }
+@keyframes mvt-ping { 0% { box-shadow: 0 0 0 0 #91e8c7aa; } 100% { box-shadow: 0 0 0 14px #91e8c700; } }
 .mvt-notice strong { color: var(--mint); }
 .mvt-notice p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: 5px 0; }
 .mvt-notice footer { margin-top: 10px; flex-wrap: wrap; }
