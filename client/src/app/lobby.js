@@ -37,5 +37,11 @@ export function createLobbySession(socket) {
     });
   }
 
-  return { enter, leave, active: () => room !== null, accepts: id => room !== null && room === id };
+  function restore(id) {
+    if (pending || (room && room !== id)) return false;
+    room = id;
+    return true;
+  }
+
+  return { enter, leave, restore, active: () => room !== null, accepts: id => room !== null && room === id };
 }

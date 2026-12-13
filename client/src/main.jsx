@@ -8,6 +8,7 @@ function MovedTo({ to }) {
   const { search, hash } = useLocation();
   return <Navigate replace to={`${to}${search}${hash}`} />;
 }
+import { savedSeat, recoverChunk } from './app/sprintRecovery';
 import { parseLaunch } from './app/launch';
 import { getGuestName, getToken, subscribeToken } from './auth';
 import { ThemeProvider } from './theme';
@@ -188,7 +189,12 @@ function PresenceHeartbeat() {
 // Capture invitation and study links before useLaunch clears the query.
 // Public visitors only need the game client after choosing to sign in.
 function Home() {
-  const [launch] = React.useState(() => parseLaunch(window.location.search));
+  const [launch] = React.useState(() => {
+    const link = parseLaunch(window.location.search);
+    if (link.phase || link.authError) return link;
+    const seat = savedSeat();
+    return seat ? { phase: 'loading', seat } : link;
+  });
   const [landing, setLanding] = React.useState(() =>
     !launch.phase && !launch.authError && !getToken() && !getGuestName()
   );
@@ -211,6 +217,8 @@ function SignedInTools() {
     </RouteErrorBoundary>
   );
 }
+
+window.addEventListener('vite:preloadError', recoverChunk);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

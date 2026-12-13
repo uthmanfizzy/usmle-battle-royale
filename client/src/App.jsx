@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import socket, { connectSocket } from './socket';
+import { rememberSeat } from './app/sprintRecovery';
 import { useLaunch } from './app/useLaunch';
 import { gameEvents } from './app/gameEvents';
 import { createLobbySession } from './app/lobby';
@@ -76,6 +77,13 @@ export default function App({ launch }) {
   // Buzz Fun seat key ({ lobbyId, key }), sent privately at game_start, so a
   // dropped connection can take the seat back (server: buzz_rejoin).
   const buzzRejoinRef = useRef(null);
+  const sprintSeat = useRef(launch.seat || null);
+  const [recovering, setRecovering] = useState(Boolean(launch.seat));
+  function clearSprint() {
+    sprintSeat.current = null;
+    rememberSeat(null);
+    setRecovering(false);
+  }
   // Which Buzz Fun lobby we last sent our seen-today cards to (see buzzSeen.js).
   const buzzSeenSentRef = useRef(null);
   // ── Rematch, as an invitation ───────────────────────────────────────────
@@ -304,6 +312,48 @@ export default function App({ launch }) {
       showToast('Connection lost — that Buzz Fun match has ended.');
       handleBackToOnline();
     };
+    on('ss_seat', ticket => {
+      if (!lobby.accepts(ticket.lobbyId)) return;
+      sprintSeat.current = ticket;
+      rememberSeat(ticket);
+    });
+    function lostSprint() {
+      if (!sprintSeat.current) return;
+      showToast('That Psychosis match ended or the seat expired.', 6000);
+      handleBackToOnline();
+    }
+    on('ss_replaced', lostSprint);
+    on('disconnect', () => {
+      if (sprintSeat.current) setRecovering(true);
+    });
+    let attempt = 0;
+    function resumeSprint() {
+      const ticket = sprintSeat.current;
+      if (!ticket || !socket.connected) return;
+      const request = ++attempt;
+      setRecovering(true);
+      socket.timeout(8000).emit('ss_rejoin', ticket, (err, res) => {
+        if (controller.signal.aborted || ticket !== sprintSeat.current || request !== attempt || !socket.connected) return;
+        if (!res?.ok) {
+          // Deployment and the last checkpoint write can overlap.
+          if (attempt < 5) schedule('resumeSprint', resumeSprint, 1500 * attempt);
+          else lostSprint();
+          return;
+        }
+        attempt = 0;
+        if (!lobby.restore(ticket.lobbyId)) return;
+        setLobbyId(ticket.lobbyId);
+        setUsername(res.username);
+        setGameMode('system_sprint');
+        gameModeRef.current = 'system_sprint';
+        setPhase('game');
+        setRecovering(false);
+        audio.setPsychosisTheme(true);
+        audio.startPsychosisMusic();
+      });
+    }
+    on('connect', resumeSprint);
+    if (socket.connected && sprintSeat.current) schedule('resumeSprint', resumeSprint, 0);
     on('buzz_lost', onBuzzLost);
     // A reconnect is a new socket. Mid-match, ask for our seat back; the
     // server re-sends whatever is on screen right now.
@@ -524,6 +574,7 @@ export default function App({ launch }) {
     });
 
     on('game_over', (result) => {
+      clearSprint();
       buzzRejoinRef.current = null;
       setGameResult(result);
       setPhase('game_over');
@@ -552,6 +603,7 @@ export default function App({ launch }) {
     });
 
     on('game_reset', () => {
+      clearSprint();
       // A duel goes back to the ARENA lobby — the overlay on PlayPage with
       // the duel's own settings — not to the generic Battle Lobby screen,
       // which knows nothing about pools, chapters or systems and was simply
@@ -589,6 +641,7 @@ export default function App({ launch }) {
   }, [user?.id]);
 
   function leaveLobby() {
+    clearSprint();
     lobby.leave();
     buzzRejoinRef.current = null;
     setLobbyId('');
@@ -975,6 +1028,11 @@ export default function App({ launch }) {
       </div>
     }>
       <div style={{ minHeight: '100vh', overflow: 'auto' }}>
+        {recovering && (
+          <div role="status" className="notification" style={{ zIndex: 2147483001 }}>
+            Reconnecting to Psychosis… <button onClick={handleReturnHome}>Leave match</button>
+          </div>
+        )}
         {toast && <div className="notification">{toast}</div>}
 
       {showMuteBtn && (
