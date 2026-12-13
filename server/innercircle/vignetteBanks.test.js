@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const banks = [
+  { id: 'endo', start: 276, clinical: [110, 11, 1] },
   { id: 'micro', start: 1028, clinical: [120, 12, 3], challenge: [24, 12, 3] },
   { id: 'psych', start: 934, clinical: [140, 14, 0], challenge: [24, 12, 1] },
   { id: 'ob', start: 391, clinical: [150, 15, 6], challenge: [24, 12, 4] },
@@ -15,7 +16,7 @@ const banks = [
 
 for (const bank of banks) {
   const { id, start } = bank;
-  for (const track of ['clinical', 'challenge']) {
+  for (const track of ['clinical', 'challenge'].filter(name => bank[name])) {
     test(`${id} · ${track} figures, choices, filters and follow-ups`, () => {
       const [count, sections, images] = bank[track];
       const engine = require('./' + track);

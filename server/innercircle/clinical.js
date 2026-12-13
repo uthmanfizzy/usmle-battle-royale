@@ -31,6 +31,22 @@ const { makeTrack } = require('./vignetteTrack');
 
 const SYSTEMS = [
   {
+    id: 'endo', name: 'Endocrinology', icon: '🦋', pages: [276, 319],
+    sections: [
+      ['Pituitary and water balance', path.join(__dirname, 'clinical/endo/pituitary')],
+      ['Causes of thyrotoxicosis', path.join(__dirname, 'clinical/endo/thyrotoxicosis')],
+      ['Thyroid tests and replacement', path.join(__dirname, 'clinical/endo/thyroidlabs')],
+      ['Calcium and parathyroid disorders', path.join(__dirname, 'clinical/endo/calcium')],
+      ['Adrenal function and hypertension', path.join(__dirname, 'clinical/endo/adrenal')],
+      ['Diabetes classification and glucose testing', path.join(__dirname, 'clinical/endo/diabetes')],
+      ['Diabetic complications', path.join(__dirname, 'clinical/endo/complications')],
+      ['Hypoglycemia', path.join(__dirname, 'clinical/endo/hypoglycemia')],
+      ['Endocrine tumors and inherited syndromes', path.join(__dirname, 'clinical/endo/tumors')],
+      ['Endocrine emergencies', path.join(__dirname, 'clinical/endo/emergencies')],
+      ['Neonatal and pediatric endocrinology', path.join(__dirname, 'clinical/endo/peds')],
+    ],
+  },
+  {
     id: 'gi', name: 'Gastroenterology', icon: '🍽️', pages: [467, 581],
     sections: [
       ['Salivary Glands & Esophagus', path.join(__dirname, 'clinical/gi/esophagus')],
