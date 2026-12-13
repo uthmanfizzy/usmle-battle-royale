@@ -207,6 +207,7 @@ const SYSTEMS = [
     ],
   },
   require('./derm/system')('rapid'),
+  require('./micro/system')('rapid'),
 ];
 
 const picture = (sys, name) => (name ? `/inner-circle/${sys}/${name}.webp` : null);

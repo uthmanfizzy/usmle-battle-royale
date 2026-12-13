@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "disseminated-histoplasmosis",
     dx: "Disseminated histoplasmosis",
+    rapidDx: "Which systemic fungal infection links Ohio River Valley exposure, cytopenias and small yeasts inside macrophages?",
+    rapidFinding: "Which findings suggest that histoplasmosis has spread to the marrow and reticuloendothelial system?",
     page: 1048,
     exp: "p21_1",
     finding: "Hepatosplenomegaly with pancytopenia",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "blastomycosis",
     dx: "Blastomycosis",
+    rapidDx: "Which fungal pneumonia can produce warty skin plaques and broad-based budding yeast?",
+    rapidFinding: "Which extrapulmonary findings suggest dissemination of blastomycosis?",
     page: 1049,
     exp: "p22_0",
     finding: "Verrucous skin lesions and bone involvement",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "coccidioidomycosis",
     dx: "Coccidioidomycosis",
+    rapidDx: "Which fungal infection causes desert rheumatism after dust exposure in Arizona?",
+    rapidFinding: "Which skin and joint findings can accompany Valley fever?",
     page: 1048,
     exp: "p21_0",
     finding: "Tender shin nodules with ankle arthralgia",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "invasive-pulmonary-aspergillosis",
     dx: "Invasive pulmonary aspergillosis",
+    rapidDx: "Which mold infection causes fever, pleuritic pain and nodules with a halo sign during prolonged neutropenia?",
+    rapidFinding: "What does the early CT halo sign of angioinvasive aspergillosis look like?",
     page: 1051,
     exp: "p24_0",
     finding: "A pulmonary nodule surrounded by ground-glass opacity",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "cryptococcal-meningitis",
     dx: "Cryptococcal meningitis",
+    rapidDx: "Which opportunistic meningitis causes a subacute headache and high intracranial pressure in advanced HIV?",
+    rapidFinding: "Which lumbar puncture finding helps explain visual symptoms in cryptococcal meningitis?",
     page: 1052,
     exp: "p25_0",
     finding: "Markedly elevated CSF opening pressure",

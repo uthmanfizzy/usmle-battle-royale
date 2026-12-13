@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "rocky-mountain-spotted-fever",
     dx: "Rocky Mountain spotted fever",
+    rapidDx: "Which tick-borne illness classically starts with severe headache and fever before a rash reaches the palms and soles?",
+    rapidFinding: "Which pattern of rash progression is classic for Rocky Mountain spotted fever?",
     page: 1045,
     exp: "p18_0",
     finding: "Rash spreading from ankles toward the trunk",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "ehrlichiosis",
     dx: "Ehrlichiosis",
+    rapidDx: "Which tick-borne illness affecting monocytes causes fever, low white cells, low platelets and elevated AST?",
+    rapidFinding: "Which laboratory pattern supports ehrlichiosis after a tick bite?",
     page: 1045,
     exp: "p18_1",
     finding: "Leukopenia, thrombocytopenia and elevated transaminases",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "babesiosis",
     dx: "Babesiosis",
+    rapidDx: "Which tick-borne disease causes hemolytic anemia and Maltese cross forms in red cells?",
+    rapidFinding: "Which smear and blood findings favor babesiosis over malaria?",
     page: 1056,
     exp: "p29_0",
     finding: "Intraerythrocytic tetrads with hemolysis",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "severe-falciparum-malaria",
     dx: "Severe falciparum malaria",
+    rapidDx: "Which disease is most concerning in a febrile traveler from West Africa with red cell parasites, coma and acidosis?",
+    rapidFinding: "Which neurologic and metabolic findings indicate severe malaria?",
     page: 1055,
     exp: "p28_1",
     finding: "Impaired consciousness with hypoglycemia",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "chikungunya",
     dx: "Chikungunya",
+    rapidDx: "Which mosquito-borne viral illness is known for disabling joint pain lasting months after the fever?",
+    rapidFinding: "What musculoskeletal problem may persist after acute chikungunya?",
     page: 1079,
     exp: "p52_0",
     finding: "Persistent symmetric small-joint pain",

@@ -17,5 +17,5 @@ module.exports = track => ({
     ['Sexually transmitted infections', 'sti'],
     ['Newborn and maternal infections', 'newborn'],
     ['Systemic infections and complications', 'systemic'],
-  ].map(([title, file]) => [title, path.join(__dirname, track, file)]),
+  ].map(([title, file]) => [title, path.join(__dirname, track === 'rapid' ? 'clinical' : track, file)]),
 });

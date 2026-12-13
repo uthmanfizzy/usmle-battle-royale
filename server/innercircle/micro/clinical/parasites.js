@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "giardiasis",
     dx: "Giardiasis",
+    rapidDx: "Which protozoal disease causes bloating and greasy diarrhea after drinking untreated stream water?",
+    rapidFinding: "Which stool pattern suggests malabsorption due to Giardia?",
     page: 1054,
     exp: "p27_1",
     finding: "Foul, oily stools with weight loss",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "invasive-amebiasis",
     dx: "Invasive amebiasis",
+    rapidDx: "Which parasitic illness links dysentery to a subsequent liver abscess and right upper quadrant pain?",
+    rapidFinding: "What is the classic hepatic manifestation of invasive Entamoeba histolytica infection?",
     page: 1055,
     exp: "p28_0",
     finding: "A solitary right hepatic lobe abscess",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "trichinellosis",
     dx: "Trichinellosis",
+    rapidDx: "Which parasitic disease causes myalgia, swollen eyelids and eosinophilia after undercooked wild boar meat?",
+    rapidFinding: "Which findings suggest muscle invasion in trichinellosis?",
     page: 1057,
     exp: "p30_0",
     finding: "Periorbital edema and elevated creatine kinase",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "cystic-echinococcosis",
     dx: "Cystic echinococcosis",
+    rapidDx: "Which parasitic disease produces a large liver cyst containing multiple smaller cysts in a sheep farmer?",
+    rapidFinding: "Which ultrasound feature favors a hepatic hydatid cyst over a simple cyst?",
     page: 1057,
     exp: "p30_1",
     finding: "Daughter cysts within a larger hepatic cyst",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "chagas-disease",
     dx: "Chagas disease",
+    rapidDx: "Which chronic parasitic infection links dilated cardiomyopathy, megaesophagus and residence in rural Latin America?",
+    rapidFinding: "Which cardiac findings suggest chronic Trypanosoma cruzi infection?",
     page: 1058,
     exp: "p31_0",
     finding: "Apical ventricular aneurysm with conduction block",

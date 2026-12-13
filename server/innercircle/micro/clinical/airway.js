@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "viral-croup",
     dx: "Viral croup",
+    rapidDx: "Which illness causes a seal-like cough, hoarseness and inspiratory stridor in toddlers?",
+    rapidFinding: "Which neck film finding gives croup its classic steeple sign?",
     page: 1077,
     exp: "p50_0",
     finding: "Symmetric subglottic narrowing",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "epiglottitis",
     dx: "Epiglottitis",
+    rapidDx: "Which airway emergency causes abrupt fever, drooling and tripod positioning with little cough?",
+    rapidFinding: "What might a lateral neck film already obtained in a stable child with epiglottitis show?",
     page: 1039,
     exp: "p12_0",
     finding: "Enlarged thumb-shaped supraglottic shadow",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "pertussis",
     dx: "Pertussis",
+    rapidDx: "Which infection causes bursts of coughing followed by an inspiratory whoop?",
+    rapidFinding: "Which combination of symptoms and blood count findings supports pertussis?",
     page: 1039,
     exp: "p12_1",
     finding: "Posttussive vomiting with lymphocytosis",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "acute-bronchiolitis",
     dx: "Acute bronchiolitis",
+    rapidDx: "What is the classic diagnosis in an infant with a first episode of diffuse wheezing after a cold?",
+    rapidFinding: "Which pattern reflects obstruction of small airways in infant bronchiolitis?",
     page: 1078,
     exp: "p51_0",
     finding: "Diffuse wheezing with air trapping",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "influenza",
     dx: "Influenza",
+    rapidDx: "Which seasonal respiratory illness typically starts suddenly with fever, headache, dry cough and body aches?",
+    rapidFinding: "Which systemic features most strongly favor influenza over a common cold?",
     page: 1076,
     exp: "p49_0",
     finding: "Abrupt myalgias with marked fatigue",

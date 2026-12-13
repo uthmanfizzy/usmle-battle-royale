@@ -1,9 +1,11 @@
 'use strict';
 
-module.exports = require('../../vignettePair')([
+module.exports = require('../section')([
   {
     key: "primary-varicella",
     dx: "Primary varicella",
+    rapidDx: "Which childhood infection produces successive crops of itchy vesicles, papules and crusts at the same time?",
+    rapidFinding: "Which skin finding reflects the successive crops of chickenpox?",
     page: 1061,
     exp: "p34_0",
     finding: "Vesicles and crusts of different ages together",
@@ -19,6 +21,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "roseola-infantum",
     dx: "Roseola infantum",
+    rapidDx: "Which illness causes several days of high fever in an infant followed by a pink rash as the temperature normalizes?",
+    rapidFinding: "How does the timing of the rash in roseola relate to the fever?",
     page: 1064,
     exp: "p37_2",
     finding: "Truncal rash as high fever abruptly resolves",
@@ -34,6 +38,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "erythema-infectiosum",
     dx: "Erythema infectiosum",
+    rapidDx: "Which childhood exanthem starts with slapped cheeks and progresses to a lacy body rash?",
+    rapidFinding: "How does the rash of parvovirus B19 classically evolve in children?",
     page: 1069,
     exp: "p42_0",
     finding: "Reticular eruption on the limbs after red cheeks",
@@ -49,6 +55,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "rubella",
     dx: "Rubella",
+    rapidDx: "Which exanthem combines a mild fever, a descending pink rash and prominent nodes behind the ears?",
+    rapidFinding: "Which lymph node distribution is classically associated with German measles?",
     page: 1069,
     exp: "p42_1",
     finding: "Posterior auricular and suboccipital adenopathy",
@@ -64,6 +72,8 @@ module.exports = require('../../vignettePair')([
   {
     key: "scarlet-fever",
     dx: "Scarlet fever",
+    rapidDx: "Which illness fits the pictured changes in a child with streptococcal pharyngitis and a sandpaper rash?",
+    rapidFinding: "Which skin texture and distribution accompany the Pastia lines of scarlet fever?",
     page: 1029,
     exp: "p02_0",
     img: "q_02_2",
