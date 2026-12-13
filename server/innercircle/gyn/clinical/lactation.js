@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('../../vignettePair')([
+  {
+    key: "latch-related-nipple-injury",
+    dx: "Latch-related nipple injury",
+    page: 342,
+    exp: "p023_0",
+    finding: "A compressed nipple immediately after a shallow feed",
+    contrast: "Poor attachment concentrates friction and pressure on the nipple surface.",
+    take: "Observe an actual feed when nipple trauma persists.",
+    first: "A new mother reports sharp nipple pain whenever her baby attaches. A linear fissure is present and the nipple emerges flattened. There is no fever, spreading redness or mass. What is the likely cause?",
+    clue: "Pain peaks at attachment.",
+    reason: "Poor attachment concentrates friction and pressure on the nipple surface.",
+    second: "A nursing patient reports new cracks despite regular feeding. Which observation during a supervised feed supports a mechanical explanation?",
+    link: "Watch the attachment and inspect the nipple afterward.",
+    follow: "A shallow latch compresses the nipple against the hard palate. Improving positioning distributes pressure over a wider area."
+  },
+  {
+    key: "breast-engorgement",
+    dx: "Breast engorgement",
+    page: 342,
+    exp: "p023_0",
+    finding: "Symmetric diffuse fullness during early milk production",
+    contrast: "Rapid milk production and tissue edema can produce bilateral breast tension early after birth.",
+    take: "Diffuse bilateral fullness differs from a localized inflammatory focus.",
+    first: "Three days after delivery both breasts are diffusely swollen and tense. There is no focal redness or systemic illness. Discomfort lessens after effective nursing. Which diagnosis fits?",
+    clue: "Both sides became full at the same time.",
+    reason: "Rapid milk production and tissue edema can produce bilateral breast tension early after birth.",
+    second: "A postpartum patient struggles to latch her infant because the areolae feel taut. Which distribution and timing support physiologic congestion rather than focal infection?",
+    link: "Consider the transition to increased milk volume.",
+    follow: "Increased milk volume and interstitial swelling stretch both breasts around the onset of copious milk production."
+  },
+  {
+    key: "lactational-mastitis",
+    dx: "Lactational mastitis",
+    page: 343,
+    exp: "p024_0",
+    finding: "Focal wedge-shaped erythema with fever and myalgias",
+    contrast: "Breast inflammation during lactation can cause localized pain with systemic symptoms.",
+    take: "Localized erythema and systemic symptoms warrant attention.",
+    first: "Four weeks after delivery a nursing patient develops chills, fever and a wedge of tender redness over one breast. Ultrasound shows edema without a drainable collection. Which diagnosis fits?",
+    clue: "Inflammation is focal but there is no fluid cavity.",
+    reason: "Breast inflammation during lactation can cause localized pain with systemic symptoms.",
+    second: "A nursing parent develops a painful hot area after a change in feeding schedule. Which additional pattern supports mastitis over uncomplicated bilateral fullness?",
+    link: "Check for systemic inflammation.",
+    follow: "Localized inflammation can cause fever and body aches even before a collection forms. Persistent worsening warrants clinical reassessment."
+  },
+  {
+    key: "breast-abscess",
+    dx: "Breast abscess",
+    page: 343,
+    exp: "p024_1",
+    finding: "A complex drainable fluid pocket with peripheral vascularity",
+    contrast: "A persistent focal infection can organize into a pus-filled cavity.",
+    take: "Persistent focal swelling after mastitis merits ultrasound.",
+    first: "A nursing patient treated for bacterial mastitis has less fever but a growing tender fluctuant mass. Ultrasound shows a complex collection and aspiration yields pus. Which complication developed?",
+    clue: "A distinct cavity is now present.",
+    reason: "A persistent focal infection can organize into a pus-filled cavity.",
+    second: "A patient has a persistent focal mass after several days of appropriate treatment for breast infection. What ultrasound finding supports the need for drainage?",
+    link: "Look for organized fluid rather than edema alone.",
+    follow: "Material within an organized cavity may require drainage in addition to antimicrobial treatment. Ultrasound helps locate the collection."
+  },
+  {
+    key: "inflammatory-breast-cancer",
+    dx: "Inflammatory breast cancer",
+    page: 340,
+    exp: "p021_2",
+    img: "q_inflammatory_breast",
+    alt: "Diffuse breast swelling with pitted, reddened skin and nipple retraction.",
+    finding: "Tumor emboli within dermal lymphatic channels",
+    contrast: "Obstruction of skin lymphatics produces diffuse edema and prominent follicular dimpling.",
+    take: "Persistent diffuse breast inflammation requires timely malignancy evaluation.",
+    first: "A nonlactating 51-year-old has rapid enlargement of one breast over six weeks. The illustrated skin changes persist despite antibiotics. Imaging shows diffuse thickening without an abscess. What must be suspected?",
+    clue: "Rapid diffuse change can occur without a dominant lump.",
+    reason: "Obstruction of skin lymphatics produces diffuse edema and prominent follicular dimpling.",
+    second: "A breast becomes red and swollen over more than one third of its surface. Core biopsy confirms invasive carcinoma. Which finding explains the orange-peel texture?",
+    link: "The skin is edematous around tethered follicles.",
+    follow: "Blocked lymphatic drainage causes dermal swelling. Tumor emboli can be patchy and may be missed in a single skin sample."
+  }
+]);
