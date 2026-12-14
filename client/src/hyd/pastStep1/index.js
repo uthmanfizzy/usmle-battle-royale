@@ -377,6 +377,12 @@ export const PAPERS = [
     source: 'Step 1 practice questions reconstructed from the Important Genes list and numbered recalls (date unspecified), with illustrative details and selected comments',
     count: 91, load: () => import('./recallSet47.js').then(m => m.RECALL_SET_47),
   },
+  {
+    id: 's1-x48', step: 1, year: 0, month: null, order: 48,
+    title: 'Recall set 48',
+    source: 'Step 1 practice questions reconstructed from numbered recalls with repeats consolidated (date unspecified), with illustrative details and selected comments',
+    count: 76, load: () => import('./recallSet48.js').then(m => m.RECALL_SET_48),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
