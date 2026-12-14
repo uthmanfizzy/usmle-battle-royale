@@ -405,5 +405,9 @@ const concise = {
 
 export default original.map(block => ({
   ...block,
-  questions: block.questions.map(q => ({ ...q, ...concise[q.id] })),
+  questions: block.questions.map(q => ({
+    ...q,
+    ...concise[q.id],
+    originalExplanation: { lines: q.explain, takeaway: q.takeaway },
+  })),
 }));

@@ -1175,3 +1175,6 @@
 .nb-recall button[aria-pressed="true"]::before { content: '✓ '; }
 .nb-rating-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .nb-rating-filter select { max-width: 100%; }
+.nb-original { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-2); }
+.nb-original summary { cursor: pointer; padding: 14px 16px; font-weight: 700; color: var(--accent); }
+.nb-original p { margin: 0 16px 14px; line-height: 1.6; color: var(--ink); }

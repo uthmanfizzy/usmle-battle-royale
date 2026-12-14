@@ -434,6 +434,15 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           <p><Inline text={q.takeaway} /></p>
         </div>
       )}
+      {q.originalExplanation && (
+        <details className="nb-original" key={q.id}>
+          <summary>Read original CMS Form explanation</summary>
+          {q.originalExplanation.lines.map((line, i) => <p key={i}><Inline text={line} /></p>)}
+          {q.originalExplanation.takeaway && (
+            <p><strong>Take-home</strong> · <Inline text={q.originalExplanation.takeaway} /></p>
+          )}
+        </details>
+      )}
       {twoCol && <p className="nb-tip">Tap any option on the left to see why it is right or wrong, and the highlighted words to see why they matter.</p>}
     </section>
   ) : null;
@@ -576,7 +585,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
       if (e.key === 'Enter') {
         // Enter on a focused control clicks it natively; only the option
         // buttons are taken over (so Enter after a click still submits).
-        const ctl = e.target.closest?.('button, [role="button"]');
+        const ctl = e.target.closest?.('button, summary, [role="button"]');
         if (ctl && !ctl.classList.contains('nb-opt-btn')) return;
         if (ctl) e.preventDefault();
         if (learn && !isLocked) submit();
