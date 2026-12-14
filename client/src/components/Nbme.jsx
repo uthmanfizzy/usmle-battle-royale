@@ -1,5 +1,6 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings } from './FARatings';
+import { CMS_CONCISE_FORMS, CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -193,7 +194,29 @@ function Burst() {
 }
 
 // ── The question itself (shared by Learn, Exam and Review) ──────────────────
-function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
+function CmsRecall({ recall, id }) {
+  if (!recall.signedIn) return <p className="nb-tip">Sign in to save your CMS recall ratings.</p>;
+  return (
+    <div className="nb-recall" role="group" aria-label="Rate your recall">
+      <strong>How well did you know it?</strong>
+      {FA_RATING_GROUPS.map(group => (
+        <div key={group.label} role="group" aria-label={group.label}>
+          {group.items.map(item => (
+            <button type="button" key={item.key} aria-pressed={recall.ratings[id] === item.key}
+              onClick={() => recall.rate(id, item.key)}>
+              <span aria-hidden="true">{item.icon}</span> {item.label}
+            </button>
+          ))}
+        </div>
+      ))}
+      {recall.problem && <p role="alert">{recall.problem === 'failed'
+        ? 'Could not sync ratings. Check your connection and rate again.'
+        : 'CMS rating storage needs a database update. Changes are not saved.'}</p>}
+    </div>
+  );
+}
+
+function QuestionView({ recall, q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
   // learn: show explanation / clues once locked. Exam: neither.
   const [clue, setClue] = useState(null);
   const [seen, setSeen] = useState({});
@@ -383,6 +406,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
           </div>
         </div>
       </div>
+      {recall && <CmsRecall recall={recall} id={q.id} />}
       {q.concept && (
         <div className="nb-concept">
           <span className="nb-concept-h"><span aria-hidden="true">🎯</span> The concept</span>
@@ -449,7 +473,7 @@ function Progress({ value, tone }) {
 }
 
 // ── A block in progress ─────────────────────────────────────────────────────
-function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update }) {
+function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, update }) {
   const qs = block.questions;
   const learn = mode === 'learn';
   const wide = useWide();
@@ -631,7 +655,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       </div>
 
       <div className={`nb-stage nb-stage--${dir > 0 ? 'fwd' : 'back'}`} key={q.id}>
-        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
+        <QuestionView recall={recall} q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
           onChoose={choose} locked={isLocked} learn={learn} split={split} justAnswered={justAnswered === q.id}
           prefs={prefs} update={update} struck={struck[q.id]} onStrike={strike} />
       </div>
@@ -695,7 +719,7 @@ function useCountUp(target, ms = 1100) {
   return v;
 }
 
-function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs, update }) {
+function Results({ recall, form, block, mode, result, onReview, onRetake, onBack, prefs, update }) {
   const qs = block.questions;
   const [filter, setFilter] = useState('all');
   const correct = qs.filter(q => result.answers[q.id] === q.answer).length;
@@ -717,7 +741,10 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
     return [...m.values()].sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
   }, [qs, result]);
 
+  const [ratingFilter, setRatingFilter] = useState('');
+  const ratingOf = q => recall?.ratings[q.id] || 'unrated';
   const rows = qs.map((q, i) => ({ q, i, a: result.answers[q.id], ok: result.answers[q.id] === q.answer, flag: !!result.flags?.[q.id] }))
+    .filter(r => !ratingFilter || ratingOf(r.q) === ratingFilter)
     .filter(r => filter === 'all' || (filter === 'wrong' && !r.ok && r.a != null) || (filter === 'skip' && r.a == null) || (filter === 'flag' && r.flag));
   const verdict = pct >= 80 ? 'Outstanding' : pct >= 65 ? 'Strong work' : pct >= 50 ? 'Building up' : 'Keep going';
 
@@ -768,13 +795,24 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
         ))}
       </div>
 
+      {recall?.signedIn && (
+        <label className="nb-rating-filter">Recall
+          <select value={ratingFilter} onChange={e => setRatingFilter(e.target.value)}>
+            <option value="">All ratings</option>
+            {FA_RATING_FILTERS.map(item => (
+              <option key={item.key} value={item.key}>{item.label} ({qs.filter(q => ratingOf(q) === item.key).length})</option>
+            ))}
+          </select>
+        </label>
+      )}
       <ul className="nb-review-list">
         {rows.map(({ q, i, a, ok, flag }, n) => (
           <li key={q.id} style={{ '--i': n }}>
             <button type="button" onClick={() => onReview(i)} className={ok ? 'is-right' : a == null ? 'is-wrong is-skip' : 'is-wrong'}>
               <span className="nb-rl-n">{i + 1}</span>
               <span className="nb-rl-mark" aria-label={ok ? 'correct' : a == null ? 'unanswered' : 'incorrect'}>{ok ? '✓' : a == null ? '–' : '✗'}</span>
-              <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}</span>
+              <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}
+                {recall?.ratings[q.id] && <small> · {FA_RATING_FILTERS.find(item => item.key === ratingOf(q))?.label}</small>}</span>
               <span className="nb-rl-ans">
                 {a == null ? '—' : LETTERS[a]} <small>→ {LETTERS[q.answer]}</small>
               </span>
@@ -787,7 +825,7 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
   );
 }
 
-function Review({ form, block, result, start, onBack, prefs, update }) {
+function Review({ recall, form, block, result, start, onBack, prefs, update }) {
   const qs = block.questions;
   const wide = useWide();
   const [idx, setIdx] = useState(start);
@@ -836,7 +874,7 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
         </div>
       </div>
       <div className="nb-stage nb-stage--fwd" key={q.id}>
-        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split}
+        <QuestionView recall={recall} q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split}
           prefs={prefs} update={update} />
       </div>
       <footer className="nb-foot">
@@ -933,23 +971,26 @@ export default function Nbme({ onExit }) {
       </div>
     </MusicCtx.Provider>
   );
+  const isCms = form?.id.startsWith('cms-');
+  const cmsRatings = useFaRatings('cms_forms', isCms ? block?.questions.map(q => q.id) : []);
+  const recall = isCms ? cmsRatings : null;
   const shared = { prefs, update };
 
   if (view === 'run' && block) {
     return shell(
-      <Runner key={runSeed} form={form} block={block} mode={mode} {...shared}
+      <Runner recall={recall} key={runSeed} form={form} block={block} mode={mode} {...shared}
         initial={saved} onFinish={onFinish} onQuit={() => nav('mode')} />,
     );
   }
   if (view === 'results' && result) {
     return shell(
-      <Results form={form} block={block} mode={mode} result={result} {...shared}
+      <Results recall={recall} form={form} block={block} mode={mode} result={result} {...shared}
         onReview={(i) => { setReviewStart(i); setReviewFrom('results'); nav('review'); }}
         onRetake={() => begin(mode, true)} onBack={() => nav('blocks')} />,
     );
   }
   if (view === 'review' && result && block) {
-    return shell(<Review key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
+    return shell(<Review recall={recall} key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
   }
   if (view === 'images') {
     return shell(
@@ -992,16 +1033,23 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
           {forms.error && <p role="alert">{forms.error}</p>}
-          <h2>Neurology CMS Forms</h2>
-          {CMS_FORMS.map(f => (
-            <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
-              <span className="nb-analyze-icon" aria-hidden="true">🧠</span>
-              <span className="nb-analyze-t">
-                <b>{f.name}</b>
-                <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions · Learn or timed exam`}</small>
-              </span>
-              <span className="nb-analyze-go" aria-hidden="true">→</span>
-            </button>
+          {[
+            ['Neurology CMS Forms', CMS_FORMS, '🧠', 'Learn or timed exam'],
+            ['CMS Concise', CMS_CONCISE_FORMS, '⚡', 'Short cases with high-yield explanations'],
+          ].map(([title, list, icon, description]) => (
+            <Fragment key={title}>
+              <h2>{title}</h2>
+              {list.map(f => (
+                <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
+                  <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
+                  <span className="nb-analyze-t">
+                    <b>{f.name}</b>
+                    <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions · ${description}`}</small>
+                  </span>
+                  <span className="nb-analyze-go" aria-hidden="true">→</span>
+                </button>
+              ))}
+            </Fragment>
           ))}
           <h2>NBME Forms</h2>
           <div className="nb-cards">

@@ -33,6 +33,16 @@ export const CMS_FORMS = [
   },
 ];
 
+export const CMS_CONCISE_FORMS = [
+  {
+    id: 'cms-neuro-3-concise',
+    name: 'Neurology CMS Form 3 · Concise',
+    blurb: '50 shortened cases with high-yield explanations. Ratings carry over from the full form. Scores are separate. Question 22 has an inferred answer.',
+    count: 50,
+    load: () => import('./neuro3Concise').then(m => m.default),
+  },
+];
+
 export const NBME_FORMS = [
   {
     id: 'nbme8',
