@@ -80,3 +80,10 @@
 .qm-panel .fd-count { font-size: 11px; }
 .qm-panel .qm-body:has(.fc-inline) { display: flex; min-height: 260px; height: min(470px, 65vh); height: min(470px, 65dvh); }
 .qm-panel .fp-modal.fc.fc-inline { height: 100%; }
+
+.qm-today {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 6px 3px; padding: 7px 10px; border-radius: 9px; background: #91e8c712;
+  color: #e4eaff; font-size: 13px; font-weight: 600;
+}
+.qm-today strong { color: #91e8c7; font-size: 17px; font-variant-numeric: tabular-nums; }

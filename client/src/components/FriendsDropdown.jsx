@@ -89,6 +89,12 @@ export function FriendsPanel({ user, onClose, onViewAll, inlineChat = false, dir
         <span>Friends</span>
         <button type="button" className="fd-all" onClick={() => { onClose?.(); onViewAll?.(); }}>View all</button>
       </div>
+      {inlineChat && (
+        <div className="qm-today">
+          <span>Your questions today</span>
+          <strong>{live.ready ? live.me : live.loading ? '…' : '—'}</strong>
+        </div>
+      )}
       {reqs.requests.length > 0 && (
         <div className="fd-reqs">
           <div className="fd-reqs-title">Friend requests ({reqs.requests.length})</div>
