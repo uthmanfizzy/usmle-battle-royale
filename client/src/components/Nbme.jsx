@@ -220,10 +220,13 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
   // learn: show explanation / clues once locked. Exam: neither.
   const [clue, setClue] = useState(null);
   const [seen, setSeen] = useState({});
+  const [originalId, setOriginalId] = useState(null);
+  const readingOriginal = q.original && originalId === q.id;
+  const stem = readingOriginal ? q.original.stem : q.stem;
   const [open, setOpen] = useState({});     // option index → detail open
   const [when, setWhen] = useState({});     // option index → "when right" open
 
-  useEffect(() => { setClue(null); setWhen({}); setSeen({}); }, [q.id]);
+  useEffect(() => { setOriginalId(null); setClue(null); setWhen({}); setSeen({}); }, [q.id]);
   // When the answer is revealed, open the chosen option's detail (and the right one).
   useEffect(() => {
     if (locked && learn) {
@@ -274,8 +277,8 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
   }, [q]);
   const colored = prefs?.colors !== false;
   const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen };
-  const clueCount = useMemo(() => ((q.stem + (q.stem2 || '')).match(/\{\{/g) || []).length
-    + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q]);
+  const clueCount = useMemo(() => ((stem + (q.stem2 || '')).match(/\{\{/g) || []).length
+    + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q, stem]);
   const seenCount = Object.keys(seen).length;
   const right = chosen === q.answer;
   const twoCol = split && learn;
@@ -288,7 +291,17 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
         {showClues && <span className="nb-topic">{q.topic}</span>}
       </div>
 
-      <Stem text={q.stem} part="stem" {...stemProps} />
+      {q.original && (
+        <button type="button" className="nb-stem-toggle"
+          onClick={() => {
+            setOriginalId(readingOriginal ? null : q.id);
+            setClue(null);
+            setSeen({});
+          }}>
+          {readingOriginal ? 'Back to concise question' : 'Read original CMS Form question'}
+        </button>
+      )}
+      <Stem text={stem} part="stem" {...stemProps} />
       {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.labs && (
@@ -434,12 +447,18 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           <p><Inline text={q.takeaway} /></p>
         </div>
       )}
-      {q.originalExplanation && (
+      {q.original && (
         <details className="nb-original" key={q.id}>
           <summary>Read original CMS Form explanation</summary>
-          {q.originalExplanation.lines.map((line, i) => <p key={i}><Inline text={line} /></p>)}
-          {q.originalExplanation.takeaway && (
-            <p><strong>Take-home</strong> · <Inline text={q.originalExplanation.takeaway} /></p>
+          {q.original.explain.map((line, i) => <p key={i}><Inline text={line} /></p>)}
+          {q.original.options.map((option, i) => (
+            <div className="nb-original-option" key={i}>
+              <strong>{LETTERS[i]}. {option.t}{i === q.original.answer && ' · Correct'}</strong>
+              <Lines text={option.why} />
+            </div>
+          ))}
+          {q.original.takeaway && (
+            <p><strong>Take-home</strong> · <Inline text={q.original.takeaway} /></p>
           )}
         </details>
       )}

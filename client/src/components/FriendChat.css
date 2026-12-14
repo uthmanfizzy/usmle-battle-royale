@@ -72,9 +72,23 @@
 .fc-inline .fc-live { font-size: 12px; }
 .fc-inline .fc-bubble { font-size: 14px; }
 .fc-inline .fc-time, .fc-inline .fp-empty { font-size: 12px; }
-.fc-inline .fc-chip { font-size: 12px !important; padding: 4px 9px; }
-.fc-inline .fc-quick { flex-wrap: nowrap; overflow-x: auto; }
-.fc-inline .fc-compose textarea { font-family: inherit; font-size: 14px; min-height: 38px; }
-.fc-inline .fp-act { height: 38px; padding: 0 12px; font-size: 14px; }
+.fc-inline .fc-list { min-height: 48px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #675599 transparent; }
+.fc-inline .fc-msg { flex: none; }
+.fc-inline .fc-bubble { box-sizing: border-box; }
+.fc-inline .fc-error { overflow-wrap: anywhere; font-size: 13px; }
+.fc-inline .fc-replies {
+  align-self: flex-start; cursor: pointer; padding: 4px 9px; border-radius: 12px;
+  border: 1px solid var(--fp-line); background: rgba(140, 100, 255, .16); font-size: 13px;
+}
+.fc-inline .fc-replies::after { content: ' ▾'; }
+.fc-inline .fc-replies[aria-expanded="true"]::after { content: ' ▴'; }
+.fc-inline .fc-quick { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; max-height: 36%; scrollbar-width: thin; }
+.fc-inline .fc-chip { font-size: 13px !important; padding: 6px; white-space: normal; overflow-wrap: anywhere; }
+.fc-inline .fc-compose, .fc-inline .fc-head, .fc-inline .fc-replies { flex: none; }
+.fc-inline .fc-compose textarea {
+  min-width: 0; min-height: 42px; max-height: 102px; padding: 10px;
+  font-family: inherit; font-size: 16px; line-height: 20px; overflow-y: auto;
+}
+.fc-inline .fp-act { flex: none; height: 42px; padding: 0 12px; font-size: 14px; }
 .fc-back { border: 0; background: rgba(140, 100, 255, 0.18); border-radius: 8px; width: 30px; height: 30px; font-size: 20px !important; line-height: 1; cursor: pointer; flex: none; }
 .fc-back:hover { background: rgba(140, 100, 255, 0.35); }

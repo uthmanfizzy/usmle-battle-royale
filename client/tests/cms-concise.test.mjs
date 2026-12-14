@@ -14,8 +14,9 @@ test('Neuro 3 Concise keeps the clinical data, key and recall IDs but has separa
   assert.equal(questions.length, CMS_CONCISE_FORMS[0].count);
   questions.forEach((q, i) => {
     const full = original[0].questions[i];
-    assert.deepEqual(q.originalExplanation, { lines: full.explain, takeaway: full.takeaway }, q.id);
-    assert.equal(full.originalExplanation, undefined);
+    assert.equal(q.original, full, q.id);
+    assert.ok(q.original.options.every(option => option.why), q.id);
+    assert.equal(full.original, undefined);
     for (const field of ['id', 'answer', 'ask', 'image', 'labs', 'stem2']) {
       assert.deepEqual(q[field], full[field], q.id);
     }

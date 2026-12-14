@@ -5,7 +5,7 @@ import { SERVER_URL } from '../serverUrl';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
-import { useOverlayPrefs, setOverlayPref, dockTasks } from '../overlayPrefs';
+import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
 import FriendsDropdown from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import './QuickMenu.css';
@@ -17,9 +17,8 @@ import './QuickMenu.css';
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
  *   Flashcards     – opens the Flashcards box
- *   Tasks          – your Everyday Tasks, right in the panel
- * Chats open inside the panel. Its foot turns the Tasks button and the
- * Flashcards circle on or off.
+ *   Tasks          – toggles the draggable Tasks button
+ * Chats open inside the panel.
  */
 
 export const OPEN_FLASHCARDS = 'mv-open-flashcards';
@@ -28,7 +27,7 @@ export const OPEN_STUDY_TRACKER = 'mv-open-study-tracker';
 const POS_KEY = 'mv_quick_menu_pos_v1';
 const SIZE = 42;
 const MARGIN = 8;
-const PANEL_W = 300;
+const PANEL_W = 360;
 
 function loadPos() {
   try {
@@ -90,16 +89,6 @@ function Messages({ me, unread }) {
   );
 }
 
-/** A spot in the panel that Everyday Tasks draws its list into. */
-function TasksDock() {
-  const ref = useRef(null);
-  useEffect(() => {
-    dockTasks(ref.current);
-    return () => dockTasks(null);
-  }, []);
-  return <div ref={ref} className="qm-tasks" />;
-}
-
 export default function QuickMenu() {
   const { pathname } = useLocation();
   const me = getCachedUser();
@@ -113,14 +102,29 @@ export default function QuickMenu() {
   const reqs = useFriendRequests(me);
   const prefs = useOverlayPrefs();
 
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth, height: window.innerHeight, top: 0,
+  }));
   // Stay on screen when the window changes size.
   useLayoutEffect(() => {
-    const fit = () => setPos(p => {
-      const c = loadPos() ? clamp(p) : defaultPos();
-      return c.x === p.x && c.y === p.y ? p : c;
-    });
+    const screen = window.visualViewport;
+    const fit = () => {
+      setViewport({
+        width: window.innerWidth,
+        height: screen?.height ?? window.innerHeight,
+        top: screen?.offsetTop ?? 0,
+      });
+      setPos(p => loadPos() ? clamp(p) : defaultPos());
+    };
+    fit();
     window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    screen?.addEventListener('resize', fit);
+    screen?.addEventListener('scroll', fit);
+    return () => {
+      window.removeEventListener('resize', fit);
+      screen?.removeEventListener('resize', fit);
+      screen?.removeEventListener('scroll', fit);
+    };
   }, []);
 
   if (pathname.startsWith('/admin') || !me?.id) return null;
@@ -157,14 +161,17 @@ export default function QuickMenu() {
   const badge = unreadTotal + reqs.requests.length + study.incoming.length;
 
   // Open the panel towards the roomier side of the circle.
-  const right = pos.x + SIZE / 2 > window.innerWidth / 2;
-  const below = pos.y + SIZE / 2 < window.innerHeight / 2;
-  const width = Math.min(PANEL_W, window.innerWidth - 2 * MARGIN);
+  const right = pos.x + SIZE / 2 > viewport.width / 2;
+  const below = pos.y + SIZE / 2 < viewport.top + viewport.height / 2;
+  const width = Math.min(PANEL_W, viewport.width - 2 * MARGIN);
+  const bottom = viewport.top + viewport.height;
+  const start = Math.max(viewport.top + MARGIN, pos.y + SIZE + 10);
+  const end = Math.min(bottom - MARGIN, pos.y - 10);
   const panelStyle = {
-    left: Math.min(Math.max(MARGIN, right ? pos.x + SIZE - width : pos.x), window.innerWidth - width - MARGIN),
+    left: Math.min(Math.max(MARGIN, right ? pos.x + SIZE - width : pos.x), viewport.width - width - MARGIN),
     width,
-    ...(below ? { top: pos.y + SIZE + 10, maxHeight: window.innerHeight - pos.y - SIZE - 20 }
-      : { bottom: window.innerHeight - pos.y + 10, maxHeight: pos.y - 20 }),
+    ...(below ? { top: start, maxHeight: bottom - start - MARGIN }
+      : { bottom: window.innerHeight - end, maxHeight: end - viewport.top - MARGIN }),
   };
 
   const TABS = [
@@ -172,7 +179,8 @@ export default function QuickMenu() {
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
     { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
     { id: 'cards', icon: '🃏', label: 'Flashcards', run: () => launch(OPEN_FLASHCARDS) },
-    { id: 'tasks', icon: '✅', label: 'Tasks' },
+    { id: 'tasks', icon: prefs.tasks ? '✅' : '◻️', label: 'Tasks', pressed: prefs.tasks,
+      run: () => setOverlayPref('tasks', !prefs.tasks) },
   ];
 
   return (
@@ -193,7 +201,8 @@ export default function QuickMenu() {
           <nav className="qm-tabs">
             {TABS.map(t => (
               <button key={t.id} type="button" className={tab === t.id ? 'is-on' : ''}
-                aria-pressed={t.run ? undefined : tab === t.id}
+                aria-pressed={t.run ? t.pressed : tab === t.id}
+                title={t.id === 'tasks' ? 'Toggle floating Tasks button' : undefined}
                 onClick={() => (t.run ? t.run() : setTab(t.id))}>
                 <span aria-hidden="true">{t.icon}</span>
                 <small>{t.label}</small>
@@ -202,13 +211,12 @@ export default function QuickMenu() {
             ))}
           </nav>
           <div className="qm-body">
-            {tab === 'tasks' ? <TasksDock /> : tab === 'friends'
+            {tab === 'friends'
               ? <FriendsDropdown inlineChat user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
               : <Messages me={me} unread={unread} />}
           </div>
           <div className="qm-prefs" role="group" aria-label="Show on screen">
             <span>Show on screen</span>
-            <label><input type="checkbox" checked={prefs.tasks} onChange={e => setOverlayPref('tasks', e.target.checked)} /> Tasks button</label>
             <label><input type="checkbox" checked={prefs.cardCircle} onChange={e => setOverlayPref('cardCircle', e.target.checked)} /> Flashcards circle</label>
           </div>
         </div>
