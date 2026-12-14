@@ -23,15 +23,16 @@ let timer = null;
  *            Rapid, MedRx Rapid, the HY Fun Rapid banks),
  *   medium — short vignettes (Medworld Concise, Inner Circle Clinical
  *            Application, the HY Diseases / Pathology / Pharmacology qbanks,
- *            Amboss 200 Concepts Concise, Past USMLE),
+ *            Amboss 200 Concepts Concise, Past USMLE, CMS Concise),
  *   long   — full vignettes (Medworld Original, Inner Circle Challenge,
- *            Amboss 200 Concepts).
+ *            Amboss 200 Concepts, CMS Forms, NBME Forms).
  * Anything else counts toward the total only.
  */
 export const QUESTION_LENGTHS = ['quick', 'medium', 'long'];
 const LENGTH_OF_MODE = {
   inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick',
   hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
+  cms_concise: 'medium', cms_forms: 'long', nbme: 'long',
   uw_concise: 'medium', inner_circle_ca: 'medium',
   hy_diseases: 'medium', hy_pathology: 'medium', hy_pharmacology: 'medium',
   amboss_200_concise: 'medium', past_usmle: 'medium',

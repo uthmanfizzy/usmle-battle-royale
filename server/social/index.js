@@ -22,6 +22,7 @@
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MSG_MAX = 1000;
+const REACTIONS = new Set(['👍', '❤️', '😂', '😮', '😢', '🔥', '👏', '💪']);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isMissing = (err, table) => {
@@ -274,7 +275,9 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
     const side = (from, to) => {
       let q = supabase
         .from('direct_messages')
-        .select('id, sender_id, recipient_id, body, created_at, read_at')
+        // Keep chat readable before message-reactions-migration.sql is applied.
+        // Only the public message fields are returned below.
+        .select('*')
         .eq('sender_id', from)
         .eq('recipient_id', to)
         .order('created_at', { ascending: false })
@@ -297,7 +300,46 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
         .is('read_at', null);
       if (upErr) console.warn('[messages] mark read failed —', upErr.message);
     }
-    res.json({ available: true, messages });
+    res.json({ available: true, messages: messages.map(m => ({
+      id: m.id, sender_id: m.sender_id, recipient_id: m.recipient_id,
+      body: m.body, created_at: m.created_at, read_at: m.read_at,
+      sender_reaction: m.sender_reaction ?? null, recipient_reaction: m.recipient_reaction ?? null,
+    })) });
+  });
+
+  // Each participant updates only their column, so simultaneous reactions coexist.
+  app.put('/api/messages/:id/reaction', requireAuth, rateLimit(60, 60 * 1000), async (req, res) => {
+    const me = req.userId;
+    const id = req.params.id;
+    const emoji = req.body?.emoji;
+    if (!UUID_RE.test(id) || (emoji !== null && !REACTIONS.has(emoji))) {
+      return res.status(400).json({ error: 'Invalid message or reaction.' });
+    }
+    if (!supabase) return res.status(503).json({ error: 'Messaging unavailable.' });
+    const { data: message, error: lookupError } = await supabase.from('direct_messages')
+      .select('sender_id, recipient_id').eq('id', id).maybeSingle();
+    if (lookupError) return dmFail(res, lookupError, 'reaction lookup');
+    if (!message || (me !== message.sender_id && me !== message.recipient_id)) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+    const sender = me === message.sender_id;
+    const other = sender ? message.recipient_id : message.sender_id;
+    if (!(await areFriends(me, other))) return res.status(403).json({ error: 'You can only react in a friend chat.' });
+
+    const column = sender ? 'sender_reaction' : 'recipient_reaction';
+    const { data, error } = await supabase.from('direct_messages')
+      .update({ [column]: emoji }).eq('id', id).eq(sender ? 'sender_id' : 'recipient_id', me)
+      .select('id').maybeSingle();
+    if (error && isMissing(error, column)) {
+      return res.status(503).json({ error: 'Reactions need a database update.' });
+    }
+    if (error) return dmFail(res, error, 'reaction');
+    if (!data) return res.status(404).json({ error: 'Message not found.' });
+    const change = { id, userId: me, emoji };
+    res.json(change);
+    if (io) {
+      for (const userId of [me, other]) io.to(`user_${userId}`).emit('message_reaction', change);
+    }
   });
 
   app.post('/api/messages', requireAuth, rateLimit(30, 60 * 1000), async (req, res) => {

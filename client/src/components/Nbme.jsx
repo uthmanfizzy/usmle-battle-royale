@@ -7,6 +7,8 @@ import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import NbmeAnalysis, { analysisAnswers, ANALYSIS_KEY } from './NbmeAnalysis';
+import { noteAnswered, questionLength } from '../liveQuestions';
+import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
 const NbmeImages = lazy(() => import('./NbmeImages'));
@@ -519,6 +521,14 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   const [justAnswered, setJustAnswered] = useState(null);           // qid just submitted (animations)
   const [dir, setDir] = useState(1);
   const warned = useRef({});
+  const counted = useRef(null);
+  if (!counted.current) counted.current = countedQuestions(initial, learn);
+  const kind = questionLength(formStudyMode(form.id));
+  const countAnswer = useCallback((id) => {
+    if (counted.current.has(id)) return;
+    counted.current.add(id);
+    noteAnswered(1, kind);
+  }, [kind]);
   const topRef = useRef(null);
 
   const q = qs[idx];
@@ -527,7 +537,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
 
   // Keep the run on this device.
   useEffect(() => {
-    save(runKey, { idx, answers, locked, flags, struck, deadline, startedAt });
+    save(runKey, { idx, answers, locked, flags, struck, deadline, startedAt, counted: [...counted.current] });
   }, [runKey, idx, answers, locked, flags, struck, deadline, startedAt]);
 
   const finish = useCallback(() => {
@@ -561,6 +571,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // Choosing a crossed-out option un-crosses it; crossing out the chosen
   // option clears the choice (as on the real exam's interface).
   const choose = (i) => {
+    if (!learn) countAnswer(q.id);
     setAnswers(a => ({ ...a, [q.id]: i }));
     setStruck(s => (s[q.id]?.[i] ? { ...s, [q.id]: { ...s[q.id], [i]: false } } : s));
   };
@@ -572,10 +583,11 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   };
   const submit = useCallback(() => {
     if (answers[q.id] == null || locked[q.id]) return;
+    countAnswer(q.id);
     setLocked(l => ({ ...l, [q.id]: true }));
     setJustAnswered(q.id);
     if (answers[q.id] === q.answer) sfx.correct(); else sfx.wrong();
-  }, [answers, locked, q]);
+  }, [answers, locked, q, countAnswer]);
   const toggleFlag = useCallback(() => { setFlags(f => ({ ...f, [q.id]: !f[q.id] })); sfx.flag(); }, [q.id]);
   const isLocked = learn && !!locked[q.id];
 
