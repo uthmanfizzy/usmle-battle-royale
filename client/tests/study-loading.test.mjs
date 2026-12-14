@@ -90,21 +90,30 @@ test('past paper counts used for scores match each downloadable paper', async ()
   }
 });
 
-test('Neurology CMS 3 loads the full timed form with labeled choices and images', async () => {
-  const form = CMS_FORMS.find(f => f.id === 'cms-neuro-3');
-  const blocks = await form.load();
-  assert.equal(blocks.length, 1);
-  const qs = blocks[0].questions;
-  assert.equal(qs.length, form.count);
-  assert.equal(qs.length * SECONDS_PER_QUESTION, 75 * 60);
-  assert.equal(new Set(qs.map(q => q.id)).size, 50);
-  // The source key skips #22. G is inferred from the focal motor march.
-  assert.equal(qs.map(q => LETTERS[q.answer]).join(''), 'DBKAEEEEACFEECCCBCLBEGKBAGECABEEECABDEEEDACACEDFCD');
-  assert.match(qs[21].explain.join(' '), /inferred/i);
-  assert.equal(qs.filter(q => q.image).length, 2);
-  for (const q of qs) {
-    assert.ok(q.ask.endsWith('?') && q.stem.includes('{{') && q.options[q.answer], q.id);
-    assert.ok(q.options.every((o, i) => LETTERS[i] && o.t && o.why), q.id);
-    if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
-  }
+test('Neurology CMS forms have distinct progress keys', () => {
+  assert.equal(new Set(CMS_FORMS.map(f => f.id)).size, CMS_FORMS.length);
 });
+
+for (const [number, key, images] of [
+  // Form 3 skips #22 in its source key. G is inferred from the focal motor march.
+  [3, 'DBKAEEEEACFEECCCBCLBEGKBAGECABEEECABDEEEDACACEDFCD', [33, 50]],
+  [4, 'CEEEGBCEECCFEBCACCABAEAABDAEEDBACEABGDECDCDDGACDKA', [11, 14]],
+]) {
+  test(`Neurology CMS ${number} loads the full timed form with labeled choices and images`, async () => {
+    const form = CMS_FORMS.find(f => f.id === `cms-neuro-${number}`);
+    const blocks = await form.load();
+    assert.equal(blocks.length, 1);
+    const qs = blocks[0].questions;
+    assert.equal(qs.length, form.count);
+    assert.equal(qs.length * SECONDS_PER_QUESTION, 75 * 60);
+    assert.equal(new Set(qs.map(q => q.id)).size, 50);
+    assert.equal(qs.map(q => LETTERS[q.answer]).join(''), key);
+    if (number === 3) assert.match(qs[21].explain.join(' '), /inferred/i);
+    assert.deepEqual(qs.flatMap((q, i) => q.image ? [i + 1] : []), images);
+    for (const q of qs) {
+      assert.ok(q.ask.endsWith('?') && q.stem.includes('{{') && q.options[q.answer], q.id);
+      assert.ok(q.options.every((o, i) => LETTERS[i] && o.t && o.why), q.id);
+      if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
+    }
+  });
+}
