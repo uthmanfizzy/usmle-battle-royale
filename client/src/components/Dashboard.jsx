@@ -11,6 +11,7 @@ import DashboardAmbient from './DashboardAmbient';
 import { useTheme } from '../theme';
 import CelestialShell from './celestial/CelestialShell';
 import CelestialHome from './celestial/CelestialHome';
+import ForestMenu from './ForestMenu';
 import MoonlitMenu from './moonlit/MoonlitMenu';
 import MoonlitTabFrame from './moonlit/MoonlitTabFrame';
 import './Dashboard.css';
@@ -87,7 +88,8 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
     try { localStorage.setItem(ANN_WELCOME_KEY, '1'); } catch { /* session only */ }
   }
 
-  if (isMoonlit) {
+  if (isMoonlit || theme === 'forest') {
+    const Menu = isMoonlit ? MoonlitMenu : ForestMenu;
     const goTab = (tab) => {
       if (tab === 'announcements') handleAnnouncementsTab();
       else setDashTab(tab);
@@ -97,7 +99,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
       return (
         <>
           {showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
-          <MoonlitMenu
+          <Menu
             user={user}
             announcements={annList}
             unread={unreadCount}
