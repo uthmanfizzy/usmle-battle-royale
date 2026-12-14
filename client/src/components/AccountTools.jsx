@@ -1,3 +1,4 @@
+import PrayerAlerts from '../prayers/PrayerAlerts';
 import GameInviteToasts from './GameInviteToasts';
 import StudyTrackerBox from './StudyTrackerBox';
 import FlashcardBox from './FlashcardBox';
@@ -8,6 +9,7 @@ import QuestionShareInbox from './QuestionShareInbox';
 export default function AccountTools() {
   return (
     <>
+      <PrayerAlerts />
       <GameInviteToasts />
       <StudyTrackerBox />
       <FlashcardBox />
