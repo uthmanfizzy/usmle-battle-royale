@@ -929,7 +929,7 @@ function createVale(image, surface) {
   let windTimer=0,windEnd=0,windRunning=false,windTarget=null;
   let currentPage='home';
   function routePage(next,update=true,animate=true){
-    if(!['home','modes'].includes(next))next='home';
+    if(!['home','modes','profile','leaderboard'].includes(next))next='home';
     if(windRunning){if(next===windTarget||update)return;clearTimeout(windTimer);clearTimeout(windEnd);windRunning=false;windTarget=null;$('windTransition')?.classList.remove('active')}
     if(next===currentPage)return;
     closeLibrary();
@@ -946,6 +946,15 @@ function createVale(image, surface) {
     currentPage=next;
     root.classList.toggle('mode-route',next==='modes');
     $('modePage').hidden=next!=='modes';
+    for (const [page,id,nav,cls] of [['profile','profilePage','profile','profile-route'],['leaderboard','rankPage','ranks','rank-route']]) {
+      const active = page === next;
+      root.classList.toggle(cls, active);
+      $(id).hidden = !active;
+      if (active) { $(id).scrollTop=0; $(nav).setAttribute('aria-current','page'); }
+      else $(nav).removeAttribute('aria-current');
+    }
+    if (next==='home'||next==='modes') $('home').setAttribute('aria-current','page');
+    else $('home').removeAttribute('aria-current');
   }
   function bindNewsCarousel(){
     const carousel=$('newsCarousel'),dots=$('newsDots'),rows=[...carousel.querySelectorAll('.news-row')],buttons=[...dots.querySelectorAll('button')];
@@ -994,7 +1003,7 @@ function createVale(image, surface) {
     const dt=prev?min(.12,(now-prev)*.001):0;prev=now;
     t+=dt*motionSpeed;if(eqActive)phase+=dt;
     // Reserve rendering time for navigation and the music drawer. Dashboards need less background motion.
-    const busy=windRunning||$('musicDrawer').classList.contains('moving');
+    const busy=currentPage==='profile'||currentPage==='leaderboard'||windRunning||$('musicDrawer').classList.contains('moving');
     const fps=reduceMotion.matches?12:busy?30:renderQuality<.7?30:60;
     const step=1000/fps;
     if(!frameDue||now>=frameDue-1){
@@ -1022,6 +1031,7 @@ function createVale(image, surface) {
     if(!loading)return;
     engine=createVale(poster,view);
     createUI();layout();paint();loading=false;
+    document.addEventListener('forest-page', e=>routePage(e.detail.page,false,e.detail.animate));
     root.classList.add('ready');
     if(reduceMotion.matches)setPaused(true);
     world.addEventListener('click',e=>{

@@ -1,18 +1,32 @@
 import { useNavigate } from 'react-router-dom';
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState, useRef } from 'react';
 import { useAdminAccess } from './useAdminAccess';
+import { bindPanels, localStyle } from './forestPanels';
 import forestDocument from './forest.html?raw';
 
 // The supplied scene owns its canvas, styles, keyboard shortcuts and local audio.
 // Keep them inside the frame so they disappear together on navigation.
-export default function ForestMenu({ user, announcements, unread, onTab, onLogout }) {
+export default function ForestMenu({ user, announcements, unread, onTab, onLogout, page, onUserUpdate }) {
   const navigate = useNavigate();
   const isAdmin = useAdminAccess();
   const [scene, setScene] = useState(null);
+  const previous = useRef(null);
+  useLayoutEffect(() => {
+    if (!scene?.getElementById('bell')) return;
+    const animate = previous.current === scene;
+    previous.current = scene;
+    scene.dispatchEvent(new scene.defaultView.CustomEvent('forest-page', { detail: { page, animate } }));
+  }, [scene, page]);
+
+  useLayoutEffect(() => {
+    if (!scene?.getElementById('bell') || page === 'home') return;
+    return bindPanels(scene, page, user, onUserUpdate, navigate);
+  }, [scene, page, user.id, navigate]);
 
   useLayoutEffect(() => {
     if (!scene?.getElementById('bell')) return;
     const name = user?.username || 'Player';
+    const avatar = localStyle(user.id).avatar || user?.avatar_url;
     const xp = (user?.xp || 0) % 500;
     scene.querySelectorAll('.player-card').forEach(card => {
       card.querySelector('.player-name').textContent = name;
@@ -22,20 +36,34 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
       bar.setAttribute('aria-valuenow', xp);
       bar.setAttribute('aria-valuemax', 500);
       bar.querySelector('i').style.width = (xp / 5) + '%';
-      if (user?.avatar_url) {
+      if (avatar) {
         const portrait = card.querySelector('.player-picture');
         portrait.referrerPolicy = 'no-referrer';
-        portrait.src = user.avatar_url;
+        portrait.src = avatar;
       }
     });
-    if (user?.avatar_url) {
+    if (page === 'profile') {
+      const panel = scene.getElementById('profilePage');
+      scene.getElementById('pfName').textContent = name;
+      panel.querySelector('.pf-level').firstChild.nodeValue = 'Lv. ' + (user.level || 1) + ' ';
+      const bar = panel.querySelector('.pf-xp-track');
+      bar.setAttribute('aria-valuenow', xp);
+      bar.querySelector('i').style.width = (xp / 5) + '%';
+      bar.nextElementSibling.textContent = xp + ' / 500 XP';
+      if (avatar) {
+        const photo = panel.querySelector('.pf-avatar');
+        photo.referrerPolicy = 'no-referrer';
+        photo.src = avatar;
+      }
+    }
+    if (avatar) {
       const img = scene.createElement('img');
       img.alt = '';
       img.referrerPolicy = 'no-referrer';
-      img.src = user.avatar_url;
+      img.src = avatar;
       scene.getElementById('avatar').replaceChildren(img);
     }
-  }, [scene, user]);
+  }, [scene, user, page]);
 
   useLayoutEffect(() => {
     if (!scene?.getElementById('bell')) return;
@@ -70,8 +98,8 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
       story.title = story.disabled ? 'Story Mode is under development' : '';
       story.querySelector('.game-arrow').textContent = story.disabled ? '🔒' : '→';
     }
-    const pages = { profile: '/progress', settings: '/settings', reels: '/reels', quests: '/quests' };
-    const tabs = { gear: 'friends', ranks: 'leaderboard', clans: 'clans', news: 'announcements', bell: 'announcements' };
+    const pages = { settings: '/settings', reels: '/reels', quests: '/quests' };
+    const tabs = { profile: 'profile', gear: 'friends', ranks: 'leaderboard', clans: 'clans', news: 'announcements', bell: 'announcements' };
     function handleClick(event) {
       const button = event.target.closest('button, #dashboard .player-card');
       if (!button) return;
@@ -81,14 +109,15 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
         const url = modes[button.dataset.gameMode];
         if (url && !button.disabled) window.location.assign(url);
       }
-      else if (button.matches('.player-card')) navigate('/progress');
+      else if (button.matches('.player-card')) onTab('profile');
+      else if (key === 'home' && page !== 'home') onTab('home');
       else if (button.hasAttribute('data-news')) onTab('announcements');
       else if (tabs[key]) onTab(tabs[key]);
       else if (pages[key]) navigate(pages[key]);
     }
     scene.addEventListener('click', handleClick);
     return () => scene.removeEventListener('click', handleClick);
-  }, [scene, onTab, onLogout, isAdmin, navigate]);
+  }, [scene, page, onTab, onLogout, isAdmin, navigate]);
 
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);

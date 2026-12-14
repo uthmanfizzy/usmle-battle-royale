@@ -1,6 +1,6 @@
 import { useLocalToday } from '../utils/useLocalToday';
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, Navigate } from 'react-router-dom';
 import { getToken, fetchMe, getCachedUser, setCachedUser, authFetch, authHeaders } from '../auth';
 import UsernameChangeModal from './UsernameChangeModal';
 import { formatStudyTime, LOCK } from './ProfileModal';
@@ -114,6 +114,10 @@ function HighlightCard({ title, icon, items, tone }) {
 
 export default function ProgressPage() {
   const { userId } = useParams();
+  const { theme } = useTheme() || {};
+  if (theme === 'forest' && getToken() && (!userId || userId === getCachedUser()?.id)) {
+    return <Navigate replace to="/dashboard?tab=profile" />;
+  }
   return <PlayerProgress key={userId || 'self'} paramId={userId} />;
 }
 
