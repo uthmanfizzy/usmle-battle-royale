@@ -145,7 +145,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
   function isToday(e) {
     if (!e?.day) return false;
     const now = localDay(e.tz);
-    return !now || now === e.day;
+    return (now || new Date().toISOString().slice(0, 10)) === e.day;
   }
   function todayOf(e) { return isToday(e) ? e.count : 0; }
   // Today's split by length; null when the server can't keep it (no column).
@@ -209,13 +209,13 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
     res.json({ available: liveAvailable, share });
   });
 
-  // Friends' counts. Empty unless the viewer shares too, and only friends
-  // who share are included.
+  // Always include the caller's own day. Friends' totals require mutual sharing.
   app.get('/api/live/friends', requireAuth, async (req, res) => {
     try {
       const me = await loadOne(req.userId);
       if (!liveAvailable) return res.json({ available: false, share: false, friends: {} });
-      if (!me.share) return res.json({ available: true, share: false, friends: {} });
+      const own = { available: true, share: me.share, me: todayOf(me), meKinds: kindsOf(me) };
+      if (!me.share) return res.json({ ...own, friends: {} });
       const ids = await friendIdsOf(req.userId);
       await loadMany(ids);
       const friends = {};
@@ -224,7 +224,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
         if (!e?.share) continue;
         friends[id] = { today: todayOf(e), kinds: kindsOf(e), lastAnswerAt: e.lastAt };
       }
-      res.json({ available: true, share: true, me: todayOf(me), meKinds: kindsOf(me), friends });
+      res.json({ ...own, friends });
     } catch (err) {
       console.warn('[/api/live/friends] failed —', err.message);
       res.status(500).json({ error: 'Could not load friends.' });

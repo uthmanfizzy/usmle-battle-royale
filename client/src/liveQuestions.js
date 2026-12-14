@@ -103,28 +103,60 @@ export async function setLiveShare(share) {
  * → { loading, available, share, me, meKinds, friends: { [userId]: { today, kinds, lastAnswerAt } }, refresh }
  */
 export function useFriendsLive(pollMs = 10000, enabled = true) {
-  const [state, setState] = useState({ loading: true, available: true, share: false, me: 0, friends: {} });
+  const [state, setState] = useState({ loading: true, ready: false, available: true, share: false, me: 0, friends: {} });
   const alive = useRef(true);
+  const sequence = useRef(0);
   const load = useRef(async () => {});
   load.current = async () => {
-    if (!getToken()) { setState(s => ({ ...s, loading: false, share: false })); return; }
+    const request = ++sequence.current;
+    const token = getToken();
+    if (!token) { setState({ loading: false, ready: false, share: false, me: 0, friends: {} }); return; }
     try {
       const res = await authFetch('/api/live/friends');
       const data = await res.json();
-      if (!alive.current) return;
-      if (res.ok) setState({ loading: false, available: data.available !== false, share: Boolean(data.share), me: data.me || 0, friends: data.friends || {} });
+      if (!alive.current || request !== sequence.current || token !== getToken()) return;
+      if (res.ok) {
+        // Answers still in the local batch are not in the server snapshot yet.
+        const meKinds = data.meKinds && { ...data.meKinds };
+        if (meKinds) for (const kind of QUESTION_LENGTHS) meKinds[kind] = (meKinds[kind] || 0) + pendingKinds[kind];
+        setState({
+          loading: false, ready: data.available !== false && Number.isFinite(data.me),
+          available: data.available !== false, share: Boolean(data.share),
+          me: (data.me || 0) + pending, meKinds, friends: data.share ? data.friends || {} : {},
+        });
+      }
       // A server without these endpoints yet reads as "not available".
       else setState(s => ({ ...s, loading: false, available: res.status === 404 ? false : s.available }));
     } catch {
-      if (alive.current) setState(s => ({ ...s, loading: false }));
+      if (alive.current && request === sequence.current) setState(s => ({ ...s, loading: false }));
     }
   };
   useEffect(() => {
     alive.current = true;
-    if (!enabled) return () => { alive.current = false; };
+    if (!enabled) {
+      alive.current = false;
+      setState(s => s.ready ? { ...s, ready: false, loading: true, friends: {} } : s);
+      return;
+    }
+    const answered = ({ detail }) => setState(prev => {
+      if (!prev.ready) return prev;
+      const n = (typeof detail === 'object' ? detail?.n : detail) || 1;
+      const kind = detail?.kind;
+      const meKinds = prev.meKinds && QUESTION_LENGTHS.includes(kind)
+        ? { ...prev.meKinds, [kind]: (prev.meKinds[kind] || 0) + n } : prev.meKinds;
+      return { ...prev, me: prev.me + n, meKinds };
+    });
+    const refresh = () => { if (!document.hidden) load.current(); };
     load.current();
-    const t = setInterval(() => { if (!document.hidden) load.current(); }, pollMs);
-    return () => { alive.current = false; clearInterval(t); };
+    window.addEventListener(ANSWERED_EVENT, answered);
+    document.addEventListener('visibilitychange', refresh);
+    const t = setInterval(refresh, pollMs);
+    return () => {
+      alive.current = false;
+      clearInterval(t);
+      window.removeEventListener(ANSWERED_EVENT, answered);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, [pollMs, enabled]);
   return { ...state, refresh: () => load.current() };
 }
