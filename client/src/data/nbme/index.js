@@ -38,6 +38,13 @@ export const CMS_FORMS = [
     count: 50,
     load: () => import('./neuro6').then(m => m.default),
   },
+  {
+    id: 'cms-neuro-7',
+    name: 'Neurology CMS Form 7',
+    blurb: 'Clinical Neurology • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./neuro7').then(m => m.default),
+  },
 ];
 
 export const CMS_CONCISE_FORMS = [
