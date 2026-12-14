@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { useAdminAccess } from './useAdminAccess';
 import forestDocument from './forest.html?raw';
 
 // The supplied scene owns its canvas, styles, keyboard shortcuts and local audio.
 // Keep them inside the frame so they disappear together on navigation.
 export default function ForestMenu({ user, announcements, unread, onTab, onLogout }) {
+  const isAdmin = useAdminAccess();
   const [scene, setScene] = useState(null);
 
   useEffect(() => {
@@ -58,7 +60,14 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
 
   useEffect(() => {
     if (!scene) return;
-    const modes = { 'Training Grounds': '/?training=1', 'Story Mode': '/?story=1', Online: '/?play=online' };
+    // Match ModeSplit. The solo campaign menu still uses the legacy story URL.
+    const modes = { 'Training Grounds': '/?story=1', 'Story Mode': '/story-mode', Online: '/?play=online' };
+    const story = scene.querySelector('[data-game-mode="Story Mode"]');
+    if (story) {
+      story.disabled = isAdmin !== true;
+      story.title = story.disabled ? 'Story Mode is under development' : '';
+      story.querySelector('.game-arrow').textContent = story.disabled ? '🔒' : '→';
+    }
     const pages = { profile: '/progress', settings: '/settings', reels: '/reels', quests: '/quests' };
     const tabs = { gear: 'friends', ranks: 'leaderboard', clans: 'clans', news: 'announcements', bell: 'announcements' };
     function handleClick(event) {
@@ -66,7 +75,10 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
       if (!button) return;
       const key = button.dataset.panel || button.id;
       if (key === 'logoutConfirm') onLogout?.();
-      else if (button.dataset.gameMode) window.location.assign(modes[button.dataset.gameMode]);
+      else if (button.dataset.gameMode) {
+        const url = modes[button.dataset.gameMode];
+        if (url && !button.disabled) window.location.assign(url);
+      }
       else if (button.matches('.player-card')) window.location.assign('/progress');
       else if (button.hasAttribute('data-news')) onTab('announcements');
       else if (tabs[key]) onTab(tabs[key]);
@@ -74,7 +86,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     }
     scene.addEventListener('click', handleClick);
     return () => scene.removeEventListener('click', handleClick);
-  }, [scene, onTab, onLogout]);
+  }, [scene, onTab, onLogout, isAdmin]);
 
   return (
     <iframe
