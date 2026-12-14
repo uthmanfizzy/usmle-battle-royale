@@ -1,4 +1,5 @@
 import { after, test } from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 
@@ -9,7 +10,7 @@ const vite = await createServer({
 after(() => vite.close());
 const { bankLoaders } = await vite.ssrLoadModule('/src/hyd/banks/loaders.js');
 const { strongLookalikes } = await vite.ssrLoadModule('/src/hyd/strongOptions.js');
-const { NBME_FORMS } = await vite.ssrLoadModule('/src/data/nbme/index.js');
+const { CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } = await vite.ssrLoadModule('/src/data/nbme/index.js');
 const { PAPERS } = await vite.ssrLoadModule('/src/hyd/pastStep1/index.js');
 
 test('study catalogues can be read without evaluating questions', () => {
@@ -86,5 +87,24 @@ test('past paper counts used for scores match each downloadable paper', async ()
     const questions = await paper.load();
     assert.equal(questions.length, paper.count, paper.id);
     assert.ok(questions.every(q => q.o[q.a]), paper.id);
+  }
+});
+
+test('Neurology CMS 3 loads the full timed form with labeled choices and images', async () => {
+  const form = CMS_FORMS.find(f => f.id === 'cms-neuro-3');
+  const blocks = await form.load();
+  assert.equal(blocks.length, 1);
+  const qs = blocks[0].questions;
+  assert.equal(qs.length, form.count);
+  assert.equal(qs.length * SECONDS_PER_QUESTION, 75 * 60);
+  assert.equal(new Set(qs.map(q => q.id)).size, 50);
+  // The source key skips #22. G is inferred from the focal motor march.
+  assert.equal(qs.map(q => LETTERS[q.answer]).join(''), 'DBKAEEEEACFEECCCBCLBEGKBAGECABEEECABDEEEDACACEDFCD');
+  assert.match(qs[21].explain.join(' '), /inferred/i);
+  assert.equal(qs.filter(q => q.image).length, 2);
+  for (const q of qs) {
+    assert.ok(q.ask.endsWith('?') && q.stem.includes('{{') && q.options[q.answer], q.id);
+    assert.ok(q.options.every((o, i) => LETTERS[i] && o.t && o.why), q.id);
+    if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
   }
 });

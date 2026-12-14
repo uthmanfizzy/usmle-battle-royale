@@ -7,6 +7,18 @@
  */
 export const SECONDS_PER_QUESTION = 90;
 
+export const LETTERS = 'ABCDEFGHIJKLMNOPQ';
+
+export const CMS_FORMS = [
+  {
+    id: 'cms-neuro-3',
+    name: 'Neurology CMS Form 3',
+    blurb: 'Clinical Neurology • 50 questions in one block. Question 22 uses an inferred answer because the supplied key skips it.',
+    count: 50,
+    load: () => import('./neuro3').then(m => m.default),
+  },
+];
+
 export const NBME_FORMS = [
   {
     id: 'nbme8',
