@@ -1,3 +1,4 @@
+import PrayerSettings from '../prayers/PrayerSettings';
 import { useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getToken, clearToken, fetchMe, getCachedUser, setCachedUser, authFetch } from '../auth';
@@ -36,9 +37,7 @@ function Toggle({ on, onChange, disabled = false, label }) {
 // SettingsDropdown. Same immediate-apply behavior as the dropdown: theme/
 // color/study call applyTheme() directly, audio toggles write localStorage
 // in the click handler. No Save button (matching both the mockup and the
-// dropdown's convention). Notifications/Gameplay are visual-only
-// coming-soon sections: no notification-preference or gameplay backend
-// exists, so their toggles are disabled.
+// dropdown's convention). Prayer reminders are local to this browser.
 function ForestPreview() {
   return <div className="ap-prev forest-preview" aria-hidden="true" />;
 }
@@ -212,10 +211,12 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        {/* ── 3. Notifications (visual only — no backend, disabled) ── */}
+        {/* Notifications */}
         <h2 className="stg-section-head">
-          Notifications <span className="stg-soon-chip">COMING SOON</span>
+          Notifications
         </h2>
+        <PrayerSettings Toggle={Toggle} />
+        <h2 className="stg-section-head">Other alerts <span className="stg-soon-chip">COMING SOON</span></h2>
         <div className="stg-card stg-card--soon" aria-disabled="true">
           {['Clan Alerts', 'Event Reminders', 'Friend Requests'].map(label => (
             <div className="stg-row" key={label}>

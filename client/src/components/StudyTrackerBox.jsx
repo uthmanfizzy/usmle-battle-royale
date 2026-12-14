@@ -157,7 +157,9 @@ function Tracker({ me }) {
   const started = Boolean(session?.startedAt);
   const myId = me?.id;
   const visible = Boolean(session || st.incoming.length || shown);
-  const live = useFriendsLive(5000, Boolean(myId && today && visible));
+  // Warm the daily snapshot on sign-in. Switching periods only changes the
+  // refresh cadence, so it never clears results while a new poll is pending.
+  const live = useFriendsLive(today && visible ? 5000 : 30000, Boolean(myId));
   const showingDay = today && live.ready;
   const period = today ? 'today' : started ? `since ${clock(session.startedAt)}` : '';
   const others = (session?.members || []).filter(m => m.id !== myId);
