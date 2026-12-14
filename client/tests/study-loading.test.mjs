@@ -101,6 +101,7 @@ for (const [number, key, images] of [
   [5, 'EBDCCBAAADEGBADDCDAFCABBCADEAACAEECBBAEGBEGDALDABE', [5, 6, 15, 49]],
   [6, 'ABDABAAADFABFEBCDEGAACCBBCBACBDCBDDCDFBFDEEAAFACDC', [47, 49]],
   [7, 'CEJFGDEDCEAEEDAEBEBCDAAACIAAAFCCABDCBEHAEBBAAECBDD', [34]],
+  [8, 'FCEDABBDAEABDECDABEBEFCDDABDBEEEBCBBBABECDEEEBGAEE', [7, 20, 30, 36, 45]],
 ]) {
   test(`Neurology CMS ${number} loads the full timed form with labeled choices and images`, async () => {
     const form = CMS_FORMS.find(f => f.id === `cms-neuro-${number}`);
