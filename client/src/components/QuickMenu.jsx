@@ -1,12 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getCachedUser } from '../auth';
-import { SERVER_URL } from '../serverUrl';
+import { useFriendDirectory } from '../useFriendDirectory';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
 import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
-import FriendsDropdown from './FriendsDropdown';
+import { FriendsPanel } from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import MessageToasts from './MessageToasts';
 import './QuickMenu.css';
@@ -17,12 +17,11 @@ import './QuickMenu.css';
  *   Friends        – the friends list (study requests, message, view all)
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
- *   Flashcards     – opens the Flashcards box
+ *   Flashcards     – toggles the draggable Flashcards circle
  *   Tasks          – toggles the draggable Tasks button
  * Chats open inside the panel.
  */
 
-export const OPEN_FLASHCARDS = 'mv-open-flashcards';
 export const OPEN_STUDY_TRACKER = 'mv-open-study-tracker';
 
 const POS_KEY = 'mv_quick_menu_pos_v1';
@@ -51,17 +50,8 @@ function Avatar({ p }) {
 }
 
 /** Your conversations: friends with unread messages first. */
-function Messages({ me, unread, onSelect }) {
-  const [friends, setFriends] = useState(null);
-  useEffect(() => {
-    if (!me?.id) { setFriends([]); return undefined; }
-    let off = false;
-    fetch(`${SERVER_URL}/api/friends/${me.id}`)
-      .then(r => r.json())
-      .then(d => { if (!off) setFriends((Array.isArray(d) ? d : []).map(f => (f.user_id === me.id ? f.friend : f.requester)).filter(Boolean)); })
-      .catch(() => { if (!off) setFriends([]); });
-    return () => { off = true; };
-  }, [me?.id]);
+function Messages({ directory, unread, onSelect }) {
+  const { friends, failed } = directory;
   const rows = (friends || []).slice().sort((a, b) =>
     (unread.counts[b.id] || 0) - (unread.counts[a.id] || 0) || (a.username || '').localeCompare(b.username || ''));
   return (
@@ -70,7 +60,8 @@ function Messages({ me, unread, onSelect }) {
       <p className="fd-tip">Pick a friend to open your chat</p>
       <ul className="fd-list">
         {friends === null && <li className="fd-empty">Loading…</li>}
-        {friends && !friends.length && <li className="fd-empty">Add friends to message them.</li>}
+        {failed && <li className="fd-empty">Could not load friends. Reopen the menu to retry.</li>}
+        {!failed && friends && !friends.length && <li className="fd-empty">Add friends to message them.</li>}
         {rows.map(f => (
           <li key={f.id}>
             <button type="button" className="fd-row qm-row" onClick={() => onSelect(f)}>
@@ -101,6 +92,7 @@ export default function QuickMenu() {
   const study = useStudyTracker();
   const reqs = useFriendRequests(me);
   const prefs = useOverlayPrefs();
+  const directory = useFriendDirectory(me?.id, open);
 
   const [viewport, setViewport] = useState(() => ({
     width: window.innerWidth, height: window.innerHeight, top: 0,
@@ -189,7 +181,8 @@ export default function QuickMenu() {
     { id: 'friends', icon: '👥', label: 'Friends', count: reqs.requests.length },
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
     { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
-    { id: 'cards', icon: '🃏', label: 'Flashcards', run: () => launch(OPEN_FLASHCARDS) },
+    { id: 'cards', icon: '🃏', label: 'Flashcards', pressed: prefs.cardCircle,
+      run: () => { setOverlayPref('cardCircle', !prefs.cardCircle); setOpen(false); } },
     { id: 'tasks', icon: prefs.tasks ? '✅' : '◻️', label: 'Tasks', pressed: prefs.tasks,
       run: () => setOverlayPref('tasks', !prefs.tasks) },
   ];
@@ -213,8 +206,8 @@ export default function QuickMenu() {
           <nav className="qm-tabs">
             {TABS.map(t => (
               <button key={t.id} type="button" className={tab === t.id ? 'is-on' : ''}
-                aria-pressed={t.run ? t.pressed : tab === t.id}
-                title={t.id === 'tasks' ? 'Toggle floating Tasks button' : undefined}
+                aria-pressed={t.run ? t.pressed : tab === t.id} data-floating={t.pressed}
+                title={t.pressed == null ? undefined : `Toggle floating ${t.label} button`}
                 onClick={() => {
                   if (t.run) return t.run();
                   if (tab !== t.id) setChat(null);
@@ -228,15 +221,12 @@ export default function QuickMenu() {
           </nav>
           <div className="qm-body">
             {tab === 'friends'
-              ? <FriendsDropdown inlineChat user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
+              ? <FriendsPanel inlineChat user={me} directory={directory} reqs={reqs} study={study} unread={unread}
+                  onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
               : chat
                 ? <FriendChat key={chat.id} inline me={me} friend={chat} onRead={unread.clear}
                     onClose={() => { setChat(null); unread.refresh(); }} />
-                : <Messages me={me} unread={unread} onSelect={setChat} />}
-          </div>
-          <div className="qm-prefs" role="group" aria-label="Show on screen">
-            <span>Show on screen</span>
-            <label><input type="checkbox" checked={prefs.cardCircle} onChange={e => setOverlayPref('cardCircle', e.target.checked)} /> Flashcards circle</label>
+                : <Messages directory={directory} unread={unread} onSelect={setChat} />}
           </div>
         </div>
       )}

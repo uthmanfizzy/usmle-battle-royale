@@ -137,3 +137,13 @@ test('friend tasks require an accepted relationship, use the signed-in name and 
   assert.equal(inserted.minutes, undefined);
   assert.deepEqual(events, [[friend, 'changed', inserted.id]]);
 });
+
+test('editing a received task preserves attribution and changes only its text', () => {
+  const original = { body: 'From Sam\nOriginal', minutes: 60, done: false };
+  assert.deepEqual(change(original, { text: ' Updated ' }), { body: 'From Sam\nUpdated' });
+  assert.deepEqual(change({ body: 'Original', done: true }, { text: 'New' }), { body: 'New' });
+  assert.equal(change(original, { text: ' ' }), null);
+  assert.equal(change(original, { text: 'From Alex\nReplaced' }), null);
+  assert.equal(change(original, { text: 'a'.repeat(152) }), null);
+  assert.equal(change(original, { text: 'a'.repeat(151) }).body.length, 160);
+});

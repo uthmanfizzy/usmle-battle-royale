@@ -4,7 +4,8 @@ import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, 
 import { chime, listenForAudio, systemNotify, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
 import Received, { Deadline } from './Received';
-import Reminder, { intervalLabel, PendingTasks } from './Reminder';
+import { intervalLabel, PendingTasks } from './Reminder';
+import TaskRow from './TaskRow';
 import SendTask from './SendTask';
 import { useOverlayPrefs, OPEN_TASKS } from '../overlayPrefs';
 import './tasks.css';
@@ -35,7 +36,6 @@ function TaskList({ storageKey, visitor, owner }) {
   const [notice, setNotice] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
   const [text, setText] = useState('');
-  const [editing, setEditing] = useState(null);
   const input = useRef(null);
   const trigger = useRef(null);
   const prefs = useOverlayPrefs();
@@ -142,42 +142,23 @@ function TaskList({ storageKey, visitor, owner }) {
     setOpen(false);
     trigger.current?.focus({ preventScroll: true });
   }
-  function resetForm() {
-    setEditing(null);
-    setText('');
-  }
   function submit(e) {
     e.preventDefault();
     const title = text.trim();
     if (!title) return;
-    const items = editing
-      ? list.items.map(t => t.id === editing ? { ...t, text: title } : t)
-      : [...list.items, { id: crypto.randomUUID?.() ?? String(Date.now()), text: title, done: false }];
-    save({ ...list, items });
-    resetForm();
+    const task = { id: crypto.randomUUID?.() ?? String(Date.now()), text: title, done: false };
+    save({ ...list, items: [...list.items, task] });
+    setText('');
     input.current.focus();
   }
 
   function row(task) {
-    return (
-      <li key={task.id}>
-        <label>
-          <input type="checkbox" checked={task.done} onChange={() =>
-            save({ ...list, items: list.items.map(t => t.id === task.id ? { ...t, done: !t.done } : t) })} />
-          <span>{task.text}</span>
-        </label>
-        <button onClick={() => { setEditing(task.id); setText(task.text); input.current.focus(); }}
-          aria-label={'Edit ' + task.text}>Edit</button>
-        <button aria-label={'Delete ' + task.text} onClick={() => {
-          if (!confirm('Are you sure you want to delete "' + task.text + '"? It stays in Deleted for a day.')) return;
-          if (editing === task.id) resetForm();
-          save(trashTask(list, task.id));
-        }}>×</button>
-        {!task.done && <Reminder title={task.text} minutes={task.minutes} next={task.next} defaultMinutes={list.minutes}
-          onSave={(minutes, at) => save({ ...list, items: list.items.map(t => t.id === task.id
-            ? { ...t, minutes, next: at ? Date.parse(at) : 0, once: minutes === 0 && !!at } : t) })} />}
-      </li>
-    );
+    const update = patch => save({ ...list, items: list.items.map(t => t.id === task.id ? { ...t, ...patch } : t) });
+    return <TaskRow key={task.id} task={task} text={task.text} defaultMinutes={list.minutes} recoverable
+      onToggle={() => update({ done: !task.done })}
+      onEdit={title => update({ text: title })}
+      onRemove={() => save(trashTask(list, task.id))}
+      onReminder={(minutes, at) => update({ minutes, next: at ? Date.parse(at) : 0, once: minutes === 0 && !!at })} />;
   }
 
   return (
@@ -224,16 +205,13 @@ function TaskList({ storageKey, visitor, owner }) {
       {open && (
         <section className="mvt-panel" aria-label="Everyday tasks" style={pos ? panelStyle(pos) : undefined}>
           <header><strong>Everyday tasks</strong><button aria-label="Close tasks" onClick={close}>×</button></header>
-          {account ? <Received inbox={inbox} /> : <small>Sign in to receive tasks from friends or by link.</small>}
-          <strong>Personal tasks</strong>
           <form onSubmit={submit}>
-            <input ref={input} autoFocus value={text} maxLength={160} placeholder="What do you need to do?"
+            <input ref={input} autoFocus value={text} maxLength={160} placeholder="Add a task"
               aria-label="Task description" onChange={e => setText(e.target.value)} />
-            <button className="mvt-accent" disabled={!text.trim()}>{editing ? 'Save' : 'Add'}</button>
-            {editing && <button type="button" onClick={resetForm}>Cancel</button>}
+            <button className="mvt-accent" disabled={!text.trim()}>Add</button>
           </form>
           <div className="mvt-items">
-            <PendingTasks tasks={pending} row={row} empty={<p>No outstanding tasks</p>} />
+            <PendingTasks tasks={pending} row={row} empty={!inbox.items.length && <p>No outstanding tasks</p>} />
             {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
             {!!trash.length && <details className="mvt-trash"><summary>Deleted ({trash.length})</summary>
               <small>Deleted tasks are removed for good after a day.</small>
@@ -243,12 +221,16 @@ function TaskList({ storageKey, visitor, owner }) {
               </li>)}</ul>
             </details>}
           </div>
-          <label className="mvt-timing">Personal default
-            <select value={list.minutes} onChange={e => save(schedule({ ...list, minutes: Number(e.target.value) }, Date.now(), true))}>
-              {INTERVALS.map(m => <option key={m} value={m}>{intervalLabel(m)}</option>)}
-            </select>
-          </label>
-          <small>{visitor ? 'Shared visitor list on this browser. Sign in for a separate list.' : 'Personal tasks stay on this browser.'} Reminders appear while Medvale is open, even during games.</small>
+          {account && <Received inbox={inbox} />}
+          <details className="mvt-settings">
+            <summary>Reminder settings</summary>
+            <label className="mvt-timing">Personal default
+              <select value={list.minutes} onChange={e => save(schedule({ ...list, minutes: Number(e.target.value) }, Date.now(), true))}>
+                {INTERVALS.map(m => <option key={m} value={m}>{intervalLabel(m)}</option>)}
+              </select>
+            </label>
+            <small>{visitor ? 'Sign in for a separate task list.' : 'Personal tasks stay on this browser.'} Reminders appear while Medvale is open.</small>
+          </details>
         </section>
       )}
       {inbox.alert && !open && <aside className="mvt-notice">

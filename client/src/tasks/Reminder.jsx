@@ -19,16 +19,7 @@ export function intervalLabel(minutes) {
 export function PendingTasks({ tasks, row, empty = null }) {
   const { scheduled, off } = groupPending(tasks);
   if (!scheduled.length && !off.length) return empty;
-  return <>
-    {!!scheduled.length && <>
-      <h4 className="mvt-group">Next reminders · soonest first</h4>
-      <ul>{scheduled.map(row)}</ul>
-    </>}
-    {!!off.length && <>
-      <h4 className="mvt-group">Reminders off</h4>
-      <ul>{off.map(row)}</ul>
-    </>}
-  </>;
+  return <ul>{[...scheduled, ...off].map(row)}</ul>;
 }
 
 export default function Reminder({ title, minutes, next, defaultMinutes, disabled, onSave }) {

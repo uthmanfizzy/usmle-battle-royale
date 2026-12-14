@@ -75,7 +75,6 @@
 .mvt-panel header, .mvt-timing { justify-content: space-between; }
 .mvt-panel header strong { font-size: 17px; }
 .mv-tasks button[aria-label] { font-size: 19px; padding: 3px 9px; }
-.mv-tasks button[aria-label^="Edit "] { font-size: 12px; padding: 7px; }
 .mv-tasks .mvt-trigger[aria-label] { font-size: 10px; padding: 0; }
 .mvt-panel form input {
   min-width: 0;
@@ -88,16 +87,12 @@
 }
 .mv-tasks .mvt-accent { background: var(--mint); color: #072926; }
 .mv-tasks .mvt-accent:hover { background: #adffdf; }
-/* Only the floating panel or its Quick Menu host should consume scroll gestures. */
-.mvt-items { min-height: 56px; }
-.mvt-group { margin: 10px 0 5px; color: var(--mint); font-size: 12px; font-weight: 600; }
-.mvt-items > .mvt-group:first-child { margin-top: 0; }
 .mvt-panel ul { padding: 0; margin: 0; list-style: none; }
 .mvt-panel li { padding: 8px 2px; border-top: 1px solid #ffffff14; }
 .mvt-panel li label { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
 .mvt-panel input[type=checkbox] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--mint); }
 .mvt-panel summary { cursor: pointer; color: var(--mint); padding: 8px 0; }
-.mvt-panel details label { color: #adbbcf; text-decoration: line-through; }
+.mvt-panel details .mvt-row > label { color: #adbbcf; text-decoration: line-through; }
 .mvt-timing { border-top: 1px solid #ffffff21; padding-top: 12px; }
 .mv-tasks small, .mvt-items p { color: #b4c3d8; font-size: 12px; }
 .mvt-notice, .mvt-warning { top: max(14px, env(safe-area-inset-top)); }
@@ -117,9 +112,9 @@
 }
 
 .mvt-panel > * { flex-shrink: 0; }
-.mvt-received { border-bottom: 1px solid #ffffff21; padding-bottom: 10px; }
+
 .mvt-received > strong, .mvt-due { display: block; margin-bottom: 4px; }
-.mvt-received button { margin: 3px 4px 3px 0; }
+.mvt-received .mvt-settings button { margin: 3px 4px 3px 0; }
 .mvt-received li { flex-wrap: wrap; }
 .mvt-received input[readonly] { width: 100%; background: #080f1d; padding: 8px; border: 1px solid #35455f; }
 .mvt-send {
@@ -140,6 +135,23 @@
 .mvt-send [role=alert] { color: #ffd597; }
 
 .mvt-items li { flex-wrap: wrap; }
+.mvt-items:empty { display: none; }
+.mvt-panel .mvt-row { padding: 4px 0; }
+.mvt-row > label { padding: 6px 0; }
+.mv-tasks .mvt-more[aria-label] {
+  background: transparent; color: #b4c3d8; padding: 0; width: 36px; height: 36px;
+}
+.mv-tasks .mvt-more:is(:hover, [aria-expanded=true]) { color: var(--mint); background: #ffffff10; }
+.mvt-actions {
+  display: flex; gap: 5px; flex-wrap: wrap; flex: 1 0 100%; min-width: 0;
+  background: #080f1d; border-radius: 12px; padding: 6px; margin-bottom: 4px;
+}
+.mvt-actions > button { flex: 1 0 auto; }
+.mvt-actions .mvt-delete { color: #ffafb2; }
+.mvt-actions form { width: 100%; gap: 4px; }
+.mvt-panel .mvt-actions form input { padding: 8px; }
+.mvt-panel .mvt-settings > summary { font-size: 13px; padding: 3px 0; color: #b4c3d8; }
+.mvt-settings[open] > summary { margin-bottom: 8px; }
 .mvt-schedule { flex: 1 0 100%; min-width: 0; padding: 2px 0 4px; }
 .mvt-schedule label, .mvt-units { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; }
 .mvt-schedule select { max-width: 75%; }
