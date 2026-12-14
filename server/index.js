@@ -11221,6 +11221,31 @@ async function lbUsers(ids) {
 
 // Turn a full ranking (every ranked user id, best first) into the board shape.
 // `extra(id)` adds the board's own numbers to each row.
+// Filter the complete cached order before applying LB_LIMIT. Membership is
+// always resolved for the authenticated viewer, never stored in the shared cache.
+async function leaderboardScope(ids, scope, viewer) {
+  if (scope !== 'friends' && scope !== 'clan') return ids;
+  if (!viewer || !UUID_RE.test(viewer)) return [];
+  const include = new Set([viewer]);
+  if (scope === 'friends') {
+    const { data, error } = await supabase.from('friends')
+      .select('user_id, friend_id').eq('status', 'accepted')
+      .or(`user_id.eq.${viewer},friend_id.eq.${viewer}`);
+    if (error) throw error;
+    for (const row of data || []) include.add(row.user_id === viewer ? row.friend_id : row.user_id);
+  } else {
+    const membership = await supabase.from('clan_members').select('clan_id')
+      .eq('user_id', viewer).maybeSingle();
+    if (membership.error) throw membership.error;
+    if (!membership.data?.clan_id) return [];
+    const members = await supabase.from('clan_members').select('user_id')
+      .eq('clan_id', membership.data.clan_id);
+    if (members.error) throw members.error;
+    for (const row of members.data || []) include.add(row.user_id);
+  }
+  return ids.filter(id => include.has(id));
+}
+
 async function lbFromRanking(sortedIds, extra, meId) {
   const top = sortedIds.slice(0, LB_LIMIT);
   const meIdx = meId ? sortedIds.indexOf(meId) : -1;
@@ -11370,7 +11395,8 @@ app.get('/api/leaderboard/study', optionalAuth, async (req, res) => {
         .sort((a, b) => tally[b].seconds - tally[a].seconds || tally[b].days - tally[a].days);
       return { sortedIds, tally };
     });
-    res.json(await lbFromRanking(sortedIds, (id) => ({
+    const ranked = await leaderboardScope(sortedIds, req.query.scope, req.userId);
+    res.json(await lbFromRanking(ranked, (id) => ({
       study_seconds: tally[id].seconds,
       study_days: tally[id].days,
     }), req.userId));
@@ -11561,7 +11587,8 @@ app.get('/api/leaderboard/mode/:mode', optionalAuth, async (req, res) => {
         });
       return { sortedIds, tally };
     });
-    res.json(await lbFromRanking(sortedIds, (id) => {
+    const ranked = await leaderboardScope(sortedIds, req.query.scope, req.userId);
+    res.json(await lbFromRanking(ranked, (id) => {
       const t = tally[id];
       return {
         mode_games: t.games,
@@ -19049,6 +19076,12 @@ app.get('/api/quest-progress', requireAuth, async (req, res) => {
       .eq('user_id', userId)
       .eq('date', today);
 
+    if (req.query.lifetime === '1') {
+      const { count, error } = await supabase.from('player_quest_progress')
+        .select('quest_id', { count: 'exact', head: true })
+        .eq('user_id', userId).eq('completed', true);
+      return res.json({ progress: data || [], date: today, completedTotal: error ? null : count });
+    }
     res.json({ progress: data || [], date: today });
   } catch (err) {
     res.json({ progress: [], error: err.message });

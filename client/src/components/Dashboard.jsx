@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { lazy, useState } from 'react';
 import { isImageReady } from '../utils/cachedImages';
 import { useDailyReward } from './dashboard/useDailyReward';
@@ -63,10 +63,18 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
   const isMoonlit = theme === 'moonlit';
   // Deep-linkable tab: /dashboard?tab=clans etc. (used by ProgressPage's
   // clan-tag link; unknown values fall back to home)
-  const [dashTab,      setDashTab]      = useState(() => {
+  const [localTab, setLocalTab]      = useState(() => {
     const t = new URLSearchParams(window.location.search).get('tab');
     return ['home', 'leaderboard', 'clans', 'announcements', 'friends'].includes(t) ? t : 'home';
   });
+  const [params] = useSearchParams();
+  const requested = params.get('tab');
+  const dashTab = theme !== 'forest' ? localTab :
+    ['profile','leaderboard','clans','announcements','friends'].includes(requested) ? requested : 'home';
+  function setDashTab(tab) {
+    if (theme === 'forest') navigate(tab === 'home' ? '/dashboard' : '/dashboard?tab=' + tab);
+    else setLocalTab(tab);
+  }
   const customHome = isCelestial || isMoonlit || theme === 'forest';
   const { homeImages, bgUrl, annList, unreadCount, setUnreadCount } = useDashboardData({
     loadArt: !customHome || dashTab === 'friends',
@@ -100,11 +108,13 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
       else setDashTab(tab);
       window.scrollTo(0, 0);
     };
-    if (dashTab === 'home') {
+    if (dashTab === 'home' || (theme === 'forest' && ['profile', 'leaderboard'].includes(dashTab))) {
       return (
         <>
-          {showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
+          {dashTab === 'home' && showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
           <Menu
+            page={dashTab}
+            onUserUpdate={onUserUpdate}
             user={user}
             announcements={annList}
             unread={unreadCount}
