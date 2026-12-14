@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useTodayGoals, fmtMinutes } from '../../planner/plan';
 import { ART, CelestialTopbar, NavIcon, PanelHead } from './CelestialShell';
 import CelestialFriends from './CelestialFriends';
@@ -119,7 +120,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
         <div className="ch-cards">
           {CARDS.map(c => (
             <div key={c.key} className={`ch-card ch-card--${c.tone}`}>
-              <a href={c.href || `/dashboard?tab=${c.tab}`} className="ch-card-edge" onClick={(e) => open(e, c)}>
+              <Link to={c.href || `/dashboard?tab=${c.tab}`} className="ch-card-edge" onClick={(e) => open(e, c)}>
                 <span className="ch-card-in">
                   <img className="ch-card-art" src={`${ART}/${c.art}`} alt="" />
                   <NavIcon name={c.key} className="ch-card-ic" />
@@ -130,7 +131,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
                   <span className="ch-card-sub">{c.sub}</span>
                   <svg className="ch-card-chev" viewBox="0 0 10 17" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5l-7 7" /></svg>
                 </span>
-              </a>
+              </Link>
             </div>
           ))}
         </div>
@@ -177,7 +178,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
                 {!today.loading && today.signedOut && <li className="ch-top-empty">Sign in to plan your week.</li>}
                 {!today.loading && !today.signedOut && today.items.length === 0 && (
                   <li className="ch-top-empty">
-                    {today.hasPlan ? 'Nothing planned for today. Enjoy the rest day 🌙' : <>No goals yet. <a href="/planner">Plan your week →</a></>}
+                    {today.hasPlan ? 'Nothing planned for today. Enjoy the rest day 🌙' : <>No goals yet. <Link to="/planner">Plan your week →</Link></>}
                   </li>
                 )}
                 {today.items.slice(0, 5).map(it => (
@@ -199,10 +200,10 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
                     )}
                   </li>
                 ))}
-                {today.items.length > 5 && <li className="ch-top-empty"><a href="/planner">+{today.items.length - 5} more</a></li>}
+                {today.items.length > 5 && <li className="ch-top-empty"><Link to="/planner">+{today.items.length - 5} more</Link></li>}
               </ul>
               {today.leftMin >= 1 && <p className="ch-goal-foot">≈ {fmtMinutes(today.leftMin)} of study left today</p>}
-              <p className="ch-goal-foot"><a href="/challenges">🏆 Personal challenges →</a></p>
+              <p className="ch-goal-foot"><Link to="/challenges">🏆 Personal challenges →</Link></p>
             </div>
           </section>
 

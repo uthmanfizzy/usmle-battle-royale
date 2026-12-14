@@ -581,7 +581,16 @@ function createVale(image, surface) {
       if(e.key==='Enter'||e.key===' '){ e.preventDefault(); card.click(); }
     };
     document.querySelector('[data-panel="motion"]').onclick=()=>toggleSettings(true);
-    $('play').onclick=()=>routePage('modes');
+    // Keep the three hidden illustrations off the initial loading path.
+    // Start them on intent so they can load during the wind transition.
+    function warmModeArt() {
+      for (const image of $('modePage').querySelectorAll('img[loading="lazy"]')) {
+        image.loading = 'eager';
+      }
+    }
+    $('play').addEventListener('pointerenter', warmModeArt, { once: true });
+    $('play').addEventListener('focus', warmModeArt, { once: true });
+    $('play').onclick=()=>{ warmModeArt(); routePage('modes'); };
     $('play').setAttribute('aria-controls','modePage');
     bindNewsCarousel();
     $('time').onclick=()=>{$('local').checked=!$('local').checked;syncClock()};

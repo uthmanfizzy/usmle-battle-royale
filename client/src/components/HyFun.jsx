@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Backdrop } from './HydBackdrop';
 import { HY_PREFERENCES } from '../hyd/preferences';
@@ -91,6 +92,7 @@ const TILES_STEP2 = [
 ];
 
 export default function HyFun({ onExit, step = 1 }) {
+  const navigate = useNavigate();
   const step2 = step === 2;
   const tiles = step2 ? TILES_STEP2 : TILES;
   const [prefs, setPref, reset] = useUwcPrefs(HY_PREFERENCES.prefsKey, HY_PREFERENCES.prefDefaults);
@@ -123,7 +125,7 @@ export default function HyFun({ onExit, step = 1 }) {
             </div>
           ) : (
             <div key={t.id} className={t.rapid ? 'hf-row' : 'hf-row hf-row--solo'}>
-              <button type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { window.location.href = t.href; }}>
+              <button type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { navigate(t.href); }}>
                 <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
                 <span className="hf-tile-body">
                   <span className="hf-tile-name">{t.name}</span>
@@ -133,7 +135,7 @@ export default function HyFun({ onExit, step = 1 }) {
               </button>
               {t.rapid && (
                 <button type="button" className={`hf-rapid hf-rapid--${t.tone}`} style={{ '--i': i }}
-                  onClick={() => { window.location.href = t.rapid; }} aria-label={`${t.name} Rapid`} title={`${t.name} Rapid: one-line questions`}>
+                  onClick={() => { navigate(t.rapid); }} aria-label={`${t.name} Rapid`} title={`${t.name} Rapid: one-line questions`}>
                   <span className="hf-rapid-bolt" aria-hidden="true">⚡</span>
                   <span className="hf-rapid-label">Rapid</span>
                 </button>

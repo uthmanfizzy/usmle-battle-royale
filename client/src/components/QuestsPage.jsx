@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getToken, fetchMe, getCachedUser, authFetch } from '../auth';
 import { timeToDailyReset } from '../utils/dailyReset';
@@ -13,6 +14,7 @@ import { SERVER_URL } from '../serverUrl';
 // Weekly is a real tab but no weekly tier exists in the backend — it renders
 // an honest coming-soon state.
 export default function QuestsPage() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(getCachedUser);
   const [tab, setTab] = useState('daily'); // 'daily' | 'weekly'
   const [quests, setQuests] = useState([]);
@@ -23,7 +25,11 @@ export default function QuestsPage() {
   // Same own-identity guard /settings and /progress use: no token → landing.
   useEffect(() => {
     if (!getToken()) { window.location.href = '/'; return; }
-    fetchMe().then(me => { if (me) setUser(me); });
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(me => {
+      if (me && !controller.signal.aborted) setUser(me);
+    });
+    return () => controller.abort();
   }, []);
 
   // Same merge HomeSection does: quest defs (public) + today's per-user
@@ -93,7 +99,7 @@ export default function QuestsPage() {
       <button
         type="button"
         className="qp-back"
-        onClick={() => { window.location.href = '/dashboard'; }}
+        onClick={() => { navigate('/dashboard'); }}
       >
         ← Back
       </button>

@@ -1,4 +1,4 @@
-import { ART } from './MoonlitMenu';
+import { ART } from './art';
 import './MoonlitTabFrame.css';
 
 /**

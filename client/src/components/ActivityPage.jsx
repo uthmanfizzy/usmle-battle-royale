@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { shiftDate, readActivityDay } from '../utils/activityDay.mjs';
 import { useLocalToday } from '../utils/useLocalToday';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { getToken, fetchMe, getCachedUser, authHeaders } from '../auth';
 import { HiddenActivity, OwnVisibilityNote } from './ActivityPrivacyNote';
 import { getMasteryColor } from '../utils/masteryColors';
@@ -594,6 +594,7 @@ function GapRow({ item, editable, note, kind, onSave, grade }) {
 }
 
 export default function ActivityPage() {
+  const navigate = useNavigate();
   const { userId: paramId } = useParams();
   const [viewedId, setViewedId] = useState(paramId || null);
   const [me, setMe]             = useState(getCachedUser);
@@ -626,24 +627,25 @@ export default function ActivityPage() {
 
   const isOwn = !!viewedId && !!me?.id && viewedId === me.id;
 
-  // Same own-identity resolution ProgressPage uses: no :userId → my own log;
-  // token check, cached user, then fetchMe; guests go back to the landing page.
+  // The page and its header share one identity request on a cold visit.
   useEffect(() => {
-    if (paramId) { setViewedId(paramId); return; }
-    if (!getToken()) { window.location.href = '/'; return; }
-    const cached = getCachedUser();
-    if (cached?.id) { setViewedId(cached.id); return; }
-    fetchMe().then(user => {
-      if (!user?.id) { window.location.href = '/'; return; }
-      setViewedId(user.id);
+    if (paramId) setViewedId(paramId);
+    if (!getToken()) {
+      if (!paramId) window.location.href = '/';
+      return;
+    }
+    const cachedId = getCachedUser()?.id;
+    if (!paramId && cachedId) setViewedId(cachedId);
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(user => {
+      if (controller.signal.aborted) return;
+      if (user) setMe(user);
+      if (paramId || cachedId) return;
+      if (user?.id) setViewedId(user.id);
+      else window.location.href = '/';
     });
+    return () => controller.abort();
   }, [paramId]);
-
-  // Own header identity (currency pills + avatar) — best effort, chrome only.
-  useEffect(() => {
-    if (!getToken()) return;
-    fetchMe().then(user => { if (user) setMe(user); });
-  }, []);
 
   useEffect(() => {
     if (!viewedId) return;
@@ -797,7 +799,7 @@ export default function ActivityPage() {
     <div className="da">
       {/* Top bar: wordmark + avatar (coins/gems are shown on the Shop page only) */}
       <div className="da-topbar">
-        <a className="da-wordmark" href="/dashboard">MEDVALE</a>
+        <Link className="da-wordmark" to="/dashboard">MEDVALE</Link>
         <div className="da-topbar-right">
           <div className="da-avatar" title={me?.username || 'Player'}>
             {me?.avatar_url
@@ -810,7 +812,7 @@ export default function ActivityPage() {
       <button
         type="button"
         className="da-back"
-        onClick={() => { window.location.href = '/dashboard'; }}
+        onClick={() => { navigate('/dashboard'); }}
       >
         ← Back
       </button>

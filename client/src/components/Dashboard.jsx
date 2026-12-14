@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { lazy, useState } from 'react';
 import { isImageReady } from '../utils/cachedImages';
 import { useDailyReward } from './dashboard/useDailyReward';
 import { HomeSection, LeaderboardSection, AnnouncementsSection, FriendsSection } from './dashboard/Sections';
@@ -11,8 +12,8 @@ import DashboardAmbient from './DashboardAmbient';
 import { useTheme } from '../theme';
 import CelestialShell from './celestial/CelestialShell';
 import CelestialHome from './celestial/CelestialHome';
-import ForestMenu from './ForestMenu';
-import MoonlitMenu from './moonlit/MoonlitMenu';
+const ForestMenu = lazy(() => import('./ForestMenu'));
+const MoonlitMenu = lazy(() => import('./moonlit/MoonlitMenu'));
 import MoonlitTabFrame from './moonlit/MoonlitTabFrame';
 import './Dashboard.css';
 
@@ -53,6 +54,7 @@ function WelcomePopup({ announcement, onClose }) {
 
 // ── Main Dashboard ─────────────────────────────────────────────────────────────
 export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
+  const navigate = useNavigate();
   // Settings → Appearance → Celestial swaps this page's frame and home tab
   // for the Celestial designs; the tabs, data and handlers are the same.
   const { theme } = useTheme() || {};
@@ -65,7 +67,10 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
     const t = new URLSearchParams(window.location.search).get('tab');
     return ['home', 'leaderboard', 'clans', 'announcements', 'friends'].includes(t) ? t : 'home';
   });
-  const { homeImages, bgUrl, annList, unreadCount, setUnreadCount } = useDashboardData();
+  const customHome = isCelestial || isMoonlit || theme === 'forest';
+  const { homeImages, bgUrl, annList, unreadCount, setUnreadCount } = useDashboardData({
+    loadArt: !customHome || dashTab === 'friends',
+  });
   const [showNotifications, setShowNotifications, notifDropdownRef] = useDropdown();
   const [showFriendsPanel, setShowFriendsPanel, friendsDropdownRef] = useDropdown();
   const [showSettings, setShowSettings, settingsDropdownRef] = useDropdown();
@@ -76,7 +81,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
   });
   const welcomeAnn = annList.find(a => a.pinned) || annList[0];
   const { claiming, claimNotice, handleClaimReward, rewardAvailable, rewardCooldownLabel } =
-    useDailyReward(user, onUserUpdate);
+    useDailyReward(isMoonlit || theme === 'forest' ? null : user, onUserUpdate);
 
   function handleAnnouncementsTab() {
     setDashTab('announcements');
@@ -187,7 +192,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
             {/* Profile Card — click-through to own Progress page */}
             <div
               className="horizontal-profile-card"
-              onClick={() => { window.location.href = '/progress'; }}
+              onClick={() => { navigate('/progress'); }}
               title="View my progress"
             >
               {/* Wrapper exists so the diamond level badge can sit outside the
@@ -396,7 +401,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                       is a standalone route rather than a dash tab: ShortsFeed is a
                       full-viewport scroll-snap feed, and .dash-tab-wrap's header
                       clearance would crop every slide. */}
-                  <button type="button" className="dash-nav-card dash-nav-card--tile dash-nav-card--reels" onClick={() => { window.location.href = '/reels'; }}>
+                  <button type="button" className="dash-nav-card dash-nav-card--tile dash-nav-card--reels" onClick={() => { navigate('/reels'); }}>
                     <CardArt src={homeImages.home_reels_art} />
                     <span className="dash-nav-card-icon">
                       {homeImages.icon_reels
@@ -441,7 +446,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                 <button
                   type="button"
                   className="dash-dock-item"
-                  onClick={() => { window.location.href = '/shop'; }}
+                  onClick={() => { navigate('/shop'); }}
                   title="Shop"
                 >
                   <span className="dash-dock-tile">🛒</span>
@@ -450,7 +455,7 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                 <button
                   type="button"
                   className="dash-dock-item"
-                  onClick={() => { window.location.href = '/quests'; }}
+                  onClick={() => { navigate('/quests'); }}
                   title="Quests"
                 >
                   <span className="dash-dock-tile">⚔️</span>

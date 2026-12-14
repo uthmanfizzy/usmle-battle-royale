@@ -1,4 +1,4 @@
-import { ART } from './CelestialShell';
+import { ART } from './art';
 import './CelestialPreview.css';
 
 /** Settings → Appearance thumbnail for the Celestial theme: a tiny home page. */

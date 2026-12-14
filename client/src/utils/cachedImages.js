@@ -33,7 +33,9 @@ function preload(map) {
 /** Synchronous read of a cached map, for state initialisers outside the hook. */
 export function cachedImageMap(key) {
   const cached = read(key) || {};
-  preload(cached);
+  // The home map includes several screens' art. Let mounted images
+  // request only what they display, instead of warming every mode.
+  if (key !== 'home') preload(cached);
   return cached;
 }
 
@@ -41,7 +43,7 @@ export function cachedImageMap(key) {
 export function rememberImageMap(key, map) {
   if (!map || typeof map !== 'object') return;
   write(key, map);
-  preload(map);
+  if (key !== 'home') preload(map);
 }
 
 /** True when the browser already has this image ready (no fade needed). */

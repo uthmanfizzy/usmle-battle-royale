@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAdminAccess } from './useAdminAccess';
 import forestDocument from './forest.html?raw';
@@ -5,6 +6,7 @@ import forestDocument from './forest.html?raw';
 // The supplied scene owns its canvas, styles, keyboard shortcuts and local audio.
 // Keep them inside the frame so they disappear together on navigation.
 export default function ForestMenu({ user, announcements, unread, onTab, onLogout }) {
+  const navigate = useNavigate();
   const isAdmin = useAdminAccess();
   const [scene, setScene] = useState(null);
 
@@ -79,14 +81,14 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
         const url = modes[button.dataset.gameMode];
         if (url && !button.disabled) window.location.assign(url);
       }
-      else if (button.matches('.player-card')) window.location.assign('/progress');
+      else if (button.matches('.player-card')) navigate('/progress');
       else if (button.hasAttribute('data-news')) onTab('announcements');
       else if (tabs[key]) onTab(tabs[key]);
-      else if (pages[key]) window.location.assign(pages[key]);
+      else if (pages[key]) navigate(pages[key]);
     }
     scene.addEventListener('click', handleClick);
     return () => scene.removeEventListener('click', handleClick);
-  }, [scene, onTab, onLogout, isAdmin]);
+  }, [scene, onTab, onLogout, isAdmin, navigate]);
 
   return (
     <iframe
