@@ -98,6 +98,7 @@ for (const [number, key, images] of [
   // Form 3 skips #22 in its source key. G is inferred from the focal motor march.
   [3, 'DBKAEEEEACFEECCCBCLBEGKBAGECABEEECABDEEEDACACEDFCD', [33, 50]],
   [4, 'CEEEGBCEECCFEBCACCABAEAABDAEEDBACEABGDECDCDDGACDKA', [11, 14]],
+  [5, 'EBDCCBAAADEGBADDCDAFCABBCADEAACAEECBBAEGBEGDALDABE', [5, 6, 15, 49]],
 ]) {
   test(`Neurology CMS ${number} loads the full timed form with labeled choices and images`, async () => {
     const form = CMS_FORMS.find(f => f.id === `cms-neuro-${number}`);
