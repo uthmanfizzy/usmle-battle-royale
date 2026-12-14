@@ -8,6 +8,7 @@ import { useFriendRequests } from '../friendRequests';
 import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
 import FriendsDropdown from './FriendsDropdown';
 import FriendChat from './FriendChat';
+import MessageToasts from './MessageToasts';
 import './QuickMenu.css';
 
 /**
@@ -50,9 +51,8 @@ function Avatar({ p }) {
 }
 
 /** Your conversations: friends with unread messages first. */
-function Messages({ me, unread }) {
+function Messages({ me, unread, onSelect }) {
   const [friends, setFriends] = useState(null);
-  const [chat, setChat] = useState(null);
   useEffect(() => {
     if (!me?.id) { setFriends([]); return undefined; }
     let off = false;
@@ -64,7 +64,6 @@ function Messages({ me, unread }) {
   }, [me?.id]);
   const rows = (friends || []).slice().sort((a, b) =>
     (unread.counts[b.id] || 0) - (unread.counts[a.id] || 0) || (a.username || '').localeCompare(b.username || ''));
-  if (chat) return <FriendChat inline me={me} friend={chat} onRead={unread.clear} onClose={() => { setChat(null); unread.refresh(); }} />;
   return (
     <div className="fd" role="region" aria-label="Messages">
       <div className="fd-head"><span>Messages</span></div>
@@ -74,7 +73,7 @@ function Messages({ me, unread }) {
         {friends && !friends.length && <li className="fd-empty">Add friends to message them.</li>}
         {rows.map(f => (
           <li key={f.id}>
-            <button type="button" className="fd-row qm-row" onClick={() => setChat(f)}>
+            <button type="button" className="fd-row qm-row" onClick={() => onSelect(f)}>
               <Avatar p={f} />
               <span className="fd-main">
                 <span className="fd-name">{f.username}</span>
@@ -94,6 +93,7 @@ export default function QuickMenu() {
   const me = getCachedUser();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState('friends');
+  const [chat, setChat] = useState(null);
   const [pos, setPos] = useState(() => loadPos() ? clamp(loadPos()) : defaultPos());
   const [dragging, setDragging] = useState(false);
   const drag = useRef(null);
@@ -127,7 +127,18 @@ export default function QuickMenu() {
     };
   }, []);
 
-  if (pathname.startsWith('/admin') || !me?.id) return null;
+  const reply = (sender) => {
+    setChat(sender);
+    setTab('messages');
+    setOpen(true);
+  };
+  const notifications = <MessageToasts onReply={reply} />;
+  if (!me?.id || (pathname.startsWith('/admin') && !open)) return notifications;
+
+  const toggleMenu = () => {
+    setChat(null);
+    setOpen(o => !o);
+  };
 
   const onDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
@@ -149,7 +160,7 @@ export default function QuickMenu() {
     setDragging(false);
     if (d.moved) {
       setPos(p => { try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch { /* private mode */ } return p; });
-    } else setOpen(o => !o);
+    } else toggleMenu();
   };
   const resetPos = () => {
     try { localStorage.removeItem(POS_KEY); } catch { /* private mode */ }
@@ -185,11 +196,12 @@ export default function QuickMenu() {
 
   return (
     <>
+      {notifications}
       <button type="button" className={`qm-fab${open ? ' is-open' : ''}${dragging ? ' is-dragging' : ''}`}
         style={{ left: pos.x, top: pos.y }}
         onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
         onDoubleClick={resetPos}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(o => !o); } }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMenu(); } }}
         aria-expanded={open} aria-label={`Menu${badge ? `, ${badge} new` : ''}`}
         title="Menu · drag to move · double-click to put it back">
         <span className="qm-icon" aria-hidden="true">{open ? '✕' : '☰'}</span>
@@ -203,7 +215,11 @@ export default function QuickMenu() {
               <button key={t.id} type="button" className={tab === t.id ? 'is-on' : ''}
                 aria-pressed={t.run ? t.pressed : tab === t.id}
                 title={t.id === 'tasks' ? 'Toggle floating Tasks button' : undefined}
-                onClick={() => (t.run ? t.run() : setTab(t.id))}>
+                onClick={() => {
+                  if (t.run) return t.run();
+                  if (tab !== t.id) setChat(null);
+                  setTab(t.id);
+                }}>
                 <span aria-hidden="true">{t.icon}</span>
                 <small>{t.label}</small>
                 {t.count > 0 && <b>{t.count}</b>}
@@ -213,7 +229,10 @@ export default function QuickMenu() {
           <div className="qm-body">
             {tab === 'friends'
               ? <FriendsDropdown inlineChat user={me} onClose={() => setOpen(false)} onViewAll={() => { window.location.href = '/dashboard?tab=friends'; }} />
-              : <Messages me={me} unread={unread} />}
+              : chat
+                ? <FriendChat key={chat.id} inline me={me} friend={chat} onRead={unread.clear}
+                    onClose={() => { setChat(null); unread.refresh(); }} />
+                : <Messages me={me} unread={unread} onSelect={setChat} />}
           </div>
           <div className="qm-prefs" role="group" aria-label="Show on screen">
             <span>Show on screen</span>
