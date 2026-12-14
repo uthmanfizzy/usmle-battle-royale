@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { authFetch } from '../auth';
 import { RATINGS, previewInterval, describeInterval, sanitizeCardHtml } from './anki/ankiCore';
-import { OPEN_FLASHCARDS } from './QuickMenu';
 import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
 import './FlashcardBox.css';
 
@@ -80,12 +79,14 @@ export default function FlashcardBox() {
   const [rv, setRv] = useState({ loading: false, queue: [], done: 0, flipped: false, error: null, started: false });
 
   useEffect(() => { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* private mode */ } }, [open]);
-  // Opened from the menu circle (QuickMenu), which replaced the 🃏 button.
+  // Changing the floating shortcut also collapses an open box without losing a draft.
+  const previousCircle = useRef(prefs.cardCircle);
   useEffect(() => {
-    const show = () => { setOpen(true); setMini(false); };
-    window.addEventListener(OPEN_FLASHCARDS, show);
-    return () => window.removeEventListener(OPEN_FLASHCARDS, show);
-  }, []);
+    if (previousCircle.current === prefs.cardCircle) return;
+    previousCircle.current = prefs.cardCircle;
+    setOpen(false);
+    setMini(false);
+  }, [prefs.cardCircle]);
 
   // Remember what was highlighted on the page (not inside the box), so it
   // can be dropped into a side after the click moves focus to the box.
@@ -113,7 +114,7 @@ export default function FlashcardBox() {
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [pos === null, open, mini, tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pos === null, open, mini, tab, prefs.cardCircle]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Drag (header when open, the whole button when closed) ──────────────
   const onDragStart = (e) => {
@@ -140,7 +141,7 @@ export default function FlashcardBox() {
     drag.current = null;
     setDragging(false);
     if (d.moved) setPos(p => { savePos(p); return p; });
-    else if (!open) setOpen(true);   // a plain click on the button opens it
+    else if (!open) { setMini(false); setOpen(true); }   // a plain click on the button opens it
   };
   const resetPos = (e) => {
     if (e.target.closest('button')) return;
@@ -270,14 +271,14 @@ export default function FlashcardBox() {
   const due = mine.deck?.stats?.due || 0;
 
   // Closed: a small 🃏 circle you can drag around, if turned on (menu circle
-  // or the ◯ button below); otherwise nothing, and the menu opens it.
+  // or the ◯ button below); otherwise nothing.
   if (!open) {
     if (!prefs.cardCircle) return null;
     return (
       <button ref={boxRef} type="button" className={`fcb-fab${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`} style={style}
         onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
         onDoubleClick={() => { setPos(null); savePos(null); }}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMini(false); setOpen(true); } }}
         aria-label="Open flashcards" title="Flashcards · drag to move · turn the circle off in the menu">
         <span aria-hidden="true">🃏</span>
       </button>

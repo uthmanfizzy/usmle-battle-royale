@@ -19,6 +19,13 @@ function submission({ text, deadline } = {}) {
 }
 
 function change(task, action) {
+  // Received tasks store the sender on the first line. Only edit the title.
+  if (typeof action.text === 'string') {
+    const title = action.text.trim();
+    const prefix = /^From [^\r\n]{1,40}\n/.exec(task.body)?.[0] || '';
+    if (!title || /[\r\n]/.test(title) || prefix.length + title.length > 160) return null;
+    return { body: prefix + title };
+  }
   if (typeof action.done === 'boolean') {
     return { done: action.done, next_at: action.done ? null : next(task.minutes) };
   }
@@ -140,6 +147,7 @@ function attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret
       const patch = change(task, req.body);
       if (!patch) return res.sendStatus(400);
       const update = mine(tasks().update(patch)).eq('done', task.done).eq('minutes', task.minutes);
+      if (patch.body) update.eq('body', task.body);
       const current = task.next_at ? update.eq('next_at', task.next_at) : update.is('next_at', null);
       const { data: updated, error } = await current.select('id').maybeSingle();
       if (error?.code === '23514') return res.status(409).json({ error: 'This interval needs the task reminder database update.' });
