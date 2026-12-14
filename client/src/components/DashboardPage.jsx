@@ -71,7 +71,7 @@ export default function DashboardPage() {
 
   if (!user?.username) {
     return (
-      <div className="screen entry-screen">
+      <div className="screen entry-screen forest-pending">
         <div className="spinner" style={{ width: 52, height: 52 }} />
       </div>
     );

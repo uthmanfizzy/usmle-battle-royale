@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useLayoutEffect } from 'react';
 import { authFetch, getToken } from './auth';
 
 // ── Colour palette ─────────────────────────────────────────────────────────────
@@ -64,7 +64,7 @@ export function ThemeProvider({ children }) {
   const [study, setStudy] = useState(() => localStorage.getItem('mr_study') === 'true');
 
   // Apply on mount + whenever they change
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyToDOM(theme, color, study);
   }, [theme, color, study]);
 
