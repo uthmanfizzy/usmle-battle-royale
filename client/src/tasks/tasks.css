@@ -158,7 +158,3 @@ dialog.mvt-send .mvt-close { float: right; width: auto; padding: 5px 10px; margi
 
 .mvt-trash li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: #adbbcf; }
 .mvt-trash .mvt-due { margin: 2px 0 0; }
-
-/* Inside the menu circle's panel (QuickMenu's Tasks tab). */
-.mv-tasks.is-docked { position: static; z-index: auto; }
-.mv-tasks.is-docked .mvt-panel { position: static; width: 100%; max-height: none; overflow: visible; border-radius: 12px; padding: 12px; }

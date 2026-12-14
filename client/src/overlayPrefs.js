@@ -1,8 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 // Which floating helpers show on screen, chosen in the menu circle and kept
-// in this browser. Turning one off only hides its button: the menu still
-// opens it, and task reminders still fire.
+// in this browser. Hiding the Tasks button leaves reminders active.
 const KEY = 'mv_overlay_prefs_v1';
 const DEFAULTS = { tasks: true, cardCircle: false };
 const EVT = 'mv-overlay-prefs';
@@ -33,13 +32,3 @@ export function useOverlayPrefs() {
 
 /** Open the Everyday Tasks panel from anywhere (e.g. the menu circle). */
 export const OPEN_TASKS = 'mv-open-tasks';
-
-// The menu circle's Tasks tab hands Everyday Tasks a spot to draw its list
-// in (or null to take it back). Kept here too for a list that mounts later.
-export const DOCK_TASKS = 'mv-dock-tasks';
-let dock = null;
-export const getTasksDock = () => dock;
-export function dockTasks(el) {
-  dock = el;
-  window.dispatchEvent(new CustomEvent(DOCK_TASKS, { detail: el }));
-}

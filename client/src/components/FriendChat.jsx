@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
 import './FriendsPage.css';
@@ -36,6 +36,14 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
   const listRef = useRef(null);
   const lastAt = useRef(null);
   const inputRef = useRef(null);
+
+  const [showReplies, setShowReplies] = useState(false);
+  useLayoutEffect(() => {
+    const field = inputRef.current;
+    if (!inline || !field) return;
+    field.style.height = 'auto';
+    field.style.height = (field.scrollHeight + 2) + 'px';
+  }, [draft, inline]);
 
   const merge = (incoming) => {
     if (!incoming.length) return;
@@ -84,9 +92,13 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
-    inputRef.current?.focus();
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
+
+  useEffect(() => {
+    // Opening a menu conversation should not bring up the mobile keyboard.
+    if (!inline) inputRef.current?.focus();
+  }, [inline, friend.id]);
 
   const send = async (text) => {
     const body = (text ?? draft).trim();
@@ -103,7 +115,7 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
       setError('Message not sent — check your connection.');
     } finally {
       setSending(false);
-      inputRef.current?.focus();
+      if (!inline || text === undefined) inputRef.current?.focus();
     }
   };
 
@@ -153,11 +165,17 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
 
         {error && <div className="fc-error" role="alert">{error}</div>}
 
-        <div className="fc-quick">
+        {inline && (
+          <button type="button" className="fc-replies" aria-expanded={showReplies}
+            onClick={() => setShowReplies(v => !v)}>
+            {showReplies ? 'Hide quick replies' : 'Quick replies'}
+          </button>
+        )}
+        {(!inline || showReplies) && <div className="fc-quick">
           {quick.map(q => (
-            <button key={q} type="button" className="fc-chip" disabled={sending} onClick={() => send(q)}>{q}</button>
+            <button key={q} type="button" className="fc-chip" disabled={sending} onClick={() => { setShowReplies(false); send(q); }}>{q}</button>
           ))}
-        </div>
+        </div>}
 
         <form className="fc-compose" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <textarea
@@ -165,9 +183,10 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
             value={draft}
             maxLength={MAX_LEN}
             rows={1}
-            placeholder={`Message ${friend.username}…`}
+            placeholder={inline ? 'Message…' : `Message ${friend.username}…`}
+            onFocus={() => setShowReplies(false)}
             onChange={e => setDraft(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }}
             aria-label="Message"
           />
           <button type="submit" className="fp-act fp-act--accept" disabled={sending || !draft.trim()}>Send</button>

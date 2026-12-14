@@ -40,7 +40,7 @@
 .qm-panel .fd { width: 100%; }
 
 .qm-tabs {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
   padding: 4px; border-radius: 12px;
   border: 1px solid rgba(160, 110, 255, 0.45);
   background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
@@ -54,7 +54,7 @@
   font: 600 9.5px 'Inter', system-ui, sans-serif;
 }
 .qm-tabs button > span { font-size: 16px; line-height: 1; }
-.qm-tabs small { font-size: inherit; line-height: 1.15; text-align: center; }
+.qm-tabs small { font-size: inherit; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .qm-tabs button:hover { background: rgba(140, 100, 255, 0.16); color: #fff; }
 .qm-tabs button.is-on { background: rgba(140, 100, 255, 0.3); color: #fff; }
 .qm-tabs button > b {
@@ -72,7 +72,7 @@
   background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
   color: #ece4ff; font-size: 12px;
 }
-.qm-prefs > span { width: 100%; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c9b3ff; }
+.qm-prefs > span { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c9b3ff; }
 .qm-prefs label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .qm-prefs input { accent-color: #b565ff; width: 16px; height: 16px; margin: 0; }
 
@@ -87,4 +87,6 @@
 .qm-panel .fd-av { width: 30px; height: 30px; font-size: 12px; }
 .qm-panel .fd-status { font-size: 11px; }
 .qm-panel .fd-count { font-size: 11px; }
-.qm-panel .fp-modal.fc.fc-inline { height: min(380px, 56vh); }
+.qm-panel:has(.fc-inline) .qm-prefs { display: none; }
+.qm-panel .qm-body:has(.fc-inline) { display: flex; min-height: 260px; height: min(470px, 65vh); height: min(470px, 65dvh); }
+.qm-panel .fp-modal.fc.fc-inline { height: 100%; }
