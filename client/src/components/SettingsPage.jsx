@@ -38,6 +38,10 @@ function Toggle({ on, onChange, disabled = false, label }) {
 // dropdown's convention). Notifications/Gameplay are visual-only
 // coming-soon sections: no notification-preference or gameplay backend
 // exists, so their toggles are disabled.
+function ForestPreview() {
+  return <div className="ap-prev forest-preview" aria-hidden="true" />;
+}
+
 export default function SettingsPage() {
   const [user, setUser] = useState(getCachedUser);
   const [showUsername, setShowUsername] = useState(false);
@@ -240,6 +244,7 @@ export default function SettingsPage() {
               { id: 'celestial', name: 'Celestial', Preview: CelestialPreview },
               // The moonlit main-menu design (components/moonlit).
               { id: 'moonlit', name: 'Moonlit', Preview: MoonlitPreview },
+              { id: 'forest', name: 'Misty Forest', Preview: ForestPreview },
             ].map(({ id, name, Preview }) => (
               <button
                 key={id}

@@ -23,6 +23,7 @@ import './themes.css';
 import './study.css';
 import './styles/celestialTheme.css';
 import './styles/moonlitTheme.css';
+import './styles/forestTheme.css';
 
 const App               = lazy(() => import('./App'));
 const LandingPage       = lazy(() => import('./components/LandingPage'));
