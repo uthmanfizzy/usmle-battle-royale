@@ -8,6 +8,12 @@
  * word points there), w { distractor: that disease's own buzzword } }.
  * Run `node tools/hy-words-check.mjs` after edits.
  */
+import heme from './hemeLessons.js';
+import micro from './microLessons.js';
+import gastro from './gastroLessons.js';
+import neuro from './neuroLessons.js';
+import msk from './mskLessons.js';
+import neuroStep2 from './neuroStep2Lessons.js';
 import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
@@ -129,6 +135,22 @@ export const HY_WORDS_STEP2_SYSTEMS = [
   soon('peds', 'Pediatrics', '🧸'),
 ];
 
+const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...neuroStep2 };
+
+// Pair each Step 1 rationale with one or two distinguishing recall cues.
+// Step 2 options are management choices, so only use their written rationale.
+function teachingPoints(row) {
+  const lines = lessons[row.id] || [row.k];
+  if (row.id.startsWith('hs')) return lines;
+  const comparisons = row.n.filter(option => row.w[option].startsWith('Word: '))
+    .slice(0, Math.max(0, 3 - lines.length))
+    .map(option => {
+      const clue = row.w[option].slice(6).replace(/\.$/, '');
+      return `The clue “${clue}” points to ${option}.`;
+    });
+  return [...lines, ...comparisons];
+}
+
 function toItems(sys, prefix) {
   if (!sys || sys.soon) return [];
   return sys.items.map(r => ({
@@ -142,9 +164,10 @@ function toItems(sys, prefix) {
     choices: [r.a, ...r.n],
     why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
     when: Object.fromEntries(r.n.map(o => [o, null])),
-    k: r.k,
+    k: lessons[r.id]?.[0] || r.k,
     x: '',
-    hy: [],
+    hy: teachingPoints(r),
+    rationaleLines: 1,
   }));
 }
 

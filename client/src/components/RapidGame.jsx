@@ -57,17 +57,27 @@ function buildRun(items, prefs, stats, rated = {}) {
   return picked.map(it => ({ ...it, choices: shuffle(it.choices) }));
 }
 
-// Keep at least two recall points distinct from the core explanation.
+// Keep authored lines separate. Split multi-sentence notes too, while
+// preserving decimals, initials and common abbreviations in clinical text.
+function sentenceLines(text) {
+  return text.split(/(?<!\b[A-Z]\.)(?<!\b(?:Dr|Mr|Mrs|Ms|St|vs|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9“])/u);
+}
+
+function Sentences({ text, enabled }) {
+  if (!enabled || !text) return text;
+  return sentenceLines(text).map((line, i) => <span className="mwr-sentence" key={i}>{line}</span>);
+}
+
 function StudyCard({ item, children }) {
   const lines = item.hy;
-  const split = Math.min(2, lines.length - 2);
+  const split = item.rationaleLines ?? Math.min(2, lines.length - 2);
   return (
     <section className="mwr-lesson" aria-label="Answer explanation">
       <header><h3>Why this answer fits</h3>{children}</header>
-      <p>{lines.slice(0, split).join(' ')}</p>
+      {lines.slice(0, split).flatMap(sentenceLines).map((line, i) => <p key={i}>{line}</p>)}
       <div className="mwr-recall">
-        <h3>High-yield points</h3>
-        <ul>{lines.slice(split).map(point => <li key={point}>{point}</li>)}</ul>
+        <h3>{lines.length - split === 1 ? 'High-yield point' : 'High-yield points'}</h3>
+        <ul>{lines.slice(split).flatMap(sentenceLines).map((point, i) => <li key={i}>{point}</li>)}</ul>
       </div>
     </section>
   );
@@ -493,13 +503,13 @@ export default function RapidGame({ onExit, config }) {
                       <span className="mwr-missed-stem">{m.q}</span>
                       <span className="mwr-missed-a">✓ {m.a}{k === 'missed' && (m.e.picked ? <em> · you: {m.e.picked}</em> : <em> · time ran out</em>)}</span>
                       {config.studyCards ? (
-                        <span className="mwr-missed-k">{open === m.id ? 'Hide explanation' : m.hy[0]}</span>
+                        <span className="mwr-missed-k">{open === m.id ? 'Hide explanation' : sentenceLines(m.hy[0])[0]}</span>
                       ) : <span className="mwr-missed-k">💡 {m.k}</span>}
                     </button>
                     {open === m.id && (
                       <div className="mwr-missed-x">
-                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> {m.why[m.e.picked]}</p>}
-                        {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> {m.when[m.e.picked]}</p>}
+                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
+                        {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences text={m.when[m.e.picked]} enabled={config.studyCards} /></p>}
                         {config.studyCards ? <StudyCard item={m} /> : m.hy?.length ? <ul className="mwr-hy">{m.hy.map(h => <li key={h}>{h}</li>)}</ul> : m.x && <p>{m.x}</p>}
                       </div>
                     )}
@@ -602,8 +612,8 @@ export default function RapidGame({ onExit, config }) {
                       <span>⊘ Why not {c}</span>
                       <button className="mwr-note-x" onClick={() => setNote(null)} aria-label="Close">✕</button>
                     </div>
-                    {cur.why?.[c] && <p>{cur.why[c]}</p>}
-                    {cur.when?.[c] && <p className="mwr-fb-when"><b>It would be right if…</b> {cur.when[c]}</p>}
+                    {cur.why?.[c] && <p><Sentences text={cur.why[c]} enabled={config.studyCards} /></p>}
+                    {cur.when?.[c] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences text={cur.when[c]} enabled={config.studyCards} /></p>}
                     {noteHeld && !expHidden && <p className="mwr-note-p">❚❚ Timer paused while this is open</p>}
                   </div>
                 )}

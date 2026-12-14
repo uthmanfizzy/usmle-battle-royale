@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { useAdminAccess } from './useAdminAccess';
 import forestDocument from './forest.html?raw';
 
@@ -10,7 +10,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
   const isAdmin = useAdminAccess();
   const [scene, setScene] = useState(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!scene?.getElementById('bell')) return;
     const name = user?.username || 'Player';
     const xp = (user?.xp || 0) % 500;
@@ -37,7 +37,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     }
   }, [scene, user]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!scene?.getElementById('bell')) return;
     scene.getElementById('bell').classList.toggle('all-read', !unread);
     const dots = scene.getElementById('newsDots');
@@ -60,7 +60,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     scene.defaultView.dispatchEvent(new scene.defaultView.Event('resize'));
   }, [scene, announcements, unread]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!scene) return;
     // Match ModeSplit. The solo campaign menu still uses the legacy story URL.
     const modes = { 'Training Grounds': '/?story=1', 'Story Mode': '/story-mode', Online: '/?play=online' };
@@ -90,13 +90,38 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     return () => scene.removeEventListener('click', handleClick);
   }, [scene, onTab, onLogout, isAdmin, navigate]);
 
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  useLayoutEffect(() => {
+    if (!scene) return;
+    if (!scene.body?.classList.contains('ready')) { setFailed(true); return; }
+    // Allow the resize queued by the personalized news layout to paint first.
+    const frame = window.requestAnimationFrame(() => setReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [scene]);
+
+  if (failed) return <div className="screen forest-pending" role="alert">
+    <p>The forest could not load.</p>
+    <button type="button" onClick={() => window.location.reload()}>Try again</button>
+  </div>;
   return (
-    <iframe
-      title="Medvale · Misty Forest"
-      srcDoc={forestDocument}
-      allowFullScreen
-      style={{ display: 'block', width: '100%', height: '100dvh', border: 0 }}
-      onLoad={event => setScene(event.currentTarget.contentDocument)}
-    />
+    <div className="forest-pending" style={{ position: 'relative', height: '100dvh' }}>
+      {!ready && <div className="screen entry-screen forest-pending" role="status" aria-label="Loading forest">
+        <div className="spinner" style={{ width: 52, height: 52 }} />
+      </div>}
+      <iframe
+        title="Medvale · Misty Forest"
+        srcDoc={forestDocument}
+        allow="autoplay; fullscreen"
+        style={{
+          position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100dvh',
+          border: 0, visibility: ready ? 'visible' : 'hidden',
+        }}
+        onLoad={event => {
+          const doc = event.currentTarget.contentDocument;
+          if (doc && doc.URL !== 'about:blank') setScene(doc);
+        }}
+      />
+    </div>
   );
 }

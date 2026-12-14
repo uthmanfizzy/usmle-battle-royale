@@ -15,6 +15,7 @@ export const HY_WORDS_CONFIG = {
   itemsFor: hyWordsItems,
   defaultSystem: 'heme',
   mode: 'hy_words',
+  studyCards: true,
   activityLabel: 'HY Words',
   statsKey: 'mv_hyw_stats_v1',
   prefsKey: 'mv_hyw_prefs_v1',

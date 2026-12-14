@@ -23,6 +23,11 @@ html[data-theme="forest"] {
 html[data-theme="forest"] body {
   background: radial-gradient(ellipse at 65% 0%, #535742, #202c21 80%);
 }
+html[data-theme="forest"] .forest-pending {
+  background: radial-gradient(ellipse at 65% 0%, #535742, #202c21 80%);
+}
+html[data-theme="forest"] .forest-pending::before,
+html[data-theme="forest"] .forest-pending::after { display: none; }
 html[data-theme="forest"] .mlf-bg {
   background-image: url('/forest/scene.webp') !important;
   filter: blur(24px) brightness(.65);

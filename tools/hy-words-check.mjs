@@ -29,6 +29,9 @@ for (const [systems, itemsOf, label] of [[HY_WORDS_SYSTEMS, hyWordsItems, 'Step 
   let longest = 0;
   for (const it of items) {
     const tag = `${sys.id} ${it.from}`;
+    if (it.hy.length < (label === 'Step 1' ? 3 : 2) || it.hy.some(line => !/[.!?]$/.test(line))) {
+      problems.push(`${tag}: missing explanation or high-yield sentence`);
+    }
     if (!it.a) problems.push(`${tag}: no answer`);
     if (new Set(it.choices.map(c => c.toLowerCase())).size !== it.choices.length) problems.push(`${tag}: repeated choice`);
     if (!it.q || it.q.length > 120) problems.push(`${tag}: word is ${it.q?.length || 0} chars (max 120)`);

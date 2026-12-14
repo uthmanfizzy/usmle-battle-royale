@@ -5,6 +5,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
     <meta name="theme-color" content="#090914" />
+    <script>
+      try {
+        if (location.pathname.replace(/\/$/, '') === '/dashboard' && localStorage.getItem('mr_theme') === 'forest') {
+          document.documentElement.dataset.theme = 'forest';
+          const image = document.createElement('link');
+          image.rel = 'preload';
+          image.as = 'image';
+          image.href = '/forest/scene.webp';
+          document.head.append(image);
+        }
+      } catch { /* Storage may be disabled. */ }
+    </script>
+    <style>html[data-theme="forest"] { background-color: #283427; }</style>
     <title>Medvale</title>
     <link rel="icon" type="image/webp" href="/assets/medvale-logo-64.webp" />
 
