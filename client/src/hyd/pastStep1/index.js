@@ -359,6 +359,12 @@ export const PAPERS = [
     source: 'Step 1 practice questions reconstructed from an abdominal CT key and handwritten notes (date unspecified), with illustrative details and selected comments',
     count: 114, load: () => import('./recallSet44.js').then(m => m.RECALL_SET_44),
   },
+  {
+    id: 's1-x45', step: 1, year: 0, month: null, order: 45,
+    title: 'Recall set 45',
+    source: 'Step 1 practice questions reconstructed from numbered recalls and a pharmacokinetics example (date unspecified), with illustrative details and selected comments',
+    count: 66, load: () => import('./recallSet45.js').then(m => m.RECALL_SET_45),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
