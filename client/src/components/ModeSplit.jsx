@@ -609,9 +609,9 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             <span className="ms-journey-art-icon">📋</span>
           </div>
           <div className="ms-journey-body">
-            <span className="ms-journey-name">NBME</span>
+            <span className="ms-journey-name">NBME/CMS</span>
             <span className="ms-journey-sub">
-              Step 2 CK self-assessments. Learn every question with explanations, or sit a block under real exam timing. NBME 8 is open.
+              Step 2 CK self-assessments and clinical subject forms. Learn with explanations or take a timed block.
             </span>
           </div>
         </button>

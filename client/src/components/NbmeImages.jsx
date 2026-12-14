@@ -63,7 +63,7 @@ function Setup({ onStart, onBack, mine, seen, top }) {
   return (
     <div className="nb-page nbi">
       <div className="nb-topline">
-        <button type="button" className="nb-back" onClick={onBack}>← NBME forms</button>
+        <button type="button" className="nb-back" onClick={onBack}>← NBME/CMS forms</button>
         {top}
       </div>
       <header className="nb-hero">

@@ -1,5 +1,5 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -34,7 +34,7 @@ export { NB_THEMES };
  * block; scores are remembered per block and mode.
  */
 
-const LETTERS = 'ABCDEFGHIJ';
+
 const RUN_KEY = 'mv_nbme_run';
 const SCORE_KEY = 'mv_nbme_scores';
 
@@ -425,7 +425,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
               <h3>Explanation</h3>
               <p>Choose an answer and press <b>Submit</b> to unlock the explanation here.</p>
               <ul className="nb-keys">
-                <li><kbd>A</kbd>–<kbd>F</kbd> choose an option</li>
+                <li><kbd>A</kbd>–<kbd>{LETTERS[q.options.length - 1]}</kbd> choose an option</li>
                 <li><kbd>Enter</kbd> submit, then next</li>
                 <li><kbd>←</kbd> <kbd>→</kbd> move between questions</li>
               </ul>
@@ -541,14 +541,14 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
     if (justAnswered && stats.streak >= 3 && answers[justAnswered] === qs.find(x => x.id === justAnswered)?.answer) sfx.sparkle();
   }, [justAnswered]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Keyboard: letters choose, Enter submits / moves on, arrows move, M marks.
+  // Keyboard: letters choose, Enter submits / moves on, arrows move, Shift+M marks.
   useEffect(() => {
     function onKey(e) {
       if (e.target.closest?.('input, textarea, [role="dialog"]') || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toUpperCase();
       const n = LETTERS.indexOf(k);
+      if (k === 'M' && !learn && (e.shiftKey || n >= q.options.length)) { toggleFlag(); return; }
       if (k.length === 1 && n >= 0 && n < q.options.length && !isLocked) { choose(n); sfx.select(); return; }
-      if (k === 'M' && !learn) { toggleFlag(); return; }
       if (e.key === 'Enter') {
         // Enter on a focused control clicks it natively; only the option
         // buttons are taken over (so Enter after a click still submits).
@@ -600,7 +600,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
             <span className="nb-clock is-up" title="Time spent">⏱ {fmtTime((now - startedAt) / 1000)}</span>
           )}
           {!learn && (
-            <button type="button" className={`nb-flag${flags[q.id] ? ' is-on' : ''}`} onClick={toggleFlag} aria-pressed={!!flags[q.id]} title="Mark for review (M)">
+            <button type="button" className={`nb-flag${flags[q.id] ? ' is-on' : ''}`} onClick={toggleFlag} aria-pressed={!!flags[q.id]} title="Mark for review (Shift+M)">
               <span aria-hidden="true">{flags[q.id] ? '🚩' : '⚑'}</span><span className="nb-flag-t">{flags[q.id] ? 'Marked' : 'Mark'}</span>
             </button>
           )}
@@ -649,7 +649,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       </footer>
       <div className="nb-foot-2">
         <button type="button" className="nb-link" onClick={onQuit}>Save &amp; exit</button>
-        <span className="nb-hint"><kbd>A</kbd>–<kbd>F</kbd> choose · <kbd>Enter</kbd> {learn ? 'submit / next' : 'next'}{!learn && <> · <kbd>M</kbd> mark</>}</span>
+        <span className="nb-hint"><kbd>A</kbd>–<kbd>{LETTERS[q.options.length - 1]}</kbd> choose · <kbd>Enter</kbd> {learn ? 'submit / next' : 'next'}{!learn && <> · <kbd>Shift+M</kbd> mark</>}</span>
         <button type="button" className="nb-link" onClick={() => { setConfirmEnd(true); sfx.pop(); }}>End &amp; review</button>
       </div>
 
@@ -980,7 +980,7 @@ export default function Nbme({ onExit }) {
           <header className="nb-hero">
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
-            <h1>NBME <span className="nb-grad">Practice Forms</span></h1>
+            <h1>NBME/CMS <span className="nb-grad">Practice Forms</span></h1>
             <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
           </header>
           <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
@@ -992,6 +992,18 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
           {forms.error && <p role="alert">{forms.error}</p>}
+          <h2>Neurology CMS Forms</h2>
+          {CMS_FORMS.map(f => (
+            <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
+              <span className="nb-analyze-icon" aria-hidden="true">🧠</span>
+              <span className="nb-analyze-t">
+                <b>{f.name}</b>
+                <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions · Learn or timed exam`}</small>
+              </span>
+              <span className="nb-analyze-go" aria-hidden="true">→</span>
+            </button>
+          ))}
+          <h2>NBME Forms</h2>
           <div className="nb-cards">
             {NBME_FORMS.map((f, i) => (
               f.load ? (
@@ -1124,13 +1136,13 @@ export default function Nbme({ onExit }) {
                   {isLearn ? (
                     <ul>
                       <li><span aria-hidden="true">✓</span>Answer and explanation right after each question.</li>
-                      <li><span aria-hidden="true">✓</span>Tap any option for why it is wrong, and when it would be right.</li>
+                      <li><span aria-hidden="true">✓</span>Tap any option to see why it fits or falls short.</li>
                       <li><span aria-hidden="true">✓</span>Tap highlighted clues in the vignette to see why they matter.</li>
                       <li><span aria-hidden="true">✓</span>Stacked or side-by-side layout. No time limit.</li>
                     </ul>
                   ) : (
                     <ul>
-                      <li><span aria-hidden="true">✓</span>60 minutes per 40 questions (90 s each): <strong>{fmtTime(block.questions.length * SECONDS_PER_QUESTION)}</strong> for this block.</li>
+                      <li><span aria-hidden="true">✓</span>90 seconds per question: <strong>{fmtTime(block.questions.length * SECONDS_PER_QUESTION)}</strong> for this block.</li>
                       <li><span aria-hidden="true">✓</span>Move freely and mark questions for review.</li>
                       <li><span aria-hidden="true">✓</span>No answers until you end the block.</li>
                       <li><span aria-hidden="true">✓</span>Ends automatically when time runs out.</li>
