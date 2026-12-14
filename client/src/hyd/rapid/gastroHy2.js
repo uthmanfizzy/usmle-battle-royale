@@ -206,7 +206,7 @@ export default {
     'Meckel diverticulum is a true diverticulum from a persistent vitelline (omphalomesenteric) duct.',
     'It may contain ectopic gastric mucosa that secretes acid and causes painless rectal bleeding.',
     'A technetium-99m pertechnetate scan lights up the gastric mucosa.',
-    'Rule of 2s: 2% of people, 2 feet from the ileocaecal valve, 2 inches long, presents by age 2.',
+    'The rule of twos describes a Meckel diverticulum as occurring in about 2% of people, often within 2 feet of the ileocecal valve and about 2 inches long.',
   ],
   gi109: [
     'In the upper thorax, the oesophagus lies behind the trachea and in front of the vertebral bodies.',

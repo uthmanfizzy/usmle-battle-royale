@@ -33,7 +33,7 @@ export default {
     hy: [
       'Isoniazid lowers active vitamin B6 (pyridoxal 5′-phosphate).',
       'B6 is the cofactor for ALA synthase, the first and rate-limiting step of heme synthesis.',
-      'Low heme leaves iron stuck in mitochondria: sideroblastic anemia with ring sideroblasts.',
+      'Impaired heme synthesis traps iron in mitochondria around the nucleus, producing ring sideroblasts.',
       'Give pyridoxine with isoniazid to prevent anemia and neuropathy.',
     ],
     n: {
@@ -124,7 +124,7 @@ export default {
     hy: [
       'Myeloma cells release RANKL and IL-6, activating osteoclasts.',
       'They also release DKK1, which blocks osteoblasts.',
-      'Result: purely lytic lesions, hypercalcemia and fractures.',
+      'Bone destruction causes lytic lesions and can lead to hypercalcemia and fractures.',
       'Bone scans miss these lesions; use skeletal survey, CT or MRI.',
     ],
     n: {
@@ -150,8 +150,8 @@ export default {
     hy: [
       'Target cells have excess membrane relative to volume (high surface area-to-volume ratio).',
       'The spleen normally trims excess membrane, so they increase after splenectomy.',
-      'Other causes: thalassemia, HbC disease, liver disease.',
-      'Spherocytes are the opposite: low surface area-to-volume ratio.',
+      'Target cells also occur in thalassemia, hemoglobin C disease and liver disease.',
+      'Spherocytes have a low surface area relative to their volume.',
     ],
     n: {
       'Aggregated iron deposits': ['Iron aggregates are Pappenheimer bodies.', 'Sideroblastic anemia or post-splenectomy siderocytes.'],
@@ -161,7 +161,7 @@ export default {
   },
   uwc_ho219: {
     hy: [
-      'HIT: platelet fall and new thrombosis 5-10 days after heparin.',
+      'A platelet count that falls as a new thrombosis develops 5 to 10 days after heparin exposure suggests heparin-induced thrombocytopenia.',
       'IgG against heparin-PF4 complexes activates platelets.',
       'Thrombosis (venous or arterial) is the main danger, not bleeding.',
       'Stop all heparin; in pregnancy fondaparinux is often used.',
@@ -278,7 +278,7 @@ export default {
   },
   uwc_ho233: {
     hy: [
-      'Most aplastic anemia is immune mediated: T cells attack stem cells.',
+      'Most acquired aplastic anemia results from T cells attacking hematopoietic stem cells.',
       'Pancytopenia with no organomegaly and normal-looking cells.',
       'Marrow is hypocellular and fatty.',
       'Treat with ATG and cyclosporine or a stem cell transplant.',
@@ -293,7 +293,7 @@ export default {
     hy: [
       'Inflammation (IL-6) raises hepcidin.',
       'Hepcidin degrades ferroportin, trapping iron in macrophages.',
-      'Labs: low iron, low TIBC, normal or high ferritin.',
+      'Serum iron and total iron-binding capacity fall, while ferritin remains normal or rises.',
       'Treat the underlying disease.',
     ],
     n: {
@@ -343,7 +343,7 @@ export default {
   },
   uwc_ho239: {
     hy: [
-      'Sickle cell anemia: valine replaces glutamic acid at position 6 of beta globin.',
+      'In sickle cell anemia, valine replaces glutamic acid at position 6 of the beta-globin chain.',
       'Hydrophobic valine lets deoxygenated HbS polymerize.',
       'Sickled cells hemolyse and block small vessels, causing pain crises.',
       'Splenic infarction leads to functional asplenia and infections.',
@@ -356,7 +356,7 @@ export default {
   },
   uwc_ho240: {
     hy: [
-      'Pure red cell aplasia: severe anemia, very low reticulocytes, absent red cell precursors.',
+      'Pure red cell aplasia causes severe anemia because the marrow lacks erythroid precursors and releases very few reticulocytes.',
       'White cells and platelets are normal.',
       'Thymoma is the classic associated tumor; parvovirus B19 is another cause.',
       'Thymoma is also linked to myasthenia gravis; thymectomy may help.',
@@ -369,10 +369,10 @@ export default {
   },
   uwc_ho241: {
     hy: [
-      'Gaucher disease: autosomal recessive beta-glucocerebrosidase deficiency.',
+      'Gaucher disease results from an autosomal recessive deficiency of beta-glucocerebrosidase.',
       'Glucocerebroside builds up in macrophages with crinkled tissue-paper cytoplasm.',
       'Massive hepatosplenomegaly, pancytopenia, bone pain and Erlenmeyer flask femurs.',
-      'Most common in Ashkenazi Jewish people; treat with enzyme replacement (imiglucerase).',
+      'Type 1 Gaucher disease is more common in people of Ashkenazi Jewish ancestry and can respond to enzyme replacement therapy.',
     ],
     n: {
       'Acute lymphoblastic leukemia': ['ALL fills the marrow with blasts, not lipid-laden macrophages.', 'Child with TdT+ blasts and bone pain.'],
@@ -382,8 +382,8 @@ export default {
   },
   uwc_ho242: {
     hy: [
-      'G6PD deficiency: oxidant drugs cause hemolysis 2-4 days after exposure.',
-      'Triggers: dapsone, primaquine, sulfonamides, nitrofurantoin, fava beans, infection.',
+      'In G6PD deficiency, oxidant drugs can trigger hemolysis within a few days of exposure.',
+      'Common triggers include infections, fava beans and oxidant medications such as dapsone and primaquine.',
       'Heinz bodies are pitted by the spleen, leaving bite cells.',
       'X-linked recessive; check G6PD after the episode, when older cells have recovered.',
     ],
@@ -408,7 +408,7 @@ export default {
   },
   uwc_ho244: {
     hy: [
-      'Anemia of chronic disease: inflammation raises hepcidin.',
+      'Chronic inflammation raises hepcidin and limits the iron available to developing red cells.',
       'Hepcidin degrades ferroportin, trapping iron in macrophages.',
       'Serum iron is low but marrow (macrophage) iron is high.',
       'TIBC is low and ferritin normal or high.',
@@ -434,7 +434,7 @@ export default {
   },
   uwc_ho246: {
     hy: [
-      'Tumor lysis: high potassium, uric acid, phosphate and LDH.',
+      'Rapid cell breakdown in tumor lysis syndrome raises potassium, phosphate, uric acid and LDH levels.',
       'Calcium falls as it binds the excess phosphate.',
       'Risk is highest with large, fast-growing tumors (ALL, Burkitt).',
       'Prevent with IV fluids and allopurinol or rasburicase.',
@@ -460,7 +460,7 @@ export default {
   },
   uwc_ho248: {
     hy: [
-      'Megaloblastic anemia: impaired DNA synthesis with normal RNA synthesis.',
+      'In megaloblastic anemia, impaired DNA synthesis delays nuclear maturation while RNA synthesis continues.',
       'Long-term PPIs lower acid and B12 release from food.',
       'Oval macrocytes and hypersegmented neutrophils.',
       'Severe cases cause pancytopenia.',
@@ -501,7 +501,7 @@ export default {
     hy: [
       'NK1 antagonists (aprepitant) block substance P.',
       'They prevent acute and especially delayed chemotherapy nausea.',
-      'Used with 5-HT3 blockers and dexamethasone.',
+      'Antiemetic regimens often combine this drug with a 5-HT3 antagonist and dexamethasone.',
       'Cisplatin is highly emetogenic.',
     ],
     n: {
@@ -655,7 +655,7 @@ export default {
   },
   uwc_ho263: {
     hy: [
-      'vWD: platelet count and PT are normal.',
+      'Platelet counts and prothrombin time are usually normal in von Willebrand disease.',
       'Low vWF lowers factor VIII, so aPTT may be prolonged.',
       'Bleeding time is prolonged.',
       'Ristocetin cofactor activity is low.',
@@ -681,7 +681,7 @@ export default {
   },
   uwc_ho265: {
     hy: [
-      'Plummer-Vinson syndrome: iron deficiency, esophageal webs and atrophic glossitis.',
+      'Plummer-Vinson syndrome combines iron deficiency anemia, upper esophageal webs and difficulty swallowing.',
       'Spoon nails (koilonychia) are common.',
       'Iron treats the anemia and often improves swallowing.',
       'It raises the risk of esophageal squamous cell carcinoma.',
@@ -697,7 +697,7 @@ export default {
       'Lupus can cause warm autoimmune hemolytic anemia.',
       'IgG coats red cells.',
       'Splenic macrophages remove them (extravascular hemolysis).',
-      'Coombs positive; treat with steroids.',
+      'A positive direct Coombs test supports the diagnosis, and glucocorticoids are the usual initial treatment.',
     ],
     n: {
       'Bone marrow suppression': ['Marrow suppression gives low reticulocytes.', 'Aplastic anemia or chemotherapy.'],
@@ -710,7 +710,7 @@ export default {
       'Bevacizumab binds VEGF-A.',
       'It blocks new vessel formation.',
       'Wound healing needs angiogenesis, so wounds reopen.',
-      'Other risks: hypertension, proteinuria, bleeding and GI perforation.',
+      'Bevacizumab can cause hypertension, proteinuria, bleeding and gastrointestinal perforation.',
     ],
     n: {
       'Arteriole wall thickening': ['That is hyaline arteriolosclerosis.', 'Long-standing hypertension or diabetes.'],
@@ -723,7 +723,7 @@ export default {
       'Delayed hemolytic reactions occur 3-14 days after transfusion.',
       'Past pregnancy or transfusion sensitized her to a minor antigen (Kidd, Rh, Duffy).',
       'Antibody levels rise (anamnestic response) and cause extravascular hemolysis.',
-      'Direct Coombs becomes positive; screen future units.',
+      'The direct Coombs test becomes positive, and future transfusions require compatible units lacking the implicated antigen.',
     ],
     n: {
       'Donor antibodies to her ABO antigen': ['Donor plasma antibodies cause mild immediate hemolysis.', 'Transfusing O platelets with high anti-A to a type A patient.'],

@@ -25,6 +25,7 @@ export const MW_RAPID_CONFIG = {
   itemsFor: rapidItems,
   defaultSystem: 'immuno',
   mode: 'mw_rapid',
+  studyCards: true,
   activityLabel: 'Medworld Rapid',
   statsKey: 'mv_mwr_stats_v1',
   prefsKey: 'mv_mwr_prefs_v1',
@@ -32,7 +33,7 @@ export const MW_RAPID_CONFIG = {
   eyebrow: 'Medworld · Rapid fire',
   title: 'Medworld',
   badge: '⚡',
-  tagline: 'One concept per question. Read, answer, take the point, move on.',
+  tagline: 'One concept per question. See why the answer fits and what to remember.',
   migration: 'mw-rapid-ratings-migration.sql',
   rootClass: '',
 };

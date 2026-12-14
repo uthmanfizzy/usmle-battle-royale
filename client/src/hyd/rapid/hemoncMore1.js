@@ -179,7 +179,7 @@ export default {
       'B-ALL is the most common childhood cancer, peaking at ages 2-5.',
       'TdT marks lymphoblasts; CD10 and CD19 mark B lineage; MPO is negative.',
       'Marrow crowding causes anemia, bleeding and infections; infiltration causes bone pain, nodes and hepatosplenomegaly.',
-      'Good prognosis: t(12;21) and hyperdiploidy; poor prognosis: t(9;22) Philadelphia chromosome.',
+      'In childhood B-ALL, hyperdiploidy and t(12;21) generally predict favorable outcomes, while t(9;22) identifies disease that benefits from targeted kinase inhibition.',
     ],
     n: {
       'T-lymphoblastic leukemia': ['T-ALL blasts are CD3+ and CD19 negative.', 'Adolescent boy with a mediastinal (thymic) mass and CD3+ TdT+ blasts.'],
@@ -358,7 +358,7 @@ export default {
   },
   uwc_ho029: {
     hy: [
-      'Multiple myeloma: CRAB features (hyperCalcemia, Renal failure, Anemia, Bone lesions).',
+      'The CRAB features of multiple myeloma are hypercalcemia, renal impairment, anemia and bone lesions.',
       'One plasma cell clone makes one immunoglobulin, giving a sharp M spike on SPEP.',
       'Diagnosis requires 10% or more clonal plasma cells in the marrow plus end-organ damage.',
       'Back pain from lytic lesions and pathologic fractures is common.',
@@ -449,7 +449,7 @@ export default {
   },
   uwc_ho036: {
     hy: [
-      'Hairy cell leukemia: middle-aged man, pancytopenia, massive splenomegaly and no lymphadenopathy.',
+      'Hairy cell leukemia classically presents in a middle-aged man with pancytopenia and marked splenomegaly but little lymph node enlargement.',
       'Marrow fibrosis causes a dry tap.',
       'Cells have hair-like projections and are TRAP positive, CD11c+, CD103+ and BRAF V600E mutant.',
       'Treat with purine analogs such as cladribine.',
@@ -530,7 +530,7 @@ export default {
       'TdT+ CD3+ blasts that are CD19 negative and MPO negative are T-lymphoblasts.',
       'T-ALL classically presents in adolescent males with a thymic (mediastinal) mass.',
       'The mass may cause superior vena cava syndrome or airway compression.',
-      'Mediastinal masses in this age group: T-ALL/lymphoblastic lymphoma, Hodgkin, germ cell tumors.',
+      'Other causes of an anterior mediastinal mass in young patients include Hodgkin lymphoma, T-lymphoblastic disease and germ cell tumors.',
     ],
     n: {
       'B-lymphoblastic leukemia': ['B-ALL is CD19 positive and CD3 negative.', 'Young child with CD10+ CD19+ TdT+ blasts.'],
@@ -659,7 +659,7 @@ export default {
     hy: [
       'Neutropenic fever is a temperature of 38.3 C once, or 38.0 C sustained, with an ANC below 500.',
       'Empiric therapy depends on the neutrophil count and risk features.',
-      'High-risk neutropenic fever: IV antipseudomonal beta-lactam (cefepime, piperacillin-tazobactam, meropenem).',
+      'High-risk febrile neutropenia requires prompt intravenous antibiotics with antipseudomonal coverage, such as cefepime.',
       'Add vancomycin only for specific indications such as catheter infection, MRSA or instability.',
     ],
     n: {
@@ -685,7 +685,7 @@ export default {
     hy: [
       'Carbamazepine can cause aplastic anemia and agranulocytosis.',
       'Drug-induced marrow failure gives pancytopenia with normal-looking cells.',
-      'Other culprits: chloramphenicol, sulfonamides, NSAIDs, antithyroid drugs and benzene.',
+      'Other potential triggers include chloramphenicol, sulfonamides, NSAIDs, antithyroid drugs and benzene.',
       'Stop the drug; severe aplastic anemia needs immunosuppression or a stem cell transplant.',
     ],
     n: {
@@ -737,7 +737,7 @@ export default {
     hy: [
       'Migratory superficial thrombophlebitis is Trousseau syndrome.',
       'It is a paraneoplastic hypercoagulable state from mucin-producing adenocarcinomas.',
-      'Pancreatic cancer is the classic cause; also stomach and lung.',
+      'Pancreatic cancer is a classic cause, but gastric and lung cancers can also produce this finding.',
       'Unexplained recurrent clots should prompt a search for occult cancer.',
     ],
     n: {
@@ -748,7 +748,7 @@ export default {
   },
   uwc_ho061: {
     hy: [
-      'Hemolytic disease of the fetus and newborn: maternal IgG crosses the placenta and coats fetal red cells.',
+      'Hemolytic disease of the fetus and newborn develops when maternal IgG crosses the placenta and coats fetal red cells.',
       'A positive direct Coombs test shows antibody on the infant’s cells.',
       'Severe anemia causes high-output failure and hydrops fetalis.',
       'Rh disease is prevented by anti-D immunoglobulin at 28 weeks and after delivery.',
@@ -829,7 +829,7 @@ export default {
       'Hereditary spherocytosis comes from defects in spectrin, ankyrin, band 3 or protein 4.2.',
       'Cells lose membrane, become spheres and are trapped in the spleen.',
       'Infections (eg parvovirus or viral illness) can trigger hemolytic or aplastic crises.',
-      'Labs: high MCHC, positive osmotic fragility or EMA binding test; treat severe disease with splenectomy.',
+      'An elevated MCHC, increased osmotic fragility and reduced EMA binding support the diagnosis.',
     ],
     n: {
       'G6PD deficiency': ['G6PD gives bite cells and Heinz bodies, not spherocytes after recovery.', 'Hemolysis after oxidant drugs or fava beans in a male.'],

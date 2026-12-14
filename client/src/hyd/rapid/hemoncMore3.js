@@ -57,8 +57,8 @@ export default {
   },
   uwc_ho144: {
     hy: [
-      'Aplastic anemia: pancytopenia with a hypocellular, fat-filled marrow.',
-      'Causes: viruses (hepatitis, parvovirus, EBV), drugs, toxins, immune attack.',
+      'Aplastic anemia causes pancytopenia because fat replaces much of the normal blood-forming marrow.',
+      'Immune injury, drugs, toxins and some viral infections can damage marrow stem cells.',
       'Cells look normal; no splenomegaly.',
       'Treat with immunosuppression (ATG, cyclosporine) or stem cell transplant.',
     ],
@@ -70,7 +70,7 @@ export default {
   },
   uwc_ho145: {
     hy: [
-      'Pure red cell aplasia: isolated anemia with very low reticulocytes.',
+      'Pure red cell aplasia causes isolated anemia with a markedly reduced reticulocyte count.',
       'Thymoma (anterior mediastinal mass) is a classic cause.',
       'It is immune mediated, with T cells or antibodies attacking erythroid precursors.',
       'Thymoma is also linked to myasthenia gravis and hypogammaglobulinemia.',
@@ -109,7 +109,7 @@ export default {
   },
   uwc_ho150: {
     hy: [
-      'Aplastic anemia: pancytopenia and a fat-filled marrow.',
+      'Pancytopenia with hypocellular marrow largely replaced by fat suggests aplastic anemia.',
       'Causes include idiopathic immune attack, drugs, viruses and inherited syndromes (Fanconi).',
       'Children with aplastic anemia should be checked for Fanconi anemia.',
       'Stem cell transplant can cure young patients.',
@@ -135,9 +135,9 @@ export default {
   },
   uwc_ho152: {
     hy: [
-      'Iron deficiency labs: low ferritin, high transferrin (TIBC), low saturation, low MCV.',
+      'Iron deficiency typically lowers ferritin and transferrin saturation while raising total iron-binding capacity.',
       'Ferritin is the first value to fall.',
-      'Risk factors: menstruation, growth and vegetarian diet.',
+      'Menstrual blood loss, rapid growth and inadequate dietary iron increase the risk of deficiency.',
       'Non-heme iron is absorbed less well; vitamin C helps absorption.',
     ],
     n: {
@@ -200,7 +200,7 @@ export default {
   },
   uwc_ho157: {
     hy: [
-      'HUS: microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury.',
+      'Hemolytic uremic syndrome combines microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury.',
       'Hemolysis raises LDH and indirect (unconjugated) bilirubin and lowers haptoglobin.',
       'Clotting factors are not consumed, so PT, PTT and fibrinogen are normal.',
       'Normal clotting tests separate HUS and TTP from DIC.',
@@ -265,10 +265,10 @@ export default {
   },
   uwc_ho163: {
     hy: [
-      'Lead poisoning: colicky abdominal pain, constipation, neuropathy, cognitive change and anemia.',
+      'Lead poisoning can cause abdominal colic, constipation, neuropathy, cognitive changes and anemia.',
       'Lead blocks pyrimidine 5′-nucleotidase, so ribosomes clump as coarse basophilic stippling.',
       'It also blocks ALA dehydratase and ferrochelatase, giving a microcytic, sideroblastic anemia.',
-      'Exposure: old paint, renovation, batteries, smelting; treat with succimer, EDTA or dimercaprol.',
+      'Ask about exposure to old paint, renovation dust, battery manufacturing and metal smelting.',
     ],
     n: {
       'Acute intermittent porphyria': ['AIP causes pain but no anemia or basophilic stippling.', 'Young woman with pain, neuropsychiatric signs and dark urine after fasting or a CYP inducer.'],
@@ -278,7 +278,7 @@ export default {
   },
   uwc_ho165: {
     hy: [
-      'Beta thalassemia trait: mild microcytic anemia, high red cell count and raised HbA2.',
+      'Beta thalassemia trait typically causes mild microcytic anemia with a relatively high red cell count and elevated HbA2.',
       'Most beta-globin mutations are point mutations, many affecting mRNA splicing.',
       'Alpha thalassemia, by contrast, is mostly caused by whole gene deletions.',
       'Iron studies are normal, which separates it from iron deficiency.',
@@ -369,7 +369,7 @@ export default {
   },
   uwc_ho172: {
     hy: [
-      'von Willebrand disease: mucosal bleeding with a long bleeding time.',
+      'Impaired platelet adhesion in von Willebrand disease leads to mucosal bleeding and prolonged bleeding after minor injuries.',
       'vWF carries factor VIII, so low vWF lowers VIII and can prolong the PTT.',
       'PT and thrombin time are normal.',
       'Ristocetin cofactor activity is low; treat with desmopressin or vWF concentrate.',
@@ -385,7 +385,7 @@ export default {
       'Hemophilia A (VIII) and B (IX) are X-linked recessive; mothers carry it.',
       'Only the PTT is prolonged.',
       'Platelet count, PT and bleeding time are normal.',
-      'Expect deep bleeding: joints, muscles and delayed bleeding after procedures.',
+      'Bleeding often involves joints and muscles and can begin hours after a procedure.',
     ],
     n: {
       'Haptoglobin level': ['Haptoglobin measures hemolysis, not clotting.', 'Suspected hemolytic anemia.'],
@@ -395,7 +395,7 @@ export default {
   },
   uwc_ho174: {
     hy: [
-      'Immune thrombocytopenia: isolated low platelets with normal other counts and clotting tests.',
+      'Immune thrombocytopenia typically lowers the platelet count while leaving other blood cell counts and coagulation tests normal.',
       'IgG against GP IIb/IIIa marks platelets for removal by splenic macrophages.',
       'The marrow has plenty of megakaryocytes; the spleen is not enlarged.',
       'Treat with steroids or IVIG; rituximab, TPO agonists or splenectomy if refractory.',
@@ -424,7 +424,7 @@ export default {
       'Topoisomerase II cuts both DNA strands to untangle supercoils, then reseals them.',
       'Etoposide traps the enzyme on DNA, leaving double-strand breaks.',
       'It is used in testicular cancer and small cell lung cancer.',
-      'Late risk: secondary AML with 11q23 (MLL) rearrangement.',
+      'A late complication is secondary acute myeloid leukemia with a KMT2A rearrangement at 11q23.',
     ],
     n: {
       'Thymidylate synthase': ['That is the 5-FU target.', 'Colorectal cancer treated with 5-FU (FOLFOX).'],
@@ -590,7 +590,7 @@ export default {
   },
   uwc_ho194: {
     hy: [
-      'Polycythemia vera: JAK2 V617F in about 95%.',
+      'About 95% of people with polycythemia vera carry the JAK2 V617F mutation.',
       'Precursors grow without erythropoietin, so EPO is low.',
       'All three lines rise; aquagenic pruritus and plethora are classic.',
       'Treat with phlebotomy, low-dose aspirin and hydroxyurea.',
@@ -603,7 +603,7 @@ export default {
   },
   uwc_ho195: {
     hy: [
-      'TTP: autoantibodies against ADAMTS13, the vWF-cleaving protease.',
+      'In acquired immune TTP, autoantibodies inhibit ADAMTS13, the enzyme that cleaves large von Willebrand factor multimers.',
       'Ultra-large vWF multimers build platelet microthrombi.',
       'MAHA with schistocytes and low platelets; PT and PTT normal.',
       'Emergency plasma exchange; add steroids, rituximab or caplacizumab.',
@@ -619,7 +619,7 @@ export default {
       'Rasburicase is recombinant urate oxidase.',
       'It converts uric acid into allantoin, which is very soluble and excreted easily.',
       'It lowers existing uric acid quickly, unlike allopurinol.',
-      'Avoid in G6PD deficiency: it produces hydrogen peroxide and can cause hemolysis.',
+      'Rasburicase generates hydrogen peroxide and can cause severe hemolysis in patients with G6PD deficiency.',
     ],
     n: {
       'Binds phosphate': ['Phosphate binders treat hyperphosphatemia, not uric acid.', 'Sevelamer or calcium acetate in CKD or TLS with high phosphate.'],
@@ -645,7 +645,7 @@ export default {
       'HER2 is a transmembrane receptor tyrosine kinase of the EGFR family.',
       'Trastuzumab binds its extracellular domain and blocks signaling.',
       'It also triggers antibody-dependent cell killing by NK cells.',
-      'Main toxicity: reversible cardiomyopathy; monitor ejection fraction.',
+      'Cardiac dysfunction can be reversible, so monitoring left ventricular ejection fraction helps detect toxicity.',
     ],
     n: {
       'Estrogen receptor': ['ER is a nuclear receptor targeted by tamoxifen.', 'ER-positive breast cancer on tamoxifen.'],

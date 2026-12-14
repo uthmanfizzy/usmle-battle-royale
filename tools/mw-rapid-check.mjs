@@ -27,6 +27,10 @@ for (const sys of RAPID_SYSTEMS) {
     if (it.choices.length !== 4) problems.push(`${tag}: ${it.choices.length - 1} distractors, need 3`);
     if (new Set(it.choices.map(c => String(c).toLowerCase())).size !== it.choices.length) problems.push(`${tag}: repeated choice`);
     if (!it.q || it.q.length > 120) problems.push(`${tag}: stem is ${it.q?.length || 0} chars (max 120)`);
+    if (it.hy.length < 3 || it.hy.some(line => !/[.!?]$/.test(line.trim()))) {
+      problems.push(`${tag}: expected a sentence explaining the answer and at least two high-yield points`);
+    }
+    if (new Set(it.hy).size !== it.hy.length) problems.push(`${tag}: repeated teaching point`);
     if (!it.k) problems.push(`${tag}: no takeaway`);
     const longest = Math.max(...it.choices.slice(1).map(c => String(c).length));
     if (it.a && it.a.length > longest * 1.6 + 6) problems.push(`${tag}: answer much longer than the distractors (${it.a.length} vs ${longest})`);
