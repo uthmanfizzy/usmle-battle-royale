@@ -344,3 +344,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
 #rankRows tr.mine { color:#fff3a8 }
 .pf-item { padding:.8em; border-bottom:1px solid #ede4b22b }
 .pf-item small { display:block; margin-top:4px; color:#efe8bc }
+
+#youtubeAdd { margin-block: 8px; font-size: 13px; }
+#youtubeAdd summary { cursor: pointer; color: var(--gold); padding-block: 5px; }
+#youtubeForm { display: grid; gap: 6px; grid-template-columns: minmax(0,1fr); }
+#youtubeForm input { font: inherit; padding: 8px; color: var(--silk); border: 1px solid #fff3a866; background: #242e23; border-radius: 8px; }
+#youtubeForm input::placeholder { color: #d9ddcb; }
+#videoPanel { position: absolute; right: 12px; top: 12px; z-index: 4; width: min(360px,calc(100vw - 24px)); background: #242e23; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 28px #0006; }
+#videoPanel > div:first-child { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; }
+#videoPanel a { color: var(--silk); font-size: 13px; }
+#videoClose { color: var(--silk); background: transparent; border: 0; font-size: 24px; cursor: pointer; }
+#videoMount { aspect-ratio: 16/9; min-height: 200px; display: grid; place-items: center; text-align: center; }
+#videoMount iframe { width: 100%; height: 100%; border: 0; }

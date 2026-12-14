@@ -105,7 +105,7 @@ const UsernameSetupPage = lazy(() => import('./components/UsernameSetupPage'));
 
 function PageSpinner() {
   return (
-    <div className="screen entry-screen">
+    <div className="screen entry-screen forest-pending">
       <div className="spinner" style={{ width: 52, height: 52 }} />
     </div>
   );

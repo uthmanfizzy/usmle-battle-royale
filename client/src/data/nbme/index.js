@@ -31,6 +31,13 @@ export const CMS_FORMS = [
     count: 50,
     load: () => import('./neuro5').then(m => m.default),
   },
+  {
+    id: 'cms-neuro-6',
+    name: 'Neurology CMS Form 6',
+    blurb: 'Clinical Neurology • 50 questions in one block. Original scoring with clinical updates in the explanations, including the historical answer to question 41.',
+    count: 50,
+    load: () => import('./neuro6').then(m => m.default),
+  },
 ];
 
 export const CMS_CONCISE_FORMS = [
