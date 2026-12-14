@@ -44,9 +44,9 @@ export default {
   },
   uwc_ho073: {
     hy: [
-      'Hereditary spherocytosis: Coombs-negative hemolysis with spherocytes and high osmotic fragility.',
+      'Hereditary spherocytosis causes Coombs-negative hemolysis with spherical red cells that rupture easily in hypotonic fluid.',
       'Chronic hemolysis raises bilirubin excretion, causing pigmented (calcium bilirubinate) gallstones.',
-      'Other risks: splenomegaly and aplastic crisis with parvovirus B19.',
+      'The spleen may enlarge, and parvovirus B19 infection can precipitate an aplastic crisis.',
       'Splenectomy reduces hemolysis but raises encapsulated organism risk.',
     ],
     n: {
@@ -72,7 +72,7 @@ export default {
     hy: [
       'G6PD deficiency is X-linked recessive and common in African, Mediterranean and Asian men.',
       'Without NADPH, glutathione cannot be regenerated, so oxidants damage hemoglobin.',
-      'Triggers: primaquine, dapsone, sulfonamides, nitrofurantoin, fava beans, infection.',
+      'Infections, fava beans and oxidant drugs such as primaquine or dapsone can trigger hemolysis.',
       'Heinz bodies are removed by splenic macrophages, leaving bite cells.',
     ],
     n: {
@@ -86,7 +86,7 @@ export default {
       'More HbA than HbS means sickle cell trait (HbAS).',
       'Trait carriers have normal counts and life span.',
       'Trait protects against severe falciparum malaria.',
-      'Trait risks: hematuria (renal papillary necrosis), renal medullary carcinoma, exertional rhabdomyolysis.',
+      'Sickle cell trait predisposes to renal papillary necrosis and rarely to renal medullary carcinoma or exertional rhabdomyolysis.',
     ],
     n: {
       'Frequent painful crises': ['Pain crises belong to sickle cell disease, not trait.', 'HbSS: newborn screen with HbF and HbS but no HbA.'],
@@ -239,7 +239,7 @@ export default {
   },
   uwc_ho088: {
     hy: [
-      'HIT: antibodies against heparin-PF4 complexes activate platelets 5-10 days after heparin.',
+      'In immune heparin-induced thrombocytopenia, antibodies against heparin–PF4 complexes activate platelets, typically 5 to 10 days after exposure.',
       'It causes thrombocytopenia with arterial and venous clots.',
       'Stop all heparin, including LMWH.',
       'Give a direct thrombin inhibitor (argatroban) or fondaparinux.',
@@ -268,7 +268,7 @@ export default {
       'Protamine sulfate is positively charged and binds negatively charged heparin.',
       'It reverses unfractionated heparin almost immediately.',
       'It only partly reverses LMWH.',
-      'Risks: hypotension and anaphylaxis, especially in fish allergy or prior protamine insulin.',
+      'Protamine can cause hypotension and severe hypersensitivity reactions, particularly after prior sensitization.',
     ],
     n: {
       'Vitamin K': ['Vitamin K reverses warfarin, not heparin.', 'Warfarin overdose with a high INR.'],
@@ -307,7 +307,7 @@ export default {
       'Lead poisoning comes from old paint, renovation, batteries and some imported remedies.',
       'Lead inhibits ALA dehydratase and ferrochelatase, causing microcytic sideroblastic anemia.',
       'It inhibits pyrimidine 5′-nucleotidase, so ribosomes clump as basophilic stippling.',
-      'Other signs: abdominal pain, constipation, neuropathy (wrist drop), cognitive change and gum lead lines.',
+      'Lead exposure can also cause abdominal pain, constipation, wrist drop, cognitive changes and dark lines along the gums.',
     ],
     n: {
       'Ring sideroblasts': ['Ring sideroblasts are seen in the marrow, not on the peripheral smear.', 'Marrow aspirate in sideroblastic anemia.'],
@@ -411,7 +411,7 @@ export default {
       'Placental abruption releases decidual tissue factor into maternal blood.',
       'Tissue factor triggers the extrinsic pathway and DIC.',
       'DIC consumes platelets, factors and fibrinogen, causing oozing.',
-      'Labs: low platelets and fibrinogen, high PT/PTT and D-dimer.',
+      'Platelets and fibrinogen fall as clotting factors are consumed, while PT, aPTT and D-dimer typically rise.',
     ],
     n: {
       'Amniotic fluid embolism': ['AFE causes sudden respiratory failure and collapse at delivery.', 'Sudden hypoxia, hypotension and DIC during labor or right after.'],
@@ -488,7 +488,7 @@ export default {
     hy: [
       'HUS follows Shiga toxin E. coli (O157:H7) diarrhea in children.',
       'Toxin injures endothelium, forming platelet microthrombi.',
-      'Triad: microangiopathic hemolytic anemia, thrombocytopenia, acute kidney injury.',
+      'The classic triad combines microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury.',
       'Avoid antibiotics in STEC diarrhea; support with fluids and dialysis.',
     ],
     n: {
@@ -501,7 +501,7 @@ export default {
     hy: [
       'Meningococcemia commonly causes DIC and purpura fulminans.',
       'Fibrin strands in small vessels shear red cells into schistocytes.',
-      'DIC labs: low platelets, low fibrinogen, high PT/PTT and D-dimer.',
+      'Rapidly evolving DIC typically lowers platelets and fibrinogen, prolongs PT and aPTT and increases D-dimer.',
       'Waterhouse-Friderichsen syndrome is adrenal hemorrhage in meningococcemia.',
     ],
     n: {
@@ -514,7 +514,7 @@ export default {
     hy: [
       'Mechanical valves cause shear hemolysis with schistocytes (helmet cells).',
       'Platelets are normal, which separates it from TTP, HUS and DIC.',
-      'Labs: high LDH, low haptoglobin, high reticulocytes.',
+      'Hemolysis typically raises LDH and reticulocyte counts while lowering haptoglobin.',
       'Chronic hemoglobinuria can cause iron deficiency.',
     ],
     n: {
@@ -527,7 +527,7 @@ export default {
     hy: [
       'Porphyria cutanea tarda is the commonest porphyria.',
       'It is caused by uroporphyrinogen decarboxylase deficiency.',
-      'Triggers: alcohol, hepatitis C, estrogen, iron overload.',
+      'Alcohol use, hepatitis C, estrogen exposure and iron overload can precipitate symptoms.',
       'Treat with phlebotomy or low-dose hydroxychloroquine; avoid sun.',
     ],
     n: {
@@ -552,8 +552,8 @@ export default {
   uwc_ho114: {
     hy: [
       'Acute intermittent porphyria is PBG deaminase deficiency, autosomal dominant.',
-      'Attacks: abdominal pain, neuropathy, psychiatric symptoms and dark urine.',
-      'Triggers induce ALA synthase: fasting, alcohol, CYP inducers, progesterone.',
+      'Attacks can cause abdominal pain, neuropathy, psychiatric symptoms and dark urine.',
+      'Fasting, alcohol, progesterone and drugs that induce cytochrome P450 can trigger attacks by increasing hepatic ALA synthase activity.',
       'Hemin and glucose suppress ALA synthase.',
     ],
     n: {
@@ -591,9 +591,9 @@ export default {
   uwc_ho117: {
     hy: [
       'Left shift means higher oxygen affinity and lower P50.',
-      'Causes: low temperature, low CO2, high pH, low 2,3-BPG, HbF, CO, methemoglobin.',
-      'Right shift causes: high temperature, acidosis, high CO2, high 2,3-BPG, exercise, altitude.',
-      'Mnemonic: CADET face right (CO2, acid, 2,3-DPG, exercise, temperature).',
+      'Cooling, low carbon dioxide, alkalosis and reduced 2,3-BPG increase hemoglobin affinity for oxygen.',
+      'Exercise promotes oxygen release because rising temperature, acidity and carbon dioxide shift the curve to the right.',
+      'The mnemonic CADET lists factors that shift the curve right when they increase, including carbon dioxide, acid, 2,3-DPG, exercise and temperature.',
     ],
     n: {
       'Chronic altitude adaptation': ['Altitude raises 2,3-BPG, shifting the curve right.', 'Right shift that eases oxygen release.'],
@@ -605,7 +605,7 @@ export default {
     hy: [
       'Cooperative binding between four subunits gives hemoglobin a sigmoid curve.',
       'A single subunit has one heme and cannot cooperate.',
-      'Single chains behave like myoglobin: hyperbolic curve, high affinity.',
+      'Isolated chains bind oxygen with high affinity and produce a hyperbolic curve like that of myoglobin.',
       'Beta4 tetramers (HbH) also lack cooperativity and have high affinity.',
     ],
     n: {
@@ -669,8 +669,8 @@ export default {
   uwc_ho128: {
     hy: [
       'A missense mutation changes one amino acid.',
-      'HbC: glutamate to lysine at beta-6.',
-      'HbS: glutamate to valine at beta-6.',
+      'In hemoglobin C, lysine replaces glutamate at position 6 of the beta chain.',
+      'In hemoglobin S, valine replaces glutamate at the same position.',
       'On electrophoresis HbC moves slowest toward the anode.',
     ],
     n: {
@@ -694,7 +694,7 @@ export default {
   },
   uwc_ho130: {
     hy: [
-      'CO poisoning: high COHb with normal PaO2.',
+      'Carbon monoxide poisoning increases carboxyhemoglobin even when the partial pressure of dissolved arterial oxygen remains normal.',
       'Pulse oximetry falsely reads normal.',
       'Methemoglobin is unaffected.',
       'Give 100% oxygen; hyperbaric for severe cases.',
@@ -707,10 +707,10 @@ export default {
   },
   uwc_ho133: {
     hy: [
-      'Relative erythrocytosis: plasma volume falls, red cell mass normal.',
-      'Causes: dehydration, diuretics, burns, vomiting.',
+      'Relative erythrocytosis occurs when plasma volume falls while total red cell mass stays the same.',
+      'Dehydration, diuretic use, burns and vomiting can all reduce plasma volume.',
       'Absolute erythrocytosis has a high red cell mass.',
-      'Absolute causes: polycythemia vera, hypoxia, EPO-secreting tumors.',
+      'Polycythemia vera, chronic hypoxia and erythropoietin-secreting tumors can increase red cell mass.',
     ],
     n: {
       'Polycythemia vera': ['PV raises red cell mass.', 'JAK2-positive patient with high red cell mass and low EPO.'],

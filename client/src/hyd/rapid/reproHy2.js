@@ -10,7 +10,7 @@ export default {
     'Just before ovulation, the LH surge lets meiosis I finish, producing a secondary oocyte and the first polar body.',
     'The secondary oocyte is then arrested in metaphase of meiosis II.',
     'Meiosis II is completed only if fertilisation occurs, producing the second polar body.',
-    'A useful memory aid: "Prophase I until ovulation, Metaphase II until fertilisation".',
+    'The primary oocyte arrests in prophase I until just before ovulation, and the secondary oocyte arrests in metaphase II until fertilization.',
   ],
   uwc_ob117: [
     'Fertilisation happens in the ampulla of the tube, and implantation occurs about 6 days later.',
@@ -448,7 +448,7 @@ export default {
     'They carry parasympathetic fibres from S2–S4 that cause erection.',
     'Injury during radical prostatectomy causes erectile dysfunction.',
     'Prostatectomy can also cause urinary incontinence.',
-    'Remember "point and shoot": parasympathetic for erection, sympathetic for emission.',
+    'Parasympathetic activity produces an erection, whereas sympathetic activity drives emission.',
   ],
 
   // ── Testis & scrotum ──

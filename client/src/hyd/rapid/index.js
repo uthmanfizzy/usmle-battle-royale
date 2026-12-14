@@ -7,6 +7,7 @@
  * a takeaway) and the rest (chapter, why-not notes, the longer explanation)
  * stays written once, in the Concise bank.
  */
+import IMMUNO_HY from './immunoHy.js';
 import IMMUNO from './immuno.js';
 import IMMUNO_NOTES_1 from './immunoNotes.js';
 import IMMUNO_NOTES_2 from './immunoNotes2.js';
@@ -35,7 +36,7 @@ import HEMONC_MORE_4 from './hemoncMore4.js';
 import { UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc.js';
 
 export const RAPID_SYSTEMS = [
-  { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS, notes: { ...IMMUNO_NOTES_1, ...IMMUNO_NOTES_2 } },
+  { id: 'immuno', name: 'Immunology', icon: '🛡️', items: IMMUNO, hy: IMMUNO_HY, byId: UWC_IMMUNO_BY_ID, chapters: UWC_IMMUNO_CHAPTERS, notes: { ...IMMUNO_NOTES_1, ...IMMUNO_NOTES_2 } },
   { id: 'repro', name: 'Reproductive', icon: '🌸', items: REPRO, byId: UWC_REPRO_BY_ID, chapters: UWC_REPRO_CHAPTERS, hy: { ...REPRO_HY_1, ...REPRO_HY_2 }, notes: { ...REPRO_NOTES_1, ...REPRO_NOTES_2, ...REPRO_NOTES_3 } },
   { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', items: HEMONC, byId: UWC_HEMONC_BY_ID, chapters: UWC_HEMONC_CHAPTERS, more: { ...HEMONC_MORE_1, ...HEMONC_MORE_2, ...HEMONC_MORE_3, ...HEMONC_MORE_4 } },
   // Standalone: items carry their own chapter and takeaway (no Concise bank).

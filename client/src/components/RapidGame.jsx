@@ -57,6 +57,22 @@ function buildRun(items, prefs, stats, rated = {}) {
   return picked.map(it => ({ ...it, choices: shuffle(it.choices) }));
 }
 
+// Keep at least two recall points distinct from the core explanation.
+function StudyCard({ item, children }) {
+  const lines = item.hy;
+  const split = Math.min(2, lines.length - 2);
+  return (
+    <section className="mwr-lesson" aria-label="Answer explanation">
+      <header><h3>Why this answer fits</h3>{children}</header>
+      <p>{lines.slice(0, split).join(' ')}</p>
+      <div className="mwr-recall">
+        <h3>High-yield points</h3>
+        <ul>{lines.slice(split).map(point => <li key={point}>{point}</li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
 export default function RapidGame({ onExit, config }) {
   const { systems: SYSTEMS, itemsFor, mode: MODE, statsKey: STATS, prefsKey: PREFS } = config;
   const { prefs: look, update: setLook, theme } = usePrefs();
@@ -71,6 +87,7 @@ export default function RapidGame({ onExit, config }) {
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
   const [left, setLeft] = useState(0);
+  const [reading, setReading] = useState(false);
   const [readLeft, setReadLeft] = useState(READ_S);     // explanation lock, counts down once answered
   const [open, setOpen] = useState(null);                 // expanded explanation on the end screen
   const [paused, setPaused] = useState(false);            // run frozen: clock, auto-next and keys stop
@@ -110,7 +127,7 @@ export default function RapidGame({ onExit, config }) {
   const start = (list) => {
     const r = list || buildRun(items, prefs, stats, rated);
     if (!r.length) return;
-    setRun(r); setIdx(0); setPicked(null); setReadLeft(READ_S); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix'); setNote(undefined);
+    setRun(r); setIdx(0); setPicked(null); setReading(false); setReadLeft(READ_S); setLog([]); setStreak(0); setBest(0); setOpen(null); setPaused(false); setEnding(false); setTab('fix'); setNote(undefined);
     shownAt.current = Date.now(); startedAt.current = Date.now();
     setLeft(prefs.clock);
     setPhase('run');
@@ -165,7 +182,7 @@ export default function RapidGame({ onExit, config }) {
     setIdx(i => i + 1);
     setPicked(null);
     setNote(undefined);
-    setReadLeft(READ_S);
+    setReading(false); setReadLeft(READ_S);
     setLeft(prefs.clock);
     shownAt.current = Date.now();
     study.touch();
@@ -187,10 +204,10 @@ export default function RapidGame({ onExit, config }) {
   const expHidden = answered && readLeft <= 0;
   const noteHeld = typeof note === 'string';
   useEffect(() => {
-    if (phase !== 'run' || paused || noteHeld || !answered || readLeft <= 0) return undefined;
+    if (phase !== 'run' || paused || reading || noteHeld || !answered || readLeft <= 0) return undefined;
     const t = setTimeout(() => setReadLeft(l => Math.max(0, Math.round((l - 0.1) * 10) / 10)), 100);
     return () => clearTimeout(t);
-  }, [phase, paused, noteHeld, answered, readLeft]);
+  }, [phase, paused, reading, noteHeld, answered, readLeft]);
 
   const rateAndNext = useCallback((tag) => {
     if (!cur || !canRate) return;
@@ -475,13 +492,15 @@ export default function RapidGame({ onExit, config }) {
                       <span className="mwr-rv-n">{m.n} · {k === 'skipped' ? 'not reached' : k === 'missed' ? '✗ missed' : k === 'unsure' ? '✓ right, weak rating' : '✓ right'}{m.e?.tag ? ` · ${TAGS[m.e.tag].label}` : ''}</span>
                       <span className="mwr-missed-stem">{m.q}</span>
                       <span className="mwr-missed-a">✓ {m.a}{k === 'missed' && (m.e.picked ? <em> · you: {m.e.picked}</em> : <em> · time ran out</em>)}</span>
-                      <span className="mwr-missed-k">💡 {m.k}</span>
+                      {config.studyCards ? (
+                        <span className="mwr-missed-k">{open === m.id ? 'Hide explanation' : m.hy[0]}</span>
+                      ) : <span className="mwr-missed-k">💡 {m.k}</span>}
                     </button>
                     {open === m.id && (
                       <div className="mwr-missed-x">
                         {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> {m.why[m.e.picked]}</p>}
                         {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> {m.when[m.e.picked]}</p>}
-                        {m.hy?.length ? <ul className="mwr-hy">{m.hy.map(h => <li key={h}>{h}</li>)}</ul> : m.x && <p>{m.x}</p>}
+                        {config.studyCards ? <StudyCard item={m} /> : m.hy?.length ? <ul className="mwr-hy">{m.hy.map(h => <li key={h}>{h}</li>)}</ul> : m.x && <p>{m.x}</p>}
                       </div>
                     )}
                     {opts.length > 0 && (
@@ -595,8 +614,14 @@ export default function RapidGame({ onExit, config }) {
 
         {answered && (
           <div className={`mwr-fb ${isRight ? 'is-right' : 'is-wrong'}`}>
-            <p className="mwr-fb-head">{isRight ? '✓ Correct' : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
-            {!expHidden && (
+            <p className="mwr-fb-head">{isRight ? (config.studyCards ? `✓ Correct · ${cur.a}` : '✓ Correct') : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
+            {!expHidden && (config.studyCards ? (
+              <StudyCard item={cur}>
+                <button type="button" onClick={() => setReading(value => !value)}>
+                  {reading ? 'Resume timer' : 'Pause timer'}
+                </button>
+              </StudyCard>
+            ) : (
               <>
                 <p className="mwr-fb-k">💡 {cur.k}</p>
                 {cur.hy?.length > 0 ? (
@@ -606,11 +631,11 @@ export default function RapidGame({ onExit, config }) {
                   </div>
                 ) : cur.x && <p className="mwr-fb-why">{cur.x}</p>}
               </>
-            )}
+            ))}
             <QuestionNotes bank={MODE} id={cur.id} question={cur} />
             <div className={`mwr-rate mwr-rate--six ${expHidden ? 'is-due' : ''}`} role="group" aria-label="How well did you know this?">
               <span className="mwr-rate-h">
-                {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : (noteHeld ? `Timer paused · close the note to resume (${Math.ceil(readLeft)} s left)` : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`)}
+                {expHidden ? 'Time is up: how well did you know it? Pick one to move on' : reading ? `Timer paused · ${Math.ceil(readLeft)} s left` : (noteHeld ? `Timer paused · close the note to resume (${Math.ceil(readLeft)} s left)` : `Rate any time · explanation hides in ${Math.ceil(readLeft)} s`)}
               </span>
               {!expHidden && (
                 <span className="mwr-read" aria-hidden="true"><i style={{ width: `${(100 * (READ_S - readLeft)) / READ_S}%` }} /></span>
