@@ -3,18 +3,17 @@ import socket from '../socket';
 import { getToken, getCachedUser } from '../auth';
 import { ensureInviteSocket } from '../gameInvites';
 import { chime, listenForAudio } from '../tasks/alerts.mjs';
-import FriendChat, { openChats } from './FriendChat';
+import { openChats } from './FriendChat';
 import './GameInvites.css';
 
 const SHOW_MS = 12000;
 
 /**
  * A friend messages you: a card pops up top right with a ping, on any page.
- * Reply opens the chat with them. Skipped while that chat is already open.
+ * Reply opens their thread in the menu. Skipped while that chat is already open.
  */
-export default function MessageToasts() {
+export default function MessageToasts({ onReply }) {
   const [toasts, setToasts] = useState([]);
-  const [chat, setChat] = useState(null);
 
   useEffect(listenForAudio, []);
   useEffect(() => {
@@ -63,7 +62,7 @@ export default function MessageToasts() {
                 <div className="gi-title"><b>{t.from.username || 'A friend'}</b> sent you a message</div>
                 <div className="gi-sub gi-msg">{t.body}</div>
                 <div className="gi-actions">
-                  {me?.id && <button type="button" className="gi-btn gi-btn--join" onClick={() => { dismiss(t); setChat(t.from); }}>Reply</button>}
+                  {me?.id && <button type="button" className="gi-btn gi-btn--join" onClick={() => { dismiss(t); onReply(t.from); }}>Reply</button>}
                   <button type="button" className="gi-btn" onClick={() => dismiss(t)}>Dismiss</button>
                 </div>
               </div>
@@ -71,7 +70,6 @@ export default function MessageToasts() {
           ))}
         </div>
       )}
-      {chat && me?.id && <FriendChat me={me} friend={chat} onClose={() => setChat(null)} />}
     </>
   );
 }

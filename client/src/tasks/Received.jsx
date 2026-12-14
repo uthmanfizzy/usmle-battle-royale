@@ -36,7 +36,9 @@ export default function Received({ inbox }) {
           onChange={() => change(task, { done: !task.done })} />
         <span>{name && <small className="mvt-due">From {name}</small>}{text}<Deadline task={task} /></span>
       </label>
-      <button disabled={busy} aria-label={'Delete ' + task.body} onClick={() => change(task, { remove: true })}>×</button>
+      <button type="button" disabled={busy} aria-label={'Delete ' + text} onClick={() => {
+        if (window.confirm(`Are you sure you want to delete “${text}”?`)) change(task, { remove: true });
+      }}>×</button>
       {!task.done && <Reminder title={text} minutes={task.minutes} next={task.next_at} disabled={busy}
         onSave={(minutes, firstAt) => change(task, { minutes, firstAt })} />}
     </li>;
