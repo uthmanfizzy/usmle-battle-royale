@@ -47,6 +47,7 @@ export function useFaRatings(mode, ids) {
 
   useEffect(() => {
     setRatings({});
+    setProblem(null);
     const h = authHeaders();
     if (!h || !key) return undefined;
     let live = true;
@@ -54,7 +55,8 @@ export function useFaRatings(mode, ids) {
       .then(r => r.json())
       .then(d => {
         if (!live) return;
-        setRatings(d.ratings || {});
+        // A rating chosen while the initial request was in flight wins.
+        setRatings(current => ({ ...d.ratings, ...current }));
         if (d.reason === 'missing_table') setProblem('missing_table');
       })
       .catch(() => {});
