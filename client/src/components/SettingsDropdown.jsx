@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { clearToken, getCachedUser } from '../auth';
 import * as audio from '../audio';
@@ -13,6 +14,7 @@ import './SettingsDropdown.css';
  * away, rather than being duplicated into a menu this size.
  */
 export default function SettingsDropdown({ onClose }) {
+  const navigate = useNavigate();
   const panelRef = useRef(null);
   const [caretX, setCaretX] = useState(null);
   const user = getCachedUser();
@@ -68,7 +70,7 @@ export default function SettingsDropdown({ onClose }) {
     });
   };
 
-  const go = (href) => { onClose?.(); window.location.href = href; };
+  const go = (href) => { onClose?.(); navigate(href); };
 
   const logout = () => {
     if (!window.confirm('Log out of Medvale?')) return;

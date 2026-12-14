@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { clearToken } from '../../auth';
 import { SERVER_URL } from '../../serverUrl';
@@ -25,7 +26,8 @@ function countUnread(list) {
  * there is no events feature, and News (announcements) is real.
  */
 
-export const ART = '/themes/celestial';
+import { ART } from './art';
+export { ART };
 
 const I = {
   home: <path d="M12 2.6 1.8 11.4h2.7V21h5.6v-6.2h3.8V21h5.6v-9.6h2.7z" />,
@@ -122,12 +124,12 @@ export function CelestialTopbar({ user, reward, onNews, onFriends }) {
       <div className="cs-cur">
         <svg viewBox="0 0 20 24" role="img" aria-label="Gems" className="cs-cur-gem"><path d="M10 .8 18.6 10 10 23.2 1.4 10z" fill="#9b4dff" /><path d="M10 .8 18.6 10 10 12.6 1.4 10z" fill="#d9b0ff" /><path d="M10 .8 13 10 10 23.2 7 10z" fill="#c48cff" opacity=".7" /></svg>
         <span>{(user?.gems || 0).toLocaleString()}</span>
-        <a className="cs-cur-add" href="/shop" aria-label="Get gems"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" /></svg></a>
+        <Link className="cs-cur-add" to="/shop" aria-label="Get gems"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" /></svg></Link>
       </div>
       <div className="cs-cur">
         <svg viewBox="0 0 24 24" role="img" aria-label="Coins" className="cs-cur-coin"><circle cx="12" cy="12" r="11" fill="#f5a623" /><circle cx="12" cy="12" r="8" fill="#ffc94d" stroke="#c97a10" strokeWidth="1.4" /><text x="12" y="16.4" textAnchor="middle" style={{ font: "700 12px 'Nunito Sans', sans-serif", fill: '#9a5200' }}>S</text></svg>
         <span>{(user?.coins || 0).toLocaleString()}</span>
-        <a className="cs-cur-add" href="/shop" aria-label="Get coins"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" /></svg></a>
+        <Link className="cs-cur-add" to="/shop" aria-label="Get coins"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13" /></svg></Link>
       </div>
       {user?.id && (
         <div className="cs-tb-wrap friends-wrapper" ref={friendsRef}>
@@ -177,9 +179,9 @@ export function CelestialTopbar({ user, reward, onNews, onFriends }) {
         {open && (
           <div className="cs-menu" role="menu">
             <div className="cs-menu-head">{user?.username || 'Player'}<small>Level {user?.level || 1}</small></div>
-            <a role="menuitem" href="/progress">Profile</a>
+            <Link role="menuitem" to="/progress">Profile</Link>
             <a role="menuitem" href="/my-gaps">My gaps → ChatGPT</a>
-            <a role="menuitem" href="/settings">Settings</a>
+            <Link role="menuitem" to="/settings">Settings</Link>
             <button role="menuitem" type="button" onClick={logout}>Log out</button>
           </div>
         )}
@@ -211,7 +213,7 @@ export default function CelestialShell({ active, onTab, children }) {
       <nav className={`cs-side${menu ? ' is-open' : ''}`} aria-label="Main">
         <div className="cs-side-in">
           <div className="cs-side-top">
-            <a href="/dashboard" className="cs-emblem-link" aria-label="Home"><img className="cs-emblem" src={`${ART}/emblem.png`} alt="" /></a>
+            <Link to="/dashboard" onClick={onTab ? e => { e.preventDefault(); onTab('home'); } : undefined} className="cs-emblem-link" aria-label="Home"><img className="cs-emblem" src={`${ART}/emblem.png`} alt="" /></Link>
             <button type="button" className="cs-burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(v => !v)}>
               <span /><span /><span />
             </button>
@@ -220,25 +222,25 @@ export default function CelestialShell({ active, onTab, children }) {
             {NAV.map(item => (
               item.key === active ? (
                 <div key={item.key} className="cs-item-on-wrap">
-                  <a href={item.href} aria-current="page" className={`cs-item-on${item.label.length > 9 ? " cs-item-on--long" : ""}`} onClick={(e) => go(e, item)}>
+                  <Link to={item.href} reloadDocument={item.key === 'play'} aria-current="page" className={`cs-item-on${item.label.length > 9 ? " cs-item-on--long" : ""}`} onClick={(e) => go(e, item)}>
                     <span className="cs-item-on-in">
                       <NavIcon name={item.key} className="cs-ic" />
                       <span>{item.label}</span>
                     </span>
-                  </a>
+                  </Link>
                 </div>
               ) : (
-                <a key={item.key} href={item.href} className="cs-item" onClick={(e) => go(e, item)}>
+                <Link key={item.key} to={item.href} reloadDocument={item.key === 'play'} className="cs-item" onClick={(e) => go(e, item)}>
                   <NavIcon name={item.key} className="cs-ic" />
                   <span>{item.label}</span>
-                </a>
+                </Link>
               )
             ))}
           </div>
           <div className="cs-side-foot">
-            <a className="cs-foot-btn" href="/settings" aria-label="Settings" title="Settings">
+            <Link className="cs-foot-btn" to="/settings" aria-label="Settings" title="Settings">
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" strokeWidth="3" strokeDasharray="3.4 3.354" /><circle cx="12" cy="12" r="6.6" strokeWidth="2.2" /><circle cx="12" cy="12" r="2.5" strokeWidth="2" /></svg>
-            </a>
+            </Link>
             <button type="button" className="cs-foot-btn" aria-label="Log out" title="Log out" onClick={logout}>
               <svg viewBox="0 0 24 24" aria-hidden="true" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="M13.5 3.5H6.2A1.7 1.7 0 0 0 4.5 5.2v13.6a1.7 1.7 0 0 0 1.7 1.7h7.3" /><path d="M10.5 12h11m-3.8-4 4 4-4 4" /></svg>
             </button>

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { getToken } from '../auth';
 import ShortsFeed from './ShortsFeed';
@@ -13,6 +14,7 @@ import './ReelsPage.css';
  * out, since every slide is edge-to-edge video.
  */
 export default function ReelsPage() {
+  const navigate = useNavigate();
   // Same own-identity guard the other signed-in pages use.
   useEffect(() => {
     if (!getToken()) { window.location.href = '/'; }
@@ -23,7 +25,7 @@ export default function ReelsPage() {
       <button
         type="button"
         className="reels-back"
-        onClick={() => { window.location.href = '/dashboard'; }}
+        onClick={() => { navigate('/dashboard'); }}
       >
         ← Back
       </button>

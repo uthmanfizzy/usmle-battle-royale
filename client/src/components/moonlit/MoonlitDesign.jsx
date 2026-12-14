@@ -5,7 +5,8 @@
 // MoonlitMenu component positions and scales them.
 import { Fragment } from 'react';
 
-export const ART = '/themes/moonlit';
+import { ART } from './art';
+export { ART };
 
 export const Scene = (V) => (
 <div style={{ position: "absolute", left: "130px", top: "0", width: "1672px", height: "941px" }}>

@@ -29,9 +29,10 @@ export function useDailyReward(user, onUserUpdate) {
 
   // Keep the "Next chest in Xh Ym" label fresh
   useEffect(() => {
+    if (!user?.id) return;
     const t = setInterval(() => setNowTick(Date.now()), 60000);
     return () => clearInterval(t);
-  }, []);
+  }, [user?.id]);
 
   useEffect(() => {
     if (!claimNotice) return;

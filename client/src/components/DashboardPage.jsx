@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import Dashboard from './Dashboard';
-import DashboardNew from './DashboardNew';
+const DashboardNew = lazy(() => import('./DashboardNew'));
 import { useGameSettings } from '../contexts/GameSettingsContext';
 import { useTheme } from '../theme';
 import { clearToken, setCachedUser, redirectToGoogle } from '../auth';
@@ -9,7 +9,7 @@ import { useProfile } from '../app/useProfile';
 import ProfileRetry from './ProfileRetry';
 
 export default function DashboardPage() {
-  const { user, setUser, status, retry } = useProfile();
+  const { user, setUser, status, retry } = useProfile({ showCached: true });
   // Admin-toggled dashboard shell: false/absent = current UI (default),
   // true = new bottom-nav shell (DashboardNew). Switchable anytime in /admin.
   const { settings } = useGameSettings();
@@ -77,7 +77,7 @@ export default function DashboardPage() {
     );
   }
 
-  const DashboardShell = useNewDashboard && theme !== 'celestial' && theme !== 'moonlit' ? DashboardNew : Dashboard;
+  const DashboardShell = useNewDashboard && theme !== 'celestial' && theme !== 'moonlit' && theme !== 'forest' ? DashboardNew : Dashboard;
   return (
     <DashboardShell
       user={user}

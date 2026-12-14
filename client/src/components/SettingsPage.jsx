@@ -1,3 +1,4 @@
+import { useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getToken, clearToken, fetchMe, getCachedUser, setCachedUser, authFetch } from '../auth';
 import UsernameChangeModal from './UsernameChangeModal';
@@ -43,6 +44,7 @@ function ForestPreview() {
 }
 
 export default function SettingsPage() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(getCachedUser);
   const [showUsername, setShowUsername] = useState(false);
   const { theme, color, study, applyTheme } = useTheme();
@@ -53,7 +55,11 @@ export default function SettingsPage() {
   // Same own-identity guard /progress uses: no token → back to landing.
   useEffect(() => {
     if (!getToken()) { window.location.href = '/'; return; }
-    fetchMe().then(me => { if (me) setUser(me); });
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(me => {
+      if (me && !controller.signal.aborted) setUser(me);
+    });
+    return () => controller.abort();
   }, []);
 
   const toggleSound = () => {
@@ -99,7 +105,7 @@ export default function SettingsPage() {
       {/* Top bar: wordmark + avatar only — the mockup's Settings chrome has
           no coin/gem pills */}
       <div className="stg-topbar">
-        <a className="stg-wordmark" href="/dashboard">MEDVALE</a>
+        <Link className="stg-wordmark" to="/dashboard">MEDVALE</Link>
         <div className="stg-avatar" title={user?.username || 'Player'}>
           {user?.avatar_url
             ? <img src={user.avatar_url} alt={user.username} referrerPolicy="no-referrer" />
@@ -110,7 +116,7 @@ export default function SettingsPage() {
       <button
         type="button"
         className="stg-back"
-        onClick={() => { window.location.href = '/dashboard'; }}
+        onClick={() => { navigate('/dashboard'); }}
       >
         ← Back
       </button>
@@ -155,7 +161,7 @@ export default function SettingsPage() {
           </div>
           <div className="stg-row">
             <span className="stg-row-label">Guide</span>
-            <a className="stg-link" href="/guide">📖 View Guide</a>
+            <Link className="stg-link" to="/guide">📖 View Guide</Link>
           </div>
           <div className="stg-row">
             <span className="stg-row-label">Session</span>

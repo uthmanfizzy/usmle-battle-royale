@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTodayGoals } from '../../planner/plan';
 import { startScene, createMenuAudio, W, H } from './moonlitFx';
@@ -76,9 +77,10 @@ function ago(iso) {
 }
 
 const noop = () => {};
-const goto = (path) => () => { window.location.href = path; };
 
 export default function MoonlitMenu({ user, announcements = [], unread = 0, onTab, onPlay, onLogout }) {
+  const navigate = useNavigate();
+  const goto = path => () => navigate(path);
   const L = useLayout();
   const canvasRef = useRef(null);
   const fxRef = useRef(null);

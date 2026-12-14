@@ -1,4 +1,4 @@
-import { ART } from './MoonlitMenu';
+import { ART } from './art';
 import './MoonlitPreview.css';
 
 /** Settings → Appearance thumbnail for the Moonlit theme: a tiny main menu. */
