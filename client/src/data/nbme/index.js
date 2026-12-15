@@ -207,6 +207,20 @@ export const SURGERY_CMS_FORMS = [
     count: 50,
     load: () => import('./surg3').then(m => m.default),
   },
+  {
+    id: 'cms-surg-5',
+    name: 'Surgery CMS Form 5',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and seven pictures (ear lesion, head CT, blood smear, abdominal x-rays, barium swallow, infant neck mass).',
+    count: 50,
+    load: () => import('./surg5').then(m => m.default),
+  },
+  {
+    id: 'cms-surg-6',
+    name: 'Surgery CMS Form 6',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and four pictures (foot lesions, chest x-ray, heel x-ray, abdominal x-ray).',
+    count: 50,
+    load: () => import('./surg6').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS, ...SURGERY_CMS_FORMS];
