@@ -131,6 +131,20 @@ export const OBGYN_CMS_FORMS = [
     count: 50,
     load: () => import('./obgyn3').then(m => m.default),
   },
+  {
+    id: 'cms-obgyn-4',
+    name: 'ObGyn CMS Form 4',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables and two fetal heart tracings.',
+    count: 50,
+    load: () => import('./obgyn4').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-5',
+    name: 'ObGyn CMS Form 5',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables, a vaginal smear and a fetal heart tracing.',
+    count: 50,
+    load: () => import('./obgyn5').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS];
