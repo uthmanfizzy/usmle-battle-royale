@@ -137,6 +137,8 @@ for (const [number, key, labs, images] of [
   ['fm-2', 'FDEBAADCAEAGDDDDABADACADBBBADCCDACFCBCFACCCDDADBAE', [23, 24, 34, 35, 38, 39, 48, 49], [19, 26, 27, 29, 38]],
   ['fm-3', 'CDBEDCEBAAEADAEABDEDECCBGFEBBCAADDCCAAECBBACCCDCDE', [4, 12, 14, 19, 34, 36, 41, 46, 48], [8, 16, 47]],
   ['fm-4', 'CEACDEEAADAFADADEDECDEAEAAAECEBABEEECAACAADACACECE', [11, 13, 19, 45], [14, 17, 18, 43, 46]],
+  ['fm-5', 'CEEEBCECACABBEBGCCEEDCCECDADAADAHCBBEAABDADDDADDED', [19, 25, 42], [40, 47, 49]],
+  ['surg-3', 'CACDABDBAEDEEAFBACAECEEGECFDDDEEDBDDHDBABBEEDBBDAA', [7, 10, 12, 13, 19, 24, 38, 48], [8, 10, 34, 46]],
 ]) {
   test(`CMS form ${number} keeps the official key, explanations, labs and images`, async () => {
     const form = CMS_FORMS.find(f => f.id === (typeof number === 'number' ? `cms-psych-${number}` : `cms-${number}`));

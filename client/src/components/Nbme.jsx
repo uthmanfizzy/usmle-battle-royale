@@ -1,6 +1,6 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings } from './FARatings';
-import { CMS_CONCISE_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { CMS_CONCISE_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -935,6 +935,7 @@ const CMS_FOLDERS = [
   { id: 'psych', title: 'Psychiatry CMS', list: PSYCHIATRY_CMS_FORMS, icon: '🧩', description: 'Learn or timed exam' },
   { id: 'obgyn', title: 'ObGyn CMS', list: OBGYN_CMS_FORMS, icon: '🤰', description: 'Learn or timed exam' },
   { id: 'fm', title: 'Family Medicine CMS', list: FAMILY_MEDICINE_CMS_FORMS, icon: '🏡', description: 'Learn or timed exam' },
+  { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
   { id: 'concise', title: 'CMS Concise', list: CMS_CONCISE_FORMS, icon: '⚡', description: 'Short cases with high-yield explanations' },
 ];
 

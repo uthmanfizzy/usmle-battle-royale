@@ -190,9 +190,26 @@ export const FAMILY_MEDICINE_CMS_FORMS = [
     count: 50,
     load: () => import('./fm4').then(m => m.default),
   },
+  {
+    id: 'cms-fm-5',
+    name: 'Family Medicine CMS Form 5',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and three photographs (skin). Question 11 has no official explanation; its key and explanation were written for the app.',
+    count: 50,
+    load: () => import('./fm5').then(m => m.default),
+  },
 ];
 
-export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS];
+export const SURGERY_CMS_FORMS = [
+  {
+    id: 'cms-surg-3',
+    name: 'Surgery CMS Form 3',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and four pictures (barium enema, head CT, chest x-ray, fundus).',
+    count: 50,
+    load: () => import('./surg3').then(m => m.default),
+  },
+];
+
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS, ...SURGERY_CMS_FORMS];
 
 export const CMS_CONCISE_FORMS = [
   {
