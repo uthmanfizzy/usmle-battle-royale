@@ -929,6 +929,14 @@ function Review({ recall, form, block, result, start, onBack, prefs, update }) {
 }
 
 // ── Hub ─────────────────────────────────────────────────────────────────────
+const CMS_FOLDERS = [
+  { id: 'neuro', title: 'Neurology CMS', list: NEUROLOGY_CMS_FORMS, icon: '🧠', description: 'Learn or timed exam' },
+  { id: 'im', title: 'Internal Medicine CMS', list: INTERNAL_MEDICINE_CMS_FORMS, icon: '🩺', description: 'Learn or timed exam' },
+  { id: 'psych', title: 'Psychiatry CMS', list: PSYCHIATRY_CMS_FORMS, icon: '🧩', description: 'Learn or timed exam' },
+  { id: 'obgyn', title: 'ObGyn CMS', list: OBGYN_CMS_FORMS, icon: '🤰', description: 'Learn or timed exam' },
+  { id: 'concise', title: 'CMS Concise', list: CMS_CONCISE_FORMS, icon: '⚡', description: 'Short cases with high-yield explanations' },
+];
+
 export default function Nbme({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const { prefs, update, theme } = usePrefs();
@@ -944,6 +952,8 @@ export default function Nbme({ onExit }) {
   const [scores, setScores] = useState(() => load(SCORE_KEY, {}));
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetDone, setResetDone] = useState(null);       // form name, for the "reset" toast
+  const [cmsFolder, setCmsFolder] = useState(() => sessionStorage.getItem('nb_cms_folder') || null);
+  useEffect(() => { if (cmsFolder) sessionStorage.setItem('nb_cms_folder', cmsFolder); else sessionStorage.removeItem('nb_cms_folder'); }, [cmsFolder]);
   const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
 
   const block = form?.blocks?.find(b => b.id === blockId);
@@ -1073,47 +1083,63 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
           {forms.error && <p role="alert">{forms.error}</p>}
-          {[
-            ['Neurology CMS Forms', NEUROLOGY_CMS_FORMS, '🧠', 'Learn or timed exam'],
-            ['Internal Medicine CMS Forms', INTERNAL_MEDICINE_CMS_FORMS, '🩺', 'Learn or timed exam'],
-            ['Psychiatry CMS Forms', PSYCHIATRY_CMS_FORMS, '🧩', 'Learn or timed exam'],
-            ['ObGyn CMS Forms', OBGYN_CMS_FORMS, '🤰', 'Learn or timed exam'],
-            ['CMS Concise', CMS_CONCISE_FORMS, '⚡', 'Short cases with high-yield explanations'],
-          ].map(([title, list, icon, description]) => (
-            <Fragment key={title}>
-              <h2>{title}</h2>
-              {list.map(f => (
-                <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
-                  <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
-                  <span className="nb-analyze-t">
-                    <b>{f.name}</b>
-                    <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions · ${description}`}</small>
-                  </span>
-                  <span className="nb-analyze-go" aria-hidden="true">→</span>
-                </button>
-              ))}
-            </Fragment>
-          ))}
-          <h2>NBME Forms</h2>
-          <div className="nb-cards">
-            {NBME_FORMS.map((f, i) => (
-              f.load ? (
-                <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
-                  onClick={() => openForm(f)}>
-                  <span className="nb-card-chip">Open</span>
-                  <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
-                  <span className="nb-card-name">{f.name}</span>
-                  <span className="nb-card-sub">{Math.ceil(f.count / BLOCK_SIZE)} blocks ready</span>
-                  <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
-                </button>
-              ) : (
-                <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">
-                  <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
-                  <span className="nb-card-name">{f.name}</span>
-                  <span className="nb-card-sub">🔒 Coming soon</span>
-                </div>
-              )
-            ))}
+          <div className="nb-home-split">
+            <section className="nb-col nb-col--nbme" aria-labelledby="nb-h-nbme">
+              <h2 id="nb-h-nbme">NBME Forms</h2>
+              <div className="nb-cards">
+                {NBME_FORMS.map((f, i) => (
+                  f.load ? (
+                    <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
+                      onClick={() => openForm(f)}>
+                      <span className="nb-card-chip">Open</span>
+                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-name">{f.name}</span>
+                      <span className="nb-card-sub">{Math.ceil(f.count / BLOCK_SIZE)} blocks ready</span>
+                      <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
+                    </button>
+                  ) : (
+                    <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">
+                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-name">{f.name}</span>
+                      <span className="nb-card-sub">🔒 Coming soon</span>
+                    </div>
+                  )
+                ))}
+              </div>
+            </section>
+            <section className="nb-col nb-col--cms" aria-labelledby="nb-h-cms">
+              <h2 id="nb-h-cms">CMS Forms</h2>
+              {CMS_FOLDERS.map(({ id, title, list, icon, description }) => {
+                const open = cmsFolder === id;
+                return (
+                  <div key={id} className={`nb-folder${open ? ' is-open' : ''}`}>
+                    <button type="button" className="nb-folder-head" aria-expanded={open}
+                      onClick={() => { setCmsFolder(open ? null : id); sfx.pop(); }}>
+                      <span className="nb-folder-icon" aria-hidden="true">{open ? '📂' : '📁'}</span>
+                      <span className="nb-analyze-t">
+                        <b><span aria-hidden="true">{icon}</span> {title}</b>
+                        <small>{list.length} form{list.length === 1 ? '' : 's'} · {description}</small>
+                      </span>
+                      <span className="nb-folder-caret" aria-hidden="true">›</span>
+                    </button>
+                    {open && (
+                      <div className="nb-folder-body">
+                        {list.map(f => (
+                          <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
+                            <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
+                            <span className="nb-analyze-t">
+                              <b>{f.name}</b>
+                              <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions`}</small>
+                            </span>
+                            <span className="nb-analyze-go" aria-hidden="true">→</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </section>
           </div>
         </>
       )}

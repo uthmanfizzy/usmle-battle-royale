@@ -145,6 +145,20 @@ export const OBGYN_CMS_FORMS = [
     count: 50,
     load: () => import('./obgyn5').then(m => m.default),
   },
+  {
+    id: 'cms-obgyn-6',
+    name: 'ObGyn CMS Form 6',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables, a fetal heart tracing and a basal body temperature chart. Question 36 has no official answer page, so its key and explanation were written for this app.',
+    count: 50,
+    load: () => import('./obgyn6').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-7',
+    name: 'ObGyn CMS Form 7',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, a lab table, a clinical photograph and a fetal heart tracing.',
+    count: 50,
+    load: () => import('./obgyn7').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS];
