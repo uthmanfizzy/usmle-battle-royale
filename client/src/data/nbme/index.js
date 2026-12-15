@@ -62,6 +62,13 @@ export const INTERNAL_MEDICINE_CMS_FORMS = [
     count: 50,
     load: () => import('./im3').then(m => m.default),
   },
+  {
+    id: 'cms-im-4',
+    name: 'Internal Medicine CMS Form 4',
+    blurb: 'Internal Medicine • 50 questions in one block, with the official explanation for every option. Question 50 has no official explanation, so it follows current guidelines.',
+    count: 50,
+    load: () => import('./im4').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS];

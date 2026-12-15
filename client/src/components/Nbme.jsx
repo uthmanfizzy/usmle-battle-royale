@@ -337,7 +337,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
 
       <p className="nb-ask">{q.ask}</p>
 
-      {showClues && (
+      {showClues && clueCount > 0 && (
         <div className="nb-clue-meter">
           <span>🔎 Clues explored</span>
           <span className="nb-clue-bar"><i style={{ width: `${clueCount ? (seenCount / clueCount) * 100 : 0}%` }} /></span>
