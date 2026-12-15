@@ -127,9 +127,11 @@ for (const [number, key, labs, images] of [
   [4, 'CCDAAEDIDCDFAHEGACCEDBEDBGBAEEDBACBDCECDGDDEBEFIGC', [], []],
   [5, 'CAACBBCEACCDAEEAEABFCDDACBFABBCABACDBEDFFAEDEBCEBD', [5, 28], [48]],
   [6, 'EEEBDAEACBCBEACEEDCEDEBBFDBCAABCCEABEBEBCEAEBBHDAB', [17, 26, 27], []],
+  [7, 'DDCBBCBBEDCFAFCDCCCBBABCCECBDBCCCDDBCACADEAEAAHCCE', [28], []],
+  ['obgyn-3', 'CDEDBEACDDCAHADCDEBKDCBAABAECBDBCCEBDHDBCECCADDCEC', [11, 24, 50], [22, 41]],
 ]) {
-  test(`Psychiatry CMS ${number} keeps the official key, explanations, labs and images`, async () => {
-    const form = CMS_FORMS.find(f => f.id === `cms-psych-${number}`);
+  test(`CMS form ${number} keeps the official key, explanations, labs and images`, async () => {
+    const form = CMS_FORMS.find(f => f.id === (typeof number === 'number' ? `cms-psych-${number}` : `cms-${number}`));
     const blocks = await form.load();
     assert.equal(blocks.length, 1);
     const qs = blocks[0].questions;
