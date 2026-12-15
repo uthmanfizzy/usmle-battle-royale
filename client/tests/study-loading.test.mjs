@@ -135,6 +135,8 @@ for (const [number, key, labs, images] of [
   ['obgyn-7', 'CBADDCAECHCAEDCECADDAEDBDAAECACDACDGBBDACEAEDEDAEE', [30], [3, 43]],
   ['obgyn-8', 'AADBCACCDCACCBEEAABCECECACDCBCEDEAAAABEEAACBDCDBFC', [34], [9, 43]],
   ['fm-2', 'FDEBAADCAEAGDDDDABADACADBBBADCCDACFCBCFACCCDDADBAE', [23, 24, 34, 35, 38, 39, 48, 49], [19, 26, 27, 29, 38]],
+  ['fm-3', 'CDBEDCEBAAEADAEABDEDECCBGFEBBCAADDCCAAECBBACCCDCDE', [4, 12, 14, 19, 34, 36, 41, 46, 48], [8, 16, 47]],
+  ['fm-4', 'CEACDEEAADAFADADEDECDEAEAAAECEBABEEECAACAADACACECE', [11, 13, 19, 45], [14, 17, 18, 43, 46]],
 ]) {
   test(`CMS form ${number} keeps the official key, explanations, labs and images`, async () => {
     const form = CMS_FORMS.find(f => f.id === (typeof number === 'number' ? `cms-psych-${number}` : `cms-${number}`));
@@ -146,6 +148,7 @@ for (const [number, key, labs, images] of [
     assert.equal(qs.map(q => LETTERS[q.answer]).join(''), key);
     assert.deepEqual(qs.flatMap((q, i) => q.labs ? [i + 1] : []), labs);
     assert.deepEqual(qs.flatMap((q, i) => q.image ? [i + 1] : []), images);
+    if (number === 'fm-4') assert.match(qs[25].explain.join(' '), /inferred/i);
     for (const q of qs) {
       if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
       assert.ok(q.ask.endsWith('?') && q.stem && q.options[q.answer] && q.explain.length, q.id);

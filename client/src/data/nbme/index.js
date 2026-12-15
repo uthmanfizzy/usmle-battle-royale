@@ -176,6 +176,20 @@ export const FAMILY_MEDICINE_CMS_FORMS = [
     count: 50,
     load: () => import('./fm2').then(m => m.default),
   },
+  {
+    id: 'cms-fm-3',
+    name: 'Family Medicine CMS Form 3',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and three pictures (ECG, skin).',
+    count: 50,
+    load: () => import('./fm3').then(m => m.default),
+  },
+  {
+    id: 'cms-fm-4',
+    name: 'Family Medicine CMS Form 4',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and five pictures (x-ray, skin, growth chart). Question 26 has no official answer page; its key is inferred.',
+    count: 50,
+    load: () => import('./fm4').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS];
