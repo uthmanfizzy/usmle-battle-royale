@@ -122,11 +122,13 @@ for (const [number, key, images] of [
   });
 }
 
-for (const [number, key, labs] of [
-  [3, 'CDDCFCEBCDCDDBBDAFBFABABCDACDAAEHFDBBEACFCIBAEEABC', [10, 37, 44, 47, 48]],
-  [4, 'CCDAAEDIDCDFAHEGACCEDBEDBGBAEEDBACBDCECDGDDEBEFIGC', []],
+for (const [number, key, labs, images] of [
+  [3, 'CDDCFCEBCDCDDBBDAFBFABABCDACDAAEHFDBBEACFCIBAEEABC', [10, 37, 44, 47, 48], []],
+  [4, 'CCDAAEDIDCDFAHEGACCEDBEDBGBAEEDBACBDCECDGDDEBEFIGC', [], []],
+  [5, 'CAACBBCEACCDAEEAEABFCDDACBFABBCABACDBEDFFAEDEBCEBD', [5, 28], [48]],
+  [6, 'EEEBDAEACBCBEACEEDCEDEBBFDBCAABCCEABEBEBCEAEBBHDAB', [17, 26, 27], []],
 ]) {
-  test(`Psychiatry CMS ${number} keeps the official key, explanations and labs`, async () => {
+  test(`Psychiatry CMS ${number} keeps the official key, explanations, labs and images`, async () => {
     const form = CMS_FORMS.find(f => f.id === `cms-psych-${number}`);
     const blocks = await form.load();
     assert.equal(blocks.length, 1);
@@ -135,7 +137,9 @@ for (const [number, key, labs] of [
     assert.equal(new Set(qs.map(q => q.id)).size, 50);
     assert.equal(qs.map(q => LETTERS[q.answer]).join(''), key);
     assert.deepEqual(qs.flatMap((q, i) => q.labs ? [i + 1] : []), labs);
+    assert.deepEqual(qs.flatMap((q, i) => q.image ? [i + 1] : []), images);
     for (const q of qs) {
+      if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
       assert.ok(q.ask.endsWith('?') && q.stem && q.options[q.answer] && q.explain.length, q.id);
       assert.ok(q.options.every((o, i) => LETTERS[i] && o.t && o.why), q.id);
       assert.ok(!/[■•~]/.test(JSON.stringify(q)), q.id);

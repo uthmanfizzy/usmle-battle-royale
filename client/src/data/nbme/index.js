@@ -100,6 +100,20 @@ export const PSYCHIATRY_CMS_FORMS = [
     count: 50,
     load: () => import('./psych4').then(m => m.default),
   },
+  {
+    id: 'cms-psych-5',
+    name: 'Psychiatry CMS Form 5',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option, lab tables and the figure-copying image.',
+    count: 50,
+    load: () => import('./psych5').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-6',
+    name: 'Psychiatry CMS Form 6',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option and lab tables.',
+    count: 50,
+    load: () => import('./psych6').then(m => m.default),
+  },
 ];
 
 export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS];
