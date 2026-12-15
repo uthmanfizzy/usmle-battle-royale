@@ -9,7 +9,7 @@ export const SECONDS_PER_QUESTION = 90;
 
 export const LETTERS = 'ABCDEFGHIJKLMNOPQ';
 
-export const CMS_FORMS = [
+export const NEUROLOGY_CMS_FORMS = [
   {
     id: 'cms-neuro-3',
     name: 'Neurology CMS Form 3',
@@ -53,6 +53,18 @@ export const CMS_FORMS = [
     load: () => import('./neuro8').then(m => m.default),
   },
 ];
+
+export const INTERNAL_MEDICINE_CMS_FORMS = [
+  {
+    id: 'cms-im-3',
+    name: 'Internal Medicine CMS Form 3',
+    blurb: 'Internal Medicine • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./im3').then(m => m.default),
+  },
+];
+
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS];
 
 export const CMS_CONCISE_FORMS = [
   {

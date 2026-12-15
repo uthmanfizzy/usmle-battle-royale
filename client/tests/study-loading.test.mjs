@@ -90,7 +90,7 @@ test('past paper counts used for scores match each downloadable paper', async ()
   }
 });
 
-test('Neurology CMS forms have distinct progress keys', () => {
+test('CMS forms have distinct progress keys', () => {
   assert.equal(new Set(CMS_FORMS.map(f => f.id)).size, CMS_FORMS.length);
 });
 
@@ -121,3 +121,24 @@ for (const [number, key, images] of [
     }
   });
 }
+
+test('Internal Medicine CMS 3 preserves scoring, labs and clinical images', async () => {
+  const form = CMS_FORMS.find(f => f.id === 'cms-im-3');
+  const blocks = await form.load();
+  assert.equal(blocks.length, 1);
+  const qs = blocks[0].questions;
+  assert.equal(qs.length, form.count);
+  assert.equal(qs.length * SECONDS_PER_QUESTION, 75 * 60);
+  assert.equal(new Set(qs.map(q => q.id)).size, 50);
+  assert.equal(qs.map(q => LETTERS[q.answer]).join(''), 'EECABAEAEHCAACEDAEDHDBEBDHEJFBBBBCECEACCEEDACCDEDC');
+  assert.deepEqual(qs.flatMap((q, i) => q.image ? [i + 1] : []), [39, 42]);
+  assert.deepEqual(qs.flatMap((q, i) => q.labs ? [i + 1] : []), [6, 8, 19, 28, 29, 32, 37, 43, 44, 47, 49]);
+  assert.match(qs[5].stem2, /70%/);
+  assert.deepEqual(qs[27].options.map(o => o.t), qs[28].options.map(o => o.t));
+  assert.match(qs[29].options[1].t, /eosinophils/);
+  for (const q of qs) {
+    assert.ok(q.ask.endsWith('?') && q.stem.includes('{{') && q.options[q.answer], q.id);
+    assert.ok(q.options.every((o, i) => LETTERS[i] && o.t && o.why), q.id);
+    if (q.image) assert.ok(existsSync(new URL('../public' + q.image.src, import.meta.url)), q.id);
+  }
+});
