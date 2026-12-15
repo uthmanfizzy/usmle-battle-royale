@@ -1,6 +1,6 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings } from './FARatings';
-import { CMS_CONCISE_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { CMS_CONCISE_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, PSYCHIATRY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -1076,6 +1076,7 @@ export default function Nbme({ onExit }) {
           {[
             ['Neurology CMS Forms', NEUROLOGY_CMS_FORMS, '🧠', 'Learn or timed exam'],
             ['Internal Medicine CMS Forms', INTERNAL_MEDICINE_CMS_FORMS, '🩺', 'Learn or timed exam'],
+            ['Psychiatry CMS Forms', PSYCHIATRY_CMS_FORMS, '🧩', 'Learn or timed exam'],
             ['CMS Concise', CMS_CONCISE_FORMS, '⚡', 'Short cases with high-yield explanations'],
           ].map(([title, list, icon, description]) => (
             <Fragment key={title}>

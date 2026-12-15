@@ -85,7 +85,24 @@ export const INTERNAL_MEDICINE_CMS_FORMS = [
   },
 ];
 
-export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS];
+export const PSYCHIATRY_CMS_FORMS = [
+  {
+    id: 'cms-psych-3',
+    name: 'Psychiatry CMS Form 3',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option and lab tables. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./psych3').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-4',
+    name: 'Psychiatry CMS Form 4',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option. Part of option E in question 10 is cut off in the source, so its explanation is completed from the rest of the answer.',
+    count: 50,
+    load: () => import('./psych4').then(m => m.default),
+  },
+];
+
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS];
 
 export const CMS_CONCISE_FORMS = [
   {
