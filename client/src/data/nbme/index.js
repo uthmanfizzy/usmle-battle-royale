@@ -145,9 +145,26 @@ export const OBGYN_CMS_FORMS = [
     count: 50,
     load: () => import('./obgyn5').then(m => m.default),
   },
+  {
+    id: 'cms-obgyn-8',
+    name: 'ObGyn CMS Form 8',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, a lab table, a fetal heart tracing and a clinical photograph.',
+    count: 50,
+    load: () => import('./obgyn8').then(m => m.default),
+  },
 ];
 
-export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS];
+export const FAMILY_MEDICINE_CMS_FORMS = [
+  {
+    id: 'cms-fm-2',
+    name: 'Family Medicine CMS Form 2',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and five pictures (skin, Gram stain, blood smear).',
+    count: 50,
+    load: () => import('./fm2').then(m => m.default),
+  },
+];
+
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS];
 
 export const CMS_CONCISE_FORMS = [
   {
