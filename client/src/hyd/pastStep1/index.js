@@ -588,6 +588,12 @@ export const PAPERS = [
     source: 'Undated list of about 150 recalls with answer options and notes in Arabic',
     count: 68, load: () => import('./recallSet76.js').then(m => m.RECALL_SET_76),
   },
+  {
+    id: 's1-x77', step: 1, year: 0, month: null, order: 77,
+    title: 'Recall set 77',
+    source: 'The English part (items 180-219) of a long recall list whose earlier items are in Arabic (recall compilation)',
+    count: 39, load: () => import('./recallSet77.js').then(m => m.RECALL_SET_77),
+  },
 
 ];
 
