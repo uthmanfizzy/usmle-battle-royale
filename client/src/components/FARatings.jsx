@@ -51,15 +51,22 @@ export function useFaRatings(mode, ids) {
     const h = authHeaders();
     if (!h || !key) return undefined;
     let live = true;
-    fetch(`${SERVER_URL}/api/fa-ratings?mode=${mode}&ids=${encodeURIComponent(key)}`, { headers: h })
-      .then(r => r.json())
-      .then(d => {
-        if (!live) return;
-        // A rating chosen while the initial request was in flight wins.
-        setRatings(current => ({ ...d.ratings, ...current }));
-        if (d.reason === 'missing_table') setProblem('missing_table');
-      })
-      .catch(() => {});
+    // The server reads at most 200 ids a request, so a long run (a CMS mix)
+    // asks in chunks.
+    const all = key.split(',');
+    const chunks = [];
+    for (let i = 0; i < all.length; i += 200) chunks.push(all.slice(i, i + 200).join(','));
+    chunks.forEach(chunk => {
+      fetch(`${SERVER_URL}/api/fa-ratings?mode=${mode}&ids=${encodeURIComponent(chunk)}`, { headers: h })
+        .then(r => r.json())
+        .then(d => {
+          if (!live) return;
+          // A rating chosen while the initial request was in flight wins.
+          setRatings(current => ({ ...d.ratings, ...current }));
+          if (d.reason === 'missing_table') setProblem('missing_table');
+        })
+        .catch(() => {});
+    });
     return () => { live = false; };
   }, [mode, key]);
 

@@ -95,6 +95,7 @@ const FAImages          = lazy(() => import('./components/FAImages'));
 const FAHYQs            = lazy(() => import('./components/FAHYQs'));
 const FAJourney         = lazy(() => import('./components/FAJourney'));
 const InnerCircle       = lazy(() => import('./components/InnerCircle'));
+const DivineIntervention = lazy(() => import('./components/DivineIntervention'));
 const HyBlitz           = lazy(() => import('./components/HyBlitz'));
 const MinigameHaven     = lazy(() => import('./components/haven/MinigameHaven'));
 const Nbme              = lazy(() => import('./components/Nbme'));
@@ -283,6 +284,7 @@ function PageRoutes() {
       <Route path="/fa-journey" element={<RouteErrorBoundary name="FAJourney"><FAJourney /></RouteErrorBoundary>} />
       {/* Inner Circle — Story Mode's Step 2 CK campaign; its Qbank, system by system. */}
       <Route path="/inner-circle" element={<RouteErrorBoundary name="InnerCircle"><InnerCircle /></RouteErrorBoundary>} />
+      <Route path="/divine-intervention" element={<RouteErrorBoundary name="DivineIntervention"><DivineIntervention /></RouteErrorBoundary>} />
       {/* HY Blitz — Online, Step 1 and Step 2 CK: two-player rapid-fire HY questions. */}
       <Route path="/hy-blitz" element={<RouteErrorBoundary name="HyBlitz"><HyBlitz /></RouteErrorBoundary>} />
       <Route path="/minigame-haven" element={<RouteErrorBoundary name="MinigameHaven"><MinigameHaven /></RouteErrorBoundary>} />

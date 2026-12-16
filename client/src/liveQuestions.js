@@ -30,7 +30,7 @@ let timer = null;
  */
 export const QUESTION_LENGTHS = ['quick', 'medium', 'long'];
 const LENGTH_OF_MODE = {
-  inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick',
+  inner_circle: 'quick', mw_rapid: 'quick', medrx_rapid: 'quick', divine_intervention: 'quick',
   hy_diseases_rapid: 'quick', hy_pathology_rapid: 'quick', hy_pharmacology_rapid: 'quick',
   cms_concise: 'medium', cms_forms: 'long', nbme: 'long',
   uw_concise: 'medium', inner_circle_ca: 'medium',
