@@ -401,6 +401,12 @@ export const PAPERS = [
     source: 'One student\'s numbered list of Step 1 recalls with their own answers, undated (recall compilation)',
     count: 102, load: () => import('./recallSet50.js').then(m => m.RECALL_SET_50),
   },
+  {
+    id: 's1-x51', step: 1, year: 0, month: null, order: 51,
+    title: 'Recall set 51',
+    source: 'One student\'s Step 1 recalls in Arabic and English from a third-quarter sitting, year unclear (recall compilation)',
+    count: 180, load: () => import('./recallSet51.js').then(m => m.RECALL_SET_51),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
