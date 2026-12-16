@@ -642,6 +642,12 @@ export const PAPERS = [
     source: 'Undated list of 96 topic recalls written as clinical-vignette notes (recall compilation)',
     count: 58, load: () => import('./recallSet84.js').then(m => m.RECALL_SET_84),
   },
+  {
+    id: 's1-x85', step: 1, year: 0, month: null, order: 85,
+    title: 'Recall set 85',
+    source: 'One student\'s recalls of a 5 July sitting (year not given), grouped by subject (recall compilation)',
+    count: 116, load: () => import('./recallSet85.js').then(m => m.RECALL_SET_85),
+  },
 
 ];
 
