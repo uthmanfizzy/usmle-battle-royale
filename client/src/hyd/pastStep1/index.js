@@ -564,6 +564,12 @@ export const PAPERS = [
     source: 'Undated list of 140 recalled topics annotated with First Aid page references',
     count: 66, load: () => import('./recallSet73.js').then(m => m.RECALL_SET_73),
   },
+  {
+    id: 's1-x74', step: 1, year: 0, month: null, order: 74,
+    title: 'Recall set 74',
+    source: 'Undated list of 121 recalled topics annotated with First Aid page references',
+    count: 73, load: () => import('./recallSet74.js').then(m => m.RECALL_SET_74),
+  },
 
 ];
 
