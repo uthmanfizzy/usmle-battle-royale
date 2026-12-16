@@ -479,6 +479,13 @@ export const PAPERS = [
     source: 'Two short English Step 1 recall lists, undated (recall compilation)',
     count: 44, load: () => import('./recallSet60.js').then(m => m.RECALL_SET_60),
   },
+  {
+    id: 's1-x61', step: 1, year: 0, month: null, order: 61,
+    title: 'Recall set 61',
+    source: 'Undated recall list ("Ranvumi")',
+    count: 124, load: () => import('./recallSet61.js').then(m => m.RECALL_SET_61),
+  },
+
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
