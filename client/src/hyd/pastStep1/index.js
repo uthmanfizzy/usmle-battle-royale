@@ -498,6 +498,12 @@ export const PAPERS = [
     source: 'Undated numbered recall list with remembered answer choices',
     count: 169, load: () => import('./recallSet62.js').then(m => m.RECALL_SET_62),
   },
+  {
+    id: 's1-x63', step: 1, year: 0, month: null, order: 63,
+    title: 'Recall set 63',
+    source: 'Notes on a Step 1 sitting in the 2nd quarter of 2014 ("Bipolar Bear", Aleppo), mostly in Arabic',
+    count: 127, load: () => import('./recallSet63.js').then(m => m.RECALL_SET_63),
+  },
 
 ];
 
