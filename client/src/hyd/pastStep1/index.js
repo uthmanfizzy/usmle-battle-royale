@@ -696,6 +696,12 @@ export const PAPERS = [
     source: 'Recalls from the fuller copy of the sherko list not already in set 82 (recall compilation)',
     count: 53, load: () => import('./recallSet93.js').then(m => m.RECALL_SET_93),
   },
+  {
+    id: 's1-x94', step: 1, year: 0, month: null, order: 94,
+    title: 'Recall set 94',
+    source: 'A question-and-answer table of about 280 recalls with the compiler\'s answers (recall compilation)',
+    count: 199, load: () => import('./recallSet94.js').then(m => m.RECALL_SET_94),
+  },
 
 ];
 
