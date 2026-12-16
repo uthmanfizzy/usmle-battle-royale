@@ -77,4 +77,6 @@ export const RECALLS_2016_MAR = [
   Q(67, 'Physiology', 'An IV drug user has respiratory acidosis. What is the mechanism?', 'Hypoventilation', ['Hyperventilation', 'Vomiting', 'Diarrhea'], 'Opioids depress breathing.'),
   Q(69, 'Pharmacology', 'A month after starting an ACE inhibitor, creatinine rises. What is the mechanism?', 'Loss of angiotensin II constriction of the efferent arteriole', ['Afferent constriction', 'Allergic interstitial nephritis', 'Tubular toxicity'], 'GFR falls, especially with renal artery stenosis.'),
   Q(72, 'Immunology', 'Three months after kidney transplant, biopsy shows many CD8+ cells. Why?', 'CD8+ cells recognize foreign MHC I on graft cells', ['CD4+ cells recognize MHC I', 'CD8+ cells recognize foreign MHC II', 'CD8+ cells recognize antibodies on the graft'], 'Acute cellular rejection.'),
+  // Recall added later
+  Q(77, 'Physiology', 'During exercise, where does blood flow increase the most?', 'Skeletal muscle', ['Kidney', 'Skin', 'Splanchnic organs'], 'Muscle flow can rise over 20-fold; renal and gut flow fall.'),
 ];
