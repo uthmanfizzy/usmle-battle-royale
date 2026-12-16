@@ -234,6 +234,12 @@ export const PAPERS = [
     count: 156, load: () => import('./recalls2018may').then(m => m.RECALLS_2018_MAY),
   },
   {
+    id: 's1-2016-03', step: 1, year: 2016, month: 3,
+    title: 'March 2016',
+    source: 'One student\'s recalls of a Step 1 sitting in Beirut, first quarter (March) 2016, in Arabic (recall compilation)',
+    count: 48, load: () => import('./recalls2016mar.js').then(m => m.RECALLS_2016_MAR),
+  },
+  {
     id: 's1-2016-04', step: 1, year: 2016, month: 4,
     title: 'April 2016',
     source: 'A team-written list of Step 1 recalls headed "Team work April 2016" (recall compilation)',
