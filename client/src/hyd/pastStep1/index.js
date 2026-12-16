@@ -540,6 +540,12 @@ export const PAPERS = [
     source: 'Undated list of 85 recalls, many with the student\'s chosen answer',
     count: 51, load: () => import('./recallSet69.js').then(m => m.RECALL_SET_69),
   },
+  {
+    id: 's1-x70', step: 1, year: 0, month: null, order: 70,
+    title: 'Recall set 70',
+    source: '"The Yellow Blanket", an undated list of 216 recalls with answers',
+    count: 134, load: () => import('./recallSet70.js').then(m => m.RECALL_SET_70),
+  },
 
 ];
 
