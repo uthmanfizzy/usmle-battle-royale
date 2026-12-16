@@ -552,6 +552,12 @@ export const PAPERS = [
     source: 'Undated list of 78 recalls, plus the extra items of a longer copy of set 69\'s list',
     count: 47, load: () => import('./recallSet71.js').then(m => m.RECALL_SET_71),
   },
+  {
+    id: 's1-x72', step: 1, year: 0, month: null, order: 72,
+    title: 'Recall set 72',
+    source: 'Undated list of 192 recalls with answers and remembered options',
+    count: 104, load: () => import('./recallSet72.js').then(m => m.RECALL_SET_72),
+  },
 
 ];
 
