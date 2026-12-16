@@ -606,6 +606,18 @@ export const PAPERS = [
     source: '"Bidaya": one student\'s undated list of 63 recalls with options and notes (recall compilation)',
     count: 49, load: () => import('./recallSet79.js').then(m => m.RECALL_SET_79),
   },
+  {
+    id: 's1-x80', step: 1, year: 0, month: null, order: 80,
+    title: 'Recall set 80',
+    source: 'One student\'s undated list of 81 recalls, partly reworked from the IL-12 and sherko lists (recall compilation)',
+    count: 56, load: () => import('./recallSet80.js').then(m => m.RECALL_SET_80),
+  },
+  {
+    id: 's1-x81', step: 1, year: 0, month: null, order: 81,
+    title: 'Recall set 81',
+    source: 'The "IL-12" list: an undated list of about 184 recalls with the student\'s picks (recall compilation)',
+    count: 114, load: () => import('./recallSet81.js').then(m => m.RECALL_SET_81),
+  },
 
 ];
 
