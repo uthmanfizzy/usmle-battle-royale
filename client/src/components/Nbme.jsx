@@ -1,6 +1,6 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings } from './FARatings';
-import { CMS_CONCISE_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
+import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -197,7 +197,7 @@ function Burst() {
 
 // ── The question itself (shared by Learn, Exam and Review) ──────────────────
 function CmsRecall({ recall, id }) {
-  if (!recall.signedIn) return <p className="nb-tip">Sign in to save your CMS recall ratings.</p>;
+  if (!recall.signedIn) return <p className="nb-tip">Sign in to save your recall ratings.</p>;
   return (
     <div className="nb-recall" role="group" aria-label="Rate your recall">
       <strong>How well did you know it?</strong>
@@ -213,7 +213,7 @@ function CmsRecall({ recall, id }) {
       ))}
       {recall.problem && <p role="alert">{recall.problem === 'failed'
         ? 'Could not sync ratings. Check your connection and rate again.'
-        : 'CMS rating storage needs a database update. Changes are not saved.'}</p>}
+        : 'Rating storage for these forms needs a database update. Changes are not saved.'}</p>}
     </div>
   );
 }
@@ -290,7 +290,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
       {floating && clue && pos && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} pos={pos} floating />}
       <div className="nb-q-meta">
         <span className="nb-q-num">Question <b>{number}</b> <span>of {total}</span></span>
-        {showClues && <span className="nb-topic">{q.topic}</span>}
+        {showClues && <span className="nb-topic">{q.form ? `${q.form} · ` : ''}{q.topic}</span>}
       </div>
 
       {q.original && (
@@ -942,6 +942,166 @@ function Review({ recall, form, block, result, start, onBack, prefs, update }) {
   );
 }
 
+// ── CMS Mix: questions drawn from several CMS forms ─────────────────────────
+const MIX_ID = 'cms-mix';
+const MIX_KEY = 'mv_nbme_mix';
+const MIX_COUNTS = [10, 20, 40, 50, 100];
+
+function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function MixBuilder({ folders, onBuild, onBack, prefs, update }) {
+  const [cfg, setCfg] = useState(() => {
+    const c = load(MIX_KEY, null) || {};
+    const known = new Set(CMS_FORMS.map(f => f.id));
+    return { forms: (c.forms || []).filter(id => known.has(id)), count: c.count || 40, ratings: c.ratings || [], order: c.order || 'random' };
+  });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const mine = useMyFaRatings('cms_forms', true);
+  useEffect(() => { save(MIX_KEY, cfg); }, [cfg]);
+
+  const picked = new Set(cfg.forms);
+  const chosen = CMS_FORMS.filter(f => picked.has(f.id));
+  const pool = chosen.reduce((n, f) => n + (f.count || 0), 0);
+  const filtering = cfg.ratings.length > 0;
+  const count = Math.max(1, Math.min(cfg.count || 1, pool || 1));
+  const set = (patch) => setCfg(c => ({ ...c, ...patch }));
+  const toggleForms = (ids, on) => {
+    const next = new Set(cfg.forms);
+    ids.forEach(id => (on ? next.add(id) : next.delete(id)));
+    set({ forms: CMS_FORMS.map(f => f.id).filter(id => next.has(id)) });
+    sfx.select();
+  };
+  const toggleRating = (key) => {
+    set({ ratings: cfg.ratings.includes(key) ? cfg.ratings.filter(k => k !== key) : [...cfg.ratings, key] });
+    sfx.select();
+  };
+  const ratedCount = (key) => (key === 'unrated' ? null : Object.values(mine.ratings).filter(r => r === key).length);
+
+  async function build() {
+    if (!chosen.length || busy) return;
+    setBusy(true); setError('');
+    try {
+      const loaded = await Promise.all(chosen.map(f => f.load().then(blocks => ({ f, blocks }))));
+      let qs = loaded.flatMap(({ f, blocks }) => blocks.flatMap(b => (b.questions || []).map(q => ({ ...q, form: f.name }))));
+      if (filtering) qs = qs.filter(q => cfg.ratings.includes(mine.ratings[q.id] || 'unrated'));
+      if (!qs.length) { setError('No questions match. Pick more forms or other ratings.'); setBusy(false); return; }
+      const pickedQs = shuffled(qs.map((q, i) => ({ q, i }))).slice(0, count);
+      if (cfg.order === 'form') pickedQs.sort((a, b) => a.i - b.i);
+      const take = pickedQs.map(x => x.q);
+      onBuild(take, chosen);
+    } catch {
+      setError('Could not load the forms. Try again or reload this page.');
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="nb-topline">
+        <button type="button" className="nb-back" onClick={onBack}>← All forms</button>
+        <span className="nb-top-r"><MusicButton /><DisplayMenu prefs={prefs} update={update} /></span>
+      </div>
+      <header className="nb-hero">
+        <span className="nb-hero-badge" aria-hidden="true">🎲</span>
+        <span className="nb-eyebrow">CMS Forms · Custom block</span>
+        <h1>Mix <span className="nb-grad">CMS Forms</span></h1>
+        <p>Pick any CMS forms, choose how many questions you want, and take them as one block in Learn or Exam mode. Recall ratings are shared with the forms themselves.</p>
+      </header>
+
+      <section className="nb-mix-sec" aria-labelledby="nb-mix-forms">
+        <div className="nb-mix-h">
+          <h2 id="nb-mix-forms">1. Forms <small>{chosen.length} picked · {pool} questions</small></h2>
+          <span className="nb-mix-all">
+            <button type="button" className="nb-link" onClick={() => toggleForms(CMS_FORMS.map(f => f.id), true)}>Select all</button>
+            <button type="button" className="nb-link" onClick={() => toggleForms(CMS_FORMS.map(f => f.id), false)} disabled={!chosen.length}>Clear</button>
+          </span>
+        </div>
+        <div className="nb-mix-folders">
+          {folders.map(({ id, title, list, icon }) => {
+            const ids = list.map(f => f.id);
+            const all = ids.every(x => picked.has(x));
+            return (
+              <fieldset key={id} className="nb-mix-folder">
+                <legend>
+                  <label className="nb-mix-check">
+                    <input type="checkbox" checked={all} ref={el => { if (el) el.indeterminate = !all && ids.some(x => picked.has(x)); }}
+                      onChange={() => toggleForms(ids, !all)} />
+                    <span aria-hidden="true">{icon}</span> {title}
+                  </label>
+                </legend>
+                {list.map(f => (
+                  <label key={f.id} className={`nb-mix-form${picked.has(f.id) ? ' is-on' : ''}`}>
+                    <input type="checkbox" checked={picked.has(f.id)} onChange={() => toggleForms([f.id], !picked.has(f.id))} />
+                    <span>{f.name.replace(/^.* CMS /, '')}</span>
+                    <small>{f.count}</small>
+                  </label>
+                ))}
+              </fieldset>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="nb-mix-sec" aria-labelledby="nb-mix-count">
+        <div className="nb-mix-h"><h2 id="nb-mix-count">2. Number of questions</h2></div>
+        <div className="nb-mix-count">
+          {MIX_COUNTS.map(n => (
+            <button key={n} type="button" className={`nb-chip${cfg.count === n ? ' is-on' : ''}`} aria-pressed={cfg.count === n}
+              disabled={!!pool && n > pool} onClick={() => { set({ count: n }); sfx.select(); }}>{n}</button>
+          ))}
+          <button type="button" className={`nb-chip${pool && cfg.count >= pool ? ' is-on' : ''}`} disabled={!pool}
+            onClick={() => { set({ count: pool }); sfx.select(); }}>All{pool ? ` (${pool})` : ''}</button>
+          <label className="nb-mix-num">Custom
+            <input type="number" min="1" max={pool || undefined} value={cfg.count}
+              onChange={e => set({ count: Math.max(1, Math.floor(Number(e.target.value) || 1)) })} />
+          </label>
+        </div>
+        <p className="nb-mix-note">Exam time: {fmtTime(count * SECONDS_PER_QUESTION)} (90 seconds a question).</p>
+      </section>
+
+      <section className="nb-mix-sec" aria-labelledby="nb-mix-rate">
+        <div className="nb-mix-h"><h2 id="nb-mix-rate">3. Only questions I rated <small>optional</small></h2></div>
+        {mine.signedIn ? (
+          <div className="nb-mix-count">
+            {FA_RATING_FILTERS.map(item => {
+              const n = ratedCount(item.key);
+              return (
+                <button key={item.key} type="button" className={`nb-chip${cfg.ratings.includes(item.key) ? ' is-on' : ''}`}
+                  aria-pressed={cfg.ratings.includes(item.key)} onClick={() => toggleRating(item.key)}>
+                  <span aria-hidden="true">{item.icon}</span> {item.label}{n != null ? ` (${n})` : ''}
+                </button>
+              );
+            })}
+          </div>
+        ) : <p className="nb-mix-note">Sign in to draw questions by your recall ratings.</p>}
+        <p className="nb-mix-note">{filtering ? 'Only questions with one of these ratings are drawn. If fewer match, you get all that match.' : 'No rating filter: any question from the picked forms can be drawn.'}</p>
+      </section>
+
+      <section className="nb-mix-sec" aria-labelledby="nb-mix-order">
+        <div className="nb-mix-h"><h2 id="nb-mix-order">4. Order</h2></div>
+        <div className="nb-mix-count">
+          {[['random', 'Shuffled'], ['form', 'Form order']].map(([id, label]) => (
+            <button key={id} type="button" className={`nb-chip${cfg.order === id ? ' is-on' : ''}`} aria-pressed={cfg.order === id}
+              onClick={() => { set({ order: id }); sfx.select(); }}>{label}</button>
+          ))}
+        </div>
+      </section>
+
+      {error && <p role="alert" className="nb-mix-error">{error}</p>}
+      <div className="nb-row nb-mix-go">
+        <button type="button" className="nb-btn nb-btn--go" disabled={!chosen.length || busy} onClick={build}>
+          {busy ? 'Loading…' : chosen.length ? `Build ${count}-question block` : 'Pick at least one form'} <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </>
+  );
+}
+
 // ── Hub ─────────────────────────────────────────────────────────────────────
 const CMS_FOLDERS = [
   { id: 'neuro', title: 'Neurology CMS', list: NEUROLOGY_CMS_FORMS, icon: '🧠', description: 'Learn or timed exam' },
@@ -973,6 +1133,8 @@ export default function Nbme({ onExit }) {
   const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
 
   const block = form?.blocks?.find(b => b.id === blockId);
+  const isMix = form?.id === MIX_ID;
+  const home = isMix ? 'mix' : 'blocks';   // where "back" from a block goes
   const runKey = form && block && mode ? `${RUN_KEY}:${form.id}:${block.id}:${mode}` : null;
   const saved = runKey ? load(runKey, null) : null;
 
@@ -1037,9 +1199,30 @@ export default function Nbme({ onExit }) {
       </div>
     </MusicCtx.Provider>
   );
-  const isCms = form?.id.startsWith('cms-');
-  const cmsRatings = useFaRatings('cms_forms', isCms ? block?.questions.map(q => q.id) : []);
-  const recall = isCms ? cmsRatings : null;
+  /** Open a mixed block built from several CMS forms. Any saved run of an older mix is dropped. */
+  function startMix(questions, picked) {
+    ['learn', 'exam'].forEach(m => save(`${RUN_KEY}:${MIX_ID}:mix:${m}`, null));
+    const names = picked.length > 3 ? `${picked.length} CMS forms` : picked.map(f => f.name).join(', ');
+    setForm({
+      id: MIX_ID, name: 'CMS Mix', blurb: `${questions.length} questions from ${names}.`,
+      blocks: [{ id: 'mix', name: `${questions.length} mixed questions`, questions }],
+    });
+    setBlockId('mix'); setMode(null); nav('mode');
+  }
+
+  // Recall ratings: CMS forms share 'cms_forms' (concise versions and mixes
+  // reuse the full form's ids); NBME forms use 'nbme_forms', keyed
+  // <form id>-<question id> because question ids repeat across forms.
+  const isCms = !!form?.id.startsWith('cms-');
+  const ratingId = useCallback(id => (isCms ? String(id) : `${form?.id}-${id}`), [isCms, form?.id]);
+  const rawRatings = useFaRatings(isCms ? 'cms_forms' : 'nbme_forms', form && block ? block.questions.map(q => ratingId(q.id)) : []);
+  const recall = useMemo(() => {
+    if (!form) return null;
+    if (isCms) return rawRatings;
+    const ratings = {};
+    block?.questions.forEach(q => { const r = rawRatings.ratings[ratingId(q.id)]; if (r) ratings[q.id] = r; });
+    return { ...rawRatings, ratings, rate: (id, r) => rawRatings.rate(ratingId(id), r) };
+  }, [form, isCms, block, rawRatings, ratingId]);
   const shared = { prefs, update };
 
   if (view === 'run' && block) {
@@ -1052,11 +1235,19 @@ export default function Nbme({ onExit }) {
     return shell(
       <Results recall={recall} form={form} block={block} mode={mode} result={result} {...shared}
         onReview={(i) => { setReviewStart(i); setReviewFrom('results'); nav('review'); }}
-        onRetake={() => begin(mode, true)} onBack={() => nav('blocks')} />,
+        onRetake={() => begin(mode, true)} onBack={() => nav(home)} />,
     );
   }
   if (view === 'review' && result && block) {
     return shell(<Review recall={recall} key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
+  }
+  if (view === 'mix') {
+    return shell(
+      <div className="nb-page nb-page--mix">
+        <MixBuilder folders={CMS_FOLDERS.filter(f => f.id !== 'concise')} {...shared}
+          onBack={() => nav('forms')} onBuild={startMix} />
+      </div>,
+    );
   }
   if (view === 'images') {
     return shell(
@@ -1125,6 +1316,14 @@ export default function Nbme({ onExit }) {
             </section>
             <section className="nb-col nb-col--cms" aria-labelledby="nb-h-cms">
               <h2 id="nb-h-cms">CMS Forms</h2>
+              <button type="button" className="nb-analyze-cta nb-mix-cta" onClick={() => { forms.cancel(); nav('mix'); }}>
+                <span className="nb-analyze-icon" aria-hidden="true">🎲</span>
+                <span className="nb-analyze-t">
+                  <b>Mix CMS Forms</b>
+                  <small>Pick any forms across specialties, choose how many questions, and take them as one block.</small>
+                </span>
+                <span className="nb-analyze-go" aria-hidden="true">→</span>
+              </button>
               {CMS_FOLDERS.map(({ id, title, list, icon, description }) => {
                 const open = cmsFolder === id;
                 return (
@@ -1250,7 +1449,7 @@ export default function Nbme({ onExit }) {
       {view === 'mode' && form && block && (
         <>
           <div className="nb-topline">
-            <button type="button" className="nb-back" onClick={() => nav('blocks')}>← {form.name}</button>
+            <button type="button" className="nb-back" onClick={() => nav(home)}>← {isMix ? 'Mix builder' : form.name}</button>
             <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">

@@ -6506,8 +6506,10 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // hy-rapid-ratings-migration.sql. fa_journey (FA Clinical Journeys, question_id =
 // the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
 // past_usmle (Past USMLE, question_id = <paper id>-<index>, eg s1-2023-06-12)
-// needs past-usmle-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle', 'cms_forms'];
+// needs past-usmle-ratings-migration.sql. nbme_forms (NBME self-assessment
+// forms, question_id = <form id>-<question id>, eg nbme13-13-1-1) needs
+// nbme-forms-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle', 'cms_forms', 'nbme_forms'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {

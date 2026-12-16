@@ -1206,3 +1206,37 @@
 @media (max-width: 820px) {
   .nb-home-split { grid-template-columns: 1fr; gap: 10px; }
 }
+
+/* ── Mix CMS Forms (MixBuilder in Nbme.jsx) ───────────────────────────────── */
+.nb-mix-cta { margin: 0 0 14px; }
+.nb-mix-sec { margin: 0 0 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.nb-mix-h { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.nb-mix-h h2 { margin: 0; font-size: 17px; }
+.nb-mix-h h2 small { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.nb-mix-all { display: flex; gap: 10px; }
+.nb-mix-folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.nb-mix-folder { margin: 0; padding: 8px 10px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); min-width: 0; }
+.nb-mix-folder legend { padding: 0 4px; font-weight: 700; }
+.nb-mix-check, .nb-mix-form { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.nb-mix-check input, .nb-mix-form input { accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.nb-mix-form { padding: 6px 8px; border-radius: 10px; font-size: 14px; color: var(--ink-2); }
+.nb-mix-form:hover { background: var(--accent-soft); }
+.nb-mix-form.is-on { color: var(--ink); font-weight: 600; }
+.nb-mix-form small { margin-left: auto; color: var(--ink-3); font-weight: 600; }
+.nb-mix-count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nb-chip {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px;
+  color: var(--ink); background: var(--paper-2); border: 1px solid var(--line-2);
+  transition: border-color .2s, background .2s;
+}
+.nb-chip:hover:not(:disabled) { border-color: var(--accent); }
+.nb-chip.is-on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.nb-chip:disabled { opacity: .45; cursor: not-allowed; }
+.nb-mix-num { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.nb-mix-num input {
+  width: 90px; font: inherit; font-size: 14px; color: var(--ink); background: var(--paper-2);
+  border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px;
+}
+.nb-mix-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.nb-mix-error { color: var(--wrong, #e5484d); font-weight: 600; }
+.nb-mix-go { justify-content: center; margin-bottom: 30px; }
