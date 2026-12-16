@@ -57,42 +57,54 @@ import rapidP3a from './bank/rapid_p3a';
 import rapidP3b from './bank/rapid_p3b';
 import rapidP3c from './bank/rapid_p3c';
 import rapidP3d from './bank/rapid_p3d';
+import imP4 from './bank/im_p4';
+import neuroP4 from './bank/neuro_p4';
+import surgP4 from './bank/surg_p4';
+import psychP4 from './bank/psych_p4';
+import hemeP4 from './bank/heme_p4';
+import idP4 from './bank/id_p4';
+import dermP4 from './bank/derm_p4';
+import fmP4 from './bank/fm_p4';
+import riskP4 from './bank/risk_p4';
+import pharmP4 from './bank/pharm_p4';
+import ethicsP4 from './bank/ethics_p4';
+import rapidP4a from './bank/rapid_p4a';
 
 export const FOLDERS = [
   { id: 'im', num: '01', group: 'specialty', icon: '🫀', name: 'Internal Medicine',
     blurb: 'Cardiology, Pulmonology, GI, Renal, Endocrinology, Rheumatology',
-    cards: [...imCardio, ...imPulm, ...imGi, ...imRenal, ...imEndo, ...imRheum, ...imP2a, ...imP2b, ...imP3a, ...imP3b] },
+    cards: [...imCardio, ...imPulm, ...imGi, ...imRenal, ...imEndo, ...imRheum, ...imP2a, ...imP2b, ...imP3a, ...imP3b, ...imP4] },
   { id: 'neuro', num: '02', group: 'specialty', icon: '🧠', name: 'Neurology',
-    blurb: 'Neuro shelf reviews, CNS infections', cards: [...neuro, ...neuroEye, ...neuroP2a, ...neuroP2b] },
+    blurb: 'Neuro shelf reviews, CNS infections', cards: [...neuro, ...neuroEye, ...neuroP2a, ...neuroP2b, ...neuroP4] },
   { id: 'peds', num: '03', group: 'specialty', icon: '🧸', name: 'Pediatrics',
     blurb: 'Pediatric diseases, congenital disorders, genetics', cards: [...peds, ...pedsP2, ...pedsP3] },
   { id: 'obgyn', num: '04', group: 'specialty', icon: '🤰', name: 'Obstetrics & Gynecology',
     blurb: 'Obstetrics, gynecology, breast pathology', cards: [...obgyn, ...obgynP2, ...obgynP3] },
   { id: 'surg', num: '05', group: 'specialty', icon: '🔪', name: 'Surgery',
-    blurb: 'General surgery, trauma, abdominal surgery', cards: [...surg, ...surgP3] },
+    blurb: 'General surgery, trauma, abdominal surgery', cards: [...surg, ...surgP3, ...surgP4] },
   { id: 'psych', num: '06', group: 'specialty', icon: '🛋️', name: 'Psychiatry',
-    blurb: 'Psychiatric disorders, substance use', cards: [...psych, ...psychP3] },
+    blurb: 'Psychiatric disorders, substance use', cards: [...psych, ...psychP3, ...psychP4] },
   { id: 'heme', num: '07', group: 'specialty', icon: '🩸', name: 'Hematology & Oncology',
-    blurb: 'Anemia, malignancies, transfusion reactions', cards: [...heme, ...hemeP2, ...hemeP3] },
+    blurb: 'Anemia, malignancies, transfusion reactions', cards: [...heme, ...hemeP2, ...hemeP3, ...hemeP4] },
   { id: 'id', num: '08', group: 'specialty', icon: '🦠', name: 'Infectious Diseases',
-    blurb: 'Microbiology, antibiotics, vaccines, prophylaxis', cards: [...id, ...idP2, ...idP2b, ...idP3] },
+    blurb: 'Microbiology, antibiotics, vaccines, prophylaxis', cards: [...id, ...idP2, ...idP2b, ...idP3, ...idP4] },
   { id: 'derm', num: '09', group: 'specialty', icon: '🧴', name: 'Dermatology',
-    blurb: 'Rashes, blistering disease, skin cancer, skin infections', cards: derm },
+    blurb: 'Rashes, blistering disease, skin cancer, skin infections', cards: [...derm, ...dermP4] },
   { id: 'em', num: '10', group: 'specialty', icon: '🚑', name: 'Emergency Medicine',
     blurb: 'ACLS, toxicology, electrolyte emergencies', cards: [...em, ...emP2, ...emP3] },
   { id: 'fm', num: '11', group: 'specialty', icon: '🏡', name: 'Family Medicine',
-    blurb: 'Preventive medicine, screening, vaccines, chronic care', cards: [...fm, ...fmP3] },
+    blurb: 'Preventive medicine, screening, vaccines, chronic care', cards: [...fm, ...fmP3, ...fmP4] },
 
   { id: 'risk', num: '12', group: 'hy', icon: '⚠️', name: 'Risk Factors',
-    blurb: 'The #1 risk factor, OB, cancer and infection risk factors', cards: [...risk, ...riskP2, ...riskP2b, ...riskP3] },
+    blurb: 'The #1 risk factor, OB, cancer and infection risk factors', cards: [...risk, ...riskP2, ...riskP2b, ...riskP3, ...riskP4] },
   { id: 'pharm', num: '13', group: 'hy', icon: '💊', name: 'Pharmacology',
-    blurb: 'Drug classes, adverse effects, antidotes', cards: [...pharm, ...pharmP2] },
+    blurb: 'Drug classes, adverse effects, antidotes', cards: [...pharm, ...pharmP2, ...pharmP4] },
   { id: 'ethics', num: '14', group: 'hy', icon: '⚖️', name: 'Ethics & Patient Safety',
-    blurb: 'Professionalism, communication, patient safety', cards: [...ethics, ...ethicsP2, ...ethicsP3] },
+    blurb: 'Professionalism, communication, patient safety', cards: [...ethics, ...ethicsP2, ...ethicsP3, ...ethicsP4] },
   { id: 'biostats', num: '15', group: 'hy', icon: '📊', name: 'Biostatistics',
     blurb: 'Statistics, bias, social sciences', cards: biostats },
   { id: 'rapid', num: '16', group: 'hy', icon: '⚡', name: 'Rapid Reviews',
-    blurb: 'Radiology signs, mixed next best steps', cards: [...rapid, ...rapidP2, ...rapidP3a, ...rapidP3b, ...rapidP3c, ...rapidP3d] },
+    blurb: 'Radiology signs, mixed next best steps', cards: [...rapid, ...rapidP2, ...rapidP3a, ...rapidP3b, ...rapidP3c, ...rapidP3d, ...rapidP4a] },
 ];
 
 export const GROUPS = [
