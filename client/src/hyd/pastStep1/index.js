@@ -234,6 +234,12 @@ export const PAPERS = [
     count: 156, load: () => import('./recalls2018may').then(m => m.RECALLS_2018_MAY),
   },
   {
+    id: 's1-2016-04', step: 1, year: 2016, month: 4,
+    title: 'April 2016',
+    source: 'A team-written list of Step 1 recalls headed "Team work April 2016" (recall compilation)',
+    count: 51, load: () => import('./recalls2016apr.js').then(m => m.RECALLS_2016_APR),
+  },
+  {
     id: 's1-2016-a', step: 1, year: 2016, month: null,
     title: '2016', label: 'Sitting of 2/3/2016',
     source: 'One student\'s recalls of a Step 1 sitting dated 2/3/2016 (recall compilation)',
@@ -405,7 +411,13 @@ export const PAPERS = [
     id: 's1-x51', step: 1, year: 0, month: null, order: 51,
     title: 'Recall set 51',
     source: 'One student\'s Step 1 recalls in Arabic and English from a third-quarter sitting, year unclear (recall compilation)',
-    count: 180, load: () => import('./recallSet51.js').then(m => m.RECALL_SET_51),
+    count: 183, load: () => import('./recallSet51.js').then(m => m.RECALL_SET_51),
+  },
+  {
+    id: 's1-x52', step: 1, year: 0, month: null, order: 52,
+    title: 'Recall set 52',
+    source: 'One student\'s numbered Step 1 recalls in Arabic, undated (recall compilation)',
+    count: 32, load: () => import('./recallSet52.js').then(m => m.RECALL_SET_52),
   },
 ];
 
