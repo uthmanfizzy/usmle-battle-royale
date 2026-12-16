@@ -24,6 +24,13 @@ export const PAPERS = [
     count: 815, load: () => import('./step2July2023').then(m => m.STEP2_JULY_2023),
   },
   {
+    id: 's2-2022-12', step: 2, year: 2022, month: 12,
+    title: 'December 2022',
+    source: 'Step 2 CK recall collection dated 12 December 2022 in the filename',
+    pdf: '/past-step1/s2-2022-12.pdf',
+    count: 104, load: () => import('./step2December2022').then(m => m.STEP2_DECEMBER_2022),
+  },
+  {
     id: 's1-2023-07', step: 1, year: 2023, month: 7, day: 19,
     title: 'July 2023',
     source: 'Recalls from a Step 1 sitting, 19 July 2023',

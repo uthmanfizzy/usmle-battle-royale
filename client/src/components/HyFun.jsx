@@ -67,7 +67,7 @@ const TILES = [
   },
   {
     id: 'past', href: '/past-usmle?step=1', icon: '📜', name: 'Past USMLE', tone: 'past',
-    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: April 2023 (182), June 2023 (66) and July 2023 (129). Step 2 CK: 15 July 2023 (815) and 28 July 2023 (117). Checked answers, simple explanations and recall ratings.',
+    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: April 2023 (182), June 2023 (66) and July 2023 (129). Step 2 CK includes both July 2023 papers and the December 2022 collection with its original PDF.',
   },
 ];
 
@@ -87,7 +87,7 @@ const TILES_STEP2 = [
   },
   {
     id: 'past2', href: '/past-usmle?step=2', icon: '📜', name: 'Past USMLE', tone: 'past',
-    sub: 'Step 2 CK questions rebuilt from recalls of real sittings: choose the year and month, then play the paper. Open: 15 July 2023 (815 questions) and 28 July 2023 (117, with exam pictures), with checked answers, simple explanations and recall ratings.',
+    sub: 'Practice the July 2023 papers (815 and 117 questions) or the December 2022 collection (104 questions with links to the original PDF). Review explanations and rate each recall.',
   },
 ];
 

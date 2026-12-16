@@ -195,6 +195,7 @@ export default function PastUsmle({ onExit }) {
           <div className={`ps1-exp ${ok ? 'is-right' : 'is-wrong'}`}>
             <div className="ps1-verdict">{ok ? '✅ Correct' : `❌ The answer is ${LETTERS[item.order.indexOf(q.a)]}: ${q.o[q.a]}`}</div>
             <p className="ps1-why"><b>Why:</b> {q.why}</p>
+            {paper.pdf && <a style={{ color: 'inherit' }} href={`${paper.pdf}#page=${q.n}`} target="_blank" rel="noopener noreferrer">View original notes · page {q.n} ↗</a>}
             {q.note && <p className="ps1-note"><b>From the recall:</b> {q.note}</p>}
             {q.comments?.length > 0 && (
               <section className="ps1-note" aria-label="Comments">
@@ -237,11 +238,14 @@ export default function PastUsmle({ onExit }) {
       <div className="ps1-paper">
         <span className="ps1-kick">{stepInfo?.name} · {yearName(paper.year)} · {paperName(paper)}</span>
         <h2>{paper.title}</h2>
-        <p className="ps1-dim">{paper.source}. {paper.questions.length} questions rebuilt from the recall notes, each with the answer checked and a short explanation.</p>
+        <p className="ps1-dim">{paper.source}. {paper.questions.length} {paper.pdf
+          ? 'practice questions with explanations, one adapted from each page. The original notes include unverified answers.'
+          : 'questions rebuilt from the recall notes, each with the answer checked and a short explanation.'}</p>
         <div className="ps1-subjects">{subjects.map(s => <span key={s} className="ps1-chip ps1-chip--dim">{s}</span>)}</div>
         {sc.seen > 0 && <p className="ps1-dim">Done so far: {sc.seen} of {sc.total}, {sc.right} right.</p>}
         <div className="ps1-actions">
           <button type="button" className="ps1-next" onClick={() => start(paper, 'all')}>Start the paper →</button>
+          {paper.pdf && <a className="ps1-ghost" href={paper.pdf} target="_blank" rel="noopener noreferrer">Open full PDF ↗</a>}
           {missed > 0 && <button type="button" className="ps1-ghost" onClick={() => start(paper, 'missed')}>Only the {missed} I missed</button>}
         </div>
         {mine.signedIn && anyRated && (
