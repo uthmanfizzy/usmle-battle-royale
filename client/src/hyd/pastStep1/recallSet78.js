@@ -1,0 +1,133 @@
+/**
+ * Past Step 1 · Recall set 78: an undated list of about 165 recalls grouped by subject, with answer options and notes in Arabic, from a large recall compilation. Where the student was unsure or wrong, the standard answer is used.
+ *
+ * Each recall was rebuilt into a short question: the correct answer plus
+ * three wrong choices, with a short explanation. Recalls with no clear answer
+ * and repeats were left out; answers follow standard Step 1 teaching.
+ *
+ * Q(n, subject, stem, answer, [wrong choices], why). Choices are shuffled when
+ * played. Only append: a question's position is part of its rating id.
+ */
+const IMG = '/past-step1/recalls/';
+// A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
+const Q = (n, s, q, answer, wrong, why) => {
+  const o = [answer];
+  const notes = [];
+  for (const w of wrong) {
+    const [text, reason] = w.split('|');
+    o.push(text);
+    if (reason) notes.push(`Not ${text}: ${reason}`);
+  }
+  return { n, s, q, o, a: 0, why: [why, ...notes].join(' ') };
+};
+
+export const RECALL_SET_78 = [
+  Q(1, 'Behavioral Science', 'A normally distributed value has mean 120 and SD 10. About 95% of values lie between:', '100 and 140', ['110 and 130', '115 and 125', '90 and 150'], 'Mean ± 2 SD covers about 95%.'),
+  Q(2, 'Behavioral Science', '30% of patients with a disease need surgery, and 2% of those operated get an infection. Chance a patient with the disease gets a post-surgical infection?', '0.006 (0.6%)', ['0.02', '0.32', '0.06'], 'Multiply independent probabilities: 0.3 × 0.02.'),
+  Q(3, 'Behavioral Science', 'Best test to compare mean cholesterol between two groups (Black vs White)?', 'Two-sample t-test', ['Chi-square', 'ANOVA', 'Pearson correlation'], 'Comparing two means uses a t-test; 3+ means uses ANOVA.'),
+  Q(4, 'Behavioral Science', 'ELISA (gold standard) finds 30 diseased patients; a new latex test is positive in 27 of them. Sensitivity of the latex test?', '90%', ['27%', '30%', '10%'], 'Sensitivity = TP / (TP + FN) = 27/30.'),
+  Q(5, 'Behavioral Science', 'Risk is 24% in group 1 and 44% in group 2. Relative risk of group 1 versus group 2?', '0.55', ['1.83', '0.20', '20'], 'RR = 24/44.'),
+  Q(6, 'Behavioral Science', 'A woman\'s mammogram was normal. Her husband calls asking for the result. Best response?', 'I cannot share her results without her permission', ['Tell him it was normal', 'Ask him to come in to hear it', 'Send him a copy'], 'Confidentiality applies to spouses.'),
+  Q(7, 'Behavioral Science', 'A patient with end-stage colon cancer (prognosis < 6 months) wants hospice and has discussed it with his wife. Best response?', 'Arrange hospice now and keep caring for him', ['Refer to oncology to confirm survival first', 'Hospice is only for the last week of life', 'He must try more chemotherapy first'], 'Respect autonomy; hospice eligibility is a prognosis under 6 months.'),
+  Q(8, 'Behavioral Science', 'A child from a car crash needs emergency surgery and no family can be reached. The surgeon operates. Principle?', 'Beneficence (emergency implied consent)', ['Autonomy', 'Justice', 'Nonmaleficence'], 'In emergencies, treat in the patient\'s best interest.'),
+  Q(9, 'Behavioral Science', 'A new antihypertensive is first tested in a small group of patients with the disease for efficacy and dosing. Trial phase?', 'Phase II', ['Phase I', 'Phase III', 'Phase IV'], 'Phase I = healthy volunteers/safety; II = small patient group/efficacy; III = large comparison.'),
+  Q(10, 'Biochemistry', 'A child with nystagmus, pale skin and white hair. Defective enzyme?', 'Tyrosinase', ['Phenylalanine hydroxylase', 'Homogentisate oxidase', 'Tryptophan hydroxylase'], 'Oculocutaneous albinism.'),
+  Q(11, 'Pharmacology', 'A drug (p-chlorophenylalanine) given to rats lowers serotonin production. Which enzyme does it inhibit?', 'Tryptophan hydroxylase', ['Phenylalanine hydroxylase', 'Tyrosinase', 'MAO-A'], 'Tryptophan hydroxylase is the rate-limiting step in serotonin synthesis.'),
+  Q(12, 'Biochemistry', 'A drug inhibits increased mucin glycosylation in a tumor. Where does it act?', 'Golgi apparatus', ['Plasma membrane', 'Nucleolus', 'Lysosome'], 'O-linked glycosylation happens in the Golgi.'),
+  Q(13, 'Biochemistry', 'A girl has full Rett syndrome; her mother, with the same MECP2 mutation, has only mild disability. Why?', 'Skewed X inactivation', ['Anticipation', 'Uniparental disomy', 'Incomplete penetrance from imprinting'], 'Mothers can preferentially inactivate the mutant X.'),
+  Q(14, 'Biochemistry', 'Fatty diarrhea with ataxia. Which vitamin is deficient?', 'Vitamin E', ['Vitamin B1', 'Vitamin K', 'Vitamin A'], 'Fat malabsorption lowers vitamin E, causing spinocerebellar degeneration.'),
+  Q(15, 'Pathology', 'An alcoholic\'s autopsy shows hemorrhage in the mammillary bodies. Deficiency?', 'Thiamine (B1)', ['Niacin', 'Folate', 'Pyridoxine'], 'Wernicke encephalopathy.'),
+  Q(16, 'Biochemistry', 'In vitamin B12 deficiency, homocysteine and methylmalonic acid are:', 'Both increased', ['Homocysteine up, MMA normal', 'Both normal', 'Both decreased'], 'Folate deficiency raises only homocysteine.'),
+  Q(17, 'Biochemistry', 'A baby with jaundice, cataracts and E. coli sepsis after milk feeds. Deficient enzyme?', 'Galactose-1-phosphate uridyltransferase', ['Galactokinase', 'Aldolase B', 'Lactase'], 'Classic galactosemia predisposes to E. coli sepsis.'),
+  Q(18, 'Biochemistry', 'Von Gierke disease accumulates what in the liver?', 'Glycogen', ['Sphingomyelin', 'Glucocerebroside', 'Galactitol'], 'Glucose-6-phosphatase deficiency traps glycogen.'),
+  Q(19, 'Biochemistry', 'Arylsulfatase A deficiency accumulates:', 'Cerebroside sulfate (sulfatides)', ['Glucocerebroside', 'GM2 ganglioside', 'Galactocerebroside'], 'Metachromatic leukodystrophy.'),
+  Q(20, 'Biochemistry', 'A 20-year-old has xanthomas; his father died of coronary disease at 41. Defect?', 'LDL receptor', ['Lipoprotein lipase', 'Apo C-II', 'Apo E'], 'Familial hypercholesterolemia (type IIa).'),
+  Q(21, 'Pathology', 'Recurrent sinus and lung infections, dextrocardia on x-ray. Best confirmatory screening test?', 'Nasal nitric oxide measurement', ['Sweat chloride', 'Spirometry', 'Sputum culture'], 'Primary ciliary dyskinesia (Kartagener) has very low nasal NO.'),
+  Q(22, 'Biochemistry', 'Cystic fibrosis affects 1 in 2,500. Carrier frequency?', '1 in 25', ['1 in 50', '1 in 100', '1 in 2500'], 'q = 1/50, so 2pq ≈ 1/25.'),
+  Q(23, 'Microbiology', 'A 4-year-old with meningitis; CSF 95% lymphocytes. Most likely cause in summer?', 'Enterovirus', ['HSV-1', 'Coronavirus', 'Neisseria meningitidis'], 'Enteroviruses cause most viral meningitis.'),
+  Q(24, 'Microbiology', 'UTI with E. coli. Key virulence factor for bladder colonization?', 'Fimbriae (pili)', ['K1 capsule', 'Shiga toxin', 'Heat-labile toxin'], 'P fimbriae mediate adherence to uroepithelium.'),
+  Q(25, 'Microbiology', 'In cholera, an intestinal biopsy shows:', 'Intact mucosa without invasion', ['Mucosal ulceration', 'Pseudomembranes', 'Flask-shaped ulcers'], 'Cholera toxin acts without invading.'),
+  Q(26, 'Microbiology', 'Malaria with multiple ring forms per red cell. Species?', 'Plasmodium falciparum', ['P vivax', 'P ovale', 'P malariae'], 'Multiple rings and banana gametocytes.'),
+  Q(27, 'Microbiology', 'A child has a scaly ring-shaped lesion; his friend had the same last week. Cause?', 'Dermatophyte (tinea corporis)', ['Candida', 'Malassezia', 'Staph aureus'], 'Contagious ringworm from Trichophyton/Microsporum.'),
+  Q(28, 'Microbiology', 'After travel to Argentina, a girl has unilateral painless eyelid swelling. How is it transmitted?', 'Reduviid (kissing) bug', ['Tsetse fly', 'Sandfly', 'Mosquito'], 'Romaña sign of Chagas disease.'),
+  Q(29, 'Microbiology', 'A teenager has cervical lymphadenopathy, sore throat and atypical lymphocytes. Diagnosis?', 'Infectious mononucleosis (EBV)', ['Cat scratch disease', 'Hodgkin lymphoma', 'Tuberculosis'], 'Atypical cells are reactive CD8 T cells.'),
+  Q(30, 'Pharmacology', 'Oseltamivir treats influenza by:', 'Inhibiting neuraminidase', ['Blocking M2', 'Inhibiting RNA polymerase', 'Blocking hemagglutinin'], 'Prevents release of new virions.'),
+  Q(31, 'Microbiology', 'A young man has bilateral parotid swelling. Cause?', 'Mumps virus', ['EBV', 'Staph aureus', 'Coxsackie'], 'Paramyxovirus; risk of orchitis.'),
+  Q(32, 'Microbiology', 'An untreated pregnant woman with genital Chlamydia trachomatis. Her baby is at risk of:', 'Conjunctivitis and pneumonia', ['Intracranial calcifications', 'Late-onset hearing loss', 'PDA'], 'Neonatal chlamydia: conjunctivitis then afebrile staccato pneumonia.'),
+  Q(33, 'Microbiology', 'A diabetic in ketoacidosis has facial pain and black eschar; biopsy shows broad nonseptate hyphae. Organism?', 'Mucor/Rhizopus', ['Aspergillus', 'Candida', 'Cryptococcus'], 'Mucormycosis.'),
+  Q(34, 'Pharmacology', 'CMV retinitis not improving on ganciclovir. Drug that inhibits viral DNA polymerase without activation by kinase?', 'Foscarnet', ['Acyclovir', 'Valganciclovir', 'Ribavirin'], 'Used for ganciclovir-resistant (UL97 kinase mutant) CMV.'),
+  Q(35, 'Microbiology', 'A gardener after a thorn prick has ascending nodular lymphangitis; cigar-shaped yeast. Organism?', 'Sporothrix schenckii', ['Blastomyces', 'Nocardia', 'Histoplasma'], 'Rose gardener disease.'),
+  Q(36, 'Pharmacology', 'Before starting etanercept, test for:', 'Latent tuberculosis (PPD or IGRA)', ['HLA-B*5701', 'G6PD', 'TPMT'], 'TNF blockade reactivates TB.'),
+  Q(37, 'Pharmacology', 'Infection with both MRSA and VRE. Which drug covers both?', 'Daptomycin', ['Amoxicillin', 'Gentamicin', 'Streptomycin'], 'Daptomycin (and linezolid) cover both.'),
+  Q(38, 'Immunology', 'After a bone marrow transplant, a rash develops from GVHD. Keratinocytes show:', 'Apoptosis', ['Hyperplasia', 'Metaplasia', 'Coagulative necrosis'], 'Donor cytotoxic T cells kill keratinocytes by apoptosis.'),
+  Q(39, 'Immunology', 'The cell that mediates graft-versus-host disease:', 'Donor T lymphocytes', ['Mast cells', 'Neutrophils', 'Host NK cells'], 'Donor T cells attack host tissues.'),
+  Q(40, 'Anatomy', 'Lymphatic drainage of an adrenal tumor:', 'Para-aortic (lumbar) nodes', ['Celiac nodes', 'Inguinal nodes', 'Internal iliac nodes'], 'Like the kidneys and gonads.'),
+  Q(41, 'Immunology', 'In ARDS, which cytokine drives neutrophil recruitment to the alveoli?', 'IL-8 (with IL-1 and TNF)', ['IL-4', 'IL-10', 'TGF-β'], 'IL-8 is the main neutrophil chemokine.'),
+  Q(42, 'Immunology', 'After splenectomy for trauma, the patient should be vaccinated against:', 'S pneumoniae, H influenzae b and N meningitidis', ['HBV and HPV only', 'Influenza only', 'BCG'], 'Encapsulated organisms.'),
+  Q(43, 'Immunology', 'During positive selection in the thymic cortex, T cells are:', 'CD4+ CD8+ (double positive)', ['CD4− CD8−', 'CD4+ CD8−', 'CD4− CD8+'], 'Double-positive cells that bind MHC survive.'),
+  Q(44, 'Pathology', 'After radiolabeled thymidine injection, which cells take up the least?', 'Cardiac myocytes', ['Bone marrow cells', 'Basal keratinocytes', 'Intestinal crypt cells'], 'Permanent cells do not enter S phase.'),
+  Q(45, 'Pathology', 'An old smoker has multiple brain lesions in both hemispheres and posterior fossa. Most likely?', 'Metastatic lung carcinoma', ['Anaplastic astrocytoma', 'Medulloblastoma', 'Prostate adenocarcinoma'], 'Multiple lesions = metastases; lung is the commonest source.'),
+  Q(46, 'Pathology', 'A large family with early breast cancer, sarcomas and other tumors. Defective gene?', 'TP53 (Li-Fraumeni)', ['APC', 'RB1', 'VHL'], 'Li-Fraumeni: many tumor types at young ages.'),
+  Q(47, 'Cardiology', 'A systolic murmur in the mitral area after MI, with sudden pulmonary edema. Cause?', 'Papillary muscle rupture', ['Free wall rupture', 'Ventricular aneurysm', 'Dressler syndrome'], 'Acute MR, usually 2-7 days post-MI.'),
+  Q(48, 'Cardiology', 'ECG with short PR and a delta wave. Diagnosis?', 'Wolff-Parkinson-White', ['MI', 'Brugada', 'Long QT'], 'An accessory pathway (bundle of Kent).'),
+  Q(49, 'Pharmacology', 'A woman on anthracyclines has dyspnea and orthopnea. Mechanism?', 'Dilated cardiomyopathy with reduced contractility', ['Restrictive cardiomyopathy', 'Pericardial effusion', 'Pulmonary fibrosis'], 'Doxorubicin causes dose-dependent dilated cardiomyopathy.'),
+  Q(50, 'Pharmacology', 'Ibutilide acts by:', 'Blocking outward potassium current', ['Blocking inward sodium current', 'Blocking calcium channels', 'Blocking β1 receptors'], 'Class III: prolongs repolarization.'),
+  Q(51, 'Physiology', 'A rise in right atrial pressure leads to:', 'Increased ANP and increased sodium excretion', ['Decreased ANP and sodium retention', 'Increased ANP and sodium retention', 'No change'], 'Atrial stretch releases ANP, causing natriuresis.'),
+  Q(52, 'Anatomy', 'An instrument perforating the esophagus at T4-T6 would damage which heart chamber?', 'Left atrium', ['Right ventricle', 'Right atrium', 'Left ventricle'], 'The left atrium lies directly anterior to the esophagus.'),
+  Q(53, 'Microbiology', 'Polyarteritis nodosa is linked with which infection to test for?', 'Hepatitis B', ['Hepatitis A', 'HIV', 'Parvovirus'], 'HBV antigen-antibody complexes.'),
+  Q(54, 'Pharmacology', 'Inferior STEMI, no PCI available. Besides aspirin, give:', 'A plasminogen activator (alteplase)', ['Prothrombin activator', 'Plasminogen inhibitor', 'Aminocaproic acid'], 'Fibrinolysis.'),
+  Q(55, 'Cardiology', 'Recurrent pulmonary emboli cause pulmonary hypertension. Which heart sound becomes louder?', 'P2 (pulmonic component of S2)', ['A2', 'S1', 'S3'], 'Loud P2 is a sign of pulmonary hypertension.'),
+  Q(56, 'Cardiology', 'Transient apical ballooning after emotional stress. Mechanism?', 'Catecholamine surge (stress cardiomyopathy)', ['Coronary plaque rupture', 'Viral myocarditis', 'Amyloid infiltration'], 'Takotsubo cardiomyopathy.'),
+  Q(57, 'Pharmacology', 'A patient on a statin has bilateral leg pain. Test to order?', 'Creatine kinase', ['LFTs', 'Troponin', 'TSH'], 'Statin myopathy.'),
+  Q(58, 'Endocrinology', 'After thyroidectomy the patient has hypocalcemia. Expected findings?', 'Low PTH, low calcium, high phosphate', ['High PTH, low calcium', 'Low PTH, high calcium', 'High PTH, high phosphate'], 'Accidental parathyroid removal.'),
+  Q(59, 'Endocrinology', 'Graves disease is caused by:', 'Thyroid-stimulating immunoglobulins (TSH receptor antibodies)', ['Anti-TPO', 'Excess TSH', 'Antithyroglobulin'], 'TSI stimulate the receptor.'),
+  Q(60, 'Pharmacology', 'A type 2 diabetic on mealtime glulisine and metformin has poor control. Add:', 'Basal insulin glargine', ['Another rapid-acting insulin', 'Extended-release metformin', 'Sulfonylurea'], 'Basal-bolus regimen.'),
+  Q(61, 'Endocrinology', 'Which hormone acts on a cell-surface receptor rather than entering the cell?', 'Prolactin', ['Aldosterone', 'Progesterone', 'Estrogen'], 'Peptide hormones bind surface receptors; steroids enter.'),
+  Q(62, 'Endocrinology', 'Flushing, watery diarrhea and tricuspid valve lesions. Urine shows increased:', '5-HIAA', ['VMA', 'Metanephrines', 'Cortisol'], 'Carcinoid syndrome.'),
+  Q(63, 'Pathology', 'Which liver zone is damaged first by hypotension?', 'Zone 3 (centrilobular)', ['Zone 1 (periportal)', 'Zone 2', 'Portal triad'], 'Farthest from oxygenated blood.'),
+  Q(64, 'Pathology', 'A 2-year-old has painless rectal bleeding, otherwise well. Diagnosis?', 'Meckel diverticulum', ['Intussusception', 'Hirschsprung', 'Volvulus'], 'Ectopic gastric mucosa ulcerates.'),
+  Q(65, 'Pharmacology', 'Ondansetron controls postoperative vomiting by blocking:', '5-HT3 receptors', ['M3 receptors', 'D2 receptors', 'H1 receptors'], 'Ondansetron is a 5-HT3 antagonist.'),
+  Q(66, 'Pathology', 'An elderly man with occult GI blood loss. Expected:', 'Low ferritin, high EPO, low reticulocytes', ['High ferritin, low EPO', 'High reticulocytes, low EPO', 'Normal ferritin'], 'Iron deficiency limits erythropoiesis despite high EPO.'),
+  Q(67, 'Pharmacology', 'Orlistat side effect:', 'Steatorrhea with fecal incontinence', ['Constipation', 'Hypoglycemia', 'Tachycardia'], 'Lipase inhibition.'),
+  Q(68, 'Pharmacology', 'Treatment of an acute intermittent porphyria attack:', 'Hemin (and glucose)', ['Barbiturates', 'Iron', 'Phlebotomy'], 'Inhibit ALA synthase.'),
+  Q(69, 'Pathology', 'Hemolysis after TMP-SMX with bite cells and Heinz bodies. Diagnosis?', 'G6PD deficiency', ['Hereditary spherocytosis', 'PNH', 'Autoimmune hemolysis'], 'Oxidant drug.'),
+  Q(70, 'Pathology', 'Strongest prognostic factor for most cancers:', 'Stage', ['Grade', 'Age', 'Tumor marker'], 'Stage (spread) matters most.'),
+  Q(71, 'Pathology', 'Bleeding from catheter sites (DIC). Expected labs:', 'Prolonged PT and PTT, low fibrinogen, low platelets', ['Normal PT, high fibrinogen', 'Prolonged PTT only', 'High platelets'], 'Consumption of clotting factors.'),
+  Q(72, 'Pharmacology', 'A woman treated for osteoporosis develops jaw necrosis. Drug?', 'Alendronate', ['Raloxifene', 'Calcitonin', 'Teriparatide'], 'Bisphosphonate-related osteonecrosis.'),
+  Q(73, 'Anatomy', 'Arm numbness when lifting the arm overhead; x-ray shows a cervical rib. Diagnosis?', 'Thoracic outlet syndrome (lower trunk compression)', ['C7-C8 radiculopathy', 'Clavicle fracture', 'Carpal tunnel'], 'Cervical rib compresses the lower trunk of the brachial plexus.'),
+  Q(74, 'Pharmacology', 'Acne treatment causing photosensitivity and teratogenicity:', 'Isotretinoin', ['Benzoyl peroxide', 'Clindamycin', 'Spironolactone'], 'Retinoid.'),
+  Q(75, 'Pathology', 'Bilateral hilar adenopathy in a well patient (sarcoidosis). Expected:', 'Hypercalciuria', ['Hypophosphatemia', 'High PTH', 'Hypocalcemia'], 'Granuloma 1α-hydroxylase increases vitamin D.'),
+  Q(76, 'Pathology', 'Proximal muscle weakness with heliotrope rash. Test to do first?', 'Creatine kinase', ['Nerve conduction', 'ESR only', 'Muscle MRI'], 'Dermatomyositis.'),
+  Q(77, 'Anatomy', 'Positive empty-can test. Muscle injured?', 'Supraspinatus', ['Infraspinatus', 'Teres minor', 'Subscapularis'], 'Supraspinatus abducts the arm initially.'),
+  Q(78, 'Pharmacology', 'First-line treatment for an acute gout attack:', 'NSAIDs (indomethacin)', ['Allopurinol', 'Probenecid', 'Febuxostat'], 'Do not start urate lowering during an attack.'),
+  Q(79, 'Pathology', 'Enlarging skull with thick disordered bone. Histology shows:', 'Mosaic pattern of lamellar bone with cement lines', ['Woven bone only', 'Osteoid seams', 'Sclerotic bone'], 'Paget disease.'),
+  Q(80, 'Anatomy', 'Flatfoot results from failure of which ligament?', 'Spring (plantar calcaneonavicular) ligament', ['Anterior talofibular', 'Deltoid', 'Long plantar'], 'It supports the talar head.'),
+  Q(81, 'Pharmacology', 'Donepezil works by:', 'Inhibiting acetylcholinesterase', ['NMDA antagonism', 'Dopamine release', 'Muscarinic agonism'], 'Increases acetylcholine.'),
+  Q(82, 'Physiology', 'Deep sleep with high-amplitude, low-frequency waves:', 'Stage N3 (slow-wave)', ['REM', 'N1', 'N2'], 'Delta waves.'),
+  Q(83, 'Pathology', 'Atrophy and fasciculations in one limb, brisk reflexes in another. Diagnosis?', 'Amyotrophic lateral sclerosis', ['Multiple sclerosis', 'Syringomyelia', 'Guillain-Barré'], 'Mixed upper and lower motor neuron signs.'),
+  Q(84, 'Anatomy', 'A patient understands but speaks only a few effortful words. Lesion?', 'Broca area (inferior frontal gyrus)', ['Wernicke area', 'Arcuate fasciculus', 'Angular gyrus'], 'Expressive aphasia.'),
+  Q(85, 'Pharmacology', 'A pregnant woman on an antiepileptic has a baby with cleft lip. Drug?', 'Phenytoin', ['Valproate', 'Lamotrigine', 'Levetiracetam'], 'Fetal hydantoin syndrome includes cleft lip/palate; valproate is linked to neural tube defects.'),
+  Q(86, 'Pathology', 'HIV patient with diffuse cortical atrophy and ex vacuo ventricular dilation. Cause?', 'HIV-associated dementia', ['Toxoplasmosis', 'PML', 'Primary CNS lymphoma'], 'Microglial nodules and multinucleated giant cells.'),
+  Q(87, 'Pathology', 'A child with vertical gaze palsy. Likely cause?', 'Pinealoma', ['Craniopharyngioma', 'Medulloblastoma', 'Pituitary adenoma'], 'Parinaud syndrome.'),
+  Q(88, 'Pathology', 'After a stroke, the patient has severe pain on the opposite side. Diagnosis?', 'Thalamic pain syndrome', ['Phantom limb', 'Neuroma', 'Lateral medullary syndrome'], 'Dejerine-Roussy.'),
+  Q(89, 'Anatomy', 'Progressive hearing loss in the right ear; Weber lateralizes to the left. Likely cause?', 'Growing vestibular schwannoma', ['Tympanic membrane rupture', 'Middle ear infection', 'Earwax'], 'Weber lateralizes away from sensorineural loss.'),
+  Q(90, 'Pharmacology', 'Malignant hyperthermia during surgery. Defect?', 'Ryanodine receptor (RYR1)', ['Dihydropyridine receptor', 'Nicotinic receptor', 'SERCA'], 'Treat with dantrolene.'),
+  Q(91, 'Psychiatry', 'A week after delivery, a woman is withdrawn, has blunted affect and ignores her baby for over 2 weeks. Diagnosis?', 'Major depression with peripartum onset', ['Postpartum blues', 'Postpartum psychosis', 'Adjustment disorder'], 'Blues are mild and resolve in 2 weeks.'),
+  Q(92, 'Psychiatry', 'Two months after his wife died, a man is sad but functioning. Diagnosis?', 'Normal grief', ['Major depression', 'Prolonged grief disorder', 'Adjustment disorder'], 'Normal grief can last months.'),
+  Q(93, 'Psychiatry', 'A woman at high breast cancer risk volunteers with cancer patients and finds it gratifying. Defense?', 'Altruism', ['Sublimation', 'Reaction formation', 'Denial'], 'Helping others to cope with own anxiety.'),
+  Q(94, 'Pharmacology', 'First-line drug for ADHD:', 'Methylphenidate', ['Fluoxetine', 'Haloperidol', 'Lithium'], 'Stimulant.'),
+  Q(95, 'Psychiatry', 'A mother repeatedly brings her son for hypoglycemia; evaluation finds nothing wrong. Diagnosis?', 'Factitious disorder imposed on another', ['Malingering', 'Somatic symptom disorder', 'Conversion disorder'], 'Munchausen by proxy.'),
+  Q(96, 'Pharmacology', 'After an overdose: urinary retention, dry mouth, dilated pupils. Drug?', 'Diphenhydramine', ['Opioid', 'Organophosphate', 'Benzodiazepine'], 'Anticholinergic toxicity.'),
+  Q(97, 'Pharmacology', 'Vertical nystagmus and violent agitation. Drug?', 'Phencyclidine (PCP)', ['LSD', 'Cocaine', 'Heroin'], 'NMDA antagonist.'),
+  Q(98, 'Physiology', 'Urine stays dilute with water deprivation and barely rises after ADH. Diagnosis?', 'Nephrogenic DI (V2 receptor defect)', ['Central DI', 'Primary polydipsia', 'SIADH'], 'No response to desmopressin.'),
+  Q(99, 'Pharmacology', 'Acetazolamide causes:', 'Low pH, low HCO3−, low PCO2', ['High pH, high HCO3−', 'Low pH, high PCO2', 'Normal pH'], 'Metabolic acidosis with compensation.'),
+  Q(100, 'Pathology', 'Shock leads to oliguria; biopsy shows cortical tubular damage. Urine shows:', 'Muddy-brown granular casts', ['RBC casts', 'WBC casts', 'Fatty casts'], 'Acute tubular necrosis.'),
+  Q(101, 'Pathology', 'A child gets rash, fever and rising creatinine 4 days after amoxicillin. Diagnosis?', 'Acute interstitial nephritis', ['Post-streptococcal GN', 'IgA nephropathy', 'Minimal change'], 'Drug hypersensitivity.'),
+  Q(102, 'Physiology', 'A patient has hypokalemia with low urinary calcium. The defect resembles the effect of which drug?', 'Thiazide (Gitelman syndrome)', ['Furosemide (Bartter)', 'Spironolactone', 'Acetazolamide'], 'Thiazides and Gitelman decrease urinary calcium.'),
+  Q(103, 'Reproductive', 'Painless third-trimester vaginal bleeding. What must be avoided before excluding placenta previa?', 'Digital vaginal examination', ['Ultrasound', 'Fetal heart monitoring', 'Blood type'], 'Exam can cause hemorrhage.'),
+  Q(104, 'Anatomy', 'The round ligament of the uterus ends in the:', 'Labia majora', ['Ovary', 'Pelvic sidewall', 'Cervix'], 'Through the inguinal canal.'),
+  Q(105, 'Pharmacology', 'HER2-positive, ER/PR-negative breast cancer. Best drug?', 'Trastuzumab', ['Tamoxifen', 'Anastrozole', 'Raloxifene'], 'Targets HER2.'),
+  Q(106, 'Physiology', 'Benzodiazepine overdose with RR 8. ABG?', 'Low pH, high PaCO2, low PaO2', ['High pH, low PaCO2', 'Normal pH', 'Low pH, low PaCO2'], 'Hypoventilation causes respiratory acidosis.'),
+  Q(107, 'Pharmacology', 'Long-acting bronchodilator for COPD working on muscarinic receptors:', 'Tiotropium (M3 antagonist)', ['Salmeterol', 'Theophylline', 'Montelukast'], 'Anticholinergic.'),
+  Q(108, 'Pathology', 'Lung cancer with proximal weakness that improves with use. Cause?', 'Antibodies to presynaptic calcium channels', ['Antibodies to ACh receptors', 'Ectopic ADH', 'PTHrP'], 'Lambert-Eaton (small cell).'),
+];
