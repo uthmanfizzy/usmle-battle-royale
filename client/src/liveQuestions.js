@@ -36,7 +36,7 @@ const LENGTH_OF_MODE = {
   uw_concise: 'medium', inner_circle_ca: 'medium',
   hy_diseases: 'medium', hy_pathology: 'medium', hy_pharmacology: 'medium',
   amboss_200_concise: 'medium', past_usmle: 'medium',
-  medworld: 'long', inner_circle_ch: 'long', amboss_200_concepts_practice: 'long',
+  medworld: 'long', inner_circle_ch: 'long', fa_algorithms: 'long', amboss_200_concepts_practice: 'long',
 };
 /** Modes whose cards are not questions (buzzword drills): they never reach
  *  the Study Tracker's question counts. */

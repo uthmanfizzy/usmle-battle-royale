@@ -47,6 +47,11 @@ function serverBanks() {
     for (const [ch, items] of Object.entries(fa.BANKS)) add('fa_hy_qs', items, () => chName(ch));
   } catch (e) { console.warn('[gaps] FA HY Qs bank unavailable —', e.message); }
   try {
+    const fa = require('../faalgo');
+    const chName = (id) => fa.CHAPTERS.find(c => c.id === id)?.name || id;
+    for (const [ch, items] of Object.entries(fa.BANKS)) add('fa_algorithms', items.map(q => ({ ...q, stem: `${q.stem} ${q.ask}` })), () => chName(ch));
+  } catch (e) { console.warn('[gaps] FA Clinical Algorithms bank unavailable —', e.message); }
+  try {
     // FA Clinical Journeys: one rating per journey (question_id = journey id).
     const fj = require('../fajourney');
     const sysName = (id) => fj.SYSTEMS.find(s => s.id === id)?.name || id;
@@ -84,7 +89,7 @@ const MODE_NAMES = {
   hy_diseases_rapid: 'HY Diseases Rapid', hy_pathology_rapid: 'HY Pathology Rapid', hy_pharmacology_rapid: 'HY Pharmacology Rapid',
   hy_words: 'HY Words', hy_bigotry: 'HY Bigotry', hy_risk: 'Risk Factors', hy_anatomy: 'HY Anatomy', hy_screening: 'HY Screening',
   hy_prognosis: 'HY Prognosis', hy_next_step: 'Best Next Step', past_usmle: 'Past USMLE',
-  fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', fa_journey: 'FA Clinical Journeys', nbme_images: 'NBME Images',
+  fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', fa_algorithms: 'FA Clinical Algorithms', fa_journey: 'FA Clinical Journeys', nbme_images: 'NBME Images',
   amboss_200: 'Amboss 200 Concepts', amboss_ethics: 'Amboss HY Ethics', kaplan_ethics: 'Kaplan Ethics', divine_intervention: 'Divine Intervention',
 };
 

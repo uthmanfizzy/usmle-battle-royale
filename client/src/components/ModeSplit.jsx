@@ -407,6 +407,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
                   </span>
                 </div>
               </button>
+              <button className="ms-journey-card ms-journey-card--green" onClick={() => { window.location.href = '/fa-algorithms'; }}>
+                <div className="ms-journey-art" aria-hidden="true">
+                  <span className="ms-journey-art-icon">🔀</span>
+                </div>
+                <div className="ms-journey-body">
+                  <span className="ms-journey-name">FA CLINICAL ALGORITHMS</span>
+                  <span className="ms-journey-sub">
+                    Walk the First Aid Clinical Algorithms: localise, test, treat — NBME-style vignettes with the reasoning laid out step by step.
+                  </span>
+                </div>
+              </button>
               <LockedCard variant="violet" icon="🖼️" name="FA IMAGES" chip="SOON"
                 sub="The Step 2 CK book's photos, scans and tracings." />
               <button className="ms-journey-card ms-journey-card--trivia" onClick={() => { window.location.href = '/fa-trivia?step=2'; }}>
