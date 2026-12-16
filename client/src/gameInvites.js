@@ -48,6 +48,6 @@ export const MODE_NAMES = {
   pvp_duel: 'PvP Duel',
   medjinx: 'MedJinx',
   clue_ladder: 'Clue Ladder',
-  system_sprint: 'System Sprint',
+  system_sprint: 'Psychosis',
   medathon: 'Medathon',
 };

@@ -50,6 +50,9 @@ export function useStudySession({ mode, active, subject = null }) {
     if (countsAsQuestion(mode)) noteAnswered(1, questionLength(mode));
   }, [mode]);
 
+  /** Replace the correct count (modes where an answer can still change, e.g. a timed exam). */
+  const setCorrect = useCallback((n) => { st.current.correct = Math.max(0, Math.min(n, st.current.items)); }, []);
+
   /** Send what has been studied since the last flush, then start afresh. */
   const flush = useCallback((keepalive = false) => {
     const s = st.current;
@@ -84,5 +87,5 @@ export function useStudySession({ mode, active, subject = null }) {
     };
   }, [flush]);
 
-  return useMemo(() => ({ touch, count, flush }), [touch, count, flush]);
+  return useMemo(() => ({ touch, count, setCorrect, flush }), [touch, count, setCorrect, flush]);
 }

@@ -366,5 +366,30 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, 
     }
   });
 
-  return { addAnswered, get dmAvailable() { return dmAvailable; } };
+  // A game invite also lands in the chat with that friend, so it is still
+  // there after the pop-up card goes. The client shows a Join button on it
+  // (FriendChat parses the "Lobby CODE" ending).
+  const MODE_NAMES = {
+    battle_royale: 'Battle Royale', speed_race: 'Speed Race', trivia_pursuit: 'Trivia Pursuit',
+    buzz_fun: 'Buzz Fun', scan_master: 'Scan Master', pvp_duel: 'PvP Duel', medjinx: 'MedJinx',
+    clue_ladder: 'Clue Ladder', system_sprint: 'Psychosis', medathon: 'Medathon',
+  };
+  async function postInviteMessage(from, to, { lobbyCode, gameMode, fromProfile } = {}) {
+    if (!supabase || !dmAvailable || !UUID_RE.test(String(from)) || !UUID_RE.test(String(to)) || !lobbyCode) return;
+    const body = `🎮 Invited you to play ${MODE_NAMES[gameMode] || 'a match'} · Lobby ${lobbyCode}`;
+    const { data, error } = await supabase
+      .from('direct_messages')
+      .insert({ sender_id: from, recipient_id: to, body })
+      .select('id, sender_id, recipient_id, body, created_at, read_at')
+      .single();
+    if (error) {
+      if (isMissing(error, 'direct_messages')) dmAvailable = false;
+      else console.warn('[messages] invite message failed —', error.message);
+      return;
+    }
+    // `invite: true`: the invite card already pinged them, so no message card.
+    if (io) io.to(`user_${to}`).emit('direct_message', { ...data, invite: true, from: fromProfile || { id: from } });
+  }
+
+  return { addAnswered, postInviteMessage, get dmAvailable() { return dmAvailable; } };
 };

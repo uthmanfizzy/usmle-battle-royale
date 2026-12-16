@@ -48,6 +48,9 @@ function prepare(rows) {
     const longest = Math.max(...wrong.map(w => w.length));
     if (q.hy && answer.length > longest + Math.max(16, longest * 0.8) &&
         (answer.split(/\s+/).length >= 7 || /[;:,]|→/.test(answer))) continue;
+    // HY recall rows: the answer may not stand out as the clearly longest
+    // choice (same rule check.js holds the hand-written banks to).
+    if (q.hy && answer.length > longest + Math.max(4, longest * 0.15)) continue;
     const explanation = q.id === 'PU-s1-x17-334'
       ? 'Catecholamines reduce insulin release through alpha-2 receptors, so blood glucose rises.'
       : answer === q.answer ? q.explanation : q.answer + '. ' + q.explanation;

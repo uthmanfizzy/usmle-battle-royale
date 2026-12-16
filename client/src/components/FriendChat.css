@@ -33,6 +33,13 @@
   background: rgba(22, 90, 50, 0.55); border-color: rgba(74, 222, 128, 0.4);
 }
 
+.fc-invite-join {
+  display: block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: #052e16;
+  background: #4ade80; border: none;
+}
+.fc-invite-join:hover { background: #86efac; }
+
 .fc-error { font-size: 15px; color: #fca5a5; }
 
 .fc-quick { display: flex; flex-wrap: wrap; gap: 6px; }

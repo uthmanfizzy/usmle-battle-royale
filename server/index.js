@@ -4295,6 +4295,11 @@ async function sendLobbyInvite(fromUserId, toUserId, lobby) {
     players: lobby.players.size,
     timestamp: new Date().toISOString(),
   });
+  // Also into their chat with the sender (Friends → Messages).
+  social.postInviteMessage(fromUserId, toUserId, {
+    lobbyCode: lobby.id, gameMode: lobby.gameMode,
+    fromProfile: { id: fromUserId, username: fromUsername, avatar_url: fromAvatar },
+  }).catch(e => console.warn('[invite] chat message failed —', e.message));
   return { ok: true };
 }
 
@@ -15192,6 +15197,9 @@ const FA_STUDY_MODES = {
   hy_pharmacology_rapid: { perItem: 30 },
   hy_words: { perItem: 20 },                     // HY Words: one buzzword per card
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
+  nbme: { perItem: 240 },                        // NBME Forms: a full vignette (90 s exam pace) and, in Learn, its explanation
+  cms_forms: { perItem: 240 },                   // CMS Forms: the same full-vignette format
+  cms_concise: { perItem: 150 },                 // CMS Concise: a short case and its HY explanation
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to
   // cap by; `items` is the session's active minutes, rounded up, and the

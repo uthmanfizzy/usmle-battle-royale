@@ -99,6 +99,9 @@ const MODE_META = {
   hy_next_step:           { icon: '🩺', label: 'Best Next Step'    },
   past_step1:             { icon: '📜', label: 'Past USMLE'        }, // before it counted questions
   past_usmle:             { icon: '📜', label: 'Past USMLE'        },
+  nbme:                   { icon: '📝', label: 'NBME Forms'        },
+  cms_forms:              { icon: '📋', label: 'CMS Forms'         },
+  cms_concise:            { icon: '⚡', label: 'CMS Concise'       },
 };
 export const modeMeta = (m) =>
   MODE_META[m] || {

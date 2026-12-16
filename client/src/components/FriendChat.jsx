@@ -2,8 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
 import socket from '../socket';
+import { requestJoinLobby } from '../gameInvites';
 import './FriendsPage.css';
 import './FriendChat.css';
+
+// Game invites sent from a lobby arrive as "🎮 Invited you to play … · Lobby CODE".
+const inviteCode = (body) => /^🎮 Invited you to play .+ · Lobby ([A-Z0-9]{3,10})$/u.exec(String(body || ''))?.[1] || null;
 
 const POLL_MS = 4000;
 const MAX_LEN = 1000;
@@ -208,7 +212,14 @@ export default function FriendChat({ me, friend, liveToday = null, onClose, onRe
               <div key={m.id} className={`fc-msg${mine ? ' is-mine' : ''}`}>
                 {gap && <div className="fc-time">{timeLabel(m.created_at)}</div>}
                 <div className="fc-message-row">
-                  <div className="fc-bubble">{m.body}</div>
+                  <div className="fc-bubble">
+                    {m.body}
+                    {!mine && inviteCode(m.body) && (
+                      <button type="button" className="fc-invite-join" onClick={() => requestJoinLobby(inviteCode(m.body))}>
+                        Join lobby
+                      </button>
+                    )}
+                  </div>
                   <button type="button" className="fc-react" aria-label="React to message"
                     aria-expanded={picker === m.id} onClick={() => {
                       setReactionError('');
