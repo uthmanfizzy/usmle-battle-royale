@@ -115,6 +115,12 @@ export const PAPERS = [
     count: 41, load: () => import('./recalls2015q2.js').then(m => m.RECALLS_2015_Q2),
   },
   {
+    id: 's1-2015-q3', step: 1, year: 2015, month: null, order: 3,
+    title: '2015, 3rd quarter', label: '3rd quarter (Jul–Sep)',
+    source: 'One student\'s recalls of a Step 1 sitting in the 3rd quarter of 2015, with options (recall compilation)',
+    count: 44, load: () => import('./recalls2015q3.js').then(m => m.RECALLS_2015_Q3),
+  },
+  {
     id: 's1-2015-06', step: 1, year: 2015, month: 6,
     title: 'June 2015',
     source: 'One student\'s recalls of a Step 1 sitting on 2 June 2015 (recall compilation)',
