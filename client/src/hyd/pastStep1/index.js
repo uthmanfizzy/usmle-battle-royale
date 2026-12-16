@@ -52,7 +52,7 @@ export const PAPERS = [
     id: 's1-2014', step: 1, year: 2014, month: null,
     title: '2014',
     source: 'Recalls from Step 1 sittings in 2014 (recall compilation, first list)',
-    count: 736, load: () => import('./recalls2014').then(m => m.RECALLS_2014),
+    count: 1118, load: () => import('./recalls2014').then(m => m.RECALLS_2014),
   },
   {
     id: 's1-2014-q1', step: 1, year: 2014, month: null, order: 2,
