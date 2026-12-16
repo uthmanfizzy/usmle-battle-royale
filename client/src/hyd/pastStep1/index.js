@@ -492,6 +492,12 @@ export const PAPERS = [
     source: 'Undated recall list ("Ranvumi")',
     count: 124, load: () => import('./recallSet61.js').then(m => m.RECALL_SET_61),
   },
+  {
+    id: 's1-x62', step: 1, year: 0, month: null, order: 62,
+    title: 'Recall set 62',
+    source: 'Undated numbered recall list with remembered answer choices',
+    count: 169, load: () => import('./recallSet62.js').then(m => m.RECALL_SET_62),
+  },
 
 ];
 
