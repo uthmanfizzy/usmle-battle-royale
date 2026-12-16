@@ -1,0 +1,66 @@
+/* FA Clinical Algorithms — the FA HY Qs book look (FAImages.css + FAHYQs.css)
+   plus the sectioned explanation: clues table, reasoning pathway, work-up,
+   management, high-yield facts and the educational objective. */
+.faa-ask {
+  margin: 0 0 16px; max-width: 760px;
+  font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--fa-ink);
+  animation: fai-rise .4s .25s both;
+}
+.faa .fai-row-text { text-align: left; }
+.faa-draft-note { margin: 10px 0 0; font-size: 13px; max-width: 560px; }
+
+.faa-expl { margin: 6px 0 14px; max-width: 820px; font-size: 17px; line-height: 1.55; }
+.faa-p { margin: 0 0 10px; }
+.faa-lead { font-size: 18px; }
+.faa-expl strong { font-weight: 700; color: var(--fa-teal); }
+
+.faa-block { margin: 16px 0 0; animation: fai-rise .35s .1s both; }
+.faa-block-head {
+  margin: 0 0 8px; padding-bottom: 3px;
+  font-family: var(--fa-sans); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fa-plum); border-bottom: 2px solid var(--fa-rule);
+}
+.faa-list { margin: 0; padding-left: 20px; }
+.faa-list li { margin: 0 0 6px; }
+
+.faa-table-wrap { overflow-x: auto; }
+.faa-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.faa-table td, .faa-table th { padding: 6px 10px; border-bottom: 1px solid var(--fa-rule); vertical-align: top; text-align: left; }
+.faa-table td:first-child { width: 42%; color: var(--fa-ink); }
+.faa-table tr:nth-child(odd) td { background: var(--fa-tint); }
+.faa-table--grid td:first-child { width: auto; font-weight: 600; }
+.faa-table--grid th { font-family: var(--fa-sans); font-size: 14px; letter-spacing: .05em; color: #fff; background: var(--fa-teal-2); }
+
+.faa-path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.faa-path li { display: flex; flex-direction: column; align-items: flex-start; animation: fai-rise .3s calc(var(--i, 0) * 60ms + 80ms) both; }
+.faa-path li > span {
+  padding: 6px 12px; border: 1px solid var(--fa-rule); border-left: 4px solid var(--fa-teal-2);
+  border-radius: 2px; background: #fff;
+}
+.faa-path li > i { font-style: normal; font-size: 18px; line-height: 1.2; padding-left: 18px; color: var(--fa-teal-2); }
+
+.faa-block--hy .faa-list li::marker { color: var(--fa-plum); }
+.faa-objective {
+  margin: 18px 0 0; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px;
+  border: 2px solid var(--fa-teal-2); border-radius: 3px; background: rgba(44, 110, 117, .07);
+}
+.faa-objective > b { font-family: var(--fa-sans); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--fa-teal-2); }
+.faa-flag {
+  margin: 12px 0 0; padding: 8px 12px; font-size: 15px;
+  border-left: 4px solid #c98a12; background: rgba(242, 193, 46, .16);
+}
+.faa-ref { margin: 12px 0 0; font-size: 14px; font-style: italic; color: var(--fa-mute); }
+.faa-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.faa-meta span {
+  display: inline-flex; gap: 6px; align-items: baseline; padding: 2px 8px;
+  font-family: var(--fa-sans); font-size: 13px; color: var(--fa-slate);
+  border: 1px solid var(--fa-rule); border-radius: 2px; background: #fff;
+}
+.faa-meta i { font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--fa-mute); }
+.faa-bars-head { margin-top: 14px; font-family: var(--fa-sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--fa-mute); }
+
+@media (max-width: 780px) {
+  .faa-ask { font-size: 18px; }
+  .faa-expl { font-size: 16px; }
+  .faa-table td:first-child { width: 46%; }
+}

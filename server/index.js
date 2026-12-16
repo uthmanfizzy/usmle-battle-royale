@@ -5463,6 +5463,8 @@ require('./faimages')({ getSupabase: () => supabase, shuffle: (arr) => shuffle(a
   .mount(app, { rateLimit, adminAuth });
 // FA HY Qs — high-yield vignettes per First Aid chapter (bank is code: server/fahyq).
 require('./fahyq').mount(app, { rateLimit });
+// FA Clinical Algorithms — Step 2 CK qbank from the First Aid Clinical Algorithms chapters (bank is code: server/faalgo).
+require('./faalgo').mount(app, { rateLimit });
 // FA Clinical Journeys — First Aid Journey's Step 2 CK Qbank: four-layer journeys
 // (bank is code: server/fajourney; per-layer progress in fa_journey_progress).
 require('./fajourney').mount(app, { rateLimit, requireAuth, getSupabase: () => supabase, isMissingTable });
@@ -6510,7 +6512,9 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // forms, question_id = <form id>-<question id>, eg nbme13-13-1-1) needs
 // nbme-forms-ratings-migration.sql. divine_intervention (Divine Intervention,
 // question_id = di_<folder>_<card>_<n>) needs divine-intervention-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle', 'cms_forms', 'nbme_forms', 'divine_intervention'];
+// fa_algorithms (FA Clinical Algorithms, question_id = neu-05-03) needs
+// fa-algorithms-ratings-migration.sql.
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle', 'cms_forms', 'nbme_forms', 'divine_intervention', 'fa_algorithms'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -15170,6 +15174,7 @@ require('./anki/routes')(app, {
 const FA_STUDY_MODES = {
   fa_images: { perItem: 90 },     // 20 s clock + reading the explanation and figure
   fa_hy_qs:  { perItem: 150 },    // a vignette and its explanation
+  fa_algorithms: { perItem: 210 }, // FA Clinical Algorithms: a Step 2 CK vignette and a sectioned explanation
   fa_journey: { perItem: 180 },   // one journey layer: a question or an Algorithm Lab, and its reasoning
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
