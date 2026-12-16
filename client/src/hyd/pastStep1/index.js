@@ -516,6 +516,18 @@ export const PAPERS = [
     source: 'Group-chat recalls from several students, 2016-2017',
     count: 154, load: () => import('./recallSet65.js').then(m => m.RECALL_SET_65),
   },
+  {
+    id: 's1-x66', step: 1, year: 0, month: null, order: 66,
+    title: 'Recall set 66',
+    source: 'Undated recall topic list annotated with First Aid page references',
+    count: 116, load: () => import('./recallSet66.js').then(m => m.RECALL_SET_66),
+  },
+  {
+    id: 's1-x67', step: 1, year: 0, month: null, order: 67,
+    title: 'Recall set 67',
+    source: 'Undated numbered recall list of 100 items',
+    count: 69, load: () => import('./recallSet67.js').then(m => m.RECALL_SET_67),
+  },
 
 ];
 
