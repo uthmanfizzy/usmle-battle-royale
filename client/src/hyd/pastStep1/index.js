@@ -504,6 +504,12 @@ export const PAPERS = [
     source: 'Notes on a Step 1 sitting in the 2nd quarter of 2014 ("Bipolar Bear", Aleppo), mostly in Arabic',
     count: 127, load: () => import('./recallSet63.js').then(m => m.RECALL_SET_63),
   },
+  {
+    id: 's1-x64', step: 1, year: 0, month: null, order: 64,
+    title: 'Recall set 64',
+    source: 'Undated topic-by-topic recall list ("SIDDHi")',
+    count: 70, load: () => import('./recallSet64.js').then(m => m.RECALL_SET_64),
+  },
 
 ];
 
