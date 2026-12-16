@@ -618,6 +618,12 @@ export const PAPERS = [
     source: 'The "IL-12" list: an undated list of about 184 recalls with the student\'s picks (recall compilation)',
     count: 114, load: () => import('./recallSet81.js').then(m => m.RECALL_SET_81),
   },
+  {
+    id: 's1-x82', step: 1, year: 0, month: null, order: 82,
+    title: 'Recall set 82',
+    source: 'The "sherko" list: one student\'s undated recalls (recall compilation)',
+    count: 39, load: () => import('./recallSet82.js').then(m => m.RECALL_SET_82),
+  },
 
 ];
 
