@@ -4,6 +4,7 @@ import SfxToggle from './SfxToggle';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import { FOLDERS, GROUPS, questionsOf, folderById, subsOf } from '../divine/folders';
+import { useFaRatings, useMyFaRatings, FARatingBar, FARatingTally, FA_RATING_FILTERS } from './FARatings';
 import './DivineIntervention.css';
 
 /**
@@ -13,6 +14,12 @@ import './DivineIntervention.css';
  * a colour-coded handbook (blue presentation, purple pathophysiology, orange
  * diagnosis, green management, red complications/contraindications, yellow
  * pearls). Every answer opens the full handbook card it came from.
+ *
+ * Ratings: the six recall ratings shared with the other qbanks, saved in
+ * fa_question_ratings under mode 'divine_intervention' (run
+ * divine-intervention-ratings-migration.sql once). Any quiz setup (a folder,
+ * or a custom mix of folders and their subsections) can be narrowed to the
+ * questions the student gave chosen ratings, and sized to any count.
  */
 
 const MODE = 'divine_intervention';
@@ -30,7 +37,7 @@ const SECTION = {
   pearls: 'High-Yield Pearls',
 };
 
-const mixed = () => shuffle(FOLDERS.flatMap(f => questionsOf(f))).slice(0, 20);
+const ALL_QUESTIONS = () => FOLDERS.flatMap(f => questionsOf(f));
 
 // The app scrolls #root, not the window.
 function toTop(smooth) {
@@ -117,10 +124,68 @@ export function DivineCard({ card }) {
   );
 }
 
+/**
+ * How many questions, and which ratings. `base` is the selection before the
+ * rating filter; `rf` empty means any rating.
+ */
+function Setup({ base, mine, rf, setRf, count, setCount, onStart }) {
+  const ratingOf = (q) => mine.ratings[q.id] || 'unrated';
+  const pool = rf.length ? base.filter(q => rf.includes(ratingOf(q))) : base;
+  const n = Math.min(count || pool.length, pool.length);
+  const tally = useMemo(() => {
+    const t = {};
+    base.forEach(q => { const k = ratingOf(q); t[k] = (t[k] || 0) + 1; });
+    return t;
+  }, [base, mine.ratings]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <div className="di-setup">
+      <h3 className="di-setup-h">Study by your rating</h3>
+      {mine.signedIn ? (
+        <>
+          <div className="di-counts">
+            <button type="button" className={`di-chip${!rf.length ? ' is-on' : ''}`} onClick={() => setRf([])}>Any rating</button>
+            {FA_RATING_FILTERS.map(r => (
+              <button key={r.key} type="button" disabled={!tally[r.key] && !rf.includes(r.key)}
+                className={`di-chip${rf.includes(r.key) ? ' is-on' : ''}`}
+                onClick={() => setRf(cur => (cur.includes(r.key) ? cur.filter(x => x !== r.key) : [...cur, r.key]))}>
+                <span aria-hidden="true">{r.icon}</span> {r.label} <b className="di-chip-n">{tally[r.key] || 0}</b>
+              </button>
+            ))}
+          </div>
+          {mine.problem === 'missing_table' && <p className="di-warn">Ratings are not saving yet: the ratings table needs setting up in the database.</p>}
+          {mine.problem === 'failed' && <p className="di-warn">Could not load your ratings. Check your connection.</p>}
+        </>
+      ) : <p className="di-hint">Sign in to rate questions and study them by rating.</p>}
+
+      <h3 className="di-setup-h">How many questions?</h3>
+      <div className="di-counts">
+        {COUNTS.map(c => (
+          <button key={c} type="button" className={`di-chip${count === c ? ' is-on' : ''}`} onClick={() => setCount(c)}>{c || 'All'}</button>
+        ))}
+        <label className="di-count-in">
+          <span>Or type</span>
+          <input type="number" min="1" max={pool.length || 1} inputMode="numeric" placeholder="e.g. 15"
+            value={count && !COUNTS.includes(count) ? count : ''}
+            onChange={e => { const v = parseInt(e.target.value, 10); setCount(v > 0 ? v : 0); }} />
+        </label>
+      </div>
+      <p className="di-setup-n">{pool.length} question{pool.length === 1 ? '' : 's'} match your choices</p>
+      <button type="button" className="di-btn di-btn--big" disabled={!pool.length} onClick={() => onStart(pool)}>
+        Start {n} question{n === 1 ? '' : 's'}
+      </button>
+      <p className="di-hint">Keys: 1-5 or A-E to answer, Enter for next. Rate each question after you answer it.</p>
+    </div>
+  );
+}
+
 export default function DivineIntervention({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
-  const [phase, setPhase] = useState('home');     // home | folder | run | results
-  const [fid, setFid] = useState(null);           // folder id, or 'all'
+  const [phase, setPhase] = useState('home');     // home | folder | mix | run | results
+  const [fid, setFid] = useState(null);           // folder id, 'all' (quick mix) or 'mix' (custom)
+  const [mixSel, setMixSel] = useState({});       // custom mix: folder id -> chosen subsections ([] = all)
+  const [rf, setRf] = useState([]);               // rating filter ([] = any)
+  const [runSrc, setRunSrc] = useState(null);     // { pool, count } behind the current block
   const [tab, setTab] = useState('quiz');         // quiz | handbook
   const [subs, setSubs] = useState([]);           // chosen subsections (empty = all)
   const [count, setCount] = useState(20);
@@ -133,7 +198,8 @@ export default function DivineIntervention({ onExit }) {
 
   const folder = fid === 'all'
     ? { id: 'all', name: 'All folders', icon: '✨', cards: [] }
-    : folderById(fid);
+    : fid === 'mix' ? { id: 'mix', name: 'Custom mix', icon: '🧩', cards: [] }
+      : folderById(fid);
   const subject = folder ? folder.name : null;
 
   const study = useStudySession({ mode: MODE, active: phase === 'run', subject });
@@ -148,10 +214,19 @@ export default function DivineIntervention({ onExit }) {
   const grand = Object.values(totals).reduce((n, t) => n + t.q, 0);
 
   const pool = useMemo(() => {
-    if (!folder) return [];
-    if (folder.id === 'all') return FOLDERS.flatMap(f => questionsOf(f));
+    if (!folder || folder.id === 'all' || folder.id === 'mix') return [];
     return questionsOf(folder, subs.length ? (c => subs.includes(c.sub)) : null);
   }, [folder, subs]);
+
+  const mixPool = useMemo(() => FOLDERS.filter(f => mixSel[f.id]).flatMap(f => {
+    const chosen = mixSel[f.id];
+    return questionsOf(f, chosen.length ? (c => chosen.includes(c.sub)) : null);
+  }), [mixSel]);
+
+  // Every rating this student gave, for "study by rating" (reloads on return).
+  const mine = useMyFaRatings(MODE, ['home', 'folder', 'mix'].includes(phase));
+  const runIds = useMemo(() => qs.map(x => x.id), [qs]);
+  const runRatings = useFaRatings(MODE, runIds);
 
   const openFolder = (id) => {
     sfx.select();
@@ -159,9 +234,30 @@ export default function DivineIntervention({ onExit }) {
     setPhase('folder'); toTop();
   };
 
-  const start = (list) => {
-    const chosen = list || shuffle(pool).slice(0, count || pool.length);
-    if (!chosen.length) return;
+  const openMix = () => {
+    sfx.select();
+    setFid('mix'); setOpenCard(null);
+    setPhase('mix'); toTop();
+  };
+
+  const toggleMixFolder = (id) => setMixSel(cur => {
+    const nextSel = { ...cur };
+    if (nextSel[id]) delete nextSel[id]; else nextSel[id] = [];
+    return nextSel;
+  });
+  const toggleMixSub = (id, sub) => setMixSel(cur => {
+    const have = cur[id] || [];
+    return { ...cur, [id]: have.includes(sub) ? have.filter(x => x !== sub) : [...have, sub] };
+  });
+
+  // A fresh block drawn from a pool (remembered so "New block" can redraw).
+  const startFrom = (from, n) => {
+    setRunSrc({ pool: from, count: n });
+    start(shuffle(from).slice(0, n || from.length));
+  };
+
+  const start = (chosen) => {
+    if (!chosen || !chosen.length) return;
     const ready = chosen.map(q => {
       const order = shuffle([0, 1, 2, 3, 4]);
       return { ...q, order, correct: order.indexOf(0) };
@@ -204,13 +300,15 @@ export default function DivineIntervention({ onExit }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [phase, picked, answer, next]);
 
+  const backTo = fid === 'all' ? 'home' : fid === 'mix' ? 'mix' : 'folder';
+
   const goBack = () => {
     sfx.select();
     if (openCard) { setOpenCard(null); return; }
     if (phase === 'home') { exit(); return; }
-    if (phase === 'folder') { setPhase('home'); toTop(); return; }
+    if (phase === 'folder' || phase === 'mix') { setPhase('home'); toTop(); return; }
     if (phase === 'run') study.flush();
-    setPhase(fid === 'all' ? 'home' : 'folder'); toTop();
+    setPhase(backTo); toTop();
   };
 
   const right = results.filter(r => r.right).length;
@@ -243,8 +341,11 @@ export default function DivineIntervention({ onExit }) {
                 Pick a specialty or a high-yield topic.</p>
               <div className="di-hero-row">
                 <span className="di-pill">{grand} questions</span>
-                <button type="button" className="di-btn" onClick={() => { setFid('all'); setSubs([]); start(mixed()); }}>
-                  ✨ Mixed 20 from every folder
+                <button type="button" className="di-btn" onClick={openMix}>
+                  🧩 Build your own mix
+                </button>
+                <button type="button" className="di-btn di-btn--ghost" onClick={() => { setFid('all'); setSubs([]); startFrom(ALL_QUESTIONS(), 20); }}>
+                  ✨ Quick 20 from everything
                 </button>
               </div>
               <ul className="di-legend" aria-label="Colour key">
@@ -301,23 +402,60 @@ export default function DivineIntervention({ onExit }) {
             )}
 
             {tab === 'quiz' ? (
-              <div className="di-setup">
-                <p className="di-setup-n">{pool.length} questions in your selection</p>
-                <div className="di-counts">
-                  {COUNTS.map(c => (
-                    <button key={c} type="button" className={`di-chip${count === c ? ' is-on' : ''}`} onClick={() => setCount(c)}>{c || 'All'}</button>
-                  ))}
-                </div>
-                <button type="button" className="di-btn di-btn--big" disabled={!pool.length} onClick={() => start()}>
-                  Start {Math.min(count || pool.length, pool.length)} questions
-                </button>
-                <p className="di-hint">Keys: 1-5 or A-E to answer, Enter for next.</p>
-              </div>
+              <Setup base={pool} mine={mine} rf={rf} setRf={setRf} count={count} setCount={setCount}
+                onStart={from => startFrom(from, count)} />
             ) : (
               <div className="di-handbook">
                 {folder.cards.filter(c => !subs.length || subs.includes(c.sub)).map(c => <DivineCard key={c.id} card={c} />)}
               </div>
             )}
+          </section>
+        ) : phase === 'mix' ? (
+          <section className="di-folder di-mix">
+            <div className="di-folder-head">
+              <span className="di-folder-icon" aria-hidden="true">🧩</span>
+              <div>
+                <h1>Build your own mix</h1>
+                <p>Pick any systems and topics to mix together, narrow a folder to its subsections, then choose how many questions and which ratings.</p>
+              </div>
+            </div>
+            <div className="di-after-row">
+              <button type="button" className="di-btn di-btn--ghost" onClick={() => setMixSel(Object.fromEntries(FOLDERS.filter(f => totals[f.id].q).map(f => [f.id, []])))}>Select everything</button>
+              <button type="button" className="di-btn di-btn--ghost" onClick={() => setMixSel({})}>Clear</button>
+            </div>
+            {GROUPS.map(g => (
+              <div key={g.id} className="di-mix-group">
+                <h2>{g.label}</h2>
+                <div className="di-mix-grid">
+                  {FOLDERS.filter(f => f.group === g.id && totals[f.id].q).map(f => {
+                    const on = Boolean(mixSel[f.id]);
+                    return (
+                      <button key={f.id} type="button" aria-pressed={on} className={`di-mixchip${on ? ' is-on' : ''}`} onClick={() => toggleMixFolder(f.id)}>
+                        <span className="di-mixchip-box" aria-hidden="true">{on ? '✓' : ''}</span>
+                        <span aria-hidden="true">{f.icon}</span>
+                        <span className="di-mixchip-name">{f.name}</span>
+                        <span className="di-mixchip-n">{totals[f.id].q}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+            {FOLDERS.filter(f => mixSel[f.id] && subsOf(f).length > 1).map(f => (
+              <div key={f.id} className="di-mix-narrow">
+                <h3>{f.icon} {f.name}: which parts?</h3>
+                <div className="di-subs">
+                  <button type="button" className={`di-chip${!mixSel[f.id].length ? ' is-on' : ''}`} onClick={() => setMixSel(cur => ({ ...cur, [f.id]: [] }))}>All of it</button>
+                  {subsOf(f).map(sub => (
+                    <button key={sub} type="button" className={`di-chip${mixSel[f.id].includes(sub) ? ' is-on' : ''}`} onClick={() => toggleMixSub(f.id, sub)}>{sub}</button>
+                  ))}
+                </div>
+              </div>
+            ))}
+            {Object.keys(mixSel).length ? (
+              <Setup base={mixPool} mine={mine} rf={rf} setRf={setRf} count={count} setCount={setCount}
+                onStart={from => startFrom(from, count)} />
+            ) : <p className="di-setup-n">Pick at least one folder above to start.</p>}
           </section>
         ) : phase === 'run' && q ? (
           <section className="di-run">
@@ -358,6 +496,8 @@ export default function DivineIntervention({ onExit }) {
                   </button>
                   <button type="button" className="di-btn" onClick={next}>{idx + 1 >= qs.length ? 'See results' : 'Next →'}</button>
                 </div>
+                <FARatingBar questionId={q.id} current={runRatings.ratings[q.id]} onRate={runRatings.rate}
+                  onNext={next} problem={runRatings.problem === 'missing_mode' ? 'missing_table' : runRatings.problem} signedIn={runRatings.signedIn} />
                 {showCard && <DivineCard card={q.card} />}
               </div>
             )}
@@ -366,10 +506,11 @@ export default function DivineIntervention({ onExit }) {
           <section className="di-results">
             <h1>{right} / {results.length}</h1>
             <p className="di-results-sub">{results.length ? Math.round((right / results.length) * 100) : 0}% correct · {subject}</p>
+            <FARatingTally ids={results.map(r => r.q.id)} ratings={runRatings.ratings} />
             <div className="di-after-row">
               {missed.length > 0 && <button type="button" className="di-btn" onClick={() => start(missed.map(r => r.q))}>Retry the {missed.length} missed</button>}
-              <button type="button" className="di-btn di-btn--ghost" onClick={() => start(fid === 'all' ? mixed() : null)}>New block</button>
-              <button type="button" className="di-btn di-btn--ghost" onClick={() => { setPhase(fid === 'all' ? 'home' : 'folder'); toTop(); }}>Done</button>
+              {runSrc && <button type="button" className="di-btn di-btn--ghost" onClick={() => startFrom(runSrc.pool, runSrc.count)}>New block</button>}
+              <button type="button" className="di-btn di-btn--ghost" onClick={() => { setPhase(backTo); toTop(); }}>Done</button>
             </div>
             {missed.length > 0 && (
               <>
