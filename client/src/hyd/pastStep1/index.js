@@ -570,6 +570,12 @@ export const PAPERS = [
     source: 'Undated list of 121 recalled topics annotated with First Aid page references',
     count: 73, load: () => import('./recallSet74.js').then(m => m.RECALL_SET_74),
   },
+  {
+    id: 's1-x75', step: 1, year: 0, month: null, order: 75,
+    title: 'Recall set 75',
+    source: 'Undated table of 213 recalls shared by a study group, with the answers chosen',
+    count: 120, load: () => import('./recallSet75.js').then(m => m.RECALL_SET_75),
+  },
 
 ];
 
