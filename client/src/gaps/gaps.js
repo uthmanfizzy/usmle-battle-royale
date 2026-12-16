@@ -116,6 +116,13 @@ async function clientBanks(rows) {
       });
     }).catch(() => {}));
   }
+  if (want.has('divine_intervention')) {
+    jobs.push(import('../divine/folders').then(({ FOLDERS, questionsOf }) => {
+      for (const folder of FOLDERS) for (const q of questionsOf(folder)) add('divine_intervention', q.id, {
+        q: plain(q.stem), a: plain(q.options[0], 160), topic: q.card.title, system: folder.name,
+      });
+    }).catch(() => {}));
+  }
   const ethics = async (mode) => {
     const kaplan = mode === 'kaplan_ethics';
     const [book, tests] = await Promise.all([

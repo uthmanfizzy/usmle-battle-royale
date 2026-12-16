@@ -8,10 +8,11 @@ import path from 'node:path';
 
 const dir = path.resolve('client/src/divine/bank');
 const FOLDERS = {
-  im: ['im_cardio', 'im_pulm', 'im_gi', 'im_renal', 'im_endo', 'im_rheum', 'im_p2a', 'im_p2b'],
-  neuro: ['neuro', 'neuro_eye', 'neuro_p2a', 'neuro_p2b'], peds: ['peds', 'peds_p2'], obgyn: ['obgyn', 'obgyn_p2'], surg: ['surg'], psych: ['psych'],
-  heme: ['heme', 'heme_p2'], id: ['id', 'id_p2', 'id_p2b'], derm: ['derm'], em: ['em', 'em_p2'], fm: ['fm'],
-  risk: ['risk', 'risk_p2', 'risk_p2b'], pharm: ['pharm', 'pharm_p2'], ethics: ['ethics', 'ethics_p2'], biostats: [], rapid: ['rapid', 'rapid_p2'],
+  im: ['im_cardio', 'im_pulm', 'im_gi', 'im_renal', 'im_endo', 'im_rheum', 'im_p2a', 'im_p2b', 'im_p3a', 'im_p3b'],
+  neuro: ['neuro', 'neuro_eye', 'neuro_p2a', 'neuro_p2b'], peds: ['peds', 'peds_p2', 'peds_p3'], obgyn: ['obgyn', 'obgyn_p2', 'obgyn_p3'], surg: ['surg', 'surg_p3'], psych: ['psych', 'psych_p3'],
+  heme: ['heme', 'heme_p2', 'heme_p3'], id: ['id', 'id_p2', 'id_p2b', 'id_p3'], derm: ['derm'], em: ['em', 'em_p2', 'em_p3'], fm: ['fm', 'fm_p3'],
+  risk: ['risk', 'risk_p2', 'risk_p2b', 'risk_p3'], pharm: ['pharm', 'pharm_p2'], ethics: ['ethics', 'ethics_p2', 'ethics_p3'], biostats: ['biostats'],
+  rapid: ['rapid', 'rapid_p2', 'rapid_p3a', 'rapid_p3b', 'rapid_p3c', 'rapid_p3d'],
 };
 const KEYS = new Set(['present', 'risk', 'patho', 'dx', 'tx', 'comp', 'contra', 'pearls']);
 
