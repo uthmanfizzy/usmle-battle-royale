@@ -102,6 +102,12 @@ export const PAPERS = [
     count: 39, load: () => import('./recallSet8').then(m => m.RECALL_SET_8),
   },
   {
+    id: 's1-2015-q2', step: 1, year: 2015, month: null, order: 2,
+    title: '2015, 2nd quarter', label: '2nd quarter (Apr–Jun)',
+    source: 'One student\'s recalls of a Step 1 sitting in Beirut, 2nd quarter of 2015, in Arabic (recall compilation)',
+    count: 41, load: () => import('./recalls2015q2.js').then(m => m.RECALLS_2015_Q2),
+  },
+  {
     id: 's1-2015-06', step: 1, year: 2015, month: 6,
     title: 'June 2015',
     source: 'One student\'s recalls of a Step 1 sitting on 2 June 2015 (recall compilation)',
