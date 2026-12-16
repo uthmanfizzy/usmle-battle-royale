@@ -395,6 +395,12 @@ export const PAPERS = [
     source: 'Step 1 practice questions reconstructed from numbered recalls and a multi-topic list (date unspecified), with illustrative details and selected comments',
     count: 95, load: () => import('./recallSet49.js').then(m => m.RECALL_SET_49),
   },
+  {
+    id: 's1-x50', step: 1, year: 0, month: null, order: 50,
+    title: 'Recall set 50',
+    source: 'One student\'s numbered list of Step 1 recalls with their own answers, undated (recall compilation)',
+    count: 102, load: () => import('./recallSet50.js').then(m => m.RECALL_SET_50),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
