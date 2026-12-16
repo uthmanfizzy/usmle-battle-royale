@@ -690,6 +690,12 @@ export const PAPERS = [
     source: 'The Peroxisome-pride list of about 200 recalls (recall compilation)',
     count: 79, load: () => import('./recallSet92.js').then(m => m.RECALL_SET_92),
   },
+  {
+    id: 's1-x93', step: 1, year: 0, month: null, order: 93,
+    title: 'Recall set 93',
+    source: 'Recalls from the fuller copy of the sherko list not already in set 82 (recall compilation)',
+    count: 53, load: () => import('./recallSet93.js').then(m => m.RECALL_SET_93),
+  },
 
 ];
 
