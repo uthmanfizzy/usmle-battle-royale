@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -101,4 +102,6 @@ export const RECALL_SET_7 = [
   Q(107, 'Anatomy', 'Spinal accessory nerve injury causes loss of?', 'Shrugging', ['Elbow flexion', 'Arm abduction to 15°', 'Swallowing'], 'Trapezius.'),
   Q(109, 'Pharmacology', 'Drug for anorexia nervosa with weight gain? (besides therapy)', 'Olanzapine', ['Bupropion', 'Stimulant', 'Topiramate'], 'Atypical antipsychotic.'),
   Q(111, 'Anatomy', 'Lymph from most of the breast drains to?', 'Axillary nodes', ['Internal thoracic only', 'Cervical', 'Inguinal'], 'Anterior (pectoral) group.'),
+  // Picture recalls added later
+  { ...Q(20, 'Anatomy', 'A newborn has no breath sounds on one side; imaging shows the chest filled by the heart and other lung, with no lung tissue on that side. Diagnosis?', 'Pulmonary agenesis (or aplasia)', ['Pneumothorax|would show air, not an absent lung', 'Congenital diaphragmatic hernia|bowel would be seen in the chest', 'Respiratory distress syndrome|bilateral ground glass'], 'Failure of the lung bud on that side to develop.'), img: IMG + 'x07-20.jpg', imgAlt: 'Coronal chest CT of a newborn' },
 ];

@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -82,7 +83,7 @@ export const RECALL_SET_15 = [
   Q(66, 'Pathology', 'Suspected osteomyelitis. Best test?', 'MRI', ['X-ray', 'CT', 'Bone scan only'], 'Sensitive early.'),
   Q(67, 'Pharmacology', 'Azole antifungals work by?', 'Blocking ergosterol synthesis (cell membrane)', ['Blocking protein synthesis', 'Blocking cell wall', 'Blocking DNA'], '14α-demethylase.'),
   Q(68, 'Pharmacology', 'What is unique about tenofovir among NRTIs?', 'It is a nucleotide; needs no first phosphorylation', ['It is a protease inhibitor', 'It is given IV', 'It blocks integrase'], 'Already phosphorylated.'),
-  Q(69, 'Behavioral Science', 'A population pyramid with few young and middle adults. Cause?', 'High HIV prevalence', ['Low birth rate', 'Good economy', 'High immigration'], 'Adult deaths.'),
+  { ...Q(69, 'Behavioral Science', 'A population pyramid with few young and middle adults. Cause?', 'High HIV prevalence', ['Low birth rate', 'Good economy', 'High immigration'], 'Adult deaths.'), img: IMG + 'x15-69.jpg', imgAlt: 'Population pyramids with and without AIDS' },
   Q(70, 'Pathology', 'Necrosis in MI?', 'Coagulative', ['Liquefactive', 'Caseous', 'Fat'], 'Brain: liquefactive.'),
   Q(71, 'Pathology', 'Tissue remodeling in healing is done by?', 'Matrix metalloproteinases', ['Caspases', 'Lipases', 'Kinases'], 'Need zinc.'),
   Q(72, 'Pathology', 'Multiple myeloma kidney with pink material. What is it?', 'Amyloid (AL)', ['Collagen', 'Fibrin', 'Calcium'], 'Congo red.'),

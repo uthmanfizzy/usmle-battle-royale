@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -171,4 +172,6 @@ export const RECALL_SET_14 = [
   Q(205, 'Anatomy', 'Which passes through the female inguinal canal?', 'Round ligament of the uterus', ['Ovarian ligament', 'Broad ligament', 'Ureter'], 'To labia majora.'),
   Q(207, 'Anatomy', 'Weak pronation, supination and lost biceps reflex. Root?', 'C6', ['C5', 'C7', 'C8'], 'Biceps C5–C6.'),
   Q(209, 'Microbiology', 'Intermediate host of Schistosoma mansoni?', 'Snail', ['Fish', 'Mosquito', 'Human'], 'Humans are definitive hosts.'),
+  // Picture recalls added later
+  { ...Q(4, 'Behavioral Science', 'ROC curves shown. Which line represents a test no better than chance?', 'The straight diagonal line', ['The dashed curve near the top-left|the best test', 'The dotted curve|better than chance', 'None; all tests beat chance'], 'Area under the diagonal is 0.5: true positive rate equals false positive rate.'), img: IMG + 'x14-4.jpg', imgAlt: 'ROC curves: a dashed curve, a dotted curve and a straight diagonal' },
 ];

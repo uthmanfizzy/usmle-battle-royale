@@ -14,6 +14,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -35,7 +36,7 @@ export const RECALL_SET_22 = [
   Q(7, 'Behavioral Science', 'Spanish-speaking patient; her husband speaks English. Best approach?', 'Professional interpreter, speaking directly to the patient', ['Let the husband interpret', 'Speak loudly and slowly', 'Let the interpreter take the history alone'], 'Confidentiality and accuracy.'),
   Q(9, 'Immunology', 'Recurrent Neisseria infections. Defect?', 'Terminal complement components (C5–C9)', ['C1 inhibitor', 'IgA', 'NADPH oxidase'], 'No membrane attack complex.'),
   Q(10, 'Pathology', 'DVT, then sudden stroke. Pathway?', 'Paradoxical embolus through a patent foramen ovale', ['PDA', 'Carotid plaque', 'Left atrial thrombus'], 'Right-to-left shunt.'),
-  Q(11, 'Anatomy', 'Weakness mainly of the opposite leg. Artery?', 'Anterior cerebral artery', ['Middle cerebral', 'Posterior cerebral', 'Basilar'], 'Medial motor cortex.'),
+  { ...Q(11, 'Anatomy', 'Weakness mainly of the opposite leg. Artery?', 'Anterior cerebral artery', ['Middle cerebral', 'Posterior cerebral', 'Basilar'], 'Medial motor cortex.'), img: IMG + 'x22-11.jpg', imgAlt: 'Cerebral angiogram, arrow X' },
   Q(12, 'Anatomy', 'Cannot form new memories, old memories intact. Bilateral structure?', 'Hippocampus', ['Amygdala|emotion, Klüver–Bucy', 'Mammillary bodies only', 'Caudate'], 'Anterograde amnesia.'),
   Q(13, 'Pharmacology', 'Zidovudine resistance arises in which enzyme?', 'Reverse transcriptase', ['Integrase', 'Protease', 'gp41'], 'pol gene.'),
   Q(15, 'Pathology', 'Small cell lung cancer with Na 120 and urine osm 900. Diagnosis?', 'SIADH', ['Water intoxication', 'Adrenal insufficiency', 'Diuretic use'], 'Concentrated urine despite hyponatremia.'),
@@ -55,7 +56,7 @@ export const RECALL_SET_22 = [
   Q(32, 'Anatomy', 'Cannot flex the distal phalanx of the ring finger. Injury?', 'Flexor digitorum profundus tendon', ['Flexor digitorum superficialis', 'Lumbrical', 'Extensor tendon'], 'FDP flexes DIP.'),
   Q(33, 'Microbiology', 'Summer aseptic meningitis after cold-like symptoms. Organism?', 'Enterovirus', ['Influenza', 'Measles', 'VZV'], 'Commonest viral meningitis.'),
   Q(35, 'Microbiology', 'Travelers from Mexico with watery, non-bloody diarrhea. Organism?', 'Enterotoxigenic E. coli', ['Shigella', 'Campylobacter', 'Salmonella'], 'Traveler diarrhea.'),
-  Q(36, 'Pathology', 'Young woman with sudden chest pain and reduced breath sounds while playing tennis. Diagnosis?', 'Spontaneous pneumothorax', ['Pleural effusion', 'Lobar pneumonia', 'MI'], 'Tall thin.'),
+  { ...Q(36, 'Pathology', 'Young woman with sudden chest pain and reduced breath sounds while playing tennis. Diagnosis?', 'Spontaneous pneumothorax', ['Pleural effusion', 'Lobar pneumonia', 'MI'], 'Tall thin.'), img: IMG + 'x22-36.jpg', imgAlt: 'Chest x-ray' },
   Q(38, 'Pathology', 'AIDS patient can\'t do simple math or work, disoriented to time. Diagnosis?', 'HIV-associated dementia', ['Alzheimer', 'Delirium', 'Depression'], 'Subcortical.'),
   Q(42, 'Physiology', 'EDV 240, ESV 170 (EF ≈ 29%). Diagnosis?', 'Dilated cardiomyopathy', ['Hypertrophic', 'Restrictive', 'Constrictive pericarditis'], 'Systolic dysfunction.'),
   Q(44, 'Pathology', 'BPH with dysuria; pyuria, leukocyte esterase positive, nitrite negative. Diagnosis?', 'Cystitis (UTI)', ['Pyelonephritis', 'Interstitial nephritis', 'Prostate cancer'], 'No fever or flank pain.'),
@@ -99,7 +100,7 @@ export const RECALL_SET_22 = [
   Q(89, 'Pharmacology', 'Amphotericin B mechanism?', 'Binds ergosterol forming membrane pores', ['Inhibits ergosterol synthesis', 'Inhibits β-glucan', 'Microtubules'], 'Nephrotoxic.'),
   Q(90, 'Pharmacology', 'Years of seizure therapy then osteomalacia. Drug?', 'Phenytoin', ['Lamotrigine', 'Gabapentin', 'Ethosuximide'], 'Vitamin D metabolism.'),
   Q(94, 'Anatomy', 'Tongue deviates to the left on protrusion. Lesion?', 'Left hypoglossal nerve', ['Right hypoglossal', 'Left facial', 'Right vagus'], 'Toward the lesion.'),
-  Q(95, 'Pathology', 'Purple eyelid rash with proximal weakness. Diagnosis?', 'Dermatomyositis', ['Lupus', 'Polymyositis', 'Scleroderma'], 'Heliotrope rash.'),
+  { ...Q(95, 'Pathology', 'Purple eyelid rash with proximal weakness. Diagnosis?', 'Dermatomyositis', ['Lupus', 'Polymyositis', 'Scleroderma'], 'Heliotrope rash.'), img: IMG + 'x22-95.jpg', imgAlt: 'Patient face with eyelid rash' },
   Q(98, 'Anatomy', 'C6 damage weakens?', 'Elbow flexion (and wrist extension)', ['Finger abduction', 'Shoulder abduction only', 'Wrist flexion'], 'Biceps reflex.'),
   Q(100, 'Immunology', 'Local swelling and necrosis after tetanus booster. Reaction?', 'Arthus reaction (type III)', ['Type I', 'Type II', 'Type IV'], 'Immune complexes.'),
   Q(101, 'Pharmacology', 'Reduce leuprolide flare in prostate cancer with?', 'Androgen receptor antagonist (flutamide)', ['Finasteride', 'Estrogen', 'Ketoconazole'], 'Blocks surge.'),
@@ -175,4 +176,6 @@ export const RECALL_SET_22 = [
   Q(193, 'Pathology', 'DIC labs?', 'Long PT and PTT, low platelets and fibrinogen, high D-dimer', ['Normal PT', 'High fibrinogen', 'Normal platelets'], 'Consumption.'),
   Q(194, 'Pathology', 'Antibodies to hemidesmosomes. Split level?', 'Between basal cells and basement membrane (subepidermal)', ['Within spinous layer', 'Granular layer', 'Dermis'], 'Bullous pemphigoid.'),
   Q(195, 'Physiology', 'Best lab confirming menopause?', 'High FSH', ['Low FSH', 'High estrogen', 'High progesterone'], 'Ovarian failure.'),
+  // Picture recalls added later
+  { ...Q(85, 'Pharmacology', 'Blood pressure response to drug A alone, with B, and with 10× B. What is drug B?', 'A competitive antagonist', ['A noncompetitive antagonist|would lower the maximum', 'A partial agonist', 'A physiological antagonist'], 'Parallel right shift with the same maximum, growing with the dose of B.'), img: IMG + 'x22-85.jpg', imgAlt: 'Dose-response curves: A, A+B, A+B×10' },
 ];

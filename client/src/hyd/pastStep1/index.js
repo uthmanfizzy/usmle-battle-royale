@@ -63,7 +63,7 @@ export const PAPERS = [
     id: 's1-x02', step: 1, year: 0, month: null, order: 2,
     title: 'Recall set 2',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
-    count: 74, load: () => import('./recallSet2').then(m => m.RECALL_SET_2),
+    count: 75, load: () => import('./recallSet2').then(m => m.RECALL_SET_2),
   },
   {
     id: 's1-x03', step: 1, year: 0, month: null, order: 3,
@@ -93,7 +93,7 @@ export const PAPERS = [
     id: 's1-x07', step: 1, year: 0, month: null, order: 7,
     title: 'Recall set 7',
     source: 'Undated notes from one Step 1 sitting, translated (recall compilation)',
-    count: 75, load: () => import('./recallSet7').then(m => m.RECALL_SET_7),
+    count: 76, load: () => import('./recallSet7').then(m => m.RECALL_SET_7),
   },
   {
     id: 's1-x08', step: 1, year: 0, month: null, order: 8,
@@ -147,7 +147,7 @@ export const PAPERS = [
     id: 's1-x14', step: 1, year: 0, month: null, order: 14,
     title: 'Recall set 14',
     source: 'Undated notes from one Step 1 sitting, partly in Nepali (recall compilation)',
-    count: 145, load: () => import('./recallSet14').then(m => m.RECALL_SET_14),
+    count: 146, load: () => import('./recallSet14').then(m => m.RECALL_SET_14),
   },
   {
     id: 's1-x15', step: 1, year: 0, month: null, order: 15,
@@ -183,7 +183,7 @@ export const PAPERS = [
     id: 's1-x20', step: 1, year: 0, month: null, order: 20,
     title: 'Recall set 20',
     source: 'Undated notes from one Step 1 sitting (recall compilation)',
-    count: 197, load: () => import('./recallSet20').then(m => m.RECALL_SET_20),
+    count: 198, load: () => import('./recallSet20').then(m => m.RECALL_SET_20),
   },
   {
     id: 's1-x21', step: 1, year: 0, month: null, order: 21,
@@ -195,7 +195,7 @@ export const PAPERS = [
     id: 's1-x22', step: 1, year: 0, month: null, order: 22,
     title: 'Recall set 22 (May, Beirut)',
     source: 'Notes from a May Step 1 sitting in Beirut, year not given (recall compilation)',
-    count: 148, load: () => import('./recallSet22').then(m => m.RECALL_SET_22),
+    count: 149, load: () => import('./recallSet22').then(m => m.RECALL_SET_22),
   },
   {
     id: 's1-x23', step: 1, year: 0, month: null, order: 23,

@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -117,7 +118,7 @@ export const RECALL_SET_6 = [
   Q(111, 'Microbiology', 'Leukemia patient with lung infection and septate hyphae branching at acute angles. Organism?', 'Aspergillus', ['Mucor', 'Candida', 'Cryptococcus'], 'Mucor is non-septate.'),
   Q(112, 'Microbiology', 'Campers drink stream water and get fatty watery diarrhea. Organism?', 'Giardia lamblia', ['E histolytica', 'Cryptosporidium', 'Shigella'], 'Cysts.'),
   Q(113, 'Pharmacology', 'Metronidazole kills Giardia by?', 'Damaging DNA with free radicals', ['Blocking folate', 'Blocking cell wall', 'Blocking 50S'], 'Reduced inside the organism.'),
-  Q(114, 'Pathology', 'Stuck-on, waxy brown spots in an older woman. Diagnosis?', 'Seborrheic keratosis', ['Melanoma', 'Basal cell carcinoma', 'Actinic keratosis'], 'Benign.'),
+  { ...Q(114, 'Pathology', 'Stuck-on, waxy brown spots in an older woman. Diagnosis?', 'Seborrheic keratosis', ['Melanoma', 'Basal cell carcinoma', 'Actinic keratosis'], 'Benign.'), img: IMG + 'x06-114.jpg', imgAlt: 'Pigmented skin lesions' },
   Q(115, 'Microbiology', 'Sore throat with heterophile (sheep RBC) antibodies. Blood smear?', 'Atypical lymphocytes', ['Blasts', 'Schistocytes', 'Eosinophilia'], 'Mononucleosis.'),
   Q(116, 'Microbiology', 'Staghorn stone and alkaline urine. Organism?', 'Proteus mirabilis', ['E coli', 'S saprophyticus', 'Enterococcus'], 'Urease; struvite.'),
   Q(117, 'Microbiology', 'UTI in a young woman with negative nitrite. Organism?', 'Staphylococcus saprophyticus', ['E coli', 'Proteus', 'Klebsiella'], 'Does not reduce nitrate.'),

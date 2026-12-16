@@ -14,6 +14,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -39,7 +40,7 @@ export const RECALL_SET_20 = [
   Q(10, 'Pathology', 'Young woman with unexplained leg pain then fatal saddle pulmonary embolus. Underlying cause?', 'Factor V Leiden', ['Protein S excess', 'Hemophilia', 'von Willebrand'], 'Commonest inherited thrombophilia.'),
   Q(11, 'Pathology', 'Head injury, lost consciousness, lucid, then lost it again. Diagnosis?', 'Epidural hematoma', ['Subdural', 'Subarachnoid', 'Contusion'], 'Middle meningeal artery.'),
   Q(12, 'Pathology', 'Headache days after a car accident; bleed covers one hemisphere and does not cross the falx. Cause?', 'Rupture of bridging veins (subdural)', ['Middle meningeal artery', 'Berry aneurysm', 'Charcot–Bouchard'], 'Crescent along the hemisphere.'),
-  Q(13, 'Pathology', 'Polyp on colonoscopy with the highest malignant potential?', 'Villous adenoma', ['Hyperplastic polyp', 'Hamartomatous polyp', 'Inflammatory polyp'], 'Size and villous histology.'),
+  { ...Q(13, 'Pathology', 'Polyp on colonoscopy with the highest malignant potential?', 'Villous adenoma', ['Hyperplastic polyp', 'Hamartomatous polyp', 'Inflammatory polyp'], 'Size and villous histology.'), img: IMG + 'x20-13.jpg', imgAlt: 'Colon polyp, gross' },
   Q(14, 'Pathology', 'Hyperthyroid symptoms with proximal muscle weakness. Labs?', 'TSH low, T3 and T4 high, CK normal', ['TSH high, T4 low', 'CK high', 'TSH low, T4 normal, CK low'], 'Thyrotoxic myopathy has normal CK.'),
   Q(15, 'Behavioral Science', 'Smoker for 35 years with MI, cholesterol already low. Best prevention of recurrence?', 'Smoking cessation', ['Low cholesterol diet', 'More exercise only', 'Vitamin E'], 'Biggest modifiable factor here.'),
   Q(16, 'Behavioral Science', 'The only podiatrist you know offers a finder\'s fee for referrals. Best action?', 'Refer the patient and refuse the fee', ['Accept the fee', 'Ask him to refer patients back instead', 'Don\'t refer'], 'Fee-splitting is unethical.'),
@@ -84,7 +85,7 @@ export const RECALL_SET_20 = [
   Q(58, 'Pharmacology', 'First-line type 2 diabetes drug mechanism?', 'Decreases hepatic gluconeogenesis (metformin)', ['Closes K channels', 'Decreases glucose absorption', 'Raises GLP-1'], 'Metformin.'),
   Q(59, 'Pathology', 'Pleuritic chest pain relieved leaning forward with rub. Possible complication?', 'Cardiac tamponade', ['Aortic aneurysm', 'MI', 'Mitral stenosis'], 'Pericarditis → effusion.'),
   Q(61, 'Physiology', 'Right shift of O2 curve?', 'Hypercapnia', ['High pH', 'Low temperature', 'Low 2,3-BPG'], 'Bohr effect.'),
-  Q(63, 'Pathology', 'Young woman with dry cough, dyspnea, weight loss and hypercalcemia. Diagnosis?', 'Sarcoidosis', ['Tuberculosis', 'Lymphoma', 'Squamous cell lung cancer'], 'Granuloma 1α-hydroxylase raises vitamin D.'),
+  { ...Q(63, 'Pathology', 'Young woman with dry cough, dyspnea, weight loss and hypercalcemia. Diagnosis?', 'Sarcoidosis', ['Tuberculosis', 'Lymphoma', 'Squamous cell lung cancer'], 'Granuloma 1α-hydroxylase raises vitamin D.'), img: IMG + 'x20-63.jpg', imgAlt: 'Chest x-ray' },
   Q(64, 'Biochemistry & Genetics', 'Where are lysosomal enzymes tagged with mannose-6-phosphate?', 'cis-Golgi', ['RER', 'SER', 'Lysosome'], 'Defective in I-cell disease.'),
   Q(65, 'Physiology', 'COPD patient breathes less after supplemental O2. Why?', 'Loss of hypoxic drive at peripheral chemoreceptors', ['Central chemoreceptor stimulation', 'Bronchospasm', 'Lower CO2'], 'Chronic CO2 retainers rely on hypoxic drive.'),
   Q(66, 'Physiology', 'Hyperbaric chamber for decompression sickness raises?', 'Arterial PO2 (and shrinks bubbles)', ['PCO2', 'Nitrogen solubility', 'Hemoglobin'], 'Higher pressure dissolves gas.'),
@@ -102,7 +103,7 @@ export const RECALL_SET_20 = [
   Q(78, 'Anatomy', 'Left varicocele from venous obstruction. Common site?', 'Left renal vein', ['IVC', 'Right gonadal vein', 'Portal vein'], 'Left gonadal drains to left renal vein.'),
   Q(79, 'Pathology', '46,XX newborn with virilized genitalia. Cause?', '21-hydroxylase deficiency (or maternal androgen exposure)', ['17-hydroxylase deficiency', '5α-reductase deficiency', 'Androgen insensitivity'], 'The listed choice was maternal steroids; CAH is the classic cause.'),
   Q(80, 'Pathology', '17-year-old XY with breasts, no uterus, primary amenorrhea. Diagnosis?', 'Androgen insensitivity syndrome', ['Turner', 'Müllerian agenesis', '5α-reductase'], 'Testes present.'),
-  Q(82, 'Pathology', 'Velvety dark neck skin. Cause?', 'Insulin resistance (acanthosis nigricans)', ['Addison', 'Melanoma', 'Vitiligo'], 'Or GI cancer.'),
+  { ...Q(82, 'Pathology', 'Velvety dark neck skin. Cause?', 'Insulin resistance (acanthosis nigricans)', ['Addison', 'Melanoma', 'Vitiligo'], 'Or GI cancer.'), img: IMG + 'x20-82.jpg', imgAlt: 'Skin of the neck' },
   Q(83, 'Pathology', 'Pap: dysplasia in lower third with koilocytes above. Diagnosis?', 'CIN 1', ['Invasive carcinoma', 'Papilloma', 'CIN 3'], 'Low grade.'),
   Q(84, 'Pathology', 'Dysmenorrhea, infertility, small nodules on fallopian tubes. Diagnosis?', 'Endometriosis', ['Adenomyosis', 'PID', 'Fibroids'], 'Ectopic endometrium.'),
   Q(85, 'Pathology', 'Dyspareunia 5 years after menopause. Cause?', 'Atrophic vaginitis', ['Vaginismus', 'Endometriosis', 'Candida'], 'Low estrogen.'),
@@ -113,7 +114,7 @@ export const RECALL_SET_20 = [
   Q(91, 'Pathology', 'Family with RCC, hemangioblastomas, retinal tumors. Gene?', 'VHL', ['NF1', 'WT1', 'RB'], 'Chromosome 3.'),
   Q(92, 'Pathology', 'Recurrent kidney infections, hypertension, multiple renal cysts. Gene?', 'PKD1', ['VHL', 'PKHD1', 'TSC2'], 'ADPKD.'),
   Q(93, 'Pathology', 'Short limbs, normal trunk. Cause?', 'Reduced chondrocyte proliferation (FGFR3)', ['Collagen defect', 'Growth hormone deficiency', 'Vitamin D'], 'Achondroplasia.'),
-  Q(94, 'Pathology', '55-year-old with lymphadenopathy, hepatomegaly; 90% small mature lymphocytes with smudge cells. Diagnosis?', 'CLL', ['AML', 'CML', 'Hairy cell'], 'CD5, CD20.'),
+  { ...Q(94, 'Pathology', '55-year-old with lymphadenopathy, hepatomegaly; 90% small mature lymphocytes with smudge cells. Diagnosis?', 'CLL', ['AML', 'CML', 'Hairy cell'], 'CD5, CD20.'), img: IMG + 'x20-94.jpg', imgAlt: 'Blood smear, arrow on a small lymphocyte' },
   Q(96, 'Biochemistry & Genetics', 'Mother can\'t release a handshake; floppy infant. Mechanism?', 'Trinucleotide repeat expansion (CTG, myotonic dystrophy)', ['Point mutation', 'Deletion', 'Imprinting'], 'Anticipation, maternal transmission.'),
   Q(97, 'Biochemistry & Genetics', 'Anemia with neurologic symptoms. Supplement?', 'Vitamin B12', ['Folate alone', 'Iron', 'Vitamin B6'], 'Subacute combined degeneration.'),
   Q(98, 'Pharmacology', 'Hemolysis after a UTI antibiotic in G6PD deficiency. Drug?', 'TMP-SMX', ['Amoxicillin', 'Nitrofurantoin always safe', 'Cephalexin'], 'Sulfa (and nitrofurantoin) oxidants.'),
@@ -129,7 +130,7 @@ export const RECALL_SET_20 = [
   Q(108, 'Microbiology', 'Endocarditis after dental work. Organism?', 'Viridans streptococci', ['S. aureus', 'Enterococcus', 'S. epidermidis'], 'Damaged valves.'),
   Q(109, 'Immunology', 'Diplopia, dysphagia, weakness worse with repetition. Mechanism?', 'Loss of postsynaptic ACh receptors (antibodies)', ['Less ACh release', 'Motor neuron demyelination', 'Muscle membrane defect'], 'Myasthenia gravis.'),
   Q(110, 'Immunology', 'Measure macrophage/T-cell response to TB antigens?', 'IFN-γ (IGRA)', ['TNF-α', 'IL-4', 'IgE'], 'Th1.'),
-  Q(111, 'Immunology', 'Recurrent meningococcal meningitis. Deficiency?', 'C8 (terminal complement)', ['C4', 'C1 inhibitor', 'C3 only'], 'MAC C5–C9.'),
+  { ...Q(111, 'Immunology', 'Recurrent meningococcal meningitis. Deficiency?', 'C8 (terminal complement)', ['C4', 'C1 inhibitor', 'C3 only'], 'MAC C5–C9.'), img: IMG + 'x20-111.jpg', imgAlt: 'Petechial rash on the palms' },
   Q(112, 'Microbiology', 'Ascending weakness weeks after bloody diarrhea. Organism?', 'Campylobacter jejuni', ['Salmonella', 'Shigella', 'E. coli O157'], 'Guillain–Barré.'),
   Q(113, 'Microbiology', 'Young man with generalized maculopapular rash including palms, lymphadenopathy and unprotected sex. Cause?', 'Secondary syphilis', ['Rickettsia', 'Coxsackie', 'Lyme'], 'Palms and soles.'),
   Q(114, 'Microbiology', 'Migratory arthritis after healed annular rash. Organism?', 'Borrelia burgdorferi', ['Strep pyogenes', 'Gonococcus', 'Chlamydia'], 'Lyme.'),
@@ -137,7 +138,7 @@ export const RECALL_SET_20 = [
   Q(116, 'Pharmacology', 'Cottage-cheese discharge. Drug mechanism?', 'Inhibits ergosterol synthesis (fluconazole)', ['Binds ergosterol', 'Inhibits cell wall', 'Inhibits DNA'], 'Azole.'),
   Q(117, 'Microbiology', 'South American with seizures and ring lesions, HIV negative. Route?', 'Ingestion of Taenia solium eggs (fecal-oral)', ['Inhalation', 'Mosquito', 'Skin penetration'], 'Neurocysticercosis.'),
   Q(118, 'Microbiology', 'Relapsing malaria years later. Site of dormancy?', 'Hepatocytes (hypnozoites)', ['Erythrocytes', 'Spleen', 'Bone marrow'], 'Vivax/ovale.'),
-  Q(119, 'Microbiology', 'Painful vesicular rash (herpes). Virus features?', 'Enveloped dsDNA', ['Naked dsDNA', 'Enveloped ssRNA', 'Naked ssRNA'], 'Herpesviridae.'),
+  { ...Q(119, 'Microbiology', 'Painful vesicular rash (herpes). Virus features?', 'Enveloped dsDNA', ['Naked dsDNA', 'Enveloped ssRNA', 'Naked ssRNA'], 'Herpesviridae.'), img: IMG + 'x20-119.jpg', imgAlt: 'Grouped vesicles on the skin' },
   Q(120, 'Pharmacology', 'Generalized vaccinia after smallpox vaccination. Treatment?', 'Vaccinia immune globulin', ['Acyclovir', 'Ganciclovir', 'Interferon'], 'Tecovirimat too.'),
   Q(121, 'Microbiology', 'Fever, myalgia; segmented negative-sense RNA virus. Organism?', 'Influenza', ['RSV', 'Rhinovirus', 'Parainfluenza'], 'Orthomyxovirus.'),
   Q(122, 'Pharmacology', 'HIV with multiple ring-enhancing lesions, CD4 50. Treatment?', 'Sulfadiazine + pyrimethamine', ['Amphotericin', 'Ganciclovir', 'Steroids alone'], 'Toxoplasmosis.'),
@@ -212,10 +213,10 @@ export const RECALL_SET_20 = [
   Q(192, 'Pharmacology', 'Child with focal jerking of one hand. Treatment?', 'Carbamazepine', ['Ethosuximide|absence only', 'Valproate', 'Phenobarbital'], 'Focal seizure.'),
   Q(193, 'Behavioral Science', 'Sudden arm paralysis during breakup argument, normal exam. Diagnosis?', 'Conversion disorder', ['Malingering', 'Stroke', 'Factitious'], 'Stress.'),
   Q(194, 'Pathology', 'Marker of irreversible cell injury?', 'Membrane damage (free radicals), large calcium influx into mitochondria', ['Cell swelling', 'Na accumulation', 'Fatty change'], 'Point of no return.'),
-  Q(195, 'Pathology', 'Patient with AF stops warfarin, then flank pain and hematuria; wedge-shaped defect. Diagnosis?', 'Renal infarction (embolic)', ['Renal vein thrombosis', 'Pyelonephritis', 'Stone'], 'Cardioembolism.'),
+  { ...Q(195, 'Pathology', 'Patient with AF stops warfarin, then flank pain and hematuria; wedge-shaped defect. Diagnosis?', 'Renal infarction (embolic)', ['Renal vein thrombosis', 'Pyelonephritis', 'Stone'], 'Cardioembolism.'), img: IMG + 'x20-195.jpg', imgAlt: 'Contrast CT of the kidneys' },
   Q(198, 'Biochemistry & Genetics', 'Woman with CF-affected brother marries her first cousin. Risk of affected child?', '1/24', ['1/48', '1/4', '1/120'], '2/3 × 1/4 × 1/4.'),
   Q(199, 'Biochemistry & Genetics', 'Main barrier to sickle cell gene therapy?', 'Delivering the gene to the target stem cells', ['No vector exists', 'Gene sequence unknown', 'Hemoglobin is not a protein'], 'Homing problem.'),
-  Q(201, 'Immunology', 'Different DNA band patterns in lymphocytes vs other tissues. Cause?', 'Gene rearrangement (V(D)J)', ['RNA splicing', 'Methylation only', 'Point mutation'], 'B and T cells.'),
+  { ...Q(201, 'Immunology', 'Different DNA band patterns in lymphocytes vs other tissues. Cause?', 'Gene rearrangement (V(D)J)', ['RNA splicing', 'Methylation only', 'Point mutation'], 'B and T cells.'), img: IMG + 'x20-201.jpg', imgAlt: 'RFLP bands from liver, brain, kidney and bone marrow' },
   Q(202, 'Physiology', 'Non-smoker with reduced VC, DLCO and MVV, normal ratio. Limited ventilation because?', 'Decreased lung compliance', ['Airway obstruction', 'Low chemoreceptor drive', 'J-receptor depression'], 'Interstitial fibrosis.'),
   Q(203, 'Pharmacology', 'Why not zidovudine alone?', 'Error-prone reverse transcriptase quickly makes resistant mutants', ['Too toxic', 'Poor absorption', 'Short half-life'], 'Combination therapy.'),
   Q(204, 'Physiology', 'Damage to small myelinated Aδ fibers loses?', 'Cold sensation and sharp pain', ['Vibration', 'Proprioception', 'Fine touch'], 'Aβ carry touch/vibration.'),
@@ -224,4 +225,6 @@ export const RECALL_SET_20 = [
   Q(207, 'Pathology', 'Occipital blow with frontal contusion. Mechanism?', 'Contrecoup injury', ['Coup', 'Diffuse axonal', 'Epidural'], 'Opposite side.'),
   Q(209, 'Physiology', 'Dark skin compared with light skin has more?', 'Melanosomes (larger, more dispersed)', ['Melanocytes', 'Langerhans cells', 'Keratinocytes'], 'Melanocyte number is similar.'),
   Q(210, 'Pathology', 'Diabetic foot ulcer main risk factor?', 'Peripheral neuropathy', ['Hyperkalemia', 'Retinopathy', 'Obesity'], 'Unnoticed trauma.'),
+  // Picture recalls added later
+  { ...Q(31, 'Behavioral Science', 'Pain scores (1–10) before and after morphine are shown. What can you conclude?', 'The range is wider after morphine', ['The range is narrower after morphine|before 5–10, after 2–10', 'The mode is the same|before 7–8, after 5', 'Morphine had no effect on the scores'], 'Before: scores 5 to 10 (range 5). After: scores 2 to 10 (range 8).'), img: IMG + 'x20-31.jpg', imgAlt: 'Bar charts of pain scores before and after morphine' },
 ];
