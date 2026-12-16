@@ -247,6 +247,7 @@ export const CMS_CONCISE_FORMS = [
     ['cms-psych-4', () => import('./psych4Concise.js')],
     ['cms-psych-5', () => import('./psych5Concise.js')],
     ['cms-psych-6', () => import('./psych6Concise.js')],
+    ['cms-psych-7', () => import('./psych7Concise.js')],
   ].map(([id, load]) => ({
     id: `${id}-concise`,
     name: `${CMS_FORMS.find(f => f.id === id).name} · Concise`,
