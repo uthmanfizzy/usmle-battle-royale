@@ -231,8 +231,24 @@ export const CMS_CONCISE_FORMS = [
     name: 'Neurology CMS Form 3 · Concise',
     blurb: '50 shortened cases with high-yield explanations. Ratings carry over from the full form. Scores are separate. Question 22 has an inferred answer.',
     count: 50,
-    load: () => import('./neuro3Concise').then(m => m.default),
+    load: () => import('./neuro3Concise.js').then(m => m.default),
   },
+  ...[
+    ['cms-neuro-4', () => import('./neuro4Concise.js')],
+    ['cms-neuro-5', () => import('./neuro5Concise.js')],
+    ['cms-neuro-6', () => import('./neuro6Concise.js')],
+    ['cms-neuro-7', () => import('./neuro7Concise.js')],
+    ['cms-neuro-8', () => import('./neuro8Concise.js')],
+    ['cms-im-3', () => import('./im3Concise.js')],
+    ['cms-im-4', () => import('./im4Concise.js')],
+    ['cms-im-5', () => import('./im5Concise.js')],
+  ].map(([id, load]) => ({
+    id: `${id}-concise`,
+    name: `${CMS_FORMS.find(f => f.id === id).name} · Concise`,
+    blurb: '50 shortened cases with high-yield explanations. Ratings carry over from the full form. Scores are separate.',
+    count: 50,
+    load: () => load().then(m => m.default),
+  })),
 ];
 
 export const NBME_FORMS = [

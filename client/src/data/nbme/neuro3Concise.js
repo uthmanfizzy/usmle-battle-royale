@@ -1,4 +1,5 @@
 import original from './neuro3.js';
+import { conciseOf } from './concise.js';
 
 // Keep the original key, choices, labs, images and question IDs. The form ID
 // separates attempts, while each question ID links recall across formats.
@@ -403,11 +404,4 @@ const concise = {
   },
 };
 
-export default original.map(block => ({
-  ...block,
-  questions: block.questions.map(q => ({
-    ...q,
-    ...concise[q.id],
-    original: q,
-  })),
-}));
+export default conciseOf(original, concise);
