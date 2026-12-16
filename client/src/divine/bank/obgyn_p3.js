@@ -1,0 +1,58 @@
+// Divine Intervention · 04 OB/GYN, part 3 of the notes (Ep 177 Rapid Review Series 24, OB/GYN).
+
+export default [
+  {
+    id: 'rr24-gyn', sub: 'Gynecology', title: 'Rapid review 24: PCOS, cervical cancer and UTIs', ep: 177,
+    s: [
+      ['dx', "**PCOS** (2 of 3): **hyperandrogenism**, **polycystic ovaries** on US, **oligo-amenorrhea**",
+        "Cervical cancer: #1 RF **HPV** (early coitarche, many partners); death from **renal failure** (obstruction)",
+        {t: [["Screening", "Rule"],
+          ["< 21", "**Never**"],
+          ["21-29", "Pap **q3y**"],
+          ["≥ 30", "Pap q3y or **cotest q5y (preferred)**"],
+          ["65", "Stop after negatives (continue if CIN2+)"],
+          ["Hysterectomy", "Benign → none; CIN2+ → **vaginal cuff** Pap"],
+          ["HIV", "**Yearly**"]]},
+        {t: [["Pap result", "Next step"],
+          ["Inadequate", "**Repeat now**"],
+          ["**ASCUS**", "**Reflex HPV** (positive → colposcopy) or repeat in 1 year"],
+          ["**AGC**", "Colposcopy + **endometrial biopsy**"],
+          ["**ASC-H**, CIN2+", "**Colposcopy**"]]},
+        "HPV vaccine **9-26**; **16, 18, 30s** → cervical cancer; **6, 11** → genital warts; **1, 2, 4** → plantar warts"],
+      ['tx', "PCOS: pregnancy wanted → **clomiphene** (SERM, blocks CNS feedback); hirsutism → **OCPs**, **spironolactone**",
+        {t: [["Infection", "Treatment"],
+          ["Cystitis in a man", "**TMP-SMX or cipro** (no nitrofurantoin in men)"],
+          ["**Pyelonephritis**", "CT with contrast; ceftriaxone, cipro, TMP-SMX; diabetic not improving → **repeat CT** (emphysematous, perinephric abscess)"],
+          ["Pregnant cystitis / pyelo", "**Nitrofurantoin** / **ceftriaxone**"],
+          ["Post-coital UTIs", "Prophylaxis before sex, **void after**"],
+          ["Diabetic: facial **mucormycosis**", "**Amphotericin B + debridement**"]]},
+        "Other diabetic infections: **gangrenous cholecystitis**, **Fournier gangrene** (perineum)"],
+    ],
+    q: [
+      ["Pap shows ASCUS in a 27-year-old; reflex HPV is high-risk positive. Next step?",
+        ["Colposcopy", "Repeat Pap in 3 years", "Repeat Pap in 1 year", "LEEP", "Endometrial biopsy"],
+        "ASCUS + hrHPV → colposcopy."],
+      ["A woman with PCOS wants to get pregnant. First drug?",
+        ["Clomiphene", "Combined OCP", "Spironolactone", "Metformin alone", "Leuprolide"],
+        "Clomiphene blocks estrogen feedback → ovulation."],
+    ],
+  },
+  {
+    id: 'rr24-ob-tests', sub: 'Labor & Delivery', title: 'Rapid review 24: amnioinfusion and pregnancy tests', ep: 177,
+    s: [
+      ['tx', "**Amnioinfusion**: **cord compression** (variable decels); meconium aspiration (post-term; evidence mixed)",
+        {t: [["Test", "Purpose"],
+          ["**Kleihauer-Betke**", "Size of fetomaternal bleed → **RhoGAM dose** (RhoGAM at 28 weeks + after delivery)"],
+          ["**Fetal fibronectin**", "Chance of **preterm delivery**"],
+          ["**Nitrazine** paper, **ferning**", "Have the **membranes ruptured**?"]]}],
+    ],
+    q: [
+      ["Repetitive variable decelerations in labor. Which procedure may help?",
+        ["Amnioinfusion", "Amniotomy", "Oxytocin increase", "Terbutaline only", "Forceps delivery"],
+        "Cord compression → amnioinfusion."],
+      ["Which test sets the RhoGAM dose after a large fetomaternal hemorrhage?",
+        ["Kleihauer-Betke", "Indirect Coombs", "Fetal fibronectin", "Nitrazine test", "Direct Coombs"],
+        "KB measures fetal cells in maternal blood."],
+    ],
+  },
+];
