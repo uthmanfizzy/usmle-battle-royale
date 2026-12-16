@@ -1,5 +1,6 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CHAPTERS, PRINCIPLES, SCENARIOS, SCENARIOS_BY_CH } from '../ethics/ethicsData';
+import { CHAPTERS, PRINCIPLES, SCENARIOS } from '../ethics/ethicsData';
 import { sfx } from '../minigameSfx';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -11,12 +12,8 @@ import { AMBOSS_QBANK } from '../ethicsQbank';
 import './AmbossEthics.css';
 
 /**
- * Amboss Quest → HY Ethics: "The Ethics Ward".
+ * Amboss Quest → HY Ethics.
  *
- *   WARD ROUNDS   ten rooms, one per topic. Knock on a door and each
- *                 character tells you their dilemma in a speech bubble; pick
- *                 what you would do. They react, and a rule card explains the
- *                 right move AND why every other move fails. Stars per room.
  *   RIGHT/WRONG   a 60-second swipe round: a situation and a response — is it
  *                 the ethical move? Built from the same scenarios (the right
  *                 option or one of the wrong ones), so it drills the rules.
@@ -30,17 +27,14 @@ import './AmbossEthics.css';
  * question_id = scenario id). The hub studies by rating;
  * Right/Wrong pauses on a miss until the reason is read.
  *
- * The scenarios are original (ethics/ethicsData.js). Stars and misses are per device.
+ * The scenarios are original (ethics/ethicsData.js).
  */
 
 const MODE = 'amboss_ethics';
 
-const PROG_KEY = 'mv_ethics_progress';
 const LETTERS = 'ABCD';
 const SWIPE_TIME = 60;
 const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const loadProg = () => { try { return JSON.parse(localStorage.getItem(PROG_KEY)) || {}; } catch { return {}; } };
-const saveProg = (p) => { try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch { /* per device only */ } };
 const starsFor = (pct) => (pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0);
 
 function Stars({ n, big }) {
@@ -69,11 +63,9 @@ function useTypewriter(text, speed = 18) {
 }
 
 // ── Hub ─────────────────────────────────────────────────────────────────────
-function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
+function Hub({ onMode, ratings, signedIn, problem, onStudy }) {
   const [picked, setPicked] = useState(['knowledge_gap', 'careless_miss', 'lucky_guess']);
   const ids = useMemo(() => SCENARIOS.map(sc => sc.id), []);
-  const cleared = CHAPTERS.filter(c => (prog[c.id]?.stars || 0) > 0).length;
-  const stars = CHAPTERS.reduce((n, c) => n + (prog[c.id]?.stars || 0), 0);
   return (
     <div className="ae-hub">
       <section className="ae-hero">
@@ -82,23 +74,16 @@ function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
           <span className="ae-scales-post" />
         </div>
         <div>
-          <p className="ae-kicker">Amboss Quest · HY Ethics</p>
-          <h1 className="ae-title">The Ethics Ward</h1>
-          <p className="ae-sub">Every patient brings a dilemma. Choose what you’d say or do, see how they react, and leave each room with the rule that the exam asks about.</p>
+          <p className="ae-kicker">Amboss Quest</p>
+          <h1 className="ae-title">HY Ethics</h1>
+          <p className="ae-sub">Practise quick ethical decisions, work through exam questions or review dilemmas by rating.</p>
           <div className="ae-hero-stats">
-            <span><b>{cleared}</b>/{CHAPTERS.length} rooms cleared</span>
-            <span><b>{stars}</b>/{CHAPTERS.length * 3} ★</span>
             <span><b>{SCENARIOS.length}</b> dilemmas</span>
           </div>
         </div>
       </section>
 
-      <div className="ae-modes">
-        <button type="button" className="ae-mode ae-mode--rounds" onClick={() => onMode('ward')}>
-          <span className="ae-mode-ic">🚪</span>
-          <span className="ae-mode-name">Ward Rounds</span>
-          <span className="ae-mode-sub">Ten rooms, one topic each. Talk to every patient and earn your stars.</span>
-        </button>
+      <div className="ae-modes ae-modes--amboss">
         <button type="button" className="ae-mode ae-mode--swipe" onClick={() => onMode('swipe')}>
           <span className="ae-mode-ic">⚡</span>
           <span className="ae-mode-name">Right or Wrong?</span>
@@ -113,36 +98,6 @@ function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
       <StudyByRating ids={ids} ratings={ratings} picked={picked} onPick={setPicked} signedIn={signedIn} problem={problem} noun="patients"
         onStart={(pool) => onStudy(shuffle(SCENARIOS.filter(sc => pool.includes(sc.id))), 'Study by rating')}
         onWeakest={() => onStudy(SCENARIOS.slice().sort((a, b) => weakRank(ratings[a.id]) - weakRank(ratings[b.id]) || Math.random() - 0.5).slice(0, 12), 'Weakest first')} />
-    </div>
-  );
-}
-
-// ── Ward map ────────────────────────────────────────────────────────────────
-function Ward({ prog, onRoom, onAll }) {
-  return (
-    <div className="ae-ward">
-      <div className="ae-section-head">
-        <h2>Ward Rounds</h2>
-        <button type="button" className="ae-ghost" onClick={onAll}>🎲 Mixed round (10 random)</button>
-      </div>
-      <div className="ae-doors">
-        {CHAPTERS.map((c, i) => {
-          const p = prog[c.id];
-          const n = SCENARIOS_BY_CH[c.id].length;
-          return (
-            <button key={c.id} type="button" className={`ae-door${p?.stars ? ' is-done' : ''}`} onClick={() => onRoom(c.id)}
-              style={{ animationDelay: `${i * 50}ms` }}>
-              <span className="ae-door-frame">
-                <span className="ae-door-leaf"><span className="ae-door-knob" /><span className="ae-door-num">{String(101 + i)}</span></span>
-                <span className="ae-door-inside">{c.icon}</span>
-              </span>
-              <span className="ae-door-name">{c.name}</span>
-              <span className="ae-door-blurb">{c.blurb}</span>
-              <span className="ae-door-foot"><Stars n={p?.stars || 0} /><span>{n} patients</span></span>
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -231,8 +186,9 @@ function Encounter({ sc, idx, total, onDone, trust, rating, onRate, signedIn, pr
               </div>
             )}
             {!ok && <p className="ae-rule-yours"><b>Your pick:</b> {opts[pick].t} <span>✗ {opts[pick].why}</span></p>}
+            <QuestionNotes bank={MODE} id={sc.id} />
             <RateBar id={sc.id} current={rating} onRate={onRate} signedIn={signedIn} problem={problem} />
-            <button type="button" className="ae-go" onClick={() => onDone(ok)}>{idx + 1 >= total ? 'Finish the room →' : 'Next patient →'}</button>
+            <button type="button" className="ae-go" onClick={() => onDone(ok)}>{idx + 1 >= total ? 'Finish review →' : 'Next patient →'}</button>
           </aside>
         )}
       </div>
@@ -253,13 +209,13 @@ function RoomDone({ title, results, onBack, onAgain, ratings, onReview }) {
         <h2>{right} / {results.length} handled well</h2>
         <Stars n={n} big />
         <div className="ae-done-actions">
-          <button type="button" className="ae-go" onClick={onAgain}>Replay room</button>
+          <button type="button" className="ae-go" onClick={onAgain}>Repeat review</button>
           {fix.length > 0 && <button type="button" className="ae-ghost" onClick={() => onReview(fix)}>Review {fix.length} to fix</button>}
-          <button type="button" className="ae-ghost" onClick={onBack}>Back to the ward</button>
+          <button type="button" className="ae-ghost" onClick={onBack}>Back to HY Ethics</button>
         </div>
       </div>
       <div className="ae-learned">
-        <h3>Rules from this room</h3>
+        <h3>Rules from this review</h3>
         <p className="ae-muted">“To fix” = handled badly, or rated as not solid yet.</p>
         {results.map(({ sc, ok }) => (
           <div key={sc.id} className={`ae-learned-row ${ok ? 'ok' : 'bad'}`}>
@@ -436,9 +392,8 @@ function Swipe({ onExit }) {
 
 // ── Page ────────────────────────────────────────────────────────────────────
 export default function AmbossEthics() {
-  const [view, setView] = useState('hub'); // hub | ward | room | done | swipe | qbank
-  const [prog, setProg] = useState(loadProg);
-  const [room, setRoom] = useState(null); // { id, title, list }
+  const [view, setView] = useState('hub'); // hub | room | done | swipe | qbank
+  const [room, setRoom] = useState(null); // { title, list }
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState([]);
   const [qPlaying, setQPlaying] = useState(false);
@@ -451,30 +406,17 @@ export default function AmbossEthics() {
 
   const trust = results.filter(r => r.ok).length * 10;
 
-  const openRoom = (id) => {
-    const c = CHAPTERS.find(x => x.id === id);
-    setRoom({ id, title: `Room ${101 + CHAPTERS.indexOf(c)} · ${c.name}`, list: shuffle(SCENARIOS_BY_CH[id]) });
-    setIdx(0); setResults([]); setView('room'); sfx.select(); study.touch();
-    window.scrollTo(0, 0);
-  };
   const openList = (list, title) => {
-    setRoom({ id: null, title, list });
+    setRoom({ title, list });
     setIdx(0); setResults([]); setView('room'); sfx.select(); study.touch();
     window.scrollTo(0, 0);
   };
-  const openMixed = () => openList(shuffle(SCENARIOS).slice(0, 10), 'Mixed round');
-
   const done = useCallback((ok) => {
     study.count(ok); study.touch();
     const sc = room.list[idx];
     const next = [...results, { sc, ok }];
     setResults(next);
     if (idx + 1 >= room.list.length) {
-      if (room.id) {
-        const pct = next.filter(r => r.ok).length / next.length;
-        const s = starsFor(pct);
-        setProg(p => { const np = { ...p, [room.id]: { stars: Math.max(p[room.id]?.stars || 0, s) } }; saveProg(np); return np; });
-      }
       study.flush();
       sfx.complete();
       setView('done');
@@ -486,8 +428,7 @@ export default function AmbossEthics() {
   }, [room, idx, results, study]);
 
   const back = () => {
-    if (view === 'room' || view === 'done') setView(room?.id ? 'ward' : 'hub');
-    else if (view === 'hub') window.location.href = '/amboss-quest';
+    if (view === 'hub') window.location.href = '/amboss-quest';
     else setView('hub');
     if (view === 'swipe' || view === 'qbank') study.flush();
     setQPlaying(false);
@@ -500,17 +441,16 @@ export default function AmbossEthics() {
         <div className="ae-floor" />
       </div>
       <header className="ae-top">
-        <button type="button" className="ae-back" onClick={back}>← {view === 'hub' ? 'Amboss Quest' : (view === 'room' || view === 'done') && room?.id ? 'Ward' : 'Ethics Ward'}</button>
+        <button type="button" className="ae-back" onClick={back}>← {view === 'hub' ? 'Amboss Quest' : 'HY Ethics'}</button>
         <span className="ae-brand">⚖️ <b>HY Ethics</b></span>
         <SfxToggle />
       </header>
       <main className="ae-main" key={view}>
-        {view === 'hub' && <Hub prog={prog} onMode={(m) => { sfx.select(); setView(m); }} ratings={ratings} signedIn={run.signedIn} problem={mine.problem} onStudy={openList} />}
-        {view === 'ward' && <Ward prog={prog} onRoom={openRoom} onAll={openMixed} />}
+        {view === 'hub' && <Hub onMode={(m) => { sfx.select(); setView(m); }} ratings={ratings} signedIn={run.signedIn} problem={mine.problem} onStudy={openList} />}
         {view === 'room' && room && <Encounter key={room.list[idx].id + idx} sc={room.list[idx]} idx={idx} total={room.list.length} onDone={done} trust={trust}
           rating={ratings[room.list[idx].id]} onRate={run.rate} signedIn={run.signedIn} problem={run.problem} />}
-        {view === 'done' && room && <RoomDone title={room.title} results={results} onBack={() => setView(room.id ? 'ward' : 'hub')}
-          onAgain={() => (room.id ? openRoom(room.id) : openList(shuffle(room.list), room.title))}
+        {view === 'done' && room && <RoomDone title={room.title} results={results} onBack={() => setView('hub')}
+          onAgain={() => openList(shuffle(room.list), room.title)}
           ratings={ratings} onReview={(list) => openList(shuffle(list), 'Review: to fix')} />}
         {view === 'swipe' && <Swipe onExit={() => setView('hub')} />}
         {view === 'qbank' && <EthicsQbank bank={AMBOSS_QBANK} topics={CHAPTERS} ratingMode={MODE} storeKey="mv_amboss_ethics_qbank" title="Amboss HY Ethics"

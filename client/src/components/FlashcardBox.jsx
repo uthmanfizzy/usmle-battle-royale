@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getToken, authFetch } from '../auth';
+import { authFetch } from '../auth';
 import { RATINGS, previewInterval, describeInterval, sanitizeCardHtml } from './anki/ankiCore';
+import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
 import './FlashcardBox.css';
 
 /**
@@ -52,9 +53,9 @@ async function readJson(res) {
 
 export default function FlashcardBox() {
   const { pathname } = useLocation();
-  const [signedIn, setSignedIn] = useState(() => Boolean(getToken()));
   const [open, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } });
   const [mini, setMini] = useState(false);
+  const prefs = useOverlayPrefs();
   const [tab, setTab] = useState('make');
   const [pos, setPos] = useState(loadPos);
   const [dragging, setDragging] = useState(false);
@@ -77,12 +78,15 @@ export default function FlashcardBox() {
   // Review
   const [rv, setRv] = useState({ loading: false, queue: [], done: 0, flipped: false, error: null, started: false });
 
-  // Sign in / out happens without a reload; a cheap check keeps up.
-  useEffect(() => {
-    const t = setInterval(() => setSignedIn(Boolean(getToken())), 2000);
-    return () => clearInterval(t);
-  }, []);
   useEffect(() => { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* private mode */ } }, [open]);
+  // Changing the floating shortcut also collapses an open box without losing a draft.
+  const previousCircle = useRef(prefs.cardCircle);
+  useEffect(() => {
+    if (previousCircle.current === prefs.cardCircle) return;
+    previousCircle.current = prefs.cardCircle;
+    setOpen(false);
+    setMini(false);
+  }, [prefs.cardCircle]);
 
   // Remember what was highlighted on the page (not inside the box), so it
   // can be dropped into a side after the click moves focus to the box.
@@ -110,7 +114,7 @@ export default function FlashcardBox() {
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [pos === null, open, mini, tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pos === null, open, mini, tab, prefs.cardCircle]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Drag (header when open, the whole button when closed) ──────────────
   const onDragStart = (e) => {
@@ -137,7 +141,7 @@ export default function FlashcardBox() {
     drag.current = null;
     setDragging(false);
     if (d.moved) setPos(p => { savePos(p); return p; });
-    else if (!open) setOpen(true);   // a plain click on the button opens it
+    else if (!open) { setMini(false); setOpen(true); }   // a plain click on the button opens it
   };
   const resetPos = (e) => {
     if (e.target.closest('button')) return;
@@ -158,7 +162,7 @@ export default function FlashcardBox() {
     }
   }, []);
 
-  useEffect(() => { if (open && signedIn) loadMine(); }, [open, signedIn, loadMine]);
+  useEffect(() => { if (open) loadMine(); }, [open, loadMine]);
 
   const say = (tone, text) => {
     setFlash({ tone, text });
@@ -260,18 +264,22 @@ export default function FlashcardBox() {
     }
   };
 
-  if (!signedIn || pathname.startsWith('/admin')) return null;
+  if (pathname.startsWith('/admin')) return null;
 
   const style = pos ? { left: pos.x, top: pos.y } : undefined;
   const count = mine.deck?.card_count || 0;
   const due = mine.deck?.stats?.due || 0;
 
+  // Closed: a small 🃏 circle you can drag around, if turned on (menu circle
+  // or the ◯ button below); otherwise nothing.
   if (!open) {
+    if (!prefs.cardCircle) return null;
     return (
       <button ref={boxRef} type="button" className={`fcb-fab${pos ? ' is-placed' : ''}${dragging ? ' is-dragging' : ''}`} style={style}
         onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(true); } }}
-        aria-label="Open flashcards" title="Flashcards: make or review a card (drag to move)">
+        onDoubleClick={() => { setPos(null); savePos(null); }}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMini(false); setOpen(true); } }}
+        aria-label="Open flashcards" title="Flashcards · drag to move · turn the circle off in the menu">
         <span aria-hidden="true">🃏</span>
       </button>
     );
@@ -288,6 +296,8 @@ export default function FlashcardBox() {
         <span className="fcb-title">🃏 Flashcards</span>
         <span className="fcb-btns">
           <button type="button" onClick={() => setMini(v => !v)} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
+          <button type="button" onClick={() => { setOverlayPref('cardCircle', true); setOpen(false); }}
+            aria-label="Shrink to a circle" title="Shrink to a small circle you can move">◯</button>
           <button type="button" onClick={() => setOpen(false)} aria-label="Close flashcards" title="Close">✕</button>
         </span>
       </div>

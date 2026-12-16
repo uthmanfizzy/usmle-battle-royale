@@ -1,4 +1,4 @@
-import MwRapid from './MwRapid';
+import RapidGame from './RapidGame';
 import { HY_WORDS_SYSTEMS, hyWordsItems, HY_WORDS_STEP2_SYSTEMS, hyWordsStep2Items } from '../hyd/words';
 import './HyWords.css';
 
@@ -15,6 +15,7 @@ export const HY_WORDS_CONFIG = {
   itemsFor: hyWordsItems,
   defaultSystem: 'heme',
   mode: 'hy_words',
+  studyCards: true,
   activityLabel: 'HY Words',
   statsKey: 'mv_hyw_stats_v1',
   prefsKey: 'mv_hyw_prefs_v1',
@@ -47,5 +48,5 @@ export const HY_WORDS_STEP2_CONFIG = {
 };
 
 export default function HyWords({ onExit, step = 1 }) {
-  return <MwRapid onExit={onExit} config={step === 2 ? HY_WORDS_STEP2_CONFIG : HY_WORDS_CONFIG} />;
+  return <RapidGame onExit={onExit} config={step === 2 ? HY_WORDS_STEP2_CONFIG : HY_WORDS_CONFIG} />;
 }

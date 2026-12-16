@@ -1,3 +1,4 @@
+import { useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { getToken, fetchMe, getCachedUser, authFetch } from '../auth';
 import './ShopPage.css';
@@ -11,6 +12,7 @@ import { SERVER_URL } from '../serverUrl';
 // Purchases go through POST /api/gear-items/purchase, which relays the
 // purchase_gear_item RPC — the single atomic spend path for users.gems.
 export default function ShopPage() {
+  const navigate = useNavigate();
   const [user, setUser] = useState(getCachedUser);
   // Deep-linkable tab (/shop?tab=currency), same URLSearchParams pattern the
   // Dashboard uses for ?tab=clans; unknown values fall back to 'gear'.
@@ -27,7 +29,11 @@ export default function ShopPage() {
   // Same own-identity guard /quests and /settings use: no token → landing.
   useEffect(() => {
     if (!getToken()) { window.location.href = '/'; return; }
-    fetchMe().then(me => { if (me) setUser(me); });
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(me => {
+      if (me && !controller.signal.aborted) setUser(me);
+    });
+    return () => controller.abort();
   }, []);
 
   // Catalog (public) + own collection (public, but needs the user id)
@@ -98,7 +104,7 @@ export default function ShopPage() {
     <div className="sp">
       {/* Top bar: wordmark + currency pills + avatar */}
       <div className="sp-topbar">
-        <a className="sp-wordmark" href="/dashboard">MEDVALE</a>
+        <Link className="sp-wordmark" to="/dashboard">MEDVALE</Link>
         <div className="sp-topbar-right">
           <div className="sp-currency" aria-label="Currency">
             <span className="sp-currency-item">🪙 {user?.coins ?? 0}</span>
@@ -116,7 +122,7 @@ export default function ShopPage() {
       <button
         type="button"
         className="sp-back"
-        onClick={() => { window.location.href = '/dashboard'; }}
+        onClick={() => { navigate('/dashboard'); }}
       >
         ← Back
       </button>

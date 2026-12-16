@@ -1,0 +1,26 @@
+.prayer-options { font-size: 14px; }
+.prayer-options button, .prayer-options input {
+  background: rgba(255,255,255,.06); color: inherit; font: inherit;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 9px; padding: 10px 12px;
+}
+.prayer-options button { cursor: pointer; }
+.prayer-options button:hover, .prayer-options a { color: var(--mv-gold, #e8b04b); }
+.prayer-options button:disabled { cursor: default; opacity: .5; }
+.prayer-picker { display: grid; gap: 8px; }
+.prayer-picker button { text-align: left; }
+.prayer-picker small { display: block; line-height: 1.5; }
+.prayer-picker form, .prayer-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.prayer-picker input { flex: 1 1 160px; min-width: 0; }
+.prayer-times { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 5px; }
+.prayer-times div { background: rgba(255,255,255,.05); font-size: 12px; border-radius: 10px; text-align: center; padding: 10px 4px; }
+.prayer-times strong { display: block; margin-top: 4px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.prayer-times .is-next { color: var(--mv-gold, #e8b04b); box-shadow: inset 0 0 0 1px currentColor; }
+.prayer-alert {
+  position: fixed; z-index: 2147481010; top: max(14px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); width: min(340px, calc(100vw - 28px)); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px;
+  border: 1px solid #88dec7; background: #102339; color: #eff5ff; border-radius: 16px;
+  box-shadow: 0 8px 28px #03061166; font: 14px/1.5 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+.prayer-alert strong { color: #9cf0ce; font-size: 17px; }
+.prayer-alert button { background: transparent; color: inherit; border: 0; font-size: 22px; padding: 8px; cursor: pointer; }

@@ -13,3 +13,8 @@ const socket = io(SERVER_URL, {
 });
 
 export default socket;
+
+// Keep the dynamic auth callback above intact across every reconnect.
+export function connectSocket() {
+  if (!socket.connected) socket.connect();
+}

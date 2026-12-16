@@ -1,4 +1,4 @@
-import MwRapid from './MwRapid';
+import RapidGame from './RapidGame';
 import { HY_RAPID_BANKS, hyRapidItems } from '../hyd/rapid/hyfun';
 import './HyRapid.css';
 
@@ -33,5 +33,5 @@ export const HY_RAPID_CONFIGS = Object.fromEntries(Object.entries(BANKS).map(([b
 }]));
 
 export default function HyRapid({ bank, onExit }) {
-  return <MwRapid key={bank} onExit={onExit} config={HY_RAPID_CONFIGS[bank]} />;
+  return <RapidGame key={bank} onExit={onExit} config={HY_RAPID_CONFIGS[bank]} />;
 }

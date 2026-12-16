@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { getToken, fetchMe, getCachedUser, authFetch } from '../auth';
 import SoloGame from './SoloGame';
+import { SERVER_URL } from '../serverUrl';
+import { createBankRatings, ratingProblem } from '../utils/bankRatings.mjs';
 import { QuestionIssuesBadge } from './QuestionIssues';
 import { useStudyActivity } from '../studyPresence';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
@@ -219,10 +221,40 @@ export default function MedworldAdventure({ mode = DEFAULT_QUESTION_BANK_MODE })
     setStepState(id);
     try { localStorage.setItem(STEP_KEY + mode.id, id); } catch { /* per-viewer nicety only */ }
   };
-  return <MedworldAdventurePage key={step || 'all'} mode={mode} steps={steps} step={step} setStep={setStep} />;
+  // Keep failed writes available on the results screen and after leaving a
+  // block. The writer captures the current login and never switches users.
+  const [failures, setFailures] = useState([]);
+  const [writer] = useState(() => createBankRatings(SERVER_URL, getToken, setFailures));
+  const [revision, setRevision] = useState(0);
+  const [retrying, setRetrying] = useState(false);
+  const retry = useCallback(async (onlineOnly) => {
+    setRetrying(true);
+    try {
+      await writer.retry(onlineOnly);
+      setRevision(n => n + 1);
+    } finally { setRetrying(false); }
+  }, [writer]);
+  useEffect(() => {
+    const reconnect = () => { if (failures.length && !retrying) retry(true); };
+    window.addEventListener('online', reconnect);
+    return () => window.removeEventListener('online', reconnect);
+  }, [retry, failures.length, retrying]);
+  return <>
+    <MedworldAdventurePage key={step || 'all'} mode={mode} steps={steps} step={step} setStep={setStep}
+      writer={writer} revision={revision} />
+    {(failures.length > 0 || retrying) && createPortal(
+      <div className="uw-rating-error" role="alert" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 2147482000 }}>
+        <span className="uw-rating-error-text">{retrying ? 'Retrying ratings…' :
+          <>{failures.length} unsaved {failures.length === 1 ? 'rating' : 'ratings'}. {ratingProblem(failures[0].reason)}</>}</span>
+        {!retrying && failures.some(f => f.id && f.reason !== 'not_signed_in') &&
+          <button type="button" onClick={() => retry(false)}>Retry</button>}
+        {!retrying && <button type="button" onClick={writer.dismiss}
+          aria-label="Discard unsaved ratings">Discard</button>}
+      </div>, document.body)}
+  </>;
 }
 
-function MedworldAdventurePage({ mode, steps, step, setStep }) {
+function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision }) {
   // Which bank this page is working through. Everything below is the same
   // machine — only the tag it filters on, the pace it plans and the colours
   // it wears change.
@@ -445,6 +477,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep }) {
   }, [user?.id]);
 
   useEffect(() => {
+    if (sessionQuestions) return;
     if (!user?.id || !selected) { setRatingCounts(null); return; }
     let cancelled = false;
     // Clear FIRST. Without this the counts linger from the previously opened
@@ -453,11 +486,12 @@ function MedworldAdventurePage({ mode, steps, step, setStep }) {
     // are disabled while null, so this also stops anyone launching a pile
     // against another system's numbers.
     setRatingCounts(null);
-    loadRatingCounts(selected)
+    writer.settle()
+      .then(() => cancelled ? null : loadRatingCounts(selected))
       .then(c => { if (!cancelled && c) setRatingCounts(c); })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [user?.id, selected, loadRatingCounts]);
+  }, [user?.id, selected, loadRatingCounts, sessionQuestions, writer, revision]);
 
   // The pace is loaded ONCE per visit, not per subject — it belongs to the
   // adventure, so switching subjects must leave the slider exactly where the
@@ -672,9 +706,6 @@ function MedworldAdventurePage({ mode, steps, step, setStep }) {
       .then(r => r.json())
       .then(d => { if (d && typeof d.subjects === 'object') setSubjectCounts(d.subjects); })
       .catch(() => {});
-    // Needs the subject now that piles are per system — called bare it just
-    // returned null and the counts never refreshed after a session.
-    if (selected) loadRatingCounts(selected).then(c => { if (c) setRatingCounts(c); }).catch(() => {});
   }
 
   // Esc closes the system menu, like any other dialog.
@@ -700,6 +731,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep }) {
         medworldSkin
         examTheme={mode}
         uwaReview={reviewSession}
+        onBankRating={writer.save}
         onComplete={handleComplete}
         onBack={endSession}
         levelLabel={reviewSession ? `Review · ${reviewLabel}` : `Daily Set · ${subjects.find(s => s.id === selected)?.name || selected}`}

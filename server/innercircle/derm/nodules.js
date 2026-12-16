@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "dermatofibroma",
+    dx: "Dermatofibroma",
+    page: 753,
+    exp: "p031_0",
+    rapid: "Which benign leg nodule typically puckers inward when squeezed from the sides?",
+    finding: "Central dimpling on lateral compression",
+    contrast: "A small firm dermal proliferation is tethered to the overlying skin and may dimple when compressed.",
+    take: "A stable dimpled nodule suggests dermatofibroma.",
+    first: "A woman has a stable firm brown 6-mm bump on the shin that appeared after a minor injury years ago. Its center sinks inward when the sides are compressed. Which lesion fits?",
+    clue: "The surface is tethered to a firm dermal focus.",
+    second: "A patient has an unchanged firm papule on the lower leg without a visible pore. What bedside response supports a benign fibrous nodule?",
+    link: "Observe how the skin moves relative to the dermis.",
+    follow: "Dermal fibrosis draws the overlying epidermis inward under lateral pressure. The sign is supportive rather than definitive."
+  },
+  {
+    key: "epidermal-inclusion-cyst",
+    dx: "Epidermal inclusion cyst",
+    page: 753,
+    exp: "p031_1",
+    img: "q_31_2",
+    alt: "Small central pore over the dome of a nodule.",
+    rapid: "Which mobile skin nodule contains thick keratin and often has a central punctum?",
+    finding: "A central punctum discharging thick keratin",
+    contrast: "An epithelial-lined sac can accumulate keratin and intermittently discharge through a surface opening.",
+    take: "A visible pore and recurrent keratin discharge suggest a cyst.",
+    first: "A patient has a slowly enlarging round lump on the back. The surface is shown. Thick malodorous white material drained once before the lump refilled. What is the most likely diagnosis?",
+    clue: "The central opening communicates with a deeper sac.",
+    second: "A patient has a recurrent mobile lump attached to the skin but mobile over deeper tissue. Which finding separates a keratin-filled cyst from a lipoma?",
+    link: "Look for a connection to the epidermis.",
+    follow: "A punctum may allow accumulated keratin to escape. If the epithelial lining remains it can continue producing material."
+  },
+  {
+    key: "seborrheic-keratosis",
+    dx: "Seborrheic keratosis",
+    page: 749,
+    exp: "p027_0",
+    img: "q_27_1",
+    alt: "Well-defined brown raised lesions beside the nose.",
+    rapid: "Which common age-related lesion has a waxy stuck-on appearance and keratin-filled horn cysts?",
+    finding: "A waxy stuck-on surface with horn cysts",
+    contrast: "A benign epidermal proliferation can resemble a pasted-on pigmented plaque.",
+    take: "Recognize typical lesions without dismissing a changing outlier.",
+    first: "An older patient has several slowly acquired brown plaques on the trunk and face. One is shown. They have sharply outlined waxy surfaces and have not changed for years. What is most likely?",
+    clue: "Several lesions have the same pasted-on appearance.",
+    second: "A stable verrucous plaque is biopsied because pigmentation obscures assessment. Which paired gross and microscopic features support a benign keratinocytic growth?",
+    link: "Look for tiny keratin-filled spaces.",
+    follow: "Horn cysts are keratin-filled structures within a thickened epidermis. A changing atypical lesion still needs evaluation."
+  },
+  {
+    key: "molluscum-contagiosum",
+    dx: "Molluscum contagiosum",
+    page: 732,
+    exp: "p010_2",
+    rapid: "Which viral eruption causes pearly centrally umbilicated papules in children?",
+    finding: "Smooth pearly papules with a central dell",
+    contrast: "A poxvirus produces clusters of small dome-shaped lesions with central umbilication.",
+    take: "Smooth dome plus central depression suggests molluscum.",
+    first: "A child with eczema develops clusters of painless shiny bumps on the trunk and axilla. Each has a tiny central depression. A sibling has similar lesions. Which diagnosis fits?",
+    clue: "The bumps are smooth rather than rough.",
+    second: "A healthy child develops slowly spreading skin-colored bumps after close contact with an affected sibling. Which feature supports a localized poxvirus infection?",
+    link: "Inspect the center of each papule.",
+    follow: "A small central indentation overlies the characteristic core of infected epidermal cells. Lesions often resolve spontaneously in immunocompetent children."
+  },
+  {
+    key: "plantar-wart",
+    dx: "Plantar wart",
+    page: 732,
+    exp: "p010_0",
+    rapid: "Which plantar HPV lesion interrupts dermatoglyphics and contains tiny dark vascular dots?",
+    finding: "Interrupted skin lines with pinpoint thrombosed capillaries",
+    contrast: "A hyperkeratotic HPV lesion on the sole can hurt with weight bearing and disrupt normal skin ridges.",
+    take: "Check skin lines before labeling a plantar lesion a callus.",
+    first: "A student develops a painful rough growth under the forefoot after months of communal showers. Normal skin lines stop at its edge and tiny black points are visible. What is most likely?",
+    clue: "The surface ridges do not cross the lesion.",
+    second: "A runner thought a tender thickened spot on the sole was a callus. Which examination findings would instead support a viral verruca?",
+    link: "Examine the ridge pattern and capillaries.",
+    follow: "Small thrombosed vessels appear as dark dots. Calluses generally retain continuous skin markings over the area of pressure."
+  }
+]);

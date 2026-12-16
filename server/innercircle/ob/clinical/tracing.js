@@ -1,0 +1,81 @@
+'use strict';
+
+module.exports = require('../../vignettePair')([
+  {
+    key: "early-decelerations",
+    dx: "Early decelerations",
+    page: 404,
+    exp: "p014_0",
+    finding: "Vagal stimulation from head compression",
+    contrast: "A gradual dip that mirrors a contraction usually reflects compression of the presenting head.",
+    take: "Compare the nadir with peak contraction pressure.",
+    first: "During descent at full dilation the fetal heart rate falls gradually with each contraction. Its lowest point coincides with peak uterine pressure and it recovers as pressure falls. Variability is moderate. Which pattern is present?",
+    clue: "The nadir is synchronized with the contraction peak.",
+    reason: "A gradual dip that mirrors a contraction usually reflects compression of the presenting head.",
+    second: "At eight centimeters the tracing shows smooth shallow dips matching the start and end of each contraction without a delay. Which mechanism best explains them?",
+    link: "The fetal head is descending through the pelvis.",
+    follow: "Compression of the descending head can trigger a transient vagal slowing that resolves as the contraction ends."
+  },
+  {
+    key: "late-decelerations",
+    dx: "Late decelerations",
+    page: 404,
+    exp: "p014_0",
+    finding: "Reduced oxygen transfer during contractions",
+    contrast: "Delayed gradual slowing reflects limited uteroplacental reserve.",
+    take: "A consistent lag points to uteroplacental compromise.",
+    first: "After epidural-associated hypotension a tracing shows gradual declines beginning after contractions start, reaching their minimum after peak pressure and recovering after contractions end. What pattern is present?",
+    clue: "Recovery consistently lags behind uterine relaxation.",
+    reason: "Delayed gradual slowing reflects limited uteroplacental reserve.",
+    second: "A growth-restricted fetus has recurrent smooth dips whose lowest point follows each contraction peak. Which mechanism explains this delayed response?",
+    link: "The placenta has limited reserve.",
+    follow: "Contractions temporarily reduce maternal perfusion of the placenta. Inadequate reserve leads to delayed fetal hypoxemia and slowing."
+  },
+  {
+    key: "variable-decelerations",
+    dx: "Variable decelerations",
+    page: 404,
+    exp: "p014_0",
+    finding: "Intermittent umbilical cord compression",
+    contrast: "Abrupt falls with changing shape and timing suggest intermittent interruption of cord flow.",
+    take: "Abrupt onset is more informative than the shape alone.",
+    first: "After membrane rupture the fetal rate repeatedly falls by 45/min within ten seconds, stays low for 40 seconds and rapidly returns. Timing varies across contractions. How should these events be classified?",
+    clue: "Onset to nadir takes less than thirty seconds.",
+    reason: "Abrupt falls with changing shape and timing suggest intermittent interruption of cord flow.",
+    second: "A fetus surrounded by very little fluid develops repeated deep V-shaped heart rate dips at different points during contractions. What mechanical event most likely produces them?",
+    link: "Reduced fluid leaves less cushioning.",
+    follow: "Pressure on cord vessels rapidly alters fetal blood pressure and triggers reflex changes in heart rate."
+  },
+  {
+    key: "sinusoidal-pattern",
+    dx: "Sinusoidal pattern",
+    page: 406,
+    exp: "p016_2",
+    img: "q_sinusoidal",
+    alt: "Fetal heart rate tracing with a smooth, regular wave-like oscillation around 140/min and no beat-to-beat variability, above a contraction channel.",
+    finding: "Severe fetal anemia with impaired oxygen delivery",
+    contrast: "A persistent smooth regular wave without ordinary beat-to-beat variability is concerning for profound anemia.",
+    take: "A true sine wave differs from ordinary variability.",
+    first: "An Rh-sensitized patient reports reduced movement. The baseline oscillation shown continues unchanged for 28 minutes with no accelerations or recent opioid exposure. What pattern is this?",
+    clue: "The cycles are smooth and uniform.",
+    reason: "A persistent smooth regular wave without ordinary beat-to-beat variability is concerning for profound anemia.",
+    second: "After substantial fetomaternal hemorrhage the tracing oscillates smoothly three to four times per minute for half an hour without normal variability. What underlying problem is particularly concerning?",
+    link: "Fetal red cell mass has fallen abruptly.",
+    follow: "Loss of circulating erythrocytes reduces oxygen carriage. A persistent true sinusoidal tracing warrants urgent assessment."
+  },
+  {
+    key: "baseline-fetal-tachycardia",
+    dx: "Baseline fetal tachycardia",
+    page: 406,
+    exp: "p016_0",
+    finding: "Maternal fever increasing fetal metabolic demand",
+    contrast: "A sustained baseline above 160/min can accompany maternal infection.",
+    take: "Use a sustained interval to define the baseline.",
+    first: "During labor maternal temperature reaches 39.2°C. The fetal rate remains near 178/min for eighteen minutes with moderate variability and without distinct transient rises. How is the baseline classified?",
+    clue: "The elevation lasts more than ten minutes.",
+    reason: "A sustained baseline above 160/min can accompany maternal infection.",
+    second: "A patient with uterine tenderness and a temperature of 39.4°C has a sustained fetal baseline of 175/min. Which mechanism best explains the elevated rate in this setting?",
+    link: "The rise accompanies maternal hyperthermia.",
+    follow: "Maternal hyperthermia can increase fetal temperature and metabolic demand, producing a sustained rise rather than a brief acceleration."
+  }
+]);

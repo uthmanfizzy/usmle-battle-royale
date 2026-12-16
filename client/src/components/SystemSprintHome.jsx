@@ -69,11 +69,12 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
   const [exam, setExam] = useState('all');
   const [count, setCount] = useState(20);
   const [code, setCode] = useState('');
+  const [cyber, setCyber] = useState(false);
   const [skip, setSkip] = useState(() => skipOptions('off'));
   const hyExam = ['step1', 'step2'].includes(exam) ? exam : 'all';
   const opts = hy
-    ? { system: 'hy', exam: hyEach ? 'each' : hyExam, myExam: hyExam, count, images: false, hy: true, cyber: false, ...skip }
-    : { system, exam: images ? 'all' : exam, count, images, hy: false, ...skip };
+    ? { system: 'hy', exam: hyEach ? 'each' : hyExam, myExam: hyExam, count, images: false, hy: true, cyber, ...skip }
+    : { system, exam: images ? 'all' : exam, count, images, hy: false, cyber, ...skip };
   // The server needs this browser's done-questions for the skip setting.
   useEffect(() => { sendSeen(username); }, [username]);
 
@@ -119,7 +120,7 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
           </div>
           <p className="ssh-kicker">Online · rapid fire</p>
           <h1 className="ssh-title"><span>PSY</span><span className="ssh-title-2">CHOSIS</span></h1>
-          <p className="ssh-tag">One system. 20 seconds a question. No skips. Most correct wins.</p>
+          <p className="ssh-tag">Pick your exam and race the clock. Most points wins.</p>
           <div className="ssh-rules">
             <span>⏱ 20 s to answer</span><span>📖 10 s explanation</span><span>🚫 no skipping</span><span>💡 see why each option is wrong</span>
           </div>
@@ -194,8 +195,15 @@ export default function SystemSprintHome({ username, error, busy, onBack, onCrea
             </div>
             {pool != null && pool < count && <p className="ssh-note">Only {pool} questions in this pool, so the match will be {pool} long.</p>}
 
-            <h2 className="ssh-h"><b>{images ? 3 : 4}</b> Skip questions you have done</h2>
+            <h2 className="ssh-h"><b>{images ? 3 : 4}</b> Skip done</h2>
             <SkipSeenPicker value={skip} onChange={setSkip} username={username} variant="home" />
+            <h2 className="ssh-h"><b>{images ? 4 : 5}</b> Cyberpsychosis</h2>
+            <div className="ssh-skip-chips" role="group" aria-label="Cyberpsychosis">
+              {[false,true].map(v => <button type="button" key={String(v)} aria-pressed={cyber === v}
+                className={'ssh-skip-chip' + (cyber === v ? ' is-on' : '')}
+                onClick={tap(() => setCyber(v))}>{v ? '☠ On' : 'Off'}</button>)}
+            </div>
+            <p className="ssh-note">Finish with two choices, 10 seconds and double points.{hy && ' Short questions match each player’s exam.'}</p>
           </div>
 
           <div className="ssh-side">

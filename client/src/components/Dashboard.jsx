@@ -1,153 +1,23 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { fetchMe, authFetch } from '../auth';
-import FriendsPage from './FriendsPage';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { lazy, useState } from 'react';
+import { isImageReady } from '../utils/cachedImages';
+import { useDailyReward } from './dashboard/useDailyReward';
+import { HomeSection, LeaderboardSection, AnnouncementsSection, FriendsSection } from './dashboard/Sections';
+import { useDashboardData, useDropdown } from './dashboard/useDashboard';
 import NotificationsDropdown from './NotificationsDropdown';
 import SettingsDropdown from './SettingsDropdown';
 import FriendsPanel from './FriendsPanel';
 import { SwordsGlyph, TrophyGlyph, GroupGlyph, PlayRingGlyph } from './HomeGlyphs';
-import UsernameChangeModal from './UsernameChangeModal';
-import { cachedImageMap, rememberImageMap, isImageReady } from '../utils/cachedImages';
 import DashboardAmbient from './DashboardAmbient';
 import { useTheme } from '../theme';
 import CelestialShell from './celestial/CelestialShell';
 import CelestialHome from './celestial/CelestialHome';
-import MoonlitMenu from './moonlit/MoonlitMenu';
+const ForestMenu = lazy(() => import('./ForestMenu'));
+const MoonlitMenu = lazy(() => import('./moonlit/MoonlitMenu'));
 import MoonlitTabFrame from './moonlit/MoonlitTabFrame';
-import LeaderboardPage from './leaderboard/LeaderboardPage';
-import NewsPage from './news/NewsPage';
 import './Dashboard.css';
 
-// Error Boundary to prevent black screens
-class DashboardErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false, error: null };
-  }
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
-  }
-  componentDidCatch(error, info) {
-    console.error('🔴 DASHBOARD ERROR BOUNDARY CAUGHT:', {
-      error: error,
-      errorInfo: info,
-      stack: error?.stack,
-      componentStack: info?.componentStack
-    });
-    // Also alert to make it visible immediately
-    alert(`Dashboard crashed: ${error?.message || error}\n\nCheck console for details`);
-  }
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{
-          height: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: '#0a0f08',
-          color: 'white',
-          fontFamily: 'Cinzel, serif',
-          gap: '16px'
-        }}>
-          <h2 style={{color:'rgba(220,190,80,0.9)'}}>Something went wrong</h2>
-          <pre style={{
-            color: 'rgba(220,100,100,0.8)',
-            fontSize: '12px',
-            maxWidth: '600px',
-            whiteSpace: 'pre-wrap',
-            textAlign: 'center'
-          }}>
-            {this.state.error?.toString()}
-          </pre>
-          <button
-            onClick={() => this.setState({ hasError: false, error: null })}
-            style={{
-              padding: '10px 24px',
-              background: 'rgba(40,50,20,0.8)',
-              border: '1px solid rgba(180,140,40,0.5)',
-              borderRadius: '8px',
-              color: 'rgba(220,190,80,0.9)',
-              cursor: 'pointer',
-              fontFamily: 'Cinzel, serif'
-            }}
-          >
-            Try Again
-          </button>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
-import { SERVER_URL } from '../serverUrl';
-const ANN_READ_KEY    = 'mrb_read_announcements';
 const ANN_WELCOME_KEY = 'mrb_welcome_v1';
-function getReadIds() {
-  try { return new Set(JSON.parse(localStorage.getItem(ANN_READ_KEY) || '[]')); }
-  catch { return new Set(); }
-}
-
-const SUBJECTS = [
-  { id: 'cardiology',    label: 'Cardiology',    icon: '❤️' },
-  { id: 'neurology',     label: 'Neurology',     icon: '🧠' },
-  { id: 'pharmacology',  label: 'Pharmacology',  icon: '💊' },
-  { id: 'microbiology',  label: 'Microbiology',  icon: '🦠' },
-  { id: 'biochemistry',  label: 'Biochemistry',  icon: '⚗️' },
-  { id: 'biostatistics', label: 'Biostatistics', icon: '📊' },
-];
-const PLACE_ICONS = { 1: '🥇', 2: '🥈', 3: '🥉' };
-const GAME_MODE_ICONS = {
-  battle_royale: '⚔️',
-  speed_race: '⚡',
-  tower: '🏰',
-  trivia_pursuit: '🎯',
-  buzz_fun: '🐝',
-  scan_master: '🔬',
-  clue_ladder: '🪜',
-  system_sprint: '🌀',
-};
-const GAME_MODE_LABELS = {
-  battle_royale: 'Battle Royale',
-  speed_race: 'Speed Race',
-  tower: 'Tower',
-  trivia_pursuit: 'Trivia Pursuit',
-  buzz_fun: 'Buzz Fun',
-  scan_master: 'Scan Master',
-  clue_ladder: 'Clue Ladder',
-  system_sprint: 'Psychosis',
-};
-
-function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
-function fmtDate(str) {
-  return new Date(str).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-}
-function timeAgo(str) {
-  const diff = Date.now() - new Date(str).getTime();
-  const mins = Math.floor(diff / 60000);
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  return `${days}d ago`;
-}
-
-// Rank tiers based on XP
-function getRank(xp) {
-  if (xp < 500)   return { tier: 'I', name: 'Medical Student I', next: 500, progress: xp / 500 };
-  if (xp < 1500)  return { tier: 'II', name: 'Medical Student II', next: 1500, progress: (xp - 500) / 1000 };
-  if (xp < 3000)  return { tier: 'III', name: 'Medical Student III', next: 3000, progress: (xp - 1500) / 1500 };
-  if (xp < 5000)  return { tier: 'I', name: 'Medical Intern I', next: 5000, progress: (xp - 3000) / 2000 };
-  if (xp < 8000)  return { tier: 'II', name: 'Medical Intern II', next: 8000, progress: (xp - 5000) / 3000 };
-  if (xp < 12000) return { tier: 'III', name: 'Medical Intern III', next: 12000, progress: (xp - 8000) / 4000 };
-  if (xp < 18000) return { tier: 'I', name: 'Resident I', next: 18000, progress: (xp - 12000) / 6000 };
-  if (xp < 25000) return { tier: 'II', name: 'Resident II', next: 25000, progress: (xp - 18000) / 7000 };
-  if (xp < 35000) return { tier: 'III', name: 'Resident III', next: 35000, progress: (xp - 25000) / 10000 };
-  if (xp < 50000) return { tier: 'I', name: 'Attending I', next: 50000, progress: (xp - 35000) / 15000 };
-  return { tier: '∞', name: 'Chief Physician', next: null, progress: 1 };
-}
-
 // ── Mobile home-card furniture ─────────────────────────────────────────────────
 // Phone layout (≤600px) follows the mobile home mockup: an art-backed PLAY hero,
 // a three-up tile row and a tall event card. These bits render everywhere but
@@ -169,365 +39,6 @@ function UnderDevelopment({ title, icon }) {
   );
 }
 
-// ── Home Section (RPG Style) ───────────────────────────────────────────────────
-// Shared by both shells. The old shell passes navCards (left nav column JSX,
-// built by Dashboard which owns the tab handlers) and onViewAllNews; the
-// DashboardNew shell passes withWelcome to keep its welcome banner (re-homed
-// to the top via .dn-screen .dash-center-col { order: -1 }).
-function HomeSection({ user, bgUrl, onUserUpdate, homeImages, navCards, onViewAllNews, withWelcome, announcements = [] }) {
-  const [showUsernameModal, setShowUsernameModal] = useState(false);
-  const [panelBackgrounds, setPanelBackgrounds] = useState(() => {
-    const c = cachedImageMap('home');
-    return {
-      profile_panel_bg: c.profile_panel_bg || '',
-      stats_panel_bg: c.stats_panel_bg || '',
-      quests_panel_bg: c.quests_panel_bg || '',
-      recent_games_panel_bg: c.recent_games_panel_bg || '',
-    };
-  });
-
-  const xp          = user.xp    || 0;
-  const level       = user.level || 1;
-  const xpIntoLevel = xp % 500;
-  const xpProgress  = Math.round((xpIntoLevel / 500) * 100);
-  const gamesPlayed = user.games_played || 0;
-  const gamesWon    = user.games_won    || 0;
-  const winRate     = gamesPlayed > 0 ? ((gamesWon / gamesPlayed) * 100).toFixed(1) : 0;
-  const gameHistory = user.game_history || [];
-  const rank        = getRank(xp);
-
-  // Fetch panel background images
-  useEffect(() => {
-    async function loadPanelBackgrounds() {
-      try {
-        const res = await fetch(`${SERVER_URL}/api/home-images`);
-        if (res.ok) {
-          const data = await res.json();
-          setPanelBackgrounds({
-            profile_panel_bg: data.images?.profile_panel_bg || '',
-            stats_panel_bg: data.images?.stats_panel_bg || '',
-            quests_panel_bg: data.images?.quests_panel_bg || '',
-            recent_games_panel_bg: data.images?.recent_games_panel_bg || '',
-          });
-        }
-      } catch (err) {
-        console.error('Failed to load panel backgrounds:', err);
-      }
-    }
-    loadPanelBackgrounds();
-  }, []);
-
-  return (
-    <div className="dash-main">
-      {/* Welcome banner — DashboardNew shell only (the old shell's mockup
-          layout has no center column) */}
-      {withWelcome && (
-        <div className="dash-center-col">
-          <div className="center-welcome">
-            <div className="center-welcome-title">Welcome Back, {user.username}!</div>
-            <div className="center-welcome-sub">Ready for your next challenge?</div>
-          </div>
-        </div>
-      )}
-
-      {/* Left nav column (old shell only) */}
-      {navCards && <nav className="dash-nav-col">{navCards}</nav>}
-
-      {/* Right content column: inert Event placeholder (old shell only, since
-          it sits beside that shell's nav column) + the News Feed panel, which
-          renders in BOTH shells. The Daily Quests / Rewards home widgets stay
-          removed — their real destinations are /quests (dock) and the dock's
-          Daily Reward button. */}
-      <div className="dash-content-col">
-        {/* INERT visual placeholder — no events feature exists yet. Art box,
-            label, and dots are purely decorative; nothing here is clickable
-            or wired to data by design. */}
-        {navCards && (
-          <div className={`dash-event-card${homeImages?.home_event_art ? ' has-art' : ''}`} aria-hidden="true">
-            <div className="dash-event-art">
-              {homeImages?.home_event_art
-                ? <img className="dash-event-art-img" src={homeImages.home_event_art} alt="" />
-                : <span className="dash-event-art-label">event art placeholder</span>}
-            </div>
-            <div className="dash-event-body">
-              <div className="dash-event-label">NEW EVENT</div>
-              <div className="dash-event-title">Coming Soon</div>
-              <div className="dash-event-sub mv-plain">Seasonal events will appear here in a future update.</div>
-              <div className="dash-event-dots">
-                <span className="dash-event-dot dash-event-dot--on" />
-                <span className="dash-event-dot" />
-                <span className="dash-event-dot" />
-                <span className="dash-event-dot" />
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* News Feed — up to 3 most recent real announcements, fed by the
-            list the parent shell already fetches (no extra API call). The
-            thumbnails are inert striped placeholders because announcements
-            have no image field, same as AnnouncementsSection's. */}
-        <div className="dash-news-panel mv-plain">
-          <div className="dash-news-head">
-            <span className="dash-news-title">NEWS FEED</span>
-            <button type="button" className="dash-news-viewall" onClick={onViewAllNews}>View All</button>
-          </div>
-          {announcements.length === 0 ? (
-            <div className="dash-news-empty">No announcements yet. Check back soon!</div>
-          ) : (
-            announcements.slice(0, 3).map(a => (
-              <div key={a.id} className="dash-news-row">
-                <div className="dash-news-thumb" aria-hidden="true" />
-                <div className="dash-news-body">
-                  <div className="dash-news-row-title">{a.title}</div>
-                  <div className="dash-news-row-msg">{a.message}</div>
-                </div>
-                <span className="dash-news-date">
-                  {new Date(a.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                </span>
-              </div>
-            ))
-          )}
-        </div>
-      </div>
-
-      {showUsernameModal && (
-        <UsernameChangeModal
-          user={user}
-          onClose={() => setShowUsernameModal(false)}
-          onSuccess={(newUsername, lastChanged) => {
-            onUserUpdate({ ...user, username: newUsername, last_username_change: lastChanged });
-            setShowUsernameModal(false);
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
-// ── Leaderboard Section ────────────────────────────────────────────────────────
-// The page itself lives in leaderboard/LeaderboardPage.jsx; this name is kept
-// because DashboardNew and the three theme shells all mount it.
-function LeaderboardSection({ user, onBack }) {
-  return <LeaderboardPage user={user} onBack={onBack} />;
-}
-
-// ── Clan Section ───────────────────────────────────────────────────────────────
-function ClanSection({ user, onUserUpdate }) {
-  const [view,      setView]      = useState('home');
-  const [clanName,  setClanName]  = useState('');
-  const [clanTag,   setClanTag]   = useState('');
-  const [searchQ,   setSearchQ]   = useState('');
-  const [results,   setResults]   = useState([]);
-  const [loading,   setLoading]   = useState(false);
-  const [error,     setError]     = useState('');
-  const [clanLb,    setClanLb]    = useState([]);
-  const [lbLoaded,  setLbLoaded]  = useState(false);
-
-  useEffect(() => {
-    authFetch('/api/clans/leaderboard')
-      .then(r => r.ok ? r.json() : { clans: [] })
-      .then(d => { setClanLb(d.clans || []); setLbLoaded(true); });
-  }, []);
-
-  useEffect(() => {
-    if (view !== 'search' || searchQ.length < 2) { setResults([]); return; }
-    const t = setTimeout(() => {
-      authFetch(`/api/clans/search?q=${encodeURIComponent(searchQ)}`)
-        .then(r => r.ok ? r.json() : { clans: [] })
-        .then(d => setResults(d.clans || []));
-    }, 400);
-    return () => clearTimeout(t);
-  }, [searchQ, view]);
-
-  async function handleCreate(e) {
-    e.preventDefault();
-    if (!clanName.trim() || !clanTag.trim()) return;
-    setLoading(true); setError('');
-    try {
-      const res = await authFetch('/api/clans', {
-        method: 'POST',
-        body: JSON.stringify({ name: clanName.trim(), tag: clanTag.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error || 'Failed to create clan.'); setLoading(false); return; }
-      const me = await fetchMe();
-      if (me) onUserUpdate(me);
-      setView('home'); setClanName(''); setClanTag('');
-    } catch { setError('Network error.'); }
-    setLoading(false);
-  }
-
-  async function handleJoin(clanId) {
-    setLoading(true); setError('');
-    try {
-      const res = await authFetch(`/api/clans/${clanId}/join`, { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error || 'Failed to join clan.'); setLoading(false); return; }
-      const me = await fetchMe();
-      if (me) onUserUpdate(me);
-      setView('home');
-    } catch { setError('Network error.'); }
-    setLoading(false);
-  }
-
-  async function handleLeave() {
-    if (!window.confirm('Leave your clan?')) return;
-    setLoading(true); setError('');
-    try {
-      const res = await authFetch('/api/clans/leave', { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error || 'Failed to leave clan.'); setLoading(false); return; }
-      const me = await fetchMe();
-      if (me) onUserUpdate(me);
-    } catch { setError('Network error.'); }
-    setLoading(false);
-  }
-
-  const clan = user.clan;
-
-  return (
-    <div className="dash-content">
-      {clan ? (
-        <div className="dash-card clan-info-card">
-          <div className="clan-header">
-            <div className="clan-tag-badge">[{clan.tag}]</div>
-            <div className="clan-name-block">
-              <h3 className="clan-name">{clan.name}</h3>
-              <div className="clan-meta">{clan.member_count} member{clan.member_count !== 1 ? 's' : ''} · {clan.total_xp?.toLocaleString()} XP</div>
-            </div>
-          </div>
-          <div className="clan-members-list">
-            <div className="card-title" style={{ marginTop: 16 }}>Top Members</div>
-            {(clan.top_members || []).map((m, i) => (
-              <div key={m.id} className="clan-member-row">
-                <span className="cm-rank">{i + 1}</span>
-                {m.avatar_url
-                  ? <img src={m.avatar_url} alt="" className="cm-avatar" referrerPolicy="no-referrer" />
-                  : <div className="cm-avatar-placeholder">{m.username?.[0]?.toUpperCase()}</div>
-                }
-                <span className="cm-name">{m.username}{m.id === user.id ? ' (you)' : ''}</span>
-                {m.role === 'owner' && <span className="cm-owner">Owner</span>}
-                <span className="cm-xp">{(m.xp || 0).toLocaleString()} XP</span>
-              </div>
-            ))}
-          </div>
-          {error && <p className="clan-error">{error}</p>}
-          <button className="btn-leave-clan" onClick={handleLeave} disabled={loading}>
-            {loading ? 'Leaving…' : 'Leave Clan'}
-          </button>
-        </div>
-      ) : (
-        <div>
-          {view === 'home' && (
-            <div className="clan-actions">
-              <div className="dash-card clan-action-card" onClick={() => { setView('create'); setError(''); }}>
-                <div className="clan-action-icon">🏰</div>
-                <h3>Create Clan</h3>
-                <p>Found your own clan and recruit members</p>
-              </div>
-              <div className="dash-card clan-action-card" onClick={() => { setView('search'); setError(''); }}>
-                <div className="clan-action-icon">🔍</div>
-                <h3>Join Clan</h3>
-                <p>Search for an existing clan to join</p>
-              </div>
-            </div>
-          )}
-
-          {view === 'create' && (
-            <div className="dash-card">
-              <button className="clan-back-btn" onClick={() => { setView('home'); setError(''); }}>← Back</button>
-              <div className="card-title">Create a Clan</div>
-              <form className="clan-form" onSubmit={handleCreate}>
-                <div className="clan-form-group">
-                  <label>Clan Name</label>
-                  <input
-                    type="text" placeholder="e.g. Study Squad"
-                    value={clanName} onChange={e => setClanName(e.target.value)}
-                    maxLength={50} autoFocus
-                  />
-                </div>
-                <div className="clan-form-group">
-                  <label>Tag (2–4 chars)</label>
-                  <input
-                    type="text" placeholder="e.g. USMLE"
-                    value={clanTag}
-                    onChange={e => setClanTag(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))}
-                    maxLength={4}
-                  />
-                  {clanTag && <span className="tag-preview">[{clanTag}]</span>}
-                </div>
-                {error && <p className="clan-error">{error}</p>}
-                <button className="btn-primary" type="submit"
-                  disabled={loading || !clanName.trim() || clanTag.length < 2}>
-                  {loading ? 'Creating…' : 'Create Clan'}
-                </button>
-              </form>
-            </div>
-          )}
-
-          {view === 'search' && (
-            <div className="dash-card">
-              <button className="clan-back-btn" onClick={() => { setView('home'); setSearchQ(''); setResults([]); setError(''); }}>← Back</button>
-              <div className="card-title">Join a Clan</div>
-              <input
-                className="clan-search-input"
-                type="text" placeholder="Search clan by name…"
-                value={searchQ} onChange={e => setSearchQ(e.target.value)}
-                autoFocus
-              />
-              {error && <p className="clan-error">{error}</p>}
-              <div className="clan-search-results">
-                {searchQ.length >= 2 && results.length === 0 && (
-                  <p className="no-history">No clans found.</p>
-                )}
-                {results.map(c => (
-                  <div key={c.id} className="clan-result-row">
-                    <span className="clan-tag-badge sm">[{c.tag}]</span>
-                    <div className="clan-result-info">
-                      <span className="clan-result-name">{c.name}</span>
-                      <span className="clan-result-meta">{c.member_count} members · {c.total_xp?.toLocaleString()} XP</span>
-                    </div>
-                    <button className="btn-join-clan" onClick={() => handleJoin(c.id)} disabled={loading}>
-                      Join
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {lbLoaded && clanLb.length > 0 && (
-        <div className="dash-card" style={{ marginTop: 20 }}>
-          <div className="card-title">Top Clans</div>
-          <table className="lb-big-table">
-            <thead>
-              <tr><th>#</th><th>Clan</th><th>Members</th><th>Total XP</th></tr>
-            </thead>
-            <tbody>
-              {clanLb.map((c, i) => (
-                <tr key={c.id} className={user.clan?.id === c.id ? 'lb-me' : ''}>
-                  <td className="lb-rank-cell">
-                    {i < 3 ? PLACE_ICONS[i + 1] : <span className="lb-rank-num">#{i + 1}</span>}
-                  </td>
-                  <td className="lb-player-cell">
-                    <span className="lb-clan-tag-big">[{c.tag}]</span>
-                    <span className="lb-username">{c.name}</span>
-                  </td>
-                  <td className="lb-members">{c.member_count}</td>
-                  <td className="lb-xp">{c.total_xp?.toLocaleString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  );
-}
-
 // ── Welcome Popup ──────────────────────────────────────────────────────────────
 function WelcomePopup({ announcement, onClose }) {
   return (
@@ -541,15 +52,9 @@ function WelcomePopup({ announcement, onClose }) {
   );
 }
 
-// ── Announcements Section ──────────────────────────────────────────────────────
-// The page itself lives in news/NewsPage.jsx. onBack is passed only by the
-// shells with no back control of their own (classic and Celestial).
-function AnnouncementsSection({ onBack }) {
-  return <NewsPage onBack={onBack} />;
-}
-
 // ── Main Dashboard ─────────────────────────────────────────────────────────────
-function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
+export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
+  const navigate = useNavigate();
   // Settings → Appearance → Celestial swaps this page's frame and home tab
   // for the Celestial designs; the tabs, data and handlers are the same.
   const { theme } = useTheme() || {};
@@ -558,130 +63,33 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
   const isMoonlit = theme === 'moonlit';
   // Deep-linkable tab: /dashboard?tab=clans etc. (used by ProgressPage's
   // clan-tag link; unknown values fall back to home)
-  const [dashTab,      setDashTab]      = useState(() => {
+  const [localTab, setLocalTab]      = useState(() => {
     const t = new URLSearchParams(window.location.search).get('tab');
     return ['home', 'leaderboard', 'clans', 'announcements', 'friends'].includes(t) ? t : 'home';
   });
-  const [unreadCount,  setUnreadCount]  = useState(0);
-  // Announcement list from the fetch below, reused by HomeSection's News Feed
-  const [annList,      setAnnList]      = useState([]);
-  const [showWelcome,  setShowWelcome]  = useState(false);
-  const [welcomeAnn,   setWelcomeAnn]   = useState(null);
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showFriendsPanel, setShowFriendsPanel] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const friendsDropdownRef = useRef(null);
-  const notifDropdownRef = useRef(null);
-  const settingsDropdownRef = useRef(null);
-
-  // Settings closes on an outside click, exactly as the other two panels do.
-  useEffect(() => {
-    if (!showSettings) return undefined;
-    const close = (e) => {
-      if (settingsDropdownRef.current && !settingsDropdownRef.current.contains(e.target)) setShowSettings(false);
-    };
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, [showSettings]);
-  // Seeded from the last-known image URLs so a refresh paints the art at once
-  // instead of flashing empty until /api/home-images answers (utils/cachedImages).
-  const [bgUrl,        setBgUrl]        = useState(() => cachedImageMap('home').dashboard_bg || null);
-  // Fade the bg in on load — skipped when the browser already has the file.
-  const [bgLoaded,     setBgLoaded]     = useState(() => isImageReady(cachedImageMap('home').dashboard_bg));
-  const [homeImages,   setHomeImages]   = useState(() => cachedImageMap('home'));
-
-  // DEBUG: Catch runtime errors to diagnose black screen
-  useEffect(() => {
-    window.onerror = (msg, src, line, col, err) => {
-      console.error('🔴 DASHBOARD RUNTIME ERROR:', {
-        message: msg,
-        source: src,
-        line: line,
-        column: col,
-        error: err,
-        stack: err?.stack
-      });
-      alert(`Dashboard Error at line ${line}: ${msg}`);
-      return false;
-    };
-    window.onunhandledrejection = (event) => {
-      console.error('🔴 UNHANDLED PROMISE REJECTION:', event.reason);
-      alert(`Promise Rejection: ${event.reason}`);
-    };
-    console.log('✅ Dashboard error handlers installed');
-    return () => {
-      window.onerror = null;
-      window.onunhandledrejection = null;
-    };
-  }, []);
-
-  // Fetch home page images (backgrounds and icons)
-  useEffect(() => {
-    fetch(`${SERVER_URL}/api/home-images`)
-      .then(r => r.json())
-      .then(d => {
-        if (d.images) {
-          rememberImageMap('home', d.images);
-          setHomeImages(d.images);
-          // Set dashboard background
-          if (d.images.dashboard_bg) setBgUrl(d.images.dashboard_bg);
-        }
-      })
-      .catch(err => {
-        console.error('Failed to load home images:', err);
-      });
-  }, []);
-
-  // Close friends dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (friendsDropdownRef.current && !friendsDropdownRef.current.contains(e.target)) {
-        setShowFriendsPanel(false);
-      }
-    };
-    if (showFriendsPanel) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside); // mobile touch
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [showFriendsPanel]);
-
-  // Close notifications dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (notifDropdownRef.current && !notifDropdownRef.current.contains(e.target)) {
-        setShowNotifications(false);
-      }
-    };
-    if (showNotifications) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside); // mobile touch
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [showNotifications]);
-
-  useEffect(() => {
-    fetch(`${SERVER_URL}/api/announcements`)
-      .then(r => r.json())
-      .then(d => {
-        const list = d.announcements || [];
-        setAnnList(list);
-        const readIds = getReadIds();
-        const unread = list.filter(a => !readIds.has(String(a.id))).length;
-        setUnreadCount(unread);
-        if (!localStorage.getItem(ANN_WELCOME_KEY) && list.length > 0) {
-          setWelcomeAnn(list.find(a => a.pinned) || list[0]);
-          setShowWelcome(true);
-        }
-      })
-      .catch(() => {});
-  }, []);
+  const [params] = useSearchParams();
+  const requested = params.get('tab');
+  const dashTab = theme !== 'forest' ? localTab :
+    ['profile','leaderboard','clans','announcements','friends'].includes(requested) ? requested : 'home';
+  function setDashTab(tab) {
+    if (theme === 'forest') navigate(tab === 'home' ? '/dashboard' : '/dashboard?tab=' + tab);
+    else setLocalTab(tab);
+  }
+  const customHome = isCelestial || isMoonlit || theme === 'forest';
+  const { homeImages, bgUrl, annList, unreadCount, setUnreadCount } = useDashboardData({
+    loadArt: !customHome || dashTab === 'friends',
+  });
+  const [showNotifications, setShowNotifications, notifDropdownRef] = useDropdown();
+  const [showFriendsPanel, setShowFriendsPanel, friendsDropdownRef] = useDropdown();
+  const [showSettings, setShowSettings, settingsDropdownRef] = useDropdown();
+  const [bgLoaded, setBgLoaded] = useState(() => isImageReady(bgUrl));
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try { return !localStorage.getItem(ANN_WELCOME_KEY); }
+    catch { return false; }
+  });
+  const welcomeAnn = annList.find(a => a.pinned) || annList[0];
+  const { claiming, claimNotice, handleClaimReward, rewardAvailable, rewardCooldownLabel } =
+    useDailyReward(isMoonlit || theme === 'forest' ? null : user, onUserUpdate);
 
   function handleAnnouncementsTab() {
     setDashTab('announcements');
@@ -690,100 +98,23 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
 
   function handleWelcomeClose() {
     setShowWelcome(false);
-    localStorage.setItem(ANN_WELCOME_KEY, '1');
+    try { localStorage.setItem(ANN_WELCOME_KEY, '1'); } catch { /* session only */ }
   }
 
-  // ── Daily Reward chest (dock button) ─────────────────────────────────
-  // The old Rewards home-widget was removed; its claim flow now lives on the
-  // dock's Daily Reward button. Endpoints: GET /api/rewards/chest/:id (24h
-  // cooldown) + POST /api/rewards/claim/:id (awards random coins/gems).
-  const [rewardChest, setRewardChest] = useState(null);  // { available, timeLeft, lastClaim }
-  const [claiming, setClaiming] = useState(false);
-  const [claimNotice, setClaimNotice] = useState('');    // inline toast text
-  const [nowTick, setNowTick] = useState(Date.now());    // minute tick for cooldown label
-
-  useEffect(() => {
-    if (!user?.id) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await authFetch(`/api/rewards/chest/${user.id}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!cancelled) setRewardChest(data);
-      } catch (err) {
-        console.error('Failed to load reward chest:', err);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [user?.id]);
-
-  // Keep the "Next chest in Xh Ym" label fresh
-  useEffect(() => {
-    const t = setInterval(() => setNowTick(Date.now()), 60000);
-    return () => clearInterval(t);
-  }, []);
-
-  async function handleClaimReward() {
-    if (!user?.id || !rewardChest?.available || claiming) return;
-    setClaiming(true);
-    try {
-      const res = await authFetch(`/api/rewards/claim/${user.id}`, { method: 'POST' });
-      const data = await res.json();
-      if (data.success) {
-        const gainedCoins = data.coins || 0;
-        const gainedGems = data.gems || 0;
-        setClaimNotice(`+${gainedCoins} coins, +${gainedGems} gems!`);
-        setTimeout(() => setClaimNotice(''), 4000);
-        // Refresh the header currency (same onUserUpdate path the Shop uses)
-        if (onUserUpdate) {
-          onUserUpdate({
-            ...user,
-            coins: (user.coins || 0) + gainedCoins,
-            gems: (user.gems || 0) + gainedGems,
-          });
-        }
-        // Re-check chest → now on cooldown
-        try {
-          const refresh = await authFetch(`/api/rewards/chest/${user.id}`);
-          if (refresh.ok) setRewardChest(await refresh.json());
-        } catch { /* keep local state */ }
-      } else {
-        setClaimNotice(data.message || 'Chest already claimed today');
-        setTimeout(() => setClaimNotice(''), 4000);
-      }
-    } catch (err) {
-      console.error('Failed to claim chest:', err);
-      setClaimNotice('Claim failed — try again.');
-      setTimeout(() => setClaimNotice(''), 4000);
-    }
-    setClaiming(false);
-  }
-
-  // Availability + "Next chest in Xh Ym" (from lastClaim + 24h; server timeLeft fallback)
-  const rewardAvailable = !!rewardChest?.available;
-  let rewardCooldownLabel = rewardChest?.timeLeft ? `Next chest in ${rewardChest.timeLeft}` : 'Next chest soon';
-  if (!rewardAvailable && rewardChest?.lastClaim) {
-    const next = new Date(rewardChest.lastClaim).getTime() + 24 * 60 * 60 * 1000;
-    const diff = next - nowTick;
-    if (diff > 0) {
-      const h = Math.floor(diff / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      rewardCooldownLabel = `Next chest in ${h}h ${m}m`;
-    }
-  }
-
-  if (isMoonlit) {
+  if (isMoonlit || theme === 'forest') {
+    const Menu = isMoonlit ? MoonlitMenu : ForestMenu;
     const goTab = (tab) => {
       if (tab === 'announcements') handleAnnouncementsTab();
       else setDashTab(tab);
       window.scrollTo(0, 0);
     };
-    if (dashTab === 'home') {
+    if (dashTab === 'home' || (theme === 'forest' && ['profile', 'leaderboard'].includes(dashTab))) {
       return (
         <>
-          {showWelcome && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
-          <MoonlitMenu
+          {dashTab === 'home' && showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
+          <Menu
+            page={dashTab}
+            onUserUpdate={onUserUpdate}
             user={user}
             announcements={annList}
             unread={unreadCount}
@@ -797,7 +128,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
     const titles = { leaderboard: 'Leaderboards', clans: 'Clans', announcements: 'News', friends: 'Friends' };
     return (
       <MoonlitTabFrame title={titles[dashTab]} onBack={() => goTab('home')}>
-        {dashTab === 'friends' && <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />}
+        {dashTab === 'friends' && <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />}
         {dashTab === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} />}
         {dashTab === 'clans' && <UnderDevelopment title="Clans" icon="🛡️" />}
         {dashTab === 'announcements' && <AnnouncementsSection />}
@@ -814,7 +145,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
     };
     return (
       <CelestialShell active={navKey} onTab={goTab}>
-        {showWelcome && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
+        {showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
         {dashTab === 'home' ? (
           <CelestialHome
             user={user}
@@ -832,7 +163,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
           />
         ) : (
           <div className="dashboard-screen cs-tabhost">
-            {dashTab === 'friends' && <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />}
+            {dashTab === 'friends' && <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />}
             {dashTab === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} onBack={() => goTab('home')} />}
             {dashTab === 'clans' && <UnderDevelopment title="Clans" icon="🛡️" />}
             {dashTab === 'announcements' && <AnnouncementsSection onBack={() => goTab('home')} />}
@@ -861,7 +192,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
       <DashboardAmbient />
 
       <div className="dashboard-container">
-        {showWelcome && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
+        {showWelcome && welcomeAnn && <WelcomePopup announcement={welcomeAnn} onClose={handleWelcomeClose} />}
 
         {/* Dashboard Header - profile left, icons right. Not shown on the
             Leaderboards / Clans pages, which have their own back button. */}
@@ -871,7 +202,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
             {/* Profile Card — click-through to own Progress page */}
             <div
               className="horizontal-profile-card"
-              onClick={() => { window.location.href = '/progress'; }}
+              onClick={() => { navigate('/progress'); }}
               title="View my progress"
             >
               {/* Wrapper exists so the diamond level badge can sit outside the
@@ -1016,8 +347,6 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
           <>
             <HomeSection
               user={user}
-              bgUrl={bgUrl}
-              onUserUpdate={onUserUpdate}
               homeImages={homeImages}
               onViewAllNews={handleAnnouncementsTab}
               announcements={annList}
@@ -1082,7 +411,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                       is a standalone route rather than a dash tab: ShortsFeed is a
                       full-viewport scroll-snap feed, and .dash-tab-wrap's header
                       clearance would crop every slide. */}
-                  <button type="button" className="dash-nav-card dash-nav-card--tile dash-nav-card--reels" onClick={() => { window.location.href = '/reels'; }}>
+                  <button type="button" className="dash-nav-card dash-nav-card--tile dash-nav-card--reels" onClick={() => { navigate('/reels'); }}>
                     <CardArt src={homeImages.home_reels_art} />
                     <span className="dash-nav-card-icon">
                       {homeImages.icon_reels
@@ -1127,7 +456,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                 <button
                   type="button"
                   className="dash-dock-item"
-                  onClick={() => { window.location.href = '/shop'; }}
+                  onClick={() => { navigate('/shop'); }}
                   title="Shop"
                 >
                   <span className="dash-dock-tile">🛒</span>
@@ -1136,7 +465,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
                 <button
                   type="button"
                   className="dash-dock-item"
-                  onClick={() => { window.location.href = '/quests'; }}
+                  onClick={() => { navigate('/quests'); }}
                   title="Quests"
                 >
                   <span className="dash-dock-tile">⚔️</span>
@@ -1181,7 +510,7 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
             <button type="button" className="dash-back-pill" onClick={() => setDashTab('home')}>
               ← Back
             </button>
-            <FriendsPage user={user} bannerArt={homeImages.friends_banner_art} />
+            <FriendsSection user={user} bannerArt={homeImages.friends_banner_art} />
           </div>
         )}
         {dashTab === 'leaderboard' && (
@@ -1204,18 +533,5 @@ function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
         {dashTab === 'announcements' && <AnnouncementsSection onBack={() => setDashTab('home')} />}
       </div>
     </div>
-  );
-}
-
-// Sections reused by the new dashboard shell (DashboardNew). Additive named
-// exports only — the current dashboard's behavior is untouched.
-export { HomeSection, LeaderboardSection, AnnouncementsSection };
-
-// Wrap Dashboard with Error Boundary
-export default function DashboardWithBoundary(props) {
-  return (
-    <DashboardErrorBoundary>
-      <Dashboard {...props} />
-    </DashboardErrorBoundary>
   );
 }

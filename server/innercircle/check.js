@@ -24,6 +24,15 @@ const PUBLIC = path.join(__dirname, '..', '..', 'client', 'public');
 let bad = 0;
 const fail = (q, msg) => { bad += 1; console.log(`✗ [${q.system}/${q.section}/${q.topic}] ${msg}\n    ${q.stem.slice(0, 90)}`); };
 
+function checkPictures(q) {
+  for (const url of [q.image, q.explanationImage]) {
+    if (url && !fs.existsSync(path.join(PUBLIC, url))) fail(q, `missing picture ${url}`);
+  }
+  // Stem pictures are the masked/cropped q_* versions, never a labelled figure.
+  if (q.image && !/\/q_[a-z0-9_]+\.webp$/.test(q.image)) fail(q, 'stem picture must be a q_* (unlabelled) image');
+  if (q.image && !q.imageAlt) fail(q, 'stem picture needs alt text');
+}
+
 for (const sys of SYSTEMS) {
   const bank = BANKS[sys.id];
   const stems = new Set();
@@ -46,12 +55,7 @@ for (const sys of SYSTEMS) {
     topicSection[q.topic] = q.section;
     // Every sentence should end properly (full sentences, not notes).
     if (!/[.!?]$/.test(q.explanation.replace(/==/g, '').trim())) fail(q, 'explanation does not end in a full stop');
-    for (const url of [q.image, q.explanationImage]) {
-      if (url && !fs.existsSync(path.join(PUBLIC, url))) fail(q, `missing picture ${url}`);
-    }
-    // Stem pictures are the masked/cropped q_* versions, never a labelled figure.
-    if (q.image && !/\/q_[a-z0-9_]+\.webp$/.test(q.image)) fail(q, 'stem picture must be a q_* (unlabelled) image');
-    if (q.image && !q.imageAlt) fail(q, 'stem picture needs alt text');
+    checkPictures(q);
     for (const [opt, note] of Object.entries(q.why)) {
       if (!q.options.slice(1).includes(opt)) fail(q, `why note for "${opt}" matches no wrong option`);
       else if (!/[.!?]$/.test(String(note).trim())) fail(q, `why note for "${opt}" is not a full sentence`);
@@ -75,6 +79,7 @@ for (const sys of CA.SYSTEMS) {
   let longest = 0;
   for (const q of bank) {
     const f = (msg) => fail({ system: `${sys.id}·CA`, section: q.section, topic: q.topic, stem: q.stem }, msg);
+    checkPictures(q);
     if (q.options.length !== 5) f(`has ${q.options.length} options`);
     if (new Set(q.options.map(o => o.toLowerCase())).size !== q.options.length) f('duplicate option');
     if (stems.has(q.stem)) f('duplicate stem');
@@ -114,6 +119,7 @@ for (const sys of CH.SYSTEMS) {
   let totalLines = 0;
   for (const q of bank) {
     const f = (msg) => { regen.push(`${sys.id}/${q.section}/${q.topic}: ${msg}`); fail({ system: `${sys.id}·CH`, section: q.section, topic: q.topic, stem: q.stem }, msg); };
+    checkPictures(q);
     if (q.options.length !== 5) f(`has ${q.options.length} options`);
     if (new Set(q.options.map(o => o.toLowerCase())).size !== q.options.length) f('duplicate option');
     if (stems.has(q.stem)) f('duplicate stem');

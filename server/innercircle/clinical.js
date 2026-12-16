@@ -31,6 +31,22 @@ const { makeTrack } = require('./vignetteTrack');
 
 const SYSTEMS = [
   {
+    id: 'endo', name: 'Endocrinology', icon: '🦋', pages: [276, 319],
+    sections: [
+      ['Pituitary and water balance', path.join(__dirname, 'clinical/endo/pituitary')],
+      ['Causes of thyrotoxicosis', path.join(__dirname, 'clinical/endo/thyrotoxicosis')],
+      ['Thyroid tests and replacement', path.join(__dirname, 'clinical/endo/thyroidlabs')],
+      ['Calcium and parathyroid disorders', path.join(__dirname, 'clinical/endo/calcium')],
+      ['Adrenal function and hypertension', path.join(__dirname, 'clinical/endo/adrenal')],
+      ['Diabetes classification and glucose testing', path.join(__dirname, 'clinical/endo/diabetes')],
+      ['Diabetic complications', path.join(__dirname, 'clinical/endo/complications')],
+      ['Hypoglycemia', path.join(__dirname, 'clinical/endo/hypoglycemia')],
+      ['Endocrine tumors and inherited syndromes', path.join(__dirname, 'clinical/endo/tumors')],
+      ['Endocrine emergencies', path.join(__dirname, 'clinical/endo/emergencies')],
+      ['Neonatal and pediatric endocrinology', path.join(__dirname, 'clinical/endo/peds')],
+    ],
+  },
+  {
     id: 'gi', name: 'Gastroenterology', icon: '🍽️', pages: [467, 581],
     sections: [
       ['Salivary Glands & Esophagus', path.join(__dirname, 'clinical/gi/esophagus')],
@@ -127,6 +143,25 @@ const SYSTEMS = [
       ['Pediatric, Surgery & Trauma', path.join(__dirname, 'clinical/cardio/peds_surgery')],
     ],
   },
+  {
+    id: 'heme', name: 'Hematology & Oncology', icon: '🩸', pages: [582, 621],
+    sections: [
+      ['Microcytic & Macrocytic Anemia', path.join(__dirname, 'clinical/heme/anemia')],
+      ['Hemolytic Anemia, PNH & Porphyria', path.join(__dirname, 'clinical/heme/hemolysis')],
+      ['Sickle Cell Disease', path.join(__dirname, 'clinical/heme/sickle')],
+      ['Leukemia, Lymphoma & Myeloma', path.join(__dirname, 'clinical/heme/leukemia')],
+      ['Platelets & Bleeding Disorders', path.join(__dirname, 'clinical/heme/bleeding')],
+      ['Anticoagulants & Reversal', path.join(__dirname, 'clinical/heme/anticoag')],
+      ['Oncology & Tumor Lysis', path.join(__dirname, 'clinical/heme/oncology')],
+      ['Blood Transfusion', path.join(__dirname, 'clinical/heme/transfusion')],
+      ['Pediatric Hematology', path.join(__dirname, 'clinical/heme/peds')],
+    ],
+  },
+  require('./micro/system')('clinical'),
+  require('./psych/system')('clinical'),
+  require('./ob/system')('clinical'),
+  require('./gyn/system')('clinical'),
+  require('./derm/system')('clinical'),
 ];
 
 module.exports = makeTrack({ track: 'clinical', prefix: 'icca', systems: SYSTEMS });

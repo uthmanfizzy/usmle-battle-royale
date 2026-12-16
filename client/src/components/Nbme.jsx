@@ -1,9 +1,14 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings } from './FARatings';
+import { CMS_CONCISE_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { useStudyLoader } from '../app/useStudyLoader';
+import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import NbmeAnalysis, { analysisAnswers, ANALYSIS_KEY } from './NbmeAnalysis';
+import { useStudySession } from '../studySession';
+import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
 const NbmeImages = lazy(() => import('./NbmeImages'));
@@ -32,7 +37,7 @@ export { NB_THEMES };
  * block; scores are remembered per block and mode.
  */
 
-const LETTERS = 'ABCDEFGHIJ';
+
 const RUN_KEY = 'mv_nbme_run';
 const SCORE_KEY = 'mv_nbme_scores';
 
@@ -191,14 +196,39 @@ function Burst() {
 }
 
 // ── The question itself (shared by Learn, Exam and Review) ──────────────────
-function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
+function CmsRecall({ recall, id }) {
+  if (!recall.signedIn) return <p className="nb-tip">Sign in to save your CMS recall ratings.</p>;
+  return (
+    <div className="nb-recall" role="group" aria-label="Rate your recall">
+      <strong>How well did you know it?</strong>
+      {FA_RATING_GROUPS.map(group => (
+        <div key={group.label} role="group" aria-label={group.label}>
+          {group.items.map(item => (
+            <button type="button" key={item.key} aria-pressed={recall.ratings[id] === item.key}
+              onClick={() => recall.rate(id, item.key)}>
+              <span aria-hidden="true">{item.icon}</span> {item.label}
+            </button>
+          ))}
+        </div>
+      ))}
+      {recall.problem && <p role="alert">{recall.problem === 'failed'
+        ? 'Could not sync ratings. Check your connection and rate again.'
+        : 'CMS rating storage needs a database update. Changes are not saved.'}</p>}
+    </div>
+  );
+}
+
+function QuestionView({ recall, q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
   // learn: show explanation / clues once locked. Exam: neither.
   const [clue, setClue] = useState(null);
   const [seen, setSeen] = useState({});
+  const [originalId, setOriginalId] = useState(null);
+  const readingOriginal = q.original && originalId === q.id;
+  const stem = readingOriginal ? q.original.stem : q.stem;
   const [open, setOpen] = useState({});     // option index → detail open
   const [when, setWhen] = useState({});     // option index → "when right" open
 
-  useEffect(() => { setClue(null); setWhen({}); setSeen({}); }, [q.id]);
+  useEffect(() => { setOriginalId(null); setClue(null); setWhen({}); setSeen({}); }, [q.id]);
   // When the answer is revealed, open the chosen option's detail (and the right one).
   useEffect(() => {
     if (locked && learn) {
@@ -249,8 +279,8 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
   }, [q]);
   const colored = prefs?.colors !== false;
   const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen };
-  const clueCount = useMemo(() => ((q.stem + (q.stem2 || '')).match(/\{\{/g) || []).length
-    + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q]);
+  const clueCount = useMemo(() => ((stem + (q.stem2 || '')).match(/\{\{/g) || []).length
+    + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q, stem]);
   const seenCount = Object.keys(seen).length;
   const right = chosen === q.answer;
   const twoCol = split && learn;
@@ -263,7 +293,17 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
         {showClues && <span className="nb-topic">{q.topic}</span>}
       </div>
 
-      <Stem text={q.stem} part="stem" {...stemProps} />
+      {q.original && (
+        <button type="button" className="nb-stem-toggle"
+          onClick={() => {
+            setOriginalId(readingOriginal ? null : q.id);
+            setClue(null);
+            setSeen({});
+          }}>
+          {readingOriginal ? 'Back to concise question' : 'Read original CMS Form question'}
+        </button>
+      )}
+      <Stem text={stem} part="stem" {...stemProps} />
       {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.labs && (
@@ -297,7 +337,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
 
       <p className="nb-ask">{q.ask}</p>
 
-      {showClues && (
+      {showClues && clueCount > 0 && (
         <div className="nb-clue-meter">
           <span>🔎 Clues explored</span>
           <span className="nb-clue-bar"><i style={{ width: `${clueCount ? (seenCount / clueCount) * 100 : 0}%` }} /></span>
@@ -381,6 +421,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
           </div>
         </div>
       </div>
+      {recall && <CmsRecall recall={recall} id={q.id} />}
       {q.concept && (
         <div className="nb-concept">
           <span className="nb-concept-h"><span aria-hidden="true">🎯</span> The concept</span>
@@ -408,6 +449,21 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
           <p><Inline text={q.takeaway} /></p>
         </div>
       )}
+      {q.original && (
+        <details className="nb-original" key={q.id}>
+          <summary>Read original CMS Form explanation</summary>
+          {q.original.explain.map((line, i) => <p key={i}><Inline text={line} /></p>)}
+          {q.original.options.map((option, i) => (
+            <div className="nb-original-option" key={i}>
+              <strong>{LETTERS[i]}. {option.t}{i === q.original.answer && ' · Correct'}</strong>
+              <Lines text={option.why} />
+            </div>
+          ))}
+          {q.original.takeaway && (
+            <p><strong>Take-home</strong> · <Inline text={q.original.takeaway} /></p>
+          )}
+        </details>
+      )}
       {twoCol && <p className="nb-tip">Tap any option on the left to see why it is right or wrong, and the highlighted words to see why they matter.</p>}
     </section>
   ) : null;
@@ -423,7 +479,7 @@ function QuestionView({ q, number, total, chosen, onChoose, locked, learn, split
               <h3>Explanation</h3>
               <p>Choose an answer and press <b>Submit</b> to unlock the explanation here.</p>
               <ul className="nb-keys">
-                <li><kbd>A</kbd>–<kbd>F</kbd> choose an option</li>
+                <li><kbd>A</kbd>–<kbd>{LETTERS[q.options.length - 1]}</kbd> choose an option</li>
                 <li><kbd>Enter</kbd> submit, then next</li>
                 <li><kbd>←</kbd> <kbd>→</kbd> move between questions</li>
               </ul>
@@ -447,7 +503,7 @@ function Progress({ value, tone }) {
 }
 
 // ── A block in progress ─────────────────────────────────────────────────────
-function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update }) {
+function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, update }) {
   const qs = block.questions;
   const learn = mode === 'learn';
   const wide = useWide();
@@ -465,15 +521,37 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
   const [justAnswered, setJustAnswered] = useState(null);           // qid just submitted (animations)
   const [dir, setDir] = useState(1);
   const warned = useRef({});
+  const counted = useRef(null);
+  if (!counted.current) counted.current = countedQuestions(initial, learn);
+  // Daily Activity + Study Time + the live counter (one row per sitting,
+  // sent when the run is left or finished). Only questions first answered
+  // in this sitting count; a resumed block does not count them twice.
+  const study = useStudySession({ mode: formStudyMode(form.id), active: true, subject: form.name });
+  const sitting = useRef(new Set());
+  const countAnswer = useCallback((id, right) => {
+    study.touch();
+    if (counted.current.has(id)) return;
+    counted.current.add(id);
+    sitting.current.add(id);
+    study.count(right);
+  }, [study]);
   const topRef = useRef(null);
 
   const q = qs[idx];
   const total = qs.length * SECONDS_PER_QUESTION;
   const left = deadline ? (deadline - now) / 1000 : null;
 
+  // Exam: a choice can still change, so the sitting's correct count follows the current answers.
+  useEffect(() => {
+    if (learn) return;
+    study.setCorrect(qs.filter(x => sitting.current.has(x.id) && answers[x.id] === x.answer).length);
+  }, [learn, qs, answers, study]);
+  // Moving around and crossing out are activity too (a long vignette is not AFK).
+  useEffect(() => { study.touch(); }, [idx, struck, study]);
+
   // Keep the run on this device.
   useEffect(() => {
-    save(runKey, { idx, answers, locked, flags, struck, deadline, startedAt });
+    save(runKey, { idx, answers, locked, flags, struck, deadline, startedAt, counted: [...counted.current] });
   }, [runKey, idx, answers, locked, flags, struck, deadline, startedAt]);
 
   const finish = useCallback(() => {
@@ -507,6 +585,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
   // Choosing a crossed-out option un-crosses it; crossing out the chosen
   // option clears the choice (as on the real exam's interface).
   const choose = (i) => {
+    if (!learn) countAnswer(q.id, i === q.answer);
     setAnswers(a => ({ ...a, [q.id]: i }));
     setStruck(s => (s[q.id]?.[i] ? { ...s, [q.id]: { ...s[q.id], [i]: false } } : s));
   };
@@ -518,10 +597,11 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
   };
   const submit = useCallback(() => {
     if (answers[q.id] == null || locked[q.id]) return;
+    countAnswer(q.id, answers[q.id] === q.answer);
     setLocked(l => ({ ...l, [q.id]: true }));
     setJustAnswered(q.id);
     if (answers[q.id] === q.answer) sfx.correct(); else sfx.wrong();
-  }, [answers, locked, q]);
+  }, [answers, locked, q, countAnswer]);
   const toggleFlag = useCallback(() => { setFlags(f => ({ ...f, [q.id]: !f[q.id] })); sfx.flag(); }, [q.id]);
   const isLocked = learn && !!locked[q.id];
 
@@ -539,18 +619,18 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
     if (justAnswered && stats.streak >= 3 && answers[justAnswered] === qs.find(x => x.id === justAnswered)?.answer) sfx.sparkle();
   }, [justAnswered]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Keyboard: letters choose, Enter submits / moves on, arrows move, M marks.
+  // Keyboard: letters choose, Enter submits / moves on, arrows move, Shift+M marks.
   useEffect(() => {
     function onKey(e) {
       if (e.target.closest?.('input, textarea, [role="dialog"]') || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toUpperCase();
       const n = LETTERS.indexOf(k);
+      if (k === 'M' && !learn && (e.shiftKey || n >= q.options.length)) { toggleFlag(); return; }
       if (k.length === 1 && n >= 0 && n < q.options.length && !isLocked) { choose(n); sfx.select(); return; }
-      if (k === 'M' && !learn) { toggleFlag(); return; }
       if (e.key === 'Enter') {
         // Enter on a focused control clicks it natively; only the option
         // buttons are taken over (so Enter after a click still submits).
-        const ctl = e.target.closest?.('button, [role="button"]');
+        const ctl = e.target.closest?.('button, summary, [role="button"]');
         if (ctl && !ctl.classList.contains('nb-opt-btn')) return;
         if (ctl) e.preventDefault();
         if (learn && !isLocked) submit();
@@ -598,7 +678,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
             <span className="nb-clock is-up" title="Time spent">⏱ {fmtTime((now - startedAt) / 1000)}</span>
           )}
           {!learn && (
-            <button type="button" className={`nb-flag${flags[q.id] ? ' is-on' : ''}`} onClick={toggleFlag} aria-pressed={!!flags[q.id]} title="Mark for review (M)">
+            <button type="button" className={`nb-flag${flags[q.id] ? ' is-on' : ''}`} onClick={toggleFlag} aria-pressed={!!flags[q.id]} title="Mark for review (Shift+M)">
               <span aria-hidden="true">{flags[q.id] ? '🚩' : '⚑'}</span><span className="nb-flag-t">{flags[q.id] ? 'Marked' : 'Mark'}</span>
             </button>
           )}
@@ -629,7 +709,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       </div>
 
       <div className={`nb-stage nb-stage--${dir > 0 ? 'fwd' : 'back'}`} key={q.id}>
-        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
+        <QuestionView recall={recall} q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
           onChoose={choose} locked={isLocked} learn={learn} split={split} justAnswered={justAnswered === q.id}
           prefs={prefs} update={update} struck={struck[q.id]} onStrike={strike} />
       </div>
@@ -647,7 +727,7 @@ function Runner({ form, block, mode, initial, onFinish, onQuit, prefs, update })
       </footer>
       <div className="nb-foot-2">
         <button type="button" className="nb-link" onClick={onQuit}>Save &amp; exit</button>
-        <span className="nb-hint"><kbd>A</kbd>–<kbd>F</kbd> choose · <kbd>Enter</kbd> {learn ? 'submit / next' : 'next'}{!learn && <> · <kbd>M</kbd> mark</>}</span>
+        <span className="nb-hint"><kbd>A</kbd>–<kbd>{LETTERS[q.options.length - 1]}</kbd> choose · <kbd>Enter</kbd> {learn ? 'submit / next' : 'next'}{!learn && <> · <kbd>Shift+M</kbd> mark</>}</span>
         <button type="button" className="nb-link" onClick={() => { setConfirmEnd(true); sfx.pop(); }}>End &amp; review</button>
       </div>
 
@@ -693,7 +773,7 @@ function useCountUp(target, ms = 1100) {
   return v;
 }
 
-function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs, update }) {
+function Results({ recall, form, block, mode, result, onReview, onRetake, onBack, prefs, update }) {
   const qs = block.questions;
   const [filter, setFilter] = useState('all');
   const correct = qs.filter(q => result.answers[q.id] === q.answer).length;
@@ -715,7 +795,10 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
     return [...m.values()].sort((a, b) => b.n - a.n || a.t.localeCompare(b.t));
   }, [qs, result]);
 
+  const [ratingFilter, setRatingFilter] = useState('');
+  const ratingOf = q => recall?.ratings[q.id] || 'unrated';
   const rows = qs.map((q, i) => ({ q, i, a: result.answers[q.id], ok: result.answers[q.id] === q.answer, flag: !!result.flags?.[q.id] }))
+    .filter(r => !ratingFilter || ratingOf(r.q) === ratingFilter)
     .filter(r => filter === 'all' || (filter === 'wrong' && !r.ok && r.a != null) || (filter === 'skip' && r.a == null) || (filter === 'flag' && r.flag));
   const verdict = pct >= 80 ? 'Outstanding' : pct >= 65 ? 'Strong work' : pct >= 50 ? 'Building up' : 'Keep going';
 
@@ -766,13 +849,24 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
         ))}
       </div>
 
+      {recall?.signedIn && (
+        <label className="nb-rating-filter">Recall
+          <select value={ratingFilter} onChange={e => setRatingFilter(e.target.value)}>
+            <option value="">All ratings</option>
+            {FA_RATING_FILTERS.map(item => (
+              <option key={item.key} value={item.key}>{item.label} ({qs.filter(q => ratingOf(q) === item.key).length})</option>
+            ))}
+          </select>
+        </label>
+      )}
       <ul className="nb-review-list">
         {rows.map(({ q, i, a, ok, flag }, n) => (
           <li key={q.id} style={{ '--i': n }}>
             <button type="button" onClick={() => onReview(i)} className={ok ? 'is-right' : a == null ? 'is-wrong is-skip' : 'is-wrong'}>
               <span className="nb-rl-n">{i + 1}</span>
               <span className="nb-rl-mark" aria-label={ok ? 'correct' : a == null ? 'unanswered' : 'incorrect'}>{ok ? '✓' : a == null ? '–' : '✗'}</span>
-              <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}</span>
+              <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}
+                {recall?.ratings[q.id] && <small> · {FA_RATING_FILTERS.find(item => item.key === ratingOf(q))?.label}</small>}</span>
               <span className="nb-rl-ans">
                 {a == null ? '—' : LETTERS[a]} <small>→ {LETTERS[q.answer]}</small>
               </span>
@@ -785,7 +879,7 @@ function Results({ form, block, mode, result, onReview, onRetake, onBack, prefs,
   );
 }
 
-function Review({ form, block, result, start, onBack, prefs, update }) {
+function Review({ recall, form, block, result, start, onBack, prefs, update }) {
   const qs = block.questions;
   const wide = useWide();
   const [idx, setIdx] = useState(start);
@@ -834,7 +928,7 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
         </div>
       </div>
       <div className="nb-stage nb-stage--fwd" key={q.id}>
-        <QuestionView q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split}
+        <QuestionView recall={recall} q={q} number={idx + 1} total={qs.length} chosen={result.answers[q.id]} onChoose={() => {}} locked learn split={split}
           prefs={prefs} update={update} />
       </div>
       <footer className="nb-foot">
@@ -849,11 +943,22 @@ function Review({ form, block, result, start, onBack, prefs, update }) {
 }
 
 // ── Hub ─────────────────────────────────────────────────────────────────────
+const CMS_FOLDERS = [
+  { id: 'neuro', title: 'Neurology CMS', list: NEUROLOGY_CMS_FORMS, icon: '🧠', description: 'Learn or timed exam' },
+  { id: 'im', title: 'Internal Medicine CMS', list: INTERNAL_MEDICINE_CMS_FORMS, icon: '🩺', description: 'Learn or timed exam' },
+  { id: 'psych', title: 'Psychiatry CMS', list: PSYCHIATRY_CMS_FORMS, icon: '🧩', description: 'Learn or timed exam' },
+  { id: 'obgyn', title: 'ObGyn CMS', list: OBGYN_CMS_FORMS, icon: '🤰', description: 'Learn or timed exam' },
+  { id: 'fm', title: 'Family Medicine CMS', list: FAMILY_MEDICINE_CMS_FORMS, icon: '🏡', description: 'Learn or timed exam' },
+  { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
+  { id: 'concise', title: 'CMS Concise', list: CMS_CONCISE_FORMS, icon: '⚡', description: 'Short cases with high-yield explanations' },
+];
+
 export default function Nbme({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const { prefs, update, theme } = usePrefs();
   const music = useMusic();
-  const [formId, setFormId] = useState(null);
+  const [form, setForm] = useState(null);
+  const forms = useStudyLoader();
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
   const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
@@ -863,9 +968,10 @@ export default function Nbme({ onExit }) {
   const [scores, setScores] = useState(() => load(SCORE_KEY, {}));
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetDone, setResetDone] = useState(null);       // form name, for the "reset" toast
+  const [cmsFolder, setCmsFolder] = useState(() => sessionStorage.getItem('nb_cms_folder') || null);
+  useEffect(() => { if (cmsFolder) sessionStorage.setItem('nb_cms_folder', cmsFolder); else sessionStorage.removeItem('nb_cms_folder'); }, [cmsFolder]);
   const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
 
-  const form = NBME_FORMS.find(f => f.id === formId);
   const block = form?.blocks?.find(b => b.id === blockId);
   const runKey = form && block && mode ? `${RUN_KEY}:${form.id}:${block.id}:${mode}` : null;
   const saved = runKey ? load(runKey, null) : null;
@@ -874,6 +980,14 @@ export default function Nbme({ onExit }) {
   useEffect(() => { document.getElementById('root')?.scrollTo?.(0, 0); window.scrollTo(0, 0); }, [view]);
 
   const nav = (v) => { setView(v); sfx.next(); };
+
+  function openForm(f) {
+    forms.open(f, blocks => {
+      setForm({ ...f, blocks });
+      nav('blocks');
+    });
+  }
+
   function begin(m, fresh) {
     if (fresh) save(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);
     setMode(m); setRunSeed(s => s + 1); nav('run');
@@ -923,23 +1037,26 @@ export default function Nbme({ onExit }) {
       </div>
     </MusicCtx.Provider>
   );
+  const isCms = form?.id.startsWith('cms-');
+  const cmsRatings = useFaRatings('cms_forms', isCms ? block?.questions.map(q => q.id) : []);
+  const recall = isCms ? cmsRatings : null;
   const shared = { prefs, update };
 
   if (view === 'run' && block) {
     return shell(
-      <Runner key={runSeed} form={form} block={block} mode={mode} {...shared}
+      <Runner recall={recall} key={runSeed} form={form} block={block} mode={mode} {...shared}
         initial={saved} onFinish={onFinish} onQuit={() => nav('mode')} />,
     );
   }
   if (view === 'results' && result) {
     return shell(
-      <Results form={form} block={block} mode={mode} result={result} {...shared}
+      <Results recall={recall} form={form} block={block} mode={mode} result={result} {...shared}
         onReview={(i) => { setReviewStart(i); setReviewFrom('results'); nav('review'); }}
         onRetake={() => begin(mode, true)} onBack={() => nav('blocks')} />,
     );
   }
   if (view === 'review' && result && block) {
-    return shell(<Review key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
+    return shell(<Review recall={recall} key={`${block.id}:${reviewStart}`} form={form} block={block} result={result} start={reviewStart} {...shared} onBack={() => nav(reviewFrom)} />);
   }
   if (view === 'images') {
     return shell(
@@ -970,10 +1087,10 @@ export default function Nbme({ onExit }) {
           <header className="nb-hero">
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
-            <h1>NBME <span className="nb-grad">Practice Forms</span></h1>
+            <h1>NBME/CMS <span className="nb-grad">Practice Forms</span></h1>
             <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
           </header>
-          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => nav('images')}>
+          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
             <span className="nb-analyze-t">
               <b>HY NBME Images</b>
@@ -981,24 +1098,64 @@ export default function Nbme({ onExit }) {
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
-          <div className="nb-cards">
-            {NBME_FORMS.map((f, i) => (
-              f.blocks ? (
-                <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} onClick={() => { setFormId(f.id); nav('blocks'); }}>
-                  <span className="nb-card-chip">Open</span>
-                  <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
-                  <span className="nb-card-name">{f.name}</span>
-                  <span className="nb-card-sub">{f.blocks.filter(b => b.questions).length} of {f.blocks.length} blocks ready</span>
-                  <span className="nb-card-cta">Open form <span aria-hidden="true">→</span></span>
-                </button>
-              ) : (
-                <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">
-                  <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
-                  <span className="nb-card-name">{f.name}</span>
-                  <span className="nb-card-sub">🔒 Coming soon</span>
-                </div>
-              )
-            ))}
+          {forms.error && <p role="alert">{forms.error}</p>}
+          <div className="nb-home-split">
+            <section className="nb-col nb-col--nbme" aria-labelledby="nb-h-nbme">
+              <h2 id="nb-h-nbme">NBME Forms</h2>
+              <div className="nb-cards">
+                {NBME_FORMS.map((f, i) => (
+                  f.load ? (
+                    <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
+                      onClick={() => openForm(f)}>
+                      <span className="nb-card-chip">Open</span>
+                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-name">{f.name}</span>
+                      <span className="nb-card-sub">{Math.ceil(f.count / BLOCK_SIZE)} blocks ready</span>
+                      <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
+                    </button>
+                  ) : (
+                    <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">
+                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-name">{f.name}</span>
+                      <span className="nb-card-sub">🔒 Coming soon</span>
+                    </div>
+                  )
+                ))}
+              </div>
+            </section>
+            <section className="nb-col nb-col--cms" aria-labelledby="nb-h-cms">
+              <h2 id="nb-h-cms">CMS Forms</h2>
+              {CMS_FOLDERS.map(({ id, title, list, icon, description }) => {
+                const open = cmsFolder === id;
+                return (
+                  <div key={id} className={`nb-folder${open ? ' is-open' : ''}`}>
+                    <button type="button" className="nb-folder-head" aria-expanded={open}
+                      onClick={() => { setCmsFolder(open ? null : id); sfx.pop(); }}>
+                      <span className="nb-folder-icon" aria-hidden="true">{open ? '📂' : '📁'}</span>
+                      <span className="nb-analyze-t">
+                        <b><span aria-hidden="true">{icon}</span> {title}</b>
+                        <small>{list.length} form{list.length === 1 ? '' : 's'} · {description}</small>
+                      </span>
+                      <span className="nb-folder-caret" aria-hidden="true">›</span>
+                    </button>
+                    {open && (
+                      <div className="nb-folder-body">
+                        {list.map(f => (
+                          <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
+                            <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
+                            <span className="nb-analyze-t">
+                              <b>{f.name}</b>
+                              <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions`}</small>
+                            </span>
+                            <span className="nb-analyze-go" aria-hidden="true">→</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </section>
           </div>
         </>
       )}
@@ -1112,13 +1269,13 @@ export default function Nbme({ onExit }) {
                   {isLearn ? (
                     <ul>
                       <li><span aria-hidden="true">✓</span>Answer and explanation right after each question.</li>
-                      <li><span aria-hidden="true">✓</span>Tap any option for why it is wrong, and when it would be right.</li>
+                      <li><span aria-hidden="true">✓</span>Tap any option to see why it fits or falls short.</li>
                       <li><span aria-hidden="true">✓</span>Tap highlighted clues in the vignette to see why they matter.</li>
                       <li><span aria-hidden="true">✓</span>Stacked or side-by-side layout. No time limit.</li>
                     </ul>
                   ) : (
                     <ul>
-                      <li><span aria-hidden="true">✓</span>60 minutes per 40 questions (90 s each): <strong>{fmtTime(block.questions.length * SECONDS_PER_QUESTION)}</strong> for this block.</li>
+                      <li><span aria-hidden="true">✓</span>90 seconds per question: <strong>{fmtTime(block.questions.length * SECONDS_PER_QUESTION)}</strong> for this block.</li>
                       <li><span aria-hidden="true">✓</span>Move freely and mark questions for review.</li>
                       <li><span aria-hidden="true">✓</span>No answers until you end the block.</li>
                       <li><span aria-hidden="true">✓</span>Ends automatically when time runs out.</li>

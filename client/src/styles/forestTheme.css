@@ -1,0 +1,37 @@
+.ap-prev.forest-preview {
+  background: #535742 url('/forest/scene.webp') center / cover no-repeat;
+}
+
+html[data-theme="forest"] {
+  --mv-bg-void: #171f19;
+  --mv-bg-base: #283427;
+  --mv-glass: rgba(64, 75, 53, .85);
+  --mv-glass-strong: rgba(43, 54, 38, .96);
+  --mv-red: #997435;
+  --mv-red-link: #ffec9f;
+  --mv-gold: #fff3a8;
+  --mv-gold-dim: rgba(255, 243, 168, .5);
+  --mv-border: rgba(223, 230, 185, .3);
+  --mv-border-gold: rgba(255, 243, 168, .55);
+  --mv-text-dim-85: rgba(255, 254, 232, .85);
+  --mv-text-dim-65: rgba(255, 254, 232, .65);
+  --mv-text-dim-45: rgba(255, 254, 232, .45);
+  --bg: #283427;
+  --surface: #394833;
+  --text-dim: #d1d6bb;
+}
+html[data-theme="forest"] body {
+  background: radial-gradient(ellipse at 65% 0%, #535742, #202c21 80%);
+}
+html[data-theme="forest"] .forest-pending {
+  background: radial-gradient(ellipse at 65% 0%, #535742, #202c21 80%);
+}
+html[data-theme="forest"] .forest-pending::before,
+html[data-theme="forest"] .forest-pending::after { display: none; }
+html[data-theme="forest"] .mlf-bg {
+  background-image: url('/forest/scene.webp') !important;
+  filter: blur(24px) brightness(.65);
+}
+html[data-theme="forest"] .mlf-bg::after {
+  background: linear-gradient(#28342766, #171f19ee);
+}

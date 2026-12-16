@@ -11,6 +11,8 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    // Only Vite's content-hashed files get immutable caching on Vercel.
+    assetsDir: 'static',
     cssCodeSplit: true,
     rollupOptions: {
       output: {

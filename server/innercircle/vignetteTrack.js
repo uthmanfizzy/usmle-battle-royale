@@ -29,10 +29,14 @@ function makeTrack({ track, prefix, systems, legacy = {} }) {
     for (const [section, file] of sys.sections) {
       let rows;
       try { rows = require(file); } catch (e) { if (e.code === 'MODULE_NOT_FOUND' && String(e.message).includes(file)) continue; throw e; }
-      for (const r of rows) {
+      // Some sections share a differential between rapid and clinical prompts.
+      for (const r of rows[track] ?? rows) {
         const id = `${prefix}_${sys.id}-${crypto.createHash('sha1').update(r.stem).digest('hex').slice(0, 10)}`;
         out.push({
           id, system: sys.id, section, concept: `${sys.id}:${r.c}`, topic: r.topic, page: r.page,
+          image: r.img ? `/inner-circle/${sys.id}/${r.img}.webp` : null,
+          imageAlt: r.alt || null,
+          explanationImage: r.exp ? `/inner-circle/${sys.id}/${r.exp}.webp` : null,
           stem: r.stem, answer: r.options[0], options: r.options,
           why: Object.fromEntries(r.options.slice(1).map((o, i) => [o, r.why?.[i] || null])),
           reason: r.reason, clue: r.clue, take: r.take, verify: r.verify || null,
@@ -72,7 +76,7 @@ function makeTrack({ track, prefix, systems, legacy = {} }) {
       systems: systems.filter(s => BANKS[s.id].length).map(s => {
         const bank = BANKS[s.id];
         return {
-          id: s.id, name: s.name, icon: s.icon, pages: s.pages, count: bank.length, images: 0,
+          id: s.id, name: s.name, icon: s.icon, pages: s.pages, count: bank.length, images: bank.filter(q => q.image).length,
           concepts: new Set(bank.map(q => q.concept)).size,
           ids: bank.map(q => q.id),
           sections: s.sections.map(([name]) => {
@@ -96,6 +100,7 @@ function makeTrack({ track, prefix, systems, legacy = {} }) {
     const options = shuffle(q.options);
     return {
       id: q.id, track, system: q.system, section: q.section, topic: q.topic, page: q.page,
+      image: q.image, imageAlt: q.imageAlt, explanationImage: q.explanationImage,
       stem: q.stem, options, correct: options.indexOf(q.answer),
       why: options.map(o => (o === q.answer ? null : q.why[o] || null)),
       reason: q.reason, clue: q.clue, takeHome: q.take, verify: q.verify,

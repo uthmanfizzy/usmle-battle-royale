@@ -1,13 +1,10 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import FriendsPanel from './FriendsPanel';
 import NotificationsDropdown from './NotificationsDropdown';
 import SettingsDropdown from './SettingsDropdown';
-import ClansPage from './ClansPage';
-import ShortsFeed from './ShortsFeed';
-import { HomeSection, LeaderboardSection, AnnouncementsSection } from './Dashboard';
+import { HomeSection, LeaderboardSection, AnnouncementsSection, ClansSection, ShortsSection } from './dashboard/Sections';
+import { useDashboardData, useDropdown } from './dashboard/useDashboard';
 import './DashboardNew.css';
-import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
-
 // New dashboard shell. Bottom nav: Home · Stats · Shorts · Play.
 // Leaderboards / Clans / News are reached from cards INSIDE Home (not the bar).
 // Shorts (stage 2a) is a vertical snap feed (ShortsFeed) — the dn header hides
@@ -18,21 +15,13 @@ import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
 
 const StatsPage = lazy(() => import('./StatsPage'));
 
-import { SERVER_URL } from '../serverUrl';
-const ANN_READ_KEY = 'mrb_read_announcements';
-
-function getReadIds() {
-  try { return new Set(JSON.parse(localStorage.getItem(ANN_READ_KEY) || '[]')); }
-  catch { return new Set(); }
-}
-
 const HOME_VIEW_TITLES = {
   leaderboard: '🏆 Leaderboards',
   clans:       '🛡️ Clans',
   news:        '📰 News',
 };
 
-export default function DashboardNew({ user, onPlayNow, onLogout, onUserUpdate }) {
+export default function DashboardNew({ user, onPlayNow, onLogout }) {
   const [tab,      setTab]      = useState('home');   // 'home' | 'stats' | 'shorts'
   // Deep-linkable home view: /dashboard?tab=clans etc. (same param the old
   // shell honors; leaderboard/announcements map to this shell's view names)
@@ -43,59 +32,10 @@ export default function DashboardNew({ user, onPlayNow, onLogout, onUserUpdate }
     if (t === 'announcements') return 'news';
     return 'main';
   });   // 'main' | 'leaderboard' | 'clans' | 'news'
-  const [unreadCount, setUnreadCount] = useState(0);
-  // Announcement list from the fetch below, reused by HomeSection's News Feed
-  const [annList, setAnnList] = useState([]);
-
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showFriendsPanel,  setShowFriendsPanel]  = useState(false);
-  const notifDropdownRef    = useRef(null);
-  const friendsDropdownRef  = useRef(null);
-  const settingsDropdownRef = useRef(null);
-  const [showSettings, setShowSettings] = useState(false);
-
-  const [bgUrl,      setBgUrl]      = useState(() => cachedImageMap('home').dashboard_bg || null);
-  const [homeImages, setHomeImages] = useState(() => cachedImageMap('home'));
-
-  // Same data the current dashboard loads: admin images + unread news count
-  useEffect(() => {
-    fetch(`${SERVER_URL}/api/home-images`)
-      .then(r => r.json())
-      .then(d => {
-        if (d.images) {
-          rememberImageMap('home', d.images);
-          setHomeImages(d.images);
-          if (d.images.dashboard_bg) setBgUrl(d.images.dashboard_bg);
-        }
-      })
-      .catch(() => {});
-    fetch(`${SERVER_URL}/api/announcements`)
-      .then(r => r.json())
-      .then(d => {
-        const list = d.announcements || [];
-        setAnnList(list);
-        const readIds = getReadIds();
-        setUnreadCount(list.filter(a => !readIds.has(String(a.id))).length);
-      })
-      .catch(() => {});
-  }, []);
-
-  // Close dropdowns on outside click/tap (same pattern as the current dashboard)
-  useEffect(() => {
-    const anyOpen = showNotifications || showFriendsPanel;
-    if (!anyOpen) return;
-    const handle = (e) => {
-      if (showNotifications && notifDropdownRef.current && !notifDropdownRef.current.contains(e.target)) setShowNotifications(false);
-      if (showFriendsPanel && friendsDropdownRef.current && !friendsDropdownRef.current.contains(e.target)) setShowFriendsPanel(false);
-      if (showSettings && settingsDropdownRef.current && !settingsDropdownRef.current.contains(e.target)) setShowSettings(false);
-    };
-    document.addEventListener('mousedown', handle);
-    document.addEventListener('touchstart', handle);
-    return () => {
-      document.removeEventListener('mousedown', handle);
-      document.removeEventListener('touchstart', handle);
-    };
-  }, [showNotifications, showFriendsPanel]);
+  const { homeImages, bgUrl, annList, unreadCount, setUnreadCount } = useDashboardData();
+  const [showNotifications, setShowNotifications, notifDropdownRef] = useDropdown();
+  const [showFriendsPanel, setShowFriendsPanel, friendsDropdownRef] = useDropdown();
+  const [showSettings, setShowSettings, settingsDropdownRef] = useDropdown();
 
   function openHomeView(view) {
     setHomeView(view);
@@ -222,8 +162,6 @@ export default function DashboardNew({ user, onPlayNow, onLogout, onUserUpdate }
 
             <HomeSection
               user={user}
-              bgUrl={bgUrl}
-              onUserUpdate={onUserUpdate}
               homeImages={homeImages}
               withWelcome
               onViewAllNews={() => openHomeView('news')}
@@ -239,7 +177,7 @@ export default function DashboardNew({ user, onPlayNow, onLogout, onUserUpdate }
               <span className="dn-subhead-title">{HOME_VIEW_TITLES[homeView]}</span>
             </div>
             {homeView === 'leaderboard' && <LeaderboardSection userId={user.id} user={user} />}
-            {homeView === 'clans'       && <ClansPage user={user} />}
+            {homeView === 'clans'       && <ClansSection user={user} />}
             {homeView === 'news'        && <AnnouncementsSection />}
           </>
         )}
@@ -252,7 +190,7 @@ export default function DashboardNew({ user, onPlayNow, onLogout, onUserUpdate }
           </div>
         )}
 
-        {tab === 'shorts' && <ShortsFeed />}
+        {tab === 'shorts' && <ShortsSection />}
       </main>
 
       {/* ── Bottom nav: Home · Stats · Shorts · Play ── */}

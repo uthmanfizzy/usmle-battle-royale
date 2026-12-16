@@ -1,0 +1,89 @@
+/* The movable menu circle (QuickMenu.jsx) — Celestial palette. */
+.qm-fab {
+  position: fixed;
+  z-index: 1600;            /* over the tracker boxes, below modals (2000) */
+  width: 42px; height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(181, 101, 255, 0.7);
+  background: radial-gradient(circle at 35% 30%, #3a2780 0%, #15103a 70%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  color: #ece4ff;
+  font-size: 17px; line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.qm-fab:hover { transform: scale(1.06); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(181, 101, 255, 0.25); }
+.qm-fab:focus-visible { outline: 2px solid #e6a8ff; outline-offset: 3px; }
+.qm-fab.is-dragging { cursor: grabbing; transform: scale(1.1); transition: none; }
+.qm-fab.is-open { background: #2a1d62; }
+.qm-badge {
+  position: absolute; top: -5px; right: -5px;
+  min-width: 17px; padding: 1px 4px; border-radius: 9px;
+  background: #ff5b7f; color: #fff;
+  font: 700 10px/14px 'Inter', system-ui, sans-serif;
+}
+
+.qm-panel {
+  position: fixed;
+  z-index: 1600;
+  display: flex; flex-direction: column; gap: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.qm-panel .fd { width: 100%; }
+
+.qm-tabs {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+  padding: 4px; border-radius: 12px;
+  border: 1px solid rgba(160, 110, 255, 0.45);
+  background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.qm-tabs button {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 6px 1px; border: 0; border-radius: 9px;
+  background: none; color: #c9b3ff; cursor: pointer;
+  font: 600 9.5px 'Inter', system-ui, sans-serif;
+}
+.qm-tabs button > span { font-size: 16px; line-height: 1; }
+.qm-tabs small { font-size: inherit; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.qm-tabs button:hover { background: rgba(140, 100, 255, 0.16); color: #fff; }
+.qm-tabs button.is-on { background: rgba(140, 100, 255, 0.3); color: #fff; }
+.qm-tabs button > b {
+  position: absolute; top: 1px; right: 4px;
+  min-width: 15px; padding: 1px 4px; border-radius: 9px;
+  background: #ff5b7f; color: #fff; font-size: 10px;
+}
+
+.qm-row { width: 100%; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; grid-template-columns: 38px minmax(0, 1fr) auto; }
+
+.qm-tabs button[data-floating="true"] {
+  color: #fff; box-shadow: inset 0 -2px #92eac9;
+}
+
+/* A compact friends / messages list inside the panel. */
+.qm-panel .fd { padding: 9px 7px 7px; border-radius: 12px; font-size: 13px; }
+.qm-panel .fd-head > span { font-size: 11px; }
+.qm-panel .fd-all { font-size: 12px; }
+.qm-panel .fd-tip { margin: 2px 4px 6px; font-size: 11px; }
+.qm-panel .fd-list { max-height: min(300px, 50vh); overflow-x: hidden; }
+.qm-panel .fd-row { grid-template-columns: 30px minmax(0, 1fr) auto auto auto; gap: 8px; padding: 5px 4px; }
+.qm-panel .qm-row { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.qm-panel .fd-av { width: 30px; height: 30px; font-size: 12px; }
+.qm-panel .fd-status { font-size: 11px; }
+.qm-panel .fd-count { font-size: 11px; }
+.qm-panel .qm-body:has(.fc-inline) { display: flex; min-height: 260px; height: min(470px, 65vh); height: min(470px, 65dvh); }
+.qm-panel .fp-modal.fc.fc-inline { height: 100%; }
+
+.qm-today {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 6px 3px; padding: 7px 10px; border-radius: 9px; background: #91e8c712;
+  color: #e4eaff; font-size: 13px; font-weight: 600;
+}
+.qm-today strong { color: #91e8c7; font-size: 17px; font-variant-numeric: tabular-nums; }

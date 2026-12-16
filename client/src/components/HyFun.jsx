@@ -1,5 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Backdrop, BANKS } from './HydQbank';
+import { Backdrop } from './HydBackdrop';
+import { HY_PREFERENCES } from '../hyd/preferences';
 import { useUwcPrefs, uwcScreenProps, UwcSettings } from './UwcExtras';
 import './HydQbank.css';
 import './HyFun.css';
@@ -25,7 +27,6 @@ import './HyFun.css';
  * Step 2 CK has its own HY Fun (/hy-fun-step2, `step={2}`): the same hub with
  * its own banks, none of Step 1's. First: Best Next Step.
  */
-const HYF = BANKS.diseases;
 const TILES = [
   {
     id: 'diseases', href: '/hy-diseases', rapid: '/hy-diseases-rapid', icon: '🩺', name: 'HY Diseases', tone: 'diseases',
@@ -91,9 +92,10 @@ const TILES_STEP2 = [
 ];
 
 export default function HyFun({ onExit, step = 1 }) {
+  const navigate = useNavigate();
   const step2 = step === 2;
   const tiles = step2 ? TILES_STEP2 : TILES;
-  const [prefs, setPref, reset] = useUwcPrefs(HYF.prefsKey, HYF.prefDefaults);
+  const [prefs, setPref, reset] = useUwcPrefs(HY_PREFERENCES.prefsKey, HY_PREFERENCES.prefDefaults);
   const [open, setOpen] = useState(false);
   return (
     <div className="hq-screen hq-screen--uwc hq-screen--hyf hf-screen" {...uwcScreenProps(prefs)}>
@@ -123,7 +125,7 @@ export default function HyFun({ onExit, step = 1 }) {
             </div>
           ) : (
             <div key={t.id} className={t.rapid ? 'hf-row' : 'hf-row hf-row--solo'}>
-              <button type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { window.location.href = t.href; }}>
+              <button type="button" className={`hf-tile hf-tile--${t.tone}`} style={{ '--i': i }} onClick={() => { navigate(t.href); }}>
                 <span className="hf-tile-icon" aria-hidden="true">{t.icon}</span>
                 <span className="hf-tile-body">
                   <span className="hf-tile-name">{t.name}</span>
@@ -133,7 +135,7 @@ export default function HyFun({ onExit, step = 1 }) {
               </button>
               {t.rapid && (
                 <button type="button" className={`hf-rapid hf-rapid--${t.tone}`} style={{ '--i': i }}
-                  onClick={() => { window.location.href = t.rapid; }} aria-label={`${t.name} Rapid`} title={`${t.name} Rapid: one-line questions`}>
+                  onClick={() => { navigate(t.rapid); }} aria-label={`${t.name} Rapid`} title={`${t.name} Rapid: one-line questions`}>
                   <span className="hf-rapid-bolt" aria-hidden="true">⚡</span>
                   <span className="hf-rapid-label">Rapid</span>
                 </button>

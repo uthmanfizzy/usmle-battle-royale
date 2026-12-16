@@ -1,9 +1,15 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
-import socket from './socket';
+import socket, { connectSocket } from './socket';
+import { setInOnlineMatch } from './questionShare';
+import { rememberSeat } from './app/sprintRecovery';
+import { useLaunch } from './app/useLaunch';
+import { gameEvents } from './app/gameEvents';
+import { createLobbySession } from './app/lobby';
+import ProfileRetry from './components/ProfileRetry';
 import * as audio from './audio';
 import { buzzToday, buzzYesterday, buzzSeenIds, buzzSeenYesterdayIds, markBuzzSeen, noteBuzzResult, buzzWrongList } from './buzzSeen';
 import { watchMatch } from './matchWatch';
-import { getToken, clearToken, fetchMe, getCachedUser, redirectToGoogle, getGuestName, setGuestName, clearGuestName } from './auth';
+import { getToken, clearToken, fetchMe, redirectToGoogle, setGuestName, clearGuestName } from './auth';
 import { SERVER_URL } from './serverUrl';
 import UsernameEntry from './components/UsernameEntry';
 import ExamSelect from './components/ExamSelect';
@@ -32,7 +38,6 @@ const MedJinxGame = lazy(() => import('./components/MedJinxGame'));
 const ScanMasterGame = lazy(() => import('./components/ScanMasterGame'));
 const ClueLadderGame = lazy(() => import('./components/ClueLadderGame'));
 const SystemSprintGame = lazy(() => import('./components/SystemSprint'));
-const LandingPage = lazy(() => import('./components/LandingPage'));
 const TrainingGrounds = lazy(() => import('./components/TrainingGrounds'));
 const PlayPage = lazy(() => import('./components/PlayPage'));
 // Styles for the Training Grounds 'under development' screen, which can be
@@ -54,8 +59,10 @@ const JourneyMode = lazy(() => import('./components/JourneyMode'));
 // Training Grounds is closed while it is under development (see its phase render).
 const TRAINING_GROUNDS_LOCKED = true;
 
-export default function App() {
+export default function App({ launch }) {
   const [phase,    setPhase]    = useState('loading');
+  // A friend's shared question waits while a live online match is running.
+  useEffect(() => { setInOnlineMatch(phase === 'game'); return () => setInOnlineMatch(false); }, [phase]);
   const [user,     setUser]     = useState(null);   // logged-in Google user
   const [username, setUsername] = useState('');
   const [lobbyId,  setLobbyId]  = useState('');
@@ -73,6 +80,13 @@ export default function App() {
   // Buzz Fun seat key ({ lobbyId, key }), sent privately at game_start, so a
   // dropped connection can take the seat back (server: buzz_rejoin).
   const buzzRejoinRef = useRef(null);
+  const sprintSeat = useRef(launch.seat || null);
+  const [recovering, setRecovering] = useState(Boolean(launch.seat));
+  function clearSprint() {
+    sprintSeat.current = null;
+    rememberSeat(null);
+    setRecovering(false);
+  }
   // Which Buzz Fun lobby we last sent our seen-today cards to (see buzzSeen.js).
   const buzzSeenSentRef = useRef(null);
   // ── Rematch, as an invitation ───────────────────────────────────────────
@@ -208,158 +222,61 @@ export default function App() {
   // Friends page's Invite when we were not in a lobby yet).
   const pendingInviteRef = useRef(null);
 
+  const toastTimer = useRef(null);
   const showToast = useCallback((msg, ms = 3000) => {
+    clearTimeout(toastTimer.current);
     setToast(msg);
-    setTimeout(() => setToast(''), ms);
+    toastTimer.current = setTimeout(() => setToast(''), ms);
   }, []);
+  const [lobby] = useState(() => createLobbySession(socket));
+  const retryProfile = useLaunch({
+    launch,
+    setPhase, setUser, setUsername, setError, setPendingJoin, pendingInviteRef, setStoryInitialSub,
+  });
 
-  // ── Auth init (runs once on mount) ────────────────────────────────────────
-
-  useEffect(() => {
-    const params    = new URLSearchParams(window.location.search);
-    const authError = params.get('auth_error');
-    // ?play=online skips the Story/Online split and lands on the Online wall
-    // (the back button of HY Blitz, which lives on that wall).
-    // ?join=CODE joins a friend's lobby; ?invite=<id> invites a friend to the
-    // first lobby created. Both land on the Online play page.
-    const joinCode  = (params.get('join') || '').toUpperCase().trim();
-    const inviteId  = params.get('invite');
-    if (joinCode) setPendingJoin(joinCode);
-    if (inviteId) pendingInviteRef.current = { id: inviteId, username: params.get('inviteName') || 'your friend' };
-    const toOnline  = params.get('play') === 'online' || Boolean(joinCode) || Boolean(inviteId);
-    const autoPlay  = params.get('play') === '1' || toOnline;
-    const autoTraining = params.get('training') === '1';
-    // ?story=uw lands on the Medworld chooser inside Story Mode (the
-    // back pill of MW Original).
-    // ?story=fa does the same for First Aid Journey (the back link of its modes).
-    // 'mw' is Medworld; 'uw' (its old name) still works for old links.
-    const toMedworld = params.get('story') === 'mw' || params.get('story') === 'uw';
-    const autoStory = params.get('story') === '1' || toMedworld || params.get('story') === 'fa' || params.get('story') === 'medrx';
-    if (toMedworld) setStoryInitialSub('uw');
-    if (params.get('story') === 'fa') setStoryInitialSub('fa');
-    // ?story=medrx: the MedRx chooser (Qbank / Rapid), the back link of both.
-    if (params.get('story') === 'medrx') setStoryInitialSub('medrx');
-
-    if (authError) {
-      window.history.replaceState({}, '', '/');
-      setError('Google sign-in failed. Please try again.');
-      setPhase('entry');
-      return;
-    }
-
-    const token = getToken();
-
-    if (autoPlay) {
-      // Arrived from /dashboard Play Now button → show the Story/Online split
-      window.history.replaceState({}, '', '/');
-      if (!token) { setPhase('entry'); return; }
-      const cached = getCachedUser();
-      if (cached) {
-        setUser(cached);
-        setUsername(cached.username);
-        connectSocket();
-        setPhase(toOnline ? 'play_page' : 'mode_split');
-      } else {
-        fetchMe().then(me => {
-          if (me) { setUser(me); setUsername(me.username); connectSocket(); setPhase(toOnline ? 'play_page' : 'mode_split'); }
-          else { setPhase('entry'); }
-        });
-      }
-      return;
-    }
-
-    if (autoStory) {
-      // Arrived from the /medworld "Back to Story Mode" pill → land on
-      // the story menu itself. Same shape as the play/training bridges above;
-      // Story Mode is a phase, not a route, so it needs one of these to be
-      // linkable from a real page.
-      window.history.replaceState({}, '', '/');
-      if (!token) { setPhase('entry'); return; }
-      const cached = getCachedUser();
-      if (cached) {
-        setUser(cached);
-        setUsername(cached.username);
-        connectSocket();
-        setPhase('story_menu');
-      } else {
-        fetchMe().then(me => {
-          if (me) { setUser(me); setUsername(me.username); connectSocket(); setPhase('story_menu'); }
-          else { setPhase('entry'); }
-        });
-      }
-      return;
-    }
-
-    if (autoTraining) {
-      // Arrived from /dashboard Training Grounds button → go directly to training grounds
-      window.history.replaceState({}, '', '/');
-      if (!token) { setPhase('entry'); return; }
-      const cached = getCachedUser();
-      if (cached) {
-        setUser(cached);
-        setUsername(cached.username);
-        connectSocket();
-        setPhase('training_grounds');
-      } else {
-        fetchMe().then(me => {
-          if (me) { setUser(me); setUsername(me.username); connectSocket(); setPhase('training_grounds'); }
-          else { setPhase('entry'); }
-        });
-      }
-      return;
-    }
-
-    if (token) {
-      // Logged-in user landing on / → send to /dashboard. A real account
-      // supersedes any guest name left over from before they signed in.
-      clearGuestName();
-      window.location.replace('/dashboard');
-      return;
-    }
-
-    // A guest who refreshes is still that guest. Their name is the whole of
-    // their identity here — there is no account and no token — so restoring
-    // it restores them, straight to where a guest sign-in lands. No welcome
-    // overlay: they are not arriving, they are coming back.
-    const savedGuest = getGuestName();
-    if (savedGuest) {
-      setUsername(savedGuest);
-      connectSocket();
-      setPhase('mode_split');
-      return;
-    }
-
-    setPhase('landing');
-
-    // DEBUG: Fetch and log game settings
-    fetch(`${SERVER_URL}/api/game-settings`)
-      .then(r => r.json())
-      .then(data => {
-        console.log('========================================');
-        console.log('GAME SETTINGS FROM SERVER:');
-        console.log('========================================');
-        console.log(data);
-        console.log('========================================');
-        console.log('Hard Mode Settings:');
-        console.log('  hardModeEnabled:', data.hardModeEnabled);
-        console.log('  hardModeTimer:', data.hardModeTimer);
-        console.log('  hardModeExplanationTime:', data.hardModeExplanationTime);
-        console.log('  hardModeHideExplanations:', data.hardModeHideExplanations);
-        console.log('  hardModeLabel:', data.hardModeLabel);
-        console.log('  hardModeDescription:', data.hardModeDescription);
-        console.log('========================================');
-        console.log('Easy Mode Settings:');
-        console.log('  timerDefault:', data.timerDefault);
-        console.log('  explanationTime:', data.explanationTime);
-        console.log('========================================');
-      })
-      .catch(e => console.error('FAILED TO FETCH SETTINGS:', e));
-  }, []);
+  // The same clean slate is needed before a new game, a rematch and a
+  // return home. Lobby options and persistent progress live independently.
+  function resetMatch() {
+    setRematchOffer(null);
+    setRematchAsking(false);
+    setRematchNote('');
+    setGameResult(null);
+    setRound(0);
+    setMyAnswer(null);
+    setHasAnswered(false);
+    setAnsweredCount(0);
+    setTotalAlive(0);
+    setBuzzPause(null);
+    setBuzzSection(null);
+    setMyLives(3);
+    setMyScore(0);
+    setIsAlive(true);
+    setQuestion(null);
+    setAnswerResult(null);
+    setRoundResults(null);
+    setShowingRoundResult(false);
+    setRaceProgress([]);
+    setTriviaState(null);
+    setTriviaResult(null);
+    setTriviaDiceValue(null);
+    setStreaks({});
+    setSuddenDeath(false);
+    setShowSuddenDeathScreen(false);
+    setMyPowerups([]);
+    setUsedPowerupThisQ(false);
+    setIsFrozen(false);
+    setHiddenOptions([]);
+    setExtraTimeBonus(0);
+    setShowPowerupIntro(false);
+  }
 
   // ── Socket events (register once; connect later when entering game) ───────
 
   useEffect(() => {
-    socket.on('lobby_update', ({ players: ps, hostId, subject: s, gameMode: gm, openToQuickJoin: otqj, duelOptions: dOpts, medjinxOptions: mOpts, scanOptions: sOpts, clOptions: cOpts, ssOptions: ssOpts }) => {
+    const { on, schedule, dispose } = gameEvents(socket);
+    const controller = new AbortController();
+    on('lobby_update', ({ lobbyId: room, players: ps, hostId, subject: s, gameMode: gm, openToQuickJoin: otqj, duelOptions: dOpts, medjinxOptions: mOpts, scanOptions: sOpts, clOptions: cOpts, ssOptions: ssOpts }) => {
+      if (!lobby.accepts(room)) return;
       setMedjinxOptions(mOpts || null);
       setClOptions(cOpts || null);
       setSsOptions(ssOpts || null);
@@ -383,14 +300,14 @@ export default function App() {
         });
       }
     });
-    socket.on('buzz_notice', ({ message } = {}) => { if (message) showToast(message, 6000); });
+    on('buzz_notice', ({ message } = {}) => { if (message) showToast(message, 6000); });
 
-    socket.on('duel_skip_votes', (v) => setDuelSkipVotes(v || null));
-    socket.on('buzz_pause', (d) => setBuzzPause(d ? { ...d, at: Date.now() } : null));
-    socket.on('buzz_section', (d) => setBuzzSection(d || null));
+    on('duel_skip_votes', (v) => setDuelSkipVotes(v || null));
+    on('buzz_pause', (d) => setBuzzPause(d ? { ...d, at: Date.now() } : null));
+    on('buzz_section', (d) => setBuzzSection(d || null));
     // Forfeited while others play on: the server has dropped us, go back to Online.
-    socket.on('buzz_forfeited', () => { buzzRejoinRef.current = null; handleBackToOnline(); });
-    socket.on('buzz_rejoin_key', (k) => { buzzRejoinRef.current = k || null; });
+    on('buzz_forfeited', () => { buzzRejoinRef.current = null; handleBackToOnline(); });
+    on('buzz_rejoin_key', (k) => { buzzRejoinRef.current = k || null; });
     // The server has no seat for us any more (the match ended while we were
     // away): leave, instead of sitting on a card that will never move.
     const onBuzzLost = () => {
@@ -398,36 +315,79 @@ export default function App() {
       showToast('Connection lost — that Buzz Fun match has ended.');
       handleBackToOnline();
     };
-    socket.on('buzz_lost', onBuzzLost);
+    on('ss_seat', ticket => {
+      if (!lobby.accepts(ticket.lobbyId)) return;
+      sprintSeat.current = ticket;
+      rememberSeat(ticket);
+    });
+    function lostSprint() {
+      if (!sprintSeat.current) return;
+      showToast('That Psychosis match ended or the seat expired.', 6000);
+      handleBackToOnline();
+    }
+    on('ss_replaced', lostSprint);
+    on('disconnect', () => {
+      if (sprintSeat.current) setRecovering(true);
+    });
+    let attempt = 0;
+    function resumeSprint() {
+      const ticket = sprintSeat.current;
+      if (!ticket || !socket.connected) return;
+      const request = ++attempt;
+      setRecovering(true);
+      socket.timeout(8000).emit('ss_rejoin', ticket, (err, res) => {
+        if (controller.signal.aborted || ticket !== sprintSeat.current || request !== attempt || !socket.connected) return;
+        if (!res?.ok) {
+          // Deployment and the last checkpoint write can overlap.
+          if (attempt < 5) schedule('resumeSprint', resumeSprint, 1500 * attempt);
+          else lostSprint();
+          return;
+        }
+        attempt = 0;
+        if (!lobby.restore(ticket.lobbyId)) return;
+        setLobbyId(ticket.lobbyId);
+        setUsername(res.username);
+        setGameMode('system_sprint');
+        gameModeRef.current = 'system_sprint';
+        setPhase('game');
+        setRecovering(false);
+        audio.setPsychosisTheme(true);
+        audio.startPsychosisMusic();
+      });
+    }
+    on('connect', resumeSprint);
+    if (socket.connected && sprintSeat.current) schedule('resumeSprint', resumeSprint, 0);
+    on('buzz_lost', onBuzzLost);
     // A reconnect is a new socket. Mid-match, ask for our seat back; the
     // server re-sends whatever is on screen right now.
-    socket.on('connect', () => {
+    on('connect', () => {
       const k = buzzRejoinRef.current;
       if (!k || gameModeRef.current !== 'buzz_fun') return;
       socket.timeout(5000).emit('buzz_rejoin', k, (err, res) => {
-        if (err) return;              // still flaky; the next connect tries again
+        if (err || controller.signal.aborted || buzzRejoinRef.current !== k) return;
         if (!res?.ok) onBuzzLost();
       });
     });
 
     // The rival wants another. Shown over the results card until answered.
-    socket.on('duel_rematch_offer', ({ from } = {}) => {
+    on('duel_rematch_offer', ({ from } = {}) => {
       setRematchNote('');
       setRematchOffer({ from: from || 'Your rival' });
     });
-    socket.on('duel_rematch_declined', () => {
+    on('duel_rematch_declined', () => {
       setRematchAsking(false);
       setRematchNote('They turned down the rematch.');
     });
     // game_reset has already put both of us in the duel lobby; this only
     // clears the prompt that asked for it.
-    socket.on('duel_rematch_accepted', () => {
+    on('duel_rematch_accepted', () => {
       setRematchOffer(null);
       setRematchAsking(false);
       setRematchNote('');
     });
 
-    socket.on('game_start', ({ gameMode: gm, duelOptions: dOpts, duelSource, totalRounds }) => {
+    on('game_start', ({ gameMode: gm, duelOptions: dOpts, duelSource, totalRounds }) => {
+      if (!lobby.active()) return;
       if (dOpts) setDuelOptions(dOpts);
       // The next lobby (a rematch, a new room) gets our list again.
       buzzSeenSentRef.current = null;
@@ -435,30 +395,12 @@ export default function App() {
       // What the pool actually was, which is not always what was asked for.
       setDuelRun({ source: duelSource ?? null, totalRounds: totalRounds ?? null });
       setDuelSkipVotes(null);
-      setGameMode(gm || 'battle_royale');
+      gameModeRef.current = gm || 'battle_royale';
+      setGameMode(gameModeRef.current);
       medathonIntroRef.current = gm === 'medathon';
       setMedathonIntro(gm === 'medathon');
       setPhase('game');
-      setMyLives(3);
-      setMyScore(0);
-      setIsAlive(true);
-      setQuestion(null);
-      setAnswerResult(null);
-      setRoundResults(null);
-      setShowingRoundResult(false);
-      setRaceProgress([]);
-      setTriviaState(null);
-      setTriviaResult(null);
-      setTriviaDiceValue(null);
-      setStreaks({});
-      setSuddenDeath(false);
-      setShowSuddenDeathScreen(false);
-      setMyPowerups([]);
-      setUsedPowerupThisQ(false);
-      setIsFrozen(false);
-      setHiddenOptions([]);
-      setExtraTimeBonus(0);
-      setShowPowerupIntro(false);
+      resetMatch();
       // A Medathon has its own theme, and it waits for the opening to
       // finish (see endMedathonIntro). Anything else the lobby had going
       // stops here either way.
@@ -471,13 +413,13 @@ export default function App() {
       else { audio.setPsychosisTheme(false); audio.startGameMusic(); }
     });
 
-    socket.on('powerup_assigned', ({ powerups }) => {
+    on('powerup_assigned', ({ powerups }) => {
       setMyPowerups(powerups || []);
       setShowPowerupIntro(true);
-      setTimeout(() => setShowPowerupIntro(false), 3000);
+      schedule('intro', () => setShowPowerupIntro(false), 3000);
     });
 
-    socket.on('powerup_result', (data) => {
+    on('powerup_result', (data) => {
       setUsedPowerupThisQ(true);
       setMyPowerups(prev => {
         const copy = [...prev];
@@ -492,23 +434,23 @@ export default function App() {
       if (data.type === 'freeze')    showToast(`❄️ ${data.targetUsername} frozen for 5 seconds!`);
     });
 
-    socket.on('frozen', ({ duration }) => {
+    on('frozen', ({ duration }) => {
       setIsFrozen(true);
       showToast('❄️ You have been frozen! You cannot answer for 5 seconds.');
-      setTimeout(() => setIsFrozen(false), duration);
+      schedule('freeze', () => setIsFrozen(false), duration);
     });
 
-    socket.on('unfrozen', () => setIsFrozen(false));
+    on('unfrozen', () => setIsFrozen(false));
 
-    socket.on('sudden_death', () => {
+    on('sudden_death', () => {
       setSuddenDeath(true);
       setShowSuddenDeathScreen(true);
       setShowingRoundResult(false);
       audio.playWrong(); // reuse for dramatic effect
-      setTimeout(() => setShowSuddenDeathScreen(false), 3000);
+      schedule('suddenDeath', () => setShowSuddenDeathScreen(false), 3000);
     });
 
-    socket.on('race_progress', ({ progress }) => {
+    on('race_progress', ({ progress }) => {
       setRaceProgress(progress || []);
       if (progress) {
         const s = {};
@@ -517,7 +459,7 @@ export default function App() {
       }
     });
 
-    socket.on('medathon_setup', (data) => {
+    on('medathon_setup', (data) => {
       // Stamped on arrival. The server says how long it is holding question
       // one for; when that is, by THIS machine's clock, is arrival plus the
       // hold — which needs no clock to agree with any other.
@@ -525,11 +467,11 @@ export default function App() {
       setMedathonProgress([]);
     });
 
-    socket.on('medathon_progress', ({ players: rows }) => {
+    on('medathon_progress', ({ players: rows }) => {
       setMedathonProgress(rows || []);
     });
 
-    socket.on('trivia_turn', (data) => {
+    on('trivia_turn', (data) => {
       setTriviaState(data);
       setTriviaResult(null);
       setHasAnswered(false);
@@ -537,7 +479,7 @@ export default function App() {
       setTriviaDiceValue(null);
     });
 
-    socket.on('trivia_rolled', (data) => {
+    on('trivia_rolled', (data) => {
       setTriviaDiceValue(data.dice);
       setTriviaState(prev => prev ? {
         ...prev,
@@ -548,7 +490,7 @@ export default function App() {
       } : prev);
     });
 
-    socket.on('trivia_question', (data) => {
+    on('trivia_question', (data) => {
       setTriviaState(prev => prev ? {
         ...prev,
         question:   data.question,
@@ -558,7 +500,7 @@ export default function App() {
       } : prev);
     });
 
-    socket.on('trivia_answer_result', (data) => {
+    on('trivia_answer_result', (data) => {
       setTriviaResult(data);
       if (data.streaks) setStreaks(data.streaks);
       if (data.onFire && data.playerId === socket.id) showToast('🔥 You\'re on fire!');
@@ -569,7 +511,7 @@ export default function App() {
       else audio.playWrong();
     });
 
-    socket.on('new_question', (data) => {
+    on('new_question', (data) => {
       // Whatever became of the animation — a throttled background tab, a slow
       // frame — a question arriving ends it. Nobody watches a cutscene while
       // their own clock is running.
@@ -596,12 +538,12 @@ export default function App() {
       setExtraTimeBonus(0);
     });
 
-    socket.on('answer_count', ({ answered, total }) => {
+    on('answer_count', ({ answered, total }) => {
       setAnsweredCount(answered);
       setTotalAlive(total);
     });
 
-    socket.on('answer_result', (result) => {
+    on('answer_result', (result) => {
       setAnswerResult(result);
       setMyLives(result.lives);
       setMyScore(result.score);
@@ -623,7 +565,7 @@ export default function App() {
       }
     });
 
-    socket.on('round_results', (data) => {
+    on('round_results', (data) => {
       setRoundResults(data);
       setPlayers(data.players);
       setShowingRoundResult(true);
@@ -634,7 +576,8 @@ export default function App() {
       }
     });
 
-    socket.on('game_over', (result) => {
+    on('game_over', (result) => {
+      clearSprint();
       buzzRejoinRef.current = null;
       setGameResult(result);
       setPhase('game_over');
@@ -644,10 +587,12 @@ export default function App() {
       else audio.playEliminated();
 
       // Refresh user stats silently after XP is awarded
-      if (getToken()) {
-        setTimeout(() => {
-          fetchMe().then(me => {
-            if (!me) return;
+      const token = getToken();
+      if (token) {
+        schedule('xp', () => {
+          if (getToken() !== token) return;
+          fetchMe({ signal: controller.signal }).then(me => {
+            if (!me || controller.signal.aborted) return;
             const before = levelRef.current;
             setUser(me);
             // Only celebrate a genuine increase — a null `before` means we
@@ -660,73 +605,74 @@ export default function App() {
       }
     });
 
-    socket.on('game_reset', () => {
+    on('game_reset', () => {
+      clearSprint();
       // A duel goes back to the ARENA lobby — the overlay on PlayPage with
       // the duel's own settings — not to the generic Battle Lobby screen,
       // which knows nothing about pools, chapters or systems and was simply
       // the wrong room to land a rematch in.
       // MedJinx goes there too: its settings live in that overlay as well.
       setPhase(['pvp_duel', 'medjinx', 'scan_master', 'clue_ladder', 'system_sprint'].includes(gameModeRef.current) ? 'play_page' : 'lobby');
-      setRematchOffer(null);
-      setRematchAsking(false);
-      setRematchNote('');
-      setGameResult(null);
-      setQuestion(null);
-      setAnswerResult(null);
-      setRoundResults(null);
-      setShowingRoundResult(false);
-      setTriviaState(null);
-      setTriviaResult(null);
-      setTriviaDiceValue(null);
-      setStreaks({});
-      setSuddenDeath(false);
-      setShowSuddenDeathScreen(false);
-      setMyPowerups([]);
-      setUsedPowerupThisQ(false);
-      setIsFrozen(false);
-      setHiddenOptions([]);
-      setExtraTimeBonus(0);
-      setShowPowerupIntro(false);
+      resetMatch();
       audio.stopGameMusic();
       audio.startBgMusic();
     });
 
-    socket.on('player_left', ({ username: uname }) => {
+    on('player_left', ({ username: uname }) => {
       showToast(`${uname} left the battle`);
     });
 
-    socket.on('error', ({ message }) => {
+    on('error', ({ message }) => {
       setError(message);
     });
 
     return () => {
-      ['lobby_update', 'game_start', 'new_question', 'answer_count',
-       'medathon_setup', 'medathon_progress', 'medathon_finished',
-       'answer_result', 'round_results', 'game_over', 'game_reset',
-       'player_left', 'error', 'sudden_death',
-       'race_progress', 'trivia_turn', 'trivia_rolled', 'trivia_question', 'trivia_answer_result',
-       'powerup_assigned', 'powerup_result', 'frozen', 'unfrozen',
-       'duel_skip_votes', 'buzz_pause', 'buzz_section', 'buzz_notice', 'buzz_forfeited', 'buzz_rejoin_key', 'buzz_lost', 'connect', 'duel_rematch_offer', 'duel_rematch_declined',
-       'duel_rematch_accepted'].forEach(e => socket.off(e));
-      socket.disconnect();
+      controller.abort();
+      dispose();
+      clearTimeout(toastTimer.current);
+      lobby.leave();
+      // The signed-in invite listener lives above this route.
+      if (!getToken()) socket.disconnect();
       audio.stopBgMusic();
     };
-  }, [showToast]);
+  }, [lobby, showToast]);
 
-  // ── Connect socket with JWT when entering game flow ───────────────────────
+  // GameInviteToasts announces presence on every connection. Account
+  // for the first connection completing before the profile was available.
+  useEffect(() => {
+    if (user?.id && socket.connected) socket.emit('user_online', user.id);
+  }, [user?.id]);
 
-  function connectSocket() {
-    socket.auth = { token: getToken() };
-    if (!socket.connected) socket.connect();
+  function leaveLobby() {
+    clearSprint();
+    lobby.leave();
+    buzzRejoinRef.current = null;
+    setLobbyId('');
+    setPlayers([]);
+    setIsHost(false);
+    setError('');
   }
 
-  // ── Emit user_online event when user is logged in ──────────────────────
-
-  useEffect(() => {
-    if (user?.id && socket.connected) {
-      socket.emit('user_online', user.id);
-    }
-  }, [user, socket.connected]);
+  function enterLobby(event, options, { phase: destination, report = setError, onCreating, onError } = {}) {
+    setError('');
+    connectSocket();
+    lobby.enter(event, {
+      username, clanTag: user?.clan?.tag ?? null, isGuest: !user, ...options,
+    }, res => {
+      setLobbyId(res.lobbyId);
+      setIsHost(event === 'create_lobby' || !!res.created);
+      if (event === 'quick_join') {
+        if (res.created) onCreating?.();
+        setSubject(res.subject || 'all');
+        setOpenToQuickJoin(true);
+      }
+      if (destination) setPhase(destination);
+      audio.startBgMusic();
+    }, message => {
+      report(message);
+      onError?.();
+    });
+  }
 
   // ── Friend invites: join a friend's lobby / invite after creating ───────
 
@@ -741,33 +687,22 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!pendingJoin || !username || phase === 'loading' || phase === 'landing' || phase === 'entry') return;
-    if (['game', 'solo_game', 'tower', 'journey'].includes(phase)) {
+    if (!pendingJoin || !username || phase === 'loading' || phase === 'entry') return;
+    if (['game', 'solo_game', 'scan_solo', 'tower', 'journey'].includes(phase)) {
       showToast('Finish what you are playing first, then join from the Friends page.');
       setPendingJoin(null);
       return;
     }
     const code = pendingJoin;
     setPendingJoin(null);
-    if (lobbyId) {
-      if (lobbyId === code) { setPhase(p => (p === 'lobby' ? p : 'play_page')); return; }
-      socket.emit('leave_lobby');
-      setLobbyId(''); setPlayers([]); setIsHost(false);
+    if (lobbyId === code) {
+      setPhase(p => p === 'lobby' ? p : 'play_page');
+      return;
     }
-    setError('');
+    leaveLobby();
     setPlayInitialMode(null);
     setPhase('play_page');
-    connectSocket();
-    const go = () => {
-      socket.timeout(5000).emit('join_lobby', { username, lobbyId: code, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
-        if (err)     { showToast('No response from server. Please try again.'); return; }
-        if (!res.ok) { showToast(res.error ?? 'Could not join that lobby.'); return; }
-        setLobbyId(res.lobbyId);
-        setIsHost(false);
-        audio.startBgMusic();
-      });
-    };
-    if (socket.connected) go(); else socket.once('connect', go);
+    enterLobby('join_lobby', { lobbyId: code }, { report: showToast });
   }, [pendingJoin, username, phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -789,16 +724,8 @@ export default function App() {
     redirectToGoogle();
   }
 
-  // Landing "Enter" (logged-out) → show the styled sign-in card (UsernameEntry)
-  // so the visitor can pick Google or Guest, instead of jumping straight to
-  // Google OAuth. Reuses the existing 'entry' phase (same card the auth_error /
-  // logout / logged-out ?play deep-links already land on).
-  function handleShowSignIn() {
-    setError('');
-    setPhase('entry');
-  }
-
   function handleLogout() {
+    leaveLobby();
     clearToken();
     // Logging out means logging out of both kinds of session, or the next
     // load would quietly sign them back in as the guest they used to be.
@@ -858,91 +785,29 @@ export default function App() {
     }
   }
 
-  function handlePlayPageModeSelect(modeOrOptions, legacyOptions = {}) {
-    // Handle both old (mode, options) and new ({mode, action, ...}) signatures
-    let mode, action, lobbyCode, squadSize, fillTeam, exam, step;
-    if (typeof modeOrOptions === 'string') {
-      // Legacy signature: handlePlayPageModeSelect('mode_id', {options})
-      mode = modeOrOptions;
-      action = 'find';
-    } else {
-      // New signature: handlePlayPageModeSelect({mode, action, lobbyCode, ...})
-      mode = modeOrOptions.mode;
-      action = modeOrOptions.action || 'find';
-      lobbyCode = modeOrOptions.lobbyCode;
-      squadSize = modeOrOptions.squadSize;
-      fillTeam = modeOrOptions.fillTeam;
-      exam = modeOrOptions.exam;
-      step = modeOrOptions.step;
-    }
-
-    console.log('handlePlayPageModeSelect received:', { mode, action, modeOrOptions });
-
-    // Scan Master solo: no lobby, no socket — straight into a run.
-    if (mode === 'scan_master' && action === 'solo') {
-      setGameMode('scan_master');
-      setScanSolo(modeOrOptions?.scanOptions || { systems: [], count: 10 });
-      setPhase('scan_solo');
-      return;
-    }
-
+  function handlePlayPageModeSelect(selection) {
+    const { mode, action = 'find', lobbyCode, scanOptions } =
+      typeof selection === 'string' ? { mode: selection } : selection;
     setGameMode(mode);
-    // Launching anything from the play page clears the Story→AnKing initial mode,
-    // so returning from a game lands on the normal play page, not AnKing
     setPlayInitialMode(null);
 
-    // For solo modes, go directly
-    if (mode === 'tower') {
+    if (mode === 'scan_master' && action === 'solo') {
+      setScanSolo(scanOptions || { systems: [], count: 10 });
+      setPhase('scan_solo');
+    } else if (mode === 'tower') {
       setPhase('tower');
     } else if (mode === 'training_grounds') {
-      // Entered from the Play Page, so Back belongs there.
       setTgReturnPhase('play_page');
       setPhase('training_grounds');
-    } else {
-      // For multiplayer modes, handle based on action
-      if (action === 'create') {
-        // CREATE LOBBY - skip all intermediate screens, create directly
-        setError('');
-        const lobbySubject = mode === 'scan_master' ? 'scan_master' : 'all';
-        const lobbyDifficulty = 'easy'; // Default to easy, can be changed in lobby
-        setSubject(lobbySubject);
-        setDifficulty(lobbyDifficulty);
-
-        socket.timeout(5000).emit('create_lobby', {
-          username,
-          subject: lobbySubject,
-          gameMode: mode,
-          difficulty: lobbyDifficulty,
-          clanTag: user?.clan?.tag ?? null,
-          isGuest: !user
-        }, (err, res) => {
-          if (err) { setError('No response from server. Please try again.'); return; }
-          if (!res.ok) { setError(res.error ?? 'Failed to create lobby.'); return; }
-          setLobbyId(res.lobbyId);
-          setIsHost(true);
-          // Stay on play_page, lobby will show as overlay
-          audio.startBgMusic();
-        });
-      } else if (action === 'join') {
-        // JOIN LOBBY - skip intermediate screen, join directly with code
-        setError('');
-        socket.timeout(5000).emit('join_lobby', {
-          username,
-          lobbyId: lobbyCode,
-          clanTag: user?.clan?.tag ?? null,
-          isGuest: !user
-        }, (err, res) => {
-          if (err) { setError('No response from server. Please try again.'); return; }
-          if (!res.ok) { setError(res.error ?? 'Failed to join lobby.'); return; }
-          setLobbyId(res.lobbyId);
-          setIsHost(false);
-          // Stay on play_page, lobby will show as overlay
-          audio.startBgMusic();
-        });
-      } else if (action === 'find') {
-        // FIND MATCH - use quick join (matchmaking)
-        handleQuickJoin({ mode });
-      }
+    } else if (action === 'create') {
+      const pool = mode === 'scan_master' ? 'scan_master' : 'all';
+      setSubject(pool);
+      setDifficulty('easy');
+      enterLobby('create_lobby', { subject: pool, gameMode: mode, difficulty: 'easy' });
+    } else if (action === 'join') {
+      enterLobby('join_lobby', { lobbyId: lobbyCode });
+    } else if (action === 'find') {
+      enterLobby('quick_join', { gameMode: mode, difficulty });
     }
   }
 
@@ -1031,16 +896,7 @@ export default function App() {
 
   function handleLobbyDifficultySelect(diff) {
     setDifficulty(diff);
-    // Create lobby with chosen subject and difficulty
-    setError('');
-    socket.timeout(5000).emit('create_lobby', { username, subject, gameMode, difficulty: diff, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
-      if (err)      { setError('No response from server. Please try again.'); return; }
-      if (!res.ok)  { setError(res.error ?? 'Failed to create lobby.'); return; }
-      setLobbyId(res.lobbyId);
-      setIsHost(true);
-      setPhase('lobby');
-      audio.startBgMusic();
-    });
+    enterLobby('create_lobby', { subject, gameMode, difficulty: diff }, { phase: 'lobby' });
   }
 
   function handleShowJoinInput() {
@@ -1049,15 +905,7 @@ export default function App() {
   }
 
   function handleJoinLobby(code) {
-    setError('');
-    socket.timeout(5000).emit('join_lobby', { username, lobbyId: code, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
-      if (err)      { setError('No response from server. Please try again.'); return; }
-      if (!res.ok)  { setError(res.error ?? 'Failed to join lobby.'); return; }
-      setLobbyId(res.lobbyId);
-      setIsHost(false);
-      setPhase('lobby');
-      audio.startBgMusic();
-    });
+    enterLobby('join_lobby', { lobbyId: code }, { phase: 'lobby' });
   }
 
   function handleStartGame()   { socket.emit('start_game'); }
@@ -1065,40 +913,8 @@ export default function App() {
   function handleRemoveBot(botId)    { socket.emit('remove_bot', { botId }); }
   function handleToggleQuickJoin(open) { socket.emit('toggle_quick_join', { open }); }
 
-  // `mode` is passed when the caller has only just picked it: setGameMode has
-  // not landed yet, so the state would still hold the previous mode.
-  function handleQuickJoin({ onCreating, onError, mode = null } = {}) {
-    setError('');
-    socket.timeout(8000).emit('quick_join', { username, gameMode: mode || gameMode, difficulty, clanTag: user?.clan?.tag ?? null, isGuest: !user }, (err, res) => {
-      if (err) {
-        setError('Quick join timed out. Please try again.');
-        if (onError) onError();
-        return;
-      }
-      if (!res.ok) {
-        setError(res.error ?? 'Quick join failed.');
-        if (onError) onError();
-        return;
-      }
-      if (res.created) {
-        if (onCreating) onCreating();
-        setTimeout(() => {
-          setLobbyId(res.lobbyId);
-          setSubject(res.subject || 'all');
-          setIsHost(true);
-          setOpenToQuickJoin(true);
-          // Stay on play_page, lobby will show as overlay
-          audio.startBgMusic();
-        }, 1200);
-      } else {
-        setLobbyId(res.lobbyId);
-        setSubject(res.subject || 'all');
-        setIsHost(false);
-        setOpenToQuickJoin(true);
-        // Stay on play_page, lobby will show as overlay
-        audio.startBgMusic();
-      }
-    });
+  function handleQuickJoin({ onCreating, onError } = {}) {
+    enterLobby('quick_join', { gameMode, difficulty }, { phase: 'lobby', onCreating, onError });
   }
 
   function handleTriviaRoll() {
@@ -1156,17 +972,14 @@ export default function App() {
   function handleBackToOnline() {
     audio.stopGameMusic();
     audio.stopMedathonMusic();
-    socket.emit('leave_lobby');
-    setLobbyId('');
-    setPlayers([]);
-    setIsHost(false);
-    setError('');
+    leaveLobby();
     setGameResult(null);
     setPlayInitialMode(null);
     setPhase('play_page');
   }
 
   function handleReturnHome() {
+    leaveLobby();
     audio.setPsychosisTheme(false);
     audio.stopBgMusic();
     audio.stopGameMusic();
@@ -1180,25 +993,9 @@ export default function App() {
 
     setPhase('entry');
     setUsername('');
-    setLobbyId('');
     setSubject('all');
     setDifficulty('easy');
-    setIsHost(false);
-    setPlayers([]);
-    setError('');
-    setQuestion(null);
-    setRound(0);
-    setMyAnswer(null);
-    setHasAnswered(false);
-    setAnsweredCount(0);
-    setTotalAlive(0);
-    setMyLives(3);
-    setMyScore(0);
-    setIsAlive(true);
-    setAnswerResult(null);
-    setRoundResults(null);
-    setShowingRoundResult(false);
-    setGameResult(null);
+    resetMatch();
     setToast('');
   }
 
@@ -1234,6 +1031,11 @@ export default function App() {
       </div>
     }>
       <div style={{ minHeight: '100vh', overflow: 'auto' }}>
+        {recovering && (
+          <div role="status" className="notification" style={{ zIndex: 2147483001 }}>
+            Reconnecting to Psychosis… <button onClick={handleReturnHome}>Leave match</button>
+          </div>
+        )}
         {toast && <div className="notification">{toast}</div>}
 
       {showMuteBtn && (
@@ -1242,9 +1044,7 @@ export default function App() {
         </button>
       )}
 
-      {phase === 'landing' && (
-        <RouteErrorBoundary name="LandingPage"><LandingPage onSignIn={handleShowSignIn} /></RouteErrorBoundary>
-      )}
+      {phase === 'profile_failed' && <ProfileRetry onRetry={retryProfile} />}
 
       {phase === 'loading' && (
         <div className="screen entry-screen">
@@ -1364,13 +1164,7 @@ export default function App() {
           onAddBot={handleAddBot}
           onRemoveBot={handleRemoveBot}
           onToggleQuickJoin={handleToggleQuickJoin}
-          onLeaveLobby={() => {
-            socket.emit('leave_lobby');
-            setLobbyId('');
-            setPlayers([]);
-            setIsHost(false);
-            setError('');
-          }}
+          onLeaveLobby={leaveLobby}
         />
         </RouteErrorBoundary>
       )}
@@ -1382,7 +1176,7 @@ export default function App() {
           onJoinLobby={handleShowJoinInput}
           onSoloMode={handleShowSoloMode}
           onQuickJoin={handleQuickJoin}
-          onBack={() => setPhase('play_page')}
+          onBack={() => { leaveLobby(); setPhase('play_page'); }}
         />
       )}
 
@@ -1390,7 +1184,7 @@ export default function App() {
         <SubjectSelect
           username={username}
           onSelect={handleLobbySubjectSelect}
-          onBack={() => { setError(''); setPhase('lobby_select'); }}
+          onBack={() => { leaveLobby(); setPhase('lobby_select'); }}
         />
       )}
 
@@ -1398,7 +1192,7 @@ export default function App() {
         <DifficultySelect
           username={username}
           onSelectDifficulty={handleLobbyDifficultySelect}
-          onBack={() => setPhase(gameMode === 'scan_master' ? 'lobby_select' : 'subject_select')}
+          onBack={() => { leaveLobby(); setPhase(gameMode === 'scan_master' ? 'lobby_select' : 'subject_select'); }}
         />
       )}
 
@@ -1406,7 +1200,7 @@ export default function App() {
         <JoinLobbyInput
           username={username}
           onJoin={handleJoinLobby}
-          onBack={() => { setError(''); setPhase('lobby_select'); }}
+          onBack={() => { leaveLobby(); setPhase('lobby_select'); }}
           error={error}
         />
       )}
@@ -1752,7 +1546,7 @@ export default function App() {
         <SubjectSelect
           username={username}
           onSelect={handleSoloSubjectSelect}
-          onBack={() => { setError(''); setPhase('lobby_select'); }}
+          onBack={() => { leaveLobby(); setPhase('lobby_select'); }}
         />
       )}
 

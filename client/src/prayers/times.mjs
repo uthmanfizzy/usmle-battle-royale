@@ -1,0 +1,63 @@
+import { CalculationMethod, Coordinates, HighLatitudeRule, PrayerTimes } from 'adhan';
+
+export const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
+export function validPlace(place) {
+  if (!place || !place.name || !place.timezone || !Number.isFinite(place.latitude) ||
+      !Number.isFinite(place.longitude) || Math.abs(place.latitude) > 90 || Math.abs(place.longitude) > 180) return false;
+  try { new Intl.DateTimeFormat('en', { timeZone: place.timezone }); return true; }
+  catch { return false; }
+}
+
+export function localDay(timezone, now) {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+export function clock(timezone, time) {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: timezone, hour: '2-digit', minute: '2-digit' }).format(time);
+}
+
+// Adhan reads calendar fields in the device zone and returns UTC instants.
+// Supply the selected city's date, even if it is already tomorrow there.
+export function schedule(place, day, offset = 0) {
+  const [y, m, d] = day.split('-').map(Number);
+  const date = new Date(y, m - 1, d + offset, 12);
+  const params = CalculationMethod.MuslimWorldLeague();
+  params.highLatitudeRule = HighLatitudeRule.TwilightAngle;
+  // In polar conditions move equatorward until both sunrise/sunset and
+  // a valid afternoon shadow exist. Keep the original date and longitude.
+  for (let lat = place.latitude; ; lat -= Math.sign(lat) * 0.5) {
+    const times = new PrayerTimes(new Coordinates(lat, place.longitude), date, params);
+    const events = prayers.map(name => ({ name, time: times[name.toLowerCase()].getTime() }));
+    if (events.every((e, i) => Number.isFinite(e.time) && (!i || e.time > events[i - 1].time))) return events;
+    if (Math.abs(lat) <= 60) return events.filter(e => Number.isFinite(e.time));
+  }
+}
+
+// Include yesterday's Isha if it falls after midnight. Wake-ups more than
+// five minutes late skip the expired alert instead of replaying a backlog.
+export function reminderWindow(place, now) {
+  const day = localDay(place.timezone, now);
+  const events = [-1, 0, 1].flatMap(n => schedule(place, day, n))
+    .filter(e => Number.isFinite(e.time)).sort((a, b) => a.time - b.time);
+  return {
+    due: events.find(e => e.time <= now && now - e.time < 300000),
+    next: events.find(e => e.time > now),
+  };
+}
+
+// A local calendar import is optional for reminders when the app is closed.
+export function calendar(place, now) {
+  const day = localDay(place.timezone, now);
+  const stamp = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medvale//Prayer reminders//EN'];
+  for (let n = 0; n < 30; n++) {
+    for (const { name, time } of schedule(place, day, n)) {
+      if (!Number.isFinite(time) || time < now) continue;
+      lines.push('BEGIN:VEVENT', 'UID:' + name + '-' + time + '@medvale', 'DTSTAMP:' + stamp(now),
+        'DTSTART:' + stamp(time), 'DURATION:PT5M', 'SUMMARY:' + name + ' prayer', 'TRANSP:TRANSPARENT',
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0S', 'DESCRIPTION:Time for ' + name, 'END:VALARM', 'END:VEVENT');
+    }
+  }
+  return [...lines, 'END:VCALENDAR', ''].join('\r\n');
+}

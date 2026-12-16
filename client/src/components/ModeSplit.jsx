@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, useEffect, useTransition } from 'react';
+import { preloadOnlineSettings } from '../useOnlineSettings';
 import { cachedImageMap, rememberImageMap } from '../utils/cachedImages';
 import { authFetch, getCachedUser, setCachedUser } from '../auth';
 import './ModeSplit.css';
@@ -12,7 +12,13 @@ import { useAdminAccess } from './useAdminAccess';
 // Online, Training Grounds), each with a medallion, coloured title, call-to-
 // action and a light that travels round its border. Card art is uploaded in
 // admin → Pages → Home Page (path_*_art); each card has a painted fallback.
-// Online stays locked while it is under development.
+let warming;
+function warmArena() {
+  if (warming) return;
+  warming = import('./PlayPage').catch(() => { warming = null; });
+  cachedImageMap('play');
+}
+
 function useModeArt() {
   const [art, setArt] = useState(() => cachedImageMap('home'));
   useEffect(() => {
@@ -30,13 +36,13 @@ function useModeArt() {
   return art;
 }
 
-function PathCard({ variant, icon, title, sub, art, onClick, locked, cta }) {
+function PathCard({ variant, icon, title, sub, art, onClick, onIntent, locked, cta }) {
   const Tag = locked ? 'div' : 'button';
   return (
     <Tag
       {...(locked
         ? { 'aria-disabled': 'true', title: `${title} is under development` }
-        : { type: 'button', onClick })}
+        : { type: 'button', onClick, onPointerEnter: onIntent, onFocus: onIntent, onPointerDown: onIntent })}
       className={`cyp-card cyp-card--${variant}${locked ? ' is-locked' : ''}${art ? ' has-art' : ''}`}
     >
       {art && <img className="cyp-art" src={art} alt="" />}
@@ -63,61 +69,17 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
   const art = useModeArt();
   const isAdmin = useAdminAccess();
 
-  // Pressing Online plays a short "pulled into the arena" transition before
-  // the page changes: the wall zooms into the Online card, streaks converge
-  // on it, the screen shakes and goes dark. The arena page picks up from the
-  // dark (sessionStorage 'arenaWarp', read once by PlayPage) and lands.
-  const [warp, setWarp] = useState(null); // null | { x, y, ox, oy }
-  useEffect(() => {
-    if (!warp) return undefined;
-    const t = setTimeout(onOnline, 1750);
-    return () => clearTimeout(t);
-  }, [warp, onOnline]);
-  function goOnline(e) {
-    if (warp) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const card = e?.currentTarget;
-    if (reduce || !card) { onOnline(); return; }
-    // Warm the arena's chunk while the animation runs, so no loading
-    // fallback flashes between the two screens.
-    import('./PlayPage').catch(() => {});
-    try { sessionStorage.setItem('arenaWarp', '1'); } catch { /* private mode */ }
-    const r = card.getBoundingClientRect();
-    const lr = card.parentElement.getBoundingClientRect();
-    setWarp({
-      x: r.left + r.width / 2,
-      y: r.top + r.height / 2,
-      ox: r.left + r.width / 2 - lr.left,
-      oy: r.top + r.height / 2 - lr.top,
-    });
+  // Keep the picker visible on a cold connection. A warm chunk can
+  // commit immediately, without waiting for an animation or a timer.
+  const [entering, startTransition] = useTransition();
+  function goOnline() {
+    if (entering) return;
+    preloadOnlineSettings();
+    startTransition(onOnline);
   }
 
   return (
-    <div
-      className={`ms-screen ms-story cyp-screen${warp ? ' is-warping' : ''}`}
-      style={warp ? {
-        '--wox': `${warp.ox}px`, '--woy': `${warp.oy}px`,
-      } : undefined}
-    >
-      {warp && createPortal(
-        <div
-          className="cyp-warp"
-          role="status"
-          style={{ '--wx': `${warp.x}px`, '--wy': `${warp.y}px` }}
-        >
-          <span className="cyp-warp-vortex" />
-          <span className="cyp-warp-lines" />
-          <span className="cyp-warp-lines cyp-warp-lines--b" />
-          <span className="cyp-warp-vignette" />
-          <span className="cyp-warp-text">
-            <i aria-hidden="true">⚔</i>
-            <b>Entering the Arena</b>
-            <small>Steel yourself</small>
-          </span>
-          <span className="cyp-warp-flash" />
-        </div>,
-        document.body,
-      )}
+    <div className="ms-screen ms-story cyp-screen" aria-busy={entering}>
       <button className="ms-back-btn" onClick={onBack}>← Back</button>
 
       <header className="cyp-head">
@@ -144,7 +106,8 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
           icon="⚔️"
           title="Online"
           sub="Battle other doctors live"
-          cta="Enter the arena"
+          cta={entering ? 'Entering…' : 'Enter the arena'}
+          onIntent={warmArena}
           art={art.path_online_art}
           onClick={goOnline}
         />
@@ -646,9 +609,9 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             <span className="ms-journey-art-icon">📋</span>
           </div>
           <div className="ms-journey-body">
-            <span className="ms-journey-name">NBME</span>
+            <span className="ms-journey-name">NBME/CMS</span>
             <span className="ms-journey-sub">
-              Step 2 CK self-assessments. Learn every question with explanations, or sit a block under real exam timing. NBME 8 is open.
+              Step 2 CK self-assessments and clinical subject forms. Learn with explanations or take a timed block.
             </span>
           </div>
         </button>

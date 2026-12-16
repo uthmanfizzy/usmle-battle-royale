@@ -33,6 +33,13 @@
   background: rgba(22, 90, 50, 0.55); border-color: rgba(74, 222, 128, 0.4);
 }
 
+.fc-invite-join {
+  display: block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: #052e16;
+  background: #4ade80; border: none;
+}
+.fc-invite-join:hover { background: #86efac; }
+
 .fc-error { font-size: 15px; color: #fca5a5; }
 
 .fc-quick { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -57,3 +64,69 @@
   .fp-modal-overlay:has(.fc) { padding-top: 14px; }
   .fp-modal.fc { height: calc(100dvh - 28px); max-height: none; }
 }
+
+/* In the menu circle's panel: compact, Celestial palette, no overlay. */
+.fp-modal.fc.fc-inline {
+  max-width: none; height: min(440px, 62vh); max-height: none; padding: 12px; gap: 8px;
+  border-radius: 14px; border-color: rgba(160, 110, 255, 0.45);
+  background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
+  color: #ece4ff; font-family: 'Inter', system-ui, sans-serif;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+.fc-inline .fc-head { justify-content: flex-start; gap: 8px; }
+.fc-inline .fc-av { width: 34px; height: 34px; font-size: 14px; border-color: #b565ff; }
+.fc-inline .fc-who-text h2 { font-size: 16px !important; font-family: 'Inter', system-ui, sans-serif; }
+.fc-inline .fc-live { font-size: 12px; }
+.fc-inline .fc-bubble { font-size: 14px; }
+.fc-inline .fc-time, .fc-inline .fp-empty { font-size: 12px; }
+.fc-inline .fc-list { min-height: 48px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #675599 transparent; }
+.fc-inline .fc-msg { flex: none; }
+.fc-inline .fc-bubble { box-sizing: border-box; }
+.fc-inline .fc-error { overflow-wrap: anywhere; font-size: 13px; }
+.fc-inline .fc-replies {
+  align-self: flex-start; cursor: pointer; padding: 4px 9px; border-radius: 12px;
+  border: 1px solid var(--fp-line); background: rgba(140, 100, 255, .16); font-size: 13px;
+}
+.fc-inline .fc-replies::after { content: ' ▾'; }
+.fc-inline .fc-replies[aria-expanded="true"]::after { content: ' ▴'; }
+.fc-inline .fc-quick { flex-direction: column; flex-wrap: nowrap; overflow-y: auto; max-height: 36%; scrollbar-width: thin; }
+.fc-inline .fc-chip { font-size: 13px !important; padding: 6px; white-space: normal; overflow-wrap: anywhere; }
+.fc-inline .fc-compose, .fc-inline .fc-head, .fc-inline .fc-replies { flex: none; }
+.fc-inline .fc-compose textarea {
+  min-width: 0; min-height: 42px; max-height: 102px; padding: 10px;
+  font-family: inherit; font-size: 16px; line-height: 20px; overflow-y: auto;
+}
+.fc-inline .fp-act { flex: none; height: 42px; padding: 0 12px; font-size: 14px; }
+.fc-back { border: 0; background: rgba(140, 100, 255, 0.18); border-radius: 8px; width: 30px; height: 30px; font-size: 20px !important; line-height: 1; cursor: pointer; flex: none; }
+.fc-back:hover { background: rgba(140, 100, 255, 0.35); }
+
+/* Keep reaction controls reachable on touch screens as well as desktop. */
+.fc-message-row { display: flex; align-items: center; gap: 4px; width: 100%; }
+.fc-msg.is-mine .fc-message-row { flex-direction: row-reverse; }
+.fc-message-row .fc-bubble { box-sizing: border-box; min-width: 0; }
+.fc .fc-react {
+  flex: none; width: 32px; height: 32px; padding: 0; cursor: pointer;
+  background: transparent; border: 0; border-radius: 50%; font: 20px/1 system-ui; opacity: .7;
+}
+.fc-react sup { font-size: 11px; }
+.fc-react:hover, .fc-react[aria-expanded="true"] { background: #ffffff20; opacity: 1; }
+.fc-reactions, .fc-picker { display: flex; flex-wrap: wrap; gap: 3px; max-width: 100%; box-sizing: border-box; }
+.fc-reactions { margin-top: 2px; }
+.fc-reactions > span, .fc .fc-reactions button {
+  border-radius: 16px; border: 1px solid var(--fp-line); background: #ffffff12;
+  padding: 3px 7px; font: 15px/1.3 system-ui;
+}
+.fc .fc-reactions button, .fc .fc-picker button[aria-pressed="true"] {
+  border-color: #bda3ff; background: #9966ff38;
+}
+.fc-picker {
+  padding: 5px; margin: 4px 0; border: 1px solid var(--fp-line);
+  border-radius: 16px; background: #0003;
+}
+.fc .fc-picker button {
+  font: 20px/1 system-ui; width: 36px; height: 36px; padding: 0;
+  border: 1px solid transparent; border-radius: 12px; background: transparent;
+}
+.fc-picker button, .fc-reactions button { cursor: pointer; }
+.fc-picker button:hover { background: #ffffff24; }
+.fc-inline .fc-picker { max-width: 170px; }

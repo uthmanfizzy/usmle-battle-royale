@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "basal-cell-carcinoma",
+    dx: "Basal cell carcinoma",
+    page: 770,
+    exp: "p048_1",
+    img: "q_49_0",
+    alt: "Ulcerated lesion below the eye with a shiny raised border.",
+    rapid: "Which common skin malignancy forms pearly rolled edges and branching telangiectasias?",
+    finding: "Basaloid nests with peripheral palisading",
+    contrast: "A slowly growing pearly papule with surface vessels and a rolled border can ulcerate locally.",
+    take: "Slow growth does not make a destructive facial lesion benign.",
+    first: "An older gardener has a sore below the eye that repeatedly crusts and bleeds over two years. The raised rim is shown. There are fine surface vessels and no palpable nodes. What is most likely?",
+    clue: "The course is indolent but locally destructive.",
+    second: "A pearly nasal lesion with central ulceration is sampled. Which microscopic pattern supports origin from basaloid cells?",
+    link: "Examine the arrangement of nuclei at the edges of tumor islands.",
+    follow: "Peripheral tumor cells often align in a palisade with clefting between nests and surrounding stroma. The main threat is local invasion."
+  },
+  {
+    key: "cutaneous-squamous-cell-carcinoma",
+    dx: "Cutaneous squamous cell carcinoma",
+    page: 771,
+    exp: "p049_1",
+    rapid: "Which malignancy classically develops in a chronic burn scar as a Marjolin ulcer?",
+    finding: "Invasive atypical keratinocytes forming keratin pearls",
+    contrast: "An indurated scaly growth or persistent ulcer can develop in sun-damaged skin or an old scar.",
+    take: "Biopsy a changing ulcer within an old scar.",
+    first: "A previously stable burn scar develops a growing ulcer with firm everted edges and contact bleeding. It has not healed over four months. Which cutaneous malignancy is most concerning?",
+    clue: "A chronic scar has changed behavior.",
+    second: "An immunosuppressed patient has a rapidly enlarging crusted lesion on the ear. Which biopsy finding supports invasive squamous differentiation?",
+    link: "Assess whether abnormal keratinocytes have entered the dermis.",
+    follow: "Dermal invasion separates invasive disease from epidermal dysplasia. Well-differentiated tumors may form concentric keratin pearls."
+  },
+  {
+    key: "actinic-keratosis",
+    dx: "Actinic keratosis",
+    page: 773,
+    exp: "p051_0",
+    rapid: "Which gritty sun-induced lesion is a precursor to cutaneous squamous carcinoma?",
+    finding: "Atypical basal keratinocytes limited to the epidermis",
+    contrast: "A rough sun-induced patch with partial epidermal atypia can precede squamous carcinoma.",
+    take: "Persistent thickening or tenderness warrants reassessment.",
+    first: "A retired farmer has multiple thin rough pink areas on a bald scalp. They are easier to feel than see and have no induration or ulceration. Which precursor lesion fits?",
+    clue: "The surface feels like sandpaper.",
+    second: "A small gritty patch from a sun-exposed forearm is sampled. Which pattern supports an early keratinocyte precursor without invasion or full-thickness atypia?",
+    link: "Look near the base of the epidermis.",
+    follow: "UV-damaged keratinocytes show atypia concentrated in the lower epidermis. Extension through the basement membrane indicates invasive disease."
+  },
+  {
+    key: "keratoacanthoma",
+    dx: "Keratoacanthoma",
+    page: 774,
+    exp: "p052_0",
+    img: "q_52_1",
+    alt: "Dome-shaped nodule with a central crater filled by keratin.",
+    rapid: "Which rapidly growing crateriform lesion can resemble well-differentiated squamous carcinoma?",
+    finding: "A symmetric crater packed with keratin and overhanging lips",
+    contrast: "Rapid growth over weeks produces a dome-shaped squamous lesion with a central keratin plug.",
+    take: "Do not rely on possible spontaneous regression to exclude cancer.",
+    first: "A forearm bump grows from a tiny papule to the dome-shaped lesion shown within five weeks. Its central crater contains firm keratin. Which clinical pattern fits best?",
+    clue: "The nodule grew rapidly around a central plug.",
+    second: "A new sun-exposed nodule has architecture suggestive of a keratoacanthoma-type lesion. Which gross feature supports that impression?",
+    link: "Inspect the contour around the central core.",
+    follow: "A central keratin-filled crater with raised symmetric edges is characteristic. Because invasive squamous carcinoma can look similar, prompt tissue assessment is needed."
+  },
+  {
+    key: "melanoma",
+    dx: "Melanoma",
+    page: 774,
+    exp: "p052_2",
+    rapid: "Which cancer is assessed using Breslow thickness and the ABCDE warning signs?",
+    finding: "Atypical melanocytes spreading upward through the epidermis",
+    contrast: "An evolving asymmetric lesion with an irregular edge and varied pigment raises concern for melanocytic malignancy.",
+    take: "Evolution can matter even in a lesion under six millimeters.",
+    first: "A 43-year-old notices one dark spot unlike all other moles. It has enlarged over four months and contains irregular areas of black, tan and pale pink. What diagnosis must be excluded?",
+    clue: "This lesion is an evolving outlier.",
+    second: "A changing asymmetric pigmented lesion is excised. Which cellular finding would support a superficial spreading melanocytic malignancy?",
+    link: "Look for atypical pigment cells above their usual basal position.",
+    follow: "Pagetoid spread describes atypical melanocytes ascending through the epidermis. Invasive depth is measured separately for prognosis."
+  }
+]);

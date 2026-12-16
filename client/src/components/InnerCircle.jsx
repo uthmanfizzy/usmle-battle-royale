@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sfx } from '../minigameSfx';
@@ -57,7 +58,7 @@ const trackOf = (id) => TRACKS.find(t => t.id === id && !t.soon) || TRACKS[0];
 const ALL_SYSTEMS = [
   ['endo', 'Endocrinology', '🦋'], ['cardio', 'Cardiology', '🫀'], ['pulm', 'Pulmonology', '🫁'],
   ['gi', 'Gastroenterology', '🍽️'], ['renal', 'Nephrology', '💧'], ['heme', 'Hematology & Oncology', '🩸'],
-  ['id', 'Infectious Disease', '🦠'], ['neuro', 'Neurology', '🧠'], ['psych', 'Psychiatry', '💭'],
+  ['micro', 'Microbiology & Infectious Disease', '🦠'], ['neuro', 'Neurology', '🧠'], ['psych', 'Psychiatry', '💭'],
   ['ob', 'Obstetrics', '🤰'], ['gyn', 'Gynecology', '🌸'], ['peds', 'Pediatrics', '🧸'],
   ['msk', 'Rheumatology & MSK', '🦴'], ['derm', 'Dermatology', '🧴'], ['ethics', 'Ethics & Biostatistics', '⚖️'],
 ].map(([id, name, icon]) => ({ id, name, icon }));
@@ -293,7 +294,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
     const picks = topics.filter(k => k.startsWith(`${sys.id}::`));
     if (!picks.length) return sys.ids;
     return sys.sections.flatMap(sec => sec.topics).filter(t => picks.includes(topicKey(sys.id, t.id))).flatMap(t => t.ids);
-  }), [chosen.map(s => s.id).join(), topics]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [catalog, chosen.map(s => s.id).join(), topics]); // eslint-disable-line react-hooks/exhaustive-deps
   // A system tile adds or removes that system (at least one stays in).
   const toggleSystem = (id) => {
     sfx.select();
@@ -571,7 +572,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
 
       <div className={`ic-card${paused ? ' is-hidden' : ''}`} aria-hidden={paused}>
         <p className={`ic-stem${clinical ? ' ic-stem--vignette' : ''}`}>{q.stem}</p>
-        {q.image && <Figure src={q.image} alt={q.imageAlt || 'Question picture'} className="ic-fig--stem" />}
+        {q.image && <Figure key={q.id} src={q.image} alt={q.imageAlt || 'Question picture'} className="ic-fig--stem" />}
         {answered && others.length > 0 && (
           <div className="ic-opts-bar">
             <span>Click any option to see why it is or is not the answer.</span>
@@ -676,6 +677,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
               {again?.error && <p className="ic-warn">{again.error}</p>}
             </div>
           )}
+          <QuestionNotes bank={rating.mode} id={q.id} question={q} source="Inner Circle" />
           <RatingBar q={q} rating={rating} onNext={onNext} />
           <button type="button" className="ic-start ic-next" onClick={onNext} autoFocus>
             {idx + 1 >= total ? 'See my results' : 'Next question'} <kbd>Enter</kbd>
@@ -703,6 +705,8 @@ function ClinicalExplanation({ q, picked }) {
       <section className="ic-ca-part">
         <h3 className="ic-ca-h">Clinical reasoning</h3>
         <Explanation text={q.reason} />
+        {q.explanationImage && <Figure key={q.id} src={q.explanationImage} alt={`Notes figure for ${q.topic}`}
+          caption={`From the notes · ${q.topic}`} className="ic-fig--expl" />}
       </section>
       {q.steps?.length > 0 && (
         <section className="ic-ca-part">
@@ -767,6 +771,8 @@ function ChallengeExplanation({ q, picked }) {
         <h3 className="ic-ca-h">1 · Correct answer: why it is the best decision</h3>
         <p className="ic-ca-answer"><b>{LETTERS[q.correct]}. {q.options[q.correct]}</b></p>
         <Explanation text={q.reason} />
+        {q.explanationImage && <Figure key={q.id} src={q.explanationImage} alt={`Notes figure for ${q.topic}`}
+          caption={`From the notes · ${q.topic}`} className="ic-fig--expl" />}
       </section>
       {q.steps?.length > 0 && (
         <section className="ic-ca-part">

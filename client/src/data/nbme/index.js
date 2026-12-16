@@ -1,22 +1,3 @@
-import { BLOCK1_A } from './nbme8Block1a';
-import { BLOCK1_B } from './nbme8Block1b';
-import { NBME13_BLOCK1 } from './nbme13Block1';
-import { NBME13_BLOCK2 } from './nbme13Block2';
-import { NBME13_BLOCK3 } from './nbme13Block3';
-import { NBME13_BLOCK4 } from './nbme13Block4';
-import { NBME13_INSIGHTS } from './nbme13Insights';
-import { NBME8_CONCEPTS } from './nbme8Concepts';
-import { NBME8_Q29_54 } from './nbme8Block2';
-import { NBME8_Q55_80 } from './nbme8Block3';
-import { NBME8_Q81_106 } from './nbme8Block4';
-import { NBME8_Q107_132 } from './nbme8Block5';
-import { NBME8_Q133_158 } from './nbme8Block6';
-import { NBME8_Q159_184 } from './nbme8Block7';
-
-/** Questions whose concept and clues are written on the question itself. */
-const NBME8_REST = [NBME8_Q29_54, NBME8_Q55_80, NBME8_Q81_106, NBME8_Q107_132, NBME8_Q133_158, NBME8_Q159_184].flat();
-const ownInsights = qs => Object.fromEntries(qs.map(q => [q.id, { concept: q.concept, clues: q.clues, labClue: q.labClue, imageClue: q.imageClue }]));
-
 /**
  * NBME self-assessments for Story Mode → Step 2 CK → NBME.
  *
@@ -26,72 +7,248 @@ const ownInsights = qs => Object.fromEntries(qs.map(q => [q.id, { concept: q.con
  */
 export const SECONDS_PER_QUESTION = 90;
 
-/**
- * Review insights kept apart from the question text: `concept` (the idea the
- * question tests, shown above the explanation), `clues` ([phrase, note]: the
- * first exact match of the phrase in the vignette becomes a tappable clue,
- * the note says what to think when you see it), `labClue` and `imageClue`.
- */
-function insideClue(text, i) {
-  const before = text.slice(0, i);
-  return (before.match(/\{\{/g) || []).length > (before.match(/\}\}/g) || []).length;
-}
-function wrapClue(text, phrase, note) {
-  if (!text) return null;
-  let i = text.indexOf(phrase);
-  while (i >= 0 && insideClue(text, i)) i = text.indexOf(phrase, i + 1);
-  if (i < 0) return null;
-  return `${text.slice(0, i)}{{${phrase}||${note}}}${text.slice(i + phrase.length)}`;
-}
-export function withInsights(questions, insights) {
-  return questions.map((q) => {
-    const m = insights[q.id];
-    if (!m) return q;
-    let { stem, stem2 } = q;
-    for (const [phrase, note] of m.clues || []) {
-      const a = wrapClue(stem, phrase, note);
-      if (a) { stem = a; continue; }
-      const b = wrapClue(stem2, phrase, note);
-      if (b) stem2 = b;
-    }
-    return {
-      ...q, stem, stem2,
-      concept: m.concept ?? q.concept,
-      labClue: m.labClue ?? q.labClue,
-      imageClue: m.imageClue ?? q.imageClue,
-    };
-  });
-}
+export const LETTERS = 'ABCDEFGHIJKLMNOPQ';
 
-/**
- * Blocks of 20, as the current NBME self-assessments are laid out. A form's
- * questions run in their original order (Block 1 of the old 4 × 50 layout is
- * questions 1–50, and so on), cut into blocks of BLOCK_SIZE. Blocks past the
- * questions written so far are listed as coming soon.
- *
- * Block ids are s1, s2, … (the old 50-question blocks were b1–b4), so a run or
- * score saved under the old layout is not mistaken for one of the new blocks.
- */
-export const BLOCK_SIZE = 20;
-function blocksOf(questions, formSize) {
-  return Array.from({ length: Math.ceil(formSize / BLOCK_SIZE) }, (_, i) => {
-    const qs = questions.slice(i * BLOCK_SIZE, (i + 1) * BLOCK_SIZE);
-    return { id: `s${i + 1}`, name: `Block ${i + 1}`, questions: qs.length ? qs : null };
-  });
-}
+export const NEUROLOGY_CMS_FORMS = [
+  {
+    id: 'cms-neuro-3',
+    name: 'Neurology CMS Form 3',
+    blurb: 'Clinical Neurology • 50 questions in one block. Question 22 uses an inferred answer because the supplied key skips it.',
+    count: 50,
+    load: () => import('./neuro3').then(m => m.default),
+  },
+  {
+    id: 'cms-neuro-4',
+    name: 'Neurology CMS Form 4',
+    blurb: 'Clinical Neurology • 50 questions in one block. Scored using the original key. Questions 15 and 42 include updated clinical notes.',
+    count: 50,
+    load: () => import('./neuro4').then(m => m.default),
+  },
+  {
+    id: 'cms-neuro-5',
+    name: 'Neurology CMS Form 5',
+    blurb: 'Clinical Neurology • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./neuro5').then(m => m.default),
+  },
+  {
+    id: 'cms-neuro-6',
+    name: 'Neurology CMS Form 6',
+    blurb: 'Clinical Neurology • 50 questions in one block. Original scoring with clinical updates in the explanations, including the historical answer to question 41.',
+    count: 50,
+    load: () => import('./neuro6').then(m => m.default),
+  },
+  {
+    id: 'cms-neuro-7',
+    name: 'Neurology CMS Form 7',
+    blurb: 'Clinical Neurology • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./neuro7').then(m => m.default),
+  },
+  {
+    id: 'cms-neuro-8',
+    name: 'Neurology CMS Form 8',
+    blurb: 'Clinical Neurology • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./neuro8').then(m => m.default),
+  },
+];
+
+export const INTERNAL_MEDICINE_CMS_FORMS = [
+  {
+    id: 'cms-im-3',
+    name: 'Internal Medicine CMS Form 3',
+    blurb: 'Internal Medicine • 50 questions in one block. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./im3').then(m => m.default),
+  },
+  {
+    id: 'cms-im-4',
+    name: 'Internal Medicine CMS Form 4',
+    blurb: 'Internal Medicine • 50 questions in one block, with the official explanation for every option. Question 50 has no official explanation, so it follows current guidelines.',
+    count: 50,
+    load: () => import('./im4').then(m => m.default),
+  },
+  {
+    id: 'cms-im-5',
+    name: 'Internal Medicine CMS Form 5',
+    blurb: 'Internal Medicine • 50 questions in one block, with the official explanation for every option and seven pictures (ECG, x-rays, skin).',
+    count: 50,
+    load: () => import('./im5').then(m => m.default),
+  },
+  {
+    id: 'cms-im-6',
+    name: 'Internal Medicine CMS Form 6',
+    blurb: 'Internal Medicine • 50 questions in one block, with the official explanation for every option and seven pictures. Question 30 has no official explanation, so it follows current guidelines.',
+    count: 50,
+    load: () => import('./im6').then(m => m.default),
+  },
+];
+
+export const PSYCHIATRY_CMS_FORMS = [
+  {
+    id: 'cms-psych-3',
+    name: 'Psychiatry CMS Form 3',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option and lab tables. Learn at your own pace or take a 75-minute exam.',
+    count: 50,
+    load: () => import('./psych3').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-4',
+    name: 'Psychiatry CMS Form 4',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option. Part of option E in question 10 is cut off in the source, so its explanation is completed from the rest of the answer.',
+    count: 50,
+    load: () => import('./psych4').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-5',
+    name: 'Psychiatry CMS Form 5',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option, lab tables and the figure-copying image.',
+    count: 50,
+    load: () => import('./psych5').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-6',
+    name: 'Psychiatry CMS Form 6',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option and lab tables.',
+    count: 50,
+    load: () => import('./psych6').then(m => m.default),
+  },
+  {
+    id: 'cms-psych-7',
+    name: 'Psychiatry CMS Form 7',
+    blurb: 'Psychiatry • 50 questions in one block, with the official explanation for every option and a lab table.',
+    count: 50,
+    load: () => import('./psych7').then(m => m.default),
+  },
+];
+
+export const OBGYN_CMS_FORMS = [
+  {
+    id: 'cms-obgyn-3',
+    name: 'ObGyn CMS Form 3',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables, a fetal heart tracing and a clinical photograph.',
+    count: 50,
+    load: () => import('./obgyn3').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-4',
+    name: 'ObGyn CMS Form 4',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables and two fetal heart tracings.',
+    count: 50,
+    load: () => import('./obgyn4').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-5',
+    name: 'ObGyn CMS Form 5',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables, a vaginal smear and a fetal heart tracing.',
+    count: 50,
+    load: () => import('./obgyn5').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-6',
+    name: 'ObGyn CMS Form 6',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, lab tables, a fetal heart tracing and a basal body temperature chart. Question 36 has no official answer page, so its key and explanation were written for this app.',
+    count: 50,
+    load: () => import('./obgyn6').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-7',
+    name: 'ObGyn CMS Form 7',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, a lab table, a clinical photograph and a fetal heart tracing.',
+    count: 50,
+    load: () => import('./obgyn7').then(m => m.default),
+  },
+  {
+    id: 'cms-obgyn-8',
+    name: 'ObGyn CMS Form 8',
+    blurb: 'Obstetrics & Gynecology • 50 questions in one block, with the official explanation for every option, a lab table, a fetal heart tracing and a clinical photograph.',
+    count: 50,
+    load: () => import('./obgyn8').then(m => m.default),
+  },
+];
+
+export const FAMILY_MEDICINE_CMS_FORMS = [
+  {
+    id: 'cms-fm-2',
+    name: 'Family Medicine CMS Form 2',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and five pictures (skin, Gram stain, blood smear).',
+    count: 50,
+    load: () => import('./fm2').then(m => m.default),
+  },
+  {
+    id: 'cms-fm-3',
+    name: 'Family Medicine CMS Form 3',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and three pictures (ECG, skin).',
+    count: 50,
+    load: () => import('./fm3').then(m => m.default),
+  },
+  {
+    id: 'cms-fm-4',
+    name: 'Family Medicine CMS Form 4',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and five pictures (x-ray, skin, growth chart). Question 26 has no official answer page; its key is inferred.',
+    count: 50,
+    load: () => import('./fm4').then(m => m.default),
+  },
+  {
+    id: 'cms-fm-5',
+    name: 'Family Medicine CMS Form 5',
+    blurb: 'Family Medicine • 50 questions in one block, with the official explanation for every option, lab tables and three photographs (skin). Question 11 has no official explanation; its key and explanation were written for the app.',
+    count: 50,
+    load: () => import('./fm5').then(m => m.default),
+  },
+];
+
+export const SURGERY_CMS_FORMS = [
+  {
+    id: 'cms-surg-3',
+    name: 'Surgery CMS Form 3',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and four pictures (barium enema, head CT, chest x-ray, fundus).',
+    count: 50,
+    load: () => import('./surg3').then(m => m.default),
+  },
+  {
+    id: 'cms-surg-5',
+    name: 'Surgery CMS Form 5',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and seven pictures (ear lesion, head CT, blood smear, abdominal x-rays, barium swallow, infant neck mass).',
+    count: 50,
+    load: () => import('./surg5').then(m => m.default),
+  },
+  {
+    id: 'cms-surg-6',
+    name: 'Surgery CMS Form 6',
+    blurb: 'Surgery • 50 questions in one block, with the official explanation for every option, lab tables and four pictures (foot lesions, chest x-ray, heel x-ray, abdominal x-ray).',
+    count: 50,
+    load: () => import('./surg6').then(m => m.default),
+  },
+];
+
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS, ...SURGERY_CMS_FORMS];
+
+export const CMS_CONCISE_FORMS = [
+  {
+    id: 'cms-neuro-3-concise',
+    name: 'Neurology CMS Form 3 · Concise',
+    blurb: '50 shortened cases with high-yield explanations. Ratings carry over from the full form. Scores are separate. Question 22 has an inferred answer.',
+    count: 50,
+    load: () => import('./neuro3Concise').then(m => m.default),
+  },
+];
 
 export const NBME_FORMS = [
   {
     id: 'nbme8',
     name: 'NBME 8',
     blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 8: 184 questions in ten blocks.',
-    blocks: blocksOf([...withInsights([...BLOCK1_A, ...BLOCK1_B], NBME8_CONCEPTS), ...withInsights(NBME8_REST, ownInsights(NBME8_REST))], 184),
+    count: 184,
+    load: () => import('./form8').then(m => m.default),
   },
   {
     id: 'nbme13',
     name: 'NBME 13',
     blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 13: 200 questions in ten blocks of 20, with the official explanations.',
-    blocks: blocksOf([NBME13_BLOCK1, NBME13_BLOCK2, NBME13_BLOCK3, NBME13_BLOCK4].flatMap(b => withInsights(b, NBME13_INSIGHTS)), 200),
+    count: 200,
+    load: () => import('./form13').then(m => m.default),
   },
-  ...[6, 7, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', blocks: null })),
+  ...[6, 7, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useState, useEffect, useRef } from 'react';
 import ExplanationText from './ExplanationText';
 import { useGameSettings } from '../contexts/GameSettingsContext';
@@ -559,6 +560,7 @@ export default function PvpDuelGame({
                       : ''}
                   </strong>
                   <ExplanationText text={roundResults.explanation} />
+                  <QuestionNotes id={question?.id} />
                 </div>
 
                 {/* ── Both done reading ──────────────────────────────────

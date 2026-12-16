@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { getToken } from '../auth';
-import { SERVER_URL } from '../serverUrl';
+import { useFriendDirectory } from '../useFriendDirectory';
 import { useFriendsLive, useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker, sendStudyRequest, cancelStudyRequest } from '../studyTracker';
-import { useFriendRequests, FRIEND_REQUESTS_EVENT } from '../friendRequests';
+import { useFriendRequests } from '../friendRequests';
 import FriendChat from './FriendChat';
 import './FriendsDropdown.css';
 
@@ -14,49 +13,24 @@ import './FriendsDropdown.css';
  * the top-right Study Tracker box counts you both from that moment), Message,
  * View all friends.
  */
-export default function FriendsDropdown({ user, onClose, onViewAll }) {
-  const [friends, setFriends] = useState(null);
-  const [presence, setPresence] = useState({});
+export default function FriendsDropdown(props) {
+  const directory = useFriendDirectory(props.user?.id);
+  const study = useStudyTracker();
+  const unread = useUnreadMessages(20000);
+  const reqs = useFriendRequests(props.user);
+  return <FriendsPanel {...props} directory={directory} study={study} unread={unread} reqs={reqs} />;
+}
+
+export function FriendsPanel({ user, onClose, onViewAll, inlineChat = false, directory, study, unread, reqs }) {
+  const { friends, presence, failed } = directory;
   const [menu, setMenu] = useState(null);       // { friend, x, y }
   const [chatWith, setChatWith] = useState(null);
-  const study = useStudyTracker();
   const [studyMsg, setStudyMsg] = useState('');
   const inSession = new Set((study.session?.members || []).map(m => m.id));
   const invited = new Set((study.session?.invites || []).map(i => i.id));
   const studyTag = (id) => (inSession.has(id) ? 'studying' : invited.has(id) ? 'request sent' : null);
   const live = useFriendsLive(10000, Boolean(user?.id));
-  const unread = useUnreadMessages(20000);
   const panelRef = useRef(null);
-  const reqs = useFriendRequests(user);
-  const [reload, setReload] = useState(0);
-  useEffect(() => {
-    const r = () => setReload(n => n + 1);
-    window.addEventListener(FRIEND_REQUESTS_EVENT, r);
-    return () => window.removeEventListener(FRIEND_REQUESTS_EVENT, r);
-  }, []);
-
-  useEffect(() => {
-    if (!user?.id) { setFriends([]); return; }
-    let off = false;
-    fetch(`${SERVER_URL}/api/friends/${user.id}`)
-      .then(r => r.json())
-      .then(d => { if (!off) setFriends((Array.isArray(d) ? d : []).map(f => (f.user_id === user.id ? f.friend : f.requester))); })
-      .catch(() => { if (!off) setFriends([]); });
-    return () => { off = true; };
-  }, [user?.id, reload]);
-
-  const idsKey = (friends || []).map(f => f.id).sort().join(',');
-  useEffect(() => {
-    if (!idsKey) return;
-    let off = false;
-    fetch(`${SERVER_URL}/api/users/online-status`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
-      body: JSON.stringify({ userIds: idsKey.split(',') }),
-    }).then(r => r.json()).then(d => { if (!off) setPresence(d || {}); }).catch(() => {});
-    return () => { off = true; };
-  }, [idsKey]);
-
   // The context menu closes on any click elsewhere, or Escape.
   useEffect(() => {
     if (!menu) return undefined;
@@ -72,6 +46,14 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
     const box = panelRef.current.getBoundingClientRect();
     const x = (e.clientX || e.currentTarget.getBoundingClientRect().right) - box.left;
     const y = (e.clientY || e.currentTarget.getBoundingClientRect().bottom) - box.top;
+    // In the menu circle's panel (which scrolls), float the menu over the
+    // page at the click, kept inside the window, so nothing clips it.
+    if (inlineChat) {
+      const r = e.currentTarget.getBoundingClientRect();
+      const cx = e.clientX || r.right, cy = e.clientY || r.bottom;
+      setMenu({ friend, fixed: true, x: Math.max(8, Math.min(cx, window.innerWidth - 200)), y: Math.max(8, Math.min(cy, window.innerHeight - 190)) });
+      return;
+    }
     setMenu({ friend, x: Math.min(x, box.width - 190), y });
   };
 
@@ -93,12 +75,26 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
     setStudyMsg(s.error || `Study request sent to ${f.username}. Counting starts when they accept.`);
   };
 
+  if (inlineChat && chatWith) {
+    return (
+      <FriendChat inline me={user} friend={chatWith}
+        liveToday={live.share ? live.friends[chatWith.id]?.today ?? null : null}
+        onRead={unread.clear} onClose={() => { setChatWith(null); unread.refresh(); }} />
+    );
+  }
+
   return (
     <div className="fd" ref={panelRef} role="dialog" aria-label="Friends">
       <div className="fd-head">
         <span>Friends</span>
         <button type="button" className="fd-all" onClick={() => { onClose?.(); onViewAll?.(); }}>View all</button>
       </div>
+      {inlineChat && (
+        <div className="qm-today">
+          <span>Your questions today</span>
+          <strong>{live.ready ? live.me : live.loading ? '…' : '—'}</strong>
+        </div>
+      )}
       {reqs.requests.length > 0 && (
         <div className="fd-reqs">
           <div className="fd-reqs-title">Friend requests ({reqs.requests.length})</div>
@@ -118,7 +114,8 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
 
       <ul className="fd-list">
         {friends === null && <li className="fd-empty">Loading…</li>}
-        {friends && friends.length === 0 && (
+        {failed && <li className="fd-empty">Could not load friends. Reopen the menu to retry.</li>}
+        {!failed && friends && friends.length === 0 && (
           <li className="fd-empty">No friends yet. <button type="button" className="fd-link" onClick={() => { onClose?.(); onViewAll?.(); }}>Add some</button></li>
         )}
         {rows.map(f => (
@@ -145,7 +142,7 @@ export default function FriendsDropdown({ user, onClose, onViewAll }) {
       </ul>
 
       {menu && (
-        <div className="fd-ctx" role="menu" style={{ left: Math.max(8, menu.x), top: menu.y }}>
+        <div className="fd-ctx" role="menu" style={{ position: menu.fixed ? 'fixed' : undefined, zIndex: menu.fixed ? 1700 : undefined, left: Math.max(8, menu.x), top: menu.y }}>
           <div className="fd-ctx-head">{menu.friend.username}</div>
           {inSession.has(menu.friend.id) ? (
             <button type="button" role="menuitem" disabled>📘 Studying together</button>

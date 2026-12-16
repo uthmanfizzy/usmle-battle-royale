@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { LETTERS } from '../data/nbme';
 import { sfx } from '../minigameSfx';
 
 /**
@@ -12,7 +13,7 @@ import { sfx } from '../minigameSfx';
  * Saved per form on this device (localStorage: mv_nbme_analysis:<formId>).
  */
 
-const LETTERS = 'ABCDEFGHIJ';
+
 const KEY = 'mv_nbme_analysis';
 export const ANALYSIS_KEY = KEY;
 
@@ -148,7 +149,7 @@ function QuickFill({ block, apply }) {
       qs.forEach((q, i) => { patch[q.id] = { pick: null, ok: !nums.has(i + 1) }; });
       setMsg(`Marked ${nums.size} wrong and ${qs.length - nums.size} right.`);
     } else {
-      const letters = text.toUpperCase().replace(/[^A-J\-.?_]/g, '').split('');
+      const letters = [...text.toUpperCase()].filter(c => LETTERS.includes(c) || '-.?_'.includes(c));
       let n = 0;
       qs.forEach((q, i) => {
         const L = letters[i];

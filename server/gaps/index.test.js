@@ -1,0 +1,47 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const express = require('express');
+const attach = require('./index');
+
+test('My Gaps can request strong ratings and Journey while the default stays weak only', async t => {
+  const app = express();
+  const micro = require('../innercircle/clinical').BANKS.micro[0];
+  const tables = {
+    fa_question_ratings: [
+      { user_id: 'me', mode: 'hy_words', question_id: '1', rating: 'knowledge_gap' },
+      { user_id: 'me', mode: 'hy_words', question_id: '2', rating: 'fully_understood' },
+      { user_id: 'me', mode: 'inner_circle_ca', question_id: micro.id, rating: 'long_term_memory' },
+      { user_id: 'other', mode: 'hy_words', question_id: '3', rating: 'knowledge_gap' },
+    ],
+    medworld_question_ratings: [{ user_id: 'me', question_id: '4', rating: 'long_term_memory',
+      questions: { question: 'Example', category: 'Cardiology', choices: ['a', 'b'], correct: 'B' } }],
+    journey_question_ratings: [{ user_id: 'me', source: 'boss', question_id: '5', rating: 'somewhat_know' }],
+    boss_questions: [{ id: '5', subject: 'Renal', question: 'Example', options: ['test'], correct: 'A' }],
+  };
+  const db = { from(table) {
+    return {
+      data: tables[table],
+      select() { return this; }, order() { return this; }, range() { return this; },
+      eq(k, v) { return this.in(k, [v]); },
+      in(k, values) { this.data = this.data.filter(row => values.includes(row[k])); return this; },
+    };
+  } };
+  attach({ app, getSupabase: () => db, requireAuth(req, res, next) { req.userId = 'me'; next(); },
+    rateLimit: () => (req, res, next) => next() });
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => server.close());
+  const url = 'http://127.0.0.1:' + server.address().port + '/api/gaps/mine';
+  const weak = await (await fetch(url)).json();
+  assert.deepEqual(weak.fa.map(r => r.id), ['1']);
+  assert.equal(weak.medworld.length, 0);
+  const all = await (await fetch(url + '?scope=all')).json();
+  assert.deepEqual(all.problems, []);
+  assert.deepEqual(all.fa.map(r => r.id), ['1', '2', micro.id, '5']);
+  assert.equal(all.fa[2].system, 'Microbiology & Infectious Disease');
+  assert.equal(all.fa[2].a, micro.answer);
+  assert.equal(all.fa[3].system, 'Renal');
+  assert.equal(all.fa[3].a, 'test');
+  assert.equal(all.medworld[0].a, 'b');
+});

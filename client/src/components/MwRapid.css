@@ -350,3 +350,58 @@
 .mwr .mwr-rv--solid { border-left-color: var(--right); }
 .mwr .mwr-rv--skipped { border-left-color: var(--ink-3); border-left-style: dashed; }
 .mwr .mwr-rv-n { font-size: 11.5px; font-weight: 800; color: var(--ink-3); text-transform: uppercase; letter-spacing: .07em; }
+
+.mwr .mwr-sentence { display: block; }
+.mwr .mwr-sentence + .mwr-sentence { margin-top: .35em; }
+.mwr .mwr-lesson > p + p { padding-top: 0; }
+
+/* Medworld Rapid and HY Words. Keep teaching text on neutral paper after a miss. */
+.mwr .mwr-lesson {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font: var(--fs)/1.55 var(--read);
+  overflow-wrap: anywhere;
+  --lesson-pad: clamp(12px, 3vw, 20px);
+}
+.mwr .mwr-lesson header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px var(--lesson-pad) 0;
+}
+.mwr .mwr-lesson h3 {
+  margin: 0;
+  font: 800 12px/1.4 var(--ui);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.mwr .mwr-lesson button {
+  font: 700 13px/1.4 var(--ui);
+  padding: 7px 12px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.mwr .mwr-lesson button:hover,
+.mwr .mwr-lesson button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.mwr .mwr-lesson > p {
+  margin: 0;
+  padding: 8px var(--lesson-pad) 14px;
+  line-height: 1.6;
+}
+.mwr .mwr-recall {
+  background: var(--accent-soft);
+  border-top: 1px solid var(--line);
+  padding: 14px var(--lesson-pad);
+  border-radius: 0 0 14px 14px;
+}
+.mwr .mwr-recall ul { margin: 8px 0 0; padding-inline-start: 1.2em; }
+.mwr .mwr-recall li { padding-inline-start: .25em; }
+.mwr .mwr-recall li + li { margin-top: .45em; }
+.mwr .mwr-recall li::marker { color: var(--accent); }

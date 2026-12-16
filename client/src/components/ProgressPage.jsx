@@ -1,5 +1,6 @@
+import { useLocalToday } from '../utils/useLocalToday';
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate, Link, Navigate } from 'react-router-dom';
 import { getToken, fetchMe, getCachedUser, setCachedUser, authFetch, authHeaders } from '../auth';
 import UsernameChangeModal from './UsernameChangeModal';
 import { formatStudyTime, LOCK } from './ProfileModal';
@@ -112,13 +113,24 @@ function HighlightCard({ title, icon, items, tone }) {
 }
 
 export default function ProgressPage() {
-  const { userId: paramId } = useParams();
-  const [viewedId, setViewedId] = useState(paramId || null);
-  const [myId]                  = useState(() => getCachedUser()?.id || null);
+  const { userId } = useParams();
+  const { theme } = useTheme() || {};
+  if (theme === 'forest' && getToken() && (!userId || userId === getCachedUser()?.id)) {
+    return <Navigate replace to="/dashboard?tab=profile" />;
+  }
+  return <PlayerProgress key={userId || 'self'} paramId={userId} />;
+}
+
+function PlayerProgress({ paramId }) {
+  const navigate = useNavigate();
+  const [viewedId, setViewedId] = useState(() => paramId || (getToken() && getCachedUser()?.id) || null);
+  const [myId, setMyId] = useState(() => getCachedUser()?.id || null);
   const [data,  setData]  = useState(null);   // /api/users/:id/mastery response
-  const [study, setStudy] = useState(null);   // /api/users/:id/study-stats response
-  const [gameStats, setGameStats] = useState(null); // /api/users/:id/game-stats response
-  const [gear,  setGear]  = useState([]);     // /api/users/:id/gear response (shop collection)
+  const localToday = useLocalToday();
+  const [calendarToday, setCalendarToday] = useState(null);
+  const [study, setStudy] = useState();   // /api/users/:id/study-stats response
+  const [gameStats, setGameStats] = useState(); // /api/users/:id/game-stats response
+  const [gear, setGear] = useState();     // /api/users/:id/gear response (shop collection)
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [detailSubject, setDetailSubject] = useState(null); // subject row whose detail modal is open
@@ -142,34 +154,45 @@ export default function ProgressPage() {
     if (!getToken()) { window.location.href = '/'; return; }
     const cached = getCachedUser();
     if (cached?.id) { setViewedId(cached.id); return; }
-    fetchMe().then(me => {
+    const controller = new AbortController();
+    fetchMe({ signal: controller.signal }).then(me => {
+      if (controller.signal.aborted) return;
       if (!me?.id) { window.location.href = '/'; return; }
+      setMyId(me.id);
+      setOwn(me);
       setViewedId(me.id);
     });
+    return () => controller.abort();
   }, [paramId]);
 
   useEffect(() => {
     if (!viewedId) return;
-    let cancelled = false;
-    setLoading(true);
+    const controller = new AbortController();
+    const { signal } = controller;
+    const base = SERVER_URL + '/api/users/' + viewedId + '/';
+    async function load(path, headers) {
+      const response = await fetch(base + path, { signal, headers });
+      if (!response.ok) throw new Error(path);
+      return response.json();
+    }
+    // Only mastery supplies the player identity. Render it as soon as it
+    // arrives and let independent panels fill in without holding up the page.
     setError('');
-    Promise.all([
-      fetch(`${SERVER_URL}/api/users/${viewedId}/mastery`)
-        .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); }),
-      fetch(`${SERVER_URL}/api/users/${viewedId}/study-stats`, { headers: authHeaders() })
-        .then(r => (r.ok ? r.json() : null))
-        .catch(() => null),
-      fetch(`${SERVER_URL}/api/users/${viewedId}/game-stats`)
-        .then(r => (r.ok ? r.json() : null))
-        .catch(() => null),
-      fetch(`${SERVER_URL}/api/users/${viewedId}/gear`)
-        .then(r => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ])
-      .then(([m, s, g, gr]) => { if (!cancelled) { setData(m); setStudy(s); setGameStats(g); setGear(gr?.gear || []); setLoading(false); } })
-      .catch(() => { if (!cancelled) { setError('Player not found.'); setLoading(false); } });
-    return () => { cancelled = true; };
-  }, [viewedId]);
+    load('mastery').then(result => {
+      if (!signal.aborted) { setData(result); setLoading(false); }
+    }).catch(() => {
+      if (!signal.aborted) { setError('Player not found.'); setLoading(false); }
+    });
+    function panel(path, apply, headers) {
+      load(path, headers).catch(() => null).then(value => {
+        if (!signal.aborted) apply(value);
+      });
+    }
+    panel('study-stats', setStudy, authHeaders());
+    panel('game-stats', setGameStats);
+    panel('gear', result => setGear(result?.gear || []));
+    return () => controller.abort();
+  }, [viewedId, localToday]);
 
   const isOwn = !!viewedId && !!myId && viewedId === myId;
 
@@ -179,8 +202,10 @@ export default function ProgressPage() {
   useEffect(() => {
     if (!isOwn) return;
     let cancelled = false;
-    fetchMe().then(me => { if (!cancelled && me) setOwn(me); });
-    authFetch('/api/leaderboard/players')
+    const controller = new AbortController();
+    const { signal } = controller;
+    if (!own) fetchMe({ signal }).then(me => { if (!cancelled && me) setOwn(me); });
+    authFetch('/api/leaderboard/players', { signal })
       .then(r => (r.ok ? r.json() : null))
       .then(lb => {
         if (cancelled || !lb?.players) return;
@@ -188,15 +213,15 @@ export default function ProgressPage() {
         if (idx >= 0) setOwnRank(idx + 1);
       })
       .catch(() => {});
-    authFetch('/api/stats/xp-history')
+    authFetch('/api/stats/xp-history', { signal })
       .then(r => (r.ok ? r.json() : null))
       .then(h => { if (!cancelled && h?.days) setXpHistory(h.days); })
       .catch(() => {});
-    authFetch('/api/stats/global')
+    authFetch('/api/stats/global', { signal })
       .then(r => (r.ok ? r.json() : null))
       .then(g => { if (!cancelled && g) setGlobalStats(g); })
       .catch(() => {});
-    return () => { cancelled = true; };
+    return () => { cancelled = true; controller.abort(); };
   }, [isOwn, myId]);
 
   if (loading) {
@@ -212,7 +237,7 @@ export default function ProgressPage() {
     return (
       <div className="pp pp-load">
         <div className="pp-load-text">😕 {error || 'Player not found.'}</div>
-        <button className="pp-nav-back" onClick={() => { window.location.href = '/dashboard'; }}>
+        <button className="pp-nav-back" onClick={() => { navigate('/dashboard'); }}>
           ← Back
         </button>
       </div>
@@ -259,7 +284,7 @@ export default function ProgressPage() {
           <div className="pp-username">
             {u.username || 'Player'}
             {u.clan_tag && (
-              <a className="pp-clan-tag" href="/dashboard?tab=clans"> [{u.clan_tag}]</a>
+              <Link className="pp-clan-tag" to="/dashboard?tab=clans"> [{u.clan_tag}]</Link>
             )}
             {isOwn && <span className="pp-you-badge"> (you)</span>}
             {isOwn && own && (
@@ -278,7 +303,8 @@ export default function ProgressPage() {
 
     </>
   );
-  const tiles = (
+  const pending = <div className="pp-panel-note" role="status">Loading…</div>;
+  const tiles = gameStats === undefined ? pending : (
     <>
       {/* Stat grid (mockup): value-over-label tiles from /game-stats.
           "Allies Healed" = lifetime correct answers (the closest real
@@ -304,7 +330,7 @@ export default function ProgressPage() {
 
     </>
   );
-  const studyPanel = (
+  const studyPanel = study === undefined ? pending : (
     <>
       {/* Study time */}
       <div className="pp-panel">
@@ -318,7 +344,7 @@ export default function ProgressPage() {
             <span className="pp-stat-key">Total</span>
           </div>
           <div className="pp-stat">
-            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(study?.today_seconds)}</span>
+            <span className="pp-stat-value">{study?.hidden ? LOCK : formatStudyTime(calendarToday?.day === localToday && calendarToday?.userId === viewedId ? calendarToday.seconds : study?.today_seconds)}</span>
             <span className="pp-stat-key">Today</span>
           </div>
           <div className="pp-stat">
@@ -331,14 +357,14 @@ export default function ProgressPage() {
           </div>
         </div>
 
-        <StudyCalendar userId={viewedId} />
+        <StudyCalendar key={localToday} userId={viewedId} onToday={setCalendarToday} />
 
         {/* The calendar shows how MUCH was studied per day; the activity log
             shows WHAT was played on a given day. Carries viewedId so the link
             keeps own-vs-other context. */}
-        <a className="pp-activity-link" href={`/activity/${viewedId}`}>
+        <Link className="pp-activity-link" to={`/activity/${viewedId}`}>
           View Daily Activity →
-        </a>
+        </Link>
       </div>
 
     </>
@@ -349,7 +375,7 @@ export default function ProgressPage() {
           works for any viewed profile). Collection display only: no prices,
           no buying here, and gear has no gameplay/visual effect anywhere. */}
       <div className="pp-section-head">Gear Collection</div>
-      {gear.length > 0 ? (
+      {gear === undefined ? pending : gear.length > 0 ? (
         <div className="pp-gear">
           {gear.map(g => (
             <div className="pp-gear-card" key={g.id} title={g.description || g.name}>
@@ -361,10 +387,11 @@ export default function ProgressPage() {
       ) : (
         <div className="pp-gear-empty">
           No gear collected yet.
-          {isOwn && <a className="pp-gear-shop-link" href="/shop">Visit the Shop →</a>}
+          {isOwn && <Link className="pp-gear-shop-link" to="/shop">Visit the Shop →</Link>}
         </div>
       )}
 
+      {study === undefined || gameStats === undefined ? pending : <>
       {/* Achievements (shared evaluator; mockup badge circles) */}
       <div className="pp-section-head">Achievements</div>
       <div className="pp-ach-grid">
@@ -401,6 +428,8 @@ export default function ProgressPage() {
         )}
       </div>
 
+      </>}
+
       {/* Subject mastery */}
       <div className="pp-panel">
         <div className="pp-panel-hd">
@@ -434,7 +463,7 @@ export default function ProgressPage() {
              graph, global comparison, CTA), re-rendered here on the
              page's token palette from the same endpoints StatsPage uses.
              StatsPage itself is untouched. ── */}
-      {isOwn && (
+      {isOwn && study !== undefined && gameStats !== undefined && (
         <>
           <div className="pp-section-head">Your Stats</div>
 
@@ -581,15 +610,15 @@ export default function ProgressPage() {
                 <h1 className="cpp-name" title={u.username}><span>{name[0]}</span><span className="cpp-sc">{name.slice(1)}</span></h1>
                 <p className="cpp-streak">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 1.5c.6 3.6-1 5.4-2.8 7.4-1.2-1-1.7-2.2-1.7-3.6C5.6 7.4 4 10.4 4 13.6 4 18.2 7.6 22 12 22s8-3.6 8-8.2c0-5-3.4-9.3-7.4-12.3zM12 19.4c-1.8 0-3.2-1.4-3.2-3.2 0-1.6 1-2.7 2.1-3.9.5.8 1.2 1.3 2 1.5.3-1.1.2-2.1-.2-3.2 1.7 1.4 2.6 3.4 2.6 5.4 0 1.9-1.5 3.4-3.3 3.4z" /></svg>
-                  <span>{study?.hidden ? 'Study streak hidden' : `${streak} day${streak === 1 ? '' : 's'} study streak`}</span>
+                  <span>{study === undefined ? '…' : study?.hidden ? 'Study streak hidden' : `${streak} day${streak === 1 ? '' : 's'} study streak`}</span>
                 </p>
                 <p className="cpp-meta">
                   Level {level} · {(u.xp || 0).toLocaleString()} XP
-                  {u.clan_tag && <a href="/dashboard?tab=clans"> · [{u.clan_tag}]</a>}
+                  {u.clan_tag && <Link to="/dashboard?tab=clans"> · [{u.clan_tag}]</Link>}
                   {isOwn && own && (
                     <button type="button" className="cpp-link" onClick={() => setShowUsername(true)}>Change username</button>
                   )}
-                  {!isOwn && getToken() && <a className="cpp-link" href="/progress">View my profile</a>}
+                  {!isOwn && getToken() && <Link className="cpp-link" to="/progress">View my profile</Link>}
                 </p>
               </div>
             </div>
@@ -598,7 +627,7 @@ export default function ProgressPage() {
           <div className="pp-page cpp-page">
             <section className="cs-panel cpp-study" aria-label="Study time">
               <div className="cs-panel-in">
-                <StudyCalendar
+                <StudyCalendar key={localToday}
                   userId={viewedId}
                   variant="celestial"
                   onSeeActivity={() => document.getElementById('cpp-activity')?.scrollIntoView({ behavior: 'smooth' })}
@@ -620,12 +649,12 @@ export default function ProgressPage() {
   return (
     <div className="pp">
       <nav className="pp-nav">
-        <button className="pp-nav-back" onClick={() => { window.location.href = '/dashboard'; }}>
+        <button className="pp-nav-back" onClick={() => { navigate('/dashboard'); }}>
           ← Back
         </button>
         <span className="pp-nav-brand">📈 Progress</span>
         {!isOwn && getToken() ? (
-          <button className="pp-nav-back" onClick={() => { window.location.href = '/progress'; }}>
+          <button className="pp-nav-back" onClick={() => { navigate('/progress'); }}>
             View my progress
           </button>
         ) : <span className="pp-nav-spacer" />}

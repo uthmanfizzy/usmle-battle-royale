@@ -11,10 +11,10 @@
  *   • then the next question.
  * A question ends early once every HUMAN has answered (there is no skip on
  * a question); the explanation ends early when every human votes to move
- * on. Bots never hold a room up. Most correct answers wins; a tie goes to
+ * on. Bots never hold a room up. Most points wins; a tie goes to
  * the player whose correct answers were faster in total.
  *
- * Skip questions done: the host can leave out questions anyone in the room
+ * Skip questions done: the host can leave out questions selected players in the room
  * has done today or since a date. Each browser keeps its own record and
  * sends it with ss_seen; the server only uses it to build the run.
  *
@@ -34,7 +34,7 @@
  * all (a mix), or each: every player picks their own (Step 1, Step 2 CK or
  * Mix) and gets that track's questions on the shared clock (s.tracks, one
  * queue per track in use, all the same length). Rows have 3-5 options and no why-wrong notes; Cyberpsychosis
- * is off in this mode (the first wrong option is not a chosen differential).
+ * draws from a dedicated short bank for each exam.
  *
  * Exam focus (each bank row is tagged S1, S2 or B):
  *   step1  Step 1 questions + the ones both exams ask
@@ -92,7 +92,7 @@ function sanitizeOptions(raw) {
       images: false, hy: true, system: bank.HY_SYSTEM.id,
       exam: HY_FOCUS.includes(o.exam) ? o.exam : 'all',
       count: COUNT_CHOICES.includes(Number(o.count)) ? Number(o.count) : DEFAULTS.count,
-      cyber: false,
+      cyber: o.cyber === true,
       ...skipOptions(o),
     };
   }
@@ -125,7 +125,11 @@ function skipOptions(o) {
     skipFrom = d.getTime();
   }
   const sinceDate = skipSeen === 'since' && /^\d{4}-\d{2}-\d{2}$/.test(String(o.sinceDate || '')) ? String(o.sinceDate) : null;
-  return { skipSeen, skipFrom, sinceDate };
+  // null means everyone, including later arrivals. A list follows specific players.
+  const skipPlayers = Array.isArray(o.skipPlayers)
+    ? [...new Set(o.skipPlayers.filter(id => typeof id === 'string' && id.length <= 80))].slice(0, MAX_PLAYERS)
+    : null;
+  return { skipSeen, skipFrom, sinceDate, skipPlayers };
 }
 
 /** Does a question tagged `tag` belong in a match with exam focus `exam`? */
@@ -137,8 +141,42 @@ function examFits(tag, exam) {
   return false;
 }
 
-module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload, getImageUrls = () => ({}) }) {
+module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload, store, secret, getImageUrls = () => ({}) }) {
   const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
+
+  const recovery = require('./recovery')({
+    io, lobbies, store, secret, lobbyPayload, sync,
+    pause(lobby) {
+      const s = lobby.ss;
+      s.pausedAt = Date.now();
+      clearTimeout(s.timer);
+      clearBots(s);
+    },
+    resume(lobby) {
+      const s = lobby.ss;
+      const now = Date.now();
+      const remaining = Math.max(0, s.endsAt - s.pausedAt);
+      s.openedAt += now - s.pausedAt;
+      s.endsAt = now + remaining;
+      s.pausedAt = null;
+      if (s.phase === 'question') {
+        for (const [id, plan] of s.botPlans) {
+          if (!s.answers.has(id)) armBot(lobby, id, plan);
+        }
+        s.timer = setTimeout(() => reveal(lobby), remaining + GRACE_MS);
+        allAnswered(lobby);
+      } else {
+        s.timer = setTimeout(() => next(lobby), remaining);
+        if (s.phase === 'explain') maybeAdvance(lobby);
+      }
+    },
+    expire(lobby, player) {
+      lobby.players.delete(player.id);
+      if (player.id === lobby.hostId) lobby.hostId = humans(lobby)[0]?.id;
+      onLeave(lobby, player.id);
+      if (lobbies.has(lobby.id)) io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
+    },
+  });
 
   /** Image questions whose figure has been imported, with its URLs filled in. */
   function playableImages() {
@@ -259,10 +297,15 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function start(lobby) {
     const opts = sanitizeOptions(lobby.ssOptions);
-    // Questions anyone in the room has already done since the cut-off.
+    // Only the selected humans contribute history, never bots.
     const exclude = new Set();
     if (opts.skipSeen !== 'off' && opts.skipFrom) {
-      for (const p of humans(lobby)) {
+      const selected = humans(lobby).filter(p => !opts.skipPlayers || opts.skipPlayers.includes(p.id));
+      if (!selected.length) {
+        io.to(lobby.id).emit('error', { message:'Choose whose questions to skip or select Everyone.' });
+        return;
+      }
+      for (const p of selected) {
         const seen = io.sockets.sockets.get(p.id)?.ssSeen;
         if (!seen) continue;
         for (const [id, ts] of seen) if (ts >= opts.skipFrom) exclude.add(id);
@@ -273,21 +316,39 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     let tracks = null;
     let trackOf = null;
     let queue;
-    if (opts.hy && opts.exam === 'each') {
-      const picks = lobby.ssPicks || new Map();
-      trackOf = new Map([...lobby.players.values()].map(p => [p.id, !p.isBot && HY_EXAMS.includes(picks.get(p.id)) ? picks.get(p.id) : 'all']));
-      tracks = {};
-      for (const t of new Set(trackOf.values())) tracks[t] = buildRun({ ...opts, exam: t }, exclude);
-      const len = Math.min(...Object.values(tracks).map(q => q.length));
-      for (const t of Object.keys(tracks)) tracks[t] = tracks[t].slice(0, len);
-      queue = Object.values(tracks)[0];
+    if (opts.hy) {
+      // Allocate both phases across every active exam before shuffling. A
+      // depleted track must never give another track a different clock or score.
+      if (opts.exam === 'each') {
+        const picks = lobby.ssPicks || new Map();
+        trackOf = new Map([...lobby.players.values()].map(p =>
+          [p.id, !p.isBot && HY_EXAMS.includes(picks.get(p.id)) ? picks.get(p.id) : 'all']));
+      }
+      const exams = trackOf ? [...new Set(trackOf.values())] : [opts.exam];
+      const available = (pool, exam) => pool.filter(q => examFits(q.exam, exam) && !exclude.has(q.id));
+      const fast = exams.map(t => available(bank.hyCyber, t));
+      const regular = Math.min(...exams.map(t => available(bank.hyQuestions, t).length));
+      const nFast = opts.cyber ? Math.min(cyberCount(opts.count), ...fast.map(q => q.length)) : 0;
+      const nRegular = Math.min(regular, opts.count - nFast);
+      const runs = exams.map((exam,i) => {
+        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, exclude);
+        const slots = answerSlots(nFast);
+        const quick = shuffle(fast[i]).slice(0,nFast).map((q,j) => withOptions(q,true,slots[j]));
+        return [...normal, ...quick];
+      });
+      if (trackOf) tracks = Object.fromEntries(exams.map((t,i) => [t,runs[i]]));
+      queue = runs[0];
     } else {
       queue = buildRun(opts, exclude);
+    }
+    if (opts.hy && opts.cyber && !queue.some(q => q.cyber)) {
+      io.to(lobby.id).emit('error', { message:'No fresh Cyberpsychosis questions for this exam. Change Skip done or turn off Cyberpsychosis.' });
+      return;
     }
     if (!queue.length) {
       io.to(lobby.id).emit('error', {
         message: exclude.size
-          ? 'The room has already done every question in this pool for that period. Change the skip setting or the exam focus.'
+          ? 'The selected players have already seen every question in this pool for that period. Change the skip setting or the exam focus.'
           : opts.images
             ? 'No Psychosis image questions are ready for that system yet. An admin has to import its picture pack first.'
             : 'No Psychosis questions for that choice yet.',
@@ -313,6 +374,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       p.score = 0;
       lobby.ss.totals.set(p.id, { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 });
     }
+    lobby.ss.endsAt = Date.now() + INTRO_MS;
+    recovery.start(lobby);
     io.to(lobby.id).emit('game_start', { gameMode: 'system_sprint', images: opts.images, hy: opts.hy, total: queue.length, introMs: INTRO_MS, system: lobby.ss.system, skipped: exclude.size, cyberAt: lobby.ss.cyberAt });
     clearTimeout(lobby.ss.timer);
     lobby.ss.timer = setTimeout(() => next(lobby), INTRO_MS);
@@ -371,7 +434,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function next(lobby) {
     const s = lobby.ss;
-    if (!s || lobby.status !== 'system_sprint') return;
+    if (!s || s.pausedAt || lobby.status !== 'system_sprint') return;
     clearTimeout(s.timer);
     clearBots(s);
     s.idx += 1;
@@ -382,6 +445,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       s.phase = 'cyber';
       s.endsAt = Date.now() + CYBER_INTRO_MS;
       io.to(lobby.id).emit('ss_cyber', { msLeft: CYBER_INTRO_MS, from: s.cyberAt + 1, count: s.queue.length - s.cyberAt });
+      recovery.save(lobby);
       s.timer = setTimeout(() => next(lobby), CYBER_INTRO_MS);
       return;
     }
@@ -397,6 +461,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     io.to(lobby.id).emit('ss_progress', progress(lobby));
     s.timer = setTimeout(() => reveal(lobby), qMs + GRACE_MS);
     for (const bot of lobby.players.values()) if (bot.isBot) scheduleBot(lobby, bot);
+    recovery.save(lobby);
   }
 
   function scheduleBot(lobby, bot) {
@@ -411,10 +476,15 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     // Kept so a question the humans skip early still gets the bot's answer
     // (settleBots), at the time it would have given it.
     s.botPlans.set(bot.id, { index, ms: Math.round(at) });
+    armBot(lobby, bot.id, s.botPlans.get(bot.id));
+  }
+
+  function armBot(lobby, id, plan) {
+    const s = lobby.ss;
     s.botTimers.push(setTimeout(() => {
-      if (lobby.ss !== s || s.phase !== 'question' || !lobby.players.has(bot.id)) return;
-      applyAnswer(lobby, bot.id, index);
-    }, at));
+      if (lobby.ss !== s || s.phase !== 'question' || !lobby.players.has(id)) return;
+      applyAnswer(lobby, id, plan.index);
+    }, Math.max(0, s.openedAt + plan.ms - Date.now())));
   }
 
   /** The humans moved on early: bots still waiting answer on their plan. */
@@ -433,6 +503,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     const correct = index === q.correctIndex;
     s.answers.set(playerId, { index, correct, ms: ms ?? Math.max(0, Date.now() - s.openedAt) });
     if (!quiet) {
+      recovery.save(lobby);
       io.to(lobby.id).emit('ss_progress', progress(lobby));
       allAnswered(lobby);
     }
@@ -472,7 +543,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function reveal(lobby) {
     const s = lobby.ss;
-    if (!s || lobby.status !== 'system_sprint' || s.phase !== 'question') return;
+    if (!s || s.pausedAt || lobby.status !== 'system_sprint' || s.phase !== 'question') return;
     clearTimeout(s.timer);
     clearBots(s);
     settleBots(lobby);
@@ -513,10 +584,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const mine = track ? results.map(r => (r.track === track ? r : { ...r, index: null })) : results;
       const same = track ? results.filter(r => r.track === track) : results;
       const row = {
-        index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
+        id: tq.id, index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
         image: tq.image || null, revealImage: tq.revealImage || null,
         right: same.filter(r => r.correct).length, of: same.length,
         options: tq.options, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,
+        hyPoints: tq.hyPoints || [],
         picks: Object.fromEntries(same.filter(r => r.answered).map(r => [r.id, r.index])),
       };
       if (track) s.trackHistory[track].push(row); else s.history.push(row);
@@ -524,7 +596,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
         question: tq.question, options: tq.options, correctIndex: tq.correctIndex,
         image: tq.image || null, revealImage: tq.revealImage || null,
-        explanation: tq.explanation, why: tq.whyOptions, results: mine, standings: standings(lobby),
+        explanation: tq.explanation, hyPoints: tq.hyPoints || [], why: tq.whyOptions, results: mine, standings: standings(lobby),
         isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(tq.cyber), points: questionPoints(tq),
       };
     };
@@ -538,6 +610,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     s.endsAt = Date.now() + EXPLAIN_MS;
     emitEach(lobby, 'ss_reveal', (pid) => ({ ...(s.tracks ? s.reveals[trackFor(s, pid)] : s.reveal), msLeft: EXPLAIN_MS }));
     io.to(lobby.id).emit('ss_progress', progress(lobby));
+    recovery.save(lobby);
     s.timer = setTimeout(() => next(lobby), EXPLAIN_MS + GRACE_MS);
   }
 
@@ -563,6 +636,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!s || lobby.status === 'game_over') return;
     clearTimeout(s.timer);
     clearBots(s);
+    recovery.end(lobby);
     s.phase = 'done';
     lobby.status = 'game_over';
 
@@ -587,6 +661,11 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       history: s.tracks ? s.trackHistory[trackFor(s, pid)] : s.history,
     });
     emitEach(lobby, 'game_over', over);
+    for (const p of humans(lobby)) if (p.disconnectedAt) lobby.players.delete(p.id);
+    if (!lobby.players.has(lobby.hostId)) {
+      lobby.hostId = humans(lobby)[0]?.id;
+      io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
+    }
     awardXP(lobby, sorted).catch(err => console.error('[awardXP system sprint]', err.message));
   }
 
@@ -605,6 +684,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!r) return reply({ ok: false });
     const { lobby, s } = r;
     if (s.phase !== 'question' || Date.now() > s.endsAt + GRACE_MS) return reply({ ok: false, reason: 'closed' });
+    if (payload?.round != null && payload.round !== s.idx + 1) return reply({ ok: false, reason: 'stale' });
     const index = Number(payload?.index);
     if (!Number.isInteger(index) || index < 0 || index >= qFor(s, socket.id).options.length) return reply({ ok: false, reason: 'bad' });
     if (s.answers.has(socket.id)) return reply({ ok: false, reason: 'answered' });
@@ -612,14 +692,16 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     reply({ ok: true, correct, points: correct ? questionPoints(qFor(s, socket.id)) : 0 });
   }
 
-  function onSkip(socket, ack) {
+  function onSkip(socket, ack, round) {
     const reply = typeof ack === 'function' ? ack : () => {};
     const r = room(socket);
     if (!r) return reply({ ok: false });
     const { lobby, s } = r;
     // Only the explanation can be skipped; questions run on the clock.
     if (s.phase !== 'explain') return reply({ ok: false, reason: 'closed' });
+    if (round != null && round !== s.idx + 1) return reply({ ok: false, reason: 'stale' });
     s.votes.add(socket.id);
+    recovery.save(lobby);
     io.to(lobby.id).emit('ss_progress', progress(lobby));
     reply({ ok: true });
     maybeAdvance(lobby);
@@ -630,7 +712,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!r) return;
     const { lobby, s } = r;
     if (s.phase === 'question') {
-      socket.emit('ss_question', questionPublic(s, socket.id));
+      socket.emit('ss_question', { ...questionPublic(s, socket.id), streak: s.totals.get(socket.id)?.streak || 0 });
       const mine = s.answers.get(socket.id);
       if (mine) socket.emit('ss_mine', { index: mine.index, correct: mine.correct });
     } else if (s.phase === 'cyber') {
@@ -638,7 +720,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       return;
     } else if (s.phase === 'explain' && s.reveal) {
       const rv = s.tracks ? s.reveals[trackFor(s, socket.id)] : s.reveal;
-      socket.emit('ss_reveal', { ...rv, msLeft: Math.max(0, s.endsAt - Date.now()) });
+      // A freshly mounted client has no question to render behind the reveal.
+      socket.emit('ss_question', { ...questionPublic(s, socket.id), streak: s.totals.get(socket.id)?.streak || 0 });
+      socket.emit('ss_reveal', { ...rv, voted: s.votes.has(socket.id), msLeft: Math.max(0, s.endsAt - Date.now()) });
     } else {
       return;
     }
@@ -654,10 +738,12 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!humans(lobby).length) {
       clearTimeout(s.timer);
       clearBots(s);
+      recovery.end(lobby);
       lobbies.delete(lobby.id);
       return;
     }
-    if (s.phase === 'question' || s.phase === 'explain') {
+    recovery.save(lobby);
+    if (!s.pausedAt && (s.phase === 'question' || s.phase === 'explain')) {
       io.to(lobby.id).emit('ss_progress', progress(lobby));
       if (s.phase === 'question') allAnswered(lobby);
       else maybeAdvance(lobby);
@@ -677,17 +763,24 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     if (!s) return;
     clearTimeout(s.timer);
     clearBots(s);
+    if (s.phase !== 'done') recovery.end(lobby);
     lobby.ss = null;
   }
 
   function attach(socket) {
+    recovery.attach(socket);
     socket.on('set_ss_options', ({ options } = {}, ack) => {
       const reply = typeof ack === 'function' ? ack : () => {};
       const lobby = lobbies.get(socket.lobbyId);
       if (!lobby || lobby.gameMode !== 'system_sprint') return reply({ ok: false });
       if (lobby.hostId !== socket.id) return reply({ ok: false, error: 'Only the host can change the settings.' });
       if (lobby.status !== 'waiting') return reply({ ok: false, error: 'The match has already started.' });
-      lobby.ssOptions = sanitizeOptions(options);
+      const opts = sanitizeOptions(options);
+      if (opts.skipPlayers) {
+        const ids = new Set(opts.skipPlayers.map(id => id === 'host' ? socket.id : id));
+        opts.skipPlayers = humans(lobby).filter(p => ids.has(p.id)).map(p => p.id);
+      }
+      lobby.ssOptions = opts;
       // The host's own track for HY "each picks", chosen on the home page.
       if (HY_EXAMS.includes(options?.myExam)) setPick(lobby, socket.id, options.myExam);
       io.to(lobby.id).emit('lobby_update', lobbyPayload(lobby));
@@ -705,7 +798,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       reply({ ok: true });
     });
     socket.on('ss_answer', (payload, ack) => onAnswer(socket, payload, ack));
-    socket.on('ss_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack));
+    socket.on('ss_skip', (_payload, ack) => onSkip(socket, typeof _payload === 'function' ? _payload : ack, _payload?.round));
     socket.on('ss_sync', () => sync(socket));
     // The questions this player has done, { id: lastDoneMs }, from their
     // browser. Used only for the room's "skip questions done" setting.
@@ -713,9 +806,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (!seen || typeof seen !== 'object') return;
       const now = Date.now();
       const rows = Object.entries(seen)
-        .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-\d{2,4}){2,3}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
+        .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-[a-z0-9]{1,8}){1,4}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
         .sort((a, b) => Number(b[1]) - Number(a[1]))
-        .slice(0, 4000);
+        .slice(0, 15000);
       socket.ssSeen = new Map(rows.map(([id, ts]) => [id, Number(ts)]));
     });
   }
@@ -723,6 +816,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
   return {
     MAX_PLAYERS, QUESTION_MS, EXPLAIN_MS, CYBER_QUESTION_MS, CYBER_INTRO_MS,
     sanitizeOptions, start, attach, onLeave, reset, catalog, picksOf,
+    disconnect: recovery.disconnect, flush: recovery.flush,
     // exported for tests
     _buildRun: buildRun,
   };

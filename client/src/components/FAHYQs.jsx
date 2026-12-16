@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useEffect, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
 import { sfx } from '../minigameSfx';
@@ -258,6 +259,7 @@ function QuestionPage({ q, idx, total, correct, onAnswer, onNext, picked, flip, 
               <span className="fai-note-head">{right ? 'Correct' : picked === -1 ? "Time's up" : 'Not quite'} — {q.options[q.correct]}</span>
               <Explanation text={q.explanation} />
               <span className="fahq-review">Review: First Aid p. {q.page} · {q.topic}</span>
+              <QuestionNotes bank="fa_hy_qs" id={q.id} question={q} source="First Aid HY Qs" />
               <FARatingBar questionId={q.id} current={rating.ratings[q.id]} onRate={rating.rate}
                 onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} />
               <button type="button" className="fai-next" onClick={onNext} autoFocus>

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
 import { SERVER_URL } from '../serverUrl';
@@ -476,6 +477,7 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
                   allowFormat={rights.authoringOfficial}
                 />
               )}
+              <QuestionNotes id={q.id} question={q} source="AMBOSS 200" />
               {signedIn && <RateBar current={rating} onRate={rateAndGo} problem={rateProblem} />}
               <button type="button" className="a2-go" onClick={onNext}>{idx + 1 >= qs.length ? 'Reach the summit →' : 'Next waypoint →'}</button>
             </>

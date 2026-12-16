@@ -1,0 +1,83 @@
+'use strict';
+
+module.exports = require('./section')([
+  {
+    key: "infantile-hemangioma",
+    dx: "Infantile hemangioma",
+    page: 782,
+    exp: "p060_0",
+    img: "q_60_1",
+    alt: "Bright raised red plaque on an infant's trunk.",
+    rapid: "Which common infant vascular tumor has a proliferative phase followed by involution?",
+    finding: "Early proliferation followed by gradual involution",
+    contrast: "A vascular tumor may be absent at birth and then grow rapidly during the first months.",
+    take: "Growth after birth distinguishes a tumor from a stable capillary stain.",
+    first: "At seven weeks an infant has the bright raised lesion shown on the trunk. It was barely visible at birth but has enlarged over the past month. What is most likely?",
+    clue: "The vascular growth became obvious after birth.",
+    second: "An infant has a small uncomplicated superficial vascular tumor away from critical structures. Which natural history best distinguishes it from a capillary malformation?",
+    link: "The growth rate initially exceeds that of the child.",
+    follow: "Infantile hemangiomas proliferate during infancy and later involute over years. Lesions threatening vision, feeding or breathing require early evaluation."
+  },
+  {
+    key: "port-wine-birthmark",
+    dx: "Port-wine birthmark",
+    page: 781,
+    exp: "p059_0",
+    rapid: "Which persistent facial capillary malformation is also called nevus flammeus?",
+    finding: "Persistent unilateral capillary stain that darkens over time",
+    contrast: "A capillary malformation is usually present at birth and grows with the child without spontaneous involution.",
+    take: "Identify the distribution of a persistent facial capillary stain.",
+    first: "A newborn has a sharply bounded red-purple patch covering one forehead and upper eyelid. It was fully visible at delivery and remains flat as the child grows. What is most likely?",
+    clue: "The patch is unilateral and involves the forehead.",
+    second: "A child with a congenital facial capillary malformation is being followed for ocular and neurologic associations. Which skin course supports a port-wine birthmark?",
+    link: "The lesion was fully formed from birth.",
+    follow: "Malformed dermal capillaries persist and may darken or thicken with age. Forehead or periocular involvement warrants assessment for associated disease."
+  },
+  {
+    key: "nevus-simplex",
+    dx: "Nevus simplex",
+    page: 781,
+    exp: "p059_0",
+    rapid: "Which common birthmark is nicknamed an angel kiss or stork bite?",
+    finding: "A faint blanching midline patch that usually fades on the face",
+    contrast: "Common salmon patches occur over the glabella, eyelids or nape and intensify during crying.",
+    take: "Symmetry and fading favor a salmon patch.",
+    first: "A healthy newborn has pale pink symmetric patches over both eyelids and a similar mark at the nape. They blanch and become more visible while crying. Which diagnosis fits?",
+    clue: "The facial marks are faint and symmetric.",
+    second: "A baby has a flat salmon-colored glabellar patch without thickening. Which course would favor a common transient vascular mark over a port-wine stain?",
+    link: "Follow the facial color over infancy.",
+    follow: "Facial salmon patches usually fade in early childhood. Those at the nape can persist longer."
+  },
+  {
+    key: "congenital-dermal-melanocytosis",
+    dx: "Congenital dermal melanocytosis",
+    page: 779,
+    exp: "p057_1",
+    rapid: "Which congenital slate-gray sacral patch can be mistaken for bruising?",
+    finding: "Stable blue-gray sacral pigment that fades during childhood",
+    contrast: "Melanocytes within the dermis create a slate-blue patch commonly present over the lower back at birth.",
+    take: "Document location and size of congenital pigmentation.",
+    first: "A newborn has a painless flat blue-gray patch over the sacrum documented at delivery. Its shape is unchanged at the first visit and there is no swelling or tenderness. Which finding fits?",
+    clue: "The mark predates any interval trauma.",
+    second: "A clinician documents a newborn's flat slate-colored lumbar patch. Which pattern would support deep dermal pigment rather than an evolving bruise?",
+    link: "Compare with the birth record.",
+    follow: "Deep melanin scatters light and appears blue-gray. Recording the initial distribution helps later clinicians distinguish a stable birthmark from new injury."
+  },
+  {
+    key: "congenital-melanocytic-nevus",
+    dx: "Congenital melanocytic nevus",
+    page: 779,
+    exp: "p057_1",
+    img: "q_58_1",
+    alt: "Well-defined brown patch with increased hair growth.",
+    rapid: "Which congenital melanocytic lesion may develop prominent terminal hairs over its surface?",
+    finding: "A brown pigmented plaque developing coarse hair",
+    contrast: "A congenital proliferation of melanocytes can form a well-defined pigmented patch that becomes hairier with age.",
+    take: "Record congenital nevi and monitor significant changes.",
+    first: "A young infant has the sharply outlined dark patch shown. It has been present since birth, grows proportionally and has more hair than neighboring skin. Which lesion fits?",
+    clue: "The pigment is associated with local hair growth.",
+    second: "An infant has a well-defined congenital pigmented lesion produced by benign nevus cells. Which surface change may become more evident with age?",
+    link: "Examine the hair within the patch.",
+    follow: "Terminal hairs may become prominent within a congenital nevus. Size, location and changes help guide specialist follow-up."
+  }
+]);

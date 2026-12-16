@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import './GuidePage.css';
 
@@ -11,7 +12,7 @@ function VideoEmbed({ type, embedId, title }) {
     : `https://player.vimeo.com/video/${embedId}`;
   return (
     <div className="gp-video-frame">
-      <iframe
+      <iframe loading="lazy"
         src={src}
         title={title || 'Guide video'}
         frameBorder="0"
@@ -26,6 +27,7 @@ function VideoEmbed({ type, embedId, title }) {
 // rendered in sort_order. Content is plain text (white-space: pre-wrap) —
 // no HTML injection anywhere.
 export default function GuidePage() {
+  const navigate = useNavigate();
   const [sections, setSections] = useState(null); // null = loading
   const [error, setError] = useState(false);
   // First navigation after signup (UsernameSetupPage sends ?onboarding=1):
@@ -44,7 +46,7 @@ export default function GuidePage() {
   return (
     <div className="gp">
       <nav className="gp-nav">
-        <button className="gp-nav-back" onClick={() => { window.location.href = '/dashboard'; }}>
+        <button className="gp-nav-back" onClick={() => { navigate('/dashboard'); }}>
           ← Back
         </button>
         <span className="gp-nav-brand">📖 Guide</span>
@@ -81,7 +83,7 @@ export default function GuidePage() {
         {onboarding && sections !== null && (
           <button
             className="gp-continue-btn"
-            onClick={() => { window.location.href = '/dashboard'; }}
+            onClick={() => { navigate('/dashboard'); }}
           >
             Continue to Dashboard →
           </button>

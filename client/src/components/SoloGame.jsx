@@ -1,3 +1,5 @@
+import QuestionNotes from './QuestionNotes';
+import { usePauseHold } from '../questionShare';
 import { useStudyActivity } from '../studyPresence';
 import { noteAnswered } from '../liveQuestions';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
@@ -379,7 +381,7 @@ function DevImageSlot({ field, label, qid, armed, busy, message, currentUrl, onA
   );
 }
 
-export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, medworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
+export default function SoloGame({ subject, username, difficulty, onBack, onTryAgain, onChangeSubject, onBackToTopics, topicId, questionsUrl, onComplete, levelLabel, isJourney, providedQuestions, shuffleOptions = true, medworldSkin = false, examTheme = null, uwaRemainingToday = 0, uwaCompletionLabel = null, uwaReview = false, onBankRating, studySubjectName = null, journeyMustRate = false, reportBank = null }) {
   // Questions that cannot be left until they are rated: the exam skin always,
   // and the First Aid Journey in free practice.
   const mustRate = medworldSkin || (isJourney && journeyMustRate);
@@ -513,6 +515,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
   // Royale uses GameRoom not SoloGame). Freezes the countdown + covers the question.
   const canPause = isJourney || !!topicId || !!questionsUrl || !!providedQuestions;
   const [isPaused, setIsPaused] = useState(false);
+  const shareHold = usePauseHold();   // a friend's shared question is open over the game
   // "Report & skip" (MW Original): the question being reported, while the
   // dialog is open. Holds the question clock like a pause does.
   const [reportQ, setReportQ] = useState(null);   // { id, subject, snippet, skipping }
@@ -1149,7 +1152,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     || peekIdx !== null;
   // The question countdown's interval skips ticks while this is true, so a
   // picture hold freezes it exactly like the pause button (without the cover).
-  pausedRef.current = isPaused || devImgHolding || !!reportQ;
+  pausedRef.current = isPaused || devImgHolding || !!reportQ || shareHold;
   const [devImgMsg,   setDevImgMsg]   = useState(null);        // { field, kind: 'ok'|'err', text }
   // Every picture this explanation carries, in reading order: [{ url, pos }].
   // `pos` is where one sits in the explanation — 0 (the default) above the
@@ -2540,9 +2543,9 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
       doAdvanceRef.current?.();
       return;
     }
-    // Advancing does not wait on this (a lost rating must never block the run),
-    // but a failure is now reported rather than swallowed.
-    postQuestionRating(q, ratingKey).then(r => {
+    // The bank page survives a block ending, including a pending last rating.
+    if (onBankRating) onBankRating(q?._supabase_id, ratingKey);
+    else postQuestionRating(q, ratingKey).then(r => {
       if (r && r.ok === false) setRatingSaveError(ratingErrorText(r.reason));
     });
     if (skipTimerRef.current) { clearTimeout(skipTimerRef.current); skipTimerRef.current = null; }
@@ -3184,6 +3187,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                     );
                   })}
                 </ul>
+                <QuestionNotes bank={retireEndpoint} id={pq.id} question={pq} />
                 {pq.explanation && (
                   <div className="jm-peek-expl">
                     <ExplanationText text={pq.explanation} />
@@ -4108,6 +4112,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
                   ) : null}
                 />
               )}
+              {!hideExplanations && <QuestionNotes bank={retireEndpoint} id={q.id} question={q} />}
               {!hideExplanations && canHighlight && (
                 <ExplanationHighlightToolbar
                   containerRef={explContainerRef}

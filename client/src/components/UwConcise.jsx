@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/uwc';
 
 /**
  * MW Concise: short, original cases on the concepts of the MW Original bank,
@@ -19,7 +20,7 @@ export default function UwConcise({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="uwc"
+      bank={bank}
       onExit={onExit}
       exitLabel="Medworld"
       progress={progress}

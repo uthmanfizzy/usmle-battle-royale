@@ -1,5 +1,8 @@
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
-import { getToken, clearToken, fetchMe, authFetch } from '../auth';
+import { useProfile } from '../app/useProfile';
+import ProfileRetry from './ProfileRetry';
+import { authFetch } from '../auth';
 import { getMasteryColor, getRingColor } from '../utils/masteryColors';
 import './StatsPage.css';
 
@@ -775,45 +778,47 @@ function LoadingScreen() {
 // ── Main ───────────────────────────────────────────────────────────────────────
 
 export default function StatsPage() {
-  const [user,        setUser]        = useState(null);
+  const navigate = useNavigate();
+  const { user, status, retry } = useProfile({ showCached: true });
   const [globalRank,  setGlobalRank]  = useState(null);
   const [xpHistory,   setXpHistory]   = useState(null);
   const [globalStats, setGlobalStats] = useState(null);
-  const [ready,       setReady]       = useState(false);
 
   useEffect(() => {
-    if (!getToken()) { window.location.href = '/'; return; }
+    if (status === 'guest') window.location.replace('/');
+  }, [status]);
 
-    fetchMe().then(me => {
-      if (!me) { clearToken(); window.location.href = '/'; return; }
-      setUser(me);
-      setReady(true);
-      playAchievementSound();
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    playAchievementSound();
 
-      // Parallel fetch: rank, XP history, global stats
-      Promise.all([
-        authFetch('/api/leaderboard/players').then(r => r.ok ? r.json() : null),
-        authFetch('/api/stats/xp-history').then(r => r.ok ? r.json() : null),
-        authFetch('/api/stats/global').then(r => r.ok ? r.json() : null),
-      ]).then(([lb, hist, global]) => {
-        if (lb?.players) {
-          const found = lb.players.find(p => p.id === me.id);
-          if (found) setGlobalRank(found.rank);
-        }
-        if (hist?.days)  setXpHistory(hist.days);
-        if (global)      setGlobalStats(global);
-      }).catch(() => {});
+    // A slow leaderboard should not delay the XP chart or comparisons.
+    function load(path, apply) {
+      authFetch(path, { signal: controller.signal })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => { if (active && data) apply(data); })
+        .catch(() => {});
+    }
+    const controller = new AbortController();
+    load('/api/leaderboard/players', lb => {
+      const found = lb.players?.find(p => p.id === user.id);
+      if (found) setGlobalRank(found.rank);
     });
-  }, []);
+    load('/api/stats/xp-history', hist => { if (hist.days) setXpHistory(hist.days); });
+    load('/api/stats/global', setGlobalStats);
+    return () => { active = false; controller.abort(); };
+  }, [user?.id]);
 
-  if (!ready) return <LoadingScreen />;
+  if (status === 'failed') return <ProfileRetry onRetry={retry} />;
+  if (!user) return <LoadingScreen />;
 
   return (
     <div className="sp">
       <Particles />
 
       <nav className="sp-nav">
-        <button className="sp-nav-back" onClick={() => window.location.href = '/dashboard'}>
+        <button className="sp-nav-back" onClick={() => navigate('/dashboard')}>
           ← Dashboard
         </button>
         <span className="sp-nav-brand">⚕️ Player Stats</span>

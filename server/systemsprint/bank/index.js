@@ -130,12 +130,23 @@ const IMAGE_KEYS = new Set(imageQuestions.flatMap(q => [q.imageKey, `${q.imageKe
 const HY_SYSTEM = { id: 'hy', name: 'HY · Past USMLE', icon: '🔥' };
 let hyQuestions = [];
 try {
-  hyQuestions = require('./past-usmle.json').questions.map(q => ({
-    id: q.id, system: 'hy', exam: q.exam, topic: q.topic, question: q.question,
-    // Figures live in the client's public folder, so the path is relative.
-    image: q.img || null, imageAlt: q.imgAlt || null,
-    answer: q.answer, wrong: q.wrong, explanation: q.explanation, why: [], hy: true,
-  }));
+  // Short explanation + HY points (and a shorter stem for the long ones).
+  const short = require('./hy-short');
+  hyQuestions = require('./past-usmle.json').questions.map(q => {
+    const s = short.get(q.id);
+    return {
+      id: q.id, system: 'hy', exam: q.exam, topic: q.topic, question: (s && s.q) || q.question,
+      // Figures live in the client's public folder, so the path is relative.
+      image: q.img || null, imageAlt: q.imgAlt || null,
+      answer: q.answer, wrong: q.wrong, explanation: s ? s.x : q.explanation,
+      hyPoints: s ? s.hy : [], why: [], hy: true,
+    };
+  });
 } catch (err) { console.warn('[psychosis] past-usmle.json unavailable —', err.message); }
 
-module.exports = { SYSTEMS, questions, cyber, IMAGE_SYSTEMS, imageQuestions, IMAGE_KEYS, HY_SYSTEM, hyQuestions };
+const { prepare } = require('./psychosis');
+module.exports = {
+  SYSTEMS, questions: prepare(questions), cyber: prepare(cyber),
+  IMAGE_SYSTEMS, imageQuestions: prepare(imageQuestions), IMAGE_KEYS,
+  HY_SYSTEM, hyQuestions: prepare(hyQuestions), hyCyber: prepare(require('./cyber-hy')),
+};

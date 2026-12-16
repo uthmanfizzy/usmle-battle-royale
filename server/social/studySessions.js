@@ -171,6 +171,16 @@ module.exports = function attachStudySessions({ app, supabase, requireAuth, rate
     res.json(await view(req.userId));
   });
 
+  // Restart the counter: everyone in a running session goes back to 0 from now.
+  app.post('/api/study/restart', requireAuth, rateLimit(10, 60 * 1000), async (req, res) => {
+    const s = sessions.get(memberOf.get(req.userId));
+    if (!s || !s.startedAt) return res.status(400).json({ error: 'There is no running session to restart.', ...(await view(req.userId)) });
+    const now = new Date().toISOString();
+    s.startedAt = now;
+    for (const m of s.members.values()) { m.joinedAt = now; m.count = 0; m.kinds = zero(); }
+    res.json(await view(req.userId));
+  });
+
   // After a redeploy: rebuild the session the client still remembers.
   app.post('/api/study/resume', requireAuth, rateLimit(10, 60 * 1000), async (req, res) => {
     const me = req.userId;

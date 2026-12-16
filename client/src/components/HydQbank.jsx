@@ -1,7 +1,6 @@
+import QuestionNotes from './QuestionNotes';
+import { PAUSE_EVENT } from '../questionShare';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { BIO_CASES, BIO_BY_ID, BIO_CHAPTERS, INHERIT_LABEL } from '../hyd/bioCases';
-import QB from '../hyd/qbank/bioQbank';
-import { IMMUNO_CASES, IMMUNO_BY_ID, IMMUNO_CHAPTERS } from '../hyd/immuno/immunoCases';
 import { hydSfx } from '../hydSfx';
 import { uwcSfx, setUwcSound } from '../uwcSfx';
 // Sounds: MW Concise has its own set (uwcSfx, set from its settings); the HY
@@ -9,44 +8,12 @@ import { uwcSfx, setUwcSound } from '../uwcSfx';
 let activeSfx = hydSfx;
 const S = new Proxy({}, { get: (_, k) => activeSfx[k] || hydSfx[k] || (() => {}) });
 import { createHydMusic, hydMusicPref, setHydMusicPref } from '../hydMusic';
-import { HEME_CASES, HEME_BY_ID, HEME_CHAPTERS } from '../hyd/heme/hemeCases';
-import { REPRO_CASES, REPRO_BY_ID, REPRO_CHAPTERS } from '../hyd/repro/reproCases';
-import { MICRO_CASES, MICRO_BY_ID, MICRO_CHAPTERS } from '../hyd/micro/microCases';
-import { RENAL_CASES, RENAL_BY_ID, RENAL_CHAPTERS } from '../hyd/renal/renalCases';
-import { RESP_CASES, RESP_BY_ID, RESP_CHAPTERS } from '../hyd/resp/respCases';
-import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../hyd/endo/endoCases';
-import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../hyd/gi/giCases';
-import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../hyd/psych/psychCases';
-import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../hyd/patho/psych';
-import { RP_CASES, RP_BY_ID, RP_CHAPTERS } from '../hyd/pharm/psych';
-import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../hyd/patho/renal';
-import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../hyd/uwc/nephro';
-import { UWC_ENDO_CASES, UWC_ENDO_BY_ID, UWC_ENDO_CHAPTERS } from '../hyd/uwc/endo';
-import { UWC_PULM_CASES, UWC_PULM_BY_ID, UWC_PULM_CHAPTERS } from '../hyd/uwc/pulm';
-import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../hyd/uwc/repro';
-import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../hyd/uwc/immuno';
-import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../hyd/uwc/cardio';
-import { UWC_HEMONC_CASES, UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../hyd/uwc/hemonc';
-import { UWC_MICRO_CASES, UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../hyd/uwc/micro';
-import { BIGOTRY_SUBJECTS, BIGOTRY_DATA, BIGOTRY_BY_ID, BIGOTRY_CHAPTERS } from '../hyd/bigotry/bigotryCases';
-import { RISK_SUBJECTS, RISK_DATA, RISK_BY_ID, RISK_CHAPTERS } from '../hyd/risk/riskCases';
-import { ANAT_SUBJECTS, ANAT_DATA, ANAT_BY_ID, ANAT_CHAPTERS } from '../hyd/anatomy/anatomyCases';
-import { SCREEN_SUBJECTS, SCREEN_DATA, SCREEN_BY_ID, SCREEN_CHAPTERS } from '../hyd/screening/screeningCases';
-import { PROG_SUBJECTS, PROG_DATA, PROG_BY_ID, PROG_CHAPTERS } from '../hyd/prognosis/prognosisCases';
-import { NS_SUBJECTS, NS_DATA, NS_BY_ID, NS_CHAPTERS } from '../hyd/nextstep/nextStepCases';
-import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../hyd/uwc/labs';
-import { labsFromStem } from '../hyd/stemLabs';
 import { recallCardsOf } from '../hyd/recallCards';
 import { strongLookalikes } from '../hyd/strongOptions';
-import { PATHO_CASES, PATHO_BY_ID, PATHO_CHAPTERS } from '../hyd/patho/pathoCases';
-import { BP_CASES, BP_BY_ID, BP_CHAPTERS } from '../hyd/patho/biochem';
-import { PE_CASES, PE_BY_ID, PE_CHAPTERS } from '../hyd/patho/endo';
-import { PR_CASES, PR_BY_ID, PR_CHAPTERS } from '../hyd/patho/repro';
-import { PH_CASES, PH_BY_ID, PH_CHAPTERS } from '../hyd/patho/heme';
-import { PI_CASES, PI_BY_ID, PI_CHAPTERS } from '../hyd/patho/immuno';
 import { useFaRatings, useMyFaRatings, useMwOriginalRatings, FA_RATING_GROUPS, FA_RATINGS, FA_RATING_FILTERS } from './FARatings';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
+import { Backdrop } from './HydBackdrop';
 import './HydQbank.css';
 import './MwSetup.css';
 import './BigotrySetup.css';
@@ -55,7 +22,7 @@ import { useMwOriginalFlags, OriginalFlagButton, OriginalFlagToast } from './MwO
 import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
 
 /**
- * HY Fun Qbank, Buzz Fun style. One machine, several banks (BANKS below):
+ * HY Fun Qbank, Buzz Fun style. One machine, several banks (hyd/banks):
  * HY Diseases (/hy-diseases) and HY Pathology (/hy-pathology), each with its
  * own subjects, wording and colours. Story Mode's "HY Fun" card opens the
  * hub (/hy-fun), which links to each bank's setup page.
@@ -80,258 +47,10 @@ import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOpti
 
 const SIZES = [5, 10, 20, 40];
 
-// Subjects. Only Biochemistry has cases so far; the rest show as "soon".
-const SUBJECTS = [
-  { id: 'biochem', name: 'Biochemistry', icon: '⚗️', open: true },
-  { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
-  { id: 'heme', name: 'Heme & Onc', icon: '🩸', open: true },
-  { id: 'repro', name: 'Reproductive', icon: '🤰', open: true },
-  { id: 'micro', name: 'Microbiology', icon: '🦠', open: true },
-  { id: 'renal', name: 'Renal', icon: '🫘', open: true },
-  { id: 'resp', name: 'Respiratory', icon: '🫁', open: true },
-  { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
-  { id: 'gi', name: 'Gastrointestinal', icon: '🍽️', open: true },
-  { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
-  { id: 'neuro', name: 'Neurology', icon: '🧠' },
-  { id: 'cardio', name: 'Cardiology', icon: '🫀' },
-];
-
-// Each open subject's cases and wards. Ids are unique across subjects (the
-// Immunology ones start im_), so one lookup serves every subject.
-const DATA = {
-  biochem: { cases: BIO_CASES, chapters: BIO_CHAPTERS },
-  immuno: { cases: IMMUNO_CASES, chapters: IMMUNO_CHAPTERS },
-  heme: { cases: HEME_CASES, chapters: HEME_CHAPTERS },
-  repro: { cases: REPRO_CASES, chapters: REPRO_CHAPTERS },
-  micro: { cases: MICRO_CASES, chapters: MICRO_CHAPTERS },
-  renal: { cases: RENAL_CASES, chapters: RENAL_CHAPTERS },
-  resp: { cases: RESP_CASES, chapters: RESP_CHAPTERS },
-  endo: { cases: ENDO_CASES, chapters: ENDO_CHAPTERS },
-  gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
-  psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
-};
-const BY_ID = { ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PSYCH_BY_ID, ...PP_BY_ID, ...RP_BY_ID, ...PN_BY_ID, ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...BIGOTRY_BY_ID, ...RISK_BY_ID, ...ANAT_BY_ID, ...SCREEN_BY_ID, ...PROG_BY_ID, ...NS_BY_ID };
-const CHAPTERS = [...BIO_CHAPTERS, ...IMMUNO_CHAPTERS, ...HEME_CHAPTERS, ...REPRO_CHAPTERS, ...MICRO_CHAPTERS, ...RENAL_CHAPTERS, ...RESP_CHAPTERS, ...ENDO_CHAPTERS, ...GI_CHAPTERS, ...PATHO_CHAPTERS, ...BP_CHAPTERS, ...PE_CHAPTERS, ...PR_CHAPTERS, ...PH_CHAPTERS, ...PI_CHAPTERS, ...PSYCH_CHAPTERS, ...PP_CHAPTERS, ...RP_CHAPTERS, ...PN_CHAPTERS, ...UWC_NEPHRO_CHAPTERS, ...UWC_ENDO_CHAPTERS, ...UWC_PULM_CHAPTERS, ...UWC_REPRO_CHAPTERS, ...UWC_IMMUNO_CHAPTERS, ...UWC_CARDIO_CHAPTERS, ...UWC_HEMONC_CHAPTERS, ...UWC_MICRO_CHAPTERS, ...BIGOTRY_CHAPTERS, ...RISK_CHAPTERS, ...ANAT_CHAPTERS, ...SCREEN_CHAPTERS, ...PROG_CHAPTERS, ...NS_CHAPTERS];
 // The subject name sent to Daily Activity and shown on study presence.
-const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job', ...Object.fromEntries(RISK_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(ANAT_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(SCREEN_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(PROG_SUBJECTS.map(x => [x.id, x.name])), ...Object.fromEntries(NS_SUBJECTS.map(x => [x.id, x.name])) };
+const SUBJECT_NAME = { biochem: 'Biochemistry', immuno: 'Immunology', heme: 'Haematology & Oncology', repro: 'Reproductive', micro: 'Microbiology', renal: 'Renal', resp: 'Respiratory', endo: 'Endocrinology', gi: 'Gastrointestinal', psych: 'Psychiatry', general: 'General Pathology', nephro: 'Nephrology', ancestry: 'Ancestry', place: 'Place & travel', exposure: 'Exposure & job' };
 
-/**
- * The banks. `mode` is the key for Daily Activity / Study Time and for the
- * ratings table; `theme` is an extra class on .hq-screen that swaps the
- * colour tokens (HydQbank.css). Storage keys stay as they were for Diseases
- * so nobody loses today's "done" list or their setup.
- */
-// HY Fun banks (Diseases, Pathology, Pharmacology): the MW Concise toolkit
-// (UwcExtras): the Settings sheet (look, colours, font, size, spacing, width,
-// layout, timing, sound, animation), the explanation one sentence per line
-// with "Lock it in" recall cards, and a lab table built from the labs the
-// stem states (stemLabs.js). Their own settings, kept apart from MW Concise's.
-const HYF = {
-  extras: true, hyf: true,
-  prefsKey: 'mv_hyf_prefs_v1',
-  // HY Fun's old feel: clues highlighted from the start, the explanation waits.
-  prefDefaults: { hintsDefault: true, readS: 0, confidence: false },
-  labs: (_id, c) => labsFromStem(cardOf(c)), allLabs: UWC_ALL_LABS,
-};
-
-export const BANKS = {
-  diseases: {
-    ...HYF,
-    mode: 'hy_diseases', label: 'HY Diseases', theme: 'hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyd_qb_seen', setupKey: 'mv_hyd_qb_setup',
-    subjects: SUBJECTS, data: DATA,
-    kicker: 'HY Diseases · Qbank', h1: ['Name the ', 'disease', '.'],
-    blurb: 'Short, high-yield cases against the clock. Tap a diagnosis to lock it in, then tap the highlighted clues to see why they happen.',
-    ask: 'Most likely diagnosis?',
-  },
-  patho: {
-    ...HYF,
-    mode: 'hy_pathology', label: 'HY Pathology', theme: 'hq-screen--patho hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyp_qb_seen', setupKey: 'mv_hyp_qb_setup',
-    subjects: [
-      { id: 'general', name: 'General Pathology', icon: '🔬', open: true },
-      { id: 'biochem', name: 'Biochemistry', icon: '⚗️', open: true },
-      { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
-      { id: 'repro', name: 'Reproductive', icon: '🤰', open: true },
-      { id: 'heme', name: 'Heme & Onc', icon: '🩸', open: true },
-      { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
-      { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
-      { id: 'renal', name: 'Renal', icon: '🫘', open: true },
-    ],
-    data: {
-      general: { cases: PATHO_CASES, chapters: PATHO_CHAPTERS },
-      biochem: { cases: BP_CASES, chapters: BP_CHAPTERS },
-      endo: { cases: PE_CASES, chapters: PE_CHAPTERS },
-      repro: { cases: PR_CASES, chapters: PR_CHAPTERS },
-      heme: { cases: PH_CASES, chapters: PH_CHAPTERS },
-      immuno: { cases: PI_CASES, chapters: PI_CHAPTERS },
-      psych: { cases: PP_CASES, chapters: PP_CHAPTERS },
-      renal: { cases: PN_CASES, chapters: PN_CHAPTERS },
-    },
-    kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
-    blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',
-    ask: 'Which process best explains this?',
-  },
-  pharm: {
-    ...HYF,
-    mode: 'hy_pharmacology', label: 'HY Pharmacology', theme: 'hq-screen--pharm hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyph_qb_seen', setupKey: 'mv_hyph_qb_setup',
-    subjects: [
-      { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
-    ],
-    data: {
-      psych: { cases: RP_CASES, chapters: RP_CHAPTERS },
-    },
-    kicker: 'HY Pharmacology · Qbank', h1: ['Name the ', 'drug', '.'],
-    blurb: 'Uses, mechanisms, side effects, interactions and antidotes, against the clock. Tap the drug, then tap the clues to see why.',
-    ask: 'Which drug?',
-  },
-  // HY Bigotry: who walks in with what. The patient's ancestry, place or
-  // exposure is the key clue (hyd/bigotry/bigotryCases.js). Shows the ward
-  // list with progress and a per-question list with each rating.
-  bigotry: {
-    ...HYF,
-    mode: 'hy_bigotry', label: 'HY Bigotry', theme: 'hq-screen--bigotry hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyb_qb_seen', setupKey: 'mv_hyb_qb_setup',
-    sqlFile: 'hy-bigotry-ratings-migration.sql',
-    // Its own opener (BigotrySetup), no wards and no Settings sheet: fixed
-    // display prefs under their own key so HY Fun's settings never reach it.
-    caseFiles: true, noSettings: true, prefsKey: 'mv_hyb_prefs_v1', prefDefaults: { ...HYF.prefDefaults, look: 'arcade', split: 'stacked' },
-    subjects: BIGOTRY_SUBJECTS, data: BIGOTRY_DATA,
-    kicker: 'HY Bigotry · Qbank', h1: ['Who walks ', 'in', '?'],
-    blurb: 'Every vignette tells you who the patient is before what is wrong: ancestry, where they live or travelled, what they do. Name the classic diagnosis, then tap the bold clue to see why it matters. These raise the odds; they never settle the diagnosis.',
-    ask: 'Most likely diagnosis?',
-  },
-  // HY Risk Factors: the "#1 risk factor / most common cause / most serious
-  // complication" list as quick cards (hyd/risk/riskCases.js). Subjects are
-  // systems; wards are the kind of fact.
-  risk: {
-    ...HYF,
-    mode: 'hy_risk', label: 'Risk Factors', theme: 'hq-screen--risk hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyr_qb_seen', setupKey: 'mv_hyr_qb_setup',
-    sqlFile: 'hy-risk-ratings-migration.sql',
-    // One-line facts: no lab table, and each card's recall line is already
-    // "question: answer", so it is shown as written (not split into clozes).
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: RISK_SUBJECTS, data: RISK_DATA,
-    kicker: 'Risk Factors · Qbank', h1: ['Number ', 'one', '?'],
-    blurb: 'The #1 risk factor, the most common cause, the most serious complication: the one-liners the boards love, system by system. Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best answer?',
-  },
-  // HY Anatomy: the "100 most important D&GA conceptions" notes as quick
-  // cards (hyd/anatomy/anatomyCases.js). Subjects are regions; wards are the
-  // kind of fact (development, clinical, landmarks, nerves, bones, vessels).
-  anatomy: {
-    ...HYF,
-    mode: 'hy_anatomy', label: 'HY Anatomy', theme: 'hq-screen--anat hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hya_qb_seen', setupKey: 'mv_hya_qb_setup',
-    sqlFile: 'hy-anatomy-ratings-migration.sql',
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: ANAT_SUBJECTS, data: ANAT_DATA,
-    kicker: 'HY Anatomy · Qbank', h1: ['Know your ', 'anatomy', '.'],
-    blurb: 'The 100 anatomy and embryology concepts the boards keep testing: nerve injuries, landmarks, vessels, hernias, clefts and cysts, region by region. Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best answer?',
-  },
-  // HY Screening: the USPSTF screening recommendations (Grade A & B, plus
-  // the C / D / I and newborn lists) as quick cards
-  // (hyd/screening/screeningCases.js). Subjects are areas of practice; wards
-  // are the kind of fact (who and when, test and interval, grade, do not screen).
-  screening: {
-    ...HYF,
-    mode: 'hy_screening', label: 'HY Screening', theme: 'hq-screen--scr hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hys_qb_seen', setupKey: 'mv_hys_qb_setup',
-    sqlFile: 'hy-screening-ratings-migration.sql',
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: SCREEN_SUBJECTS, data: SCREEN_DATA,
-    kicker: 'HY Screening · Qbank', h1: ['Who gets ', 'screened', '?'],
-    blurb: 'The USPSTF screening recommendations the boards test: who, at what age, with which test, how often, and what not to screen. Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best answer?',
-  },
-  // HY Prognosis: the board prognosis points (natural course, prognostic
-  // factors, long-term risk, counselling) as quick cards
-  // (hyd/prognosis/prognosisCases.js). Subjects are systems.
-  prognosis: {
-    ...HYF,
-    mode: 'hy_prognosis', label: 'HY Prognosis', theme: 'hq-screen--prog hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hypg_qb_seen', setupKey: 'mv_hypg_qb_setup',
-    sqlFile: 'hy-prognosis-ratings-migration.sql',
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: PROG_SUBJECTS, data: PROG_DATA,
-    kicker: 'HY Prognosis · Qbank', h1: ['What happens ', 'next', '?'],
-    blurb: 'The prognosis questions the boards love: how a disease runs, what predicts a good or bad outcome, the long-term risks and what to tell the patient. Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best answer?',
-  },
-  // Best Next Step (Step 2 CK HY Fun): every disease in the Step 2 CK GI
-  // chapter as its best initial test, most accurate test, next step or
-  // treatment (hyd/nextstep/nextStepCases.js), with the chapter's figures.
-  nextstep: {
-    ...HYF,
-    mode: 'hy_next_step', label: 'Best Next Step', theme: 'hq-screen--nstep hq-screen--uwc hq-screen--hyf',
-    seenKey: 'mv_hyns_qb_seen', setupKey: 'mv_hyns_qb_setup',
-    sqlFile: 'hy-next-step-ratings-migration.sql',
-    labs: null, allLabs: null, plainRecall: true,
-    subjects: NS_SUBJECTS, data: NS_DATA,
-    kicker: 'Best Next Step · Step 2 CK', h1: ['What do you do ', 'next', '?'],
-    blurb: 'Step 2 CK, one vignette at a time: the best initial test, the most accurate test, the next step in management or the treatment. The GI chapter in full, plus every card from your Anki deck (marked 🃏 Also in your Anki). Tap an answer, then tap the bold clue to see why.',
-    ask: 'Best next step?',
-  },
-  // MW Concise: original short cases on the concepts the MW nephrology (and
-  // later other) questions test. Each case carries its own answer choices
-  // (a + wrong), 40 s to answer and 45 s to read, and each system has its
-  // own colours (subjectTheme).
-  uwc: {
-    mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
-    reportBank: 'mw_concise', // "Report & skip" on a faulty case (QuestionIssues)
-    extras: true, // display settings + the MW Original side panel (UwcExtras)
-    // Setup can pick cases by the rating their MW Original question got in
-    // Medworld (medworld_question_ratings, matched on each case's `src`).
-    origRatings: true,
-    subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro' },
-    seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
-    answerS: 40, readS: 45, sqlFile: 'uw-concise-ratings-migration.sql',
-    labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
-    subjects: [
-      { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
-      { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
-      { id: 'pulm', name: 'Pulmonology', icon: '🫁', open: true },
-      { id: 'repro', name: 'Reproductive', icon: '🤰', open: true },
-      { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
-      { id: 'cardio', name: 'Cardiology', icon: '🫀', open: true },
-      { id: 'hemonc', name: 'Hematology & Oncology', icon: '🩸', open: true },
-      { id: 'micro', name: 'Microbiology', icon: '🦠', open: true },
-    ],
-    data: {
-      nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
-      endo: { cases: UWC_ENDO_CASES, chapters: UWC_ENDO_CHAPTERS },
-      pulm: { cases: UWC_PULM_CASES, chapters: UWC_PULM_CHAPTERS },
-      repro: { cases: UWC_REPRO_CASES, chapters: UWC_REPRO_CHAPTERS },
-      immuno: { cases: UWC_IMMUNO_CASES, chapters: UWC_IMMUNO_CHAPTERS },
-      cardio: { cases: UWC_CARDIO_CASES, chapters: UWC_CARDIO_CHAPTERS },
-      hemonc: { cases: UWC_HEMONC_CASES, chapters: UWC_HEMONC_CHAPTERS },
-      micro: { cases: UWC_MICRO_CASES, chapters: UWC_MICRO_CHAPTERS },
-    },
-    kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
-    wordmark: ['Medworld', 'Concise'], // a plain title only: no kicker, blurb or stats
-    blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 45 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
-    ask: 'Best answer?',
-  },
-};
 const answerSOf = (bank) => bank.answerS || 40;
-// Admin list of reported MW Concise cases: "Nephrology · Acid–base" beside an id.
-let caseLabels = null;
-function describeCase(id) {
-  if (!caseLabels) {
-    caseLabels = new Map();
-    const b = BANKS.uwc;
-    for (const subj of b.subjects) {
-      for (const c of b.data[subj.id]?.cases || []) {
-        const ch = CHAPTERS.find(x => x.id === c.chapter);
-        caseLabels.set(String(c.id), [subj.name, ch?.name].filter(Boolean).join(' · '));
-      }
-    }
-  }
-  return caseLabels.get(String(id)) || null;
-}
 // The setup blurb with the student's own clock lengths (MW Concise settings).
 function timedBlurb(text, answerS, readS) {
   let t = String(text || '');
@@ -343,7 +62,7 @@ const themeOf = (bank, subject) => bank.subjectTheme?.[subject] || bank.theme;
 // The choices on a card: HY cases offer their look-alike cases; MW Concise
 // cases carry their own (a = the answer, wrong = { choice: why it is ruled out }).
 const LETTERS = 'ABCDEFGHIJ';
-function choicesOf(c) {
+function choicesOf(c, bank) {
   // MW Concise case with its MW Original question's options loaded (c.orig):
   // those options, in their order, with the original correct letter. A
   // Concise why-not note still shows where the option text matches.
@@ -357,9 +76,9 @@ function choicesOf(c) {
     return { correct: c.a, items: [{ key: c.a, label: c.a, why: c.why || null }, ...Object.entries(c.wrong).map(([k, v]) => ({ key: k, label: k, why: v }))] };
   }
   const look = strongLookalikes(c); // stronger differentials where the case's own were weak
-  return { correct: c.id, items: [c.id, ...Object.keys(look)].map(id => ({ key: id, label: BY_ID[id].name, why: id === c.id ? null : look[id] })) };
+  return { correct: c.id, items: [c.id, ...Object.keys(look)].map(id => ({ key: id, label: bank.byId[id].name, why: id === c.id ? null : look[id] })) };
 }
-const nameOf = (id) => BY_ID[id]?.name || BY_ID[id]?.a || id;
+const nameOf = (bank, id) => bank.byId[id]?.name || bank.byId[id]?.a || id;
 // Table questions (MW Concise "up or down" choices): the case has `cols`, and
 // each choice is its cells joined with ' | ' (eg '↓ | ↑ | ↑').
 const cellsOf = (key) => String(key).split(' | ');
@@ -410,16 +129,15 @@ const showCell = (v) => {
 };
 // An "arrow" question: its choices are a table of ↑ / ↓ (or high / low)
 // cells, eg Ghrelin ↓ | Leptin ↑ | Insulin ↑. MW Concise can skip these.
-function isArrowCase(c) {
+function isArrowCase(c, bank) {
   const t = c.orig ? origTable(c) : c.cols ? { cols: c.cols, cells: null } : null;
   if (!t) return false;
-  return choicesOf(c).items.some(o => (t.cells ? t.cells[o.key] : cellsOf(o.key))?.some(v => cellTone(String(v))));
+  return choicesOf(c, bank).items.some(o => (t.cells ? t.cells[o.key] : cellsOf(o.key))?.some(v => cellTone(String(v))));
 }
-const bankOf = (b) => (typeof b === 'object' && b) || BANKS[b] || BANKS.diseases;
 const dataFor = (bank, subject) => bank.data[subject] || bank.data[bank.subjects[0].id];
 // The Qbank card: Biochemistry keeps its cards in bioQbank.js (its cases also
 // drive the Clinic); Immunology cases carry the card fields themselves.
-const cardOf = (c) => QB[c.id] || c;
+const cardOf = (bank, c) => bank.cards?.[c.id] || c;
 // vs is [id, text] (Biochemistry) or just an id whose why-not line is the text.
 function contrastOf(c, q) {
   if (Array.isArray(q?.vs)) return q.vs;
@@ -467,26 +185,6 @@ const toTop = (smooth = false) => {
   if (el) el.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 };
 const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-
-// Ambient background: drifting glows, floating cells, an ECG trace.
-export function Backdrop({ flash }) {
-  return (
-    <div className={`hq-bg${flash ? ` is-${flash}` : ''}`} aria-hidden="true">
-      <span className="hq-glow hq-glow--a" />
-      <span className="hq-glow hq-glow--b" />
-      <span className="hq-glow hq-glow--c" />
-      {Array.from({ length: 14 }).map((_, i) => <i key={i} className="hq-cell" style={{ '--k': i }} />)}
-      <div className="hq-ecg">
-        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
-          <path d={Array.from({ length: 6 }).map((_, i) => {
-            const x = i * 200;
-            return `${i ? 'L' : 'M'}${x},30 L${x + 70},30 L${x + 80},24 L${x + 90},30 L${x + 100},30 L${x + 106},6 L${x + 114},52 L${x + 120},30 L${x + 140},30 L${x + 155},22 L${x + 170},30 L${x + 200},30`;
-          }).join(' ')} />
-        </svg>
-      </div>
-    </div>
-  );
-}
 
 function Burst({ k }) {
   return (
@@ -916,7 +614,7 @@ function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows
           </section>
         </aside>
       </div>
-      {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
+      {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={bank.describeCase} /></div>}
     </div>
   );
 }
@@ -1180,11 +878,11 @@ function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipA
           <span>{answerS === 0 ? <><b>No</b> clock</> : <><b>{answerS ?? answerSOf(bank)}s</b> per question</>}</span>
         </div>
         {/* Admin only (renders nothing for anyone else): reported cases. */}
-        {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
+        {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={bank.describeCase} /></div>}
       </header>
       )}
 
-      {clinic && bank === BANKS.diseases && cfg.subject === 'biochem' && (
+      {clinic && bank.mode === 'hy_diseases' && cfg.subject === 'biochem' && (
         <div className="hq-modes" role="radiogroup" aria-label="Style">
           <button type="button" role="radio" aria-checked="true" className="hq-mode is-on">
             <b>📝 Qbank</b><small>condensed HY vignettes</small>
@@ -1339,7 +1037,7 @@ function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipA
       </div>
       {/* Admin only (renders nothing for anyone else): reported cases, kept
           out of the wordmark header. */}
-      {bank.wordmark && bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={describeCase} /></div>}
+      {bank.wordmark && bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={bank.describeCase} /></div>}
     </div>
   );
 }
@@ -1902,10 +1600,10 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
 }
 
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport, origFlag = null }) {
-  const q = cardOf(c);
+  const q = cardOf(bank, c);
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
-  const { correct, items } = useMemo(() => choicesOf(c), [c]);
+  const { correct, items } = useMemo(() => choicesOf(c, bank), [c, bank]);
   // MW Original options keep their order; Concise's own choices are shuffled.
   const choices = useMemo(() => (c.orig ? items : shuffle(items)), [items, c.orig]);
   // Table choices: Concise's own `cols` options, or MW Original list answers.
@@ -1934,7 +1632,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     return () => window.removeEventListener('resize', place);
   }, [why, choices]);
   const [left, setLeft] = useState(ANSWER);
-  const labRows = useMemo(() => bank.labs?.(c.id, c) || null, [bank, c]);   // the case table (MW Concise)
+  const labRows = useMemo(() => bank.labs?.(c.id, q) || null, [bank, c.id, q]);   // the case table (MW Concise)
   // The Labs mini-game needs a flag to guess; a row without one only shows in the table.
   // Values the stem gives in words (HY Fun: "C3 is low") are not guessed.
   const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
@@ -1965,7 +1663,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   const right = pick === correct;
   const whyOf = (key) => items.find(o => o.key === key)?.why;
   const whenOf = (key) => items.find(o => o.key === key)?.when;
-  const chapter = CHAPTERS.find(ch => ch.id === c.chapter);
+  const chapter = bank.chapters.find(ch => ch.id === c.chapter);
   const [vsId, vsText] = contrastOf(c, q);
 
   // MW Concise study tools: cross out choices, mark the stem, and say how sure
@@ -2289,7 +1987,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 <small>{right ? 'Correct' : timedOut ? 'Time’s up: the answer is' : 'Not quite: the answer is'}</small>
                 <strong>{c.orig ? correct : cols ? tableText(c, c.a) : (c.name || c.a)}</strong>
               </div>
-              <span className="hq-tag hq-tag--dim hq-verdict-inherit">{INHERIT_LABEL[c.inherit] || c.inherit || c.tag}</span>
+              <span className="hq-tag hq-tag--dim hq-verdict-inherit">{bank.inheritLabel?.[c.inherit] || c.inherit || c.tag}</span>
             </div>
             {conf && !timedOut && (
               <p className={`uwc-conf-read is-${conf}-${right ? 'right' : 'wrong'}`}>
@@ -2308,7 +2006,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 x={q?.x || c.learn?.plain}
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
-                vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(BY_ID[vsId]) || vsId, text: vsText } : null}
+                vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(bank.byId[vsId]) || vsId, text: vsText } : null}
                 rows={[] /* why-nots open by tapping a choice, not listed here */}
                 title={bank.hyf && !bank.plainRecall ? (c.orig ? correct : cols ? null : (shortName(c) || c.a || null)) : null}
                 pick={pick}
@@ -2330,7 +2028,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
 
             {vsId && (
               <div className="hq-vs">
-                <span className="hq-vs-tag">⚖ How it differs from {BY_ID[vsId]?.name}</span>
+                <span className="hq-vs-tag">⚖ How it differs from {bank.byId[vsId]?.name}</span>
                 <p>{vsText}</p>
               </div>
             )}
@@ -2342,6 +2040,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
             </>}
 
+            <QuestionNotes bank={bank.mode} id={c.id} />
             {canRate && <RatingBar current={rating} onRate={rateAndAdvance} problem={ratingProblem} sqlFile={bank.sqlFile} />}
 
             <button type="button" className="hq-next" onClick={advance}>
@@ -2394,7 +2093,7 @@ function RatingTally({ ids, ratings }) {
 
 // Results by confidence (MW Concise): calibration at a glance, then the two
 // lists worth reviewing first: confident misses and lucky guesses.
-function ConfidenceReport({ log }) {
+function ConfidenceReport({ bank, log }) {
   const rated = log.filter(r => r.conf);
   if (!rated.length) return null;
   const n = (conf, right) => rated.filter(r => r.conf === conf && r.right === right);
@@ -2423,14 +2122,14 @@ function ConfidenceReport({ log }) {
       {cells.filter(cl => cl.note && cl.list.length).map(cl => (
         <div key={cl.k} className={`uwc-calib-list is-${cl.tone}`}>
           <span>{cl.note}</span>
-          <ul>{cl.list.map(r => <li key={r.id}>{nameOf(r.id)}</li>)}</ul>
+          <ul>{cl.list.map(r => <li key={r.id}>{nameOf(bank, r.id)}</li>)}</ul>
         </div>
       ))}
     </section>
   );
 }
 
-function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings }) {
+function Summary({ bank, log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings }) {
   const got = log.filter(r => r.right).length;
   const pct = log.length ? Math.round((got / log.length) * 100) : 0;
   const msg = pct >= 90 ? 'Outstanding!' : pct >= 70 ? 'Great work!' : pct >= 50 ? 'Solid. Keep going.' : 'Every miss is a fact learned.';
@@ -2441,12 +2140,12 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings
       </div>
       <h2>{msg}</h2>
       <p className="hq-summary-sub">Best streak 🔥 {bestStreak}</p>
-      <ConfidenceReport log={log} />
+      <ConfidenceReport bank={bank} log={log} />
       <ul className="hq-summary-list">
         {log.map((r, i) => (
           <li key={r.id} className={r.right ? 'is-right' : 'is-wrong'} style={{ '--i': i }}>
             <span aria-hidden="true">{r.right ? '✓' : '✕'}</span>
-            {nameOf(r.id)}
+            {nameOf(bank, r.id)}
             {r.conf && <em className={`uwc-conf-tag is-${r.conf}`}>{r.conf === 'sure' ? 'sure' : 'unsure'}</em>}
           </li>
         ))}
@@ -2461,8 +2160,7 @@ function Summary({ log, bestStreak, onAgain, onSetup, onExit, exitLabel, ratings
   );
 }
 
-export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel = 'HY Fun', clinic, onClinic, progress, stats, onResult }) {
-  const bank = bankOf(bankKey);
+export default function HydQbank({ bank, onExit, exitLabel = 'HY Fun', clinic, onClinic, progress, stats, onResult }) {
   const [phase, setPhase] = useState('setup');   // setup | run | summary
   const [queue, setQueue] = useState([]);
   const [index, setIndex] = useState(0);
@@ -2471,6 +2169,12 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   const [best, setBest] = useState(0);
   const [flash, setFlash] = useState(null);
   const [paused, setPaused] = useState(false);
+  // A friend's shared question opened over this: pause (resume as usual).
+  useEffect(() => {
+    const pause = () => setPaused(true);
+    window.addEventListener(PAUSE_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_EVENT, pause);
+  }, []);
   const [subject, setSubject] = useState(() => readSetup(bank).subject);
   const [musicOn, setMusicOn] = useState(hydMusicPref);
   const music = useRef(null);
@@ -2493,8 +2197,9 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
   // Daily Activity + Study Time: one session per cycle (questions answered,
   // correct, active seconds), sent when the results show or the page is left.
   // Active only while a question is on screen and not paused.
-  const study = useStudySession({ mode: bank.mode, active: phase === 'run' && !paused, subject: SUBJECT_NAME[subject] || null });
-  useStudyActivity(bank.label, SUBJECT_NAME[subject] || null, bank.mode);
+  const subjectName = SUBJECT_NAME[subject] || bank.subjects.find(s => s.id === subject)?.name;
+  const study = useStudySession({ mode: bank.mode, active: phase === 'run' && !paused, subject: subjectName || null });
+  useStudyActivity(bank.label, subjectName || null, bank.mode);
   // Ratings: this cycle's (shown under each explanation), and every rating
   // in this bank (for the setup's "study by rating" filter; reloaded on setup).
   const runIds = useMemo(() => queue.map(c => c.id), [queue]);
@@ -2531,7 +2236,7 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
     for (let i = 0; i < pool.length && out.length < want;) {
       const chunk = pool.slice(i, i + Math.max(10, Math.ceil((want - out.length) * 1.3)));
       i += chunk.length;
-      out.push(...(await withOriginalOptions(chunk)).filter(c => !isArrowCase(c)));
+      out.push(...(await withOriginalOptions(chunk)).filter(c => !isArrowCase(c, bank)));
     }
     return out.slice(0, want);
   }
@@ -2615,14 +2320,14 @@ export default function HydQbank({ bank: bankKey = 'diseases', onExit, exitLabel
             } : null}
           />
         )}
-        {phase === 'summary' && <Summary log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}
+        {phase === 'summary' && <Summary bank={bank} log={log} bestStreak={best} onAgain={again} onSetup={() => setPhase('setup')} onExit={onExit} exitLabel={exitLabel} ratings={ratings} />}
       </div>
       {reportC && (
         <ReportIssueDialog
           bank={bank.reportBank}
           questionId={reportC.c.id}
-          subject={SUBJECT_NAME[subject] || subject || null}
-          snippet={cardOf(reportC.c)?.s || reportC.c.hint || ''}
+          subject={subjectName || subject || null}
+          snippet={cardOf(bank, reportC.c)?.s || reportC.c.hint || ''}
           skipping={reportC.skipping}
           onCancel={() => setReportC(null)}
           onSent={() => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { useGameSettings } from '../contexts/GameSettingsContext';
 import './MinigamesPage.css';
 
@@ -291,21 +291,16 @@ const FOLDERS = [
 
 const GAME_BY_ID = Object.fromEntries(MINIGAMES.map(g => [g.id, g]));
 
-function folderFromUrl() {
-  try {
-    const id = new URLSearchParams(window.location.search).get('folder');
-    return FOLDERS.some(f => f.id === id) ? id : null;
-  } catch { return null; }
-}
 
 function GameTile({ g }) {
+  const navigate = useNavigate();
   const Tag = g.soon ? 'div' : 'button';
   return (
     <Tag
       style={{ '--mg-accent': g.accent }}
       {...(g.soon
         ? { 'aria-disabled': 'true' }
-        : { type: 'button', onClick: () => { window.location.href = g.route; } })}
+        : { type: 'button', onClick: () => { navigate(g.route); } })}
       className={`mg-tile${g.soon ? ' is-soon' : ''}`}
     >
       <span className="mg-tile-art">
@@ -374,29 +369,21 @@ export default function MinigamesPage() {
     ? settings.minigamesTheme
     : 'default';
 
-  const [folder, setFolder] = useState(folderFromUrl);
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const folder = params.get('folder');
   const open = FOLDERS.find(f => f.id === folder) || null;
 
-  // Back/forward move between the folder list and an open folder.
-  useEffect(() => {
-    const onPop = () => setFolder(folderFromUrl());
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, []);
-
   const openFolder = (id) => {
-    const url = new URL(window.location.href);
-    if (id) {
-      url.searchParams.set('folder', id);
-      window.history.pushState({ mgFolder: id }, '', url);
+    if (!id && state?.mgFolder) {
+      navigate(-1);
     } else {
-      // Closing a folder this page opened steps back through history; one
-      // reached from a shared link has no entry of ours, so just rewrite it.
-      if (window.history.state?.mgFolder) { window.history.back(); return; }
-      url.searchParams.delete('folder');
-      window.history.replaceState(null, '', url);
+      const next = new URLSearchParams(params);
+      if (id) next.set('folder', id);
+      else next.delete('folder');
+      setParams(next, { replace: !id, state: id ? { mgFolder: id } : null });
     }
-    setFolder(id);
     window.scrollTo(0, 0);
   };
 

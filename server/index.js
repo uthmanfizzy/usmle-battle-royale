@@ -110,7 +110,7 @@ const corsOptions = {
     callback(null, true);
   },
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"],
-  allowedHeaders: ["Content-Type", "Authorization", "x-admin-password", "x-admin-key"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-admin-password", "x-admin-key", "x-note-device"],
   credentials: false
 };
 
@@ -819,7 +819,12 @@ const clueLadder = require('./clueladder/game')({
 });
 // System Sprint: rapid-fire HY questions on one system (server/systemsprint).
 // The bank is code, run its check.js.
+const sprintSecret = process.env.JWT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || JWT_SECRET;
 const systemSprint = require('./systemsprint/game')({
+  secret: sprintSecret,
+  store: require('./systemsprint/checkpoints').createStore(
+    process.env.SUPABASE_SERVICE_ROLE_KEY && supabase?.storage, sprintSecret
+  ),
   io, lobbies,
   shuffle:      (arr) => shuffle(arr),
   awardXP:      (lobby, sorted) => awardXP(lobby, sorted),
@@ -827,6 +832,17 @@ const systemSprint = require('./systemsprint/game')({
   // Image mode's figures, imported through Admin (never in this repo).
   getImageUrls: () => gameSettings.psychosisImages || {},
 });
+// Railway replaces the process during deploys. Close transports first so
+// disconnect handlers freeze the clocks, then drain outstanding writes.
+process.once('SIGTERM', () => {
+  const deadline = setTimeout(() => process.exit(0), 4000);
+  io.close();
+  systemSprint.flush().finally(() => {
+    clearTimeout(deadline);
+    process.exit(0);
+  });
+});
+
 const globalLeaderboard = new Map(); // username → { wins, gamesPlayed, highScore }
 
 // ── Admin auth ─────────────────────────────────────────────────────────────────
@@ -924,7 +940,7 @@ function optionalAuth(req, _res, next) {
 //   OWNER      — the x-admin-password header. Unlocks the whole admin panel,
 //                including granting/revoking the flag below. Unchanged.
 //   MODERATOR  — a signed-in user with users.is_admin. Deliberately NOT panel
-//                access: exactly two powers, official highlights and retiring a
+//                access: official highlights, question notes and retiring a
 //                bad question. Nothing here can reach settings, users, imports
 //                or anything else, so a compromised moderator account can only
 //                affect question content — and retiring is reversible.
@@ -4202,7 +4218,7 @@ const onlineUsers = new Map(); // userId -> socketId
 // to its default here, which must match comingSoon in client/src/onlineModes.js.
 const ONLINE_MODE_IDS = [
   'battle_royale', 'speed_race', 'scan_master', 'clue_ladder', 'system_sprint', 'buzz_fun',
-  'medathon', 'medjinx', 'trivia_pursuit', 'hy_blitz', 'clinical_dungeon', 'pvp_duel',
+  'medathon', 'medjinx', 'trivia_pursuit', 'hy_blitz', 'clinical_dungeon', 'pvp_duel', 'minigame_haven',
 ];
 const ONLINE_MODES_OFF_BY_DEFAULT = new Set(['battle_royale']);
 function modeEnabled(modeId) {
@@ -4279,8 +4295,15 @@ async function sendLobbyInvite(fromUserId, toUserId, lobby) {
     players: lobby.players.size,
     timestamp: new Date().toISOString(),
   });
+  // Also into their chat with the sender (Friends → Messages).
+  social.postInviteMessage(fromUserId, toUserId, {
+    lobbyCode: lobby.id, gameMode: lobby.gameMode,
+    fromProfile: { id: fromUserId, username: fromUsername, avatar_url: fromAvatar },
+  }).catch(e => console.warn('[invite] chat message failed —', e.message));
   return { ok: true };
 }
+
+require('./havenRooms')(io, () => modeEnabled('minigame_haven'));
 
 io.on('connection', (socket) => {
   console.log('[+] connected:', socket.id, socket.userId ? `(user ${socket.userId})` : '');
@@ -5033,6 +5056,9 @@ io.on('connection', (socket) => {
   socket.on('disconnect', async () => {
     console.log('[-] disconnected:', socket.id);
 
+    // Reserve the seat before awaiting presence writes. A replacement socket
+    // may already be rejoining while the database is still responding.
+    const heldSprint = systemSprint.disconnect(socket);
     // Update user online status
     const userId = socket.userId;
     if (userId) {
@@ -5051,6 +5077,8 @@ io.on('connection', (socket) => {
 
       socket.broadcast.emit('user_status_change', { userId, online: false });
     }
+
+    if (heldSprint) return;
 
     // Buzz Fun holds the seat for a minute: a dropped connection (a phone
     // that locked, a Wi-Fi blip) comes back as a NEW socket, and dropping
@@ -5173,6 +5201,7 @@ io.on('connection', (socket) => {
     lobby.answers.delete(socket.id);
 
     if (lobby.players.size === 0) {
+      if (lobby.ss) systemSprint.reset(lobby);
       clearTimer(lobby);
       lobbies.delete(lobby.id);
       console.log(`Lobby ${lobby.id} closed (empty)`);
@@ -5441,9 +5470,10 @@ require('./fajourney').mount(app, { rateLimit, requireAuth, getSupabase: () => s
 require('./innercircle').mount(app, { rateLimit });
 // HY Blitz — two-player rapid-fire HY questions (server/hyblitz); lobbies over the socket.
 // Friends: direct messages + the opt-in live "questions today" counter (server/social).
-const social = require('./social')({ app, supabase, requireAuth, rateLimit });
+const social = require('./social')({ app, supabase, requireAuth, rateLimit, io });
 // My knowledge gaps, for "Talk to ChatGPT about my gaps" (/my-gaps).
 require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
+require('./questionNotes')({ app, getSupabase: () => supabase, optionalAuth, moderatorFrom, rateLimit });
 // Matches counted on the server go on the live counter when they are logged.
 const logStudySessionCounted = (o) => {
   if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });
@@ -6477,7 +6507,7 @@ app.post('/api/journey-questions/:questionId/rate', requireAuth, async (req, res
 // the journey id, eg neuro-acute-stroke) needs fa-journey-migration.sql.
 // past_usmle (Past USMLE, question_id = <paper id>-<index>, eg s1-2023-06-12)
 // needs past-usmle-ratings-migration.sql.
-const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle'];
+const FA_RATING_MODES = ['fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle', 'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid', 'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step', 'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch', 'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid', 'hy_words', 'fa_journey', 'past_usmle', 'cms_forms'];
 const FA_QID = /^[A-Za-z0-9_-]{1,64}$/;
 
 app.post('/api/fa-ratings', requireAuth, async (req, res) => {
@@ -8839,6 +8869,7 @@ app.get('/auth/google', (req, res, next) => {
 });
 
 const FRONTEND_URL = 'https://client-flax-psi-53.vercel.app';
+require('./taskInbox').attach({ app, io, supabase, requireAuth, verifyToken, rateLimit, secret: JWT_SECRET, subject: FRONTEND_URL });
 
 app.get('/auth/google/callback', (req, res) => {
   if (!process.env.GOOGLE_CLIENT_ID) {
@@ -11195,6 +11226,31 @@ async function lbUsers(ids) {
 
 // Turn a full ranking (every ranked user id, best first) into the board shape.
 // `extra(id)` adds the board's own numbers to each row.
+// Filter the complete cached order before applying LB_LIMIT. Membership is
+// always resolved for the authenticated viewer, never stored in the shared cache.
+async function leaderboardScope(ids, scope, viewer) {
+  if (scope !== 'friends' && scope !== 'clan') return ids;
+  if (!viewer || !UUID_RE.test(viewer)) return [];
+  const include = new Set([viewer]);
+  if (scope === 'friends') {
+    const { data, error } = await supabase.from('friends')
+      .select('user_id, friend_id').eq('status', 'accepted')
+      .or(`user_id.eq.${viewer},friend_id.eq.${viewer}`);
+    if (error) throw error;
+    for (const row of data || []) include.add(row.user_id === viewer ? row.friend_id : row.user_id);
+  } else {
+    const membership = await supabase.from('clan_members').select('clan_id')
+      .eq('user_id', viewer).maybeSingle();
+    if (membership.error) throw membership.error;
+    if (!membership.data?.clan_id) return [];
+    const members = await supabase.from('clan_members').select('user_id')
+      .eq('clan_id', membership.data.clan_id);
+    if (members.error) throw members.error;
+    for (const row of members.data || []) include.add(row.user_id);
+  }
+  return ids.filter(id => include.has(id));
+}
+
 async function lbFromRanking(sortedIds, extra, meId) {
   const top = sortedIds.slice(0, LB_LIMIT);
   const meIdx = meId ? sortedIds.indexOf(meId) : -1;
@@ -11344,7 +11400,8 @@ app.get('/api/leaderboard/study', optionalAuth, async (req, res) => {
         .sort((a, b) => tally[b].seconds - tally[a].seconds || tally[b].days - tally[a].days);
       return { sortedIds, tally };
     });
-    res.json(await lbFromRanking(sortedIds, (id) => ({
+    const ranked = await leaderboardScope(sortedIds, req.query.scope, req.userId);
+    res.json(await lbFromRanking(ranked, (id) => ({
       study_seconds: tally[id].seconds,
       study_days: tally[id].days,
     }), req.userId));
@@ -11535,7 +11592,8 @@ app.get('/api/leaderboard/mode/:mode', optionalAuth, async (req, res) => {
         });
       return { sortedIds, tally };
     });
-    res.json(await lbFromRanking(sortedIds, (id) => {
+    const ranked = await leaderboardScope(sortedIds, req.query.scope, req.userId);
+    res.json(await lbFromRanking(ranked, (id) => {
       const t = tally[id];
       return {
         mode_games: t.games,
@@ -15139,13 +15197,16 @@ const FA_STUDY_MODES = {
   hy_pharmacology_rapid: { perItem: 30 },
   hy_words: { perItem: 20 },                     // HY Words: one buzzword per card
   anki: { perItem: 60 },                         // an Anki card: read, flip, rate
+  nbme: { perItem: 240 },                        // NBME Forms: a full vignette (90 s exam pace) and, in Learn, its explanation
+  cms_forms: { perItem: 240 },                   // CMS Forms: the same full-vignette format
+  cms_concise: { perItem: 150 },                 // CMS Concise: a short case and its HY explanation
   // Minigames (client/src/StudyTracked.jsx wraps their routes): time only.
   // They mix learning screens with play, so there is no question count to
   // cap by; `items` is the session's active minutes, rounded up, and the
   // credit is capped at a minute each.
   ...Object.fromEntries([
     'ecg_reader', 'abg_reader', 'muscle_mapper', 'biostats_lab', 'spot_the_diagnosis',
-    'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops',
+    'genetics_roulette', 'drug_match', 'lab_range', 'murmurs', 'pv_loops', 'minigame_haven',
     'clot_cascade', 'vitamin_vault', 'pathway_navigator', 'onco_atlas', 'classic_patient',
     'past_step1',
   ].map(m => [m, { perItem: 60, timeOnly: true }])),
@@ -19023,6 +19084,12 @@ app.get('/api/quest-progress', requireAuth, async (req, res) => {
       .eq('user_id', userId)
       .eq('date', today);
 
+    if (req.query.lifetime === '1') {
+      const { count, error } = await supabase.from('player_quest_progress')
+        .select('quest_id', { count: 'exact', head: true })
+        .eq('user_id', userId).eq('completed', true);
+      return res.json({ progress: data || [], date: today, completedTotal: error ? null : count });
+    }
     res.json({ progress: data || [], date: today });
   } catch (err) {
     res.json({ progress: [], error: err.message });

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { PAUSE_EVENT } from '../questionShare';
 import ECGStrip from '../ecg/ECGStrip';
 import ECG12Lead from '../ecg/ECG12Lead';
 import { twelveLeadCase } from '../ecg/ecgTwelveLead';
@@ -65,6 +66,12 @@ export default function ECGReader({ onExit }) {
   const [bestStreak, setBest] = useState(0);
   const [log, setLog] = useState([]);                 // { caseDef, picked, correct }
   const [paused, setPaused] = useState(false);
+  // A friend's shared question opened over this: pause (resume as usual).
+  useEffect(() => {
+    const pause = () => setPaused(true);
+    window.addEventListener(PAUSE_EVENT, pause);
+    return () => window.removeEventListener(PAUSE_EVENT, pause);
+  }, []);
   const [look, setLook] = useState(() => {
     try { return localStorage.getItem('mv_ecg_look') === 'monitor' ? 'monitor' : 'paper'; } catch { return 'paper'; }
   });

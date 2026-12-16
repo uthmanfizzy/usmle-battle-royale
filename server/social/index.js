@@ -22,6 +22,7 @@
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MSG_MAX = 1000;
+const REACTIONS = new Set(['👍', '❤️', '😂', '😮', '😢', '🔥', '👏', '💪']);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isMissing = (err, table) => {
@@ -29,7 +30,7 @@ const isMissing = (err, table) => {
   return m.includes(table) && /(does not exist|schema cache|Could not find)/i.test(m);
 };
 
-module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }) {
+module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit, io }) {
   // ── friendship helpers ────────────────────────────────────────────────────
   async function friendIdsOf(userId) {
     if (!supabase || !UUID_RE.test(String(userId))) return [];
@@ -51,6 +52,8 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
 
   // Study tracker sessions (request → accept), fed by addAnswered below.
   const study = require('./studySessions')({ app, supabase, requireAuth, rateLimit, areFriends });
+  // Share a question with a friend (question pops up for them).
+  require('./questionShares')({ app, supabase, requireAuth, rateLimit, areFriends, io });
 
   // ══ Live question counter ═════════════════════════════════════════════════
   // The server is the only writer, so an in-memory copy of each row is
@@ -142,7 +145,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
   function isToday(e) {
     if (!e?.day) return false;
     const now = localDay(e.tz);
-    return !now || now === e.day;
+    return (now || new Date().toISOString().slice(0, 10)) === e.day;
   }
   function todayOf(e) { return isToday(e) ? e.count : 0; }
   // Today's split by length; null when the server can't keep it (no column).
@@ -206,13 +209,13 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     res.json({ available: liveAvailable, share });
   });
 
-  // Friends' counts. Empty unless the viewer shares too, and only friends
-  // who share are included.
+  // Always include the caller's own day. Friends' totals require mutual sharing.
   app.get('/api/live/friends', requireAuth, async (req, res) => {
     try {
       const me = await loadOne(req.userId);
       if (!liveAvailable) return res.json({ available: false, share: false, friends: {} });
-      if (!me.share) return res.json({ available: true, share: false, friends: {} });
+      const own = { available: true, share: me.share, me: todayOf(me), meKinds: kindsOf(me) };
+      if (!me.share) return res.json({ ...own, friends: {} });
       const ids = await friendIdsOf(req.userId);
       await loadMany(ids);
       const friends = {};
@@ -221,7 +224,7 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
         if (!e?.share) continue;
         friends[id] = { today: todayOf(e), kinds: kindsOf(e), lastAnswerAt: e.lastAt };
       }
-      res.json({ available: true, share: true, me: todayOf(me), meKinds: kindsOf(me), friends });
+      res.json({ ...own, friends });
     } catch (err) {
       console.warn('[/api/live/friends] failed —', err.message);
       res.status(500).json({ error: 'Could not load friends.' });
@@ -272,7 +275,9 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
     const side = (from, to) => {
       let q = supabase
         .from('direct_messages')
-        .select('id, sender_id, recipient_id, body, created_at, read_at')
+        // Keep chat readable before message-reactions-migration.sql is applied.
+        // Only the public message fields are returned below.
+        .select('*')
         .eq('sender_id', from)
         .eq('recipient_id', to)
         .order('created_at', { ascending: false })
@@ -295,7 +300,46 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
         .is('read_at', null);
       if (upErr) console.warn('[messages] mark read failed —', upErr.message);
     }
-    res.json({ available: true, messages });
+    res.json({ available: true, messages: messages.map(m => ({
+      id: m.id, sender_id: m.sender_id, recipient_id: m.recipient_id,
+      body: m.body, created_at: m.created_at, read_at: m.read_at,
+      sender_reaction: m.sender_reaction ?? null, recipient_reaction: m.recipient_reaction ?? null,
+    })) });
+  });
+
+  // Each participant updates only their column, so simultaneous reactions coexist.
+  app.put('/api/messages/:id/reaction', requireAuth, rateLimit(60, 60 * 1000), async (req, res) => {
+    const me = req.userId;
+    const id = req.params.id;
+    const emoji = req.body?.emoji;
+    if (!UUID_RE.test(id) || (emoji !== null && !REACTIONS.has(emoji))) {
+      return res.status(400).json({ error: 'Invalid message or reaction.' });
+    }
+    if (!supabase) return res.status(503).json({ error: 'Messaging unavailable.' });
+    const { data: message, error: lookupError } = await supabase.from('direct_messages')
+      .select('sender_id, recipient_id').eq('id', id).maybeSingle();
+    if (lookupError) return dmFail(res, lookupError, 'reaction lookup');
+    if (!message || (me !== message.sender_id && me !== message.recipient_id)) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+    const sender = me === message.sender_id;
+    const other = sender ? message.recipient_id : message.sender_id;
+    if (!(await areFriends(me, other))) return res.status(403).json({ error: 'You can only react in a friend chat.' });
+
+    const column = sender ? 'sender_reaction' : 'recipient_reaction';
+    const { data, error } = await supabase.from('direct_messages')
+      .update({ [column]: emoji }).eq('id', id).eq(sender ? 'sender_id' : 'recipient_id', me)
+      .select('id').maybeSingle();
+    if (error && isMissing(error, column)) {
+      return res.status(503).json({ error: 'Reactions need a database update.' });
+    }
+    if (error) return dmFail(res, error, 'reaction');
+    if (!data) return res.status(404).json({ error: 'Message not found.' });
+    const change = { id, userId: me, emoji };
+    res.json(change);
+    if (io) {
+      for (const userId of [me, other]) io.to(`user_${userId}`).emit('message_reaction', change);
+    }
   });
 
   app.post('/api/messages', requireAuth, rateLimit(30, 60 * 1000), async (req, res) => {
@@ -313,7 +357,39 @@ module.exports = function attachSocial({ app, supabase, requireAuth, rateLimit }
       .single();
     if (error) return dmFail(res, error, 'send');
     res.json({ available: true, message: data });
+    // Ping the recipient on any page they have open (top-right card).
+    if (io) {
+      try {
+        const { data: from } = await supabase.from('users').select('id, username, avatar_url').eq('id', me).maybeSingle();
+        io.to(`user_${to}`).emit('direct_message', { ...data, from: from || { id: me } });
+      } catch (e) { console.warn('[messages] ping failed —', e.message); }
+    }
   });
 
-  return { addAnswered, get dmAvailable() { return dmAvailable; } };
+  // A game invite also lands in the chat with that friend, so it is still
+  // there after the pop-up card goes. The client shows a Join button on it
+  // (FriendChat parses the "Lobby CODE" ending).
+  const MODE_NAMES = {
+    battle_royale: 'Battle Royale', speed_race: 'Speed Race', trivia_pursuit: 'Trivia Pursuit',
+    buzz_fun: 'Buzz Fun', scan_master: 'Scan Master', pvp_duel: 'PvP Duel', medjinx: 'MedJinx',
+    clue_ladder: 'Clue Ladder', system_sprint: 'Psychosis', medathon: 'Medathon',
+  };
+  async function postInviteMessage(from, to, { lobbyCode, gameMode, fromProfile } = {}) {
+    if (!supabase || !dmAvailable || !UUID_RE.test(String(from)) || !UUID_RE.test(String(to)) || !lobbyCode) return;
+    const body = `🎮 Invited you to play ${MODE_NAMES[gameMode] || 'a match'} · Lobby ${lobbyCode}`;
+    const { data, error } = await supabase
+      .from('direct_messages')
+      .insert({ sender_id: from, recipient_id: to, body })
+      .select('id, sender_id, recipient_id, body, created_at, read_at')
+      .single();
+    if (error) {
+      if (isMissing(error, 'direct_messages')) dmAvailable = false;
+      else console.warn('[messages] invite message failed —', error.message);
+      return;
+    }
+    // `invite: true`: the invite card already pinged them, so no message card.
+    if (io) io.to(`user_${to}`).emit('direct_message', { ...data, invite: true, from: fromProfile || { id: from } });
+  }
+
+  return { addAnswered, postInviteMessage, get dmAvailable() { return dmAvailable; } };
 };

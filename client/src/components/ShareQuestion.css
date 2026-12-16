@@ -1,0 +1,64 @@
+/* Share a question with a friend (ShareQuestion.jsx) and the pop-up a friend
+   answers it in (QuestionShareInbox.jsx). */
+.sq { position: relative; display: inline-block; margin: 10px 0 4px; font-family: 'Inter', system-ui, sans-serif; text-align: left; }
+.sq-btn {
+  padding: 7px 13px; border-radius: 9px; cursor: pointer;
+  border: 1px solid rgba(160, 110, 255, 0.55); background: rgba(120, 80, 255, 0.16);
+  color: #e6dcff; font: 600 13px 'Inter', system-ui, sans-serif;
+}
+.sq-btn:hover { background: rgba(140, 100, 255, 0.3); }
+.sq-pop {
+  position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 1700;
+  width: min(280px, 86vw); max-height: 320px; overflow-y: auto; padding: 8px;
+  border-radius: 12px; border: 1px solid rgba(160, 110, 255, 0.5);
+  background: #15103a; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6); color: #ece4ff;
+}
+.sq-tip { margin: 2px 4px 6px; font-size: 12px; color: #a99bd9; }
+.sq-pop ul { list-style: none; margin: 0; padding: 0; }
+.sq-pop li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 8px; }
+.sq-pop li:hover { background: rgba(140, 100, 255, 0.14); }
+.sq-av { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #2a1a5e; font: 700 12px 'Inter', sans-serif; }
+.sq-av img { width: 100%; height: 100%; object-fit: cover; }
+.sq-name { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sq-pop li button { padding: 5px 11px; border: 0; border-radius: 7px; cursor: pointer; background: linear-gradient(90deg, #5b7cff, #a04dff); color: #fff; font: 600 12px 'Inter', sans-serif; }
+.sq-pop li button:disabled { opacity: 0.7; cursor: default; }
+.sq-err { grid-column: 2 / -1; color: #ffa3b5; font-size: 11px; }
+
+/* The pop-up: covers the page, so whatever was running waits. */
+.qsi-overlay {
+  position: fixed; inset: 0; z-index: 2147482000;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(5, 4, 18, 0.82); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.qsi {
+  width: min(620px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box;
+  padding: 18px 20px; border-radius: 16px; text-align: left;
+  border: 1px solid rgba(160, 110, 255, 0.55);
+  background: linear-gradient(160deg, #15103a 0%, #0f0b28 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7); color: #ece4ff;
+}
+.qsi-from { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #c9b3ff; }
+.qsi-from b { color: #fff; }
+.qsi-paused { margin-left: auto; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 11px; color: #d8ccff; }
+.qsi-stem { margin: 0 0 12px; font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+.qsi img { display: block; max-width: 100%; max-height: 300px; margin: 0 auto 12px; border-radius: 10px; }
+.qsi-choices { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.qsi-choices button {
+  width: 100%; display: flex; gap: 10px; align-items: flex-start; text-align: left;
+  padding: 10px 12px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
+  color: inherit; font: 15px/1.4 'Inter', system-ui, sans-serif;
+}
+.qsi-choices button:hover:not(:disabled) { background: rgba(140, 100, 255, 0.2); border-color: rgba(160, 110, 255, 0.6); }
+.qsi-choices button:disabled { cursor: default; }
+.qsi-choices b { flex: none; width: 22px; color: #c9b3ff; }
+.qsi-choices .is-right { border-color: #4ade80; background: rgba(74, 222, 128, 0.16); }
+.qsi-choices .is-wrong { border-color: #f87171; background: rgba(248, 113, 113, 0.16); }
+.qsi-verdict { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+.qsi-verdict.is-right { color: #4ade80; }
+.qsi-verdict.is-wrong { color: #fca5a5; }
+.qsi-why { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.qsi-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.qsi-foot button { padding: 8px 16px; border-radius: 9px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: inherit; font: 600 14px 'Inter', sans-serif; }
+.qsi-foot .qsi-go { border: 0; background: linear-gradient(90deg, #5b7cff, #a04dff); color: #fff; }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import HydQbank from './HydQbank';
+import bank from '../hyd/banks/bigotry';
 
 /**
  * HY Bigotry: the HY Fun Qbank on "who walks in with what" — ancestry, place
@@ -17,7 +18,7 @@ export default function HyBigotry({ onExit }) {
   const [stats, setStats] = useState(() => load(STATS));
   return (
     <HydQbank
-      bank="bigotry"
+      bank={bank}
       onExit={onExit}
       exitLabel="HY Fun"
       progress={progress}

@@ -1,3 +1,4 @@
+import QuestionNotes from './QuestionNotes';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { HY_IMAGES, HY_IMAGE_SOURCES } from '../data/nbme/hyImages';
 import { sfx } from '../minigameSfx';
@@ -62,7 +63,7 @@ function Setup({ onStart, onBack, mine, seen, top }) {
   return (
     <div className="nb-page nbi">
       <div className="nb-topline">
-        <button type="button" className="nb-back" onClick={onBack}>← NBME forms</button>
+        <button type="button" className="nb-back" onClick={onBack}>← NBME/CMS forms</button>
         {top}
       </div>
       <header className="nb-hero">
@@ -203,6 +204,7 @@ function Card({ q, idx, total, revealed, onReveal, onNext, onQuit, rating, onRat
 
       {revealed && (
         <div className="nbi-after">
+          <QuestionNotes bank={MODE} id={q.id} />
           {signedIn ? (
             <div className="nbi-rate" role="group" aria-label="How well did you know this?">
               <span className="nbi-rate-head">How well did you know it?</span>
