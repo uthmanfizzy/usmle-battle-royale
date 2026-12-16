@@ -624,6 +624,18 @@ export const PAPERS = [
     source: 'The "sherko" list: one student\'s undated recalls (recall compilation)',
     count: 39, load: () => import('./recallSet82.js').then(m => m.RECALL_SET_82),
   },
+  {
+    id: 's1-x83', step: 1, year: 0, month: null, order: 83,
+    title: 'Recall set 83',
+    source: 'Undated list of 75 recalls with options, partly damaged in the source (recall compilation)',
+    count: 51, load: () => import('./recallSet83.js').then(m => m.RECALL_SET_83),
+  },
+  {
+    id: 's1-x84', step: 1, year: 0, month: null, order: 84,
+    title: 'Recall set 84',
+    source: 'Undated list of 96 topic recalls written as clinical-vignette notes (recall compilation)',
+    count: 58, load: () => import('./recallSet84.js').then(m => m.RECALL_SET_84),
+  },
 
 ];
 
