@@ -254,6 +254,7 @@ export const CMS_CONCISE_FORMS = [
     ['cms-obgyn-6', () => import('./obgyn6Concise.js')],
     ['cms-obgyn-7', () => import('./obgyn7Concise.js')],
     ['cms-obgyn-8', () => import('./obgyn8Concise.js')],
+    ['cms-fm-2', () => import('./fm2Concise.js')],
   ].map(([id, load]) => ({
     id: `${id}-concise`,
     name: `${CMS_FORMS.find(f => f.id === id).name} · Concise`,
