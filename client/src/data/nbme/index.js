@@ -238,6 +238,8 @@ export const CMS_CONCISE_FORMS = [
     ['cms-neuro-5', () => import('./neuro5Concise.js')],
     ['cms-neuro-6', () => import('./neuro6Concise.js')],
     ['cms-neuro-7', () => import('./neuro7Concise.js')],
+    ['cms-neuro-8', () => import('./neuro8Concise.js')],
+    ['cms-im-3', () => import('./im3Concise.js')],
   ].map(([id, load]) => ({
     id: `${id}-concise`,
     name: `${CMS_FORMS.find(f => f.id === id).name} · Concise`,
