@@ -247,6 +247,12 @@ export const PAPERS = [
     count: 108, load: () => import('./recallSet27.js').then(m => m.RECALL_SET_27),
   },
   {
+    id: 's1-2017-08', step: 1, year: 2017, month: 8, day: 30,
+    title: 'August 2017',
+    source: 'One student\'s recalls of a Step 1 sitting on 30 August 2017, with options (recall compilation)',
+    count: 130, load: () => import('./recalls2017aug.js').then(m => m.RECALLS_2017_AUG),
+  },
+  {
     id: 's1-2018-05', step: 1, year: 2018, month: 5, day: 20,
     title: 'May 2018',
     source: 'Notes from a Step 1 sitting on 20 May 2018 (recall compilation)',
