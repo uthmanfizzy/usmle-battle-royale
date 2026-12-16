@@ -14,6 +14,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -90,7 +91,7 @@ export const RECALL_SET_24 = [
   Q(92, 'Pharmacology', 'Pufferfish toxin action?', 'Blocks voltage-gated Na+ channels', ['Opens Na+ channels', 'Blocks K+', 'Blocks ACh release'], 'Tetrodotoxin.'),
   Q(93, 'Pathology', 'Maximum scar tensile strength?', 'About 70–80% of normal', ['100%', '20%', '120%'], 'At ~3 months.'),
   Q(94, 'Pathology', 'Mural thrombus main component?', 'Fibrin with trapped RBCs and platelets (lines of Zahn)', ['Cholesterol', 'Collagen', 'Neutrophils'], 'Dilated ventricle stasis.'),
-  Q(96, 'Pathology', 'Kidney removed for staghorn calculus shows dilated calyces and thin cortex. Diagnosis?', 'Hydronephrosis', ['Polycystic kidney', 'RCC', 'Renal infarct'], 'Obstruction.'),
+  { ...Q(96, 'Pathology', 'Kidney removed for staghorn calculus shows dilated calyces and thin cortex. Diagnosis?', 'Hydronephrosis', ['Polycystic kidney', 'RCC', 'Renal infarct'], 'Obstruction.'), img: IMG + 'x24-96.jpg', imgAlt: 'Bisected kidney with a large stone' },
   Q(97, 'Anatomy', 'Rear-end whiplash (hyperextension) injures?', 'Anterior longitudinal ligament', ['Posterior longitudinal ligament', 'Ligamentum flavum', 'Supraspinous ligament'], 'Resists extension.'),
   Q(99, 'Anatomy', 'Hard superficial inguinal node. Source?', 'Scrotal skin', ['Testis', 'Epididymis', 'Prostate'], 'Testis goes to para-aortic.'),
   Q(101, 'Anatomy', 'Esophageal stent at T4–T6 may compress anteriorly?', 'Left atrium', ['Left bronchus', 'Aortic arch', 'Thoracic duct'], 'Esophagus behind LA.'),
@@ -103,9 +104,16 @@ export const RECALL_SET_24 = [
   Q(114, 'Pathology', 'Child with painless red mass protruding from anus. Diagnosis?', 'Juvenile (hamartomatous) polyp', ['Adenoma', 'Hemorrhoid', 'Rectal carcinoma'], 'Commonest in children.'),
   Q(115, 'Immunology', 'Jaw claudication with high ESR. Cytokine?', 'IL-6', ['IL-1', 'IL-4', 'IL-10'], 'Tocilizumab.'),
   Q(117, 'Pharmacology', 'Colonoscopy bowel prep?', 'Polyethylene glycol', ['Loperamide', 'Propylene glycol', 'Psyllium'], 'Osmotic. (The note said propylene glycol.)'),
-  Q(119, 'Microbiology', 'Cutaneous leishmaniasis vector?', 'Sandfly', ['Tsetse fly', 'Reduviid bug', 'Anopheles'], 'Phlebotomus.'),
+  { ...Q(119, 'Microbiology', 'Cutaneous leishmaniasis vector?', 'Sandfly', ['Tsetse fly', 'Reduviid bug', 'Anopheles'], 'Phlebotomus.'), img: IMG + 'x24-119.jpg', imgAlt: 'Face with nodular skin lesions' },
   Q(128, 'Behavioral Science', 'Patient with limited English; interpreter not available for 48 hours. Next?', 'Use a telephone or video professional interpreter now', ['Explain in simple English', 'Use his child', 'Wait 48 hours'], 'Never delay; avoid family.'),
   Q(132, 'Behavioral Science', 'Drug effect only significant in people over 55. Problem?', 'Limited generalizability (external validity)', ['Internal validity', 'Confounding', 'Lead time'], 'Selected population.'),
   Q(133, 'Behavioral Science', 'Pooling data from populations with different age mixes requires?', 'Standardization (age adjustment)', ['Randomization', 'Blinding', 'Matching'], 'Comparable rates.'),
   Q(139, 'Behavioral Science', 'Nurse with repeated unusual bloodstream infections, self-treating. Diagnosis?', 'Factitious disorder', ['Malingering', 'Conversion', 'Somatic symptom'], 'Self-induced.'),
+  // Picture recalls added later (append-only, so they sit at the end).
+  { ...Q(60, 'Anatomy', '8-week pregnancy ultrasound: structure at the arrow?', 'Yolk sac', ['Amnion', 'Chorionic cavity', 'Umbilical cord'], 'Ring-like structure beside the embryo.'), img: IMG + 'x24-60.jpg', imgAlt: 'Early pregnancy ultrasound with an arrow' },
+  { ...Q(98, 'Anatomy', 'Asymptomatic scoliosis; x-ray shows the marked vertebra. Cause?', 'Failure of half of a vertebral body to form (hemivertebra)', ['Disc herniation', 'Spondylolysis', 'Osteoporotic fracture'], 'Congenital scoliosis.'), img: IMG + 'x24-98.jpg', imgAlt: 'Spine x-ray with an arrow at one vertebra' },
+  { ...Q(103, 'Anatomy', 'Vocal cords on phonation: the left cord does not move. Lung mass location?', 'Left upper lobe (left recurrent laryngeal nerve)', ['Right upper lobe', 'Right lower lobe', 'Left lower lobe'], 'Left RLN loops under the aortic arch.'), img: IMG + 'x24-103.jpg', imgAlt: 'Vocal cords seen from above' },
+  { ...Q(116, 'Immunology', 'Flaccid oral and skin blisters; this immunofluorescence. Target?', 'Desmoglein (desmosomes)', ['Hemidesmosomes', 'Type VII collagen', 'Keratin'], 'Pemphigus vulgaris: net-like intercellular IgG.'), img: IMG + 'x24-116.jpg', imgAlt: 'Direct immunofluorescence of epidermis' },
+  { ...Q(120, 'Pathology', 'Tuberous sclerosis: biopsy of this nail lesion shows?', 'Fibroblast and vessel proliferation (angiofibroma)', ['Granuloma', 'Keratin pearls', 'Melanocyte nests'], 'Periungual fibroma.'), img: IMG + 'x24-120.jpg', imgAlt: 'Nodule at the nail fold' },
+  { ...Q(123, 'Immunology', 'Vitiligo: antibodies attack cells in which layer?', 'E (stratum basale, melanocytes)', ['A (stratum corneum)', 'B (stratum granulosum)', 'D (stratum spinosum)'], 'Melanocytes sit in the basal layer.'), img: IMG + 'x24-123.jpg', imgAlt: 'Skin histology with layers labelled A to F' },
 ];

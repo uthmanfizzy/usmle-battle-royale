@@ -14,6 +14,7 @@ import { RECALL_SET_6 } from './recallSet6';
 import { RECALL_SET_7 } from './recallSet7';
 import { RECALL_SET_8 } from './recallSet8';
 import { RECALLS_2015_NOV } from './recalls2015nov';
+import { RECALLS_2015_JUN } from './recalls2015jun.js';
 import { RECALLS_2018_MAY } from './recalls2018may';
 import { RECALL_SET_9 } from './recallSet9';
 import { RECALL_SET_10 } from './recallSet10';
@@ -138,6 +139,12 @@ export const PAPERS = [
     title: 'Recall set 8 (end of August)',
     source: 'Notes from a Step 1 sitting at the end of August, year not given (recall compilation)',
     questions: RECALL_SET_8,
+  },
+  {
+    id: 's1-2015-06', step: 1, year: 2015, month: 6,
+    title: 'June 2015',
+    source: 'One student\'s recalls of a Step 1 sitting on 2 June 2015 (recall compilation)',
+    questions: RECALLS_2015_JUN,
   },
   {
     id: 's1-2015-11', step: 1, year: 2015, month: 11,
