@@ -13,6 +13,7 @@
  * in the list. Choices are shuffled when played. Only append: a question's
  * position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -81,7 +82,7 @@ export const RECALL_SET_2 = [
   Q(63, 'Pathology', 'Vasculitis with transmural fibrinoid necrosis of medium arteries. Diagnosis?', 'Polyarteritis nodosa', ['Giant cell arteritis', 'Kawasaki', 'Wegener'], 'Lesions of different ages.'),
   Q(64, 'Biochemistry & Genetics', 'Glucokinase is missing. Which enzyme takes over?', 'Hexokinase', ['Glucose-6-phosphatase', 'Phosphofructokinase', 'Pyruvate kinase'], 'Low Km; inhibited by glucose-6-phosphate.'),
   Q(66, 'Immunology', 'Which cytokine drives fibrinogen and other acute-phase proteins?', 'IL-6', ['IL-10', 'IL-4', 'IL-2'], 'IL-1 and TNF help; IL-6 is the main liver signal.'),
-  Q(67, 'Microbiology', 'After walking barefoot on a beach, a man has a twisting itchy track under the skin. Parasite?', 'Ancylostoma (cutaneous larva migrans)', ['Strongyloides', 'Enterobius', 'Ascaris'], 'Dog and cat hookworm larvae.'),
+  { ...Q(67, 'Microbiology', 'After walking barefoot on a beach, a man has a twisting itchy track under the skin. Parasite?', 'Ancylostoma (cutaneous larva migrans)', ['Strongyloides', 'Enterobius', 'Ascaris'], 'Dog and cat hookworm larvae.'), img: IMG + 'x02-67.jpg', imgAlt: 'Foot with a raised, winding red track' },
   Q(68, 'Microbiology', 'Resistance to β-lactams disappears for good when E coli is grown without the drug. Cause?', 'Loss of the plasmid', ['Point mutation', 'Frameshift mutation', 'Gene downregulation'], 'Plasmids are lost without selection.'),
   Q(69, 'Physiology', 'Why does Cushing syndrome cause hyperglycemia?', 'Cortisol lowers glucose uptake in muscle and fat and raises gluconeogenesis', ['Cortisol blocks insulin release', 'Cortisol raises glucagon only', 'Cortisol destroys β cells'], 'Insulin resistance.'),
   Q(70, 'Physiology', 'At maximal exercise, which rises most from baseline?', 'Cardiac output', ['Heart rate', 'Peripheral resistance|TPR falls.', 'Mean arterial pressure'], 'CO rises up to 4–5 times (HR × SV); HR rises about 2.5–3 times. (The recall chose heart rate.)'),
@@ -89,15 +90,17 @@ export const RECALL_SET_2 = [
   Q(75, 'Microbiology', 'Normal urinalysis (no WBC, nitrite or esterase) but culture grows three different organisms. Next step?', 'Repeat the urine sample', ['Treat all three', 'Give broad-spectrum antibiotics', 'Cystoscopy'], 'Mixed growth suggests contamination.'),
   Q(76, 'Physiology', 'Histamine H1 receptors work through?', 'Gq: phospholipase C, IP3 and DAG', ['Gs', 'Gi', 'Tyrosine kinase'], 'H2 receptors use Gs.'),
   Q(77, 'Pathology', 'After MI with shock, a man has oliguria and high potassium, then polyuria and low potassium. Diagnosis?', 'Acute tubular necrosis', ['Prerenal failure', 'Interstitial nephritis', 'Glomerulonephritis'], 'Muddy brown casts.'),
-  Q(78, 'Microbiology', 'Many ring forms and banana-shaped gametocytes in red cells. Species?', 'Plasmodium falciparum', ['P vivax', 'P ovale', 'P malariae'], 'Severe malaria.'),
+  { ...Q(78, 'Microbiology', 'Many ring forms and banana-shaped gametocytes in red cells. Species?', 'Plasmodium falciparum', ['P vivax', 'P ovale', 'P malariae'], 'Severe malaria.'), img: IMG + 'x02-78.jpg', imgAlt: 'Blood smear' },
   Q(80, 'Biochemistry & Genetics', 'High dopamine and low norepinephrine. Which enzyme is missing?', 'Dopamine β-hydroxylase', ['Tyrosine hydroxylase', 'DOPA decarboxylase', 'PNMT'], 'Orthostatic hypotension.'),
   Q(81, 'Pathology', 'Neuroblastoma and pheochromocytoma arise from?', 'Neural crest', ['Mesoderm', 'Endoderm', 'Surface ectoderm'], 'Adrenal medulla.'),
   Q(82, 'Pharmacology', 'Treatment of cervical dystonia (torticollis)?', 'Botulinum toxin injection', ['Levodopa', 'Haloperidol', 'Surgery'], 'Relaxes the overactive muscle.'),
   Q(83, 'Pathology', 'A biconvex bleed on head CT after trauma. Diagnosis?', 'Epidural hematoma', ['Subdural hematoma', 'Subarachnoid hemorrhage', 'Intraparenchymal hemorrhage'], 'Middle meningeal artery.'),
-  Q(84, 'Microbiology', 'AIDS with CD4 under 100 and visual loss with retinal hemorrhages. Cause?', 'Cytomegalovirus retinitis', ['Toxoplasma', 'HSV', 'Candida'], 'Ganciclovir.'),
+  { ...Q(84, 'Microbiology', 'AIDS with CD4 under 100 and visual loss with retinal hemorrhages. Cause?', 'Cytomegalovirus retinitis', ['Toxoplasma', 'HSV', 'Candida'], 'Ganciclovir.'), img: IMG + 'x02-84.jpg', imgAlt: 'Fundus photograph' },
   Q(85, 'Pathology', 'A colon polyp shows serrated, tufted crypts. Type?', 'Hyperplastic polyp', ['Tubular adenoma', 'Villous adenoma', 'Hamartoma'], 'Usually small and left-sided.'),
-  Q(86, 'Pathology', 'A woman has a parasagittal brain tumor with psammoma bodies. Diagnosis?', 'Meningioma', ['Glioblastoma', 'Oligodendroglioma', 'Ependymoma'], 'Dural tail, whorls.'),
+  { ...Q(86, 'Pathology', 'A woman has a parasagittal brain tumor with psammoma bodies. Diagnosis?', 'Meningioma', ['Glioblastoma', 'Oligodendroglioma', 'Ependymoma'], 'Dural tail, whorls.'), img: IMG + 'x02-86.jpg', imgAlt: 'Brain tumor histology' },
   Q(87, 'Anatomy', 'Cannot speak fluently or repeat but understands. Area?', 'Broca area', ['Wernicke area', 'Arcuate fasciculus', 'Angular gyrus'], 'Inferior frontal gyrus.'),
   Q(88, 'Physiology', 'Hypertension with high sodium. Which supports Conn syndrome?', 'Low potassium (with low renin)', ['High potassium', 'High renin', 'Low aldosterone'], 'Primary hyperaldosteronism.'),
   Q(90, 'Physiology', 'Days of vomiting cause metabolic alkalosis. How does the proximal tubule keep it going?', 'More Na+/H+ exchange (driven by angiotensin II)', ['Less bicarbonate reabsorption', 'More K+ secretion', 'Less H+ secretion'], 'Contraction alkalosis.'),
+  // Picture recalls added later
+  { ...Q(20, 'Reproductive', 'First-trimester transvaginal ultrasound shown. The small round ring inside the gestational sac is?', 'Yolk sac', ['Amnion', 'Chorion frondosum', 'Umbilical cord'], 'The yolk sac is the first structure seen in the sac, at about 5 weeks.'), img: IMG + 'x02-20.jpg', imgAlt: 'Early pregnancy ultrasound' },
 ];

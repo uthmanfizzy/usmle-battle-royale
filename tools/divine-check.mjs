@@ -1,7 +1,7 @@
 // Sanity check for the Divine Intervention bank (client/src/divine).
 //   node tools/divine-check.mjs
 // Card shape, section keys, unique ids, 5 unique options per question,
-// no smart quotes, balanced ** markers, and per-folder counts.
+// no smart quotes, balanced ** markers, rating-key length, and per-folder counts.
 import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,6 +63,8 @@ for (const [fid, list] of Object.entries(FOLDERS)) {
         }
       }
       if (!Array.isArray(c.q) || !c.q.length) errors.push(`${at}: no questions`);
+      // Question ids (di_<folder>_<card>_<n>) are rating keys: the server takes at most 64 chars.
+      if ((`di_${fid}_${c.id}_${(c.q || []).length}`).length > 64) errors.push(`${at}: question id over 64 chars`);
       (c.q || []).forEach((q, i) => {
         const qa = `${at} q${i + 1}`;
         if (!Array.isArray(q) || q.length !== 3) { errors.push(`${qa}: must be [stem, options, why]`); return; }

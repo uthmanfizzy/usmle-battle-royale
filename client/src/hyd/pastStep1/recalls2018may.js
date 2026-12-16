@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -177,9 +178,9 @@ export const RECALLS_2018_MAY = [
   Q(156, 'Pathology', 'Child with upward gaze palsy. Diagnosis?', 'Parinaud syndrome (pineal mass)', ['Horner', 'Weber', 'Benedikt'], 'Dorsal midbrain.'),
   Q(161, 'Behavioral Science', 'Loss of interest in going out with friends but not depressed enough for MDD. Do?', 'Screen further for depression', ['Reassure', 'Start lithium', 'Refer to neurology'], 'Anhedonia.'),
   Q(162, 'Physiology', 'Urine leaks when coughing. Type?', 'Stress incontinence', ['Urge', 'Overflow', 'Functional'], 'Weak pelvic floor.'),
-  Q(163, 'Pathology', 'Recurrent UTIs with a staghorn stone. Composition?', 'Ammonium magnesium phosphate', ['Uric acid', 'Cystine', 'Calcium oxalate'], 'Struvite.'),
+  { ...Q(163, 'Pathology', 'Recurrent UTIs with a staghorn stone. Composition?', 'Ammonium magnesium phosphate', ['Uric acid', 'Cystine', 'Calcium oxalate'], 'Struvite.'), img: IMG + 'm18-163.jpg', imgAlt: 'Kidney stone' },
   Q(164, 'Pathology', 'High PTH and low calcium. Diagnosis?', 'Osteomalacia', ['Primary hyperparathyroidism', 'Osteoporosis', 'Paget'], 'Secondary.'),
   Q(165, 'Pathology', 'Which cell repairs the alveoli after lung injury?', 'Type II pneumocyte', ['Type I pneumocyte', 'Club cell', 'Macrophage'], 'Stem cell.'),
-  Q(166, 'Microbiology', 'Lung infection with weakly acid-fast branching rods and no travel. Organism?', 'Nocardia', ['Actinomyces', 'M tuberculosis', 'Aspergillus'], 'Sulfonamides.'),
+  { ...Q(166, 'Microbiology', 'Lung infection with weakly acid-fast branching rods and no travel. Organism?', 'Nocardia', ['Actinomyces', 'M tuberculosis', 'Aspergillus'], 'Sulfonamides.'), img: IMG + 'm18-166.jpg', imgAlt: 'Acid-fast stain of a sputum sample' },
   Q(175, 'Anatomy', 'Direct inguinal hernia lies where?', 'Medial to the inferior epigastric vessels', ['Lateral to them', 'Below the inguinal ligament', 'In the deep ring'], 'Hesselbach triangle.'),
 ];

@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -27,7 +28,7 @@ const Q = (n, s, q, answer, wrong, why) => {
 
 export const RECALL_SET_9 = [
   Q(1, 'Pathology', 'Burning pain after a stroke. Lesion on CT?', 'Thalamus', ['Putamen', 'Pons', 'Cerebellum'], 'Thalamic pain syndrome (Dejerine-Roussy).'),
-  Q(2, 'Pathology', 'Pinpoint telangiectasias on the lips and frequent nosebleeds. Look for?', 'AV malformations', ['Polyps', 'Cysts', 'Aneurysms only'], 'HHT.'),
+  { ...Q(2, 'Pathology', 'Pinpoint telangiectasias on the lips and frequent nosebleeds. Look for?', 'AV malformations', ['Polyps', 'Cysts', 'Aneurysms only'], 'HHT.'), img: IMG + 'x09-2.jpg', imgAlt: 'Lower lip' },
   Q(3, 'Pathology', 'Pseudopolyps in ulcerative colitis are?', 'Regenerating mucosa between ulcers (non-neoplastic)', ['Adenomas', 'Hamartomas', 'Carcinoma'], 'Repeated injury and healing.'),
   Q(4, 'Behavioral Science', 'Absolute risk reduction 0.0012. NNT?', 'About 833', ['12', '120', '8,333'], '1 ÷ ARR.'),
   Q(5, 'Biochemistry & Genetics', 'A recessive disease affects 1 in 10,000. Carrier frequency?', '1 in 50', ['1 in 100', '1 in 25', '1 in 5,000'], 'q = 1/100, carriers 2pq.'),

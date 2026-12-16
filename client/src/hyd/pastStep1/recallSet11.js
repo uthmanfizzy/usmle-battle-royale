@@ -13,6 +13,7 @@
  * in the notes. Choices are shuffled when played. Only append: a
  * question's position is part of its rating id.
  */
+const IMG = '/past-step1/recalls/';
 // A wrong choice written "choice|reason" adds "Not choice: reason." to the explanation.
 const Q = (n, s, q, answer, wrong, why) => {
   const o = [answer];
@@ -27,11 +28,11 @@ const Q = (n, s, q, answer, wrong, why) => {
 
 export const RECALL_SET_11 = [
   Q(1, 'Pathology', 'Leukocytes sit above a filter with pores smaller than the cells. Most cells cross when?', 'IL-8 is much higher below than above', ['IL-8 is equal on both sides', 'No IL-8 anywhere', 'IL-8 is higher above'], 'Chemotaxis follows a gradient; cells squeeze through small pores.'),
-  Q(2, 'Anatomy', 'A 14-year-old with primary amenorrhea, normal sex traits, and a blood-filled distended uterus on MRI. Diagnosis?', 'Cervical agenesis', ['Müllerian agenesis', 'Bicornuate uterus', 'Androgen insensitivity'], 'Outflow blocked; uterus present.'),
+  { ...Q(2, 'Anatomy', 'A 14-year-old with primary amenorrhea, normal sex traits, and a blood-filled distended uterus on MRI. Diagnosis?', 'Cervical agenesis', ['Müllerian agenesis', 'Bicornuate uterus', 'Androgen insensitivity'], 'Outflow blocked; uterus present.'), img: IMG + 'x11-2.jpg', imgAlt: 'Sagittal drawing of a distended, blood-filled uterus' },
   Q(3, 'Behavioral Science', 'A description of 25 patients with a rare disease and no comparison group. Design?', 'Case series', ['Case report', 'Case-control', 'Cross-sectional'], 'Descriptive.'),
   Q(4, 'Behavioral Science', 'A large, controlled, double-blind trial in patients. Phase?', 'Phase III', ['Phase I', 'Phase II', 'Phase IV'], 'Compares with standard care.'),
   Q(5, 'Behavioral Science', 'Test X is sensitive, test Y is specific. Best way to diagnose?', 'Test X first, then confirm positives with Y', ['Y twice', 'X twice', 'Y first, then X'], 'Like HIV ELISA then confirmatory test.'),
-  Q(6, 'Pathology', 'A girl with tight braids has patchy hair loss; KOH and Wood lamp negative. Diagnosis?', 'Traction alopecia', ['Trichotillomania', 'Tinea capitis', 'Alopecia areata'], 'Pulling by hairstyle.'),
+  { ...Q(6, 'Pathology', 'A girl with tight braids has patchy hair loss; KOH and Wood lamp negative. Diagnosis?', 'Traction alopecia', ['Trichotillomania', 'Tinea capitis', 'Alopecia areata'], 'Pulling by hairstyle.'), img: IMG + 'x11-6.jpg', imgAlt: 'Patchy hair loss along the hairline of a girl with braids' },
   Q(7, 'Pathology', 'A young woman with rash around nose and mouth, glue and solvents in her bag, has an arrhythmia. Mechanism?', 'Inhalants sensitize the heart to catecholamines', ['Alcohol stimulates sympathetic', 'Hypokalemia', 'Coronary spasm'], 'Sudden sniffing death.'),
   Q(9, 'Behavioral Science', 'Relative risk 1.2 with 95% CI 0.8–1.3. P value?', 'Above 0.05 (not significant)', ['Below 0.01', 'Below 0.05', 'Exactly 0.05'], 'CI includes 1.'),
   Q(10, 'Behavioral Science', 'Compare mean cholesterol between men and women. Test?', 't-test', ['ANOVA', 'Chi-square', 'Pearson correlation'], 'Two means.'),
@@ -42,9 +43,9 @@ export const RECALL_SET_11 = [
   Q(15, 'Physiology', 'Postmenopausal ovary with low estrogen and high FSH, LH. Which cells increase?', 'Stromal cells', ['Granulosa cells', 'Theca cells', 'Follicular cells'], 'Stromal hyperplasia.'),
   Q(16, 'Behavioral Science', 'In capitation, a clinic orders more tests per patient. Effect?', 'Revenue unchanged, costs increase', ['Revenue rises', 'Both fall', 'Revenue falls'], 'Fixed payment per member.'),
   Q(17, 'Biochemistry & Genetics', 'A bacterium survives ionizing radiation. Which repair is strong?', 'Nonhomologous end joining', ['Nucleotide excision', 'Base excision', 'Mismatch'], 'Double-strand breaks.'),
-  Q(20, 'Microbiology', 'Cavitating TB on X-ray. How to prevent spread?', 'Airborne isolation', ['Droplet isolation', 'Contact isolation', 'Heat the water supply'], 'Negative pressure, N95.'),
+  { ...Q(20, 'Microbiology', 'Cavitating TB on X-ray. How to prevent spread?', 'Airborne isolation', ['Droplet isolation', 'Contact isolation', 'Heat the water supply'], 'Negative pressure, N95.'), img: IMG + 'x11-20.jpg', imgAlt: 'Chest x-ray with arrows on an upper lobe lesion' },
   Q(21, 'Microbiology', 'Alkaline urine and a staghorn stone. Organism?', 'Proteus mirabilis', ['Klebsiella', 'E coli', 'Enterococcus'], 'Urease.'),
-  Q(22, 'Biochemistry & Genetics', 'A 6-year-old with heavy freckles, sun sensitivity and a nasal skin cancer. Defect?', 'Nucleotide excision repair', ['Base excision', 'Mismatch', 'NHEJ'], 'Xeroderma pigmentosum.'),
+  { ...Q(22, 'Biochemistry & Genetics', 'A 6-year-old with heavy freckles, sun sensitivity and a nasal skin cancer. Defect?', 'Nucleotide excision repair', ['Base excision', 'Mismatch', 'NHEJ'], 'Xeroderma pigmentosum.'), img: IMG + 'x11-22.jpg', imgAlt: 'Child with heavy freckling and a lesion on the nose' },
   Q(23, 'Pathology', 'Mutant cells keep dividing much longer than controls. What was activated?', 'Telomerase', ['BAX', 'BAK', 'p53'], 'Telomeres maintained.'),
   Q(24, 'Physiology', 'A labeled hormone stays on the cell surface but changes protein synthesis. Which?', 'Prolactin', ['Cortisol', 'Aldosterone', 'Vitamin A'], 'Membrane receptor (JAK-STAT).'),
   Q(25, 'Physiology', 'Which binds a nuclear receptor on DNA without a cytoplasmic step?', 'Vitamin A (retinoic acid)', ['Cortisol', 'Aldosterone', 'Progesterone'], 'RAR in the nucleus.'),
@@ -53,20 +54,20 @@ export const RECALL_SET_11 = [
   Q(29, 'Pharmacology', 'Topical acne drug; told to avoid sun. Which?', 'Tretinoin', ['Benzoyl peroxide', 'Salicylic acid', 'Erythromycin'], 'Photosensitizing retinoid.'),
   Q(30, 'Biochemistry & Genetics', 'Enterokinase deficiency impairs activation of?', 'Trypsin', ['Amylase', 'Lipase', 'Pepsin'], 'Trypsinogen to trypsin.'),
   Q(31, 'Pathology', 'Which helps form granulation tissue in wound healing?', 'Activation of FOS and JUN (AP-1)', ['Loss of p53', 'Less protein synthesis', 'More apoptosis'], 'Proliferation genes.'),
-  Q(33, 'Pathology', 'Child with leukocoria. Gene?', 'RB', ['BRCA', 'p53', 'MYC'], 'Retinoblastoma.'),
+  { ...Q(33, 'Pathology', 'Child with leukocoria. Gene?', 'RB', ['BRCA', 'p53', 'MYC'], 'Retinoblastoma.'), img: IMG + 'x11-33.jpg', imgAlt: 'Child with a white pupillary reflex' },
   Q(34, 'Pathology', 'After removing the left liver lobe, function improves. What happens in the right lobe?', 'Hyperplasia (hepatocytes re-enter the cell cycle)', ['Left lobe regeneration', 'Right lobe atrophy', 'Right lobe hypertrophy only'], 'G0 to G1.'),
   Q(35, 'Pathology', 'Parkinson disease: which system fails to clear α-synuclein?', 'Proteasome', ['Peroxisome', 'RER', 'Nucleus'], 'Lewy bodies.'),
   Q(36, 'Pharmacology', 'Acute gout of the big toe. Best first drug?', 'Indomethacin', ['Colchicine', 'Probenecid', 'Allopurinol'], 'NSAIDs first line.'),
   Q(37, 'Immunology', 'Rh-negative mother had anti-D (RhoGAM). Cord blood direct Coombs weakly positive. Why?', 'Maternal IgG (anti-D) crossed the placenta', ['Maternal plasma cells in placenta', 'Fetal antibodies', 'ABO mismatch'], 'Passive anti-D.'),
-  Q(38, 'Pathology', 'Infertile man with sinusitis, bronchiectasis and dextrocardia. Diagnosis?', 'Kartagener syndrome (primary ciliary dyskinesia)', ['Cystic fibrosis', 'Young syndrome', 'Klinefelter'], 'Dynein arms.'),
+  { ...Q(38, 'Pathology', 'Infertile man with sinusitis, bronchiectasis and dextrocardia. Diagnosis?', 'Kartagener syndrome (primary ciliary dyskinesia)', ['Cystic fibrosis', 'Young syndrome', 'Klinefelter'], 'Dynein arms.'), img: IMG + 'x11-38.jpg', imgAlt: 'Cut surface of a lung with dilated airways' },
   Q(40, 'Pathology', 'Left heart failure with a thick ventricle. Likely history?', 'Chronic hypertension', ['Aortic regurgitation', 'MI', 'Myocarditis'], 'Concentric hypertrophy.'),
-  Q(41, 'Pathology', 'Ruptured abdominal aortic aneurysm. Main risk factor?', 'Atherosclerosis (smoking, hyperlipidemia)', ['Syphilis', 'Diabetes', 'Marfan'], 'Thoracic: hypertension, syphilis.'),
+  { ...Q(41, 'Pathology', 'Ruptured abdominal aortic aneurysm. Main risk factor?', 'Atherosclerosis (smoking, hyperlipidemia)', ['Syphilis', 'Diabetes', 'Marfan'], 'Thoracic: hypertension, syphilis.'), img: IMG + 'x11-41.jpg', imgAlt: 'Aorta specimen with an aneurysm' },
   Q(42, 'Biochemistry & Genetics', 'Pedigree: passed from mothers to all children, never from fathers. Disease?', 'MELAS', ['Huntington', 'Hemophilia', 'Cystic fibrosis'], 'Mitochondrial.'),
   Q(43, 'Biochemistry & Genetics', 'Rett girl and her mother with milder signs. Why the difference?', 'Skewed X inactivation', ['Pleiotropy', 'Incomplete penetrance', 'Imprinting'], 'X-linked dominant.'),
   Q(44, 'Biochemistry & Genetics', 'Turner syndrome from duplication of one X arm with loss of the other. Term?', 'Isochromosome', ['Microdeletion', 'Frameshift', 'Missense'], 'i(Xq).'),
   Q(45, 'Biochemistry & Genetics', 'Recessive disease prevalence 1/2500. Carrier frequency?', '1/25', ['1/50', '1/2500', '1/100'], 'q = 1/50, 2q.'),
   Q(46, 'Biochemistry & Genetics', 'Infertile, bald man who cannot let go after a handshake. Inheritance?', 'Autosomal dominant', ['Autosomal recessive', 'X-linked recessive', 'X-linked dominant'], 'Myotonic dystrophy.'),
-  Q(47, 'Pathology', 'Pancytopenia, long bleeding time and Auer rods. Diagnosis?', 'Acute promyelocytic leukemia', ['CML', 'CLL', 'Hairy cell'], 'DIC; ATRA.'),
+  { ...Q(47, 'Pathology', 'Pancytopenia, long bleeding time and Auer rods. Diagnosis?', 'Acute promyelocytic leukemia', ['CML', 'CLL', 'Hairy cell'], 'DIC; ATRA.'), img: IMG + 'x11-47.jpg', imgAlt: 'Bone marrow smear, arrow on a blast' },
   Q(48, 'Pathology', 'Newborn with oligohydramnios and dilated bladder, ureters and kidneys. Cause?', 'Posterior urethral valves', ['Bilateral renal agenesis', 'ARPKD', 'Placental insufficiency'], 'Boys.'),
   Q(49, 'Pharmacology', 'Megavitamin user with headache, papilledema and high liver enzymes. Vitamin?', 'Vitamin A', ['Vitamin B1', 'Vitamin C', 'Vitamin E'], 'Pseudotumor cerebri.'),
   Q(50, 'Biochemistry & Genetics', 'Niacin is made from?', 'Tryptophan', ['Tyrosine', 'Glutamate', 'Asparagine'], 'Pellagra.'),
@@ -84,7 +85,7 @@ export const RECALL_SET_11 = [
   Q(65, 'Physiology', 'Which gastric cells make intrinsic factor?', 'Parietal cells', ['Chief cells', 'G cells', 'Mucous cells'], 'Also HCl.'),
   Q(66, 'Pathology', 'Syncope with a "tumor plop" and left atrial mass. Tumor?', 'Myxoma', ['Rhabdomyoma', 'Lipoma', 'Fibroma'], 'Ball-valve.'),
   Q(67, 'Physiology', 'What triggers insulin release from β cells?', 'Rising ATP/ADP ratio closing K-ATP channels', ['Opening K channels', 'Less calcium entry', 'Hyperpolarization'], 'Ca entry.'),
-  Q(68, 'Pathology', 'Weakness with heliotrope and Gottron rash. Test?', 'Creatine kinase', ['TSH', 'ESR only', 'EMG only'], 'Dermatomyositis.'),
+  { ...Q(68, 'Pathology', 'Weakness with heliotrope and Gottron rash. Test?', 'Creatine kinase', ['TSH', 'ESR only', 'EMG only'], 'Dermatomyositis.'), img: IMG + 'x11-68.jpg', imgAlt: 'Hand with a rash over the knuckles' },
   Q(69, 'Behavioral Science', 'Main defense in OCD?', 'Undoing', ['Splitting', 'Reaction formation', 'Projection'], 'Rituals.'),
   Q(70, 'Anatomy', 'Injury to C5–C6 roots. Lost?', 'Elbow flexion', ['Wrist flexion', 'Elbow extension', 'Finger abduction'], 'Erb palsy.'),
   Q(71, 'Anatomy', 'Posterior shoulder dislocation injures which muscle behind the humeral head?', 'Teres minor', ['Serratus anterior', 'Scalene', 'Subscapularis'], 'With infraspinatus.'),

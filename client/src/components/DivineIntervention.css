@@ -195,3 +195,57 @@
   .di-card { padding: 14px; }
   .di-sec { padding: 8px 10px; }
 }
+
+/* Setup: rating filter + count */
+.di-setup-h { margin: 14px 0 8px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--di-gold); }
+.di-setup-h:first-child { margin-top: 0; }
+.di-chip:disabled { opacity: 0.4; cursor: default; }
+.di-chip-n { margin-left: 4px; font-weight: 700; color: var(--di-dim); }
+.di-chip.is-on .di-chip-n { color: var(--di-gold); }
+.di-count-in { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--di-dim); }
+.di-count-in input {
+  width: 86px; font: inherit; font-size: 14px; color: var(--di-text);
+  background: var(--di-panel-2); border: 1px solid var(--di-line); border-radius: 999px; padding: 6px 12px;
+}
+.di-count-in input:focus { outline: 2px solid var(--di-gold); outline-offset: 1px; }
+.di-warn { margin: 0 0 10px; font-size: 14px; color: var(--di-bad); }
+
+/* Custom mix */
+.di-mix-group h2 { margin: 18px 0 10px; font-size: 15px; color: var(--di-dim); letter-spacing: 0.04em; }
+.di-mix-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.di-mixchip {
+  display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+  font: inherit; font-size: 15px; color: var(--di-text);
+  background: var(--di-panel); border: 1px solid var(--di-line); border-radius: 12px; padding: 10px 12px;
+}
+.di-mixchip.is-on { background: rgba(242, 201, 107, 0.12); border-color: var(--di-gold); }
+.di-mixchip-box {
+  flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--di-dim);
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--di-gold-ink);
+}
+.di-mixchip.is-on .di-mixchip-box { background: var(--di-gold); border-color: var(--di-gold); }
+.di-mixchip-name { flex: 1; min-width: 0; }
+.di-mixchip-n { font-size: 13px; color: var(--di-dim); }
+.di-mix-narrow { margin-top: 16px; padding: 14px; border: 1px dashed var(--di-line); border-radius: 14px; }
+.di-mix-narrow h3 { margin: 0 0 10px; font-size: 15px; }
+.di-mix-narrow .di-subs { margin-bottom: 0; }
+.di-mix .di-setup { margin-top: 18px; }
+
+/* Recall ratings (FARatingBar / FARatingTally) */
+.di .fai-rate { margin: 14px 0; padding: 14px; border-radius: 14px; border: 1px dashed var(--di-line); background: rgba(255, 255, 255, 0.03); }
+.di .fai-rate-head { display: block; font-weight: 800; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--di-gold); }
+.di .fai-rate-group { margin-top: 10px; }
+.di .fai-rate-label { display: block; font-size: 13px; color: var(--di-dim); margin-bottom: 6px; }
+.di .fai-rate-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.di .fai-rate-btn {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 11px; border-radius: 10px; cursor: pointer;
+  color: var(--di-text); background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.35);
+}
+.di .fai-rate-group:first-of-type .fai-rate-btn { background: rgba(248, 113, 113, 0.08); border-color: rgba(248, 113, 113, 0.35); }
+.di .fai-rate-btn.is-on { background: var(--di-ok); color: #06210f; border-color: transparent; }
+.di .fai-rate-group:first-of-type .fai-rate-btn.is-on { background: var(--di-bad); color: #fff; }
+.di .fai-rate-was, .di .fai-rate-warn { display: block; margin-top: 8px; font-size: 13px; color: var(--di-dim); }
+.di .fai-rate-warn { color: var(--di-bad); }
+.di .fai-rate-tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 16px; }
+.di .fai-kicker { width: 100%; font-size: 12px; letter-spacing: 0.1em; color: var(--di-gold); }
+.di .fai-rate-chip { font-size: 14px; padding: 5px 10px; border-radius: 999px; background: var(--di-panel); border: 1px solid var(--di-line); }
