@@ -684,6 +684,12 @@ export const PAPERS = [
     source: 'The English parts of a long recall list of about 154 items, partly in Arabic (recall compilation)',
     count: 101, load: () => import('./recallSet91.js').then(m => m.RECALL_SET_91),
   },
+  {
+    id: 's1-x92', step: 1, year: 0, month: null, order: 92,
+    title: 'Recall set 92',
+    source: 'The Peroxisome-pride list of about 200 recalls (recall compilation)',
+    count: 79, load: () => import('./recallSet92.js').then(m => m.RECALL_SET_92),
+  },
 
 ];
 
