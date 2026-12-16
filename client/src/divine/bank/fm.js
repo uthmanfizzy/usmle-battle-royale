@@ -1,0 +1,103 @@
+// Divine Intervention · 11 Family Medicine (notes Ep 22, 29-32).
+
+export default [
+  {
+    id: 'cancer-screening', sub: 'Screening', title: 'Cancer screening and breast lumps in clinic', ep: 22,
+    s: [
+      ['dx', {t: [["Test", "Who / when"],
+        ["**Pap smear**", "Every **3 years** from **21-29**"],
+        ["**Mammogram** (American Cancer Society)", "**Annually from 40** (Divine prefers this)"],
+        ["**Mammogram** (USPSTF)", "From **50**, every **2 years**"],
+        ["**BRCA** carriers", "Mammograms **+ breast MRI**; prophylactic **TAH-BSO** (breast, ovarian, endometrial)"],
+        ["**Iron deficiency anemia over 50**", "**Colonoscopy** (rule out colon cancer)"]]}],
+      ['dx:Breast lump', {f: ["**> 30** → **mammogram** first; **< 30** → **ultrasound**", "Solid → **core needle biopsy**", "Cyst → **FNA** + cytology; bloody or recurs → **core biopsy**"]},
+        "25-year-old, **multiple mobile tender masses** just after her period → **reassure**, follow up in a few weeks"],
+    ],
+    q: [
+      ["A 61-year-old man has exertional dyspnea, a hematocrit of 27% and low ferritin. Next step?",
+        ["Colonoscopy", "Iron supplements and recheck in 3 months", "Bone marrow biopsy", "Hemoglobin electrophoresis", "Upper GI series"],
+        "Iron deficiency anemia over 50 → colonoscopy to rule out colon cancer."],
+      ["A 26-year-old had a normal Pap smear 2 years ago. When is her next one due?",
+        ["Next year (every 3 years from 21-29)", "Now (yearly)", "In 3 years", "At age 30 with HPV co-testing only", "Not needed until 30"],
+        "Pap every 3 years from 21-29."],
+    ],
+  },
+  {
+    id: 'osteoporosis-screen', sub: 'Screening', title: 'Osteoporosis screening and prevention', ep: 30,
+    s: [
+      ['dx', "Screen **women > 65** with a **DEXA** scan", "Diagnosis: **T-score < −2.5**"],
+      ['risk', "**Postmenopausal**, **low BMI**, **smoking**, **alcohol**"],
+      ['tx', "Prevention: **weight-bearing exercise**, **smoking cessation**, **less alcohol**",
+        "First line: **bisphosphonates + calcium/vitamin D**; also **raloxifene** (SERM)"],
+    ],
+    q: [
+      ["Which patient should have a screening DEXA scan?",
+        ["A 67-year-old woman with no symptoms", "A 45-year-old woman who runs daily", "A 30-year-old man", "A 55-year-old man without risk factors", "A 25-year-old woman on OCPs"],
+        "Screen women over 65 with DEXA."],
+    ],
+  },
+  {
+    id: 'vaccines', sub: 'Vaccines & Prophylaxis', title: 'Vaccines and post-exposure prophylaxis', ep: 30,
+    s: [
+      ['tx', {t: [["Situation", "What to do"],
+        ["Last **tetanus** booster **12 years ago**", "**Give a booster** (every **10 years**)"],
+        ["**Shingles** vaccine", "Adults **over 60** (per notes)"],
+        ["**Splenectomy**, **sickle cell**", "Encapsulated organisms: **Strep pneumo, Hib, Neisseria**"],
+        ["**Eculizumab**", "**N. meningitidis**"],
+        ["Unvaccinated needlestick from **chronic Hep B**", "**Hep B vaccine + immune globulin**"],
+        ["Same, but already vaccinated", "**Nothing**"]]}],
+      ['contra', "**Live vaccines**: not in **pregnancy**", "**VZV vaccine**: **pregnancy**, **child < 1**, **severe immunosuppression** (CD4 < 200)",
+        "**Rotavirus vaccine** → avoid with a history of **intussusception**"],
+    ],
+    q: [
+      ["A student is stuck by a needle from a patient with chronic hepatitis B. She has never been vaccinated. Next step?",
+        ["Hepatitis B vaccine plus HBIG", "HBIG alone", "Vaccine alone", "Tenofovir for 4 weeks", "Nothing; check her titers in 6 months"],
+        "Unvaccinated exposure → vaccine + immune globulin."],
+      ["A man cuts his hand on rusty metal; his last tetanus booster was 12 years ago. Next step?",
+        ["Give a tetanus booster", "Nothing; he is protected for life", "Tetanus immune globulin only", "Start antibiotics", "Check tetanus antibody titers"],
+        "Boosters every 10 years; 12 years → give one."],
+    ],
+  },
+  {
+    id: 'htn-clinic', sub: 'Chronic Disease Care', title: 'Hypertension in clinic', ep: 32,
+    s: [
+      ['dx', "**BP > 130/80** on **two** occasions; gold standard **24-h ambulatory monitoring**"],
+      ['tx:Lifestyle (most → least effective)', {f: ["**Weight loss**", "**DASH diet**", "**Exercise**", "**Na+ restriction**"]}],
+      ['tx:Drug by indication', {t: [["Patient", "Drug"],
+        ["HTN + **DM**, **CKD**, **HF**, **prior MI**", "**ACE-I**"],
+        ["HTN + **kidney stones**", "**Thiazide**"],
+        ["HTN + **BPH**", "Non-selective **α1 blocker** (prazosin, not tamsulosin)"],
+        ["**African-American**, no other conditions", "**Thiazide**"],
+        ["African-American + DM, HF or MI", "**ACE-I**"],
+        ["**Pregnant**", "**Hydralazine, labetalol, methyldopa, nifedipine** (\"He Likes My Neonate\")"]]}],
+      ['contra', "**ACE-I**: **bilateral renal artery stenosis**, **C1 esterase inhibitor deficiency**, **pregnancy** (teratogen; switch a woman planning pregnancy to **methyldopa**)"],
+    ],
+    q: [
+      ["Which lifestyle change lowers blood pressure the most?",
+        ["Weight loss", "Sodium restriction", "Exercise", "DASH diet", "Stopping caffeine"],
+        "Weight loss >> DASH > exercise > sodium restriction."],
+      ["A 26-year-old on captopril for hypertension is planning to become pregnant. Next step?",
+        ["Switch to methyldopa", "Continue captopril", "Switch to losartan", "Stop all treatment", "Add hydrochlorothiazide"],
+        "ACE-Is and ARBs are teratogens; switch before pregnancy."],
+      ["A man with hypertension and recurrent calcium kidney stones needs a BP drug. Best choice?",
+        ["Hydrochlorothiazide", "Lisinopril", "Amlodipine", "Prazosin", "Furosemide"],
+        "Thiazides for HTN + kidney stones."],
+    ],
+  },
+  {
+    id: 'prevention-misc', sub: 'Chronic Disease Care', title: 'Prevention pearls', ep: 31,
+    s: [
+      ['tx', "**C. diff** prevention → **hand washing**", "**Diabetic kidney disease** / hypertensive nephropathy → **ACE-I** (renal protective)",
+        "Pregnancy: **folate**; no excess **vitamin A**; screen **asymptomatic bacteriuria** with urinalysis",
+        "Trisomy 21 before sports → **cervical X-ray** for **atlantoaxial instability**"],
+    ],
+    q: [
+      ["Which measure best prevents spread of C. difficile on a hospital ward?",
+        ["Hand washing", "Oral vancomycin for all contacts", "Prophylactic metronidazole", "Probiotics for all patients", "Masks for staff"],
+        "C. diff prevention = hand washing."],
+      ["A child with Down syndrome wants to join a football team. What should be done first?",
+        ["Cervical spine X-ray for atlantoaxial instability", "Echocardiogram", "Thyroid tests", "Hearing test", "Nothing extra"],
+        "Down syndrome: screen for atlantoaxial instability before sports."],
+    ],
+  },
+];

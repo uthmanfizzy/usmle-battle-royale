@@ -587,6 +587,20 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
       </div>
       ) : (
       <div className="ms-campaign-list">
+        {/* Divine Intervention — Step 2 CK qbank + colour-coded handbook from the DI podcast notes. */}
+        {step2 && (
+        <button className="ms-journey-card ms-journey-card--divine" onClick={() => { window.location.href = '/divine-intervention'; }}>
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">🙏</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">DIVINE INTERVENTION</span>
+            <span className="ms-journey-sub">
+              Questions by specialty plus high-yield general topics, each with a colour-coded handbook card from the podcast notes.
+            </span>
+          </div>
+        </button>
+        )}
         {/* Inner Circle — the Step 2 CK campaign; its Qbank is /inner-circle. */}
         {step2 && (
         <button className="ms-journey-card ms-journey-card--innercircle" onClick={() => { window.location.href = '/inner-circle'; }}>

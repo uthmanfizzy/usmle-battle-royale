@@ -46,6 +46,7 @@ const MODE_META = {
   inner_circle:           { icon: '⭕', label: 'Inner Circle'      },
   inner_circle_ca:        { icon: '🩺', label: 'Inner Circle · Clinical' },
   inner_circle_ch:        { icon: '🧩', label: 'Inner Circle · Challenge' },
+  divine_intervention:    { icon: '🙏', label: 'Divine Intervention' },
   fa_trivia:              { icon: '🎪', label: 'FA Trivia'         },
   hy_arrows:              { icon: '↕️', label: 'HY Arrows'         },
   anki:                   { icon: '🧠', label: 'Anki'              },

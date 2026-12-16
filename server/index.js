@@ -15170,6 +15170,7 @@ const FA_STUDY_MODES = {
   fa_journey: { perItem: 180 },   // one journey layer: a question or an Algorithm Lab, and its reasoning
   inner_circle: { perItem: 150 }, // an Inner Circle Step 2 CK vignette and its explanation
   inner_circle_ca: { perItem: 210 }, // Inner Circle Clinical Application: a longer vignette and a 5-part explanation
+  divine_intervention: { perItem: 120 }, // Divine Intervention (Step 2 CK): a short recall question and its handbook card
   inner_circle_ch: { perItem: 300 }, // Inner Circle Challenge: an NBME-length vignette and a 7-part explanation
   fa_trivia: { perItem: 45 },     // a 15 s trivia question and its fun fact
   hy_arrows: { perItem: 120 },    // an arrow table and its explanation

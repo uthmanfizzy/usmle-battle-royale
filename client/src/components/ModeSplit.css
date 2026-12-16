@@ -1032,6 +1032,9 @@
 .ms-journey-card--innercircle { --ms-accent-rgb: 212, 167, 59; border-color: #d4a73b; background: linear-gradient(160deg, rgba(63, 60, 187, 0.28), rgba(17, 21, 42, 0.6)); box-shadow: 0 0 18px rgba(212, 167, 59, 0.28); }
 .ms-journey-card--innercircle:hover { box-shadow: 0 0 28px rgba(212, 167, 59, 0.5); }
 .ms-journey-card--innercircle .ms-journey-name { color: #f3d27a; }
+.ms-journey-card--divine { --ms-accent-rgb: 242, 201, 107; border-color: #f2c96b; background: linear-gradient(160deg, rgba(120, 92, 200, 0.26), rgba(13, 16, 36, 0.65)); box-shadow: 0 0 18px rgba(242, 201, 107, 0.24); }
+.ms-journey-card--divine:hover { box-shadow: 0 0 28px rgba(242, 201, 107, 0.45); }
+.ms-journey-card--divine .ms-journey-name { color: #f2c96b; }
 /* The Step 1 / Step 2 CK switch sits beside the course switch. */
 .ms-course--step { margin-left: 8px; flex-wrap: wrap; justify-content: center; max-width: 100%; }
 /* Five choices: when the bar wraps, a pill would bulge, so it rounds less. */
