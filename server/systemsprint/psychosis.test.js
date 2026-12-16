@@ -126,3 +126,10 @@ test('Mixed-exam lobby enters one shared 10-second breach and awards double poin
     t.mock.timers.tick(250);
   }
 });
+
+test('HY never shows the answer as the clearly longest choice', () => {
+  for (const q of bank.hyQuestions) {
+    const longest = Math.max(...q.wrong.map(w => w.length));
+    assert(q.answer.length <= longest + Math.max(4, longest * 0.15), q.id);
+  }
+});

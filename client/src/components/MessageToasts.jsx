@@ -21,7 +21,8 @@ export default function MessageToasts({ onReply }) {
     ensureInviteSocket();
     const onMessage = (msg) => {
       const from = msg?.from;
-      if (!from?.id || openChats.has(from.id)) return;
+      // Game invites have their own card (GameInviteToasts).
+      if (!from?.id || msg.invite || openChats.has(from.id)) return;
       setToasts(list => [
         // One card per friend, showing their latest message.
         ...list.filter(t => t.from.id !== from.id),

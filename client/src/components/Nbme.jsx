@@ -7,7 +7,7 @@ import { MARK_CATS, markCat } from '../data/nbme/marks';
 import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import NbmeAnalysis, { analysisAnswers, ANALYSIS_KEY } from './NbmeAnalysis';
-import { noteAnswered, questionLength } from '../liveQuestions';
+import { useStudySession } from '../studySession';
 import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
@@ -523,17 +523,31 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   const warned = useRef({});
   const counted = useRef(null);
   if (!counted.current) counted.current = countedQuestions(initial, learn);
-  const kind = questionLength(formStudyMode(form.id));
-  const countAnswer = useCallback((id) => {
+  // Daily Activity + Study Time + the live counter (one row per sitting,
+  // sent when the run is left or finished). Only questions first answered
+  // in this sitting count; a resumed block does not count them twice.
+  const study = useStudySession({ mode: formStudyMode(form.id), active: true, subject: form.name });
+  const sitting = useRef(new Set());
+  const countAnswer = useCallback((id, right) => {
+    study.touch();
     if (counted.current.has(id)) return;
     counted.current.add(id);
-    noteAnswered(1, kind);
-  }, [kind]);
+    sitting.current.add(id);
+    study.count(right);
+  }, [study]);
   const topRef = useRef(null);
 
   const q = qs[idx];
   const total = qs.length * SECONDS_PER_QUESTION;
   const left = deadline ? (deadline - now) / 1000 : null;
+
+  // Exam: a choice can still change, so the sitting's correct count follows the current answers.
+  useEffect(() => {
+    if (learn) return;
+    study.setCorrect(qs.filter(x => sitting.current.has(x.id) && answers[x.id] === x.answer).length);
+  }, [learn, qs, answers, study]);
+  // Moving around and crossing out are activity too (a long vignette is not AFK).
+  useEffect(() => { study.touch(); }, [idx, struck, study]);
 
   // Keep the run on this device.
   useEffect(() => {
@@ -571,7 +585,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // Choosing a crossed-out option un-crosses it; crossing out the chosen
   // option clears the choice (as on the real exam's interface).
   const choose = (i) => {
-    if (!learn) countAnswer(q.id);
+    if (!learn) countAnswer(q.id, i === q.answer);
     setAnswers(a => ({ ...a, [q.id]: i }));
     setStruck(s => (s[q.id]?.[i] ? { ...s, [q.id]: { ...s[q.id], [i]: false } } : s));
   };
@@ -583,7 +597,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   };
   const submit = useCallback(() => {
     if (answers[q.id] == null || locked[q.id]) return;
-    countAnswer(q.id);
+    countAnswer(q.id, answers[q.id] === q.answer);
     setLocked(l => ({ ...l, [q.id]: true }));
     setJustAnswered(q.id);
     if (answers[q.id] === q.answer) sfx.correct(); else sfx.wrong();
