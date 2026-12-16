@@ -51,13 +51,13 @@ export const PAPERS = [
     id: 's1-2014-q1', step: 1, year: 2014, month: null, order: 2,
     title: '2014, 1st quarter', label: '1st quarter (Jan–Mar)',
     source: 'One student\'s recalls of a Step 1 sitting early in 2014 (recall compilation)',
-    count: 162, load: () => import('./recalls2014q1').then(m => m.RECALLS_2014_Q1),
+    count: 167, load: () => import('./recalls2014q1').then(m => m.RECALLS_2014_Q1),
   },
   {
     id: 's1-x01', step: 1, year: 0, month: null, order: 1,
     title: 'Recall set 1',
     source: 'Undated list of Step 1 recalls with answers (recall compilation)',
-    count: 502, load: () => import('./recallSet1').then(m => m.RECALL_SET_1),
+    count: 508, load: () => import('./recallSet1').then(m => m.RECALL_SET_1),
   },
   {
     id: 's1-x02', step: 1, year: 0, month: null, order: 2,
