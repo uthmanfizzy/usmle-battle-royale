@@ -16,7 +16,7 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FORMS = {
   neuro1: { parts: ['neuro1a.mjs', 'neuro1b.mjs', 'neuro1c.mjs', 'neuro1d.mjs'], id: 'neuroX1', qid: 'cms-neurox1', seed: 1701, prior: 'neuroX1-v1.js' },
-  neuro2: { parts: ['neuro2a.mjs', 'neuro2b.mjs'], id: 'neuroX2', qid: 'cms-neurox2', seed: 2903, prior: 'neuroX2-v1.js' },
+  neuro2: { parts: ['neuro2a.mjs', 'neuro2b.mjs', 'neuro2c.mjs', 'neuro2d.mjs'], id: 'neuroX2', qid: 'cms-neurox2', seed: 2903, prior: 'neuroX2-v1.js' },
 };
 const KINDS = ['dx', 'mgmt', 'ix', 'cx', 'pharm', 'mech', 'prog', 'prev'];
 const name = process.argv[2] || 'neuro1';

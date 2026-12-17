@@ -2,35 +2,15 @@
 // Item shape: right = [text, why]; wrong = [[text, why, when], ...]. The build sorts options A-Z.
 export default [
   {
-    key: 'doac-lvo', topic: 'Vascular / Thrombolysis contraindication', kind: 'mgmt',
-    stem: `A 70-year-old woman is brought to the emergency department 2 hours after her daughter saw her suddenly develop slurred speech and weakness of her left side during lunch. She has atrial fibrillation, hypertension, and osteoarthritis. Her medications are {{apixaban, last taken at 7 am today||A factor Xa inhibitor taken within 48 hours rules out IV thrombolysis unless drug-specific tests show no activity.}}, amlodipine, and acetaminophen. Her pulse is 96/min and irregularly irregular, and blood pressure is 172/90 mm Hg. She has a right gaze preference, left homonymous hemianopia, left-sided neglect, and 0/5 strength in the left upper extremity and 2/5 in the left lower extremity; NIH Stroke Scale score is 17. Fingerstick glucose concentration is 118 mg/dL. A noncontrast CT scan of the head shows no hemorrhage; ASPECTS is 9. CT angiography shows {{occlusion of the right internal carotid artery terminus||A large-vessel occlusion: reperfusion is still possible without a thrombolytic.}}.`,
-    labs: [['Laboratory studies', ''], ['Hemoglobin', '12.9 g/dL', 1], ['Platelet count', '238,000/mm³', 1], ['INR', '1.2', 1], ['Activated partial thromboplastin time', '33 s', 1], ['Creatinine', '1.1 mg/dL', 1]],
-    ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Mechanical thrombectomy without thrombolysis', `Apixaban taken 5 hours ago rules out thrombolysis; a normal INR and aPTT do not show that apixaban is gone.\nThrombectomy does not need a thrombolytic and is the treatment for this large-vessel occlusion.`],
-    wrong: [
-      ['Intravenous tenecteplase, then mechanical thrombectomy', `A factor Xa inhibitor taken within 48 hours is a contraindication; routine coagulation tests are insensitive to it.`, `The same stroke in a patient not taking an anticoagulant (or with a calibrated anti-Xa level showing no drug).`],
-      ['Andexanet alfa, then intravenous alteplase', `Reversing an anticoagulant to allow thrombolysis is not an accepted strategy and is prothrombotic.`, `Life-threatening bleeding on apixaban, not ischemic stroke.`],
-      ['Intravenous unfractionated heparin', `Heparin in acute stroke raises hemorrhagic transformation without benefit.`, `Cerebral venous sinus thrombosis.`],
-      ['Aspirin 325 mg and admission to the stroke unit', `Leaves a reversible occlusion untreated.`, `A stroke without large-vessel occlusion in a patient outside reperfusion options.`],
-    ],
-    explain: [
-      `Two decisions are separate here: whether a thrombolytic can be given (no, because of recent apixaban) and whether the clot can be pulled out (yes, because it is a large-vessel occlusion).`,
-      `**Key findings:** apixaban 5 hours ago, normal INR and aPTT (misleading), ICA terminus occlusion, ASPECTS 9, within 6 hours.`,
-      `The INR and aPTT do not reliably reflect apixaban or rivaroxaban levels. Only a calibrated anti-Xa assay can.`,
-    ],
-    concept: 'Recent DOAC use rules out thrombolysis but not thrombectomy.',
-    takeaway: 'A DOAC within 48 hours is a thrombolysis contraindication even with normal routine coagulation tests. Large-vessel occlusions still go to thrombectomy.',
-  },
-  {
-    key: 'minor-stroke-dapt', topic: 'Vascular / Minor nondisabling stroke', kind: 'mgmt',
+    key: 'minor-stroke-dapt', topic: 'Vascular / Minor nondisabling stroke', kind: 'pharm',
     stem: `A 64-year-old man comes to the emergency department 90 minutes after the sudden onset of numbness of the right side of his face and right hand while reading. He has no weakness, difficulty speaking, or visual symptoms. He has hypertension, hyperlipidemia, and type 2 diabetes mellitus; his medications are lisinopril, atorvastatin, and metformin. He had a similar 10-minute episode 3 days ago that he ignored. His pulse is 78/min and regular, and blood pressure is 158/88 mm Hg. Examination shows decreased pinprick sensation over the right face and hand; strength, language, visual fields, and coordination are normal. NIH Stroke Scale score is {{1||A minor deficit that does not limit daily activities.}}. Fingerstick glucose concentration is 152 mg/dL. A CT scan of the head shows no abnormalities; CT angiography shows {{no large-vessel occlusion and no significant stenosis||No target for thrombectomy and no symptomatic carotid stenosis.}}. ECG shows sinus rhythm. He is right-handed and works as an accountant; in the department he types and writes normally.`,
     ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Aspirin and clopidogrel for 21 days, then a single antiplatelet agent', `In a minor stroke (NIHSS 3 or less) that is not disabling, early dual antiplatelet therapy reduces recurrence more than thrombolysis does.\nAfter 21 days, a single agent continues long term.`],
+    right: ['Aspirin plus clopidogrel for 21 days', `In a minor stroke (NIHSS 3 or less) that is not disabling, early dual antiplatelet therapy reduces recurrence more than thrombolysis does.\nAfter 21 days, a single agent continues long term.`],
     wrong: [
       ['Intravenous alteplase', `For minor deficits that are not disabling, thrombolysis adds bleeding risk without better outcomes.`, `A deficit that is disabling even with a low NIHSS, such as aphasia, hemianopia, or a weak hand used for work.`],
       ['Aspirin alone', `Less effective than short-term dual therapy after minor stroke or high-risk TIA.`, `Long-term secondary prevention after the 21-day dual-therapy period.`],
       ['Apixaban', `No atrial fibrillation or other cardioembolic source.`, `Atrial fibrillation found on monitoring.`],
-      ['Aspirin and clopidogrel indefinitely', `Long-term dual therapy increases bleeding without added benefit.`, `Never indefinitely; dual therapy runs for 90 days in symptomatic severe intracranial stenosis.`],
+      ['Aspirin plus clopidogrel long term', `Long-term dual therapy increases bleeding without added benefit.`, `Never indefinitely; dual therapy runs for 90 days in symptomatic severe intracranial stenosis.`],
     ],
     explain: [
       `Whether a deficit is "disabling" matters more than the NIHSS number. Isolated sensory loss that does not limit function is the classic nondisabling stroke.`,
@@ -39,25 +19,6 @@ export default [
     ],
     concept: 'Minor nondisabling stroke: dual antiplatelet therapy for 21 days instead of thrombolysis.',
     takeaway: 'Thrombolysis is for disabling deficits. A minor nondisabling stroke or high-risk TIA gets aspirin plus clopidogrel for 21 days.',
-  },
-  {
-    key: 'cea', topic: 'Vascular / Symptomatic carotid stenosis', kind: 'mgmt',
-    stem: `A 74-year-old man comes to the office 5 days after two episodes of {{weakness and clumsiness of his right hand with difficulty finding words||Left hemisphere symptoms: the left carotid is the symptomatic side.}}, each lasting 20 minutes. He has hypertension, hyperlipidemia, and chronic obstructive pulmonary disease treated with tiotropium. He has never had neck surgery or radiation. He has smoked 50 pack-years. His pulse is 72/min and regular, and blood pressure is 146/84 mm Hg. A bruit is heard over the left carotid artery. Neurologic examination shows no abnormalities. MRI of the brain shows a small acute infarct in the left frontal cortex. CT angiography shows {{80% stenosis of the left internal carotid artery||Severe symptomatic stenosis.}} and 40% stenosis of the right internal carotid artery. Telemetry for 48 hours shows sinus rhythm. Echocardiography shows normal ventricular function. He is taking aspirin and atorvastatin, which were started in the hospital.`,
-    ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Left carotid endarterectomy within 2 weeks', `Symptomatic 70 to 99% stenosis benefits most from endarterectomy, and the benefit is greatest within 2 weeks of symptoms.\nIn patients over 70, endarterectomy has fewer periprocedural strokes than stenting.`],
-    wrong: [
-      ['Left carotid artery stenting', `In patients over 70, stenting carries more periprocedural stroke than endarterectomy.`, `High surgical risk, prior neck radiation or dissection, restenosis after endarterectomy, or a lesion that is surgically inaccessible.`],
-      ['Bilateral carotid endarterectomy', `The right side is 40% and asymptomatic.`, `Never simultaneously; asymptomatic 70% or more may be considered separately in selected patients.`],
-      ['Medical therapy alone with repeat imaging in 6 months', `Denies a proven benefit in symptomatic severe stenosis.`, `Asymptomatic stenosis, or symptomatic stenosis under 50%.`],
-      ['Warfarin', `There is no cardioembolic source.`, `Atrial fibrillation or a mechanical valve.`],
-    ],
-    explain: [
-      `Symptomatic means a TIA or nondisabling stroke in that carotid territory within 6 months. Severity and timing decide treatment.`,
-      `**Key findings:** left hemisphere symptoms, 80% left stenosis, small infarct, age 74, no neck radiation, sinus rhythm.`,
-      `COPD is a distractor; it does not make him high risk for endarterectomy unless severe.`,
-    ],
-    concept: 'Symptomatic 70 to 99% carotid stenosis: endarterectomy within 2 weeks.',
-    takeaway: 'Endarterectomy works best when done early. Choose stenting over endarterectomy for high surgical risk, a hostile neck or restenosis.',
   },
   {
     key: 'dissection', topic: 'Vascular / Cervical artery dissection', kind: 'ix',
@@ -80,7 +41,7 @@ export default [
   },
   {
     key: 'caa', topic: 'Vascular / Cerebral amyloid angiopathy', kind: 'dx',
-    stem: `A 79-year-old woman is brought to the emergency department because of headache and difficulty reading that began this morning. Over the past 6 months, she had three brief episodes of {{tingling that spread from her left fingers up to her face over 2 minutes||Spreading transient symptoms ("amyloid spells") reflect superficial bleeding, not TIAs.}}, for which her primary care physician started aspirin. She has mild memory problems. She has hypertension well controlled with amlodipine. Her blood pressure is 148/82 mm Hg. Examination shows a right homonymous hemianopia. A CT scan of the head shows a 25-mL {{hemorrhage in the left occipital lobe||A lobar (cortical-subcortical) location points away from hypertension.}}. MRI with susceptibility-weighted imaging shows numerous microbleeds limited to the cortical-subcortical junction and superficial siderosis over the right frontal convexity. Platelet count and INR are normal.`,
+    stem: `A 79-year-old woman is brought to the emergency department because of headache and difficulty reading that began this morning. Over the past 6 months, she had three brief episodes of {{tingling that spread from her left fingers up to her face over 2 minutes||Spreading transient symptoms ("amyloid spells") reflect superficial bleeding, not TIAs.}}, for which her primary care physician started aspirin. She has mild memory problems. She has hypertension well controlled with amlodipine. Her blood pressure is 148/82 mm Hg. Examination shows a right homonymous hemianopia. A CT scan of the head shows a 25-mL {{hemorrhage in the left occipital lobe||A lobar (cortical-subcortical) location points away from hypertension.}}. MRI with susceptibility-weighted imaging shows numerous microbleeds limited to the cortical-subcortical junction. Platelet count and INR are normal.`,
     ask: 'Which of the following is the most likely cause of this patient\'s hemorrhage?',
     right: ['Cerebral amyloid angiopathy', `Amyloid in cortical vessels causes lobar bleeds, strictly lobar microbleeds and cortical superficial siderosis in older adults.\nTransient spreading symptoms are typical.`],
     wrong: [
@@ -101,12 +62,12 @@ export default [
     key: 'pfo', topic: 'Vascular / Cryptogenic stroke in the young', kind: 'mgmt',
     stem: `A 38-year-old man is evaluated 1 week after an embolic-appearing infarct in the right parietal cortex that caused left arm weakness, now mostly resolved. He has no hypertension, diabetes, or history of smoking, and he takes no medications. CT angiography of the head and neck shows no stenosis or dissection. Transthoracic echocardiography is normal. {{Transesophageal echocardiography with agitated saline shows a patent foramen ovale with a large right-to-left shunt and an atrial septal aneurysm||High-risk PFO features.}}. Thirty days of ambulatory cardiac monitoring show no atrial fibrillation. Duplex ultrasonography of the lower extremities shows no thrombosis. Results of testing for antiphospholipid antibodies are negative. LDL-cholesterol concentration is 98 mg/dL. He began aspirin and a statin in the hospital. He has no bleeding history.`,
     ask: 'Which of the following is the most appropriate management to prevent recurrent stroke?',
-    right: ['Percutaneous patent foramen ovale closure plus antiplatelet therapy', `For patients 60 or younger with a cortical infarct, no other cause and a high-risk PFO, closure lowers recurrence more than antiplatelet therapy alone.`],
+    right: ['Percutaneous PFO closure', `For patients 60 or younger with a cortical infarct, no other cause and a high-risk PFO, closure lowers recurrence more than antiplatelet therapy alone.`],
     wrong: [
       ['Aspirin alone', `Leaves a higher recurrence risk in a high-risk PFO.`, `PFO without high-risk features, age over 60, or a likely other cause such as a lacunar infarct.`],
-      ['Lifelong warfarin', `Has more bleeding and no advantage over closure here.`, `Antiphospholipid syndrome or a proven venous thromboembolism needing anticoagulation.`],
+      ['Warfarin', `Has more bleeding and no advantage over closure here.`, `Antiphospholipid syndrome or a proven venous thromboembolism needing anticoagulation.`],
       ['Apixaban', `No atrial fibrillation or other indication for anticoagulation.`, `Atrial fibrillation found on monitoring.`],
-      ['Surgical closure through sternotomy', `Percutaneous closure is standard.`, `A large secundum atrial septal defect not suitable for a device.`],
+      ['Surgical PFO closure', `Percutaneous closure is standard.`, `A large secundum atrial septal defect not suitable for a device.`],
     ],
     explain: [
       `A PFO is common, so it is blamed only when the stroke looks embolic, other causes are excluded and the patient is young. The RoPE score here is high (young, no vascular risk factors, cortical infarct).`,
@@ -123,9 +84,9 @@ export default [
     right: ['Decompressive hemicraniectomy', `In patients 60 or younger with malignant MCA edema, surgery within 48 hours roughly halves mortality and increases survival without severe disability.\nHis wife's report of his values supports it.`],
     wrong: [
       ['Intravenous dexamethasone', `Glucocorticoids do not help cytotoxic edema from infarction and raise infection risk.`, `Vasogenic edema around a tumor or abscess.`],
-      ['Hyperventilation to a PCO₂ of 25 mm Hg as definitive therapy', `Works for minutes to hours and can worsen ischemia.`, `A brief bridge to surgery during active herniation.`],
-      ['Mechanical thrombectomy', `The territory is already infarcted; there is nothing left to save.`, `A large-vessel occlusion with a small core and salvageable tissue.`],
-      ['Hypertonic saline alone with continued observation', `May buy time but does not change outcome in malignant MCA infarction.`, `As a temporizing measure before surgery or when surgery is declined.`],
+      ['Hyperventilation to a PCO₂ of 25 mm Hg', `Works for minutes to hours and can worsen ischemia.`, `A brief bridge to surgery during active herniation.`],
+      ['Mannitol and repeat CT in 6 hours', `Osmotic therapy is a temporary bridge; in a patient 60 years or younger with malignant edema, delaying surgery raises mortality.`, `As a bridge to surgery, or when surgery is not wanted or the patient is not a candidate.`],
+      ['Hypertonic saline and ICP monitoring', `ICP monitoring does not guide care well in large hemispheric infarction, and medical therapy alone has a much higher mortality.`, `In traumatic brain injury with a low Glasgow Coma Scale score and an abnormal CT.`],
     ],
     explain: [
       `Malignant MCA infarction swells most on days 2 to 5. Younger patients have less brain atrophy and less room for the swelling, so they herniate sooner.`,
@@ -134,25 +95,6 @@ export default [
     ],
     concept: 'Malignant MCA infarction at 60 or younger: hemicraniectomy within 48 hours.',
     takeaway: 'Large MCA infarcts swell over days 2 to 5. Hemicraniectomy saves lives, especially in patients 60 or younger.',
-  },
-  {
-    key: 'pres', topic: 'Vascular / Posterior reversible encephalopathy', kind: 'mgmt',
-    stem: `A 46-year-old woman who received a kidney transplant 4 months ago is brought to the emergency department after a generalized tonic-clonic seizure. For 2 days she has had a severe headache and blurred vision; today she {{cannot see objects in front of her||Cortical visual loss from occipital involvement.}}, although her pupils react normally. Her medications include {{tacrolimus||Calcineurin inhibitors are a leading drug cause of PRES.}}, mycophenolate mofetil, prednisone, and trimethoprim-sulfamethoxazole. Her temperature is 37.2°C (99°F), and blood pressure is 196/112 mm Hg. She is drowsy but oriented. Funduscopic examination shows no papilledema. Her tacrolimus trough concentration is above the target range. MRI of the brain shows bilateral, symmetric T2/FLAIR hyperintensity of the parieto-occipital white matter {{without restricted diffusion||Vasogenic, not cytotoxic, edema: not a stroke.}}. Serum creatinine concentration is 1.4 mg/dL (baseline 1.3 mg/dL).`,
-    ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Lower the blood pressure and reduce or stop tacrolimus', `PRES reverses when its triggers are removed: severe hypertension and the calcineurin inhibitor.\nLower blood pressure by about 25% in the first hours and treat seizures.`],
-    wrong: [
-      ['Intravenous alteplase', `There is no restricted diffusion, so this is not an acute infarct.`, `An acute posterior circulation stroke with restricted diffusion within 4.5 hours.`],
-      ['Intravenous acyclovir', `She has no fever and no temporal-lobe changes; posterior symmetric edema fits PRES.`, `Fever, behavioral change and temporal-lobe lesions.`],
-      ['High-dose intravenous methylprednisolone', `Steroids do not treat PRES.`, `Acute transplant rejection or CNS vasculitis.`],
-      ['Increase the tacrolimus dose', `The trough is already high, and tacrolimus is the cause.`, `Rejection with a low tacrolimus level.`],
-    ],
-    explain: [
-      `Headache, visual loss, seizures and encephalopathy with symmetric posterior vasogenic edema is PRES. Hypertension, eclampsia, kidney failure and immunosuppressants are the usual triggers.`,
-      `**Key findings:** tacrolimus above target, BP 196/112, cortical blindness, seizure, posterior edema without restricted diffusion.`,
-      `Most patients recover fully if treated quickly; untreated PRES can progress to infarction or hemorrhage.`,
-    ],
-    concept: 'PRES: control blood pressure and remove the offending drug.',
-    takeaway: 'Seizure, cortical visual loss and posterior vasogenic edema in a hypertensive patient on a calcineurin inhibitor is PRES.',
   },
   {
     key: 'rcvs', topic: 'Vascular / Reversible cerebral vasoconstriction', kind: 'mgmt',
@@ -174,34 +116,15 @@ export default [
     takeaway: 'Recurrent thunderclap headaches with beaded arteries is RCVS, not vasculitis. Steroids make RCVS worse.',
   },
   {
-    key: 'valproate-preconception', topic: 'Seizures / Epilepsy and pregnancy planning', kind: 'mgmt',
-    stem: `A 27-year-old woman with juvenile myoclonic epilepsy comes to the office because she and her husband plan to conceive {{in about 6 months||There is time to switch drugs safely before conception.}}. She has been seizure-free for 3 years taking {{valproate 1000 mg daily||The most teratogenic antiseizure drug: neural tube defects and lower IQ.}}. Before valproate she had several generalized tonic-clonic seizures and morning myoclonic jerks. She takes folic acid 0.4 mg daily. She drives to work and has occasional heartburn treated with antacids. Her BMI is 24 kg/m². Her last EEG showed occasional generalized polyspike-and-wave discharges. Neurologic examination shows no abnormalities. She asks whether she can simply stop her medication before pregnancy, as she feels well.`,
-    ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Gradually switch from valproate to levetiracetam before conception', `Levetiracetam controls JME and has some of the lowest malformation rates.\nThe switch is done months before conception so control can be confirmed, with higher-dose folic acid.`],
-    wrong: [
-      ['Continue valproate and increase folic acid to 4 mg daily', `Folic acid does not remove valproate's risk of malformations and lower IQ.`, `Only when no alternative controls seizures, after informed discussion.`],
-      ['Stop all antiseizure medication before conception', `JME relapses in most patients off medication; seizures in pregnancy are dangerous.`, `A patient with a remote seizure history, long remission and normal EEG in a syndrome with low relapse risk.`],
-      ['Switch to carbamazepine', `Worsens myoclonic and absence seizures.`, `Focal epilepsy.`],
-      ['Switch to topiramate', `Teratogenic (cleft lip and palate, low birth weight) and less effective for JME.`, `Migraine prevention or focal seizures, with contraception.`],
-    ],
-    explain: [
-      `JME needs lifelong therapy. The goal before pregnancy is the safest drug that still controls seizures, in place well before conception.`,
-      `**Key findings:** JME, valproate, planning pregnancy in 6 months, active EEG discharges, she asks to stop (lure).`,
-      `Lamotrigine is the other common choice. Its levels drop during pregnancy, so they must be checked often.`,
-    ],
-    concept: 'Planning pregnancy on valproate: switch to levetiracetam or lamotrigine before conception.',
-    takeaway: 'Switch valproate before conception. Folic acid does not cancel its risks, and stopping drugs in JME causes relapse.',
-  },
-  {
     key: 'lamotrigine-ocp', topic: 'Seizures / Drug interactions', kind: 'cx',
-    stem: `A 23-year-old woman with focal epilepsy comes to the office because of {{two focal impaired-awareness seizures in the past month||Breakthrough seizures after 2 years of control.}} after 2 years without seizures. She takes lamotrigine 200 mg twice daily. Six weeks ago, her gynecologist started a {{combined oral contraceptive containing ethinyl estradiol||Estrogen speeds lamotrigine clearance.}}. Pharmacy records show refills on time, and she uses a pill organizer. She sleeps 7 to 8 hours nightly, does not drink alcohol, and has had no illness or vomiting. She also takes cetirizine for seasonal allergies and a daily multivitamin. Neurologic examination shows no abnormalities. Her serum lamotrigine concentration is {{below the range measured last year on the same dose||A fall without missed doses means faster clearance.}}.`,
+    stem: `A 23-year-old woman with focal epilepsy comes to the office because of {{two focal impaired-awareness seizures in the past month||Breakthrough seizures after 2 years of control.}} after 2 years without seizures. She takes lamotrigine 200 mg twice daily; two months ago her pharmacy changed to a different generic manufacturer. Six weeks ago, her gynecologist started a {{combined oral contraceptive containing ethinyl estradiol||Estrogen speeds lamotrigine clearance.}}. Pharmacy records show refills on time, and she uses a pill organizer. She also takes cetirizine for seasonal allergies and a daily multivitamin. Neurologic examination shows no abnormalities. Her serum lamotrigine concentration is {{about half the level measured last year on the same dose||A fall without missed doses means faster clearance.}}.`,
     ask: 'Which of the following is the most likely explanation for this patient\'s breakthrough seizures?',
-    right: ['Increased glucuronidation of lamotrigine by ethinyl estradiol', `Estrogen induces the enzyme that clears lamotrigine, lowering levels by about half.\nLevels rise again during the pill-free week, so toxicity can also occur.`],
+    right: ['Estrogen-induced lamotrigine clearance', `Estrogen induces the enzyme that clears lamotrigine, lowering levels by about half.\nLevels rise again during the pill-free week, so toxicity can also occur.`],
     wrong: [
-      ['Tolerance to the antiseizure effect of lamotrigine', `Lamotrigine does not lose its effect over time; the fall in its level explains the change.`, `Benzodiazepines used long term, which lose effect through tolerance.`],
+      ['Tolerance to lamotrigine', `Lamotrigine does not lose its effect over time; the fall in its level explains the change.`, `Benzodiazepines used long term, which lose effect through tolerance.`],
       ['Nonadherence to lamotrigine', `Refill records and a pill organizer argue against it; the timing matches the new pill.`, `Missed refills and a low level without a new interacting drug.`],
       ['Progression of the underlying epilepsy', `The fall in lamotrigine level explains it.`, `Breakthrough seizures with therapeutic levels and no trigger.`],
-      ['Sleep deprivation', `She sleeps 7 to 8 hours.`, `Seizures after a night shift or exam period.`],
+      ['Lower bioavailability of the new generic', `Generic switches change lamotrigine levels by a small margin at most; a 50% fall that begins with a new estrogen-containing pill is the interaction.`, `If the level fell modestly right after a generic switch with no interacting drug started.`],
     ],
     explain: [
       `Ethinyl estradiol induces UGT enzymes, which lowers lamotrigine levels. Progestin-only methods and IUDs do not do this.`,
@@ -213,7 +136,7 @@ export default [
   },
   {
     key: 'todd', topic: 'Seizures / Stroke mimic', kind: 'dx',
-    stem: `A 66-year-old man is brought to the emergency department 50 minutes after his wife saw him have a generalized tonic-clonic seizure lasting 2 minutes. {{Two years ago he had a right middle cerebral artery stroke||Old cortical scars are a common cause of late-onset seizures.}} from which he recovered with only mild left hand clumsiness. He takes aspirin, atorvastatin, and lisinopril. On arrival he is drowsy, has a left facial droop and {{dense weakness of the left upper and lower extremities||New weakness after a seizure may be postictal or a new stroke.}}. Fingerstick glucose concentration is 104 mg/dL. Noncontrast CT of the head shows an old right frontal infarct and no hemorrhage. CT angiography shows {{no vessel occlusion||No large-vessel occlusion.}}, and CT perfusion shows no perfusion deficit. Over the next 3 hours, his alertness improves and his left-sided strength recovers to 4/5.`,
+    stem: `A 66-year-old man is brought to the emergency department 50 minutes after his wife saw him have a generalized tonic-clonic seizure lasting 2 minutes. {{Two years ago he had a right middle cerebral artery stroke||Old cortical scars are a common cause of late-onset seizures.}} from which he recovered with only mild left hand clumsiness. He takes aspirin, atorvastatin, and lisinopril. On arrival he is drowsy, has a left facial droop and {{dense weakness of the left upper and lower extremities||New weakness after a seizure may be postictal or a new stroke.}}. Fingerstick glucose concentration is 104 mg/dL. Noncontrast CT of the head shows an old right frontal infarct and no hemorrhage. CT angiography shows {{no vessel occlusion||No large-vessel occlusion.}}, and CT perfusion shows no perfusion deficit. Over the next 40 minutes, his left arm strength improves from 1/5 to 3/5.`,
     ask: 'Which of the following is the most likely cause of this patient\'s weakness?',
     right: ['Postictal (Todd) paralysis', `Transient weakness after a seizure, usually in a previously damaged hemisphere, resolving over hours.\nNormal perfusion and steady recovery argue against a new stroke.`],
     wrong: [
@@ -270,7 +193,7 @@ export default [
   },
   {
     key: 'valproate-ammonia', topic: 'Seizures / Antiseizure drug toxicity', kind: 'ix',
-    stem: `A 34-year-old man with bipolar disorder and epilepsy is brought to the emergency department because of 3 days of increasing confusion, sleepiness, and vomiting. {{Valproate was started 3 weeks ago||Valproate can cause hyperammonemic encephalopathy even with normal liver tests and therapeutic levels.}} after lamotrigine failed; he also takes quetiapine. He has eaten little for 2 days. He drinks alcohol rarely and last drank 3 weeks ago. His temperature is 36.9°C (98.4°F), pulse is 82/min, and blood pressure is 124/78 mm Hg. He is disoriented and has {{asterixis||A sign of metabolic encephalopathy.}}. There is no nuchal rigidity or focal deficit. A urine drug screen is negative. CT of the head shows no abnormalities. An EEG shows diffuse slowing with triphasic waves and no epileptiform activity.`,
+    stem: `A 34-year-old man with bipolar disorder and epilepsy is brought to the emergency department because of 3 days of increasing confusion, sleepiness, and vomiting. {{Valproate was started 3 weeks ago||Valproate can cause hyperammonemic encephalopathy even with normal liver tests and therapeutic levels.}} after lamotrigine failed; he also takes quetiapine. He has eaten little for 2 days. He drinks alcohol rarely and last drank 3 weeks ago. His temperature is 36.9°C (98.4°F), pulse is 82/min, and blood pressure is 124/78 mm Hg. He is disoriented and has {{asterixis||A sign of metabolic encephalopathy.}}. There is no nuchal rigidity or focal deficit. A urine drug screen is negative. CT of the head shows no abnormalities.`,
     labs: [['Laboratory studies', ''], ['Sodium', '138 mEq/L', 1], ['Glucose', '96 mg/dL', 1], ['AST / ALT', '28 / 31 U/L', 1], ['Total bilirubin', '0.6 mg/dL', 1], ['INR', '1.0', 1], ['Creatinine', '0.9 mg/dL', 1], ['TSH', '2.1 μU/mL', 1], ['Valproate (trough)', '88 μg/mL (therapeutic 50–100)', 1]],
     ask: 'Which of the following is the most appropriate next step in diagnosis?',
     right: ['Serum ammonia concentration', `Valproate impairs the urea cycle and can raise ammonia without liver injury.\nIf high, stop valproate; L-carnitine helps.`],
@@ -327,10 +250,10 @@ export default [
     takeaway: 'Pituitary apoplexy is an endocrine emergency: give hydrocortisone first, then decide about surgery. Never give thyroid hormone before cortisol.',
   },
   {
-    key: 'migraine-pregnancy', topic: 'Headache / Migraine in pregnancy', kind: 'mgmt',
+    key: 'migraine-pregnancy', topic: 'Headache / Migraine in pregnancy', kind: 'pharm',
     stem: `A 29-year-old woman at {{26 weeks' gestation||Second half of pregnancy: NSAIDs and ergots are avoided.}} comes to the emergency department because of a 30-hour throbbing left-sided headache with nausea, vomiting, and light sensitivity. She has had migraine without aura since adolescence, and this attack feels typical. Acetaminophen did not help. She has had two similar attacks earlier in this pregnancy that resolved at home. She has no visual changes other than light sensitivity, no epigastric pain, and no leg swelling. Her blood pressure is {{118/74 mm Hg||Normal pressure argues against preeclampsia.}}, and pulse is 92/min. Neurologic examination, including funduscopic examination, shows no abnormalities. Urinalysis shows no protein. Platelet count and liver enzyme activities are normal. Fetal heart rate is 140/min.`,
     ask: 'Which of the following is the most appropriate pharmacotherapy?',
-    right: ['Intravenous metoclopramide with intravenous fluids', `Metoclopramide treats both pain and nausea and is safe in pregnancy.\nA single dose of diphenhydramine helps prevent akathisia.`],
+    right: ['Intravenous metoclopramide', `Metoclopramide treats both pain and nausea and is safe in pregnancy.\nA single dose of diphenhydramine helps prevent akathisia.`],
     wrong: [
       ['Intravenous dihydroergotamine', `Ergots are contraindicated in pregnancy because they cause uterine contraction and vasoconstriction.`, `Status migrainosus in a patient who is not pregnant and has no vascular disease.`],
       ['Intravenous ketorolac', `NSAIDs after 20 weeks risk oligohydramnios and, later, closure of the ductus arteriosus.`, `Migraine in a patient who is not pregnant, or in the second trimester before 20 weeks.`],
@@ -349,7 +272,7 @@ export default [
     key: 'tn-secondary', topic: 'Headache / Secondary trigeminal neuralgia', kind: 'ix',
     stem: `A {{32-year-old||Trigeminal neuralgia under 40 suggests a secondary cause.}} woman comes to the office because of 2 months of brief, electric shock–like pains in the left cheek and lower jaw, triggered by talking and chewing. A dentist found no dental cause and extracted a molar without improvement. Last year she had 3 weeks of blurred vision in her right eye that resolved; she did not seek care. Examination shows {{decreased pinprick and light touch sensation over the left cheek and chin||Sensory loss is not part of classic trigeminal neuralgia.}}. Corneal reflexes are symmetric, and muscles of mastication are strong. Her blood pressure is 118/72 mm Hg. She takes ibuprofen, which does not help. Visual acuity is 20/20 in both eyes; the right optic disc is slightly pale.`,
     ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['MRI of the brain with and without gadolinium', `Age under 40, sensory loss and a prior episode of vision loss point to a secondary cause, most likely MS (a demyelinating plaque in the pons).\nMRI is needed before treatment is chosen.`],
+    right: ['MRI of the brain with contrast', `Age under 40, sensory loss and a prior episode of vision loss point to a secondary cause, most likely MS (a demyelinating plaque in the pons).\nMRI is needed before treatment is chosen.`],
     wrong: [
       ['Carbamazepine', `The drug may help, but missing MS or a tumor is the risk.`, `Classic trigeminal neuralgia in an older patient with a normal exam (MRI is still often done).`],
       ['Microvascular decompression', `Surgery without imaging and for a likely secondary cause is wrong.`, `Classic trigeminal neuralgia with neurovascular compression on MRI that does not respond to drugs.`],
@@ -365,7 +288,7 @@ export default [
     takeaway: 'Trigeminal neuralgia in a young patient or with sensory loss: think MS or tumor and get MRI.',
   },
   {
-    key: 'paroxysmal-hemicrania', topic: 'Headache / Paroxysmal hemicrania', kind: 'mgmt',
+    key: 'paroxysmal-hemicrania', topic: 'Headache / Paroxysmal hemicrania', kind: 'pharm',
     stem: `A 41-year-old woman comes to the office because of 4 months of attacks of severe stabbing pain around the right eye. Each attack lasts {{10 to 20 minutes, and she has 12 to 15 attacks daily||Short, frequent attacks: shorter and more frequent than cluster headache.}}, day and night. During attacks her right eye waters and reddens, her right nostril runs, and her right eyelid droops. She has no attack-free periods. In the emergency department last month, 100% oxygen for 15 minutes gave no relief, and subcutaneous sumatriptan gave partial relief once. She has gastroesophageal reflux disease, for which she takes omeprazole. MRI of the brain, including the pituitary, shows no abnormalities. Neurologic examination between attacks shows no abnormalities.`,
     ask: 'Which of the following is the most appropriate pharmacotherapy?',
     right: ['Indomethacin', `Paroxysmal hemicrania responds completely to indomethacin; the response is part of the diagnosis.\nHer reflux needs continued acid suppression during therapy.`],
@@ -382,25 +305,6 @@ export default [
     ],
     concept: 'Paroxysmal hemicrania: indomethacin.',
     takeaway: 'Short, frequent, one-sided headaches with autonomic signs that do not respond to oxygen point to paroxysmal hemicrania, which responds to indomethacin.',
-  },
-  {
-    key: 'cidp', topic: 'Neuromuscular / CIDP', kind: 'dx',
-    stem: `A 54-year-old man comes to the office because of {{4 months of progressive||Progression beyond 8 weeks separates CIDP from GBS.}} difficulty climbing stairs, rising from a chair, and opening jars, with tingling of his hands and feet. He has type 2 diabetes mellitus treated with metformin; his hemoglobin A1c is 6.9%. He has no back pain or bladder symptoms. Strength is 4/5 in the hip flexors, deltoids, and finger extensors and 4-/5 in ankle dorsiflexors. {{Deep tendon reflexes are absent throughout||Diffuse areflexia, including arms, is not a diabetic pattern.}}. Vibration sense is decreased in the fingers and toes. Cranial nerves are normal. CSF shows 3 leukocytes/mm³ and a protein concentration of 112 mg/dL. Nerve conduction studies show {{slowed conduction velocities, prolonged distal latencies, temporal dispersion, and partial conduction block in several nerves||Demyelination of multiple nerves, not only long ones.}}.`,
-    ask: 'Which of the following is the most likely diagnosis?',
-    right: ['Chronic inflammatory demyelinating polyradiculoneuropathy', `Symmetric proximal and distal weakness, areflexia, high CSF protein and demyelinating conduction for more than 8 weeks.\nIt responds to IVIG, steroids or plasma exchange.`],
-    wrong: [
-      ['Diabetic polyneuropathy', `Diabetic neuropathy is distal, sensory-predominant and axonal; it does not cause proximal weakness or conduction block.`, `Stocking-glove sensory loss, absent ankle reflexes and axonal studies in long-standing diabetes.`],
-      ['Guillain-Barré syndrome', `GBS reaches its worst within 4 weeks.`, `Rapidly ascending weakness reaching its worst within 4 weeks.`],
-      ['Multifocal motor neuropathy', `MMN is pure motor and asymmetric, with normal sensation and CSF.`, `Asymmetric hand weakness without sensory loss and with conduction block.`],
-      ['Amyotrophic lateral sclerosis', `No upper motor neuron signs, and sensory involvement is present.`, `Upper and lower motor neuron signs with normal sensation.`],
-    ],
-    explain: [
-      `CIDP is the treatable neuropathy not to miss. Proximal weakness and areflexia in the arms do not fit diabetes, a common distractor.`,
-      `**Key findings:** 4 months of progression, proximal and distal weakness, global areflexia, CSF protein 112, demyelinating studies with conduction block.`,
-      `IVIG, glucocorticoids and plasma exchange are all first-line; choose based on comorbidity, and here steroids may worsen his diabetes.`,
-    ],
-    concept: 'Progressive symmetric demyelinating neuropathy beyond 8 weeks: CIDP.',
-    takeaway: 'GBS reaches its worst within 4 weeks; CIDP progresses beyond 8 weeks. Proximal weakness is not from diabetic polyneuropathy.',
   },
   {
     key: 'imnm', topic: 'Neuromuscular / Statin-associated autoimmune myopathy', kind: 'dx',
@@ -442,66 +346,28 @@ export default [
   },
   {
     key: 'dm1', topic: 'Neuromuscular / Myotonic dystrophy', kind: 'cx',
-    stem: `A 34-year-old man comes to the office because of {{difficulty releasing his grip on tools at work||Grip myotonia.}} and daytime sleepiness. He works as a machinist, drinks two beers on weekends, and had cataract surgery at 31. His father had cataract surgery at 45 and was told he had diabetes. Examination shows {{frontal balding, bilateral ptosis, and wasting of the temporalis and sternocleidomastoid muscles||The typical face of myotonic dystrophy type 1.}}. Distal hand and ankle dorsiflexor strength is 4/5. Tapping the thenar eminence causes sustained contraction. Serum glucose concentration after fasting is 112 mg/dL, and testosterone concentration is low. He has no palpitations, syncope, or shortness of breath. Genetic testing confirms an expanded CTG repeat in DMPK.`,
-    ask: 'Which of the following is the most important next step to reduce this patient\'s risk of sudden death?',
-    right: ['ECG with ongoing cardiac rhythm surveillance', `Conduction disease and arrhythmias cause sudden death in myotonic dystrophy, even without symptoms.\nPR or QRS prolongation may require a pacemaker or ICD.`],
+    stem: `A 34-year-old man comes to the office because of {{difficulty releasing his grip on tools at work||Grip myotonia.}} and daytime sleepiness. He works as a machinist, drinks two beers on weekends, and had cataract surgery at 31. His father had cataract surgery at 45 and was told he had diabetes. Distal hand and ankle dorsiflexor strength is 4/5, and {{neck flexion is weak||Neck flexor and distal weakness, unlike most myopathies, which are proximal.}}. Serum glucose concentration after fasting is 112 mg/dL, and testosterone concentration is low. He has no palpitations, syncope, or shortness of breath. Genetic testing confirms an expanded CTG repeat in DMPK.`,
+    ask: 'Which of the following is the most important test to screen for the usual cause of sudden death in this condition?',
+    right: ['Electrocardiography', `Conduction disease and arrhythmias cause sudden death in myotonic dystrophy, even without symptoms.\nPR or QRS prolongation may require a pacemaker or ICD.`],
     wrong: [
       ['Pulmonary function testing', `Important for respiratory weakness, but rhythm problems cause sudden death.`, `Checking respiratory muscle weakness, especially before anesthesia.`],
-      ['Mexiletine', `Treats myotonia and can be proarrhythmic; needs an ECG first.`, `Disabling myotonia after cardiac evaluation.`],
+      ['Echocardiography', `Cardiomyopathy occurs but is less common; conduction disease is the main cause of sudden death, and the ECG detects it.`, `In myotonic dystrophy with symptoms or signs of heart failure, or periodically to look for cardiomyopathy.`],
       ['Oral glucose tolerance test', `Insulin resistance is common, but it is not the sudden-death risk.`, `Screening for diabetes in myotonic dystrophy.`],
-      ['Testosterone replacement', `Treats hypogonadism, not sudden death.`, `Symptomatic hypogonadism.`],
+      ['Serum creatine kinase', `CK is often mildly raised in myotonic dystrophy and says nothing about arrhythmia risk.`, `When distinguishing a myopathy from a neuropathy in undiagnosed weakness.`],
     ],
     explain: [
       `Myotonic dystrophy affects many systems: muscle, eye, heart conduction, endocrine and sleep. Cardiac conduction disease is the main preventable cause of death.`,
-      `**Key findings:** grip myotonia, early cataracts, distal weakness, typical face, family history.`,
+      `**Key findings:** grip myotonia, early cataracts, distal weakness, neck flexor weakness, family history.`,
       `Anesthesia is risky (sensitivity to sedatives and neuromuscular blockers).`,
     ],
     concept: 'Myotonic dystrophy: screen for conduction disease to prevent sudden death.',
     takeaway: 'Every patient with myotonic dystrophy needs regular ECGs, even without symptoms.',
   },
   {
-    key: 'diabetic-amyotrophy', topic: 'Neuromuscular / Diabetic radiculoplexus neuropathy', kind: 'dx',
-    stem: `A 62-year-old man with type 2 diabetes mellitus comes to the office because of {{3 weeks of severe pain in his right thigh followed by weakness||Pain then weakness: the typical sequence.}}; he now cannot climb stairs. He has lost {{9 kg (20 lb) over 2 months||Weight loss is common in diabetic radiculoplexus neuropathy.}}. His diabetes was recently brought under control with insulin; his hemoglobin A1c is 7.0%. Examination shows weakness of the right hip flexors, {{hip adductors||Adductors are supplied by the obturator nerve, so the lesion is above the femoral nerve.}}, and quadriceps (3/5); the left quadriceps is 4+/5. The right knee reflex is absent; the ankle reflexes are reduced bilaterally. Sensation is decreased over the right anterior thigh. MRI of the lumbar spine shows mild degenerative changes without nerve root compression. MRI of the pelvis shows no mass. Erythrocyte sedimentation rate is 24 mm/h.`,
-    ask: 'Which of the following is the most likely diagnosis?',
-    right: ['Diabetic lumbosacral radiculoplexus neuropathy', `Severe thigh pain, then proximal weakness in the femoral and obturator territories, weight loss, then spread to the other side.\nIt is an inflammatory microvasculitis and usually improves slowly over months.`],
-    wrong: [
-      ['L4 radiculopathy', `MRI shows no root compression, and weakness extends beyond one root.`, `Back pain with sciatica in the L4 distribution and root compression on MRI.`],
-      ['Femoral neuropathy', `Hip adductor weakness puts the lesion above the femoral nerve.`, `Quadriceps and hip flexor weakness with normal adductors, for example after pelvic surgery.`],
-      ['Chronic inflammatory demyelinating polyradiculoneuropathy', `CIDP is symmetric and painless.`, `Symmetric proximal and distal weakness with areflexia over more than 8 weeks.`],
-      ['Diabetic distal symmetric polyneuropathy', `That is a slow, distal, sensory problem, not acute thigh pain and weakness.`, `Stocking-glove sensory loss over years.`],
-    ],
-    explain: [
-      `Diabetic amyotrophy is a painful, asymmetric, proximal neuropathy, often with weight loss and soon after better glucose control. Malignancy must be excluded, as was done here.`,
-      `**Key findings:** pain then proximal weakness, femoral and obturator territories, weight loss, normal spine and pelvic MRI, spread to the other leg.`,
-      `Pain control and physical therapy are key; immunotherapy is debated.`,
-    ],
-    concept: 'Painful asymmetric proximal leg weakness in diabetes: diabetic radiculoplexus neuropathy.',
-    takeaway: 'Hip adductor weakness rules out a femoral neuropathy.',
-  },
-  {
-    key: 'pancoast', topic: 'Neuromuscular / Lower brachial plexus localization', kind: 'ix',
-    stem: `A 59-year-old woman comes to the office because of 3 months of right shoulder pain that radiates down the {{inner arm to the fourth and fifth fingers||C8 and T1 territory.}}, worse at night. She was treated for presumed ulnar neuropathy with an elbow splint without benefit. She has smoked 40 pack-years and has lost 4 kg (9 lb). Examination shows weakness of the right {{first dorsal interosseous, abductor pollicis brevis, and flexor digitorum profundus to the fourth and fifth fingers||Both ulnar and median hand muscles are weak: the lesion is in the lower trunk or roots, not one nerve.}}. Sensation is decreased over the medial forearm and fourth and fifth fingers. The right pupil is smaller than the left, and there is mild right ptosis. Tinel sign at the elbow is negative.`,
-    ask: 'Which of the following is the most appropriate next step in diagnosis?',
-    right: ['CT of the chest', `Lower trunk weakness, medial forearm sensory loss and Horner syndrome in a smoker with weight loss point to an apical lung tumor (Pancoast) invading the lower plexus and sympathetic chain.`],
-    wrong: [
-      ['Nerve conduction studies of the ulnar nerve at the elbow', `Weakness of median-innervated muscles and Horner syndrome put the lesion above the ulnar nerve.`, `Weakness only in ulnar muscles with a Tinel sign at the elbow.`],
-      ['MRI of the cervical spine', `A C8 root lesion would not explain Horner syndrome with weight loss in a smoker.`, `Neck pain with radicular symptoms and no apical lung features.`],
-      ['Corticosteroid injection of the carpal tunnel', `Median compression at the wrist does not explain ulnar weakness, medial forearm loss or Horner syndrome.`, `Isolated carpal tunnel syndrome.`],
-      ['Ultrasonography of the shoulder', `Shoulder disease does not cause neurologic deficits or Horner syndrome.`, `Shoulder pain with painful arc and no neurologic deficits.`],
-    ],
-    explain: [
-      `Sensory loss over the medial forearm (medial antebrachial cutaneous nerve) is above the ulnar nerve; median and ulnar hand muscles together mean the lower trunk or C8 and T1 roots.`,
-      `**Key findings:** smoker, weight loss, night pain, median and ulnar hand weakness, medial forearm sensory loss, Horner syndrome.`,
-      `MRI of the brachial plexus helps stage local invasion after CT.`,
-    ],
-    concept: 'Lower plexus lesion with Horner syndrome in a smoker: apical lung tumor.',
-    takeaway: 'Medial forearm sensory loss, weak median and ulnar hand muscles and Horner syndrome localize above the ulnar nerve to the lower plexus. In a smoker, think Pancoast tumor.',
-  },
-  {
     key: 'tick', topic: 'Neuromuscular / Tick paralysis', kind: 'mgmt',
     stem: `A 5-year-old girl is brought to the emergency department in May because of {{unsteady walking that began yesterday and weakness of both legs that has rapidly progressed||Ascending weakness over hours to a day.}}; today she cannot stand. The family returned 4 days ago from a camping trip in Montana. She has had no fever, diarrhea, or recent illness. Her vaccinations are up to date. Her temperature is 36.9°C (98.4°F). She is alert. Lower-extremity strength is 2/5 and upper-extremity strength is 4/5. Deep tendon reflexes are absent. Sensation is normal. Pupils are reactive. CSF shows 1 leukocyte/mm³ and a {{protein concentration of 28 mg/dL||Normal protein; early GBS can also have normal protein, so this alone does not decide.}}. Forced vital capacity is normal for age.`,
     ask: 'Which of the following is the most appropriate next step in management?',
-    right: ['Careful examination of the scalp, hairline, and skin for an attached tick', `Rapidly ascending paralysis after time in tick country can be tick paralysis, which reverses within hours of removing the tick.\nFinding it avoids unnecessary IVIG.`],
+    right: ['Full skin and scalp examination', `Rapidly ascending paralysis after time in tick country can be tick paralysis, which reverses within hours of removing the tick.\nFinding it avoids unnecessary IVIG.`],
     wrong: [
       ['Intravenous immune globulin', `Premature until tick paralysis is excluded by a careful search.`, `GBS after a tick is not found or has been removed without improvement.`],
       ['Botulism antitoxin', `Botulism is descending with cranial nerve and pupil signs.`, `Descending paralysis with ptosis and dilated pupils.`],
