@@ -1907,7 +1907,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); S.tap(); }} />
           )}
           {/* Nephrology: the linked MW Original question's figures, if it has any. */}
-          {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho|ps)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
+          {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho|ps|ne)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
           {/* Best Next Step: the chapter's own figures for this disease. */}
           {c.imgs?.length > 0 && <UwcFigures images={c.imgs} />}
           {/* Best Next Step: this card is also in the student's own Anki deck. */}

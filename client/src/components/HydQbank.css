@@ -873,6 +873,33 @@
   --hq-violet-rgb: 67, 56, 202;
 }
 
+/* Neurology: deep teal synapse. */
+.hq-screen--uwc-neuro {
+  --hq-bg: #04141a;
+  --hq-card: #0a2630;
+  --hq-card-2: #0e303c;
+  --hq-line: rgba(103, 232, 249, 0.18);
+  --hq-text: #ecfeff;
+  --hq-dim: #a5cbd3;
+  --hq-cyan: #22d3ee;
+  --hq-cyan-2: #a5f3fc;
+  --hq-pink: #f472b6;
+  --hq-gold: #ffd166;
+  --hq-violet: #0e7490;
+  --hq-deep: #071c23;
+  --hq-track: #123c48;
+  --hq-knob: #1a4e5c;
+  --hq-pop: #0f2f3a;
+  --hq-on-cyan: #032026;
+  --hq-text-2: #cffafe;
+  --hq-bg-rgb: 4, 20, 26;
+  --hq-card-rgb: 10, 38, 48;
+  --hq-deep-rgb: 7, 28, 35;
+  --hq-cyan-rgb: 34, 211, 238;
+  --hq-pink-rgb: 244, 114, 182;
+  --hq-violet-rgb: 14, 116, 144;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
