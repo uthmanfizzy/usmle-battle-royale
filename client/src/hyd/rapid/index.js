@@ -8,6 +8,8 @@
  * stays written once, in the Concise bank.
  */
 import MICRO, { MICRO_MORE } from './micro.js';
+import PSYCH, { PSYCH_MORE } from './psych.js';
+import { UWC_PSYCH_BY_ID, UWC_PSYCH_CHAPTERS } from '../uwc/psych.js';
 import { UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../uwc/micro.js';
 import IMMUNO_HY from './immunoHy.js';
 import IMMUNO from './immuno.js';
@@ -44,6 +46,7 @@ export const RAPID_SYSTEMS = [
   // Standalone: items carry their own chapter and takeaway (no Concise bank).
   { id: 'gastro', name: 'Gastroenterology', icon: '🍽️', items: GASTRO, standalone: true, hy: { ...GASTRO_HY_1, ...GASTRO_HY_2, ...GASTRO_HY_3, ...GASTRO_HY_4 }, notes: { ...GASTRO_NOTES_1, ...GASTRO_NOTES_2, ...GASTRO_NOTES_3, ...GASTRO_NOTES_4 }, chapters: GASTRO_CHAPTERS.map(c => ({ ...c, id: `gi-${c.id}` })) },
   { id: 'micro', name: 'Microbiology', icon: '🦠', items: MICRO, byId: UWC_MICRO_BY_ID, chapters: UWC_MICRO_CHAPTERS, more: MICRO_MORE },
+  { id: 'psych', name: 'Psychiatry', icon: '💭', items: PSYCH, byId: UWC_PSYCH_BY_ID, chapters: UWC_PSYCH_CHAPTERS, more: PSYCH_MORE },
 ];
 
 /** A Concise case's own answer text, or null for a table case (cols). */
