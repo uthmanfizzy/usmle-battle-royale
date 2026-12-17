@@ -18,6 +18,30 @@ export function groupPending(tasks) {
   return { scheduled: scheduled.map(entry => entry.task), off };
 }
 
+// Keep the inbox contents on the server. Only namespaced IDs are needed
+// to remember a mixed priority order on this browser.
+export function pendingRows(personal, received, order) {
+  function rows(tasks, source) {
+    const { scheduled, off } = groupPending(tasks);
+    return [...scheduled, ...off].map(task => ({ task, source, key: source + ':' + task.id }));
+  }
+  const result = [...rows(personal, 'personal'), ...rows(received, 'received')];
+  if (!Array.isArray(order)) return result;
+  const rank = new Map(order.map((key, i) => [key, i]));
+  return result.sort((a, b) => (rank.get(a.key) ?? order.length) - (rank.get(b.key) ?? order.length));
+}
+
+export function movePriority(rows, from, to, previous = []) {
+  const keys = rows.map(row => row.key);
+  const [key] = keys.splice(from, 1);
+  keys.splice(to, 0, key);
+  // Preserve slots for completed tasks and requests still loading on refresh.
+  const visible = new Set(keys);
+  let i = 0;
+  const order = previous.map(id => visible.has(id) ? keys[i++] : id);
+  return order.concat(keys.slice(i));
+}
+
 export function readTasks(key) {
   try {
     const saved = JSON.parse(localStorage.getItem(key));

@@ -170,3 +170,9 @@ dialog.mvt-send .mvt-close { float: right; width: auto; padding: 5px 10px; margi
 
 .mvt-trash li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: #adbbcf; }
 .mvt-trash .mvt-due { margin: 2px 0 0; }
+
+.mvt-order, .mvt-move { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mvt-order { justify-content: space-between; margin-bottom: 6px; }
+.mvt-move { flex: 1 0 100%; }
+.mvt-move button { flex: 1 0 auto; }
+.mvt-move button:first-child { color: var(--mint); }

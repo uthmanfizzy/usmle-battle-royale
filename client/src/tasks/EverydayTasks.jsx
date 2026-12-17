@@ -3,8 +3,8 @@ import { getIdentity, subscribeIdentity } from '../auth';
 import { INTERVALS, TRASH_MS, readTasks, schedule, takeDue, snooze, purgeTrash, trashTask, restoreTask } from './store.mjs';
 import { chime, listenForAudio, systemNotify, taskSender } from './alerts.mjs';
 import { useInbox } from './inbox';
-import Received, { Deadline } from './Received';
-import { intervalLabel, PendingTasks } from './Reminder';
+import TaskLists, { Deadline } from './Received';
+import { intervalLabel } from './Reminder';
 import TaskRow from './TaskRow';
 import SendTask from './SendTask';
 import { useOverlayPrefs, OPEN_TASKS } from '../overlayPrefs';
@@ -152,9 +152,9 @@ function TaskList({ storageKey, visitor, owner }) {
     input.current.focus();
   }
 
-  function row(task) {
+  function personalRow(task, move) {
     const update = patch => save({ ...list, items: list.items.map(t => t.id === task.id ? { ...t, ...patch } : t) });
-    return <TaskRow key={task.id} task={task} text={task.text} defaultMinutes={list.minutes} recoverable
+    return <TaskRow key={'personal:' + task.id} move={move} task={task} text={task.text} defaultMinutes={list.minutes} recoverable
       onToggle={() => update({ done: !task.done })}
       onEdit={title => update({ text: title })}
       onRemove={() => save(trashTask(list, task.id))}
@@ -210,9 +210,9 @@ function TaskList({ storageKey, visitor, owner }) {
               aria-label="Task description" onChange={e => setText(e.target.value)} />
             <button className="mvt-accent" disabled={!text.trim()}>Add</button>
           </form>
-          <div className="mvt-items">
-            <PendingTasks tasks={pending} row={row} empty={!inbox.items.length && <p>No outstanding tasks</p>} />
-            {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(row)}</ul></details>}
+          <TaskLists inbox={inbox} account={account} list={list} personalRow={personalRow}
+            onOrder={order => save({ ...list, order })}>
+            {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(task => personalRow(task))}</ul></details>}
             {!!trash.length && <details className="mvt-trash"><summary>Deleted ({trash.length})</summary>
               <small>Deleted tasks are removed for good after a day.</small>
               <ul>{trash.map(task => <li key={task.id}>
@@ -220,8 +220,7 @@ function TaskList({ storageKey, visitor, owner }) {
                 <button onClick={() => save(restoreTask(list, task.id))}>Restore</button>
               </li>)}</ul>
             </details>}
-          </div>
-          {account && <Received inbox={inbox} />}
+          </TaskLists>
           <details className="mvt-settings">
             <summary>Reminder settings</summary>
             <label className="mvt-timing">Personal default

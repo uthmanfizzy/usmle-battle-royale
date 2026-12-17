@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { groupPending, INTERVALS, MAX_MINUTES } from './store.mjs';
+import { INTERVALS, MAX_MINUTES } from './store.mjs';
 import { offerNotifications } from './alerts.mjs';
 
 // One-off reminders: "remind me in 30 minutes".
@@ -14,12 +14,6 @@ export function intervalLabel(minutes) {
   for (const [unit, size] of [['weeks', 10080], ['days', 1440], ['hours', 60], ['min', 1]]) {
     if (minutes % size === 0) return 'Every ' + minutes / size + ' ' + unit;
   }
-}
-
-export function PendingTasks({ tasks, row, empty = null }) {
-  const { scheduled, off } = groupPending(tasks);
-  if (!scheduled.length && !off.length) return empty;
-  return <ul>{[...scheduled, ...off].map(row)}</ul>;
 }
 
 export default function Reminder({ title, minutes, next, defaultMinutes, disabled, onSave }) {

@@ -3,7 +3,7 @@ import Reminder from './Reminder';
 
 // Expand inside the list so the actions stay attached to their task even
 // when the floating panel is at the edge of a phone screen.
-export default function TaskRow({ task, text, children, disabled, onToggle, onEdit,
+export default function TaskRow({ task, text, children, move, disabled, onToggle, onEdit,
   onRemove, onReminder, defaultMinutes, maxLength = 160, recoverable = false }) {
   const [view, setView] = useState(null);
   const [draft, setDraft] = useState('');
@@ -24,9 +24,15 @@ export default function TaskRow({ task, text, children, disabled, onToggle, onEd
 
   useEffect(() => {
     if (!view) return;
-    actions.current?.querySelector('input, select, button')?.focus({ preventScroll: true });
+    actions.current?.querySelector('input, select, button:enabled')?.focus({ preventScroll: true });
     actions.current?.scrollIntoView({ block: 'nearest' });
   }, [view]);
+
+  function moveTo(index) {
+    close();
+    move.to(index);
+    requestAnimationFrame(() => row.current?.scrollIntoView({ block: 'nearest' }));
+  }
 
   function openMenu(e) {
     e.preventDefault();
@@ -52,6 +58,11 @@ export default function TaskRow({ task, text, children, disabled, onToggle, onEd
       onClick={e => view ? close() : openMenu(e)}>⋯</button>
     {view && <div className="mvt-actions" ref={actions} role="group" aria-label={'Actions for ' + text}>
       {view === 'menu' && <>
+        {move && <div className="mvt-move">
+          <button type="button" disabled={disabled || move.index === 0} onClick={() => moveTo(0)}>Move to top</button>
+          <button type="button" disabled={disabled || move.index === 0} onClick={() => moveTo(move.index - 1)}>↑ Up</button>
+          <button type="button" disabled={disabled || move.index === move.last} onClick={() => moveTo(move.index + 1)}>↓ Down</button>
+        </div>}
         <button type="button" disabled={disabled} onClick={() => { setDraft(text); setView('edit'); }}>Edit</button>
         {!task.done && <button type="button" disabled={disabled} onClick={() => setView('reminder')}>Remind me</button>}
         <button type="button" disabled={disabled} className="mvt-delete" onClick={() => {

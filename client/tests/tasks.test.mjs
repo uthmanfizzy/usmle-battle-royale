@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupPending, MINUTE, readTasks, schedule } from '../src/tasks/store.mjs';
+import { groupPending, pendingRows, movePriority, MINUTE, readTasks, schedule } from '../src/tasks/store.mjs';
 
 const active = { items: [{ id: 'a', text: 'Call home', done: false }], minutes: 30 };
 
@@ -85,4 +85,26 @@ test('received reminders sort across time zones and leave unscheduled requests l
   const early = { next_at: '2026-12-14T01:00:00+03:00' };
   const late = { next_at: '2026-12-13T23:00:00Z' };
   assert.deepEqual(groupPending([late, off, early]), { scheduled: [early, late], off: [off] });
+});
+
+test('priority crosses inbox boundaries without changing reminder order or storing request text', () => {
+  const personal = [{ id: 'a', next: 5000 }, { id: 'b', next: 1000 }];
+  const inbox = [{ id: 'a', body: 'Private request', next_at: null }];
+  const rows = pendingRows(personal, inbox);
+  const order = movePriority(rows, 2, 0);
+  assert.deepEqual(order, ['received:a', 'personal:b', 'personal:a']);
+  const changed = [{ id: 'new', next: 0 }, ...personal.map(t => ({ ...t, next: 0 }))];
+  const ranked = pendingRows(changed, inbox, order);
+  assert.deepEqual(ranked.map(r => r.key), [...order, 'personal:new']);
+  assert.deepEqual(movePriority(ranked, 1, 2, order), ['received:a', 'personal:a', 'personal:b', 'personal:new']);
+  assert.deepEqual(pendingRows(personal, inbox, undefined).map(r => r.task), [personal[1], personal[0], inbox[0]]);
+});
+
+test('reordering while the inbox loads preserves received and completed task positions', () => {
+  const personal = [{ id: 'a' }, { id: 'b', done: true }, { id: 'c' }];
+  const previous = ['received:x', 'personal:a', 'personal:b', 'personal:c'];
+  const order = movePriority(pendingRows(personal, [], previous), 1, 0, previous);
+  assert.deepEqual(order, ['received:x', 'personal:c', 'personal:b', 'personal:a']);
+  assert.deepEqual(pendingRows(personal, [{ id: 'x' }], order).map(r => r.key),
+    ['received:x', 'personal:c', 'personal:a']);
 });
