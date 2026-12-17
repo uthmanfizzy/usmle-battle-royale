@@ -306,7 +306,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             <div className="ms-journey-body">
               <span className="ms-journey-name">MW RAPID</span>
               <span className="ms-journey-sub">
-                Rapid-fire: one line, four choices, one takeaway. Many concepts in a few minutes. Immunology, Reproductive, Hem/Onc and Gastroenterology are open.
+                Rapid-fire: one line, four choices, one takeaway. Many concepts in a few minutes. Immunology, Reproductive, Hem/Onc, Gastroenterology and Microbiology are open.
               </span>
             </div>
           </button>
