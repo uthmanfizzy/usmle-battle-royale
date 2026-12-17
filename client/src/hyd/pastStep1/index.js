@@ -702,6 +702,12 @@ export const PAPERS = [
     source: 'A question-and-answer table of about 280 recalls with the compiler\'s answers (recall compilation)',
     count: 199, load: () => import('./recallSet94.js').then(m => m.RECALL_SET_94),
   },
+  {
+    id: 's1-x95', step: 1, year: 0, month: null, order: 95,
+    title: 'Recall set 95',
+    source: 'Handwritten recall notes photographed from a student\'s notebook, plus a few handwritten exam-note pages',
+    count: 169, load: () => import('./recallSet95.js').then(m => m.RECALL_SET_95),
+  },
 
 ];
 
