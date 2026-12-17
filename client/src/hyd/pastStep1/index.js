@@ -858,6 +858,12 @@ export const PAPERS = [
     source: 'Study-note flashcards, part 7 (not exam recalls)',
     count: 113, load: () => import('./recallSet120.js').then(m => m.RECALL_SET_120),
   },
+  {
+    id: 's1-x121', step: 1, year: 0, month: null, order: 121,
+    title: 'Recall set 121',
+    source: 'Study-note flashcards, part 8 (not exam recalls)',
+    count: 83, load: () => import('./recallSet121.js').then(m => m.RECALL_SET_121),
+  },
 
 ];
 
