@@ -36,7 +36,7 @@ const ALL_CHAPTERS = [
   ['cardio', 'Cardiology'], ['pulm', 'Pulmonology'], ['gi', 'Gastroenterology'], ['renal', 'Nephrology'],
   ['endo', 'Endocrinology'], ['heme', 'Hematology'], ['onc', 'Oncology'], ['id', 'Infectious Disease'],
   ['rheum', 'Rheumatology'], ['derm', 'Dermatology'], ['neuro', 'Neurology'], ['psych', 'Psychiatry'],
-  ['obgyn', 'Obstetrics & Gynecology'], ['peds', 'Pediatrics'], ['surg', 'Surgery'], ['em', 'Emergency Medicine'],
+  ['obgyn', 'Obstetrics'], ['gyn', 'Gynecology'], ['peds', 'Pediatrics'], ['surg', 'Surgery'], ['em', 'Emergency Medicine'],
 ].map(([id, name]) => ({ id, name }));
 
 /** **bold** → <strong>. Anything else stays plain text. */
