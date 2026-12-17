@@ -89,13 +89,64 @@ function parseStem(stem) {
   return out;
 }
 
-function Stem({ text, part, showClues, active, onClue, seen }) {
+// Student highlights: character ranges over the displayed stem text, kept per
+// question for the session. Select text to mark it; tap a mark to clear it.
+const userMarks = new Map();
+
+function offsetIn(root, node, off) {
+  const r = document.createRange();
+  r.selectNodeContents(root);
+  r.setEnd(node, off);
+  return r.toString().length;
+}
+
+// Split one piece of text (starting at absolute offset 'at') by the marks.
+function marked(text, at, marks, onUnmark) {
+  if (!marks?.length) return text;
+  const out = [];
+  let pos = 0;
+  for (const [a, b] of marks) {
+    const s = Math.max(a - at, pos), e = Math.min(b - at, text.length);
+    if (e <= s) continue;
+    if (s > pos) out.push(text.slice(pos, s));
+    out.push(<mark key={a} className="nb-umark" title="Tap to remove highlight"
+      onClick={(ev) => { ev.stopPropagation(); onUnmark(a); }}>{text.slice(s, e)}</mark>);
+    pos = e;
+  }
+  if (pos < text.length) out.push(text.slice(pos));
+  return out;
+}
+
+function Stem({ text, part, showClues, active, onClue, seen, markKey }) {
   const segs = useMemo(() => parseStem(text), [text]);
+  const ref = useRef(null);
+  const key = `${markKey}:${part}`;
+  const [marks, setMarks] = useState(() => userMarks.get(key) || []);
+  useEffect(() => { setMarks(userMarks.get(key) || []); }, [key]);
+  const save = (m) => { userMarks.set(key, m); setMarks(m); };
+  const onUp = () => {
+    const sel = window.getSelection?.();
+    if (!sel || sel.isCollapsed || !ref.current) return;
+    const r = sel.getRangeAt(0);
+    if (!ref.current.contains(r.startContainer) || !ref.current.contains(r.endContainer)) return;
+    let a = offsetIn(ref.current, r.startContainer, r.startOffset);
+    let b = offsetIn(ref.current, r.endContainer, r.endOffset);
+    if (b - a < 2) return;
+    // Merge with any overlapping marks.
+    const keep = [];
+    for (const [x, y] of marks) { if (y < a || x > b) keep.push([x, y]); else { a = Math.min(a, x); b = Math.max(b, y); } }
+    save([...keep, [a, b]].sort((p, q) => p[0] - q[0]));
+    sel.removeAllRanges();
+  };
+  const unmark = (a) => save(marks.filter(m => m[0] !== a));
   let n = 0;
+  let at = 0;
   return (
-    <p className="nb-stem">
+    <p className="nb-stem" ref={ref} onMouseUp={onUp} onTouchEnd={onUp}>
       {segs.map((s, i) => {
-        if (!s.note || !showClues) return <Fragment key={i}>{s.text}</Fragment>;
+        const start = at; at += s.text.length;
+        const body = marked(s.text, start, marks, unmark);
+        if (!s.note || !showClues) return <Fragment key={i}>{body}</Fragment>;
         const key = `${part}:${i}`;
         const order = n++;
         // A span, not a <button>: buttons are atomic and cannot wrap across
@@ -111,7 +162,7 @@ function Stem({ text, part, showClues, active, onClue, seen }) {
             style={{ '--i': order }}
             onClick={toggle}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(e); } }}
-          >{s.text}</span>
+          >{body}</span>
         );
       })}
     </p>
@@ -278,7 +329,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
     return MARK_CATS.filter(c => used.has(c.id));
   }, [q]);
   const colored = prefs?.colors !== false;
-  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen };
+  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen, markKey: `${q.id}${readingOriginal ? ':orig' : ''}` };
   const clueCount = useMemo(() => ((stem + (q.stem2 || '')).match(/\{\{/g) || []).length
     + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q, stem]);
   const seenCount = Object.keys(seen).length;

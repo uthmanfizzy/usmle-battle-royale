@@ -515,6 +515,8 @@
 .nb-clue:hover { box-shadow: inset 0 -3px 0 var(--clue-on), 0 0 0 2px var(--clue); }
 .nb-clue.is-seen { background: var(--seen); }
 .nb-clue.is-on { background: var(--clue-on); color: #1f1500; box-shadow: 0 0 0 2px var(--clue-on); }
+.nb-umark { background: rgba(255, 214, 10, .55); color: inherit; border-radius: 3px; padding: 0 1px; cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.nb-stem { -webkit-user-select: text; user-select: text; }
 .nb-clue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .nb-note {

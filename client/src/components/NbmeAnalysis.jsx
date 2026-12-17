@@ -71,8 +71,12 @@ const plain = (s) => String(s || '').replace(/\{\{(.+?)\|\|.+?\}\}/g, '$1').repl
 const subject = (q) => String(q.topic || 'Other').split(' / ')[0];
 
 // Did the student get it right? From the letter if given, else the manual mark.
+// An entry saved against an earlier version of a rewritten question (q.rev)
+// describes a different question, so it is ignored.
+const stale = (q, e) => (e?.rev || 1) !== (q?.rev || 1);
+
 function outcome(q, e) {
-  if (!e) return null;
+  if (!e || stale(q, e)) return null;
   if (e.pick != null) return e.pick === q.answer;
   if (e.ok != null) return e.ok;
   return null;
@@ -185,7 +189,7 @@ function QuickFill({ block, apply }) {
 
 // ── The report ──────────────────────────────────────────────────────────────
 function Report({ blocks, entries, onReview, onEdit }) {
-  const all = blocks.flatMap(b => b.questions.map((q, i) => ({ q, i, b, e: entries[q.id], ok: outcome(q, entries[q.id]) })));
+  const all = blocks.flatMap(b => b.questions.map((q, i) => ({ q, i, b, e: stale(q, entries[q.id]) ? undefined : entries[q.id], ok: outcome(q, entries[q.id]) })));
   const known = all.filter(r => r.ok != null);
   const total = all.length;
   const right = known.filter(r => r.ok).length;
@@ -370,13 +374,15 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
   const block = blocks.find(b => b.id === blockId) || blocks[0];
 
   const write = (fn) => setEntries(prev => { const n = fn(prev); persist(form.id, n); return n; });
-  const setOne = (qid, patch) => write(p => ({ ...p, [qid]: { ...p[qid], ...patch } }));
   const qById = useMemo(() => Object.fromEntries(blocks.flatMap(b => b.questions.map(q => [q.id, q]))), [blocks]);
+  const stamp = (qid, e) => (qById[qid]?.rev ? { ...e, rev: qById[qid].rev } : e);
+  const fresh = (qid, e) => (stale(qById[qid], e) ? {} : e);
+  const setOne = (qid, patch) => write(p => ({ ...p, [qid]: stamp(qid, { ...fresh(qid, p[qid]), ...patch }) }));
   // Quick fill: a tag stays only if the question is still right (or wrong) as before.
   const apply = (patch) => write(p => {
     const n = { ...p };
     Object.entries(patch).forEach(([k, v]) => {
-      const merged = { ...n[k], ...v };
+      const merged = stamp(k, { ...fresh(k, n[k]), ...v });
       n[k] = outcome(qById[k], merged) === outcome(qById[k], n[k]) ? merged : { ...merged, tag: null };
     });
     return n;
@@ -442,7 +448,7 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
 
           <ol className="nba-rows">
             {block.questions.map((q, i) => (
-              <Row key={q.id} q={q} n={i + 1} e={entries[q.id]} set={setRow(q)}
+              <Row key={q.id} q={q} n={i + 1} e={stale(q, entries[q.id]) ? undefined : entries[q.id]} set={setRow(q)}
                 open={!!open[q.id]} onOpen={() => setOpen(o => ({ ...o, [q.id]: !o[q.id] }))} />
             ))}
           </ol>
@@ -482,6 +488,7 @@ export function analysisAnswers(block, entries) {
   const a = {};
   block.questions.forEach(q => {
     const e = entries[q.id];
+    if (stale(q, e)) return;
     if (e?.pick != null) a[q.id] = e.pick;
     else if (e?.ok === true) a[q.id] = q.answer;
   });
