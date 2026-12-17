@@ -816,6 +816,12 @@ export const PAPERS = [
     source: 'Two undated recall lists (246 and 160 items)',
     count: 127, load: () => import('./recallSet113.js').then(m => m.RECALL_SET_113),
   },
+  {
+    id: 's1-x114', step: 1, year: 0, month: null, order: 114,
+    title: 'Recall set 114',
+    source: 'Study-note flashcards, part 1 (not exam recalls)',
+    count: 166, load: () => import('./recallSet114.js').then(m => m.RECALL_SET_114),
+  },
 
 ];
 
