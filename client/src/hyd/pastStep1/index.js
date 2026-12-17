@@ -780,6 +780,12 @@ export const PAPERS = [
     source: 'Brief recall list of about 195 items',
     count: 90, load: () => import('./recallSet107.js').then(m => m.RECALL_SET_107),
   },
+  {
+    id: 's1-x108', step: 1, year: 0, month: null, order: 108,
+    title: 'Recall set 108',
+    source: 'Exam-experience list of 193 recalls',
+    count: 89, load: () => import('./recallSet108.js').then(m => m.RECALL_SET_108),
+  },
 
 ];
 
