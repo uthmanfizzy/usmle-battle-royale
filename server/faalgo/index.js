@@ -86,6 +86,31 @@ const CHAPTERS = [
       ['27-19', 'Pediatric Psychiatry Presentations', 810, 811],
     ],
   },
+  {
+    id: 'obgyn', prefix: 'obs', name: 'Obstetrics', icon: '🤰', chapterNo: 24, pages: [644, 680],
+    files: ['./chapters/obstetrics/a', './chapters/obstetrics/b', './chapters/obstetrics/c', './chapters/obstetrics/d',
+      './chapters/obstetrics/e', './chapters/obstetrics/f', './chapters/obstetrics/g', './chapters/obstetrics/h'],
+    sections: [
+      ['24-1', 'Vaginal Bleeding in Pregnancy', 644, 645],
+      ['24-2', 'Recurrent Pregnancy Loss', 646, 647],
+      ['24-3', 'Hypertension in Pregnancy', 648, 649],
+      ['24-4', 'Diabetes in Pregnancy', 650, 651],
+      ['24-5', 'Anemia in Pregnancy', 652, 653],
+      ['24-6', 'Abnormal LFTs in Pregnancy', 654, 655],
+      ['24-7', 'Placental Abnormalities', 656, 657],
+      ['24-8', 'Intrauterine Growth Restriction', 658, 659],
+      ['24-9', 'Macrosomia', 660, 661],
+      ['24-10', 'Trophoblastic Disease', 662, 664],
+      ['24-11', 'Amniotic Fluid Abnormalities', 665, 666],
+      ['24-12', 'Preterm Labor', 667, 668],
+      ['24-13', 'Fetal Heart Tracing', 669, 670],
+      ['24-14', 'Onset of Labor', 671, 672],
+      ['24-15', 'Stages of Labor', 673, 674],
+      ['24-16', 'Postpartum Fever', 675, 676],
+      ['24-17', 'Postpartum Hemorrhage', 677, 678],
+      ['24-18', 'Postpartum Mood Changes', 679, 680],
+    ],
+  },
 ];
 
 const DIFFS = { E: 'Easy', M: 'Moderate', H: 'Hard' };
