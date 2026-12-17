@@ -111,6 +111,28 @@ const CHAPTERS = [
       ['24-18', 'Postpartum Mood Changes', 679, 680],
     ],
   },
+  {
+    id: 'gyn', prefix: 'gyn', name: 'Gynecology', icon: '🌸', chapterNo: 25, pages: [682, 714],
+    files: ['./chapters/gynecology/a', './chapters/gynecology/b', './chapters/gynecology/c', './chapters/gynecology/d',
+      './chapters/gynecology/e', './chapters/gynecology/f', './chapters/gynecology/g', './chapters/gynecology/h'],
+    sections: [
+      ['25-1', 'Acute Pelvic Pain', 682, 683],
+      ['25-2', 'Dyspareunia', 684, 685],
+      ['25-3', 'Vulvar/Vaginal Cancers', 686, 687],
+      ['25-4', 'Vulvar/Vaginal Infections and Inflammation', 688, 689],
+      ['25-5', 'Vulvar Dystrophies', 690, 691],
+      ['25-6', 'Genital Ulcers', 692, 693],
+      ['25-7', 'Abnormal Vaginal Discharge', 694, 695],
+      ['25-8', 'Incontinence', 696, 697],
+      ['25-9', 'Primary Amenorrhea', 698, 700],
+      ['25-10', 'Secondary Amenorrhea', 701, 702],
+      ['25-11', 'Dysmenorrhea', 703, 704],
+      ['25-12', 'Abnormal Uterine Bleeding', 705, 707],
+      ['25-13', 'Adnexal Mass', 708, 709],
+      ['25-14', 'Ovarian Cancer', 710, 711],
+      ['25-15', 'Cervical Pathology', 712, 714],
+    ],
+  },
 ];
 
 const DIFFS = { E: 'Easy', M: 'Moderate', H: 'Hard' };
