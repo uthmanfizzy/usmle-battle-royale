@@ -126,3 +126,4 @@
 .ps1-rate-chip b { margin-left: 4px; color: rgb(var(--ps-a)); }
 .ps1-rate-chip:not(:disabled):hover { border-color: rgba(var(--ps-a), 0.8); }
 .ps1-rate-chip:disabled { opacity: 0.4; cursor: default; }
+.ps1-rate-chip[aria-pressed="true"] { border-color: rgb(var(--ps-a)); background: rgba(var(--ps-a), 0.18); }

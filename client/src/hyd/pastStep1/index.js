@@ -4,7 +4,8 @@
    no date: those papers are listed under "Undated" by title, in `order`.
    label, if given, names the paper in its year in place of the month. Add a paper: write its bank
    file next to this one, put its figures in public/past-step1/<id>/, and
-   add an entry here with the question count and its dynamic import. */
+   add an entry here with the question count and its dynamic import.
+   Then run node scripts/step1Duplicates.mjs from client. */
 export const STEPS = [
   { id: 1, name: 'Step 1', short: 'Step 1', icon: '🧬' },
   { id: 2, name: 'Step 2 CK', short: 'Step 2 CK', icon: '🩺' },

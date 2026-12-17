@@ -67,7 +67,7 @@ const TILES = [
   },
   {
     id: 'past', href: '/past-usmle?step=1', icon: '📜', name: 'Past USMLE', tone: 'past',
-    sub: 'Questions rebuilt from recalls of real exam sittings: pick Step 1 or Step 2 CK, the year and the month, then play the paper. Step 1: April 2023 (182), June 2023 (66) and July 2023 (129). Step 2 CK includes both July 2023 papers and the December 2022 collection with its original PDF.',
+    sub: 'Study the Step 1 Qbank across all years with repeats removed, or choose an individual paper by year and month.',
   },
 ];
 
