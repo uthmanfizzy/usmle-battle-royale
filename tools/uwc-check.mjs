@@ -19,6 +19,7 @@ const subjects = [
   ['micro', 'uwc_mi', await load('micro.js'), 'UWC_MICRO_CASES', 'UWC_MICRO_CHAPTERS'],
   ['psych', 'uwc_ps', await load('psych.js'), 'UWC_PSYCH_CASES', 'UWC_PSYCH_CHAPTERS'],
   ['neuro', 'uwc_ne', await load('neuro.js'), 'UWC_NEURO_CASES', 'UWC_NEURO_CHAPTERS'],
+  ['gastro', 'uwc_gi', await load('gastro.js'), 'UWC_GASTRO_CASES', 'UWC_GASTRO_CHAPTERS'],
 ];
 const { caseLabRows } = await load('labs.js');
 const errs = [];

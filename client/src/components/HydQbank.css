@@ -900,6 +900,33 @@
   --hq-violet-rgb: 14, 116, 144;
 }
 
+/* Gastroenterology: warm amber bile. */
+.hq-screen--uwc-gastro {
+  --hq-bg: #1a0f04;
+  --hq-card: #2e1c0a;
+  --hq-card-2: #38230e;
+  --hq-line: rgba(251, 191, 36, 0.18);
+  --hq-text: #fff7ed;
+  --hq-dim: #d6b896;
+  --hq-cyan: #f59e0b;
+  --hq-cyan-2: #fcd34d;
+  --hq-pink: #fb7185;
+  --hq-gold: #ffd166;
+  --hq-violet: #b45309;
+  --hq-deep: #231406;
+  --hq-track: #4a2e10;
+  --hq-knob: #5c3a14;
+  --hq-pop: #3a240c;
+  --hq-on-cyan: #261502;
+  --hq-text-2: #fde68a;
+  --hq-bg-rgb: 26, 15, 4;
+  --hq-card-rgb: 46, 28, 10;
+  --hq-deep-rgb: 35, 20, 6;
+  --hq-cyan-rgb: 245, 158, 11;
+  --hq-pink-rgb: 251, 113, 133;
+  --hq-violet-rgb: 180, 83, 9;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
