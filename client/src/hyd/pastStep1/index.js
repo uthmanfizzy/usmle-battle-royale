@@ -720,6 +720,18 @@ export const PAPERS = [
     source: 'Bulleted exam-experience list with the student\'s answers',
     count: 71, load: () => import('./recallSet97.js').then(m => m.RECALL_SET_97),
   },
+  {
+    id: 's1-x98', step: 1, year: 0, month: null, order: 98,
+    title: 'Recall set 98',
+    source: 'Numbered recall list of about 170 items with the student\'s answers',
+    count: 101, load: () => import('./recallSet98.js').then(m => m.RECALL_SET_98),
+  },
+  {
+    id: 's1-x99', step: 1, year: 0, month: null, order: 99,
+    title: 'Recall set 99',
+    source: 'Subject-by-subject exam-experience list with the student\'s answers',
+    count: 61, load: () => import('./recallSet99.js').then(m => m.RECALL_SET_99),
+  },
 
 ];
 
