@@ -92,6 +92,10 @@ export function extractColumns(stem) {
 const NAMES_AFTER = [
   /(?:listed|given|shown|presented|reported)\s+(?:as|in)?\s*:?\s*([^.?]+?)\s*[.?]/i,
   /in\s+(?:the following|this)\s+order\s*:?\s*([^.?]+?)\s*[.?]/i,
+  // Concise prompts often put the compared variables straight after a topic:
+  // "Physiologic newborn jaundice: bilirubin production, conjugation,
+  // enterohepatic cycling?" Direction-only options should still become a table.
+  /:\s*([^:?\n]+?)\s*\?\s*$/i,
 ];
 
 // Names precede the marker. Deliberately anchored on the marker rather than on
