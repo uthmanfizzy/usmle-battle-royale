@@ -9,7 +9,8 @@ import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FORMS = {
-  neuro1: { parts: ['neuro1a.mjs', 'neuro1b.mjs'], id: 'neuroX1', qid: 'cms-neurox1', seed: 1701 },
+  neuro1: { parts: ['neuro1a.mjs', 'neuro1b.mjs'], id: 'neuroX1', qid: 'cms-neurox1', seed: 1701, words: [60, 230] },
+  neuro2: { parts: ['neuro2a.mjs', 'neuro2b.mjs'], id: 'neuroX2', qid: 'cms-neurox2', seed: 2903, words: [95, 260] },
 };
 const name = process.argv[2] || 'neuro1';
 const cfg = FORMS[name];
@@ -39,7 +40,7 @@ for (const it of items) {
   if (it.stem.replace(/\{\{(.+?)\|\|(.+?)\}\}/g, '').match(/\{\{|\}\}|\|\|/)) bad(k, 'malformed clue span');
   const words = it.stem.replace(/\{\{(.+?)\|\|.+?\}\}/g, '$1').split(/\s+/).length;
   it._words = words;
-  if (words < 60 || words > 230) bad(k, `stem length ${words} words`);
+  if (words < cfg.words[0] || words > cfg.words[1]) bad(k, `stem length ${words} words`);
   if (SMART.test(JSON.stringify(it))) bad(k, 'smart quotes');
 }
 if (items.length !== 50) bad('form', `expected 50 items, got ${items.length}`);

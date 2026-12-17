@@ -64,6 +64,13 @@ export const NEUROLOGY_ORIGINAL_FORMS = [
     count: 50,
     load: () => import('./neuroX1').then(m => m.default),
   },
+  {
+    id: 'cms-neuro-x2',
+    name: 'Neurology CMS-Style Form 2',
+    blurb: 'Harder, denser original Clinical Neurology questions • 50 questions in one block. Longer vignettes with competing clues, comorbidities and exceptions to standard management.',
+    count: 50,
+    load: () => import('./neuroX2').then(m => m.default),
+  },
 ];
 
 export const INTERNAL_MEDICINE_CMS_FORMS = [
