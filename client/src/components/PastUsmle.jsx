@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { Backdrop } from './HydBackdrop';
 import { PAPERS, MONTHS, STEPS } from '../hyd/pastStep1';
+import { uniqueQuestions, bankProgress, loadBlock } from '../hyd/pastStep1/unique';
 import { useStudySession } from '../studySession';
 import { useFaRatings, useMyFaRatings, FARatingBar, FA_RATING_FILTERS } from './FARatings';
 import './HydQbank.css';
@@ -26,6 +27,7 @@ import './PastUsmle.css';
  * Study time + Study Tracker: useStudySession mode 'past_usmle', counted as
  * MEDIUM questions (liveQuestions.js).
  */
+const BANK = { id: 'unique-step1', title: 'Step 1 Qbank', source: 'All years' };
 const MODE = 'past_usmle';
 const STORE = 'mv_past_step1_v1';
 const LETTERS = 'ABCDEFGH';
@@ -36,7 +38,7 @@ const load = () => {
     return Object.fromEntries(Object.entries(raw).map(([k, v]) => [/^\d{4}-/.test(k) ? `s1-${k}` : k, v]));
   } catch { return {}; }
 };
-const qid = (paper, i) => `${paper.id}-${i}`;
+const qid = (paper, i) => paper.questions?.[i]?.originalId ?? `${paper.id}-${i}`;
 const monthName = (p) => (p.month ? MONTHS[p.month - 1] : 'Whole year');
 // Recall collections with no date carry year 0 and are listed as "Undated",
 // one paper per collection, each shown by its title.
@@ -71,6 +73,9 @@ export default function PastUsmle({ onExit }) {
 
   const stepInfo = STEPS.find(s => s.id === step);
   const stepPapers = useMemo(() => PAPERS.filter(p => p.step === step), [step]);
+  const [blockSize, setBlockSize] = useState(20);
+  const inBank = paper?.id === BANK.id;
+  const bank = useMemo(() => uniqueQuestions(stepPapers), [stepPapers]);
   const years = useMemo(() => [...new Set(stepPapers.map(p => p.year))].sort((a, b) => b - a), [stepPapers]);
   // One year only: no need to make the player choose it.
   const shownYear = year ?? (years.length === 1 ? years[0] : null);
@@ -78,6 +83,11 @@ export default function PastUsmle({ onExit }) {
 
   const item = run?.items[run.i];
   const done = run && !item;
+  const showProgress = step === 1 && (!paper || (inBank && done));
+  const { unseen, missed: bankMissed } = useMemo(
+    () => showProgress ? bankProgress(bank, results) : {},
+    [bank, results, showProgress]
+  );
   const study = useStudySession({ mode: MODE, active: Boolean(run) && !done, subject: stepInfo?.short || null });
   const runIds = useMemo(() => (run ? run.items.map(it => it.key) : []), [run?.items]); // eslint-disable-line react-hooks/exhaustive-deps
   const { ratings, rate, problem, signedIn } = useFaRatings(MODE, runIds);
@@ -107,6 +117,11 @@ export default function PastUsmle({ onExit }) {
     setRun({ items: idx.map(i => makeItem(p, i)), i: 0, picked: null, right: 0 });
     window.scrollTo({ top: 0 });
   };
+
+  function startBlock(pool) {
+    const refs = pool.slice(0, blockSize);
+    papers.open({ ...BANK, load: () => loadBlock(refs) }, questions => start({ ...BANK, questions }));
+  }
 
   const pick = (k) => {
     if (!run || run.picked != null) return;
@@ -144,13 +159,13 @@ export default function PastUsmle({ onExit }) {
 
   const back = () => {
     papers.cancel();
-    if (run) { if (!done) study.flush(); setRun(null); setZoom(false); return; }
+    if (run) { if (!done) study.flush(); if (inBank) setPaper(null); setRun(null); setZoom(false); return; }
     if (paper) { setPaper(null); return; }
     if (year != null && years.length > 1) { setYear(null); return; }
     if (step != null) { setStep(null); setYear(null); return; }
     onExit();
   };
-  const backLabel = run ? '← Paper' : paper ? '← Months' : (year != null && years.length > 1) ? '← Years' : step != null ? '← Exams' : '← HY Fun';
+  const backLabel = inBank ? '← Step 1 Qbank' : run ? '← Paper' : paper ? '← Months' : (year != null && years.length > 1) ? '← Years' : step != null ? '← Exams' : '← HY Fun';
 
   let body;
   if (run && item) {
@@ -160,7 +175,7 @@ export default function PastUsmle({ onExit }) {
     body = (
       <div className="ps1-quiz">
         <div className="ps1-meta">
-          <span className="ps1-chip">{stepInfo?.short} · {paper.title}</span>
+          <span className="ps1-chip">{stepInfo?.short} · {q.originalTitle || paper.title}</span>
           <span className="ps1-chip ps1-chip--dim">Recall #{q.n} · {q.s}</span>
           <span className="ps1-count">{run.i + 1} / {run.items.length}</span>
         </div>
@@ -220,11 +235,17 @@ export default function PastUsmle({ onExit }) {
       <div className="ps1-done">
         <div className="ps1-ring" style={{ '--p': pct }}><span>{pct}%</span></div>
         <h2>{run.right} of {run.items.length} right</h2>
-        <p className="ps1-dim">{stepInfo?.short} · {paper.title} · {paper.source}</p>
+        <p className="ps1-dim">{!inBank && stepInfo?.short + ' · '}{paper.title} · {paper.source}</p>
         <div className="ps1-actions">
-          {missed > 0 && <button type="button" className="ps1-next" onClick={() => start(paper, 'missed')}>Retry the {missed} I missed</button>}
-          <button type="button" className="ps1-ghost" onClick={() => start(paper, 'all')}>Play the whole paper again</button>
-          <button type="button" className="ps1-ghost" onClick={() => setRun(null)}>Back to the paper</button>
+          {inBank && unseen.length > 0 && (
+            <button type="button" className="ps1-next" disabled={!!papers.pending} onClick={() => startBlock(unseen)}>
+              {papers.pending ? 'Loading…' : `Next ${Math.min(blockSize, unseen.length)} unseen →`}
+            </button>
+          )}
+          {missed > 0 && <button type="button" disabled={!!papers.pending} className="ps1-next" onClick={() => start(paper, 'missed')}>Retry the {missed} I missed</button>}
+          <button type="button" className="ps1-ghost" disabled={!!papers.pending} onClick={() => start(paper, 'all')}>{inBank ? 'Repeat this block' : 'Play the whole paper again'}</button>
+          <button type="button" className="ps1-ghost" onClick={back}>{inBank ? 'Back to Qbank' : 'Back to the paper'}</button>
+          {papers.error && <p className="ps1-warn" role="alert">{papers.error}</p>}
         </div>
       </div>
     );
@@ -270,7 +291,7 @@ export default function PastUsmle({ onExit }) {
         <header className="hq-hero">
           <span className="hq-kicker"><span className="hq-pulse-dot" /> HY Fun · Past USMLE</span>
           <h1>Real exams, <em>remembered</em>.</h1>
-          <p>Questions rebuilt from recalls of past USMLE sittings. Choose the exam, the year and the month, then play the paper.</p>
+          <p>Questions rebuilt from recalls of past USMLE sittings. Study the Step 1 Qbank or choose a paper by date.</p>
         </header>
         <h3 className="ps1-step">1 · Choose the exam</h3>
         <div className="ps1-exams">
@@ -293,10 +314,37 @@ export default function PastUsmle({ onExit }) {
       <>
         <header className="hq-hero">
           <span className="hq-kicker"><span className="hq-pulse-dot" /> Past USMLE · {stepInfo.name}</span>
-          <h1>{stepInfo.name}, <em>remembered</em>.</h1>
-          <p>Choose the year, then the month, and play the paper.</p>
+          {step === 1 ? <h1>Step 1 <em>Qbank</em></h1> : <>
+            <h1>{stepInfo.name}, <em>remembered</em>.</h1>
+            <p>Choose the year, then the month, and play the paper.</p>
+          </>}
         </header>
-        <h3 className="ps1-step">2 · Choose the year</h3>
+        {step === 1 && (
+          <section className="ps1-paper">
+            <span className="ps1-kick">All years · {stepPapers.length} papers · Repeats removed</span>
+            <h2>{bank.length.toLocaleString()} unique questions</h2>
+            <p className="ps1-dim">{(bank.length - unseen.length).toLocaleString()} completed · {unseen.length.toLocaleString()} unseen</p>
+            <div className="ps1-bar"><i style={{ width: `${100 * (1 - unseen.length / bank.length)}%` }} /></div>
+            <div className="ps1-rate-chips" role="group" aria-label="Questions per block">
+              {[10, 20, 40].map(size => (
+                <button type="button" key={size} className="ps1-rate-chip" aria-pressed={blockSize === size}
+                  disabled={!!papers.pending} onClick={() => setBlockSize(size)}>{size} questions</button>
+              ))}
+            </div>
+            <div className="ps1-actions">
+              <button type="button" className="ps1-next" disabled={!!papers.pending}
+                onClick={() => startBlock(unseen.length ? unseen : shuffle(bank))}>
+                {papers.pending === BANK.id ? 'Loading…' : unseen.length === bank.length ? 'Start Qbank →'
+                  : unseen.length ? 'Continue unseen →' : 'Practice a random block →'}
+              </button>
+              {bankMissed.length > 0 && <button type="button" className="ps1-ghost" disabled={!!papers.pending}
+                onClick={() => startBlock(shuffle(bankMissed))}>Review missed ({bankMissed.length})</button>}
+            </div>
+            <p className="ps1-fine">Unseen blocks skip questions you’ve answered on this browser, including in individual papers.</p>
+            {papers.error && <p className="ps1-warn" role="alert">{papers.error}</p>}
+          </section>
+        )}
+        <h3 className="ps1-step">{step === 1 ? 'Browse original papers by year' : '2 · Choose the year'}</h3>
         <div className="ps1-years">
           {years.map(y => {
             const k = stepPapers.filter(p => p.year === y).length;
@@ -311,7 +359,7 @@ export default function PastUsmle({ onExit }) {
         {shownYear != null && (
           <>
             <h3 className="ps1-step">{shownYear ? '3 · Choose the month' : '3 · Choose the recall set'}</h3>
-            {papers.error && <p className="ps1-warn" role="alert">{papers.error}</p>}
+            {step !== 1 && papers.error && <p className="ps1-warn" role="alert">{papers.error}</p>}
             <div className="ps1-months">
               {papersOfYear.map(p => {
                 const sc = paperScore(p);
