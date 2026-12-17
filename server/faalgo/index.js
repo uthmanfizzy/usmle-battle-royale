@@ -60,6 +60,32 @@ const CHAPTERS = [
       ['26-25', 'Chronic Vision Loss', 772, 773],
     ],
   },
+  {
+    id: 'psych', prefix: 'psy', name: 'Psychiatry', icon: '🧩', chapterNo: 27, pages: [776, 811],
+    files: ['./chapters/psychiatry/a', './chapters/psychiatry/b', './chapters/psychiatry/c', './chapters/psychiatry/d',
+      './chapters/psychiatry/e', './chapters/psychiatry/f', './chapters/psychiatry/g', './chapters/psychiatry/h'],
+    sections: [
+      ['27-1', 'Diagnosis of Psychiatric Concerns', 776, 776],
+      ['27-2', 'Psychology, Psychodynamic & Behavioral Factors', 777, 778],
+      ['27-3', 'Personality Disorders', 779, 780],
+      ['27-4', 'Psychotic Disorders', 781, 782],
+      ['27-5', 'Antipsychotics', 783, 784],
+      ['27-6', 'Psychotropic-Induced Movement Disorders', 785, 786],
+      ['27-7', 'Mood Disorders', 787, 788],
+      ['27-8', 'Antidepressants', 789, 791],
+      ['27-9', 'Mood Stabilizers', 792, 793],
+      ['27-10', 'Anxiety Disorders', 794, 795],
+      ['27-11', 'Anxiolytics & Hypnotics', 796, 797],
+      ['27-12', 'Substance Use Disorders', 798, 799],
+      ['27-13', 'Somatoform, Factitious & Related Disorders', 800, 800],
+      ['27-14', 'Eating Disorders', 801, 802],
+      ['27-15', 'Sleep Disorders', 803, 804],
+      ['27-16', 'Sexual & Gender Identity Disorders', 805, 806],
+      ['27-17', 'Self-Harm/Suicide', 807, 808],
+      ['27-18', 'Pediatric Psychiatry', 809, 809],
+      ['27-19', 'Pediatric Psychiatry Presentations', 810, 811],
+    ],
+  },
 ];
 
 const DIFFS = { E: 'Easy', M: 'Moderate', H: 'Hard' };
