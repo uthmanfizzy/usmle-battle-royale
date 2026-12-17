@@ -54,6 +54,18 @@ export const NEUROLOGY_CMS_FORMS = [
   },
 ];
 
+// Original CMS-style forms: new questions written for this app to match the
+// length, difficulty and reasoning of the CMS forms (built by tools/cms-orig).
+export const NEUROLOGY_ORIGINAL_FORMS = [
+  {
+    id: 'cms-neuro-x1',
+    name: 'Neurology CMS-Style Form 1',
+    blurb: 'Original Clinical Neurology questions in the CMS style • 50 questions in one block. Every option explains why it is wrong here and when it would be right.',
+    count: 50,
+    load: () => import('./neuroX1').then(m => m.default),
+  },
+];
+
 export const INTERNAL_MEDICINE_CMS_FORMS = [
   {
     id: 'cms-im-3',
@@ -223,7 +235,7 @@ export const SURGERY_CMS_FORMS = [
   },
 ];
 
-export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS, ...SURGERY_CMS_FORMS];
+export const CMS_FORMS = [...NEUROLOGY_CMS_FORMS, ...NEUROLOGY_ORIGINAL_FORMS, ...INTERNAL_MEDICINE_CMS_FORMS, ...PSYCHIATRY_CMS_FORMS, ...OBGYN_CMS_FORMS, ...FAMILY_MEDICINE_CMS_FORMS, ...SURGERY_CMS_FORMS];
 
 export const CMS_CONCISE_FORMS = [
   {

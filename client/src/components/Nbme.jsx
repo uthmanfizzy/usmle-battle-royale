@@ -1,6 +1,6 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
-import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, NEUROLOGY_ORIGINAL_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -1105,6 +1105,7 @@ function MixBuilder({ folders, onBuild, onBack, prefs, update }) {
 // ── Hub ─────────────────────────────────────────────────────────────────────
 const CMS_FOLDERS = [
   { id: 'neuro', title: 'Neurology CMS', list: NEUROLOGY_CMS_FORMS, icon: '🧠', description: 'Learn or timed exam' },
+  { id: 'neuro-x', title: 'Neurology CMS-Style (Original)', list: NEUROLOGY_ORIGINAL_FORMS, icon: '🧠', description: 'New questions · Learn or timed exam' },
   { id: 'im', title: 'Internal Medicine CMS', list: INTERNAL_MEDICINE_CMS_FORMS, icon: '🩺', description: 'Learn or timed exam' },
   { id: 'psych', title: 'Psychiatry CMS', list: PSYCHIATRY_CMS_FORMS, icon: '🧩', description: 'Learn or timed exam' },
   { id: 'obgyn', title: 'ObGyn CMS', list: OBGYN_CMS_FORMS, icon: '🤰', description: 'Learn or timed exam' },
