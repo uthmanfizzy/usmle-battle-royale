@@ -798,6 +798,12 @@ export const PAPERS = [
     source: 'July 2010 topic recall and a group-chat recall list',
     count: 52, load: () => import('./recallSet110.js').then(m => m.RECALL_SET_110),
   },
+  {
+    id: 's1-x111', step: 1, year: 0, month: null, order: 111,
+    title: 'Recall set 111',
+    source: 'Numbered list of 105 recalls with remembered options',
+    count: 74, load: () => import('./recallSet111.js').then(m => m.RECALL_SET_111),
+  },
 
 ];
 
