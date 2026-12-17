@@ -9,6 +9,7 @@ import { UWC_MICRO_CASES, UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../uwc/mic
 import { UWC_PSYCH_CASES, UWC_PSYCH_BY_ID, UWC_PSYCH_CHAPTERS } from '../uwc/psych';
 import { UWC_NEURO_CASES, UWC_NEURO_BY_ID, UWC_NEURO_CHAPTERS } from '../uwc/neuro';
 import { UWC_GASTRO_CASES, UWC_GASTRO_BY_ID, UWC_GASTRO_CHAPTERS } from '../uwc/gastro';
+import { UWC_MSK_CASES, UWC_MSK_BY_ID, UWC_MSK_CHAPTERS } from '../uwc/msk';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../uwc/labs';
 
 const DATA = {
@@ -23,6 +24,7 @@ const DATA = {
   psych: { cases: UWC_PSYCH_CASES, chapters: UWC_PSYCH_CHAPTERS },
   neuro: { cases: UWC_NEURO_CASES, chapters: UWC_NEURO_CHAPTERS },
   gastro: { cases: UWC_GASTRO_CASES, chapters: UWC_GASTRO_CHAPTERS },
+  msk: { cases: UWC_MSK_CASES, chapters: UWC_MSK_CHAPTERS },
 };
 
 const bank = {
@@ -32,7 +34,7 @@ const bank = {
   // Setup can pick cases by the rating their MW Original question got in
   // Medworld (medworld_question_ratings, matched on each case's `src`).
   origRatings: true,
-  subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro', psych: 'hq-screen--uwc hq-screen--uwc-psych', neuro: 'hq-screen--uwc hq-screen--uwc-neuro', gastro: 'hq-screen--uwc hq-screen--uwc-gastro' },
+  subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro', psych: 'hq-screen--uwc hq-screen--uwc-psych', neuro: 'hq-screen--uwc hq-screen--uwc-neuro', gastro: 'hq-screen--uwc hq-screen--uwc-gastro', msk: 'hq-screen--uwc hq-screen--uwc-msk' },
   seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
   answerS: 40, readS: 45, sqlFile: 'uw-concise-ratings-migration.sql',
   labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
@@ -48,9 +50,10 @@ const bank = {
     { id: 'psych', name: 'Psychiatry', icon: '💭', open: true },
     { id: 'neuro', name: 'Neurology', icon: '🧠', open: true },
     { id: 'gastro', name: 'Gastroenterology', icon: '🫃', open: true },
+    { id: 'msk', name: 'Musculoskeletal', icon: '🦴', open: true },
   ],
   data: DATA,
-  byId: { ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...UWC_PSYCH_BY_ID, ...UWC_NEURO_BY_ID, ...UWC_GASTRO_BY_ID },
+  byId: { ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...UWC_PSYCH_BY_ID, ...UWC_NEURO_BY_ID, ...UWC_GASTRO_BY_ID, ...UWC_MSK_BY_ID },
   chapters: Object.values(DATA).flatMap(d => d.chapters),
   describeCase,
   kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],

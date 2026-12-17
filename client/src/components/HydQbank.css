@@ -927,6 +927,33 @@
   --hq-violet-rgb: 180, 83, 9;
 }
 
+/* Musculoskeletal: cool bone and steel blue. */
+.hq-screen--uwc-msk {
+  --hq-bg: #0b1219;
+  --hq-card: #15212d;
+  --hq-card-2: #1b2a38;
+  --hq-line: rgba(125, 211, 252, 0.18);
+  --hq-text: #f1f5f9;
+  --hq-dim: #a7b8c8;
+  --hq-cyan: #7dd3fc;
+  --hq-cyan-2: #e0f2fe;
+  --hq-pink: #fb7185;
+  --hq-gold: #ffd166;
+  --hq-violet: #0369a1;
+  --hq-deep: #0f1821;
+  --hq-track: #263646;
+  --hq-knob: #2f4256;
+  --hq-pop: #1d2b39;
+  --hq-on-cyan: #06202e;
+  --hq-text-2: #e2e8f0;
+  --hq-bg-rgb: 11, 18, 25;
+  --hq-card-rgb: 21, 33, 45;
+  --hq-deep-rgb: 15, 24, 33;
+  --hq-cyan-rgb: 125, 211, 252;
+  --hq-pink-rgb: 251, 113, 133;
+  --hq-violet-rgb: 3, 105, 161;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
