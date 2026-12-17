@@ -912,6 +912,12 @@ export const PAPERS = [
     source: 'Study-note fact list, part 8 (not exam recalls)',
     count: 51, load: () => import('./recallSet129.js').then(m => m.RECALL_SET_129),
   },
+  {
+    id: 's1-x130', step: 1, year: 0, month: null, order: 130,
+    title: 'Recall set 130',
+    source: 'Study-note UWorld bullets, part 1 (not exam recalls)',
+    count: 68, load: () => import('./recallSet130.js').then(m => m.RECALL_SET_130),
+  },
 
 ];
 
