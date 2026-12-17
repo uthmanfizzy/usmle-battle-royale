@@ -84,9 +84,10 @@ function loadPrefs() {
     return {
       theme: THEMES.some(t => t.id === p.theme) ? p.theme : 'day', size: [0, 1, 2].includes(p.size) ? p.size : 1,
       mode: MODES.some(m => m.id === p.mode) ? p.mode : 'classic',
+      timed: p.timed !== false,
       track: trackOf(p.track).id,
     };
-  } catch { return { theme: 'day', size: 1, mode: 'classic', track: 'rapid' }; }
+  } catch { return { theme: 'day', size: 1, mode: 'classic', timed: true, track: 'rapid' }; }
 }
 function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch { /* not remembered */ } }
 
@@ -279,7 +280,7 @@ function TrackPicker({ track, setTrack }) {
   );
 }
 
-function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, track, setTrack, onStart, onExit }) {
+function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, topics, setTopics, count, setCount, byRating, setByRating, mine, mode, setMode, timed, setTimed, track, setTrack, onStart, onExit }) {
   const T = trackOf(track);
   const clinical = T.id !== 'rapid';
   const challenge = T.id === 'challenge';
@@ -355,18 +356,18 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
           </p>
         ) : (
           <p className="ic-lede">
-            Short clinical vignettes on every high-yield concept in the Inner Circle notes. Thirty seconds a question,
-            then a clear explanation in full sentences and one line to take home. Rate how well you knew each one, and
+            Short clinical vignettes on every high-yield concept in the Inner Circle notes. Each answer includes
+            a clear explanation in full sentences and one line to take home. Rate how well you knew each one, and
             come back to your knowledge gaps later.
           </p>
         )}
         {clinical && !live.length && catalog && <p className="ic-note">No {T.label} questions yet.</p>}
 
         <div className="ic-howto" aria-label="How it works">
-          <span><b>{T.seconds} s</b> per question</span>
+          {timed ? <span><b>{T.seconds} s</b> per question</span> : <span><b>Untimed</b></span>}
           {clinical && !challenge && <span><b>Ask me again</b> · a new scenario, same concept</span>}
           {challenge && <span><b>Reasoning pathway</b> · decisive clues · distractors named</span>}
-          {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions · <b>+10 s</b> each</span>}
+          {chosen.some(s => s.images > 0) && <span><b>{chosen.reduce((n, s) => n + (s.images || 0), 0)}</b> picture questions{timed && <> · <b>+10 s</b> each</>}</span>}
           <span><b>Pause</b> any time · <kbd>P</kbd></span>
           <span><kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next</span>
           <span className="ic-howto-mouse"><b>Right-click</b> an option to cross it out</span>
@@ -457,6 +458,22 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
           </div>
         </div>
 
+        <div className="ic-block">
+          <div className="ic-block-head">
+            <h2 className="ic-h2">Question timer</h2>
+            <span className="ic-hint">{timed ? `${T.seconds} seconds per question` : 'Work at your own pace'}</span>
+          </div>
+          <div className="ic-chips" role="group" aria-label="Question timer">
+            {[true, false].map(enabled => (
+              <button key={String(enabled)} type="button" aria-pressed={timed === enabled}
+                className={`ic-chip${timed === enabled ? ' is-on' : ''}`}
+                onClick={() => { sfx.select(); setTimed(enabled); }}>
+                {enabled ? 'Timed' : 'Untimed'}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {error && <p className="ic-error" role="alert">{error}</p>}
         <div className="ic-start-row">
           <button type="button" className="ic-start" disabled={!pool} onClick={onStart}>
@@ -472,7 +489,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
 
 // ── A question ────────────────────────────────────────────────────────────
 
-function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating, onAskAgain, again }) {
+function QuestionView({ timed, q, idx, total, results, picked, tries, onAnswer, onNext, paused, setPaused, rating, onAskAgain, again }) {
   const answered = picked !== null;
   const clinical = q.track === 'clinical' || q.track === 'challenge';
   // Picture questions get 10 extra seconds to look at the image; Clinical
@@ -499,7 +516,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   useEffect(() => {
-    if (answered) return undefined;
+    if (!timed || answered) return undefined;
     let left = limit * 1000;
     let last = performance.now();
     let done = false;
@@ -511,7 +528,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
       if (left <= 0 && !done) { done = true; clearInterval(t); answerRef.current(-1); }
     }, 100);
     return () => clearInterval(t);
-  }, [answered, limit]);
+  }, [answered, limit, timed]);
 
   useEffect(() => {
     function key(e) {
@@ -560,7 +577,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
           <span className="ic-count">Question {idx + 1} <small>of {total}</small></span>
         </div>
         <div className="ic-clock">
-          <RingClock msLeft={msLeft} total={limit} paused={paused} done={answered} />
+          {timed && <RingClock msLeft={msLeft} total={limit} paused={paused} done={answered} />}
           {!answered && (
             <button type="button" className="ic-pause" onClick={() => { sfx.select(); setPaused(p => !p); }}
               aria-label={paused ? 'Resume' : 'Pause'} title={paused ? 'Resume (P)' : 'Pause (P)'}>
@@ -632,7 +649,7 @@ function QuestionView({ q, idx, total, results, picked, tries, onAnswer, onNext,
         <div className="ic-paused" role="dialog" aria-label="Paused">
           <span className="ic-paused-ring" aria-hidden="true" />
           <h2>Paused</h2>
-          <p>{Math.ceil(msLeft / 1000)} seconds left on this question. The question is hidden until you come back.</p>
+          <p>{timed && `${Math.ceil(msLeft / 1000)} seconds left on this question. `}The question is hidden until you come back.</p>
           <button type="button" className="ic-start ic-start--sm" autoFocus onClick={() => { sfx.select(); setPaused(false); }}>
             Resume <kbd>P</kbd>
           </button>
@@ -936,9 +953,9 @@ export default function InnerCircle({ onExit }) {
   const [paused, setPaused] = useState(false);
   // Keep-trying mode: the wrong options picked so far on this question.
   const [tries, setTries] = useState([]);
-  const setMode = (mode) => setPrefs(p => { const n = { ...p, mode }; savePrefs(n); return n; });
+  const updatePrefs = changes => setPrefs(p => { const n = { ...p, ...changes }; savePrefs(n); return n; });
   const setTrack = (track) => {
-    setPrefs(p => { const n = { ...p, track }; savePrefs(n); return n; });
+    updatePrefs({ track });
     setTopics([]); setByRating([]); setError('');
   };
 
@@ -1104,12 +1121,13 @@ export default function InnerCircle({ onExit }) {
         {phase === 'opener' && (
           <Opener catalog={catalog} error={error} systems={systems} setSystems={setSystems} systemId={systemId} setSystemId={setSystemId}
             topics={topics} setTopics={setTopics} count={count} setCount={setCount}
-            byRating={byRating} setByRating={setByRating} mine={mine} mode={prefs.mode} setMode={setMode}
+            byRating={byRating} setByRating={setByRating} mine={mine} mode={prefs.mode} setMode={mode => updatePrefs({ mode })}
+            timed={prefs.timed} setTimed={timed => updatePrefs({ timed })}
             track={T.id} setTrack={setTrack}
             onStart={() => start()} onExit={exit} />
         )}
         {phase === 'run' && q && (
-          <QuestionView key={q.id} q={q} idx={idx} total={qs.length} results={results}
+          <QuestionView timed={prefs.timed} key={q.id} q={q} idx={idx} total={qs.length} results={results}
             picked={picked} tries={tries} onAnswer={answer} onNext={next} paused={paused} setPaused={setPaused} rating={rating}
             onAskAgain={askAgain} again={again[q.id]} />
         )}
