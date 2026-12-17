@@ -846,6 +846,33 @@
   --hq-violet-rgb: 13, 148, 136;
 }
 
+/* Psychiatry: dusk indigo. */
+.hq-screen--uwc-psych {
+  --hq-bg: #080a1a;
+  --hq-card: #12163a;
+  --hq-card-2: #181d47;
+  --hq-line: rgba(165, 180, 252, 0.18);
+  --hq-text: #eef2ff;
+  --hq-dim: #b4bbe0;
+  --hq-cyan: #818cf8;
+  --hq-cyan-2: #c7d2fe;
+  --hq-pink: #fbbf24;
+  --hq-gold: #ffd166;
+  --hq-violet: #4338ca;
+  --hq-deep: #0c0f26;
+  --hq-track: #1f255a;
+  --hq-knob: #29306f;
+  --hq-pop: #1a1f4d;
+  --hq-on-cyan: #0b0d2e;
+  --hq-text-2: #e0e7ff;
+  --hq-bg-rgb: 8, 10, 26;
+  --hq-card-rgb: 18, 22, 58;
+  --hq-deep-rgb: 12, 15, 38;
+  --hq-cyan-rgb: 129, 140, 248;
+  --hq-pink-rgb: 251, 191, 36;
+  --hq-violet-rgb: 67, 56, 202;
+}
+
 /* After answering, the other choices open a "why it is ruled out" pop-up. */
 .hq-opt.can-why { cursor: pointer; opacity: 0.85; }
 .hq-opt.can-why:hover { opacity: 1; transform: translateY(-2px); border-color: var(--hq-cyan); }
