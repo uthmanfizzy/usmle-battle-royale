@@ -1200,6 +1200,8 @@
 .nb-folder-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; font-size: 22px; background: var(--accent-soft); }
 .nb-folder-caret { margin-left: auto; font-size: 24px; font-weight: 800; color: var(--accent); transition: transform .25s var(--ease); }
 .nb-folder.is-open .nb-folder-caret { transform: rotate(90deg); }
+.nb-formats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nb-folder-body .nb-formats .nb-analyze-cta { border-style: solid; align-items: flex-start; }
 .nb-folder-body { padding: 4px 12px 12px; }
 .nb-folder-body .nb-analyze-cta { margin: 8px 0 0; padding: 12px 14px; }
 .nb-folder-body .nb-analyze-icon { width: 38px; height: 38px; font-size: 18px; }

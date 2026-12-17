@@ -1110,7 +1110,6 @@ const CMS_FOLDERS = [
   { id: 'obgyn', title: 'ObGyn CMS', list: OBGYN_CMS_FORMS, icon: '🤰', description: 'Learn or timed exam' },
   { id: 'fm', title: 'Family Medicine CMS', list: FAMILY_MEDICINE_CMS_FORMS, icon: '🏡', description: 'Learn or timed exam' },
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
-  { id: 'concise', title: 'CMS Concise', list: CMS_CONCISE_FORMS, icon: '⚡', description: 'Short cases with high-yield explanations' },
 ];
 
 export default function Nbme({ onExit }) {
@@ -1128,6 +1127,7 @@ export default function Nbme({ onExit }) {
   const [scores, setScores] = useState(() => load(SCORE_KEY, {}));
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetDone, setResetDone] = useState(null);       // form name, for the "reset" toast
+  const [expandedForm, setExpandedForm] = useState(null);
   const [cmsFolder, setCmsFolder] = useState(() => sessionStorage.getItem('nb_cms_folder') || null);
   useEffect(() => { if (cmsFolder) sessionStorage.setItem('nb_cms_folder', cmsFolder); else sessionStorage.removeItem('nb_cms_folder'); }, [cmsFolder]);
   const [reviewFrom, setReviewFrom] = useState('results'); // where Review's back button goes
@@ -1244,7 +1244,7 @@ export default function Nbme({ onExit }) {
   if (view === 'mix') {
     return shell(
       <div className="nb-page nb-page--mix">
-        <MixBuilder folders={CMS_FOLDERS.filter(f => f.id !== 'concise')} {...shared}
+        <MixBuilder folders={CMS_FOLDERS} {...shared}
           onBack={() => nav('forms')} onBuild={startMix} />
       </div>,
     );
@@ -1329,7 +1329,7 @@ export default function Nbme({ onExit }) {
                 return (
                   <div key={id} className={`nb-folder${open ? ' is-open' : ''}`}>
                     <button type="button" className="nb-folder-head" aria-expanded={open}
-                      onClick={() => { setCmsFolder(open ? null : id); sfx.pop(); }}>
+                      onClick={() => { forms.cancel(); setExpandedForm(null); setCmsFolder(open ? null : id); sfx.pop(); }}>
                       <span className="nb-folder-icon" aria-hidden="true">{open ? '📂' : '📁'}</span>
                       <span className="nb-analyze-t">
                         <b><span aria-hidden="true">{icon}</span> {title}</b>
@@ -1339,16 +1339,38 @@ export default function Nbme({ onExit }) {
                     </button>
                     {open && (
                       <div className="nb-folder-body">
-                        {list.map(f => (
-                          <button key={f.id} type="button" className="nb-analyze-cta" disabled={!!forms.pending} onClick={() => openForm(f)}>
-                            <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
-                            <span className="nb-analyze-t">
-                              <b>{f.name}</b>
-                              <small aria-live="polite">{forms.pending === f.id ? 'Loading…' : `${f.count} questions`}</small>
-                            </span>
-                            <span className="nb-analyze-go" aria-hidden="true">→</span>
-                          </button>
-                        ))}
+                        {list.map(f => {
+                          const concise = CMS_CONCISE_FORMS.find(c => c.id === `${f.id}-concise`);
+                          const expanded = concise && expandedForm === f.id;
+                          return (
+                            <div key={f.id}>
+                              <button type="button" className="nb-analyze-cta" disabled={!!forms.pending}
+                                aria-expanded={expanded}
+                                onClick={() => concise ? setExpandedForm(expanded ? null : f.id) : openForm(f)}>
+                                <span className="nb-analyze-icon" aria-hidden="true">{icon}</span>
+                                <span className="nb-analyze-t">
+                                  <b>{f.name}</b>
+                                  <small>{f.count} questions{concise && ' · Normal or Concise'}</small>
+                                </span>
+                                <span className="nb-analyze-go" aria-hidden="true">{expanded ? '−' : concise ? '+' : '→'}</span>
+                              </button>
+                              {expanded && (
+                                <div className="nb-formats" role="group" aria-label={`${f.name} format`}>
+                                  {[f, concise].map(version => (
+                                    <button key={version.id} type="button" className="nb-analyze-cta"
+                                      disabled={!!forms.pending} onClick={() => openForm(version)}>
+                                      <span className="nb-analyze-t">
+                                        <b>{version === f ? 'Normal' : 'Concise'}</b>
+                                        <small aria-live="polite">{forms.pending === version.id ? 'Loading…'
+                                          : version === f ? 'Full questions and explanations' : 'Short cases and key points'}</small>
+                                      </span>
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
