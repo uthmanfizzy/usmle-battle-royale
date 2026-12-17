@@ -756,6 +756,12 @@ export const PAPERS = [
     source: 'Exam-experience list of 72 brief recalls',
     count: 48, load: () => import('./recallSet103.js').then(m => m.RECALL_SET_103),
   },
+  {
+    id: 's1-x104', step: 1, year: 0, month: null, order: 104,
+    title: 'Recall set 104',
+    source: 'Subject-grouped exam-experience list of 54 recalls with remembered options',
+    count: 45, load: () => import('./recallSet104.js').then(m => m.RECALL_SET_104),
+  },
 
 ];
 
