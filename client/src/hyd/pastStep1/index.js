@@ -708,6 +708,12 @@ export const PAPERS = [
     source: 'Handwritten recall notes photographed from a student\'s notebook, plus a few handwritten exam-note pages',
     count: 169, load: () => import('./recallSet95.js').then(m => m.RECALL_SET_95),
   },
+  {
+    id: 's1-x96', step: 1, year: 0, month: null, order: 96,
+    title: 'Recall set 96',
+    source: 'Numbered exam-experience list with the student\'s answers and comments',
+    count: 84, load: () => import('./recallSet96.js').then(m => m.RECALL_SET_96),
+  },
 
 ];
 
