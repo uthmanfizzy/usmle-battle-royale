@@ -804,6 +804,12 @@ export const PAPERS = [
     source: 'Numbered list of 105 recalls with remembered options',
     count: 74, load: () => import('./recallSet111.js').then(m => m.RECALL_SET_111),
   },
+  {
+    id: 's1-x112', step: 1, year: 0, month: null, order: 112,
+    title: 'Recall set 112',
+    source: 'Four August 2019 recall files from a study group',
+    count: 77, load: () => import('./recallSet112.js').then(m => m.RECALL_SET_112),
+  },
 
 ];
 
