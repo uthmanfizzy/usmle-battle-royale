@@ -7,6 +7,7 @@
 import { RAPID_SYSTEMS, rapidItems } from '../client/src/hyd/rapid/index.js';
 
 const problems = [];
+const ratingIds = new Set();
 for (const sys of RAPID_SYSTEMS) {
   const seen = new Set();
   for (const r of sys.items) {
@@ -23,6 +24,12 @@ for (const sys of RAPID_SYSTEMS) {
   const items = rapidItems(sys.id);
   for (const it of items) {
     const tag = `${sys.id} ${it.from}`;
+    if (ratingIds.has(it.id)) problems.push(`${tag}: duplicate rating key ${it.id}`);
+    ratingIds.add(it.id);
+    if (!sys.chapters.some(c => c.id === it.chapter)) problems.push(`${tag}: unknown chapter ${it.chapter}`);
+    for (const choice of it.choices.slice(1)) {
+      if (!it.why[choice]?.trim()) problems.push(`${tag}: missing explanation for ${choice}`);
+    }
     if (!it.a) problems.push(`${tag}: no answer (a table case needs its own a)`);
     if (it.choices.length !== 4) problems.push(`${tag}: ${it.choices.length - 1} distractors, need 3`);
     if (new Set(it.choices.map(c => String(c).toLowerCase())).size !== it.choices.length) problems.push(`${tag}: repeated choice`);
