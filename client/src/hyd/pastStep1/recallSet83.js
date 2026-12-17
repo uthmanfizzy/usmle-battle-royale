@@ -53,7 +53,7 @@ export const RECALL_SET_83 = [
   Q(30, 'Pathology', 'Old scar on the diaphragmatic (inferior) LV wall. Artery?', 'Right coronary artery', ['Left anterior descending', 'Left circumflex only', 'Left main'], 'RCA supplies the inferior wall in most people.'),
   Q(31, 'Pharmacology', 'Main risk of sulfonylureas:', 'Hypoglycemia', ['Lactic acidosis', 'Weight loss', 'UTI'], 'Stimulate insulin release.'),
   Q(32, 'Endocrinology', 'A pregnant woman with hyperthyroidism and exophthalmos. Diagnosis?', 'Graves disease', ['Subacute thyroiditis', 'Toxic adenoma', 'hCG-mediated'], 'Eye signs are Graves-specific.'),
-  Q(33, 'Pathology', 'Multiple renal masses with hematuria and hilar lymph nodes. Most likely?', 'Primary renal cell carcinoma with lung metastases', ['Primary lung cancer with renal metastases', 'Wilms tumor', 'Lymphoma'], 'RCC spreads to lung.'),
+  { ...Q(33, 'Pathology', 'Multiple renal masses with hematuria and hilar lymph nodes. Most likely?', 'Primary renal cell carcinoma with lung metastases', ['Primary lung cancer with renal metastases', 'Wilms tumor', 'Lymphoma'], 'RCC spreads to lung.'), img: IMG + 'x83-33.jpg', imgAlt: 'Kidney tumor histology with cells with clear cytoplasm' },
   Q(34, 'Pharmacology', 'Platelet ADP (P2Y12) receptor blocker:', 'Clopidogrel', ['Aspirin', 'Abciximab', 'Dipyridamole'], 'Note: the recall said adenosine; the target is ADP.'),
   Q(35, 'Anatomy', 'Shoulder pain mainly on internal rotation. Muscle?', 'Subscapularis', ['Supraspinatus', 'Infraspinatus', 'Teres minor'], 'Internal rotator.'),
   Q(36, 'Physiology', 'Prolonged muscle relaxation (tension) results from mutation in:', 'SERCA (sarcoplasmic Ca2+ ATPase)', ['Ryanodine receptor', 'Dystrophin', 'Troponin C'], 'Calcium is not pumped back.'),

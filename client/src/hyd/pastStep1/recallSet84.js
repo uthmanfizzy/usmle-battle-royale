@@ -46,7 +46,7 @@ export const RECALL_SET_84 = [
   Q(22, 'Immunology', 'Interstitial mononuclear infiltrate with tubulitis weeks after a kidney transplant. Diagnosis?', 'Acute cellular rejection', ['Hyperacute rejection', 'Chronic rejection', 'Tacrolimus toxicity'], 'T-cell mediated.'),
   Q(23, 'Pharmacology', 'Bevacizumab (anti-VEGF) is used in:', 'Retinopathy of prematurity and wet macular degeneration', ['Glaucoma', 'Cataract', 'Uveitis'], 'Blocks neovascularization.'),
   Q(24, 'Physiology', 'After admission for MI, BP and heart rate fall from vagal activation of:', 'M2 receptors', ['β1', 'M1', 'D1'], 'Bezold-Jarisch reflex in inferior MI.'),
-  Q(25, 'Pharmacology', 'Photosensitivity in a patient treated for UTI. Drug?', 'Trimethoprim-sulfamethoxazole', ['Nitrofurantoin', 'Amoxicillin', 'Fosfomycin'], 'Sulfonamides.'),
+  { ...Q(25, 'Pharmacology', 'Photosensitivity in a patient treated for UTI. Drug?', 'Trimethoprim-sulfamethoxazole', ['Nitrofurantoin', 'Amoxicillin', 'Fosfomycin'], 'Sulfonamides.'), img: IMG + 'x84-25.jpg', imgAlt: 'Red sunburn-like rash on sun-exposed skin with sharp borders' },
   Q(26, 'Cardiology', 'A pregnant woman has a soft systolic murmur at the left sternal border. Cause?', 'Increased blood volume (preload)', ['Mitral stenosis', 'VSD', 'Aortic regurgitation'], 'Flow murmur.'),
   Q(27, 'Cardiology', 'Dilated cardiomyopathy late in pregnancy or soon after delivery. Diagnosis?', 'Peripartum cardiomyopathy', ['Hypertrophic cardiomyopathy', 'Restrictive', 'Takotsubo'], 'Systolic heart failure.'),
   Q(28, 'Cardiology', 'Fever and pericarditis weeks after an MI. Diagnosis?', 'Dressler syndrome', ['Reinfarction', 'Free wall rupture', 'Ventricular aneurysm'], 'Autoimmune.'),
