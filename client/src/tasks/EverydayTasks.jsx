@@ -152,9 +152,9 @@ function TaskList({ storageKey, visitor, owner }) {
     input.current.focus();
   }
 
-  function personalRow(task, move) {
+  function personalRow(task, move, priority) {
     const update = patch => save({ ...list, items: list.items.map(t => t.id === task.id ? { ...t, ...patch } : t) });
-    return <TaskRow key={'personal:' + task.id} move={move} task={task} text={task.text} defaultMinutes={list.minutes} recoverable
+    return <TaskRow key={'personal:' + task.id} move={move} priority={priority} task={task} text={task.text} defaultMinutes={list.minutes} recoverable
       onToggle={() => update({ done: !task.done })}
       onEdit={title => update({ text: title })}
       onRemove={() => save(trashTask(list, task.id))}
@@ -211,6 +211,7 @@ function TaskList({ storageKey, visitor, owner }) {
             <button className="mvt-accent" disabled={!text.trim()}>Add</button>
           </form>
           <TaskLists inbox={inbox} account={account} list={list} personalRow={personalRow}
+            onOrganize={patch => save({ ...list, ...patch })}
             onOrder={order => save({ ...list, order })}>
             {!!completed.length && <details><summary>Completed ({completed.length})</summary><ul>{completed.map(task => personalRow(task))}</ul></details>}
             {!!trash.length && <details className="mvt-trash"><summary>Deleted ({trash.length})</summary>
