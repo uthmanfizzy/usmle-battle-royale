@@ -99,3 +99,11 @@
 .mg-list small { color:#acb8d8; }
 .mg-list strong { color:#8fead6; }
 .mg-card .mg-focus { margin-top:14px; }
+.mg-list label { display:block; cursor:pointer; }
+.mg-list input[type="checkbox"] { width:16px; height:16px; vertical-align:middle; accent-color:#10a37f; }
+.mg-list label:has(input:not(:checked)) { opacity:.65; }
+.mg-hero h1 { overflow-wrap:anywhere; }
+@media (max-width:520px) {
+  .mg-actions button { width:100%; }
+  .mg-row label { flex:1 1 100%; min-width:0; }
+}

@@ -95,8 +95,8 @@ const MODE_NAMES = {
 
 // The interactive page can request all six ratings. Keep the external
 // ChatGPT endpoints on the original weak-only scope.
-async function fillExtraBanks(db, userId, out, ratings) {
-  try {
+async function fillExtraBanks(db, userId, out, ratings, modes) {
+  if (!modes || modes.includes('journey') || modes.includes('journey_boss')) try {
     for (let from = 0; from < MAX_ROWS; from += 1000) {
       const { data, error } = await db.from('journey_question_ratings')
         .select('question_id, source, rating, updated_at').eq('user_id', userId)
@@ -123,8 +123,8 @@ async function fillExtraBanks(db, userId, out, ratings) {
           const q = byId.get(r.id);
           if (!q) continue;
           r.system = subject(q);
-          r.q = clip(q.question || q.prompt || 'Identify the First Aid figure', 400);
-          r.a = clip(q.answer || correctText(q.options || q.choices, q.correct), 160);
+          r.q = clip(q.question || q.prompt || 'Identify the First Aid figure', Infinity);
+          r.a = clip(q.answer || correctText(q.options || q.choices, q.correct), Infinity);
         }
       }
     } catch { out.problems.push(table); }
@@ -139,50 +139,58 @@ async function fillExtraBanks(db, userId, out, ratings) {
 }
 
 /** Every weak rating of one student → { fa: [...], medworld: [...], problems: [...] }. */
-async function collectGaps(supabase, userId, all = false) {
+// These banks share a ratings table. Scope by the question's actual tag.
+const questionBanks = new Set(['medworld', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts', 'medrx']);
+async function collectGaps(supabase, userId, all = false, modes = null) {
+  const tag = modes?.find(mode => questionBanks.has(mode));
   const ratings = all ? [...WEAK, 'fully_understood', 'long_term_memory'] : WEAK;
   const out = { fa: [], medworld: [], problems: [] };
   const banks = serverBanks();
 
-  // fa_question_ratings — every mode at once.
-  try {
+  if (!tag) try {
     for (let from = 0; from < MAX_ROWS; from += 1000) {
-      const { data, error } = await supabase.from('fa_question_ratings')
+      const query = supabase.from('fa_question_ratings')
         .select('mode, question_id, rating, updated_at')
-        .eq('user_id', userId).in('rating', ratings)
-        .order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
+        .eq('user_id', userId).in('rating', ratings);
+      if (modes) query.in('mode', modes);
+      const { data, error } = await query.order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
       if (error) { out.problems.push('fa_question_ratings'); break; }
       for (const r of data || []) {
         const known = banks.get(`${r.mode}:${r.question_id}`);
         out.fa.push({
           mode: r.mode, id: r.question_id, rating: r.rating, at: r.updated_at,
-          ...(known ? { q: clip(known.stem, 400), a: clip(known.answer, 160), topic: known.topic, system: known.system } : {}),
+          ...(known ? { q: clip(known.stem, all ? Infinity : 400), a: clip(known.answer, all ? Infinity : 160), topic: known.topic, system: known.system } : {}),
         });
       }
       if (!data || data.length < 1000) break;
     }
   } catch (e) { out.problems.push('fa_question_ratings'); console.warn('[gaps] fa ratings —', e.message); }
 
-  // Medworld Original — joined to the question for its text.
-  try {
+  if (!modes || tag) try {
     for (let from = 0; from < MAX_ROWS; from += 1000) {
-      const { data, error } = await supabase.from('medworld_question_ratings')
-        .select('question_id, rating, updated_at, questions!inner(question, choices, correct, category)')
-        .eq('user_id', userId).in('rating', ratings)
-        .order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
+      const query = supabase.from('medworld_question_ratings')
+        .select('question_id, rating, updated_at, questions!inner(question, choices, correct, category, game_modes)')
+        .eq('user_id', userId).in('rating', ratings);
+      if (tag) query.contains('questions.game_modes', JSON.stringify([tag]));
+      const { data, error } = await query.order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
       if (error) { out.problems.push('medworld_question_ratings'); break; }
       for (const r of data || []) {
         const q = r.questions || {};
         out.medworld.push({
+          mode: tag || q.game_modes?.find?.(m => questionBanks.has(m)) || 'medworld',
           id: r.question_id, rating: r.rating, at: r.updated_at,
-          q: clip(q.question, 400), a: clip(correctText(q.choices, q.correct), 160), system: q.category || null,
+          q: clip(q.question, all ? Infinity : 400), a: clip(correctText(q.choices, q.correct), all ? Infinity : 160), system: q.category || null,
         });
       }
       if (!data || data.length < 1000) break;
     }
   } catch (e) { out.problems.push('medworld_question_ratings'); console.warn('[gaps] medworld ratings —', e.message); }
 
-  if (all) await fillExtraBanks(supabase, userId, out, ratings);
+  if (all && !tag) await fillExtraBanks(supabase, userId, out, ratings, modes);
+  if (modes) {
+    out.fa = out.fa.filter(row => modes.includes(row.mode));
+    out.modes = modes;
+  }
   return out;
 }
 
@@ -362,9 +370,14 @@ async function mcpOne(msg, ctx) {
 module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit }) {
   app.get('/api/gaps/mine', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
     const supabase = getSupabase();
-    if (!supabase) return res.json({ fa: [], medworld: [] });
+    if (!supabase) return res.status(503).json({ error: 'Ratings unavailable' });
     res.set('Cache-Control', 'private, no-store');
-    res.json(await collectGaps(supabase, req.userId, req.query.scope === 'all'));
+    const modes = req.query.modes ? String(req.query.modes).split(',') : null;
+    // Shared question banks require a single JSON tag for the inner join.
+    if (modes && (modes.length > 40 || (modes.length > 1 && modes.some(m => questionBanks.has(m))) || modes.some(m => !/^[a-z0-9_]{1,50}$/.test(m)))) {
+      return res.status(400).json({ error: 'Invalid mode filter' });
+    }
+    res.json(await collectGaps(supabase, req.userId, req.query.scope === 'all', modes));
   });
 
   // ChatGPT key: status / make (replaces any old one) / disconnect.

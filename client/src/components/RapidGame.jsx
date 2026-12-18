@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStudySession } from '../studySession';
@@ -317,6 +318,7 @@ export default function RapidGame({ onExit, config }) {
           <span className="nb-eyebrow">{config.eyebrow}</span>
           <h1>{config.title} <span className="nb-grad">{config.titleAccent ?? 'Rapid'}</span></h1>
           <p>{config.tagline}</p>
+          <StudyExport modes={MODE} step={config.step} />
         </header>
 
         <section className="mwr-card">

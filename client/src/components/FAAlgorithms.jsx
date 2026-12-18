@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useEffect, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
@@ -115,6 +116,7 @@ function Opener({ catalog, error, chapter, setChapter, sections, setSections, di
         <p className="fai-kicker">STEP 2 CK · FIRST AID CLINICAL ALGORITHMS</p>
         <div className="fai-kicker-rule" />
         <h1 className="fai-title">{picked ? picked.name : 'FA Clinical Algorithms'}</h1>
+        <StudyExport modes="fa_algorithms" />
         <blockquote className="fai-quote">
           “Every presentation is a fork in the road. Know which branch you are on.”
           <cite>—working the algorithm</cite>

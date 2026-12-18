@@ -15,7 +15,7 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
       { user_id: 'other', mode: 'hy_words', question_id: '3', rating: 'knowledge_gap' },
     ],
     medworld_question_ratings: [{ user_id: 'me', question_id: '4', rating: 'long_term_memory',
-      questions: { question: 'Example', category: 'Cardiology', choices: ['a', 'b'], correct: 'B' } }],
+      questions: { game_modes: ['medworld'], question: 'Example', category: 'Cardiology', choices: ['a', 'b'], correct: 'B' } }],
     journey_question_ratings: [{ user_id: 'me', source: 'boss', question_id: '5', rating: 'somewhat_know' }],
     boss_questions: [{ id: '5', subject: 'Renal', question: 'Example', options: ['test'], correct: 'A' }],
   };
@@ -23,6 +23,11 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
     return {
       data: tables[table],
       select() { return this; }, order() { return this; }, range() { return this; },
+      contains(k, json) {
+        assert.equal(k, 'questions.game_modes');
+        this.data = this.data.filter(row => row.questions.game_modes.includes(JSON.parse(json)[0]));
+        return this;
+      },
       eq(k, v) { return this.in(k, [v]); },
       in(k, values) { this.data = this.data.filter(row => values.includes(row[k])); return this; },
     };
@@ -44,4 +49,14 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
   assert.equal(all.fa[3].system, 'Renal');
   assert.equal(all.fa[3].a, 'test');
   assert.equal(all.medworld[0].a, 'b');
+  const scoped = modes => fetch(url + '?scope=all&modes=' + modes).then(res => res.json());
+  const words = await scoped('hy_words');
+  assert.deepEqual(words.fa.map(r => r.id), ['1', '2']);
+  assert.deepEqual(words.medworld, []);
+  const mw = await scoped('medworld');
+  assert.deepEqual(mw.fa, []);
+  assert.deepEqual(mw.medworld.map(r => r.mode), ['medworld']);
+  assert.deepEqual((await scoped('medrx')).medworld, []);
+  assert.deepEqual((await scoped('journey,journey_boss')).fa.map(r => r.id), ['5']);
+  assert.equal((await fetch(url + '?modes=invalid!')).status, 400);
 });

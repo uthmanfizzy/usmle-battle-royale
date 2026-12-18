@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { Backdrop } from './HydBackdrop';
@@ -112,6 +113,9 @@ export default function HyFun({ onExit, step = 1 }) {
           {step2 ? <h1>Know the <em>next step</em>.</h1> : <h1>High yield, <em>fast</em>.</h1>}
           <p>Pick a bank. Every question ends with a short explanation and the six recall ratings, so you can come back to your knowledge gaps.</p>
         </header>
+        <StudyExport step={step} modes={step2
+          ? 'hy_next_step,hy_screening,hy_words,past_usmle'
+          : 'hy_diseases,hy_pathology,hy_pharmacology,hy_words,hy_anatomy,hy_bigotry,hy_risk,hy_prognosis,past_usmle,hy_diseases_rapid,hy_pharmacology_rapid,hy_pathology_rapid'} />
 
         <div className="hf-tiles">
           {tiles.map((t, i) => (t.soon || t.locked ? (

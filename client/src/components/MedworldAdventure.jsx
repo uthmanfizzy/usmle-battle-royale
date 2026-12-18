@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { getToken, fetchMe, getCachedUser, authFetch } from '../auth';
@@ -870,6 +871,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
           <p className="uwa-hero-sub">{RF
             ? `Pick a system. Beat the clock — ${mode.questionSeconds || 30} seconds a question.`
             : 'Choose your subject to begin your journey.'}</p>
+          <StudyExport modes={TAG} />
 
           {/* Where the whole bank stands, so the page opens with the one number
               a returning student actually wants. */}

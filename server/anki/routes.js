@@ -132,7 +132,7 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
     const subdeck = req.query.subdeck ? String(req.query.subdeck) : '';
     const limit = Math.max(1, Math.min(500, Number(req.query.limit) || 30));
     const random = req.query.order === 'random';
-    const validPile = ['smart', 'due', 'new', 'all', ...RATINGS].includes(pile);
+    const validPile = ['smart', 'due', 'new', 'all', 'rated', ...RATINGS].includes(pile);
     if (!validPile) return res.status(400).json({ error: 'Unknown pile.' });
     if (!req.userId && pile !== 'new' && pile !== 'all' && pile !== 'smart') {
       return res.status(401).json({ error: 'Sign in to study by rating.' });
@@ -165,10 +165,11 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
       else if (pile === 'new') chosen = random ? shuffle(newIds) : newIds;
       else if (pile === 'all') chosen = random ? shuffle(index.map(c => c.id)) : index.map(c => c.id);
       else {
-        const ids = states.filter(s => s.rating === pile).map(s => s.card_id);
+        const ids = states.filter(s => pile === 'rated' ? RATINGS.includes(s.rating) : s.rating === pile).map(s => s.card_id);
         chosen = random ? shuffle(ids) : byPos(ids);
       }
-      chosen = chosen.slice(0, limit);
+      const offset = pile === 'rated' ? Math.max(0, Math.trunc(Number(req.query.offset) || 0)) : 0;
+      chosen = chosen.slice(offset, offset + limit);
 
       const rows = [];
       for (let i = 0; i < chosen.length; i += 200) {

@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CHAPTERS, PRINCIPLES, SCENARIOS } from '../ethics/ethicsData';
@@ -76,6 +77,7 @@ function Hub({ onMode, ratings, signedIn, problem, onStudy }) {
         <div>
           <p className="ae-kicker">Amboss Quest</p>
           <h1 className="ae-title">HY Ethics</h1>
+          <StudyExport modes="amboss_ethics" />
           <p className="ae-sub">Practise quick ethical decisions, work through exam questions or review dilemmas by rating.</p>
           <div className="ae-hero-stats">
             <span><b>{SCENARIOS.length}</b> dilemmas</span>

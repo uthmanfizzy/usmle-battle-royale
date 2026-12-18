@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
 import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, NEUROLOGY_ORIGINAL_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
@@ -1093,6 +1094,7 @@ function MixBuilder({ folders, onBuild, onBack, prefs, update }) {
         <span className="nb-hero-badge" aria-hidden="true">🎲</span>
         <span className="nb-eyebrow">CMS Forms · Custom block</span>
         <h1>Mix <span className="nb-grad">CMS Forms</span></h1>
+        <StudyExport modes="cms_forms" />
         <p>Pick any CMS forms, choose how many questions you want, and take them as one block in Learn or Exam mode. Recall ratings are shared with the forms themselves.</p>
       </header>
 
@@ -1363,6 +1365,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
             <h1>NBME/CMS <span className="nb-grad">Practice Forms</span></h1>
+            <StudyExport modes="nbme_forms,cms_forms" />
             <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
           </header>
           <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
@@ -1476,6 +1479,7 @@ export default function Nbme({ onExit }) {
             <h1><span className="nb-grad">{form.name}</span></h1>
             <p>{form.blurb}</p>
           </header>
+          <StudyExport modes={isCms ? 'cms_forms' : 'nbme_forms'} />
           <button type="button" className="nb-analyze-cta" onClick={() => nav('analyze')}>
             <span className="nb-analyze-icon" aria-hidden="true">🔬</span>
             <span className="nb-analyze-t">
@@ -1562,6 +1566,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{form.name} · {block.name} · {block.questions.length} questions</span>
             <h1>How do you want to <span className="nb-grad">take it?</span></h1>
           </header>
+          <StudyExport modes={isCms ? 'cms_forms' : 'nbme_forms'} />
           <div className="nb-modes">
             {['learn', 'exam'].map((m, i) => {
               const s = load(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);

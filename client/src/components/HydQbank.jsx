@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { PAUSE_EVENT } from '../questionShare';
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -469,6 +470,7 @@ function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows
           </div>
         </div>
       </header>
+      <StudyExport modes={bank.mode} />
 
       <div className="mws-cols">
         <div className="mws-main">
@@ -668,6 +670,7 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
           <div><dt>Today</dt><dd>{seen.size}</dd></div>
         </dl>
       </header>
+      <StudyExport modes={bank.mode} />
 
       <section className="hbs-files" aria-label="Pick a file">
         {files.map(({ sub, w }, i) => {
@@ -881,6 +884,7 @@ function ClassicSetup({ answerS = null, readS = null, skipArrows = null, onSkipA
         {bank.reportBank && <div className="qi-badge-row"><QuestionIssuesBadge bank={bank.reportBank} describe={bank.describeCase} /></div>}
       </header>
       )}
+      <StudyExport modes={bank.mode} />
 
       {clinic && bank.mode === 'hy_diseases' && cfg.subject === 'biochem' && (
         <div className="hq-modes" role="radiogroup" aria-label="Style">

@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { RATINGS, sprintRatings, rateSprint } from '../gaps/sprintRatings';
 import QuestionNotes from './QuestionNotes';
 import { sendSeen } from './sendSprintSeen';
@@ -359,6 +360,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username, players
           </div>
         ) : <span className="lobby-duel-value">{o.cyber ? '☠ On' : 'Off'}</span>}
       </div>
+      <StudyExport modes="system_sprint" items={sprintRatings(username)} />
       <RatingFocus isHost={isHost} players={players} username={username} />
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Music</span>

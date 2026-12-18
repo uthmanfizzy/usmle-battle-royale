@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getToken } from '../auth';
-import { loadGaps, buildPrompt, chatgptLink, RATINGS, MODE_NAMES } from '../gaps/gaps';
+import { loadGaps, buildPrompt, loadDeckRatings, RATINGS, MODE_NAMES } from '../gaps/gaps';
 import GptConnect from './GptConnect';
 import './MyGaps.css';
 
@@ -11,6 +11,7 @@ function groups(items, key, labels = {}) {
   return [...counts].sort(([a], [b]) => String(labels[a] || a).localeCompare(labels[b] || b));
 }
 const EXAMS = [
+  { id: 'general', label: 'General review', text: 'a medical review session' },
   { id: 'both', label: 'Step 1 & Step 2 CK', text: 'USMLE Step 1 and Step 2 CK' },
   { id: 's1', label: 'Step 1', text: 'USMLE Step 1' },
   { id: 's2', label: 'Step 2 CK', text: 'USMLE Step 2 CK' },
@@ -21,28 +22,38 @@ const loadPrefs = () => {
   catch { return { ratings: [], exam: 'both', max: 0 }; }
 };
 
-export default function MyGaps({ onExit }) {
+export default function MyGaps({ onExit, scope, localItems, deck, step }) {
   const [state, setState] = useState({ loading: true, error: null, items: [] });
-  const [prefs, setPrefs] = useState(loadPrefs);
+  const [prefs, setPrefs] = useState(() => scope ? {
+    exam: step ? 's' + step : ['saudi_mle', 'ore_lds', 'oet', 'anki'].includes(scope) ? 'general' : 'both', ratings: [], max: 0,
+  } : loadPrefs());
+  const [excluded, setExcluded] = useState(new Set());
+  const [query, setQuery] = useState('');
   const [mode, setMode] = useState('');
   const [system, setSystem] = useState('');
   const [focus, setFocus] = useState('');
   const [edited, setEdited] = useState(null);       // the prompt after hand edits, or null
-  const [copied, setCopied] = useState(null);       // 'open' | 'copy' | 'fail'
+  const [copied, setCopied] = useState(null);       // 'copy' | 'fail'
   const signedIn = Boolean(getToken());
 
   useEffect(() => {
-    if (!signedIn) { setState({ loading: false, error: 'signin', items: [] }); return; }
+    if (!signedIn && !localItems) { setState({ loading: false, error: 'signin', items: [] }); return; }
     let live = true;
-    loadGaps()
-      .then(r => { if (live) setState({ loading: false, error: null, items: r.items, partial: r.problems.length > 0 }); })
+    const request = localItems ? Promise.resolve({ items: localItems, problems: [] })
+      : deck ? loadDeckRatings(deck) : loadGaps(scope, step);
+    request.then(r => {
+      if (!live) return;
+      if (scope) setPrefs(p => ({ ...p, ratings: r.items.some(i => i.rating === 'knowledge_gap')
+        ? ['knowledge_gap'] : RATINGS.map(r => r.key) }));
+      setState({ loading: false, error: null, items: r.items, partial: r.problems.length > 0 });
+    })
       .catch(e => { if (live) setState({ loading: false, error: e.message === 'not_deployed' ? 'not_deployed' : 'failed', items: [] }); });
     return () => { live = false; };
-  }, [signedIn]);
+  }, [signedIn, scope, localItems, deck, step]);
 
   const setPref = (patch) => setPrefs(p => {
     const n = { ...p, ...patch };
-    try { localStorage.setItem(PREFS, JSON.stringify(n)); } catch { /* private mode */ }
+    if (!scope) try { localStorage.setItem(PREFS, JSON.stringify(n)); } catch { /* private mode */ }
     return n;
   });
 
@@ -51,7 +62,12 @@ export default function MyGaps({ onExit }) {
   const systems = useMemo(() => groups(inMode, areaOf), [inMode]);
   const scoped = useMemo(() => inMode.filter(i => !system || areaOf(i) === system), [inMode, system]);
   const counts = useMemo(() => Object.fromEntries(groups(scoped, i => i.rating)), [scoped]);
-  const picked = useMemo(() => scoped.filter(i => prefs.ratings.includes(i.rating)), [scoped, prefs.ratings]);
+  const candidates = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return scoped.filter(i => prefs.ratings.includes(i.rating) &&
+      (!term || [i.q, i.a, i.topic, i.system].join(' ').toLowerCase().includes(term)));
+  }, [scoped, prefs.ratings, query]);
+  const picked = useMemo(() => candidates.filter(i => !excluded.has(i)), [candidates, excluded]);
   const available = picked.filter(i => i.q).length;
   const exam = EXAMS.find(e => e.id === prefs.exam) || EXAMS[0];
   const prompt = useMemo(() => buildPrompt({ items: picked, exam: exam.text, maxQs: prefs.max || picked.length, focus }), [picked, exam.text, prefs.max, focus]);
@@ -59,13 +75,14 @@ export default function MyGaps({ onExit }) {
   useEffect(() => { setEdited(null); setCopied(null); }, [prompt]);
 
   const copy = async (open) => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(text); } catch { ok = false; }
-    if (open) window.open(chatgptLink(text), '_blank', 'noopener');
-    setCopied(ok ? (open ? 'open' : 'copy') : 'fail');
+    try {
+      const copying = navigator.clipboard.writeText(text);
+      if (open) window.open(open, '_blank', 'noopener,noreferrer');
+      await copying;
+      setCopied('copy');
+    } catch { setCopied('fail'); }
     setTimeout(() => setCopied(null), 6000);
   };
-  const fitsLink = chatgptLink(text) !== 'https://chatgpt.com/';
 
   return (
     <div className="mg">
@@ -75,8 +92,8 @@ export default function MyGaps({ onExit }) {
         </div>
         <header className="mg-hero">
           <span className="mg-badge" aria-hidden="true">🧠</span>
-          <h1>Talk to ChatGPT about my gaps</h1>
-          <p>Choose a game mode and subject, then select the ratings you want to review.</p>
+          <h1>{deck?.name || (scope && !scope.includes(',') ? MODE_NAMES[scope] || scope : 'My rated questions')}{step ? ' · Step ' + step : ''}</h1>
+          <p>Paste your selection into ChatGPT or Claude. Ask why an answer is correct, explore a topic or practise one question at a time.</p>
         </header>
 
         {state.loading ? (
@@ -95,12 +112,12 @@ export default function MyGaps({ onExit }) {
             <section className="mg-card">
               <h2>1 · Choose your questions</h2>
               <div className="mg-row mg-filters">
-                <label>Game mode
+                {modes.length > 1 && <label>Game mode
                   <select value={mode} onChange={e => { setMode(e.target.value); setSystem(''); }}>
-                    <option value="">All game modes ({state.items.length})</option>
+                    <option value="">{modes.length === 1 ? MODE_NAMES[modes[0][0]] || modes[0][0] : 'All game modes'} ({state.items.length})</option>
                     {modes.map(([key, n]) => <option key={key} value={key}>{MODE_NAMES[key] || key} ({n})</option>)}
                   </select>
-                </label>
+                </label>}
                 <label>Subject or system
                   <select value={system} onChange={e => setSystem(e.target.value)}>
                     <option value="">All subjects ({inMode.length})</option>
@@ -124,24 +141,42 @@ export default function MyGaps({ onExit }) {
                 })}
               </div>
               <div className="mg-tools">
-                <button type="button" onClick={() => setPref({ ratings: RATINGS.map(r => r.key) })}>Select all</button>
+                <button type="button" onClick={() => { setExcluded(new Set()); setPref({ ratings: RATINGS.map(r => r.key) }); }}>Select all</button>
                 <button type="button" onClick={() => setPref({ ratings: [] })}>Clear</button>
                 <strong aria-live="polite">{picked.length} selected</strong>
               </div>
-              {picked.length > 0 && <details className="mg-preview" key={mode + '/' + system}>
-                <summary>Review selected questions</summary>
+              <label className="mg-focus">Filter by topic, question or answer
+                <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. anaemia" />
+              </label>
+              {!candidates.length && query && <p className="mg-small">No questions match these filters.</p>}
+              {candidates.length > 0 && <details className="mg-preview" key={mode + '/' + system}>
+                <summary>Choose individual questions ({picked.length} of {candidates.length})</summary>
+                <div className="mg-tools">
+                  <button type="button" onClick={() => setExcluded(prev => {
+                    const next = new Set(prev);
+                    candidates.forEach(i => next.delete(i));
+                    return next;
+                  })}>Include all shown</button>
+                  <button type="button" onClick={() => setExcluded(prev => new Set([...prev, ...candidates]))}>Uncheck all shown</button>
+                </div>
                 <ol className="mg-list">
-                  {picked.map(i => <li key={i.mode + ':' + i.id}>
+                  {candidates.map(i => <li key={i.mode + ':' + i.id}>
+                    <label>
+                    <input type="checkbox" checked={!excluded.has(i)} onChange={() => setExcluded(prev => {
+                      const next = new Set(prev);
+                      if (next.has(i)) next.delete(i); else next.add(i);
+                      return next;
+                    })} />
                     <strong>{RATINGS.find(r => r.key === i.rating)?.label}</strong>
-                    <small> · {MODE_NAMES[i.mode] || i.mode} · {areaOf(i)}</small>
-                    <div>{i.q || 'Question ' + i.id}</div>
+                    <small> · {[MODE_NAMES[i.mode] || i.mode, areaOf(i), i.topic].filter(Boolean).join(' · ')}</small>
+                    <span style={{display:'block'}}>{i.q || 'Question ' + i.id}</span></label>
                   </li>)}
                 </ol>
               </details>}
             </section>
 
             <section className="mg-card">
-              <h2>3 · Export to ChatGPT</h2>
+              <h2>3 · Export to ChatGPT or Claude</h2>
               <div className="mg-row">
                 <label>Exam
                   <select value={prefs.exam} onChange={e => setPref({ exam: e.target.value })}>
@@ -160,22 +195,24 @@ export default function MyGaps({ onExit }) {
                 <input value={focus} onChange={e => setFocus(e.target.value)} maxLength={200} placeholder="e.g. I keep mixing up the anaemias" />
               </label>
               <div className="mg-actions">
-                <button type="button" className="mg-go" onClick={() => copy(true)} disabled={!picked.length}>
+                <button type="button" className="mg-go" onClick={() => copy('https://chatgpt.com/')} disabled={!picked.length || !text.trim()}>
                   Copy &amp; open ChatGPT ↗
                 </button>
-                <button type="button" className="mg-copy" disabled={!picked.length} onClick={() => {
+                <button type="button" className="mg-go" onClick={() => copy('https://claude.ai/new')} disabled={!picked.length || !text.trim()}>
+                  Copy &amp; open Claude ↗
+                </button>
+                <button type="button" className="mg-copy" disabled={!picked.length || !text.trim()} onClick={() => {
                   const link = document.createElement('a');
                   link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
                   link.download = 'medvale-' + (mode || 'ratings') + '.txt';
                   link.click();
                   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
                 }}>Download .txt</button>
-                <button type="button" className="mg-copy" onClick={() => copy(false)} disabled={!picked.length}>Copy only</button>
+                <button type="button" className="mg-copy" onClick={() => copy(false)} disabled={!picked.length || !text.trim()}>Copy only</button>
               </div>
-              {copied === 'open' && <p className="mg-ok">{fitsLink ? 'ChatGPT opened with your gaps typed in. It is also on your clipboard.' : 'Copied. In ChatGPT, paste it (Ctrl+V / Cmd+V) and press Enter: it was too long to type in for you.'}</p>}
-              {copied === 'copy' && <p className="mg-ok">Copied. Paste it into ChatGPT (or any AI tutor) and press Enter.</p>}
+              {copied === 'copy' && <p className="mg-ok">Copied. Paste it into your chat and press Enter.</p>}
               {copied === 'fail' && <p className="mg-warn">Your browser blocked the clipboard. Select the text below and copy it by hand.</p>}
-              <p className="mg-small">Nothing leaves Medvale until you press a button. Your username is not included: only the questions, your ratings and the answers.</p>
+              <p className="mg-small">Review your message before sharing. Paste it into the chat or attach the downloaded file. Nothing is sent automatically. Images are excluded.</p>
               <details className="mg-preview">
                 <summary>See and edit the message ({text.length.toLocaleString()} characters)</summary>
                 <textarea value={text} onChange={e => setEdited(e.target.value)} rows={16} spellCheck={false} />
@@ -185,7 +222,7 @@ export default function MyGaps({ onExit }) {
           </>
         )}
 
-        {signedIn && <GptConnect />}
+        {signedIn && !scope && <GptConnect />}
       </div>
     </div>
   );

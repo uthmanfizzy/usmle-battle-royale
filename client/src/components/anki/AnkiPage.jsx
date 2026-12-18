@@ -1,3 +1,4 @@
+import StudyExport from '../StudyExport';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { getToken } from '../../auth';
@@ -346,6 +347,7 @@ function DeckView({ deck, prefs, setPref, go, onSettings }) {
       <div className="ak-deck-layout">
         <section className="ak-panel ak-reveal" style={{ '--i': 1 }}>
           <h2>Start</h2>
+          <StudyExport modes="anki" deck={deck} />
           <div className="ak-piles">
             {piles.map(p => (
               <button

@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
@@ -133,6 +134,7 @@ function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, coun
         <div className="a2-hero-text">
           <p className="a2-kicker">Amboss Quest · Expedition</p>
           <h1 className="a2-title">200 Concepts{concise && <> · Concise</>}</h1>
+          <StudyExport modes="amboss_200" />
           <p className="a2-sub">{concise
             ? 'The same 200 concepts with the stems cut down to the clues that decide the answer. Same choices, same high-yield cards.'
             : 'The concepts that turn up on every Step 1 exam. Pick your route, answer each one, and collect the high-yield facts on the way.'}</p>

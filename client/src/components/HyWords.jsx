@@ -11,6 +11,7 @@ import './HyWords.css';
  * (needs hy-words-ratings-migration.sql). Bank: client/src/hyd/words.
  */
 export const HY_WORDS_CONFIG = {
+  step: 1,
   systems: HY_WORDS_SYSTEMS,
   itemsFor: hyWordsItems,
   defaultSystem: 'heme',
@@ -36,6 +37,7 @@ export const HY_WORDS_CONFIG = {
  */
 export const HY_WORDS_STEP2_CONFIG = {
   ...HY_WORDS_CONFIG,
+  step: 2,
   systems: HY_WORDS_STEP2_SYSTEMS,
   itemsFor: hyWordsStep2Items,
   defaultSystem: 'neuro',

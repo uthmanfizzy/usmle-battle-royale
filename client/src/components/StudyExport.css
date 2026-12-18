@@ -1,0 +1,21 @@
+.study-export {
+  display: grid; justify-items: center; gap: 6px; grid-column: 1 / -1;
+  margin: 16px auto; max-width: 460px; text-align: center; flex-shrink: 0;
+}
+.study-export > button {
+  background: #133e43; border: 1px solid #3f928d; border-radius: 12px;
+  padding: 10px 16px; color: #edfffa; cursor: pointer; font: 700 14px/1.4 system-ui;
+  letter-spacing: normal; text-transform: none; white-space: normal;
+}
+.study-export > button:is(:hover,:focus-visible) { background: #115e59; }
+.study-export > small { color: inherit; opacity: .85; font: 500 13px/1.45 system-ui; letter-spacing: normal; text-transform: none; }
+.study-export-dialog {
+  width: min(820px, 96vw); max-width: 96vw; max-height: 92dvh; margin: auto;
+  padding: 0; background: #0b0f1e; color: white; border: 1px solid #435270;
+  border-radius: 20px; overscroll-behavior: contain; color-scheme: dark;
+}
+.study-export-dialog::backdrop { background: #070a18bf; }
+.study-export-dialog .mg { min-height: 0; padding-bottom: 24px; }
+.study-export-dialog .mg-top { position: sticky; top: 6px; z-index: 2; width: fit-content; }
+.study-export-dialog .mg-back { background: #182038; }
+body:has(.study-export-dialog[open]) { overflow: hidden; }

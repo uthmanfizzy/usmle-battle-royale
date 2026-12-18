@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { getToken, fetchMe, getCachedUser } from '../auth';
 import * as audio from '../audio';
@@ -432,6 +433,7 @@ function PilePicker({ bucket, onChoose, onBack, theme, onPickTheme, musicOn, onT
           <ThemePicker theme={theme} onPick={onPickTheme} />
         </div>
       </div>
+      <StudyExport modes="hy_flashcards" items={cards.filter(c=>c.rating).map(c=>({mode:'hy_flashcards',id:c.id,rating:c.rating,q:c.front,a:c.back,system:bucket.subject.name,topic:bucket.topicName}))} />
 
       <div className="hyf-col">
         <p className="hyf-intro">

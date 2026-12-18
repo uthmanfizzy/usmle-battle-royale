@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
@@ -505,6 +506,7 @@ function Opener({ catalog, error, mode, setMode, systems, setSystems, count, set
         <p className="fai-kicker">STEP 2 CK · CLINICAL JOURNEYS</p>
         <div className="fai-kicker-rule" />
         <h1 className="fai-title">FA Qbank</h1>
+        <StudyExport modes="fa_journey" />
         <blockquote className="fai-quote">
           “Know the fact. Understand the finding. Change the circumstances. Apply it cold.”
           <cite>—every question, as a journey</cite>

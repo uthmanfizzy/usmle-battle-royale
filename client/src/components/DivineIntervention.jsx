@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { sfx } from '../minigameSfx';
 import SfxToggle from './SfxToggle';
@@ -339,6 +340,7 @@ export default function DivineIntervention({ onExit }) {
               <h1>Divine Intervention</h1>
               <p>Step 2 CK questions and a colour-coded handbook, written from the Divine Intervention podcast notes.
                 Pick a specialty or a high-yield topic.</p>
+              <StudyExport modes={MODE} />
               <div className="di-hero-row">
                 <span className="di-pill">{grand} questions</span>
                 <button type="button" className="di-btn" onClick={openMix}>
@@ -384,6 +386,7 @@ export default function DivineIntervention({ onExit }) {
                 <span className="di-tile-num">{folder.num}</span>
                 <h1>{folder.name}</h1>
                 <p>{folder.blurb}</p>
+                <StudyExport modes={MODE} />
               </div>
             </div>
             <div className="di-tabs" role="tablist">
@@ -417,6 +420,7 @@ export default function DivineIntervention({ onExit }) {
               <div>
                 <h1>Build your own mix</h1>
                 <p>Pick any systems and topics to mix together, narrow a folder to its subsections, then choose how many questions and which ratings.</p>
+                <StudyExport modes={MODE} />
               </div>
             </div>
             <div className="di-after-row">

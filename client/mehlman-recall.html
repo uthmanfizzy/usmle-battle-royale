@@ -1462,6 +1462,8 @@ function custom(){
  <div class="row between group"><div><div class="eyebrow">SESSION SETUP</div><h1>${subject.name}</h1></div>
  ${resume?`<button class="outline" onclick="go(0)">Resume · ${at+1} / ${ids.length}</button>`:''}</div>
  <section class="panel setup">
+ <button class="outline" id="exportRecall">Export to ChatGPT or Claude ↗</button>
+ <p>Choose rated questions and ask about confusing answers or practise your knowledge gaps.</p>
  <div class="setupFields">
  <label>Rating${ratingFilter('custom')}</label>
  <label>Session size<select aria-label="Session size" id="size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===20?'selected':''}>${n?n+' questions':'All questions'}</option>`).join('')}</select></label>
@@ -1470,6 +1472,10 @@ function custom(){
  <div class="topicList">${topics.map((t,i)=>check('t'+i,t+' <small id="available'+i+'"></small>',true)).join('')}</div>
  <div class="row group">${check('customexclude','Skip questions completed today',true)}${check('mix','Shuffle questions',true)}</div>
  <button class="primary" id="launch" onclick="launch()"></button></section>`
+ $('#exportRecall').onclick=()=>document.dispatchEvent(new CustomEvent('recall-export',{detail:
+   all.filter(i=>rate(i)).map(i=>({mode:'mehlman_recall',id:i,rating:ratingKeys[rate(i)],
+     q:cards[i].q,a:cards[i].a,system:subject.name,topic:topics[cards[i].t]}))
+ }))
  $('.setup').oninput=update
  syncMusic()
  update()

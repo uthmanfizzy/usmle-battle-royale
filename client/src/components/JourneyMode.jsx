@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { Fragment, useState, useEffect, useRef, useCallback } from 'react';
 import { getToken } from '../auth';
 import { useStudyActivity } from '../studyPresence';
@@ -1068,6 +1069,7 @@ export default function JourneyMode({
         <div className="jm-banner">
           <span className="jm-banner-flourish">⚕ ─────── ⚕</span>
           <h1 className="jm-title" {...ek('subjects.title')}>{t('subjects.title', 'First Aid Journey')}</h1>
+          <StudyExport modes="journey,journey_boss" />
           <p className="jm-tagline" {...ek('subjects.tagline')}>{t('subjects.tagline', 'Choose a realm of medicine and chart your course')}</p>
         </div>
         <div className="jm-atlas">

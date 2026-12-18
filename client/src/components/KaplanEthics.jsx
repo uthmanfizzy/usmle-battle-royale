@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CASES, CASES_BY_DOCKET, DOCKETS, docketOf } from '../kaplanEthics/kaplanEthicsData';
@@ -81,6 +82,7 @@ function Hub({ prog, onMode, ratings, signedIn, problem, onStudy }) {
         <div className="ke-hero-text">
           <p className="ke-kicker">Kaplan · 100 HY Ethics</p>
           <h1 className="ke-title">The Ethics Tribunal</h1>
+          <StudyExport modes="kaplan_ethics" />
           <p className="ke-sub">
             {CASES.length} case files, twelve dockets. Read each file, choose your motion, then say how sure you are.
             The verdict gives you the rule and explains why every other motion fails.

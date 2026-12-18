@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { sfx } from '../minigameSfx';
@@ -36,7 +37,7 @@ const SOURCES = [
 ];
 
 // ── Setup ───────────────────────────────────────────────────────────────────
-function Setup({ bank, topics, last, ratings, signedIn, ratingProblem, onStart, title }) {
+function Setup({ ratingMode, bank, topics, last, ratings, signedIn, ratingProblem, onStart, title }) {
   const [picked, setPicked] = useState(() => topics.map(t => t.id));
   const [source, setSource] = useState('all');
   const [rates, setRates] = useState(['knowledge_gap', 'careless_miss', 'lucky_guess']);
@@ -56,6 +57,7 @@ function Setup({ bank, topics, last, ratings, signedIn, ratingProblem, onStart, 
       <header className="eq-hero">
         <p className="eq-kicker">{title} · Qbank</p>
         <h2>Learn it by working it</h2>
+        <StudyExport modes={ratingMode} />
         <p className="eq-sub">Exam-style vignettes. Stuck? Ask for a nudge before you answer. After you submit, every option tells you why it is right or wrong.</p>
         <div className="eq-meter" aria-label={`${done} of ${bank.length} answered`}>
           <div><span style={{ width: `${(done / bank.length) * 100}%` }} /></div>
@@ -321,7 +323,7 @@ export default function EthicsQbank({ bank, topics, ratingMode, storeKey, title,
   const topicOf = (id) => topics.find(t => t.id === id);
   return (
     <div className="eq">
-      {phase === 'setup' && <Setup bank={bank} topics={topics} last={last} ratings={ratings} signedIn={run.signedIn} ratingProblem={mine.problem} onStart={start} title={title} />}
+      {phase === 'setup' && <Setup ratingMode={ratingMode} bank={bank} topics={topics} last={last} ratings={ratings} signedIn={run.signedIn} ratingProblem={mine.problem} onStart={start} title={title} />}
       {phase === 'run' && list[idx] && (
         <Question ratingMode={ratingMode} key={list[idx].id + idx} q={list[idx]} idx={idx} total={list.length} topic={topicOf(list[idx].topic)} results={results}
           rating={ratings[list[idx].id]} onRate={run.rate} signedIn={run.signedIn} ratingProblem={run.problem} onDone={done} />

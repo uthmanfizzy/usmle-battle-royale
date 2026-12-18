@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
@@ -340,6 +341,7 @@ function Opener({ catalog, error, systems, setSystems, systemId, setSystemId, to
         <TrackPicker track={T.id} setTrack={setTrack} />
         <span className="ic-eyebrow">STEP 2 CK · {T.label.toUpperCase()}</span>
         <h1 className="ic-title">{title}</h1>
+        <StudyExport modes={T.mode} />
         {challenge ? (
           <p className="ic-lede">
             NBME-style Step 2 CK vignettes, as long as the case needs, with the histories, labs, imaging and

@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { PAUSE_EVENT } from '../questionShare';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -68,6 +69,7 @@ function Opener({ catalog, error, chapter, setChapter, count, setCount, onStart,
         <p className="fai-kicker">HIGH-YIELD FIGURES</p>
         <div className="fai-kicker-rule" />
         <h1 className="fai-title">{picked ? picked.name : 'First Aid Images'}</h1>
+        <StudyExport modes="fa_images" />
         <blockquote className="fai-quote">
           “The picture is the question.”
           <cite>—every Step 1 examiner, more or less</cite>

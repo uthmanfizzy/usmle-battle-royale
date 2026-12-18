@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { HY_IMAGES, HY_IMAGE_SOURCES } from '../data/nbme/hyImages';
@@ -70,6 +71,7 @@ function Setup({ onStart, onBack, mine, seen, top }) {
         <span className="nb-hero-badge" aria-hidden="true">🖼️</span>
         <span className="nb-eyebrow">Step 2 CK · Image recall</span>
         <h1>HY NBME <span className="nb-grad">Images</span></h1>
+        <StudyExport modes="nbme_images" />
         <p>{HY_IMAGES.length} high-yield pictures from the NBME forms, the CMS forms and the Free 120. Read the stem, name your answer, reveal it, then rate how well you knew it.</p>
       </header>
 

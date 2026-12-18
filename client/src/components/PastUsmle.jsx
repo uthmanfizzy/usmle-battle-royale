@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { optionDisplay } from '../hyd/pastStep1/optionDisplay';
 import PastStem from './PastStem';
 import QuestionNotes from './QuestionNotes';
@@ -277,6 +278,7 @@ export default function PastUsmle({ onExit }) {
       <div className="ps1-paper">
         <span className="ps1-kick">{stepInfo?.name} · {yearName(paper.year)} · {paperName(paper)}</span>
         <h2>{paper.title}</h2>
+        <StudyExport modes={MODE} step={step} />
         <p className="ps1-dim">{paper.source}. {paper.questions.length} {paper.pdf
           ? 'practice questions with explanations, one adapted from each page. The original notes include unverified answers.'
           : 'questions rebuilt from the recall notes, each with the answer checked and a short explanation.'}</p>
@@ -311,6 +313,7 @@ export default function PastUsmle({ onExit }) {
           <h1>Real exams, <em>remembered</em>.</h1>
           <p>Questions rebuilt from recalls of past USMLE sittings. Study the Step 1 Qbank or choose a paper by date.</p>
         </header>
+        <StudyExport modes={MODE} step={step} />
         <h3 className="ps1-step">1 · Choose the exam</h3>
         <div className="ps1-exams">
           {STEPS.map(s => {
@@ -330,6 +333,7 @@ export default function PastUsmle({ onExit }) {
   } else {
     body = (
       <>
+      <StudyExport modes={MODE} step={step} />
         {step === 1 ? (
           <StepOneStudy bank={bank} results={results} mine={mine} ratings={saved}
             system={system} setSystem={setSystem} filter={filter} setFilter={setFilter}

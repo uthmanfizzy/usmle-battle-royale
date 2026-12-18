@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useEffect, useRef, useState } from 'react';
 import { SERVER_URL } from '../serverUrl';
@@ -90,6 +91,7 @@ function Opener({ catalog, error, chapter, setChapter, sections, setSections, co
         <p className="fai-kicker">{step === 2 ? 'STEP 2 CK · HIGH-YIELD QUESTIONS' : 'HIGH-YIELD QUESTIONS'}</p>
         <div className="fai-kicker-rule" />
         <h1 className="fai-title">{picked ? picked.name : 'FA HY Qs'}</h1>
+        <StudyExport modes="fa_hy_qs" />
         <blockquote className="fai-quote">
           “Know the fact. Then know what it means for the patient.”
           <cite>—the step after the Qbank</cite>
