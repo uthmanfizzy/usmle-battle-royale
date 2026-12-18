@@ -29,6 +29,7 @@ const subjects = [
   await folder('psych', ['ppMind.js', 'ppBody.js'], 'pp_'),
   await folder('renal', ['pnPhysiology.js', 'pnGlomerular.js', 'pnMasses.js'], 'pn_'),
   await folder('cardio', ['pcDevFlow.js', 'pcRhythmVessel.js', 'pcHeart.js'], 'pc_'),
+  await folder('micro', ['pmBacteria.js', 'pmToxinGenes.js', 'pmVirusParasite.js'], 'pm_'),
 ];
 for (const { prefix, cases, chapters: chList } of subjects) {
 const ids = new Set(cases.map(c => c.id));
