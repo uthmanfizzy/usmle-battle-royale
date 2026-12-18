@@ -8,7 +8,8 @@ function MovedTo({ to }) {
   const { search, hash } = useLocation();
   return <Navigate replace to={`${to}${search}${hash}`} />;
 }
-import { savedSeat, recoverChunk } from './app/sprintRecovery';
+import { installChunkRecovery } from './app/chunkRecovery.mjs';
+import { savedSeat } from './app/sprintRecovery';
 import { parseLaunch } from './app/launch';
 import { getGuestName, getToken, subscribeToken } from './auth';
 import { ThemeProvider } from './theme';
@@ -332,17 +333,42 @@ function PageRoutes() {
   );
 }
 
-function SignedInTools() {
+function SignedInTools({ onError }) {
   const token = React.useSyncExternalStore(subscribeToken, getToken);
   if (!token) return null;
   return (
-    <RouteErrorBoundary name="AccountTools">
+    <RouteErrorBoundary name="AccountTools" optional onError={onError}>
       <Suspense fallback={null}><AccountTools /></Suspense>
     </RouteErrorBoundary>
   );
 }
 
-window.addEventListener('vite:preloadError', recoverChunk);
+function SharedTools() {
+  const [unavailable, setUnavailable] = React.useState(false);
+  const report = () => setUnavailable(true);
+  return (
+    <>
+      <SignedInTools onError={report} />
+      <RouteErrorBoundary name="Tasks" optional onError={report}>
+        <Suspense fallback={null}><EverydayTasks /></Suspense>
+      </RouteErrorBoundary>
+      {unavailable && (
+        <aside role="status" style={{
+          position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)',
+          zIndex: 9999, maxWidth: '94vw', width: 'max-content', display: 'flex',
+          gap: 12, alignItems: 'center', padding: '10px 14px', borderRadius: 12,
+          background: '#162134', color: 'white', font: '14px/1.4 system-ui',
+        }}>
+          Some study tools couldn’t load.
+          <button type="button" onClick={() => window.location.reload()}>Reload</button>
+          <button type="button" aria-label="Dismiss notice" onClick={() => setUnavailable(false)}>×</button>
+        </aside>
+      )}
+    </>
+  );
+}
+
+installChunkRecovery(window, savedSeat);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -353,10 +379,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <BrowserRouter>
             <DevModeBanner />
             <PresenceHeartbeat />
-            <SignedInTools />
-            <RouteErrorBoundary name="Tasks">
-              <Suspense fallback={null}><EverydayTasks /></Suspense>
-            </RouteErrorBoundary>
+            <SharedTools />
             {/* The night-time dimmer and blue-light filter. One layer over
                 everything, so it covers modals and the exam skin's own fixed
                 bars too; renders nothing at all while both are off. */}
