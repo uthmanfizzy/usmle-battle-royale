@@ -31,6 +31,7 @@ import { cardio } from './diseases/cardio.js';
 import { biochem } from './diseases/biochem.js';
 import { micro } from './diseases/micro.js';
 import { PATHO_BIOCHEM, BP_CHAPTERS } from './patho/biochem.js';
+import { PATHO_MICRO, PM_CHAPTERS } from './patho/micro.js';
 import { PHARM_BIOCHEM, RB_CHAPTERS } from './pharm/biochem.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
@@ -131,6 +132,7 @@ export const HY_RAPID_BANKS = {
     { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PATHO_CARDIO, chapters: PC_CHAPTERS },
     soon('general', 'General Pathology', '🔬'),
     { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PATHO_BIOCHEM, chapters: BP_CHAPTERS },
+    { id: 'micro', name: 'Microbiology', icon: '🦠', items: PATHO_MICRO, chapters: PM_CHAPTERS },
     soon('endo', 'Endocrinology', '🦋'),
   ],
   pharm: [
