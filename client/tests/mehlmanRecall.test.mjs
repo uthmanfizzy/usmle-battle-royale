@@ -8,16 +8,19 @@ const parse = runInNewContext('(' + html.slice(html.indexOf('function parseBank'
 const banks = Array.from(html.matchAll(/<script type="text\/plain" data-recall="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g),
   ([, id, raw]) => ({ id, ...parse(raw) }));
 
-test('Heme/Onc covers the teaching pages with paragraph explanations', () => {
-  const { cards } = banks.find(b => b.id === 'hemeonc');
-  assert.deepEqual(new Set(cards.map(c => Number(c.page))), new Set(Array.from({length: 41}, (_, i) => i+2)));
-  assert.equal(new Set(cards.map(c => c.q)).size, cards.length);
-  assert.ok(cards.every(c => c.why.split(/\s+/).length >= 30));
-});
+for (const [id, lastPage] of [['hemeonc', 42], ['gastrointestinal', 32]]) {
+  test(id + ' covers the teaching pages with paragraph explanations', () => {
+    const { cards } = banks.find(b => b.id === id);
+    const pages = Array.from({length: lastPage - 1}, (_, i) => i + 2);
+    assert.deepEqual(new Set(cards.map(c => Number(c.page))), new Set(pages));
+    assert.equal(new Set(cards.map(c => c.q)).size, cards.length);
+    assert.ok(cards.every(c => c.why.split(/\s+/).length >= 30));
+  });
+}
 
 test('Mehlman Recall offers only the current built-in subjects', () => {
   assert.deepEqual(Array.from(banks, b => [b.id, b.cards.length]), [
-    ['biochemistry', 190], ['hemeonc', 150], ['endocrine', 10],
+    ['biochemistry', 190], ['hemeonc', 150], ['gastrointestinal', 180], ['endocrine', 10],
   ]);
 });
 
