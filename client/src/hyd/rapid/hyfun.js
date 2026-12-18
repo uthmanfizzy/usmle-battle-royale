@@ -30,6 +30,7 @@ import { gastro } from './diseases/gastro.js';
 import { cardio } from './diseases/cardio.js';
 import { biochem } from './diseases/biochem.js';
 import { PATHO_BIOCHEM, BP_CHAPTERS } from './patho/biochem.js';
+import { PHARM_BIOCHEM, RB_CHAPTERS } from './pharm/biochem.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
 import NEURO_3 from './diseases/neuro3.js';
@@ -135,6 +136,7 @@ export const HY_RAPID_BANKS = {
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PHARM_HEME_1, ...PHARM_HEME_2], chapters: XH_CHAPTERS },
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PHARM_NEURO_1, ...PHARM_NEURO_2], chapters: XN_CHAPTERS },
     { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PHARM_CARDIO, chapters: RC_CHAPTERS },
+    { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PHARM_BIOCHEM, chapters: RB_CHAPTERS },
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };

@@ -43,7 +43,7 @@ const TILES = [
   },
   {
     id: 'pharm', href: '/hy-pharmacology', rapid: '/hy-pharmacology-rapid', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
-    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry and Cardiology are open.',
+    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology and Biochemistry are open.',
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',

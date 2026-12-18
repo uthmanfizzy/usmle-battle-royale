@@ -16,7 +16,7 @@ const MODS = {
   'resp/respCases': 'RESP_CASES', 'endo/endoCases': 'ENDO_CASES', 'gi/giCases': 'GI_CASES',
   'psych/psychCases': 'PSYCH_CASES', 'cardio/cardioCases': 'CARDIO_CASES', 'patho/pathoCases': 'PATHO_CASES', 'patho/biochem': 'BP_CASES',
   'patho/endo': 'PE_CASES', 'patho/repro': 'PR_CASES', 'patho/heme': 'PH_CASES', 'patho/immuno': 'PI_CASES',
-  'patho/psych': 'PP_CASES', 'patho/renal': 'PN_CASES', 'patho/cardio': 'PC_CASES', 'pharm/psych': 'RP_CASES', 'pharm/cardio': 'RC_CASES',
+  'patho/psych': 'PP_CASES', 'patho/renal': 'PN_CASES', 'patho/cardio': 'PC_CASES', 'pharm/psych': 'RP_CASES', 'pharm/cardio': 'RC_CASES', 'pharm/biochem': 'RB_CASES',
 };
 const hyd = path.resolve('client/src/hyd');
 const out = path.join(os.tmpdir(), `hyf-options-${process.pid}.mjs`);
