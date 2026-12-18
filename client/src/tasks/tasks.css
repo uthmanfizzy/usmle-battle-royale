@@ -176,3 +176,22 @@ dialog.mvt-send .mvt-close { float: right; width: auto; padding: 5px 10px; margi
 .mvt-move { flex: 1 0 100%; }
 .mvt-move button { flex: 1 0 auto; }
 .mvt-move button:first-child { color: var(--mint); }
+
+.mvt-views {
+  display: grid; grid-template-columns: auto 1fr 1fr; gap: 3px;
+  padding: 4px; margin-bottom: 8px; border-radius: 12px; background: #080f1d;
+}
+.mv-tasks .mvt-views button { background: transparent; padding: 8px 5px; }
+.mv-tasks .mvt-views button:hover { background: #ffffff12; }
+.mv-tasks .mvt-views button[aria-pressed=true] { color: var(--mint); background: #203e40; }
+.mvt-panel .mvt-section > summary { font-weight: 700; overflow-wrap: anywhere; }
+.mvt-section > summary span { color: #b4c3d8; font-variant-numeric: tabular-nums; }
+.mvt-panel .mvt-section .mvt-row > label { color: inherit; text-decoration: none; }
+.mv-tasks select.mvt-priority {
+  max-width: 104px; padding: 6px 3px; font-size: 12px; color: #bfcee2;
+  border: 1px solid #ffffff17; min-height: 34px;
+}
+.mvt-priority option { background: #101929; color: #f3f6ff; }
+.mv-tasks select.mvt-priority[data-level="High"] { color: #ffafb2; background: #482733; }
+.mv-tasks select.mvt-priority[data-level="Medium"] { color: #ffda91; background: #44361f; }
+.mv-tasks select.mvt-priority[data-level="Low"] { color: var(--mint); background: #173838; }
