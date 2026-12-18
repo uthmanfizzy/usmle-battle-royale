@@ -5,7 +5,7 @@ import { useFriendDirectory } from '../useFriendDirectory';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
-import { useOverlayPrefs, setOverlayPref } from '../overlayPrefs';
+import { useOverlayPrefs, setOverlayPref, OPEN_TASKS } from '../overlayPrefs';
 import { FriendsPanel } from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import MessageToasts from './MessageToasts';
@@ -18,7 +18,7 @@ import './QuickMenu.css';
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
  *   Flashcards     – toggles the draggable Flashcards circle
- *   Tasks          – toggles the draggable Tasks button
+ *   Tasks          – opens the task list, even when its floating button is hidden
  * Chats open inside the panel.
  */
 
@@ -183,8 +183,7 @@ export default function QuickMenu() {
     { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
     { id: 'cards', icon: '🃏', label: 'Flashcards', pressed: prefs.cardCircle,
       run: () => { setOverlayPref('cardCircle', !prefs.cardCircle); setOpen(false); } },
-    { id: 'tasks', icon: prefs.tasks ? '✅' : '◻️', label: 'Tasks', pressed: prefs.tasks,
-      run: () => setOverlayPref('tasks', !prefs.tasks) },
+    { id: 'tasks', icon: '✅', label: 'Tasks', run: () => launch(OPEN_TASKS) },
   ];
 
   return (

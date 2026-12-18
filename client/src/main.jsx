@@ -28,10 +28,12 @@ import './styles/forestTheme.css';
 
 const App               = lazy(() => import('./App'));
 const LandingPage       = lazy(() => import('./components/LandingPage'));
-const SendTask = lazy(() => import('./tasks/SendTask'));
+// These tools mount on every study page. Load them with the app shell so
+// an older tab never needs a retired widget URL when a student signs in.
+import SendTask from './tasks/SendTask';
+import EverydayTasks from './tasks/EverydayTasks';
+import AccountTools from './components/AccountTools';
 const taskLink = window.location.hash.match(/^#send-task=(.*)$/);
-const EverydayTasks     = lazy(() => import('./tasks/EverydayTasks'));
-const AccountTools      = lazy(() => import('./components/AccountTools'));
 const AdminApp          = lazy(() => import('./components/AdminApp'));
 const AuthCallback      = lazy(() => import('./components/AuthCallback'));
 const DashboardPage     = lazy(() => import('./components/DashboardPage'));
@@ -338,30 +340,40 @@ function SignedInTools({ onError }) {
   if (!token) return null;
   return (
     <RouteErrorBoundary name="AccountTools" optional onError={onError}>
-      <Suspense fallback={null}><AccountTools /></Suspense>
+      <AccountTools />
     </RouteErrorBoundary>
   );
 }
 
 function SharedTools() {
-  const [unavailable, setUnavailable] = React.useState(false);
-  const report = () => setUnavailable(true);
+  const [failed, setFailed] = React.useState([]);
+  const [attempts, setAttempts] = React.useState({ account: 0, tasks: 0 });
+  function report(tool) {
+    setFailed(prev => prev.includes(tool) ? prev : [...prev, tool]);
+  }
+  function retry() {
+    setAttempts(prev => ({
+      account: prev.account + Number(failed.includes('account')),
+      tasks: prev.tasks + Number(failed.includes('tasks')),
+    }));
+    setFailed([]);
+  }
   return (
     <>
-      <SignedInTools onError={report} />
-      <RouteErrorBoundary name="Tasks" optional onError={report}>
-        <Suspense fallback={null}><EverydayTasks /></Suspense>
+      <SignedInTools key={'account-' + attempts.account} onError={() => report('account')} />
+      <RouteErrorBoundary key={'tasks-' + attempts.tasks} name="Tasks" optional onError={() => report('tasks')}>
+        <EverydayTasks />
       </RouteErrorBoundary>
-      {unavailable && (
+      {failed.length > 0 && (
         <aside role="status" style={{
           position: 'fixed', top: 12, left: '50%', transform: 'translateX(-50%)',
           zIndex: 9999, maxWidth: '94vw', width: 'max-content', display: 'flex',
           gap: 12, alignItems: 'center', padding: '10px 14px', borderRadius: 12,
           background: '#162134', color: 'white', font: '14px/1.4 system-ui',
         }}>
-          Some study tools couldn’t load.
-          <button type="button" onClick={() => window.location.reload()}>Reload</button>
-          <button type="button" aria-label="Dismiss notice" onClick={() => setUnavailable(false)}>×</button>
+          {failed.length === 2 ? 'Tasks and account tools' : failed[0] === 'tasks' ? 'Tasks' : 'Account tools'} couldn’t load.
+          <button type="button" onClick={retry}>Retry</button>
+          <button type="button" aria-label="Dismiss notice" onClick={() => setFailed([])}>×</button>
         </aside>
       )}
     </>

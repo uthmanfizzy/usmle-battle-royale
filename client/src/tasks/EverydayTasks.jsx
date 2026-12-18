@@ -7,7 +7,7 @@ import TaskLists, { Deadline } from './Received';
 import { intervalLabel } from './Reminder';
 import TaskRow from './TaskRow';
 import SendTask from './SendTask';
-import { useOverlayPrefs, OPEN_TASKS } from '../overlayPrefs';
+import { useOverlayPrefs, setOverlayPref, OPEN_TASKS } from '../overlayPrefs';
 import './tasks.css';
 
 export default function EverydayTasks() {
@@ -39,9 +39,6 @@ function TaskList({ storageKey, visitor, owner }) {
   const input = useRef(null);
   const trigger = useRef(null);
   const prefs = useOverlayPrefs();
-  useEffect(() => {
-    if (account && !prefs.tasks) setOpen(false);
-  }, [account, prefs.tasks]);
   // The Tasks button can be dragged anywhere; its spot is kept in this browser.
   const [pos, setPos] = useState(loadPos);
   const drag = useRef(null);
@@ -222,6 +219,10 @@ function TaskList({ storageKey, visitor, owner }) {
               </li>)}</ul>
             </details>}
           </TaskLists>
+          {account && <label>
+            <input type="checkbox" checked={prefs.tasks} onChange={e => setOverlayPref('tasks', e.target.checked)} />
+            Show floating Tasks button
+          </label>}
           <details className="mvt-settings">
             <summary>Reminder settings</summary>
             <label className="mvt-timing">Personal default
