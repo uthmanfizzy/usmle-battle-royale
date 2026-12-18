@@ -33,6 +33,7 @@ import { micro } from './diseases/micro.js';
 import { PATHO_BIOCHEM, BP_CHAPTERS } from './patho/biochem.js';
 import { PATHO_MICRO, PM_CHAPTERS } from './patho/micro.js';
 import { PHARM_BIOCHEM, RB_CHAPTERS } from './pharm/biochem.js';
+import { PHARM_MICRO, RM_CHAPTERS } from './pharm/micro.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
 import NEURO_3 from './diseases/neuro3.js';
@@ -140,6 +141,7 @@ export const HY_RAPID_BANKS = {
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PHARM_NEURO_1, ...PHARM_NEURO_2], chapters: XN_CHAPTERS },
     { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PHARM_CARDIO, chapters: RC_CHAPTERS },
     { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PHARM_BIOCHEM, chapters: RB_CHAPTERS },
+    { id: 'micro', name: 'Microbiology', icon: '🦠', items: PHARM_MICRO, chapters: RM_CHAPTERS },
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };
