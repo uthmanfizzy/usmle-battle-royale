@@ -161,6 +161,7 @@ export function FARatingBar({ questionId, current, onRate, onNext, problem, sign
       ))}
       {current && <span className="fai-rate-was">Your rating: {FA_RATINGS.find(r => r.key === current)?.label}</span>}
       {problem === 'missing_table' && <span className="fai-rate-warn">Ratings are not saving yet — the fa_question_ratings table needs creating in the database.</span>}
+      {problem === 'missing_mode' && <span className="fai-rate-warn">Ratings are not saving yet — the database does not allow this qbank's ratings. Run its ratings migration (eg divine-intervention-ratings-migration.sql) in the Supabase SQL editor.</span>}
       {problem === 'failed' && <span className="fai-rate-warn">That rating did not save — check your connection.</span>}
     </div>
   );
