@@ -497,7 +497,7 @@ export default function DivineIntervention({ onExit }) {
                   <button type="button" className="di-btn" onClick={next}>{idx + 1 >= qs.length ? 'See results' : 'Next →'}</button>
                 </div>
                 <FARatingBar questionId={q.id} current={runRatings.ratings[q.id]} onRate={runRatings.rate}
-                  onNext={next} problem={runRatings.problem === 'missing_mode' ? 'missing_table' : runRatings.problem} signedIn={runRatings.signedIn} />
+                  onNext={next} problem={runRatings.problem} signedIn={runRatings.signedIn} />
                 {showCard && <DivineCard card={q.card} />}
               </div>
             )}
