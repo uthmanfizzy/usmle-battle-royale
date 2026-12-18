@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { taskSender } from './alerts.mjs';
-import { pendingRows, movePriority } from './store.mjs';
+import { pendingRows } from './store.mjs';
+import { levels, views, taskSections, moveWithinSection } from './sections.mjs';
 import TaskRow from './TaskRow';
 
 export function Deadline({ task }) {
@@ -12,7 +13,7 @@ export function Deadline({ task }) {
   </small>;
 }
 
-export default function TaskLists({ inbox, account, list, personalRow, onOrder, children }) {
+export default function TaskLists({ inbox, account, list, personalRow, onOrder, onOrganize, children }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [showLink, setShowLink] = useState(false);
@@ -29,9 +30,9 @@ export default function TaskLists({ inbox, account, list, personalRow, onOrder, 
     setShowLink(true);
   });
   const change = (task, data) => run(() => inbox.update('/' + task.id, data));
-  function receivedRow(task, move) {
+  function receivedRow(task, move, priority) {
     const { name, text } = taskSender(task);
-    return <TaskRow key={'received:' + task.id} move={move} task={task} text={text} disabled={busy}
+    return <TaskRow key={'received:' + task.id} move={move} priority={priority} task={task} text={text} disabled={busy}
       maxLength={160 - (task.body.length - text.length)}
       onToggle={() => change(task, { done: !task.done })}
       onEdit={title => change(task, { text: title })}
@@ -42,21 +43,43 @@ export default function TaskLists({ inbox, account, list, personalRow, onOrder, 
   }
   const completed = inbox.items.filter(t => t.done);
   const rows = pendingRows(list.items, inbox.items, list.order);
+  const mode = views.some(([id]) => id === list.groupBy) ? list.groupBy : 'all';
+  const sections = taskSections(rows, mode, list.priorities);
+  function setPriority(key, level) {
+    const priorities = { ...list.priorities };
+    if (level === 'No priority') delete priorities[key];
+    else priorities[key] = level;
+    onOrganize({ priorities });
+  }
+  function renderRows(section) {
+    return <ul>{section.map(({ task, source, key, level }, index) => {
+      const move = section.length > 1 && {
+        index, last: section.length - 1,
+        to: target => onOrder(moveWithinSection(rows, section, index, target, list.order)),
+      };
+      const priority = { level, levels, set: value => setPriority(key, value) };
+      return source === 'received' ? receivedRow(task, move, priority) : personalRow(task, move, priority);
+    })}</ul>;
+  }
   return <>
     <div className="mvt-items">
       {inbox.error && <p role="alert">{inbox.error}</p>}
       {message && <p role="status">{message}</p>}
+      <div className="mvt-views" role="group" aria-label="Group outstanding tasks">
+        {views.map(([id, label]) => <button key={id} type="button" aria-pressed={mode === id}
+          onClick={() => onOrganize({ groupBy: id })}>{label}</button>)}
+      </div>
       {list.order && <div className="mvt-order">
-        <small>Priority order</small>
+        <small>Manual order</small>
         <button type="button" onClick={() => onOrder(undefined)}>Reset order</button>
       </div>}
-      {rows.length ? <ul>{rows.map(({ task, source }, index) => {
-        const move = rows.length > 1 && {
-          index, last: rows.length - 1,
-          to: target => onOrder(movePriority(rows, index, target, list.order)),
-        };
-        return source === 'received' ? receivedRow(task, move) : personalRow(task, move);
-      })}</ul> : <p>No outstanding tasks</p>}
+      {!sections.length && <p>No outstanding tasks</p>}
+      {sections.map(group => group.title ? (
+        <details className="mvt-section" key={mode + ':' + group.id} open>
+          <summary>{group.title} <span>({group.rows.length})</span></summary>
+          {renderRows(group.rows)}
+        </details>
+      ) : <div key={group.id}>{renderRows(group.rows)}</div>)}
       {children}
       {!!completed.length && <details><summary>Completed requests ({completed.length})</summary><ul>{completed.map(task => receivedRow(task))}</ul></details>}
     </div>
