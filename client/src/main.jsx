@@ -101,6 +101,7 @@ const HyBlitz           = lazy(() => import('./components/HyBlitz'));
 const MinigameHaven     = lazy(() => import('./components/haven/MinigameHaven'));
 const Nbme              = lazy(() => import('./components/Nbme'));
 const FATrivia          = lazy(() => import('./components/FATrivia'));
+const MehlmanRecall     = lazy(() => import('./components/MehlmanRecall'));
 const MehlmanHub        = lazy(() => import('./components/MehlmanHub'));
 const HYArrows          = lazy(() => import('./components/HYArrows'));
 const UsernameSetupPage = lazy(() => import('./components/UsernameSetupPage'));
@@ -241,6 +242,7 @@ function PageRoutes() {
       <Route path="/medrx" element={<RouteErrorBoundary name="MedRx"><MedworldAdventure mode={questionBankMode('medrx')} /></RouteErrorBoundary>} />
       <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><MedworldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
       {/* Mehlman: Recall, classic Rapid Fire and HY Arrows. */}
+      <Route path="/mehlman/recall" element={<RouteErrorBoundary name="MehlmanRecall"><MehlmanRecall /></RouteErrorBoundary>} />
       <Route path="/mehlman" element={<RouteErrorBoundary name="MehlmanHub"><MehlmanHub /></RouteErrorBoundary>} />
       <Route path="/anki" element={<RouteErrorBoundary name="Anki"><AnkiPage /></RouteErrorBoundary>} />
       <Route path="/hy-arrows" element={<RouteErrorBoundary name="HYArrows"><HYArrows /></RouteErrorBoundary>} />

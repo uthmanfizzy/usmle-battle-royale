@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mehlman Recall</title>
+<script>
+if(window===window.top && location.protocol!=='file:')location.replace('/mehlman/recall'+location.search)
+</script>
 <!-- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -278,7 +281,7 @@ textarea{margin-top:10px;resize:vertical}
 h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 @media(max-width:640px){.subjectGrid{grid-template-columns:1fr;gap:12px}.subjectTile{padding:18px}.subjectTile h2{margin-top:10px;font-size:22px}.subjectArt{width:40px;height:40px}.subjectArt svg{width:22px;height:22px}.subjectTile progress{margin-top:14px}}
 .choices{display:grid;gap:10px;margin-bottom:18px}
-.option{display:flex;justify-content:flex-start;gap:14px;text-align:left;border:1px solid var(--line);font-size:16px;font-weight:550;padding:13px 16px;line-height:1.4}
+.option{border-radius:11px;display:flex;justify-content:flex-start;gap:14px;text-align:left;border:1px solid var(--line);font-size:16px;font-weight:550;padding:13px 16px;line-height:1.4}
 .option span{overflow-wrap:anywhere}
 .option b{width:31px;height:31px;border-radius:9px;background:var(--tint);color:var(--p);flex:none;display:grid;place-items:center;font-size:14px}
 .option:hover:not(:disabled){border-color:var(--p)}
@@ -314,7 +317,7 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 .settings{margin-left:auto;gap:6px}
 #volume{width:84px;cursor:pointer;margin:0}
 #levelValue{min-width:4ch;font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
-.option strong{flex:none;width:1em}
+.option strong{flex:none;width:1.5em}
 .waiting{display:none}
 .answer{scroll-margin-top:126px}
 #readAnswer{color:var(--p);padding-inline:6px}
@@ -344,6 +347,34 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 .canvas{margin-top:14px;overflow:auto;max-height:65dvh;background:white;border-radius:10px}
 .canvas img{display:block;max-width:100%;max-height:65dvh;margin:auto}
 .canvas.zoomed img{max-width:none;max-height:none;width:max(140%,1050px)}
+.subjectGrid{align-items:start}
+.subjectTile{padding:0;min-width:0}
+.subjectLink{display:block;padding:22px;color:inherit;text-decoration:none}
+.subjectTile details{border-top:1px solid var(--line);padding:0 22px}
+.subjectTile summary{padding:15px 0;color:var(--p);font-weight:650;cursor:pointer}
+.subjectTile details .row{padding:6px 0;font-size:14px}
+.subjectTile details .row:last-child{padding-bottom:18px}
+.setup{padding:clamp(14px,3vw,32px)}
+.setupFields,.topicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.setupFields label{display:grid;gap:8px;font-weight:650}
+.setupFields select{width:100%;min-width:0;font-weight:500}
+.topicList label{border-radius:12px;border:1px solid var(--line);padding:12px;cursor:pointer;font-size:14px}
+.topicList label:has(:checked){background:var(--tint);border-color:var(--tint)}
+.topicList small{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums}
+.setup .group{flex-wrap:wrap;gap:16px}
+#launch{width:100%;margin-top:20px}
+@media(max-width:680px){.setupFields,.topicList{grid-template-columns:1fr}.topicList{gap:6px}.setup .group{font-size:14px}}
+.reason summary{cursor:pointer;list-style:none}
+.reason summary::-webkit-details-marker{display:none}
+.reason summary strong{color:var(--p)}
+.reason[open] summary{background:var(--tint)}
+.reason>div{padding:16px;line-height:1.55;background:var(--bg);border-radius:12px}
+.reason p{margin:4px 0 14px}
+.reason p:last-child{margin-bottom:0}
+.reason>div b{color:var(--p)}
+.plain{padding:14px 16px;margin:14px 0 22px;border-radius:12px;background:var(--tint)}
+.foot[inert]{display:none}
+.tiles[inert]{opacity:.65}
 </style>
 <header>
 <div class="brand row"><div class="logo" id="logo"></div><div>Mehlman <span>Recall</span></div></div>
@@ -924,24 +955,11 @@ Fields: page, prompt, correct answer, explanation, then three distractors. -->
 30|Two hours after a sugary drink, a patient with prior gastric surgery develops tremor and confusion with glucose of 47 mg/dL. What drives the fall in glucose?|Exaggerated incretin and insulin secretion after rapid carbohydrate absorption|A rapid rise in glucose after nutrient delivery can provoke a disproportionately large insulin response following gastric bypass. Glucose then falls during the following hours, causing adrenergic and neuroglycopenic symptoms. Relief after glucose correction supports a hypoglycaemic mechanism.|Reduced insulin secretion after a meal|Increased glucagon release during fasting|Immediate fluid movement into the intestinal lumen alone
 30|A patient has recurrent early dumping symptoms after gastrectomy. Which eating pattern is most likely to reduce episodes?|Small frequent meals with protein and fibre, drinking between meals|Smaller portions reduce the load entering the small intestine at once. Limiting rapidly absorbed sugars and adding protein and soluble fibre can smooth nutrient delivery. Separating drinks from solid meals also helps reduce rapid filling and postprandial symptoms.|Three large meals with sweet drinks|Liquid carbohydrate meals taken rapidly|A single low-fibre meal with a large glass of water
 </script>
-<script type="text/plain" data-recall="endocrine" data-name="Endocrinology">
-@Hormone feedback
-|A patient has low free T4 and a TSH in the middle of the reference range. Why can the TSH be abnormal despite that number?|It is inappropriately normal for the low free T4.|An intact pituitary should raise TSH when circulating thyroid hormone falls. Failure to mount that response suggests central hypothyroidism in the appropriate clinical setting. Primary thyroid failure ordinarily produces elevated TSH because the pituitary retains feedback sensitivity.|TSH is inappropriately high for the low free T4|Normal TSH excludes a pituitary cause|Low free T4 should normally suppress TSH
-|Thyrotoxicosis accompanies a painful thyroid and low radioactive iodine uptake after a respiratory illness. What supplies the excess hormone?|Release of stored hormone from inflamed follicles|Subacute thyroiditis damages thyroid follicles and releases preformed hormone. The elevated hormone suppresses TSH and the inflamed gland takes up little iodine. Graves disease instead stimulates active synthesis throughout the gland, generally producing diffusely high uptake.|TSH receptor stimulation by autoantibodies|Autonomous new synthesis by a toxic nodule|Excess pituitary secretion of TSH
-|Why does primary adrenal failure cause skin hyperpigmentation while isolated pituitary ACTH deficiency usually does not?|Loss of cortisol feedback increases POMC-derived melanocortin signalling.|The pituitary responds to low adrenal cortisol by increasing ACTH production. High ACTH can stimulate melanocortin receptors on melanocytes, darkening skin and mucosa. In pituitary failure ACTH itself is deficient, so the stimulus for pigmentation is absent.|High aldosterone directly stimulates melanocytes|Excess cortisol increases pituitary ACTH secretion|Low ACTH increases skin melanocortin signalling
-|Why is potassium often normal in secondary adrenal insufficiency despite low cortisol?|Aldosterone remains under renin–angiotensin and potassium control.|Pituitary ACTH deficiency primarily reduces cortisol production in the zona fasciculata. The zona glomerulosa can still respond to angiotensin II and potassium. Increased vasopressin from cortisol deficiency can nevertheless cause hyponatraemia even with preserved aldosterone secretion.|Aldosterone is produced directly by the pituitary|Reduced ACTH suppresses distal sodium delivery completely|Cortisol deficiency increases renal potassium filtration
-|Confirmed cortisol excess accompanies suppressed ACTH. What does that imply about the source of endogenous cortisol?|ACTH-independent adrenal cortisol secretion|Autonomous adrenal cortisol production suppresses hypothalamic and pituitary stimulation through negative feedback. A pituitary or ectopic ACTH-producing tumour generally gives measurable or elevated ACTH despite high cortisol. Exogenous glucocorticoid exposure must be considered when interpreting testing.|An ACTH-secreting pituitary adenoma|An ectopic ACTH-secreting tumour|Excess hypothalamic CRH production
-@Metabolic hormones
-|Why is IGF-1 preferred to a single random growth hormone measurement when screening for acromegaly?|IGF-1 reflects integrated growth hormone exposure.|Growth hormone secretion is pulsatile, so a single sample can be misleading. Hepatic IGF-1 varies less over the day and is interpreted against age-adjusted reference values. Failure of growth hormone suppression after oral glucose can help resolve uncertain cases.|Growth hormone levels are constant during sleep|IGF-1 is secreted in shorter pulses than growth hormone|IGF-1 production is independent of hepatic function
-|A patient has galactorrhoea and amenorrhoea after starting a D2 antagonist. What normally restrains the affected pituitary cells?|Tonic dopamine inhibition of lactotrophs|Hypothalamic dopamine reaches anterior pituitary lactotrophs through portal blood and suppresses prolactin secretion. Blocking D2 receptors removes this restraint. Elevated prolactin suppresses reproductive GnRH signalling and can therefore disrupt ovulation and menstruation.|Tonic TRH inhibition of lactotrophs|Pulsatile GnRH inhibition of lactotrophs|Tonic dopamine stimulation of lactotrophs
-|During hypoglycaemia, insulin is elevated but C-peptide is suppressed. Which source of insulin fits?|Exogenous insulin|Pancreatic beta cells cleave proinsulin into insulin and C-peptide and release both together. Injected insulin lacks C-peptide and suppresses endogenous secretion as glucose falls. An insulinoma or a sulfonylurea generally raises both insulin and C-peptide.|An insulin-secreting pancreatic tumour|Sulfonylurea-induced insulin release|Meglitinide-induced insulin release
-|Why can diabetic ketoacidosis produce high serum potassium despite a large whole-body potassium deficit?|Potassium shifts out of cells while the kidneys lose it in urine.|Insulin deficiency reduces cellular potassium uptake and hypertonicity promotes potassium movement into extracellular fluid. Meanwhile osmotic diuresis causes substantial urinary losses. Restoring insulin action can lower circulating potassium quickly as potassium returns to cells.|Insulin deficiency drives potassium into muscle|Osmotic diuresis selectively retains potassium|Extracellular potassium rises through increased intestinal uptake alone
-|Mild lifelong hypercalcaemia accompanies an unsuppressed PTH and unusually low urinary calcium. Which receptor is less sensitive?|The calcium-sensing receptor|Familial hypocalciuric hypercalcaemia usually reflects reduced calcium-sensing receptor function. Parathyroid cells require a higher calcium level to suppress PTH and the kidney retains more calcium. A low calcium clearance relative to creatinine supports this diagnosis over typical primary hyperparathyroidism.|The parathyroid hormone receptor|The nuclear vitamin D receptor|The renal vasopressin V2 receptor
-</script>
+
 <script>
 const icons={"utensils":"<!-- @license lucide-static v1.94.0 - ISC -->\n<svg\n  class=\"lucide lucide-utensils\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" />\n  <path d=\"M7 2v20\" />\n  <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />\n</svg>\n","heart": "<!-- @license lucide-static v1.94.0 - ISC -->\n<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n</svg>\n", "droplet": "<!-- @license lucide-static v1.94.0 - ISC -->\n<svg\n  class=\"lucide lucide-droplet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />\n</svg>\n", "activity": "<!-- @license lucide-static v1.94.0 - ISC -->\n<svg\n  class=\"lucide lucide-activity\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />\n</svg>\n","layers": "\n<svg\n  class=\"lucide lucide-layers\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />\n</svg>\n", "library": "\n<svg\n  class=\"lucide lucide-library\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 6 4 14\" />\n  <path d=\"M12 6v14\" />\n  <path d=\"M8 8v12\" />\n  <path d=\"M4 4v16\" />\n</svg>\n", "bookmark": "\n<svg\n  class=\"lucide lucide-bookmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />\n</svg>\n", "flame": "\n<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>\n", "sun": "\n<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n", "moon": "\n<svg\n  class=\"lucide lucide-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n", "zap": "\n<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n</svg>\n", "sliders-horizontal": "\n<svg\n  class=\"lucide lucide-sliders-horizontal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />\n</svg>\n", "atom": "\n<svg\n  class=\"lucide lucide-atom\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5\" />\n  <path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5\" />\n</svg>\n", "eye": "\n<svg\n  class=\"lucide lucide-eye\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n", "arrow-left": "\n<svg\n  class=\"lucide lucide-arrow-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />\n</svg>\n", "arrow-right": "\n<svg\n  class=\"lucide lucide-arrow-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />\n</svg>\n", "x": "\n<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n"},icon=k=>icons[k], $=s=>document.querySelector(s)
 // Each row contains source page, prompt, answer, rationale and three distractors. Keep row order stable for saved progress.
-const subjectIcon = s => ({biochemistry:'atom',hemeonc:'droplet',gastrointestinal:'utensils',endocrine:'activity'})[s.id] || 'library'
+const subjectIcon = s => ({biochemistry:'atom',hemeonc:'droplet',gastrointestinal:'utensils'})[s.id] || 'library'
 const subjects=Array.from(document.querySelectorAll('script[data-recall]'),bank=>({
  id:bank.dataset.recall,name:bank.dataset.name,key:bank.dataset.key,source:bank.dataset.source,raw:bank.textContent
 }))
@@ -1016,13 +1034,15 @@ function picker(){
   const rated=cards.filter(c=>progress[c.id]?.day).length
   today+=cards.filter(c=>progress[c.id]?.day===day()).length
   total+=cards.length
-  return `<a class="panel subjectTile" href="${subjectUrl(s.id)}">
+  return `<section class="panel subjectTile"><a class="subjectLink" href="${subjectUrl(s.id)}">
    <div class="row between"><span class="subjectArt">${icon(subjectIcon(s))}</span>${icon('arrow-right')}</div>
    <h2>${s.name}</h2>
    <p class="muted">${cards.length} question${cards.length===1?'':'s'} · ${topics.length} topic${topics.length===1?'':'s'}</p>
    <progress value="${rated}" max="${cards.length}"></progress>
    <div class="row between small"><span>${rated} of ${cards.length} completed</span><span>${s.personal?(cards[0].options.length===1?'Personal · Flashcards':'Personal · MCQ'):s.source||'Starter set'}</span></div>
-  </a>`
+  </a><details><summary>View topics (${topics.length})</summary>
+  ${topics.map((t,i)=>`<div class="row between"><span>${t}</span><b>${cards.filter(c=>c.t===i).length}</b></div>`).join('')}
+  </details></section>`
  }).join('')
  $('#today').innerHTML=icon('flame')+today+' today'
  $('main').innerHTML=`${location.protocol==='file:'?'':'<a class="back" href="/mehlman">← Mehlman</a>'}
@@ -1053,7 +1073,10 @@ function addSubject(){
   const raw='@General\n'+rows.map(r=>'|'+r.join('|')).join('\n')
   try{localStorage.setItem(personalKey,JSON.stringify([...personal,{id,name,raw}]))}
   catch{return $('#error').textContent='Unable to save. Check browser storage.'}
-  location.href=subjectUrl(id)
+  const link=document.createElement('a')
+  link.href=subjectUrl(id)
+  dialog.append(link)
+  link.click()
  }
  dialog.showModal()
 }
@@ -1081,18 +1104,20 @@ if(current&&data.ratingVersion!==2){
 const stat=i=>data[i]||{},done=i=>stat(i).day===day(),rate=i=>stat(i).rating||0
 let session=data.session||{ids:all.slice(0,20),at:0,marks:{}},view=0,revealed=false,selection=new Set()
 let {ids,at,marks,answers={},orders={}}=session
-function persist(){data.session={ids,at,marks,answers,orders};save()}
+let ratingOnly=!!session.ratingOnly
+function persist(){data.session={ids,at,marks,answers,orders,ratingOnly};save()}
 function header(){
  $('#today').dataset.date=day()
  $('#today').innerHTML=icon('flame')+all.filter(done).length+' today'
- $('nav').innerHTML=['Practice','Question bank','Saved'].map((s,i)=>`<button class="${i===view?'on':''}" onclick="go(${i})">${icon(['layers','library','bookmark'][i])}${s}</button>`).join('')
+ $('nav').inert=false
+ $('nav').innerHTML=['Practice','Question bank','Saved'].map((s,i)=>`<button class="${i===(view===3?0:view)?'on':''}" onclick="go(${i})">${icon(['layers','library','bookmark'][i])}${s}</button>`).join('')
 }
-function go(i){view=i;header();window.scrollTo(0,0);if(i){pauseClock();selection.clear();bank();syncMusic()}else study()}
+function go(i){if(!view&&needsRating())return;if(i===0&&!data.session)return custom();view=i;header();window.scrollTo(0,0);if(i){pauseClock();selection.clear();bank();syncMusic()}else study()}
 function book(i){
  return `<button class="square book ${stat(i).saved?'marked':''}" aria-label="${stat(i).saved?'Remove bookmark':'Bookmark question'}" aria-pressed="${!!stat(i).saved}" onclick="bookmark(${i},this)">${icon('bookmark')}</button>`
 }
 function bookmark(i,b){data[i]={...stat(i),saved:!stat(i).saved};save();if(view===2){selection.delete(i);results()}else b.outerHTML=book(i)}
-function title(s){return `<a href="${subjectHome}" class="back">← All subjects</a><div class="title row between"><div><div class="eyebrow">${view?subject.name:'MEHLMAN RECALL'}</div><h1>${s}</h1></div><button class="outline" onclick="custom()">${icon('sliders-horizontal')}Customise</button></div>`}
+function title(s){return `<a href="${subjectHome}" class="back">← All subjects</a><div class="title row between"><div><div class="eyebrow">${view?subject.name:'MEHLMAN RECALL'}</div><h1>${s}</h1></div><button class="outline" ${!view&&needsRating()?'disabled':''} onclick="custom()">${icon('sliders-horizontal')}Customise</button></div>`}
 // Option zero is the answer in the bank. Store the display order and first
 // attempt separately so navigation and confidence ratings never re-score it.
 const letters='ABCD'
@@ -1106,15 +1131,40 @@ function makeOrder(){
  }
  return order
 }
+let coaching={}
 function options(c){
  if(!orders[c.id]){orders[c.id]=makeOrder();persist()}
  const selected=answers[c.id]
  return `<div class="choices" role="group" aria-label="Choose one answer">${orders[c.id].map((index,i)=>{
   const state=!revealed?'':index===0?'correct':index===selected?'wrong':''
+  const label=`<b>${letters[i]}</b><span>${c.options[index].replace(/\.$/,'')}</span>`
+  const detail=revealed&&index>0&&coaching[c.id+1]?.choices[c.options[index]]
+  if(detail){
+   return `<details class="reason" ontoggle="startClock()">
+    <summary class="option ${state}">${label}<strong>${state?'✗':''}⌄</strong></summary>
+    <div><b>Why this is wrong here</b><p>${detail[0]}</p>
+    <b>When would this be right?</b><p>${detail[1]}</p></div>
+   </details>`
+  }
   return `<button class="option ${state}" ${revealed?'disabled':''} onclick="answer(${i})">
-   <b>${letters[i]}</b><span>${c.options[index].replace(/\.$/,'')}</span>
-   <strong>${state==='correct'?'✓':state?'✗':''}</strong></button>`
+   ${label}<strong>${state==='correct'?'✓':state?'✗':''}</strong></button>`
  }).join('')}</div>`
+}
+function ratingButtons(){
+ return `<div class="row between ratehead"><b>Rate your recall</b><span class="small">Choose a rating to continue</span></div>
+ <div class="rating">${names.slice(1).map((s,i)=>`<button data-r="${i+1}" aria-pressed="${rate(ids[at])===i+1}" onclick="grade(${i+1})">${s}<kbd>${i+1}</kbd></button>`).join('')}</div>`
+}
+function needsRating(){
+ return revealed&&!marks[ids[at]]&&at<ids.length
+}
+function finishReview(){
+ pauseClock()
+ reviewing=false
+ if(!needsRating())return
+ ratingOnly=true
+ persist()
+ study()
+ window.scrollTo(0,0)
 }
 const questionMs=25000, reviewMs=20000
 const timeLeft=new Map()
@@ -1145,7 +1195,7 @@ function startClock(){
  const display=$('#countdown')
  if(!display||view)return
  $('.card').classList.toggle('paused',paused)
- for(const option of document.querySelectorAll('.option'))option.disabled=paused||revealed
+ for(const option of document.querySelectorAll('button.option'))option.disabled=paused||revealed
  const key=reviewing?'review':ids[at]
  const duration=reviewing?reviewMs:questionMs
  const remaining=timeLeft.get(key)??duration
@@ -1159,12 +1209,15 @@ function startClock(){
   $('#timeFill').style.transform='scaleX('+(ms/duration)+')'
  }
  update(remaining)
- if(document.hidden||modal.open||viewer.open||paused)return
+ const reading=document.querySelector('.reason[open]')
+ if(reading)button.textContent='Reading'
+ button.disabled=!!reading
+ if(document.hidden||modal.open||viewer.open||paused||reading)return
  clock={key,end:performance.now()+remaining}
  function tick(){
   const ms=clock.end-performance.now()
   if(ms<=0){
-   if(reviewing)jump(at+1)
+   if(reviewing)finishReview()
    else answer(-1)
    return
   }
@@ -1272,6 +1325,7 @@ function answer(position){
  if(paused||view||modal.open||!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
  const expired=position===-1||(clock&&performance.now()>=clock.end)
  answers[id]=expired?-1:orders[id][position]
+ if(!expired)document.dispatchEvent(new Event('recall-answer'))
  data[id]={...stat(id),day:day(),lastCorrect:answers[id]===0}
  persist()
  showReview()
@@ -1285,6 +1339,14 @@ function study(){
  const score=count-missed.length
  const c=cards[ids[at]]
  if(isMCQ)revealed=completed(ids[at])
+ $('nav').inert=needsRating()||ratingOnly
+ if(ratingOnly){
+  revealed=true
+  $('main').innerHTML=`<section class="panel setup">${ratingButtons()}</section>`
+  syncMusic()
+  return
+ }
+ if(needsRating()&&!reviewing)reviewing=true
  let body
  if(!c){
  const difficult=ids.filter(i=>marks[i]>=1&&marks[i]<=4)
@@ -1300,7 +1362,7 @@ function study(){
  <div class="row between top"><div class="topic">${icon(subjectIcon(subject))}${topics[c.t]}</div><div class="row"><span class="sub"><strong>${at+1}</strong> / ${ids.length}</span>${book(c.id)}</div></div>
  <div class="pace row">
  ${reviewing||isMCQ&&!revealed?`<div class="timerLine row">
- <span>${reviewing?'Next in':'Answer in'}</span><span role="timer" aria-label="Time remaining" id="countdown"></span>
+ <span>${reviewing?'Review':'Answer in'}</span><span role="timer" aria-label="Time remaining" id="countdown"></span>
  <div class="timeTrack"><div id="timeFill"></div></div>
  ${reviewing?'<button id="readAnswer" onclick="readAnswer()">Read ↓</button>':''}
  <button id="pause" onclick="togglePause()"></button></div>` : '<span>Review</span>'}
@@ -1316,17 +1378,17 @@ function study(){
  </div><div class="reviewPane">
  ${revealed?`<div class="answer" role="status">
  <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
+ ${coaching[c.id+1]?`<div class="plain">${explanation(coaching[c.id+1].intro)}</div>`:''}
  ${explanation(c.why)}${figureFor(c)}</div>
- <div class="row between ratehead"><b>Rate your recall</b><span class="small">${rate(c.id)?'Last rated '+names[rate(c.id)]:'Rate to advance'}</span></div>
- <div class="rating">${names.slice(1).map((s,i)=>`<button data-r="${i+1}" aria-pressed="${rate(c.id)===i+1}" onclick="grade(${i+1})">${s}<kbd>${i+1}</kbd></button>`).join('')}</div>`:
+ ${ratingButtons()}`:
  isMCQ?'<div class="waiting"><h3>Explanation</h3><span class="muted">Choose an answer to see the reasoning.</span></div>':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
  </div></div>
- <div class="foot row between"><button onclick="jump(at-1)" ${!at?'disabled':''}>${icon('arrow-left')}Previous</button>
+ <div class="foot row between" ${needsRating()?'inert':''}><button onclick="jump(at-1)" ${!at?'disabled':''}>${icon('arrow-left')}Previous</button>
  ${isMCQ?`<span class="sub">${count?score+'/'+count+' correct':'Choose A–D'}</span>`:''}
  <button onclick="jump(at+1)">${at===ids.length-1?'Finish':revealed?'Next':'Skip'}${icon('arrow-right')}</button></div></section>`
  }
  $('main').innerHTML=title(subject.name)+body+`<section class="panel track"><div class="row between"><h3>Session progress</h3><span class="muted">${count} of ${ids.length} ${isMCQ?'answered':'rated'}</span></div>
- <div class="tiles">${ids.map((i,n)=>{
+ <div class="tiles" ${needsRating()?'inert':''}>${ids.map((i,n)=>{
  const status=isMCQ?(completed(i)?answers[i]===0?5:1:0):marks[i]||0
  const label=answers[i]===-1?'Timed out':isMCQ?['Unanswered','Incorrect','','','','Correct'][status]:names[status]
  return `<button ${status?'data-r="'+status+'"':''} class="${n===at?'current':''}" title="${topics[cards[i].t]} · ${label}" aria-label="Question ${n+1}, ${label}" onclick="jump(${n})">${n+1}</button>`
@@ -1335,11 +1397,13 @@ function study(){
  startClock()
  syncMusic()
 }
-function jump(n){if(n<0||n>ids.length)return;paused=false;reviewing=false;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
-function begin(list){if(!list.length)return;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
+function jump(n){if(needsRating()||n<0||n>ids.length)return;paused=false;reviewing=false;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
+function begin(list){if(!list.length||(!view&&needsRating()))return;ratingOnly=false;revealed=false;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
 function reveal(){showReview()}
 let sendRating=()=>{}
 function grade(n){
+ if(!revealed||view||at>=ids.length||!Number.isInteger(n)||n<1||n>6)return
+ ratingOnly=false
  const id=ids[at]
  marks[id]=n;data[id]={...stat(id),rating:n,day:day(),pending:!!account&&!subject.personal}
  jump(at+1)
@@ -1387,16 +1451,27 @@ function toggleAll(){
 function chooseSilent(i,add){if(add)selection.add(i);else selection.delete(i)}
 const modal=$('dialog')
 function custom(){
- modal.innerHTML=`<div class="row between"><h2>Customise session</h2><button aria-label="Close" class="square" onclick="modal.close()">${icon('x')}</button></div>
- <hr><div class="row between"><h3>Topics</h3><button onclick="topicToggle()" id="topicToggle">Clear all</button></div>
- ${topics.map((t,i)=>check('t'+i,t+' ('+cards.filter(c=>c.t===i).length+')',true)).join('')}
- <hr><div class="row between">${ratingFilter('custom')}<select aria-label="Session size" id="size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===20?'selected':''}>${n?n+' questions':'All questions'}</option>`).join('')}</select></div>
- ${check('customexclude','Skip questions completed today',true)}${check('mix','Shuffle questions',true)}
- <button class="primary" id="launch" onclick="launch()"></button>`
+ if(!view&&needsRating())return
  pauseClock()
- modal.onclose=startClock
- modal.showModal()
- modal.oninput=update
+ view=3
+ header()
+ window.scrollTo(0,0)
+ $('main').classList.remove('split')
+ const resume=data.session&&at<ids.length
+ $('main').innerHTML=`<a href="${subjectHome}" class="back">← All subjects</a>
+ <div class="row between group"><div><div class="eyebrow">SESSION SETUP</div><h1>${subject.name}</h1></div>
+ ${resume?`<button class="outline" onclick="go(0)">Resume · ${at+1} / ${ids.length}</button>`:''}</div>
+ <section class="panel setup">
+ <div class="setupFields">
+ <label>Rating${ratingFilter('custom')}</label>
+ <label>Session size<select aria-label="Session size" id="size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===20?'selected':''}>${n?n+' questions':'All questions'}</option>`).join('')}</select></label>
+ </div>
+ <div class="row between"><h3>Topics</h3><button onclick="topicToggle()" id="topicToggle">Clear all</button></div>
+ <div class="topicList">${topics.map((t,i)=>check('t'+i,t+' <small id="available'+i+'"></small>',true)).join('')}</div>
+ <div class="row group">${check('customexclude','Skip questions completed today',true)}${check('mix','Shuffle questions',true)}</div>
+ <button class="primary" id="launch" onclick="launch()"></button></section>`
+ $('.setup').oninput=update
+ syncMusic()
  update()
 }
 function topicToggle(){
@@ -1408,6 +1483,16 @@ function pool(){
  return all.filter(i=>selected[cards[i].t]&&matches(i,'custom'))
 }
 function update(){
+ const eligible=all.filter(i=>!$('#customexclude').checked||!done(i))
+ const counts=names.map((_,r)=>eligible.filter(i=>rate(i)===r).length)
+ for(const option of $('#customlevel').options){
+  const r=Number(option.value)
+  const count=r===-1?eligible.length:r===7?counts.slice(1,5).reduce((a,b)=>a+b):counts[r]
+  const label=r===-1?'All ratings':r===7?'Needs review (1–4)':names[r]
+  option.textContent=label+' · '+count
+ }
+ const available=eligible.filter(i=>matches(i,'custom'))
+ topics.forEach((_,t)=>$('#available'+t).textContent=available.filter(i=>cards[i].t===t).length)
  const n=pool().length, count=Math.min(n,+$('#size').value||n)
  $('#topicToggle').textContent=topics.every((t,i)=>$('#t'+i).checked)?'Clear all':'Select all'
  $('#launch').textContent=n?'Start session · '+count+' of '+n+' available':'No matching questions'
@@ -1419,25 +1504,28 @@ function launch(){
  const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]
  }
  const count=+$('#size').value||list.length
- modal.close();begin(list.slice(0,count))
+ begin(list.slice(0,count))
 }
 if(current)document.addEventListener('keydown',e=>{
  if(e.target.matches('input,select,textarea'))return
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||view||modal.open||viewer.open||at>=ids.length)return
- if(paused)return
+ if(paused&&!ratingOnly)return
  if(!revealed&&isMCQ&&/^[a-d]$/i.test(e.key))answer(letters.indexOf(e.key.toUpperCase()))
  if(e.key===' '&&!isMCQ&&(e.target.tagName!=='BUTTON'||e.target.matches('.reveal'))){e.preventDefault();if(!revealed)reveal()}
  if(e.key==='ArrowRight')jump(at+1)
  if(e.key==='ArrowLeft')jump(at-1)
  if(revealed&&/^[1-6]$/.test(e.key))grade(+e.key)
 })
-if(current)setInterval(()=>{if($('#today').dataset.date!==day()){$('#today').dataset.date=day();header();if(modal.open)update();else if(view)results()}},30000)
-if(current)study()
-else picker()
+if(current)setInterval(()=>{if($('#today').dataset.date!==day()){$('#today').dataset.date=day();header();if(view===3)update();else if(view)results()}},30000)
+
 </script>
 <script type="module">
 import { authFetch, getToken } from './src/auth.js'
 import { syncRecall } from './src/recallSync.mjs'
+import biochem from './src/recallBiochem.json'
+if(current?.id==='biochemistry')coaching=biochem
+if(current)custom()
+else picker()
 if(current){
  const status=message=>{document.querySelector('#sync').textContent=message}
  if(!account||subject.personal)status('Progress saved on this device')
@@ -1450,9 +1538,9 @@ if(current){
     return authFetch(path,options)
    },
    refresh:()=>{
-    if(view)results()
-    else study()
-    if(modal.open)update()
+    if(view===3)update()
+    else if(view)results()
+    else if(!needsRating())study()
    }
   })
   sendRating=sync.send

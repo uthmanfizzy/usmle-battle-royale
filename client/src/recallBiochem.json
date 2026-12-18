@@ -1,0 +1,3232 @@
+{
+  "1": {
+    "intro": "After a meal, the liver needs to use incoming sugar and stop making more. Fructose 2,6-bisphosphate sends both instructions.",
+    "choices": {
+      "Fructose 1,6-bisphosphate": [
+        "This is the product of PFK-1, not its activating signal.",
+        "It activates pyruvate kinase later in glycolysis."
+      ],
+      "Citrate": [
+        "Citrate slows PFK-1.",
+        "High citrate signals that the cell has ample fuel."
+      ],
+      "Glucose 6-phosphate": [
+        "This is trapped glucose, not the switch between the two pathways.",
+        "It is the first product when a cell phosphorylates glucose."
+      ]
+    }
+  },
+  "2": {
+    "intro": "Red cells need to extract fuel even when little glucose is available. A low Km means the enzyme can work well at low concentrations.",
+    "choices": {
+      "High Km for glucose": [
+        "A high Km means more glucose is needed.",
+        "Liver glucokinase handles the higher glucose load after meals."
+      ],
+      "High Vmax alone": [
+        "Maximum speed says little about speed at low glucose.",
+        "Vmax matters when glucose saturates the enzyme."
+      ],
+      "Activation by glucose 6-phosphate": [
+        "The product actually inhibits most hexokinases.",
+        "Glucose 6-phosphate activates glycogen synthase to promote storage."
+      ]
+    }
+  },
+  "3": {
+    "intro": "Your liver can recycle lactate from working muscles into glucose. To start that return trip, it must turn pyruvate into a higher-energy molecule called PEP in two stages.",
+    "choices": {
+      "Pyruvate dehydrogenase and citrate synthase": [
+        "These enzymes send carbon into the energy-producing cycle instead.",
+        "They convert pyruvate into acetyl-CoA and then citrate after a meal."
+      ],
+      "Pyruvate carboxylase and malate dehydrogenase": [
+        "This pair ends at malate rather than PEP.",
+        "Making malate lets the cell carry the carbon out of mitochondria."
+      ],
+      "Lactate dehydrogenase and PEP carboxykinase": [
+        "The first enzyme makes pyruvate, but the second needs oxaloacetate.",
+        "Both participate in making glucose from lactate, with pyruvate carboxylase between them."
+      ]
+    }
+  },
+  "4": {
+    "intro": "Muscle stores sugar as glycogen. The same calcium signal that starts contraction also switches on the release of stored sugar.",
+    "choices": {
+      "AMP binding to glycogen phosphorylase": [
+        "AMP acts on phosphorylase itself rather than the kinase.",
+        "AMP activates muscle phosphorylase when cellular energy runs low."
+      ],
+      "Glucagon binding to a muscle receptor": [
+        "Skeletal muscle lacks a direct glucagon response.",
+        "Glucagon stimulates glycogen breakdown in liver cells."
+      ],
+      "Insulin activating protein phosphatase 1": [
+        "This removes activating phosphates from the breakdown enzymes.",
+        "Insulin promotes glycogen storage after eating."
+      ]
+    }
+  },
+  "5": {
+    "intro": "Glucose can enter and leave the liver. Adding a phosphate traps it inside so the liver can use or store it.",
+    "choices": {
+      "Insertion of GLUT4 into the hepatocyte membrane": [
+        "The liver uses GLUT2 for this transport.",
+        "Insulin recruits GLUT4 in muscle and fat cells."
+      ],
+      "Increased hydrolysis of glucose 6-phosphate": [
+        "Removing phosphate frees glucose to leave.",
+        "The fasting liver exports glucose this way."
+      ],
+      "Activation of hepatic glycogen phosphorylase": [
+        "This enzyme breaks down stored glycogen.",
+        "Glucagon activates this pathway between meals."
+      ]
+    }
+  },
+  "6": {
+    "intro": "Red cells divert some sugar breakdown products to make 2,3-BPG. This molecule helps haemoglobin let go of oxygen where tissues need it.",
+    "choices": {
+      "2,3-bisphosphoglycerate": [
+        "This is the product of the detour.",
+        "It binds deoxygenated haemoglobin and lowers oxygen affinity."
+      ],
+      "3-phosphoglycerate": [
+        "This is where the detour rejoins glycolysis.",
+        "It is formed when 2,3-BPG loses a phosphate."
+      ],
+      "Glyceraldehyde 3-phosphate": [
+        "This comes one reaction too early.",
+        "Oxidising this sugar makes 1,3-BPG and NADH."
+      ]
+    }
+  },
+  "7": {
+    "intro": "Red cells make their energy by breaking down glucose. A block near the end leaves them short of energy while earlier products build up.",
+    "choices": {
+      "Glucose 6-phosphate dehydrogenase": [
+        "This causes poor protection against oxidants.",
+        "Think of sudden haemolysis with bite cells after dapsone."
+      ],
+      "Phosphofructokinase-1": [
+        "This blocks glycolysis before the red cell shunt.",
+        "Think of exercise cramps plus haemolysis in Tarui disease."
+      ],
+      "Hexokinase": [
+        "This prevents glucose entering glycolysis efficiently.",
+        "Its deficiency can cause haemolysis with low 2,3-BPG."
+      ]
+    }
+  },
+  "8": {
+    "intro": "Pyruvate is a crossroads for sugar metabolism. Turning it into oxaloacetate replaces material taken from the energy cycle and supplies new glucose.",
+    "choices": {
+      "Pyruvate → acetyl-CoA": [
+        "Acetyl-CoA supplies fuel without replacing lost cycle intermediates.",
+        "This is the pyruvate dehydrogenase reaction before entering the cycle."
+      ],
+      "Oxaloacetate → phosphoenolpyruvate": [
+        "This consumes the molecule that needs replenishing.",
+        "It makes PEP during glucose production."
+      ],
+      "Pyruvate → lactate": [
+        "This diverts pyruvate away from the cycle.",
+        "Red cells use this reaction to regenerate NAD⁺ for glycolysis."
+      ]
+    }
+  },
+  "9": {
+    "intro": "Making glucose and releasing it into blood are different jobs. The outer part of the kidney can do both when fasting continues.",
+    "choices": {
+      "The renal medulla": [
+        "The inner kidney consumes glucose.",
+        "It relies heavily on glycolysis in its low-oxygen environment."
+      ],
+      "Skeletal muscle": [
+        "Muscle lacks the enzyme that frees glucose for export.",
+        "It releases lactate and alanine for the liver to recycle."
+      ],
+      "White adipose tissue": [
+        "Fat cells release raw materials rather than free glucose.",
+        "They supply glycerol during fasting."
+      ]
+    }
+  },
+  "10": {
+    "intro": "Stored fat consists of three fatty acids attached to glycerol. The liver can turn the glycerol into sugar.",
+    "choices": {
+      "Acetyl-CoA from palmitate": [
+        "Acetyl-CoA gives no net glucose in humans.",
+        "It fuels the energy cycle or supplies ketone production."
+      ],
+      "Ketones from stearate": [
+        "These ketones are alternative fuels rather than glucose precursors.",
+        "During prolonged fasting the brain can use ketones."
+      ],
+      "The terminal acetyl group of oleate": [
+        "Oleate has an even number of carbons and ends in acetyl-CoA.",
+        "The final three-carbon fragment of an odd-chain fat can contribute to glucose."
+      ]
+    }
+  },
+  "11": {
+    "intro": "The different sugars join the glucose-making pathway at different points. Galactose enters after the faulty reaction, so it can still raise blood sugar.",
+    "choices": {
+      "Glucose 6-phosphatase": [
+        "This final block would stop galactose too.",
+        "Think of severe fasting hypoglycaemia with enlarged liver and high urate."
+      ],
+      "Pyruvate carboxylase": [
+        "Glycerol enters after this reaction.",
+        "It converts pyruvate to oxaloacetate when making glucose from lactate."
+      ],
+      "Phosphoenolpyruvate carboxykinase": [
+        "Glycerol and fructose can both bypass this enzyme.",
+        "It converts oxaloacetate to PEP earlier in the pathway."
+      ]
+    }
+  },
+  "12": {
+    "intro": "The liver can break down glycogen or build new glucose. Both routes end with a phosphate that must be removed before glucose can enter blood.",
+    "choices": {
+      "Liver glycogen phosphorylase": [
+        "This only starts glycogen breakdown.",
+        "Its deficiency causes Hers disease with milder fasting symptoms."
+      ],
+      "Glycogen debranching enzyme": [
+        "This removes glycogen branches but cannot free glucose from glucose 6-phosphate.",
+        "A defect causes Cori disease with short outer glycogen chains."
+      ],
+      "Acid alpha-glucosidase": [
+        "This works inside lysosomes rather than at the final export reaction.",
+        "Think of Pompe disease in a floppy infant with an enlarged heart."
+      ]
+    }
+  },
+  "13": {
+    "intro": "In Cori disease the liver gets stuck breaking down branched glycogen. It can still make new glucose from smaller molecules between meals.",
+    "choices": {
+      "Cori disease increases intestinal glucose absorption": [
+        "The problem occurs while fasting, when little sugar is absorbed.",
+        "Intestinal uptake explains a rise in glucose immediately after a meal."
+      ],
+      "Cori disease restores glycogen branching": [
+        "Branch removal is defective and remains so.",
+        "Branching enzyme adds new branches during normal glycogen synthesis."
+      ],
+      "Cori disease increases muscle glucose export": [
+        "Muscle cannot release free glucose from glucose 6-phosphate.",
+        "Muscle supplies alanine and lactate for liver glucose production."
+      ]
+    }
+  },
+  "14": {
+    "intro": "Lysosomes are recycling compartments. In Pompe disease, glycogen piles up inside them and damages skeletal and heart muscle.",
+    "choices": {
+      "Muscle cytosol in McArdle disease": [
+        "This usually causes exertional symptoms rather than infantile heart enlargement.",
+        "Think of cramps followed by a second wind during exercise."
+      ],
+      "Hepatocyte cytosol in von Gierke disease": [
+        "This primarily disrupts blood sugar control.",
+        "Think of an enlarged liver and severe fasting hypoglycaemia."
+      ],
+      "Muscle cytosol in Cori disease": [
+        "Cori disease leaves short glycogen branches in the cytosol.",
+        "Think of liver enlargement with fasting hypoglycaemia and later muscle weakness."
+      ]
+    }
+  },
+  "15": {
+    "intro": "Exercise normally makes muscle turn stored sugar into lactate. McArdle disease blocks access to that sugar at the start of exercise.",
+    "choices": {
+      "An exaggerated rise in lactate": [
+        "The muscle lacks fuel for this large lactate response.",
+        "A marked rise can occur when mitochondria cannot oxidise pyruvate efficiently."
+      ],
+      "A normal early lactate peak": [
+        "The expected early rise is missing because glycogen is unavailable.",
+        "A normal response with exercise intolerance may suggest a fatty acid oxidation disorder."
+      ],
+      "A sustained rise from accelerated glycogenolysis": [
+        "Glycogen breakdown is impaired here.",
+        "Healthy muscle can increase lactate production during sustained intense exercise."
+      ]
+    }
+  },
+  "16": {
+    "intro": "Milk supplies galactose. When the first processing enzyme is missing, galactose builds up and is converted into a sugar alcohol that draws water into the lens.",
+    "choices": {
+      "Galactose 1-phosphate uridylyltransferase (GALT)": [
+        "This later block also damages the liver.",
+        "Think of jaundice and E. coli sepsis after milk feeds."
+      ],
+      "Aldolase B": [
+        "This enzyme processes fructose.",
+        "Think of vomiting and low glucose after weaning onto fruit."
+      ],
+      "Fructokinase": [
+        "This affects fructose rather than milk sugar.",
+        "Think of harmless fructose in the urine."
+      ]
+    }
+  },
+  "17": {
+    "intro": "A sick newborn after milk feeds suggests a toxic buildup of galactose 1-phosphate. Liver injury and sepsis distinguish this from isolated cataracts.",
+    "choices": {
+      "Galactokinase": [
+        "The earlier block prevents much of the toxic phosphate forming.",
+        "Isolated infant cataracts with preserved liver function favour this."
+      ],
+      "Aldose reductase": [
+        "This enzyme makes the sugar alcohol that damages the lens.",
+        "It explains how excess galactose produces cataracts."
+      ],
+      "Galactose mutarotase": [
+        "This changes the form of galactose before phosphorylation.",
+        "GALM variants can cause type IV galactosaemia with cataracts."
+      ]
+    }
+  },
+  "18": {
+    "intro": "The urine contains a sugar other than glucose. Missing the first fructose enzyme lets sugar spill into urine before it can form a toxic intermediate.",
+    "choices": {
+      "Aldolase B deficiency": [
+        "This traps phosphate and causes illness.",
+        "Think of hypoglycaemia and vomiting after fruit."
+      ],
+      "Galactokinase deficiency": [
+        "This affects galactose from milk.",
+        "Think of infantile cataracts without liver failure."
+      ],
+      "Fructose 1,6-bisphosphatase deficiency": [
+        "This impairs glucose production rather than trapping dietary fructose.",
+        "Think of fasting hypoglycaemia with lactic acidosis."
+      ]
+    }
+  },
+  "19": {
+    "intro": "In hereditary fructose intolerance the liver adds phosphate to fructose but cannot process the product. Without enough free phosphate, releasing glucose becomes difficult.",
+    "choices": {
+      "Fructose 6-phosphate": [
+        "This is a normal intermediate in glucose breakdown.",
+        "PFK-1 uses it to make fructose 1,6-bisphosphate."
+      ],
+      "Galactose 1-phosphate": [
+        "This comes from milk sugar.",
+        "It accumulates in classic galactosaemia."
+      ],
+      "Glucose 1-phosphate": [
+        "This comes mainly from stored glycogen.",
+        "Glycogen phosphorylase releases it during fasting."
+      ]
+    }
+  },
+  "20": {
+    "intro": "Mitochondria normally use a proton gradient to make ATP, the cell’s energy currency. Brown fat lets protons return by another route and releases heat instead.",
+    "choices": {
+      "UCP1 blocks electron flow at complex IV": [
+        "Blocking the chain would lower oxygen use.",
+        "Cyanide blocks complex IV."
+      ],
+      "UCP1 pumps protons out of the matrix": [
+        "UCP1 lets protons move back into the matrix.",
+        "Complexes I, III and IV pump protons out."
+      ],
+      "UCP1 increases ATP synthase coupling efficiency": [
+        "Tighter coupling would make more ATP per oxygen.",
+        "An intact inner membrane favours efficient ATP production."
+      ]
+    }
+  },
+  "21": {
+    "intro": "Cells pass electrons along a chain until oxygen accepts them. Carbon monoxide from a faulty heater can interfere with the final handoff.",
+    "choices": {
+      "Complex I, NADH dehydrogenase": [
+        "This accepts electrons from NADH.",
+        "Rotenone blocks this entry point."
+      ],
+      "Complex II, succinate dehydrogenase": [
+        "This accepts electrons from succinate.",
+        "Malonate inhibits this enzyme."
+      ],
+      "Complex III, cytochrome bc₁": [
+        "This transfers electrons to cytochrome c.",
+        "Antimycin A blocks this transfer."
+      ]
+    }
+  },
+  "22": {
+    "intro": "Electrons can enter the respiratory chain through two different doors. Succinate uses the door that remains open after rotenone blocks the first.",
+    "choices": {
+      "Complex I via NADH dehydrogenase": [
+        "Rotenone already blocked this route.",
+        "NADH normally enters here."
+      ],
+      "Complex III via cytochrome c reductase": [
+        "This is downstream of both entry points.",
+        "This complex passes electrons from reduced coenzyme Q to cytochrome c."
+      ],
+      "Complex IV via cytochrome c oxidase": [
+        "This is the last handoff.",
+        "Oxygen receives electrons here to form water."
+      ]
+    }
+  },
+  "23": {
+    "intro": "During fasting, burning fat powers glucose production and supplies the building blocks for ketones. Losing that fuel source lowers both.",
+    "choices": {
+      "Excess mitochondrial acetyl-CoA and ATP": [
+        "These would support ketone production.",
+        "They rise during effective fasting fat oxidation."
+      ],
+      "Isolated loss of hepatic glycogen breakdown": [
+        "A glycogen defect alone leaves fat burning intact.",
+        "Ketotic hypoglycaemia can follow liver glycogen depletion."
+      ],
+      "Excess activation of pyruvate carboxylase": [
+        "Activation favours glucose production.",
+        "Acetyl-CoA activates this enzyme during normal fasting."
+      ]
+    }
+  },
+  "24": {
+    "intro": "The number after C describes the length of the fatty acid fragment. Eight carbons puts the blockage in the medium-chain range.",
+    "choices": {
+      "Very-long-chain acyl-CoA dehydrogenase deficiency": [
+        "Much longer fragments would accumulate.",
+        "C14:1 elevation and cardiomyopathy favour this disorder."
+      ],
+      "Carnitine palmitoyltransferase II deficiency": [
+        "This affects transport of long-chain fats.",
+        "Exercise-related muscle breakdown with elevated C16 and C18:1 suggests this."
+      ],
+      "Primary carnitine transporter deficiency": [
+        "A transport defect broadly lowers carnitine.",
+        "Very low free carnitine with cardiomyopathy suggests this."
+      ]
+    }
+  },
+  "25": {
+    "intro": "Large fatty acids need a transport system to enter mitochondria. Medium-chain fats can enter with much less help.",
+    "choices": {
+      "They directly activate CPT I": [
+        "They avoid the blocked transporter rather than activating it.",
+        "Low malonyl-CoA allows CPT I activity during fasting."
+      ],
+      "They enter through the long-chain acylcarnitine transporter": [
+        "That would still require the faulty shuttle.",
+        "Long-chain acylcarnitines use this transporter."
+      ],
+      "They undergo oxidation exclusively in peroxisomes": [
+        "Medium chains are readily oxidised in mitochondria.",
+        "Very-long-chain fats initially undergo shortening in peroxisomes."
+      ]
+    }
+  },
+  "26": {
+    "intro": "Stored fat is dismantled one fatty acid at a time. Hormone-sensitive lipase removes a fatty acid when two remain attached to glycerol.",
+    "choices": {
+      "Lipoprotein lipase": [
+        "It acts on circulating particles outside fat cells.",
+        "It clears triglycerides from chylomicrons and VLDL."
+      ],
+      "Adipose triglyceride lipase": [
+        "It acts one reaction earlier.",
+        "It converts triglyceride to diacylglycerol."
+      ],
+      "Hepatic lipase": [
+        "It acts on circulating lipoproteins near liver cells.",
+        "It remodels remnants and HDL."
+      ]
+    }
+  },
+  "27": {
+    "intro": "After eating, the liver builds fatty acids. Malonyl-CoA also stops newly made fats from immediately entering mitochondria to be burned.",
+    "choices": {
+      "Acetyl-CoA": [
+        "This supplies the starting carbon.",
+        "Acetyl-CoA carboxylase converts it to malonyl-CoA."
+      ],
+      "Citrate": [
+        "This carries carbon out of mitochondria.",
+        "It activates acetyl-CoA carboxylase when energy is plentiful."
+      ],
+      "Palmitoyl-CoA": [
+        "This is a long-chain end product.",
+        "It feeds back to inhibit acetyl-CoA carboxylase."
+      ]
+    }
+  },
+  "28": {
+    "intro": "Excess glucagon makes the liver behave as though the body were fasting, even with high blood glucose. It burns more fat and converts excess acetyl-CoA into ketones.",
+    "choices": {
+      "Both decrease": [
+        "This resembles the fed state.",
+        "Insulin suppresses both processes after eating."
+      ],
+      "Oxidation increases and ketogenesis decreases": [
+        "The extra acetyl-CoA favours ketone formation here.",
+        "Working muscle can increase fat oxidation without making ketones."
+      ],
+      "Oxidation decreases and ketogenesis increases": [
+        "Reduced fat breakdown limits the usual source of ketones.",
+        "High ketones despite low current production can reflect impaired ketone use."
+      ]
+    }
+  },
+  "29": {
+    "intro": "Intestinal cells must package dietary fat into chylomicrons before releasing it. Failed packaging leaves fat inside the cells and starves the blood of these particles.",
+    "choices": {
+      "Defective hepatic LDL receptors": [
+        "This slows LDL clearance.",
+        "Very high LDL and tendon xanthomas suggest this defect."
+      ],
+      "Deficient lipoprotein lipase activity": [
+        "This prevents chylomicron clearance so particles accumulate.",
+        "Creamy fasting plasma suggests this deficiency."
+      ],
+      "Impaired ABCA1-mediated cholesterol efflux": [
+        "This disrupts HDL formation.",
+        "Orange tonsils and very low HDL suggest Tangier disease."
+      ]
+    }
+  },
+  "30": {
+    "intro": "The enzyme works once normal plasma supplies its missing helper. ApoC-II switches on the enzyme that removes triglycerides from circulating fat particles.",
+    "choices": {
+      "Apolipoprotein B-48": [
+        "This provides structure rather than enzyme activation.",
+        "It forms the backbone of intestinal chylomicrons."
+      ],
+      "Apolipoprotein E": [
+        "This helps clear partly emptied particles.",
+        "It mediates hepatic remnant uptake."
+      ],
+      "Apolipoprotein A-I": [
+        "This helps HDL process cholesterol.",
+        "It activates LCAT."
+      ]
+    }
+  },
+  "31": {
+    "intro": "LDL carries cholesterol through the bloodstream. Liver receptors recognise a protein tag called apoB-100 and remove the whole particle.",
+    "choices": {
+      "LDL receptor binding to apoB-48": [
+        "ApoB-48 lacks the LDL receptor binding region.",
+        "It identifies intestinal chylomicrons whose remnants use apoE for uptake."
+      ],
+      "Scavenger receptor B1 binding to apoA-I": [
+        "This describes a different particle.",
+        "The liver receives cholesterol from HDL through this receptor."
+      ],
+      "LDL receptor binding to apoC-II": [
+        "ApoC-II activates an enzyme rather than binding the LDL receptor.",
+        "It promotes triglyceride removal by lipoprotein lipase."
+      ]
+    }
+  },
+  "32": {
+    "intro": "After triglycerides are removed, the leftover particles still contain cholesterol. ApoE lets the liver recognise and clear these remnants.",
+    "choices": {
+      "Apolipoprotein C-II": [
+        "This activates triglyceride breakdown earlier.",
+        "Its absence causes severe fasting chylomicronaemia."
+      ],
+      "Apolipoprotein B-100": [
+        "This identifies LDL for uptake.",
+        "Defective binding can cause isolated high LDL."
+      ],
+      "Apolipoprotein A-I": [
+        "This is the main HDL protein.",
+        "It helps collect cholesterol from tissues."
+      ]
+    }
+  },
+  "33": {
+    "intro": "HDL starts forming when cells transfer cholesterol to a small protein called apoA-I. Without that first transfer, cholesterol collects in tissues such as the tonsils.",
+    "choices": {
+      "LDL receptor uptake of apoB-100": [
+        "This clears LDL rather than forming HDL.",
+        "Its failure causes familial hypercholesterolaemia."
+      ],
+      "CETP transfer of esters to VLDL": [
+        "This exchanges lipids after HDL has formed.",
+        "Loss of CETP often raises HDL."
+      ],
+      "LCAT esterification of free cholesterol": [
+        "This packages cholesterol already delivered to HDL.",
+        "Deficiency can produce cloudy corneas, renal disease and low HDL."
+      ]
+    }
+  },
+  "34": {
+    "intro": "Humans cannot make the starting fats for the omega-6 and omega-3 families. Both must come from food.",
+    "choices": {
+      "Oleic acid and linoleic acid": [
+        "Oleic acid can be made in the body.",
+        "Oleic acid is the common omega-9 fat in olive oil."
+      ],
+      "Arachidonic acid and oleic acid": [
+        "Arachidonic acid can usually be made from linoleic acid.",
+        "It supplies the starting material for prostaglandins."
+      ],
+      "Palmitic acid and alpha-linolenic acid": [
+        "Palmitic acid can be synthesised from acetyl-CoA.",
+        "It is the main product of fatty acid synthase."
+      ]
+    }
+  },
+  "35": {
+    "intro": "Fatty acids that are too long for efficient mitochondrial processing must first be shortened in peroxisomes. Missing these organelles also disrupts brain development.",
+    "choices": {
+      "Lysosomes": [
+        "These digest material using acidic enzymes.",
+        "Storage of complex lipids such as sphingomyelin suggests lysosomal disease."
+      ],
+      "Mitochondria": [
+        "These handle shorter fats after initial shortening.",
+        "Medium-chain oxidation defects cause low ketones during fasting."
+      ],
+      "Smooth endoplasmic reticulum": [
+        "This synthesises lipids and metabolises drugs.",
+        "It performs omega oxidation that produces dicarboxylic acids."
+      ]
+    }
+  },
+  "36": {
+    "intro": "A block in fat burning leaves fragments of particular lengths attached to carnitine. Measuring the pattern helps locate the faulty enzyme.",
+    "choices": {
+      "A plasma amino acid profile": [
+        "This tests protein building blocks.",
+        "High branched-chain amino acids suggest maple syrup urine disease."
+      ],
+      "A serum lipoprotein panel": [
+        "This measures fat transport in blood.",
+        "Use it to assess high LDL or triglycerides."
+      ],
+      "A plasma very-long-chain fatty acid assay": [
+        "This targets a different organelle.",
+        "Suspected Zellweger syndrome calls for measurement of very-long-chain fats."
+      ]
+    }
+  },
+  "37": {
+    "intro": "VLDL is the liver’s main carrier of triglycerides. More VLDL means more circulating triglyceride even when LDL stays normal.",
+    "choices": {
+      "Isolated LDL elevation": [
+        "LDL is relatively normal here.",
+        "LDL receptor defects cause predominantly high LDL."
+      ],
+      "Isolated HDL deficiency": [
+        "Low HDL alone cannot account for excess VLDL.",
+        "Think of Tangier disease with orange tonsils."
+      ],
+      "Remnant hypercholesterolaemia": [
+        "This points to leftover particles rather than newly secreted VLDL.",
+        "ApoE dysfunction produces combined cholesterol and triglyceride elevation."
+      ]
+    }
+  },
+  "38": {
+    "intro": "Opening a double helix twists the DNA farther ahead. Helicase separates the strands and topoisomerase temporarily cuts and reseals DNA to release the twist.",
+    "choices": {
+      "Topoisomerase opens DNA and helicase relieves tension": [
+        "The roles are reversed.",
+        "Topoisomerase relieves supercoiling while helicase opens the fork."
+      ],
+      "Primase opens DNA and ligase relieves tension": [
+        "Neither performs those jobs.",
+        "Primase supplies a starting RNA segment and ligase seals gaps between fragments."
+      ],
+      "Helicase opens DNA and polymerase relieves tension": [
+        "Polymerase adds DNA rather than relieving tension.",
+        "Helicase and polymerase cooperate to unwind and copy DNA."
+      ]
+    }
+  },
+  "39": {
+    "intro": "Bacteria start each new DNA fragment with a short RNA primer. Removing that temporary starter requires an enzyme that cuts from its front end.",
+    "choices": {
+      "DNA polymerase I 3′→5′ exonuclease": [
+        "This cuts from the growing end.",
+        "Polymerase I uses this activity to proofread replacement DNA."
+      ],
+      "DNA polymerase III 3′→5′ exonuclease": [
+        "This corrects copying mistakes rather than removing primers.",
+        "Polymerase III uses it to remove a mismatched terminal base."
+      ],
+      "DNA polymerase III 5′→3′ polymerase": [
+        "This adds nucleotides rather than removing RNA.",
+        "It extends new DNA during bacterial replication."
+      ]
+    }
+  },
+  "40": {
+    "intro": "The fragments contain all the right bases but the sugar-phosphate backbone is still broken. Ligase seals the break.",
+    "choices": {
+      "A hydrogen bond between opposite bases": [
+        "Hydrogen bonds join opposite strands.",
+        "They hold complementary bases together."
+      ],
+      "A glycosidic bond between base and sugar": [
+        "The bases are already attached to their sugars.",
+        "Breaking this bond removes a damaged base during base excision repair."
+      ],
+      "A phosphoanhydride bond between adjacent nucleotides": [
+        "Adjacent DNA residues are joined through sugars and phosphate.",
+        "Phosphoanhydride bonds link neighbouring phosphates within ATP."
+      ]
+    }
+  },
+  "41": {
+    "intro": "Copying linear DNA leaves a gap at the end of one new strand. Telomerase adds extra DNA to the exposed end so important sequences are protected.",
+    "choices": {
+      "Telomerase extends the 5′ end using its own RNA": [
+        "DNA is added to a free 3′ end.",
+        "The 5′ end of the opposite strand is where a gap remains after primer removal."
+      ],
+      "Primase replaces terminal DNA with stable RNA": [
+        "Primer RNA is temporary.",
+        "Primase supplies the starting point for ordinary DNA synthesis."
+      ],
+      "Ligase extends the 3′ end without a template": [
+        "Ligase seals existing ends without adding repeats.",
+        "It joins neighbouring DNA fragments after their gaps are filled."
+      ]
+    }
+  },
+  "42": {
+    "intro": "Tendon pain is a clue to a fluoroquinolone antibiotic. These drugs interfere with the enzymes that untwist and separate bacterial DNA.",
+    "choices": {
+      "DNA polymerase I and primase": [
+        "These enzymes handle primers.",
+        "Polymerase I removes bacterial RNA primers and primase makes them."
+      ],
+      "RNA polymerase and DNA ligase": [
+        "Neither is the target of this drug class.",
+        "Rifampicin inhibits bacterial RNA polymerase and ligase seals DNA breaks."
+      ],
+      "Topoisomerase I and helicase": [
+        "Fluoroquinolones target bacterial type II topoisomerases.",
+        "Irinotecan targets human topoisomerase I in cancer treatment."
+      ]
+    }
+  },
+  "43": {
+    "intro": "Cells need messenger RNA to carry protein instructions from DNA to ribosomes. Death cap toxin blocks the enzyme that writes this message.",
+    "choices": {
+      "Pre-rRNA made by RNA polymerase I": [
+        "Polymerase I is relatively resistant.",
+        "It produces the precursor of 18S, 5.8S and 28S ribosomal RNA."
+      ],
+      "Pre-tRNA made by RNA polymerase III": [
+        "Polymerase III is less sensitive than II.",
+        "It produces the RNA adaptors that carry amino acids."
+      ],
+      "5S rRNA made by RNA polymerase III": [
+        "This is a ribosomal component rather than a protein message.",
+        "Polymerase III makes the small 5S ribosomal RNA."
+      ]
+    }
+  },
+  "44": {
+    "intro": "A promoter marks where copying a gene into RNA should begin. Damaging it prevents the copying machinery from gathering properly.",
+    "choices": {
+      "Recruitment of ribosomes to the start codon": [
+        "Ribosomes attach after the message exists.",
+        "This is translation initiation in the cytoplasm."
+      ],
+      "Recognition of the intron branch point": [
+        "Introns can only be removed after transcription begins.",
+        "This site helps form the loop during RNA splicing."
+      ],
+      "Binding of release factors to the stop codon": [
+        "This occurs at the end of protein synthesis.",
+        "Release factors free the completed protein."
+      ]
+    }
+  },
+  "45": {
+    "intro": "An idle messenger RNA can be stored or dismantled in small clusters in the cytoplasm called processing bodies.",
+    "choices": {
+      "Addition of the initial 5′ cap": [
+        "Capping occurs before export.",
+        "It protects the front of a newly forming RNA message."
+      ],
+      "Splicing of the primary transcript": [
+        "Splicing usually precedes export.",
+        "It removes introns from nuclear RNA."
+      ],
+      "Cleavage at the nuclear polyadenylation site": [
+        "This is part of nuclear processing.",
+        "It prepares the end for addition of the poly(A) tail."
+      ]
+    }
+  },
+  "46": {
+    "intro": "Ultraviolet light can join adjacent DNA bases and bend the helix. The cell repairs this by cutting out a short stretch around the damage.",
+    "choices": {
+      "Base excision repair": [
+        "This targets small individual base defects.",
+        "It removes uracil produced by cytosine damage."
+      ],
+      "Mismatch repair": [
+        "This fixes copying mistakes.",
+        "It corrects wrongly paired bases in newly made DNA."
+      ],
+      "Homologous recombination": [
+        "This repairs broken chromosomes.",
+        "It uses a sister DNA copy after a double-strand break."
+      ]
+    }
+  },
+  "47": {
+    "intro": "Uracil belongs in RNA. When it appears in DNA, a specialised enzyme must first remove that individual base.",
+    "choices": {
+      "AP endonuclease 1": [
+        "It cuts the backbone after the base is gone.",
+        "It acts at an empty base site."
+      ],
+      "DNA ligase I": [
+        "It seals the final nick.",
+        "It finishes repair after replacement DNA has been added."
+      ],
+      "DNA polymerase beta": [
+        "It fills a gap rather than removing uracil.",
+        "It inserts the replacement nucleotide during short-patch repair."
+      ]
+    }
+  },
+  "48": {
+    "intro": "Short repeated DNA sequences are easy to miscopy. If the proofreading system misses a loop, the number of repeats changes.",
+    "choices": {
+      "Pyrimidine dimers due to failed nucleotide excision": [
+        "Dimers arise from UV damage.",
+        "Sun sensitivity and early skin cancers suggest xeroderma pigmentosum."
+      ],
+      "Abasic sites due to failed base excision": [
+        "An empty base position differs from an extra repeat.",
+        "These sites arise after a glycosylase removes a base."
+      ],
+      "Double-strand gaps due to failed recombination": [
+        "This involves breaks in both strands.",
+        "BRCA defects impair accurate repair of such breaks."
+      ]
+    }
+  },
+  "49": {
+    "intro": "Once DNA has been copied, the intact sister copy provides a guide for repairing a broken chromosome. BRCA2 helps the cell use that guide.",
+    "choices": {
+      "Nonhomologous end joining": [
+        "This directly joins ends without a full template.",
+        "It is useful before DNA replication in G1."
+      ],
+      "Mismatch repair": [
+        "This corrects copying errors rather than severed strands.",
+        "Its failure causes microsatellite instability."
+      ],
+      "Nucleotide excision repair": [
+        "This removes bulky chemical damage.",
+        "It repairs UV-induced pyrimidine dimers."
+      ]
+    }
+  },
+  "50": {
+    "intro": "A new RNA message contains sections that must be removed. Signals at their edges tell the cell exactly where to cut and join.",
+    "choices": {
+      "The upstream TATA box": [
+        "The promoter influences RNA quantity.",
+        "A damaged promoter can reduce transcription initiation."
+      ],
+      "The ribosomal start codon": [
+        "The start codon directs protein synthesis.",
+        "A mutation here can prevent translation from starting."
+      ],
+      "The polyadenylation signal": [
+        "This marks the end of the transcript.",
+        "Its disruption can impair cleavage and poly(A) addition."
+      ]
+    }
+  },
+  "51": {
+    "intro": "Cells read the message three letters at a time. A change that replaces a word for an amino acid with a stop signal shortens the protein.",
+    "choices": {
+      "It replaces tryptophan with glycine": [
+        "TGA is a stop signal.",
+        "Changing TGG to GGG would substitute glycine for tryptophan."
+      ],
+      "It preserves the original amino acid": [
+        "The new codon no longer specifies tryptophan.",
+        "A change from GAA to GAG preserves glutamate."
+      ],
+      "It shifts all downstream reading frames": [
+        "No bases were added or removed.",
+        "Deleting one coding base shifts the reading frame."
+      ]
+    }
+  },
+  "52": {
+    "intro": "The genetic code is read in groups of three. Removing a whole group preserves the boundaries of later groups, but removing two letters shifts them.",
+    "choices": {
+      "Only the three-base deletion shifts the reading frame": [
+        "Three bases preserve the frame.",
+        "A one- or two-base deletion shifts it."
+      ],
+      "Both deletions shift the reading frame equally": [
+        "The sizes differ in divisibility by three.",
+        "Deletions of one and four bases produce the same frame offset."
+      ],
+      "Only the two-base deletion removes an entire codon": [
+        "Two bases are fewer than a codon.",
+        "An aligned three-base deletion removes one complete codon."
+      ]
+    }
+  },
+  "53": {
+    "intro": "Bacterial ribosomes use a short sequence on messenger RNA to line up with the correct starting point.",
+    "choices": {
+      "The Kozak consensus sequence": [
+        "This is the eukaryotic signal.",
+        "It helps a scanning ribosome recognise the start codon in human cells."
+      ],
+      "The Pribnow box": [
+        "This acts on DNA before an RNA message exists.",
+        "It helps bacterial RNA polymerase initiate transcription."
+      ],
+      "The transcription terminator": [
+        "This marks the end of copying.",
+        "It signals bacterial RNA polymerase to release the transcript."
+      ]
+    }
+  },
+  "54": {
+    "intro": "After adding an amino acid, the ribosome must move forward by one codon. Blocking eEF-2 freezes that movement.",
+    "choices": {
+      "Charging of tRNA with amino acids": [
+        "Loading amino acids happens separately.",
+        "Aminoacyl-tRNA synthetases attach amino acids to their matching adaptors."
+      ],
+      "Recruitment of the small ribosomal subunit": [
+        "The toxin acts after initiation.",
+        "Recruitment is needed when a ribosome first binds the message."
+      ],
+      "Peptide bond formation by ribosomal RNA": [
+        "Bond formation and movement are separate.",
+        "The large ribosomal subunit catalyses the peptide bond."
+      ]
+    }
+  },
+  "55": {
+    "intro": "Antibiotic resistance shows that a cell received the carrier DNA. The carrier may still be empty because it already contained the resistance gene.",
+    "choices": {
+      "The marker selects only inserts in reverse orientation": [
+        "Resistance does not report direction.",
+        "An orientation-specific test can distinguish forward and reverse inserts."
+      ],
+      "The origin requires an inserted gene to function": [
+        "The vector already has a working origin.",
+        "An origin allows a plasmid to replicate independently of its insert."
+      ],
+      "The cloning site itself confers resistance": [
+        "A cloning site is a location rather than a resistance gene.",
+        "An insert disrupting a marker can change the marker’s behaviour."
+      ]
+    }
+  },
+  "56": {
+    "intro": "A heterozygote carries two different versions of a gene. One copy stays whole and the other splits into two fragments.",
+    "choices": {
+      "600 and 300 base pairs only": [
+        "The uncut copy is missing.",
+        "Both copies would need to carry the new cut site."
+      ],
+      "900 base pairs only": [
+        "This misses both smaller fragments.",
+        "Neither copy would have the new site."
+      ],
+      "900 and 600 base pairs only": [
+        "The smaller product is missing from the expected pattern.",
+        "It could look this way if the 300-base fragment ran off the gel."
+      ]
+    }
+  },
+  "57": {
+    "intro": "Protein level depends on how fast cells make a protein and how fast they remove it. The amount of messenger RNA alone cannot tell you either rate.",
+    "choices": {
+      "Reduced translation or faster protein degradation": [
+        "Both changes reduce protein abundance.",
+        "They fit falling protein with stable RNA."
+      ],
+      "Reduced ribosome loading or increased proteolysis": [
+        "Fewer ribosomes or faster breakdown lowers output.",
+        "These mechanisms explain protein loss despite normal transcription."
+      ],
+      "Faster protein degradation or impaired initiation": [
+        "Both effects oppose protein accumulation.",
+        "They fit a shorter protein lifetime or reduced production."
+      ]
+    }
+  },
+  "58": {
+    "intro": "An antibody recognises a small surface feature called an epitope. Two different molecules can compete if their surfaces fit the same binding site.",
+    "choices": {
+      "An identical immunoglobulin isotype": [
+        "Isotype describes the antibody rather than the target.",
+        "Two IgG antibodies share a heavy-chain class."
+      ],
+      "A shared antibody constant region": [
+        "The constant region controls immune functions rather than antigen recognition.",
+        "It explains similar downstream effects of antibodies with different targets."
+      ],
+      "A common Fc receptor": [
+        "An Fc receptor binds the antibody tail.",
+        "It helps immune cells recognise antibody-coated targets."
+      ]
+    }
+  },
+  "59": {
+    "intro": "Influenza stores its genetic information in separate pieces. A virus inheriting whole pieces from two parents can suddenly acquire a very different surface protein.",
+    "choices": {
+      "Point mutations causing antigenic drift": [
+        "Point mutations change individual letters.",
+        "Gradual seasonal changes are antigenic drift."
+      ],
+      "Complementation of viral proteins": [
+        "Borrowed proteins do not permanently replace genome segments.",
+        "Complementation can temporarily rescue a missing viral function."
+      ],
+      "Homologous recombination within one segment": [
+        "This exchanges material within a segment.",
+        "Recombination produces a mosaic sequence instead of exchanging intact segments."
+      ]
+    }
+  },
+  "60": {
+    "intro": "Several resistance genes can travel together on a small separate DNA molecule. Losing that one molecule can remove several traits at once.",
+    "choices": {
+      "Independent back mutations in several genes": [
+        "Several exact reversions together are unlikely.",
+        "A single back mutation can restore a single altered gene."
+      ],
+      "Acquisition of a new resistance cassette": [
+        "Acquisition generally adds resistance.",
+        "It explains a newly resistant strain."
+      ],
+      "Chromosomal integration of an intact resistance operon": [
+        "An intact integrated cluster usually persists.",
+        "Integration can explain stable inheritance even after plasmid loss."
+      ]
+    }
+  },
+  "61": {
+    "intro": "Proteins destined for secretion need an address label that directs the working ribosome to the endoplasmic reticulum. Without it, the ribosome stays in the cytoplasm.",
+    "choices": {
+      "On rough ER-bound ribosomes": [
+        "The targeting signal is missing.",
+        "An intact signal directs secreted proteins to rough ER."
+      ],
+      "On mitochondrial ribosomes": [
+        "Losing a secretion signal does not redirect translation there.",
+        "Mitochondrial ribosomes translate messages encoded by mitochondrial DNA."
+      ],
+      "On ribosomes inside the nucleolus": [
+        "The nucleolus assembles ribosomal parts rather than translating secreted proteins.",
+        "It is the site of much ribosomal RNA synthesis."
+      ]
+    }
+  },
+  "62": {
+    "intro": "Newly made proteins travel in coated membrane packages. COPII carries cargo from the endoplasmic reticulum to the Golgi for further processing.",
+    "choices": {
+      "COPI": [
+        "This mainly moves cargo backwards.",
+        "It returns escaped ER proteins from the Golgi."
+      ],
+      "Clathrin": [
+        "This coats different routes.",
+        "It mediates receptor uptake from the surface and Golgi transport to endosomes."
+      ],
+      "Caveolin": [
+        "This forms surface pockets.",
+        "It helps make caveolae in endothelial cells."
+      ]
+    }
+  },
+  "63": {
+    "intro": "A channel must fold correctly before it can reach the cell surface. Removing phenylalanine makes much of the new protein fail this inspection.",
+    "choices": {
+      "Mature CFTR is rapidly recycled to the surface": [
+        "Efficient recycling would maintain surface channels.",
+        "It describes reuse of properly folded membrane proteins."
+      ],
+      "CFTR transcription is prevented by promoter methylation": [
+        "This deletion changes protein structure rather than switching off the gene.",
+        "Promoter methylation can reduce RNA production."
+      ],
+      "CFTR is secreted after cleavage of its membrane domains": [
+        "CFTR must stay embedded in a membrane.",
+        "Cleavage can release a soluble fragment from some membrane-bound signalling proteins."
+      ]
+    }
+  },
+  "64": {
+    "intro": "Sweat ducts recover salt before sweat leaves the skin. Airways move chloride out to keep the mucus moist. Losing one channel therefore causes salty sweat and dry mucus.",
+    "choices": {
+      "CFTR mediates ductal secretion and airway reabsorption": [
+        "The directions are reversed.",
+        "Sweat ducts absorb chloride while airway cells secrete it."
+      ],
+      "CFTR mediates chloride secretion in both tissues": [
+        "Sweat ducts normally recover chloride.",
+        "Chloride secretion occurs in airways and intestinal crypts."
+      ],
+      "CFTR mediates chloride absorption in both tissues": [
+        "Airways need chloride secretion to hydrate mucus.",
+        "Chloride absorption is the key role in sweat ducts."
+      ]
+    }
+  },
+  "65": {
+    "intro": "Moving cilia bend when a motor slides neighbouring microtubules past each other. Defective movement leaves mucus and bacteria trapped in the airway.",
+    "choices": {
+      "Kinesin-1": [
+        "This motor carries cargo rather than bending cilia.",
+        "It moves vesicles towards an axon terminal."
+      ],
+      "Myosin II": [
+        "This motor works on actin.",
+        "It powers muscle contraction."
+      ],
+      "Cytoplasmic actin": [
+        "Actin is a structural filament rather than the ciliary motor.",
+        "It supports intestinal microvilli."
+      ]
+    }
+  },
+  "66": {
+    "intro": "Glucose needs a protein doorway to cross the oily membrane. Moving downhill through that doorway requires no energy input.",
+    "choices": {
+      "Simple diffusion": [
+        "Simple diffusion needs no carrier and does not show carrier saturation.",
+        "Oxygen crosses membranes this way."
+      ],
+      "Primary active transport": [
+        "The carrier is not using ATP directly.",
+        "The sodium-potassium pump splits ATP."
+      ],
+      "Secondary active transport": [
+        "No other solute supplies energy here.",
+        "Intestinal glucose uptake uses a sodium gradient to move glucose uphill."
+      ]
+    }
+  },
+  "67": {
+    "intro": "IgA is too large to cross a membrane by itself. A receptor carries it across the cell in small vesicles before releasing it into milk.",
+    "choices": {
+      "Paracellular diffusion through tight junctions": [
+        "This would pass between cells rather than through them.",
+        "Water and small solutes can cross leaky junctions."
+      ],
+      "Release from ruptured epithelial cells": [
+        "Normal antibody secretion preserves the barrier.",
+        "Cell rupture releases intracellular contents during injury."
+      ],
+      "Direct passage through a membrane channel": [
+        "An antibody is too large for an ion channel.",
+        "Chloride passes through CFTR this way."
+      ]
+    }
+  },
+  "68": {
+    "intro": "A chain of ubiquitin molecules can label a damaged protein for destruction by the proteasome, the cell’s protein recycling machinery.",
+    "choices": {
+      "Mannose 6-phosphate groups": [
+        "This targets a different destination.",
+        "It directs digestive enzymes to lysosomes."
+      ],
+      "N-terminal signal peptides": [
+        "This guides a growing protein into the secretory pathway.",
+        "It directs a ribosome to the rough ER."
+      ],
+      "C-terminal ER retention sequences": [
+        "These signals prevent loss of resident proteins.",
+        "KDEL helps return soluble proteins to the ER."
+      ]
+    }
+  },
+  "69": {
+    "intro": "Intestinal lining wears out quickly and needs constant replacement. Liver cells usually rest but can restart division after injury.",
+    "choices": {
+      "Gut cells remain in G0 and hepatocytes enter S directly": [
+        "Resting liver cells pass through G1 before copying DNA.",
+        "Quiescent liver cells return to G1 during regeneration."
+      ],
+      "Both populations stay permanently in G0": [
+        "Both tissues retain the ability to divide.",
+        "Mature neurons are a classic permanently nondividing population."
+      ],
+      "Hepatocytes cycle continuously and gut cells rarely divide": [
+        "Normal turnover is reversed here.",
+        "Intestinal crypt cells divide frequently while healthy liver cells mostly rest."
+      ]
+    }
+  },
+  "70": {
+    "intro": "Once a cell finishes copying its DNA, it checks the copies and prepares to divide. This interval is G2.",
+    "choices": {
+      "G1": [
+        "DNA has not yet been copied in G1.",
+        "This phase prepares the cell for DNA synthesis."
+      ],
+      "S phase": [
+        "DNA copying is already complete.",
+        "Replication occurs during S phase."
+      ],
+      "Metaphase": [
+        "Mitosis has not yet begun.",
+        "Chromosomes align at the cell equator during metaphase."
+      ]
+    }
+  },
+  "71": {
+    "intro": "High-risk HPV disables two safeguards against uncontrolled division. E6 removes the damage response and E7 releases the brake on DNA copying.",
+    "choices": {
+      "E6 inhibits Rb and E7 promotes p53 degradation": [
+        "The viral proteins have been swapped.",
+        "Match E6 with p53 and E7 with Rb."
+      ],
+      "E6 activates p53 and E7 stabilises Rb": [
+        "These actions would strengthen growth control.",
+        "Activated p53 and functional Rb help stop damaged cells from dividing."
+      ],
+      "E6 inhibits E2F and E7 induces p21": [
+        "These changes would slow cell division.",
+        "Rb normally restrains E2F and p53 can induce p21."
+      ]
+    }
+  },
+  "72": {
+    "intro": "A pancreatic beta cell senses glucose by burning it to make ATP. Rising ATP changes the electrical charge of the cell and triggers insulin release.",
+    "choices": {
+      "ATP-sensitive potassium channels open": [
+        "Opening these channels keeps the cell electrically quiet.",
+        "Low glucose or diazoxide opens them."
+      ],
+      "Voltage-gated calcium channels close": [
+        "Closing calcium channels would limit secretion.",
+        "Calcium entry falls as the membrane repolarises."
+      ],
+      "Chloride channels open to hyperpolarise the cell": [
+        "This would oppose the electrical change needed for secretion.",
+        "An inhibitory chloride current can quiet mature neurons."
+      ]
+    }
+  },
+  "73": {
+    "intro": "Insulin binds a receptor that adds phosphate groups to tyrosine residues. Those chemical tags relay the message to take up and store nutrients.",
+    "choices": {
+      "Receptor serine/threonine kinase activity": [
+        "This modifies different amino acids.",
+        "TGF-beta receptors use serine and threonine kinase activity."
+      ],
+      "G protein-coupled adenylyl cyclase activation": [
+        "Insulin does not signal through this receptor family.",
+        "Glucagon stimulates liver cAMP through Gs."
+      ],
+      "Cytosolic receptor translocation to DNA": [
+        "Insulin acts at the cell surface.",
+        "Cortisol binds an intracellular receptor that regulates gene transcription."
+      ]
+    }
+  },
+  "74": {
+    "intro": "Gs acts like a switch that stays on while it holds GTP. Without the ability to break down GTP, it keeps producing the signal to make cAMP.",
+    "choices": {
+      "cAMP remains suppressed": [
+        "Gs stimulates rather than inhibits this pathway.",
+        "Persistent Gi activation would suppress cAMP."
+      ],
+      "cAMP returns to baseline after a brief pulse": [
+        "The molecular off switch is defective.",
+        "Normal GTP hydrolysis ends a short pulse."
+      ],
+      "IP₃ rises without any change in cAMP": [
+        "This uses a different G protein.",
+        "Gq activates phospholipase C to generate IP₃."
+      ]
+    }
+  },
+  "75": {
+    "intro": "Phenylephrine tells blood vessels to tighten. Its receptor triggers an enzyme to split one membrane lipid into two signalling molecules.",
+    "choices": {
+      "cAMP and protein kinase A": [
+        "This is a different signalling route.",
+        "Beta receptors use Gs to raise cAMP and activate protein kinase A."
+      ],
+      "IP₃ and cyclic GMP": [
+        "Cyclic GMP does not come from splitting the lipid.",
+        "Nitric oxide raises cyclic GMP to relax vessels."
+      ],
+      "Calcium and calmodulin": [
+        "These act after IP₃ has been made.",
+        "Calcium binds calmodulin to activate the machinery of contraction."
+      ]
+    }
+  },
+  "76": {
+    "intro": "Dopamine normally keeps prolactin secretion low. Blocking its receptor removes that restraint, so prolactin rises.",
+    "choices": {
+      "Gs activation of adenylyl cyclase": [
+        "This raises rather than lowers cAMP.",
+        "Beta-adrenergic receptors use Gs."
+      ],
+      "Gq activation of phospholipase C": [
+        "This pathway raises intracellular calcium.",
+        "Alpha-1 receptors activate Gq."
+      ],
+      "Receptor tyrosine kinase activation": [
+        "Dopamine uses a G protein receptor.",
+        "Insulin signals through a receptor tyrosine kinase."
+      ]
+    }
+  },
+  "77": {
+    "intro": "Airway muscle relaxes when fewer myosin molecules can pull on actin. Albuterol reduces the activity of the enzyme that enables this pulling.",
+    "choices": {
+      "Increased myosin light-chain phosphorylation": [
+        "More phosphorylation promotes contraction.",
+        "It increases during bronchoconstriction."
+      ],
+      "Increased calcium binding to calmodulin": [
+        "This would activate the contraction enzyme.",
+        "Calcium binds calmodulin when airway muscle contracts."
+      ],
+      "Increased release of calcium through IP₃ receptors": [
+        "This raises cytoplasmic calcium and promotes narrowing.",
+        "Muscarinic M3 stimulation increases IP₃ in airway muscle."
+      ]
+    }
+  },
+  "78": {
+    "intro": "These hormones can reach receptors inside cells. The steroid receptor usually travels to the nucleus after binding, while the thyroid hormone receptor is already there.",
+    "choices": {
+      "Both receptors are on the plasma membrane": [
+        "Both classical receptors act inside the cell.",
+        "Insulin and glucagon both bind surface receptors."
+      ],
+      "Glucocorticoid receptors are nuclear and T3 receptors cytosolic": [
+        "The usual resting locations are reversed.",
+        "Activated glucocorticoid receptors move into the nucleus where T3 receptors already reside."
+      ],
+      "Both receptors normally signal through cytosolic G proteins": [
+        "These receptors regulate DNA transcription directly.",
+        "Glucagon and adrenaline use surface receptors linked to G proteins."
+      ]
+    }
+  },
+  "79": {
+    "intro": "NF-κB turns on inflammatory genes. Its inhibitor IκB normally keeps it outside the nucleus, so removing the inhibitor releases the signal.",
+    "choices": {
+      "IκB binds NF-κB more tightly": [
+        "Tighter binding keeps the signal trapped.",
+        "Binding restrains NF-κB in resting cells."
+      ],
+      "IκB is stabilised by deubiquitination": [
+        "A stable inhibitor would prevent activation.",
+        "Preventing inhibitor breakdown dampens the inflammatory response."
+      ],
+      "IκB masks the nuclear localisation sequence": [
+        "Masking blocks nuclear entry.",
+        "This explains how IκB keeps the inactive complex in the cytoplasm."
+      ]
+    }
+  },
+  "80": {
+    "intro": "DNA is wound around proteins called histones. Adding acetyl groups loosens the grip and makes genes easier to read.",
+    "choices": {
+      "Deacetylated histones recruit more RNA polymerase": [
+        "Removing acetyl groups usually tightens the packaging.",
+        "Histone deacetylation often accompanies gene silencing."
+      ],
+      "Histone acetylation strengthens histone–DNA binding": [
+        "Acetylation neutralises positive charges.",
+        "Deacetylated lysines bind negatively charged DNA more strongly."
+      ],
+      "Increased promoter DNA methylation opens chromatin": [
+        "Promoter methylation usually suppresses transcription.",
+        "It can silence tumour suppressor genes."
+      ]
+    }
+  },
+  "81": {
+    "intro": "A seizure involves excessive nerve firing. Benzodiazepines amplify a fast inhibitory signal by helping GABA open a chloride channel more often.",
+    "choices": {
+      "A GABA-B G protein-coupled receptor": [
+        "GABA-B acts indirectly and more slowly.",
+        "Baclofen activates this receptor to reduce spasticity."
+      ],
+      "An NMDA ligand-gated cation channel": [
+        "NMDA usually carries an excitatory signal.",
+        "Ketamine blocks this glutamate receptor."
+      ],
+      "A voltage-gated sodium channel": [
+        "Benzodiazepines enhance GABA rather than blocking sodium entry.",
+        "Phenytoin reduces repetitive firing through sodium channel blockade."
+      ]
+    }
+  },
+  "82": {
+    "intro": "POMC is one long inactive protein. Different tissues cut that same chain at different places to release active hormones.",
+    "choices": {
+      "Alternative splicing before translation": [
+        "The question starts after translation.",
+        "Alternative splicing produces different RNA messages from the same gene."
+      ],
+      "Differential promoter selection": [
+        "Promoter choice happens before the protein exists.",
+        "It can change where transcription starts."
+      ],
+      "Tissue-specific codon reassignment": [
+        "The tissues use the same genetic code.",
+        "A few codons have different meanings in mitochondrial translation."
+      ]
+    }
+  },
+  "83": {
+    "intro": "The spindle moves chromosomes by growing and shortening its fibres. Locking the fibres in place prevents movement just as losing them would.",
+    "choices": {
+      "Chromosome movement requires actin depolymerisation alone": [
+        "The spindle uses microtubules rather than actin alone.",
+        "Actin and myosin pinch the dividing cell into two."
+      ],
+      "Microtubule stability prevents DNA synthesis in S phase": [
+        "DNA has already been copied by mitosis.",
+        "Antimetabolites such as methotrexate interfere with S phase."
+      ],
+      "Stable microtubules directly inhibit histone synthesis": [
+        "Histone synthesis is not the direct target.",
+        "Histone production normally rises while new DNA is packaged in S phase."
+      ]
+    }
+  },
+  "84": {
+    "intro": "Lysosomes digest waste. Newly made digestive enzymes need a sugar tag to reach those compartments instead of being released outside the cell.",
+    "choices": {
+      "Glucose 6-phosphate": [
+        "This is a metabolic intermediate rather than a delivery tag.",
+        "It traps incoming glucose in a cell."
+      ],
+      "Ubiquitin": [
+        "This commonly directs proteins to a different disposal system.",
+        "Polyubiquitin targets proteins to the proteasome."
+      ],
+      "N-acetylneuraminic acid": [
+        "This surface sugar does not route lysosomal enzymes.",
+        "It supplies negative charge to many cell surface molecules."
+      ]
+    }
+  },
+  "85": {
+    "intro": "Gaucher disease fills scavenger cells with undigested fat. The enlarged cells crowd the spleen and bone marrow, causing bone pain and a wrinkled appearance.",
+    "choices": {
+      "Sphingomyelin in Niemann–Pick disease": [
+        "This gives foamy rather than wrinkled cells.",
+        "Organ enlargement with foamy macrophages suggests acid sphingomyelinase deficiency."
+      ],
+      "GM2 ganglioside in Tay–Sachs disease": [
+        "This primarily accumulates in neurons.",
+        "Regression and a cherry-red macula without organ enlargement suggest Tay–Sachs."
+      ],
+      "Globotriaosylceramide in Fabry disease": [
+        "This often affects vessels and kidneys.",
+        "Burning extremities and angiokeratomas suggest Fabry disease."
+      ]
+    }
+  },
+  "86": {
+    "intro": "Tay–Sachs disease prevents nerve cells from breaking down a membrane lipid called GM2. The resulting injury causes progressive loss of skills.",
+    "choices": {
+      "Sphingomyelin": [
+        "This usually enlarges the liver and spleen as well.",
+        "Think of infantile Niemann–Pick type A."
+      ],
+      "Glucocerebroside": [
+        "This causes prominent bone and spleen involvement.",
+        "Think of Gaucher cells with crumpled cytoplasm."
+      ],
+      "Galactocerebroside": [
+        "This points to a myelin disorder.",
+        "Galactocerebrosidase deficiency causes Krabbe disease."
+      ]
+    }
+  },
+  "87": {
+    "intro": "A cherry-red macula can occur in several storage diseases. Enlarged abdominal organs and foamy cells point to sphingomyelin accumulating throughout the body.",
+    "choices": {
+      "Hexosaminidase A": [
+        "Tay–Sachs usually spares liver and spleen.",
+        "Think of a cherry-red spot with exaggerated startle and regression alone."
+      ],
+      "Glucocerebrosidase": [
+        "This produces wrinkled storage cells.",
+        "Bone crises and splenomegaly favour Gaucher disease."
+      ],
+      "Alpha-galactosidase A": [
+        "This causes a different pattern of lipid storage.",
+        "Neuropathic pain with kidney disease suggests Fabry disease."
+      ]
+    }
+  },
+  "88": {
+    "intro": "Myelin is the insulating layer around nerves. In metachromatic leukodystrophy, sulfatides accumulate, damage this insulation and change the colour of special stains.",
+    "choices": {
+      "Galactocerebrosidase": [
+        "This causes globoid cells instead.",
+        "Think of Krabbe disease with progressive infantile stiffness."
+      ],
+      "Acid sphingomyelinase": [
+        "This causes sphingomyelin storage.",
+        "Foamy cells and organ enlargement suggest Niemann–Pick A or B."
+      ],
+      "Alpha-L-iduronidase": [
+        "This affects complex sugar breakdown.",
+        "Coarse facial features and cloudy corneas suggest Hurler syndrome."
+      ]
+    }
+  },
+  "89": {
+    "intro": "Oligodendrocytes make the insulation around brain nerve fibres. In Krabbe disease, psychosine accumulates and kills these cells.",
+    "choices": {
+      "Sulfatide": [
+        "This produces metachromatic staining.",
+        "It accumulates in arylsulfatase A deficiency."
+      ],
+      "GM2 ganglioside": [
+        "This accumulates mainly in neurons.",
+        "Think of Tay–Sachs with a cherry-red spot."
+      ],
+      "Globotriaosylceramide": [
+        "This affects small vessels and kidneys.",
+        "It accumulates in Fabry disease."
+      ]
+    }
+  },
+  "90": {
+    "intro": "Burning hands and feet, dark red skin spots and kidney damage are clues to Fabry disease. A missing enzyme allows fat to accumulate in multiple organs.",
+    "choices": {
+      "Beta-glucocerebrosidase": [
+        "Its deficiency causes a different storage disease.",
+        "Think of Gaucher disease with splenomegaly and bone pain."
+      ],
+      "Galactocerebrosidase": [
+        "Its loss causes severe myelin damage.",
+        "Globoid cells point to Krabbe disease."
+      ],
+      "Iduronate 2-sulfatase": [
+        "This breaks down complex sugars rather than the Fabry lipid.",
+        "Clear corneas and coarse facial features suggest Hunter syndrome."
+      ]
+    }
+  },
+  "91": {
+    "intro": "Both diseases prevent breakdown of the same complex sugars. Cloudy corneas favour Hurler, while affected men on the mother’s side suggest X-linked Hunter syndrome.",
+    "choices": {
+      "Hunter and Hurler syndromes, respectively": [
+        "The eye findings are reversed.",
+        "Hunter would fit the first child if he had clear corneas and X-linked inheritance."
+      ],
+      "Hurler syndrome in both children": [
+        "The second family history favours X-linked disease.",
+        "Both children with cloudy corneas and alpha-L-iduronidase deficiency would fit Hurler."
+      ],
+      "Hunter syndrome in both children": [
+        "The first child has corneal clouding.",
+        "Both boys with clear corneas and iduronate sulfatase deficiency would fit Hunter."
+      ]
+    }
+  },
+  "92": {
+    "intro": "Three collagen chains wind tightly around one another. Glycine has only a hydrogen as its side group, leaving room at the centre of the twist.",
+    "choices": {
+      "Glycine supplies the hydroxyl groups for crosslinking": [
+        "Glycine lacks a hydroxyl side group.",
+        "Proline and lysine are hydroxylated during collagen processing."
+      ],
+      "Alanine removes a required positive charge": [
+        "Both amino acids have uncharged side groups.",
+        "Replacing lysine with alanine removes a positive charge."
+      ],
+      "Glycine is the substrate for lysyl oxidase": [
+        "The enzyme targets lysine residues.",
+        "Lysyl oxidase helps link mature collagen molecules."
+      ]
+    }
+  },
+  "93": {
+    "intro": "The cell has already made and secreted normal collagen ropes. The defect is in fastening those ropes together outside the cell.",
+    "choices": {
+      "Prolyl hydroxylase": [
+        "This acts inside the cell before secretion.",
+        "Vitamin C deficiency reduces proline hydroxylation and weakens helix stability."
+      ],
+      "Lysyl hydroxylase": [
+        "This acts earlier on newly made chains.",
+        "Deficiency can cause kyphoscoliotic Ehlers–Danlos syndrome."
+      ],
+      "Procollagen N-proteinase": [
+        "This removes an end segment rather than initiating crosslinks.",
+        "Retained amino-terminal propeptides suggest a cleavage defect."
+      ]
+    }
+  },
+  "94": {
+    "intro": "Bone needs a strong protein framework before minerals are added. Defective type I collagen weakens that framework and can make the whites of the eyes look blue.",
+    "choices": {
+      "Type II collagen": [
+        "This is most abundant in cartilage.",
+        "Early arthritis with retinal detachment suggests a type II disorder."
+      ],
+      "Type III collagen": [
+        "This supports flexible hollow organs.",
+        "Unexpected arterial rupture suggests a type III disorder."
+      ],
+      "Type IV collagen": [
+        "This forms basement membranes.",
+        "Blood in urine with hearing loss suggests a type IV disorder."
+      ]
+    }
+  },
+  "95": {
+    "intro": "Cartilage and the gel inside the eye share type II collagen. A single defect can therefore explain early joint disease and retinal detachment.",
+    "choices": {
+      "Type I collagen": [
+        "This chiefly supports bone and tendon.",
+        "Recurrent fractures and blue sclerae suggest type I disease."
+      ],
+      "Type III collagen": [
+        "This gives strength to blood vessels.",
+        "Arterial and bowel rupture suggest type III disease."
+      ],
+      "Type IV collagen": [
+        "This supports filtering membranes.",
+        "Inherited haematuria and hearing loss suggest type IV disease."
+      ]
+    }
+  },
+  "96": {
+    "intro": "Arteries and bowel walls need to stretch without tearing. Defective type III collagen leaves these structures fragile in vascular Ehlers–Danlos syndrome.",
+    "choices": {
+      "Type I collagen": [
+        "Bone fragility would dominate.",
+        "Think of osteogenesis imperfecta with blue sclerae."
+      ],
+      "Type II collagen": [
+        "Cartilage and vitreous are the key sites.",
+        "Think of Stickler syndrome with retinal detachment."
+      ],
+      "Type IV collagen": [
+        "This forms thin supporting sheets.",
+        "Think of Alport syndrome with haematuria."
+      ]
+    }
+  },
+  "97": {
+    "intro": "Kidney filters and lung air sacs rest on thin supporting sheets called basement membranes. Type IV collagen is a major component of these sheets.",
+    "choices": {
+      "Type I collagen": [
+        "This forms strong fibres in bone.",
+        "Think of recurrent low-impact fractures."
+      ],
+      "Type II collagen": [
+        "This supports cartilage and the eye’s vitreous.",
+        "Think of early joint degeneration with retinal problems."
+      ],
+      "Type III collagen": [
+        "This supports blood vessel walls.",
+        "Think of vascular Ehlers–Danlos with arterial rupture."
+      ]
+    }
+  },
+  "98": {
+    "intro": "Fibrillin helps support elastic tissue and the fibres holding the lens in place. A defect explains both lens displacement and aortic weakness in Marfan syndrome.",
+    "choices": {
+      "Type IV collagen networks": [
+        "Type IV disease targets basement membranes.",
+        "Kidney disease with hearing loss suggests Alport syndrome."
+      ],
+      "Laminin sheets": [
+        "Laminin supports basement membranes rather than elastic microfibrils.",
+        "Laminin alpha-2 deficiency can cause congenital muscular dystrophy."
+      ],
+      "Type II collagen fibrils": [
+        "Type II disease mainly affects cartilage and vitreous.",
+        "Think of Stickler syndrome."
+      ]
+    }
+  },
+  "99": {
+    "intro": "The aorta needs elastin to stretch with each heartbeat. Loss of an elastin gene copy in Williams syndrome can narrow the vessel just above the valve.",
+    "choices": {
+      "FBN1 on chromosome 15": [
+        "This more often causes dilation at the aortic root.",
+        "Long limbs and upward lens displacement suggest Marfan syndrome."
+      ],
+      "COL3A1 on chromosome 2": [
+        "This predisposes to vessel rupture.",
+        "Thin translucent skin and fragile arteries suggest vascular Ehlers–Danlos."
+      ],
+      "NF1 on chromosome 17": [
+        "This does not explain the characteristic calcium and vascular findings.",
+        "Café-au-lait patches and neurofibromas suggest neurofibromatosis type 1."
+      ]
+    }
+  },
+  "100": {
+    "intro": "Each contraction pulls on the muscle cell membrane. Dystrophin anchors the internal skeleton to external support so the membrane does not tear.",
+    "choices": {
+      "The link between myosin and troponin": [
+        "Dystrophin is a structural support protein.",
+        "Troponin regulates access of myosin to actin when calcium rises."
+      ],
+      "The link between adjacent sarcomeres at the M line": [
+        "The M line lies inside a contractile unit.",
+        "Z discs mark the boundary between adjacent sarcomeres."
+      ],
+      "The link between calcium and calmodulin": [
+        "This signalling pair does not anchor the membrane.",
+        "Calcium and calmodulin activate smooth muscle contraction."
+      ]
+    }
+  },
+  "101": {
+    "intro": "Lung tissue contains stretchy fibres that can be digested by an enzyme released by neutrophils. Alpha-1 antitrypsin normally protects the lungs against that enzyme.",
+    "choices": {
+      "Pancreatic trypsin": [
+        "Trypsin normally acts in the intestine.",
+        "Premature trypsin activation is central to acute pancreatitis."
+      ],
+      "Matrix metalloproteinase 1": [
+        "This mainly cleaves fibrillar collagen.",
+        "It helps remodel connective tissue during wound repair."
+      ],
+      "Lysosomal cathepsin D": [
+        "This works in acidic intracellular compartments.",
+        "It helps lysosomes break down proteins."
+      ]
+    }
+  },
+  "102": {
+    "intro": "Amyloid diseases involve different proteins folded into the same abnormal sheet-like structure. These sheets stack into fibres that deposit in tissues.",
+    "choices": {
+      "Parallel alpha-helical bundles": [
+        "This is a different protein shape.",
+        "Alpha helices form coiled structures in keratin."
+      ],
+      "Collagen-like triple helices": [
+        "Collagen forms ropes rather than amyloid sheets.",
+        "Three intertwined chains provide strength in tendon."
+      ],
+      "Disordered random coils": [
+        "Mature amyloid fibres have an ordered structure.",
+        "Unstructured protein regions can exist before aggregation."
+      ]
+    }
+  },
+  "103": {
+    "intro": "Isotretinoin is a relative of vitamin A used for acne. Excess retinoid activity can raise pressure around the brain without producing a mass.",
+    "choices": {
+      "Vitamin D signalling": [
+        "Excess vitamin D raises calcium.",
+        "Think of thirst and kidney stones after excess supplementation."
+      ],
+      "Vitamin K recycling": [
+        "Blocking recycling impairs clotting.",
+        "Warfarin acts through this mechanism."
+      ],
+      "Vitamin E-dependent radical scavenging": [
+        "This protects fatty membranes from oxidation.",
+        "Deficiency can cause haemolysis and nerve injury."
+      ]
+    }
+  },
+  "104": {
+    "intro": "Vitamins often become small helpers that enzymes need to work. B1 helps remove carbon dioxide from several fuels and transfer carbon units between sugars.",
+    "choices": {
+      "Flavin adenine dinucleotide, vitamin B2": [
+        "FAD participates in some listed complexes but does not support transketolase.",
+        "Succinate dehydrogenase uses FAD."
+      ],
+      "Pyridoxal phosphate, vitamin B6": [
+        "This mainly supports amino acid chemistry.",
+        "It is needed for transamination and decarboxylation of amino acids."
+      ],
+      "Coenzyme A, vitamin B5": [
+        "Coenzyme A carries acyl groups but is not used by transketolase.",
+        "It carries acetate in acetyl-CoA."
+      ]
+    }
+  },
+  "105": {
+    "intro": "The brain relies on vitamin B1 to obtain energy from glucose. Confusion, poor balance and abnormal eye movements suggest urgent thiamine replacement.",
+    "choices": {
+      "Parenteral cobalamin": [
+        "B12 deficiency more often affects vibration and position sense.",
+        "Use it for pernicious anaemia with neuropathy."
+      ],
+      "Intravenous folinic acid": [
+        "This supplies reduced folate rather than thiamine.",
+        "It rescues normal cells after high-dose methotrexate."
+      ],
+      "Parenteral pyridoxine": [
+        "This replaces B6.",
+        "It is used for seizures caused by isoniazid toxicity."
+      ]
+    }
+  },
+  "106": {
+    "intro": "Converting succinate to fumarate removes electrons. FAD, made from vitamin B2, receives them and passes them into the respiratory chain.",
+    "choices": {
+      "Niacin, vitamin B3": [
+        "Niacin supplies a different electron carrier.",
+        "Malate dehydrogenase uses NAD⁺."
+      ],
+      "Thiamine, vitamin B1": [
+        "Thiamine helps remove carbon dioxide.",
+        "Alpha-ketoglutarate dehydrogenase requires thiamine."
+      ],
+      "Pantothenate, vitamin B5": [
+        "This forms coenzyme A.",
+        "It carries acyl groups such as succinyl-CoA."
+      ]
+    }
+  },
+  "107": {
+    "intro": "The body can make niacin from tryptophan. A serotonin-producing tumour uses up tryptophan, leaving less for niacin and causing pellagra.",
+    "choices": {
+      "Riboflavin-derived FAD and FMN": [
+        "These come from vitamin B2.",
+        "Cracked mouth corners and inflamed tongue suggest riboflavin deficiency."
+      ],
+      "Thiamine-derived TPP": [
+        "This comes from vitamin B1.",
+        "Confusion with eye movement abnormalities suggests thiamine deficiency."
+      ],
+      "Pantothenate-derived coenzyme A": [
+        "This comes from vitamin B5.",
+        "It carries fatty acid groups in metabolism."
+      ]
+    }
+  },
+  "108": {
+    "intro": "Niacin lowers the amount of triglyceride-rich VLDL the liver releases. Flushing and raised uric acid help identify the drug.",
+    "choices": {
+      "Niacin increases VLDL secretion": [
+        "This would raise circulating triglycerides.",
+        "Insulin resistance can increase hepatic VLDL output."
+      ],
+      "Niacin increases hepatic apoB-100 export": [
+        "More apoB particles would favour greater VLDL release.",
+        "Overproduction occurs in familial combined hyperlipidaemia."
+      ],
+      "Niacin blocks hepatic clearance of LDL": [
+        "Reduced clearance would raise LDL.",
+        "A defective LDL receptor impairs hepatic uptake."
+      ]
+    }
+  },
+  "109": {
+    "intro": "Coenzyme A carries small carbon-containing groups between reactions. Pantothenic acid is part of that carrier.",
+    "choices": {
+      "Riboflavin, vitamin B2": [
+        "B2 forms electron carriers rather than coenzyme A.",
+        "It supplies FAD and FMN."
+      ],
+      "Niacin, vitamin B3": [
+        "B3 supplies a different pair of carriers.",
+        "It forms NAD⁺ and NADP⁺."
+      ],
+      "Biotin, vitamin B7": [
+        "Biotin carries carbon dioxide.",
+        "It supports conversion of pyruvate to oxaloacetate."
+      ]
+    }
+  },
+  "110": {
+    "intro": "Isoniazid can deplete active vitamin B6. Nerves need this vitamin to make chemical messengers from amino acids.",
+    "choices": {
+      "Thiamine pyrophosphate, vitamin B1": [
+        "This helps process carbon compounds rather than amino acid neurotransmitter precursors.",
+        "Pyruvate dehydrogenase uses B1."
+      ],
+      "Flavin mononucleotide, vitamin B2": [
+        "This carries electrons.",
+        "Complex I uses FMN to receive electrons from NADH."
+      ],
+      "Tetrahydrofolate, vitamin B9": [
+        "This carries one-carbon units.",
+        "Folate supports DNA synthesis in dividing cells."
+      ]
+    }
+  },
+  "111": {
+    "intro": "Haem is the iron-binding part of haemoglobin. Its first reaction joins a small amino acid to a four-carbon molecule using active B6.",
+    "choices": {
+      "Glycine and acetyl-CoA with vitamin B6": [
+        "Acetyl-CoA contributes only two carbons.",
+        "Acetyl-CoA combines with oxaloacetate to start the citric acid cycle."
+      ],
+      "Serine and succinyl-CoA with vitamin B9": [
+        "The amino acid and vitamin are both different here.",
+        "Serine transfers a carbon unit to folate when forming glycine."
+      ],
+      "Glycine and succinyl-CoA with vitamin B1": [
+        "The starting molecules fit but the vitamin does not.",
+        "B1 helps make succinyl-CoA from alpha-ketoglutarate."
+      ]
+    }
+  },
+  "112": {
+    "intro": "Raw egg white contains avidin, a protein that binds biotin. Without available biotin, enzymes struggle to add carbon dioxide to other molecules.",
+    "choices": {
+      "Thiamine-dependent decarboxylation": [
+        "This removes carbon rather than adding it.",
+        "Thiamine helps pyruvate become acetyl-CoA."
+      ],
+      "Pyridoxine-dependent transamination": [
+        "This transfers nitrogen rather than carbon dioxide.",
+        "B6 helps alanine become pyruvate."
+      ],
+      "Cobalamin-dependent rearrangement": [
+        "This rearranges an existing carbon skeleton.",
+        "B12 converts methylmalonyl-CoA into succinyl-CoA."
+      ]
+    }
+  },
+  "113": {
+    "intro": "An odd-chain fat leaves a three-carbon fragment. Biotin first adds a carbon, then B12 helps rearrange the four-carbon product so it can enter the energy cycle.",
+    "choices": {
+      "Vitamin B12 followed by biotin": [
+        "The vitamins are in reverse order.",
+        "B12 acts after biotin has made methylmalonyl-CoA."
+      ],
+      "Biotin followed by thiamine": [
+        "Thiamine cannot perform the final rearrangement.",
+        "It helps form succinyl-CoA from alpha-ketoglutarate by a different route."
+      ],
+      "Thiamine followed by vitamin B6": [
+        "Neither supplies the required carbon addition and rearrangement.",
+        "B1 supports pyruvate oxidation and B6 supports amino acid metabolism."
+      ]
+    }
+  },
+  "114": {
+    "intro": "Large red cells suggest trouble copying DNA. Both folate and B12 deficiency can cause this, but normal methylmalonate points towards folate deficiency.",
+    "choices": {
+      "Cobalamin, vitamin B12": [
+        "B12 deficiency usually raises methylmalonate as well.",
+        "Think of large red cells with impaired vibration sense and high methylmalonate."
+      ],
+      "Pyridoxine, vitamin B6": [
+        "B6 deficiency more often impairs haem production.",
+        "Small red cells with ring sideroblasts suggest B6 deficiency."
+      ],
+      "Riboflavin, vitamin B2": [
+        "This is not the classic cause of this blood pattern.",
+        "Cracked lips and corneal vascularisation suggest B2 deficiency."
+      ]
+    }
+  },
+  "115": {
+    "intro": "The last part of the small intestine absorbs B12. Without B12, folate cannot give its methyl group to homocysteine and becomes trapped in an unusable form.",
+    "choices": {
+      "B6-dependent conversion of homocysteine to cystathionine": [
+        "This route uses B6 without recycling folate.",
+        "It diverts homocysteine towards cysteine production."
+      ],
+      "B12-dependent conversion of methylmalonyl-CoA to succinyl-CoA": [
+        "This is another B12 reaction but does not use folate.",
+        "Its failure explains raised methylmalonate after ileal disease."
+      ],
+      "Biotin-dependent carboxylation of propionyl-CoA": [
+        "This uses biotin rather than B12.",
+        "It starts the conversion of odd-chain fat residues to succinyl-CoA."
+      ]
+    }
+  },
+  "116": {
+    "intro": "The stomach makes a carrier called intrinsic factor that lets the intestine absorb B12. Losing it can damage spinal cord pathways involved in sensation and movement.",
+    "choices": {
+      "Loss of gastric acid causes isolated iron deficiency": [
+        "Low iron does not explain high methylmalonate.",
+        "Low stomach acid can contribute to iron deficiency with small red cells."
+      ],
+      "Loss of gastric lipase causes vitamin K deficiency": [
+        "Isolated loss of gastric lipase rarely causes major fat malabsorption.",
+        "Poor bile flow or pancreatic insufficiency can cause vitamin K deficiency and bleeding."
+      ],
+      "Loss of pepsin causes isolated folate deficiency": [
+        "Pepsin is not required for folate uptake.",
+        "Proximal small bowel disease can impair folate absorption."
+      ]
+    }
+  },
+  "117": {
+    "intro": "Vitamin C helps stabilise each new collagen rope before the cell releases it. Weak collagen causes fragile blood vessels, bleeding gums and poor healing.",
+    "choices": {
+      "Extracellular oxidation of lysine": [
+        "This later reaction needs copper.",
+        "Copper deficiency impairs lysyl oxidase outside the cell."
+      ],
+      "Cleavage of procollagen propeptides": [
+        "This occurs after secretion.",
+        "Failure of this reaction leaves terminal peptides attached to collagen."
+      ],
+      "Translation of the Gly-X-Y sequence": [
+        "The protein chain can still be made.",
+        "Ribosomes read messenger RNA to produce the repeating collagen sequence."
+      ]
+    }
+  },
+  "118": {
+    "intro": "Vitamin D needs two chemical changes before it can efficiently help the gut absorb calcium. The kidney performs the final activation in response to parathyroid hormone.",
+    "choices": {
+      "Hepatic 25-hydroxylation": [
+        "This is the earlier liver step.",
+        "Its product is measured to estimate vitamin D stores."
+      ],
+      "Epidermal photolysis of 7-dehydrocholesterol": [
+        "This uses sunlight rather than parathyroid hormone.",
+        "UVB exposure starts vitamin D production in skin."
+      ],
+      "Renal 24-hydroxylation": [
+        "This generally inactivates vitamin D.",
+        "It helps dispose of excess active vitamin D."
+      ]
+    }
+  },
+  "119": {
+    "intro": "Poor fat absorption limits vitamin D uptake. When calcium absorption falls, the parathyroid glands release more hormone to conserve calcium but the kidneys lose phosphate.",
+    "choices": {
+      "High phosphate and low PTH": [
+        "This predicts absent compensation.",
+        "Low parathyroid function causes low calcium and phosphate retention."
+      ],
+      "High phosphate and high PTH": [
+        "Healthy kidneys respond to PTH by losing phosphate.",
+        "Advanced kidney disease can cause phosphate retention despite high PTH."
+      ],
+      "Low phosphate and low PTH": [
+        "PTH should rise in response to low calcium absorption.",
+        "Excess PTH-related peptide can lower phosphate and suppress native PTH."
+      ]
+    }
+  },
+  "120": {
+    "intro": "Clusters of immune cells can activate vitamin D outside the kidney. Too much active vitamin D raises calcium absorption and switches off normal PTH production.",
+    "choices": {
+      "Renal juxtaglomerular cells": [
+        "These cells release renin rather than excess calcitriol.",
+        "They respond to reduced renal perfusion."
+      ],
+      "Parathyroid chief cells": [
+        "They make PTH, which is suppressed here.",
+        "Autonomous chief cells cause high calcium with inappropriate PTH secretion."
+      ],
+      "Activated osteoclasts": [
+        "They release calcium from bone rather than making the excess hormone.",
+        "They mediate bone loss in osteolytic disease."
+      ]
+    }
+  },
+  "121": {
+    "intro": "Vitamin E protects fatty cell membranes from oxidative damage. Poor fat absorption in cystic fibrosis can leave both nerves and red cells vulnerable.",
+    "choices": {
+      "Vitamin B12": [
+        "B12 deficiency can damage nerves but usually raises methylmalonate.",
+        "Consider it after ileal surgery with impaired position sense."
+      ],
+      "Vitamin K": [
+        "Its main role is clotting rather than membrane protection.",
+        "Easy bleeding and prolonged PT suggest vitamin K deficiency."
+      ],
+      "Vitamin A": [
+        "This chiefly affects vision and epithelial health.",
+        "Night blindness suggests vitamin A deficiency."
+      ]
+    }
+  },
+  "122": {
+    "intro": "Vitamin K helps clotting proteins acquire extra chemical groups that bind calcium. Calcium lets the proteins assemble on a surface and form a clot.",
+    "choices": {
+      "Vitamin C-dependent hydroxylation": [
+        "This supports collagen rather than clotting factor activation.",
+        "Think of fragile vessels with bleeding gums in scurvy."
+      ],
+      "Biotin-dependent carbon fixation": [
+        "This adds carbon dioxide to metabolic substrates.",
+        "Pyruvate carboxylase uses biotin to make oxaloacetate."
+      ],
+      "B6-dependent decarboxylation": [
+        "This removes carbon dioxide from amino acids.",
+        "B6 helps convert DOPA to dopamine."
+      ]
+    }
+  },
+  "123": {
+    "intro": "Menkes disease prevents normal copper delivery to tissues. Without copper, an enzyme cannot firmly tie collagen fibres together, leaving vessels fragile.",
+    "choices": {
+      "Prolyl hydroxylase-mediated hydroxylation": [
+        "This requires vitamin C rather than copper.",
+        "It helps stabilise the collagen helix before secretion."
+      ],
+      "Procollagen peptidase-mediated cleavage": [
+        "Cleavage removes excess protein ends.",
+        "Defective processing can cause retained procollagen propeptides."
+      ],
+      "Glycosyltransferase-mediated glycosylation": [
+        "This adds sugar groups rather than forming strong links.",
+        "It modifies hydroxylysine residues inside the cell."
+      ]
+    }
+  },
+  "124": {
+    "intro": "The liver normally disposes of extra copper through bile. In Wilson disease copper builds up and can injure the liver, brain and cornea.",
+    "choices": {
+      "ATP7A dysfunction in Menkes disease": [
+        "This causes poor copper delivery rather than copper overload.",
+        "Think of an infant with brittle kinky hair and developmental delay."
+      ],
+      "HFE dysfunction in haemochromatosis": [
+        "This involves iron rather than copper.",
+        "Bronze skin, diabetes and high transferrin saturation suggest haemochromatosis."
+      ],
+      "SLC39A4 dysfunction in acrodermatitis enteropathica": [
+        "This is a zinc uptake defect.",
+        "A rash around the mouth and diarrhoea after weaning suggest zinc deficiency."
+      ]
+    }
+  },
+  "125": {
+    "intro": "Hepcidin is the liver’s signal to slow iron absorption. Too little signal lets iron keep entering the bloodstream and collecting in organs.",
+    "choices": {
+      "Erythropoietin": [
+        "This drives red cell production rather than directly blocking iron entry.",
+        "Low levels explain much of the anaemia of kidney disease."
+      ],
+      "Calcitriol": [
+        "This regulates calcium and phosphate absorption.",
+        "It falls when kidney disease impairs vitamin D activation."
+      ],
+      "Parathyroid hormone": [
+        "This responds to calcium levels.",
+        "Low calcium normally triggers its release."
+      ]
+    }
+  },
+  "126": {
+    "intro": "Zinc helps skin renew itself and helps proteins hold the shape needed to bind DNA. Weaning can expose an inherited failure of intestinal zinc uptake.",
+    "choices": {
+      "Copper": [
+        "Copper deficiency has a different pattern.",
+        "Think of anaemia with neutropenia or kinky hair."
+      ],
+      "Iron": [
+        "Iron loss mainly disrupts haemoglobin synthesis.",
+        "Low ferritin and small pale red cells support iron deficiency."
+      ],
+      "Selenium": [
+        "Selenium helps antioxidant enzymes.",
+        "Deficiency can cause cardiomyopathy during prolonged inadequate nutrition."
+      ]
+    }
+  },
+  "127": {
+    "intro": "Red cells need to neutralise peroxide before it damages their membranes. Selenium sits in the active site of the enzyme that performs this reaction.",
+    "choices": {
+      "Zinc": [
+        "Zinc supports other antioxidant enzymes.",
+        "It helps stabilise cytosolic copper-zinc superoxide dismutase."
+      ],
+      "Copper": [
+        "Copper helps remove superoxide rather than reducing peroxide through glutathione.",
+        "Copper participates in cytosolic superoxide dismutase."
+      ],
+      "Manganese": [
+        "This supports a different antioxidant defence.",
+        "Mitochondrial superoxide dismutase uses manganese."
+      ]
+    }
+  },
+  "128": {
+    "intro": "Adding the missing stomach protein restored absorption. That means the intestine could absorb the vitamin once it had the right carrier.",
+    "choices": {
+      "Ileal uptake of the intrinsic factor complex": [
+        "Extra carrier cannot repair a missing uptake site.",
+        "Ileal disease causes persistent poor absorption despite intrinsic factor."
+      ],
+      "Pancreatic protease release": [
+        "The response points to missing carrier rather than failed digestion.",
+        "Pancreatic enzyme replacement can improve B12 absorption in pancreatic insufficiency."
+      ],
+      "Transport of absorbed B12 by transcobalamin": [
+        "This acts after intestinal uptake.",
+        "Defective transport can cause functional B12 deficiency despite intestinal absorption."
+      ]
+    }
+  },
+  "129": {
+    "intro": "Normally the body makes tyrosine from phenylalanine. If that conversion is blocked, tyrosine must come from food and less pigment may be made.",
+    "choices": {
+      "Cysteine": [
+        "It is made through a different pathway.",
+        "Cysteine becomes essential in classic homocystinuria."
+      ],
+      "Tryptophan": [
+        "It is already essential regardless of this block.",
+        "It supplies the starting material for serotonin."
+      ],
+      "Methionine": [
+        "It is normally essential in everyone.",
+        "It supplies methyl groups through S-adenosylmethionine."
+      ]
+    }
+  },
+  "130": {
+    "intro": "Melanin gives colour to the eyes, skin and hair. Tyrosinase starts converting tyrosine into pigment, so its loss can cause albinism despite normal phenylalanine.",
+    "choices": {
+      "Tyrosine hydroxylase": [
+        "This acts in catecholamine production rather than pigment cells.",
+        "It starts the pathway from tyrosine to dopamine."
+      ],
+      "Phenylalanine hydroxylase": [
+        "A deficiency would raise phenylalanine.",
+        "This enzyme is impaired in classic phenylketonuria."
+      ],
+      "DOPA decarboxylase": [
+        "This converts DOPA into a neurotransmitter.",
+        "It forms dopamine using vitamin B6."
+      ]
+    }
+  },
+  "131": {
+    "intro": "Homocysteine can be recycled to methionine or diverted toward cysteine. Blocking the cysteine route leaves extra homocysteine and methionine but little cystathionine.",
+    "choices": {
+      "Homocysteine to methionine": [
+        "Blocking recycling tends to lower methionine.",
+        "B12 deficiency impairs this reaction."
+      ],
+      "Cystathionine to cysteine": [
+        "This block would accumulate cystathionine.",
+        "Cystathionine gamma-lyase deficiency causes cystathioninuria."
+      ],
+      "Methionine to S-adenosylmethionine": [
+        "This does not directly make cystathionine.",
+        "Methionine adenosyltransferase catalyses this step to make a methyl donor."
+      ]
+    }
+  },
+  "132": {
+    "intro": "A breakdown product of tyrosine accumulates in alkaptonuria. Oxygen darkens it after urine stands, and years of deposition can injure cartilage.",
+    "choices": {
+      "Phenylpyruvic acid": [
+        "This comes from excess phenylalanine.",
+        "It can accumulate in untreated phenylketonuria."
+      ],
+      "Fumarylacetoacetate": [
+        "This is farther along the pathway.",
+        "Failure to break it down causes hereditary tyrosinaemia type I with liver injury."
+      ],
+      "Vanillylmandelic acid": [
+        "This is a catecholamine breakdown product.",
+        "Urinary levels can rise in neuroblastoma."
+      ]
+    }
+  },
+  "133": {
+    "intro": "Blood pressure normally rises on standing through norepinephrine-mediated vessel tightening. High dopamine with low norepinephrine identifies the blocked conversion between them.",
+    "choices": {
+      "Tyrosine hydroxylase": [
+        "This early block would lower dopamine too.",
+        "It converts tyrosine to DOPA."
+      ],
+      "DOPA decarboxylase": [
+        "Deficiency would prevent dopamine formation.",
+        "It converts DOPA to dopamine using B6."
+      ],
+      "Phenylethanolamine N-methyltransferase": [
+        "This acts after norepinephrine formation.",
+        "It produces epinephrine in the adrenal medulla."
+      ]
+    }
+  },
+  "134": {
+    "intro": "Muscle attaches waste nitrogen to pyruvate to form alanine. In the liver, removing that nitrogen regenerates pyruvate for glucose production.",
+    "choices": {
+      "Glutamine": [
+        "This returns carbon to glutamate.",
+        "Glutamine carries ammonia safely to the kidney."
+      ],
+      "Aspartate": [
+        "Its carbon skeleton is oxaloacetate.",
+        "Aspartate supplies one nitrogen of urea."
+      ],
+      "Leucine": [
+        "Leucine cannot produce net glucose.",
+        "It is a purely ketogenic amino acid."
+      ]
+    }
+  },
+  "135": {
+    "intro": "An amino sugar is a sugar carrying nitrogen. Glutamine gives up its side-chain nitrogen so fructose 6-phosphate can become glucosamine 6-phosphate.",
+    "choices": {
+      "Alanine": [
+        "This carries nitrogen from muscle but is not the donor here.",
+        "Alanine returns pyruvate to the liver."
+      ],
+      "Glutamate": [
+        "This is produced as glutamine donates its nitrogen.",
+        "It donates amino groups in many transamination reactions."
+      ],
+      "Asparagine": [
+        "It has an amide but is not the donor for this enzyme.",
+        "It is the amino acid to which N-linked sugars attach."
+      ]
+    }
+  },
+  "136": {
+    "intro": "Ammonia is toxic, so the liver turns it into urea. When the pathway backs up after carbamoyl phosphate forms, excess material spills into orotic acid production.",
+    "choices": {
+      "Carbamoyl phosphate synthetase I": [
+        "This would prevent the excess carbamoyl phosphate.",
+        "High ammonia with low or normal urine orotate suggests CPS I deficiency."
+      ],
+      "Argininosuccinate synthetase": [
+        "This later defect would raise citrulline.",
+        "Marked citrulline elevation suggests citrullinaemia type I."
+      ],
+      "Arginase": [
+        "This affects the final release of urea.",
+        "High arginine with progressive leg stiffness suggests arginase deficiency."
+      ]
+    }
+  },
+  "137": {
+    "intro": "This child cannot finish making a building block for RNA. Uridine lets cells make that building block by an alternative route, restoring normal cell division.",
+    "choices": {
+      "Folinic acid replacement": [
+        "Reduced folate cannot bypass the missing UMP enzyme.",
+        "It can rescue cells after high-dose methotrexate."
+      ],
+      "Allopurinol therapy": [
+        "This reduces uric acid rather than orotic acid.",
+        "It prevents new uric acid formation in gout or tumour lysis."
+      ],
+      "Dietary phenylalanine restriction": [
+        "The problem involves nucleotide synthesis rather than amino acid breakdown.",
+        "Phenylketonuria requires controlled phenylalanine intake."
+      ]
+    }
+  },
+  "138": {
+    "intro": "An organic acid disorder lets acids build up in blood and can also interfere with ammonia disposal. The combination of acid, ketones and ammonia is the clue.",
+    "choices": {
+      "An isolated urea cycle defect": [
+        "This more often causes early respiratory alkalosis.",
+        "High ammonia with little acidosis suggests a primary urea cycle disorder."
+      ],
+      "A defect of ketone production": [
+        "Ketones are already abundant.",
+        "Low glucose with few ketones suggests defective fat oxidation or ketone synthesis."
+      ],
+      "A primary respiratory alkalosis": [
+        "This alone cannot explain a large anion gap.",
+        "Hyperventilation lowers carbon dioxide and raises pH in isolated respiratory alkalosis."
+      ]
+    }
+  },
+  "139": {
+    "intro": "Cells normally recycle discarded purine bases into new DNA and RNA building blocks. Losing HGPRT increases uric acid production and can cause severe neurological symptoms.",
+    "choices": {
+      "Adenine phosphoribosyltransferase": [
+        "This recycles adenine instead.",
+        "Its loss causes 2,8-dihydroxyadenine kidney stones."
+      ],
+      "Adenosine deaminase": [
+        "Its loss principally injures lymphocytes.",
+        "Severe combined immunodeficiency with high dATP suggests ADA deficiency."
+      ],
+      "Purine nucleoside phosphorylase": [
+        "Its loss mainly impairs T cells.",
+        "Recurrent infections with low uric acid suggest this deficiency."
+      ]
+    }
+  },
+  "140": {
+    "intro": "Cancer treatment can release large quantities of DNA. Blocking the last stages of purine breakdown prevents new uric acid from forming and damaging the kidneys.",
+    "choices": {
+      "HGPRT": [
+        "Blocking recycling can increase uric acid.",
+        "Loss of HGPRT causes Lesch–Nyhan syndrome."
+      ],
+      "Urate oxidase": [
+        "Blocking this would hinder uric acid disposal.",
+        "Giving recombinant urate oxidase as rasburicase removes existing uric acid."
+      ],
+      "Adenosine deaminase": [
+        "This enzyme acts earlier and affects immune cell metabolism.",
+        "Its deficiency causes severe combined immunodeficiency."
+      ]
+    }
+  },
+  "141": {
+    "intro": "Excess dATP tells a cell that it has enough DNA ingredients and shuts down production of other building blocks. Rapidly dividing immune cells are especially vulnerable.",
+    "choices": {
+      "Thymidylate synthase": [
+        "This supplies only the thymidine pathway.",
+        "It is inhibited by the active metabolite of 5-FU."
+      ],
+      "Dihydrofolate reductase": [
+        "This regenerates usable folate.",
+        "Methotrexate inhibits this enzyme."
+      ],
+      "Carbamoyl phosphate synthetase II": [
+        "This begins pyrimidine synthesis rather than converting RNA building blocks to DNA building blocks.",
+        "It makes carbamoyl phosphate in the cytoplasm."
+      ]
+    }
+  },
+  "142": {
+    "intro": "Methotrexate blocks the recycling of folate into a usable form. Leucovorin supplies usable folate directly so healthy cells can keep making DNA.",
+    "choices": {
+      "It competes with methotrexate for renal secretion": [
+        "Reducing drug excretion can worsen toxicity.",
+        "Some drugs increase methotrexate toxicity by slowing renal elimination."
+      ],
+      "It irreversibly activates thymidylate synthase": [
+        "Leucovorin supplies a cofactor rather than permanently activating the enzyme.",
+        "It stabilises the inhibitory complex formed by 5-FU."
+      ],
+      "It replaces the need for purine synthesis": [
+        "Cells still require purines.",
+        "Reduced folate restores the ability to synthesise them."
+      ]
+    }
+  },
+  "143": {
+    "intro": "The cancer drug 5-FU blocks production of thymidine, a DNA building block. Uridine triacetate is the emergency antidote for overdose or severe early toxicity.",
+    "choices": {
+      "dUMP to dTMP, with leucovorin for rescue": [
+        "Leucovorin can intensify 5-FU action.",
+        "It is used to rescue cells from methotrexate toxicity."
+      ],
+      "Dihydrofolate to THF, with leucovorin for rescue": [
+        "This identifies a different drug and antidote.",
+        "Methotrexate inhibits dihydrofolate reductase and can require leucovorin rescue."
+      ],
+      "UMP to UDP, with uridine triacetate for rescue": [
+        "The antidote fits but the metabolic step does not.",
+        "UMP kinase normally adds a phosphate to UMP to make UDP."
+      ]
+    }
+  },
+  "144": {
+    "intro": "Humans can use methionine to make cysteine. They cannot run this pathway backwards, so the diet must still supply methionine.",
+    "choices": {
+      "Yes. Cysteine directly remethylates to methionine.": [
+        "Cysteine cannot be directly converted back.",
+        "Homocysteine can receive a methyl group to regenerate methionine."
+      ],
+      "Yes. Transsulfuration is freely reversible.": [
+        "The sulphur transfer runs in one direction in humans.",
+        "Methionine can contribute sulphur to cysteine production."
+      ],
+      "No. Both are always essential in healthy children.": [
+        "Healthy children can normally synthesise cysteine.",
+        "Cysteine becomes conditionally essential when synthesis is impaired."
+      ]
+    }
+  },
+  "145": {
+    "intro": "A few genes are active only on the copy from one parent. In Prader–Willi syndrome the active paternal signals are missing, causing poor feeding early and excessive appetite later.",
+    "choices": {
+      "Maternal expression at 15q11–q13": [
+        "Maternal loss has a different neurological pattern.",
+        "Loss of maternal neuronal UBE3A causes Angelman syndrome."
+      ],
+      "Paternal expression at 11p15": [
+        "This chromosome region regulates growth.",
+        "Reduced paternal IGF2 expression can cause Silver–Russell syndrome."
+      ],
+      "Maternal expression at 11p15": [
+        "This is a different imprinted region.",
+        "Loss of maternal growth restraint at 11p15 can contribute to Beckwith–Wiedemann syndrome."
+      ]
+    }
+  },
+  "146": {
+    "intro": "In many brain cells the paternal UBE3A copy is silent. Losing the maternal copy therefore leaves too little working protein and causes Angelman syndrome.",
+    "choices": {
+      "Paternal UBE3A": [
+        "The paternal copy is normally quiet in these neurons.",
+        "Its normal silencing explains why maternal loss is so important."
+      ],
+      "Paternal SNRPN": [
+        "Loss of this paternal region causes a different phenotype.",
+        "Early hypotonia followed by hyperphagia suggests Prader–Willi syndrome."
+      ],
+      "Maternal FMR1": [
+        "This gene is on the X chromosome.",
+        "A large CGG expansion in FMR1 causes fragile X syndrome."
+      ]
+    }
+  },
+  "147": {
+    "intro": "Penetrance asks how many carriers show any signs. Expressivity asks how severely the condition affects those who show signs.",
+    "choices": {
+      "70% expressivity and complete penetrance": [
+        "Thirty carriers have no signs, so penetrance is incomplete.",
+        "Complete penetrance means every carrier is affected."
+      ],
+      "30% penetrance and variable expressivity": [
+        "Thirty percent is the unaffected fraction.",
+        "Thirty affected people among 100 carriers would give 30% penetrance."
+      ],
+      "Complete penetrance and genetic heterogeneity": [
+        "Different severity alone does not establish different genetic causes.",
+        "Heterogeneity means different genetic defects produce similar disease."
+      ]
+    }
+  },
+  "148": {
+    "intro": "A tumour suppressor acts as a brake on growth. Inheriting one faulty copy leaves only one working copy for a cell to lose later.",
+    "choices": {
+      "The normal allele is always imprinted in germ cells": [
+        "Parent-specific silencing is not required.",
+        "Imprinting explains some chromosome 15 syndromes."
+      ],
+      "One variant invariably activates telomerase in every cell": [
+        "One inherited defect does not automatically immortalise every cell.",
+        "Telomerase activation helps some established cancers keep dividing."
+      ],
+      "Both alleles must be inherited in mutant form": [
+        "Only one faulty copy needs to be inherited here.",
+        "Two inherited faulty copies are characteristic of many recessive diseases."
+      ]
+    }
+  },
+  "149": {
+    "intro": "An expanding DNA repeat can make Huntington disease start earlier in later generations. The CAG repeat lengthens a chain of glutamines in the protein.",
+    "choices": {
+      "CTG in DMPK on chromosome 19": [
+        "This repeat affects muscle relaxation.",
+        "Think of myotonic dystrophy with grip stiffness and cataracts."
+      ],
+      "GAA in FXN on chromosome 9": [
+        "This reduces a mitochondrial protein.",
+        "Think of Friedreich ataxia with gait problems and cardiomyopathy."
+      ],
+      "CGG in FMR1 on the X chromosome": [
+        "This can silence an X-linked gene.",
+        "Think of fragile X with learning difficulties and large ears."
+      ]
+    }
+  },
+  "150": {
+    "intro": "Friedreich ataxia reduces a protein needed by mitochondria. Energy-demanding tissues such as nerves and heart muscle are particularly affected.",
+    "choices": {
+      "Coding CAG in HTT on chromosome 4": [
+        "This produces an abnormal protein with extra glutamines.",
+        "Chorea and progressive cognitive decline suggest Huntington disease."
+      ],
+      "Untranslated CTG in DMPK on chromosome 19": [
+        "This causes toxic RNA that disrupts splicing.",
+        "Poor grip relaxation suggests myotonic dystrophy."
+      ],
+      "Untranslated CGG in FMR1 on the X chromosome": [
+        "This silences FMR1.",
+        "Developmental delay and large ears suggest fragile X syndrome."
+      ]
+    }
+  },
+  "151": {
+    "intro": "A very large CGG repeat can cause chemical tags to switch off FMR1. The resulting loss of a protein needed for brain development causes fragile X syndrome.",
+    "choices": {
+      "CAG expansion elongates a polyglutamine tract": [
+        "This makes a longer protein rather than silencing FMR1.",
+        "It occurs in Huntington disease."
+      ],
+      "CTG expansion traps RNA splicing proteins": [
+        "This disrupts RNA processing.",
+        "It causes myotonic dystrophy type 1."
+      ],
+      "GAA expansion reduces frataxin transcription": [
+        "This affects a mitochondrial protein.",
+        "It causes Friedreich ataxia."
+      ]
+    }
+  },
+  "152": {
+    "intro": "Myotonic dystrophy makes it difficult to relax a muscle after contraction. Repeated CTG sequences produce RNA that interferes with processing many other messages.",
+    "choices": {
+      "CAG in the coding region of HTT": [
+        "This produces a toxic protein instead.",
+        "It causes Huntington disease with chorea."
+      ],
+      "CGG in the 5′ untranslated region of FMR1": [
+        "This often silences a gene involved in development.",
+        "It causes fragile X syndrome."
+      ],
+      "GAA in an intron of FXN": [
+        "This reduces frataxin.",
+        "It causes Friedreich ataxia with poor coordination."
+      ]
+    }
+  },
+  "153": {
+    "intro": "A cell may contain both healthy and altered mitochondrial DNA. Different tissues become ill only when enough of their mitochondria are affected.",
+    "choices": {
+      "Parent-specific genomic imprinting": [
+        "This depends on which parent supplied a nuclear gene.",
+        "It explains Prader–Willi and Angelman syndromes."
+      ],
+      "X-chromosome inactivation": [
+        "This silences one X chromosome in each cell.",
+        "It explains patchy expression of some X-linked traits in females."
+      ],
+      "Paternal repeat expansion": [
+        "This changes repeat length between generations.",
+        "Earlier onset after paternal transmission suggests Huntington disease."
+      ]
+    }
+  },
+  "154": {
+    "intro": "Chromosome number and genetic material are different. Extra chromosome 21 material attached to another chromosome can cause Down syndrome even when the total count is 46.",
+    "choices": {
+      "Free trisomy due to maternal nondisjunction": [
+        "An extra separate chromosome would make 47.",
+        "This is the most common cause of Down syndrome."
+      ],
+      "A balanced reciprocal translocation": [
+        "A balanced exchange has no extra chromosome 21 material.",
+        "An unaffected parent may carry a balanced rearrangement."
+      ],
+      "An inversion of chromosome 21": [
+        "An inversion changes direction rather than copy number.",
+        "A segment can reverse orientation without changing its dosage."
+      ]
+    }
+  },
+  "155": {
+    "intro": "An error after fertilisation can produce two groups of cells in the same child. Some retain the usual chromosome count and others have an extra chromosome 21.",
+    "choices": {
+      "A balanced parental inversion alone": [
+        "An inherited balanced change does not by itself create different cell counts.",
+        "An unaffected parent can carry an inversion."
+      ],
+      "Maternal uniparental disomy alone": [
+        "Two maternal copies alone still make two copies.",
+        "Maternal uniparental disomy of chromosome 15 can cause Prader–Willi syndrome."
+      ],
+      "Genomic imprinting at chromosome 21": [
+        "Imprinting alters gene activity rather than chromosome number.",
+        "It explains disease when the active parental gene copy is lost."
+      ]
+    }
+  },
+  "156": {
+    "intro": "Both trisomies can cause poor growth and heart defects. Failure of the developing forebrain to divide into two halves is a stronger clue to trisomy 13.",
+    "choices": {
+      "Prominent occiput": [
+        "A prominent back of the skull points toward Edwards syndrome.",
+        "Look for overlapping fingers and trisomy 18."
+      ],
+      "Rocker-bottom feet": [
+        "This finding favours Edwards rather than Patau.",
+        "A convex sole with clenched hands supports trisomy 18."
+      ],
+      "Choroid plexus cysts": [
+        "These are associated with trisomy 18 rather than specifically favouring 13.",
+        "They may support Edwards when other anomalies are present but can be isolated normal variants."
+      ]
+    }
+  },
+  "157": {
+    "intro": "Blood testing samples blood cells, not every egg or sperm. A parent can carry a variant in some reproductive cells and pass it on more than once.",
+    "choices": {
+      "Mitochondrial heteroplasmy": [
+        "FGFR3 is in nuclear DNA.",
+        "Heteroplasmy explains different severity of maternally inherited mitochondrial disease."
+      ],
+      "Maternal uniparental disomy": [
+        "Two maternal copies do not explain repeated appearance of the same new FGFR3 variant.",
+        "Maternal chromosome 15 disomy can cause Prader–Willi syndrome."
+      ],
+      "Expansion of a trinucleotide repeat": [
+        "This disorder is not a repeat expansion.",
+        "Increasing repeat length explains anticipation in Huntington disease."
+      ]
+    }
+  },
+  "158": {
+    "intro": "Each early cell usually switches off one X chromosome and passes that choice to its descendants. Matching patterns suggest the tumour grew from one original cell.",
+    "choices": {
+      "All somatic cells normally silence the paternal X": [
+        "Either parental X can be silenced.",
+        "Parent-specific silencing of individual genes is called imprinting."
+      ],
+      "Both X chromosomes remain active in every clone": [
+        "Two active copies would allow both variants to appear.",
+        "Some genes escape X inactivation and can be expressed from both copies."
+      ],
+      "The same X chromosome is independently lost in every cell": [
+        "The chromosome is silenced rather than discarded.",
+        "Actual loss of an X chromosome can produce a 45,X cell line."
+      ]
+    }
+  },
+  "159": {
+    "intro": "Inserting a working gene can restore immune function. If the inserted DNA also switches on a nearby growth gene, that cell may later multiply uncontrollably.",
+    "choices": {
+      "Failure of the therapeutic vector to enter any cell": [
+        "The initial improvement shows that some cells received the gene.",
+        "Failure of delivery would produce little initial benefit."
+      ],
+      "Deletion of the therapeutic gene before initial expression": [
+        "Early loss would prevent the initial improvement.",
+        "Later loss of expression could explain return of immune deficiency."
+      ],
+      "Transient expression of a nonintegrating RNA vector": [
+        "A temporary RNA message would not explain a permanent insertion.",
+        "Short-lived protein production can follow nonintegrating messenger RNA delivery."
+      ]
+    }
+  },
+  "160": {
+    "intro": "Some genes are switched on only on the copy from a specific parent. Two sets from the mother can therefore leave essential paternal signals missing.",
+    "choices": {
+      "Both maternal sets lack all autosomal genes": [
+        "Maternal chromosomes contain the autosomal genes.",
+        "The missing feature is the paternal pattern of gene activity."
+      ],
+      "Both homologues must carry identical DNA sequences": [
+        "Normal maternal and paternal copies often differ.",
+        "Identical copies of a region can occur in uniparental isodisomy."
+      ],
+      "Mitochondrial DNA must come from the father": [
+        "Mitochondria normally come from the mother.",
+        "Maternal transmission is characteristic of mitochondrial DNA disorders."
+      ]
+    }
+  },
+  "161": {
+    "intro": "Parathyroid overactivity raises calcium and can cause stones. Adding a pituitary tumour and a gastrin-producing tumour completes the classic MEN1 pattern.",
+    "choices": {
+      "MEN2A": [
+        "Parathyroid disease fits but the other tumours do not.",
+        "Medullary thyroid cancer plus pheochromocytoma and hyperparathyroidism suggests MEN2A."
+      ],
+      "MEN2B": [
+        "Mucosal neuromas are missing.",
+        "Think of medullary thyroid cancer with long limbs and lip nodules."
+      ],
+      "Carney complex": [
+        "The typical cardiac and skin clues are absent.",
+        "Think of cardiac myxoma and spotty pigmentation."
+      ]
+    }
+  },
+  "162": {
+    "intro": "A thyroid tumour plus spells of headache suggests two endocrine tumours. Nodules on the lips or tongue and long limbs point specifically to MEN2B.",
+    "choices": {
+      "Activating RET mutation in MEN2A": [
+        "The same gene is involved but neuromas favour MEN2B.",
+        "Parathyroid disease with medullary thyroid cancer favours MEN2A."
+      ],
+      "Loss of menin in MEN1": [
+        "Menin loss has a different tumour pattern.",
+        "Pituitary, parathyroid and pancreatic endocrine tumours suggest MEN1."
+      ],
+      "Loss of PRKAR1A in Carney complex": [
+        "This syndrome typically includes myxomas.",
+        "Heart tumours with freckling around the lips suggest Carney complex."
+      ]
+    }
+  },
+  "163": {
+    "intro": "Carney complex can affect the heart, skin and hormone-producing glands. Losing a regulatory protein leaves protein kinase A too active.",
+    "choices": {
+      "RET tyrosine kinase in MEN2B": [
+        "This does not explain an atrial myxoma.",
+        "Mucosal neuromas and medullary thyroid cancer suggest MEN2B."
+      ],
+      "mTOR kinase in tuberous sclerosis": [
+        "This syndrome typically produces cardiac rhabdomyomas.",
+        "Seizures and kidney angiomyolipomas suggest tuberous sclerosis."
+      ],
+      "Janus kinase 2 in polycythaemia vera": [
+        "This mainly drives blood cell production.",
+        "High red cell mass and low erythropoietin suggest polycythaemia vera."
+      ]
+    }
+  },
+  "164": {
+    "intro": "Neurofibromin normally turns off a growth switch called RAS. Losing that brake explains why people with NF1 are prone to tumours.",
+    "choices": {
+      "HIF signalling": [
+        "This is the oxygen-sensing pathway.",
+        "VHL loss stabilises HIF in clear-cell renal cancer."
+      ],
+      "Hedgehog signalling": [
+        "This pathway is regulated by PTCH1.",
+        "Multiple early basal cell cancers suggest Gorlin syndrome."
+      ],
+      "Wnt signalling": [
+        "This pathway regulates beta-catenin.",
+        "APC loss activates it in familial adenomatous polyposis."
+      ]
+    }
+  },
+  "165": {
+    "intro": "The nerves carrying sound and balance signals are affected on both sides. This strongly suggests loss of merlin, a growth-regulating protein.",
+    "choices": {
+      "Neurofibromin, encoded by NF1": [
+        "This causes a different neurofibromatosis syndrome.",
+        "Café-au-lait spots and optic gliomas suggest NF1."
+      ],
+      "Hamartin, encoded by TSC1": [
+        "This controls mTOR signalling.",
+        "Renal angiomyolipomas and cortical tubers suggest TSC1 disease."
+      ],
+      "Menin, encoded by MEN1": [
+        "This regulates endocrine cell growth.",
+        "Parathyroid and pituitary tumours suggest MEN1."
+      ]
+    }
+  },
+  "166": {
+    "intro": "Tuberous sclerosis removes a brake on mTOR, a signal telling cells to grow. This produces growths in several organs, including the brain and kidneys.",
+    "choices": {
+      "RAS in neurofibromatosis type 1": [
+        "NF1 typically causes different skin lesions.",
+        "Axillary freckling and neurofibromas point to excess RAS signalling."
+      ],
+      "HIF in von Hippel–Lindau disease": [
+        "This stimulates blood vessel growth.",
+        "Retinal haemangioblastomas and clear-cell kidney tumours suggest VHL disease."
+      ],
+      "Gq in Sturge–Weber syndrome": [
+        "This usually produces a regional vascular disorder.",
+        "A facial port-wine stain with seizures suggests Sturge–Weber syndrome."
+      ]
+    }
+  },
+  "167": {
+    "intro": "Cells use HIF to respond to low oxygen by making more blood vessels. Losing VHL keeps that response switched on even when oxygen is plentiful.",
+    "choices": {
+      "Nuclear factor kappa B": [
+        "This regulates inflammatory responses.",
+        "Loss of the inhibitor IκB releases NF-κB."
+      ],
+      "Sterol regulatory element-binding protein": [
+        "This regulates lipid production.",
+        "Low cellular cholesterol activates SREBP processing."
+      ],
+      "Retinoblastoma protein": [
+        "Rb regulates the cell cycle rather than oxygen sensing.",
+        "Loss of Rb allows E2F-driven entry into DNA synthesis."
+      ]
+    }
+  },
+  "168": {
+    "intro": "An error after fertilisation affects only descendants of the altered cell. This explains the one-sided birthmark and why siblings usually do not share the disorder.",
+    "choices": {
+      "An inherited activating RET variant": [
+        "This causes inherited endocrine tumours.",
+        "Think of medullary thyroid cancer in MEN2."
+      ],
+      "An inherited loss of NF1 function": [
+        "This produces a different pattern of skin and nerve lesions.",
+        "Café-au-lait spots and neurofibromas suggest NF1."
+      ],
+      "A maternally transmitted mitochondrial variant": [
+        "The regional vascular pattern points to mosaicism.",
+        "Maternal transmission can explain mitochondrial disease in several siblings."
+      ]
+    }
+  },
+  "169": {
+    "intro": "Some lung vessels connect arteries directly to veins. Blood passing through these shortcuts misses the air sacs and reaches the body without picking up enough oxygen.",
+    "choices": {
+      "An isolated left-to-right atrial shunt": [
+        "A left-to-right shunt sends oxygenated blood back to the lungs.",
+        "An uncomplicated atrial septal defect causes extra pulmonary blood flow."
+      ],
+      "Pulmonary venous congestion alone": [
+        "Congestion does not explain the inherited pattern of abnormal superficial vessels.",
+        "Left heart failure can cause lung fluid and breathlessness."
+      ],
+      "Reduced haemoglobin synthesis": [
+        "Anaemia lowers oxygen content but usually preserves arterial oxygen saturation.",
+        "Iron deficiency may follow recurrent bleeding."
+      ]
+    }
+  },
+  "170": {
+    "intro": "A severely malnourished child can look less thin because fluid has collected in the tissues. Swelling of both feet is a key sign of nutritional oedema.",
+    "choices": {
+      "Non-oedematous wasting suggests kwashiorkor": [
+        "Wasting alone lacks the distinguishing swelling.",
+        "Severe wasting without oedema suggests marasmus."
+      ],
+      "Generalised oedema is characteristic of isolated marasmus": [
+        "Isolated marasmus is defined by wasting without nutritional oedema.",
+        "Swelling suggests kwashiorkor or a mixed picture."
+      ],
+      "Marked fluid retention distinguishes marasmus from kwashiorkor": [
+        "The direction is reversed.",
+        "Marked nutritional oedema supports kwashiorkor."
+      ]
+    }
+  },
+  "171": {
+    "intro": "Red cells need reduced glutathione to neutralise oxidants. G6PD supplies the reducing power needed to recharge glutathione after use.",
+    "choices": {
+      "Pyruvate kinase deficiency limits ATP": [
+        "This limits energy for membrane pumps rather than antioxidant recycling.",
+        "Chronic haemolysis with increased 2,3-BPG suggests pyruvate kinase deficiency."
+      ],
+      "Glutathione peroxidase deficiency limits peroxide reduction": [
+        "This enzyme uses reduced glutathione rather than regenerating it.",
+        "It converts peroxide to water with selenium as a cofactor."
+      ],
+      "Catalase deficiency limits oxygen production": [
+        "Catalase does not restore glutathione.",
+        "It directly breaks peroxide down into water and oxygen."
+      ]
+    }
+  },
+  "172": {
+    "intro": "White blood cells normally make reactive oxygen molecules to kill engulfed microbes. A defective first reaction stops the entire chain of oxidant production.",
+    "choices": {
+      "Conversion of superoxide to peroxide by dismutase": [
+        "This requires superoxide to have already formed.",
+        "Superoxide dismutase converts existing superoxide to peroxide."
+      ],
+      "Formation of hypochlorous acid by myeloperoxidase": [
+        "This is a later use of peroxide.",
+        "Myeloperoxidase deficiency can predispose to Candida infection and may also alter the dye test."
+      ],
+      "Reduction of peroxide to water by glutathione peroxidase": [
+        "This removes peroxide rather than starting the burst.",
+        "It protects cells from oxidative injury using glutathione."
+      ]
+    }
+  },
+  "173": {
+    "intro": "When glucose is abundant, some cells convert it into sorbitol faster than they can clear it. Retained sorbitol attracts water and contributes to lens injury.",
+    "choices": {
+      "Galactitol": [
+        "This comes from galactose.",
+        "Infant cataracts after milk feeds suggest galactitol accumulation."
+      ],
+      "Mannitol": [
+        "This is an administered osmotic agent.",
+        "Intravenous mannitol can reduce raised intracranial pressure."
+      ],
+      "Xylitol": [
+        "This is not the main product of glucose reduction.",
+        "Xylitol is a sugar alcohol used in sugar-free gum."
+      ]
+    }
+  },
+  "174": {
+    "intro": "Without oxygen, heart cells run short of ATP. Their pumps fail, allowing sodium and calcium to collect inside while potassium leaks out.",
+    "choices": {
+      "Sodium and calcium fall while potassium rises": [
+        "These directions describe working pumps.",
+        "A healthy cell keeps sodium and calcium low and potassium high."
+      ],
+      "Sodium and potassium rise while calcium falls": [
+        "Potassium escapes and calcium clearance fails.",
+        "Potassium uptake requires a functioning sodium-potassium pump."
+      ],
+      "Calcium rises while sodium and potassium fall": [
+        "Calcium rises but sodium also accumulates.",
+        "Sodium removal requires ATP-dependent pumping."
+      ]
+    }
+  },
+  "175": {
+    "intro": "A newborn’s developing brain depends on thyroid hormone. Early diagnosis and replacement can prevent lasting problems even before symptoms become obvious.",
+    "choices": {
+      "Thyroid hormone is required for intrinsic factor secretion": [
+        "Intrinsic factor is secreted by stomach parietal cells.",
+        "Its loss explains B12 deficiency in autoimmune gastritis."
+      ],
+      "Thyroid hormone directly activates clotting factors": [
+        "Thyroid hormone does not perform clotting factor modification.",
+        "Vitamin K helps several clotting factors bind calcium."
+      ],
+      "Thyroid hormone is the primary stimulus for aldosterone release": [
+        "Other signals control aldosterone release.",
+        "Angiotensin II and high potassium stimulate aldosterone."
+      ]
+    }
+  },
+  "176": {
+    "intro": "Rapid breathing removes carbon dioxide and raises blood pH. More calcium sticks to albumin, leaving less free calcium available to keep nerves stable.",
+    "choices": {
+      "Ionised calcium rose": [
+        "More free calcium generally reduces nerve excitability.",
+        "Acidosis can increase the free calcium fraction."
+      ],
+      "Albumin binding of calcium decreased": [
+        "Binding increases during alkalosis.",
+        "Lower pH reduces calcium binding to albumin."
+      ],
+      "Serum phosphate binding to calcium ceased": [
+        "The rapid change involves albumin rather than complete loss of phosphate binding.",
+        "Severe phosphate elevation can reduce free calcium by complex formation."
+      ]
+    }
+  },
+  "177": {
+    "intro": "Magnesium helps the kidneys retain potassium and the parathyroid glands regulate calcium. Replacing either mineral alone may fail while magnesium stays low.",
+    "choices": {
+      "Phosphate deficiency": [
+        "This does not usually cause both resistant abnormalities.",
+        "Profound weakness after refeeding suggests low phosphate."
+      ],
+      "Zinc deficiency": [
+        "This mainly affects skin and tissue repair.",
+        "Poor wound healing and impaired taste suggest zinc deficiency."
+      ],
+      "Iron deficiency": [
+        "Iron loss does not drive renal potassium wasting.",
+        "Small pale red cells and low ferritin suggest iron deficiency."
+      ]
+    }
+  },
+  "178": {
+    "intro": "The parathyroid glands can be injured during thyroid surgery. Losing their hormone lowers calcium and prevents the kidneys from discarding enough phosphate.",
+    "choices": {
+      "PTH excess reduces renal phosphate excretion": [
+        "PTH normally increases phosphate loss.",
+        "Excess PTH can cause high calcium with low phosphate."
+      ],
+      "Calcitriol deficiency increases intestinal phosphate absorption": [
+        "Low calcitriol reduces intestinal phosphate absorption.",
+        "Calcitriol replacement increases absorption of calcium and phosphate."
+      ],
+      "Calcitonin excess stimulates tubular phosphate retention": [
+        "Calcitonin does not explain this postoperative pattern.",
+        "Parathyroid injury is the typical reason phosphate is retained after neck surgery."
+      ]
+    }
+  },
+  "179": {
+    "intro": "Aldosterone helps the kidney retain sodium and excrete potassium and acid. Losing it can lower blood pressure while potassium and acid build up.",
+    "choices": {
+      "Aldosterone excess": [
+        "Excess hormone has the opposite effects.",
+        "Hypertension, low potassium and alkalosis suggest aldosterone excess."
+      ],
+      "Isolated cortisol deficiency with preserved aldosterone": [
+        "Preserved aldosterone usually prevents major potassium retention.",
+        "Secondary adrenal insufficiency can cause low sodium with normal potassium."
+      ],
+      "Catecholamine excess": [
+        "This usually raises blood pressure rather than causing this electrolyte pattern.",
+        "Episodic hypertension, sweating and headache suggest catecholamine excess."
+      ]
+    }
+  },
+  "180": {
+    "intro": "Concentrated saline makes the fluid outside cells saltier. Water leaves cells until both sides have the same higher concentration of dissolved particles.",
+    "choices": {
+      "Cells swell and intracellular osmolality falls": [
+        "This describes dilution rather than salt loading.",
+        "Excess free water makes cells swell."
+      ],
+      "Cells shrink and intracellular osmolality falls": [
+        "Water loss concentrates the particles left inside.",
+        "Cell shrinkage with increased concentration follows hypertonic saline."
+      ],
+      "Cell volume and osmolality stay constant": [
+        "The added solution is more concentrated than plasma.",
+        "Isotonic saline expands extracellular volume with little change inside cells."
+      ]
+    }
+  },
+  "181": {
+    "intro": "High glucose pulls water from cells into blood. The kidneys then lose glucose and water together, so the whole body gradually becomes dehydrated.",
+    "choices": {
+      "Glucose moves into cells and traps extracellular water": [
+        "Insulin deficiency limits glucose uptake in muscle and fat.",
+        "Water enters cells when extracellular fluid becomes less concentrated."
+      ],
+      "Insulin deficiency prevents renal glucose filtration": [
+        "The kidneys continue filtering glucose.",
+        "Glucose appears in urine when filtration exceeds the capacity for reabsorption."
+      ],
+      "Renal glucose reabsorption increases plasma water alone": [
+        "Excess filtered glucose escapes reabsorption and carries water away.",
+        "Below the renal threshold most filtered glucose returns to blood."
+      ]
+    }
+  },
+  "182": {
+    "intro": "The anion gap estimates unmeasured negative charges. Add chloride and bicarbonate to get 118, then subtract that from sodium of 140 to get 22.",
+    "choices": {
+      "12 mmol/L, a normal-gap metabolic acidosis": [
+        "This underestimates the gap by ten.",
+        "With the same sodium and bicarbonate, chloride of 114 would give 12."
+      ],
+      "26 mmol/L, a high-gap metabolic acidosis": [
+        "The category fits but the subtraction is off.",
+        "Chloride of 100 with the other values unchanged would give 26."
+      ],
+      "8 mmol/L, a normal-gap metabolic acidosis": [
+        "Chloride is too low for this result.",
+        "Chloride of 118 with the other values unchanged would give 8."
+      ]
+    }
+  },
+  "183": {
+    "intro": "When bicarbonate falls, the lungs should remove more carbon dioxide. A carbon dioxide level of 40 looks normal in isolation but is too high for this degree of acidosis.",
+    "choices": {
+      "Yes. The PaCO₂ is within the expected range.": [
+        "Expected PaCO₂ is 29 plus or minus 2.",
+        "A measured value of 27 to 31 would fit appropriate compensation."
+      ],
+      "No. There is an additional respiratory alkalosis.": [
+        "Carbon dioxide is too high rather than too low.",
+        "A value below 27 would indicate additional respiratory alkalosis."
+      ],
+      "Yes. Compensation requires normal arterial pH.": [
+        "Compensation limits the pH change without necessarily normalising it.",
+        "A normal pH with very abnormal values should prompt a search for mixed disorders."
+      ]
+    }
+  },
+  "184": {
+    "intro": "Bicarbonate is a negatively charged particle lost in diarrhoea. Chloride replaces the missing negative charge so the measured gap stays normal.",
+    "choices": {
+      "Potassium": [
+        "Potassium is positively charged and often lost in stool.",
+        "Low potassium commonly accompanies prolonged diarrhoea."
+      ],
+      "Sodium": [
+        "Sodium is a positive ion.",
+        "It is the main positive ion used to calculate the gap."
+      ],
+      "Calcium": [
+        "Calcium is positive and present in smaller amounts.",
+        "Free calcium changes when pH affects albumin binding."
+      ]
+    }
+  },
+  "185": {
+    "intro": "Vomiting removes stomach acid, making blood more alkaline. Slower breathing retains carbon dioxide, which offsets some of that alkalinity.",
+    "choices": {
+      "Hyperventilation with decreased PaCO₂": [
+        "Blowing off carbon dioxide would raise pH further.",
+        "This is the usual response to metabolic acidosis."
+      ],
+      "Hypoventilation with decreased PaCO₂": [
+        "Slower breathing normally retains carbon dioxide.",
+        "A fall in carbon dioxide is expected with increased ventilation."
+      ],
+      "Hyperventilation with increased PaCO₂": [
+        "Faster effective ventilation removes carbon dioxide rather than retaining it.",
+        "Inadequate ventilation raises arterial carbon dioxide."
+      ]
+    }
+  },
+  "186": {
+    "intro": "COPD can trap carbon dioxide for days or longer. The kidneys have time to retain extra bicarbonate, bringing the pH closer to normal.",
+    "choices": {
+      "Acute respiratory acidosis with minimal buffering": [
+        "A sudden increase to 60 would raise bicarbonate only to about 26.",
+        "Acute hypoventilation after opioid exposure produces limited buffering."
+      ],
+      "Primary metabolic alkalosis with normal compensation": [
+        "Carbon dioxide is much higher than expected for bicarbonate of 32.",
+        "Primary metabolic alkalosis usually raises pH and causes a smaller rise in carbon dioxide."
+      ],
+      "Renal compensation for respiratory alkalosis": [
+        "Respiratory alkalosis starts with low carbon dioxide.",
+        "Chronic hyperventilation leads kidneys to excrete bicarbonate."
+      ]
+    }
+  },
+  "187": {
+    "intro": "The liver converts methanol into formate, which can damage vision. Fomepizole blocks the first enzyme in that conversion so less toxin forms.",
+    "choices": {
+      "Oxalate toxicity treated with fomepizole": [
+        "Oxalate mainly injures kidneys.",
+        "Ethylene glycol poisoning can produce calcium oxalate crystals and also requires fomepizole."
+      ],
+      "Formate toxicity treated with naloxone": [
+        "The toxin fits but naloxone does not block its formation.",
+        "Naloxone reverses opioid-induced respiratory depression."
+      ],
+      "Acetone toxicity treated with folinic acid": [
+        "Acetone does not explain the severe acid buildup.",
+        "Isopropanol produces acetone and ketosis without typical high-gap acidosis."
+      ]
+    }
+  },
+  "188": {
+    "intro": "Healthy kidneys respond to too much water by switching off the hormone that conserves it. The result is very dilute urine despite low blood sodium.",
+    "choices": {
+      "Concentrated urine at 500 mOsm/kg": [
+        "Concentrated urine suggests continued water retention.",
+        "SIADH can produce concentrated urine despite low blood sodium."
+      ],
+      "Both patterns equally support water excess alone": [
+        "The kidneys are behaving differently in the two samples.",
+        "Both would support appropriate dilution if both were below about 100 mOsm/kg."
+      ],
+      "Neither pattern is compatible with suppressed vasopressin": [
+        "The dilute sample fits suppression well.",
+        "Two concentrated samples would both suggest impaired water excretion."
+      ]
+    }
+  },
+  "189": {
+    "intro": "Renin tells the adrenal glands to make more aldosterone through angiotensin II. In secondary disease the kidney starts the signal, whereas in primary disease the adrenal gland acts independently.",
+    "choices": {
+      "Renin is suppressed in secondary aldosteronism": [
+        "The kidney is driving secondary disease so renin rises.",
+        "Suppressed renin with high aldosterone suggests primary aldosteronism."
+      ],
+      "Aldosterone is suppressed in secondary aldosteronism": [
+        "Secondary aldosteronism means aldosterone is elevated.",
+        "High renin with low aldosterone suggests adrenal failure."
+      ],
+      "Renin is elevated in primary aldosteronism": [
+        "Excess autonomous aldosterone usually suppresses renin.",
+        "Renal artery narrowing raises renin in secondary disease."
+      ]
+    }
+  },
+  "190": {
+    "intro": "The low bicarbonate indicates an acid load, but the patient is breathing off even more carbon dioxide than compensation requires. Ringing ears points to salicylate poisoning.",
+    "choices": {
+      "Metabolic alkalosis and respiratory acidosis": [
+        "Both measured values move in the opposite direction.",
+        "High bicarbonate with excess carbon dioxide can follow vomiting plus hypoventilation."
+      ],
+      "Metabolic acidosis with appropriate respiratory compensation": [
+        "Expected carbon dioxide is about 29, not 20.",
+        "A value between 27 and 31 would be appropriate for bicarbonate of 14."
+      ],
+      "Acute respiratory alkalosis without a metabolic disorder": [
+        "The bicarbonate has fallen too far for an acute breathing change alone.",
+        "Acute hyperventilation to a PaCO₂ of 20 would usually lower bicarbonate to about 20."
+      ]
+    }
+  }
+}

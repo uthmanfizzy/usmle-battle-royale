@@ -20,7 +20,7 @@ for (const [id, lastPage] of [['hemeonc', 42], ['gastrointestinal', 32]]) {
 
 test('Mehlman Recall offers only the current built-in subjects', () => {
   assert.deepEqual(Array.from(banks, b => [b.id, b.cards.length]), [
-    ['biochemistry', 190], ['hemeonc', 150], ['gastrointestinal', 180], ['endocrine', 10],
+    ['biochemistry', 190], ['hemeonc', 150], ['gastrointestinal', 180],
   ]);
 });
 
@@ -87,13 +87,13 @@ test('explanation paragraphs preserve medical abbreviations and decimal values',
   }
 });
 
-test('review has its own pausable timer and advances without grading', () => {
+test('review has its own pausable timer and waits for a rating', () => {
   let now = 0, nextTick, nextQuestion, timeouts = 0;
   const element = { classList: {toggle(){}}, style: {}, setAttribute(){} };
   element.parentElement = element;
   const context = {
     ids:[4,5], at:0, view:0, revealed:false, modal:{open:false}, viewer:{open:false},
-    document:{hidden:false,querySelectorAll:()=>[]}, $:()=>element,
+    finishReview(){nextQuestion="rating"}, document:{hidden:false,querySelector:()=>null,querySelectorAll:()=>[]}, $:()=>element,
     read:()=>false, performance:{now:()=>now},
     setTimeout(fn){nextTick=fn}, clearTimeout(){nextTick=null},
     answer(){timeouts++}, jump(n){nextQuestion=n}, syncMusic(){},
@@ -116,7 +116,7 @@ test('review has its own pausable timer and advances without grading', () => {
   assert.equal(nextQuestion,undefined);
   now++;
   nextTick();
-  assert.equal(nextQuestion,1);
+  assert.equal(nextQuestion,'rating');
   assert.equal(timeouts,0);
 });
 
@@ -134,4 +134,32 @@ test('biochemistry uses named reactions and links diagrams to valid questions', 
       seen.add(n);
     }
   }
+});
+
+test('every biochemistry distractor has its own rationale and comparison', () => {
+  const notes = JSON.parse(readFileSync(new URL('../src/recallBiochem.json', import.meta.url)));
+  const { cards } = banks.find(b => b.id === 'biochemistry');
+  assert.equal(Object.keys(notes).length, cards.length);
+  for (const card of cards) {
+    const { intro, choices } = notes[card.id + 1];
+    assert.ok(intro.length > 45);
+    assert.deepEqual(Object.keys(choices).sort(), Array.from(card.options.slice(1)).sort());
+    for (const [why, when] of Object.values(choices)) {
+      assert.ok(why.length > 10 && when.length > 10 && why !== when);
+    }
+  }
+});
+
+test('rating gate uses the current session, including after a timeout', () => {
+  const state = {
+    ids:[2,3], at:0, marks:{}, revealed:true, reviewing:true, ratingOnly:false,
+    pauseClock(){}, persist(){}, study(){}, window:{scrollTo(){}},
+  };
+  runInNewContext(html.slice(html.indexOf('function needsRating()'), html.indexOf('const questionMs=')), state);
+  assert.equal(state.needsRating(), true);
+  state.finishReview();
+  assert.equal(state.ratingOnly, true);
+  assert.equal(state.at, 0);
+  state.marks[2]=1;
+  assert.equal(state.needsRating(), false);
 });

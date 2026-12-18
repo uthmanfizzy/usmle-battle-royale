@@ -1,4 +1,6 @@
+import { useNavigate } from 'react-router-dom';
 import './ModeSplit.css';
+import './MehlmanRecall.css';
 
 // Story Mode's Step 1 / Step 2 CK switch (ModeSplit.jsx, FA_STEP_KEY).
 function onStep2() {
@@ -7,9 +9,10 @@ function onStep2() {
 
 // Recall and the classic bank are available on either track. HY Arrows is Step 1 only.
 export default function MehlmanHub() {
+  const navigate = useNavigate();
   const step2 = onStep2();
   return (
-    <div className="ms-screen">
+    <div className="ms-screen recall-hub">
       <button className="ms-back-btn" onClick={() => { window.location.href = '/?story=1'; }}>
         ← Training Grounds
       </button>
@@ -21,7 +24,7 @@ export default function MehlmanHub() {
       </div>
 
       <div className="ms-campaign-list">
-        <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/mehlman-recall.html'; }}>
+        <button className="ms-journey-card ms-journey-card--blue" onClick={() => navigate('/mehlman/recall')}>
           <div className="ms-journey-art" aria-hidden="true">
             <span className="ms-journey-art-icon">🧠</span>
           </div>
