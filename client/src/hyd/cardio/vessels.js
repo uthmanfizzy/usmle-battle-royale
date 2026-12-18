@@ -1,0 +1,241 @@
+/**
+ * HY Diseases · Cardiology — blood pressure, lipids and the great vessels:
+ * hypertension and its secondary causes, lipid signs, atherosclerotic
+ * complications, aneurysms, dissection, steal, DVT and HHT.
+ * Case format: see hyd/immuno/immunoCases.js. Original wording.
+ */
+export default [
+  {
+    id: 'cv_htn_emergency', name: 'Hypertensive emergency', chapter: 'cv-vessel', tag: 'Severe BP with acute organ damage',
+    s: 'A 52-year-old man who **stopped all his BP pills a month ago** has headache and confusion. BP is **220/130**. Fundoscopy shows **papilloedema with flame haemorrhages and exudates**, creatinine has doubled and the smear shows **schistocytes**. A kidney biopsy shows **fibrinoid necrosis of arterioles**.',
+    w: {
+      'stopped all his BP pills a month ago': 'Uncontrolled or abruptly stopped treatment is a common route to a hypertensive crisis.',
+      '220/130': 'Severe hypertension is a pressure of about 180/120 or more; on its own, without organ damage, it would be an urgency.',
+      'papilloedema with flame haemorrhages and exudates': 'Acute retinal damage and raised intracranial pressure mark end-organ injury.',
+      'schistocytes': 'Red cells are sheared on damaged arterioles: a microangiopathic haemolytic anaemia.',
+      'fibrinoid necrosis of arterioles': 'Extreme pressure injures the arteriolar wall so plasma proteins and fibrin seep into it.',
+    },
+    x: 'Hypertensive emergency is severe hypertension (about 180/120 or above) with acute end-organ damage: encephalopathy, stroke, retinal haemorrhages, exudates or papilloedema, MI, heart failure, aortic dissection, kidney injury, microangiopathic haemolytic anaemia or eclampsia. Arterioles may show fibrinoid necrosis. Without organ damage, the same numbers are only a hypertensive urgency. IV agents such as labetalol, nicardipine, clevidipine, nitroprusside or fenoldopam lower BP in a controlled way.',
+    hy: ['Hypertensive emergency means severe BP with acute end-organ damage (brain, eyes, heart, kidney, haemolysis); without damage it is an urgency.'],
+    lookalikes: {
+      cv_fmd: 'Fibromuscular dysplasia is a cause of renovascular hypertension in young women, not itself an acute organ injury syndrome.',
+      cv_dissection: 'Aortic dissection presents with tearing chest pain to the back and unequal arm pressures.',
+      cv_coarct: 'Coarctation causes chronic arm hypertension with weak leg pulses, not acute organ injury.',
+    },
+    vs: 'cv_dissection',
+  },
+  {
+    id: 'cv_fmd', name: 'Fibromuscular dysplasia', chapter: 'cv-vessel', tag: 'String of beads renal artery',
+    s: 'A 32-year-old woman who does not smoke has **new hypertension that is hard to control**. There is an **abdominal bruit**. Renin is high, and angiography shows **alternating narrowing and dilation of the mid renal artery, like beads on a string**.',
+    w: {
+      'new hypertension that is hard to control': 'Hypertension in a young adult that resists treatment suggests a secondary, often renovascular, cause.',
+      'abdominal bruit': 'Turbulent flow through a narrowed renal artery makes a bruit over the abdomen or flank.',
+      'alternating narrowing and dilation of the mid renal artery, like beads on a string': 'Non-atherosclerotic, non-inflammatory thickening of the arterial wall alternates with thin, dilated segments.',
+    },
+    x: 'Fibromuscular dysplasia is a non-atherosclerotic, non-inflammatory disease of medium arteries, most often the renal and carotid arteries, in young to middle-aged women. Renal artery involvement causes renovascular hypertension through renin release. Angiography shows the classic string-of-beads look in the middle and distal artery. Atherosclerotic renal artery stenosis, in contrast, affects older adults at the artery origin.',
+    hy: ['Fibromuscular dysplasia: string-of-beads renal artery in a young woman with hard-to-control (renovascular) hypertension.'],
+    lookalikes: {
+      cv_htn_emergency: 'Hypertensive emergency is acute organ damage from very high BP, whatever the cause.',
+      cv_atherosclerosis: 'Atherosclerotic renal artery stenosis affects the ostium in older smokers, without a beaded pattern.',
+      cv_coarct: 'Coarctation gives arm hypertension with weak, delayed femoral pulses, not a renal artery lesion.',
+    },
+    vs: 'cv_atherosclerosis',
+  },
+  {
+    id: 'cv_fh', name: 'Familial hypercholesterolaemia', chapter: 'cv-vessel', tag: 'LDL receptor defect, tendon xanthomas',
+    s: 'A 28-year-old man has **firm nodules along his Achilles tendons and knuckle tendons**, **a grey-white ring at the edge of both corneas**, and yellow plaques on his eyelids. His **LDL is 290 mg/dL**, and his **father died of an MI at 42**.',
+    w: {
+      'firm nodules along his Achilles tendons and knuckle tendons': 'Tendinous xanthomas are lipid deposits in tendons, a specific sign of very high LDL from birth.',
+      'a grey-white ring at the edge of both corneas': 'Corneal arcus is common in old age but in a young adult points to high cholesterol.',
+      'LDL is 290 mg/dL': 'A faulty LDL receptor (or ApoB or PCSK9) means LDL cannot be cleared from the blood.',
+      'father died of an MI at 42': 'It is autosomal dominant, and lifelong high LDL causes premature coronary disease.',
+    },
+    x: 'Familial hypercholesterolaemia is an autosomal dominant defect in LDL clearance, usually of the LDL receptor. LDL is very high from birth, causing tendinous xanthomas (Achilles and finger extensors), xanthelasma, early corneal arcus and premature atherosclerosis and MI. Statins are first line; PCSK9 inhibitors and ezetimibe add LDL lowering.',
+    hy: ['Tendinous xanthomas (Achilles, finger extensors) and early corneal arcus point to familial hypercholesterolaemia and premature MI.'],
+    lookalikes: {
+      cv_atherosclerosis: 'Ordinary atherosclerosis appears later with common risk factors, without tendon xanthomas.',
+      cv_cholesterol_emboli: 'Cholesterol emboli shower from aortic plaque after a procedure, causing blue toes and kidney injury.',
+      cv_stable_angina: 'Stable angina is exertional chest pain from a fixed coronary narrowing, a consequence rather than the lipid disorder.',
+    },
+    vs: 'cv_atherosclerosis',
+  },
+  {
+    id: 'cv_atherosclerosis', name: 'Peripheral artery disease (atherosclerosis)', chapter: 'cv-vessel', tag: 'Intimal lipid plaque narrows the artery',
+    s: 'A 66-year-old **heavy smoker with diabetes and high LDL** has **cramping calf pain after walking two blocks that eases within minutes of rest**. Popliteal and pedal pulses are weak, and the **ankle-brachial index is 0.6**.',
+    w: {
+      'heavy smoker with diabetes and high LDL': 'These are the main modifiable risk factors that drive endothelial injury and plaque growth.',
+      'cramping calf pain after walking two blocks that eases within minutes of rest': 'Intermittent claudication: the narrowed artery cannot raise flow to meet the muscle demand of exercise.',
+      'ankle-brachial index is 0.6': 'Pressure at the ankle is lower than in the arm because of narrowing in the leg arteries.',
+    },
+    x: 'Atherosclerosis is a disease of elastic and large to medium muscular arteries. Endothelial dysfunction lets LDL and macrophages into the intima, forming foam cells and fatty streaks; smooth muscle migrates in (PDGF, FGF) and lays down matrix, forming a fibrous plaque that later calcifies. The usual order of involvement is abdominal aorta, then coronary, popliteal, carotid and circle of Willis. Leg disease causes claudication.',
+    hy: ['Atherosclerosis sites in order: abdominal aorta > coronary > popliteal > carotid > circle of Willis.'],
+    lookalikes: {
+      cv_subclavian_steal: 'Subclavian steal causes arm pain and dizziness with exercise of one arm, not calf claudication.',
+      cv_dvt: 'A DVT gives a swollen, warm, tender calf at rest, not pain only with walking.',
+      cv_cholesterol_emboli: 'Cholesterol emboli cause blue toes with intact pulses after a vascular procedure.',
+    },
+    vs: 'cv_cholesterol_emboli',
+  },
+  {
+    id: 'cv_cholesterol_emboli', name: 'Cholesterol embolism syndrome', chapter: 'cv-vessel', tag: 'Atheroembolism after a procedure',
+    s: 'Two weeks after **cardiac catheterisation through the femoral artery**, a 70-year-old man has **painful purple toes with a lace-like mottled rash on the legs**. **Foot pulses are easy to feel**. Creatinine has risen, and a kidney biopsy shows **needle-shaped clefts in small arteries**.',
+    w: {
+      'cardiac catheterisation through the femoral artery': 'Wires and catheters scrape cholesterol crystals off aortic plaque.',
+      'painful purple toes with a lace-like mottled rash on the legs': 'Blue toe syndrome and livedo reticularis come from tiny vessels plugged by crystals.',
+      'Foot pulses are easy to feel': 'Only small arteries are blocked, so the large arteries still carry a pulse.',
+      'needle-shaped clefts in small arteries': 'Cholesterol crystals dissolve during processing, leaving empty clefts that trigger inflammation.',
+    },
+    x: 'Cholesterol embolism syndrome is microembolisation of cholesterol from atherosclerotic plaque in large arteries, usually the aorta. It often follows angiography, angioplasty or endovascular grafting. Small artery emboli and inflammation cause livedo reticularis, blue toes, acute kidney injury, stroke or gut ischaemia, while large-artery pulses remain palpable.',
+    hy: ['Cholesterol emboli: blue toes, livedo reticularis and kidney injury after a vascular procedure, with palpable pulses.'],
+    lookalikes: {
+      cv_atherosclerosis: 'Peripheral artery disease causes claudication with weak or absent pulses.',
+      cv_ie_acute: 'Endocarditis emboli come with fever, a murmur and positive blood cultures.',
+      cv_aaa: 'An abdominal aortic aneurysm is a pulsatile mass; it can be the source but is not itself the shower of emboli.',
+    },
+    vs: 'cv_atherosclerosis',
+  },
+  {
+    id: 'cv_taa', name: 'Thoracic aortic aneurysm', chapter: 'cv-vessel', tag: 'Cystic medial degeneration',
+    s: 'A **tall 26-year-old with long fingers and a dislocated lens** has a **new early diastolic decrescendo murmur**. CT shows a **dilated aortic root and ascending aorta**. Histology of a resected segment would show **loss of elastic fibres with pools of mucoid material in the media**.',
+    w: {
+      'tall 26-year-old with long fingers and a dislocated lens': 'Marfan syndrome (fibrillin-1) weakens the elastic framework of the aortic wall.',
+      'new early diastolic decrescendo murmur': 'Dilation of the aortic root stretches the valve ring so the leaflets cannot meet: aortic regurgitation.',
+      'dilated aortic root and ascending aorta': 'The thoracic aorta dilates where wall stress is highest and the media is weakest.',
+      'loss of elastic fibres with pools of mucoid material in the media': 'Cystic medial degeneration is the typical histology of this aneurysm.',
+    },
+    x: 'Thoracic aortic aneurysms are linked to cystic medial degeneration. Risk factors are hypertension, bicuspid aortic valve and connective tissue disease such as Marfan syndrome; tertiary syphilis is a historic cause. Aortic root dilation can cause aortic regurgitation. Pain in the chest or back can mean leaking, dissection or impending rupture.',
+    hy: ['Thoracic aortic aneurysm: cystic medial degeneration, from hypertension, bicuspid valve or Marfan; root dilation causes aortic regurgitation.'],
+    lookalikes: {
+      cv_aaa: 'Abdominal aortic aneurysms are linked to smoking and transmural inflammation, usually below the renal arteries.',
+      cv_syphilis_aortitis: 'Syphilitic aortitis destroys the vasa vasorum, giving a tree-bark aorta in an older adult with late syphilis.',
+      cv_dissection: 'Dissection is an acute intimal tear with a false lumen and sudden tearing pain.',
+    },
+    vs: 'cv_syphilis_aortitis',
+  },
+  {
+    id: 'cv_aaa', name: 'Abdominal aortic aneurysm', chapter: 'cv-vessel', tag: 'Transmural inflammation, below the renals',
+    s: 'A 72-year-old man with a **50-pack-year smoking history** is found to have a **pulsatile mass above the umbilicus** on exam. Today he has **sudden severe back pain and a BP of 78/50 that does not respond to fluids**. CT shows the dilation **below the renal arteries**.',
+    w: {
+      '50-pack-year smoking history': 'Tobacco is the strongest risk factor; older age, male sex and family history add to it.',
+      'pulsatile mass above the umbilicus': 'A dilated aorta can be felt expanding with each beat.',
+      'sudden severe back pain and a BP of 78/50 that does not respond to fluids': 'Pulsatile mass, acute pain and refractory hypotension is the triad of rupture.',
+      'below the renal arteries': 'The infrarenal aorta has fewer vasa vasorum, so its wall is more easily weakened.',
+    },
+    x: 'Abdominal aortic aneurysms come from transmural inflammation and breakdown of the extracellular matrix of all three layers. Smoking is the strongest risk factor, along with age, male sex and family history. Most are infrarenal. They may be found as a pulsatile mass; rupture presents as the triad of pulsatile mass, abdominal or back pain and refractory hypotension.',
+    hy: ['AAA: smoking is the strongest risk factor; usually infrarenal; rupture triad = pulsatile mass, back pain, hypotension.'],
+    lookalikes: {
+      cv_taa: 'Thoracic aneurysms come from cystic medial degeneration with hypertension, bicuspid valves or Marfan syndrome.',
+      cv_dissection: 'Dissection is a tear in the intima with tearing pain to the back, most strongly linked to hypertension.',
+      cv_traumatic_rupture: 'Traumatic rupture follows rapid deceleration and tears the aorta at the isthmus.',
+    },
+    vs: 'cv_dissection',
+  },
+  {
+    id: 'cv_traumatic_rupture', name: 'Traumatic aortic rupture', chapter: 'cv-vessel', tag: 'Deceleration tear at the isthmus',
+    s: 'A 25-year-old driver has a **high-speed head-on collision**. He is hypotensive, and chest x-ray shows a **widened mediastinum**. CT shows a **tear just beyond the origin of the left subclavian artery**, where the mobile arch meets the fixed descending aorta.',
+    w: {
+      'high-speed head-on collision': 'Sudden deceleration shears the aorta where a mobile part meets a fixed part.',
+      'widened mediastinum': 'Blood collects around the torn aorta in the mediastinum.',
+      'tear just beyond the origin of the left subclavian artery': 'The aortic isthmus is tethered by the ligamentum arteriosum, so it takes the shear force.',
+    },
+    x: 'Traumatic aortic rupture is caused by deceleration injury, such as a car crash or a fall from height. It most often occurs at the aortic isthmus, the proximal descending aorta just distal to the left subclavian artery. Chest x-ray may show a widened mediastinum. Many patients die at the scene.',
+    hy: ['Traumatic aortic rupture: deceleration injury at the isthmus, just distal to the left subclavian; widened mediastinum.'],
+    lookalikes: {
+      cv_dissection: 'Dissection is usually spontaneous in a hypertensive adult, with tearing pain and no major trauma.',
+      cv_aaa: 'A ruptured AAA occurs in an older smoker, below the renal arteries.',
+      cv_tamponade: 'Tamponade gives Beck triad from fluid around the heart; trauma can cause it, but the mediastinum is not the clue.',
+    },
+    vs: 'cv_dissection',
+  },
+  {
+    id: 'cv_dissection', name: 'Aortic dissection (Stanford type A)', chapter: 'cv-vessel', tag: 'Intimal tear with a false lumen',
+    s: 'A 58-year-old man with **long-standing poorly controlled hypertension** has **sudden tearing chest pain that goes through to his back**. **Right arm BP is 170/90 and left arm 120/70**. There is a new **early diastolic murmur**, and CT shows a **flap in the ascending aorta**.',
+    w: {
+      'long-standing poorly controlled hypertension': 'Hypertension is the strongest risk factor, stressing the media until the intima tears.',
+      'sudden tearing chest pain that goes through to his back': 'Blood splits the layers of the aortic wall, tracking along it as it goes.',
+      'Right arm BP is 170/90 and left arm 120/70': 'The false lumen can compress the origin of a branch vessel, so the two arms differ.',
+      'early diastolic murmur': 'A proximal dissection can disrupt the aortic valve support, causing acute aortic regurgitation.',
+      'flap in the ascending aorta': 'Involvement of the ascending aorta makes it Stanford type A, which needs surgery.',
+    },
+    x: 'Aortic dissection is a longitudinal intimal tear that forms a false lumen in the media. Hypertension is the strongest risk factor; bicuspid aortic valve and Marfan syndrome also predispose. It presents with tearing chest pain radiating to the back, sometimes with unequal arm pressures, and x-ray may show a widened mediastinum. Stanford type A involves the ascending aorta, can cause aortic regurgitation or tamponade, and needs surgery. Type B involves only the descending aorta and is treated with beta-blockers, then vasodilators.',
+    hy: ['Stanford A involves the ascending aorta and needs surgery; Stanford B involves only the descending aorta and is treated medically (beta-blockers first).'],
+    lookalikes: {
+      cv_stemi_inferior: 'An MI gives crushing pressure with ST changes, not tearing pain to the back with unequal arm pressures.',
+      cv_taa: 'A thoracic aneurysm is a slow dilation that is often silent until it leaks.',
+      cv_traumatic_rupture: 'Traumatic rupture follows deceleration injury and tears the isthmus.',
+    },
+    vs: 'cv_stemi_inferior',
+  },
+  {
+    id: 'cv_subclavian_steal', name: 'Subclavian steal syndrome', chapter: 'cv-vessel', tag: 'Reversed flow in the vertebral artery',
+    s: 'A 64-year-old smoker gets **dizzy and sees double when he paints a ceiling with his left arm**, which also aches and tingles. **Left arm systolic BP is 25 mm Hg lower than the right**. Doppler shows **flow running backwards down the left vertebral artery**.',
+    w: {
+      'dizzy and sees double when he paints a ceiling with his left arm': 'Exercising the arm draws blood from the brainstem circulation, causing vertebrobasilar insufficiency.',
+      'Left arm systolic BP is 25 mm Hg lower than the right': 'A difference of more than 15 mm Hg points to narrowing proximal in one subclavian artery.',
+      'flow running backwards down the left vertebral artery': 'Distal to the stenosis, pressure is low, so blood is pulled from the vertebral artery down into the arm.',
+    },
+    x: 'Subclavian steal is stenosis of the subclavian artery proximal to the vertebral artery origin. Pressure beyond the stenosis is low, so flow reverses in the ipsilateral vertebral artery, especially when the arm is used. It causes arm ischaemia, pain and paraesthesia, dizziness and vertigo, and a systolic BP difference of more than 15 mm Hg between the arms. Atherosclerosis is the most common cause; Takayasu arteritis and heart surgery are others.',
+    hy: ['Subclavian steal: proximal subclavian stenosis reverses vertebral flow, giving dizziness with arm use and a BP difference >15 mm Hg between arms.'],
+    lookalikes: {
+      cv_dissection: 'Dissection can also cause unequal arm pressures but presents with sudden tearing pain.',
+      cv_coarct: 'Coarctation lowers pressure in the legs compared with the arms.',
+      cv_carotid_sinus: 'Carotid sinus hypersensitivity causes fainting with neck pressure, not with arm exercise.',
+    },
+    vs: 'cv_coarct',
+  },
+  {
+    id: 'cv_syphilis_aortitis', name: 'Syphilitic aortitis', chapter: 'cv-vessel', tag: 'Obliterative endarteritis of the vasa vasorum',
+    s: 'A 65-year-old man with **untreated syphilis in his twenties** and **pupils that constrict to near objects but not to light** has a new diastolic murmur. X-ray shows **eggshell calcification of the ascending aorta**, and the intima looks **wrinkled like tree bark**.',
+    w: {
+      'untreated syphilis in his twenties': 'Cardiovascular disease is a feature of tertiary syphilis, decades after infection.',
+      'pupils that constrict to near objects but not to light': 'Argyll Robertson pupils are another sign of late (neuro)syphilis.',
+      'eggshell calcification of the ascending aorta': 'The ascending aorta and arch are scarred and calcified after the vasa vasorum are destroyed.',
+      'wrinkled like tree bark': 'Scarring of the media with patchy loss of support gives the intima a wrinkled, tree-bark look.',
+    },
+    x: 'In tertiary syphilis, obliterative endarteritis of the vasa vasorum starves the aortic media, which atrophies. The ascending aorta and arch dilate, as does the aortic valve ring, causing aneurysm and aortic regurgitation. The aortic root and ascending aorta may calcify, giving a tree-bark appearance.',
+    hy: ['Tertiary syphilis destroys the vasa vasorum, causing ascending aortic aneurysm, aortic regurgitation and a tree-bark aorta.'],
+    lookalikes: {
+      cv_taa: 'Marfan-type thoracic aneurysm comes from cystic medial degeneration in a young tall patient.',
+      cv_ar: 'Aortic regurgitation from a bicuspid valve or endocarditis has no aortic calcification or syphilis history.',
+      cv_aaa: 'Abdominal aneurysms in smokers are below the renal arteries, not in the ascending aorta.',
+    },
+    vs: 'cv_taa',
+  },
+  {
+    id: 'cv_dvt', name: 'Deep venous thrombosis', chapter: 'cv-vessel', tag: 'Virchow triad',
+    s: 'A 34-year-old woman on the **combined oral contraceptive** returns from a **14-hour flight** with a **swollen, warm, tender left calf** that is 3 cm bigger than the right. **D-dimer is raised** and **compression ultrasound shows a non-compressible popliteal vein**.',
+    w: {
+      'combined oral contraceptive': 'Oestrogen raises clotting factor production: the hypercoagulability arm of Virchow triad.',
+      '14-hour flight': 'Long immobility causes venous stasis, another arm of Virchow triad.',
+      'swollen, warm, tender left calf': 'A clot in a deep vein blocks return and inflames the vein wall.',
+      'D-dimer is raised': 'D-dimer is sensitive but not specific; a normal result helps rule out a clot when the probability is low.',
+      'compression ultrasound shows a non-compressible popliteal vein': 'A vein filled with thrombus will not collapse when pressed: the imaging test of choice.',
+    },
+    x: 'DVT is a clot in a deep vein, predisposed by Virchow triad: stasis (surgery, long travel), hypercoagulability (factor V Leiden, oral contraceptives, pregnancy) and endothelial damage. Proximal clots (femoral, iliac, popliteal) carry the highest risk of pulmonary embolism. D-dimer helps rule out DVT when pretest probability is low; compression ultrasound with Doppler confirms it. Heparin or LMWH is used for prophylaxis and acute treatment, and direct oral anticoagulants for treatment and long-term prevention.',
+    hy: ['DVT: Virchow triad (stasis, hypercoagulability, endothelial damage); proximal clots embolise most; compression ultrasound is the test of choice.'],
+    lookalikes: {
+      cv_atherosclerosis: 'Peripheral artery disease causes calf pain only with walking and a cool limb with weak pulses.',
+      cv_cholesterol_emboli: 'Cholesterol emboli cause purple toes and livedo after an arterial procedure, not a swollen calf.',
+      cv_pfo: 'A patent foramen ovale is the route by which a DVT can cause a stroke, not the clot itself.',
+    },
+    vs: 'cv_atherosclerosis',
+  },
+  {
+    id: 'cv_hht', name: 'Hereditary haemorrhagic telangiectasia', chapter: 'cv-vessel', tag: 'Osler-Weber-Rendu syndrome',
+    s: 'A 40-year-old woman has **nosebleeds several times a week since childhood**, as did her mother. She has **small red spots on her lips and tongue that blanch with pressure** and **iron deficiency anaemia from GI bleeding**. Imaging shows an **arteriovenous malformation in the lung**.',
+    w: {
+      'nosebleeds several times a week since childhood': 'Fragile dilated vessels in the nasal mucosa bleed easily; the disease is autosomal dominant.',
+      'small red spots on her lips and tongue that blanch with pressure': 'Telangiectasias are dilated thin-walled vessels in skin and mucosa.',
+      'iron deficiency anaemia from GI bleeding': 'The same lesions in the gut bleed slowly and repeatedly.',
+      'arteriovenous malformation in the lung': 'High-flow artery-to-vein connections form in the lung, liver and brain.',
+    },
+    x: 'Hereditary haemorrhagic telangiectasia (Osler-Weber-Rendu) is an autosomal dominant disorder of blood vessels. It causes blanching telangiectasias of skin and mucous membranes, recurrent epistaxis, AVMs in brain, lung and liver, GI bleeding, haematuria and iron deficiency anaemia. Large AVMs can cause high-output heart failure.',
+    hy: ['HHT (Osler-Weber-Rendu): autosomal dominant telangiectasias, recurrent nosebleeds, GI bleeding and AVMs in lung, liver and brain.'],
+    lookalikes: {
+      cv_high_output_hf: 'High-output heart failure can result from large AVMs, but it is the effect rather than the inherited vessel disorder.',
+      cv_ie_subacute: 'Endocarditis causes splinter haemorrhages and fever, not lifelong nosebleeds.',
+      cv_dvt: 'DVT is a clot in a vein, not fragile bleeding vessels.',
+    },
+    vs: 'cv_high_output_hf',
+  },
+];

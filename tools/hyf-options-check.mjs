@@ -14,7 +14,7 @@ const MODS = {
   'bioCases': 'BIO_CASES', 'immuno/immunoCases': 'IMMUNO_CASES', 'heme/hemeCases': 'HEME_CASES',
   'repro/reproCases': 'REPRO_CASES', 'micro/microCases': 'MICRO_CASES', 'renal/renalCases': 'RENAL_CASES',
   'resp/respCases': 'RESP_CASES', 'endo/endoCases': 'ENDO_CASES', 'gi/giCases': 'GI_CASES',
-  'psych/psychCases': 'PSYCH_CASES', 'patho/pathoCases': 'PATHO_CASES', 'patho/biochem': 'BP_CASES',
+  'psych/psychCases': 'PSYCH_CASES', 'cardio/cardioCases': 'CARDIO_CASES', 'patho/pathoCases': 'PATHO_CASES', 'patho/biochem': 'BP_CASES',
   'patho/endo': 'PE_CASES', 'patho/repro': 'PR_CASES', 'patho/heme': 'PH_CASES', 'patho/immuno': 'PI_CASES',
   'patho/psych': 'PP_CASES', 'patho/renal': 'PN_CASES', 'pharm/psych': 'RP_CASES',
 };

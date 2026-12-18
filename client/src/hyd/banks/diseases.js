@@ -9,6 +9,7 @@ import { RESP_CASES, RESP_BY_ID, RESP_CHAPTERS } from '../resp/respCases';
 import { ENDO_CASES, ENDO_BY_ID, ENDO_CHAPTERS } from '../endo/endoCases';
 import { GI_CASES, GI_BY_ID, GI_CHAPTERS } from '../gi/giCases';
 import { PSYCH_CASES, PSYCH_BY_ID, PSYCH_CHAPTERS } from '../psych/psychCases';
+import { CARDIO_CASES, CARDIO_BY_ID, CARDIO_CHAPTERS } from '../cardio/cardioCases';
 import { HYF } from './hyDefaults';
 
 const SUBJECTS = [
@@ -22,8 +23,8 @@ const SUBJECTS = [
   { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
   { id: 'gi', name: 'Gastrointestinal', icon: '🍽️', open: true },
   { id: 'psych', name: 'Psychiatry', icon: '🛋️', open: true },
+  { id: 'cardio', name: 'Cardiology', icon: '🫀', open: true },
   { id: 'neuro', name: 'Neurology', icon: '🧠' },
-  { id: 'cardio', name: 'Cardiology', icon: '🫀' },
 ];
 
 // Each open subject's cases and wards. Ids are unique across subjects (the
@@ -39,6 +40,7 @@ const DATA = {
   endo: { cases: ENDO_CASES, chapters: ENDO_CHAPTERS },
   gi: { cases: GI_CASES, chapters: GI_CHAPTERS },
   psych: { cases: PSYCH_CASES, chapters: PSYCH_CHAPTERS },
+  cardio: { cases: CARDIO_CASES, chapters: CARDIO_CHAPTERS },
 };
 
 export default {
@@ -49,7 +51,7 @@ export default {
   byId: {
     // One differential in strongOptions references Pathology. Only its label is needed.
     pa_lems: { name: 'Lambert-Eaton myasthenic syndrome' },
-    ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PSYCH_BY_ID,
+    ...BIO_BY_ID, ...IMMUNO_BY_ID, ...HEME_BY_ID, ...REPRO_BY_ID, ...MICRO_BY_ID, ...RENAL_BY_ID, ...RESP_BY_ID, ...ENDO_BY_ID, ...GI_BY_ID, ...PSYCH_BY_ID, ...CARDIO_BY_ID,
   },
   chapters: Object.values(DATA).flatMap(d => d.chapters),
   cards: QB, inheritLabel: INHERIT_LABEL,
