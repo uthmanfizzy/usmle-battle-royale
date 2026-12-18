@@ -77,7 +77,7 @@ test('last rating wins across a delayed write and failed writes remain pending',
 });
 
 test('explanation paragraphs preserve medical abbreviations and decimal values', () => {
-  const render = runInNewContext('(' + html.slice(html.indexOf('function explanation('), html.indexOf('const soundtrack=')) + ')');
+  const render = runInNewContext('(' + html.slice(html.indexOf('function explanation('), html.indexOf('const biochemFigures=')) + ')');
   assert.equal(render('H. pylori causes ulcers. Vitamin K. Levels reached 1.5 mg/L.'),
     '<p>H. pylori causes ulcers.</p><p>Vitamin K.</p><p>Levels reached 1.5 mg/L.</p>');
   for (const { cards } of banks) {
@@ -92,7 +92,7 @@ test('review has its own pausable timer and advances without grading', () => {
   const element = { classList: {toggle(){}}, style: {}, setAttribute(){} };
   element.parentElement = element;
   const context = {
-    ids:[4,5], at:0, view:0, revealed:false, modal:{open:false},
+    ids:[4,5], at:0, view:0, revealed:false, modal:{open:false}, viewer:{open:false},
     document:{hidden:false,querySelectorAll:()=>[]}, $:()=>element,
     read:()=>false, performance:{now:()=>now},
     setTimeout(fn){nextTick=fn}, clearTimeout(){nextTick=null},
@@ -118,4 +118,20 @@ test('review has its own pausable timer and advances without grading', () => {
   nextTick();
   assert.equal(nextQuestion,1);
   assert.equal(timeouts,0);
+});
+
+test('biochemistry uses named reactions and links diagrams to valid questions', () => {
+  const { cards } = banks.find(b => b.id === 'biochemistry');
+  for (const card of cards) {
+    for (const option of card.options) assert.doesNotMatch(option, /^steps? \d/i);
+  }
+  const figures = runInNewContext(html.slice(html.indexOf('const biochemFigures='), html.indexOf('function figureFor')) + '\nbiochemFigures');
+  const seen = new Set();
+  for (const [name, title, numbers] of figures) {
+    assert.ok(title && readFileSync(new URL('../public/recall/' + name + '.png', import.meta.url)).length);
+    for (const n of numbers) {
+      assert.ok(cards[n-1] && !seen.has(n));
+      seen.add(n);
+    }
+  }
 });
