@@ -956,6 +956,24 @@ export const PAPERS = [
     count: 29, load: () => import('./recallSet136.js').then(m => m.RECALL_SET_136),
   },
 
+  {
+    id: 's1-x137', step: 1, year: 0, month: null, order: 137,
+    title: 'Recall set 137',
+    source: 'Step 1 practice reconstructed from undated recalls on pages 286–296, with illustrative details and selected comments',
+    count: 98, load: () => import('./recallSet137.js').then(m => m.RECALL_SET_137),
+  },
+  {
+    id: 's1-x138', step: 1, year: 0, month: null, order: 138,
+    title: 'Recall set 138',
+    source: 'Step 1 practice reconstructed from undated recalls on pages 297–314, with illustrative details and selected comments',
+    count: 63, load: () => import('./recallSet138.js').then(m => m.RECALL_SET_138),
+  },
+  {
+    id: 's1-x139', step: 1, year: 0, month: null, order: 139,
+    title: 'Recall set 139',
+    source: 'Step 1 practice reconstructed from undated recalls on pages 315–335, with illustrative details and selected comments',
+    count: 79, load: () => import('./recallSet139.js').then(m => m.RECALL_SET_139),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
