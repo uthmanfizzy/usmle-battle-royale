@@ -14,6 +14,9 @@ import gastro from './gastroLessons.js';
 import neuro from './neuroLessons.js';
 import msk from './mskLessons.js';
 import neuroStep2 from './neuroStep2Lessons.js';
+import { CARDIO_LESSONS as cardio } from './cardioBuzz.js';
+import CARDIO_1 from './cardio1.js';
+import CARDIO_2 from './cardio2.js';
 import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
@@ -95,12 +98,24 @@ const MSK_CHAPTERS = [
   { id: 'hk-drug', name: 'MSK & skin drugs', icon: '💊', tint: '45, 212, 191' },
 ];
 
+const CARDIO_CHAPTERS = [
+  { id: 'hc-cong', name: 'Congenital heart disease', icon: '🧬', tint: '196, 181, 253' },
+  { id: 'hc-vessel', name: 'Aorta & vessels', icon: '🩸', tint: '248, 113, 113' },
+  { id: 'hc-isch', name: 'Angina & MI', icon: '💔', tint: '244, 114, 182' },
+  { id: 'hc-rhythm', name: 'Rhythm, ECG & syncope', icon: '⚡', tint: '253, 224, 71' },
+  { id: 'hc-valve', name: 'Murmurs & valves', icon: '🎧', tint: '45, 212, 191' },
+  { id: 'hc-sign', name: 'Pulses, JVP & heart sounds', icon: '🩺', tint: '125, 211, 252' },
+  { id: 'hc-endo', name: 'Endocarditis & rheumatic fever', icon: '🦠', tint: '74, 222, 128' },
+  { id: 'hc-myo', name: 'Cardiomyopathy & heart failure', icon: '🫀', tint: '251, 146, 60' },
+  { id: 'hc-peri', name: 'Pericardium, shock & tumours', icon: '🛡️', tint: '167, 139, 250' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_WORDS_SYSTEMS = [
   { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...HEME_1, ...HEME_2], chapters: HEME_CHAPTERS },
   { id: 'micro', name: 'Microbiology', icon: '🦠', items: [...MICRO_1, ...MICRO_2], chapters: MICRO_CHAPTERS },
-  soon('cardio', 'Cardiology', '🫀'),
+  { id: 'cardio', name: 'Cardiology', icon: '🫀', items: [...CARDIO_1, ...CARDIO_2], chapters: CARDIO_CHAPTERS },
   soon('pulm', 'Pulmonology', '🫁'),
   { id: 'gi', name: 'Gastroenterology', icon: '🍽️', items: [...GASTRO_1, ...GASTRO_2], chapters: GASTRO_CHAPTERS },
   soon('renal', 'Renal', '🫘'),
@@ -135,7 +150,7 @@ export const HY_WORDS_STEP2_SYSTEMS = [
   soon('peds', 'Pediatrics', '🧸'),
 ];
 
-const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...neuroStep2 };
+const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...neuroStep2 };
 
 // Pair each Step 1 rationale with one or two distinguishing recall cues.
 // Step 2 options are management choices, so only use their written rationale.
