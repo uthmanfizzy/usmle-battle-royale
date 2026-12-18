@@ -25,6 +25,7 @@ import PATHO_NEURO_1 from './patho/neuro1.js';
 import PATHO_NEURO_2 from './patho/neuro2.js';
 import PATHO_NEURO_3 from './patho/neuro3.js';
 import { gastro } from './diseases/gastro.js';
+import { cardio } from './diseases/cardio.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
 import NEURO_3 from './diseases/neuro3.js';
@@ -115,6 +116,7 @@ export const HY_RAPID_BANKS = {
     soon('micro', 'Microbiology', '🦠'),
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
     gastro,
+    cardio,
   ],
   patho: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
