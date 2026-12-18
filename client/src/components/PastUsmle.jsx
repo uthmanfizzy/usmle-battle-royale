@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { Backdrop } from './HydBackdrop';
 import { PAPERS, MONTHS, STEPS } from '../hyd/pastStep1';
+import { explanationLines } from '../hyd/pastStep1/explanation';
 import StepOneStudy from './StepOneStudy';
 import { bankRatings } from '../hyd/pastStep1/study';
 import { uniqueQuestions, loadBlock } from '../hyd/pastStep1/unique';
@@ -72,6 +73,16 @@ export default function PastUsmle({ onExit }) {
   const papers = useStudyLoader();
   const [run, setRun] = useState(null); // { items, i, picked, right }
   const [zoom, setZoom] = useState(false);
+
+  const [reviewFacts, setReviewFacts] = useState(null);
+  useEffect(() => {
+    if (step !== 1 || reviewFacts) return;
+    let active = true;
+    import('../hyd/pastStep1/reviewFacts.json')
+      .then(module => { if (active) setReviewFacts(module.default); })
+      .catch(() => { /* Offline study still has the paper's own rationale. */ });
+    return () => { active = false; };
+  }, [step, reviewFacts]);
 
   const stepInfo = STEPS.find(s => s.id === step);
   const stepPapers = useMemo(() => PAPERS.filter(p => p.step === step), [step]);
@@ -209,7 +220,14 @@ export default function PastUsmle({ onExit }) {
         {answered && (
           <div className={`ps1-exp ${ok ? 'is-right' : 'is-wrong'}`}>
             <div className="ps1-verdict">{ok ? '✅ Correct' : `❌ The answer is ${LETTERS[item.order.indexOf(q.a)]}: ${q.o[q.a]}`}</div>
-            <p className="ps1-why"><b>Why:</b> {q.why}</p>
+            {step === 1 ? (
+              <p className="ps1-why">
+                <b>High-yield explanation</b>
+                {explanationLines(q, item.key, reviewFacts).map((line, index) => (
+                  <span key={index} style={{ display: 'block', marginTop: '0.35em' }}>{line}</span>
+                ))}
+              </p>
+            ) : <p className="ps1-why"><b>Why:</b> {q.why}</p>}
             {paper.pdf && <a style={{ color: 'inherit' }} href={`${paper.pdf}#page=${q.n}`} target="_blank" rel="noopener noreferrer">View original notes · page {q.n} ↗</a>}
             {q.note && <p className="ps1-note"><b>From the recall:</b> {q.note}</p>}
             {q.comments?.length > 0 && (
