@@ -8,9 +8,9 @@
  * pharmacology a Step 1 review covers; all wording is original.
  * Run tools/hyph-check.mjs after editing.
  */
-import pressure from './rcPressure';
-import pumpLipid from './rcPumpLipid';
-import rhythm from './rcRhythm';
+import pressure from './rcPressure.js';
+import pumpLipid from './rcPumpLipid.js';
+import rhythm from './rcRhythm.js';
 
 export const RC_CHAPTERS = [
   { id: 'rc-htn', name: 'Hypertension by comorbidity', icon: '🩺', blurb: 'Thiazide, ACEi, ARB, CCB, pregnancy, phaeo', tint: '96, 165, 250' },

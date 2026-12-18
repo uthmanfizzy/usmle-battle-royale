@@ -21,9 +21,11 @@ import PHARM_HEME_1 from './pharm/heme1.js';
 import PHARM_HEME_2 from './pharm/heme2.js';
 import PHARM_NEURO_1 from './pharm/neuro1.js';
 import PHARM_NEURO_2 from './pharm/neuro2.js';
+import { PHARM_CARDIO, RC_CHAPTERS } from './pharm/cardio.js';
 import PATHO_NEURO_1 from './patho/neuro1.js';
 import PATHO_NEURO_2 from './patho/neuro2.js';
 import PATHO_NEURO_3 from './patho/neuro3.js';
+import { PATHO_CARDIO, PC_CHAPTERS } from './patho/cardio.js';
 import { gastro } from './diseases/gastro.js';
 import { cardio } from './diseases/cardio.js';
 import NEURO_1 from './diseases/neuro1.js';
@@ -122,6 +124,7 @@ export const HY_RAPID_BANKS = {
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
       notes: { ...PATHO_HEME_NOTES_1, ...PATHO_HEME_NOTES_2, ...PATHO_HEME_NOTES_3 } },
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PATHO_NEURO_1, ...PATHO_NEURO_2, ...PATHO_NEURO_3], chapters: PN_CHAPTERS },
+    { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PATHO_CARDIO, chapters: PC_CHAPTERS },
     soon('general', 'General Pathology', '🔬'),
     soon('biochem', 'Biochemistry', '🧪'),
     soon('endo', 'Endocrinology', '🦋'),
@@ -129,6 +132,7 @@ export const HY_RAPID_BANKS = {
   pharm: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PHARM_HEME_1, ...PHARM_HEME_2], chapters: XH_CHAPTERS },
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PHARM_NEURO_1, ...PHARM_NEURO_2], chapters: XN_CHAPTERS },
+    { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PHARM_CARDIO, chapters: RC_CHAPTERS },
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };

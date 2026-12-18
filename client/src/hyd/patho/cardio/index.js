@@ -6,9 +6,9 @@
  * HY Diseases · Cardiology asks for the disease. Ids start pc_; ward ids
  * start pc- so they never clash with other subjects.
  */
-import devFlow from './pcDevFlow';
-import rhythmVessel from './pcRhythmVessel';
-import heart from './pcHeart';
+import devFlow from './pcDevFlow.js';
+import rhythmVessel from './pcRhythmVessel.js';
+import heart from './pcHeart.js';
 
 export const PC_CHAPTERS = [
   { id: 'pc-dev', name: 'Development & fetal circulation', icon: '🌱', blurb: 'Neural crest, cushions, ductus, shunts', tint: '167, 139, 250' },
