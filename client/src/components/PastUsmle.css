@@ -127,3 +127,67 @@
 .ps1-rate-chip:not(:disabled):hover { border-color: rgba(var(--ps-a), 0.8); }
 .ps1-rate-chip:disabled { opacity: 0.4; cursor: default; }
 .ps1-rate-chip[aria-pressed="true"] { border-color: rgb(var(--ps-a)); background: rgba(var(--ps-a), 0.18); }
+
+/* Unique Step 1 bank */
+.ps1-screen .hq-wrap.qb-wrap {max-width:1080px}
+.qb, .qb-quiz {
+  --ps-a:86,225,196; --ps-b:133,195,255;
+  --mint:#75e5cc; --soft:#adbed5; --line:#2b4057;
+  color:#f3f8ff; font-variant-numeric:tabular-nums;
+}
+.qb * { box-sizing:border-box }
+.qb-head,.qb-metrics,.qb-size,.qb-rating { display:flex; align-items:center; gap:12px }
+.qb-head { justify-content:space-between; flex-wrap:wrap; padding:26px 4px }
+.qb-head small,.qb h3 {font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
+.qb h1 {font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;line-height:1.15;margin:5px 0}
+.qb h1 span {color:var(--mint)}
+.qb p {margin:6px 0;color:var(--soft);font-size:14px;line-height:1.5}
+.qb-metrics {gap:0;color:var(--soft);font-size:13px}
+.qb-metrics div {padding:0 clamp(12px,2.5vw,32px);border-left:1px solid var(--line)}
+.qb-metrics div:first-child {border:0;padding-left:0}
+.qb-metrics strong {display:block;color:#fff;font-size:clamp(20px,3vw,29px);letter-spacing:-.025em}
+.qb-grid {display:grid;grid-template-columns:1.22fr 1fr;gap:18px}
+.qb-panel,.qb-quiz {min-width:0;background:linear-gradient(145deg,#142740,#0d192f 65%);border:1px solid var(--line);border-radius:22px;padding:clamp(15px,2.2vw,26px);box-shadow:0 14px 40px #02091a42}
+.qb h2 {font-size:21px;letter-spacing:-.025em;margin:0}
+.qb h3 {margin:20px 0 9px}
+.qb button,.qb input {font:inherit;color:inherit;font-size:14px;border:1px solid transparent;background:transparent;border-radius:10px;cursor:pointer;transition:background .15s}
+.qb input {background:#09162a;border-color:var(--line);padding:12px 14px;width:100%;margin:16px 0;cursor:text;color-scheme:dark}
+.qb input::placeholder {color:var(--soft)}
+.qb button:hover:enabled {background:#1c3750}
+.qb button[aria-pressed=true] {background:#143c42;border-color:#4dc9ae;color:#97f8e4}
+.qb button:disabled {opacity:.65;cursor:default}
+.qb :focus-visible,.qb-quiz :focus-visible {outline:3px solid #92d2ff;outline-offset:1px}
+.qb-system,.qb-label {display:grid;grid-template-columns:minmax(0,1fr) 25% 13% 14%;gap:6px;align-items:center;text-align:right;width:100%;padding:10px}
+.qb-system span:first-child,.qb-label span:first-child {text-align:left;overflow-wrap:anywhere}
+.qb-label,.qb-system span:nth-child(3) {color:var(--soft);font-size:12px}
+.qb-label {padding-top:0}
+.qb-track {height:5px;border-radius:8px;overflow:hidden;background:#2a4059}
+.qb-track i {height:100%;display:block;background:var(--mint)}
+.qb-list {max-height:420px;overflow:auto;scrollbar-width:thin;scrollbar-color:#496487 transparent;margin:5px 0 12px}
+.qb-list .qb-system {min-height:46px;border-bottom-color:#23344c}
+.qb-choices {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.qb-choices button,.qb-size button {padding:10px 4px;border-color:var(--line);font-size:13px}
+.qb-choices strong {display:block;font-size:19px;margin-top:4px}
+.qb-rating {padding:10px;width:100%;text-align:left;min-height:41px}
+.qb-rating i {width:9px;height:9px;flex:none;border-radius:50%}
+.qb-rating strong,.qb-size h3 {margin-left:auto}
+.qb-size {margin:14px 0 12px;padding-top:15px;border-top:1px solid var(--line);gap:7px}
+.qb-size h3 {margin:0 auto 0 0}
+.qb-size button {min-width:45px;font-weight:700}
+.qb button.qb-start {margin-top:8px;width:100%;padding:14px;background:var(--mint);color:#072223;font-size:16px;font-weight:800}
+.qb button.qb-start:hover:enabled {background:#99f5df}
+.qb-quiz .ps1-stem {line-height:1.75;font-size:clamp(17px,2vw,20px);margin:22px 0}
+.qb-quiz .ps1-opt {border-radius:12px;padding:15px;line-height:1.5}
+.qb-quiz .ps1-opt.is-dim {opacity:.76}
+.qb-quiz .ps1-why {line-height:1.75;white-space:pre-line}
+.qb-quiz .ps1-exp {background:#0c192e;color:#eff6ff}
+.qb-quiz .fai-rate-btn.is-on {outline:2px solid var(--mint)}
+@media(max-width:780px){
+  .qb-grid {grid-template-columns:1fr}
+  .qb-list {max-height:222px}
+  .qb-head {padding:16px 0}
+  .qb-metrics {width:100%;justify-content:space-between}
+  .qb-system,.qb-label {grid-template-columns:minmax(0,1fr) 48px 52px;padding:10px 7px}
+  .qb-track,.qb-label span:nth-child(2) {display:none}
+  .qb-size button {min-width:38px}
+}

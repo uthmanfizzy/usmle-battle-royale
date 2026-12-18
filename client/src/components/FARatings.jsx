@@ -94,22 +94,25 @@ export function useFaRatings(mode, ids) {
 export function useMyFaRatings(mode, active) {
   const [ratings, setRatings] = useState({});
   const [problem, setProblem] = useState(null);
+  const [loading, setLoading] = useState(true);
   const signedIn = Boolean(getToken());
   useEffect(() => {
     const h = authHeaders();
     if (!active || !h) return undefined;
     let live = true;
+    setLoading(true);
     fetch(`${SERVER_URL}/api/fa-ratings/mine?mode=${mode}`, { headers: h })
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw Error('Ratings unavailable'); return r.json(); })
       .then(d => {
         if (!live) return;
         setRatings(d.ratings || {});
         setProblem(d.reason === 'missing_table' ? 'missing_table' : d.reason ? 'failed' : null);
       })
-      .catch(() => { if (live) setProblem('failed'); });
+      .catch(() => { if (live) setProblem('failed'); })
+      .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
   }, [mode, active]);
-  return { ratings, problem, signedIn };
+  return { ratings, problem, signedIn, loading: signedIn && loading };
 }
 
 /**
