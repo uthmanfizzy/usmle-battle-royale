@@ -1,3 +1,4 @@
+import { RATINGS, sprintRatings, rateSprint } from '../gaps/sprintRatings';
 import QuestionNotes from './QuestionNotes';
 import { sendSeen } from './sendSprintSeen';
 export { sendSeen };
@@ -176,6 +177,87 @@ function pool0(catalog, o) {
   return n != null ? n : o.count;
 }
 
+function RatingFocus({ isHost, players, username }) {
+  const [state, setState] = useState({ ids: [], pick: null });
+  const [error, setError] = useState(false);
+  const rows = useMemo(() => sprintRatings(username), [username]);
+  useEffect(() => {
+    const sync = () => socket.emit('ss_focus', { action: 'sync' });
+    socket.on('ss_focus_state', setState);
+    socket.on('connect', sync);
+    if (socket.connected) sync();
+    return () => {
+      socket.off('ss_focus_state', setState);
+      socket.off('connect', sync);
+    };
+  }, []);
+  const sharing = state.ids.includes(socket.id);
+  const available = players.filter(p => !p.isBot && state.ids.includes(p.id));
+  const chosen = available.find(p => p.id === state.pick?.id);
+  const send = data => {
+    setError(false);
+    if (!socket.connected) return setError(true);
+    socket.timeout(4000).emit('ss_focus', data, err => setError(Boolean(err)));
+  };
+  return <>
+    <div className="lobby-duel-row">
+      <span className="lobby-duel-label">My ratings</span>
+      <button type="button" className={'lobby-duel-chip' + (sharing ? ' is-on' : '')}
+        disabled={!sharing && !rows.length} aria-pressed={sharing}
+        onClick={() => send({action:'share', rows: sharing ? null : rows.map(r => [r.id,r.rating])})}>
+        {sharing ? '✓ Sharing · Stop' : rows.length ? 'Share for this match' : 'No ratings yet'}
+      </button>
+    </div>
+    <p className="lobby-duel-note">Rate questions after each answer. Ratings stay in this browser unless you share. Sharing lets the host prioritise your rated questions for one match. Everyone sees the selected player and category.</p>
+    {isHost && available.length > 0 && <>
+      <div className="lobby-duel-row">
+        <span className="lobby-duel-label">Prioritise</span>
+        <div className="lobby-duel-choice">
+          <button type="button" className={'lobby-duel-chip' + (!chosen ? ' is-on' : '')}
+            onClick={() => send({action:'pick',id:null})}>Standard mix</button>
+          {available.map(p => <button type="button" key={p.id}
+            className={'lobby-duel-chip' + (chosen === p ? ' is-on' : '')}
+            onClick={() => send({action:'pick',id:p.id,rating:state.pick?.rating || 'knowledge_gap'})}>
+            {p.username}</button>)}
+        </div>
+      </div>
+      {chosen && <div className="lobby-duel-choice" role="group" aria-label="Rating to prioritise">
+        {RATINGS.map(r => <button key={r.key} type="button"
+          className={'lobby-duel-chip' + (state.pick.rating === r.key ? ' is-on' : '')}
+          aria-pressed={state.pick.rating === r.key}
+          onClick={() => send({action:'pick',id:chosen.id,rating:r.key})}>{r.icon} {r.label}</button>)}
+      </div>}
+    </>}
+    {chosen && <p className="lobby-duel-note" role="status">
+      {chosen.username} · {RATINGS.find(r => r.key === state.pick.rating)?.label} first.
+      Skip done still applies. Remaining slots use the usual mix.
+    </p>}
+    {error && <p role="alert">Couldn’t confirm the change. Please try again.</p>}
+  </>;
+}
+
+function SprintRating({ item, username }) {
+  const [rating, setRating] = useState(() => sprintRatings(username).find(r => r.id === item.id)?.rating);
+  const [failed, setFailed] = useState(false);
+  function save(key) {
+    try {
+      rateSprint(username, item, key);
+      setRating(key);
+      setFailed(false);
+    } catch { setFailed(true); }
+  }
+  return <div onKeyDown={e => e.stopPropagation()}>
+    <small role="status">{failed ? 'Couldn’t save in this browser' : rating ? '✓ Saved on this device' : 'Rate your recall · optional'}</small>
+    <div className="ssp-seg" style={{ display:'flex', flexWrap:'wrap', margin:'6px 0' }}
+      role="group" aria-label="Rate your recall">
+      {RATINGS.map(r => <button type="button" key={r.key} aria-pressed={rating === r.key}
+        className={rating === r.key ? 'is-on' : ''} onClick={() => save(r.key)}>
+        {r.icon} {r.label}
+      </button>)}
+    </div>
+  </div>;
+}
+
 export function SystemSprintLobby({ isHost, options, onChange, username, players = [] }) {
   const catalog = useSprintCatalog();
   const o = { system: 'psychiatry', exam: 'all', count: 20, skipSeen: 'off', skipFrom: null, sinceDate: null, cyber: false, images: false, hy: false, ...(options || {}) };
@@ -277,6 +359,7 @@ export function SystemSprintLobby({ isHost, options, onChange, username, players
           </div>
         ) : <span className="lobby-duel-value">{o.cyber ? '☠ On' : 'Off'}</span>}
       </div>
+      <RatingFocus isHost={isHost} players={players} username={username} />
       <div className="lobby-duel-row">
         <span className="lobby-duel-label">Music</span>
         <PsyMusicVolume />
@@ -758,6 +841,7 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                       : <b className="bad">⏱ No answer</b>}
                     <span>Answer: <strong>{reveal.options[reveal.correctIndex]}</strong></span>
                   </p>
+                  {reveal.id && <SprintRating key={reveal.id} item={reveal} username={username} />}
                   <p className="ssp-explain-text">{reveal.explanation}</p>
                   <QuestionNotes bank="system_sprint" id={question?.id} readOnly />
                   {reveal.hyPoints?.length > 0 && (

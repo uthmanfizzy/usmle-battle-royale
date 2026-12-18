@@ -14,17 +14,12 @@
 import { authFetch } from '../auth';
 import { bankLoaders } from '../hyd/banks/loaders';
 
-export const RATINGS = [
-  { key: 'knowledge_gap', label: 'Knowledge Gap', icon: '🧠', weight: 4 },
-  { key: 'careless_miss', label: 'Careless Miss', icon: '😅', weight: 3 },
-  { key: 'lucky_guess', label: 'Lucky Guess', icon: '🍀', weight: 2 },
-  { key: 'somewhat_know', label: 'Somewhat Know', icon: '🤔', weight: 1 },
-  { key: 'fully_understood', label: 'Fully Understood', icon: '✅', weight: 0 },
-  { key: 'long_term_memory', label: 'Long-term Memory', icon: '🗄️', weight: 0 },
-];
+import { RATINGS, sprintRatings } from './sprintRatings';
+export { RATINGS };
 const WEIGHT = Object.fromEntries(RATINGS.map(r => [r.key, r.weight]));
 
 export const MODE_NAMES = {
+  system_sprint: 'Psychosis',
   journey: 'First Aid Journey', journey_boss: 'First Aid Journey · Bosses',
   medworld: 'Medworld Original', uw_concise: 'MW Concise', mw_rapid: 'Medworld Rapid', medrx_rapid: 'MedRx Rapid',
   inner_circle: 'Inner Circle Rapid Recall', inner_circle_ca: 'Inner Circle Clinical Application', inner_circle_ch: 'Inner Circle Challenge',
@@ -159,6 +154,7 @@ export async function loadGaps() {
   const fa = j.fa || [];
   const lookup = await clientBanks(fa.filter(r => !r.q));
   const items = [
+    ...sprintRatings(),
     ...fa.map(r => (r.q ? r : { ...r, ...(lookup.get(`${r.mode}:${r.id}`) || {}) })),
     ...(j.medworld || []).map(r => ({ ...r, mode: 'medworld' })),
   ].sort((x, y) => String(y.at || '').localeCompare(String(x.at || '')));

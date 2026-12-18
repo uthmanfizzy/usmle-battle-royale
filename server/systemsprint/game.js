@@ -144,6 +144,52 @@ function examFits(tag, exam) {
 module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lobbyPayload, store, secret, getImageUrls = () => ({}) }) {
   const humans = (lobby) => [...lobby.players.values()].filter(p => !p.isBot);
 
+  // Keep consent on the current player object only. Neither ratings nor
+  // question IDs are part of lobby broadcasts or match checkpoints.
+  const shares = new WeakMap();
+  const focus = new WeakMap();
+  const categories = new Set(['knowledge_gap', 'careless_miss', 'lucky_guess',
+    'somewhat_know', 'fully_understood', 'long_term_memory']);
+  const shared = (lobby, p) => shares.get(p)?.room === lobby ? shares.get(p).rows : null;
+  function focusState(lobby) {
+    const ids = humans(lobby).filter(p => shared(lobby,p)).map(p => p.id);
+    const pick = focus.get(lobby);
+    if (!ids.includes(pick?.id)) focus.delete(lobby);
+    return { ids, pick: focus.get(lobby) || null };
+  }
+
+  function bindFocus(socket) {
+    socket.on('ss_focus', (request, ack) => {
+      const lobby = lobbies.get(socket.lobbyId);
+      const p = lobby?.players.get(socket.id);
+      if (!p || p.isBot || lobby.gameMode !== 'system_sprint' || lobby.status !== 'waiting') return;
+      if (request?.action === 'sync') {
+        socket.emit('ss_focus_state', focusState(lobby));
+        return;
+      }
+      if (request?.action === 'share') {
+        if (request.rows === null) shares.delete(p);
+        else {
+          if (!Array.isArray(request.rows) || !request.rows.length || request.rows.length > 15000) return;
+          const rows = new Map();
+          for (const row of request.rows) {
+            if (!Array.isArray(row) || typeof row[0] !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(row[0])
+                || !categories.has(row[1])) return;
+            rows.set(row[0], row[1]);
+          }
+          shares.set(p, {room:lobby, rows});
+        }
+      } else if (request?.action === 'pick' && socket.id === lobby.hostId) {
+        const {id, rating} = request;
+        if (id === null) focus.delete(lobby);
+        else if (categories.has(rating) && focusState(lobby).ids.includes(id)) focus.set(lobby,{id,rating});
+        else return;
+      } else return;
+      io.to(lobby.id).emit('ss_focus_state', focusState(lobby));
+      if (typeof ack === 'function') ack(true);
+    });
+  }
+
   const recovery = require('./recovery')({
     io, lobbies, store, secret, lobbyPayload, sync,
     pause(lobby) {
@@ -229,33 +275,40 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
    * The run: the pool for the system and exam, shuffled, spread across
    * topics so one topic never dominates a short match, then cut to length.
    */
-  function buildRun(opts, exclude = new Set()) {
+  function prioritise(pool, preferred) {
+    const shuffled = shuffle(pool);
+    return preferred.size ? shuffled.sort((a,b) => Number(preferred.has(b.id)) - Number(preferred.has(a.id))) : shuffled;
+  }
+
+  function buildRun(opts, exclude = new Set(), preferred = new Set()) {
     const fits = (q) => q.system === opts.system && examFits(q.exam, opts.exam) && !exclude.has(q.id);
     // Cyberpsychosis: its own two-choice rows first, when the system has any.
     // Image mode has no cyber rows of its own: its two-choice round uses the
     // figure questions' answer and first wrong option.
     const want = opts.cyber && !opts.images && !opts.hy ? cyberCount(opts.count) : 0;
-    const own = want ? shuffle(bank.cyber.filter(fits)).slice(0, want) : [];
+    const own = want ? prioritise(bank.cyber.filter(fits), preferred).slice(0, want) : [];
     const pool = (opts.hy ? bank.hyQuestions : opts.images ? playableImages() : bank.questions).filter(fits);
+    const room = opts.count - own.length;
+    const out = preferred.size ? shuffle(pool.filter(q => preferred.has(q.id))).slice(0,room) : [];
     const byTopic = new Map();
     for (const q of shuffle(pool)) {
+      if (preferred.has(q.id)) continue;
       if (!byTopic.has(q.topic)) byTopic.set(q.topic, []);
       byTopic.get(q.topic).push(q);
     }
     const lanes = shuffle([...byTopic.values()]);
-    const out = [];
-    const room = opts.count - own.length;
+
     while (out.length < room && lanes.some(l => l.length)) {
       for (const lane of lanes) {
         if (lane.length && out.length < room) out.push(lane.shift());
       }
     }
     // Shuffle the round-robin so topics do not come round in a fixed order.
-    const normal = shuffle(out);
+    const normal = prioritise(out, preferred);
     // The cyber round is the last third of whatever length the match ends up;
     // normal questions fill any part of it the cyber rows do not.
     const borrow = opts.cyber ? Math.max(0, cyberCount(normal.length + own.length) - own.length) : 0;
-    const cyber = shuffle([...normal.splice(normal.length - borrow, borrow), ...own]);
+    const cyber = prioritise([...normal.splice(normal.length - borrow, borrow), ...own], preferred);
     // Every question gets its own option order (the same for everyone). The
     // cyber round is short, so a coin flip each can land the answer on the
     // same letter every time: deal the slots evenly (half A, half B) instead.
@@ -311,6 +364,13 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
         for (const [id, ts] of seen) if (ts >= opts.skipFrom) exclude.add(id);
       }
     }
+    const {pick} = focusState(lobby);
+    const preferred = new Set();
+    if (pick) {
+      for (const [id,rating] of shared(lobby,lobby.players.get(pick.id))) {
+        if (rating === pick.rating) preferred.add(id);
+      }
+    }
     // HY "each picks": one run per track in use, cut to the shortest so
     // everyone's question n arrives together. Bots play the Mix track.
     let tracks = null;
@@ -331,15 +391,15 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const nFast = opts.cyber ? Math.min(cyberCount(opts.count), ...fast.map(q => q.length)) : 0;
       const nRegular = Math.min(regular, opts.count - nFast);
       const runs = exams.map((exam,i) => {
-        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, exclude);
+        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, exclude, preferred);
         const slots = answerSlots(nFast);
-        const quick = shuffle(fast[i]).slice(0,nFast).map((q,j) => withOptions(q,true,slots[j]));
+        const quick = prioritise(fast[i], preferred).slice(0,nFast).map((q,j) => withOptions(q,true,slots[j]));
         return [...normal, ...quick];
       });
       if (trackOf) tracks = Object.fromEntries(exams.map((t,i) => [t,runs[i]]));
       queue = runs[0];
     } else {
-      queue = buildRun(opts, exclude);
+      queue = buildRun(opts, exclude, preferred);
     }
     if (opts.hy && opts.cyber && !queue.some(q => q.cyber)) {
       io.to(lobby.id).emit('error', { message:'No fresh Cyberpsychosis questions for this exam. Change Skip done or turn off Cyberpsychosis.' });
@@ -356,6 +416,8 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       return;
     }
     const sys = opts.hy ? bank.HY_SYSTEM : (opts.images ? bank.IMAGE_SYSTEMS : bank.SYSTEMS).find(s => s.id === opts.system);
+    focus.delete(lobby);
+    for (const p of humans(lobby)) shares.delete(p);
     lobby.status = 'system_sprint';
     lobby.ss = {
       opts, queue, idx: -1, phase: 'intro', timer: null, botTimers: [], botPlans: new Map(),
@@ -593,7 +655,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       };
       if (track) s.trackHistory[track].push(row); else s.history.push(row);
       return {
-        index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
+        id: tq.id, system: s.system, index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
         question: tq.question, options: tq.options, correctIndex: tq.correctIndex,
         image: tq.image || null, revealImage: tq.revealImage || null,
         explanation: tq.explanation, hyPoints: tq.hyPoints || [], why: tq.whyOptions, results: mine, standings: standings(lobby),
@@ -769,6 +831,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
 
   function attach(socket) {
     recovery.attach(socket);
+    bindFocus(socket);
     socket.on('set_ss_options', ({ options } = {}, ack) => {
       const reply = typeof ack === 'function' ? ack : () => {};
       const lobby = lobbies.get(socket.lobbyId);
