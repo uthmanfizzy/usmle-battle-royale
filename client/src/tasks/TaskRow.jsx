@@ -3,7 +3,7 @@ import Reminder from './Reminder';
 
 // Expand inside the list so the actions stay attached to their task even
 // when the floating panel is at the edge of a phone screen.
-export default function TaskRow({ task, text, children, move, disabled, onToggle, onEdit,
+export default function TaskRow({ task, text, children, move, priority, disabled, onToggle, onEdit,
   onRemove, onReminder, defaultMinutes, maxLength = 160, recoverable = false }) {
   const [view, setView] = useState(null);
   const [draft, setDraft] = useState('');
@@ -53,6 +53,11 @@ export default function TaskRow({ task, text, children, move, disabled, onToggle
       <input type="checkbox" checked={task.done} disabled={disabled} onChange={onToggle} />
       <span>{children || text}</span>
     </label>
+    {priority && <select className="mvt-priority" data-level={priority.level}
+      aria-label={'Priority for ' + text} value={priority.level} disabled={disabled}
+      onChange={e => priority.set(e.target.value)}>
+      {priority.levels.map(level => <option key={level}>{level}</option>)}
+    </select>}
     <button type="button" ref={trigger} className="mvt-more" disabled={disabled}
       aria-label={'Actions for ' + text} aria-expanded={!!view}
       onClick={e => view ? close() : openMenu(e)}>⋯</button>
