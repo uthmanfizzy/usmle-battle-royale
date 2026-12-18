@@ -170,7 +170,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       if (request?.action === 'share') {
         if (request.rows === null) shares.delete(p);
         else {
-          if (!Array.isArray(request.rows) || !request.rows.length || request.rows.length > 15000) return;
+          if (!Array.isArray(request.rows) || !request.rows.length || request.rows.length > 30000) return;
           const rows = new Map();
           for (const row of request.rows) {
             if (!Array.isArray(row) || typeof row[0] !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(row[0])
@@ -258,6 +258,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       // HY mode: the Past USMLE papers, one pool, counted per exam focus.
       hy: {
         ...bank.HY_SYSTEM,
+        cyberCounts: Object.fromEntries(HY_EXAMS.map(e => [e, bank.hyCyber.filter(q => examFits(q.exam, e)).length])),
         counts: Object.fromEntries(HY_EXAMS.map(e => [e, bank.hyQuestions.filter(q => examFits(q.exam, e)).length])),
       },
       counts: COUNT_CHOICES,
@@ -330,7 +331,9 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
     }
     // why[i]: why option i is wrong (null for the right one; the explanation covers it).
     const why = options.map(o => (o === q.answer ? null : (q.why || [])[q.wrong.indexOf(o)] || null));
-    return { ...q, options, correctIndex: options.indexOf(q.answer), whyOptions: why, cyber };
+    const source = [q.answer, ...wrong];
+    const reviewOptions = q.review && options.map(o => q.review[source.indexOf(o)]);
+    return { ...q, options, reviewOptions, correctIndex: options.indexOf(q.answer), whyOptions: why, cyber };
   }
 
   /**
@@ -387,14 +390,21 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const exams = trackOf ? [...new Set(trackOf.values())] : [opts.exam];
       const available = (pool, exam) => pool.filter(q => examFits(q.exam, exam) && !exclude.has(q.id));
       const fast = exams.map(t => available(bank.hyCyber, t));
-      const regular = Math.min(...exams.map(t => available(bank.hyQuestions, t).length));
       const nFast = opts.cyber ? Math.min(cyberCount(opts.count), ...fast.map(q => q.length)) : 0;
-      const nRegular = Math.min(regular, opts.count - nFast);
-      const runs = exams.map((exam,i) => {
-        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, exclude, preferred);
+      // Reserve fast recalls first so no player gets the same source twice.
+      // Use the smallest remaining regular pool to keep track clocks aligned.
+      const plans = exams.map((exam, i) => {
+        const quick = nFast ? prioritise(fast[i], preferred).slice(0,nFast) : [];
+        const blocked = new Set(exclude);
+        for (const q of quick) if (q.sourceId) blocked.add(q.sourceId);
+        const remaining = bank.hyQuestions.filter(q => examFits(q.exam, exam) && !blocked.has(q.id)).length;
+        return { exam, quick, blocked, remaining };
+      });
+      const nRegular = Math.min(opts.count - nFast, ...plans.map(p => p.remaining));
+      const runs = plans.map(({ exam, quick, blocked }) => {
+        const normal = buildRun({ ...opts, exam, count:nRegular, cyber:false }, blocked, preferred);
         const slots = answerSlots(nFast);
-        const quick = prioritise(fast[i], preferred).slice(0,nFast).map((q,j) => withOptions(q,true,slots[j]));
-        return [...normal, ...quick];
+        return [...normal, ...quick.map((q,j) => withOptions(q,true,slots[j]))];
       });
       if (trackOf) tracks = Object.fromEntries(exams.map((t,i) => [t,runs[i]]));
       queue = runs[0];
@@ -645,18 +655,19 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       // whether they got theirs right.
       const mine = track ? results.map(r => (r.track === track ? r : { ...r, index: null })) : results;
       const same = track ? results.filter(r => r.track === track) : results;
+      const options = tq.reviewOptions || tq.options;
       const row = {
-        id: tq.id, index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: tq.answer, cyber: Boolean(tq.cyber),
+        id: tq.id, index: s.idx + 1, topic: tq.topic, exam: tq.exam, question: tq.question, answer: options[tq.correctIndex], cyber: Boolean(tq.cyber),
         image: tq.image || null, revealImage: tq.revealImage || null,
         right: same.filter(r => r.correct).length, of: same.length,
-        options: tq.options, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,
+        options, notes: tq.notes, imageAlt: tq.imageAlt, correctIndex: tq.correctIndex, explanation: tq.explanation, why: tq.whyOptions,
         hyPoints: tq.hyPoints || [],
         picks: Object.fromEntries(same.filter(r => r.answered).map(r => [r.id, r.index])),
       };
       if (track) s.trackHistory[track].push(row); else s.history.push(row);
       return {
         id: tq.id, system: s.system, index: s.idx + 1, total: s.queue.length, topic: tq.topic, exam: tq.exam,
-        question: tq.question, options: tq.options, correctIndex: tq.correctIndex,
+        question: tq.question, options, notes: tq.notes, imageAlt: tq.imageAlt, correctIndex: tq.correctIndex,
         image: tq.image || null, revealImage: tq.revealImage || null,
         explanation: tq.explanation, hyPoints: tq.hyPoints || [], why: tq.whyOptions, results: mine, standings: standings(lobby),
         isLast: s.idx >= s.queue.length - 1, seconds: EXPLAIN_MS / 1000, cyber: Boolean(tq.cyber), points: questionPoints(tq),
@@ -871,7 +882,7 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const rows = Object.entries(seen)
         .filter(([id, ts]) => /^(?:[A-Z]{2,5}-\d{3,4}|PU-s[12](?:-[a-z0-9]{1,8}){1,4}-\d{3,4})$/.test(id) && Number.isFinite(Number(ts)) && Number(ts) <= now + DAY_MS)
         .sort((a, b) => Number(b[1]) - Number(a[1]))
-        .slice(0, 15000);
+        .slice(0, 30000);
       socket.ssSeen = new Map(rows.map(([id, ts]) => [id, Number(ts)]));
     });
   }

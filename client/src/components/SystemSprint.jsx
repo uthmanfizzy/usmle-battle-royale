@@ -368,6 +368,9 @@ export function SystemSprintLobby({ isHost, options, onChange, username, players
         {o.hy ? `HY: questions from the Past USMLE recall papers (HY Fun). ${exam.hint}` : o.images ? `Image only: every question shows a First Aid figure to read${sys && !sys.count ? '. No pictures have been imported for this system yet, so it cannot start' : ''}` : exam.hint}{pool != null ? ` — ${pool} questions in this pool${pool < o.count ? `, so the match will be ${pool} long` : ''}` : ''}.
         {' '}{catalog?.seconds || 20} s to answer (the answer shows as soon as everyone has answered), {catalog?.explainSeconds || 10} s on the explanation. Most points wins.
         {o.skipSeen !== 'off' ? ' Skipping seen questions can shorten the match.' : ''}
+        {o.hy && o.exam === 'step1' && ' Unique Step 1 recalls, excluding biostatistics.'}
+        {o.hy && o.cyber && catalog?.hy?.cyberCounts?.[o.exam] > 0 &&
+          ` ${catalog.hy.cyberCounts[o.exam].toLocaleString()} Cyberpsychosis questions available.`}
         {o.cyber ? ` Cyberpsychosis ends the game with up to ${cyberN} question${cyberN === 1 ? '' : 's'}, two choices, ${catalog?.cyberSeconds || 10} s each, worth double points.` : ''}
       </p>
     </div>
@@ -690,7 +693,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   // HY (Past USMLE) questions have one explanation and no per-option notes.
   const hasWhy = Boolean(reveal?.why?.some(Boolean));
   // Options that are all "X ↑, Y ↓…" become a table: one column per thing.
-  const table = useMemo(() => (question ? arrowTable(question.options) : null), [question]);
+  const shownOptions = phase === 'explain' ? reveal.options : question?.options;
+  const table = useMemo(() => (shownOptions ? arrowTable(shownOptions) : null), [shownOptions]);
   const low = phase === 'question' && !mine && left <= 5;
 
   return (
@@ -774,19 +778,20 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
               {question.image && (
                 <Figure
                   src={phase === 'explain' ? (reveal.revealImage || reveal.image || question.image) : question.image}
+                  alt={question.imageAlt}
                   labelled={phase === 'explain' && Boolean(reveal.revealImage)}
                   onZoom={setZoom}
                 />
               )}
               <h2 className="ssp-q">{question.question}</h2>
-              <div className={`ssp-options${table ? ' is-table' : ''}`} role="group" aria-label="Answers" style={table ? { '--cols': table.columns.length } : undefined}>
+              <div className={`ssp-options${table ? ' is-table' : ''}`} role="group" aria-label="Answers" style={table ? { '--cols': table.columns.length } : { gridAutoRows: '1fr' }}>
                 {table && (
                   <div className="ssp-arrow-head" aria-hidden="true">
                     <span className="ssp-arrow-gap" />
                     <span className="ssp-arrow-cells">{table.columns.map(c => <b key={c}>{c}</b>)}</span>
                   </div>
                 )}
-                {question.options.map((opt, i) => {
+                {shownOptions.map((opt, i) => {
                   const isMine = myPick === i;
                   const isRight = phase === 'explain' && reveal.correctIndex === i;
                   const isWrongPick = phase === 'explain' && isMine && reveal.correctIndex !== i;
@@ -842,7 +847,8 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
                     <span>Answer: <strong>{reveal.options[reveal.correctIndex]}</strong></span>
                   </p>
                   {reveal.id && <SprintRating key={reveal.id} item={reveal} username={username} />}
-                  <p className="ssp-explain-text">{reveal.explanation}</p>
+                  <p className="ssp-explain-text" style={{ whiteSpace: 'pre-line' }}>{reveal.explanation}</p>
+                  <RecallNotes notes={reveal.notes} />
                   <QuestionNotes bank="system_sprint" id={question?.id} readOnly />
                   {reveal.hyPoints?.length > 0 && (
                     <ul className="ssp-hy">{reveal.hyPoints.map((h, k) => <li key={k}><b>HY</b> {h}</li>)}</ul>
@@ -917,18 +923,28 @@ export default function SystemSprintGame({ players = [], username, isHost, gameR
   );
 }
 
+function RecallNotes({ notes }) {
+  if (!notes?.length) return null;
+  return (
+    <details className="ssp-rv-why">
+      <summary>Recall notes</summary>
+      {notes.map((text, index) => <p key={index}>{text}</p>)}
+    </details>
+  );
+}
+
 /**
  * Image mode's figure. Tap to see it full screen. During the explanation a
  * figure whose labels were blurred shows its unblurred copy instead.
  */
-function Figure({ src, labelled, onZoom }) {
+function Figure({ src, alt, labelled, onZoom }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => { setFailed(false); }, [src]);
   return (
     <button type="button" className="ssp-fig" onClick={() => onZoom(src)} aria-label="Enlarge the figure">
       {failed
         ? <span className="ssp-fig-missing">The picture did not load.</span>
-        : <img key={src} src={src} alt="Figure for this question" draggable={false} onError={() => setFailed(true)} />}
+        : <img key={src} src={src} alt={alt || 'Figure for this question'} draggable={false} onError={() => setFailed(true)} />}
       <span className="ssp-fig-hint">{labelled ? 'Labels shown · tap to enlarge' : 'Tap to enlarge'}</span>
     </button>
   );
@@ -949,7 +965,7 @@ function ReviewItem({ h, myId, open, onToggle }) {
       </button>
       {open && (
         <div className="ssp-rv-body">
-          {(h.revealImage || h.image) && <img className="ssp-rv-fig" src={h.revealImage || h.image} alt="The question's figure" loading="lazy" />}
+          {(h.revealImage || h.image) && <img className="ssp-rv-fig" src={h.revealImage || h.image} alt={h.imageAlt || "The question's figure"} loading="lazy" />}
           <div className="ssp-rv-opts">
             {options.map((o, i) => {
               const isRight = i === h.correctIndex;
@@ -968,8 +984,9 @@ function ReviewItem({ h, myId, open, onToggle }) {
           </div>
           {peek != null && h.why?.[peek]
             ? <p className="ssp-rv-why"><b>Why not {options[peek]}?</b> {h.why[peek]}</p>
-            : <p className="ssp-rv-why ok"><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
+            : <p className="ssp-rv-why ok" style={{ whiteSpace: 'pre-line' }}><b>{options[h.correctIndex]}.</b> {h.explanation}</p>}
           <QuestionNotes bank="system_sprint" id={h.id} question={h} source="System Sprint" />
+          <RecallNotes notes={h.notes} />
           {h.hyPoints?.length > 0 && <ul className="ssp-hy">{h.hyPoints.map((p, k) => <li key={k}><b>HY</b> {p}</li>)}</ul>}
         </div>
       )}

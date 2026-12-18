@@ -128,25 +128,34 @@ const IMAGE_KEYS = new Set(imageQuestions.flatMap(q => [q.imageKey, `${q.imageKe
 // the host only picks Step 1, Step 2 CK or a mix. past-usmle.json is built
 // from the client banks by `node tools/past-usmle-pool/build.mjs`.
 const HY_SYSTEM = { id: 'hy', name: 'HY · Past USMLE', icon: '🔥' };
-let hyQuestions = [];
-try {
-  // Short explanation + HY points (and a shorter stem for the long ones).
-  const short = require('./hy-short');
-  hyQuestions = require('./past-usmle.json').questions.map(q => {
-    const s = short.get(q.id);
-    return {
-      id: q.id, system: 'hy', exam: q.exam, topic: q.topic, question: (s && s.q) || q.question,
-      // Figures live in the client's public folder, so the path is relative.
-      image: q.img || null, imageAlt: q.imgAlt || null,
-      answer: q.answer, wrong: q.wrong, explanation: s ? s.x : q.explanation,
-      hyPoints: s ? s.hy : [], why: [], hy: true,
-    };
-  });
-} catch (err) { console.warn('[psychosis] past-usmle.json unavailable —', err.message); }
-
-const { prepare } = require('./psychosis');
+const short = require('./hy-short');
+const recalls = require('./past-usmle.json').questions;
+const { prepare, biostats } = require('./psychosis');
+const step1 = [];
+const step2 = [];
+for (const q of recalls) {
+  const isStep1 = q.exam === 'S1';
+  if (biostats(q)) continue;
+  const s = short.get(q.id);
+  // Step 1 uses the same balanced display choices and full stems as the
+  // unique QBank. Do not discard a recall because of natural word length.
+  const row = {
+    id: q.id, system: 'hy', exam: q.exam, topic: q.topic,
+    question: isStep1 ? q.question : s?.q || q.question,
+    image: q.img || null, imageAlt: q.imgAlt || null,
+    answer: q.answer, wrong: q.wrong, review: q.review,
+    explanation: q.id === 'PU-s1-x17-334'
+      ? 'Catecholamines reduce insulin release through alpha-2 receptors, so blood glucose rises.'
+      : isStep1 ? q.explanation : s?.x || q.explanation,
+    notes: q.notes, hyPoints: s?.hy || [], why: [], hy: true,
+  };
+  (isStep1 ? step1 : step2).push(row);
+}
+const originalCyber = prepare(require('./cyber-hy'));
+const adaptedCyber = require('./recall-cyber')(step1, originalCyber);
 module.exports = {
   SYSTEMS, questions: prepare(questions), cyber: prepare(cyber),
   IMAGE_SYSTEMS, imageQuestions: prepare(imageQuestions), IMAGE_KEYS,
-  HY_SYSTEM, hyQuestions: prepare(hyQuestions), hyCyber: prepare(require('./cyber-hy')),
+  HY_SYSTEM, hyQuestions: [...step1, ...prepare(step2)],
+  hyCyber: [...originalCyber, ...adaptedCyber],
 };

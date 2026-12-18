@@ -16,12 +16,81 @@ const stats = {
   x23:[39,67,68,73,84,91,144,161], x24:[11,52,56,79,80], x25:[1,2,3],
   '2018-05':[3,25,73,139,140], '2016-a':[1],
 };
-for (const [paper, rows] of Object.entries(stats)) {
+// Additional statistics filed as behavioral science, public health or ethics.
+const extraStats = {
+  "2014": [640,891,892],
+  "2014-q1": [163],
+  "x01": [488],
+  "2015-q2": [1,2,3,4],
+  "2015-q3": [3,4],
+  "2015-06": [9],
+  "x14": [146],
+  "x20": [198],
+  "2017-08": [107,120,121,122],
+  "2016-03": [1,2],
+  "2016-04": [45],
+  "x50": [1,2,3,4,6],
+  "x51": [4,18,177],
+  "x52": [19],
+  "x53": [1,2,42],
+  "x55": [1],
+  "x56": [25],
+  "x59": [24],
+  "x61": [79,80],
+  "x62": [42,133,163,168],
+  "x63": [26],
+  "x65": [36,37,54,143],
+  "x66": [53,54,55,57],
+  "x67": [4,5,19,36,37,42],
+  "x68": [5],
+  "x70": [60,61],
+  "x71": [2],
+  "x72": [11,19,63,64,65],
+  "x74": [28,49,71],
+  "x75": [48,49],
+  "x76": [1,3,23,44],
+  "x77": [19,18],
+  "x78": [1,2,3,4],
+  "x79": [14,25,31],
+  "x80": [14],
+  "x81": [1,3,4,105],
+  "x83": [13],
+  "x84": [1],
+  "x85": [4],
+  "x86": [11],
+  "x87": [92,94],
+  "x88": [3,4],
+  "x89": [65,77],
+  "x90": [1,2],
+  "x91": [6,7,44,45],
+  "x94": [38],
+  "x95": [13,86,104,105,107,148,149],
+  "x96": [79,84],
+  "x97": [10],
+  "x98": [2,4,43],
+  "x99": [8,9,10],
+  "x100": [6],
+  "x101": [2,3,4,5],
+  "x102": [2,3,4,5],
+  "x103": [2],
+  "x106": [11,17,66],
+  "x107": [2,3],
+  "x108": [25,74,75],
+  "x110": [19,20,27],
+  "x111": [1,3],
+  "x113": [2,82],
+  "x114": [58],
+  "x121": [4],
+};
+for (const [paper, rows] of [...Object.entries(stats), ...Object.entries(extraStats)]) {
   for (const row of rows) excluded.add('PU-s1-' + paper + '-' + String(row).padStart(3,'0'));
 }
 
+// These ask about genetics or counselling, with prevalence in the history.
+const clinical = new Set(['x11-039','x20-001','x37-023','x37-145','x51-034','x76-055'].map(s => 'PU-s1-' + s));
 function biostats(q) {
-  return excluded.has(q.id) || /biostat|statistics|study design/i.test(q.topic) ||
+  if (clinical.has(q.id)) return false;
+  return excluded.has(q.id) || /biostat|statistics|study design|^stats$/i.test(q.topic) ||
     /\b(?:clinical trial phase|trial phase|odds ratio|predictive value|relative risk|confidence intervals?|sample size|case.control study|randomized controlled trial|standard deviation|statistical power|number needed to (?:treat|harm)|p.value|attributable risk|risk reduction|prevalence|incidence rate|cohort study|selection bias|recall bias|lead.time bias|false.positive rate|false.negative rate)\b/i.test(q.question);
 }
 

@@ -5,6 +5,12 @@
 //   node tools/past-usmle-pool/build.mjs
 // Ids are PU-<paper id>-<position>, the same position the Past USMLE ratings
 // use, so they stay stable as long as papers are only appended to.
+import { uniqueQuestions } from '../../client/src/hyd/pastStep1/unique.js';
+import { subjectOf } from '../../client/src/hyd/pastStep1/study.js';
+import { optionDisplay } from '../../client/src/hyd/pastStep1/optionDisplay.js';
+import { explanationLines } from '../../client/src/hyd/pastStep1/explanation.js';
+import facts from '../../client/src/hyd/pastStep1/reviewFacts.json' with { type: 'json' };
+import { biostats } from '../../server/systemsprint/bank/psychosis.js';
 import { build } from '../../client/node_modules/esbuild/lib/main.js';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,33 +22,41 @@ const out = path.join(mkdtempSync(path.join(tmpdir(), 'pastusmle-')), 'entry.mjs
 await build({ entryPoints: [path.resolve(here, '../../client/src/hyd/pastStep1/index.js')], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
 const { PAPERS } = await import(pathToFileURL(out).href);
 
+// Pin the 15,917-question edition. Later additions can be promoted after
+// duplicate and biostatistics review without changing existing IDs.
+const papers = PAPERS.filter(p => p.step !== 1 || !/^s1-x\d+$/.test(p.id) || p.order <= 139);
+const refs = uniqueQuestions(papers);
+if (refs.length !== 15917) throw new Error('Review the Step 1 edition before rebuilding Psychosis');
+const unique = new Map(refs.map(ref => [ref.key, ref]));
 const questions = [];
-const skipped = [];
-for (const p of PAPERS) {
+let excluded = 0;
+for (const p of papers) {
   const items = await p.load();
-  if (items.length !== p.count) throw new Error(`Update the count for ${p.id} in pastStep1/index.js`);
+  if (items.length !== p.count) throw new Error('Incorrect paper count for ' + p.id);
   items.forEach((q, i) => {
-    const id = `PU-${p.id}-${String(i + 1).padStart(3, '0')}`;
-    const opts = Array.isArray(q.o) ? q.o.map(o => String(o).trim()) : [];
-    const answer = opts[q.a];
-    const wrong = opts.filter((_, j) => j !== q.a);
-    if (!q.q || !answer || wrong.length < 1 || new Set(opts).size !== opts.length) { skipped.push(id); return; }
+    const id = 'PU-' + p.id + '-' + String(i + 1).padStart(3, '0');
+    const key = p.id + '-' + i;
+    const step1 = p.step === 1;
+    const ref = unique.get(key);
+    if (step1 && !ref) return;
+    const topic = step1 ? subjectOf(ref) : q.s || 'Step 2 CK';
+    if (step1 && biostats({ id, topic, question: q.q })) { excluded++; return; }
+    const original = q.o.map(s => s.trim());
+    const labels = step1 ? optionDisplay(original) : original;
+    const ordered = values => [values[q.a], ...values.filter((_, j) => j !== q.a)];
+    const [answer, ...wrong] = ordered(labels);
+    if (!q.q || !q.why || !answer || !wrong.length || wrong.some(x => !x) ||
+        new Set(labels.map(s => s.toLowerCase())).size !== labels.length) throw new Error('Invalid recall ' + id);
+    const review = labels.some((s,j) => s !== original[j]) ? ordered(original) : undefined;
+    const notes = [q.note, ...(q.comments || [])].filter(Boolean);
     questions.push({
-      id,
-      exam: p.step === 2 ? 'S2' : 'S1',
-      paper: p.id,
-      topic: q.s || (p.step === 2 ? 'Step 2 CK' : 'Step 1'),
-      question: String(q.q).trim(),
-      img: q.img || null,
-      imgAlt: q.imgAlt || null,
-      answer,
-      wrong,
-      explanation: String(q.why || '').trim(),
+      id, exam: step1 ? 'S1' : 'S2', paper: p.id, topic, question: q.q.trim(),
+      img: q.img || null, imgAlt: q.imgAlt || null, answer, wrong, review,
+      explanation: step1 ? explanationLines(q, key, facts).join('\n') : q.why.trim(),
+      notes: step1 && notes.length ? notes : undefined,
     });
   });
 }
 const file = path.resolve(here, '../../server/systemsprint/bank/past-usmle.json');
-writeFileSync(file, JSON.stringify({ built: new Date().toISOString().slice(0, 10), papers: PAPERS.map(p => ({ id: p.id, step: p.step, title: p.title, count: p.count })), questions }) + '\n');
-const n = (e) => questions.filter(q => q.exam === e).length;
-console.log(`wrote ${questions.length} questions: Step 1 ${n('S1')}, Step 2 CK ${n('S2')}`);
-if (skipped.length) console.log(`skipped ${skipped.length}: ${skipped.slice(0, 20).join(', ')}`);
+writeFileSync(file, JSON.stringify({ edition: refs.length, excluded, questions }) + '\n');
+console.log('Step 1:', refs.length - excluded, 'excluded:', excluded, 'Step 2:', questions.filter(q => q.exam === 'S2').length);

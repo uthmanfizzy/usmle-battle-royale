@@ -127,9 +127,84 @@ test('Mixed-exam lobby enters one shared 10-second breach and awards double poin
   }
 });
 
-test('HY never shows the answer as the clearly longest choice', () => {
-  for (const q of bank.hyQuestions) {
+test('Step 2 and fast HY rounds keep their existing answer length limit', () => {
+  for (const q of [...bank.hyQuestions.filter(q => q.exam === 'S2'), ...bank.hyCyber]) {
     const longest = Math.max(...q.wrong.map(w => w.length));
     assert(q.answer.length <= longest + Math.max(4, longest * 0.15), q.id);
   }
+});
+
+test('Step 1 HY keeps every eligible unique recall, including images, explanations and review choices', () => {
+  const source = require('./bank/past-usmle.json');
+  const rows = bank.hyQuestions.filter(q => q.exam === 'S1');
+  const byId = new Map(rows.map(q => [q.id,q]));
+  assert.equal(source.edition,15917);
+  assert.equal(rows.length,source.edition - source.excluded);
+  assert.equal(byId.size,15423);
+  assert.equal(rows.filter(q => q.image).length,331);
+  for (const q of source.questions.filter(q => q.exam === 'S1')) {
+    const item = byId.get(q.id);
+    assert.equal(item.question,q.question);
+    assert.equal(item.image,q.img);
+    assert.equal(item.imageAlt,q.imgAlt);
+    assert.equal(item.answer,q.answer);
+    assert.deepEqual(item.wrong,q.wrong);
+    assert.deepEqual(item.review,q.review);
+    assert.deepEqual(item.notes,q.notes);
+    assert.ok(item.explanation.trim());
+    if (q.id !== 'PU-s1-x17-334') assert.equal(item.explanation,q.explanation);
+  }
+  for (const id of ['2014-891','2014-892','x77-018','x91-045','x101-002']) {
+    assert(!byId.has('PU-s1-' + id));
+  }
+});
+
+test('Step 1 fast questions have distinct sources and use a real alternative from the same item', () => {
+  const src = new Map(bank.hyQuestions.map(q => [q.id,q]));
+  const fast = bank.hyCyber.filter(q => q.sourceId);
+  assert(fast.length >= 2000);
+  assert.equal(new Set(fast.map(q => q.sourceId)).size,fast.length);
+  assert.equal(new Set(fast.map(q => q.question.toLowerCase())).size,fast.length);
+  assert(fast.some(q => q.image));
+  for (const q of fast) {
+    const full = src.get(q.sourceId);
+    assert.equal(full.exam,'S1');
+    assert.equal(q.answer,full.answer);
+    assert.equal(q.wrong.length,1);
+    assert(full.wrong.includes(q.wrong[0]));
+    assert.equal(q.image,full.image);
+    assert.equal(q.explanation,full.explanation);
+  }
+});
+
+test('a figure reaches live play and original choices and rationale are revealed only after answers', t => {
+  t.mock.timers.enable({apis:['setTimeout','Date'],now:Date.now()});
+  const {send,start,messages,lobby}=room(t);
+  const image = bank.hyQuestions.find(q => q.exam === 'S1' && q.image && q.review);
+  send('b','ss_focus',{action:'share',rows:[[image.id,'knowledge_gap']]});
+  send('a','ss_focus',{action:'pick',id:'b',rating:'knowledge_gap'});
+  const s=start({});
+  t.mock.timers.tick(5000);
+  const live=messages.findLast(m=>m.event==='ss_question').msg;
+  assert.equal(live.id,image.id);
+  assert.equal(live.image,image.image);
+  assert.equal(live.imageAlt,image.imageAlt);
+  assert(!('review' in live || 'notes' in live || 'explanation' in live));
+  for(const id of lobby.players.keys()) send(id,'ss_answer',{index:s.queue[0].correctIndex});
+  t.mock.timers.tick(700);
+  const reveal=messages.findLast(m=>m.event==='ss_reveal').msg;
+  assert.equal(reveal.options[reveal.correctIndex],image.review[0]);
+  assert.equal(reveal.explanation,image.explanation);
+  assert.equal(s.history[0].image,image.image);
+  assert.deepEqual(s.history[0].options,reveal.options);
+});
+
+test('a priority recall cannot reappear in the fast round of the same match', t => {
+  const {send,start}=room(t);
+  const fast=bank.hyCyber.find(q=>q.sourceId);
+  send('b','ss_focus',{action:'share',rows:[fast.id,fast.sourceId].map(id=>[id,'knowledge_gap'])});
+  send('a','ss_focus',{action:'pick',id:'b',rating:'knowledge_gap'});
+  const s=start({cyber:true,count:50});
+  assert(s.queue.some(q=>q.id===fast.id));
+  assert.equal(new Set(s.queue.map(q=>q.sourceId || q.id)).size,50);
 });
