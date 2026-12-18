@@ -1,3 +1,4 @@
+import PastStem from './PastStem';
 import QuestionNotes from './QuestionNotes';
 import { useEffect, useMemo, useState } from 'react';
 import { useStudyLoader } from '../app/useStudyLoader';
@@ -158,7 +159,7 @@ export default function PastUsmle({ onExit }) {
   useEffect(() => {
     if (!item) return undefined;
     const onKey = (e) => {
-      if (e.target.closest?.('input, textarea') || (inBank && e.key === 'Enter' && e.target.closest?.('button'))) return;
+      if (e.target.closest?.('input, textarea, .hq-stem-wrap') || (inBank && e.key === 'Enter' && e.target.closest?.('button'))) return;
       if (run.picked == null) {
         const n = /^[1-9]$/.test(e.key) ? +e.key - 1 : LETTERS.indexOf(e.key.toUpperCase());
         if (n >= 0 && n < item.order.length) pick(item.order[n]);
@@ -192,7 +193,7 @@ export default function PastUsmle({ onExit }) {
         </div>
         <div className="ps1-bar"><i style={{ width: `${((run.i + (answered ? 1 : 0)) / run.items.length) * 100}%` }} /></div>
 
-        <p className="ps1-stem">{q.q}</p>
+        <PastStem key={item.key} question={q} answered={answered} questionKey={item.key} reviewFacts={reviewFacts} />
         {q.img && (
           <button type="button" className={`ps1-fig${zoom ? ' is-zoom' : ''}`} onClick={() => setZoom(z => !z)} aria-label={zoom ? 'Shrink the figure' : 'Enlarge the figure'}>
             <img src={q.img} alt={q.imgAlt || 'Figure from the recall notes'} />
