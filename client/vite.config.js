@@ -15,6 +15,7 @@ export default defineConfig({
     assetsDir: 'static',
     cssCodeSplit: true,
     rollupOptions: {
+      input: ['index.html', 'mehlman-recall.html'],
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],

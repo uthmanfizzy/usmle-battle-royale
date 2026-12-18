@@ -3,15 +3,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const html = readFileSync(new URL('../public/mehlman-recall.html', import.meta.url), 'utf8');
-const bankSource = html.slice(html.indexOf('const raw='), html.indexOf('const current='));
-const banks = runInNewContext(bankSource + '\nsubjects.map(s => ({id:s.id,...parseBank(s.raw)}))', {
-  localStorage: { getItem: () => null },
+const html = readFileSync(new URL('../mehlman-recall.html', import.meta.url), 'utf8');
+const parse = runInNewContext('(' + html.slice(html.indexOf('function parseBank'), html.indexOf('const current=')) + ')');
+const banks = Array.from(html.matchAll(/<script type="text\/plain" data-recall="([^"]+)"[^>]*>([\s\S]*?)<\/script>/g),
+  ([, id, raw]) => ({ id, ...parse(raw) }));
+
+test('Heme/Onc covers the teaching pages with paragraph explanations', () => {
+  const { cards } = banks.find(b => b.id === 'hemeonc');
+  assert.deepEqual(new Set(cards.map(c => Number(c.page))), new Set(Array.from({length: 41}, (_, i) => i+2)));
+  assert.equal(new Set(cards.map(c => c.q)).size, cards.length);
+  assert.ok(cards.every(c => c.why.split(/\s+/).length >= 30));
 });
 
 test('Mehlman Recall offers only the current built-in subjects', () => {
   assert.deepEqual(Array.from(banks, b => [b.id, b.cards.length]), [
-    ['biochemistry', 190], ['endocrine', 10],
+    ['biochemistry', 190], ['hemeonc', 150], ['endocrine', 10],
   ]);
 });
 
@@ -27,3 +33,42 @@ for (const bank of banks) {
     }
   });
 }
+
+import { syncRecall } from '../src/recallSync.mjs';
+
+const keys = ['unrated','knowledge_gap','careless_miss','lucky_guess','somewhat_know','fully_understood','long_term_memory'];
+const ok = body => ({ok:true,json:async()=>body});
+const setup = (data, request) => syncRecall({
+  subject:'hemeonc', ids:[0,1], data, ratingKeys:keys, request,
+  save(){}, refresh(){}, status(){},
+});
+
+test('account rating loads preserve local bookmarks and concurrent changes', async () => {
+  const data = {0:{saved:true},1:{pending:true,rating:2}};
+  const sync = setup(data, async (path,opts) => {
+    if (opts) {
+      assert.deepEqual(JSON.parse(opts.body),{mode:'mehlman_recall',question_id:'hemeonc-2',rating:'careless_miss'});
+      return ok({ok:true});
+    }
+    return ok({ratings:{'hemeonc-1':'somewhat_know','hemeonc-2':'knowledge_gap'}});
+  });
+  await sync.load();
+  assert.deepEqual(data,{0:{saved:true,rating:4},1:{rating:2}});
+});
+
+test('last rating wins across a delayed write and failed writes remain pending', async () => {
+  const data = {0:{rating:1,pending:true}};
+  const sent = [];
+  const sync = setup(data, async (path,opts) => {
+    sent.push(JSON.parse(opts.body).rating);
+    return ok({ok:sent.length !== 2});
+  });
+  const first = sync.send(0);
+  data[0].rating = 6;
+  await sync.send(0);
+  await first;
+  assert.deepEqual(sent,['knowledge_gap','long_term_memory']);
+  assert.equal(data[0].pending,true);
+  await sync.send(0);
+  assert.equal(data[0].pending,undefined);
+});

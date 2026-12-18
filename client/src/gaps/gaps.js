@@ -27,7 +27,7 @@ export const MODE_NAMES = {
   hy_diseases_rapid: 'HY Diseases Rapid', hy_pathology_rapid: 'HY Pathology Rapid', hy_pharmacology_rapid: 'HY Pharmacology Rapid',
   hy_words: 'HY Words', hy_bigotry: 'HY Bigotry', hy_risk: 'Risk Factors', hy_anatomy: 'HY Anatomy', hy_screening: 'HY Screening',
   hy_prognosis: 'HY Prognosis', hy_next_step: 'Best Next Step', past_usmle: 'Past USMLE',
-  fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', fa_algorithms: 'FA Clinical Algorithms', fa_journey: 'FA Clinical Journeys', nbme_images: 'NBME Images',
+  fa_images: 'FA Images', fa_hy_qs: 'FA HY Qs', fa_algorithms: 'FA Clinical Algorithms', mehlman_recall: 'Mehlman Recall', fa_journey: 'FA Clinical Journeys', nbme_images: 'NBME Images',
   amboss_200: 'Amboss 200 Concepts', amboss_ethics: 'Amboss HY Ethics', kaplan_ethics: 'Kaplan Ethics', divine_intervention: 'Divine Intervention',
 };
 
@@ -53,6 +53,23 @@ async function clientBanks(rows) {
           add(bank.mode, c.id, {
             q: plain(bank.cards?.[c.id]?.s || c.s || c.q || c.stem), a: plain(c.a || c.name, 160),
             topic: c.tag || null, system: subjectName[subj] || subj,
+          });
+        }
+      }
+    }).catch(() => {}));
+  }
+  // Read the embedded built-in banks without running the game or loading personal imports.
+  if (want.has('mehlman_recall')) {
+    jobs.push(fetch('/mehlman-recall.html').then(r => r.text()).then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      for (const bank of doc.querySelectorAll('script[data-recall]')) {
+        let topic = '', number = 0;
+        for (const line of bank.textContent.trim().split('\n')) {
+          if (line.startsWith('@')) { topic = line.slice(1); continue; }
+          if (!line.trim()) continue;
+          const [, q, a] = line.split('|');
+          add('mehlman_recall', `${bank.dataset.recall}-${++number}`, {
+            q: plain(q), a: plain(a, 160), topic, system: bank.dataset.name,
           });
         }
       }
