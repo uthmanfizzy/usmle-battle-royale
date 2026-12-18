@@ -86,3 +86,36 @@ test('explanation paragraphs preserve medical abbreviations and decimal values',
     }
   }
 });
+
+test('review has its own pausable timer and advances without grading', () => {
+  let now = 0, nextTick, nextQuestion, timeouts = 0;
+  const element = { classList: {toggle(){}}, style: {}, setAttribute(){} };
+  element.parentElement = element;
+  const context = {
+    ids:[4,5], at:0, view:0, revealed:false, modal:{open:false},
+    document:{hidden:false,querySelectorAll:()=>[]}, $:()=>element,
+    read:()=>false, performance:{now:()=>now},
+    setTimeout(fn){nextTick=fn}, clearTimeout(){nextTick=null},
+    answer(){timeouts++}, jump(n){nextQuestion=n}, syncMusic(){},
+  };
+  runInNewContext(html.slice(html.indexOf('const questionMs='), html.indexOf('function explanation(')), context);
+  context.study=context.startClock;
+  context.startClock();
+  assert.equal(element.textContent,'25s');
+  now=18000;
+  context.showReview();
+  assert.equal(element.textContent,'20s');
+  now+=8000;
+  context.togglePause();
+  assert.equal(nextTick,null);
+  now+=40000;
+  context.togglePause();
+  assert.equal(element.textContent,'12s');
+  now+=11999;
+  nextTick();
+  assert.equal(nextQuestion,undefined);
+  now++;
+  nextTick();
+  assert.equal(nextQuestion,1);
+  assert.equal(timeouts,0);
+});

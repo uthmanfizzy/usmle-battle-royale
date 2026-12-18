@@ -305,6 +305,34 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 #timeFill{height:100%;background:currentColor;transform-origin:left}
 #music{margin-left:auto;padding:8px 12px;font-size:13px;background:var(--bg);color:var(--dim)}
 #music[aria-pressed=true]{background:var(--tint);color:var(--p)}
+.card.answered{overflow:visible;overflow-anchor:none}
+.pace{position:sticky;top:0;z-index:2;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.timerLine{flex:1;min-width:210px;gap:5px}
+.pace button{padding:8px 10px;font-size:13px;background:var(--bg);color:var(--dim)}
+#pause,#layout[aria-pressed=true]{background:var(--tint);color:var(--p)}
+#pause{min-width:88px;margin-left:6px}
+.settings{margin-left:auto;gap:6px}
+#volume{width:84px;cursor:pointer;margin:0}
+#levelValue{min-width:4ch;font-variant-numeric:tabular-nums;font-size:12px;text-align:right}
+.option strong{flex:none;width:1em}
+.waiting{display:none}
+.answer{scroll-margin-top:126px}
+#readAnswer{color:var(--p);padding-inline:6px}
+.card.paused .choices{opacity:.6}
+@media(min-width:900px){.split #readAnswer{display:none}}
+@media(min-width:900px){
+ main.split{max-width:1380px}
+ .split .studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+ .split .reviewPane{border-left:1px solid var(--line);padding-left:30px;margin-top:20px}
+ .split .answer{border-top:none;padding-top:0}
+ .split .waiting{display:grid;place-content:center;text-align:center;min-height:230px;background:var(--bg);border-radius:16px;padding:24px;gap:8px}
+}
+@media(max-width:899px){#layout{display:none}}
+@media(max-width:600px){
+ .settings{width:100%}
+ #volume{flex:1;min-width:0}
+ .pace{gap:3px}
+}
 </style>
 <header>
 <div class="brand row"><div class="logo" id="logo"></div><div>Mehlman <span>Recall</span></div></div>
@@ -1068,34 +1096,75 @@ function options(c){
   const state=!revealed?'':index===0?'correct':index===selected?'wrong':''
   return `<button class="option ${state}" ${revealed?'disabled':''} onclick="answer(${i})">
    <b>${letters[i]}</b><span>${c.options[index].replace(/\.$/,'')}</span>
-   ${state?`<strong>${state==='correct'?'✓':'✗'}</strong>`:''}</button>`
+   <strong>${state==='correct'?'✓':state?'✗':''}</strong></button>`
  }).join('')}</div>`
 }
-const questionMs=25000
+const questionMs=25000, reviewMs=20000
 const timeLeft=new Map()
-let clock=null
+let clock=null, paused=false, reviewing=false
+let split=read('recall.split',false)
+function remember(key,value){
+ try{localStorage.setItem('recall.'+key,JSON.stringify(value))}catch{}
+}
+function toggleLayout(){
+ split=!split
+ remember('split',split)
+ $('main').classList.toggle('split',split)
+ $('#layout').setAttribute('aria-pressed',split)
+}
+function togglePause(){
+ paused=!paused
+ startClock()
+ syncMusic()
+}
 function pauseClock(){
  if(!clock)return
  clearTimeout(clock.tick)
- timeLeft.set(clock.id,Math.max(0,clock.end-performance.now()))
+ timeLeft.set(clock.key,Math.max(0,clock.end-performance.now()))
  clock=null
 }
 function startClock(){
  pauseClock()
  const display=$('#countdown')
- if(!display||document.hidden||modal.open||view)return
- const id=ids[at]
- clock={id,end:performance.now()+(timeLeft.get(id)??questionMs)}
- function tick(){
-  const ms=clock.end-performance.now()
-  if(ms<=0){answer(-1);return}
+ if(!display||view)return
+ $('.card').classList.toggle('paused',paused)
+ for(const option of document.querySelectorAll('.option'))option.disabled=paused||revealed
+ const key=reviewing?'review':ids[at]
+ const duration=reviewing?reviewMs:questionMs
+ const remaining=timeLeft.get(key)??duration
+ const button=$('#pause')
+ button.textContent=paused?'▶ Resume':'Ⅱ Pause'
+ button.setAttribute('aria-pressed',paused)
+ function update(ms){
   const seconds=Math.ceil(ms/1000)
   display.textContent=seconds+'s'
   display.parentElement.classList.toggle('urgent',seconds<=5)
-  $('#timeFill').style.transform='scaleX('+(ms/questionMs)+')'
+  $('#timeFill').style.transform='scaleX('+(ms/duration)+')'
+ }
+ update(remaining)
+ if(document.hidden||modal.open||paused)return
+ clock={key,end:performance.now()+remaining}
+ function tick(){
+  const ms=clock.end-performance.now()
+  if(ms<=0){
+   if(reviewing)jump(at+1)
+   else answer(-1)
+   return
+  }
+  update(ms)
   clock.tick=setTimeout(tick,Math.min(200,ms))
  }
  tick()
+}
+function readAnswer(){
+ $('.answer').scrollIntoView({block:'start'})
+}
+function showReview(){
+ pauseClock()
+ timeLeft.delete('review')
+ reviewing=true
+ revealed=true
+ study()
 }
 function explanation(text){
  // Keep decimal values and abbreviated genera such as H. pylori together.
@@ -1104,21 +1173,35 @@ function explanation(text){
 }
 const soundtrack=$('#soundtrack')
 let musicEnabled=read('recall.music',true)
+let volume=Number(read('recall.volume',0.65))
+if(!(volume>=0&&volume<=1))volume=0.65
+soundtrack.volume=volume
+function setVolume(percent){
+ volume=percent/100
+ soundtrack.volume=volume
+ $('#volume').value=percent
+ $('#levelValue').value=percent+'%'
+ remember('volume',volume)
+ musicEnabled=volume>0
+ remember('music',musicEnabled)
+ syncMusic()
+}
 function musicLabel(){
  const button=$('#music')
  if(!button)return
- const playing=!soundtrack.paused
+ const playing=paused?musicEnabled:!soundtrack.paused
  button.setAttribute('aria-pressed',playing)
  button.textContent=playing?'♫ Music on':'♫ Music off'
 }
 function syncMusic(){
- if(!musicEnabled||document.hidden||!$('#music'))soundtrack.pause()
+ if(paused||!musicEnabled||document.hidden||!$('#music'))soundtrack.pause()
  else if(soundtrack.paused)soundtrack.play().catch(musicLabel)
  musicLabel()
 }
 function toggleMusic(){
- musicEnabled=soundtrack.paused
- try{localStorage.setItem('recall.music',JSON.stringify(musicEnabled))}catch{}
+ if(!volume)return setVolume(65)
+ musicEnabled=paused?!musicEnabled:soundtrack.paused
+ remember('music',musicEnabled)
  syncMusic()
 }
 soundtrack.onplaying=soundtrack.onpause=musicLabel
@@ -1134,17 +1217,16 @@ if(current){
 }
 function answer(position){
  const id=ids[at]
- if(view||modal.open||!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
+ if(paused||view||modal.open||!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
  const expired=position===-1||(clock&&performance.now()>=clock.end)
  answers[id]=expired?-1:orders[id][position]
  data[id]={...stat(id),day:day(),lastCorrect:answers[id]===0}
  persist()
- study()
- const feedback=$('.answer')
- if(feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'start'})
+ showReview()
 }
 function study(){
  header()
+ $('main').classList.toggle('split',split&&at<ids.length)
  const completed=i=>isMCQ?answers[i]!==undefined:!!marks[i]
  const remaining=ids.filter(i=>!completed(i)),count=ids.length-remaining.length
  const missed=ids.filter(i=>completed(i)&&answers[i]!==0)
@@ -1165,16 +1247,28 @@ function study(){
  body=`<section class="panel card answered">
  <div class="row between top"><div class="topic">${icon(subjectIcon(subject))}${topics[c.t]}</div><div class="row"><span class="sub"><strong>${at+1}</strong> / ${ids.length}</span>${book(c.id)}</div></div>
  <div class="pace row">
- ${isMCQ&&!revealed?'<span role="timer" aria-label="Time remaining" id="countdown"></span><div class="timeTrack"><div id="timeFill"></div></div>':''}
- <button id="music" aria-label="Background music" onclick="toggleMusic()"></button></div>
+ ${reviewing||isMCQ&&!revealed?`<div class="timerLine row">
+ <span>${reviewing?'Next in':'Answer in'}</span><span role="timer" aria-label="Time remaining" id="countdown"></span>
+ <div class="timeTrack"><div id="timeFill"></div></div>
+ ${reviewing?'<button id="readAnswer" onclick="readAnswer()">Read ↓</button>':''}
+ <button id="pause" onclick="togglePause()"></button></div>` : '<span>Review</span>'}
+ <div class="row settings">
+ <button id="layout" aria-pressed="${split}" onclick="toggleLayout()">Side by side</button>
+ <button id="music" aria-label="Background music" onclick="toggleMusic()"></button>
+ <input type="range" id="volume" min="0" max="100" value="${Math.round(volume*100)}" aria-label="Music volume" oninput="setVolume(this.valueAsNumber)">
+ <output for="volume" id="levelValue">${Math.round(volume*100)}%</output>
+ </div></div>
+ <div class="studyGrid"><div>
  <h2>${c.q}</h2>
  ${isMCQ?options(c):''}
+ </div><div class="reviewPane">
  ${revealed?`<div class="answer" role="status">
  <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
- ${explanation(c.why)}<div class="small" style="margin-top:14px">${c.page?subject.source+' · p. '+c.page:subject.name+' · '+topics[c.t]}</div></div>
- <div class="row between ratehead"><b>Rate your recall</b><span class="small">${rate(c.id)?'Last rated '+names[rate(c.id)]:'Rate to continue'}</span></div>
+ ${explanation(c.why)}</div>
+ <div class="row between ratehead"><b>Rate your recall</b><span class="small">${rate(c.id)?'Last rated '+names[rate(c.id)]:'Rate to advance'}</span></div>
  <div class="rating">${names.slice(1).map((s,i)=>`<button data-r="${i+1}" aria-pressed="${rate(c.id)===i+1}" onclick="grade(${i+1})">${s}<kbd>${i+1}</kbd></button>`).join('')}</div>`:
- isMCQ?'':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
+ isMCQ?'<div class="waiting"><h3>Explanation</h3><span class="muted">Choose an answer to see the reasoning.</span></div>':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
+ </div></div>
  <div class="foot row between"><button onclick="jump(at-1)" ${!at?'disabled':''}>${icon('arrow-left')}Previous</button>
  ${isMCQ?`<span class="sub">${count?score+'/'+count+' correct':'Choose A–D'}</span>`:''}
  <button onclick="jump(at+1)">${at===ids.length-1?'Finish':revealed?'Next':'Skip'}${icon('arrow-right')}</button></div></section>`
@@ -1189,9 +1283,9 @@ function study(){
  startClock()
  syncMusic()
 }
-function jump(n){if(n<0||n>ids.length)return;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
+function jump(n){if(n<0||n>ids.length)return;paused=false;reviewing=false;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
 function begin(list){if(!list.length)return;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
-function reveal(){revealed=true;study();if($('.rating').getBoundingClientRect().bottom>innerHeight)$('.rating').scrollIntoView({block:'nearest'})}
+function reveal(){showReview()}
 let sendRating=()=>{}
 function grade(n){
  const id=ids[at]
@@ -1276,7 +1370,9 @@ function launch(){
  modal.close();begin(list.slice(0,count))
 }
 if(current)document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||view||modal.open||at>=ids.length)return
+ if(paused)return
  if(!revealed&&isMCQ&&/^[a-d]$/i.test(e.key))answer(letters.indexOf(e.key.toUpperCase()))
  if(e.key===' '&&!isMCQ&&(e.target.tagName!=='BUTTON'||e.target.matches('.reveal'))){e.preventDefault();if(!revealed)reveal()}
  if(e.key==='ArrowRight')jump(at+1)
