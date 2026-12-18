@@ -16,10 +16,10 @@
  *
  * All wording is original. Run tools/hyd-check.mjs after editing.
  */
-import molecularCellular from './bio/molecularCellular';
-import genetics from './bio/genetics';
-import nutrition from './bio/nutrition';
-import metabolism from './bio/metabolism';
+import molecularCellular from './bio/molecularCellular.js';
+import genetics from './bio/genetics.js';
+import nutrition from './bio/nutrition.js';
+import metabolism from './bio/metabolism.js';
 
 export const BIO_CHAPTERS = [
   { id: 'molecular', name: 'Molecular', icon: '🧬', blurb: 'DNA repair, purine and pyrimidine slips', tint: '96, 165, 250' },

@@ -28,6 +28,8 @@ import PATHO_NEURO_3 from './patho/neuro3.js';
 import { PATHO_CARDIO, PC_CHAPTERS } from './patho/cardio.js';
 import { gastro } from './diseases/gastro.js';
 import { cardio } from './diseases/cardio.js';
+import { biochem } from './diseases/biochem.js';
+import { PATHO_BIOCHEM, BP_CHAPTERS } from './patho/biochem.js';
 import NEURO_1 from './diseases/neuro1.js';
 import NEURO_2 from './diseases/neuro2.js';
 import NEURO_3 from './diseases/neuro3.js';
@@ -111,7 +113,7 @@ const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapt
 
 export const HY_RAPID_BANKS = {
   diseases: [
-    soon('biochem', 'Biochemistry', '🧪'),
+    biochem,
     soon('immuno', 'Immunology', '🛡️'),
     soon('heme', 'Heme & Onc', '🩸'),
     soon('repro', 'Reproductive', '🌸'),
@@ -126,7 +128,7 @@ export const HY_RAPID_BANKS = {
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...PATHO_NEURO_1, ...PATHO_NEURO_2, ...PATHO_NEURO_3], chapters: PN_CHAPTERS },
     { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PATHO_CARDIO, chapters: PC_CHAPTERS },
     soon('general', 'General Pathology', '🔬'),
-    soon('biochem', 'Biochemistry', '🧪'),
+    { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PATHO_BIOCHEM, chapters: BP_CHAPTERS },
     soon('endo', 'Endocrinology', '🦋'),
   ],
   pharm: [

@@ -4,9 +4,9 @@
  * HY Diseases · Biochemistry asks for the disease; this asks WHY.
  * Ids start pb_; ward ids start pb- so they never clash with other subjects.
  */
-import molecular from './bpMolecular';
-import cell from './bpCell';
-import metabolism from './bpMetabolism';
+import molecular from './bpMolecular.js';
+import cell from './bpCell.js';
+import metabolism from './bpMetabolism.js';
 
 export const BP_CHAPTERS = [
   { id: 'pb-repair', name: 'DNA repair', icon: '🧬', blurb: 'Excision, mismatch, recombination, helicase', tint: '96, 165, 250' },
