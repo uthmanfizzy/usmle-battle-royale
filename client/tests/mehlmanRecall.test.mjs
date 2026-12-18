@@ -75,3 +75,14 @@ test('last rating wins across a delayed write and failed writes remain pending',
   await sync.send(0);
   assert.equal(data[0].pending,undefined);
 });
+
+test('explanation paragraphs preserve medical abbreviations and decimal values', () => {
+  const render = runInNewContext('(' + html.slice(html.indexOf('function explanation('), html.indexOf('const soundtrack=')) + ')');
+  assert.equal(render('H. pylori causes ulcers. Vitamin K. Levels reached 1.5 mg/L.'),
+    '<p>H. pylori causes ulcers.</p><p>Vitamin K.</p><p>Levels reached 1.5 mg/L.</p>');
+  for (const { cards } of banks) {
+    for (const { why } of cards) {
+      assert.equal(render(why).replaceAll('</p><p>', ' ').slice(3,-4), why);
+    }
+  }
+});

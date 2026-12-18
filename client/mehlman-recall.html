@@ -295,6 +295,16 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 #sync{font-size:12px;color:var(--dim);text-align:center;margin:0 16px 24px}
 .pill{white-space:normal;max-width:155px}
 @media(max-width:730px){.rating{grid-template-columns:repeat(2,1fr)}.rating button{font-size:13px;min-height:46px}.item{flex-wrap:wrap}.item label{min-width:75%}.pill{max-width:none}}
+.answer p{margin:0}
+.answer p+p{margin-top:1.65em}
+.pace{margin-top:12px;font-size:14px;font-weight:700;color:var(--p)}
+.pace.urgent{color:#c34242}
+.dark .pace.urgent{color:#ff9494}
+#countdown{font-variant-numeric:tabular-nums;min-width:3ch}
+.timeTrack{flex:1;background:var(--line);border-radius:8px;overflow:hidden;height:5px}
+#timeFill{height:100%;background:currentColor;transform-origin:left}
+#music{margin-left:auto;padding:8px 12px;font-size:13px;background:var(--bg);color:var(--dim)}
+#music[aria-pressed=true]{background:var(--tint);color:var(--p)}
 </style>
 <header>
 <div class="brand row"><div class="logo" id="logo"></div><div>Mehlman <span>Recall</span></div></div>
@@ -304,6 +314,7 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 <main></main>
 <div id="sync" role="status"></div>
 <dialog></dialog>
+<audio id="soundtrack" src="/assets/recall-keys.mp3" loop preload="none"></audio>
 <!-- Keep rows in order. Ratings use the subject plus the one-based question number.
 Fields: page, prompt, correct answer, explanation, then three distractors. -->
 <script type="text/plain" data-recall="biochemistry" data-name="Biochemistry" data-source="HY Biochemistry" data-key="mailman.bio.1">
@@ -1031,7 +1042,7 @@ function header(){
  $('#today').innerHTML=icon('flame')+all.filter(done).length+' today'
  $('nav').innerHTML=['Practice','Question bank','Saved'].map((s,i)=>`<button class="${i===view?'on':''}" onclick="go(${i})">${icon(['layers','library','bookmark'][i])}${s}</button>`).join('')
 }
-function go(i){view=i;header();window.scrollTo(0,0);if(i){selection.clear();bank()}else study()}
+function go(i){view=i;header();window.scrollTo(0,0);if(i){pauseClock();selection.clear();bank();syncMusic()}else study()}
 function book(i){
  return `<button class="square book ${stat(i).saved?'marked':''}" aria-label="${stat(i).saved?'Remove bookmark':'Bookmark question'}" aria-pressed="${!!stat(i).saved}" onclick="bookmark(${i},this)">${icon('bookmark')}</button>`
 }
@@ -1060,15 +1071,77 @@ function options(c){
    ${state?`<strong>${state==='correct'?'✓':'✗'}</strong>`:''}</button>`
  }).join('')}</div>`
 }
+const questionMs=25000
+const timeLeft=new Map()
+let clock=null
+function pauseClock(){
+ if(!clock)return
+ clearTimeout(clock.tick)
+ timeLeft.set(clock.id,Math.max(0,clock.end-performance.now()))
+ clock=null
+}
+function startClock(){
+ pauseClock()
+ const display=$('#countdown')
+ if(!display||document.hidden||modal.open||view)return
+ const id=ids[at]
+ clock={id,end:performance.now()+(timeLeft.get(id)??questionMs)}
+ function tick(){
+  const ms=clock.end-performance.now()
+  if(ms<=0){answer(-1);return}
+  const seconds=Math.ceil(ms/1000)
+  display.textContent=seconds+'s'
+  display.parentElement.classList.toggle('urgent',seconds<=5)
+  $('#timeFill').style.transform='scaleX('+(ms/questionMs)+')'
+  clock.tick=setTimeout(tick,Math.min(200,ms))
+ }
+ tick()
+}
+function explanation(text){
+ // Keep decimal values and abbreviated genera such as H. pylori together.
+ return text.split(/(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?![a-z])/)
+  .map(sentence=>'<p>'+sentence+'</p>').join('')
+}
+const soundtrack=$('#soundtrack')
+let musicEnabled=read('recall.music',true)
+function musicLabel(){
+ const button=$('#music')
+ if(!button)return
+ const playing=!soundtrack.paused
+ button.setAttribute('aria-pressed',playing)
+ button.textContent=playing?'♫ Music on':'♫ Music off'
+}
+function syncMusic(){
+ if(!musicEnabled||document.hidden||!$('#music'))soundtrack.pause()
+ else if(soundtrack.paused)soundtrack.play().catch(musicLabel)
+ musicLabel()
+}
+function toggleMusic(){
+ musicEnabled=soundtrack.paused
+ try{localStorage.setItem('recall.music',JSON.stringify(musicEnabled))}catch{}
+ syncMusic()
+}
+soundtrack.onplaying=soundtrack.onpause=musicLabel
+// Some browsers require a gesture before they allow audio.
+function unlockMusic(event){
+ if(event.target.closest?.('#music'))return
+ if(soundtrack.paused&&musicEnabled)syncMusic()
+}
+if(current){
+ document.addEventListener('click',unlockMusic,true)
+ document.addEventListener('keydown',unlockMusic,true)
+ document.addEventListener('visibilitychange',()=>{startClock();syncMusic()})
+}
 function answer(position){
  const id=ids[at]
- if(!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
- answers[id]=orders[id][position]
+ if(view||modal.open||!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
+ const expired=position===-1||(clock&&performance.now()>=clock.end)
+ answers[id]=expired?-1:orders[id][position]
  data[id]={...stat(id),day:day(),lastCorrect:answers[id]===0}
  persist()
  study()
  const feedback=$('.answer')
- if(feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'nearest'})
+ if(feedback.getBoundingClientRect().bottom>innerHeight)feedback.scrollIntoView({block:'start'})
 }
 function study(){
  header()
@@ -1091,11 +1164,14 @@ function study(){
  const right=answers[c.id]===0
  body=`<section class="panel card answered">
  <div class="row between top"><div class="topic">${icon(subjectIcon(subject))}${topics[c.t]}</div><div class="row"><span class="sub"><strong>${at+1}</strong> / ${ids.length}</span>${book(c.id)}</div></div>
+ <div class="pace row">
+ ${isMCQ&&!revealed?'<span role="timer" aria-label="Time remaining" id="countdown"></span><div class="timeTrack"><div id="timeFill"></div></div>':''}
+ <button id="music" aria-label="Background music" onclick="toggleMusic()"></button></div>
  <h2>${c.q}</h2>
  ${isMCQ?options(c):''}
  ${revealed?`<div class="answer" role="status">
- <h3>${isMCQ?(right?'Correct':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
- <p>${c.why}</p><div class="small" style="margin-top:14px">${c.page?subject.source+' · p. '+c.page:subject.name+' · '+topics[c.t]}</div></div>
+ <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
+ ${explanation(c.why)}<div class="small" style="margin-top:14px">${c.page?subject.source+' · p. '+c.page:subject.name+' · '+topics[c.t]}</div></div>
  <div class="row between ratehead"><b>Rate your recall</b><span class="small">${rate(c.id)?'Last rated '+names[rate(c.id)]:'Rate to continue'}</span></div>
  <div class="rating">${names.slice(1).map((s,i)=>`<button data-r="${i+1}" aria-pressed="${rate(c.id)===i+1}" onclick="grade(${i+1})">${s}<kbd>${i+1}</kbd></button>`).join('')}</div>`:
  isMCQ?'':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
@@ -1106,13 +1182,15 @@ function study(){
  $('main').innerHTML=title(subject.name)+body+`<section class="panel track"><div class="row between"><h3>Session progress</h3><span class="muted">${count} of ${ids.length} ${isMCQ?'answered':'rated'}</span></div>
  <div class="tiles">${ids.map((i,n)=>{
  const status=isMCQ?(completed(i)?answers[i]===0?5:1:0):marks[i]||0
- const label=isMCQ?['Unanswered','Incorrect','','','','Correct'][status]:names[status]
+ const label=answers[i]===-1?'Timed out':isMCQ?['Unanswered','Incorrect','','','','Correct'][status]:names[status]
  return `<button ${status?'data-r="'+status+'"':''} class="${n===at?'current':''}" title="${topics[cards[i].t]} · ${label}" aria-label="Question ${n+1}, ${label}" onclick="jump(${n})">${n+1}</button>`
  }).join('')}</div>
  <div class="row legend">${(isMCQ?['Unanswered','Incorrect','','','','Correct']:names).map((s,i)=>s?`<span data-r="${i}"><i></i>${s}</span>`:'').join('')}</div></section>`
+ startClock()
+ syncMusic()
 }
 function jump(n){if(n<0||n>ids.length)return;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
-function begin(list){if(!list.length)return;ids=list;view=0;marks={};answers={};orders={};jump(0)}
+function begin(list){if(!list.length)return;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
 function reveal(){revealed=true;study();if($('.rating').getBoundingClientRect().bottom>innerHeight)$('.rating').scrollIntoView({block:'nearest'})}
 let sendRating=()=>{}
 function grade(n){
@@ -1169,6 +1247,8 @@ function custom(){
  <hr><div class="row between">${ratingFilter('custom')}<select aria-label="Session size" id="size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===20?'selected':''}>${n?n+' questions':'All questions'}</option>`).join('')}</select></div>
  ${check('customexclude','Skip questions completed today',true)}${check('mix','Shuffle questions',true)}
  <button class="primary" id="launch" onclick="launch()"></button>`
+ pauseClock()
+ modal.onclose=startClock
  modal.showModal()
  modal.oninput=update
  update()
