@@ -1,3 +1,4 @@
+import { optionDisplay } from '../hyd/pastStep1/optionDisplay';
 import PastStem from './PastStem';
 import QuestionNotes from './QuestionNotes';
 import { useEffect, useMemo, useState } from 'react';
@@ -96,6 +97,8 @@ export default function PastUsmle({ onExit }) {
   const papersOfYear = shownYear == null ? [] : stepPapers.filter(p => p.year === shownYear).sort((a, b) => (b.month || 0) - (a.month || 0) || (a.order || 0) - (b.order || 0));
 
   const item = run?.items[run.i];
+  // Keep assessment wording separate from the source used for scoring and review.
+  const choices = useMemo(() => item ? optionDisplay(item.q.o) : [], [item]);
   const done = run && !item;
   const [system, setSystem] = useState('');
   const [filter, setFilter] = useState('unseen');
@@ -201,7 +204,7 @@ export default function PastUsmle({ onExit }) {
           </button>
         )}
 
-        <div className="ps1-opts">
+        <div className="ps1-opts" style={{ gridAutoRows: answered ? 'auto' : '1fr' }}>
           {item.order.map((k, pos) => {
             let cls = 'ps1-opt';
             if (answered) {
@@ -212,7 +215,7 @@ export default function PastUsmle({ onExit }) {
             return (
               <button key={k} type="button" className={cls} onClick={() => pick(k)} disabled={answered}>
                 <span className="ps1-letter">{LETTERS[pos]}</span>
-                <span>{q.o[k]}</span>
+                <span style={{ overflowWrap: 'anywhere' }}>{answered ? q.o[k] : choices[k]}</span>
               </button>
             );
           })}
