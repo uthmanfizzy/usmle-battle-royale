@@ -240,7 +240,7 @@ function PageRoutes() {
       <Route path="/saudi-mle" element={<RouteErrorBoundary name="SaudiMLE"><MedworldAdventure mode={questionBankMode('saudi_mle')} /></RouteErrorBoundary>} />
       <Route path="/medrx" element={<RouteErrorBoundary name="MedRx"><MedworldAdventure mode={questionBankMode('medrx')} /></RouteErrorBoundary>} />
       <Route path="/ore-lds" element={<RouteErrorBoundary name="OreLds"><MedworldAdventure mode={questionBankMode('ore_lds')} /></RouteErrorBoundary>} />
-      {/* Mehlman: both Rapid Fire formats and HY Arrows. */}
+      {/* Mehlman: Recall, classic Rapid Fire and HY Arrows. */}
       <Route path="/mehlman" element={<RouteErrorBoundary name="MehlmanHub"><MehlmanHub /></RouteErrorBoundary>} />
       <Route path="/anki" element={<RouteErrorBoundary name="Anki"><AnkiPage /></RouteErrorBoundary>} />
       <Route path="/hy-arrows" element={<RouteErrorBoundary name="HYArrows"><HYArrows /></RouteErrorBoundary>} />

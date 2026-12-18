@@ -5,7 +5,7 @@ function onStep2() {
   try { return localStorage.getItem('mv_fa_step') === '2'; } catch { return false; }
 }
 
-// Both Rapid Fire formats are available on either track. HY Arrows is Step 1 only.
+// Recall and the classic bank are available on either track. HY Arrows is Step 1 only.
 export default function MehlmanHub() {
   const step2 = onStep2();
   return (
@@ -21,14 +21,14 @@ export default function MehlmanHub() {
       </div>
 
       <div className="ms-campaign-list">
-        <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/mailman-biochem.html'; }}>
+        <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/mehlman-recall.html'; }}>
           <div className="ms-journey-art" aria-hidden="true">
-            <span className="ms-journey-art-icon">🧬</span>
+            <span className="ms-journey-art-icon">🧠</span>
           </div>
           <div className="ms-journey-body">
-            <span className="ms-journey-name">RAPID FIRE · BIOCHEMISTRY</span>
+            <span className="ms-journey-name">MEHLMAN RECALL</span>
             <span className="ms-journey-sub">
-              New · 190 recall questions with explanations, ratings and custom sessions.
+              Choose a subject or add your own. Practise recall, rate answers and revisit difficult questions.
             </span>
           </div>
         </button>
