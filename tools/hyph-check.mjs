@@ -18,6 +18,7 @@ const subjects = [
   await folder('psych', ['rpAntipsychotic.js', 'rpMood.js', 'rpAddiction.js'], 'rp_'),
   await folder('cardio', ['rcPressure.js', 'rcPumpLipid.js', 'rcRhythm.js'], 'rc_'),
   await folder('biochem', ['rbNucleotide.js', 'rbMachinery.js', 'rbMetabolic.js'], 'rb_'),
+  await folder('micro', ['rmAntibacterial.js', 'rmMycoFungalParasite.js', 'rmAntiviral.js'], 'rm_'),
 ];
 for (const { prefix, cases, chapters: chList } of subjects) {
   const ids = new Set(cases.map(c => c.id));
