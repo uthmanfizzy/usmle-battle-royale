@@ -163,3 +163,31 @@
 @media (prefers-reduced-motion: reduce) {
   .hya *, .hya *::before, .hya *::after { animation: none !important; transition: none !important; }
 }
+
+/* A column is a single focusable choice. Subgrid keeps wrapped labels aligned. */
+.hya-patterns {
+  display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(4, minmax(38px, 1fr));
+  gap: 0 clamp(3px, 1vw, 10px); margin-top: 12px;
+}
+.hya-pattern-labels, .hya-pattern {
+  display: grid; grid-row: 1 / -1; grid-template-rows: subgrid;
+  border: 1px solid transparent; padding: 0; min-width: 0;
+}
+.hya-pattern-labels { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.hya-patterns strong, .hya-patterns span {
+  display: flex; align-items: center; min-height: 44px; padding: 7px 0;
+}
+.hya-patterns span { border-top: 1px solid var(--hya-line); }
+.hya-pattern {
+  font: 700 23px/1 system-ui, sans-serif; color: var(--hya-ink); background: var(--hya-card-2);
+  border-color: var(--hya-line); border-radius: 12px; cursor: pointer;
+}
+.hya-pattern strong, .hya-pattern span { justify-content: center; }
+.hya-pattern strong { font-size: 15px; }
+.hya-pattern:hover:not(:disabled), .hya-pattern:focus-visible { border-color: var(--hya-yellow); }
+.hya-pattern.is-on { background: var(--hya-yellow-soft); border-color: var(--hya-yellow); color: var(--hya-yellow); }
+.hya-pattern:disabled { cursor: default; }
+.hya-pattern.is-answer { background: #22c55e18; border-color: var(--hya-right); color: var(--hya-right); }
+.hya-pattern.is-miss { border-color: var(--hya-wrong); }
+.hya-pattern.is-miss strong, .hya-mismatch { background: #f43f5e18; color: #ff8298; }
+.hya-mismatch { text-decoration: line-through; }

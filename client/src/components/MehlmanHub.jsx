@@ -48,7 +48,7 @@ export default function MehlmanHub() {
           <div className="ms-journey-body">
             <span className="ms-journey-name">HY ARROWS</span>
             <span className="ms-journey-sub">
-              Up, down or unchanged? Fill in the arrow table for each scenario, system by system.
+              Up, down or unchanged? Fill in the arrows or choose one complete pattern in MCQ mode.
             </span>
           </div>
         </button>

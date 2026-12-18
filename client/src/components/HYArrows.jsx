@@ -4,6 +4,7 @@ import { sfx } from '../minigameSfx';
 import SfxToggle from './SfxToggle';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
+import { arrowChoices } from './hyArrowChoices.mjs';
 import './HYArrows.css';
 
 /**
@@ -35,7 +36,7 @@ function Explanation({ text }) {
   );
 }
 
-function Chooser({ catalog, error, picked, setPicked, count, setCount, order, setOrder, onStart, onExit }) {
+function Chooser({ catalog, error, picked, setPicked, count, setCount, order, setOrder, mcq, setMcq, loading, onStart, onExit }) {
   const subjects = catalog?.subjects || [];
   const pool = picked.length ? subjects.filter(s => picked.includes(s.id)).reduce((n, s) => n + s.count, 0) : (catalog?.total || 0);
   const toggle = (id) => { sfx.select(); setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id])); };
@@ -61,14 +62,14 @@ function Chooser({ catalog, error, picked, setPicked, count, setCount, order, se
             aria-pressed={!picked.length} onClick={() => { sfx.select(); setPicked([]); }}>
             <span className="hya-subject-icon" aria-hidden="true">🗂️</span>
             <span className="hya-subject-name">All systems</span>
-            <span className="hya-subject-count">{catalog?.total || 0} tables</span>
+            <span className="hya-subject-count">{catalog?.total || 0} questions</span>
           </button>
           {subjects.map(s => (
             <button key={s.id} type="button" className={`hya-subject${picked.includes(s.id) ? ' is-on' : ''}`}
               aria-pressed={picked.includes(s.id)} onClick={() => toggle(s.id)}>
               <span className="hya-subject-icon" aria-hidden="true">{s.icon}</span>
               <span className="hya-subject-name">{s.name}</span>
-              <span className="hya-subject-count">{s.count} tables</span>
+              <span className="hya-subject-count">{s.count} questions</span>
               <span className="hya-subject-check" aria-hidden="true">{picked.includes(s.id) ? '✓' : ''}</span>
             </button>
           ))}
@@ -78,7 +79,16 @@ function Chooser({ catalog, error, picked, setPicked, count, setCount, order, se
 
       <section className="hya-section hya-options">
         <div>
-          <span className="hya-section-head"><span>TABLES PER SET</span></span>
+          <span className="hya-section-head"><span>FORMAT</span></span>
+          <div className="hya-pills">
+            {[[false, 'Fill arrows'], [true, 'MCQ']].map(([value, label]) => (
+              <button key={label} type="button" className={`hya-pill${mcq === value ? ' is-on' : ''}`}
+                disabled={loading} aria-pressed={mcq === value} onClick={() => { sfx.select(); setMcq(value); }}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <span className="hya-section-head"><span>QUESTIONS PER SET</span></span>
           <div className="hya-pills">
             {(catalog?.counts || [10, 20, 0]).map(c => (
               <button key={c} type="button" className={`hya-pill${count === c ? ' is-on' : ''}`} aria-pressed={count === c}
@@ -98,29 +108,65 @@ function Chooser({ catalog, error, picked, setPicked, count, setCount, order, se
       </section>
 
       {error && <p className="hya-error">{error}</p>}
-      <button type="button" className="hya-start" disabled={!pool} onClick={onStart}>
-        {pool ? `Start — ${n} arrow table${n === 1 ? '' : 's'}` : !catalog ? 'Loading…' : 'Nothing here yet'} <span aria-hidden="true">▸</span>
+      <button type="button" className="hya-start" disabled={!pool || loading} onClick={onStart}>
+        {loading ? 'Loading…' : pool ? `Start — ${n} ${mcq ? 'MCQ' : 'arrow table'}${n === 1 ? '' : 's'}` : !catalog ? 'Loading…' : 'Nothing here yet'} <span aria-hidden="true">▸</span>
       </button>
       <div className="hya-foot"><SfxToggle /></div>
     </div>
   );
 }
 
-function ArrowTable({ q, idx, total, picks, setPick, checked, onCheck, onNext }) {
+const LETTERS = 'ABCD';
+
+function PatternChoices({ q, picks, checked, choose, answerIndex }) {
+  return (
+    <div className="hya-patterns" role="group" aria-label="Choose one arrow pattern"
+      style={{ gridTemplateRows: `repeat(${q.rows.length + 1}, auto)` }}>
+      <div className="hya-pattern-labels">
+        <strong>Value</strong>
+        {q.rows.map(r => <span key={r.label}>{chem(r.label)}</span>)}
+      </div>
+      {q.choices.map((choice, i) => {
+        const selected = picks === choice;
+        const correct = checked && i === answerIndex;
+        const state = correct ? 'answer' : selected ? (checked ? 'miss' : 'on') : 'idle';
+        return (
+          <button type="button" key={i} className={`hya-pattern is-${state}`}
+            aria-pressed={selected} disabled={checked} onClick={() => choose(choice)}
+            aria-label={`${LETTERS[i]}. ${choice.map((a, j) => q.rows[j].label + ' ' + ARROW_NAME[a]).join(', ')}`}>
+            <strong>{LETTERS[i]}{correct ? ' ✓' : checked && selected ? ' ✗' : ''}</strong>
+            {choice.map((a, j) => (
+              <span key={j} className={checked && selected && a !== q.rows[j].arrow ? 'hya-mismatch' : ''}>{a}</span>
+            ))}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ArrowTable({ q, setPicks, idx, total, picks, checked, onCheck, onNext }) {
+  const choices = q.choices;
+  const answerIndex = choices?.findIndex(c => c.every((a, j) => a === q.rows[j].arrow));
   const filled = q.rows.every((_, i) => picks[i]);
   const rightRows = q.rows.filter((r, i) => picks[i] === r.arrow).length;
   const perfect = checked && rightRows === q.rows.length;
 
   useEffect(() => {
     function key(e) {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (choices && !checked && /^[a-d]$/i.test(e.key)) {
+        sfx.select(); setPicks(choices[LETTERS.indexOf(e.key.toUpperCase())]);
+      }
       if (e.key === 'Enter') {
+        if (e.target.closest?.('.hya-back, .hya-pattern:not([aria-pressed="true"])')) return;
         if (!checked && filled) { e.preventDefault(); onCheck(); }
         else if (checked) { e.preventDefault(); onNext(); }
       }
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [checked, filled, onCheck, onNext]);
+  }, [checked, filled, onCheck, onNext, choices, setPicks]);
 
   return (
     <div className="hya-card">
@@ -130,59 +176,69 @@ function ArrowTable({ q, idx, total, picks, setPick, checked, onCheck, onNext })
       </div>
       <h2 className="hya-stem">{chem(q.stem)}</h2>
 
-      <div className="hya-table-wrap">
-        <table className="hya-table">
-          <thead>
-            <tr>
-              <th scope="col" className="hya-th-label">Value</th>
-              {q.arrows.map(a => <th key={a} scope="col" className="hya-th-arrow" title={ARROW_NAME[a]}>{a}</th>)}
-              {checked && <th scope="col" className="hya-th-res"><span className="hya-sr">Result</span></th>}
-            </tr>
-          </thead>
-          <tbody>
-            {q.rows.map((r, i) => {
-              const mine = picks[i];
-              const ok = checked && mine === r.arrow;
-              return (
-                <tr key={r.label} className={checked ? (ok ? 'is-right' : 'is-wrong') : ''} style={{ '--i': i }}>
-                  <th scope="row" className="hya-td-label">{chem(r.label)}</th>
-                  {q.arrows.map(a => {
-                    let cls = '';
-                    if (checked) {
-                      if (a === r.arrow) cls = ' is-answer';
-                      else if (a === mine) cls = ' is-miss';
-                    } else if (a === mine) cls = ' is-on';
-                    return (
-                      <td key={a} className="hya-td-arrow">
-                        <button type="button" className={`hya-cell${cls}`} disabled={checked}
-                          aria-pressed={mine === a} aria-label={`${r.label}: ${ARROW_NAME[a]}`}
-                          onClick={() => { sfx.select(); setPick(i, a); }}>
-                          {a}
-                        </button>
-                      </td>
-                    );
-                  })}
-                  {checked && <td className="hya-td-res" aria-label={ok ? 'correct' : 'incorrect'}>{ok ? '✓' : '✗'}</td>}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      {choices ? (
+        <>
+          <p className="hya-muted">Choose one column (A–D) for all values.</p>
+          <PatternChoices q={q} picks={picks} checked={checked} choose={choice => { sfx.select(); setPicks(choice); }} answerIndex={answerIndex} />
+        </>
+      ) : (
+        <div className="hya-table-wrap">
+          <table className="hya-table">
+            <thead>
+              <tr>
+                <th scope="col" className="hya-th-label">Value</th>
+                {q.arrows.map(a => <th key={a} scope="col" className="hya-th-arrow" title={ARROW_NAME[a]}>{a}</th>)}
+                {checked && <th scope="col" className="hya-th-res"><span className="hya-sr">Result</span></th>}
+              </tr>
+            </thead>
+            <tbody>
+              {q.rows.map((r, i) => {
+                const mine = picks[i];
+                const ok = checked && mine === r.arrow;
+                return (
+                  <tr key={r.label} className={checked ? (ok ? 'is-right' : 'is-wrong') : ''} style={{ '--i': i }}>
+                    <th scope="row" className="hya-td-label">{chem(r.label)}</th>
+                    {q.arrows.map(a => {
+                      let cls = '';
+                      if (checked) {
+                        if (a === r.arrow) cls = ' is-answer';
+                        else if (a === mine) cls = ' is-miss';
+                      } else if (a === mine) cls = ' is-on';
+                      return (
+                        <td key={a} className="hya-td-arrow">
+                          <button type="button" className={`hya-cell${cls}`} disabled={checked}
+                            aria-pressed={mine === a} aria-label={`${r.label}: ${ARROW_NAME[a]}`}
+                            onClick={() => { sfx.select(); setPicks(p => ({ ...p, [i]: a })); }}>
+                            {a}
+                          </button>
+                        </td>
+                      );
+                    })}
+                    {checked && <td className="hya-td-res" aria-label={ok ? 'correct' : 'incorrect'}>{ok ? '✓' : '✗'}</td>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {!checked ? (
         <div className="hya-actions">
-          <span className="hya-muted">{q.rows.filter((_, i) => picks[i]).length}/{q.rows.length} arrows filled</span>
-          <button type="button" className="hya-start hya-check" disabled={!filled} onClick={onCheck}>Check arrows ▸</button>
+          <span className="hya-muted">{choices
+            ? (filled ? `Selected ${LETTERS[choices.indexOf(picks)]}` : 'No choice yet')
+            : `${q.rows.filter((_, i) => picks[i]).length}/${q.rows.length} arrows filled`}</span>
+          <button type="button" className="hya-start hya-check" disabled={!filled} onClick={onCheck}>{choices ? 'Check answer' : 'Check arrows'} ▸</button>
         </div>
       ) : (
         <div className={`hya-expl${perfect ? ' is-perfect' : ''}`}>
           <p className="hya-expl-head">
-            {perfect ? '✓ Every arrow right' : `${rightRows} of ${q.rows.length} arrows right`}
+            {choices && (perfect ? `✓ Correct · ${LETTERS[answerIndex]}` : `Incorrect · Answer ${LETTERS[answerIndex]} · `)}
+            {perfect ? (!choices && '✓ Every arrow right') : `${rightRows} of ${q.rows.length} arrows right`}
           </p>
           <Explanation text={q.explanation} />
           <button type="button" className="hya-start hya-next" onClick={onNext} autoFocus>
-            {idx + 1 >= total ? 'See results' : 'Next table'} ▸
+            {idx + 1 >= total ? 'See results' : choices ? 'Next question' : 'Next table'} ▸
           </button>
         </div>
       )}
@@ -190,11 +246,11 @@ function ArrowTable({ q, idx, total, picks, setPick, checked, onCheck, onNext })
   );
 }
 
-function Results({ results, onAgain, onExit }) {
-  const arrows = results.reduce((n, r) => n + r.total, 0);
+function Results({ results, mcq, onAgain, onExit }) {
+  const total = results.reduce((n, r) => n + r.total, 0);
   const right = results.reduce((n, r) => n + r.right, 0);
   const perfect = results.filter(r => r.right === r.total).length;
-  const pct = arrows ? Math.round((right / arrows) * 100) : 0;
+  const pct = total ? Math.round((right / total) * 100) : 0;
   const bySubject = {};
   results.forEach(r => {
     const s = (bySubject[r.q.subjectName] ||= { right: 0, total: 0 });
@@ -205,8 +261,8 @@ function Results({ results, onAgain, onExit }) {
     <div className="hya-results">
       <div className="hya-score">
         <span className="hya-score-pct">{pct}%</span>
-        <span className="hya-muted">of arrows right — {right}/{arrows}</span>
-        <span className="hya-score-perfect">{perfect}/{results.length} tables perfect</span>
+        <span className="hya-muted">{mcq ? 'of questions correct' : 'of arrows right'} — {right}/{total}</span>
+        <span className="hya-score-perfect">{mcq ? 'MCQ · one point per question' : `${perfect}/${results.length} tables perfect`}</span>
       </div>
       <div className="hya-bars">
         {Object.entries(bySubject).map(([s, v]) => (
@@ -246,6 +302,8 @@ export default function HYArrows({ onExit }) {
   const [picked, setPicked] = useState([]);
   const [count, setCount] = useState(10);
   const [order, setOrder] = useState('shuffle');
+  const [loading, setLoading] = useState(false);
+  const [mcq, setMcq] = useState(false);
   const [phase, setPhase] = useState('choose');
   const [qs, setQs] = useState([]);
   const [idx, setIdx] = useState(0);
@@ -264,6 +322,7 @@ export default function HYArrows({ onExit }) {
   }, []);
 
   async function start() {
+    setLoading(true);
     setError('');
     try {
       const params = new URLSearchParams({ count: String(count), order });
@@ -272,10 +331,12 @@ export default function HYArrows({ onExit }) {
       const d = await r.json();
       if (!d.questions?.length) throw new Error('No tables came back.');
       study.flush(); study.touch();
-      setQs(d.questions); setIdx(0); setPicks({}); setChecked(false); setResults([]);
+      setQs(mcq ? d.questions.map(q => ({ ...q, choices: arrowChoices(q) })) : d.questions);
+      setIdx(0); setPicks({}); setChecked(false); setResults([]);
       setPhase('run');
       window.scrollTo(0, 0);
     } catch (err) { setError(err.message); }
+    finally { setLoading(false); }
   }
 
   const q = qs[idx];
@@ -288,7 +349,7 @@ export default function HYArrows({ onExit }) {
     const all = right === q.rows.length;
     if (all) sfx.correct(); else sfx.wrong();
     setChecked(true);
-    setResults(rs => [...rs, { q, right, total: q.rows.length }]);
+    setResults(rs => [...rs, mcq ? { q, right: Number(all), total: 1 } : { q, right, total: q.rows.length }]);
     study.count(all);
   }
 
@@ -304,7 +365,7 @@ export default function HYArrows({ onExit }) {
     <div className="hya">
       {phase === 'choose' && (
         <Chooser catalog={catalog} error={error} picked={picked} setPicked={setPicked} count={count} setCount={setCount}
-          order={order} setOrder={setOrder} onStart={start} onExit={exit} />
+          order={order} setOrder={setOrder} mcq={mcq} setMcq={setMcq} loading={loading} onStart={start} onExit={exit} />
       )}
       {phase === 'run' && q && (
         <div className="hya-run">
@@ -312,13 +373,13 @@ export default function HYArrows({ onExit }) {
             <button type="button" className="hya-back" onClick={() => { study.flush(); setPhase(results.length ? 'results' : 'choose'); }}>✕ End set</button>
             <span className="hya-progress"><i style={{ width: `${(idx / qs.length) * 100}%` }} /></span>
             <span className="hya-count">{idx + 1}/{qs.length}</span>
-            <span className="hya-arrows-score" title="Arrows right so far">{correct}/{done} ↕</span>
+            <span className="hya-arrows-score" title={mcq ? 'Questions correct' : 'Arrows right so far'}>{correct}/{done} {mcq ? '✓' : '↕'}</span>
           </header>
-          <ArrowTable key={q.id} q={q} idx={idx} total={qs.length} picks={picks}
-            setPick={(i, a) => setPicks(p => ({ ...p, [i]: a }))} checked={checked} onCheck={check} onNext={next} />
+          <ArrowTable setPicks={setPicks} key={q.id} q={q} idx={idx} total={qs.length} picks={picks}
+            checked={checked} onCheck={check} onNext={next} />
         </div>
       )}
-      {phase === 'results' && <Results results={results} onAgain={() => setPhase('choose')} onExit={exit} />}
+      {phase === 'results' && <Results mcq={mcq} results={results} onAgain={() => setPhase('choose')} onExit={exit} />}
     </div>
   );
 }
