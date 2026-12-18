@@ -29,6 +29,7 @@ import { PATHO_CARDIO, PC_CHAPTERS } from './patho/cardio.js';
 import { gastro } from './diseases/gastro.js';
 import { cardio } from './diseases/cardio.js';
 import { biochem } from './diseases/biochem.js';
+import { micro } from './diseases/micro.js';
 import { PATHO_BIOCHEM, BP_CHAPTERS } from './patho/biochem.js';
 import { PHARM_BIOCHEM, RB_CHAPTERS } from './pharm/biochem.js';
 import NEURO_1 from './diseases/neuro1.js';
@@ -118,7 +119,7 @@ export const HY_RAPID_BANKS = {
     soon('immuno', 'Immunology', '🛡️'),
     soon('heme', 'Heme & Onc', '🩸'),
     soon('repro', 'Reproductive', '🌸'),
-    soon('micro', 'Microbiology', '🦠'),
+    micro,
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
     gastro,
     cardio,
