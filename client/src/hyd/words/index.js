@@ -17,6 +17,9 @@ import neuroStep2 from './neuroStep2Lessons.js';
 import { CARDIO_LESSONS as cardio } from './cardioBuzz.js';
 import CARDIO_1 from './cardio1.js';
 import CARDIO_2 from './cardio2.js';
+import { BIOCHEM_LESSONS as biochem } from './biochemBuzz.js';
+import BIOCHEM_1 from './biochem1.js';
+import BIOCHEM_2 from './biochem2.js';
 import HEME_1 from './heme1.js';
 import HEME_2 from './heme2.js';
 import MICRO_1 from './micro1.js';
@@ -110,9 +113,21 @@ const CARDIO_CHAPTERS = [
   { id: 'hc-peri', name: 'Pericardium, shock & tumours', icon: '🛡️', tint: '167, 139, 250' },
 ];
 
+const BIOCHEM_CHAPTERS = [
+  { id: 'hb-molec', name: 'DNA repair & nucleotides', icon: '🧬', tint: '96, 165, 250' },
+  { id: 'hb-cell', name: 'Organelles & collagen', icon: '🏭', tint: '45, 212, 191' },
+  { id: 'hb-gene', name: 'Genetic syndromes', icon: '🧩', tint: '167, 139, 250' },
+  { id: 'hb-vit', name: 'Vitamins & nutrition', icon: '🥕', tint: '251, 191, 36' },
+  { id: 'hb-sugar', name: 'Sugars, energy & toxins', icon: '🍬', tint: '248, 113, 113' },
+  { id: 'hb-amino', name: 'Amino acids & urea cycle', icon: '🥩', tint: '232, 121, 249' },
+  { id: 'hb-store', name: 'Storage diseases', icon: '🗑️', tint: '244, 114, 182' },
+  { id: 'hb-lipid', name: 'Lipids & fat oxidation', icon: '🧈', tint: '253, 224, 71' },
+];
+
 const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapters: [] });
 
 export const HY_WORDS_SYSTEMS = [
+  { id: 'biochem', name: 'Biochemistry', icon: '⚗️', items: [...BIOCHEM_1, ...BIOCHEM_2], chapters: BIOCHEM_CHAPTERS },
   { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...HEME_1, ...HEME_2], chapters: HEME_CHAPTERS },
   { id: 'micro', name: 'Microbiology', icon: '🦠', items: [...MICRO_1, ...MICRO_2], chapters: MICRO_CHAPTERS },
   { id: 'cardio', name: 'Cardiology', icon: '🫀', items: [...CARDIO_1, ...CARDIO_2], chapters: CARDIO_CHAPTERS },
@@ -150,7 +165,7 @@ export const HY_WORDS_STEP2_SYSTEMS = [
   soon('peds', 'Pediatrics', '🧸'),
 ];
 
-const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...neuroStep2 };
+const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...biochem, ...neuroStep2 };
 
 // Pair each Step 1 rationale with one or two distinguishing recall cues.
 // Step 2 options are management choices, so only use their written rationale.
