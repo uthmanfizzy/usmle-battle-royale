@@ -974,6 +974,12 @@ export const PAPERS = [
     source: 'Step 1 practice reconstructed from undated recalls on pages 315–335, with illustrative details and selected comments',
     count: 79, load: () => import('./recallSet139.js').then(m => m.RECALL_SET_139),
   },
+  {
+    id: 's1-x140', step: 1, year: 0, month: null, order: 140,
+    title: 'Recall set 140',
+    source: 'Step 1 practice adapted from undated notes on pages 336–351, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet140.js').then(m => m.RECALL_SET_140),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
