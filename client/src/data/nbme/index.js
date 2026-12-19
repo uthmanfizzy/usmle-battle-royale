@@ -315,13 +315,16 @@ const step1Loaders = {
   6: () => import('./step1Form6.json'),
   7: () => import('./step1Form7.json'),
   11: () => import('./step1Form11.json'),
+  20: () => import('./step1Form20.json'),
 };
 
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
     id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 ? 198 : number === 7 ? 199 : 200,
-    blurb: number === 3
+    blurb: number === 20
+      ? 'Four blocks of 50 questions. The source cuts off the chest X-ray in Block 2 question 32 and omits the pedigree in Block 3 question 49. Both are scored. Attach scans for figures and tables when exporting.'
+      : number === 3
       ? '198 scored questions across four blocks. Block 1 question 19 is incomplete and available for review only. Block 2 question 50 was missing from the slides.'
       : number === 7
         ? '199 scored questions across four blocks. Block 2 question 16 is available for review only because the answer key is unclear.'
