@@ -11,6 +11,7 @@ import { sfx } from '../minigameSfx';
 import { NB_THEMES, load, save, usePrefs, useWide, useMusic, MusicCtx, MusicButton, DisplayMenu } from './nbmeShell';
 import NbmeAnalysis, { analysisAnswers, ANALYSIS_KEY } from './NbmeAnalysis';
 import { useStudySession } from '../studySession';
+import { createBlockClock, savedBlockMs } from '../data/nbme/blockClock.js';
 import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
@@ -568,21 +569,8 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   const [locked, setLocked] = useState(initial?.locked || {});       // learn: qid → true
   const [flags, setFlags] = useState(initial?.flags || {});          // qid → true
   const [struck, setStruck] = useState(initial?.struck || {});       // qid → { option: true }
-  // The clock runs only while the block is on screen: leaving the form (or
-  // hiding the tab) pauses it, and resuming picks up where it stopped.
-  // `spent` is ms of on-screen time banked before this stretch; older saved
-  // runs kept an absolute deadline instead, which kept ticking while away.
-  const [startedAt] = useState(() => initial?.startedAt || Date.now());
-  const spent = useRef(null);
-  if (spent.current == null) {
-    const totalMs = qs.length * SECONDS_PER_QUESTION * 1000;
-    if (typeof initial?.spent === 'number') spent.current = initial.spent;
-    else if (initial?.deadline) spent.current = Math.max(0, Math.min(totalMs - (initial.deadline - Date.now()), totalMs - 60000));
-    else spent.current = 0;
-  }
-  const activeSince = useRef(typeof document !== 'undefined' && document.hidden ? null : Date.now());
-  const elapsedMs = () => spent.current + (activeSince.current ? Date.now() - activeSince.current : 0);
-  const [now, setNow] = useState(Date.now());
+  const [clock] = useState(() => createBlockClock(initial));
+  const [elapsedMs, setElapsedMs] = useState(clock.read);
   const [navOpen, setNavOpen] = useState(false);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [justAnswered, setJustAnswered] = useState(null);           // qid just submitted (animations)
@@ -593,7 +581,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // Daily Activity + Study Time + the live counter (one row per sitting,
   // sent when the run is left or finished). Only questions first answered
   // in this sitting count; a resumed block does not count them twice.
-  const study = useStudySession({ mode: formStudyMode(form.id), active: true, subject: form.name });
+  const study = useStudySession({ mode: formStudyMode(form.id), active: true, subject: form.name, readTime: clock.read });
   const sitting = useRef(new Set());
   const countAnswer = useCallback((id, right) => {
     study.touch();
@@ -606,7 +594,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
 
   const q = qs[idx];
   const total = qs.length * SECONDS_PER_QUESTION;
-  const elapsed = elapsedMs() / 1000;   // re-read every tick (`now` re-renders)
+  const elapsed = elapsedMs / 1000;
   const left = learn ? null : total - elapsed;
 
   // Exam: a choice can still change, so the sitting's correct count follows the current answers.
@@ -617,40 +605,28 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // Moving around and crossing out are activity too (a long vignette is not AFK).
   useEffect(() => { study.touch(); }, [idx, struck, study]);
 
-  // Keep the run on this device.
-  useEffect(() => {
-    save(runKey, { idx, answers, locked, flags, struck, spent: Math.round(elapsedMs()), startedAt, counted: [...counted.current] });
-  }, [runKey, idx, answers, locked, flags, struck, startedAt, Math.floor(now / 5000)]); // eslint-disable-line react-hooks/exhaustive-deps
+  const finished = useRef(false);
+  const latest = useRef(null);
+  const checkpoint = useCallback(ms => {
+    if (!finished.current) save(runKey, { ...latest.current, spent: Math.round(ms) });
+  }, [runKey]);
+  // Persist edits and periodic checkpoints, plus the final fraction of a
+  // second when focus changes or the form leaves the screen.
+  const bucket = Math.floor(elapsedMs / 5000);
+  useLayoutEffect(() => {
+    latest.current = { idx, answers, locked, flags, struck, counted: [...counted.current] };
+    checkpoint(clock.read());
+  }, [idx, answers, locked, flags, struck, clock, checkpoint, bucket]);
+  useLayoutEffect(() => clock.watch(window, document, setElapsedMs, checkpoint), [clock, checkpoint]);
 
   const finish = useCallback(() => {
+    if (finished.current) return;
     finished.current = true;
     save(runKey, null);
     sfx.complete();
-    onFinish({ answers, flags, seconds: Math.round(elapsedMs() / 1000) });
-  }, [runKey, onFinish, answers, flags]); // eslint-disable-line react-hooks/exhaustive-deps
+    onFinish({ answers, flags, seconds: Math.round(clock.read() / 1000) });
+  }, [runKey, onFinish, answers, flags, clock]);
 
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  // Pause while the tab is hidden; bank the time and save on leaving the form.
-  const finished = useRef(false);
-  const latest = useRef(null);
-  latest.current = { idx, answers, locked, flags, struck, startedAt, counted: [...counted.current] };
-  useEffect(() => {
-    const pause = () => { if (activeSince.current) { spent.current += Date.now() - activeSince.current; activeSince.current = null; } };
-    const onVis = () => {
-      if (document.hidden) { pause(); if (!finished.current) save(runKey, { ...latest.current, spent: Math.round(spent.current) }); }
-      else if (!activeSince.current) activeSince.current = Date.now();
-      setNow(Date.now());
-    };
-    document.addEventListener('visibilitychange', onVis);
-    return () => {
-      document.removeEventListener('visibilitychange', onVis);
-      pause();
-      if (!finished.current) save(runKey, { ...latest.current, spent: Math.round(spent.current) });
-    };
-  }, [runKey]);
   useEffect(() => { if (left != null && left <= 0) finish(); }, [left, finish]);
   // A calm chime at 5 minutes and at 1 minute left.
   useEffect(() => {
@@ -1278,7 +1254,7 @@ export default function Nbme({ onExit }) {
     if (!s) return;
     save(k, null); sfx.complete();
     setMode(m);
-    onFinish({ answers: s.answers || {}, flags: s.flags || {}, seconds: Math.round(typeof s.spent === 'number' ? s.spent / 1000 : (Date.now() - (s.startedAt || Date.now())) / 1000) }, m);
+    onFinish({ answers: s.answers || {}, flags: s.flags || {}, seconds: Math.round(savedBlockMs(s) / 1000) }, m);
   }
 
   const shell = (child) => (
