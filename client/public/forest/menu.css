@@ -356,3 +356,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
 #videoClose { color: var(--silk); background: transparent; border: 0; font-size: 24px; cursor: pointer; }
 #videoMount { aspect-ratio: 16/9; min-height: 200px; display: grid; place-items: center; text-align: center; }
 #videoMount iframe { width: 100%; height: 100%; border: 0; }
+
+.game-card[hidden] { display: none !important; }
+.game-cards:has(.game-card[hidden]) {
+  grid-template-columns: repeat(2, 31%);
+  justify-content: center;
+}

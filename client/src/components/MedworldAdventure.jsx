@@ -1,3 +1,6 @@
+import { completionPercent } from '../utils/bankProgress.mjs';
+import { settleAnswers } from '../bankAnswers';
+import { useBankRefresh } from '../useBankRefresh';
 import StudyExport from './StudyExport';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
@@ -285,13 +288,13 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
   useStudyActivity(mode?.label || 'Question Bank',
     selected ? (subjects.find(s => s.id === selected)?.name || null) : null,
     mode?.id || 'question_bank');
-  const [progress, setProgress] = useState(null);       // selected subject: { total, seen, unseen }
+  const [progressError, setProgressError] = useState('');
   // Every subject's counts, so the grid can show what is left without being
   // clicked. { [subjectId]: { total, seen, unseen } }
   const [subjectCounts, setSubjectCounts] = useState({});
   const [overall, setOverall]   = useState(null);       // every subject, same shape
   const [pace, setPace] = useState(PACE_DEFAULT);
-  const [loadingSubject, setLoadingSubject] = useState(false);
+  const [loadingSubject, setLoadingSubject] = useState(true);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
   // Which way round the player is planning: set a daily pace and be told the
@@ -414,45 +417,42 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
     return () => { cancelled = true; };
   }, [MODE]);
 
-  const loadProgress = useCallback(async (subjectId) => {
-    if (!user?.id) return null;
-    const res = await authFetch(`/api/users/${user.id}/question-bank-progress?subject=${encodeURIComponent(subjectId)}&mode=${TAG}`);
-    return res.json();
-  }, [user?.id]);
-
-  // Whole-adventure progress: the same endpoint with NO subject sums every
-  // active subject. The pace card plans against this, not the open subject —
-  // "when do I finish Medworld" is a question about all of it. Also
-  // carries the client's own local date + zone offset, so `done_today` (how
-  // much of today's pace is already spent) is bucketed by the player's own
-  // calendar day rather than server UTC — same convention AnKing's daily new-
-  // card allowance uses.
-  const loadOverall = useCallback(async () => {
-    if (!user?.id) return null;
-    const now = new Date();
-    const params = new URLSearchParams({
-      local_date: now.toLocaleDateString('en-CA'),
-      tz_offset:  String(now.getTimezoneOffset()),
-    });
-    const res = await authFetch(`/api/users/${user.id}/question-bank-progress?${params}&mode=${TAG}`);
-    return res.json();
-  }, [user?.id]);
-
+  // Use the grid's snapshot for the selected system too. A late response
+  // for the previous system must never change the current block size.
+  const progress = subjectCounts[selected];
+  const refresh = useBankRefresh(!sessionQuestions);
   useEffect(() => {
-    if (!user?.id) return;
-    let cancelled = false;
-    loadOverall()
-      .then(o => { if (!cancelled && o) setOverall(o); })
-      .catch(() => {});
-    // Per-subject counts for the grid. One request for every subject — the
-    // page used to know only the SELECTED subject's remaining count, so the
-    // number appeared on a card only after you clicked it.
-    authFetch(`/api/question-bank-progress/by-subject?mode=${TAG}`)
-      .then(r => r.json())
-      .then(d => { if (!cancelled && d && typeof d.subjects === 'object') setSubjectCounts(d.subjects); })
-      .catch(() => {});   // the grid is still usable without counts
-    return () => { cancelled = true; };
-  }, [user?.id, loadOverall, MODE]);
+    if (!user?.id || sessionQuestions) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function read(path) {
+      const res = await authFetch(path, { signal, cache: 'no-store' });
+      if (!res.ok) throw Error('Progress unavailable');
+      return res.json();
+    }
+    async function update() {
+      setLoadingSubject(true);
+      const saved = await settleAnswers();
+      if (signal.aborted) return;
+      const now = new Date();
+      const params = new URLSearchParams({
+        local_date: now.toLocaleDateString('en-CA'),
+        tz_offset: String(now.getTimezoneOffset()), mode: TAG,
+      });
+      const [bank, grid] = await Promise.allSettled([
+        read(`/api/users/${user.id}/question-bank-progress?${params}`),
+        read(`/api/question-bank-progress/by-subject?mode=${TAG}`),
+      ]);
+      if (signal.aborted) return;
+      setOverall(bank.value || null);
+      setSubjectCounts(grid.value?.subjects || {});
+      setProgressError(!saved ? 'Some answers could not be saved. Progress shows saved answers only.'
+        : !bank.value || !grid.value?.subjects || grid.value.partial ? 'Some progress could not load. Please refresh.' : '');
+      setLoadingSubject(false);
+    }
+    update();
+    return () => controller.abort();
+  }, [user?.id, sessionQuestions, TAG, refresh]);
 
   // A split bank lists only the systems its step actually has questions in:
   // Step 2 CK starts with a single system, and a grid of empty ones would read
@@ -460,7 +460,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
   // counts, so a failed count request never empties the grid.
   useEffect(() => {
     if (!steps || !Object.keys(subjectCounts).length || !subjects.length) return;
-    const keep = subjects.filter(s => (subjectCounts[s.id]?.total || 0) > 0);
+    const keep = subjects.filter(s => subjectCounts[s.id]?.total !== 0);
     if (!keep.length || keep.length === subjects.length) return;
     setSubjects(keep);
     setDevSubjects([]);
@@ -487,12 +487,12 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
     // are disabled while null, so this also stops anyone launching a pile
     // against another system's numbers.
     setRatingCounts(null);
-    writer.settle()
+    Promise.all([writer.settle(), settleAnswers()])
       .then(() => cancelled ? null : loadRatingCounts(selected))
       .then(c => { if (!cancelled && c) setRatingCounts(c); })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [user?.id, selected, loadRatingCounts, sessionQuestions, writer, revision]);
+  }, [user?.id, selected, loadRatingCounts, sessionQuestions, writer, revision, refresh]);
 
   // The pace is loaded ONCE per visit, not per subject — it belongs to the
   // adventure, so switching subjects must leave the slider exactly where the
@@ -513,20 +513,6 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
       .catch(() => { if (!cancelled) paceLoadedRef.current = true; });
     return () => { cancelled = true; };
   }, [user?.id]);
-
-  // Selecting a subject pulls its real counts. The pace is untouched here.
-  useEffect(() => {
-    if (!selected || !user?.id) return;
-    let cancelled = false;
-    setLoadingSubject(true);
-
-    loadProgress(selected)
-      .then(prog => { if (!cancelled) setProgress(prog || { total: 0, seen: 0, unseen: 0 }); })
-      .catch(() => { if (!cancelled) setProgress({ total: 0, seen: 0, unseen: 0 }); })
-      .finally(() => { if (!cancelled) setLoadingSubject(false); });
-
-    return () => { cancelled = true; };
-  }, [selected, user?.id, loadProgress]);
 
   // Persist the pace, debounced — a slider drag fires this once at rest, not per
   // pixel. Skipped until the saved pace has loaded, so the fetched value is
@@ -610,10 +596,11 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
     setStartError('');
     try {
       const res = await authFetch(`/api/questions/unseen?subject=${encodeURIComponent(selected)}&limit=${blockSize}&mode=${TAG}`);
+      if (!res.ok) throw Error();
       const data = await res.json();
       const qs = data.questions || [];
       if (qs.length === 0) {
-        setStartError('No unseen questions left for this subject — you have finished the bank.');
+        setStartError('No questions available for this subject right now.');
         setStarting(false);
         return;
       }
@@ -651,6 +638,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
         `/api/medworld-questions/by-rating?rating=${encodeURIComponent(ratingKey)}` +
         `&subject=${encodeURIComponent(selected)}&limit=${MEDWORLD_REVIEW_LIMIT}&mode=${TAG}${fresh}`
       );
+      if (!res.ok) throw Error();
       const data = await res.json();
       const qs = data.questions || [];
       if (qs.length === 0) {
@@ -696,17 +684,9 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
   function endSession() {
     setSessionQuestions(null);
     setReviewSession(false);
-    if (selected) {
-      loadProgress(selected).then(p => { if (p) setProgress(p); }).catch(() => {});
-    }
-    // The adventure-wide count moved too, so the projection shortens visibly.
-    loadOverall().then(o => { if (o) setOverall(o); }).catch(() => {});
-    // ...and so did the grid's "N left" badges. Without this they would keep
-    // showing the pre-session number until the page was reloaded.
-    authFetch(`/api/question-bank-progress/by-subject?mode=${TAG}`)
-      .then(r => r.json())
-      .then(d => { if (d && typeof d.subjects === 'object') setSubjectCounts(d.subjects); })
-      .catch(() => {});
+    setLoadingSubject(true);
+    setOverall(null);
+    setSubjectCounts({});
   }
 
   // Esc closes the system menu, like any other dialog.
@@ -875,36 +855,37 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
 
           {/* Where the whole bank stands, so the page opens with the one number
               a returning student actually wants. */}
-          {plannedTotal > 0 && (
+          {overall?.total > 0 && (
             <div className="uwa-hero-stats">
               <div className="uwa-hstat-row">
                 <span className="uwa-hstat">
-                  <b>{plannedSeen.toLocaleString()}</b>
+                  <b>{overall.seen.toLocaleString()}</b>
                   <small>Answered</small>
                 </span>
                 <span className="uwa-hstat-div" aria-hidden="true" />
                 <span className="uwa-hstat">
-                  <b>{plannedRemaining.toLocaleString()}</b>
+                  <b>{overall.unseen.toLocaleString()}</b>
                   <small>Remaining</small>
                 </span>
                 <span className="uwa-hstat-div" aria-hidden="true" />
                 <span className="uwa-hstat">
-                  <b>{plannedTotal.toLocaleString()}</b>
+                  <b>{overall.total.toLocaleString()}</b>
                   <small>In the bank</small>
                 </span>
               </div>
 
               <div className="uwa-hero-progress">
                 <span className="uwa-hero-bar" aria-hidden="true">
-                  <span style={{ width: `${Math.min(100, Math.round((plannedSeen / plannedTotal) * 100))}%` }} />
+                  <span style={{ width: `${completionPercent(overall.seen, overall.total)}%` }} />
                 </span>
                 <span className="uwa-hero-pct">
-                  {Math.min(100, Math.round((plannedSeen / plannedTotal) * 100))}% of the bank answered
+                  {completionPercent(overall.seen, overall.total)}% of the bank answered
                 </span>
               </div>
             </div>
           )}
 
+          {progressError && <p className="uwa-error" role="alert">{progressError}</p>}
           {/* Admin only (renders nothing for anyone else): reported questions. */}
           {mode.id === 'medworld' && (
             <div className="qi-badge-row"><QuestionIssuesBadge bank="mw_original" /></div>
@@ -1055,7 +1036,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
             <div>
               <span className="uwa-proj-label">ESTIMATED COMPLETION</span>
               <span className="uwa-proj-val">
-                {plannedRemaining > 0 ? formatDate(completionDate) : 'Complete'}
+                {!overall?.total ? '—' : plannedRemaining > 0 ? formatDate(completionDate) : 'Complete'}
               </span>
             </div>
           </div>
@@ -1068,7 +1049,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
             <>
               <div className="uwa-counts">
                 <div>
-                  <span className="uwa-proj-label">TOTAL QUESTIONS</span>
+                  <span className="uwa-proj-label">PLANNED QUESTIONS</span>
                   <span className="uwa-count-val">{plannedTotal.toLocaleString()}</span>
                 </div>
                 <div>
@@ -1156,6 +1137,8 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
                 small honest number than a promise of 80 that delivers 1. */}
             {starting ? 'Loading…'
               : loadingSubject ? 'Loading…'
+              : !progress ? 'Progress unavailable'
+              : !progress.total ? 'No questions yet'
               : unseen === 0
                 ? (overall && overall.total < plannedTotal
                     ? `No ${activeName || 'subject'} questions left yet`
@@ -1178,7 +1161,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
             // does, as "how much of this is behind me".
             const total = c?.total || 0;
             const done  = total ? Math.max(0, total - (c?.unseen ?? total)) : 0;
-            const pct   = total ? Math.round((done / total) * 100) : 0;
+            const pct   = completionPercent(done, total);
             return (
               <button
                 key={s.id}
@@ -1209,7 +1192,7 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
                       <span className="uwa-subject-bar-fill" style={{ width: `${pct}%` }} />
                     </span>
                     <span className="uwa-subject-prog-text">
-                      {c.unseen === 0
+                      {!total ? 'No questions yet' : c.unseen === 0
                         ? '✓ Complete'
                         : `${done.toLocaleString()} / ${total.toLocaleString()} questions`}
                     </span>
@@ -1284,6 +1267,8 @@ function MedworldAdventurePage({ mode, steps, step, setStep, writer, revision })
               <span className="uwa-pile-name">▶ Today&apos;s Questions</span>
               <span className="uwa-pile-sub">
                 {starting || loadingSubject ? 'Loading…'
+                  : !progress ? 'Progress unavailable'
+                  : !progress.total ? 'No questions yet'
                   : unseen === 0 ? 'System complete'
                   : `${todaysCount} question${todaysCount === 1 ? '' : 's'} · counts toward your plan`}
               </span>

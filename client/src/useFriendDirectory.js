@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getToken } from './auth';
+import { useFriendPresence } from './useFriendPresence';
 import { SERVER_URL } from './serverUrl';
 import { FRIEND_REQUESTS_EVENT } from './friendRequests';
 
@@ -27,17 +27,7 @@ export function useFriendDirectory(userId, open = true) {
         if (!Array.isArray(rows) || signal.aborted) throw new Error();
         const friends = rows.map(f => f.user_id === userId ? f.friend : f.requester).filter(f => f?.id);
         updated = Date.now();
-        setData(prev => ({ userId, friends, presence: prev.userId === userId ? prev.presence : {} }));
-        if (!friends.length) return;
-        const token = getToken();
-        const result = await fetch(`${SERVER_URL}/api/users/online-status`, {
-          method: 'POST', signal,
-          headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-          body: JSON.stringify({ userIds: friends.map(f => f.id) }),
-        });
-        if (!result.ok) return;
-        const presence = await result.json();
-        if (!signal.aborted) setData({ userId, friends, presence: presence || {} });
+        setData({ userId, friends });
       } catch {
         if (!signal.aborted) setData(prev => prev.userId === userId ? prev : { userId, friends: [], presence: {}, failed: true });
       } finally {
@@ -55,5 +45,8 @@ export function useFriendDirectory(userId, open = true) {
     };
   }, [userId]);
   useEffect(() => { if (open) refresh.current?.(); }, [open]);
-  return data.userId === userId ? data : EMPTY;
+  const directory = data.userId === userId ? data : EMPTY;
+  const ids = open ? directory.friends?.map(f => f.id).sort().join(',') : '';
+  const presence = useFriendPresence(ids);
+  return { ...directory, presence };
 }

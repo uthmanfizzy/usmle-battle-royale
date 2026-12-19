@@ -68,6 +68,10 @@
 .cyp-card--training { --cyp-rgb: 74, 144, 226;  --cyp-hi: #9cc8ff; --cyp-delay: 0.24s; }
 .cyp-card--minigames { --cyp-rgb: 150, 92, 230; --cyp-hi: #d2b4ff; --cyp-delay: 0.32s; }  /* violet */
 
+@media (min-width: 1001px) {
+  .cyp-list--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 860px; }
+}
+
 /* Four across is too narrow on a mid-size window; two up reads properly. */
 @media (min-width: 641px) and (max-width: 1000px) {
   .cyp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }

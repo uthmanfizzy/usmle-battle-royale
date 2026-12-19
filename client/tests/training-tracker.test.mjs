@@ -52,3 +52,24 @@ test('a stale empty poll cannot erase a join and a stale session cannot undo a l
   resolvePoll(response(joined));
   assert.equal((await second).session,null);
 });
+
+test('Story Mode stays hidden pending permission and Training Grounds remains available', async t => {
+  const vite = await setup(t);
+  const {default: ModeSplit} = await vite.ssrLoadModule('/src/components/ModeSplit.jsx');
+  const html = renderToStaticMarkup(createElement(ModeSplit,{}));
+  assert.doesNotMatch(html,/Story Mode|Under development/);
+  assert.match(html,/Training Grounds/);
+});
+
+test('a tracker member can be offline even with previous study activity', async t => {
+  const vite = await setup(t);
+  const {FriendsPanel} = await vite.ssrLoadModule('/src/components/FriendsDropdown.jsx');
+  const friend = {id:'friend',username:'Example'};
+  const render = online => renderToStaticMarkup(createElement(FriendsPanel,{
+    user:{id:'me'}, directory:{friends:[friend],presence:{friend:{online,studying:{label:'Medworld'}}}},
+    study:{session:{members:[friend]}},unread:{counts:{}},reqs:{requests:[]},
+  }));
+  assert.match(render(false),/Offline/);
+  assert.doesNotMatch(render(false),/studying|Medworld/i);
+  assert.match(render(true),/Medworld/);
+});

@@ -28,7 +28,7 @@ export function FriendsPanel({ user, onClose, onViewAll, inlineChat = false, dir
   const [studyMsg, setStudyMsg] = useState('');
   const inSession = new Set((study.session?.members || []).map(m => m.id));
   const invited = new Set((study.session?.invites || []).map(i => i.id));
-  const studyTag = (id) => (inSession.has(id) ? 'studying' : invited.has(id) ? 'request sent' : null);
+  const studyTag = (id) => (inSession.has(id) ? 'in tracker' : invited.has(id) ? 'request sent' : null);
   const live = useFriendsLive(10000, Boolean(user?.id));
   const panelRef = useRef(null);
   // The context menu closes on any click elsewhere, or Escape.
@@ -145,7 +145,7 @@ export function FriendsPanel({ user, onClose, onViewAll, inlineChat = false, dir
         <div className="fd-ctx" role="menu" style={{ position: menu.fixed ? 'fixed' : undefined, zIndex: menu.fixed ? 1700 : undefined, left: Math.max(8, menu.x), top: menu.y }}>
           <div className="fd-ctx-head">{menu.friend.username}</div>
           {inSession.has(menu.friend.id) ? (
-            <button type="button" role="menuitem" disabled>📘 Studying together</button>
+            <button type="button" role="menuitem" disabled>📘 In your tracker</button>
           ) : invited.has(menu.friend.id) ? (
             <button type="button" role="menuitem" onClick={() => { cancelStudyRequest(menu.friend.id); setStudyMsg(''); setMenu(null); }}>✕ Withdraw study request</button>
           ) : (

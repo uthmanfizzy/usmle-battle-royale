@@ -1,3 +1,4 @@
+import { Navigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { useAdminAccess } from './useAdminAccess';
 import './StoryWorld.css';
@@ -431,18 +432,7 @@ export default function StoryWorld() {
     </button>
   );
   if (isAdmin === 'checking') return <div className="sw-page"><div className="sw-loading">Checking access…</div></div>;
-  if (!isAdmin) {
-    return (
-      <div className="sw-page">
-        {back}
-        <div className="sw-locked">
-          <span aria-hidden="true">🔒</span>
-          <h1>Story Mode</h1>
-          <p>Story Mode is still being built and is open to admins only for now.</p>
-        </div>
-      </div>
-    );
-  }
+  if (isAdmin !== true) return <Navigate replace to="/?play=1" />;
   return (
     <div className="sw-page">
       {back}

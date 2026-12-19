@@ -1,3 +1,5 @@
+import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs';
+import { useBankRefresh } from '../useBankRefresh';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
 import { renderStem } from '../utils/renderStem';
@@ -15,7 +17,7 @@ import './AmbossQbank.css';
  *   PICK     one or more systems (mixed in one session), optionally narrowed
  *            to blocks ("Blocks on"), filtered by the student's own recall
  *            rating (or All), in order or shuffled. The hero tracks progress
- *            through the whole 2,745-question bank.
+ *            through the available bank.
  *   SESSION  one vignette at a time with its figures. 💡 Hint opens AMBOSS's
  *            hint without giving the answer away. Strike out a choice with
  *            right-click (or its ✕), pick one, Submit. Then every choice opens
@@ -29,12 +31,9 @@ import './AmbossQbank.css';
  */
 
 const LETTERS = 'ABCDEFGHIJ';
-// The whole AMBOSS bank; progress on the picker is measured against it.
-const BANK_TOTAL = 2745;
 const RATING_FILTERS = [...RATINGS, UNRATED];
 const ratingOf = (key) => RATINGS.find(r => r.key === key);
 const PREF_KEY = 'mv_aqb_prefs_v2';
-const CATALOG_KEY = 'mv_aqb_catalog';
 const SYSTEM_ICON = { pulmonology: '🫁', cardiology: '❤️', nephrology: '🫘', gastroenterology: '🍽️', neurology: '🧠', endocrinology: '🦋', reproductive: '🤰', haematology_oncology: '🩸', musculoskeletal: '🦴', psychiatry: '🧩', immunology: '🛡️', microbiology: '🦠', biochemistry: '🧬', pharmacology: '💊', pathology: '🔬' };
 
 function loadPrefs() {
@@ -67,8 +66,7 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
   const pool = rateSel.length ? rateSel.reduce((n, k) => n + ratingCount(k), 0) : chosenTotal;
 
   // Whole-bank progress, measured against the full AMBOSS bank.
-  const loaded = all.reduce((n, b) => n + b.total, 0);
-  const bankTotal = Math.max(BANK_TOTAL, loaded);
+  const bankTotal = all.reduce((n, b) => n + b.total, 0);
   const done = all.reduce((n, b) => n + b.answered, 0);
   const rated = all.reduce((n, b) => n + b.total - ((b.ratings || {}).unrated || 0), 0);
   const bankRatings = RATINGS.map(r => ({ ...r, n: all.reduce((n, b) => n + ((b.ratings || {})[r.key] || 0), 0) }));
@@ -95,10 +93,10 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
           <div className="aqb-bank">
             <div className="aqb-bank-top">
               <span className="aqb-bank-total"><b>{fmt(bankTotal)}</b> questions in this Qbank</span>
-              <span className="aqb-bank-pct">{Math.round((done / bankTotal) * 100)}% complete</span>
+              <span className="aqb-bank-pct">{completionPercent(done, bankTotal)}% complete</span>
             </div>
             <span className="aqb-bar aqb-bar--bank" aria-hidden="true">
-              <i className="aqb-bar-right" style={{ width: `${(done / bankTotal) * 100}%` }} />
+              <i className="aqb-bar-right" style={{ width: `${completionPercent(done, bankTotal)}%` }} />
             </span>
             <div className="aqb-hero-stats">
               <span><b>{fmt(done)}</b> done</span>
@@ -375,19 +373,14 @@ const freshState = (q) => ({ pick: null, struck: [], hint: false, submitted: fal
 export default function AmbossQbank() {
   const prefs = useMemo(loadPrefs, []);
   const [phase, setPhase] = useState('pick');
-  // The last catalog paints at once; the fresh one replaces it when it lands.
-  const [catalog, setCatalog] = useState(() => {
-    try { const c = JSON.parse(localStorage.getItem(CATALOG_KEY)); return Array.isArray(c) && c.length ? c : null; } catch { return null; }
-  });
+  const [catalog, setCatalog] = useState(null);
   const [setup, setSetup] = useState(false);
   const [error, setError] = useState('');
   const [sel, setSel] = useState(Array.isArray(prefs.sel) ? prefs.sel : []);
   const [showBlocks, setShowBlocks] = useState(Boolean(prefs.showBlocks));
   const [rateSel, setRateSel] = useState(Array.isArray(prefs.rateSel) ? prefs.rateSel : []);
   const [rateProblem, setRateProblem] = useState(null);
-  // The answer POST for each question, so a rating is only sent once the row
-  // it lands on exists (rating straight after Submit would otherwise race it).
-  const answerReq = useRef({});
+  const [writes] = useState(createAnswerQueue);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
@@ -405,23 +398,31 @@ export default function AmbossQbank() {
   const study = useStudySession({ mode: 'amboss_qbank', active: phase === 'run', subject: q?.system || null });
   useStudyActivity(phase === 'run' ? 'Amboss Qbank' : null, null, 'amboss_qbank');
 
-  const loadCatalog = useCallback(() => {
-    if (!getToken()) { setCatalog(null); setError('Sign in to use the Qbank; your progress is saved to your account.'); return; }
-    authFetch('/api/amboss-qbank/catalog')
-      .then(r => r.json())
-      .then(d => {
-        if (!Array.isArray(d.systems)) throw new Error(d.error || 'bad');
-        setCatalog(d.systems);
-        try { localStorage.setItem(CATALOG_KEY, JSON.stringify(d.systems)); } catch { /* not cached */ }
-        setSetup(Boolean(d.setup));
-        if (!d.systems.length && !d.setup) setError('No Qbank questions have been added yet.');
-        // Drop remembered picks for blocks that no longer exist.
-        const live = new Set(d.systems.flatMap(s => s.blocks.map(b => `${s.id}:${b.block}`)));
-        setSel(p => p.filter(k => live.has(k)));
-      })
-      .catch(() => setError('Could not load the Qbank. Check your connection and try again.'));
-  }, []);
-  useEffect(() => { loadCatalog(); }, [loadCatalog]);
+  const refresh = useBankRefresh(phase === 'pick');
+  useEffect(() => {
+    if (phase !== 'pick') return;
+    if (!getToken()) { setError('Sign in to use the Qbank.'); return; }
+    const controller = new AbortController();
+    const {signal} = controller;
+    async function load() {
+      const saved = await writes.settle();
+      if (signal.aborted) return;
+      const res = await authFetch('/api/amboss-qbank/catalog', {signal, cache:'no-store'});
+      const d = await res.json();
+      if (signal.aborted) return;
+      if (!res.ok || !Array.isArray(d.systems)) throw Error();
+      setCatalog(d.systems);
+      setSetup(Boolean(d.setup));
+      setError(!saved ? 'Some changes did not save. Progress shows saved answers only.'
+        : !d.systems.length && !d.setup ? 'No Qbank questions have been added yet.' : '');
+      const live = new Set(d.systems.flatMap(s => s.blocks.map(b => selKey(s.id, b.block))));
+      setSel(p => p.filter(k => live.has(k)));
+    }
+    load().catch(() => {
+      if (!signal.aborted) setError('Could not load the Qbank. Check your connection and try again.');
+    });
+    return () => controller.abort();
+  }, [phase, refresh, writes]);
   useEffect(() => {
     try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle })); } catch { /* not remembered */ }
   }, [sel, showBlocks, rateSel, shuffle]);
@@ -463,28 +464,40 @@ export default function AmbossQbank() {
     patch(s => ({ ...s, submitted: true, open: [...new Set([correctIdx, s.pick])] }));
     study.count(right);
     if (right) sfx.correct(); else sfx.wrong();
-    answerReq.current[q.id] = authFetch('/api/amboss-qbank/answer', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question_id: q.id, choice: LETTERS[st.pick], used_hint: st.hint }),
-    }).catch(() => {});
-  }, [q, st, patch, study]);
+    const token = getToken();
+    writes.save(q.id, async () => {
+      if (getToken() !== token) throw Error();
+      const res = await authFetch('/api/amboss-qbank/answer', {
+        keepalive: true, signal: AbortSignal.timeout?.(10000),
+        method: 'POST',
+        body: JSON.stringify({ question_id: q.id, choice: LETTERS[st.pick], used_hint: st.hint }),
+      });
+      if (!res.ok) throw Error();
+    });
+  }, [q, st, patch, study, writes]);
 
   const rate = useCallback((key) => {
     if (!q || !st.submitted) return;
     sfx.select(); study.touch();
     patch(s => ({ ...s, rating: key }));
     const id = q.id;
-    Promise.resolve(answerReq.current[id])
-      .then(() => authFetch('/api/amboss-qbank/rate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question_id: id, rating: key }),
-      }))
-      .then(r => r.json())
-      .then(d => setRateProblem(d.ok ? null : d.reason === 'missing_column' ? 'missing_column' : 'failed'))
-      .catch(() => setRateProblem('failed'));
-  }, [q, st.submitted, patch, study]);
+    const token = getToken();
+    writes.save(id, async () => {
+      if (getToken() !== token) throw Error();
+      try {
+        const res = await authFetch('/api/amboss-qbank/rate', {
+          method: 'POST', keepalive: true, signal: AbortSignal.timeout?.(10000),
+          body: JSON.stringify({ question_id: id, rating: key }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw Error(data.reason);
+        setRateProblem(null);
+      } catch (e) {
+        setRateProblem(e.message === 'missing_column' ? 'missing_column' : 'failed');
+        throw e;
+      }
+    });
+  }, [q, st.submitted, patch, study, writes]);
 
   const go = useCallback((to) => {
     if (to < 0 || to >= qs.length) return;
@@ -493,7 +506,7 @@ export default function AmbossQbank() {
     toTop(true);
   }, [qs.length, study, toTop]);
 
-  const finish = useCallback(() => { study.flush(); sfx.complete?.(); setPhase('review'); toTop(false); loadCatalog(); }, [study, loadCatalog, toTop]);
+  const finish = useCallback(() => { study.flush(); sfx.complete?.(); setPhase('review'); toTop(false); }, [study, toTop]);
 
   useEffect(() => {
     if (phase !== 'run' || !q) return undefined;
@@ -559,7 +572,7 @@ export default function AmbossQbank() {
           <Review qs={qs} states={states}
             onOpen={(i) => { setIdx(i); setPhase('run'); toTop(false); }}
             onMissed={() => begin(qs.filter((qq, i) => states[i]?.submitted && states[i].pick !== LETTERS.indexOf(qq.correct)))}
-            onBack={() => setPhase('pick')} />
+            onBack={() => { setCatalog(null); setPhase('pick'); }} />
         )}
       </main>
 

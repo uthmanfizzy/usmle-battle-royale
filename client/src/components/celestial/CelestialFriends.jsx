@@ -7,7 +7,7 @@ import { useFriendRequests, FRIEND_REQUESTS_EVENT } from '../../friendRequests';
 import { PanelHead } from './CelestialShell';
 import './CelestialFriends.css';
 
-const POLL_MS = 30000;
+import { useFriendPresence } from '../../useFriendPresence';
 
 /**
  * Home page "Friends" panel (Celestial): who is studying right now and how
@@ -17,7 +17,6 @@ const POLL_MS = 30000;
  */
 export default function CelestialFriends({ user, onOpenFriends }) {
   const [friends, setFriends] = useState(null);   // null = loading
-  const [presence, setPresence] = useState({});
   const [chatWith, setChatWith] = useState(null);
   const [turningOn, setTurningOn] = useState(false);
   const signedIn = Boolean(user?.id && getToken());
@@ -45,24 +44,7 @@ export default function CelestialFriends({ user, onOpenFriends }) {
   }, [signedIn, user?.id, reload]);
 
   const idsKey = (friends || []).map(f => f.id).sort().join(',');
-  useEffect(() => {
-    if (!idsKey) return undefined;
-    let cancelled = false;
-    const poll = async () => {
-      try {
-        const res = await fetch(`${SERVER_URL}/api/users/online-status`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-          body: JSON.stringify({ userIds: idsKey.split(',') }),
-        });
-        const data = await res.json();
-        if (!cancelled) setPresence(data || {});
-      } catch { /* keep last */ }
-    };
-    poll();
-    const t = setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);
-    return () => { cancelled = true; clearInterval(t); };
-  }, [idsKey]);
+  const presence = useFriendPresence(idsKey);
 
   const rows = useMemo(() => (friends || []).map(f => {
     const p = presence[f.id] || {};

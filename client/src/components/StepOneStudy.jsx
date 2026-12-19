@@ -1,3 +1,4 @@
+import { completionPercent } from '../utils/bankProgress.mjs';
 import { useMemo, useState } from 'react';
 import { FA_RATING_FILTERS } from './FARatings';
 import { studyPools } from '../hyd/pastStep1/study';
@@ -16,13 +17,13 @@ export default function StepOneStudy({ bank, results, ratings, mine, system, set
   const rating = FA_RATING_FILTERS.find(r=>r.key === filter);
   const pool = rating && !ready ? [] : pools[filter] || [];
   const selection = rating?.label || choices.find(([k])=>k===filter)?.[1];
-  const percent = Math.round(100*done/bank.length);
+  const percent = completionPercent(done, bank.length);
   const select = (key) => setFilter(key === filter ? 'all' : key);
   function row({name, total, done}) {
     return <button type="button" className="qb-system" key={name} aria-pressed={system===name}
       onClick={()=>{ setSystem(system===name?'':name); setSearch(''); }}>
       <span>{name || 'All systems'}</span>
-      <span className="qb-track"><i style={{width:100*done/total+'%'}} /></span>
+      <span className="qb-track"><i style={{width:completionPercent(done, total)+'%'}} /></span>
       <span>{fmt(done)}</span><strong>{fmt(total)}</strong>
     </button>;
   }

@@ -2,7 +2,9 @@ import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
-import { SERVER_URL } from '../serverUrl';
+import { postQuestionSeen, settleAnswers } from '../bankAnswers';
+import { completionPercent } from '../utils/bankProgress.mjs';
+import { useBankRefresh } from '../useBankRefresh';
 import { renderStem, toStemVisibleText, parseStemInline, renderTokenText } from '../utils/renderStem';
 import { resolveHighlights, offsetsToSegments } from '../utils/explanationHighlights';
 import ExplanationHighlightToolbar from './ExplanationHighlightToolbar';
@@ -87,15 +89,6 @@ function ThemePicker({ theme, setTheme }) {
   );
 }
 
-function reportSeen(q, correct) {
-  if (!q?._supabase_id || !getToken()) return;
-  fetch(`${SERVER_URL}/api/questions/seen`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` },
-    body: JSON.stringify({ seen: [{ question_id: q._supabase_id, answered: true, correct }] }),
-  }).catch(() => {});
-}
-
 function Ring({ value, size = 44, stroke = 5, children }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -140,7 +133,7 @@ function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, coun
             : 'The concepts that turn up on every Step 1 exam. Pick your route, answer each one, and collect the high-yield facts on the way.'}</p>
           {catalog && (
             <div className="a2-overall">
-              <Ring value={total ? charted / total : 0} size={54} stroke={6}><b>{total ? Math.round((charted / total) * 100) : 0}%</b></Ring>
+              <Ring value={total ? charted / total : 0} size={54} stroke={6}><b>{completionPercent(charted, total)}%</b></Ring>
               <span><b>{charted}</b> of {total} concepts charted</span>
             </div>
           )}
@@ -593,19 +586,27 @@ export default function Amboss200({ concise = false }) {
   const study = useStudySession({ mode: studyMode, active: phase === 'run', subject: q?.subject || null });
   useStudyActivity(phase === 'run' ? (concise ? 'Amboss 200 Concepts Concise' : 'Amboss 200 Concepts') : null, null, studyMode);
 
-  const loadCatalog = useCallback(() => {
+  const refresh = useBankRefresh(phase === 'camp');
+  useEffect(() => {
+    if (phase !== 'camp') { setCatalog(null); return; }
+    let cancelled = false;
     if (!getToken()) { setError('Sign in to start an expedition — your progress is saved to your account.'); return; }
-    authFetch('/api/amboss200/catalog')
-      .then(r => r.json())
+    settleAnswers().then(saved => {
+      if (cancelled) return;
+      setError(saved ? '' : 'Some answers could not be saved. Progress shows saved answers only.');
+      return authFetch('/api/amboss200/catalog', {cache:'no-store'});
+    })
+      .then(r => r?.json())
       .then(d => {
+        if (cancelled) return;
         if (!Array.isArray(d.subjects)) throw new Error(d.error || 'bad');
         setCatalog(d.subjects);
         if (!d.subjects.length) setError('No 200 Concepts questions are in the bank yet.');
         setPicked(p => p.filter(id => d.subjects.some(s => s.id === id)));
       })
-      .catch(() => setError('Could not reach basecamp. Check your connection and try again.'));
-  }, []);
-  useEffect(() => { loadCatalog(); }, [loadCatalog]);
+      .catch(() => { if (!cancelled) setError('Could not reach basecamp. Check your connection and try again.'); });
+    return () => { cancelled = true; };
+  }, [phase, refresh]);
   useEffect(() => { try { localStorage.setItem(SEL_KEY, JSON.stringify(picked)); } catch { /* not remembered */ } }, [picked]);
   useEffect(() => { try { localStorage.setItem(RATE_KEY, JSON.stringify(rateSel)); } catch { /* not remembered */ } }, [rateSel]);
   // Ratings for this run's questions (keyed by the AMB200-### business id).
@@ -643,7 +644,7 @@ export default function Amboss200({ concise = false }) {
     setChoice(i);
     setResults(rs => { const n = rs.slice(); n[idx] = { q, right }; return n; });
     study.count(right);
-    reportSeen(q, right);
+    if (i >= 0) postQuestionSeen(q, { answered: true, correct: right });
     if (right) {
       const nc = combo + 1;
       const mult = nc >= 5 ? 3 : nc >= 3 ? 2 : 1;
@@ -660,16 +661,16 @@ export default function Amboss200({ concise = false }) {
 
   const next = useCallback(() => {
     study.touch();
-    if (idx + 1 >= qs.length) { study.flush(); sfx.complete(); setPhase('summit'); window.scrollTo(0, 0); loadCatalog(); return; }
+    if (idx + 1 >= qs.length) { study.flush(); sfx.complete(); setPhase('summit'); window.scrollTo(0, 0); return; }
     sfx.next();
     setIdx(i => i + 1); setChoice(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [idx, qs.length, study, loadCatalog]);
+  }, [idx, qs.length, study]);
 
   const quit = () => {
     const done = results.filter(Boolean);
     if (!done.length) { setPhase('camp'); return; }
-    setResults(done); study.flush(); setPhase('summit'); loadCatalog();
+    setResults(done); study.flush(); setPhase('summit');
   };
 
   return (

@@ -88,7 +88,7 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
         <p className="cyp-tagline">Different ways to learn. A higher purpose.</p>
       </header>
 
-      <div className="cyp-list">
+      <div className={isAdmin === true ? "cyp-list" : "cyp-list cyp-list--three"}>
         {/* Training Grounds holds the solo campaigns (Journey, Retraining,
             Medworld, ...) that used to be Story Mode's: it opens the same
             menu (the story_menu phase). */}
@@ -111,18 +111,17 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
           art={art.path_online_art}
           onClick={goOnline}
         />
-        {/* Story Mode is now the walkable world (/story-mode). Admins only
-            while it is being built; locked for everyone else. */}
-        <PathCard
-          variant="story"
-          icon="📖"
-          title="Story Mode"
-          sub="Walk the realm of Medvale"
-          cta="Begin your journey"
-          art={art.path_story_art}
-          onClick={() => { window.location.href = '/story-mode'; }}
-          locked={isAdmin !== true}
-        />
+        {isAdmin === true && (
+          <PathCard
+            variant="story"
+            icon="📖"
+            title="Story Mode"
+            sub="Walk the realm of Medvale"
+            cta="Begin your journey"
+            art={art.path_story_art}
+            onClick={() => { window.location.href = '/story-mode'; }}
+          />
+        )}
         {/* Minigames — short games that drill one skill at a time. They used
             to sit inside Story Mode; they are a path of their own now. */}
         <PathCard

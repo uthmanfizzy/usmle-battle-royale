@@ -1,3 +1,4 @@
+import { postQuestionSeen } from '../bankAnswers';
 import QuestionNotes from './QuestionNotes';
 import { usePauseHold } from '../questionShare';
 import { useStudyActivity } from '../studyPresence';
@@ -89,32 +90,6 @@ const MEDWORLD_RATINGS = MEDWORLD_RATING_GROUPS.flatMap(g => g.items);
 // Display-only — never touches answer-check logic.
 function stripLetterPrefix(text) {
   return String(text ?? '').replace(/^\s*[A-J][.):]\s+/, '');
-}
-
-// Tell the server this main-bank question has now been met.
-//
-// Multiplayer records exposure server-side (it grades there), but Solo and
-// Training Grounds grade ENTIRELY on the client — the server ships whole
-// questions and only ever hears back an aggregate percentage — so this call is
-// the only way it learns which individual questions were served.
-//
-// Sends `_supabase_id`, the questions.id UUID. Anything without one is skipped,
-// which is exactly the right filter: the local questions.js fallback has no id,
-// and so does Journey, whose levels play through this same component but come
-// from journey_questions and track themselves via journey_progress.
-//
-// Fire-and-forget and guest-guarded, same contract as postStudyTime below — the
-// run never waits on it and a failure is invisible to the player.
-function postQuestionSeen(q, { answered, correct }) {
-  const questionId = q?._supabase_id;
-  if (!questionId) return;
-  const token = getToken();
-  if (!token) return; // guests are never tracked
-  fetch(`${SERVER_URL}/api/questions/seen`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ seen: [{ question_id: questionId, answered, correct }] }),
-  }).catch(() => {});
 }
 
 // Medworld only: the self-assessment rating chosen below the

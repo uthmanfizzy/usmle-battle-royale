@@ -8,7 +8,7 @@ const TRAILER_URL = ''; // TODO: paste YouTube/Vimeo embed URL here
 const FEATURES = [
   { letter: 'B', title: 'Battle Royale', desc: 'Last medic standing wins the war.' },
   { letter: 'P', title: 'PvP Arenas', desc: 'Duel rival healers in ranked combat.' },
-  { letter: 'S', title: 'Story Mode', desc: 'Uncover why the realm started bleeding.' },
+  { letter: 'T', title: 'Training Grounds', desc: 'Practise at your own pace with solo question banks.' },
 ];
 
 export default function LandingPage({ onSignIn }) {

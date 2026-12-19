@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import ProfileModal from './ProfileModal';
-import { authFetch, getToken } from '../auth';
+import { authFetch } from '../auth';
 import { GroupGlyph } from './HomeGlyphs';
 import FriendChat from './FriendChat';
 import { useFriendsLive, useUnreadMessages, setLiveShare } from '../liveQuestions';
@@ -9,7 +9,7 @@ import './FriendsPage.css';
 import { requestJoinLobby, requestInviteToNewLobby, MODE_NAMES } from '../gameInvites';
 
 import { SERVER_URL } from '../serverUrl';
-const POLL_MS = 30000;
+import { useFriendPresence } from '../useFriendPresence';
 
 const MODE_LABELS = {
   battle_royale: 'Battle Royale',
@@ -84,7 +84,6 @@ export default function FriendsPage({ user, bannerArt }) {
   const [tab, setTab] = useState('friends');        // 'friends' | 'requests'
   const [friends, setFriends] = useState([]);
   const [requests, setRequests] = useState([]);
-  const [presence, setPresence] = useState({});
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [menuFor, setMenuFor] = useState(null);     // friendshipId whose ⋮ menu is open
@@ -159,25 +158,7 @@ export default function FriendsPage({ user, bannerArt }) {
 
   // Presence for the current friend list, refreshed while the page is open.
   const idsKey = friends.map(f => f.id).sort().join(',');
-  useEffect(() => {
-    if (!idsKey) return;
-    let cancelled = false;
-    const poll = async () => {
-      try {
-        const res = await fetch(`${SERVER_URL}/api/users/online-status`, {
-          method: 'POST',
-          // Signed in, so the server also says what each friend is studying.
-          headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
-          body: JSON.stringify({ userIds: idsKey.split(',') }),
-        });
-        const data = await res.json();
-        if (!cancelled) setPresence(data || {});
-      } catch { /* keep last known */ }
-    };
-    poll();
-    const t = setInterval(poll, POLL_MS);
-    return () => { cancelled = true; clearInterval(t); };
-  }, [idsKey]);
+  const presence = useFriendPresence(idsKey);
 
   // Close the ⋮ menu on any outside click.
   useEffect(() => {

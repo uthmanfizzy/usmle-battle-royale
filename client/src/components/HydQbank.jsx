@@ -1,3 +1,4 @@
+import { completionPercent } from '../utils/bankProgress.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { PAUSE_EVENT } from '../questionShare';
@@ -358,7 +359,7 @@ const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 function MwWardRow({ ch, w, on, picking, onClick }) {
   const s = strengthOf(w.score);
   const right = w.tries ? Math.round((w.right / w.tries) * 100) : null;
-  const seenPct = pctOf(w.seen, w.total);
+  const seenPct = completionPercent(w.seen, w.total);
   const tip = WARD_SEGMENTS.filter(x => w.seg[x.key]).map(x => `${x.label}: ${w.seg[x.key]}`)
     .concat(w.total - w.seen ? [`Not seen yet: ${w.total - w.seen}`] : []).join(' · ');
   return (
@@ -459,10 +460,10 @@ function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows
         </h1>
         <div className="mws-overview" aria-label="Your progress across the bank">
           <div className="mws-ov-main">
-            <span className="mws-ov-big">{pctOf(total.seen, total.total)}%</span>
+            <span className="mws-ov-big">{completionPercent(total.seen, total.total)}%</span>
             <span className="mws-ov-label">of the bank seen<small>{total.seen.toLocaleString()} of {total.total.toLocaleString()} cases</small></span>
           </div>
-          <span className="mws-bar mws-bar--lg"><i style={{ width: `${pctOf(total.seen, total.total)}%` }} /></span>
+          <span className="mws-bar mws-bar--lg"><i style={{ width: `${completionPercent(total.seen, total.total)}%` }} /></span>
           <div className="mws-ov-stats">
             <span><b>{total.tries ? `${pctOf(total.right, total.tries)}%` : '—'}</b> answered right</span>
             <span><b>{seen.size}</b> done today</span>
@@ -480,7 +481,7 @@ function MwSetup({ answerS = null, readS = null, skipArrows = null, onSkipArrows
             </div>
             <div className="mws-subjects">
               {subjects.map(({ sub, w }) => {
-                const p = pctOf(w.seen, w.total);
+                const p = completionPercent(w.seen, w.total);
                 const s = strengthOf(w.score);
                 return (
                   <button key={sub.id} type="button" className={`mws-subject${cfg.subject === sub.id ? ' is-on' : ''}`}
@@ -683,7 +684,7 @@ function BigotrySetup({ bank, onStart, onExit, exitLabel, progress, stats = {}, 
               <span className="hbs-file-icon" aria-hidden="true">{sub.icon}</span>
               <b className="hbs-file-name">{sub.name}</b>
               <small className="hbs-file-note">{HB_FILE_NOTE[sub.id] || ''}</small>
-              <span className="hbs-meter" aria-label={`${pct(w.seen, w.total)}% seen`}><i style={{ width: `${pct(w.seen, w.total)}%` }} /></span>
+              <span className="hbs-meter" aria-label={`${completionPercent(w.seen, w.total)}% seen`}><i style={{ width: `${completionPercent(w.seen, w.total)}%` }} /></span>
               <span className="hbs-file-nums">
                 <span><b>{w.seen}</b>/{w.total} seen</span>
                 <span>{right == null ? 'not started' : <><b>{right}%</b> right</>}</span>

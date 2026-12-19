@@ -10,7 +10,7 @@ import {
 import { OPEN_STUDY_TRACKER } from './QuickMenu';
 import './StudyTrackerBox.css';
 
-const PRESENCE_MS = 15000;
+import { useFriendPresence } from '../useFriendPresence';
 const clock = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const ordinal = (n) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th'}`;
 
@@ -141,7 +141,6 @@ function Tracker({ me }) {
   const [shown, setShown] = useState(false);   // opened from the menu circle with no session
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [presence, setPresence] = useState({});
   const [look, setLook] = useState(loadLook);
   const [mine, setMine] = useState(null);     // { count, kinds } shown ahead of the server
   const boxRef = useRef(null);
@@ -222,27 +221,7 @@ function Tracker({ me }) {
     return () => window.removeEventListener('resize', fit);
   }, [visible, pos === null, mini, today, showingDay, picking, look, session?.id, st.incoming.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Who in the session is online right now.
-  useEffect(() => {
-    if (!visible || !otherKey) { setPresence({}); return undefined; }
-    let gone = false;
-    const poll = async () => {
-      const token = getToken();
-      if (!token || document.hidden) return;
-      try {
-        const res = await fetch(`${SERVER_URL}/api/users/online-status`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ userIds: otherKey.split(',') }),
-        });
-        const j = await res.json();
-        if (!gone && res.ok) setPresence(j || {});
-      } catch { /* keep last */ }
-    };
-    poll();
-    const t = setInterval(poll, PRESENCE_MS);
-    return () => { gone = true; clearInterval(t); };
-  }, [visible, otherKey]);
+  const presence = useFriendPresence(visible ? otherKey : '');
 
   // Your count ticks the moment you answer, before the server hears of it;
   // the server can lag a few seconds, so never step backwards.

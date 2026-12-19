@@ -69,6 +69,11 @@ function makeItem(paper, i) {
 
 export default function PastUsmle({ onExit }) {
   const [results, setResults] = useState(load);
+  useEffect(() => {
+    const sync = event => { if (event.key === STORE || event.key === null) setResults(load()); };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
   const startStep = Number(new URLSearchParams(window.location.search).get('step')) || null;
   const [step, setStep] = useState(STEPS.some(s => s.id === startStep) ? startStep : null);
   const [year, setYear] = useState(null);
@@ -145,7 +150,7 @@ export default function PastUsmle({ onExit }) {
     study.count(ok);
     setRun(r => ({ ...r, picked: k, right: r.right + (ok ? 1 : 0) }));
     setResults(prev => {
-      const next = { ...prev, [item.key]: ok ? 1 : 0 };
+      const next = { ...prev, ...load(), [item.key]: ok ? 1 : 0 };
       try { localStorage.setItem(STORE, JSON.stringify(next)); } catch { /* private mode */ }
       return next;
     });

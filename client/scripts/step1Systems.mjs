@@ -7,7 +7,7 @@ const aliases = {
   Cardio:'Cardiology', Biochem:'Biochemistry', Heme:'Hematology', Renal:'Nephrology',
   GI:'Gastroenterology', Repro:'Reproductive', Psych:'Psychiatry', Biostats:'Biostatistics',
   Stats:'Biostatistics', Endo:'Endocrinology', Endocrine:'Endocrinology',
-  Pulm:'Pulmonology', Resp:'Pulmonology', Respiratory:'Pulmonology',
+  Pulmonary:'Pulmonology', Pulm:'Pulmonology', Resp:'Pulmonology', Respiratory:'Pulmonology',
   MSK:'Musculoskeletal', Derm:'Dermatology', Rheum:'Rheumatology', Peds:'Pediatrics',
   Behavioral:'Behavioral Science', 'Behavioral science':'Behavioral Science',
   'Cell biology':'Cell Biology', Emergency:'Emergency Medicine',

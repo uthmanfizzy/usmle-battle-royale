@@ -3093,7 +3093,7 @@ async function recordQuestionSeen(userId, question, { answered, correct }) {
         answered:    !!answered,
         correct:     !!correct,
         seen_at:     new Date().toISOString(),
-      }, { onConflict: 'user_id,question_id' }));
+      }, { onConflict: 'user_id,question_id', ignoreDuplicates: !answered }));
   } catch (err) {
     console.error(`[${QUESTION_SEEN_TABLE}] upsert threw —`, err.message);
   }
@@ -5879,7 +5879,7 @@ app.post('/api/questions/seen', requireAuth, async (req, res) => {
   for (const row of raw.slice(0, QUESTION_SEEN_MAX_BATCH)) {
     const id = typeof row?.question_id === 'string' ? row.question_id.trim() : '';
     if (!id) continue;
-    byId.set(id, { answered: !!row.answered, correct: !!row.correct });
+    if (row.answered || !byId.has(id)) byId.set(id, { answered: !!row.answered, correct: !!row.correct });
   }
   if (byId.size === 0) return res.json({ recorded: 0 });
 
@@ -5903,10 +5903,17 @@ app.post('/api/questions/seen', requireAuth, async (req, res) => {
     }));
     if (rows.length === 0) return res.json({ recorded: 0 });
 
-    const err = await logWrite(`${QUESTION_SEEN_TABLE}.upsert.batch`, supabase
-      .from(QUESTION_SEEN_TABLE)
-      .upsert(rows, { onConflict: 'user_id,question_id' }));
-    res.json({ recorded: err ? 0 : rows.length });
+    // A later timeout must never undo an answer (including on another device).
+    let recorded = 0;
+    for (const answered of [true, false]) {
+      const batch = rows.filter(row => row.answered === answered);
+      if (!batch.length) continue;
+      const err = await logWrite(`${QUESTION_SEEN_TABLE}.upsert.batch`, supabase
+        .from(QUESTION_SEEN_TABLE)
+        .upsert(batch, { onConflict: 'user_id,question_id', ignoreDuplicates: !answered }));
+      if (!err) recorded += batch.length;
+    }
+    res.json({ recorded });
   } catch (e) {
     console.error('[/api/questions/seen] threw —', e.message);
     res.json({ recorded: 0 });
@@ -5917,7 +5924,7 @@ app.post('/api/questions/seen', requireAuth, async (req, res) => {
  * GET /api/questions/unseen?subject=<id>&limit=<n>
  *
  * Up to `limit` main-bank questions in `subject` that this user has NO
- * user_question_seen row for. Fewer than `limit` (including zero) is a valid
+ * answered user_question_seen row for. Fewer than `limit` (including zero) is a valid
  * answer — it means the subject is exhausted. It deliberately does NOT wrap
  * around to already-seen questions; what should happen once a user finishes a
  * subject is a product decision, not this endpoint's to invent.
@@ -5929,12 +5936,12 @@ app.post('/api/questions/seen', requireAuth, async (req, res) => {
  * pages, so it settles immediately.
  *
  * Returns the same internal question shape as /api/questions (via fromDb) so a
- * future caller can hand these straight to SoloGame. Fails soft to [].
+ * future caller can hand these straight to SoloGame. Errors return 503.
  */
 app.get('/api/questions/unseen', requireAuth, async (req, res) => {
   // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
-  if (!supabase) return res.json({ questions: [] });
+  if (!supabase) return res.status(503).json({ error: 'Question bank unavailable.' });
 
   const subject = (req.query.subject || '').toString().trim();
   const parsed  = parseInt(req.query.limit, 10);
@@ -5976,6 +5983,7 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
       const { data: seenRows, error: sErr } = await supabase
         .from(QUESTION_SEEN_TABLE)
         .select('question_id')
+        .eq('answered', true)
         .eq('user_id', req.userId)
         .in('question_id', data.map((r) => r.id));
       if (sErr) throw sErr;
@@ -5992,7 +6000,7 @@ app.get('/api/questions/unseen', requireAuth, async (req, res) => {
     res.json({ questions: out });
   } catch (err) {
     console.error('[/api/questions/unseen] failed —', err.message);
-    res.json({ questions: [] });
+    res.status(503).json({ error: 'Question bank unavailable.' });
   }
 });
 
@@ -6039,6 +6047,7 @@ async function amboss200Seen(userId, ids) {
   for (let i = 0; i < ids.length; i += 300) {
     const { data, error } = await supabase.from(QUESTION_SEEN_TABLE)
       .select('question_id, answered, correct')
+      .eq('answered', true)
       .eq('user_id', userId)
       .in('question_id', ids.slice(i, i + 300));
     if (error) throw error;
@@ -9278,7 +9287,7 @@ app.post('/api/study-time', requireAuth, async (req, res) => {
 /**
  * GET /api/users/:userId/question-bank-progress?subject=<id>&local_date=&tz_offset=
  *
- * How much of the main question bank this user has met: { total, seen, unseen,
+ * How much of the main question bank this user has answered: { total, seen, unseen,
  * done_today }. With no `subject`, it spans every ACTIVE subject (the four that
  * actually hold questions today) rather than the full 22-row subjects table, so
  * `total` matches what a player can really be served.
@@ -9297,7 +9306,7 @@ app.post('/api/study-time', requireAuth, async (req, res) => {
  * user_question_seen holds no subject of its own.
  *
  * requireAuth'd but takes a :userId — like the other per-user stat endpoints, any
- * signed-in user may read another's progress. Fails soft to zeros.
+ * signed-in user may read another's progress. Failed counts return 503.
  */
 /**
  * GET /api/question-bank-progress/by-subject
@@ -9316,7 +9325,7 @@ app.post('/api/study-time', requireAuth, async (req, res) => {
  */
 app.get('/api/question-bank-progress/by-subject', requireAuth, async (req, res) => {
   const modeJsonTag = modeJson(modeTagFrom(req));
-  if (!supabase) return res.json({ subjects: {} });
+  if (!supabase) return res.status(503).json({ error: 'Progress unavailable.' });
   try {
     const { data: rows, error: aErr } = await supabase
       .from('subjects').select('id, active');
@@ -9336,6 +9345,7 @@ app.get('/api/question-bank-progress/by-subject', requireAuth, async (req, res) 
       let seenQ = supabase
         .from(QUESTION_SEEN_TABLE)
         .select('question_id, questions!inner(category, game_modes)', { count: 'exact', head: true })
+        .eq('answered', true)
         .eq('user_id', req.query.user_id || req.userId)
         .contains('questions.game_modes', modeJsonTag)
         .eq('questions.category', id);
@@ -9355,11 +9365,11 @@ app.get('/api/question-bank-progress/by-subject', requireAuth, async (req, res) 
 
     const subjects = {};
     for (const [id, val] of per) if (val) subjects[id] = val;
-    res.json({ subjects });
+    res.json({ subjects, partial: Object.keys(subjects).length !== ids.length });
   } catch (err) {
     // The grid renders fine without counts — never take the page down for them.
     console.warn('[/api/question-bank-progress/by-subject] failed —', err.message);
-    res.json({ subjects: {} });
+    res.status(503).json({ error: 'Progress unavailable.' });
   }
 });
 
@@ -9367,7 +9377,7 @@ app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, re
   // Which bank this request is about — Medworld or Saudi MLE.
   const modeJsonTag = modeJson(modeTagFrom(req));
   const zeros = { total: 0, seen: 0, unseen: 0, done_today: 0 };
-  if (!supabase) return res.json(zeros);
+  if (!supabase) return res.status(503).json({ error: 'Progress unavailable.' });
 
   const subject = (req.query.subject || '').toString().trim();
   const dayStart = resolveDayStart(req.query.local_date, req.query.tz_offset);
@@ -9405,6 +9415,7 @@ app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, re
     let seenQ = supabase
       .from(QUESTION_SEEN_TABLE)
       .select('question_id, questions!inner(category, game_modes)', { count: 'exact', head: true })
+      .eq('answered', true)
       .eq('user_id', req.params.userId)
       .contains('questions.game_modes', modeJsonTag)
       .in('questions.category', subjects);
@@ -9417,6 +9428,7 @@ app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, re
     let todayQ = supabase
       .from(QUESTION_SEEN_TABLE)
       .select('question_id, questions!inner(category, game_modes)', { count: 'exact', head: true })
+      .eq('answered', true)
       .eq('user_id', req.params.userId)
       .gte('seen_at', dayStart)
       .contains('questions.game_modes', modeJsonTag)
@@ -9442,7 +9454,7 @@ app.get('/api/users/:userId/question-bank-progress', requireAuth, async (req, re
     res.json({ total, seen, unseen: Math.max(0, total - seen), done_today: doneToday });
   } catch (err) {
     console.error('[/api/users/:userId/question-bank-progress] failed —', err.message);
-    res.json(zeros);
+    res.status(503).json({ error: 'Progress unavailable.' });
   }
 });
 
@@ -10751,29 +10763,16 @@ app.get('/api/clans', async (req, res) => {
 // Most study pages (Medworld, SMLE, HY Flashcards, the dashboard) never open a
 // socket, so a signed-in tab also sends a small heartbeat saying what it is on.
 // Kept in memory only: it is "right now" information, and a restart losing it
-// just means everyone reads as offline until their next beat (<= 30s).
+// just means everyone reads as offline until their next beat (<= 15s).
 // Background tabs are throttled by the browser (as rarely as once a minute),
 // so the TTL leaves room for that; a closing tab says so straight away.
-const PRESENCE_TTL_MS = 150 * 1000;
+const { tabPresence, PRESENCE_TTL_MS } = require('./social/tabPresence');
 // userId -> { lastBeat, tabs: Map<tabId, { beat, hidden, activity, since }> }
 // Each open tab beats on its own and says whether it is in the background.
 // Someone is "idle" when every tab they have open is hidden.
 const studyPresence = new Map();
 
-/** Live view of a user's tabs: { beat, idle, activity, since }, { beat, gone } or null. */
-function presenceOf(userId, now = Date.now()) {
-  const entry = studyPresence.get(userId);
-  if (!entry) return null;
-  let latest = null, visible = null;
-  for (const [id, t] of entry.tabs) {
-    if (now - t.beat >= PRESENCE_TTL_MS) { entry.tabs.delete(id); continue; }
-    if (!latest || t.beat > latest.beat) latest = t;
-    if (!t.hidden && (!visible || t.beat > visible.beat)) visible = t;
-  }
-  if (!latest) return { beat: entry.lastBeat || 0, gone: true };
-  const shown = visible || latest;   // what's on screen, else the last tab used
-  return { beat: latest.beat, idle: !visible, activity: shown.activity, since: shown.since };
-}
+const presenceOf = (userId, now) => tabPresence(studyPresence.get(userId), now);
 
 const cleanPresenceText = (v, max) => {
   if (v == null) return null;

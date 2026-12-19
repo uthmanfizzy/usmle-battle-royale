@@ -96,8 +96,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     const story = scene.querySelector('[data-game-mode="Story Mode"]');
     if (story) {
       story.disabled = isAdmin !== true;
-      story.title = story.disabled ? 'Story Mode is under development' : '';
-      story.querySelector('.game-arrow').textContent = story.disabled ? '🔒' : '→';
+      story.hidden = story.disabled;
     }
     const pages = { settings: '/settings', reels: '/reels', quests: '/quests' };
     const tabs = { profile: 'profile', gear: 'friends', ranks: 'leaderboard', clans: 'clans', news: 'announcements', bell: 'announcements' };
@@ -108,7 +107,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
       if (key === 'logoutConfirm') onLogout?.();
       else if (button.dataset.gameMode) {
         const url = modes[button.dataset.gameMode];
-        if (url && !button.disabled) window.location.assign(url);
+        if (url && !button.disabled && (button !== story || isAdmin === true)) window.location.assign(url);
       }
       else if (button.matches('.player-card')) onTab('profile');
       else if (key === 'home' && page !== 'home') onTab('home');

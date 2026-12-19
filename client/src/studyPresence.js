@@ -3,14 +3,14 @@ import { getToken } from './auth';
 
 // "Online, and studying what" — shown to friends on the Friends page.
 //
-// Every signed-in tab sends a small heartbeat to the server every 30s saying
+// Every signed-in tab sends a small heartbeat to the server every 15s saying
 // which study mode (if any) is on screen. Study pages declare themselves with
 // useStudyActivity(); when several are mounted at once (Medworld's subject page
 // with its game on top) the most recently mounted one wins, and unmounting
 // falls back to the one underneath.
 
 import { SERVER_URL } from './serverUrl';
-const BEAT_MS = 30000;
+const BEAT_MS = 15000;
 
 const stack = [];            // [{ key, activity }]
 let nextKey = 1;
@@ -55,11 +55,12 @@ export function startPresenceHeartbeat() {
   // Focus can flicker (a dialog, an alert), so focus changes report a moment
   // later, once things settle.
   const onFocusChange = () => beatSoon();
-  const onLeave = () => beat(true);
+  const onLeave = () => { clearTimeout(soon); beat(true); };
   document.addEventListener('visibilitychange', onVisible);
   window.addEventListener('focus', onFocusChange);
   window.addEventListener('blur', onFocusChange);
   window.addEventListener('pagehide', onLeave);
+  window.addEventListener('pageshow', onVisible);
   return () => {
     clearInterval(timer);
     timer = null;
@@ -67,6 +68,7 @@ export function startPresenceHeartbeat() {
     window.removeEventListener('focus', onFocusChange);
     window.removeEventListener('blur', onFocusChange);
     window.removeEventListener('pagehide', onLeave);
+    window.removeEventListener('pageshow', onVisible);
   };
 }
 
