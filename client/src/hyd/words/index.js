@@ -136,6 +136,7 @@ export const HY_WORDS_SYSTEMS = [
   renalWords,
   endoWords,
   reproWords,
+  immunoWords,
   { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2], chapters: NEURO_CHAPTERS },
   { id: 'msk', name: 'MSK, Skin & Connective Tissue', icon: '🦴', items: [...MSK_1, ...MSK_2], chapters: MSK_CHAPTERS },
 ];
@@ -167,12 +168,13 @@ export const HY_WORDS_STEP2_SYSTEMS = [
   soon('peds', 'Pediatrics', '🧸'),
 ];
 
+import { immunoWords } from '../immunoFun/index.js';
 import { reproWords } from '../reproFun/index.js';
 import { endoWords } from '../endoFun/index.js';
 import { renalWords } from '../renalFun/index.js';
 import pulm from '../pulmonary/words.js';
 const lessons = {
-  ...Object.fromEntries([...reproWords.items, ...endoWords.items, ...renalWords.items, ...pulm.items].map(r => [r.id, r.hy])),
+  ...Object.fromEntries([...immunoWords.items, ...reproWords.items, ...endoWords.items, ...renalWords.items, ...pulm.items].map(r => [r.id, r.hy])),
   ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...biochem, ...neuroStep2,
 };
 
