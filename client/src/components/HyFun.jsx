@@ -44,11 +44,11 @@ const TILES = [
   },
   {
     id: 'pharm', href: '/hy-pharmacology', rapid: '/hy-pharmacology-rapid', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
-    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry, Microbiology, Pulmonology, Renal and Endocrinology are open.',
+    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry, Microbiology, Pulmonology, Renal, Endocrinology and Reproductive are open.',
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
-    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121), Neurology (161), MSK & Skin (147), Cardiology (124), Biochemistry (111), Pulmonology (44), Renal (60) and Endocrinology (60) are open.',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121), Neurology (161), MSK & Skin (147), Cardiology (124), Biochemistry (111), Pulmonology (44), Renal (60), Endocrinology (60) and Reproductive (80) are open.',
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',

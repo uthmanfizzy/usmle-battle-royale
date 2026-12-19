@@ -11,6 +11,7 @@
  * when: { distractor: the scenario where it WOULD be right } }; items may
  * instead carry hy/when inline (HY Pharmacology Heme & Onc). Run `node tools/hy-rapid-check.mjs`.
  */
+import { reproDiseases, reproPatho, reproPharm } from '../reproFun/index.js';
 import { endoDiseases, endoPatho, endoPharm } from '../endoFun/index.js';
 import { renalDiseases, renalPatho, renalPharm } from '../renalFun/index.js';
 import pulmDiseases from '../pulmonary/diseases.js';
@@ -125,7 +126,7 @@ export const HY_RAPID_BANKS = {
     biochem,
     soon('immuno', 'Immunology', '🛡️'),
     soon('heme', 'Heme & Onc', '🩸'),
-    soon('repro', 'Reproductive', '🌸'),
+    reproDiseases,
     micro,
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
     gastro,
@@ -145,6 +146,7 @@ export const HY_RAPID_BANKS = {
     pulmPatho,
     renalPatho,
     endoPatho,
+    reproPatho,
   ],
   pharm: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PHARM_HEME_1, ...PHARM_HEME_2], chapters: XH_CHAPTERS },
@@ -155,6 +157,7 @@ export const HY_RAPID_BANKS = {
     pulmPharm,
     renalPharm,
     endoPharm,
+    reproPharm,
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };
