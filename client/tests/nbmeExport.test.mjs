@@ -25,3 +25,12 @@ for (const form of [1, 2]) test('whole NBME ' + form + ' and individual blocks e
     }
   }
 });
+
+test('NBME 3 export skips incomplete questions and preserves the next number', () => {
+  const blocks = JSON.parse(readFileSync(new URL('../src/data/nbme/step1Form3.json', import.meta.url)));
+  const text = questionText({name: 'NBME 3'}, blocks);
+  assert.equal(text.match(/^NBME 3 · Block /gm).length, 198);
+  assert.ok(text.includes('Block 1 · Question 20'));
+  assert.ok(!text.includes('Block 1 · Question 19'));
+  assert.ok(!text.includes('Block 2 · Question 50'));
+});

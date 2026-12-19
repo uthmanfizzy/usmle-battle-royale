@@ -5,7 +5,7 @@ function visible(value) {
 
 export function questionText(form, blocks) {
   return blocks.flatMap(block => block.questions.map((q, i) => [
-    [form.name, block.name, 'Question ' + (i + 1)].join(' · '),
+    [form.name, block.name, 'Question ' + (q.sourceNumber ?? i + 1)].join(' · '),
     visible(q.stem),
     ...(q.labs || []).map(([label, value]) => [visible(label), visible(value)].filter(Boolean).join(' — ')),
     visible(q.stem2),

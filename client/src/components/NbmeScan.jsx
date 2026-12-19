@@ -9,7 +9,7 @@ function loadPage(page) {
         return response.json();
       })
       .then(images => {
-        if (!Array.isArray(images) || images.length !== 25) throw new Error('Incomplete image set');
+        if (!Array.isArray(images) || !images.length || images.length > 25) throw new Error('Incomplete image set');
         return images;
       })
       .catch(error => { pages.delete(page); throw error; }));
@@ -29,7 +29,7 @@ export default function NbmeScan({ q }) {
       () => { if (active) setImages(false); });
     return () => { active = false; };
   }, [page, retry]);
-  if (images === false) return <button type="button" className="nb-btn" onClick={() => {
+  if (images === false || (images && !images[(n - 1) % 25])) return <button type="button" className="nb-btn" onClick={() => {
     pages.delete(page); setImages(null); setRetry(i => i + 1);
   }}>Image unavailable · Retry</button>;
   if (!images) return <p role="status">Loading question…</p>;
@@ -52,5 +52,22 @@ export default function NbmeScan({ q }) {
       </button>
       <a className="nb-stem-toggle" download={'NBME-' + form + '-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
     </div>
+  );
+}
+
+
+export function SourceReview({ q }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="nb-q" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>{q.topic} · Review only</summary>
+      {open && <>
+        <NbmeScan q={q} />
+        <details>
+          <summary>Show answer slide notes</summary>
+          {q.explain.map((line, i) => <p key={i}>{line}</p>)}
+        </details>
+      </>}
+    </details>
   );
 }

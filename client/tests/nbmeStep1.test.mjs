@@ -29,3 +29,27 @@ for (const form of [1, 2]) test('NBME ' + form + ' has four complete blocks with
   }
   assert.equal(ids.size, 200);
 });
+
+test('NBME 3 retains source numbering and leaves incomplete items out of scoring', () => {
+  const blocks = json('../src/data/nbme/step1Form3.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [49, 49, 50, 50]);
+  const scored = blocks.flatMap(b => b.questions);
+  const review = blocks[0].reviewOnly;
+  assert.equal(review.id, 'b1-q19');
+  assert.equal(review.answer, null);
+  assert.ok(!scored.some(q => q.id === review.id || q.id === 'b2-q50'));
+  assert.equal(new Set(scored.map(q => q.id)).size, 198);
+  const images = Array.from({length: 8}, (_, i) => json('../public/nbme-step1/form3/' + i + '.json')).flat();
+  assert.equal(images.length, 199);
+  for (const q of [...scored, review]) {
+    const block = Number(q.id[1]);
+    const number = Number(q.id.slice(-2));
+    assert.equal(q.sourceNumber, number);
+    assert.equal(q.scan.form, 3);
+    assert.equal(q.scan.n, (block - 1) * 50 + number - (block > 2 ? 1 : 0));
+    const image = Buffer.from(images[q.scan.n - 1], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+    if (q !== review) assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
+  }
+});

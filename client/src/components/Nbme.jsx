@@ -1,5 +1,5 @@
 import NbmeQuestionExport from './NbmeQuestionExport';
-import NbmeScan from './NbmeScan';
+import NbmeScan, { SourceReview } from './NbmeScan';
 import StudyExport from './StudyExport';
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
@@ -343,7 +343,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
     <article className="nb-q" key={q.id} ref={artRef}>
       {floating && clue && pos && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} pos={pos} floating />}
       <div className="nb-q-meta">
-        <span className="nb-q-num">Question <b>{number}</b> <span>of {total}</span></span>
+        <span className="nb-q-num">Question <b>{q.sourceNumber ?? number}</b> <span>{q.sourceNumber ? '· ' + number + ' of ' + total + ' scored' : 'of ' + total}</span></span>
         {showClues && <span className="nb-topic">{q.form ? `${q.form} · ` : ''}{q.topic}</span>}
       </div>
 
@@ -788,7 +788,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
             else if (a != null) cls = ' is-done';
             return (
               <button key={x.id} type="button" className={`nb-cell${cls}${i === idx ? ' is-here' : ''}`} onClick={() => go(i)} tabIndex={navOpen ? 0 : -1}>
-                {i + 1}{flags[x.id] ? <i aria-label="marked">🚩</i> : null}
+                {x.sourceNumber ?? i + 1}{flags[x.id] ? <i aria-label="marked">🚩</i> : null}
               </button>
             );
           })}
@@ -950,7 +950,7 @@ function Results({ recall, form, block, mode, result, onReview, onRetake, onBack
         {rows.map(({ q, i, a, ok, flag }, n) => (
           <li key={q.id} style={{ '--i': n }}>
             <button type="button" onClick={() => onReview(i)} className={ok ? 'is-right' : a == null ? 'is-wrong is-skip' : 'is-wrong'}>
-              <span className="nb-rl-n">{i + 1}</span>
+              <span className="nb-rl-n">{q.sourceNumber ?? i + 1}</span>
               <span className="nb-rl-mark" aria-label={ok ? 'correct' : a == null ? 'unanswered' : 'incorrect'}>{ok ? '✓' : a == null ? '–' : '✗'}</span>
               <span className="nb-rl-topic">{q.topic}{flag ? ' 🚩' : ''}
                 {recall?.ratings[q.id] && <small> · {FA_RATING_FILTERS.find(item => item.key === ratingOf(q))?.label}</small>}</span>
@@ -1009,7 +1009,7 @@ function Review({ recall, form, block, result, start, onBack, prefs, update }) {
           {qs.map((x, i) => (
             <button key={x.id} type="button" onClick={() => go(i)} tabIndex={navOpen ? 0 : -1}
               className={`nb-cell${result.answers[x.id] === x.answer ? ' is-right' : ' is-wrong'}${i === idx ? ' is-here' : ''}`}>
-              {i + 1}{result.flags?.[x.id] ? <i aria-label="marked">🚩</i> : null}
+              {x.sourceNumber ?? i + 1}{result.flags?.[x.id] ? <i aria-label="marked">🚩</i> : null}
             </button>
           ))}
         </div>
@@ -1392,7 +1392,7 @@ export default function Nbme({ onExit }) {
                       <span className="nb-card-chip">Open</span>
                       <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
-                      <span className="nb-card-sub">{step1 ? '4 blocks · 200 questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
+                      <span className="nb-card-sub">{step1 ? '4 blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
                       <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
                     </button>
                   ) : (
@@ -1493,6 +1493,7 @@ export default function Nbme({ onExit }) {
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
+          {form.blocks.map(b => b.reviewOnly && <SourceReview key={b.id} q={b.reviewOnly} />)}
           <div className="nb-cards nb-cards--blocks">
             {form.blocks.map((b, i) => {
               if (!b.questions) {

@@ -147,21 +147,22 @@ function QuickFill({ block, apply }) {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState('');
   const qs = block.questions;
+  const numbers = qs.map((q, i) => q.sourceNumber ?? i + 1);
   const go = () => {
     const patch = {};
     if (mode === 'wrong') {
-      const nums = new Set((text.match(/\d+/g) || []).map(Number).filter(x => x >= 1 && x <= qs.length));
-      qs.forEach((q, i) => { patch[q.id] = { pick: null, ok: !nums.has(i + 1) }; });
+      const nums = new Set((text.match(/\d+/g) || []).map(Number).filter(x => numbers.includes(x)));
+      qs.forEach((q, i) => { patch[q.id] = { pick: null, ok: !nums.has(numbers[i]) }; });
       setMsg(`Marked ${nums.size} wrong and ${qs.length - nums.size} right.`);
     } else {
       const letters = [...text.toUpperCase()].filter(c => LETTERS.includes(c) || '-.?_'.includes(c));
       let n = 0;
       qs.forEach((q, i) => {
-        const L = letters[i];
+        const L = letters[letters.length === numbers.at(-1) ? numbers[i] - 1 : i];
         const k = L ? LETTERS.indexOf(L) : -1;
         if (k >= 0 && k < q.options.length) { patch[q.id] = { pick: k, ok: null }; n++; }
       });
-      setMsg(`Filled ${n} answer${n === 1 ? '' : 's'}${letters.length && letters.length !== qs.length ? ` (you gave ${letters.length} for ${qs.length} questions)` : ''}.`);
+      setMsg(`Filled ${n} answer${n === 1 ? '' : 's'}${letters.length && letters.length !== qs.length && letters.length !== numbers.at(-1) ? ` (you gave ${letters.length} for ${qs.length} questions)` : ''}.`);
     }
     apply(patch);
     sfx.complete();
@@ -175,9 +176,10 @@ function QuickFill({ block, apply }) {
       </div>
       <p className="nba-quick-help">
         {mode === 'wrong'
-          ? `Type the question numbers you missed in this block (1–${qs.length}), e.g. 3, 7, 12. Every other question is marked right.`
+          ? `Type the question numbers you missed in this block (1–${numbers.at(-1)}), e.g. 3, 7, 12. Every other question is marked right.`
           : `Type your letters in order, one per question, e.g. ACBDE… Use - for a skipped question.`}
       </p>
+      {block.reviewOnly && <p>Question {block.reviewOnly.sourceNumber} is unscored. Omit it or use a dash in a full answer list.</p>}
       <div className="nba-quick-row">
         <input type="text" value={text} onChange={(e) => { setText(e.target.value); setMsg(''); }}
           placeholder={mode === 'wrong' ? '3, 7, 12, 19' : 'ACBDEBA…'} aria-label="Quick fill text" />
@@ -349,7 +351,7 @@ function Report({ blocks, entries, onReview, onEdit }) {
             {shown.rows.map(({ q, i, b, e }) => (
               <li key={q.id}>
                 <div className="nba-fix-h">
-                  <span className="nba-fix-n">{b.name.replace('Block ', 'B')} · Q{i + 1}</span>
+                  <span className="nba-fix-n">{b.name.replace('Block ', 'B')} · Q{q.sourceNumber ?? i + 1}</span>
                   <span className="nba-fix-topic">{q.topic}</span>
                   <button type="button" className="nb-link" onClick={() => onReview(b.id, i)}>Review →</button>
                 </div>
@@ -449,7 +451,7 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
 
           <ol className="nba-rows">
             {block.questions.map((q, i) => (
-              <Row key={q.id} q={q} n={i + 1} e={stale(q, entries[q.id]) ? undefined : entries[q.id]} set={setRow(q)}
+              <Row key={q.id} q={q} n={q.sourceNumber ?? i + 1} e={stale(q, entries[q.id]) ? undefined : entries[q.id]} set={setRow(q)}
                 open={!!open[q.id]} onOpen={() => setOpen(o => ({ ...o, [q.id]: !o[q.id] }))} />
             ))}
           </ol>
