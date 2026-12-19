@@ -19,7 +19,7 @@ import { noteAnswered, questionLength, countsAsQuestion } from './liveQuestions'
  */
 const IDLE_MS = 120000;
 
-export function useStudySession({ mode, active, subject = null }) {
+export function useStudySession({ mode, active, subject = null, readTime = Date.now }) {
   const st = useRef({ seconds: 0, items: 0, correct: 0, lastTouch: Date.now() });
   const activeRef = useRef(active);
   activeRef.current = active;
@@ -27,16 +27,17 @@ export function useStudySession({ mode, active, subject = null }) {
   subjectRef.current = subject;
 
   useEffect(() => {
-    let last = Date.now();
+    // Form runs supply a clock that excludes time outside the block.
+    let last = readTime();
     const id = setInterval(() => {
-      const now = Date.now();
-      const gap = Math.min(now - last, 5000);
+      const now = readTime();
+      const gap = Math.max(0, Math.min(now - last, 5000));
       last = now;
       const s = st.current;
-      if (activeRef.current && !document.hidden && now - s.lastTouch < IDLE_MS) s.seconds += gap / 1000;
+      if (activeRef.current && !document.hidden && Date.now() - s.lastTouch < IDLE_MS) s.seconds += gap / 1000;
     }, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [readTime]);
 
   /** The student did something (answered, turned a page, resumed). */
   const touch = useCallback(() => { st.current.lastTouch = Date.now(); }, []);
