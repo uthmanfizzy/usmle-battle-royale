@@ -592,12 +592,26 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
           locked ones after them at the bottom. */}
       {other ? (
       <div className="ms-campaign-list">
+        <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/retraining'; }}>
+          <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">🔄</span></div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">RETRAINING</span>
+            <span className="ms-journey-sub">Mix your Knowledge Gaps, Careless Misses, Lucky Guesses and Somewhat Know questions by mode and length.</span>
+          </div>
+        </button>
         {/* OET, UKMLA / PLAB and Saudi MLE are exams of their own, picked on
             the exam bar; each is one campaign, locked until it opens. */}
         <LockedCard variant={other.variant} icon={other.icon} name={other.name} sub={other.sub} />
       </div>
       ) : (
       <div className="ms-campaign-list">
+        <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/retraining'; }}>
+          <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">🔄</span></div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">RETRAINING</span>
+            <span className="ms-journey-sub">Mix your Knowledge Gaps, Careless Misses, Lucky Guesses and Somewhat Know questions by mode and length.</span>
+          </div>
+        </button>
         {/* Divine Intervention — Step 2 CK qbank + colour-coded handbook from the DI podcast notes. */}
         {step2 && (
         <button className="ms-journey-card ms-journey-card--divine" onClick={() => { window.location.href = '/divine-intervention'; }}>

@@ -19,7 +19,7 @@ export { RATINGS };
 const WEIGHT = Object.fromEntries(RATINGS.map(r => [r.key, r.weight]));
 
 export const MODE_NAMES = {
-  cms_forms: 'CMS Forms', nbme_forms: 'NBME Forms', hy_flashcards: 'HY Flashcards', anki: 'Anki',
+  amboss_qbank: 'AMBOSS Qbank', cms_forms: 'CMS Forms', nbme_forms: 'NBME Forms', hy_flashcards: 'HY Flashcards', anki: 'Anki',
   saudi_mle: 'Saudi MLE', ore_lds: 'ORE / LDS', mehlman_rapid_fire: 'Mehlman Rapid Fire',
   mehlman_rapid_fire_step2: 'Mehlman Rapid Fire Step 2', oet: 'OET', clinical: 'Clinical',
   amboss_200_concepts: 'Amboss 200 Concepts', medrx: 'MedRx',
@@ -41,10 +41,14 @@ const plain = (s, n = Infinity) => {
 };
 
 /** mode:id -> { q, a, topic, system } for the banks that live in client code. */
-async function clientBanks(rows) {
+async function clientBanks(rows, play = false) {
   const out = new Map();
   const want = new Set(rows.map(r => r.mode));
-  const add = (mode, id, v) => out.set(`${mode}:${id}`, v);
+  const needed = new Set(rows.map(r => r.mode + ':' + r.id));
+  const add = (mode, id, v) => {
+    const key = mode + ':' + id;
+    if (needed.has(key)) out.set(key, v);
+  };
   const jobs = [];
 
   // Download only the banks with ratings.
@@ -60,6 +64,12 @@ async function clientBanks(rows) {
           add(bank.mode, c.id, {
             q: ask && !stem.endsWith(ask) && ask !== 'Best answer?' ? stem + ' ' + ask : stem,
             a: plain(answer),
+            ...(play && {
+              options: c.orig?.options || (c.wrong && !Array.isArray(c.wrong) && typeof c.wrong === 'object'
+                ? [answer, ...Object.keys(c.wrong)] : null),
+              cols: c.cols, explanation: c.x || c.orig?.explanation, why: c.wrong,
+              image: c.img || c.orig?.image, images: c.orig?.images,
+            }),
             topic: c.tag || null, system: subjectName[subj] || subj,
           });
         }
@@ -114,7 +124,7 @@ async function clientBanks(rows) {
       Promise.allSettled(PAPERS.filter(p => ids.has(p.id)).map(async p => {
         const step = STEPS.find(s => s.id === p.step)?.name || '';
         const questions = await p.load();
-        questions.forEach((q, i) => add('past_usmle', `${p.id}-${i}`, { q: plain(q.q), a: plain(q.o[q.a]), topic: null, system: `${q.s} (${step})` }));
+        questions.forEach((q, i) => add('past_usmle', `${p.id}-${i}`, { q: plain(q.q), a: plain(q.o[q.a]), ...(play && { options: q.o, explanation: q.why, image: q.img }), topic: null, system: `${q.s} (${step})` }));
       }))
     ).catch(() => {}));
   }
@@ -142,6 +152,16 @@ async function clientBanks(rows) {
               const id = mode === 'cms_forms' ? String(q.id) : form.id + '-' + q.id;
               if (!ids.has(id)) continue;
               const answer = q.options?.[q.answer];
+              if (play) {
+                const stem = [q.stem, q.stem2, q.ask].join(' ').replace(/\{\{(.*?)\|\|.*?\}\}/gs, '$1');
+                add(mode, id, {
+                  system: form.name, q: plain(stem) || (q.scan ? 'Review the original question' : ''),
+                  a: plain(answer?.t || answer), options: q.options.map(o => plain(o.t || o)),
+                  explanation: q.explain, labs: q.labs, image: q.image?.src, scan: q.scan,
+                  fixed: true,
+                });
+                continue;
+              }
               if (q.scan) {
                 const options = q.options.map((o, i) => LETTERS[i] + ') ' + o.t).join('  ');
                 add(mode, id, {
@@ -165,14 +185,14 @@ async function clientBanks(rows) {
   if (want.has('nbme_images')) {
     jobs.push(import('../data/nbme/hyImages').then(({ HY_IMAGES }) => {
       for (const item of HY_IMAGES) add('nbme_images', item.id, {
-        system: item.src, q: plain([item.stem, item.ask].join(' ')), a: plain(item.a),
+        system: item.src, ...(play && { image: item.img, explanation: item.x }), q: plain([item.stem, item.ask].join(' ')), a: plain(item.a),
       });
     }).catch(() => {}));
   }
   if (want.has('divine_intervention')) {
     jobs.push(import('../divine/folders').then(({ FOLDERS, questionsOf }) => {
       for (const folder of FOLDERS) for (const q of questionsOf(folder)) add('divine_intervention', q.id, {
-        q: plain(q.stem), a: plain(q.options[0]), topic: q.card.title, system: folder.name,
+        q: plain(q.stem), ...(play && { options: q.options }), a: plain(q.options[0]), topic: q.card.title, system: folder.name,
       });
     }).catch(() => {}));
   }
@@ -189,7 +209,7 @@ async function clientBanks(rows) {
       add(mode, item.id, {
         system: chapters.find(c => c.id === chapter)?.name || chapter,
         q: plain([item.file || item.stem || item.ctx, item.ask || item.says].join(' ')),
-        a: plain(item.opts?.[0]?.t),
+        a: plain(item.opts?.[0]?.t), ...(play && { options: item.opts?.map(o => o.t), explanation: item.opts?.[0]?.why }),
       });
     }
   };
@@ -204,13 +224,13 @@ async function clientBanks(rows) {
  * → { items: [{ mode, id, rating, at, q?, a?, topic?, system? }], problems }
  * Items are newest first; `q` is missing where the question text is not known.
  */
-export async function loadGaps(scope, step) {
+export async function loadGaps(scope, step, play = false) {
   const modes = scope?.split(',');
-  const res = await authFetch('/api/gaps/mine?scope=all' + (scope ? '&modes=' + encodeURIComponent(scope) : ''));
+  const res = await authFetch('/api/gaps/mine?scope=' + (play ? 'retraining' : 'all') + (scope ? '&modes=' + encodeURIComponent(scope) : ''));
   if (res.status === 404) throw new Error('not_deployed');
   if (!res.ok) throw new Error('failed');
   const j = await res.json();
-  if (scope && !j.modes) throw new Error('not_deployed');
+  if ((play && !j.retraining) || (scope && !j.modes)) throw new Error('not_deployed');
   const fa = (j.fa || []).filter(r => {
     if (modes && !modes.includes(r.mode)) return false;
     if (step && r.mode === 'nbme_forms') return r.id.startsWith('nbme-s1-') === (Number(step) === 1);
@@ -218,17 +238,17 @@ export async function loadGaps(scope, step) {
     if (step && r.mode === 'hy_words') return r.id.startsWith('hyw2_') === (step === 2);
     return true;
   });
-  const lookup = await clientBanks(fa.filter(r => !r.q));
+  const lookup = await clientBanks(fa.filter(r => !r.q), play);
   const items = [
     ...(scope ? [] : sprintRatings()),
     ...fa.map(r => (r.q ? r : { ...r, ...(lookup.get(`${r.mode}:${r.id}`) || {}) })),
-    ...(j.medworld || []).filter(r => !modes || modes.includes(r.mode)).map(r => ({ mode: 'medworld', ...r })),
+    ...(j.medworld || []).filter(r => !modes || modes.includes(r.mode)).map(r => ({ mode: 'medworld', ...r, ...(play && { store: 'medworld' }) })),
   ].sort((x, y) => String(y.at || '').localeCompare(String(x.at || '')));
-  return { items, problems: j.problems || [] };
+  return { items, problems: j.problems || [], ...(play && { unavailable: j.unavailable || 0 }) };
 }
 
 // Parse deck markup in an inert template. Only plain text goes in the message.
-function cardText(html) {
+export function cardText(html) {
   const template = document.createElement('template');
   template.innerHTML = html || '';
   template.content.querySelectorAll('script,style').forEach(el => el.remove());

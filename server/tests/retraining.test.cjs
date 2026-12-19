@@ -1,0 +1,45 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {collectGaps} = require('../gaps')._test;
+
+test('Retraining only includes weak, owned ratings and preserves question media and answer keys', async () => {
+  const data = {
+    fa_question_ratings:[
+      ...Array.from({length:1001}, (_,i)=>({user_id:'student',mode:'past_usmle',question_id:'s1-x01-'+i,rating:'knowledge_gap'})),
+      {user_id:'other',mode:'past_usmle',question_id:'private',rating:'careless_miss'},
+      {user_id:'student',mode:'past_usmle',question_id:'known',rating:'fully_understood'},
+      {user_id:'student',mode:'past_usmle',question_id:'known2',rating:'long_term_memory'},
+    ],
+    medworld_question_ratings:[{user_id:'student',question_id:'M',rating:'careless_miss',questions:{
+      question:'Test',choices:['A. One','B. Two'],correct:'B',image_url:'/test.png',game_modes:['medworld']}}],
+    journey_question_ratings:[{user_id:'student',question_id:'J',source:'boss',rating:'somewhat_know'}],
+    boss_questions:[{id:'J',question:'Question',options:['a','b'],correct:'A'}],
+    hy_flashcard_ratings:[{user_id:'student',card_id:'C',rating:'lucky_guess'}],
+    hy_flashcards:[{id:'C',front:'front',back:'back'}],
+    amboss_qbank_answers:[{user_id:'student',question_id:'AQB-1',rating:'knowledge_gap'}],
+    amboss_qbank:[{id:'AQB-1',stem:'Case',choices:[{letter:'A',text:'One'},{letter:'B',text:'Two'}],correct:'A'}],
+  };
+  const db = { from(table) {
+    let rows=data[table] || [];
+    return {
+      select(){return this;}, order(){return this;},
+      eq(key,v){rows=rows.filter(r=>r[key]===v);return this;},
+      in(key,vs){rows=rows.filter(r=>vs.includes(r[key]));return this;},
+      range(a,b){return {data:rows.slice(a,b+1)};},
+      then(resolve){resolve({data:rows});},
+    };
+  }};
+  const result=await collectGaps(db,'student',false,null,true);
+  assert.deepEqual(result.problems,[]);
+  assert.equal(result.fa.length,1004);
+  assert.equal(result.fa.find(r=>r.mode==='journey_boss').a,'a');
+  assert.equal(result.fa.find(r=>r.mode==='amboss_qbank').a,'One');
+  assert.equal(result.fa.find(r=>r.mode==='hy_flashcards').q,'front');
+  assert.equal(result.medworld[0].a,'Two');
+  assert.deepEqual(result.medworld[0].images,['/test.png']);
+  assert.deepEqual(result.medworld[0].options,['One','Two']);
+  const external=await collectGaps(db,'student');
+  assert.equal(external.fa.length,1001);
+  assert.equal(external.medworld[0].options,undefined);
+  assert.equal(external.medworld[0].images,undefined);
+});
