@@ -307,14 +307,15 @@ export const NBME_FORMS = [
   ...[6, 7, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));
 
-const step1Loaders = [
-  () => import('./step1.json'),
-  () => import('./step1Form2.json'),
-  () => import('./step1Form3.json'),
-];
+const step1Loaders = {
+  1: () => import('./step1.json'),
+  2: () => import('./step1Form2.json'),
+  3: () => import('./step1Form3.json'),
+  5: () => import('./step1Form5.json'),
+};
 
-export const STEP1_NBME_FORMS = step1Loaders.map((load, index) => {
-  const number = index + 1;
+export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
+  const number = Number(id);
   return {
     id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 ? 198 : 200,
     blurb: number === 3
