@@ -1253,3 +1253,34 @@
 }
 .nb-qexport textarea { width: 100%; box-sizing: border-box; resize: vertical; text-align: left; }
 .nb-qexport-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+.nb .study-export > button {
+  background: #d4f7eb;
+  color: #093f37;
+  border: 1px solid #51af98;
+  font: 700 15px/1.4 system-ui;
+}
+.nb .study-export > button:is(:hover, :focus-visible) { background: #aff0da; }
+.nb-export-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  width: min(100%, 560px);
+  gap: 10px;
+}
+.nb .nb-export-choices button {
+  display: grid;
+  text-align: left;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fffc;
+  border: 1px solid #75b9a9;
+  color: #123c36;
+  cursor: pointer;
+  font: 500 16px/1.4 system-ui;
+}
+.nb .nb-export-choices small { color: #315b55; font-size: 13px; }
+.nb .nb-export-choices button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: #d4f7eb;
+  box-shadow: inset 0 0 0 2px #147763;
+}

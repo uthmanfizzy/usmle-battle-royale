@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-test('NBME 1 has four complete blocks with unique rating keys and corresponding WebP scans', () => {
-  const blocks = json('../src/data/nbme/step1.json');
+for (const form of [1, 2]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
+  const blocks = json(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form2.json');
   assert.equal(blocks.length, 4);
   const images = Array.from({ length: 8 }, (_, page) => {
-    const chunk = json('../public/nbme-step1/form1/' + page + '.json');
+    const chunk = json('../public/nbme-step1/form' + form + '/' + page + '.json');
     assert.equal(chunk.length, 25);
     return chunk;
   }).flat();
@@ -21,6 +21,7 @@ test('NBME 1 has four complete blocks with unique rating keys and corresponding 
       ids.add(q.id);
       assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
       assert.equal(q.scan.n, n + 1);
+      assert.equal(q.scan.form ?? 1, form);
       const image = Buffer.from(images[n], 'base64');
       assert.equal(image.toString('ascii', 8, 12), 'WEBP');
       assert.equal(image.readUInt32LE(4) + 8, image.length);

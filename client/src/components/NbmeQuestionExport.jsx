@@ -1,3 +1,4 @@
+import { StudyExportDialog } from './StudyExport';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { questionText } from '../data/nbme/exportQuestions.mjs';
 
@@ -72,16 +73,28 @@ function Selection({ form, block }) {
   </>;
 }
 
-export default function NbmeQuestionExport({ forms, form, block }) {
+export default function NbmeQuestionExport({ forms, form, block, step, modes }) {
+  const [choice, setChoice] = useState(null);
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(null);
   const available = forms?.filter(f => f.load);
   const current = form || selected || available[0];
   return <div className="study-export nb-qexport">
-    <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)}>
-      {open ? 'Close question export' : 'Export questions to ChatGPT or Claude'}
+    <button type="button" aria-expanded={open} onClick={() => { setChoice(null); setOpen(v => !v); }}>
+      {open ? 'Close question export' : 'Export to ChatGPT or Claude ▾'}
     </button>
-    {open && <>
+    {open && <div className="nb-export-choices" role="group" aria-label="Choose questions to export">
+      <button type="button" aria-pressed={choice === 'questions'} onClick={() => setChoice('questions')}>
+        <strong>Questions only</strong>
+        <small>Full form or one block, with choices</small>
+      </button>
+      <button type="button" aria-haspopup="dialog" onClick={() => setChoice('ratings')}>
+        <strong>Rated questions</strong>
+        <small>Choose ratings and topics for review</small>
+      </button>
+    </div>}
+    {choice === 'ratings' && <StudyExportDialog scope={modes} step={step} onExit={() => setChoice(null)} />}
+    {choice === 'questions' && <>
       {available?.length > 1 && <label>NBME form
         <select value={current.id} onChange={e => setSelected(available.find(f => f.id === e.target.value))}>
           {available.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}

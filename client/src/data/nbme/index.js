@@ -307,8 +307,8 @@ export const NBME_FORMS = [
   ...[6, 7, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));
 
-export const STEP1_NBME_FORMS = [{
-  id: 'nbme-s1-1', name: 'NBME 1', count: 200,
+export const STEP1_NBME_FORMS = [1, 2].map(number => ({
+  id: 'nbme-s1-' + number, name: 'NBME ' + number, count: 200,
   blurb: 'Four blocks of 50 questions with original figures. Rate your answers in Learn or review them after a timed exam. ChatGPT export uses transcribed text. Attach saved images for diagrams and tables.',
-  load: () => import('./step1.json').then(m => m.default),
-}];
+  load: () => (number === 1 ? import('./step1.json') : import('./step1Form2.json')).then(m => m.default),
+}));

@@ -1369,8 +1369,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
-            <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS : NBME_FORMS} />
-            <StudyExport label="Export rated questions" step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
+            <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
             {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
           {!step1 && <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
@@ -1484,8 +1483,8 @@ export default function Nbme({ onExit }) {
             <h1><span className="nb-grad">{form.name}</span></h1>
             <p>{form.blurb}</p>
           </header>
-          {!isCms && <NbmeQuestionExport form={form} />}
-          <StudyExport label="Export rated questions" step={step1 ? 1 : 2} modes={isCms ? 'cms_forms' : 'nbme_forms'} />
+          {isCms ? <StudyExport modes="cms_forms" step={2} /> :
+            <NbmeQuestionExport form={form} step={step1 ? 1 : 2} modes="nbme_forms" />}
           <button type="button" className="nb-analyze-cta" onClick={() => nav('analyze')}>
             <span className="nb-analyze-icon" aria-hidden="true">🔬</span>
             <span className="nb-analyze-t">
@@ -1572,8 +1571,8 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{form.name} · {block.name} · {block.questions.length} questions</span>
             <h1>How do you want to <span className="nb-grad">take it?</span></h1>
           </header>
-          {!isCms && <NbmeQuestionExport form={form} block={block} />}
-          <StudyExport label="Export rated questions" step={step1 ? 1 : 2} modes={isCms ? 'cms_forms' : 'nbme_forms'} />
+          {isCms ? <StudyExport modes="cms_forms" step={2} /> :
+            <NbmeQuestionExport form={form} block={block} step={step1 ? 1 : 2} modes="nbme_forms" />}
           <div className="nb-modes">
             {['learn', 'exam'].map((m, i) => {
               const s = load(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);

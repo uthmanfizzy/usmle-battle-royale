@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const pages = new Map();
 function loadPage(page) {
   if (!pages.has(page)) {
-    pages.set(page, fetch('/nbme-step1/form1/' + page + '.json')
+    pages.set(page, fetch(page)
       .then(response => {
         if (!response.ok) throw new Error('Missing question images');
         return response.json();
@@ -18,8 +18,8 @@ function loadPage(page) {
 }
 
 export default function NbmeScan({ q }) {
-  const { n, width, height, maskY } = q.scan;
-  const page = Math.floor((n - 1) / 25);
+  const { n, form = 1, width, height, maskY } = q.scan;
+  const page = `/nbme-step1/form${form}/${Math.floor((n - 1) / 25)}.json`;
   const [images, setImages] = useState(null);
   const [retry, setRetry] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -50,7 +50,7 @@ export default function NbmeScan({ q }) {
       <button className="nb-stem-toggle" type="button" aria-pressed={zoom} onClick={() => setZoom(v => !v)}>
         {zoom ? 'Fit to screen' : 'Enlarge question'}
       </button>
-      <a className="nb-stem-toggle" download={'NBME-1-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
+      <a className="nb-stem-toggle" download={'NBME-' + form + '-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
     </div>
   );
 }
