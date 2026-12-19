@@ -1244,3 +1244,12 @@
 .nb-mix-note { margin: 10px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .nb-mix-error { color: var(--wrong, #e5484d); font-weight: 600; }
 .nb-mix-go { justify-content: center; margin-bottom: 30px; }
+
+.nb .nb-qexport { max-width: 670px; gap: 10px; }
+.nb-qexport label { display: flex; align-items: center; gap: 10px; font: 600 14px system-ui; }
+.nb-qexport select, .nb-qexport textarea {
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line-2);
+  border-radius: 10px; padding: 10px; font: 14px/1.5 system-ui;
+}
+.nb-qexport textarea { width: 100%; box-sizing: border-box; resize: vertical; text-align: left; }
+.nb-qexport-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

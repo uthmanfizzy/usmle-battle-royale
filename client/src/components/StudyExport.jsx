@@ -21,12 +21,12 @@ export function StudyExportDialog({ onExit, ...source }) {
   );
 }
 
-export default function StudyExport({ modes, items, deck, step }) {
+export default function StudyExport({ modes, items, deck, step, label = 'Export to ChatGPT or Claude ↗' }) {
   const [source, setSource] = useState(null);
   return (
     <div className="study-export">
       <button type="button" aria-haspopup="dialog" onClick={() => setSource({ scope: modes, localItems: items, deck, step })}>
-        Export to ChatGPT or Claude ↗
+        {label}
       </button>
       <small>Choose rated questions and ask your AI tutor to explain a confusing answer or quiz you on your gaps.</small>
       {source && <StudyExportDialog {...source} onExit={() => setSource(null)} />}

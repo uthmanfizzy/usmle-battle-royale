@@ -1,0 +1,27 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { questionText } from '../src/data/nbme/exportQuestions.mjs';
+
+test('NBME text contains only pre-submit content, including labs and choices', () => {
+  const q = {
+    stem: 'A {{patient||hidden clue}} has symptoms.', labs: [['Lab', '42']],
+    stem2: 'History', image: { alt: 'hidden diagnosis' }, ask: 'Which?',
+    options: [{ t: 'First', why: 'hidden rationale' }, { t: 'Second' }],
+    answer: 1, explain: ['hidden answer'], topic: 'hidden diagnosis',
+  };
+  assert.equal(questionText({name:'Form'}, [{name:'Block 2', questions:[q]}]),
+    'Form · Block 2 · Question 1\nA patient has symptoms.\nLab — 42\nHistory\n[See original figure]\nWhich?\nA) First\nB) Second');
+});
+
+test('whole NBME 1 and individual blocks export without ratings', () => {
+  const blocks = JSON.parse(readFileSync(new URL('../src/data/nbme/step1.json', import.meta.url)));
+  for (const subset of [blocks, ...blocks.map(b => [b])]) {
+    const text = questionText({name:'NBME 1'}, subset);
+    assert.equal(text.match(/^NBME 1 · Block /gm).length, subset.length * 50);
+    for (const b of subset) for (const q of b.questions) {
+      assert.ok(text.includes(q.stem));
+      assert.ok(q.options.every(o => text.includes(o.t)));
+    }
+  }
+});
