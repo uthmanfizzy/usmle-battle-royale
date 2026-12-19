@@ -1,3 +1,4 @@
+import { endoPharm as endo } from '../endoFun/index.js';
 import { renalPharm as renal } from '../renalFun/index.js';
 import pulm from '../pulmonary/pharm.js';
 import { RP_CASES, RP_BY_ID, RP_CHAPTERS } from '../pharm/psych';
@@ -17,8 +18,10 @@ export default {
     { id: 'micro', name: 'Microbiology', icon: '🦠', open: true },
     { id: 'pulm', name: 'Pulmonology', icon: '🫁', open: true },
     { id: 'renal', name: 'Renal', icon: '🫘', open: true },
+    { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
   ],
   data: {
+    endo: { cases: endo.cases, chapters: endo.chapters },
     renal: { cases: renal.cases, chapters: renal.chapters },
     pulm: { cases: pulm.cases, chapters: pulm.chapters },
     psych: { cases: RP_CASES, chapters: RP_CHAPTERS },
@@ -26,8 +29,8 @@ export default {
     biochem: { cases: RB_CASES, chapters: RB_CHAPTERS },
     micro: { cases: RM_CASES, chapters: RM_CHAPTERS },
   },
-  byId: { ...renal.byId, ...pulm.byId, ...RP_BY_ID, ...RC_BY_ID, ...RB_BY_ID, ...RM_BY_ID },
-  chapters: [...renal.chapters, ...pulm.chapters, ...RP_CHAPTERS, ...RC_CHAPTERS, ...RB_CHAPTERS, ...RM_CHAPTERS],
+  byId: { ...endo.byId, ...renal.byId, ...pulm.byId, ...RP_BY_ID, ...RC_BY_ID, ...RB_BY_ID, ...RM_BY_ID },
+  chapters: [...endo.chapters, ...renal.chapters, ...pulm.chapters, ...RP_CHAPTERS, ...RC_CHAPTERS, ...RB_CHAPTERS, ...RM_CHAPTERS],
   kicker: 'HY Pharmacology · Qbank', h1: ['Name the ', 'drug', '.'],
   blurb: 'Uses, mechanisms, side effects, interactions and antidotes, against the clock. Tap the drug, then tap the clues to see why.',
   ask: 'Which drug?',

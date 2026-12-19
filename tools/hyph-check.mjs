@@ -16,7 +16,9 @@ async function folder(dir, files, prefix) {
 const problems = [];
 const { default: pulm } = await import('../client/src/hyd/pulmonary/pharm.js');
 const { renalPharm } = await import('../client/src/hyd/renalFun/index.js');
+const { endoPharm } = await import('../client/src/hyd/endoFun/index.js');
 const subjects = [
+  { prefix: 'ren_', cases: endoPharm.cases, chapters: endoPharm.chapters.map(ch => ch.id) },
   { prefix: 'rrn_', cases: renalPharm.cases, chapters: renalPharm.chapters.map(ch => ch.id) },
   { prefix: 'rlu_', cases: pulm.cases, chapters: pulm.chapters.map(ch => ch.id) },
   await folder('psych', ['rpAntipsychotic.js', 'rpMood.js', 'rpAddiction.js'], 'rp_'),
