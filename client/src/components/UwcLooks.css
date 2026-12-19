@@ -166,6 +166,15 @@
 .uwc-exp-nots em { font-style: normal; color: var(--hq-bad); font-weight: 700; }
 .uwc-exp-nots li.is-pick { padding: 8px 10px; margin: -8px -10px; border-radius: 10px; background: rgba(200, 50, 63, 0.07); }
 .uwc-exp-l { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--hq-track); color: var(--hq-dim); font-size: 0.78rem; font-weight: 800; margin-top: 1px; }
+.uwc-exp-sec--gave { border-left: 3px solid var(--hq-gold); }
+.uwc-exp-sec--gave h4 span { color: var(--hq-gold); }
+.uwc-exp-sec .uwc-gave-lead { margin: 0 0 10px; }
+.uwc-gave-lead b { color: var(--hq-text); }
+.uwc-gave { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: gave; }
+.uwc-gave li { counter-increment: gave; position: relative; display: grid; gap: 3px; padding-left: 32px; }
+.uwc-gave li::before { content: counter(gave); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(200, 150, 40, 0.15); color: var(--hq-gold); font-size: 0.75rem; font-weight: 800; }
+.uwc-gave-clue { color: var(--hq-text); font-weight: 700; }
+.uwc-gave-why em { font-style: normal; font-weight: 700; color: var(--hq-gold); }
 .uwc-exp-sec--hy { background: rgba(200, 150, 40, 0.07); border-color: rgba(200, 150, 40, 0.3); }
 .uwc-exp-sec--hy h4 span { color: var(--hq-gold); }
 .uwc-exp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
