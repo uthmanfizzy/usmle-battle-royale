@@ -1175,8 +1175,10 @@ function Stem({ text, notes, live, open, setOpen, stemRef, marking = false, plai
  * MW Concise explanation: the answer explained (one sentence per line), why
  * each other choice is out, and "Lock it in": the high-yield points as recall
  * cards. A point written "Key: detail" shows the key and hides the detail
- * until tapped, so the student tries to recall it first. The stem's own clues
- * are explained by tapping them in the question, not repeated here.
+ * until tapped, so the student tries to recall it first. "What gave it away"
+ * (MW Concise) lists the stem's highlighted clues in order, each with why it
+ * happens and so why it points to the answer; they can also be tapped in the
+ * question itself.
  */
 const sentences = (t) => String(t || '').split(/(?<=[a-z0-9)%\]][.!?])\s+(?=[A-Z0-9"(])/).map(v => v.trim()).filter(Boolean);
 // A sentence that is really a list ("One deletion is silent; two give …;
@@ -1271,7 +1273,16 @@ function mwCard({ key, prompt, answer, more }) {
   return { key: q, body: more ? `${answer}. ${more}.` : answer };
 }
 
-function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
+/** The stem's highlighted clues that have a reason, in stem order, once each. */
+function cluesOf(stem, notes) {
+  if (!stem || !notes) return [];
+  const seen = new Set();
+  return String(stem).split(/\*\*(.+?)\*\*/g)
+    .filter((p, i) => i % 2 === 1 && notes[p] && !seen.has(p) && seen.add(p))
+    .map(p => ({ clue: p, why: notes[p] }));
+}
+
+function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null, title = null, gave = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
@@ -1293,6 +1304,22 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
           <ul className="uwc-exp-lines">
             <ExpLines text={x} />
           </ul>
+        </section>
+      )}
+      {gave && gave.clues.length > 0 && (
+        <section className="uwc-exp-sec uwc-exp-sec--gave">
+          <h4><span aria-hidden="true">🔍</span> What gave it away</h4>
+          {gave.name && <p className="uwc-gave-lead">The clues in the stem that point to <b>{gave.name}</b>, and why each one fits:</p>}
+          <ol className="uwc-gave">
+            {gave.clues.map(g => (
+              <li key={g.clue}>
+                <b className="uwc-gave-clue">{g.clue}</b>
+                <span className="uwc-gave-why">
+                  <em>Why:</em> {sentences(g.why).join(' ')}
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
       {vs && (
@@ -2011,6 +2038,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
                 vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(bank.byId[vsId]) || vsId, text: vsText } : null}
+                gave={bank.mode === 'uw_concise' ? { name: c.tag || shortName(c) || null, clues: cluesOf(q?.s, q?.w) } : null}
                 rows={[] /* why-nots open by tapping a choice, not listed here */}
                 title={bank.hyf && !bank.plainRecall ? (c.orig ? correct : cols ? null : (shortName(c) || c.a || null)) : null}
                 pick={pick}
