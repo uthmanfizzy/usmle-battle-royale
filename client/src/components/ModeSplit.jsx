@@ -784,7 +784,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">📋</span></div>
             <div className="ms-journey-body">
               <span className="ms-journey-name">NBMEs</span>
-              <span className="ms-journey-sub">NBME 1–3, 5–7, 11, 20 and 21 · 1,797 scored questions with original images. Study at your pace or take a timed block.</span>
+              <span className="ms-journey-sub">NBME 1–3, 5–7, 11 and 20–22 · 1,997 scored questions with original images. Study at your pace or take a timed block.</span>
             </div>
           </button>
         )}
