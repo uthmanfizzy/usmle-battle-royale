@@ -14,7 +14,9 @@ async function folder(dir, files, prefix) {
   return { prefix, cases: parts.flatMap(m => m.default), chapters };
 }
 const problems = [];
+const { default: pulm } = await import('../client/src/hyd/pulmonary/pharm.js');
 const subjects = [
+  { prefix: 'rlu_', cases: pulm.cases, chapters: pulm.chapters.map(ch => ch.id) },
   await folder('psych', ['rpAntipsychotic.js', 'rpMood.js', 'rpAddiction.js'], 'rp_'),
   await folder('cardio', ['rcPressure.js', 'rcPumpLipid.js', 'rcRhythm.js'], 'rc_'),
   await folder('biochem', ['rbNucleotide.js', 'rbMachinery.js', 'rbMetabolic.js'], 'rb_'),

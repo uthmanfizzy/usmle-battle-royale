@@ -11,6 +11,9 @@
  * when: { distractor: the scenario where it WOULD be right } }; items may
  * instead carry hy/when inline (HY Pharmacology Heme & Onc). Run `node tools/hy-rapid-check.mjs`.
  */
+import pulmDiseases from '../pulmonary/diseases.js';
+import pulmPatho from '../pulmonary/patho.js';
+import pulmPharm from '../pulmonary/pharm.js';
 import PATHO_HEME_1 from './patho/heme1.js';
 import PATHO_HEME_2 from './patho/heme2.js';
 import PATHO_HEME_3 from './patho/heme3.js';
@@ -125,6 +128,7 @@ export const HY_RAPID_BANKS = {
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
     gastro,
     cardio,
+    pulmDiseases,
   ],
   patho: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
@@ -134,6 +138,7 @@ export const HY_RAPID_BANKS = {
     soon('general', 'General Pathology', '🔬'),
     { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PATHO_BIOCHEM, chapters: BP_CHAPTERS },
     { id: 'micro', name: 'Microbiology', icon: '🦠', items: PATHO_MICRO, chapters: PM_CHAPTERS },
+    pulmPatho,
     soon('endo', 'Endocrinology', '🦋'),
   ],
   pharm: [
@@ -142,6 +147,7 @@ export const HY_RAPID_BANKS = {
     { id: 'cardio', name: 'Cardiology', icon: '🫀', items: PHARM_CARDIO, chapters: RC_CHAPTERS },
     { id: 'biochem', name: 'Biochemistry', icon: '🧪', items: PHARM_BIOCHEM, chapters: RB_CHAPTERS },
     { id: 'micro', name: 'Microbiology', icon: '🦠', items: PHARM_MICRO, chapters: RM_CHAPTERS },
+    pulmPharm,
     soon('psych', 'Psychiatry', '🧠'),
   ],
 };

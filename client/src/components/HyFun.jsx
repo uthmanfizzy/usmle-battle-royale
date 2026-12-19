@@ -40,15 +40,15 @@ const TILES = [
   },
   {
     id: 'patho', href: '/hy-pathology', rapid: '/hy-pathology-rapid', icon: '🔬', name: 'HY Pathology', tone: 'patho',
-    sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry, Renal, Cardiology and Microbiology.',
+    sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry, Renal, Cardiology, Microbiology and Pulmonology.',
   },
   {
     id: 'pharm', href: '/hy-pharmacology', rapid: '/hy-pharmacology-rapid', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
-    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry and Microbiology are open.',
+    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry, Microbiology and Pulmonology are open.',
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',
-    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121), Neurology (161), MSK & Skin (147), Cardiology (124) and Biochemistry (111) are open.',
+    sub: 'See the word, think the disease: buzzwords from question stems, one reflex at a time. Heme & Onc (110), Microbiology (135), Gastroenterology (121), Neurology (161), MSK & Skin (147), Cardiology (124), Biochemistry (111) and Pulmonology (44) are open.',
   },
   {
     id: 'bigotry', href: '/hy-bigotry', icon: '🌍', name: 'HY Bigotry', tone: 'bigotry',
