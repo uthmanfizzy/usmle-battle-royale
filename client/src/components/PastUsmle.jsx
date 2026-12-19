@@ -67,6 +67,49 @@ function makeItem(paper, i) {
   return { key: qid(paper, i), q, order: shuffle(q.o.map((_, k) => k)) };
 }
 
+// Loading a comparison should never start a run or change either rating.
+function WorkedExample({ sourceKey, question }) {
+  const [link, setLink] = useState(null);
+  const [example, setExample] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    import('../hyd/pastStep1/examples.json').then(({ default: links }) => {
+      if (active) setLink(links[sourceKey]);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [sourceKey]);
+  if (!link) return null;
+  const [key, choice] = link;
+  const split = key.lastIndexOf('-');
+  const paper = PAPERS.find(p => p.id === key.slice(0, split));
+  if (!paper) return null;
+  async function open(event) {
+    if (!event.currentTarget.open || example) return;
+    setFailed(false);
+    try {
+      const rows = await paper.load();
+      const row = rows[Number(key.slice(split + 1))];
+      if (!row) throw Error('Missing example');
+      setExample(row);
+    } catch {
+      setFailed(true);
+    }
+  }
+  return (
+    <details className="ps1-why" onToggle={open}>
+      <summary style={{ cursor: 'pointer' }}>
+        {choice === question.a ? 'Worked example' : 'When another choice fits'} · {question.o[choice]}
+      </summary>
+      {example ? <>
+        <p>{example.q}</p>
+        <p><b>{example.o[example.a]}</b> · {example.why}</p>
+        <small>{paper.title} · Recall #{example.n}</small>
+      </> : failed ? 'Unable to load this case. Reopen to retry.' : 'Loading case…'}
+    </details>
+  );
+}
+
 export default function PastUsmle({ onExit }) {
   const [results, setResults] = useState(load);
   const startStep = Number(new URLSearchParams(window.location.search).get('step')) || null;
@@ -233,6 +276,9 @@ export default function PastUsmle({ onExit }) {
                 ))}
               </p>
             ) : <p className="ps1-why"><b>Why:</b> {q.why}</p>}
+            {q.why.trim().split(/\s+/).length <= 5 && (
+              <WorkedExample key={item.key} question={q} sourceKey={item.key} />
+            )}
             {paper.pdf && <a style={{ color: 'inherit' }} href={`${paper.pdf}#page=${q.n}`} target="_blank" rel="noopener noreferrer">View original notes · page {q.n} ↗</a>}
             {q.note && <p className="ps1-note"><b>From the recall:</b> {q.note}</p>}
             {q.comments?.length > 0 && (

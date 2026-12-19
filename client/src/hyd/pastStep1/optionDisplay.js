@@ -1,8 +1,65 @@
 import reviewLabels from './optionLabels.json' with { type: 'json' };
+const concise = {
+  'Pus (abscesses)': 'Pus',
+  'PCP (ketamine)': 'Phencyclidine',
+  'Th1 cells (IFN-γ), macrophage IL-12 and TNF-α': 'Th1–macrophage signaling',
+  'Small round blue cells, t(11;22)': 'Small round blue cells',
+  'Direct (acquired)': 'Direct',
+  'Restrictive disease (including poor muscle effort)': 'Restrictive pattern',
+  'Attachment (separation anxiety, 7–9 months)': 'Attachment',
+  'Gene rearrangement (V(D)J)': 'Gene rearrangement',
+  'Diabetes (also alcoholism) – Dupuytren contracture': 'Diabetes mellitus',
+  'Cyclosporine (also tacrolimus)': 'Cyclosporine',
+  'V(D)J recombination and junctional diversity': 'Gene segment joining and junctional diversity',
+  'V(D)J recombination': 'Antigen receptor gene rearrangement',
+  'Mucor (Rhizopus)': 'Mucorales',
+  'Iron (hemosiderin)': 'Iron',
+  'Chromosomal translocation t(11;22)': 'EWSR1–FLI1 translocation',
+  'Granuloma macrophages make 1,25-(OH)2 vitamin D': 'Macrophage calcitriol production',
+  'Oxygen (toxicity at high pressure)': 'Oxygen',
+  'J receptor (and hypoxemia) stimulation': 'J receptor stimulation',
+  'Epinephrine (α1 and α2)': 'Epinephrine',
+  'Vasoconstriction (Gq, IP3) before; vasodilation (β2, Gs, cAMP) after': 'Constriction then dilation',
+  'Cilia (to the respiratory bronchioles)': 'Cilia',
+  'Tertiary (neuro)syphilis': 'Neurosyphilis',
+};
+
 
 // Equivalent forms for balancing a group of choices. Only whole labels
 // match, so "MS" inside another term or a drug regimen can't be changed.
 const forms = [
+  ['Neutrophils', 'Neutrophilic granulocytes'], ['Eosinophils', 'Eosinophilic granulocytes'],
+  ['Basophils', 'Basophilic granulocytes'], ['Red blood cells', 'Erythrocytes'],
+  ['Platelets', 'Thrombocytes'], ['NK cells', 'Natural killer cells'],
+  ['Case-control', 'Case-control study'], ['Cohort', 'Cohort study'],
+  ['Cross-sectional', 'Cross-sectional study'], ['RCT', 'Randomized controlled trial'],
+  ['Down syndrome', 'Trisomy 21'], ['Edwards syndrome', 'Trisomy 18'],
+  ['Asthma', 'Bronchial asthma'], ['Aortic stenosis', 'Aortic valve stenosis'],
+  ['Mitral stenosis', 'Mitral valve stenosis'], ['Aortic regurgitation', 'Aortic valve regurgitation'],
+  ['Mitral regurgitation', 'Mitral valve regurgitation'],
+  ['Stroke', 'Cerebrovascular accident'],
+  ['Hemolysis', 'Red cell destruction'],
+  ['Hyperkalemia', 'Elevated blood potassium'], ['Hypokalemia', 'Low blood potassium'],
+  ['Hypercalcemia', 'Elevated blood calcium'], ['Hypocalcemia', 'Low blood calcium'],
+  ['Hypernatremia', 'Elevated blood sodium'], ['Hyponatremia', 'Low blood sodium'],
+  ['Hypoglycemia', 'Low blood glucose'], ['Hyperglycemia', 'Elevated blood glucose'],
+  ['Hyperlipidemia', 'Elevated blood lipids'], ['Hypotension', 'Low blood pressure'],
+  ['Hypertension', 'High blood pressure'], ['Bradycardia', 'Slow heart rate'],
+  ['Tachycardia', 'Rapid heart rate'], ['Thrombocytopenia', 'Low platelet count'],
+  ['Acid maltase', 'Acid α-glucosidase'], ['Glycogen debranching enzyme', 'Debranching enzyme'],
+  ['Vitamin C', 'Ascorbic acid'], ['Niacin', 'Vitamin B3'], ['Folate', 'Vitamin B9'],
+  ['Biotin', 'Vitamin B7'], ['Riboflavin', 'Vitamin B2'],
+  ['Cobalamin', 'B12', 'Vitamin B12'], ['Thiamine', 'B1', 'Vitamin B1'],
+  ['NADPH', 'Reduced NADP'],
+  ['IVIG', 'Intravenous immunoglobulin'],
+  ['ACE', 'Angiotensin-converting enzyme'], ['ANP', 'Atrial natriuretic peptide'],
+  ['BNP', 'B-type natriuretic peptide'], ['EPO', 'Erythropoietin'],
+  ['Fibrinogen', 'Coagulation factor I'], ['Prothrombin', 'Coagulation factor II'],
+  ['PTHrP', 'Parathyroid hormone-related peptide'],
+  ['AICA', 'Anterior inferior cerebellar artery'], ['PICA', 'Posterior inferior cerebellar artery'],
+  ['MCA', 'Middle cerebral artery'], ['ACA', 'Anterior cerebral artery'],
+  ['PCA', 'Posterior cerebral artery'], ['LAD', 'Left anterior descending artery'],
+  ['RCA', 'Right coronary artery'], ['IVC', 'Inferior vena cava'], ['SVC', 'Superior vena cava'],
   ['MAC','Membrane attack complex'], ['VPM','Ventral posteromedial'],
   ['M2','M2 receptors'], ['GIP','Glucose-dependent insulinotropic peptide'],
   ['LPS','Lipopolysaccharide'], ['SCID','Severe combined immunodeficiency'],
@@ -68,7 +125,7 @@ const forms = [
   ['NSAIDs','Nonsteroidal anti-inflammatory drugs'], ['NSAID','Nonsteroidal anti-inflammatory drug'],
   ['TMP-SMX','Trimethoprim-sulfamethoxazole'], ['ACE inhibitor','Angiotensin-converting enzyme inhibitor'],
   ['ARB','Angiotensin II receptor blocker'], ['PPI','Proton pump inhibitor'],
-  ['B12','Vitamin B12'], ['B6','Vitamin B6'], ['B1','Vitamin B1'],
+  ['B6','Vitamin B6'],
   ['Aspirin','Acetylsalicylic acid'], ['Golgi','Golgi apparatus'],
   ['Coarctation','Coarctation of the aorta'], ['Wilms tumor','Nephroblastoma'],
   ['Struvite','Magnesium ammonium phosphate'], ['OCD','Obsessive-compulsive disorder'],
@@ -102,7 +159,8 @@ export function optionDisplay(options) {
     if (s === 'Primary' || s === 'Tertiary') {
       if (options.includes('Secondary hyperparathyroidism')) return s + ' hyperparathyroidism';
     }
-    return Object.hasOwn(reviewLabels, s) ? reviewLabels[s] : s;
+    const label = Object.hasOwn(reviewLabels, s) ? reviewLabels[s] : s;
+    return Object.hasOwn(concise, label) ? concise[label] : label;
   });
   const normalized = s => s.trim().toLowerCase().replace(/[\s-]+/g, ' ');
   const distinct = list => new Set(list.map(normalized)).size === list.length;
