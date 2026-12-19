@@ -46,8 +46,28 @@ export function reminderWindow(place, now) {
   };
 }
 
+const LEAD = 15 * 60000;
+
+// Keep the prayer time for display and use a separate instant for delivery.
+// Shifting the lookup clock also handles alerts across the city's midnight.
+export function alertWindow(place, now, { enabled, early }) {
+  const alerts = [];
+  for (const lead of [0, LEAD]) {
+    if (!(lead ? early : enabled)) continue;
+    const { due, next } = reminderWindow(place, now + lead);
+    for (const event of [due, next]) {
+      if (event) alerts.push({ ...event, at: event.time - lead, early: lead > 0 });
+    }
+  }
+  alerts.sort((a, b) => a.at - b.at);
+  return {
+    due: alerts.filter(event => event.at <= now).at(-1),
+    next: alerts.find(event => event.at > now),
+  };
+}
+
 // A local calendar import is optional for reminders when the app is closed.
-export function calendar(place, now) {
+export function calendar(place, now, { enabled = true, early = false } = {}) {
   const day = localDay(place.timezone, now);
   const stamp = t => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medvale//Prayer reminders//EN'];
@@ -55,8 +75,12 @@ export function calendar(place, now) {
     for (const { name, time } of schedule(place, day, n)) {
       if (!Number.isFinite(time) || time < now) continue;
       lines.push('BEGIN:VEVENT', 'UID:' + name + '-' + time + '@medvale', 'DTSTAMP:' + stamp(now),
-        'DTSTART:' + stamp(time), 'DURATION:PT5M', 'SUMMARY:' + name + ' prayer', 'TRANSP:TRANSPARENT',
-        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0S', 'DESCRIPTION:Time for ' + name, 'END:VALARM', 'END:VEVENT');
+        'DTSTART:' + stamp(time), 'DURATION:PT5M', 'SUMMARY:' + name + ' prayer', 'TRANSP:TRANSPARENT');
+      if (early && time - LEAD >= now) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT15M',
+        'DESCRIPTION:' + name + ' in 15 minutes', 'END:VALARM');
+      if (enabled) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0S',
+        'DESCRIPTION:Time for ' + name, 'END:VALARM');
+      lines.push('END:VEVENT');
     }
   }
   return [...lines, 'END:VCALENDAR', ''].join('\r\n');

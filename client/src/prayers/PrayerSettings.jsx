@@ -66,8 +66,8 @@ function LocationPicker({ onChoose }) {
   </div>;
 }
 
-function downloadCalendar(place) {
-  const url = URL.createObjectURL(new Blob([calendar(place, Date.now())], { type: 'text/calendar' }));
+function downloadCalendar(place, enabled, early) {
+  const url = URL.createObjectURL(new Blob([calendar(place, Date.now(), { enabled, early })], { type: 'text/calendar' }));
   const link = document.createElement('a');
   link.href = url;
   link.download = 'prayer-reminders.ics';
@@ -78,6 +78,7 @@ function downloadCalendar(place) {
 const options = [
   ['dashboard', 'Prayer times on dashboard', 'Show all five times and a countdown to the next prayer.'],
   ['menu', 'Prayer times in ☰ menu', 'Check the schedule from any page with the quick menu.'],
+  ['early', 'Remind me 15 minutes before prayer', 'Get a heads-up before each of the five daily prayers.'],
   ['enabled', 'Prayer reminders', 'Show an alert when each prayer begins.'],
 ];
 
@@ -87,10 +88,10 @@ export default function PrayerSettings({ Toggle }) {
 }
 
 function PrayerOptions({ Toggle, settings }) {
-  const { enabled, dashboard, menu, place, key, save } = settings;
+  const { enabled, early, dashboard, menu, place, key, save } = settings;
   const [pending, setPending] = useState({});
-  const flags = place ? { enabled, dashboard, menu } : pending;
-  const active = place && (enabled || dashboard || menu);
+  const flags = place ? { enabled, early, dashboard, menu } : pending;
+  const active = place && (enabled || early || dashboard || menu);
   const [choosing, setChoosing] = useState(false);
   const [error, setError] = useState('');
   const [now, setNow] = useState(Date.now);
@@ -146,7 +147,7 @@ function PrayerOptions({ Toggle, settings }) {
         <small className="stg-row-hint">Muslim World League · Fajr 18° · Isha 17°. Times follow your chosen location. Asr uses the standard shadow length.</small>
         {Math.abs(place.latitude) > 48 && <small className="stg-row-hint">At high latitudes we use twilight-angle limits and, in polar conditions, estimates from a nearby latitude. Check local guidance.</small>}
       </>}
-      {enabled && <>
+      {(enabled || early) && <>
         <small className="stg-row-hint">Reminders appear while Medvale is open.</small>
         {permission === 'granted' && <small className="stg-row-hint">Browser alerts enabled.</small>}
         <div className="prayer-buttons">
@@ -154,7 +155,7 @@ function PrayerOptions({ Toggle, settings }) {
             try { await askForAlerts(Notification); setPermission(Notification.permission); setError(''); }
             catch (err) { setError(err.message); }
           }}>Enable browser alerts</button>}
-          <button type="button" onClick={() => downloadCalendar(place)}>Export 30-day calendar</button>
+          <button type="button" onClick={() => downloadCalendar(place, enabled, early)}>Export 30-day calendar</button>
         </div>
         <small className="stg-row-hint">For alerts when Medvale is closed, import the calendar and check its notifications. Turning reminders off here won’t remove imported events.</small>
       </>}

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CalculationMethod, Coordinates, PrayerTimes } from 'adhan';
-import { timetable, countdown, calendar, clock, localDay, prayers, reminderWindow, schedule, validPlace } from '../src/prayers/times.mjs';
+import { alertWindow, timetable, countdown, calendar, clock, localDay, prayers, reminderWindow, schedule, validPlace } from '../src/prayers/times.mjs';
 
 const london = { name: 'London', latitude: 51.507, longitude: -0.128, timezone: 'Europe/London' };
 const makkah = { name: 'Makkah', latitude: 21.4225, longitude: 39.8262, timezone: 'Asia/Riyadh' };
@@ -81,4 +81,32 @@ test('the timer includes late Isha after the selected city crosses midnight', ()
   assert.equal(next.name, 'Isha');
   assert.equal(next.tomorrow, false);
   assert.equal(next.label, '00:55');
+});
+
+test('early reminders precede all five prayers and coexist with start alerts', () => {
+  const both = { enabled: true, early: true };
+  for (const event of schedule(london, '2026-12-14')) {
+    const at = event.time - 900000;
+    const early = { ...event, at, early: true };
+    assert.deepEqual(alertWindow(london, at - 1, both).next, early);
+    assert.deepEqual(alertWindow(london, at, both).due, early);
+    assert.equal(alertWindow(london, at, both).next.at, event.time);
+    assert.equal(alertWindow(london, at + 300000, both).due, undefined);
+    assert.equal(alertWindow(london, event.time, both).due.early, false);
+    assert.equal(alertWindow(london, event.time, { early: true }).due, undefined);
+    assert.equal(alertWindow(london, at, { enabled: true }).due, undefined);
+  }
+});
+
+test('early-only reminders roll over to Fajr and export the selected alarms', () => {
+  const now = Date.parse('2026-12-14T23:30:00Z');
+  const next = alertWindow(london, now, { early: true }).next;
+  assert.equal(next.name, 'Fajr');
+  assert.equal(next.at, schedule(london, '2026-12-15')[0].time - 900000);
+  const early = calendar(london, now, { early: true, enabled: false });
+  assert.match(early, /TRIGGER:-PT15M/);
+  assert.doesNotMatch(early, /TRIGGER:PT0S/);
+  const both = calendar(london, now, { early: true, enabled: true });
+  assert.match(both, /TRIGGER:-PT15M/);
+  assert.match(both, /TRIGGER:PT0S/);
 });

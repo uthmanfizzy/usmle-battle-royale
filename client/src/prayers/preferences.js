@@ -22,16 +22,16 @@ export function usePrayerSettings() {
     try {
       const data = JSON.parse(raw);
       if (validPlace(data?.place)) return {
-        place: data.place, enabled: data.enabled === true,
+        place: data.place, enabled: data.enabled === true, early: data.early === true,
         dashboard: data.dashboard === true, menu: data.menu === true,
       };
     } catch { /* Invalid preferences leave alerts off. */ }
-    return { place: null, enabled: false, dashboard: false, menu: false };
+    return { place: null, enabled: false, early: false, dashboard: false, menu: false };
   }, [raw]);
-  function save({ place, enabled, dashboard, menu }) {
+  function save({ place, enabled, early, dashboard, menu }) {
     if (!key || owner !== getIdentity()) return false;
     try {
-      if (place) localStorage.setItem(key, JSON.stringify({ place, enabled, dashboard, menu }));
+      if (place) localStorage.setItem(key, JSON.stringify({ place, enabled, early, dashboard, menu }));
       else localStorage.removeItem(key);
       window.dispatchEvent(new Event(CHANGE));
       return true;

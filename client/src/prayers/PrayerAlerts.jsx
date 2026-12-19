@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { chime, systemNotify } from '../tasks/alerts.mjs';
 import { usePrayerSettings } from './preferences';
-import { clock, reminderWindow } from './times.mjs';
+import { clock, alertWindow } from './times.mjs';
 import './prayers.css';
 
 async function notify(title, body, tag) {
@@ -17,10 +17,10 @@ async function notify(title, body, tag) {
 }
 
 export default function PrayerAlerts() {
-  const { key, enabled, place } = usePrayerSettings();
+  const { key, enabled, early, place } = usePrayerSettings();
   const [alert, setAlert] = useState(null);
   useEffect(() => {
-    if (!enabled) { setAlert(null); return; }
+    if (!enabled && !early) { setAlert(null); return; }
     const lastKey = key + ':last';
     let timer, dismiss, stopped = false;
     function deliver(due, tag) {
@@ -32,25 +32,27 @@ export default function PrayerAlerts() {
         localStorage.setItem(lastKey, tag);
       } catch { /* Alerts still work without persistence. */ }
       if (sound) chime();
-      if (document.hidden) notify('Time for ' + due.name, place.name + ' · ' + clock(place.timezone, due.time), tag);
+      if (document.hidden) notify(due.title, place.name + ' · ' + clock(place.timezone, due.time), tag);
     }
     let shown;
     function check() {
       clearTimeout(timer);
       const now = Date.now();
-      const { due, next } = reminderWindow(place, now);
-      if (due && due.time !== shown) {
+      const { due, next } = alertWindow(place, now, { enabled, early });
+      if (due && due.at !== shown) {
         // Show the banner in every open tab, but chime and notify only once.
-        shown = due.time;
-        const tag = due.name + '-' + due.time;
-        setAlert({ ...due, place });
+        shown = due.at;
+        const tag = due.name + '-' + due.at;
+        const title = due.early ? due.name + ' in ' + Math.ceil((due.time - now) / 60000) + ' minutes' : 'Time for ' + due.name;
+        const message = { ...due, title, place };
+        setAlert(message);
         clearTimeout(dismiss);
         dismiss = setTimeout(() => setAlert(null), 120000);
-        if (navigator.locks?.request) navigator.locks.request(lastKey, () => deliver(due, tag)).catch(() => deliver(due, tag));
-        else deliver(due, tag);
+        if (navigator.locks?.request) navigator.locks.request(lastKey, () => deliver(message, tag)).catch(() => deliver(message, tag));
+        else deliver(message, tag);
       }
       // Also recover from a clock change or a suspended tab.
-      timer = setTimeout(check, Math.min(15 * 60000, next ? next.time - now : Infinity));
+      timer = setTimeout(check, Math.min(15 * 60000, next ? next.at - now : Infinity));
     }
     check();
     document.addEventListener('visibilitychange', check);
@@ -62,11 +64,11 @@ export default function PrayerAlerts() {
       document.removeEventListener('visibilitychange', check);
       window.removeEventListener('pageshow', check);
     };
-  }, [enabled, place, key]);
+  }, [enabled, early, place, key]);
 
-  if (!enabled || alert?.place !== place) return null;
+  if (!alert || alert.place !== place || !(alert.early ? early : enabled)) return null;
   return <aside className="prayer-alert" role="status">
-    <div><strong>Time for {alert.name}</strong>
+    <div><strong>{alert.title}</strong>
       <div>{clock(place.timezone, alert.time)} · {place.name}</div>
     </div>
     <button type="button" aria-label="Dismiss prayer reminder" onClick={() => setAlert(null)}>×</button>
