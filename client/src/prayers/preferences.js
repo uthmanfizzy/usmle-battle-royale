@@ -21,14 +21,17 @@ export function usePrayerSettings() {
   const settings = useMemo(() => {
     try {
       const data = JSON.parse(raw);
-      if (validPlace(data?.place)) return { place: data.place, enabled: data.enabled === true };
+      if (validPlace(data?.place)) return {
+        place: data.place, enabled: data.enabled === true,
+        dashboard: data.dashboard === true, menu: data.menu === true,
+      };
     } catch { /* Invalid preferences leave alerts off. */ }
-    return { place: null, enabled: false };
+    return { place: null, enabled: false, dashboard: false, menu: false };
   }, [raw]);
-  function save(place, enabled) {
+  function save({ place, enabled, dashboard, menu }) {
     if (!key || owner !== getIdentity()) return false;
     try {
-      if (place) localStorage.setItem(key, JSON.stringify({ place, enabled }));
+      if (place) localStorage.setItem(key, JSON.stringify({ place, enabled, dashboard, menu }));
       else localStorage.removeItem(key);
       window.dispatchEvent(new Event(CHANGE));
       return true;

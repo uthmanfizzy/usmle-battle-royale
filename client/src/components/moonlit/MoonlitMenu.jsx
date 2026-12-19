@@ -1,3 +1,4 @@
+import PrayerTimer from '../../prayers/PrayerTimer';
 import { useNavigate } from 'react-router-dom';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useTodayGoals } from '../../planner/plan';
@@ -176,6 +177,7 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
 
       {!L.mobile ? (
         <>
+          <PrayerTimer floating />
           <nav className="mvm-side" aria-label="Main" style={{ width: 207 * s }}>
             <div className="mvm-side-top" style={{ transform: `scale(${s})` }}>{SidebarTop(V)}</div>
             <div className="mvm-side-bot" style={{ transform: `scale(${s})` }}>{SidebarBottom(V)}</div>
@@ -203,6 +205,7 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
           <div className="mvm-m-top">
             <Fit w={440} h={76} x={1216} y={16}>{Chips(V)}</Fit>
           </div>
+          <PrayerTimer />
           <Fit w={600} h={300} x={250} y={138}>
             {Welcome(V)}
             {Beat(V)}

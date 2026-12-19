@@ -213,7 +213,7 @@ export default function SettingsPage() {
 
         {/* Notifications */}
         <h2 className="stg-section-head">
-          Notifications
+          Prayer times and reminders
         </h2>
         <PrayerSettings Toggle={Toggle} />
         <h2 className="stg-section-head">Other alerts <span className="stg-soon-chip">COMING SOON</span></h2>

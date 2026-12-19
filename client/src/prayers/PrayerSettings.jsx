@@ -75,54 +75,79 @@ function downloadCalendar(place) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
+const options = [
+  ['dashboard', 'Prayer times on dashboard', 'Show all five times and a countdown to the next prayer.'],
+  ['menu', 'Prayer times in ☰ menu', 'Check the schedule from any page with the quick menu.'],
+  ['enabled', 'Prayer reminders', 'Show an alert when each prayer begins.'],
+];
+
 export default function PrayerSettings({ Toggle }) {
-  const { enabled, place, key, save } = usePrayerSettings();
+  const settings = usePrayerSettings();
+  return <PrayerOptions key={settings.key} Toggle={Toggle} settings={settings} />;
+}
+
+function PrayerOptions({ Toggle, settings }) {
+  const { enabled, dashboard, menu, place, key, save } = settings;
+  const [pending, setPending] = useState({});
+  const flags = place ? { enabled, dashboard, menu } : pending;
+  const active = place && (enabled || dashboard || menu);
   const [choosing, setChoosing] = useState(false);
   const [error, setError] = useState('');
   const [now, setNow] = useState(Date.now);
   const [permission, setPermission] = useState(window.Notification?.permission);
   useEffect(() => {
-    if (!enabled) return;
+    if (!active) return;
     const tick = () => { setNow(Date.now()); setPermission(window.Notification?.permission); };
     tick();
     const timer = setInterval(tick, 30000);
     window.addEventListener('focus', tick);
     return () => { clearInterval(timer); window.removeEventListener('focus', tick); };
-  }, [enabled]);
-  function update(location, on) {
-    if (!save(location, on)) { setError('Could not save reminders. Allow site storage and try again.'); return; }
-    setChoosing(false); setError('');
+  }, [active]);
+  function update(location, changes = {}) {
+    if (!save({ ...flags, ...changes, place: location })) {
+      setError('Could not save prayer settings. Allow site storage and try again.');
+      return;
+    }
+    setPending({}); setChoosing(false); setError('');
   }
-  const events = enabled ? schedule(place, localDay(place.timezone, now)) : [];
-  const next = enabled && reminderWindow(place, now).next;
-  const configuring = choosing && !place;
+  function toggle(id) {
+    const changes = { [id]: !flags[id] };
+    if (place) return update(place, changes);
+    const next = { ...pending, ...changes };
+    setPending(next);
+    setChoosing(Object.values(next).some(Boolean));
+  }
+  const events = active ? schedule(place, localDay(place.timezone, now)) : [];
+  const next = active && reminderWindow(place, now).next;
   return <div className="stg-card">
-    <div className="stg-row">
-      <span className="stg-row-label">Prayer reminders
-        <small className="stg-row-hint">Muslim World League · Fajr 18° · Isha 17°</small>
-      </span>
-      <Toggle label="Prayer reminders" disabled={!key} on={enabled || configuring}
-        onChange={() => place ? update(place, !enabled) : setChoosing(!choosing)} />
-    </div>
+    {options.map(([id, label, hint]) => (
+      <div className="stg-row" key={id}>
+        <span className="stg-row-label">{label}<small className="stg-row-hint">{hint}</small></span>
+        <Toggle label={label} disabled={!key} on={!!flags[id]} onChange={() => toggle(id)} />
+      </div>
+    ))}
     {(place || choosing || error) && <div className="stg-row stg-row--stack prayer-options">
       {place && <div><strong>{place.name}</strong><small className="stg-row-hint">{place.timezone}</small></div>}
       {choosing && <>
-        <span>Select a location to enable all five reminders.</span>
-        <LocationPicker onChoose={p => update(p, true)} />
+        <span>Choose a location to save your prayer settings.</span>
+        <LocationPicker onChoose={p => update(p)} />
       </>}
       <div className="prayer-buttons">
-        <button type="button" onClick={() => setChoosing(!choosing)}>{choosing ? 'Cancel' : 'Change location'}</button>
-        {place && !enabled && <button type="button" onClick={() => update(null, false)}>Forget location</button>}
+        <button type="button" onClick={() => { setPending({}); setChoosing(!choosing); }}>{choosing ? 'Cancel' : 'Change location'}</button>
+        {place && !active && <button type="button" onClick={() => update(null)}>Forget location</button>}
       </div>
       {error && <small role="alert" className="stg-row-error">{error}</small>}
-      {enabled && <>
+      {active && <>
         <div className="prayer-times" aria-label="Prayer times today">
           {events.map(e => <div key={e.name} className={next?.time === e.time ? 'is-next' : ''}>
             {e.name}<strong>{clock(place.timezone, e.time)}</strong>
           </div>)}
         </div>
-        <small className="stg-row-hint">Reminders appear while Medvale is open. Times follow your chosen location. Asr uses the standard shadow length.</small>
+        <small className="stg-row-hint">Muslim World League · Fajr 18° · Isha 17°. Times follow your chosen location. Asr uses the standard shadow length.</small>
         {Math.abs(place.latitude) > 48 && <small className="stg-row-hint">At high latitudes we use twilight-angle limits and, in polar conditions, estimates from a nearby latitude. Check local guidance.</small>}
+      </>}
+      {enabled && <>
+        <small className="stg-row-hint">Reminders appear while Medvale is open.</small>
         {permission === 'granted' && <small className="stg-row-hint">Browser alerts enabled.</small>}
         <div className="prayer-buttons">
           {permission && permission !== 'granted' && <button type="button" onClick={async () => {

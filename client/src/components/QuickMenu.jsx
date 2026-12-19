@@ -1,3 +1,4 @@
+import PrayerTimer from '../prayers/PrayerTimer';
 import { subscribeTrackerVisibility, trackerHidden } from '../trackerVisibility.mjs';
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -220,6 +221,7 @@ export default function QuickMenu() {
               </button>
             ))}
           </nav>
+          <PrayerTimer surface="menu" />
           <div className="qm-body">
             {tab === 'friends'
               ? <FriendsPanel inlineChat user={me} directory={directory} reqs={reqs} study={study} unread={unread}

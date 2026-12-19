@@ -1,3 +1,4 @@
+import PrayerTimer from '../../prayers/PrayerTimer';
 import { Link } from 'react-router-dom';
 import { useTodayGoals, fmtMinutes } from '../../planner/plan';
 import { ART, CelestialTopbar, NavIcon, PanelHead } from './CelestialShell';
@@ -51,6 +52,7 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
 
   return (
     <div className="ch">
+      <PrayerTimer />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="ch-hero" aria-label="Welcome">
         <div className="ch-art" aria-hidden="true">

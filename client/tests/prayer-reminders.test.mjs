@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CalculationMethod, Coordinates, PrayerTimes } from 'adhan';
-import { calendar, clock, localDay, prayers, reminderWindow, schedule, validPlace } from '../src/prayers/times.mjs';
+import { timetable, countdown, calendar, clock, localDay, prayers, reminderWindow, schedule, validPlace } from '../src/prayers/times.mjs';
 
 const london = { name: 'London', latitude: 51.507, longitude: -0.128, timezone: 'Europe/London' };
 const makkah = { name: 'Makkah', latitude: 21.4225, longitude: 39.8262, timezone: 'Asia/Riyadh' };
@@ -58,4 +58,27 @@ test('calendar exports future prayer alarms in UTC without location data', () =>
   assert.equal(new Set(ics.match(/UID:.+/g)).size, 150);
   assert.match(ics, /DTSTART:20261214T055500Z/);
   assert.doesNotMatch(ics, /London|51\.507/);
+});
+
+test('dashboard and menu count down to tomorrow after Isha in the chosen city', () => {
+  const day = '2026-12-14';
+  const { today, upcoming } = timetable(makkah, day);
+  assert.deepEqual(today.map(event => event.name), prayers);
+  assert.equal(today[4].label, '18:55');
+  const next = upcoming.find(e => e.time > today[4].time);
+  assert.equal(next.name, 'Fajr');
+  assert.equal(next.tomorrow, true);
+  assert.equal(next.time, schedule(makkah, day, 1)[0].time);
+  assert.equal(countdown(3600000 + 120000 + 1), '01:02:01');
+  assert.equal(countdown(-1000), '00:00:00');
+});
+
+test('the timer includes late Isha after the selected city crosses midnight', () => {
+  const place = { ...makkah, timezone: 'Asia/Tokyo' };
+  const midnight = Date.parse('2026-12-13T15:00:00Z');
+  const { upcoming } = timetable(place, localDay(place.timezone, midnight));
+  const next = upcoming.find(e => e.time > midnight);
+  assert.equal(next.name, 'Isha');
+  assert.equal(next.tomorrow, false);
+  assert.equal(next.label, '00:55');
 });

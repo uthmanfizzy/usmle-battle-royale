@@ -1,3 +1,4 @@
+import PrayerTimer from '../prayers/PrayerTimer';
 import { useNavigate } from 'react-router-dom';
 import { useLayoutEffect, useState, useRef } from 'react';
 import { useAdminAccess } from './useAdminAccess';
@@ -134,7 +135,8 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     <button type="button" onClick={() => window.location.reload()}>Try again</button>
   </div>;
   return (
-    <div className="forest-pending" style={{ position: 'relative', height: '100dvh' }}>
+    <div className="forest-pending" style={{ position: 'relative', height: '100dvh', display: 'flex', flexDirection: 'column' }}>
+      {page === 'home' && <PrayerTimer floating />}
       {!ready && <div className="screen entry-screen forest-pending" role="status" aria-label="Loading forest">
         <div className="spinner" style={{ width: 52, height: 52 }} />
       </div>}
@@ -143,7 +145,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
         srcDoc={forestDocument}
         allow="autoplay; fullscreen"
         style={{
-          position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100dvh',
+          display: 'block', width: '100%', flex: 1, minHeight: 0,
           border: 0, visibility: ready ? 'visible' : 'hidden',
         }}
         onLoad={event => {
