@@ -1,3 +1,4 @@
+import { diseasePointRuns } from '../hyd/rapid/diseases/highlights.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -67,6 +68,18 @@ function sentenceLines(text) {
 function Sentences({ text, enabled }) {
   if (!enabled || !text) return text;
   return sentenceLines(text).map((line, i) => <span className="mwr-sentence" key={i}>{line}</span>);
+}
+
+function HighYieldPoints({ points, mode }) {
+  return (
+    <ul className="mwr-hy">
+      {points.map((point, i) => (
+        <li key={i}>{mode === 'hy_diseases_rapid'
+          ? diseasePointRuns(point).map((run, j) => run.highlight ? <mark key={j}>{run.text}</mark> : run.text)
+          : point}</li>
+      ))}
+    </ul>
+  );
 }
 
 function StudyCard({ item, children }) {
@@ -512,7 +525,7 @@ export default function RapidGame({ onExit, config }) {
                       <div className="mwr-missed-x">
                         {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
                         {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences text={m.when[m.e.picked]} enabled={config.studyCards} /></p>}
-                        {config.studyCards ? <StudyCard item={m} /> : m.hy?.length ? <ul className="mwr-hy">{m.hy.map(h => <li key={h}>{h}</li>)}</ul> : m.x && <p>{m.x}</p>}
+                        {config.studyCards ? <StudyCard item={m} /> : m.hy?.length ? <HighYieldPoints points={m.hy} mode={MODE} /> : m.x && <p>{m.x}</p>}
                       </div>
                     )}
                     {opts.length > 0 && (
@@ -639,7 +652,7 @@ export default function RapidGame({ onExit, config }) {
                 {cur.hy?.length > 0 ? (
                   <div className="mwr-fb-x">
                     <span className="mwr-fb-x-h">High-yield points</span>
-                    <ul className="mwr-hy">{cur.hy.map(h => <li key={h}>{h}</li>)}</ul>
+                    <HighYieldPoints points={cur.hy} mode={MODE} />
                   </div>
                 ) : cur.x && <p className="mwr-fb-why">{cur.x}</p>}
               </>
