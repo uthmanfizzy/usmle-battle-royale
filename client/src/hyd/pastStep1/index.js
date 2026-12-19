@@ -1,3 +1,6 @@
+import { subjectName } from './subjects.js';
+import { revise } from './revisions.js';
+
 /* Past USMLE papers. step is 1 (Step 1) or 2 (Step 2 CK); ids start s1- / s2-
    and are part of every rating's question_id, so never rename one. month is 1-12, or null when the source gives only the
    year (the chooser then shows "Whole year"). year 0 means the source gives
@@ -11,7 +14,7 @@ export const STEPS = [
   { id: 2, name: 'Step 2 CK', short: 'Step 2 CK', icon: '🩺' },
 ];
 
-export const PAPERS = [
+const sources = [
   {
     id: 's2-2023-07-28', step: 2, year: 2023, month: 7, day: 28,
     title: 'July 2023 (28th)',
@@ -1091,3 +1094,15 @@ export const PAPERS = [
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// Keep source offsets stable for paper history, study blocks and exports.
+export const PAPERS = sources.map(paper => ({
+  ...paper,
+  async load() {
+    const rows = await paper.load();
+    return rows.map((row, i) => ({
+      ...revise(paper.id + '-' + i, row),
+      s: subjectName(row.s),
+    }));
+  },
+}));
