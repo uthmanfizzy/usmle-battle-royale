@@ -7,9 +7,8 @@
 -- in fa_question_ratings, under its own mode 'fa_algorithms'.
 -- question_id is <chapter>-<algorithm>-<n>, eg 'neu-05-03'.
 --
--- This script creates fa_question_ratings if it is missing, then replaces
--- the CHECK on mode with one that also allows 'fa_algorithms'
--- (every mode the server already uses is kept).
+-- This script creates fa_question_ratings if it is missing, then adds
+-- 'fa_algorithms' to the CHECK on mode, keeping every mode already allowed.
 -- ─────────────────────────────────────────────────────────────────────────
 
 CREATE TABLE IF NOT EXISTS fa_question_ratings (
@@ -29,33 +28,25 @@ DROP POLICY IF EXISTS "server_full_access_fa_question_ratings" ON fa_question_ra
 CREATE POLICY "server_full_access_fa_question_ratings"
   ON fa_question_ratings FOR ALL USING (true) WITH CHECK (true);
 
--- Drop every CHECK constraint that mentions the mode column, whatever its name.
+-- Add 'fa_algorithms' to the existing mode allowlist without dropping any
+-- other mode (newer migrations, eg Mehlman Recall, add their own). No rows
+-- are rewritten.
 DO $$
 DECLARE c record;
 BEGIN
   FOR c IN
-    SELECT con.conname
+    SELECT con.conname, pg_get_expr(con.conbin, con.conrelid) AS expr
     FROM pg_constraint con
-    JOIN pg_class rel ON rel.oid = con.conrelid
-    WHERE rel.relname = 'fa_question_ratings'
-      AND con.contype = 'c'
-      AND pg_get_constraintdef(con.oid) ILIKE '%mode%'
+    JOIN pg_attribute a ON a.attrelid = con.conrelid AND a.attname = 'mode'
+    WHERE con.conrelid = 'public.fa_question_ratings'::regclass
+      AND con.contype = 'c' AND con.conkey = ARRAY[a.attnum]
   LOOP
-    EXECUTE format('ALTER TABLE fa_question_ratings DROP CONSTRAINT %I', c.conname);
+    IF position(quote_literal('fa_algorithms') in c.expr) = 0 THEN
+      EXECUTE format('ALTER TABLE public.fa_question_ratings DROP CONSTRAINT %I', c.conname);
+      EXECUTE format('ALTER TABLE public.fa_question_ratings ADD CONSTRAINT %I CHECK ((%s) OR mode = %L)',
+                     c.conname, c.expr, 'fa_algorithms');
+    END IF;
   END LOOP;
 END $$;
-
-ALTER TABLE fa_question_ratings
-  ADD CONSTRAINT fa_question_ratings_mode_check
-  CHECK (mode IN (
-    'fa_images', 'fa_hy_qs', 'amboss_200', 'inner_circle',
-    'hy_diseases', 'hy_pathology', 'hy_pharmacology',
-    'uw_concise', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'mw_rapid',
-    'inner_circle_ca', 'hy_screening', 'hy_prognosis', 'hy_next_step',
-    'nbme_images', 'amboss_ethics', 'kaplan_ethics', 'inner_circle_ch',
-    'medrx_rapid', 'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid',
-    'hy_words', 'fa_journey', 'past_usmle', 'cms_forms', 'nbme_forms', 'divine_intervention',
-    'fa_algorithms'
-  ));
 
 NOTIFY pgrst, 'reload schema';
