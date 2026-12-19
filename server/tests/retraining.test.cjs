@@ -5,6 +5,7 @@ const {collectGaps} = require('../gaps')._test;
 test('Retraining only includes weak, owned ratings and preserves question media and answer keys', async () => {
   const data = {
     fa_question_ratings:[
+      ...['endo','ob'].map(ch=>({user_id:'student',mode:'fa_hy_qs',question_id:require('../fahyq').BANKS[ch][0].id,rating:'knowledge_gap'})),
       ...Array.from({length:1001}, (_,i)=>({user_id:'student',mode:'past_usmle',question_id:'s1-x01-'+i,rating:'knowledge_gap'})),
       {user_id:'other',mode:'past_usmle',question_id:'private',rating:'careless_miss'},
       {user_id:'student',mode:'past_usmle',question_id:'known',rating:'fully_understood'},
@@ -31,15 +32,16 @@ test('Retraining only includes weak, owned ratings and preserves question media 
   }};
   const result=await collectGaps(db,'student',false,null,true);
   assert.deepEqual(result.problems,[]);
-  assert.equal(result.fa.length,1004);
+  assert.equal(result.fa.length,1005);
+  assert.deepEqual(result.fa.filter(r=>r.mode==='fa_hy_qs').map(r=>r.step),[1,2]);
   assert.equal(result.fa.find(r=>r.mode==='journey_boss').a,'a');
   assert.equal(result.fa.find(r=>r.mode==='amboss_qbank').a,'One');
-  assert.equal(result.fa.find(r=>r.mode==='hy_flashcards').q,'front');
+  assert.equal(result.fa.some(r=>r.mode==='hy_flashcards'),false);
   assert.equal(result.medworld[0].a,'Two');
   assert.deepEqual(result.medworld[0].images,['/test.png']);
   assert.deepEqual(result.medworld[0].options,['One','Two']);
   const external=await collectGaps(db,'student');
-  assert.equal(external.fa.length,1001);
+  assert.equal(external.fa.length,1003);
   assert.equal(external.medworld[0].options,undefined);
   assert.equal(external.medworld[0].images,undefined);
 });

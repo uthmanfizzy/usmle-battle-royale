@@ -92,3 +92,30 @@ export function ratingRequest({mode, id, store}, rating) {
   if (mode === 'amboss_qbank') return ['/api/amboss-qbank/rate', {question_id:id, rating}];
   return ['/api/fa-ratings', {mode, question_id:id, rating}];
 }
+
+// Keep the exam boundary ahead of every count, cap and block draw.
+const stepOne = new Set([
+  'journey', 'journey_boss', 'fa_images', 'medworld', 'uw_concise', 'mw_rapid',
+  'medrx', 'medrx_rapid', 'amboss_qbank', 'amboss_200', 'amboss_200_concepts',
+  'amboss_ethics', 'kaplan_ethics', 'mehlman_rapid_fire', 'hy_diseases',
+  'hy_diseases_rapid', 'hy_pathology', 'hy_pathology_rapid', 'hy_pharmacology',
+  'hy_pharmacology_rapid', 'hy_bigotry', 'hy_risk', 'hy_anatomy', 'hy_prognosis',
+]);
+const stepTwo = new Set([
+  'inner_circle', 'inner_circle_ca', 'inner_circle_ch', 'fa_algorithms', 'fa_journey',
+  'divine_intervention', 'cms_forms', 'nbme_images', 'hy_next_step', 'hy_screening',
+  'mehlman_rapid_fire_step2',
+]);
+
+export function matchesExam({mode, id, step, deckStep}, exam) {
+  switch (mode) {
+    case 'fa_hy_qs': return step === exam;
+    case 'anki': return deckStep === 'both' || deckStep === 'step' + exam;
+    case 'past_usmle': return String(id).startsWith('s' + exam + '-');
+    case 'nbme_forms': return String(id).startsWith('nbme-s1-') === (exam === 1);
+    case 'hy_words': return String(id).startsWith('hyw2_') === (exam === 2);
+    case 'mehlman_recall':
+    case 'clinical': return true;
+    default: return (exam === 1 ? stepOne : stepTwo).has(mode);
+  }
+}

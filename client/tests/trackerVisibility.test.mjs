@@ -54,3 +54,9 @@ test('hidden state survives reload without storing profile or score data', async
     else delete globalThis.sessionStorage;
   }
 });
+
+test('opening the same running session on another device restores a dismissed panel', () => {
+  setTrackerHidden('carol',state);
+  assert.equal(trackerHidden('carol',state),true);
+  assert.equal(trackerHidden('carol',{...state,session:{...session,openedAt:1234}}),false);
+});

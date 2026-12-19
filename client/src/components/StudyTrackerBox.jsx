@@ -5,7 +5,7 @@ import { SERVER_URL } from '../serverUrl';
 import { ANSWERED_EVENT, QUESTION_LENGTHS, useFriendsLive } from '../liveQuestions';
 import { trackerRows } from '../studyTrackerRows.mjs';
 import {
-  useStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession, restartStudySession,
+  useStudyTracker, openStudyTracker, sendStudyRequest, answerStudyRequest, cancelStudyRequest, leaveStudySession, restartStudySession,
 } from '../studyTracker';
 import { OPEN_STUDY_TRACKER } from './QuickMenu';
 import './StudyTrackerBox.css';
@@ -154,6 +154,7 @@ function Tracker({ me }) {
       setTrackerHidden(me?.id, null);
       setMini(false);
       setShown(true);
+      openStudyTracker();
     };
     window.addEventListener(OPEN_STUDY_TRACKER, show);
     return () => window.removeEventListener(OPEN_STUDY_TRACKER, show);

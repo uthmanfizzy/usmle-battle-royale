@@ -20,7 +20,7 @@ const PLAY = {
   amboss_qbank: '/amboss-qbank', amboss_hy_ethics: '/amboss-ethics', kaplan_hy_ethics: '/kaplan-ethics',
   question_bank_practice: '/medworld', medrx_practice: '/medrx', mehlman_rapid_fire_practice: '/mehlman-rapid-fire',
   saudi_mle_practice: '/saudi-mle', ore_lds_practice: '/ore-lds', clinical_practice: '/clinical', oet_practice: '/oet',
-  anki: '/anki', hy_flashcards: '/hy-flashcards', hy_blitz: '/hy-blitz',
+  anki: '/anki', hy_blitz: '/hy-blitz',
   ecg_reader: '/ecg-reader', abg_reader: '/abg-reader', muscle_mapper: '/muscle-mapper', biostats_lab: '/biostats-lab',
   spot_the_diagnosis: '/spot-the-diagnosis', genetics_roulette: '/genetics-roulette', drug_match: '/drug-match',
   lab_range: '/lab-values', murmurs: '/murmurs', pv_loops: '/pv-loops', clot_cascade: '/clot-cascade',

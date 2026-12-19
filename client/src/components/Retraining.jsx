@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getToken, getIdentity } from '../auth';
 import { MODE_NAMES, RATINGS } from '../gaps/gaps';
-import { weak, lengths, clean, filterItems, byMode, mix, choices } from '../gaps/retraining';
+import { weak, lengths, clean, filterItems, byMode, mix, choices, matchesExam } from '../gaps/retraining';
 import { loadRetraining, saveRating } from '../gaps/retrainingApi';
 import { useStudySession } from '../studySession';
 import { optionDisplay } from '../hyd/pastStep1/optionDisplay';
@@ -169,7 +169,20 @@ function Card({item, onRate, busy, error, study}) {
 }
 
 export default function Retraining({onExit}) {
+  const [exam,setExam] = useState(() => {
+    const param = new URLSearchParams(window.location.search).get('step');
+    if (param === '1' || param === '2') return Number(param);
+    try { return localStorage.getItem('mv_fa_step') === '2' ? 2 : 1; } catch { return 1; }
+  });
+  function selectExam(step) {
+    setExam(step);
+    try { localStorage.setItem('mv_fa_step', String(step)); } catch { /* storage disabled */ }
+    const url = new URL(window.location.href);
+    url.searchParams.set('step', step);
+    window.history.replaceState(window.history.state, '', url);
+  }
   const [state,setState] = useState(null);
+  const examItems = useMemo(() => state?.items?.filter(item => matchesExam(item, exam)), [state, exam]);
   const [version,refresh] = useState(0);
   const [run,setRun] = useState(null);
   const [busy,setBusy] = useState(false);
@@ -229,7 +242,13 @@ export default function Retraining({onExit}) {
     {!getToken() || getIdentity() !== owner ? <section className="rt-panel"><h1>Retraining</h1><p>Sign in to use your saved ratings.</p><a href="/">Go to sign in</a></section>
       : !state ? <p role="status">Gathering your rated questions…</p>
       : state.failed ? <div className="rt-panel" role="alert">Couldn’t load your ratings. <button onClick={reload}>Try again</button></div>
-      : <div hidden={!!run}><Setup items={state.items} reload={reload}
+      : <div hidden={!!run}>
+        <div className="rt-bar" role="group" aria-label="Exam">
+          {[1,2].map(step => <button key={step} aria-pressed={exam === step} onClick={() => selectExam(step)}>
+            {step === 1 ? 'Step 1' : 'Step 2 CK'}
+          </button>)}
+        </div>
+        <Setup key={exam} items={examItems} reload={reload}
           notice={(state.missing || state.problems.length) ? <p role="status" className="rt-warning">
             {state.missing ? num(state.missing) + ' items lack a usable question or answer. ' : ''}
             {state.problems.length ? 'Some sources were unavailable: ' + state.problems.join(', ') : ''}</p> : null}

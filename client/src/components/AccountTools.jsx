@@ -1,7 +1,6 @@
 import PrayerAlerts from '../prayers/PrayerAlerts';
 import GameInviteToasts from './GameInviteToasts';
 import StudyTrackerBox from './StudyTrackerBox';
-import FlashcardBox from './FlashcardBox';
 import QuickMenu from './QuickMenu';
 import QuestionShareInbox from './QuestionShareInbox';
 
@@ -12,7 +11,6 @@ export default function AccountTools() {
       <PrayerAlerts />
       <GameInviteToasts />
       <StudyTrackerBox />
-      <FlashcardBox />
       <QuickMenu />
       <QuestionShareInbox />
     </>

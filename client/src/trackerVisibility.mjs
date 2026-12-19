@@ -13,7 +13,7 @@ function key(userId) {
 }
 
 function context(session) {
-  return session ? session.id + (session.startedAt ? ':running' : ':waiting') : 'none';
+  return session ? [session.id, session.startedAt || 'waiting', session.openedAt || 0].join(':') : 'none';
 }
 
 const requestId = request => request.sessionId + ':' + request.at;

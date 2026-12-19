@@ -48,8 +48,6 @@ export const PLANNER_MODES = [
   Q('solo', 'Solo Practice', '🧠', 60, 'Practice'),
   Q('training_grounds', 'Training Grounds', '🎯', 60, 'Practice'),
   Q('tower', 'Tower', '🏰', 75, 'Practice'),
-  Q('anking', 'AnKing Flashcards', '🃏', 15, 'Practice'),
-  Q('hy_flashcards', 'HY Flashcards', '⭐', 15, 'Practice'),
   Q('anki', 'Anki', '🧠', 15, 'Practice'),
   Q('amboss_hy_ethics', 'Amboss HY Ethics', '⚖️', 60, 'Practice'),
   Q('kaplan_hy_ethics', 'Kaplan HY Ethics', '🎓', 60, 'Practice'),

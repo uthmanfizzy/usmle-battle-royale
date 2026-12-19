@@ -7,7 +7,7 @@ import { useFriendDirectory } from '../useFriendDirectory';
 import { useUnreadMessages } from '../liveQuestions';
 import { useStudyTracker } from '../studyTracker';
 import { useFriendRequests } from '../friendRequests';
-import { useOverlayPrefs, setOverlayPref, OPEN_TASKS } from '../overlayPrefs';
+import { OPEN_TASKS } from '../overlayPrefs';
 import { FriendsPanel } from './FriendsDropdown';
 import FriendChat from './FriendChat';
 import MessageToasts from './MessageToasts';
@@ -19,7 +19,6 @@ import './QuickMenu.css';
  *   Friends        – the friends list (study requests, message, view all)
  *   Messages       – conversations, unread first
  *   Study tracker  – opens the Study Tracker box
- *   Flashcards     – toggles the draggable Flashcards circle
  *   Tasks          – opens the task list, even when its floating button is hidden
  * Chats open inside the panel.
  */
@@ -94,7 +93,6 @@ export default function QuickMenu() {
   const study = useStudyTracker();
   const hidden = useSyncExternalStore(subscribeTrackerVisibility, () => trackerHidden(me?.id, study));
   const reqs = useFriendRequests(me);
-  const prefs = useOverlayPrefs();
   const directory = useFriendDirectory(me?.id, open);
 
   const [viewport, setViewport] = useState(() => ({
@@ -184,8 +182,6 @@ export default function QuickMenu() {
     { id: 'friends', icon: '👥', label: 'Friends', count: reqs.requests.length },
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
     { id: 'study', icon: '📘', label: hidden && study.session?.startedAt ? 'Rejoin tracker' : 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
-    { id: 'cards', icon: '🃏', label: 'Flashcards', pressed: prefs.cardCircle,
-      run: () => { setOverlayPref('cardCircle', !prefs.cardCircle); setOpen(false); } },
     { id: 'tasks', icon: '✅', label: 'Tasks', run: () => launch(OPEN_TASKS) },
   ];
 

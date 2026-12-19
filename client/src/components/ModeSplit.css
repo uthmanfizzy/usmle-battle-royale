@@ -1540,3 +1540,8 @@
 }
 
 /* HY Blitz — electric cyan, the rapid-fire two-player card. */
+
+.ms-journey-card--gray { --ms-accent-rgb: 160, 171, 190; border-color: #9099aa; }
+.ms-journey-card--gray .ms-journey-name { color: #e0e5ee; }
+.ms-journey-card--gray .ms-journey-art { background: linear-gradient(150deg, #515d71, #2b303c); }
+.ms-journey-card--gray:hover { box-shadow: 0 0 24px #99a7c054; }

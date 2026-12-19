@@ -89,14 +89,14 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
       </header>
 
       <div className="cyp-list">
-        {/* Training Grounds holds the solo campaigns (Journey, Flashcards,
+        {/* Training Grounds holds the solo campaigns (Journey, Retraining,
             Medworld, ...) that used to be Story Mode's: it opens the same
             menu (the story_menu phase). */}
         <PathCard
           variant="training"
           icon="🎯"
           title="Training Grounds"
-          sub="Solo campaigns — Journey, Flashcards & more"
+          sub="Solo campaigns — Journey, Retraining & more"
           cta="Start training"
           art={art.path_training_art}
           onClick={onStory}
@@ -154,17 +154,6 @@ export default function ModeSplit({ onStory, onOnline, onTraining, onMinigames, 
  * title attribute carry it, so it is never mistaken for a broken button.
  */
 const FA_STEP_KEY = 'mv_fa_step';
-// The exam bar's other choices (OET, UKMLA / PLAB, Saudi MLE). Kept apart from
-// FA_STEP_KEY, which other pages read as Step 1 vs Step 2 CK.
-const EXAM_KEY = 'mv_story_exam';
-const OTHER_EXAMS = [
-  { id: 'oet',   icon: '💬', label: 'OET',          variant: 'magenta', name: 'OET',
-    sub: 'The Occupational English Test, worked through at your own pace.' },
-  { id: 'ukmla', icon: '🏥', label: 'UKMLA / PLAB', variant: 'ukmla',   name: 'UKMLA / PLAB',
-    sub: 'The UK Medical Licensing Assessment and PLAB, campaign by campaign.' },
-  { id: 'smle',  icon: '📗', label: 'Saudi MLE',    variant: 'green',   name: 'SAUDI MLE',
-    sub: 'Work the Saudi Medical Licensing Exam bank down, at your own pace.' },
-];
 
 export function LockedCard({ variant, icon, name, sub, chip = 'LOCKED' }) {
   return (
@@ -187,12 +176,7 @@ export function LockedCard({ variant, icon, name, sub, chip = 'LOCKED' }) {
   );
 }
 
-export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE, onMehlman, onMinigames, onOET, onClinical, course, initialSub }) {
-  // Dentistry students get the ORE/LDS bank in place of the medical licensing
-  // ones; everything else (First Aid, flashcards) is shared, so their menu is
-  // the same list with the board-exam campaign swapped. Medicine — and anyone
-  // who signed up before the question existed — sees exactly what it always
-  // showed.
+export function StoryMenu({ onBack, onJourney, onMedworld, onMehlman, onMinigames, onClinical, course, initialSub }) {
   // Switchable here as well as at signup: students do change course, and a
   // dentist who wants a look at the medical banks should not have to go
   // hunting through Settings for it. Starts from the account, falls back to
@@ -220,32 +204,22 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
       .catch(() => {});
   }
 
-  // First Aid Journey and Flashcards each open a page of their own with their
+  // First Aid Journey opens a page of its own with its
   // sub-modes on it. A step in the browser's history too, so the phone's back
   // gesture returns to the campaign list instead of leaving Play.
   // Medworld does the same: MW Original, MW Concise and UWSA.
-  const [sub, setSub] = useState(initialSub || null); // null | 'fa' | 'flash' | 'uw'
+  const [sub, setSub] = useState(initialSub || null); // null | 'fa' | 'uw'
   // First Aid Journey is split by exam: Step 1 is everything built so far,
   // Step 2 CK is the Step 2 CK book. Remembered on this device so the back
   // link from a mode lands on the same step.
   const [faStep, setFaStep] = useState(() => { try { return localStorage.getItem(FA_STEP_KEY) === '2' ? 2 : 1; } catch { return 1; } });
-  // OET / UKMLA / Saudi MLE, when one of those is picked on the exam bar
-  // instead of a USMLE step. Medicine only.
-  const [otherExam, setOtherExam] = useState(() => {
-    try { const v = localStorage.getItem(EXAM_KEY); return OTHER_EXAMS.some(e => e.id === v) ? v : null; } catch { return null; }
-  });
-  const other = isDentistry ? null : OTHER_EXAMS.find(e => e.id === otherExam) || null;
-  // Story Mode's Step 2 CK list (medicine only).
-  const step2 = !isDentistry && !other && faStep === 2;
+
+  const step2 = !isDentistry && faStep === 2;
   function pickFaStep(n) {
     setFaStep(n);
-    setOtherExam(null);
-    try { localStorage.setItem(FA_STEP_KEY, String(n)); localStorage.removeItem(EXAM_KEY); } catch { /* not remembered */ }
+    try { localStorage.setItem(FA_STEP_KEY, String(n)); } catch { /* not remembered */ }
   }
-  function pickOtherExam(id) {
-    setOtherExam(id);
-    try { localStorage.setItem(EXAM_KEY, id); } catch { /* not remembered */ }
-  }
+
   useEffect(() => {
     const onPop = () => setSub(null);
     window.addEventListener('popstate', onPop);
@@ -358,30 +332,27 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
     );
   }
 
-  if (sub === 'fa' || sub === 'flash') {
-    const isFa = sub === 'fa';
+  if (sub === 'fa') {
     return (
       <div className="ms-screen ms-story">
         <button className="ms-back-btn" onClick={closeSub}>← Training Grounds</button>
 
         <div className="ms-banner">
-          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">{isFa ? '🚑' : '🃏'}</span> <span className="ms-title-text">{isFa ? 'FIRST AID JOURNEY' : 'FLASHCARDS'}</span></h1>
-          <p className="ms-tagline">{isFa ? 'Choose how you want to learn First Aid.' : 'Pick your deck.'}</p>
+          <h1 className="ms-title"><span className="ms-title-icon" aria-hidden="true">🚑</span> <span className="ms-title-text">FIRST AID JOURNEY</span></h1>
+          <p className="ms-tagline">Choose how you want to learn First Aid.</p>
           <div className="ms-title-rule" />
-          {isFa && (
-            <div className="ms-course" role="group" aria-label="Exam">
-              <button type="button" className={`ms-course-btn${faStep === 1 ? ' is-on' : ''}`} aria-pressed={faStep === 1} onClick={() => pickFaStep(1)}>
-                <span aria-hidden="true">📘</span> Step 1
-              </button>
-              <button type="button" className={`ms-course-btn${faStep === 2 ? ' is-on' : ''}`} aria-pressed={faStep === 2} onClick={() => pickFaStep(2)}>
-                <span aria-hidden="true">🩺</span> Step 2 CK
-              </button>
-            </div>
-          )}
+          <div className="ms-course" role="group" aria-label="Exam">
+            <button type="button" className={`ms-course-btn${faStep === 1 ? ' is-on' : ''}`} aria-pressed={faStep === 1} onClick={() => pickFaStep(1)}>
+              <span aria-hidden="true">📘</span> Step 1
+            </button>
+            <button type="button" className={`ms-course-btn${faStep === 2 ? ' is-on' : ''}`} aria-pressed={faStep === 2} onClick={() => pickFaStep(2)}>
+              <span aria-hidden="true">🩺</span> Step 2 CK
+            </button>
+          </div>
         </div>
 
-        <div className={`ms-campaign-list ${isFa ? 'ms-campaign-list--trio' : 'ms-campaign-list--pair'}`}>
-          {isFa && faStep === 2 ? (
+        <div className="ms-campaign-list ms-campaign-list--trio">
+          {faStep === 2 ? (
             <>
               {/* Step 2 CK: FA HY Qs (First Aid for the Step 2 CK chapters),
                   the FA Qbank as clinical journeys (/fa-journey), FA Trivia. */}
@@ -432,7 +403,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
                 </div>
               </button>
             </>
-          ) : isFa ? (
+          ) : (
             <>
               {/* FA Qbank — the original chapter-by-chapter journey. The two
                   routes sit on the card; a transparent cover button takes the
@@ -508,30 +479,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
                 </div>
               </button>
             </>
-          ) : (
-            <>
-              {/* Real: 27,319 imported cards with spaced repetition. */}
-              <button className="ms-journey-card ms-journey-card--orange" onClick={onAnKing}>
-                <div className="ms-journey-art" aria-hidden="true">
-                  <span className="ms-journey-art-icon">🃏</span>
-                </div>
-                <div className="ms-journey-body">
-                  <span className="ms-journey-name">ANKING</span>
-                  <span className="ms-journey-sub">Master the AnKing deck with spaced repetition.</span>
-                </div>
-              </button>
 
-              {/* Its own hy_flashcards table + admin tab, a standalone route. */}
-              <button className="ms-journey-card ms-journey-card--yellow" onClick={() => { window.location.href = '/hy-flashcards'; }}>
-                <div className="ms-journey-art" aria-hidden="true">
-                  <span className="ms-journey-art-icon">⭐</span>
-                </div>
-                <div className="ms-journey-body">
-                  <span className="ms-journey-name">HY FLASHCARDS</span>
-                  <span className="ms-journey-sub">High-yield rapid review.</span>
-                </div>
-              </button>
-            </>
           )}
         </div>
       </div>
@@ -567,22 +515,15 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
           </button>
         </div>
 
-        {/* Which exam: Step 1 shows every campaign built so far; Step 2 CK
-            shows Inner Circle and the campaigns with Step 2 CK content. The
-            same remembered choice as First Aid Journey's own switch. */}
+        {/* First Aid Journey and Retraining share this exam selection. */}
         {!isDentistry && (
           <div className="ms-course ms-course--step" role="group" aria-label="Exam">
-            <button type="button" className={`ms-course-btn${!other && faStep === 1 ? ' is-on' : ''}`} aria-pressed={!other && faStep === 1} onClick={() => pickFaStep(1)}>
+            <button type="button" className={`ms-course-btn${faStep === 1 ? ' is-on' : ''}`} aria-pressed={faStep === 1} onClick={() => pickFaStep(1)}>
               <span aria-hidden="true">📘</span> Step 1
             </button>
-            <button type="button" className={`ms-course-btn${!other && faStep === 2 ? ' is-on' : ''}`} aria-pressed={!other && faStep === 2} onClick={() => pickFaStep(2)}>
+            <button type="button" className={`ms-course-btn${faStep === 2 ? ' is-on' : ''}`} aria-pressed={faStep === 2} onClick={() => pickFaStep(2)}>
               <span aria-hidden="true">🩺</span> Step 2 CK
             </button>
-            {OTHER_EXAMS.map(e => (
-              <button key={e.id} type="button" className={`ms-course-btn${other?.id === e.id ? ' is-on' : ''}`} aria-pressed={other?.id === e.id} onClick={() => pickOtherExam(e.id)}>
-                <span aria-hidden="true">{e.icon}</span> {e.label}
-              </button>
-            ))}
           </div>
         )}
       </div>
@@ -590,28 +531,17 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
       {/* Every campaign shares the ms-journey-card layout: a row of tiles on
           desktop, wide rows stacked on a phone. Playable campaigns first, the
           locked ones after them at the bottom. */}
-      {other ? (
+
       <div className="ms-campaign-list">
-        <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/retraining'; }}>
+        {!isDentistry && (
+        <button className="ms-journey-card ms-journey-card--gray" onClick={() => { window.location.href = '/retraining?step=' + faStep; }}>
           <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">🔄</span></div>
           <div className="ms-journey-body">
             <span className="ms-journey-name">RETRAINING</span>
             <span className="ms-journey-sub">Mix your Knowledge Gaps, Careless Misses, Lucky Guesses and Somewhat Know questions by mode and length.</span>
           </div>
         </button>
-        {/* OET, UKMLA / PLAB and Saudi MLE are exams of their own, picked on
-            the exam bar; each is one campaign, locked until it opens. */}
-        <LockedCard variant={other.variant} icon={other.icon} name={other.name} sub={other.sub} />
-      </div>
-      ) : (
-      <div className="ms-campaign-list">
-        <button className="ms-journey-card ms-journey-card--teal" onClick={() => { window.location.href = '/retraining'; }}>
-          <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">🔄</span></div>
-          <div className="ms-journey-body">
-            <span className="ms-journey-name">RETRAINING</span>
-            <span className="ms-journey-sub">Mix your Knowledge Gaps, Careless Misses, Lucky Guesses and Somewhat Know questions by mode and length.</span>
-          </div>
-        </button>
+        )}
         {/* Divine Intervention — Step 2 CK qbank + colour-coded handbook from the DI podcast notes. */}
         {step2 && (
         <button className="ms-journey-card ms-journey-card--divine" onClick={() => { window.location.href = '/divine-intervention'; }}>
@@ -688,7 +618,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
         </button>
         )}
 
-        {/* First Aid and the flashcard decks are medical content, so a
+        {/* First Aid is medical content, so a
             dentistry student's menu is the ORE/LDS campaign alone. */}
         {!isDentistry && (
         <button className="ms-journey-card" onClick={() => openSub('fa')}>
@@ -700,18 +630,6 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             <span className="ms-journey-sub">
               {step2 ? 'First Aid for the Step 2 CK — FA HY Qs, the FA Qbank journeys and FA Trivia.' : <>A field medic&apos;s first steps — FA Qbank and FA Images.</>}
             </span>
-          </div>
-        </button>
-        )}
-
-        {!isDentistry && !step2 && (
-        <button className="ms-journey-card ms-journey-card--orange" onClick={() => openSub('flash')}>
-          <div className="ms-journey-art" aria-hidden="true">
-            <span className="ms-journey-art-icon">🃏</span>
-          </div>
-          <div className="ms-journey-body">
-            <span className="ms-journey-name">FLASHCARDS</span>
-            <span className="ms-journey-sub">Spaced-repetition decks — AnKing and HY Flashcards.</span>
           </div>
         </button>
         )}
@@ -839,8 +757,7 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
             Shown, not hidden: a player should be able to see what is
             coming. Each is a plain element rather than a button, so it can
             not be clicked or tabbed into. To open one, swap <LockedCard>
-            back for its button. OET, UKMLA / PLAB and Saudi MLE live on
-            the exam bar now, not in this list.
+            back for its button.
             Clinical: open to admins only while it is being built. */}
         {isAdmin === true ? (
           <button className="ms-journey-card ms-journey-card--clinical" onClick={onClinical || (() => { window.location.href = '/clinical'; })}>
@@ -863,7 +780,6 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
         )}
 
       </div>
-      )}
     </div>
   );
 }

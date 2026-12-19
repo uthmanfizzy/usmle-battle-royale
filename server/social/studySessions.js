@@ -96,6 +96,8 @@ module.exports = function attachStudySessions({ app, supabase, requireAuth, rate
       boot: BOOT,
       session: s ? {
         id: s.id,
+        // Only this member's devices should reopen a dismissed tracker.
+        openedAt: s.members.get(uid)?.openedAt || null,
         startedAt: s.startedAt,
         members: [...s.members].map(([id, m]) => ({ ...p[id], joinedAt: m.joinedAt, count: m.count, kinds: { ...m.kinds } })),
         invites: [...s.invites].map(([id, inv]) => ({ ...p[id], at: inv.at, from: inv.from })),
@@ -111,7 +113,15 @@ module.exports = function attachStudySessions({ app, supabase, requireAuth, rate
   }
 
   app.get('/api/study/state', requireAuth, async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
     try { res.json(await view(req.userId)); } catch (e) { console.warn('[study] state —', e.message); res.status(500).json({ error: 'Could not load the study tracker.' }); }
+  });
+
+  app.post('/api/study/open', requireAuth, rateLimit(30, 60 * 1000), async (req, res) => {
+    sweep();
+    const member = sessions.get(memberOf.get(req.userId))?.members.get(req.userId);
+    if (member) member.openedAt = Math.max(Date.now(), (member.openedAt || 0) + 1);
+    res.json(await view(req.userId));
   });
 
   // Send a request (creates your session if you have none) or invite another friend to it.
@@ -158,7 +168,7 @@ module.exports = function attachStudySessions({ app, supabase, requireAuth, rate
         s.startedAt = now;
         for (const m of s.members.values()) { m.joinedAt = now; m.count = 0; m.kinds = zero(); }
       }
-      s.members.set(me, { joinedAt: now, count: 0, kinds: zero() });
+      s.members.set(me, { joinedAt: now, openedAt: Date.now(), count: 0, kinds: zero() });
       memberOf.set(me, sid);
     } else if (!s.startedAt && s.invites.size === 0) {
       end(s);

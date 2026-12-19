@@ -1,5 +1,5 @@
 import { authFetch } from '../auth';
-import { loadGaps, loadDeckRatings, cardText } from './gaps';
+import { loadGaps, loadDeckRatings } from './gaps';
 import { rateSprint } from './sprintRatings';
 import { weak, prepare, ratingRequest } from './retraining';
 
@@ -12,7 +12,7 @@ async function decks() {
     if (!weak.some(r => deck.stats?.ratings?.[r])) continue;
     try {
       const result = await loadDeckRatings(deck);
-      items.push(...result.items);
+      items.push(...result.items.map(item => ({...item, deckStep:deck.step})));
     } catch { problems.push('Anki · ' + deck.name); }
   }
   return { items, problems };
@@ -23,9 +23,7 @@ export async function loadRetraining() {
     loadGaps(null, null, true),
     decks().catch(() => ({items:[], problems:['Anki']})),
   ]);
-  const rows = main.items.map(row => row.mode === 'hy_flashcards'
-    ? {...row, q:cardText(row.q), a:cardText(row.a)} : row);
-  const result = prepare(rows.concat(extra.items));
+  const result = prepare(main.items.concat(extra.items));
   return {
     items: result.items, missing: result.missing + main.unavailable,
     problems: [...main.problems, ...extra.problems],

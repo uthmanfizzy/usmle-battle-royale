@@ -51,7 +51,6 @@ const ShopPage          = lazy(() => import('./components/ShopPage'));
 const MedworldAdventure   = lazy(() => import('./components/MedworldAdventure'));
 // Not lazy: a tiny config object, and the /saudi-mle route needs it at render.
 import { questionBankMode } from './questionBankModes';
-const HYFlashcards      = lazy(() => import('./components/HYFlashcards'));
 const AnkiPage          = lazy(() => import('./components/anki/AnkiPage'));
 const AmbossQuest       = lazy(() => import('./components/AmbossQuest'));
 const Amboss200         = lazy(() => import('./components/Amboss200'));
@@ -286,7 +285,7 @@ function PageRoutes() {
       <Route path="/medrx-rapid" element={<RouteErrorBoundary name="MedRxRapid"><MedRxRapid onExit={() => { window.location.href = '/?story=medrx'; }} /></RouteErrorBoundary>} />
       <Route path="/mw-rapid" element={<RouteErrorBoundary name="MwRapid"><MwRapid onExit={() => { window.location.href = '/?story=mw'; }} /></RouteErrorBoundary>} />
       <Route path="/mw-concise" element={<RouteErrorBoundary name="UwConcise"><UwConcise onExit={() => { window.location.href = '/?story=mw'; }} /></RouteErrorBoundary>} />
-      <Route path="/hy-flashcards" element={<RouteErrorBoundary name="HYFlashcards"><HYFlashcards /></RouteErrorBoundary>} />
+      <Route path="/hy-flashcards" element={<Navigate replace to="/?story=1" />} />
       <Route path="/reels"          element={<RouteErrorBoundary name="ReelsPage"><ReelsPage /></RouteErrorBoundary>} />
       <Route path="/fa-hy-qs" element={<RouteErrorBoundary name="FAHYQs"><FAHYQs /></RouteErrorBoundary>} />
       <Route path="/fa-algorithms" element={<RouteErrorBoundary name="FAAlgorithms"><FAAlgorithms /></RouteErrorBoundary>} />

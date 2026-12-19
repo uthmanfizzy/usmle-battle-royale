@@ -123,7 +123,6 @@ export default function App({ launch }) {
   // whichever they last studied". Read once, when the Journey mounts.
   const [journeyTrack,    setJourneyTrack]    = useState(null);
   const [storyInitialSub, setStoryInitialSub] = useState(null);
-  const [playInitialMode, setPlayInitialMode] = useState(null); // Story→AnKing passes 'anking'; Online leaves null
 
   const [raceProgress, setRaceProgress] = useState([]);
   // Medathon: the run's shape (stages, length, clock) arrives once at the
@@ -700,7 +699,6 @@ export default function App({ launch }) {
       return;
     }
     leaveLobby();
-    setPlayInitialMode(null);
     setPhase('play_page');
     enterLobby('join_lobby', { lobbyId: code }, { report: showToast });
   }, [pendingJoin, username, phase]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -789,7 +787,6 @@ export default function App({ launch }) {
     const { mode, action = 'find', lobbyCode, scanOptions } =
       typeof selection === 'string' ? { mode: selection } : selection;
     setGameMode(mode);
-    setPlayInitialMode(null);
 
     if (mode === 'scan_master' && action === 'solo') {
       setScanSolo(scanOptions || { systems: [], count: 10 });
@@ -974,7 +971,6 @@ export default function App({ launch }) {
     audio.stopMedathonMusic();
     leaveLobby();
     setGameResult(null);
-    setPlayInitialMode(null);
     setPhase('play_page');
   }
 
@@ -1079,7 +1075,7 @@ export default function App({ launch }) {
         <RouteErrorBoundary name="ModeSplit">
         <ModeSplit
           onStory={() => setPhase('story_menu')}
-          onOnline={() => { setPlayInitialMode(null); setPhase('play_page'); }}
+          onOnline={() => setPhase('play_page')}
           onTraining={() => { setTgReturnPhase('mode_split'); setPhase('training_grounds'); }}
           onMinigames={() => { window.location.href = '/minigames'; }}
           onBack={() => window.location.href = '/dashboard'}
@@ -1092,14 +1088,11 @@ export default function App({ launch }) {
         <StoryMenu
           onBack={() => setPhase('mode_split')}
           onJourney={(trk) => { setJourneyTrack(trk === 'rapid' || trk === 'full' ? trk : null); setPhase('journey'); }}
-          onAnKing={() => { setPlayInitialMode('anking'); setPhase('play_page'); }}
           // A real route, not a phase — same navigation style as the /dashboard
           // links above.
           onMedworld={() => { window.location.href = '/medworld'; }}
-          onSaudiMLE={() => { window.location.href = '/saudi-mle'; }}
           onMehlman={() => { window.location.href = '/mehlman'; }}
           onMinigames={() => { window.location.href = '/minigames'; }}
-          onOET={() => { window.location.href = '/oet'; }}
           onClinical={() => { window.location.href = '/clinical'; }}
           course={user?.course}
           initialSub={storyInitialSub}
@@ -1112,7 +1105,6 @@ export default function App({ launch }) {
         <PlayPage
           user={user}
           username={username}
-          initialMode={playInitialMode}
           onModeSelect={handlePlayPageModeSelect}
           onBack={() => window.location.href = '/dashboard'}
           error={error}

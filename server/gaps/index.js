@@ -23,11 +23,11 @@ let lookup = null;
 function serverBanks() {
   if (lookup) return lookup;
   lookup = new Map();
-  const add = (mode, items, sysName) => {
+  const add = (mode, items, sysName, step) => {
     for (const q of items || []) {
       lookup.set(`${mode}:${q.id}`, {
         stem: q.stem, answer: q.answer,
-        play: { options: q.options, image: q.image, explanation: q.explanation || q.reason || q.expl || q.takeHome, why: q.why },
+        play: { step, options: q.options, image: q.image, explanation: q.explanation || q.reason || q.expl || q.takeHome, why: q.why },
         topic: q.topic || q.section || null,
         system: sysName ? sysName(q) : (q.system || q.chapter || null),
       });
@@ -45,7 +45,7 @@ function serverBanks() {
   try {
     const fa = require('../fahyq');
     const chName = (id) => fa.CHAPTERS.find(c => c.id === id)?.name || id;
-    for (const [ch, items] of Object.entries(fa.BANKS)) add('fa_hy_qs', items, () => chName(ch));
+    for (const [ch, items] of Object.entries(fa.BANKS)) add('fa_hy_qs', items, () => chName(ch), fa.CHAPTERS.find(c => c.id === ch)?.step);
   } catch (e) { console.warn('[gaps] FA HY Qs bank unavailable —', e.message); }
   try {
     const fa = require('../faalgo');
@@ -83,7 +83,7 @@ function playable(q) {
   };
 }
 
-// These two modes store ratings separately. Fetch only this user's rated
+// AMBOSS Qbank stores ratings separately. Fetch only this user's rated
 // rows. The existing per-mode endpoints still own all writes.
 async function addOtherRatings(db, userId, out) {
   async function read(table, key, bank, fields, convert) {
@@ -107,12 +107,8 @@ async function addOtherRatings(db, userId, out) {
       }
     } catch { out.problems.push(table); }
   }
-  await Promise.all([
-    read('hy_flashcard_ratings', 'card_id', 'hy_flashcards', 'id,subject,front,back',
-      q => ({ mode:'hy_flashcards', q:q.front, a:q.back, system:q.subject })),
-    read('amboss_qbank_answers', 'question_id', 'amboss_qbank', 'id,system,stem,choices,correct,stem_images',
-      q => ({ mode:'amboss_qbank', q:q.stem, a:correctText(q.choices, q.correct), system:q.system, ...playable(q) })),
-  ]);
+  await read('amboss_qbank_answers', 'question_id', 'amboss_qbank', 'id,system,stem,choices,correct,stem_images',
+    q => ({ mode:'amboss_qbank', q:q.stem, a:correctText(q.choices, q.correct), system:q.system, ...playable(q) }));
 }
 
 const clip = (s, n) => {

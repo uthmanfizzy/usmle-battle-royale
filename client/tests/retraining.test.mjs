@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { weak, byMode, filterItems, lengthOf, prepare, mix, choices, ratingRequest } from '../src/gaps/retraining.js';
+import { weak, byMode, matchesExam, filterItems, lengthOf, prepare, mix, choices, ratingRequest } from '../src/gaps/retraining.js';
 
 const row = (mode,id,rating='knowledge_gap',words=4) => ({mode,id,rating,q:'stem '.repeat(words),a:'answer'});
 const filters = {ratings:weak,sizes:['short','medium','long'],query:''};
@@ -45,4 +45,20 @@ test('each review writes through its original mode', () => {
   assert.equal(request('anki')[0],'/api/anki/cards/1/rate');
   assert.equal(request('amboss_qbank')[0],'/api/amboss-qbank/rate');
   assert.equal(ratingRequest({store:'medworld',mode:'clinical',id:'a/b'},weak[0])[0],'/api/medworld-questions/a%2Fb/rate');
+});
+
+test('exam selection scopes the mode list, counts and mixed blocks to the same questions', () => {
+  const one = [row('journey',1),row('nbme_forms','nbme-s1-23-0'),row('past_usmle','s1-2023-07-1'),
+    row('hy_words','hyw_1'),{...row('fa_hy_qs','endo-x'),step:1},row('medworld',1)];
+  const two = [row('inner_circle',1),row('inner_circle_ca',1),row('inner_circle_ch',1),
+    row('fa_algorithms',1),row('fa_journey',1),row('nbme_forms','nbme-13-0'),
+    row('past_usmle','s2-2023-07-2'),row('hy_words','hyw2_1'),{...row('fa_hy_qs','ob-x'),step:2},
+    {...row('anki',1),deckStep:'step2'}];
+  const other = ['oet','saudi_mle','ore_lds','hy_flashcards','unknown'].map(mode=>row(mode,1));
+  for (const [exam, expected] of [[1,one],[2,two]]) {
+    const {items} = prepare([...one,...two,...other]);
+    const pools = byMode(filterItems(items.filter(q=>matchesExam(q,exam)),filters));
+    assert.deepEqual([...pools.keys()],expected.map(q=>q.mode));
+    assert.deepEqual(new Set(mix(pools,[],{},100,true).map(q=>q.key)),new Set(prepare(expected).items.map(q=>q.key)));
+  }
 });

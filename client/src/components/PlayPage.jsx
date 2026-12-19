@@ -12,7 +12,6 @@ import { sendSeen } from './sendSprintSeen';
 import LobbyCode from './play/LobbyCode';
 
 // Keep game-specific code and styles out of the Online picker.
-const AnKingMode = lazy(() => import('./AnKingMode'));
 const MedJinxLobby = lazy(() => import('./MedJinxLobby'));
 const InviteFriendsModal = lazy(() => import('./InviteFriendsModal'));
 const MedJinxHome = lazy(() => import('./MedJinxHome'));
@@ -35,10 +34,8 @@ export default function PlayPage({
   clOptions, onClOptions,
   ssOptions, onSsOptions,
   onStartGame, onAddBot, onRemoveBot, onToggleQuickJoin, onLeaveLobby,
-  initialMode
 }) {
-  // Default preserves the existing behavior exactly (Online passes no initialMode)
-  const [selectedMode, setSelectedMode] = useState(initialMode || 'battle_royale');
+  const [selectedMode, setSelectedMode] = useState('battle_royale');
   const [showInvite, setShowInvite] = useState(false);
   // Party sizes are gone from the page, so every room is a solo entry. Kept as
   // a value rather than dropped so the lobby payload's shape is unchanged.
@@ -176,10 +173,9 @@ export default function PlayPage({
   // selected behind it: joining by code puts you in someone else's room.
   const lobbyModeData = GAME_MODES.find(m => m.id === (lobbyGameMode || selectedMode)) || null;
 
-  // Keep Story Mode's separate AnKing entry intact.
   const firstLobby = visibleModes.find(m => !m.href)?.id;
   useEffect(() => {
-    if (selectedMode !== 'anking' && !canDeploy && firstLobby) setSelectedMode(firstLobby);
+    if (!canDeploy && firstLobby) setSelectedMode(firstLobby);
   }, [selectedMode, canDeploy, firstLobby]);
 
   useEffect(() => {
@@ -352,18 +348,6 @@ export default function PlayPage({
           <p className="arena-sub">Pick your battlefield, then call the field together.</p>
         </header>
 
-        {selectedMode === 'anking' ? (
-          <div className="pp-anking">
-            <Suspense fallback={<p role="status">Loading AnKing…</p>}>
-            <AnKingMode
-              user={user}
-              config={{ limit: 20 }}
-              onBack={() => setSelectedMode('battle_royale')}
-              onComplete={() => setSelectedMode('battle_royale')}
-            />
-            </Suspense>
-          </div>
-        ) : (
           <>
             {/* ── The card wall ─────────────────────────────────────────
                    Each card says the whole of what its mode is — no sheet to
@@ -477,7 +461,6 @@ export default function PlayPage({
 
             {error && <p className="pp-error">{error}</p>}
           </>
-        )}
       </div>
 
       <Suspense fallback={<div className="lobby-overlay" role="status">Loading game…</div>}>
