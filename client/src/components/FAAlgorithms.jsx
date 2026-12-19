@@ -346,7 +346,7 @@ function QuestionPage({ q, idx, total, correct, onAnswer, onNext, picked, flip, 
               <Explanation q={q} />
               <QuestionNotes bank={MODE} id={q.id} question={{ ...q, stem: `${q.stem} ${q.ask}` }} source="FA Clinical Algorithms" />
               <FARatingBar questionId={q.id} current={rating.ratings[q.id]} onRate={rating.rate}
-                onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} />
+                onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} mode={rating.mode} />
               <button type="button" className="fai-next" onClick={onNext}>
                 {idx + 1 >= total ? 'Close the book' : 'Next question'} <span aria-hidden="true">▸</span>
               </button>
