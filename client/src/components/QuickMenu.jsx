@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { subscribeTrackerVisibility, trackerHidden } from '../trackerVisibility.mjs';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getCachedUser } from '../auth';
 import { useFriendDirectory } from '../useFriendDirectory';
@@ -90,6 +91,7 @@ export default function QuickMenu() {
   const drag = useRef(null);
   const unread = useUnreadMessages(20000);
   const study = useStudyTracker();
+  const hidden = useSyncExternalStore(subscribeTrackerVisibility, () => trackerHidden(me?.id, study));
   const reqs = useFriendRequests(me);
   const prefs = useOverlayPrefs();
   const directory = useFriendDirectory(me?.id, open);
@@ -180,7 +182,7 @@ export default function QuickMenu() {
   const TABS = [
     { id: 'friends', icon: '👥', label: 'Friends', count: reqs.requests.length },
     { id: 'messages', icon: '💬', label: 'Messages', count: unreadTotal },
-    { id: 'study', icon: '📘', label: 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
+    { id: 'study', icon: '📘', label: hidden && study.session?.startedAt ? 'Rejoin tracker' : 'Study tracker', count: study.incoming.length, run: () => launch(OPEN_STUDY_TRACKER) },
     { id: 'cards', icon: '🃏', label: 'Flashcards', pressed: prefs.cardCircle,
       run: () => { setOverlayPref('cardCircle', !prefs.cardCircle); setOpen(false); } },
     { id: 'tasks', icon: '✅', label: 'Tasks', run: () => launch(OPEN_TASKS) },
