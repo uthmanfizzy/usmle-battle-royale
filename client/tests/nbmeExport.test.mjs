@@ -14,11 +14,11 @@ test('NBME text contains only pre-submit content, including labs and choices', (
     'Form · Block 2 · Question 1\nA patient has symptoms.\nLab — 42\nHistory\n[See original figure]\nWhich?\nA) First\nB) Second');
 });
 
-for (const form of [1, 2, 5]) test('whole NBME ' + form + ' and individual blocks export without ratings', () => {
+for (const form of [1, 2, 5, 6]) test('whole NBME ' + form + ' and individual blocks export without ratings', () => {
   const blocks = JSON.parse(readFileSync(new URL(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json', import.meta.url)));
   for (const subset of [blocks, ...blocks.map(b => [b])]) {
     const text = questionText({name:'NBME ' + form}, subset);
-    assert.equal(text.match(/^NBME [125] · Block /gm).length, subset.length * 50);
+    assert.equal(text.match(/^NBME [1256] · Block /gm).length, subset.length * 50);
     for (const b of subset) for (const q of b.questions) {
       assert.ok(text.includes(q.stem));
       assert.ok(q.options.every(o => text.includes(o.t)));

@@ -312,6 +312,7 @@ const step1Loaders = {
   2: () => import('./step1Form2.json'),
   3: () => import('./step1Form3.json'),
   5: () => import('./step1Form5.json'),
+  6: () => import('./step1Form6.json'),
 };
 
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
