@@ -1,0 +1,6078 @@
+[
+  {
+    "id": "b1",
+    "name": "Block 1",
+    "questions": [
+      {
+        "id": "b1-q01",
+        "topic": "Block 1 / Question 1",
+        "stem": "A homeless 38-year-old man has a 3-month history of decreased appetite, generalized wasting, a low-grade fever, and worsening cough productive of bloody, mucopurulent sputum. He has a 3-year history of alcohol abuse. X-ray films of the chest show consolidation and cavitary lesions in the apices of the lungs. Which of the following is the most likely inflammatory and/or immune response in the lung?",
+        "scan": {
+          "n": 1,
+          "width": 1579,
+          "height": 291
+        },
+        "options": [
+          {
+            "t": "Endothelial cell proliferation, vascular budding, fibroblasts"
+          },
+          {
+            "t": "Epithelioid cells, multinucleated giant cells, caseation necrosis"
+          },
+          {
+            "t": "Fibroblasts, collagen deposition, replacement of intrinsic tissue"
+          },
+          {
+            "t": "Macrophages, lymphocytes, hypergammaglobulinemia"
+          },
+          {
+            "t": "Neutrophils, vascular congestion, exudate"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q02",
+        "topic": "Block 1 / Question 2",
+        "stem": "An 82-year-old man comes to the physician for evaluation of chest pain. He lives with his daughter's family. He has numerous welts and abrasions and appears to be malnourished. He says his diet is fine. YVhich of the following is the most appropriate next step in patient care?",
+        "scan": {
+          "n": 2,
+          "width": 1579,
+          "height": 292
+        },
+        "options": [
+          {
+            "t": "Confront his family about the abuse"
+          },
+          {
+            "t": "Enroll the family in family counseling"
+          },
+          {
+            "t": "Notify social services of the potential abuse"
+          },
+          {
+            "t": "Place him in a nursing home"
+          },
+          {
+            "t": "Refer him to a residential community"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q03",
+        "topic": "Block 1 / Question 3",
+        "stem": "A 67-year-old woman has the sudden onset of dyspnea and chest pain and dies within minutes. Stage IV ovarian cancer was diagnosed 1 year ago, and she has been bedridden for 2 months. of the following is most likely to be found on autopsy?",
+        "scan": {
+          "n": 3,
+          "width": 1579,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "Acute myocardial infarction"
+          },
+          {
+            "t": "Deep venous thrombosis"
+          },
+          {
+            "t": "Dissecting aortic aneurysm"
+          },
+          {
+            "t": "Renal papillary necrosis"
+          },
+          {
+            "t": "Ruptured berry aneurysm"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q04",
+        "topic": "Block 1 / Question 4",
+        "stem": "A 45-year-old man has a 6-month history of burning pain that begins in the epigastric area and ascends into the chest. Episodes occur most frequently after large meals and at night. Endoscopic examination shows moderately severe inflammation in the distal 3 cm of the esophagus. VVhich of the following is the most likely cause of this condition?",
+        "scan": {
+          "n": 4,
+          "width": 1579,
+          "height": 294
+        },
+        "options": [
+          {
+            "t": "Diffuse spasm of the esophageal musculature"
+          },
+          {
+            "t": "Failure of the lower esophageal sphincter to relax after a swallow"
+          },
+          {
+            "t": "Helicobacter pylon infection"
+          },
+          {
+            "t": "Hypersecretion of gastric acid"
+          },
+          {
+            "t": "Inappropriate relaxation of the lower esophageal sphincter"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q05",
+        "topic": "Block 1 / Question 5",
+        "stem": "A 45-year-old woman has an acute coronary occlusion. VVithin seconds, the ischemic region shows mitochondrial swelling and depletion of glycogen granules. VVhich of the following metabolic events is the most likely cause of these cellular changes?",
+        "scan": {
+          "n": 5,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Accumulation of free fatty acids"
+          },
+          {
+            "t": "ATP depletion"
+          },
+          {
+            "t": "Degradation of membrane phospholipid"
+          },
+          {
+            "t": "Efflux of K*"
+          },
+          {
+            "t": "Influx of Nat*"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q06",
+        "topic": "Block 1 / Question 6",
+        "stem": "A 65-year-old man dies of bronchopneumonia. He has a 6-year history of progressive loss of facial expression, tremors, rigidity, and slowing of voluntary movement. At autopsy, loss of pigmented cells is noted in the substantia nigra. VVhich of the following additional abnormalities is most likely to be present?",
+        "scan": {
+          "n": 6,
+          "width": 1579,
+          "height": 292
+        },
+        "options": [
+          {
+            "t": "Eosinophilic inclusions (Lewy bodies) in neurons of the substantia nigra"
+          },
+          {
+            "t": "Loss of neurons in the caudate nuclei"
+          },
+          {
+            "t": "Microglial nodules and multinucleated giant cells in the white matter"
+          },
+          {
+            "t": "Neurofibrillary tangles in the cortical neurons"
+          },
+          {
+            "t": "Viral inclusions in the oligodendrocytes"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q07",
+        "topic": "Block 1 / Question 7",
+        "stem": "man has a 10-year history of poorly controlled hypertension. Vital signs are: Pulse 96/min Respirations 16/min Blood pressure Left arm 226/120 mm Hg Right arm 218/118 mm Hg With the patient in the left lateral decubitus position, a late diastolic sound is heard best with the bell at the apex. Which of the following is the most likely explanation for this auscultatory finding?",
+        "scan": {
+          "n": 7,
+          "width": 1579,
+          "height": 696
+        },
+        "options": [
+          {
+            "t": "Aortic insufficiency"
+          },
+          {
+            "t": "Aortic stenosis"
+          },
+          {
+            "t": "Mitral insufficiency"
+          },
+          {
+            "t": "Mitral stenosis"
+          },
+          {
+            "t": "Opening snap"
+          },
+          {
+            "t": "Pulmonic insufficiency"
+          },
+          {
+            "t": "Pulmonic stenosis"
+          },
+          {
+            "t": "33"
+          },
+          {
+            "t": "S4"
+          },
+          {
+            "t": "Tricuspid insufficiency"
+          }
+        ],
+        "answer": 8,
+        "explain": []
+      },
+      {
+        "id": "b1-q08",
+        "topic": "Block 1 / Question 8",
+        "stem": "In gout, hyperuricemia resulting from overproduction of urate is most likely to result from a lack of feedback inhibition by ADP or GDP at which enzyme?",
+        "scan": {
+          "n": 8,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Adenosine deaminase"
+          },
+          {
+            "t": "Dihydrofolate reductase"
+          },
+          {
+            "t": "Glucose 6-phosphate dehydrogenase"
+          },
+          {
+            "t": "Nucleotide phosphorylase"
+          },
+          {
+            "t": "Phosphoribosylpyrophosphate synthetase"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q09",
+        "topic": "Block 1 / Question 9",
+        "stem": "Afemale neonate has profound hypotonia. The only known complication of pregnancy was polyhydramnios. The mother has a lack of facial expression and weak muscles; she says she did not have any problems as an infant or child. Which of the following best explains the difference in presentations in the mother and child?",
+        "scan": {
+          "n": 9,
+          "width": 1579,
+          "height": 291
+        },
+        "options": [
+          {
+            "t": "Anticipation"
+          },
+          {
+            "t": "Delayed onset"
+          },
+          {
+            "t": "Genetic heterogeneity"
+          },
+          {
+            "t": "Incomplete penetrance"
+          },
+          {
+            "t": "Pleiotropy"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q10",
+        "topic": "Block 1 / Question 10",
+        "stem": "An alcohol-dependent 40-year-old woman who is 4 health-care worker has had episodic symptoms of hypoglycemia for the past year During one of these episodes, plasma glucose concentration is decreased, plasma insulin concentration is increased, and serum C-peptide concentration is not detectable. VVhich of the following is the most likely cause of the hypoglycemia?",
+        "scan": {
+          "n": 10,
+          "width": 1579,
+          "height": 292
+        },
+        "options": [
+          {
+            "t": "Acute hepatic failure"
+          },
+          {
+            "t": "Ingestion of a sulfonylurea"
+          },
+          {
+            "t": "Pancreatic B cell neoplasm"
+          },
+          {
+            "t": "Retroperitoneal fibrosarcoma"
+          },
+          {
+            "t": "Surreptitious use of insulin"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q11",
+        "topic": "Block 1 / Question 11",
+        "stem": "Double-stranded DNA can be denatured by heating and renatured by cooling. Renaturation under conditions of high stringency has which of the following effects?",
+        "scan": {
+          "n": 11,
+          "width": 1579,
+          "height": 231
+        },
+        "options": [
+          {
+            "t": "Considerable base mismatching is permitted"
+          },
+          {
+            "t": "GC base pairing is inhibited"
+          },
+          {
+            "t": "GT base pairing is promoted"
+          },
+          {
+            "t": "Mismatched DNA hybridization is prevented"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q12",
+        "topic": "Block 1 / Question 12",
+        "stem": "A 22-year-old woman who is pregnant with her first child comes to the physician's office for a routine visit at 24 weeks' gestation. The size of her uterus has increased very little during the past 4 weeks. Ultrasonography shows little fluid in the amniotic sac. VVhich of the following fetal organ systems is most likely to be malfunctioning?",
+        "scan": {
+          "n": 12,
+          "width": 1579,
+          "height": 292
+        },
+        "options": [
+          {
+            "t": "Cardiovascular"
+          },
+          {
+            "t": "Central nervous"
+          },
+          {
+            "t": "Gastrointestinal"
+          },
+          {
+            "t": "Hepatic"
+          },
+          {
+            "t": "Renal"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q13",
+        "topic": "Block 1 / Question 13",
+        "stem": "A 35-year-old woman comes to the physician for an initial visit. She refuses to fill out a questionnaire form about personal data and her medical history, then sits silently in the waiting room with her fists clenched. the physician greets her in the examination room, she says, \"Let's get this over with.\" Which of the following questions is most likely to facilitate communication with the patient?",
+        "scan": {
+          "n": 13,
+          "width": 1579,
+          "height": 322
+        },
+        "options": [
+          {
+            "t": "\"Are you always such an angry person?\""
+          },
+          {
+            "t": "\"| can see that you are upset. Please tell me what is bothering you.\""
+          },
+          {
+            "t": "\"OK. Tell me what brings you in.\""
+          },
+          {
+            "t": "\"Should we reschedule your appointment for when you are in a better mood?\""
+          },
+          {
+            "t": "\"Why are you angry with me?\""
+          },
+          {
+            "t": "\"You know, you do not have to be here if you do not want to.\""
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q14",
+        "topic": "Block 1 / Question 14",
+        "stem": "An 80-year-old woman comes to the physician because of a 2-week history of mild constipation and occasional inability to completely empty the bladder. She takes over-the-counter medications frequently. Vital signs are normal. Evaluation shows bladder distention and mild confusion. ¥Vhich of the following drugs is the most likely cause of her symptoms?",
+        "scan": {
+          "n": 14,
+          "width": 1579,
+          "height": 292
+        },
+        "options": [
+          {
+            "t": "Cimetidine"
+          },
+          {
+            "t": "Diphenhydramine"
+          },
+          {
+            "t": "Docusate sodium"
+          },
+          {
+            "t": "Guaifenesin"
+          },
+          {
+            "t": "Ibuprofen"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q15",
+        "topic": "Block 1 / Question 15",
+        "stem": "A 27-year-old man is found to have a solitary thyroid nodule during a routine health maintenance examination. A thyroid scintiscan shows uptake of radioactive iodine by the nodule. VVhich of the following is the most likely diagnosis?",
+        "scan": {
+          "n": 15,
+          "width": 1579,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "Chronic autoimmune (Hashimoto's) thyroiditis"
+          },
+          {
+            "t": "Follicular adenoma"
+          },
+          {
+            "t": "Granulomatous thyroiditis"
+          },
+          {
+            "t": "Medullary carcinoma"
+          },
+          {
+            "t": "Papillary carcinoma"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q16",
+        "topic": "Block 1 / Question 16",
+        "stem": "[| ae. % NL as 16. A 32-year-old man with AIDS has a 6-week history of progressive weakness of his right hand, expressive aphasia, and a mild headache. A CT scan of the head with contrast is shown. of the following is the most likely causal organism?",
+        "scan": {
+          "n": 16,
+          "width": 1579,
+          "height": 872
+        },
+        "options": [
+          {
+            "t": "Cryptococcus neoformans"
+          },
+          {
+            "t": "Cytomegalovirus"
+          },
+          {
+            "t": "Pneumocystis carinis"
+          },
+          {
+            "t": "Toxoplasma gondii"
+          },
+          {
+            "t": "Treponema pallidum"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q17",
+        "topic": "Block 1 / Question 17",
+        "stem": "A 50-year-old woman is evaluated for occult blood in the stool. Colonoscopy shows a 5-cm sessile mass with a velvety surface that projects about 2 cm above the mucosa of the rectosigmoid. Microscopic examination of tissue obtained on biopsy of the mass shows papillae composed of delicate fibrovascular cores covered by dysplastic columnar epithelium. This patient is at increased risk for which of the following colonic neoplasms?",
+        "scan": {
+          "n": 17,
+          "width": 1579,
+          "height": 352
+        },
+        "options": [
+          {
+            "t": "Adenocarcinoma"
+          },
+          {
+            "t": "Carcinoid"
+          },
+          {
+            "t": "Fibrosarcoma"
+          },
+          {
+            "t": "Leiomyosarcoma"
+          },
+          {
+            "t": "Lymphoma"
+          },
+          {
+            "t": "Squamous carcinoma"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q18",
+        "topic": "Block 1 / Question 18",
+        "stem": "Relative to the normal values for parameters that govern capillary exchange, which of the following is the most likely cause of the edema that results from use of a venous occlusive tourniquet?",
+        "scan": {
+          "n": 18,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Decreased interstitial fluid hydrostatic pressure"
+          },
+          {
+            "t": "Increased mean capillary hydrostatic pressure"
+          },
+          {
+            "t": "Increased plasma oncotic pressure"
+          },
+          {
+            "t": "Increased capillary filtration coefficient"
+          },
+          {
+            "t": "Increased capillary reflection coefficient for plasma proteins"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q19",
+        "topic": "Block 1 / Question 19",
+        "stem": "A 72-year-old man comes to the physician because of an 8-month history of feeling light-headed when he stands up. Blood pressure is 130/85 mm Hg while supine and 94/64 mm Hg while standing. High-dose fludrocortisone therapy is started. After 5 days of treatment, laboratory studies are most likely to show which of the following changes? Serum Urine K* Renin kK* excretion",
+        "scan": {
+          "n": 19,
+          "width": 1579,
+          "height": 489
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          },
+          {
+            "t": "Table row F"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q20",
+        "topic": "Block 1 / Question 20",
+        "stem": "A sexually active 18-year-old woman comes to the physician's office because of fever, lower abdominal pain, and a purulent vaginal discharge for the last 3 weeks. A tender mass is palpated in the right lower quadrant on bimanual examination. Which of the following is the most likely site of the mass?",
+        "scan": {
+          "n": 20,
+          "width": 1579,
+          "height": 352
+        },
+        "options": [
+          {
+            "t": "Ovary"
+          },
+          {
+            "t": "Fallopian tube"
+          },
+          {
+            "t": "Uterine fundus"
+          },
+          {
+            "t": "Uterine body"
+          },
+          {
+            "t": "Vagina"
+          },
+          {
+            "t": "Bladder"
+          },
+          {
+            "t": "Rectum"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q21",
+        "topic": "Block 1 / Question 21",
+        "stem": "A 13-month-old girl has a history of recurrent bacterial infections. Production of O2-, H2O2, and -OH by neutrophils is normal and production of HOCI is decreased following stimulation by opsonized bacteria. The most likely cause is deficiency of",
+        "scan": {
+          "n": 21,
+          "width": 1579,
+          "height": 264
+        },
+        "options": [
+          {
+            "t": "catalase"
+          },
+          {
+            "t": "glutathione peroxidase"
+          },
+          {
+            "t": "myeloperoxidase"
+          },
+          {
+            "t": "NADPH oxidase"
+          },
+          {
+            "t": "superoxide dismutase"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q22",
+        "topic": "Block 1 / Question 22",
+        "stem": "A 50-year-old man with anginal pain takes nitroglycerin. The pain is rapidly relieved because of",
+        "scan": {
+          "n": 22,
+          "width": 1579,
+          "height": 231
+        },
+        "options": [
+          {
+            "t": "inhibition of phospholipase C activity"
+          },
+          {
+            "t": "stimulation of cyclic AMP formation"
+          },
+          {
+            "t": "stimulation of cyclic GMP formation"
+          },
+          {
+            "t": "stimulation of inositol 1,4,5-trisphosphate formation"
+          },
+          {
+            "t": "stimulation of protein kinase C activity"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q23",
+        "topic": "Block 1 / Question 23",
+        "stem": "A 62-year-old man is brought to the physician for evaluation of a 6-month history of progressively strange behavior. He has been impulsive and distractible, has stopped bathing and combing his hair, and has become uncharacteristically rude and unkempt. Occasionally, when eating, he has stuffed food into his mouth with his fingers. He has had some mild problems with memory during this period. His only medical problem is a 1-year history of hypertension well controlled with atenolol. Neurologic examination shows no focal signs, but the grasp and snout reflexes are prominent. Which of the following is the most likely cause of this patient's condition?",
+        "scan": {
+          "n": 23,
+          "width": 1579,
+          "height": 352
+        },
+        "options": [
+          {
+            "t": "Arteriosclerosis"
+          },
+          {
+            "t": "Dementia, Alzheimer's type"
+          },
+          {
+            "t": "Huntington's disease"
+          },
+          {
+            "t": "Normal aging"
+          },
+          {
+            "t": "Pick's disease"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q24",
+        "topic": "Block 1 / Question 24",
+        "stem": "A 4-month-old boy is admitted to the hospital with disseminated candidiasis. He has had several episodes of upper respiratory viral infections and has a history of tetany. Two months ago, his serum calcium concentration was 2.0 mg/dL. Truncus arteriosus was diagnosed. He was given vitamin D and calcium supplements and was discharged at 1 month of age. Which of the following sets of laboratory findings is most likely at this time? Mediastinal Gamma Peripheral shadow on globulins lymphocytes x-ray films",
+        "scan": {
+          "n": 24,
+          "width": 1579,
+          "height": 492
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q25",
+        "topic": "Block 1 / Question 25",
+        "stem": "The destruction of H2O2, which is a mildly toxic reduced oxygen species, is catalyzed by which of the following enzymes?",
+        "scan": {
+          "n": 25,
+          "width": 1579,
+          "height": 234
+        },
+        "options": [
+          {
+            "t": "Catalase"
+          },
+          {
+            "t": "Cytochrome oxidase"
+          },
+          {
+            "t": "Nitric oxide synthase (inducible)"
+          },
+          {
+            "t": "Superoxide dismutase"
+          },
+          {
+            "t": "Xanthine oxidase"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q26",
+        "topic": "Block 1 / Question 26",
+        "stem": "The prevalence of breast cancer is compared in two groups of women based on parity. The following data are obtained at age 70 in both groups: Children, Yes No Breast cancer 1500 1000 2500 Based on these data, what is the relative risk (risk ratio) for development of breast cancer in childless women compared with women who have children?",
+        "scan": {
+          "n": 26,
+          "width": 1579,
+          "height": 632
+        },
+        "options": [
+          {
+            "t": "0.67"
+          },
+          {
+            "t": "1.2"
+          },
+          {
+            "t": "1.5"
+          },
+          {
+            "t": "1.8"
+          },
+          {
+            "t": "2.25"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q27",
+        "topic": "Block 1 / Question 27",
+        "stem": "A 55-year-old man has had patchy leukoplakia of the anterior floor of his mouth for 4 years. He now has a raised, firm white lesion in the same area. Examination of tissue obtained on biopsy of this new lesion is most likely to show",
+        "scan": {
+          "n": 27,
+          "width": 1579,
+          "height": 323
+        },
+        "options": [
+          {
+            "t": "aphthous ulcer"
+          },
+          {
+            "t": "Burkitt's lymphoma"
+          },
+          {
+            "t": "Candida infection"
+          },
+          {
+            "t": "Kaposi's sarcoma"
+          },
+          {
+            "t": "mixed tumor of the parotid gland"
+          },
+          {
+            "t": "squamous cell carcinoma"
+          },
+          {
+            "t": "VYarthin's tumor"
+          }
+        ],
+        "answer": 5,
+        "explain": []
+      },
+      {
+        "id": "b1-q28",
+        "topic": "Block 1 / Question 28",
+        "stem": "A 31-year-old woman is admitted to the hospital in labor at 28 weeks' gestation. Administration of which of the following will most likely enhance production of surfactant by fetal type Il alveolar cells?",
+        "scan": {
+          "n": 28,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Corticosteroids"
+          },
+          {
+            "t": "Glucagon"
+          },
+          {
+            "t": "Growth hormone"
+          },
+          {
+            "t": "Insulin"
+          },
+          {
+            "t": "Somatostatin"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q29",
+        "topic": "Block 1 / Question 29",
+        "stem": "A previously healthy 56-year-old man has the sudden onset of severe headaches that become worse in the afternoons. His blood pressure is 180/110 mm Hg. Renal arteriography shows 85% occlusion of the right renal artery. The laboratory finding that best predicts whether an operation that relieves the obstruction will reduce the blood pressure to normal is increased renin activity in the",
+        "scan": {
+          "n": 29,
+          "width": 1579,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "left renal artery vs right renal artery"
+          },
+          {
+            "t": "left renal vein vs right renal vein"
+          },
+          {
+            "t": "right renal artery vs left renal artery"
+          },
+          {
+            "t": "right renal vein vs left renal vein"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q30",
+        "topic": "Block 1 / Question 30",
+        "stem": "A neonate has ambiguous genitalia. In the first 48 hours of life, the neonate feeds poorly and becomes dehydrated. Which of the following is the most likely diagnosis?",
+        "scan": {
+          "n": 30,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Androgen insensitivity syndrome"
+          },
+          {
+            "t": "5a-Reductase deficiency"
+          },
+          {
+            "t": "17-Hydroxylase deficiency"
+          },
+          {
+            "t": "21-Hydroxylase deficiency"
+          },
+          {
+            "t": "True hermaphroditism"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q31",
+        "topic": "Block 1 / Question 31",
+        "stem": "A 4-year-old girl is brought to the emergency department because of a 5-day history of fever, diffuse abdominal pain, nausea, vomiting, and diarrhea. Examination shows petechiae, hepatomegaly, and splenomegaly. concentration is 8.7 g/dL and platelet count is 60,000/mm? A peripheral blood smear shows erythrocyte fragmentation. Which of the following renal findings is most likely to be associated with her condition?",
+        "scan": {
+          "n": 31,
+          "width": 1579,
+          "height": 331
+        },
+        "options": [
+          {
+            "t": "Glomerular crescent formation"
+          },
+          {
+            "t": "IgG-associated glomerular basement membrane antibody"
+          },
+          {
+            "t": "Membranoproliferative glomerulonephritis"
+          },
+          {
+            "t": "Narrowing of the capillary wall by fibrin deposition"
+          },
+          {
+            "t": "Periglomerular granuloma with giant cells"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q32",
+        "topic": "Block 1 / Question 32",
+        "stem": "fom 32. The developmental anomaly shown in this stillborn fetus is most commonly characterized by which type of inheritance?",
+        "scan": {
+          "n": 32,
+          "width": 1579,
+          "height": 691
+        },
+        "options": [
+          {
+            "t": "Autosomal dominant"
+          },
+          {
+            "t": "Autosomal recessive"
+          },
+          {
+            "t": "Mitochondrial"
+          },
+          {
+            "t": "Multifactorial"
+          },
+          {
+            "t": "Sex-linked"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q33",
+        "topic": "Block 1 / Question 33",
+        "stem": "A 30-year-old woman with type 1 diabetes mellitus has increasing vulvar pruritus and a vaginal discharge. A wet mount preparation of the discharge is shown. Which of the following is the most likely causal organism?",
+        "scan": {
+          "n": 33,
+          "width": 1579,
+          "height": 570
+        },
+        "options": [
+          {
+            "t": "Candida albicans"
+          },
+          {
+            "t": "Chlamydia trachomatis"
+          },
+          {
+            "t": "Herpes simplex virus"
+          },
+          {
+            "t": "Human papillomavirus"
+          },
+          {
+            "t": "Trichomonesveaginalis"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q34",
+        "topic": "Block 1 / Question 34",
+        "stem": "The presence of which of the following is characteristic of the infectious agent of bovine spongiform encephalopathy? RNA DNA Protein",
+        "scan": {
+          "n": 34,
+          "width": 1579,
+          "height": 460
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          },
+          {
+            "t": "Table row F"
+          },
+          {
+            "t": "Table row G"
+          },
+          {
+            "t": "Table row H"
+          }
+        ],
+        "answer": 7,
+        "explain": []
+      },
+      {
+        "id": "b1-q35",
+        "topic": "Block 1 / Question 35",
+        "stem": "A healthy 30-year-old man is participating in a study of the effects of a competitive inhibitor of endothelial nitric oxide synthase. After intravenous injection of the inhibitor, blood pressure immediately increases. Supplementation with which of the following amino acids is most appropriate to reverse this increase?",
+        "scan": {
+          "n": 35,
+          "width": 1579,
+          "height": 352
+        },
+        "options": [
+          {
+            "t": "Arginine"
+          },
+          {
+            "t": "Aspartic acid"
+          },
+          {
+            "t": "Glutamic acid"
+          },
+          {
+            "t": "Leucine"
+          },
+          {
+            "t": "Lysine"
+          },
+          {
+            "t": "Methionine"
+          },
+          {
+            "t": "Tyrosine"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q36",
+        "topic": "Block 1 / Question 36",
+        "stem": "[a ESAS 22° 95% 9) 3 vane \\ eae (8 +> 36. A 48-year-old man with a long history of alcohol abuse has painless vomiting of large amounts of bright red blood. Heart rate is 110/min and blood pressure is 80/0 mm Hg. He dies despite rapid transfusion of packed erythrocytes. At autopsy, the source of the hemorrhage is found in the lower esophagus. A photograph of the site is shown. VWhich of the following mechanisms most likely caused the hemorrhage?",
+        "scan": {
+          "n": 36,
+          "width": 1579,
+          "height": 907
+        },
+        "options": [
+          {
+            "t": "Alcohol-induced esophagitis"
+          },
+          {
+            "t": "Deficiency in hepatic synthesis of vitamin K-dependent coagulation proteins"
+          },
+          {
+            "t": "Mechanical tearing of the esophageal mucosa during vomiting"
+          },
+          {
+            "t": "Peptic ulceration of esophageal mucosa due to reflux of gastric acid"
+          },
+          {
+            "t": "Transmission of portal hypertension to esophageal veins r"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q37",
+        "topic": "Block 1 / Question 37",
+        "stem": "A 25-year-old woman has had generalized bone pain for 9 years. She has frequent episodes of loose bulky stools. Examination shows muscle weakness and a distended abdomen. X-ray films show generalized demineralization of bones, absence of the lamina dura, and fracture-like lines in the bones of the feet. Which of the following sets of findings in serum is most likely in this patient? Alkaline Parathyroid Calcium Phosphorus phosphatase hormone",
+        "scan": {
+          "n": 37,
+          "width": 1579,
+          "height": 430
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q38",
+        "topic": "Block 1 / Question 38",
+        "stem": "An 18-year-old college freshman comes to the clinic at her parents’ urging for evaluation of a 6.8-kg (15-lb) weight loss. Over the past 4 months, she has had increasing difficulty concentrating on her schoolwork and has begun to miss classes. She avoids friends and often skips meals while watching television alone in her room. She sleeps fitfully and often awakens at 5:00 Am and is unable to go back to sleep. Her weight is currently in the low-normal range. She agrees that something is wrong and feels guilty about her academic performance. Which of the following is the most likely diagnosis?",
+        "scan": {
+          "n": 38,
+          "width": 1579,
+          "height": 383
+        },
+        "options": [
+          {
+            "t": "Anorexia nervosa"
+          },
+          {
+            "t": "Bulimia nervosa"
+          },
+          {
+            "t": "Conversion reaction"
+          },
+          {
+            "t": "Major depressive disorder"
+          },
+          {
+            "t": "Obsessive-compulsive disorder"
+          },
+          {
+            "t": "Schizophrenia"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q39",
+        "topic": "Block 1 / Question 39",
+        "stem": "A 42-year-old woman has dizziness and ringing in her ears 7 days after starting a drug. Which of the following drugs is the most likely cause?",
+        "scan": {
+          "n": 39,
+          "width": 1579,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "Acetaminophen"
+          },
+          {
+            "t": "Aspirin"
+          },
+          {
+            "t": "Auranofin"
+          },
+          {
+            "t": "Methotrexate"
+          },
+          {
+            "t": "Prednisone"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q40",
+        "topic": "Block 1 / Question 40",
+        "stem": "e e e e * e e e e ° % « = oe = e I a e e@¢ —— _ Weight(kg) 40. The scatter diagram shown records the height and weight of a random sample of male college students. The correlation (r) between height and weight is closest to which of the following?",
+        "scan": {
+          "n": 40,
+          "width": 1579,
+          "height": 812
+        },
+        "options": [
+          {
+            "t": "+1.00"
+          },
+          {
+            "t": "+0.60"
+          },
+          {
+            "t": "0"
+          },
+          {
+            "t": "-0.60"
+          },
+          {
+            "t": "-1.00"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q41",
+        "topic": "Block 1 / Question 41",
+        "stem": "Serious, possibly fatal, adverse effects of a new drug may first appear only after the drug is approved for marketing by the Food and Drug Administration. The failure to detect these effects is best explained by the use of which of the following in the premarketing clinical trials?",
+        "scan": {
+          "n": 41,
+          "width": 1579,
+          "height": 291
+        },
+        "options": [
+          {
+            "t": "Healthy rather than ill subjects"
+          },
+          {
+            "t": "Lower doses of the drug than are approved for marketing"
+          },
+          {
+            "t": "Patients with positive outcomes only"
+          },
+          {
+            "t": "Placebos"
+          },
+          {
+            "t": "Too few subjects to detect rare events"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b1-q42",
+        "topic": "Block 1 / Question 42",
+        "stem": "of the following procedures improves the immunogenicity of vaccines that use capsular polysaccharides as antigens?",
+        "scan": {
+          "n": 42,
+          "width": 1579,
+          "height": 200
+        },
+        "options": [
+          {
+            "t": "Heat denaturation"
+          },
+          {
+            "t": "Liposome incorporation"
+          },
+          {
+            "t": "Oligosaccharide reduction"
+          },
+          {
+            "t": "Protein conjugation"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q43",
+        "topic": "Block 1 / Question 43",
+        "stem": "[4] oe “ a ne ad ~ - ~ | See 43. The vertebral angiogram shown is from a 40-year-old man. The abnormality is marked by \"X.\" VVhich of the following clinical findings is most likely to be present?",
+        "scan": {
+          "n": 43,
+          "width": 1579,
+          "height": 908
+        },
+        "options": [
+          {
+            "t": "Aphasia"
+          },
+          {
+            "t": "Ataxic limb movements"
+          },
+          {
+            "t": "Resting tremor"
+          },
+          {
+            "t": "Spastic hemiparesis"
+          },
+          {
+            "t": "Visual field defect ."
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b1-q44",
+        "topic": "Block 1 / Question 44",
+        "stem": "act Vow +40 +04 XoY Yoi +57 From the values of AG? given in the table, which compound in the overall metabolic pathway Vo Wo X Y¥ — Z will accumulate in the largest amount at equilibrium?",
+        "scan": {
+          "n": 44,
+          "width": 1579,
+          "height": 498
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q45",
+        "topic": "Block 1 / Question 45",
+        "stem": "The table shows the distribution of spinal cord injuries and deaths by type of accident: Fatal All Type of accident N %* N %** Highway traffic 54 783 101 65.6 Falls 4 58 20 13.0 Recreational 1 14 12 78 Occupational 6 87 11 7 Assault 1 14 3.2 Other 3 43 S 3.2 Total 69 1000 154 100.0 N = number * = % of all spinal cord injuries ** = % of all deaths Based on these data, what is the case-fatality rate for recreational spinal cord injuries?",
+        "scan": {
+          "n": 45,
+          "width": 1579,
+          "height": 806
+        },
+        "options": [
+          {
+            "t": "1/12"
+          },
+          {
+            "t": "1413"
+          },
+          {
+            "t": "1/69"
+          },
+          {
+            "t": "14I7 8"
+          },
+          {
+            "t": "TU87"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b1-q46",
+        "topic": "Block 1 / Question 46",
+        "stem": "A 45-year-old man who has five children comes to the physician to discuss a vasectomy and asks about what to expect. of the following is most likely to occur during the first 4 weeks following the procedure?",
+        "scan": {
+          "n": 46,
+          "width": 1579,
+          "height": 262
+        },
+        "options": [
+          {
+            "t": "Atrophy of the testes"
+          },
+          {
+            "t": "Erectile disorder"
+          },
+          {
+            "t": "Numbness of the posterior scrotum"
+          },
+          {
+            "t": "Presence of viable sperm in ejaculate"
+          },
+          {
+            "t": "Significantly decreased volume of ejaculate"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q47",
+        "topic": "Block 1 / Question 47",
+        "stem": "Activation of T lymphocytes is initiated when processed antigen binds to the T lymphocyte receptor on the cell membrane, and phospholipase C is activated. This results in production of which of the following components of signal transduction?",
+        "scan": {
+          "n": 47,
+          "width": 1579,
+          "height": 231
+        },
+        "options": [
+          {
+            "t": "Cyclic AMP"
+          },
+          {
+            "t": "Cyclic GMP"
+          },
+          {
+            "t": "Diacylglycerol"
+          },
+          {
+            "t": "Interleukin-2 (IL-2)"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q48",
+        "topic": "Block 1 / Question 48",
+        "stem": "A 70-year-old woman has increasing weakness, weight loss, generalized lymph node enlargement, and hepatosplenomegaly. Laboratory studies show absolute lymphocytosis with the majority of cells being CD5+. The patient also has a mild antiglobulin-positive hemolytic anemia. Karyotype is normal. VVhich of the following is the most likely diagnosis?",
+        "scan": {
+          "n": 48,
+          "width": 1579,
+          "height": 413
+        },
+        "options": [
+          {
+            "t": "Acute lymphoblastic leukemia"
+          },
+          {
+            "t": "Acute promyelocytic leukemia"
+          },
+          {
+            "t": "Chronic lymphocytic leukemia"
+          },
+          {
+            "t": "Chronic myeloid leukemia"
+          },
+          {
+            "t": "Fanconi's anemia"
+          },
+          {
+            "t": "Hairy cell leukemia"
+          },
+          {
+            "t": "Myelodysplastic syndrome"
+          },
+          {
+            "t": "Myeloid metaplasia with myelofibrosis"
+          },
+          {
+            "t": "Polycythemia vera"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b1-q49",
+        "topic": "Block 1 / Question 49",
+        "stem": "Neutrophils produce reactive oxygen compounds following the phagocytosis of bacteria. Which of the following enzymes protects body tissues against these highly reactive oxygen compounds?",
+        "scan": {
+          "n": 49,
+          "width": 1579,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "Cyclooxygenase"
+          },
+          {
+            "t": "Lipoxygenase"
+          },
+          {
+            "t": "Myeloperoxidase"
+          },
+          {
+            "t": "Superoxide dismutase"
+          },
+          {
+            "t": "Xanthine oxidase"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b1-q50",
+        "topic": "Block 1 / Question 50",
+        "stem": "A 55-year-old man with a long history of poorly controlled hypertension suddenly develops severe retrosternal chest pain that radiates into the upper back between the scapulae. On examination he has diaphoresis and severe shortness of breath. Pulse is 125/min and regular, and blood pressure is 130/60 mm Hg in the left arm and 80/50 mm Hg in the right arm. There are diffuse, wet, inspiratory crackles in both lung fields, distant heart sounds, and a previously undetected grade 2/6, blowing, early diastolic murmur in the second right and third left intercostal spaces adjacent to the sternum. The most likely diagnosis is",
+        "scan": {
+          "n": 50,
+          "width": 1579,
+          "height": 383
+        },
+        "options": [
+          {
+            "t": "dissecting aortic aneurysm"
+          },
+          {
+            "t": "myocardial infarction"
+          },
+          {
+            "t": "pericarditis with tamponade"
+          },
+          {
+            "t": "pulmonary embolism"
+          },
+          {
+            "t": "ruptured chordae tendineae"
+          },
+          {
+            "t": "ventricular septal rupture"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "name": "Block 2",
+    "questions": [
+      {
+        "id": "b2-q01",
+        "topic": "Block 2 / Question 1",
+        "stem": "A 40-year-old man is brought to the emergency department after being exposed to ozone and nitrogen dioxide at a factory. He dies shortly thereafter. At autopsy, examination tissue taken from a lung biopsy suggests damage to his alveolar epithelium. If he had survived, this layer would have likely been regenerated within several weeks by which of the following cells?",
+        "scan": {
+          "n": 51,
+          "width": 932,
+          "height": 172,
+          "maskY": 158
+        },
+        "options": [
+          {
+            "t": "Clara cells"
+          },
+          {
+            "t": "Endothelial cells"
+          },
+          {
+            "t": "Reticular cells"
+          },
+          {
+            "t": "Type I pneumocytes"
+          },
+          {
+            "t": "Type II pneumocytes"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b2-q02",
+        "topic": "Block 2 / Question 2",
+        "stem": "A 32-year-old man has had malaise, a low-grade and a 4.5-kg (10-Ib) weight loss past months. He has unilateral cervical lymphadenopathy. Laboratory studies show 14 33% Mean corpuscular volume 80 un? Reticulocyte count 05% ‘Serum iron 25 Total iron-binding capacity 150 g/dL. (N=250-460) Examination tissue obtained on biopsy of a lymph node shows Hodgkin's disease, nodular sclerosing type. The most likely cause of the anemiais",
+        "scan": {
+          "n": 52,
+          "width": 932,
+          "height": 364,
+          "maskY": 350
+        },
+        "options": [
+          {
+            "t": "abnormal utilization of iron"
+          },
+          {
+            "t": "extravascular hemolysis"
+          },
+          {
+            "t": "folate deficiency"
+          },
+          {
+            "t": "iron deficiency"
+          },
+          {
+            "t": "marrow aplasia"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q03",
+        "topic": "Block 2 / Question 3",
+        "stem": "A 25-year-old man is brought to the emergency department because of palpitations and anxiety. A friend says the patient was smoking \"crack\" eatlier the evening. Blood pressure is 180/110 mmn Hg and pulse is 120/min. ECG shows sinus tachycardia. Which of the following is the most likely cause of these findings?",
+        "scan": {
+          "n": 53,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Block of neurotransmitter uptake at the presynaptic nerve terminal"
+          },
+          {
+            "t": "Excess release of acetylcholine at neuromuscular junctions"
+          },
+          {
+            "t": "Increased metabolism of neurotransmitters within neuromuscular junctions"
+          },
+          {
+            "t": "Increased release of neurotransmitters at the presynaptic nerve terminals"
+          },
+          {
+            "t": "Release of endorphins and enkephalins into the circulation"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q04",
+        "topic": "Block 2 / Question 4",
+        "stem": "4, Normal are able to mount diverse to several thousands different antigens. This process is based primarily on which of the following DNA mechanisms?",
+        "scan": {
+          "n": 54,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Amplification"
+          },
+          {
+            "t": "Conformation"
+          },
+          {
+            "t": "Recombination"
+          },
+          {
+            "t": "Repair"
+          },
+          {
+            "t": "Replication"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q05",
+        "topic": "Block 2 / Question 5",
+        "stem": "The sulfonylureas their hypoglycemic effect by blocking which of the following channels?",
+        "scan": {
+          "n": 55,
+          "width": 932,
+          "height": 140
+        },
+        "options": [
+          {
+            "t": "Ca**"
+          },
+          {
+            "t": "cr"
+          },
+          {
+            "t": "K⁺"
+          },
+          {
+            "t": "Mg?*"
+          },
+          {
+            "t": "Nat*"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q06",
+        "topic": "Block 2 / Question 6",
+        "stem": "Eight hundred collisions occurred over 2 years in a city with a population of 600,000; 600 of these accidents were alcohol-related. During the same period, there were 400 fatalities due to motor vehicle of which 75% were alcohol-related Which of the following best represents the incidence of alcohol-related fatalities in this cornmunity?",
+        "scan": {
+          "n": 56,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "150 per 600,000"
+          },
+          {
+            "t": "300 per 600,000"
+          },
+          {
+            "t": "450 per 600,000"
+          },
+          {
+            "t": "600 per 600,000"
+          },
+          {
+            "t": "Unable to determine from available information"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b2-q07",
+        "topic": "Block 2 / Question 7",
+        "stem": "Which of the following hormones acts through receptors that contain tyrosine kinase?",
+        "scan": {
+          "n": 57,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "ADH (vasopressin)"
+          },
+          {
+            "t": "Aldosterone"
+          },
+          {
+            "t": "Calcitonin"
+          },
+          {
+            "t": "1,25-Dihydroxycholecalciferol"
+          },
+          {
+            "t": "Epinephrine"
+          },
+          {
+            "t": "Insulin"
+          },
+          {
+            "t": "Parathyroid hormone"
+          },
+          {
+            "t": "Thyroxine (Ta)"
+          }
+        ],
+        "answer": 5,
+        "explain": []
+      },
+      {
+        "id": "b2-q08",
+        "topic": "Block 2 / Question 8",
+        "stem": "A 39-year-old women with rheumatoid arthritis develops proteinuria after treatment with penicillamine. Examination of tissue obtained on renal biopsy shows diffuse fine granular deposits of IgG and C3 in the glomerular basement membrane. The most likely diagnosis is",
+        "scan": {
+          "n": 58,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "focal segmental sclerosis"
+          },
+          {
+            "t": "Goodpasture's syndrome"
+          },
+          {
+            "t": "IgA nephropathy"
+          },
+          {
+            "t": "membranous glomerulonephritis"
+          },
+          {
+            "t": "minimal change disease"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q09",
+        "topic": "Block 2 / Question 9",
+        "stem": "Antibodies that can pass from the mother the fetus through the placenta are of which class?",
+        "scan": {
+          "n": 59,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "IgA"
+          },
+          {
+            "t": "IgD"
+          },
+          {
+            "t": "IgE"
+          },
+          {
+            "t": "IgG"
+          },
+          {
+            "t": "laM"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q10",
+        "topic": "Block 2 / Question 10",
+        "stem": "Latent infection with which of the following viruses is associated with expression of some (but not all) viral genes in B lymphocytes?",
+        "scan": {
+          "n": 60,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "Epstein-Barr virus"
+          },
+          {
+            "t": "Hepatitis B virus"
+          },
+          {
+            "t": "Measles virus"
+          },
+          {
+            "t": "Simian virus 40"
+          },
+          {
+            "t": "Varicella-zoster virus"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q11",
+        "topic": "Block 2 / Question 11",
+        "stem": "A 28-year-old woman is brought to the emergency department after a motor vehicle accident in which her chest struck the steering wheel. Pulse is 125/min and blood pressure is 90/60 rim Hg. She is diaphoretic and has dyspnea on exertion. Head and neck veins are distended, Heart sounds are distant and there are no murmurs. The radial pulse pressure decreases abnormally during inspiration. The most likely diagnosis is",
+        "scan": {
+          "n": 61,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "cardiac tamponade"
+          },
+          {
+            "t": "hemorrhage from 4 ruptured descending aorta"
+          },
+          {
+            "t": "mitral valve prolapse"
+          },
+          {
+            "t": "pulmonary embolism"
+          },
+          {
+            "t": "rupture of a papillary muscle"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q12",
+        "topic": "Block 2 / Question 12",
+        "stem": "After a full course of immunization with a new consisting of a recombinant polypeptide, 10% of adults fail to make antibody to the polypeptide, The nonresponders have an increased frequency of one HLA type. What is the most likely explanation the failure this group to respond to",
+        "scan": {
+          "n": 62,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Failure of B lymphocytes to recognize the polypeptide"
+          },
+          {
+            "t": "Failure of T lymphocytes to recognize the polypeptide"
+          },
+          {
+            "t": "Lack of class | MHC presentation of the polypeptide"
+          },
+          {
+            "t": "Lack of class Il MHC presentation of the polypeptide"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q13",
+        "topic": "Block 2 / Question 13",
+        "stem": "i j if Ny ut f A f \\ 4 13. Aneonate is bon with the abnormality shown. Abnormally robust activity of which the following processes is the most likely cause of this matformation?",
+        "scan": {
+          "n": 63,
+          "width": 932,
+          "height": 470
+        },
+        "options": [
+          {
+            "t": "Angiogenesis"
+          },
+          {
+            "t": "Cell adhesion"
+          },
+          {
+            "t": "Cell migration"
+          },
+          {
+            "t": "Gastrulation"
+          },
+          {
+            "t": "Somitogenesis"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q14",
+        "topic": "Block 2 / Question 14",
+        "stem": "RON en oe 5 oe) Age ee A Ri ay est Wee Be See” ee Se” Pea aed cee 14. A 73-year-old woman has a 1-cm, scaly, raised lesion on the right side of the face. A photomicrograph of tissue obtained on biopsy of the excised lesion is shown. Use of which of the following is most likely to have prevented the development this lesion?",
+        "scan": {
+          "n": 64,
+          "width": 932,
+          "height": 534
+        },
+        "options": [
+          {
+            "t": "Conjugated estrogen"
+          },
+          {
+            "t": "Isoniazid"
+          },
+          {
+            "t": "Sunscreen"
+          },
+          {
+            "t": "Tretinoin cream"
+          },
+          {
+            "t": "Triarncinolone cream ;"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q15",
+        "topic": "Block 2 / Question 15",
+        "stem": "Which the following is the most likely consequence impaired synthesis of interleukin-1 (IL-1)?",
+        "scan": {
+          "n": 65,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "Enhanced phagocytic activity of circulating macrophages"
+          },
+          {
+            "t": "Enhanced production of antibody by B lymphocytes"
+          },
+          {
+            "t": "Impaired antigen processing by circulating macrophages"
+          },
+          {
+            "t": "Impaired function of T lymphocytes"
+          },
+          {
+            "t": "Impaired production of leukotrienes by neutrophils"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q16",
+        "topic": "Block 2 / Question 16",
+        "stem": "The drawing is of a cross section through the trunk of a human embryo at 5 weeks' gestation. Which labeled structure contains muscle precursor cells derived from the somites? B Cc | HY G FOE",
+        "scan": {
+          "n": 66,
+          "width": 932,
+          "height": 330
+        },
+        "options": [
+          {
+            "t": "Label A"
+          },
+          {
+            "t": "Label B"
+          },
+          {
+            "t": "Label C"
+          },
+          {
+            "t": "Label D"
+          },
+          {
+            "t": "Label E"
+          },
+          {
+            "t": "Label F"
+          },
+          {
+            "t": "Label G"
+          },
+          {
+            "t": "Label H"
+          },
+          {
+            "t": "Label I"
+          }
+        ],
+        "answer": 7,
+        "explain": []
+      },
+      {
+        "id": "b2-q17",
+        "topic": "Block 2 / Question 17",
+        "stem": "17-year-old boy with moderate mental retardation has macro-orchidism. Cytogenetic analysis shows a fragile site on the long arm of chromosome X. Which molecular defect is most likely associated with this abnormality?",
+        "scan": {
+          "n": 67,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "CGG repeat expansion"
+          },
+          {
+            "t": "Exon deletion"
+          },
+          {
+            "t": "Gene amplification"
+          },
+          {
+            "t": "Point mutation"
+          },
+          {
+            "t": "Splice site mutation"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q18",
+        "topic": "Block 2 / Question 18",
+        "stem": "A 1-week-old male neonate with a craniofacial deformity and pulmonary hypoplasia has not produced urine. Labor and delivery ‘were uncomplicated. His mother has hypertension and took various promotional samples of antihypertensive medications throughout the pregnancy. Which of the following antihypertensive drugs most likely caused the abnormality?",
+        "scan": {
+          "n": 68,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Atenolol"
+          },
+          {
+            "t": "Diltiazem"
+          },
+          {
+            "t": "Enalapril"
+          },
+          {
+            "t": "Hydrochlorothiazide"
+          },
+          {
+            "t": "Methyldopa"
+          },
+          {
+            "t": "Verapamil"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q19",
+        "topic": "Block 2 / Question 19",
+        "stem": "the lungs at areas of chronic pneumonitis with necrotizing arteritis and collections of epithelioid histiocytes. The most likely diagnosis is",
+        "scan": {
+          "n": 69,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "desquamative interstitial pneumonia"
+          },
+          {
+            "t": "Goodpasture's syndrome"
+          },
+          {
+            "t": "histiocytosis X"
+          },
+          {
+            "t": "idiopathic pulmonary fibrosis"
+          },
+          {
+            "t": "pulmonary alveolar proteinosis"
+          },
+          {
+            "t": "sarcoidosis"
+          },
+          {
+            "t": "Wegener’s granulomatosis"
+          }
+        ],
+        "answer": 6,
+        "explain": []
+      },
+      {
+        "id": "b2-q20",
+        "topic": "Block 2 / Question 20",
+        "stem": "A 50-year-old woman comes to the physician because of a visible painless lump in her neck past 6 months. is 80/min, respirations are 14/min, and blood pressure is 120/70 mm Hg. She has an enlarged, nontender thyroid gland. Initial thyroid function studies are normal. Her serum thyroid-stimulating hormone (TSH) concentration is 15 and serum thyroxine (T4) concentration is, 3.5 g/dL. Which of the following describes the most likely pathologic findings in her thyroid gland?",
+        "scan": {
+          "n": 70,
+          "width": 932,
+          "height": 192
+        },
+        "options": [
+          {
+            "t": "Absence of thyroglobulin"
+          },
+          {
+            "t": "Heavy lymphocyte infiltrate with germinal center formation"
+          },
+          {
+            "t": "Noncaseating granulomas"
+          },
+          {
+            "t": "Presence of an antibody that simulates the action of TSH"
+          },
+          {
+            "t": "Regenerative nodules with lakes of excess thyroid proteins"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q21",
+        "topic": "Block 2 / Question 21",
+        "stem": "A 65-year-old woman develops a proximal deep venous thrombosis 1 week after an elective total hip replacement. Whats the mechanism of intravenous heparin in treating this disorder?",
+        "scan": {
+          "n": 71,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Activation of plasmin"
+          },
+          {
+            "t": "Facilitation of inactivation of thrombin by antithrombin Ill"
+          },
+          {
+            "t": "Inhibition of activation of tissue plasminogen"
+          },
+          {
+            "t": "Inhibition of vitamin K-dependent coagulation factors"
+          },
+          {
+            "t": "Reversible inhibition of protein C and protein S activity"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q22",
+        "topic": "Block 2 / Question 22",
+        "stem": "The anticodon of yeast is 5-AGC-3’. Which of the following is most likely to be a serine codon?",
+        "scan": {
+          "n": 72,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "5°-ACG-3°"
+          },
+          {
+            "t": "5°-CCG-3°"
+          },
+          {
+            "t": "5′-GCU-3′"
+          },
+          {
+            "t": "5’-UAG-3°"
+          },
+          {
+            "t": "5’-UCG-3’"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q23",
+        "topic": "Block 2 / Question 23",
+        "stem": "Which the following drugs is a skeletal muscle retaxant by a direct action on excitation-contraction coupling rather than an effect central nervous systern?",
+        "scan": {
+          "n": 73,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Baclofen"
+          },
+          {
+            "t": "Benztropine"
+          },
+          {
+            "t": "Bromocriptine"
+          },
+          {
+            "t": "Dantrolene"
+          },
+          {
+            "t": "Diazepam"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q24",
+        "topic": "Block 2 / Question 24",
+        "stem": "Which the following cells share a common progenitor cell with macrophages?",
+        "scan": {
+          "n": 74,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "Astrocytes"
+          },
+          {
+            "t": "Ependymal cells"
+          },
+          {
+            "t": "Microglia"
+          },
+          {
+            "t": "Muller's fibers"
+          },
+          {
+            "t": "Oligodendrocytes"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q25",
+        "topic": "Block 2 / Question 25",
+        "stem": "A clone of cancer cells is resistant to vincristine, doxorubicin, and dactinomycin but not to methotrexate and various alkylating agents The mechanism of resistance is most likely involve",
+        "scan": {
+          "n": 75,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "absence of superoxide dismutase"
+          },
+          {
+            "t": "altered DNA polymerase"
+          },
+          {
+            "t": "enhanced drug transport out of the cell"
+          },
+          {
+            "t": "inability to form polyglutamates"
+          },
+          {
+            "t": "increased DNase"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q26",
+        "topic": "Block 2 / Question 26",
+        "stem": "A 70-year-old man has severe atherosclerotic disease of the abdominal aorta that obstructs the ostia of the superior and inferior mesenteric arteries. He has episodes of abdominal pain and bloody Which of following regions of the bowel is likely to be most severely affected?",
+        "scan": {
+          "n": 76,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Ascending colon"
+          },
+          {
+            "t": "Descending colon"
+          },
+          {
+            "t": "Hepatic flexure"
+          },
+          {
+            "t": "Splenic flexure"
+          },
+          {
+            "t": "Transverse colon"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q27",
+        "topic": "Block 2 / Question 27",
+        "stem": "After taking an overdose of propranolol, a 35-year-old woman develops sinus bradycardia and syncope. In order to stimulate the same second messenger system that is activated by B-adrenergic receptors, which the following drugs will be most effective to increase her heart rate?",
+        "scan": {
+          "n": 77,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "ADH (vasopressin)"
+          },
+          {
+            "t": "Atrial natriuretic peptide"
+          },
+          {
+            "t": "Clonidine"
+          },
+          {
+            "t": "Glucagon"
+          },
+          {
+            "t": "Phenephrine"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q28",
+        "topic": "Block 2 / Question 28",
+        "stem": "A 35-year-old woman at 18 gestation has an increased serum a-fetoprotein concentration. Which of the following has the greatest influence in determining the predictive value of this test for neural tube defects?",
+        "scan": {
+          "n": 78,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Concentration of a-fetoprotein in maternal serum"
+          },
+          {
+            "t": "Maternal history of monozygotic twin pregnancies"
+          },
+          {
+            "t": "Prevalence of neural tube defects in the population in question"
+          },
+          {
+            "t": "Sensitivity of the test"
+          },
+          {
+            "t": "Specificity of the test"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q29",
+        "topic": "Block 2 / Question 29",
+        "stem": "A the lesion indicated the arrow in the figure is expected to have which of the following types of hernianopia?",
+        "scan": {
+          "n": 79,
+          "width": 932,
+          "height": 446
+        },
+        "options": [
+          {
+            "t": "Binasal"
+          },
+          {
+            "t": "Biternporal"
+          },
+          {
+            "t": "Homonymous"
+          },
+          {
+            "t": "Monocular"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q30",
+        "topic": "Block 2 / Question 30",
+        "stem": "The ability of endothelial cells to inhibit platelet aggregation is mediated in part by the metabolism of cell membrane-derived arachidonic acid by which of the following?",
+        "scan": {
+          "n": 80,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Anaerobic glycolysis"
+          },
+          {
+            "t": "Cyclooxygenase pathway"
+          },
+          {
+            "t": "Glutathione reductase pathway"
+          },
+          {
+            "t": "Lysosomal enzymes pathway"
+          },
+          {
+            "t": "Mixed function oxidase pathway"
+          },
+          {
+            "t": "Tricarboxylic acid pathway"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q31",
+        "topic": "Block 2 / Question 31",
+        "stem": "A 36-year-old man has acute pain in the right upper arm and shoulder. Acute supraspinatus tendinitis is suspected. Which of the following physical examination maneuvers of the right shoulder is most likely to reproduce the pain, thus supporting the diagnosis?",
+        "scan": {
+          "n": 81,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Abduction"
+          },
+          {
+            "t": "Adduction"
+          },
+          {
+            "t": "Extension"
+          },
+          {
+            "t": "External rotation"
+          },
+          {
+            "t": "Flexion"
+          },
+          {
+            "t": "Internal rotation"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q32",
+        "topic": "Block 2 / Question 32",
+        "stem": "A physician is in an elevator with three residents and overhears their conversation. \"How could you make such a mistake?\" one asks another. \"You knew Mr. Morris was allergic to penicillin!\" he continues. \"You know the antibiotic cross reacts with penicillin. Now he has a rash everywherel You'd better hope he doesn't develop respiratory problems. We are all going to get sued!\" Which of the following is the most appropriate response for the physician?",
+        "scan": {
+          "n": 82,
+          "width": 932,
+          "height": 208
+        },
+        "options": [
+          {
+            "t": "Advise the residents to report this as an adverse drug reaction"
+          },
+          {
+            "t": "Ascertain which ward the patientis on so that he can review the chart"
+          },
+          {
+            "t": "Ask the resident which antibiotic was used so that he does not make a similar mistake"
+          },
+          {
+            "t": "Get off the elevator at the next floor"
+          },
+          {
+            "t": "Ignore the conversation"
+          },
+          {
+            "t": "Remind the residents that discussions about patients should be kept private"
+          }
+        ],
+        "answer": 5,
+        "explain": []
+      },
+      {
+        "id": "b2-q33",
+        "topic": "Block 2 / Question 33",
+        "stem": "A 23-year-old man comes to the physician's office health maintenance examination. He mentions that he is having difficulty meeting new people at graduate school because he feels inadequate. He has always had difficulty socializing with people because he feels they will ridicule him, He is sensitive about criticism. The likely personality disorder",
+        "scan": {
+          "n": 83,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "antisocial"
+          },
+          {
+            "t": "avoidant"
+          },
+          {
+            "t": "borderline"
+          },
+          {
+            "t": "schizoid"
+          },
+          {
+            "t": "schizotypal"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q34",
+        "topic": "Block 2 / Question 34",
+        "stem": "Which of the following human cells is 1M and haploid?",
+        "scan": {
+          "n": 84,
+          "width": 932,
+          "height": 246
+        },
+        "options": [
+          {
+            "t": "Germinal epithelial cell"
+          },
+          {
+            "t": "Primary spermatocyte"
+          },
+          {
+            "t": "Spermatid"
+          },
+          {
+            "t": "Type A1 spermatogonium"
+          },
+          {
+            "t": "Type B spermatogonium"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q35",
+        "topic": "Block 2 / Question 35",
+        "stem": "Which the following components the second-messenger cascade is directly responsible for release of intracellular stores of Ca’*?",
+        "scan": {
+          "n": 85,
+          "width": 932,
+          "height": 160
+        },
+        "options": [
+          {
+            "t": "Cyclic AMP."
+          },
+          {
+            "t": "Diacylglycerol"
+          },
+          {
+            "t": "G-protein"
+          },
+          {
+            "t": "Inositol 1,4,5-trisphosphate"
+          },
+          {
+            "t": "Nitric oxide"
+          },
+          {
+            "t": "Protein kinase"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q36",
+        "topic": "Block 2 / Question 36",
+        "stem": "A 35-year-old man who takes street drugs intravenously develops fever, cough, and hemoptysis. the chest bilateral infiltrates. Echocardiogram discloses a 1-crn mass that is attached to the tricuspid valve. Blood culture grows yeast. The most likely causal organism is",
+        "scan": {
+          "n": 86,
+          "width": 932,
+          "height": 175
+        },
+        "options": [
+          {
+            "t": "Aspergillus flavus"
+          },
+          {
+            "t": "Candida albicans"
+          },
+          {
+            "t": "Cryptococcus neoformans"
+          },
+          {
+            "t": "Histoplasma capsulatum"
+          },
+          {
+            "t": "Mucor species"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b2-q37",
+        "topic": "Block 2 / Question 37",
+        "stem": "A 2-year-old girl is brought the emergency department 90 minutes a drug her mother's purse. On the child is sedated; respirations and blood pressure are normal. Which of following drugs is likely to the sedation?",
+        "scan": {
+          "n": 87,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Acetylcysteine"
+          },
+          {
+            "t": "Amyl nitrate"
+          },
+          {
+            "t": "Apomorphine"
+          },
+          {
+            "t": "Atropine"
+          },
+          {
+            "t": "Flumazenil"
+          },
+          {
+            "t": "Haloperidol"
+          },
+          {
+            "t": "Naloxone"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b2-q38",
+        "topic": "Block 2 / Question 38",
+        "stem": "Compared with a person who follows a lacto-ovo vegetarian diet, a person whose vegetarian diet does not permit intake of milk or eggs is most likely to have a deficiency of",
+        "scan": {
+          "n": 88,
+          "width": 932,
+          "height": 156
+        },
+        "options": [
+          {
+            "t": "folate"
+          },
+          {
+            "t": "vitamin A"
+          },
+          {
+            "t": "vitamin B12 (cyanocobalamin)"
+          },
+          {
+            "t": "vitamin C"
+          },
+          {
+            "t": "vitamin D"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q39",
+        "topic": "Block 2 / Question 39",
+        "stem": "The binding specificity for extracellular matrix proteins, such as fibronectin and larninin, to cell membranes depends on which the following classes of proteins?",
+        "scan": {
+          "n": 89,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Collagen"
+          },
+          {
+            "t": "Elastin"
+          },
+          {
+            "t": "Integrin"
+          },
+          {
+            "t": "Microfibrillin"
+          },
+          {
+            "t": "Proteoglycan"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q40",
+        "topic": "Block 2 / Question 40",
+        "stem": "A 68-year-old wornan has breast cancer that metastatic to the nodes. The tumor is excised and chemotherapy, including cyclophosphamide and tamoxifen, is started, Which of the following mechanisms best explains the likely beneficial effect of tamoxifen in this patient?",
+        "scan": {
+          "n": 90,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Competition with cytoplasmic estrogen receptors"
+          },
+          {
+            "t": "Enhancement of cyclophosphamide cytotoxic effect therapy"
+          },
+          {
+            "t": "Inhibition of residual estrogen synthesis by the ovaries and adrenal glands"
+          },
+          {
+            "t": "Retardation of tumor growth by its androgenic activity"
+          },
+          {
+            "t": "Stimulation of membrane-bound progestin receptors"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q41",
+        "topic": "Block 2 / Question 41",
+        "stem": "A 45-year-old man has nausea, vomiting, and abdorninal pain. He has tachycardia, absent bowel sounds, and involuntary guarding and rebound of the abdomen. The most likely cause of findings is",
+        "scan": {
+          "n": 91,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "cholecystitis"
+          },
+          {
+            "t": "gastritis"
+          },
+          {
+            "t": "gastroenteritis"
+          },
+          {
+            "t": "peritonitis"
+          },
+          {
+            "t": "small bowel obstruction"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q42",
+        "topic": "Block 2 / Question 42",
+        "stem": "man has a ‘-week history of shortness of breath without fever, chills, or cough. Breath sounds are decreased in the left lower lobe, and there is decreased vocal and tactile fremitus and dullness to percussion in this area. The most likely diagnosis is",
+        "scan": {
+          "n": 92,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "bronchiectasis"
+          },
+          {
+            "t": "bronchospasm"
+          },
+          {
+            "t": "emphysema"
+          },
+          {
+            "t": "interstitial infiltrate"
+          },
+          {
+            "t": "lobar consolidation"
+          },
+          {
+            "t": "pleural effusion"
+          },
+          {
+            "t": "pneumothorax"
+          }
+        ],
+        "answer": 5,
+        "explain": []
+      },
+      {
+        "id": "b2-q43",
+        "topic": "Block 2 / Question 43",
+        "stem": "A 23-year-old woman with a history of asthma comes to the physician's office because she has had progressive wheezing the past 2 days. Which of the following drugs is most likely to induce bronchodilation in this patient by activation of adenylyl cyclase?",
+        "scan": {
+          "n": 93,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Albuterol"
+          },
+          {
+            "t": "Beclomethasone dipropionate"
+          },
+          {
+            "t": "Cromolyn sodium"
+          },
+          {
+            "t": "Ipratropium bromide"
+          },
+          {
+            "t": "Theophylline"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q44",
+        "topic": "Block 2 / Question 44",
+        "stem": "A full-term male neonate is born with a 4x4-cm mass posterior to the right sternocleidomastoid muscle. uncomplicated and Apgar scores were 9 and 9 at 1 and 5 minutes, respectively. The mass is unilocular and filled with watery fluid; no other abnormalities are present. The most likely diagnosis is",
+        "scan": {
+          "n": 94,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "branchial cyst"
+          },
+          {
+            "t": "cystic hygroma"
+          },
+          {
+            "t": "preauricular sinus"
+          },
+          {
+            "t": "thyroglossal duct cyst"
+          },
+          {
+            "t": "Zenker's diverticulum"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q45",
+        "topic": "Block 2 / Question 45",
+        "stem": "Mutations in the transmembrane conductance regulator (CFTR) protein the following ion transport mechanisms?",
+        "scan": {
+          "n": 95,
+          "width": 932,
+          "height": 158
+        },
+        "options": [
+          {
+            "t": "Ca**-activated CF secretion"
+          },
+          {
+            "t": "Ca?**-activated Cr uptake"
+          },
+          {
+            "t": "Cyclic AMP (cAMP)-stimulated Cl⁻ secretion"
+          },
+          {
+            "t": "cAMP-stimulated Na* secretion"
+          },
+          {
+            "t": "cAMP-stimulated Na* uptake"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q46",
+        "topic": "Block 2 / Question 46",
+        "stem": "I u saat ray 4 7 2 Ww 46. In the family represented by the pedigree, affected persons have a disease characterized by mitochondrially inherited late-onset optic atrophy. Assuming that the family and personal medical history of the partner is unremarkable, the risk for optic atrophy develop in the male child of IV-9 is closest to",
+        "scan": {
+          "n": 96,
+          "width": 932,
+          "height": 430
+        },
+        "options": [
+          {
+            "t": "0%"
+          },
+          {
+            "t": "25%"
+          },
+          {
+            "t": "50%"
+          },
+          {
+            "t": "15%"
+          },
+          {
+            "t": "100%"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b2-q47",
+        "topic": "Block 2 / Question 47",
+        "stem": "man undergoes resection of his entire stomach for intractable bleeding from a gastric ulcer. After recovery, he is at increased for which the following?",
+        "scan": {
+          "n": 97,
+          "width": 932,
+          "height": 158
+        },
+        "options": [
+          {
+            "t": "Copper deficiency"
+          },
+          {
+            "t": "Vitamin A deficiency"
+          },
+          {
+            "t": "Vitamin Bg (pyridoxine) deficiency"
+          },
+          {
+            "t": "Vitamin B12 (cyanocobalamin) deficiency"
+          },
+          {
+            "t": "Vitamin C deficiency"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q48",
+        "topic": "Block 2 / Question 48",
+        "stem": "An asymptomatic 65-year-old woman comes to the gynecologist for a routine examination. Physical examination shows 4 left adnexal enlargement not present 1 year ago. Which of the following is the most likely diagnosis?",
+        "scan": {
+          "n": 98,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Endometriosis"
+          },
+          {
+            "t": "Leiomyoma"
+          },
+          {
+            "t": "Ovarian tumor"
+          },
+          {
+            "t": "Polycystic ovarian disease"
+          },
+          {
+            "t": "Ruptured luteal cyst"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b2-q49",
+        "topic": "Block 2 / Question 49",
+        "stem": "A 87-year-old wornan has renal cell carcinoma confined the fascia the right kidney. During nephrectomy using a posterolateral approach, which the following layers is normally incised?",
+        "scan": {
+          "n": 99,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Costal pleura"
+          },
+          {
+            "t": "Diaphragmatic pleura"
+          },
+          {
+            "t": "Parietal peritoneum"
+          },
+          {
+            "t": "Transversalis fascia"
+          },
+          {
+            "t": "Visceral peritoneum"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b2-q50",
+        "topic": "Block 2 / Question 50",
+        "stem": "Fructose 2,6-bisphosphate regulates which step in the diagram? A B Glucose Glucose Glycogen D c| Gp y Fatty acids CO; and HO",
+        "scan": {
+          "n": 100,
+          "width": 932,
+          "height": 312
+        },
+        "options": [
+          {
+            "t": "Label A"
+          },
+          {
+            "t": "Label B"
+          },
+          {
+            "t": "Label C"
+          },
+          {
+            "t": "Label D"
+          },
+          {
+            "t": "Label E"
+          },
+          {
+            "t": "Label F"
+          },
+          {
+            "t": "Label G"
+          },
+          {
+            "t": "Label H"
+          },
+          {
+            "t": "Label I"
+          },
+          {
+            "t": "Label J"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      }
+    ]
+  },
+  {
+    "id": "b3",
+    "name": "Block 3",
+    "questions": [
+      {
+        "id": "b3-q01",
+        "topic": "Block 3 / Question 1",
+        "stem": "An obese 82-year-old woman with a 20-year history type 2 diabetes mellitus has been taking glyburide orally for the past 5 years Metformin is added to her regimen, Because she is taking metformin, she is increased risk which the following’?",
+        "scan": {
+          "n": 101,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Diabetic ketoacidosis"
+          },
+          {
+            "t": "Lactic acidosis"
+          },
+          {
+            "t": "Metabolic alkalosis"
+          },
+          {
+            "t": "Renal tubular acidosis"
+          },
+          {
+            "t": "Respiratory alkalosis"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q02",
+        "topic": "Block 3 / Question 2",
+        "stem": "A 4-yeat-old boy has had constipation and painful defecation since birth. Impacted fecal matter is palpable in the lower abdomen. Examination tissue obtained on biopsy of the rectum shows absence of cells of the myenteric plexus. The most likely cause is a defect in which of the following developmental events?",
+        "scan": {
+          "n": 102,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Alar plate maturation"
+          },
+          {
+            "t": "Anterior neuropore closure"
+          },
+          {
+            "t": "Neural crest migration"
+          },
+          {
+            "t": "Paravertebral ganglion formation"
+          },
+          {
+            "t": "Posterior neuropore closure"
+          },
+          {
+            "t": "Recanalization of the bowel"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q03",
+        "topic": "Block 3 / Question 3",
+        "stem": "man has initiating urination. Digital rectal examination shows an enlarged, prostate. An assay serum prostate-specific antigen is 3.5 ug/L (reference range = 0-5). Examination of tissue obtained on biopsy of the prostate is most likely to show",
+        "scan": {
+          "n": 103,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "adenocarcinoma"
+          },
+          {
+            "t": "chronic prostatitis"
+          },
+          {
+            "t": "epithelial dysplasia"
+          },
+          {
+            "t": "glandular hyperplasia"
+          },
+          {
+            "t": "leiornyoma"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q04",
+        "topic": "Block 3 / Question 4",
+        "stem": "Four after cholecystectomy removal gallstones, a 43-year-old woman has of After endoscopic sphincterotomny, the episodes of colic do not recur. Which of the following defects in the sphincter of Oddi best explains this patient's course?",
+        "scan": {
+          "n": 104,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Inability of smooth muscle to contract"
+          },
+          {
+            "t": "Inability of the enteric nervous system to activate excitatory motoneurons"
+          },
+          {
+            "t": "Loss of enteric inhibitory motor innervation"
+          },
+          {
+            "t": "Refiux of duodenal contents into the common bile duct"
+          },
+          {
+            "t": "Release of vasoactive intestinal polypeptide"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q05",
+        "topic": "Block 3 / Question 5",
+        "stem": "Several clinical trials have suggested that retinoic acid can induce remission in patients with acute promyelocytic leukemia. Such remission is related to the ability of retinoic acid to promote which of the following?",
+        "scan": {
+          "n": 105,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Differentiation of leukemic cells"
+          },
+          {
+            "t": "Differentiation of monocytes into macrophages"
+          },
+          {
+            "t": "Generation of cytotoxic T lymphocytes"
+          },
+          {
+            "t": "Production of interferon"
+          },
+          {
+            "t": "Repair of DNA damage"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q06",
+        "topic": "Block 3 / Question 6",
+        "stem": "A 76-year-old women has pain on the right side of the trunk. Examination shows a vesicular rash involving the T-10 to T-12 dermatomes. Which of following is a characteristic of the most likely organism?",
+        "scan": {
+          "n": 106,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Absence of an envelope"
+          },
+          {
+            "t": "Double-stranded DNA"
+          },
+          {
+            "t": "Negative-stranded RNA"
+          },
+          {
+            "t": "Positive-stranded RNA"
+          },
+          {
+            "t": "Prion-like structure"
+          },
+          {
+            "t": "Single-stranded DNA"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q07",
+        "topic": "Block 3 / Question 7",
+        "stem": "Sudden withdrawal from which of the following substances is most likely to produce a life-threatening syndrome in a person dependent on that substance?",
+        "scan": {
+          "n": 107,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Amphetamine"
+          },
+          {
+            "t": "Cocaine"
+          },
+          {
+            "t": "Heroin"
+          },
+          {
+            "t": "Methylphenidate"
+          },
+          {
+            "t": "Secobarbital"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q08",
+        "topic": "Block 3 / Question 8",
+        "stem": "A 2-year-old child has a in the lower gastrointestinal tract. A Meckel's diverticulum is surgically resected, What kind of ectopic tissue is most likely to be presentin the",
+        "scan": {
+          "n": 108,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Biliary"
+          },
+          {
+            "t": "Colonic"
+          },
+          {
+            "t": "Duodenal"
+          },
+          {
+            "t": "Gastric"
+          },
+          {
+            "t": "Splenic"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q09",
+        "topic": "Block 3 / Question 9",
+        "stem": "A 74-year-old man has a cough. On auscultation the right the patient's spoken \"ee\" sounds more like \"ay.\" Which of the following conditions on the right is most likely?",
+        "scan": {
+          "n": 109,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Bronchopleural fistula"
+          },
+          {
+            "t": "Lower lobe consolidation"
+          },
+          {
+            "t": "Middle lobe atelectasis"
+          },
+          {
+            "t": "Pleural effusion"
+          },
+          {
+            "t": "Pleural plaque"
+          },
+          {
+            "t": "Pneumothorax"
+          },
+          {
+            "t": "Sequestration"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q10",
+        "topic": "Block 3 / Question 10",
+        "stem": "A 50-year-old wornan with a history of hypertension suddenly develops a severe headache and collapses while shopping. She is intubated and mechanical ventilation is started because of irregular respirations. A CT scan of the head shows a massive intracerebral hemorrhage with blood extending into the ventricles and subarachnoid space. The following moming she is unresponsive to all stimuli Her pupils are fixed and dilated, oculocephalic reflexes are absent, and she has no spontaneous respirations. An EEG confirms electrocerebral inactivity. Which of the following best describes her level of neurologic functioning?",
+        "scan": {
+          "n": 110,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Brain death"
+          },
+          {
+            "t": "Cataplexy"
+          },
+          {
+            "t": "Limbic encephalopathy"
+          },
+          {
+            "t": "Persistent vegetative state"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q11",
+        "topic": "Block 3 / Question 11",
+        "stem": "An asymptomatic 42-year-old man with essential hypertension is started on an angiotensin-converting enzyme inhibitor. Which the following shows the most likely effect of treatment on circulating levels of aldosterone, renin, and bradykinin’? Aldosterone Renin.",
+        "scan": {
+          "n": 111,
+          "width": 932,
+          "height": 242
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          },
+          {
+            "t": "Table row F"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q12",
+        "topic": "Block 3 / Question 12",
+        "stem": "A §5-year-old man is exposed to malathion while working on a farm. After successful treatment of cholinergic symptoms with atropine, he continues to have difficulty breathing and muscle weakness. Which of the following is the most appropriate treatment?",
+        "scan": {
+          "n": 112,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Gallamine"
+          },
+          {
+            "t": "Hexamethonium"
+          },
+          {
+            "t": "Mecamylamine"
+          },
+          {
+            "t": "Pilocarpine"
+          },
+          {
+            "t": "Pralidoxime"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q13",
+        "topic": "Block 3 / Question 13",
+        "stem": "During contraction of striated muscle, the thick and thin filaments alter their relationship with each other and the sarcomere shortens Which the following bands is most likely maintain a constant length during muscle contraction?",
+        "scan": {
+          "n": 113,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "A"
+          },
+          {
+            "t": "H"
+          },
+          {
+            "t": "|"
+          },
+          {
+            "t": "M"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q14",
+        "topic": "Block 3 / Question 14",
+        "stem": "A 32-year-old man has a family history of bleeding, Partial thromboplastin and bleeding times are prolonged, aggregation of platelets with ristocetin is absent, and factor Vill (antihemophilic factor) concentration is decreased. The most likely diagnosis is",
+        "scan": {
+          "n": 114,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "deficiency of antithrombin Ill"
+          },
+          {
+            "t": "disseminated intravascular coagulation"
+          },
+          {
+            "t": "hemophilia A"
+          },
+          {
+            "t": "hepatic failure"
+          },
+          {
+            "t": "von Willebrand disease"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q15",
+        "topic": "Block 3 / Question 15",
+        "stem": "A 35-year-old wornan has had twelve 0.5 to 1.5-cm lesions on her neck, trunk, and limbs for the past 5 years. A lesion on her arm is shown. Which the following is the most likely diagnosis?",
+        "scan": {
+          "n": 115,
+          "width": 932,
+          "height": 372
+        },
+        "options": [
+          {
+            "t": "Chronic hepatic disease"
+          },
+          {
+            "t": "Cushing's syndrome"
+          },
+          {
+            "t": "HIV infection"
+          },
+          {
+            "t": "Melatonin excess"
+          },
+          {
+            "t": "Neurofibromatosis"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q16",
+        "topic": "Block 3 / Question 16",
+        "stem": "A 56-year-old man has had fever and pleuritic chest pain for 1 day. He was admitted to the hospital 3 weeks ago because of an acute transmural infarction. He has taken a B-adrenergic blocking agent and aspirin since being discharged. A friction rub is heard over his precordium. Which of the following is the most likely cause of the current findings?",
+        "scan": {
+          "n": 116,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Adverse drug effect"
+          },
+          {
+            "t": "Aortic dissection"
+          },
+          {
+            "t": "Autoimmune reaction"
+          },
+          {
+            "t": "Postviral inflammation"
+          },
+          {
+            "t": "Recurrent ischemia"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q17",
+        "topic": "Block 3 / Question 17",
+        "stem": "A 23-year-old man recently emigrated from Costa Rica is admitted the emergency department with selzures. Findings on examination of his cerebrospinal fluid are within the reference range. A CT scan of the head shows numerous cortical lesions with some have surrounding edema. The life cycle of the parasite causing these lesions involves",
+        "scan": {
+          "n": 117,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "the bite of a blackfly to human"
+          },
+          {
+            "t": "the bite of a mosquito to human"
+          },
+          {
+            "t": "the bite of a sandfly to human"
+          },
+          {
+            "t": "passage through cows"
+          },
+          {
+            "t": "passage through pigs"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q18",
+        "topic": "Block 3 / Question 18",
+        "stem": "A 22-year-old wornan comes to the emergency department because she has had fever, dysuria, and flank pain for the past 2 days. Vital signs are Rectal temperature 39.4 C (103 F) 130/min Respirations Blood pressure 90/55 mm Hg She has anuria. Blood cultures grow Escherichia coli. Intravenous broad-spectrum is started. Which of following cytokines contribute to her current illness?",
+        "scan": {
+          "n": 118,
+          "width": 932,
+          "height": 315
+        },
+        "options": [
+          {
+            "t": "Interleukin-2 (IL-2) and interferon-y"
+          },
+          {
+            "t": "IL-3 and IL-7"
+          },
+          {
+            "t": "IL-4 and IL-5"
+          },
+          {
+            "t": "IL-10 and IL-12"
+          },
+          {
+            "t": "Tumor necrosis factor-α and IL-1"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q19",
+        "topic": "Block 3 / Question 19",
+        "stem": "DNA source Father Mother Sister1 Sister Brother Proband BT BT BT BT BT BT 19. A 3.year-old boy suspected of having an X-linked immunodeficiency. To establish the pattern of transmission this genetic defect, DNA is extracted from the T and B lymphocytes of his parents, his two sisters ages 5 and 7 years, and his 3-month-old brother. After restriction enzyme digestion, the digested DNA is subjected to gel electrophoresis and probed with a DNA marker that distinguishes the maternal and paternal chromosome alleles. The results are shown. Based on this DNA the following statements is correct conceming the inheritance of this genetic deficiency?",
+        "scan": {
+          "n": 119,
+          "width": 932,
+          "height": 393
+        },
+        "options": [
+          {
+            "t": "The brother has inherited the defective gene"
+          },
+          {
+            "t": "Both parents can transmit the defective gene"
+          },
+          {
+            "t": "Sister 1 is 4 carrier"
+          },
+          {
+            "t": "Sister 2 is a carrier"
+          },
+          {
+            "t": "Both sisters are carriers"
+          },
+          {
+            "t": "Neither sister is a carrier"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q20",
+        "topic": "Block 3 / Question 20",
+        "stem": "A 25-year-old woman, gravida 1, para 0, who is Rh-negative, delivers a full-term Rh-positive neonate. The mother is given anti-Rho(D) immune globulin immediately post partum. During her second pregnancy 3 years later, she is screened each trimester for Rho(D) antibodies. An indirect antiglobulin during third trimester indicates presence of anti-Rha(D) antibodies in her serum. Which the following is the most likely mechanism occurrence of these maternal antibodies?",
+        "scan": {
+          "n": 120,
+          "width": 932,
+          "height": 178
+        },
+        "options": [
+          {
+            "t": "Anamnestic production of maternal anti-Rho{D) immunoglobulin"
+          },
+          {
+            "t": "Intrauterine transplacental fetal maternal hemorrhages during the second pregnancy"
+          },
+          {
+            "t": "Residual circulating prophylactic anti-Rho(D) immunoglobulin"
+          },
+          {
+            "t": "Transplacental passage of fetal IgG anti-Rh,{D) antibodies"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q21",
+        "topic": "Block 3 / Question 21",
+        "stem": "il (Lcell disease), the enzyme catalyzing formation of mannose 6-phosphate, the signal transfer to lysosomes, is missing. Proteins destined for the lysosome are most likely be found in which the following locations in patients with this disease?",
+        "scan": {
+          "n": 121,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Endoplasmic reticulum"
+          },
+          {
+            "t": "Extracellular space"
+          },
+          {
+            "t": "Golgi complex"
+          },
+          {
+            "t": "Mitochondria"
+          },
+          {
+            "t": "Nucleus"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q22",
+        "topic": "Block 3 / Question 22",
+        "stem": "A 60-year-old woman with osteoarthritis has recurrence of pain and stiffness in her joints. She is afebrile. The most appropriate therapy is",
+        "scan": {
+          "n": 122,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "allopurinol"
+          },
+          {
+            "t": "aspirin"
+          },
+          {
+            "t": "colchicine"
+          },
+          {
+            "t": "estrogen"
+          },
+          {
+            "t": "probenecid"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q23",
+        "topic": "Block 3 / Question 23",
+        "stem": "A 32-year-old woman with fibrosis is most likely minimize the work of breathing by using which of the following breathing patterns? Respiratory Tidal frequency",
+        "scan": {
+          "n": 123,
+          "width": 932,
+          "height": 331
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          },
+          {
+            "t": "Table row F"
+          },
+          {
+            "t": "Table row G"
+          },
+          {
+            "t": "Table row H"
+          },
+          {
+            "t": "Table row I"
+          }
+        ],
+        "answer": 6,
+        "explain": []
+      },
+      {
+        "id": "b3-q24",
+        "topic": "Block 3 / Question 24",
+        "stem": "A S-year-old boyis brought the physician's office because of pharynaitis. Culture of a swab from the throat grows a B-hemolytic gram-positive coccus in chains. Which the following components of the microbe is responsible for this organism's shape?",
+        "scan": {
+          "n": 124,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Glycoprotein"
+          },
+          {
+            "t": "Lipopolysaccharide"
+          },
+          {
+            "t": "Lipoteichoic acid"
+          },
+          {
+            "t": "Peptidoglycan"
+          },
+          {
+            "t": "Polysaccharide"
+          },
+          {
+            "t": "Teichoic acid"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q25",
+        "topic": "Block 3 / Question 25",
+        "stem": "During an experiment on the cough reflex in hurnans, a subject inhales air containing different amounts of particles impact and adhere to mucus primarily in the trachea. Blockade of of the following afferent pathways would most likely prevent this subject's reflex to initiate @ cough?",
+        "scan": {
+          "n": 125,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Glossopharyngeal"
+          },
+          {
+            "t": "Laryngeal"
+          },
+          {
+            "t": "Olfactory"
+          },
+          {
+            "t": "Trigeminal"
+          },
+          {
+            "t": "Vagal"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q26",
+        "topic": "Block 3 / Question 26",
+        "stem": "A 38-year-old woman undergoes surgical repair a hip fracture. She has for the past 20 high doses of inhaled and oral medications for severe asthma. During surgical repair, severe osteoporosis is noted, Long-term administration of which of the following drugs is most likely to have caused the osteoporosis?",
+        "scan": {
+          "n": 126,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Albuterol"
+          },
+          {
+            "t": "Cromolyn sodium"
+          },
+          {
+            "t": "|pratropium"
+          },
+          {
+            "t": "Prednisone"
+          },
+          {
+            "t": "Theophylline"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q27",
+        "topic": "Block 3 / Question 27",
+        "stem": "A 23-year-old woman has had intermittent since the birth of her first child 5 years ago. She received 10 units of blood during delivery. Her skin is thick and doughy. She has no energy andiis depressed. Which of the following is the most cause of het symptoms?",
+        "scan": {
+          "n": 127,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Adrenocortical insufficiency"
+          },
+          {
+            "t": "Chronic fatigue syndrome"
+          },
+          {
+            "t": "Hemochromatosis"
+          },
+          {
+            "t": "HIV infection"
+          },
+          {
+            "t": "Pituitary necrosis"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q28",
+        "topic": "Block 3 / Question 28",
+        "stem": "A married couple in their mid-20s comes to the physician for evaluation infertility. They say they have had sexual relations 2 to 3 times per for the past Which of the following is the most appropriate next step for the physician?",
+        "scan": {
+          "n": 128,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Ask the couple what they mean by \"sexual relations\""
+          },
+          {
+            "t": "Perform a gynecologic examination on the wife"
+          },
+          {
+            "t": "Perform a testicular examination on the husband"
+          },
+          {
+            "t": "Refer the couple for marital counseling"
+          },
+          {
+            "t": "Suggest that the husband undergo fertility evaluation"
+          },
+          {
+            "t": "Suggest that the wife undergo fertility evaluation"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q29",
+        "topic": "Block 3 / Question 29",
+        "stem": "A 50-year-old man who recently immigrated to the USA from Russia develops fever, swelling of the neck, and difficulty swallowing. His vaccination history is uncertain. of the throat shows a gray membrane across the pharynx. The pathogen responsible this infection most likely acquires its virulence through which the following genetic events?",
+        "scan": {
+          "n": 129,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Acquisition of a transposon"
+          },
+          {
+            "t": "Chromosomal mutation"
+          },
+          {
+            "t": "Conjugation"
+          },
+          {
+            "t": "Recombination"
+          },
+          {
+            "t": "Transduction"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b3-q30",
+        "topic": "Block 3 / Question 30",
+        "stem": "A 53-year-old woman comes to the clinic because of a 1-week history of pain and buming on urination. She is homeless and has a poor diet. The physician gives her enough trimethoprim-sulfamethoxazole to last 2 weeks. Because of her inadequate diet, she is at increased risk for which of the following adverse effects of this drug?",
+        "scan": {
+          "n": 130,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Cardiomyopathy"
+          },
+          {
+            "t": "Megaloblastic anemia"
+          },
+          {
+            "t": "Ototoxicity"
+          },
+          {
+            "t": "Seizures"
+          },
+          {
+            "t": "Systemic lupus erythematosus"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q31",
+        "topic": "Block 3 / Question 31",
+        "stem": "A 22-year-old college who has been treated for anxiety and depressed mood for 6 weeks develops episodes in which she feels lightheaded and Pulse is 110/min, and blood pressure is 110/70 mm Hg while lying down and 85/60 mm Hg while standing. Which the following drugs is most likely have caused the orthostatic hypotension?",
+        "scan": {
+          "n": 131,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Alprazolam"
+          },
+          {
+            "t": "Amitriptyline"
+          },
+          {
+            "t": "Buspirone"
+          },
+          {
+            "t": "Diazepam"
+          },
+          {
+            "t": "Fluoxetine"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q32",
+        "topic": "Block 3 / Question 32",
+        "stem": "A series of experiments is performed determine mechanism by which a pharmacologic agent traverses cell membranes and accumulates within target cells. The rate of transport depends on the concentration of the drug only. When the extracellular concentration of the agent exceeds 10 mM, no further increase in the rate of uptake is observed. Structurally similar compounds pass through the cell membrane, a lower rate. Quabain, an inhibitor Na‘/K* to Which of following is the most likely mechanism by which this agent enters cells?",
+        "scan": {
+          "n": 132,
+          "width": 932,
+          "height": 213
+        },
+        "options": [
+          {
+            "t": "Antiport"
+          },
+          {
+            "t": "Facilitated diffusion"
+          },
+          {
+            "t": "lon-gated coupling"
+          },
+          {
+            "t": "Simple diffusion"
+          },
+          {
+            "t": "Symport"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q33",
+        "topic": "Block 3 / Question 33",
+        "stem": "15: 3 ‘25. = ° ¢ 7258 8 6 em $s é 50: ° o24 68 0 2 Elimination half-hour (h) 33. The bar chart shows the distribution of elimination half-life of theophylline for adults (solid) and children (striped). Which the following characteristics of children best explains these data?",
+        "scan": {
+          "n": 133,
+          "width": 932,
+          "height": 476
+        },
+        "options": [
+          {
+            "t": "Hepatic metabolism is faster"
+          },
+          {
+            "t": "Oral absorption is poorer"
+          },
+          {
+            "t": "Renal secretion is lower"
+          },
+          {
+            "t": "Theophylline is less potent"
+          },
+          {
+            "t": "Volume of distribution is larger"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q34",
+        "topic": "Block 3 / Question 34",
+        "stem": "A year-old boy an unknown quantity iron sulfate tablets that his mother was for anemia following childbirth. The most likely consequence this ingestion is,",
+        "scan": {
+          "n": 134,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "gastric bleeding"
+          },
+          {
+            "t": "metabolic alkalosis"
+          },
+          {
+            "t": "polycythemia"
+          },
+          {
+            "t": "respiratory depression"
+          },
+          {
+            "t": "urinary retention"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q35",
+        "topic": "Block 3 / Question 35",
+        "stem": "An experimental drug is administered a human subject with congestive Within minutes intravenous administration, there is a measurable decrease in cardiac preload and cardiac afterload, and an increase in glomerular filtration rate. The effects of the drug are most similar to those produced by which of the following?",
+        "scan": {
+          "n": 135,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "ADH (vasopressin)"
+          },
+          {
+            "t": "Aldosterone"
+          },
+          {
+            "t": "Angiotensin Il"
+          },
+          {
+            "t": "Atrial natriuretic peptide"
+          },
+          {
+            "t": "Insulin"
+          },
+          {
+            "t": "Norepinephrine"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q36",
+        "topic": "Block 3 / Question 36",
+        "stem": "A 56-year-old man who has colon cancer is being treated with 5-fluorouracil. Which of the following is the mechanism of the antineoplastic action of this drug?",
+        "scan": {
+          "n": 136,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "Binding free dihydrofolate"
+          },
+          {
+            "t": "Inhibiting carbarnoyl phosphate synthetase |"
+          },
+          {
+            "t": "Inhibiting ribonucleotide reductase activity"
+          },
+          {
+            "t": "Inhibiting thymidylate synthetase activity"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q37",
+        "topic": "Block 3 / Question 37",
+        "stem": "A 36:year-old woman has had type 1 diabetes melitus for 20 years and microalbuminuria for 3 years. Which of the following findings is most likely on examination of tissue obtained on renal biopsy?",
+        "scan": {
+          "n": 137,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Corticomedullary cysts"
+          },
+          {
+            "t": "Diffuse glomerulosclerosis"
+          },
+          {
+            "t": "Endothelial cell proliferation"
+          },
+          {
+            "t": "Glomerular crescents"
+          },
+          {
+            "t": "Glomerular leukocytic infiltration"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q38",
+        "topic": "Block 3 / Question 38",
+        "stem": "The concentration of sodium in the blood is affected by a hormone secreted by cells in which labeled zone in the photomicrograph? SO i) ade) Si BETA JPL eee te 8 MES {A ae ee % eee",
+        "scan": {
+          "n": 138,
+          "width": 932,
+          "height": 466
+        },
+        "options": [
+          {
+            "t": "Label A"
+          },
+          {
+            "t": "Label B"
+          },
+          {
+            "t": "Label C"
+          },
+          {
+            "t": "Label D"
+          },
+          {
+            "t": "Label E"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q39",
+        "topic": "Block 3 / Question 39",
+        "stem": "A 27-year-old woman has a ‘week history of increased frequency, dysuria, and intermittent suprapubic pain that have become worse the past 3 days. Examination of her urine is most likely show",
+        "scan": {
+          "n": 139,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "acid-fast organisms"
+          },
+          {
+            "t": "budding yeast forms"
+          },
+          {
+            "t": "fungal hyphae"
+          },
+          {
+            "t": "gram-negative bacilli"
+          },
+          {
+            "t": "gram-positive cocci"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q40",
+        "topic": "Block 3 / Question 40",
+        "stem": "Poliovirus can be grown in cultured monkey kidney cells through repeated passages, resulting in virus thatis no longer neurovirulent. This virus can be used as a vaccine because ithas become",
+        "scan": {
+          "n": 140,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "attenuated"
+          },
+          {
+            "t": "defective"
+          },
+          {
+            "t": "inactivated"
+          },
+          {
+            "t": "latent"
+          },
+          {
+            "t": "recombinant"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q41",
+        "topic": "Block 3 / Question 41",
+        "stem": "A 26-year-old wornan has a 3-week history of joint pain and a photosensitive rash on her face and other exposed parts of her body Which the is most in confirming the diagnosis?",
+        "scan": {
+          "n": 141,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Antibodies against native DNA (double-stranded DNA)"
+          },
+          {
+            "t": "Antibodies against rubella virus"
+          },
+          {
+            "t": "Erythrocyte sedimentation rate"
+          },
+          {
+            "t": "Leukocyte count"
+          },
+          {
+            "t": "Rheumatoid factor assay"
+          },
+          {
+            "t": "Serologic test for syphilis"
+          },
+          {
+            "t": "Total hemolytic complement concentration"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q42",
+        "topic": "Block 3 / Question 42",
+        "stem": "A bacterium harboring a 15,000-base pair (bp) plasmid that encodes resistance to tetracycline and ampicillin segregates mutants that lose resistance to either drug. Each independent mutant plasmid appears to increase in size by approximately 5200 bp. Which molecular event best explains these findings?",
+        "scan": {
+          "n": 142,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Formation of plasmid concatemers"
+          },
+          {
+            "t": "Formation of pyrimidine dimers"
+          },
+          {
+            "t": "Homologous recombination"
+          },
+          {
+            "t": "Insertion of a transposon"
+          },
+          {
+            "t": "Slip-stranded DNA replication errors"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q43",
+        "topic": "Block 3 / Question 43",
+        "stem": "A 24-year-old man is broughtto the emergency department after being stabbed in the chest. Examination shows a stab wound in the fourth intercostal space on the left, immediately lateral to the sternum. Which of the following structures is most likely injured?",
+        "scan": {
+          "n": 143,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Pulmonary trunk"
+          },
+          {
+            "t": "Right atrium"
+          },
+          {
+            "t": "Right ventricle"
+          },
+          {
+            "t": "Superior vena cava"
+          },
+          {
+            "t": "Thoracic aorta"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q44",
+        "topic": "Block 3 / Question 44",
+        "stem": "A 61-year-old man has a 3-month history of dull, aching pain on the left side of his chest. Which of the following is the most appropriate next step in evaluation of this patient?",
+        "scan": {
+          "n": 144,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Ask him about his past medical history"
+          },
+          {
+            "t": "Ask him about his farnily history"
+          },
+          {
+            "t": "Ask him for additional details about his chest pain"
+          },
+          {
+            "t": "Order an exercise stress test"
+          },
+          {
+            "t": "Perform a cardiovascular examination"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q45",
+        "topic": "Block 3 / Question 45",
+        "stem": "A pharmaceutical company has developed a drug that prevents egress of Mg** from the N-methyLD-aspartate (NMDA) receptor. What is the most likely effect of this drug in a patient with an acute stroke?",
+        "scan": {
+          "n": 145,
+          "width": 932,
+          "height": 157
+        },
+        "options": [
+          {
+            "t": "Decreased risk for seizures due to hypomagnesemia"
+          },
+          {
+            "t": "Facilitation of Ca** entry into the neuron and enhancement of excitotoxin-mediated cell death"
+          },
+          {
+            "t": "Hyperpolarization of membrane and conduction block"
+          },
+          {
+            "t": "Ca²⁺"
+          },
+          {
+            "t": "Rapid depolarization of mernbrane with lowering of the seizure threshold"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b3-q46",
+        "topic": "Block 3 / Question 46",
+        "stem": "by eT. 46. Nine months ago, a 60-year-old man had a myocardial infarction of his left Recovery uneventful. A of the area of infarction is shown. Which of the following macrophage products is primarily responsible for the in the area surrounding X?",
+        "scan": {
+          "n": 146,
+          "width": 932,
+          "height": 507
+        },
+        "options": [
+          {
+            "t": "Fibroblast growth factor"
+          },
+          {
+            "t": "Formylated peptides"
+          },
+          {
+            "t": "Interferon-y"
+          },
+          {
+            "t": "Leukotriene Dg"
+          },
+          {
+            "t": "Neutral proteases"
+          },
+          {
+            "t": "Nitric oxide"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b3-q47",
+        "topic": "Block 3 / Question 47",
+        "stem": "y = 47. The 17-year-old boy shown in the photograph is brought the physician after having a tonic-clonic seizure. Which the following additional findings is most likely be disclosed on detailed history-taking?",
+        "scan": {
+          "n": 147,
+          "width": 932,
+          "height": 368
+        },
+        "options": [
+          {
+            "t": "Episodes of hypomania"
+          },
+          {
+            "t": "Episodes of severe depression"
+          },
+          {
+            "t": "Family history of alcoholism"
+          },
+          {
+            "t": "Special education beginning in first grade"
+          },
+          {
+            "t": "Special education beginning in tenth grade"
+          }
+        ],
+        "answer": 3,
+        "explain": [
+          "A case of TUBEROUS SCLEROSIS.",
+          "Skin lesion is ANGIOFIBROMA.",
+          "They have mental retardation, seizures .",
+          "We have to give them special education in first grade.Ans is D"
+        ]
+      },
+      {
+        "id": "b3-q48",
+        "topic": "Block 3 / Question 48",
+        "stem": "A 42-year-old man with pneumococcal pneumonia has acute fibrinous pleuritis. Which of the following proteolytic enzymes is required to eliminate the exudate and restore normal pleural anatomy?",
+        "scan": {
+          "n": 148,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Collagenase"
+          },
+          {
+            "t": "Plasmin"
+          },
+          {
+            "t": "Stromeolysin"
+          },
+          {
+            "t": "Thrombin"
+          },
+          {
+            "t": "Trypsin"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b3-q49",
+        "topic": "Block 3 / Question 49",
+        "stem": "A neonate with swelling of the neck has a decreased serum thyroxine (Ta) concentration and an increased serum thyroid-stimulating hormone concentration. Which of following agents chronically ingested by the mother the pregnancy the likely cause of these findings?",
+        "scan": {
+          "n": 149,
+          "width": 932,
+          "height": 176
+        },
+        "options": [
+          {
+            "t": "Corticosteroids"
+          },
+          {
+            "t": "Propranolol"
+          },
+          {
+            "t": "Propylthiouracil"
+          },
+          {
+            "t": "Thyroxine (T4)"
+          },
+          {
+            "t": "Triiodothyronine (T3)"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b3-q50",
+        "topic": "Block 3 / Question 50",
+        "stem": "As the result of a fall onto a hard surface, 20-year-old woman sustains a fracture of the medial humeral epicondyle, and a nerve is injured. Which action will be most affected by this nerve injury?",
+        "scan": {
+          "n": 150,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Adduction of all digits"
+          },
+          {
+            "t": "Extension of all digits"
+          },
+          {
+            "t": "Flexion of all digits"
+          },
+          {
+            "t": "Pronation of the forearm"
+          },
+          {
+            "t": "Supination of the forearm"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      }
+    ]
+  },
+  {
+    "id": "b4",
+    "name": "Block 4",
+    "questions": [
+      {
+        "id": "b4-q01",
+        "topic": "Block 4 / Question 1",
+        "stem": "1, A68-year-old man has heterozygous familial hypercholesterolemia. Which the following agents will decrease plasma VLDL and LDL concentrations but will cause cutaneous vasodilation that subsides with repeated doses?",
+        "scan": {
+          "n": 151,
+          "width": 932,
+          "height": 214
+        },
+        "options": [
+          {
+            "t": "Niacin"
+          },
+          {
+            "t": "Nitric oxide"
+          },
+          {
+            "t": "Prostacyclin (PGl2)"
+          },
+          {
+            "t": "Prostaglandin E2"
+          },
+          {
+            "t": "Substance P"
+          },
+          {
+            "t": "Thyroxine (T4)"
+          },
+          {
+            "t": "Vasoactive intestinal polypeptide"
+          },
+          {
+            "t": "Vitamin Bg (pyridoxine)"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q02",
+        "topic": "Block 4 / Question 2",
+        "stem": "ee ery eee eee ee) 2. Which of the following is the unique function of the central aggregate of particles (marked by X) in the freeze-fracture image?",
+        "scan": {
+          "n": 152,
+          "width": 932,
+          "height": 534
+        },
+        "options": [
+          {
+            "t": "Adhesion"
+          },
+          {
+            "t": "Communication"
+          },
+          {
+            "t": "Motility"
+          },
+          {
+            "t": "Permeability F"
+          }
+        ],
+        "answer": 1,
+        "explain": [
+          "Gap junction"
+        ]
+      },
+      {
+        "id": "b4-q03",
+        "topic": "Block 4 / Question 3",
+        "stem": "The genotype of the cells of the chorionic that the hurnan placenta is",
+        "scan": {
+          "n": 153,
+          "width": 932,
+          "height": 118
+        },
+        "options": [
+          {
+            "t": "fetal"
+          },
+          {
+            "t": "maternal"
+          },
+          {
+            "t": "maternal and fetal"
+          },
+          {
+            "t": "paternal"
+          }
+        ],
+        "answer": 0,
+        "explain": [
+          "fetal component.",
+          "1.cytotrophoblast....inner layer of chorionic villi\t2. Syncytiotrophoblast...outer layer..........secrete HCG"
+        ]
+      },
+      {
+        "id": "b4-q04",
+        "topic": "Block 4 / Question 4",
+        "stem": "A 28-year-old woman is scheduled to undergo surgical repair an aortic malformation. A ganglionic blocking agent is administered before the procedure to decrease her blood pressure. The hypotension is achieved by binding of the drug at which of the following receptors?",
+        "scan": {
+          "n": 154,
+          "width": 932,
+          "height": 197
+        },
+        "options": [
+          {
+            "t": "ay-Adrenergic"
+          },
+          {
+            "t": "a2-Adrenergic"
+          },
+          {
+            "t": "B1-Adrenergic"
+          },
+          {
+            "t": "B2-Adrenergic"
+          },
+          {
+            "t": "Muscarinic"
+          },
+          {
+            "t": "Nicotinic"
+          }
+        ],
+        "answer": 5,
+        "explain": []
+      },
+      {
+        "id": "b4-q05",
+        "topic": "Block 4 / Question 5",
+        "stem": "A 60-year-old man develops cirrhosis. He had multiple blood severe trauma in 1985. He has no history of jaundice or hepatitis. Serologic tests and polymerase chain reactions on his blood will most likely show evidence of infection with which hepatitis virus?",
+        "scan": {
+          "n": 155,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "A"
+          },
+          {
+            "t": "B"
+          },
+          {
+            "t": "C"
+          },
+          {
+            "t": "D (delta)"
+          },
+          {
+            "t": "E"
+          }
+        ],
+        "answer": 2,
+        "explain": [
+          "viral family Flavivirus,enveloped SS+=HCVcommon cause of posttransfusion hepatities and hepatities among the IV drug abuser"
+        ]
+      },
+      {
+        "id": "b4-q06",
+        "topic": "Block 4 / Question 6",
+        "stem": "Over the past 6 months, a 54-year-old woman has had several episodes of nervousness in which her heart pounds and her skin becomes clammy. She has also had difficulty sleeping and recently developed hypertension. The most liely cause is a neoplasm in which structure labeled on the cross-sectional drawing of the abdomen atthe level of T-12 to L-1? A [i Nae hc Cc AW E R L",
+        "scan": {
+          "n": 156,
+          "width": 932,
+          "height": 425
+        },
+        "options": [
+          {
+            "t": "Label A"
+          },
+          {
+            "t": "Label B"
+          },
+          {
+            "t": "Label C"
+          },
+          {
+            "t": "Label D"
+          },
+          {
+            "t": "Label E"
+          },
+          {
+            "t": "Label F"
+          },
+          {
+            "t": "Label G"
+          },
+          {
+            "t": "Label H"
+          },
+          {
+            "t": "Label I"
+          }
+        ],
+        "answer": 7,
+        "explain": []
+      },
+      {
+        "id": "b4-q07",
+        "topic": "Block 4 / Question 7",
+        "stem": "+50 z = 2 | 8 £ 2 5 3 6 ° 1 2 Time (msec) 7. The graph shows the action potential in a typical nerve cell. Which of the following best describes the relationship between membrane permeabilities (P) in the hatched region of the curve?",
+        "scan": {
+          "n": 157,
+          "width": 932,
+          "height": 470
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q08",
+        "topic": "Block 4 / Question 8",
+        "stem": "A 40-year-old women has recurrent calcium-containing renal calculi. Which of the following strategies is most likely to decrease her risk for forming additional",
+        "scan": {
+          "n": 158,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Administration of a thiazide diuretic"
+          },
+          {
+            "t": "Alkalinization of the urine"
+          },
+          {
+            "t": "Ingestion of a high-oxalate diet"
+          },
+          {
+            "t": "Ingestion of a high-protein diet"
+          },
+          {
+            "t": "Restriction of fluid intake"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q09",
+        "topic": "Block 4 / Question 9",
+        "stem": "Which the following best describes the movernent of Na* and K* during one cycle of the Na*-k* pump (ATPase) in neurons? Nat",
+        "scan": {
+          "n": 159,
+          "width": 932,
+          "height": 212
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q10",
+        "topic": "Block 4 / Question 10",
+        "stem": "A 30-year-old wornan has a 10-month history of a whitish discharge from both breasts. Her last menstrual period was @ months ago. She had a bilateral tubal ligation 4 years ago the birth of her third child. Palpation of the breasts discloses no masses. Whitish fluid is expressed bilaterally on compression of the nipples. The most likely diagnosis is",
+        "scan": {
+          "n": 160,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "bilateral mastitis"
+          },
+          {
+            "t": "intraductal carcinoma of the breast"
+          },
+          {
+            "t": "metastatic carcinoma of the breast"
+          },
+          {
+            "t": "pituitary adenoma"
+          },
+          {
+            "t": "premature menopause"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q11",
+        "topic": "Block 4 / Question 11",
+        "stem": "A.45-year-old man develops a fever 4 days after an abdominal operation. Blood cultures grow Staphylococcus aureus. Which of the following is the most likely site of infection from which the organism gained access the blood stream’?",
+        "scan": {
+          "n": 161,
+          "width": 932,
+          "height": 155
+        },
+        "options": [
+          {
+            "t": "Anterior nares"
+          },
+          {
+            "t": "Sputum"
+          },
+          {
+            "t": "Stool"
+          },
+          {
+            "t": "Urine"
+          },
+          {
+            "t": "Wound"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q12",
+        "topic": "Block 4 / Question 12",
+        "stem": "A 10-year-old gitl has fatigue, and easy show. 6.6 gidL (N=11.8~-15) 20% (N=36-45%) Leukocyte count 1300/mm? count ‘A photomicrograph of bone marrow obtained on biopsy shown. The most likely diagnosis is",
+        "scan": {
+          "n": 162,
+          "width": 932,
+          "height": 366
+        },
+        "options": [
+          {
+            "t": "aleukemic leukemia"
+          },
+          {
+            "t": "aplastic anemia"
+          },
+          {
+            "t": "immune thrombocytopenic purpura"
+          },
+          {
+            "t": "myelofibrosis"
+          },
+          {
+            "t": "vitamin By (cyanocobalamin) deficiency"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q13",
+        "topic": "Block 4 / Question 13",
+        "stem": "A 22-year-old wornan is participating in a study that measures renal function. Evaluation of serum and urine shows the following: Serum Urine Na* (mEq) 140 100 K* (mEq/L) 4 50 Glucose (mg/dL) 100 0 Creatinine 1 100 p-Aminohippuric acid (mgimL) 0.1 50 Assuming 4 urine flow of 1 mLimin, which of the following best represents her filtration fraction?",
+        "scan": {
+          "n": 163,
+          "width": 932,
+          "height": 336
+        },
+        "options": [
+          {
+            "t": "10"
+          },
+          {
+            "t": ".20"
+          },
+          {
+            "t": "30"
+          },
+          {
+            "t": "40"
+          },
+          {
+            "t": "50"
+          }
+        ],
+        "answer": 1,
+        "explain": [
+          "FF=GFR/RPFGFR= C creat= (100x1)/1=100RPF=C PAH= (50x1)/0.1=500--> FF= 100/500=0.20"
+        ]
+      },
+      {
+        "id": "b4-q14",
+        "topic": "Block 4 / Question 14",
+        "stem": "Anew analgesic drug decrease pain at sites of acute inflammation is to be developed. This action can be achieved by creating an antagonist which of the following inflammatory mediators?",
+        "scan": {
+          "n": 164,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Bradykinin"
+          },
+          {
+            "t": "C5a"
+          },
+          {
+            "t": "Histamine"
+          },
+          {
+            "t": "Interleukin-2 (IL-2)"
+          },
+          {
+            "t": "Prostacyclin"
+          },
+          {
+            "t": "Transforming growth factor"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q15",
+        "topic": "Block 4 / Question 15",
+        "stem": "A.40-year-old woman discovers a breast mass during self-examination. Ata routine health maintenance examination 2 months ago, her physician had told her all findings were normal. After having a mammogram thatis suspicious for breast cancer, the patient begins to wonder if her physician failed notice the lump during the examination 2 months ago. She is to sue the under which of the following circumstances?",
+        "scan": {
+          "n": 165,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Occurrence of breast cancer"
+          },
+          {
+            "t": "Poor communication between the patient and physician"
+          },
+          {
+            "t": "Potential financial reward for the patient"
+          },
+          {
+            "t": "Strong pressure from family members"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q16",
+        "topic": "Block 4 / Question 16",
+        "stem": "A 28-year-old wornan develops temperatures to 39.4 C (103 F) and substernal chest pain 3 days after being treated by her dentist for gingivitis. An x-ray film of the chest shows an enlarged cardiac silhouette, On pericardiocentesis, 250 mL of cloudy fluid containing large numbers of neutrophils is removed. Which of the following is most likely on examination of the fluid?",
+        "scan": {
+          "n": 166,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Acid-fast bacilli"
+          },
+          {
+            "t": "Budding yeast forms"
+          },
+          {
+            "t": "DNA virus"
+          },
+          {
+            "t": "Gram-negative bacilli"
+          },
+          {
+            "t": "Gram-positive cocci"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q17",
+        "topic": "Block 4 / Question 17",
+        "stem": "The nucleotide sequence encoding amino acids near amino terminus of a 10- kd protein is 5’- ACT GAT TGC This, sequence is mutated by insertion of a single nucleotide (A) in the second codon and becomes 5’- ACT GAA TTG Which of the following consequences this mutation is",
+        "scan": {
+          "n": 167,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Altered cell-cycle checkpoint"
+          },
+          {
+            "t": "Decreased rate of transcription"
+          },
+          {
+            "t": "Protein truncation"
+          },
+          {
+            "t": "Single amino acid substitution"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q18",
+        "topic": "Block 4 / Question 18",
+        "stem": "A 3-year-old boy has an abdominal cryptorchid testis that cannot be brought into the scrotal sac. The should be removed decrease his risk for which of the following?",
+        "scan": {
+          "n": 168,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Abnormal hormonal secretion"
+          },
+          {
+            "t": "Infection"
+          },
+          {
+            "t": "Intestinal obstruction"
+          },
+          {
+            "t": "Malignancy"
+          },
+          {
+            "t": "Psychological impairment"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q19",
+        "topic": "Block 4 / Question 19",
+        "stem": "An 18-year-old man attempts suicide by taking 15 g of acetaminophen. Four after the overdose, high levels of acetaminophen are found in the plasma. The most appropriate therapy is",
+        "scan": {
+          "n": 169,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "hemodialysis"
+          },
+          {
+            "t": "oral administration of aspirin"
+          },
+          {
+            "t": "oral administration of N-acetylcysteine"
+          },
+          {
+            "t": "respiratory support and watchful waiting"
+          },
+          {
+            "t": "urinary alkalinization and forced diuresis"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q20",
+        "topic": "Block 4 / Question 20",
+        "stem": "B-Hexosaminidase is made up of a and B subunits. Tay-Sachs disease is due to a mutation in the gene, and Sanahoff disease is due to @ mutation in the B subunit gene. Ifa carrier of Tay-Sachs disease marries a carrier of Sandhoff disease, what is the probability that their first child will have either disease?",
+        "scan": {
+          "n": 170,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "0%"
+          },
+          {
+            "t": "12.5%"
+          },
+          {
+            "t": "25%"
+          },
+          {
+            "t": "50%"
+          },
+          {
+            "t": "100%"
+          }
+        ],
+        "answer": 0,
+        "explain": [
+          "These are AR diseases so both parents should be carrier for the same gene in order to conceive a child with that particular disease"
+        ]
+      },
+      {
+        "id": "b4-q21",
+        "topic": "Block 4 / Question 21",
+        "stem": "Actively dividing fibroblasts in culture are transferred from a 37 C incubator a 0 C ice bath, and 10® M colchicine is added to the culture medium, After 20 minutes, many cells have been arrested in mitosis, Which of the following cytoskeletal proteins is most likely to be involved?",
+        "scan": {
+          "n": 171,
+          "width": 932,
+          "height": 250
+        },
+        "options": [
+          {
+            "t": "Actin"
+          },
+          {
+            "t": "Desmin"
+          },
+          {
+            "t": "Dynein"
+          },
+          {
+            "t": "Keratin"
+          },
+          {
+            "t": "Kinesin"
+          },
+          {
+            "t": "Lamins"
+          },
+          {
+            "t": "Myosin"
+          },
+          {
+            "t": "Neurofilament proteins"
+          },
+          {
+            "t": "Tubulin"
+          }
+        ],
+        "answer": 8,
+        "explain": []
+      },
+      {
+        "id": "b4-q22",
+        "topic": "Block 4 / Question 22",
+        "stem": "Which of the following antimicrobial agents is most likely to be administered orally for the treatment of potentially serious systemic infections because of its predictable bioavailability?",
+        "scan": {
+          "n": 172,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Amphotericin B"
+          },
+          {
+            "t": "Ciprofloxacin"
+          },
+          {
+            "t": "Gentamicin"
+          },
+          {
+            "t": "Polymyxin B"
+          },
+          {
+            "t": "Vancomycin"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q23",
+        "topic": "Block 4 / Question 23",
+        "stem": "A 19-year-old college hematuria and proteinuria. Approximately weeks ago, he had superficial cellulitis of the right proximal thigh and buttocks. His condition is most likely be secondary infection with",
+        "scan": {
+          "n": 173,
+          "width": 932,
+          "height": 158
+        },
+        "options": [
+          {
+            "t": "Escherichia coli"
+          },
+          {
+            "t": "Pseudomonas aeruginosa"
+          },
+          {
+            "t": "Staphylococcus aureus"
+          },
+          {
+            "t": "Staphylococcus epidermidis"
+          },
+          {
+            "t": "Streptococcus pyogenes (group A)"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q24",
+        "topic": "Block 4 / Question 24",
+        "stem": "A 27-year-old man recurrent peptic disease has a small pancreatic neoplasm produces large amounts of gastrin. While awaiting operation, the patient should be treated with",
+        "scan": {
+          "n": 174,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "chenodeoxycholic acid"
+          },
+          {
+            "t": "methacholine"
+          },
+          {
+            "t": "metoclopramide"
+          },
+          {
+            "t": "omeprazole"
+          },
+          {
+            "t": "sucralfate"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q25",
+        "topic": "Block 4 / Question 25",
+        "stem": "A S-year-old boy a history of recurrent infections receives his preschool booster immunization against diphtheria-tetanus-pertussis. He is participating in a community-sponsored study to determine the humoral immune response to tetanus toxoid (t). His response is well below normal and sex-matched children. Peripheral B lymphocyte count and lymphocyte count and function are within the reference range. The antibody he makes is positive in both the passive hemagglutination and complement-mediated lysis of t-coated erythrocytes. His antibodies do not opsonize tt-coated latex particles for phagocytosis and do not directly precipitate tt efficiently, This child most likely has a defect in which of the following processes?",
+        "scan": {
+          "n": 175,
+          "width": 932,
+          "height": 226
+        },
+        "options": [
+          {
+            "t": "Affinity maturation of immunoglobulins"
+          },
+          {
+            "t": "Immunoglobulin isotype switching"
+          },
+          {
+            "t": "Recombination of heavy chain variable region genes"
+          },
+          {
+            "t": "Recombination of light chain variable region genes"
+          },
+          {
+            "t": "Somatic mutation of immunoglobulin genes"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q26",
+        "topic": "Block 4 / Question 26",
+        "stem": "A 32-year-old woman has a 10-year history of chronic paranoia, auditory hallucinations, and the belief that characters in television programs are talking directly to her. Drug therapy is most likely to directly involve which of the following neurotransmitter systems?",
+        "scan": {
+          "n": 176,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Acetylcholine"
+          },
+          {
+            "t": "y-Aminobutyric acid (GABA)"
+          },
+          {
+            "t": "Dopamine"
+          },
+          {
+            "t": "Glutamate"
+          },
+          {
+            "t": "Norepinephrine"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q27",
+        "topic": "Block 4 / Question 27",
+        "stem": "An 85-year-old woman who was admitted to the hospital 3 days ago for myocardial infarction has a radionuclide scan that shows damage to the anterior wall ofthe left ventricle. Which of the following coronary vascular structures was most likely occluded?",
+        "scan": {
+          "n": 177,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Circumflex artery"
+          },
+          {
+            "t": "Coronary sinus"
+          },
+          {
+            "t": "Left anterior descending artery"
+          },
+          {
+            "t": "Posterior descending artery"
+          },
+          {
+            "t": "Right coronary artery"
+          },
+          {
+            "t": "Right marginal artery"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q28",
+        "topic": "Block 4 / Question 28",
+        "stem": "Over a period of 3 years, a 40-year-old man develops generalized dystonic, hyperkinetic movements and progressive dementia, His mother and one sister have a similar disease, but his father and another sister are healthy. Which of the following lesions is most likely to be presentin the central nervous system of the patient and his affected family members?",
+        "scan": {
+          "n": 178,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Atrophy of the caudate nuclei"
+          },
+          {
+            "t": "Loss of pigmented cells in the substantia nigra"
+          },
+          {
+            "t": "Microglial nodules and multinucleated giant cells in the white matter"
+          },
+          {
+            "t": "Neurofibrillary tangles in the cortical neurons"
+          },
+          {
+            "t": "Spongiform changes in the cerebral cortex"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q29",
+        "topic": "Block 4 / Question 29",
+        "stem": "An outbreak of acute pneumonia occurs in military recruits living in one barrack and only in those persons located near the air conditioner. Epidemiologic surveillance results in isolation of the causal organism from the patients and from the drip pans of the air conditioner. The organism is resistant penicillin, susceptible to erythromycin, and weakly gram-negative. The most likely organism is",
+        "scan": {
+          "n": 179,
+          "width": 932,
+          "height": 270
+        },
+        "options": [
+          {
+            "t": "Bordetella pertussis"
+          },
+          {
+            "t": "Haemophilus influenzae (nontypeable)"
+          },
+          {
+            "t": "Klebsiella pneumoniae"
+          },
+          {
+            "t": "Legionella pneumophila"
+          },
+          {
+            "t": "Mycobacterium tuberculosis"
+          },
+          {
+            "t": "Mycoplasma pneumoniae"
+          },
+          {
+            "t": "Staphylococcus aureus"
+          },
+          {
+            "t": "Streptococcus agalactiae (group B)"
+          },
+          {
+            "t": "Streptococcus pneumoniae"
+          },
+          {
+            "t": "Streptococcus pyogenes (aroup A)"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q30",
+        "topic": "Block 4 / Question 30",
+        "stem": "A healthy 32-year-old man has seasonal rhinitis that produces mild nasal congestion. He feels fullness in his nasal sinuses and ears. The most appropriate oral therapy for the nasal congestion is",
+        "scan": {
+          "n": 180,
+          "width": 932,
+          "height": 209
+        },
+        "options": [
+          {
+            "t": "albuterol"
+          },
+          {
+            "t": "dextromethorphan"
+          },
+          {
+            "t": "glyceryl guaiacolate"
+          },
+          {
+            "t": "ipratropium"
+          },
+          {
+            "t": "isoproterenol"
+          },
+          {
+            "t": "prostaglandin E2"
+          },
+          {
+            "t": "pseudoephedrine"
+          },
+          {
+            "t": "theophylline"
+          }
+        ],
+        "answer": 6,
+        "explain": []
+      },
+      {
+        "id": "b4-q31",
+        "topic": "Block 4 / Question 31",
+        "stem": "The increase in the intracellular concentration of AMP in muscle after 15 minutes of strenuous exercise has which of the following effects?",
+        "scan": {
+          "n": 181,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Increased activity of adenylyl cyclase"
+          },
+          {
+            "t": "Increased breakdown of glycogen"
+          },
+          {
+            "t": "Increased release of insulin"
+          },
+          {
+            "t": "Inhibition of phosphofructokinase activity"
+          },
+          {
+            "t": "Inhibition of pyruvate kinase activity"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q32",
+        "topic": "Block 4 / Question 32",
+        "stem": "A 42-year-old woman reports fatigability, nervousness, irritability, and heat intolerance. She has a diffuse goiter, exophthalmos, and pretibial edema. Circulating antibodies to which of the following are most likely to be found in this patient?",
+        "scan": {
+          "n": 182,
+          "width": 932,
+          "height": 156
+        },
+        "options": [
+          {
+            "t": "Microsomal protein"
+          },
+          {
+            "t": "Reverse triiodothyronine (rT3)}"
+          },
+          {
+            "t": "Thyroglobulin"
+          },
+          {
+            "t": "Thyrotropin"
+          },
+          {
+            "t": "Thyrotropin receptor"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q33",
+        "topic": "Block 4 / Question 33",
+        "stem": "In reversible hypoxic cell injury, cellular swelling results from of",
+        "scan": {
+          "n": 183,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "cholesterol"
+          },
+          {
+            "t": "glycogen"
+          },
+          {
+            "t": "phospholipid"
+          },
+          {
+            "t": "potassium"
+          },
+          {
+            "t": "sodium"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q34",
+        "topic": "Block 4 / Question 34",
+        "stem": "A 63-year-old woman has pain in the back. An of the spine shows vertebral compression fracture. Measurement of bone mineral density is markedly below the reference range. Serum concentrations of calcium, phosphorus, albumin, and creatinine, and activity of alkaline phosphatase are all within the reference range. Urine calcium and protein concentrations are normal. The mostlikely diagnosis is",
+        "scan": {
+          "n": 184,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Fanconi's syndrome"
+          },
+          {
+            "t": "hyperparathyroidism"
+          },
+          {
+            "t": "osteitis deformans (Paget's disease)"
+          },
+          {
+            "t": "osteomalacia"
+          },
+          {
+            "t": "osteoporosis"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q35",
+        "topic": "Block 4 / Question 35",
+        "stem": "A 45-year-old woman has had bilateral loss of pain and temperature sensations on her trunk and upper limbs for several years. She has no motor deficit. Which of the following long pathways are most likely to be affected?",
+        "scan": {
+          "n": 185,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Lateral corticospinal tracts"
+          },
+          {
+            "t": "Posterior columns"
+          },
+          {
+            "t": "Reticulospinal tracts"
+          },
+          {
+            "t": "Spinothalamic tracts"
+          },
+          {
+            "t": "Vestibulospinal tracts"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q36",
+        "topic": "Block 4 / Question 36",
+        "stem": "Which labeled area in the drawing of the left hemisphere of the cerebral cortex controls understanding of written and spoken language? c B af D BP ) F G",
+        "scan": {
+          "n": 186,
+          "width": 932,
+          "height": 266
+        },
+        "options": [
+          {
+            "t": "Label A"
+          },
+          {
+            "t": "Label B"
+          },
+          {
+            "t": "Label C"
+          },
+          {
+            "t": "Label D"
+          },
+          {
+            "t": "Label E"
+          },
+          {
+            "t": "Label F"
+          },
+          {
+            "t": "Label G"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q37",
+        "topic": "Block 4 / Question 37",
+        "stem": "A 10-year-old girl has acute facial swelling and difficulty breathing. An acquired deficiency of C1 esterase inhibitor is suspected. Which of following findings in serum will best support this diagnosis?",
+        "scan": {
+          "n": 187,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Decreased concentration of C4"
+          },
+          {
+            "t": "Increased concentration of properdin"
+          },
+          {
+            "t": "Normal concentration of C1q"
+          },
+          {
+            "t": "Normal concentration of C1s"
+          },
+          {
+            "t": "Normal concentration of C2"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q38",
+        "topic": "Block 4 / Question 38",
+        "stem": "Y i )\\ Dem ‘> SOF J 38. The structure indicated by letter on the MRI of the head lies within which bony region?",
+        "scan": {
+          "n": 188,
+          "width": 932,
+          "height": 504
+        },
+        "options": [
+          {
+            "t": "Anterior cranial fossa"
+          },
+          {
+            "t": "Maxillary sinus"
+          },
+          {
+            "t": "Middle cranial fossa"
+          },
+          {
+            "t": "Orbital cavity"
+          },
+          {
+            "t": "Posterior cranial fossa"
+          },
+          {
+            "t": "Pteryaopalatine fossa"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q39",
+        "topic": "Block 4 / Question 39",
+        "stem": "A 55-year-old man a 10-year history of poorly controlled hypertension has had increasing dyspnea for the past 3 days. Last night he slept sitting in a chair. Vital signs are Pulse 30/min and regular Blood pressure, sitting 120/80 mm Ha The apical impulse is felt 2 cm lateral to the midclavicular line in the sixth intercostal space. Over the apex, there is an early diastolic low-frequency sound after So. This sound is most likely",
+        "scan": {
+          "n": 189,
+          "width": 932,
+          "height": 297
+        },
+        "options": [
+          {
+            "t": "a midsystolic click"
+          },
+          {
+            "t": "an opening snap"
+          },
+          {
+            "t": "a pericardial rub"
+          },
+          {
+            "t": "a Splitting of S2"
+          },
+          {
+            "t": "an S3"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q40",
+        "topic": "Block 4 / Question 40",
+        "stem": "A 22-year-old wornan is concerned about her risk for developing diabetes because her mother has type 2 diabetes mellitus. Which of the following is the primary defect thought to predispose individuals towards the development of type 2 diabetes mellitus?",
+        "scan": {
+          "n": 190,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Anti-insulin receptor antibodies"
+          },
+          {
+            "t": "Autoimmune destruction of pancreatic B cells"
+          },
+          {
+            "t": "Dysregulation of pancreatic B cells"
+          },
+          {
+            "t": "Increased peripheral insulin resistance"
+          },
+          {
+            "t": "Suppressed hepatic glycogen synthesis"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q41",
+        "topic": "Block 4 / Question 41",
+        "stem": "A 32-year-old woman who is an editor for a publishing company comes to the physician because of intermittent diarrhea for the past 10, years, which occurs three to four times lasts 2 to 4 days, and is associated with deadlines at work. During these episodes, the stool is loose and contains no melena or bright blood. Between episodes of diarrhea, she occasionally has one bowel movement every 4 to 7 days; the stool is hard and \"pelletike.\" She drinks one glass of daily. Physical examination shows no abnormalities Laboratory studies show. 1423 43% Leukocyte count 8100/mm? Erythrocyte sedimentation rate (Westergren) 7 Which the following is the most likely diagnosis?",
+        "scan": {
+          "n": 191,
+          "width": 932,
+          "height": 374
+        },
+        "options": [
+          {
+            "t": "Crohn's disease"
+          },
+          {
+            "t": "Colon cancer"
+          },
+          {
+            "t": "Diverticulitis"
+          },
+          {
+            "t": "Irritable bowel syndrome"
+          },
+          {
+            "t": "Small bowel lymphoma"
+          },
+          {
+            "t": "Ulcerative colitis"
+          }
+        ],
+        "answer": 3,
+        "explain": []
+      },
+      {
+        "id": "b4-q42",
+        "topic": "Block 4 / Question 42",
+        "stem": "Excess accumulation of urate, aggressive behavior, self-mutilation, and mental retardation are seen in patients with Lesch-Nyhan syndrome. Which the following enzymes is most likely to be deficient these patients?",
+        "scan": {
+          "n": 192,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Hypoxanthine guanine phosphoribosyltransferase"
+          },
+          {
+            "t": "Nucleoside monophosphate kinase"
+          },
+          {
+            "t": "Ribonucleotide reductase"
+          },
+          {
+            "t": "Urease"
+          },
+          {
+            "t": "Xanthine oxidase"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q43",
+        "topic": "Block 4 / Question 43",
+        "stem": "A 45-year-old man has fever, chills, cough, and pleuritic chest pain. Culture of a rust-colored sputum specimen yields many colonies of lancet-shaped, gram-positive in pairs and short chains. The causal organism is",
+        "scan": {
+          "n": 193,
+          "width": 932,
+          "height": 177
+        },
+        "options": [
+          {
+            "t": "Klebsiella pneumoniae"
+          },
+          {
+            "t": "Mycobacterium tuberculosis"
+          },
+          {
+            "t": "Mycoplasma pneumoniae"
+          },
+          {
+            "t": "Staphylococcus aureus"
+          },
+          {
+            "t": "Streptococcus pneumoniae"
+          },
+          {
+            "t": "Streptococcus pyogenes (qroup A)"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      },
+      {
+        "id": "b4-q44",
+        "topic": "Block 4 / Question 44",
+        "stem": "A 50-year-old man who has had a myocardial infarct was subsequently diagnosed as having familial hypercholesterolemia, an autosomal dominant disorder. His son has not been tested for hypercholesterolemia. What is the that the patient's granddaughter, through his son, will have hypercholesterolemnia?",
+        "scan": {
+          "n": 194,
+          "width": 932,
+          "height": 172
+        },
+        "options": [
+          {
+            "t": "Less than 1%"
+          },
+          {
+            "t": "10%"
+          },
+          {
+            "t": "25%"
+          },
+          {
+            "t": "33%"
+          },
+          {
+            "t": "50%"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q45",
+        "topic": "Block 4 / Question 45",
+        "stem": "A 25-year-old wornan at weeks’ gestation begins taking a drug delay the onset preterm labor. dose, she notices tremulousness in her Which of the following types of receptors is most likely to be involved in this effect?",
+        "scan": {
+          "n": 195,
+          "width": 932,
+          "height": 162
+        },
+        "options": [
+          {
+            "t": "ay-Adrenergic"
+          },
+          {
+            "t": "β2"
+          },
+          {
+            "t": "Dopaminergic (D1)"
+          },
+          {
+            "t": "Muscarinic (M1)"
+          },
+          {
+            "t": "NMDA"
+          }
+        ],
+        "answer": 1,
+        "explain": []
+      },
+      {
+        "id": "b4-q46",
+        "topic": "Block 4 / Question 46",
+        "stem": "An adult's hemoglobin is 98% saturated with oxygen, but arterial oxygen contentis decreased. The most likely cause this condition is,",
+        "scan": {
+          "n": 196,
+          "width": 932,
+          "height": 136
+        },
+        "options": [
+          {
+            "t": "anemia"
+          },
+          {
+            "t": "an arteriovenous shunt"
+          },
+          {
+            "t": "hemoglobinopathy"
+          },
+          {
+            "t": "high-altitude hypoxia"
+          },
+          {
+            "t": "pulmonary diffusion defect"
+          }
+        ],
+        "answer": 0,
+        "explain": []
+      },
+      {
+        "id": "b4-q47",
+        "topic": "Block 4 / Question 47",
+        "stem": "A 14-month-old girl is brought the physician's office by her for a well-child visit. The father is concerned because his older daughter started to walk when she was 10 months old, and this child has started to walk. She can say five words, pick up a piece of cereal with her thumb and index scribble, and pile two blocks. Which of the following best describes her development? Social",
+        "scan": {
+          "n": 197,
+          "width": 932,
+          "height": 307
+        },
+        "options": [
+          {
+            "t": "Table row A"
+          },
+          {
+            "t": "Table row B"
+          },
+          {
+            "t": "Table row C"
+          },
+          {
+            "t": "Table row D"
+          },
+          {
+            "t": "Table row E"
+          },
+          {
+            "t": "Table row F"
+          },
+          {
+            "t": "Table row G"
+          },
+          {
+            "t": "Table row H"
+          }
+        ],
+        "answer": 7,
+        "explain": []
+      },
+      {
+        "id": "b4-q48",
+        "topic": "Block 4 / Question 48",
+        "stem": "A 20-year-old man has had muscle weakness and incapacitation. He has used @ wheelchair ambulation since he was 10 years of age. Examination of tissue obtained on biopsy of a calf muscle when he was 6 years old showed a mixed pattern of muscle fiber necrosis alternating with hypertrophy and regeneration of residual muscle fibers. Atage 18 years, biopsy findings showed virtually complete replacement of muscle by Which the following cellular proteins is most likely to be missing from this patient's muscles?",
+        "scan": {
+          "n": 198,
+          "width": 932,
+          "height": 208
+        },
+        "options": [
+          {
+            "t": "Actin"
+          },
+          {
+            "t": "Desmin"
+          },
+          {
+            "t": "Dystrophin"
+          },
+          {
+            "t": "Spectrin"
+          },
+          {
+            "t": "Vimentin"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q49",
+        "topic": "Block 4 / Question 49",
+        "stem": "A S-year-old girl from sub-Saharan Africa is brought to the health clinic her mother because of diarrhea the past weeks. Her pulse is 150/min, and blood pressure is 80/40 mm Hg. Physical examination shows edema the face, abdomen, and legs. She is listless and has reddish hair. Serum albumin concentration is 1.2 g/dL. Compared with a healthy child, which the findings is most likely in this girl?",
+        "scan": {
+          "n": 199,
+          "width": 932,
+          "height": 190
+        },
+        "options": [
+          {
+            "t": "Decreased interstitial fluid volume"
+          },
+          {
+            "t": "Decreased interstitial hydrostatic pressure"
+          },
+          {
+            "t": "Decreased plasma oncotic pressure"
+          },
+          {
+            "t": "Increased capillary hydrostatic pressure"
+          },
+          {
+            "t": "Increased plasma volurne"
+          }
+        ],
+        "answer": 2,
+        "explain": []
+      },
+      {
+        "id": "b4-q50",
+        "topic": "Block 4 / Question 50",
+        "stem": "Which the following drugs for maintenance therapy in patients with moderate to severe asthma also has positive cardiac inotropic effects, produces vasodilation, has diuretic action, and stimulates diaphragmatic contraction?",
+        "scan": {
+          "n": 200,
+          "width": 932,
+          "height": 154
+        },
+        "options": [
+          {
+            "t": "Atropine"
+          },
+          {
+            "t": "Beclomethasone"
+          },
+          {
+            "t": "Dextromethorphan"
+          },
+          {
+            "t": "Propranolol"
+          },
+          {
+            "t": "Theophylline"
+          }
+        ],
+        "answer": 4,
+        "explain": []
+      }
+    ]
+  }
+]

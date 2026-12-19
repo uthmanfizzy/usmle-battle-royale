@@ -1,7 +1,8 @@
+import NbmeScan from './NbmeScan';
 import StudyExport from './StudyExport';
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
-import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, NEUROLOGY_ORIGINAL_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
+import { CMS_CONCISE_FORMS, CMS_FORMS, FAMILY_MEDICINE_CMS_FORMS, INTERNAL_MEDICINE_CMS_FORMS, NEUROLOGY_CMS_FORMS, NEUROLOGY_ORIGINAL_FORMS, OBGYN_CMS_FORMS, PSYCHIATRY_CMS_FORMS, SURGERY_CMS_FORMS, LETTERS, NBME_FORMS, STEP1_NBME_FORMS, SECONDS_PER_QUESTION } from '../data/nbme';
 import { useStudyLoader } from '../app/useStudyLoader';
 import { BLOCK_SIZE } from '../data/nbme/blocks';
 import { MARK_CATS, markCat } from '../data/nbme/marks';
@@ -355,7 +356,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           {readingOriginal ? 'Back to concise question' : 'Read original CMS Form question'}
         </button>
       )}
-      <Stem text={stem} part="stem" {...stemProps} />
+      {q.scan ? <NbmeScan key={q.id} q={q} /> : <Stem text={stem} part="stem" {...stemProps} />}
       {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.labs && (
@@ -387,7 +388,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
       )}
       {notePart === 'image' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
-      <p className="nb-ask">{q.ask}</p>
+      {q.ask && <p className="nb-ask">{q.ask}</p>}
 
       {showClues && clueCount > 0 && (
         <div className="nb-clue-meter">
@@ -400,14 +401,14 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
       {!locked && onStrike && (
         <p className="nb-strike-hint"><span aria-hidden="true">✎</span> Right-click (or long-press) an option to cross it out.</p>
       )}
-      <ol className={`nb-opts${locked && learn ? ' is-locked' : ''}`}>
+      <ol style={q.scan ? { display: 'flex', flexWrap: 'wrap' } : undefined} className={`nb-opts${locked && learn ? ' is-locked' : ''}`}>
         {q.options.map((o, i) => {
           const isRight = i === q.answer;
           const isChosen = i === chosen;
           let state = '';
           if (locked && learn) state = isRight ? ' is-right' : isChosen ? ' is-wrong' : ' is-dim';
           else if (isChosen) state = ' is-chosen';
-          const detail = locked && learn && open[i];
+          const detail = !q.scan && locked && learn && open[i];
           const fresh = justAnswered && (isRight || isChosen) ? ' is-fresh' : '';
           const isStruck = !locked && !!struck?.[i];
           return (
@@ -416,16 +417,17 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
               <button
                 type="button"
                 className="nb-opt-btn"
+                disabled={!!q.scan && locked}
                 onClick={() => {
                   if (!locked) { onChoose(i); sfx.select(); } else if (learn) { setOpen(p => ({ ...p, [i]: !p[i] })); sfx.pop(); }
                 }}
                 aria-pressed={isChosen}
-                aria-expanded={locked && learn ? !!open[i] : undefined}
+                aria-expanded={!q.scan && locked && learn ? !!open[i] : undefined}
               >
                 <span className="nb-opt-letter">{LETTERS[i]}</span>
-                <span className="nb-opt-text"><Inline text={o.t} /></span>
+                <span className={q.scan ? 'nb-sr' : 'nb-opt-text'}><Inline text={o.t} /></span>
                 {locked && learn && (
-                  <span className="nb-opt-mark" aria-hidden="true">{isRight ? '✓' : isChosen ? '✗' : <span className="nb-chev">›</span>}</span>
+                  <span className="nb-opt-mark" aria-hidden="true">{isRight ? '✓' : isChosen ? '✗' : q.scan ? null : <span className="nb-chev">›</span>}</span>
                 )}
                 {locked && learn && isChosen && <span className="nb-sr">(your answer)</span>}
                 {isStruck && <span className="nb-sr">(crossed out)</span>}
@@ -454,7 +456,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           );
         })}
       </ol>
-      {locked && learn && !twoCol && (
+      {locked && learn && !twoCol && !q.scan && (
         <p className="nb-tip">Tap any option to see why it is right or wrong, and when a wrong one would be right.</p>
       )}
     </article>
@@ -469,7 +471,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           <div className="nb-verdict-t">{chosen == null ? 'Not answered' : right ? 'Correct' : 'Not quite'}</div>
           <div className="nb-verdict-s">
             {chosen != null && !right && <>You chose {LETTERS[chosen]}. </>}
-            The answer is <b>{LETTERS[q.answer]}. {q.options[q.answer].t}</b>
+            The answer is <b>{LETTERS[q.answer]}{!q.scan && '. ' + q.options[q.answer].t}</b>
           </div>
         </div>
       </div>
@@ -480,7 +482,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           <p><Inline text={q.concept} /></p>
         </div>
       )}
-      <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> Explanation</h3>
+      {!!q.explain.length && <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> {q.scan ? 'Answer slide notes' : 'Explanation'}</h3>}
       {colored && cats.length > 0 && (
         <div className="nb-legend" role="group" aria-label="Highlight colours: tap one to spotlight it">
           {cats.map(c => (
@@ -516,7 +518,7 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           )}
         </details>
       )}
-      {twoCol && <p className="nb-tip">Tap any option on the left to see why it is right or wrong, and the highlighted words to see why they matter.</p>}
+      {twoCol && !q.scan && <p className="nb-tip">Tap any option on the left to see why it is right or wrong, and the highlighted words to see why they matter.</p>}
     </section>
   ) : null;
 
@@ -528,8 +530,8 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
           {explanation || (
             <div className="nb-await">
               <div className="nb-await-orb" aria-hidden="true" />
-              <h3>Explanation</h3>
-              <p>Choose an answer and press <b>Submit</b> to unlock the explanation here.</p>
+              <h3>{q.scan ? 'Answer key' : 'Explanation'}</h3>
+              <p>Choose an answer and press <b>Submit</b> to see {q.scan ? 'the answer key' : 'the explanation'} here.</p>
               <ul className="nb-keys">
                 <li><kbd>A</kbd>–<kbd>{LETTERS[q.options.length - 1]}</kbd> choose an option</li>
                 <li><kbd>Enter</kbd> submit, then next</li>
@@ -826,8 +828,8 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
               {!learn && <span><b>{qs.filter(x => flags[x.id]).length}</b> marked</span>}
             </div>
             {unanswered > 0
-              ? <p>Unanswered questions count as incorrect in your score. You can still review all {qs.length} questions with their explanations, including the ones you did not reach.</p>
-              : <p>You will see your score and can review every question with its explanation.</p>}
+              ? <p>Unanswered questions count as incorrect in your score. You can still review all {qs.length} questions with their answers, including the ones you did not reach.</p>
+              : <p>You will see your score and can review every question with its answer.</p>}
             {!learn && <p className="nb-modal-note">Once the block is ended, you cannot change your answers.</p>}
             <div className="nb-modal-row">
               <button type="button" className="nb-btn nb-btn--ghost" onClick={() => setConfirmEnd(false)}>Keep going</button>
@@ -1199,6 +1201,7 @@ const CMS_FOLDERS = [
 ];
 
 export default function Nbme({ onExit }) {
+  const step1 = new URLSearchParams(window.location.search).get('step') === '1';
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
   const { prefs, update, theme } = usePrefs();
   const music = useMusic();
@@ -1206,7 +1209,7 @@ export default function Nbme({ onExit }) {
   const forms = useStudyLoader();
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
-  const [view, setView] = useState(() => (new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
+  const [view, setView] = useState(() => (!step1 && new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
   const [result, setResult] = useState(null);
   const [reviewStart, setReviewStart] = useState(0);
   const [runSeed, setRunSeed] = useState(0);
@@ -1363,32 +1366,32 @@ export default function Nbme({ onExit }) {
           </div>
           <header className="nb-hero">
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
-            <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
-            <h1>NBME/CMS <span className="nb-grad">Practice Forms</span></h1>
-            <StudyExport modes="nbme_forms,cms_forms" />
-            <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>
+            <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
+            <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
+            <StudyExport step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
+            {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
-          <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
+          {!step1 && <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
             <span className="nb-analyze-t">
               <b>HY NBME Images</b>
               <small>Every high-yield picture from the NBME forms, the CMS forms and the Free 120, each with a question stem. Reveal the answer and rate it, from knowledge gap to long-term memory.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
-          </button>
+          </button>}
           {forms.error && <p role="alert">{forms.error}</p>}
-          <div className="nb-home-split">
+          <div className={step1 ? undefined : 'nb-home-split'}>
             <section className="nb-col nb-col--nbme" aria-labelledby="nb-h-nbme">
               <h2 id="nb-h-nbme">NBME Forms</h2>
               <div className="nb-cards">
-                {NBME_FORMS.map((f, i) => (
+                {(step1 ? STEP1_NBME_FORMS : NBME_FORMS).map((f, i) => (
                   f.load ? (
                     <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
                       onClick={() => openForm(f)}>
                       <span className="nb-card-chip">Open</span>
                       <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
-                      <span className="nb-card-sub">{Math.ceil(f.count / BLOCK_SIZE)} blocks ready</span>
+                      <span className="nb-card-sub">{step1 ? '4 blocks · 200 questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
                       <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
                     </button>
                   ) : (
@@ -1401,7 +1404,7 @@ export default function Nbme({ onExit }) {
                 ))}
               </div>
             </section>
-            <section className="nb-col nb-col--cms" aria-labelledby="nb-h-cms">
+            {!step1 && <section className="nb-col nb-col--cms" aria-labelledby="nb-h-cms">
               <h2 id="nb-h-cms">CMS Forms</h2>
               <button type="button" className="nb-analyze-cta nb-mix-cta" onClick={() => { forms.cancel(); nav('mix'); }}>
                 <span className="nb-analyze-icon" aria-hidden="true">🎲</span>
@@ -1463,7 +1466,7 @@ export default function Nbme({ onExit }) {
                   </div>
                 );
               })}
-            </section>
+            </section>}
           </div>
         </>
       )}
@@ -1475,11 +1478,11 @@ export default function Nbme({ onExit }) {
             <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
           </div>
           <header className="nb-hero">
-            <span className="nb-eyebrow">Step 2 CK · Self-assessment</span>
+            <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1><span className="nb-grad">{form.name}</span></h1>
             <p>{form.blurb}</p>
           </header>
-          <StudyExport modes={isCms ? 'cms_forms' : 'nbme_forms'} />
+          <StudyExport step={step1 ? 1 : 2} modes={isCms ? 'cms_forms' : 'nbme_forms'} />
           <button type="button" className="nb-analyze-cta" onClick={() => nav('analyze')}>
             <span className="nb-analyze-icon" aria-hidden="true">🔬</span>
             <span className="nb-analyze-t">
@@ -1566,7 +1569,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{form.name} · {block.name} · {block.questions.length} questions</span>
             <h1>How do you want to <span className="nb-grad">take it?</span></h1>
           </header>
-          <StudyExport modes={isCms ? 'cms_forms' : 'nbme_forms'} />
+          <StudyExport step={step1 ? 1 : 2} modes={isCms ? 'cms_forms' : 'nbme_forms'} />
           <div className="nb-modes">
             {['learn', 'exam'].map((m, i) => {
               const s = load(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);
@@ -1575,8 +1578,14 @@ export default function Nbme({ onExit }) {
                 <div key={m} className={`nb-mode nb-mode--${m}`} style={{ '--i': i }}>
                   <span className="nb-mode-icon" aria-hidden="true">{isLearn ? '📖' : '⏱️'}</span>
                   <h2>{isLearn ? 'Learn mode' : 'Exam mode'}</h2>
-                  <p className="nb-mode-sub">{isLearn ? 'Understand every question, one at a time.' : 'Real Step 2 CK conditions.'}</p>
-                  {isLearn ? (
+                  <p className="nb-mode-sub">{isLearn ? 'Understand every question, one at a time.' : step1 ? 'Timed Step 1 practice.' : 'Real Step 2 CK conditions.'}</p>
+                  {isLearn && step1 ? (
+                    <ul>
+                      <li>Check your answer immediately and rate your recall.</li>
+                      <li>Enlarge original figures and tables. No time limit.</li>
+                      <li>Export rated questions to ChatGPT for tutoring.</li>
+                    </ul>
+                  ) : isLearn ? (
                     <ul>
                       <li><span aria-hidden="true">✓</span>Answer and explanation right after each question.</li>
                       <li><span aria-hidden="true">✓</span>Tap any option to see why it fits or falls short.</li>

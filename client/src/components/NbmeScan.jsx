@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+
+const pages = new Map();
+function loadPage(page) {
+  if (!pages.has(page)) {
+    pages.set(page, fetch('/nbme-step1/form1/' + page + '.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Missing question images');
+        return response.json();
+      })
+      .then(images => {
+        if (!Array.isArray(images) || images.length !== 25) throw new Error('Incomplete image set');
+        return images;
+      })
+      .catch(error => { pages.delete(page); throw error; }));
+  }
+  return pages.get(page);
+}
+
+export default function NbmeScan({ q }) {
+  const { n, width, height, maskY } = q.scan;
+  const page = Math.floor((n - 1) / 25);
+  const [images, setImages] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadPage(page).then(data => { if (active) setImages(data); },
+      () => { if (active) setImages(false); });
+    return () => { active = false; };
+  }, [page, retry]);
+  if (images === false) return <button type="button" className="nb-btn" onClick={() => {
+    pages.delete(page); setImages(null); setRetry(i => i + 1);
+  }}>Image unavailable · Retry</button>;
+  if (!images) return <p role="status">Loading question…</p>;
+  const src = 'data:image/webp;base64,' + images[(n - 1) % 25];
+  return (
+    <div style={{ minWidth: 0 }}>
+      <div style={{ overflowX: 'auto', background: 'white', borderRadius: 8 }}>
+        <div style={{ position: 'relative', minWidth: zoom ? Math.max(width, 1200) : 0 }}>
+          <img src={src} width={width} height={height} style={{ display: 'block', width: '100%', height: 'auto' }}
+            alt={[q.stem, ...q.options.map((o,i) => String.fromCharCode(65+i) + '. ' + o.t)].join(' ')}
+            onError={() => setImages(false)} />
+          {/* Two source screenshots have a filled radio centre. Hide only that dot. */}
+          {maskY && <span aria-hidden="true" style={{ position: 'absolute', background: 'white',
+            left: 14 / width * 100 + '%', top: (maskY - 4) / height * 100 + '%',
+            width: 8 / width * 100 + '%', height: 8 / height * 100 + '%', borderRadius: '50%' }} />}
+        </div>
+      </div>
+      <button className="nb-stem-toggle" type="button" aria-pressed={zoom} onClick={() => setZoom(v => !v)}>
+        {zoom ? 'Fit to screen' : 'Enlarge question'}
+      </button>
+      <a className="nb-stem-toggle" download={'NBME-1-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
+    </div>
+  );
+}

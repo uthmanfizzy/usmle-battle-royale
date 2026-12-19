@@ -130,9 +130,9 @@ async function clientBanks(rows) {
     }).catch(() => {}));
   }
   if (want.has('cms_forms') || want.has('nbme_forms')) {
-    jobs.push(import('../data/nbme').then(({ CMS_FORMS, NBME_FORMS }) => {
+    jobs.push(import('../data/nbme').then(({ CMS_FORMS, NBME_FORMS, STEP1_NBME_FORMS, LETTERS }) => {
       const loads = [];
-      for (const [mode, forms] of [['cms_forms', CMS_FORMS], ['nbme_forms', NBME_FORMS]]) {
+      for (const [mode, forms] of [['cms_forms', CMS_FORMS], ['nbme_forms', [...NBME_FORMS, ...STEP1_NBME_FORMS]]]) {
         if (!want.has(mode)) continue;
         const ids = new Set(rows.filter(r => r.mode === mode).map(r => String(r.id)));
         for (const form of forms) {
@@ -142,6 +142,15 @@ async function clientBanks(rows) {
               const id = mode === 'cms_forms' ? String(q.id) : form.id + '-' + q.id;
               if (!ids.has(id)) continue;
               const answer = q.options?.[q.answer];
+              if (q.scan) {
+                const options = q.options.map((o, i) => LETTERS[i] + ') ' + o.t).join('  ');
+                add(mode, id, {
+                  system: 'Step 1 · ' + form.name, topic: q.topic,
+                  q: plain(q.topic + ' (OCR, ask for the original image if needed) ' + q.stem + ' ' + options),
+                  a: plain(LETTERS[q.answer] + '. ' + answer.t + ' ' + q.explain.join(' ')),
+                });
+                continue;
+              }
               add(mode, id, {
                 system: form.name, a: plain(answer?.t || answer),
                 q: plain([q.stem, q.stem2, q.ask].join(' ').replace(/\{\{(.*?)\|\|.*?\}\}/gs, '$1')),
@@ -204,6 +213,7 @@ export async function loadGaps(scope, step) {
   if (scope && !j.modes) throw new Error('not_deployed');
   const fa = (j.fa || []).filter(r => {
     if (modes && !modes.includes(r.mode)) return false;
+    if (step && r.mode === 'nbme_forms') return r.id.startsWith('nbme-s1-') === (Number(step) === 1);
     if (step && r.mode === 'past_usmle') return r.id.startsWith('s' + step + '-');
     if (step && r.mode === 'hy_words') return r.id.startsWith('hyw2_') === (step === 2);
     return true;

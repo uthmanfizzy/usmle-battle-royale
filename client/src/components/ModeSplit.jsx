@@ -779,6 +779,16 @@ export function StoryMenu({ onBack, onJourney, onAnKing, onMedworld, onSaudiMLE,
         </button>
         )}
 
+        {!isDentistry && !step2 && (
+          <button className="ms-journey-card ms-journey-card--blue" onClick={() => { window.location.href = '/nbme?step=1'; }}>
+            <div className="ms-journey-art" aria-hidden="true"><span className="ms-journey-art-icon">📋</span></div>
+            <div className="ms-journey-body">
+              <span className="ms-journey-name">NBMEs</span>
+              <span className="ms-journey-sub">NBME 1 · 200 questions with original images. Study at your pace or take a timed block.</span>
+            </div>
+          </button>
+        )}
+
         {/* HY Fun: a hub (/hy-fun) of quick high-yield Qbanks: HY Diseases,
             HY Pathology, and HY Pharmacology to come. */}
         {!isDentistry && !step2 && (
