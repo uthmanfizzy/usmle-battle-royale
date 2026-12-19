@@ -1022,6 +1022,72 @@ export const PAPERS = [
     source: 'Step 1 practice adapted from recall notes on pages 536–575, with illustrative clinical and experimental details',
     count: 40, load: () => import('./recallSet147.js').then(m => m.RECALL_SET_147),
   },
+  {
+    id: 's1-x148', step: 1, year: 0, month: null, order: 148,
+    title: 'Recall set 148',
+    source: 'Step 1 practice adapted from recall notes on pages 576–615, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet148.js').then(m => m.RECALL_SET_148),
+  },
+  {
+    id: 's1-x149', step: 1, year: 0, month: null, order: 149,
+    title: 'Recall set 149',
+    source: 'Step 1 practice adapted from recall notes on pages 616–655, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet149.js').then(m => m.RECALL_SET_149),
+  },
+  {
+    id: 's1-x150', step: 1, year: 0, month: null, order: 150,
+    title: 'Recall set 150',
+    source: 'Step 1 practice adapted from recall notes on pages 656–695, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet150.js').then(m => m.RECALL_SET_150),
+  },
+  {
+    id: 's1-x151', step: 1, year: 0, month: null, order: 151,
+    title: 'Recall set 151',
+    source: 'Step 1 practice adapted from recall notes on pages 696–735, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet151.js').then(m => m.RECALL_SET_151),
+  },
+  {
+    id: 's1-x152', step: 1, year: 0, month: null, order: 152,
+    title: 'Recall set 152',
+    source: 'Step 1 practice adapted from recall notes on pages 736–775, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet152.js').then(m => m.RECALL_SET_152),
+  },
+  {
+    id: 's1-x153', step: 1, year: 0, month: null, order: 153,
+    title: 'Recall set 153',
+    source: 'Step 1 practice adapted from recall notes on pages 776–815, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet153.js').then(m => m.RECALL_SET_153),
+  },
+  {
+    id: 's1-x154', step: 1, year: 0, month: null, order: 154,
+    title: 'Recall set 154',
+    source: 'Step 1 practice adapted from recall notes on pages 816–855, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet154.js').then(m => m.RECALL_SET_154),
+  },
+  {
+    id: 's1-x155', step: 1, year: 0, month: null, order: 155,
+    title: 'Recall set 155',
+    source: 'Step 1 practice adapted from recall notes on pages 856–895, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet155.js').then(m => m.RECALL_SET_155),
+  },
+  {
+    id: 's1-x156', step: 1, year: 0, month: null, order: 156,
+    title: 'Recall set 156',
+    source: 'Step 1 practice adapted from recall notes on pages 896–935, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet156.js').then(m => m.RECALL_SET_156),
+  },
+  {
+    id: 's1-x157', step: 1, year: 0, month: null, order: 157,
+    title: 'Recall set 157',
+    source: 'Step 1 practice adapted from recall notes on pages 936–975, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet157.js').then(m => m.RECALL_SET_157),
+  },
+  {
+    id: 's1-x158', step: 1, year: 0, month: null, order: 158,
+    title: 'Recall set 158',
+    source: 'Step 1 practice adapted from recall notes on pages 976–1001, with illustrative clinical and experimental details',
+    count: 40, load: () => import('./recallSet158.js').then(m => m.RECALL_SET_158),
+  },
 ];
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
