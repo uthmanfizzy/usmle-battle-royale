@@ -141,8 +141,19 @@ export function useMwOriginalRatings(active) {
   return { ratings, problem };
 }
 
+// The migration that lets the database accept each mode's ratings. Each one
+// keeps every mode added before it, so the newest file (the fallback) covers all.
+const FA_MODE_MIGRATION = {
+  fa_images: 'fa-question-ratings-migration.sql',
+  fa_hy_qs: 'fa-question-ratings-migration.sql',
+  fa_journey: 'fa-journey-migration.sql',
+  divine_intervention: 'divine-intervention-ratings-migration.sql',
+  fa_algorithms: 'fa-algorithms-ratings-migration.sql',
+};
+const LATEST_FA_MIGRATION = 'fa-algorithms-ratings-migration.sql';
+
 /** The six buttons, under an explanation. Picking one saves it, then moves on. */
-export function FARatingBar({ questionId, current, onRate, onNext, problem, signedIn }) {
+export function FARatingBar({ questionId, current, onRate, onNext, problem, signedIn, mode }) {
   if (!signedIn) return null;
   return (
     <div className="fai-rate" role="group" aria-label="How well did you know this?">
@@ -164,7 +175,7 @@ export function FARatingBar({ questionId, current, onRate, onNext, problem, sign
       ))}
       {current && <span className="fai-rate-was">Your rating: {FA_RATINGS.find(r => r.key === current)?.label}</span>}
       {problem === 'missing_table' && <span className="fai-rate-warn">Ratings are not saving yet — the fa_question_ratings table needs creating in the database.</span>}
-      {problem === 'missing_mode' && <span className="fai-rate-warn">Ratings are not saving yet — the database does not allow this qbank's ratings. Run its ratings migration (eg divine-intervention-ratings-migration.sql) in the Supabase SQL editor.</span>}
+      {problem === 'missing_mode' && <span className="fai-rate-warn">Ratings are not saving yet — the database does not allow this qbank's ratings. Run {FA_MODE_MIGRATION[mode] || LATEST_FA_MIGRATION} in the Supabase SQL editor.</span>}
       {problem === 'failed' && <span className="fai-rate-warn">That rating did not save — check your connection.</span>}
     </div>
   );

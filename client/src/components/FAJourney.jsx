@@ -431,7 +431,7 @@ function Report({ j, played, state, run, onRevisit, onNext, lastInBlock, rating 
       </table>
       <QuestionNotes bank="fa_journey" id={j.id} />
       <FARatingBar questionId={j.id} current={rating.ratings[j.id]} onRate={rating.rate}
-        problem={rating.problem} signedIn={rating.signedIn} />
+        problem={rating.problem} signedIn={rating.signedIn} mode={rating.mode} />
       <details className="fj-sources">
         <summary>Sources and review status</summary>
         <ul>{j.refs.map(r => <li key={r.src}>{r.src}{r.page ? `, p. ${r.page}` : ''}</li>)}</ul>

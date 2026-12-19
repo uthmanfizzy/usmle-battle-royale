@@ -269,7 +269,7 @@ function FigurePage({ q, idx, total, seconds, score, streak, onAnswer, onNext, p
               )}
               <QuestionNotes bank="fa_images" id={q.id} question={q} source="FA Images" />
               <FARatingBar questionId={q.id} current={rating.ratings[q.id]} onRate={rating.rate}
-                onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} />
+                onNext={onNext} problem={rating.problem} signedIn={rating.signedIn} mode={rating.mode} />
               <button type="button" className="fai-next" onClick={onNext} autoFocus>
                 {idx + 1 >= total ? 'Close the book' : 'Turn the page'} <span aria-hidden="true">▸</span>
               </button>
