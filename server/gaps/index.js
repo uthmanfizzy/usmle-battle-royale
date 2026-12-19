@@ -27,6 +27,7 @@ function serverBanks() {
     for (const q of items || []) {
       lookup.set(`${mode}:${q.id}`, {
         stem: q.stem, answer: q.answer,
+        play: { options: q.options, image: q.image, explanation: q.explanation || q.reason || q.expl || q.takeHome, why: q.why },
         topic: q.topic || q.section || null,
         system: sysName ? sysName(q) : (q.system || q.chapter || null),
       });
@@ -56,7 +57,7 @@ function serverBanks() {
     const fj = require('../fajourney');
     const sysName = (id) => fj.SYSTEMS.find(s => s.id === id)?.name || id;
     add('fa_journey', fj.journeys().map(j => ({
-      id: j.id, stem: `${j.concept}. ${j.l1.stem}`, answer: j.l1.options[0], topic: j.concept, system: sysName(j.system),
+      id: j.id, options: j.l1.options, stem: `${j.concept}. ${j.l1.stem}`, answer: j.l1.options[0], topic: j.concept, system: sysName(j.system),
     })));
   } catch (e) { console.warn('[gaps] FA Clinical Journeys unavailable —', e.message); }
   return lookup;
@@ -71,6 +72,47 @@ function correctText(choices, letter) {
   if (c == null) return null;
   const t = typeof c === 'object' ? (c.text || c.option || c.value || '') : String(c);
   return t.replace(/^[A-H][.)]\s*/, '').trim() || null;
+}
+
+function playable(q) {
+  const options = q.options || q.choices || (Array.isArray(q.distractors) ? [q.answer, ...q.distractors] : []);
+  return {
+    options: Array.isArray(options) ? options.map(c => correctText([c], 'A') || '') : [],
+    images: q.stem_images?.length ? q.stem_images : q.image_url ? [q.image_url] : [],
+    optionImages: q.option_images, audio: q.stem_audio_url, explanation: q.explanation,
+  };
+}
+
+// These two modes store ratings separately. Fetch only this user's rated
+// rows. The existing per-mode endpoints still own all writes.
+async function addOtherRatings(db, userId, out) {
+  async function read(table, key, bank, fields, convert) {
+    try {
+      for (let start = 0; ; start += 1000) {
+        const {data, error} = await db.from(table).select(key + ',rating')
+          .eq('user_id', userId).in('rating', WEAK).order(key).range(start, start + 999);
+        if (error) throw error;
+        for (let i = 0; i < data.length; i += 75) {
+          const batch = data.slice(i, i + 75);
+          const found = await db.from(bank).select(fields).in('id', batch.map(r => r[key]));
+          if (found.error) throw found.error;
+          const byId = new Map(found.data.map(q => [q.id, q]));
+          for (const row of batch) {
+            const q = byId.get(row[key]);
+            if (q) out.fa.push({ id: q.id, rating: row.rating, ...convert(q) });
+            else out.unavailable = (out.unavailable || 0) + 1;
+          }
+        }
+        if (data.length < 1000) break;
+      }
+    } catch { out.problems.push(table); }
+  }
+  await Promise.all([
+    read('hy_flashcard_ratings', 'card_id', 'hy_flashcards', 'id,subject,front,back',
+      q => ({ mode:'hy_flashcards', q:q.front, a:q.back, system:q.subject })),
+    read('amboss_qbank_answers', 'question_id', 'amboss_qbank', 'id,system,stem,choices,correct,stem_images',
+      q => ({ mode:'amboss_qbank', q:q.stem, a:correctText(q.choices, q.correct), system:q.system, ...playable(q) })),
+  ]);
 }
 
 const clip = (s, n) => {
@@ -95,13 +137,13 @@ const MODE_NAMES = {
 
 // The interactive page can request all six ratings. Keep the external
 // ChatGPT endpoints on the original weak-only scope.
-async function fillExtraBanks(db, userId, out, ratings, modes) {
+async function fillExtraBanks(db, userId, out, ratings, modes, play) {
   if (!modes || modes.includes('journey') || modes.includes('journey_boss')) try {
-    for (let from = 0; from < MAX_ROWS; from += 1000) {
+    for (let from = 0; from < (play ? Infinity : MAX_ROWS); from += 1000) {
       const { data, error } = await db.from('journey_question_ratings')
         .select('question_id, source, rating, updated_at').eq('user_id', userId)
         .in('rating', ratings).order('updated_at', { ascending: false })
-        .order('question_id').range(from, from + 999);
+        .order('question_id').order('source').range(from, from + 999);
       if (error) throw error;
       for (const r of data) out.fa.push({
         mode: r.source === 'boss' ? 'journey_boss' : 'journey',
@@ -112,11 +154,17 @@ async function fillExtraBanks(db, userId, out, ratings, modes) {
   } catch { out.problems.push('journey_question_ratings'); }
 
   async function fill(mode, table, key, fields, subject) {
+    const playFields = fields + (mode === 'fa_images' ? ',image_url,distractors,explanation' : ',explanation,image_url');
     const rows = out.fa.filter(r => r.mode === mode);
     try {
       for (let i = 0; i < rows.length; i += 75) {
         const batch = rows.slice(i, i + 75);
-        const { data, error } = await db.from(table).select(fields).in(key, batch.map(r => r.id));
+        const read = columns => db.from(table).select(columns).in(key, batch.map(r => r.id));
+        let { data, error } = await read(play ? playFields : fields);
+        if (play && error && mode !== 'fa_images') {
+          out.problems.push(table + ' media');
+          ({ data, error } = await read(fields));
+        }
         if (error) throw error;
         const byId = new Map(data.map(q => [q[key], q]));
         for (const r of batch) {
@@ -124,6 +172,7 @@ async function fillExtraBanks(db, userId, out, ratings, modes) {
           if (!q) continue;
           r.system = subject(q);
           r.q = clip(q.question || q.prompt || 'Identify the First Aid figure', Infinity);
+          if (play) Object.assign(r, playable(q));
           r.a = clip(q.answer || correctText(q.options || q.choices, q.correct), Infinity);
         }
       }
@@ -141,24 +190,26 @@ async function fillExtraBanks(db, userId, out, ratings, modes) {
 /** Every weak rating of one student → { fa: [...], medworld: [...], problems: [...] }. */
 // These banks share a ratings table. Scope by the question's actual tag.
 const questionBanks = new Set(['medworld', 'saudi_mle', 'ore_lds', 'mehlman_rapid_fire', 'mehlman_rapid_fire_step2', 'oet', 'clinical', 'amboss_200_concepts', 'medrx']);
-async function collectGaps(supabase, userId, all = false, modes = null) {
+async function collectGaps(supabase, userId, all = false, modes = null, play = false) {
   const tag = modes?.find(mode => questionBanks.has(mode));
   const ratings = all ? [...WEAK, 'fully_understood', 'long_term_memory'] : WEAK;
   const out = { fa: [], medworld: [], problems: [] };
+  if (play) out.retraining = true;
   const banks = serverBanks();
 
   if (!tag) try {
-    for (let from = 0; from < MAX_ROWS; from += 1000) {
+    for (let from = 0; from < (play ? Infinity : MAX_ROWS); from += 1000) {
       const query = supabase.from('fa_question_ratings')
         .select('mode, question_id, rating, updated_at')
         .eq('user_id', userId).in('rating', ratings);
       if (modes) query.in('mode', modes);
-      const { data, error } = await query.order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
+      const { data, error } = await query.order('updated_at', { ascending: false }).order('question_id').order('mode').range(from, from + 999);
       if (error) { out.problems.push('fa_question_ratings'); break; }
       for (const r of data || []) {
         const known = banks.get(`${r.mode}:${r.question_id}`);
         out.fa.push({
           mode: r.mode, id: r.question_id, rating: r.rating, at: r.updated_at,
+          ...(play && known ? known.play : {}),
           ...(known ? { q: clip(known.stem, all ? Infinity : 400), a: clip(known.answer, all ? Infinity : 160), topic: known.topic, system: known.system } : {}),
         });
       }
@@ -167,16 +218,26 @@ async function collectGaps(supabase, userId, all = false, modes = null) {
   } catch (e) { out.problems.push('fa_question_ratings'); console.warn('[gaps] fa ratings —', e.message); }
 
   if (!modes || tag) try {
-    for (let from = 0; from < MAX_ROWS; from += 1000) {
+    let rich = play;
+    for (let from = 0; from < (play ? Infinity : MAX_ROWS); from += 1000) {
       const query = supabase.from('medworld_question_ratings')
-        .select('question_id, rating, updated_at, questions!inner(question, choices, correct, category, game_modes)')
+        .select(rich
+          ? 'question_id, rating, updated_at, questions!inner(question, choices, correct, category, game_modes, explanation, image_url, stem_images, option_images, stem_audio_url)'
+          : 'question_id, rating, updated_at, questions!inner(question, choices, correct, category, game_modes)')
         .eq('user_id', userId).in('rating', ratings);
       if (tag) query.contains('questions.game_modes', JSON.stringify([tag]));
       const { data, error } = await query.order('updated_at', { ascending: false }).order('question_id').range(from, from + 999);
+      if (error && rich && from === 0) {
+        out.problems.push('medworld media');
+        rich = false;
+        from -= 1000;
+        continue;
+      }
       if (error) { out.problems.push('medworld_question_ratings'); break; }
       for (const r of data || []) {
         const q = r.questions || {};
         out.medworld.push({
+          ...(play ? playable(q) : {}),
           mode: tag || q.game_modes?.find?.(m => questionBanks.has(m)) || 'medworld',
           id: r.question_id, rating: r.rating, at: r.updated_at,
           q: clip(q.question, all ? Infinity : 400), a: clip(correctText(q.choices, q.correct), all ? Infinity : 160), system: q.category || null,
@@ -186,7 +247,8 @@ async function collectGaps(supabase, userId, all = false, modes = null) {
     }
   } catch (e) { out.problems.push('medworld_question_ratings'); console.warn('[gaps] medworld ratings —', e.message); }
 
-  if (all && !tag) await fillExtraBanks(supabase, userId, out, ratings, modes);
+  if ((all || play) && !tag) await fillExtraBanks(supabase, userId, out, ratings, modes, play);
+  if (play) await addOtherRatings(supabase, userId, out);
   if (modes) {
     out.fa = out.fa.filter(row => modes.includes(row.mode));
     out.modes = modes;
@@ -377,7 +439,7 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit 
     if (modes && (modes.length > 40 || (modes.length > 1 && modes.some(m => questionBanks.has(m))) || modes.some(m => !/^[a-z0-9_]{1,50}$/.test(m)))) {
       return res.status(400).json({ error: 'Invalid mode filter' });
     }
-    res.json(await collectGaps(supabase, req.userId, req.query.scope === 'all', modes));
+    res.json(await collectGaps(supabase, req.userId, req.query.scope === 'all', modes, req.query.scope === 'retraining' && !modes));
   });
 
   // ChatGPT key: status / make (replaces any old one) / disconnect.
@@ -430,4 +492,4 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit 
   });
 };
 
-module.exports._test = { gptView, hashKey, KEY_RE, mcpOne };
+module.exports._test = { collectGaps, playable, gptView, hashKey, KEY_RE, mcpOne };

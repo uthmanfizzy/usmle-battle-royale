@@ -94,6 +94,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step }) {
           <span className="mg-badge" aria-hidden="true">🧠</span>
           <h1>{deck?.name || (scope && !scope.includes(',') ? MODE_NAMES[scope] || scope : 'My rated questions')}{step ? ' · Step ' + step : ''}</h1>
           <p>Paste your selection into ChatGPT or Claude. Ask why an answer is correct, explore a topic or practise one question at a time.</p>
+          {!scope && !deck && <a href="/retraining" style={{color:'#71ebce'}}>Practice a mixed block in Retraining →</a>}
         </header>
 
         {state.loading ? (

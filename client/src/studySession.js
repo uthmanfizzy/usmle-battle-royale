@@ -42,12 +42,13 @@ export function useStudySession({ mode, active, subject = null }) {
   const touch = useCallback(() => { st.current.lastTouch = Date.now(); }, []);
 
   /** One question answered. */
-  const count = useCallback((right) => {
+  const count = useCallback((right, review) => {
     const s = st.current;
     s.items += 1;
     if (right) s.correct += 1;
     s.lastTouch = Date.now();
-    if (countsAsQuestion(mode)) noteAnswered(1, questionLength(mode));
+    const source = mode === 'retraining' ? review?.source : mode;
+    if (countsAsQuestion(source)) noteAnswered(1, mode === 'retraining' ? review?.length : questionLength(mode));
   }, [mode]);
 
   /** Replace the correct count (modes where an answer can still change, e.g. a timed exam). */
@@ -68,10 +69,16 @@ export function useStudySession({ mode, active, subject = null }) {
     if (!body.items || body.duration_seconds <= 0) return;
     const token = getToken();
     if (!token) return;
-    fetch(`${SERVER_URL}/api/fa-study-session`, {
+    const mixed = mode === 'retraining';
+    const path = mixed ? '/api/study-session' : '/api/fa-study-session';
+    const payload = mixed ? {
+      game_mode: 'training_grounds', subject: 'Retraining', level_label: body.items + ' reviewed',
+      pct: Math.round(100 * body.correct / body.items), seconds: body.duration_seconds,
+    } : body;
+    fetch(SERVER_URL + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
       ...(keepalive ? { keepalive: true } : {}),
     }).catch(() => {});
   }, [mode]);
