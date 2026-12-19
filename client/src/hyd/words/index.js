@@ -133,7 +133,7 @@ export const HY_WORDS_SYSTEMS = [
   { id: 'cardio', name: 'Cardiology', icon: '🫀', items: [...CARDIO_1, ...CARDIO_2], chapters: CARDIO_CHAPTERS },
   pulm,
   { id: 'gi', name: 'Gastroenterology', icon: '🍽️', items: [...GASTRO_1, ...GASTRO_2], chapters: GASTRO_CHAPTERS },
-  soon('renal', 'Renal', '🫘'),
+  renalWords,
   { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2], chapters: NEURO_CHAPTERS },
   { id: 'msk', name: 'MSK, Skin & Connective Tissue', icon: '🦴', items: [...MSK_1, ...MSK_2], chapters: MSK_CHAPTERS },
 ];
@@ -165,8 +165,12 @@ export const HY_WORDS_STEP2_SYSTEMS = [
   soon('peds', 'Pediatrics', '🧸'),
 ];
 
+import { renalWords } from '../renalFun/index.js';
 import pulm from '../pulmonary/words.js';
-const lessons = { ...Object.fromEntries(pulm.items.map(r => [r.id, r.hy])), ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...biochem, ...neuroStep2 };
+const lessons = {
+  ...Object.fromEntries([...renalWords.items, ...pulm.items].map(r => [r.id, r.hy])),
+  ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...biochem, ...neuroStep2,
+};
 
 // Pair each Step 1 rationale with one or two distinguishing recall cues.
 // Step 2 options are management choices, so only use their written rationale.
