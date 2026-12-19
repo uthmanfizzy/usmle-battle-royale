@@ -34,3 +34,12 @@ test('NBME 3 export skips incomplete questions and preserves the next number', (
   assert.ok(!text.includes('Block 1 · Question 19'));
   assert.ok(!text.includes('Block 2 · Question 50'));
 });
+
+test('NBME 7 exports 199 scored questions and preserves source numbers', () => {
+  const blocks = JSON.parse(readFileSync(new URL('../src/data/nbme/step1Form7.json', import.meta.url)));
+  const text = questionText({name: 'NBME 7'}, blocks);
+  assert.equal(text.match(/^NBME 7 · Block /gm).length, 199);
+  assert.ok(!text.includes('Block 2 · Question 16'));
+  assert.ok(text.includes('Block 2 · Question 17'));
+  assert.ok(text.includes('Block 2 · Question 50'));
+});

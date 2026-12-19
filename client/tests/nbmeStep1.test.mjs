@@ -53,3 +53,24 @@ test('NBME 3 retains source numbering and leaves incomplete items out of scoring
     if (q !== review) assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
   }
 });
+
+test('NBME 7 preserves all 200 scans and excludes the uncertain MRI key', () => {
+  const blocks = json('../src/data/nbme/step1Form7.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [50, 49, 50, 50]);
+  const review = blocks[1].reviewOnly;
+  assert.equal(review.id, 'b2-q16');
+  assert.equal(review.answer, null);
+  const images = Array.from({length: 8}, (_, i) => json('../public/nbme-step1/form7/' + i + '.json')).flat();
+  assert.equal(images.length, 200);
+  const all = [...blocks.flatMap(b => b.questions), review];
+  assert.equal(new Set(all.map(q => q.id)).size, 200);
+  for (const q of all) {
+    const n = (Number(q.id[1]) - 1) * 50 + Number(q.id.slice(-2));
+    assert.equal(q.scan.n, n);
+    assert.equal(q.scan.form, 7);
+    const image = Buffer.from(images[n - 1], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+    if (q !== review) assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
+  }
+});

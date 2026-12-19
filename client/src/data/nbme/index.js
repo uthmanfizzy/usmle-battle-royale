@@ -313,15 +313,18 @@ const step1Loaders = {
   3: () => import('./step1Form3.json'),
   5: () => import('./step1Form5.json'),
   6: () => import('./step1Form6.json'),
+  7: () => import('./step1Form7.json'),
 };
 
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
-    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 ? 198 : 200,
+    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 ? 198 : number === 7 ? 199 : 200,
     blurb: number === 3
       ? '198 scored questions across four blocks. Block 1 question 19 is incomplete and available for review only. Block 2 question 50 was missing from the slides.'
-      : 'Four blocks of 50 questions with original figures. Rate your answers in Learn or review them after a timed exam. ChatGPT export uses transcribed text. Attach saved images for diagrams and tables.',
+      : number === 7
+        ? '199 scored questions across four blocks. Block 2 question 16 is available for review only because the answer key is unclear.'
+        : 'Four blocks of 50 questions with original figures. Rate your answers in Learn or review them after a timed exam. ChatGPT export uses transcribed text. Attach saved images for diagrams and tables.',
     load: () => load().then(m => m.default),
   };
 });
