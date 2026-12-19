@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { setTrackerHidden, subscribeTrackerVisibility, trackerHidden } from '../trackerVisibility.mjs';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getToken, getCachedUser } from '../auth';
 import { SERVER_URL } from '../serverUrl';
 import { ANSWERED_EVENT, QUESTION_LENGTHS, useFriendsLive } from '../liveQuestions';
@@ -126,10 +127,11 @@ function useTrackerPreference(userId, name) {
   const [value, setValue] = useState(() => {
     try { return localStorage.getItem(key) === '1'; } catch { return false; }
   });
-  return [value, next => {
+  const update = useCallback(next => {
     setValue(next);
     try { localStorage.setItem(key, next ? '1' : '0'); } catch { /* private mode */ }
-  }];
+  }, [key]);
+  return [value, update];
 }
 
 function Tracker({ me }) {
@@ -148,15 +150,25 @@ function Tracker({ me }) {
   const drag = useRef(null);
 
   useEffect(() => {
-    const show = () => setShown(true);
+    const show = () => {
+      setTrackerHidden(me?.id, null);
+      setMini(false);
+      setShown(true);
+    };
     window.addEventListener(OPEN_STUDY_TRACKER, show);
     return () => window.removeEventListener(OPEN_STUDY_TRACKER, show);
-  }, []);
+  }, [me?.id, setMini]);
 
   const session = st.session;
   const started = Boolean(session?.startedAt);
   const myId = me?.id;
-  const visible = Boolean(session || st.incoming.length || shown);
+  const hidden = useSyncExternalStore(subscribeTrackerVisibility, () => trackerHidden(myId, st));
+  const visible = !hidden && Boolean(session || st.incoming.length || shown);
+  const hide = () => {
+    setShown(false);
+    setPicking(false);
+    setTrackerHidden(myId, st);
+  };
   // Warm the daily snapshot on sign-in. Switching periods only changes the
   // refresh cadence, so it never clears results while a new poll is pending.
   const live = useFriendsLive(today && visible ? 5000 : 30000, Boolean(myId));
@@ -198,7 +210,7 @@ function Tracker({ me }) {
     try { localStorage.removeItem(POS_KEY); } catch { /* private mode */ }
   };
   useEffect(() => {
-    if (!pos) return undefined;
+    if (!visible || !pos) return undefined;
     const fit = () => setPos(p => {
       if (!p) return p;
       const c = clampPos(p, boxRef.current);
@@ -207,11 +219,11 @@ function Tracker({ me }) {
     fit();
     window.addEventListener('resize', fit);
     return () => window.removeEventListener('resize', fit);
-  }, [pos === null, mini, today, showingDay, picking, look, session?.id, st.incoming.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [visible, pos === null, mini, today, showingDay, picking, look, session?.id, st.incoming.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Who in the session is online right now.
   useEffect(() => {
-    if (!otherKey) { setPresence({}); return undefined; }
+    if (!visible || !otherKey) { setPresence({}); return undefined; }
     let gone = false;
     const poll = async () => {
       const token = getToken();
@@ -229,7 +241,7 @@ function Tracker({ me }) {
     poll();
     const t = setInterval(poll, PRESENCE_MS);
     return () => { gone = true; clearInterval(t); };
-  }, [otherKey]);
+  }, [visible, otherKey]);
 
   // Your count ticks the moment you answer, before the server hears of it;
   // the server can lag a few seconds, so never step backwards.
@@ -297,13 +309,9 @@ function Tracker({ me }) {
               title={look === 'classic' ? 'Switch to the leaderboard look' : 'Switch to the classic look'}>◐</button>
           )}
           <button type="button" onClick={() => { setPicking(false); setMini(!mini); }} aria-label={mini ? 'Expand' : 'Minimise'} title={mini ? 'Expand' : 'Minimise'}>{mini ? '▢' : '–'}</button>
-          {!session && (
-            <button type="button" onClick={() => { setShown(false); setPicking(false); }} aria-label="Close the study tracker" title="Close">✕</button>
-          )}
-          {session && (
-            <button type="button" disabled={busy} onClick={() => act(leaveStudySession)}
-              aria-label={started ? 'Leave the study session' : 'Cancel the request'} title={started ? 'Leave' : 'Cancel request'}>✕</button>
-          )}
+          <button type="button" onClick={hide}
+            aria-label={started ? 'Hide tracker and keep counting' : 'Hide study tracker'}
+            title={started ? 'Keep counting in the background. Rejoin from the Quick Menu.' : 'Hide study tracker'}>✕</button>
         </span>
       </div>
 
@@ -435,7 +443,11 @@ function Tracker({ me }) {
             <button type="button" className="stb-off" disabled={busy} title="Reset everyone's count to 0 and start again from now"
               onClick={() => { if (confirm('Restart the counter? Everyone in this session goes back to 0.')) act(restartStudySession); }}>↻ Restart</button>
           )}
-          {started && <button type="button" className="stb-off" disabled={busy} onClick={() => act(leaveStudySession)}>Leave</button>}
+          {started && <button type="button" className="stb-off" disabled={busy} onClick={() => {
+            if (confirm('Leave this study session? Your session count will be removed. Use × to hide the tracker and keep counting instead.')) {
+              act(leaveStudySession);
+            }
+          }}>Leave</button>}
         </div>
       )}
       {!mini && picking && (session || shown) && <InvitePicker me={me} session={session} onClose={() => setPicking(false)} />}
