@@ -206,9 +206,10 @@ test('rapid export includes unanswered cards, original keys and the requested li
   const limited = recallPrompt({ ...options, maxQs: 10 }, true);
   assert.ok(limited.includes('Mechanisms') && limited.includes(items[9].q));
   assert.ok(!limited.includes(items[10].q));
-  const last = recallPrompt({ ...options, maxQs: 50, start: 500 }, true);
-  assert.ok(last.includes('20 Mehlman') && last.includes(items[519].q));
-  assert.ok(!last.includes(items[499].q));
+  const start = items.length - 20;
+  const last = recallPrompt({ ...options, maxQs: 50, start }, true);
+  assert.ok(last.includes('20 Mehlman') && last.includes(items.at(-1).q));
+  assert.ok(!last.includes(items[start - 1].q));
   assert.equal(recallPrompt({ ...options, items: [] }, true), '');
 });
 
