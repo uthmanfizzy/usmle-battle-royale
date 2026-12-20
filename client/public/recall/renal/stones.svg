@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 571" width="1200" height="571" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="571" fill="#ffffff"/>
+<text x="600.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1f2937">Kidney stones: who gets them and how to treat</text>
+<text x="600.0" y="86" text-anchor="middle" font-size="20" fill="#4b5563">Step one for every stone type: hydration</text>
+<rect x="50.0" y="125" width="220" height="56" fill="#1f2937"/>
+<text x="160.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Stone</text>
+<rect x="270.0" y="125" width="360" height="56" fill="#1f2937"/>
+<text x="450.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Classic patient</text>
+<rect x="630.0" y="125" width="180" height="56" fill="#1f2937"/>
+<text x="720.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Forms in</text>
+<rect x="810.0" y="125" width="340" height="56" fill="#1f2937"/>
+<text x="980.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Treatment after fluids</text>
+<rect x="50.0" y="181" width="220" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="160.0" y="223.65" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">Calcium oxalate</text>
+<rect x="270.0" y="181" width="360" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="450.0" y="211.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Crohn, coeliac, CF;</text>
+<text x="450.0" y="236.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">ethylene glycol, excess vitamin C</text>
+<rect x="630.0" y="181" width="180" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="223.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Acidic urine</text>
+<rect x="810.0" y="181" width="340" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="980.0" y="211.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Citrate (alkalinise);</text>
+<text x="980.0" y="236.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">thiazide prevents recurrence</text>
+<rect x="50.0" y="253" width="220" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="160.0" y="295.65" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Calcium phosphate</text>
+<rect x="270.0" y="253" width="360" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="450.0" y="295.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Hypercalciuria</text>
+<rect x="630.0" y="253" width="180" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="295.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Alkaline urine</text>
+<rect x="810.0" y="253" width="340" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="980.0" y="283.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Thiazide;</text>
+<text x="980.0" y="308.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">do NOT alkalinise</text>
+<rect x="50.0" y="325" width="220" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="160.0" y="355.15" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">Struvite</text>
+<text x="160.0" y="380.15" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">(NH4 Mg PO4)</text>
+<rect x="270.0" y="325" width="360" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="450.0" y="355.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Urease-positive UTI (Proteus);</text>
+<text x="450.0" y="380.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">coffin-lid crystals, staghorn</text>
+<rect x="630.0" y="325" width="180" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="367.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Alkaline urine</text>
+<rect x="810.0" y="325" width="340" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="980.0" y="355.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Acidify (ammonium chloride),</text>
+<text x="980.0" y="380.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">surgery, treat infection</text>
+<rect x="50.0" y="397" width="220" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="160.0" y="439.65" text-anchor="middle" font-size="19" font-weight="700" fill="#dc2626">Uric acid</text>
+<rect x="270.0" y="397" width="360" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="450.0" y="427.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Tumour lysis, Lesch-Nyhan,</text>
+<text x="450.0" y="452.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">gout, alcohol; radiolucent</text>
+<rect x="630.0" y="397" width="180" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="439.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Acidic urine</text>
+<rect x="810.0" y="397" width="340" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="980.0" y="427.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Citrate; avoid probenecid</text>
+<text x="980.0" y="452.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">and low-dose aspirin</text>
+<rect x="50.0" y="469" width="220" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="160.0" y="511.65" text-anchor="middle" font-size="19" font-weight="700" fill="#7c3aed">Cystine</text>
+<rect x="270.0" y="469" width="360" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="450.0" y="499.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Cystinuria (AR, COLA);</text>
+<text x="450.0" y="524.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">hexagonal; nitroprusside +</text>
+<rect x="630.0" y="469" width="180" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="511.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Acidic urine</text>
+<rect x="810.0" y="469" width="340" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="980.0" y="511.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Citrate (alkalinise)</text>
+</svg>

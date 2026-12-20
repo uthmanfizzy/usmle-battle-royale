@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >The 2x2 table: test result versus true disease status</text>
+<text x="460" y="100" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >Disease (gold standard)</text>
+<text x="345.0" y="135" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" >Present</text>
+<text x="575.0" y="135" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold" >Absent</text>
+<text x="210" y="218.0" font-size="22" fill="#2563eb" text-anchor="end" font-weight="bold" >Test +</text>
+<text x="210" y="338.0" font-size="22" fill="#2563eb" text-anchor="end" font-weight="bold" >Test −</text>
+<rect x="230" y="150" width="230" height="120" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="345.0" y="205" font-size="34" fill="#1f2937" text-anchor="middle" font-weight="bold" >TP</text>
+<text x="345.0" y="240" font-size="20" fill="#6b7280" text-anchor="middle" font-weight="normal" >True positive</text>
+<rect x="460" y="150" width="230" height="120" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="575.0" y="205" font-size="34" fill="#1f2937" text-anchor="middle" font-weight="bold" >FP</text>
+<text x="575.0" y="240" font-size="20" fill="#6b7280" text-anchor="middle" font-weight="normal" >False positive</text>
+<rect x="230" y="270" width="230" height="120" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="345.0" y="325" font-size="34" fill="#1f2937" text-anchor="middle" font-weight="bold" >FN</text>
+<text x="345.0" y="360" font-size="20" fill="#6b7280" text-anchor="middle" font-weight="normal" >False negative</text>
+<rect x="460" y="270" width="230" height="120" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="575.0" y="325" font-size="34" fill="#1f2937" text-anchor="middle" font-weight="bold" >TN</text>
+<text x="575.0" y="360" font-size="20" fill="#6b7280" text-anchor="middle" font-weight="normal" >True negative</text>
+<text x="345.0" y="422" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="bold" >Sensitivity</text>
+<text x="345.0" y="446" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="bold" >= TP/(TP+FN)</text>
+<text x="575.0" y="422" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold" >Specificity</text>
+<text x="575.0" y="446" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold" >= TN/(TN+FP)</text>
+<text x="345.0" y="470" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="normal" >(read down the column)</text>
+<text x="575.0" y="470" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="normal" >(read down the column)</text>
+<text x="720" y="205.0" font-size="20" fill="#2563eb" text-anchor="start" font-weight="bold" >PPV = TP/(TP+FP)</text>
+<text x="720" y="232.0" font-size="18" fill="#6b7280" text-anchor="start" font-weight="normal" >(read across the row)</text>
+<text x="720" y="325.0" font-size="20" fill="#7c3aed" text-anchor="start" font-weight="bold" >NPV = TN/(TN+FN)</text>
+<text x="720" y="352.0" font-size="18" fill="#6b7280" text-anchor="start" font-weight="normal" >(read across the row)</text>
+<rect x="150" y="510" width="900" height="120" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5" rx="10"/>
+<text x="600" y="542" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >Sensitivity and specificity are fixed properties of the test.</text>
+<text x="600" y="572" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >PPV and NPV change with prevalence: higher prevalence raises PPV and lowers NPV.</text>
+<text x="600" y="604" font-size="20" fill="#d97706" text-anchor="middle" font-weight="bold" >Study-sample prevalence = (TP+FN) / total</text>
+</svg>

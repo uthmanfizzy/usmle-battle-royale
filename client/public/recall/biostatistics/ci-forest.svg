@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Reading 95% confidence intervals for a ratio (RR or OR)</text>
+<line x1="630.0" y1="90" x2="630.0" y2="520" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="630.0" y="82" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >1 = no effect</text>
+<text x="30" y="142" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >RR 1.7 (1.5 to 1.8)</text>
+<line x1="682.8273777167044" y1="135" x2="706.5817515309918" y2="135" stroke="#dc2626" stroke-width="4"/>
+<line x1="682.8273777167044" y1="125" x2="682.8273777167044" y2="145" stroke="#dc2626" stroke-width="3"/>
+<line x1="706.5817515309918" y1="125" x2="706.5817515309918" y2="145" stroke="#dc2626" stroke-width="3"/>
+<rect x="687.2451832641718" y="127" width="16" height="16" fill="#dc2626"/>
+<text x="1180" y="142" font-size="18" fill="#dc2626" text-anchor="end" font-weight="bold" >Significant: harmful</text>
+<text x="30" y="222" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >RR 0.5 (0.3 to 0.8)</text>
+<line x1="473.1363764158987" y1="215" x2="600.926996097583" y2="215" stroke="#059669" stroke-width="4"/>
+<line x1="473.1363764158987" y1="205" x2="473.1363764158987" y2="225" stroke="#059669" stroke-width="3"/>
+<line x1="600.926996097583" y1="205" x2="600.926996097583" y2="225" stroke="#059669" stroke-width="3"/>
+<rect x="531.6910013008056" y="207" width="16" height="16" fill="#059669"/>
+<text x="1180" y="222" font-size="18" fill="#059669" text-anchor="end" font-weight="bold" >Significant: protective</text>
+<text x="30" y="302" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >RR 1.12 (0.98 to 1.18)</text>
+<line x1="627.3678227077485" y1="295" x2="651.5646021918376" y2="295" stroke="#6b7280" stroke-width="4"/>
+<line x1="627.3678227077485" y1="285" x2="627.3678227077485" y2="305" stroke="#6b7280" stroke-width="3"/>
+<line x1="651.5646021918376" y1="285" x2="651.5646021918376" y2="305" stroke="#6b7280" stroke-width="3"/>
+<rect x="636.7654068010545" y="287" width="16" height="16" fill="#6b7280"/>
+<text x="1180" y="302" font-size="18" fill="#6b7280" text-anchor="end" font-weight="bold" >Not significant</text>
+<text x="30" y="382" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >RR 1.4 (0.9 to 2.5)</text>
+<line x1="616.2727528317974" y1="375" x2="749.3820026016112" y2="375" stroke="#6b7280" stroke-width="4"/>
+<line x1="616.2727528317974" y1="365" x2="616.2727528317974" y2="385" stroke="#6b7280" stroke-width="3"/>
+<line x1="749.3820026016112" y1="365" x2="749.3820026016112" y2="385" stroke="#6b7280" stroke-width="3"/>
+<rect x="665.8384107034714" y="367" width="16" height="16" fill="#6b7280"/>
+<text x="1180" y="382" font-size="18" fill="#6b7280" text-anchor="end" font-weight="bold" >Not significant</text>
+<text x="30" y="462" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >OR 5.5 (3.2 to 7.8)</text>
+<line x1="781.5449934959718" y1="455" x2="897.6283808071441" y2="455" stroke="#dc2626" stroke-width="4"/>
+<line x1="781.5449934959718" y1="445" x2="781.5449934959718" y2="465" stroke="#dc2626" stroke-width="3"/>
+<line x1="897.6283808071441" y1="445" x2="897.6283808071441" y2="465" stroke="#dc2626" stroke-width="3"/>
+<rect x="844.1088068482732" y="447" width="16" height="16" fill="#dc2626"/>
+<text x="1180" y="462" font-size="18" fill="#dc2626" text-anchor="end" font-weight="bold" >Significant: harmful</text>
+<line x1="330.0" y1="530" x2="930.0" y2="530" stroke="#1f2937" stroke-width="2"/>
+<line x1="330.0" y1="530" x2="330.0" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="330.0" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >0.1</text>
+<line x1="420.3089986991944" y1="530" x2="420.3089986991944" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="420.3089986991944" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >0.2</text>
+<line x1="539.6910013008056" y1="530" x2="539.6910013008056" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="539.6910013008056" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >0.5</text>
+<line x1="630.0" y1="530" x2="630.0" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="630.0" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >1</text>
+<line x1="720.3089986991944" y1="530" x2="720.3089986991944" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="720.3089986991944" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >2</text>
+<line x1="839.6910013008056" y1="530" x2="839.6910013008056" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="839.6910013008056" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >5</text>
+<line x1="930.0" y1="530" x2="930.0" y2="540" stroke="#1f2937" stroke-width="2"/>
+<text x="930.0" y="562" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >10</text>
+<text x="473.1363764158987" y="600" font-size="19" fill="#059669" text-anchor="middle" font-weight="bold" >← Protective</text>
+<text x="773.1363764158987" y="600" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="bold" >Harmful →</text>
+<text x="600" y="632" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="normal" >Significant only if the whole interval lies on one side of 1 (for a difference in means, the no-effect value is 0)</text>
+</svg>

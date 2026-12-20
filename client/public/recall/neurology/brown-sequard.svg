@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Brown-Séquard syndrome: right cord hemisection</text>
+<!-- cord -->
+<ellipse cx="330" cy="340" rx="250" ry="190" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+<!-- grey matter butterfly -->
+<path d="M330 230 C 300 230 270 200 250 185 C 240 230 270 270 290 300 C 250 320 200 360 190 430 C 240 420 290 380 330 370 C 370 380 420 420 470 430 C 460 360 410 320 370 300 C 390 270 420 230 410 185 C 390 200 360 230 330 230 Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<!-- hemisection shading right half (viewer's left = patient's right? keep: label) -->
+<path d="M330 150 A 250 190 0 0 0 330 530 Z" fill="#dc2626" fill-opacity="0.16"/>
+<line x1="330" y1="140" x2="330" y2="535" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 8"/>
+<!-- tracts on lesioned side -->
+<ellipse cx="290" cy="200" rx="34" ry="44" fill="#2563eb"/>
+<ellipse cx="370" cy="200" rx="34" ry="44" fill="#2563eb" fill-opacity="0.35"/>
+<ellipse cx="150" cy="330" rx="40" ry="48" fill="#dc2626"/>
+<ellipse cx="510" cy="330" rx="40" ry="48" fill="#dc2626" fill-opacity="0.35"/>
+<ellipse cx="190" cy="460" rx="48" ry="30" fill="#059669"/>
+<ellipse cx="470" cy="460" rx="48" ry="30" fill="#059669" fill-opacity="0.35"/>
+<text x="185" y="584" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">Lesioned RIGHT half</text>
+<text x="475" y="584" text-anchor="middle" font-size="22" fill="#1f2937">Intact left half</text>
+<text x="330" y="125" text-anchor="middle" font-size="18" fill="#1f2937">Dorsal</text>
+<text x="330" y="556" text-anchor="start" font-size="18" fill="#1f2937" dx="10">Ventral</text>
+<!-- legend -->
+<rect x="640" y="100" width="520" height="140" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<circle cx="672" cy="134" r="14" fill="#2563eb"/>
+<text x="698" y="141" font-size="22" font-weight="700" fill="#1f2937">Dorsal column (uncrossed in cord)</text>
+<text x="672" y="178" font-size="20" fill="#1f2937">Loss of vibration and proprioception</text>
+<text x="672" y="212" font-size="20" font-weight="700" fill="#2563eb">SAME side (right) below lesion</text>
+<rect x="640" y="255" width="520" height="140" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<circle cx="672" cy="289" r="14" fill="#dc2626"/>
+<text x="698" y="296" font-size="22" font-weight="700" fill="#1f2937">Lateral corticospinal tract</text>
+<text x="672" y="333" font-size="20" fill="#1f2937">UMN weakness, brisk reflexes, Babinski</text>
+<text x="672" y="367" font-size="20" font-weight="700" fill="#dc2626">SAME side (right) below lesion</text>
+<rect x="640" y="410" width="520" height="140" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<circle cx="672" cy="444" r="14" fill="#059669"/>
+<text x="698" y="451" font-size="22" font-weight="700" fill="#1f2937">Spinothalamic tract (crossed)</text>
+<text x="672" y="488" font-size="20" fill="#1f2937">Loss of pain and temperature</text>
+<text x="672" y="522" font-size="20" font-weight="700" fill="#059669">OPPOSITE side (left) below lesion</text>
+<text x="900" y="600" text-anchor="middle" font-size="19" fill="#1f2937">Cause in the classic vignette: viral (transverse) myelitis</text>
+</svg>

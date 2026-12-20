@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Linkage marker + penetrance: chance of disease</text>
+<rect x="40" y="100" width="330" height="250" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="8"/>
+<text x="205" y="145" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="bold">Fetus inherits marker B</text>
+<text x="205" y="190" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">linked to the disease allele</text>
+<text x="205" y="250" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Recombination fraction</text>
+<text x="205" y="290" font-size="32" fill="#2563eb" text-anchor="middle" font-weight="bold">20%</text>
+<rect x="435" y="100" width="330" height="250" fill="#ecfdf5" stroke="#059669" stroke-width="2" rx="8"/>
+<text x="600" y="145" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold">Still carries disease allele</text>
+<text x="600" y="190" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">no crossover between loci</text>
+<text x="600" y="270" font-size="32" fill="#059669" text-anchor="middle" font-weight="bold">1 - 0.2 = 0.8</text>
+<rect x="830" y="100" width="330" height="250" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="8"/>
+<text x="995" y="145" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold">Shows phenotype</text>
+<text x="995" y="190" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">autosomal dominant disease</text>
+<text x="995" y="250" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Penetrance</text>
+<text x="995" y="290" font-size="32" fill="#dc2626" text-anchor="middle" font-weight="bold">60%</text>
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<path d="M 375 225 L 428 225" stroke="#1f2937" stroke-width="3" marker-end="url(#ar2)"/><path d="M 770 225 L 823 225" stroke="#1f2937" stroke-width="3" marker-end="url(#ar2)"/>
+<rect x="240" y="400" width="720" height="110" fill="#f9fafb" stroke="#7c3aed" stroke-width="3" rx="8"/>
+<text x="600" y="470" font-size="36" fill="#7c3aed" text-anchor="middle" font-weight="bold">0.8 x 0.6 = 0.48  →  48%</text>
+<text x="600" y="570" font-size="21" fill="#1f2937" text-anchor="middle" font-weight="normal">Crossing over in prophase of meiosis I can unlink a marker from the mutation</text>
+
+</svg>

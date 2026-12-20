@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Phases of drug development</text>
+<rect x="40" y="100" width="250" height="70" fill="#2563eb" stroke="#2563eb" stroke-width="2" rx="10"/>
+<text x="165.0" y="145" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="bold" >Phase I</text>
+<rect x="40" y="185" width="250" height="90" fill="#f9fafb" stroke="#2563eb" stroke-width="2" rx="10"/>
+<text x="165.0" y="222" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >Small number of</text>
+<text x="165.0" y="250" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >healthy volunteers</text>
+<rect x="40" y="290" width="250" height="150" fill="#ffffff" stroke="#2563eb" stroke-width="2" rx="10"/>
+<text x="165.0" y="320" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="bold" >Main question</text>
+<text x="165.0" y="355" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Safety and toxicity</text>
+<text x="165.0" y="383" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Pharmacokinetics</text>
+<text x="165.0" y="411" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Pharmacodynamics</text>
+<line x1="294" y1="135" x2="326" y2="135" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="330" y="100" width="250" height="70" fill="#059669" stroke="#059669" stroke-width="2" rx="10"/>
+<text x="455.0" y="145" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="bold" >Phase II</text>
+<rect x="330" y="185" width="250" height="90" fill="#f9fafb" stroke="#059669" stroke-width="2" rx="10"/>
+<text x="455.0" y="222" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >Moderate number of</text>
+<text x="455.0" y="250" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >patients with disease</text>
+<rect x="330" y="290" width="250" height="150" fill="#ffffff" stroke="#059669" stroke-width="2" rx="10"/>
+<text x="455.0" y="320" font-size="18" fill="#059669" text-anchor="middle" font-weight="bold" >Main question</text>
+<text x="455.0" y="355" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Efficacy</text>
+<text x="455.0" y="383" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Optimal dosing</text>
+<text x="455.0" y="411" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Common side effects</text>
+<line x1="584" y1="135" x2="616" y2="135" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="620" y="100" width="250" height="70" fill="#d97706" stroke="#d97706" stroke-width="2" rx="10"/>
+<text x="745.0" y="145" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="bold" >Phase III</text>
+<rect x="620" y="185" width="250" height="90" fill="#f9fafb" stroke="#d97706" stroke-width="2" rx="10"/>
+<text x="745.0" y="222" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >Large number of patients,</text>
+<text x="745.0" y="250" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >randomised</text>
+<rect x="620" y="290" width="250" height="150" fill="#ffffff" stroke="#d97706" stroke-width="2" rx="10"/>
+<text x="745.0" y="320" font-size="18" fill="#d97706" text-anchor="middle" font-weight="bold" >Main question</text>
+<text x="745.0" y="355" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >New drug versus placebo</text>
+<text x="745.0" y="383" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >or current standard</text>
+<text x="745.0" y="411" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >of care</text>
+<line x1="874" y1="135" x2="906" y2="135" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<rect x="910" y="100" width="250" height="70" fill="#dc2626" stroke="#dc2626" stroke-width="2" rx="10"/>
+<text x="1035.0" y="145" font-size="26" fill="#ffffff" text-anchor="middle" font-weight="bold" >Phase IV</text>
+<rect x="910" y="185" width="250" height="90" fill="#f9fafb" stroke="#dc2626" stroke-width="2" rx="10"/>
+<text x="1035.0" y="222" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >Post-marketing</text>
+<text x="1035.0" y="250" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >surveillance</text>
+<rect x="910" y="290" width="250" height="150" fill="#ffffff" stroke="#dc2626" stroke-width="2" rx="10"/>
+<text x="1035.0" y="320" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold" >Main question</text>
+<text x="1035.0" y="355" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Rare or long-term</text>
+<text x="1035.0" y="383" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >adverse effects</text>
+<text x="1035.0" y="411" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >(may lead to withdrawal)</text>
+<line x1="40" y1="470" x2="1160" y2="470" stroke="#e5e7eb" stroke-width="2"/>
+<text x="600" y="510" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >Approval and market release come after a successful phase III.</text>
+<text x="600" y="545" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >A serious new adverse effect after release (such as seizures) warrants withdrawal pending review.</text>
+<text x="600" y="580" font-size="20" fill="#6b7280" text-anchor="middle" font-weight="normal" >Blinding and randomisation in phase III protect against observer bias and confounding.</text>
+</svg>

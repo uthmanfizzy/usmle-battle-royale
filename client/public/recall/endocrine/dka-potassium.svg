@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Why serum K is high but total body K is low in DKA</text>
+<ellipse cx="380" cy="330" rx="230" ry="200" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<text x="380" y="170" font-size="26" fill="#2563eb" font-weight="bold" text-anchor="middle">Cell</text>
+<text x="380" y="240" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">1) No insulin → K not driven in</text>
+<text x="380" y="290" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">2) ↓ GLUT4 glucose entry → ↓ ATP</text>
+<text x="380" y="318" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">→ ↓ Na/K-ATPase (3 Na out, 2 K in)</text>
+<text x="380" y="370" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">3) Acidosis: H⁺ enters,</text>
+<text x="380" y="398" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">K⁺ leaves to balance charge</text>
+<line x1="600" y1="330" x2="760" y2="330" stroke="#dc2626" stroke-width="4" marker-end="url(#ar)"/>
+<text x="680" y="315" font-size="22" fill="#dc2626" font-weight="bold" text-anchor="middle">K⁺</text>
+<rect x="770" y="240" width="390" height="130" rx="12" fill="#fff7f7" stroke="#dc2626" stroke-width="2.5"/>
+<text x="965.0" y="286.0" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="middle">Serum K ↑</text>
+<text x="965.0" y="312.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">but kidney excretes K</text>
+<text x="965.0" y="338.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">(osmotic diuresis, kaliuresis)</text>
+<rect x="770" y="400" width="390" height="110" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="965.0" y="449.0" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">Total body K ↓</text>
+<text x="965.0" y="475.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">insulin will drop serum K fast</text>
+<rect x="150" y="560" width="900" height="70" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="600.0" y="602.0" font-size="20" fill="#059669" font-weight="bold" text-anchor="middle">Treat: IV saline first, then insulin; add K when &lt; 5.2; stop insulin if K &lt; 3.3</text>
+<text x="960" y="120" font-size="21" fill="#1f2937" font-weight="bold" text-anchor="middle">DKA: Na ↓, K ↑, HCO3 ↓, pH ↓, CO2 ↓</text>
+<text x="960" y="155" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">HHNS (type 2): glucose 600-1000, no ketones</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Neuromuscular junction: myasthenia gravis vs Lambert-Eaton</text>
+<!-- nerve terminal -->
+<path d="M420 80 L780 80 L780 230 C 780 280 720 300 600 300 C 480 300 420 280 420 230 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<text x="600" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Presynaptic nerve terminal</text>
+<circle cx="540" cy="200" r="20" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/><circle cx="600" cy="220" r="20" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/><circle cx="660" cy="200" r="20" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+<text x="600" y="165" text-anchor="middle" font-size="18" fill="#1f2937">ACh vesicles</text>
+<!-- VGCC -->
+<rect x="440" y="250" width="30" height="50" fill="#7c3aed"/>
+<rect x="730" y="250" width="30" height="50" fill="#7c3aed"/>
+<text x="400" y="270" text-anchor="end" font-size="19" font-weight="700" fill="#7c3aed">Voltage-gated Ca²⁺ channel</text>
+<text x="400" y="296" text-anchor="end" font-size="19" fill="#7c3aed">blocked in Lambert-Eaton</text>
+<!-- cleft -->
+<text x="600" y="345" text-anchor="middle" font-size="18" fill="#1f2937">Synaptic cleft (acetylcholinesterase)</text>
+<!-- muscle -->
+<path d="M380 380 L820 380 L820 470 L380 470 Z" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+<rect x="500" y="370" width="26" height="30" fill="#dc2626"/><rect x="590" y="370" width="26" height="30" fill="#dc2626"/><rect x="680" y="370" width="26" height="30" fill="#dc2626"/>
+<text x="600" y="440" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Motor end plate (muscle)</text>
+<text x="840" y="392" font-size="19" font-weight="700" fill="#dc2626">Nicotinic ACh receptor</text>
+<text x="840" y="418" font-size="19" fill="#dc2626">targeted in myasthenia gravis</text>
+<!-- comparison -->
+<rect x="40" y="495" width="545" height="140" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="60" y="528" font-size="22" font-weight="700" fill="#dc2626">Myasthenia gravis</text>
+<text x="60" y="558" font-size="18" fill="#1f2937">Ptosis, diplopia, dysphagia; worse with use and by evening</text>
+<text x="60" y="586" font-size="18" fill="#1f2937">Thymoma: image chest. Edrophonium: marked improvement</text>
+<text x="60" y="614" font-size="18" fill="#1f2937">Treat: pyridostigmine</text>
+<rect x="615" y="495" width="545" height="140" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="635" y="528" font-size="22" font-weight="700" fill="#7c3aed">Lambert-Eaton syndrome</text>
+<text x="635" y="558" font-size="18" fill="#1f2937">Proximal weakness; improves with repeated effort</text>
+<text x="635" y="586" font-size="18" fill="#1f2937">Upgaze sustained; small cell lung cancer</text>
+<text x="635" y="614" font-size="18" fill="#1f2937">Edrophonium: little change</text>
+</svg>

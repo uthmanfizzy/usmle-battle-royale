@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="40" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Atrioventricular block on the ECG</text>
+<text x="30" y="110" font-size="22" fill="#1f2937" text-anchor="start" font-weight="bold">First-degree</text>
+<text x="30" y="140" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">PR &gt; 200 ms on every beat</text>
+<text x="30" y="170" font-size="19" fill="#059669" text-anchor="start" font-weight="bold">Treatment: Observe</text>
+<line x1="470" y1="175" x2="1180" y2="175" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M480,175 q12,-18 24,0 M560,175 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M655,175 q12,-18 24,0 M735,175 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M830,175 q12,-18 24,0 M910,175 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M1005,175 q12,-18 24,0 M1085,175 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 " stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="30" y="250" font-size="22" fill="#1f2937" text-anchor="start" font-weight="bold">Mobitz I (Wenckebach)</text>
+<text x="30" y="280" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">PR lengthens until a QRS drops</text>
+<text x="30" y="310" font-size="19" fill="#059669" text-anchor="start" font-weight="bold">Treatment: Observe</text>
+<line x1="470" y1="315" x2="1180" y2="315" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M480,315 q12,-18 24,0 M516,315 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M625,315 q12,-18 24,0 M681,315 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M770,315 q12,-18 24,0 M846,315 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M915,315 q12,-18 24,0 M1060,315 q12,-18 24,0 M1096,315 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 " stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927" y="345" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="normal">dropped QRS</text>
+<text x="30" y="390" font-size="22" fill="#1f2937" text-anchor="start" font-weight="bold">Mobitz II</text>
+<text x="30" y="420" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">Fixed PR; QRS drops without warning</text>
+<text x="30" y="450" font-size="19" fill="#dc2626" text-anchor="start" font-weight="bold">Treatment: Pacemaker</text>
+<line x1="470" y1="455" x2="1180" y2="455" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M480,455 q12,-18 24,0 M525,455 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M620,455 q12,-18 24,0 M665,455 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M760,455 q12,-18 24,0 M900,455 q12,-18 24,0 M945,455 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M1040,455 q12,-18 24,0 M1085,455 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 " stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="780" y="485" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="normal">dropped QRS</text>
+<text x="30" y="530" font-size="22" fill="#1f2937" text-anchor="start" font-weight="bold">Third-degree</text>
+<text x="30" y="560" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">P waves and QRS independent; rate 30-40</text>
+<text x="30" y="590" font-size="19" fill="#dc2626" text-anchor="start" font-weight="bold">Treatment: Pacemaker</text>
+<line x1="470" y1="595" x2="1180" y2="595" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M480,595 q12,-18 24,0 M590,595 q12,-18 24,0 M700,595 q12,-18 24,0 M810,595 q12,-18 24,0 M920,595 q12,-18 24,0 M1030,595 q12,-18 24,0 M1140,595 q12,-18 24,0 M515,595 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M745,595 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 M970,595 l6,8 l8,-70 l8,80 l6,-18 l6,0 q12,-24 24,0 " stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

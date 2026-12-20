@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Screening biases: lead-time and length-time</text>
+<text x="40" y="95" font-size="24" fill="#2563eb" text-anchor="start" font-weight="bold" >Lead-time bias</text>
+<text x="40" y="172" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal" >No screening</text>
+<line x1="240" y1="165" x2="1076" y2="165" stroke="#d1d5db" stroke-width="8"/>
+<circle cx="316" cy="165" r="9" fill="#7c3aed"/>
+<circle cx="848" cy="165" r="9" fill="#6b7280"/>
+<circle cx="1000" cy="165" r="9" fill="#dc2626"/>
+<line x1="848" y1="145" x2="996" y2="145" stroke="#6b7280" stroke-width="3" marker-end="url(#ak)"/>
+<text x="924.0" y="127" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="bold" >Measured survival = 2 years</text>
+<text x="40" y="252" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal" >Screening</text>
+<line x1="240" y1="245" x2="1076" y2="245" stroke="#d1d5db" stroke-width="8"/>
+<circle cx="316" cy="245" r="9" fill="#7c3aed"/>
+<circle cx="544" cy="245" r="9" fill="#2563eb"/>
+<circle cx="1000" cy="245" r="9" fill="#dc2626"/>
+<line x1="544" y1="225" x2="996" y2="225" stroke="#2563eb" stroke-width="3" marker-end="url(#ab)"/>
+<text x="772.0" y="207" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="bold" >Measured survival = 6 years</text>
+<text x="316" y="290" font-size="18" fill="#7c3aed" text-anchor="middle" font-weight="normal" >Disease onset</text>
+<text x="544" y="290" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="normal" >Screen detects</text>
+<text x="848" y="290" font-size="18" fill="#6b7280" text-anchor="middle" font-weight="normal" >Symptoms</text>
+<text x="1000" y="290" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="normal" >Death</text>
+<text x="600" y="322" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold" >Death occurs at the same time in both: the extra survival reflects only earlier diagnosis.</text>
+<line x1="30" y1="342" x2="1170" y2="342" stroke="#e5e7eb" stroke-width="2"/>
+<text x="40" y="380" font-size="24" fill="#dc2626" text-anchor="start" font-weight="bold" >Length-time bias</text>
+<text x="40" y="412" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal" >A single screen catches slow tumours (long detectable phase) far more often than fast ones.</text>
+<line x1="150" y1="445" x2="1050" y2="445" stroke="#059669" stroke-width="10"/>
+<line x1="520" y1="473" x2="640" y2="473" stroke="#dc2626" stroke-width="10"/>
+<line x1="300" y1="501" x2="980" y2="501" stroke="#059669" stroke-width="10"/>
+<line x1="700" y1="529" x2="800" y2="529" stroke="#dc2626" stroke-width="10"/>
+<line x1="600" y1="428" x2="600" y2="545" stroke="#d97706" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="600" y="568" font-size="18" fill="#d97706" text-anchor="middle" font-weight="bold" >Screening date</text>
+<rect x="60" y="590" width="30" height="12" fill="#059669"/>
+<text x="100" y="603" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Slow-growing: long detectable window, usually caught</text>
+<rect x="660" y="590" width="30" height="12" fill="#dc2626"/>
+<text x="700" y="603" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Fast-growing: short window, often missed</text>
+</svg>

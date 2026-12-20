@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Robertsonian translocation t(14;21)</text>
+<rect x="96" y="140" width="28" height="190" rx="14" fill="#2563eb"/>
+<circle cx="110" cy="132" r="9" fill="#2563eb" opacity="0.5"/>
+<text x="110" y="362" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">14</text>
+<rect x="176" y="140" width="28" height="120" rx="14" fill="#dc2626"/>
+<circle cx="190" cy="132" r="9" fill="#dc2626" opacity="0.5"/>
+<text x="190" y="292" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">21</text>
+<text x="150" y="410" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Two acrocentrics</text>
+<path d="M 250 230 L 330 230" stroke="#1f2937" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="376" y="140" width="28" height="190" rx="14" fill="#2563eb"/><rect x="376" y="320" width="28" height="120" rx="14" fill="#dc2626"/>
+<text x="390" y="480" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Fused long arms</text>
+<text x="390" y="508" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">(short arms lost)</text>
+<rect x="490" y="100" width="670" height="250" fill="#f9fafb" stroke="#1f2937" stroke-width="2" rx="8"/>
+<text x="515" y="140" font-size="22" fill="#059669" text-anchor="start" font-weight="bold">Balanced carrier parent: 45 chromosomes</text>
+<text x="515" y="175" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">14 + t(14;21) + 21  →  phenotypically normal</text>
+<text x="515" y="225" font-size="22" fill="#dc2626" text-anchor="start" font-weight="bold">Child: 46,XY,t(14;21)</text>
+<text x="515" y="260" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Normal 14 and two 21 + the t(14;21)</text>
+<text x="515" y="295" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">= three copies of 21q: translocation Down syndrome</text>
+<text x="515" y="330" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Uniform karyotype in every cell</text>
+<rect x="490" y="380" width="670" height="240" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="8"/>
+<text x="515" y="420" font-size="22" fill="#dc2626" text-anchor="start" font-weight="bold">Causes of Down syndrome</text>
+<text x="515" y="465" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">About 95%</text>
+<text x="640" y="465" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">meiotic nondisjunction (advanced maternal age)</text>
+<text x="515" y="510" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">About 4%</text>
+<text x="640" y="510" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Robertsonian translocation</text>
+<text x="515" y="555" font-size="21" fill="#1f2937" text-anchor="start" font-weight="bold">About 1%</text>
+<text x="640" y="555" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">mosaicism (post-zygotic mitotic error)</text>
+<text x="515" y="600" font-size="21" fill="#2563eb" text-anchor="start" font-weight="bold">Young mother + uniform karyotype → suspect translocation</text>
+
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Risk reduction and number needed to treat: worked example</text>
+<rect x="260" y="170" width="140" height="300" fill="#dc2626" fill-opacity="0.8"/>
+<text x="330" y="158" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" >12% events</text>
+<text x="330" y="500" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >Control (older statin)</text>
+<rect x="500" y="270" width="140" height="200" fill="#059669" fill-opacity="0.8"/>
+<text x="570" y="258" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold" >8% events</text>
+<text x="570" y="500" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >Treatment (new statin)</text>
+<line x1="220" y1="470" x2="700" y2="470" stroke="#1f2937" stroke-width="2"/>
+<line x1="640" y1="170" x2="660" y2="170" stroke="#1f2937" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="400" y1="170" x2="660" y2="170" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="650" y1="170" x2="650" y2="270" stroke="#7c3aed" stroke-width="3"/>
+<text x="662" y="227" font-size="20" fill="#7c3aed" text-anchor="start" font-weight="bold" >ARR 4%</text>
+<rect x="770" y="95" width="400" height="80" fill="#f9fafb" stroke="#7c3aed" stroke-width="2" rx="10"/>
+<text x="790" y="125" font-size="19" fill="#7c3aed" text-anchor="start" font-weight="bold" >Absolute risk reduction (ARR)</text>
+<text x="790" y="158" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal" >12% − 8% = 4%</text>
+<rect x="770" y="190" width="400" height="80" fill="#f9fafb" stroke="#2563eb" stroke-width="2" rx="10"/>
+<text x="790" y="220" font-size="19" fill="#2563eb" text-anchor="start" font-weight="bold" >Relative risk reduction (RRR)</text>
+<text x="790" y="253" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal" >4% ÷ 12% = 33%</text>
+<rect x="770" y="285" width="400" height="80" fill="#f9fafb" stroke="#d97706" stroke-width="2" rx="10"/>
+<text x="790" y="315" font-size="19" fill="#d97706" text-anchor="start" font-weight="bold" >Relative risk (RR)</text>
+<text x="790" y="348" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal" >8% ÷ 12% = 0.67</text>
+<rect x="770" y="380" width="400" height="80" fill="#f9fafb" stroke="#059669" stroke-width="2" rx="10"/>
+<text x="790" y="410" font-size="19" fill="#059669" text-anchor="start" font-weight="bold" >Number needed to treat (NNT)</text>
+<text x="790" y="443" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal" >1 ÷ 0.04 = 25</text>
+<text x="600" y="560" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >Attributable risk is the same idea for harms: risk in exposed − risk in unexposed.</text>
+<text x="600" y="595" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal" >NNH = 1 ÷ absolute risk increase. Always round NNT and NNH up to the next whole patient.</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs>
+<rect width="1200" height="640" fill="#ffffff"/>
+<text x="600.0" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">Afferent vs efferent arteriole: GFR, RPF and filtration fraction</text>
+<circle cx="270" cy="300" r="95" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+<text x="270" y="307" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">Glomerulus</text>
+<rect x="40" y="215" width="140" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<rect x="360" y="215" width="140" height="22" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+<line x1="60" y1="232" x2="168" y2="232" stroke="#2563eb" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="372" y1="226" x2="488" y2="226" stroke="#7c3aed" stroke-width="3" marker-end="url(#ar)"/>
+<text x="110" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">Afferent</text>
+<text x="430" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">Efferent</text>
+<rect x="30" y="420" width="230" height="120" rx="12" fill="#2563eb14" stroke="#2563eb" stroke-width="2.5"/>
+<text x="145.0" y="462.3" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">Prostaglandins</text>
+<text x="145.0" y="486.3" text-anchor="middle" font-size="18" font-weight="400" fill="#1f2937">DILATE afferent</text>
+<text x="145.0" y="510.3" text-anchor="middle" font-size="18" font-weight="400" fill="#1f2937">NSAIDs remove this</text>
+<rect x="290" y="420" width="230" height="120" rx="12" fill="#7c3aed14" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="405.0" y="462.3" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">Angiotensin II</text>
+<text x="405.0" y="486.3" text-anchor="middle" font-size="18" font-weight="400" fill="#1f2937">CONSTRICTS efferent</text>
+<text x="405.0" y="510.3" text-anchor="middle" font-size="18" font-weight="400" fill="#1f2937">ACEi / ARB remove this</text>
+<text x="275" y="585" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Filtration fraction = GFR / RPF</text>
+<rect x="570" y="110" width="570" height="54" fill="#1f2937"/>
+<text x="720.0" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Change</text>
+<text x="915.0" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">RPF</text>
+<text x="1005.0" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">GFR</text>
+<text x="1095.0" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">FF</text>
+<rect x="570" y="164" width="300" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="208.0" text-anchor="middle" font-size="18" font-weight="700" fill="#2563eb">NSAID (afferent narrower)</text>
+<rect x="870" y="164" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="915.0" y="208.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="960" y="164" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1005.0" y="208.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="1050" y="164" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1095.0" y="208.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">–</text>
+<rect x="570" y="238" width="300" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="282.0" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">Angiotensin II (efferent tight)</text>
+<rect x="870" y="238" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="915.0" y="282.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="960" y="238" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1005.0" y="282.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↑ / kept</text>
+<rect x="1050" y="238" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1095.0" y="282.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↑</text>
+<rect x="570" y="312" width="300" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="356.0" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">ACEi or ARB (efferent looser)</text>
+<rect x="870" y="312" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="915.0" y="356.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↑</text>
+<rect x="960" y="312" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1005.0" y="356.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="1050" y="312" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1095.0" y="356.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="570" y="386" width="300" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="430.0" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">Ureteric obstruction</text>
+<rect x="870" y="386" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="915.0" y="430.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">–</text>
+<rect x="960" y="386" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1005.0" y="430.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="1050" y="386" width="90" height="74" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1095.0" y="430.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="570" y="460" width="300" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="504.0" text-anchor="middle" font-size="18" font-weight="700" fill="#d97706">Hypovolaemia (AT-II rises)</text>
+<rect x="870" y="460" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="915.0" y="504.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↓</text>
+<rect x="960" y="460" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1005.0" y="504.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">kept</text>
+<rect x="1050" y="460" width="90" height="74" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1095.0" y="504.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">↑</text>
+<text x="855.0" y="574" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">Renal artery stenosis + ACEi: GFR falls, creatinine and renin rise</text>
+</svg>

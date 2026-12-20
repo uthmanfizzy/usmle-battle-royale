@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const html = readFileSync(new URL('../mehlman-recall.html', import.meta.url), 'utf8');
@@ -21,7 +21,25 @@ for (const [id, lastPage] of [['hemeonc', 42], ['gastrointestinal', 32]]) {
 test('Mehlman Recall offers only the current built-in subjects', () => {
   assert.deepEqual(Array.from(banks, b => [b.id, b.cards.length]), [
     ['biochemistry', 190], ['hemeonc', 150], ['gastrointestinal', 180],
+    ['cardiology', 233], ['pulmonary', 180], ['renal', 184], ['endocrine', 180],
+    ['neurology', 161], ['psychiatry', 189], ['immunology', 180], ['genetics', 224],
+    ['biostatistics', 185], ['ethics', 229],
   ]);
+});
+
+test('every subject figure exists and points at real questions', () => {
+  const figures = Object.fromEntries(Array.from(html.matchAll(/recallFigures\.(\w+)=(\[.*\])/g),
+    ([, id, json]) => [id, JSON.parse(json)]));
+  assert.equal(Object.keys(figures).length, 10);
+  for (const [id, list] of Object.entries(figures)) {
+    const { cards } = banks.find(b => b.id === id);
+    assert.ok(list.length >= 5, id);
+    for (const [src, title, numbers] of list) {
+      assert.ok(src.startsWith('/recall/' + id + '/') && title, src);
+      assert.ok(existsSync(new URL('../public' + src, import.meta.url)), src);
+      assert.ok(numbers.length && numbers.every(n => Number.isInteger(n) && n >= 1 && n <= cards.length), src);
+    }
+  }
 });
 
 for (const bank of banks) {

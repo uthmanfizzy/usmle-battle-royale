@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="42" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Murmur timing between S1 and S2</text>
+<text x="430" y="80" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">S1</text>
+<text x="700" y="80" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">S2</text>
+<text x="1000" y="80" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">S1</text>
+<text x="565.0" y="80" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">systole</text>
+<text x="850.0" y="80" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">diastole</text>
+<text x="30" y="145" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Holosystolic</text>
+<text x="30" y="171" font-size="20" fill="#2563eb" text-anchor="start" font-weight="normal">MR, TR, VSD</text>
+<line x1="380" y1="160" x2="1050" y2="160" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="120" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="120" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="120" width="10" height="40" fill="#1f2937"/>
+<rect x="442" y="132" width="246" height="28" fill="#2563eb" opacity="0.75"/>
+<text x="30" y="230" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Crescendo-decrescendo</text>
+<text x="30" y="256" font-size="20" fill="#dc2626" text-anchor="start" font-weight="normal">AS, PS, HOCM</text>
+<line x1="380" y1="245" x2="1050" y2="245" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="205" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="205" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="205" width="10" height="40" fill="#1f2937"/>
+<path d="M445,245 L565.0,209 L685,245 z" fill="#dc2626" opacity="0.75"/>
+<text x="30" y="315" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Mid-systolic click</text>
+<text x="30" y="341" font-size="20" fill="#7c3aed" text-anchor="start" font-weight="normal">MVP</text>
+<line x1="380" y1="330" x2="1050" y2="330" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="290" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="290" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="290" width="10" height="40" fill="#1f2937"/>
+<rect x="561.0" y="290" width="8" height="40" fill="#7c3aed"/>
+<text x="30" y="400" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Early decrescendo diastolic</text>
+<text x="30" y="426" font-size="20" fill="#059669" text-anchor="start" font-weight="normal">AR, PR</text>
+<line x1="380" y1="415" x2="1050" y2="415" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="375" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="375" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="375" width="10" height="40" fill="#1f2937"/>
+<path d="M712,381 L712,415 L985,415 z" fill="#059669" opacity="0.75"/>
+<text x="30" y="485" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Opening snap + rumble</text>
+<text x="30" y="511" font-size="20" fill="#d97706" text-anchor="start" font-weight="normal">MS</text>
+<line x1="380" y1="500" x2="1050" y2="500" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="460" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="460" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="460" width="10" height="40" fill="#1f2937"/>
+<rect x="740" y="460" width="8" height="40" fill="#d97706"/>
+<text x="744" y="454" font-size="16" fill="#d97706" text-anchor="middle" font-weight="normal">OS</text>
+<path d="M760,478 L910,490 L910,500 L760,500 z" fill="#d97706" opacity="0.55"/>
+<path d="M915,500 L988,472 L988,500 z" fill="#d97706" opacity="0.75"/>
+<text x="30" y="570" font-size="20" fill="#1f2937" text-anchor="start" font-weight="bold">Continuous (machinery)</text>
+<text x="30" y="596" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">PDA</text>
+<line x1="380" y1="585" x2="1050" y2="585" stroke="#9ca3af" stroke-width="1"/>
+<rect x="425" y="545" width="10" height="40" fill="#1f2937"/>
+<rect x="695" y="545" width="10" height="40" fill="#1f2937"/>
+<rect x="995" y="545" width="10" height="40" fill="#1f2937"/>
+<path d="M442,575 L700,549 L988,575 L988,585 L442,585 z" fill="#1f2937" opacity="0.55"/>
+<text x="600" y="632" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">Ejection murmurs peak mid-systole; regurgitant AV valve murmurs stay flat through systole.</text>
+</svg>

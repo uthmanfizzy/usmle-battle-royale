@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">Physiological V/Q mismatch in the upright lung</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<path d="M260,110 C170,150 140,330 150,560 L420,560 C430,400 410,200 330,110 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<text x="290" y="600" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">Upright lung</text>
+<text x="285" y="170" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">Apex: V/Q 3</text>
+<text x="285" y="340" text-anchor="middle" font-size="21" font-weight="700" fill="#d97706">Middle</text>
+<text x="285" y="510" text-anchor="middle" font-size="21" font-weight="700" fill="#059669">Base: V/Q 0.6</text>
+<line x1="470" y1="150" x2="470" y2="530" stroke="#7c3aed" stroke-width="4" marker-end="url(#ah)"/>
+<text x="490" y="345" text-anchor="start" font-size="20" font-weight="700" fill="#7c3aed">V/Q falls</text>
+<text x="860" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">From apex to base</text>
+<text x="640" y="170" text-anchor="start" font-size="21" font-weight="700" fill="#2563eb">Ventilation (V)</text>
+<text x="860" y="170" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">rises gently</text>
+<text x="640" y="240" text-anchor="start" font-size="21" font-weight="700" fill="#dc2626">Perfusion (Q)</text>
+<text x="860" y="240" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">rises steeply</text>
+<text x="640" y="310" text-anchor="start" font-size="21" font-weight="700" fill="#7c3aed">V/Q ratio</text>
+<text x="860" y="310" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">falls</text>
+<rect x="620" y="400" width="540" height="180" rx="10" fill="#f9fafb" stroke="#1f2937" stroke-width="2"/>
+<text x="890" y="445" text-anchor="middle" font-size="21" font-weight="400" fill="#dc2626">Apex: V/Q about 3 (alveolar dead space)</text>
+<text x="890" y="495" text-anchor="middle" font-size="21" font-weight="400" fill="#d97706">Ideal match: V/Q = 1</text>
+<text x="890" y="545" text-anchor="middle" font-size="21" font-weight="400" fill="#059669">Base: V/Q about 0.6 (gravity favours Q)</text>
+
+</svg>

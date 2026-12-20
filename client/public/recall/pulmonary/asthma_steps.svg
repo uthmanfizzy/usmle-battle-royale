@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">Stepwise asthma management</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<rect x="60" y="520" width="640" height="62" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<circle cx="94" cy="551" r="20" fill="#2563eb"/>
+<text x="94" y="558" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">1</text>
+<text x="130" y="559" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">SABA (albuterol) as needed</text>
+<rect x="90" y="444" width="640" height="62" rx="10" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<circle cx="124" cy="475" r="20" fill="#059669"/>
+<text x="124" y="482" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">2</text>
+<text x="160" y="483" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">Add low-dose inhaled corticosteroid</text>
+<rect x="120" y="368" width="640" height="62" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<circle cx="154" cy="399" r="20" fill="#d97706"/>
+<text x="154" y="406" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">3</text>
+<text x="190" y="407" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">Maximise inhaled corticosteroid dose</text>
+<rect x="150" y="292" width="640" height="62" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="184" cy="323" r="20" fill="#7c3aed"/>
+<text x="184" y="330" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">4</text>
+<text x="220" y="331" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">Add LABA (salmeterol)</text>
+<rect x="180" y="216" width="640" height="62" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="3"/>
+<circle cx="214" cy="247" r="20" fill="#1f2937"/>
+<text x="214" y="254" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">5</text>
+<text x="250" y="255" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">Others: cromolyn, nedocromil, zileuton, -lukasts</text>
+<rect x="210" y="140" width="640" height="62" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+<circle cx="244" cy="171" r="20" fill="#dc2626"/>
+<text x="244" y="178" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">6</text>
+<text x="280" y="179" text-anchor="start" font-size="20" font-weight="400" fill="#1f2937">Oral corticosteroids: last resort, most effective</text>
+<rect x="880" y="120" width="290" height="420" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="1025" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">Acute attack</text>
+<text x="1025" y="205" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">1. Oxygen</text>
+<text x="1025" y="249" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">2. Nebulised albuterol</text>
+<text x="1025" y="293" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">3. IV corticosteroids</text>
+<text x="1025" y="337" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Inhaled steroids:</text>
+<text x="1025" y="381" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">no acute role</text>
+<text x="1025" y="425" text-anchor="middle" font-size="20" font-weight="700" fill="#1f2937">Tiring with normal</text>
+<text x="1025" y="469" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">PCO2: intubate</text>
+
+</svg>

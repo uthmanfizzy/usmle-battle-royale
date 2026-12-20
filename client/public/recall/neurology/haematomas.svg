@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Epidural vs subdural haematoma on non-contrast CT</text>
+<!-- epidural -->
+<ellipse cx="300" cy="270" rx="190" ry="170" fill="#9ca3af" stroke="#1f2937" stroke-width="10"/>
+<ellipse cx="300" cy="270" rx="175" ry="155" fill="#d1d5db"/>
+<path d="M440 170 C 400 220 400 320 440 370 C 470 330 480 210 440 170 Z" fill="#f9fafb" stroke="#dc2626" stroke-width="4"/>
+<line x1="300" y1="120" x2="300" y2="420" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="300" y="480" text-anchor="middle" font-size="24" font-weight="700" fill="#dc2626">Epidural: biconvex / lens</text>
+<text x="300" y="512" text-anchor="middle" font-size="19" fill="#1f2937">Middle meningeal artery</text>
+<text x="300" y="540" text-anchor="middle" font-size="19" fill="#1f2937">Limited by sutures; lucid interval</text>
+<text x="300" y="568" text-anchor="middle" font-size="19" fill="#1f2937">Next: intubate and hyperventilate,</text>
+<text x="300" y="596" text-anchor="middle" font-size="19" fill="#1f2937">then craniotomy</text>
+<!-- subdural -->
+<ellipse cx="900" cy="270" rx="190" ry="170" fill="#9ca3af" stroke="#1f2937" stroke-width="10"/>
+<ellipse cx="900" cy="270" rx="175" ry="155" fill="#d1d5db"/>
+<path d="M940 118 C 1040 130 1080 220 1075 280 C 1070 350 1030 400 960 422 C 1010 380 1045 330 1048 270 C 1050 210 1010 150 940 118 Z" fill="#f9fafb" stroke="#2563eb" stroke-width="4"/>
+<line x1="900" y1="120" x2="900" y2="420" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="900" y="480" text-anchor="middle" font-size="24" font-weight="700" fill="#2563eb">Subdural: crescent</text>
+<text x="900" y="512" text-anchor="middle" font-size="19" fill="#1f2937">Bridging veins (elderly, alcoholics)</text>
+<text x="900" y="540" text-anchor="middle" font-size="19" fill="#1f2937">Crosses sutures, not the midline</text>
+<text x="900" y="568" text-anchor="middle" font-size="19" fill="#1f2937">Next: craniotomy, not observation</text>
+<text x="600" y="630" text-anchor="middle" font-size="18" fill="#1f2937">Fresh blood appears bright (hyperdense) on non-contrast CT; drawn here in white</text>
+</svg>

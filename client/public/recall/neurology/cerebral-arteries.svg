@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs>
+<clipPath id="lat"><path d="M80 260 C 80 150 190 95 320 95 C 450 95 540 150 560 250 C 575 320 545 370 500 380 C 470 385 440 380 420 395 C 380 420 300 410 260 385 C 200 395 120 370 95 330 C 85 310 80 290 80 260 Z"/></clipPath>
+<clipPath id="med"><path d="M640 260 C 640 150 750 95 880 95 C 1010 95 1100 150 1120 250 C 1135 320 1105 370 1060 380 C 1030 385 1000 380 980 395 C 940 420 860 410 820 385 C 760 395 680 370 655 330 C 645 310 640 290 640 260 Z"/></clipPath>
+</defs>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Cerebral artery territories and classic stroke deficits</text>
+<text x="320" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Lateral surface</text>
+<text x="880" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2937">Medial surface</text>
+<g clip-path="url(#lat)">
+<rect x="60" y="80" width="520" height="350" fill="#2563eb" fill-opacity="0.35"/>
+<path d="M60 80 L580 80 L580 120 C 450 118 300 112 60 150 Z" fill="#059669" fill-opacity="0.55"/>
+<path d="M470 80 L580 80 L580 430 L380 430 C 420 380 480 330 500 260 C 510 200 490 140 470 80 Z" fill="#d97706" fill-opacity="0.55"/>
+</g>
+<path d="M80 260 C 80 150 190 95 320 95 C 450 95 540 150 560 250 C 575 320 545 370 500 380 C 470 385 440 380 420 395 C 380 420 300 410 260 385 C 200 395 120 370 95 330 C 85 310 80 290 80 260 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="270" y="270" font-size="24" font-weight="700" fill="#1e3a8a">MCA</text>
+<g clip-path="url(#med)">
+<rect x="620" y="80" width="520" height="350" fill="#2563eb" fill-opacity="0.12"/>
+<path d="M620 80 L960 80 C 980 160 940 220 870 250 C 790 280 700 300 620 330 Z" fill="#059669" fill-opacity="0.55"/>
+<path d="M1000 80 L1140 80 L1140 430 L860 430 C 900 380 960 330 990 270 C 1010 210 1000 140 1000 80 Z" fill="#d97706" fill-opacity="0.55"/>
+</g>
+<path d="M640 260 C 640 150 750 95 880 95 C 1010 95 1100 150 1120 250 C 1135 320 1105 370 1060 380 C 1030 385 1000 380 980 395 C 940 420 860 410 820 385 C 760 395 680 370 655 330 C 645 310 640 290 640 260 Z" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="760" y="190" font-size="24" font-weight="700" fill="#064e3b">ACA</text>
+<text x="770" y="222" font-size="18" fill="#1f2937">leg and foot area</text>
+<text x="1030" y="290" font-size="24" font-weight="700" fill="#78350f">PCA</text>
+<text x="1010" y="320" font-size="18" fill="#1f2937">visual cortex</text>
+<!-- table -->
+<rect x="60" y="445" width="340" height="180" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="80" y="478" font-size="22" font-weight="700" fill="#2563eb">MCA</text>
+<text x="80" y="510" font-size="19" fill="#1f2937">Contralateral face and arm</text>
+<text x="80" y="538" font-size="19" fill="#1f2937">weakness and sensory loss</text>
+<text x="80" y="570" font-size="19" fill="#1f2937">Dominant side: Broca and</text>
+<text x="80" y="598" font-size="19" fill="#1f2937">Wernicke aphasia</text>
+<rect x="430" y="445" width="340" height="180" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="450" y="478" font-size="22" font-weight="700" fill="#059669">ACA</text>
+<text x="450" y="510" font-size="19" fill="#1f2937">Contralateral lower leg</text>
+<text x="450" y="538" font-size="19" fill="#1f2937">weakness and sensory loss</text>
+<text x="450" y="570" font-size="19" fill="#1f2937">Face and arm largely spared</text>
+<rect x="800" y="445" width="340" height="180" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="820" y="478" font-size="22" font-weight="700" fill="#d97706">PCA</text>
+<text x="820" y="510" font-size="19" fill="#1f2937">Contralateral homonymous</text>
+<text x="820" y="538" font-size="19" fill="#1f2937">hemianopia</text>
+<text x="820" y="570" font-size="19" fill="#1f2937">with macular sparing</text>
+</svg>

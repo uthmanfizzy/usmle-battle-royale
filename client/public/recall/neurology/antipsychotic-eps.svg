@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Antipsychotic movement side effects: timing and treatment</text>
+<line x1="80" y1="110" x2="1120" y2="110" stroke="#1f2937" stroke-width="4"/>
+<polygon points="1120,100 1140,110 1120,120" fill="#1f2937"/>
+<g font-size="19" fill="#1f2937" text-anchor="middle">
+<text x="190" y="95">Hours to days</text><text x="450" y="95">Days to weeks</text><text x="730" y="95">Weeks to months</text><text x="1000" y="95">Months to years</text>
+</g>
+<g font-size="19" fill="#1f2937">
+<rect x="70" y="140" width="250" height="250" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="90" y="176" font-size="22" font-weight="700" fill="#2563eb">Acute dystonia</text>
+<text x="90" y="210">Torticollis, oculogyric</text>
+<text x="90" y="236">crisis; rigidity</text>
+<text x="90" y="262" font-weight="700">No fever</text>
+<text x="90" y="310" font-weight="700" fill="#2563eb">Benztropine or</text>
+<text x="90" y="336" font-weight="700" fill="#2563eb">diphenhydramine</text>
+<rect x="340" y="140" width="250" height="250" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="360" y="176" font-size="22" font-weight="700" fill="#d97706">Akathisia</text>
+<text x="360" y="210">Inner restlessness,</text>
+<text x="360" y="236">cannot sit still</text>
+<text x="360" y="310" font-weight="700" fill="#d97706">Propranolol</text>
+<rect x="610" y="140" width="250" height="250" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="630" y="176" font-size="22" font-weight="700" fill="#059669">Parkinsonism</text>
+<text x="630" y="210">Bradykinesia,</text>
+<text x="630" y="236">rigidity, tremor</text>
+<text x="630" y="310" font-weight="700" fill="#059669">Amantadine</text>
+<text x="630" y="336" font-weight="700" fill="#059669">(or propranolol)</text>
+<rect x="880" y="140" width="250" height="250" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="900" y="176" font-size="22" font-weight="700" fill="#7c3aed">Tardive dyskinesia</text>
+<text x="900" y="210">Tongue thrusting,</text>
+<text x="900" y="236">lip smacking</text>
+<text x="900" y="262">Also: metoclopramide</text>
+<text x="900" y="310" font-weight="700" fill="#7c3aed">Stop drug; switch</text>
+<text x="900" y="336" font-weight="700" fill="#7c3aed">to an atypical</text>
+<rect x="70" y="420" width="1060" height="190" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+<text x="90" y="460" font-size="24" font-weight="700" fill="#dc2626">Neuroleptic malignant syndrome (any time)</text>
+<text x="90" y="500">FEVER + severe rigidity + confusion + autonomic instability + raised CK</text>
+<text x="90" y="536">Fever is what separates it from acute dystonia</text>
+<text x="90" y="580" font-weight="700" fill="#dc2626">Stop the antipsychotic; give dantrolene (ryanodine receptor blocker)</text>
+</g>
+</svg>

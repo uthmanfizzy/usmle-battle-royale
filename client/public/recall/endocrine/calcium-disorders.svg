@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Calcium disorders: lab patterns</text>
+<rect x="40" y="80" width="1120" height="48" fill="#2563eb"/>
+<text x="230.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Condition</text>
+<text x="480.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Ca</text>
+<text x="600.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">PO4</text>
+<text x="730.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">PTH</text>
+<text x="870.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">ALP</text>
+<text x="1050.0" y="110.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Urine</text>
+<rect x="40" y="128" width="1120" height="48" fill="#f1f5f9"/>
+<text x="230.0" y="158.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Primary hyperPTH</text>
+<text x="480.0" y="158.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="600.0" y="158.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="730.0" y="158.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="870.0" y="158.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1050.0" y="158.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Ca ↑, cAMP ↑</text>
+<rect x="40" y="176" width="1120" height="48" fill="#ffffff"/>
+<text x="230.0" y="206.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Secondary hyperPTH (CKD)</text>
+<text x="480.0" y="206.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="600.0" y="206.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="730.0" y="206.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="870.0" y="206.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1050.0" y="206.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="40" y="224" width="1120" height="48" fill="#f1f5f9"/>
+<text x="230.0" y="254.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Tertiary hyperPTH</text>
+<text x="480.0" y="254.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="600.0" y="254.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑ / var</text>
+<text x="730.0" y="254.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="870.0" y="254.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1050.0" y="254.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="40" y="272" width="1120" height="48" fill="#ffffff"/>
+<text x="230.0" y="302.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Vitamin D deficiency</text>
+<text x="480.0" y="302.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="600.0" y="302.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="730.0" y="302.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑ / N</text>
+<text x="870.0" y="302.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑ / N</text>
+<text x="1050.0" y="302.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="40" y="320" width="1120" height="48" fill="#f1f5f9"/>
+<text x="230.0" y="350.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Vitamin D excess (sarcoid)</text>
+<text x="480.0" y="350.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="600.0" y="350.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑ / N</text>
+<text x="730.0" y="350.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓ / N</text>
+<text x="870.0" y="350.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓ / N</text>
+<text x="1050.0" y="350.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Ca ↑ first</text>
+<rect x="40" y="368" width="1120" height="48" fill="#ffffff"/>
+<text x="230.0" y="398.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">FHH (CaSR mutation)</text>
+<text x="480.0" y="398.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="600.0" y="398.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<text x="730.0" y="398.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="870.0" y="398.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<text x="1050.0" y="398.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Ca ↓</text>
+<rect x="40" y="416" width="1120" height="48" fill="#f1f5f9"/>
+<text x="230.0" y="446.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Pseudohypoparathyroidism</text>
+<text x="480.0" y="446.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="600.0" y="446.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="730.0" y="446.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="870.0" y="446.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<text x="1050.0" y="446.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="40" y="464" width="1120" height="48" fill="#ffffff"/>
+<text x="230.0" y="494.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Pseudopseudohypo-PTH</text>
+<text x="480.0" y="494.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="600.0" y="494.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="730.0" y="494.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="870.0" y="494.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<text x="1050.0" y="494.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">AHO look only</text>
+<rect x="40" y="80" width="1120" height="432" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="600" y="560" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Pseudohypoparathyroidism: 1a = AHO + no urinary cAMP rise; 1b = no AHO, no cAMP rise;</text>
+<text x="600" y="590" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">2 = no AHO, urinary cAMP does rise after PTH.  Low Mg → low PTH → refractory low Ca/K.</text>
+</svg>

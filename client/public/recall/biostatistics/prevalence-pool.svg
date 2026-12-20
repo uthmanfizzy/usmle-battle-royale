@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Incidence fills the pool; cure and death drain it</text>
+<rect x="380" y="200" width="440" height="250" fill="#dbeafe" stroke="#2563eb" stroke-width="3" rx="18"/>
+<text x="600" y="300" font-size="30" fill="#2563eb" text-anchor="middle" font-weight="bold" >PREVALENCE</text>
+<text x="600" y="335" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >all existing cases</text>
+<text x="600" y="365" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >÷ total population</text>
+<rect x="80" y="110" width="260" height="80" fill="#fff7ed" stroke="#d97706" stroke-width="2" rx="10"/>
+<text x="210" y="145" font-size="22" fill="#d97706" text-anchor="middle" font-weight="bold" >INCIDENCE</text>
+<text x="210" y="172" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >new cases ÷ population at risk</text>
+<line x1="340" y1="150" x2="420" y2="215" stroke="#d97706" stroke-width="4" marker-end="url(#ab)"/>
+<rect x="880" y="180" width="270" height="70" fill="#ecfdf5" stroke="#059669" stroke-width="2" rx="10"/>
+<text x="1015" y="212" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold" >Cure or recovery</text>
+<text x="1015" y="238" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >(shortens duration)</text>
+<rect x="880" y="380" width="270" height="70" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="10"/>
+<text x="1015" y="412" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="bold" >Death</text>
+<text x="1015" y="438" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="normal" >(case fatality)</text>
+<line x1="820" y1="300" x2="876" y2="225" stroke="#059669" stroke-width="4" marker-end="url(#ag)"/>
+<line x1="820" y1="360" x2="876" y2="410" stroke="#dc2626" stroke-width="4" marker-end="url(#ar2)"/>
+<text x="600" y="170" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >Prevalence ≈ incidence × duration</text>
+<text x="80" y="500" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Drug that prolongs survival without cure</text>
+<text x="1120" y="500" font-size="18" fill="#2563eb" text-anchor="end" font-weight="bold" >Incidence same, prevalence up</text>
+<text x="80" y="535" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Cure or short illness (strep throat, UTI)</text>
+<text x="1120" y="535" font-size="18" fill="#2563eb" text-anchor="end" font-weight="bold" >Prevalence close to incidence</text>
+<text x="80" y="570" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Removing a risk factor (smoking cessation)</text>
+<text x="1120" y="570" font-size="18" fill="#2563eb" text-anchor="end" font-weight="bold" >Incidence down, prevalence down</text>
+<text x="80" y="605" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal" >Lowering the diagnostic cut-off</text>
+<text x="1120" y="605" font-size="18" fill="#2563eb" text-anchor="end" font-weight="bold" >Incidence up, prevalence up</text>
+</svg>

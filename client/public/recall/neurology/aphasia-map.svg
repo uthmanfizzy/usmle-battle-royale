@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Language areas of the dominant hemisphere and the aphasias</text>
+<path d="M60 300 C 60 180 180 110 320 110 C 460 110 550 170 570 270 C 585 340 555 390 505 400 C 475 405 445 400 425 415 C 385 440 300 430 260 405 C 200 415 110 395 80 355 C 66 335 60 320 60 300 Z" fill="#f3f4f6" stroke="#1f2937" stroke-width="3"/>
+<!-- Broca -->
+<ellipse cx="165" cy="290" rx="55" ry="38" fill="#2563eb" fill-opacity="0.8"/>
+<text x="165" y="297" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Broca</text>
+<!-- Wernicke -->
+<ellipse cx="400" cy="300" rx="62" ry="38" fill="#dc2626" fill-opacity="0.8"/>
+<text x="400" y="307" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Wernicke</text>
+<!-- arcuate -->
+<path d="M210 270 C 260 200 330 200 370 268" fill="none" stroke="#059669" stroke-width="7"/>
+<text x="290" y="196" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Arcuate fasciculus</text>
+<!-- angular -->
+<ellipse cx="470" cy="225" rx="48" ry="32" fill="#7c3aed" fill-opacity="0.8"/>
+<text x="470" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Angular</text>
+<text x="100" y="460" font-size="18" fill="#1f2937">Broca: posterior inferior lateral frontal lobe</text>
+<text x="100" y="488" font-size="18" fill="#1f2937">Wernicke: superior temporal gyrus</text>
+<text x="100" y="516" font-size="18" fill="#1f2937">Angular gyrus lesion: Gerstmann syndrome</text>
+<text x="100" y="544" font-size="18" fill="#1f2937">(acalculia, agraphia, finger agnosia,</text>
+<text x="100" y="572" font-size="18" fill="#1f2937">left-right confusion)</text>
+<!-- table -->
+<g font-size="19" fill="#1f2937">
+<rect x="620" y="80" width="550" height="50" fill="#1f2937"/>
+<text x="635" y="112" font-weight="700" fill="#ffffff">Aphasia</text>
+<text x="880" y="112" font-weight="700" fill="#ffffff">Fluent</text>
+<text x="975" y="112" font-weight="700" fill="#ffffff">Compr.</text>
+<text x="1075" y="112" font-weight="700" fill="#ffffff">Repeat</text>
+<rect x="620" y="130" width="550" height="62" fill="#eff6ff"/>
+<text x="635" y="168">Broca</text><text x="895" y="168" fill="#dc2626" font-weight="700">No</text><text x="990" y="168" fill="#059669" font-weight="700">Yes</text><text x="1090" y="168" fill="#dc2626" font-weight="700">No</text>
+<rect x="620" y="192" width="550" height="62" fill="#ffffff"/>
+<text x="635" y="230">Wernicke</text><text x="895" y="230" fill="#059669" font-weight="700">Yes</text><text x="990" y="230" fill="#dc2626" font-weight="700">No</text><text x="1090" y="230" fill="#dc2626" font-weight="700">No</text>
+<rect x="620" y="254" width="550" height="62" fill="#eff6ff"/>
+<text x="635" y="292">Conduction</text><text x="895" y="292" fill="#059669" font-weight="700">Yes</text><text x="990" y="292" fill="#059669" font-weight="700">Yes</text><text x="1090" y="292" fill="#dc2626" font-weight="700">No</text>
+<rect x="620" y="316" width="550" height="62" fill="#ffffff"/>
+<text x="635" y="354">Global</text><text x="895" y="354" fill="#dc2626" font-weight="700">No</text><text x="990" y="354" fill="#dc2626" font-weight="700">No</text><text x="1090" y="354" fill="#dc2626" font-weight="700">No</text>
+<rect x="620" y="378" width="550" height="62" fill="#eff6ff"/>
+<text x="635" y="416">Transcortical motor</text><text x="895" y="416" fill="#dc2626" font-weight="700">No</text><text x="990" y="416" fill="#059669" font-weight="700">Yes</text><text x="1090" y="416" fill="#059669" font-weight="700">Yes</text>
+<rect x="620" y="440" width="550" height="62" fill="#ffffff"/>
+<text x="635" y="478">Transcortical sensory</text><text x="895" y="478" fill="#059669" font-weight="700">Yes</text><text x="990" y="478" fill="#dc2626" font-weight="700">No</text><text x="1090" y="478" fill="#059669" font-weight="700">Yes</text>
+<rect x="620" y="502" width="550" height="62" fill="#eff6ff"/>
+<text x="635" y="540">Mixed transcortical</text><text x="895" y="540" fill="#dc2626" font-weight="700">No</text><text x="990" y="540" fill="#dc2626" font-weight="700">No</text><text x="1090" y="540" fill="#059669" font-weight="700">Yes</text>
+<rect x="620" y="80" width="550" height="484" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="620" y="602" font-size="18">Repetition preserved = transcortical (perisylvian loop intact)</text>
+</g>
+</svg>

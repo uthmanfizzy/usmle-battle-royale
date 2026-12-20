@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">PPD thresholds and TB management</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<rect x="40" y="90" width="360" height="330" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+<rect x="40" y="90" width="360" height="64" rx="12" fill="#dc2626" stroke="#dc2626" stroke-width="3"/>
+<text x="220" y="132" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">5 mm induration</text>
+<text x="220" y="195" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">HIV positive</text>
+<text x="220" y="237" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Recent contact with active TB</text>
+<text x="220" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Organ transplant</text>
+<text x="220" y="321" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Chronic steroids or anti-TNF</text>
+<text x="220" y="363" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">CXR consistent with TB</text>
+<rect x="425" y="90" width="360" height="330" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<rect x="425" y="90" width="360" height="64" rx="12" fill="#d97706" stroke="#d97706" stroke-width="3"/>
+<text x="605" y="132" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">10 mm induration</text>
+<text x="605" y="195" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Immigrants</text>
+<text x="605" y="237" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">IV drug users</text>
+<text x="605" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Healthcare and prison workers</text>
+<text x="605" y="321" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">TB laboratory staff</text>
+<text x="605" y="363" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Children under 4</text>
+<rect x="810" y="90" width="360" height="330" rx="12" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<rect x="810" y="90" width="360" height="64" rx="12" fill="#059669" stroke="#059669" stroke-width="3"/>
+<text x="990" y="132" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">15 mm induration</text>
+<text x="990" y="195" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Everyone else</text>
+<text x="990" y="237" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">(no risk factors)</text>
+<text x="600" y="470" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Measure induration only; erythema does not count. BCG history: use IGRA instead of PPD.</text>
+<text x="600" y="515" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Positive test: chest film. Normal film = treat latent TB (9 months isoniazid + pyridoxine).</text>
+<text x="600" y="560" text-anchor="middle" font-size="20" font-weight="400" fill="#1f2937">Abnormal film = active TB: RIPE for 2 months, then rifampin + isoniazid for 4 months.</text>
+
+</svg>
