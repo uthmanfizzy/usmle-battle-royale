@@ -321,7 +321,13 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 .waiting{display:none}
 .answer{scroll-margin-top:126px}
 #readAnswer{color:var(--p);padding-inline:6px}
-.card.paused .choices{opacity:.6}
+.answer mark{background:#ffedac;color:#422c06;border-radius:4px;padding:0 .12em;font-weight:700;box-decoration-break:clone}
+.dark .answer mark{background:#61491b;color:#fff1bd}
+.answer .reasoning p:first-child{font-weight:700}
+.card.paused{visibility:hidden}
+#pauseScreen{text-align:center;width:min(340px,90vw)}
+#pauseScreen::backdrop{background:var(--bg);backdrop-filter:none}
+body:has(#pauseScreen[open]){overflow:hidden}
 @media(min-width:900px){.split #readAnswer{display:none}}
 @media(min-width:900px){
  main.split{max-width:1380px}
@@ -388,6 +394,10 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 <main></main>
 <div id="sync" role="status"></div>
 <dialog></dialog>
+<dialog id="pauseScreen" aria-labelledby="pauseTitle" onclose="setPaused(false)">
+ <h2 id="pauseTitle">Session paused</h2>
+ <form method="dialog"><button class="primary" autofocus>▶ Resume</button></form>
+</dialog>
 <dialog id="diagramViewer" aria-labelledby="diagramTitle">
  <div class="row"><h2 id="diagramTitle"></h2>
  <button class="zoom" onclick="zoomDiagram(this)">Zoom in</button>
@@ -1193,8 +1203,9 @@ function toggleLayout(){
  $('main').classList.toggle('split',split)
  $('#layout').setAttribute('aria-pressed',split)
 }
-function togglePause(){
- paused=!paused
+function setPaused(value){
+ paused=value
+ if(paused)$('#pauseScreen').showModal()
  startClock()
  syncMusic()
 }
@@ -1214,8 +1225,7 @@ function startClock(){
  const duration=reviewing?reviewMs:questionMs
  const remaining=timeLeft.get(key)??duration
  const button=$('#pause')
- button.textContent=paused?'▶ Resume':'Ⅱ Pause'
- button.setAttribute('aria-pressed',paused)
+ button.textContent='Ⅱ Pause'
  function update(ms){
   const seconds=Math.ceil(ms/1000)
   display.textContent=seconds+'s'
@@ -1249,11 +1259,21 @@ function showReview(){
  reviewing=!rapid
  revealed=true
  study()
+ const top=$('.answer').getBoundingClientRect().top
+ if(top<0||top>window.innerHeight/2)readAnswer()
 }
-function explanation(text){
+function explanation(text,answer=''){
+ // Highlight the first complete mention, preserving the bank's spelling and case.
+ const term=answer.replace(/[.!?]$/,'').trim()
+ const literal=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+ const match=term.length>=2?new RegExp('(?<![\\p{L}\\p{N}&])'+literal+'(?![\\p{L}\\p{N}])','iu'):null
  // Keep decimal values and abbreviated genera such as H. pylori together.
- return text.split(/(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?![a-z])/)
-  .map(sentence=>'<p>'+sentence+'</p>').join('')
+ const sentences=text.split(/(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])\s+(?![a-z])/)
+ if(match){
+  const i=sentences.findIndex(sentence=>match.test(sentence))
+  if(i>=0)sentences[i]=sentences[i].replace(match,'<mark>$&</mark>')
+ }
+ return sentences.map(sentence=>'<p>'+sentence+'</p>').join('')
 }
 // One-based question numbers match the saved rating IDs.
 const biochemFigures=[
@@ -1379,7 +1399,7 @@ function study(){
  <span>${reviewing?'Review':'Answer in'}</span><span role="timer" aria-label="Time remaining" id="countdown"></span>
  <div class="timeTrack"><div id="timeFill"></div></div>
  ${reviewing?'<button id="readAnswer" onclick="readAnswer()">Read ↓</button>':''}
- <button id="pause" onclick="togglePause()"></button></div>` : '<span>Review</span>'}
+ <button id="pause" onclick="setPaused(true)"></button></div>` : '<span>Review</span>'}
  <div class="row settings">
  <button id="layout" aria-pressed="${split}" onclick="toggleLayout()">Side by side</button>
  <button id="music" aria-label="Background music" onclick="toggleMusic()"></button>
@@ -1392,10 +1412,9 @@ function study(){
  ${isMCQ?options(c):''}
  </div><div class="reviewPane">
  ${revealed?`<div class="answer" role="status">
- <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
- ${rapid?'<details><summary>Why?</summary>':''}
+ <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}<mark>${c.a}</mark></h3>
  ${coaching[c.id+1]?`<div class="plain">${explanation(coaching[c.id+1].intro)}</div>`:''}
- ${explanation(c.why)}${figureFor(c)}${rapid?'</details>':''}</div>
+ <div class="reasoning">${explanation(c.why,c.a)}</div>${figureFor(c)}</div>
  ${ratingButtons()}`:
  isMCQ?'<div class="waiting"><h3>Explanation</h3><span class="muted">Choose an answer to see the reasoning.</span></div>':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
  </div></div>
@@ -1418,8 +1437,7 @@ function begin(list){if(!list.length||(!view&&needsRating()))return;ratingOnly=f
 function reveal(){
  if(!rapid)return showReview()
  if(!marks[ids[at]])document.dispatchEvent(new CustomEvent('recall-answer',{detail:cards[ids[at]].q}))
- revealed=true
- study()
+ showReview()
 }
 let sendRating=()=>{}
 function grade(n){
@@ -1500,7 +1518,7 @@ function custom(){
  <a href="${subjectUrl(subject.id)}&mode=rapid" ${rapid&&!isMCQ?'aria-current="page"':''}>Rapid flashcards</a>
  ${hasChoices?`<a href="${subjectUrl(subject.id)}&mode=rapid-mcq" ${rapid&&isMCQ?'aria-current="page"':''}>Rapid MCQ</a>`:''}
  </div>
- ${rapid?`<p>${isMCQ?'Choose A–D for each short prompt, then rate yourself.':'Recall the answer, reveal it, then rate yourself.'} Open “Why?” for the full explanation.</p>`:''}
+ ${rapid?`<p>${isMCQ?'Choose A–D for each short prompt, then rate yourself.':'Recall the answer, reveal it, then rate yourself.'} The explanation appears automatically.</p>`:''}
  <button class="outline" id="exportRecall">Export to ChatGPT or Claude ↗</button>
  <p>Export all ${cards.length} ${rapid?'rapid prompts':'questions'}, including unrated ones, or narrow your selection in the export window.</p>
  <div class="setupFields">
