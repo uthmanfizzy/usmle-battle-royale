@@ -92,7 +92,7 @@ test('review has its own pausable timer and waits for a rating', () => {
   const element = { classList: {toggle(){}}, style: {}, setAttribute(){} };
   element.parentElement = element;
   const context = {
-    ids:[4,5], at:0, view:0, revealed:false, modal:{open:false}, viewer:{open:false},
+    ids:[4,5], at:0, view:0, rapid:false, revealed:false, modal:{open:false}, viewer:{open:false},
     finishReview(){nextQuestion="rating"}, document:{hidden:false,querySelector:()=>null,querySelectorAll:()=>[]}, $:()=>element,
     read:()=>false, performance:{now:()=>now},
     setTimeout(fn){nextTick=fn}, clearTimeout(){nextTick=null},
@@ -192,4 +192,16 @@ test('rapid export includes unanswered cards, original keys and the requested li
   assert.ok(last.includes('20 Mehlman') && last.includes(items[519].q));
   assert.ok(!last.includes(items[499].q));
   assert.equal(recallPrompt({ ...options, items: [] }, true), '');
+});
+
+test('rapid MCQs, rapid flashcards and standard questions resume independently', () => {
+  const mode = runInNewContext('(' + html.slice(html.indexOf('function recallMode'), html.indexOf('const subjectHome=')) + ')');
+  for (const [name, choices, rapid, isMCQ, sessionKey] of [
+    [null, true, false, true, 'session'],
+    ['rapid', true, true, false, 'rapidSession'],
+    ['rapid-mcq', true, true, true, 'rapidMcqSession'],
+    ['rapid-mcq', false, true, false, 'rapidSession'],
+  ]) {
+    assert.deepEqual({...mode(name, choices)}, {rapid, isMCQ, sessionKey});
+  }
 });
