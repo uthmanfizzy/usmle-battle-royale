@@ -268,9 +268,21 @@
 
 /* ── What other things the USMLE can test: facts from related questions in other banks ── */
 .uwc-tested b { color: var(--hq-text); font-weight: 700; }
-.uwc-tested-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.uwc-tested .uwc-exp-lines li:is(.is-related, .is-past-usmle) {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 2px solid rgba(96, 165, 250, 0.45);
+  background: rgba(96, 165, 250, 0.07);
+}
+.uwc-tested .uwc-exp-lines li:is(.is-related, .is-past-usmle)::before { content: none; }
+.uwc-tested .uwc-exp-lines li.is-past-usmle {
+  border-left: 5px solid var(--hq-gold);
+  background: rgba(245, 176, 38, 0.16);
+  color: var(--hq-text);
+}
+.uwc-tested-refs { display: inline-flex; max-width: 100%; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
 .uwc-tested-ref { font-family: var(--hq-mono, ui-monospace, monospace); font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--hq-track); color: var(--hq-dim); white-space: nowrap; }
-.uwc-tested-ref.is-pu { background: rgba(200, 150, 40, 0.16); color: var(--hq-gold); }
+.uwc-tested-ref.is-pu { background: #ffd166; color: #241900; }
 /* ── Deep dives: optional MW Original sections with a confidence rating ── */
 .uwc-deep { border-left: 3px solid var(--hq-violet); }
 .uwc-deep h4 { flex-wrap: wrap; }
