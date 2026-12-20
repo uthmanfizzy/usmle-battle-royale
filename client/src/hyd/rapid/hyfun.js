@@ -11,6 +11,13 @@
  * when: { distractor: the scenario where it WOULD be right } }; items may
  * instead carry hy/when inline (HY Pharmacology Heme & Onc). Run `node tools/hy-rapid-check.mjs`.
  */
+import immunoDiseases from './diseases/immuno.js';
+import hemeDiseases from './diseases/heme.js';
+import reproDiseases from './diseases/repro.js';
+import renalDiseases from './diseases/renal.js';
+import respDiseases from './diseases/resp.js';
+import endoDiseases from './diseases/endo.js';
+import psychDiseases from './diseases/psych.js';
 import PATHO_HEME_1 from './patho/heme1.js';
 import PATHO_HEME_2 from './patho/heme2.js';
 import PATHO_HEME_3 from './patho/heme3.js';
@@ -118,13 +125,17 @@ const soon = (id, name, icon) => ({ id, name, icon, soon: true, items: [], chapt
 export const HY_RAPID_BANKS = {
   diseases: [
     biochem,
-    soon('immuno', 'Immunology', '🛡️'),
-    soon('heme', 'Heme & Onc', '🩸'),
-    soon('repro', 'Reproductive', '🌸'),
+    immunoDiseases,
+    hemeDiseases,
+    reproDiseases,
     micro,
     { id: 'neuro', name: 'Neurology', icon: '🧠', items: [...NEURO_1, ...NEURO_2, ...NEURO_3, ...NEURO_4], chapters: ND_CHAPTERS },
     gastro,
     cardio,
+    renalDiseases,
+    respDiseases,
+    endoDiseases,
+    psychDiseases,
   ],
   patho: [
     { id: 'heme', name: 'Heme & Onc', icon: '🩸', items: [...PATHO_HEME_1, ...PATHO_HEME_2, ...PATHO_HEME_3], chapters: PH_CHAPTERS,
