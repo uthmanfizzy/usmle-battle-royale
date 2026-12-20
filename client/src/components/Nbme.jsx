@@ -1202,6 +1202,35 @@ const CMS_FOLDERS = [
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
 ];
 
+function ScanReview({ blocks }) {
+  const [index, setIndex] = useState(0);
+  const questions = blocks.flatMap(b => b.questions);
+  const current = questions[index];
+  const start = index - current.sourceNumber + 1;
+  const block = blocks.find(b => b.questions.includes(current));
+  return (
+    <section className="nb-q">
+      <div className="nb-topline">
+        <label>Block <select value={block.id} onChange={event => {
+          const next = blocks.find(b => b.id === event.target.value);
+          setIndex(questions.indexOf(next.questions[0]));
+        }}>
+          {blocks.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+        </select></label>
+        <label>Question <select value={index} onChange={event => setIndex(Number(event.target.value))}>
+          {block.questions.map((q, i) => <option key={q.id} value={start + i}>{q.sourceNumber}</option>)}
+        </select></label>
+      </div>
+      <NbmeScan key={current.id} q={current} />
+      <div className="nb-topline">
+        <button type="button" className="nb-btn" disabled={!index} onClick={() => setIndex(index - 1)}>← Previous</button>
+        <span aria-live="polite">{index + 1} / {questions.length}</span>
+        <button type="button" className="nb-btn" disabled={index === questions.length - 1} onClick={() => setIndex(index + 1)}>Next →</button>
+      </div>
+    </section>
+  );
+}
+
 export default function Nbme({ onExit }) {
   const step1 = new URLSearchParams(window.location.search).get('step') === '1';
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
@@ -1237,7 +1266,7 @@ export default function Nbme({ onExit }) {
   function openForm(f) {
     forms.open(f, blocks => {
       setForm({ ...f, blocks });
-      nav('blocks');
+      nav(f.reviewOnly ? 'scans' : 'blocks');
     });
   }
 
@@ -1390,7 +1419,7 @@ export default function Nbme({ onExit }) {
                   f.load ? (
                     <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
                       onClick={() => openForm(f)}>
-                      <span className="nb-card-chip">Open</span>
+                      <span className="nb-card-chip">{f.reviewOnly ? 'Review only' : 'Open'}</span>
                       <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
                       <span className="nb-card-sub">{step1 ? '4 blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
@@ -1470,6 +1499,20 @@ export default function Nbme({ onExit }) {
               })}
             </section>}
           </div>
+        </>
+      )}
+
+      {view === 'scans' && form && (
+        <>
+          <div className="nb-topline">
+            <button type="button" className="nb-back" onClick={() => nav('forms')}>← All forms</button>
+            <span className="nb-top-r"><MusicButton /><DisplayMenu {...shared} /></span>
+          </div>
+          <header className="nb-hero">
+            <h1>{form.name} · Review only</h1>
+            <p>{form.blurb}</p>
+          </header>
+          <ScanReview blocks={form.blocks} />
         </>
       )}
 
