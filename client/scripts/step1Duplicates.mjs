@@ -1,8 +1,15 @@
 // Run from client with node scripts/step1Duplicates.mjs after editing papers.
+// Builds the alias table for both Qbanks (Step 1 and Step 2 CK). Each step is
+// matched on its own, so a question never hides one from the other exam.
 // Only the alias table ships to browsers. The questions stay in lazy paper chunks.
 import { createServer } from 'vite';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import reviewedFile from '../src/hyd/pastStep1/reviewedDuplicates.json' with { type: 'json' };
+
+// Pairs confirmed by reading them (mostly Step 2 CK vignettes, which the
+// wording matcher below is too strict to catch). The "_" entry is a note.
+const REVIEWED = Object.fromEntries(Object.entries(reviewedFile).filter(([key]) => key !== '_'));
 
 const normalize = text => text.normalize('NFKC').toLowerCase()
   .replace(/[‐‑–—]/g, '-').replace(/([a-z])-(?=[a-z])/g, '$1 ')
@@ -41,28 +48,36 @@ function similar(a, b) {
   return shared === large || (shared >= 3 && 2 * shared / (small + large) >= 0.74);
 }
 
-export async function findDuplicates(papers) {
+export async function findDuplicates(papers, reviewed = REVIEWED) {
   const aliases = {};
-  const exact = new Map();
-  const prompts = new Map();
-  const groups = new Map();
-  for (const paper of papers.filter(p => p.step === 1)) {
-    const questions = await paper.load();
-    if (questions.length !== paper.count) throw new Error('Wrong question count for ' + paper.id);
-    questions.forEach((q, i) => {
-      const key = paper.id + '-' + i;
-      const { exact: stem, prompt, set, group } = signature(q);
-      const candidates = groups.get(group) || [];
-      const normalized = (q.img || '') + '|' + prompt;
-      const match = exact.get(stem) || prompts.get(normalized) || candidates.find(c => (prompt && c.prompt === prompt) || similar(c.set, set))?.key;
-      exact.set(stem, match || key);
-      if (match) aliases[key] = match;
-      else {
-        if (set.size >= 2) prompts.set(normalized, key);
-        candidates.push({ key, prompt, set });
-        groups.set(group, candidates);
-      }
-    });
+  for (const step of [...new Set(papers.map(p => p.step))].sort()) {
+    const exact = new Map();
+    const prompts = new Map();
+    const groups = new Map();
+    for (const paper of papers.filter(p => p.step === step)) {
+      const questions = await paper.load();
+      if (questions.length !== paper.count) throw new Error('Wrong question count for ' + paper.id);
+      questions.forEach((q, i) => {
+        const key = paper.id + '-' + i;
+        if (reviewed[key]) { aliases[key] = reviewed[key]; return; }
+        const { exact: stem, prompt, set, group } = signature(q);
+        const candidates = groups.get(group) || [];
+        const normalized = (q.img || '') + '|' + prompt;
+        const match = exact.get(stem) || prompts.get(normalized) || candidates.find(c => (prompt && c.prompt === prompt) || similar(c.set, set))?.key;
+        exact.set(stem, match || key);
+        if (match) aliases[key] = match;
+        else {
+          if (set.size >= 2) prompts.set(normalized, key);
+          candidates.push({ key, prompt, set });
+          groups.set(group, candidates);
+        }
+      });
+    }
+  }
+  // A reviewed pair can point at a question the matcher later folded away.
+  for (const key of Object.keys(aliases)) {
+    const seen = new Set([key]);
+    while (aliases[aliases[key]] && !seen.has(aliases[key])) { seen.add(aliases[key]); aliases[key] = aliases[aliases[key]]; }
   }
   return aliases;
 }

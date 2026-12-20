@@ -7,7 +7,8 @@ const fmt = n => n.toLocaleString('en-GB');
 const choices = [['all','All questions'],['unseen','Unseen'],['missed','Missed']];
 const colors = ['#ff929b','#ffb388','#ffda80','#8fcaff','#69e5c1','#bdaaff','#98acc3'];
 
-export default function StepOneStudy({ bank, results, ratings, mine, system, setSystem,
+// The Qbank screen for one exam (Step 1 or Step 2 CK); exam is its short name.
+export default function StepOneStudy({ exam = 'Step 1', bank, results, ratings, mine, system, setSystem,
   filter, setFilter, size, setSize, start, pending, error }) {
   const [search,setSearch] = useState('');
   const { pools, groups, done, missed } = useMemo(
@@ -27,10 +28,10 @@ export default function StepOneStudy({ bank, results, ratings, mine, system, set
       <span>{fmt(done)}</span><strong>{fmt(total)}</strong>
     </button>;
   }
-  return <section className="qb" aria-label="Step 1 question bank">
+  return <section className="qb" aria-label={exam + ' question bank'}>
     <header className="qb-head">
       <div><small>PAST USMLE &nbsp; / &nbsp; ALL YEARS</small>
-        <h1>Step 1 <span>QBank</span></h1>
+        <h1>{exam} <span>QBank</span></h1>
         <p>{fmt(bank.length)} unique questions · {groups.length} systems and subjects</p>
       </div>
       <div className="qb-metrics">

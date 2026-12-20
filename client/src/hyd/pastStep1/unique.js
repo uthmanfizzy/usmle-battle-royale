@@ -1,9 +1,10 @@
 import duplicates from './duplicates.json' with { type: 'json' };
 
-export function uniqueQuestions(papers, aliases = duplicates) {
+// One exam's Qbank: every question of that step's papers, repeats removed.
+export function uniqueQuestions(papers, aliases = duplicates, step = 1) {
   const refs = [];
   for (const paper of papers) {
-    if (paper.step !== 1) continue;
+    if (paper.step !== step) continue;
     for (let index = 0; index < paper.count; index++) {
       const key = paper.id + '-' + index;
       if (!aliases[key]) refs.push({ paper, index, key });
@@ -36,5 +37,6 @@ export async function loadBlock(refs) {
   }
   return Promise.all(refs.map(async ({ paper, index, key }) => ({
     ...((await loads.get(paper))[index]), originalId: key, originalTitle: paper.title,
+    ...(paper.pdf && { originalPdf: paper.pdf }),
   })));
 }

@@ -32,6 +32,22 @@ test('Step 1 subject totals, block IDs and rendered rating filters agree', async
   assert.match(html,/Cardiology · Knowledge Gap · 1 available/);
 });
 
+test('Step 2 CK Qbank groups every unique question under a subject', async t => {
+  const vite = await createServer({configFile:false,esbuild:{jsx:'automatic'},server:{middlewareMode:true,ws:false,watch:null}});
+  t.after(()=>vite.close());
+  const { PAPERS } = await vite.ssrLoadModule('/src/hyd/pastStep1/index.js');
+  for (const p of PAPERS.filter(p=>p.step===2)) assert.equal(systems.codes[p.id]?.length,p.count,p.id);
+  const bank = uniqueQuestions(PAPERS, undefined, 2);
+  assert.ok(bank.length && bank.every(r=>r.paper.step===2));
+  const {groups} = studyPools(bank, {}, {}, '');
+  assert.equal(groups.reduce((n,g)=>n+g.total,0),bank.length);
+  assert.equal(groups.some(g=>g.name==='Other'),false);
+  const { default: Screen } = await vite.ssrLoadModule('/src/components/StepOneStudy.jsx');
+  const html = renderToStaticMarkup(createElement(Screen,{exam:'Step 2 CK',bank,results:{},ratings:{},mine:{signedIn:true},system:'',filter:'unseen',size:20}));
+  assert.match(html,/Step 2 CK <span>QBank/);
+  assert.match(html,new RegExp(bank.length.toLocaleString('en-GB')+' unique questions'));
+});
+
 test('ratings on duplicate papers fill gaps without replacing direct ratings',()=>{
   const aliases={copy:'original'};
   assert.equal(bankRatings({copy:'knowledge_gap'},aliases).original,'knowledge_gap');
