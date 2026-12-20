@@ -98,3 +98,25 @@ test('NBME 31 preserves all scans and excludes both missing keys from scoring', 
     assert.equal(image.readUInt32LE(4) + 8, image.length);
   });
 });
+
+test('NBME 27 provides 200 ordered scans for unscored review', () => {
+  const blocks = json('../src/data/nbme/step1Form27.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [50, 50, 50, 50]);
+  const scans = Array.from({ length: 8 }, (_, i) => {
+    const chunk = json('../public/nbme-step1/form27/' + i + '.json');
+    assert.equal(chunk.length, 25);
+    return chunk;
+  }).flat();
+  const questions = blocks.flatMap(b => b.questions);
+  assert.equal(new Set(questions.map(q => q.stem)).size, 200);
+  questions.forEach((q, i) => {
+    assert.equal(q.answer, null);
+    assert.equal(q.sourceNumber, i % 50 + 1);
+    assert.equal(q.id, 'b' + (Math.floor(i / 50) + 1) + '-q' + String(q.sourceNumber).padStart(2, '0'));
+    assert.equal(q.scan.form, 27);
+    assert.equal(q.scan.n, i + 1);
+    const image = Buffer.from(scans[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  });
+});
