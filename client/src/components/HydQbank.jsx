@@ -1283,7 +1283,7 @@ function cluesOf(stem, notes) {
     .map(p => ({ clue: p, why: notes[p] }));
 }
 
-function StructuredExp({ x, extraFact, hy, rows, pick, showLabel, recall = true, vs = null, title = null, gave = null }) {
+function StructuredExp({ x, extraFact, tested = null, hy, rows, pick, showLabel, recall = true, vs = null, title = null, gave = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
@@ -1351,12 +1351,7 @@ function StructuredExp({ x, extraFact, hy, rows, pick, showLabel, recall = true,
           </ul>
         </section>
       )}
-      {extraFact && (
-        <section className="uwc-exp-sec uwc-exp-sec--fact">
-          <h4>What other things the USMLE can test by this topic?</h4>
-          <p>{extraFact}</p>
-        </section>
-      )}
+      {(extraFact || tested?.length > 0) && <TestedElsewhere lead={extraFact} items={tested || []} />}
       {cards.length > 0 && (
         <section className="uwc-exp-sec uwc-exp-sec--hy">
           <h4>
@@ -1469,6 +1464,38 @@ function DeepDives({ caseId, items, onOpenChange }) {
             </li>
           );
         })}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * "What other things the USMLE can test by this topic?" (MW Concise): one
+ * section holding `lead` (c.extraFact, a plain sentence) and then `items`
+ * (c.tested = [[fact with **bold**, ...refs]]), facts pulled from related
+ * questions in other banks. A ref is '<bank>:<question id>' (PU Past USMLE,
+ * MW MW Original, AQB AMBOSS, MRX MedRx, A200 AMBOSS 200).
+ */
+const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MW Original', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200' };
+function TestedElsewhere({ lead = null, items }) {
+  return (
+    <section className="uwc-exp-sec uwc-exp-sec--fact uwc-tested">
+      <h4>What other things the USMLE can test by this topic?</h4>
+      <ul className="uwc-exp-lines">
+        {lead && <li>{lead}</li>}
+        {items.map(([fact, ...refs], i) => (
+          <li key={i}>
+            <Bold text={fact} />
+            {refs.length > 0 && (
+              <span className="uwc-tested-refs">
+                {refs.map(r => {
+                  const [b, ...id] = String(r).split(':');
+                  return <small key={r} className={`uwc-tested-ref is-${b.toLowerCase()}`}>{TESTED_BANKS[b] || b} {id.join(':')}</small>;
+                })}
+              </span>
+            )}
+          </li>
+        ))}
       </ul>
     </section>
   );
@@ -2047,6 +2074,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <StructuredExp
                 x={q?.x || c.learn?.plain}
                 extraFact={bank.mode === 'uw_concise' ? c.extraFact : null}
+                tested={bank.mode === 'uw_concise' ? c.tested : null}
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
                 vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(bank.byId[vsId]) || vsId, text: vsText } : null}

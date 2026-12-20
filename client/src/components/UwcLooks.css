@@ -266,6 +266,11 @@
 .uwc-exp-sec--vs h4 span { color: var(--hq-violet); }
 .uwc-exp-sec--vs .uwc-exp-lines li::before { background: var(--hq-violet); }
 
+/* ── What other things the USMLE can test: facts from related questions in other banks ── */
+.uwc-tested b { color: var(--hq-text); font-weight: 700; }
+.uwc-tested-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.uwc-tested-ref { font-family: var(--hq-mono, ui-monospace, monospace); font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--hq-track); color: var(--hq-dim); white-space: nowrap; }
+.uwc-tested-ref.is-pu { background: rgba(200, 150, 40, 0.16); color: var(--hq-gold); }
 /* ── Deep dives: optional MW Original sections with a confidence rating ── */
 .uwc-deep { border-left: 3px solid var(--hq-violet); }
 .uwc-deep h4 { flex-wrap: wrap; }

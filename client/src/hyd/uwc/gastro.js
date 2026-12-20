@@ -18,6 +18,7 @@ import g from './gastroG.js';
 import h from './gastroH.js';
 import i from './gastroI.js';
 import j from './gastroJ.js';
+import TESTED from './gastroTested.js';
 
 export const UWC_GASTRO_CHAPTERS = [
   { id: 'uwc-gi-eso', name: 'Esophagus', icon: '🥢', blurb: 'Motility, reflux, varices, cancer', tint: '125, 211, 252' },
@@ -35,8 +36,10 @@ export const UWC_GASTRO_CHAPTERS = [
   { id: 'uwc-gi-nutr', name: 'Nutrition & vitamins', icon: '🥗', blurb: 'Vitamins, minerals, deficiency states', tint: '163, 230, 53' },
 ];
 
+// extraFact (./gastroFacts.js) and tested (./gastroTested.js) feed the
+// "What other things the USMLE can test by this topic?" section.
 export const UWC_GASTRO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j]
-  .map(c => ({ ...c, extraFact: gastroFacts[c.src] }));
+  .map(c => ({ ...c, extraFact: gastroFacts[c.src], ...(TESTED[c.id] ? { tested: TESTED[c.id] } : {}) }));
 // `name` is what the results list shows; the answer is the most useful label.
 const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
 export const UWC_GASTRO_BY_ID = Object.fromEntries(UWC_GASTRO_CASES.map(c => [c.id, { ...c, name: nameFor(c) }]));
