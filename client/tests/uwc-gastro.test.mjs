@@ -14,3 +14,15 @@ test('each Gastro explanation has its own additional testing point in both case 
     seen.add(c.extraFact);
   }
 });
+
+test('each related USMLE section opens with a question and explains its points in words', () => {
+  for (const { id, extraFact, tested } of UWC_GASTRO_CASES) {
+    assert.match(extraFact, /^[^?]+\? \S.+[.!]$/, id);
+    assert.ok(tested?.length, id);
+    for (const [fact, ...refs] of tested) {
+      assert.doesNotMatch(fact, /[↑↓→]/, id);
+      assert.equal(fact.split('**').length % 2, 1, id);
+      assert.ok(refs.length && refs.every(ref => /^[A-Z0-9]+:.+/.test(ref)), id);
+    }
+  }
+});
