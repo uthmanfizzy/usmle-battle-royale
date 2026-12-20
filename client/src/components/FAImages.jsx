@@ -455,7 +455,7 @@ export default function FAImages({ onExit }) {
       sfx.wrong();
     }
     setResults(rs => [...rs, { q, right }]);
-    study.count(right);
+    study.count(right, q.prompt);
   }, [q, picked, run, streak, study]);
 
   const next = useCallback(() => {

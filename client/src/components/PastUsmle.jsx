@@ -30,8 +30,7 @@ import './PastUsmle.css';
  * `<paper id>-<index>`, eg s1-2023-06-12. The paper screen can start a run
  * from the questions given one rating ("study by rating").
  *
- * Study time + Study Tracker: useStudySession mode 'past_usmle', counted as
- * MEDIUM questions (liveQuestions.js).
+ * Study time + Study Tracker: useStudySession mode 'past_usmle'.
  */
 const BANK = { id: 'unique-step1', title: 'Step 1 Qbank', source: 'All years' };
 const MODE = 'past_usmle';
@@ -147,7 +146,7 @@ export default function PastUsmle({ onExit }) {
   const pick = (k) => {
     if (!run || run.picked != null) return;
     const ok = k === item.q.a;
-    study.count(ok);
+    study.count(ok, item.q.q);
     setRun(r => ({ ...r, picked: k, right: r.right + (ok ? 1 : 0) }));
     setResults(prev => {
       const next = { ...prev, ...load(), [item.key]: ok ? 1 : 0 };

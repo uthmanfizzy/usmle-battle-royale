@@ -277,7 +277,7 @@ export default function DivineIntervention({ onExit }) {
     const right = i === q.correct;
     if (right) sfx.correct(); else sfx.wrong();
     setResults(rs => [...rs, { q, right }]);
-    study.count(right);
+    study.count(right, q.stem);
   }, [q, picked, study]);
 
   const next = useCallback(() => {

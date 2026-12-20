@@ -273,13 +273,16 @@ function CmsRecall({ recall, id }) {
   );
 }
 
-function QuestionView({ recall, q, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
+function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose, locked, learn, split, justAnswered, prefs, update, struck, onStrike }) {
   // learn: show explanation / clues once locked. Exam: neither.
   const [clue, setClue] = useState(null);
   const [seen, setSeen] = useState({});
   const [originalId, setOriginalId] = useState(null);
   const readingOriginal = q.original && originalId === q.id;
   const stem = readingOriginal ? q.original.stem : q.stem;
+  useEffect(() => {
+    if (visibleStem) visibleStem.current = { id: q.id, stem };
+  }, [visibleStem, q.id, stem]);
   const [open, setOpen] = useState({});     // option index → detail open
   const [when, setWhen] = useState({});     // option index → "when right" open
 
@@ -599,12 +602,15 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // in this sitting count; a resumed block does not count them twice.
   const study = useStudySession({ mode: formStudyMode(form.id), active: true, subject: form.name });
   const sitting = useRef(new Set());
-  const countAnswer = useCallback((id, right) => {
+  const visibleStem = useRef(null);
+  const countAnswer = useCallback((question, right) => {
+    const { id, stem, labs, stem2, ask } = question;
     study.touch();
     if (counted.current.has(id)) return;
     counted.current.add(id);
     sitting.current.add(id);
-    study.count(right);
+    const shown = visibleStem.current;
+    study.count(right, [shown?.id === id ? shown.stem : stem, labs, stem2, ask]);
   }, [study]);
   const topRef = useRef(null);
 
@@ -676,7 +682,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   // Choosing a crossed-out option un-crosses it; crossing out the chosen
   // option clears the choice (as on the real exam's interface).
   const choose = (i) => {
-    if (!learn) countAnswer(q.id, i === q.answer);
+    if (!learn) countAnswer(q, i === q.answer);
     setAnswers(a => ({ ...a, [q.id]: i }));
     setStruck(s => (s[q.id]?.[i] ? { ...s, [q.id]: { ...s[q.id], [i]: false } } : s));
   };
@@ -688,7 +694,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
   };
   const submit = useCallback(() => {
     if (answers[q.id] == null || locked[q.id]) return;
-    countAnswer(q.id, answers[q.id] === q.answer);
+    countAnswer(q, answers[q.id] === q.answer);
     setLocked(l => ({ ...l, [q.id]: true }));
     setJustAnswered(q.id);
     if (answers[q.id] === q.answer) sfx.correct(); else sfx.wrong();
@@ -800,7 +806,7 @@ function Runner({ recall, form, block, mode, initial, onFinish, onQuit, prefs, u
       </div>
 
       <div className={`nb-stage nb-stage--${dir > 0 ? 'fwd' : 'back'}`} key={q.id}>
-        <QuestionView recall={recall} q={q} number={idx + 1} total={qs.length} chosen={answers[q.id]}
+        <QuestionView recall={recall} q={q} visibleStem={visibleStem} number={idx + 1} total={qs.length} chosen={answers[q.id]}
           onChoose={choose} locked={isLocked} learn={learn} split={split} justAnswered={justAnswered === q.id}
           prefs={prefs} update={update} struck={struck[q.id]} onStrike={strike} />
       </div>

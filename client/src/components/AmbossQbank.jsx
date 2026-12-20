@@ -462,7 +462,7 @@ export default function AmbossQbank() {
     const correctIdx = LETTERS.indexOf(q.correct);
     const right = st.pick === correctIdx;
     patch(s => ({ ...s, submitted: true, open: [...new Set([correctIdx, s.pick])] }));
-    study.count(right);
+    study.count(right, q.stem);
     if (right) sfx.correct(); else sfx.wrong();
     const token = getToken();
     writes.save(q.id, async () => {

@@ -37,9 +37,9 @@ function clampPos(p, el) {
 // Question lengths (see liveQuestions.js), so 40 one-liners and 40 full
 // vignettes don't look the same.
 const LENGTHS = [
-  { id: 'quick', icon: '⚡', label: 'Quick', hint: 'Quick: rapid recall (MW Rapid, MedRx Rapid, Inner Circle Rapid Recall, HY Fun Rapid)' },
-  { id: 'medium', icon: '📄', label: 'Medium', hint: 'Medium: short vignettes (CMS Concise, MW Concise, Inner Circle CA, HY Diseases, HY Pathology, HY Pharmacology)' },
-  { id: 'long', icon: '📚', label: 'Long', hint: 'Long: full vignettes including CMS Forms and NBME' },
+  { id: 'quick', icon: '⚡', label: 'Quick', hint: 'Quick: 1–40 words' },
+  { id: 'medium', icon: '📄', label: 'Medium', hint: 'Medium: 41–100 words' },
+  { id: 'long', icon: '📚', label: 'Long', hint: 'Long: 101+ words' },
 ];
 
 function Avatar({ p }) {
@@ -349,6 +349,7 @@ function Tracker({ me }) {
               </div>
               <p className="stb-lead">{classicLead} <span>{period}</span></p>
               <table className="stb-kinds" aria-label="Questions by length">
+                <caption className="stb-small">Quick 1–40 · Medium 41–100 · Long 101+ words</caption>
                 <tbody>
                   {LENGTHS.map(k => {
                     const a = meRow.kinds?.[k.id] ?? null;

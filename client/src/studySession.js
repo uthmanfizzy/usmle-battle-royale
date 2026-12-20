@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { getToken } from './auth';
 import { SERVER_URL } from './serverUrl';
-import { noteAnswered, questionLength, countsAsQuestion } from './liveQuestions';
+import { noteAnswered, countsAsQuestion } from './liveQuestions';
 
 /**
  * Study time for the self-paced study modes that have no server session of
@@ -42,13 +42,12 @@ export function useStudySession({ mode, active, subject = null }) {
   const touch = useCallback(() => { st.current.lastTouch = Date.now(); }, []);
 
   /** One question answered. */
-  const count = useCallback((right, review) => {
+  const count = useCallback((right, prompt, source = mode) => {
     const s = st.current;
     s.items += 1;
     if (right) s.correct += 1;
     s.lastTouch = Date.now();
-    const source = mode === 'retraining' ? review?.source : mode;
-    if (countsAsQuestion(source)) noteAnswered(1, mode === 'retraining' ? review?.length : questionLength(mode));
+    if (countsAsQuestion(source)) noteAnswered(prompt);
   }, [mode]);
 
   /** Replace the correct count (modes where an answer can still change, e.g. a timed exam). */

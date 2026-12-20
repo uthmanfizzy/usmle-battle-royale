@@ -6,6 +6,8 @@ import { useFaRatings, useMyFaRatings, FA_RATING_FILTERS } from './FARatings';
 import { RateBar, RateChip, WEAK } from './EthicsRate';
 import './EthicsQbank.css';
 
+const askFor = q => q.ask || 'Which of the following is the most appropriate response?';
+
 /**
  * Ethics Qbank, shared by Amboss HY Ethics and Kaplan 100 HY Ethics.
  *
@@ -171,7 +173,7 @@ function Question({ ratingMode, q, idx, total, topic, rating, onRate, signedIn, 
 
       <article className="eq-stem">
         <p>{q.stem}</p>
-        <p className="eq-ask">{q.ask || 'Which of the following is the most appropriate response?'}</p>
+        <p className="eq-ask">{askFor(q)}</p>
       </article>
 
       {!done && (
@@ -311,7 +313,7 @@ export default function EthicsQbank({ bank, topics, ratingMode, storeKey, title,
 
   const start = (qs) => { setList(qs); setIdx(0); setResults([]); setPhase('run'); sfx.select(); window.scrollTo(0, 0); document.querySelector('.ae, .ke')?.scrollTo?.(0, 0); };
   const done = useCallback((r) => {
-    onAnswer?.(r.ok);
+    onAnswer?.(r.ok, [r.q.stem, askFor(r.q)]);
     setLast(l => { const nl = { ...l, [r.q.id]: r.ok ? 'ok' : 'bad' }; save(storeKey, nl); return nl; });
     const next = [...results, r];
     setResults(next);

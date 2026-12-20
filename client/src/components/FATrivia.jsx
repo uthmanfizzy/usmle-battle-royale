@@ -428,7 +428,7 @@ export default function FATrivia({ onExit }) {
     const right = i === q.correct;
     setPicked(i);
     setPhase('reveal');
-    study.count(right);
+    study.count(right, q.question);
     addSeen(chapter, q.id);
     if (right) {
       const speed = Math.round(100 * (left / (SECONDS * 1000)));
