@@ -1211,6 +1211,100 @@ const CMS_FOLDERS = [
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
 ];
 
+function UnscoredForm({ form, onBack }) {
+  const key = 'nb-practice:' + form.id;
+  const [progress, setProgress] = useState(() => load(key, {}));
+  const [block, setBlock] = useState(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const top = useRef(null);
+  const { index = 0, answers = {} } = progress[block?.id] || {};
+  const q = block?.practice[index];
+
+  useEffect(() => {
+    top.current?.scrollIntoView({ block: 'start' });
+    setConfirmReset(false);
+  }, [block, index]);
+
+  function remember(nextIndex, nextAnswers = answers) {
+    const next = { ...progress, [block.id]: { index: nextIndex, answers: nextAnswers } };
+    setProgress(next);
+    save(key, next);
+  }
+
+  return (
+    <div ref={top}>
+      <div className="nb-topline">
+        <button type="button" className="nb-back" onClick={block ? () => setBlock(null) : onBack}>
+          ← {block ? form.name : 'All forms'}
+        </button>
+        <span className="nb-eyebrow">Unscored practice</span>
+      </div>
+      {!block ? <>
+        <header className="nb-hero">
+          <h1><span className="nb-grad">{form.name}</span></h1>
+          <p>{form.blurb}</p>
+        </header>
+        <div className="nb-cards nb-cards--blocks">
+          {form.blocks.map((b, i) => {
+            const done = Object.keys(progress[b.id]?.answers || {}).length;
+            return (
+              <button key={b.id} type="button" className="nb-card is-open" style={{ '--i': i }} onClick={() => setBlock(b)}>
+                <span className="nb-card-num">{i + 1}</span>
+                <span className="nb-card-name">{b.name}</span>
+                <span className="nb-card-sub">{done} of {b.practice.length} answered</span>
+                <span className="nb-card-cta">{done === b.practice.length ? 'Review' : progress[b.id] ? 'Resume' : 'Start'} →</span>
+              </button>
+            );
+          })}
+        </div>
+      </> : <>
+        <div className="nb-topline">
+          <label>{form.name} · {block.name} · Question{' '}
+            <select value={index} onChange={e => remember(Number(e.target.value))}>
+              {block.practice.map((item, i) => <option key={item.id} value={i}>
+                {i + 1} {answers[item.id] == null ? '—' : LETTERS[answers[item.id]]}
+              </option>)}
+            </select> of {block.practice.length}
+          </label>
+          <span aria-live="polite">{block.practice.length - Object.keys(answers).length} unanswered</span>
+        </div>
+        <section className="nb-q" aria-label={q.topic}>
+          <NbmeScan key={q.id} q={q} />
+          <ol className="nb-opts" style={{ display: 'flex', flexWrap: 'wrap' }}>
+            {q.options.map((option, i) => {
+              const selected = answers[q.id] === i;
+              return (
+                <li key={i} className={'nb-opt' + (selected ? ' is-chosen' : '')} style={{ '--i': i }}>
+                  <button type="button" className="nb-opt-btn" aria-pressed={selected} onClick={() => {
+                    const next = { ...answers };
+                    if (selected) delete next[q.id];
+                    else next[q.id] = i;
+                    remember(index, next);
+                  }}>
+                    <span className="nb-opt-letter">{LETTERS[i]}</span>
+                    <span className="nb-sr">{option.t}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+        <div className="nb-topline">
+          <button type="button" className="nb-btn nb-btn--ghost" disabled={!index} onClick={() => remember(index - 1)}>← Previous</button>
+          {index + 1 < block.practice.length
+            ? <button type="button" className="nb-btn nb-btn--go" onClick={() => remember(index + 1)}>Next →</button>
+            : <button type="button" className="nb-btn nb-btn--go" onClick={() => setBlock(null)}>Back to blocks</button>}
+        </div>
+        {confirmReset ? <>
+          <p>Clear all selections for {block.name} on this browser?</p>
+          <button type="button" className="nb-btn nb-btn--ghost" onClick={() => setConfirmReset(false)}>Cancel</button>
+          <button type="button" className="nb-btn nb-btn--danger" onClick={() => { remember(0, {}); setConfirmReset(false); }}>Clear selections</button>
+        </> : <button type="button" className="nb-back" onClick={() => setConfirmReset(true)}>Reset block</button>}
+      </>}
+    </div>
+  );
+}
+
 export default function Nbme({ onExit }) {
   const step1 = new URLSearchParams(window.location.search).get('step') === '1';
   const exit = onExit || (() => { window.location.href = '/?story=1'; });
@@ -1379,7 +1473,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
-            <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
+            <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
             {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
           {!step1 && <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
@@ -1399,7 +1493,7 @@ export default function Nbme({ onExit }) {
                   f.load ? (
                     <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
                       onClick={() => openForm(f)}>
-                      <span className="nb-card-chip">Open</span>
+                      <span className="nb-card-chip">{f.unscored ? 'Unscored' : 'Open'}</span>
                       <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
                       <span className="nb-card-sub">{step1 ? '4 blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
@@ -1482,7 +1576,8 @@ export default function Nbme({ onExit }) {
         </>
       )}
 
-      {view === 'blocks' && form && (
+      {view === 'blocks' && form?.unscored && <UnscoredForm key={form.id} form={form} onBack={() => nav('forms')} />}
+      {view === 'blocks' && form && !form.unscored && (
         <>
           <div className="nb-topline">
             <button type="button" className="nb-back" onClick={() => nav('forms')}>← All forms</button>
