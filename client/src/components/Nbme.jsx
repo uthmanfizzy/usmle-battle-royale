@@ -485,6 +485,9 @@ function QuestionView({ recall, q, number, total, chosen, onChoose, locked, lear
         </div>
       )}
       {!!q.explain.length && <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> {q.scan ? 'Answer slide notes' : 'Explanation'}</h3>}
+      {q.scan?.answerImage && (
+        <a className="nb-stem-toggle" href={q.scan.answerImage} target="_blank" rel="noopener noreferrer">View original answer slide</a>
+      )}
       {colored && cats.length > 0 && (
         <div className="nb-legend" role="group" aria-label="Highlight colours: tap one to spotlight it">
           {cats.map(c => (

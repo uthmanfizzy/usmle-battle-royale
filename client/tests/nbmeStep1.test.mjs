@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-for (const form of [1, 2, 5, 6, 11, 20, 21, 22, 23, 30]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
+for (const form of [1, 2, 5, 6, 11, 20, 21, 22, 23, 28, 30]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
   const blocks = json(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json');
   assert.equal(blocks.length, 4);
   const images = Array.from({ length: 8 }, (_, page) => {
@@ -97,4 +97,15 @@ test('NBME 31 preserves all scans and excludes both missing keys from scoring', 
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');
     assert.equal(image.readUInt32LE(4) + 8, image.length);
   });
+});
+
+test('NBME 28 includes review paragraphs and a matching answer scan for every question', () => {
+  const blocks = json('../src/data/nbme/step1Form28.json');
+  for (const q of blocks.flatMap(b => b.questions)) {
+    assert.ok(Array.isArray(q.explain) && q.explain.length && q.explain.every(p => p.trim()));
+    assert.equal(q.scan.answerImage, '/nbme-step1/form28/answers/' + q.scan.n + '.webp');
+    const image = readFileSync(new URL('../public' + q.scan.answerImage, import.meta.url));
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
 });
