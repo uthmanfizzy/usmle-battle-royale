@@ -34,10 +34,13 @@ const TIMED_KEY = 'fa_algo_timed';
 
 // The book's chapters, for the contents column (live ones come from the server).
 const ALL_CHAPTERS = [
-  ['cardio', 'Cardiology'], ['pulm', 'Pulmonology'], ['gi', 'Gastroenterology'], ['renal', 'Nephrology'],
-  ['endo', 'Endocrinology'], ['heme', 'Hematology'], ['onc', 'Oncology'], ['id', 'Infectious Disease'],
-  ['rheum', 'Rheumatology'], ['derm', 'Dermatology'], ['neuro', 'Neurology'], ['psych', 'Psychiatry'],
-  ['obgyn', 'Obstetrics'], ['gyn', 'Gynecology'], ['peds', 'Pediatrics'], ['surg', 'Surgery'], ['em', 'Emergency Medicine'],
+  ['cardio', 'Cardiology'], ['gi', 'Gastroenterology'], ['heme', 'Hematology-Oncology'], ['endo', 'Endocrinology'],
+  ['id', 'Infectious Diseases'], ['renal', 'Nephrology'], ['pulm', 'Pulmonology'], ['rheum', 'Rheumatology'],
+  ['derm', 'Dermatology'], ['trauma', 'Trauma Surgery'], ['periop', 'Pre- & Post-Op Care'], ['gisurg', 'GI Surgery'],
+  ['endosurg', 'Endocrine Surgery'], ['uro', 'Urology'], ['ent', 'Otolaryngology (ENT)'], ['ortho', 'Orthopedics'],
+  ['nsurg', 'Neurosurgery'], ['vasc', 'Vascular Surgery'], ['breast', 'Breast Surgery'], ['ophtho', 'Ophthalmology'],
+  ['tx', 'Transplant'], ['anes', 'Anesthesia'], ['peds', 'Pediatrics'], ['obgyn', 'Obstetrics'], ['gyn', 'Gynecology'],
+  ['neuro', 'Neurology'], ['psych', 'Psychiatry'], ['biostat', 'Biostatistics, Epidemiology & Ethics'],
 ].map(([id, name]) => ({ id, name }));
 
 /** **bold** → <strong>. Anything else stays plain text. */
