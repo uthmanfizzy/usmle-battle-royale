@@ -1476,7 +1476,7 @@ function DeepDives({ caseId, items, onOpenChange }) {
  * questions in other banks. A ref is '<bank>:<question id>' (PU Past USMLE,
  * MW MW Original, AQB AMBOSS, MRX MedRx, A200 AMBOSS 200).
  */
-const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MW Original', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200' };
+const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MW Original', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200', MB: 'MedBullets' };
 function TestedElsewhere({ lead = null, items }) {
   return (
     <section className="uwc-exp-sec uwc-exp-sec--fact uwc-tested">
@@ -1484,7 +1484,8 @@ function TestedElsewhere({ lead = null, items }) {
       <ul className="uwc-exp-lines">
         {lead && <li>{lead}</li>}
         {items.map(([fact, ...refs], i) => (
-          <li key={i}>
+          <li key={i}
+            className={refs.some(ref => ref.startsWith('PU:')) ? 'is-past-usmle' : refs.length ? 'is-related' : undefined}>
             <Bold text={fact} />
             {refs.length > 0 && (
               <span className="uwc-tested-refs">
