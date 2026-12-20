@@ -40,11 +40,11 @@ const TILES = [
   },
   {
     id: 'patho', href: '/hy-pathology', rapid: '/hy-pathology-rapid', icon: '🔬', name: 'HY Pathology', tone: 'patho',
-    sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry, Renal, Cardiology, Microbiology and Pulmonology.',
+    sub: 'Name the mechanism: General Pathology, Biochemistry, Endocrinology, Reproductive, Heme & Onc, Immunology, Psychiatry, Renal, Cardiology, Microbiology, Pulmonology and Gastroenterology.',
   },
   {
     id: 'pharm', href: '/hy-pharmacology', rapid: '/hy-pharmacology-rapid', icon: '💊', name: 'HY Pharmacology', tone: 'pharm',
-    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry, Microbiology, Pulmonology, Renal, Endocrinology, Reproductive and Immunology are open.',
+    sub: 'Name the drug: uses, mechanisms, side effects, interactions and antidotes. Psychiatry, Cardiology, Biochemistry, Microbiology, Pulmonology, Renal, Endocrinology, Reproductive, Immunology and Gastroenterology are open.',
   },
   {
     id: 'words', href: '/hy-words', icon: '💬', name: 'HY Words', tone: 'words',

@@ -1,3 +1,4 @@
+import { giPatho as gi } from '../giFun/index.js';
 import pulm from '../pulmonary/patho.js';
 import { PP_CASES, PP_BY_ID, PP_CHAPTERS } from '../patho/psych';
 import { PN_CASES, PN_BY_ID, PN_CHAPTERS } from '../patho/renal';
@@ -12,6 +13,7 @@ import { PI_CASES, PI_BY_ID, PI_CHAPTERS } from '../patho/immuno';
 import { HYF } from './hyDefaults';
 
 const DATA = {
+  gi: { cases: gi.cases, chapters: gi.chapters },
   pulm: { cases: pulm.cases, chapters: pulm.chapters },
   general: { cases: PATHO_CASES, chapters: PATHO_CHAPTERS },
   biochem: { cases: BP_CASES, chapters: BP_CHAPTERS },
@@ -41,9 +43,10 @@ export default {
     { id: 'cardio', name: 'Cardiology', icon: '🫀', open: true },
     { id: 'micro', name: 'Microbiology', icon: '🦠', open: true },
     { id: 'pulm', name: 'Pulmonology', icon: '🫁', open: true },
+    { id: 'gi', name: 'Gastroenterology', icon: '🍽️', open: true },
   ],
   data: DATA,
-  byId: { ...pulm.byId, ...PP_BY_ID, ...PN_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PC_BY_ID, ...PM_BY_ID },
+  byId: { ...gi.byId, ...pulm.byId, ...PP_BY_ID, ...PN_BY_ID, ...PATHO_BY_ID, ...BP_BY_ID, ...PE_BY_ID, ...PR_BY_ID, ...PH_BY_ID, ...PI_BY_ID, ...PC_BY_ID, ...PM_BY_ID },
   chapters: Object.values(DATA).flatMap(d => d.chapters),
   kicker: 'HY Pathology · Qbank', h1: ['Read the ', 'slide', '.'],
   blurb: 'The mechanism behind the disease: what broke, and why it shows up the way it does. Tap an answer, then tap the clues to see why.',

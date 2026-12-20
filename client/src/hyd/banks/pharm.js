@@ -1,3 +1,4 @@
+import { giPharm as gi } from '../giFun/index.js';
 import { immunoPharm as immuno } from '../immunoFun/index.js';
 import { reproPharm as repro } from '../reproFun/index.js';
 import { endoPharm as endo } from '../endoFun/index.js';
@@ -23,8 +24,10 @@ export default {
     { id: 'endo', name: 'Endocrinology', icon: '🦋', open: true },
     { id: 'repro', name: 'Reproductive', icon: '🌸', open: true },
     { id: 'immuno', name: 'Immunology', icon: '🛡️', open: true },
+    { id: 'gi', name: 'Gastroenterology', icon: '🍽️', open: true },
   ],
   data: {
+    gi: { cases: gi.cases, chapters: gi.chapters },
     immuno: { cases: immuno.cases, chapters: immuno.chapters },
     repro: { cases: repro.cases, chapters: repro.chapters },
     endo: { cases: endo.cases, chapters: endo.chapters },
@@ -35,8 +38,8 @@ export default {
     biochem: { cases: RB_CASES, chapters: RB_CHAPTERS },
     micro: { cases: RM_CASES, chapters: RM_CHAPTERS },
   },
-  byId: { ...immuno.byId, ...repro.byId, ...endo.byId, ...renal.byId, ...pulm.byId, ...RP_BY_ID, ...RC_BY_ID, ...RB_BY_ID, ...RM_BY_ID },
-  chapters: [...immuno.chapters, ...repro.chapters, ...endo.chapters, ...renal.chapters, ...pulm.chapters, ...RP_CHAPTERS, ...RC_CHAPTERS, ...RB_CHAPTERS, ...RM_CHAPTERS],
+  byId: { ...gi.byId, ...immuno.byId, ...repro.byId, ...endo.byId, ...renal.byId, ...pulm.byId, ...RP_BY_ID, ...RC_BY_ID, ...RB_BY_ID, ...RM_BY_ID },
+  chapters: [...immuno.chapters, ...repro.chapters, ...endo.chapters, ...renal.chapters, ...pulm.chapters, ...RP_CHAPTERS, ...RC_CHAPTERS, ...RB_CHAPTERS, ...RM_CHAPTERS, ...gi.chapters],
   kicker: 'HY Pharmacology · Qbank', h1: ['Name the ', 'drug', '.'],
   blurb: 'Uses, mechanisms, side effects, interactions and antidotes, against the clock. Tap the drug, then tap the clues to see why.',
   ask: 'Which drug?',

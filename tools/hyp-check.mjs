@@ -20,7 +20,9 @@ async function folder(dir, files, prefix) {
 }
 const problems = [];
 const { default: pulm } = await import('../client/src/hyd/pulmonary/patho.js');
+const { giPatho } = await import('../client/src/hyd/giFun/index.js');
 const subjects = [
+  { prefix: 'pgi_', cases: giPatho.cases, chapters: giPatho.chapters.map(ch => ch.id) },
   { prefix: 'plu_', cases: pulm.cases, chapters: pulm.chapters.map(ch => ch.id) },
   { prefix: 'pa_', cases: PATHO_CASES, chapters: PATHO_CHAPTERS.map(ch => ch.id) },
   await folder('biochem', ['bpMolecular.js', 'bpCell.js', 'bpMetabolism.js'], 'pb_'),
