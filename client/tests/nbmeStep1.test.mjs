@@ -115,3 +115,32 @@ test('NBME 28 includes review paragraphs and a matching answer scan for every qu
     assert.equal(image.readUInt32LE(4) + 8, image.length);
   }
 });
+
+test('NBME 13 preserves source numbering and excludes disputed and missing answers', () => {
+  const blocks = json('../src/data/nbme/step1Form13.json');
+  const missing = [[21, 37, 49], [7, 30, 43, 48], [], []];
+  const review = blocks.flatMap(b => b.reviewOnly || []);
+  assert.deepEqual(review.map(q => q.id), ['b2-q23', 'b2-q31', 'b4-q50']);
+  assert.ok(review.every(q => q.answer === null));
+  assert.deepEqual(blocks.map(b => b.questions.length), [47, 44, 50, 49]);
+  const pages = Array.from({ length: 8 }, (_, i) => json('../public/nbme-step1/form13/' + i + '.json'));
+  assert.deepEqual(pages.map(p => p.length), [25, 25, 25, 25, 25, 25, 25, 18]);
+  const images = pages.flat();
+  let n = 0;
+  for (const [i, block] of blocks.entries()) {
+    const items = block.questions.concat(block.reviewOnly || []).sort((a, b) => a.sourceNumber - b.sourceNumber);
+    const numbers = Array.from({ length: 50 }, (_, j) => j + 1).filter(j => !missing[i].includes(j));
+    assert.deepEqual(items.map(q => q.sourceNumber), numbers);
+    for (const q of items) {
+      assert.equal(q.id, 'b' + (i + 1) + '-q' + String(q.sourceNumber).padStart(2, '0'));
+      assert.ok(q.stem && q.explain?.length && q.options.every(o => o.t));
+      if (!review.includes(q)) assert.ok(Number.isInteger(q.answer) && q.options[q.answer]?.t);
+      assert.equal(q.scan.form, 13);
+      assert.equal(q.scan.n, ++n);
+      const image = Buffer.from(images[n - 1], 'base64');
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+      assert.equal(image.readUInt32LE(4) + 8, image.length);
+    }
+  }
+  assert.equal(n, images.length);
+});

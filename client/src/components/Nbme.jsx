@@ -1504,7 +1504,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
           {form.id === 'nbme-s1-30' && <Nbme30Reference scores={form.blocks.map(b => scores[form.id + ':' + b.id + ':exam'])} />}
-          {form.blocks.map(b => b.reviewOnly && <SourceReview key={b.id} q={b.reviewOnly} />)}
+          {form.blocks.flatMap(b => b.reviewOnly || []).map(q => <SourceReview key={q.id} q={q} />)}
           <div className="nb-cards nb-cards--blocks">
             {form.blocks.map((b, i) => {
               if (!b.questions) {
