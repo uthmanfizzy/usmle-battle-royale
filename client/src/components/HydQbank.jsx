@@ -1309,15 +1309,19 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
       )}
       {gave && gave.clues.length > 0 && (
         <section className="uwc-exp-sec uwc-exp-sec--gave">
-          <h4><span aria-hidden="true">🔍</span> What gave it away</h4>
-          {gave.name && <p className="uwc-gave-lead">The clues in the stem that point to <b>{gave.name}</b>, and why each one fits:</p>}
-          <ol className="uwc-gave">
+          <h4>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            What gave it away
+          </h4>
+          {gave.name && <p className="uwc-gave-lead">{gave.name}</p>}
+          <ol className="uwc-gave" role="list">
             {gave.clues.map(g => (
               <li key={g.clue}>
-                <b className="uwc-gave-clue">{g.clue}</b>
-                <span className="uwc-gave-why">
-                  <em>Why:</em> {sentences(g.why).join(' ')}
-                </span>
+                <strong className="uwc-gave-clue">{g.clue}</strong>
+                <p>{g.why}</p>
               </li>
             ))}
           </ol>

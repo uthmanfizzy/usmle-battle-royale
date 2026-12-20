@@ -166,15 +166,72 @@
 .uwc-exp-nots em { font-style: normal; color: var(--hq-bad); font-weight: 700; }
 .uwc-exp-nots li.is-pick { padding: 8px 10px; margin: -8px -10px; border-radius: 10px; background: rgba(200, 50, 63, 0.07); }
 .uwc-exp-l { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--hq-track); color: var(--hq-dim); font-size: 0.78rem; font-weight: 800; margin-top: 1px; }
-.uwc-exp-sec--gave { border-left: 3px solid var(--hq-gold); }
-.uwc-exp-sec--gave h4 span { color: var(--hq-gold); }
-.uwc-exp-sec .uwc-gave-lead { margin: 0 0 10px; }
-.uwc-gave-lead b { color: var(--hq-text); }
-.uwc-gave { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: gave; }
-.uwc-gave li { counter-increment: gave; position: relative; display: grid; gap: 3px; padding-left: 32px; }
-.uwc-gave li::before { content: counter(gave); position: absolute; left: 0; top: 2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(200, 150, 40, 0.15); color: var(--hq-gold); font-size: 0.75rem; font-weight: 800; }
-.uwc-gave-clue { color: var(--hq-text); font-weight: 700; }
-.uwc-gave-why em { font-style: normal; font-weight: 700; color: var(--hq-gold); }
+/* Size the clue list to the explanation pane, including split layouts. */
+.uwc-exp-sec--gave {
+  overflow: clip;
+  container-type: inline-size;
+  padding: 0;
+  overflow-wrap: anywhere;
+  background: var(--hq-card);
+}
+.uwc-exp-sec--gave h4 {
+  font-family: var(--uwc-font);
+  margin: 0;
+  padding: 18px clamp(14px, 4cqi, 26px);
+  color: var(--hq-gold);
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.uwc-exp-sec--gave h4 svg { flex: none; }
+.uwc-exp-sec--gave .uwc-gave-lead {
+  margin-top: -10px;
+  padding: 0 clamp(14px, 4cqi, 26px) 18px;
+  font-size: calc(var(--uwc-size, 18px) * 1.2);
+  line-height: 1.35;
+  font-weight: 750;
+  color: var(--hq-text);
+  text-wrap: balance;
+}
+.uwc-gave {
+  list-style: none;
+  margin: 0;
+  padding: 0 clamp(14px, 4cqi, 26px);
+  counter-reset: gave;
+  background: rgba(var(--hq-deep-rgb), 0.45);
+  border-top: 1px solid var(--hq-line);
+}
+.uwc-gave li {
+  counter-increment: gave;
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: 0.4em 0.75em;
+  align-items: baseline;
+  padding: 1.1em 0;
+  font-size: var(--uwc-size, 18px);
+}
+.uwc-gave li + li { border-top: 1px solid var(--hq-line); }
+.uwc-gave li::before {
+  content: counter(gave);
+  border-radius: 50%;
+  background: var(--hq-track);
+  color: var(--hq-text);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 2;
+  text-align: center;
+}
+.uwc-gave-clue { color: var(--hq-text); font-weight: 700; line-height: 1.4; }
+.uwc-gave li p {
+  grid-column: 2;
+  max-width: 65ch;
+  font-size: inherit;
+  line-height: max(1.6, var(--uwc-lh, 1.6));
+}
+@container (max-width: 440px) {
+  .uwc-gave li { column-gap: 0.55em; }
+  .uwc-gave li p { grid-column: 1 / -1; }
+}
 .uwc-exp-sec--hy { background: rgba(200, 150, 40, 0.07); border-color: rgba(200, 150, 40, 0.3); }
 .uwc-exp-sec--hy h4 span { color: var(--hq-gold); }
 .uwc-exp-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
