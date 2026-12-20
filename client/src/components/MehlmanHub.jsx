@@ -31,7 +31,7 @@ export default function MehlmanHub() {
           <div className="ms-journey-body">
             <span className="ms-journey-name">MEHLMAN RECALL</span>
             <span className="ms-journey-sub">
-              Choose a subject, answer multiple-choice questions and retry what you missed.
+              Choose standard MCQs or rapid recall, or export questions to ChatGPT or Claude.
             </span>
           </div>
         </button>

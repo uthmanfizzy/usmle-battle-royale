@@ -163,3 +163,33 @@ test('rating gate uses the current session, including after a timeout', () => {
   state.marks[2]=1;
   assert.equal(state.needsRating(), false);
 });
+
+import { recallPrompt } from '../src/recallPrompt.mjs';
+const rapid = JSON.parse(readFileSync(new URL('../src/recallRapid.json', import.meta.url)));
+for (const { id, cards } of banks) {
+  test(id + ' has a shorter rapid cue for each original card in order', () => {
+    assert.equal(rapid[id].length, cards.length);
+    assert.equal(new Set(rapid[id]).size, cards.length);
+    for (const card of cards) {
+      const cue = rapid[id][card.id];
+      assert.ok(cue.trim() && cue.length < card.q.length, id + ' #' + (card.id + 1));
+      assert.doesNotMatch(cue, /[<>]/);
+    }
+  });
+}
+
+test('rapid export includes unanswered cards, original keys and the requested limit', () => {
+  const items = banks.flatMap(({ id, cards }) => cards.map(c => ({
+    system: id, q: rapid[id][c.id], a: c.a, rating: 'unrated',
+  })));
+  const options = { items, exam: 'Step 1', focus: 'Mechanisms', maxQs: items.length };
+  const full = recallPrompt(options, true);
+  for (const [i, item] of items.entries()) assert.ok(full.includes(`${i + 1}. ${item.q} → ${item.a}`));
+  const limited = recallPrompt({ ...options, maxQs: 10 }, true);
+  assert.ok(limited.includes('Mechanisms') && limited.includes(items[9].q));
+  assert.ok(!limited.includes(items[10].q));
+  const last = recallPrompt({ ...options, maxQs: 50, start: 500 }, true);
+  assert.ok(last.includes('20 Mehlman') && last.includes(items[519].q));
+  assert.ok(!last.includes(items[499].q));
+  assert.equal(recallPrompt({ ...options, items: [] }, true), '');
+});

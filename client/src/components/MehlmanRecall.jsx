@@ -31,6 +31,6 @@ export default function MehlmanRecall() {
 
   return <><iframe key={search} title="Mehlman Recall" src={'/mehlman-recall.html' + search}
     onLoad={connect} className="recall-frame" />
-    {review && <StudyExportDialog scope="mehlman_recall" localItems={review} onExit={() => setReview(null)} />}
+    {review && <StudyExportDialog scope="mehlman_recall" localItems={review.items} rapidRecall={review.rapid} onExit={() => setReview(null)} />}
   </>;
 }
