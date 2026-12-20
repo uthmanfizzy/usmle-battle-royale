@@ -250,3 +250,30 @@ test('NBME 19 skips only Block 2 question 4 and keeps scan and answer numbering 
   assert.equal(questions[2].answer, 3);
   assert.equal(questions[150].sourceNumber, 2);
 });
+
+test('NBME 32 retains all 200 scans and leaves four missing or tentative answers unscored', () => {
+  const blocks = json('../src/data/nbme/step1Form32.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [48, 49, 49, 50]);
+  const review = blocks.flatMap(b => b.reviewOnly || []);
+  assert.deepEqual(review.map(q => q.id), ['b1-q04', 'b1-q29', 'b2-q18', 'b3-q11']);
+  assert.ok(review.every(q => q.answer === null));
+  const scored = blocks.flatMap(b => b.questions);
+  assert.ok(scored.every(q => Number.isInteger(q.answer) && q.options[q.answer]?.t));
+  const scans = Array.from({ length: 8 }, (_, page) => {
+    const chunk = json('../public/nbme-step1/form32/' + page + '.json');
+    assert.equal(chunk.length, 25);
+    return chunk;
+  }).flat();
+  assert.equal(new Set(scans).size, 200);
+  const all = [...scored, ...review].sort((a, b) => a.scan.n - b.scan.n);
+  assert.equal(new Set(all.map(q => q.stem)).size, 200);
+  for (const [i, q] of all.entries()) {
+    assert.equal(q.id, 'b' + (Math.floor(i / 50) + 1) + '-q' + String(i % 50 + 1).padStart(2, '0'));
+    assert.equal(q.scan.form, 32);
+    assert.equal(q.scan.n, i + 1);
+    assert.ok(q.stem && q.explain.length && q.options.length >= 3 && q.options.every(o => o.t));
+    const image = Buffer.from(scans[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
+});

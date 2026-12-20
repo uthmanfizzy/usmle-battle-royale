@@ -335,14 +335,17 @@ const step1Loaders = {
   29: () => import('./step1Form29.json'),
   30: () => import('./step1Form30.json'),
   31: () => import('./step1Form31.json'),
+  32: () => import('./step1Form32.json'),
 };
 
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
-    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [4, 7, 15, 19, 24, 29].includes(number) ? 199 : 200,
+    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 32 ? 196 : number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [4, 7, 15, 19, 24, 29].includes(number) ? 199 : 200,
     unscored: number === 18,
-    blurb: number === 4
+    blurb: number === 32
+      ? '196 scored questions. Block 1 questions 4 and 29 have uncertain keys. Block 2 question 18 and Block 3 question 11 lack answers. All four are available for review. A notice obscures part of question 4. Check exported text against the scans.'
+      : number === 4
       ? '199 scored questions. Both decks omit Block 2 question 1. Scoring follows the highlighted answers. Only two slides include written notes. Check transcriptions against the scans.'
       : number === 19
       ? '199 scored questions. Both PDFs omit Block 2 question 4. The answer PDFs highlight correct choices without written explanations. Check exported text against the scans, especially figures and tables.'
