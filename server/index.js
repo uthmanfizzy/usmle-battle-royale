@@ -1,6 +1,7 @@
 console.log('PORT env var is:', process.env.PORT);
 
 const express    = require('express');
+const { recordKind } = require('./social/answerKinds');
 const http       = require('http');
 const { Server } = require('socket.io');
 const cors       = require('cors');
@@ -2990,7 +2991,7 @@ async function awardXP(lobby, sorted) {
         const { error: actErr } = await sessionWrite(row, (r) =>
           supabase.from('activity_sessions').insert(r));
         // The match's questions go on the player's live counter for friends.
-        if (row.questions_answered > 0) social.addAnswered(sock.userId, row.questions_answered, { date: socketLocalDate(sock), tz: sock.tzOffset });
+        if (row.questions_answered > 0) social.addAnswered(sock.userId, row.questions_answered, { date: socketLocalDate(sock), tz: sock.tzOffset, kinds: lobby.answeredKinds?.get(player.id) });
         if (actErr) {
           console.error(`[activity_sessions] insert failed for ${player.username} —`, actErr.message);
         }
@@ -3153,6 +3154,7 @@ function trackPlayerAnswer(playerId, question, { answered, correct }) {
     const lobby = lobbies.get(sock.lobbyId);
     if (lobby) {
       if (!lobby.answeredCounts) lobby.answeredCounts = new Map();
+      recordKind(lobby, playerId, question?.question);
       lobby.answeredCounts.set(playerId, (lobby.answeredCounts.get(playerId) || 0) + 1);
     }
   }
@@ -5039,6 +5041,7 @@ io.on('connection', (socket) => {
     lobby.matchPool       = null;
     lobby.starting        = false;
     lobby.answeredCounts  = new Map();
+    lobby.answeredKinds   = new Map();
     clearDuelAdvance(lobby);
     medjinx.reset(lobby);
     scanMaster.reset(lobby);
@@ -5262,7 +5265,7 @@ io.on('connection', (socket) => {
         if (seconds >= 15) {
           logStudySessionCounted({
             userId: socket.userId, gameMode: 'medjinx', subject: lobby.subject || null,
-            seconds, questions: rounds, outcomeType: 'win_loss', isWin: false,
+            seconds, questions: rounds, kinds: lobby.answeredKinds?.get(socket.id), outcomeType: 'win_loss', isWin: false,
             studyDate: resolveLocalDate(socketLocalDate(socket)),
           });
         }
@@ -5478,7 +5481,7 @@ require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
 require('./questionNotes')({ app, getSupabase: () => supabase, optionalAuth, moderatorFrom, rateLimit });
 // Matches counted on the server go on the live counter when they are logged.
 const logStudySessionCounted = (o) => {
-  if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null });
+  if (o?.userId && o.questions > 0) social.addAnswered(o.userId, o.questions, { date: o.studyDate || null, kinds: o.kinds });
   return logStudySession(o);
 };
 require("./hyblitz").attach(io, { app, supabase, requireAuth, adminAuth, rateLimit, isEnabled: () => modeEnabled('hy_blitz'), logStudySession: logStudySessionCounted, imagesFor: (ids) => stemImagesByIds(ids) });

@@ -17,7 +17,7 @@ export default function MehlmanRecall() {
     const page = event.currentTarget.contentDocument;
     if (!page) return;
     page.addEventListener('recall-export', e => setReview(e.detail));
-    page.addEventListener('recall-answer', () => noteAnswered(1, 'quick'));
+    page.addEventListener('recall-answer', e => noteAnswered(e.detail));
     page.addEventListener('click', e => {
       const link = e.target.closest('a');
       if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

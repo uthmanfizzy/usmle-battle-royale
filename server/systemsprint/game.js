@@ -1,4 +1,6 @@
 'use strict';
+const { recordKind } = require('../social/answerKinds');
+
 
 /**
  * Psychosis (mode id system_sprint, shown to players as "Psychosis") —
@@ -628,7 +630,10 @@ module.exports = function createSystemSprint({ io, lobbies, shuffle, awardXP, lo
       const a = s.answers.get(p.id);
       const pq = qFor(s, p.id);
       const t = s.totals.get(p.id) || { correct: 0, points: 0, answered: 0, ms: 0, streak: 0, best: 0 };
-      if (a) t.answered += 1;
+      if (a) {
+        t.answered += 1;
+        recordKind(lobby, p.id, pq.question);
+      }
       if (a?.correct) {
         t.correct += 1;
         t.points = (t.points || 0) + questionPoints(pq);

@@ -685,7 +685,7 @@ export default function FAJourney({ onExit }) {
     const done = finishing && ALL_LAYERS.filter(x => x !== 'l3' || cur.j.l3).every(x => cur.layers.includes(x));
     save(jid, { [l]: entry, ...(done ? { done: true } : {}) });
     setRuns(r => ({ ...r, [jid]: { ...(r[jid] || {}), [l]: { result: l === 'l3' ? { right: outcome.right, total: outcome.total } : outcome, firstEver } } }));
-    if (!revisit) study.count(isRight(l, l === 'l3' ? outcome : outcome));
+    if (!revisit) study.count(isRight(l, outcome), l === 'l3' ? [cur.j.l3.case, cur.j.l3.ask] : cur.j[l].stem);
     study.touch();
     sfx.next();
     if (revisit) setRevisit(null); else setLi(i => i + 1);

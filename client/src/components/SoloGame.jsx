@@ -2220,8 +2220,7 @@ export default function SoloGame({ subject, username, difficulty, onBack, onTryA
     // total or the daily pace, and this POST is the only thing that would.
     if (!uwaReview) postQuestionSeen(q, { answered: label !== null, correct });
     // Friends' live counter: a real answer, not a timeout or a review pass.
-    // Medworld Original (the full-length vignettes) counts as a LONG question.
-    if (!uwaReview && label !== null) noteAnswered(1, medworldSkin && (!examTheme || examTheme.id === 'medworld') ? 'long' : null);
+    if (!uwaReview && label !== null) noteAnswered(q.question);
     const tl = timeLeftRef.current;
     setTimeSpent(defaultTimer - tl);   // Layer 1: additive only — no flow/timer/scoring change
     // Study time, answering phase: inherently capped at defaultTimer, so an

@@ -1333,7 +1333,7 @@ function answer(position){
  if(paused||view||modal.open||!isMCQ||revealed||answers[id]!==undefined||!orders[id])return
  const expired=position===-1||(clock&&performance.now()>=clock.end)
  answers[id]=expired?-1:orders[id][position]
- if(!expired)document.dispatchEvent(new Event('recall-answer'))
+ if(!expired)document.dispatchEvent(new CustomEvent('recall-answer',{detail:cards[ids[at]].q}))
  data[id]={...stat(id),day:day(),lastCorrect:answers[id]===0}
  persist()
  showReview()
@@ -1411,7 +1411,7 @@ function jump(n){if(needsRating()||n<0||n>ids.length)return;paused=false;reviewi
 function begin(list){if(!list.length||(!view&&needsRating()))return;ratingOnly=false;revealed=false;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
 function reveal(){
  if(!rapid)return showReview()
- if(!marks[ids[at]])document.dispatchEvent(new Event('recall-answer'))
+ if(!marks[ids[at]])document.dispatchEvent(new CustomEvent('recall-answer',{detail:cards[ids[at]].q}))
  revealed=true
  study()
 }

@@ -342,7 +342,7 @@ export default function TowerMode({ username, onBack }) {
     setSelected(label);
 
     const correct = label !== null && label === q.correct;
-    study.count(correct);
+    study.count(correct, q.question);
     const floor   = activeFloorRef.current;
     const type    = floorType(floor);
     const target  = floorTarget(floor);

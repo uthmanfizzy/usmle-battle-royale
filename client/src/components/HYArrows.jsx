@@ -350,7 +350,7 @@ export default function HYArrows({ onExit }) {
     if (all) sfx.correct(); else sfx.wrong();
     setChecked(true);
     setResults(rs => [...rs, mcq ? { q, right: Number(all), total: 1 } : { q, right, total: q.rows.length }]);
-    study.count(all);
+    study.count(all, [q.stem, q.rows.map(r => r.label)]);
   }
 
   function next() {

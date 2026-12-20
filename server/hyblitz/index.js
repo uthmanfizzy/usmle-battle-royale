@@ -1,4 +1,5 @@
 'use strict';
+const { addKind } = require('../social/answerKinds');
 
 /**
  * HY Blitz — a two-player rapid-fire game. The host (the asker) reads a
@@ -430,18 +431,24 @@ function logActivity(room) {
   const seconds = Math.max(0, Math.round((endedAtMs - (room.startedAt || endedAtMs)) / 1000));
   const subject = `${room.sourceName} · ${DECKS[room.deck].name}`;
   const players = [];
+  function kindsFor(indices) {
+    return indices.reduce((kinds, i) => {
+      const c = card(room, i);
+      return addKind(kinds, [c.q, c.ask]);
+    }, {});
+  }
   for (const [pid, who] of room.everyone) {
     const mine = ratingsOf(room, pid);
     if (!mine.length) continue;
-    players.push({ id: who.userId, questions: mine.length, scorePct: Math.round((scoreOf(room, pid) / mine.length) * 100) });
+    players.push({ id: who.userId, questions: mine.length, kinds: kindsFor(mine.map(e => e.k)), scorePct: Math.round((scoreOf(room, pid) / mine.length) * 100) });
   }
-  players.push({ id: room.hostUserId, questions: room.done, scorePct: null }); // host: time + count, no score
+  players.push({ id: room.hostUserId, questions: room.done, kinds: kindsFor(Array.from({ length: room.done }, (_, i) => i)), scorePct: null }); // host: time + count, no score
   const done = new Set();
   for (const pl of players) {
     if (!pl.id || done.has(pl.id)) continue; // one row if someone plays two seats
     done.add(pl.id);
     Promise.resolve(ctx.logStudySession({
-      userId: pl.id, gameMode: 'hy_blitz', subject, seconds, questions: pl.questions,
+      userId: pl.id, gameMode: 'hy_blitz', subject, seconds, questions: pl.questions, kinds: pl.kinds,
       outcomeType: 'score_pct', scorePct: pl.scorePct, endedAtMs,
     })).catch(e => console.warn('[hy-blitz] activity not logged:', e.message));
   }

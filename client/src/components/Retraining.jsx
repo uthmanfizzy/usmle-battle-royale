@@ -223,7 +223,7 @@ export default function Retraining({onExit}) {
     try {
       if (!getToken() || getIdentity() !== owner) throw Error();
       await saveRating(item,key);
-      study.count(right, {source:item.mode, length:item.length === 'short' ? 'quick' : item.length});
+      study.count(right, [item.q, item.labs], item.mode);
       const next = {...run,index:run.index+1,retired:run.retired+Number(!weak.includes(key))};
       setState(s => ({...s,items:weak.includes(key)
         ? s.items.map(q => q.key === item.key ? {...q, rating:key} : q)

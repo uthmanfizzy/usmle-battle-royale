@@ -1,4 +1,6 @@
 'use strict';
+const { recordKind } = require('../social/answerKinds');
+
 
 /**
  * Scan Master — read the image, name what it shows.
@@ -303,7 +305,10 @@ module.exports = function createScanMaster({ io, lobbies, shuffle, awardXP, lobb
       const pick = s.picks.get(p.id);
       const correct = Boolean(pick && pick.choice === q.correct);
       let pts = { base: 0, speed: 0, streakBonus: 0, total: 0 };
-      if (pick) t.answered += 1;
+      if (pick) {
+        t.answered += 1;
+        recordKind(lobby, p.id, q.prompt || 'What does this image show?');
+      }
       if (correct) {
         pts = pointsFor(pick.msLeft, msTotal, t.streak);
         t.streak += 1;

@@ -1,3 +1,5 @@
+import { wordCount, lengthOf as trackerLength } from '../questionLength.mjs';
+export { wordCount };
 export const weak = ['knowledge_gap', 'careless_miss', 'lucky_guess', 'somewhat_know'];
 export const lengths = [
   ['short', 'Short', '1–40 words'],
@@ -5,8 +7,10 @@ export const lengths = [
   ['long', 'Long', '101+ words'],
 ];
 export const clean = x => typeof x === 'string' ? x.replace(/\*\*|==/g, '').trim() : '';
-export const wordCount = stem => clean(stem).split(/\s+/).filter(Boolean).length;
-export const lengthOf = n => n <= 40 ? 'short' : n <= 100 ? 'medium' : 'long';
+export const lengthOf = n => {
+  const kind = trackerLength(n);
+  return kind === 'quick' ? 'short' : kind;
+};
 
 export function prepare(rows) {
   const seen = new Set(), items = [];
@@ -19,7 +23,7 @@ export function prepare(rows) {
     if (!weak.includes(row.rating)) continue;
     const q = clean(row.q), a = clean(row.a);
     if (!q || !a || !row.mode || row.id == null) { missing++; continue; }
-    const words = wordCount(q);
+    const words = wordCount([q, row.labs]);
     items.push({ ...row, q, a, key, words, length: lengthOf(words) });
   }
   return { items, missing };

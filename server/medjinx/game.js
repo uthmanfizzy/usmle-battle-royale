@@ -1,4 +1,6 @@
 'use strict';
+const { recordKind } = require('../social/answerKinds');
+
 
 /**
  * MedJinx — the live game.
@@ -427,6 +429,8 @@ module.exports = function createMedJinx({ io, lobbies, shuffle, awardXP, lobbyPa
     const best = scored.perAnswer
       .filter(a => a.finders.length)
       .sort((a, b) => b.tier - a.tier || a.finders.length - b.finders.length)[0];
+    const prompt = q.variant === 'clinical' ? q.topic.vignette : [q.topic.title, q.topic.description];
+    for (const p of lobby.players.values()) recordKind(lobby, p.id, prompt);
     s.history.push({
       round: s.idx + 1, title: q.topic.title, variant: q.variant, event: q.event,
       found: scored.perAnswer.filter(a => a.finders.length).length, bank: scored.perAnswer.length,

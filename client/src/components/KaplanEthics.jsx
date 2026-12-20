@@ -376,7 +376,7 @@ function Rapid({ onExit, onAnswer }) {
     setBest(b => Math.max(b, nextStreak));
     setScore(s => s + (ok ? 10 * (1 + Math.floor(nextStreak / 3)) : 0));
     setLog(l => [...l, { card, ok }]);
-    onAnswer(ok);
+    onAnswer(ok, [card.lead, card.t]);
     if (ok) sfx.correct(); else sfx.wrong();
     setFlash({ ok, why: card.why });
     if (ok) setTimeout(() => { setFlash(null); setI(n => n + 1); }, 650);
@@ -536,7 +536,7 @@ export default function KaplanEthics() {
   };
 
   const done = useCallback((r) => {
-    study.count(r.ok); study.touch();
+    study.count(r.ok, [r.c.file, r.c.ask]);
     setProg(p => {
       const won = { ...p.won }; const lost = { ...p.lost };
       if (r.ok) { won[r.c.id] = true; delete lost[r.c.id]; } else lost[r.c.id] = true;
@@ -608,10 +608,10 @@ export default function KaplanEthics() {
             onAgain={() => (session.docket ? openDocket(session.docket) : session.title === 'Retrial' ? openRetrial() : session.title === 'Mixed session' ? openMixed() : start({ ...session, list: shuffle(session.list) }))}
             onBack={() => setView(session.docket ? 'docket' : 'hub')} />
         )}
-        {view === 'rapid' && <Rapid onExit={() => { study.flush(); setView('hub'); }} onAnswer={(ok) => { study.count(ok); study.touch(); }} />}
+        {view === 'rapid' && <Rapid onExit={() => { study.flush(); setView('hub'); }} onAnswer={study.count} />}
         {view === 'book' && <Precedents prog={prog} ratings={ratings} />}
         {view === 'qbank' && <EthicsQbank bank={KAPLAN_QBANK} topics={DOCKETS} ratingMode={MODE} storeKey="mv_kaplan_ethics_qbank" title="Kaplan 100 HY Ethics"
-          onAnswer={(ok) => { study.count(ok); study.touch(); }} onPlaying={setQPlaying} />}
+          onAnswer={study.count} onPlaying={setQPlaying} />}
       </main>
     </div>
   );

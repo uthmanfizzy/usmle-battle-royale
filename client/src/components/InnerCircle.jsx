@@ -1050,7 +1050,7 @@ export default function InnerCircle({ onExit }) {
     // open. The first pick is the one scored.
     if (prefs.mode === 'retry' && i >= 0 && i !== q.correct) {
       sfx.wrong();
-      if (!tries.length) { setResults(rs => [...rs, { q, right: false }]); study.count(false); }
+      if (!tries.length) { setResults(rs => [...rs, { q, right: false }]); study.count(false, q.stem); }
       setTries(t => [...t, i]);
       return;
     }
@@ -1058,7 +1058,7 @@ export default function InnerCircle({ onExit }) {
     setPaused(false);
     const right = i === q.correct;
     if (right) sfx.correct(); else sfx.wrong();
-    if (!tries.length) { setResults(rs => [...rs, { q, right }]); study.count(right); }
+    if (!tries.length) { setResults(rs => [...rs, { q, right }]); study.count(right, q.stem); }
   }, [q, picked, tries, prefs.mode, study]);
 
   const next = useCallback(() => {

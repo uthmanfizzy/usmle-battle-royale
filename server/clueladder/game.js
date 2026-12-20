@@ -1,4 +1,6 @@
 'use strict';
+const { recordKind } = require('../social/answerKinds');
+
 
 /**
  * Clue Ladder — name the disease in as few clues as you can.
@@ -610,6 +612,8 @@ module.exports = function createClueLadder({ io, lobbies, shuffle, awardXP, lobb
       t.points += pointsFor(attempts);
       t.ms += ms;
       t.played += 1;
+      const seen = r.solved || r.out ? r.attempts : r.attempts + 1;
+      recordKind(lobby, p.id, c.clues.slice(0, Math.max(1, seen)));
       s.totals.set(p.id, t);
       if (!s.record.has(p.id)) s.record.set(p.id, []);
       s.record.get(p.id).push({ group: c.group, system: c.system, answer: nameOf(c.answer), solved: r.solved, attempts });

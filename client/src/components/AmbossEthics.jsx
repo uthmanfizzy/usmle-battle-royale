@@ -414,8 +414,8 @@ export default function AmbossEthics() {
     window.scrollTo(0, 0);
   };
   const done = useCallback((ok) => {
-    study.count(ok); study.touch();
     const sc = room.list[idx];
+    study.count(ok, [sc.ctx, sc.says]);
     const next = [...results, { sc, ok }];
     setResults(next);
     if (idx + 1 >= room.list.length) {
@@ -456,7 +456,7 @@ export default function AmbossEthics() {
           ratings={ratings} onReview={(list) => openList(shuffle(list), 'Review: to fix')} />}
         {view === 'swipe' && <Swipe onExit={() => setView('hub')} />}
         {view === 'qbank' && <EthicsQbank bank={AMBOSS_QBANK} topics={CHAPTERS} ratingMode={MODE} storeKey="mv_amboss_ethics_qbank" title="Amboss HY Ethics"
-          onAnswer={(ok) => { study.count(ok); study.touch(); }} onPlaying={setQPlaying} />}
+          onAnswer={study.count} onPlaying={setQPlaying} />}
       </main>
     </div>
   );

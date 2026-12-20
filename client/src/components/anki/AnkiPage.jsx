@@ -555,7 +555,7 @@ function Study({ deck, options, prefs, go, onSettings, onHelp, paused }) {
     const r = RATING_BY_KEY[key];
     const ms = Date.now() - cardStart.current;
     results.current.push({ cardId: item.card.id, rating: key, ms, requeued: item.requeued });
-    study.count(r.had);
+    study.count(r.had, front);
 
     if (signedIn) {
       fetch(`${SERVER_URL}/api/anki/cards/${item.card.id}/rate`, {

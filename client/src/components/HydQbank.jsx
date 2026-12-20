@@ -1706,6 +1706,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // Values the stem gives in words (HY Fun: "C3 is low") are not guessed.
   const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
+  const showLabTable = tools && labRows && (Array.isArray(c.labs) || bank.hyf);
   const [origOpen, setOrigOpen] = useState(false); // MW Original side panel
   const [deepOpen, setDeepOpen] = useState(false); // a deep-dive section is open: clock paused
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
@@ -1814,7 +1815,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     if (press.current.fired) { press.current.fired = false; return; }   // that was a long-press
     setPick(id);
     setMarking(false);
-    onAnswer(c.id, id === correct, conf);
+    const values = showLabTable ? labRows.map(r => [r.name, r.value, r.unit]) : [];
+    onAnswer(c.id, id === correct, conf, [q?.s || c.hint, values, c.ask || bank.ask]);
   }
 
   // Moving on: Submit, Enter, or a rating. Never by itself.
@@ -1969,7 +1971,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
           {origFlag?.admin && origFlag.error && <p className="mwf-admin-err">{origFlag.error}</p>}
           <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
           {/* MW Concise: the case's own lab values, as a table. */}
-          {tools && labRows && (Array.isArray(c.labs) || bank.hyf) && (
+          {showLabTable && (
             <UwcLabTable rows={labRows} live={done} hints={hints}
               showFlags={!!tools.labFlags} showRanges={!!tools.labRanges}
               onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); S.tap(); }}
@@ -2321,8 +2323,8 @@ export default function HydQbank({ bank, onExit, exitLabel = 'HY Fun', clinic, o
     toTop();
   }
 
-  function answer(id, right, conf = null) {
-    study.count(right);
+  function answer(id, right, conf, prompt) {
+    study.count(right, prompt);
     markSeen(bank, id);
     onResult?.(id, right);
     setLog(l => [...l, { id, right, conf }]);

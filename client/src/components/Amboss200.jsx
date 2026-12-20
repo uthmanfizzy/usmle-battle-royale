@@ -643,7 +643,7 @@ export default function Amboss200({ concise = false }) {
     const right = i === LETTERS.indexOf(q.correct);
     setChoice(i);
     setResults(rs => { const n = rs.slice(); n[idx] = { q, right }; return n; });
-    study.count(right);
+    study.count(right, q.question);
     if (i >= 0) postQuestionSeen(q, { answered: true, correct: right });
     if (right) {
       const nc = combo + 1;

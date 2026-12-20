@@ -183,7 +183,7 @@ export default function RapidGame({ onExit, config }) {
       save(STATS, n);
       return n;
     });
-    study.count(right);
+    study.count(right, cur.q);
   }, [cur, picked, study]);
 
   /** Rate an answer (now or on the review list). A "Didn't have it" rating marks the item weak. */
