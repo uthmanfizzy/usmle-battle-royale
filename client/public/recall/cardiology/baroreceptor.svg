@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="42" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Carotid sinus baroreceptor reflex</text>
+<rect x="60" y="120" width="240" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="180" y="165" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">Carotid sinus</text>
+<text x="180" y="195" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">stretch receptor</text>
+<rect x="340" y="120" width="240" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="460" y="165" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">CN IX afferent</text>
+<text x="460" y="195" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">glossopharyngeal</text>
+<rect x="620" y="120" width="240" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="740" y="165" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">Nucleus solitarius</text>
+<text x="740" y="195" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">medulla</text>
+<rect x="900" y="120" width="240" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="1020" y="165" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold">CN X efferent</text>
+<text x="1020" y="195" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">vagal output</text>
+<line x1="302" y1="170" x2="338" y2="170" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="582" y1="170" x2="618" y2="170" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<line x1="862" y1="170" x2="898" y2="170" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<text x="1020" y="250" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal">to atrial M2 receptors</text>
+<rect x="60" y="290" width="520" height="300" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<rect x="620" y="290" width="520" height="300" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="320" y="330" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">Blood pressure rises</text>
+<text x="90" y="375" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• More stretch of carotid sinus</text>
+<text x="90" y="415" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• More CN IX firing</text>
+<text x="90" y="455" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• More vagal (CN X) output</text>
+<text x="90" y="495" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Less sympathetic outflow</text>
+<text x="90" y="535" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Heart rate falls</text>
+<text x="880" y="330" font-size="24" fill="#059669" text-anchor="middle" font-weight="bold">Blood pressure falls (haemorrhage)</text>
+<text x="650" y="375" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Less stretch of carotid sinus</text>
+<text x="650" y="415" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Less CN IX firing</text>
+<text x="650" y="455" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Less vagal output to M2</text>
+<text x="650" y="495" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• More sympathetic outflow</text>
+<text x="650" y="535" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">• Heart rate rises</text>
+<text x="600" y="625" font-size="20" fill="#7c3aed" text-anchor="middle" font-weight="normal">Carotid massage mimics high pressure: increased cardiac parasympathetic activity.</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Trinucleotide repeat disorders</text>
+<rect x="40" y="90" width="1120" height="60" fill="#1f2937" stroke="#1f2937" stroke-width="0" rx="0"/>
+<text x="55" y="128" font-size="21" fill="#ffffff" text-anchor="start" font-weight="bold">Disorder</text>
+<text x="285" y="128" font-size="21" fill="#ffffff" text-anchor="start" font-weight="bold">Repeat</text>
+<text x="405" y="128" font-size="21" fill="#ffffff" text-anchor="start" font-weight="bold">Location</text>
+<text x="585" y="128" font-size="21" fill="#ffffff" text-anchor="start" font-weight="bold">Inheritance</text>
+<text x="805" y="128" font-size="21" fill="#ffffff" text-anchor="start" font-weight="bold">Key point</text>
+<rect x="40" y="150" width="1120" height="95" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0"/>
+<text x="55" y="206" font-size="20" fill="#2563eb" text-anchor="start" font-weight="bold">Fragile X</text>
+<text x="285" y="206" font-size="26" fill="#2563eb" text-anchor="start" font-weight="bold">CGG</text>
+<text x="405" y="206" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">X (FMR1)</text>
+<text x="585" y="206" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">X-linked dominant</text>
+<text x="805" y="206" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">&gt;200 repeats; hypermethylation</text>
+<rect x="40" y="245" width="1120" height="95" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0"/>
+<text x="55" y="301" font-size="20" fill="#dc2626" text-anchor="start" font-weight="bold">Huntington</text>
+<text x="285" y="301" font-size="26" fill="#dc2626" text-anchor="start" font-weight="bold">CAG</text>
+<text x="405" y="301" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Chromosome 4</text>
+<text x="585" y="301" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Autosomal dominant</text>
+<text x="805" y="301" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">40+ repeats; caudate atrophy</text>
+<rect x="40" y="340" width="1120" height="95" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0"/>
+<text x="55" y="396" font-size="20" fill="#d97706" text-anchor="start" font-weight="bold">Myotonic dystrophy</text>
+<text x="285" y="396" font-size="26" fill="#d97706" text-anchor="start" font-weight="bold">CTG</text>
+<text x="405" y="396" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Chromosome 19</text>
+<text x="585" y="396" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Autosomal dominant</text>
+<text x="805" y="396" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Myotonia, cataracts, balding</text>
+<rect x="40" y="435" width="1120" height="95" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0"/>
+<text x="55" y="491" font-size="20" fill="#059669" text-anchor="start" font-weight="bold">Friedreich ataxia</text>
+<text x="285" y="491" font-size="26" fill="#059669" text-anchor="start" font-weight="bold">GAA</text>
+<text x="405" y="491" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Chromosome 9</text>
+<text x="585" y="491" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Autosomal recessive</text>
+<text x="805" y="491" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Ataxia + HCM; frataxin</text>
+<text x="600" y="600" font-size="20" fill="#7c3aed" text-anchor="middle" font-weight="bold">All show anticipation: repeats expand, so onset is earlier and more severe in each generation</text>
+
+</svg>

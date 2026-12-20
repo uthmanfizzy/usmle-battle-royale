@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Hypothalamic-pituitary-adrenal axis and Cushing patterns</text>
+<rect x="60" y="80" width="300" height="70" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="210.0" y="109.0" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">Hypothalamus</text>
+<text x="210.0" y="135.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">CRH</text>
+<rect x="60" y="200" width="300" height="70" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="210.0" y="229.0" font-size="20" fill="#7c3aed" font-weight="bold" text-anchor="middle">Anterior pituitary</text>
+<text x="210.0" y="255.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">POMC → ACTH + α-MSH</text>
+<rect x="60" y="320" width="300" height="70" rx="12" fill="#f8fafc" stroke="#d97706" stroke-width="2.5"/>
+<text x="210.0" y="349.0" font-size="20" fill="#d97706" font-weight="bold" text-anchor="middle">Adrenal cortex</text>
+<text x="210.0" y="375.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">zona fasciculata</text>
+<rect x="60" y="440" width="300" height="70" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="210.0" y="469.0" font-size="20" fill="#059669" font-weight="bold" text-anchor="middle">Cortisol</text>
+<text x="210.0" y="495.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">targets</text>
+<line x1="210" y1="150" x2="210" y2="198" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="210" y1="270" x2="210" y2="318" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ap)"/>
+<line x1="210" y1="390" x2="210" y2="438" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+<path d="M360,475 C470,475 470,115 362,115" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<path d="M360,465 C430,465 430,235 362,235" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<text x="400" y="560" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="middle">Negative feedback (−)</text>
+<rect x="500" y="90" width="650" height="46" fill="#2563eb"/>
+<text x="665.0" y="119.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Cause of Cushingoid look</text>
+<text x="910.0" y="119.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">ACTH</text>
+<text x="1070.0" y="119.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Cortisol</text>
+<rect x="500" y="136" width="650" height="46" fill="#f1f5f9"/>
+<text x="665.0" y="165.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Exogenous prednisone</text>
+<text x="910.0" y="165.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1070.0" y="165.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="500" y="182" width="650" height="46" fill="#ffffff"/>
+<text x="665.0" y="211.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Adrenal tumour/hyperplasia</text>
+<text x="910.0" y="211.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1070.0" y="211.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="500" y="228" width="650" height="46" fill="#f1f5f9"/>
+<text x="665.0" y="257.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Cushing disease (pituitary)</text>
+<text x="910.0" y="257.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1070.0" y="257.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="500" y="274" width="650" height="46" fill="#ffffff"/>
+<text x="665.0" y="303.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Small cell lung (ectopic)</text>
+<text x="910.0" y="303.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1070.0" y="303.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="500" y="320" width="650" height="46" fill="#f1f5f9"/>
+<text x="665.0" y="349.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Addison disease</text>
+<text x="910.0" y="349.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1070.0" y="349.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="500" y="90" width="650" height="276" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="825" y="410" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Prednisone is not measured as cortisol,</text>
+<text x="825" y="438" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">so endogenous cortisol looks low.</text>
+<text x="825" y="480" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="middle">High ACTH → high α-MSH → hyperpigmentation</text>
+</svg>

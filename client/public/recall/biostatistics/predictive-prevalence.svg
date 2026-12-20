@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold" >Same test, different prevalence: sensitivity 90%, specificity 80%</text>
+<text x="270" y="110" font-size="22" fill="#d97706" text-anchor="middle" font-weight="bold" >Prevalence 20% (n = 1,000)</text>
+<text x="235.0" y="140" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="bold" >Disease +</text>
+<text x="385.0" y="140" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="bold" >Disease −</text>
+<text x="148" y="196.0" font-size="18" fill="#1f2937" text-anchor="end" font-weight="bold" >Test +</text>
+<text x="148" y="276.0" font-size="18" fill="#1f2937" text-anchor="end" font-weight="bold" >Test −</text>
+<rect x="160" y="150" width="150" height="80" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="235.0" y="198" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >TP 180</text>
+<rect x="310" y="150" width="150" height="80" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="385.0" y="198" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >FP 160</text>
+<rect x="160" y="230" width="150" height="80" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="235.0" y="278" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >FN 20</text>
+<rect x="310" y="230" width="150" height="80" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="385.0" y="278" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >TN 640</text>
+<text x="270" y="360" font-size="21" fill="#2563eb" text-anchor="middle" font-weight="bold" >PPV = 180/(180+160) = 53%</text>
+<text x="270" y="395" font-size="21" fill="#7c3aed" text-anchor="middle" font-weight="bold" >NPV = 640/(640+20) = 97%</text>
+<text x="870" y="110" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" >Prevalence 50% (n = 1,000)</text>
+<text x="835.0" y="140" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="bold" >Disease +</text>
+<text x="985.0" y="140" font-size="18" fill="#1f2937" text-anchor="middle" font-weight="bold" >Disease −</text>
+<text x="748" y="196.0" font-size="18" fill="#1f2937" text-anchor="end" font-weight="bold" >Test +</text>
+<text x="748" y="276.0" font-size="18" fill="#1f2937" text-anchor="end" font-weight="bold" >Test −</text>
+<rect x="760" y="150" width="150" height="80" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="835.0" y="198" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >TP 450</text>
+<rect x="910" y="150" width="150" height="80" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="985.0" y="198" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >FP 100</text>
+<rect x="760" y="230" width="150" height="80" fill="#fee2e2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="835.0" y="278" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >FN 50</text>
+<rect x="910" y="230" width="150" height="80" fill="#dcfce7" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="985.0" y="278" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >TN 400</text>
+<text x="870" y="360" font-size="21" fill="#2563eb" text-anchor="middle" font-weight="bold" >PPV = 450/(450+100) = 82%</text>
+<text x="870" y="395" font-size="21" fill="#7c3aed" text-anchor="middle" font-weight="bold" >NPV = 400/(400+50) = 89%</text>
+<line x1="600" y1="90" x2="600" y2="440" stroke="#e5e7eb" stroke-width="2"/>
+<rect x="100" y="480" width="1000" height="130" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5" rx="10"/>
+<text x="600" y="515" font-size="22" fill="#1f2937" text-anchor="middle" font-weight="bold" >Higher prevalence: PPV rises, NPV falls.</text>
+<text x="600" y="550" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >Sensitivity and specificity stay the same because they are properties of the test.</text>
+<text x="600" y="585" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal" >A high-risk patient therefore has a higher PPV for the same positive result.</text>
+</svg>

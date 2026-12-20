@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">Arterial blood gas patterns in respiratory failure</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<rect x="40" y="80" width="430" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="255.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Scenario</text>
+<rect x="470" y="80" width="130" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="535.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">PO2</text>
+<rect x="600" y="80" width="130" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="665.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">PCO2</text>
+<rect x="730" y="80" width="130" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="795.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">HCO3-</text>
+<rect x="860" y="80" width="120" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="920.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">pH</text>
+<rect x="980" y="80" width="180" height="56" rx="0" fill="#1f2937" stroke="#1f2937" stroke-width="2"/>
+<text x="1070.0" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Type</text>
+<rect x="40" y="136" width="430" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="182" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">Acute asthma (early)</text>
+<rect x="470" y="136" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="136" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="730" y="136" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="860" y="136" width="120" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="980" y="136" width="180" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">I</text>
+<rect x="40" y="212" width="430" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="258" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">Asthma tiring (30-45 min)</text>
+<rect x="470" y="212" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="212" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="730" y="212" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="860" y="212" width="120" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="980" y="212" width="180" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="258" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">intubate</text>
+<rect x="40" y="288" width="430" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="334" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">Pulmonary embolism</text>
+<rect x="470" y="288" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="288" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="730" y="288" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="860" y="288" width="120" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="980" y="288" width="180" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="334" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">I</text>
+<rect x="40" y="364" width="430" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="410" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">Opioid overdose</text>
+<rect x="470" y="364" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="364" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="730" y="364" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="860" y="364" width="120" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="980" y="364" width="180" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="410" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">II</text>
+<rect x="40" y="440" width="430" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="486" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">COPD baseline</text>
+<rect x="470" y="440" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="486" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="440" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="486" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="730" y="440" width="130" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="486" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="860" y="440" width="120" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="486" text-anchor="middle" font-size="20" font-weight="700" fill="#059669">normal</text>
+<rect x="980" y="440" width="180" height="76" rx="0" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="486" text-anchor="middle" font-size="20" font-weight="700" fill="#7c3aed">chronic</text>
+<rect x="40" y="516" width="430" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="56" y="562" text-anchor="start" font-size="21" font-weight="400" fill="#1f2937">COPD exacerbation</text>
+<rect x="470" y="516" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="535.0" y="562" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="600" y="516" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="665.0" y="562" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="730" y="516" width="130" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="795.0" y="562" text-anchor="middle" font-size="20" font-weight="700" fill="#dc2626">high</text>
+<rect x="860" y="516" width="120" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="920.0" y="562" text-anchor="middle" font-size="20" font-weight="700" fill="#2563eb">low</text>
+<rect x="980" y="516" width="180" height="76" rx="0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="1070.0" y="549" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">acute on</text>
+<text x="1070.0" y="574" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">chronic</text>
+
+</svg>

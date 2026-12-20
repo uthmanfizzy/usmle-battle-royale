@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Imprinting on chromosome 15q11-13</text>
+<rect x="30" y="80" width="560" height="550" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="8"/>
+<text x="310" y="120" font-size="25" fill="#2563eb" text-anchor="middle" font-weight="bold">Prader-Willi syndrome</text>
+<text x="310" y="152" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Maternal copy imprinted (silenced)</text>
+<rect x="134" y="180" width="32" height="260" rx="16" fill="#dc2626" opacity="0.85"/>
+<rect x="130" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="150" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="150" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Mother</text>
+<rect x="234" y="180" width="32" height="260" rx="16" fill="#2563eb" opacity="0.85"/>
+<rect x="230" y="280" width="40" height="50" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="250" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Father</text>
+<text x="200" y="505" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Paternal deletion</text>
+<rect x="364" y="180" width="32" height="260" rx="16" fill="#dc2626" opacity="0.85"/>
+<rect x="360" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="380" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="380" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Mother</text>
+<rect x="464" y="180" width="32" height="260" rx="16" fill="#dc2626" opacity="0.85"/>
+<rect x="460" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="480" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="480" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Mother</text>
+<text x="430" y="505" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Maternal UPD</text>
+<text x="310" y="560" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Hyperphagia, obesity, hypotonia</text>
+<text x="310" y="592" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="bold">Mnemonic: Willi lacks dad</text>
+<rect x="610" y="80" width="560" height="550" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="8"/>
+<text x="890" y="120" font-size="25" fill="#dc2626" text-anchor="middle" font-weight="bold">Angelman syndrome (UBE3A)</text>
+<text x="890" y="152" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Paternal copy imprinted (silenced)</text>
+<rect x="714" y="180" width="32" height="260" rx="16" fill="#dc2626" opacity="0.85"/>
+<rect x="710" y="280" width="40" height="50" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="730" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Mother</text>
+<rect x="814" y="180" width="32" height="260" rx="16" fill="#2563eb" opacity="0.85"/>
+<rect x="810" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="830" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="830" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Father</text>
+<text x="780" y="505" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Maternal deletion</text>
+<rect x="944" y="180" width="32" height="260" rx="16" fill="#2563eb" opacity="0.85"/>
+<rect x="940" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="960" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="960" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Father</text>
+<rect x="1044" y="180" width="32" height="260" rx="16" fill="#2563eb" opacity="0.85"/>
+<rect x="1040" y="280" width="40" height="50" fill="#9ca3af"/>
+<text x="1060" y="312" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="bold">off</text>
+<text x="1060" y="475" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Father</text>
+<text x="1010" y="505" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="bold">Paternal UPD</text>
+<text x="890" y="560" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Happy demeanour, seizures, ataxia</text>
+<text x="890" y="592" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="bold">Mnemonic: Mom is not an angel</text>
+
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Classic pedigree patterns</text>
+<text x="300" y="100" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">Autosomal dominant</text>
+<line x1="248" y1="155" x2="352" y2="155" stroke="#1f2937" stroke-width="2"/>
+<rect x="212.0" y="137.0" width="36" height="36" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="370" cy="155" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="300.0" y1="155" x2="300.0" y2="210" stroke="#1f2937" stroke-width="2"/>
+<line x1="150" y1="210" x2="450" y2="210" stroke="#1f2937" stroke-width="2"/>
+<line x1="150" y1="210" x2="150" y2="247" stroke="#1f2937" stroke-width="2"/>
+<circle cx="150" cy="265" r="18.0" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="250" y1="210" x2="250" y2="247" stroke="#1f2937" stroke-width="2"/>
+<rect x="232.0" y="247.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="350" y1="210" x2="350" y2="247" stroke="#1f2937" stroke-width="2"/>
+<rect x="332.0" y="247.0" width="36" height="36" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="450" y1="210" x2="450" y2="247" stroke="#1f2937" stroke-width="2"/>
+<circle cx="450" cy="265" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<text x="300" y="330" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">Every generation; male-to-male transmission</text>
+<text x="890" y="100" font-size="24" fill="#059669" text-anchor="middle" font-weight="bold">Autosomal recessive</text>
+<line x1="838" y1="155" x2="942" y2="155" stroke="#1f2937" stroke-width="2"/>
+<rect x="802.0" y="137.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="820" cy="155" r="6" fill="#1f2937"/>
+<circle cx="960" cy="155" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="960" cy="155" r="6" fill="#1f2937"/>
+<line x1="890.0" y1="155" x2="890.0" y2="210" stroke="#1f2937" stroke-width="2"/>
+<line x1="740" y1="210" x2="1040" y2="210" stroke="#1f2937" stroke-width="2"/>
+<line x1="740" y1="210" x2="740" y2="247" stroke="#1f2937" stroke-width="2"/>
+<rect x="722.0" y="247.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="840" y1="210" x2="840" y2="247" stroke="#1f2937" stroke-width="2"/>
+<circle cx="840" cy="265" r="18.0" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="940" y1="210" x2="940" y2="247" stroke="#1f2937" stroke-width="2"/>
+<rect x="922.0" y="247.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="940" cy="265" r="6" fill="#1f2937"/>
+<line x1="1040" y1="210" x2="1040" y2="247" stroke="#1f2937" stroke-width="2"/>
+<circle cx="1040" cy="265" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="1040" cy="265" r="6" fill="#1f2937"/>
+<text x="890" y="330" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">Carrier parents; 1/4 of children affected</text>
+<text x="300" y="395" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">X-linked recessive</text>
+<line x1="248" y1="450" x2="352" y2="450" stroke="#1f2937" stroke-width="2"/>
+<rect x="212.0" y="432.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="370" cy="450" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="370" cy="450" r="6" fill="#1f2937"/>
+<line x1="300.0" y1="450" x2="300.0" y2="505" stroke="#1f2937" stroke-width="2"/>
+<line x1="150" y1="505" x2="450" y2="505" stroke="#1f2937" stroke-width="2"/>
+<line x1="150" y1="505" x2="150" y2="542" stroke="#1f2937" stroke-width="2"/>
+<rect x="132.0" y="542.0" width="36" height="36" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="250" y1="505" x2="250" y2="542" stroke="#1f2937" stroke-width="2"/>
+<circle cx="250" cy="560" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="250" cy="560" r="6" fill="#1f2937"/>
+<line x1="350" y1="505" x2="350" y2="542" stroke="#1f2937" stroke-width="2"/>
+<rect x="332.0" y="542.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="450" y1="505" x2="450" y2="542" stroke="#1f2937" stroke-width="2"/>
+<circle cx="450" cy="560" r="18.0" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<text x="300" y="625" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">Mostly males; no father-to-son spread</text>
+<text x="890" y="395" font-size="24" fill="#7c3aed" text-anchor="middle" font-weight="bold">Mitochondrial</text>
+<line x1="838" y1="450" x2="942" y2="450" stroke="#1f2937" stroke-width="2"/>
+<rect x="802.0" y="432.0" width="36" height="36" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<circle cx="960" cy="450" r="18.0" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="890.0" y1="450" x2="890.0" y2="505" stroke="#1f2937" stroke-width="2"/>
+<line x1="740" y1="505" x2="1040" y2="505" stroke="#1f2937" stroke-width="2"/>
+<line x1="740" y1="505" x2="740" y2="542" stroke="#1f2937" stroke-width="2"/>
+<rect x="722.0" y="542.0" width="36" height="36" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="840" y1="505" x2="840" y2="542" stroke="#1f2937" stroke-width="2"/>
+<circle cx="840" cy="560" r="18.0" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="940" y1="505" x2="940" y2="542" stroke="#1f2937" stroke-width="2"/>
+<rect x="922.0" y="542.0" width="36" height="36" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="1040" y1="505" x2="1040" y2="542" stroke="#1f2937" stroke-width="2"/>
+<circle cx="1040" cy="560" r="18.0" fill="#1f2937" stroke="#1f2937" stroke-width="2.5"/>
+<text x="890" y="625" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">Mother to all children; fathers never transmit</text>
+<line x1="600" y1="80" x2="600" y2="630" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 6"/>
+<line x1="30" y1="358" x2="1170" y2="358" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 6"/>
+
+</svg>

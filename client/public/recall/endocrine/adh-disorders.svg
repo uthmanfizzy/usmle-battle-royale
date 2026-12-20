@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Posterior pituitary: water balance disorders</text>
+<rect x="40" y="80" width="330" height="110" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="205.0" y="116.65" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="middle">Supraoptic nucleus → ADH</text>
+<text x="205.0" y="141.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Paraventricular → oxytocin</text>
+<text x="205.0" y="166.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">carried by neurophysins</text>
+<rect x="40" y="230" width="330" height="110" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="205.0" y="266.65" font-size="19" fill="#2563eb" font-weight="bold" text-anchor="middle">ADH (V2 receptor)</text>
+<text x="205.0" y="291.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">medullary collecting duct</text>
+<text x="205.0" y="316.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">→ aquaporin insertion</text>
+<line x1="205" y1="190" x2="205" y2="228" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ap)"/>
+<rect x="410" y="80" width="750" height="48" fill="#2563eb"/>
+<text x="560.0" y="111.0" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle">Condition</text>
+<text x="780.0" y="111.0" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle">ADH</text>
+<text x="930.0" y="111.0" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle">Urine osm</text>
+<text x="1085.0" y="111.0" font-size="20" fill="#ffffff" font-weight="bold" text-anchor="middle">Serum Na</text>
+<rect x="410" y="128" width="750" height="48" fill="#f1f5f9"/>
+<text x="560.0" y="159.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">SIADH</text>
+<text x="780.0" y="159.0" font-size="20" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="930.0" y="159.0" font-size="20" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1085.0" y="159.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="410" y="176" width="750" height="48" fill="#ffffff"/>
+<text x="560.0" y="207.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Central DI</text>
+<text x="780.0" y="207.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="930.0" y="207.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1085.0" y="207.0" font-size="20" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="410" y="224" width="750" height="48" fill="#f1f5f9"/>
+<text x="560.0" y="255.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Nephrogenic DI</text>
+<text x="780.0" y="255.0" font-size="20" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="930.0" y="255.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1085.0" y="255.0" font-size="20" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="410" y="272" width="750" height="48" fill="#ffffff"/>
+<text x="560.0" y="303.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Psychogenic polydipsia</text>
+<text x="780.0" y="303.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="930.0" y="303.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1085.0" y="303.0" font-size="20" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="410" y="80" width="750" height="240" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="780" y="360" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Next step to separate them: fluid restriction</text>
+<text x="40" y="400" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">SIADH causes: small cell lung ca, head trauma.  Tx: chemo, then -vaptans or demeclocycline.</text>
+<text x="40" y="435" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Central DI: idiopathic, tumour, head trauma.  Nephrogenic DI: lithium, demeclocycline.</text>
+<rect x="40" y="470" width="1140" height="44" fill="#059669"/>
+<text x="220.0" y="498.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Tubular fluid vs serum</text>
+<text x="530.0" y="498.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">PCT</text>
+<text x="790.0" y="498.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Medullary CD</text>
+<text x="1050.0" y="498.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">JGA</text>
+<rect x="40" y="514" width="1140" height="44" fill="#f1f5f9"/>
+<text x="220.0" y="542.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Diabetes insipidus</text>
+<text x="530.0" y="542.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Isotonic</text>
+<text x="790.0" y="542.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Hypotonic</text>
+<text x="1050.0" y="542.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Hypotonic</text>
+<rect x="40" y="558" width="1140" height="44" fill="#ffffff"/>
+<text x="220.0" y="586.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">SIADH</text>
+<text x="530.0" y="586.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Isotonic</text>
+<text x="790.0" y="586.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Hypertonic</text>
+<text x="1050.0" y="586.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Hypotonic</text>
+<rect x="40" y="470" width="1140" height="132" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+</svg>

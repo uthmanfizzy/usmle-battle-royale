@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Autosomal recessive: carrier x carrier</text>
+<text x="305.0" y="100" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="bold">Father (Aa)</text>
+<text transform="rotate(-90 150 280)" x="150" y="280" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold">Mother (Aa)</text>
+<text x="305.0" y="135" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">A</text>
+<text x="435.0" y="135" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">a</text>
+<text x="215" y="223.0" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">A</text>
+<text x="215" y="353.0" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">a</text>
+<rect x="240" y="150" width="130" height="130" fill="#ecfdf5" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="305.0" y="215.0" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">AA</text>
+<text x="305.0" y="247.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Normal</text>
+<rect x="370" y="150" width="130" height="130" fill="#eff6ff" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="435.0" y="215.0" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Aa</text>
+<text x="435.0" y="247.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Carrier</text>
+<rect x="240" y="280" width="130" height="130" fill="#eff6ff" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="305.0" y="345.0" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Aa</text>
+<text x="305.0" y="377.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Carrier</text>
+<rect x="370" y="280" width="130" height="130" fill="#fef2f2" stroke="#1f2937" stroke-width="2" rx="0"/>
+<text x="435.0" y="345.0" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">aa</text>
+<text x="435.0" y="377.0" font-size="20" fill="#1f2937" text-anchor="middle" font-weight="normal">Affected</text>
+<line x1="382" y1="292" x2="488" y2="398" stroke="#dc2626" stroke-width="4" opacity="0.45"/>
+<line x1="488" y1="292" x2="382" y2="398" stroke="#dc2626" stroke-width="4" opacity="0.45"/>
+<text x="370" y="450" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="normal">Unaffected sibling: aa is excluded</text>
+<rect x="600" y="120" width="540" height="440" fill="#f9fafb" stroke="#1f2937" stroke-width="2" rx="8"/>
+<text x="625" y="180" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Any child affected (aa)</text>
+<text x="625" y="212" font-size="26" fill="#dc2626" text-anchor="start" font-weight="bold">1/4</text>
+<text x="625" y="258" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Any child a carrier (Aa)</text>
+<text x="625" y="290" font-size="26" fill="#2563eb" text-anchor="start" font-weight="bold">1/2</text>
+<text x="625" y="336" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Unaffected sibling is a carrier</text>
+<text x="625" y="368" font-size="26" fill="#7c3aed" text-anchor="start" font-weight="bold">2/3</text>
+<text x="625" y="414" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Any child completely normal (AA)</text>
+<text x="625" y="446" font-size="26" fill="#059669" text-anchor="start" font-weight="bold">1/4</text>
+<text x="625" y="492" font-size="21" fill="#1f2937" text-anchor="start" font-weight="normal">Affected son or daughter</text>
+<text x="625" y="524" font-size="26" fill="#d97706" text-anchor="start" font-weight="bold">1/4 x 1/2 = 1/8</text>
+
+</svg>

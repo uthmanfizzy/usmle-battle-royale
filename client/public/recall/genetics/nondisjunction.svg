@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Nondisjunction: meiosis I versus meiosis II</text>
+<text x="305" y="100" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">Error in meiosis I</text>
+<circle cx="305" cy="170" r="52" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="272.0" y="147.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="290.0" y="147.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="308.0" y="147.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<rect x="326.0" y="147.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<line x1="305" y1="222" x2="175" y2="270" stroke="#1f2937" stroke-width="2"/>
+<circle cx="175" cy="310" r="42" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="142.0" y="287.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="160.0" y="287.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="178.0" y="287.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<rect x="196.0" y="287.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<line x1="305" y1="222" x2="435" y2="270" stroke="#1f2937" stroke-width="2"/>
+<circle cx="435" cy="310" r="42" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<line x1="175" y1="352" x2="100" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="100" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="85.0" y="437.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="103.0" y="437.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<text x="100" y="525" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold">n+1</text>
+<line x1="175" y1="352" x2="235" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="235" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="220.0" y="437.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="238.0" y="437.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<text x="235" y="525" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold">n+1</text>
+<line x1="435" y1="352" x2="370" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="370" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<text x="370" y="525" font-size="22" fill="#d97706" text-anchor="middle" font-weight="bold">n-1</text>
+<line x1="435" y1="352" x2="505" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="505" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<text x="505" y="525" font-size="22" fill="#d97706" text-anchor="middle" font-weight="bold">n-1</text>
+<text x="305" y="580" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">All gametes abnormal;</text>
+<text x="305" y="608" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">disomic gametes carry both homologues</text>
+<text x="895" y="100" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">Error in meiosis II</text>
+<circle cx="895" cy="170" r="52" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="862.0" y="147.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="880.0" y="147.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="898.0" y="147.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<rect x="916.0" y="147.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<line x1="895" y1="222" x2="765" y2="270" stroke="#1f2937" stroke-width="2"/>
+<circle cx="765" cy="310" r="42" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="750.0" y="287.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="768.0" y="287.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<line x1="895" y1="222" x2="1025" y2="270" stroke="#1f2937" stroke-width="2"/>
+<circle cx="1025" cy="310" r="42" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="1010.0" y="287.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<rect x="1028.0" y="287.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<line x1="765" y1="352" x2="690" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="690" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="675.0" y="437.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<rect x="693.0" y="437.0" width="12" height="46" rx="6" fill="#2563eb"/>
+<text x="690" y="525" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold">n+1</text>
+<line x1="765" y1="352" x2="825" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="825" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<text x="825" y="525" font-size="22" fill="#d97706" text-anchor="middle" font-weight="bold">n-1</text>
+<line x1="1025" y1="352" x2="960" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="960" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="954.0" y="437.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<text x="960" y="525" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold">n</text>
+<line x1="1025" y1="352" x2="1095" y2="425" stroke="#1f2937" stroke-width="2"/>
+<circle cx="1095" cy="460" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+<rect x="1089.0" y="437.0" width="12" height="46" rx="6" fill="#dc2626"/>
+<text x="1095" y="525" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold">n</text>
+<text x="895" y="580" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">Half abnormal;</text>
+<text x="895" y="608" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="normal">disomic gamete carries sister chromatids</text>
+<line x1="600" y1="80" x2="600" y2="630" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 6"/>
+
+</svg>

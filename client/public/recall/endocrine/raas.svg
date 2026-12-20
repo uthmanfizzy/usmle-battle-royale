@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Renin-angiotensin-aldosterone system and drug effects</text>
+<rect x="40" y="80" width="250" height="80" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="165.0" y="114.0" font-size="20" fill="#059669" font-weight="bold" text-anchor="middle">Liver</text>
+<text x="165.0" y="140.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">angiotensinogen</text>
+<rect x="40" y="210" width="250" height="80" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="165.0" y="244.0" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">JG cells (kidney)</text>
+<text x="165.0" y="270.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">renin ↑ when volume ↓</text>
+<rect x="380" y="145" width="220" height="80" rx="12" fill="#f8fafc" stroke="#1f2937" stroke-width="2.5"/>
+<text x="490.0" y="179.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Angiotensin I</text>
+<text x="490.0" y="205.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">(plasma)</text>
+<rect x="690" y="145" width="220" height="80" rx="12" fill="#f8fafc" stroke="#dc2626" stroke-width="2.5"/>
+<text x="800.0" y="179.0" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="middle">Angiotensin II</text>
+<text x="800.0" y="205.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">ACE in lungs</text>
+<line x1="290" y1="120" x2="378" y2="170" stroke="#1f2937" stroke-width="2.5" marker-end="url(#ak)"/>
+<line x1="290" y1="250" x2="378" y2="200" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="600" y1="185" x2="688" y2="185" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="950" y="70" width="230" height="110" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="1065.0" y="106.65" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="middle">Zona glomerulosa</text>
+<text x="1065.0" y="131.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">aldosterone synthase</text>
+<text x="1065.0" y="156.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">→ aldosterone</text>
+<rect x="950" y="200" width="230" height="110" rx="12" fill="#f8fafc" stroke="#d97706" stroke-width="2.5"/>
+<text x="1065.0" y="236.65" font-size="19" fill="#d97706" font-weight="bold" text-anchor="middle">Arterioles</text>
+<text x="1065.0" y="261.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">systemic: afterload ↑</text>
+<text x="1065.0" y="286.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">efferent: FF ↑, GFR kept</text>
+<rect x="690" y="280" width="220" height="80" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="800.0" y="314.15" font-size="19" fill="#059669" font-weight="bold" text-anchor="middle">PCT</text>
+<text x="800.0" y="339.15" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Na reabsorption ↑</text>
+<line x1="910" y1="165" x2="948" y2="130" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ap)"/>
+<line x1="910" y1="195" x2="948" y2="245" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="800" y1="225" x2="800" y2="278" stroke="#059669" stroke-width="2.5" marker-end="url(#ag)"/>
+<rect x="60" y="400" width="1060" height="44" fill="#2563eb"/>
+<text x="210.0" y="428.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Drug</text>
+<text x="455.0" y="428.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Renin</text>
+<text x="645.0" y="428.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">AT-I</text>
+<text x="835.0" y="428.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">AT-II</text>
+<text x="1025.0" y="428.65" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="middle">Aldosterone</text>
+<rect x="60" y="444" width="1060" height="44" fill="#f1f5f9"/>
+<text x="210.0" y="472.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">ACE inhibitor (enalapril)</text>
+<text x="455.0" y="472.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="645.0" y="472.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="835.0" y="472.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1025.0" y="472.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="60" y="488" width="1060" height="44" fill="#ffffff"/>
+<text x="210.0" y="516.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">ARB (valsartan)</text>
+<text x="455.0" y="516.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="645.0" y="516.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="835.0" y="516.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1025.0" y="516.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="60" y="532" width="1060" height="44" fill="#f1f5f9"/>
+<text x="210.0" y="560.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Spironolactone</text>
+<text x="455.0" y="560.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="645.0" y="560.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="835.0" y="560.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1025.0" y="560.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="60" y="576" width="1060" height="44" fill="#ffffff"/>
+<text x="210.0" y="604.65" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="middle">Conn syndrome (no drug)</text>
+<text x="455.0" y="604.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="645.0" y="604.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="835.0" y="604.65" font-size="19" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1025.0" y="604.65" font-size="19" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="60" y="400" width="1060" height="220" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+</svg>

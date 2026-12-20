@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 499" width="1200" height="499" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="499" fill="#ffffff"/>
+<text x="600.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1f2937">Pulmonary-renal syndromes and RPGN</text>
+<text x="600.0" y="86" text-anchor="middle" font-size="20" fill="#4b5563">RPGN biopsy: fibrin crescents in Bowman space · vasculitis may cause mononeuritis multiplex</text>
+<rect x="60.0" y="125" width="250" height="56" fill="#1f2937"/>
+<text x="185.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Disease</text>
+<rect x="310.0" y="125" width="260" height="56" fill="#1f2937"/>
+<text x="440.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Antibody</text>
+<rect x="570.0" y="125" width="330" height="56" fill="#1f2937"/>
+<text x="735.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Clinical clues</text>
+<rect x="900.0" y="125" width="240" height="56" fill="#1f2937"/>
+<text x="1020.0" y="160.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Renal biopsy</text>
+<rect x="60.0" y="181" width="250" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="185.0" y="223.65" text-anchor="middle" font-size="19" font-weight="700" fill="#dc2626">Goodpasture</text>
+<rect x="310.0" y="181" width="260" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="440.0" y="211.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Anti-GBM (alpha-3</text>
+<text x="440.0" y="236.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">chain, type IV collagen)</text>
+<rect x="570.0" y="181" width="330" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="735.0" y="211.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Man in 40s with</text>
+<text x="735.0" y="236.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">haemoptysis + haematuria</text>
+<rect x="900.0" y="181" width="240" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1020.0" y="211.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Linear</text>
+<text x="1020.0" y="236.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">immunofluorescence</text>
+<rect x="60.0" y="253" width="250" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="185.0" y="283.15" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">Granulomatosis with</text>
+<text x="185.0" y="308.15" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">polyangiitis</text>
+<rect x="310.0" y="253" width="260" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="440.0" y="283.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">c-ANCA</text>
+<text x="440.0" y="308.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">(anti-PR3)</text>
+<rect x="570.0" y="253" width="330" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="735.0" y="283.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Haematuria, haemoptysis,</text>
+<text x="735.0" y="308.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">head-itis (septal perforation)</text>
+<rect x="900.0" y="253" width="240" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1020.0" y="295.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Necrotising GN</text>
+<rect x="60.0" y="325" width="250" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="185.0" y="355.15" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Microscopic</text>
+<text x="185.0" y="380.15" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">polyangiitis</text>
+<rect x="310.0" y="325" width="260" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="440.0" y="355.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">p-ANCA</text>
+<text x="440.0" y="380.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">(anti-MPO)</text>
+<rect x="570.0" y="325" width="330" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="735.0" y="367.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Usually haematuria alone</text>
+<rect x="900.0" y="325" width="240" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1020.0" y="367.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Pauci-immune GN</text>
+<rect x="60.0" y="397" width="250" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="185.0" y="427.15" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">Eosinophilic GPA</text>
+<text x="185.0" y="452.15" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">(Churg-Strauss)</text>
+<rect x="310.0" y="397" width="260" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="440.0" y="427.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">p-ANCA</text>
+<text x="440.0" y="452.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">(anti-MPO)</text>
+<rect x="570.0" y="397" width="330" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="735.0" y="427.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Asthma + eosinophilia;</text>
+<text x="735.0" y="452.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">head findings rare</text>
+<rect x="900.0" y="397" width="240" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1020.0" y="439.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Pauci-immune GN</text>
+</svg>

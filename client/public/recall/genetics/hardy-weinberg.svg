@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="48" font-size="30" fill="#1f2937" text-anchor="middle" font-weight="bold">Hardy-Weinberg: p + q = 1 and p² + 2pq + q² = 1</text>
+<rect x="40" y="90" width="540" height="330" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="8"/>
+<text x="310" y="130" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">Autosomal recessive</text>
+<text x="70" y="185" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">p²</text>
+<text x="160" y="185" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">homozygous normal</text>
+<text x="70" y="245" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">2pq</text>
+<text x="160" y="245" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">carriers (heterozygotes)</text>
+<text x="70" y="305" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">q²</text>
+<text x="160" y="305" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">affected</text>
+<text x="70" y="370" font-size="21" fill="#2563eb" text-anchor="start" font-weight="bold">Rare disease: p ≈ 1, so carrier rate ≈ 2q</text>
+<rect x="620" y="90" width="540" height="330" fill="#fef2f2" stroke="#dc2626" stroke-width="2" rx="8"/>
+<text x="890" y="130" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">X-linked recessive</text>
+<text x="650" y="185" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">q</text>
+<text x="740" y="185" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">affected males</text>
+<text x="650" y="245" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">q²</text>
+<text x="740" y="245" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">affected females</text>
+<text x="650" y="305" font-size="28" fill="#1f2937" text-anchor="start" font-weight="bold">2pq</text>
+<text x="740" y="305" font-size="22" fill="#1f2937" text-anchor="start" font-weight="normal">carrier females</text>
+<text x="650" y="370" font-size="21" fill="#dc2626" text-anchor="start" font-weight="bold">Males cannot be carriers</text>
+<rect x="40" y="450" width="1120" height="170" fill="#f9fafb" stroke="#1f2937" stroke-width="2" rx="8"/>
+<text x="70" y="495" font-size="22" fill="#1f2937" text-anchor="start" font-weight="bold">Worked example: AR disease frequency 1/40,000</text>
+<text x="70" y="540" font-size="22" fill="#059669" text-anchor="start" font-weight="bold">q² = 1/40,000   →   q = 1/200   →   carrier rate 2pq ≈ 2 x 1/200 = 1/100</text>
+<text x="70" y="585" font-size="21" fill="#7c3aed" text-anchor="start" font-weight="normal">Allele frequency from counts: copies of allele / (2 x number of people)</text>
+
+</svg>

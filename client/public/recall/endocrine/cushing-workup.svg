@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Work-up of suspected Cushing syndrome</text>
+<rect x="400" y="70" width="400" height="70" rx="12" fill="#f8fafc" stroke="#1f2937" stroke-width="2.5"/>
+<text x="600.0" y="99.0" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Cushingoid, not on steroids</text>
+<text x="600.0" y="125.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">high serum cortisol</text>
+<rect x="400" y="180" width="400" height="70" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="600.0" y="209.0" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">Low-dose dexamethasone</text>
+<text x="600.0" y="235.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">suppression test</text>
+<line x1="600" y1="140" x2="600" y2="178" stroke="#1f2937" stroke-width="2.5" marker-end="url(#ak)"/>
+<rect x="60" y="300" width="330" height="80" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="225.0" y="334.0" font-size="20" fill="#059669" font-weight="bold" text-anchor="middle">Cortisol suppresses</text>
+<text x="225.0" y="360.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">Not Cushing syndrome</text>
+<rect x="810" y="300" width="330" height="80" rx="12" fill="#f8fafc" stroke="#dc2626" stroke-width="2.5"/>
+<text x="975.0" y="334.0" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="middle">No suppression</text>
+<text x="975.0" y="360.0" font-size="20" fill="#1f2937" font-weight="normal" text-anchor="middle">true Cushing syndrome</text>
+<line x1="470" y1="250" x2="260" y2="298" stroke="#059669" stroke-width="2.5" marker-end="url(#ag)"/>
+<line x1="730" y1="250" x2="970" y2="298" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="810" y="410" width="330" height="70" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="975.0" y="452.0" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">High-dose dexamethasone</text>
+<line x1="975" y1="380" x2="975" y2="408" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+<rect x="420" y="520" width="330" height="90" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="585.0" y="546.65" font-size="19" fill="#059669" font-weight="bold" text-anchor="middle">Suppresses</text>
+<text x="585.0" y="571.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">Cushing disease</text>
+<text x="585.0" y="596.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">(pituitary ACTH tumour)</text>
+<rect x="830" y="520" width="330" height="90" rx="12" fill="#f8fafc" stroke="#dc2626" stroke-width="2.5"/>
+<text x="995.0" y="559.15" font-size="19" fill="#dc2626" font-weight="bold" text-anchor="middle">No suppression</text>
+<text x="995.0" y="584.15" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">→ check ACTH</text>
+<line x1="880" y1="480" x2="620" y2="518" stroke="#059669" stroke-width="2.5" marker-end="url(#ag)"/>
+<line x1="990" y1="480" x2="995" y2="518" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="220" y="450" font-size="20" fill="#1f2937" font-weight="bold" text-anchor="middle">Most accurate single test:</text>
+<text x="220" y="478" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">24-hour urine cortisol</text>
+<text x="220" y="530" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">ACTH high → small cell lung</text>
+<text x="220" y="558" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">ACTH low → adrenal tumour</text>
+</svg>

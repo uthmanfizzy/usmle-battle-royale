@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#1f2937">Lung volumes in obstructive vs restrictive disease (illustrative)</text>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<rect x="170" y="200.0" width="150" height="360.0" rx="4" fill="#ffffff" stroke="#6b7280" stroke-width="3"/>
+<rect x="170" y="488.0" width="150" height="72.0" rx="0" fill="#6b7280" fill-opacity="0.35" stroke="#6b7280" stroke-width="1"/>
+<line x1="160" y1="416.0" x2="330" y2="416.0" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="245" y="596" text-anchor="middle" font-size="22" font-weight="700" fill="#6b7280">Normal</text>
+<text x="245" y="188.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">TLC 6 L</text>
+<text x="245" y="531.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">RV 1.2 L</text>
+<text x="245" y="351.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">VC 4.8 L</text>
+<rect x="470" y="104.0" width="150" height="456.0" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+<rect x="470" y="380.0" width="150" height="180.0" rx="0" fill="#2563eb" fill-opacity="0.35" stroke="#2563eb" stroke-width="1"/>
+<line x1="460" y1="296.0" x2="630" y2="296.0" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="545" y="596" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb">Obstructive</text>
+<text x="545" y="92.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">TLC 7.6 L</text>
+<text x="545" y="477.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">RV 3 L</text>
+<text x="545" y="249.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">VC 4.6 L</text>
+<rect x="770" y="320.0" width="150" height="240.0" rx="4" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+<rect x="770" y="506.0" width="150" height="54.0" rx="0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1"/>
+<line x1="760" y1="458.0" x2="930" y2="458.0" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="845" y="596" text-anchor="middle" font-size="22" font-weight="700" fill="#059669">Restrictive</text>
+<text x="845" y="308.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">TLC 4 L</text>
+<text x="845" y="540.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">RV 0.9 L</text>
+<text x="845" y="420.0" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">VC 3.1 L</text>
+<line x1="1040" y1="150" x2="1080" y2="150" stroke="#d97706" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="1040" y="185" text-anchor="start" font-size="20" font-weight="700" fill="#d97706">FRC</text>
+<text x="1040" y="250" text-anchor="start" font-size="19" font-weight="700" fill="#2563eb">Obstructive:</text>
+<text x="1040" y="276" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">TLC, RV, FRC</text>
+<text x="1040" y="300" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">all increase</text>
+<text x="1040" y="350" text-anchor="start" font-size="19" font-weight="700" fill="#059669">Restrictive:</text>
+<text x="1040" y="376" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">all volumes</text>
+<text x="1040" y="400" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">decrease</text>
+<text x="1040" y="450" text-anchor="start" font-size="19" font-weight="700" fill="#1f2937">FEV1/FVC:</text>
+<text x="1040" y="476" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">low if obstructive</text>
+<text x="1040" y="500" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">normal or high</text>
+<text x="1040" y="524" text-anchor="start" font-size="18" font-weight="400" fill="#1f2937">if restrictive</text>
+
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="42" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Coarctation of the aorta: pre-ductal vs post-ductal</text>
+<text x="290" y="95" font-size="24" fill="#dc2626" text-anchor="middle" font-weight="bold">Pre-ductal</text>
+<path d="M140,480 L140,230 C140,140 350,140 350,230 L350,520" stroke="#fca5a5" stroke-width="44" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140,480 L140,230 C140,140 350,140 350,230 L350,520" stroke="#dc2626" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="190" y1="170" x2="180" y2="120" stroke="#dc2626" stroke-width="10"/>
+<line x1="240" y1="170" x2="230" y2="120" stroke="#dc2626" stroke-width="10"/>
+<line x1="290" y1="170" x2="280" y2="120" stroke="#dc2626" stroke-width="10"/>
+<text x="60" y="150" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">to arms</text>
+<path d="M372,265 C440,275 460,300 490,320" stroke="#2563eb" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500" y="305" font-size="18" fill="#2563eb" text-anchor="start" font-weight="normal">ductus</text>
+<rect x="320" y="240" width="60" height="16" fill="#ffffff"/>
+<line x1="320" y1="240" x2="380" y2="240" stroke="#1f2937" stroke-width="3"/>
+<line x1="320" y1="256" x2="380" y2="256" stroke="#1f2937" stroke-width="3"/>
+<line x1="440" y1="190" x2="386" y2="248" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<text x="445" y="182" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal">coarctation</text>
+<text x="385" y="515" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">to legs</text>
+<text x="40" y="585" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal">Legs depend on ductal flow: lower body cyanosis</text>
+<text x="40" y="613" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal">when the ductus closes. Typical of Turner syndrome.</text>
+<text x="890" y="95" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="bold">Post-ductal</text>
+<path d="M740,480 L740,230 C740,140 950,140 950,230 L950,520" stroke="#fca5a5" stroke-width="44" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M740,480 L740,230 C740,140 950,140 950,230 L950,520" stroke="#dc2626" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="790" y1="170" x2="780" y2="120" stroke="#dc2626" stroke-width="10"/>
+<line x1="840" y1="170" x2="830" y2="120" stroke="#dc2626" stroke-width="10"/>
+<line x1="890" y1="170" x2="880" y2="120" stroke="#dc2626" stroke-width="10"/>
+<text x="660" y="150" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">to arms</text>
+<path d="M972,265 C1040,275 1060,300 1090,320" stroke="#2563eb" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1100" y="305" font-size="18" fill="#2563eb" text-anchor="start" font-weight="normal">ductus</text>
+<rect x="920" y="300" width="60" height="16" fill="#ffffff"/>
+<line x1="920" y1="300" x2="980" y2="300" stroke="#1f2937" stroke-width="3"/>
+<line x1="920" y1="316" x2="980" y2="316" stroke="#1f2937" stroke-width="3"/>
+<line x1="1040" y1="360" x2="986" y2="308" stroke="#1f2937" stroke-width="3" marker-end="url(#ak)"/>
+<text x="1045" y="382" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal">coarctation</text>
+<text x="985" y="515" font-size="18" fill="#9ca3af" text-anchor="start" font-weight="normal">to legs</text>
+<text x="640" y="585" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal">Slower onset; intercostal collaterals cause rib</text>
+<text x="640" y="613" font-size="19" fill="#1f2937" text-anchor="start" font-weight="normal">notching. Arms &gt; legs; may present in adulthood.</text>
+<line x1="600" y1="80" x2="600" y2="560" stroke="#e5e7eb" stroke-width="2"/>
+</svg>

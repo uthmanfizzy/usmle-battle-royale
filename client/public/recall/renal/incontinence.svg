@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 457" width="1200" height="457" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="457" fill="#ffffff"/>
+<text x="600.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1f2937">Urinary incontinence and bladder innervation</text>
+<text x="600.0" y="86" text-anchor="middle" font-size="20" fill="#4b5563">Detrusor: pelvic splanchnic nerves S2-S4 (parasympathetic)</text>
+<text x="600.0" y="116" text-anchor="middle" font-size="20" fill="#4b5563">Internal sphincter: hypogastric (sympathetic)   ·   External sphincter: pudendal (somatic)</text>
+<rect x="50.0" y="155" width="170" height="56" fill="#1f2937"/>
+<text x="135.0" y="190.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Type</text>
+<rect x="220.0" y="155" width="560" height="56" fill="#1f2937"/>
+<text x="500.0" y="190.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Mechanism and clues</text>
+<rect x="780.0" y="155" width="370" height="56" fill="#1f2937"/>
+<text x="965.0" y="190.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Treatment</text>
+<rect x="50.0" y="211" width="170" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="135.0" y="253.65" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">Stress</text>
+<rect x="220.0" y="211" width="560" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="500.0" y="241.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Pelvic floor weakness after many pregnancies;</text>
+<text x="500.0" y="266.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">urethrovesical junction descends; leaks on cough</text>
+<rect x="780.0" y="211" width="370" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="965.0" y="241.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Pelvic floor (Kegel) exercises,</text>
+<text x="965.0" y="266.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">then mid-urethral sling</text>
+<rect x="50.0" y="283" width="170" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="135.0" y="325.65" text-anchor="middle" font-size="19" font-weight="700" fill="#d97706">Urge</text>
+<rect x="220.0" y="283" width="560" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="500.0" y="313.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Detrusor overactivity; key-in-door urgency;</text>
+<text x="500.0" y="338.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">multiple sclerosis, perimenopause</text>
+<rect x="780.0" y="283" width="370" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="965.0" y="313.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Oxybutynin (antimuscarinic)</text>
+<text x="965.0" y="338.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">or mirabegron (beta-3 agonist)</text>
+<rect x="50.0" y="355" width="170" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="135.0" y="397.65" text-anchor="middle" font-size="19" font-weight="700" fill="#dc2626">Overflow</text>
+<rect x="220.0" y="355" width="560" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="500.0" y="385.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">High post-void residual (300-400 mL, normal &lt; 50);</text>
+<text x="500.0" y="410.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">diabetic neurogenic bladder or BPH</text>
+<rect x="780.0" y="355" width="370" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="965.0" y="385.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Diabetes: bethanechol</text>
+<text x="965.0" y="410.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">BPH: catheter, alpha-1 blocker, TURP</text>
+</svg>

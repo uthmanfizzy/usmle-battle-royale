@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Visual pathway lesions and field defects</text>
+<!-- eyes -->
+<circle cx="200" cy="120" r="40" fill="#eff6ff" stroke="#1f2937" stroke-width="3"/>
+<circle cx="400" cy="120" r="40" fill="#eff6ff" stroke="#1f2937" stroke-width="3"/>
+<text x="200" y="127" text-anchor="middle" font-size="18" fill="#1f2937">L eye</text>
+<text x="400" y="127" text-anchor="middle" font-size="18" fill="#1f2937">R eye</text>
+<!-- nerves: temporal fibres (blue) uncrossed, nasal fibres (red) crossing -->
+<path d="M185 158 L 190 260 L 210 380 L 230 520" fill="none" stroke="#2563eb" stroke-width="6"/>
+<path d="M415 158 L 410 260 L 390 380 L 370 520" fill="none" stroke="#2563eb" stroke-width="6"/>
+<path d="M215 158 L 300 270 L 380 380 L 365 520" fill="none" stroke="#dc2626" stroke-width="6"/>
+<path d="M385 158 L 300 270 L 220 380 L 235 520" fill="none" stroke="#dc2626" stroke-width="6"/>
+<rect x="160" y="520" width="110" height="50" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+<rect x="330" y="520" width="110" height="50" rx="10" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+<text x="300" y="605" text-anchor="middle" font-size="19" fill="#1f2937">Occipital cortex (PCA)</text>
+<text x="300" y="262" font-size="18" fill="#1f2937" dx="22">Chiasm</text>
+<!-- lesion markers -->
+<g font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">
+<circle cx="400" cy="182" r="18" fill="#1f2937"/><text x="400" y="189">A</text>
+<circle cx="300" cy="300" r="18" fill="#1f2937"/><text x="300" y="307">B</text>
+<circle cx="380" cy="440" r="18" fill="#1f2937"/><text x="380" y="447">C</text>
+<circle cx="385" cy="545" r="18" fill="#1f2937"/><text x="385" y="552">D</text>
+</g>
+<text x="20" y="300" font-size="18" fill="#2563eb">Temporal fibres</text>
+<text x="20" y="324" font-size="18" fill="#2563eb">(uncrossed)</text>
+<text x="20" y="420" font-size="18" fill="#dc2626">Nasal fibres</text>
+<text x="20" y="444" font-size="18" fill="#dc2626">(cross at chiasm)</text>
+<!-- field panels: each row has label + two circles (L, R field) -->
+<g font-size="20" fill="#1f2937">
+<text x="560" y="105" font-weight="700">Lesion</text><text x="1000" y="105" font-weight="700" text-anchor="middle">L field</text><text x="1090" y="105" font-weight="700" text-anchor="middle">R field</text>
+<!-- A -->
+<text x="560" y="165"><tspan font-weight="700">A</tspan> Right optic nerve</text>
+<text x="560" y="191" font-size="18">optic neuritis (RAPD)</text>
+<circle cx="1000" cy="170" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<circle cx="1090" cy="170" r="34" fill="#1f2937"/>
+<!-- B -->
+<text x="560" y="285"><tspan font-weight="700">B</tspan> Optic chiasm</text>
+<text x="560" y="311" font-size="18">bitemporal hemianopia: prolactinoma</text>
+<text x="560" y="335" font-size="18">(adult), craniopharyngioma (child)</text>
+<circle cx="1000" cy="295" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1000 261 A 34 34 0 0 0 1000 329 Z" fill="#1f2937"/>
+<circle cx="1090" cy="295" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1090 261 A 34 34 0 0 1 1090 329 Z" fill="#1f2937"/>
+<!-- C -->
+<text x="560" y="420"><tspan font-weight="700">C</tspan> Right optic tract</text>
+<text x="560" y="446" font-size="18">left homonymous hemianopia</text>
+<circle cx="1000" cy="430" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1000 396 A 34 34 0 0 0 1000 464 Z" fill="#1f2937"/>
+<circle cx="1090" cy="430" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1090 396 A 34 34 0 0 0 1090 464 Z" fill="#1f2937"/>
+<!-- D -->
+<text x="560" y="545"><tspan font-weight="700">D</tspan> Right occipital (PCA stroke)</text>
+<text x="560" y="571" font-size="18">left homonymous hemianopia,</text>
+<text x="560" y="595" font-size="18">macular sparing</text>
+<circle cx="1000" cy="555" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1000 521 A 34 34 0 0 0 1000 589 Z" fill="#1f2937"/>
+<circle cx="1000" cy="555" r="11" fill="#ffffff"/>
+<circle cx="1090" cy="555" r="34" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+<path d="M1090 521 A 34 34 0 0 0 1090 589 Z" fill="#1f2937"/>
+<circle cx="1090" cy="555" r="11" fill="#ffffff"/>
+</g>
+</svg>

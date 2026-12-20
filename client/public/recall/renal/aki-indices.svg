@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 563" width="1200" height="563" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="563" fill="#ffffff"/>
+<text x="600.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1f2937">Acute kidney injury: pre-renal vs intrinsic vs post-renal</text>
+<rect x="25.0" y="95" width="240" height="56" fill="#1f2937"/>
+<text x="145.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff"></text>
+<rect x="265.0" y="95" width="290" height="56" fill="#1f2937"/>
+<text x="410.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Pre-renal</text>
+<rect x="555.0" y="95" width="330" height="56" fill="#1f2937"/>
+<text x="720.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Intrinsic (ATN)</text>
+<rect x="885.0" y="95" width="290" height="56" fill="#1f2937"/>
+<text x="1030.0" y="130.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Post-renal</text>
+<rect x="25.0" y="151" width="240" height="47" fill="#ffffff" stroke="#d1d5db"/>
+<text x="145.0" y="181.15" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">BUN : creatinine</text>
+<rect x="265.0" y="151" width="290" height="47" fill="#ffffff" stroke="#d1d5db"/>
+<text x="410.0" y="181.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&gt; 20</text>
+<rect x="555.0" y="151" width="330" height="47" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="181.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&lt; 20</text>
+<rect x="885.0" y="151" width="290" height="47" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1030.0" y="181.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&lt; 20</text>
+<rect x="25.0" y="198" width="240" height="47" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="145.0" y="228.15" text-anchor="middle" font-size="19" font-weight="700" fill="#dc2626">FeNa</text>
+<rect x="265.0" y="198" width="290" height="47" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="410.0" y="228.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&lt; 1%</text>
+<rect x="555.0" y="198" width="330" height="47" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="228.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&gt; 1%</text>
+<rect x="885.0" y="198" width="290" height="47" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1030.0" y="228.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&gt; 1%</text>
+<rect x="25.0" y="245" width="240" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="145.0" y="287.65" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Urine osmolality</text>
+<rect x="265.0" y="245" width="290" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="410.0" y="275.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Concentrated</text>
+<text x="410.0" y="300.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&gt; 500 mOsm/kg</text>
+<rect x="555.0" y="245" width="330" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="275.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Dilute</text>
+<text x="720.0" y="300.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&lt; 350 mOsm/kg</text>
+<rect x="885.0" y="245" width="290" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1030.0" y="275.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Dilute</text>
+<text x="1030.0" y="300.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">&lt; 350 mOsm/kg</text>
+<rect x="25.0" y="317" width="240" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="145.0" y="359.65" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">Urine sediment</text>
+<rect x="265.0" y="317" width="290" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="410.0" y="347.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Bland or</text>
+<text x="410.0" y="372.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">hyaline casts</text>
+<rect x="555.0" y="317" width="330" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="347.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Muddy brown</text>
+<text x="720.0" y="372.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">granular casts</text>
+<rect x="885.0" y="317" width="290" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1030.0" y="359.65" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Often bland</text>
+<rect x="25.0" y="389" width="240" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="145.0" y="431.65" text-anchor="middle" font-size="19" font-weight="700" fill="#dc2626">Classic cause</text>
+<rect x="265.0" y="389" width="290" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="410.0" y="419.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Heart failure,</text>
+<text x="410.0" y="444.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">hypovolaemia</text>
+<rect x="555.0" y="389" width="330" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="720.0" y="419.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Ischaemia (VF, haemorrhage),</text>
+<text x="720.0" y="444.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">gentamicin, myoglobin</text>
+<rect x="885.0" y="389" width="290" height="72" fill="#ffffff" stroke="#d1d5db"/>
+<text x="1030.0" y="419.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">BPH, stricture,</text>
+<text x="1030.0" y="444.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">malignancy</text>
+<rect x="25.0" y="461" width="240" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="145.0" y="503.65" text-anchor="middle" font-size="19" font-weight="700" fill="#059669">Key mechanism</text>
+<rect x="265.0" y="461" width="290" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="410.0" y="491.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Tubules intact and</text>
+<text x="410.0" y="516.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">conserving Na and water</text>
+<rect x="555.0" y="461" width="330" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="720.0" y="491.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Proximal tubule necrosis</text>
+<text x="720.0" y="516.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">(high O2 demand)</text>
+<rect x="885.0" y="461" width="290" height="72" fill="#f3f4f6" stroke="#d1d5db"/>
+<text x="1030.0" y="491.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">Raised Bowman space</text>
+<text x="1030.0" y="516.15" text-anchor="middle" font-size="19" font-weight="400" fill="#1f2937">hydrostatic pressure</text>
+</svg>

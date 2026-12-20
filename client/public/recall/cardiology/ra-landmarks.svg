@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="42" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Right atrium: conduction landmarks (opened, right lateral view)</text>
+<path d="M260,150 C200,250 210,470 320,560 L820,560 C900,470 900,220 820,150 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+<rect x="330" y="70" width="130" height="110" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="395" y="115" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="bold">SVC</text>
+<ellipse cx="380" cy="520" rx="75" ry="40" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="380" y="528" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="bold">IVC</text>
+<ellipse cx="790" cy="360" rx="60" ry="90" fill="#ffffff" stroke="#1f2937" stroke-width="3"/>
+<text x="790" y="352" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold">Tricuspid</text>
+<text x="790" y="378" font-size="19" fill="#1f2937" text-anchor="middle" font-weight="bold">valve</text>
+<ellipse cx="560" cy="470" rx="34" ry="24" fill="#ffffff" stroke="#d97706" stroke-width="3"/>
+<ellipse cx="560" cy="290" rx="70" ry="50" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="560" y="297" font-size="19" fill="#7c3aed" text-anchor="middle" font-weight="bold">Fossa ovalis</text>
+<circle cx="465" cy="195" r="16" fill="#dc2626"/>
+<circle cx="660" cy="425" r="14" fill="#059669"/>
+<line x1="481" y1="195" x2="900" y2="180" stroke="#dc2626" stroke-width="2"/>
+<text x="908" y="186" font-size="21" fill="#dc2626" text-anchor="start" font-weight="bold">SA node</text>
+<text x="908" y="212" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal">SVC-right atrial junction</text>
+<line x1="594" y1="470" x2="900" y2="520" stroke="#d97706" stroke-width="2"/>
+<text x="908" y="526" font-size="21" fill="#d97706" text-anchor="start" font-weight="bold">Coronary sinus</text>
+<text x="908" y="552" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal">between IVC and tricuspid valve</text>
+<line x1="674" y1="425" x2="900" y2="420" stroke="#059669" stroke-width="2"/>
+<text x="908" y="426" font-size="21" fill="#059669" text-anchor="start" font-weight="bold">AV node</text>
+<text x="908" y="452" font-size="18" fill="#1f2937" text-anchor="start" font-weight="normal">Triangle of Koch</text>
+<text x="40" y="610" font-size="19" fill="#9ca3af" text-anchor="start" font-weight="normal">The AV node sits in the triangle of Koch, anterosuperior to the coronary sinus opening.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<text x="600" y="42" font-size="28" fill="#1f2937" text-anchor="middle" font-weight="bold">Stepwise treatment of heart failure with reduced EF</text>
+<rect x="60" y="78" width="700" height="60" rx="8" fill="#f9fafb" stroke="#059669" stroke-width="2"/>
+<circle cx="95" cy="108" r="20" fill="#059669"/>
+<text x="95" y="115" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="130" y="116" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">ACE inhibitor, ARB or sacubitril-valsartan</text>
+<text x="1030" y="116" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold">mortality benefit</text>
+<rect x="80" y="154" width="700" height="60" rx="8" fill="#f9fafb" stroke="#d97706" stroke-width="2"/>
+<circle cx="115" cy="184" r="20" fill="#d97706"/>
+<text x="115" y="191" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="150" y="192" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Furosemide until euvolaemic</text>
+<text x="1030" y="192" font-size="20" fill="#d97706" text-anchor="middle" font-weight="bold">symptoms only</text>
+<rect x="100" y="230" width="700" height="60" rx="8" fill="#f9fafb" stroke="#059669" stroke-width="2"/>
+<circle cx="135" cy="260" r="20" fill="#059669"/>
+<text x="135" y="267" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="170" y="268" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Beta-blocker: carvedilol, bisoprolol, metoprolol XR, nebivolol</text>
+<text x="1030" y="268" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold">mortality benefit</text>
+<rect x="120" y="306" width="700" height="60" rx="8" fill="#f9fafb" stroke="#059669" stroke-width="2"/>
+<circle cx="155" cy="336" r="20" fill="#059669"/>
+<text x="155" y="343" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="190" y="344" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Spironolactone (also corrects loop-induced hypokalaemia)</text>
+<text x="1030" y="344" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold">mortality benefit</text>
+<rect x="140" y="382" width="700" height="60" rx="8" fill="#f9fafb" stroke="#059669" stroke-width="2"/>
+<circle cx="175" cy="412" r="20" fill="#059669"/>
+<text x="175" y="419" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="210" y="420" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Hydralazine plus isosorbide dinitrate</text>
+<text x="1030" y="420" font-size="20" fill="#059669" text-anchor="middle" font-weight="bold">mortality benefit</text>
+<rect x="160" y="458" width="700" height="60" rx="8" fill="#f9fafb" stroke="#d97706" stroke-width="2"/>
+<circle cx="195" cy="488" r="20" fill="#d97706"/>
+<text x="195" y="495" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<text x="230" y="496" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Digoxin</text>
+<text x="1030" y="496" font-size="20" fill="#d97706" text-anchor="middle" font-weight="bold">symptoms only</text>
+<rect x="180" y="534" width="700" height="60" rx="8" fill="#f9fafb" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="215" cy="564" r="20" fill="#7c3aed"/>
+<text x="215" y="571" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+<text x="250" y="572" font-size="20" fill="#1f2937" text-anchor="start" font-weight="normal">Implantable defibrillator</text>
+<text x="1030" y="572" font-size="20" fill="#7c3aed" text-anchor="middle" font-weight="bold">if EF remains low</text>
+<text x="600" y="632" font-size="19" fill="#dc2626" text-anchor="middle" font-weight="normal">Starting with a beta-blocker first is wrong; digoxin and furosemide do not reduce mortality.</text>
+</svg>

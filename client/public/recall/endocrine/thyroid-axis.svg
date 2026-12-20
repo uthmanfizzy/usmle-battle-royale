@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600" y="44" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Thyroid axis and function test patterns</text>
+<rect x="40" y="80" width="260" height="64" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2.5"/>
+<text x="170.0" y="106.15" font-size="19" fill="#2563eb" font-weight="bold" text-anchor="middle">Hypothalamus</text>
+<text x="170.0" y="131.15" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">TRH</text>
+<rect x="40" y="190" width="260" height="64" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="170.0" y="216.15" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="middle">Anterior pituitary</text>
+<text x="170.0" y="241.15" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">TSH</text>
+<rect x="40" y="300" width="260" height="64" rx="12" fill="#f8fafc" stroke="#d97706" stroke-width="2.5"/>
+<text x="170.0" y="326.15" font-size="19" fill="#d97706" font-weight="bold" text-anchor="middle">Thyroid</text>
+<text x="170.0" y="351.15" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">T4 &gt; T3</text>
+<rect x="40" y="410" width="260" height="90" rx="12" fill="#f8fafc" stroke="#059669" stroke-width="2.5"/>
+<text x="170.0" y="436.65" font-size="19" fill="#059669" font-weight="bold" text-anchor="middle">Peripheral tissue</text>
+<text x="170.0" y="461.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">T4 → T3 (active)</text>
+<text x="170.0" y="486.65" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="middle">T4 → reverse T3</text>
+<line x1="170" y1="144" x2="170" y2="188" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ab)"/>
+<line x1="170" y1="254" x2="170" y2="298" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#ap)"/>
+<line x1="170" y1="364" x2="170" y2="408" stroke="#d97706" stroke-width="2.5" marker-end="url(#ao)"/>
+<path d="M300,455 C360,455 360,222 302,222" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<text x="170" y="550" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">PTU &amp; propranolol block</text>
+<text x="170" y="575" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">T4 → T3 conversion</text>
+<rect x="390" y="75" width="770" height="44" fill="#2563eb"/>
+<text x="540.0" y="103.3" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">Condition</text>
+<text x="735.0" y="103.3" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">TSH</text>
+<text x="825.0" y="103.3" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">T3</text>
+<text x="915.0" y="103.3" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">T4</text>
+<text x="1060.0" y="103.3" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="middle">Iodine uptake</text>
+<rect x="390" y="119" width="770" height="44" fill="#f1f5f9"/>
+<text x="540.0" y="147.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Graves (TSI)</text>
+<text x="735.0" y="147.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="825.0" y="147.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="915.0" y="147.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1060.0" y="147.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<rect x="390" y="163" width="770" height="44" fill="#ffffff"/>
+<text x="540.0" y="191.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Hashimoto</text>
+<text x="735.0" y="191.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="825.0" y="191.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="915.0" y="191.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1060.0" y="191.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="390" y="207" width="770" height="44" fill="#f1f5f9"/>
+<text x="540.0" y="235.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">De Quervain (tender)</text>
+<text x="735.0" y="235.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="825.0" y="235.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="915.0" y="235.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1060.0" y="235.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<rect x="390" y="251" width="770" height="44" fill="#ffffff"/>
+<text x="540.0" y="279.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Exogenous T4</text>
+<text x="735.0" y="279.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="825.0" y="279.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="915.0" y="279.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="1060.0" y="279.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓ small gland</text>
+<rect x="390" y="295" width="770" height="44" fill="#f1f5f9"/>
+<text x="540.0" y="323.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Exogenous T3</text>
+<text x="735.0" y="323.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="825.0" y="323.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="915.0" y="323.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="1060.0" y="323.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="390" y="339" width="770" height="44" fill="#ffffff"/>
+<text x="540.0" y="367.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Euthyroid sick</text>
+<text x="735.0" y="367.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="825.0" y="367.3" font-size="18" fill="#2563eb" font-weight="normal" text-anchor="middle">↓</text>
+<text x="915.0" y="367.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="1060.0" y="367.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">rT3 ↑</text>
+<rect x="390" y="383" width="770" height="44" fill="#f1f5f9"/>
+<text x="540.0" y="411.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Subclinical hypo</text>
+<text x="735.0" y="411.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑</text>
+<text x="825.0" y="411.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="915.0" y="411.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="1060.0" y="411.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle"></text>
+<rect x="390" y="427" width="770" height="44" fill="#ffffff"/>
+<text x="540.0" y="455.3" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Pregnancy</text>
+<text x="735.0" y="455.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N</text>
+<text x="825.0" y="455.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">N (free)</text>
+<text x="915.0" y="455.3" font-size="18" fill="#dc2626" font-weight="normal" text-anchor="middle">↑ total</text>
+<text x="1060.0" y="455.3" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">free T4 N</text>
+<rect x="390" y="75" width="770" height="396" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="785" y="520" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">Pregnancy: oestrogen ↑ TBG → total T4 ↑, free T4 normal.</text>
+<text x="785" y="548" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">TBG deficiency: total T4 ↓, free T4 normal.</text>
+<text x="785" y="576" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="middle">hCG shares α subunit with TSH → transient hyperthyroidism.</text>
+</svg>
