@@ -315,6 +315,7 @@ const step1Loaders = {
   6: () => import('./step1Form6.json'),
   7: () => import('./step1Form7.json'),
   11: () => import('./step1Form11.json'),
+  12: () => import('./step1Form12.json'),
   20: () => import('./step1Form20.json'),
   21: () => import('./step1Form21.json'),
   22: () => import('./step1Form22.json'),
