@@ -319,6 +319,7 @@ const step1Loaders = {
   21: () => import('./step1Form21.json'),
   22: () => import('./step1Form22.json'),
   23: () => import('./step1Form23.json'),
+  27: () => import('./step1Form27.json'),
   29: () => import('./step1Form29.json'),
   30: () => import('./step1Form30.json'),
   31: () => import('./step1Form31.json'),
@@ -327,8 +328,10 @@ const step1Loaders = {
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
-    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 || number === 31 ? 198 : number === 7 || number === 29 ? 199 : 200,
-    blurb: number === 29
+    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: [3, 27, 31].includes(number) ? 198 : number === 7 || number === 29 ? 199 : 200,
+    blurb: number === 27
+      ? '198 scored questions with explanations. Block 1 question 29 and Block 4 question 50 are for review only because their answer pages are missing. Check transcriptions against the scans, especially figures and tables.'
+      : number === 29
       ? '199 scored questions with explanations. Block 4 question 35 is for review only because the answer key is missing. Check transcriptions against the scans, especially figures and tables.'
       : number === 30
       ? 'Four blocks of 50 questions with explanations. Transcriptions may contain errors. Check the scans for wording, figures and tables.'

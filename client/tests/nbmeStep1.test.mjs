@@ -76,6 +76,7 @@ test('NBME 7 preserves all 200 scans and excludes the uncertain MRI key', () => 
 });
 
 for (const [form, counts, missing] of [
+  [27, [49, 50, 50, 49], ['b1-q29', 'b4-q50']],
   [29, [50, 50, 50, 49], ['b4-q35']],
   [31, [49, 50, 50, 49], ['b1-q41', 'b4-q08']],
 ]) test('NBME ' + form + ' preserves all scans and excludes missing keys from scoring', () => {
