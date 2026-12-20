@@ -1,3 +1,4 @@
+import Nbme30Reference from './Nbme30Reference';
 import NbmeScan from './NbmeScan';
 import { useMemo, useState } from 'react';
 import { LETTERS } from '../data/nbme';
@@ -191,7 +192,7 @@ function QuickFill({ block, apply }) {
 }
 
 // ── The report ──────────────────────────────────────────────────────────────
-function Report({ blocks, entries, onReview, onEdit }) {
+function Report({ formId, blocks, entries, onReview, onEdit }) {
   const all = blocks.flatMap(b => b.questions.map((q, i) => ({ q, i, b, e: stale(q, entries[q.id]) ? undefined : entries[q.id], ok: outcome(q, entries[q.id]) })));
   const known = all.filter(r => r.ok != null);
   const total = all.length;
@@ -246,6 +247,7 @@ function Report({ blocks, entries, onReview, onEdit }) {
         <p className="nba-partial">Based on <b>{known.length}</b> of {total} questions entered. <button type="button" className="nb-link" onClick={onEdit}>Enter the rest</button></p>
       )}
 
+      {formId === 'nbme-s1-30' && <Nbme30Reference correct={known.length === 200 ? right : null} />}
       <div className="nba-kpis">
         <div className="nba-kpi">
           <span className="nba-kpi-v">{pct(right)}%</span>
@@ -464,7 +466,7 @@ export default function NbmeAnalysis({ form, topRight, onBack, onReview }) {
       )}
 
       {tab === 'report' && (
-        <Report blocks={blocks} entries={entries} onEdit={() => setTab('enter')}
+        <Report formId={form.id} blocks={blocks} entries={entries} onEdit={() => setTab('enter')}
           onReview={(bid, i) => onReview(bid, i, entries)} />
       )}
 

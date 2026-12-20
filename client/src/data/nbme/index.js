@@ -319,6 +319,7 @@ const step1Loaders = {
   21: () => import('./step1Form21.json'),
   22: () => import('./step1Form22.json'),
   23: () => import('./step1Form23.json'),
+  30: () => import('./step1Form30.json'),
   31: () => import('./step1Form31.json'),
 };
 
@@ -326,7 +327,9 @@ export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) =>
   const number = Number(id);
   return {
     id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 3 || number === 31 ? 198 : number === 7 ? 199 : 200,
-    blurb: number === 31
+    blurb: number === 30
+      ? 'Four blocks of 50 questions with explanations. Transcriptions may contain errors. Check the scans for wording, figures and tables.'
+      : number === 31
       ? '198 scored questions with explanations. Block 1 question 41 and Block 4 question 8 are for review only because their keys are missing. Check exported text against the scans, especially for figures and tables.'
       : number === 20
       ? 'Four blocks of 50 questions. The source cuts off the chest X-ray in Block 2 question 32 and omits the pedigree in Block 3 question 49. Both are scored. Attach scans for figures and tables when exporting.'

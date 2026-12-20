@@ -14,7 +14,7 @@ test('NBME text contains only pre-submit content, including labs and choices', (
     'Form · Block 2 · Question 1\nA patient has symptoms.\nLab — 42\nHistory\n[See original figure]\nWhich?\nA) First\nB) Second');
 });
 
-for (const form of [1, 2, 5, 6, 11, 20, 21, 22, 23]) test('whole NBME ' + form + ' and individual blocks export without ratings', () => {
+for (const form of [1, 2, 5, 6, 11, 20, 21, 22, 23, 30]) test('whole NBME ' + form + ' and individual blocks export without ratings', () => {
   const blocks = JSON.parse(readFileSync(new URL(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json', import.meta.url)));
   for (const subset of [blocks, ...blocks.map(b => [b])]) {
     const text = questionText({name:'NBME ' + form}, subset);

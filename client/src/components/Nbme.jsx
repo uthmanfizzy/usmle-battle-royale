@@ -1,3 +1,4 @@
+import Nbme30Reference from './Nbme30Reference';
 import NbmeQuestionExport from './NbmeQuestionExport';
 import NbmeScan, { SourceReview } from './NbmeScan';
 import StudyExport from './StudyExport';
@@ -1493,6 +1494,7 @@ export default function Nbme({ onExit }) {
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
+          {form.id === 'nbme-s1-30' && <Nbme30Reference scores={form.blocks.map(b => scores[form.id + ':' + b.id + ':exam'])} />}
           {form.blocks.map(b => b.reviewOnly && <SourceReview key={b.id} q={b.reviewOnly} />)}
           <div className="nb-cards nb-cards--blocks">
             {form.blocks.map((b, i) => {
