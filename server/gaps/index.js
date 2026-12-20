@@ -85,12 +85,14 @@ function playable(q) {
 
 // AMBOSS Qbank stores ratings separately. Fetch only this user's rated
 // rows. The existing per-mode endpoints still own all writes.
-async function addOtherRatings(db, userId, out) {
+async function addOtherRatings(db, userId, out, ratings) {
   async function read(table, key, bank, fields, convert) {
     try {
       for (let start = 0; ; start += 1000) {
-        const {data, error} = await db.from(table).select(key + ',rating')
-          .eq('user_id', userId).in('rating', WEAK).order(key).range(start, start + 999);
+        const fetchRows = fields => db.from(table).select(fields)
+          .eq('user_id', userId).in('rating', ratings).order(key).range(start, start + 999);
+        let {data, error} = await fetchRows(key + ',rating,rated_at');
+        if (error?.message?.includes('rated_at')) ({data, error} = await fetchRows(key + ',rating'));
         if (error) throw error;
         for (let i = 0; i < data.length; i += 75) {
           const batch = data.slice(i, i + 75);
@@ -99,7 +101,7 @@ async function addOtherRatings(db, userId, out) {
           const byId = new Map(found.data.map(q => [q.id, q]));
           for (const row of batch) {
             const q = byId.get(row[key]);
-            if (q) out.fa.push({ id: q.id, rating: row.rating, ...convert(q) });
+            if (q) out.fa.push({ id: q.id, rating: row.rating, at: row.rated_at, ...convert(q) });
             else out.unavailable = (out.unavailable || 0) + 1;
           }
         }
@@ -244,7 +246,9 @@ async function collectGaps(supabase, userId, all = false, modes = null, play = f
   } catch (e) { out.problems.push('medworld_question_ratings'); console.warn('[gaps] medworld ratings —', e.message); }
 
   if ((all || play) && !tag) await fillExtraBanks(supabase, userId, out, ratings, modes, play);
-  if (play) await addOtherRatings(supabase, userId, out);
+  if (play || (all && (!modes || modes.includes('amboss_qbank')))) {
+    await addOtherRatings(supabase, userId, out, ratings);
+  }
   if (modes) {
     out.fa = out.fa.filter(row => modes.includes(row.mode));
     out.modes = modes;

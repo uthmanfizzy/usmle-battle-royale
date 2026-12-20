@@ -3485,7 +3485,7 @@ function grade(n){
  if(!revealed||view||at>=ids.length||!Number.isInteger(n)||n<1||n>6)return
  ratingOnly=false
  const id=ids[at]
- marks[id]=n;data[id]={...stat(id),rating:n,day:day(),pending:!!account&&!subject.personal}
+ marks[id]=n;data[id]={...stat(id),rating:n,ratedAt:new Date().toISOString(),day:day(),pending:!!account&&!subject.personal}
  jump(at+1)
  sendRating(id)
 }
@@ -3536,7 +3536,7 @@ function exportQuestions(list,short){
   const progress=s===subject&&current?data:stored(s)
   const bank=parseBank(s.raw)
   return bank.cards.map(c=>({
-   mode:'mehlman_recall',id:s.id+'-'+(c.id+1),rating:ratingKeys[progress[c.id]?.rating]||'unrated',
+   mode:'mehlman_recall',at:progress[c.id]?.ratedAt,id:s.id+'-'+(c.id+1),rating:ratingKeys[progress[c.id]?.rating]||'unrated',
    q:(short&&rapidBank[s.id]?.[c.id])||c.q,a:c.a,system:s.name,topic:bank.topics[c.t]
   }))
  })

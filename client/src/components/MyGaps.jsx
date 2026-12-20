@@ -1,3 +1,4 @@
+import { useMarkedDate } from './MarkedDate';
 import { useEffect, useMemo, useState } from 'react';
 import { getToken } from '../auth';
 import { loadGaps, buildPrompt, loadDeckRatings, RATINGS, MODE_NAMES } from '../gaps/gaps';
@@ -6,6 +7,7 @@ import GptConnect from './GptConnect';
 import './MyGaps.css';
 
 const areaOf = i => i.system || 'Uncategorised';
+const markedDay = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
 function groups(items, key, labels = {}) {
   const counts = new Map();
   for (const item of items) counts.set(key(item), (counts.get(key(item)) || 0) + 1);
@@ -48,7 +50,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
       : deck ? loadDeckRatings(deck) : loadGaps(scope, step);
     request.then(r => {
       if (!live) return;
-      if (scope) setPrefs(p => ({ ...p, ratings: !recall && r.items.some(i => i.rating === 'knowledge_gap')
+      if (scope) setPrefs(p => ({ ...p, ratings: scope !== 'retraining' && !recall && r.items.some(i => i.rating === 'knowledge_gap')
         ? ['knowledge_gap'] : ratingOptions.map(r => r.key) }));
       setState({ loading: false, error: null, items: r.items, partial: r.problems.length > 0 });
     })
@@ -65,7 +67,8 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
   const modes = useMemo(() => groups(state.items, i => i.mode, MODE_NAMES), [state.items]);
   const inMode = useMemo(() => state.items.filter(i => !mode || i.mode === mode), [state.items, mode]);
   const systems = useMemo(() => groups(inMode, areaOf), [inMode]);
-  const scoped = useMemo(() => inMode.filter(i => !system || areaOf(i) === system), [inMode, system]);
+  const subjectItems = useMemo(() => inMode.filter(i => !system || areaOf(i) === system), [inMode, system]);
+  const {filtered: scoped, control} = useMarkedDate(subjectItems);
   const counts = useMemo(() => Object.fromEntries(groups(scoped, i => i.rating)), [scoped]);
   const candidates = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -138,6 +141,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                   </select>
                 </label>
               </div>
+              {control}
             </section>
 
             <section className="mg-card">
@@ -161,7 +165,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
               <label className="mg-focus">Filter by topic, question or answer
                 <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. anaemia" />
               </label>
-              {!candidates.length && query && <p className="mg-small">No questions match these filters.</p>}
+              {!candidates.length && (query || !scoped.length) && <p className="mg-small">No questions match these filters.</p>}
               {candidates.length > 0 && <details className="mg-preview" key={mode + '/' + system}>
                 <summary>Choose individual questions ({picked.length} of {candidates.length})</summary>
                 <div className="mg-tools">
@@ -181,7 +185,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                       return next;
                     })} />
                     <strong>{ratingOptions.find(r => r.key === i.rating)?.label}</strong>
-                    <small> · {[MODE_NAMES[i.mode] || i.mode, areaOf(i), i.topic].filter(Boolean).join(' · ')}</small>
+                    <small> · {[MODE_NAMES[i.mode] || i.mode, areaOf(i), i.topic, Number.isFinite(Date.parse(i.at)) && markedDay.format(new Date(i.at))].filter(Boolean).join(' · ')}</small>
                     <span style={{display:'block'}}>{i.q || 'Question ' + i.id}</span></label>
                   </li>)}
                 </ol>

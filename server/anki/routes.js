@@ -64,7 +64,7 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
     return out;
   }
 
-  async function userStates(userId, deckIds, cols = 'card_id, deck_id, rating, due_at, interval_days, ease, reps, lapses') {
+  async function userStates(userId, deckIds, cols = 'card_id, deck_id, rating, due_at, interval_days, ease, reps, lapses, updated_at') {
     if (!userId || !deckIds.length) return [];
     return fetchAll(() => db().from('anki_card_states').select(cols).eq('user_id', userId).in('deck_id', deckIds));
   }
@@ -182,7 +182,7 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
       const byId = new Map(rows.map(r => [r.id, r]));
       const cards = chosen.map(id => byId.get(id)).filter(Boolean).map(c => {
         const s = stateOf.get(c.id);
-        return { ...c, state: s ? { rating: s.rating, interval_days: s.interval_days, ease: s.ease, reps: s.reps, lapses: s.lapses, due_at: s.due_at } : null };
+        return { ...c, state: s ? { rating: s.rating, updated_at: s.updated_at, interval_days: s.interval_days, ease: s.ease, reps: s.reps, lapses: s.lapses, due_at: s.due_at } : null };
       });
       res.json({ deck: { id: deck.id, name: deck.name }, cards, counts: { due: dueIds.length, new: newIds.length, total: index.length } });
     } catch (err) {

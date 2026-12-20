@@ -6317,8 +6317,11 @@ app.post('/api/amboss-qbank/rate', requireAuth, async (req, res) => {
   if (!/^AQB-[A-Z0-9-]+$/.test(id)) return res.status(400).json({ error: 'Bad question id.' });
   if (!MEDWORLD_RATINGS.includes(rating)) return res.status(400).json({ error: `rating must be one of: ${MEDWORLD_RATINGS.join(', ')}` });
   try {
-    const { data, error } = await supabase.from('amboss_qbank_answers')
-      .update({ rating }).eq('user_id', req.userId).eq('question_id', id).select('question_id');
+    const save = patch => supabase.from('amboss_qbank_answers')
+      .update(patch).eq('user_id', req.userId).eq('question_id', id).select('question_id');
+    let { data, error } = await save({ rating, rated_at: new Date().toISOString() });
+    // Keep rating available while the nullable timestamp migration rolls out.
+    if (error?.message?.includes('rated_at')) ({ data, error } = await save({ rating }));
     if (error) {
       if (aqbRatingMissing(error)) return res.json({ ok: false, reason: 'missing_column' });
       throw error;
@@ -6564,15 +6567,19 @@ async function faRatingsMine(userId, mode) {
   if (!supabase) return { ratings: {} };
   try {
     const out = {};
+    const ratedAt = mode === 'mehlman_recall' ? {} : undefined;
     for (let from = 0; from < 20000; from += 1000) {
       const { data, error } = await supabase.from('fa_question_ratings')
-        .select('question_id, rating').eq('user_id', userId).eq('mode', mode)
+        .select(ratedAt ? 'question_id, rating, updated_at' : 'question_id, rating').eq('user_id', userId).eq('mode', mode)
         .order('question_id', { ascending: true }).range(from, from + 999);
       if (error) return { ratings: {}, reason: isMissingTable(error, 'fa_question_ratings') ? 'missing_table' : 'failed' };
-      (data || []).forEach(r => { out[r.question_id] = r.rating; });
+      for (const r of data || []) {
+        out[r.question_id] = r.rating;
+        if (ratedAt) ratedAt[r.question_id] = r.updated_at;
+      }
       if (!data || data.length < 1000) break;
     }
-    return { ratings: out };
+    return { ratings: out, ratedAt };
   } catch (err) {
     console.warn('[fa ratings mine] failed —', err.message);
     return { ratings: {}, reason: 'failed' };
@@ -15083,11 +15090,12 @@ app.get('/api/hy-flashcards/ratings', requireAuth, async (req, res) => {
 
     const { data, error } = await supabase
       .from('hy_flashcard_ratings')
-      .select('card_id, rating')
+      .select('card_id, rating, updated_at')
       .eq('user_id', req.userId)
       .in('card_id', cardIds);
     if (error) throw error;
-    res.json({ ratings: Object.fromEntries((data || []).map(r => [r.card_id, r.rating])) });
+    res.json({ ratings: Object.fromEntries((data || []).map(r => [r.card_id, r.rating])),
+      ratedAt: Object.fromEntries((data || []).map(r => [r.card_id, r.updated_at])) });
   } catch (err) {
     console.warn('[hy-flashcards ratings] unavailable —', err.message);
     res.json({ ratings: {} });

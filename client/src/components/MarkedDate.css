@@ -1,0 +1,8 @@
+.marked-date { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 4px; color-scheme:dark; }
+.marked-date label { display:grid; gap:6px; flex:1 1 145px; min-width:0; font-size:14px; font-weight:600; }
+.marked-date label:first-child { flex-basis:190px; }
+.marked-date label input, .marked-date label select {
+  box-sizing:border-box; width:100%; min-width:0; min-height:42px; padding:8px;
+  font:inherit; color:inherit; background:#0c1626; border:1px solid #455875; border-radius:9px;
+}
+.marked-date small { flex-basis:100%; color:#bbc9df; }

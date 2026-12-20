@@ -40,14 +40,17 @@ export function syncRecall({ subject, ids, data, ratingKeys, save, status, reque
     for (const i of ids) if (data[i]?.pending) send(i)
     try {
       const response = await request('/api/fa-ratings/mine?mode=' + mode)
-      const { ratings, reason } = await response.json()
+      const { ratings, reason, ratedAt } = await response.json()
       if (!response.ok || reason || !ratings) throw new Error('Ratings unavailable')
       let changed = false
       for (const i of ids) {
         if (touched.has(i) || data[i]?.pending) continue
         const rating = ratingKeys.indexOf(ratings[questionId(i)])
-        if (rating > 0 && data[i]?.rating !== rating) {
+        const stamp = ratedAt?.[questionId(i)]
+        if (rating > 0 && (data[i]?.rating !== rating || (stamp && stamp !== data[i]?.ratedAt))) {
           data[i] = { ...data[i], rating }
+          if (stamp) data[i].ratedAt = stamp
+          else delete data[i].ratedAt
           changed = true
         }
       }
