@@ -80,8 +80,12 @@ test('explanation paragraphs preserve medical abbreviations and decimal values',
   const render = runInNewContext('(' + html.slice(html.indexOf('function explanation('), html.indexOf('const biochemFigures=')) + ')');
   assert.equal(render('H. pylori causes ulcers. Vitamin K. Levels reached 1.5 mg/L.'),
     '<p>H. pylori causes ulcers.</p><p>Vitamin K.</p><p>Levels reached 1.5 mg/L.</p>');
+  assert.equal(render('Low iron reduces uptake. Iron drops.', 'Iron'), '<p>Low <mark>iron</mark> reduces uptake.</p><p>Iron drops.</p>');
+  assert.equal(render('Iron deficiency', 'Iron deficiency anaemia'), '<p>Iron deficiency</p>');
+  assert.equal(render('Glucagon', 'agon'), '<p>Glucagon</p>');
   for (const { cards } of banks) {
-    for (const { why } of cards) {
+    for (const { why, a } of cards) {
+      assert.equal(render(why,a).replaceAll(/<\/?mark>/g,''), render(why));
       assert.equal(render(why).replaceAll('</p><p>', ' ').slice(3,-4), why);
     }
   }
@@ -89,10 +93,10 @@ test('explanation paragraphs preserve medical abbreviations and decimal values',
 
 test('review has its own pausable timer and waits for a rating', () => {
   let now = 0, nextTick, nextQuestion, timeouts = 0;
-  const element = { classList: {toggle(){}}, style: {}, setAttribute(){} };
+  const element = { showModal(){this.open=true}, getBoundingClientRect:()=>({top:0}), classList: {toggle(){}}, style: {}, setAttribute(){} };
   element.parentElement = element;
   const context = {
-    ids:[4,5], at:0, view:0, rapid:false, revealed:false, modal:{open:false}, viewer:{open:false},
+    window:{innerHeight:800}, ids:[4,5], at:0, view:0, rapid:false, revealed:false, modal:{open:false}, viewer:{open:false},
     finishReview(){nextQuestion="rating"}, document:{hidden:false,querySelector:()=>null,querySelectorAll:()=>[]}, $:()=>element,
     read:()=>false, performance:{now:()=>now},
     setTimeout(fn){nextTick=fn}, clearTimeout(){nextTick=null},
@@ -106,10 +110,11 @@ test('review has its own pausable timer and waits for a rating', () => {
   context.showReview();
   assert.equal(element.textContent,'20s');
   now+=8000;
-  context.togglePause();
+  context.setPaused(true);
+  assert.equal(element.open,true);
   assert.equal(nextTick,null);
   now+=40000;
-  context.togglePause();
+  context.setPaused(false);
   assert.equal(element.textContent,'12s');
   now+=11999;
   nextTick();
