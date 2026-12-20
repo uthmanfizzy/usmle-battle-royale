@@ -74,3 +74,27 @@ test('NBME 7 preserves all 200 scans and excludes the uncertain MRI key', () => 
     if (q !== review) assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
   }
 });
+
+test('NBME 31 preserves all scans and excludes both missing keys from scoring', () => {
+  const blocks = json('../src/data/nbme/step1Form31.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [49, 50, 50, 49]);
+  const review = blocks.flatMap(b => b.reviewOnly ? [b.reviewOnly] : []);
+  assert.deepEqual(review.map(q => q.id), ['b1-q41', 'b4-q08']);
+  assert.ok(review.every(q => q.answer === null));
+  const scored = blocks.flatMap(b => b.questions);
+  assert.ok(scored.every(q => Number.isInteger(q.answer) && q.options[q.answer]?.t && q.explain.length));
+  const images = Array.from({ length: 8 }, (_, i) => json('../public/nbme-step1/form31/' + i + '.json')).flat();
+  assert.equal(images.length, 200);
+  const all = [...scored, ...review].sort((a, b) => a.scan.n - b.scan.n);
+  assert.equal(new Set(all.map(q => q.stem)).size, 200);
+  all.forEach((q, i) => {
+    assert.equal(q.id, 'b' + (Math.floor(i / 50) + 1) + '-q' + String(i % 50 + 1).padStart(2, '0'));
+    assert.equal(q.sourceNumber, i % 50 + 1);
+    assert.equal(q.scan.form, 31);
+    assert.equal(q.scan.n, i + 1);
+    assert.ok(q.stem && q.options.every(o => o.t));
+    const image = Buffer.from(images[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  });
+});
