@@ -311,6 +311,7 @@ const step1Loaders = {
   1: () => import('./step1.json'),
   2: () => import('./step1Form2.json'),
   3: () => import('./step1Form3.json'),
+  4: () => import('./step1Form4.json'),
   5: () => import('./step1Form5.json'),
   6: () => import('./step1Form6.json'),
   7: () => import('./step1Form7.json'),
@@ -321,6 +322,7 @@ const step1Loaders = {
   16: () => import('./step1Form16.json'),
   17: () => import('./step1Form17.json'),
   18: () => import('./step1Form18.json'),
+  19: () => import('./step1Form19.json'),
   20: () => import('./step1Form20.json'),
   21: () => import('./step1Form21.json'),
   22: () => import('./step1Form22.json'),
@@ -338,9 +340,13 @@ const step1Loaders = {
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
-    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [7, 15, 24, 29].includes(number) ? 199 : 200,
+    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [4, 7, 15, 19, 24, 29].includes(number) ? 199 : 200,
     unscored: number === 18,
-    blurb: number === 18
+    blurb: number === 4
+      ? '199 scored questions. Both decks omit Block 2 question 1. Scoring follows the highlighted answers. Only two slides include written notes. Check transcriptions against the scans.'
+      : number === 19
+      ? '199 scored questions. Both PDFs omit Block 2 question 4. The answer PDFs highlight correct choices without written explanations. Check exported text against the scans, especially figures and tables.'
+      : number === 18
       ? 'Four blocks of 50 questions. No answer key is available. Your selections are saved in this browser for review. Select a letter again to clear it.'
       : number === 13
       ? '190 scored questions with study notes adapted from the supplied FeedUrBrain PDF. Seven questions are missing from the slides. Block 2 questions 23 and 31 have conflicting keys, and Block 4 question 50 has no key. All three are available for review only. Check transcriptions against the scans.'

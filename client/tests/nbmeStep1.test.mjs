@@ -195,3 +195,58 @@ test('NBME 18 offers 200 unscored practice items with matching scans and no grad
     }
   }
 });
+
+test('NBME 4 skips only Block 2 question 1 and keeps scan and answer numbering aligned', () => {
+  const blocks = json('../src/data/nbme/step1Form4.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [50, 49, 50, 50]);
+  const pages = Array.from({ length: 8 }, (_, i) => json('../public/nbme-step1/form4/' + i + '.json'));
+  assert.deepEqual(pages.map(p => p.length), [25, 25, 25, 25, 25, 25, 25, 24]);
+  const images = pages.flat();
+  const questions = blocks.flatMap(b => b.questions);
+  assert.equal(new Set(questions.map(q => q.stem)).size, 199);
+  for (const [i, q] of questions.entries()) {
+    const source = i < 50 ? i : i + 1;
+    assert.equal(q.id, 'b' + (Math.floor(source / 50) + 1) + '-q' + String(source % 50 + 1).padStart(2, '0'));
+    assert.equal(q.sourceNumber, source % 50 + 1);
+    assert.equal(q.scan.form, 4);
+    assert.equal(q.scan.n, i + 1);
+    assert.ok(q.stem && q.options.every(o => o.t) && Number.isInteger(q.answer) && q.options[q.answer]);
+    const image = Buffer.from(images[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
+  // Use the highlighted row or figure label, even when the screenshot shows another selection.
+  assert.equal(questions[1].answer, 3);
+  assert.equal(questions[20].answer, 7);
+  assert.equal(questions[58].answer, 3);
+  assert.equal(questions.filter(q => q.explain.length).length, 2);
+});
+
+test('NBME 19 skips only Block 2 question 4 and keeps scan and answer numbering aligned', () => {
+  const blocks = json('../src/data/nbme/step1Form19.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [50, 49, 50, 50]);
+  const pages = Array.from({ length: 8 }, (_, i) => json('../public/nbme-step1/form19/' + i + '.json'));
+  assert.deepEqual(pages.map(p => p.length), [25, 25, 25, 25, 25, 25, 25, 24]);
+  const images = pages.flat();
+  const questions = blocks.flatMap(b => b.questions);
+  assert.equal(new Set(questions.map(q => q.stem)).size, 199);
+  for (const [i, q] of questions.entries()) {
+    const source = i < 53 ? i : i + 1;
+    assert.equal(q.id, 'b' + (Math.floor(source / 50) + 1) + '-q' + String(source % 50 + 1).padStart(2, '0'));
+    assert.equal(q.sourceNumber, source % 50 + 1);
+    assert.equal(q.scan.form, 19);
+    assert.equal(q.scan.n, i + 1);
+    assert.ok(q.stem && q.options.every(o => o.t) && Number.isInteger(q.answer) && q.options[q.answer]);
+    const image = Buffer.from(images[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
+  // The answer slides highlight the second column for these questions.
+  for (const [id, answer] of [['b3-q31', 8], ['b4-q48', 5]]) {
+    const q = questions.find(item => item.id === id);
+    assert.equal(q.options.length, 10);
+    assert.equal(q.answer, answer);
+  }
+  assert.equal(questions[2].answer, 3);
+  assert.equal(questions[150].sourceNumber, 2);
+});
