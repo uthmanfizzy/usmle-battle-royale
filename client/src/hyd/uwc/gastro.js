@@ -7,6 +7,7 @@
  * (by letter), a plain explanation `x` and recall-style `hy` points.
  * Case format: see ./nephro.js. Run tools/uwc-check.mjs after editing.
  */
+import { gastroFacts } from './gastroFacts.js';
 import a from './gastroA.js';
 import b from './gastroB.js';
 import c from './gastroC.js';
@@ -34,7 +35,8 @@ export const UWC_GASTRO_CHAPTERS = [
   { id: 'uwc-gi-nutr', name: 'Nutrition & vitamins', icon: '🥗', blurb: 'Vitamins, minerals, deficiency states', tint: '163, 230, 53' },
 ];
 
-export const UWC_GASTRO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j];
+export const UWC_GASTRO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j]
+  .map(c => ({ ...c, extraFact: gastroFacts[c.src] }));
 // `name` is what the results list shows; the answer is the most useful label.
 const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
 export const UWC_GASTRO_BY_ID = Object.fromEntries(UWC_GASTRO_CASES.map(c => [c.id, { ...c, name: nameFor(c) }]));

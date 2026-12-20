@@ -1283,7 +1283,7 @@ function cluesOf(stem, notes) {
     .map(p => ({ clue: p, why: notes[p] }));
 }
 
-function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null, title = null, gave = null }) {
+function StructuredExp({ x, extraFact, hy, rows, pick, showLabel, recall = true, vs = null, title = null, gave = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
@@ -1349,6 +1349,12 @@ function StructuredExp({ x, hy, rows, pick, showLabel, recall = true, vs = null,
               </li>
             ))}
           </ul>
+        </section>
+      )}
+      {extraFact && (
+        <section className="uwc-exp-sec uwc-exp-sec--fact">
+          <h4>What other things the USMLE can test by this topic?</h4>
+          <p>{extraFact}</p>
         </section>
       )}
       {cards.length > 0 && (
@@ -2040,6 +2046,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             ) : tools ? (
               <StructuredExp
                 x={q?.x || c.learn?.plain}
+                extraFact={bank.mode === 'uw_concise' ? c.extraFact : null}
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
                 vs={bank.hyf && vsId && vsText && !choices.some(o => o.key === vsId && whyOf(o.key)) ? { name: shortName(bank.byId[vsId]) || vsId, text: vsText } : null}

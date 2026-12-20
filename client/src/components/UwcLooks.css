@@ -258,6 +258,9 @@
 .uwc-recall-body, .uwc-exp-nots li > div { font-family: var(--uwc-font); }
 .uwc-recall-body { display: grid; gap: 4px; font-size: calc(var(--uwc-size, 18px) * 0.9); line-height: var(--uwc-lh, 1.6); color: var(--hq-text-2); }
 .uwc-recall-card:disabled { opacity: 1; }
+.uwc-exp-sec--fact { border-left: 3px solid var(--hq-cyan); }
+.uwc-exp-sec--fact h4 { text-transform: none; letter-spacing: normal; font-size: 1em; color: var(--hq-text); }
+.uwc-exp-sec--fact p { margin: 0; color: var(--hq-text); }
 /* HY Fun: "How it differs" between the explanation and the why-nots. */
 .uwc-exp-sec--vs { border-left: 3px solid var(--hq-violet); }
 .uwc-exp-sec--vs h4 span { color: var(--hq-violet); }
