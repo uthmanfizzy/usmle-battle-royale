@@ -1,6 +1,7 @@
 'use strict';
 // node server/faalgo/check.js — validates every FA Clinical Algorithms bank and
 // prints the coverage tracker (per algorithm, difficulty mix, question types).
+// FAALGO_ONLY=cardio,gi node server/faalgo/check.js checks just those chapters.
 const { BANKS, CHAPTERS, DIFFS, TYPES } = require('./index');
 
 let problems = 0;
@@ -9,7 +10,9 @@ const isText = (v) => typeof v === 'string' && v.trim().length > 0;
 const textOrList = (v) => v === undefined || isText(v) || (Array.isArray(v) && v.length && v.every(isText));
 
 const ids = new Set();
+const ONLY = process.env.FAALGO_ONLY ? process.env.FAALGO_ONLY.split(',') : null;
 for (const ch of CHAPTERS) {
+  if (ONLY && !ONLY.includes(ch.id)) continue;
   const bank = BANKS[ch.id];
   const stems = new Set();
   let longest = 0;
