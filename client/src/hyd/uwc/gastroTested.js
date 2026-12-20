@@ -1,6 +1,5 @@
 /**
- * MW Concise · Gastroenterology: "What other things the USMLE can test by this
- * topic?" for each case, keyed by case id. Each row is
+ * MW Concise · Gastroenterology: "What else could the USMLE ask?" for each case, keyed by case id. Each row is
  *   [fact with **bold** keywords, ...refs]
  * where a ref names the related question the fact was taken from:
  *   'PU:<id>'   Past USMLE (HY Fun), id = `<paper id>-<index>` as in PastUsmle.jsx

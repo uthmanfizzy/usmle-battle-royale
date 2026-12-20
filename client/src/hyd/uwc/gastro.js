@@ -37,7 +37,7 @@ export const UWC_GASTRO_CHAPTERS = [
 ];
 
 // extraFact (./gastroFacts.js) and tested (./gastroTested.js) feed the
-// "What other things the USMLE can test by this topic?" section.
+// "What else could the USMLE ask?" section.
 export const UWC_GASTRO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j]
   .map(c => ({ ...c, extraFact: gastroFacts[c.src], ...(TESTED[c.id] ? { tested: TESTED[c.id] } : {}) }));
 // `name` is what the results list shows; the answer is the most useful label.
