@@ -55,6 +55,8 @@ CREATE TABLE IF NOT EXISTS amboss_qbank_answers (
 -- Recall rating (added after the first release; safe on an existing table):
 -- the same six self-assessments as Medworld and the Journey.
 ALTER TABLE amboss_qbank_answers ADD COLUMN IF NOT EXISTS rating TEXT;
+-- Separate from answered_at because students can re-rate without answering.
+ALTER TABLE amboss_qbank_answers ADD COLUMN IF NOT EXISTS rated_at TIMESTAMPTZ;
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'amboss_qbank_answers_rating_check') THEN

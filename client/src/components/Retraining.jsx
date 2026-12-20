@@ -1,3 +1,5 @@
+import { useMarkedDate } from './MarkedDate';
+import { StudyExportDialog } from './StudyExport';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { getToken, getIdentity } from '../auth';
 import { MODE_NAMES, RATINGS } from '../gaps/gaps';
@@ -19,7 +21,7 @@ const media = src => {
   return /^(https?:\/\/|\/(?!\/)|data:image\/)/i.test(url) ? url : null;
 };
 
-function Setup({items, start, notice, reload}) {
+function Setup({items, exam, start, notice, reload}) {
   const [filters, setFilters] = useState(initial);
   const [excluded, setExcluded] = useState([]);
   const [caps, setCaps] = useState({});
@@ -27,20 +29,25 @@ function Setup({items, start, notice, reload}) {
   const [balanced, setBalanced] = useState(true);
   const update = patch => setFilters(f => ({...f, ...patch}));
   const modes = useMemo(() => [...byMode(items).keys()].sort((a,b) => name(a).localeCompare(name(b))), [items]);
-  const pools = useMemo(() => byMode(filterItems(items, filters)), [items, filters]);
+  const dates = useMarkedDate(items);
+  const dated = dates.filtered;
+  const pools = useMemo(() => byMode(filterItems(dated, filters)), [dated, filters]);
   const counts = useMemo(() => {
-    const rows = filterItems(items, {...filters, ratings:weak});
+    const rows = filterItems(dated, {...filters, ratings:weak});
     const totals = {}, kg = {};
     for (const row of rows) {
       if (!excluded.includes(row.mode)) totals[row.rating] = (totals[row.rating] || 0) + 1;
       if (row.rating === 'knowledge_gap') kg[row.mode] = (kg[row.mode] || 0) + 1;
     }
     return {totals,kg};
-  }, [items, filters, excluded]);
+  }, [dated, filters, excluded]);
   const included = modes.filter(m => !excluded.includes(m) && pools.has(m) && (!caps[m] || Number(caps[m])));
   const total = included.reduce((n,m) => n + Math.min(Number(caps[m] || Infinity), pools.get(m).length), 0);
   const n = size === 'all' ? total : Math.min(total, Number(size));
+  const [exporting, setExporting] = useState(false);
+  const block = useMemo(() => mix(pools, excluded, caps, n, balanced), [pools, excluded, caps, n, balanced]);
   function reset() {
+    dates.reset();
     setFilters(initial); setExcluded([]); setCaps({}); setSize('20'); setBalanced(true);
   }
   return <>
@@ -65,6 +72,7 @@ function Setup({items, start, notice, reload}) {
             <button className="rt-link" onClick={() => update({ratings:['knowledge_gap']})}>Knowledge Gaps only</button>
             <button className="rt-link" onClick={() => update({ratings:weak})}>All four</button>
           </div>
+          {dates.control}
           <hr />
           <h2>Question length</h2>
           <div className="rt-picks rt-length">
@@ -111,9 +119,11 @@ function Setup({items, start, notice, reload}) {
         <h2>Mix</h2>
         <div className="rt-bar">{[true,false].map(v => <button key={String(v)} aria-pressed={v === balanced} onClick={() => setBalanced(v)}>{v ? 'Even split' : 'Random'}</button>)}</div>
         <p>{balanced ? 'Take turns across modes, then fill from those with questions left.' : 'Give every matched question the same chance within your caps.'}</p>
-        <button className="rt-primary" disabled={!n} onClick={() => start(mix(pools,excluded,caps,n,balanced))}>
+        <button className="rt-primary" disabled={!n} onClick={() => start(block)}>
           {n ? 'Start ' + n + (n===1?' question':' questions') + ' →' : 'No questions selected'}
         </button>
+        <button className="rt-link" disabled={!n} onClick={() => setExporting(true)}>Export block to ChatGPT or Claude ↗</button>
+        {exporting && <StudyExportDialog scope="retraining" step={exam} localItems={block} onExit={() => setExporting(false)} />}
         <small>Fully Understood and Long-term Memory stay out of the pool. New ratings update the original mode.</small>
       </aside>
     </div>}
@@ -226,7 +236,7 @@ export default function Retraining({onExit}) {
       study.count(right, [item.q, item.labs], item.mode);
       const next = {...run,index:run.index+1,retired:run.retired+Number(!weak.includes(key))};
       setState(s => ({...s,items:weak.includes(key)
-        ? s.items.map(q => q.key === item.key ? {...q, rating:key} : q)
+        ? s.items.map(q => q.key === item.key ? {...q, rating:key, at:new Date().toISOString()} : q)
         : s.items.filter(q => q.key !== item.key)}));
       setRun(next);
       if (next.index === next.block.length) study.flush();
@@ -248,7 +258,7 @@ export default function Retraining({onExit}) {
             {step === 1 ? 'Step 1' : 'Step 2 CK'}
           </button>)}
         </div>
-        <Setup key={exam} items={examItems} reload={reload}
+        <Setup key={exam} exam={exam} items={examItems} reload={reload}
           notice={(state.missing || state.problems.length) ? <p role="status" className="rt-warning">
             {state.missing ? num(state.missing) + ' items lack a usable question or answer. ' : ''}
             {state.problems.length ? 'Some sources were unavailable: ' + state.problems.join(', ') : ''}</p> : null}

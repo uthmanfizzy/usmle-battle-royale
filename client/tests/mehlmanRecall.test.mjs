@@ -205,3 +205,10 @@ test('rapid MCQs, rapid flashcards and standard questions resume independently',
     assert.deepEqual({...mode(name, choices)}, {rapid, isMCQ, sessionKey});
   }
 });
+
+test('sync refreshes the rating date when a question is marked the same way again', async () => {
+  const data = {0:{rating:1,ratedAt:'2026-03-01T12:00:00Z'}};
+  const stamp = '2026-03-10T12:00:00Z';
+  await setup(data, async () => ok({ratings:{'hemeonc-1':'knowledge_gap'},ratedAt:{'hemeonc-1':stamp}})).load();
+  assert.equal(data[0].ratedAt,stamp);
+});

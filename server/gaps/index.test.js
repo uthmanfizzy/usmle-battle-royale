@@ -16,6 +16,8 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
     ],
     medworld_question_ratings: [{ user_id: 'me', question_id: '4', rating: 'long_term_memory',
       questions: { game_modes: ['medworld'], question: 'Example', category: 'Cardiology', choices: ['a', 'b'], correct: 'B' } }],
+    amboss_qbank_answers: [{user_id:'me', question_id:'AQB-1', rating:'knowledge_gap', rated_at:'2026-04-05T11:00:00Z'}],
+    amboss_qbank: [{id:'AQB-1', stem:'Example', choices:['test'], correct:'A'}],
     journey_question_ratings: [{ user_id: 'me', source: 'boss', question_id: '5', rating: 'somewhat_know' }],
     boss_questions: [{ id: '5', subject: 'Renal', question: 'Example', options: ['test'], correct: 'A' }],
   };
@@ -43,11 +45,14 @@ test('My Gaps can request strong ratings and Journey while the default stays wea
   assert.equal(weak.medworld.length, 0);
   const all = await (await fetch(url + '?scope=all')).json();
   assert.deepEqual(all.problems, []);
-  assert.deepEqual(all.fa.map(r => r.id), ['1', '2', micro.id, '5']);
+  assert.deepEqual(all.fa.map(r => r.id), ['1', '2', micro.id, '5', 'AQB-1']);
   assert.equal(all.fa[2].system, 'Microbiology & Infectious Disease');
   assert.equal(all.fa[2].a, micro.answer);
   assert.equal(all.fa[3].system, 'Renal');
   assert.equal(all.fa[3].a, 'test');
+  assert.equal(all.fa[4].at, '2026-04-05T11:00:00Z');
+  const play = await (await fetch(url + '?scope=retraining')).json();
+  assert.equal(play.fa.find(i => i.id === 'AQB-1').at, all.fa[4].at);
   assert.equal(all.medworld[0].a, 'b');
   const scoped = modes => fetch(url + '?scope=all&modes=' + modes).then(res => res.json());
   const words = await scoped('hy_words');

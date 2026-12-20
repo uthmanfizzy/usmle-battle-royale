@@ -19,6 +19,7 @@ export { RATINGS };
 const WEIGHT = Object.fromEntries(RATINGS.map(r => [r.key, r.weight]));
 
 export const MODE_NAMES = {
+  retraining: 'Retraining block',
   amboss_qbank: 'AMBOSS Qbank', cms_forms: 'CMS Forms', nbme_forms: 'NBME Forms', hy_flashcards: 'HY Flashcards', anki: 'Anki',
   saudi_mle: 'Saudi MLE', ore_lds: 'ORE / LDS', mehlman_rapid_fire: 'Mehlman Rapid Fire',
   mehlman_rapid_fire_step2: 'Mehlman Rapid Fire Step 2', oet: 'OET', clinical: 'Clinical',
@@ -266,7 +267,7 @@ export async function loadDeckRatings(deck) {
     for (const card of cards) {
       if (seen.has(card.id)) continue;
       seen.add(card.id);
-      items.push({ mode: 'anki', id: card.id, rating: card.state.rating, system: card.subdeck || deck.name,
+      items.push({ mode: 'anki', id: card.id, rating: card.state.rating, at: card.state.updated_at, system: card.subdeck || deck.name,
         q: cardText(card.front_html), a: cardText(card.back_html) });
     }
     if (cards.length < 500 || seen.size <= offset) break;
