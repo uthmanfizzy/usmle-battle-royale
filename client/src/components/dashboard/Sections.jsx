@@ -1,3 +1,4 @@
+import PrayerTimer from '../../prayers/PrayerTimer';
 import { lazy, Suspense } from 'react';
 
 // Keep the shell and its navigation usable while a tab is downloading.
@@ -64,6 +65,8 @@ export function HomeSection({ user, homeImages, navCards, onViewAllNews, withWel
             </div>
           </div>
         )}
+
+        <PrayerTimer />
 
         {/* News Feed — up to 3 most recent real announcements, fed by the
             list the parent shell already fetches (no extra API call). The

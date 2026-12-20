@@ -1,3 +1,4 @@
+import { usePrayerSettings } from '../../prayers/preferences';
 import PrayerTimer from '../../prayers/PrayerTimer';
 import { useNavigate } from 'react-router-dom';
 import { Fragment, useEffect, useRef, useState } from 'react';
@@ -159,7 +160,11 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
     today,
   };
 
-  const s = L.s;
+  // Make room in the painting's design coordinates between the cards
+  // and the two daily panels. Keep the original layout when switched off.
+  const { dashboard, place } = usePrayerSettings();
+  const prayerSpace = dashboard && place ? 110 : 0;
+  const s = Math.min(L.s, L.vh / (H + prayerSpace));
   const cards = [CardProfile, CardLeaderboards, CardClans, CardNews];
 
   return (
@@ -177,7 +182,6 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
 
       {!L.mobile ? (
         <>
-          <PrayerTimer floating />
           <nav className="mvm-side" aria-label="Main" style={{ width: 207 * s }}>
             <div className="mvm-side-top" style={{ transform: `scale(${s})` }}>{SidebarTop(V)}</div>
             <div className="mvm-side-bot" style={{ transform: `scale(${s})` }}>{SidebarBottom(V)}</div>
@@ -191,9 +195,10 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
           <div className="mvm-tr" style={{ transform: `scale(${s})` }}>{Chips(V)}</div>
           <div className="mvm-bl" style={{ transform: `scale(${s})` }}>
             <div style={{ position: 'absolute', left: 0, top: -470, width: W, height: H }}>
-              <nav aria-label="Main menu" style={{ position: 'absolute', left: 235, top: 478, display: 'flex', gap: 26 }}>
+              <nav aria-label="Main menu" style={{ position: 'absolute', left: 235, top: 478 - prayerSpace, display: 'flex', gap: 26 }}>
                 {cards.map((C, i) => <Fragment key={i}>{C(V)}</Fragment>)}
               </nav>
+              {prayerSpace > 0 && <div className="mvm-schedule"><PrayerTimer /></div>}
               <div style={{ position: 'absolute', left: 235, top: 657 }}>{EventPanel(V)}</div>
               <div style={{ position: 'absolute', left: 1005, top: 657 }}>{TodayPanel(V)}</div>
             </div>
@@ -205,7 +210,6 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
           <div className="mvm-m-top">
             <Fit w={440} h={76} x={1216} y={16}>{Chips(V)}</Fit>
           </div>
-          <PrayerTimer />
           <Fit w={600} h={300} x={250} y={138}>
             {Welcome(V)}
             {Beat(V)}
@@ -216,6 +220,7 @@ export default function MoonlitMenu({ user, announcements = [], unread = 0, onTa
               <div style={{ position: 'absolute', left: -250, top: -138 }}>{FxCanvas(V)}</div>
             </div>
           </Fit>
+          <PrayerTimer />
           <nav className="mvm-m-cards" aria-label="Main menu">
             {cards.map((C, i) => (
               <Fit key={i} w={332} h={148}><div style={{ position: 'absolute', left: 0, top: 0 }}>{C(V)}</div></Fit>

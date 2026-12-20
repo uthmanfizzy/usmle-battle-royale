@@ -1,3 +1,5 @@
+import { createPortal } from 'react-dom';
+import scheduleStyles from '../prayers/dashboard.css?inline';
 import PrayerTimer from '../prayers/PrayerTimer';
 import { useNavigate } from 'react-router-dom';
 import { useLayoutEffect, useState, useRef } from 'react';
@@ -119,6 +121,20 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
     return () => scene.removeEventListener('click', handleClick);
   }, [scene, page, onTab, onLogout, isAdmin, navigate]);
 
+  // The forest has its own document and scales its dashboard to fit.
+  const prayerSlot = scene?.getElementById('prayerSlot');
+  useLayoutEffect(() => {
+    if (!prayerSlot) return;
+    const style = scene.createElement('style');
+    style.textContent = scheduleStyles;
+    scene.head.appendChild(style);
+    const observer = new ResizeObserver(() => {
+      scene.defaultView?.dispatchEvent(new scene.defaultView.Event('resize'));
+    });
+    observer.observe(prayerSlot);
+    return () => { observer.disconnect(); style.remove(); };
+  }, [scene, prayerSlot]);
+
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   useLayoutEffect(() => {
@@ -135,7 +151,7 @@ export default function ForestMenu({ user, announcements, unread, onTab, onLogou
   </div>;
   return (
     <div className="forest-pending" style={{ position: 'relative', height: '100dvh', display: 'flex', flexDirection: 'column' }}>
-      {page === 'home' && <PrayerTimer floating />}
+      {page === 'home' && prayerSlot && createPortal(<PrayerTimer />, prayerSlot)}
       {!ready && <div className="screen entry-screen forest-pending" role="status" aria-label="Loading forest">
         <div className="spinner" style={{ width: 52, height: 52 }} />
       </div>}

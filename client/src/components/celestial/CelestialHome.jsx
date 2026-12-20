@@ -52,7 +52,6 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
 
   return (
     <div className="ch">
-      <PrayerTimer />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="ch-hero" aria-label="Welcome">
         <div className="ch-art" aria-hidden="true">
@@ -137,6 +136,8 @@ export default function CelestialHome({ user, announcements = [], onTab, onPlay,
             </div>
           ))}
         </div>
+
+        <PrayerTimer />
 
         <div className="ch-row">
           {/* ── Latest news (the design's "Upcoming event") ─────────── */}

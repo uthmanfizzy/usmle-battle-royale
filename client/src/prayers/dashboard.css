@@ -1,0 +1,135 @@
+/* A dashboard row with a compact two-line layout for narrow columns. */
+.pt-schedule {
+  --pt-ink: #fff8e6;
+  --pt-muted: #d6ccba;
+  --pt-accent: #ffdb91;
+  --pt-line: #e8bc7445;
+  --pt-glow: #e8bc7420;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) 4fr minmax(136px, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 22px;
+  border: 1px solid var(--pt-line);
+  border-radius: 14px;
+  background: linear-gradient(115deg, #282031, #171623);
+  color: var(--pt-ink);
+  font: 500 14px/1.25 system-ui, sans-serif;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.pt-place { display: flex; align-items: center; min-width: 0; gap: 12px; }
+.pt-place svg { width: 32px; flex: none; color: var(--pt-accent); }
+.pt-place div { min-width: 0; }
+.pt-place strong { display: block; font-size: 16px; }
+.pt-place span, .pt-until span { display: block; font-size: 13px; color: var(--pt-muted); }
+.pt-place span { margin-top: 3px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.pt-until { text-align: right; }
+.pt-until strong { display: block; color: var(--pt-accent); font-size: 22px; letter-spacing: .03em; }
+.pt-schedule .pt-times {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  color: var(--pt-muted);
+  text-align: center;
+  border-inline: 1px solid var(--pt-line);
+  padding-inline: 12px;
+}
+.pt-schedule .pt-times > div { padding: 6px 0; }
+.pt-schedule .pt-times strong { display: block; color: var(--pt-ink); font-size: 18px; margin-top: 3px; }
+.pt-schedule .pt-times [aria-current] {
+  background: var(--pt-glow);
+  box-shadow: inset 0 0 0 1px var(--pt-line);
+  border-radius: 9px;
+}
+.pt-schedule .pt-times [aria-current],
+.pt-schedule .pt-times [aria-current] strong { color: var(--pt-accent); }
+
+:is(.ch-body, .dash-content-col, .mvm-m):has(> .pt-schedule), #prayerSlot { container-type: inline-size; }
+.ch-body .pt-schedule {
+  --pt-ink: #f5efff;
+  --pt-muted: #c3b5e4;
+  --pt-accent: #e0c2ff;
+  --pt-line: #a27df64d;
+  --pt-glow: #975bff33;
+  font-family: inherit;
+  background: radial-gradient(ellipse at 0 0, #492b8255, transparent 65%), linear-gradient(125deg, #171034, #0e0b25 65%, #211144);
+  border-radius: 0;
+  clip-path: polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+}
+.ch-body .pt-place strong { text-transform: uppercase; letter-spacing: .07em; color: #c9b3ff; font-size: 14px; }
+@media (max-width: 760px) {
+  .ch-body .pt-schedule { order: -1; }
+}
+.mvm .pt-schedule, .mvm .pt-schedule * { box-sizing: border-box; }
+.mvm .pt-schedule {
+  font-family: inherit;
+  --pt-line: #dbb57388;
+  --pt-muted: #e0d8cf;
+  background: linear-gradient(115deg, #202f64f5, #121d46f5 65%, #263261f5);
+}
+.mvm-schedule { position: absolute; left: 235px; top: 541px; width: 1406px; }
+.mvm-schedule .pt-schedule { height: 91px; font-size: 21px; padding: 8px 30px; }
+.mvm-schedule .pt-place strong, .mvm-schedule .pt-times strong { font-size: 26px; }
+.mvm-schedule .pt-place span, .mvm-schedule .pt-until span { font-size: 20px; }
+.mvm-schedule .pt-until strong { font-size: 28px; }
+.mvm-schedule .pt-place svg { width: 40px; }
+
+#prayerSlot:empty { display: none; }
+#prayerSlot { flex: none; }
+#prayerSlot .pt-schedule {
+  --pt-ink: #fffde8;
+  --pt-muted: #edeed8;
+  --pt-accent: #fff1aa;
+  --pt-line: #fffddc70;
+  --pt-glow: #f6d97f26;
+  background: linear-gradient(120deg, #474f38eb, #5b604be8);
+  box-shadow: 0 5px 15px #3d41293b;
+  font-family: var(--vale-font, Georgia, serif);
+  border-radius: 19px;
+}
+@container (max-width: 760px) {
+  .pt-schedule { grid-template-columns: minmax(0, 1fr) auto; padding: 14px; gap: 10px; }
+  .pt-schedule .pt-times { grid-column: 1 / -1; grid-row: 2; border-inline: 0; border-top: 1px solid var(--pt-line); padding: 8px 0 0; font-size: 12px; }
+  .pt-schedule .pt-times strong { font-size: 15px; }
+  .pt-place { gap: 7px; }
+  .pt-place svg { width: 25px; }
+  .pt-until strong { font-size: 19px; }
+  #prayerSlot .pt-place strong, #prayerSlot .pt-times strong { font-size: 21px; }
+  #prayerSlot .pt-times, #prayerSlot .pt-place span, #prayerSlot .pt-until span { font-size: 17px; }
+  #prayerSlot .pt-until strong { font-size: 22px; }
+}
+@container (max-width: 340px) {
+  .pt-schedule { padding: 10px 7px; gap: 8px 4px; }
+  .pt-place svg { display: none; }
+  .pt-place strong, .ch-body .pt-place strong { font-size: 12px; }
+  .pt-schedule .pt-times, .pt-place span, .pt-until span { font-size: 11px; }
+  .pt-schedule .pt-times strong { font-size: 13px; }
+}
+
+/* Match the portrait layout in forest/menu.js so the times fit below the player. */
+@media (max-aspect-ratio: 23/20) {
+  #dashboard:has(.pt-schedule) .player-card {
+    min-height: auto;
+    padding: 10px 14px;
+    gap: 12px;
+    margin-bottom: 0;
+    align-items: center;
+  }
+  #dashboard:has(.pt-schedule) .player-picture { width: 68px; height: 68px; }
+  #dashboard:has(.pt-schedule) .player-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    padding-top: 0;
+  }
+  #dashboard:has(.pt-schedule) .player-name { font-size: 21px; margin: 0; }
+  #dashboard:has(.pt-schedule) .player-level { margin: 0 36px 0 0; }
+  #dashboard:has(.pt-schedule) .xp-line,
+  #dashboard:has(.pt-schedule) .player-quote { grid-column: 1 / -1; margin: 0; }
+  #prayerSlot .pt-schedule { padding: 9px 12px; gap: 6px; }
+  #prayerSlot .pt-times { padding-top: 4px; }
+}

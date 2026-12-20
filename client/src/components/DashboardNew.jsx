@@ -1,4 +1,3 @@
-import PrayerTimer from '../prayers/PrayerTimer';
 import { useState, lazy, Suspense } from 'react';
 import FriendsPanel from './FriendsPanel';
 import NotificationsDropdown from './NotificationsDropdown';
@@ -141,7 +140,6 @@ export default function DashboardNew({ user, onPlayNow, onLogout }) {
       <main className={`dn-main${isShorts ? ' dn-main--shorts' : ''}`}>
         {tab === 'home' && homeView === 'main' && (
           <>
-            <PrayerTimer />
             {/* Explore row: Leaderboards / Clans / News live INSIDE Home now */}
             <div className="dn-explore">
               <button type="button" className="dn-explore-card" onClick={() => openHomeView('leaderboard')}>

@@ -1,4 +1,3 @@
-import PrayerTimer from '../prayers/PrayerTimer';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { lazy, useState } from 'react';
 import { isImageReady } from '../utils/cachedImages';
@@ -346,7 +345,6 @@ export default function Dashboard({ user, onPlayNow, onLogout, onUserUpdate }) {
         {/* Tab content */}
         {dashTab === 'home' && (
           <>
-            <PrayerTimer />
             <HomeSection
               user={user}
               homeImages={homeImages}
