@@ -170,3 +170,28 @@ test('NBME 15 skips only Block 2 question 50 and keeps scan and answer numbering
   assert.equal(questions[81].answer, 3);
   assert.equal(questions[165].answer, 5);
 });
+
+test('NBME 18 offers 200 unscored practice items with matching scans and no graded questions', () => {
+  const blocks = json('../src/data/nbme/step1Form18.json');
+  assert.equal(blocks.length, 4);
+  const scans = Array.from({ length: 8 }, (_, i) => {
+    const page = json('../public/nbme-step1/form18/' + i + '.json');
+    assert.equal(page.length, 25);
+    return page;
+  }).flat();
+  assert.equal(new Set(scans).size, 200);
+  for (const [i, block] of blocks.entries()) {
+    assert.deepEqual(block.questions, []);
+    assert.equal(block.practice.length, 50);
+    for (const [j, q] of block.practice.entries()) {
+      assert.equal(q.id, 'b' + (i + 1) + '-q' + String(j + 1).padStart(2, '0'));
+      assert.equal(q.answer, null);
+      assert.ok(q.stem && q.options.length >= 4 && q.options.every(o => o.t));
+      assert.equal(q.scan.form, 18);
+      assert.equal(q.scan.n, i * 50 + j + 1);
+      const image = Buffer.from(scans[q.scan.n - 1], 'base64');
+      assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+      assert.equal(image.readUInt32LE(4) + 8, image.length);
+    }
+  }
+});
