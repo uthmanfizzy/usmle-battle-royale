@@ -1,0 +1,1182 @@
+{
+  "2014-1001": {
+    "a": "Palisading around fibrinoid necrosis"
+  },
+  "2014-1033": {
+    "o": [
+      "Reduced THF availability",
+      "Vitamin B12 deficiency",
+      "Vitamin B6 deficiency",
+      "Hepatic insufficiency"
+    ]
+  },
+  "2014-225": {
+    "q": "Uncomplicated gonorrhea with chlamydia not excluded in a nonpregnant adult. Treatment?",
+    "o": [
+      "Ceftriaxone + doxycycline",
+      "Metronidazole monotherapy",
+      "Ciprofloxacin monotherapy",
+      "Penicillin G monotherapy"
+    ]
+  },
+  "2014-518": {
+    "o": [
+      "RV O₂ > RA, Qp > Qs",
+      "Reduced LV O₂ saturation",
+      "Qp lower than Qs",
+      "Equal O₂ in all chambers"
+    ]
+  },
+  "2014-693": {
+    "a": "Kinase-mediated eIF2 phosphorylation"
+  },
+  "2014-876": {
+    "a": "Spiral artery and endothelial dysfunction"
+  },
+  "2014-886": {
+    "a": "Gram-negative organisms"
+  },
+  "2015-q2-011": {
+    "a": "Intron retention and loss of function"
+  },
+  "2015-q2-030": {
+    "o": [
+      "Contracted from rectum up",
+      "Begins at the cecum",
+      "Dilated diseased segment",
+      "Discontinuous involvement"
+    ]
+  },
+  "2015-q3-028": {
+    "a": "Same load, lower maintenance rate"
+  },
+  "2016-03-008": {
+    "o": [
+      "↑ osteoclasts, ↓ osteoblasts",
+      "PTHrP-mediated resorption",
+      "Vitamin D deficiency",
+      "Avascular osteonecrosis"
+    ]
+  },
+  "2016-03-018": {
+    "a": "Alveolar-capillary injury"
+  },
+  "2017-08-068": {
+    "q": "Midline lumbar puncture: ligament sequence followed by meninges?",
+    "o": [
+      "Supraspinous → interspinous → flavum → dura → arachnoid",
+      "Flavum → supraspinous → interspinous → dura → arachnoid",
+      "Supraspinous → interspinous → dura → flavum → arachnoid",
+      "Posterior longitudinal → supraspinous → flavum → dura → arachnoid"
+    ]
+  },
+  "2017-08-076": {
+    "a": "Decline while treating the patient"
+  },
+  "2017-08-119": {
+    "o": [
+      "Support partner notification",
+      "Notify all directly now",
+      "Inform only his spouse",
+      "Take no notification action"
+    ]
+  },
+  "2019-23-a-031": {
+    "q": "Mother asks if child suffered before traumatic death. You witnessed distress and treatment. Truthful, compassionate reply?",
+    "a": "“I’m sorry. We saw distress and treated it.”"
+  },
+  "2019-23-a-039": {
+    "q": "β-globin alleles: one parent normal/null, other normal/half-output. Assuming additive expression, chance child produces under 10% of normal total β-globin?"
+  },
+  "2023-07-008": {
+    "a": "Extend telomeres to sustain replication"
+  },
+  "2023-07-022": {
+    "q": "After two years of herbal therapy, woman regrets delaying medical care. Best response?",
+    "o": [
+      "“Many try alternatives. Let’s work together now.”",
+      "“Your delay may have worsened your illness.”",
+      "“Why trust herbs instead of medical care?”",
+      "“Herbal products are dangerous. Stop them all.”",
+      "“Let’s skip that discussion and order tests.”"
+    ]
+  },
+  "2023-07-023": {
+    "o": [
+      "“Aging is hard. Past coping skills may help.”",
+      "“This is normal for people your age.”",
+      "“Try to focus on the positive things.”",
+      "“Let’s arrange a referral to a psychiatrist.”",
+      "“I’d suggest starting an antidepressant now.”"
+    ]
+  },
+  "2023-07-024": {
+    "q": "Two weeks after starting an SSRI, a patient asks which adverse effects to watch for. Best response?",
+    "o": [
+      "Discuss sexual, sleep, GI and self-harm risks",
+      "Explore concerns without discussing specific risks",
+      "Reassure about overall medication safety alone",
+      "Refer to the medication leaflet alone",
+      "Ask about symptoms without answering the question"
+    ]
+  },
+  "x01-027": {
+    "a": "Inhibits peripheral DOPA decarboxylase"
+  },
+  "x01-154": {
+    "a": "Sparse fetal RBC A/B, broad tissue expression"
+  },
+  "x01-271": {
+    "a": "Blocks SR calcium release via RyR"
+  },
+  "x01-385": {
+    "o": [
+      "50%, defer testing",
+      "50%, immediate test",
+      "25% risk",
+      "No inherited risk"
+    ]
+  },
+  "x01-440": {
+    "a": "Perifascicular vs endomysial"
+  },
+  "x01-479": {
+    "o": [
+      "Compare risks and benefits",
+      "Administer immediately",
+      "Refer to another center",
+      "Decline the request"
+    ]
+  },
+  "x02-001": {
+    "o": [
+      "Enhanced JAK2 signaling",
+      "IL-4 overproduction",
+      "IL-12 overproduction",
+      "Excess erythropoietin"
+    ]
+  },
+  "x02-058": {
+    "a": "↓ peripheral uptake, ↑ gluconeogenesis"
+  },
+  "x03-044": {
+    "o": [
+      "Explain treatment to both",
+      "Support the mother alone",
+      "Request a court decision",
+      "Treat without informing father"
+    ]
+  },
+  "x03-098": {
+    "a": "AKI and lactic acidosis"
+  },
+  "x03-119": {
+    "a": "Failed peroxisomal VLCFA import"
+  },
+  "x04-126": {
+    "o": [
+      "Indirect inguinal",
+      "Direct inguinal",
+      "Femoral hernia",
+      "Umbilical hernia"
+    ]
+  },
+  "x05-071": {
+    "a": "Block IL-2 transcription"
+  },
+  "x06-002": {
+    "a": "Anterior scrotum"
+  },
+  "x06-077": {
+    "o": [
+      "Discuss disclosure and reporting",
+      "Guarantee strict confidentiality",
+      "Immediately notify spouse",
+      "Terminate physician relationship"
+    ]
+  },
+  "x07-003": {
+    "a": "Block DA, NE and 5-HT reuptake"
+  },
+  "x07-005": {
+    "o": [
+      "↓ metabolism and ↓ gut vitamin K",
+      "Platelet inhibition by ciprofloxacin",
+      "Increased vitamin K availability",
+      "Hepatic cytochrome P450 induction"
+    ]
+  },
+  "x09-016": {
+    "a": "Transcription-boosting DNA"
+  },
+  "x100-072": {
+    "a": "Gq constriction then β₂ dilation"
+  },
+  "x107-007": {
+    "o": [
+      "Prioritize adequate analgesia",
+      "Reduce the opioid dose",
+      "Discontinue opioid therapy",
+      "Use NSAID monotherapy"
+    ]
+  },
+  "x108-003": {
+    "a": "↑ BP, ↓ K⁺, renin and aldosterone"
+  },
+  "x109-107": {
+    "a": "No wall, use macrolide"
+  },
+  "x11-011": {
+    "a": "Ask preferences via interpreter"
+  },
+  "x110-038": {
+    "a": "Restrict Phe before conception"
+  },
+  "x113-115": {
+    "a": "Counsel and prescribe confidentially"
+  },
+  "x114-155": {
+    "a": "Hematogenous spread"
+  },
+  "x114-157": {
+    "a": "Contralateral sensory loss and thalamic pain"
+  },
+  "x115-002": {
+    "o": [
+      "Conscious vs unconscious",
+      "Both are unconscious",
+      "Suppression is unconscious",
+      "Both are mature defenses"
+    ]
+  },
+  "x115-030": {
+    "o": [
+      "GAGs and muscle edema",
+      "Orbital fat atrophy",
+      "Optic nerve swelling",
+      "Orbital hemorrhage"
+    ]
+  },
+  "x116-143": {
+    "a": "Heterophile agglutination"
+  },
+  "x117-026": {
+    "o": [
+      "Left renal vein compression",
+      "Lower left testis position",
+      "More left gonadal valves",
+      "Different arterial anatomy"
+    ]
+  },
+  "x118-007": {
+    "o": [
+      "5-HT1B/1D agonism",
+      "5-HT3 antagonism",
+      "Dopamine antagonism",
+      "Cyclooxygenase inhibition"
+    ]
+  },
+  "x118-043": {
+    "a": "β-blockers and non-DHP CCBs"
+  },
+  "x119-035": {
+    "a": "RBC I-antigen mimicry"
+  },
+  "x119-036": {
+    "o": [
+      "Upgaze palsy, light-near dissociation",
+      "Bilateral temporal field loss",
+      "Homonymous visual field loss",
+      "Ipsilateral ptosis and miosis"
+    ]
+  },
+  "x119-070": {
+    "a": "Excess mineralocorticoid DOC"
+  },
+  "x121-053": {
+    "a": "Hypoxic vasoconstriction raises pressure"
+  },
+  "x13-065": {
+    "a": "PDE3 inhibition"
+  },
+  "x133-016": {
+    "o": [
+      "Orbital GAGs and lymphocytes",
+      "Elevated thyroxine alone",
+      "Edema of the optic nerve",
+      "Extraocular muscle atrophy"
+    ]
+  },
+  "x133-027": {
+    "a": "Swelling, eccentric nucleus, Nissl dispersion"
+  },
+  "x135-036": {
+    "a": "↑ baroreceptor firing → vagal AV slowing"
+  },
+  "x137-021": {
+    "a": "Ask neutrally, assess safety, injury and coagulopathy"
+  },
+  "x137-023": {
+    "o": [
+      "Reassess goals and discuss withdrawal",
+      "Treat consent as permanent",
+      "Equate DNR with extubation consent",
+      "Stop palliation after extubation"
+    ]
+  },
+  "x137-086": {
+    "q": "Bereaved mother asks if son suffered. Disclosure authorized. He had pain initially and received treatment. Best response?"
+  },
+  "x137-089": {
+    "o": [
+      "Adapt explanations and assess decision capacity",
+      "Rely solely on previous IQ testing",
+      "Infer incapacity from disagreement alone",
+      "Defer to relatives before patient discussion"
+    ]
+  },
+  "x138-048": {
+    "o": [
+      "Treat, safeguard and report suspicion promptly",
+      "Await confession before filing a report",
+      "Splint and discharge without safety assessment",
+      "Rule out abuse based on reported fall"
+    ]
+  },
+  "x140-035": {
+    "q": "Inspired humidified PO₂ 150, PaCO₂ 40, PaO₂ 74 mmHg. Using R=0.8 instead of actual 1.0 in simplified alveolar gas equation affects calculated A–a gradient how?"
+  },
+  "x141-012": {
+    "q": "Hyperkalemia widens QRS. Ventricular resting potential shifts from −90 to −65 mV. Why slower conduction despite being closer to threshold?"
+  },
+  "x141-017": {
+    "q": "Myasthenia, shallow breathing on room air at sea level. PaCO₂ 60, PaO₂ 70, inspired PO₂ 150 mmHg. R=0.8. Interpretation?"
+  },
+  "x141-036": {
+    "q": "Daughter requests concealing cancer from capable father. After exploring concerns, what should you ask him privately?"
+  },
+  "x141-037": {
+    "q": "Posterior basal lung mass lacks bronchial connection. Large feeding artery from descending thoracic aorta. Why identify it before resection?"
+  },
+  "x142-013": {
+    "q": "Same mitochondrial variant in muscle and blood, but oxidative phosphorylation impaired mainly in muscle. Best measurement to test a threshold mechanism?"
+  },
+  "x142-016": {
+    "q": "Teacher develops symmetric small hand joint pain after childhood rash outbreak. Exposed child with sickle cell disease develops severe anemia. Expected lab change in child?"
+  },
+  "x142-017": {
+    "q": "Bilateral hearing difficulty after prolonged aminoglycoside use, normal otoscopy and tympanometry. Basal cochlear damage. Earliest audiometric change?"
+  },
+  "x142-022": {
+    "q": "Intrinsic apoptosis during mammary involution: BAX and BAK inactive, downstream caspases intact. What bypasses the block in cell-free extract with ATP and Apaf-1?"
+  },
+  "x142-023": {
+    "q": "A capable patient wants his daughter involved in a memory assessment. She answers for him. Best opening?",
+    "o": [
+      "“You first, then your daughter with permission?”",
+      "“Your daughter should give the history instead.”",
+      "“Please leave while we decide your role.”",
+      "“Your daughter must leave for this discussion.”"
+    ]
+  },
+  "x142-025": {
+    "q": "Advanced cancer patient understands and declines experimental trial to prioritize family time. Spouse insists on enrollment. Response?"
+  },
+  "x142-026": {
+    "q": "Hypoglycemia after prolonged fasting and heavy drinking. Little labeled lactate enters glucose. Which cytosolic change limits the first gluconeogenic step from lactate?"
+  },
+  "x142-028": {
+    "q": "Trisomy 21: two distinct maternal alleles and one paternal allele at a pericentromeric chromosome 21 marker. No recombination. Mechanism?"
+  },
+  "x142-030": {
+    "q": "Linear IV drug q8h. Clearance halves, Vd unchanged. Preserve initial and average steady-state levels with unchanged maintenance dose per infusion?",
+    "o": [
+      "Usual loading dose, then q16h",
+      "Double loading dose, then q16h",
+      "Half loading dose, then q8h",
+      "Usual loading dose, then q4h"
+    ]
+  },
+  "x142-037": {
+    "q": "Short PR and delta waves in sinus rhythm. Why no delta wave during regular narrow-complex orthodromic AV reentry?"
+  },
+  "x143-001": {
+    "q": "Vmax 120 units/min, Km 3 mmol/L. Reversible inhibitor binds E and ES equally, reducing Vmax to 60 units/min. Rate at [S]=3 mmol/L?"
+  },
+  "x143-005": {
+    "q": "Leg flow 0.5→2 L/min and O₂ extraction 5→15 mL/dL during cycling. Fold increase in leg O₂ consumption?"
+  },
+  "x143-018": {
+    "q": "Forced ring finger extension gripping jersey. DIP flexion lost, PIP flexion preserved with other fingers extended. Insertion of tendon preserving PIP flexion?"
+  },
+  "x143-023": {
+    "q": "Persistent hypertension after new prescription. Patient hesitates about adherence. Best nonjudgmental response to uncover practical barriers?"
+  },
+  "x143-027": {
+    "q": "Statin use, myalgia, CK 18,000 U/L. Urine strongly heme-positive but 0–1 RBC/hpf. Which property explains this?"
+  },
+  "x143-029": {
+    "q": "Small cell lung cancer, proximal weakness. Evoked/miniature end-plate potentials: 4/0.5 mV versus control 10/0.5 mV. Assuming linear summation, what changed?"
+  },
+  "x143-030": {
+    "q": "Advanced HIV, weakness, visual field loss, asymmetric white matter lesions with little mass effect. Enlarged nuclei in myelinating cells. Function lost?"
+  },
+  "x143-034": {
+    "q": "Aortic pressure stays 120/80 mmHg. Acute LV dysfunction raises LVEDP from 10 to 30 mmHg. Estimated left coronary perfusion pressure change?"
+  },
+  "x143-040": {
+    "q": "Flushing and wheals after IV morphine. Morphine releases histamine from isolated human skin mast cells lacking bound IgE. Mechanism?"
+  },
+  "x144-004": {
+    "q": "Estrogen use, bleeding liver mass with benign hepatocyte plates, isolated arteries and no portal tracts. What instead favors focal nodular hyperplasia?"
+  },
+  "x144-012": {
+    "q": "Healthy man with balanced reciprocal translocation between nonhomologous chromosomes. Couple has recurrent early pregnancy losses. Why risk severe fetal abnormalities?"
+  },
+  "x144-015": {
+    "q": "Child acquires nontyphoidal Salmonella diarrhea after handling turtle. Why does this exposure differ from typical typhoid transmission?"
+  },
+  "x144-017": {
+    "q": "Ascending aortic aneurysm years after untreated painless genital ulcer and palmar rash. How does small-vessel disease weaken the aorta?"
+  },
+  "x144-024": {
+    "q": "After discussing cancer treatment risks and benefits, patient requests your recommendation. How to respect that preference?",
+    "a": "“I can recommend one. How do you weigh survival against side effects?”"
+  },
+  "x144-028": {
+    "q": "Recurrent pregnancy loss, digital ischemia, prolonged aPTT resistant to mixing but shortened by excess phospholipid. Why thrombosis?"
+  },
+  "x144-030": {
+    "q": "SVC blocked between patent azygos entry and right atrium. Which collateral route returns upper-body blood?"
+  },
+  "x144-034": {
+    "q": "Inherited tumor suppressor defect. Osteosarcoma retains two copies of the region but loses the normal allele’s linked marker, heterozygous in healthy tissue. Mechanism?"
+  },
+  "x144-035": {
+    "q": "Longstanding diabetes, warm swollen collapsing midfoot, preserved pulses, fractures and joint disorganization but little pain. Driver of ongoing damage?"
+  },
+  "x144-037": {
+    "q": "Boy with recurrent bacterial respiratory infections after 6 months, few CD19+ cells, normal CD3+ cells and low immunoglobulins. Marrow finding supporting BTK defect?"
+  },
+  "x145-001": {
+    "q": "New patient wears concealing clothing. Some in her community prefer covered examinations. How to plan exam?"
+  },
+  "x145-003": {
+    "q": "Right forehead electric shocks washing face. Right corneal touch triggers neither blink, left triggers both. Localize sensory deficit."
+  },
+  "x145-004": {
+    "q": "Left superior quadrantanopia after right temporal surgery. Retinal origins of interrupted fibers?",
+    "o": [
+      "Left inferonasal + right inferotemporal",
+      "Left superotemporal + right superonasal",
+      "Left inferotemporal + right inferonasal",
+      "Left superonasal + right superotemporal"
+    ]
+  },
+  "x145-006": {
+    "q": "Siblings share FGFR3 achondroplasia variant absent from unaffected parents’ blood but found in 6% of paternal sperm. Equal fertilization potential. Transmission chance?"
+  },
+  "x145-007": {
+    "q": "Acute major hemorrhage, tachycardia, cool limbs, near-baseline hemoglobin, SaO₂ 99%. Why can systemic oxygen delivery fall?"
+  },
+  "x145-008": {
+    "q": "Cyclists generate equal heat and sweat equally near skin temperature. Why does humidity raise core temperature more?"
+  },
+  "x145-016": {
+    "q": "After transfusion Hb rises 6→9 g/dL, SaO₂ stays 100%, PaO₂ unchanged. At 1.34 mL O₂/g Hb, arterial oxygen content increase?"
+  },
+  "x145-021": {
+    "q": "Painful goiter after respiratory illness: high free T4, low TSH and low radioiodine uptake. Six weeks later without treatment, low free T4 and high TSH. Why?"
+  },
+  "x145-025": {
+    "q": "Normal mature B-cell counts and heavy-chain V,D,J usage but few nontemplated bases at new junctions. Which diversity source is reduced?"
+  },
+  "x145-033": {
+    "q": "Thalamic neuron bursts after prolonged inhibition. Antiseizure drug blocks burst but spares sustained high-voltage calcium influx. Channel property enabling rebound?"
+  },
+  "x145-034": {
+    "q": "Oral 1,000 mg completely absorbed without intestinal metabolism. Hepatic extraction 0.80, renal extraction 0.40, linear kinetics. Amount reaching systemic circulation unchanged after first pass?"
+  },
+  "x145-035": {
+    "q": "Epigastric pain radiates to back. High lipase and direct bilirubin. Main pancreatic duct and CBD dilated. Single obstruction site with typical anatomy?"
+  },
+  "x146-003": {
+    "q": "Radial spoke defect in airway cilia causes sinusitis and bronchiectasis. Why can normal embryonic left-right patterning persist?"
+  },
+  "x146-004": {
+    "q": "Thrombosis, platelets down 55% after 7 days of heparin. Patient IgG activates platelets at low heparin. Why does excess heparin suppress activation?"
+  },
+  "x146-005": {
+    "q": "Walking route, partner and Monday start planned. Three weeks later, what indicates transition from preparation to action?"
+  },
+  "x146-008": {
+    "q": "Cycles last 30–45 days. Why doesn’t low day-22 progesterone exclude subsequent ovulation?"
+  },
+  "x146-011": {
+    "q": "Distress fades with repeated harmless sounds. A different tone once predicted pain but now repeatedly occurs without pain. What distinguishes the second decline?"
+  },
+  "x146-013": {
+    "q": "First doxycycline course: burning erythema on face and forearms hours after intense sunlight, sparing skin under watch. Mechanism?"
+  },
+  "x146-020": {
+    "q": "Fully penetrant recessive disease affects 1/10,000 at Hardy-Weinberg equilibrium. Random unaffected person and confirmed carrier have a child. Approximate disease risk?"
+  },
+  "x146-022": {
+    "q": "Teen with hematuria, high-frequency hearing loss and split glomerular basement membrane lacking collagen IV α5. Which chains normally assemble with α5 here?"
+  },
+  "x146-027": {
+    "q": "Rh-negative mother with positive antibody screen, newborn with positive direct antiglobulin test. Which step distinguishes neonatal direct from maternal indirect testing?"
+  },
+  "x146-029": {
+    "q": "Stable, frightened 7yo after bus crash avoids eye contact and address questions. Family not yet reached. Next approach?"
+  },
+  "x146-030": {
+    "q": "Psychiatrist praised as uniquely competent, then dismissed as entirely uncaring after setting a boundary. Past benefits denied. What distinguishes splitting from idealization alone?"
+  },
+  "x146-035": {
+    "q": "Amyloid autonomic neuropathy: supine BP 128/78, HR 72. Standing BP 90/56, HR 75. Impaired response to reduced baroreceptor firing?"
+  },
+  "x146-039": {
+    "q": "Patient signs after informed discussion but believes surgery guarantees no recurrence. Recurrence remains possible. Next step?"
+  },
+  "x147-002": {
+    "q": "Dysphagia to solids and liquids, dilated esophagus with smooth distal taper and failed LES relaxation. Normal smooth muscle response to neuronal NO?"
+  },
+  "x147-003": {
+    "q": "Right thalamic infarct reduces left facial touch and pinprick but spares left hand and leg. Which adjacent nucleus is spared?"
+  },
+  "x147-006": {
+    "q": "Crohn disease after extensive terminal ileal resection with colon preserved. Steatorrhea then calcium oxalate stones. Intestinal mechanism increasing urinary oxalate?"
+  },
+  "x147-014": {
+    "q": "Anemia, lytic lesions and renal dysfunction. Dipstick shows trace protein despite high quantitative urinary protein. Which dipstick property explains this?"
+  },
+  "x147-015": {
+    "q": "Infant with spinal muscular atrophy, weakness and areflexia. Normal sensory potentials but small compound muscle action potentials. Anatomical explanation?"
+  },
+  "x147-016": {
+    "q": "Hypertensive patient drinks 4–5 glasses of wine most nights to relax. Ambivalent about change. Explore motivation how?"
+  },
+  "x147-018": {
+    "q": "Girl with seizures, subcortical gray matter band and heterozygous X-linked DCX mutation. Why both normal and ectopic neuronal positions?"
+  },
+  "x147-024": {
+    "q": "Fetal tachycardia and goiter despite maternal euthyroidism on replacement after Graves thyroidectomy. Which maternal factor stimulates fetal thyroid?"
+  },
+  "x147-028": {
+    "q": "Ethylene glycol poisoning: falling osmolal gap, rising anion gap, urinary calcium oxalate crystals. Mechanism?"
+  },
+  "x147-030": {
+    "q": "Partial-thickness burn shows central epithelial islands. Same-size full-thickness burn re-epithelializes only from margins. Source of central islands?"
+  },
+  "x147-036": {
+    "q": "Diabetic kidney disease: K⁺ 5.9, bicarbonate 17, normal anion gap, low renin and aldosterone. Why urine pH 5.1 despite inadequate net acid excretion?"
+  },
+  "x147-037": {
+    "q": "CF with severe obstruction. After airway clearance RV falls 3.5→2.7 L, TLC remains 7 L. Vital capacity change?"
+  },
+  "x147-038": {
+    "q": "Arterial-phase enhancing HCC. Why does selective arterial embolization preferentially reduce tumor perfusion while sparing surrounding liver?",
+    "a": "Arterial tumor supply versus mainly portal supply to liver tissue"
+  },
+  "x148-001": {
+    "q": "Teen with dysphagia, midline tongue-base mass, high TSH and low free T4. Uptake only in mass. Why shrinkage on levothyroxine?"
+  },
+  "x148-004": {
+    "q": "Neutralizing a secreted muscle protein increases fiber area. Knockout fibers are already enlarged and antibody has no additional effect. Protein’s usual function?"
+  },
+  "x148-005": {
+    "q": "Equal-length muscles, similar matrix. Perpendicular sections: total fiber area increases 30%, mean area per fiber unchanged. Estimated change in fiber count?"
+  },
+  "x148-006": {
+    "q": "Parked car: parent repeatedly unbuckles child to stop screaming, now doing so sooner. What reinforces the parent?"
+  },
+  "x148-008": {
+    "q": "Fever, diarrhea, generalized lymphadenopathy. Reactive HIV Ag/Ab screen, negative HIV-1/2 antibody differentiation, positive HIV-1 RNA. Why?"
+  },
+  "x148-011": {
+    "q": "Hypotension, fever, diffuse erythema. Activated T cells recognize unrelated peptides but share a TCR Vβ family. Which interaction explains this?"
+  },
+  "x148-013": {
+    "q": "Preterm infant: fluctuating, transilluminating scrotal swelling. US shows abdominal fluid tracking without bowel. Difference from indirect hernia?"
+  },
+  "x148-021": {
+    "q": "Sorbitol gum causes watery diarrhea. Stool Na⁺ 35 and K⁺ 25 mmol/L, osmolality 290 mOsm/kg. Fraction from unmeasured solutes?"
+  },
+  "x148-022": {
+    "q": "Two end-systolic pressure-volume relations share volume intercept 10 mL. At ESV 50 mL, pressure rises from 80 to 120 mmHg. Elastance change?"
+  },
+  "x148-032": {
+    "q": "Kidney graft: creatinine rises, lymphocytes invade tubules. Viral studies negative, no antibody-mediated injury. Which cells directly kill donor tubules displaying donor MHC I?"
+  },
+  "x148-033": {
+    "q": "Former dye worker with painless hematuria and ureteral urothelial carcinoma. Why might a separate bladder tumor share this histology?"
+  },
+  "x149-001": {
+    "q": "Lithium-induced ADH resistance. Maximum urine concentration 150 mOsm/kg. Solute load falls from 900 to 600 mOsm/day. Assume 1 kg≈1 L. Minimum urine volume change?"
+  },
+  "x149-009": {
+    "q": "Stable depression, two prescribers, unclear antidepressant doses and two covered therapy visits left. Address both issues how?"
+  },
+  "x149-012": {
+    "q": "Continuous airway wall with ciliated cuboidal and club cells. No cartilage, submucosal glands or alveolar openings. Structure?"
+  },
+  "x149-013": {
+    "q": "Newborn with bowel in left chest and rightward cardiac shift. Why persistent severe pulmonary hypertension after repair? Prenatal change?"
+  },
+  "x149-014": {
+    "q": "Ritonavir doubles oral bioavailability and halves systemic clearance of a CYP3A4-metabolized protease inhibitor. Fixed dose, linear kinetics. AUC change?"
+  },
+  "x149-016": {
+    "q": "Firm breast cancer with malignant epithelial nests separated by broad collagen bands containing actin-positive, cytokeratin-negative spindle cells. Cells causing firmness?"
+  },
+  "x149-018": {
+    "q": "Cereal: glycemic index 80, available carbohydrate 15 g. Fruit bar: index 50, available carbohydrate 36 g. Which glycemic load is greater and by how much?"
+  },
+  "x149-023": {
+    "q": "Double-positive thymocytes bind self MHC II with low to moderate affinity during positive selection. Mature conventional T-cell phenotype?"
+  },
+  "x149-024": {
+    "q": "Maximal force increases: X 80%, Y 40%. At 5 nM: X 40%, Y 20%. Both responses rise monotonically. Compare Y with X."
+  },
+  "x149-029": {
+    "q": "Lineweaver–Burk plots: identical y-intercepts, B has triple A’s slope. A’s Km is 2 mmol/L. B’s Km and Vmax versus A?"
+  },
+  "x149-030": {
+    "q": "Patient invents “glissent” for a device he believes erases memories. Otherwise organized speech at normal rate. Speech finding?"
+  },
+  "x149-031": {
+    "q": "Nodular liver, splenomegaly. Free hepatic venous pressure 5 mmHg, wedged 19 mmHg. Gradient and principal resistance site in typical cirrhosis?"
+  },
+  "x149-036": {
+    "q": "Postpartum patient privately discloses forced sex by partner and fears retaliation. Best initial response?",
+    "o": [
+      "“I’m sorry. It’s not your fault. Safe going home?”",
+      "“Can you commit to leaving before we discuss options?”",
+      "“Would you prefer to reassess at your next checkup?”",
+      "“Should we invite your partner to discuss both accounts?”"
+    ]
+  },
+  "x149-040": {
+    "q": "Familial sarcoma with heterozygous TP53 mutation. Equal normal and mutant subunits randomly form tetramers. One mutant disables a tetramer. Functional fraction?"
+  },
+  "x150-002": {
+    "q": "Prenatal alcohol exposure causes short palpebral fissures, smooth philtrum and thin upper lip. Late-only exposure causes learning difficulties without facial changes. Principle?"
+  },
+  "x150-004": {
+    "q": "Pregnancy, soft systolic murmur, normal valves. HR rises 70→84/min and stroke volume 70→80 mL. Percent cardiac output increase?"
+  },
+  "x150-007": {
+    "q": "Positional reflux, GE junction above diaphragm. Inspiration produces manometric peak 3 cm below LES peak. Which structure generates the lower peak?"
+  },
+  "x150-009": {
+    "q": "6yo speaks freely at home but silent at school for four months despite language comprehension. What favors selective mutism over pervasive social communication difficulties?"
+  },
+  "x150-012": {
+    "q": "High-dose vitamin E, bruising, prolonged PT corrected by mixing. Normal platelets and liver tests. Expected factor activities if vitamin K function impaired?"
+  },
+  "x150-017": {
+    "q": "Ascending aortic dilation, diastolic murmur, wrinkled intima and adventitial plasma cells decades after painless genital ulcer and rash. What compromises outer medial nutrition first?"
+  },
+  "x150-022": {
+    "q": "Cancer patient understands alternatives but asks oncologist to decide, fearing loss of clinic access if she declines chemotherapy. Which consent element needs clarification?"
+  },
+  "x150-023": {
+    "q": "Dengue defervescence with pleural effusion. Hematocrit rises 40%→50%, constant red cell volume and no fluids given. Percent plasma volume decrease?"
+  },
+  "x150-025": {
+    "q": "Hoarseness and fixed left vocal fold after aortic arch repair. If only the nerve looping under the arch was injured, which ipsilateral movement remains?"
+  },
+  "x150-026": {
+    "q": "After left forearm amputation, brushing left cheek produces absent thumb sensation. Which adjacent cortical representations explain this?"
+  },
+  "x150-027": {
+    "q": "Edema, dark urine and hypertension two weeks after pharyngitis. Why do cylindrical aggregates of RBCs embedded in protein argue against bladder bleeding?"
+  },
+  "x150-035": {
+    "q": "Infant with recurrent respiratory infections, few CD19+ cells, normal CD3 counts, low immunoglobulins and BTK mutation. Which developmental event is impaired?"
+  },
+  "x150-038": {
+    "q": "Mother asks if her daughter suffered before death. She had treated pain before losing consciousness. Best reply?",
+    "o": [
+      "“I’m sorry. We treated her pain. Later sensations are uncertain.”",
+      "“We can’t tell whether she ever felt any pain.”",
+      "“She felt nothing throughout. Please remember her that way.”",
+      "“Discussing her final moments won’t help you process this loss.”"
+    ]
+  },
+  "x150-039": {
+    "q": "Urgency, cognitive slowing, short steps, ventricular enlargement disproportionate to atrophy. After removing 40 mL CSF, 10-m walk improves from 25 to 16 seconds. Implication?"
+  },
+  "x151-001": {
+    "q": "Right temporal radiation lesion, bilateral left superior quadrantanopia, intact pupil reflexes. Where did spared afferents diverge?"
+  },
+  "x151-003": {
+    "q": "Two siblings with achondroplasia share a dominant FGFR3 variant absent from unaffected parents’ blood but present in some paternal sperm. When did it arise?"
+  },
+  "x151-008": {
+    "q": "A capable patient previously directed results to his daughter. Now he asks privately for his scan results. She objects. Next step?"
+  },
+  "x151-015": {
+    "q": "Pregnant teen looks to disagreeing parents before answering. How to assess her wishes and possible coercion?"
+  },
+  "x151-029": {
+    "q": "Complete heart block after membranous VSD repair. Regular atrial rate. What determines which beats generate giant jugular a waves?"
+  },
+  "x151-030": {
+    "q": "Arterial vasodilator drops LV end-systolic volume from 60 to 40 mL with EDV fixed at 140 mL. Stroke volume and pressure-volume loop width changes?"
+  },
+  "x151-036": {
+    "q": "Bilateral opacities 48 h after pancreatitis without heart failure or fluid overload. Invasive ventilation: PEEP 8 cm H₂O, PaO₂ 84 mmHg, FiO₂ 0.60. Berlin oxygenation category?"
+  },
+  "x152-004": {
+    "q": "Strong family history. Patient understands missed cancer risk but consistently and voluntarily declines colonoscopy. After discussing alternatives, next step?"
+  },
+  "x152-012": {
+    "q": "Nephrotoxin exposure, granular casts and tubular cells. Plasma/urine sodium 140/56 mmol/L, creatinine 2/40 mg/dL. Fraction of filtered sodium excreted?"
+  },
+  "x152-019": {
+    "q": "Maternal adult myotonia, neonatal hypotonia with expanded DMPK 3′ UTR CTG repeats. Why not a longer polyglutamine tract?"
+  },
+  "x152-024": {
+    "q": "Alert frightened child separated from family ignores address questions but watches toy ambulance. How to begin interview?"
+  },
+  "x152-032": {
+    "q": "Early isotretinoin exposure can disrupt multiple organ systems. How does normal embryonic retinoic acid signaling pattern gene expression spatially?"
+  },
+  "x152-036": {
+    "q": "Febrile nonmobile infant with evenly spaced circular back bruises. How to ask while assessing safety?"
+  },
+  "x152-040": {
+    "q": "Alert patient in severe pain speaks little English. Qualified video interpreter available. Best technique for direct communication?"
+  },
+  "x153-001": {
+    "q": "Hepatic flexure surgery: which two SMA branches normally communicate via the marginal artery here when both are present?"
+  },
+  "x153-004": {
+    "q": "Watery stools after short terminal ileal resection improve with bile acid sequestrant. Why diarrhea with normal fecal fat?"
+  },
+  "x153-006": {
+    "q": "Warfarin model: protein C half-life 8 hours, prothrombin 60 hours. If synthesis stops, activity remaining at 24 hours?"
+  },
+  "x153-012": {
+    "q": "Supine infant with SMA: intact nonblanching occipital redness persists after repositioning, no purple discoloration or blisters. What indicates stage 2 progression?"
+  },
+  "x153-022": {
+    "q": "Mother euthyroid on levothyroxine after thyroidectomy for Graves. Newborn with tachycardia, poor growth, elevated free T4 and suppressed TSH. Why resolution over months?"
+  },
+  "x153-023": {
+    "q": "Metformin, severe kidney injury and lactic acidosis. Na 138, Cl 100, bicarbonate 10 mmol/L, normal albumin. Ratio of gap rise to bicarbonate fall (baselines 12 and 24)?"
+  },
+  "x153-033": {
+    "q": "HbF replaces positively charged histidine with neutral serine in the central 2,3-BPG pocket. All else equal, effects on BPG binding and P50?"
+  },
+  "x153-034": {
+    "q": "Father has X-linked recessive red-green color deficiency, mother has two normal alleles. Their daughter conceives with unaffected man. Equal sex probabilities. Risk to grandchild?"
+  },
+  "x153-036": {
+    "q": "Hypervascular left hepatic tumor with preserved portal flow. Why does selective arterial embolization preferentially injure tumor tissue?"
+  },
+  "x153-039": {
+    "q": "Untreated primary toxoplasmosis late in third trimester versus early in first: transmission risk and severity among infected fetuses?"
+  },
+  "x153-040": {
+    "q": "Muscle has 20% more fibers and 25% larger mean fiber area. Fiber length, density and nonmuscle proportion unchanged. Mass increase?"
+  },
+  "x154-003": {
+    "q": "Equal skin and mature scar dimensions. Rupture loads 50 N and 38 N respectively. Percent strength recovered and biochemical basis of strengthening?"
+  },
+  "x154-004": {
+    "q": "Fever, rigors and worse secondary syphilis rash hours after penicillin. No wheezing, hives or angioedema. Resolves overnight. Explanation?"
+  },
+  "x154-005": {
+    "q": "Limited English, sensitive sexual history. Spouse offers to translate. Remote interpreter available. How to establish patient preference?"
+  },
+  "x154-007": {
+    "q": "Exertional dyspnea and harsh systolic murmur radiating to neck. LVOT area 3 cm², LVOT VTI 20 cm, aortic valve VTI 75 cm. Effective valve area?"
+  },
+  "x154-020": {
+    "q": "T3 induces lipogenic gene transcription in liver but barely in muscle despite identical coding sequences and similar nuclear T3. Why?"
+  },
+  "x154-023": {
+    "q": "Sjögren syndrome, new caries despite unchanged sugar intake. Plaque pH stays low longer after sweets. Reduced delivery of which salivary component delays neutralization?"
+  },
+  "x154-030": {
+    "q": "Pale truncal macules persist weeks after pityriasis versicolor treatment. Scale resolved and repeat scrapings lack hyphae. Why?"
+  },
+  "x154-034": {
+    "q": "Severe hypertension, headache, visual loss and seizure five days postpartum. Symmetric parieto-occipital edema with increased ADC on MRI. Mechanism?"
+  },
+  "x155-002": {
+    "q": "Parent requests secret drug screening during stable 16yo’s routine blood work. No acute intoxication suspected. First step?"
+  },
+  "x155-012": {
+    "q": "Equal Hb and full lung saturation. At identical tissue PO₂, A remains 80% saturated and B 65%. Ignoring dissolved O₂, how much more does B unload relative to A?"
+  },
+  "x155-022": {
+    "q": "Same receptor, no reserve, independent contributions. Maximal responses A 100 units and B 40 units. A occupies 25%, B 75%. Expected response?"
+  },
+  "x155-024": {
+    "q": "Retinoblastoma: two copies of inherited mutant RB1. Centromeric markers remain heterozygous but distal 13q including RB1 is homozygous. Mechanism?"
+  },
+  "x155-029": {
+    "q": "Glucocorticoid-induced transcription stops. mRNA half-life 3 h with constant translation per remaining transcript. Fraction of initial protein synthesis rate after 9 h?"
+  },
+  "x155-037": {
+    "q": "Right T8 hemisection: right leg weakness and vibration loss below lesion. Why does left pinprick loss start several segments lower?"
+  },
+  "x155-040": {
+    "q": "Orlistat reduces absorption of 80 g daily dietary fat from 95% to 70%. At 9 kcal/g, decrease in daily absorbed energy?"
+  },
+  "x156-016": {
+    "q": "Child with multiple motor tics over 16 months. Vocal tics began 2 months ago after blinking subsided. Tourette timing criterion?"
+  },
+  "x156-018": {
+    "q": "Claimed spouse asks about possible assault visit. Disclosure unauthorized. How to respond without confirming attendance?"
+  },
+  "x156-024": {
+    "q": "Rested patient with emotion-triggered weakness. Nap latencies 2, 6, 5, 7, 5 min. REM within 10 min twice. Pattern?"
+  },
+  "x156-033": {
+    "q": "APL, first week of ATRA: fever, weight gain, hypoxemia, bilateral infiltrates, rising WBC and normal LV function. Mechanism?"
+  },
+  "x157-012": {
+    "q": "Left peripheral facial palsy, anterior tongue taste loss, preserved tears and left hyperacusis. Localize facial nerve lesion."
+  },
+  "x157-013": {
+    "q": "Semen 2.5 mL, 8 million sperm/mL, 30% progressively motile, 15% nonprogressively motile. Total progressively motile sperm?"
+  },
+  "x157-015": {
+    "q": "Severe secondary hyperparathyroidism during dialysis. One year after successful renal transplant: normal filtration, calcium 11.7 mg/dL, low phosphate, persistently high PTH. Adaptation?"
+  },
+  "x157-018": {
+    "q": "Monoclonal plasma cell disorder, IgG 4,800 mg/dL, very low IgA and IgM, recurrent bacterial pneumonia. Why poor protection?"
+  },
+  "x157-019": {
+    "q": "Severe quantitative vWF deficiency with mucosal bleeding and low VIII activity. Why shortened half-life of transfused VIII?"
+  },
+  "x157-020": {
+    "q": "Basal receptor signal 30. Saturating X, Y, Z produce 100, 30, 8 respectively. Y competes with Z at the same site. Effect of adding excess Y to Z?"
+  },
+  "x157-021": {
+    "q": "Weeks after distal radius fracture, thumb fails tabletop lift and IP extension despite preserved finger extension. Which landmark redirects the injured tendon?"
+  },
+  "x157-034": {
+    "q": "Chronic mitral regurgitation. Handgrip reduces forward stroke volume 55→40 mL while total remains 100 mL. Rise in regurgitant fraction in percentage points?"
+  },
+  "x157-038": {
+    "q": "Chronic hemolytic anemia with parvovirus B19. Hemoglobin falls 9→5 g/dL and reticulocytes 12%→0.2%. Why such rapid anemia?"
+  },
+  "x158-001": {
+    "q": "Constipation, cold intolerance, slow pulse and high LDL. Simvastatin causes proximal myalgia and high CK. Which labs suggest a reversible contributor to both problems?"
+  },
+  "x158-003": {
+    "q": "Sustained high preovulatory estradiol. Fixed GnRH dose now elicits much larger LH response than earlier. What change is directly demonstrated?"
+  },
+  "x158-008": {
+    "q": "Oral drug: Vd 0.6 L/kg, F=0.75, weight 75 kg. Linear kinetics, negligible elimination during absorption. Additional oral dose to raise level from 2 to 8 mg/L?"
+  },
+  "x158-009": {
+    "q": "One month after bereavement, woman occasionally hears deceased partner’s comforting greeting. Insight and function intact. Which finding favors major depression over grief?"
+  },
+  "x158-019": {
+    "q": "Fixed HR, class IA drug increases QRS 90→110 ms and QT 380→440 ms. How much QT prolongation comes from JT?"
+  },
+  "x158-023": {
+    "q": "Stable feet together until eyes close, impaired toe position sense, no dysmetria. What favors posterior column over cerebellar disease?"
+  },
+  "x158-024": {
+    "q": "Twin pregnancy at 10 weeks: mildly high free T4, suppressed TSH, negative TSH receptor antibodies. Why normalization during second trimester?"
+  },
+  "x158-028": {
+    "q": "Newborn clavicle fracture confirmed after difficult delivery. Cause under review. Mother asks what happened. Best reply?",
+    "o": [
+      "“I’m sorry. Let’s discuss the fracture, care and uncertainties.”",
+      "“A cesarean would have prevented this injury during delivery.”",
+      "“Let’s await the review before discussing the X-ray findings.”",
+      "“These usually heal, so discussing causation isn’t necessary.”"
+    ]
+  },
+  "x158-029": {
+    "q": "Worker, 54, misplaces keys but manages finances and deadlines. Father had dementia. Best question for progressive functional decline?"
+  },
+  "x158-030": {
+    "q": "Southern blot: normal 9-kb fragment. Other allele splits into 4 and 5 kb. Probe lies entirely within 4-kb region. Bands after complete digestion?"
+  },
+  "x158-031": {
+    "q": "Splice donor variant skips a 96-nt internal coding exon. Flanking exons join directly without a new stop codon. Protein length?"
+  },
+  "x158-038": {
+    "q": "Drinking harms friendships but patient fears losing social group by cutting back. No plan yet. Explore ambivalence how?"
+  },
+  "x16-003": {
+    "o": [
+      "Cervical rib compression",
+      "Carpal tunnel syndrome",
+      "C5–C6 disc herniation",
+      "Apical lung tumor"
+    ]
+  },
+  "x16-090": {
+    "a": "Anterior ⅔ taste and salivation"
+  },
+  "x16-113": {
+    "a": "“I feel a lump. Let’s get a mammogram.”"
+  },
+  "x17-037": {
+    "a": "Interview privately, report as needed"
+  },
+  "x17-127": {
+    "a": "Posterior RUL or superior lower lobe"
+  },
+  "x17-133": {
+    "a": "Competes for ADH, slowing formate buildup"
+  },
+  "x17-184": {
+    "a": "Shoulder dystocia"
+  },
+  "x17-186": {
+    "a": "Myenteric NO neurons"
+  },
+  "x17-248": {
+    "o": [
+      "Red: oxidative endurance",
+      "White: endurance metabolism",
+      "Red: glycolytic metabolism",
+      "Equivalent metabolism"
+    ]
+  },
+  "x17-310": {
+    "o": [
+      "Skin → liver → kidney",
+      "Renal conversion first",
+      "Hepatic conversion last",
+      "Renal D2 → D3 conversion"
+    ]
+  },
+  "x18-082": {
+    "a": "Necrotizing pneumonia"
+  },
+  "x19-005": {
+    "a": "D-Ala-D-Lac termini"
+  },
+  "x19-021": {
+    "o": [
+      "Close β-cell KATP channels",
+      "Open β-cell KATP channels",
+      "Activate PPAR-γ receptors",
+      "Inhibit DPP-4 activity"
+    ]
+  },
+  "x20-041": {
+    "a": "1: HDAC, 2: HAT"
+  },
+  "x20-142": {
+    "a": "Advise IM killed vaccine, no flu risk"
+  },
+  "x20-191": {
+    "o": [
+      "Rapid HIV resistance",
+      "Poor oral absorption",
+      "Short drug half-life",
+      "Excessive toxicity"
+    ]
+  },
+  "x21-082": {
+    "o": [
+      "↑ sympathetic tone",
+      "Slower heart rate",
+      "Vascular dilation",
+      "↑ parasympathetic tone"
+    ]
+  },
+  "x22-084": {
+    "a": "↑ direct and urine bilirubin, ↓ urobilinogen"
+  },
+  "x22-133": {
+    "a": "Chromaffin and noradrenergic cells"
+  },
+  "x23-045": {
+    "q": "Pulmonary edema: interstitial fluid, J-receptor firing, lung compliance, respectively?",
+    "o": [
+      "↑ / ↑ / ↓",
+      "↑ / ↑ / ↑",
+      "↑ / ↓ / ↓",
+      "↓ / ↑ / ↓"
+    ]
+  },
+  "x23-139": {
+    "a": "Express sympathy, reject coercion"
+  },
+  "x25-008": {
+    "o": [
+      "Edema with eosinophils",
+      "Squamous cell carcinoma",
+      "Normal nasal mucosa",
+      "Granulomatous inflammation"
+    ]
+  },
+  "x35-073": {
+    "a": "50% inheritance, numerous teenage adenomas"
+  },
+  "x36-016": {
+    "o": [
+      "Secure affordable inhaler access now",
+      "End visit without cost discussion",
+      "Recommend sharing another inhaler",
+      "Delay care until insurance resumes"
+    ]
+  },
+  "x39-033": {
+    "q": "Age 23, six months of orthostatic palpitations, sweating and dizziness relieved supine. HR 72→112 for 10 min without hypotension. No anemia, thyroid disease, drugs or dehydration. Diagnosis?"
+  },
+  "x44-045": {
+    "o": [
+      "“Let’s discuss privacy limits, safety and goals.”",
+      "“Choose a method before asking questions.”",
+      "“I’ll share our discussion with your family.”",
+      "“We can skip infection prevention today.”"
+    ]
+  },
+  "x44-047": {
+    "q": "Repeated high office BP with retinal AV nicking. Asymptomatic patient blames stress. Best response?",
+    "o": [
+      "“Stress contributes. Let’s address retinal changes and check home BP.”",
+      "“Your office readings confirm sustained hypertension without further assessment.”",
+      "“Without symptoms, these readings don’t warrant follow-up or treatment.”",
+      "“Stress is unrelated. Let’s focus on medication without discussing it.”"
+    ]
+  },
+  "x44-051": {
+    "o": [
+      "“Private time is routine. Then parents rejoin.”",
+      "“Do you fear what your child might disclose?”",
+      "“Your presence interferes with my work.”",
+      "“Privacy is for teens with serious problems.”"
+    ]
+  },
+  "x44-053": {
+    "o": [
+      "Assess ADHD and learning across settings",
+      "Exclude ADHD based on math skills",
+      "Confirm ADHD by stimulant response",
+      "Diagnose ADHD from one classroom"
+    ]
+  },
+  "x45-036": {
+    "o": [
+      "Respect refusal, discuss alternatives",
+      "Proceed for diagnostic benefit",
+      "Interpret refusal as denial",
+      "Require assault details first"
+    ]
+  },
+  "x45-050": {
+    "o": [
+      "Protect, document and report",
+      "Await repeated disclosures",
+      "Confront caregiver in child’s presence",
+      "Disregard account given silence"
+    ]
+  },
+  "x49-070": {
+    "a": "Lifts repression, promoting maturation"
+  },
+  "x50-008": {
+    "a": "Offer husband or female chaperone"
+  },
+  "x52-002": {
+    "a": "Same slope, lower point"
+  },
+  "x53-018": {
+    "a": "Th2 fails to activate infected macrophages"
+  },
+  "x53-057": {
+    "a": "Brief growth then spontaneous regression"
+  },
+  "x62-031": {
+    "a": "Viral DNA chain termination"
+  },
+  "x67-009": {
+    "a": "ADP-ribosylates Gs → ↑ cAMP"
+  },
+  "x72-043": {
+    "a": "PKA: ↑ phosphorylase, ↓ synthase"
+  },
+  "x74-039": {
+    "a": "↓ stretch → ↑ sympathetic tone"
+  },
+  "x74-048": {
+    "a": "Detrusor hypertrophy"
+  },
+  "x74-072": {
+    "a": "Partial agonist displaces morphine"
+  },
+  "x75-058": {
+    "a": "↑ aromatization and SHBG"
+  },
+  "x75-069": {
+    "a": "Distal aganglionosis"
+  },
+  "x75-078": {
+    "o": [
+      "Report and notify partners",
+      "Maintain full confidentiality",
+      "Personally inform wife now",
+      "Decline to offer treatment"
+    ]
+  },
+  "x76-052": {
+    "a": "Lipolysis fuels hepatic β-oxidation"
+  },
+  "x79-015": {
+    "o": [
+      "Explore risk and encourage disclosure",
+      "Contact his wife directly now",
+      "Promise unconditional confidentiality",
+      "Decline ongoing clinical care"
+    ]
+  },
+  "x80-051": {
+    "a": "Coronary sinus ostium region"
+  },
+  "x85-001": {
+    "a": "“Which concern matters most today?”"
+  },
+  "x87-033": {
+    "a": "Anterior commissure spinothalamic fibers"
+  },
+  "x88-059": {
+    "a": "Neutrophils ingest urate"
+  },
+  "x91-036": {
+    "o": [
+      "Dominant, near-certain CRC untreated",
+      "Autosomal recessive inheritance",
+      "Adult onset with few polyps",
+      "X-linked pattern of inheritance"
+    ]
+  },
+  "x94-072": {
+    "o": [
+      "CYP3A4 inhibition",
+      "Enzyme induction",
+      "Thrombocytopenia",
+      "Vitamin K excess"
+    ]
+  },
+  "x94-134": {
+    "a": "Sparse A/B on fetal RBCs"
+  },
+  "x95-157": {
+    "a": "Nonperitonealized bare area"
+  },
+  "x99-018": {
+    "o": [
+      "↓ uptake, ↑ glucose output",
+      "Increased glucose uptake",
+      "Reduced fat breakdown",
+      "Decreased ketone production"
+    ]
+  }
+}

@@ -137,8 +137,7 @@ for (const q of recalls) {
   const isStep1 = q.exam === 'S1';
   if (biostats(q)) continue;
   const s = short.get(q.id);
-  // Step 1 uses the same balanced display choices and full stems as the
-  // unique QBank. Do not discard a recall because of natural word length.
+  // Step 1 already has game wording and matching review choices from the builder.
   const row = {
     id: q.id, system: 'hy', exam: q.exam, topic: q.topic,
     question: isStep1 ? q.question : s?.q || q.question,
