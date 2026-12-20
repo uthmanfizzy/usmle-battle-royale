@@ -138,9 +138,9 @@ test('Step 1 HY keeps every eligible unique recall, including images, explanatio
   const source = require('./bank/past-usmle.json');
   const rows = bank.hyQuestions.filter(q => q.exam === 'S1');
   const byId = new Map(rows.map(q => [q.id,q]));
-  assert.equal(source.edition,15917);
+  assert.equal(source.edition,16677);
   assert.equal(rows.length,source.edition - source.excluded);
-  assert.equal(byId.size,15423);
+  assert.equal(byId.size,16130);
   assert.equal(rows.filter(q => q.image).length,331);
   for (const q of source.questions.filter(q => q.exam === 'S1')) {
     const item = byId.get(q.id);
@@ -154,9 +154,42 @@ test('Step 1 HY keeps every eligible unique recall, including images, explanatio
     assert.ok(item.explanation.trim());
     if (q.id !== 'PU-s1-x17-334') assert.equal(item.explanation,q.explanation);
   }
-  for (const id of ['2014-891','2014-892','x77-018','x91-045','x101-002']) {
+  for (const id of ['2014-891','2014-892','x77-018','x91-045','x101-002','x140-018','x153-031','x158-007','x158-035']) {
     assert(!byId.has('PU-s1-' + id));
   }
+});
+
+test('Step 1 sprint reading budget includes the choices and preserves review alignment', () => {
+  const words = s => s.trim().split(/\s+/).length;
+  const rows = bank.hyQuestions.filter(q => q.exam === 'S1');
+  for (const q of rows) {
+    const options = [q.answer,...q.wrong];
+    assert([3,4].includes(options.length), q.id);
+    assert.equal(new Set(options.map(o => o.trim().toLowerCase())).size,options.length,q.id);
+    assert(options.every(o => o.trim()),q.id);
+    assert(words(q.question)<=40,q.id);
+    assert(words([q.question,...options].join(' '))<=60,q.id);
+    if (q.review) assert.equal(q.review.length,options.length,q.id);
+  }
+  const dosing = rows.find(q=>q.id==='PU-s1-x142-030');
+  assert.equal(dosing.answer,'Usual loading dose, then q16h');
+  assert.match(dosing.review[0],/Usual loading dose.*16 hours/);
+  for (const [i,label] of dosing.wrong.entries()) {
+    const [,dose,hours] = label.match(/^(\w+).*q(\d+)h$/);
+    assert(dosing.review[i+1].startsWith(dose));
+    assert(dosing.review[i+1].includes(hours+' hours'));
+  }
+});
+
+test('Step 1 adaptation ranks same-item differentials and rejects unsafe truncation', async () => {
+  const {adapt} = await import('../../tools/past-usmle-pool/sprint.mjs');
+  const row = { id:'PU-s1-example-001', question:'Which valve?', answer:'Mitral valve',
+    wrong:['Aorta','Tricuspid valve','Pulmonary valve','Left atrium'],
+    explanation:'Compare the tricuspid valve.' };
+  adapt([row]);
+  assert.equal(row.wrong[0],'Tricuspid valve');
+  assert(!row.wrong.includes('Aorta'));
+  assert.throws(()=>adapt([{...row, question:'word '.repeat(41)}]),/shorter game version/);
 });
 
 test('Step 1 fast questions have distinct sources and use a real alternative from the same item', () => {

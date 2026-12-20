@@ -11,6 +11,7 @@ import { optionDisplay } from '../../client/src/hyd/pastStep1/optionDisplay.js';
 import { explanationLines } from '../../client/src/hyd/pastStep1/explanation.js';
 import facts from '../../client/src/hyd/pastStep1/reviewFacts.json' with { type: 'json' };
 import { biostats } from '../../server/systemsprint/bank/psychosis.js';
+import { adapt } from './sprint.mjs';
 import { build } from '../../client/node_modules/esbuild/lib/main.js';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -22,15 +23,12 @@ const out = path.join(mkdtempSync(path.join(tmpdir(), 'pastusmle-')), 'entry.mjs
 await build({ entryPoints: [path.resolve(here, '../../client/src/hyd/pastStep1/index.js')], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
 const { PAPERS } = await import(pathToFileURL(out).href);
 
-// Pin the 15,917-question edition. Later additions can be promoted after
-// duplicate and biostatistics review without changing existing IDs.
-const papers = PAPERS.filter(p => p.step !== 1 || !/^s1-x\d+$/.test(p.id) || p.order <= 139);
-const refs = uniqueQuestions(papers);
-if (refs.length !== 15917) throw new Error('Review the Step 1 edition before rebuilding Psychosis');
+// Use the same deduplicated Step 1 catalogue as HY Fun, including new sets.
+const refs = uniqueQuestions(PAPERS);
 const unique = new Map(refs.map(ref => [ref.key, ref]));
 const questions = [];
 let excluded = 0;
-for (const p of papers) {
+for (const p of PAPERS) {
   const items = await p.load();
   if (items.length !== p.count) throw new Error('Incorrect paper count for ' + p.id);
   items.forEach((q, i) => {
@@ -40,7 +38,7 @@ for (const p of papers) {
     const ref = unique.get(key);
     if (step1 && !ref) return;
     const topic = step1 ? subjectOf(ref) : q.s || 'Step 2 CK';
-    if (step1 && biostats({ id, topic, question: q.q })) { excluded++; return; }
+    if (step1 && (/biostat|statistics|study design/i.test(q.s) || biostats({ id, topic, question: q.q }))) { excluded++; return; }
     const original = q.o.map(s => s.trim());
     const labels = step1 ? optionDisplay(original) : original;
     const ordered = values => [values[q.a], ...values.filter((_, j) => j !== q.a)];
@@ -57,6 +55,10 @@ for (const p of papers) {
     });
   });
 }
+const sprint = questions.filter(q => q.exam === 'S1');
+if (sprint.length + excluded !== refs.length || new Set(sprint.map(q=>q.id)).size !== sprint.length)
+  throw new Error('Missing or duplicated Step 1 source IDs');
+adapt(sprint);
 const file = path.resolve(here, '../../server/systemsprint/bank/past-usmle.json');
 writeFileSync(file, JSON.stringify({ edition: refs.length, excluded, questions }) + '\n');
 console.log('Step 1:', refs.length - excluded, 'excluded:', excluded, 'Step 2:', questions.filter(q => q.exam === 'S2').length);

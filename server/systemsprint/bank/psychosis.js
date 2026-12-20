@@ -81,6 +81,9 @@ const extraStats = {
   "x113": [2,82],
   "x114": [58],
   "x121": [4],
+  "x140": [18], // compare observed mortality proportions across doses
+  "x153": [31], // spontaneous reports without a denominator
+  "x158": [35], // posterior carrier risk from test sensitivity and specificity
 };
 for (const [paper, rows] of [...Object.entries(stats), ...Object.entries(extraStats)]) {
   for (const row of rows) excluded.add('PU-s1-' + paper + '-' + String(row).padStart(3,'0'));
