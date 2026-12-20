@@ -144,3 +144,28 @@ test('NBME 13 preserves source numbering and excludes disputed and missing answe
   }
   assert.equal(n, images.length);
 });
+
+test('NBME 15 skips only Block 2 question 50 and keeps scan and answer numbering aligned', () => {
+  const blocks = json('../src/data/nbme/step1Form15.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), [50, 49, 50, 50]);
+  const pages = Array.from({ length: 8 }, (_, i) => json('../public/nbme-step1/form15/' + i + '.json'));
+  assert.deepEqual(pages.map(p => p.length), [25, 25, 25, 25, 25, 25, 25, 24]);
+  const images = pages.flat();
+  const questions = blocks.flatMap(b => b.questions);
+  assert.equal(new Set(questions.map(q => q.stem)).size, 199);
+  for (const [i, q] of questions.entries()) {
+    const source = i < 99 ? i : i + 1;
+    assert.equal(q.id, 'b' + (Math.floor(source / 50) + 1) + '-q' + String(source % 50 + 1).padStart(2, '0'));
+    assert.equal(q.sourceNumber, source % 50 + 1);
+    assert.equal(q.scan.form, 15);
+    assert.equal(q.scan.n, i + 1);
+    assert.ok(q.stem && q.options.every(o => o.t) && Number.isInteger(q.answer) && q.options[q.answer]);
+    const image = Buffer.from(images[i], 'base64');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
+  // The highlighted choice can differ from the filled radio button in the screenshot.
+  assert.equal(questions[42].answer, 4);
+  assert.equal(questions[81].answer, 3);
+  assert.equal(questions[165].answer, 5);
+});

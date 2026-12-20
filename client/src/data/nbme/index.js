@@ -317,6 +317,7 @@ const step1Loaders = {
   11: () => import('./step1Form11.json'),
   12: () => import('./step1Form12.json'),
   13: () => import('./step1Form13.json'),
+  15: () => import('./step1Form15.json'),
   20: () => import('./step1Form20.json'),
   21: () => import('./step1Form21.json'),
   22: () => import('./step1Form22.json'),
@@ -334,9 +335,11 @@ const step1Loaders = {
 export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) => {
   const number = Number(id);
   return {
-    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [7, 24, 29].includes(number) ? 199 : 200,
+    id: 'nbme-s1-' + number, name: 'NBME ' + number, count: number === 13 ? 190 : [3, 27, 31].includes(number) ? 198 : [7, 15, 24, 29].includes(number) ? 199 : 200,
     blurb: number === 13
       ? '190 scored questions with study notes adapted from the supplied FeedUrBrain PDF. Seven questions are missing from the slides. Block 2 questions 23 and 31 have conflicting keys, and Block 4 question 50 has no key. All three are available for review only. Check transcriptions against the scans.'
+      : number === 15
+      ? '199 scored questions. Block 2 question 50 is missing from both decks. The answer slides mark correct choices without written explanations. Check exported text against the scans, especially figures and tables.'
       : number === 24
       ? '199 scored questions with study notes. Block 3 question 16 is for review only because the notes and choices disagree. Check transcriptions against the scans.'
       : number === 27
