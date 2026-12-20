@@ -354,6 +354,10 @@ h1,h2,h3,.answer p,.item label{overflow-wrap:anywhere}
 .subjectTile summary{padding:15px 0;color:var(--p);font-weight:650;cursor:pointer}
 .subjectTile details .row{padding:6px 0;font-size:14px}
 .subjectTile details .row:last-child{padding-bottom:18px}
+.rapidLink{display:block;padding:14px 22px;border-top:1px solid var(--line);font-weight:700;color:var(--p);text-decoration:none}
+.recallModes{display:flex;gap:6px;margin-bottom:12px}
+.recallModes a{flex:1;text-align:center;font-weight:650;text-decoration:none;border:1px solid var(--line);padding:10px;border-radius:10px;color:inherit}
+.recallModes [aria-current]{background:var(--p);color:white}
 .setup{padding:clamp(14px,3vw,32px)}
 .setupFields,.topicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
 .setupFields label{display:grid;gap:8px;font-weight:650}
@@ -1011,6 +1015,8 @@ function parseBank(raw){
 }
 const current=subjects.find(s=>s.id===new URLSearchParams(location.search).get('subject'))
 const subjectUrl=id=>'?subject='+encodeURIComponent(id)
+const rapid=new URLSearchParams(location.search).get('mode')==='rapid'
+const sessionKey=rapid?'rapidSession':'session'
 const subjectHome=location.pathname.split('/').pop()||'mehlman-recall.html'
 const themeKey='recall.theme.v1'
 let dark=read(themeKey,read('mailman.bio.1').dark||false)
@@ -1040,7 +1046,7 @@ function picker(){
    <p class="muted">${cards.length} question${cards.length===1?'':'s'} · ${topics.length} topic${topics.length===1?'':'s'}</p>
    <progress value="${rated}" max="${cards.length}"></progress>
    <div class="row between small"><span>${rated} of ${cards.length} completed</span><span>${s.personal?(cards[0].options.length===1?'Personal · Flashcards':'Personal · MCQ'):s.source||'Starter set'}</span></div>
-  </a><details><summary>View topics (${topics.length})</summary>
+  </a><a class="rapidLink" href="${subjectUrl(s.id)}&mode=rapid">Rapid recall →</a><details><summary>View topics (${topics.length})</summary>
   ${topics.map((t,i)=>`<div class="row between"><span>${t}</span><b>${cards.filter(c=>c.t===i).length}</b></div>`).join('')}
   </details></section>`
  }).join('')
@@ -1049,7 +1055,9 @@ function picker(){
  <div class="row between group"><div><div class="eyebrow">MEHLMAN RECALL · MCQ</div><h1>Choose a subject</h1></div>
  <button class="outline" id="add">+ Add subject</button></div>
  <p class="muted" style="margin-top:8px">${total} questions across ${subjects.length} subjects</p>
+ <button class="outline" id="exportAll">Export rapid recall to ChatGPT or Claude ↗</button>
  <div class="subjectGrid">${tiles}</div>`
+ $('#exportAll').onclick=()=>exportQuestions(subjects.filter(s=>!s.personal),true)
  $('#add').onclick=addSubject
 }
 function addSubject(){
@@ -1102,17 +1110,17 @@ if(current&&data.ratingVersion!==2){
  save()
 }
 const stat=i=>data[i]||{},done=i=>stat(i).day===day(),rate=i=>stat(i).rating||0
-let session=data.session||{ids:all.slice(0,20),at:0,marks:{}},view=0,revealed=false,selection=new Set()
+let session=data[sessionKey]||{ids:all.slice(0,20),at:0,marks:{}},view=0,revealed=false,selection=new Set()
 let {ids,at,marks,answers={},orders={}}=session
 let ratingOnly=!!session.ratingOnly
-function persist(){data.session={ids,at,marks,answers,orders,ratingOnly};save()}
+function persist(){data[sessionKey]={ids,at,marks,answers,orders,ratingOnly};save()}
 function header(){
  $('#today').dataset.date=day()
  $('#today').innerHTML=icon('flame')+all.filter(done).length+' today'
  $('nav').inert=false
  $('nav').innerHTML=['Practice','Question bank','Saved'].map((s,i)=>`<button class="${i===(view===3?0:view)?'on':''}" onclick="go(${i})">${icon(['layers','library','bookmark'][i])}${s}</button>`).join('')
 }
-function go(i){if(!view&&needsRating())return;if(i===0&&!data.session)return custom();view=i;header();window.scrollTo(0,0);if(i){pauseClock();selection.clear();bank();syncMusic()}else study()}
+function go(i){if(!view&&needsRating())return;if(i===0&&!data[sessionKey])return custom();view=i;header();window.scrollTo(0,0);if(i){pauseClock();selection.clear();bank();syncMusic()}else study()}
 function book(i){
  return `<button class="square book ${stat(i).saved?'marked':''}" aria-label="${stat(i).saved?'Remove bookmark':'Bookmark question'}" aria-pressed="${!!stat(i).saved}" onclick="bookmark(${i},this)">${icon('bookmark')}</button>`
 }
@@ -1121,7 +1129,7 @@ function title(s){return `<a href="${subjectHome}" class="back">← All subjects
 // Option zero is the answer in the bank. Store the display order and first
 // attempt separately so navigation and confidence ratings never re-score it.
 const letters='ABCD'
-const isMCQ=cards[0]?.options.length===4
+const isMCQ=!rapid&&cards[0]?.options.length===4
 // Legacy personal flashcards had no distractors. Keep them usable without inventing options.
 function makeOrder(){
  const order=[0,1,2,3]
@@ -1346,7 +1354,7 @@ function study(){
   syncMusic()
   return
  }
- if(needsRating()&&!reviewing)reviewing=true
+ if(!rapid&&needsRating()&&!reviewing)reviewing=true
  let body
  if(!c){
  const difficult=ids.filter(i=>marks[i]>=1&&marks[i]<=4)
@@ -1374,12 +1382,14 @@ function study(){
  </div></div>
  <div class="studyGrid"><div>
  <h2>${c.q}</h2>
+ ${c.original?'<details><summary>Full question</summary><p>'+c.original+'</p></details>':''}
  ${isMCQ?options(c):''}
  </div><div class="reviewPane">
  ${revealed?`<div class="answer" role="status">
  <h3>${isMCQ?(right?'Correct':answers[c.id]===-1?'Time’s up':'Incorrect')+' · '+letters[orders[c.id].indexOf(0)]+' — ':''}${c.a}</h3>
+ ${rapid?'<details><summary>Why?</summary>':''}
  ${coaching[c.id+1]?`<div class="plain">${explanation(coaching[c.id+1].intro)}</div>`:''}
- ${explanation(c.why)}${figureFor(c)}</div>
+ ${explanation(c.why)}${figureFor(c)}${rapid?'</details>':''}</div>
  ${ratingButtons()}`:
  isMCQ?'<div class="waiting"><h3>Explanation</h3><span class="muted">Choose an answer to see the reasoning.</span></div>':`<button class="primary reveal" onclick="reveal()">${icon('eye')}Reveal answer <kbd>Space</kbd></button>`}
  </div></div>
@@ -1387,7 +1397,7 @@ function study(){
  ${isMCQ?`<span class="sub">${count?score+'/'+count+' correct':'Choose A–D'}</span>`:''}
  <button onclick="jump(at+1)">${at===ids.length-1?'Finish':revealed?'Next':'Skip'}${icon('arrow-right')}</button></div></section>`
  }
- $('main').innerHTML=title(subject.name)+body+`<section class="panel track"><div class="row between"><h3>Session progress</h3><span class="muted">${count} of ${ids.length} ${isMCQ?'answered':'rated'}</span></div>
+ $('main').innerHTML=title(rapid?subject.name+' · Rapid recall':subject.name)+body+`<section class="panel track"><div class="row between"><h3>Session progress</h3><span class="muted">${count} of ${ids.length} ${isMCQ?'answered':'rated'}</span></div>
  <div class="tiles" ${needsRating()?'inert':''}>${ids.map((i,n)=>{
  const status=isMCQ?(completed(i)?answers[i]===0?5:1:0):marks[i]||0
  const label=answers[i]===-1?'Timed out':isMCQ?['Unanswered','Incorrect','','','','Correct'][status]:names[status]
@@ -1399,7 +1409,12 @@ function study(){
 }
 function jump(n){if(needsRating()||n<0||n>ids.length)return;paused=false;reviewing=false;at=n;revealed=false;persist();study();window.scrollTo(0,0)}
 function begin(list){if(!list.length||(!view&&needsRating()))return;ratingOnly=false;revealed=false;pauseClock();timeLeft.clear();ids=list;view=0;marks={};answers={};orders={};jump(0)}
-function reveal(){showReview()}
+function reveal(){
+ if(!rapid)return showReview()
+ if(!marks[ids[at]])document.dispatchEvent(new Event('recall-answer'))
+ revealed=true
+ study()
+}
 let sendRating=()=>{}
 function grade(n){
  if(!revealed||view||at>=ids.length||!Number.isInteger(n)||n<1||n>6)return
@@ -1450,6 +1465,18 @@ function toggleAll(){
 }
 function chooseSilent(i,add){if(add)selection.add(i);else selection.delete(i)}
 const modal=$('dialog')
+let rapidBank={}
+function exportQuestions(list,short){
+ const items=list.flatMap(s=>{
+  const progress=s===subject&&current?data:stored(s)
+  const bank=parseBank(s.raw)
+  return bank.cards.map(c=>({
+   mode:'mehlman_recall',id:s.id+'-'+(c.id+1),rating:ratingKeys[progress[c.id]?.rating]||'unrated',
+   q:(short&&rapidBank[s.id]?.[c.id])||c.q,a:c.a,system:s.name,topic:bank.topics[c.t]
+  }))
+ })
+ document.dispatchEvent(new CustomEvent('recall-export',{detail:{items,rapid:short}}))
+}
 function custom(){
  if(!view&&needsRating())return
  pauseClock()
@@ -1457,13 +1484,18 @@ function custom(){
  header()
  window.scrollTo(0,0)
  $('main').classList.remove('split')
- const resume=data.session&&at<ids.length
+ const resume=data[sessionKey]&&at<ids.length
  $('main').innerHTML=`<a href="${subjectHome}" class="back">← All subjects</a>
  <div class="row between group"><div><div class="eyebrow">SESSION SETUP</div><h1>${subject.name}</h1></div>
  ${resume?`<button class="outline" onclick="go(0)">Resume · ${at+1} / ${ids.length}</button>`:''}</div>
  <section class="panel setup">
+ <div class="recallModes">
+ <a href="${subjectUrl(subject.id)}" ${rapid?'':'aria-current="page"'}>${cards[0].options.length===4?'Standard MCQ':'Standard'}</a>
+ <a href="${subjectUrl(subject.id)}&mode=rapid" ${rapid?'aria-current="page"':''}>Rapid recall</a>
+ </div>
+ ${rapid?'<p>Recall the answer, reveal it, then rate yourself. Open “Why?” for the full explanation.</p>':''}
  <button class="outline" id="exportRecall">Export to ChatGPT or Claude ↗</button>
- <p>Choose rated questions and ask about confusing answers or practise your knowledge gaps.</p>
+ <p>Export all ${cards.length} ${rapid?'rapid prompts':'questions'}, including unrated ones, or narrow your selection in the export window.</p>
  <div class="setupFields">
  <label>Rating${ratingFilter('custom')}</label>
  <label>Session size<select aria-label="Session size" id="size">${[5,10,20,40,0].map(n=>`<option value="${n}" ${n===20?'selected':''}>${n?n+' questions':'All questions'}</option>`).join('')}</select></label>
@@ -1472,10 +1504,7 @@ function custom(){
  <div class="topicList">${topics.map((t,i)=>check('t'+i,t+' <small id="available'+i+'"></small>',true)).join('')}</div>
  <div class="row group">${check('customexclude','Skip questions completed today',true)}${check('mix','Shuffle questions',true)}</div>
  <button class="primary" id="launch" onclick="launch()"></button></section>`
- $('#exportRecall').onclick=()=>document.dispatchEvent(new CustomEvent('recall-export',{detail:
-   all.filter(i=>rate(i)).map(i=>({mode:'mehlman_recall',id:i,rating:ratingKeys[rate(i)],
-     q:cards[i].q,a:cards[i].a,system:subject.name,topic:topics[cards[i].t]}))
- }))
+ $('#exportRecall').onclick=()=>exportQuestions([subject],rapid)
  $('.setup').oninput=update
  syncMusic()
  update()
@@ -1528,6 +1557,12 @@ if(current)setInterval(()=>{if($('#today').dataset.date!==day()){$('#today').dat
 <script type="module">
 import { authFetch, getToken } from './src/auth.js'
 import { syncRecall } from './src/recallSync.mjs'
+import prompts from './src/recallRapid.json'
+rapidBank=prompts
+if(rapid&&current)for(const c of cards){
+ const cue=prompts[current.id]?.[c.id]
+ if(cue){c.original=c.q;c.q=cue}
+}
 import biochem from './src/recallBiochem.json'
 if(current?.id==='biochemistry')coaching=biochem
 if(current)custom()
