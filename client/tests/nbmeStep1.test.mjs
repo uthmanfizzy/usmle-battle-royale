@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-for (const form of [1, 2, 5, 6, 11, 12, 16, 20, 21, 22, 23, 25, 26, 28, 30]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
+for (const form of [1, 2, 5, 6, 11, 12, 16, 17, 20, 21, 22, 23, 25, 26, 28, 30]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
   const blocks = json(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json');
   assert.equal(blocks.length, 4);
   const images = Array.from({ length: 8 }, (_, page) => {
@@ -21,6 +21,7 @@ for (const form of [1, 2, 5, 6, 11, 12, 16, 20, 21, 22, 23, 25, 26, 28, 30]) tes
       ids.add(q.id);
       assert.ok(q.stem && Number.isInteger(q.answer) && q.options[q.answer]?.t);
       if (form === 25) assert.ok(q.explain?.length);
+      if (form === 17) assert.ok(q.explain[0].startsWith('Supplied answer key — ' + String.fromCharCode(65 + q.answer) + '. '));
       assert.equal(q.scan.n, n + 1);
       assert.equal(q.scan.form ?? 1, form);
       const image = Buffer.from(images[n], 'base64');
