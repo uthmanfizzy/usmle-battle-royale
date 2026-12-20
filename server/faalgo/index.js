@@ -624,19 +624,31 @@ function publicQ(q) {
 
 // `ids` narrows the run (the student's rating filter); `unrated` adds every
 // question not in `rated`. Sections and difficulties narrow it further.
-function run({ chapter, sections, diffs, count, ids, unrated, rated }) {
+function run({ chapter, chapters, sections, diffs, count, ids, unrated, rated }) {
   const ch = CHAPTERS.find(c => c.id === chapter);
-  const bank = BANKS[chapter] || [];
+  const mixed = chapter === 'mixed';
+  const sources = mixed
+    ? CHAPTERS.filter(c => !chapters?.length || chapters.includes(c.id))
+    : ch ? [ch] : [];
   const wantSec = (sections || []).filter(s => ch && ch.sections.some(x => x[0] === s));
   const wantDiff = (diffs || []).filter(d => DIFFS[d]);
   const only = (ids && ids.length) || unrated ? new Set(ids || []) : null;
   const ratedSet = new Set(rated || []);
-  const pool = bank.filter(q => (!wantSec.length || wantSec.includes(q.sec))
+  const eligible = q => (!wantSec.length || wantSec.includes(q.sec))
     && (!wantDiff.length || wantDiff.includes(q.diff))
-    && (!only || only.has(q.id) || (unrated && !ratedSet.has(q.id))));
+    && (!only || only.has(q.id) || (unrated && !ratedSet.has(q.id)));
   const n = COUNTS.includes(Number(count)) ? Number(count) : 20;
-  const picked = shuffle(pool);
-  return (n ? picked.slice(0, n) : picked).map(publicQ);
+  let pools = sources.map(c => shuffle(BANKS[c.id].filter(eligible))).filter(pool => pool.length);
+  // Give each eligible chapter a turn before repeating, then mix the final order.
+  const picked = [];
+  while (pools.length && (!n || picked.length < n)) {
+    for (const pool of shuffle(pools)) {
+      picked.push(pool.pop());
+      if (picked.length === n) break;
+    }
+    pools = pools.filter(pool => pool.length);
+  }
+  return (mixed ? shuffle(picked) : picked).map(publicQ);
 }
 
 function mount(app, { rateLimit }) {
@@ -648,6 +660,7 @@ function mount(app, { rateLimit }) {
     const b = req.body || {};
     res.json({ questions: run({
       chapter: String(b.chapter || 'neuro'),
+      chapters: strList(b.chapters),
       sections: strList(b.sections),
       diffs: strList(b.diffs),
       count: b.count,

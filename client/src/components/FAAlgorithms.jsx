@@ -77,10 +77,16 @@ function RunningHeader({ chapter, page, right }) {
   );
 }
 
-// Ids of this chapter's questions (by their id prefix) the student last rated one of `keys`.
-const ratedIds = (ratings, prefix, keys) => Object.entries(ratings || {})
-  .filter(([id, r]) => id.startsWith(`${prefix}-`) && keys.includes(r)).map(([id]) => id);
-const allRated = (ratings, prefix) => Object.keys(ratings || {}).filter(id => id.startsWith(`${prefix}-`));
+function blockChapters(catalog, chapter, selected) {
+  return (catalog?.chapters || []).filter(c => c.count && (chapter === 'mixed'
+    ? !selected.length || selected.includes(c.id)
+    : c.id === chapter));
+}
+
+function blockRatings(ratings, chapters) {
+  const prefixes = new Set(chapters.map(c => c.prefix || c.id));
+  return Object.keys(ratings || {}).filter(id => prefixes.has(id.split('-')[0]));
+}
 
 function Chips({ label, hint, items, on, toggle }) {
   return (
@@ -98,27 +104,33 @@ function Chips({ label, hint, items, on, toggle }) {
   );
 }
 
-function Opener({ catalog, error, chapter, setChapter, sections, setSections, diffs, setDiffs, count, setCount, timed, setTimed, onStart, onExit, mine, byRating, setByRating }) {
+function Opener({ catalog, error, chapter, single, setChapter, sections, setSections, diffs, setDiffs, count, setCount, timed, setTimed, onStart, onExit, mine, byRating, setByRating }) {
   const chapters = catalog?.chapters || [];
   const picked = chapters.find(c => c.id === chapter);
-  const prefix = picked?.prefix || chapter;
-  // Questions in the picked algorithms (no pick = all); difficulty is filtered on the server.
-  const secPool = picked ? (sections.length ? picked.sections.filter(s => sections.includes(s.id)).reduce((n, s) => n + s.count, 0) : picked.count) : 0;
-  const diffShare = picked && diffs.length ? picked.diffs.filter(d => diffs.includes(d.id)).reduce((n, d) => n + d.count, 0) / picked.count : 1;
-  const unratedN = picked ? Math.max(0, picked.count - allRated(mine.ratings, prefix).length) : 0;
-  const ratedHere = ratedIds(mine.ratings, prefix, byRating).length + (byRating.includes('unrated') ? unratedN : 0);
-  const estimate = Math.round(secPool * diffShare);
+  const mixed = chapter === 'mixed';
+  const sources = blockChapters(catalog, chapter, sections);
+  const total = sources.reduce((sum, c) => sum + c.count, 0);
+  const levels = Object.entries(DIFF_NAMES).map(([id, label]) => ({
+    id, label, count: sources.reduce((sum, c) => sum + (c.diffs.find(d => d.id === id)?.count || 0), 0),
+  }));
+  const rated = blockRatings(mine.ratings, sources);
+  const unratedN = Math.max(0, total - rated.length);
+  const ratedHere = rated.filter(id => byRating.includes(mine.ratings[id])).length + (byRating.includes('unrated') ? unratedN : 0);
+  const secPool = picked && sections.length
+    ? picked.sections.filter(s => sections.includes(s.id)).reduce((n, s) => n + s.count, 0) : total;
+  const diffPool = diffs.length ? levels.filter(d => diffs.includes(d.id)).reduce((n, d) => n + d.count, 0) : total;
+  const estimate = Math.min(secPool, diffPool);
   const filtered = sections.length > 0 || diffs.length > 0 || byRating.length > 0;
   const pool = byRating.length ? Math.min(ratedHere, estimate) : estimate;
   const toggleIn = (set) => (id) => { sfx.select(); set(s => (s.includes(id) ? s.filter(x => x !== id) : [...s, id])); };
-  const countFor = (key) => (key === 'unrated' ? unratedN : ratedIds(mine.ratings, prefix, [key]).length);
+  const countFor = (key) => (key === 'unrated' ? unratedN : rated.filter(id => mine.ratings[id] === key).length);
   return (
     <div className="fai-opener">
       <div className="fai-opener-main">
         <button type="button" className="fai-back" onClick={onExit}>← First Aid Journey</button>
         <p className="fai-kicker">STEP 2 CK · FIRST AID CLINICAL ALGORITHMS</p>
         <div className="fai-kicker-rule" />
-        <h1 className="fai-title">{picked ? picked.name : 'FA Clinical Algorithms'}</h1>
+        <h1 className="fai-title">{mixed ? 'Mixed block' : picked?.name || 'FA Clinical Algorithms'}</h1>
         <StudyExport modes="fa_algorithms" />
         <blockquote className="fai-quote">
           “Every presentation is a fork in the road. Know which branch you are on.”
@@ -130,15 +142,30 @@ function Opener({ catalog, error, chapter, setChapter, sections, setSections, di
           hidden until you answer; then the reasoning is laid out step by step, with the book page to go back to.
         </p>
 
+        <div className="fai-setup">
+          <span className="fai-setup-label">BLOCK TYPE</span>
+          <div className="fai-counts" role="group" aria-label="Block type">
+            {[[single, 'Single chapter'], ['mixed', 'Mixed block']].map(([id, label]) => (
+              <button key={label} type="button" className={`fai-count${chapter === id ? ' is-on' : ''}`}
+                aria-pressed={chapter === id} onClick={() => {
+                  if (chapter !== id) { sfx.select(); setChapter(id); }
+                }}>{label}</button>
+            ))}
+          </div>
+        </div>
+        {mixed && (
+          <Chips label="CHAPTERS" hint="(none picked = all chapters)" on={sections} toggle={toggleIn(setSections)}
+            items={chapters.filter(c => c.count).map(c => ({ ...c, label: c.name }))} />
+        )}
         {picked && (
           <Chips label="ALGORITHMS" hint="(none picked = the whole chapter)" on={sections} toggle={toggleIn(setSections)}
             items={picked.sections.map(s => ({ ...s, label: s.title }))} />
         )}
-        {picked && (
+        {total > 0 && (
           <Chips label="DIFFICULTY" hint="(none picked = every level)" on={diffs} toggle={toggleIn(setDiffs)}
-            items={picked.diffs.map(d => ({ ...d, label: d.name }))} />
+            items={levels} />
         )}
-        {picked && (
+        {total > 0 && (
           <div className="fai-setup">
             <span className="fai-setup-label">STUDY BY YOUR RATING <small className="fahq-hint">(none picked = every question)</small></span>
             {!mine.signedIn ? (
@@ -199,7 +226,7 @@ function Opener({ catalog, error, chapter, setChapter, sections, setSections, di
             <button key={c.id} type="button" disabled={!live}
               className={`fai-toc-row${chapter === c.id ? ' is-on' : ''}${live ? '' : ' is-soon'}`}
               style={{ '--i': i }}
-              onClick={() => { sfx.select(); setChapter(c.id); setSections([]); }}>
+              onClick={() => { sfx.select(); setChapter(c.id); }}>
               <span>▸ {c.name}</span>
               <b>{live ? live.count : 'soon'}</b>
             </button>
@@ -427,7 +454,15 @@ export default function FAAlgorithms({ onExit }) {
   const exit = onExit || (() => { window.location.href = '/?story=fa'; });
   const [catalog, setCatalog] = useState(null);
   const [error, setError] = useState('');
-  const [chapter, setChapter] = useState('neuro');
+  const [single, setSingle] = useState('neuro');
+  const [mixed, setMixed] = useState(false);
+  const chapter = mixed ? 'mixed' : single;
+  function setChapter(id) {
+    setMixed(id === 'mixed');
+    if (id !== 'mixed') setSingle(id);
+    setSections([]);
+    setError('');
+  }
   const [sections, setSections] = useState([]);
   const [diffs, setDiffs] = useState([]);
   const [count, setCount] = useState(20);
@@ -453,17 +488,20 @@ export default function FAAlgorithms({ onExit }) {
   }, []);
 
   const liveChapter = (catalog?.chapters || []).find(c => c.id === chapter);
-  const prefix = liveChapter?.prefix || chapter;
 
   async function start() {
     setError('');
     try {
       const unrated = byRating.includes('unrated');
-      const ids = byRating.length ? ratedIds(mine.ratings, prefix, byRating) : [];
-      if (byRating.length && !unrated && !ids.length) throw new Error('No questions in this chapter have that rating yet.');
+      const rated = blockRatings(mine.ratings, blockChapters(catalog, chapter, sections));
+      const ids = rated.filter(id => byRating.includes(mine.ratings[id]));
+      if (byRating.length && !unrated && !ids.length) throw new Error('No questions in this selection have that rating yet.');
       const r = await fetch(`${SERVER_URL}/api/fa-algo/run`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chapter, count, sections, diffs, ids, unrated, rated: unrated ? allRated(mine.ratings, prefix) : [] }),
+        body: JSON.stringify({
+          chapter, count, ...(mixed ? { chapters: sections } : { sections }),
+          diffs, ids, unrated, rated: unrated ? rated : [],
+        }),
       });
       const d = await r.json();
       if (!d.questions?.length) throw new Error(byRating.length || sections.length || diffs.length ? 'No questions match those filters.' : 'No questions came back.');
@@ -499,15 +537,15 @@ export default function FAAlgorithms({ onExit }) {
     }, 420);
   }
 
-  const chapterName = liveChapter?.name || 'Neurology';
-  const [firstPage, lastPage] = liveChapter?.pages || [716, 773];
+  const chapterName = mixed ? 'Mixed block' : liveChapter?.name || 'Neurology';
+  const [firstPage, lastPage] = liveChapter?.pages || ['—', '—'];
   return (
     <div className="fai fahq faa">
       <RunningHeader chapter={chapterName} page={phase === 'run' && q ? (picked !== null ? q.page : '—') : phase === 'notes' ? lastPage : firstPage}
         right={phase === 'run' ? <button type="button" className="fai-run-quit" onClick={() => setPhase('notes')}>Close book</button> : null} />
       <main className="fai-sheet">
         {phase === 'opener' && (
-          <Opener catalog={catalog} error={error} chapter={chapter} setChapter={setChapter}
+          <Opener catalog={catalog} error={error} chapter={chapter} single={single} setChapter={setChapter}
             sections={sections} setSections={setSections} diffs={diffs} setDiffs={setDiffs}
             count={count} setCount={setCount} timed={timed} setTimed={setTimed}
             onStart={start} onExit={exit} mine={mine} byRating={byRating} setByRating={setByRating} />
