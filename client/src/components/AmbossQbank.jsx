@@ -8,7 +8,7 @@ import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { FA_RATING_GROUPS as RATING_GROUPS, FA_RATINGS as RATINGS, FA_UNRATED as UNRATED } from './FARatings';
-import { finishPlan, sessionQuestions } from '../utils/ambossPlan.mjs';
+import { finishPlan, mixSystems, sessionQuestions } from '../utils/ambossPlan.mjs';
 import { concisePoints } from '../utils/ambossExplanation.mjs';
 import './AmbossQbank.css';
 
@@ -70,7 +70,7 @@ function CountField({ label, value, onChange, placeholder }) {
   </label>;
 }
 
-function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, shuffle, setShuffle, onStart, starting, startError }) {
+function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
   const systems = catalog || [];
   const all = systems.flatMap(s => s.blocks.map(b => ({ ...b, sys: s.id })));
   const chosen = all.filter(b => sel.includes(selKey(b.sys, b.block)));
@@ -221,16 +221,26 @@ function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, 
             <CountField label="Questions per block" value={limit} onChange={setLimit} placeholder="All" />
             <button type="button" className="aqb-clear-size" disabled={!limit} onClick={() => setLimit('')}>All</button>
             <small>{pool ? fmt(pool) + ' available' : 'Choose a question pool'}
-              {size < pool && ' · Unanswered first'}
+              {size < pool && (order === 'mix' ? ' · Unanswered first within each system' : ' · Unanswered first')}
               {pool > 0 && Number(limit) > pool && ' · Using all available questions'}
             </small>
           </div>
           <div>
             <h2>Order</h2>
-            <div className="aqb-seg">
-              <button type="button" className={!shuffle ? 'is-on' : ''} onClick={() => { sfx.select(); setShuffle(false); }}>In order</button>
-              <button type="button" className={shuffle ? 'is-on' : ''} onClick={() => { sfx.select(); setShuffle(true); }}>Shuffled</button>
+            <div className="aqb-seg" role="group" aria-label="Question order">
+              {Object.entries({ ordered: 'In order', shuffled: 'Shuffled', mix: 'Mix systems' })
+                .filter(([key]) => key !== 'mix' || pickedSystems.length > 1)
+                .map(([key, label]) => (
+                  <button key={key} type="button" className={order === key ? 'is-on' : ''}
+                    aria-pressed={order === key} onClick={() => { sfx.select(); setOrder(key); }}>
+                    {label}
+                  </button>
+                ))}
             </div>
+            {pickedSystems.length > 1 && <p className="aqb-note">
+              {order === 'mix' && 'One question per available system in random order each round. '}
+              System labels stay hidden throughout this block.
+            </p>}
           </div>
         </section>
       )}
@@ -255,7 +265,7 @@ function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onS
     <article className="aqb-q">
       <header className="aqb-q-head">
         <span className="aqb-q-pos">Question {pos + 1} <small>of {total}</small></span>
-        <span className="aqb-q-tag">{sysName ? `${sysName} · ` : ''}Block {q.block} · #{q.num}</span>
+        {sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
       </header>
 
       <div className="aqb-stem">{renderStem(q.stem)}</div>
@@ -434,6 +444,10 @@ export default function AmbossQbank() {
   const [limit, setLimit] = useState(prefs.limit || '');
   const [concise, setConcise] = useState(prefs.concise === true);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
+  const [multiOrder, setMultiOrder] = useState(prefs.multiOrder || 'mix');
+  const multiple = new Set(sel.map(key => key.split(':')[0])).size > 1;
+  const order = multiple ? multiOrder : (shuffle ? 'shuffled' : 'ordered');
+  const setOrder = value => multiple ? setMultiOrder(value) : setShuffle(value === 'shuffled');
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
   const [qs, setQs] = useState([]);
@@ -476,8 +490,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, concise, daily, limit })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle, concise, daily, limit]);
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, concise, daily, limit })); } catch { /* not remembered */ }
+  }, [sel, showBlocks, rateSel, shuffle, multiOrder, concise, daily, limit]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -496,7 +510,9 @@ export default function AmbossQbank() {
       if (!r.ok) throw new Error(d.error || 'Could not load the questions.');
       const list = d.questions || [];
       if (!list.length) throw new Error(rateSel.length ? 'No questions in that selection have that rating.' : 'No questions came back.');
-      begin(sessionQuestions(list, Number(limit), shuffle));
+      begin(order === 'mix'
+        ? mixSystems(list, Number(limit))
+        : sessionQuestions(list, Number(limit), order === 'shuffled'));
     } catch (e) { setStartError(e.message); }
     setStarting(false);
   }
@@ -605,11 +621,11 @@ export default function AmbossQbank() {
         {phase === 'pick' && (
           <Picker daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
             catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
-            rateSel={rateSel} setRateSel={setRateSel} shuffle={shuffle} setShuffle={setShuffle} onStart={start} starting={starting} startError={startError} />
+            rateSel={rateSel} setRateSel={setRateSel} order={order} setOrder={setOrder} onStart={start} starting={starting} startError={startError} />
         )}
         {phase === 'run' && q && (
           <>
-            <Question q={q} concise={concise} setConcise={setConcise} sysName={sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
+            <Question q={q} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
               onSubmit={submit} onToggleExp={toggleExp} onZoom={setZoom}
               onRate={rate} rateProblem={rateProblem} signedIn={Boolean(getToken())} />
             <div className="aqb-pager">
@@ -623,7 +639,10 @@ export default function AmbossQbank() {
         {phase === 'review' && (
           <Review qs={qs} states={states}
             onOpen={(i) => { setIdx(i); setPhase('run'); toTop(false); }}
-            onMissed={() => begin(qs.filter((qq, i) => states[i]?.submitted && states[i].pick !== LETTERS.indexOf(qq.correct)))}
+            onMissed={() => {
+              const missed = qs.filter((qq, i) => states[i]?.submitted && states[i].pick !== LETTERS.indexOf(qq.correct));
+              begin(order === 'mix' ? mixSystems(missed) : missed);
+            }}
             onBack={() => { setCatalog(null); setPhase('pick'); }} />
         )}
       </main>
