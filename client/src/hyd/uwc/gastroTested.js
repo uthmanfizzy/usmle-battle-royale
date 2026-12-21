@@ -1,6 +1,6 @@
 /**
  * MW Concise · Gastroenterology: "What else could the USMLE ask?" for each case, keyed by case id. Each row is
- *   [fact with **bold** keywords, ...refs]
+ *   ["Question? Answer.", ...refs]
  * where a ref names the related question the fact was taken from:
  *   'PU:<id>'   Past USMLE (HY Fun), id = `<paper id>-<index>` as in PastUsmle.jsx
  *   'MW:<id>'   MW Original (Medworld), eg MWGI-083, EN-387

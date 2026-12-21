@@ -15,14 +15,16 @@ test('each Gastro explanation has its own additional testing point in both case 
   }
 });
 
-test('each related USMLE section opens with a question and explains its points in words', () => {
+test('every sourced note is a brief question and answer with known references', () => {
   for (const { id, extraFact, tested } of UWC_GASTRO_CASES) {
     assert.match(extraFact, /^[^?]+\? \S.+[.!]$/, id);
     assert.ok(tested?.length, id);
     for (const [fact, ...refs] of tested) {
+      assert.match(fact, /^[^?]+\? [^?]+[.!]$/, id);
+      assert.ok(fact.split(/\s+/).length <= 20, id);
       assert.doesNotMatch(fact, /[↑↓→]/, id);
       assert.equal(fact.split('**').length % 2, 1, id);
-      assert.ok(refs.length && refs.every(ref => /^[A-Z0-9]+:.+/.test(ref)), id);
+      assert.ok(refs.length && refs.every(ref => /^(PU|MW|AQB|A200|MRX|MB):.+/.test(ref)), id);
     }
   }
 });
