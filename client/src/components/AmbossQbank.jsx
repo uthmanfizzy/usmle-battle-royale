@@ -10,7 +10,7 @@ import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { FA_RATING_GROUPS as RATING_GROUPS, FA_RATINGS as RATINGS, FA_UNRATED as UNRATED } from './FARatings';
 import { finishPlan, mixSystems, sessionQuestions } from '../utils/ambossPlan.mjs';
-import { concisePoints } from '../utils/ambossExplanation.mjs';
+import { concisePoints, explanationLines } from '../utils/ambossExplanation.mjs';
 import './AmbossQbank.css';
 
 /**
@@ -342,6 +342,23 @@ function ReviewedStem({ q }) {
 }
 
 // ── One question ────────────────────────────────────────────────────────────
+function renderExplanation(text, choice) {
+  return renderStem(text, {
+    renderToken(tok, segments, key) {
+      // renderStem labels prose with p and handles lab and table cells separately.
+      if (!key.startsWith('p')) return renderTokenText(tok, segments, key);
+      return explanationLines(tok.text, choice).map(line => {
+        const start = tok.start + line.start;
+        const marks = (tok.marks || []).map(m => ({
+          ...m, start: m.start - line.start, end: m.end - line.start,
+        })).concat(line.marks);
+        const token = { text: line.text, start, end: start + line.text.length, marks };
+        return <span className="aqb-sentence" key={start}>{renderTokenText(token, segments, key)}</span>;
+      });
+    },
+  });
+}
+
 function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
   const correctIdx = LETTERS.indexOf(q.correct);
@@ -411,7 +428,7 @@ function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onS
                 <div className="aqb-exp">
                   {points.length > 0 && <div className="aqb-brief">
                     <strong>{isRight ? 'Why it fits' : 'Why it doesn’t fit'}</strong>
-                    <ul>{points.map((point, j) => <li key={j}>{renderStem(point)}</li>)}</ul>
+                    <ul>{points.map((point, j) => <li key={j}>{renderExplanation(point, c.text)}</li>)}</ul>
                   </div>}
                   {c.explanation.filter(b => !points.length || b.type === 'images').sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
                     b.type === 'images'
@@ -419,7 +436,7 @@ function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onS
                       : (
                         <div key={bi} className={`aqb-exp-text aqb-exp-text--${b.type}`}>
                           {b.type === 'but' && <span className="aqb-exp-label">Good to know</span>}
-                          {renderStem(b.text)}
+                          {renderExplanation(b.text, c.text)}
                         </div>
                       )
                   ))}
