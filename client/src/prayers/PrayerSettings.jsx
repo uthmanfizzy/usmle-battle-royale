@@ -1,7 +1,8 @@
+import PrayerEnds from './PrayerEnds';
 import { useEffect, useRef, useState } from 'react';
 import { askForAlerts } from '../tasks/alerts.mjs';
 import { usePrayerSettings } from './preferences';
-import { calendar, clock, localDay, reminderWindow, schedule, validPlace } from './times.mjs';
+import { calendar, localDay, timetable, validPlace } from './times.mjs';
 import './prayers.css';
 
 function LocationPicker({ onChoose }) {
@@ -118,8 +119,8 @@ function PrayerOptions({ Toggle, settings }) {
     setPending(next);
     setChoosing(Object.values(next).some(Boolean));
   }
-  const events = active ? schedule(place, localDay(place.timezone, now)) : [];
-  const next = active && reminderWindow(place, now).next;
+  const times = active && timetable(place, localDay(place.timezone, now));
+  const next = active && times.upcoming.find(e => e.time > now);
   return <div className="stg-card">
     {options.map(([id, label, hint]) => (
       <div className="stg-row" key={id}>
@@ -140,11 +141,12 @@ function PrayerOptions({ Toggle, settings }) {
       {error && <small role="alert" className="stg-row-error">{error}</small>}
       {active && <>
         <div className="prayer-times" aria-label="Prayer times today">
-          {events.map(e => <div key={e.name} className={next?.time === e.time ? 'is-next' : ''}>
-            {e.name}<strong>{clock(place.timezone, e.time)}</strong>
+          {times.today.map(e => <div key={e.name} className={next?.time === e.time ? 'is-next' : ''}>
+            {e.name}<strong>{e.label}</strong>
           </div>)}
+          <PrayerEnds sunrise={times.sunrise} midnight={times.midnight} />
         </div>
-        <small className="stg-row-hint">Muslim World League · Fajr 18° · Isha 17°. Times follow your chosen location. Asr uses the standard shadow length.</small>
+        <small className="stg-row-hint">Muslim World League · Fajr 18° · Isha 17°. Times follow your chosen location. Asr uses the standard shadow length. Islamic midnight is halfway between sunset and the next Fajr.</small>
         {Math.abs(place.latitude) > 48 && <small className="stg-row-hint">At high latitudes we use twilight-angle limits and, in polar conditions, estimates from a nearby latitude. Check local guidance.</small>}
       </>}
       {(enabled || early) && <>

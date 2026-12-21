@@ -1,3 +1,4 @@
+import PrayerEnds from './PrayerEnds';
 import { useEffect, useMemo, useState } from 'react';
 import { usePrayerSettings } from './preferences';
 import { countdown, localDay, timetable } from './times.mjs';
@@ -29,12 +30,13 @@ function Schedule({ place, surface }) {
     };
   }, []);
   const day = localDay(place.timezone, now);
-  const { today, upcoming } = useMemo(() => timetable(place, day), [place, day]);
+  const { today, upcoming, sunrise, midnight } = useMemo(() => timetable(place, day), [place, day]);
   const next = upcoming.find(event => event.time > now);
   const times = <div className="pt-times" aria-label="Today's prayer times">
     {today.map(event => <div key={event.name} aria-current={event.time === next?.time ? 'time' : undefined}>
       {event.name}<strong>{event.label}</strong>
     </div>)}
+    <PrayerEnds sunrise={sunrise} midnight={midnight} />
   </div>;
 
   if (surface === 'dashboard') {

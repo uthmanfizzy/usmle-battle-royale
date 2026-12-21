@@ -58,3 +58,18 @@
   .prayer-timer .pt-times > div { font-size: 11px; }
   .prayer-timer .pt-times strong { font-size: 13px; }
 }
+
+.prayer-ends {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 4px 12px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--pt-line, #ffffff26);
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.prayer-ends b { color: var(--pt-ink, inherit); margin-inline-start: 3px; }

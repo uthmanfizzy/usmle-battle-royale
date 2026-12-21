@@ -110,3 +110,16 @@ test('early-only reminders roll over to Fajr and export the selected alarms', ()
   assert.match(both, /TRIGGER:-PT15M/);
   assert.match(both, /TRIGGER:PT0S/);
 });
+
+test('end times display separately from the five prayer reminders', () => {
+  const { sunrise, midnight, upcoming } = timetable(makkah, '2026-12-14');
+  assert.equal(sunrise, '06:50');
+  assert.equal(midnight, '23:36');
+  assert.deepEqual(upcoming.map(e => e.name), [...prayers, ...prayers, ...prayers]);
+});
+
+test('Islamic midnight uses the following Fajr across a daylight saving change', () => {
+  // London sunset at 18:27 GMT and next Fajr at 04:46 BST (03:46 GMT).
+  const { midnight } = timetable(london, '2026-03-28');
+  assert.equal(midnight, '23:06');
+});
