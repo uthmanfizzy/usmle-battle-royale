@@ -8,6 +8,7 @@ import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { FA_RATING_GROUPS as RATING_GROUPS, FA_RATINGS as RATINGS, FA_UNRATED as UNRATED } from './FARatings';
+import { concisePoints } from '../utils/ambossExplanation.mjs';
 import './AmbossQbank.css';
 
 /**
@@ -216,7 +217,7 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
 }
 
 // ── One question ────────────────────────────────────────────────────────────
-function Question({ q, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
+function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
   const correctIdx = LETTERS.indexOf(q.correct);
   return (
@@ -244,6 +245,18 @@ function Question({ q, sysName, pos, total, st, onPick, onStrike, onHint, onSubm
         </aside>
       )}
 
+      {submitted && (
+        <div className="aqb-explanation-mode">
+          <strong>Explanations</strong>
+          <div className="aqb-seg" role="group" aria-label="Explanation length">
+            {[false, true].map(short => (
+              <button key={String(short)} type="button" aria-pressed={concise === short}
+                className={concise === short ? 'is-on' : ''}
+                onClick={() => setConcise(short)}>{short ? 'Concise' : 'Full'}</button>
+            ))}
+          </div>
+        </div>
+      )}
       <ol className="aqb-choices">
         {q.choices.map((c, i) => {
           const isPicked = st.pick === i;
@@ -251,6 +264,7 @@ function Question({ q, sysName, pos, total, st, onPick, onStrike, onHint, onSubm
           const isRight = submitted && i === correctIdx;
           const isWrong = submitted && isPicked && i !== correctIdx;
           const open = submitted && st.open.includes(i);
+          const points = open && concise ? concisePoints(c.explanation, isRight) : [];
           const cls = ['aqb-choice', isPicked && 'is-picked', struck && 'is-struck', isRight && 'is-right', isWrong && 'is-wrong', submitted && 'is-done'].filter(Boolean).join(' ');
           return (
             <li key={`${q.id}-${c.letter}`} className={cls}>
@@ -270,7 +284,11 @@ function Question({ q, sysName, pos, total, st, onPick, onStrike, onHint, onSubm
               </div>
               {open && (
                 <div className="aqb-exp">
-                  {[...c.explanation].sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
+                  {points.length > 0 && <div className="aqb-brief">
+                    <strong>{isRight ? 'Why it fits' : 'Why it doesn’t fit'}</strong>
+                    <ul>{points.map((point, j) => <li key={j}>{renderStem(point)}</li>)}</ul>
+                  </div>}
+                  {c.explanation.filter(b => !points.length || b.type === 'images').sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
                     b.type === 'images'
                       ? <div key={bi} className="aqb-figs">{b.images.map((u, k) => <Figure key={k} src={u} onZoom={onZoom} alt={`${c.letter} figure ${k + 1}`} />)}</div>
                       : (
@@ -381,6 +399,7 @@ export default function AmbossQbank() {
   const [rateSel, setRateSel] = useState(Array.isArray(prefs.rateSel) ? prefs.rateSel : []);
   const [rateProblem, setRateProblem] = useState(null);
   const [writes] = useState(createAnswerQueue);
+  const [concise, setConcise] = useState(prefs.concise === true);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState('');
@@ -424,8 +443,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle]);
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, concise })); } catch { /* not remembered */ }
+  }, [sel, showBlocks, rateSel, shuffle, concise]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -512,7 +531,7 @@ export default function AmbossQbank() {
     if (phase !== 'run' || !q) return undefined;
     const onKey = (e) => {
       if (zoom) { if (e.key === 'Escape') setZoom(null); return; }
-      if (e.target.closest?.('input, textarea')) return;
+      if (e.target.closest?.('input, textarea, .aqb-explanation-mode')) return;
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
@@ -557,7 +576,7 @@ export default function AmbossQbank() {
         )}
         {phase === 'run' && q && (
           <>
-            <Question q={q} sysName={sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
+            <Question q={q} concise={concise} setConcise={setConcise} sysName={sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
               onSubmit={submit} onToggleExp={toggleExp} onZoom={setZoom}
               onRate={rate} rateProblem={rateProblem} signedIn={Boolean(getToken())} />
             <div className="aqb-pager">
