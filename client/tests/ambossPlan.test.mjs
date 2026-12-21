@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { finishPlan, sessionQuestions } from '../src/utils/ambossPlan.mjs';
+import { finishPlan, mixSystems, sessionQuestions } from '../src/utils/ambossPlan.mjs';
 
 test('forecast includes today, rounds partial days up and handles year boundaries', () => {
   const today = new Date(2026, 11, 31, 15);
@@ -17,4 +17,34 @@ test('limited sessions advance through unanswered questions before reviewing old
   assert.deepEqual(sessionQuestions(items, 0, false), items);
   assert.deepEqual(sessionQuestions(items, 50, false), items);
   assert.deepEqual(items.map(q => q.id), [1, 2, 3, 4]);
+});
+
+const bank = ['heart', 'lung', 'brain'].flatMap(system =>
+  [1, 2, 3].map(n => ({ system, id: system + n, last: n === 1 ? {} : null })));
+
+test('mixed blocks randomize rounds, avoid adjacent repeats and prefer fresh questions per system', () => {
+  const original = structuredClone(bank);
+  for (const value of [0, 0.5, 0.99]) {
+    const mixed = mixSystems(bank, 6, () => value);
+    assert.equal(new Set(mixed).size, 6);
+    assert.ok(mixed.every((q, i) => !q.last && q.system !== mixed[i - 1]?.system));
+    for (const start of [0, 3]) {
+      assert.equal(new Set(mixed.slice(start, start + 3).map(q => q.system)).size, 3);
+    }
+  }
+  assert.notEqual(mixSystems(bank, 1, () => 0)[0].system, mixSystems(bank, 1, () => 0.99)[0].system);
+  assert.deepEqual(bank, original);
+});
+
+test('mixed blocks handle uneven, empty and review-only pools without dropping or duplicating questions', () => {
+  const uneven = bank.slice(0, 4);
+  for (const limit of [0, undefined, 99]) {
+    const mixed = mixSystems(uneven, limit);
+    assert.equal(mixed.length, uneven.length);
+    assert.deepEqual(new Set(mixed), new Set(uneven));
+    assert.notEqual(mixed[0].system, mixed[1].system);
+  }
+  assert.deepEqual(mixSystems([], 10), []);
+  assert.equal(mixSystems(bank.filter(q => q.last), 2).length, 2);
+  assert.equal(mixSystems(bank.slice(0, 3), 2).length, 2);
 });
