@@ -2,7 +2,8 @@ import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs'
 import { useBankRefresh } from '../useBankRefresh';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
-import { renderStem } from '../utils/renderStem';
+import { clueIndex, findClues } from '../utils/ambossClues.mjs';
+import { renderStem, renderTokenText } from '../utils/renderStem';
 import { sfx } from '../minigameSfx';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -247,6 +248,88 @@ function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, 
   );
 }
 
+// Run the matcher only for submitted questions. A new question remounts
+// this component so an open clue never follows the student to the next one.
+function ReviewedStem({ q }) {
+  const [active, setActive] = useState(null);
+  const wrap = useRef(null);
+  const popup = useRef(null);
+  const index = useMemo(() => clueIndex(q), [q]);
+
+  function close() {
+    active?.button.focus({ preventScroll: true });
+    setActive(null);
+  }
+
+  useEffect(() => {
+    if (!active) return;
+    const dismiss = event => {
+      if (!popup.current?.contains(event.target) && !active.button.contains(event.target)) setActive(null);
+    };
+    const escape = event => {
+      if (event.key === 'Escape') {
+        active.button.focus({ preventScroll: true });
+        setActive(null);
+      }
+    };
+    popup.current?.scrollIntoView({ block: 'nearest' });
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [active]);
+
+  function toggle(button, clue, id) {
+    if (active?.id === id) return close();
+    const bounds = wrap.current.getBoundingClientRect();
+    const rect = button.getBoundingClientRect();
+    const left = Math.max(0, Math.min(rect.left - bounds.left, bounds.width - 360));
+    setActive({ ...clue, id, button, left, top: rect.bottom - bounds.top + 6 });
+  }
+
+  const seen = new Set();
+  function renderToken(tok, segments, key) {
+    const clues = findClues(tok.text, index).filter(({ label }) => {
+      const term = label.toLowerCase();
+      if (seen.size >= 6 || seen.has(term)) return false;
+      seen.add(term);
+      return true;
+    });
+    if (!clues.length) return renderTokenText(tok, segments, key);
+    const slice = (start, end) => renderTokenText({
+      text: tok.text.slice(start, end), start: tok.start + start, end: tok.start + end,
+      marks: tok.marks?.map(m => ({ ...m, start: m.start - start, end: m.end - start })),
+    }, segments, key + '-' + start);
+    let cursor = 0;
+    const parts = [];
+    for (const clue of clues) {
+      const id = tok.start + clue.start;
+      if (cursor < clue.start) parts.push(slice(cursor, clue.start));
+      parts.push(<button type="button" className="aqb-clue" key={id} aria-expanded={active?.id === id}
+        aria-controls={active?.id === id ? 'aqb-clue-note' : undefined}
+        onClick={e => toggle(e.currentTarget, clue, id)}>{slice(clue.start, clue.end)}</button>);
+      cursor = clue.end;
+    }
+    if (cursor < tok.text.length) parts.push(slice(cursor, tok.text.length));
+    return parts;
+  }
+
+  const stem = renderStem(q.stem, { renderToken });
+  return <div className="aqb-reviewed" ref={wrap}>
+    {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined clue to see why it matters.</p>}
+    <div className="aqb-stem">{stem}</div>
+    {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
+      style={{ top: active.top, left: active.left }}>
+      <button type="button" aria-label="Close clue" onClick={close}>×</button>
+      <strong>{active.label}</strong>
+      <p>{active.note}</p>
+      <small>{active.source}</small>
+    </aside>}
+  </div>;
+}
+
 // ── One question ────────────────────────────────────────────────────────────
 function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
@@ -258,7 +341,7 @@ function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onS
         <span className="aqb-q-tag">{sysName ? `${sysName} · ` : ''}Block {q.block} · #{q.num}</span>
       </header>
 
-      <div className="aqb-stem">{renderStem(q.stem)}</div>
+      {submitted ? <ReviewedStem key={q.id} q={q} /> : <div className="aqb-stem">{renderStem(q.stem)}</div>}
       {q.stem_images?.length > 0 && (
         <div className="aqb-figs">{q.stem_images.map((u, i) => <Figure key={i} src={u} onZoom={onZoom} alt={`Figure ${i + 1}`} />)}</div>
       )}
@@ -563,7 +646,7 @@ export default function AmbossQbank() {
     if (phase !== 'run' || !q) return undefined;
     const onKey = (e) => {
       if (zoom) { if (e.key === 'Escape') setZoom(null); return; }
-      if (e.target.closest?.('input, textarea, .aqb-explanation-mode')) return;
+      if (e.target.closest?.('input, textarea, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
