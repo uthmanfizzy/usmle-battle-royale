@@ -234,3 +234,18 @@
 .aqb-brief li { padding-left: 3px; overflow-wrap: anywhere; }
 .aqb-brief li + li { margin-top: 8px; }
 .aqb-brief .question-text { margin: 0; }
+
+.aqb-plan, .aqb-size { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.aqb-plan { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; gap: 12px 24px; }
+.aqb-count { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+.aqb-count input {
+  width: 6em; border: 1px solid var(--line); border-radius: 10px; padding: 9px;
+  background: rgba(255, 255, 255, .06); color: var(--ink); font: inherit; font-size: 16px;
+}
+.aqb-count input::placeholder { color: var(--muted); }
+.aqb-count input:focus-visible { outline: 2px solid rgb(var(--lime)); }
+.aqb-estimate, .aqb-size small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.aqb-estimate b { display: block; color: rgb(var(--lime-lt)); font-size: 15px; }
+.aqb-size { flex-basis: 100%; }
+.aqb-clear-size { border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
+.aqb-clear-size:disabled { opacity: .6; cursor: default; }
