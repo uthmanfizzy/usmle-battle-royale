@@ -26,8 +26,9 @@ export function generate() {
   const rows = new Map();
   for (const file of readdirSync(dir)) {
     const match = /^step1(?:Form(\d+))?\.json$/.exec(file);
-    if (!match) continue;
-    const number = Number(match[1] || 1);
+    const free = /^step1Free120(Old|New)\.json$/.exec(file);
+    if (!match && !free) continue;
+    const number = free ? 'free120-' + free[1].toLowerCase() : match[1] || '1';
     const blocks = JSON.parse(readFileSync(new URL(file,dir)));
     const items = blocks.flatMap(b=>b.practice || b.questions);
     forms[number] = items.length;

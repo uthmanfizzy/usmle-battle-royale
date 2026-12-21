@@ -299,6 +299,12 @@
     "question": "Where is an indirect inguinal hernia relative to the inferior epigastric vessels?",
     "answer": "Lateral"
   },
+  "Atrial fibrillation": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Which arrhythmia predisposes a patient with sudden flank pain to wedge-shaped renal infarcts from emboli?",
+    "answer": "Atrial fibrillation"
+  },
   "Aortic stenosis": {
     "system": "Cardiovascular",
     "subject": "Pathology",

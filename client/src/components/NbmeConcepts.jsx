@@ -28,18 +28,22 @@ function Preview({ form, id }) {
   return question.scan ? <NbmeScan q={question} /> : <p>{question.stem}</p>;
 }
 
+function formName(forms, id) {
+  return forms.find(f => f.id === 'nbme-s1-' + id)?.name ?? id;
+}
+
 function Sources({ refs, forms, filter }) {
   const [selected, setSelected] = useState(null);
   return <div className="nbc-sources">
     <p>Select a question to preview it without starting a block.</p>
     {Object.entries(refs).map(([number, ids]) => (
       <div className="nbc-form" key={number} data-match={number === filter}>
-        <b>NBME {number}</b>
+        <b>{formName(forms, number)}</b>
         {ids.map(id => {
           const [block, item] = id.slice(1).split('-q');
           const active = selected?.number === number && selected.id === id;
           return <button type="button" key={id} aria-expanded={active}
-            aria-label={`NBME ${number}, block ${block}, question ${Number(item)}`}
+            aria-label={`${formName(forms, number)}, block ${block}, question ${Number(item)}`}
             onClick={() => setSelected(active ? null : { number, id })}>
             Block {block} · Q{Number(item)}
           </button>;
@@ -103,8 +107,8 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
       <span className="nb-top-r">{topRight}</span>
     </div>
     <header className="nb-hero">
-      <span className="nb-eyebrow">Step 1 · {forms.length} NBME forms</span>
-      <h1>Analysis of <span className="nb-grad">NBMEs</span></h1>
+      <span className="nb-eyebrow">Step 1 · {forms.length} practice forms</span>
+      <h1>Analysis of <span className="nb-grad">NBMEs &amp; Free 120</span></h1>
       <p>Compare question frequency, then open a concept for a short practice question and its source forms.</p>
     </header>
     <div className="nbc-views" role="group" aria-label="Analyze by">
@@ -127,11 +131,11 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
         onChange={event => setQuery(event.target.value)} />
       <select aria-label="Filter by form" value={filter} onChange={event => setFilter(event.target.value)}>
         <option value="">All forms</option>
-        {Object.keys(index.forms).map(id => <option key={id} value={id}>NBME {id}</option>)}
+        {Object.keys(index.forms).map(id => <option key={id} value={id}>{formName(forms, id)}</option>)}
       </select>
     </div>
     <div className="nbc-meta">
-      <span role="status">{results.length} {unit}{results.length === 1 ? '' : 's'} · Ranked by question count {filter ? 'on NBME ' + filter : 'across all forms'}</span>
+      <span role="status">{results.length} {unit}{results.length === 1 ? '' : 's'} · Ranked by question count {filter ? 'on ' + formName(forms, filter) : 'across all forms'}</span>
       {(filter || query || microGroup) && <button type="button" className="nb-back" onClick={() => {
         setQuery(''); setFilter(''); setMicroGroup('');
       }}>Clear filters</button>}

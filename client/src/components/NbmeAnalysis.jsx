@@ -152,7 +152,11 @@ function QuickFill({ block, apply }) {
   const go = () => {
     const patch = {};
     if (mode === 'wrong') {
-      const nums = new Set((text.match(/\d+/g) || []).map(Number).filter(x => numbers.includes(x)));
+      const nums = new Set((text.match(/\d+/g) || []).map(Number));
+      if (!nums.size || [...nums].some(n => !numbers.includes(n))) {
+        setMsg(`Enter only question numbers from this block (${numbers[0]}–${numbers.at(-1)}). No changes made.`);
+        return;
+      }
       qs.forEach((q, i) => { patch[q.id] = { pick: null, ok: !nums.has(numbers[i]) }; });
       setMsg(`Marked ${nums.size} wrong and ${qs.length - nums.size} right.`);
     } else {
@@ -177,13 +181,13 @@ function QuickFill({ block, apply }) {
       </div>
       <p className="nba-quick-help">
         {mode === 'wrong'
-          ? `Type the question numbers you missed in this block (1–${numbers.at(-1)}), e.g. 3, 7, 12. Every other question is marked right.`
+          ? `Type the question numbers you missed in this block (${numbers[0]}–${numbers.at(-1)}). Every other question is marked right.`
           : `Type your letters in order, one per question, e.g. ACBDE… Use - for a skipped question.`}
       </p>
       {block.reviewOnly && <p>Question {block.reviewOnly.sourceNumber} is unscored. Omit it or use a dash in a full answer list.</p>}
       <div className="nba-quick-row">
         <input type="text" value={text} onChange={(e) => { setText(e.target.value); setMsg(''); }}
-          placeholder={mode === 'wrong' ? '3, 7, 12, 19' : 'ACBDEBA…'} aria-label="Quick fill text" />
+          placeholder={mode === 'wrong' ? numbers.slice(0, 3).join(', ') : 'ACBDEBA…'} aria-label="Quick fill text" />
         <button type="button" className="nb-btn nb-btn--go" onClick={go} disabled={!text.trim()}>Fill</button>
       </div>
       {msg && <p className="nba-quick-msg">{msg} You can still tag each miss below.</p>}

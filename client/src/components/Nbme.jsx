@@ -1483,12 +1483,12 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
             <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
-            {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
+            {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
             <span className="nb-analyze-t">
-              <b>Analysis of NBMEs</b>
+              <b>Analysis of NBMEs &amp; Free 120</b>
               <small>Explore repeated concepts, systems, subjects and microbiology with short practice questions.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
@@ -1511,14 +1511,14 @@ export default function Nbme({ onExit }) {
                     <button key={f.id} type="button" className="nb-card is-open" style={{ '--i': i }} disabled={!!forms.pending}
                       onClick={() => openForm(f)}>
                       <span className="nb-card-chip">{f.unscored ? 'Unscored' : 'Open'}</span>
-                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-num">{f.badge ?? f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
-                      <span className="nb-card-sub">{step1 ? '4 blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
+                      <span className="nb-card-sub">{step1 ? (f.blockCount ?? 4) + ' blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
                       <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
                     </button>
                   ) : (
                     <div key={f.id} className="nb-card is-locked" style={{ '--i': i }} aria-disabled="true">
-                      <span className="nb-card-num">{f.name.replace('NBME ', '')}</span>
+                      <span className="nb-card-num">{f.badge ?? f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
                       <span className="nb-card-sub">🔒 Coming soon</span>
                     </div>

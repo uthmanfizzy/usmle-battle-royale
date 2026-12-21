@@ -379,4 +379,10 @@ export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) =>
         : 'Four blocks of 50 questions with original figures. Rate your answers in Learn or review them after a timed exam. ChatGPT export uses transcribed text. Attach saved images for diagrams and tables.',
     load: () => load().then(m => m.default),
   };
-});
+}).concat([
+  {
+    id: 'nbme-s1-free120-old', name: 'Old Free 120', badge: '120', blockCount: 3, count: 119,
+    blurb: 'The booklet omits one audio question. Blocks 1 and 2 have 40 questions each. Block 3 has 39. Scoring follows the printed key, which has no explanations.',
+    load: () => import('./step1Free120Old.json').then(m => m.default),
+  },
+]);
