@@ -191,6 +191,9 @@ const questionBanks = new Set(['medworld', 'saudi_mle', 'ore_lds', 'mehlman_rapi
 async function collectGaps(supabase, userId, all = false, modes = null, play = false) {
   const tag = modes?.find(mode => questionBanks.has(mode));
   const ratings = all ? [...WEAK, 'fully_understood', 'long_term_memory'] : WEAK;
+  // Retraining replays the question. Preview limits can hide critical findings
+  // and prevent a long correct answer from matching its original option.
+  const fullText = all || play;
   const out = { fa: [], medworld: [], problems: [] };
   if (play) out.retraining = true;
   const banks = serverBanks();
@@ -208,7 +211,7 @@ async function collectGaps(supabase, userId, all = false, modes = null, play = f
         out.fa.push({
           mode: r.mode, id: r.question_id, rating: r.rating, at: r.updated_at,
           ...(play && known ? known.play : {}),
-          ...(known ? { q: clip(known.stem, all ? Infinity : 400), a: clip(known.answer, all ? Infinity : 160), topic: known.topic, system: known.system } : {}),
+          ...(known ? { q: clip(known.stem, fullText ? Infinity : 400), a: clip(known.answer, fullText ? Infinity : 160), topic: known.topic, system: known.system } : {}),
         });
       }
       if (!data || data.length < 1000) break;
@@ -238,7 +241,7 @@ async function collectGaps(supabase, userId, all = false, modes = null, play = f
           ...(play ? playable(q) : {}),
           mode: tag || q.game_modes?.find?.(m => questionBanks.has(m)) || 'medworld',
           id: r.question_id, rating: r.rating, at: r.updated_at,
-          q: clip(q.question, all ? Infinity : 400), a: clip(correctText(q.choices, q.correct), all ? Infinity : 160), system: q.category || null,
+          q: clip(q.question, fullText ? Infinity : 400), a: clip(correctText(q.choices, q.correct), fullText ? Infinity : 160), system: q.category || null,
         });
       }
       if (!data || data.length < 1000) break;

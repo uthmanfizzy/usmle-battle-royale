@@ -139,7 +139,7 @@ function Card({item, onRate, busy, error, study}) {
   const revealed = pick !== null;
   const feedback = useRef(null);
   useEffect(() => {
-    if (revealed) feedback.current?.scrollIntoView({block:'nearest'});
+    if (revealed) feedback.current?.scrollIntoView({block:'start'});
   }, [revealed]);
   const right = pick?.text === item.a;
   const explanation = Array.isArray(item.explanation) ? item.explanation.map(clean).filter(Boolean).join('\n') : clean(item.explanation);
@@ -198,6 +198,7 @@ export default function Retraining({onExit}) {
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const [owner] = useState(getIdentity);
+  const scroller = useRef(null);
   const request = useRef(null);
   const lock = useRef(false);
   const item = run?.block[run.index];
@@ -214,8 +215,7 @@ export default function Retraining({onExit}) {
     return () => { live = false; };
   }, [version]);
   useEffect(() => {
-    document.getElementById('root')?.scrollTo(0, 0);
-    window.scrollTo(0, 0);
+    scroller.current?.scrollTo(0, 0);
   }, [run?.index]);
   const reload = () => { setState(null); refresh(v => v+1); };
   const finish = () => { study.flush(); setRun(null); setError(''); };
@@ -244,7 +244,7 @@ export default function Retraining({onExit}) {
       setError('Rating not saved. Check your connection and sign-in, then choose a rating to retry.');
     } finally { setBusy(false); lock.current = false; }
   }
-  return <main className="rt"><div className="rt-wrap">
+  return <main className="rt" ref={scroller}><div className="rt-wrap">
     <nav className="rt-row">
       <button className="rt-link" disabled={busy} onClick={run ? finish : onExit}>{run ? '← End block' : '← Training Grounds'}</button>
       <span className="rt-kicker">↻ RETRAINING</span>

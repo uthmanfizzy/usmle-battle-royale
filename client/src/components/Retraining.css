@@ -1,8 +1,9 @@
 .rt {
   --ink:#eff6ff; --muted:#a1b2c9; --line:#2a3a52; --mint:#65e5c3;
-  min-height:100dvh; background:radial-gradient(ellipse at 25% 0,#10303577,transparent 55%),#09111f;
+  height:100vh; height:100dvh; overflow-y:auto; overscroll-behavior-y:contain;
+  background:radial-gradient(ellipse at 25% 0,#10303577,transparent 55%),#09111f;
   color:var(--ink); font:15px/1.5 Inter,system-ui,sans-serif; text-align:left; color-scheme:dark;
-  padding:20px clamp(14px,4vw,56px) 110px; overflow-wrap:anywhere;
+  padding:20px clamp(14px,4vw,56px) calc(110px + env(safe-area-inset-bottom, 0px)); overflow-wrap:anywhere;
 }
 .rt *, .rt {box-sizing:border-box}
 .rt .rt-wrap {max-width:1080px; margin:auto}
@@ -58,7 +59,7 @@
 .rt .rt-choice b {color:#abbfe0}
 .rt .rt-choice.is-right {border-color:var(--mint);background:#17383c;opacity:1}
 .rt .rt-choice.is-wrong {border-color:#f19999;background:#432536;opacity:1}
-.rt .rt-feedback {margin-top:18px;white-space:pre-line}
+.rt .rt-feedback {scroll-margin-top:18px;margin-top:18px;white-space:pre-line}
 .rt .rt-feedback p {margin-top:10px;color:#c6d5ed}
 .rt .rt-card img,.rt audio {display:block;max-width:100%;margin:12px auto}
 .rt .rt-card table {border-collapse:collapse;width:100%;margin-bottom:18px}
