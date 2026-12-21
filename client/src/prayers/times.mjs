@@ -20,6 +20,10 @@ export function clock(timezone, time) {
 // Adhan reads calendar fields in the device zone and returns UTC instants.
 // Supply the selected city's date, even if it is already tomorrow there.
 export function schedule(place, day, offset = 0) {
+  return dailyTimes(place, day, offset).events;
+}
+
+function dailyTimes(place, day, offset = 0) {
   const [y, m, d] = day.split('-').map(Number);
   const date = new Date(y, m - 1, d + offset, 12);
   const params = CalculationMethod.MuslimWorldLeague();
@@ -29,8 +33,13 @@ export function schedule(place, day, offset = 0) {
   for (let lat = place.latitude; ; lat -= Math.sign(lat) * 0.5) {
     const times = new PrayerTimes(new Coordinates(lat, place.longitude), date, params);
     const events = prayers.map(name => ({ name, time: times[name.toLowerCase()].getTime() }));
-    if (events.every((e, i) => Number.isFinite(e.time) && (!i || e.time > events[i - 1].time))) return events;
-    if (Math.abs(lat) <= 60) return events.filter(e => Number.isFinite(e.time));
+    if (Math.abs(lat) <= 60 || events.every((e, i) => Number.isFinite(e.time) && (!i || e.time > events[i - 1].time))) {
+      return {
+        events: events.filter(e => Number.isFinite(e.time)),
+        sunrise: times.sunrise.getTime(),
+        sunset: times.sunset.getTime(),
+      };
+    }
   }
 }
 
@@ -89,10 +98,15 @@ export function calendar(place, now, { enabled = true, early = false } = {}) {
 // Keep the displayed day separate from the next event. In summer yesterday's
 // Isha can still be ahead, and after Isha the next event is tomorrow's Fajr.
 export function timetable(place, day) {
-  const today = schedule(place, day);
-  const upcoming = [...schedule(place, day, -1), ...today, ...schedule(place, day, 1)]
+  const { events: today, sunrise, sunset } = dailyTimes(place, day);
+  const tomorrow = schedule(place, day, 1);
+  // Average absolute instants so the midpoint follows daylight saving changes.
+  const midnight = (sunset + tomorrow.find(e => e.name === 'Fajr')?.time) / 2;
+  const upcoming = [...schedule(place, day, -1), ...today, ...tomorrow]
     .sort((a, b) => a.time - b.time);
   return {
+    sunrise: Number.isFinite(sunrise) ? clock(place.timezone, sunrise) : null,
+    midnight: Number.isFinite(midnight) ? clock(place.timezone, midnight) : null,
     today: today.map(event => ({ ...event, label: clock(place.timezone, event.time) })),
     upcoming: upcoming.map(event => ({
       ...event, label: clock(place.timezone, event.time),
