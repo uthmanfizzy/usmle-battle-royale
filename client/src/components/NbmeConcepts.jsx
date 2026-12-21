@@ -6,7 +6,8 @@ import NbmeScan from './NbmeScan';
 import './NbmeConcepts.css';
 
 const total = Object.values(index.forms).reduce((sum, count) => sum + count, 0);
-const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects' };
+const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects', microbiology: 'Microbiology' };
+const microGroups = [...new Set(Object.values(review).map(card => card.microbiology).filter(Boolean))].sort();
 
 function Preview({ form, id }) {
   const [question, setQuestion] = useState(null);
@@ -88,8 +89,12 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
   const [mode, setMode] = useState('concept');
-  const { rows, covered } = useMemo(() => rankConcepts(index.entries, review, mode, filter), [mode, filter]);
-  const search = 'Search ' + mode + 's';
+  const [microGroup, setMicroGroup] = useState('');
+  const micro = mode === 'microbiology';
+  const unit = micro ? 'concept' : mode;
+  const { rows, covered } = useMemo(() => rankConcepts(index.entries, review, mode, filter, microGroup),
+    [mode, filter, microGroup]);
+  const search = 'Search ' + unit + 's';
   const term = query.trim().toLowerCase();
   const results = rows.filter(e => e.name.toLowerCase().includes(term));
   return <div className="nb-page">
@@ -104,11 +109,18 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
     </header>
     <div className="nbc-views" role="group" aria-label="Analyze by">
       {Object.entries(views).map(([key, label]) => <button type="button" key={key}
-        aria-pressed={mode === key} onClick={() => { setMode(key); setQuery(''); }}>{label}</button>)}
+        aria-pressed={mode === key} onClick={() => { setMode(key); setQuery(''); setMicroGroup(''); }}>{label}</button>)}
     </div>
+    {micro && <div className="nbc-groups" role="group" aria-label="Microbiology topics">
+      {['', ...microGroups].map(group => <button type="button" key={group}
+        aria-pressed={microGroup === group} onClick={() => setMicroGroup(group)}>
+        {group || 'All topics'}
+      </button>)}
+    </div>}
     <p className="nbc-coverage">Based on {covered.toLocaleString()} of {(index.forms[filter] ?? total).toLocaleString()} questions
       {' '}linked to concepts found on two or more forms. Matches are estimates.
-      {mode !== 'concept' && ' Each question counts once per ' + mode + ' and may appear in several.'}
+      {micro && ' The Microbiology view also covers antimicrobial topics from Pharmacology.'}
+      {unit !== 'concept' && ' Each question counts once per ' + mode + ' and may appear in several.'}
       {mode === 'system' && ' General topics without a specific system are excluded.'}</p>
     <div className="nbc-controls">
       <input type="search" aria-label={search} placeholder={search} value={query}
@@ -119,9 +131,9 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
       </select>
     </div>
     <div className="nbc-meta">
-      <span role="status">{results.length} {mode}{results.length === 1 ? '' : 's'} · Ranked by question count {filter ? 'on NBME ' + filter : 'across all forms'}</span>
-      {(filter || query) && <button type="button" className="nb-back" onClick={() => {
-        setQuery(''); setFilter('');
+      <span role="status">{results.length} {unit}{results.length === 1 ? '' : 's'} · Ranked by question count {filter ? 'on NBME ' + filter : 'across all forms'}</span>
+      {(filter || query || microGroup) && <button type="button" className="nb-back" onClick={() => {
+        setQuery(''); setFilter(''); setMicroGroup('');
       }}>Clear filters</button>}
     </div>
     {!results.length && <p>No matches. Try a different search or form.</p>}

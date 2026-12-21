@@ -60,3 +60,12 @@
   .nbc-views button { font-size: 14px; }
   .nbc-children { padding: 5px; margin: 0 4px 4px; }
 }
+.nbc-groups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.nbc-groups button {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); padding: 9px 13px; border-radius: 20px;
+}
+.nbc-groups button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 680px) {
+  .nbc-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

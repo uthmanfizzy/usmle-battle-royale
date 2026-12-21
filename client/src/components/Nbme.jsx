@@ -1489,7 +1489,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
             <span className="nb-analyze-t">
               <b>Analysis of NBMEs</b>
-              <small>Compare systems and subjects, review repeated concepts and try short practice questions.</small>
+              <small>Explore repeated concepts, systems, subjects and microbiology with short practice questions.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>}

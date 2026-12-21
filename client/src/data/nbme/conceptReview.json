@@ -321,7 +321,8 @@
     "system": "Cardiovascular",
     "subject": "Microbiology",
     "question": "Which organism commonly causes right-sided endocarditis in people who inject drugs?",
-    "answer": "Staphylococcus aureus"
+    "answer": "Staphylococcus aureus",
+    "microbiology": "Bacteria"
   },
   "Rheumatic fever": {
     "system": "Immune system",
@@ -627,7 +628,8 @@
     "system": "Renal & urinary",
     "subject": "Microbiology",
     "question": "Which organism causes most uncomplicated cystitis?",
-    "answer": "Escherichia coli"
+    "answer": "Escherichia coli",
+    "microbiology": "Bacteria"
   },
   "Diabetic ketoacidosis": {
     "system": "Endocrine",
@@ -729,7 +731,8 @@
     "system": "Reproductive & breast",
     "subject": "Microbiology",
     "question": "Which tumor suppressor is degraded by high-risk HPV E6?",
-    "answer": "p53"
+    "answer": "p53",
+    "microbiology": "Viruses"
   },
   "Breast cancer": {
     "system": "Reproductive & breast",
@@ -801,7 +804,8 @@
     "system": "Gastrointestinal & liver",
     "subject": "Microbiology",
     "question": "Which enzyme helps H. pylori survive gastric acid?",
-    "answer": "Urease"
+    "answer": "Urease",
+    "microbiology": "Bacteria"
   },
   "Acid suppression": {
     "system": "Gastrointestinal & liver",
@@ -861,13 +865,15 @@
     "system": "Gastrointestinal & liver",
     "subject": "Microbiology",
     "question": "Which antibody identifies recent infection during the hepatitis B window period?",
-    "answer": "IgM anti-HBc"
+    "answer": "IgM anti-HBc",
+    "microbiology": "Viruses"
   },
   "Hepatitis C": {
     "system": "Gastrointestinal & liver",
     "subject": "Microbiology",
     "question": "Which test confirms current hepatitis C infection after a positive antibody test?",
-    "answer": "HCV RNA testing"
+    "answer": "HCV RNA testing",
+    "microbiology": "Viruses"
   },
   "Hemochromatosis": {
     "system": "Gastrointestinal & liver",
@@ -1077,187 +1083,218 @@
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "Which cytokine activates macrophages to contain tuberculosis?",
-    "answer": "Interferon-γ"
+    "answer": "Interferon-γ",
+    "microbiology": "Bacteria"
   },
   "Staphylococcus aureus": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which clot-forming enzyme distinguishes S. aureus from most other staphylococci?",
-    "answer": "Coagulase"
+    "answer": "Coagulase",
+    "microbiology": "Bacteria"
   },
   "Streptococcus pneumoniae": {
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "Which virulence factor helps pneumococci resist phagocytosis?",
-    "answer": "Polysaccharide capsule"
+    "answer": "Polysaccharide capsule",
+    "microbiology": "Bacteria"
   },
   "Group A streptococcus": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which antiphagocytic surface protein is linked to rheumatic fever?",
-    "answer": "M protein"
+    "answer": "M protein",
+    "microbiology": "Bacteria"
   },
   "Meningococcal infection": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which complement deficiencies predispose to recurrent invasive Neisseria infection?",
-    "answer": "Terminal complement components C5–C9"
+    "answer": "Terminal complement components C5–C9",
+    "microbiology": "Bacteria"
   },
   "Gonorrhea": {
     "system": "Reproductive & breast",
     "subject": "Microbiology",
     "question": "What morphology is typical on a urethral smear in symptomatic male gonorrhea?",
-    "answer": "Intracellular gram-negative diplococci"
+    "answer": "Intracellular gram-negative diplococci",
+    "microbiology": "Bacteria"
   },
   "Chlamydia trachomatis": {
     "system": "Reproductive & breast",
     "subject": "Microbiology",
     "question": "Which chlamydial form enters host cells?",
-    "answer": "Elementary body"
+    "answer": "Elementary body",
+    "microbiology": "Bacteria"
   },
   "Syphilis": {
     "system": "Reproductive & breast",
     "subject": "Microbiology",
     "question": "Which lesion characterizes primary syphilis?",
-    "answer": "A typically painless chancre"
+    "answer": "A typically painless chancre",
+    "microbiology": "Bacteria"
   },
   "Lyme disease": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which tick transmits Lyme disease in the northeastern US?",
-    "answer": "Ixodes scapularis"
+    "answer": "Ixodes scapularis",
+    "microbiology": "Bacteria"
   },
   "Escherichia coli": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which bacterial structure helps uropathogenic E. coli adhere to urinary epithelium?",
-    "answer": "Fimbriae"
+    "answer": "Fimbriae",
+    "microbiology": "Bacteria"
   },
   "Pseudomonas aeruginosa": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which elongation factor is inactivated by Pseudomonas exotoxin A?",
-    "answer": "EF-2"
+    "answer": "EF-2",
+    "microbiology": "Bacteria"
   },
   "Botulinum toxin": {
     "system": "Nervous system & special senses",
     "subject": "Microbiology",
     "question": "Which transmitter release is blocked at the neuromuscular junction by botulinum toxin?",
-    "answer": "Acetylcholine"
+    "answer": "Acetylcholine",
+    "microbiology": "Bacteria"
   },
   "Tetanus": {
     "system": "Nervous system & special senses",
     "subject": "Microbiology",
     "question": "Which inhibitory transmitters are blocked by tetanospasmin?",
-    "answer": "GABA and glycine"
+    "answer": "GABA and glycine",
+    "microbiology": "Bacteria"
   },
   "Legionella": {
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "Which culture medium supports Legionella growth?",
-    "answer": "Buffered charcoal yeast extract with cysteine and iron"
+    "answer": "Buffered charcoal yeast extract with cysteine and iron",
+    "microbiology": "Bacteria"
   },
   "Candida infections": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which Candida species commonly forms germ tubes in serum?",
-    "answer": "Candida albicans"
+    "answer": "Candida albicans",
+    "microbiology": "Fungi"
   },
   "Histoplasmosis": {
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "Where are small Histoplasma yeasts typically seen in tissue?",
-    "answer": "Inside macrophages"
+    "answer": "Inside macrophages",
+    "microbiology": "Fungi"
   },
   "Cryptococcosis": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which fungal structure gives Cryptococcus its clear halo on India ink staining?",
-    "answer": "Polysaccharide capsule"
+    "answer": "Polysaccharide capsule",
+    "microbiology": "Fungi"
   },
   "Toxoplasmosis": {
     "system": "Nervous system & special senses",
     "subject": "Microbiology",
     "question": "What brain imaging pattern suggests cerebral toxoplasmosis in advanced HIV?",
-    "answer": "Multiple ring-enhancing lesions, often in the basal ganglia"
+    "answer": "Multiple ring-enhancing lesions, often in the basal ganglia",
+    "microbiology": "Parasites"
   },
   "Malaria": {
     "system": "Blood & lymphatic",
     "subject": "Microbiology",
     "question": "Which malaria species produces crescent-shaped gametocytes?",
-    "answer": "Plasmodium falciparum"
+    "answer": "Plasmodium falciparum",
+    "microbiology": "Parasites"
   },
   "Giardiasis": {
     "system": "Gastrointestinal & liver",
     "subject": "Microbiology",
     "question": "What type of stool is typical after Giardia causes fat malabsorption?",
-    "answer": "Greasy, foul-smelling stool"
+    "answer": "Greasy, foul-smelling stool",
+    "microbiology": "Parasites"
   },
   "HIV infection and treatment": {
     "system": "Immune system",
     "subject": "Microbiology",
     "question": "Which HIV envelope protein binds CD4?",
-    "answer": "gp120"
+    "answer": "gp120",
+    "microbiology": "Viruses"
   },
   "Epstein–Barr virus": {
     "system": "Blood & lymphatic",
     "subject": "Microbiology",
     "question": "Which B-cell receptor binds EBV gp350?",
-    "answer": "CD21"
+    "answer": "CD21",
+    "microbiology": "Viruses"
   },
   "Cytomegalovirus": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which inclusion is typical in CMV-infected cells?",
-    "answer": "An owl’s-eye intranuclear inclusion"
+    "answer": "An owl’s-eye intranuclear inclusion",
+    "microbiology": "Viruses"
   },
   "Herpes simplex": {
     "system": "Nervous system & special senses",
     "subject": "Microbiology",
     "question": "Where does oral HSV-1 typically establish latency?",
-    "answer": "Trigeminal ganglion"
+    "answer": "Trigeminal ganglion",
+    "microbiology": "Viruses"
   },
   "Varicella-zoster virus": {
     "system": "Skin",
     "subject": "Microbiology",
     "question": "What causes a painful unilateral vesicular rash in a dermatome?",
-    "answer": "Reactivation of latent varicella-zoster virus"
+    "answer": "Reactivation of latent varicella-zoster virus",
+    "microbiology": "Viruses"
   },
   "Influenza virus": {
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "What causes influenza A antigenic shift?",
-    "answer": "Reassortment of viral genome segments"
+    "answer": "Reassortment of viral genome segments",
+    "microbiology": "Viruses"
   },
   "Parvovirus B19": {
     "system": "Blood & lymphatic",
     "subject": "Microbiology",
     "question": "Which cells does parvovirus B19 target to cause aplastic crisis?",
-    "answer": "Erythroid precursors"
+    "answer": "Erythroid precursors",
+    "microbiology": "Viruses"
   },
   "Bacterial cell wall synthesis": {
     "system": null,
     "subject": "Pharmacology",
     "question": "Which cell wall step do β-lactams block?",
-    "answer": "Peptidoglycan cross-linking by transpeptidases"
+    "answer": "Peptidoglycan cross-linking by transpeptidases",
+    "microbiology": "Antimicrobials"
   },
   "Antibiotics targeting ribosomes": {
     "system": null,
     "subject": "Pharmacology",
     "question": "Which ribosomal subunit binds tetracyclines?",
-    "answer": "30S"
+    "answer": "30S",
+    "microbiology": "Antimicrobials"
   },
   "Antimicrobial resistance": {
     "system": null,
     "subject": "Pharmacology",
     "question": "How does mecA confer methicillin resistance?",
-    "answer": "It encodes low-affinity PBP2a"
+    "answer": "It encodes low-affinity PBP2a",
+    "microbiology": "Antimicrobials"
   },
   "Bacterial gene transfer": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which bacterial gene transfer mechanism uses a bacteriophage?",
-    "answer": "Transduction"
+    "answer": "Transduction",
+    "microbiology": "Bacteria"
   },
   "Type I hypersensitivity": {
     "system": "Immune system",
@@ -1785,7 +1822,8 @@
     "system": null,
     "subject": "Pharmacology",
     "question": "How does albendazole impair helminth glucose uptake?",
-    "answer": "It binds β-tubulin and inhibits microtubule assembly"
+    "answer": "It binds β-tubulin and inhibits microtubule assembly",
+    "microbiology": "Antimicrobials"
   },
   "Cell junctions": {
     "system": null,
@@ -1821,13 +1859,15 @@
     "system": null,
     "subject": "Microbiology",
     "question": "Which test distinguishes enterococci from most nonenterococcal group D streptococci?",
-    "answer": "Growth in 6.5% NaCl"
+    "answer": "Growth in 6.5% NaCl",
+    "microbiology": "Bacteria"
   },
   "Listeriosis": {
     "system": null,
     "subject": "Microbiology",
     "question": "How does Listeria move directly between host cells?",
-    "answer": "Actin polymerization forms comet tails"
+    "answer": "Actin polymerization forms comet tails",
+    "microbiology": "Bacteria"
   },
   "Fibromuscular dysplasia": {
     "system": "Cardiovascular",
@@ -1845,7 +1885,8 @@
     "system": null,
     "subject": "Pharmacology",
     "question": "How does metronidazole damage susceptible anaerobes?",
-    "answer": "Reduction generates reactive intermediates that damage DNA"
+    "answer": "Reduction generates reactive intermediates that damage DNA",
+    "microbiology": "Antimicrobials"
   },
   "Red cell fragmentation": {
     "system": "Blood & lymphatic",
@@ -1875,13 +1916,15 @@
     "system": "Cardiovascular",
     "subject": "Microbiology",
     "question": "Which Coxsackie group is classically linked to viral myocarditis?",
-    "answer": "Group B"
+    "answer": "Group B",
+    "microbiology": "Viruses"
   },
   "Endotoxin": {
     "system": null,
     "subject": "Microbiology",
     "question": "Which part of gram-negative lipopolysaccharide mediates endotoxin activity?",
-    "answer": "Lipid A"
+    "answer": "Lipid A",
+    "microbiology": "Bacteria"
   },
   "Pyloric stenosis": {
     "system": "Gastrointestinal & liver",
@@ -1917,13 +1960,15 @@
     "system": "Respiratory",
     "subject": "Microbiology",
     "question": "Which tissue form distinguishes Coccidioides from budding yeasts?",
-    "answer": "Spherules containing endospores"
+    "answer": "Spherules containing endospores",
+    "microbiology": "Fungi"
   },
   "Rubella": {
     "system": "Cardiovascular",
     "subject": "Microbiology",
     "question": "Which persistent fetal vessel is classically associated with congenital rubella?",
-    "answer": "Patent ductus arteriosus"
+    "answer": "Patent ductus arteriosus",
+    "microbiology": "Viruses"
   },
   "Immune thrombocytopenia": {
     "system": "Blood & lymphatic",
@@ -1947,7 +1992,8 @@
     "system": "Gastrointestinal & liver",
     "subject": "Microbiology",
     "question": "What shape are colonic ulcers caused by Entamoeba histolytica?",
-    "answer": "Flask-shaped"
+    "answer": "Flask-shaped",
+    "microbiology": "Parasites"
   },
   "Hairy cell leukemia": {
     "system": "Blood & lymphatic",
