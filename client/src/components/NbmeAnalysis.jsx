@@ -1,5 +1,5 @@
 import Nbme30Reference from './Nbme30Reference';
-import NbmeScan from './NbmeScan';
+import { StepOnePreview } from './NbmeScan';
 import { useMemo, useState } from 'react';
 import { LETTERS } from '../data/nbme';
 import { sfx } from '../minigameSfx';
@@ -133,9 +133,9 @@ function Row({ q, n, e, set, open, onOpen }) {
       )}
       {open && (
         <div className="nba-peek">
-          {q.scan ? <NbmeScan key={q.id} q={q} /> : <p>{plain(q.stem)}{q.stem2 ? ` ${plain(q.stem2)}` : ''}</p>}
+          {q.scan ? <StepOnePreview key={q.id} q={q} /> : <p>{plain(q.stem)}{q.stem2 ? ` ${plain(q.stem2)}` : ''}</p>}
           <p className="nba-peek-ask">{q.ask}</p>
-          <p className="nba-peek-ans">Answer: <b>{LETTERS[q.answer]}{!q.scan && '. ' + plain(q.options[q.answer].t)}</b></p>
+          <p className="nba-peek-ans">Answer: <b>{LETTERS[q.answer]}. {plain(q.options[q.answer].t)}</b></p>
         </div>
       )}
     </li>

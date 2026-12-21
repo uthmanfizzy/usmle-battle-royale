@@ -1,6 +1,6 @@
 import Nbme30Reference from './Nbme30Reference';
 import NbmeQuestionExport from './NbmeQuestionExport';
-import NbmeScan, { SourceReview } from './NbmeScan';
+import { OriginalScan, SourceReview } from './NbmeScan';
 import StudyExport from './StudyExport';
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
@@ -337,7 +337,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
     return MARK_CATS.filter(c => used.has(c.id));
   }, [q]);
   const colored = prefs?.colors !== false;
-  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen, markKey: `${q.id}${readingOriginal ? ':orig' : ''}` };
+  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen, markKey: `${q.scan ? 's1-' + (q.scan.form ?? 1) + '-' : ''}${q.id}${readingOriginal ? ':orig' : ''}` };
   const clueCount = useMemo(() => ((stem + (q.stem2 || '')).match(/\{\{/g) || []).length
     + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q, stem]);
   const seenCount = Object.keys(seen).length;
@@ -362,7 +362,8 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
           {readingOriginal ? 'Back to concise question' : 'Read original CMS Form question'}
         </button>
       )}
-      {q.scan ? <NbmeScan key={q.id} q={q} /> : <Stem text={stem} part="stem" {...stemProps} />}
+      <Stem text={stem} part="stem" {...stemProps} />
+      {q.scan && <OriginalScan key={q.id} q={q} />}
       {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.labs && (
@@ -407,7 +408,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
       {!locked && onStrike && (
         <p className="nb-strike-hint"><span aria-hidden="true">✎</span> Right-click (or long-press) an option to cross it out.</p>
       )}
-      <ol style={q.scan ? { display: 'flex', flexWrap: 'wrap' } : undefined} className={`nb-opts${locked && learn ? ' is-locked' : ''}`}>
+      <ol className={`nb-opts${locked && learn ? ' is-locked' : ''}`}>
         {q.options.map((o, i) => {
           const isRight = i === q.answer;
           const isChosen = i === chosen;
@@ -431,7 +432,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
                 aria-expanded={!q.scan && locked && learn ? !!open[i] : undefined}
               >
                 <span className="nb-opt-letter">{LETTERS[i]}</span>
-                <span className={q.scan ? 'nb-sr' : 'nb-opt-text'}><Inline text={o.t} /></span>
+                <span className="nb-opt-text">{q.scan ? o.t : <Inline text={o.t} />}</span>
                 {locked && learn && (
                   <span className="nb-opt-mark" aria-hidden="true">{isRight ? '✓' : isChosen ? '✗' : q.scan ? null : <span className="nb-chev">›</span>}</span>
                 )}
@@ -477,7 +478,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
           <div className="nb-verdict-t">{chosen == null ? 'Not answered' : right ? 'Correct' : 'Not quite'}</div>
           <div className="nb-verdict-s">
             {chosen != null && !right && <>You chose {LETTERS[chosen]}. </>}
-            The answer is <b>{LETTERS[q.answer]}{!q.scan && '. ' + q.options[q.answer].t}</b>
+            The answer is <b>{LETTERS[q.answer]}. {q.options[q.answer].t}</b>
           </div>
         </div>
       </div>
@@ -1270,8 +1271,9 @@ function UnscoredForm({ form, onBack }) {
           <span aria-live="polite">{block.practice.length - Object.keys(answers).length} unanswered</span>
         </div>
         <section className="nb-q" aria-label={q.topic}>
-          <NbmeScan key={q.id} q={q} />
-          <ol className="nb-opts" style={{ display: 'flex', flexWrap: 'wrap' }}>
+          <p className="nb-stem">{q.stem}</p>
+          <OriginalScan key={q.id} q={q} />
+          <ol className="nb-opts">
             {q.options.map((option, i) => {
               const selected = answers[q.id] === i;
               return (
@@ -1283,7 +1285,7 @@ function UnscoredForm({ form, onBack }) {
                     remember(index, next);
                   }}>
                     <span className="nb-opt-letter">{LETTERS[i]}</span>
-                    <span className="nb-sr">{option.t}</span>
+                    <span className="nb-opt-text">{option.t}</span>
                   </button>
                 </li>
               );
@@ -1483,7 +1485,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
             <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
-            {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
+            {step1 ? <p>Study with instant answer checks or take a 75-minute block. Questions are transcribed from scans. Open the original for figures or to verify wording and lab values.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>

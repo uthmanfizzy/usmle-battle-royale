@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import index from '../data/nbme/stepOneConcepts.json';
 import review from '../data/nbme/conceptReview.json';
 import { rankConcepts } from '../data/nbme/rankConcepts.mjs';
-import NbmeScan from './NbmeScan';
+import { StepOnePreview } from './NbmeScan';
 import './NbmeConcepts.css';
 
 const total = Object.values(index.forms).reduce((sum, count) => sum + count, 0);
@@ -25,7 +25,7 @@ function Preview({ form, id }) {
     setRetry(i => i + 1);
   }}>Question unavailable · Retry</button>;
   if (!question) return <p role="status">Loading question…</p>;
-  return question.scan ? <NbmeScan q={question} /> : <p>{question.stem}</p>;
+  return question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>;
 }
 
 function Sources({ refs, forms, filter }) {

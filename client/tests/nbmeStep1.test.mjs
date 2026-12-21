@@ -289,3 +289,18 @@ test('NBME 33 preserves marked answers and restored choice counts', () => {
     assert.equal(q.answer, letter.charCodeAt(0) - 65);
   }
 });
+
+test('Step 1 has readable stem and choice fields for every scored, unscored and review-only item', () => {
+  const { forms } = json('../src/data/nbme/stepOneConcepts.json');
+  for (const form of Object.keys(forms)) {
+    const blocks = json('../src/data/nbme/step1' + (form === '1' ? '' : 'Form' + form) + '.json');
+    const questions = blocks.flatMap(b => [...b.questions, ...(b.practice || []), ...[b.reviewOnly || []].flat()]);
+    for (const q of questions) {
+      const context = 'Form ' + form + ' ' + q.id;
+      assert.ok(q.stem.trim(), context);
+      assert.ok(q.options.length >= 2, context);
+      for (const option of q.options) assert.ok(option.t.trim(), context);
+      assert.equal(String(q.scan.form ?? 1), form, context);
+    }
+  }
+});
