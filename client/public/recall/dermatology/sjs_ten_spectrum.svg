@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Severe drug eruptions: classified by skin detachment</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">Body surface area (BSA) with epidermal detachment</text>
+<rect x="80.0" y="150" width="104.0" height="70" fill="#d97706" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<rect x="184.0" y="150" width="208.0" height="70" fill="#ea580c" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<rect x="392.0" y="150" width="728.0" height="70" fill="#dc2626" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="132.0" y="195" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">SJS</text>
+<text x="288.0" y="195" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">Overlap</text>
+<text x="756.0" y="195" font-size="22" fill="#ffffff" font-weight="bold" text-anchor="middle">Toxic epidermal necrolysis (TEN)</text>
+<line x1="80.0" y1="220" x2="80.0" y2="238" stroke="#1f2937" stroke-width="2"/>
+<text x="80.0" y="262" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">0%</text>
+<line x1="184.0" y1="220" x2="184.0" y2="238" stroke="#1f2937" stroke-width="2"/>
+<text x="184.0" y="262" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">10%</text>
+<line x1="392.0" y1="220" x2="392.0" y2="238" stroke="#1f2937" stroke-width="2"/>
+<text x="392.0" y="262" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">30%</text>
+<line x1="1120.0" y1="220" x2="1120.0" y2="238" stroke="#1f2937" stroke-width="2"/>
+<text x="1120.0" y="262" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">100%</text>
+<text x="132.0" y="292" font-size="18" fill="#b45309" font-weight="bold" text-anchor="middle">under 10%</text>
+<text x="288.0" y="292" font-size="18" fill="#ea580c" font-weight="bold" text-anchor="middle">10 to 30%</text>
+<text x="756.0" y="292" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="middle">over 30%</text>
+<rect x="60" y="330" width="340" height="200" fill="#f9fafb" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="78" y="364" font-size="21" fill="#2563eb" font-weight="bold" text-anchor="start">Mechanism</text>
+<text x="78" y="396.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">T cell-mediated (type IV)</text>
+<text x="78" y="418.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">keratinocyte death; full-</text>
+<text x="78" y="441.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">thickness epidermal necrosis;</text>
+<text x="78" y="463.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Nikolsky sign positive; mucosal</text>
+<text x="78" y="486.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">erosions.</text>
+<rect x="425" y="330" width="340" height="200" fill="#f9fafb" stroke="#7c3aed" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="443" y="364" font-size="21" fill="#7c3aed" font-weight="bold" text-anchor="start">Classic triggers</text>
+<text x="443" y="396.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Sulfonamides (trimethoprim-</text>
+<text x="443" y="418.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">sulfamethoxazole) and</text>
+<text x="443" y="441.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">anticonvulsants such as</text>
+<text x="443" y="463.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">lamotrigine.</text>
+<rect x="790" y="330" width="340" height="200" fill="#f9fafb" stroke="#059669" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="808" y="364" font-size="21" fill="#059669" font-weight="bold" text-anchor="start">Management</text>
+<text x="808" y="396.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Stop the culprit drug at once;</text>
+<text x="808" y="418.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">supportive care as for a burn,</text>
+<text x="808" y="441.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">often in a burns unit or ICU.</text>
+<text x="60" y="575.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Contrast: erythema multiforme gives target lesions after HSV with little detachment; SSSS splits high in the</text>
+<text x="60" y="597.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">epidermis from a toxin and spares mucosa.</text>
+
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Skin and soft tissue infections by depth</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">The deeper the infection, the less defined the edge and the more urgent the surgery</text>
+<rect x="60" y="100" width="410" height="70" fill="#fbcfe8" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="141.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Epidermis</text>
+<rect x="60" y="170" width="410" height="80" fill="#fecaca" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="216.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Upper dermis and lymphatics</text>
+<rect x="60" y="250" width="410" height="70" fill="#fca5a5" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="291.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Deep dermis</text>
+<rect x="60" y="320" width="410" height="90" fill="#fde68a" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="371.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Subcutaneous fat</text>
+<rect x="60" y="410" width="410" height="30" fill="#a8a29e" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="431.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Fascia</text>
+<rect x="60" y="440" width="410" height="60" fill="#d6d3d1" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="476.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Muscle</text>
+<rect x="485" y="100" width="14" height="70" fill="#059669" stroke="none" stroke-width="0" rx="4" fill-opacity="1"/>
+<text x="620" y="120" font-size="20" fill="#059669" font-weight="bold" text-anchor="start">Impetigo</text>
+<text x="620" y="146.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Honey crusts; Staph aureus over Group A Strep; topical</text>
+<text x="620" y="168.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">mupirocin</text>
+<rect x="507" y="170" width="14" height="80" fill="#d97706" stroke="none" stroke-width="0" rx="4" fill-opacity="1"/>
+<text x="620" y="205" font-size="20" fill="#b45309" font-weight="bold" text-anchor="start">Erysipelas</text>
+<text x="620" y="231.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Fiery red, raised sharp edge; mainly Group A Strep</text>
+<rect x="529" y="170" width="14" height="240" fill="#2563eb" stroke="none" stroke-width="0" rx="4" fill-opacity="1"/>
+<text x="620" y="290" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="start">Cellulitis</text>
+<text x="620" y="316.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Diffuse, ill-defined; mainly Staph aureus; dicloxacillin</text>
+<text x="620" y="338.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">or cephalexin, not amoxicillin alone</text>
+<rect x="551" y="320" width="14" height="120" fill="#dc2626" stroke="none" stroke-width="0" rx="4" fill-opacity="1"/>
+<text x="620" y="375" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="start">Necrotising fasciitis</text>
+<text x="620" y="401.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Spreads along fascia; pain out of proportion; IV</text>
+<text x="620" y="423.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">antibiotics plus debridement</text>
+<rect x="573" y="410" width="14" height="90" fill="#7c3aed" stroke="none" stroke-width="0" rx="4" fill-opacity="1"/>
+<text x="620" y="460" font-size="20" fill="#7c3aed" font-weight="bold" text-anchor="start">Gas gangrene</text>
+<text x="620" y="486.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Crepitus, black skin; Clostridium perfringens</text>
+<text x="620" y="508.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">lecithinase; debridement</text>
+
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Melanoma: when to excise and what predicts outcome</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">ABCDE flags a lesion for biopsy; Breslow depth drives prognosis</text>
+<rect x="40" y="100" width="140" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="110" y="155" font-size="44" fill="#2563eb" font-weight="bold" text-anchor="middle">A</text>
+<text x="110" y="195.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Asymmetry</text>
+<text x="110" y="240.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">halves do not</text>
+<text x="110" y="262.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">match</text>
+<rect x="190" y="100" width="140" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="260" y="155" font-size="44" fill="#2563eb" font-weight="bold" text-anchor="middle">B</text>
+<text x="260" y="195.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Border</text>
+<text x="260" y="240.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">irregular,</text>
+<text x="260" y="262.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">notched</text>
+<rect x="340" y="100" width="140" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="410" y="155" font-size="44" fill="#2563eb" font-weight="bold" text-anchor="middle">C</text>
+<text x="410" y="195.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Colour</text>
+<text x="410" y="240.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">variegated</text>
+<text x="410" y="262.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">shades</text>
+<rect x="490" y="100" width="140" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="560" y="155" font-size="44" fill="#2563eb" font-weight="bold" text-anchor="middle">D</text>
+<text x="560" y="195.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Diameter</text>
+<text x="560" y="240.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">large, over 6</text>
+<text x="560" y="262.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">mm</text>
+<rect x="640" y="100" width="140" height="190" fill="#eff6ff" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="710" y="155" font-size="44" fill="#2563eb" font-weight="bold" text-anchor="middle">E</text>
+<text x="710" y="195.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="middle">Evolving</text>
+<text x="710" y="240.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">changing or</text>
+<text x="710" y="262.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">raised</text>
+<text x="40" y="325.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Stable, symmetrical, uniform mole: observe. Suspicious lesion on trunk or</text>
+<text x="40" y="347.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">limb: excisional biopsy with narrow margins. Face: Mohs surgery once</text>
+<text x="40" y="370.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">confirmed. Avoid shave biopsy (loses depth).</text>
+<text x="970" y="110" font-size="22" fill="#1f2937" font-weight="bold" text-anchor="middle">Breslow thickness</text>
+<rect x="800" y="130" width="220" height="60" fill="#fbcfe8" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="808" y="154" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Epidermis</text>
+<rect x="800" y="190" width="220" height="70" fill="#fecaca" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="808" y="214" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Papillary dermis</text>
+<rect x="800" y="260" width="220" height="120" fill="#fca5a5" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="808" y="284" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Reticular dermis</text>
+<rect x="800" y="380" width="220" height="70" fill="#fde68a" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="808" y="404" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Subcutis</text>
+<path d="M960,140 L1012,140 L1005,300 L985,330 L968,260 Z" fill="#111827" fill-opacity="0.85"/>
+<line x1="1040" y1="140" x2="1040" y2="330" stroke="#dc2626" stroke-width="3"/>
+<line x1="1032" y1="140" x2="1048" y2="140" stroke="#dc2626" stroke-width="3"/>
+<line x1="1032" y1="330" x2="1048" y2="330" stroke="#dc2626" stroke-width="3"/>
+<text x="1055" y="220.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">depth in mm</text>
+<text x="800" y="480.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Deeper invasion = more lymphatic and</text>
+<text x="800" y="502.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">vascular spread = worse prognosis. A</text>
+<text x="800" y="525.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">brisk lymphocytic infiltrate is</text>
+<text x="800" y="547.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">favourable.</text>
+<rect x="40" y="440" width="730" height="180" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" rx="10" fill-opacity="1"/>
+<text x="60" y="472" font-size="20" fill="#dc2626" font-weight="bold" text-anchor="start">Subtypes and tumour biology</text>
+<text x="60" y="502.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Acral lentiginous: palms, soles, nail bed; commonest in African and Asian</text>
+<text x="60" y="524.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">patients. Lentigo maligna: melanoma in situ spreading along basal layer</text>
+<text x="60" y="547.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">on sun-damaged face. BRAF (serine-threonine kinase) mutations are common.</text>
+<text x="60" y="569.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Aldesleukin = recombinant IL-2.</text>
+
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Vascular skin lesions and tumours</text>
+<rect x="40.0" y="75" width="280" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="50.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Lesion</text>
+<rect x="320.0" y="75" width="200" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="330.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Patient</text>
+<rect x="520.0" y="75" width="410" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="530.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Features</text>
+<rect x="930.0" y="75" width="230" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="940.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Action</text>
+<rect x="40.0" y="115" width="280" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="138.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">Infantile (strawberry)</text>
+<text x="50.0" y="159.96" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">haemangioma</text>
+<rect x="320.0" y="115" width="200" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="138.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Neonate, infant</text>
+<rect x="520.0" y="115" width="410" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="138.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Bright red raised lesion; grows then</text>
+<text x="530.0" y="159.96" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">involutes over years</text>
+<rect x="930.0" y="115" width="230" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="138.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Reassure; treat only</text>
+<text x="940.0" y="159.96" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">if function threatened</text>
+<rect x="40.0" y="172.92000000000002" width="280" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="195.92000000000002" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">Kasabach-Merritt phenomenon</text>
+<rect x="320.0" y="172.92000000000002" width="200" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="195.92000000000002" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Neonate</text>
+<rect x="520.0" y="172.92000000000002" width="410" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="195.92000000000002" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Large violaceous vascular tumour with low</text>
+<text x="530.0" y="217.88000000000002" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">platelets (sequestration)</text>
+<rect x="930.0" y="172.92000000000002" width="230" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="195.92000000000002" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Treat the tumour</text>
+<rect x="40.0" y="230.84000000000003" width="280" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="253.84000000000003" font-size="18" fill="#d97706" font-weight="bold" text-anchor="start">Cherry haemangioma</text>
+<rect x="320.0" y="230.84000000000003" width="200" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="253.84000000000003" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Older adult</text>
+<rect x="520.0" y="230.84000000000003" width="410" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="253.84000000000003" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Small bright red papules; increase with</text>
+<text x="530.0" y="275.8" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">age and UV</text>
+<rect x="930.0" y="230.84000000000003" width="230" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="253.84000000000003" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">None needed</text>
+<rect x="40.0" y="288.76000000000005" width="280" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="311.76000000000005" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">Port-wine stain</text>
+<rect x="320.0" y="288.76000000000005" width="200" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="311.76000000000005" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Birth, persists</text>
+<rect x="520.0" y="288.76000000000005" width="410" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="311.76000000000005" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Flat violaceous patch; Sturge-Weber if</text>
+<text x="530.0" y="333.72" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">trigeminal with seizures and glaucoma</text>
+<rect x="930.0" y="288.76000000000005" width="230" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="311.76000000000005" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Somatic mosaic GNAQ;</text>
+<text x="940.0" y="333.72" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">not inherited</text>
+<rect x="40.0" y="346.68000000000006" width="280" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="369.68000000000006" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">Kaposi sarcoma</text>
+<rect x="320.0" y="346.68000000000006" width="200" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="369.68000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">AIDS, transplant</text>
+<rect x="520.0" y="346.68000000000006" width="410" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="369.68000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Violaceous plaques and nodules; HHV-8</text>
+<rect x="930.0" y="346.68000000000006" width="230" height="57.92" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="369.68000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Restore immunity,</text>
+<text x="940.0" y="391.64000000000004" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">oncology</text>
+<rect x="40.0" y="404.6000000000001" width="280" height="35.96" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="427.6000000000001" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">Bacillary angiomatosis</text>
+<rect x="320.0" y="404.6000000000001" width="200" height="35.96" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="427.6000000000001" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Immunocompromised</text>
+<rect x="520.0" y="404.6000000000001" width="410" height="35.96" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="427.6000000000001" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Kaposi-like papules; Bartonella henselae</text>
+<rect x="930.0" y="404.6000000000001" width="230" height="35.96" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="427.6000000000001" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Antibiotics</text>
+<rect x="40.0" y="440.56000000000006" width="280" height="35.96" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="463.56000000000006" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">Glomus tumour</text>
+<rect x="320.0" y="440.56000000000006" width="200" height="35.96" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="463.56000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Adult</text>
+<rect x="520.0" y="440.56000000000006" width="410" height="35.96" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="463.56000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Subungual blue spot; cold-induced pain</text>
+<rect x="930.0" y="440.56000000000006" width="230" height="35.96" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="463.56000000000006" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Excision</text>
+<rect x="40.0" y="476.52000000000004" width="280" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="50.0" y="499.52000000000004" font-size="18" fill="#d97706" font-weight="bold" text-anchor="start">Angiokeratoma</text>
+<rect x="320.0" y="476.52000000000004" width="200" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="330.0" y="499.52000000000004" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Fabry disease</text>
+<text x="330.0" y="521.48" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">(X-linked)</text>
+<rect x="520.0" y="476.52000000000004" width="410" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="530.0" y="499.52000000000004" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Clusters of dark red papules</text>
+<rect x="930.0" y="476.52000000000004" width="230" height="57.92" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="940.0" y="499.52000000000004" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Enzyme replacement</text>
+
+</svg>

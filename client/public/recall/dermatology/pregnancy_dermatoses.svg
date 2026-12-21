@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Itching in late pregnancy</text>
+<rect x="45.0" y="75" width="280" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="55.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Condition</text>
+<rect x="325.0" y="75" width="300" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="335.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Where it starts</text>
+<rect x="625.0" y="75" width="300" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="635.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Key test or clue</text>
+<rect x="925.0" y="75" width="230" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="935.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Treatment</text>
+<rect x="45.0" y="115" width="280" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="139.0" font-size="19" fill="#d97706" font-weight="bold" text-anchor="start">Polymorphic eruption</text>
+<text x="55.0" y="162.18" font-size="19" fill="#d97706" font-weight="bold" text-anchor="start">(PUPPP)</text>
+<rect x="325.0" y="115" width="300" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="335.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Within abdominal striae;</text>
+<text x="335.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">spares umbilicus</text>
+<rect x="625.0" y="115" width="300" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="635.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Urticarial papules and</text>
+<text x="635.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">plaques; benign</text>
+<rect x="925.0" y="115" width="230" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="935.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Oral second-</text>
+<text x="935.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">generation</text>
+<text x="935.0" y="185.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">antihistamine</text>
+<rect x="45.0" y="198.54" width="280" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="222.54" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="start">Pemphigoid gestationis</text>
+<rect x="325.0" y="198.54" width="300" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="335.0" y="222.54" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Around the umbilicus; striae</text>
+<text x="335.0" y="245.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">not targeted</text>
+<rect x="625.0" y="198.54" width="300" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="635.0" y="222.54" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Blisters; autoimmune like</text>
+<text x="635.0" y="245.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">bullous pemphigoid</text>
+<rect x="925.0" y="198.54" width="230" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="935.0" y="222.54" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Topical or oral</text>
+<text x="935.0" y="245.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">corticosteroids</text>
+<rect x="45.0" y="258.9" width="280" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="282.9" font-size="19" fill="#059669" font-weight="bold" text-anchor="start">Intrahepatic cholestasis</text>
+<text x="55.0" y="306.08" font-size="19" fill="#059669" font-weight="bold" text-anchor="start">of pregnancy</text>
+<rect x="325.0" y="258.9" width="300" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="335.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Palms and soles; no rash</text>
+<rect x="625.0" y="258.9" width="300" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="635.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Raised serum bile acids;</text>
+<text x="635.0" y="306.08" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">stillbirth risk</text>
+<rect x="925.0" y="258.9" width="230" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="935.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Ursodeoxycholic acid</text>
+
+</svg>

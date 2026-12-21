@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Epithelial junctions and the diseases that test them</text>
+<rect x="45.0" y="75" width="270" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="55.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Junction</text>
+<rect x="315.0" y="75" width="250" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="325.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Proteins</text>
+<rect x="565.0" y="75" width="250" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="575.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Links to</text>
+<rect x="815.0" y="75" width="340" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="825.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Exam hook</text>
+<rect x="45.0" y="115" width="270" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="139.0" font-size="19" fill="#2563eb" font-weight="bold" text-anchor="start">Tight junction (zonula</text>
+<text x="55.0" y="162.18" font-size="19" fill="#2563eb" font-weight="bold" text-anchor="start">occludens)</text>
+<rect x="315.0" y="115" width="250" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="325.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Claudins, occludins</text>
+<rect x="565.0" y="115" width="250" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="575.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Seals neighbouring</text>
+<text x="575.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">cells</text>
+<rect x="815.0" y="115" width="340" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="825.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Blocks paracellular water and</text>
+<text x="825.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">solute flow; leaky in IBD</text>
+<rect x="45.0" y="175.36" width="270" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="199.36" font-size="19" fill="#059669" font-weight="bold" text-anchor="start">Adherens junction</text>
+<rect x="315.0" y="175.36" width="250" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="325.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">E-cadherin (calcium-</text>
+<text x="325.0" y="222.54000000000002" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">dependent)</text>
+<rect x="565.0" y="175.36" width="250" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="575.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Actin cytoskeleton</text>
+<rect x="815.0" y="175.36" width="340" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="825.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Lost in invasive carcinoma</text>
+<rect x="45.0" y="235.72000000000003" width="270" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="259.72" font-size="19" fill="#dc2626" font-weight="bold" text-anchor="start">Desmosome</text>
+<rect x="315.0" y="235.72000000000003" width="250" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="325.0" y="259.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Desmogleins</text>
+<rect x="565.0" y="235.72000000000003" width="250" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="575.0" y="259.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Keratin intermediate</text>
+<text x="575.0" y="282.90000000000003" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">filaments</text>
+<rect x="815.0" y="235.72000000000003" width="340" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="825.0" y="259.72" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Pemphigus vulgaris</text>
+<text x="825.0" y="282.90000000000003" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">(autoantibody); SSSS (toxin</text>
+<text x="825.0" y="306.08000000000004" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">cleaves desmoglein-1)</text>
+<rect x="45.0" y="319.26" width="270" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="343.26" font-size="19" fill="#d97706" font-weight="bold" text-anchor="start">Gap junction</text>
+<rect x="315.0" y="319.26" width="250" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="325.0" y="343.26" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Connexins</text>
+<rect x="565.0" y="319.26" width="250" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="575.0" y="343.26" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Cytoplasm to cytoplasm</text>
+<text x="575.0" y="366.44" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">channels</text>
+<rect x="815.0" y="319.26" width="340" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="825.0" y="343.26" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Electrical coupling of cardiac</text>
+<text x="825.0" y="366.44" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">myocytes</text>
+<rect x="45.0" y="379.62" width="270" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="403.62" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="start">Hemidesmosome</text>
+<rect x="315.0" y="379.62" width="250" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="325.0" y="403.62" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Integrins, BP antigens</text>
+<rect x="565.0" y="379.62" width="250" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="575.0" y="403.62" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Basal cell to basement</text>
+<text x="575.0" y="426.8" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">membrane</text>
+<rect x="815.0" y="379.62" width="340" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="825.0" y="403.62" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Bullous pemphigoid</text>
+<text x="825.0" y="426.8" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">(autoantibody)</text>
+
+</svg>

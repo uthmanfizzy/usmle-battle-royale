@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Hypersensitivity types in the skin</text>
+<rect x="45.0" y="75" width="220" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="55.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Type</text>
+<rect x="265.0" y="75" width="330" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="275.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Mechanism</text>
+<rect x="595.0" y="75" width="140" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="605.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Timing</text>
+<rect x="735.0" y="75" width="420" height="40" fill="#1f2937" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="745.0" y="102" font-size="19" fill="#ffffff" font-weight="bold" text-anchor="start">Skin examples</text>
+<rect x="45.0" y="115" width="220" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="139.0" font-size="19" fill="#d97706" font-weight="bold" text-anchor="start">I  Immediate</text>
+<rect x="265.0" y="115" width="330" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="275.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">IgE on mast cells; histamine</text>
+<text x="275.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">release</text>
+<rect x="595.0" y="115" width="140" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="605.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Minutes</text>
+<rect x="735.0" y="115" width="420" height="60.36" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="745.0" y="139.0" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Urticaria (hives), atopic dermatitis and</text>
+<text x="745.0" y="162.18" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">atopy, type I latex reactions</text>
+<rect x="45.0" y="175.36" width="220" height="83.53999999999999" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="199.36" font-size="19" fill="#dc2626" font-weight="bold" text-anchor="start">II  Cytotoxic</text>
+<rect x="265.0" y="175.36" width="330" height="83.53999999999999" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="275.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">IgG or IgM against cell or</text>
+<text x="275.0" y="222.54000000000002" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">tissue antigens</text>
+<rect x="595.0" y="175.36" width="140" height="83.53999999999999" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="605.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Variable</text>
+<rect x="735.0" y="175.36" width="420" height="83.53999999999999" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="745.0" y="199.36" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Immune thrombocytopenia (anti-</text>
+<text x="745.0" y="222.54000000000002" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">GpIIb/IIIa) petechiae; pemphigus and</text>
+<text x="745.0" y="245.72000000000003" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">pemphigoid antibodies</text>
+<rect x="45.0" y="258.9" width="220" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="282.9" font-size="19" fill="#7c3aed" font-weight="bold" text-anchor="start">III  Immune complex</text>
+<rect x="265.0" y="258.9" width="330" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="275.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Antigen-antibody complexes</text>
+<text x="275.0" y="306.08" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">deposit, activate complement</text>
+<rect x="595.0" y="258.9" width="140" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="605.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Days</text>
+<rect x="735.0" y="258.9" width="420" height="83.53999999999999" fill="#ffffff" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="745.0" y="282.9" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Arthus reaction, serum sickness,</text>
+<text x="745.0" y="306.08" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">erythema nodosum, lupus malar rash,</text>
+<text x="745.0" y="329.26" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">erythema multiforme, cryoglobulinaemia</text>
+<rect x="45.0" y="342.43999999999994" width="220" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="55.0" y="366.43999999999994" font-size="19" fill="#059669" font-weight="bold" text-anchor="start">IV  Delayed (T cell)</text>
+<rect x="265.0" y="342.43999999999994" width="330" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="275.0" y="366.43999999999994" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Sensitised T cells release</text>
+<text x="275.0" y="389.61999999999995" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">cytokines</text>
+<rect x="595.0" y="342.43999999999994" width="140" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="605.0" y="366.43999999999994" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">2 to 3 days</text>
+<rect x="735.0" y="342.43999999999994" width="420" height="60.36" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="745.0" y="366.43999999999994" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">Contact dermatitis (poison ivy, nickel,</text>
+<text x="745.0" y="389.61999999999995" font-size="19" fill="#1f2937" font-weight="normal" text-anchor="start">latex, tattoo ink), SJS and TEN</text>
+
+</svg>

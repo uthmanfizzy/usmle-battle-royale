@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Skin glands and follicle-based infections</text>
+<rect x="40" y="80" width="350" height="200" fill="#f9fafb" stroke="#2563eb" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="58" y="114" font-size="21" fill="#2563eb" font-weight="bold" text-anchor="start">Eccrine (merocrine)</text>
+<text x="58" y="146.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Whole body incl. palms and soles;</text>
+<text x="58" y="168.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">secretion by exocytosis; watery</text>
+<text x="58" y="191.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">sweat for cooling</text>
+<rect x="420" y="80" width="350" height="200" fill="#f9fafb" stroke="#7c3aed" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="438" y="114" font-size="21" fill="#7c3aed" font-weight="bold" text-anchor="start">Apocrine</text>
+<text x="438" y="146.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Axilla and groin; part of cell</text>
+<text x="438" y="168.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">membrane buds off; lipid-rich</text>
+<text x="438" y="191.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">secretion causes body odour;</text>
+<text x="438" y="213.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">hidradenitis suppurativa</text>
+<rect x="800" y="80" width="350" height="200" fill="#f9fafb" stroke="#d97706" stroke-width="2" rx="10" fill-opacity="1"/>
+<text x="818" y="114" font-size="21" fill="#b45309" font-weight="bold" text-anchor="start">Sebaceous (holocrine)</text>
+<text x="818" y="146.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Open into hair follicles; whole</text>
+<text x="818" y="168.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">cell disintegrates to release</text>
+<text x="818" y="191.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">sebum; absent on palms and soles;</text>
+<text x="818" y="213.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">acne</text>
+<text x="600" y="325" font-size="22" fill="#1f2937" font-weight="bold" text-anchor="middle">Follicle infections: increasing size</text>
+<rect x="40" y="345" width="265" height="270" fill="#ffffff" stroke="#059669" stroke-width="2" rx="10" fill-opacity="1"/>
+<circle cx="172" cy="405" r="18" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="2"/>
+<line x1="172.0" y1="443" x2="172.0" y2="391" stroke="#6b7280" stroke-width="3"/>
+<text x="58" y="480" font-size="21" fill="#059669" font-weight="bold" text-anchor="start">Folliculitis</text>
+<text x="58" y="510.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Inflamed follicle; hot</text>
+<text x="58" y="532.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">tub = Pseudomonas</text>
+<rect x="325" y="345" width="265" height="270" fill="#ffffff" stroke="#d97706" stroke-width="2" rx="10" fill-opacity="1"/>
+<circle cx="457" cy="405" r="28" fill="#d97706" fill-opacity="0.35" stroke="#d97706" stroke-width="2"/>
+<line x1="449.0" y1="453" x2="449.0" y2="381" stroke="#6b7280" stroke-width="3"/>
+<line x1="465.0" y1="453" x2="465.0" y2="381" stroke="#6b7280" stroke-width="3"/>
+<text x="343" y="480" font-size="21" fill="#b45309" font-weight="bold" text-anchor="start">Furuncle (boil)</text>
+<text x="343" y="510.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Abscess of one follicle;</text>
+<text x="343" y="532.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Staph aureus</text>
+<rect x="610" y="345" width="265" height="270" fill="#ffffff" stroke="#dc2626" stroke-width="2" rx="10" fill-opacity="1"/>
+<circle cx="742" cy="405" r="38" fill="#dc2626" fill-opacity="0.35" stroke="#dc2626" stroke-width="2"/>
+<line x1="726.0" y1="463" x2="726.0" y2="371" stroke="#6b7280" stroke-width="3"/>
+<line x1="742.0" y1="463" x2="742.0" y2="371" stroke="#6b7280" stroke-width="3"/>
+<line x1="758.0" y1="463" x2="758.0" y2="371" stroke="#6b7280" stroke-width="3"/>
+<text x="628" y="480" font-size="21" fill="#dc2626" font-weight="bold" text-anchor="start">Carbuncle</text>
+<text x="628" y="510.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Several furuncles joined</text>
+<text x="628" y="532.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">in one pus cavity</text>
+<rect x="895" y="345" width="265" height="270" fill="#ffffff" stroke="#7c3aed" stroke-width="2" rx="10" fill-opacity="1"/>
+<circle cx="1027" cy="405" r="48" fill="#7c3aed" fill-opacity="0.35" stroke="#7c3aed" stroke-width="2"/>
+<text x="913" y="480" font-size="21" fill="#7c3aed" font-weight="bold" text-anchor="start">Abscess</text>
+<text x="913" y="510.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">Pus collection not tied</text>
+<text x="913" y="532.5" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">to a follicle; drain,</text>
+<text x="913" y="555.0" font-size="18" fill="#1f2937" font-weight="normal" text-anchor="start">pack with gauze</text>
+
+</svg>

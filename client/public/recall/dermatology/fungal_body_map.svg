@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Superficial fungal infections by site</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">Site decides the drug: hair and nails need oral therapy; skin responds to topicals</text>
+<circle cx="600" cy="139.1" r="39.099999999999994" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2"/>
+<rect x="586.2" y="178.2" width="27.599999999999998" height="16.099999999999998" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="0" fill-opacity="1"/>
+<rect x="531.0" y="194.29999999999998" width="138.0" height="195.49999999999997" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="20.7" fill-opacity="1"/>
+<rect x="494.2" y="201.2" width="32.199999999999996" height="218.49999999999997" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="16.099999999999998" fill-opacity="1"/>
+<rect x="673.6" y="201.2" width="32.199999999999996" height="218.49999999999997" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="16.099999999999998" fill-opacity="1"/>
+<rect x="535.6" y="384.04999999999995" width="55.199999999999996" height="247.24999999999997" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="18.4" fill-opacity="1"/>
+<rect x="609.2" y="384.04999999999995" width="55.199999999999996" height="247.24999999999997" fill="#e5e7eb" stroke="#9ca3af" stroke-width="2" rx="18.4" fill-opacity="1"/>
+<circle cx="600" cy="106.9" r="13" fill="#2563eb" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="600" y1="106.9" x2="430" y2="120" stroke="#2563eb" stroke-width="2"/>
+<text x="70" y="116.0" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">Tinea capitis (child): scaly</text>
+<text x="70" y="138.5" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">alopecia, Trichophyton or</text>
+<text x="70" y="161.0" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">Microsporum; ORAL griseofulvin</text>
+<circle cx="600" cy="148.29999999999998" r="13" fill="#059669" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="600" y1="148.29999999999998" x2="430" y2="215" stroke="#059669" stroke-width="2"/>
+<text x="70" y="211.0" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">Tinea faciei: annular scaly plaque;</text>
+<text x="70" y="233.5" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">topical azole (not acne)</text>
+<circle cx="510.3" cy="303.54999999999995" r="13" fill="#d97706" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="510.3" y1="303.54999999999995" x2="430" y2="320" stroke="#d97706" stroke-width="2"/>
+<text x="70" y="316.0" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">Tinea corporis (ringworm): annular,</text>
+<text x="70" y="338.5" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">central clearing; pets, gym mats;</text>
+<text x="70" y="361.0" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">topical azole</text>
+<circle cx="600" cy="395.54999999999995" r="13" fill="#7c3aed" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="600" y1="395.54999999999995" x2="430" y2="430" stroke="#7c3aed" stroke-width="2"/>
+<text x="70" y="426.0" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">Tinea cruris: groin; spread by</text>
+<text x="70" y="448.5" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">scratching (autoinfection)</text>
+<circle cx="563.2" cy="619.8" r="13" fill="#dc2626" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="563.2" y1="619.8" x2="430" y2="560" stroke="#dc2626" stroke-width="2"/>
+<text x="70" y="556.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">Tinea pedis: toe webs; topical</text>
+<text x="70" y="578.5" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">terbinafine or azole; fever = Staph</text>
+<text x="70" y="601.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">cellulitis</text>
+<circle cx="600" cy="251.79999999999998" r="13" fill="#d97706" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="600" y1="251.79999999999998" x2="760" y2="140" stroke="#d97706" stroke-width="2"/>
+<text x="760" y="136.0" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">Tinea versicolor: hypopigmented trunk</text>
+<text x="760" y="158.5" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">macules; Malassezia; topical selenium</text>
+<text x="760" y="181.0" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">sulfide</text>
+<circle cx="634.5" cy="263.29999999999995" r="13" fill="#2563eb" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="634.5" y1="263.29999999999995" x2="760" y2="255" stroke="#2563eb" stroke-width="2"/>
+<text x="760" y="251.0" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">Candida intertrigo: moist folds with</text>
+<text x="760" y="273.5" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">satellites; insulin resistance; fluconazole</text>
+<circle cx="689.7" cy="407.04999999999995" r="13" fill="#059669" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="689.7" y1="407.04999999999995" x2="760" y2="370" stroke="#059669" stroke-width="2"/>
+<text x="760" y="366.0" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">Sporotrichosis: thorn prick, nodules up</text>
+<text x="760" y="388.5" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">lymphatics; oral itraconazole</text>
+<circle cx="636.8" cy="619.8" r="13" fill="#dc2626" fill-opacity="0.85" stroke="#ffffff" stroke-width="2"/>
+<line x1="636.8" y1="619.8" x2="760" y2="520" stroke="#dc2626" stroke-width="2"/>
+<text x="760" y="516.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">Onychomycosis: thick yellow nail; ORAL</text>
+<text x="760" y="538.5" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">terbinafine</text>
+
+</svg>

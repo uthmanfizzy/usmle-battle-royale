@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker></defs>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Where the skin splits in blistering disease</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">Level of the split decides blister tension, Nikolsky sign and immunofluorescence</text>
+<rect x="60" y="110" width="410" height="34" fill="#fde68a" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="60" y="144" width="410" height="34" fill="#fcd34d" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="60" y="178" width="410" height="90" fill="#fbcfe8" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="60" y="268" width="410" height="34" fill="#f9a8d4" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="60" y="302" width="410" height="90" fill="#fecaca" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="60" y="392" width="410" height="90" fill="#fca5a5" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<text x="72" y="133.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Stratum corneum</text>
+<text x="72" y="167.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Stratum granulosum</text>
+<text x="72" y="229.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Stratum spinosum</text>
+<text x="72" y="291.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Stratum basale</text>
+<text x="72" y="353.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Dermis (papillary)</text>
+<text x="72" y="443.0" font-size="18" fill="#1f2937" font-weight="bold" text-anchor="start">Dermis (reticular)</text>
+<line x1="60" y1="302" x2="470" y2="302" stroke="#7c3aed" stroke-width="5"/>
+<text x="260" y="326" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">basement membrane</text>
+<line x1="470" y1="161" x2="560" y2="130" stroke="#d97706" stroke-width="3"/>
+<circle cx="470" cy="161" r="7" fill="#d97706"/>
+<text x="570" y="122.0" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">SSSS: toxin cleaves desmoglein-1 high in epidermis; Nikolsky +,</text>
+<text x="570" y="144.5" font-size="18" fill="#b45309" font-weight="bold" text-anchor="start">no scarring</text>
+<line x1="470" y1="262" x2="560" y2="215" stroke="#dc2626" stroke-width="3"/>
+<circle cx="470" cy="262" r="7" fill="#dc2626"/>
+<text x="570" y="207.0" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">Pemphigus vulgaris: IgG vs desmoglein (desmosomes), suprabasal</text>
+<text x="570" y="229.5" font-size="18" fill="#dc2626" font-weight="bold" text-anchor="start">split; flaccid, oral +, Nikolsky +, net-like IF</text>
+<line x1="470" y1="285" x2="560" y2="300" stroke="#059669" stroke-width="3"/>
+<circle cx="470" cy="285" r="7" fill="#059669"/>
+<text x="570" y="292.0" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">Epidermolysis bullosa simplex: keratin 5/14 mutation, basal</text>
+<text x="570" y="314.5" font-size="18" fill="#059669" font-weight="bold" text-anchor="start">cells rupture with friction</text>
+<line x1="470" y1="306" x2="560" y2="385" stroke="#2563eb" stroke-width="3"/>
+<circle cx="470" cy="306" r="7" fill="#2563eb"/>
+<text x="570" y="377.0" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">Bullous pemphigoid: IgG vs hemidesmosomes, subepidermal split;</text>
+<text x="570" y="399.5" font-size="18" fill="#2563eb" font-weight="bold" text-anchor="start">tense, oral usually spared, Nikolsky -, linear IF</text>
+<line x1="470" y1="332" x2="560" y2="470" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="470" cy="332" r="7" fill="#7c3aed"/>
+<text x="570" y="462.0" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">Dermatitis herpetiformis: granular IgA at dermal papillae tips;</text>
+<text x="570" y="484.5" font-size="18" fill="#7c3aed" font-weight="bold" text-anchor="start">coeliac disease, itchy elbows</text>
+<text x="60" y="560.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Higher split (intraepidermal) = flaccid, fragile blisters. Lower split (subepidermal) = tense blisters with an</text>
+<text x="60" y="582.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">intact epidermal roof.</text>
+
+</svg>

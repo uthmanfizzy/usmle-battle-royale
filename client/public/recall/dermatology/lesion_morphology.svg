@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" font-family="DM Sans, Arial, sans-serif">
+<rect width="1200" height="650" fill="#ffffff"/>
+<text x="600.0" y="42" font-size="28" fill="#1f2937" font-weight="bold" text-anchor="middle">Primary lesion vocabulary</text>
+<text x="600.0" y="72" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="middle">Size cut-offs: flat or raised lesions 1 cm; fluid-filled lesions 5 mm</text>
+<rect x="40" y="110" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="60" y="146" font-size="24" fill="#2563eb" font-weight="bold" text-anchor="start">Macule</text>
+<text x="60" y="174" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Flat, under 1 cm</text>
+<rect x="70" y="245" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="185" y="245" width="60" height="8" fill="#92400e" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="60" y="310.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: freckle, viral exanthem</text>
+<rect x="420" y="110" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="440" y="146" font-size="24" fill="#2563eb" font-weight="bold" text-anchor="start">Patch</text>
+<text x="440" y="174" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Flat, over 1 cm</text>
+<rect x="450" y="245" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<rect x="515" y="245" width="160" height="8" fill="#92400e" stroke="none" stroke-width="0" rx="0" fill-opacity="1"/>
+<text x="440" y="310.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: cafe au lait spot (NF1)</text>
+<rect x="800" y="110" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="820" y="146" font-size="24" fill="#059669" font-weight="bold" text-anchor="start">Papule</text>
+<text x="820" y="174" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Raised, under 1 cm</text>
+<rect x="830" y="245" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<path d="M945,245 Q975,185 1005,245 Z" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+<text x="820" y="310.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: maculopapular viral and</text>
+<text x="820" y="332.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">drug rashes</text>
+<rect x="40" y="375" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="60" y="411" font-size="24" fill="#059669" font-weight="bold" text-anchor="start">Plaque</text>
+<text x="60" y="439" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Raised, over 1 cm</text>
+<rect x="70" y="510" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<path d="M125,510 Q215,430 305,510 Z" fill="#f87171" stroke="#991b1b" stroke-width="2"/>
+<text x="60" y="575.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: psoriasis</text>
+<rect x="420" y="375" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="440" y="411" font-size="24" fill="#7c3aed" font-weight="bold" text-anchor="start">Vesicle</text>
+<text x="440" y="439" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Clear fluid, under 5 mm</text>
+<rect x="450" y="510" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<path d="M569,510 Q595,468.4 621,510 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="440" y="575.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: HSV, VZV (shingles)</text>
+<rect x="800" y="375" width="350" height="245" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5" rx="12" fill-opacity="1"/>
+<text x="820" y="411" font-size="24" fill="#7c3aed" font-weight="bold" text-anchor="start">Bulla</text>
+<text x="820" y="439" font-size="19" fill="#1f2937" font-weight="bold" text-anchor="start">Clear fluid, over 5 mm</text>
+<rect x="830" y="510" width="290" height="40" fill="#fde2e2" stroke="#9ca3af" stroke-width="1" rx="0" fill-opacity="1"/>
+<path d="M895,510 Q975,438.0 1055,510 Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="820" y="575.0" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">Example: bullous impetigo,</text>
+<text x="820" y="597.5" font-size="18" fill="#4b5563" font-weight="normal" text-anchor="start">pemphigus, pemphigoid, EB</text>
+
+</svg>

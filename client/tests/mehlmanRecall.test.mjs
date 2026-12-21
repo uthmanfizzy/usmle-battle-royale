@@ -23,14 +23,14 @@ test('Mehlman Recall offers only the current built-in subjects', () => {
     ['biochemistry', 190], ['hemeonc', 150], ['gastrointestinal', 180],
     ['cardiology', 233], ['pulmonary', 180], ['renal', 184], ['endocrine', 180],
     ['neurology', 161], ['psychiatry', 189], ['immunology', 180], ['genetics', 224],
-    ['biostatistics', 185], ['ethics', 229],
+    ['biostatistics', 185], ['ethics', 229], ['neuroanatomy', 231], ['dermatology', 243],
   ]);
 });
 
 test('every subject figure exists and points at real questions', () => {
   const figures = Object.fromEntries(Array.from(html.matchAll(/recallFigures\.(\w+)=(\[.*\])/g),
     ([, id, json]) => [id, JSON.parse(json)]));
-  assert.equal(Object.keys(figures).length, 10);
+  assert.equal(Object.keys(figures).length, 12);
   for (const [id, list] of Object.entries(figures)) {
     const { cards } = banks.find(b => b.id === id);
     assert.ok(list.length >= 5, id);
