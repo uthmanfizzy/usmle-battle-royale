@@ -441,6 +441,9 @@ export function renderStem(text, opts = {}) {
     segments = offsetsToSegments({ length: visibleLen }, highlights);
   }
 
+  // An optional token renderer can add interactive clues without flattening
+  // the existing lab panels, inline formatting or table structure.
+  const token = opts.renderToken || renderTokenText;
   return blocks.map((b, bi) => {
     if (b.type === 'table') {
       if (b.rows.length === 0) return null;
@@ -449,11 +452,11 @@ export function renderStem(text, opts = {}) {
         <div className="stem-table-wrap" key={bi}>
           <table className="stem-table">
             <thead>
-              <tr>{header.map((c, ci) => <th key={ci}>{renderTokenText(c, segments, `h${bi}-${ci}`)}</th>)}</tr>
+              <tr>{header.map((c, ci) => <th key={ci}>{token(c, segments, `h${bi}-${ci}`)}</th>)}</tr>
             </thead>
             <tbody>
               {body.map((r, ri) => (
-                <tr key={ri}>{r.map((c, ci) => <td key={ci}>{renderTokenText(c, segments, `c${bi}-${ri}-${ci}`)}</td>)}</tr>
+                <tr key={ri}>{r.map((c, ci) => <td key={ci}>{token(c, segments, `c${bi}-${ri}-${ci}`)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -465,8 +468,8 @@ export function renderStem(text, opts = {}) {
         <div className="lab-values-box" key={bi}>
           {b.rows.map((r, li) => (
             <div className="lab-row" key={li}>
-              <span className="lab-name">{renderTokenText(r.nameTok, segments, `ln${bi}-${li}`)}</span>
-              {r.valTok && <span className="lab-value">{renderTokenText(r.valTok, segments, `lv${bi}-${li}`)}</span>}
+              <span className="lab-name">{token(r.nameTok, segments, `ln${bi}-${li}`)}</span>
+              {r.valTok && <span className="lab-value">{token(r.valTok, segments, `lv${bi}-${li}`)}</span>}
             </div>
           ))}
         </div>
@@ -477,7 +480,7 @@ export function renderStem(text, opts = {}) {
       <p className="question-text" key={bi}>
         {b.lines.map((tok, li) => (
           <React.Fragment key={li}>
-            {renderTokenText(tok, segments, `p${bi}-${li}`)}
+            {token(tok, segments, `p${bi}-${li}`)}
             {li < b.lines.length - 1 && <br />}
           </React.Fragment>
         ))}
