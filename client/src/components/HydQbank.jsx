@@ -1,3 +1,4 @@
+import { takeaway } from '../hyd/uwc/takeaway.mjs';
 import { completionPercent } from '../utils/bankProgress.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
@@ -1271,7 +1272,21 @@ function mwCard({ key, prompt, answer, more }) {
   return { key: q, body: more ? `${answer}. ${more}.` : answer };
 }
 
-function StructuredExp({ x, caseSource, extraFact, tested = null, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
+function Takeaway({ point }) {
+  return (
+    <section className="uwc-exp-sec uwc-takeaway">
+      <h4>If you see this, that's the answer</h4>
+      <p>{point.text || <>
+        {point.cue && <>In this case, link {point.cue} to </>}
+        {point.topic && <>{point.topic}. </>}
+        {point.ask && <>{point.ask} </>}
+        <strong>{point.answer}</strong>{!point.ask && !/[.!?]$/.test(point.answer) && '.'}
+      </>}</p>
+    </section>
+  );
+}
+
+function StructuredExp({ x, point, caseSource, extraFact, tested = null, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
@@ -1295,6 +1310,7 @@ function StructuredExp({ x, caseSource, extraFact, tested = null, hy, rows, pick
           </ul>
         </section>
       )}
+      {point && <Takeaway point={point} />}
       {vs && (
         <section className="uwc-exp-sec uwc-exp-sec--vs">
           <h4><span aria-hidden="true">⚖</span> How it differs from {vs.name}</h4>
@@ -2057,6 +2073,9 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             ) : tools ? (
               <StructuredExp
                 x={q?.x || c.learn?.plain}
+                point={bank.mode === 'uw_concise' ? takeaway(c, cols
+                  ? cellsFor(correct).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ')
+                  : correct) : null}
                 caseSource={c.src}
                 extraFact={bank.mode === 'uw_concise' ? c.extraFact : null}
                 tested={bank.mode === 'uw_concise' ? c.tested : null}
