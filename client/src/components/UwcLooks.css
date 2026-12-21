@@ -201,25 +201,28 @@
 .uwc-exp-sec--vs .uwc-exp-lines li::before { background: var(--hq-violet); }
 
 /* ── What else could the USMLE ask?: facts from related questions in other banks ── */
-.uwc-tested-more > summary { cursor: pointer; width: fit-content; margin: 8px 0; font-size: 0.9em; color: var(--hq-dim); }
+.uwc-tested-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 0.85em; }
+.uwc-tested-nav button { font: inherit; font-weight: 650; background: var(--hq-track); color: var(--hq-text); border: 1px solid var(--hq-line); border-radius: 9px; padding: 8px 10px; min-height: 40px; cursor: pointer; }
+.uwc-tested-nav button:last-child { color: var(--hq-gold); border-color: currentColor; }
+.uwc-tested-nav button:disabled { opacity: .45; cursor: default; }
+.uwc-tested-card { overflow-wrap: anywhere; font-size: var(--uwc-size, 18px); line-height: var(--uwc-lh, 1.6); }
 .uwc-tested-question { display: block; margin-bottom: 4px; color: var(--hq-text); }
 .uwc-tested-sources { margin-top: 5px; font-size: 0.82em; color: var(--hq-dim); }
 .uwc-tested-sources summary { cursor: pointer; width: fit-content; font-weight: 600; }
 .uwc-tested b { color: var(--hq-text); font-weight: 700; }
-.uwc-tested .uwc-exp-lines li:is(.is-related, .is-past-usmle) {
+.uwc-tested-card {
   padding: 8px 12px;
   border-radius: 6px;
   border-left: 2px solid rgba(96, 165, 250, 0.45);
   background: rgba(96, 165, 250, 0.07);
 }
-.uwc-tested .uwc-exp-lines li:is(.is-related, .is-past-usmle)::before { content: none; }
-.uwc-tested .uwc-exp-lines li.is-past-usmle {
+.uwc-tested-card.is-past-usmle {
   border-left: 5px solid var(--hq-gold);
   background: rgba(245, 176, 38, 0.16);
   color: var(--hq-text);
 }
 .uwc-tested-refs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.uwc-tested-ref { font-family: var(--hq-mono, ui-monospace, monospace); font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--hq-track); color: var(--hq-dim); white-space: nowrap; }
+.uwc-tested-ref { font-family: var(--hq-mono, ui-monospace, monospace); font-size: 0.68rem; font-weight: 700; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: var(--hq-track); color: var(--hq-dim); max-width: 100%; }
 .uwc-tested-ref.is-pu { background: #ffd166; color: #241900; }
 /* ── Deep dives: optional MW Original sections with a confidence rating ── */
 .uwc-deep { border-left: 3px solid var(--hq-violet); }
