@@ -1,20 +1,54 @@
+import { findClues } from './ambossClues.mjs';
+
 // Extract whole sentences locally. Never trim by character count: the end
 // of a sentence can contain a negation, dose, exception or unit.
 const segmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
 
+// Offsets refer to the visible prose so existing inline formatting survives.
 function sentences(text) {
   const parts = segmenter
-    ? Array.from(segmenter.segment(text), s => s.segment.trim())
-    : text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+    ? Array.from(segmenter.segment(text), s => s.segment)
+    : text.split(/(?<=[.!?])(?=\s+[A-Z])/);
   const result = [];
   for (const part of parts) {
-    if (!part) continue;
-    if (/(?:\b(?:e\.g|i\.e|vs|Dr|Mr|Mrs|Fig|St)|\b[A-Z])\.$/i.test(result.at(-1) || '')) {
-      result[result.length - 1] += ' ' + part;
+    const prev = result.at(-1)?.trimEnd() || '';
+    if (/(?:\b(?:e\.g|i\.e|vs|Dr|Mr|Mrs|Fig|St)|\b[A-Z])\.$/i.test(prev)
+        && !/\b(?:vitamin|hepatitis|type|group|factor|protein|class|option|choice) [A-Z]\.$/i.test(prev)) {
+      result[result.length - 1] += part;
     } else result.push(part);
   }
   return result;
+}
+
+const clinicalTerms = new Map(); // Use only the shared glossary, without question-specific notes.
+const decision = /\b(?:(?:(?:is|are|was|were|does|do|should|must|can) not|cannot|can’t|can't) (?:be )?(?:ruled? out|[a-z-]+)|not (?:indicated|recommended|calculable|diagnostic)|contraindicated|first[- ]line(?: therapy| treatment)?|treatment of choice|gold standard|most (?:likely|common|specific|sensitive)|diagnostic of|rules? out|pathognomonic)\b/gi;
+
+export function explanationLines(text, choice = '') {
+  const label = choice.trim().toLowerCase();
+  let offset = 0;
+  return sentences(text).map(line => {
+    const start = offset;
+    offset += line.length;
+    // Prefer decision phrases, including negation, then the answer and clinical terms.
+    const candidates = Array.from(line.matchAll(decision), m => ({
+      start: m.index, end: m.index + m[0].length,
+    }));
+    if (label.length >= 3 && label.length <= 64) {
+      const index = line.toLowerCase().indexOf(label);
+      if (index >= 0 && !/\w/.test(line[index - 1] || '') && !/\w/.test(line[index + label.length] || '')) {
+        candidates.push({ start: index, end: index + label.length });
+      }
+    }
+    candidates.push(...findClues(line, clinicalTerms));
+    const marks = [];
+    for (const { start, end } of candidates) {
+      if (marks.some(m => m.start < end && m.end > start)) continue;
+      marks.push({ start, end, bold: true });
+      if (marks.length === 2) break;
+    }
+    return { text: line, start, marks };
+  });
 }
 
 function plain(text) {
@@ -60,7 +94,7 @@ export function concisePoints(blocks, correct) {
   if (source.includes(' | ') || /(?:^|\n)[^\n:]{1,40}:\s*[<>~]?\d.*\n[^\n:]{1,40}:/m.test(source)) {
     return [source];
   }
-  const lines = [...new Set(sentences(source))];
+  const lines = [...new Set(sentences(source).map(line => line.trim()).filter(Boolean))];
   if (lines.length <= 2) return lines.map(plain);
   // Keep the premise and the strongest patient-specific reason. If the
   // reason depends on the preceding sentence, keep that context with it.

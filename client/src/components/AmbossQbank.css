@@ -337,3 +337,11 @@
   .aqb-theme { padding: 0 5px; }
 }
 @media (max-width: 380px) { .aqb-systems { grid-template-columns: 1fr; } }
+
+.aqb-sentence { display: block; overflow-wrap: anywhere; }
+.aqb-sentence + .aqb-sentence { margin-top: .55em; }
+.aqb-exp .question-text > br { display: none; }
+.aqb-exp .aqb-sentence strong {
+  font-size: inherit; color: var(--ink); background: rgba(var(--amber), .18);
+  border-radius: 3px; padding: 0 .08em; box-decoration-break: clone;
+}

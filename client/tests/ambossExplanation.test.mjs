@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { concisePoints } from '../src/utils/ambossExplanation.mjs';
+import { concisePoints, explanationLines } from '../src/utils/ambossExplanation.mjs';
 
 const why = text => ({ type: 'why', text });
 test('pressure calculation explains the missing measurement without repeating a bad formula', () => {
@@ -33,4 +33,21 @@ test('preserves table rows, short caveats, supplemental-only and image-only expl
   assert.deepEqual(concisePoints([why(table)], true), [table]);
   assert.deepEqual(concisePoints([{ type: 'but', text: 'Do not use during pregnancy.' }], false), ['Do not use during pregnancy.']);
   assert.deepEqual(concisePoints([{ type: 'images', images: ['image'] }], true), []);
+});
+
+test('explanation lines preserve original text, species, doses and sentence offsets', () => {
+  const text = 'Dr. Lee suspects E. coli.  The dose is 2.5 mg. Give vitamin K. Monitor closely.';
+  const lines = explanationLines(text);
+  assert.equal(lines.length, 4);
+  assert.equal(lines.map(l => l.text).join(''), text);
+  for (const line of lines) assert.equal(text.slice(line.start, line.start + line.text.length), line.text);
+});
+
+test('emphasis includes negation and prioritizes clinical terms without marking every word', () => {
+  const lines = explanationLines('Diastolic pressure cannot be measured. This drug is not indicated. Metformin is first-line therapy.', 'Metformin');
+  const phrases = lines.map(l => l.marks.map(m => l.text.slice(m.start, m.end)));
+  assert.deepEqual(phrases[0].sort(), ['Diastolic pressure', 'cannot be measured']);
+  assert.deepEqual(phrases[1], ['is not indicated']);
+  assert.deepEqual(phrases[2].sort(), ['Metformin', 'first-line therapy']);
+  assert.deepEqual(explanationLines('Read the history carefully.')[0].marks, []);
 });
