@@ -36,6 +36,7 @@ import './AmbossQbank.css';
 const LETTERS = 'ABCDEFGHIJ';
 const RATING_FILTERS = [...RATINGS, UNRATED];
 const ratingOf = (key) => RATINGS.find(r => r.key === key);
+const THEMES = ['Forest', 'Midnight', 'Sky', 'Lavender', 'Mint', 'Sand'];
 const PREF_KEY = 'mv_aqb_prefs_v2';
 const SYSTEM_ICON = { pulmonology: '🫁', cardiology: '❤️', nephrology: '🫘', gastroenterology: '🍽️', neurology: '🧠', endocrinology: '🦋', reproductive: '🤰', haematology_oncology: '🩸', musculoskeletal: '🦴', psychiatry: '🧩', immunology: '🛡️', microbiology: '🦠', biochemistry: '🧬', pharmacology: '💊', pathology: '🔬' };
 
@@ -527,6 +528,7 @@ export default function AmbossQbank() {
   const [limit, setLimit] = useState(prefs.limit || '');
   const [concise, setConcise] = useState(prefs.concise === true);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
+  const [theme, setTheme] = useState(THEMES.includes(prefs.theme) ? prefs.theme : THEMES[0]);
   const [multiOrder, setMultiOrder] = useState(prefs.multiOrder || 'mix');
   const multiple = new Set(sel.map(key => key.split(':')[0])).size > 1;
   const order = multiple ? multiOrder : (shuffle ? 'shuffled' : 'ordered');
@@ -573,8 +575,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, concise, daily, limit })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle, multiOrder, concise, daily, limit]);
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, theme, concise, daily, limit })); } catch { /* not remembered */ }
+  }, [sel, showBlocks, rateSel, shuffle, multiOrder, theme, concise, daily, limit]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -662,7 +664,7 @@ export default function AmbossQbank() {
     if (phase !== 'run' || !q) return undefined;
     const onKey = (e) => {
       if (zoom) { if (e.key === 'Escape') setZoom(null); return; }
-      if (e.target.closest?.('input, textarea, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
+      if (e.target.closest?.('input, textarea, select, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
@@ -679,12 +681,18 @@ export default function AmbossQbank() {
   const rightCount = qs.reduce((n, qq, i) => n + (states[i]?.submitted && states[i].pick === LETTERS.indexOf(qq.correct) ? 1 : 0), 0);
 
   return (
-    <div className="aqb" ref={rootRef}>
+    <div className="aqb" data-palette={theme} ref={rootRef}>
       <header className="aqb-top">
         {phase === 'run'
           ? <button type="button" className="aqb-back" onClick={finish}>■ End session</button>
           : <button type="button" className="aqb-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>}
         <span className="aqb-brand">🗂️ <b>Qbank</b>{phase === 'run' && <small> · {answered}/{qs.length} done · {rightCount} correct</small>}</span>
+        <label className="aqb-theme">
+          <span>Theme</span>
+          <select aria-label="Qbank theme" value={theme} onChange={e => setTheme(e.target.value)}>
+            {THEMES.map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
         <SfxToggle />
       </header>
 
