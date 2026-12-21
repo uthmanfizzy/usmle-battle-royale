@@ -44,3 +44,36 @@ test('rankings preserve concept order and count distinct questions per category 
     }
   }
 });
+
+test('microbiology combines all microbiology concepts with antimicrobial pharmacology and deduplicates references', () => {
+  const { rows, covered } = rankConcepts(index.entries, review, 'microbiology');
+  const expected = index.entries.filter(e => review[e.name].subject === 'Microbiology' ||
+    review[e.name].microbiology === 'Antimicrobials');
+  assert.deepEqual(rows.map(r => r.name), expected.map(e => e.name));
+  const refs = new Set(expected.flatMap(e => Object.entries(e.refs).flatMap(([form, ids]) =>
+    ids.map(id => form + '/' + id))));
+  assert.equal(covered, refs.size);
+  assert.equal(rows.find(r => r.name === 'Metronidazole').card.subject, 'Pharmacology');
+  assert.equal(rows.find(r => r.name === 'Malaria').card.microbiology, 'Parasites');
+  assert.equal(rows.find(r => r.name === 'Tuberculosis').card.microbiology, 'Bacteria');
+  assert.equal(rows.find(r => r.name === 'Hepatitis B').card.microbiology, 'Viruses');
+  assert.equal(rows.find(r => r.name === 'Histoplasmosis').card.microbiology, 'Fungi');
+});
+
+test('microbiology filters intersect with each form and recalculate ranks and coverage', () => {
+  for (const group of ['Bacteria', 'Viruses', 'Fungi', 'Parasites', 'Antimicrobials']) {
+    for (const form of Object.keys(index.forms)) {
+      const { rows, covered } = rankConcepts(index.entries, review, 'microbiology', form, group);
+      const matches = index.entries.filter(e => review[e.name].microbiology === group && e.refs[form]);
+      assert.equal(rows.length, matches.length);
+      assert.equal(covered, new Set(matches.flatMap(e => e.refs[form])).size);
+      rows.forEach((row, i) => {
+        assert.equal(row.rank, i + 1);
+        assert.equal(row.card.microbiology, group);
+        assert.deepEqual(Object.keys(row.refs), [form]);
+        assert.equal(row.count, row.refs[form].length);
+        if (i) assert.ok(rows[i - 1].count >= row.count);
+      });
+    }
+  }
+});
