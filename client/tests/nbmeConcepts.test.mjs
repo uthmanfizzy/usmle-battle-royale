@@ -7,6 +7,8 @@ test('Step 1 ranking contains current, unique references across multiple forms',
   const index = JSON.parse(readFileSync(new URL('../src/data/nbme/stepOneConcepts.json', import.meta.url)));
   assert.deepEqual(index, generate(), 'Run node scripts/nbmeConcepts.mjs to update the index');
   assert.equal(Object.keys(index.forms).filter(key => /^\d+$/.test(key)).length, 29);
+  assert.equal(index.forms['free120-new'], 120);
+  assert.ok(index.entries.some(e => e.refs['free120-new']));
   assert.equal(index.forms['free120-old'], 119);
   assert.ok(index.entries.some(e => e.refs['free120-old']));
   assert.equal(index.forms[18], 200);

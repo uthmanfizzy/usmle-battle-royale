@@ -290,19 +290,24 @@ test('NBME 33 preserves marked answers and restored choice counts', () => {
   }
 });
 
-test('Old Free 120 follows the booklet numbering, answer key and shortened last block', () => {
-  const blocks = json('../src/data/nbme/step1Free120Old.json');
-  assert.deepEqual(blocks.map(b => b.questions.length), [40, 40, 39]);
+for (const [edition, counts, key] of [
+  ['Old', [40, 40, 39], 'BACCACCCABACBCEDADAACFABBEEECCCACABBAEEBBAADBEDDCDDECAEBCACAEEBBBDDDEEEDAABCCBADBDBEADDCBDCCACEEADEEABCBEAAAAFABCDAEEEA'],
+  ['New', [40, 40, 40], 'BEDAEABBGDHBEDADACACFDEBABAAAABCDDCACEABDBABDAAECBDABBACCEEDCCDDEBDAFBDEBACCDBFEDDECDACDEAAAFBCBBDDADDBACCCEEDDDBBBABCDF'],
+]) test(edition + ' Free 120 preserves source numbers, answers, explanations and scans', () => {
+  const form = 'free120-' + edition.toLowerCase();
+  const blocks = json('../src/data/nbme/step1Free120' + edition + '.json');
+  assert.deepEqual(blocks.map(b => b.questions.length), counts);
   const questions = blocks.flatMap(b => b.questions);
-  const images = Array.from({ length: 5 }, (_, i) => json('../public/nbme-step1/formfree120-old/' + i + '.json')).flat();
-  assert.equal(images.length, 119);
-  const key = 'BACCACCCABACBCEDADAACFABBEEECCCACABBAEEBBAADBEDDCDDECAEBCACAEEBBBDDDEEEDAABCCBADBDBEADDCBDCCACEEADEEABCBEAAAAFABCDAEEEA';
+  const images = Array.from({ length: 5 }, (_, i) => json('../public/nbme-step1/form' + form + '/' + i + '.json')).flat();
+  assert.equal(images.length, key.length);
+  assert.equal(questions.length, key.length);
   for (const [i, q] of questions.entries()) {
     assert.equal(q.sourceNumber, i + 1);
     assert.equal(q.id, 'b' + (1 + Math.floor(i / 40)) + '-q' + String(i + 1).padStart(2, '0'));
     assert.ok(q.stem && q.options[q.answer]?.t);
+    assert.ok(q.explain[0].trim());
     assert.equal(String.fromCharCode(65 + q.answer), key[i]);
-    assert.equal(q.scan.form, 'free120-old');
+    assert.equal(q.scan.form, form);
     assert.equal(q.scan.n, i + 1);
     assert.equal(Buffer.from(images[i], 'base64').toString('ascii', 8, 12), 'WEBP');
   }

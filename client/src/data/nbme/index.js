@@ -381,8 +381,13 @@ export const STEP1_NBME_FORMS = Object.entries(step1Loaders).map(([id, load]) =>
   };
 }).concat([
   {
-    id: 'nbme-s1-free120-old', name: 'Old Free 120', badge: '120', blockCount: 3, count: 119,
-    blurb: 'The booklet omits one audio question. Blocks 1 and 2 have 40 questions each. Block 3 has 39. Scoring follows the printed key, which has no explanations.',
+    id: 'nbme-s1-free120-old', name: 'Old Free 120 (2021)', badge: '21', blockCount: 3, count: 119,
+    blurb: 'The booklet omits one audio question. Blocks 1 and 2 have 40 questions each. Block 3 has 39. Includes the supplied 2021 explanations.',
     load: () => import('./step1Free120Old.json').then(m => m.default),
+  },
+  {
+    id: 'nbme-s1-free120-new', name: 'New Free 120 (2022)', badge: '22', blockCount: 3, count: 120,
+    blurb: 'Three blocks of 40 scored questions with June 2022 explanations. Question 120 uses the supplied screenshot and written finding in place of audio.',
+    load: () => import('./step1Free120New.json').then(m => m.default),
   },
 ]);

@@ -32,7 +32,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "In addition to penicillin, the treatment paradigm for step viridans endocarditis also includes the aminoglycoside gentamicin, which binds to the 30S subunit and accelerates bacterial clearing/decreases treatment duration."
+        ]
       },
       {
         "id": "b1-q02",
@@ -63,13 +65,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Intermittent hyperbilirubinemia/jaundice in an otherwise healthy individual is typical of Gilbert’s syndrome, which is caused by the decreased activity of UDP glucuronosyltransferase."
+        ]
       },
       {
         "id": "b1-q03",
         "topic": "Block 1 / Question 3",
         "sourceNumber": 3,
-        "stem": "8 3. During an experiment, drug X is added to a muscle bath containing a strip of guinea pig intestinal smooth muscle. Agonists are added to the bath, and the resultant effects on muscle tension are shown in the table. Agonist Muscle Tension Before Drug X (g) Muscle Tension After Drug X (g) Vehicle 6.0 6.1 Acetylcholine 11.3 18.5 Norepinephrine 4.1 4.2 Which of the following types of drugs is most likely to produce effects most similar to those of drug X?",
+        "stem": "During an experiment, drug X is added to a muscle bath containing a strip of guinea pig intestinal smooth muscle. Agonists are added to the bath, and the resultant effects on muscle tension are shown in the table. Agonist Muscle Tension Before Drug X (g) Muscle Tension After Drug X (g) Vehicle 6.0 6.1 Acetylcholine 11.3 18.5 Norepinephrine 4.1 4.2 Which of the following types of drugs is most likely to produce effects most similar to those of drug X?",
         "scan": {
           "form": "free120-old",
           "n": 3,
@@ -94,7 +98,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Acetylcholine increases after drug X, which is the same we’d expect if drug X were a cholinesterase inhibitor."
+        ]
       },
       {
         "id": "b1-q04",
@@ -125,7 +131,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "The purpose of Rhogam is to bind to and remove the RhD antigens so that the mother does not form an immune response against the antigen in the fetus’ blood. It’s given to at-risk Rh- moms at 28 weeks and at delivery."
+        ]
       },
       {
         "id": "b1-q05",
@@ -159,13 +167,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Electrical alternans on boards means a big pericardial effusion (and usually cardiac tamponade physiology). The heart cannot fill properly, preload decreases, hypotension and tachycardia ensue, fluid backup leads to elevated JVP. Underlying etiology in this patient is renal failure (uremia)."
+        ]
       },
       {
         "id": "b1-q06",
         "topic": "Block 1 / Question 6",
         "sourceNumber": 6,
-        "stem": "9 6. A 52-year-old woman begins pharmacotherapy after being diagnosed with type 2 diabetes mellitus. Four weeks later, her hepatic glucose output is decreased, and target tissue glucose uptake and utilization are increased. Which of the following drugs was most likely prescribed for this patient?",
+        "stem": "A 52-year-old woman begins pharmacotherapy after being diagnosed with type 2 diabetes mellitus. Four weeks later, her hepatic glucose output is decreased, and target tissue glucose uptake and utilization are increased. Which of the following drugs was most likely prescribed for this patient?",
         "scan": {
           "form": "free120-old",
           "n": 6,
@@ -190,7 +200,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Metformin is awesome. It decreases hepatic glucose production, decreases intestinal absorption of glucose, and improves insulin sensitivity by increasing peripheral glucose uptake and utilization."
+        ]
       },
       {
         "id": "b1-q07",
@@ -221,7 +233,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "His leukocyte count is normal, so he’s not at risk for opportunistic infection, but his platelets are low, placing him at risk of bleeding. Petechiae are common in thrombocytopenia. DVT (A) is the opposite problem, a thrombophilia. Joint hemorrhage (hemarthrosis), nail bed hemorrhage, and frank visceral hematomas are more commonly seen in hemophiliacs."
+        ]
       },
       {
         "id": "b1-q08",
@@ -252,13 +266,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Serum sickness! A type III (immune complex) hypersensitivity."
+        ]
       },
       {
         "id": "b1-q09",
         "topic": "Block 1 / Question 9",
         "sourceNumber": 9,
-        "stem": "10 9. After being severely beaten and sustaining a gunshot wound to the abdomen, a 42-year-old woman undergoes resection of a perforated small bowel. During the operation, plastic reconstruction of facial fractures, and open reduction and internal fixation of the left femur are also done. Thirty-six hours postoperatively, she is awake but not completely alert. She is receiving intravenous morphine via a patient-controlled pump. She says that she needs the morphine to treat her pain, but she is worried that she is becoming addicted. She has no history of substance use disorder. She drinks one to two glasses of wine weekly. Which of the following initial actions by the physician is most appropriate?",
+        "stem": "After being severely beaten and sustaining a gunshot wound to the abdomen, a 42-year-old woman undergoes resection of a perforated small bowel. During the operation, plastic reconstruction of facial fractures, and open reduction and internal fixation of the left femur are also done. Thirty-six hours postoperatively, she is awake but not completely alert. She is receiving intravenous morphine via a patient-controlled pump. She says that she needs the morphine to treat her pain, but she is worried that she is becoming addicted. She has no history of substance use disorder. She drinks one to two glasses of wine weekly. Which of the following initial actions by the physician is most appropriate?",
         "scan": {
           "form": "free120-old",
           "n": 9,
@@ -283,7 +299,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Narcotic use for acutely painful conditions is both reasonable and important. (Very) short-term use (immediately post-surgical) does not lead to long-term dependence (or so people have thought…). And yes, even someone who uses and/or is dependent on illicit drugs should also receive narcotics to control pain."
+        ]
       },
       {
         "id": "b1-q10",
@@ -314,7 +332,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Contract dermatitis is a type IV (T-cell mediated) hypersensitivity. T-cell CD28 activation through binding CD80 (part of the B7 group) on the APC is the dominant interaction in T-cell hypersensitivities/allergies."
+        ]
       },
       {
         "id": "b1-q11",
@@ -348,13 +368,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Malonyl-CoA inhibits the rate-limiting step in the beta- oxidation of fatty acid. Logically, resting muscle requires less energy (and thus less need for fatty acid breakdown) than active muscle."
+        ]
       },
       {
         "id": "b1-q12",
         "topic": "Block 1 / Question 12",
         "sourceNumber": 12,
-        "stem": "11 12. Over 1 year, a study is conducted to assess the antileukemic activity of a new tyrosine kinase inhibitor in patients with chronic myeloid leukemia in blast crisis. All patients enrolled in the study are informed that they would be treated with the tyrosine kinase inhibitor. They are assigned to successive dose cohorts of 300 to 1000 mg/day of the drug. Six to eight patients are assigned to each dose. Treatment efficacy is determined based on the results of complete blood counts and bone marrow assessments conducted regularly throughout the study. This study is best described as which of the following?",
+        "stem": "Over 1 year, a study is conducted to assess the antileukemic activity of a new tyrosine kinase inhibitor in patients with chronic myeloid leukemia in blast crisis. All patients enrolled in the study are informed that they would be treated with the tyrosine kinase inhibitor. They are assigned to successive dose cohorts of 300 to 1000 mg/day of the drug. Six to eight patients are assigned to each dose. Treatment efficacy is determined based on the results of complete blood counts and bone marrow assessments conducted regularly throughout the study. This study is best described as which of the following?",
         "scan": {
           "form": "free120-old",
           "n": 12,
@@ -379,7 +401,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "This is obviously a clinical trial. If you know you are getting a drug, then you are not blinded: it’s an open-label trial. There is no randomization as there is only a single treatment group."
+        ]
       },
       {
         "id": "b1-q13",
@@ -410,7 +434,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Don’t let them blind you with this patient’s misery. The issue of the day is that he has a DVT. That’s why he came to the ER in the first sentence and what the ultrasound shows at the end. Patients with cancer are hypercoagulable."
+        ]
       },
       {
         "id": "b1-q14",
@@ -441,7 +467,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Leydig cells make testosterone. Leydig cell tumors aren’t always physiologically active, but those that are can cause masculinization. Granulosa cell tumors, on the other hand, sometimes produce estrogen (which can lead to precocious puberty in young girls but otherwise may be occult). Teratomas are oddballs that typically have fat, hair, teeth, etc. Thecomas will not be on your test. Ovarian carcinoid is highly unlikely to show up on your test, but if it did, it would likely present with a classic carcinoid syndrome."
+        ]
       },
       {
         "id": "b1-q15",
@@ -472,13 +500,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Endothelial tight junctions’ permeability is increased in response to injury and inflammation, allowing migration of white blood cells and friends to the site of injury."
+        ]
       },
       {
         "id": "b1-q16",
         "topic": "Block 1 / Question 16",
         "sourceNumber": 16,
-        "stem": "12 16. A 12-year-old boy is brought to the physician because of a 2-month history of headaches and a 6-day history of nausea and vomiting. Funduscopic examination shows bilateral papilledema. He walks with a broad-based gait. An MRI of the brain shows a tumor in the pineal region compressing the brain stem and leading to hydrocephalus. This patient most likely has impairment of which of the following oculomotor functions?",
+        "stem": "A 12-year-old boy is brought to the physician because of a 2-month history of headaches and a 6-day history of nausea and vomiting. Funduscopic examination shows bilateral papilledema. He walks with a broad-based gait. An MRI of the brain shows a tumor in the pineal region compressing the brain stem and leading to hydrocephalus. This patient most likely has impairment of which of the following oculomotor functions?",
         "scan": {
           "form": "free120-old",
           "n": 16,
@@ -503,7 +533,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Pineal region tumors cause obstructive hydrocephalus due to their proximity to the third ventricle. But in this case, we’re being tested on pineal region tumors’ propensity to cause Parinaud’s syndrome due to compression of the midbrain tectum."
+        ]
       },
       {
         "id": "b1-q17",
@@ -534,13 +566,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The CT scan showed “wedge-shaped areas of hypodensity,” which are renal infarcts (wedge-shaped = vascular territory). Renal infarcts are commonly caused by emboli from atrial fibrillation, just like a fib can result in emboli in other areas like the brain or limbs."
+        ]
       },
       {
         "id": "b1-q18",
         "topic": "Block 1 / Question 18",
         "sourceNumber": 18,
-        "stem": "13 18. A 24-year-old man comes to the office because of a 2-day history of a red, itchy rash on his buttocks and legs. Four days ago, he returned from a cruise to the Caribbean, during which he swam in the ship’s pool and used the hot tub. He appears well. His vital signs are within normal limits. Physical examination shows the findings in the photograph. The infectious agent causing these findings most likely began to proliferate in which of the following locations?",
+        "stem": "A 24-year-old man comes to the office because of a 2-day history of a red, itchy rash on his buttocks and legs. Four days ago, he returned from a cruise to the Caribbean, during which he swam in the ship’s pool and used the hot tub. He appears well. His vital signs are within normal limits. Physical examination shows the findings in the photograph. The infectious agent causing these findings most likely began to proliferate in which of the following locations?",
         "scan": {
           "form": "free120-old",
           "n": 18,
@@ -565,7 +599,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Hot tub folliculitis, it’s a thing. Classically pseudomonas."
+        ]
       },
       {
         "id": "b1-q19",
@@ -593,7 +629,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "As always, it’s almost better to ignore the pictures when possible. This gentleman has a peptic ulcer, which we know is caused predominately by H. pylori infection. H. pylori produces proteases, particularly urease, which allow it to increase the pH of its local environment by cleaving urea into ammonia, which is toxic to gastric mucosa. The picture demonstrates H pylori, which are evident with silver staining."
+        ]
       },
       {
         "id": "b1-q20",
@@ -624,13 +662,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Basic nerve anatomy and function."
+        ]
       },
       {
         "id": "b1-q21",
         "topic": "Block 1 / Question 21",
         "sourceNumber": 21,
-        "stem": "14 21. A 26-year-old woman is brought to the emergency department because of an 8-hour history of severe back and abdominal pain and mild but persistent vaginal bleeding. Ultrasonography of the abdomen shows a 2-cm ectopic pregnancy in the ampulla. The ampulla has ruptured into the surrounding tissue. Fluid from this rupture will most likely be found in which of the following locations?",
+        "stem": "A 26-year-old woman is brought to the emergency department because of an 8-hour history of severe back and abdominal pain and mild but persistent vaginal bleeding. Ultrasonography of the abdomen shows a 2-cm ectopic pregnancy in the ampulla. The ampulla has ruptured into the surrounding tissue. Fluid from this rupture will most likely be found in which of the following locations?",
         "scan": {
           "form": "free120-old",
           "n": 21,
@@ -655,7 +695,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "The Pouch of Douglas is the space between the uterus and the rectum (i.e. the place where pelvic free fluid goes)."
+        ]
       },
       {
         "id": "b1-q22",
@@ -689,7 +731,9 @@
           }
         ],
         "answer": 5,
-        "explain": []
+        "explain": [
+          "DMARDs used for ankylosing spondylitis are typically the same anti-inflammatory anti-TNF drugs used for other inflammatory conditions like IBD, RA, psoriasis, etc (e.g. adalimumab, etanercept, infliximab, etc.)."
+        ]
       },
       {
         "id": "b1-q23",
@@ -720,7 +764,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "A new blistering disease in an older person is typically going to be a pemphigus question. Then you just have to remember the difference between bullous pemphigoid vs pemphigus vulgaris. Bullous pemphigoid is characterized by the loss of hemidesmosomes that bind keratinocytes to the basement membrane, resulting in bulla (big blisters) in areas of friction, choice A. Patients with pemphigus vulgaris lose their desmosomes (which bind keratinocytes to each other), so that their skin is super friable, which results in ulceration. Mouth ulcers are more common in PV."
+        ]
       },
       {
         "id": "b1-q24",
@@ -751,13 +797,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Acetaminophen is the leading cause of acute liver failure in the US and causes liver necrosis. Fewer functioning liver cells means fewer cells able to conjugate bilirubin, which means more unconjugated bili floating around to cause jaundice. Note that glutathione is conjugated to remove acetaminophen’s toxic metabolite NAPQI, and its depletion is what allows said metabolite to damage the liver.*"
+        ]
       },
       {
         "id": "b1-q25",
         "topic": "Block 1 / Question 25",
         "sourceNumber": 25,
-        "stem": "15 25. A 72-year-old woman comes to the physician because of a 3-day history of fever, shortness of breath, difficulty swallowing, chest pain, and cough. She is frail. Physical examination shows tachypnea and equal pulses bilaterally. Percussion of the chest shows dullness over the right lower lung field. Laboratory studies show arterial hypoxemia and decreased PCO2. A chest x-ray shows an area of opacification in the lower region of the right lung. Which of the following is the most likely cause of this patient's condition?",
+        "stem": "A 72-year-old woman comes to the physician because of a 3-day history of fever, shortness of breath, difficulty swallowing, chest pain, and cough. She is frail. Physical examination shows tachypnea and equal pulses bilaterally. Percussion of the chest shows dullness over the right lower lung field. Laboratory studies show arterial hypoxemia and decreased PCO2. A chest x-ray shows an area of opacification in the lower region of the right lung. Which of the following is the most likely cause of this patient's condition?",
         "scan": {
           "form": "free120-old",
           "n": 25,
@@ -782,7 +830,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "They have described what you assume is a classic case of pneumonia. But, PNA isn’t an answer choice. What the next best thing? The cause! Old frail people (and alcoholics) love to get aspiration pneumonia. RLL is the most common site, which they have provided (thank you, big vertical bronchus). They even gave you the hint that the patient has “difficulty swallowing,” which is code for “aspirates when swallowing.”"
+        ]
       },
       {
         "id": "b1-q26",
@@ -813,7 +863,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Acknowledge, please."
+        ]
       },
       {
         "id": "b1-q27",
@@ -844,13 +896,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "No relation between the atrium (P) waves and the QRS complex means third-degree AV block (aka “complete” heart block). Symptomatic (even fatal) bradycardia can result. “Cannon” a(trial) waves are prominent jugular venous pulsations that occur when the atria and ventricle contract simultaneously (which, of course, doesn’t normally happen)."
+        ]
       },
       {
         "id": "b1-q28",
         "topic": "Block 1 / Question 28",
         "sourceNumber": 28,
-        "stem": "16 28. A 42-year-old woman comes to the physician for a routine examination. She says that she has felt well except for occasional episodes of constipation, abdominal discomfort, and mild fatigue. She was treated for a renal calculus 10 years ago and was told she had a \"lazy gallbladder.\" Her pulse is 82/min, and blood pressure is 150/80 mm Hg. Physical examination shows no other abnormalities. Laboratory studies show: Erythrocyte count 3 million/mm3 Serum K+ 4.5 mEq/L Cl– 107 mEq/L Ca2+ 12 mg/dL Phosphorus 2.2 mg/dL Alkaline phosphatase 95 U/L The most likely cause of this patient's condition is a small, well-defined nodule in which of the following locations?",
+        "stem": "A 42-year-old woman comes to the physician for a routine examination. She says that she has felt well except for occasional episodes of constipation, abdominal discomfort, and mild fatigue. She was treated for a renal calculus 10 years ago and was told she had a \"lazy gallbladder.\" Her pulse is 82/min, and blood pressure is 150/80 mm Hg. Physical examination shows no other abnormalities. Laboratory studies show: Erythrocyte count 3 million/mm3 Serum K+ 4.5 mEq/L Cl– 107 mEq/L Ca2+ 12 mg/dL Phosphorus 2.2 mg/dL Alkaline phosphatase 95 U/L The most likely cause of this patient's condition is a small, well-defined nodule in which of the following locations?",
         "scan": {
           "form": "free120-old",
           "n": 28,
@@ -878,7 +932,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Functional parathyroid adenomas can cause elevated parathyroid hormone (PTH), which results in hypercalcemia and hypophosphatemia. Hypercalcemia is characterized by the rhyming symptoms: stones (renal, biliary), bones (including bone pain to osteitis fibrosa cystica), groans (abdominal pain, n/v), thrones (polyuria, constipation), and psychiatric overtones (from depression to coma)."
+        ]
       },
       {
         "id": "b1-q29",
@@ -909,13 +965,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Stroke characterized by left hemiparesis and right CN12 palsy. Crossed findings mean a brainstem lesion. Right (ipsilateral) tongue, left-sided (contralateral) weakness means the exiting right hypoglossal nerve has been affected (within the right medulla). C is the pyramid where the corticospinal tract runs to control muscles (prior to the decussation). This is known as the medial medullary syndrome or Dejerine syndrome."
+        ]
       },
       {
         "id": "b1-q30",
         "topic": "Block 1 / Question 30",
         "sourceNumber": 30,
-        "stem": "17 30. A 68-year-old woman with end-stage renal disease comes to the office for a follow-up examination. She has required hemodialysis for the past year. Initially, she did well, but within the past 3 months, she has been admitted to the hospital for fluid overload because of poor adherence to fluid and salt restrictions. She says, \"I'm so sick of being on dialysis. Following the restrictions is really hard.\" Which of the following is the most appropriate initial response by the physician?",
+        "stem": "A 68-year-old woman with end-stage renal disease comes to the office for a follow-up examination. She has required hemodialysis for the past year. Initially, she did well, but within the past 3 months, she has been admitted to the hospital for fluid overload because of poor adherence to fluid and salt restrictions. She says, \"I'm so sick of being on dialysis. Following the restrictions is really hard.\" Which of the following is the most appropriate initial response by the physician?",
         "scan": {
           "form": "free120-old",
           "n": 30,
@@ -940,7 +998,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Acknowledge and explore, please."
+        ]
       },
       {
         "id": "b1-q31",
@@ -971,13 +1031,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Southern blots are commonly used in immunological studies, as the southern blot allows for the study of DNA alterations. What is normally one gene configuration related to immune globulins in most tissues demonstrates multiple different bands in the bone marrow, indicative of gene rearrangement. This is basically how we create new antibodies. Reactive processes are polyclonal (multiple bands); leukemia, in contrast, is monoclonal (single band)."
+        ]
       },
       {
         "id": "b1-q32",
         "topic": "Block 1 / Question 32",
         "sourceNumber": 32,
-        "stem": "18 32. A 17-year-old girl has never had a menstrual period. Physical examination shows a normal female body habitus, normal breast development, and normal appearing external genitalia. She has no axillary or pubic hair. The patient refuses to have a pelvic or rectal examination. Which of the following is the most likely explanation for the clinical presentation?",
+        "stem": "A 17-year-old girl has never had a menstrual period. Physical examination shows a normal female body habitus, normal breast development, and normal appearing external genitalia. She has no axillary or pubic hair. The patient refuses to have a pelvic or rectal examination. Which of the following is the most likely explanation for the clinical presentation?",
         "scan": {
           "form": "free120-old",
           "n": 32,
@@ -1002,7 +1064,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Androgen insensitivity is caused by a defective androgen receptor. DHT is responsible for creating male genitalia during fetal sexual development. The default human gender is female. So a genetically male patient with complete androgen insensitivity is externally phenotypically female. Lack of response to adrenal androgens prevents hair formation during puberty (adrenarche)."
+        ]
       },
       {
         "id": "b1-q33",
@@ -1033,7 +1097,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "While E coli is normal gut flora, your body would prefer it stay intraluminal."
+        ]
       },
       {
         "id": "b1-q34",
@@ -1064,13 +1130,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Patient-centered care means empowering patients to make their own medical decisions. It’s important to check-in and get a feel for their level of understanding and thoughts about potential treatment options."
+        ]
       },
       {
         "id": "b1-q35",
         "topic": "Block 1 / Question 35",
         "sourceNumber": 35,
-        "stem": "19 35. A randomized controlled trial is conducted to assess the risk for development of gastrointestinal adverse effects using azithromycin compared with erythromycin in the treatment of pertussis in children. Of the 100 children with pertussis enrolled, 50 receive azithromycin, and 50 receive erythromycin. Results show vomiting among 5 patients in the azithromycin group, compared with 15 patients in the erythromycin group. Which of the following best represents the absolute risk reduction for vomiting among patients in the azithromycin group?",
+        "stem": "A randomized controlled trial is conducted to assess the risk for development of gastrointestinal adverse effects using azithromycin compared with erythromycin in the treatment of pertussis in children. Of the 100 children with pertussis enrolled, 50 receive azithromycin, and 50 receive erythromycin. Results show vomiting among 5 patients in the azithromycin group, compared with 15 patients in the erythromycin group. Which of the following best represents the absolute risk reduction for vomiting among patients in the azithromycin group?",
         "scan": {
           "form": "free120-old",
           "n": 35,
@@ -1095,7 +1163,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Absolute risk reduction is the decrease in the number affected per number exposed = (15-5)/50 = 10/50 = 0.2."
+        ]
       },
       {
         "id": "b1-q36",
@@ -1126,7 +1196,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Hep C infection results in chronic viral injury. The viral (“foreign”) peptides bind to class I MHC (the endogenous/intracellular type) and then get attacked by CD8+ killer T-cells. Class II MHC are those found on professional APCs, not regular tissues. CD4+ are helper T-cells and do not cause in direct cell injury."
+        ]
       },
       {
         "id": "b1-q37",
@@ -1157,13 +1229,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The baroreceptors are stretch receptors that fire more frequently with increasing wall stress/distention. In chronic hypertension, the body gets used to the increased pressure and as a result moves the normal “set point” to the right, meaning that the baroreceptors will fire less for a given degree of stretch. Note that even if you didn’t understand this nuance that the other choices are clearly the opposite of true."
+        ]
       },
       {
         "id": "b1-q38",
         "topic": "Block 1 / Question 38",
         "sourceNumber": 38,
-        "stem": "20 38. A 62-year-old man comes to the physician for a follow-up examination after he was diagnosed with chronic inflammatory interstitial pneumonitis. Following pulmonary function testing, a biopsy specimen of the affected area of the lungs is obtained. Compared with a healthy man, analysis of this patient's biopsy specimen is most likely to show which of the following patterns of changes in the cell populations of alveoli? Type I Pneumocytes Type II Pneumocytes Fibroblasts",
+        "stem": "A 62-year-old man comes to the physician for a follow-up examination after he was diagnosed with chronic inflammatory interstitial pneumonitis. Following pulmonary function testing, a biopsy specimen of the affected area of the lungs is obtained. Compared with a healthy man, analysis of this patient's biopsy specimen is most likely to show which of the following patterns of changes in the cell populations of alveoli? Type I Pneumocytes Type II Pneumocytes Fibroblasts",
         "scan": {
           "form": "free120-old",
           "n": 38,
@@ -1197,7 +1271,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "The patient’s chronic inflammatory pneumonitis is killing off his lung parenchyma (composed primarily of type I pneumocytes). Type II pneumocytes, in addition to making surfactant, can replicate in order to replace type I pneumocytes, so they will be increased. Chronic interstitial inflammation results in fibrosis, hence an increase in fibroblasts."
+        ]
       },
       {
         "id": "b1-q39",
@@ -1228,13 +1304,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Gram-positive rods in a diabetic foot wound (or a World War I soldier fighting in a trench) signify Clostridium perfringens (the causative organism of gas gangrene). Crepitus means gas in the tissues, which is produced as a byproduct of its highly virulent alpha toxin."
+        ]
       },
       {
         "id": "b1-q40",
         "topic": "Block 1 / Question 40",
         "sourceNumber": 40,
-        "stem": "21 40. A 4-month-old boy with severe combined immunodeficiency receives a bone marrow transplant. Six days later, he develops a widespread, erythematous, maculopapular rash over the trunk. Examination of a skin biopsy specimen shows diffuse vacuolar degeneration of basal epidermal cells with a mononuclear inflammatory cell infiltrate. Which of the following is the most likely cause of this patient’s rash?",
+        "stem": "A 4-month-old boy with severe combined immunodeficiency receives a bone marrow transplant. Six days later, he develops a widespread, erythematous, maculopapular rash over the trunk. Examination of a skin biopsy specimen shows diffuse vacuolar degeneration of basal epidermal cells with a mononuclear inflammatory cell infiltrate. Which of the following is the most likely cause of this patient’s rash?",
         "scan": {
           "form": "free120-old",
           "n": 40,
@@ -1259,7 +1337,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Skin involvement is an early and common manifestation of GVHD."
+        ]
       }
     ]
   },
@@ -1296,7 +1376,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "The left-sided system is much higher pressure than the right side, hence the aortic valve closing is usually louder than the pulmonic valve. A P2 louder than A2 means that the pulmonary arterial pressure is significantly elevated."
+        ]
       },
       {
         "id": "b2-q42",
@@ -1327,7 +1409,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "You’re not supposed to drink on Flagyl (metronidazole) because it causes a disulfiram-like reaction by interfering with aldehyde dehydrogenase, which results in a build-up of acetaldehyde."
+        ]
       },
       {
         "id": "b2-q43",
@@ -1358,13 +1442,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The infraspinatus and teres minor are responsible for external rotation. Both the infraspinatus and supraspinatus muscles are innervated by a suprascapular nerve."
+        ]
       },
       {
         "id": "b2-q44",
         "topic": "Block 2 / Question 44",
         "sourceNumber": 44,
-        "stem": "22 44. A 44-year-old man comes to the physician because of a 6-week history of progressive numbness of his feet. Two months ago, he completed a course of chemotherapy, including vincristine, for small cell lung carcinoma. Physical examination shows muscle weakness of the distal portion of the feet and absent ankle jerk reflexes. Sensation is decreased over the distal portions of the lower extremities. This patient's findings are most likely caused by which of the following mechanisms?",
+        "stem": "A 44-year-old man comes to the physician because of a 6-week history of progressive numbness of his feet. Two months ago, he completed a course of chemotherapy, including vincristine, for small cell lung carcinoma. Physical examination shows muscle weakness of the distal portion of the feet and absent ankle jerk reflexes. Sensation is decreased over the distal portions of the lower extremities. This patient's findings are most likely caused by which of the following mechanisms?",
         "scan": {
           "form": "free120-old",
           "n": 44,
@@ -1389,7 +1475,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Vincristine’s general MOA is to inhibit microtubule formation in the mitotic spindle. With regards to neuropathy, vincristine induces axonal neuropathy by disrupting the microtubular axonal transport system. Just remember the magic word: microtubules."
+        ]
       },
       {
         "id": "b2-q45",
@@ -1420,7 +1508,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "A genetic variation in a particular nucleotide is by definition a polymorphism. Note that the question specifically states that it does not change the protein."
+        ]
       },
       {
         "id": "b2-q46",
@@ -1451,13 +1541,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Excuses and critique don’t make people feel better. You’ll never get good Press Gainey scores by calling out their bullshit like that."
+        ]
       },
       {
         "id": "b2-q47",
         "topic": "Block 2 / Question 47",
         "sourceNumber": 47,
-        "stem": "23 47. A 26-year-old man is brought to the emergency department by ambulance 30 minutes after being shot in the leg. He is unconscious and appears markedly pale. His pulse is 120/min, respirations are 16/min, and blood pressure is 80/60 mm Hg. Compared with a healthy adult, which of the following findings is most likely in this patient? Arterial Baroreceptor Systemic Vascular Pulmonary Vascular Systemic Capillary Firing Rate Resistance Resistance Fluid Transfer",
+        "stem": "A 26-year-old man is brought to the emergency department by ambulance 30 minutes after being shot in the leg. He is unconscious and appears markedly pale. His pulse is 120/min, respirations are 16/min, and blood pressure is 80/60 mm Hg. Compared with a healthy adult, which of the following findings is most likely in this patient? Arterial Baroreceptor Systemic Vascular Pulmonary Vascular Systemic Capillary Firing Rate Resistance Resistance Fluid Transfer",
         "scan": {
           "form": "free120-old",
           "n": 47,
@@ -1485,7 +1577,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "The baroreceptors are stretch receptors (the more fluid in the vessel, the more they fire). So a patient with hemorrhagic shock will see a decrease in the baroreceptor firing rate. Activation of RAAS will result in increased vascular resistance (vasoconstriction) in order to maintain blood pressure. And capillaries, such as those in the kidney, will be primed for resorption and not filtration (no one wants to pee out good dilute urine when they’re dehydrated). Likewise, systemic capillaries will prefer to hold onto plasma and not let it leak into the interstitium (third-spacing)."
+        ]
       },
       {
         "id": "b2-q48",
@@ -1516,13 +1610,15 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "The arrowed fluid is contained in a space behind the stomach but in front of the retroperitoneal structures (e.g. the pancreas), i.e. the lesser sac."
+        ]
       },
       {
         "id": "b2-q49",
         "topic": "Block 2 / Question 49",
         "sourceNumber": 49,
-        "stem": "24 49. A new test has been developed to detect the presence of a tumor-specific protein in serum. The initial evaluation of this test shows: Tumor Present Absent Test Result Positive 40 20 60 Negative 10 30 40 50 50 100 Which of the following is the likelihood that a patient with a positive test from this sample has a tumor?",
+        "stem": "A new test has been developed to detect the presence of a tumor-specific protein in serum. The initial evaluation of this test shows: Tumor Present Absent Test Result Positive 40 20 60 Negative 10 30 40 50 50 100 Which of the following is the likelihood that a patient with a positive test from this sample has a tumor?",
         "scan": {
           "form": "free120-old",
           "n": 49,
@@ -1547,7 +1643,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "They are asking for the positive predictive value. PPV = True positive/all positive or PPV = TP/(TP+FP)."
+        ]
       },
       {
         "id": "b2-q50",
@@ -1575,7 +1673,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "You need to use a professional interpreter. It’s a rule."
+        ]
       },
       {
         "id": "b2-q51",
@@ -1606,7 +1706,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "If the fluid keeps coming into the glomerulus (via the afferent arteriole), but you clamp the exiting vessel (the efferent arteriole), then it’s going to build up in the glomerulus, leading to increased hydrostatic pressure (as well as increased filtration fraction)."
+        ]
       },
       {
         "id": "b2-q52",
@@ -1637,13 +1739,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Fragile X is a CGG trinucleotide repeat expansion disorder (which like Huntington’s is a test favorite). The maternal uncle is the hint to the X-linked inheritance. Autism-like behaviors and relatively large head are common; large testicles only appear after puberty."
+        ]
       },
       {
         "id": "b2-q53",
         "topic": "Block 2 / Question 53",
         "sourceNumber": 53,
-        "stem": "25 53. A 55-year-old woman is diagnosed with parathyroid adenoma after ultrasonography of the neck showed a soft-tissue, hypoechoic mass at the back of the left lobe of the thyroid bed. Surgical removal of the mass is planned, and the patient is admitted to the hospital. During this procedure, ligation of which of the following vessels is most appropriate to ensure hemostasis in this patient?",
+        "stem": "A 55-year-old woman is diagnosed with parathyroid adenoma after ultrasonography of the neck showed a soft-tissue, hypoechoic mass at the back of the left lobe of the thyroid bed. Surgical removal of the mass is planned, and the patient is admitted to the hospital. During this procedure, ligation of which of the following vessels is most appropriate to ensure hemostasis in this patient?",
         "scan": {
           "form": "free120-old",
           "n": 53,
@@ -1668,7 +1772,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "This question is asking for the vascular supply of the parathyroid glands. That would be the inferior thyroid arteries, which arise from the thyrocervical trunk.*"
+        ]
       },
       {
         "id": "b2-q54",
@@ -1699,7 +1805,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Thiazide diuretics work on the NaCl symporter. Like all diuretics except for “potassium-sparing” ones, they can cause hypokalemia."
+        ]
       },
       {
         "id": "b2-q55",
@@ -1730,13 +1838,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Splitting is an immature defense mechanism often employed by patients with borderline personality disorder. When splitting, a person fails to see others as capable of having both positive and negative qualities; at any given time, it’s all or nothing."
+        ]
       },
       {
         "id": "b2-q56",
         "topic": "Block 2 / Question 56",
         "sourceNumber": 56,
-        "stem": "26 56. A study is designed to evaluate the feasibility of acupuncture in children with chronic headaches. Sixty children with chronic headaches are recruited for the study. In addition to their usual therapy, all children are treated with acupuncture three times a week for 2 months. Which of the following best describes this study design?",
+        "stem": "A study is designed to evaluate the feasibility of acupuncture in children with chronic headaches. Sixty children with chronic headaches are recruited for the study. In addition to their usual therapy, all children are treated with acupuncture three times a week for 2 months. Which of the following best describes this study design?",
         "scan": {
           "form": "free120-old",
           "n": 56,
@@ -1764,7 +1874,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "This is a (prospective) case series. There is no control group (and certainly no blinding)."
+        ]
       },
       {
         "id": "b2-q57",
@@ -1795,13 +1907,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Like chronic granulomatous and its deficient superoxide formation, myeloperoxidase deficiency (inability to form hypochlorite) also results in the inefficient killing of phagocytized organisms. The main clinical distinction is that myeloperoxidase deficiency is generally much less severe and less commonly involves recurrent serious bacterial infections. Instead, when symptomatic it typically involves runaway candida infections."
+        ]
       },
       {
         "id": "b2-q58",
         "topic": "Block 2 / Question 58",
         "sourceNumber": 58,
-        "stem": "27 58. A 2-year-old boy is brought to the office by his mother because of a 1-day history of severe pain, swelling, and redness of his left thumb. The mother does not recall any trauma to the area. She says he has been eating poorly during this period, but otherwise he has been behaving normally. He has no history of major medical illness and receives no medications. He appears tearful. He is at the 90th percentile for length and 80th percentile for weight. His temperature is 37.7°C (99.8°F), pulse is 100/min, respirations are 20/min, and blood pressure is 100/50 mm Hg. Physical examination shows an oral vesicle, cervical lymphadenopathy, and the findings in the photograph. Which of the following types of infectious agents is the most likely cause of the findings in this patient’s finger?",
+        "stem": "A 2-year-old boy is brought to the office by his mother because of a 1-day history of severe pain, swelling, and redness of his left thumb. The mother does not recall any trauma to the area. She says he has been eating poorly during this period, but otherwise he has been behaving normally. He has no history of major medical illness and receives no medications. He appears tearful. He is at the 90th percentile for length and 80th percentile for weight. His temperature is 37.7°C (99.8°F), pulse is 100/min, respirations are 20/min, and blood pressure is 100/50 mm Hg. Physical examination shows an oral vesicle, cervical lymphadenopathy, and the findings in the photograph. Which of the following types of infectious agents is the most likely cause of the findings in this patient’s finger?",
         "scan": {
           "form": "free120-old",
           "n": 58,
@@ -1826,7 +1940,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Oral vesicle (hint hint). Blistering vesicular lesion on the hand. No fever, not toxic-appearing. This is Herpes (you may remember dentists getting herpetic whitlow in your studies, which is what this is). Most folks get HSV1 as children, though obviously, not all are symptomatic. HSV is a large double-stranded, linear DNA virus."
+        ]
       },
       {
         "id": "b2-q59",
@@ -1857,7 +1973,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Brutal knock on Kentucky as a place where children play in and eat mud. Ascariasis is typically from eating delicious mud or contaminated farm stuffs, etc, whereas hookworm is from direct skin penetration. Both parasites can cause abdominal pain and diarrhea, among other symptoms, but ascariasis can also result in pooping worms."
+        ]
       },
       {
         "id": "b2-q60",
@@ -1888,13 +2006,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Gonorrhea can change its pilus, which is responsible for adhesion to host cells and the main antigen to which the host mounts an immune response. Neisseria gonorrhoeae is able to switch out different pilin genes, and for this reason, prior infection does not confer long-lasting immunity."
+        ]
       },
       {
         "id": "b2-q61",
         "topic": "Block 2 / Question 61",
         "sourceNumber": 61,
-        "stem": "28 61. A 23-year-old woman comes to the physician for genetic counseling prior to conception. Her brother and maternal uncle had Duchenne muscular dystrophy (DMD) and died at the ages of 28 and 17 years, respectively. Genetic analysis was not performed on either relative prior to death. Serum studies show a muscle creatine kinase concentration of 120 U/L (N=22–198). The patient's 50-year-old mother has a serum muscle creatine kinase concentration of 300 U/L. Which of the following is the most appropriate assessment of this patient's carrier status for this disease?",
+        "stem": "A 23-year-old woman comes to the physician for genetic counseling prior to conception. Her brother and maternal uncle had Duchenne muscular dystrophy (DMD) and died at the ages of 28 and 17 years, respectively. Genetic analysis was not performed on either relative prior to death. Serum studies show a muscle creatine kinase concentration of 120 U/L (N=22–198). The patient's 50-year-old mother has a serum muscle creatine kinase concentration of 300 U/L. Which of the following is the most appropriate assessment of this patient's carrier status for this disease?",
         "scan": {
           "form": "free120-old",
           "n": 61,
@@ -1919,7 +2039,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "DMD is X-linked. We know her mom is a carrier based on family history, supported by lab testing. But her mom has 2 X chromosomes, only one of which is mutated. There is no way to know which her daughter eventually receives and expresses by her phenotype (i.e if she is a carrier or not). Just because her CK is normal doesn’t mean she isn’t a carrier–the phenotype of the X-linked carrier depends on X-inactivation."
+        ]
       },
       {
         "id": "b2-q62",
@@ -1950,13 +2072,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "von Willebrand disease is by far the most common inherited bleeding diathesis. Frequently, the only laboratory abnormality is increased bleeding time (literally you prick the patient and see how long it takes them to stop bleeding). On Step, bleeding women have VWD. Bleeding boys have hemophilia."
+        ]
       },
       {
         "id": "b2-q63",
         "topic": "Block 2 / Question 63",
         "sourceNumber": 63,
-        "stem": "29 63. A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?",
+        "stem": "A 32-year-old man is brought to the emergency department 30 minutes after being struck by a car while driving his motorcycle. He reports severe pelvic pain. On examination, there is bruising of the perineum and pain is elicited with motion of his pelvis. Blood is noted at the urethral meatus. There is no other penile trauma. A plain x-ray shows a fracture of the superior pubic ramus and retrograde urethrography is done to evaluate for a urethral disruption. Which of the following portions of the urethra would be at greatest risk for injury in this patient?",
         "scan": {
           "form": "free120-old",
           "n": 63,
@@ -1978,7 +2102,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Blood at the meatus is the red flag (see what I did there?) for urethral injury, which should be evaluated for with a retrograde urethrogram. The membranous urethra is the most commonly injured by fracture. In contrast, the spongy urethra is most likely to be injured during traumatic catheter insertion or in a straddle injury."
+        ]
       },
       {
         "id": "b2-q64",
@@ -2009,7 +2135,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "The arrow is pointing to a neutrophil (multilobed nucleus): main fighter of the immune system in acute inflammation and bacterial infection (such as aspiration pneumonia). C5a is a chemotactic factor for PMNs."
+        ]
       },
       {
         "id": "b2-q65",
@@ -2040,13 +2168,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "The proliferative phase of the menstrual cycle is controlled by cyclin-dependent kinases."
+        ]
       },
       {
         "id": "b2-q66",
         "topic": "Block 2 / Question 66",
         "sourceNumber": 66,
-        "stem": "30 66. A 29-year-old woman is prescribed carbamazepine for trigeminal neuralgia. She has a strong family history of osteoporosis. As a result, the physician also advises her to increase her intake of vitamin D. The most likely reason for this recommendation is that carbamazepine may affect which of the following pharmacokinetic processes?",
+        "stem": "A 29-year-old woman is prescribed carbamazepine for trigeminal neuralgia. She has a strong family history of osteoporosis. As a result, the physician also advises her to increase her intake of vitamin D. The most likely reason for this recommendation is that carbamazepine may affect which of the following pharmacokinetic processes?",
         "scan": {
           "form": "free120-old",
           "n": 66,
@@ -2071,7 +2201,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Carbamazepine is a notorious CYP450 inducer, so you should be guessing metabolism no matter what. CYP450 plays an important role in both vitamin D bioactivation and degradation in the liver."
+        ]
       },
       {
         "id": "b2-q67",
@@ -2102,7 +2234,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Toxic shock syndrome. Rash involving the palms and soles is the most unique feature, though the question lists them all. While it is not actually limited to tampon-using menstruating females, that is the most common setting."
+        ]
       },
       {
         "id": "b2-q68",
@@ -2133,13 +2267,15 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Below the dentate line, anal cancer drainage is superficial inguinal. Above the dentate line, superior rectal (then iliac)."
+        ]
       },
       {
         "id": "b2-q69",
         "topic": "Block 2 / Question 69",
         "sourceNumber": 69,
-        "stem": "31 69. A 14-year-old boy is brought to the physician for a physical examination prior to participating in sports. He appears reluctant to remove his shirt for the examination, and says that he is embarrassed because he has grown breasts during the past year. He is at the 50th percentile for height and weight. Physical examination shows bilateral 1.5-cm fibroglandular masses located beneath the nipple-areolar complex and normal penis and testes. Pubic hair development is Tanner stage 3. Serum concentrations of gonadotropic hormones, estrogens, and testosterone are within the reference ranges. Which of the following is the most likely cause of this patient's breast enlargement?",
+        "stem": "A 14-year-old boy is brought to the physician for a physical examination prior to participating in sports. He appears reluctant to remove his shirt for the examination, and says that he is embarrassed because he has grown breasts during the past year. He is at the 50th percentile for height and weight. Physical examination shows bilateral 1.5-cm fibroglandular masses located beneath the nipple-areolar complex and normal penis and testes. Pubic hair development is Tanner stage 3. Serum concentrations of gonadotropic hormones, estrogens, and testosterone are within the reference ranges. Which of the following is the most likely cause of this patient's breast enlargement?",
         "scan": {
           "form": "free120-old",
           "n": 69,
@@ -2164,7 +2300,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Pubertal gynecomastia in males is normal and generally goes away on its own. If “normal” is an answer choice, make really sure you don’t want to pick it."
+        ]
       },
       {
         "id": "b2-q70",
@@ -2195,13 +2333,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Left orbital floor fracture involving the infraorbital foramen. This carries a branch of the maxillary nerve (V2), the infraorbital nerve, that is responsible for sensation of the upper lip."
+        ]
       },
       {
         "id": "b2-q71",
         "topic": "Block 2 / Question 71",
         "sourceNumber": 71,
-        "stem": "32 71. A 23-year-old woman is brought to the medical tent 2 minutes after she collapsed at the finish line of a marathon. She has not lost consciousness; she is alert and coherent and says she feels dizzy and light-headed. She does not have headache or nausea. She has no history of major medical illness and takes no medications. Her pulse is 120/min, and blood pressure is 85/50 mm Hg; other vital signs are within normal limits. Physical examination shows no other abnormalities. She is placed on a cot, her feet are elevated, and an infusion of 0.9% saline is begun. Thirty minutes later, her pulse is 70/min, and blood pressure is 110/70 mm Hg. She says she feels well and begins eating orange slices. Which of the following best describes this patient’s condition?",
+        "stem": "A 23-year-old woman is brought to the medical tent 2 minutes after she collapsed at the finish line of a marathon. She has not lost consciousness; she is alert and coherent and says she feels dizzy and light-headed. She does not have headache or nausea. She has no history of major medical illness and takes no medications. Her pulse is 120/min, and blood pressure is 85/50 mm Hg; other vital signs are within normal limits. Physical examination shows no other abnormalities. She is placed on a cot, her feet are elevated, and an infusion of 0.9% saline is begun. Thirty minutes later, her pulse is 70/min, and blood pressure is 110/70 mm Hg. She says she feels well and begins eating orange slices. Which of the following best describes this patient’s condition?",
         "scan": {
           "form": "free120-old",
           "n": 71,
@@ -2226,7 +2366,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Marathons are hard, but I wouldn’t know first hand. (Post- exertional syncope typically occurs when exercise is stopped suddenly and the reduction of lower extremity muscle pumping results in less cardiac venous return and cardiac output via the Starling mechanism. This can result in orthostatic hypotension [especially when dehydrated] and consequent transient global cerebral hypoperfusion)."
+        ]
       },
       {
         "id": "b2-q72",
@@ -2257,7 +2399,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Meckel’s diverticulitis. Antimesenteric thingie near the terminal ileum is about as good of a location giveaway as you’re going to get (no one is going to toss the whole Rule of 2’s in a stem). Recurrent bleeding episodes, as helpfully referenced in the history, are secondary to acid-producing ectopic gastric mucosa."
+        ]
       },
       {
         "id": "b2-q73",
@@ -2288,13 +2432,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Acting out aka “being a teenager.”"
+        ]
       },
       {
         "id": "b2-q74",
         "topic": "Block 2 / Question 74",
         "sourceNumber": 74,
-        "stem": "33 74. A 38-year-old woman, gravida 3, para 2, at approximately 36 weeks' gestation, comes to the emergency department because of a 4-hour history of contractions. She has received no prenatal care but reports two uncomplicated vaginal deliveries 5 and 8 years ago. She is in mild distress because of pain that she rates as a 7 on a 10-point scale. Abdominal examination is consistent with a uterus at full term. Ultrasonography shows oligohydramnios and a full- term fetus with a large left kidney and an empty right renal fossa. It is most appropriate to obtain specific additional history regarding maternal use of which of the following during pregnancy?",
+        "stem": "A 38-year-old woman, gravida 3, para 2, at approximately 36 weeks' gestation, comes to the emergency department because of a 4-hour history of contractions. She has received no prenatal care but reports two uncomplicated vaginal deliveries 5 and 8 years ago. She is in mild distress because of pain that she rates as a 7 on a 10-point scale. Abdominal examination is consistent with a uterus at full term. Ultrasonography shows oligohydramnios and a full- term fetus with a large left kidney and an empty right renal fossa. It is most appropriate to obtain specific additional history regarding maternal use of which of the following during pregnancy?",
         "scan": {
           "form": "free120-old",
           "n": 74,
@@ -2319,7 +2465,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Of the choices provided, only ACE inhibitors are known to cause fetal renal damage. The data on first-trimester organ dysgenesis is not clear cut, but second- and third-trimester renal injury is unequivocal."
+        ]
       },
       {
         "id": "b2-q75",
@@ -2350,7 +2498,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Aspirin-exacerbated respiratory disease, a common acute worsening of asthma after aspirin use. COX-1 inhibition from ASA and NSAIDs can shunt inflammatory precursors down the leukotriene production pathway. This can be alleviated by leukotriene inhibitors like montelukast."
+        ]
       },
       {
         "id": "b2-q76",
@@ -2381,13 +2531,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "It’s critical to meet the patient where they are and explore their understanding of their disease and treatment. It’s exceedingly common for people to misunderstand preventative or prophylactic medications because they have no immediate effects (i.e. “I tried it and it didn’t work”). This is a problem with asthma, migraine prophylaxis, antidepressants, etc."
+        ]
       },
       {
         "id": "b2-q77",
         "topic": "Block 2 / Question 77",
         "sourceNumber": 77,
-        "stem": "34 77. A healthy 22-year-old man participates in a study of glucose metabolism. At the beginning of the study, his serum glucose concentration is within the reference range. He consumes an 800-calorie meal consisting of protein, fat, and carbohydrates. He then sleeps through the night without additional food or drink. Twelve hours later, his serum glucose concentration remains within the reference range. Which of the following mechanisms is most likely involved in maintaining this man's serum glucose concentration?",
+        "stem": "A healthy 22-year-old man participates in a study of glucose metabolism. At the beginning of the study, his serum glucose concentration is within the reference range. He consumes an 800-calorie meal consisting of protein, fat, and carbohydrates. He then sleeps through the night without additional food or drink. Twelve hours later, his serum glucose concentration remains within the reference range. Which of the following mechanisms is most likely involved in maintaining this man's serum glucose concentration?",
         "scan": {
           "form": "free120-old",
           "n": 77,
@@ -2412,7 +2564,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Approximate fasting physiology timing: the post-absorptive phase (6-24 hours after a meal) is dominated by glycogenolysis. Gluconeogenesis from 24 hours to 2 days. Then ketosis."
+        ]
       },
       {
         "id": "b2-q78",
@@ -2443,7 +2597,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Crohn’s: skip lesions, fistulae, strictures (and the unnecessary transmural involvement on histology)."
+        ]
       },
       {
         "id": "b2-q79",
@@ -2474,13 +2630,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "That poorly oxygenated “chocolate” brown blood is a sign of methemoglobinemia. This results when the reduced ferrous [Fe2+] state is oxidized to the ferric [Fe3+] state, because ferric iron is unable to bind and transport oxygen, resulting in a functional anemia. The congenital version is sometimes called Hemoglobin M disease, though it can also be acquired in the setting of certain exposures like nitrite preservatives."
+        ]
       },
       {
         "id": "b2-q80",
         "topic": "Block 2 / Question 80",
         "sourceNumber": 80,
-        "stem": "35 80. A 68-year-old woman comes to the emergency department because of a 1-day history of fever and pain and swelling of her left leg. She has a history of chronic lower extremity edema. Physical examination shows dry, scaly skin over the lower extremities, and a swollen, erythematous, hot, and tender left calf. One day later, blood cultures grow gram-positive, catalase-negative cocci that exhibit clear zones of hemolysis on blood agar plates. There is no growth when bacitracin is added to the plate. Which of the following species of Streptococcus is the most likely causal organism?",
+        "stem": "A 68-year-old woman comes to the emergency department because of a 1-day history of fever and pain and swelling of her left leg. She has a history of chronic lower extremity edema. Physical examination shows dry, scaly skin over the lower extremities, and a swollen, erythematous, hot, and tender left calf. One day later, blood cultures grow gram-positive, catalase-negative cocci that exhibit clear zones of hemolysis on blood agar plates. There is no growth when bacitracin is added to the plate. Which of the following species of Streptococcus is the most likely causal organism?",
         "scan": {
           "form": "free120-old",
           "n": 80,
@@ -2505,7 +2663,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Hemolytic strep means either Group A or Group B. GAS are killed by bacitracin; GBS are resistant."
+        ]
       }
     ]
   },
@@ -2545,7 +2705,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Bisphosphonates work by decreasing osteoclast activity (thereby reducing bone resorption). Choice F is the opposite of how estrogen therapy works (RANKL is found on osteoblasts, and its activation triggers osteoclasts and stimulates bone resorption)."
+        ]
       },
       {
         "id": "b3-q82",
@@ -2573,7 +2735,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "An odds ratio greater than 1 signifies increased odds/risk/likelihood. If the 95% confidence interval range does not include 1, then the difference is statistically significant (though not necessarily clinically meaningful)."
+        ]
       },
       {
         "id": "b3-q83",
@@ -2601,13 +2765,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "(Unstable) angina. Most immediate treatment is nitro."
+        ]
       },
       {
         "id": "b3-q84",
         "topic": "Block 3 / Question 84",
         "sourceNumber": 84,
-        "stem": "36 84. A 24-year-old woman comes to the physician for a follow-up examination. One week ago, she was treated in the emergency department after she accidentally spilled hot grease on her left leg while working at a fast-food restaurant. Examination of the left lower extremity shows a 7-cm, pink, soft, granular, edematous wound. The formation of this tissue was most likely caused by increased activity of which of the following?",
+        "stem": "A 24-year-old woman comes to the physician for a follow-up examination. One week ago, she was treated in the emergency department after she accidentally spilled hot grease on her left leg while working at a fast-food restaurant. Examination of the left lower extremity shows a 7-cm, pink, soft, granular, edematous wound. The formation of this tissue was most likely caused by increased activity of which of the following?",
         "scan": {
           "form": "free120-old",
           "n": 84,
@@ -2632,7 +2798,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "VEGF is a major tissue growth factor activated by injury, cytokine release (infection, inflammation) and hypoxia that promotes angiogenesis and also increases vascular permeability (hence the edema). This increased permeability aids in the movement of proteins and white blood cells to the site of injury."
+        ]
       },
       {
         "id": "b3-q85",
@@ -2663,7 +2831,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "DI is an important complication of some skull base fractures and can be treated with DDAVP. You probably remember that this works via the activation of aquaporin channels, but these are moved from intracellular vesicles to the apical membrane surface as a result of a DDAVP-mediated increase adenylate cyclase via a stimulatory G protein that increases intracellular cAMP."
+        ]
       },
       {
         "id": "b3-q86",
@@ -2694,7 +2864,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "He has (presumably RSV) bronchiolitis. RSV is an RNA virus that enters the cell via a fusion protein (which is the target of the prophylactic monoclonal antibody drug Palivizumab)."
+        ]
       },
       {
         "id": "b3-q87",
@@ -2725,13 +2897,15 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "A b2 agonist like the bronchodilator albuterol would sure help that wheezing. Note that epinephrine (such as in an epi- pen) would also achieve this but is nonselective; in this case, the patient’s symptoms would be helped most by the beta-2 component."
+        ]
       },
       {
         "id": "b3-q88",
         "topic": "Block 3 / Question 88",
         "sourceNumber": 88,
-        "stem": "37 88. A 14-year-old boy is brought to the physician because of a 2-day history of a sore throat and fever that peaks in the late afternoon. He also has a 1-week history of progressive fatigue. He recently began having unprotected sexual intercourse with one partner. He appears ill. His temperature is 39°C (102.2°F). Physical examination shows cervical lymphadenopathy and pharyngeal erythema with a creamy exudate. Which of the following is the most likely diagnosis?",
+        "stem": "A 14-year-old boy is brought to the physician because of a 2-day history of a sore throat and fever that peaks in the late afternoon. He also has a 1-week history of progressive fatigue. He recently began having unprotected sexual intercourse with one partner. He appears ill. His temperature is 39°C (102.2°F). Physical examination shows cervical lymphadenopathy and pharyngeal erythema with a creamy exudate. Which of the following is the most likely diagnosis?",
         "scan": {
           "form": "free120-old",
           "n": 88,
@@ -2756,7 +2930,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Just because he’s having (unprotected) sex doesn’t mean he doesn’t have simple infectious mononucleosis. The sex implies he’s also kissing someone! Pharyngitis + lymph nodes + fatigue = mono."
+        ]
       },
       {
         "id": "b3-q89",
@@ -2787,13 +2963,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "p53 is an important tumor suppressor gene, particularly in its ability to cause a cell to undergo apoptosis in the event of damage. p53 activity also holds the cell at the G1/S regulation point (B), limiting DNA synthesis."
+        ]
       },
       {
         "id": "b3-q90",
         "topic": "Block 3 / Question 90",
         "sourceNumber": 90,
-        "stem": "38 90. A 28-year-old man comes to the physician because of a 1-year history of pain with urination that has increased in severity during the past month. He also has had episodes of blood in his urine during the past 5 years. He lived in sub-Saharan Africa until he came to the USA 6 months ago for graduate school. His temperature is 38°C (100.4°F), pulse is 80/min, respirations are 16/min, and blood pressure is 110/84 mm Hg. Physical examination shows suprapubic tenderness. Laboratory studies show: Hemoglobin 12.3 g/dL Hematocrit 37% Leukocyte count 13,400/mm3 Segmented neutrophils 65% Bands 5% Eosinophils 5% Lymphocytes 22% Monocytes 3% Serum Urea nitrogen 75 mg/dL Creatinine 3.8 mg/dL Urine Blood 3+ RBC 200/hpf WBC 100/hpf RBC casts absent WBC casts absent Imaging studies show bilateral hydroureter and hydronephrosis and foci of calcification in the region of the bladder. A biopsy specimen of the bladder shows marked chronic inflammation with fibrosis and scattered granulomas. Which of the following best explains the biopsy findings?",
+        "stem": "A 28-year-old man comes to the physician because of a 1-year history of pain with urination that has increased in severity during the past month. He also has had episodes of blood in his urine during the past 5 years. He lived in sub-Saharan Africa until he came to the USA 6 months ago for graduate school. His temperature is 38°C (100.4°F), pulse is 80/min, respirations are 16/min, and blood pressure is 110/84 mm Hg. Physical examination shows suprapubic tenderness. Laboratory studies show: Hemoglobin 12.3 g/dL Hematocrit 37% Leukocyte count 13,400/mm3 Segmented neutrophils 65% Bands 5% Eosinophils 5% Lymphocytes 22% Monocytes 3% Serum Urea nitrogen 75 mg/dL Creatinine 3.8 mg/dL Urine Blood 3+ RBC 200/hpf WBC 100/hpf RBC casts absent WBC casts absent Imaging studies show bilateral hydroureter and hydronephrosis and foci of calcification in the region of the bladder. A biopsy specimen of the bladder shows marked chronic inflammation with fibrosis and scattered granulomas. Which of the following best explains the biopsy findings?",
         "scan": {
           "form": "free120-old",
           "n": 90,
@@ -2818,7 +2996,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Schistosomiasis is a parasitic worm particularly endemic in Africa (Egypt, in particular, comes up the most on questions) that is most associated with chronic cystitis. Calcifications of the bladder wall are essentially pathognomonic. Chronic infection is associated with an increased risk of squamous cell carcinoma of the bladder (as opposed to the usual urothelial/transitional cell)."
+        ]
       },
       {
         "id": "b3-q91",
@@ -2849,7 +3029,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "The mom will pass on her deletion in 50%. The father will pass it on in 100% (because both of his copies are affected). Therefore, the child will automatically have at least one deletion and will have the double deletion in 50%."
+        ]
       },
       {
         "id": "b3-q92",
@@ -2880,13 +3062,15 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "TTP has a classic pentad: microangiopathic hemolytic anemia, thrombotic purpura, fever, renal failure, neurologic abnormalities (AMS). Whenever you see a question where the patient suddenly has a lot going on, consider TTP."
+        ]
       },
       {
         "id": "b3-q93",
         "topic": "Block 3 / Question 93",
         "sourceNumber": 93,
-        "stem": "39 93. A 16-year-old boy is admitted to the emergency department because of a knife wound to the left side of his chest. An x-ray of the chest shows an air-fluid level in the left side of the chest, partial collapse of the left lung, and elevation of the stomach bubble. The mediastinum is in the midline. Which of the following is the most likely diagnosis?",
+        "stem": "A 16-year-old boy is admitted to the emergency department because of a knife wound to the left side of his chest. An x-ray of the chest shows an air-fluid level in the left side of the chest, partial collapse of the left lung, and elevation of the stomach bubble. The mediastinum is in the midline. Which of the following is the most likely diagnosis?",
         "scan": {
           "form": "free120-old",
           "n": 93,
@@ -2914,7 +3098,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Air and fluid = hydropneumothorax. If that fluid is blood (s/p stabbing), it’s a hemopneumothorax. Lack of mediastinal shift indicates that it’s not under tension."
+        ]
       },
       {
         "id": "b3-q94",
@@ -2945,7 +3131,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Statins raise HDL and decrease LDL and TGs. Their effect on LDL is by far the most potent, but they do a little good on everything."
+        ]
       },
       {
         "id": "b3-q95",
@@ -2976,13 +3164,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Subacute combined degeneration (progressive peripheral sensory and motor loss) is a late sign of B12 deficiency, which is common in old people. On exams, a geriatric patient who lives alone and may have a “tea and toast” diet is likely to have vitamin deficiencies, particularly of folate and B12."
+        ]
       },
       {
         "id": "b3-q96",
         "topic": "Block 3 / Question 96",
         "sourceNumber": 96,
-        "stem": "40 96. A 15-year-old girl comes to the physician because of a 3-month history of acne. Breast and pubic hair development began at the age of 12 years. Menarche occurred at the age of 14 years. Physical examination shows scattered open and closed comedones over the cheeks and forehead. Breast and pubic hair development are Tanner stage 5. Which of the following is the most likely underlying cause of this patient's acne?",
+        "stem": "A 15-year-old girl comes to the physician because of a 3-month history of acne. Breast and pubic hair development began at the age of 12 years. Menarche occurred at the age of 14 years. Physical examination shows scattered open and closed comedones over the cheeks and forehead. Breast and pubic hair development are Tanner stage 5. Which of the following is the most likely underlying cause of this patient's acne?",
         "scan": {
           "form": "free120-old",
           "n": 96,
@@ -3007,7 +3197,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Androgens stimulate sebaceous glands and cause acne. In girls, this is primarily due to adrenarche (DHEA/DHEAS androgen production made by the adrenal gland the zona reticularis). Boys can also blame testosterone from gonadal puberty (pubarche)."
+        ]
       },
       {
         "id": "b3-q97",
@@ -3038,7 +3230,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Endemic Burkitt lymphoma can happen in Brazil as well as Africa (jaw lesion, puffy face). The photomicrograph is demonstrating tingible body macrophages, a type of macrophage containing many phagocytized, apoptotic cells in various states of degradation."
+        ]
       },
       {
         "id": "b3-q98",
@@ -3069,13 +3263,15 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Many oral cavity lesions, especially anteriorly such as the tip of the tongue, drain first to submental nodes (level 1). Oropharyngeal SCCs most commonly drain to level 2."
+        ]
       },
       {
         "id": "b3-q99",
         "topic": "Block 3 / Question 99",
         "sourceNumber": 99,
-        "stem": "41 99. A 15-year-old boy is brought to the emergency department by his parents because of a 2-hour history of confusion and agitation. He also has had fever, headache, stiff neck, and vomiting since he returned from summer camp 2 days ago. His parents say he does not use illicit drugs. On arrival, he is combative and there is evidence of hallucinations. His temperature is 40°C (104°F), pulse is 80/min, respirations are 17/min, and blood pressure is 100/70 mm Hg. A lumbar puncture is performed. Results of cerebrospinal fluid analysis show cysts and trophozoites. The most likely portal of pathogen entry into this patient's central nervous system is which of the following?",
+        "stem": "A 15-year-old boy is brought to the emergency department by his parents because of a 2-hour history of confusion and agitation. He also has had fever, headache, stiff neck, and vomiting since he returned from summer camp 2 days ago. His parents say he does not use illicit drugs. On arrival, he is combative and there is evidence of hallucinations. His temperature is 40°C (104°F), pulse is 80/min, respirations are 17/min, and blood pressure is 100/70 mm Hg. A lumbar puncture is performed. Results of cerebrospinal fluid analysis show cysts and trophozoites. The most likely portal of pathogen entry into this patient's central nervous system is which of the following?",
         "scan": {
           "form": "free120-old",
           "n": 99,
@@ -3103,7 +3299,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "CNS amoebiasis is most notoriously caused by Naegleria fowleri, which I encourage you to memorize as the “brain-eating amoeba.” Found in fresh-water bodies of water like ponds and lakes, it has three forms: a cyst, a trophozoite (ameboid), and a biflagellate (i.e. has two flagella). Infection is via olfactory cell axons through the cribriform plate to the brain."
+        ]
       },
       {
         "id": "b3-q100",
@@ -3134,7 +3332,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "PCP is a sedative-hypnotic and dissociative anesthetic that generally acts as a downer but can also cause incredible aggression coupled with pain insensitivity (the superman drug). Vertical nystagmus is a commonly mentioned physical exam finding."
+        ]
       },
       {
         "id": "b3-q101",
@@ -3165,7 +3365,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The alpha-value corresponds to the p-value we will accept as significant and reflects the likelihood of a type I error (a false positive). A lower alpha-value means a lower acceptable likelihood of obtaining the same results by chance, and thus, significant results can be reported more confidently (a 1% false- positive rate instead of a 5% rate)."
+        ]
       },
       {
         "id": "b3-q102",
@@ -3196,13 +3398,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "Anorexia leads to hypogonadotropic hypogonadism, as the body realizes that the possibility of nourishing a fetus is zero and gives up the pretense. There’s a lot of supporting data, but one should guess this answer once you read the word “gymnast” (or “dancer”)."
+        ]
       },
       {
         "id": "b3-q103",
         "topic": "Block 3 / Question 103",
         "sourceNumber": 103,
-        "stem": "42 103. A male stillborn is delivered at 32 weeks' gestation to a 30-year-old woman. The pregnancy was complicated by oligohydramnios. Examination of the stillborn shows the absence of a urethral opening. Which of the following additional findings is most likely in this stillborn?",
+        "stem": "A male stillborn is delivered at 32 weeks' gestation to a 30-year-old woman. The pregnancy was complicated by oligohydramnios. Examination of the stillborn shows the absence of a urethral opening. Which of the following additional findings is most likely in this stillborn?",
         "scan": {
           "form": "free120-old",
           "n": 103,
@@ -3227,7 +3431,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Swallowing amniotic fluid is a critical component of lung development. Fetuses with severe oligohydramnios are plagued by pulmonary hypoplasia, which is the cause of death in fetuses born with Potter syndrome (renal agenesis)."
+        ]
       },
       {
         "id": "b3-q104",
@@ -3255,7 +3461,9 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "What we have here is a congenital intolerance to breast milk: galactosemia, in which the body cannot convert galactose to glucose (resulting in an accumulation of Galactose 1- phosphate). They then list the findings and tests used to diagnose it. Lactose (the disaccharide in milk) is composed of glucose + galactose."
+        ]
       },
       {
         "id": "b3-q105",
@@ -3289,7 +3497,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "When people go camping, you should be thinking of zoonotic infections. Fun fact, New Mexico leads the country in cases of plague. Yes, that plague: Yersinia pestis. The “bubonic” part of bubonic plague refers to the swollen infected nodes (“buboes”) characteristic of the disease, which often involve the groin (bubo is the Greek word for groin, who knew?). In this case, they’re also describing a necrotic epitrochlear node. Classic treatment is with aminoglycosides, which bind to the 30s ribosomal subunit. (Note that Tularemia, caused by another gram-negative bacteria Francisella tularensis can present similarly but is more common in the midwest. Regardless, the two are often lumped together, the antimicrobial treatment is similar, and the answer in this case would be the same)."
+        ]
       },
       {
         "id": "b3-q106",
@@ -3320,13 +3530,15 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Middle-aged person with a progressive weakness including a likely mix of UMN/LMN signs (weakness, fasciculations) is concerning for ALS (amyotrophic lateral sclerosis) aka Motor Neuron Disease aka Lou Gehrig’s disease. Several of the other choices are possible but none as universally present as muscle atrophy."
+        ]
       },
       {
         "id": "b3-q107",
         "topic": "Block 3 / Question 107",
         "sourceNumber": 107,
-        "stem": "43 107. A new severe respiratory illness caused by a newly identified virus is discovered. Which of the following properties of a killed vaccine relative to a live vaccine is the most appropriate rationale for developing a killed vaccine for this illness?",
+        "stem": "A new severe respiratory illness caused by a newly identified virus is discovered. Which of the following properties of a killed vaccine relative to a live vaccine is the most appropriate rationale for developing a killed vaccine for this illness?",
         "scan": {
           "form": "free120-old",
           "n": 107,
@@ -3351,7 +3563,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The main downside of live vaccines is that they rarely cause the disease they’re designed to prevent, typically in immune- compromised individuals (who either get the vaccine or are in close contact to someone who does)."
+        ]
       },
       {
         "id": "b3-q108",
@@ -3382,7 +3596,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "p53 is the quintessential tumor suppressor (it activates apoptosis). HPV carcinogenesis is caused by insertion of the virus into host DNA that produces a protein which binds to an essential p53 substrate, functionally inactivating p53 and preventing its apoptotic cascade. C (transactivation/TAX) is how HIV and HTLV cause cancer. E (c-myc translocation) causes Burkitt lymphoma."
+        ]
       },
       {
         "id": "b3-q109",
@@ -3413,7 +3629,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Erythropoietin does those things. It (or a comparable drug) is also given to basically all dialysis patients to combat anemia of chronic disease. On a related note, you should also recall that JAK2 mutations can cause polycythemia vera."
+        ]
       },
       {
         "id": "b3-q110",
@@ -3447,13 +3665,15 @@
           }
         ],
         "answer": 5,
-        "explain": []
+        "explain": [
+          "Total peripheral resistance goes down during exercise as the arterioles supplying muscle and skin dilate."
+        ]
       },
       {
         "id": "b3-q111",
         "topic": "Block 3 / Question 111",
         "sourceNumber": 111,
-        "stem": "44 111. An 8-year-old boy is brought to the office by his mother because of a 3-day history of fever, sore throat, and itchy eyes. He just returned from a weeklong summer camp that included hiking trips and swimming lessons in the camp- owned swimming pool. He has no history of major medical illness and receives no medications. He appears tired. His temperature is 39.4°C (102.9°F); other vital signs are within normal limits. Physical examination shows conjunctival injection and discharge and oropharyngeal erythema. The public health department reports an outbreak of similar symptoms among the other campers and camp volunteers. Which of the following is the most likely cause of this patient’s symptoms?",
+        "stem": "An 8-year-old boy is brought to the office by his mother because of a 3-day history of fever, sore throat, and itchy eyes. He just returned from a weeklong summer camp that included hiking trips and swimming lessons in the camp- owned swimming pool. He has no history of major medical illness and receives no medications. He appears tired. His temperature is 39.4°C (102.9°F); other vital signs are within normal limits. Physical examination shows conjunctival injection and discharge and oropharyngeal erythema. The public health department reports an outbreak of similar symptoms among the other campers and camp volunteers. Which of the following is the most likely cause of this patient’s symptoms?",
         "scan": {
           "form": "free120-old",
           "n": 111,
@@ -3478,7 +3698,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "The usual cold-like symptoms of runny eyes and a sore throat are common of several strains of adenovirus that are readily communicated amongst humans in close contact."
+        ]
       },
       {
         "id": "b3-q112",
@@ -3509,13 +3731,15 @@
           }
         ],
         "answer": 1,
-        "explain": []
+        "explain": [
+          "She has Cushing’s syndrome with classic red/purple abdominal striae (aka “stretch marks”), truncal obesity, and moon facies. Increased levels of the stress hormone cortisol often result in hypertension, and muscle wasting is common in this runaway catabolic process resulting in weakness."
+        ]
       },
       {
         "id": "b3-q113",
         "topic": "Block 3 / Question 113",
         "sourceNumber": 113,
-        "stem": "45 113. A 12-year-old boy is brought to the physician by his mother because of a 1-month history of pain below the left knee. His mother says, \"He can usually walk around, but he hasn't been able to play in any of his soccer games since this all began.\" Examination of the left knee shows warmth, swelling, and tenderness. An x-ray of the knee is shown. Which of the following structures is attached to the abnormal anterior tibial area?",
+        "stem": "A 12-year-old boy is brought to the physician by his mother because of a 1-month history of pain below the left knee. His mother says, \"He can usually walk around, but he hasn't been able to play in any of his soccer games since this all began.\" Examination of the left knee shows warmth, swelling, and tenderness. An x-ray of the knee is shown. Which of the following structures is attached to the abnormal anterior tibial area?",
         "scan": {
           "form": "free120-old",
           "n": 113,
@@ -3543,7 +3767,9 @@
           }
         ],
         "answer": 2,
-        "explain": []
+        "explain": [
+          "Osgood-Schlatter is also known as apophysitis of the tibial tubercle. It’s due to chronic stress/irritation at the insertion of the patellar tendon on the tibial tubercle. It’s classically seen in teenagers doing repetitive vigorous activity (running, jumping). The radiograph demonstrates classic fragmentation of the tibial tubercle (which isn’t necessary to recognize to get the question correct)."
+        ]
       },
       {
         "id": "b3-q114",
@@ -3574,7 +3800,9 @@
           }
         ],
         "answer": 3,
-        "explain": []
+        "explain": [
+          "Radon is a radioactive gas and common ground contaminant. Given off by soil, it’s heavy and is thus typically concentrated in basements. That said, this question is garbage: wood dust is also a known carcinogen."
+        ]
       },
       {
         "id": "b3-q115",
@@ -3605,7 +3833,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Fear = amygdala"
+        ]
       },
       {
         "id": "b3-q116",
@@ -3636,13 +3866,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "Cystic fibrosis is an autosomal recessive disease involving CFTR, which means you need a double hit to express the disease. If the genetic test only picked up one, then it must have missed the other."
+        ]
       },
       {
         "id": "b3-q117",
         "topic": "Block 3 / Question 117",
         "sourceNumber": 117,
-        "stem": "46 117. A 74-year-old man with mild chronic obstructive pulmonary disease comes to the physician for a follow-up examination. Current medications include a short-acting β2-adrenergic agonist by metered-dose inhaler as needed. Physical examination shows no abnormalities. At the end of the examination, he tells the physician, \"I enjoy coming to see you because you remind me of my daughter. She died 35 years ago this month.\" He has been a patient of this physician for 5 years. Which of the following is the most appropriate response by the physician?",
+        "stem": "A 74-year-old man with mild chronic obstructive pulmonary disease comes to the physician for a follow-up examination. Current medications include a short-acting β2-adrenergic agonist by metered-dose inhaler as needed. Physical examination shows no abnormalities. At the end of the examination, he tells the physician, \"I enjoy coming to see you because you remind me of my daughter. She died 35 years ago this month.\" He has been a patient of this physician for 5 years. Which of the following is the most appropriate response by the physician?",
         "scan": {
           "form": "free120-old",
           "n": 117,
@@ -3667,7 +3899,9 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "What terrible machine learning algorithm wrote these other answer choices?"
+        ]
       },
       {
         "id": "b3-q118",
@@ -3698,13 +3932,15 @@
           }
         ],
         "answer": 4,
-        "explain": []
+        "explain": [
+          "If you ever had a child or spent time with someone who has, you would know this is stone-cold normal. Remember, if normal is an answer choice, the default answer is to pick it unless really convinced otherwise."
+        ]
       },
       {
         "id": "b3-q119",
         "topic": "Block 3 / Question 119",
         "sourceNumber": 119,
-        "stem": "47 119. A 32-year-old man comes to the office because of a 2-year history of abnormal movements of his hands that are worse when he feels angry or depressed. His maternal grandmother and mother, both now deceased, had similar symptoms with onset at the ages of 53 years and 42 years, respectively. Neurologic examination shows normal muscle strength, bulk, and tone. There is no intention tremor or dysmetria. Sensation is intact. He is unable to fix his gaze on one point or protrude his tongue for more than 30 seconds. Deep tendon reflexes are hyperactive. Mental status examination shows no abnormalities. This patient most likely has an anatomic abnormality in which of the following locations?",
+        "stem": "A 32-year-old man comes to the office because of a 2-year history of abnormal movements of his hands that are worse when he feels angry or depressed. His maternal grandmother and mother, both now deceased, had similar symptoms with onset at the ages of 53 years and 42 years, respectively. Neurologic examination shows normal muscle strength, bulk, and tone. There is no intention tremor or dysmetria. Sensation is intact. He is unable to fix his gaze on one point or protrude his tongue for more than 30 seconds. Deep tendon reflexes are hyperactive. Mental status examination shows no abnormalities. This patient most likely has an anatomic abnormality in which of the following locations?",
         "scan": {
           "form": "free120-old",
           "n": 119,
@@ -3729,7 +3965,9 @@
           }
         ],
         "answer": 0,
-        "explain": []
+        "explain": [
+          "Early-onset tremor with presumed autosomal dominant inheritance (and successively earlier ages of onset aka “anticipation”) with associated psychiatric disturbances and likely early death is concerning for Huntington’s disease. Involvement is centered in the basal ganglia, particularly the caudate. Resting tremor is most commonly Parkinson’s. Intention tremors (resulting in zig-zagging as the patient tries to hone in on the target) and dysmetria (i.e. over/under reaching) are most commonly a result of a cerebellar process such as a stroke."
+        ]
       }
     ]
   }

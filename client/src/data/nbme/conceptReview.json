@@ -203,6 +203,12 @@
     "question": "Which repeat expands in the HTT gene?",
     "answer": "CAG"
   },
+  "Amyotrophic lateral sclerosis": {
+    "system": "Nervous system & special senses",
+    "subject": "Pathology",
+    "question": "Which progressive motor neuron disease combines upper and lower motor neuron signs, including fasciculations?",
+    "answer": "Amyotrophic lateral sclerosis (ALS)"
+  },
   "Multiple sclerosis": {
     "system": "Nervous system & special senses",
     "subject": "Pathology",
@@ -928,6 +934,12 @@
     "subject": "Pathology",
     "question": "Which red cell membrane proteins are commonly defective in hereditary spherocytosis?",
     "answer": "Ankyrin or spectrin"
+  },
+  "Inherited thrombophilia": {
+    "system": "Blood & lymphatic",
+    "subject": "Genetics",
+    "question": "Which inherited mutation makes factor V resistant to inactivation by activated protein C?",
+    "answer": "Factor V Leiden"
   },
   "Hemophilia": {
     "system": "Blood & lymphatic",

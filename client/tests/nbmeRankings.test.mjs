@@ -23,7 +23,7 @@ test('rankings preserve concept order and count distinct questions per category 
   const original = rankConcepts(index.entries, review, 'concept');
   assert.deepEqual(original.rows.map(e => e.name), index.entries.map(e => e.name));
   for (const mode of ['subject', 'system']) {
-    for (const filter of ['', '18', '33', 'free120-old']) {
+    for (const filter of ['', '18', '33', 'free120-old', 'free120-new']) {
       const { rows, covered } = rankConcepts(index.entries, review, mode, filter);
       assert.ok(covered > 0 && covered <= (filter ? index.forms[filter] : index.matched));
       if (!filter && mode === 'subject') assert.equal(covered, index.matched);
