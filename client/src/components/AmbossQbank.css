@@ -222,3 +222,15 @@
 .aqb-rchip.is-on b { color: inherit; }
 .aqb-rchip.is-static { cursor: default; }
 .aqb-opts > div:first-child { flex: 1 1 320px; }
+
+.aqb-explanation-mode {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap; margin: 14px 0 10px; font-size: 14px;
+}
+.aqb-explanation-mode button:focus-visible { outline: 2px solid rgb(var(--lime-lt)); outline-offset: 2px; }
+.aqb-brief { margin: 12px 0; color: var(--ink); }
+.aqb-brief strong { font-size: 14px; }
+.aqb-brief ul { padding-left: 1.2em; margin: 6px 0 0; list-style: disc; }
+.aqb-brief li { padding-left: 3px; overflow-wrap: anywhere; }
+.aqb-brief li + li { margin-top: 8px; }
+.aqb-brief .question-text { margin: 0; }

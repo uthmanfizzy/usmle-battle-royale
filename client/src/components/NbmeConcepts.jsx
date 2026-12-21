@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import index from '../data/nbme/stepOneConcepts.json';
 import review from '../data/nbme/conceptReview.json';
 import { rankConcepts } from '../data/nbme/rankConcepts.mjs';
@@ -6,7 +6,7 @@ import NbmeScan from './NbmeScan';
 import './NbmeConcepts.css';
 
 const total = Object.values(index.forms).reduce((sum, count) => sum + count, 0);
-const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects', microbiology: 'Microbiology' };
+const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects' };
 const microGroups = [...new Set(Object.values(review).map(card => card.microbiology).filter(Boolean))].sort();
 
 function Preview({ form, id }) {
@@ -67,7 +67,7 @@ function QuickReview({ card }) {
   </div>;
 }
 
-function RankingRow({ entry, forms, filter }) {
+function RankingRow({ entry, forms, filter, onBrowseMicro }) {
   const [open, setOpen] = useState(false);
   const { name, count, refs, rank, formCount, children, card } = entry;
   return <article className="nbc-row">
@@ -81,6 +81,9 @@ function RankingRow({ entry, forms, filter }) {
       <span aria-hidden="true">{open ? '−' : '+'}</span>
     </button>
     {open && (children ? <div className="nbc-children">
+      {onBrowseMicro && <button type="button" className="nb-stem-toggle" onClick={onBrowseMicro}>
+        Browse microbiology by topic
+      </button>}
       {children.map(child => <RankingRow key={child.name} entry={child} forms={forms} filter={filter} />)}
     </div> : <>
       <QuickReview card={card} />
@@ -95,6 +98,13 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
   const [mode, setMode] = useState('concept');
   const [microGroup, setMicroGroup] = useState('');
   const micro = mode === 'microbiology';
+  const viewsRef = useRef(null);
+  function changeView(key) {
+    setMode(key);
+    setQuery('');
+    setMicroGroup('');
+    viewsRef.current?.scrollIntoView({ block: 'nearest' });
+  }
   const unit = micro ? 'concept' : mode;
   const { rows, covered } = useMemo(() => rankConcepts(index.entries, review, mode, filter, microGroup),
     [mode, filter, microGroup]);
@@ -111,10 +121,11 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
       <h1>Analysis of <span className="nb-grad">NBMEs &amp; Free 120</span></h1>
       <p>Compare question frequency, then open a concept for a short practice question and its source forms.</p>
     </header>
-    <div className="nbc-views" role="group" aria-label="Analyze by">
+    <div ref={viewsRef} className="nbc-views" role="group" aria-label="Analyze by">
       {Object.entries(views).map(([key, label]) => <button type="button" key={key}
-        aria-pressed={mode === key} onClick={() => { setMode(key); setQuery(''); setMicroGroup(''); }}>{label}</button>)}
+        aria-pressed={(micro ? 'subject' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
     </div>
+    {micro && <h2 className="nb-sec-h">Microbiology</h2>}
     {micro && <div className="nbc-groups" role="group" aria-label="Microbiology topics">
       {['', ...microGroups].map(group => <button type="button" key={group}
         aria-pressed={microGroup === group} onClick={() => setMicroGroup(group)}>
@@ -141,6 +152,7 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
       }}>Clear filters</button>}
     </div>
     {!results.length && <p>No matches. Try a different search or form.</p>}
-    {results.map(entry => <RankingRow key={filter + mode + entry.name} entry={entry} forms={forms} filter={filter} />)}
+    {results.map(entry => <RankingRow key={filter + mode + entry.name} entry={entry} forms={forms} filter={filter}
+      onBrowseMicro={mode === 'subject' && entry.name === 'Microbiology' ? () => changeView('microbiology') : undefined} />)}
   </div>;
 }
