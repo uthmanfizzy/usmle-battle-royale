@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import index from '../data/nbme/stepOneConcepts.json';
+import review from '../data/nbme/conceptReview.json';
+import { rankConcepts } from '../data/nbme/rankConcepts.mjs';
 import NbmeScan from './NbmeScan';
 import './NbmeConcepts.css';
 
 const total = Object.values(index.forms).reduce((sum, count) => sum + count, 0);
-const ranked = index.entries.map((entry, i) => ({ ...entry, rank: i + 1 }));
+const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects' };
 
 function Preview({ form, id }) {
   const [question, setQuestion] = useState(null);
@@ -49,27 +51,47 @@ function Sources({ refs, forms, filter }) {
   </div>;
 }
 
-function Concept({ entry, forms, filter }) {
+function QuickReview({ card }) {
+  return <div className="nbc-review">
+    <small>{[card.system, card.subject].filter(Boolean).join(' · ')}</small>
+    <p>{card.question}</p>
+    <details>
+      <summary><span>Show answer</span><span>Hide answer</span></summary>
+      <strong>{card.answer}</strong>
+    </details>
+  </div>;
+}
+
+function RankingRow({ entry, forms, filter }) {
   const [open, setOpen] = useState(false);
-  const { name, count, refs, rank } = entry;
+  const { name, count, refs, rank, formCount, children, card } = entry;
   return <article className="nbc-row">
     <button type="button" className="nbc-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
       <span className="nbc-rank">#{rank}</span>
       <span className="nbc-name">{name}
-        <span className="nbc-track" aria-hidden="true"><span style={{ width: count / ranked[0].count * 100 + '%' }} /></span>
+        <span className="nbc-track" aria-hidden="true"><span style={{ width: entry.width + '%' }} /></span>
       </span>
-      <span className="nbc-count"><b>{count} questions</b>{Object.keys(refs).length} forms</span>
+      <span className="nbc-count"><b>{count} {count === 1 ? 'question' : 'questions'}</b>
+        {formCount} {formCount === 1 ? 'form' : 'forms'}</span>
       <span aria-hidden="true">{open ? '−' : '+'}</span>
     </button>
-    {open && <Sources refs={refs} forms={forms} filter={filter} />}
+    {open && (children ? <div className="nbc-children">
+      {children.map(child => <RankingRow key={child.name} entry={child} forms={forms} filter={filter} />)}
+    </div> : <>
+      <QuickReview card={card} />
+      <Sources refs={refs} forms={forms} filter={filter} />
+    </>)}
   </article>;
 }
 
 export default function NbmeConcepts({ forms, onBack, topRight }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
+  const [mode, setMode] = useState('concept');
+  const { rows, covered } = useMemo(() => rankConcepts(index.entries, review, mode, filter), [mode, filter]);
+  const search = 'Search ' + mode + 's';
   const term = query.trim().toLowerCase();
-  const results = ranked.filter(e => (!filter || e.refs[filter]) && e.name.toLowerCase().includes(term));
+  const results = rows.filter(e => e.name.toLowerCase().includes(term));
   return <div className="nb-page">
     <div className="nb-topline">
       <button type="button" className="nb-back" onClick={onBack}>← Practice Forms</button>
@@ -77,13 +99,19 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
     </div>
     <header className="nb-hero">
       <span className="nb-eyebrow">Step 1 · {forms.length} NBME forms</span>
-      <h1>Repeated <span className="nb-grad">concepts</span></h1>
-      <p>These concepts appear on at least two forms. Expand a concept to see where it came up.</p>
-      <p className="nbc-coverage">Matched {index.matched.toLocaleString()} of {total.toLocaleString()} questions.
-        A question can cover several concepts. Automated matches from stems, keys and explanations may miss or misclassify topics.</p>
+      <h1>Analysis of <span className="nb-grad">NBMEs</span></h1>
+      <p>Compare question frequency, then open a concept for a short practice question and its source forms.</p>
     </header>
+    <div className="nbc-views" role="group" aria-label="Analyze by">
+      {Object.entries(views).map(([key, label]) => <button type="button" key={key}
+        aria-pressed={mode === key} onClick={() => { setMode(key); setQuery(''); }}>{label}</button>)}
+    </div>
+    <p className="nbc-coverage">Based on {covered.toLocaleString()} of {(index.forms[filter] ?? total).toLocaleString()} questions
+      {' '}linked to concepts found on two or more forms. Matches are estimates.
+      {mode !== 'concept' && ' Each question counts once per ' + mode + ' and may appear in several.'}
+      {mode === 'system' && ' General topics without a specific system are excluded.'}</p>
     <div className="nbc-controls">
-      <input type="search" aria-label="Search concepts" placeholder="Search concepts" value={query}
+      <input type="search" aria-label={search} placeholder={search} value={query}
         onChange={event => setQuery(event.target.value)} />
       <select aria-label="Filter by form" value={filter} onChange={event => setFilter(event.target.value)}>
         <option value="">All forms</option>
@@ -91,12 +119,12 @@ export default function NbmeConcepts({ forms, onBack, topRight }) {
       </select>
     </div>
     <div className="nbc-meta">
-      <span role="status">{results.length} {results.length === 1 ? 'concept' : 'concepts'} · Ranked by question count across all forms</span>
+      <span role="status">{results.length} {mode}{results.length === 1 ? '' : 's'} · Ranked by question count {filter ? 'on NBME ' + filter : 'across all forms'}</span>
       {(filter || query) && <button type="button" className="nb-back" onClick={() => {
         setQuery(''); setFilter('');
       }}>Clear filters</button>}
     </div>
-    {!results.length && <p>No matches. Try a different concept or form.</p>}
-    {results.map(entry => <Concept key={entry.name} entry={entry} forms={forms} filter={filter} />)}
+    {!results.length && <p>No matches. Try a different search or form.</p>}
+    {results.map(entry => <RankingRow key={filter + mode + entry.name} entry={entry} forms={forms} filter={filter} />)}
   </div>;
 }

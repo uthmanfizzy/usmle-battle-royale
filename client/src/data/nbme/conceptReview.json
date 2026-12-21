@@ -1,0 +1,1964 @@
+{
+  "Sensitivity and specificity": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which metric measures the fraction of sick patients who test positive?",
+    "answer": "Sensitivity"
+  },
+  "Predictive values": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "What happens to positive predictive value as prevalence rises at fixed test performance?",
+    "answer": "It increases"
+  },
+  "Relative risk": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "How do you calculate relative risk?",
+    "answer": "Risk in exposed people divided by risk in unexposed people"
+  },
+  "Odds ratios": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which association measure compares exposure odds in cases and controls?",
+    "answer": "Odds ratio"
+  },
+  "Absolute risk reduction and NNT": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "An intervention lowers risk from 8% to 6%. How many patients must be treated to prevent one event?",
+    "answer": "50 (1 ÷ 0.02)"
+  },
+  "Statistical power and errors": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which error means missing a true effect?",
+    "answer": "Type II error (β)"
+  },
+  "Confidence intervals": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which null value must a 95% confidence interval for a risk ratio exclude for two-sided significance at 5%?",
+    "answer": "1"
+  },
+  "Study design — cohort studies": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which design groups people by exposure and tracks incident disease?",
+    "answer": "Cohort study"
+  },
+  "Study design — case-control studies": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which study begins with disease status and compares prior exposures?",
+    "answer": "Case-control study"
+  },
+  "Study design — randomized trials": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Why randomly assign treatment groups?",
+    "answer": "To balance known and unknown confounders on average"
+  },
+  "Study design — cross-sectional studies": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which study measures exposure and outcome at one point in time?",
+    "answer": "Cross-sectional study"
+  },
+  "Confounding": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Can a variable on the causal pathway be a confounder of that same effect?",
+    "answer": "No, it is a mediator"
+  },
+  "Normal distributions": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Roughly what fraction of a normal distribution lies within two standard deviations of the mean?",
+    "answer": "95%"
+  },
+  "Stages of change": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "A smoker intends to quit next week and has bought patches. Which stage?",
+    "answer": "Preparation"
+  },
+  "Informed consent": {
+    "system": null,
+    "subject": "Behavioral science & ethics",
+    "question": "What alternatives should informed consent cover?",
+    "answer": "Reasonable options, including declining treatment"
+  },
+  "Decision-making capacity": {
+    "system": null,
+    "subject": "Behavioral science & ethics",
+    "question": "What four abilities support decision-making capacity?",
+    "answer": "Understanding, appreciation, reasoning and communicating a choice"
+  },
+  "Defense mechanisms": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "A patient attributes their own hostility to others. Which defense is this?",
+    "answer": "Projection"
+  },
+  "Major depressive disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "How long must symptoms persist for a major depressive episode?",
+    "answer": "At least two weeks"
+  },
+  "Bipolar disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Which episode distinguishes bipolar I from bipolar II?",
+    "answer": "A manic episode"
+  },
+  "Schizophrenia spectrum": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "How long must continuous signs persist for schizophrenia?",
+    "answer": "At least six months"
+  },
+  "Panic disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "After recurrent unexpected panic attacks, how long must worry or maladaptive behavior persist?",
+    "answer": "At least one month"
+  },
+  "ADHD": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Before what age must several ADHD symptoms have appeared?",
+    "answer": "Age 12"
+  },
+  "Borderline personality disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Which defense underlies alternating idealization and devaluation?",
+    "answer": "Splitting"
+  },
+  "Anorexia nervosa": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "What weight finding distinguishes anorexia nervosa from bulimia nervosa?",
+    "answer": "Significantly low body weight"
+  },
+  "Bulimia nervosa": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Which acid–base disorder follows repeated self-induced vomiting?",
+    "answer": "Hypochloremic metabolic alkalosis"
+  },
+  "Opioid intoxication and withdrawal": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "Which pupil change suggests opioid withdrawal?",
+    "answer": "Mydriasis"
+  },
+  "Alcohol withdrawal": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "Which drug class usually prevents alcohol withdrawal seizures?",
+    "answer": "Benzodiazepines"
+  },
+  "Cocaine effects": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "How does cocaine increase synaptic dopamine?",
+    "answer": "It blocks dopamine reuptake"
+  },
+  "Antipsychotic adverse effects": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "Which dopamine pathway causes parkinsonism when blocked by antipsychotics?",
+    "answer": "Nigrostriatal pathway"
+  },
+  "Serotonergic antidepressants": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "Which transporter do SSRIs inhibit?",
+    "answer": "Serotonin transporter (SERT)"
+  },
+  "Tricyclic antidepressants": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "What causes QRS widening in tricyclic overdose?",
+    "answer": "Fast cardiac sodium channel blockade"
+  },
+  "Benzodiazepines": {
+    "system": "Behavioral health",
+    "subject": "Pharmacology",
+    "question": "How do benzodiazepines alter GABA-A channel opening?",
+    "answer": "They increase opening frequency in response to GABA"
+  },
+  "Parkinson disease": {
+    "system": "Nervous system & special senses",
+    "subject": "Pathology",
+    "question": "Which midbrain region loses dopaminergic neurons?",
+    "answer": "Substantia nigra pars compacta"
+  },
+  "Huntington disease": {
+    "system": "Nervous system & special senses",
+    "subject": "Genetics",
+    "question": "Which repeat expands in the HTT gene?",
+    "answer": "CAG"
+  },
+  "Multiple sclerosis": {
+    "system": "Nervous system & special senses",
+    "subject": "Pathology",
+    "question": "Which cells make the myelin damaged in multiple sclerosis?",
+    "answer": "Oligodendrocytes"
+  },
+  "Myasthenia gravis": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "What is the most common antibody target in myasthenia gravis?",
+    "answer": "Postsynaptic nicotinic acetylcholine receptors"
+  },
+  "Duchenne and Becker dystrophy": {
+    "system": "Musculoskeletal",
+    "subject": "Genetics",
+    "question": "Why is Becker dystrophy often milder than Duchenne?",
+    "answer": "Partially functional dystrophin remains"
+  },
+  "Antiseizure drugs": {
+    "system": "Nervous system & special senses",
+    "subject": "Pharmacology",
+    "question": "Which current does ethosuximide suppress in absence seizures?",
+    "answer": "Thalamic T-type calcium current"
+  },
+  "Cerebral artery territories": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which artery supplies the medial motor cortex controlling the leg?",
+    "answer": "Anterior cerebral artery"
+  },
+  "Intracranial hemorrhage": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which vessel typically ruptures in a temporal epidural hematoma?",
+    "answer": "Middle meningeal artery"
+  },
+  "Visual pathways": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Where does a lesion cause bitemporal hemianopia?",
+    "answer": "Optic chiasm"
+  },
+  "Spinal cord tracts": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which spinal tract carries vibration and conscious proprioception?",
+    "answer": "Dorsal columns"
+  },
+  "Cerebellar function": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which cerebellar region is linked to truncal ataxia?",
+    "answer": "Vermis"
+  },
+  "Hydrocephalus": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which ventricles enlarge with cerebral aqueduct obstruction?",
+    "answer": "Both lateral ventricles and the third ventricle"
+  },
+  "Brachial plexus injury": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which roots are injured in classic Erb palsy?",
+    "answer": "C5–C6"
+  },
+  "Median nerve injury": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which thumb movement weakens in advanced carpal tunnel syndrome?",
+    "answer": "Opposition"
+  },
+  "Ulnar nerve injury": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which nerve supplies the interossei that spread the fingers?",
+    "answer": "Ulnar nerve"
+  },
+  "Common fibular nerve injury": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which two ankle movements weaken after a fibular neck injury?",
+    "answer": "Dorsiflexion and eversion"
+  },
+  "Rotator cuff": {
+    "system": "Musculoskeletal",
+    "subject": "Anatomy & embryology",
+    "question": "Which muscle initiates arm abduction?",
+    "answer": "Supraspinatus"
+  },
+  "Inguinal and femoral hernias": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Anatomy & embryology",
+    "question": "Where is an indirect inguinal hernia relative to the inferior epigastric vessels?",
+    "answer": "Lateral"
+  },
+  "Aortic stenosis": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Where does the systolic murmur of aortic stenosis typically radiate?",
+    "answer": "Carotid arteries"
+  },
+  "Aortic regurgitation": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Why does chronic aortic regurgitation widen pulse pressure?",
+    "answer": "Increased stroke volume and diastolic runoff into the left ventricle"
+  },
+  "Mitral regurgitation and prolapse": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "How does standing affect the click of mitral valve prolapse?",
+    "answer": "It occurs earlier in systole"
+  },
+  "Infective endocarditis": {
+    "system": "Cardiovascular",
+    "subject": "Microbiology",
+    "question": "Which organism commonly causes right-sided endocarditis in people who inject drugs?",
+    "answer": "Staphylococcus aureus"
+  },
+  "Rheumatic fever": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "What mechanism links streptococcal pharyngitis to rheumatic carditis?",
+    "answer": "Molecular mimicry"
+  },
+  "Myocardial infarction": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Which cells dominate an infarct about two days after coronary occlusion?",
+    "answer": "Neutrophils"
+  },
+  "Heart failure": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "What raises pulmonary capillary hydrostatic pressure in left heart failure?",
+    "answer": "Elevated left atrial pressure"
+  },
+  "Hypertrophic cardiomyopathy": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "What happens to the obstructive murmur during the strain phase of Valsalva?",
+    "answer": "It becomes louder as preload falls"
+  },
+  "Dilated cardiomyopathy": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Which ventricular function is primarily impaired in dilated cardiomyopathy?",
+    "answer": "Systolic contraction"
+  },
+  "Pericarditis": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Which position typically relieves pericarditic pain?",
+    "answer": "Sitting up and leaning forward"
+  },
+  "Cardiac tamponade": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Which inspiratory blood pressure change defines pulsus paradoxus?",
+    "answer": "Systolic pressure falls by more than 10 mmHg"
+  },
+  "Aortic dissection": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Through which aortic layer does blood dissect?",
+    "answer": "Tunica media"
+  },
+  "Aortic aneurysm": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "Where do abdominal aortic aneurysms most commonly form?",
+    "answer": "Below the renal arteries"
+  },
+  "Atherosclerosis": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "How do macrophages become foam cells?",
+    "answer": "Scavenger receptors take up modified LDL"
+  },
+  "Ventricular septal defect": {
+    "system": "Cardiovascular",
+    "subject": "Anatomy & embryology",
+    "question": "Where is a small VSD murmur usually loudest?",
+    "answer": "Lower left sternal border"
+  },
+  "Atrial septal defect": {
+    "system": "Cardiovascular",
+    "subject": "Anatomy & embryology",
+    "question": "Which characteristic heart sound accompanies a significant ASD?",
+    "answer": "Wide, fixed splitting of S2"
+  },
+  "Patent ductus arteriosus": {
+    "system": "Cardiovascular",
+    "subject": "Anatomy & embryology",
+    "question": "Which vessels are connected by the ductus arteriosus?",
+    "answer": "Pulmonary artery and descending aorta"
+  },
+  "Coarctation of the aorta": {
+    "system": "Cardiovascular",
+    "subject": "Anatomy & embryology",
+    "question": "How do leg pressures compare with arm pressures in classic aortic coarctation?",
+    "answer": "Leg pressures are lower"
+  },
+  "Cardiac output and stroke volume": {
+    "system": "Cardiovascular",
+    "subject": "Physiology",
+    "question": "What determines cardiac output?",
+    "answer": "Heart rate × stroke volume"
+  },
+  "Preload and afterload": {
+    "system": "Cardiovascular",
+    "subject": "Physiology",
+    "question": "At fixed preload and contractility, how does increased afterload affect stroke volume?",
+    "answer": "It decreases"
+  },
+  "Baroreceptor reflex": {
+    "system": "Cardiovascular",
+    "subject": "Physiology",
+    "question": "What happens to carotid sinus firing when arterial pressure rises?",
+    "answer": "Firing increases"
+  },
+  "β-blockers": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Which receptor mediates reduced heart rate with metoprolol?",
+    "answer": "Cardiac β1 receptors"
+  },
+  "ACE inhibitors and ARBs": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Why is dry cough more common with ACE inhibitors than ARBs?",
+    "answer": "ACE inhibition reduces bradykinin breakdown"
+  },
+  "Calcium channel blockers": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Which calcium channel blockers slow AV nodal conduction?",
+    "answer": "Verapamil and diltiazem"
+  },
+  "Digoxin": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Which membrane pump does digoxin inhibit?",
+    "answer": "Na⁺/K⁺-ATPase"
+  },
+  "Antiarrhythmic drugs": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Which antiarrhythmic class primarily blocks potassium channels?",
+    "answer": "Class III"
+  },
+  "Statins": {
+    "system": "Cardiovascular",
+    "subject": "Pharmacology",
+    "question": "Which enzyme do statins inhibit?",
+    "answer": "HMG-CoA reductase"
+  },
+  "Venous thromboembolism": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "What are the three components of Virchow’s triad?",
+    "answer": "Stasis, endothelial injury and hypercoagulability"
+  },
+  "Asthma": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "What happens to FEV1/FVC during acute bronchoconstriction?",
+    "answer": "It falls"
+  },
+  "COPD and emphysema": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "Why does emphysema increase lung compliance?",
+    "answer": "Alveolar destruction reduces elastic recoil"
+  },
+  "Pulmonary fibrosis": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "How does fibrosis change lung compliance?",
+    "answer": "It decreases compliance"
+  },
+  "Sarcoidosis": {
+    "system": "Immune system",
+    "subject": "Pathology",
+    "question": "Which granulomas are typical of sarcoidosis?",
+    "answer": "Noncaseating granulomas"
+  },
+  "Pulmonary surfactant": {
+    "system": "Respiratory",
+    "subject": "Physiology",
+    "question": "Which cells produce alveolar surfactant?",
+    "answer": "Type II pneumocytes"
+  },
+  "ARDS": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "What is the classic histologic finding in early ARDS?",
+    "answer": "Diffuse alveolar damage with hyaline membranes"
+  },
+  "Ventilation and perfusion": {
+    "system": "Respiratory",
+    "subject": "Physiology",
+    "question": "What happens to V/Q in a ventilated alveolus with no perfusion?",
+    "answer": "It approaches infinity (dead space)"
+  },
+  "Oxygen–hemoglobin dissociation": {
+    "system": "Respiratory",
+    "subject": "Physiology",
+    "question": "What does increased 2,3-BPG do to hemoglobin oxygen affinity?",
+    "answer": "It decreases affinity and shifts the curve right"
+  },
+  "Lung volumes and spirometry": {
+    "system": "Respiratory",
+    "subject": "Physiology",
+    "question": "Which volume remains after maximal expiration?",
+    "answer": "Residual volume"
+  },
+  "Small cell lung cancer": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "Which hormone can cause hyponatremia in small cell lung cancer?",
+    "answer": "Ectopic ADH"
+  },
+  "Mesothelioma": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "Which occupational exposure strongly predisposes to pleural mesothelioma?",
+    "answer": "Asbestos"
+  },
+  "Renal clearance and GFR": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "Why does inulin clearance measure GFR?",
+    "answer": "Inulin is freely filtered without tubular reabsorption or secretion"
+  },
+  "Acid–base disorders": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "How do the lungs compensate for metabolic acidosis?",
+    "answer": "Hyperventilation lowers PaCO₂"
+  },
+  "Acute tubular necrosis": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "Which urinary casts suggest acute tubular necrosis?",
+    "answer": "Muddy brown granular casts"
+  },
+  "Nephrotic syndrome": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "What causes the low plasma oncotic pressure of nephrotic syndrome?",
+    "answer": "Urinary albumin loss"
+  },
+  "Nephritic syndrome": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "Which urinary casts strongly suggest glomerulonephritis?",
+    "answer": "Red blood cell casts"
+  },
+  "Kidney stones": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "Which stones form envelope-shaped crystals?",
+    "answer": "Calcium oxalate"
+  },
+  "Renal cell carcinoma": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "Which hormone can cause erythrocytosis in renal cell carcinoma?",
+    "answer": "Erythropoietin"
+  },
+  "Polycystic kidney disease": {
+    "system": "Renal & urinary",
+    "subject": "Genetics",
+    "question": "Which cerebral vascular lesion is associated with ADPKD?",
+    "answer": "Saccular aneurysm"
+  },
+  "Renal tubular acidosis": {
+    "system": "Renal & urinary",
+    "subject": "Pathology",
+    "question": "Which tubular defect causes type 1 renal tubular acidosis?",
+    "answer": "Impaired distal hydrogen ion secretion"
+  },
+  "Renin–angiotensin–aldosterone system": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "Which arteriole does moderate angiotensin II preferentially constrict?",
+    "answer": "Efferent arteriole"
+  },
+  "ADH and water balance": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "Which water channel does ADH insert into the apical membrane of principal cells?",
+    "answer": "Aquaporin-2"
+  },
+  "Loop diuretics": {
+    "system": "Renal & urinary",
+    "subject": "Pharmacology",
+    "question": "Which transporter does furosemide block?",
+    "answer": "NKCC2 in the thick ascending limb"
+  },
+  "Thiazide diuretics": {
+    "system": "Renal & urinary",
+    "subject": "Pharmacology",
+    "question": "How do thiazides affect urinary calcium?",
+    "answer": "They decrease calcium excretion"
+  },
+  "Potassium-sparing diuretics": {
+    "system": "Renal & urinary",
+    "subject": "Pharmacology",
+    "question": "Which channel does amiloride block?",
+    "answer": "Epithelial sodium channel (ENaC)"
+  },
+  "Potassium homeostasis": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "How does insulin lower plasma potassium?",
+    "answer": "It stimulates cellular uptake via Na⁺/K⁺-ATPase"
+  },
+  "Urinary tract infections": {
+    "system": "Renal & urinary",
+    "subject": "Microbiology",
+    "question": "Which organism causes most uncomplicated cystitis?",
+    "answer": "Escherichia coli"
+  },
+  "Diabetic ketoacidosis": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Why is total body potassium low in DKA despite a normal or high serum level?",
+    "answer": "Osmotic diuresis causes urinary potassium loss"
+  },
+  "Insulin action and secretion": {
+    "system": "Endocrine",
+    "subject": "Physiology",
+    "question": "Which β-cell channel closes as ATP rises after glucose uptake?",
+    "answer": "ATP-sensitive potassium channel"
+  },
+  "Diabetes mellitus": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Which cells are destroyed in autoimmune type 1 diabetes?",
+    "answer": "Pancreatic β cells"
+  },
+  "Antidiabetic drugs": {
+    "system": "Endocrine",
+    "subject": "Pharmacology",
+    "question": "How does metformin primarily lower fasting glucose?",
+    "answer": "It reduces hepatic glucose production"
+  },
+  "Hyperthyroidism and Graves disease": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Which receptor do Graves antibodies stimulate?",
+    "answer": "TSH receptor"
+  },
+  "Hypothyroidism and Hashimoto thyroiditis": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "What are the TSH and free T4 levels in overt primary hypothyroidism?",
+    "answer": "High TSH and low free T4"
+  },
+  "Parathyroid hormone and calcium": {
+    "system": "Endocrine",
+    "subject": "Physiology",
+    "question": "How does PTH affect proximal tubular phosphate reabsorption?",
+    "answer": "It decreases reabsorption"
+  },
+  "Cushing syndrome": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Which screening test checks whether a glucocorticoid suppresses overnight cortisol production?",
+    "answer": "Low-dose dexamethasone suppression test"
+  },
+  "Congenital adrenal hyperplasia": {
+    "system": "Endocrine",
+    "subject": "Genetics",
+    "question": "Which precursor accumulates in 21-hydroxylase deficiency?",
+    "answer": "17-hydroxyprogesterone"
+  },
+  "Pheochromocytoma": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Which adrenergic blockade must precede β blockade in pheochromocytoma?",
+    "answer": "α blockade"
+  },
+  "Growth hormone and acromegaly": {
+    "system": "Endocrine",
+    "subject": "Pathology",
+    "question": "Which stable growth factor is used to screen for acromegaly?",
+    "answer": "IGF-1"
+  },
+  "Prolactin regulation": {
+    "system": "Endocrine",
+    "subject": "Physiology",
+    "question": "Which hypothalamic signal normally inhibits prolactin release?",
+    "answer": "Dopamine"
+  },
+  "Polycystic ovary syndrome": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Why does chronic anovulation in PCOS raise endometrial cancer risk?",
+    "answer": "Estrogen acts without cyclic progesterone"
+  },
+  "Menstrual cycle and ovulation": {
+    "system": "Reproductive & breast",
+    "subject": "Physiology",
+    "question": "Which hormonal surge triggers ovulation?",
+    "answer": "LH surge"
+  },
+  "Endometriosis": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "What tissue is found outside the uterus in endometriosis?",
+    "answer": "Endometrial-like glands and stroma"
+  },
+  "Endometrial hyperplasia and cancer": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Which hormone opposes estrogen-driven endometrial proliferation?",
+    "answer": "Progesterone"
+  },
+  "Cervical dysplasia and HPV": {
+    "system": "Reproductive & breast",
+    "subject": "Microbiology",
+    "question": "Which tumor suppressor is degraded by high-risk HPV E6?",
+    "answer": "p53"
+  },
+  "Breast cancer": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Loss of which adhesion protein is typical of invasive lobular carcinoma?",
+    "answer": "E-cadherin"
+  },
+  "Ectopic pregnancy": {
+    "system": "Reproductive & breast",
+    "subject": "Anatomy & embryology",
+    "question": "Where do most tubal ectopic pregnancies implant?",
+    "answer": "Ampulla"
+  },
+  "Preeclampsia and eclampsia": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "What distinguishes eclampsia from preeclampsia?",
+    "answer": "New seizures without another explanation"
+  },
+  "Placental disorders": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Which placental disorder classically causes painless third-trimester bleeding?",
+    "answer": "Placenta previa"
+  },
+  "Gestational trophoblastic disease": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Which parent usually supplies all nuclear DNA in a complete mole?",
+    "answer": "The father"
+  },
+  "Androgen signaling": {
+    "system": "Reproductive & breast",
+    "subject": "Physiology",
+    "question": "Which enzyme converts testosterone to DHT?",
+    "answer": "5α-reductase"
+  },
+  "Benign prostatic hyperplasia": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Which prostatic zone enlarges in BPH?",
+    "answer": "Transition zone"
+  },
+  "Prostate cancer": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Where do most prostatic adenocarcinomas originate?",
+    "answer": "Peripheral zone"
+  },
+  "Testicular tumors": {
+    "system": "Reproductive & breast",
+    "subject": "Pathology",
+    "question": "Which serum marker is typically elevated in a yolk sac tumor?",
+    "answer": "Alpha-fetoprotein"
+  },
+  "Gastroesophageal reflux and Barrett esophagus": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which cells identify intestinal metaplasia in Barrett esophagus?",
+    "answer": "Goblet cells"
+  },
+  "Achalasia": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which inhibitory neurotransmitters are lost in achalasia?",
+    "answer": "Nitric oxide and VIP"
+  },
+  "Peptic ulcers and H. pylori": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Microbiology",
+    "question": "Which enzyme helps H. pylori survive gastric acid?",
+    "answer": "Urease"
+  },
+  "Acid suppression": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pharmacology",
+    "question": "Which pump is irreversibly inhibited by omeprazole?",
+    "answer": "Parietal cell H⁺/K⁺-ATPase"
+  },
+  "Celiac disease": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which serologic test screens for celiac disease in patients with normal IgA?",
+    "answer": "IgA anti-tissue transglutaminase"
+  },
+  "Inflammatory bowel disease": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which inflammatory bowel disease causes transmural skip lesions?",
+    "answer": "Crohn disease"
+  },
+  "Colorectal cancer and polyposis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Genetics",
+    "question": "Which tumor suppressor is mutated in familial adenomatous polyposis?",
+    "answer": "APC"
+  },
+  "Acute appendicitis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Anatomy & embryology",
+    "question": "Why is early appendicitis pain perceived near the umbilicus?",
+    "answer": "Midgut visceral afferents enter at T10"
+  },
+  "Pancreatitis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which prematurely activated pancreatic enzyme triggers autodigestion?",
+    "answer": "Trypsin"
+  },
+  "Gallstones and cholecystitis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which duct is usually obstructed in acute calculous cholecystitis?",
+    "answer": "Cystic duct"
+  },
+  "Portal hypertension and cirrhosis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Anatomy & embryology",
+    "question": "Which portal tributary feeds distal esophageal varices?",
+    "answer": "Left gastric vein"
+  },
+  "Bilirubin metabolism": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Physiology",
+    "question": "Which enzyme conjugates bilirubin in hepatocytes?",
+    "answer": "UDP-glucuronosyltransferase (UGT1A1)"
+  },
+  "Hepatitis B": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Microbiology",
+    "question": "Which antibody identifies recent infection during the hepatitis B window period?",
+    "answer": "IgM anti-HBc"
+  },
+  "Hepatitis C": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Microbiology",
+    "question": "Which test confirms current hepatitis C infection after a positive antibody test?",
+    "answer": "HCV RNA testing"
+  },
+  "Hemochromatosis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Which iron-regulating hormone is inappropriately low in HFE hemochromatosis?",
+    "answer": "Hepcidin"
+  },
+  "Iron deficiency anemia": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "How does total iron-binding capacity change in uncomplicated iron deficiency?",
+    "answer": "It rises"
+  },
+  "Vitamin B12 deficiency": {
+    "system": "Blood & lymphatic",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which metabolite rises in B12 deficiency but usually stays normal in folate deficiency?",
+    "answer": "Methylmalonic acid"
+  },
+  "Folate metabolism": {
+    "system": "Blood & lymphatic",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which DNA precursor requires folate for synthesis from dUMP?",
+    "answer": "Thymidylate (dTMP)"
+  },
+  "Sickle cell disease": {
+    "system": "Blood & lymphatic",
+    "subject": "Genetics",
+    "question": "Which amino acid replaces glutamate at position 6 of mature β-globin in HbS?",
+    "answer": "Valine"
+  },
+  "Thalassemia": {
+    "system": "Blood & lymphatic",
+    "subject": "Genetics",
+    "question": "Which hemoglobin fraction typically rises in β-thalassemia trait?",
+    "answer": "HbA₂"
+  },
+  "G6PD deficiency": {
+    "system": "Blood & lymphatic",
+    "subject": "Biochemistry & cell biology",
+    "question": "Why do G6PD-deficient red cells struggle with oxidative stress?",
+    "answer": "Low NADPH limits regeneration of reduced glutathione"
+  },
+  "Hereditary spherocytosis": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which red cell membrane proteins are commonly defective in hereditary spherocytosis?",
+    "answer": "Ankyrin or spectrin"
+  },
+  "Hemophilia": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which factor is deficient in hemophilia A?",
+    "answer": "Factor VIII"
+  },
+  "Von Willebrand disease": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which platelet receptor binds von Willebrand factor during adhesion?",
+    "answer": "Glycoprotein Ib"
+  },
+  "Thrombotic microangiopathy": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Severe deficiency of which protease causes TTP?",
+    "answer": "ADAMTS13"
+  },
+  "Disseminated intravascular coagulation": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Why does fibrinogen fall in acute DIC?",
+    "answer": "Widespread clotting consumes it"
+  },
+  "Platelet function": {
+    "system": "Blood & lymphatic",
+    "subject": "Physiology",
+    "question": "Which receptor binds fibrinogen to bridge activated platelets?",
+    "answer": "Glycoprotein IIb/IIIa"
+  },
+  "Anticoagulants": {
+    "system": "Blood & lymphatic",
+    "subject": "Pharmacology",
+    "question": "Which enzyme does warfarin inhibit?",
+    "answer": "Vitamin K epoxide reductase"
+  },
+  "Multiple myeloma": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "What causes the punched-out bone lesions of multiple myeloma?",
+    "answer": "Increased osteoclast activity with impaired bone formation"
+  },
+  "Hodgkin lymphoma": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which markers are typical of classic Reed–Sternberg cells?",
+    "answer": "CD15 and CD30"
+  },
+  "Non-Hodgkin lymphoma": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which oncogene moves next to the immunoglobulin heavy-chain locus in classic Burkitt lymphoma?",
+    "answer": "MYC"
+  },
+  "Chronic myeloid leukemia": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which fusion protein results from the Philadelphia chromosome?",
+    "answer": "BCR-ABL1 tyrosine kinase"
+  },
+  "Acute myeloid leukemia": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which needle-shaped inclusions suggest myeloid blasts?",
+    "answer": "Auer rods"
+  },
+  "Lymphoid leukemias": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which nuclear enzyme marks immature lymphoblasts in ALL?",
+    "answer": "Terminal deoxynucleotidyl transferase (TdT)"
+  },
+  "Gout": {
+    "system": "Musculoskeletal",
+    "subject": "Pathology",
+    "question": "How do urate crystals appear under polarized light?",
+    "answer": "Needle-shaped with strong negative birefringence"
+  },
+  "Rheumatoid arthritis": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which antibody is more specific for rheumatoid arthritis than rheumatoid factor?",
+    "answer": "Anti-CCP"
+  },
+  "Osteoarthritis": {
+    "system": "Musculoskeletal",
+    "subject": "Pathology",
+    "question": "Which finger joints develop Heberden nodes?",
+    "answer": "Distal interphalangeal joints"
+  },
+  "Osteoporosis": {
+    "system": "Musculoskeletal",
+    "subject": "Pathology",
+    "question": "What happens to serum calcium in uncomplicated primary osteoporosis?",
+    "answer": "It usually remains normal"
+  },
+  "Bone remodeling": {
+    "system": "Musculoskeletal",
+    "subject": "Physiology",
+    "question": "Which ligand activates RANK to promote osteoclast differentiation?",
+    "answer": "RANKL"
+  },
+  "Osteogenesis imperfecta": {
+    "system": "Musculoskeletal",
+    "subject": "Genetics",
+    "question": "Which collagen type is usually defective in osteogenesis imperfecta?",
+    "answer": "Type I"
+  },
+  "Paget disease of bone": {
+    "system": "Musculoskeletal",
+    "subject": "Pathology",
+    "question": "Which serum enzyme rises in active Paget disease of bone?",
+    "answer": "Alkaline phosphatase"
+  },
+  "Systemic lupus erythematosus": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which antibody often tracks lupus nephritis activity?",
+    "answer": "Anti-double-stranded DNA"
+  },
+  "Systemic sclerosis": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which antibody is linked to limited cutaneous systemic sclerosis?",
+    "answer": "Anticentromere antibody"
+  },
+  "Vasculitis": {
+    "system": "Immune system",
+    "subject": "Pathology",
+    "question": "Which vasculitis causes jaw claudication and new temporal headache in older adults?",
+    "answer": "Giant cell arteritis"
+  },
+  "Psoriasis": {
+    "system": "Skin",
+    "subject": "Pathology",
+    "question": "Which cells form Munro microabscesses in psoriasis?",
+    "answer": "Neutrophils in the stratum corneum"
+  },
+  "Melanoma": {
+    "system": "Skin",
+    "subject": "Pathology",
+    "question": "Which measurement of melanoma depth predicts prognosis in localized disease?",
+    "answer": "Breslow thickness"
+  },
+  "Basal cell carcinoma": {
+    "system": "Skin",
+    "subject": "Pathology",
+    "question": "Which arrangement of nuclei surrounds basal cell carcinoma nests?",
+    "answer": "Peripheral palisading"
+  },
+  "Pemphigus and pemphigoid": {
+    "system": "Skin",
+    "subject": "Immunology",
+    "question": "Why are bullous pemphigoid blisters tense?",
+    "answer": "Cleavage occurs beneath the entire epidermis"
+  },
+  "Tuberculosis": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "Which cytokine activates macrophages to contain tuberculosis?",
+    "answer": "Interferon-γ"
+  },
+  "Staphylococcus aureus": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which clot-forming enzyme distinguishes S. aureus from most other staphylococci?",
+    "answer": "Coagulase"
+  },
+  "Streptococcus pneumoniae": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "Which virulence factor helps pneumococci resist phagocytosis?",
+    "answer": "Polysaccharide capsule"
+  },
+  "Group A streptococcus": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which antiphagocytic surface protein is linked to rheumatic fever?",
+    "answer": "M protein"
+  },
+  "Meningococcal infection": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which complement deficiencies predispose to recurrent invasive Neisseria infection?",
+    "answer": "Terminal complement components C5–C9"
+  },
+  "Gonorrhea": {
+    "system": "Reproductive & breast",
+    "subject": "Microbiology",
+    "question": "What morphology is typical on a urethral smear in symptomatic male gonorrhea?",
+    "answer": "Intracellular gram-negative diplococci"
+  },
+  "Chlamydia trachomatis": {
+    "system": "Reproductive & breast",
+    "subject": "Microbiology",
+    "question": "Which chlamydial form enters host cells?",
+    "answer": "Elementary body"
+  },
+  "Syphilis": {
+    "system": "Reproductive & breast",
+    "subject": "Microbiology",
+    "question": "Which lesion characterizes primary syphilis?",
+    "answer": "A typically painless chancre"
+  },
+  "Lyme disease": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which tick transmits Lyme disease in the northeastern US?",
+    "answer": "Ixodes scapularis"
+  },
+  "Escherichia coli": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which bacterial structure helps uropathogenic E. coli adhere to urinary epithelium?",
+    "answer": "Fimbriae"
+  },
+  "Pseudomonas aeruginosa": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which elongation factor is inactivated by Pseudomonas exotoxin A?",
+    "answer": "EF-2"
+  },
+  "Botulinum toxin": {
+    "system": "Nervous system & special senses",
+    "subject": "Microbiology",
+    "question": "Which transmitter release is blocked at the neuromuscular junction by botulinum toxin?",
+    "answer": "Acetylcholine"
+  },
+  "Tetanus": {
+    "system": "Nervous system & special senses",
+    "subject": "Microbiology",
+    "question": "Which inhibitory transmitters are blocked by tetanospasmin?",
+    "answer": "GABA and glycine"
+  },
+  "Legionella": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "Which culture medium supports Legionella growth?",
+    "answer": "Buffered charcoal yeast extract with cysteine and iron"
+  },
+  "Candida infections": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which Candida species commonly forms germ tubes in serum?",
+    "answer": "Candida albicans"
+  },
+  "Histoplasmosis": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "Where are small Histoplasma yeasts typically seen in tissue?",
+    "answer": "Inside macrophages"
+  },
+  "Cryptococcosis": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which fungal structure gives Cryptococcus its clear halo on India ink staining?",
+    "answer": "Polysaccharide capsule"
+  },
+  "Toxoplasmosis": {
+    "system": "Nervous system & special senses",
+    "subject": "Microbiology",
+    "question": "What brain imaging pattern suggests cerebral toxoplasmosis in advanced HIV?",
+    "answer": "Multiple ring-enhancing lesions, often in the basal ganglia"
+  },
+  "Malaria": {
+    "system": "Blood & lymphatic",
+    "subject": "Microbiology",
+    "question": "Which malaria species produces crescent-shaped gametocytes?",
+    "answer": "Plasmodium falciparum"
+  },
+  "Giardiasis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Microbiology",
+    "question": "What type of stool is typical after Giardia causes fat malabsorption?",
+    "answer": "Greasy, foul-smelling stool"
+  },
+  "HIV infection and treatment": {
+    "system": "Immune system",
+    "subject": "Microbiology",
+    "question": "Which HIV envelope protein binds CD4?",
+    "answer": "gp120"
+  },
+  "Epstein–Barr virus": {
+    "system": "Blood & lymphatic",
+    "subject": "Microbiology",
+    "question": "Which B-cell receptor binds EBV gp350?",
+    "answer": "CD21"
+  },
+  "Cytomegalovirus": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which inclusion is typical in CMV-infected cells?",
+    "answer": "An owl’s-eye intranuclear inclusion"
+  },
+  "Herpes simplex": {
+    "system": "Nervous system & special senses",
+    "subject": "Microbiology",
+    "question": "Where does oral HSV-1 typically establish latency?",
+    "answer": "Trigeminal ganglion"
+  },
+  "Varicella-zoster virus": {
+    "system": "Skin",
+    "subject": "Microbiology",
+    "question": "What causes a painful unilateral vesicular rash in a dermatome?",
+    "answer": "Reactivation of latent varicella-zoster virus"
+  },
+  "Influenza virus": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "What causes influenza A antigenic shift?",
+    "answer": "Reassortment of viral genome segments"
+  },
+  "Parvovirus B19": {
+    "system": "Blood & lymphatic",
+    "subject": "Microbiology",
+    "question": "Which cells does parvovirus B19 target to cause aplastic crisis?",
+    "answer": "Erythroid precursors"
+  },
+  "Bacterial cell wall synthesis": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "Which cell wall step do β-lactams block?",
+    "answer": "Peptidoglycan cross-linking by transpeptidases"
+  },
+  "Antibiotics targeting ribosomes": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "Which ribosomal subunit binds tetracyclines?",
+    "answer": "30S"
+  },
+  "Antimicrobial resistance": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "How does mecA confer methicillin resistance?",
+    "answer": "It encodes low-affinity PBP2a"
+  },
+  "Bacterial gene transfer": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which bacterial gene transfer mechanism uses a bacteriophage?",
+    "answer": "Transduction"
+  },
+  "Type I hypersensitivity": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "What triggers mast cell degranulation in immediate hypersensitivity?",
+    "answer": "Allergen cross-linking of surface-bound IgE"
+  },
+  "Type III hypersensitivity": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "What deposits in tissues in type III hypersensitivity?",
+    "answer": "Antigen–antibody complexes"
+  },
+  "Type IV hypersensitivity": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which cells mediate allergic contact dermatitis?",
+    "answer": "Sensitized T cells"
+  },
+  "Complement pathway": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which complement fragment is a potent neutrophil chemoattractant?",
+    "answer": "C5a"
+  },
+  "Antigen presentation": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which MHC class presents peptides to CD8 T cells?",
+    "answer": "MHC class I"
+  },
+  "T-cell immunity": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which costimulatory receptor on naïve T cells binds B7?",
+    "answer": "CD28"
+  },
+  "Humoral immunity": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which antibody class crosses the placenta?",
+    "answer": "IgG"
+  },
+  "Chronic granulomatous disease": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which defective enzyme impairs the respiratory burst in classic CGD?",
+    "answer": "NADPH oxidase"
+  },
+  "Primary immunodeficiencies": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which kinase is defective in X-linked agammaglobulinemia?",
+    "answer": "Bruton tyrosine kinase"
+  },
+  "Transplant rejection": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "What causes hyperacute graft rejection?",
+    "answer": "Preformed recipient antibodies against donor antigens"
+  },
+  "Immunosuppressant mechanisms": {
+    "system": "Immune system",
+    "subject": "Pharmacology",
+    "question": "Which enzyme do tacrolimus and cyclosporine inhibit?",
+    "answer": "Calcineurin"
+  },
+  "Neutrophils and chemotaxis": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which chemokine recruits neutrophils to inflamed tissue?",
+    "answer": "IL-8 (CXCL8)"
+  },
+  "Cell adhesion molecules": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which molecules mediate leukocyte rolling on endothelium?",
+    "answer": "Selectins"
+  },
+  "Wound healing": {
+    "system": "Skin",
+    "subject": "Pathology",
+    "question": "Which collagen type predominates early in granulation tissue?",
+    "answer": "Type III"
+  },
+  "Apoptosis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which mitochondrial protein activates the intrinsic apoptotic cascade after release?",
+    "answer": "Cytochrome c"
+  },
+  "Necrosis": {
+    "system": null,
+    "subject": "Pathology",
+    "question": "Which type of necrosis follows most cerebral infarctions?",
+    "answer": "Liquefactive necrosis"
+  },
+  "Amyloidosis": {
+    "system": null,
+    "subject": "Pathology",
+    "question": "What does Congo red-stained amyloid show under polarized light?",
+    "answer": "Apple-green birefringence"
+  },
+  "Collagen synthesis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which vitamin supports proline and lysine hydroxylation in collagen?",
+    "answer": "Vitamin C"
+  },
+  "Vitamin A": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which visual symptom is an early sign of vitamin A deficiency?",
+    "answer": "Night blindness"
+  },
+  "Vitamin D and bone mineralization": {
+    "system": "Musculoskeletal",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which organ makes most circulating calcitriol from 25-hydroxyvitamin D?",
+    "answer": "Kidney, in the proximal tubule"
+  },
+  "Vitamin E": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which membrane injury does vitamin E help prevent?",
+    "answer": "Lipid peroxidation"
+  },
+  "Vitamin K": {
+    "system": "Blood & lymphatic",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which clotting factors require vitamin K for γ-carboxylation?",
+    "answer": "II, VII, IX and X"
+  },
+  "Thiamine deficiency": {
+    "system": "Nervous system & special senses",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which pentose phosphate pathway enzyme requires thiamine pyrophosphate?",
+    "answer": "Transketolase"
+  },
+  "Niacin deficiency": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which three classic findings define pellagra?",
+    "answer": "Dermatitis, diarrhea and dementia"
+  },
+  "Vitamin B6": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which cofactor do aminotransferases require?",
+    "answer": "Pyridoxal phosphate"
+  },
+  "Glycogen storage diseases": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which enzyme is deficient in von Gierke disease type Ia?",
+    "answer": "Glucose-6-phosphatase"
+  },
+  "Gluconeogenesis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which mitochondrial enzyme converts pyruvate to oxaloacetate?",
+    "answer": "Pyruvate carboxylase"
+  },
+  "Glycolysis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which enzyme catalyzes the committed step of glycolysis?",
+    "answer": "Phosphofructokinase-1"
+  },
+  "Oxidative phosphorylation": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which respiratory chain complex transfers electrons to oxygen?",
+    "answer": "Complex IV"
+  },
+  "Fatty acid oxidation": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which shuttle carries long-chain fatty acyl groups into mitochondria?",
+    "answer": "Carnitine shuttle"
+  },
+  "Urea cycle": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which urea cycle defect causes hyperammonemia with elevated urinary orotic acid?",
+    "answer": "Ornithine transcarbamylase deficiency"
+  },
+  "Phenylketonuria": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which amino acid becomes essential in classic PKU?",
+    "answer": "Tyrosine"
+  },
+  "Lysosomal storage diseases": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which enzyme is deficient in Tay–Sachs disease?",
+    "answer": "Hexosaminidase A"
+  },
+  "Lipoprotein metabolism": {
+    "system": "Cardiovascular",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which apolipoprotein activates lipoprotein lipase?",
+    "answer": "ApoC-II"
+  },
+  "Purine metabolism": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which purine salvage enzyme is deficient in Lesch–Nyhan syndrome?",
+    "answer": "HGPRT"
+  },
+  "Heme synthesis and porphyria": {
+    "system": "Blood & lymphatic",
+    "subject": "Biochemistry & cell biology",
+    "question": "Which enzyme is deficient in acute intermittent porphyria?",
+    "answer": "Porphobilinogen deaminase"
+  },
+  "DNA repair": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Which pathway removes UV-induced thymine dimers?",
+    "answer": "Nucleotide excision repair"
+  },
+  "DNA replication": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "In which direction does DNA polymerase synthesize DNA?",
+    "answer": "5′ to 3′"
+  },
+  "RNA processing and splicing": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "What removes introns from nuclear pre-mRNA?",
+    "answer": "The spliceosome"
+  },
+  "Protein synthesis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which ribosomal site holds the growing peptide before transfer?",
+    "answer": "P site"
+  },
+  "Gene mutations": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Which coding deletion typically causes a frameshift?",
+    "answer": "A deletion whose length is not a multiple of three bases"
+  },
+  "Tumor suppressors and cell cycle": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "What does active hypophosphorylated Rb bind to block entry into S phase?",
+    "answer": "E2F"
+  },
+  "Autosomal dominant inheritance": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "With one affected heterozygous parent and one unaffected noncarrier, what is the chance of inheriting the variant?",
+    "answer": "50% per pregnancy"
+  },
+  "Autosomal recessive inheritance": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Two carriers of the same recessive pathogenic variant have what chance of an affected child?",
+    "answer": "25% per pregnancy for a fully penetrant condition"
+  },
+  "X-linked inheritance": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Can a father transmit an X-linked variant to his son in typical XY inheritance?",
+    "answer": "No, he transmits his Y chromosome"
+  },
+  "Mitochondrial inheritance": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Which parent typically transmits mitochondrial DNA?",
+    "answer": "The mother"
+  },
+  "Chromosomal nondisjunction": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Which chromosomes fail to separate in meiosis I nondisjunction?",
+    "answer": "Homologous chromosomes"
+  },
+  "Turner syndrome": {
+    "system": "Reproductive & breast",
+    "subject": "Genetics",
+    "question": "Which ovarian finding explains high FSH in Turner syndrome?",
+    "answer": "Streak ovaries"
+  },
+  "Klinefelter syndrome": {
+    "system": "Reproductive & breast",
+    "subject": "Genetics",
+    "question": "Which karyotype is most common in Klinefelter syndrome?",
+    "answer": "47,XXY"
+  },
+  "Genomic imprinting": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "Loss of expression of paternal genes at 15q11–q13 causes which syndrome?",
+    "answer": "Prader–Willi syndrome"
+  },
+  "Hardy–Weinberg calculations": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "With allele frequencies p and q, what fraction are heterozygotes at equilibrium?",
+    "answer": "2pq"
+  },
+  "Marfan syndrome": {
+    "system": "Cardiovascular",
+    "subject": "Genetics",
+    "question": "Which extracellular matrix protein is defective in Marfan syndrome?",
+    "answer": "Fibrillin-1"
+  },
+  "Neurofibromatosis": {
+    "system": "Nervous system & special senses",
+    "subject": "Genetics",
+    "question": "Which signaling protein is normally downregulated by neurofibromin?",
+    "answer": "RAS"
+  },
+  "Cystic fibrosis": {
+    "system": "Respiratory",
+    "subject": "Genetics",
+    "question": "Why is sweat chloride elevated in cystic fibrosis?",
+    "answer": "Defective CFTR reduces ductal chloride reabsorption"
+  },
+  "Neural crest derivatives": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which embryonic cells give rise to adrenal medullary chromaffin cells?",
+    "answer": "Neural crest cells"
+  },
+  "Neural tube defects": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which maternal serum marker rises with open neural tube defects?",
+    "answer": "Alpha-fetoprotein"
+  },
+  "Pharyngeal arch development": {
+    "system": null,
+    "subject": "Anatomy & embryology",
+    "question": "Which nerve supplies the muscles derived from the second pharyngeal arch?",
+    "answer": "Facial nerve (CN VII)"
+  },
+  "G-protein signaling": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which second messenger increases when Gs activates adenylyl cyclase?",
+    "answer": "cAMP"
+  },
+  "Receptor tyrosine kinases": {
+    "system": "Endocrine",
+    "subject": "Biochemistry & cell biology",
+    "question": "What happens to the insulin receptor’s intracellular tyrosines after insulin binding?",
+    "answer": "They undergo autophosphorylation"
+  },
+  "Enzyme kinetics": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "How does reversible competitive inhibition affect apparent Km and Vmax?",
+    "answer": "Km rises and Vmax stays the same"
+  },
+  "Drug potency and efficacy": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "What distinguishes a more potent drug at the same maximal effect?",
+    "answer": "A lower EC50"
+  },
+  "Pharmacokinetics and dosing": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "How many half-lives bring a constant infusion to about 97% of steady state under first-order kinetics?",
+    "answer": "Five"
+  },
+  "Cytochrome P450 interactions": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "What happens to an active CYP substrate when its main metabolic enzyme is induced?",
+    "answer": "Clearance rises and plasma concentration usually falls"
+  },
+  "Acetaminophen toxicity": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pharmacology",
+    "question": "Which toxic metabolite accumulates when acetaminophen depletes glutathione?",
+    "answer": "NAPQI"
+  },
+  "NSAIDs and cyclooxygenase": {
+    "system": "Renal & urinary",
+    "subject": "Pharmacology",
+    "question": "Why can NSAIDs reduce GFR during volume depletion?",
+    "answer": "Loss of prostaglandin-mediated afferent dilation"
+  },
+  "Squamous cell carcinoma": {
+    "system": null,
+    "subject": "Pathology",
+    "question": "Which concentric structures suggest well-differentiated squamous carcinoma?",
+    "answer": "Keratin pearls"
+  },
+  "Adenocarcinoma": {
+    "system": null,
+    "subject": "Pathology",
+    "question": "What differentiation defines adenocarcinoma?",
+    "answer": "Gland formation or mucin production"
+  },
+  "Actinic keratosis": {
+    "system": "Skin",
+    "subject": "Pathology",
+    "question": "Which skin cancer can develop from actinic keratosis?",
+    "answer": "Cutaneous squamous cell carcinoma"
+  },
+  "Smoking as a risk factor": {
+    "system": "Cardiovascular",
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which modifiable exposure strongly increases abdominal aortic aneurysm risk?",
+    "answer": "Cigarette smoking"
+  },
+  "Multifactorial inheritance": {
+    "system": null,
+    "subject": "Genetics",
+    "question": "What determines risk in multifactorial inheritance?",
+    "answer": "Multiple genetic variants and environmental factors"
+  },
+  "Cluster headache": {
+    "system": "Nervous system & special senses",
+    "subject": "Pathology",
+    "question": "Which ipsilateral autonomic symptom often accompanies severe orbital cluster pain?",
+    "answer": "Tearing or nasal congestion"
+  },
+  "Schizoid personality disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Which personality disorder features social detachment with little desire for close relationships?",
+    "answer": "Schizoid personality disorder"
+  },
+  "Factitious disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "What distinguishes factitious disorder from malingering?",
+    "answer": "Deliberate symptom production without an obvious external reward"
+  },
+  "Functional neurologic disorder": {
+    "system": "Behavioral health",
+    "subject": "Behavioral science & ethics",
+    "question": "Which positive bedside sign supports functional leg weakness?",
+    "answer": "Hoover sign"
+  },
+  "Delirium": {
+    "system": "Nervous system & special senses",
+    "subject": "Behavioral science & ethics",
+    "question": "Which cognitive change characterizes delirium?",
+    "answer": "Acute, fluctuating inattention"
+  },
+  "Psychogenic polydipsia": {
+    "system": "Renal & urinary",
+    "subject": "Behavioral science & ethics",
+    "question": "What urine pattern accompanies hyponatremia from uncomplicated primary polydipsia?",
+    "answer": "Very dilute urine, typically below 100 mOsm/kg"
+  },
+  "Serotonin signaling": {
+    "system": "Nervous system & special senses",
+    "subject": "Physiology",
+    "question": "Which brainstem nuclei supply most serotonergic projections?",
+    "answer": "Raphe nuclei"
+  },
+  "Histamine signaling": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Physiology",
+    "question": "Which histamine receptor stimulates gastric acid secretion?",
+    "answer": "H2"
+  },
+  "Bradykinin": {
+    "system": "Cardiovascular",
+    "subject": "Physiology",
+    "question": "Which peptide can accumulate and cause angioedema during ACE inhibition?",
+    "answer": "Bradykinin"
+  },
+  "Pain transmission": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which tract carries body pain and temperature after spinal crossing?",
+    "answer": "Lateral spinothalamic tract"
+  },
+  "Dextromethorphan": {
+    "system": "Nervous system & special senses",
+    "subject": "Pharmacology",
+    "question": "Which receptor does high-dose dextromethorphan antagonize to cause dissociation?",
+    "answer": "NMDA receptor"
+  },
+  "Peroxisomes": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Where does initial oxidation of very-long-chain fatty acids occur?",
+    "answer": "Peroxisomes"
+  },
+  "Pleural effusion": {
+    "system": "Respiratory",
+    "subject": "Pathology",
+    "question": "Why does heart failure commonly cause a transudative pleural effusion?",
+    "answer": "Increased hydrostatic pressure drives fluid out of capillaries"
+  },
+  "Collagen structure and synthesis": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which amino acid occupies every third position in collagen’s triple helix?",
+    "answer": "Glycine"
+  },
+  "Tumor necrosis factor": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which cytokine released by activated macrophages is also called cachectin?",
+    "answer": "TNF-α"
+  },
+  "Hyponatremia": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "What happens to brain cells in acute hypotonic hyponatremia?",
+    "answer": "Water enters and cells swell"
+  },
+  "Intestinal blood supply": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Anatomy & embryology",
+    "question": "Which artery supplies most of the midgut?",
+    "answer": "Superior mesenteric artery"
+  },
+  "Anthelmintic therapy": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "How does albendazole impair helminth glucose uptake?",
+    "answer": "It binds β-tubulin and inhibits microtubule assembly"
+  },
+  "Cell junctions": {
+    "system": null,
+    "subject": "Biochemistry & cell biology",
+    "question": "Which junction limits paracellular movement across epithelia?",
+    "answer": "Tight junction"
+  },
+  "Macrophage function": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which helper T-cell cytokine classically activates macrophages?",
+    "answer": "Interferon-γ"
+  },
+  "Musculocutaneous nerve": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which skin region loses sensation after musculocutaneous nerve injury?",
+    "answer": "Lateral forearm"
+  },
+  "Gastrin and acid secretion": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Physiology",
+    "question": "Which gastric cells secrete gastrin?",
+    "answer": "Antral G cells"
+  },
+  "Cardiac myxoma": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "In which chamber do cardiac myxomas usually arise?",
+    "answer": "Left atrium"
+  },
+  "Enterococcal infections": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which test distinguishes enterococci from most nonenterococcal group D streptococci?",
+    "answer": "Growth in 6.5% NaCl"
+  },
+  "Listeriosis": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "How does Listeria move directly between host cells?",
+    "answer": "Actin polymerization forms comet tails"
+  },
+  "Fibromuscular dysplasia": {
+    "system": "Cardiovascular",
+    "subject": "Pathology",
+    "question": "What angiographic pattern suggests renal artery fibromuscular dysplasia?",
+    "answer": "String of beads"
+  },
+  "Study design — case series": {
+    "system": null,
+    "subject": "Biostatistics & epidemiology",
+    "question": "Which study describes several similar patients without a comparison group?",
+    "answer": "Case series"
+  },
+  "Metronidazole": {
+    "system": null,
+    "subject": "Pharmacology",
+    "question": "How does metronidazole damage susceptible anaerobes?",
+    "answer": "Reduction generates reactive intermediates that damage DNA"
+  },
+  "Red cell fragmentation": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which smear finding suggests mechanical red cell fragmentation?",
+    "answer": "Schistocytes"
+  },
+  "Leukotrienes": {
+    "system": "Immune system",
+    "subject": "Immunology",
+    "question": "Which leukotriene attracts neutrophils?",
+    "answer": "LTB4"
+  },
+  "Bleomycin": {
+    "system": "Respiratory",
+    "subject": "Pharmacology",
+    "question": "Which lung toxicity limits bleomycin use?",
+    "answer": "Interstitial pneumonitis and pulmonary fibrosis"
+  },
+  "Hydronephrosis": {
+    "system": "Renal & urinary",
+    "subject": "Physiology",
+    "question": "How does ureteral obstruction decrease GFR?",
+    "answer": "It raises hydrostatic pressure in Bowman’s space"
+  },
+  "Coxsackievirus": {
+    "system": "Cardiovascular",
+    "subject": "Microbiology",
+    "question": "Which Coxsackie group is classically linked to viral myocarditis?",
+    "answer": "Group B"
+  },
+  "Endotoxin": {
+    "system": null,
+    "subject": "Microbiology",
+    "question": "Which part of gram-negative lipopolysaccharide mediates endotoxin activity?",
+    "answer": "Lipid A"
+  },
+  "Pyloric stenosis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Pathology",
+    "question": "Why is vomiting nonbilious in infantile pyloric stenosis?",
+    "answer": "The obstruction lies proximal to bile entry"
+  },
+  "Digestive enzyme activation": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Physiology",
+    "question": "Which brush-border enzyme initiates trypsinogen activation?",
+    "answer": "Enteropeptidase"
+  },
+  "Dermatomyositis": {
+    "system": "Musculoskeletal",
+    "subject": "Pathology",
+    "question": "Which eyelid finding suggests dermatomyositis?",
+    "answer": "Violaceous heliotrope rash"
+  },
+  "Meckel diverticulum": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Anatomy & embryology",
+    "question": "Which embryonic structure persists in Meckel diverticulum?",
+    "answer": "Vitelline duct"
+  },
+  "Vagus nerve": {
+    "system": "Nervous system & special senses",
+    "subject": "Anatomy & embryology",
+    "question": "Which side of the palate droops after a unilateral vagus nerve injury?",
+    "answer": "The side of the lesion"
+  },
+  "Coccidioidomycosis": {
+    "system": "Respiratory",
+    "subject": "Microbiology",
+    "question": "Which tissue form distinguishes Coccidioides from budding yeasts?",
+    "answer": "Spherules containing endospores"
+  },
+  "Rubella": {
+    "system": "Cardiovascular",
+    "subject": "Microbiology",
+    "question": "Which persistent fetal vessel is classically associated with congenital rubella?",
+    "answer": "Patent ductus arteriosus"
+  },
+  "Immune thrombocytopenia": {
+    "system": "Blood & lymphatic",
+    "subject": "Immunology",
+    "question": "How do autoantibodies reduce circulating platelets in ITP?",
+    "answer": "Splenic macrophages clear antibody-coated platelets"
+  },
+  "Neuromuscular blockade": {
+    "system": "Nervous system & special senses",
+    "subject": "Pharmacology",
+    "question": "Why does succinylcholine cause initial fasciculations?",
+    "answer": "It activates nicotinic receptors and depolarizes the motor end plate"
+  },
+  "Tuberous sclerosis": {
+    "system": "Nervous system & special senses",
+    "subject": "Genetics",
+    "question": "Which signaling pathway is overactive after loss of TSC1 or TSC2?",
+    "answer": "mTOR"
+  },
+  "Amebiasis": {
+    "system": "Gastrointestinal & liver",
+    "subject": "Microbiology",
+    "question": "What shape are colonic ulcers caused by Entamoeba histolytica?",
+    "answer": "Flask-shaped"
+  },
+  "Hairy cell leukemia": {
+    "system": "Blood & lymphatic",
+    "subject": "Pathology",
+    "question": "Which activating mutation is typical of classic hairy cell leukemia?",
+    "answer": "BRAF V600E"
+  },
+  "Carbon monoxide poisoning": {
+    "system": "Respiratory",
+    "subject": "Pharmacology",
+    "question": "How does carbon monoxide affect oxygen release from remaining occupied sites?",
+    "answer": "It shifts the dissociation curve left and reduces oxygen unloading"
+  }
+}
