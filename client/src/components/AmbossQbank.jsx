@@ -1,3 +1,4 @@
+import { rangeToOffsets } from '../utils/explanationHighlights';
 import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs';
 import { useBankRefresh } from '../useBankRefresh';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -42,6 +43,87 @@ const SYSTEM_ICON = { pulmonology: '🫁', cardiology: '❤️', nephrology: '�
 
 function loadPrefs() {
   try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; }
+}
+
+// Only the currently visible, unanswered question consumes time. Keep the
+// millisecond balance across navigation and pauses, independent of tick delays.
+function Countdown({ balances, id }) {
+  const [seconds, setSeconds] = useState(() => Math.ceil((balances.get(id) ?? 60000) / 1000));
+  useEffect(() => {
+    const end = performance.now() + (balances.get(id) ?? 60000);
+    const remaining = () => Math.max(0, end - performance.now());
+    const timer = setInterval(() => {
+      const left = remaining();
+      setSeconds(Math.ceil(left / 1000));
+      if (!left) clearInterval(timer);
+    }, 200);
+    return () => {
+      balances.set(id, remaining());
+      clearInterval(timer);
+    };
+  }, [balances, id]);
+  return <strong role="timer" className={seconds <= 10 ? 'aqb-low' : ''}>
+    {seconds ? seconds + 's' : 'Time’s up'}
+  </strong>;
+}
+
+function FigureViewer({ src, onClose, onPause }) {
+  const dialog = useRef(null);
+  const frame = useRef(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = dialog.current;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  useEffect(() => {
+    const el = frame.current;
+    el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+    el.scrollTop = (el.scrollHeight - el.clientHeight) / 2;
+  }, [scale]);
+  return <dialog className="aqb-lightbox" ref={dialog} aria-label="Figure" onCancel={onClose}>
+    <div className="aqb-view-tools">
+      <button type="button" onClick={onPause}>Pause</button>
+      <button type="button" aria-label="Zoom out" disabled={scale === 1} onClick={() => setScale(scale - 1)}>−</button>
+      <button type="button" onClick={() => setScale(1)}>Fit</button>
+      <button type="button" aria-label="Zoom in" disabled={scale === 4} onClick={() => setScale(scale + 1)}>+</button>
+      <button type="button" onClick={onClose}>Close</button>
+    </div>
+    <div ref={frame} className="aqb-image-frame">
+      <img src={src} alt="Figure, enlarged" style={{width: scale * 100 + '%', height: scale * 100 + '%'}}
+        onClick={() => setScale(scale === 1 ? 2 : 1)} />
+    </div>
+  </dialog>;
+}
+
+function StudyStem({ q, submitted, marks, onChange }) {
+  const wrap = useRef(null);
+  const [selection, setSelection] = useState(null);
+  useEffect(() => {
+    function capture() {
+      const sel = window.getSelection();
+      const stem = wrap.current?.querySelector('.aqb-stem');
+      setSelection(sel?.rangeCount && sel.toString().trim()
+        ? rangeToOffsets(stem, sel.getRangeAt(0)) : null);
+    }
+    document.addEventListener('selectionchange', capture);
+    return () => document.removeEventListener('selectionchange', capture);
+  }, []);
+  function update(next) {
+    window.getSelection()?.removeAllRanges();
+    setSelection(null);
+    onChange(next);
+  }
+  return <div ref={wrap}>
+    <div className="aqb-marker">
+      <button type="button" disabled={!selection} onMouseDown={e => e.preventDefault()}
+        onClick={() => update([...marks, { ...selection, color: 'yellow' }])}>Highlight</button>
+      {marks.length > 0 && <button type="button" onClick={() => update(marks.slice(0, -1))}>Undo</button>}
+      <small>Select text, then tap Highlight.</small>
+    </div>
+    {submitted ? <ReviewedStem q={q} marks={marks} /> :
+      <div className="aqb-stem">{renderStem(q.stem, { highlights: marks })}</div>}
+  </div>;
 }
 
 function Figure({ src, onZoom, alt }) {
@@ -261,7 +343,7 @@ function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, 
 
 // Run the matcher only for submitted questions. A new question remounts
 // this component so an open clue never follows the student to the next one.
-function ReviewedStem({ q }) {
+function ReviewedStem({ q, marks }) {
   const [active, setActive] = useState(null);
   const wrap = useRef(null);
   const popup = useRef(null);
@@ -327,7 +409,7 @@ function ReviewedStem({ q }) {
     return parts;
   }
 
-  const stem = renderStem(q.stem, { renderToken });
+  const stem = renderStem(q.stem, { renderToken, highlights: marks });
   return <div className="aqb-reviewed" ref={wrap}>
     {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined clue to see why it matters.</p>}
     <div className="aqb-stem">{stem}</div>
@@ -359,7 +441,7 @@ function renderExplanation(text, choice) {
   });
 }
 
-function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
+function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
   const correctIdx = LETTERS.indexOf(q.correct);
   return (
@@ -369,7 +451,7 @@ function Question({ q, concise, setConcise, sysName, pos, total, st, onPick, onS
         {sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
       </header>
 
-      {submitted ? <ReviewedStem key={q.id} q={q} /> : <div className="aqb-stem">{renderStem(q.stem)}</div>}
+      <StudyStem key={q.id} q={q} submitted={submitted} marks={st.marks} onChange={onMarks} />
       {q.stem_images?.length > 0 && (
         <div className="aqb-figs">{q.stem_images.map((u, i) => <Figure key={i} src={u} onZoom={onZoom} alt={`Figure ${i + 1}`} />)}</div>
       )}
@@ -528,7 +610,7 @@ function Review({ qs, states, onOpen, onMissed, onBack }) {
 }
 
 // rating starts as the student's saved one, so re-doing a question shows it.
-const freshState = (q) => ({ pick: null, struck: [], hint: false, submitted: false, open: [], rating: q?.last?.rating || null });
+const freshState = (q) => ({ pick: null, marks: [], struck: [], hint: false, submitted: false, open: [], rating: q?.last?.rating || null });
 
 export default function AmbossQbank() {
   const prefs = useMemo(loadPrefs, []);
@@ -555,6 +637,8 @@ export default function AmbossQbank() {
   const [qs, setQs] = useState([]);
   const [states, setStates] = useState([]);
   const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [balances, setBalances] = useState(() => new Map());
   const [zoom, setZoom] = useState(null);
 
   // The page is its own fixed scroller, so window.scrollTo does nothing here.
@@ -563,8 +647,8 @@ export default function AmbossQbank() {
 
   const q = qs[idx];
   const st = states[idx] || freshState(q);
-  const study = useStudySession({ mode: 'amboss_qbank', active: phase === 'run', subject: q?.system || null });
-  useStudyActivity(phase === 'run' ? 'Amboss Qbank' : null, null, 'amboss_qbank');
+  const study = useStudySession({ mode: 'amboss_qbank', active: phase === 'run' && !paused, subject: q?.system || null });
+  useStudyActivity(phase === 'run' && !paused ? 'Amboss Qbank' : null, null, 'amboss_qbank');
 
   const refresh = useBankRefresh(phase === 'pick');
   useEffect(() => {
@@ -597,6 +681,7 @@ export default function AmbossQbank() {
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
+    setBalances(new Map());
     setQs(list); setStates(list.map(q => freshState(q))); setIdx(0); setRateProblem(null);
     setPhase('run'); study.flush(); study.touch();
     toTop(false);
@@ -678,10 +763,10 @@ export default function AmbossQbank() {
   const finish = useCallback(() => { study.flush(); sfx.complete?.(); setPhase('review'); toTop(false); }, [study, toTop]);
 
   useEffect(() => {
-    if (phase !== 'run' || !q) return undefined;
+    if (paused || phase !== 'run' || !q) return undefined;
     const onKey = (e) => {
-      if (zoom) { if (e.key === 'Escape') setZoom(null); return; }
-      if (e.target.closest?.('input, textarea, select, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
+      if (zoom) return;
+      if (e.target.closest?.('input, textarea, select, .aqb-tools, .aqb-marker, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
@@ -692,7 +777,19 @@ export default function AmbossQbank() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, q, st.submitted, idx, qs.length, zoom, pick, hint, submit, go, finish]);
+  }, [paused, phase, q, st.submitted, idx, qs.length, zoom, pick, hint, submit, go, finish]);
+
+  function pause() {
+    study.flush();
+    setZoom(null);
+    setPaused(true);
+  }
+
+  if (paused) return <div className="aqb aqb-paused" data-palette={theme}>
+    <div><h1>Session paused</h1>
+      <button type="button" autoFocus className="aqb-btn aqb-btn--go" onClick={() => setPaused(false)}>Resume</button>
+    </div>
+  </div>;
 
   const answered = states.filter(s => s?.submitted).length;
   const rightCount = qs.reduce((n, qq, i) => n + (states[i]?.submitted && states[i].pick === LETTERS.indexOf(qq.correct) ? 1 : 0), 0);
@@ -714,6 +811,11 @@ export default function AmbossQbank() {
       </header>
 
       {phase === 'run' && (
+        <div className="aqb-session">
+          <div className="aqb-tools">
+            {!st.submitted && <Countdown key={q.id} balances={balances} id={q.id} />}
+            <button type="button" onClick={pause}>Pause</button>
+          </div>
         <nav className="aqb-nav" aria-label="Questions in this session">
           {qs.map((qq, i) => {
             const s = states[i];
@@ -723,6 +825,7 @@ export default function AmbossQbank() {
             );
           })}
         </nav>
+        </div>
       )}
 
       <main className="aqb-main">
@@ -733,7 +836,7 @@ export default function AmbossQbank() {
         )}
         {phase === 'run' && q && (
           <>
-            <Question q={q} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
+            <Question q={q} onMarks={marks => patch(s => ({ ...s, marks }))} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
               onSubmit={submit} onToggleExp={toggleExp} onZoom={setZoom}
               onRate={rate} rateProblem={rateProblem} signedIn={Boolean(getToken())} />
             <div className="aqb-pager">
@@ -755,12 +858,7 @@ export default function AmbossQbank() {
         )}
       </main>
 
-      {zoom && (
-        <div className="aqb-lightbox" role="dialog" aria-label="Figure" onClick={() => setZoom(null)}>
-          <img src={zoom} alt="Figure, enlarged" />
-          <button type="button" className="aqb-lightbox-x" aria-label="Close">✕</button>
-        </div>
-      )}
+      {zoom && <FigureViewer src={zoom} onClose={() => setZoom(null)} onPause={pause} />}
     </div>
   );
 }
