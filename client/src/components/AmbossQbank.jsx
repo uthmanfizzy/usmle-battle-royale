@@ -378,7 +378,7 @@ function ReviewedStem({ q, marks }) {
     if (active?.id === id) return close();
     const bounds = wrap.current.getBoundingClientRect();
     const rect = button.getBoundingClientRect();
-    const left = Math.max(0, Math.min(rect.left - bounds.left, bounds.width - 360));
+    const left = Math.max(0, Math.min(rect.left - bounds.left, bounds.width - 260));
     setActive({ ...clue, id, button, left, top: rect.bottom - bounds.top + 6 });
   }
 
@@ -386,7 +386,7 @@ function ReviewedStem({ q, marks }) {
   function renderToken(tok, segments, key) {
     const clues = findClues(tok.text, index).filter(({ label }) => {
       const term = label.toLowerCase();
-      if (seen.size >= 6 || seen.has(term)) return false;
+      if (seen.size >= 12 || seen.has(term)) return false;
       seen.add(term);
       return true;
     });
@@ -411,14 +411,12 @@ function ReviewedStem({ q, marks }) {
 
   const stem = renderStem(q.stem, { renderToken, highlights: marks });
   return <div className="aqb-reviewed" ref={wrap}>
-    {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined clue to see why it matters.</p>}
+    {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined finding for a quick clue.</p>}
     <div className="aqb-stem">{stem}</div>
     {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
       style={{ top: active.top, left: active.left }}>
       <button type="button" aria-label="Close clue" onClick={close}>×</button>
-      <strong>{active.label}</strong>
-      <p>{active.note}</p>
-      <small>{active.source}</small>
+      <strong>{active.note}</strong>
     </aside>}
   </div>;
 }
