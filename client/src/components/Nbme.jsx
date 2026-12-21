@@ -1488,8 +1488,8 @@ export default function Nbme({ onExit }) {
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
             <span className="nb-analyze-t">
-              <b>Repeated concepts</b>
-              <small>See which concepts come up most often and find the questions on each NBME form.</small>
+              <b>Analysis of NBMEs</b>
+              <small>Compare systems and subjects, review repeated concepts and try short practice questions.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>}

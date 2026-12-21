@@ -40,4 +40,23 @@
   .nbc-sources { padding: 0 8px 8px; }
   .nbc-rank { font-size: 13px; }
 }
-.nb-hero .nbc-coverage { font-size: 14px; margin-top: 10px; }
+.nbc-views {
+  display: flex; background: var(--paper-2); padding: 5px; border: 1px solid var(--line); border-radius: 16px;
+}
+.nbc-views button {
+  flex: 1; min-width: 0; font: inherit; font-weight: 700; color: var(--ink-2); background: transparent;
+  border: none; border-radius: 12px; padding: 12px 4px; cursor: pointer;
+}
+.nbc-views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.nbc-coverage { font-size: 14px; color: var(--ink-2); line-height: 1.5; margin: 16px 0; }
+.nbc-children, .nbc-review { background: var(--accent-soft); border-radius: 12px; padding: 14px; margin: 0 10px 10px; }
+.nbc-children .nbc-row:last-child { margin-bottom: 0; }
+.nbc-review small { font-weight: 600; color: var(--ink-2); }
+.nbc-review p { margin: 8px 0; font-size: 17px; line-height: 1.5; }
+.nbc-review summary { cursor: pointer; color: var(--accent); font-weight: 700; padding: 8px 0; }
+.nbc-review details[open] summary span:first-child, .nbc-review details:not([open]) summary span:last-child { display: none; }
+.nbc-review strong { display: block; line-height: 1.5; }
+@media (max-width: 580px) {
+  .nbc-views button { font-size: 14px; }
+  .nbc-children { padding: 5px; margin: 0 4px 4px; }
+}
