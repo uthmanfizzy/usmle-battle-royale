@@ -42,6 +42,19 @@ function textOf(n) {
   return '';
 }
 
+// AMBOSS 200 answer tables may omit the heading above the choice letters.
+const abg = 'pH | PCO₂ | HCO₃⁻\nA | 7.29 | 71 | 33\nB | 7.52 | 51 | 40';
+for (const [sample, alignChoiceColumn, expected] of [
+  [abg, true, 4], [abg, false, 3], ['Option | ' + abg, true, 4],
+  [abg.replace('B |', 'Other |'), true, 3],
+]) {
+  const tree = renderStem(sample, { alignChoiceColumn });
+  const count = JSON.stringify(tree).match(/"t":"th"/g)?.length;
+  if (count !== expected || textOf(tree) !== toStemVisibleText(sample)) {
+    throw Error('Incorrect choice header alignment or changed stem offsets');
+  }
+}
+
 const SAMPLES = [
   // prose only
   'A 45-year-old man presents with acute chest pain radiating to the left arm.',
