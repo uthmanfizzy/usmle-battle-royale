@@ -21,4 +21,10 @@ import h from './gastroTestedH.js';
 import i from './gastroTestedI.js';
 import j from './gastroTestedJ.js';
 
-export default { ...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j };
+// Each file leads with a hand-written quick Q&A per case. Stable sorting
+// keeps that row first within its group and prioritizes Past USMLE sources.
+const cases = { ...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j };
+const isPast = row => row.slice(1).some(ref => ref.startsWith('PU:'));
+export default Object.fromEntries(Object.entries(cases).map(([id, rows]) => [
+  id, [...rows].sort((a, b) => Number(isPast(b)) - Number(isPast(a))),
+]));

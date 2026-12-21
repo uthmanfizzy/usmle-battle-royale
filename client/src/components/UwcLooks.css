@@ -267,7 +267,7 @@
 .uwc-exp-sec--vs .uwc-exp-lines li::before { background: var(--hq-violet); }
 
 /* ── What else could the USMLE ask?: facts from related questions in other banks ── */
-.uwc-tested .uwc-tested-lead { margin-bottom: 14px; }
+.uwc-tested-more > summary { cursor: pointer; width: fit-content; margin: 8px 0; font-size: 0.9em; color: var(--hq-dim); }
 .uwc-tested-question { display: block; margin-bottom: 4px; color: var(--hq-text); }
 .uwc-tested-sources { margin-top: 5px; font-size: 0.82em; color: var(--hq-dim); }
 .uwc-tested-sources summary { cursor: pointer; width: fit-content; font-weight: 600; }

@@ -1470,11 +1470,8 @@ function DeepDives({ caseId, items, onOpenChange }) {
 }
 
 /**
- * "What else could the USMLE ask?" (MW Concise): one
- * section holding `lead` (c.extraFact, a question and answer) and then `items`
- * (c.tested = [[fact with **bold**, ...refs]]), facts pulled from related
- * questions in other banks. A ref is '<bank>:<question id>' (PU Past USMLE,
- * MW MW Original, AQB AMBOSS, MRX MedRx, A200 AMBOSS 200).
+ * The first row is a short Q&A. Keep additional references and the
+ * original case-specific explanation available below it.
  */
 const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MW Original', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200', MB: 'MedBullets' };
 function TestedPoint({ text }) {
@@ -1482,38 +1479,50 @@ function TestedPoint({ text }) {
   if (end < 0) return <Bold text={text} />;
   return (
     <>
-      <strong className="uwc-tested-question"><Bold text={text.slice(0, end + 1)} /></strong>
-      <Bold text={text.slice(end + 2)} />
+      <strong className="uwc-tested-question">Q. <Bold text={text.slice(0, end + 1)} /></strong>
+      <b>A.</b> <Bold text={text.slice(end + 2)} />
     </>
   );
 }
 
-function TestedElsewhere({ lead, items }) {
+function TestedRow({ row }) {
+  const [fact, ...refs] = row;
+  const past = refs.some(ref => ref.startsWith('PU:'));
   return (
-    <section className="uwc-exp-sec uwc-exp-sec--fact uwc-tested">
+    <li className={past ? 'is-past-usmle' : refs.length ? 'is-related' : undefined}>
+      <TestedPoint text={fact} />
+      {refs.length > 0 && (
+        <details className="uwc-tested-sources">
+          <summary>{past ? 'Past USMLE · ' : ''}{refs.length} {refs.length === 1 ? 'source' : 'sources'}</summary>
+          <span className="uwc-tested-refs">
+            {refs.map(r => {
+              const [b, ...id] = r.split(':');
+              return <small key={r} className={`uwc-tested-ref is-${b.toLowerCase()}`}>{TESTED_BANKS[b] || b} {id.join(':')}</small>;
+            })}
+          </span>
+        </details>
+      )}
+    </li>
+  );
+}
+
+function TestedElsewhere({ lead, items }) {
+  const [quick, ...notes] = items;
+  return (
+    <section className="uwc-exp-sec uwc-exp-sec--fact uwc-tested" key={quick?.[0] || lead}>
       <h4>What else could the USMLE ask?</h4>
-      {lead && <p className="uwc-tested-lead"><TestedPoint text={lead} /></p>}
-      <ul className="uwc-exp-lines">
-        {items.map(([fact, ...refs], i) => {
-          const past = refs.some(ref => ref.startsWith('PU:'));
-          return (
-            <li key={i} className={past ? 'is-past-usmle' : refs.length ? 'is-related' : undefined}>
-              <TestedPoint text={fact} />
-              {refs.length > 0 && (
-                <details className="uwc-tested-sources">
-                  <summary>{past ? 'Past USMLE · ' : ''}{refs.length} {refs.length === 1 ? 'source' : 'sources'}</summary>
-                  <span className="uwc-tested-refs">
-                    {refs.map(r => {
-                      const [b, ...id] = r.split(':');
-                      return <small key={r} className={`uwc-tested-ref is-${b.toLowerCase()}`}>{TESTED_BANKS[b] || b} {id.join(':')}</small>;
-                    })}
-                  </span>
-                </details>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {quick ? (
+        <ul className="uwc-exp-lines"><TestedRow row={quick} /></ul>
+      ) : <TestedPoint text={lead} />}
+      {quick && (notes.length > 0 || lead) && (
+        <details className="uwc-tested-more">
+          <summary>More notes</summary>
+          <ul className="uwc-exp-lines">
+            {notes.map(row => <TestedRow key={row[0]} row={row} />)}
+          </ul>
+          {lead && <p><TestedPoint text={lead} /></p>}
+        </details>
+      )}
     </section>
   );
 }
