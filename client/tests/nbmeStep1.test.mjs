@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
-for (const form of [1, 2, 5, 6, 11, 12, 16, 17, 20, 21, 22, 23, 25, 26, 28, 30]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
+for (const form of [1, 2, 5, 6, 11, 12, 16, 17, 20, 21, 22, 23, 25, 26, 28, 30, 33]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
   const blocks = json(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json');
   assert.equal(blocks.length, 4);
   const images = Array.from({ length: 8 }, (_, page) => {
@@ -275,5 +275,17 @@ test('NBME 32 retains all 200 scans and leaves four missing or tentative answers
     const image = Buffer.from(scans[i], 'base64');
     assert.equal(image.toString('ascii', 8, 12), 'WEBP');
     assert.equal(image.readUInt32LE(4) + 8, image.length);
+  }
+});
+
+test('NBME 33 preserves marked answers and restored choice counts', () => {
+  const questions = json('../src/data/nbme/step1Form33.json').flatMap(b => b.questions);
+  for (const [number, letter, count] of [
+    [27, 'D', 6], [52, 'E', 6], [54, 'F', 6], [63, 'C', 10], [92, 'B', 5],
+    [113, 'C', 5], [120, 'A', 5], [143, 'C', 5], [152, 'B', 5], [158, 'B', 5], [196, 'B', 6],
+  ]) {
+    const q = questions[number - 1];
+    assert.equal(q.options.length, count);
+    assert.equal(q.answer, letter.charCodeAt(0) - 65);
   }
 });
