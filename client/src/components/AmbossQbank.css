@@ -359,7 +359,7 @@
 .aqb-running .aqb-back { margin-right: auto; }
 .aqb-running .aqb-theme { margin-left: auto; }
 .aqb .aqb-pause {
-  position: absolute; left: 50%; transform: translateX(-50%);
+  position: absolute; inset-inline: 0; margin-inline: auto; width: fit-content;
   font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 999px;
   background: rgb(var(--lime)); color: var(--on-fill, #0b130e);
 }
@@ -369,7 +369,7 @@
 .aqb-tools .aqb-brand { font-size: 13px; }
 .aqb .aqb-stem.stem-text { display: block; }
 @media (max-width: 640px) {
-  .aqb .aqb-pause { position: static; transform: none; padding: 8px 10px; }
+  .aqb .aqb-pause { position: static; margin-inline: 0; padding: 8px 10px; }
   .aqb-running .aqb-back span, .aqb-running .aqb-theme span { display: none; }
 }
 @media (max-width: 360px) {
@@ -389,3 +389,7 @@
 .aqb-view-tools button { min-height: 38px; min-width: 38px; }
 .aqb-image-frame { overflow: auto; overscroll-behavior: contain; }
 .aqb-image-frame img { display: block; max-width: none; max-height: none; object-fit: contain; cursor: zoom-in; }
+.aqb-pause span {
+  display: inline-block; width: 8px; height: 10px; font-size: 0;
+  border-inline: 3px solid currentColor; margin-right: 2px;
+}
