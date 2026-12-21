@@ -413,7 +413,7 @@ function Expedition({ qs, idx, results, picked, onAnswer, onNext, onQuit, timed,
             )}
           </div>
           <div className="a2-stem">
-            <div className="stem-text" ref={stemRef}>{renderStem(q.question, { highlights: stemShown })}</div>
+            <div className="stem-text" ref={stemRef}>{renderStem(q.question, { highlights: stemShown, alignChoiceColumn: true })}</div>
           </div>
           {rights.authoringOfficial && !concise && (
             <ExplanationHighlightToolbar
