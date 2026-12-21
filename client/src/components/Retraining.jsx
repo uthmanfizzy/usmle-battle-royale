@@ -7,7 +7,7 @@ import { weak, lengths, clean, filterItems, byMode, mix, choices, matchesExam } 
 import { loadRetraining, saveRating } from '../gaps/retrainingApi';
 import { useStudySession } from '../studySession';
 import { optionDisplay } from '../hyd/pastStep1/optionDisplay';
-import NbmeScan from './NbmeScan';
+import { OriginalScan } from './NbmeScan';
 import './Retraining.css';
 
 const name = mode => MODE_NAMES[mode] || mode.replaceAll('_', ' ');
@@ -151,8 +151,9 @@ function Card({item, onRate, busy, error, study}) {
   }
   return <div className="rt-panel rt-card">
     <div className="rt-tags"><span>{name(item.mode)}</span><span>{label(item.rating)}</span><span>{item.words} words</span></div>
-    {item.scan ? <NbmeScan q={{scan:item.scan, stem:item.q,options:options.map(o => ({t:o.text}))}}/> :
-      <div className="rt-stem">{item.q}</div>}
+    <div className="rt-stem">{item.q}</div>
+    {item.scan && <OriginalScan key={item.scan.form + '-' + item.scan.n}
+      q={{ scan: item.scan, stem: item.q, options: options.map(o => ({ t: o.text })) }} />}
     {images.map((image,i) => media(image) && <img key={i} src={media(image)} alt={'Question figure ' + (i+1)} onError={() => setImageError(true)}/>)}
     {imageError && <p role="alert">A figure did not load. Skip this question to keep its rating.</p>}
     {media(item.audio) && <audio controls src={media(item.audio)}/>}
@@ -162,7 +163,7 @@ function Card({item, onRate, busy, error, study}) {
       const image = media(item.optionImages?.[o.i]);
       const state = !revealed ? '' : o.text === item.a ? 'is-right' : pick === o ? 'is-wrong' : '';
       return <button className={'rt-choice '+state} key={o.i} disabled={revealed} onClick={() => choose(o)}>
-        <b>{String.fromCharCode(65+i)}</b><span>{revealed ? o.text : item.scan ? 'Select ' + String.fromCharCode(65+i) : shown[i]}{image && <img src={image} alt="Answer figure"/>}</span>
+        <b>{String.fromCharCode(65+i)}</b><span>{revealed ? o.text : shown[i]}{image && <img src={image} alt="Answer figure"/>}</span>
       </button>;
     }) : !revealed && <button className="rt-primary" onClick={() => choose({})}>Reveal answer</button>}
     {revealed && <div className="rt-feedback" ref={feedback}>

@@ -4,6 +4,21 @@ import { readFileSync } from 'node:fs';
 
 const json = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 
+test('Step 1 has readable stem and choice fields for every scored, unscored and review-only item', () => {
+  const { forms } = json('../src/data/nbme/stepOneConcepts.json');
+  for (const form of Object.keys(forms).filter(id => /^\d+$/.test(id))) {
+    const blocks = json('../src/data/nbme/step1' + (form === '1' ? '' : 'Form' + form) + '.json');
+    const questions = blocks.flatMap(b => [...b.questions, ...(b.practice || []), ...[b.reviewOnly || []].flat()]);
+    for (const q of questions) {
+      const context = 'Form ' + form + ' ' + q.id;
+      assert.ok(q.stem.trim(), context);
+      assert.ok(q.options.length >= 2, context);
+      for (const option of q.options) assert.ok(option.t.trim(), context);
+      assert.equal(String(q.scan.form ?? 1), form, context);
+    }
+  }
+});
+
 for (const form of [1, 2, 5, 6, 11, 12, 16, 17, 20, 21, 22, 23, 25, 26, 28, 30, 33]) test('NBME ' + form + ' has four complete blocks with unique rating keys and corresponding WebP scans', () => {
   const blocks = json(form === 1 ? '../src/data/nbme/step1.json' : '../src/data/nbme/step1Form' + form + '.json');
   assert.equal(blocks.length, 4);

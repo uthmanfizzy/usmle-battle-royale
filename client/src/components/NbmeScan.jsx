@@ -17,7 +17,7 @@ function loadPage(page) {
   return pages.get(page);
 }
 
-export default function NbmeScan({ q }) {
+function NbmeScan({ q }) {
   const { n, form = 1, width, height, maskY } = q.scan;
   const page = `/nbme-step1/form${form}/${Math.floor((n - 1) / 25)}.json`;
   const [images, setImages] = useState(null);
@@ -56,13 +56,36 @@ export default function NbmeScan({ q }) {
 }
 
 
+// Keep the scan available for figures, tables and OCR checks. Mount it only
+// on request so reading a question never depends on fetching an image bundle.
+export function OriginalScan({ q }) {
+  const [open, setOpen] = useState(false);
+  return <>
+    <button type="button" className="nb-stem-toggle" aria-expanded={open}
+      onClick={() => setOpen(value => !value)}>
+      {open ? 'Hide original scan' : 'View original scan · Figures & tables'}
+    </button>
+    {open && <NbmeScan q={q} />}
+  </>;
+}
+
+export function StepOnePreview({ q }) {
+  return <div className="nb-text-preview">
+    <p className="nb-stem">{q.stem}</p>
+    <OriginalScan key={q.id} q={q} />
+    <ol type="A">
+      {q.options.map((option, i) => <li key={i}>{option.t}</li>)}
+    </ol>
+  </div>;
+}
+
 export function SourceReview({ q }) {
   const [open, setOpen] = useState(false);
   return (
     <details className="nb-q" onToggle={event => setOpen(event.currentTarget.open)}>
       <summary>{q.topic} · Review only</summary>
       {open && <>
-        <NbmeScan q={q} />
+        <StepOnePreview q={q} />
         <details>
           <summary>Show answer slide notes</summary>
           {q.explain.map((line, i) => <p key={i}>{line}</p>)}
