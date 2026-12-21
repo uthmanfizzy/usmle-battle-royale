@@ -8,6 +8,7 @@ import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { FA_RATING_GROUPS as RATING_GROUPS, FA_RATINGS as RATINGS, FA_UNRATED as UNRATED } from './FARatings';
+import { finishPlan, sessionQuestions } from '../utils/ambossPlan.mjs';
 import { concisePoints } from '../utils/ambossExplanation.mjs';
 import './AmbossQbank.css';
 
@@ -58,7 +59,18 @@ function Figure({ src, onZoom, alt }) {
 const selKey = (sys, block) => `${sys}:${block}`;
 const fmt = (n) => n.toLocaleString('en-US');
 
-function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, shuffle, setShuffle, onStart, starting, startError }) {
+function CountField({ label, value, onChange, placeholder }) {
+  return <label className="aqb-count">
+    {label}
+    <input type="text" inputMode="numeric" maxLength={7} placeholder={placeholder}
+      value={value} onChange={e => {
+        const next = e.target.value;
+        if (/^\d*$/.test(next)) onChange(next.replace(/^0+/, ''));
+      }} />
+  </label>;
+}
+
+function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, shuffle, setShuffle, onStart, starting, startError }) {
   const systems = catalog || [];
   const all = systems.flatMap(s => s.blocks.map(b => ({ ...b, sys: s.id })));
   const chosen = all.filter(b => sel.includes(selKey(b.sys, b.block)));
@@ -69,6 +81,8 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
   // Whole-bank progress, measured against the full AMBOSS bank.
   const bankTotal = all.reduce((n, b) => n + b.total, 0);
   const done = all.reduce((n, b) => n + b.answered, 0);
+  const plan = finishPlan(bankTotal - done, Number(daily));
+  const size = limit ? Math.min(pool, Number(limit)) : pool;
   const rated = all.reduce((n, b) => n + b.total - ((b.ratings || {}).unrated || 0), 0);
   const bankRatings = RATINGS.map(r => ({ ...r, n: all.reduce((n, b) => n + ((b.ratings || {})[r.key] || 0), 0) }));
 
@@ -104,6 +118,15 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
               <span><b>{fmt(rated)}</b> rated</span>
               <span><b>{fmt(bankTotal - done)}</b> to go</span>
             </div>
+            {bankTotal > 0 && <div className="aqb-plan">
+              <CountField label="New questions per day" value={daily} onChange={setDaily} placeholder="e.g. 40" />
+              <div className="aqb-estimate" role="status">
+                {!plan ? 'Set a daily goal to estimate your finish date.' : plan.days === 0 ? <b>Qbank complete</b> : <>
+                  <b>Estimated finish · {plan.finish.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</b>
+                  <span>{fmt(plan.days)} {plan.days === 1 ? 'day' : 'days'} starting today, studying every day</span>
+                </>}
+              </div>
+            </div>}
             {rated > 0 && (
               <div className="aqb-rate-tally">
                 {bankRatings.filter(r => r.n).map(r => (
@@ -194,6 +217,14 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
               ))}
             </div>
           </div>
+          <div className="aqb-size">
+            <CountField label="Questions per block" value={limit} onChange={setLimit} placeholder="All" />
+            <button type="button" className="aqb-clear-size" disabled={!limit} onClick={() => setLimit('')}>All</button>
+            <small>{pool ? fmt(pool) + ' available' : 'Choose a question pool'}
+              {size < pool && ' · Unanswered first'}
+              {pool > 0 && Number(limit) > pool && ' · Using all available questions'}
+            </small>
+          </div>
           <div>
             <h2>Order</h2>
             <div className="aqb-seg">
@@ -208,7 +239,7 @@ function Picker({ catalog, error, setup, sel, setSel, showBlocks, setShowBlocks,
         <div className="aqb-start">
           {startError && <p className="aqb-error">{startError}</p>}
           <button type="button" className="aqb-btn aqb-btn--go" disabled={!chosen.length || !pool || starting} onClick={onStart}>
-            {starting ? 'Loading…' : !chosen.length ? 'Pick a system' : !pool ? 'No questions with that rating' : `Start · ${pool} question${pool === 1 ? '' : 's'}`}
+            {starting ? 'Loading…' : !chosen.length ? 'Pick a system' : !pool ? 'No questions with that rating' : `Start · ${fmt(size)} question${size === 1 ? '' : 's'}`}
           </button>
         </div>
       )}
@@ -399,6 +430,8 @@ export default function AmbossQbank() {
   const [rateSel, setRateSel] = useState(Array.isArray(prefs.rateSel) ? prefs.rateSel : []);
   const [rateProblem, setRateProblem] = useState(null);
   const [writes] = useState(createAnswerQueue);
+  const [daily, setDaily] = useState(prefs.daily || '');
+  const [limit, setLimit] = useState(prefs.limit || '');
   const [concise, setConcise] = useState(prefs.concise === true);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
   const [starting, setStarting] = useState(false);
@@ -443,8 +476,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, concise })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle, concise]);
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, concise, daily, limit })); } catch { /* not remembered */ }
+  }, [sel, showBlocks, rateSel, shuffle, concise, daily, limit]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -461,10 +494,9 @@ export default function AmbossQbank() {
       const r = await authFetch(`/api/amboss-qbank/questions?${params}`);
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'Could not load the questions.');
-      let list = d.questions || [];
+      const list = d.questions || [];
       if (!list.length) throw new Error(rateSel.length ? 'No questions in that selection have that rating.' : 'No questions came back.');
-      if (shuffle) list = [...list].sort(() => Math.random() - 0.5);
-      begin(list);
+      begin(sessionQuestions(list, Number(limit), shuffle));
     } catch (e) { setStartError(e.message); }
     setStarting(false);
   }
@@ -571,7 +603,8 @@ export default function AmbossQbank() {
 
       <main className="aqb-main">
         {phase === 'pick' && (
-          <Picker catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
+          <Picker daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
+            catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
             rateSel={rateSel} setRateSel={setRateSel} shuffle={shuffle} setShuffle={setShuffle} onStart={start} starting={starting} startError={startError} />
         )}
         {phase === 'run' && q && (
