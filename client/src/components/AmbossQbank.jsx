@@ -47,7 +47,7 @@ function loadPrefs() {
 
 // Only the currently visible, unanswered question consumes time. Keep the
 // millisecond balance across navigation and pauses, independent of tick delays.
-function Countdown({ balances, id }) {
+function Countdown({ balances, id, onExpire }) {
   const [seconds, setSeconds] = useState(() => Math.ceil((balances.get(id) ?? 60000) / 1000));
   useEffect(() => {
     const end = performance.now() + (balances.get(id) ?? 60000);
@@ -55,13 +55,13 @@ function Countdown({ balances, id }) {
     const timer = setInterval(() => {
       const left = remaining();
       setSeconds(Math.ceil(left / 1000));
-      if (!left) clearInterval(timer);
+      if (!left) { clearInterval(timer); onExpire(); }
     }, 200);
     return () => {
       balances.set(id, remaining());
       clearInterval(timer);
     };
-  }, [balances, id]);
+  }, [balances, id, onExpire]);
   return <strong role="timer" className={seconds <= 10 ? 'aqb-low' : ''}>
     {seconds ? seconds + 's' : 'Time’s up'}
   </strong>;
@@ -144,7 +144,7 @@ function CountField({ label, value, onChange, placeholder }) {
   </label>;
 }
 
-function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
+function Picker({ strict, setStrict, daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
   const systems = catalog || [];
   const all = systems.flatMap(s => s.blocks.map(b => ({ ...b, sys: s.id })));
   const chosen = all.filter(b => sel.includes(selKey(b.sys, b.block)));
@@ -321,6 +321,12 @@ function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, 
 
       {systems.length > 0 && (
         <div className="aqb-start">
+          <label className="aqb-time-setting">
+            <input type="checkbox" checked={strict} onChange={e => setStrict(e.target.checked)} />
+            <span><b>Require an answer after 60 seconds</b>
+              <small>{strict ? 'Hide the question and hints until you submit a choice.' : 'Keep reading and navigating after time runs out.'}</small>
+            </span>
+          </label>
           {startError && <p className="aqb-error">{startError}</p>}
           <button type="button" className="aqb-btn aqb-btn--go" disabled={!chosen.length || !pool || starting} onClick={onStart}>
             {starting ? 'Loading…' : !chosen.length ? 'Pick a system' : !pool ? 'No questions with that rating' : `Start · ${fmt(size)} question${size === 1 ? '' : 's'}`}
@@ -367,9 +373,12 @@ function ReviewedStem({ q, marks, stemRef }) {
   function toggle(button, clue, id) {
     if (active?.id === id) return close();
     const bounds = wrap.current.getBoundingClientRect();
-    const rect = button.getBoundingClientRect();
-    const left = Math.max(0, Math.min(rect.left - bounds.left, bounds.width - 260));
-    setActive({ ...clue, id, button, left, top: rect.bottom - bounds.top + 6 });
+    const lines = button.getClientRects();
+    const rect = lines[lines.length - 1] || button.getBoundingClientRect();
+    const width = Math.min(300, bounds.width);
+    const left = Math.max(0, Math.min(rect.left - bounds.left, bounds.width - width));
+    const arrow = Math.max(14, Math.min(width - 14, rect.left - bounds.left - left + Math.min(60, rect.width / 2)));
+    setActive({ ...clue, id, button, left, width, arrow, top: rect.bottom - bounds.top + 8 });
   }
 
   const seen = new Set();
@@ -404,9 +413,13 @@ function ReviewedStem({ q, marks, stemRef }) {
     {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined finding for a quick clue.</p>}
     <div ref={stemRef} className="aqb-stem stem-text">{stem}</div>
     {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
-      style={{ top: active.top, left: active.left }}>
-      <button type="button" aria-label="Close clue" onClick={close}>×</button>
-      <strong>{active.note}</strong>
+      role="dialog" aria-label="Clinical clue"
+      style={{ top: active.top, left: active.left, width: active.width, '--arrow': active.arrow + 'px' }}>
+      <header><strong>💡 {active.mechanism ? 'Why it happens' : active.note.endsWith('?') || /^(check|consider|assess|exclude|calculate|map) /i.test(active.note)
+        ? 'What to consider' : 'Why it matters'}</strong>
+        <button type="button" aria-label="Close clue" onClick={close}>×</button>
+      </header>
+      {active.mechanism || active.note}
     </aside>}
   </div>;
 }
@@ -429,18 +442,19 @@ function renderExplanation(text, choice) {
   });
 }
 
-function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
+function Question({ locked, q, onMarks, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
   const correctIdx = LETTERS.indexOf(q.correct);
   return (
     <article className="aqb-q">
       <header className="aqb-q-head">
         <span className="aqb-q-pos">Question {pos + 1} <small>of {total}</small></span>
-        {st.marks.length > 0 && <button type="button" className="aqb-undo" aria-label="Undo highlight"
+        {!locked && st.marks.length > 0 && <button type="button" className="aqb-undo" aria-label="Undo highlight"
           onClick={() => onMarks(st.marks.slice(0, -1))}>↶ Undo</button>}
-        {sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
+        {!locked && sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
       </header>
 
+      {locked ? <p role="alert" className="aqb-timeout">Time’s up. Choose an answer and submit to see the question again.</p> : <>
       <StudyStem key={q.id} q={q} submitted={submitted} marks={st.marks} onChange={onMarks} />
       {q.stem_images?.length > 0 && (
         <div className="aqb-figs">{q.stem_images.map((u, i) => <Figure key={i} src={u} onZoom={onZoom} alt={`Figure ${i + 1}`} />)}</div>
@@ -459,6 +473,7 @@ function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, on
         </aside>
       )}
 
+      </>}
       {submitted && (
         <div className="aqb-explanation-mode">
           <strong>Explanations</strong>
@@ -466,7 +481,7 @@ function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, on
             {[false, true].map(short => (
               <button key={String(short)} type="button" aria-pressed={concise === short}
                 className={concise === short ? 'is-on' : ''}
-                onClick={() => setConcise(short)}>{short ? 'Concise' : 'Full'}</button>
+                onClick={() => setConcise(short)}>{short ? 'High yield' : 'Full'}</button>
             ))}
           </div>
         </div>
@@ -478,7 +493,7 @@ function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, on
           const isRight = submitted && i === correctIdx;
           const isWrong = submitted && isPicked && i !== correctIdx;
           const open = submitted && st.open.includes(i);
-          const points = open && concise ? concisePoints(c.explanation, isRight) : [];
+          const points = open && concise ? concisePoints(c.explanation, isRight, true) : [];
           const cls = ['aqb-choice', isPicked && 'is-picked', struck && 'is-struck', isRight && 'is-right', isWrong && 'is-wrong', submitted && 'is-done'].filter(Boolean).join(' ');
           return (
             <li key={`${q.id}-${c.letter}`} className={cls}>
@@ -522,7 +537,7 @@ function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, on
       {!submitted && (
         <div className="aqb-actions">
           <button type="button" className="aqb-btn aqb-btn--go" disabled={st.pick == null} onClick={onSubmit}>Submit</button>
-          <span className="aqb-tip">Keys: A–{q.choices[q.choices.length - 1].letter} pick · Enter submit · H hint · right-click strikes out</span>
+          <span className="aqb-tip">Keys: A–{q.choices[q.choices.length - 1].letter} pick · Enter submit{!locked && ' · H hint'} · right-click strikes out</span>
         </div>
       )}
       {submitted && (
@@ -615,7 +630,8 @@ export default function AmbossQbank() {
   const [writes] = useState(createAnswerQueue);
   const [daily, setDaily] = useState(prefs.daily || '');
   const [limit, setLimit] = useState(prefs.limit || '');
-  const [concise, setConcise] = useState(prefs.concise === true);
+  const [strict, setStrict] = useState(prefs.strict !== false);
+  const [concise, setConcise] = useState(prefs.highYield !== false);
   const [shuffle, setShuffle] = useState(Boolean(prefs.shuffle));
   const [theme, setTheme] = useState(THEMES.includes(prefs.theme) ? prefs.theme : THEMES[0]);
   const [multiOrder, setMultiOrder] = useState(prefs.multiOrder || 'mix');
@@ -666,8 +682,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, theme, concise, daily, limit })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle, multiOrder, theme, concise, daily, limit]);
+    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, highYield: concise, daily, limit })); } catch { /* not remembered */ }
+  }, [sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, concise, daily, limit]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -695,6 +711,14 @@ export default function AmbossQbank() {
   }
 
   const patch = useCallback((fn) => setStates(ss => { const n = ss.slice(); n[idx] = fn(n[idx] || freshState(qs[idx])); return n; }), [idx, qs]);
+
+  const locked = strict && st.expired && !st.submitted;
+  const expire = useCallback(() => {
+    if (!strict) return;
+    setZoom(null);
+    patch(s => ({ ...s, expired: true }));
+    toTop(false);
+  }, [strict, patch, toTop]);
 
   const pick = useCallback((i) => { if (st.submitted) return; sfx.select(); study.touch(); patch(s => ({ ...s, pick: i, struck: s.struck.filter(x => x !== i) })); }, [st.submitted, patch, study]);
   const strike = useCallback((i) => { if (st.submitted) return; study.touch(); patch(s => ({ ...s, struck: s.struck.includes(i) ? s.struck.filter(x => x !== i) : [...s.struck, i], pick: s.pick === i ? null : s.pick })); }, [st.submitted, patch, study]);
@@ -744,11 +768,11 @@ export default function AmbossQbank() {
   }, [q, st.submitted, patch, study, writes]);
 
   const go = useCallback((to) => {
-    if (to < 0 || to >= qs.length) return;
+    if (locked || to < 0 || to >= qs.length) return;
     study.touch(); sfx.next?.();
     setIdx(to);
     toTop(true);
-  }, [qs.length, study, toTop]);
+  }, [locked, qs.length, study, toTop]);
 
   const finish = useCallback(() => { study.flush(); sfx.complete?.(); setPhase('review'); toTop(false); }, [study, toTop]);
 
@@ -760,14 +784,14 @@ export default function AmbossQbank() {
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
-      if (k === 'H') { hint(); return; }
+      if (!locked && k === 'H') { hint(); return; }
       if (e.key === 'Enter') { if (!st.submitted) submit(); else if (idx + 1 < qs.length) go(idx + 1); else finish(); return; }
       if (e.key === 'ArrowRight') go(idx + 1);
       if (e.key === 'ArrowLeft') go(idx - 1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [paused, phase, q, st.submitted, idx, qs.length, zoom, pick, hint, submit, go, finish]);
+  }, [locked, paused, phase, q, st.submitted, idx, qs.length, zoom, pick, hint, submit, go, finish]);
 
   function pause() {
     study.flush();
@@ -788,7 +812,7 @@ export default function AmbossQbank() {
     <div className="aqb" data-palette={theme} ref={rootRef}>
       <header className={phase === 'run' ? 'aqb-top aqb-running' : 'aqb-top'}>
         {phase === 'run'
-          ? <button type="button" className="aqb-back" onClick={finish} aria-label="End session">■ End<span> session</span></button>
+          ? <button type="button" className="aqb-back" disabled={locked} onClick={finish} aria-label="End session">■ End<span> session</span></button>
           : <button type="button" className="aqb-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>}
         {phase === 'run'
           ? <button type="button" className="aqb-pause" onClick={pause}><span aria-hidden="true">Ⅱ</span> Pause</button>
@@ -805,7 +829,7 @@ export default function AmbossQbank() {
       {phase === 'run' && (
         <div className="aqb-session">
           <div className="aqb-tools">
-            {!st.submitted && <Countdown key={q.id} balances={balances} id={q.id} />}
+            {!st.submitted && <Countdown onExpire={expire} key={q.id} balances={balances} id={q.id} />}
             <span className="aqb-brand"><b>Qbank</b><small> · {answered}/{qs.length} done · {rightCount} correct</small></span>
           </div>
         <nav className="aqb-nav" aria-label="Questions in this session">
@@ -813,7 +837,7 @@ export default function AmbossQbank() {
             const s = states[i];
             const cls = !s?.submitted ? '' : s.pick === LETTERS.indexOf(qq.correct) ? 'ok' : 'bad';
             return (
-              <button key={qq.id} type="button" className={`aqb-dot ${cls}${i === idx ? ' is-cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${i + 1}`}>{i + 1}</button>
+              <button key={qq.id} type="button" disabled={locked} className={`aqb-dot ${cls}${i === idx ? ' is-cur' : ''}`} onClick={() => go(i)} aria-label={`Question ${i + 1}`}>{i + 1}</button>
             );
           })}
         </nav>
@@ -822,21 +846,21 @@ export default function AmbossQbank() {
 
       <main className="aqb-main">
         {phase === 'pick' && (
-          <Picker daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
+          <Picker strict={strict} setStrict={setStrict} daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
             catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
             rateSel={rateSel} setRateSel={setRateSel} order={order} setOrder={setOrder} onStart={start} starting={starting} startError={startError} />
         )}
         {phase === 'run' && q && (
           <>
-            <Question q={q} onMarks={marks => patch(s => ({ ...s, marks }))} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
+            <Question locked={locked} q={q} onMarks={marks => patch(s => ({ ...s, marks }))} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
               onSubmit={submit} onToggleExp={toggleExp} onZoom={setZoom}
               onRate={rate} rateProblem={rateProblem} signedIn={Boolean(getToken())} />
-            <div className="aqb-pager">
+            {!locked && <div className="aqb-pager">
               <button type="button" className="aqb-btn" disabled={idx === 0} onClick={() => go(idx - 1)}>← Previous</button>
               {idx + 1 < qs.length
                 ? <button type="button" className={`aqb-btn${st.submitted ? ' aqb-btn--go' : ''}`} onClick={() => go(idx + 1)}>Next →</button>
                 : <button type="button" className="aqb-btn aqb-btn--go" onClick={finish}>Finish</button>}
-            </div>
+            </div>}
           </>
         )}
         {phase === 'review' && (
