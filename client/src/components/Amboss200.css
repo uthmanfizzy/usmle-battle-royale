@@ -133,6 +133,7 @@
 .a2-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 860px) { .a2-opts { grid-template-columns: minmax(0, 1fr); } }
 .a2-seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.06); }
+.a2-version { max-width: 360px; margin-block: 12px; }
 .a2-seg button { flex: 1 1 auto; border: 0; background: none; border-radius: 10px; padding: 9px 12px; cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--muted); transition: background 0.15s, color 0.15s; }
 .a2-seg button:hover { color: var(--ink); }
 .a2-seg button.is-on { background: rgb(var(--lime)); color: #10200a; box-shadow: 0 4px 14px rgba(var(--lime), 0.35); }
