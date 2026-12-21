@@ -320,3 +320,16 @@
   .uwc-labt-range { white-space: normal; }
 }
 
+.uwc-exp-sec.uwc-takeaway {
+  padding: 10px 14px;
+  border-left: 3px solid var(--hq-gold);
+  overflow-wrap: anywhere;
+}
+.uwc-exp-sec.uwc-takeaway h4 {
+  margin-bottom: 4px;
+  color: var(--hq-gold);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.88rem;
+}
+.uwc-takeaway strong { color: var(--hq-text); }
