@@ -174,6 +174,41 @@ export const definitions = {
   'auditory hallucinations': 'Evaluate psychosis and substance use',
 };
 
+// Short mechanisms for the review bubble. The question can describe an
+// absent finding, so explain the sign generally without diagnosing the case.
+const mechanisms = {
+  'orthopnea': 'Lying flat increases venous return, worsening pulmonary congestion.',
+  'opening snap': 'A stenotic mitral valve tenses abruptly during opening.',
+  'jugular venous distention': 'Elevated right atrial pressure distends neck veins.',
+  'pulsus paradoxus': 'Inspiration exaggerates the drop in left ventricular filling.',
+  'palpitations': 'Rapid or irregular beats become more noticeable.',
+  'syncope': 'Brain blood flow briefly falls below demand.',
+  'pleuritic chest pain': 'Breathing stretches the inflamed parietal pleura.',
+  'wheezing': 'Air moves through narrowed lower airways.',
+  'stridor': 'Narrowed upper airways create turbulent airflow.',
+  'crackles': 'Small airways suddenly reopen during inspiration.',
+  'edema': 'Fluid filtration exceeds lymphatic drainage.',
+  'ascites': 'Portal hypertension can drive fluid into the abdomen.',
+  'proteinuria': 'Glomerular injury can let albumin enter urine.',
+  'red blood cell casts': 'Leaked red cells become trapped in tubular protein.',
+  'muddy brown casts': 'Injured tubular cells shed debris into urine.',
+  'kussmaul respirations': 'Deep breathing lowers CO₂ to compensate for acidosis.',
+  'polyuria': 'Excess urinary glucose can pull water with it.',
+  'jaundice': 'Bilirubin accumulates in skin and sclerae.',
+  'melena': 'Digestion of blood turns stool black.',
+  'steatorrhea': 'Unabsorbed fat makes stools greasy.',
+  'petechiae': 'Small vessels leak blood into skin.',
+  'schistocytes': 'Shear stress fragments circulating red blood cells.',
+  'urticaria': 'Histamine increases vascular leakage, forming wheals.',
+  'fever': 'Prostaglandin E₂ raises the hypothalamic temperature set point.',
+  'nuchal rigidity': 'Neck flexion stretches irritated meninges.',
+  'papilledema': 'Raised intracranial pressure disrupts optic nerve axonal transport.',
+  'hyperreflexia': 'Reduced descending inhibition exaggerates spinal reflexes.',
+  'exophthalmos': 'Expanded orbital tissue pushes the eye forward.',
+  'hirsutism': 'Androgens stimulate terminal hair growth.',
+  'acanthosis nigricans': 'High insulin levels can stimulate skin growth.',
+};
+
 for (const [alias, term] of Object.entries({
   'jvd': 'jugular venous distention', 'elevated jugular venous pressure': 'jugular venous distention',
   'rbc casts': 'red blood cell casts', 'wbc casts': 'white blood cell casts',
@@ -191,7 +226,10 @@ for (const [alias, term] of Object.entries({
   'scleral icterus': 'jaundice', 'black tarry stools': 'melena', 'peripheral edema': 'edema',
   'pitting edema': 'edema', 'unintentional weight loss': 'weight loss', 'serum creatinine': 'creatinine',
   'serum albumin': 'albumin', 'red cell casts': 'red blood cell casts', 'hba1c': 'hemoglobin a1c',
-})) definitions[alias] = definitions[term];
+})) {
+  definitions[alias] = definitions[term];
+  if (mechanisms[term]) mechanisms[alias] = mechanisms[term];
+}
 
 const generic = new Set(`a abdominal about acute additional admission after ago all also an and any are as associated at be
 because been before best between blood body but by can cases cause cell cells changes chronic
@@ -274,7 +312,7 @@ export function findClues(text, bank) {
       const key = label.toLowerCase();
       const entry = bank.get(key) || (Object.hasOwn(definitions, key) && { note: definitions[key], source: 'Clinical context' });
       if (!entry || text.trim() === entry.note || key === entry.note.toLowerCase()) continue;
-      found.push({ ...entry, start, end, label });
+      found.push({ ...entry, start, end, label, mechanism: mechanisms[key] });
       i = j;
       break;
     }
