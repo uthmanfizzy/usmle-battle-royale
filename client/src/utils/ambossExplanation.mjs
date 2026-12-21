@@ -73,7 +73,7 @@ const contrast = /\b(however|in contrast|unlikely|would not|cannot|does not|inco
 const reasoning = /\b(because|due to|leads? to|results? (?:in|from)|therefore|thus|explains?|most likely|suggests?|consistent with|indicated|first.line|treatment of choice)\b/i;
 const context = /\b(this patient|this case|in this question|in this scenario)\b/i;
 
-export function concisePoints(blocks, correct) {
+export function concisePoints(blocks, correct, highYield = false) {
   const text = blocks.filter(b => b.type !== 'images' && b.text?.trim());
   const main = text.filter(b => b.type !== 'but' || (!correct && contrast.test(b.text)));
   const source = (main.length ? main : text).map(b => b.text.trim()).join('\n');
@@ -84,6 +84,7 @@ export function concisePoints(blocks, correct) {
   if (!correct && /total peripheral resistance/i.test(source) && /cardiac output/i.test(source)
       && /diastolic pressure (?:\(DBP\) )?cannot be measured/i.test(source)
       && /MAP is not calculable/i.test(source)) {
+    if (highYield) return ['Without diastolic pressure, you can’t estimate MAP from cuff readings to calculate cardiac output.'];
     return [
       'Using resistance to calculate cardiac output requires mean arterial pressure (MAP).',
       'Here, the cuff cannot measure diastolic pressure, so you can’t estimate MAP from the blood pressure readings.',
@@ -95,18 +96,27 @@ export function concisePoints(blocks, correct) {
     return [source];
   }
   const lines = [...new Set(sentences(source).map(line => line.trim()).filter(Boolean))];
-  if (lines.length <= 2) return lines.map(plain);
+  if (!highYield && lines.length <= 2) return lines.map(plain);
   // Keep the premise and the strongest patient-specific reason. If the
   // reason depends on the preceding sentence, keep that context with it.
   const score = line => (context.test(line) ? 3 : 0)
     + (contrast.test(line) ? (correct ? 1 : 5) : 0)
     + (reasoning.test(line) ? (correct ? 4 : 2) : 0)
     + (/\b(?:except|unless|contraindicated|should not|must not|not recommended)\b/i.test(line) ? 6 : 0);
-  let best = 1;
-  for (let i = 2; i < lines.length; i++) {
-    if (score(lines[i]) > score(lines[best])) best = i;
+  // In High yield, prefer the single strongest clinical reason. Keep
+  // supporting context for references and never split a dose or caveat.
+  const rank = line => score(line) + (highYield && /\b(?:causes?|inhibits?|prevents?|diagnostic of|characterized by)\b/i.test(line) ? 3 : 0);
+  let best = highYield ? 0 : 1;
+  for (let i = best + 1; i < lines.length; i++) {
+    if (rank(lines[i]) > rank(lines[best])) best = i;
   }
   const dependent = /^(?:however,? |therefore,? |thus,? )?(?:this (?:is|was|can|would|means|leads|explains|results|suggests) |these |those |it |they |such )/i;
+  if (highYield) {
+    const prior = best > 0 && (dependent.test(lines[best]) ||
+      /^(?:however|therefore|thus|in contrast|these|those|it|they|such|this (?!patient|case))\b/i.test(lines[best]));
+    const next = /^(?:except|unless|however|but|avoid|do not|never)\b/i.test(lines[best + 1] || '');
+    return lines.slice(prior ? best - 1 : best, best + (next && !prior ? 2 : 1)).map(plain);
+  }
   const selected = [lines[0]];
   if (best > 1 && dependent.test(lines[best])) selected.push(lines[best - 1]);
   selected.push(lines[best]);

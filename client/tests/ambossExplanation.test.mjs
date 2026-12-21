@@ -51,3 +51,15 @@ test('emphasis includes negation and prioritizes clinical terms without marking 
   assert.deepEqual(phrases[2].sort(), ['Metformin', 'first-line therapy']);
   assert.deepEqual(explanationLines('Read the history carefully.')[0].marks, []);
 });
+
+test('high yield drops background and retains the strongest standalone reason', () => {
+  const blocks = [why('This is a common disease. Symptoms vary. This patient has fever because of infection. Additional testing is sometimes needed.')];
+  assert.deepEqual(concisePoints(blocks, true, true), ['This patient has fever because of infection.']);
+  assert.deepEqual(concisePoints([why('The drug is widely used. The drug is contraindicated in pregnancy.')], false, true), ['The drug is contraindicated in pregnancy.']);
+});
+test('high yield retains context, units, and exceptions', () => {
+  assert.deepEqual(concisePoints([why('Insulin shifts potassium into cells. This leads to a lower serum potassium level.')], true, true),
+    ['Insulin shifts potassium into cells.', 'This leads to a lower serum potassium level.']);
+  assert.deepEqual(concisePoints([why('A level of 2.5 mg/dL is abnormal. However, the result may be spurious.')], true, true),
+    ['A level of 2.5 mg/dL is abnormal.', 'However, the result may be spurious.']);
+});
