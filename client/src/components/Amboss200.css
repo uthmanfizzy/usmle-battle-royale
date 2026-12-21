@@ -398,3 +398,22 @@
 /* renderStem paragraphs carry the global .question-text class, which sets a
    fixed light colour; the reading theme owns the stem's ink. */
 .a2-read .a2-stem .question-text { color: var(--rd-ink); }
+
+/* Stem tables use the reading card's palette in all five themes. */
+.a2-read .a2-stem .stem-table-wrap {
+  --text: var(--rd-ink);
+  --border: var(--rd-cell);
+  --gold: var(--rd-accent);
+  font-variant-numeric: tabular-nums;
+}
+.a2-read .a2-stem .stem-table thead th {
+  background: var(--rd-letter);
+  color: var(--rd-strong);
+  border-bottom: 2px solid var(--rd-accent);
+}
+.a2-read .a2-stem .stem-table tbody td { color: var(--rd-ink); }
+.a2-read .a2-stem .stem-table th[aria-label="Choice"]::before { content: attr(aria-label); }
+.a2-read .a2-dev.is-on { color: var(--rd-warn); border-color: currentColor; }
+@media (max-width: 520px) {
+  .a2-read .a2-stem .stem-table :is(th, td) { padding: 6px 5px; font-size: 13px; }
+}

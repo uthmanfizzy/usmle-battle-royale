@@ -448,11 +448,19 @@ export function renderStem(text, opts = {}) {
     if (b.type === 'table') {
       if (b.rows.length === 0) return null;
       const [header, ...body] = b.rows;
+      // A leading blank cell can look like a pipe delimiter. Restore only
+      // a missing A/B/... column, without adding text to highlight offsets.
+      const missingChoice = opts.alignChoiceColumn && body.length >= 2 &&
+        body.every((row, i) => row.length === header.length + 1 &&
+          row[0].text === String.fromCharCode(65 + i));
       return (
         <div className="stem-table-wrap" key={bi}>
           <table className="stem-table">
             <thead>
-              <tr>{header.map((c, ci) => <th key={ci}>{token(c, segments, `h${bi}-${ci}`)}</th>)}</tr>
+              <tr>
+                {missingChoice && <th scope="col" aria-label="Choice" />}
+                {header.map((c, ci) => <th key={ci}>{token(c, segments, `h${bi}-${ci}`)}</th>)}
+              </tr>
             </thead>
             <tbody>
               {body.map((r, ri) => (
