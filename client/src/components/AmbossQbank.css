@@ -249,3 +249,27 @@
 .aqb-size { flex-basis: 100%; }
 .aqb-clear-size { border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
 .aqb-clear-size:disabled { opacity: .6; cursor: default; }
+
+.aqb-reviewed { position: relative; z-index: 2; }
+.aqb-clue-tip { font-size: 13px; color: rgb(var(--lime-lt)); margin: 0 0 10px; }
+.aqb button.aqb-clue {
+  display: inline; padding: 0; border: 0; border-radius: 3px; cursor: pointer;
+  background: rgba(var(--lime), .15); color: rgb(var(--lime-lt));
+  text-decoration: underline; text-underline-offset: .18em; text-align: inherit;
+  max-width: 100%; overflow-wrap: anywhere;
+}
+.aqb .aqb-clue:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: rgb(var(--lime-lt)); color: #0d1712;
+}
+.aqb-clue-note {
+  position: absolute; width: min(360px, 100%); padding: 14px 16px; border-radius: 14px;
+  background: #17271b; color: var(--ink); border: 1px solid rgba(var(--lime), .6);
+  box-shadow: 0 8px 32px #0008; overflow-wrap: anywhere; line-height: 1.5;
+  max-height: 55vh; overflow-y: auto; scroll-margin: 80px 0 14px;
+}
+.aqb-clue-note strong { color: rgb(var(--lime-lt)); }
+.aqb-clue-note p { margin: 6px 0; font-size: 15px; }
+.aqb-clue-note small { color: var(--muted); }
+.aqb-clue-note button {
+  float: right; font-size: 20px; padding: 0 8px; background: transparent; border: 0; cursor: pointer;
+}
