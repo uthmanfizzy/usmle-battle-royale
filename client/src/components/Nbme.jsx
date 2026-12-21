@@ -16,6 +16,7 @@ import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
 const NbmeImages = lazy(() => import('./NbmeImages'));
+const NbmeConcepts = lazy(() => import('./NbmeConcepts'));
 
 export { NB_THEMES };
 
@@ -1314,7 +1315,7 @@ export default function Nbme({ onExit }) {
   const forms = useStudyLoader();
   const [blockId, setBlockId] = useState(null);
   const [mode, setMode] = useState(null);
-  const [view, setView] = useState(() => (!step1 && new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images
+  const [view, setView] = useState(() => (!step1 && new URLSearchParams(window.location.search).get('images') ? 'images' : 'forms')); // forms | blocks | mode | run | results | review | analyze | images | concepts
   const [result, setResult] = useState(null);
   const [reviewStart, setReviewStart] = useState(0);
   const [runSeed, setRunSeed] = useState(0);
@@ -1443,6 +1444,14 @@ export default function Nbme({ onExit }) {
       </div>,
     );
   }
+  if (step1 && view === 'concepts') {
+    return shell(
+      <Suspense fallback={<div className="nb-page" role="status">Loading concepts…</div>}>
+        <NbmeConcepts forms={STEP1_NBME_FORMS} onBack={() => nav('forms')}
+          topRight={<><MusicButton /><DisplayMenu {...shared} /></>} />
+      </Suspense>,
+    );
+  }
   if (view === 'images') {
     return shell(
       <Suspense fallback={<div className="nb-page"><p className="nbi-note">Loading images…</p></div>}>
@@ -1476,6 +1485,14 @@ export default function Nbme({ onExit }) {
             <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
             {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
+          {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
+            <span className="nb-analyze-icon" aria-hidden="true">📊</span>
+            <span className="nb-analyze-t">
+              <b>Repeated concepts</b>
+              <small>See which concepts come up most often and find the questions on each NBME form.</small>
+            </span>
+            <span className="nb-analyze-go" aria-hidden="true">→</span>
+          </button>}
           {!step1 && <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
             <span className="nb-analyze-t">
