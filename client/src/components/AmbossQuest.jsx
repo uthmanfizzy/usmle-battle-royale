@@ -47,22 +47,7 @@ export default function AmbossQuest() {
           <div className="ms-journey-body">
             <span className="ms-journey-name">200 CONCEPTS</span>
             <span className="ms-journey-sub">
-              The 200 concepts that turn up on every Step 1 exam, one question each.
-            </span>
-          </div>
-        </button>
-
-        <button
-          className="ms-journey-card ms-journey-card--amboss"
-          onClick={() => { window.location.href = '/amboss-200-concise'; }}
-        >
-          <div className="ms-journey-art" aria-hidden="true">
-            <span className="ms-journey-art-icon">✂️</span>
-          </div>
-          <div className="ms-journey-body">
-            <span className="ms-journey-name">200 CONCEPTS · CONCISE</span>
-            <span className="ms-journey-sub">
-              The same 200 concepts with short stems: just the clues that decide the answer, same HY cards.
+              Choose Official for full questions or Concise for shorter stems.
             </span>
           </div>
         </button>

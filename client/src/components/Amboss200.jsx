@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -106,6 +107,7 @@ function Ring({ value, size = 44, stroke = 5, children }) {
 
 // ── Basecamp ────────────────────────────────────────────────────────────────
 function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, count, setCount, timed, setTimed, onStart, starting, startError, concise, answerLimit }) {
+  const navigate = useNavigate();
   const systems = catalog || [];
   const chosen = systems.filter(s => picked.includes(s.id));
   const ratingCount = (k) => chosen.reduce((n, s) => n + ((s.ratings || {})[k] || 0), 0);
@@ -126,11 +128,17 @@ function Basecamp({ catalog, error, picked, setPicked, rateSel, setRateSel, coun
         </div>
         <div className="a2-hero-text">
           <p className="a2-kicker">Amboss Quest · Expedition</p>
-          <h1 className="a2-title">200 Concepts{concise && <> · Concise</>}</h1>
-          <StudyExport modes="amboss_200" />
+          <h1 className="a2-title">200 Concepts</h1>
+          <div className="a2-seg a2-version" role="group" aria-label="Question version">
+            <button type="button" aria-pressed={!concise} className={!concise ? 'is-on' : ''}
+              disabled={starting} onClick={() => navigate('/amboss-200-concepts', { replace: true })}>Official</button>
+            <button type="button" aria-pressed={concise} className={concise ? 'is-on' : ''}
+              disabled={starting} onClick={() => navigate('/amboss-200-concise', { replace: true })}>Concise</button>
+          </div>
           <p className="a2-sub">{concise
-            ? 'The same 200 concepts with the stems cut down to the clues that decide the answer. Same choices, same high-yield cards.'
-            : 'The concepts that turn up on every Step 1 exam. Pick your route, answer each one, and collect the high-yield facts on the way.'}</p>
+            ? 'Short stems with the key clues, original choices and high-yield cards.'
+            : 'Full-length questions with the original choices and high-yield cards.'}</p>
+          <StudyExport modes="amboss_200" />
           {catalog && (
             <div className="a2-overall">
               <Ring value={total ? charted / total : 0} size={54} stroke={6}><b>{completionPercent(charted, total)}%</b></Ring>
@@ -690,7 +698,7 @@ export default function Amboss200({ concise = false }) {
 
       <header className="a2-top">
         <button type="button" className="a2-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>
-        <span className="a2-brand">🧭 <b>200 Concepts{concise ? ' · Concise' : ''}</b></span>
+        <span className="a2-brand">🧭 <b>200 Concepts · {concise ? 'Concise' : 'Official'}</b></span>
         <SfxToggle />
       </header>
 
