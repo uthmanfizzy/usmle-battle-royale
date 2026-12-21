@@ -26,3 +26,13 @@ test('each related USMLE section opens with a question and explains its points i
     }
   }
 });
+
+test('quick review starts with a short Q&A and groups Past USMLE before other notes', () => {
+  for (const { id, tested } of UWC_GASTRO_CASES) {
+    const quick = tested[0][0];
+    assert.match(quick, /^[^?]+\? [^?]+\.$/, id);
+    assert.ok(quick.split(/\s+/).length <= 20, id);
+    const past = tested.map(([, ...refs]) => refs.some(ref => ref.startsWith('PU:')));
+    assert.deepEqual(past, [...past].sort().reverse(), id);
+  }
+});
