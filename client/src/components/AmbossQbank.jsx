@@ -1,4 +1,4 @@
-import { rangeToOffsets } from '../utils/explanationHighlights';
+import ExplanationHighlightToolbar from './ExplanationHighlightToolbar';
 import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs';
 import { useBankRefresh } from '../useBankRefresh';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -97,33 +97,23 @@ function FigureViewer({ src, onClose, onPause }) {
 }
 
 function StudyStem({ q, submitted, marks, onChange }) {
-  const wrap = useRef(null);
-  const [selection, setSelection] = useState(null);
-  useEffect(() => {
-    function capture() {
-      const sel = window.getSelection();
-      const stem = wrap.current?.querySelector('.aqb-stem');
-      setSelection(sel?.rangeCount && sel.toString().trim()
-        ? rangeToOffsets(stem, sel.getRangeAt(0)) : null);
-    }
-    document.addEventListener('selectionchange', capture);
-    return () => document.removeEventListener('selectionchange', capture);
-  }, []);
-  function update(next) {
-    window.getSelection()?.removeAllRanges();
-    setSelection(null);
-    onChange(next);
+  const stem = useRef(null);
+  function removeRange(start, end) {
+    onChange(marks.flatMap(mark => {
+      if (mark.end <= start || mark.start >= end) return [mark];
+      const rest = [];
+      if (mark.start < start) rest.push({ ...mark, end: start });
+      if (mark.end > end) rest.push({ ...mark, start: end });
+      return rest;
+    }));
   }
-  return <div ref={wrap}>
-    <div className="aqb-marker">
-      <button type="button" disabled={!selection} onMouseDown={e => e.preventDefault()}
-        onClick={() => update([...marks, { ...selection, color: 'yellow' }])}>Highlight</button>
-      {marks.length > 0 && <button type="button" onClick={() => update(marks.slice(0, -1))}>Undo</button>}
-      <small>Select text, then tap Highlight.</small>
-    </div>
-    {submitted ? <ReviewedStem q={q} marks={marks} /> :
-      <div className="aqb-stem">{renderStem(q.stem, { highlights: marks })}</div>}
-  </div>;
+  return <>
+    {submitted ? <ReviewedStem q={q} marks={marks} stemRef={stem} /> :
+      <div ref={stem} className="aqb-stem stem-text">{renderStem(q.stem, { highlights: marks })}</div>}
+    <ExplanationHighlightToolbar key={submitted ? 'review' : 'answer'} containerRef={stem}
+      closeToSelection highlights={marks} onRemoveRange={removeRange}
+      onCreate={({ start, end, color }) => onChange([...marks, { start, end, color }])} />
+  </>;
 }
 
 function Figure({ src, onZoom, alt }) {
@@ -343,7 +333,7 @@ function Picker({ daily, setDaily, limit, setLimit, catalog, error, setup, sel, 
 
 // Run the matcher only for submitted questions. A new question remounts
 // this component so an open clue never follows the student to the next one.
-function ReviewedStem({ q, marks }) {
+function ReviewedStem({ q, marks, stemRef }) {
   const [active, setActive] = useState(null);
   const wrap = useRef(null);
   const popup = useRef(null);
@@ -412,7 +402,7 @@ function ReviewedStem({ q, marks }) {
   const stem = renderStem(q.stem, { renderToken, highlights: marks });
   return <div className="aqb-reviewed" ref={wrap}>
     {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined finding for a quick clue.</p>}
-    <div className="aqb-stem">{stem}</div>
+    <div ref={stemRef} className="aqb-stem stem-text">{stem}</div>
     {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
       style={{ top: active.top, left: active.left }}>
       <button type="button" aria-label="Close clue" onClick={close}>×</button>
@@ -446,6 +436,8 @@ function Question({ q, onMarks, concise, setConcise, sysName, pos, total, st, on
     <article className="aqb-q">
       <header className="aqb-q-head">
         <span className="aqb-q-pos">Question {pos + 1} <small>of {total}</small></span>
+        {st.marks.length > 0 && <button type="button" className="aqb-undo" aria-label="Undo highlight"
+          onClick={() => onMarks(st.marks.slice(0, -1))}>↶ Undo</button>}
         {sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
       </header>
 
@@ -764,7 +756,7 @@ export default function AmbossQbank() {
     if (paused || phase !== 'run' || !q) return undefined;
     const onKey = (e) => {
       if (zoom) return;
-      if (e.target.closest?.('input, textarea, select, .aqb-tools, .aqb-marker, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
+      if (e.target.closest?.('input, textarea, select, .aqb-tools, .aqb-pause, .aqb-undo, .expl-hl-toolbar, .expl-hl-sticky, .aqb-explanation-mode, .aqb-clue, .aqb-clue-note')) return;
       const k = e.key.toUpperCase();
       const li = LETTERS.indexOf(k);
       if (k.length === 1 && li >= 0 && li < q.choices.length && !st.submitted) { pick(li); return; }
@@ -794,11 +786,13 @@ export default function AmbossQbank() {
 
   return (
     <div className="aqb" data-palette={theme} ref={rootRef}>
-      <header className="aqb-top">
+      <header className={phase === 'run' ? 'aqb-top aqb-running' : 'aqb-top'}>
         {phase === 'run'
-          ? <button type="button" className="aqb-back" onClick={finish}>■ End session</button>
+          ? <button type="button" className="aqb-back" onClick={finish} aria-label="End session">■ End<span> session</span></button>
           : <button type="button" className="aqb-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>}
-        <span className="aqb-brand">🗂️ <b>Qbank</b>{phase === 'run' && <small> · {answered}/{qs.length} done · {rightCount} correct</small>}</span>
+        {phase === 'run'
+          ? <button type="button" className="aqb-pause" onClick={pause}><span aria-hidden="true">Ⅱ</span> Pause</button>
+          : <span className="aqb-brand">🗂️ <b>Qbank</b></span>}
         <label className="aqb-theme">
           <span>Theme</span>
           <select aria-label="Qbank theme" value={theme} onChange={e => setTheme(e.target.value)}>
@@ -812,7 +806,7 @@ export default function AmbossQbank() {
         <div className="aqb-session">
           <div className="aqb-tools">
             {!st.submitted && <Countdown key={q.id} balances={balances} id={q.id} />}
-            <button type="button" onClick={pause}>Pause</button>
+            <span className="aqb-brand"><b>Qbank</b><small> · {answered}/{qs.length} done · {rightCount} correct</small></span>
           </div>
         <nav className="aqb-nav" aria-label="Questions in this session">
           {qs.map((qq, i) => {

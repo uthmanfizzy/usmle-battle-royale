@@ -346,22 +346,39 @@
   display: flex; align-items: center; gap: 10px; background: var(--page, #0d1712);
 }
 .aqb-session .aqb-nav { position: static; min-width: 0; flex: 1; }
-.aqb-tools, .aqb-marker, .aqb-view-tools {
+.aqb-tools, .aqb-view-tools {
   display: flex; align-items: center; gap: 6px; font-size: 14px;
 }
 .aqb-tools strong { font-variant-numeric: tabular-nums; min-width: 3ch; }
 .aqb-low { color: rgb(var(--bad)); }
-.aqb-tools button, .aqb-marker button, .aqb-view-tools button {
+.aqb .aqb-pause, .aqb .aqb-undo, .aqb-view-tools button {
   border: 1px solid var(--line); background: var(--card); color: var(--ink);
   padding: 7px 10px; border-radius: 10px; cursor: pointer;
 }
 .aqb-paused { display: grid; place-items: center; text-align: center; }
-.aqb-marker { margin-bottom: 12px; flex-wrap: wrap; }
-.aqb-marker small { color: var(--muted); }
-.aqb-marker button:first-child { background: rgba(var(--amber), .24); }
-.aqb-marker button:disabled, .aqb-view-tools button:disabled { opacity: .6; cursor: default; }
+.aqb-running .aqb-back { margin-right: auto; }
+.aqb-running .aqb-theme { margin-left: auto; }
+.aqb .aqb-pause {
+  position: absolute; inset-inline: 0; margin-inline: auto; width: fit-content;
+  font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 999px;
+  background: rgb(var(--lime)); color: var(--on-fill, #0b130e);
+}
+.aqb .aqb-undo { font-size: 13px; padding: 4px 8px; }
+.aqb-q-head { flex-wrap: wrap; }
+.aqb-tools { white-space: nowrap; }
+.aqb-tools .aqb-brand { font-size: 13px; }
+.aqb .aqb-stem.stem-text { display: block; }
+@media (max-width: 640px) {
+  .aqb .aqb-pause { position: static; margin-inline: 0; padding: 8px 10px; }
+  .aqb-running .aqb-back span, .aqb-running .aqb-theme span { display: none; }
+}
+@media (max-width: 360px) {
+  .aqb-running .aqb-theme::before { display: none; }
+  .aqb-running { gap: 3px; }
+  .aqb .aqb-pause { padding-inline: 7px; }
+}
+.aqb-view-tools button:disabled { opacity: .6; cursor: default; }
 .aqb .aqb-stem, .aqb .aqb-stem * { user-select: text; -webkit-user-select: text; }
-.aqb .aqb-stem mark.hl-yellow { background: #ffe383; color: #28200c; border-radius: 3px; }
 .aqb-lightbox {
   position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
   max-width: none; max-height: none; margin: 0; border: 0; padding: 0;
@@ -372,3 +389,7 @@
 .aqb-view-tools button { min-height: 38px; min-width: 38px; }
 .aqb-image-frame { overflow: auto; overscroll-behavior: contain; }
 .aqb-image-frame img { display: block; max-width: none; max-height: none; object-fit: contain; cursor: zoom-in; }
+.aqb-pause span {
+  display: inline-block; width: 8px; height: 10px; font-size: 0;
+  border-inline: 3px solid currentColor; margin-right: 2px;
+}

@@ -39,7 +39,7 @@ const pillOwners = [];
  * visible-text offsets + drift context and calls onCreate. If the selection
  * overlaps an existing highlight, a remove (✕) action is also shown.
  */
-export default function ExplanationHighlightToolbar({ containerRef, highlights, onCreate, onRemoveRange, onDeleteText = null, onUnformat = null, allowFormat = false, rejectSelector = null }) {
+export default function ExplanationHighlightToolbar({ containerRef, highlights, onCreate, onRemoveRange, onDeleteText = null, onUnformat = null, allowFormat = false, closeToSelection = false, rejectSelector = null }) {
   const [popup, setPopup] = useState(null);
   // Cutting text out of the question is the one action here that cannot be
   // undone from the bar, so it asks twice: the first press arms it and says
@@ -324,7 +324,7 @@ export default function ExplanationHighlightToolbar({ containerRef, highlights, 
   // so the bar isn't sitting on top of them. Either way it drops well clear of
   // the next line or two, so the sentence right under the selection can still
   // be selected without the bar in the way.
-  const GAP = coarse ? 64 : 52;
+  const GAP = closeToSelection ? (coarse ? 28 : 8) : (coarse ? 64 : 52);
   const EDGE = 8;
   const vw = typeof window !== 'undefined' ? window.innerWidth : 0;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 0;
