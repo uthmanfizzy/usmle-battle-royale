@@ -8,16 +8,51 @@ export function finishPlan(remaining, daily, today = new Date()) {
   return { days, finish };
 }
 
+function shuffleInPlace(list, random) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+}
+
+// Draw from each available system once per round, even when the block
+// limit is smaller than the first system. Never reorder the source array.
+export function mixSystems(questions, limit, random = Math.random) {
+  const groups = new Map();
+  for (const question of questions) {
+    if (!groups.has(question.system)) groups.set(question.system, []);
+    groups.get(question.system).push(question);
+  }
+  const size = limit ? Math.min(limit, questions.length) : questions.length;
+  for (const pool of groups.values()) {
+    shuffleInPlace(pool, random);
+    // pop() draws from the end. Prefer new questions within each system.
+    if (size < questions.length) pool.sort((a, b) => Number(!!b.last) - Number(!!a.last));
+  }
+
+  const result = [];
+  while (result.length < size) {
+    const round = [...groups.keys()];
+    shuffleInPlace(round, random);
+    if (round.length > 1 && result.at(-1)?.system === round[0]) {
+      const other = 1 + Math.floor(random() * (round.length - 1));
+      [round[0], round[other]] = [round[other], round[0]];
+    }
+    for (const system of round) {
+      const pool = groups.get(system);
+      result.push(pool.pop());
+      if (!pool.length) groups.delete(system);
+      if (result.length === size) break;
+    }
+  }
+  return result;
+}
+
 // Preserve the original order for unrestricted sessions. For smaller blocks,
 // advance through new questions before repeating the least recent attempts.
 export function sessionQuestions(questions, limit, shuffle) {
   const list = [...questions];
-  if (shuffle) {
-    for (let i = list.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [list[i], list[j]] = [list[j], list[i]];
-    }
-  }
+  if (shuffle) shuffleInPlace(list, Math.random);
   if (!limit || limit >= list.length) return list;
   const fresh = list.filter(q => !q.last);
   const seen = list.filter(q => q.last);
