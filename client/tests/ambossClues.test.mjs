@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clueIndex, findClues } from '../src/utils/ambossClues.mjs';
+import { clueIndex, findClues, definitions } from '../src/utils/ambossClues.mjs';
 
 const bank = clueIndex({
   correct: 'B',
@@ -34,4 +34,18 @@ test('ordinary prose and image-only explanations need no invented note', () => {
   const empty = clueIndex({ choices: [{letter: 'A', explanation: [{type: 'images'}]}], correct: 'A' });
   assert.deepEqual(findClues('Which of the following is most likely?', empty), []);
   assert.equal(findClues('Schistocytes', empty)[0].source, 'Clinical context');
+});
+
+test('glossary cues are short, including aliases and new findings', () => {
+  for (const cue of Object.values(definitions)) assert.ok(cue.split(/\s+/).length <= 8, cue);
+  const clues = findClues('Papilledema, muddy brown casts, JVD, hives, ST-segment elevation.', new Map());
+  assert.deepEqual(clues.map(c => c.note), ['Raised intracranial pressure', 'Acute tubular injury',
+    'Elevated right atrial pressure', 'Mast cell histamine release', 'Acute injury or pericarditis?']);
+});
+
+test('never show a long source sentence or drop negation by truncating it', () => {
+  const index = clueIndex({ choices: [], hint: 'Cardiac output depends on many variables including stroke volume and heart rate. Renal agenesis does not cause polyhydramnios.' });
+  const clues = findClues('Cardiac output and renal agenesis', index);
+  assert.equal(clues[0].note, 'Heart rate × stroke volume');
+  assert.match(clues[1].note, /does not/);
 });
