@@ -1485,7 +1485,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
             <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
-            {step1 ? <p>Study with instant answer checks or take a 75-minute block. Questions are transcribed from scans. Open the original for figures or to verify wording and lab values.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
+            {step1 ? <p>Study the original questions with instant answer checks, or take a 75-minute block and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
           </header>
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
@@ -1711,7 +1711,7 @@ export default function Nbme({ onExit }) {
                   {isLearn && step1 ? (
                     <ul>
                       <li>Check your answer immediately and rate your recall.</li>
-                      <li>Enlarge original figures and tables. No time limit.</li>
+                      <li>Open the original scan for figures, tables or transcription checks. No time limit.</li>
                       <li>Export rated questions to ChatGPT for tutoring.</li>
                     </ul>
                   ) : isLearn ? (
