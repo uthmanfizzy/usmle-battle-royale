@@ -337,7 +337,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
     return MARK_CATS.filter(c => used.has(c.id));
   }, [q]);
   const colored = prefs?.colors !== false;
-  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen, markKey: `${q.scan ? 's1-' + (q.scan.form ?? 1) + '-' : ''}${q.id}${readingOriginal ? ':orig' : ''}` };
+  const stemProps = { showClues, active: clue?.key, onClue: pickClue, seen, markKey: `${q.scan ? (q.scan.step === 2 ? 's2-' : 's1-') + (q.scan.form ?? 1) + '-' : ''}${q.id}${readingOriginal ? ':orig' : ''}` };
   const clueCount = useMemo(() => ((stem + (q.stem2 || '')).match(/\{\{/g) || []).length
     + (q.labClue ? 1 : 0) + (q.imageClue ? 1 : 0), [q, stem]);
   const seenCount = Object.keys(seen).length;
@@ -362,7 +362,12 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
           {readingOriginal ? 'Back to concise question' : 'Read original CMS Form question'}
         </button>
       )}
-      <Stem text={stem} part="stem" {...stemProps} />
+      {q.scan?.step === 2 ? (
+        <details key={q.id + '-text'}>
+          <summary className="nb-stem-toggle">Question transcript · Check against the scan</summary>
+          <Stem text={stem} part="stem" {...stemProps} />
+        </details>
+      ) : <Stem text={stem} part="stem" {...stemProps} />}
       {q.scan && <OriginalScan key={q.id} q={q} />}
       {notePart === 'stem' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
@@ -489,7 +494,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
           <p><Inline text={q.concept} /></p>
         </div>
       )}
-      {!!q.explain.length && <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> {q.scan ? 'Answer slide notes' : 'Explanation'}</h3>}
+      {!!q.explain.length && <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> {q.scan && q.scan.step !== 2 ? 'Answer slide notes' : 'Explanation'}</h3>}
       {q.scan?.answerImage && (
         <a className="nb-stem-toggle" href={q.scan.answerImage} target="_blank" rel="noopener noreferrer">View original answer slide</a>
       )}

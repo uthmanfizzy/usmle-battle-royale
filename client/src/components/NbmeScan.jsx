@@ -19,7 +19,7 @@ function loadPage(page) {
 
 function NbmeScan({ q }) {
   const { n, form = 1, width, height, maskY } = q.scan;
-  const page = `/nbme-step1/form${form}/${Math.floor((n - 1) / 25)}.json`;
+  const page = `/nbme-step${q.scan.step === 2 ? 2 : 1}/form${form}/${Math.floor((n - 1) / 25)}.json`;
   const [images, setImages] = useState(null);
   const [retry, setRetry] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -50,7 +50,7 @@ function NbmeScan({ q }) {
       <button className="nb-stem-toggle" type="button" aria-pressed={zoom} onClick={() => setZoom(v => !v)}>
         {zoom ? 'Fit to screen' : 'Enlarge question'}
       </button>
-      <a className="nb-stem-toggle" download={'NBME-' + form + '-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
+      <a className="nb-stem-toggle" download={(q.scan.step === 2 ? 'NBME-Step2-' : 'NBME-') + form + '-' + q.id + '.webp'} href={src}>Save image for ChatGPT</a>
     </div>
   );
 }
@@ -59,7 +59,7 @@ function NbmeScan({ q }) {
 // Keep the scan available for figures, tables and OCR checks. Mount it only
 // on request so reading a question never depends on fetching an image bundle.
 export function OriginalScan({ q }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(q.scan.step === 2);
   return <>
     <button type="button" className="nb-stem-toggle" aria-expanded={open}
       onClick={() => setOpen(value => !value)}>
@@ -87,7 +87,7 @@ export function SourceReview({ q }) {
       {open && <>
         <StepOnePreview q={q} />
         <details>
-          <summary>Show answer slide notes</summary>
+          <summary>{q.scan.step === 2 ? 'Show supplied explanation' : 'Show answer slide notes'}</summary>
           {q.explain.map((line, i) => <p key={i}>{line}</p>)}
         </details>
       </>}
