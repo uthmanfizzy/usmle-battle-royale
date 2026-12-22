@@ -2,13 +2,14 @@
  * HY Anatomy · Qbank — the "100 most important D&GA conceptions" notes
  * (development and gross anatomy) as fast HY Fun cards.
  *
- * Each row: [subject, kind, stem, answer, distractors, note]
+ * Each row: [subject, kind, stem, answer, distractors, note, followUp]
  *   stem         the question, with the key words in **bold** (the first
  *                bold phrase gets the note as its tap-to-explain line)
  *   distractors  three wrong choices. "Name|why" gives a why-not line; a bare
  *                name that is the answer to another card says so, otherwise
  *                it has no line.
- *   note         the explanation (one or more sentences)
+ *   note         plain-language explanation, one idea per sentence
+ *   followUp     related practice question and answer separated by "? "
  *
  * Built the same way as the Risk Factors cards. Subjects are regions; wards
  * are the kind of fact (development, clinical, landmarks, nerves, bones,
@@ -73,7 +74,7 @@ const SUBJ_OF = Object.fromEntries(ANAT_SUBJECTS.map(s => [s.id, s]));
 const counters = {};
 
 export const ANAT_CASES = ROWS.map((row) => {
-  const [subj, kind, s, a, ds, note] = row;
+  const [subj, kind, s, a, ds, note, followUp] = row;
   counters[subj] = (counters[subj] || 0) + 1;
   const id = `an_${subj.slice(1)}_${counters[subj]}`;
   const wrong = Object.fromEntries(ds.map((d) => {
@@ -91,6 +92,7 @@ export const ANAT_CASES = ROWS.map((row) => {
     a,
     wrong,
     x: note,
+    extraFact: followUp,
     hy: [`${recallKey(s, kind)}: ${a}`],
   };
 });
