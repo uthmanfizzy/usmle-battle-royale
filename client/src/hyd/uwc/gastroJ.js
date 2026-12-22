@@ -1,7 +1,6 @@
 /**
  * MW Concise · Gastroenterology, batch J (MWGI-287..315). Format: see ./nephro.js.
- * MWGI-300 and MWGI-302 are picture questions; the stems describe what the
- * explanations say the pictures show.
+ * Picture findings belong in review notes only.
  */
 export default [
   {
@@ -246,11 +245,12 @@ export default [
   {
     id: 'uwc_gi296', src: 'MWGI-296', chapter: 'uwc-gi-dev', tag: 'Hirschsprung: no myenteric ganglia',
     ask: 'What is the most likely cause?',
-    s: 'A **3-month-old boy** has **fussiness and abdominal distension**. **Contrast enema shows a narrow rectosigmoid with an abrupt transition to dilated colon above**.',
+    requiresFigure: true,
+    s: 'A **3-month-old boy** has **fussiness and abdominal distension**. A **contrast study** is shown below.',
     w: {
       '3-month-old boy': 'Hirschsprung disease presents in infancy.',
       'fussiness and abdominal distension': 'Distension reflects a distal functional blockage.',
-      'Contrast enema shows a narrow rectosigmoid with an abrupt transition to dilated colon above': 'A narrow distal segment with megacolon above is Hirschsprung disease.',
+      'contrast study': 'The narrow rectosigmoid transitions abruptly to a dilated proximal colon, suggesting Hirschsprung disease.',
     },
     a: 'Lack of myenteric ganglion cells',
     wrong: {
@@ -352,9 +352,10 @@ export default [
   {
     id: 'uwc_gi300', src: 'MWGI-300', chapter: 'uwc-gi-liver', tag: 'Hepatic hemangioma: most common benign tumor',
     ask: 'Which statement about this condition is most accurate?',
-    s: 'A liver mass slide shows **cavernous, blood-filled vascular spaces lined by a single cell layer**.',
+    requiresFigure: true,
+    s: 'A **liver mass** is shown on histology.',
     w: {
-      'cavernous, blood-filled vascular spaces lined by a single cell layer': 'This is the histology of a cavernous hemangioma.',
+      'liver mass': 'Blood-filled vascular spaces lined by a single cell layer suggest a cavernous hemangioma.',
     },
     a: 'It is the most common benign liver tumor',
     wrong: {
@@ -400,11 +401,12 @@ export default [
   {
     id: 'uwc_gi302', src: 'MWGI-302', chapter: 'uwc-gi-anat', tag: 'Spleen: foregut artery, not foregut',
     ask: 'Which labeled organ is most likely injured?',
-    s: 'A 36-year-old man has **abdominal pain after a full-speed soccer collision**. The injured organ has a **foregut artery but is not a foregut derivative**. On the CT, **E is the spleen**.',
+    requiresFigure: true,
+    s: 'A 36-year-old man has **abdominal pain after a full-speed soccer collision**. The injured organ has a **foregut artery but is not a foregut derivative**. The **CT** is shown.',
     w: {
       'abdominal pain after a full-speed soccer collision': 'Blunt trauma most often injures the spleen and liver.',
       'foregut artery but is not a foregut derivative': 'The spleen is mesoderm but fed by the celiac splenic artery.',
-      'E is the spleen': 'The patient left is on the viewer right of the CT.',
+      'CT': 'E marks the spleen on the patient’s left, on the viewer’s right.',
     },
     a: 'E',
     wrong: {
