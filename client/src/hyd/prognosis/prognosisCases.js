@@ -2,11 +2,12 @@
  * HY Prognosis · Qbank — the "Prognosis" notes (86 Medworld / MTB / NBME
  * prognosis points) as fast HY Fun cards.
  *
- * Each row (prognosisRows.js): [subject, kind, stem, answer, distractors, note]
+ * Each row (prognosisRows.js): [subject, kind, stem, answer, distractors, note, followUp]
  *   stem         the question, key words in **bold** (the first bold phrase
  *                gets the note as its tap-to-explain line)
  *   distractors  three wrong choices; "Name|why" gives a why-not line
  *   note         the explanation
+ *   followUp     related question and answer separated by "? "
  *
  * Built like HY Screening. Subjects are systems; wards are the kind of fact
  * (natural course, prognostic factors, long-term risk, counsel and manage).
@@ -53,7 +54,7 @@ const SUBJ_OF = Object.fromEntries(PROG_SUBJECTS.map(s => [s.id, s]));
 const counters = {};
 
 export const PROG_CASES = ROWS.map((row) => {
-  const [subj, kind, s, a, ds, note] = row;
+  const [subj, kind, s, a, ds, note, followUp] = row;
   counters[subj] = (counters[subj] || 0) + 1;
   const id = `pg_${subj.slice(1)}_${counters[subj]}`;
   const wrong = Object.fromEntries(ds.map((d) => {
@@ -71,6 +72,7 @@ export const PROG_CASES = ROWS.map((row) => {
     a,
     wrong,
     x: note,
+    extraFact: followUp,
     hy: [`${recallKey(s, kind)}: ${a}`],
   };
 });

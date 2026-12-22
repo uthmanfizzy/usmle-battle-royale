@@ -1470,6 +1470,7 @@ function DeepDives({ caseId, items, onOpenChange }) {
   );
 }
 
+const PRACTICE_LABELS = { hy_anatomy: 'HY Anatomy practice', hy_prognosis: 'HY Prognosis practice' };
 const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MedWorld', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200', MB: 'MedBullets' };
 
 function TestedElsewhere({ caseSource, lead, items }) {
@@ -1499,7 +1500,7 @@ function TestedElsewhere({ caseSource, lead, items }) {
               </span>
             </details>
           ) : (
-            <div className="uwc-tested-sources">Case review · {caseSource === 'hy_anatomy' ? 'HY Anatomy practice' : caseSource?.startsWith('MWGI-') ? 'MedWorld ' + caseSource : 'MW Concise'}</div>
+            <div className="uwc-tested-sources">Case review · {PRACTICE_LABELS[caseSource] || (caseSource?.startsWith('MWGI-') ? 'MedWorld ' + caseSource : 'MW Concise')}</div>
           )}
         </div>
       </div>
@@ -2098,8 +2099,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
                 point={bank.mode === 'uw_concise' ? takeaway(c, cols
                   ? cellsFor(correct).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ')
                   : correct) : null}
-                caseSource={bank.mode === 'hy_anatomy' ? bank.mode : c.src}
-                extraFact={bank.mode === 'uw_concise' || bank.mode === 'hy_anatomy' ? c.extraFact : null}
+                caseSource={PRACTICE_LABELS[bank.mode] ? bank.mode : c.src}
+                extraFact={bank.mode === 'uw_concise' || PRACTICE_LABELS[bank.mode] ? c.extraFact : null}
                 tested={bank.mode === 'uw_concise' ? c.tested : null}
                 recall={tools?.recallCards !== false}
                 hy={q?.hy || c.learn?.key?.slice(0, 2) || []}
