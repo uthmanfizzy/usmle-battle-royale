@@ -6903,11 +6903,19 @@ async function stemImagesByIds(ids) {
   return out;
 }
 app.get('/api/medworld-questions/options', requireAuth, async (req, res) => {
+  // Only image cases need source wording. Return the stem with the figures
+  // in this batch so Concise never needs a second request per question.
+  const payload = q => {
+    const images = stemImagesOf(q);
+    const item = { options: q.options, correct: q.correct, images };
+    if (images.length && req.query.imageStems === '1') item.imageStem = q.question;
+    return item;
+  };
   const ids = String(req.query.ids || '').split(',').map(x => x.trim()).filter(x => /^[A-Z]{2,4}-\d{1,5}$/.test(x)).slice(0, 100);
   const out = {};
   const want = new Set(ids);
   for (const q of questionBank) {
-    if (want.has(q.id) && Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct, images: stemImagesOf(q) };
+    if (want.has(q.id) && Array.isArray(q.options) && q.options.length >= 2) out[q.id] = payload(q);
   }
   const missing = ids.filter(id => !out[id]);
   if (missing.length && supabase) {
@@ -6915,7 +6923,7 @@ app.get('/api/medworld-questions/options', requireAuth, async (req, res) => {
       const { data } = await supabase.from('questions').select('*').in('question_id', missing).is('retired_at', null);
       for (const row of data || []) {
         const q = fromDb(row);
-        if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = { options: q.options, correct: q.correct, images: stemImagesOf(q) };
+        if (Array.isArray(q.options) && q.options.length >= 2) out[q.id] = payload(q);
       }
     } catch (err) {
       console.warn('[/api/medworld-questions/options] failed —', err.message);
