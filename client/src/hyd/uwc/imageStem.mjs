@@ -22,6 +22,9 @@ export function withSourceImage(c, orig) {
   if (!orig?.images?.some(url => typeof url === 'string' && url.trim())) {
     return c.requiresFigure ? null : c;
   }
+  // Only opt into a hand-edited stem after checking it against the original
+  // for missing facts and image spoilers. Keep the linked figure and choices.
+  if (c.reviewedImageStem) return c;
   const source = orig.imageStem?.trim();
   if (!source) return c.requiresFigure ? c : null;
   const text = shorten(source);
