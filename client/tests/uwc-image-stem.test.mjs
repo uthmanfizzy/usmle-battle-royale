@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { withSourceImage } from '../src/hyd/uwc/imageStem.mjs';
+import batchC from '../src/hyd/uwc/gastroC.js';
 import batchI from '../src/hyd/uwc/gastroI.js';
 import batchJ from '../src/hyd/uwc/gastroJ.js';
 
@@ -43,4 +44,21 @@ test('preserve explicit source findings, negatives, values and nonstandard promp
   const q = withSourceImage({ s: 'Stroke', ask: 'Wrong prompt' }, { images, imageStem: source });
   assert.equal(q.s, source);
   assert.equal(q.ask, '');
+});
+
+test('MWGI-089 uses the short game stem even when the original repeats text after the question', () => {
+  const c = batchC.find(item => item.src === 'MWGI-089');
+  const tail = 'Blood pressure is 140/90 mm Hg. BMI is 38. Ultrasound shows multiple gallstones.';
+  const orig = { images: ['specimen.png'], imageStem: tail + ' What causes these gallstones? ' + tail,
+    options: ['More bilirubin', c.a], correct: 'B' };
+  const q = withSourceImage({ ...c, orig }, orig);
+  assert.equal(q.orig, orig);
+  assert.ok((q.s + ' ' + q.ask).split(/\s+/).length <= 35);
+  assert.match(q.s, /BMI 38/);
+  assert.match(q.s, /postprandial RUQ pain/);
+  assert.equal(q.s.match(/multiple gallstones/g)?.length, 1);
+  assert.doesNotMatch(q.s, /pressure|yellow|cholesterol|\?/i);
+  assert.match(q.ask, /mechanism.*gallstones\?$/);
+  assert.match(q.w['cholecystectomy specimen'], /yellow/);
+  assert.equal(withSourceImage(c, { images: [] }), null);
 });

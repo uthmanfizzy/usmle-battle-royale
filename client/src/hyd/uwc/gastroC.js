@@ -551,13 +551,15 @@ export default [
   },
   {
     id: 'uwc_gi089', src: 'MWGI-089', chapter: 'uwc-gi-bili', tag: 'Cholesterol stones: obesity',
-    ask: 'Which mechanism most likely formed her gallstones?',
-    s: 'A 40-year-old woman with **BMI 38 and sleep apnea** has **postprandial RUQ pain and nausea**. Ultrasound shows **multiple gallstones**; the removed stones are **yellow**.',
+    requiresFigure: true,
+    reviewedImageStem: true,
+    ask: 'What mechanism most likely caused these gallstones?',
+    s: 'A 40-year-old woman (**BMI 38**) has **recurrent postprandial RUQ pain and nausea** without fever or jaundice. Ultrasound shows **multiple gallstones**. The **cholecystectomy specimen** is shown below.',
     w: {
-      'BMI 38 and sleep apnea': 'Obesity raises liver cholesterol output into bile.',
-      'postprandial RUQ pain and nausea': 'Meals make the gallbladder contract against stones.',
-      'multiple gallstones': 'Gallstones form when bile is supersaturated.',
-      'yellow': 'Yellow stones are made of cholesterol.',
+      'BMI 38': 'Obesity increases hepatic cholesterol synthesis and secretion into bile.',
+      'recurrent postprandial RUQ pain and nausea': 'Gallbladder contraction after meals can trigger biliary colic.',
+      'multiple gallstones': 'Stones can form when bile becomes supersaturated.',
+      'cholecystectomy specimen': 'The yellow stones suggest cholesterol gallstones.',
     },
     a: 'More cholesterol synthesis',
     wrong: {
