@@ -291,6 +291,22 @@ export const CMS_CONCISE_FORMS = [
 
 export const NBME_FORMS = [
   {
+    id: 'nbme1',
+    name: 'NBME 1',
+    blurb: '184 questions in four original blocks. Compare two unverified keys after each question. Some answers disagree and three figures are missing. Practice does not affect your scores.',
+    count: 184,
+    unscored: true,
+    load: () => import('./step2Form1.json').then(m => m.default),
+  },
+  {
+    id: 'nbme2',
+    name: 'NBME 2',
+    blurb: '184 questions in four original blocks. The supplied key is incomplete and five figures are missing. Block 1 skips 17 and has two questions numbered 28. Practice does not affect your scores.',
+    count: 184,
+    unscored: true,
+    load: () => import('./step2Form2.json').then(m => m.default),
+  },
+  {
     id: 'nbme3',
     name: 'NBME 3',
     blurb: '184 questions in four original blocks. The supplied key is marked uncertain. Check it after each question without affecting your scores.',

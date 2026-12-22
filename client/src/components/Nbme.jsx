@@ -1221,7 +1221,17 @@ const CMS_FOLDERS = [
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
 ];
 
-function PracticeReference({ reference: { key, editedKey, note } }) {
+function PracticeReference({ reference: { key, editedKey, note, entries } }) {
+  if (entries) return (
+    <details className="nb-q">
+      <summary style={{ cursor: 'pointer' }}>Show supplied answer key{entries.length > 1 ? 's' : ''}</summary>
+      {entries.map((entry, i) => (
+        <p key={i}>{entries.length === 1 ? 'Supplied key' : i === 0 ? 'Summary key' : 'Detailed key'} · <b>{entry}</b></p>
+      ))}
+      {entries.length === 2 && entries[0] !== entries[1] && <p>The two entries differ.</p>}
+      <p>For review only. The entries are unverified and may be outdated.</p>
+    </details>
+  );
   return (
     <details className="nb-q">
       <summary style={{ cursor: 'pointer' }}>Show supplied answer and any notes</summary>
@@ -1242,6 +1252,7 @@ function UnscoredForm({ form, onBack }) {
   const top = useRef(null);
   const { index = 0, answers = {} } = progress[block?.id] || {};
   const q = block?.practice[index];
+  const scanChoices = q?.reference && q?.scan;
   const letter = i => String.fromCharCode(65 + i);
   const totalAnswered = form.blocks.reduce((sum, b) => sum + Object.keys(progress[b.id]?.answers || {}).length, 0);
 
@@ -1288,28 +1299,29 @@ function UnscoredForm({ form, onBack }) {
           <label>{form.name} · {block.name} · Question{' '}
             <select value={index} onChange={e => remember(Number(e.target.value))}>
               {block.practice.map((item, i) => <option key={item.id} value={i}>
-                {i + 1} {answers[item.id] == null ? '—' : letter(answers[item.id])}
+                {item.sourceNumber ?? i + 1} {answers[item.id] == null ? '—' : letter(answers[item.id])}
               </option>)}
             </select> of {block.practice.length}
           </label>
           <span aria-live="polite">{block.practice.length - Object.keys(answers).length} unanswered</span>
         </div>
         <section className="nb-q" aria-label={q.topic}>
-          <p className="nb-stem">{q.stem}</p>
-          <OriginalScan key={q.id} q={q} />
-          <ol className="nb-opts" style={q.reference ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))' } : undefined}>
+          {q.sourceNote && <p className="nb-tip">{q.sourceNote}</p>}
+          <p className="nb-stem" style={{ whiteSpace: 'pre-line' }}>{q.stem}</p>
+          {q.scan && <OriginalScan key={q.id} q={q} />}
+          <ol className="nb-opts" style={scanChoices ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))' } : undefined}>
             {q.options.map((option, i) => {
               const selected = answers[q.id] === i;
               return (
                 <li key={i} className={'nb-opt' + (selected ? ' is-chosen' : '')} style={{ '--i': i }}>
-                  <button type="button" className="nb-opt-btn" aria-label={q.reference ? option.t : undefined} aria-pressed={selected} onClick={() => {
+                  <button type="button" className="nb-opt-btn" aria-label={scanChoices ? option.t : undefined} aria-pressed={selected} onClick={() => {
                     const next = { ...answers };
                     if (selected) delete next[q.id];
                     else next[q.id] = i;
                     remember(index, next);
                   }}>
                     <span className="nb-opt-letter">{letter(i)}</span>
-                    {!q.reference && <span className="nb-opt-text">{option.t}</span>}
+                    {!scanChoices && <span className="nb-opt-text">{option.t}</span>}
                   </button>
                 </li>
               );
@@ -1510,7 +1522,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
             <NbmeQuestionExport forms={(step1 ? STEP1_NBME_FORMS : NBME_FORMS).filter(f => !f.unscored)} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
-            {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Choose a scored form for timed practice and analysis, or review the original scans in an unscored form.</p>}
+            {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Choose a scored form for timed practice and analysis, or use unscored practice to review questions and supplied keys.</p>}
           </header>
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
