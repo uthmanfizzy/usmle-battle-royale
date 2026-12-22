@@ -20,8 +20,14 @@ const teachingPoints = {
 const words = text => String(text || '').toLowerCase().match(/[a-z0-9α-ω]{4,}/g) || [];
 
 // Prefer clues whose authored notes mention the tested concept or answer.
-// Keep each quoted finding intact, including units, timing and negation.
+// Keep each selected finding intact, including units, timing and negation.
 export function takeaway(c, answer) {
+  if (c.id === 'uwc_gi171') return {
+    cue: 'Ataxia + loss of vibration sense + hemolytic anemia',
+    topic: 'Vitamin E deficiency',
+    focus: 'Cause of fat malabsorption',
+    answer,
+  };
   if (teachingPoints[c.id]) return { text: teachingPoints[c.id] };
   const terms = new Set(words(c.tag + ' ' + answer));
   const clues = new Map();
@@ -37,11 +43,60 @@ export function takeaway(c, answer) {
   }
   const ordered = [...clues.values()].sort((a, b) => b.score - a.score || b.index - a.index);
   const selected = ordered.slice(0, 2);
-  if (selected.length === 2 && selected[0].clue.length + selected[1].clue.length > 115) selected.pop();
-  const cue = selected.sort((a, b) => a.index - b.index).map(v => '“' + v.clue + '”').join(' and ');
+  if (selected.length === 2 && selected[0].clue.length + selected[1].clue.length > 88) selected.pop();
+  const cue = selected.sort((a, b) => a.index - b.index).map(v => v.clue).join(' + ');
   // Keep the ask for mechanism, treatment and exception questions. Without
   // it a drug causing a symptom could read like a recommendation to use it.
   const topic = c.tag?.replace(/: .*/, '');
   const direct = topic?.toLowerCase() === answer.toLowerCase() || /^(?:what is the )?(?:most likely )?diagnosis\?/i.test(c.ask);
   return { cue, topic: direct ? null : topic, ask: direct ? null : c.ask, answer };
+}
+
+// Condense common lead-ins without losing the target of the question.
+// Keep unusual comparisons, exceptions and negative prompts verbatim.
+function focusFor(ask = '') {
+  const prompt = ask.trim().replace(/\?$/, '');
+  if (/\b(?:not|least|except|avoid|false|incorrect|contraindicated)\b/i.test(prompt)) return '';
+  const target = prompt.replace(/^(?:what|which) (?:of the following )?is (?:the )?/i, '')
+    .replace(/^(?:most likely|most appropriate|best) /i, '');
+  if (/^(?:(?:underlying|direct) )?(?:cause|mechanism|diagnosis|treatment|pharmacotherapy|next step|complication|risk factor|finding|pathogen|organism|site of obstruction)(?: of (?:his|her|this patient's) (?:condition|symptoms|disease|presentation))?$/i.test(target)) {
+    const label = target.replace(/ of (?:his|her|this patient's) .+$/i, '');
+    return label[0].toUpperCase() + label.slice(1);
+  }
+  if (/^which (?:pathogen|organism) is most likely(?: responsible)?$/i.test(prompt)) return 'Pathogen';
+  if (/^which additional finding is most likely$/i.test(prompt)) return 'Associated finding';
+  // Retain the specific object of the question (e.g. cause of anemia
+  // versus cause of thrombocytopenia in the same patient).
+  const cause = /^what (?:most likely )?(?:causes|caused) (.+)$/i.exec(prompt);
+  if (cause) return 'Cause of ' + cause[1].replace(/^(?:his|her) /i, '');
+  const mechanism = /^which mechanism (?:best )?explains (.+)$/i.exec(prompt);
+  if (mechanism) return 'Mechanism behind ' + mechanism[1];
+  const finding = /^which (.+) is (?:most likely|expected|most appropriate|most likely present)$/i.exec(prompt);
+  if (finding) return finding[1][0].toUpperCase() + finding[1].slice(1);
+  if (/^(?:what is|most likely|best|most appropriate) /i.test(prompt) && target && target.length < 60 && !/[?.!]/.test(target)) {
+    return target[0].toUpperCase() + target.slice(1);
+  }
+  return '';
+}
+
+// Keep decimal values, initials and clinical abbreviations together.
+function sentences(text) {
+  return (text || '').trim().split(/\n+|(?<=[!?])\s+|(?<!\b[A-Z]\.)(?<!e\.g\.)(?<!i\.e\.)(?<!vs\.)(?<=\.)\s+(?=[A-Z0-9])/u).filter(Boolean);
+}
+
+export function takeawayRows({ text, cue, topic, ask, focus, answer }) {
+  if (text) return sentences(text).map(lead => ({ lead }));
+  const rows = [];
+  const label = focus || (ask ? focusFor(ask) : '');
+  const direct = !topic && !ask && !label;
+  if (!direct && (cue || topic)) rows.push({ lead: cue, key: topic });
+  if (ask && !label) {
+    const shortAsk = ask.replace(/^(Which|What) of the following /i, '$1 ')
+      .replace(/\bmost likely (?=causes?|caused|explains?|accounts? for|triggered|contributed)/i, '');
+    rows.push(...sentences(shortAsk).map(lead => ({ lead })));
+  }
+  const parts = sentences(answer);
+  if (parts.length) rows.push({ lead: direct ? cue : label, key: parts[0] });
+  for (const lead of parts.slice(1)) rows.push({ lead });
+  return rows;
 }
