@@ -340,7 +340,67 @@ const associations = [
 const relation = /\b(?:depends? on|suggests?|indicates?|points? to|causes?|caused by|results? (?:in|from)|explains?|because|due to|associated with|leads? to|consistent with|characteristic of|occurs?|increases?|decreases?|elevate|supports?|rules? out|diagnostic of|seen in|typical of|reflects?|favors?|contraindicated)\b/i;
 const routine = /^(?:blood pressure|heart rate|pulse|temperature|oxygen saturation|respiratory rate|blood|pressure|serum|patient|history|examination)$/i;
 
+// Interpret combinations of findings even when the explanation uses a
+// synonym (e.g. "erythrophagocytosis" instead of "engulfed erythrocytes").
+const ingestedCells = /\b(?:engulfed|ingested|phagocytosed)\s+(?:erythrocytes|red blood cells|RBCs)\b/i;
+function casePatterns(stem, evidence) {
+  const patterns = [];
+  const matches = (re) => {
+    const match = re.exec(stem);
+    return match && !negated(stem, match.index, match.index + match[0].length);
+  };
+  if (matches(/\b(?:chest (?:pain|pressure)|shortness of breath|dyspnea)\b/i)) {
+    patterns.push(
+      [/\b(?:sudden(?:ly)?|abrupt)(?: onset of| onset)? (?:shortness of breath|dyspnea)\b/gi,
+        'Abrupt breathlessness raises concern for a sudden vascular or airway event. Look for clot risk and asymmetric breath sounds.'],
+      [/\b(?:pain |pressure )?(?:radiat(?:es|ing) to|spreads to) (?:the |her |his )?(?:left arm|jaw)\b/gi,
+        'Referred pain in the arm or jaw supports myocardial ischemia in a chest pain case.'],
+      [/\b(?:improves?|relieved|resolves?) (?:with|by|after) rest\b/gi,
+        'Relief with rest suggests a demand-related symptom. Check whether exertion reliably triggers it.'],
+    );
+  }
+  if (matches(/\b(?:pregnan\w*|gestation)\b/i)) {
+    patterns.push(
+      [/\b(?:at )?(?:3[7-9]|4[01]) weeks?(?: of gestation| pregnant)?\b/gi,
+        'This pregnancy has reached term. Gestational age affects delivery decisions.'],
+      [/\b(?:at )?(?:2[4-9]|3[0-6]) weeks?(?: of gestation| pregnant)\b/gi,
+        'Delivery now would be preterm. Weigh fetal maturity against the risks of continuing pregnancy.'],
+    );
+  }
+  const bowel = matches(/\b(?:diarrh(?:ea|oea)|dysentery|bloody stools?)\b/i);
+  const amebic = bowel && (matches(ingestedCells) || evidence.some(s => {
+    const match = /\b(?:entamoeba histolytica|E\. histolytica|amo?ebiasis|amo?ebic colitis)\b/i.exec(s);
+    return match && !negated(s, match.index, match.index + match[0].length);
+  }));
+  if (bowel) {
+    patterns.push(
+      [/\b(?:\d+[ -]days? (?:history of |of )?)?(?:watery |bloody )?diarrh(?:ea|oea) (?:and|with) abdominal (?:pain|cramps?)\b/gi,
+        amebic ? 'Diarrhea and cramps suggest colitis. Look for blood or evidence of mucosal invasion.' :
+          'Diarrhea with cramps points to an intestinal cause. Blood in stool would suggest inflammation.'],
+      [/\b(?:(?:[Rr]ecently )?[Rr]eturned (?:home )?from (?:a (?:trip|visit) to )?|(?:[Rr]ecent )?(?:[Tt]ravel(?:led|ed)?|[Tt]rip) to )[A-Z][a-z]+(?: \d+ (?:days?|weeks?|months?) ago)?\b/g,
+        amebic ? 'Ask about contaminated food or water. Amebic colitis can begin weeks after exposure.' :
+          'Travel raises the possibility of a foodborne or waterborne infection. Compare the incubation period with symptom onset.'],
+      [/\b(?:tenderness (?:in|over) (?:the )?(?:right lower quadrant|RLQ)|(?:right lower quadrant|RLQ) (?:pain|tenderness))\b/gi,
+        amebic ? 'The cecum lies here. Amebic colitis often affects the cecum and ascending colon.' :
+          'Localize this to the ileocecal region. Consider terminal ileitis or colitis alongside appendicitis.'],
+      [/\b(?:occult blood and )?(?:(?:unicellular organisms|trophozoites|amo?ebae) (?:with|containing) )?(?:engulfed|ingested|phagocytosed) (?:erythrocytes|red blood cells|RBCs)\b/gi,
+        'Red cells inside stool trophozoites strongly suggest invasive Entamoeba histolytica. Mucosal injury explains bleeding.'],
+      [/\b(?:occult blood|bloody diarrhea|blood in (?:the )?stool)\b/gi,
+        'Blood suggests mucosal injury. Consider inflammatory or invasive diarrhea.'],
+      [/\b(?:recent (?:course of )?antibiotics?|clindamycin|recent antibiotic use)\b/gi,
+        'Antibiotics disrupt gut flora. New diarrhea after treatment raises concern for C. difficile.'],
+    );
+  }
+  if (amebic && evidence.some(s => /\b(?:metronidazole|tinidazole)\b/i.test(s))) {
+    patterns.push([/\binitial (?:pharmacotherapy|therapy|treatment)\b/gi,
+      'Treat invasive disease first with metronidazole or tinidazole, then use a luminal agent to clear intestinal carriage.']);
+  }
+  return patterns;
+}
+
 export function clueIndex(q) {
+  const reasons = [];
+  const shared = new Map();
   const bank = new Map();
   const correct = q.choices.find(c => c.letter === q.correct);
   const sources = (correct?.explanation || []).filter(b => b.type === 'why' && b.text).map(b => b.text);
@@ -353,7 +413,24 @@ export function clueIndex(q) {
       const note = line.trim();
       if (note.length < 10 || note.length > 360 || /\||^which |^what /i.test(note)) continue;
       const words = terms(note);
-      const direct = words.length <= 22 && relation.test(note) && !/^(?:this|it|these|they|such|therefore|however)\b/i.test(note);
+      if (words.length <= 28) reasons.push({ note, words: new Set(words.map(t => t.word)) });
+      const teaching = relation.test(note) || /\b(?:presents? with|hallmark|characterized by|typically|classic(?:ally)?|manifestations? include|due to|risk factor|predisposes?|complications? of|first[- ]line|diagnosis of|pathognomonic|most common(?:ly)?|distinguishes?)\b/i.test(note);
+      // A short rationale may use a different linking verb or no verb.
+      // Index distinctive phrases it shares with the case, never a lone vital.
+      if (!teaching && words.length <= 28 && q.stem && !note.endsWith('?')) {
+        for (let i = 0; i < words.length; i++) {
+          for (let j = i + 1; j < Math.min(i + 5, words.length); j++) {
+            const key = note.slice(words[i].start, words[j].end).toLowerCase();
+            if (!/^[\p{L}\p{N} -]+$/u.test(key)) break;
+            if (generic.has(words[i].word) || generic.has(words[j].word)) continue;
+            if (key.length < 10 || routine.test(key) || shared.has(key)) continue;
+            if (words.slice(i, j + 1).filter(t => t.word.length >= 4 && !generic.has(t.word)).length < 2) continue;
+            if (negated(note, words[i].start, words[j].end)) continue;
+            shared.set(key, { note, heading: raw === q.hint ? 'From the case hint' : 'From the case explanation' });
+          }
+        }
+      }
+      const direct = words.length <= 28 && teaching && !/^(?:this|it|these|they|such|therefore|however)\b/i.test(note);
       for (let i = 0; i < words.length; i++) {
         for (let j = i; j < Math.min(i + 5, words.length); j++) {
           const term = note.slice(words[i].start, words[j].end).toLowerCase();
@@ -377,7 +454,10 @@ export function clueIndex(q) {
       }
     }
   }
-  const patterns = [...territories];
+  for (const [key, cue] of shared) {
+    if (!bank.has(key)) bank.set(key, cue);
+  }
+  const patterns = [...territories, ...casePatterns((q.stem || '').replace(/\*\*/g, ''), evidence)];
   for (const [pattern, support, note] of associations) {
     const relevant = evidence.some(source => {
       const match = support.exec(source);
@@ -385,7 +465,7 @@ export function clueIndex(q) {
     });
     if (relevant) patterns.push([pattern, note]);
   }
-  return { bank, patterns };
+  return { bank, patterns, reasons };
 }
 
 function negated(text, start, end) {
@@ -416,4 +496,87 @@ export function findClues(text, { bank, patterns }) {
     found.push(clue);
   }
   return found.sort((a, b) => a.start - b.start);
+}
+
+// A manual mark may cover only part of a finding. Prefer the entire
+// matched finding and keep the student's original color inside the button.
+function passageNote(label, index, takeaway) {
+  const focus = new Set(terms(label).map(t => t.word).filter(w =>
+    !generic.has(w) && !routine.test(w) && w.length >= 4));
+  let score = 0;
+  let best;
+  for (const item of index.reasons) {
+    const common = [...focus].filter(w => item.words.has(w));
+    const strength = common.length + (common.some(w => medical.test(w)) ? 1 : 0);
+    if (strength >= 2 && strength > score && item.note !== label) {
+      best = item.note;
+      score = strength;
+    }
+  }
+  if (best) return { heading: 'From the case explanation', note: best };
+  if (/\b(?:no|without|denies|negative for)\b/i.test(label)) {
+    return { heading: 'Negative finding', note: 'This feature is absent. Weigh it against alternatives that usually produce it.' };
+  }
+  if (/\b(?:sudden|abrupt|within minutes|suddenly)\b/i.test(label)) {
+    return { heading: 'Time course', note: 'Rapid onset favors an acute event over a slowly progressive process.' };
+  }
+  if (/\b(?:recurrent|episodic|intermittent)\b/i.test(label)) {
+    return { heading: 'Time course', note: 'Separate episodes suggest a recurring trigger. Look for what changes between attacks.' };
+  }
+  return takeaway;
+}
+
+function taskRange(text) {
+  const task = /\b(?:most (?:likely|appropriate|accurate|effective|common)|next best|initial|first[- ]line|mechanism of|best explains?|which of the following|what is)\b[^?.!\n]{0,110}\??/gi;
+  const last = Array.from(text.matchAll(task)).at(-1);
+  if (last) return { start: last.index, end: last.index + last[0].length };
+  const tail = text.trimEnd();
+  const end = tail.length;
+  const start = tail.lastIndexOf('. ', end - 2) + 1;
+  const words = Array.from(tail.slice(start).matchAll(/\S+/g));
+  return { start: start + (words.at(-9) || words[0]).index, end };
+}
+
+// Plan across the whole stem so a missing match never leaves review empty.
+// The fallback explains the task, not an unsupported sign or diagnosis.
+export function reviewPlan(q, tokens, marks = [], summary = '') {
+  const index = clueIndex(q);
+  const correct = q.choices.find(c => c.letter === q.correct);
+  const answer = correct?.text || q.correct;
+  const takeaway = {
+    heading: 'Case takeaway',
+    note: (summary || index.reasons[0]?.note || q.hint || 'Correct choice: ' + answer).replace(/\*\*/g, ''),
+  };
+  const byToken = new Map();
+  const notes = new Set();
+  const seen = new Set();
+  let target;
+  for (const tok of tokens) {
+    if (!tok.text.trim()) continue;
+    if (!target || (tok.prose && (!target.prose || tok.text.includes('?') || !target.text.includes('?')))) target = tok;
+    const selected = marks.map(m => ({
+      start: Math.max(0, m.start - tok.start),
+      end: Math.min(tok.text.length, m.end - tok.start),
+    })).filter(m => m.start < m.end && tok.text.slice(m.start, m.end).trim());
+    const overlaps = (a, b) => a.start < b.end && a.end > b.start;
+    const clues = findClues(tok.text, index).filter(clue => {
+      const term = clue.label.toLowerCase();
+      if (!selected.some(m => overlaps(m, clue)) &&
+          (seen.size >= 12 || seen.has(term) || notes.has(clue.note))) return false;
+      seen.add(term);
+      notes.add(clue.note);
+      return true;
+    });
+    for (const range of selected) {
+      if (clues.some(c => overlaps(c, range))) continue;
+      const label = tok.text.slice(range.start, range.end);
+      clues.push({ ...range, label, ...passageNote(label, index, takeaway) });
+    }
+    if (clues.length) byToken.set(tok.start, clues.sort((a, b) => a.start - b.start));
+  }
+  if (!byToken.size && target?.prose) {
+    const range = taskRange(target.text);
+    byToken.set(target.start, [{ ...range, label: target.text.slice(range.start, range.end), ...takeaway }]);
+  }
+  return { byToken, takeaway };
 }

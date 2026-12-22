@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clueIndex, findClues, glossaryTerms, definitions } from '../src/utils/ambossClues.mjs';
+import { reviewPlan, clueIndex, findClues, glossaryTerms, definitions } from '../src/utils/ambossClues.mjs';
 
 const bank = clueIndex({
   correct: 'B',
@@ -91,4 +91,59 @@ test('specific explanation overrides generic mechanism for a matching finding', 
   assert.equal(clues.length, 1);
   assert.equal(clues[0].note, reason);
   assert.equal(clues[0].mechanism, undefined);
+});
+
+const travelStem = 'A 46-year-old woman comes to the physician because of a 3-day history of diarrhea and abdominal pain. She returned from a trip to Egypt 4 weeks ago. Her vital signs are within normal limits. There is mild tenderness in the right lower quadrant. Stool studies show occult blood and unicellular organisms with engulfed erythrocytes. Which of the following is the most appropriate initial pharmacotherapy for this patient?';
+const travelCase = { stem: travelStem, choices: [{ letter: 'A', text: 'Metronidazole' }], correct: 'A' };
+const prose = text => [{ start: 0, text, prose: true }];
+
+test('travel case connects each passage to a different part of the reasoning with or without manual marks', () => {
+  const labels = ['3-day history of diarrhea and abdominal pain', 'returned from a trip to Egypt 4 weeks ago',
+    'tenderness in the right lower quadrant', 'occult blood and unicellular organisms with engulfed erythrocytes'];
+  const marks = labels.map(label => ({ start: travelStem.indexOf(label), end: travelStem.indexOf(label) + label.length }));
+  for (const selected of [[], marks]) {
+    const clues = reviewPlan(travelCase, prose(travelStem), selected).byToken.get(0);
+    assert.deepEqual(clues.slice(0, 4).map(c => c.label), labels);
+    [/colitis/i, /weeks after exposure/, /cecum/, /Entamoeba histolytica/, /luminal agent/].forEach((re, i) => {
+      const c = clues[i];
+      assert.match(c.note, re);
+      assert.equal(travelStem.slice(c.start, c.end), c.label);
+      if (i) assert.ok(c.start >= clues[i - 1].end);
+    });
+  }
+});
+
+test('travel alone does not imply amebiasis and negative findings stay negative', () => {
+  const stem = 'Diarrhea after a trip to Egypt. No organisms with ingested red blood cells.';
+  const clues = findClues(stem, clueIndex({ stem, choices: [] }));
+  assert.equal(clues.length, 1);
+  assert.doesNotMatch(clues[0].note, /amebic|Entamoeba/i);
+});
+
+test('unmatched questions link the task to the actual case summary and provide an image-only fallback', () => {
+  for (const stem of ['Which of the following is correct?', 'Identify the structure shown.', 'X']) {
+    const plan = reviewPlan({ stem, choices: [] }, prose(stem), [], 'The arrow identifies the left atrium.');
+    const [clue] = plan.byToken.get(0);
+    assert.ok(clue.label.trim());
+    assert.equal(clue.heading, 'Case takeaway');
+    assert.equal(clue.note, 'The arrow identifies the left atrium.');
+  }
+  assert.equal(reviewPlan({ choices: [{letter: 'B', text: 'Aorta'}], correct: 'B' }, []).takeaway.note, 'Correct choice: Aorta');
+});
+
+test('student selections retain local offsets and use relevant evidence outside the old vocabulary', () => {
+  const text = 'Dilated biliary ducts';
+  const q = { stem: text, choices: [], hint: 'Dilated biliary ducts favor obstruction distal to the liver.' };
+  const result = reviewPlan(q, [{text, start: 30, prose: true}], [{ start: 30, end: 30 + text.length }]);
+  const [clue] = result.byToken.get(30);
+  assert.equal(clue.start, 0);
+  assert.equal(clue.note, q.hint);
+});
+
+test('a shared distinctive phrase can link to a hint without a predefined linking verb', () => {
+  const stem = 'Imaging shows dilated biliary ducts. Her blood pressure is normal.';
+  const hint = 'Dilated biliary ducts favor obstruction distal to the liver.';
+  const clues = findClues(stem, clueIndex({stem, hint, choices: []}));
+  assert.deepEqual(clues.map(c => c.label), ['dilated biliary ducts']);
+  assert.equal(clues[0].note, hint);
 });

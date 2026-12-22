@@ -249,9 +249,10 @@
 
 .aqb-reviewed { position: relative; z-index: 2; }
 .aqb-clue-tip { font-size: 13px; color: rgb(var(--lime-lt)); margin: 0 0 10px; }
-.aqb button.aqb-clue {
+.aqb .aqb-clue {
   display: inline; padding: 0; border: 0; border-radius: 3px; cursor: pointer;
   background: rgba(var(--lime), .15); color: rgb(var(--lime-lt));
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
   text-decoration: underline; text-underline-offset: .18em; text-align: inherit;
   max-width: 100%; overflow-wrap: anywhere;
 }
