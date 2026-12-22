@@ -41,7 +41,7 @@ function NbmeScan({ q, scan }) {
       <div style={{ overflowX: 'auto', background: 'white', borderRadius: 8 }}>
         <div style={{ position: 'relative', minWidth: zoom ? Math.max(width, 1200) : 0 }}>
           <img src={src} width={width} height={height} style={{ display: 'block', width: '100%', height: 'auto' }}
-            alt={q.sourceScans ? `Original ${answer ? 'explanation' : 'question'} for ${q.id}`
+            alt={answer || q.sourceScans ? `Original ${answer ? 'explanation' : 'question'} for ${q.id}`
               : [q.stem, ...q.options.map((o,i) => String.fromCharCode(65+i) + '. ' + o.t)].join(' ')}
             onError={() => setImages(false)} />
           {/* Two source screenshots have a filled radio centre. Hide only that dot. */}

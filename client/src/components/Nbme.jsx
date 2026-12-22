@@ -497,6 +497,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
         </div>
       )}
       {!!q.explain.length && <h3 className="nb-sec-h"><span aria-hidden="true">📘</span> {q.scan && q.scan.step !== 2 ? 'Answer slide notes' : 'Explanation'}</h3>}
+      {q.scan?.explanation && <OriginalScan key={q.id + '-explanation'} q={q} scan={q.scan.explanation} />}
       {q.scan?.answerImage && (
         <a className="nb-stem-toggle" href={q.scan.answerImage} target="_blank" rel="noopener noreferrer">View original answer slide</a>
       )}
