@@ -39,3 +39,25 @@ export function rankConcepts(entries, review, mode, filter = '', microGroup = ''
   }
   return { rows: rank(rows), covered: covered.size };
 }
+
+// Restrict the corpus BEFORE applying a single-form drilldown. A topic seen
+// on one CMS and one NBME repeats in All, but in neither bank by itself.
+export function selectCorpus(index, source) {
+  if (!source) return index;
+  const forms = Object.fromEntries(Object.entries(index.forms).filter(([id]) => id.startsWith(source)));
+  const entries = [];
+  for (const { name, refs } of index.entries) {
+    const selected = Object.entries(refs).filter(([id]) => Object.hasOwn(forms, id));
+    if (selected.length < 2) continue;
+    entries.push({ name, refs: Object.fromEntries(selected), count: selected.reduce((n, [, ids]) => n + ids.length, 0) });
+  }
+  return { forms, entries };
+}
+
+// Step 2 uses practice block positions because native question IDs differ
+// between scans, CMS forms and older text forms.
+export function stepTwoQuestion(blocks, ref) {
+  const [block, item] = ref.slice(1).split('-q');
+  const b = blocks[Number(block) - 1];
+  return (b?.practice || b?.questions)?.[Number(item) - 1];
+}

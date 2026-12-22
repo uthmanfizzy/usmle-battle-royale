@@ -1,0 +1,10646 @@
+{
+  "forms": {
+    "nbme1": 184,
+    "nbme2": 184,
+    "nbme3": 184,
+    "nbme4": 184,
+    "nbme6": 177,
+    "nbme7": 174,
+    "nbme8": 184,
+    "nbme9": 200,
+    "nbme10": 199,
+    "nbme11": 199,
+    "nbme12": 200,
+    "nbme13": 200,
+    "nbme14": 200,
+    "nbme15": 200,
+    "cms-neuro-3": 50,
+    "cms-neuro-4": 50,
+    "cms-neuro-5": 50,
+    "cms-neuro-6": 50,
+    "cms-neuro-7": 50,
+    "cms-neuro-8": 50,
+    "cms-im-3": 50,
+    "cms-im-4": 50,
+    "cms-im-5": 50,
+    "cms-im-6": 50,
+    "cms-psych-3": 50,
+    "cms-psych-4": 50,
+    "cms-psych-5": 50,
+    "cms-psych-6": 50,
+    "cms-psych-7": 50,
+    "cms-obgyn-3": 50,
+    "cms-obgyn-4": 50,
+    "cms-obgyn-5": 50,
+    "cms-obgyn-6": 50,
+    "cms-obgyn-7": 50,
+    "cms-obgyn-8": 50,
+    "cms-fm-2": 50,
+    "cms-fm-3": 50,
+    "cms-fm-4": 50,
+    "cms-fm-5": 50,
+    "cms-surg-3": 50,
+    "cms-surg-5": 50,
+    "cms-surg-6": 50
+  },
+  "entries": [
+    {
+      "name": "Urinary incontinence",
+      "refs": {
+        "nbme1": [
+          "b1-q7",
+          "b1-q40"
+        ],
+        "nbme4": [
+          "b1-q40",
+          "b3-q27"
+        ],
+        "nbme6": [
+          "b4-q17",
+          "b4-q18",
+          "b7-q19"
+        ],
+        "nbme7": [
+          "b5-q1",
+          "b5-q11"
+        ],
+        "nbme8": [
+          "b2-q10",
+          "b2-q11"
+        ],
+        "nbme9": [
+          "b1-q1",
+          "b2-q12",
+          "b7-q3"
+        ],
+        "nbme10": [
+          "b4-q15"
+        ],
+        "nbme11": [
+          "b2-q16",
+          "b10-q10"
+        ],
+        "nbme13": [
+          "b1-q13",
+          "b5-q13"
+        ],
+        "nbme14": [
+          "b3-q13",
+          "b8-q9"
+        ],
+        "nbme15": [
+          "b5-q16"
+        ],
+        "cms-neuro-3": [
+          "b1-q41"
+        ],
+        "cms-im-3": [
+          "b1-q44"
+        ],
+        "cms-im-5": [
+          "b1-q33"
+        ],
+        "cms-psych-5": [
+          "b1-q1"
+        ],
+        "cms-psych-7": [
+          "b1-q49"
+        ],
+        "cms-obgyn-3": [
+          "b1-q13",
+          "b1-q26"
+        ],
+        "cms-obgyn-4": [
+          "b1-q15",
+          "b1-q30"
+        ],
+        "cms-obgyn-6": [
+          "b1-q22"
+        ],
+        "cms-obgyn-7": [
+          "b1-q3"
+        ],
+        "cms-obgyn-8": [
+          "b1-q15"
+        ],
+        "cms-fm-5": [
+          "b1-q3",
+          "b1-q36"
+        ]
+      },
+      "count": 36
+    },
+    {
+      "name": "Mitral stenosis",
+      "refs": {
+        "nbme1": [
+          "b1-q25"
+        ],
+        "nbme6": [
+          "b1-q10",
+          "b3-q3"
+        ],
+        "nbme13": [
+          "b7-q16"
+        ],
+        "cms-surg-3": [
+          "b1-q27"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Irritable bowel syndrome",
+      "refs": {
+        "nbme1": [
+          "b1-q26"
+        ],
+        "nbme6": [
+          "b4-q8"
+        ],
+        "nbme8": [
+          "b1-q20"
+        ],
+        "nbme10": [
+          "b10-q15"
+        ],
+        "nbme14": [
+          "b2-q1"
+        ],
+        "cms-fm-2": [
+          "b1-q1"
+        ],
+        "cms-fm-3": [
+          "b1-q25"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Gallstones and cholecystitis",
+      "refs": {
+        "nbme1": [
+          "b1-q32",
+          "b3-q14"
+        ],
+        "nbme3": [
+          "b3-q18"
+        ],
+        "nbme6": [
+          "b2-q6",
+          "b7-q18"
+        ],
+        "nbme7": [
+          "b7-q9"
+        ],
+        "nbme13": [
+          "b6-q2"
+        ],
+        "nbme14": [
+          "b9-q1"
+        ],
+        "nbme15": [
+          "b1-q4"
+        ],
+        "cms-im-4": [
+          "b1-q42"
+        ],
+        "cms-im-6": [
+          "b1-q48"
+        ],
+        "cms-fm-5": [
+          "b1-q39"
+        ],
+        "cms-surg-5": [
+          "b1-q18"
+        ],
+        "cms-surg-6": [
+          "b1-q36"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Renin–angiotensin–aldosterone system",
+      "refs": {
+        "nbme1": [
+          "b1-q34"
+        ],
+        "nbme3": [
+          "b2-q43"
+        ],
+        "nbme6": [
+          "b5-q8"
+        ],
+        "nbme7": [
+          "b4-q17"
+        ],
+        "nbme8": [
+          "b6-q12",
+          "b7-q19",
+          "b8-q5",
+          "b9-q6"
+        ],
+        "nbme9": [
+          "b8-q3"
+        ],
+        "nbme11": [
+          "b2-q13"
+        ],
+        "nbme13": [
+          "b3-q3"
+        ],
+        "nbme14": [
+          "b3-q10"
+        ],
+        "nbme15": [
+          "b2-q4",
+          "b3-q2",
+          "b6-q10",
+          "b6-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q48"
+        ],
+        "cms-fm-5": [
+          "b1-q11"
+        ],
+        "cms-surg-3": [
+          "b1-q20",
+          "b1-q38"
+        ]
+      },
+      "count": 20
+    },
+    {
+      "name": "Pyloric stenosis",
+      "refs": {
+        "nbme1": [
+          "b1-q43"
+        ],
+        "nbme6": [
+          "b3-q14"
+        ],
+        "cms-fm-5": [
+          "b1-q44"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Folate metabolism",
+      "refs": {
+        "nbme1": [
+          "b1-q45",
+          "b4-q4"
+        ],
+        "nbme4": [
+          "b4-q46"
+        ],
+        "nbme6": [
+          "b8-q5"
+        ],
+        "nbme10": [
+          "b5-q12",
+          "b8-q18"
+        ],
+        "nbme13": [
+          "b4-q6"
+        ],
+        "nbme15": [
+          "b9-q7"
+        ],
+        "cms-neuro-6": [
+          "b1-q21"
+        ],
+        "cms-obgyn-3": [
+          "b1-q50"
+        ],
+        "cms-obgyn-7": [
+          "b1-q44"
+        ],
+        "cms-obgyn-8": [
+          "b1-q41"
+        ],
+        "cms-fm-5": [
+          "b1-q42"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Inflammatory bowel disease",
+      "refs": {
+        "nbme1": [
+          "b2-q4"
+        ],
+        "nbme4": [
+          "b1-q9"
+        ],
+        "nbme6": [
+          "b1-q19"
+        ],
+        "nbme7": [
+          "b1-q6"
+        ],
+        "nbme8": [
+          "b3-q8",
+          "b6-q8",
+          "b8-q2",
+          "b8-q10"
+        ],
+        "nbme9": [
+          "b9-q9",
+          "b9-q11"
+        ],
+        "nbme10": [
+          "b2-q16",
+          "b3-q3"
+        ],
+        "nbme11": [
+          "b2-q3",
+          "b9-q5"
+        ],
+        "nbme12": [
+          "b8-q11"
+        ],
+        "nbme13": [
+          "b1-q1",
+          "b4-q16",
+          "b8-q13"
+        ],
+        "nbme14": [
+          "b6-q11"
+        ],
+        "nbme15": [
+          "b4-q7"
+        ],
+        "cms-im-3": [
+          "b1-q28"
+        ],
+        "cms-im-5": [
+          "b1-q44"
+        ],
+        "cms-surg-3": [
+          "b1-q8",
+          "b1-q37"
+        ],
+        "cms-surg-5": [
+          "b1-q11",
+          "b1-q30"
+        ],
+        "cms-surg-6": [
+          "b1-q29",
+          "b1-q32"
+        ]
+      },
+      "count": 28
+    },
+    {
+      "name": "Hepatitis B",
+      "refs": {
+        "nbme1": [
+          "b2-q5"
+        ],
+        "nbme2": [
+          "b2-q37"
+        ],
+        "nbme6": [
+          "b4-q6",
+          "b5-q9"
+        ],
+        "nbme7": [
+          "b4-q14",
+          "b5-q5",
+          "b8-q19"
+        ],
+        "nbme8": [
+          "b3-q6",
+          "b4-q2"
+        ],
+        "nbme9": [
+          "b6-q3"
+        ],
+        "nbme15": [
+          "b3-q1"
+        ],
+        "cms-obgyn-5": [
+          "b1-q45"
+        ],
+        "cms-fm-3": [
+          "b1-q48"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Vaccination",
+      "refs": {
+        "nbme1": [
+          "b2-q5"
+        ],
+        "nbme2": [
+          "b2-q37",
+          "b4-q2"
+        ],
+        "nbme3": [
+          "b1-q16",
+          "b1-q31",
+          "b3-q32"
+        ],
+        "nbme4": [
+          "b3-q6"
+        ],
+        "nbme6": [
+          "b4-q6",
+          "b5-q9"
+        ],
+        "nbme7": [
+          "b4-q14",
+          "b8-q19"
+        ],
+        "nbme8": [
+          "b3-q6",
+          "b4-q2",
+          "b6-q2"
+        ],
+        "nbme9": [
+          "b1-q3",
+          "b3-q12",
+          "b6-q1",
+          "b6-q3",
+          "b8-q11"
+        ],
+        "nbme10": [
+          "b9-q17"
+        ],
+        "nbme11": [
+          "b2-q14",
+          "b4-q9",
+          "b5-q3",
+          "b7-q9"
+        ],
+        "nbme12": [
+          "b3-q8",
+          "b5-q9"
+        ],
+        "nbme13": [
+          "b5-q1",
+          "b5-q11",
+          "b6-q1"
+        ],
+        "nbme14": [
+          "b1-q17",
+          "b5-q19"
+        ],
+        "nbme15": [
+          "b2-q8",
+          "b8-q18"
+        ],
+        "cms-im-4": [
+          "b1-q24"
+        ],
+        "cms-obgyn-5": [
+          "b1-q11",
+          "b1-q45"
+        ],
+        "cms-obgyn-7": [
+          "b1-q2",
+          "b1-q16",
+          "b1-q35"
+        ],
+        "cms-fm-2": [
+          "b1-q13"
+        ],
+        "cms-fm-3": [
+          "b1-q32",
+          "b1-q42",
+          "b1-q48"
+        ],
+        "cms-fm-4": [
+          "b1-q10",
+          "b1-q24"
+        ],
+        "cms-fm-5": [
+          "b1-q45"
+        ]
+      },
+      "count": 46
+    },
+    {
+      "name": "Prostate cancer",
+      "refs": {
+        "nbme1": [
+          "b2-q10"
+        ],
+        "nbme6": [
+          "b6-q10"
+        ],
+        "cms-fm-4": [
+          "b1-q29"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Streptococcus pneumoniae",
+      "refs": {
+        "nbme1": [
+          "b2-q12"
+        ],
+        "nbme2": [
+          "b3-q26"
+        ],
+        "nbme3": [
+          "b1-q31"
+        ],
+        "nbme4": [
+          "b2-q45"
+        ],
+        "nbme6": [
+          "b9-q13"
+        ],
+        "nbme7": [
+          "b4-q14",
+          "b7-q3"
+        ],
+        "nbme8": [
+          "b3-q6",
+          "b3-q10",
+          "b6-q2"
+        ],
+        "nbme9": [
+          "b1-q3",
+          "b6-q3",
+          "b8-q11"
+        ],
+        "nbme10": [
+          "b5-q11",
+          "b5-q19"
+        ],
+        "nbme12": [
+          "b5-q9"
+        ],
+        "nbme13": [
+          "b4-q8",
+          "b5-q11",
+          "b6-q1",
+          "b6-q9",
+          "b8-q19"
+        ],
+        "cms-neuro-4": [
+          "b1-q26"
+        ],
+        "cms-im-3": [
+          "b1-q12"
+        ],
+        "cms-fm-4": [
+          "b1-q24"
+        ],
+        "cms-fm-5": [
+          "b1-q33"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Hypertrophic cardiomyopathy",
+      "refs": {
+        "nbme1": [
+          "b2-q16"
+        ],
+        "nbme6": [
+          "b8-q18"
+        ],
+        "nbme7": [
+          "b4-q7"
+        ],
+        "nbme9": [
+          "b9-q2"
+        ],
+        "nbme10": [
+          "b6-q9"
+        ],
+        "nbme13": [
+          "b9-q12"
+        ],
+        "nbme14": [
+          "b10-q16"
+        ],
+        "nbme15": [
+          "b2-q20"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Benzodiazepines",
+      "refs": {
+        "nbme1": [
+          "b2-q33"
+        ],
+        "nbme4": [
+          "b2-q7"
+        ],
+        "nbme6": [
+          "b2-q18",
+          "b8-q2",
+          "b9-q15"
+        ],
+        "nbme7": [
+          "b5-q20"
+        ],
+        "nbme8": [
+          "b2-q9"
+        ],
+        "nbme14": [
+          "b2-q8",
+          "b4-q16",
+          "b5-q18",
+          "b10-q4"
+        ],
+        "cms-neuro-3": [
+          "b1-q36"
+        ],
+        "cms-neuro-5": [
+          "b1-q41"
+        ],
+        "cms-psych-3": [
+          "b1-q11",
+          "b1-q18",
+          "b1-q34"
+        ],
+        "cms-psych-4": [
+          "b1-q19",
+          "b1-q21",
+          "b1-q48",
+          "b1-q49"
+        ],
+        "cms-psych-5": [
+          "b1-q33"
+        ],
+        "cms-psych-6": [
+          "b1-q18"
+        ],
+        "cms-psych-7": [
+          "b1-q23",
+          "b1-q32"
+        ],
+        "cms-fm-5": [
+          "b1-q8"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Aortic aneurysm",
+      "refs": {
+        "nbme1": [
+          "b2-q34"
+        ],
+        "nbme3": [
+          "b3-q35"
+        ],
+        "nbme6": [
+          "b3-q19"
+        ],
+        "nbme9": [
+          "b4-q5"
+        ],
+        "nbme10": [
+          "b4-q6"
+        ],
+        "nbme11": [
+          "b3-q11"
+        ],
+        "cms-fm-3": [
+          "b1-q34"
+        ],
+        "cms-fm-5": [
+          "b1-q35"
+        ],
+        "cms-surg-6": [
+          "b1-q12"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Rheumatoid arthritis",
+      "refs": {
+        "nbme1": [
+          "b2-q36"
+        ],
+        "nbme2": [
+          "b1-q27",
+          "b3-q33",
+          "b3-q40"
+        ],
+        "nbme3": [
+          "b1-q45"
+        ],
+        "nbme4": [
+          "b3-q41"
+        ],
+        "nbme6": [
+          "b9-q7"
+        ],
+        "nbme8": [
+          "b1-q5",
+          "b7-q7"
+        ],
+        "nbme9": [
+          "b1-q16",
+          "b1-q17",
+          "b10-q5",
+          "b10-q9"
+        ],
+        "nbme10": [
+          "b1-q17",
+          "b9-q1"
+        ],
+        "nbme11": [
+          "b4-q5"
+        ],
+        "nbme12": [
+          "b6-q18"
+        ],
+        "nbme13": [
+          "b9-q17",
+          "b10-q5"
+        ],
+        "nbme14": [
+          "b5-q13",
+          "b8-q14",
+          "b10-q12"
+        ],
+        "nbme15": [
+          "b4-q16",
+          "b8-q5"
+        ],
+        "cms-neuro-7": [
+          "b1-q30",
+          "b1-q43"
+        ],
+        "cms-neuro-8": [
+          "b1-q22"
+        ],
+        "cms-im-5": [
+          "b1-q34"
+        ],
+        "cms-fm-4": [
+          "b1-q1"
+        ]
+      },
+      "count": 29
+    },
+    {
+      "name": "ACE inhibitors and ARBs",
+      "refs": {
+        "nbme1": [
+          "b2-q38",
+          "b2-q44"
+        ],
+        "nbme3": [
+          "b2-q2"
+        ],
+        "nbme4": [
+          "b3-q18"
+        ],
+        "nbme6": [
+          "b8-q13"
+        ],
+        "nbme7": [
+          "b4-q17",
+          "b9-q1"
+        ],
+        "nbme8": [
+          "b3-q18",
+          "b8-q5"
+        ],
+        "nbme9": [
+          "b6-q13"
+        ],
+        "nbme11": [
+          "b6-q9"
+        ],
+        "nbme13": [
+          "b1-q12",
+          "b2-q2",
+          "b7-q13",
+          "b9-q1",
+          "b9-q3"
+        ],
+        "nbme15": [
+          "b2-q10"
+        ],
+        "cms-im-4": [
+          "b1-q7",
+          "b1-q15",
+          "b1-q46"
+        ],
+        "cms-im-5": [
+          "b1-q31"
+        ],
+        "cms-im-6": [
+          "b1-q10",
+          "b1-q31"
+        ],
+        "cms-fm-2": [
+          "b1-q22",
+          "b1-q43"
+        ],
+        "cms-fm-3": [
+          "b1-q3"
+        ],
+        "cms-fm-4": [
+          "b1-q27"
+        ],
+        "cms-fm-5": [
+          "b1-q11"
+        ]
+      },
+      "count": 28
+    },
+    {
+      "name": "Systemic lupus erythematosus",
+      "refs": {
+        "nbme1": [
+          "b2-q38"
+        ],
+        "nbme4": [
+          "b2-q1",
+          "b2-q26"
+        ],
+        "nbme6": [
+          "b8-q13"
+        ],
+        "nbme7": [
+          "b6-q12"
+        ],
+        "nbme8": [
+          "b4-q11"
+        ],
+        "nbme10": [
+          "b3-q9",
+          "b5-q4"
+        ],
+        "nbme11": [
+          "b2-q17",
+          "b6-q7",
+          "b8-q19"
+        ],
+        "nbme12": [
+          "b7-q3",
+          "b9-q19"
+        ],
+        "nbme14": [
+          "b1-q12",
+          "b6-q2"
+        ],
+        "cms-neuro-3": [
+          "b1-q16"
+        ],
+        "cms-im-3": [
+          "b1-q21"
+        ],
+        "cms-im-5": [
+          "b1-q18"
+        ],
+        "cms-psych-7": [
+          "b1-q11"
+        ],
+        "cms-obgyn-3": [
+          "b1-q14"
+        ],
+        "cms-surg-3": [
+          "b1-q38"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Vitamin A",
+      "refs": {
+        "nbme1": [
+          "b2-q40"
+        ],
+        "nbme2": [
+          "b1-q32"
+        ],
+        "nbme6": [
+          "b3-q13",
+          "b4-q14"
+        ],
+        "cms-obgyn-8": [
+          "b1-q30"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Acetaminophen toxicity",
+      "refs": {
+        "nbme1": [
+          "b3-q7"
+        ],
+        "nbme9": [
+          "b4-q11"
+        ],
+        "nbme10": [
+          "b4-q2",
+          "b8-q17",
+          "b10-q4"
+        ],
+        "nbme12": [
+          "b1-q11",
+          "b3-q14"
+        ],
+        "nbme15": [
+          "b5-q18",
+          "b6-q5"
+        ],
+        "cms-im-5": [
+          "b1-q27"
+        ],
+        "cms-obgyn-6": [
+          "b1-q32"
+        ],
+        "cms-fm-2": [
+          "b1-q46"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Thiamine deficiency",
+      "refs": {
+        "nbme1": [
+          "b3-q12"
+        ],
+        "nbme2": [
+          "b3-q38"
+        ],
+        "nbme6": [
+          "b3-q4",
+          "b6-q15"
+        ],
+        "nbme7": [
+          "b5-q14"
+        ],
+        "nbme9": [
+          "b5-q1"
+        ],
+        "nbme10": [
+          "b1-q14",
+          "b10-q5"
+        ],
+        "nbme11": [
+          "b9-q4"
+        ],
+        "nbme12": [
+          "b4-q15"
+        ],
+        "nbme13": [
+          "b2-q7"
+        ],
+        "nbme14": [
+          "b9-q7"
+        ],
+        "cms-neuro-4": [
+          "b1-q6"
+        ],
+        "cms-neuro-6": [
+          "b1-q22"
+        ],
+        "cms-neuro-7": [
+          "b1-q3"
+        ],
+        "cms-neuro-8": [
+          "b1-q43"
+        ],
+        "cms-im-3": [
+          "b1-q36"
+        ],
+        "cms-psych-4": [
+          "b1-q37"
+        ],
+        "cms-psych-5": [
+          "b1-q7"
+        ],
+        "cms-psych-6": [
+          "b1-q45"
+        ],
+        "cms-psych-7": [
+          "b1-q6"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Pancreatitis",
+      "refs": {
+        "nbme1": [
+          "b3-q14"
+        ],
+        "nbme4": [
+          "b1-q15"
+        ],
+        "nbme6": [
+          "b7-q18"
+        ],
+        "nbme7": [
+          "b3-q2",
+          "b5-q16"
+        ],
+        "nbme9": [
+          "b9-q13"
+        ],
+        "nbme10": [
+          "b6-q18"
+        ],
+        "nbme11": [
+          "b1-q8"
+        ],
+        "nbme13": [
+          "b6-q2"
+        ],
+        "nbme14": [
+          "b9-q1"
+        ],
+        "nbme15": [
+          "b1-q4",
+          "b9-q11",
+          "b9-q18"
+        ],
+        "cms-im-4": [
+          "b1-q9",
+          "b1-q42"
+        ],
+        "cms-im-6": [
+          "b1-q15"
+        ],
+        "cms-psych-6": [
+          "b1-q22"
+        ],
+        "cms-surg-3": [
+          "b1-q13",
+          "b1-q48"
+        ],
+        "cms-surg-5": [
+          "b1-q42"
+        ],
+        "cms-surg-6": [
+          "b1-q21"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Preterm labor",
+      "refs": {
+        "nbme1": [
+          "b3-q15"
+        ],
+        "nbme6": [
+          "b5-q15"
+        ],
+        "nbme7": [
+          "b3-q18",
+          "b8-q10"
+        ],
+        "nbme8": [
+          "b8-q13"
+        ],
+        "nbme9": [
+          "b5-q20"
+        ],
+        "nbme11": [
+          "b5-q18"
+        ],
+        "nbme12": [
+          "b6-q5",
+          "b10-q18"
+        ],
+        "nbme14": [
+          "b5-q14",
+          "b8-q13"
+        ],
+        "nbme15": [
+          "b5-q7"
+        ],
+        "cms-obgyn-3": [
+          "b1-q3",
+          "b1-q48"
+        ],
+        "cms-obgyn-4": [
+          "b1-q7"
+        ],
+        "cms-obgyn-5": [
+          "b1-q27"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "Anticoagulants",
+      "refs": {
+        "nbme1": [
+          "b3-q21"
+        ],
+        "nbme2": [
+          "b3-q40"
+        ],
+        "nbme4": [
+          "b2-q46"
+        ],
+        "nbme6": [
+          "b6-q3"
+        ],
+        "nbme8": [
+          "b6-q9"
+        ],
+        "nbme9": [
+          "b1-q12"
+        ],
+        "nbme13": [
+          "b8-q11",
+          "b9-q19"
+        ],
+        "nbme14": [
+          "b8-q18"
+        ],
+        "cms-neuro-3": [
+          "b1-q21"
+        ],
+        "cms-neuro-8": [
+          "b1-q24",
+          "b1-q38"
+        ],
+        "cms-im-3": [
+          "b1-q47"
+        ],
+        "cms-im-4": [
+          "b1-q25",
+          "b1-q49"
+        ],
+        "cms-im-6": [
+          "b1-q18"
+        ],
+        "cms-surg-3": [
+          "b1-q16"
+        ],
+        "cms-surg-6": [
+          "b1-q13",
+          "b1-q24"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "ARDS",
+      "refs": {
+        "nbme1": [
+          "b3-q23"
+        ],
+        "nbme6": [
+          "b7-q13"
+        ],
+        "nbme11": [
+          "b8-q12"
+        ],
+        "nbme12": [
+          "b9-q3"
+        ],
+        "nbme13": [
+          "b10-q20"
+        ],
+        "nbme14": [
+          "b7-q11"
+        ],
+        "cms-im-5": [
+          "b1-q48"
+        ],
+        "cms-obgyn-6": [
+          "b1-q7"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Iron deficiency anemia",
+      "refs": {
+        "nbme1": [
+          "b3-q34"
+        ],
+        "nbme6": [
+          "b1-q18"
+        ],
+        "nbme10": [
+          "b5-q15"
+        ],
+        "nbme11": [
+          "b9-q17"
+        ],
+        "nbme12": [
+          "b8-q19"
+        ],
+        "nbme13": [
+          "b8-q5",
+          "b9-q13"
+        ],
+        "nbme14": [
+          "b2-q17",
+          "b9-q20"
+        ],
+        "nbme15": [
+          "b4-q3",
+          "b7-q15"
+        ],
+        "cms-im-5": [
+          "b1-q15"
+        ],
+        "cms-im-6": [
+          "b1-q8"
+        ],
+        "cms-fm-2": [
+          "b1-q35",
+          "b1-q38"
+        ],
+        "cms-fm-3": [
+          "b1-q19",
+          "b1-q30"
+        ],
+        "cms-fm-4": [
+          "b1-q19"
+        ],
+        "cms-fm-5": [
+          "b1-q14",
+          "b1-q19"
+        ],
+        "cms-surg-6": [
+          "b1-q37"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Tetralogy of Fallot",
+      "refs": {
+        "nbme1": [
+          "b3-q43"
+        ],
+        "nbme3": [
+          "b2-q42"
+        ],
+        "nbme6": [
+          "b9-q3"
+        ],
+        "nbme8": [
+          "b5-q2"
+        ],
+        "nbme10": [
+          "b10-q19"
+        ],
+        "nbme14": [
+          "b8-q4"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Gonorrhea",
+      "refs": {
+        "nbme1": [
+          "b3-q44"
+        ],
+        "nbme3": [
+          "b3-q30"
+        ],
+        "nbme6": [
+          "b1-q1"
+        ],
+        "nbme8": [
+          "b3-q15",
+          "b8-q11"
+        ],
+        "nbme9": [
+          "b10-q13"
+        ],
+        "nbme10": [
+          "b6-q5"
+        ],
+        "nbme11": [
+          "b8-q19"
+        ],
+        "nbme12": [
+          "b10-q14"
+        ],
+        "nbme14": [
+          "b10-q9"
+        ],
+        "nbme15": [
+          "b2-q15"
+        ],
+        "cms-im-3": [
+          "b1-q27"
+        ],
+        "cms-obgyn-3": [
+          "b1-q27"
+        ],
+        "cms-obgyn-4": [
+          "b1-q9",
+          "b1-q17"
+        ],
+        "cms-obgyn-5": [
+          "b1-q33"
+        ],
+        "cms-obgyn-7": [
+          "b1-q23",
+          "b1-q25"
+        ],
+        "cms-obgyn-8": [
+          "b1-q49"
+        ],
+        "cms-fm-5": [
+          "b1-q29"
+        ]
+      },
+      "count": 20
+    },
+    {
+      "name": "Chlamydia trachomatis",
+      "refs": {
+        "nbme1": [
+          "b3-q44"
+        ],
+        "nbme3": [
+          "b3-q30"
+        ],
+        "nbme4": [
+          "b4-q11",
+          "b4-q35"
+        ],
+        "nbme6": [
+          "b1-q1"
+        ],
+        "nbme8": [
+          "b8-q11"
+        ],
+        "nbme9": [
+          "b8-q9",
+          "b10-q13"
+        ],
+        "nbme10": [
+          "b2-q13"
+        ],
+        "nbme12": [
+          "b10-q14"
+        ],
+        "nbme13": [
+          "b4-q20"
+        ],
+        "nbme15": [
+          "b2-q15"
+        ],
+        "cms-im-4": [
+          "b1-q38"
+        ],
+        "cms-im-6": [
+          "b1-q11"
+        ],
+        "cms-obgyn-3": [
+          "b1-q27"
+        ],
+        "cms-obgyn-4": [
+          "b1-q17",
+          "b1-q20"
+        ],
+        "cms-obgyn-5": [
+          "b1-q33"
+        ],
+        "cms-obgyn-7": [
+          "b1-q25"
+        ],
+        "cms-obgyn-8": [
+          "b1-q49"
+        ],
+        "cms-fm-5": [
+          "b1-q29"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Cystic fibrosis",
+      "refs": {
+        "nbme1": [
+          "b3-q45"
+        ],
+        "nbme2": [
+          "b2-q18"
+        ],
+        "nbme3": [
+          "b3-q4",
+          "b4-q3"
+        ],
+        "nbme4": [
+          "b2-q24"
+        ],
+        "nbme6": [
+          "b2-q15"
+        ],
+        "nbme7": [
+          "b6-q17"
+        ],
+        "nbme8": [
+          "b4-q9",
+          "b5-q16"
+        ],
+        "nbme12": [
+          "b5-q4",
+          "b8-q16"
+        ],
+        "nbme13": [
+          "b6-q10",
+          "b8-q17"
+        ],
+        "nbme15": [
+          "b7-q6",
+          "b9-q13"
+        ],
+        "cms-obgyn-8": [
+          "b1-q2"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "Tuberculosis",
+      "refs": {
+        "nbme1": [
+          "b3-q46"
+        ],
+        "nbme2": [
+          "b4-q42"
+        ],
+        "nbme4": [
+          "b2-q18"
+        ],
+        "nbme6": [
+          "b2-q16"
+        ],
+        "nbme7": [
+          "b3-q4"
+        ],
+        "nbme8": [
+          "b2-q19",
+          "b7-q10"
+        ],
+        "nbme9": [
+          "b2-q5",
+          "b6-q2",
+          "b7-q2"
+        ],
+        "nbme10": [
+          "b1-q4",
+          "b2-q5"
+        ],
+        "nbme11": [
+          "b1-q5",
+          "b1-q10"
+        ],
+        "nbme12": [
+          "b10-q10",
+          "b10-q15"
+        ],
+        "nbme14": [
+          "b1-q1"
+        ],
+        "nbme15": [
+          "b3-q18"
+        ],
+        "cms-neuro-3": [
+          "b1-q8"
+        ],
+        "cms-neuro-5": [
+          "b1-q1",
+          "b1-q10"
+        ],
+        "cms-neuro-8": [
+          "b1-q6",
+          "b1-q16"
+        ],
+        "cms-im-5": [
+          "b1-q37"
+        ],
+        "cms-fm-2": [
+          "b1-q39"
+        ],
+        "cms-fm-4": [
+          "b1-q21"
+        ]
+      },
+      "count": 26
+    },
+    {
+      "name": "Sickle cell disease",
+      "refs": {
+        "nbme1": [
+          "b4-q4"
+        ],
+        "nbme2": [
+          "b4-q46"
+        ],
+        "nbme6": [
+          "b5-q15",
+          "b8-q5"
+        ],
+        "nbme7": [
+          "b7-q9",
+          "b7-q11",
+          "b8-q2"
+        ],
+        "nbme8": [
+          "b5-q18"
+        ],
+        "nbme9": [
+          "b6-q4",
+          "b10-q11"
+        ],
+        "nbme10": [
+          "b1-q5",
+          "b5-q12"
+        ],
+        "nbme11": [
+          "b3-q6",
+          "b4-q16"
+        ],
+        "nbme12": [
+          "b5-q3",
+          "b6-q6",
+          "b7-q19",
+          "b8-q7",
+          "b10-q5"
+        ],
+        "nbme13": [
+          "b9-q11"
+        ],
+        "nbme14": [
+          "b4-q19"
+        ],
+        "nbme15": [
+          "b9-q9"
+        ],
+        "cms-neuro-3": [
+          "b1-q44"
+        ],
+        "cms-neuro-7": [
+          "b1-q40"
+        ],
+        "cms-obgyn-4": [
+          "b1-q12"
+        ],
+        "cms-fm-3": [
+          "b1-q36"
+        ]
+      },
+      "count": 26
+    },
+    {
+      "name": "Factitious disorder",
+      "refs": {
+        "nbme1": [
+          "b4-q5"
+        ],
+        "nbme9": [
+          "b3-q19"
+        ],
+        "nbme14": [
+          "b9-q10"
+        ],
+        "cms-psych-3": [
+          "b1-q6"
+        ],
+        "cms-psych-7": [
+          "b1-q33"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Median nerve injury",
+      "refs": {
+        "nbme1": [
+          "b4-q7"
+        ],
+        "nbme6": [
+          "b6-q17"
+        ],
+        "nbme8": [
+          "b1-q17"
+        ],
+        "nbme11": [
+          "b1-q12"
+        ],
+        "nbme13": [
+          "b8-q15"
+        ],
+        "nbme15": [
+          "b8-q16"
+        ],
+        "cms-neuro-6": [
+          "b1-q40"
+        ],
+        "cms-neuro-7": [
+          "b1-q32"
+        ],
+        "cms-neuro-8": [
+          "b1-q18",
+          "b1-q39"
+        ],
+        "cms-psych-3": [
+          "b1-q50"
+        ],
+        "cms-obgyn-4": [
+          "b1-q38"
+        ],
+        "cms-fm-2": [
+          "b1-q17"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Gestational trophoblastic disease",
+      "refs": {
+        "nbme1": [
+          "b4-q20"
+        ],
+        "nbme2": [
+          "b3-q27"
+        ],
+        "nbme4": [
+          "b2-q8"
+        ],
+        "nbme6": [
+          "b8-q14"
+        ],
+        "nbme10": [
+          "b3-q7"
+        ],
+        "cms-obgyn-3": [
+          "b1-q32"
+        ],
+        "cms-obgyn-6": [
+          "b1-q24"
+        ],
+        "cms-obgyn-8": [
+          "b1-q27"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Pericarditis",
+      "refs": {
+        "nbme1": [
+          "b4-q21"
+        ],
+        "nbme6": [
+          "b5-q6"
+        ],
+        "nbme8": [
+          "b2-q12"
+        ],
+        "nbme9": [
+          "b4-q4"
+        ],
+        "nbme13": [
+          "b2-q16"
+        ],
+        "nbme14": [
+          "b1-q12"
+        ],
+        "nbme15": [
+          "b3-q3"
+        ],
+        "cms-im-3": [
+          "b1-q21"
+        ],
+        "cms-im-5": [
+          "b1-q25"
+        ],
+        "cms-im-6": [
+          "b1-q20"
+        ],
+        "cms-surg-5": [
+          "b1-q22"
+        ],
+        "cms-surg-6": [
+          "b1-q2"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Staphylococcus aureus",
+      "refs": {
+        "nbme1": [
+          "b4-q31"
+        ],
+        "nbme4": [
+          "b2-q35"
+        ],
+        "nbme6": [
+          "b7-q3"
+        ],
+        "nbme8": [
+          "b1-q5",
+          "b9-q15"
+        ],
+        "nbme9": [
+          "b1-q16",
+          "b4-q20"
+        ],
+        "nbme10": [
+          "b4-q12"
+        ],
+        "nbme11": [
+          "b3-q8"
+        ],
+        "nbme13": [
+          "b1-q5",
+          "b6-q9",
+          "b7-q15"
+        ],
+        "nbme14": [
+          "b2-q9"
+        ],
+        "cms-neuro-5": [
+          "b1-q8"
+        ],
+        "cms-obgyn-6": [
+          "b1-q7"
+        ],
+        "cms-fm-3": [
+          "b1-q45"
+        ],
+        "cms-surg-5": [
+          "b1-q13"
+        ]
+      },
+      "count": 17
+    },
+    {
+      "name": "Patent ductus arteriosus",
+      "refs": {
+        "nbme1": [
+          "b4-q37"
+        ],
+        "nbme3": [
+          "b4-q14"
+        ],
+        "nbme6": [
+          "b2-q11"
+        ],
+        "nbme8": [
+          "b3-q9"
+        ],
+        "nbme9": [
+          "b9-q5"
+        ],
+        "cms-obgyn-8": [
+          "b1-q45"
+        ],
+        "cms-surg-3": [
+          "b1-q35"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Sensitivity and specificity",
+      "refs": {
+        "nbme1": [
+          "b4-q40"
+        ],
+        "nbme6": [
+          "b5-q20"
+        ],
+        "nbme7": [
+          "b7-q7"
+        ],
+        "nbme8": [
+          "b3-q10"
+        ],
+        "nbme9": [
+          "b2-q19",
+          "b5-q4",
+          "b7-q12"
+        ],
+        "nbme10": [
+          "b10-q7"
+        ],
+        "nbme11": [
+          "b1-q3",
+          "b4-q13",
+          "b6-q8"
+        ],
+        "nbme12": [
+          "b4-q2"
+        ],
+        "nbme13": [
+          "b2-q14"
+        ],
+        "nbme14": [
+          "b7-q11"
+        ],
+        "nbme15": [
+          "b10-q17"
+        ],
+        "cms-im-6": [
+          "b1-q42"
+        ],
+        "cms-psych-4": [
+          "b1-q39"
+        ],
+        "cms-psych-5": [
+          "b1-q8"
+        ],
+        "cms-fm-2": [
+          "b1-q2"
+        ],
+        "cms-fm-3": [
+          "b1-q34"
+        ],
+        "cms-fm-5": [
+          "b1-q31"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Predictive values",
+      "refs": {
+        "nbme1": [
+          "b4-q40"
+        ],
+        "nbme2": [
+          "b2-q25"
+        ],
+        "nbme6": [
+          "b5-q20"
+        ],
+        "nbme8": [
+          "b3-q14"
+        ],
+        "nbme9": [
+          "b2-q19",
+          "b5-q4"
+        ],
+        "nbme10": [
+          "b7-q13"
+        ],
+        "nbme11": [
+          "b1-q3",
+          "b4-q13",
+          "b9-q9"
+        ],
+        "nbme13": [
+          "b2-q14"
+        ],
+        "cms-fm-3": [
+          "b1-q34"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "HIV infection and treatment",
+      "refs": {
+        "nbme1": [
+          "b4-q42"
+        ],
+        "nbme4": [
+          "b1-q22"
+        ],
+        "nbme6": [
+          "b4-q15",
+          "b5-q9",
+          "b9-q2"
+        ],
+        "nbme7": [
+          "b3-q3",
+          "b4-q14",
+          "b6-q3"
+        ],
+        "nbme8": [
+          "b2-q6",
+          "b3-q6",
+          "b3-q16"
+        ],
+        "nbme9": [
+          "b1-q3",
+          "b5-q4",
+          "b6-q3"
+        ],
+        "nbme10": [
+          "b4-q16",
+          "b5-q19"
+        ],
+        "nbme11": [
+          "b5-q13",
+          "b6-q3"
+        ],
+        "nbme12": [
+          "b6-q2"
+        ],
+        "nbme13": [
+          "b1-q1",
+          "b3-q1",
+          "b5-q11"
+        ],
+        "nbme14": [
+          "b4-q7",
+          "b7-q13"
+        ],
+        "nbme15": [
+          "b3-q1",
+          "b4-q1",
+          "b6-q13"
+        ],
+        "cms-neuro-5": [
+          "b1-q17",
+          "b1-q34",
+          "b1-q37"
+        ],
+        "cms-neuro-6": [
+          "b1-q17"
+        ],
+        "cms-neuro-7": [
+          "b1-q49"
+        ],
+        "cms-im-4": [
+          "b1-q50"
+        ],
+        "cms-im-5": [
+          "b1-q35"
+        ],
+        "cms-im-6": [
+          "b1-q32",
+          "b1-q44"
+        ],
+        "cms-obgyn-5": [
+          "b1-q33"
+        ],
+        "cms-obgyn-8": [
+          "b1-q18"
+        ],
+        "cms-fm-3": [
+          "b1-q44"
+        ],
+        "cms-fm-5": [
+          "b1-q21",
+          "b1-q29"
+        ]
+      },
+      "count": 41
+    },
+    {
+      "name": "Schizophrenia spectrum",
+      "refs": {
+        "nbme1": [
+          "b4-q44"
+        ],
+        "nbme6": [
+          "b6-q11"
+        ],
+        "nbme7": [
+          "b6-q2",
+          "b7-q16",
+          "b8-q16"
+        ],
+        "nbme8": [
+          "b5-q17"
+        ],
+        "nbme10": [
+          "b7-q16"
+        ],
+        "nbme11": [
+          "b6-q11",
+          "b8-q6"
+        ],
+        "nbme12": [
+          "b3-q1",
+          "b6-q4",
+          "b10-q16"
+        ],
+        "nbme13": [
+          "b9-q4"
+        ],
+        "nbme14": [
+          "b3-q4"
+        ],
+        "nbme15": [
+          "b10-q12"
+        ],
+        "cms-psych-3": [
+          "b1-q1",
+          "b1-q14"
+        ],
+        "cms-psych-4": [
+          "b1-q15",
+          "b1-q40",
+          "b1-q46"
+        ],
+        "cms-psych-5": [
+          "b1-q4",
+          "b1-q23",
+          "b1-q37",
+          "b1-q40"
+        ],
+        "cms-psych-6": [
+          "b1-q2",
+          "b1-q25"
+        ],
+        "cms-psych-7": [
+          "b1-q25"
+        ]
+      },
+      "count": 27
+    },
+    {
+      "name": "Atrial fibrillation",
+      "refs": {
+        "nbme2": [
+          "b1-q2"
+        ],
+        "nbme8": [
+          "b1-q15"
+        ],
+        "nbme9": [
+          "b1-q12",
+          "b6-q11"
+        ],
+        "nbme10": [
+          "b3-q2"
+        ],
+        "nbme11": [
+          "b10-q2"
+        ],
+        "nbme13": [
+          "b8-q18"
+        ],
+        "cms-neuro-6": [
+          "b1-q12"
+        ],
+        "cms-neuro-8": [
+          "b1-q38"
+        ],
+        "cms-im-6": [
+          "b1-q13"
+        ],
+        "cms-fm-3": [
+          "b1-q8"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "NSAIDs and cyclooxygenase",
+      "refs": {
+        "nbme2": [
+          "b1-q6"
+        ],
+        "nbme3": [
+          "b1-q43",
+          "b3-q24",
+          "b4-q44"
+        ],
+        "nbme4": [
+          "b2-q29"
+        ],
+        "nbme6": [
+          "b8-q3"
+        ],
+        "nbme7": [
+          "b2-q10",
+          "b6-q15",
+          "b9-q2"
+        ],
+        "nbme8": [
+          "b2-q9",
+          "b7-q16"
+        ],
+        "nbme10": [
+          "b1-q12",
+          "b6-q6"
+        ],
+        "nbme11": [
+          "b5-q15",
+          "b6-q7"
+        ],
+        "nbme12": [
+          "b10-q7"
+        ],
+        "nbme13": [
+          "b1-q15",
+          "b4-q7",
+          "b10-q19"
+        ],
+        "nbme14": [
+          "b1-q12",
+          "b2-q10",
+          "b5-q17"
+        ],
+        "nbme15": [
+          "b6-q5"
+        ],
+        "cms-neuro-4": [
+          "b1-q3",
+          "b1-q10"
+        ],
+        "cms-neuro-5": [
+          "b1-q18"
+        ],
+        "cms-neuro-7": [
+          "b1-q50"
+        ],
+        "cms-im-3": [
+          "b1-q45"
+        ],
+        "cms-im-5": [
+          "b1-q43"
+        ],
+        "cms-im-6": [
+          "b1-q20"
+        ],
+        "cms-fm-2": [
+          "b1-q25",
+          "b1-q31",
+          "b1-q43"
+        ],
+        "cms-fm-3": [
+          "b1-q3",
+          "b1-q39"
+        ],
+        "cms-fm-5": [
+          "b1-q15",
+          "b1-q34",
+          "b1-q48"
+        ],
+        "cms-surg-3": [
+          "b1-q33"
+        ]
+      },
+      "count": 39
+    },
+    {
+      "name": "Tetanus",
+      "refs": {
+        "nbme2": [
+          "b1-q7"
+        ],
+        "nbme3": [
+          "b1-q16"
+        ],
+        "nbme4": [
+          "b3-q10"
+        ],
+        "nbme10": [
+          "b9-q17"
+        ],
+        "nbme14": [
+          "b1-q17"
+        ],
+        "nbme15": [
+          "b8-q18"
+        ],
+        "cms-fm-5": [
+          "b1-q45"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "ADH and water balance",
+      "refs": {
+        "nbme2": [
+          "b1-q8"
+        ],
+        "nbme4": [
+          "b1-q35",
+          "b3-q3"
+        ],
+        "nbme6": [
+          "b4-q5",
+          "b5-q13"
+        ],
+        "nbme7": [
+          "b1-q4",
+          "b9-q3"
+        ],
+        "nbme8": [
+          "b5-q9",
+          "b8-q17"
+        ],
+        "nbme11": [
+          "b5-q12"
+        ],
+        "nbme13": [
+          "b3-q7"
+        ],
+        "nbme14": [
+          "b4-q8"
+        ],
+        "nbme15": [
+          "b6-q15"
+        ],
+        "cms-neuro-4": [
+          "b1-q45"
+        ],
+        "cms-neuro-6": [
+          "b1-q50"
+        ],
+        "cms-im-5": [
+          "b1-q10"
+        ],
+        "cms-psych-6": [
+          "b1-q27"
+        ],
+        "cms-psych-7": [
+          "b1-q28"
+        ]
+      },
+      "count": 18
+    },
+    {
+      "name": "Adjustment disorder",
+      "refs": {
+        "nbme2": [
+          "b1-q10"
+        ],
+        "nbme4": [
+          "b1-q39"
+        ],
+        "nbme6": [
+          "b2-q20",
+          "b4-q13"
+        ],
+        "nbme11": [
+          "b5-q19"
+        ],
+        "nbme12": [
+          "b10-q3"
+        ],
+        "nbme15": [
+          "b2-q1"
+        ],
+        "cms-psych-3": [
+          "b1-q7",
+          "b1-q11"
+        ],
+        "cms-psych-4": [
+          "b1-q17",
+          "b1-q32"
+        ],
+        "cms-psych-5": [
+          "b1-q24",
+          "b1-q29",
+          "b1-q42"
+        ],
+        "cms-psych-6": [
+          "b1-q4"
+        ],
+        "cms-psych-7": [
+          "b1-q4"
+        ],
+        "cms-fm-3": [
+          "b1-q38"
+        ],
+        "cms-fm-4": [
+          "b1-q33"
+        ]
+      },
+      "count": 18
+    },
+    {
+      "name": "Hyperthyroidism and Graves disease",
+      "refs": {
+        "nbme2": [
+          "b1-q13"
+        ],
+        "nbme7": [
+          "b9-q6"
+        ],
+        "nbme8": [
+          "b6-q16",
+          "b7-q9"
+        ],
+        "nbme9": [
+          "b7-q8"
+        ],
+        "nbme10": [
+          "b5-q3"
+        ],
+        "nbme11": [
+          "b4-q14",
+          "b4-q18"
+        ],
+        "nbme12": [
+          "b4-q5"
+        ],
+        "nbme13": [
+          "b1-q17",
+          "b4-q7"
+        ],
+        "nbme14": [
+          "b6-q5",
+          "b6-q14"
+        ],
+        "nbme15": [
+          "b8-q12"
+        ],
+        "cms-im-4": [
+          "b1-q11",
+          "b1-q33"
+        ],
+        "cms-im-5": [
+          "b1-q18",
+          "b1-q28"
+        ],
+        "cms-obgyn-7": [
+          "b1-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q12"
+        ],
+        "cms-fm-5": [
+          "b1-q7"
+        ],
+        "cms-surg-3": [
+          "b1-q17"
+        ]
+      },
+      "count": 22
+    },
+    {
+      "name": "Atrial septal defect",
+      "refs": {
+        "nbme2": [
+          "b1-q16"
+        ],
+        "nbme13": [
+          "b7-q9"
+        ],
+        "nbme15": [
+          "b3-q11"
+        ],
+        "cms-im-4": [
+          "b1-q16"
+        ],
+        "cms-surg-6": [
+          "b1-q42"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Group A streptococcus",
+      "refs": {
+        "nbme2": [
+          "b1-q19",
+          "b2-q42"
+        ],
+        "nbme4": [
+          "b2-q22",
+          "b3-q8"
+        ],
+        "nbme9": [
+          "b3-q15"
+        ],
+        "nbme10": [
+          "b10-q12"
+        ],
+        "nbme13": [
+          "b7-q16"
+        ],
+        "nbme15": [
+          "b2-q14"
+        ],
+        "cms-surg-6": [
+          "b1-q28"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Pleural effusion",
+      "refs": {
+        "nbme2": [
+          "b1-q22",
+          "b2-q38"
+        ],
+        "nbme4": [
+          "b3-q24"
+        ],
+        "nbme6": [
+          "b5-q19",
+          "b6-q16"
+        ],
+        "nbme7": [
+          "b9-q7"
+        ],
+        "nbme10": [
+          "b5-q19",
+          "b6-q14"
+        ],
+        "cms-im-6": [
+          "b1-q39"
+        ],
+        "cms-surg-5": [
+          "b1-q31"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Lung volumes and spirometry",
+      "refs": {
+        "nbme2": [
+          "b1-q28",
+          "b3-q44"
+        ],
+        "nbme3": [
+          "b4-q36"
+        ],
+        "nbme4": [
+          "b1-q20",
+          "b4-q32"
+        ],
+        "nbme6": [
+          "b6-q4",
+          "b7-q19"
+        ],
+        "nbme7": [
+          "b5-q1"
+        ],
+        "nbme8": [
+          "b1-q7",
+          "b5-q6",
+          "b5-q16"
+        ],
+        "nbme9": [
+          "b6-q15"
+        ],
+        "nbme10": [
+          "b4-q8"
+        ],
+        "nbme11": [
+          "b7-q5",
+          "b10-q11"
+        ],
+        "nbme13": [
+          "b1-q19"
+        ],
+        "nbme15": [
+          "b5-q5",
+          "b7-q16"
+        ],
+        "cms-im-6": [
+          "b1-q6",
+          "b1-q17",
+          "b1-q34"
+        ],
+        "cms-fm-3": [
+          "b1-q50"
+        ],
+        "cms-fm-4": [
+          "b1-q3",
+          "b1-q50"
+        ],
+        "cms-surg-3": [
+          "b1-q7"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Multiple sclerosis",
+      "refs": {
+        "nbme2": [
+          "b1-q30"
+        ],
+        "nbme4": [
+          "b1-q7"
+        ],
+        "nbme7": [
+          "b1-q10"
+        ],
+        "nbme8": [
+          "b2-q10",
+          "b3-q12"
+        ],
+        "nbme9": [
+          "b10-q6"
+        ],
+        "nbme10": [
+          "b7-q19"
+        ],
+        "nbme14": [
+          "b1-q19",
+          "b8-q19"
+        ],
+        "cms-neuro-3": [
+          "b1-q5"
+        ],
+        "cms-neuro-4": [
+          "b1-q19"
+        ],
+        "cms-neuro-5": [
+          "b1-q12"
+        ],
+        "cms-neuro-7": [
+          "b1-q13",
+          "b1-q15"
+        ],
+        "cms-neuro-8": [
+          "b1-q22",
+          "b1-q27"
+        ],
+        "cms-im-3": [
+          "b1-q15"
+        ],
+        "cms-psych-4": [
+          "b1-q11"
+        ],
+        "cms-psych-5": [
+          "b1-q12"
+        ],
+        "cms-obgyn-4": [
+          "b1-q30"
+        ]
+      },
+      "count": 20
+    },
+    {
+      "name": "Hypertension",
+      "refs": {
+        "nbme2": [
+          "b1-q31"
+        ],
+        "nbme4": [
+          "b1-q6"
+        ],
+        "nbme6": [
+          "b7-q15"
+        ],
+        "nbme7": [
+          "b1-q3"
+        ],
+        "nbme8": [
+          "b1-q13",
+          "b7-q5",
+          "b7-q19",
+          "b8-q3",
+          "b8-q5",
+          "b8-q6",
+          "b8-q13",
+          "b9-q6"
+        ],
+        "nbme9": [
+          "b2-q3"
+        ],
+        "nbme12": [
+          "b6-q11",
+          "b8-q20"
+        ],
+        "nbme13": [
+          "b3-q9",
+          "b5-q19",
+          "b6-q16",
+          "b7-q8",
+          "b8-q18"
+        ],
+        "nbme14": [
+          "b2-q18",
+          "b6-q12"
+        ],
+        "cms-neuro-3": [
+          "b1-q16"
+        ],
+        "cms-neuro-5": [
+          "b1-q25"
+        ],
+        "cms-neuro-6": [
+          "b1-q49"
+        ],
+        "cms-neuro-7": [
+          "b1-q2"
+        ],
+        "cms-im-4": [
+          "b1-q7",
+          "b1-q44",
+          "b1-q46"
+        ],
+        "cms-im-5": [
+          "b1-q22",
+          "b1-q31"
+        ],
+        "cms-im-6": [
+          "b1-q10"
+        ],
+        "cms-obgyn-7": [
+          "b1-q31"
+        ],
+        "cms-fm-2": [
+          "b1-q16",
+          "b1-q22",
+          "b1-q31"
+        ],
+        "cms-fm-3": [
+          "b1-q1",
+          "b1-q4",
+          "b1-q37"
+        ],
+        "cms-fm-4": [
+          "b1-q45"
+        ],
+        "cms-fm-5": [
+          "b1-q26"
+        ],
+        "cms-surg-3": [
+          "b1-q20"
+        ],
+        "cms-surg-5": [
+          "b1-q37",
+          "b1-q47"
+        ],
+        "cms-surg-6": [
+          "b1-q26"
+        ]
+      },
+      "count": 45
+    },
+    {
+      "name": "Thiazide diuretics",
+      "refs": {
+        "nbme2": [
+          "b1-q33"
+        ],
+        "nbme4": [
+          "b3-q37"
+        ],
+        "nbme12": [
+          "b6-q20",
+          "b9-q16"
+        ],
+        "nbme14": [
+          "b2-q18"
+        ],
+        "nbme15": [
+          "b2-q10"
+        ],
+        "cms-neuro-8": [
+          "b1-q13"
+        ],
+        "cms-im-3": [
+          "b1-q49"
+        ],
+        "cms-psych-5": [
+          "b1-q5"
+        ],
+        "cms-psych-6": [
+          "b1-q15"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Urinary tract infections",
+      "refs": {
+        "nbme2": [
+          "b1-q36"
+        ],
+        "nbme4": [
+          "b1-q25"
+        ],
+        "nbme7": [
+          "b5-q1"
+        ],
+        "nbme8": [
+          "b4-q18",
+          "b7-q17"
+        ],
+        "nbme9": [
+          "b10-q12"
+        ],
+        "nbme10": [
+          "b2-q13"
+        ],
+        "nbme11": [
+          "b5-q8",
+          "b8-q5"
+        ],
+        "nbme12": [
+          "b5-q18"
+        ],
+        "nbme13": [
+          "b1-q13",
+          "b6-q6"
+        ],
+        "cms-im-3": [
+          "b1-q19"
+        ],
+        "cms-im-5": [
+          "b1-q14"
+        ],
+        "cms-obgyn-3": [
+          "b1-q5"
+        ],
+        "cms-obgyn-4": [
+          "b1-q7"
+        ],
+        "cms-obgyn-5": [
+          "b1-q14"
+        ],
+        "cms-obgyn-6": [
+          "b1-q25"
+        ],
+        "cms-obgyn-7": [
+          "b1-q5"
+        ],
+        "cms-obgyn-8": [
+          "b1-q19"
+        ],
+        "cms-fm-2": [
+          "b1-q42"
+        ],
+        "cms-fm-3": [
+          "b1-q6"
+        ],
+        "cms-fm-5": [
+          "b1-q12"
+        ],
+        "cms-surg-5": [
+          "b1-q9"
+        ]
+      },
+      "count": 24
+    },
+    {
+      "name": "Immunosuppressant mechanisms",
+      "refs": {
+        "nbme2": [
+          "b1-q40"
+        ],
+        "nbme11": [
+          "b9-q5"
+        ],
+        "nbme13": [
+          "b1-q1"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Endometrial hyperplasia and cancer",
+      "refs": {
+        "nbme2": [
+          "b1-q43"
+        ],
+        "nbme8": [
+          "b3-q3",
+          "b7-q14",
+          "b9-q2"
+        ],
+        "nbme9": [
+          "b2-q18"
+        ],
+        "nbme15": [
+          "b1-q17"
+        ],
+        "cms-obgyn-3": [
+          "b1-q23"
+        ],
+        "cms-obgyn-4": [
+          "b1-q35",
+          "b1-q41"
+        ],
+        "cms-obgyn-5": [
+          "b1-q5"
+        ],
+        "cms-obgyn-7": [
+          "b1-q28",
+          "b1-q41"
+        ],
+        "cms-obgyn-8": [
+          "b1-q8"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Opioid intoxication and withdrawal",
+      "refs": {
+        "nbme2": [
+          "b2-q1"
+        ],
+        "nbme3": [
+          "b3-q3"
+        ],
+        "nbme7": [
+          "b4-q19"
+        ],
+        "nbme11": [
+          "b1-q15"
+        ],
+        "nbme13": [
+          "b3-q20"
+        ],
+        "nbme14": [
+          "b4-q10"
+        ],
+        "nbme15": [
+          "b1-q11"
+        ],
+        "cms-psych-4": [
+          "b1-q12"
+        ],
+        "cms-psych-5": [
+          "b1-q36"
+        ],
+        "cms-psych-6": [
+          "b1-q10",
+          "b1-q17",
+          "b1-q34"
+        ],
+        "cms-psych-7": [
+          "b1-q10",
+          "b1-q35"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Lyme disease",
+      "refs": {
+        "nbme2": [
+          "b2-q3"
+        ],
+        "nbme3": [
+          "b4-q43"
+        ],
+        "nbme7": [
+          "b3-q7"
+        ],
+        "nbme10": [
+          "b4-q3"
+        ],
+        "nbme13": [
+          "b8-q7"
+        ],
+        "cms-neuro-8": [
+          "b1-q22"
+        ],
+        "cms-fm-3": [
+          "b1-q5"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Bradykinin",
+      "refs": {
+        "nbme2": [
+          "b2-q8"
+        ],
+        "nbme7": [
+          "b5-q15"
+        ],
+        "nbme13": [
+          "b1-q12",
+          "b5-q9",
+          "b9-q1"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Amyotrophic lateral sclerosis",
+      "refs": {
+        "nbme2": [
+          "b2-q15"
+        ],
+        "nbme7": [
+          "b4-q8"
+        ],
+        "nbme12": [
+          "b9-q6"
+        ],
+        "nbme15": [
+          "b1-q6"
+        ],
+        "cms-neuro-5": [
+          "b1-q36"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Serotonergic antidepressants",
+      "refs": {
+        "nbme2": [
+          "b2-q16"
+        ],
+        "nbme3": [
+          "b2-q31",
+          "b3-q1"
+        ],
+        "nbme4": [
+          "b1-q27"
+        ],
+        "nbme8": [
+          "b3-q4"
+        ],
+        "nbme9": [
+          "b4-q17",
+          "b7-q18"
+        ],
+        "nbme10": [
+          "b3-q13"
+        ],
+        "nbme11": [
+          "b5-q10",
+          "b7-q15"
+        ],
+        "nbme12": [
+          "b3-q9",
+          "b5-q11"
+        ],
+        "nbme13": [
+          "b3-q2",
+          "b4-q18"
+        ],
+        "nbme14": [
+          "b2-q5"
+        ],
+        "nbme15": [
+          "b4-q11"
+        ],
+        "cms-neuro-3": [
+          "b1-q13"
+        ],
+        "cms-psych-3": [
+          "b1-q25"
+        ],
+        "cms-psych-4": [
+          "b1-q6",
+          "b1-q24"
+        ],
+        "cms-psych-5": [
+          "b1-q25",
+          "b1-q35"
+        ],
+        "cms-psych-6": [
+          "b1-q3",
+          "b1-q12",
+          "b1-q40"
+        ],
+        "cms-psych-7": [
+          "b1-q2",
+          "b1-q40",
+          "b1-q44"
+        ],
+        "cms-fm-2": [
+          "b1-q10"
+        ],
+        "cms-fm-5": [
+          "b1-q8"
+        ]
+      },
+      "count": 30
+    },
+    {
+      "name": "Acute appendicitis",
+      "refs": {
+        "nbme2": [
+          "b2-q19"
+        ],
+        "nbme3": [
+          "b2-q14"
+        ],
+        "nbme7": [
+          "b9-q11"
+        ],
+        "nbme9": [
+          "b2-q13"
+        ],
+        "nbme12": [
+          "b10-q4"
+        ],
+        "nbme13": [
+          "b10-q9"
+        ],
+        "nbme14": [
+          "b8-q17"
+        ],
+        "cms-obgyn-3": [
+          "b1-q28"
+        ],
+        "cms-obgyn-5": [
+          "b1-q40"
+        ],
+        "cms-obgyn-7": [
+          "b1-q24"
+        ],
+        "cms-surg-3": [
+          "b1-q23"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Tuberous sclerosis",
+      "refs": {
+        "nbme2": [
+          "b2-q24"
+        ],
+        "nbme11": [
+          "b9-q18"
+        ],
+        "cms-neuro-6": [
+          "b1-q43"
+        ],
+        "cms-neuro-8": [
+          "b1-q20"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Diabetic ketoacidosis",
+      "refs": {
+        "nbme2": [
+          "b2-q28"
+        ],
+        "nbme3": [
+          "b3-q25"
+        ],
+        "nbme4": [
+          "b2-q26"
+        ],
+        "nbme6": [
+          "b3-q10"
+        ],
+        "nbme8": [
+          "b5-q1",
+          "b7-q4"
+        ],
+        "nbme9": [
+          "b10-q15"
+        ],
+        "nbme10": [
+          "b5-q2"
+        ],
+        "nbme11": [
+          "b10-q14"
+        ],
+        "nbme12": [
+          "b8-q4",
+          "b9-q13"
+        ],
+        "nbme13": [
+          "b1-q7"
+        ],
+        "cms-im-3": [
+          "b1-q8"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Antibiotics targeting ribosomes",
+      "refs": {
+        "nbme2": [
+          "b2-q30"
+        ],
+        "nbme3": [
+          "b4-q15"
+        ],
+        "nbme7": [
+          "b7-q6"
+        ],
+        "nbme8": [
+          "b1-q5",
+          "b2-q17",
+          "b3-q15",
+          "b5-q5",
+          "b5-q8",
+          "b6-q18"
+        ],
+        "nbme9": [
+          "b6-q10",
+          "b10-q13"
+        ],
+        "nbme11": [
+          "b4-q16",
+          "b5-q14"
+        ],
+        "nbme12": [
+          "b3-q3",
+          "b6-q8",
+          "b10-q14"
+        ],
+        "nbme13": [
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b8-q11",
+          "b10-q9"
+        ],
+        "nbme15": [
+          "b2-q15"
+        ],
+        "cms-neuro-5": [
+          "b1-q22"
+        ],
+        "cms-neuro-6": [
+          "b1-q1"
+        ],
+        "cms-neuro-7": [
+          "b1-q7"
+        ],
+        "cms-obgyn-8": [
+          "b1-q19"
+        ],
+        "cms-fm-2": [
+          "b1-q25",
+          "b1-q27"
+        ],
+        "cms-fm-3": [
+          "b1-q5"
+        ]
+      },
+      "count": 27
+    },
+    {
+      "name": "Parathyroid hormone and calcium",
+      "refs": {
+        "nbme2": [
+          "b2-q32"
+        ],
+        "nbme4": [
+          "b3-q17"
+        ],
+        "nbme6": [
+          "b8-q11",
+          "b8-q16"
+        ],
+        "nbme7": [
+          "b4-q3",
+          "b5-q7"
+        ],
+        "nbme8": [
+          "b7-q13",
+          "b7-q15"
+        ],
+        "nbme9": [
+          "b4-q19",
+          "b10-q17"
+        ],
+        "nbme10": [
+          "b7-q9"
+        ],
+        "nbme11": [
+          "b3-q14",
+          "b4-q12",
+          "b10-q1"
+        ],
+        "nbme12": [
+          "b3-q7",
+          "b4-q13",
+          "b10-q8"
+        ],
+        "nbme13": [
+          "b6-q17",
+          "b7-q19"
+        ],
+        "nbme14": [
+          "b1-q15",
+          "b6-q2",
+          "b6-q15",
+          "b9-q6",
+          "b9-q14",
+          "b9-q15",
+          "b10-q13"
+        ],
+        "nbme15": [
+          "b4-q17",
+          "b8-q1",
+          "b8-q8"
+        ],
+        "cms-im-3": [
+          "b1-q49"
+        ],
+        "cms-im-4": [
+          "b1-q18"
+        ],
+        "cms-im-5": [
+          "b1-q10",
+          "b1-q12",
+          "b1-q21",
+          "b1-q38"
+        ],
+        "cms-im-6": [
+          "b1-q3",
+          "b1-q21"
+        ],
+        "cms-fm-3": [
+          "b1-q46"
+        ],
+        "cms-fm-5": [
+          "b1-q25"
+        ],
+        "cms-surg-3": [
+          "b1-q24"
+        ],
+        "cms-surg-5": [
+          "b1-q25",
+          "b1-q35"
+        ],
+        "cms-surg-6": [
+          "b1-q10",
+          "b1-q21"
+        ]
+      },
+      "count": 44
+    },
+    {
+      "name": "Vitamin D and bone mineralization",
+      "refs": {
+        "nbme2": [
+          "b2-q32"
+        ],
+        "nbme4": [
+          "b1-q36",
+          "b3-q17"
+        ],
+        "nbme6": [
+          "b8-q11"
+        ],
+        "nbme8": [
+          "b7-q15"
+        ],
+        "nbme11": [
+          "b3-q2",
+          "b3-q14"
+        ],
+        "nbme14": [
+          "b1-q15",
+          "b2-q6"
+        ],
+        "nbme15": [
+          "b1-q19"
+        ],
+        "cms-im-5": [
+          "b1-q3",
+          "b1-q12"
+        ],
+        "cms-obgyn-3": [
+          "b1-q14"
+        ],
+        "cms-surg-5": [
+          "b1-q35"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Seizure disorders",
+      "refs": {
+        "nbme2": [
+          "b2-q35"
+        ],
+        "nbme4": [
+          "b3-q46"
+        ],
+        "nbme6": [
+          "b7-q16"
+        ],
+        "nbme7": [
+          "b8-q6"
+        ],
+        "nbme8": [
+          "b6-q18",
+          "b7-q1"
+        ],
+        "nbme10": [
+          "b6-q2",
+          "b7-q11"
+        ],
+        "nbme11": [
+          "b8-q6",
+          "b10-q12"
+        ],
+        "nbme12": [
+          "b5-q5",
+          "b7-q9"
+        ],
+        "nbme13": [
+          "b3-q7"
+        ],
+        "nbme14": [
+          "b3-q12",
+          "b9-q15"
+        ],
+        "cms-neuro-3": [
+          "b1-q22",
+          "b1-q23",
+          "b1-q33",
+          "b1-q36",
+          "b1-q50"
+        ],
+        "cms-neuro-4": [
+          "b1-q41"
+        ],
+        "cms-neuro-5": [
+          "b1-q20",
+          "b1-q28"
+        ],
+        "cms-neuro-6": [
+          "b1-q21",
+          "b1-q47",
+          "b1-q49"
+        ],
+        "cms-neuro-7": [
+          "b1-q4",
+          "b1-q33"
+        ],
+        "cms-neuro-8": [
+          "b1-q4",
+          "b1-q12",
+          "b1-q20",
+          "b1-q36"
+        ],
+        "cms-psych-4": [
+          "b1-q34",
+          "b1-q41"
+        ],
+        "cms-psych-6": [
+          "b1-q28",
+          "b1-q29"
+        ],
+        "cms-obgyn-4": [
+          "b1-q37"
+        ],
+        "cms-obgyn-7": [
+          "b1-q31"
+        ],
+        "cms-obgyn-8": [
+          "b1-q31",
+          "b1-q42"
+        ]
+      },
+      "count": 40
+    },
+    {
+      "name": "X-linked inheritance",
+      "refs": {
+        "nbme2": [
+          "b2-q41"
+        ],
+        "nbme6": [
+          "b2-q9",
+          "b5-q10",
+          "b7-q20"
+        ],
+        "nbme7": [
+          "b4-q2"
+        ],
+        "nbme8": [
+          "b4-q7"
+        ],
+        "nbme13": [
+          "b4-q1"
+        ],
+        "nbme15": [
+          "b8-q14"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Major depressive disorder",
+      "refs": {
+        "nbme2": [
+          "b2-q44"
+        ],
+        "nbme3": [
+          "b4-q10"
+        ],
+        "nbme4": [
+          "b1-q37",
+          "b1-q39",
+          "b4-q6"
+        ],
+        "nbme6": [
+          "b1-q3",
+          "b2-q20"
+        ],
+        "nbme7": [
+          "b3-q5",
+          "b3-q9"
+        ],
+        "nbme8": [
+          "b7-q18"
+        ],
+        "nbme9": [
+          "b3-q18",
+          "b8-q14"
+        ],
+        "nbme10": [
+          "b1-q9",
+          "b7-q17",
+          "b8-q14"
+        ],
+        "nbme11": [
+          "b2-q2",
+          "b5-q10",
+          "b10-q19"
+        ],
+        "nbme12": [
+          "b5-q11"
+        ],
+        "nbme13": [
+          "b3-q2"
+        ],
+        "nbme14": [
+          "b2-q5",
+          "b5-q15",
+          "b8-q6"
+        ],
+        "nbme15": [
+          "b10-q11"
+        ],
+        "cms-neuro-4": [
+          "b1-q39"
+        ],
+        "cms-psych-3": [
+          "b1-q19",
+          "b1-q26",
+          "b1-q42"
+        ],
+        "cms-psych-4": [
+          "b1-q3",
+          "b1-q9",
+          "b1-q17",
+          "b1-q32",
+          "b1-q42"
+        ],
+        "cms-psych-5": [
+          "b1-q20",
+          "b1-q43"
+        ],
+        "cms-psych-6": [
+          "b1-q7",
+          "b1-q37",
+          "b1-q44"
+        ],
+        "cms-psych-7": [
+          "b1-q4",
+          "b1-q18",
+          "b1-q50"
+        ],
+        "cms-obgyn-4": [
+          "b1-q5"
+        ],
+        "cms-obgyn-8": [
+          "b1-q5"
+        ],
+        "cms-fm-2": [
+          "b1-q10",
+          "b1-q11",
+          "b1-q21"
+        ],
+        "cms-fm-3": [
+          "b1-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q5"
+        ],
+        "cms-fm-5": [
+          "b1-q30"
+        ]
+      },
+      "count": 49
+    },
+    {
+      "name": "Contraception",
+      "refs": {
+        "nbme2": [
+          "b3-q1"
+        ],
+        "nbme3": [
+          "b4-q4",
+          "b4-q35"
+        ],
+        "nbme4": [
+          "b2-q15"
+        ],
+        "nbme6": [
+          "b8-q15"
+        ],
+        "nbme7": [
+          "b3-q13",
+          "b8-q17"
+        ],
+        "nbme8": [
+          "b1-q18",
+          "b7-q17",
+          "b8-q16"
+        ],
+        "nbme10": [
+          "b4-q20",
+          "b10-q16"
+        ],
+        "nbme11": [
+          "b10-q9"
+        ],
+        "nbme13": [
+          "b4-q14",
+          "b8-q8",
+          "b8-q20",
+          "b10-q14"
+        ],
+        "nbme14": [
+          "b4-q17",
+          "b5-q11",
+          "b6-q12"
+        ],
+        "nbme15": [
+          "b1-q5"
+        ],
+        "cms-im-3": [
+          "b1-q1"
+        ],
+        "cms-im-4": [
+          "b1-q47"
+        ],
+        "cms-psych-7": [
+          "b1-q9"
+        ],
+        "cms-obgyn-3": [
+          "b1-q16",
+          "b1-q33"
+        ],
+        "cms-obgyn-4": [
+          "b1-q49"
+        ],
+        "cms-obgyn-5": [
+          "b1-q6",
+          "b1-q9",
+          "b1-q10",
+          "b1-q11"
+        ],
+        "cms-obgyn-6": [
+          "b1-q42",
+          "b1-q50"
+        ],
+        "cms-obgyn-7": [
+          "b1-q1"
+        ],
+        "cms-obgyn-8": [
+          "b1-q8",
+          "b1-q16"
+        ],
+        "cms-fm-4": [
+          "b1-q7"
+        ],
+        "cms-fm-5": [
+          "b1-q37"
+        ]
+      },
+      "count": 38
+    },
+    {
+      "name": "Diverticular disease",
+      "refs": {
+        "nbme2": [
+          "b3-q12"
+        ],
+        "nbme6": [
+          "b5-q14"
+        ],
+        "nbme8": [
+          "b8-q2"
+        ],
+        "nbme12": [
+          "b6-q15"
+        ],
+        "nbme14": [
+          "b4-q12"
+        ],
+        "nbme15": [
+          "b2-q9"
+        ],
+        "cms-im-4": [
+          "b1-q12"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Influenza virus",
+      "refs": {
+        "nbme2": [
+          "b3-q22"
+        ],
+        "nbme3": [
+          "b3-q32"
+        ],
+        "nbme4": [
+          "b3-q6"
+        ],
+        "nbme6": [
+          "b5-q9"
+        ],
+        "nbme8": [
+          "b3-q6"
+        ],
+        "nbme9": [
+          "b3-q12",
+          "b6-q3"
+        ],
+        "nbme10": [
+          "b9-q17"
+        ],
+        "nbme13": [
+          "b5-q1"
+        ],
+        "nbme14": [
+          "b5-q19"
+        ],
+        "cms-im-4": [
+          "b1-q24"
+        ],
+        "cms-obgyn-5": [
+          "b1-q11"
+        ],
+        "cms-obgyn-7": [
+          "b1-q16"
+        ],
+        "cms-fm-2": [
+          "b1-q13"
+        ],
+        "cms-fm-5": [
+          "b1-q45"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Herpes simplex",
+      "refs": {
+        "nbme2": [
+          "b3-q25",
+          "b3-q33"
+        ],
+        "nbme3": [
+          "b1-q40"
+        ],
+        "nbme7": [
+          "b2-q11",
+          "b4-q5"
+        ],
+        "nbme8": [
+          "b8-q12"
+        ],
+        "nbme10": [
+          "b1-q11",
+          "b5-q14"
+        ],
+        "nbme11": [
+          "b9-q11"
+        ],
+        "nbme14": [
+          "b9-q18",
+          "b10-q20"
+        ],
+        "cms-neuro-4": [
+          "b1-q46"
+        ],
+        "cms-neuro-5": [
+          "b1-q20"
+        ],
+        "cms-im-5": [
+          "b1-q6"
+        ],
+        "cms-im-6": [
+          "b1-q5"
+        ],
+        "cms-obgyn-3": [
+          "b1-q41"
+        ],
+        "cms-obgyn-5": [
+          "b1-q2"
+        ],
+        "cms-obgyn-7": [
+          "b1-q11"
+        ],
+        "cms-fm-2": [
+          "b1-q28"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "Varicella-zoster virus",
+      "refs": {
+        "nbme2": [
+          "b3-q42"
+        ],
+        "nbme8": [
+          "b8-q12"
+        ],
+        "nbme14": [
+          "b5-q7",
+          "b9-q18"
+        ],
+        "nbme15": [
+          "b4-q1"
+        ],
+        "cms-neuro-4": [
+          "b1-q32"
+        ],
+        "cms-neuro-6": [
+          "b1-q33"
+        ],
+        "cms-obgyn-4": [
+          "b1-q25"
+        ],
+        "cms-fm-3": [
+          "b1-q32"
+        ],
+        "cms-fm-5": [
+          "b1-q45"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Relative risk",
+      "refs": {
+        "nbme2": [
+          "b4-q2"
+        ],
+        "nbme8": [
+          "b1-q2"
+        ],
+        "nbme9": [
+          "b5-q3",
+          "b10-q1"
+        ],
+        "nbme10": [
+          "b5-q7",
+          "b10-q6"
+        ],
+        "nbme11": [
+          "b9-q14"
+        ],
+        "nbme14": [
+          "b4-q15"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Confidence intervals",
+      "refs": {
+        "nbme2": [
+          "b4-q2"
+        ],
+        "nbme3": [
+          "b4-q44"
+        ],
+        "nbme8": [
+          "b5-q19"
+        ],
+        "nbme9": [
+          "b5-q3"
+        ],
+        "nbme12": [
+          "b6-q12"
+        ],
+        "nbme14": [
+          "b5-q12"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Panic disorder",
+      "refs": {
+        "nbme2": [
+          "b4-q6"
+        ],
+        "nbme4": [
+          "b3-q40"
+        ],
+        "nbme6": [
+          "b8-q2"
+        ],
+        "nbme7": [
+          "b5-q20"
+        ],
+        "nbme9": [
+          "b7-q17"
+        ],
+        "nbme10": [
+          "b10-q11"
+        ],
+        "nbme12": [
+          "b3-q9"
+        ],
+        "nbme13": [
+          "b4-q18"
+        ],
+        "nbme14": [
+          "b4-q16"
+        ],
+        "cms-psych-3": [
+          "b1-q20"
+        ],
+        "cms-psych-4": [
+          "b1-q22",
+          "b1-q38"
+        ],
+        "cms-psych-5": [
+          "b1-q50"
+        ],
+        "cms-psych-6": [
+          "b1-q41"
+        ],
+        "cms-psych-7": [
+          "b1-q41"
+        ],
+        "cms-fm-2": [
+          "b1-q15"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "Venous thromboembolism",
+      "refs": {
+        "nbme2": [
+          "b4-q9"
+        ],
+        "nbme4": [
+          "b1-q19",
+          "b3-q15"
+        ],
+        "nbme6": [
+          "b3-q12",
+          "b6-q3"
+        ],
+        "nbme7": [
+          "b2-q17",
+          "b6-q5",
+          "b6-q11"
+        ],
+        "nbme8": [
+          "b4-q16"
+        ],
+        "nbme9": [
+          "b2-q4"
+        ],
+        "nbme10": [
+          "b6-q11"
+        ],
+        "nbme11": [
+          "b1-q13",
+          "b6-q17",
+          "b10-q9"
+        ],
+        "nbme12": [
+          "b3-q6"
+        ],
+        "nbme13": [
+          "b6-q8",
+          "b6-q19"
+        ],
+        "nbme14": [
+          "b8-q8"
+        ],
+        "cms-im-3": [
+          "b1-q47"
+        ],
+        "cms-im-5": [
+          "b1-q3",
+          "b1-q8"
+        ],
+        "cms-im-6": [
+          "b1-q18"
+        ],
+        "cms-obgyn-4": [
+          "b1-q1",
+          "b1-q11"
+        ],
+        "cms-obgyn-5": [
+          "b1-q28"
+        ],
+        "cms-obgyn-6": [
+          "b1-q23"
+        ],
+        "cms-obgyn-7": [
+          "b1-q4"
+        ],
+        "cms-obgyn-8": [
+          "b1-q17",
+          "b1-q47"
+        ],
+        "cms-fm-3": [
+          "b1-q24"
+        ],
+        "cms-fm-4": [
+          "b1-q20",
+          "b1-q38"
+        ],
+        "cms-surg-3": [
+          "b1-q43"
+        ],
+        "cms-surg-6": [
+          "b1-q24"
+        ]
+      },
+      "count": 34
+    },
+    {
+      "name": "Pregnancy loss",
+      "refs": {
+        "nbme2": [
+          "b4-q14"
+        ],
+        "nbme8": [
+          "b8-q1"
+        ],
+        "nbme11": [
+          "b6-q16"
+        ],
+        "nbme15": [
+          "b9-q2"
+        ],
+        "cms-obgyn-4": [
+          "b1-q36"
+        ],
+        "cms-obgyn-6": [
+          "b1-q23"
+        ],
+        "cms-obgyn-7": [
+          "b1-q40"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Sarcoidosis",
+      "refs": {
+        "nbme2": [
+          "b4-q18"
+        ],
+        "nbme3": [
+          "b4-q22"
+        ],
+        "nbme4": [
+          "b4-q26"
+        ],
+        "nbme7": [
+          "b2-q4"
+        ],
+        "cms-im-5": [
+          "b1-q21"
+        ],
+        "cms-surg-3": [
+          "b1-q34"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Rheumatic fever",
+      "refs": {
+        "nbme2": [
+          "b4-q22"
+        ],
+        "nbme3": [
+          "b3-q43"
+        ],
+        "nbme6": [
+          "b3-q3"
+        ],
+        "nbme10": [
+          "b5-q18"
+        ],
+        "nbme13": [
+          "b7-q16"
+        ],
+        "cms-neuro-3": [
+          "b1-q29"
+        ],
+        "cms-fm-4": [
+          "b1-q42"
+        ],
+        "cms-surg-5": [
+          "b1-q22"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "β-blockers",
+      "refs": {
+        "nbme2": [
+          "b4-q25"
+        ],
+        "nbme4": [
+          "b2-q32"
+        ],
+        "nbme7": [
+          "b7-q5"
+        ],
+        "nbme8": [
+          "b1-q1"
+        ],
+        "nbme9": [
+          "b3-q9",
+          "b9-q2"
+        ],
+        "nbme10": [
+          "b7-q3"
+        ],
+        "nbme11": [
+          "b8-q10",
+          "b10-q2"
+        ],
+        "nbme13": [
+          "b5-q15"
+        ],
+        "nbme15": [
+          "b8-q20"
+        ],
+        "cms-neuro-4": [
+          "b1-q31"
+        ],
+        "cms-neuro-7": [
+          "b1-q2"
+        ],
+        "cms-im-4": [
+          "b1-q17"
+        ],
+        "cms-psych-3": [
+          "b1-q33"
+        ],
+        "cms-psych-4": [
+          "b1-q48",
+          "b1-q49"
+        ],
+        "cms-psych-5": [
+          "b1-q14"
+        ],
+        "cms-surg-5": [
+          "b1-q23"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "Myocardial infarction",
+      "refs": {
+        "nbme2": [
+          "b4-q28"
+        ],
+        "nbme4": [
+          "b2-q2",
+          "b2-q33"
+        ],
+        "nbme7": [
+          "b8-q7"
+        ],
+        "nbme8": [
+          "b8-q19"
+        ],
+        "nbme9": [
+          "b4-q3"
+        ],
+        "nbme10": [
+          "b2-q1",
+          "b4-q4"
+        ],
+        "nbme11": [
+          "b6-q19",
+          "b9-q2",
+          "b10-q9"
+        ],
+        "nbme13": [
+          "b4-q12",
+          "b6-q7",
+          "b7-q2"
+        ],
+        "nbme14": [
+          "b4-q9"
+        ],
+        "nbme15": [
+          "b6-q8"
+        ],
+        "cms-im-3": [
+          "b1-q33"
+        ],
+        "cms-surg-3": [
+          "b1-q1"
+        ],
+        "cms-surg-5": [
+          "b1-q12"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "Bipolar disorder",
+      "refs": {
+        "nbme2": [
+          "b4-q36"
+        ],
+        "nbme3": [
+          "b2-q34"
+        ],
+        "nbme4": [
+          "b2-q12"
+        ],
+        "nbme6": [
+          "b7-q14"
+        ],
+        "nbme7": [
+          "b2-q14"
+        ],
+        "nbme9": [
+          "b1-q9"
+        ],
+        "nbme11": [
+          "b8-q6"
+        ],
+        "nbme12": [
+          "b1-q16",
+          "b2-q18",
+          "b10-q16"
+        ],
+        "nbme13": [
+          "b9-q18"
+        ],
+        "nbme14": [
+          "b7-q14",
+          "b10-q6"
+        ],
+        "cms-psych-3": [
+          "b1-q23",
+          "b1-q33"
+        ],
+        "cms-psych-4": [
+          "b1-q13"
+        ],
+        "cms-psych-5": [
+          "b1-q13",
+          "b1-q22"
+        ],
+        "cms-psych-6": [
+          "b1-q5",
+          "b1-q32"
+        ],
+        "cms-psych-7": [
+          "b1-q5",
+          "b1-q22",
+          "b1-q36",
+          "b1-q45"
+        ]
+      },
+      "count": 24
+    },
+    {
+      "name": "Digoxin",
+      "refs": {
+        "nbme2": [
+          "b4-q37"
+        ],
+        "nbme7": [
+          "b5-q6"
+        ],
+        "nbme14": [
+          "b8-q20"
+        ],
+        "cms-fm-4": [
+          "b1-q27"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Vitamin B6",
+      "refs": {
+        "nbme2": [
+          "b4-q42"
+        ],
+        "nbme8": [
+          "b2-q19"
+        ],
+        "cms-neuro-3": [
+          "b1-q8"
+        ],
+        "cms-neuro-5": [
+          "b1-q10"
+        ],
+        "cms-neuro-8": [
+          "b1-q16"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Primary immunodeficiencies",
+      "refs": {
+        "nbme2": [
+          "b4-q43"
+        ],
+        "nbme6": [
+          "b3-q11"
+        ],
+        "nbme7": [
+          "b8-q5"
+        ],
+        "nbme10": [
+          "b8-q11"
+        ],
+        "nbme13": [
+          "b4-q1"
+        ],
+        "nbme14": [
+          "b6-q16",
+          "b9-q15"
+        ],
+        "nbme15": [
+          "b8-q14"
+        ],
+        "cms-im-3": [
+          "b1-q14"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Neutrophils and chemotaxis",
+      "refs": {
+        "nbme3": [
+          "b1-q4"
+        ],
+        "nbme6": [
+          "b2-q9",
+          "b4-q19"
+        ],
+        "nbme7": [
+          "b4-q2"
+        ],
+        "nbme14": [
+          "b2-q14",
+          "b6-q5",
+          "b6-q10"
+        ],
+        "nbme15": [
+          "b6-q17",
+          "b8-q12"
+        ],
+        "cms-im-3": [
+          "b1-q39"
+        ],
+        "cms-im-4": [
+          "b1-q33"
+        ],
+        "cms-im-6": [
+          "b1-q17"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Acute tubular necrosis",
+      "refs": {
+        "nbme3": [
+          "b1-q5"
+        ],
+        "nbme6": [
+          "b7-q12"
+        ],
+        "nbme7": [
+          "b7-q6"
+        ],
+        "nbme10": [
+          "b3-q6"
+        ],
+        "cms-im-4": [
+          "b1-q43"
+        ],
+        "cms-im-6": [
+          "b1-q14"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Antidiabetic drugs",
+      "refs": {
+        "nbme3": [
+          "b1-q11"
+        ],
+        "cms-im-6": [
+          "b1-q30",
+          "b1-q40"
+        ],
+        "cms-fm-3": [
+          "b1-q37"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Pseudomonas aeruginosa",
+      "refs": {
+        "nbme3": [
+          "b1-q18"
+        ],
+        "nbme8": [
+          "b5-q16",
+          "b6-q11"
+        ],
+        "nbme14": [
+          "b7-q15"
+        ],
+        "nbme15": [
+          "b9-q13"
+        ],
+        "cms-im-5": [
+          "b1-q9"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Pulmonary fibrosis",
+      "refs": {
+        "nbme3": [
+          "b1-q24"
+        ],
+        "nbme9": [
+          "b2-q7"
+        ],
+        "nbme10": [
+          "b4-q9"
+        ],
+        "nbme12": [
+          "b3-q18"
+        ],
+        "nbme13": [
+          "b1-q19"
+        ],
+        "nbme14": [
+          "b3-q11"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Epstein–Barr virus",
+      "refs": {
+        "nbme3": [
+          "b1-q28"
+        ],
+        "nbme7": [
+          "b7-q1"
+        ],
+        "nbme8": [
+          "b3-q20"
+        ],
+        "nbme9": [
+          "b1-q4"
+        ],
+        "nbme14": [
+          "b1-q9"
+        ],
+        "cms-fm-3": [
+          "b1-q39"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Metronidazole",
+      "refs": {
+        "nbme3": [
+          "b1-q32"
+        ],
+        "nbme4": [
+          "b1-q32"
+        ],
+        "nbme12": [
+          "b6-q8"
+        ],
+        "nbme15": [
+          "b8-q13"
+        ],
+        "cms-obgyn-4": [
+          "b1-q23"
+        ],
+        "cms-obgyn-7": [
+          "b1-q8"
+        ],
+        "cms-fm-2": [
+          "b1-q29"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Achalasia",
+      "refs": {
+        "nbme3": [
+          "b1-q34"
+        ],
+        "nbme7": [
+          "b1-q17"
+        ],
+        "nbme8": [
+          "b6-q19"
+        ],
+        "nbme10": [
+          "b6-q16"
+        ],
+        "nbme11": [
+          "b8-q7"
+        ],
+        "nbme15": [
+          "b1-q13"
+        ],
+        "cms-surg-3": [
+          "b1-q49"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Colorectal cancer and polyposis",
+      "refs": {
+        "nbme3": [
+          "b1-q45",
+          "b4-q44"
+        ],
+        "nbme8": [
+          "b3-q3"
+        ],
+        "nbme9": [
+          "b6-q19"
+        ],
+        "nbme10": [
+          "b4-q11"
+        ],
+        "nbme11": [
+          "b6-q15",
+          "b9-q14"
+        ],
+        "nbme12": [
+          "b8-q18"
+        ],
+        "nbme13": [
+          "b2-q17"
+        ],
+        "nbme14": [
+          "b9-q20"
+        ],
+        "cms-obgyn-4": [
+          "b1-q34"
+        ],
+        "cms-surg-6": [
+          "b1-q29",
+          "b1-q32",
+          "b1-q37"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Dermatomyositis",
+      "refs": {
+        "nbme3": [
+          "b2-q13"
+        ],
+        "cms-neuro-7": [
+          "b1-q43"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Pheochromocytoma",
+      "refs": {
+        "nbme3": [
+          "b2-q17"
+        ],
+        "nbme6": [
+          "b8-q6"
+        ],
+        "nbme8": [
+          "b7-q5"
+        ],
+        "nbme10": [
+          "b2-q15"
+        ],
+        "cms-surg-5": [
+          "b1-q47"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Ectopic pregnancy",
+      "refs": {
+        "nbme3": [
+          "b2-q19"
+        ],
+        "nbme8": [
+          "b5-q14",
+          "b8-q4"
+        ],
+        "nbme9": [
+          "b5-q19",
+          "b10-q20"
+        ],
+        "nbme13": [
+          "b1-q3"
+        ],
+        "nbme14": [
+          "b1-q6"
+        ],
+        "nbme15": [
+          "b1-q9"
+        ],
+        "cms-obgyn-3": [
+          "b1-q29"
+        ],
+        "cms-obgyn-5": [
+          "b1-q3"
+        ],
+        "cms-obgyn-8": [
+          "b1-q6"
+        ],
+        "cms-fm-3": [
+          "b1-q17"
+        ],
+        "cms-fm-4": [
+          "b1-q35"
+        ],
+        "cms-surg-3": [
+          "b1-q21"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Ulnar nerve injury",
+      "refs": {
+        "nbme3": [
+          "b2-q21"
+        ],
+        "nbme6": [
+          "b6-q18"
+        ],
+        "nbme13": [
+          "b6-q15",
+          "b8-q15"
+        ],
+        "cms-neuro-3": [
+          "b1-q43"
+        ],
+        "cms-im-6": [
+          "b1-q12"
+        ],
+        "cms-fm-4": [
+          "b1-q1"
+        ],
+        "cms-surg-3": [
+          "b1-q22"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Type III hypersensitivity",
+      "refs": {
+        "nbme3": [
+          "b2-q33"
+        ],
+        "nbme11": [
+          "b2-q7"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Cardiac tamponade",
+      "refs": {
+        "nbme3": [
+          "b2-q44"
+        ],
+        "nbme4": [
+          "b4-q28"
+        ],
+        "nbme6": [
+          "b7-q9"
+        ],
+        "nbme8": [
+          "b2-q3"
+        ],
+        "nbme9": [
+          "b9-q4"
+        ],
+        "nbme14": [
+          "b5-q9"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Acid suppression",
+      "refs": {
+        "nbme3": [
+          "b2-q46"
+        ],
+        "nbme7": [
+          "b4-q11"
+        ],
+        "cms-surg-6": [
+          "b1-q34"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Mitral regurgitation and prolapse",
+      "refs": {
+        "nbme3": [
+          "b3-q6"
+        ],
+        "nbme7": [
+          "b9-q4"
+        ],
+        "nbme8": [
+          "b2-q14"
+        ],
+        "nbme9": [
+          "b6-q13"
+        ],
+        "nbme10": [
+          "b9-q4"
+        ],
+        "cms-im-6": [
+          "b1-q25"
+        ],
+        "cms-fm-4": [
+          "b1-q34",
+          "b1-q42"
+        ],
+        "cms-surg-5": [
+          "b1-q22"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Placental disorders",
+      "refs": {
+        "nbme3": [
+          "b3-q11"
+        ],
+        "nbme7": [
+          "b8-q2"
+        ],
+        "nbme8": [
+          "b5-q12",
+          "b8-q13",
+          "b9-q19"
+        ],
+        "nbme9": [
+          "b9-q16"
+        ],
+        "nbme10": [
+          "b8-q4"
+        ],
+        "nbme12": [
+          "b5-q12"
+        ],
+        "cms-obgyn-3": [
+          "b1-q21",
+          "b1-q48"
+        ],
+        "cms-obgyn-4": [
+          "b1-q28"
+        ],
+        "cms-obgyn-5": [
+          "b1-q48"
+        ],
+        "cms-obgyn-7": [
+          "b1-q9",
+          "b1-q38"
+        ],
+        "cms-obgyn-8": [
+          "b1-q34"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Pneumothorax",
+      "refs": {
+        "nbme3": [
+          "b3-q23"
+        ],
+        "nbme4": [
+          "b2-q3",
+          "b4-q27"
+        ],
+        "nbme6": [
+          "b2-q1"
+        ],
+        "nbme7": [
+          "b9-q14"
+        ],
+        "nbme8": [
+          "b2-q15"
+        ],
+        "nbme11": [
+          "b1-q7"
+        ],
+        "nbme12": [
+          "b1-q3"
+        ],
+        "nbme13": [
+          "b5-q20"
+        ],
+        "nbme14": [
+          "b5-q20"
+        ],
+        "cms-im-4": [
+          "b1-q13"
+        ],
+        "cms-surg-3": [
+          "b1-q3"
+        ],
+        "cms-surg-5": [
+          "b1-q27"
+        ],
+        "cms-surg-6": [
+          "b1-q48"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Preload and afterload",
+      "refs": {
+        "nbme3": [
+          "b3-q27"
+        ],
+        "nbme6": [
+          "b8-q18"
+        ],
+        "nbme7": [
+          "b4-q7"
+        ],
+        "nbme9": [
+          "b9-q2"
+        ],
+        "nbme13": [
+          "b9-q12"
+        ],
+        "cms-neuro-7": [
+          "b1-q21"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Basal cell carcinoma",
+      "refs": {
+        "nbme3": [
+          "b3-q37"
+        ],
+        "nbme8": [
+          "b6-q5"
+        ],
+        "nbme10": [
+          "b10-q18"
+        ],
+        "nbme12": [
+          "b2-q8"
+        ],
+        "nbme14": [
+          "b9-q11"
+        ],
+        "nbme15": [
+          "b9-q1"
+        ],
+        "cms-fm-3": [
+          "b1-q10"
+        ],
+        "cms-fm-4": [
+          "b1-q17"
+        ],
+        "cms-fm-5": [
+          "b1-q40"
+        ],
+        "cms-surg-5": [
+          "b1-q7"
+        ],
+        "cms-surg-6": [
+          "b1-q23"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Adrenal insufficiency",
+      "refs": {
+        "nbme3": [
+          "b4-q17"
+        ],
+        "nbme4": [
+          "b2-q27"
+        ],
+        "nbme8": [
+          "b2-q6"
+        ],
+        "nbme10": [
+          "b5-q4"
+        ],
+        "nbme13": [
+          "b6-q20"
+        ],
+        "nbme15": [
+          "b2-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q36"
+        ],
+        "cms-surg-3": [
+          "b1-q38"
+        ],
+        "cms-surg-6": [
+          "b1-q20"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Child maltreatment",
+      "refs": {
+        "nbme3": [
+          "b4-q19"
+        ],
+        "nbme7": [
+          "b1-q12"
+        ],
+        "nbme15": [
+          "b4-q9"
+        ],
+        "cms-neuro-5": [
+          "b1-q46"
+        ],
+        "cms-psych-3": [
+          "b1-q40"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Toxoplasmosis",
+      "refs": {
+        "nbme3": [
+          "b4-q24"
+        ],
+        "nbme14": [
+          "b8-q12"
+        ],
+        "cms-neuro-4": [
+          "b1-q42"
+        ],
+        "cms-neuro-5": [
+          "b1-q34"
+        ],
+        "cms-neuro-7": [
+          "b1-q49"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Huntington disease",
+      "refs": {
+        "nbme3": [
+          "b4-q26"
+        ],
+        "nbme6": [
+          "b1-q4"
+        ],
+        "nbme7": [
+          "b5-q13"
+        ],
+        "nbme8": [
+          "b7-q8"
+        ],
+        "nbme12": [
+          "b5-q13"
+        ],
+        "cms-neuro-4": [
+          "b1-q16"
+        ],
+        "cms-neuro-6": [
+          "b1-q11"
+        ],
+        "cms-neuro-7": [
+          "b1-q25"
+        ],
+        "cms-psych-3": [
+          "b1-q36"
+        ],
+        "cms-psych-6": [
+          "b1-q48"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Intracranial hemorrhage",
+      "refs": {
+        "nbme3": [
+          "b4-q27"
+        ],
+        "nbme7": [
+          "b1-q12",
+          "b5-q11"
+        ],
+        "nbme8": [
+          "b8-q6"
+        ],
+        "nbme12": [
+          "b1-q18"
+        ],
+        "nbme13": [
+          "b10-q15"
+        ],
+        "nbme14": [
+          "b2-q16"
+        ],
+        "cms-neuro-4": [
+          "b1-q28",
+          "b1-q43"
+        ],
+        "cms-neuro-5": [
+          "b1-q6",
+          "b1-q39"
+        ],
+        "cms-neuro-6": [
+          "b1-q18",
+          "b1-q34"
+        ],
+        "cms-neuro-8": [
+          "b1-q14",
+          "b1-q48"
+        ],
+        "cms-im-4": [
+          "b1-q46"
+        ],
+        "cms-im-5": [
+          "b1-q7"
+        ],
+        "cms-surg-3": [
+          "b1-q10"
+        ],
+        "cms-surg-5": [
+          "b1-q6",
+          "b1-q16"
+        ],
+        "cms-surg-6": [
+          "b1-q5"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Squamous cell carcinoma",
+      "refs": {
+        "nbme3": [
+          "b4-q31"
+        ],
+        "nbme4": [
+          "b1-q41",
+          "b2-q36"
+        ],
+        "nbme8": [
+          "b3-q16"
+        ],
+        "nbme9": [
+          "b10-q8",
+          "b10-q17"
+        ],
+        "nbme10": [
+          "b8-q9"
+        ],
+        "nbme11": [
+          "b3-q7",
+          "b9-q16"
+        ],
+        "nbme13": [
+          "b3-q16",
+          "b7-q19"
+        ],
+        "nbme14": [
+          "b9-q11"
+        ],
+        "nbme15": [
+          "b10-q14"
+        ],
+        "cms-obgyn-3": [
+          "b1-q49"
+        ],
+        "cms-obgyn-7": [
+          "b1-q36"
+        ],
+        "cms-fm-4": [
+          "b1-q17",
+          "b1-q47"
+        ]
+      },
+      "count": 17
+    },
+    {
+      "name": "Autism spectrum disorder",
+      "refs": {
+        "nbme3": [
+          "b4-q34"
+        ],
+        "nbme12": [
+          "b8-q14"
+        ],
+        "cms-fm-3": [
+          "b1-q43"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Hepatitis C",
+      "refs": {
+        "nbme3": [
+          "b4-q41"
+        ],
+        "nbme7": [
+          "b8-q18"
+        ],
+        "cms-im-3": [
+          "b1-q29"
+        ],
+        "cms-im-6": [
+          "b1-q49"
+        ],
+        "cms-fm-2": [
+          "b1-q37"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Odds ratios",
+      "refs": {
+        "nbme3": [
+          "b4-q44"
+        ],
+        "nbme10": [
+          "b7-q12"
+        ],
+        "nbme11": [
+          "b4-q1",
+          "b7-q10"
+        ],
+        "nbme12": [
+          "b6-q12"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Hydrocephalus",
+      "refs": {
+        "nbme4": [
+          "b1-q3"
+        ],
+        "nbme6": [
+          "b6-q5"
+        ],
+        "nbme15": [
+          "b5-q16"
+        ],
+        "cms-neuro-3": [
+          "b1-q17"
+        ],
+        "cms-neuro-6": [
+          "b1-q13"
+        ],
+        "cms-neuro-7": [
+          "b1-q10"
+        ],
+        "cms-psych-7": [
+          "b1-q49"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Nephritic syndrome",
+      "refs": {
+        "nbme4": [
+          "b1-q4",
+          "b4-q18"
+        ],
+        "nbme6": [
+          "b3-q2"
+        ],
+        "nbme7": [
+          "b6-q12"
+        ],
+        "nbme8": [
+          "b9-q11"
+        ],
+        "nbme13": [
+          "b7-q13"
+        ],
+        "nbme14": [
+          "b3-q17"
+        ],
+        "cms-im-5": [
+          "b1-q19"
+        ],
+        "cms-im-6": [
+          "b1-q49"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Candida infections",
+      "refs": {
+        "nbme4": [
+          "b1-q22"
+        ],
+        "nbme7": [
+          "b1-q14"
+        ],
+        "nbme8": [
+          "b2-q6"
+        ],
+        "nbme9": [
+          "b1-q14"
+        ],
+        "nbme10": [
+          "b7-q15"
+        ],
+        "nbme13": [
+          "b9-q2"
+        ],
+        "nbme15": [
+          "b4-q5",
+          "b5-q11"
+        ],
+        "cms-im-5": [
+          "b1-q35"
+        ],
+        "cms-obgyn-3": [
+          "b1-q12"
+        ],
+        "cms-obgyn-5": [
+          "b1-q20"
+        ],
+        "cms-obgyn-8": [
+          "b1-q1"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Diabetes mellitus",
+      "refs": {
+        "nbme4": [
+          "b1-q23"
+        ],
+        "nbme6": [
+          "b2-q8",
+          "b3-q10",
+          "b8-q20"
+        ],
+        "nbme7": [
+          "b2-q17",
+          "b8-q1"
+        ],
+        "nbme8": [
+          "b3-q18",
+          "b5-q1",
+          "b7-q14"
+        ],
+        "nbme9": [
+          "b2-q15"
+        ],
+        "nbme10": [
+          "b2-q2",
+          "b2-q14",
+          "b5-q2",
+          "b9-q15",
+          "b10-q2"
+        ],
+        "nbme11": [
+          "b7-q18",
+          "b10-q14"
+        ],
+        "nbme12": [
+          "b1-q13",
+          "b1-q19",
+          "b3-q15",
+          "b8-q4",
+          "b9-q13"
+        ],
+        "nbme13": [
+          "b1-q7",
+          "b1-q20",
+          "b6-q14",
+          "b9-q7",
+          "b10-q19"
+        ],
+        "nbme14": [
+          "b3-q1",
+          "b3-q16",
+          "b4-q2",
+          "b6-q4",
+          "b6-q8",
+          "b9-q14"
+        ],
+        "nbme15": [
+          "b1-q17",
+          "b5-q10",
+          "b7-q18",
+          "b9-q11"
+        ],
+        "cms-neuro-4": [
+          "b1-q11"
+        ],
+        "cms-im-3": [
+          "b1-q37"
+        ],
+        "cms-im-4": [
+          "b1-q15"
+        ],
+        "cms-im-6": [
+          "b1-q28",
+          "b1-q30"
+        ],
+        "cms-obgyn-5": [
+          "b1-q32"
+        ],
+        "cms-obgyn-6": [
+          "b1-q16"
+        ],
+        "cms-fm-2": [
+          "b1-q30"
+        ],
+        "cms-fm-3": [
+          "b1-q37"
+        ],
+        "cms-fm-4": [
+          "b1-q8",
+          "b1-q39"
+        ],
+        "cms-fm-5": [
+          "b1-q38"
+        ]
+      },
+      "count": 49
+    },
+    {
+      "name": "Aortic regurgitation",
+      "refs": {
+        "nbme4": [
+          "b1-q30"
+        ],
+        "nbme6": [
+          "b1-q10"
+        ],
+        "nbme7": [
+          "b7-q5"
+        ],
+        "nbme11": [
+          "b5-q7"
+        ],
+        "nbme13": [
+          "b5-q6"
+        ],
+        "nbme15": [
+          "b8-q17"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Aortic stenosis",
+      "refs": {
+        "nbme4": [
+          "b1-q31"
+        ],
+        "nbme9": [
+          "b2-q2"
+        ],
+        "nbme12": [
+          "b2-q12"
+        ],
+        "nbme14": [
+          "b5-q6"
+        ],
+        "nbme15": [
+          "b3-q8"
+        ],
+        "cms-im-3": [
+          "b1-q31"
+        ],
+        "cms-im-4": [
+          "b1-q31"
+        ],
+        "cms-surg-5": [
+          "b1-q36"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Clostridioides difficile",
+      "refs": {
+        "nbme4": [
+          "b1-q32"
+        ],
+        "nbme13": [
+          "b5-q3"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Von Willebrand disease",
+      "refs": {
+        "nbme4": [
+          "b1-q38"
+        ],
+        "nbme10": [
+          "b8-q7"
+        ],
+        "nbme11": [
+          "b9-q10"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Hemochromatosis",
+      "refs": {
+        "nbme4": [
+          "b1-q42"
+        ],
+        "nbme8": [
+          "b5-q15"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Cerebral artery territories",
+      "refs": {
+        "nbme4": [
+          "b1-q43"
+        ],
+        "cms-neuro-3": [
+          "b1-q48"
+        ],
+        "cms-neuro-5": [
+          "b1-q43"
+        ],
+        "cms-neuro-6": [
+          "b1-q38"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Dementia",
+      "refs": {
+        "nbme4": [
+          "b1-q44",
+          "b3-q38",
+          "b4-q1",
+          "b4-q21"
+        ],
+        "nbme6": [
+          "b1-q3",
+          "b1-q4"
+        ],
+        "nbme7": [
+          "b5-q13"
+        ],
+        "nbme8": [
+          "b1-q9",
+          "b2-q13",
+          "b4-q17",
+          "b7-q8"
+        ],
+        "nbme9": [
+          "b5-q8"
+        ],
+        "nbme11": [
+          "b1-q2"
+        ],
+        "nbme12": [
+          "b4-q15",
+          "b7-q15"
+        ],
+        "nbme13": [
+          "b7-q4",
+          "b9-q5"
+        ],
+        "cms-neuro-3": [
+          "b1-q24",
+          "b1-q35"
+        ],
+        "cms-neuro-4": [
+          "b1-q25"
+        ],
+        "cms-neuro-5": [
+          "b1-q4",
+          "b1-q38"
+        ],
+        "cms-neuro-8": [
+          "b1-q21",
+          "b1-q35",
+          "b1-q40"
+        ],
+        "cms-im-3": [
+          "b1-q34"
+        ],
+        "cms-psych-3": [
+          "b1-q30",
+          "b1-q31",
+          "b1-q35"
+        ],
+        "cms-psych-4": [
+          "b1-q36"
+        ],
+        "cms-psych-5": [
+          "b1-q2",
+          "b1-q20",
+          "b1-q48"
+        ],
+        "cms-psych-6": [
+          "b1-q7",
+          "b1-q16",
+          "b1-q20",
+          "b1-q36"
+        ],
+        "cms-fm-2": [
+          "b1-q7"
+        ],
+        "cms-fm-3": [
+          "b1-q15"
+        ],
+        "cms-fm-5": [
+          "b1-q43"
+        ]
+      },
+      "count": 40
+    },
+    {
+      "name": "Calcium channel blockers",
+      "refs": {
+        "nbme4": [
+          "b1-q46"
+        ],
+        "nbme11": [
+          "b10-q8"
+        ],
+        "nbme15": [
+          "b2-q10"
+        ],
+        "cms-im-6": [
+          "b1-q4"
+        ],
+        "cms-fm-2": [
+          "b1-q49"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Alcohol withdrawal",
+      "refs": {
+        "nbme4": [
+          "b2-q7"
+        ],
+        "nbme9": [
+          "b8-q17"
+        ],
+        "nbme10": [
+          "b8-q16"
+        ],
+        "nbme11": [
+          "b10-q13"
+        ],
+        "nbme14": [
+          "b2-q8",
+          "b10-q4"
+        ],
+        "cms-neuro-4": [
+          "b1-q20"
+        ],
+        "cms-neuro-5": [
+          "b1-q41"
+        ],
+        "cms-neuro-6": [
+          "b1-q42"
+        ],
+        "cms-neuro-7": [
+          "b1-q42"
+        ],
+        "cms-neuro-8": [
+          "b1-q34"
+        ],
+        "cms-psych-4": [
+          "b1-q19"
+        ],
+        "cms-psych-6": [
+          "b1-q23"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Potassium homeostasis",
+      "refs": {
+        "nbme4": [
+          "b2-q10",
+          "b3-q37"
+        ],
+        "nbme6": [
+          "b2-q10",
+          "b3-q20",
+          "b7-q7"
+        ],
+        "nbme7": [
+          "b5-q6"
+        ],
+        "nbme8": [
+          "b9-q6"
+        ],
+        "nbme10": [
+          "b1-q19"
+        ],
+        "nbme12": [
+          "b2-q9"
+        ],
+        "nbme13": [
+          "b3-q6",
+          "b8-q2"
+        ],
+        "nbme14": [
+          "b9-q10",
+          "b10-q13"
+        ],
+        "nbme15": [
+          "b5-q12"
+        ],
+        "cms-im-5": [
+          "b1-q17"
+        ],
+        "cms-psych-4": [
+          "b1-q27"
+        ],
+        "cms-psych-5": [
+          "b1-q21"
+        ],
+        "cms-fm-3": [
+          "b1-q4"
+        ],
+        "cms-surg-5": [
+          "b1-q48"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "COPD and emphysema",
+      "refs": {
+        "nbme4": [
+          "b2-q14"
+        ],
+        "nbme6": [
+          "b4-q19",
+          "b8-q9"
+        ],
+        "nbme8": [
+          "b2-q4",
+          "b4-q3",
+          "b6-q2"
+        ],
+        "nbme9": [
+          "b4-q8"
+        ],
+        "nbme11": [
+          "b10-q11"
+        ],
+        "nbme12": [
+          "b1-q15"
+        ],
+        "nbme13": [
+          "b4-q9",
+          "b9-q9"
+        ],
+        "nbme14": [
+          "b4-q5",
+          "b5-q12",
+          "b9-q12"
+        ],
+        "nbme15": [
+          "b4-q18"
+        ],
+        "cms-im-4": [
+          "b1-q14",
+          "b1-q32"
+        ],
+        "cms-im-6": [
+          "b1-q6",
+          "b1-q17",
+          "b1-q34"
+        ],
+        "cms-fm-3": [
+          "b1-q50"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Hyponatremia",
+      "refs": {
+        "nbme4": [
+          "b2-q19"
+        ],
+        "nbme6": [
+          "b4-q5",
+          "b5-q13",
+          "b7-q7"
+        ],
+        "nbme7": [
+          "b6-q2"
+        ],
+        "nbme8": [
+          "b3-q2",
+          "b5-q9"
+        ],
+        "nbme11": [
+          "b7-q3"
+        ],
+        "nbme12": [
+          "b7-q9",
+          "b9-q16"
+        ],
+        "nbme13": [
+          "b3-q7"
+        ],
+        "nbme14": [
+          "b9-q10"
+        ],
+        "nbme15": [
+          "b6-q15"
+        ],
+        "cms-neuro-4": [
+          "b1-q45"
+        ],
+        "cms-psych-5": [
+          "b1-q5"
+        ],
+        "cms-obgyn-8": [
+          "b1-q31"
+        ],
+        "cms-fm-4": [
+          "b1-q36"
+        ]
+      },
+      "count": 17
+    },
+    {
+      "name": "Endometriosis",
+      "refs": {
+        "nbme4": [
+          "b2-q25"
+        ],
+        "nbme8": [
+          "b5-q11"
+        ],
+        "nbme9": [
+          "b2-q14"
+        ],
+        "cms-obgyn-4": [
+          "b1-q39",
+          "b1-q45"
+        ],
+        "cms-obgyn-5": [
+          "b1-q49"
+        ],
+        "cms-obgyn-6": [
+          "b1-q47"
+        ],
+        "cms-obgyn-7": [
+          "b1-q6"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Peripheral arterial disease",
+      "refs": {
+        "nbme4": [
+          "b2-q31"
+        ],
+        "nbme6": [
+          "b1-q13",
+          "b7-q10"
+        ],
+        "nbme7": [
+          "b5-q18"
+        ],
+        "nbme8": [
+          "b6-q13",
+          "b9-q12"
+        ],
+        "nbme11": [
+          "b3-q11"
+        ],
+        "nbme12": [
+          "b1-q1",
+          "b3-q16"
+        ],
+        "nbme13": [
+          "b3-q18",
+          "b4-q5",
+          "b10-q17",
+          "b10-q19"
+        ],
+        "nbme15": [
+          "b6-q8"
+        ],
+        "cms-neuro-3": [
+          "b1-q19"
+        ],
+        "cms-neuro-5": [
+          "b1-q47"
+        ],
+        "cms-neuro-6": [
+          "b1-q2",
+          "b1-q5"
+        ],
+        "cms-neuro-8": [
+          "b1-q15",
+          "b1-q45"
+        ],
+        "cms-fm-3": [
+          "b1-q28"
+        ],
+        "cms-surg-3": [
+          "b1-q9"
+        ],
+        "cms-surg-5": [
+          "b1-q38"
+        ],
+        "cms-surg-6": [
+          "b1-q46",
+          "b1-q49"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Septic arthritis",
+      "refs": {
+        "nbme4": [
+          "b2-q35"
+        ],
+        "nbme6": [
+          "b4-q12"
+        ],
+        "nbme8": [
+          "b8-q9"
+        ],
+        "nbme9": [
+          "b1-q16"
+        ],
+        "nbme10": [
+          "b3-q20",
+          "b6-q5"
+        ],
+        "nbme11": [
+          "b3-q8"
+        ],
+        "cms-im-3": [
+          "b1-q27"
+        ],
+        "cms-obgyn-4": [
+          "b1-q9"
+        ],
+        "cms-fm-2": [
+          "b1-q3"
+        ],
+        "cms-fm-3": [
+          "b1-q45"
+        ],
+        "cms-fm-5": [
+          "b1-q23"
+        ],
+        "cms-surg-5": [
+          "b1-q13"
+        ]
+      },
+      "count": 13
+    },
+    {
+      "name": "Malaria",
+      "refs": {
+        "nbme4": [
+          "b2-q41",
+          "b2-q42"
+        ],
+        "nbme11": [
+          "b2-q10"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Amebiasis",
+      "refs": {
+        "nbme4": [
+          "b2-q41"
+        ],
+        "nbme12": [
+          "b6-q8"
+        ],
+        "nbme13": [
+          "b2-q6"
+        ],
+        "nbme15": [
+          "b1-q8",
+          "b8-q13"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Uterine leiomyoma",
+      "refs": {
+        "nbme4": [
+          "b2-q44"
+        ],
+        "nbme10": [
+          "b7-q5"
+        ],
+        "cms-obgyn-4": [
+          "b1-q26"
+        ],
+        "cms-obgyn-5": [
+          "b1-q6",
+          "b1-q30"
+        ],
+        "cms-obgyn-6": [
+          "b1-q42"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Pneumocystis pneumonia",
+      "refs": {
+        "nbme4": [
+          "b2-q45",
+          "b4-q5"
+        ],
+        "nbme6": [
+          "b5-q17"
+        ],
+        "nbme8": [
+          "b2-q6"
+        ],
+        "nbme11": [
+          "b5-q13",
+          "b7-q8"
+        ],
+        "nbme13": [
+          "b3-q1"
+        ],
+        "nbme14": [
+          "b3-q2",
+          "b10-q7"
+        ],
+        "cms-im-6": [
+          "b1-q32"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Pneumonia",
+      "refs": {
+        "nbme4": [
+          "b2-q45"
+        ],
+        "nbme6": [
+          "b5-q5",
+          "b9-q13"
+        ],
+        "nbme7": [
+          "b2-q17",
+          "b4-q4",
+          "b6-q1",
+          "b7-q12",
+          "b7-q14"
+        ],
+        "nbme8": [
+          "b2-q6",
+          "b3-q10",
+          "b6-q18"
+        ],
+        "nbme9": [
+          "b4-q7"
+        ],
+        "nbme10": [
+          "b1-q20",
+          "b5-q19",
+          "b6-q12",
+          "b6-q14"
+        ],
+        "nbme11": [
+          "b4-q16",
+          "b7-q8"
+        ],
+        "nbme13": [
+          "b2-q19",
+          "b3-q1",
+          "b5-q1",
+          "b8-q3",
+          "b8-q19"
+        ],
+        "nbme14": [
+          "b3-q2"
+        ],
+        "nbme15": [
+          "b1-q2"
+        ],
+        "cms-neuro-4": [
+          "b1-q26"
+        ],
+        "cms-im-3": [
+          "b1-q12",
+          "b1-q32"
+        ],
+        "cms-im-4": [
+          "b1-q36",
+          "b1-q37"
+        ],
+        "cms-im-6": [
+          "b1-q39",
+          "b1-q40",
+          "b1-q47"
+        ],
+        "cms-fm-2": [
+          "b1-q32"
+        ],
+        "cms-fm-5": [
+          "b1-q33"
+        ],
+        "cms-surg-5": [
+          "b1-q50"
+        ]
+      },
+      "count": 36
+    },
+    {
+      "name": "Antipsychotic adverse effects",
+      "refs": {
+        "nbme4": [
+          "b3-q2"
+        ],
+        "nbme8": [
+          "b2-q8"
+        ],
+        "nbme10": [
+          "b5-q13"
+        ],
+        "nbme15": [
+          "b5-q6"
+        ],
+        "cms-neuro-3": [
+          "b1-q4",
+          "b1-q38"
+        ],
+        "cms-neuro-4": [
+          "b1-q18"
+        ],
+        "cms-psych-3": [
+          "b1-q10"
+        ],
+        "cms-psych-4": [
+          "b1-q2",
+          "b1-q39",
+          "b1-q46"
+        ],
+        "cms-psych-5": [
+          "b1-q28",
+          "b1-q44"
+        ],
+        "cms-psych-7": [
+          "b1-q3"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Cardiac output and stroke volume",
+      "refs": {
+        "nbme4": [
+          "b3-q7"
+        ],
+        "nbme7": [
+          "b1-q20"
+        ],
+        "nbme8": [
+          "b6-q15",
+          "b9-q4"
+        ],
+        "nbme10": [
+          "b1-q20"
+        ],
+        "nbme11": [
+          "b4-q4",
+          "b6-q9"
+        ],
+        "nbme12": [
+          "b4-q1"
+        ],
+        "nbme13": [
+          "b2-q2"
+        ],
+        "nbme15": [
+          "b10-q10"
+        ],
+        "cms-im-3": [
+          "b1-q6"
+        ],
+        "cms-im-6": [
+          "b1-q31"
+        ],
+        "cms-fm-2": [
+          "b1-q41"
+        ],
+        "cms-fm-4": [
+          "b1-q27"
+        ],
+        "cms-fm-5": [
+          "b1-q11"
+        ],
+        "cms-surg-5": [
+          "b1-q12"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "Type I hypersensitivity",
+      "refs": {
+        "nbme4": [
+          "b3-q7"
+        ],
+        "nbme6": [
+          "b3-q11"
+        ],
+        "nbme7": [
+          "b4-q13"
+        ],
+        "nbme8": [
+          "b1-q4"
+        ],
+        "nbme9": [
+          "b3-q14",
+          "b4-q6"
+        ],
+        "nbme10": [
+          "b3-q11"
+        ],
+        "nbme11": [
+          "b5-q15"
+        ],
+        "nbme13": [
+          "b8-q1",
+          "b10-q10"
+        ],
+        "nbme14": [
+          "b1-q10",
+          "b10-q18"
+        ],
+        "nbme15": [
+          "b6-q3"
+        ],
+        "cms-im-3": [
+          "b1-q4",
+          "b1-q13"
+        ],
+        "cms-im-6": [
+          "b1-q16"
+        ],
+        "cms-fm-3": [
+          "b1-q26"
+        ],
+        "cms-surg-3": [
+          "b1-q36"
+        ],
+        "cms-surg-5": [
+          "b1-q1"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "Anaphylaxis",
+      "refs": {
+        "nbme4": [
+          "b3-q7"
+        ],
+        "nbme6": [
+          "b3-q11"
+        ],
+        "nbme7": [
+          "b4-q13"
+        ],
+        "nbme8": [
+          "b1-q4"
+        ],
+        "nbme9": [
+          "b3-q14"
+        ],
+        "nbme10": [
+          "b3-q11"
+        ],
+        "nbme11": [
+          "b5-q15",
+          "b10-q15"
+        ],
+        "nbme12": [
+          "b2-q19",
+          "b6-q9"
+        ],
+        "nbme13": [
+          "b8-q1"
+        ],
+        "nbme14": [
+          "b1-q10",
+          "b10-q18"
+        ],
+        "nbme15": [
+          "b6-q3"
+        ],
+        "cms-im-3": [
+          "b1-q13"
+        ],
+        "cms-surg-3": [
+          "b1-q36"
+        ],
+        "cms-surg-5": [
+          "b1-q1"
+        ]
+      },
+      "count": 17
+    },
+    {
+      "name": "Immune thrombocytopenia",
+      "refs": {
+        "nbme4": [
+          "b3-q14"
+        ],
+        "nbme8": [
+          "b10-q1"
+        ],
+        "nbme10": [
+          "b8-q12"
+        ],
+        "nbme12": [
+          "b1-q4"
+        ],
+        "nbme14": [
+          "b7-q18"
+        ],
+        "cms-im-6": [
+          "b1-q46"
+        ],
+        "cms-obgyn-6": [
+          "b1-q49"
+        ],
+        "cms-surg-3": [
+          "b1-q31"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Giardiasis",
+      "refs": {
+        "nbme4": [
+          "b3-q19"
+        ],
+        "nbme6": [
+          "b3-q11"
+        ],
+        "nbme9": [
+          "b3-q3"
+        ],
+        "nbme14": [
+          "b3-q7"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Thalassemia",
+      "refs": {
+        "nbme4": [
+          "b3-q21"
+        ],
+        "nbme11": [
+          "b4-q15"
+        ],
+        "nbme13": [
+          "b9-q13"
+        ],
+        "cms-im-5": [
+          "b1-q15"
+        ],
+        "cms-obgyn-4": [
+          "b1-q27"
+        ],
+        "cms-fm-4": [
+          "b1-q19"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Chronic myeloid leukemia",
+      "refs": {
+        "nbme4": [
+          "b3-q22"
+        ],
+        "nbme8": [
+          "b1-q8"
+        ],
+        "nbme12": [
+          "b5-q17"
+        ],
+        "nbme13": [
+          "b4-q11"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Polycythemia vera",
+      "refs": {
+        "nbme4": [
+          "b3-q22",
+          "b4-q7"
+        ],
+        "nbme13": [
+          "b3-q11"
+        ],
+        "cms-im-3": [
+          "b1-q43"
+        ],
+        "cms-im-5": [
+          "b1-q43"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Syphilis",
+      "refs": {
+        "nbme4": [
+          "b3-q23"
+        ],
+        "nbme8": [
+          "b2-q2",
+          "b5-q3"
+        ],
+        "nbme10": [
+          "b3-q8",
+          "b10-q10"
+        ],
+        "nbme13": [
+          "b4-q20"
+        ],
+        "cms-im-5": [
+          "b1-q39"
+        ],
+        "cms-im-6": [
+          "b1-q2"
+        ],
+        "cms-obgyn-5": [
+          "b1-q31"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Sepsis",
+      "refs": {
+        "nbme4": [
+          "b3-q28"
+        ],
+        "nbme6": [
+          "b7-q12"
+        ],
+        "nbme8": [
+          "b5-q8",
+          "b5-q18",
+          "b9-q4"
+        ],
+        "nbme9": [
+          "b6-q10"
+        ],
+        "nbme10": [
+          "b3-q6"
+        ],
+        "nbme13": [
+          "b6-q1",
+          "b6-q20",
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b8-q2"
+        ],
+        "nbme15": [
+          "b2-q3",
+          "b4-q18"
+        ],
+        "cms-neuro-7": [
+          "b1-q7"
+        ],
+        "cms-obgyn-4": [
+          "b1-q19"
+        ],
+        "cms-obgyn-6": [
+          "b1-q21"
+        ],
+        "cms-fm-3": [
+          "b1-q6"
+        ],
+        "cms-fm-4": [
+          "b1-q10"
+        ],
+        "cms-surg-3": [
+          "b1-q1"
+        ]
+      },
+      "count": 19
+    },
+    {
+      "name": "Hirschsprung disease",
+      "refs": {
+        "nbme4": [
+          "b3-q32"
+        ],
+        "nbme11": [
+          "b5-q16"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Potassium-sparing diuretics",
+      "refs": {
+        "nbme4": [
+          "b3-q36"
+        ],
+        "nbme9": [
+          "b3-q7"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Collagen synthesis",
+      "refs": {
+        "nbme4": [
+          "b3-q42"
+        ],
+        "nbme6": [
+          "b9-q10"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Collagen structure and synthesis",
+      "refs": {
+        "nbme4": [
+          "b3-q42"
+        ],
+        "nbme6": [
+          "b9-q10"
+        ],
+        "nbme13": [
+          "b1-q11"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Coronary artery disease",
+      "refs": {
+        "nbme4": [
+          "b3-q44",
+          "b4-q14"
+        ],
+        "nbme6": [
+          "b6-q4"
+        ],
+        "nbme7": [
+          "b1-q1"
+        ],
+        "nbme8": [
+          "b2-q9"
+        ],
+        "nbme9": [
+          "b2-q1",
+          "b6-q12",
+          "b9-q1"
+        ],
+        "nbme11": [
+          "b8-q17"
+        ],
+        "nbme12": [
+          "b1-q13",
+          "b6-q20",
+          "b8-q4",
+          "b9-q1"
+        ],
+        "nbme13": [
+          "b4-q12"
+        ],
+        "nbme14": [
+          "b4-q2",
+          "b4-q9",
+          "b6-q8"
+        ],
+        "nbme15": [
+          "b3-q17",
+          "b9-q20"
+        ],
+        "cms-im-3": [
+          "b1-q35"
+        ],
+        "cms-im-6": [
+          "b1-q45"
+        ],
+        "cms-fm-2": [
+          "b1-q44",
+          "b1-q45"
+        ],
+        "cms-fm-3": [
+          "b1-q1",
+          "b1-q2"
+        ],
+        "cms-fm-4": [
+          "b1-q6",
+          "b1-q13"
+        ]
+      },
+      "count": 27
+    },
+    {
+      "name": "Stroke and TIA",
+      "refs": {
+        "nbme4": [
+          "b4-q1"
+        ],
+        "nbme6": [
+          "b5-q7"
+        ],
+        "nbme7": [
+          "b3-q11",
+          "b3-q13",
+          "b5-q8",
+          "b8-q6"
+        ],
+        "nbme8": [
+          "b1-q18",
+          "b6-q18",
+          "b7-q12",
+          "b9-q17"
+        ],
+        "nbme9": [
+          "b1-q12",
+          "b5-q7"
+        ],
+        "nbme11": [
+          "b1-q1",
+          "b4-q4",
+          "b10-q9"
+        ],
+        "nbme13": [
+          "b1-q15",
+          "b7-q7",
+          "b10-q13"
+        ],
+        "cms-neuro-3": [
+          "b1-q48"
+        ],
+        "cms-neuro-5": [
+          "b1-q9"
+        ],
+        "cms-neuro-6": [
+          "b1-q12",
+          "b1-q38"
+        ],
+        "cms-neuro-7": [
+          "b1-q5",
+          "b1-q20"
+        ],
+        "cms-neuro-8": [
+          "b1-q24",
+          "b1-q38",
+          "b1-q49"
+        ],
+        "cms-im-4": [
+          "b1-q46"
+        ],
+        "cms-im-5": [
+          "b1-q5",
+          "b1-q40"
+        ],
+        "cms-obgyn-6": [
+          "b1-q24"
+        ],
+        "cms-fm-2": [
+          "b1-q16"
+        ],
+        "cms-surg-3": [
+          "b1-q46"
+        ]
+      },
+      "count": 33
+    },
+    {
+      "name": "T-cell immunity",
+      "refs": {
+        "nbme4": [
+          "b4-q5"
+        ],
+        "nbme7": [
+          "b3-q3"
+        ],
+        "nbme8": [
+          "b3-q6"
+        ],
+        "nbme9": [
+          "b6-q2"
+        ],
+        "nbme10": [
+          "b1-q3",
+          "b8-q11"
+        ],
+        "nbme11": [
+          "b2-q18",
+          "b5-q13"
+        ],
+        "nbme12": [
+          "b1-q9"
+        ],
+        "nbme13": [
+          "b3-q1",
+          "b6-q11"
+        ],
+        "cms-neuro-4": [
+          "b1-q42"
+        ],
+        "cms-neuro-7": [
+          "b1-q49"
+        ],
+        "cms-im-4": [
+          "b1-q50"
+        ],
+        "cms-im-6": [
+          "b1-q29",
+          "b1-q32"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "Atherosclerosis",
+      "refs": {
+        "nbme4": [
+          "b4-q14"
+        ],
+        "nbme6": [
+          "b1-q7"
+        ],
+        "nbme8": [
+          "b8-q5"
+        ],
+        "nbme11": [
+          "b8-q17"
+        ],
+        "nbme13": [
+          "b3-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q45"
+        ],
+        "cms-surg-3": [
+          "b1-q20"
+        ],
+        "cms-surg-6": [
+          "b1-q6"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Complement pathway",
+      "refs": {
+        "nbme4": [
+          "b4-q19"
+        ],
+        "nbme7": [
+          "b5-q15"
+        ],
+        "nbme11": [
+          "b10-q5"
+        ],
+        "nbme13": [
+          "b9-q1"
+        ],
+        "nbme14": [
+          "b5-q4"
+        ],
+        "nbme15": [
+          "b7-q2"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Delirium",
+      "refs": {
+        "nbme4": [
+          "b4-q22"
+        ],
+        "nbme9": [
+          "b8-q17"
+        ],
+        "nbme10": [
+          "b5-q13"
+        ],
+        "nbme13": [
+          "b7-q4"
+        ],
+        "nbme14": [
+          "b10-q4"
+        ],
+        "nbme15": [
+          "b7-q14"
+        ],
+        "cms-neuro-4": [
+          "b1-q2",
+          "b1-q20"
+        ],
+        "cms-neuro-6": [
+          "b1-q42"
+        ],
+        "cms-neuro-7": [
+          "b1-q42",
+          "b1-q48"
+        ],
+        "cms-neuro-8": [
+          "b1-q34"
+        ],
+        "cms-psych-3": [
+          "b1-q31",
+          "b1-q45"
+        ],
+        "cms-psych-4": [
+          "b1-q19",
+          "b1-q24"
+        ],
+        "cms-psych-5": [
+          "b1-q46"
+        ],
+        "cms-psych-6": [
+          "b1-q11",
+          "b1-q23",
+          "b1-q42"
+        ],
+        "cms-psych-7": [
+          "b1-q11",
+          "b1-q37"
+        ]
+      },
+      "count": 22
+    },
+    {
+      "name": "Heart failure",
+      "refs": {
+        "nbme4": [
+          "b4-q23"
+        ],
+        "nbme6": [
+          "b1-q16",
+          "b5-q6"
+        ],
+        "nbme7": [
+          "b5-q2",
+          "b6-q11"
+        ],
+        "nbme8": [
+          "b2-q4",
+          "b6-q15"
+        ],
+        "nbme9": [
+          "b8-q10"
+        ],
+        "nbme10": [
+          "b1-q20",
+          "b4-q4",
+          "b8-q2"
+        ],
+        "nbme11": [
+          "b4-q4",
+          "b6-q9",
+          "b10-q17"
+        ],
+        "nbme12": [
+          "b1-q6",
+          "b2-q12"
+        ],
+        "nbme13": [
+          "b2-q2",
+          "b6-q7",
+          "b8-q18"
+        ],
+        "nbme14": [
+          "b1-q8",
+          "b1-q20",
+          "b9-q2"
+        ],
+        "nbme15": [
+          "b6-q10",
+          "b7-q20"
+        ],
+        "cms-im-3": [
+          "b1-q6"
+        ],
+        "cms-im-5": [
+          "b1-q22",
+          "b1-q48",
+          "b1-q50"
+        ],
+        "cms-im-6": [
+          "b1-q31"
+        ],
+        "cms-fm-2": [
+          "b1-q41"
+        ],
+        "cms-fm-3": [
+          "b1-q1",
+          "b1-q8",
+          "b1-q11"
+        ],
+        "cms-fm-4": [
+          "b1-q14",
+          "b1-q27",
+          "b1-q36"
+        ],
+        "cms-fm-5": [
+          "b1-q10",
+          "b1-q11"
+        ]
+      },
+      "count": 38
+    },
+    {
+      "name": "Pelvic inflammatory disease",
+      "refs": {
+        "nbme4": [
+          "b4-q35"
+        ],
+        "nbme7": [
+          "b8-q17"
+        ],
+        "nbme9": [
+          "b10-q20"
+        ],
+        "nbme10": [
+          "b6-q5"
+        ],
+        "nbme13": [
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b10-q9"
+        ],
+        "nbme15": [
+          "b1-q9",
+          "b2-q15"
+        ],
+        "cms-im-4": [
+          "b1-q38"
+        ],
+        "cms-obgyn-4": [
+          "b1-q9",
+          "b1-q20"
+        ],
+        "cms-obgyn-5": [
+          "b1-q33"
+        ],
+        "cms-obgyn-7": [
+          "b1-q17",
+          "b1-q23"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Myasthenia gravis",
+      "refs": {
+        "nbme4": [
+          "b4-q38"
+        ],
+        "nbme6": [
+          "b5-q18"
+        ],
+        "nbme7": [
+          "b1-q13",
+          "b1-q18"
+        ],
+        "nbme8": [
+          "b9-q7"
+        ],
+        "nbme9": [
+          "b10-q19"
+        ],
+        "nbme11": [
+          "b8-q4"
+        ],
+        "nbme12": [
+          "b3-q3"
+        ],
+        "nbme15": [
+          "b7-q16"
+        ],
+        "cms-neuro-3": [
+          "b1-q32"
+        ],
+        "cms-neuro-7": [
+          "b1-q46"
+        ],
+        "cms-neuro-8": [
+          "b1-q2"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Obstructive sleep apnea",
+      "refs": {
+        "nbme4": [
+          "b4-q39"
+        ],
+        "nbme8": [
+          "b9-q14"
+        ],
+        "nbme10": [
+          "b2-q7"
+        ],
+        "nbme13": [
+          "b8-q10",
+          "b9-q9"
+        ],
+        "nbme14": [
+          "b9-q12"
+        ],
+        "cms-psych-3": [
+          "b1-q5"
+        ],
+        "cms-psych-4": [
+          "b1-q16"
+        ],
+        "cms-psych-7": [
+          "b1-q17"
+        ],
+        "cms-fm-5": [
+          "b1-q24"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Vasculitis",
+      "refs": {
+        "nbme6": [
+          "b1-q7"
+        ],
+        "nbme8": [
+          "b7-q16"
+        ],
+        "nbme10": [
+          "b8-q5"
+        ],
+        "nbme11": [
+          "b4-q5"
+        ],
+        "nbme13": [
+          "b10-q17"
+        ],
+        "nbme14": [
+          "b5-q17"
+        ],
+        "nbme15": [
+          "b4-q16"
+        ],
+        "cms-neuro-3": [
+          "b1-q49"
+        ],
+        "cms-neuro-4": [
+          "b1-q9"
+        ],
+        "cms-neuro-8": [
+          "b1-q45"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Fibromuscular dysplasia",
+      "refs": {
+        "nbme6": [
+          "b1-q7",
+          "b5-q8",
+          "b9-q1"
+        ],
+        "nbme14": [
+          "b3-q10"
+        ],
+        "cms-fm-4": [
+          "b1-q48"
+        ],
+        "cms-surg-6": [
+          "b1-q26"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Polycystic ovary syndrome",
+      "refs": {
+        "nbme6": [
+          "b1-q9",
+          "b4-q3"
+        ],
+        "nbme7": [
+          "b3-q13",
+          "b5-q4"
+        ],
+        "nbme8": [
+          "b3-q3",
+          "b7-q14",
+          "b9-q2"
+        ],
+        "nbme9": [
+          "b7-q7"
+        ],
+        "nbme11": [
+          "b4-q14"
+        ],
+        "nbme12": [
+          "b6-q17"
+        ],
+        "nbme14": [
+          "b2-q3"
+        ],
+        "nbme15": [
+          "b10-q1"
+        ],
+        "cms-im-4": [
+          "b1-q47"
+        ],
+        "cms-obgyn-4": [
+          "b1-q18"
+        ],
+        "cms-obgyn-6": [
+          "b1-q8",
+          "b1-q29"
+        ],
+        "cms-obgyn-7": [
+          "b1-q39"
+        ]
+      },
+      "count": 17
+    },
+    {
+      "name": "Type IV hypersensitivity",
+      "refs": {
+        "nbme6": [
+          "b1-q14",
+          "b3-q6"
+        ],
+        "nbme7": [
+          "b3-q3"
+        ],
+        "nbme15": [
+          "b6-q2"
+        ],
+        "cms-im-5": [
+          "b1-q45"
+        ],
+        "cms-im-6": [
+          "b1-q29"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Gene mutations",
+      "refs": {
+        "nbme6": [
+          "b2-q4"
+        ],
+        "nbme13": [
+          "b3-q5"
+        ],
+        "nbme14": [
+          "b5-q5"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Autosomal dominant inheritance",
+      "refs": {
+        "nbme6": [
+          "b2-q4"
+        ],
+        "nbme8": [
+          "b7-q8"
+        ],
+        "nbme11": [
+          "b9-q18",
+          "b10-q1"
+        ],
+        "nbme12": [
+          "b2-q2"
+        ],
+        "nbme13": [
+          "b3-q12",
+          "b6-q17",
+          "b9-q1"
+        ],
+        "nbme14": [
+          "b6-q15",
+          "b7-q10"
+        ],
+        "cms-neuro-5": [
+          "b1-q14"
+        ],
+        "cms-neuro-7": [
+          "b1-q25"
+        ],
+        "cms-obgyn-4": [
+          "b1-q24"
+        ],
+        "cms-obgyn-5": [
+          "b1-q4"
+        ],
+        "cms-obgyn-8": [
+          "b1-q47"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Bowel obstruction",
+      "refs": {
+        "nbme6": [
+          "b2-q6"
+        ],
+        "nbme7": [
+          "b1-q6"
+        ],
+        "nbme8": [
+          "b3-q8"
+        ],
+        "nbme9": [
+          "b9-q11"
+        ],
+        "nbme10": [
+          "b4-q13"
+        ],
+        "nbme11": [
+          "b1-q20",
+          "b5-q2",
+          "b6-q4"
+        ],
+        "nbme12": [
+          "b3-q20"
+        ],
+        "nbme13": [
+          "b8-q12"
+        ],
+        "nbme14": [
+          "b1-q5"
+        ],
+        "cms-im-4": [
+          "b1-q30"
+        ],
+        "cms-obgyn-8": [
+          "b1-q40"
+        ],
+        "cms-surg-5": [
+          "b1-q29"
+        ],
+        "cms-surg-6": [
+          "b1-q45"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Chronic granulomatous disease",
+      "refs": {
+        "nbme6": [
+          "b2-q9"
+        ],
+        "nbme7": [
+          "b4-q2"
+        ],
+        "nbme14": [
+          "b2-q14"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Acid–base disorders",
+      "refs": {
+        "nbme6": [
+          "b2-q10",
+          "b3-q10",
+          "b3-q20",
+          "b7-q7"
+        ],
+        "nbme7": [
+          "b6-q15"
+        ],
+        "nbme8": [
+          "b4-q12",
+          "b4-q13",
+          "b5-q1",
+          "b9-q6",
+          "b9-q7"
+        ],
+        "nbme9": [
+          "b10-q15",
+          "b10-q19"
+        ],
+        "nbme10": [
+          "b5-q2"
+        ],
+        "nbme12": [
+          "b9-q11"
+        ],
+        "nbme13": [
+          "b1-q7",
+          "b8-q2"
+        ],
+        "nbme14": [
+          "b9-q10",
+          "b10-q1"
+        ],
+        "nbme15": [
+          "b4-q18",
+          "b5-q12"
+        ],
+        "cms-neuro-3": [
+          "b1-q11"
+        ],
+        "cms-im-3": [
+          "b1-q8",
+          "b1-q22"
+        ],
+        "cms-im-5": [
+          "b1-q34"
+        ],
+        "cms-im-6": [
+          "b1-q26"
+        ],
+        "cms-psych-4": [
+          "b1-q27"
+        ],
+        "cms-psych-6": [
+          "b1-q17"
+        ],
+        "cms-obgyn-7": [
+          "b1-q43"
+        ],
+        "cms-fm-3": [
+          "b1-q4"
+        ],
+        "cms-surg-3": [
+          "b1-q12"
+        ],
+        "cms-surg-6": [
+          "b1-q44"
+        ]
+      },
+      "count": 31
+    },
+    {
+      "name": "Aspergillus infections",
+      "refs": {
+        "nbme6": [
+          "b2-q16"
+        ],
+        "nbme7": [
+          "b6-q17"
+        ],
+        "nbme12": [
+          "b5-q2",
+          "b8-q16"
+        ],
+        "nbme15": [
+          "b7-q6"
+        ],
+        "cms-im-6": [
+          "b1-q16"
+        ],
+        "cms-surg-6": [
+          "b1-q11"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Sjögren syndrome",
+      "refs": {
+        "nbme6": [
+          "b2-q17"
+        ],
+        "nbme8": [
+          "b4-q11",
+          "b5-q20"
+        ],
+        "nbme11": [
+          "b9-q13"
+        ],
+        "nbme14": [
+          "b5-q13"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Borderline personality disorder",
+      "refs": {
+        "nbme6": [
+          "b2-q20"
+        ],
+        "cms-psych-3": [
+          "b1-q17"
+        ],
+        "cms-psych-6": [
+          "b1-q49"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Asthma",
+      "refs": {
+        "nbme6": [
+          "b3-q1",
+          "b5-q1"
+        ],
+        "nbme7": [
+          "b6-q17"
+        ],
+        "nbme8": [
+          "b1-q1",
+          "b5-q6",
+          "b6-q7"
+        ],
+        "nbme9": [
+          "b6-q15"
+        ],
+        "nbme10": [
+          "b2-q6",
+          "b4-q8"
+        ],
+        "nbme11": [
+          "b7-q5"
+        ],
+        "nbme12": [
+          "b7-q12",
+          "b8-q16"
+        ],
+        "nbme14": [
+          "b9-q9",
+          "b10-q1"
+        ],
+        "nbme15": [
+          "b6-q12",
+          "b7-q6",
+          "b8-q2"
+        ],
+        "cms-im-3": [
+          "b1-q4"
+        ],
+        "cms-im-5": [
+          "b1-q26"
+        ],
+        "cms-im-6": [
+          "b1-q16"
+        ],
+        "cms-psych-4": [
+          "b1-q49"
+        ],
+        "cms-fm-2": [
+          "b1-q6"
+        ],
+        "cms-fm-3": [
+          "b1-q49"
+        ],
+        "cms-fm-4": [
+          "b1-q50"
+        ],
+        "cms-fm-5": [
+          "b1-q46"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Gastroesophageal reflux and Barrett esophagus",
+      "refs": {
+        "nbme6": [
+          "b3-q1"
+        ],
+        "nbme7": [
+          "b4-q11",
+          "b8-q13"
+        ],
+        "nbme9": [
+          "b2-q9"
+        ],
+        "nbme10": [
+          "b9-q12"
+        ],
+        "cms-im-4": [
+          "b1-q23"
+        ],
+        "cms-fm-3": [
+          "b1-q49"
+        ],
+        "cms-surg-3": [
+          "b1-q26"
+        ],
+        "cms-surg-6": [
+          "b1-q34"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Drug potency and efficacy",
+      "refs": {
+        "nbme6": [
+          "b3-q13"
+        ],
+        "nbme9": [
+          "b7-q14"
+        ],
+        "nbme10": [
+          "b10-q16"
+        ],
+        "nbme11": [
+          "b3-q9"
+        ],
+        "nbme12": [
+          "b5-q1"
+        ],
+        "nbme14": [
+          "b6-q6"
+        ],
+        "cms-psych-3": [
+          "b1-q10"
+        ],
+        "cms-psych-4": [
+          "b1-q39"
+        ],
+        "cms-psych-5": [
+          "b1-q28"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Osteoarthritis",
+      "refs": {
+        "nbme6": [
+          "b3-q17",
+          "b6-q20"
+        ],
+        "nbme8": [
+          "b3-q19",
+          "b7-q6"
+        ],
+        "nbme10": [
+          "b4-q2"
+        ],
+        "nbme11": [
+          "b9-q12"
+        ],
+        "nbme12": [
+          "b1-q11"
+        ],
+        "nbme14": [
+          "b3-q5"
+        ],
+        "nbme15": [
+          "b5-q18"
+        ],
+        "cms-im-4": [
+          "b1-q45"
+        ],
+        "cms-im-5": [
+          "b1-q38"
+        ],
+        "cms-im-6": [
+          "b1-q38"
+        ],
+        "cms-fm-2": [
+          "b1-q46"
+        ],
+        "cms-fm-4": [
+          "b1-q14"
+        ],
+        "cms-surg-5": [
+          "b1-q4"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Hypothyroidism and Hashimoto thyroiditis",
+      "refs": {
+        "nbme6": [
+          "b4-q3",
+          "b7-q14"
+        ],
+        "nbme7": [
+          "b5-q13"
+        ],
+        "nbme9": [
+          "b4-q18"
+        ],
+        "nbme11": [
+          "b4-q14"
+        ],
+        "nbme12": [
+          "b5-q8"
+        ],
+        "nbme13": [
+          "b1-q17",
+          "b10-q6"
+        ],
+        "nbme15": [
+          "b10-q9"
+        ],
+        "cms-obgyn-6": [
+          "b1-q1"
+        ],
+        "cms-fm-3": [
+          "b1-q27"
+        ],
+        "cms-fm-4": [
+          "b1-q28"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Prolactin regulation",
+      "refs": {
+        "nbme6": [
+          "b4-q3"
+        ],
+        "nbme7": [
+          "b6-q20"
+        ],
+        "nbme12": [
+          "b6-q19"
+        ],
+        "cms-im-3": [
+          "b1-q46"
+        ],
+        "cms-psych-7": [
+          "b1-q16"
+        ],
+        "cms-obgyn-4": [
+          "b1-q43"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Menopause",
+      "refs": {
+        "nbme6": [
+          "b4-q3"
+        ],
+        "nbme9": [
+          "b7-q7"
+        ],
+        "nbme12": [
+          "b8-q10"
+        ],
+        "nbme13": [
+          "b1-q6",
+          "b5-q14"
+        ],
+        "nbme14": [
+          "b7-q12"
+        ],
+        "nbme15": [
+          "b1-q10"
+        ],
+        "cms-obgyn-3": [
+          "b1-q19",
+          "b1-q24",
+          "b1-q26"
+        ],
+        "cms-obgyn-4": [
+          "b1-q41"
+        ],
+        "cms-obgyn-5": [
+          "b1-q17",
+          "b1-q39"
+        ],
+        "cms-obgyn-6": [
+          "b1-q8"
+        ],
+        "cms-obgyn-7": [
+          "b1-q14",
+          "b1-q49"
+        ],
+        "cms-obgyn-8": [
+          "b1-q7",
+          "b1-q21",
+          "b1-q39"
+        ],
+        "cms-fm-5": [
+          "b1-q7"
+        ],
+        "cms-surg-3": [
+          "b1-q29"
+        ]
+      },
+      "count": 21
+    },
+    {
+      "name": "Cervical dysplasia and HPV",
+      "refs": {
+        "nbme6": [
+          "b4-q4"
+        ],
+        "nbme7": [
+          "b3-q13",
+          "b7-q15"
+        ],
+        "nbme8": [
+          "b3-q6",
+          "b3-q16",
+          "b5-q12"
+        ],
+        "nbme11": [
+          "b3-q7"
+        ],
+        "nbme15": [
+          "b8-q9"
+        ],
+        "cms-obgyn-3": [
+          "b1-q37",
+          "b1-q49"
+        ],
+        "cms-obgyn-4": [
+          "b1-q3"
+        ],
+        "cms-obgyn-5": [
+          "b1-q38"
+        ],
+        "cms-obgyn-6": [
+          "b1-q10",
+          "b1-q45"
+        ],
+        "cms-obgyn-7": [
+          "b1-q36",
+          "b1-q47"
+        ],
+        "cms-obgyn-8": [
+          "b1-q13"
+        ],
+        "cms-fm-3": [
+          "b1-q42"
+        ],
+        "cms-fm-4": [
+          "b1-q47"
+        ],
+        "cms-fm-5": [
+          "b1-q37"
+        ]
+      },
+      "count": 20
+    },
+    {
+      "name": "Small cell lung cancer",
+      "refs": {
+        "nbme6": [
+          "b4-q5"
+        ],
+        "nbme7": [
+          "b1-q13",
+          "b9-q3"
+        ],
+        "nbme8": [
+          "b1-q3",
+          "b1-q6"
+        ],
+        "nbme10": [
+          "b8-q9"
+        ],
+        "nbme13": [
+          "b3-q7",
+          "b7-q19"
+        ],
+        "cms-im-5": [
+          "b1-q17"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Constipation",
+      "refs": {
+        "nbme6": [
+          "b4-q8"
+        ],
+        "nbme7": [
+          "b7-q4"
+        ],
+        "nbme8": [
+          "b7-q18"
+        ],
+        "nbme9": [
+          "b1-q1",
+          "b4-q18"
+        ],
+        "nbme10": [
+          "b2-q9",
+          "b4-q13"
+        ],
+        "nbme12": [
+          "b5-q8"
+        ],
+        "nbme13": [
+          "b2-q20",
+          "b3-q16",
+          "b10-q6"
+        ],
+        "nbme15": [
+          "b4-q19",
+          "b7-q13",
+          "b10-q9"
+        ],
+        "cms-im-6": [
+          "b1-q4",
+          "b1-q21"
+        ],
+        "cms-psych-5": [
+          "b1-q21"
+        ],
+        "cms-psych-6": [
+          "b1-q10"
+        ],
+        "cms-psych-7": [
+          "b1-q24"
+        ],
+        "cms-obgyn-6": [
+          "b1-q1"
+        ],
+        "cms-fm-2": [
+          "b1-q1"
+        ],
+        "cms-fm-3": [
+          "b1-q25"
+        ],
+        "cms-fm-4": [
+          "b1-q28"
+        ],
+        "cms-fm-5": [
+          "b1-q28"
+        ],
+        "cms-surg-6": [
+          "b1-q17",
+          "b1-q38"
+        ]
+      },
+      "count": 26
+    },
+    {
+      "name": "Meningitis",
+      "refs": {
+        "nbme6": [
+          "b4-q15",
+          "b7-q1"
+        ],
+        "nbme7": [
+          "b1-q11"
+        ],
+        "nbme9": [
+          "b6-q1"
+        ],
+        "nbme11": [
+          "b4-q3"
+        ],
+        "nbme12": [
+          "b5-q5"
+        ],
+        "nbme13": [
+          "b4-q8",
+          "b6-q18",
+          "b8-q3"
+        ],
+        "cms-neuro-3": [
+          "b1-q44"
+        ],
+        "cms-neuro-4": [
+          "b1-q26"
+        ],
+        "cms-neuro-5": [
+          "b1-q1"
+        ],
+        "cms-neuro-6": [
+          "b1-q39"
+        ],
+        "cms-neuro-8": [
+          "b1-q22"
+        ],
+        "cms-fm-4": [
+          "b1-q10"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Glycogen storage diseases",
+      "refs": {
+        "nbme6": [
+          "b4-q20"
+        ],
+        "cms-neuro-4": [
+          "b1-q1"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Multiple myeloma",
+      "refs": {
+        "nbme6": [
+          "b5-q4"
+        ],
+        "nbme7": [
+          "b7-q3"
+        ],
+        "nbme9": [
+          "b1-q5"
+        ],
+        "nbme10": [
+          "b5-q11"
+        ],
+        "nbme12": [
+          "b3-q7"
+        ],
+        "nbme13": [
+          "b10-q3"
+        ],
+        "nbme14": [
+          "b9-q6"
+        ],
+        "nbme15": [
+          "b8-q8"
+        ],
+        "cms-im-6": [
+          "b1-q24"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Humoral immunity",
+      "refs": {
+        "nbme6": [
+          "b5-q4"
+        ],
+        "nbme7": [
+          "b4-q1",
+          "b7-q3"
+        ],
+        "nbme9": [
+          "b1-q5",
+          "b2-q8"
+        ],
+        "nbme13": [
+          "b4-q1"
+        ],
+        "nbme14": [
+          "b6-q10",
+          "b6-q16",
+          "b9-q6"
+        ],
+        "nbme15": [
+          "b4-q1"
+        ],
+        "cms-obgyn-8": [
+          "b1-q37"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Alzheimer disease",
+      "refs": {
+        "nbme6": [
+          "b5-q5"
+        ],
+        "nbme8": [
+          "b2-q13"
+        ],
+        "nbme14": [
+          "b1-q13"
+        ],
+        "cms-neuro-3": [
+          "b1-q35"
+        ],
+        "cms-neuro-5": [
+          "b1-q4"
+        ],
+        "cms-psych-3": [
+          "b1-q35"
+        ],
+        "cms-psych-4": [
+          "b1-q36"
+        ],
+        "cms-psych-5": [
+          "b1-q2",
+          "b1-q48"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Ventilation and perfusion",
+      "refs": {
+        "nbme6": [
+          "b6-q3"
+        ],
+        "nbme13": [
+          "b6-q4"
+        ],
+        "nbme14": [
+          "b3-q2"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Antiseizure drugs",
+      "refs": {
+        "nbme6": [
+          "b6-q6"
+        ],
+        "nbme11": [
+          "b8-q6"
+        ],
+        "nbme12": [
+          "b10-q16"
+        ],
+        "nbme13": [
+          "b4-q6"
+        ],
+        "cms-neuro-6": [
+          "b1-q1",
+          "b1-q21"
+        ],
+        "cms-neuro-8": [
+          "b1-q41"
+        ],
+        "cms-psych-3": [
+          "b1-q47"
+        ],
+        "cms-psych-6": [
+          "b1-q22"
+        ],
+        "cms-fm-2": [
+          "b1-q30"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Guillain–Barré syndrome",
+      "refs": {
+        "nbme6": [
+          "b6-q9"
+        ],
+        "nbme7": [
+          "b1-q19"
+        ],
+        "cms-im-5": [
+          "b1-q30"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Acute otitis media",
+      "refs": {
+        "nbme6": [
+          "b6-q13"
+        ],
+        "nbme11": [
+          "b8-q9"
+        ],
+        "nbme12": [
+          "b10-q13"
+        ],
+        "nbme15": [
+          "b7-q3"
+        ],
+        "cms-fm-4": [
+          "b1-q9"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Testicular tumors",
+      "refs": {
+        "nbme6": [
+          "b6-q14"
+        ],
+        "nbme15": [
+          "b2-q7"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Alcohol use disorder",
+      "refs": {
+        "nbme6": [
+          "b6-q15"
+        ],
+        "nbme7": [
+          "b1-q8",
+          "b5-q14"
+        ],
+        "nbme8": [
+          "b9-q1"
+        ],
+        "nbme12": [
+          "b8-q9",
+          "b9-q15"
+        ],
+        "nbme13": [
+          "b1-q18",
+          "b2-q7",
+          "b6-q2"
+        ],
+        "nbme14": [
+          "b2-q16",
+          "b10-q4"
+        ],
+        "nbme15": [
+          "b1-q4"
+        ],
+        "cms-im-5": [
+          "b1-q13"
+        ],
+        "cms-im-6": [
+          "b1-q15"
+        ],
+        "cms-psych-3": [
+          "b1-q44",
+          "b1-q48"
+        ],
+        "cms-psych-4": [
+          "b1-q48"
+        ],
+        "cms-psych-5": [
+          "b1-q38"
+        ],
+        "cms-psych-7": [
+          "b1-q6",
+          "b1-q29"
+        ],
+        "cms-obgyn-3": [
+          "b1-q50"
+        ],
+        "cms-fm-4": [
+          "b1-q24"
+        ],
+        "cms-surg-3": [
+          "b1-q10"
+        ]
+      },
+      "count": 23
+    },
+    {
+      "name": "Bilirubin metabolism",
+      "refs": {
+        "nbme6": [
+          "b7-q6"
+        ],
+        "nbme8": [
+          "b1-q11"
+        ],
+        "nbme9": [
+          "b1-q6",
+          "b2-q10",
+          "b9-q12"
+        ],
+        "nbme10": [
+          "b6-q19"
+        ],
+        "nbme12": [
+          "b5-q10"
+        ],
+        "nbme13": [
+          "b1-q16"
+        ],
+        "nbme14": [
+          "b2-q8"
+        ],
+        "cms-obgyn-3": [
+          "b1-q11"
+        ],
+        "cms-surg-3": [
+          "b1-q41"
+        ],
+        "cms-surg-6": [
+          "b1-q31"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Suicide risk",
+      "refs": {
+        "nbme6": [
+          "b7-q8"
+        ],
+        "nbme8": [
+          "b7-q18"
+        ],
+        "nbme9": [
+          "b3-q18"
+        ],
+        "nbme10": [
+          "b1-q9"
+        ],
+        "nbme11": [
+          "b10-q19"
+        ],
+        "nbme12": [
+          "b8-q1"
+        ],
+        "nbme13": [
+          "b3-q2"
+        ],
+        "nbme14": [
+          "b2-q5",
+          "b4-q18",
+          "b5-q15"
+        ],
+        "cms-psych-3": [
+          "b1-q50"
+        ],
+        "cms-psych-4": [
+          "b1-q9",
+          "b1-q10",
+          "b1-q46",
+          "b1-q47"
+        ],
+        "cms-psych-5": [
+          "b1-q45"
+        ],
+        "cms-psych-6": [
+          "b1-q13",
+          "b1-q49"
+        ],
+        "cms-psych-7": [
+          "b1-q7"
+        ],
+        "cms-fm-2": [
+          "b1-q11",
+          "b1-q21"
+        ],
+        "cms-fm-3": [
+          "b1-q40"
+        ]
+      },
+      "count": 22
+    },
+    {
+      "name": "Breast cancer",
+      "refs": {
+        "nbme6": [
+          "b7-q9"
+        ],
+        "nbme7": [
+          "b2-q9",
+          "b5-q7",
+          "b9-q7",
+          "b9-q8"
+        ],
+        "nbme8": [
+          "b2-q3"
+        ],
+        "nbme9": [
+          "b3-q5"
+        ],
+        "nbme10": [
+          "b4-q18"
+        ],
+        "nbme11": [
+          "b8-q15"
+        ],
+        "nbme12": [
+          "b10-q12"
+        ],
+        "nbme13": [
+          "b2-q10"
+        ],
+        "nbme14": [
+          "b2-q19",
+          "b8-q16"
+        ],
+        "cms-neuro-5": [
+          "b1-q16"
+        ],
+        "cms-im-6": [
+          "b1-q21"
+        ],
+        "cms-obgyn-3": [
+          "b1-q16"
+        ],
+        "cms-obgyn-4": [
+          "b1-q41"
+        ],
+        "cms-obgyn-5": [
+          "b1-q42"
+        ],
+        "cms-obgyn-6": [
+          "b1-q35"
+        ],
+        "cms-obgyn-7": [
+          "b1-q7",
+          "b1-q42"
+        ],
+        "cms-obgyn-8": [
+          "b1-q43"
+        ],
+        "cms-fm-5": [
+          "b1-q1"
+        ],
+        "cms-surg-5": [
+          "b1-q5"
+        ],
+        "cms-surg-6": [
+          "b1-q10"
+        ]
+      },
+      "count": 25
+    },
+    {
+      "name": "Statins",
+      "refs": {
+        "nbme6": [
+          "b7-q10"
+        ],
+        "nbme7": [
+          "b2-q12"
+        ],
+        "nbme11": [
+          "b5-q9"
+        ],
+        "cms-im-5": [
+          "b1-q42"
+        ],
+        "cms-fm-3": [
+          "b1-q14"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Gout",
+      "refs": {
+        "nbme6": [
+          "b8-q3"
+        ],
+        "nbme7": [
+          "b2-q10"
+        ],
+        "nbme12": [
+          "b7-q20"
+        ],
+        "nbme13": [
+          "b10-q2"
+        ],
+        "nbme14": [
+          "b9-q8"
+        ],
+        "cms-im-4": [
+          "b1-q29"
+        ],
+        "cms-fm-5": [
+          "b1-q34"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Neurofibromatosis",
+      "refs": {
+        "nbme6": [
+          "b8-q6"
+        ],
+        "nbme9": [
+          "b6-q6"
+        ],
+        "nbme12": [
+          "b2-q2"
+        ],
+        "nbme14": [
+          "b10-q17"
+        ],
+        "cms-neuro-5": [
+          "b1-q14"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Gastrointestinal bleeding",
+      "refs": {
+        "nbme6": [
+          "b8-q7"
+        ],
+        "nbme7": [
+          "b4-q11"
+        ],
+        "nbme10": [
+          "b2-q8"
+        ],
+        "nbme14": [
+          "b4-q12"
+        ],
+        "nbme15": [
+          "b4-q15"
+        ],
+        "cms-neuro-8": [
+          "b1-q31"
+        ],
+        "cms-im-6": [
+          "b1-q22"
+        ],
+        "cms-surg-3": [
+          "b1-q39"
+        ],
+        "cms-surg-5": [
+          "b1-q41",
+          "b1-q46"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Menstrual cycle and ovulation",
+      "refs": {
+        "nbme6": [
+          "b8-q12"
+        ],
+        "nbme10": [
+          "b7-q6"
+        ],
+        "nbme12": [
+          "b8-q2"
+        ],
+        "nbme14": [
+          "b5-q11"
+        ],
+        "cms-obgyn-3": [
+          "b1-q18",
+          "b1-q45"
+        ],
+        "cms-obgyn-4": [
+          "b1-q46"
+        ],
+        "cms-obgyn-6": [
+          "b1-q5",
+          "b1-q41",
+          "b1-q48",
+          "b1-q50"
+        ],
+        "cms-obgyn-7": [
+          "b1-q1"
+        ],
+        "cms-obgyn-8": [
+          "b1-q16",
+          "b1-q36"
+        ]
+      },
+      "count": 14
+    },
+    {
+      "name": "Infective endocarditis",
+      "refs": {
+        "nbme6": [
+          "b8-q17"
+        ],
+        "nbme10": [
+          "b5-q18",
+          "b9-q4"
+        ],
+        "nbme11": [
+          "b7-q7"
+        ],
+        "nbme12": [
+          "b2-q6",
+          "b4-q20"
+        ],
+        "nbme13": [
+          "b1-q8",
+          "b5-q6"
+        ],
+        "nbme14": [
+          "b9-q19"
+        ],
+        "nbme15": [
+          "b7-q7"
+        ],
+        "cms-fm-4": [
+          "b1-q34"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Coarctation of the aorta",
+      "refs": {
+        "nbme6": [
+          "b9-q1"
+        ],
+        "nbme7": [
+          "b4-q15"
+        ],
+        "nbme8": [
+          "b1-q13",
+          "b3-q9",
+          "b8-q14"
+        ],
+        "nbme9": [
+          "b9-q5"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Cushing syndrome",
+      "refs": {
+        "nbme6": [
+          "b9-q1"
+        ],
+        "nbme11": [
+          "b3-q4"
+        ],
+        "cms-im-5": [
+          "b1-q16"
+        ],
+        "cms-im-6": [
+          "b1-q27"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Ventricular septal defect",
+      "refs": {
+        "nbme6": [
+          "b9-q3"
+        ],
+        "nbme8": [
+          "b5-q2"
+        ],
+        "nbme12": [
+          "b7-q6"
+        ],
+        "nbme14": [
+          "b8-q4"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Lead poisoning",
+      "refs": {
+        "nbme6": [
+          "b9-q5"
+        ],
+        "nbme7": [
+          "b6-q10"
+        ],
+        "cms-neuro-3": [
+          "b1-q40"
+        ],
+        "cms-neuro-7": [
+          "b1-q36"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Transplant rejection",
+      "refs": {
+        "nbme6": [
+          "b9-q12"
+        ],
+        "nbme8": [
+          "b2-q1"
+        ],
+        "nbme15": [
+          "b10-q5"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Study design — randomized trials",
+      "refs": {
+        "nbme6": [
+          "b9-q15"
+        ],
+        "nbme10": [
+          "b5-q10"
+        ],
+        "cms-im-3": [
+          "b1-q25"
+        ],
+        "cms-fm-4": [
+          "b1-q16"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Confounding",
+      "refs": {
+        "nbme6": [
+          "b9-q15"
+        ],
+        "nbme9": [
+          "b7-q13"
+        ],
+        "nbme14": [
+          "b2-q13"
+        ],
+        "nbme15": [
+          "b3-q5"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Lymphoid leukemias",
+      "refs": {
+        "nbme7": [
+          "b2-q6"
+        ],
+        "nbme14": [
+          "b6-q10"
+        ],
+        "nbme15": [
+          "b1-q12"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Anorexia nervosa",
+      "refs": {
+        "nbme7": [
+          "b2-q15"
+        ],
+        "nbme9": [
+          "b8-q15"
+        ],
+        "nbme12": [
+          "b5-q19"
+        ],
+        "nbme13": [
+          "b2-q7"
+        ],
+        "nbme14": [
+          "b7-q5"
+        ],
+        "nbme15": [
+          "b5-q12"
+        ],
+        "cms-psych-3": [
+          "b1-q32"
+        ],
+        "cms-psych-5": [
+          "b1-q18"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Osteoporosis",
+      "refs": {
+        "nbme7": [
+          "b2-q15",
+          "b9-q2"
+        ],
+        "nbme8": [
+          "b9-q8"
+        ],
+        "nbme9": [
+          "b8-q15"
+        ],
+        "nbme12": [
+          "b4-q14"
+        ],
+        "nbme15": [
+          "b9-q12"
+        ],
+        "cms-im-4": [
+          "b1-q18"
+        ],
+        "cms-im-5": [
+          "b1-q3"
+        ],
+        "cms-obgyn-3": [
+          "b1-q14"
+        ],
+        "cms-obgyn-4": [
+          "b1-q2"
+        ],
+        "cms-obgyn-5": [
+          "b1-q50"
+        ],
+        "cms-obgyn-8": [
+          "b1-q21"
+        ],
+        "cms-fm-2": [
+          "b1-q25"
+        ],
+        "cms-fm-4": [
+          "b1-q25",
+          "b1-q26"
+        ],
+        "cms-fm-5": [
+          "b1-q17",
+          "b1-q27"
+        ],
+        "cms-surg-5": [
+          "b1-q35"
+        ]
+      },
+      "count": 18
+    },
+    {
+      "name": "Duchenne and Becker dystrophy",
+      "refs": {
+        "nbme7": [
+          "b3-q9"
+        ],
+        "nbme11": [
+          "b7-q17"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Thrombotic microangiopathy",
+      "refs": {
+        "nbme7": [
+          "b3-q12"
+        ],
+        "nbme10": [
+          "b3-q12"
+        ],
+        "nbme14": [
+          "b5-q4"
+        ],
+        "nbme15": [
+          "b3-q16"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Red cell fragmentation",
+      "refs": {
+        "nbme7": [
+          "b3-q12"
+        ],
+        "nbme14": [
+          "b5-q4"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Organophosphate poisoning",
+      "refs": {
+        "nbme7": [
+          "b3-q16",
+          "b8-q11"
+        ],
+        "nbme8": [
+          "b4-q5"
+        ],
+        "cms-neuro-8": [
+          "b1-q19"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Postpartum hemorrhage",
+      "refs": {
+        "nbme7": [
+          "b3-q19"
+        ],
+        "nbme8": [
+          "b5-q13"
+        ],
+        "nbme10": [
+          "b7-q2"
+        ],
+        "cms-obgyn-4": [
+          "b1-q6"
+        ],
+        "cms-obgyn-5": [
+          "b1-q13",
+          "b1-q21"
+        ],
+        "cms-obgyn-7": [
+          "b1-q15"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Vitamin B12 deficiency",
+      "refs": {
+        "nbme7": [
+          "b3-q20"
+        ],
+        "nbme8": [
+          "b6-q8"
+        ],
+        "nbme10": [
+          "b5-q17"
+        ],
+        "nbme11": [
+          "b7-q4"
+        ],
+        "nbme13": [
+          "b9-q16"
+        ],
+        "cms-neuro-5": [
+          "b1-q13"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Kidney stones",
+      "refs": {
+        "nbme7": [
+          "b4-q3"
+        ],
+        "nbme9": [
+          "b4-q12"
+        ],
+        "nbme10": [
+          "b7-q9"
+        ],
+        "nbme11": [
+          "b4-q12"
+        ],
+        "nbme12": [
+          "b3-q2"
+        ],
+        "cms-neuro-3": [
+          "b1-q11"
+        ],
+        "cms-fm-3": [
+          "b1-q46"
+        ],
+        "cms-fm-5": [
+          "b1-q25"
+        ],
+        "cms-surg-5": [
+          "b1-q11"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Botulinum toxin",
+      "refs": {
+        "nbme7": [
+          "b4-q20"
+        ],
+        "nbme9": [
+          "b1-q11"
+        ],
+        "cms-neuro-7": [
+          "b1-q23"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Escherichia coli",
+      "refs": {
+        "nbme7": [
+          "b5-q3"
+        ],
+        "nbme11": [
+          "b4-q7"
+        ],
+        "nbme12": [
+          "b2-q20",
+          "b10-q20"
+        ],
+        "nbme14": [
+          "b5-q4"
+        ],
+        "nbme15": [
+          "b3-q16",
+          "b3-q20"
+        ],
+        "cms-im-3": [
+          "b1-q7"
+        ],
+        "cms-obgyn-7": [
+          "b1-q5"
+        ],
+        "cms-fm-5": [
+          "b1-q12"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Cerebellar function",
+      "refs": {
+        "nbme7": [
+          "b5-q9"
+        ],
+        "nbme8": [
+          "b8-q6"
+        ],
+        "cms-im-4": [
+          "b1-q46"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Preeclampsia and eclampsia",
+      "refs": {
+        "nbme7": [
+          "b5-q17"
+        ],
+        "nbme8": [
+          "b8-q13"
+        ],
+        "nbme12": [
+          "b5-q12"
+        ],
+        "nbme14": [
+          "b3-q1"
+        ],
+        "nbme15": [
+          "b2-q11"
+        ],
+        "cms-obgyn-4": [
+          "b1-q13",
+          "b1-q40"
+        ],
+        "cms-obgyn-7": [
+          "b1-q31"
+        ],
+        "cms-obgyn-8": [
+          "b1-q34"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Psychogenic polydipsia",
+      "refs": {
+        "nbme7": [
+          "b6-q2"
+        ],
+        "nbme8": [
+          "b3-q2"
+        ],
+        "nbme11": [
+          "b3-q5"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Radial nerve injury",
+      "refs": {
+        "nbme7": [
+          "b6-q10"
+        ],
+        "nbme12": [
+          "b10-q19"
+        ],
+        "cms-neuro-4": [
+          "b1-q49"
+        ],
+        "cms-im-3": [
+          "b1-q48"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Visual pathways",
+      "refs": {
+        "nbme7": [
+          "b6-q20"
+        ],
+        "nbme13": [
+          "b4-q19"
+        ],
+        "cms-neuro-3": [
+          "b1-q26",
+          "b1-q48"
+        ],
+        "cms-neuro-5": [
+          "b1-q34"
+        ],
+        "cms-neuro-6": [
+          "b1-q38"
+        ],
+        "cms-neuro-7": [
+          "b1-q1"
+        ],
+        "cms-neuro-8": [
+          "b1-q30"
+        ],
+        "cms-surg-5": [
+          "b1-q49"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Cytomegalovirus",
+      "refs": {
+        "nbme7": [
+          "b7-q1"
+        ],
+        "nbme10": [
+          "b2-q16"
+        ],
+        "nbme13": [
+          "b1-q1"
+        ],
+        "cms-neuro-4": [
+          "b1-q35"
+        ],
+        "cms-obgyn-7": [
+          "b1-q48"
+        ],
+        "cms-fm-3": [
+          "b1-q44"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Post-traumatic stress disorder",
+      "refs": {
+        "nbme7": [
+          "b7-q2"
+        ],
+        "cms-psych-3": [
+          "b1-q16"
+        ],
+        "cms-psych-6": [
+          "b1-q19"
+        ],
+        "cms-psych-7": [
+          "b1-q46"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Wound healing",
+      "refs": {
+        "nbme7": [
+          "b7-q13"
+        ],
+        "nbme8": [
+          "b6-q16",
+          "b8-q18"
+        ],
+        "nbme13": [
+          "b4-q17"
+        ],
+        "nbme15": [
+          "b9-q8"
+        ],
+        "cms-im-5": [
+          "b1-q9"
+        ],
+        "cms-obgyn-5": [
+          "b1-q4"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Hodgkin lymphoma",
+      "refs": {
+        "nbme7": [
+          "b7-q18"
+        ],
+        "nbme9": [
+          "b7-q15"
+        ],
+        "nbme13": [
+          "b7-q1"
+        ],
+        "cms-im-4": [
+          "b1-q26"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Neural tube defects",
+      "refs": {
+        "nbme7": [
+          "b8-q4"
+        ],
+        "nbme8": [
+          "b10-q3"
+        ],
+        "nbme10": [
+          "b8-q18"
+        ],
+        "nbme13": [
+          "b4-q6"
+        ],
+        "nbme15": [
+          "b9-q7"
+        ],
+        "cms-obgyn-3": [
+          "b1-q1"
+        ],
+        "cms-obgyn-6": [
+          "b1-q27"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Bacterial cell wall synthesis",
+      "refs": {
+        "nbme7": [
+          "b8-q9"
+        ],
+        "nbme8": [
+          "b1-q5"
+        ],
+        "nbme9": [
+          "b6-q10"
+        ],
+        "nbme13": [
+          "b7-q15"
+        ],
+        "cms-neuro-4": [
+          "b1-q46"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Parvovirus B19",
+      "refs": {
+        "nbme7": [
+          "b9-q10"
+        ],
+        "nbme8": [
+          "b6-q15"
+        ],
+        "nbme13": [
+          "b4-q13"
+        ],
+        "cms-obgyn-3": [
+          "b1-q20",
+          "b1-q35"
+        ],
+        "cms-obgyn-5": [
+          "b1-q16"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Androgen signaling",
+      "refs": {
+        "nbme7": [
+          "b9-q12"
+        ],
+        "nbme9": [
+          "b3-q6"
+        ],
+        "nbme10": [
+          "b5-q1"
+        ],
+        "nbme13": [
+          "b5-q17"
+        ],
+        "nbme14": [
+          "b8-q3"
+        ],
+        "cms-obgyn-4": [
+          "b1-q18"
+        ],
+        "cms-obgyn-6": [
+          "b1-q29"
+        ],
+        "cms-obgyn-7": [
+          "b1-q39"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Benign prostatic hyperplasia",
+      "refs": {
+        "nbme7": [
+          "b9-q12"
+        ],
+        "nbme8": [
+          "b9-q20"
+        ],
+        "nbme9": [
+          "b3-q6"
+        ],
+        "nbme12": [
+          "b7-q16"
+        ],
+        "nbme14": [
+          "b3-q13"
+        ],
+        "cms-im-3": [
+          "b1-q44"
+        ],
+        "cms-im-5": [
+          "b1-q33"
+        ],
+        "cms-fm-3": [
+          "b1-q41"
+        ],
+        "cms-fm-4": [
+          "b1-q3"
+        ],
+        "cms-surg-6": [
+          "b1-q14"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Migraine",
+      "refs": {
+        "nbme8": [
+          "b1-q1"
+        ],
+        "nbme9": [
+          "b3-q9",
+          "b4-q16"
+        ],
+        "nbme13": [
+          "b5-q15"
+        ],
+        "cms-neuro-3": [
+          "b1-q18"
+        ],
+        "cms-neuro-4": [
+          "b1-q31"
+        ],
+        "cms-neuro-5": [
+          "b1-q21"
+        ],
+        "cms-neuro-8": [
+          "b1-q29"
+        ],
+        "cms-im-3": [
+          "b1-q37"
+        ],
+        "cms-obgyn-6": [
+          "b1-q32",
+          "b1-q50"
+        ],
+        "cms-fm-2": [
+          "b1-q31"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Absolute risk reduction and NNT",
+      "refs": {
+        "nbme8": [
+          "b1-q2"
+        ],
+        "nbme9": [
+          "b5-q3"
+        ],
+        "nbme10": [
+          "b2-q19",
+          "b5-q8"
+        ],
+        "nbme11": [
+          "b2-q12"
+        ],
+        "nbme13": [
+          "b10-q13"
+        ],
+        "nbme15": [
+          "b7-q19"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Turner syndrome",
+      "refs": {
+        "nbme8": [
+          "b1-q13",
+          "b8-q14"
+        ],
+        "nbme11": [
+          "b6-q10"
+        ],
+        "nbme12": [
+          "b5-q6"
+        ],
+        "nbme14": [
+          "b9-q3"
+        ],
+        "nbme15": [
+          "b5-q9"
+        ],
+        "cms-obgyn-3": [
+          "b1-q30"
+        ],
+        "cms-obgyn-5": [
+          "b1-q44"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Obsessive-compulsive disorder",
+      "refs": {
+        "nbme8": [
+          "b1-q19",
+          "b3-q4"
+        ],
+        "nbme10": [
+          "b3-q13"
+        ],
+        "nbme12": [
+          "b7-q13"
+        ],
+        "nbme13": [
+          "b2-q8"
+        ],
+        "nbme15": [
+          "b4-q11"
+        ],
+        "cms-psych-3": [
+          "b1-q13"
+        ],
+        "cms-psych-4": [
+          "b1-q6"
+        ],
+        "cms-psych-5": [
+          "b1-q15",
+          "b1-q25",
+          "b1-q35"
+        ],
+        "cms-psych-6": [
+          "b1-q12",
+          "b1-q50"
+        ],
+        "cms-psych-7": [
+          "b1-q2",
+          "b1-q8",
+          "b1-q16"
+        ]
+      },
+      "count": 16
+    },
+    {
+      "name": "ADHD",
+      "refs": {
+        "nbme8": [
+          "b1-q19"
+        ],
+        "nbme13": [
+          "b1-q4"
+        ],
+        "nbme14": [
+          "b9-q5"
+        ],
+        "cms-psych-3": [
+          "b1-q28",
+          "b1-q49"
+        ],
+        "cms-psych-5": [
+          "b1-q16"
+        ],
+        "cms-psych-6": [
+          "b1-q46"
+        ],
+        "cms-psych-7": [
+          "b1-q38"
+        ],
+        "cms-fm-4": [
+          "b1-q41"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Aortic dissection",
+      "refs": {
+        "nbme8": [
+          "b2-q5"
+        ],
+        "nbme10": [
+          "b9-q7"
+        ],
+        "nbme13": [
+          "b8-q9"
+        ],
+        "nbme15": [
+          "b8-q17"
+        ],
+        "cms-im-3": [
+          "b1-q3"
+        ],
+        "cms-im-4": [
+          "b1-q17"
+        ],
+        "cms-surg-5": [
+          "b1-q23"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Pneumoconioses",
+      "refs": {
+        "nbme8": [
+          "b2-q7"
+        ],
+        "nbme9": [
+          "b9-q8"
+        ],
+        "nbme15": [
+          "b5-q1"
+        ],
+        "cms-im-3": [
+          "b1-q17"
+        ],
+        "cms-fm-4": [
+          "b1-q31"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Cocaine effects",
+      "refs": {
+        "nbme8": [
+          "b2-q9",
+          "b4-q10"
+        ],
+        "nbme10": [
+          "b7-q13"
+        ],
+        "nbme12": [
+          "b2-q15"
+        ],
+        "cms-psych-4": [
+          "b1-q18"
+        ],
+        "cms-psych-5": [
+          "b1-q14"
+        ],
+        "cms-psych-6": [
+          "b1-q28"
+        ],
+        "cms-obgyn-3": [
+          "b1-q21"
+        ],
+        "cms-obgyn-5": [
+          "b1-q27"
+        ]
+      },
+      "count": 9
+    },
+    {
+      "name": "Marfan syndrome",
+      "refs": {
+        "nbme8": [
+          "b2-q14"
+        ],
+        "nbme9": [
+          "b7-q10"
+        ],
+        "nbme10": [
+          "b5-q6"
+        ],
+        "nbme11": [
+          "b3-q17"
+        ],
+        "nbme13": [
+          "b8-q9"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Insulin action and secretion",
+      "refs": {
+        "nbme8": [
+          "b2-q18"
+        ],
+        "nbme13": [
+          "b1-q20",
+          "b9-q10"
+        ],
+        "nbme14": [
+          "b2-q3",
+          "b3-q16"
+        ],
+        "cms-im-3": [
+          "b1-q37"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Pulmonary surfactant",
+      "refs": {
+        "nbme8": [
+          "b3-q7"
+        ],
+        "cms-obgyn-3": [
+          "b1-q17"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Hemophilia",
+      "refs": {
+        "nbme8": [
+          "b4-q7"
+        ],
+        "nbme9": [
+          "b2-q20"
+        ],
+        "nbme10": [
+          "b4-q17"
+        ],
+        "nbme12": [
+          "b10-q5"
+        ],
+        "nbme14": [
+          "b1-q9",
+          "b1-q16"
+        ],
+        "cms-neuro-8": [
+          "b1-q14"
+        ],
+        "cms-im-3": [
+          "b1-q9"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Statistical power and errors",
+      "refs": {
+        "nbme8": [
+          "b4-q8",
+          "b6-q17"
+        ],
+        "nbme10": [
+          "b10-q8"
+        ],
+        "nbme11": [
+          "b9-q6"
+        ],
+        "nbme14": [
+          "b2-q4"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Bias in research",
+      "refs": {
+        "nbme8": [
+          "b4-q8",
+          "b5-q7"
+        ],
+        "nbme9": [
+          "b10-q2"
+        ],
+        "nbme10": [
+          "b5-q9"
+        ],
+        "nbme11": [
+          "b5-q11"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Cellulitis",
+      "refs": {
+        "nbme8": [
+          "b5-q4"
+        ],
+        "nbme10": [
+          "b10-q12"
+        ],
+        "nbme11": [
+          "b10-q7"
+        ],
+        "cms-obgyn-3": [
+          "b1-q10"
+        ],
+        "cms-obgyn-5": [
+          "b1-q7"
+        ],
+        "cms-obgyn-8": [
+          "b1-q32"
+        ],
+        "cms-surg-6": [
+          "b1-q28"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Hydronephrosis",
+      "refs": {
+        "nbme8": [
+          "b5-q11"
+        ],
+        "nbme9": [
+          "b4-q13"
+        ],
+        "nbme12": [
+          "b8-q13"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Melanoma",
+      "refs": {
+        "nbme8": [
+          "b6-q5"
+        ],
+        "nbme11": [
+          "b6-q2"
+        ],
+        "cms-im-3": [
+          "b1-q42"
+        ],
+        "cms-im-5": [
+          "b1-q32"
+        ],
+        "cms-im-6": [
+          "b1-q1"
+        ],
+        "cms-surg-6": [
+          "b1-q3"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Congenital adrenal hyperplasia",
+      "refs": {
+        "nbme8": [
+          "b6-q12"
+        ],
+        "nbme15": [
+          "b6-q19"
+        ],
+        "cms-obgyn-7": [
+          "b1-q22"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Dilated cardiomyopathy",
+      "refs": {
+        "nbme8": [
+          "b6-q15"
+        ],
+        "nbme9": [
+          "b8-q10"
+        ],
+        "nbme11": [
+          "b10-q17"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Functional neurologic disorder",
+      "refs": {
+        "nbme8": [
+          "b7-q20"
+        ],
+        "nbme10": [
+          "b8-q15"
+        ],
+        "nbme11": [
+          "b6-q12"
+        ],
+        "nbme13": [
+          "b5-q12"
+        ],
+        "cms-neuro-6": [
+          "b1-q32"
+        ],
+        "cms-neuro-8": [
+          "b1-q12"
+        ],
+        "cms-psych-6": [
+          "b1-q21"
+        ],
+        "cms-psych-7": [
+          "b1-q21"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Renal clearance and GFR",
+      "refs": {
+        "nbme8": [
+          "b8-q13"
+        ],
+        "nbme10": [
+          "b4-q14"
+        ],
+        "nbme15": [
+          "b7-q15"
+        ],
+        "cms-im-4": [
+          "b1-q27"
+        ],
+        "cms-obgyn-3": [
+          "b1-q4"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Inguinal and femoral hernias",
+      "refs": {
+        "nbme8": [
+          "b9-q13"
+        ],
+        "nbme13": [
+          "b8-q12"
+        ],
+        "cms-im-5": [
+          "b1-q46"
+        ],
+        "cms-surg-3": [
+          "b1-q28"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Adenocarcinoma",
+      "refs": {
+        "nbme9": [
+          "b1-q18",
+          "b10-q17"
+        ],
+        "nbme10": [
+          "b3-q4",
+          "b4-q1",
+          "b6-q2"
+        ],
+        "nbme12": [
+          "b10-q12"
+        ],
+        "nbme13": [
+          "b7-q19"
+        ],
+        "nbme15": [
+          "b2-q16"
+        ],
+        "cms-im-5": [
+          "b1-q29"
+        ],
+        "cms-obgyn-5": [
+          "b1-q42"
+        ]
+      },
+      "count": 10
+    },
+    {
+      "name": "Acute kidney injury",
+      "refs": {
+        "nbme9": [
+          "b2-q11"
+        ],
+        "nbme10": [
+          "b3-q6",
+          "b9-q16"
+        ],
+        "nbme13": [
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b5-q4"
+        ],
+        "cms-im-4": [
+          "b1-q27"
+        ],
+        "cms-im-6": [
+          "b1-q23",
+          "b1-q35",
+          "b1-q40"
+        ],
+        "cms-surg-3": [
+          "b1-q33"
+        ],
+        "cms-surg-6": [
+          "b1-q19"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Systemic sclerosis",
+      "refs": {
+        "nbme9": [
+          "b3-q8"
+        ],
+        "cms-im-5": [
+          "b1-q50"
+        ],
+        "cms-im-6": [
+          "b1-q36"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Nephrotic syndrome",
+      "refs": {
+        "nbme9": [
+          "b3-q10"
+        ],
+        "nbme13": [
+          "b7-q13",
+          "b10-q3"
+        ],
+        "nbme15": [
+          "b6-q10"
+        ],
+        "cms-im-3": [
+          "b1-q20"
+        ],
+        "cms-im-6": [
+          "b1-q49"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Rubella",
+      "refs": {
+        "nbme9": [
+          "b4-q14"
+        ],
+        "nbme11": [
+          "b5-q3",
+          "b7-q9"
+        ],
+        "cms-obgyn-7": [
+          "b1-q2",
+          "b1-q35"
+        ],
+        "cms-obgyn-8": [
+          "b1-q45"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Serotonin signaling",
+      "refs": {
+        "nbme9": [
+          "b4-q17"
+        ],
+        "nbme12": [
+          "b2-q15",
+          "b5-q11"
+        ],
+        "nbme13": [
+          "b2-q5",
+          "b5-q9"
+        ],
+        "cms-neuro-3": [
+          "b1-q13"
+        ],
+        "cms-psych-3": [
+          "b1-q25"
+        ],
+        "cms-psych-4": [
+          "b1-q18"
+        ],
+        "cms-psych-5": [
+          "b1-q45"
+        ],
+        "cms-psych-6": [
+          "b1-q3"
+        ],
+        "cms-psych-7": [
+          "b1-q40"
+        ]
+      },
+      "count": 11
+    },
+    {
+      "name": "Osteomyelitis",
+      "refs": {
+        "nbme9": [
+          "b5-q15"
+        ],
+        "nbme10": [
+          "b1-q16"
+        ],
+        "nbme11": [
+          "b7-q19"
+        ],
+        "nbme12": [
+          "b4-q18"
+        ],
+        "nbme13": [
+          "b7-q15",
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b7-q15"
+        ],
+        "cms-im-5": [
+          "b1-q4"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Tumor suppressors and cell cycle",
+      "refs": {
+        "nbme9": [
+          "b6-q6"
+        ],
+        "nbme12": [
+          "b2-q2"
+        ],
+        "cms-fm-3": [
+          "b1-q10"
+        ],
+        "cms-surg-5": [
+          "b1-q5"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Renal cell carcinoma",
+      "refs": {
+        "nbme9": [
+          "b9-q14"
+        ],
+        "nbme10": [
+          "b4-q1"
+        ],
+        "cms-surg-3": [
+          "b1-q24"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Study design — cohort studies",
+      "refs": {
+        "nbme9": [
+          "b10-q1"
+        ],
+        "nbme11": [
+          "b9-q19"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Ovarian torsion",
+      "refs": {
+        "nbme9": [
+          "b10-q20"
+        ],
+        "nbme13": [
+          "b9-q20"
+        ],
+        "nbme15": [
+          "b1-q9"
+        ],
+        "cms-obgyn-6": [
+          "b1-q13"
+        ],
+        "cms-surg-6": [
+          "b1-q39"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Thyroid neoplasms",
+      "refs": {
+        "nbme10": [
+          "b2-q15",
+          "b7-q8"
+        ],
+        "nbme12": [
+          "b4-q5"
+        ],
+        "cms-fm-2": [
+          "b1-q5"
+        ],
+        "cms-surg-5": [
+          "b1-q39"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Portal hypertension and cirrhosis",
+      "refs": {
+        "nbme10": [
+          "b3-q5",
+          "b6-q17",
+          "b9-q13"
+        ],
+        "nbme11": [
+          "b1-q6"
+        ],
+        "nbme14": [
+          "b10-q4"
+        ],
+        "nbme15": [
+          "b5-q5",
+          "b6-q10",
+          "b8-q19"
+        ],
+        "cms-neuro-7": [
+          "b1-q14"
+        ],
+        "cms-neuro-8": [
+          "b1-q31"
+        ],
+        "cms-im-5": [
+          "b1-q18"
+        ],
+        "cms-fm-4": [
+          "b1-q24"
+        ]
+      },
+      "count": 12
+    },
+    {
+      "name": "Autosomal recessive inheritance",
+      "refs": {
+        "nbme10": [
+          "b3-q17"
+        ],
+        "nbme13": [
+          "b6-q10"
+        ],
+        "cms-obgyn-5": [
+          "b1-q8"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Celiac disease",
+      "refs": {
+        "nbme10": [
+          "b5-q15"
+        ],
+        "nbme11": [
+          "b3-q14"
+        ],
+        "cms-im-4": [
+          "b1-q10"
+        ],
+        "cms-fm-2": [
+          "b1-q35"
+        ],
+        "cms-fm-3": [
+          "b1-q19"
+        ],
+        "cms-fm-4": [
+          "b1-q22"
+        ],
+        "cms-fm-5": [
+          "b1-q19"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Rotator cuff",
+      "refs": {
+        "nbme10": [
+          "b6-q7"
+        ],
+        "nbme12": [
+          "b7-q8"
+        ],
+        "cms-neuro-5": [
+          "b1-q11"
+        ],
+        "cms-im-4": [
+          "b1-q3"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Tricyclic antidepressants",
+      "refs": {
+        "nbme10": [
+          "b7-q18",
+          "b10-q4"
+        ],
+        "nbme12": [
+          "b8-q1"
+        ],
+        "cms-psych-3": [
+          "b1-q31"
+        ],
+        "cms-psych-4": [
+          "b1-q24"
+        ],
+        "cms-psych-6": [
+          "b1-q49"
+        ],
+        "cms-fm-2": [
+          "b1-q30"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Parkinson disease",
+      "refs": {
+        "nbme11": [
+          "b3-q19",
+          "b6-q12"
+        ],
+        "nbme12": [
+          "b10-q17"
+        ],
+        "nbme15": [
+          "b6-q18"
+        ],
+        "cms-neuro-4": [
+          "b1-q38",
+          "b1-q40"
+        ],
+        "cms-neuro-5": [
+          "b1-q24",
+          "b1-q29",
+          "b1-q30"
+        ],
+        "cms-neuro-7": [
+          "b1-q38"
+        ],
+        "cms-neuro-8": [
+          "b1-q1"
+        ],
+        "cms-psych-3": [
+          "b1-q29"
+        ],
+        "cms-psych-4": [
+          "b1-q12"
+        ],
+        "cms-psych-5": [
+          "b1-q3"
+        ],
+        "cms-psych-6": [
+          "b1-q39"
+        ]
+      },
+      "count": 15
+    },
+    {
+      "name": "Meningococcal infection",
+      "refs": {
+        "nbme11": [
+          "b4-q9"
+        ],
+        "nbme13": [
+          "b6-q18"
+        ],
+        "nbme15": [
+          "b2-q8"
+        ],
+        "cms-neuro-8": [
+          "b1-q6"
+        ],
+        "cms-fm-4": [
+          "b1-q10"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Acute myeloid leukemia",
+      "refs": {
+        "nbme11": [
+          "b8-q3"
+        ],
+        "nbme14": [
+          "b10-q13"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Hereditary spherocytosis",
+      "refs": {
+        "nbme11": [
+          "b10-q4"
+        ],
+        "nbme13": [
+          "b3-q12"
+        ],
+        "nbme14": [
+          "b7-q10"
+        ],
+        "cms-im-6": [
+          "b1-q48"
+        ],
+        "cms-fm-5": [
+          "b1-q39"
+        ],
+        "cms-surg-5": [
+          "b1-q19"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Peptic ulcers and H. pylori",
+      "refs": {
+        "nbme11": [
+          "b10-q6"
+        ],
+        "nbme12": [
+          "b9-q5"
+        ],
+        "nbme14": [
+          "b10-q19"
+        ],
+        "cms-im-6": [
+          "b1-q42",
+          "b1-q50"
+        ],
+        "cms-fm-5": [
+          "b1-q6"
+        ],
+        "cms-surg-3": [
+          "b1-q30"
+        ],
+        "cms-surg-6": [
+          "b1-q30"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Decision-making capacity",
+      "refs": {
+        "nbme12": [
+          "b2-q7"
+        ],
+        "nbme13": [
+          "b5-q18"
+        ],
+        "nbme14": [
+          "b7-q4"
+        ],
+        "cms-neuro-5": [
+          "b1-q50"
+        ],
+        "cms-im-5": [
+          "b1-q20"
+        ],
+        "cms-psych-5": [
+          "b1-q9"
+        ],
+        "cms-psych-6": [
+          "b1-q14"
+        ],
+        "cms-psych-7": [
+          "b1-q31"
+        ]
+      },
+      "count": 8
+    },
+    {
+      "name": "Disseminated intravascular coagulation",
+      "refs": {
+        "nbme12": [
+          "b2-q13"
+        ],
+        "cms-obgyn-3": [
+          "b1-q25"
+        ],
+        "cms-obgyn-6": [
+          "b1-q20",
+          "b1-q28"
+        ],
+        "cms-obgyn-7": [
+          "b1-q30"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Confidentiality",
+      "refs": {
+        "nbme12": [
+          "b9-q17"
+        ],
+        "nbme13": [
+          "b2-q4"
+        ],
+        "cms-fm-5": [
+          "b1-q22"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Chromosomal nondisjunction",
+      "refs": {
+        "nbme13": [
+          "b2-q3"
+        ],
+        "cms-psych-3": [
+          "b1-q35"
+        ],
+        "cms-psych-4": [
+          "b1-q20"
+        ],
+        "cms-obgyn-4": [
+          "b1-q21"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Mycoplasma pneumoniae",
+      "refs": {
+        "nbme13": [
+          "b2-q19"
+        ],
+        "cms-im-4": [
+          "b1-q36"
+        ],
+        "cms-fm-2": [
+          "b1-q32"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Surrogate decision-making",
+      "refs": {
+        "nbme13": [
+          "b3-q8",
+          "b6-q10"
+        ],
+        "nbme15": [
+          "b8-q11"
+        ],
+        "cms-im-4": [
+          "b1-q5"
+        ],
+        "cms-im-5": [
+          "b1-q20"
+        ],
+        "cms-psych-5": [
+          "b1-q9"
+        ],
+        "cms-fm-5": [
+          "b1-q20"
+        ]
+      },
+      "count": 7
+    },
+    {
+      "name": "Histamine signaling",
+      "refs": {
+        "nbme13": [
+          "b5-q9"
+        ],
+        "cms-im-5": [
+          "b1-q47"
+        ],
+        "cms-surg-6": [
+          "b1-q14"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Bulimia nervosa",
+      "refs": {
+        "nbme13": [
+          "b8-q2"
+        ],
+        "nbme15": [
+          "b5-q14"
+        ],
+        "cms-psych-4": [
+          "b1-q27"
+        ],
+        "cms-psych-5": [
+          "b1-q21"
+        ],
+        "cms-psych-6": [
+          "b1-q29"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Informed consent",
+      "refs": {
+        "nbme13": [
+          "b8-q8"
+        ],
+        "nbme14": [
+          "b7-q4"
+        ],
+        "cms-psych-6": [
+          "b1-q30"
+        ],
+        "cms-psych-7": [
+          "b1-q26"
+        ],
+        "cms-surg-3": [
+          "b1-q32"
+        ],
+        "cms-surg-6": [
+          "b1-q35"
+        ]
+      },
+      "count": 6
+    },
+    {
+      "name": "Common fibular nerve injury",
+      "refs": {
+        "nbme13": [
+          "b9-q7"
+        ],
+        "cms-neuro-4": [
+          "b1-q27"
+        ],
+        "cms-neuro-8": [
+          "b1-q37"
+        ],
+        "cms-surg-6": [
+          "b1-q33"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Medical error disclosure",
+      "refs": {
+        "nbme13": [
+          "b9-q14"
+        ],
+        "nbme15": [
+          "b9-q6"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Amyloidosis",
+      "refs": {
+        "nbme13": [
+          "b10-q3"
+        ],
+        "cms-psych-5": [
+          "b1-q48"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Coxsackievirus",
+      "refs": {
+        "nbme14": [
+          "b2-q2"
+        ],
+        "cms-fm-2": [
+          "b1-q34"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "α₁-antitrypsin deficiency",
+      "refs": {
+        "nbme14": [
+          "b4-q5"
+        ],
+        "nbme15": [
+          "b5-q5"
+        ],
+        "cms-im-4": [
+          "b1-q32"
+        ],
+        "cms-im-6": [
+          "b1-q17"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Growth hormone and acromegaly",
+      "refs": {
+        "nbme15": [
+          "b5-q9"
+        ],
+        "cms-im-3": [
+          "b1-q16"
+        ],
+        "cms-obgyn-5": [
+          "b1-q21"
+        ]
+      },
+      "count": 3
+    },
+    {
+      "name": "Heme synthesis and porphyria",
+      "refs": {
+        "cms-neuro-3": [
+          "b1-q40"
+        ],
+        "cms-neuro-5": [
+          "b1-q10"
+        ],
+        "cms-neuro-6": [
+          "b1-q8"
+        ],
+        "cms-neuro-7": [
+          "b1-q12"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Spinal cord tracts",
+      "refs": {
+        "cms-neuro-3": [
+          "b1-q47"
+        ],
+        "cms-neuro-5": [
+          "b1-q13"
+        ],
+        "cms-neuro-7": [
+          "b1-q11",
+          "b1-q26"
+        ],
+        "cms-im-5": [
+          "b1-q24"
+        ]
+      },
+      "count": 5
+    },
+    {
+      "name": "Baroreceptor reflex",
+      "refs": {
+        "cms-neuro-4": [
+          "b1-q47"
+        ],
+        "cms-neuro-6": [
+          "b1-q20"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Horner syndrome",
+      "refs": {
+        "cms-neuro-5": [
+          "b1-q43"
+        ],
+        "cms-surg-6": [
+          "b1-q7"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Brachial plexus injury",
+      "refs": {
+        "cms-neuro-7": [
+          "b1-q9"
+        ],
+        "cms-obgyn-3": [
+          "b1-q9"
+        ],
+        "cms-surg-6": [
+          "b1-q7",
+          "b1-q18"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Bone remodeling",
+      "refs": {
+        "cms-im-4": [
+          "b1-q18"
+        ],
+        "cms-obgyn-3": [
+          "b1-q14"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Loop diuretics",
+      "refs": {
+        "cms-im-6": [
+          "b1-q31"
+        ],
+        "cms-fm-5": [
+          "b1-q11"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Generalized anxiety disorder",
+      "refs": {
+        "cms-psych-3": [
+          "b1-q37"
+        ],
+        "cms-psych-4": [
+          "b1-q33"
+        ],
+        "cms-psych-6": [
+          "b1-q8"
+        ],
+        "cms-fm-5": [
+          "b1-q8"
+        ]
+      },
+      "count": 4
+    },
+    {
+      "name": "Pharmacokinetics and dosing",
+      "refs": {
+        "cms-psych-5": [
+          "b1-q36"
+        ],
+        "cms-psych-7": [
+          "b1-q32"
+        ]
+      },
+      "count": 2
+    },
+    {
+      "name": "Inherited thrombophilia",
+      "refs": {
+        "cms-obgyn-4": [
+          "b1-q24"
+        ],
+        "cms-obgyn-8": [
+          "b1-q47"
+        ]
+      },
+      "count": 2
+    }
+  ]
+}

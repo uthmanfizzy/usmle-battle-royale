@@ -69,3 +69,10 @@
 @media (max-width: 680px) {
   .nbc-views { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
 }
+.nbc-views.nbc-bank { margin-bottom: 12px; grid-template-columns: repeat(3, 1fr); }
+.nbc-preview .nb-text-preview > img { max-width: 100%; height: auto; }
+.nbc-preview .nb-text-preview { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .nbc-controls { flex-direction: column; align-items: stretch; }
+  .nbc-controls :is(input, select) { width: 100%; box-sizing: border-box; }
+}
