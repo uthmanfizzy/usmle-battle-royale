@@ -1218,6 +1218,19 @@ const CMS_FOLDERS = [
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
 ];
 
+function PracticeReference({ reference: { key, editedKey, note } }) {
+  return (
+    <details className="nb-q">
+      <summary style={{ cursor: 'pointer' }}>Show supplied answer and any notes</summary>
+      {!editedKey ? <p>Unverified key · <b>{key}</b>. The source marks this key as uncertain.</p>
+        : key === editedKey ? <p>Both supplied keys list <b>{key}</b>.</p>
+        : <p><strong>Conflicting answers</strong> · Original key {key} · Edited key {editedKey}</p>}
+      {note && <><h3 className="nb-sec-h">Historical note from the edited key</h3><p>{note}</p></>}
+      <p>For review only. These answers are unverified and may be outdated.</p>
+    </details>
+  );
+}
+
 function UnscoredForm({ form, onBack }) {
   const key = 'nb-practice:' + form.id;
   const [progress, setProgress] = useState(() => load(key, {}));
@@ -1226,6 +1239,8 @@ function UnscoredForm({ form, onBack }) {
   const top = useRef(null);
   const { index = 0, answers = {} } = progress[block?.id] || {};
   const q = block?.practice[index];
+  const letter = i => String.fromCharCode(65 + i);
+  const totalAnswered = form.blocks.reduce((sum, b) => sum + Object.keys(progress[b.id]?.answers || {}).length, 0);
 
   useEffect(() => {
     top.current?.scrollIntoView({ block: 'start' });
@@ -1250,6 +1265,7 @@ function UnscoredForm({ form, onBack }) {
         <header className="nb-hero">
           <h1><span className="nb-grad">{form.name}</span></h1>
           <p>{form.blurb}</p>
+          <p>{totalAnswered} of {form.count} answered on this browser · {form.count - totalAnswered} remaining</p>
         </header>
         <div className="nb-cards nb-cards--blocks">
           {form.blocks.map((b, i) => {
@@ -1269,7 +1285,7 @@ function UnscoredForm({ form, onBack }) {
           <label>{form.name} · {block.name} · Question{' '}
             <select value={index} onChange={e => remember(Number(e.target.value))}>
               {block.practice.map((item, i) => <option key={item.id} value={i}>
-                {i + 1} {answers[item.id] == null ? '—' : LETTERS[answers[item.id]]}
+                {i + 1} {answers[item.id] == null ? '—' : letter(answers[item.id])}
               </option>)}
             </select> of {block.practice.length}
           </label>
@@ -1278,24 +1294,25 @@ function UnscoredForm({ form, onBack }) {
         <section className="nb-q" aria-label={q.topic}>
           <p className="nb-stem">{q.stem}</p>
           <OriginalScan key={q.id} q={q} />
-          <ol className="nb-opts">
+          <ol className="nb-opts" style={q.reference ? { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(64px, 1fr))' } : undefined}>
             {q.options.map((option, i) => {
               const selected = answers[q.id] === i;
               return (
                 <li key={i} className={'nb-opt' + (selected ? ' is-chosen' : '')} style={{ '--i': i }}>
-                  <button type="button" className="nb-opt-btn" aria-pressed={selected} onClick={() => {
+                  <button type="button" className="nb-opt-btn" aria-label={q.reference ? option.t : undefined} aria-pressed={selected} onClick={() => {
                     const next = { ...answers };
                     if (selected) delete next[q.id];
                     else next[q.id] = i;
                     remember(index, next);
                   }}>
-                    <span className="nb-opt-letter">{LETTERS[i]}</span>
-                    <span className="nb-opt-text">{option.t}</span>
+                    <span className="nb-opt-letter">{letter(i)}</span>
+                    {!q.reference && <span className="nb-opt-text">{option.t}</span>}
                   </button>
                 </li>
               );
             })}
           </ol>
+          {q.reference && <PracticeReference key={q.id} reference={q.reference} />}
         </section>
         <div className="nb-topline">
           <button type="button" className="nb-btn nb-btn--ghost" disabled={!index} onClick={() => remember(index - 1)}>← Previous</button>
@@ -1489,8 +1506,8 @@ export default function Nbme({ onExit }) {
             <span className="nb-hero-badge" aria-hidden="true">📋</span>
             <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · Self-assessment</span>
             <h1>{step1 ? 'NBMEs' : 'NBME/CMS'} <span className="nb-grad">Practice Forms</span></h1>
-            <NbmeQuestionExport forms={step1 ? STEP1_NBME_FORMS.filter(f => !f.unscored) : NBME_FORMS} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
-            {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Learn each form question by question with clue-by-clue explanations, or sit it under real exam timing.</p>}
+            <NbmeQuestionExport forms={(step1 ? STEP1_NBME_FORMS : NBME_FORMS).filter(f => !f.unscored)} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
+            {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Choose a scored form for timed practice and analysis, or review the original scans in an unscored form.</p>}
           </header>
           {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
@@ -1520,7 +1537,7 @@ export default function Nbme({ onExit }) {
                       <span className="nb-card-chip">{f.unscored ? 'Unscored' : 'Open'}</span>
                       <span className="nb-card-num">{f.badge ?? f.name.replace('NBME ', '')}</span>
                       <span className="nb-card-name">{f.name}</span>
-                      <span className="nb-card-sub">{step1 ? (f.blockCount ?? 4) + ' blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
+                      <span className="nb-card-sub">{step1 || f.unscored ? (f.blockCount ?? 4) + ' blocks · ' + f.count + ' questions' : Math.ceil(f.count / BLOCK_SIZE) + ' blocks ready'}</span>
                       <span className="nb-card-cta" aria-live="polite">{forms.pending === f.id ? 'Loading…' : 'Open form'} <span aria-hidden="true">→</span></span>
                     </button>
                   ) : (

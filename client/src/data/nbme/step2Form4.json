@@ -1,0 +1,6947 @@
+[
+  {
+    "id": "b1",
+    "name": "Block 1",
+    "questions": [],
+    "practice": [
+      {
+        "id": "sec1-q01",
+        "sourceNumber": 1,
+        "topic": "Section 1 / Question 1",
+        "stem": "Section 1 · Question 1",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 1,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "recurrent candidal infections → impaired cell mediated immunity"
+        }
+      },
+      {
+        "id": "sec1-q02",
+        "sourceNumber": 2,
+        "topic": "Section 1 / Question 2",
+        "stem": "Section 1 · Question 2",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 2,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "reassuring pattern"
+        }
+      },
+      {
+        "id": "sec1-q03",
+        "sourceNumber": 3,
+        "topic": "Section 1 / Question 3",
+        "stem": "Section 1 · Question 3",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 3,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "normal pressure hydrocephalus → impairment of the higher mental control of the bladder which basically inhibits the voiding reflex"
+        }
+      },
+      {
+        "id": "sec1-q04",
+        "sourceNumber": 4,
+        "topic": "Section 1 / Question 4",
+        "stem": "Section 1 · Question 4",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 4,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "post-streptococcal acute glomerulonephritis"
+        }
+      },
+      {
+        "id": "sec1-q05",
+        "sourceNumber": 5,
+        "topic": "Section 1 / Question 5",
+        "stem": "Section 1 · Question 5",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 5,
+          "width": 955,
+          "height": 279
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "hostility towards authority without gross moral violations"
+        }
+      },
+      {
+        "id": "sec1-q06",
+        "sourceNumber": 6,
+        "topic": "Section 1 / Question 6",
+        "stem": "Section 1 · Question 6",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 6,
+          "width": 955,
+          "height": 243
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "high BP plus papilledema"
+        }
+      },
+      {
+        "id": "sec1-q07",
+        "sourceNumber": 7,
+        "topic": "Section 1 / Question 7",
+        "stem": "Section 1 · Question 7",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 7,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "Multiple sclerosis"
+        }
+      },
+      {
+        "id": "sec1-q08",
+        "sourceNumber": 8,
+        "topic": "Section 1 / Question 8",
+        "stem": "Section 1 · Question 8",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 8,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "the patient is psychotic so her demand for an abortion cannot be allowed. Haloperidol can be used in pregnancy if the benefit to the mother clearly outweighs the potential fetal risk"
+        }
+      },
+      {
+        "id": "sec1-q09",
+        "sourceNumber": 9,
+        "topic": "Section 1 / Question 9",
+        "stem": "Section 1 · Question 9",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 9,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Crohn's disease predisposes to fibrotic strictures"
+        }
+      },
+      {
+        "id": "sec1-q10",
+        "sourceNumber": 10,
+        "topic": "Section 1 / Question 10",
+        "stem": "Section 1 · Question 10",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 10,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Slipped capital femoral epiphysis"
+        }
+      },
+      {
+        "id": "sec1-q11",
+        "sourceNumber": 11,
+        "topic": "Section 1 / Question 11",
+        "stem": "Section 1 · Question 11",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 11,
+          "width": 955,
+          "height": 387
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "RSV infection"
+        }
+      },
+      {
+        "id": "sec1-q12",
+        "sourceNumber": 12,
+        "topic": "Section 1 / Question 12",
+        "stem": "Section 1 · Question 12",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 12,
+          "width": 955,
+          "height": 357
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "facial edema – linked with history of food intake"
+        }
+      },
+      {
+        "id": "sec1-q13",
+        "sourceNumber": 13,
+        "topic": "Section 1 / Question 13",
+        "stem": "Section 1 · Question 13",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 13,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "hint: irregular mobile mass in the right upper quadrant"
+        }
+      },
+      {
+        "id": "sec1-q14",
+        "sourceNumber": 14,
+        "topic": "Section 1 / Question 14",
+        "stem": "Section 1 · Question 14",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 14,
+          "width": 955,
+          "height": 410
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "blood cultures to confirm endocarditis. Blood cultures should always be collected before antibiotic treatment begins."
+        }
+      },
+      {
+        "id": "sec1-q15",
+        "sourceNumber": 15,
+        "topic": "Section 1 / Question 15",
+        "stem": "Section 1 · Question 15",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 15,
+          "width": 955,
+          "height": 689
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "chronic pancreatitis. amylase and lipase may or may not be elevated. pancreatic enzyme replacement therapy to relieve steatorrhea."
+        }
+      },
+      {
+        "id": "sec1-q16",
+        "sourceNumber": 16,
+        "topic": "Section 1 / Question 16",
+        "stem": "Section 1 · Question 16",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 16,
+          "width": 955,
+          "height": 592
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "increased intracranial pressure plus growth retardation plus visual difficulty → craniopharyngioma fits"
+        }
+      },
+      {
+        "id": "sec1-q17",
+        "sourceNumber": 17,
+        "topic": "Section 1 / Question 17",
+        "stem": "Section 1 · Question 17",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 17,
+          "width": 955,
+          "height": 349
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F",
+          "note": "joint aspiration → first step in management of a swollen, tender joint"
+        }
+      },
+      {
+        "id": "sec1-q18",
+        "sourceNumber": 18,
+        "topic": "Section 1 / Question 18",
+        "stem": "Section 1 · Question 18",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 18,
+          "width": 955,
+          "height": 319
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "D",
+          "note": "NSAIDS (Osgood – Schlatter Disease: Osteochondrosis of the tibial tubercle Tx: Kaplan notes say immobilization of the knee in an extension (or ) Cylinder cast for 4 – 6 weeks. Books also mention NSAIDs as part of treatment. Apparently the correct answer on online NBME, informed by a commenter, is D - NSAIDs)"
+        }
+      },
+      {
+        "id": "sec1-q19",
+        "sourceNumber": 19,
+        "topic": "Section 1 / Question 19",
+        "stem": "Section 1 · Question 19",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 19,
+          "width": 955,
+          "height": 359
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "pulmonary embolism, Spiral CT scan preferred over pulmonary angiography"
+        }
+      },
+      {
+        "id": "sec1-q20",
+        "sourceNumber": 20,
+        "topic": "Section 1 / Question 20",
+        "stem": "Section 1 · Question 20",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 20,
+          "width": 955,
+          "height": 390
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "restrictive pattern on PFTs"
+        }
+      },
+      {
+        "id": "sec1-q21",
+        "sourceNumber": 21,
+        "topic": "Section 1 / Question 21",
+        "stem": "Section 1 · Question 21",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 21,
+          "width": 955,
+          "height": 223
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Intussception → contrast enema is diagnostic and therapeutic"
+        }
+      },
+      {
+        "id": "sec1-q22",
+        "sourceNumber": 22,
+        "topic": "Section 1 / Question 22",
+        "stem": "Section 1 · Question 22",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 22,
+          "width": 955,
+          "height": 228
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "oral-esophageal candidiasis in HIV → Fluconazole"
+        }
+      },
+      {
+        "id": "sec1-q23",
+        "sourceNumber": 23,
+        "topic": "Section 1 / Question 23",
+        "stem": "Section 1 · Question 23",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 23,
+          "width": 955,
+          "height": 497
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "Diabetes mellitus"
+        }
+      },
+      {
+        "id": "sec1-q24",
+        "sourceNumber": 24,
+        "topic": "Section 1 / Question 24",
+        "stem": "Section 1 · Question 24",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 24,
+          "width": 955,
+          "height": 354
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Febrile neutropenia"
+        }
+      },
+      {
+        "id": "sec1-q25",
+        "sourceNumber": 25,
+        "topic": "Section 1 / Question 25",
+        "stem": "Section 1 · Question 25",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 25,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec1-q26",
+        "sourceNumber": 26,
+        "topic": "Section 1 / Question 26",
+        "stem": "Section 1 · Question 26",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 26,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "only 40% of original participants remain"
+        }
+      },
+      {
+        "id": "sec1-q27",
+        "sourceNumber": 27,
+        "topic": "Section 1 / Question 27",
+        "stem": "Section 1 · Question 27",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 27,
+          "width": 955,
+          "height": 307
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F",
+          "note": "patient was well-controlled on Paroxetine → best option is to resume it"
+        }
+      },
+      {
+        "id": "sec1-q28",
+        "sourceNumber": 28,
+        "topic": "Section 1 / Question 28",
+        "stem": "Section 1 · Question 28",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 28,
+          "width": 955,
+          "height": 282
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "hint: masses vary in size with her menstrual cycle"
+        }
+      },
+      {
+        "id": "sec1-q29",
+        "sourceNumber": 29,
+        "topic": "Section 1 / Question 29",
+        "stem": "Section 1 · Question 29",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 29,
+          "width": 955,
+          "height": 187
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec1-q30",
+        "sourceNumber": 30,
+        "topic": "Section 1 / Question 30",
+        "stem": "Section 1 · Question 30",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 30,
+          "width": 955,
+          "height": 208
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "diastolic decrescendo murmur"
+        }
+      },
+      {
+        "id": "sec1-q31",
+        "sourceNumber": 31,
+        "topic": "Section 1 / Question 31",
+        "stem": "Section 1 · Question 31",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 31,
+          "width": 955,
+          "height": 319
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Systolic murmur radiating to carotids is classic for aortic stenosis."
+        }
+      },
+      {
+        "id": "sec1-q32",
+        "sourceNumber": 32,
+        "topic": "Section 1 / Question 32",
+        "stem": "Section 1 · Question 32",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 32,
+          "width": 955,
+          "height": 242
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Metronidazole for pseudomembranous colitis"
+        }
+      },
+      {
+        "id": "sec1-q33",
+        "sourceNumber": 33,
+        "topic": "Section 1 / Question 33",
+        "stem": "Section 1 · Question 33",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 33,
+          "width": 955,
+          "height": 250
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec1-q34",
+        "sourceNumber": 34,
+        "topic": "Section 1 / Question 34",
+        "stem": "Section 1 · Question 34",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 34,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "L to R shunt → increased pulmonary blood flow"
+        }
+      },
+      {
+        "id": "sec1-q35",
+        "sourceNumber": 35,
+        "topic": "Section 1 / Question 35",
+        "stem": "Section 1 · Question 35",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 35,
+          "width": 955,
+          "height": 399
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "subarachnoid haemorrhage can lead to diabetes insipidus"
+        }
+      },
+      {
+        "id": "sec1-q36",
+        "sourceNumber": 36,
+        "topic": "Section 1 / Question 36",
+        "stem": "Section 1 · Question 36",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 36,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F",
+          "note": "vitamin D supplementation is recommended for all breastfed infants"
+        }
+      },
+      {
+        "id": "sec1-q37",
+        "sourceNumber": 37,
+        "topic": "Section 1 / Question 37",
+        "stem": "Section 1 · Question 37",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 37,
+          "width": 955,
+          "height": 298
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "patient fulfills criteria of Major Depression. Note the marked anhedonia → no longer enjoys the taste of food"
+        }
+      },
+      {
+        "id": "sec1-q38",
+        "sourceNumber": 38,
+        "topic": "Section 1 / Question 38",
+        "stem": "Section 1 · Question 38",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 38,
+          "width": 955,
+          "height": 462
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "von Willibrand disease"
+        }
+      },
+      {
+        "id": "sec1-q39",
+        "sourceNumber": 39,
+        "topic": "Section 1 / Question 39",
+        "stem": "Section 1 · Question 39",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 39,
+          "width": 955,
+          "height": 279
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "specific trigger, doesn't fulfill criteria of Major Depression"
+        }
+      },
+      {
+        "id": "sec1-q40",
+        "sourceNumber": 40,
+        "topic": "Section 1 / Question 40",
+        "stem": "Section 1 · Question 40",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 40,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Urge incontinence"
+        }
+      },
+      {
+        "id": "sec1-q41",
+        "sourceNumber": 41,
+        "topic": "Section 1 / Question 41",
+        "stem": "Section 1 · Question 41",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 41,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "N0 M0 indicates that the tumor removal was most likely complete, therefore metastatic diseases is unlikely. Plus patient's smoking history also is risk factor for primary lung cancer."
+        }
+      },
+      {
+        "id": "sec1-q42",
+        "sourceNumber": 42,
+        "topic": "Section 1 / Question 42",
+        "stem": "Section 1 · Question 42",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 42,
+          "width": 955,
+          "height": 184
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Hemochromatosis"
+        }
+      },
+      {
+        "id": "sec1-q43",
+        "sourceNumber": 43,
+        "topic": "Section 1 / Question 43",
+        "stem": "Section 1 · Question 43",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 43,
+          "width": 955,
+          "height": 396
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec1-q44",
+        "sourceNumber": 44,
+        "topic": "Section 1 / Question 44",
+        "stem": "Section 1 · Question 44",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 44,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "alzeimer's Dementia"
+        }
+      },
+      {
+        "id": "sec1-q45",
+        "sourceNumber": 45,
+        "topic": "Section 1 / Question 45",
+        "stem": "Section 1 · Question 45",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 45,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Postal worker → high risk for bioterrorism. Cutaneous anthrax eschar is characteristic"
+        }
+      },
+      {
+        "id": "sec1-q46",
+        "sourceNumber": 46,
+        "topic": "Section 1 / Question 46",
+        "stem": "Section 1 · Question 46",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 46,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "ankle edema → well known side effect of Nifedipine"
+        }
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "name": "Block 2",
+    "questions": [],
+    "practice": [
+      {
+        "id": "sec2-q01",
+        "sourceNumber": 1,
+        "topic": "Section 2 / Question 1",
+        "stem": "Section 2 · Question 1",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 47,
+          "width": 955,
+          "height": 389
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "positive ANA and dsDNA"
+        }
+      },
+      {
+        "id": "sec2-q02",
+        "sourceNumber": 2,
+        "topic": "Section 2 / Question 2",
+        "stem": "Section 2 · Question 2",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 48,
+          "width": 955,
+          "height": 585
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "ST elevation on ECG at lead 2 3 AvF"
+        }
+      },
+      {
+        "id": "sec2-q03",
+        "sourceNumber": 3,
+        "topic": "Section 2 / Question 3",
+        "stem": "Section 2 · Question 3",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 49,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "Tension pneumothorax"
+        }
+      },
+      {
+        "id": "sec2-q04",
+        "sourceNumber": 4,
+        "topic": "Section 2 / Question 4",
+        "stem": "Section 2 · Question 4",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 50,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "handwashing practices."
+        }
+      },
+      {
+        "id": "sec2-q05",
+        "sourceNumber": 5,
+        "topic": "Section 2 / Question 5",
+        "stem": "Section 2 · Question 5",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 51,
+          "width": 955,
+          "height": 279
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Naproxen → nephrotoxicity"
+        }
+      },
+      {
+        "id": "sec2-q06",
+        "sourceNumber": 6,
+        "topic": "Section 2 / Question 6",
+        "stem": "Section 2 · Question 6",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 52,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec2-q07",
+        "sourceNumber": 7,
+        "topic": "Section 2 / Question 7",
+        "stem": "Section 2 · Question 7",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 53,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "looks like alcohol withdrawal"
+        }
+      },
+      {
+        "id": "sec2-q08",
+        "sourceNumber": 8,
+        "topic": "Section 2 / Question 8",
+        "stem": "Section 2 · Question 8",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 54,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Hydatidiform mole"
+        }
+      },
+      {
+        "id": "sec2-q09",
+        "sourceNumber": 9,
+        "topic": "Section 2 / Question 9",
+        "stem": "Section 2 · Question 9",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 55,
+          "width": 955,
+          "height": 209
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "obesity, papilledema, bifrontal headaches"
+        }
+      },
+      {
+        "id": "sec2-q10",
+        "sourceNumber": 10,
+        "topic": "Section 2 / Question 10",
+        "stem": "Section 2 · Question 10",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 56,
+          "width": 955,
+          "height": 494
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "hyperkalemia with ECG changes → Ca Gluconate"
+        }
+      },
+      {
+        "id": "sec2-q11",
+        "sourceNumber": 11,
+        "topic": "Section 2 / Question 11",
+        "stem": "Section 2 · Question 11",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 57,
+          "width": 955,
+          "height": 269
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "GI obstruction, first step NG decompression"
+        }
+      },
+      {
+        "id": "sec2-q12",
+        "sourceNumber": 12,
+        "topic": "Section 2 / Question 12",
+        "stem": "Section 2 · Question 12",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 58,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "depression history – mania episode now"
+        }
+      },
+      {
+        "id": "sec2-q13",
+        "sourceNumber": 13,
+        "topic": "Section 2 / Question 13",
+        "stem": "Section 2 · Question 13",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 59,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A"
+        }
+      },
+      {
+        "id": "sec2-q14",
+        "sourceNumber": 14,
+        "topic": "Section 2 / Question 14",
+        "stem": "Section 2 · Question 14",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 60,
+          "width": 955,
+          "height": 288
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "A",
+          "note": "2 year h/o productive cough → Chronic Bronchitis. O2 sat: 90% → Blue Bloater"
+        }
+      },
+      {
+        "id": "sec2-q15",
+        "sourceNumber": 15,
+        "topic": "Section 2 / Question 15",
+        "stem": "Section 2 · Question 15",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 61,
+          "width": 955,
+          "height": 231
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "smoking is a contraindication for OCPs"
+        }
+      },
+      {
+        "id": "sec2-q16",
+        "sourceNumber": 16,
+        "topic": "Section 2 / Question 16",
+        "stem": "Section 2 · Question 16",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 62,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Foreign body ingestion → bronchoscopy"
+        }
+      },
+      {
+        "id": "sec2-q17",
+        "sourceNumber": 17,
+        "topic": "Section 2 / Question 17",
+        "stem": "Section 2 · Question 17",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 63,
+          "width": 955,
+          "height": 702
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          },
+          {
+            "t": "Option L"
+          },
+          {
+            "t": "Option M"
+          }
+        ],
+        "reference": {
+          "key": "M",
+          "editedKey": "M",
+          "note": "low TSH high blood pressure"
+        }
+      },
+      {
+        "id": "sec2-q18",
+        "sourceNumber": 18,
+        "topic": "Section 2 / Question 18",
+        "stem": "Section 2 · Question 18",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 64,
+          "width": 955,
+          "height": 211
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Isoniazid neurotoxicity preventable by administration of B6"
+        }
+      },
+      {
+        "id": "sec2-q19",
+        "sourceNumber": 19,
+        "topic": "Section 2 / Question 19",
+        "stem": "Section 2 · Question 19",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 65,
+          "width": 955,
+          "height": 475
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "hyperglycemia can cause hyponatremia"
+        }
+      },
+      {
+        "id": "sec2-q20",
+        "sourceNumber": 20,
+        "topic": "Section 2 / Question 20",
+        "stem": "Section 2 · Question 20",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 66,
+          "width": 955,
+          "height": 317
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "elderly patient, hematocrit too low, transfuse RBC. We don't use 5% Dextrose water or 0.45% saline for resuscitation, we use 0.9% Saline, which isn't given among options"
+        }
+      },
+      {
+        "id": "sec2-q21",
+        "sourceNumber": 21,
+        "topic": "Section 2 / Question 21",
+        "stem": "Section 2 · Question 21",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 67,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "oral + genital ulcers plus erythema nodosum"
+        }
+      },
+      {
+        "id": "sec2-q22",
+        "sourceNumber": 22,
+        "topic": "Section 2 / Question 22",
+        "stem": "Section 2 · Question 22",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 68,
+          "width": 955,
+          "height": 248
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Erysipelas"
+        }
+      },
+      {
+        "id": "sec2-q23",
+        "sourceNumber": 23,
+        "topic": "Section 2 / Question 23",
+        "stem": "Section 2 · Question 23",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 69,
+          "width": 955,
+          "height": 585
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "MRI shows a mass obstructing CSF outflow from the ventricles. Choice E is wrong. Choroid plexus papilloma most commonly occurs in Children, and even Choroid plexus papilloma itself can cause obstruction to CSF flow depending on its location"
+        }
+      },
+      {
+        "id": "sec2-q24",
+        "sourceNumber": 24,
+        "topic": "Section 2 / Question 24",
+        "stem": "Section 2 · Question 24",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 70,
+          "width": 955,
+          "height": 734
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "cystic fibrosis"
+        }
+      },
+      {
+        "id": "sec2-q25",
+        "sourceNumber": 25,
+        "topic": "Section 2 / Question 25",
+        "stem": "Section 2 · Question 25",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 71,
+          "width": 955,
+          "height": 440
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Endometriosis. Clues → infertility, dysparunea"
+        }
+      },
+      {
+        "id": "sec2-q26",
+        "sourceNumber": 26,
+        "topic": "Section 2 / Question 26",
+        "stem": "Section 2 · Question 26",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 72,
+          "width": 955,
+          "height": 453
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec2-q27",
+        "sourceNumber": 27,
+        "topic": "Section 2 / Question 27",
+        "stem": "Section 2 · Question 27",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 73,
+          "width": 955,
+          "height": 451
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "skin hyperpigmentation"
+        }
+      },
+      {
+        "id": "sec2-q28",
+        "sourceNumber": 28,
+        "topic": "Section 2 / Question 28",
+        "stem": "Section 2 · Question 28",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 74,
+          "width": 955,
+          "height": 588
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "typical position of venous ulcers – skin discolouration (lipodermatosclerosis) plus there r varicose vein near the knees if u look closely"
+        }
+      },
+      {
+        "id": "sec2-q29",
+        "sourceNumber": 29,
+        "topic": "Section 2 / Question 29",
+        "stem": "Section 2 · Question 29",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 75,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "NSAID induced (pseudo)allergic reaction. Avoid aspirin"
+        }
+      },
+      {
+        "id": "sec2-q30",
+        "sourceNumber": 30,
+        "topic": "Section 2 / Question 30",
+        "stem": "Section 2 · Question 30",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 76,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "C",
+          "note": "best option"
+        }
+      },
+      {
+        "id": "sec2-q31",
+        "sourceNumber": 31,
+        "topic": "Section 2 / Question 31",
+        "stem": "Section 2 · Question 31",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 77,
+          "width": 955,
+          "height": 327
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "peripheral arterial disease makes atherosclerotic process most likely"
+        }
+      },
+      {
+        "id": "sec2-q32",
+        "sourceNumber": 32,
+        "topic": "Section 2 / Question 32",
+        "stem": "Section 2 · Question 32",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 78,
+          "width": 955,
+          "height": 247
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "essential tremor → propranolol"
+        }
+      },
+      {
+        "id": "sec2-q33",
+        "sourceNumber": 33,
+        "topic": "Section 2 / Question 33",
+        "stem": "Section 2 · Question 33",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 79,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "poorly controlled HTN → increased risk of MI"
+        }
+      },
+      {
+        "id": "sec2-q34",
+        "sourceNumber": 34,
+        "topic": "Section 2 / Question 34",
+        "stem": "Section 2 · Question 34",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 80,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "CA of head of pancreas"
+        }
+      },
+      {
+        "id": "sec2-q35",
+        "sourceNumber": 35,
+        "topic": "Section 2 / Question 35",
+        "stem": "Section 2 · Question 35",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 81,
+          "width": 955,
+          "height": 270
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "most common agent of septic arthritis→ staph aureus"
+        }
+      },
+      {
+        "id": "sec2-q36",
+        "sourceNumber": 36,
+        "topic": "Section 2 / Question 36",
+        "stem": "Section 2 · Question 36",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 82,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "mitotic figures means high proliferation, plus infiltrating into surrounding muscle"
+        }
+      },
+      {
+        "id": "sec2-q37",
+        "sourceNumber": 37,
+        "topic": "Section 2 / Question 37",
+        "stem": "Section 2 · Question 37",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 83,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "long-standing lymphedema → lymphangiosarcoma"
+        }
+      },
+      {
+        "id": "sec2-q38",
+        "sourceNumber": 38,
+        "topic": "Section 2 / Question 38",
+        "stem": "Section 2 · Question 38",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 84,
+          "width": 955,
+          "height": 472
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "avoid permanent/prolonged catheterization wherever possible"
+        }
+      },
+      {
+        "id": "sec2-q39",
+        "sourceNumber": 39,
+        "topic": "Section 2 / Question 39",
+        "stem": "Section 2 · Question 39",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 85,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "shallow respiration,"
+        }
+      },
+      {
+        "id": "sec2-q40",
+        "sourceNumber": 40,
+        "topic": "Section 2 / Question 40",
+        "stem": "Section 2 · Question 40",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 86,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Nursemaid's elbow, radial head subluxation. treatment is gentle supination and flexion"
+        }
+      },
+      {
+        "id": "sec2-q41",
+        "sourceNumber": 41,
+        "topic": "Section 2 / Question 41",
+        "stem": "Section 2 · Question 41",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 87,
+          "width": 955,
+          "height": 468
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "heptic amboebiasis"
+        }
+      },
+      {
+        "id": "sec2-q42",
+        "sourceNumber": 42,
+        "topic": "Section 2 / Question 42",
+        "stem": "Section 2 · Question 42",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 88,
+          "width": 955,
+          "height": 302
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "I",
+          "editedKey": "I",
+          "note": "travel history plus fever and splenomegaly→ suspect malaria"
+        }
+      },
+      {
+        "id": "sec2-q43",
+        "sourceNumber": 43,
+        "topic": "Section 2 / Question 43",
+        "stem": "Section 2 · Question 43",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 89,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec2-q44",
+        "sourceNumber": 44,
+        "topic": "Section 2 / Question 44",
+        "stem": "Section 2 · Question 44",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 90,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "diffuse enlarged uterus → adenomyosis, in contrast, leiomyoma has asymmetrically enlarged uterus"
+        }
+      },
+      {
+        "id": "sec2-q45",
+        "sourceNumber": 45,
+        "topic": "Section 2 / Question 45",
+        "stem": "Section 2 · Question 45",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 91,
+          "width": 955,
+          "height": 228
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "pt is already on TMP SMX, so less chance of pneumocystis, and this is lobar pneumonia, pneumocystis shows interstitial pneumomnia→ bilateral infiltrates on x ray"
+        }
+      },
+      {
+        "id": "sec2-q46",
+        "sourceNumber": 46,
+        "topic": "Section 2 / Question 46",
+        "stem": "Section 2 · Question 46",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 92,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "A",
+          "note": "warm compresses would provide most quick symptomatic benefit. Compression stockings and enoxaparin therapy are valid options but would not help with the pain."
+        }
+      }
+    ]
+  },
+  {
+    "id": "b3",
+    "name": "Block 3",
+    "questions": [],
+    "practice": [
+      {
+        "id": "sec3-q01",
+        "sourceNumber": 1,
+        "topic": "Section 3 / Question 1",
+        "stem": "Section 3 · Question 1",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 93,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Fragile X syndrome"
+        }
+      },
+      {
+        "id": "sec3-q02",
+        "sourceNumber": 2,
+        "topic": "Section 3 / Question 2",
+        "stem": "Section 3 · Question 2",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 94,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "Neuroleptic Malignant Syndrome"
+        }
+      },
+      {
+        "id": "sec3-q03",
+        "sourceNumber": 3,
+        "topic": "Section 3 / Question 3",
+        "stem": "Section 3 · Question 3",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 95,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "small cell carcinoma → SIADH"
+        }
+      },
+      {
+        "id": "sec3-q04",
+        "sourceNumber": 4,
+        "topic": "Section 3 / Question 4",
+        "stem": "Section 3 · Question 4",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 96,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "pt took medoxyprogesterone intermittently means she is on oestrogen therapy alone for some time and now she is having post-menopausal bleeding, we need to rule out Ca endometrium"
+        }
+      },
+      {
+        "id": "sec3-q05",
+        "sourceNumber": 5,
+        "topic": "Section 3 / Question 5",
+        "stem": "Section 3 · Question 5",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 97,
+          "width": 955,
+          "height": 320
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec3-q06",
+        "sourceNumber": 6,
+        "topic": "Section 3 / Question 6",
+        "stem": "Section 3 · Question 6",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 98,
+          "width": 955,
+          "height": 250
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "clue: she comes in the fall"
+        }
+      },
+      {
+        "id": "sec3-q07",
+        "sourceNumber": 7,
+        "topic": "Section 3 / Question 7",
+        "stem": "Section 3 · Question 7",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 99,
+          "width": 955,
+          "height": 443
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "5mins after giving penicillin"
+        }
+      },
+      {
+        "id": "sec3-q08",
+        "sourceNumber": 8,
+        "topic": "Section 3 / Question 8",
+        "stem": "Section 3 · Question 8",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 100,
+          "width": 955,
+          "height": 229
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "The most common cause of lymphangitis in humans is Streptococcus pyogenes"
+        }
+      },
+      {
+        "id": "sec3-q09",
+        "sourceNumber": 9,
+        "topic": "Section 3 / Question 9",
+        "stem": "Section 3 · Question 9",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 101,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "dorsum of the foot sensory supply is peroneal N"
+        }
+      },
+      {
+        "id": "sec3-q10",
+        "sourceNumber": 10,
+        "topic": "Section 3 / Question 10",
+        "stem": "Section 3 · Question 10",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 102,
+          "width": 955,
+          "height": 207
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "neonatal tetanus"
+        }
+      },
+      {
+        "id": "sec3-q11",
+        "sourceNumber": 11,
+        "topic": "Section 3 / Question 11",
+        "stem": "Section 3 · Question 11",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 103,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Dextrose water is not used for resuscitation; use normal saline or ringer lactate"
+        }
+      },
+      {
+        "id": "sec3-q12",
+        "sourceNumber": 12,
+        "topic": "Section 3 / Question 12",
+        "stem": "Section 3 · Question 12",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 104,
+          "width": 955,
+          "height": 501
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "selenium sulfide shampoo can be used for treatment of tinea versicolor"
+        }
+      },
+      {
+        "id": "sec3-q13",
+        "sourceNumber": 13,
+        "topic": "Section 3 / Question 13",
+        "stem": "Section 3 · Question 13",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 105,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "long bone fracture"
+        }
+      },
+      {
+        "id": "sec3-q14",
+        "sourceNumber": 14,
+        "topic": "Section 3 / Question 14",
+        "stem": "Section 3 · Question 14",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 106,
+          "width": 955,
+          "height": 370
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "young female, low platelet count, absent other physical findings"
+        }
+      },
+      {
+        "id": "sec3-q15",
+        "sourceNumber": 15,
+        "topic": "Section 3 / Question 15",
+        "stem": "Section 3 · Question 15",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 107,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "postpartum, sudden onset of dyspnea after ambulataion, hypoxia"
+        }
+      },
+      {
+        "id": "sec3-q16",
+        "sourceNumber": 16,
+        "topic": "Section 3 / Question 16",
+        "stem": "Section 3 · Question 16",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 108,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "look for air under the diaphragm"
+        }
+      },
+      {
+        "id": "sec3-q17",
+        "sourceNumber": 17,
+        "topic": "Section 3 / Question 17",
+        "stem": "Section 3 · Question 17",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 109,
+          "width": 955,
+          "height": 421
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "It cannot be excessive Vitamin D because serum phosphorus is below normal"
+        }
+      },
+      {
+        "id": "sec3-q18",
+        "sourceNumber": 18,
+        "topic": "Section 3 / Question 18",
+        "stem": "Section 3 · Question 18",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 110,
+          "width": 955,
+          "height": 186
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "diabetes nephropathy, microalbuminuria"
+        }
+      },
+      {
+        "id": "sec3-q19",
+        "sourceNumber": 19,
+        "topic": "Section 3 / Question 19",
+        "stem": "Section 3 · Question 19",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 111,
+          "width": 955,
+          "height": 226
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "travel, abdominal bloating, steatorrheoa"
+        }
+      },
+      {
+        "id": "sec3-q20",
+        "sourceNumber": 20,
+        "topic": "Section 3 / Question 20",
+        "stem": "Section 3 · Question 20",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 112,
+          "width": 955,
+          "height": 405
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          },
+          {
+            "t": "Option L"
+          },
+          {
+            "t": "Option M"
+          },
+          {
+            "t": "Option N"
+          },
+          {
+            "t": "Option O"
+          },
+          {
+            "t": "Option P"
+          },
+          {
+            "t": "Option Q"
+          },
+          {
+            "t": "Option R"
+          },
+          {
+            "t": "Option S"
+          },
+          {
+            "t": "Option T"
+          }
+        ],
+        "reference": {
+          "key": "Q",
+          "editedKey": "Q",
+          "note": "rings on Prussian blue"
+        }
+      },
+      {
+        "id": "sec3-q21",
+        "sourceNumber": 21,
+        "topic": "Section 3 / Question 21",
+        "stem": "Section 3 · Question 21",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 113,
+          "width": 955,
+          "height": 397
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          },
+          {
+            "t": "Option L"
+          },
+          {
+            "t": "Option M"
+          },
+          {
+            "t": "Option N"
+          },
+          {
+            "t": "Option O"
+          },
+          {
+            "t": "Option P"
+          },
+          {
+            "t": "Option Q"
+          },
+          {
+            "t": "Option R"
+          },
+          {
+            "t": "Option S"
+          },
+          {
+            "t": "Option T"
+          }
+        ],
+        "reference": {
+          "key": "H",
+          "editedKey": "H",
+          "note": "anemia on chronic renal failure"
+        }
+      },
+      {
+        "id": "sec3-q22",
+        "sourceNumber": 22,
+        "topic": "Section 3 / Question 22",
+        "stem": "Section 3 · Question 22",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 114,
+          "width": 955,
+          "height": 537
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          },
+          {
+            "t": "Option L"
+          },
+          {
+            "t": "Option M"
+          },
+          {
+            "t": "Option N"
+          },
+          {
+            "t": "Option O"
+          },
+          {
+            "t": "Option P"
+          },
+          {
+            "t": "Option Q"
+          },
+          {
+            "t": "Option R"
+          },
+          {
+            "t": "Option S"
+          },
+          {
+            "t": "Option T"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "anemia plus the whole spectrum of leuopoiesis visible in peripheral smear plus thrombocytosis, plus philadephia chromosome"
+        }
+      },
+      {
+        "id": "sec3-q23",
+        "sourceNumber": 23,
+        "topic": "Section 3 / Question 23",
+        "stem": "Section 3 · Question 23",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 115,
+          "width": 955,
+          "height": 342
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          },
+          {
+            "t": "Option K"
+          },
+          {
+            "t": "Option L"
+          }
+        ],
+        "reference": {
+          "key": "J",
+          "editedKey": "J",
+          "note": "no prenatal care plus macular rash involving palms and soles → think Syphilis"
+        }
+      },
+      {
+        "id": "sec3-q24",
+        "sourceNumber": 24,
+        "topic": "Section 3 / Question 24",
+        "stem": "Section 3 · Question 24",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 116,
+          "width": 955,
+          "height": 462
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "referred pain to left shoulder plus left pleural effusion makes subphrenia abscess more likely"
+        }
+      },
+      {
+        "id": "sec3-q25",
+        "sourceNumber": 25,
+        "topic": "Section 3 / Question 25",
+        "stem": "Section 3 · Question 25",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 117,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "blood at urethral meatus → look for urethral injury"
+        }
+      },
+      {
+        "id": "sec3-q26",
+        "sourceNumber": 26,
+        "topic": "Section 3 / Question 26",
+        "stem": "Section 3 · Question 26",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 118,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Tinea capitis. Can be transmitted by direct contact or through sharing of combs, hats and clothing."
+        }
+      },
+      {
+        "id": "sec3-q27",
+        "sourceNumber": 27,
+        "topic": "Section 3 / Question 27",
+        "stem": "Section 3 · Question 27",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 119,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "sudeen urge to void – couldn't make it in time to toilet → urge incontinence"
+        }
+      },
+      {
+        "id": "sec3-q28",
+        "sourceNumber": 28,
+        "topic": "Section 3 / Question 28",
+        "stem": "Section 3 · Question 28",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 120,
+          "width": 955,
+          "height": 538
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "septic shock"
+        }
+      },
+      {
+        "id": "sec3-q29",
+        "sourceNumber": 29,
+        "topic": "Section 3 / Question 29",
+        "stem": "Section 3 · Question 29",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 121,
+          "width": 955,
+          "height": 261
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec3-q30",
+        "sourceNumber": 30,
+        "topic": "Section 3 / Question 30",
+        "stem": "Section 3 · Question 30",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 122,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "pale mucosa, cobblestoning"
+        }
+      },
+      {
+        "id": "sec3-q31",
+        "sourceNumber": 31,
+        "topic": "Section 3 / Question 31",
+        "stem": "Section 3 · Question 31",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 123,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "contrast nephropathy can be decreased with proper hydration"
+        }
+      },
+      {
+        "id": "sec3-q32",
+        "sourceNumber": 32,
+        "topic": "Section 3 / Question 32",
+        "stem": "Section 3 · Question 32",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 124,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "Hirschsprung disease"
+        }
+      },
+      {
+        "id": "sec3-q33",
+        "sourceNumber": 33,
+        "topic": "Section 3 / Question 33",
+        "stem": "Section 3 · Question 33",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 125,
+          "width": 955,
+          "height": 377
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec3-q34",
+        "sourceNumber": 34,
+        "topic": "Section 3 / Question 34",
+        "stem": "Section 3 · Question 34",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 126,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "passive smoking increases the incidence of ear and throat infections in children"
+        }
+      },
+      {
+        "id": "sec3-q35",
+        "sourceNumber": 35,
+        "topic": "Section 3 / Question 35",
+        "stem": "Section 3 · Question 35",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 127,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A"
+        }
+      },
+      {
+        "id": "sec3-q36",
+        "sourceNumber": 36,
+        "topic": "Section 3 / Question 36",
+        "stem": "Section 3 · Question 36",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 128,
+          "width": 955,
+          "height": 519
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec3-q37",
+        "sourceNumber": 37,
+        "topic": "Section 3 / Question 37",
+        "stem": "Section 3 · Question 37",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 129,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "thiazide side effect→ hypokalemia, → muscle weakness"
+        }
+      },
+      {
+        "id": "sec3-q38",
+        "sourceNumber": 38,
+        "topic": "Section 3 / Question 38",
+        "stem": "Section 3 · Question 38",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 130,
+          "width": 955,
+          "height": 336
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Normal aging. She doesn't have dementia. MMSE score of 27 is normal."
+        }
+      },
+      {
+        "id": "sec3-q39",
+        "sourceNumber": 39,
+        "topic": "Section 3 / Question 39",
+        "stem": "Section 3 · Question 39",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 131,
+          "width": 955,
+          "height": 212
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "white thin woman→ high risk for OP"
+        }
+      },
+      {
+        "id": "sec3-q40",
+        "sourceNumber": 40,
+        "topic": "Section 3 / Question 40",
+        "stem": "Section 3 · Question 40",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 132,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "impending sense of doom"
+        }
+      },
+      {
+        "id": "sec3-q41",
+        "sourceNumber": 41,
+        "topic": "Section 3 / Question 41",
+        "stem": "Section 3 · Question 41",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 133,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Juvenile rheumatoid arthritis"
+        }
+      },
+      {
+        "id": "sec3-q42",
+        "sourceNumber": 42,
+        "topic": "Section 3 / Question 42",
+        "stem": "Section 3 · Question 42",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 134,
+          "width": 955,
+          "height": 300
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "elderly patient with platelet count normal and mucosa and skin bleeding→ collagen defect→ due to VIt C deficiency"
+        }
+      },
+      {
+        "id": "sec3-q43",
+        "sourceNumber": 43,
+        "topic": "Section 3 / Question 43",
+        "stem": "Section 3 · Question 43",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 135,
+          "width": 955,
+          "height": 469
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "RA plus splenomegaly plus leukopenia"
+        }
+      },
+      {
+        "id": "sec3-q44",
+        "sourceNumber": 44,
+        "topic": "Section 3 / Question 44",
+        "stem": "Section 3 · Question 44",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 136,
+          "width": 955,
+          "height": 263
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Ambulatory ECG monitoring is not used to diagnose angina"
+        }
+      },
+      {
+        "id": "sec3-q45",
+        "sourceNumber": 45,
+        "topic": "Section 3 / Question 45",
+        "stem": "Section 3 · Question 45",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 137,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F",
+          "note": "Epiglottitis"
+        }
+      },
+      {
+        "id": "sec3-q46",
+        "sourceNumber": 46,
+        "topic": "Section 3 / Question 46",
+        "stem": "Section 3 · Question 46",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 138,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Febrile seizure"
+        }
+      }
+    ]
+  },
+  {
+    "id": "b4",
+    "name": "Block 4",
+    "questions": [],
+    "practice": [
+      {
+        "id": "sec4-q01",
+        "sourceNumber": 1,
+        "topic": "Section 4 / Question 1",
+        "stem": "Section 4 · Question 1",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 139,
+          "width": 955,
+          "height": 266
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "sudden deterioration in dementia in elderly – history of hypertension, barbinski sign on left→ points towards stroke"
+        }
+      },
+      {
+        "id": "sec4-q02",
+        "sourceNumber": 2,
+        "topic": "Section 4 / Question 2",
+        "stem": "Section 4 · Question 2",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 140,
+          "width": 955,
+          "height": 251
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "Mitral Stensis → Increased pulmonary venous pressure"
+        }
+      },
+      {
+        "id": "sec4-q03",
+        "sourceNumber": 3,
+        "topic": "Section 4 / Question 3",
+        "stem": "Section 4 · Question 3",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 141,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Late decelerations → fetal hypoxia, placental insufficiency"
+        }
+      },
+      {
+        "id": "sec4-q04",
+        "sourceNumber": 4,
+        "topic": "Section 4 / Question 4",
+        "stem": "Section 4 · Question 4",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 142,
+          "width": 955,
+          "height": 209
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec4-q05",
+        "sourceNumber": 5,
+        "topic": "Section 4 / Question 5",
+        "stem": "Section 4 · Question 5",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 143,
+          "width": 955,
+          "height": 234
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Start HAART with CD4 below 350 and Pneumocystis prophylaxis with CD4 below 200"
+        }
+      },
+      {
+        "id": "sec4-q06",
+        "sourceNumber": 6,
+        "topic": "Section 4 / Question 6",
+        "stem": "Section 4 · Question 6",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 144,
+          "width": 955,
+          "height": 266
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "B",
+          "note": "Patient fulfills criteria of Major Depression. Start antidepressants."
+        }
+      },
+      {
+        "id": "sec4-q07",
+        "sourceNumber": 7,
+        "topic": "Section 4 / Question 7",
+        "stem": "Section 4 · Question 7",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 145,
+          "width": 955,
+          "height": 325
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Polycythemia Vera"
+        }
+      },
+      {
+        "id": "sec4-q08",
+        "sourceNumber": 8,
+        "topic": "Section 4 / Question 8",
+        "stem": "Section 4 · Question 8",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 146,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "pneumocystic carnii"
+        }
+      },
+      {
+        "id": "sec4-q09",
+        "sourceNumber": 9,
+        "topic": "Section 4 / Question 9",
+        "stem": "Section 4 · Question 9",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 147,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "suspicion of Mastoiditis"
+        }
+      },
+      {
+        "id": "sec4-q10",
+        "sourceNumber": 10,
+        "topic": "Section 4 / Question 10",
+        "stem": "Section 4 · Question 10",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 148,
+          "width": 955,
+          "height": 320
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "clues → pharmacist, advised to lose weight"
+        }
+      },
+      {
+        "id": "sec4-q11",
+        "sourceNumber": 11,
+        "topic": "Section 4 / Question 11",
+        "stem": "Section 4 · Question 11",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 149,
+          "width": 955,
+          "height": 208
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "Epididymo-orchitis in a sexually active young male"
+        }
+      },
+      {
+        "id": "sec4-q12",
+        "sourceNumber": 12,
+        "topic": "Section 4 / Question 12",
+        "stem": "Section 4 · Question 12",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 150,
+          "width": 955,
+          "height": 577
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Acne vulgaris"
+        }
+      },
+      {
+        "id": "sec4-q13",
+        "sourceNumber": 13,
+        "topic": "Section 4 / Question 13",
+        "stem": "Section 4 · Question 13",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 151,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec4-q14",
+        "sourceNumber": 14,
+        "topic": "Section 4 / Question 14",
+        "stem": "Section 4 · Question 14",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 152,
+          "width": 955,
+          "height": 250
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D",
+          "note": "Abdominal angina. Widespread atherosclerosis makes it likely."
+        }
+      },
+      {
+        "id": "sec4-q15",
+        "sourceNumber": 15,
+        "topic": "Section 4 / Question 15",
+        "stem": "Section 4 · Question 15",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 153,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C"
+        }
+      },
+      {
+        "id": "sec4-q16",
+        "sourceNumber": 16,
+        "topic": "Section 4 / Question 16",
+        "stem": "Section 4 · Question 16",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 154,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec4-q17",
+        "sourceNumber": 17,
+        "topic": "Section 4 / Question 17",
+        "stem": "Section 4 · Question 17",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 155,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Granulosa cell tumor → excess estrogen"
+        }
+      },
+      {
+        "id": "sec4-q18",
+        "sourceNumber": 18,
+        "topic": "Section 4 / Question 18",
+        "stem": "Section 4 · Question 18",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 156,
+          "width": 955,
+          "height": 463
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Acute poststreptococcal glomerulonephritis → low C3"
+        }
+      },
+      {
+        "id": "sec4-q19",
+        "sourceNumber": 19,
+        "topic": "Section 4 / Question 19",
+        "stem": "Section 4 · Question 19",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 157,
+          "width": 955,
+          "height": 354
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Hereditary Angioedema. C4 is also decreased in Hereditary Angioedema, but C1 Estrase Inhibitor's deficiency is the primary pathophysiology. So while C4 is also the correct answer, I believe we should prefer C1 Estrase Inhibitor given the causative role it plays in the disease."
+        }
+      },
+      {
+        "id": "sec4-q20",
+        "sourceNumber": 20,
+        "topic": "Section 4 / Question 20",
+        "stem": "Section 4 · Question 20",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 158,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec4-q21",
+        "sourceNumber": 21,
+        "topic": "Section 4 / Question 21",
+        "stem": "Section 4 · Question 21",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 159,
+          "width": 955,
+          "height": 317
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Alzheimer's dementia → decreased acetylcholine"
+        }
+      },
+      {
+        "id": "sec4-q22",
+        "sourceNumber": 22,
+        "topic": "Section 4 / Question 22",
+        "stem": "Section 4 · Question 22",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 160,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "dry mucous membrances, dilated pupils, flushed appearance"
+        }
+      },
+      {
+        "id": "sec4-q23",
+        "sourceNumber": 23,
+        "topic": "Section 4 / Question 23",
+        "stem": "Section 4 · Question 23",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 161,
+          "width": 955,
+          "height": 203
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "Doxorubicin → cardiotoxicity"
+        }
+      },
+      {
+        "id": "sec4-q24",
+        "sourceNumber": 24,
+        "topic": "Section 4 / Question 24",
+        "stem": "Section 4 · Question 24",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 162,
+          "width": 955,
+          "height": 206
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec4-q25",
+        "sourceNumber": 25,
+        "topic": "Section 4 / Question 25",
+        "stem": "Section 4 · Question 25",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 163,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B",
+          "note": "patient most likely stopped taking prednisone"
+        }
+      },
+      {
+        "id": "sec4-q26",
+        "sourceNumber": 26,
+        "topic": "Section 4 / Question 26",
+        "stem": "Section 4 · Question 26",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 164,
+          "width": 955,
+          "height": 301
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G"
+        }
+      },
+      {
+        "id": "sec4-q27",
+        "sourceNumber": 27,
+        "topic": "Section 4 / Question 27",
+        "stem": "Section 4 · Question 27",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 165,
+          "width": 955,
+          "height": 260
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F"
+        }
+      },
+      {
+        "id": "sec4-q28",
+        "sourceNumber": 28,
+        "topic": "Section 4 / Question 28",
+        "stem": "Section 4 · Question 28",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 166,
+          "width": 955,
+          "height": 279
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec4-q29",
+        "sourceNumber": 29,
+        "topic": "Section 4 / Question 29",
+        "stem": "Section 4 · Question 29",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 167,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec4-q30",
+        "sourceNumber": 30,
+        "topic": "Section 4 / Question 30",
+        "stem": "Section 4 · Question 30",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 168,
+          "width": 955,
+          "height": 490
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec4-q31",
+        "sourceNumber": 31,
+        "topic": "Section 4 / Question 31",
+        "stem": "Section 4 · Question 31",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 169,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec4-q32",
+        "sourceNumber": 32,
+        "topic": "Section 4 / Question 32",
+        "stem": "Section 4 · Question 32",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 170,
+          "width": 955,
+          "height": 548
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E",
+          "note": "her rising PCO2 indicates impending respiratory failure"
+        }
+      },
+      {
+        "id": "sec4-q33",
+        "sourceNumber": 33,
+        "topic": "Section 4 / Question 33",
+        "stem": "Section 4 · Question 33",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 171,
+          "width": 955,
+          "height": 243
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec4-q34",
+        "sourceNumber": 34,
+        "topic": "Section 4 / Question 34",
+        "stem": "Section 4 · Question 34",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 172,
+          "width": 955,
+          "height": 304
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec4-q35",
+        "sourceNumber": 35,
+        "topic": "Section 4 / Question 35",
+        "stem": "Section 4 · Question 35",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 173,
+          "width": 955,
+          "height": 225
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "Pelvic Inflammatory Disease"
+        }
+      },
+      {
+        "id": "sec4-q36",
+        "sourceNumber": 36,
+        "topic": "Section 4 / Question 36",
+        "stem": "Section 4 · Question 36",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 174,
+          "width": 955,
+          "height": 352
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F"
+        }
+      },
+      {
+        "id": "sec4-q37",
+        "sourceNumber": 37,
+        "topic": "Section 4 / Question 37",
+        "stem": "Section 4 · Question 37",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 175,
+          "width": 955,
+          "height": 319
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A"
+        }
+      },
+      {
+        "id": "sec4-q38",
+        "sourceNumber": 38,
+        "topic": "Section 4 / Question 38",
+        "stem": "Section 4 · Question 38",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 176,
+          "width": 955,
+          "height": 336
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          },
+          {
+            "t": "Option J"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "Myasthenia gravis"
+        }
+      },
+      {
+        "id": "sec4-q39",
+        "sourceNumber": 39,
+        "topic": "Section 4 / Question 39",
+        "stem": "Section 4 · Question 39",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 177,
+          "width": 955,
+          "height": 326
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          }
+        ],
+        "reference": {
+          "key": "F",
+          "editedKey": "F",
+          "note": "obstructive sleep apnea"
+        }
+      },
+      {
+        "id": "sec4-q40",
+        "sourceNumber": 40,
+        "topic": "Section 4 / Question 40",
+        "stem": "Section 4 · Question 40",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 178,
+          "width": 955,
+          "height": 222
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "E",
+          "editedKey": "E"
+        }
+      },
+      {
+        "id": "sec4-q41",
+        "sourceNumber": 41,
+        "topic": "Section 4 / Question 41",
+        "stem": "Section 4 · Question 41",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 179,
+          "width": 955,
+          "height": 205
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "A",
+          "editedKey": "A",
+          "note": "vegetarian diet predisposes her to B12 deficiency"
+        }
+      },
+      {
+        "id": "sec4-q42",
+        "sourceNumber": 42,
+        "topic": "Section 4 / Question 42",
+        "stem": "Section 4 · Question 42",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 180,
+          "width": 955,
+          "height": 281
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          },
+          {
+            "t": "Option H"
+          },
+          {
+            "t": "Option I"
+          }
+        ],
+        "reference": {
+          "key": "D",
+          "editedKey": "D"
+        }
+      },
+      {
+        "id": "sec4-q43",
+        "sourceNumber": 43,
+        "topic": "Section 4 / Question 43",
+        "stem": "Section 4 · Question 43",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 181,
+          "width": 955,
+          "height": 377
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      },
+      {
+        "id": "sec4-q44",
+        "sourceNumber": 44,
+        "topic": "Section 4 / Question 44",
+        "stem": "Section 4 · Question 44",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 182,
+          "width": 955,
+          "height": 241
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          },
+          {
+            "t": "Option F"
+          },
+          {
+            "t": "Option G"
+          }
+        ],
+        "reference": {
+          "key": "G",
+          "editedKey": "G",
+          "note": "buzzword: bag of worms"
+        }
+      },
+      {
+        "id": "sec4-q45",
+        "sourceNumber": 45,
+        "topic": "Section 4 / Question 45",
+        "stem": "Section 4 · Question 45",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 183,
+          "width": 955,
+          "height": 244
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "C",
+          "editedKey": "C",
+          "note": "embolism of cardiac myxoma"
+        }
+      },
+      {
+        "id": "sec4-q46",
+        "sourceNumber": 46,
+        "topic": "Section 4 / Question 46",
+        "stem": "Section 4 · Question 46",
+        "scan": {
+          "step": 2,
+          "form": 4,
+          "n": 184,
+          "width": 955,
+          "height": 508
+        },
+        "options": [
+          {
+            "t": "Option A"
+          },
+          {
+            "t": "Option B"
+          },
+          {
+            "t": "Option C"
+          },
+          {
+            "t": "Option D"
+          },
+          {
+            "t": "Option E"
+          }
+        ],
+        "reference": {
+          "key": "B",
+          "editedKey": "B"
+        }
+      }
+    ]
+  }
+]

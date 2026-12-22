@@ -291,6 +291,22 @@ export const CMS_CONCISE_FORMS = [
 
 export const NBME_FORMS = [
   {
+    id: 'nbme3',
+    name: 'NBME 3',
+    blurb: '184 questions in four original blocks. The supplied key is marked uncertain. Check it after each question without affecting your scores.',
+    count: 184,
+    unscored: true,
+    load: () => import('./step2Form3.json').then(m => m.default),
+  },
+  {
+    id: 'nbme4',
+    name: 'NBME 4',
+    blurb: '184 questions in four original blocks. Some scans cut off text. The two supplied keys disagree on six answers. Review both keys and available notes without affecting your scores.',
+    count: 184,
+    unscored: true,
+    load: () => import('./step2Form4.json').then(m => m.default),
+  },
+  {
     id: 'nbme6',
     name: 'NBME 6',
     blurb: '177 scored questions in nine blocks with historical Step Prep explanations. Seven more are for review only. Six lack matching explanations and one requires missing audio. Check transcriptions against the scans.',
