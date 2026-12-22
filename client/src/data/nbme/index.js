@@ -291,6 +291,13 @@ export const CMS_CONCISE_FORMS = [
 
 export const NBME_FORMS = [
   {
+    id: 'nbme6',
+    name: 'NBME 6',
+    blurb: '177 scored questions in nine blocks with historical Step Prep explanations. Seven more are for review only. Six lack matching explanations and one requires missing audio. Check transcriptions against the scans.',
+    count: 177,
+    load: () => import('./step2Form6.json').then(m => m.default),
+  },
+  {
     id: 'nbme7',
     name: 'NBME 7',
     blurb: '174 scored questions in nine blocks. Two more are review only because of missing audio or obscured results. Eight questions are absent from the scans. Check transcriptions against the scans. Answers and explanations follow the historical Step Prep guide.',
@@ -311,7 +318,7 @@ export const NBME_FORMS = [
     count: 200,
     load: () => import('./form13').then(m => m.default),
   },
-  ...[6, 9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
+  ...[9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));
 
 const step1Loaders = {

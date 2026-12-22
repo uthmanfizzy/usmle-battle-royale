@@ -184,7 +184,7 @@ function QuickFill({ block, apply }) {
           ? `Type the question numbers you missed in this block (${numbers[0]}–${numbers.at(-1)}). Every other question is marked right.`
           : `Type your letters in order, one per question, e.g. ACBDE… Use - for a skipped question.`}
       </p>
-      {block.reviewOnly && block.reviewOnly.scan?.step !== 2 && <p>Question {block.reviewOnly.sourceNumber} is unscored. Omit it or use a dash in a full answer list.</p>}
+      {block.reviewOnly?.sourceNumber != null && block.reviewOnly.scan?.step !== 2 && <p>Question {block.reviewOnly.sourceNumber} is unscored. Omit it or use a dash in a full answer list.</p>}
       <div className="nba-quick-row">
         <input type="text" value={text} onChange={(e) => { setText(e.target.value); setMsg(''); }}
           placeholder={mode === 'wrong' ? numbers.slice(0, 3).join(', ') : 'ACBDEBA…'} aria-label="Quick fill text" />
