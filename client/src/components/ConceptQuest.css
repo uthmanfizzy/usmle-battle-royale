@@ -1,0 +1,35 @@
+.nb .cq { max-width: 870px; overflow-wrap: anywhere; }
+.cq-head, .cq-panel {
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 20px; padding: clamp(16px, 3vw, 26px); margin: 16px 0;
+  line-height: 1.55; box-shadow: var(--shadow); font-size: var(--fs);
+}
+.cq-head { background: linear-gradient(115deg, var(--paper), var(--accent-soft)); }
+.cq-head > div, .cq-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cq-head > div { justify-content: space-between; }
+.cq-head h1 { font-size: clamp(24px, 4vw, 34px); margin: 0; letter-spacing: -.04em; }
+.cq-head strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.cq-head progress { accent-color: var(--accent); width: 100%; height: 12px; }
+.cq-panel h2, .cq-panel h3, .cq-panel p { margin: 0 0 .65em; }
+.cq-panel h2 { font-size: 1.24em; line-height: 1.35; }
+.cq-panel h3 { font-size: 1.06em; }
+.cq-panel p:last-child { margin-bottom: 0; }
+.cq-panel blockquote { border-left: 3px solid var(--accent); padding-left: 14px; margin: 12px 0; white-space: pre-wrap; }
+.cq-panel summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+.cq-panel details, .cq-panel[open] summary { margin: 12px 0; }
+.cq-panel > .nb-btn { margin: 8px 6px 0 0; }
+.cq-panel label, .cq-panel small { display: block; color: var(--ink-2); }
+.cq-panel textarea { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 12px; background: var(--paper-2); color: var(--ink); font: inherit; border: 1px solid var(--line-2); border-radius: 12px; resize: vertical; }
+.cq-pills { margin-bottom: 16px; }
+.cq-pills button { border-radius: 22px; padding: 10px 14px; border: 1px solid var(--line-2); color: var(--ink); font: inherit; font-size: .9em; cursor: pointer; background: var(--paper-2); }
+.cq-pills button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.cq-panel table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92em; }
+.cq-panel th, .cq-panel td { vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); padding: 10px 6px; white-space: pre-line; }
+.cq-panel th:first-child { width: 32%; }
+.cq-panel td p { margin-top: 10px; }
+.cq-good { background: var(--right-bg); border-color: var(--right-line); }
+.cq-miss { background: var(--wrong-bg); border-color: var(--wrong-line); }
+.cq-gold { background: var(--gold-bg); color: var(--gold-ink); }
+.cq-panel > p.cq-good { padding: 12px; border-radius: 12px; }
+.cq-gold label { color: inherit; }
+.cq-panel.cq-good strong, .cq-panel.cq-miss strong { color: inherit; }
