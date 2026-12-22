@@ -420,7 +420,12 @@ const step1Loaders = {
   27: () => import('./step1Form27.json'),
   28: () => import('./step1Form28.json'),
   29: () => import('./step1Form29.json'),
-  30: () => import('./step1Form30.json'),
+  // Form 30 stores all slide paragraphs in a single string.
+  30: () => import('./step1Form30.json').then(({ default: blocks }) => ({
+    default: blocks.map(block => ({
+      ...block, questions: block.questions.map(q => ({ ...q, explain: q.explain.split(/\n\s*\n/) })),
+    })),
+  })),
   31: () => import('./step1Form31.json'),
   32: () => import('./step1Form32.json'),
   33: () => import('./step1Form33.json'),

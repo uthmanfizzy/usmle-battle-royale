@@ -16,6 +16,7 @@ import { formStudyMode, countedQuestions } from '../data/nbme/tracking.js';
 import './Nbme.css';
 
 const NbmeImages = lazy(() => import('./NbmeImages'));
+const ConceptQuest = lazy(() => import('./ConceptQuest'));
 const NbmeConcepts = lazy(() => import('./NbmeConcepts'));
 
 export { NB_THEMES };
@@ -1094,7 +1095,7 @@ function MixBuilder({ folders, onBuild, onBack, prefs, update }) {
     setBusy(true); setError('');
     try {
       const loaded = await Promise.all(chosen.map(f => f.load().then(blocks => ({ f, blocks }))));
-      let qs = loaded.flatMap(({ f, blocks }) => blocks.flatMap(b => (b.questions || []).map(q => ({ ...q, form: f.name }))));
+      let qs = loaded.flatMap(({ f, blocks }) => blocks.flatMap((b, bi) => (b.questions || []).map((q, qi) => ({ ...q, form: f.name, sourceFormId: f.id, sourceRef: `b${bi + 1}-q${qi + 1}` }))));
       if (filtering) qs = qs.filter(q => cfg.ratings.includes(mine.ratings[q.id] || 'unrated'));
       if (!qs.length) { setError('No questions match. Pick more forms or other ratings.'); setBusy(false); return; }
       const pickedQs = shuffled(qs.map((q, i) => ({ q, i }))).slice(0, count);
@@ -1244,7 +1245,7 @@ function PracticeReference({ reference: { key, editedKey, note, entries } }) {
   );
 }
 
-function UnscoredForm({ form, onBack }) {
+function UnscoredForm({ form, onBack, onQuest }) {
   const key = 'nb-practice:' + form.id;
   const [progress, setProgress] = useState(() => load(key, {}));
   const [block, setBlock] = useState(null);
@@ -1327,6 +1328,7 @@ function UnscoredForm({ form, onBack }) {
               );
             })}
           </ol>
+          <button className="nb-btn nb-btn--ghost" onClick={() => onQuest(block)}>Concept Quest · unscored block</button>
           {q.reference && <PracticeReference key={q.id} reference={q.reference} />}
         </section>
         <div className="nb-topline">
@@ -1435,7 +1437,7 @@ export default function Nbme({ onExit }) {
   );
   /** Open a mixed block built from several CMS forms. Any saved run of an older mix is dropped. */
   function startMix(questions, picked) {
-    ['learn', 'exam'].forEach(m => save(`${RUN_KEY}:${MIX_ID}:mix:${m}`, null));
+    ['learn', 'exam', 'quest'].forEach(m => save(`${RUN_KEY}:${MIX_ID}:mix:${m}`, null));
     const names = picked.length > 3 ? `${picked.length} CMS forms` : picked.map(f => f.name).join(', ');
     setForm({
       id: MIX_ID, name: 'CMS Mix', blurb: `${questions.length} questions from ${names}.`,
@@ -1459,6 +1461,15 @@ export default function Nbme({ onExit }) {
   }, [form, isCms, block, rawRatings, ratingId]);
   const shared = { prefs, update };
 
+  if (view === 'run' && block && mode === 'quest') {
+    return shell(
+      <Suspense fallback={<div className="nb-page" role="status">Loading Concept Quest…</div>}>
+        <ConceptQuest key={runSeed} form={form} block={block} storageKey={runKey} prefs={prefs}
+          onExit={() => nav(form.unscored ? 'blocks' : 'mode')} Question={QuestionView} Inline={Inline}
+          controls={<><MusicButton /><DisplayMenu {...shared} /></>} />
+      </Suspense>,
+    );
+  }
   if (view === 'run' && block) {
     return shell(
       <Runner recall={recall} key={runSeed} form={form} block={block} mode={mode} {...shared}
@@ -1632,7 +1643,7 @@ export default function Nbme({ onExit }) {
         </>
       )}
 
-      {view === 'blocks' && form?.unscored && <UnscoredForm key={form.id} form={form} onBack={() => nav('forms')} />}
+      {view === 'blocks' && form?.unscored && <UnscoredForm key={form.id} form={form} onQuest={b => { setBlockId(b.id); begin('quest', false); }} onBack={() => nav('forms')} />}
       {view === 'blocks' && form && !form.unscored && (
         <>
           <div className="nb-topline">
@@ -1737,6 +1748,22 @@ export default function Nbme({ onExit }) {
           {isCms ? <StudyExport modes="cms_forms" step={2} /> :
             <NbmeQuestionExport form={form} block={block} step={step1 ? 1 : 2} modes="nbme_forms" />}
           <div className="nb-modes">
+            <div className="nb-mode nb-mode--exam">
+              <span className="nb-mode-icon" aria-hidden="true">🧠</span>
+              <h2>Concept Quest</h2>
+              <p className="nb-mode-sub">Explain your choice, then test the idea again.</p>
+              <ul>
+                <li>Commit to a choice and your confidence level.</li>
+                <li>Compare alternatives, check your reasoning and try a related case when available.</li>
+                <li>Earn 2 points for a correct answer and 1 for recall. Replay weak cases.</li>
+              </ul>
+              <div className="nb-row">
+                {load(`${RUN_KEY}:${form.id}:${block.id}:quest`, null) ?
+                  <><button className="nb-btn nb-btn--go" onClick={() => begin('quest', false)}>Resume quest</button>
+                    <button className="nb-btn nb-btn--ghost" onClick={() => begin('quest', true)}>Start over</button></>
+                  : <button className="nb-btn nb-btn--go" onClick={() => begin('quest', true)}>Start quest →</button>}
+              </div>
+            </div>
             {['learn', 'exam'].map((m, i) => {
               const s = load(`${RUN_KEY}:${form.id}:${block.id}:${m}`, null);
               const isLearn = m === 'learn';
