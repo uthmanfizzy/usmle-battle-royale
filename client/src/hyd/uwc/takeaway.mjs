@@ -100,3 +100,70 @@ export function takeawayRows({ text, cue, topic, ask, focus, answer }) {
   for (const lead of parts.slice(1)) rows.push({ lead });
   return rows;
 }
+
+// Keep a differential separate from the current case's keyed answer.
+const head = { cue: 'Early painless jaundice, pale stools and weight loss with dilation of both the bile and pancreatic ducts', answer: 'Suspect a pancreatic head tumor' };
+const body = { cue: 'Weight loss and deep epigastric pain radiating to the back, often without early jaundice', answer: 'Consider a pancreatic body or tail tumor' };
+const chronic = { cue: 'Recurrent epigastric pain, steatorrhea and pancreatic calcifications', answer: 'Chronic pancreatitis' };
+const comparisons = {
+  uwc_gi035: [head, chronic],
+  uwc_gi001: [body, chronic],
+  uwc_gi083: [body, chronic],
+};
+
+const topicOf = c => c.tag.split(':')[0].trim().toLowerCase();
+
+export function relatedTakeaways(c, cases) {
+  if (comparisons[c.id]) return comparisons[c.id];
+
+  // Some cases have an authored vignette for each original distractor.
+  // The letters only refer to the original options, never the shuffled set.
+  const points = [];
+  if (c.orig && !c.cols) {
+    for (const [letter, cue] of Object.entries(c.ok || {})) {
+      const answer = c.orig.options[letter.charCodeAt(0) - 65];
+      if (answer && letter !== c.orig.correct && !answer.includes('|')) points.push({ cue, answer });
+    }
+    if (points.length) return points;
+  }
+
+  // Prefer exact matches, then cases in the same chapter whose named
+  // topic appears in the teaching notes or the explanations of alternatives.
+  // Keep its own prompt, including exceptions, and skip image/table cases.
+  const topic = topicOf(c);
+  const alternatives = new Set(Object.keys(c.wrong).map(k => k.toLowerCase()));
+  const notes = [c.tag, c.x, ...c.hy, ...Object.values(c.wrong)].join(' ').toLowerCase();
+  const mentions = (name, text) => name.length >= 7 && text.includes(name);
+  const matches = [];
+  for (const other of cases) {
+    if (other.id === c.id || other.chapter !== c.chapter || other.cols || other.requiresFigure) continue;
+    const name = topicOf(other);
+    const answer = other.a.toLowerCase();
+    if (alternatives.has(name) || (answer.length >= 5 && alternatives.has(answer))) {
+      matches.push({ other, rank: 0 });
+    } else if (name === topic || mentions(name, notes) || mentions(topic, other.tag.toLowerCase())) {
+      matches.push({ other, rank: 1 });
+    }
+  }
+  const seen = new Set([c.a.toLowerCase()]);
+  for (const { other } of matches.sort((a, b) => a.rank - b.rank)) {
+    const answer = other.a.toLowerCase();
+    if (seen.has(answer)) continue;
+    const point = takeaway(other, other.a);
+    if (!point.text && !point.cue) continue;
+    points.push(point);
+    seen.add(answer);
+    if (points.length === 3) break;
+  }
+  if (points.length) return points;
+
+  // A rule-out explanation isn't a positive diagnostic cue. Label it as a
+  // comparison and keep the complete explanation alongside the alternative.
+  if (!c.cols) {
+    for (const [choice, why] of Object.entries(c.wrong)) {
+      if (why.length >= 30 && !choice.includes('|')) points.push({ comparison: choice, text: why });
+    }
+  }
+  if (points.length) return points.slice(0, 3);
+  return c.hy.slice(0, 3).map(text => ({ text, topicNote: c.tag }));
+}
