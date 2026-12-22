@@ -334,7 +334,14 @@ export const NBME_FORMS = [
     count: 200,
     load: () => import('./form13').then(m => m.default),
   },
-  ...[9, 10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
+  {
+    id: 'nbme9',
+    name: 'NBME 9',
+    blurb: '200 scored questions in ten blocks with original scans and supplied explanations. Check transcripts against the scans.',
+    count: 200,
+    load: () => import('./step2Form9.json').then(m => m.default),
+  },
+  ...[10, 11, 12, 14, 15].map(n => ({ id: `nbme${n}`, name: `NBME ${n}`, blurb: 'Coming soon.', load: null })),
 ].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4)));
 
 const step1Loaders = {
