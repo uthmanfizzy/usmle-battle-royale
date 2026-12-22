@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { takeaway, takeawayRows } from '../src/hyd/uwc/takeaway.mjs';
+import { relatedTakeaways, takeaway, takeawayRows } from '../src/hyd/uwc/takeaway.mjs';
 import { UWC_GASTRO_CASES } from '../src/hyd/uwc/gastro.js';
 
 test('links a highlighted clue to the keyed answer and keeps the focus of a mechanism question', () => {
@@ -56,4 +56,43 @@ test('direct answers fit one row and exception wording stays visible', () => {
   assert.equal(rows[1].lead, ask);
   assert.equal(rows[2].key, 'Lisinopril');
   assert.equal(takeawayRows({ ask: 'What is the most likely cause?', answer: 'Hypoxia' })[0].lead, 'Cause');
+});
+
+test('pancreatic body and head tumors point to each other, then chronic pancreatitis', () => {
+  const cards = id => relatedTakeaways(UWC_GASTRO_CASES.find(c => c.id === id), UWC_GASTRO_CASES);
+  const [head, chronic] = cards('uwc_gi035');
+  assert.match(head.cue, /painless jaundice/);
+  assert.match(head.answer, /head tumor/);
+  assert.match(chronic.answer, /Chronic pancreatitis/);
+  assert.match(cards('uwc_gi001')[0].answer, /body or tail/);
+});
+
+test('alternative scenarios only pair with their original option letters', () => {
+  const c = { ...UWC_GASTRO_CASES[1], ok: { A: 'Another scenario', B: 'Current case', D: 'Missing' } };
+  const orig = { options: ['Alternative', 'Correct'], correct: 'B' };
+  assert.deepEqual(relatedTakeaways({ ...c, orig }, []), [{ cue: 'Another scenario', answer: 'Alternative' }]);
+  assert.ok(!relatedTakeaways(c, []).some(p => p.cue === c.ok.A));
+});
+
+test('follow-up cards keep exceptions and never turn rule-outs into positive cues', () => {
+  const c = { id: '1', tag: 'Hypertension', a: 'A', wrong: { Pregnancy: 'This alternative does not fit the findings.' }, hy: [] };
+  const other = { id: '2', tag: 'Pregnancy', s: '**Pregnant** patient.', a: 'ACE inhibitors', ask: 'Which drugs should be avoided?' };
+  const [point] = relatedTakeaways(c, [c, other]);
+  assert.match(point.ask, /avoided/);
+  assert.deepEqual(relatedTakeaways(c, [c]), [{ comparison: 'Pregnancy', text: c.wrong.Pregnancy }]);
+});
+
+test('every Medworld Concise case has a readable follow-up', async () => {
+  for (const system of ['nephro', 'endo', 'pulm', 'repro', 'immuno', 'cardio', 'hemonc', 'micro', 'psych', 'neuro', 'gastro', 'msk']) {
+    const data = await import('../src/hyd/uwc/' + system + '.js');
+    const cases = data['UWC_' + system.toUpperCase() + '_CASES'];
+    for (const c of cases) {
+      const related = relatedTakeaways(c, cases);
+      assert.ok(related.length, c.id);
+      for (const point of related) {
+        assert.ok(takeawayRows(point).some(row => row.lead || row.key), c.id);
+        assert.doesNotMatch(JSON.stringify(point), /\*\*|\|/, c.id);
+      }
+    }
+  }
 });

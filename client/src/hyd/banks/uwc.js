@@ -36,7 +36,7 @@ const bank = {
   origRatings: true,
   subjectTheme: { nephro: 'hq-screen--uwc hq-screen--uwc-nephro', endo: 'hq-screen--uwc hq-screen--uwc-endo', pulm: 'hq-screen--uwc hq-screen--uwc-pulm', repro: 'hq-screen--uwc hq-screen--uwc-repro', immuno: 'hq-screen--uwc hq-screen--uwc-immuno', cardio: 'hq-screen--uwc hq-screen--uwc-cardio', hemonc: 'hq-screen--uwc hq-screen--uwc-hemonc', micro: 'hq-screen--uwc hq-screen--uwc-micro', psych: 'hq-screen--uwc hq-screen--uwc-psych', neuro: 'hq-screen--uwc hq-screen--uwc-neuro', gastro: 'hq-screen--uwc hq-screen--uwc-gastro', msk: 'hq-screen--uwc hq-screen--uwc-msk' },
   seenKey: 'mv_uwc_qb_seen', setupKey: 'mv_uwc_qb_setup',
-  answerS: 40, readS: 45, sqlFile: 'uw-concise-ratings-migration.sql',
+  answerS: 40, readS: 55, sqlFile: 'uw-concise-ratings-migration.sql',
   labs: uwcLabsFor, allLabs: UWC_ALL_LABS, // the Labs panel (LabsPanel): mini-game + reference sheet
   subjects: [
     { id: 'nephro', name: 'Nephrology', icon: '🫘', open: true },
@@ -58,7 +58,7 @@ const bank = {
   describeCase,
   kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
   wordmark: ['Medworld', 'Concise'], // a plain title only: no kicker, blurb or stats
-  blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 45 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
+  blurb: 'The concepts from the MW bank as short cases: 40 s to answer, 55 s to read. After you answer, tap the highlighted clues to see why they happen, and tap any other choice to see why it is ruled out.',
   ask: 'Best answer?',
 };
 

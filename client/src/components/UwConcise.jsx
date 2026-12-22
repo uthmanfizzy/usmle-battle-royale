@@ -4,7 +4,7 @@ import bank from '../hyd/banks/uwc';
 
 /**
  * MW Concise: short, original cases on the concepts of the MW Original bank,
- * on the HY Fun Qbank engine (bank "uwc"): 40 s to answer, 45 s to read,
+ * on the HY Fun Qbank engine (bank "uwc"): 40 s to answer, 55 s to read,
  * clue pop-ups, "why is this ruled out" pop-ups on every other choice, the
  * six recall ratings, and each system in its own colours. "Seen ever"
  * progress is kept in this browser; ratings go to the server.

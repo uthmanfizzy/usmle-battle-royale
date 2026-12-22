@@ -80,7 +80,7 @@ const SOUND_STYLES = [
 ];
 // Clock lengths in seconds; 0 = no clock (answer: wait; read: the explanation waits).
 const ANSWER_TIMES = [0, 20, 30, 40, 60, 90];
-const READ_TIMES = [0, 15, 30, 45, 60, 90];
+const READ_TIMES = [0, 15, 30, 45, 55, 60, 90];
 const CHOICE_LAYOUTS = [
   { id: 'grid', label: 'Two columns' },
   { id: 'list', label: 'One column' },
@@ -123,7 +123,8 @@ export const UWC_DEFAULTS = {
   animSpeed: 'normal',
   // Timing (seconds; 0 = no clock)
   answerS: 40,
-  readS: 45,          // was 40; load() moves a saved 40 up to 45 once
+  readS: 55,
+  read55: true,
   // Sound
   soundOn: true,
   volume: 70,
@@ -150,8 +151,10 @@ function load(key, defaults) {
   try {
     const v = JSON.parse(localStorage.getItem(key) || 'null');
     if (!v || typeof v !== 'object') return base;
-    // The read clock went from 40 s to 45 s: move the old default along once.
-    if (key === PREFS_KEY && !v.read45) { if (v.readS === 40) v.readS = 45; v.read45 = true; }
+    // Migrate previous MW defaults once. A later explicit 45 stays at 45.
+    if (key === PREFS_KEY && !v.read55 && (v.readS === 45 || (!v.read45 && v.readS === 40))) {
+      v.readS = base.readS;
+    }
     return { ...base, ...v };
   } catch { return base; }
 }
@@ -443,7 +446,7 @@ export function UwcSettings({ prefs, setPref, reset, onClose, variant = 'uwc' })
             </div>
             <div className="uwc-field">
               <span className="uwc-label">Time to read the explanation</span>
-              <Seg label="Time to read" value={prefs.readS} options={secs(READ_TIMES, 'No clock')} onPick={(n) => setPref({ readS: n })} />
+              <Seg label="Time to read" value={prefs.readS} options={secs(hyf ? READ_TIMES.filter(t => t !== 55) : READ_TIMES, 'No clock')} onPick={(n) => setPref({ readS: n })} />
               <small className="uwc-hint">With no reading clock the explanation waits for you. Clocks pause while a pop-up is open.</small>
             </div>
           </Section>

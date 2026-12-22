@@ -1,4 +1,4 @@
-import { takeaway, takeawayRows } from '../hyd/uwc/takeaway.mjs';
+import { relatedTakeaways, takeaway, takeawayRows } from '../hyd/uwc/takeaway.mjs';
 import { completionPercent } from '../utils/bankProgress.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
@@ -1272,22 +1272,38 @@ function mwCard({ key, prompt, answer, more }) {
   return { key: q, body: more ? `${answer}. ${more}.` : answer };
 }
 
-function Takeaway({ point }) {
+function Takeaway({ point, related }) {
+  const [index, setIndex] = useState(0);
+  const current = index ? related[index - 1] : point;
   return (
-    <section className="uwc-exp-sec uwc-takeaway">
-      <h4>If you see this, that's the answer</h4>
-      {takeawayRows(point).map(({ lead, key }, i) => (
-        <p key={i}>
-          {lead}
-          {lead && key && <span className="uwc-takeaway-arrow"> → </span>}
-          {key && <strong>{key}</strong>}
-        </p>
-      ))}
+    <section className="uwc-exp-sec uwc-takeaway" aria-label="Case takeaways">
+      <div aria-live="polite" aria-atomic="true">
+        <h4>{!index ? "If you see this, that's the answer"
+          : current.comparison ? 'Why this alternative differs'
+          : current.topicNote ? 'Another angle' : 'If you see this, think of…'}</h4>
+        {(current.comparison || current.topicNote) && <p><strong>{current.comparison || current.topicNote}</strong></p>}
+        {takeawayRows(current).map(({ lead, key }, i) => (
+          <p key={i}>
+            {lead}
+            {lead && key && <span className="uwc-takeaway-arrow"> → </span>}
+            {key && <strong>{key}</strong>}
+          </p>
+        ))}
+      </div>
+      {related.length > 0 && (
+        <div className="uwc-tested-nav">
+          <button type="button" disabled={!index} onClick={() => setIndex(index - 1)}>Previous</button>
+          <span>{index + 1} of {related.length + 1}</span>
+          <button type="button" onClick={() => setIndex(index === related.length ? 0 : index + 1)}>
+            {index === related.length ? 'Back to case' : 'Next'}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
 
-function StructuredExp({ x, point, caseSource, extraFact, tested = null, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
+function StructuredExp({ x, point, related, caseSource, extraFact, tested = null, hy, rows, pick, showLabel, recall = true, vs = null, title = null }) {
   // recall off (a setting): every point is shown open, nothing to tap.
   // title (HY Fun): a point with no "Key:" of its own is hidden too, behind
   // the answer's name, so every point has to be recalled before it shows.
@@ -1311,7 +1327,7 @@ function StructuredExp({ x, point, caseSource, extraFact, tested = null, hy, row
           </ul>
         </section>
       )}
-      {point && <Takeaway point={point} />}
+      {point && <Takeaway key={`takeaway-${caseSource}`} point={point} related={related} />}
       {vs && (
         <section className="uwc-exp-sec uwc-exp-sec--vs">
           <h4><span aria-hidden="true">⚖</span> How it differs from {vs.name}</h4>
@@ -1669,6 +1685,8 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
 
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport, origFlag = null }) {
   const q = cardOf(bank, c);
+  const related = useMemo(() => bank.mode === 'uw_concise'
+    ? relatedTakeaways(c, Object.values(bank.byId)) : [], [bank, c]);
   const ask = c.sourceImage ? c.ask : (c.ask || bank.ask);
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
@@ -1887,7 +1905,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   useEffect(() => {
     const onKey = (e) => {
       if (origOpen || hold) return;       // a MW Concise panel is open
-      if (e.target.closest?.('input, textarea, .hq-clue, .hq-pop')) return;
+      if (e.target.closest?.('input, textarea, .hq-clue, .hq-pop, .uwc-takeaway button')) return;
       const k = e.key.toLowerCase();
       if (labsOpen) {
         if (k === 'escape' || k === 'l') { e.preventDefault(); setLabsOpen(false); }
@@ -2076,6 +2094,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             ) : tools ? (
               <StructuredExp
                 x={q?.x || c.learn?.plain}
+                related={related}
                 point={bank.mode === 'uw_concise' ? takeaway(c, cols
                   ? cellsFor(correct).map((v, j) => `${cols[j]} ${showCell(v)}`).join(' · ')
                   : correct) : null}
