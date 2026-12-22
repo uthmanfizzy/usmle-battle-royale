@@ -39,6 +39,21 @@ export default function AmbossQuest() {
 
         <button
           className="ms-journey-card ms-journey-card--amboss"
+          onClick={() => { window.location.href = '/amboss-qbank-concise'; }}
+        >
+          <div className="ms-journey-art" aria-hidden="true">
+            <span className="ms-journey-art-icon">⚡</span>
+          </div>
+          <div className="ms-journey-body">
+            <span className="ms-journey-name">QBANK CONCISE</span>
+            <span className="ms-journey-sub">
+              Shorter cases, 40 seconds to answer and 45 seconds to review clues and choices.
+            </span>
+          </div>
+        </button>
+
+        <button
+          className="ms-journey-card ms-journey-card--amboss"
           onClick={() => { window.location.href = '/amboss-200-concepts'; }}
         >
           <div className="ms-journey-art" aria-hidden="true">

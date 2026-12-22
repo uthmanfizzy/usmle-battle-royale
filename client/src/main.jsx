@@ -264,6 +264,7 @@ function PageRoutes() {
       <Route path="/amboss-200-concise" element={<RouteErrorBoundary name="Amboss200Concise"><Amboss200 concise /></RouteErrorBoundary>} />
       <Route path="/amboss-ethics" element={<RouteErrorBoundary name="AmbossEthics"><AmbossEthics /></RouteErrorBoundary>} />
       <Route path="/amboss-qbank" element={<RouteErrorBoundary name="AmbossQbank"><AmbossQbank /></RouteErrorBoundary>} />
+      <Route path="/amboss-qbank-concise" element={<RouteErrorBoundary name="AmbossQbank"><AmbossQbank key="concise" quick /></RouteErrorBoundary>} />
       <Route path="/kaplan" element={<RouteErrorBoundary name="KaplanHub"><KaplanHub /></RouteErrorBoundary>} />
       <Route path="/kaplan-ethics" element={<RouteErrorBoundary name="KaplanEthics"><KaplanEthics /></RouteErrorBoundary>} />
       {/* HY Fun: Story Mode's hub of quick Qbanks (Diseases, Pathology,
