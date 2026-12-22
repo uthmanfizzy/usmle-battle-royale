@@ -382,11 +382,13 @@ function ReviewedStem({ q, marks, stemRef }) {
   }
 
   const seen = new Set();
+  const notes = new Set();
   function renderToken(tok, segments, key) {
-    const clues = findClues(tok.text, index).filter(({ label }) => {
+    const clues = findClues(tok.text, index).filter(({ label, note }) => {
       const term = label.toLowerCase();
-      if (seen.size >= 12 || seen.has(term)) return false;
+      if (seen.size >= 12 || seen.has(term) || notes.has(note)) return false;
       seen.add(term);
+      notes.add(note);
       return true;
     });
     if (!clues.length) return renderTokenText(tok, segments, key);
@@ -410,7 +412,7 @@ function ReviewedStem({ q, marks, stemRef }) {
 
   const stem = renderStem(q.stem, { renderToken, highlights: marks });
   return <div className="aqb-reviewed" ref={wrap}>
-    {seen.size > 0 && <p className="aqb-clue-tip">Tap an underlined finding for a quick clue.</p>}
+    {seen.size > 0 && <p className="aqb-clue-tip">Tap a finding to see how it fits this case.</p>}
     <div ref={stemRef} className="aqb-stem stem-text">{stem}</div>
     {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
       role="dialog" aria-label="Clinical clue"
