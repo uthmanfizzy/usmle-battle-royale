@@ -22,7 +22,7 @@ import './MwSetup.css';
 import './BigotrySetup.css';
 import { ReportIssueDialog, QuestionIssuesBadge } from './QuestionIssues';
 import { useMwOriginalFlags, OriginalFlagButton, OriginalFlagToast } from './MwOriginalFlags';
-import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcFigures, UwcLabTable } from './UwcExtras';
+import { useUwcPrefs, uwcScreenProps, UwcSettings, UwcOriginal, withOriginalOptions, UwcSourceTable, UwcFigures, UwcLabTable } from './UwcExtras';
 
 /**
  * HY Fun Qbank, Buzz Fun style. One machine, several banks (hyd/banks):
@@ -1668,6 +1668,7 @@ function LabsPanel({ labs, all, guesses, onGuess, onRevealAll, onClose }) {
 
 function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQuit, musicOn, toggleMusic, paused, setPaused, rating, onRate, ratingProblem, canRate, onSettings, onLayout, layout, hold = false, tools = null, onReport, origFlag = null }) {
   const q = cardOf(bank, c);
+  const ask = c.sourceImage ? c.ask : (c.ask || bank.ask);
   const ANSWER = tools?.answerS != null ? tools.answerS : answerSOf(bank); // 0: no answer clock
   const READ = tools?.readS != null ? tools.readS : (bank.readS || 0);                  // 0: the explanation waits for the student
   const { correct, items } = useMemo(() => choicesOf(c, bank), [c, bank]);
@@ -1704,7 +1705,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
   // Values the stem gives in words (HY Fun: "C3 is low") are not guessed.
   const labs = useMemo(() => { const g = labRows?.filter(l => l.flag && !l.given); return g?.length ? g : null; }, [labRows]);
   const [labsOpen, setLabsOpen] = useState(false);
-  const showLabTable = tools && labRows && (Array.isArray(c.labs) || bank.hyf);
+  const showLabTable = !c.sourceImage && tools && labRows && (Array.isArray(c.labs) || bank.hyf);
   const [origOpen, setOrigOpen] = useState(false); // MW Original side panel
   const [deepOpen, setDeepOpen] = useState(false); // a deep-dive section is open: clock paused
   const [expHidden, setExpHidden] = useState(false); // read time ran out before a rating
@@ -1814,7 +1815,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
     setPick(id);
     setMarking(false);
     const values = showLabTable ? labRows.map(r => [r.name, r.value, r.unit]) : [];
-    onAnswer(c.id, id === correct, conf, [q?.s || c.hint, values, c.ask || bank.ask]);
+    onAnswer(c.id, id === correct, conf, [q?.s || c.hint, values, ask]);
   }
 
   // Moving on: Submit, Enter, or a rating. Never by itself.
@@ -1967,7 +1968,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
             )}
           </div>
           {origFlag?.admin && origFlag.error && <p className="mwf-admin-err">{origFlag.error}</p>}
-          <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />
+          {c.formattedSource ? <UwcSourceTable text={c.formattedSource} stemRef={stemRef} /> :
+            <Stem text={q?.s || c.hint} notes={q?.w} live={done} open={open} setOpen={setOpen} stemRef={stemRef} marking={marking} plain={hintsOk && !hints} />}
           {/* MW Concise: the case's own lab values, as a table. */}
           {showLabTable && (
             <UwcLabTable rows={labRows} live={done} hints={hints}
@@ -1975,8 +1977,8 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               onFlags={() => { tools.setPref({ labFlags: !tools.labFlags }); S.tap(); }}
               onRanges={() => { tools.setPref({ labRanges: !tools.labRanges }); S.tap(); }} />
           )}
-          {/* Nephrology: the linked MW Original question's figures, if it has any. */}
-          {c.orig?.images?.length > 0 && /^uwc_(np|pl|im|en|ca|ob|ho|ps|ne|gi|rh)/.test(String(c.id)) && <UwcFigures images={c.orig.images} />}
+          {/* Show linked figures across every MW Concise subject. */}
+          {bank.mode === 'uw_concise' && c.orig?.images?.length > 0 && <UwcFigures images={c.orig.images} />}
           {/* Best Next Step: the chapter's own figures for this disease. */}
           {c.imgs?.length > 0 && <UwcFigures images={c.imgs} />}
           {/* Best Next Step: this card is also in the student's own Anki deck. */}
@@ -1986,7 +1988,7 @@ function Question({ bank, c, index, total, streak, score, onAnswer, onNext, onQu
               <span aria-hidden="true">🃏</span> Also in your Anki
             </span>
           )}
-          <p className="hq-ask">{c.ask || bank.ask}</p>
+          {ask && <p className="hq-ask">{ask}</p>}
           {done && <p className="hq-clue-tip">💡 Tap a highlighted clue to see why it happens{(c.a || bank.hyf) ? ', or another choice to see why it is ruled out' : ''}</p>}
           {askConf && !done && (
             <div className="uwc-conf" role="radiogroup" aria-label="How sure are you?">
@@ -2299,19 +2301,23 @@ export default function HydQbank({ bank, onExit, exitLabel = 'HY Fun', clinic, o
     if (!extras || bank.hyf) return begin(list.slice(0, want), subj);
     if (starting.current) return;
     starting.current = true;
-    pickCases(list, want, uwcPrefs.skipArrows).then(l => { starting.current = false; begin(l, subj); });
+    pickCases(list, want, uwcPrefs.skipArrows).then(l => {
+      starting.current = false;
+      if (l.length) begin(l, subj);
+      else window.alert('No playable questions were available. Check your connection or adjust the filters and try again.');
+    });
   }
   // MW Concise: load the MW Original options, and with "Skip arrow questions"
   // on, drop the ↑ / ↓ table questions and keep loading further cases from
   // the pool until the block is full (or the pool runs out).
   async function pickCases(list, want, skipArrows) {
-    if (!skipArrows) return withOriginalOptions(list.slice(0, want));
-    const pool = list.filter(c => !c.cols);   // Concise's own table questions are all arrows
+    const pool = skipArrows ? list.filter(c => !c.cols) : list;   // Concise's own table questions are all arrows
     const out = [];
     for (let i = 0; i < pool.length && out.length < want;) {
-      const chunk = pool.slice(i, i + Math.max(10, Math.ceil((want - out.length) * 1.3)));
+      const count = want - out.length;
+      const chunk = pool.slice(i, i + (skipArrows ? Math.max(10, Math.ceil(count * 1.3)) : count));
       i += chunk.length;
-      out.push(...(await withOriginalOptions(chunk)).filter(c => !isArrowCase(c, bank)));
+      out.push(...(await withOriginalOptions(chunk)).filter(c => !skipArrows || !isArrowCase(c, bank)));
     }
     return out.slice(0, want);
   }
