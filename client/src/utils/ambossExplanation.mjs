@@ -21,30 +21,50 @@ function sentences(text) {
   return result;
 }
 
-const decision = /\b(?:(?:(?:is|are|was|were|does|do|should|must|can) not|cannot|can’t|can't) (?:be )?(?:ruled? out|[a-z-]+)|not (?:indicated|recommended|calculable|diagnostic)|contraindicated|first[- ]line(?: therapy| treatment)?|treatment of choice|gold standard|most (?:likely|common|specific|sensitive)|diagnostic of|rules? out|pathognomonic)\b/gi;
+// Highlight the teaching point as a unit, including its timing or population.
+// All matches are spans of the explanation, never generated clinical claims.
+const timing = /\b(?:(?:not |rarely )?(?:most (?:commonly|frequently|often|common)|especially|typically|primarily|predominantly|usually)\s+)?(?:(?:in|during|among|by|after|before)\s+)?(?:the\s+)?(?:(?:first|second|third|1st|2nd|3rd)(?:\s+(?:or|and)\s+(?:first|second|third|1st|2nd|3rd))?[ -]trimesters?(?: of pregnancy)?|(?:early|late) (?:pregnancy|gestation)|postpartum period|(?:first |last )?\d+(?:\s*[-–]\s*\d+)? (?:hours?|days?|weeks?|months?) (?:of (?:gestation|pregnancy|life)|after (?:birth|delivery|exposure|onset))|neonates|newborns|pregnant (?:women|patients|people)|(?:immunocompromised|immunosuppressed|elderly|older) (?:patients|people|adults|individuals))\b/gi;
+const interval = /\b(?:within|at least|less than|more than|up to|after|before) (?:the first )?\d+(?:\.\d+)?(?:\s*[-–]\s*\d+)? (?:minutes?|hours?|days?|weeks?|months?|years?)\b/gi;
+const threshold = /(?:[<>≤≥]=?\s*|\b(?:at least|less than|more than|below|above|greater than)\s+)\d+(?:\.\d+)?\s*(?:%|(?:mg\/dL|mmol\/L|mEq\/L|mm Hg|g\/dL|°C|years? of age)\b)/gi;
+const exposure = /\b(?:unpasteuri[sz]ed (?:milk|cheese|dairy(?: products)?)|undercooked (?:meat|pork|poultry|eggs)|raw seafood|deli meats?|tick bite|intravenous drug use|recent (?:surgery|immobilization|antibiotic use))\b/gi;
+const exception = /\b(?:not contraindicated|(?:(?:is|are|was|were|does|do|should|must|can) not|cannot|can’t|can't) (?:be )?(?:ruled? out|[a-z-]+)|not (?:indicated|recommended|calculable|diagnostic)|contraindicated|avoid during pregnancy)\b/gi;
+const decision = /\b(?:first[- ]line(?: therapy| treatment| antibiotic)?|(?:test|treatment|drug) of choice|gold standard|most (?:likely|common|specific|sensitive)(?: cause| test| complication| risk factor)?|diagnostic of|rules? out|pathognomonic(?: for)?|strongest risk factor)\b/gi;
+const routine = /^(?:blood pressure|heart rate|oxygen saturation|temperature|pulse)$/i;
 
-export function explanationLines(text, choice = '') {
+function matches(line, pattern, color) {
+  return Array.from(line.matchAll(pattern), m => ({
+    start: m.index, end: m.index + m[0].length, color,
+  }));
+}
+
+export function explanationLines(text, choice = '', stem = '') {
   const label = choice.trim().toLowerCase();
+  const caseTerms = new Set(glossaryTerms(stem.replace(/\*\*/g, '')).map(t => t.label.toLowerCase()));
   let offset = 0;
   return sentences(text).map(line => {
     const start = offset;
     offset += line.length;
-    // Prefer decision phrases, including negation, then the answer and clinical terms.
-    const candidates = Array.from(line.matchAll(decision), m => ({
-      start: m.index, end: m.index + m[0].length,
-    }));
+    const candidates = [
+      ...matches(line, exception, 'caution'),
+      ...matches(line, timing, 'pearl'),
+      ...matches(line, interval, 'pearl'),
+      ...matches(line, threshold, 'pearl'),
+    ];
     if (label.length >= 3 && label.length <= 64) {
       const index = line.toLowerCase().indexOf(label);
       if (index >= 0 && !/\w/.test(line[index - 1] || '') && !/\w/.test(line[index + label.length] || '')) {
-        candidates.push({ start: index, end: index + label.length });
+        candidates.push({ start: index, end: index + label.length, color: 'clinical' });
       }
     }
-    candidates.push(...glossaryTerms(line));
+    const terms = glossaryTerms(line).filter(t => !routine.test(t.label));
+    const inCase = term => caseTerms.has(term.label.toLowerCase());
+    candidates.push(...matches(line, exposure, 'clinical'),
+      ...terms.filter(inCase), ...matches(line, decision, 'pearl'), ...terms.filter(t => !inCase(t)));
     const marks = [];
-    for (const { start, end } of candidates) {
+    for (const { start, end, color = 'clinical' } of candidates) {
       if (marks.some(m => m.start < end && m.end > start)) continue;
-      marks.push({ start, end, bold: true });
-      if (marks.length === 2) break;
+      marks.push({ start, end, bold: true, color });
+      if (marks.length === 3) break;
     }
     return { text: line, start, marks };
   });
@@ -72,7 +92,7 @@ const contrast = /\b(however|in contrast|unlikely|would not|cannot|does not|inco
 const reasoning = /\b(because|due to|leads? to|results? (?:in|from)|therefore|thus|explains?|most likely|suggests?|consistent with|indicated|first.line|treatment of choice)\b/i;
 const context = /\b(this patient|this case|in this question|in this scenario)\b/i;
 
-export function concisePoints(blocks, correct, highYield = false) {
+export function concisePoints(blocks, correct, highYield = false, stem = '') {
   const text = blocks.filter(b => b.type !== 'images' && b.text?.trim());
   const main = text.filter(b => b.type !== 'but' || (!correct && contrast.test(b.text)));
   const source = (main.length ? main : text).map(b => b.text.trim()).join('\n');
@@ -104,10 +124,21 @@ export function concisePoints(blocks, correct, highYield = false) {
     + (/\b(?:except|unless|contraindicated|should not|must not|not recommended)\b/i.test(line) ? 6 : 0);
   // In High yield, prefer the single strongest clinical reason. Keep
   // supporting context for references and never split a dose or caveat.
-  const rank = line => score(line) + (highYield && /\b(?:causes?|inhibits?|prevents?|diagnostic of|characterized by)\b/i.test(line) ? 3 : 0);
+  function rank(line) {
+    if (!highYield) return score(line);
+    const visible = line.replace(/\*\*/g, '');
+    const hasTiming = visible.search(timing) >= 0 || visible.search(interval) >= 0;
+    const pregnancy = /pregnan|gestation|trimester|postpartum/i;
+    const sharedTiming = hasTiming && pregnancy.test(visible) && pregnancy.test(stem);
+    return score(line)
+      + (/\b(?:causes?|inhibits?|prevents?|diagnostic of|characterized by)\b/i.test(visible) ? 3 : 0)
+      + (hasTiming ? (sharedTiming ? 5 : 2) : 0)
+      + (/\bmost (?:commonly|frequently|often|common)\b/i.test(visible) ? 2 : 0);
+  }
   let best = highYield ? 0 : 1;
+  const scores = lines.map(rank);
   for (let i = best + 1; i < lines.length; i++) {
-    if (rank(lines[i]) > rank(lines[best])) best = i;
+    if (scores[i] > scores[best]) best = i;
   }
   const dependent = /^(?:however,? |therefore,? |thus,? )?(?:this (?:is|was|can|would|means|leads|explains|results|suggests) |these |those |it |they |such )/i;
   if (highYield) {

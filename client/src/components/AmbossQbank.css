@@ -336,10 +336,14 @@
 .aqb-sentence { display: block; overflow-wrap: anywhere; }
 .aqb-sentence + .aqb-sentence { margin-top: .55em; }
 .aqb-exp .question-text > br { display: none; }
-.aqb-exp .aqb-sentence strong {
-  font-size: inherit; color: var(--ink); background: rgba(var(--amber), .18);
-  border-radius: 3px; padding: 0 .08em; box-decoration-break: clone;
+.aqb-exp .aqb-sentence strong { font-size: inherit; color: inherit; }
+.aqb-exp .aqb-sentence mark {
+  color: var(--ink); border-radius: 3px; padding: 0 .09em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+.aqb-sentence .hl-pearl { background: rgba(245, 183, 32, .29); }
+.aqb-sentence .hl-clinical { background: rgba(69, 164, 248, .24); }
+.aqb-sentence .hl-caution { background: rgba(239, 103, 143, .25); }
 
 .aqb-session {
   position: sticky; top: 56px; z-index: 4; max-width: 880px; margin: auto;

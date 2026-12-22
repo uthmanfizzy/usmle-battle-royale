@@ -427,18 +427,19 @@ function ReviewedStem({ q, marks, stemRef }) {
 }
 
 // ── One question ────────────────────────────────────────────────────────────
-function renderExplanation(text, choice) {
+function renderExplanation(text, choice, stem) {
   return renderStem(text, {
     renderToken(tok, segments, key) {
       // renderStem labels prose with p and handles lab and table cells separately.
       if (!key.startsWith('p')) return renderTokenText(tok, segments, key);
-      return explanationLines(tok.text, choice).map(line => {
+      return explanationLines(tok.text, choice, stem).map(line => {
         const start = tok.start + line.start;
         const marks = (tok.marks || []).map(m => ({
           ...m, start: m.start - line.start, end: m.end - line.start,
-        })).concat(line.marks);
+        }));
+        const emphasis = line.marks.map(m => ({ ...m, start: start + m.start, end: start + m.end }));
         const token = { text: line.text, start, end: start + line.text.length, marks };
-        return <span className="aqb-sentence" key={start}>{renderTokenText(token, segments, key)}</span>;
+        return <span className="aqb-sentence" key={start}>{renderTokenText(token, [...segments, ...emphasis], key)}</span>;
       });
     },
   });
@@ -495,7 +496,7 @@ function Question({ locked, q, onMarks, concise, setConcise, sysName, pos, total
           const isRight = submitted && i === correctIdx;
           const isWrong = submitted && isPicked && i !== correctIdx;
           const open = submitted && st.open.includes(i);
-          const points = open && concise ? concisePoints(c.explanation, isRight, true) : [];
+          const points = open && concise ? concisePoints(c.explanation, isRight, true, q.stem) : [];
           const cls = ['aqb-choice', isPicked && 'is-picked', struck && 'is-struck', isRight && 'is-right', isWrong && 'is-wrong', submitted && 'is-done'].filter(Boolean).join(' ');
           return (
             <li key={`${q.id}-${c.letter}`} className={cls}>
@@ -517,7 +518,7 @@ function Question({ locked, q, onMarks, concise, setConcise, sysName, pos, total
                 <div className="aqb-exp">
                   {points.length > 0 && <div className="aqb-brief">
                     <strong>{isRight ? 'Why it fits' : 'Why it doesn’t fit'}</strong>
-                    <ul>{points.map((point, j) => <li key={j}>{renderExplanation(point, c.text)}</li>)}</ul>
+                    <ul>{points.map((point, j) => <li key={j}>{renderExplanation(point, c.text, q.stem)}</li>)}</ul>
                   </div>}
                   {c.explanation.filter(b => !points.length || b.type === 'images').sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
                     b.type === 'images'
@@ -525,7 +526,7 @@ function Question({ locked, q, onMarks, concise, setConcise, sysName, pos, total
                       : (
                         <div key={bi} className={`aqb-exp-text aqb-exp-text--${b.type}`}>
                           {b.type === 'but' && <span className="aqb-exp-label">Good to know</span>}
-                          {renderExplanation(b.text, c.text)}
+                          {renderExplanation(b.text, c.text, q.stem)}
                         </div>
                       )
                   ))}
