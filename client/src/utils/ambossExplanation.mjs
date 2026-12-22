@@ -1,4 +1,4 @@
-import { findClues } from './ambossClues.mjs';
+import { glossaryTerms } from './ambossClues.mjs';
 
 // Extract whole sentences locally. Never trim by character count: the end
 // of a sentence can contain a negation, dose, exception or unit.
@@ -21,7 +21,6 @@ function sentences(text) {
   return result;
 }
 
-const clinicalTerms = new Map(); // Use only the shared glossary, without question-specific notes.
 const decision = /\b(?:(?:(?:is|are|was|were|does|do|should|must|can) not|cannot|can’t|can't) (?:be )?(?:ruled? out|[a-z-]+)|not (?:indicated|recommended|calculable|diagnostic)|contraindicated|first[- ]line(?: therapy| treatment)?|treatment of choice|gold standard|most (?:likely|common|specific|sensitive)|diagnostic of|rules? out|pathognomonic)\b/gi;
 
 export function explanationLines(text, choice = '') {
@@ -40,7 +39,7 @@ export function explanationLines(text, choice = '') {
         candidates.push({ start: index, end: index + label.length });
       }
     }
-    candidates.push(...findClues(line, clinicalTerms));
+    candidates.push(...glossaryTerms(line));
     const marks = [];
     for (const { start, end } of candidates) {
       if (marks.some(m => m.start < end && m.end > start)) continue;
