@@ -1,3 +1,4 @@
+import { conciseStem } from '../utils/ambossConcise.mjs';
 import ExplanationHighlightToolbar from './ExplanationHighlightToolbar';
 import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs';
 import { useBankRefresh } from '../useBankRefresh';
@@ -38,32 +39,32 @@ const LETTERS = 'ABCDEFGHIJ';
 const RATING_FILTERS = [...RATINGS, UNRATED];
 const ratingOf = (key) => RATINGS.find(r => r.key === key);
 const THEMES = ['Forest', 'Midnight', 'Sky', 'Lavender', 'Mint', 'Sand'];
-const PREF_KEY = 'mv_aqb_prefs_v2';
+const FULL_PREF_KEY = 'mv_aqb_prefs_v2';
 const SYSTEM_ICON = { pulmonology: '🫁', cardiology: '❤️', nephrology: '🫘', gastroenterology: '🍽️', neurology: '🧠', endocrinology: '🦋', reproductive: '🤰', haematology_oncology: '🩸', musculoskeletal: '🦴', psychiatry: '🧩', immunology: '🛡️', microbiology: '🦠', biochemistry: '🧬', pharmacology: '💊', pathology: '🔬' };
 
-function loadPrefs() {
-  try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch { return {}; }
+function loadPrefs(key) {
+  try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
 }
 
-// Only the currently visible, unanswered question consumes time. Keep the
+// Only the visible phase of the current question consumes time. Keep the
 // millisecond balance across navigation and pauses, independent of tick delays.
-function Countdown({ balances, id, onExpire }) {
-  const [seconds, setSeconds] = useState(() => Math.ceil((balances.get(id) ?? 60000) / 1000));
+function Countdown({ balances, id, duration, onExpire }) {
+  const [seconds, setSeconds] = useState(() => Math.ceil((balances.get(id) ?? duration * 1000) / 1000));
   useEffect(() => {
-    const end = performance.now() + (balances.get(id) ?? 60000);
+    const end = performance.now() + (balances.get(id) ?? duration * 1000);
     const remaining = () => Math.max(0, end - performance.now());
     const timer = setInterval(() => {
       const left = remaining();
       setSeconds(Math.ceil(left / 1000));
-      if (!left) { clearInterval(timer); onExpire(); }
+      if (!left) { clearInterval(timer); onExpire?.(); }
     }, 200);
     return () => {
       balances.set(id, remaining());
       clearInterval(timer);
     };
-  }, [balances, id, onExpire]);
+  }, [balances, id, duration, onExpire]);
   return <strong role="timer" className={seconds <= 10 ? 'aqb-low' : ''}>
-    {seconds ? seconds + 's' : 'Time’s up'}
+    {onExpire ? '' : 'Review · '}{seconds ? seconds + 's' : onExpire ? 'Time’s up' : 'Done'}
   </strong>;
 }
 
@@ -144,7 +145,7 @@ function CountField({ label, value, onChange, placeholder }) {
   </label>;
 }
 
-function Picker({ strict, setStrict, daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
+function Picker({ quick, strict, setStrict, daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
   const systems = catalog || [];
   const all = systems.flatMap(s => s.blocks.map(b => ({ ...b, sys: s.id })));
   const chosen = all.filter(b => sel.includes(selKey(b.sys, b.block)));
@@ -176,8 +177,10 @@ function Picker({ strict, setStrict, daily, setDaily, limit, setLimit, catalog, 
     <div className="aqb-picker">
       <section className="aqb-hero">
         <p className="aqb-kicker">Amboss Quest · Qbank</p>
-        <h1>The AMBOSS Qbank</h1>
-        <p className="aqb-sub">Pick any systems, mix them, and study by how well you know each question.</p>
+        <h1>AMBOSS Qbank{quick && ' Concise'}</h1>
+        <p className="aqb-sub">{quick
+          ? '40 seconds to answer. The 45-second review timer is a guide. Tap highlighted clues or any choice after answering. Progress and ratings are shared with Qbank.'
+          : 'Pick any systems, mix them, and study by how well you know each question.'}</p>
         {catalog && (
           <div className="aqb-bank">
             <div className="aqb-bank-top">
@@ -323,7 +326,7 @@ function Picker({ strict, setStrict, daily, setDaily, limit, setLimit, catalog, 
         <div className="aqb-start">
           <label className="aqb-time-setting">
             <input type="checkbox" checked={strict} onChange={e => setStrict(e.target.checked)} />
-            <span><b>Require an answer after 60 seconds</b>
+            <span><b>Require an answer after {quick ? 40 : 60} seconds</b>
               <small>{strict ? 'Hide the question and hints until you submit a choice.' : 'Keep reading and navigating after time runs out.'}</small>
             </span>
           </label>
@@ -454,20 +457,36 @@ function renderExplanation(text, choice, stem) {
   });
 }
 
-function Question({ locked, q, onMarks, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
+function Question({ locked, q, quick, onVersion, onMarks, concise, setConcise, sysName, pos, total, st, onPick, onStrike, onHint, onSubmit, onToggleExp, onZoom, onRate, rateProblem, signedIn }) {
   const submitted = st.submitted;
+  const brief = useMemo(() => quick ? { ...q, stem: conciseStem(q.stem) } : q, [q, quick]);
+  const original = quick && st.original;
+  const marks = original ? st.originalMarks : st.marks;
   const correctIdx = LETTERS.indexOf(q.correct);
   return (
     <article className="aqb-q">
       <header className="aqb-q-head">
         <span className="aqb-q-pos">Question {pos + 1} <small>of {total}</small></span>
-        {!locked && st.marks.length > 0 && <button type="button" className="aqb-undo" aria-label="Undo highlight"
-          onClick={() => onMarks(st.marks.slice(0, -1))}>↶ Undo</button>}
+        {!locked && marks.length > 0 && <button type="button" className="aqb-undo" aria-label="Undo highlight"
+          onClick={() => onMarks(marks.slice(0, -1))}>↶ Undo</button>}
         {!locked && sysName && <span className="aqb-q-tag">{sysName} · Block {q.block} · #{q.num}</span>}
       </header>
 
       {locked ? <p role="alert" className="aqb-timeout">Time’s up. Choose an answer and submit to see the question again.</p> : <>
-      <StudyStem key={q.id} q={q} submitted={submitted} marks={st.marks} onChange={onMarks} />
+      {quick && brief.stem !== q.stem && (
+        <div className="aqb-explanation-mode">
+          <strong>Case</strong>
+          <div className="aqb-seg" role="group" aria-label="Case wording">
+            {[false, true].map(full => (
+              <button type="button" key={String(full)} aria-pressed={original === full}
+                className={original === full ? 'is-on' : ''} onClick={() => onVersion(full)}>
+                {full ? 'Original' : 'Concise'}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <StudyStem key={q.id + original} q={original ? q : brief} submitted={submitted} marks={marks} onChange={onMarks} />
       {q.stem_images?.length > 0 && (
         <div className="aqb-figs">{q.stem_images.map((u, i) => <Figure key={i} src={u} onZoom={onZoom} alt={`Figure ${i + 1}`} />)}</div>
       )}
@@ -627,10 +646,11 @@ function Review({ qs, states, onOpen, onMissed, onBack }) {
 }
 
 // rating starts as the student's saved one, so re-doing a question shows it.
-const freshState = (q) => ({ pick: null, marks: [], struck: [], hint: false, submitted: false, open: [], rating: q?.last?.rating || null });
+const freshState = (q) => ({ pick: null, marks: [], original: false, originalMarks: [], struck: [], hint: false, submitted: false, open: [], rating: q?.last?.rating || null });
 
-export default function AmbossQbank() {
-  const prefs = useMemo(loadPrefs, []);
+export default function AmbossQbank({ quick = false }) {
+  const prefKey = quick ? 'mv_aqb_concise_prefs_v1' : FULL_PREF_KEY;
+  const prefs = useMemo(() => loadPrefs(prefKey), [prefKey]);
   const [phase, setPhase] = useState('pick');
   const [catalog, setCatalog] = useState(null);
   const [setup, setSetup] = useState(false);
@@ -694,8 +714,8 @@ export default function AmbossQbank() {
     return () => controller.abort();
   }, [phase, refresh, writes]);
   useEffect(() => {
-    try { localStorage.setItem(PREF_KEY, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, highYield: concise, daily, limit })); } catch { /* not remembered */ }
-  }, [sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, concise, daily, limit]);
+    try { localStorage.setItem(prefKey, JSON.stringify({ sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, highYield: concise, daily, limit })); } catch { /* not remembered */ }
+  }, [prefKey, sel, showBlocks, rateSel, shuffle, multiOrder, theme, strict, concise, daily, limit]);
   const sysNames = useMemo(() => new Map((catalog || []).map(s => [s.id, s.name])), [catalog]);
 
   function begin(list) {
@@ -828,7 +848,7 @@ export default function AmbossQbank() {
           : <button type="button" className="aqb-back" onClick={() => { window.location.href = '/amboss-quest'; }}>← Amboss Quest</button>}
         {phase === 'run'
           ? <button type="button" className="aqb-pause" onClick={pause}><span aria-hidden="true">Ⅱ</span> Pause</button>
-          : <span className="aqb-brand">🗂️ <b>Qbank</b></span>}
+          : <span className="aqb-brand">🗂️ <b>{quick ? 'Concise' : 'Qbank'}</b></span>}
         <label className="aqb-theme">
           <span>Theme</span>
           <select aria-label="Qbank theme" value={theme} onChange={e => setTheme(e.target.value)}>
@@ -841,8 +861,9 @@ export default function AmbossQbank() {
       {phase === 'run' && (
         <div className="aqb-session">
           <div className="aqb-tools">
-            {!st.submitted && <Countdown onExpire={expire} key={q.id} balances={balances} id={q.id} />}
-            <span className="aqb-brand"><b>Qbank</b><small> · {answered}/{qs.length} done · {rightCount} correct</small></span>
+            {!st.submitted && <Countdown duration={quick ? 40 : 60} onExpire={expire} key={q.id} balances={balances} id={q.id} />}
+            {quick && st.submitted && <Countdown duration={45} key={q.id + ':review'} balances={balances} id={q.id + ':review'} />}
+            <span className="aqb-brand"><b>{quick ? 'Concise' : 'Qbank'}</b><small> · {answered}/{qs.length} done · {rightCount} correct</small></span>
           </div>
         <nav className="aqb-nav" aria-label="Questions in this session">
           {qs.map((qq, i) => {
@@ -858,13 +879,16 @@ export default function AmbossQbank() {
 
       <main className="aqb-main">
         {phase === 'pick' && (
-          <Picker strict={strict} setStrict={setStrict} daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
+          <Picker quick={quick} strict={strict} setStrict={setStrict} daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
             catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
             rateSel={rateSel} setRateSel={setRateSel} order={order} setOrder={setOrder} onStart={start} starting={starting} startError={startError} />
         )}
         {phase === 'run' && q && (
           <>
-            <Question locked={locked} q={q} onMarks={marks => patch(s => ({ ...s, marks }))} concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
+            <Question locked={locked} q={q} quick={quick}
+              onVersion={original => patch(s => ({ ...s, original }))}
+              onMarks={marks => patch(s => ({ ...s, [s.original ? 'originalMarks' : 'marks']: marks }))}
+              concise={concise} setConcise={setConcise} sysName={multiple ? null : sysNames.get(q.system)} pos={idx} total={qs.length} st={st} onPick={pick} onStrike={strike} onHint={hint}
               onSubmit={submit} onToggleExp={toggleExp} onZoom={setZoom}
               onRate={rate} rateProblem={rateProblem} signedIn={Boolean(getToken())} />
             {!locked && <div className="aqb-pager">
