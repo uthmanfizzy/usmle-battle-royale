@@ -63,3 +63,36 @@ test('high yield retains context, units, and exceptions', () => {
   assert.deepEqual(concisePoints([why('A level of 2.5 mg/dL is abnormal. However, the result may be spurious.')], true, true),
     ['A level of 2.5 mg/dL is abnormal.', 'However, the result may be spurious.']);
 });
+
+function highlights(text, choice, stem) {
+  return explanationLines(text, choice, stem).flatMap(l =>
+    l.marks.map(m => [l.text.slice(m.start, m.end), m.color, m.bold]));
+}
+
+test('emphasizes the full listeriosis timing association and keeps it in pregnancy review', () => {
+  const stem = 'A pregnant woman presents at 32 weeks of gestation.';
+  const fact = 'Listeriosis occurs most commonly in the third trimester.';
+  const blocks = [why('Listeria causes foodborne illness. ' + fact + ' Other presentations are possible.')];
+  assert.deepEqual(concisePoints(blocks, true, true, stem), [fact]);
+  assert.deepEqual(highlights(fact, 'Listeriosis', stem), [
+    ['most commonly in the third trimester', 'pearl', true],
+    ['Listeriosis', 'clinical', true],
+  ]);
+  assert.deepEqual(highlights('Most frequently during the 3rd trimester of pregnancy.')[0],
+    ['Most frequently during the 3rd trimester of pregnancy', 'pearl', true]);
+});
+
+test('colors clinical details, time windows and exceptions without splitting thresholds', () => {
+  const text = 'Unpasteurized milk is a risk. Treat within 48 hours. This is not recommended above 2.5 mg/dL.';
+  assert.deepEqual(highlights(text), [
+    ['Unpasteurized milk', 'clinical', true], ['within 48 hours', 'pearl', true],
+    ['is not recommended', 'caution', true], ['above 2.5 mg/dL', 'pearl', true],
+  ]);
+  assert.equal(highlights('Blood pressure is recorded.').length, 0);
+});
+
+test('prioritizes the actual case finding while keeping emphasis sparse', () => {
+  const marks = highlights('Fever, dyspnea, edema and hematuria may occur.', '', 'This patient reports hematuria.');
+  assert.equal(marks[0][0], 'hematuria');
+  assert.equal(marks.length, 3);
+});
