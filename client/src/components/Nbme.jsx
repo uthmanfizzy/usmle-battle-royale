@@ -401,6 +401,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
       {notePart === 'image' && <ClueNote clue={clue} onClose={closeClue} onPlace={swapPlace} />}
 
       {q.ask && <p className="nb-ask">{q.ask}</p>}
+      {q.sourceScans && <OriginalScan key={q.id + '-question'} q={q} scan={q.sourceScans.question} />}
 
       {showClues && clueCount > 0 && (
         <div className="nb-clue-meter">
@@ -487,6 +488,7 @@ function QuestionView({ recall, q, visibleStem, number, total, chosen, onChoose,
           </div>
         </div>
       </div>
+      {q.sourceScans && <OriginalScan key={q.id + '-answer'} q={q} scan={q.sourceScans.answer} />}
       {recall && <CmsRecall recall={recall} id={q.id} />}
       {q.concept && (
         <div className="nb-concept">

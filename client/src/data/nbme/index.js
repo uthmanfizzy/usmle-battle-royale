@@ -330,7 +330,7 @@ export const NBME_FORMS = [
   {
     id: 'nbme13',
     name: 'NBME 13',
-    blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 13: 200 questions in ten blocks of 20, with the official explanations.',
+    blurb: 'Step 2 CK Comprehensive Clinical Science Self-Assessment, Form 13. Includes 200 questions in ten blocks of 20, with original scans and official explanations.',
     count: 200,
     load: () => import('./form13').then(m => m.default),
   },
