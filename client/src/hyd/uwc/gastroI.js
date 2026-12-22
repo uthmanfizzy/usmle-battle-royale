@@ -241,12 +241,13 @@ export default [
   {
     id: 'uwc_gi265', src: 'MWGI-265', chapter: 'uwc-gi-liver', tag: 'Cirrhosis raises portal vein pressure',
     ask: 'Which labeled structure would have increased pressure?',
-    s: 'A 53-year-old man who **drinks 10-12 beers a day** has **a swollen abdomen with engorged paraumbilical veins**, **palmar erythema and spider angiomas**. On the image, **C is the portal and splenic venous system**.',
+    requiresFigure: true,
+    s: 'A 53-year-old man who **drinks 10-12 beers a day** has **a swollen abdomen with engorged paraumbilical veins**, **palmar erythema and spider angiomas**. See the **vascular diagram**.',
     w: {
       'drinks 10-12 beers a day': 'Heavy drinking causes cirrhosis.',
       'a swollen abdomen with engorged paraumbilical veins': 'Ascites and caput medusae mean portal hypertension.',
       'palmar erythema and spider angiomas': 'These are stigmata of chronic liver disease.',
-      'C is the portal and splenic venous system': 'Cirrhosis raises pressure in the portal venous system.',
+      'vascular diagram': 'C marks the portal and splenic venous system. Cirrhosis raises portal pressure.',
     },
     a: 'C',
     wrong: {
@@ -266,11 +267,12 @@ export default [
   {
     id: 'uwc_gi266', src: 'MWGI-266', chapter: 'uwc-gi-bowel', tag: 'Post-Giardia lactase deficiency',
     ask: 'Which step of the pathway is most likely impaired?',
-    s: 'A 2-year-old in daycare was treated for **giardiasis**. A week later he has **recurrent frothy loose stools, bloating and cramps**. On the galactose pathway shown, **step D is the lactose step**.',
+    requiresFigure: true,
+    s: 'A 2-year-old in daycare was treated for **giardiasis**. A week later he has **recurrent frothy loose stools, bloating and cramps**. The **galactose pathway** is shown.',
     w: {
       'giardiasis': 'Giardia damages the brush border, lowering lactase.',
       'recurrent frothy loose stools, bloating and cramps': 'These are symptoms of lactose intolerance.',
-      'step D is the lactose step': 'Secondary lactase deficiency blocks lactose breakdown.',
+      'galactose pathway': 'Step D is lactose breakdown, impaired by secondary lactase deficiency.',
     },
     a: 'D',
     wrong: {
