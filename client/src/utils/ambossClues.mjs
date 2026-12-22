@@ -254,24 +254,97 @@ function terms(text) {
   return [...text.matchAll(wordPattern)].map(m => ({ word: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
 }
 
-// Keep complete short statements, or a complete positive relation. Never
-// shorten a long explanation by cutting off a qualifier or negation.
-function shortCue(note, term) {
-  const plain = note.replace(/[.]$/, '');
-  const subject = plain.replace(/^(?:the|an?) /i, '');
-  if (subject.toLowerCase().startsWith(term + ' ')) {
-    const relation = subject.slice(term.length).match(/^ (?:points to|suggests|is associated with|is caused by|indicates) (.+)$/i);
-    if (relation && relation[1].split(/\s+/).length <= 6) return relation[1];
-  }
-  if (Object.hasOwn(definitions, term)) return null;
-  if (plain.split(/\s+/).length <= 8) return plain;
-  return null;
+// A glossary match is useful for typography in explanations. It is not, by
+// itself, evidence that a finding helps answer the current question.
+export function glossaryTerms(text) {
+  return matchingTerms(text, key => Object.hasOwn(definitions, key)
+    ? { note: definitions[key] } : null);
 }
+
+function matchingTerms(text, lookup) {
+  const words = terms(text);
+  const found = [];
+  for (let i = 0; i < words.length; i++) {
+    for (let j = Math.min(i + 4, words.length - 1); j >= i; j--) {
+      const start = words[i].start, end = words[j].end;
+      const label = text.slice(start, end);
+      const entry = lookup(label.toLowerCase());
+      if (!entry) continue;
+      found.push({ ...entry, start, end, label });
+      i = j;
+      break;
+    }
+  }
+  return found;
+}
+
+// Match the entire ECG observation, including the territory. Do not infer
+// infarction from a lead name, ST depression, or a diffuse elevation pattern.
+const elevation = String.raw`\b(?:ST(?:[ -]segment)?[ -]elevations?|elevated ST(?:[ -]segments?)?)\b`;
+const territories = [
+  [String.raw`(?:II|2|two)[ ,/]+(?:and\s+)?(?:III|3|three)[ ,/]+(?:and\s+|&\s*)?aVF`,
+    'II, III and aVF are inferior leads. ST elevation here suggests an inferior MI.'],
+  [String.raw`V1\s*(?:[-–—]|through|to)\s*V4`,
+    'V1–V4 cover the septal and anterior walls. Consider an LAD occlusion.'],
+  [String.raw`I[ ,/]+(?:and\s+)?aVL`,
+    'I and aVL are high lateral leads. Consider lateral wall injury.'],
+  [String.raw`V5[ ,/–-]+(?:and\s+)?V6`,
+    'V5 and V6 face the lateral wall. Consider lateral wall injury.'],
+].map(([leads, note]) => [new RegExp(
+  elevation + String.raw`(?:\s+(?:of\s+)?\d+(?:\.\d+)?\s*mm)?\s*(?:(?:in|at|across|involving|of)\s+)?(?:the\s+)?(?:leads?\s*)?[:(]?\s*` + leads +
+  String.raw`\b|\b(?:leads?\s+)?` + leads + String.raw`\s+(?:(?:show|reveal|demonstrate|have|with)\s+)?` + elevation, 'gi'), note]);
+
+// These pairings require support in the keyed answer, explanation or hint.
+// The finding alone is often nonspecific.
+const associations = [
+  [/\b(?:hypotension|low blood pressure)\b/gi, /hypovolem|hemorrhagic shock|volume depletion/i,
+    'Volume loss reduces venous return and stroke volume, lowering blood pressure.'],
+  [/\b(?:hypotension|low blood pressure)\b/gi, /septic shock|distributive shock/i,
+    'In distributive shock, vasodilation lowers systemic resistance and blood pressure.'],
+  [/\b(?:hypotension|low blood pressure)\b/gi, /cardiogenic shock/i,
+    'A failing pump reduces stroke volume and organ perfusion.'],
+  [/\bpleuritic chest pain\b/gi, /pericarditis/i,
+    'Pain that eases when leaning forward supports pericardial inflammation.'],
+  [/\b(?:pinpoint pupils|miosis)\b/gi, /organophosphate|cholinergic toxicity/i,
+    'Look for secretions and bradycardia. Excess acetylcholine constricts the pupils.'],
+  [/\b(?:crushing|substernal|exertional) chest (?:pain|pressure)\b/gi, /ischemi|infarct|angina|coronary|STEMI/i,
+    'Pressure-like chest pain raises concern for myocardial ischemia. Check the ECG distribution.'],
+  [/\b(?:orthopnea|shortness of breath (?:when|while) lying (?:flat|down))\b/gi, /heart failure|pulmonary (?:edema|congestion)|mitral stenosis/i,
+    'Lying flat increases venous return, worsening pulmonary congestion.'],
+  [/\b(?:opening snap|low[- ]pitched diastolic rumble)\b/gi, /mitral stenosis|stenotic mitral/i,
+    'A stiff mitral valve opens abruptly and obstructs diastolic filling. Think mitral stenosis.'],
+  [/\b(?:recent surgery|prolonged immobilization|long[- ]haul flight)\b/gi, /pulmonary embol|venous thrombo|deep vein thromb|DVT/i,
+    'Immobility slows venous flow, increasing the risk of a clot that can embolize.'],
+  [/\bpleuritic chest pain\b/gi, /pulmonary embol|pulmonary infarct/i,
+    'A peripheral embolus can irritate the pleura, causing pain with inspiration.'],
+  [/\b(?:red blood cell|red cell|RBC) casts\b/gi, /glomerul|nephriti[cs]/i,
+    'Red cells enter the tubules from injured glomeruli. Think nephritic syndrome.'],
+  [/\bmuddy brown (?:granular )?casts\b/gi, /tubular (?:injury|necrosis)|\bATN\b/i,
+    'Shed tubular cells form these casts, pointing to acute tubular injury.'],
+  [/\b(?:schistocytes|fragmented red blood cells)\b/gi, /microangiopath|hemoly|haemoly|\b(?:TTP|HUS|DIC)\b/i,
+    'Red cell fragments suggest mechanical hemolysis. Check for accompanying thrombocytopenia.'],
+  [/\b(?:pinpoint pupils|miosis)\b/gi, /opioid|naloxone|heroin|morphine/i,
+    'Small pupils plus slow breathing suggest opioid toxicity.'],
+  [/\b(?:neck stiffness|nuchal rigidity)\b/gi, /meningitis|meningeal/i,
+    'Neck flexion stretches inflamed meninges. With fever, consider meningitis.'],
+  [/\b(?:polyuria|polydipsia)\b/gi, /hyperglycemia|diabetes mellitus|glucosuria|diabetic ketoacidosis/i,
+    'Glucose in urine draws water with it, causing frequent urination and thirst.'],
+  [/\b(?:weight loss despite increased appetite|heat intolerance)\b/gi, /hyperthyroid|thyrotoxicosis|Graves/i,
+    'Excess thyroid hormone increases metabolic rate and heat production.'],
+  [/\b(?:ptosis|diplopia|fatigable weakness)\b/gi, /myasthenia gravis|pyridostigmine/i,
+    'Weakness that worsens with use suggests impaired neuromuscular transmission in myasthenia.'],
+  [/\b(?:rebound tenderness|involuntary guarding)\b/gi, /appendicitis|peritonitis|perforation/i,
+    'Movement stretches the inflamed parietal peritoneum, producing localized pain.'],
+];
+
+const relation = /\b(?:depends? on|suggests?|indicates?|points? to|causes?|caused by|results? (?:in|from)|explains?|because|due to|associated with|leads? to|consistent with|characteristic of|occurs?|increases?|decreases?|elevate|supports?|rules? out|diagnostic of|seen in|typical of|reflects?|favors?|contraindicated)\b/i;
+const routine = /^(?:blood pressure|heart rate|pulse|temperature|oxygen saturation|respiratory rate|blood|pressure|serum|patient|history|examination)$/i;
 
 export function clueIndex(q) {
   const bank = new Map();
   const correct = q.choices.find(c => c.letter === q.correct);
-  const sources = (correct?.explanation || []).filter(b => b.text && b.type !== 'images').map(b => b.text);
+  const sources = (correct?.explanation || []).filter(b => b.type === 'why' && b.text).map(b => b.text);
+  const evidence = [correct?.text, ...sources, q.hint].filter(Boolean);
   if (q.hint) sources.push(q.hint);
   for (const raw of sources) {
     const clean = raw.replace(/\*\*/g, '');
@@ -280,42 +353,67 @@ export function clueIndex(q) {
       const note = line.trim();
       if (note.length < 10 || note.length > 360 || /\||^which |^what /i.test(note)) continue;
       const words = terms(note);
+      const direct = words.length <= 22 && relation.test(note) && !/^(?:this|it|these|they|such|therefore|however)\b/i.test(note);
       for (let i = 0; i < words.length; i++) {
         for (let j = i; j < Math.min(i + 5, words.length); j++) {
           const term = note.slice(words[i].start, words[j].end).toLowerCase();
           if (!/^[\p{L}\p{N} -]+$/u.test(term)) break;
-          if (bank.has(term) || term.length > 60 || /\b(?:is|are|he|she|a|an|but|and|or|with|was|has|had|have|without|no|not|to|can|often|by)\b/.test(term)) continue;
-          if (!Object.hasOwn(definitions, term)) {
-            if (words[i].word.length < 3 || words[j].word.length < 3) continue;
-            if (generic.has(words[i].word) || generic.has(words[j].word)) continue;
+          if (routine.test(term) || /^(?:st(?:-segment)? elevation|st depression)$/i.test(term) || term.length > 60 || relation.test(term)) continue;
+          const known = Object.hasOwn(definitions, term);
+          if (!known) {
+            if (/\b(?:blood pressure|heart rate|oxygen saturation|respiratory rate)\b/i.test(term)) continue;
+            if (!direct || words[i].word.length < 3 || words[j].word.length < 3) continue;
+            if (words.slice(i, j + 1).some(t => generic.has(t.word))) continue;
             if (i === j && !(term.length >= 6 && medical.test(term))) continue;
             if (i !== j && (term.length < 8 || !/^[\p{L}-]+(?: [\p{L}-]+)*$/u.test(term))) continue;
           }
-          const cue = shortCue(note, term);
-          if (cue) bank.set(term, { note: cue, source: raw === q.hint ? 'Question hint' : 'Correct answer explanation' });
+          // Prefer a complete case-specific statement to a generic mechanism.
+          if (direct && (!bank.has(term) || bank.get(term).mechanism)) {
+            bank.set(term, { note, source: raw === q.hint ? 'Question hint' : 'Correct answer explanation' });
+          } else if (!bank.has(term) && known && mechanisms[term] && relation.test(note)) {
+            bank.set(term, { note: mechanisms[term], mechanism: mechanisms[term] });
+          }
         }
       }
     }
   }
-  return bank;
+  const patterns = [...territories];
+  for (const [pattern, support, note] of associations) {
+    const relevant = evidence.some(source => {
+      const match = support.exec(source);
+      return match && !negated(source, match.index, match.index + match[0].length);
+    });
+    if (relevant) patterns.push([pattern, note]);
+  }
+  return { bank, patterns };
 }
 
-// Work inside one rendered line or table cell at a time. Never join words
-// across columns or make overlapping controls for a compound finding.
-export function findClues(text, bank) {
-  const words = terms(text);
+function negated(text, start, end) {
+  const before = text.slice(0, start).split(/[.;!?\n]|\b(?:but|however|except)\b/i).pop();
+  return /\b(?:no|not|denies|denied|without|absence of|negative for|ruled out|unlikely|neither|nor)\b[^.;!?]{0,75}$/i.test(before)
+    || /^\s+(?:(?:is|are|was|were)\s+)?(?:absent|negative|not (?:present|seen|observed))\b/i.test(text.slice(end));
+}
+
+// Compound findings take priority. Keep offsets local to the visible token
+// so authored formatting and students' highlights still line up.
+export function findClues(text, { bank, patterns }) {
   const found = [];
-  for (let i = 0; i < words.length; i++) {
-    for (let j = Math.min(i + 4, words.length - 1); j >= i; j--) {
-      const start = words[i].start, end = words[j].end;
-      const label = text.slice(start, end);
-      const key = label.toLowerCase();
-      const entry = bank.get(key) || (Object.hasOwn(definitions, key) && { note: definitions[key], source: 'Clinical context' });
-      if (!entry || text.trim() === entry.note || key === entry.note.toLowerCase()) continue;
-      found.push({ ...entry, start, end, label, mechanism: mechanisms[key] });
-      i = j;
-      break;
+  const overlaps = (start, end) => found.some(c => start < c.end && end > c.start);
+  for (const [pattern, note] of patterns) {
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index, end = start + match[0].length;
+      if (overlaps(start, end) || negated(text, start, end)) continue;
+      if (/\bdiffuse(?:ly)?\s*$/i.test(text.slice(0, start))) continue;
+      const label = match[0];
+      const specific = bank.get(label.toLowerCase());
+      const cue = specific && !specific.mechanism ? specific : { note };
+      found.push({ start, end, label, ...cue });
     }
   }
-  return found;
+  for (const clue of matchingTerms(text, key => bank.get(key))) {
+    if (overlaps(clue.start, clue.end) || negated(text, clue.start, clue.end)) continue;
+    if (text.trim() === clue.note || clue.label.toLowerCase() === clue.note.toLowerCase()) continue;
+    found.push(clue);
+  }
+  return found.sort((a, b) => a.start - b.start);
 }
