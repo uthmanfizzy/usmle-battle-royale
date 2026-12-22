@@ -3,8 +3,8 @@ import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs'
 import { useBankRefresh } from '../useBankRefresh';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authFetch, getToken } from '../auth';
-import { clueIndex, findClues } from '../utils/ambossClues.mjs';
-import { renderStem, renderTokenText } from '../utils/renderStem';
+import { reviewPlan } from '../utils/ambossClues.mjs';
+import { buildStemModel, renderStem, renderTokenText } from '../utils/renderStem';
 import { sfx } from '../minigameSfx';
 import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
@@ -343,7 +343,16 @@ function ReviewedStem({ q, marks, stemRef }) {
   const [active, setActive] = useState(null);
   const wrap = useRef(null);
   const popup = useRef(null);
-  const index = useMemo(() => clueIndex(q), [q]);
+  const { byToken, takeaway } = useMemo(() => {
+    const tokens = buildStemModel(q.stem || '').flatMap(block => {
+      if (block.type === 'prose') return block.lines.map(t => ({ ...t, prose: true }));
+      if (block.type === 'table') return block.rows.flat();
+      return block.rows.flatMap(row => [row.nameTok, row.valTok].filter(Boolean));
+    });
+    const correct = q.choices.find(c => c.letter === q.correct);
+    const summary = concisePoints(correct?.explanation || [], true, true, q.stem).join(' ');
+    return reviewPlan(q, tokens, marks, summary);
+  }, [q, marks]);
 
   function close() {
     active?.button.focus({ preventScroll: true });
@@ -381,16 +390,8 @@ function ReviewedStem({ q, marks, stemRef }) {
     setActive({ ...clue, id, button, left, width, arrow, top: rect.bottom - bounds.top + 8 });
   }
 
-  const seen = new Set();
-  const notes = new Set();
   function renderToken(tok, segments, key) {
-    const clues = findClues(tok.text, index).filter(({ label, note }) => {
-      const term = label.toLowerCase();
-      if (seen.size >= 12 || seen.has(term) || notes.has(note)) return false;
-      seen.add(term);
-      notes.add(note);
-      return true;
-    });
+    const clues = byToken.get(tok.start) || [];
     if (!clues.length) return renderTokenText(tok, segments, key);
     const slice = (start, end) => renderTokenText({
       text: tok.text.slice(start, end), start: tok.start + start, end: tok.start + end,
@@ -401,9 +402,15 @@ function ReviewedStem({ q, marks, stemRef }) {
     for (const clue of clues) {
       const id = tok.start + clue.start;
       if (cursor < clue.start) parts.push(slice(cursor, clue.start));
-      parts.push(<button type="button" className="aqb-clue" key={id} aria-expanded={active?.id === id}
+      parts.push(<span role="button" tabIndex={0} className="aqb-clue" key={id} aria-expanded={active?.id === id}
         aria-controls={active?.id === id ? 'aqb-clue-note' : undefined}
-        onClick={e => toggle(e.currentTarget, clue, id)}>{slice(clue.start, clue.end)}</button>);
+        onKeyDown={e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle(e.currentTarget, clue, id);
+          }
+        }}
+        onClick={e => toggle(e.currentTarget, clue, id)}>{slice(clue.start, clue.end)}</span>);
       cursor = clue.end;
     }
     if (cursor < tok.text.length) parts.push(slice(cursor, tok.text.length));
@@ -412,13 +419,15 @@ function ReviewedStem({ q, marks, stemRef }) {
 
   const stem = renderStem(q.stem, { renderToken, highlights: marks });
   return <div className="aqb-reviewed" ref={wrap}>
-    {seen.size > 0 && <p className="aqb-clue-tip">Tap a finding to see how it fits this case.</p>}
+    {byToken.size ? <p className="aqb-clue-tip">Tap underlined text to review the reasoning.</p> :
+      <button type="button" className="aqb-clue" aria-expanded={active?.id === 'case'}
+        onClick={e => toggle(e.currentTarget, takeaway, 'case')}>Review this case</button>}
     <div ref={stemRef} className="aqb-stem stem-text">{stem}</div>
     {active && <aside id="aqb-clue-note" ref={popup} className="aqb-clue-note" aria-live="polite"
       role="dialog" aria-label="Clinical clue"
       style={{ top: active.top, left: active.left, width: active.width, '--arrow': active.arrow + 'px' }}>
-      <header><strong>💡 {active.mechanism ? 'Why it happens' : active.note.endsWith('?') || /^(check|consider|assess|exclude|calculate|map) /i.test(active.note)
-        ? 'What to consider' : 'Why it matters'}</strong>
+      <header><strong>💡 {active.heading || (active.mechanism ? 'Why it happens' : active.note.endsWith('?') || /^(check|consider|assess|exclude|calculate|map) /i.test(active.note)
+        ? 'What to consider' : 'Why it matters')}</strong>
         <button type="button" aria-label="Close clue" onClick={close}>×</button>
       </header>
       {active.mechanism || active.note}
