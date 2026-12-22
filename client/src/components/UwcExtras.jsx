@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { authFetch } from '../auth';
-import { renderStem } from '../utils/renderStem';
+import { withSourceImage } from '../hyd/uwc/imageStem.mjs';
+import { renderStem, segmentStem } from '../utils/renderStem';
 import { THEMES as ANKI_THEMES, FONTS, ensureFont } from './anki/ankiCore';
 import './UwcExtras.css';
 import './UwcLooks.css';
@@ -588,23 +589,35 @@ export async function withOriginalOptions(list) {
   if (!ids.length) return list;
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 4000);
+  const found = {};
   try {
-    const found = {};
     for (let i = 0; i < ids.length; i += 100) {
-      const r = await authFetch(`/api/medworld-questions/options?ids=${encodeURIComponent(ids.slice(i, i + 100).join(','))}`, { signal: ctl.signal });
+      const r = await authFetch(`/api/medworld-questions/options?imageStems=1&ids=${encodeURIComponent(ids.slice(i, i + 100).join(','))}`, { signal: ctl.signal });
       if (!r.ok) break;
       Object.assign(found, (await r.json()).options || {});
     }
-    return list.map(c => {
-      const o = found[c.src];
-      const okLetter = o && 'ABCDEFGHIJ'.indexOf(o.correct) >= 0 && 'ABCDEFGHIJ'.indexOf(o.correct) < o.options.length;
-      return okLetter && o.options.every(x => typeof x === 'string') ? { ...c, orig: o } : c;
-    });
   } catch {
-    return list;
+    // Keep completed batches. Never ask a known picture question without its figure.
   } finally {
     clearTimeout(timer);
   }
+  return list.map(c => {
+    const o = found[c.src];
+    const okLetter = o && /^[A-J]$/.test(o.correct) && o.correct.charCodeAt(0) - 65 < o.options.length;
+    if (!okLetter || !o.options.every(x => typeof x === 'string')) {
+      return c.requiresFigure || o?.images?.length ? null : c;
+    }
+    const item = withSourceImage({ ...c, orig: o }, o);
+    if (item?.sourceImage) {
+      const raw = item.s.replace(/\*\*/g, '');
+      if (segmentStem(raw).some(b => b.type !== 'prose')) item.formattedSource = raw;
+    }
+    return item;
+  }).filter(Boolean);
+}
+
+export function UwcSourceTable({ text, stemRef }) {
+  return <div ref={stemRef} className="hq-stem stem-text">{renderStem(text)}</div>;
 }
 
 // A question's figures (stem images). Tap one to see it full screen.
