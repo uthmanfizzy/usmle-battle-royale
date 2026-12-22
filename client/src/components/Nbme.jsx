@@ -1483,10 +1483,10 @@ export default function Nbme({ onExit }) {
       </div>,
     );
   }
-  if (step1 && view === 'concepts') {
+  if (view === 'concepts') {
     return shell(
       <Suspense fallback={<div className="nb-page" role="status">Loading concepts…</div>}>
-        <NbmeConcepts forms={STEP1_NBME_FORMS} onBack={() => nav('forms')}
+        <NbmeConcepts step1={step1} forms={step1 ? STEP1_NBME_FORMS : [...NBME_FORMS, ...CMS_FORMS]} onBack={() => nav('forms')}
           topRight={<><MusicButton /><DisplayMenu {...shared} /></>} />
       </Suspense>,
     );
@@ -1524,14 +1524,14 @@ export default function Nbme({ onExit }) {
             <NbmeQuestionExport forms={(step1 ? STEP1_NBME_FORMS : NBME_FORMS).filter(f => !f.unscored)} step={step1 ? 1 : 2} modes={step1 ? 'nbme_forms' : 'nbme_forms,cms_forms'} />
             {step1 ? <p>Study the original questions with instant answer checks, or take a timed block at 90 seconds per question and review your results.</p> : <p>Choose a scored form for timed practice and analysis, or use unscored practice to review questions and supplied keys.</p>}
           </header>
-          {step1 && <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
+          <button type="button" className="nb-analyze-cta" onClick={() => { forms.cancel(); nav('concepts'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
             <span className="nb-analyze-t">
-              <b>Analysis of NBMEs &amp; Free 120</b>
+              <b>Analysis of {step1 ? 'NBMEs & Free 120' : 'NBMEs & CMS forms'}</b>
               <small>Explore repeated concepts, systems, subjects and microbiology with short practice questions.</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
-          </button>}
+          </button>
           {!step1 && <button type="button" className="nb-analyze-cta nb-hyimg-cta" onClick={() => { forms.cancel(); nav('images'); }}>
             <span className="nb-analyze-icon" aria-hidden="true">🖼️</span>
             <span className="nb-analyze-t">

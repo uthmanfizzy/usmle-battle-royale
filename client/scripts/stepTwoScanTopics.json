@@ -1,0 +1,511 @@
+{
+  "nbme3": {
+    "sec1-q04": [
+      "Neutrophils and chemotaxis"
+    ],
+    "sec1-q05": [
+      "Acute tubular necrosis"
+    ],
+    "sec1-q11": [
+      "Antidiabetic drugs"
+    ],
+    "sec1-q16": [
+      "Tetanus",
+      "Vaccination"
+    ],
+    "sec1-q18": [
+      "Pseudomonas aeruginosa"
+    ],
+    "sec1-q24": [
+      "Pulmonary fibrosis"
+    ],
+    "sec1-q28": [
+      "Epstein–Barr virus"
+    ],
+    "sec1-q31": [
+      "Streptococcus pneumoniae",
+      "Vaccination"
+    ],
+    "sec1-q32": [
+      "Metronidazole"
+    ],
+    "sec1-q34": [
+      "Achalasia"
+    ],
+    "sec1-q40": [
+      "Herpes simplex"
+    ],
+    "sec1-q43": [
+      "NSAIDs and cyclooxygenase"
+    ],
+    "sec1-q45": [
+      "Colorectal cancer and polyposis",
+      "Rheumatoid arthritis"
+    ],
+    "sec2-q02": [
+      "ACE inhibitors and ARBs"
+    ],
+    "sec2-q13": [
+      "Dermatomyositis"
+    ],
+    "sec2-q14": [
+      "Acute appendicitis"
+    ],
+    "sec2-q17": [
+      "Pheochromocytoma"
+    ],
+    "sec2-q19": [
+      "Ectopic pregnancy"
+    ],
+    "sec2-q21": [
+      "Ulnar nerve injury"
+    ],
+    "sec2-q31": [
+      "Serotonergic antidepressants"
+    ],
+    "sec2-q33": [
+      "Type III hypersensitivity"
+    ],
+    "sec2-q34": [
+      "Bipolar disorder"
+    ],
+    "sec2-q42": [
+      "Tetralogy of Fallot"
+    ],
+    "sec2-q43": [
+      "Renin–angiotensin–aldosterone system"
+    ],
+    "sec2-q44": [
+      "Cardiac tamponade"
+    ],
+    "sec2-q46": [
+      "Acid suppression"
+    ],
+    "sec3-q01": [
+      "Serotonergic antidepressants"
+    ],
+    "sec3-q03": [
+      "Opioid intoxication and withdrawal"
+    ],
+    "sec3-q04": [
+      "Cystic fibrosis"
+    ],
+    "sec3-q06": [
+      "Mitral regurgitation and prolapse"
+    ],
+    "sec3-q11": [
+      "Placental disorders"
+    ],
+    "sec3-q18": [
+      "Gallstones and cholecystitis"
+    ],
+    "sec3-q23": [
+      "Pneumothorax"
+    ],
+    "sec3-q24": [
+      "NSAIDs and cyclooxygenase"
+    ],
+    "sec3-q25": [
+      "Diabetic ketoacidosis"
+    ],
+    "sec3-q27": [
+      "Preload and afterload"
+    ],
+    "sec3-q30": [
+      "Gonorrhea",
+      "Chlamydia trachomatis"
+    ],
+    "sec3-q32": [
+      "Influenza virus",
+      "Vaccination"
+    ],
+    "sec3-q35": [
+      "Aortic aneurysm"
+    ],
+    "sec3-q37": [
+      "Basal cell carcinoma"
+    ],
+    "sec3-q43": [
+      "Rheumatic fever"
+    ],
+    "sec4-q03": [
+      "Cystic fibrosis"
+    ],
+    "sec4-q04": [
+      "Contraception"
+    ],
+    "sec4-q10": [
+      "Major depressive disorder"
+    ],
+    "sec4-q11": [
+      "G6PD deficiency"
+    ],
+    "sec4-q14": [
+      "Patent ductus arteriosus"
+    ],
+    "sec4-q15": [
+      "Antibiotics targeting ribosomes"
+    ],
+    "sec4-q17": [
+      "Adrenal insufficiency"
+    ],
+    "sec4-q19": [
+      "Child maltreatment"
+    ],
+    "sec4-q22": [
+      "Sarcoidosis"
+    ],
+    "sec4-q24": [
+      "Toxoplasmosis"
+    ],
+    "sec4-q26": [
+      "Huntington disease"
+    ],
+    "sec4-q27": [
+      "Intracranial hemorrhage"
+    ],
+    "sec4-q31": [
+      "Squamous cell carcinoma"
+    ],
+    "sec4-q34": [
+      "Autism spectrum disorder"
+    ],
+    "sec4-q35": [
+      "Contraception"
+    ],
+    "sec4-q36": [
+      "Lung volumes and spirometry"
+    ],
+    "sec4-q41": [
+      "Hepatitis C"
+    ],
+    "sec4-q43": [
+      "Lyme disease"
+    ],
+    "sec4-q44": [
+      "Odds ratios",
+      "Confidence intervals",
+      "Colorectal cancer and polyposis",
+      "NSAIDs and cyclooxygenase"
+    ]
+  },
+  "nbme4": {
+    "sec1-q03": [
+      "Hydrocephalus"
+    ],
+    "sec1-q04": [
+      "Nephritic syndrome"
+    ],
+    "sec1-q06": [
+      "Hypertension"
+    ],
+    "sec1-q07": [
+      "Multiple sclerosis"
+    ],
+    "sec1-q09": [
+      "Inflammatory bowel disease"
+    ],
+    "sec1-q15": [
+      "Pancreatitis"
+    ],
+    "sec1-q19": [
+      "Venous thromboembolism"
+    ],
+    "sec1-q20": [
+      "Lung volumes and spirometry"
+    ],
+    "sec1-q22": [
+      "Candida infections",
+      "HIV infection and treatment"
+    ],
+    "sec1-q23": [
+      "Diabetes mellitus"
+    ],
+    "sec1-q25": [
+      "Urinary tract infections"
+    ],
+    "sec1-q27": [
+      "Serotonergic antidepressants"
+    ],
+    "sec1-q30": [
+      "Aortic regurgitation"
+    ],
+    "sec1-q31": [
+      "Aortic stenosis"
+    ],
+    "sec1-q32": [
+      "Clostridioides difficile",
+      "Metronidazole"
+    ],
+    "sec1-q35": [
+      "ADH and water balance"
+    ],
+    "sec1-q36": [
+      "Vitamin D and bone mineralization"
+    ],
+    "sec1-q37": [
+      "Major depressive disorder"
+    ],
+    "sec1-q38": [
+      "Von Willebrand disease"
+    ],
+    "sec1-q39": [
+      "Major depressive disorder",
+      "Adjustment disorder"
+    ],
+    "sec1-q40": [
+      "Urinary incontinence"
+    ],
+    "sec1-q41": [
+      "Squamous cell carcinoma"
+    ],
+    "sec1-q42": [
+      "Hemochromatosis"
+    ],
+    "sec1-q43": [
+      "Cerebral artery territories"
+    ],
+    "sec1-q44": [
+      "Dementia"
+    ],
+    "sec1-q46": [
+      "Calcium channel blockers"
+    ],
+    "sec2-q01": [
+      "Systemic lupus erythematosus"
+    ],
+    "sec2-q02": [
+      "Myocardial infarction"
+    ],
+    "sec2-q03": [
+      "Pneumothorax"
+    ],
+    "sec2-q07": [
+      "Alcohol withdrawal",
+      "Benzodiazepines"
+    ],
+    "sec2-q08": [
+      "Gestational trophoblastic disease"
+    ],
+    "sec2-q10": [
+      "Potassium homeostasis"
+    ],
+    "sec2-q12": [
+      "Bipolar disorder"
+    ],
+    "sec2-q14": [
+      "COPD and emphysema"
+    ],
+    "sec2-q15": [
+      "Contraception"
+    ],
+    "sec2-q18": [
+      "Tuberculosis"
+    ],
+    "sec2-q19": [
+      "Hyponatremia"
+    ],
+    "sec2-q22": [
+      "Group A streptococcus"
+    ],
+    "sec2-q24": [
+      "Cystic fibrosis"
+    ],
+    "sec2-q25": [
+      "Endometriosis"
+    ],
+    "sec2-q26": [
+      "Diabetic ketoacidosis",
+      "Systemic lupus erythematosus"
+    ],
+    "sec2-q27": [
+      "Adrenal insufficiency"
+    ],
+    "sec2-q29": [
+      "NSAIDs and cyclooxygenase"
+    ],
+    "sec2-q31": [
+      "Peripheral arterial disease"
+    ],
+    "sec2-q32": [
+      "β-blockers"
+    ],
+    "sec2-q33": [
+      "Myocardial infarction"
+    ],
+    "sec2-q35": [
+      "Staphylococcus aureus",
+      "Septic arthritis"
+    ],
+    "sec2-q36": [
+      "Squamous cell carcinoma"
+    ],
+    "sec2-q41": [
+      "Malaria",
+      "Amebiasis"
+    ],
+    "sec2-q42": [
+      "Malaria"
+    ],
+    "sec2-q44": [
+      "Uterine leiomyoma"
+    ],
+    "sec2-q45": [
+      "Streptococcus pneumoniae",
+      "Pneumocystis pneumonia",
+      "Pneumonia"
+    ],
+    "sec2-q46": [
+      "Anticoagulants"
+    ],
+    "sec3-q02": [
+      "Antipsychotic adverse effects"
+    ],
+    "sec3-q03": [
+      "ADH and water balance"
+    ],
+    "sec3-q06": [
+      "Influenza virus",
+      "Vaccination"
+    ],
+    "sec3-q07": [
+      "Cardiac output and stroke volume",
+      "Type I hypersensitivity",
+      "Anaphylaxis"
+    ],
+    "sec3-q08": [
+      "Group A streptococcus"
+    ],
+    "sec3-q10": [
+      "Tetanus"
+    ],
+    "sec3-q14": [
+      "Immune thrombocytopenia"
+    ],
+    "sec3-q15": [
+      "Venous thromboembolism"
+    ],
+    "sec3-q17": [
+      "Parathyroid hormone and calcium",
+      "Vitamin D and bone mineralization"
+    ],
+    "sec3-q18": [
+      "ACE inhibitors and ARBs"
+    ],
+    "sec3-q19": [
+      "Giardiasis"
+    ],
+    "sec3-q21": [
+      "Thalassemia"
+    ],
+    "sec3-q22": [
+      "Chronic myeloid leukemia",
+      "Polycythemia vera"
+    ],
+    "sec3-q23": [
+      "Syphilis"
+    ],
+    "sec3-q24": [
+      "Pleural effusion"
+    ],
+    "sec3-q27": [
+      "Urinary incontinence"
+    ],
+    "sec3-q28": [
+      "Sepsis"
+    ],
+    "sec3-q32": [
+      "Hirschsprung disease"
+    ],
+    "sec3-q36": [
+      "Potassium-sparing diuretics"
+    ],
+    "sec3-q37": [
+      "Thiazide diuretics",
+      "Potassium homeostasis"
+    ],
+    "sec3-q38": [
+      "Dementia"
+    ],
+    "sec3-q40": [
+      "Panic disorder"
+    ],
+    "sec3-q41": [
+      "Rheumatoid arthritis"
+    ],
+    "sec3-q42": [
+      "Collagen synthesis",
+      "Collagen structure and synthesis"
+    ],
+    "sec3-q44": [
+      "Coronary artery disease"
+    ],
+    "sec3-q46": [
+      "Seizure disorders"
+    ],
+    "sec4-q01": [
+      "Stroke and TIA",
+      "Dementia"
+    ],
+    "sec4-q05": [
+      "Pneumocystis pneumonia",
+      "T-cell immunity"
+    ],
+    "sec4-q06": [
+      "Major depressive disorder"
+    ],
+    "sec4-q07": [
+      "Polycythemia vera"
+    ],
+    "sec4-q11": [
+      "Chlamydia trachomatis"
+    ],
+    "sec4-q14": [
+      "Atherosclerosis",
+      "Coronary artery disease"
+    ],
+    "sec4-q18": [
+      "Nephritic syndrome"
+    ],
+    "sec4-q19": [
+      "Complement pathway"
+    ],
+    "sec4-q21": [
+      "Dementia"
+    ],
+    "sec4-q22": [
+      "Delirium"
+    ],
+    "sec4-q23": [
+      "Heart failure"
+    ],
+    "sec4-q26": [
+      "Sarcoidosis"
+    ],
+    "sec4-q27": [
+      "Pneumothorax"
+    ],
+    "sec4-q28": [
+      "Cardiac tamponade"
+    ],
+    "sec4-q32": [
+      "Lung volumes and spirometry"
+    ],
+    "sec4-q35": [
+      "Chlamydia trachomatis",
+      "Pelvic inflammatory disease"
+    ],
+    "sec4-q38": [
+      "Myasthenia gravis"
+    ],
+    "sec4-q39": [
+      "Obstructive sleep apnea"
+    ],
+    "sec4-q45": [
+      "Cardiac myxoma"
+    ],
+    "sec4-q46": [
+      "Folate metabolism"
+    ]
+  }
+}

@@ -73,11 +73,17 @@ test('each independent bank resolves the choices, comparisons and names needed f
 test('NBME forms retain block IDs, question counts and annotated stems', async () => {
   for (const form of NBME_FORMS.filter(f => f.load)) {
     const blocks = await form.load();
-    const questions = blocks.flatMap(b => b.questions);
-    assert.equal(questions.length, form.count);
-    assert.equal(blocks.length, 10);
-    blocks.forEach((b, i) => assert.equal(b.id, 's' + (i + 1)));
-    assert.ok(questions.some(q => q.concept && q.stem.includes('{{')), form.id);
+    const questions = blocks.flatMap(b => form.unscored ? b.practice : b.questions);
+    assert.equal(questions.length, form.count, form.id);
+    assert.equal(blocks.length, form.unscored ? 4 : Math.ceil(form.count / 20), form.id);
+    blocks.forEach((b, i) => assert.equal(b.id, (form.unscored ? 'b' : 's') + (i + 1)));
+    if (['nbme8', 'nbme13'].includes(form.id)) {
+      assert.ok(questions.some(q => q.concept && q.stem.includes('{{')), form.id);
+    } else if (form.unscored) {
+      assert.ok(questions.every(q => q.stem && q.options.length && q.reference), form.id);
+    } else {
+      assert.ok(questions.every(q => q.scan?.step === 2 && q.explain.length), form.id);
+    }
   }
 });
 
