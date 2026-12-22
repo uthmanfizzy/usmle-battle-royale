@@ -1,4 +1,4 @@
-import { takeaway } from '../hyd/uwc/takeaway.mjs';
+import { takeaway, takeawayRows } from '../hyd/uwc/takeaway.mjs';
 import { completionPercent } from '../utils/bankProgress.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
@@ -1276,12 +1276,13 @@ function Takeaway({ point }) {
   return (
     <section className="uwc-exp-sec uwc-takeaway">
       <h4>If you see this, that's the answer</h4>
-      <p>{point.text || <>
-        {point.cue && <>In this case, link {point.cue} to </>}
-        {point.topic && <>{point.topic}. </>}
-        {point.ask && <>{point.ask} </>}
-        <strong>{point.answer}</strong>{!point.ask && !/[.!?]$/.test(point.answer) && '.'}
-      </>}</p>
+      {takeawayRows(point).map(({ lead, key }, i) => (
+        <p key={i}>
+          {lead}
+          {lead && key && <span className="uwc-takeaway-arrow"> → </span>}
+          {key && <strong>{key}</strong>}
+        </p>
+      ))}
     </section>
   );
 }
