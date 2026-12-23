@@ -6295,11 +6295,15 @@ app.get('/api/amboss-qbank/catalog', requireAuth, async (req, res) => {
     ]);
     const names = new Map((subs || []).map(s => [s.id, s.name]));
     const systems = new Map();
+    // Let the browser apply its own local midnight, including DST changes.
+    const recentAnswers = [];
+    const cutoff = Date.now() - 48 * 60 * 60 * 1000;
     for (const r of rows) {
       const s = systems.get(r.system) || { id: r.system, name: names.get(r.system) || AQB_SYSTEM_NAMES[r.system] || r.system, blocks: new Map() };
       const b = s.blocks.get(r.block) || { block: r.block, total: 0, answered: 0, correct: 0, ratings: {} };
       b.total += 1;
       const a = ans.get(r.id);
+      if (a && Date.parse(a.answered_at) >= cutoff) recentAnswers.push([r.id, Date.parse(a.answered_at)]);
       if (a) { b.answered += 1; if (a.correct) b.correct += 1; }
       const rk = a?.rating || 'unrated';
       b.ratings[rk] = (b.ratings[rk] || 0) + 1;
@@ -6307,6 +6311,7 @@ app.get('/api/amboss-qbank/catalog', requireAuth, async (req, res) => {
       systems.set(r.system, s);
     }
     res.json({
+      recentAnswers,
       systems: [...systems.values()]
         .map(s => ({ id: s.id, name: s.name, blocks: [...s.blocks.values()].sort((a, b) => a.block - b.block) }))
         .sort((a, b) => a.name.localeCompare(b.name)),

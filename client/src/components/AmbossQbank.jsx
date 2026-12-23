@@ -11,8 +11,8 @@ import { useStudySession } from '../studySession';
 import { useStudyActivity } from '../studyPresence';
 import SfxToggle from './SfxToggle';
 import { FA_RATING_GROUPS as RATING_GROUPS, FA_RATINGS as RATINGS, FA_UNRATED as UNRATED } from './FARatings';
-import { finishPlan, mixSystems, sessionQuestions } from '../utils/ambossPlan.mjs';
-import { concisePoints, explanationLines } from '../utils/ambossExplanation.mjs';
+import { dailyProgress, dayStart, finishPlan, mixSystems, sessionQuestions } from '../utils/ambossPlan.mjs';
+import { concisePoints, decisionPoint, explanationLines } from '../utils/ambossExplanation.mjs';
 import './AmbossQbank.css';
 
 /**
@@ -145,7 +145,42 @@ function CountField({ label, value, onChange, placeholder }) {
   </label>;
 }
 
-function Picker({ quick, strict, setStrict, daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
+function Today({ progress, compact = false }) {
+  const { count, target, left } = progress;
+  const percent = completionPercent(count, target);
+  return <div className={'aqb-today' + (compact ? ' aqb-today--mini' : '')} role="status">
+    <div><strong>Today · {fmt(count)}{target > 0 && ' / ' + fmt(target)}</strong>
+      {target > 0 && <b>{percent}%</b>}
+    </div>
+    {target > 0 && <span className="aqb-bar" aria-hidden="true">
+      <i className="aqb-bar-right" style={{ width: percent + '%' }} />
+    </span>}
+    {!compact && <small>
+      {target > 0 && (left ? fmt(left) + ' to go. ' : 'Goal reached! ')}
+      Each question counts once per day across Qbank and Concise. Resets at local midnight.
+    </small>}
+  </div>;
+}
+
+function useToday() {
+  const [start, setStart] = useState(dayStart);
+  useEffect(() => {
+    let timer;
+    function check() {
+      clearTimeout(timer);
+      setStart(dayStart());
+      const next = new Date();
+      next.setHours(24, 0, 0, 0);
+      timer = setTimeout(check, Math.max(1, next.getTime() - Date.now()));
+    }
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', check); };
+  }, []);
+  return start;
+}
+
+function Picker({ progress, quick, strict, setStrict, daily, setDaily, limit, setLimit, catalog, error, setup, sel, setSel, showBlocks, setShowBlocks, rateSel, setRateSel, order, setOrder, onStart, starting, startError }) {
   const systems = catalog || [];
   const all = systems.flatMap(s => s.blocks.map(b => ({ ...b, sys: s.id })));
   const chosen = all.filter(b => sel.includes(selKey(b.sys, b.block)));
@@ -195,12 +230,13 @@ function Picker({ quick, strict, setStrict, daily, setDaily, limit, setLimit, ca
               <span><b>{fmt(rated)}</b> rated</span>
               <span><b>{fmt(bankTotal - done)}</b> to go</span>
             </div>
+            {bankTotal > 0 && <Today progress={progress} />}
             {bankTotal > 0 && <div className="aqb-plan">
-              <CountField label="New questions per day" value={daily} onChange={setDaily} placeholder="e.g. 40" />
+              <CountField label="Daily question goal" value={daily} onChange={setDaily} placeholder="e.g. 60" />
               <div className="aqb-estimate" role="status">
                 {!plan ? 'Set a daily goal to estimate your finish date.' : plan.days === 0 ? <b>Qbank complete</b> : <>
                   <b>Estimated finish · {plan.finish.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</b>
-                  <span>{fmt(plan.days)} {plan.days === 1 ? 'day' : 'days'} starting today, studying every day</span>
+                  <span>{fmt(plan.days)} {plan.days === 1 ? 'day' : 'days'} assuming new questions daily</span>
                 </>}
               </div>
             </div>}
@@ -524,7 +560,9 @@ function Question({ locked, q, quick, onVersion, onMarks, concise, setConcise, s
           const isRight = submitted && i === correctIdx;
           const isWrong = submitted && isPicked && i !== correctIdx;
           const open = submitted && st.open.includes(i);
+          const reason = open && decisionPoint(q, c);
           const points = open && concise ? concisePoints(c.explanation, isRight, true, q.stem) : [];
+          const more = points.filter(point => !reason.text.includes(point.replaceAll('**', '')));
           const cls = ['aqb-choice', isPicked && 'is-picked', struck && 'is-struck', isRight && 'is-right', isWrong && 'is-wrong', submitted && 'is-done'].filter(Boolean).join(' ');
           return (
             <li key={`${q.id}-${c.letter}`} className={cls}>
@@ -544,11 +582,15 @@ function Question({ locked, q, quick, onVersion, onMarks, concise, setConcise, s
               </div>
               {open && (
                 <div className="aqb-exp">
-                  {points.length > 0 && <div className="aqb-brief">
+                  <div className="aqb-brief">
                     <strong>{isRight ? 'Why it fits' : 'Why it doesn’t fit'}</strong>
-                    <ul>{points.map((point, j) => <li key={j}>{renderExplanation(point, c.text, q.stem)}</li>)}</ul>
-                  </div>}
-                  {c.explanation.filter(b => !points.length || b.type === 'images').sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
+                    <div className="aqb-decision">
+                      <b>{reason.title}</b>
+                      {renderExplanation(reason.text, c.text, q.stem)}
+                    </div>
+                    {more.length > 0 && <ul>{more.map((point, j) => <li key={j}>{renderExplanation(point, c.text, q.stem)}</li>)}</ul>}
+                  </div>
+                  {c.explanation.filter(b => b.type === 'images' || (!points.length && b.text?.trim() !== reason.text)).sort((a, b) => (a.type === 'but') - (b.type === 'but')).map((b, bi) => (
                     b.type === 'images'
                       ? <div key={bi} className="aqb-figs">{b.images.map((u, k) => <Figure key={k} src={u} onZoom={onZoom} alt={`${c.letter} figure ${k + 1}`} />)}</div>
                       : (
@@ -660,7 +702,13 @@ export default function AmbossQbank({ quick = false }) {
   const [rateSel, setRateSel] = useState(Array.isArray(prefs.rateSel) ? prefs.rateSel : []);
   const [rateProblem, setRateProblem] = useState(null);
   const [writes] = useState(createAnswerQueue);
-  const [daily, setDaily] = useState(prefs.daily || '');
+  const [daily, setDaily] = useState(() => loadPrefs('mv_aqb_goal_v1').daily ?? (prefs.daily || '60'));
+  const [recent, setRecent] = useState(() => new Map());
+  const today = useToday();
+  const progress = useMemo(() => dailyProgress(recent, daily, today), [recent, daily, today]);
+  useEffect(() => {
+    try { localStorage.setItem('mv_aqb_goal_v1', JSON.stringify({ daily })); } catch { /* device storage disabled */ }
+  }, [daily]);
   const [limit, setLimit] = useState(prefs.limit || '');
   const [strict, setStrict] = useState(prefs.strict !== false);
   const [concise, setConcise] = useState(prefs.highYield !== false);
@@ -702,6 +750,7 @@ export default function AmbossQbank({ quick = false }) {
       if (signal.aborted) return;
       if (!res.ok || !Array.isArray(d.systems)) throw Error();
       setCatalog(d.systems);
+      setRecent(new Map(d.recentAnswers || []));
       setSetup(Boolean(d.setup));
       setError(!saved ? 'Some changes did not save. Progress shows saved answers only.'
         : !d.systems.length && !d.setup ? 'No Qbank questions have been added yet.' : '');
@@ -762,6 +811,8 @@ export default function AmbossQbank({ quick = false }) {
     const correctIdx = LETTERS.indexOf(q.correct);
     const right = st.pick === correctIdx;
     patch(s => ({ ...s, submitted: true, open: [...new Set([correctIdx, s.pick])] }));
+    const submittedAt = Date.now();
+    setRecent(prev => new Map(prev).set(q.id, submittedAt));
     study.count(right, q.stem);
     if (right) sfx.correct(); else sfx.wrong();
     const token = getToken();
@@ -865,6 +916,7 @@ export default function AmbossQbank({ quick = false }) {
             {quick && st.submitted && <Countdown duration={45} key={q.id + ':review'} balances={balances} id={q.id + ':review'} />}
             <span className="aqb-brand"><b>{quick ? 'Concise' : 'Qbank'}</b><small> · {answered}/{qs.length} done · {rightCount} correct</small></span>
           </div>
+        <Today progress={progress} compact />
         <nav className="aqb-nav" aria-label="Questions in this session">
           {qs.map((qq, i) => {
             const s = states[i];
@@ -878,8 +930,9 @@ export default function AmbossQbank({ quick = false }) {
       )}
 
       <main className="aqb-main">
+        {phase === 'review' && <Today progress={progress} />}
         {phase === 'pick' && (
-          <Picker quick={quick} strict={strict} setStrict={setStrict} daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
+          <Picker progress={progress} quick={quick} strict={strict} setStrict={setStrict} daily={daily} setDaily={setDaily} limit={limit} setLimit={setLimit}
             catalog={catalog} error={error} setup={setup} sel={sel} setSel={setSel} showBlocks={showBlocks} setShowBlocks={setShowBlocks}
             rateSel={rateSel} setRateSel={setRateSel} order={order} setOrder={setOrder} onStart={start} starting={starting} startError={startError} />
         )}

@@ -152,3 +152,50 @@ export function concisePoints(blocks, correct, highYield = false, stem = '') {
   selected.push(lines[best]);
   return selected.map(plain);
 }
+
+// A decisive point is evidence from the source, never a generated claim that
+// an alternative is impossible. Prefer a case-specific contrast to background.
+const mismatch = /\b(?:unlikely|inconsistent|incompatible|instead|rather than|absent|lacks?|less likely|not (?:seen|present|expected|indicated|recommended|associated|consistent|typical|appropriate|found)|does not|would not|cannot|contraindicated|rules? out|argues? against|no evidence|would (?:expect|present|cause|show)|whereas|however|but)\b/i;
+const linkage = /\b(?:suggests?|supports?|consistent with|characteristic of|explains?|diagnostic of|indicates?|points? to|most likely|pathognomonic|confirms?|because|results? (?:in|from)|due to|causes?|leads? to|first.line|treatment of choice)\b/i;
+const dependentStart = /^(?:it|they|these|those|this (?:is|causes|leads|results|explains|would)|such|therefore|thus)\b/i;
+const features = text => new Set((text.toLowerCase().match(/[a-z0-9-]{5,}/g) || [])
+  .filter(w => !/^(?:patient|patients|which|because|following|history|shows|present|likely|there|these|would|should|could|typically|common|usually|findings|symptoms|study|studies|diagnosis|condition|physical|examination|normal|laboratory|treatment)$/.test(w)));
+
+function strongest(blocks, right, stem) {
+  const evidence = features(stem);
+  const lines = blocks.filter(b => b.type !== 'images' && b.text && !b.text.includes(' | '))
+    .flatMap(b => sentences(b.text).map(s => s.replaceAll('**', '').trim()).filter(Boolean));
+  let best = null;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.endsWith('?') || /¼ DBP|¼ SBP/.test(line)) continue;
+    const shared = [...features(line)].filter(word => evidence.has(word)).length;
+    const contrast = mismatch.test(line);
+    if (!right && !contrast) continue;
+    if (right && !shared && !linkage.test(line) && !context.test(line)) continue;
+    let point = line;
+    if (dependentStart.test(line) && i) point = lines[i - 1] + ' ' + line;
+    if (/^(?:except|unless|however|but|avoid|do not|never)\b/i.test(lines[i + 1] || '')) point += ' ' + lines[i + 1];
+    if (point.length > 300 || point.includes('\n')) continue;
+    const score = Math.min(shared, 3) * 3 + (context.test(line) ? 5 : 0)
+      + (right && linkage.test(line) ? 5 : 0) + (!right && /\b(?:unlikely|absent|inconsistent|not|against|contraindicated)\b/i.test(line) ? 4 : 0)
+      - point.length / 150;
+    if (!best || score > best.score) best = { score, text: plain(point) };
+  }
+  return best?.text;
+}
+
+export function decisionPoint(q, choice) {
+  const key = q.choices.find(c => c.letter === q.correct);
+  const right = choice.letter === q.correct;
+  const direct = strongest(choice.explanation || [], right, q.stem);
+  if (direct) return { title: right ? 'Why this answer fits best' : 'Main reason this choice falls short', text: direct };
+  // Some choices have only an image or a general description. In those cases
+  // point to the actual evidence for the key instead of inventing a mismatch.
+  const support = strongest(key?.explanation || [], true, q.stem)
+    || concisePoints(key?.explanation || [], true, true, q.stem).join(' ');
+  if (support && support.length <= 300 && !support.includes(' | ')) {
+    return { title: right ? 'Why this answer fits best' : 'What favors ' + key.letter + ' instead', text: support };
+  }
+  return { title: 'Answer evidence', text: 'No short reason is available. Review the full explanation and any figures.' };
+}

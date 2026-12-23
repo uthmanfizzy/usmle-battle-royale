@@ -48,3 +48,14 @@ test('mixed blocks handle uneven, empty and review-only pools without dropping o
   assert.equal(mixSystems(bank.filter(q => q.last), 2).length, 2);
   assert.equal(mixSystems(bank.slice(0, 3), 2).length, 2);
 });
+
+import { dayStart, dailyProgress } from '../src/utils/ambossPlan.mjs';
+test('today uses local calendar boundaries, counts a retry once and allows exceeding the goal', () => {
+  const start = dayStart(new Date(2026, 2, 8, 13));
+  const next = new Date(2026, 2, 9).getTime();
+  const answers = new Map([['old', start - 1], ['a', start], ['b', next - 1], ['new', next]]);
+  assert.deepEqual(dailyProgress(answers, '60', start), { count: 2, target: 60, left: 58 });
+  answers.set('a', start + 3000);
+  assert.deepEqual(dailyProgress(answers, '1', start), { count: 2, target: 1, left: 0 });
+  assert.deepEqual(dailyProgress(answers, '', next), { count: 1, target: 0, left: 0 });
+});
