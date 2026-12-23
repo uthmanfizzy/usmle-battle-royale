@@ -192,7 +192,7 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     <header className="nb-hero">
       <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · {Object.keys(index.forms).length} practice forms</span>
       <h1>Analysis of <span className="nb-grad">{step1 ? 'NBMEs & Free 120' : 'NBMEs & CMS forms'}</span></h1>
-      <p>Compare question frequency, then open a concept for a short practice question and its source forms.{step1 && ' Use Qbank overlap to compare MedWorld, Amboss Quest and MedRx.'}</p>
+      <p>{mode === 'overlap' ? 'See which questions and concepts two sources have in common.' : 'Open a topic to see its practice questions.'}</p>
     </header>
     {!step1 && <div className="nbc-views nbc-bank" role="group" aria-label="Question sources">
       {Object.entries(sources).map(([key, label]) => <button type="button" key={key}
@@ -219,15 +219,17 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
         {group || 'All topics'}
       </button>)}
     </div>}
-    {narrow ? <p className="nbc-coverage">These reviewed groups share a specific teaching point across at least two forms.
-      They cover {covered} distinct questions{filter && ' on this form'}. Search by broad concept or teaching point.</p> :
-    <p className="nbc-coverage">Based on {covered.toLocaleString()} of {(index.forms[filter] ?? total).toLocaleString()} questions
-      {' '}linked to concepts found on two or more forms{source && ' in this group'}. Matches are estimates.
-      {step1 && mode === 'concept' && ' Questions in a broad concept can test different ideas. Switch to repeated subconcepts for reviewed groups.'}
+    <p className="nbc-coverage">{narrow ? 'These questions test the same specific idea on at least two forms.' :
+      'Topics appear on at least two forms. Questions on the same topic can test different ideas.'}</p>
+    <details className="nbc-coverage nbo-help">
+      <summary>How are questions counted?</summary>
+      {covered.toLocaleString()} of {(index.forms[filter] ?? total).toLocaleString()} questions appear in this view before search.
+      {!narrow && ' Topic matches are estimates.'}
       {!step1 && ' Includes unscored practice. Separate review items, concise copies and CMS-style originals are excluded.'}
-      {micro && ' The Microbiology view also covers antimicrobial topics from Pharmacology.'}
-      {unit !== 'concept' && ' Each question counts once per ' + mode + ' and may appear in several.'}
-      {mode === 'system' && ' General topics without a specific system are excluded.'}</p>}
+      {micro && ' Microbiology includes antimicrobial topics from Pharmacology.'}
+      {unit !== 'concept' && !narrow && ' Each question counts once per ' + mode + ' and may appear in several.'}
+      {mode === 'system' && ' General topics without a specific system are excluded.'}
+    </details>
     <div className="nbc-controls">
       <input type="search" aria-label={search} placeholder={search} value={query}
         onChange={event => setQuery(event.target.value)} />

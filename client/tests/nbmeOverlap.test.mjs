@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { generateOverlap } from '../scripts/nbmeOverlap.mjs';
 import { signature, bankSignature } from '../../server/nbmeOverlap.mjs';
-import { compareBanks } from '../src/data/nbme/compareBanks.mjs';
+import { compareBanks, conceptOverlap, questionOverlap } from '../src/data/nbme/compareBanks.mjs';
 
 test('same wording requires the full prompt and choices, independent of key and ordering', () => {
   const q = signature('1', 'Which diagnosis?', ['Gout', 'Asthma'], 0, '');
@@ -58,4 +58,24 @@ test('published index reflects all current forms and local question banks', asyn
     assert.equal(new Set(saved[key].map(q => q.id)).size, saved[key].length);
     assert.deepEqual(saved[key], generated[key]);
   }
+});
+
+test('bank comparison counts unique topics and distinct questions in each direction', () => {
+  const q = (id, topics, extra = [], exact = null) => ({ id, topics, extra, exact });
+  const left = [q('1', ['A', 'B', 'C']), q('2', ['A']), q('3', [], ['D']), q('4', [], [], 'same')];
+  const right = [q('1', ['A', 'B']), q('2', ['D'], ['C']), q('3', [], [], 'same')];
+  const { groups, total } = conceptOverlap(left, right);
+  assert.equal(total, 4);
+  assert.deepEqual(groups.shared.map(r => r.name), ['A', 'B']);
+  assert.equal(groups.shared[0].left.length, 2);
+  assert.equal(groups.shared[0].right.length, 1);
+  assert.deepEqual(groups.left.map(r => r.name), ['C']);
+  assert.deepEqual(groups.right.map(r => r.name), ['D']);
+  const forward = questionOverlap(left, right);
+  assert.equal(forward.matched.length, 3);
+  assert.equal(forward.exact, 1);
+  assert.deepEqual(forward.unmatched, [left[2]]);
+  assert.deepEqual(forward.matched.find(r => r.item === left[0]).links.map(l => l.name), ['A', 'B']);
+  assert.equal(questionOverlap(right, left).matched.length, 2);
+  assert.equal(conceptOverlap([], []).total, 0);
 });
