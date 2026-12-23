@@ -410,3 +410,23 @@
 .aqb-time-setting small { display: block; color: var(--muted); margin-top: 4px; }
 .aqb-timeout { color: rgb(var(--amber)); font-weight: 600; }
 .aqb-running .aqb-back:disabled, .aqb-dot:disabled { opacity: .55; cursor: default; }
+
+.aqb-today { margin: 16px 0; padding: 14px; border-radius: 12px; background: rgba(var(--lime), .09); }
+.aqb-today > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.aqb-today b { color: rgb(var(--lime-lt)); }
+.aqb-today .aqb-bar { display: block; margin: 8px 0; }
+.aqb-today small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.aqb-today--mini { flex: none; background: transparent; margin: 0; padding: 4px; font-size: 12px; }
+.aqb-today--mini .aqb-bar { height: 4px; margin: 4px 0 0; }
+@media (max-width: 680px) {
+  .aqb-session { flex-wrap: wrap; gap: 3px; padding: 0 10px; justify-content: space-between; }
+  .aqb-session .aqb-nav { flex-basis: 100%; }
+  .aqb-session .aqb-tools .aqb-brand { display: inline; }
+}
+.aqb-decision {
+  border-left: 3px solid rgb(var(--bad)); background: rgba(var(--bad), .07);
+  border-radius: 0 10px 10px 0; padding: 10px 12px; margin-top: 8px; overflow-wrap: anywhere;
+}
+.is-right .aqb-decision { border-color: rgb(var(--ok)); background: rgba(var(--ok), .08); }
+.aqb-decision b { display: block; font-size: 14px; margin-bottom: 4px; }
+.aqb-decision .question-text { margin: 0; }

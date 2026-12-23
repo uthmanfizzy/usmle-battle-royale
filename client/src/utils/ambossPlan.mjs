@@ -59,3 +59,18 @@ export function sessionQuestions(questions, limit, shuffle) {
   if (!shuffle) seen.sort((a, b) => Date.parse(a.last.answered_at) - Date.parse(b.last.answered_at));
   return fresh.concat(seen).slice(0, limit);
 }
+
+// The table contains the most recent submission per question, shared by
+// both Qbank modes. A retry of the same item does not add another question.
+export function dayStart(now = new Date()) {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+}
+
+export function dailyProgress(answers, goal, start = dayStart()) {
+  const tomorrow = new Date(start);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  let count = 0;
+  for (const time of answers.values()) if (time >= start && time < tomorrow.getTime()) count++;
+  const target = Number(goal) || 0;
+  return { count, target, left: Math.max(0, target - count) };
+}

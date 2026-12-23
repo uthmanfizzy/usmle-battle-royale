@@ -96,3 +96,26 @@ test('prioritizes the actual case finding while keeping emphasis sparse', () => 
   assert.equal(marks[0][0], 'hematuria');
   assert.equal(marks.length, 3);
 });
+
+import { decisionPoint } from '../src/utils/ambossExplanation.mjs';
+
+test('the main reason distinguishes a case-specific contrast from a general description', () => {
+  const key = { letter: 'A', text: 'Fibrosis', explanation: [why('Fibrosis can affect older patients. Honeycombing and bibasilar crackles support pulmonary fibrosis.')] };
+  const other = { letter: 'B', text: 'Asthma', explanation: [why('Asthma causes intermittent wheezing.'),
+    { type: 'but', text: 'However, reversible obstruction is absent in this patient.' }] };
+  const q = { stem: 'An older man has honeycombing and bibasilar crackles.', correct: 'A', choices: [key, other] };
+  assert.match(decisionPoint(q, key).text, /Honeycombing and bibasilar crackles/);
+  assert.match(decisionPoint(q, other).text, /reversible obstruction is absent/);
+  assert.match(decisionPoint(q, other).title, /falls short/);
+  other.explanation = [why('Asthma is common in children.')];
+  assert.match(decisionPoint(q, other).title, /favors A/);
+  assert.match(decisionPoint(q, other).text, /pulmonary fibrosis/);
+});
+
+test('choice reasoning preserves exceptions and does not invent explanations from pictures', () => {
+  const key = { letter: 'A', explanation: [why('This medication is first-line therapy. Avoid it during pregnancy.')] };
+  const q = { correct: 'A', choices: [key], stem: 'Select a medication.' };
+  assert.match(decisionPoint(q, key).text, /Avoid it during pregnancy/);
+  key.explanation = [{ type: 'images', images: ['image'] }];
+  assert.match(decisionPoint(q, key).text, /figures/);
+});

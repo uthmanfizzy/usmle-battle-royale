@@ -1,3 +1,5 @@
+import { clinicalFindings, lungFindings } from './ambossFindings.mjs';
+
 // Definitions are general teaching notes. Do not infer that a finding is
 // present (the patient may deny it), or use a distractor as an explanation.
 export const definitions = {
@@ -522,13 +524,17 @@ export function clueIndex(q) {
     const cue = passageNote(term, { reasons });
     if (cue) aliases.push([pattern, cue.note]);
   }
-  const patterns = [...territories, ...casePatterns((q.stem || '').replace(/\*\*/g, ''), evidence)];
+  const stem = (q.stem || '').replace(/\*\*/g, '');
+  const supported = support => evidence.some(source => {
+    const match = support.exec(source);
+    return match && !negated(source, match.index, match.index + match[0].length);
+  });
+  const patterns = [...territories, ...lungFindings(stem, supported), ...casePatterns(stem, evidence)];
+  for (const [support, findings] of clinicalFindings) {
+    if (supported(support)) patterns.push(...findings);
+  }
   for (const [pattern, support, note] of associations) {
-    const relevant = evidence.some(source => {
-      const match = support.exec(source);
-      return match && !negated(source, match.index, match.index + match[0].length);
-    });
-    if (relevant) patterns.push([pattern, note]);
+    if (supported(support)) patterns.push([pattern, note]);
   }
   return { bank, patterns: [...patterns, ...aliases], reasons };
 }
@@ -607,6 +613,11 @@ function taskRange(text) {
   return { start: start + (words.at(-9) || words[0]).index, end };
 }
 
+const labNames = new Set(['creatinine', 'serum creatinine', 'hemoglobin', 'platelet count', 'albumin', 'serum albumin',
+  'bilirubin', 'troponin', 'hemoglobin a1c', 'hba1c', 'anion gap', 'glomerular filtration rate', 'serum sodium',
+  'ferritin', 'haptoglobin', 'reticulocyte count', 'mean arterial pressure', 'diastolic pressure',
+  'cardiac output', 'stroke volume', 'ejection fraction']);
+
 // Plan across the whole stem so a missing match never leaves review empty.
 // The fallback explains the task, not an unsupported sign or diagnosis.
 export function reviewPlan(q, tokens, marks = [], summary = '') {
@@ -622,7 +633,6 @@ export function reviewPlan(q, tokens, marks = [], summary = '') {
     note: point && brief(point) ? point : choice ? 'Correct choice: ' + choice : 'Review the answer explanation below.',
   };
   const byToken = new Map();
-  const notes = new Set();
   const seen = new Set();
   let target;
   for (const tok of tokens) {
@@ -633,12 +643,21 @@ export function reviewPlan(q, tokens, marks = [], summary = '') {
       end: Math.min(tok.text.length, m.end - tok.start),
     })).filter(m => m.start < m.end && tok.text.slice(m.start, m.end).trim());
     const overlaps = (a, b) => a.start < b.end && a.end > b.start;
-    const clues = findClues(tok.text, index).filter(clue => {
+    const candidates = findClues(tok.text, index);
+    // A second pass covers characteristic signs beyond the question's
+    // exact phrasing. Clearly distinguish general physiology from sourced
+    // evidence. Routine lab names alone do not establish an abnormality.
+    for (const clue of glossaryTerms(tok.text)) {
+      const term = clue.label.toLowerCase();
+      if (candidates.some(c => overlaps(c, clue)) || negated(tok.text, clue.start, clue.end)) continue;
+      if (routine.test(term) || labNames.has(term) || /\b(?:normal|unremarkable)\s*$/i.test(tok.text.slice(0, clue.start))) continue;
+      candidates.push({ ...clue, heading: 'Finding explained', note: mechanisms[term] || clue.note });
+    }
+    const clues = candidates.filter(clue => {
       const term = clue.label.toLowerCase();
       if (!selected.some(m => overlaps(m, clue)) &&
-          (seen.size >= 12 || seen.has(term) || notes.has(clue.note))) return false;
+          seen.has(term)) return false;
       seen.add(term);
-      notes.add(clue.note);
       return true;
     });
     for (const range of selected) {

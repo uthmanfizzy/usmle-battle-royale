@@ -218,3 +218,43 @@ test('length limits never cut off exceptions or turn a long case into a popup pa
   const q = { stem: text, choices: [{ letter: 'B', text: 'Observation', explanation: [{ type: 'why', text: summary }] }], correct: 'B' };
   assert.equal(reviewPlan(q, prose(text), [], summary).takeaway.note, 'Correct choice: Observation');
 });
+
+test('preserved spirometry ratio supports restriction only with other findings', () => {
+  for (const label of ['FEV1/FVC ratio', 'FEV₁/FVC', 'FEV1 to FVC ratio', 'FEV1 / FVC']) {
+    const stem = 'Dry cough, fine inspiratory crackles and exertional dyspnea. FVC is low. ' + label + ' is 0.85. CT shows honeycombing.';
+    const q = { stem, correct: 'A', choices: [{ letter: 'A', text: 'Idiopathic pulmonary fibrosis' }] };
+    const clues = reviewPlan(q, prose(stem)).byToken.get(0);
+    const ratio = clues.find(c => c.label === label);
+    assert.match(ratio.note, /low FVC suggests restriction/i);
+    assert.match(ratio.note, /lung capacity confirms/i);
+    for (const term of ['dry cough', 'crackles', 'dyspnea', 'honeycombing']) {
+      assert.ok(clues.some(c => c.label.toLowerCase().includes(term)), term);
+    }
+    for (const [i, clue] of clues.entries()) {
+      assert.equal(stem.slice(clue.start, clue.end), clue.label);
+      if (i) assert.ok(clues[i - 1].end <= clue.start);
+    }
+  }
+});
+
+test('table cells use the whole stem, including a low ratio and negative findings', () => {
+  const stem = 'No wheezing.\nFEV1/FVC | 55%\nTLC | 110%';
+  const q = { stem, choices: [{ letter: 'A', text: 'COPD' }], correct: 'A' };
+  const tokens = [{ text: 'No wheezing.', start: 0, prose: true }, { text: 'FEV1/FVC', start: 12 },
+    { text: '55%', start: 20 }, { text: 'TLC', start: 23 }];
+  const { byToken } = reviewPlan(q, tokens);
+  assert.equal(byToken.has(0), false);
+  assert.match(byToken.get(12)[0].note, /airflow obstruction/);
+  assert.match(byToken.get(23)[0].note, /lung capacity/i);
+});
+
+test('general finding notes work beyond lung questions and do not claim a diagnosis', () => {
+  const stem = 'Menorrhagia, microcytic anemia, low ferritin and pica. No jaundice.';
+  const q = { stem, choices: [{ letter: 'A', text: 'Iron deficiency anemia' }], correct: 'A' };
+  const clues = reviewPlan(q, prose(stem)).byToken.get(0);
+  assert.deepEqual(clues.map(c => c.label), ['Menorrhagia', 'microcytic anemia', 'low ferritin', 'pica']);
+  assert.match(clues[0].note, /blood loss/);
+  assert.match(clues[2].note, /iron stores/);
+  const general = reviewPlan({ stem: 'Ptosis and diplopia.', choices: [] }, prose('Ptosis and diplopia.'));
+  assert.ok(general.byToken.get(0).every(c => c.heading === 'Finding explained'));
+});
