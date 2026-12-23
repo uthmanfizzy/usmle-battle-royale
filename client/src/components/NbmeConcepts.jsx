@@ -5,6 +5,7 @@ import stepTwo from '../data/nbme/stepTwoConcepts.json';
 import { clinicalReview } from '../data/nbme/stepTwoTopics.mjs';
 import { rankConcepts, selectCorpus, stepTwoQuestion } from '../data/nbme/rankConcepts.mjs';
 import { OriginalScan, StepOnePreview, PracticeReference } from './NbmeScan';
+import { AnalysisTutor } from './TutorCopy';
 import './NbmeConcepts.css';
 
 const NbmeOverlap = lazy(() => import('./NbmeOverlap'));
@@ -49,7 +50,7 @@ function AnswerReveal({ q }) {
   </div>;
 }
 
-function Preview({ form, id }) {
+function Preview({ form, id, renderReview, comparison }) {
   const clinical = !form.id.startsWith('nbme-s1-');
   const [question, setQuestion] = useState(null);
   const [retry, setRetry] = useState(0);
@@ -69,11 +70,13 @@ function Preview({ form, id }) {
 
   return <>
     {clinical ? <ClinicalPreview q={question} /> : question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>}
+    {renderReview?.(question)}
     <AnswerReveal q={question} />
     {!clinical && !!question.explain?.length && <details>
       <summary>Show form explanation</summary>
       {[question.explain].flat().map((line, i) => <p key={i}>{line}</p>)}
     </details>}
+    {!clinical && <AnalysisTutor form={form} q={question} comparison={comparison && comparison(question)} />}
   </>;
 }
 
@@ -203,7 +206,7 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
         aria-pressed={(micro ? 'subject' : narrow ? 'concept' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
     </div>
     {mode === 'overlap' ? <Suspense fallback={<p role="status">Loading comparison…</p>}>
-      <NbmeOverlap forms={forms} Sources={Sources} />
+      <NbmeOverlap forms={forms} Preview={Preview} AnswerReveal={AnswerReveal} />
     </Suspense> : <>
     {step1 && (mode === 'concept' || narrow) && <div className="nbc-groups" role="group" aria-label="Level of detail">
       <button type="button" aria-pressed={!narrow} onClick={() => setMode('concept')}>Broad concepts</button>

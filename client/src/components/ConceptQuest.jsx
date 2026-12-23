@@ -1,3 +1,4 @@
+import TutorCopy from './TutorCopy';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { load, save } from './nbmeShell';
 import { OriginalScan } from './NbmeScan';
@@ -55,20 +56,6 @@ function BonusCase({ link, Question, prefs }) {
       {!locked && <button className="nb-btn" disabled={pick == null} onClick={() => setLocked(true)}>Check this case</button>}
     </>}
   </section>;
-}
-
-function TutorCopy({ text }) {
-  const [message, setMessage] = useState('');
-  const field = useRef(null);
-  return <details className="cq-panel">
-    <summary>Take this case to a tutor</summary>
-    <p>Copy the case, your reasoning and a six-part tutoring request. Attach any needed figures yourself. Nothing is sent automatically.</p>
-    <textarea ref={field} aria-label="Tutor prompt" readOnly value={text} rows={5} />
-    <button className="nb-btn" onClick={async () => {
-      try { await navigator.clipboard.writeText(text); setMessage('Copied'); }
-      catch { field.current.select(); setMessage('Select Copy to copy the highlighted text.'); }
-    }}>Copy tutor prompt</button> <span role="status">{message}</span>
-  </details>;
 }
 
 function Debrief({ exampleFor, example, game, patch, form, block, position, q, lesson, links, Inline, Question, prefs }) {

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { renderStem } from '../utils/renderStem';
+import { localReview, evidenceFor } from '../data/nbme/bankReview.mjs';
 import { authFetch } from '../auth';
 import local from '../data/nbme/stepOneOverlap.json';
 import { compareBanks } from '../data/nbme/compareBanks.mjs';
@@ -16,27 +18,132 @@ function label(q) {
   return q.formName + ' · Block ' + block + ' · Q' + Number(num);
 }
 
-function Evidence({ row, Sources, forms }) {
+function MatchDetail({ question, topic, field }) {
+  const evidence = evidenceFor(question, topic, field);
+  return <div className="nbo-evidence">
+    {!evidence ? 'Could not locate this match in the current text. Check the question and explanation.'
+      : <><b>{evidence.location}{field === 'extra' && ' only'}</b>
+        {evidence.term && <div>{evidence.before}<mark>{evidence.term}</mark>{evidence.after}</div>}</>}
+  </div>;
+}
+
+function BankQuestion({ q, AnswerReveal, evidence }) {
+  return <>
+    <div className="stem-text">{renderStem(q.stem)}</div>
+    {q.images?.map((src, i) => <img key={i} src={src} alt={'Question figure ' + (i + 1)} />)}
+    {q.requiresFigure && !q.images?.length && <p>See the original bank for the required figure.</p>}
+    <ol type="A">{q.options.map((choice, i) => <li key={i}>
+      {choice.t?.replace(/^[A-J][.)]\s+/, '')}
+      {choice.image && <img src={choice.image} alt={'Choice ' + String.fromCharCode(65 + i)} />}
+    </li>)}</ol>
+    {evidence}
+    <AnswerReveal q={q} />
+    {!!q.explain.length && <details>
+      <summary>Show bank explanation</summary>
+      {q.explain.map((note, i) => <div key={i}>{renderStem(note)}</div>)}
+    </details>}
+  </>;
+}
+
+function Pair({ bank, exam, topic, mode, forms, Preview, AnswerReveal, bankField, examField }) {
+  const [q, setQ] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const [evidence, setEvidence] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      if (local[mode]) {
+        const item = await localReview(mode, bank.id);
+        if (item?.requiresFigure) {
+          try {
+            const response = await authFetch('/api/medworld-questions/options?imageStems=1&ids=' + encodeURIComponent(bank.id),
+              { signal: controller.signal });
+            if (response.ok) item.images = (await response.json()).options?.[bank.id]?.images;
+          } catch { /* Show the missing figure notice alongside the available text. */ }
+        }
+        return item;
+      }
+      const res = await authFetch('/api/nbme/step1/overlap/' + mode + '/' + encodeURIComponent(bank.id),
+        { signal: controller.signal });
+      if (!res.ok) throw Error();
+      return res.json();
+    }
+    load().then(item => {
+      if (!controller.signal.aborted) setQ(item || false);
+    }).catch(() => { if (!controller.signal.aborted) setQ(false); });
+    return () => controller.abort();
+  }, [mode, bank.id, retry]);
+  const form = forms.find(f => f.id === 'nbme-s1-' + exam.form);
+  const comparison = q && (question => [
+    'Compare the NBME question above with this practice question from ' + banks[mode] + ' · ' + bank.id + '.',
+    'Check whether they test the same idea or just mention it. The proposed match is ' + topic +
+      (bankField === 'extra' ? ' in the bank explanation only' : examField === 'extra' ? ' in the form explanation only' : '') + '.',
+    examField === 'extra' && 'Form explanation — ' + [question.explain].flat().join(' '),
+    q.stem, ...q.options.map((option, i) => String.fromCharCode(65 + i) + ') ' + option.t),
+    Number.isInteger(q.answer) && 'Practice question key ' + String.fromCharCode(65 + q.answer),
+    bankField === 'extra' && q.explain.join('\n'),
+    (q.images?.length || q.requiresFigure) && 'Ask me for the bank figure if needed.',
+  ].filter(Boolean).join('\n'));
+  return <>
+    <button className="nb-stem-toggle" type="button" aria-expanded={evidence}
+      onClick={() => setEvidence(!evidence)}>{evidence ? 'Hide match evidence' : 'Show match evidence (may reveal answers)'}</button>
+    <div className="nbo-pair">
+      <section><h4>{banks[mode]} · {bank.id}</h4>
+        {q === false ? <button className="nb-btn" type="button" onClick={() => { setQ(null); setRetry(retry + 1); }}>
+          Bank question unavailable · Retry</button>
+          : !q ? <p role="status">Loading bank question…</p>
+          : <BankQuestion q={q} AnswerReveal={AnswerReveal}
+            evidence={evidence && <MatchDetail question={q} topic={topic} field={bankField} />} />}
+      </section>
+      <section><h4>{label(exam)}</h4>
+        <Preview form={form} id={exam.id} comparison={comparison}
+          renderReview={question => evidence && <MatchDetail question={question} topic={topic} field={examField} />} />
+      </section>
+    </div>
+  </>;
+}
+
+function Comparison({ row, term, ...props }) {
+  const [linkIndex, setLinkIndex] = useState(() => Math.max(0, row.links.findIndex(l => l.name.toLowerCase().includes(term))));
+  const [position, setPosition] = useState(0);
+  const { name, matches, from, to } = row.links[linkIndex];
+  const reverse = !!row.item.form;
+  const bank = reverse ? matches[position] : row.item;
+  const exam = reverse ? row.item : matches[position];
+  return <>
+    <div className="nbc-controls nbo-filters">
+      <select aria-label="Shared concept" value={linkIndex}
+        onChange={e => { setLinkIndex(Number(e.target.value)); setPosition(0); }}>
+        {row.links.map((link, i) => <option key={i} value={i}>
+          {link.name} · {link.matches.length}
+          {link.from === 'extra' && (reverse ? ' · Form explanation only' : ' · Bank explanation only')}
+          {link.to === 'extra' && (reverse ? ' · Bank explanation only' : ' · Form explanation only')}
+        </option>)}
+      </select>
+      <select aria-label="Matching question" value={position} onChange={e => setPosition(Number(e.target.value))}>
+        {matches.map((q, i) => <option key={i} value={i}>{label(q)}</option>)}
+      </select>
+    </div>
+    <Pair key={linkIndex + '/' + position} {...props} topic={name} bank={bank} exam={exam}
+      bankField={reverse ? to : from} examField={reverse ? from : to} />
+  </>;
+}
+
+function Evidence({ row, ...props }) {
   const [open, setOpen] = useState(false);
   return <details className="nbc-row nbo-detail" onToggle={e => setOpen(e.currentTarget.open)}>
-    <summary>{label(row.item)}{row.links.length > 0 && ' — ' + row.links[0].name}</summary>
-    {row.item.form && <Sources forms={forms} refs={{ [row.item.form]: [row.item.id] }} />}
-    {open && row.links.map(({ name, matches, from, to }) => {
-      const assessment = !!matches[0].form;
-      const refs = {};
-      if (assessment) for (const q of matches) (refs[q.form] ||= []).push(q.id);
-      const where = from === 'extra' ? !assessment : to === 'extra' ? assessment : null;
-      return <details key={[name, from, to].join('/')} className="nbo-detail">
-        <summary>{name} · {matches.length} {assessment ? 'form' : 'bank'} question{matches.length === 1 ? '' : 's'}
-          {where !== null && ' · ' + (where ? 'Form' : 'Bank') + ' explanation only'}</summary>
-        {assessment ? <Sources forms={forms} refs={refs} /> : <p>{matches.map(label).join(', ')}</p>}
-      </details>;
-    })}
-    {!row.links.length && <p>No matching wording or indexed topic found.</p>}
+    <summary>{label(row.item)}{row.links.length > 0 && <>
+      {' — ' + (row.links.find(l => l.name.toLowerCase().includes(props.term)) || row.links[0]).name}
+      <span className="nbo-action">{open ? 'Close comparison' : 'Compare questions'}</span>
+    </>}</summary>
+    {open && (row.links.length ? <Comparison row={row} {...props} /> :
+      row.item.form ? <props.Preview form={props.forms.find(f => f.id === 'nbme-s1-' + row.item.form)} id={row.item.id} />
+        : <p>No matching wording or indexed topic found.</p>)}
   </details>;
 }
 
-function Results({ bank, exams, forms, Sources, bankName }) {
+function Results({ bank, exams, mode, ...props }) {
+  const bankName = banks[mode];
   const [reverse, setReverse] = useState(false);
   const [kind, setKind] = useState('');
   const [query, setQuery] = useState('');
@@ -78,13 +185,13 @@ function Results({ bank, exams, forms, Sources, bankName }) {
       <input type="search" aria-label="Search current matches" placeholder={reverse ? 'Search form questions or topics' : 'Search bank IDs or topics'}
         value={query} onChange={e => { setQuery(e.target.value); setLimit(25); }} />
     </div>
-    <p className="nbc-coverage" role="status">{categories[active]} · {rows.length} results. Open a row for question references.</p>
-    {rows.slice(0, limit).map(row => <Evidence key={[active, row.item.form, row.item.id].join('/')} row={row} forms={forms} Sources={Sources} />)}
+    <p className="nbc-coverage" role="status">{categories[active]} · {rows.length} results. Open a match to compare both questions. Choose a concept and a matching question to explore other pairs.</p>
+    {rows.slice(0, limit).map(row => <Evidence key={[active, row.item.form, row.item.id].join('/')} row={row} mode={mode} term={term} {...props} />)}
     {rows.length > limit && <button type="button" className="nb-btn" onClick={() => setLimit(limit + 25)}>Show more</button>}
   </>;
 }
 
-export default function NbmeOverlap({ forms, Sources }) {
+export default function NbmeOverlap({ forms, ...props }) {
   const [mode, setMode] = useState('concise');
   const [filter, setFilter] = useState('');
   const [remote, setRemote] = useState({});
@@ -126,6 +233,6 @@ export default function NbmeOverlap({ forms, Sources }) {
     {bank === undefined ? <p role="status">Comparing questions…</p>
       : !Array.isArray(bank) || !bank.length ? <p role="status">{typeof bank === 'string' ? bank : 'No questions available.'}
         {' '}<button className="nb-back" type="button" onClick={() => { setRemote({ ...remote, [mode]: undefined }); }}>Retry</button></p>
-      : <Results key={mode + filter} bankName={banks[mode]} bank={bank} exams={exams} forms={forms} Sources={Sources} />}
+      : <Results key={mode + filter} bankName={banks[mode]} bank={bank} exams={exams} forms={forms} mode={mode} {...props} />}
   </section>;
 }

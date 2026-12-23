@@ -6206,30 +6206,56 @@ async function aqbSystemRows(system) {
 
 const aqbMissingTable = (err) => /amboss_qbank/.test(err?.message || '') && /(does not exist|schema cache|Could not find)/i.test(err?.message || '');
 
+// Load just the selected review item. Use the same eligibility rules as the
+// index and never record an attempt, rating or practice session here.
+const overlapModes = new Set(['medworld', 'medrx', 'amboss', 'amboss_200_concepts']);
+async function overlapSubjects(mode) {
+  if (mode === 'amboss_200_concepts') return null;
+  const { data, error } = await supabase.from('subjects').select('id, active');
+  if (error) throw error;
+  return data.filter(s => bankShowsSubject(mode, s)).map(s => s.id);
+}
+
+function overlapQuery(mode, subjects, preview = false) {
+  if (mode === 'amboss') {
+    return supabase.from('amboss_qbank').select('id, stem, choices, correct' + (preview ? ', stem_images' : ''));
+  }
+  let query = supabase.from('questions')
+    .select(preview ? '*' : 'question_id, category, question, choices, correct, explanation, why_others_wrong')
+    .contains('game_modes', modeJson(mode));
+  if (hasRetirement) query = query.is('retired_at', null);
+  return subjects ? query.in('category', subjects) : query;
+}
+
+app.get('/api/nbme/step1/overlap/:mode/:id', requireAuth, async (req, res) => {
+  const { mode, id } = req.params;
+  if (!overlapModes.has(mode) || !/^[\w.-]{1,120}$/.test(id)) return res.sendStatus(404);
+  if (!supabase) return res.sendStatus(503);
+  try {
+    const amboss = mode === 'amboss';
+    const subjects = amboss ? null : await overlapSubjects(mode);
+    if (subjects?.length === 0) return res.sendStatus(404);
+    const { data, error } = await overlapQuery(mode, subjects, true)
+      .eq(amboss ? 'id' : 'question_id', id).maybeSingle();
+    if (error) throw error;
+    if (!data) return res.sendStatus(404);
+    const { bankPreview } = await import('./nbmeOverlap.mjs');
+    res.set('Cache-Control', 'private, no-store').json(bankPreview(amboss ? data : fromDb(data)));
+  } catch (err) {
+    console.warn('[NBME comparison]', mode, err.message);
+    res.sendStatus(503);
+  }
+});
+
 // Share the computed references between readers without exposing bank text.
 const overlapCache = new Map();
 async function overlapRows(mode) {
   const { bankSignature } = await import('./nbmeOverlap.mjs');
-  let rows;
-  if (mode === 'amboss') {
-    rows = await aqbSelectAll(() => supabase.from('amboss_qbank').select('id, stem, choices, correct').order('id'));
-  } else {
-    let subjects;
-    if (mode !== 'amboss_200_concepts') {
-      const { data, error } = await supabase.from('subjects').select('id, active');
-      if (error) throw error;
-      subjects = data.filter(s => bankShowsSubject(mode, s)).map(s => s.id);
-      if (!subjects.length) return [];
-    }
-    const raw = await pageRows(() => {
-      let query = supabase.from('questions')
-        .select('question_id, category, question, choices, correct, explanation, why_others_wrong')
-        .contains('game_modes', modeJson(mode)).order('question_id');
-      if (hasRetirement) query = query.is('retired_at', null);
-      return subjects ? query.in('category', subjects) : query;
-    });
-    rows = raw.map(fromDb);
-  }
+  const amboss = mode === 'amboss';
+  const subjects = amboss ? null : await overlapSubjects(mode);
+  if (subjects?.length === 0) return [];
+  const raw = await pageRows(() => overlapQuery(mode, subjects).order(amboss ? 'id' : 'question_id'));
+  const rows = amboss ? raw : raw.map(fromDb);
   const result = [];
   for (const row of rows) {
     result.push(bankSignature(row));
@@ -6241,7 +6267,7 @@ async function overlapRows(mode) {
 
 app.get('/api/nbme/step1/overlap/:mode', requireAuth, async (req, res) => {
   const { mode } = req.params;
-  if (!['medworld', 'medrx', 'amboss', 'amboss_200_concepts'].includes(mode)) {
+  if (!overlapModes.has(mode)) {
     return res.sendStatus(404);
   }
   if (!supabase) return res.sendStatus(503);
