@@ -151,7 +151,7 @@ export function relatedTakeaways(c, cases) {
     if (seen.has(answer)) continue;
     const point = takeaway(other, other.a);
     if (!point.text && !point.cue) continue;
-    points.push(point);
+    points.push({ ...point, caseId: other.id });
     seen.add(answer);
     if (points.length === 3) break;
   }

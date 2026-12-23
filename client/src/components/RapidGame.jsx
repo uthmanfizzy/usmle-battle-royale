@@ -1,3 +1,5 @@
+import TestedElsewhere from './TestedElsewhere';
+import { followUps, lessonRuns } from '../hyd/rapid/lesson.mjs';
 import { diseasePointRuns } from '../hyd/rapid/diseases/highlights.mjs';
 import StudyExport from './StudyExport';
 import QuestionNotes from './QuestionNotes';
@@ -65,9 +67,15 @@ function sentenceLines(text) {
   return text.split(/(?<!\b[A-Z]\.)(?<!\b(?:Dr|Mr|Mrs|Ms|St|vs|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9“])/u);
 }
 
-function Sentences({ text, enabled }) {
+function emphasize(text, item) {
+  if (!item) return text;
+  return lessonRuns(text, item).map((run, i) => run.highlight
+    ? <mark className="mwr-key" key={i}>{run.text}</mark> : run.text);
+}
+
+function Sentences({ text, enabled, item }) {
   if (!enabled || !text) return text;
-  return sentenceLines(text).map((line, i) => <span className="mwr-sentence" key={i}>{line}</span>);
+  return sentenceLines(text).map((line, i) => <span className="mwr-sentence" key={i}>{emphasize(line, item)}</span>);
 }
 
 function HighYieldPoints({ points, mode }) {
@@ -82,17 +90,20 @@ function HighYieldPoints({ points, mode }) {
   );
 }
 
-function StudyCard({ item, children }) {
+function StudyCard({ item, children, system, onBrowse }) {
+  const cards = useMemo(() => system ? followUps(item, system) : [], [item, system]);
+  const highlight = system && item;
   const lines = item.hy;
   const split = item.rationaleLines ?? Math.min(2, lines.length - 2);
   return (
     <section className="mwr-lesson" aria-label="Answer explanation">
       <header><h3>Why this answer fits</h3>{children}</header>
-      {lines.slice(0, split).flatMap(sentenceLines).map((line, i) => <p key={i}>{line}</p>)}
+      {lines.slice(0, split).flatMap(sentenceLines).map((line, i) => <p key={i}>{emphasize(line, highlight)}</p>)}
       <div className="mwr-recall">
         <h3>{lines.length - split === 1 ? 'High-yield point' : 'High-yield points'}</h3>
-        <ul>{lines.slice(split).flatMap(sentenceLines).map((point, i) => <li key={i}>{point}</li>)}</ul>
+        <ul>{lines.slice(split).flatMap(sentenceLines).map((point, i) => <li key={i}>{emphasize(point, highlight)}</li>)}</ul>
       </div>
+      {cards.length > 0 && <TestedElsewhere key={item.id} cards={cards} onBrowse={onBrowse} />}
     </section>
   );
 }
@@ -128,6 +139,7 @@ export default function RapidGame({ onExit, config }) {
   // A system with `soon: true` is a locked tile (no items yet); a bank may have none open.
   const openSystems = SYSTEMS.filter(s => !s.soon);
   const system = openSystems.find(s => s.id === prefs.system) || openSystems[0] || SYSTEMS[0];
+  const lessonSystem = MODE === 'mw_rapid' ? system : null;
   const items = useMemo(() => itemsFor(system.id), [itemsFor, system.id]);
   const chapterName = useMemo(() => Object.fromEntries(system.chapters.map(c => [c.id, c])), [system]);
 
@@ -523,9 +535,9 @@ export default function RapidGame({ onExit, config }) {
                     </button>
                     {open === m.id && (
                       <div className="mwr-missed-x">
-                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
-                        {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences text={m.when[m.e.picked]} enabled={config.studyCards} /></p>}
-                        {config.studyCards ? <StudyCard item={m} /> : m.hy?.length ? <HighYieldPoints points={m.hy} mode={MODE} /> : m.x && <p>{m.x}</p>}
+                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences item={lessonSystem && m} text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
+                        {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences item={lessonSystem && m} text={m.when[m.e.picked]} enabled={config.studyCards} /></p>}
+                        {config.studyCards ? <StudyCard item={m} system={lessonSystem} /> : m.hy?.length ? <HighYieldPoints points={m.hy} mode={MODE} /> : m.x && <p>{m.x}</p>}
                       </div>
                     )}
                     {opts.length > 0 && (
@@ -627,8 +639,8 @@ export default function RapidGame({ onExit, config }) {
                       <span>⊘ Why not {c}</span>
                       <button className="mwr-note-x" onClick={() => setNote(null)} aria-label="Close">✕</button>
                     </div>
-                    {cur.why?.[c] && <p><Sentences text={cur.why[c]} enabled={config.studyCards} /></p>}
-                    {cur.when?.[c] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences text={cur.when[c]} enabled={config.studyCards} /></p>}
+                    {cur.why?.[c] && <p><Sentences item={lessonSystem && cur} text={cur.why[c]} enabled={config.studyCards} /></p>}
+                    {cur.when?.[c] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences item={lessonSystem && cur} text={cur.when[c]} enabled={config.studyCards} /></p>}
                     {noteHeld && !expHidden && <p className="mwr-note-p">❚❚ Timer paused while this is open</p>}
                   </div>
                 )}
@@ -641,7 +653,7 @@ export default function RapidGame({ onExit, config }) {
           <div className={`mwr-fb ${isRight ? 'is-right' : 'is-wrong'}`}>
             <p className="mwr-fb-head">{isRight ? (config.studyCards ? `✓ Correct · ${cur.a}` : '✓ Correct') : picked ? `✗ It's ${cur.a}` : `⏱ Time — it's ${cur.a}`}</p>
             {!expHidden && (config.studyCards ? (
-              <StudyCard item={cur}>
+              <StudyCard item={cur} system={lessonSystem} onBrowse={() => setReading(true)}>
                 <button type="button" onClick={() => setReading(value => !value)}>
                   {reading ? 'Resume timer' : 'Pause timer'}
                 </button>

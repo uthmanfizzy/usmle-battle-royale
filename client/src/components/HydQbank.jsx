@@ -1,3 +1,4 @@
+import TestedElsewhere, { Bold, PRACTICE_LABELS } from './TestedElsewhere';
 import { relatedTakeaways, takeaway, takeawayRows } from '../hyd/uwc/takeaway.mjs';
 import { completionPercent } from '../utils/bankProgress.mjs';
 import StudyExport from './StudyExport';
@@ -1400,9 +1401,6 @@ const deepSlug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').repl
 function readDeep() {
   try { return JSON.parse(localStorage.getItem(DEEP_KEY)) || {}; } catch { return {}; }
 }
-function Bold({ text }) {
-  return String(text).split(/\*\*(.+?)\*\*/g).map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p));
-}
 function DeepDives({ caseId, items, onOpenChange }) {
   const [store, setStore] = useState(() => readDeep()[caseId] || {});
   const [openSet, setOpenSet] = useState(() => new Set());
@@ -1466,53 +1464,6 @@ function DeepDives({ caseId, items, onOpenChange }) {
           );
         })}
       </ul>
-    </section>
-  );
-}
-
-const PRACTICE_LABELS = { hy_anatomy: 'HY Anatomy practice', hy_prognosis: 'HY Prognosis practice' };
-const TESTED_BANKS = { PU: 'Past USMLE', MW: 'MedWorld', AQB: 'AMBOSS', MRX: 'MedRx', A200: 'AMBOSS 200', MB: 'MedBullets' };
-
-function TestedElsewhere({ caseSource, lead, items }) {
-  const [index, setIndex] = useState(0);
-  const count = items.length + (lead ? 1 : 0);
-  const [text, ...refs] = items[index] || [lead];
-  const end = text.indexOf('? ');
-  const banks = new Set(refs.map(ref => ref.split(':')[0]));
-  const past = banks.has('PU');
-  const names = Object.keys(TESTED_BANKS).filter(key => banks.has(key)).map(key => TESTED_BANKS[key]);
-
-  return (
-    <section className="uwc-exp-sec uwc-exp-sec--fact uwc-tested">
-      <h4>What else could the USMLE ask?</h4>
-      <div aria-live="polite" aria-atomic="true">
-        <div key={index} className={`uwc-tested-card ${past ? 'is-past-usmle' : ''}`}>
-          <strong className="uwc-tested-question">Q. <Bold text={text.slice(0, end + 1)} /></strong>
-          <b>A.</b> <Bold text={text.slice(end + 2)} />
-          {refs.length ? (
-            <details className="uwc-tested-sources">
-              <summary>Also tested in {names.join(' · ')}</summary>
-              <span className="uwc-tested-refs">
-                {refs.map(ref => {
-                  const [bank, ...id] = ref.split(':');
-                  return <small key={ref} className={`uwc-tested-ref is-${bank.toLowerCase()}`}>{TESTED_BANKS[bank]} {id.join(':')}</small>;
-                })}
-              </span>
-            </details>
-          ) : (
-            <div className="uwc-tested-sources">Case review · {PRACTICE_LABELS[caseSource] || (caseSource?.startsWith('MWGI-') ? 'MedWorld ' + caseSource : 'MW Concise')}</div>
-          )}
-        </div>
-      </div>
-      {count > 1 && (
-        <div className="uwc-tested-nav">
-          <button type="button" disabled={!index} onClick={() => setIndex(index - 1)}>Previous</button>
-          <span>{index + 1} of {count}</span>
-          <button type="button" onClick={() => setIndex((index + 1) % count)}>
-            {index === count - 1 ? 'Start over' : 'More notes'}
-          </button>
-        </div>
-      )}
     </section>
   );
 }
