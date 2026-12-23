@@ -34,3 +34,35 @@ export function compareBanks(source, target) {
   }
   return groups;
 }
+
+// Count a concept once across both banks. Keep each bank's question IDs
+// separate, since one question can cover several concepts.
+export function conceptOverlap(left, right) {
+  const index = new Map();
+  for (const [side, questions] of [['left', left], ['right', right]]) {
+    for (const q of questions) {
+      for (const name of new Set(q.topics)) {
+        if (!index.has(name)) index.set(name, { name, left: [], right: [] });
+        index.get(name)[side].push(q);
+      }
+    }
+  }
+  const groups = { shared: [], left: [], right: [] };
+  for (const row of index.values()) {
+    groups[row.left.length && row.right.length ? 'shared' : row.left.length ? 'left' : 'right'].push(row);
+  }
+  for (const rows of Object.values(groups)) rows.sort((a, b) =>
+    (b.left.length + b.right.length) - (a.left.length + a.right.length) || a.name.localeCompare(b.name));
+  return { groups, total: index.size };
+}
+
+export function questionOverlap(source, target) {
+  const { exact, topic, bankNotes, formNotes, none } = compareBanks(source, target);
+  return {
+    matched: [...exact, ...topic].map(({ item, links }) => ({
+      item, links: links.filter(l => l.from !== 'extra' && l.to !== 'extra'),
+    })),
+    unmatched: [...bankNotes, ...formNotes, ...none].map(({ item }) => item),
+    exact: exact.length,
+  };
+}

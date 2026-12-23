@@ -121,3 +121,16 @@
   .nbo-pair { grid-template-columns: minmax(0, 1fr); }
 }
 .nbo-action { display: inline-block; margin-left: 10px; color: var(--accent); font-size: 14px; }
+
+.nbo-help summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+.nbo-help[open] summary { margin-bottom: 8px; }
+.nbc-views.nbo-switch { margin-top: 16px; grid-template-columns: 1fr 1fr; }
+.nbo-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nbo-summary button { font-weight: 600; }
+.nbo-pair > div { min-width: 0; }
+.nbo-pair .nbo-filters select { width: 100%; min-width: 0; }
+@media (max-width: 580px) {
+  .nbo-summary { grid-template-columns: 1fr; }
+  .nbo-summary button { display: flex; align-items: center; gap: 8px; text-align: left; }
+  .nbo-summary strong { margin: 0 0 0 auto; font-size: 16px; white-space: nowrap; }
+}
