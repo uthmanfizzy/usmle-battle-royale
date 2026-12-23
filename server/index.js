@@ -6184,7 +6184,7 @@ async function aqbAnswers(userId) {
 // made straight in Supabase.
 const AQB_TTL = 30 * 60 * 1000;
 const aqbCache = { index: null, indexAt: 0, systems: new Map() };
-function aqbInvalidate() { aqbCache.index = null; aqbCache.systems.clear(); }
+function aqbInvalidate() { overlapCache.delete('amboss'); aqbCache.index = null; aqbCache.systems.clear(); }
 
 async function aqbIndex() {
   if (aqbCache.index && Date.now() - aqbCache.indexAt < AQB_TTL) return aqbCache.index;
@@ -6205,6 +6205,59 @@ async function aqbSystemRows(system) {
 }
 
 const aqbMissingTable = (err) => /amboss_qbank/.test(err?.message || '') && /(does not exist|schema cache|Could not find)/i.test(err?.message || '');
+
+// Share the computed references between readers without exposing bank text.
+const overlapCache = new Map();
+async function overlapRows(mode) {
+  const { bankSignature } = await import('./nbmeOverlap.mjs');
+  let rows;
+  if (mode === 'amboss') {
+    rows = await aqbSelectAll(() => supabase.from('amboss_qbank').select('id, stem, choices, correct').order('id'));
+  } else {
+    let subjects;
+    if (mode !== 'amboss_200_concepts') {
+      const { data, error } = await supabase.from('subjects').select('id, active');
+      if (error) throw error;
+      subjects = data.filter(s => bankShowsSubject(mode, s)).map(s => s.id);
+      if (!subjects.length) return [];
+    }
+    const raw = await pageRows(() => {
+      let query = supabase.from('questions')
+        .select('question_id, category, question, choices, correct, explanation, why_others_wrong')
+        .contains('game_modes', modeJson(mode)).order('question_id');
+      if (hasRetirement) query = query.is('retired_at', null);
+      return subjects ? query.in('category', subjects) : query;
+    });
+    rows = raw.map(fromDb);
+  }
+  const result = [];
+  for (const row of rows) {
+    result.push(bankSignature(row));
+    // Keep the game loop responsive during a cold scan.
+    if (result.length % 10 === 0) await new Promise(resolve => setImmediate(resolve));
+  }
+  return result;
+}
+
+app.get('/api/nbme/step1/overlap/:mode', requireAuth, async (req, res) => {
+  const { mode } = req.params;
+  if (!['medworld', 'medrx', 'amboss', 'amboss_200_concepts'].includes(mode)) {
+    return res.sendStatus(404);
+  }
+  if (!supabase) return res.sendStatus(503);
+  let hit = overlapCache.get(mode);
+  if (!hit || Date.now() - hit.at > QUESTIONS_CACHE_TTL) {
+    hit = { at: Date.now(), rows: overlapRows(mode) };
+    overlapCache.set(mode, hit);
+  }
+  try {
+    res.json(await hit.rows);
+  } catch (err) {
+    if (overlapCache.get(mode) === hit) overlapCache.delete(mode);
+    console.warn('[NBME overlap]', mode, err.message);
+    res.sendStatus(503);
+  }
+});
 
 app.get('/api/amboss-qbank/catalog', requireAuth, async (req, res) => {
   if (!supabase) return res.json({ systems: [] });

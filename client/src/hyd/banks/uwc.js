@@ -1,16 +1,16 @@
-import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../uwc/nephro';
-import { UWC_ENDO_CASES, UWC_ENDO_BY_ID, UWC_ENDO_CHAPTERS } from '../uwc/endo';
-import { UWC_PULM_CASES, UWC_PULM_BY_ID, UWC_PULM_CHAPTERS } from '../uwc/pulm';
-import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro';
-import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno';
-import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../uwc/cardio';
-import { UWC_HEMONC_CASES, UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc';
-import { UWC_MICRO_CASES, UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../uwc/micro';
-import { UWC_PSYCH_CASES, UWC_PSYCH_BY_ID, UWC_PSYCH_CHAPTERS } from '../uwc/psych';
-import { UWC_NEURO_CASES, UWC_NEURO_BY_ID, UWC_NEURO_CHAPTERS } from '../uwc/neuro';
-import { UWC_GASTRO_CASES, UWC_GASTRO_BY_ID, UWC_GASTRO_CHAPTERS } from '../uwc/gastro';
-import { UWC_MSK_CASES, UWC_MSK_BY_ID, UWC_MSK_CHAPTERS } from '../uwc/msk';
-import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../uwc/labs';
+import { UWC_NEPHRO_CASES, UWC_NEPHRO_BY_ID, UWC_NEPHRO_CHAPTERS } from '../uwc/nephro.js';
+import { UWC_ENDO_CASES, UWC_ENDO_BY_ID, UWC_ENDO_CHAPTERS } from '../uwc/endo.js';
+import { UWC_PULM_CASES, UWC_PULM_BY_ID, UWC_PULM_CHAPTERS } from '../uwc/pulm.js';
+import { UWC_REPRO_CASES, UWC_REPRO_BY_ID, UWC_REPRO_CHAPTERS } from '../uwc/repro.js';
+import { UWC_IMMUNO_CASES, UWC_IMMUNO_BY_ID, UWC_IMMUNO_CHAPTERS } from '../uwc/immuno.js';
+import { UWC_CARDIO_CASES, UWC_CARDIO_BY_ID, UWC_CARDIO_CHAPTERS } from '../uwc/cardio.js';
+import { UWC_HEMONC_CASES, UWC_HEMONC_BY_ID, UWC_HEMONC_CHAPTERS } from '../uwc/hemonc.js';
+import { UWC_MICRO_CASES, UWC_MICRO_BY_ID, UWC_MICRO_CHAPTERS } from '../uwc/micro.js';
+import { UWC_PSYCH_CASES, UWC_PSYCH_BY_ID, UWC_PSYCH_CHAPTERS } from '../uwc/psych.js';
+import { UWC_NEURO_CASES, UWC_NEURO_BY_ID, UWC_NEURO_CHAPTERS } from '../uwc/neuro.js';
+import { UWC_GASTRO_CASES, UWC_GASTRO_BY_ID, UWC_GASTRO_CHAPTERS } from '../uwc/gastro.js';
+import { UWC_MSK_CASES, UWC_MSK_BY_ID, UWC_MSK_CHAPTERS } from '../uwc/msk.js';
+import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../uwc/labs.js';
 
 const DATA = {
   nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
