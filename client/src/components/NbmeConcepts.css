@@ -95,3 +95,10 @@
   .nbc-views:has(> button:nth-child(4)) { display: grid; grid-template-columns: repeat(2, 1fr); }
   .nbc-views[aria-label="Count questions from"] { grid-template-columns: repeat(2, 1fr); }
 }
+.nbc-answer { margin: 10px 0; }
+.nbc-answer strong {
+  display: block; margin-top: 8px; padding: 12px; border-radius: 10px;
+  background: var(--accent-soft); color: var(--ink); overflow-wrap: anywhere;
+}
+.nbc-name small { display: block; margin-bottom: 4px; color: var(--ink-2); font-weight: 500; }
+.nbc-depth { margin: 12px 16px; }

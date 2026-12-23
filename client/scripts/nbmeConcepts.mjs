@@ -2,6 +2,7 @@
 // Generate only references. Neither stems nor answer keys go in the browser index.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { reviewedTopics } from './nbmeSubconcepts.mjs';
 import { concepts } from '../../server/nbmeConceptRules.mjs';
 
 const dir = new URL('../src/data/nbme/', import.meta.url);
@@ -22,6 +23,7 @@ export function identify(q) {
 }
 
 export function generate() {
+  const { subtopics, classify } = reviewedTopics();
   const forms = {};
   const rows = new Map();
   for (const file of readdirSync(dir)) {
@@ -33,7 +35,7 @@ export function generate() {
     const items = blocks.flatMap(b=>b.practice || b.questions);
     forms[number] = items.length;
     for (const q of items) {
-      for (const name of identify(q)) {
+      for (const name of classify(number + '/' + q.id, identify(q))) {
         if (!rows.has(name)) rows.set(name,{});
         const refs = rows.get(name);
         (refs[number] ||= []).push(q.id);
@@ -49,7 +51,7 @@ export function generate() {
       for (const id of ids) matched.add(form + '/' + id);
     }
   }
-  return { forms, matched: matched.size, entries };
+  return { forms, matched: matched.size, entries, subtopics };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

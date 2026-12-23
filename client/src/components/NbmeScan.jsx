@@ -98,3 +98,26 @@ export function SourceReview({ q }) {
     </details>
   );
 }
+
+export function PracticeReference({ reference: { key, editedKey, note, entries } }) {
+  if (entries) return (
+    <details className="nb-q">
+      <summary style={{ cursor: 'pointer' }}>Show supplied answer key{entries.length > 1 ? 's' : ''}</summary>
+      {entries.map((entry, i) => (
+        <p key={i}>{entries.length === 1 ? 'Supplied key' : i === 0 ? 'Summary key' : 'Detailed key'} · <b>{entry}</b></p>
+      ))}
+      {entries.length === 2 && entries[0] !== entries[1] && <p>The two entries differ.</p>}
+      <p>For review only. The entries are unverified and may be outdated.</p>
+    </details>
+  );
+  return (
+    <details className="nb-q">
+      <summary style={{ cursor: 'pointer' }}>Show supplied answer and any notes</summary>
+      {!editedKey ? <p>Unverified key · <b>{key}</b>. The source marks this key as uncertain.</p>
+        : key === editedKey ? <p>Both supplied keys list <b>{key}</b>.</p>
+        : <p><strong>Conflicting answers</strong> · Original key {key} · Edited key {editedKey}</p>}
+      {note && <><h3 className="nb-sec-h">Historical note from the edited key</h3><p>{note}</p></>}
+      <p>For review only. These answers are unverified and may be outdated.</p>
+    </details>
+  );
+}
