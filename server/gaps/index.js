@@ -432,7 +432,65 @@ async function mcpOne(msg, ctx) {
   }
 }
 
-module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit }) {
+// Only the signed-in export dialog requests the complement of one bank.
+// Never infer an empty rating history from a failed or truncated read.
+const clientModes = new Set([
+  'cms_forms', 'nbme_forms', 'divine_intervention', 'amboss_ethics', 'kaplan_ethics',
+  'mehlman_recall', 'past_usmle', 'nbme_images', 'uw_concise', 'mw_rapid', 'medrx_rapid',
+  'hy_words', 'hy_anatomy', 'hy_screening', 'hy_risk', 'hy_prognosis', 'hy_next_step',
+  'hy_diseases', 'hy_pathology', 'hy_pharmacology', 'hy_bigotry',
+  'hy_diseases_rapid', 'hy_pathology_rapid', 'hy_pharmacology_rapid',
+]);
+const databaseModes = new Set([...questionBanks, 'amboss_qbank', 'amboss_200', 'fa_images', 'journey', 'journey_boss']);
+
+async function ratedIds(db, userId, mode) {
+  const journey = mode === 'journey' || mode === 'journey_boss';
+  const table = questionBanks.has(mode) ? 'medworld_question_ratings' :
+    journey ? 'journey_question_ratings' : mode === 'amboss_qbank' ? 'amboss_qbank_answers' : 'fa_question_ratings';
+  const ids = new Set();
+  for (let start = 0; ; start += 1000) {
+    let query = db.from(table).select('question_id,rating').eq('user_id', userId);
+    if (journey) query = query.eq('source', mode === 'journey' ? 'journey' : 'boss');
+    if (table === 'fa_question_ratings') query = query.eq('mode', mode);
+    const { data, error } = await query.order('question_id').range(start, start + 999);
+    if (error || !Array.isArray(data)) throw error || Error('Missing ratings');
+    for (const row of data) if (row.rating) ids.add(String(row.question_id));
+    if (data.length < 1000) return ids;
+  }
+}
+
+module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit, exportBank }) {
+  app.get('/api/gaps/unrated', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    const db = getSupabase();
+    if (!db) return res.sendStatus(503);
+    const mode = String(req.query.mode || '');
+    const embedded = Object.hasOwn(MODE_NAMES, mode) && !databaseModes.has(mode) && !clientModes.has(mode);
+    if (!embedded && !clientModes.has(mode) && !databaseModes.has(mode)) return res.sendStatus(400);
+    try {
+      const rated = await ratedIds(db, req.userId, mode);
+      if (clientModes.has(mode)) return res.json({ ratedIds: [...rated] });
+      const items = [];
+      function add(id, q, a, system, topic, options) {
+        if (rated.has(String(id)) || !q) return;
+        items.push({ mode, id, rating: 'unrated', q: clip(q, Infinity), a: clip(a, Infinity), system, topic, options });
+      }
+      if (embedded) {
+        const prefix = mode + ':';
+        for (const [key, value] of serverBanks()) {
+          if (key.startsWith(prefix)) add(key.slice(prefix.length), value.stem, value.answer, value.system, value.topic, value.play.options);
+        }
+      } else {
+        for (const row of await exportBank(mode)) {
+          add(row.question_id ?? row.id, row.question || row.stem || row.prompt || (mode === 'fa_images' && 'Identify the First Aid figure'),
+            row.answer || correctText(row.choices || row.options, row.correct),
+            row.category || row.system || row.subject || row.journey_levels?.journey_chapters?.subject, undefined, playable(row).options);
+        }
+      }
+      res.json({ items });
+    } catch { res.status(503).json({ error: 'Unable to verify unrated questions.' }); }
+  });
+
   app.get('/api/gaps/mine', requireAuth, rateLimit(20, 60 * 1000), async (req, res) => {
     const supabase = getSupabase();
     if (!supabase) return res.status(503).json({ error: 'Ratings unavailable' });

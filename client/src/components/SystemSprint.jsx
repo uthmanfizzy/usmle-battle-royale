@@ -1008,6 +1008,7 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
   const [filter, setFilter] = useState('missed');
   const [open, setOpen] = useState(null);
   const history = result.history || [];
+  const ratings = new Map(sprintRatings(username).map(row => [row.id, row]));
   const missedCount = history.filter(h => !(h.picks && h.picks[meId] === h.correctIndex)).length;
   const shown = history.filter(h => {
     const ok = h.picks && h.picks[meId] === h.correctIndex;
@@ -1091,6 +1092,10 @@ function SprintResults({ result, myId, username, isHost, onLeave, onPlayAgain })
               ))}
             </div>
           </div>
+          <StudyExport modes="system_sprint" items={history.map(h => ratings.get(h.id) || {
+            mode: 'system_sprint', id: h.id, q: h.question, a: h.options?.[h.correctIndex],
+            system: h.system?.name, topic: h.topic, rating: 'unrated',
+          })} />
           <p className="ssp-muted">Open a question and tap any option to see why it is wrong.</p>
           {shown.length ? (
             <ol className="ssp-rv-list">

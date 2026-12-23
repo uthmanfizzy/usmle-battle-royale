@@ -107,3 +107,5 @@
   .mg-actions button { width:100%; }
   .mg-row label { flex:1 1 100%; min-width:0; }
 }
+.mg-source { display: flex; gap: 10px; flex-wrap: wrap; }
+.mg-source .mg-chip { flex: 1 1 150px; justify-content: center; }

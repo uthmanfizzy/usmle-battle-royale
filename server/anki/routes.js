@@ -168,7 +168,7 @@ module.exports = function registerAnki(app, { getSupabase, adminAuth, requireAut
         const ids = states.filter(s => pile === 'rated' ? RATINGS.includes(s.rating) : s.rating === pile).map(s => s.card_id);
         chosen = random ? shuffle(ids) : byPos(ids);
       }
-      const offset = pile === 'rated' ? Math.max(0, Math.trunc(Number(req.query.offset) || 0)) : 0;
+      const offset = pile === 'rated' || pile === 'all' ? Math.max(0, Math.trunc(Number(req.query.offset) || 0)) : 0;
       chosen = chosen.slice(offset, offset + limit);
 
       const rows = [];

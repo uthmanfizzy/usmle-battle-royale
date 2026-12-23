@@ -89,11 +89,11 @@ export default function NbmeQuestionExport({ forms, form, block, step, modes }) 
         <small>Full form or one block, with choices</small>
       </button>
       <button type="button" aria-haspopup="dialog" onClick={() => setChoice('ratings')}>
-        <strong>Rated questions</strong>
+        <strong>Rated or unrated questions</strong>
         <small>Choose ratings and topics for review</small>
       </button>
     </div>}
-    {choice === 'ratings' && <StudyExportDialog scope={modes} step={step} onExit={() => setChoice(null)} />}
+    {choice === 'ratings' && <StudyExportDialog scope={modes} step={step} formId={form?.id} blockId={block?.id} onExit={() => setChoice(null)} />}
     {choice === 'questions' && <>
       {available?.length > 1 && <label>NBME form
         <select value={current.id} onChange={e => setSelected(available.find(f => f.id === e.target.value))}>
