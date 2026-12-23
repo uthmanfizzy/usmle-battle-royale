@@ -405,3 +405,43 @@
 .mwr .mwr-recall li { padding-inline-start: .25em; }
 .mwr .mwr-recall li + li { margin-top: .45em; }
 .mwr .mwr-recall li::marker { color: var(--accent); }
+
+.mwr mark.mwr-key {
+  background: #ffe393;
+  color: #352408;
+  font-weight: 700;
+  border-radius: .18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.mwr .mwr-lesson .uwc-tested {
+  padding: var(--lesson-pad);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.mwr .mwr-lesson .uwc-tested h4 {
+  color: var(--accent);
+  margin: 0 0 8px;
+  font: 800 15px/1.4 var(--ui);
+}
+.mwr .mwr-lesson .uwc-tested-card {
+  background: var(--paper-2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+}
+.mwr .uwc-tested .uwc-tested-question { display: block; margin-bottom: 6px; color: var(--ink); }
+.mwr .uwc-tested b { color: var(--accent); }
+.mwr .mwr-lesson .uwc-tested-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font: 600 13px/1.4 var(--ui);
+  color: var(--ink-2);
+}
+.mwr .uwc-tested-nav button:disabled { opacity: .5; }
