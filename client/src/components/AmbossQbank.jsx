@@ -1,3 +1,4 @@
+import StudyExport from './StudyExport';
 import { conciseStem } from '../utils/ambossConcise.mjs';
 import ExplanationHighlightToolbar from './ExplanationHighlightToolbar';
 import { completionPercent, createAnswerQueue } from '../utils/bankProgress.mjs';
@@ -251,6 +252,7 @@ function Picker({ progress, quick, strict, setStrict, daily, setDaily, limit, se
         )}
       </section>
 
+      {catalog && <StudyExport modes="amboss_qbank" step={1} />}
       {setup && <p className="aqb-error">The Qbank is not set up yet. An admin needs to run <code>amboss-qbank-migration.sql</code> and import a question pack.</p>}
       {error && <p className="aqb-error">{error}</p>}
       {!catalog && !error && <div className="aqb-loading"><span /><span /><span /></div>}

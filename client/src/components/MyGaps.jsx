@@ -1,7 +1,7 @@
 import { useMarkedDate } from './MarkedDate';
 import { useEffect, useMemo, useState } from 'react';
 import { getToken } from '../auth';
-import { loadGaps, buildPrompt, loadDeckRatings, RATINGS, MODE_NAMES } from '../gaps/gaps';
+import { loadGaps, loadUnrated, buildPrompt, loadDeckRatings, RATINGS, EXPORT_RATINGS, MODE_NAMES } from '../gaps/gaps';
 import { recallPrompt } from '../recallPrompt.mjs';
 import GptConnect from './GptConnect';
 import './MyGaps.css';
@@ -25,14 +25,44 @@ const loadPrefs = () => {
   catch { return { ratings: [], exam: 'both', max: 0 }; }
 };
 
-const RECALL_RATINGS = [{ key: 'unrated', label: 'Unrated', icon: '○' }, ...RATINGS];
+const bankOptions = Object.keys(MODE_NAMES)
+  .filter(key => !['system_sprint', 'retraining', 'anki', 'hy_flashcards'].includes(key))
+  .sort((a, b) => MODE_NAMES[a].localeCompare(MODE_NAMES[b]));
 
-export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRecall }) {
+export default function MyGaps(props) {
+  const { scope, localItems, deck } = props;
+  const [unrated, setUnrated] = useState(false);
+  const banks = scope ? scope.split(',') : bankOptions;
+  const [bank, setBank] = useState(banks.length === 1 ? banks[0] : '');
+  const canBrowse = Boolean(getToken() || localItems) && (deck || !localItems ||
+    (scope !== 'mehlman_recall' && localItems.some(i => !i.rating || i.rating === 'unrated')));
+  const controls = canBrowse && <section className="mg-card">
+    <div className="mg-source" role="group" aria-label="Questions to export">
+      {['Rated questions', 'Unrated questions'].map((name, i) => (
+        <button key={name} type="button" className={'mg-chip' + (unrated === !!i ? ' is-on' : '')}
+          aria-pressed={unrated === !!i} onClick={() => setUnrated(!!i)}>{name}</button>
+      ))}
+    </div>
+    {unrated && <>
+      <p className="mg-small">Includes unseen questions and ones you answered without a rating.</p>
+      {banks.length > 1 && <div className="mg-row mg-filters"><label>Question bank
+        <select value={bank} onChange={e => setBank(e.target.value)}>
+          <option value="">Choose a bank</option>
+          {banks.map(id => <option key={id} value={id}>{MODE_NAMES[id] || id}</option>)}
+        </select>
+      </label></div>}
+    </>}
+  </section>;
+  return <ExportSelection key={unrated ? 'unrated-' + bank : 'rated'} {...props}
+    controls={controls} unrated={unrated} bank={bank} />;
+}
+
+function ExportSelection({ onExit, scope, localItems, deck, step, rapidRecall, controls, unrated, bank, formId, blockId }) {
   const recall = scope === 'mehlman_recall' && !!localItems;
-  const ratingOptions = recall ? RECALL_RATINGS : RATINGS;
+  const ratingOptions = recall ? EXPORT_RATINGS : RATINGS;
   const [state, setState] = useState({ loading: true, error: null, items: [] });
-  const [prefs, setPrefs] = useState(() => scope ? {
-    exam: step ? 's' + step : ['saudi_mle', 'ore_lds', 'oet', 'anki'].includes(scope) ? 'general' : 'both', ratings: [], max: 0,
+  const [prefs, setPrefs] = useState(() => scope || unrated ? {
+    exam: step ? 's' + step : ['saudi_mle', 'ore_lds', 'oet', 'anki'].includes(unrated ? bank : scope) ? 'general' : 'both', ratings: [], max: unrated ? 10 : 0,
   } : loadPrefs());
   const [excluded, setExcluded] = useState(new Set());
   const [query, setQuery] = useState('');
@@ -46,21 +76,25 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
   useEffect(() => {
     if (!signedIn && !localItems) { setState({ loading: false, error: 'signin', items: [] }); return; }
     let live = true;
-    const request = localItems ? Promise.resolve({ items: localItems, problems: [] })
-      : deck ? loadDeckRatings(deck) : loadGaps(scope, step);
+    if (unrated && !bank) return;
+    const request = localItems ? Promise.resolve({
+      items: recall ? localItems : localItems.filter(i => (!i.rating || i.rating === 'unrated') === unrated)
+        .map(i => unrated ? { ...i, rating: 'unrated' } : i), problems: [],
+    }) : deck ? loadDeckRatings(deck, unrated)
+      : unrated ? loadUnrated(bank, step, formId, blockId) : loadGaps(scope, step);
     request.then(r => {
       if (!live) return;
-      if (scope) setPrefs(p => ({ ...p, ratings: scope !== 'retraining' && !recall && r.items.some(i => i.rating === 'knowledge_gap')
+      if (scope && !unrated) setPrefs(p => ({ ...p, ratings: scope !== 'retraining' && !recall && r.items.some(i => i.rating === 'knowledge_gap')
         ? ['knowledge_gap'] : ratingOptions.map(r => r.key) }));
       setState({ loading: false, error: null, items: r.items, partial: r.problems.length > 0 });
     })
       .catch(e => { if (live) setState({ loading: false, error: e.message === 'not_deployed' ? 'not_deployed' : 'failed', items: [] }); });
     return () => { live = false; };
-  }, [signedIn, scope, localItems, deck, step, recall, ratingOptions]);
+  }, [signedIn, scope, localItems, deck, step, recall, ratingOptions, bank, unrated, formId, blockId]);
 
   const setPref = (patch) => setPrefs(p => {
     const n = { ...p, ...patch };
-    if (!scope) try { localStorage.setItem(PREFS, JSON.stringify(n)); } catch { /* private mode */ }
+    if (!scope && !unrated) try { localStorage.setItem(PREFS, JSON.stringify(n)); } catch { /* private mode */ }
     return n;
   });
 
@@ -72,20 +106,24 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
   const counts = useMemo(() => Object.fromEntries(groups(scoped, i => i.rating)), [scoped]);
   const candidates = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return scoped.filter(i => prefs.ratings.includes(i.rating) &&
+    return scoped.filter(i => (unrated || prefs.ratings.includes(i.rating)) &&
       (!term || [i.q, i.a, i.topic, i.system].join(' ').toLowerCase().includes(term)));
-  }, [scoped, prefs.ratings, query]);
+  }, [scoped, prefs.ratings, query, unrated]);
   const picked = useMemo(() => candidates.filter(i => !excluded.has(i)), [candidates, excluded]);
+  const [page, setPage] = useState(0);
+  useEffect(() => { setPage(0); }, [candidates]);
+  const previewSize = 50;
+  const first = page * previewSize;
   const [batch, setBatch] = useState(0);
   useEffect(() => { setBatch(0); }, [picked, prefs.max]);
-  const batchSize = recall && prefs.max ? prefs.max : picked.length;
-  const start = batch * batchSize;
+  const batchSize = (recall || unrated) && prefs.max ? prefs.max : picked.length;
+  const start = batch * batchSize < picked.length ? batch * batchSize : 0;
   const available = picked.filter(i => i.q).length;
   const exam = EXAMS.find(e => e.id === prefs.exam) || EXAMS[0];
   const prompt = useMemo(() => {
-    const options = { items: picked, exam: exam.text, maxQs: prefs.max || picked.length, focus };
+    const options = { items: unrated ? picked.slice(start, start + batchSize) : picked, exam: exam.text, maxQs: prefs.max || picked.length, focus };
     return recall ? recallPrompt({ ...options, start }, rapidRecall) : buildPrompt(options);
-  }, [picked, exam.text, prefs.max, focus, recall, rapidRecall, start]);
+  }, [picked, exam.text, prefs.max, focus, recall, rapidRecall, start, unrated, batchSize]);
   const text = edited ?? prompt;
   useEffect(() => { setEdited(null); setCopied(null); }, [prompt]);
 
@@ -107,21 +145,22 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
         </div>
         <header className="mg-hero">
           <span className="mg-badge" aria-hidden="true">🧠</span>
-          <h1>{deck?.name || (scope && !scope.includes(',') ? MODE_NAMES[scope] || scope : 'My rated questions')}{step ? ' · Step ' + step : ''}{rapidRecall && ' · Rapid recall'}</h1>
+          <h1>{deck?.name || (scope && !scope.includes(',') ? MODE_NAMES[scope] || scope : 'My study questions')}{step ? ' · Step ' + step : ''}{rapidRecall && ' · Rapid recall'}</h1>
           <p>Paste your selection into ChatGPT or Claude. Ask why an answer is correct, explore a topic or practise one question at a time.</p>
           {!scope && !deck && <a href="/retraining" style={{color:'#71ebce'}}>Practice a mixed block in Retraining →</a>}
         </header>
 
-        {state.loading ? (
-          <p className="mg-note">Gathering your ratings…</p>
+        {controls}
+        {unrated && !bank ? null : state.loading ? (
+          <p className="mg-note">{unrated ? 'Finding unrated questions…' : 'Gathering your ratings…'}</p>
         ) : state.error === 'signin' ? (
           <p className="mg-note">Sign in to see your knowledge gaps.</p>
         ) : state.error === 'not_deployed' ? (
           <p className="mg-note">This needs the latest server update. Try again once it has been deployed.</p>
         ) : state.error ? (
-          <p className="mg-note">Couldn't load your ratings right now. Please try again in a moment.</p>
+          <p className="mg-note">Couldn’t load your questions or verify your ratings. Please try again.</p>
         ) : !state.items.length ? (
-          <p className="mg-note">{state.partial ? "Some ratings couldn’t be loaded. Please try again." : "No ratings yet. Rate a question after answering it to see it here."}</p>
+          <p className="mg-note">{unrated ? "No unrated questions found in this selection." : state.partial ? "Some ratings couldn’t be loaded. Please try again." : "No ratings yet."} {!unrated && controls && "Select Unrated questions to start."}</p>
         ) : (
           <>
             {state.partial && <p className="mg-warn">Some ratings couldn’t be loaded. Refresh to try again.</p>}
@@ -141,27 +180,29 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                   </select>
                 </label>
               </div>
-              {control}
+              {!unrated && control}
             </section>
 
             <section className="mg-card">
-              <h2>2 · Your ratings <small>({scoped.length} questions)</small></h2>
-              <div className="mg-ratings" role="group" aria-label="Ratings to export">
-                {ratingOptions.map(r => {
-                  const on = prefs.ratings.includes(r.key) && Boolean(counts[r.key]);
-                  return (
-                    <button key={r.key} type="button" disabled={!counts[r.key]} className={on ? 'mg-chip is-on' : 'mg-chip'} aria-pressed={on}
-                      onClick={() => setPref({ ratings: on ? prefs.ratings.filter(x => x !== r.key) : [...prefs.ratings, r.key] })}>
-                      <span aria-hidden="true">{r.icon}</span> {r.label} <em>{counts[r.key] || 0}</em>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mg-tools">
-                <button type="button" onClick={() => { setExcluded(new Set()); setPref({ ratings: ratingOptions.map(r => r.key) }); }}>Select all</button>
-                <button type="button" onClick={() => setPref({ ratings: [] })}>Clear</button>
-                <strong aria-live="polite">{picked.length} selected</strong>
-              </div>
+              <h2>2 · {unrated ? 'Unrated questions' : 'Your ratings'} <small>({scoped.length} questions)</small></h2>
+              {!unrated && <>
+                <div className="mg-ratings" role="group" aria-label="Ratings to export">
+                  {ratingOptions.map(r => {
+                    const on = prefs.ratings.includes(r.key) && Boolean(counts[r.key]);
+                    return (
+                      <button key={r.key} type="button" disabled={!counts[r.key]} className={on ? 'mg-chip is-on' : 'mg-chip'} aria-pressed={on}
+                        onClick={() => setPref({ ratings: on ? prefs.ratings.filter(x => x !== r.key) : [...prefs.ratings, r.key] })}>
+                        <span aria-hidden="true">{r.icon}</span> {r.label} <em>{counts[r.key] || 0}</em>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="mg-tools">
+                  <button type="button" onClick={() => { setExcluded(new Set()); setPref({ ratings: ratingOptions.map(r => r.key) }); }}>Select all</button>
+                  <button type="button" onClick={() => setPref({ ratings: [] })}>Clear</button>
+                  <strong aria-live="polite">{picked.length} selected</strong>
+                </div>
+              </>}
               <label className="mg-focus">Filter by topic, question or answer
                 <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. anaemia" />
               </label>
@@ -173,18 +214,23 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                     const next = new Set(prev);
                     candidates.forEach(i => next.delete(i));
                     return next;
-                  })}>Include all shown</button>
-                  <button type="button" onClick={() => setExcluded(prev => new Set([...prev, ...candidates]))}>Uncheck all shown</button>
+                  })}>Include all matches</button>
+                  <button type="button" onClick={() => setExcluded(prev => new Set([...prev, ...candidates]))}>Uncheck all matches</button>
                 </div>
-                <ol className="mg-list">
-                  {candidates.map(i => <li key={i.mode + ':' + i.id}>
+                {candidates.length > previewSize && <div className="mg-tools">
+                  <button type="button" disabled={!page} onClick={() => setPage(page - 1)}>Previous</button>
+                  <span>{first + 1}–{Math.min(first + previewSize, candidates.length)} of {candidates.length}</span>
+                  <button type="button" disabled={first + previewSize >= candidates.length} onClick={() => setPage(page + 1)}>Next</button>
+                </div>}
+                <ol className="mg-list" key={page} start={first + 1}>
+                  {candidates.slice(first, first + previewSize).map(i => <li key={i.mode + ':' + i.id}>
                     <label>
                     <input type="checkbox" checked={!excluded.has(i)} onChange={() => setExcluded(prev => {
                       const next = new Set(prev);
                       if (next.has(i)) next.delete(i); else next.add(i);
                       return next;
                     })} />
-                    <strong>{ratingOptions.find(r => r.key === i.rating)?.label}</strong>
+                    <strong>{EXPORT_RATINGS.find(r => r.key === i.rating)?.label}</strong>
                     <small> · {[MODE_NAMES[i.mode] || i.mode, areaOf(i), i.topic, Number.isFinite(Date.parse(i.at)) && markedDay.format(new Date(i.at))].filter(Boolean).join(' · ')}</small>
                     <span style={{display:'block'}}>{i.q || 'Question ' + i.id}</span></label>
                   </li>)}
@@ -206,7 +252,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                     {[10, 25, 50].map(n => <option key={n} value={n}>{n}</option>)}
                   </select>
                 </label>
-                {recall && batchSize < picked.length && <label>Question range
+                {(recall || unrated) && batchSize < picked.length && <label>Question range
                   <select value={batch} onChange={e => setBatch(Number(e.target.value))}>
                     {Array.from({ length: Math.ceil(picked.length / batchSize) }, (_, i) => (
                       <option key={i} value={i}>{i * batchSize + 1}–{Math.min((i + 1) * batchSize, picked.length)}</option>
@@ -214,6 +260,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                   </select>
                 </label>}
               </div>
+              {unrated && <p className="mg-small">The message includes available answers. Your tutor will be asked to wait for your response before explaining them.</p>}
               <p className="mg-small">Includes {Math.min(prefs.max || available, available - start)} of {available} available question texts. {picked.length > available && (picked.length - available) + ' missing texts will be listed by ID and rating.'}</p>
               <label className="mg-focus">Anything to focus on today? <span>(optional)</span>
                 <input value={focus} onChange={e => setFocus(e.target.value)} maxLength={200} placeholder="e.g. I keep mixing up the anaemias" />
@@ -228,7 +275,7 @@ export default function MyGaps({ onExit, scope, localItems, deck, step, rapidRec
                 <button type="button" className="mg-copy" disabled={!picked.length || !text.trim()} onClick={() => {
                   const link = document.createElement('a');
                   link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-                  link.download = recall ? `mehlman-${rapidRecall ? 'rapid' : 'recall'}-${start + 1}-${Math.min(start + batchSize, picked.length)}.txt` : 'medvale-' + (mode || 'ratings') + '.txt';
+                  link.download = unrated ? 'medvale-' + bank + '-unrated-' + (start + 1) + '.txt' : recall ? `mehlman-${rapidRecall ? 'rapid' : 'recall'}-${start + 1}-${Math.min(start + batchSize, picked.length)}.txt` : 'medvale-' + (mode || 'ratings') + '.txt';
                   link.click();
                   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
                 }}>Download .txt</button>

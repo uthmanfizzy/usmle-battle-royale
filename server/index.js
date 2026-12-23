@@ -5477,7 +5477,7 @@ require('./innercircle').mount(app, { rateLimit });
 // Friends: direct messages + the opt-in live "questions today" counter (server/social).
 const social = require('./social')({ app, supabase, requireAuth, rateLimit, io });
 // My knowledge gaps, for "Talk to ChatGPT about my gaps" (/my-gaps).
-require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit });
+require('./gaps')({ app, getSupabase: () => supabase, requireAuth, rateLimit, exportBank });
 require('./questionNotes')({ app, getSupabase: () => supabase, optionalAuth, moderatorFrom, rateLimit });
 // Matches counted on the server go on the live counter when they are logged.
 const logStudySessionCounted = (o) => {
@@ -6225,6 +6225,32 @@ function overlapQuery(mode, subjects, preview = false) {
     .contains('game_modes', modeJson(mode));
   if (hasRetirement) query = query.is('retired_at', null);
   return subjects ? query.in('category', subjects) : query;
+}
+
+// Apply the same visibility and retirement rules as the practice banks.
+async function exportBank(mode) {
+  if (mode === 'fa_images') return pageRows(() => supabase.from('fa_images')
+    .select('id,prompt,answer,system').eq('active', true).order('id'));
+  if (mode === 'amboss_qbank') return pageRows(() => supabase.from('amboss_qbank').select('id,system,stem,choices,correct').order('id'));
+  if (mode === 'journey' || mode === 'journey_boss') {
+    const boss = mode === 'journey_boss';
+    return pageRows(() => {
+      let query = boss ? supabase.from('boss_questions').select('id,question,options,correct,subject')
+        : supabase.from('journey_questions').select('id,question,options,correct,journey_levels(journey_chapters(subject))');
+      if (boss ? hasBossRetirement : hasJourneyRetirement) query = query.is('retired_at', null);
+      return query.order('id');
+    });
+  }
+  const tag = mode === 'amboss_200' ? 'amboss_200_concepts' : mode;
+  const subjects = await overlapSubjects(tag);
+  if (subjects?.length === 0) return [];
+  return pageRows(() => {
+    let query = supabase.from('questions').select('question_id,category,question,choices,correct')
+      .contains('game_modes', modeJson(tag));
+    if (hasRetirement) query = query.is('retired_at', null);
+    if (subjects) query = query.in('category', subjects);
+    return query.order('question_id');
+  });
 }
 
 app.get('/api/nbme/step1/overlap/:mode/:id', requireAuth, async (req, res) => {

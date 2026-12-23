@@ -1753,7 +1753,7 @@ export default function Nbme({ onExit }) {
                     <ul>
                       <li>Check your answer immediately and rate your recall.</li>
                       <li>Open the original scan for figures, tables or transcription checks. No time limit.</li>
-                      <li>Export rated questions to ChatGPT for tutoring.</li>
+                      <li>Export rated or unrated questions to ChatGPT or Claude.</li>
                     </ul>
                   ) : isLearn ? (
                     <ul>

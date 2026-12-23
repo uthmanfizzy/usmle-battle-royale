@@ -161,7 +161,7 @@ export default function HYFlashcards() {
     const ratingsMap = ratingsData.ratings || {};
     const cards = (cardsData.cards || []).map(c => ({ ...c, at: ratingsData.ratedAt?.[c.id], rating: ratingsMap[c.id] || null }));
     if (cards.length === 0) return;
-    setPendingBucket({ subject, topicId, topicName, cards });
+    setPendingBucket({ subject, topicId, topicName, cards, ratingsLoaded: ratingsRes?.ok && !!ratingsData.ratings });
   }
 
   if (deck) {
@@ -433,7 +433,7 @@ function PilePicker({ bucket, onChoose, onBack, theme, onPickTheme, musicOn, onT
           <ThemePicker theme={theme} onPick={onPickTheme} />
         </div>
       </div>
-      <StudyExport modes="hy_flashcards" items={cards.filter(c=>c.rating).map(c=>({mode:'hy_flashcards',id:c.id,rating:c.rating,at:c.at,q:c.front,a:c.back,system:bucket.subject.name,topic:bucket.topicName}))} />
+      <StudyExport modes="hy_flashcards" items={cards.filter(c=>bucket.ratingsLoaded || c.rating).map(c=>({mode:'hy_flashcards',id:c.id,rating:c.rating,at:c.at,q:c.front,a:c.back,system:bucket.subject.name,topic:bucket.topicName}))} />
 
       <div className="hyf-col">
         <p className="hyf-intro">
