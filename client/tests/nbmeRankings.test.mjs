@@ -77,3 +77,41 @@ test('microbiology filters intersect with each form and recalculate ranks and co
     }
   }
 });
+
+test('reviewed subconcepts recur across forms and link to distinct questions in their parent', () => {
+  const { rows, covered } = rankConcepts(index.subtopics, review, 'subconcept');
+  const distinct = new Set();
+  for (const row of rows) {
+    const parent = index.entries.find(e => e.name === row.parent);
+    assert.ok(parent, row.parent);
+    assert.ok(row.formCount >= 2, row.name);
+    assert.equal(row.count, Object.values(row.refs).flat().length);
+    for (const [form, ids] of Object.entries(row.refs)) {
+      assert.equal(new Set(ids).size, ids.length);
+      for (const id of ids) {
+        assert.ok(parent.refs[form]?.includes(id), row.name + ' ' + form + '/' + id);
+        distinct.add(form + '/' + id);
+      }
+    }
+  }
+  assert.equal(covered, distinct.size);
+  const selected = rankConcepts(index.subtopics, review, 'subconcept', '30');
+  assert.ok(selected.rows.length);
+  for (const row of selected.rows) {
+    assert.deepEqual(Object.keys(row.refs), ['30']);
+    assert.equal(row.count, row.refs['30'].length);
+  }
+});
+
+test('T-cell review separates donor and recipient responses and excludes incidental lab markers', () => {
+  const t = index.entries.find(e => e.name === 'T-cell immunity');
+  assert.ok(!t.refs[17]?.includes('b2-q33'));
+  assert.ok(!t.refs[30]?.includes('b4-q33'));
+  const topics = index.subtopics.filter(t => t.parent === 'T-cell immunity');
+  const donor = topics.find(t => t.name.includes('graft-versus-host'));
+  const recipient = topics.find(t => t.name.includes('allograft rejection'));
+  assert.ok(donor.refs[4].includes('b4-q15'));
+  assert.ok(recipient.refs[4].includes('b1-q16'));
+  assert.ok(!recipient.refs[4].includes('b4-q15'));
+  assert.ok(topics.find(t => t.name.startsWith('Cyclosporine')).refs[30].includes('b4-q46'));
+});

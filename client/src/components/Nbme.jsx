@@ -1,6 +1,6 @@
 import Nbme30Reference from './Nbme30Reference';
 import NbmeQuestionExport from './NbmeQuestionExport';
-import { OriginalScan, SourceReview } from './NbmeScan';
+import { OriginalScan, SourceReview, PracticeReference } from './NbmeScan';
 import StudyExport from './StudyExport';
 import { Fragment, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FA_RATING_FILTERS, FA_RATING_GROUPS, useFaRatings, useMyFaRatings } from './FARatings';
@@ -1221,29 +1221,6 @@ const CMS_FOLDERS = [
   { id: 'fm', title: 'Family Medicine CMS', list: FAMILY_MEDICINE_CMS_FORMS, icon: '🏡', description: 'Learn or timed exam' },
   { id: 'surg', title: 'Surgery CMS', list: SURGERY_CMS_FORMS, icon: '🔪', description: 'Learn or timed exam' },
 ];
-
-function PracticeReference({ reference: { key, editedKey, note, entries } }) {
-  if (entries) return (
-    <details className="nb-q">
-      <summary style={{ cursor: 'pointer' }}>Show supplied answer key{entries.length > 1 ? 's' : ''}</summary>
-      {entries.map((entry, i) => (
-        <p key={i}>{entries.length === 1 ? 'Supplied key' : i === 0 ? 'Summary key' : 'Detailed key'} · <b>{entry}</b></p>
-      ))}
-      {entries.length === 2 && entries[0] !== entries[1] && <p>The two entries differ.</p>}
-      <p>For review only. The entries are unverified and may be outdated.</p>
-    </details>
-  );
-  return (
-    <details className="nb-q">
-      <summary style={{ cursor: 'pointer' }}>Show supplied answer and any notes</summary>
-      {!editedKey ? <p>Unverified key · <b>{key}</b>. The source marks this key as uncertain.</p>
-        : key === editedKey ? <p>Both supplied keys list <b>{key}</b>.</p>
-        : <p><strong>Conflicting answers</strong> · Original key {key} · Edited key {editedKey}</p>}
-      {note && <><h3 className="nb-sec-h">Historical note from the edited key</h3><p>{note}</p></>}
-      <p>For review only. These answers are unverified and may be outdated.</p>
-    </details>
-  );
-}
 
 function UnscoredForm({ form, onBack, onQuest }) {
   const key = 'nb-practice:' + form.id;

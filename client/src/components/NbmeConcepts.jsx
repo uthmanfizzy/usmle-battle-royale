@@ -4,7 +4,8 @@ import review from '../data/nbme/conceptReview.json';
 import stepTwo from '../data/nbme/stepTwoConcepts.json';
 import { clinicalReview } from '../data/nbme/stepTwoTopics.mjs';
 import { rankConcepts, selectCorpus, stepTwoQuestion } from '../data/nbme/rankConcepts.mjs';
-import { OriginalScan, StepOnePreview } from './NbmeScan';
+import { OriginalScan, StepOnePreview, PracticeReference } from './NbmeScan';
+import { AnalysisTutor } from './TutorCopy';
 import './NbmeConcepts.css';
 
 const NbmeOverlap = lazy(() => import('./NbmeOverlap'));
@@ -35,7 +36,21 @@ function findForm(forms, id) {
   return forms.find(f => f.id === id || f.id === 'nbme-s1-' + id);
 }
 
-function Preview({ form, id }) {
+function AnswerReveal({ q }) {
+  const [shown, setShown] = useState(false);
+  if (q.reference) return <PracticeReference reference={q.reference} />;
+  const choice = Number.isInteger(q.answer) && q.options?.[q.answer];
+  if (!choice) return <p className="nbc-coverage">No answer key is available for this question.</p>;
+  const letter = String.fromCharCode(65 + q.answer);
+  const text = plain(choice.t);
+  return <div className="nbc-answer">
+    <button type="button" className="nb-stem-toggle" aria-expanded={shown}
+      onClick={() => setShown(value => !value)}>{shown ? 'Hide answer' : 'Reveal answer'}</button>
+    {shown && <strong>Answer {letter}{text && !/^Option [A-Z]$/.test(text) && text !== letter && ' · ' + text}</strong>}
+  </div>;
+}
+
+function Preview({ form, id, renderReview, comparison }) {
   const clinical = !form.id.startsWith('nbme-s1-');
   const [question, setQuestion] = useState(null);
   const [retry, setRetry] = useState(0);
@@ -52,13 +67,16 @@ function Preview({ form, id }) {
     setRetry(i => i + 1);
   }}>Question unavailable · Retry</button>;
   if (!question) return <p role="status">Loading question…</p>;
-  if (clinical) return <ClinicalPreview q={question} />;
+
   return <>
-    {question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>}
-    {!!question.explain?.length && <details>
+    {clinical ? <ClinicalPreview q={question} /> : question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>}
+    {renderReview?.(question)}
+    <AnswerReveal q={question} />
+    {!clinical && !!question.explain?.length && <details>
       <summary>Show form explanation</summary>
       {[question.explain].flat().map((line, i) => <p key={i}>{line}</p>)}
     </details>}
+    {!clinical && <AnalysisTutor form={form} q={question} comparison={comparison && comparison(question)} />}
   </>;
 }
 
@@ -83,7 +101,7 @@ function Sources({ refs, forms, filter }) {
           </button>;
         })}
         {selected?.number === number && <div className="nbc-preview">
-          <Preview key={selected.id} form={findForm(forms, number)} id={selected.id} />
+          <Preview key={number + selected.id} form={findForm(forms, number)} id={selected.id} />
         </div>}
       </div>
     ))}
@@ -101,13 +119,31 @@ function QuickReview({ card }) {
   </div>;
 }
 
+function ConceptSources({ entry, forms, filter }) {
+  const [narrow, setNarrow] = useState(false);
+  const topics = !entry.parent && forms[0]?.id.startsWith('nbme-s1-')
+    ? stepOne.subtopics.filter(t => t.parent === entry.name && (!filter || t.refs[filter])) : [];
+  return <>
+    {!entry.parent && <QuickReview card={entry.card} />}
+    {!!topics.length && <div className="nbc-groups nbc-depth" role="group" aria-label={entry.name + ' detail'}>
+      <button type="button" aria-pressed={!narrow} onClick={() => setNarrow(false)}>All questions</button>
+      <button type="button" aria-pressed={narrow} onClick={() => setNarrow(true)}>Repeated subconcepts ({topics.length})</button>
+    </div>}
+    {narrow ? <div className="nbc-children">
+      <p className="nbc-coverage">Each group tests a narrower idea on at least two forms. Some questions only appear in the broader topic.</p>
+      {rankConcepts(topics, review, 'subconcept', filter).rows.map(topic =>
+        <RankingRow key={topic.name} entry={topic} forms={forms} filter={filter} />)}
+    </div> : <Sources refs={entry.refs} forms={forms} filter={filter} />}
+  </>;
+}
+
 function RankingRow({ entry, forms, filter, onBrowseMicro }) {
   const [open, setOpen] = useState(false);
-  const { name, count, refs, rank, formCount, children, card } = entry;
+  const { name, count, rank, formCount, children, parent } = entry;
   return <article className="nbc-row">
     <button type="button" className="nbc-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
       <span className="nbc-rank">#{rank}</span>
-      <span className="nbc-name">{name}
+      <span className="nbc-name">{parent && <small>{parent}</small>}{name}
         <span className="nbc-track" aria-hidden="true"><span style={{ width: entry.width + '%' }} /></span>
       </span>
       <span className="nbc-count"><b>{count} {count === 1 ? 'question' : 'questions'}</b>
@@ -119,10 +155,7 @@ function RankingRow({ entry, forms, filter, onBrowseMicro }) {
         Browse microbiology by topic
       </button>}
       {children.map(child => <RankingRow key={child.name} entry={child} forms={forms} filter={filter} />)}
-    </div> : <>
-      <QuickReview card={card} />
-      <Sources refs={refs} forms={forms} filter={filter} />
-    </>)}
+    </div> : <ConceptSources entry={entry} forms={forms} filter={filter} />)}
   </article>;
 }
 
@@ -137,6 +170,7 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
   const [mode, setMode] = useState('concept');
   const [microGroup, setMicroGroup] = useState('');
   const micro = mode === 'microbiology';
+  const narrow = mode === 'subconcept';
   const viewsRef = useRef(null);
   function changeView(key) {
     setMode(key);
@@ -145,11 +179,11 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     viewsRef.current?.scrollIntoView({ block: 'nearest' });
   }
   const unit = micro ? 'concept' : mode;
-  const { rows, covered } = useMemo(() => rankConcepts(index.entries, cards, mode, filter, microGroup),
-    [index, cards, mode, filter, microGroup]);
+  const { rows, covered } = useMemo(() => rankConcepts(narrow ? index.subtopics : index.entries, cards, mode, filter, microGroup),
+    [index, cards, mode, narrow, filter, microGroup]);
   const search = 'Search ' + unit + 's';
   const term = query.trim().toLowerCase();
-  const results = rows.filter(e => e.name.toLowerCase().includes(term));
+  const results = rows.filter(e => e.name.toLowerCase().includes(term) || e.parent?.toLowerCase().includes(term));
   return <div className="nb-page">
     <div className="nb-topline">
       <button type="button" className="nb-back" onClick={onBack}>← Practice Forms</button>
@@ -169,11 +203,15 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     </div>}
     <div ref={viewsRef} className="nbc-views" role="group" aria-label="Analyze by">
       {Object.entries(step1 ? { ...views, overlap: 'Qbank overlap' } : views).map(([key, label]) => <button type="button" key={key}
-        aria-pressed={(micro ? 'subject' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
+        aria-pressed={(micro ? 'subject' : narrow ? 'concept' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
     </div>
     {mode === 'overlap' ? <Suspense fallback={<p role="status">Loading comparison…</p>}>
-      <NbmeOverlap forms={forms} Sources={Sources} />
+      <NbmeOverlap forms={forms} Preview={Preview} AnswerReveal={AnswerReveal} />
     </Suspense> : <>
+    {step1 && (mode === 'concept' || narrow) && <div className="nbc-groups" role="group" aria-label="Level of detail">
+      <button type="button" aria-pressed={!narrow} onClick={() => setMode('concept')}>Broad concepts</button>
+      <button type="button" aria-pressed={narrow} onClick={() => setMode('subconcept')}>Repeated subconcepts</button>
+    </div>}
     {micro && <h2 className="nb-sec-h">Microbiology</h2>}
     {micro && <div className="nbc-groups" role="group" aria-label="Microbiology topics">
       {['', ...microGroups].map(group => <button type="button" key={group}
@@ -181,12 +219,15 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
         {group || 'All topics'}
       </button>)}
     </div>}
+    {narrow ? <p className="nbc-coverage">These reviewed groups share a specific teaching point across at least two forms.
+      They cover {covered} distinct questions{filter && ' on this form'}. Search by broad concept or teaching point.</p> :
     <p className="nbc-coverage">Based on {covered.toLocaleString()} of {(index.forms[filter] ?? total).toLocaleString()} questions
       {' '}linked to concepts found on two or more forms{source && ' in this group'}. Matches are estimates.
+      {step1 && mode === 'concept' && ' Questions in a broad concept can test different ideas. Switch to repeated subconcepts for reviewed groups.'}
       {!step1 && ' Includes unscored practice. Separate review items, concise copies and CMS-style originals are excluded.'}
       {micro && ' The Microbiology view also covers antimicrobial topics from Pharmacology.'}
       {unit !== 'concept' && ' Each question counts once per ' + mode + ' and may appear in several.'}
-      {mode === 'system' && ' General topics without a specific system are excluded.'}</p>
+      {mode === 'system' && ' General topics without a specific system are excluded.'}</p>}
     <div className="nbc-controls">
       <input type="search" aria-label={search} placeholder={search} value={query}
         onChange={event => setQuery(event.target.value)} />

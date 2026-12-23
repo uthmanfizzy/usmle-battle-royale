@@ -38,3 +38,22 @@ export function bankSignature(q) {
   return signature(q.id, q.question, q.options, 'ABCDEFGHIJ'.indexOf(q.correct),
     [q.explanation, q.why_others_wrong]);
 }
+
+// Explicit allowlist for one signed-in review. Keep administrative fields,
+// ratings and the rest of the question bank out of the response.
+export function bankPreview(q) {
+  const amboss = Array.isArray(q.choices);
+  const options = amboss ? q.choices.map(c => ({ t: c.text })) :
+    q.options.map((t, i) => ({ t, image: q.option_images?.[i] }));
+  const answer = amboss ? q.choices.findIndex(c => c.letter === q.correct) : 'ABCDEFGHIJ'.indexOf(q.correct);
+  const notes = amboss ? q.choices.flatMap(c => (c.explanation || [])
+    .filter(part => part.text).map(part => c.letter + ' · ' + part.text)) :
+    [q.explanation, q.why_others_wrong].flatMap(value => value && typeof value === 'object'
+      ? Object.entries(value).map(([key, text]) => key + ' · ' + text) : [value]);
+  return {
+    id: q.id, stem: amboss ? q.stem : q.question, options,
+    answer: options[answer] ? answer : null,
+    images: q.stem_images?.length ? q.stem_images : q.image_url ? [q.image_url] : [],
+    explain: notes.filter(Boolean),
+  };
+}

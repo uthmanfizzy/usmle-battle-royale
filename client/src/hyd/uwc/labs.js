@@ -538,6 +538,7 @@ export function labsFor(id, c) {
  * few more common Step 1 values no case uses yet, grouped as on the exam.
  */
 const EXTRA = {
+  'Synovial fluid WBC': { u: '', t: '< 200 /mm³' }, // Both cases include units in the value.
   // Values the MW Concise case tables use (nephrology).
   'Lithium': { u: 'mEq/L', r: [0.8, 1.2], t: '0.8-1.2 (therapeutic)' },
   'eGFR': { u: 'mL/min/1.73 m²', r: [90, null], t: '> 90' },
@@ -689,6 +690,7 @@ const EXTRA = {
   'Hemoglobin (newborn)': { u: 'g/dL', r: [14, 24] },
 };
 const GROUPS = [
+  ['Joint fluid', ['Synovial fluid WBC']],
   ['Electrolytes', ['Sodium', 'Potassium', 'Chloride', 'Bicarbonate', 'Anion gap', 'Calcium', 'Phosphate', 'Magnesium', 'Serum osmolality', 'Osmolar gap']],
   ['Kidney', ['BUN', 'Creatinine', 'Creatinine (child)', 'BUN:creatinine', 'Uric acid']],
   ['Blood gas', ['pH', 'PaCO2', 'PaO2', 'A-a gradient', 'O2 saturation', 'Lactate']],

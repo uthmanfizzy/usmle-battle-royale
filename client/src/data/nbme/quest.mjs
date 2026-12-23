@@ -87,18 +87,18 @@ export function lessonFor(q, formId) {
 export function questPrompt(form, block, q, index, pick, confidence, reason) {
   const item = { ...q, sourceNumber: q.sourceNumber ?? index + 1 };
   return [
-    'Tutor me on this USMLE case. Prioritize Step 1 mechanisms and transferable reasoning. Keep each section concise.',
-    '1. Identify the core concept, explain the mechanism as a chain and highlight decisive clues.',
-    '2. Explain every answer option, including why each distractor fails and what change would make it correct.',
-    '3. Test another relevant angle (genetics, labs, histology, drugs or complications) with a different vignette. Hide its solution until I respond.',
-    '4. Compare the nearest alternatives in a table with distinguishing clues.',
-    '5. Evaluate my reasoning for knowledge gaps, incorrect reasoning, confusion, carelessness or a lucky guess. Suggest one fix.',
-    '6. Summarize the takeaway, common trap and key association. Flag missing evidence or uncertain keys.',
+    'Act as an expert USMLE Step 1 tutor. Teach me how to solve unfamiliar cases. Use plain language, mechanism chains and concise tables. Focus on high-yield material.',
+    '1. Core concept — identify the main concept, explain the mechanism and pathophysiology, and connect the decisive diagnostic clues.',
+    '2. Answer analysis — explain why the correct option fits, why each alternative fails and when each alternative would be correct.',
+    '3. Concept expansion — cover relevant genetics, presentation, labs, histology, pharmacology and complications. Give a different vignette testing the same mechanism. Wait for my response before giving its solution.',
+    '4. Differential diagnosis — compare close alternatives in a concise table with distinguishing clues.',
+    '5. Mistake analysis — if I give my choice and reasoning, distinguish a knowledge gap, incorrect reasoning, confusion, a careless error or a lucky guess. Give a concrete prevention strategy. Otherwise ask before inferring a mistake.',
+    '6. High-yield takeaway — summarize essential facts, common traps and key associations. Flag uncertain keys or missing evidence.',
     questionText(form, [{ ...block, questions: [item] }]),
     q.scan || q.image || q.sourceScans ? 'Ask me for the original image if needed.' : '',
     q.reference ? 'Unverified source keys: ' + JSON.stringify(q.reference) : q.answer == null ? 'No verified key supplied.' : 'Bank answer: ' + letter(q.answer),
-    'My choice: ' + letter(pick) + ' · ' + confidence,
-    reason.trim() ? 'My reasoning: ' + reason.trim() : 'I did not enter reasoning. Ask before inferring my mistake.',
+    Number.isInteger(pick) ? 'My choice: ' + letter(pick) + (confidence ? ' · ' + confidence : '') : '',
+    reason?.trim() ? 'My reasoning: ' + reason.trim() : '',
   ].filter(Boolean).join('\n\n');
 }
 

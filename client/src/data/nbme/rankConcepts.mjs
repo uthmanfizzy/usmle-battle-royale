@@ -1,18 +1,18 @@
 // Count distinct source questions within each group. IDs restart on each form.
 // A concept without a clear organ system still contributes to its subject.
 export function rankConcepts(entries, review, mode, filter = '', microGroup = '') {
-  const listConcepts = mode === 'concept' || mode === 'microbiology';
+  const listConcepts = mode === 'concept' || mode === 'subconcept' || mode === 'microbiology';
   const groups = new Map();
   const covered = new Set();
   const rows = [];
   for (const entry of entries) {
     if (filter && !entry.refs[filter]) continue;
-    const card = review[entry.name];
+    const card = review[entry.parent || entry.name];
     if (mode === 'microbiology' && (!card.microbiology || (microGroup && card.microbiology !== microGroup))) continue;
     const category = listConcepts ? entry.name : card[mode];
     if (!category) continue;
     const refs = filter ? { [filter]: entry.refs[filter] } : entry.refs;
-    const row = { name: entry.name, card, refs, formCount: Object.keys(refs).length, count: filter ? refs[filter].length : entry.count };
+    const row = { name: entry.name, parent: entry.parent, card, refs, formCount: Object.keys(refs).length, count: filter ? refs[filter].length : entry.count };
     if (listConcepts) rows.push(row);
     else {
       if (!groups.has(category)) {
