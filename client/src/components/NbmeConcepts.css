@@ -76,3 +76,22 @@
   .nbc-controls { flex-direction: column; align-items: stretch; }
   .nbc-controls :is(input, select) { width: 100%; box-sizing: border-box; }
 }
+
+.nbo-filters { margin: 18px 0 12px; flex-wrap: wrap; }
+.nbo-filters select { flex: 1 1 220px; }
+.nbo-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; }
+.nbo-stats button {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink-2);
+  padding: 14px 8px; border-radius: 14px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.nbo-stats strong { display: block; font-size: 24px; color: var(--ink); margin: 6px 0; }
+.nbo-stats button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.nbo-detail { padding: 0 14px; overflow-wrap: anywhere; }
+.nbo-detail summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
+.nbo-detail .nbo-detail { border-top: 1px solid var(--line); }
+@media (max-width: 680px) {
+  .nbo-filters select { flex: auto; }
+  .nbo-stats { grid-template-columns: repeat(2, 1fr); }
+  .nbc-views:has(> button:nth-child(4)) { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .nbc-views[aria-label="Count questions from"] { grid-template-columns: repeat(2, 1fr); }
+}

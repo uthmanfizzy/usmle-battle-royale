@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import stepOne from '../data/nbme/stepOneConcepts.json';
 import review from '../data/nbme/conceptReview.json';
 import stepTwo from '../data/nbme/stepTwoConcepts.json';
@@ -7,6 +7,7 @@ import { rankConcepts, selectCorpus, stepTwoQuestion } from '../data/nbme/rankCo
 import { OriginalScan, StepOnePreview } from './NbmeScan';
 import './NbmeConcepts.css';
 
+const NbmeOverlap = lazy(() => import('./NbmeOverlap'));
 const stepTwoReview = { ...review, ...clinicalReview };
 const sources = { '': 'All', nbme: 'NBME only', cms: 'CMS only' };
 const views = { concept: 'Repeated concepts', system: 'Systems', subject: 'Subjects' };
@@ -52,7 +53,13 @@ function Preview({ form, id }) {
   }}>Question unavailable · Retry</button>;
   if (!question) return <p role="status">Loading question…</p>;
   if (clinical) return <ClinicalPreview q={question} />;
-  return question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>;
+  return <>
+    {question.scan ? <StepOnePreview q={question} /> : <p>{question.stem}</p>}
+    {!!question.explain?.length && <details>
+      <summary>Show form explanation</summary>
+      {[question.explain].flat().map((line, i) => <p key={i}>{line}</p>)}
+    </details>}
+  </>;
 }
 
 function formName(forms, id) {
@@ -151,7 +158,7 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     <header className="nb-hero">
       <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · {Object.keys(index.forms).length} practice forms</span>
       <h1>Analysis of <span className="nb-grad">{step1 ? 'NBMEs & Free 120' : 'NBMEs & CMS forms'}</span></h1>
-      <p>Compare question frequency, then open a concept for a short practice question and its source forms.</p>
+      <p>Compare question frequency, then open a concept for a short practice question and its source forms.{step1 && ' Use Qbank overlap to compare MedWorld, Amboss Quest and MedRx.'}</p>
     </header>
     {!step1 && <div className="nbc-views nbc-bank" role="group" aria-label="Question sources">
       {Object.entries(sources).map(([key, label]) => <button type="button" key={key}
@@ -161,9 +168,12 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
         }}>{label}</button>)}
     </div>}
     <div ref={viewsRef} className="nbc-views" role="group" aria-label="Analyze by">
-      {Object.entries(views).map(([key, label]) => <button type="button" key={key}
+      {Object.entries(step1 ? { ...views, overlap: 'Qbank overlap' } : views).map(([key, label]) => <button type="button" key={key}
         aria-pressed={(micro ? 'subject' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
     </div>
+    {mode === 'overlap' ? <Suspense fallback={<p role="status">Loading comparison…</p>}>
+      <NbmeOverlap forms={forms} Sources={Sources} />
+    </Suspense> : <>
     {micro && <h2 className="nb-sec-h">Microbiology</h2>}
     {micro && <div className="nbc-groups" role="group" aria-label="Microbiology topics">
       {['', ...microGroups].map(group => <button type="button" key={group}
@@ -194,5 +204,6 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     {!results.length && <p>No matches. Try a different search or form.</p>}
     {results.map(entry => <RankingRow key={source + filter + mode + entry.name} entry={entry} forms={forms} filter={filter}
       onBrowseMicro={mode === 'subject' && entry.name === 'Microbiology' ? () => changeView('microbiology') : undefined} />)}
+    </>}
   </div>;
 }

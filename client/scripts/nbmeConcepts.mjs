@@ -2,7 +2,7 @@
 // Generate only references. Neither stems nor answer keys go in the browser index.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { concepts } from './nbmeConceptRules.mjs';
+import { concepts } from '../../server/nbmeConceptRules.mjs';
 
 const dir = new URL('../src/data/nbme/', import.meta.url);
 const clean = s => s.normalize('NFKC').toLowerCase().replace(/[’']/g, '').replace(/[-–—]/g, ' ').replace(/\s+/g,' ').trim();

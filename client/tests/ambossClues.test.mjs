@@ -147,3 +147,74 @@ test('a shared distinctive phrase can link to a hint without a predefined linkin
   assert.deepEqual(clues.map(c => c.label), ['dilated biliary ducts']);
   assert.equal(clues[0].note, hint);
 });
+
+const bladderStem = 'A multiparous woman has urinary leakage for the past 4 months. She loses urine after a sudden, painful sensation in the bladder. She wakes up at night several times to urinate and does not make it to the bathroom in time. She has a history of pelvic organ prolapse. She drinks 3 cups of coffee daily. Ultrasound shows a normal postvoid residual urine. Which mechanism explains her incontinence?';
+const bladderReason = 'Urge incontinence can result from increased detrusor muscle activity, which causes involuntary detrusor muscle contraction and urinary tenesmus that lead to a sudden release of urine.';
+const bladder = { stem: bladderStem, choices: [{ letter: 'A', text: 'Increased detrusor activity',
+  explanation: [{ type: 'why', text: bladderReason }] }], correct: 'A' };
+function mark(text, label) {
+  const start = text.indexOf(label);
+  assert.ok(start >= 0);
+  return { start, end: start + label.length };
+}
+
+test('urge incontinence review gives each finding its own brief point with or without marks', () => {
+  const checks = [
+    ['multiparous', /pelvic support.*urgency/i],
+    ['history of pelvic organ prolapse', /prolapse.*urgency/i],
+    ['coffee', /caffeine.*urgency/i],
+    ['normal postvoid residual', /emptying.*overflow/i],
+    ['sudden, painful sensation', /detrusor/i],
+    ['wakes up at night', /nocturia/i],
+    ['make it to the bathroom', /urge incontinence/i],
+  ];
+  for (const marks of [[], checks.map(([label]) => mark(bladderStem, label))]) {
+    const plan = reviewPlan(bladder, prose(bladderStem), marks, bladderReason);
+    assert.equal(plan.takeaway.note, 'Urge incontinence can result from increased detrusor muscle activity.');
+    const clues = plan.byToken.get(0);
+    const notes = checks.map(([label, expected]) => {
+      const clue = clues.find(c => c.label.includes(label));
+      assert.ok(clue, label);
+      assert.match(clue.note, expected);
+      assert.ok(clue.note.length <= 125 && clue.note.split(/\s+/).length <= 18);
+      assert.equal(bladderStem.slice(clue.start, clue.end), clue.label);
+      return clue.note;
+    });
+    assert.equal(new Set(notes).size, checks.length);
+  }
+});
+
+test('coffee depends on the case and excludes coffee-ground emesis', () => {
+  assert.match(findClues('Coffee', caseFor('Insomnia'))[0].note, /adenosine/);
+  assert.match(findClues('Coffee', caseFor('Palpitations'))[0].note, /sympathetic/);
+  assert.deepEqual(findClues('Coffee-ground emesis', clueIndex(bladder)), []);
+  assert.deepEqual(findClues('Denies caffeine use.', clueIndex(bladder)), []);
+});
+
+test('unrelated manual highlights never inherit a summary or a partial word match', () => {
+  const stem = 'A patient has a history of pelvic organ prolapse and drinks coffee. What is the diagnosis?';
+  const summary = 'Mitral valve prolapse can cause a midsystolic click.';
+  const q = { stem, choices: [], hint: summary };
+  const marks = ['pelvic organ prolapse', 'coffee'].map(label => mark(stem, label));
+  const plan = reviewPlan(q, prose(stem), marks, summary);
+  assert.equal(plan.byToken.size, 0);
+  assert.equal(plan.takeaway.note, summary);
+});
+
+test('brief matching statements work across topics and tolerate synonymous clues', () => {
+  const stem = 'She has painful urination.';
+  const hint = 'Dysuria can result from inflammation of the urethra.';
+  const q = { stem, choices: [], hint };
+  assert.equal(reviewPlan(q, prose(stem)).byToken.get(0)[0].note, hint);
+  const marked = 'She takes lithium.';
+  const why = 'Lithium can cause nephrogenic diabetes insipidus.';
+  const plan = reviewPlan({ stem: marked, choices: [], hint: why }, prose(marked), [mark(marked, 'lithium')]);
+  assert.equal(plan.byToken.get(0)[0].note, why);
+});
+
+test('length limits never cut off exceptions or turn a long case into a popup paragraph', () => {
+  const text = 'Which of the following is correct?';
+  const summary = 'Treatment is indicated. However, it must be avoided in patients with a history of a severe allergic reaction to this medication.';
+  const q = { stem: text, choices: [{ letter: 'B', text: 'Observation', explanation: [{ type: 'why', text: summary }] }], correct: 'B' };
+  assert.equal(reviewPlan(q, prose(text), [], summary).takeaway.note, 'Correct choice: Observation');
+});

@@ -1539,7 +1539,7 @@ export default function Nbme({ onExit }) {
             <span className="nb-analyze-icon" aria-hidden="true">📊</span>
             <span className="nb-analyze-t">
               <b>Analysis of {step1 ? 'NBMEs & Free 120' : 'NBMEs & CMS forms'}</b>
-              <small>Explore repeated concepts, systems, subjects and microbiology with short practice questions.</small>
+              <small>Explore repeated concepts, systems, subjects and microbiology{step1 ? ', or compare question banks.' : ' with short practice questions.'}</small>
             </span>
             <span className="nb-analyze-go" aria-hidden="true">→</span>
           </button>
