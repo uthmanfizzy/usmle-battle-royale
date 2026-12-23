@@ -26,7 +26,7 @@ export default [
     'Thiamine is the cofactor for PDH, alpha-KG DH, transketolase and BCKDH.'),
   word('hb049', 'hb-vit', 'Symmetric burning feet and muscle wasting on a rice diet, heart normal', 'Dry beriberi', ['Wet beriberi', 'Pantothenic acid deficiency', 'Pyridoxine deficiency'],
     'Thiamine lack damages peripheral nerves.',
-    'Wet beriberi adds high-output heart failure.'),
+    'Look for symmetrical peripheral neuropathy with muscle wasting.'),
   word('hb050', 'hb-vit', 'Cracked mouth corners, magenta tongue and new corneal vessels', 'Riboflavin deficiency', ['Pyridoxine deficiency', 'Pellagra', 'Vitamin B12 deficiency'],
     'Without B2, FAD and FMN cannot be made.',
     'Cheilosis and corneal vascularisation are the classic pair.'),

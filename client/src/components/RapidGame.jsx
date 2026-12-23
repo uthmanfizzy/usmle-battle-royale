@@ -95,14 +95,27 @@ function StudyCard({ item, children, system, onBrowse }) {
   const highlight = system && item;
   const lines = item.hy;
   const split = item.rationaleLines ?? Math.min(2, lines.length - 2);
+  // Keep a Concise question and its answer together in one bullet.
+  const recall = lines.slice(split);
+  const bullets = item.alternativesTitle ? recall : recall.flatMap(sentenceLines);
   return (
     <section className="mwr-lesson" aria-label="Answer explanation">
-      <header><h3>Why this answer fits</h3>{children}</header>
+      <header><h3>{item.alternativesTitle ? item.a : 'Why this answer fits'}</h3>{children}</header>
       {lines.slice(0, split).flatMap(sentenceLines).map((line, i) => <p key={i}>{emphasize(line, highlight)}</p>)}
       <div className="mwr-recall">
-        <h3>{lines.length - split === 1 ? 'High-yield point' : 'High-yield points'}</h3>
-        <ul>{lines.slice(split).flatMap(sentenceLines).map((point, i) => <li key={i}>{emphasize(point, highlight)}</li>)}</ul>
+        <h3>{!item.alternativesTitle && lines.length - split === 1 ? 'High-yield point' : 'High-yield points'}</h3>
+        <ul>{bullets.map((point, i) => <li key={i}>{emphasize(point, highlight)}</li>)}</ul>
       </div>
+      {item.alternativesTitle && (
+        <section className="hyw-alternatives">
+          <h3>{item.alternativesTitle}</h3>
+          <dl>
+            {Object.entries(item.why).map(([choice, note]) => (
+              <div key={choice}><dt>{choice}</dt><dd>{note}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
       {cards.length > 0 && <TestedElsewhere key={item.id} cards={cards} onBrowse={onBrowse} />}
     </section>
   );
@@ -535,7 +548,7 @@ export default function RapidGame({ onExit, config }) {
                     </button>
                     {open === m.id && (
                       <div className="mwr-missed-x">
-                        {k === 'missed' && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences item={lessonSystem && m} text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
+                        {k === 'missed' && !m.alternativesTitle && m.e.picked && m.why?.[m.e.picked] && <p><b>Why not {m.e.picked}:</b> <Sentences item={lessonSystem && m} text={m.why[m.e.picked]} enabled={config.studyCards} /></p>}
                         {k === 'missed' && m.e.picked && m.when?.[m.e.picked] && <p className="mwr-fb-when"><b>It would be right if…</b> <Sentences item={lessonSystem && m} text={m.when[m.e.picked]} enabled={config.studyCards} /></p>}
                         {config.studyCards ? <StudyCard item={m} system={lessonSystem} /> : m.hy?.length ? <HighYieldPoints points={m.hy} mode={MODE} /> : m.x && <p>{m.x}</p>}
                       </div>

@@ -55,7 +55,7 @@ export default [
     'The murmur grows on inspiration.'),
   word('hc090', 'hc-sign', 'JVP with no y descent', 'Cardiac tamponade', ['Constrictive pericarditis', 'Tricuspid regurgitation', 'Right heart failure'],
     'Pericardial fluid stops the RA emptying in early diastole.',
-    'Constriction shows a sharp y descent instead.'),
+    'Impaired early ventricular filling blunts the jugular y descent.'),
   word('hc091', 'hc-sign', 'Systolic BP falls 15 mm Hg on inspiration', 'Cardiac tamponade', ['Constrictive pericarditis', 'Cardiogenic shock', 'Hypovolaemic shock'],
     'Pulsus paradoxus: RV filling pushes the septum into the LV.',
     'Also seen in severe asthma, COPD and croup.'),

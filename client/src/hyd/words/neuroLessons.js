@@ -180,7 +180,7 @@ export default {
   ],
   "hn049": [
     "Midbrain degeneration impairs vertical gaze and postural stability.",
-    "Early falls help distinguish this tauopathy from typical Parkinson disease."
+    "Early falls are a characteristic clue to this tauopathy."
   ],
   "hn050": [
     "Autonomic failure accompanying parkinsonism suggests multiple system atrophy.",
@@ -506,7 +506,8 @@ export default {
     "Weak lateral rectus function prevents full abduction."
   ],
   "hn137": [
-    "Drusen and progressive retinal pigment epithelial injury impair central vision in dry macular degeneration."
+    "Drusen and progressive retinal pigment epithelial injury impair central vision in dry macular degeneration.",
+    "The dry form accounts for most cases of age-related macular degeneration."
   ],
   "hn138": [
     "Abnormal choroidal vessels leak fluid beneath the retina.",

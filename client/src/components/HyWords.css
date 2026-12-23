@@ -6,3 +6,14 @@
 /* Step 2 CK: clue -> next step. */
 .mwr.hyw.hyw--s2 .mwr-stem { font-size: clamp(1.15rem, 3vw, 1.5rem); }
 .mwr.hyw.hyw--s2 .mwr-stem::after { content: '\201D  \2192  next step?'; }
+
+.mwr.hyw .mwr-recall { border-radius: 0; }
+.mwr.hyw .hyw-alternatives {
+  border-top: 1px solid var(--line);
+  padding: 14px var(--lesson-pad);
+  overflow-wrap: anywhere;
+}
+.mwr.hyw .hyw-alternatives dl { margin: 8px 0 0; line-height: 1.5; }
+.mwr.hyw .hyw-alternatives dl > div + div { margin-top: .65em; }
+.mwr.hyw .hyw-alternatives dt { font-weight: 750; }
+.mwr.hyw .hyw-alternatives dd { margin: 0; color: var(--ink-2); }

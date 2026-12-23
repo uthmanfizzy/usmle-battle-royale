@@ -24,7 +24,7 @@ export default {
   ],
   "hm007": [
     "Salmonella usually produces hydrogen sulfide and is motile.",
-    "Shigella typically lacks both features."
+    "Hydrogen sulfide production gives colonies black centres on Hektoen agar."
   ],
   "hm008": [
     "A prominent capsule surrounds this narrow-based budding yeast.",
@@ -38,7 +38,8 @@ export default {
     "Chronic draining tracts can contain sulfur granules."
   ],
   "hm011": [
-    "Fever with painful enlarged lymph nodes after flea exposure suggests bubonic plague."
+    "Fever with painful enlarged lymph nodes after flea exposure suggests bubonic plague.",
+    "Rodent fleas can transmit the infection."
   ],
   "hm012": [
     "Mycolic acids in the cell wall account for acid-fast staining."
@@ -168,14 +169,16 @@ export default {
     "Campylobacter enteritis can precede Guillain-Barré syndrome through immune cross-reactivity."
   ],
   "hm049": [
-    "Inflamed mesenteric nodes and terminal ileitis can mimic acute appendicitis."
+    "Inflamed mesenteric nodes and terminal ileitis can mimic acute appendicitis.",
+    "Yersinia enterocolitica can grow at low temperatures."
   ],
   "hm050": [
     "Pertussis causes coughing fits after an initial cold-like illness.",
     "Marked lymphocytosis is a useful clue."
   ],
   "hm051": [
-    "A shared water exposure can explain clustered atypical pneumonia with gastrointestinal symptoms."
+    "A shared water exposure can explain clustered atypical pneumonia with gastrointestinal symptoms.",
+    "A urinary antigen test can detect Legionella pneumophila serogroup 1."
   ],
   "hm052": [
     "Pasteurella can cause rapidly spreading cellulitis after a cat or dog bite."
@@ -185,13 +188,15 @@ export default {
     "Later manifestations include facial palsy, heart block and arthritis."
   ],
   "hm054": [
-    "Facial palsy can signal dissemination of Lyme disease even after the initial rash fades."
+    "Facial palsy can signal dissemination of Lyme disease even after the initial rash fades.",
+    "Facial nerve palsy can occur in early disseminated Lyme disease."
   ],
   "hm055": [
     "A painless indurated chancre marks the site of primary syphilis."
   ],
   "hm056": [
-    "Argyll Robertson pupils constrict during accommodation but respond poorly to light."
+    "Argyll Robertson pupils constrict during accommodation but respond poorly to light.",
+    "The classic finding is light-near dissociation."
   ],
   "hm057": [
     "Congenital syphilis disrupts development of teeth and bones.",
@@ -425,7 +430,7 @@ export default {
   ],
   "hm123": [
     "Coxsackie B viruses can cause myocarditis or pleurodynia.",
-    "Coxsackie A viruses commonly cause hand-foot-and-mouth disease."
+    "Remember the association with inflammation of the heart and pain in the chest wall."
   ],
   "hm124": [
     "Anterior horn cell destruction causes asymmetric flaccid weakness with preserved sensation."

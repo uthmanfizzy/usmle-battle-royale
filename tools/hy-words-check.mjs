@@ -29,8 +29,15 @@ for (const [systems, itemsOf, label] of [[HY_WORDS_SYSTEMS, hyWordsItems, 'Step 
   let longest = 0;
   for (const it of items) {
     const tag = `${sys.id} ${it.from}`;
-    if (it.hy.length < (label === 'Step 1' ? 3 : 2) || it.hy.some(line => !/[.!?]$/.test(line))) {
+    if (it.hy.length < 2 || it.hy.some(line => !/[.!?]$/.test(line))) {
       problems.push(`${tag}: missing explanation or high-yield sentence`);
+    }
+    if (it.alternativesTitle !== (label === 'Step 1' ? 'Differentials' : 'Other options') ||
+        it.choices.slice(1).some(o => !it.why[o] || it.why[o].startsWith('Word: '))) {
+      problems.push(`${tag}: incomplete alternative presentations`);
+    }
+    if (it.hy.some(line => line.startsWith('The clue “') || Object.values(it.why).includes(line))) {
+      problems.push(`${tag}: distractor leaked into lesson`);
     }
     if (!it.a) problems.push(`${tag}: no answer`);
     if (new Set(it.choices.map(c => c.toLowerCase())).size !== it.choices.length) problems.push(`${tag}: repeated choice`);

@@ -244,7 +244,8 @@ export default {
     "Rectal swabs can identify infectious causes."
   ],
   "hg067": [
-    "Small distal hyperplastic polyps typically have minimal malignant potential."
+    "Small distal hyperplastic polyps typically have minimal malignant potential.",
+    "The typical location is the distal colon."
   ],
   "hg068": [
     "Large villous adenomas carry substantial malignant potential.",

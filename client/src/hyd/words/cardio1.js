@@ -114,7 +114,7 @@ export default [
     'No necrosis, so troponin is normal.'),
   word('hc034', 'hc-isch', 'New rest pain for 20 minutes with a normal troponin', 'Unstable angina', ['NSTEMI', 'Stable angina', 'Vasospastic angina'],
     'A ruptured plaque with partial clot causes rest pain without necrosis.',
-    'Troponin rises in NSTEMI but not in unstable angina.'),
+    'Serial troponins show no acute rise from myocardial injury.'),
   word('hc035', 'hc-isch', 'Chest pain at 5 am with transient ST elevation in a young smoker', 'Vasospastic angina', ['Anterior STEMI', 'Unstable angina', 'Acute pericarditis'],
     'Coronary spasm briefly closes a normal artery.',
     'Treat with CCBs and nitrates; avoid non-selective beta-blockers.'),

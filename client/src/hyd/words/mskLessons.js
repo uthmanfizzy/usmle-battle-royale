@@ -448,7 +448,8 @@ export default {
     "Some progress to invasive squamous carcinoma."
   ],
   "hk118": [
-    "A rapidly growing crater with a central keratin plug can resemble invasive squamous carcinoma and requires evaluation."
+    "A rapidly growing crater with a central keratin plug can resemble invasive squamous carcinoma and requires evaluation.",
+    "The lesion can grow over just a few weeks."
   ],
   "hk119": [
     "Breslow thickness measures the depth of invasion.",
@@ -460,7 +461,7 @@ export default {
   ],
   "hk121": [
     "Bartonella infection causes proliferating vessels with prominent neutrophils.",
-    "This inflammatory pattern helps distinguish it from Kaposi sarcoma."
+    "Look for neutrophils among the proliferating vessels."
   ],
   "hk122": [
     "Rapid capillary proliferation creates a friable nodule that bleeds easily.",

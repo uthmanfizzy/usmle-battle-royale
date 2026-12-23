@@ -8,6 +8,7 @@
  * word points there), w { distractor: that disease's own buzzword } }.
  * Run `node tools/hy-words-check.mjs` after edits.
  */
+import conciseRecall from './conciseRecall.js';
 import heme from './hemeLessons.js';
 import micro from './microLessons.js';
 import gastro from './gastroLessons.js';
@@ -167,22 +168,19 @@ export const HY_WORDS_STEP2_SYSTEMS = [
 
 const lessons = { ...heme, ...micro, ...gastro, ...neuro, ...msk, ...cardio, ...biochem, ...neuroStep2 };
 
-// Pair each Step 1 rationale with one or two distinguishing recall cues.
-// Step 2 options are management choices, so only use their written rationale.
-function teachingPoints(row) {
-  const lines = lessons[row.id] || [row.k];
-  if (row.id.startsWith('hs')) return lines;
-  const comparisons = row.n.filter(option => row.w[option].startsWith('Word: '))
-    .slice(0, Math.max(0, 3 - lines.length))
-    .map(option => {
-      const clue = row.w[option].slice(6).replace(/\.$/, '');
-      return `The clue “${clue}” points to ${option}.`;
-    });
-  return [...lines, ...comparisons];
+// Keep the mechanism and recall facts independent of the wrong options.
+// Step 2 answers are actions, so a diagnosis lookup would be misleading.
+function teachingPoints(row, step2) {
+  const [why, ...recall] = lessons[row.id] || [row.k];
+  const facts = step2 ? [] : conciseRecall[row.a] || [];
+  const points = [...new Set([...facts, ...recall])].filter(line => line !== why);
+  if (!points.length && row.k !== why) points.push(row.k);
+  return [why, ...points];
 }
 
 function toItems(sys, prefix) {
   if (!sys || sys.soon) return [];
+  const step2 = prefix === 'hyw2_';
   return sys.items.map(r => ({
     id: `${prefix}${r.id}`,
     from: r.id,
@@ -192,11 +190,12 @@ function toItems(sys, prefix) {
     q: r.q,
     a: r.a,
     choices: [r.a, ...r.n],
-    why: Object.fromEntries(r.n.map(o => [o, r.w?.[o] || null])),
+    why: Object.fromEntries(r.n.map(o => [o, r.w[o].replace(/^Word: /, '')])),
     when: Object.fromEntries(r.n.map(o => [o, null])),
     k: lessons[r.id]?.[0] || r.k,
     x: '',
-    hy: teachingPoints(r),
+    hy: teachingPoints(r, step2),
+    alternativesTitle: step2 ? 'Other options' : 'Differentials',
     rationaleLines: 1,
   }));
 }

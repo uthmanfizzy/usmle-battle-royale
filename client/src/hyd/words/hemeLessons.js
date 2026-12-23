@@ -58,7 +58,8 @@ export default {
     "Ineffective red cell production drives marked marrow expansion and alters facial bones."
   ],
   "hw016": [
-    "Reduced beta-chain synthesis increases the relative proportion of hemoglobin A2, which contains delta chains."
+    "Reduced beta-chain synthesis increases the relative proportion of hemoglobin A2, which contains delta chains.",
+    "Elevated HbA2 is a useful clue on hemoglobin electrophoresis."
   ],
   "hw017": [
     "Loss of all four alpha genes produces gamma-chain tetramers.",
@@ -139,8 +140,8 @@ export default {
     "Platelet function remains intact."
   ],
   "hw037": [
-    "Factor IX deficiency resembles hemophilia A clinically.",
-    "Factor activity assays distinguish the two."
+    "Hemophilia B is an X-linked deficiency of clotting factor IX.",
+    "A factor assay shows reduced factor IX activity."
   ],
   "hw038": [
     "Deficient von Willebrand factor impairs platelet adhesion.",

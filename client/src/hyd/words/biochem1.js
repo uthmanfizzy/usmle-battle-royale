@@ -16,7 +16,7 @@ export default [
     'X-linked recessive; allopurinol lowers urate but not the behaviour.'),
   word('hb003', 'hb-molec', 'Megaloblastic anaemia that ignores B12 and folate, with urine crystals and normal ammonia', 'Hereditary orotic aciduria', ['OTC deficiency', 'Folate deficiency', 'Vitamin B12 deficiency'],
     'UMP synthase is blocked, so orotic acid builds up and pyrimidines run short.',
-    'Treat with uridine; normal ammonia separates it from OTC deficiency.'),
+    'Ammonia stays normal. Uridine bypasses the blocked step.'),
   word('hb004', 'hb-molec', 'Freckles and skin cancer in a child who burns in minutes of sun', 'Xeroderma pigmentosum', ['Bloom syndrome', 'Pellagra', 'Albinism'],
     'Nucleotide excision repair cannot remove UV-induced pyrimidine dimers.',
     'Autosomal recessive; squamous, basal cell and melanoma in childhood.'),
