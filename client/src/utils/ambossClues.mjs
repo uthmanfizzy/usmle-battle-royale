@@ -297,6 +297,14 @@ const territories = [
 // These pairings require support in the keyed answer, explanation or hint.
 // The finding alone is often nonspecific.
 const associations = [
+  [/\b(?:multiparous|multiparity|multiple vaginal deliveries)\b/gi, /stress (?:urinary )?incontinence|urethral hypermobility/i,
+    'Childbirth can weaken urethral support, allowing urine to leak when abdominal pressure rises.'],
+  [/\b(?:history of )?pelvic organ prolapse\b/gi, /overflow (?:urinary )?incontinence|urinary retention/i,
+    'Prolapse can kink the urethra, trapping urine and causing overflow leakage.'],
+  [/\b(?:coffee(?![- ]ground)|caffeine)\b/gi, /palpitations|sinus tachycardia/i,
+    'Caffeine can trigger palpitations by increasing sympathetic activity.'],
+  [/\b(?:coffee(?![- ]ground)|caffeine)\b/gi, /insomnia|sleep onset/i,
+    'Caffeine blocks adenosine receptors and can delay sleep onset.'],
   [/\b(?:hypotension|low blood pressure)\b/gi, /hypovolem|hemorrhagic shock|volume depletion/i,
     'Volume loss reduces venous return and stroke volume, lowering blood pressure.'],
   [/\b(?:hypotension|low blood pressure)\b/gi, /septic shock|distributive shock/i,
@@ -349,10 +357,36 @@ function casePatterns(stem, evidence) {
     const match = re.exec(stem);
     return match && !negated(stem, match.index, match.index + match[0].length);
   };
+  // Risk factors can suggest a competing diagnosis. Only draw the
+  // distinction when the keyed material supports urgency.
+  const urge = /\b(?:urge(?:ncy)? (?:urinary )?incontinence|overactive bladder|detrusor (?:overactivity|hyperactivity|instability)|(?:increased|involuntary) detrusor (?:muscle )?(?:activity|contractions?))\b/i;
+  if (evidence.some(source => {
+    const match = urge.exec(source);
+    return match && !negated(source, match.index, match.index + match[0].length);
+  })) {
+    patterns.push(
+      [/\b(?:multiparous|multiparity|multiple vaginal (?:births|deliveries))\b/gi,
+        'Multiparity can weaken pelvic support and favor stress leakage. Sudden urgency points to urge incontinence.'],
+      [/\b(?:history of )?pelvic organ prolapse\b/gi,
+        'Pelvic organ prolapse can contribute to bladder urgency. A past prolapse alone doesn’t establish the cause.'],
+      [/\b(?:drinks? (?:(?:\d+|one|two|three|four|five|six|several) )?(?:cups? of )?)?(?:coffee(?![- ]ground)|caffeine|caffeinated (?:drinks|beverages))\b/gi,
+        'Caffeine in coffee can worsen urgency and trigger leakage in an overactive bladder.'],
+      [/\bnormal post[- ]?void residual(?: urine| volume)?\b/gi,
+        'A normal residual suggests adequate emptying, making overflow incontinence less likely.'],
+      [/\b(?:wakes? up (?:at night|several times a night)(?: several times)? to (?:void|urinate)|nocturia)\b/gi,
+        'Waking to urinate can accompany an overactive bladder. Nocturia alone has many causes.'],
+      [/\b(?:cannot|can’t|can't|does not|doesn't|unable to) (?:make it|get) to the (?:bathroom|toilet) in time\b/gi,
+        'Leaking before reaching the toilet after a sudden urge suggests urge incontinence.'],
+      [/\b(?:sudden,? (?:painful )?sensation in (?:the|her) bladder|sudden urge to (?:urinate|void)|urinary urgency)\b/gi,
+        'Involuntary detrusor contractions can cause sudden urgency followed by leakage.'],
+      [/\b(?:urinary leakage|loss of urine|urinary incontinence)\b/gi,
+        'Leakage after urgency favors urge incontinence. Leakage with coughing or exertion favors stress incontinence.'],
+    );
+  }
   if (matches(/\b(?:chest (?:pain|pressure)|shortness of breath|dyspnea)\b/i)) {
     patterns.push(
       [/\b(?:sudden(?:ly)?|abrupt)(?: onset of| onset)? (?:shortness of breath|dyspnea)\b/gi,
-        'Abrupt breathlessness raises concern for a sudden vascular or airway event. Look for clot risk and asymmetric breath sounds.'],
+        'Sudden breathlessness can signal a vascular or airway event. Check clot risk and breath sounds.'],
       [/\b(?:pain |pressure )?(?:radiat(?:es|ing) to|spreads to) (?:the |her |his )?(?:left arm|jaw)\b/gi,
         'Referred pain in the arm or jaw supports myocardial ischemia in a chest pain case.'],
       [/\b(?:improves?|relieved|resolves?) (?:with|by|after) rest\b/gi,
@@ -398,6 +432,29 @@ function casePatterns(stem, evidence) {
   return patterns;
 }
 
+// Keep one complete point. Cutting off a sentence can reverse a clinical
+// qualification or lose a dose. Longer explanations remain in full review.
+const caveat = /^(?:except|unless|however|but|avoid|do not|never)\b/i;
+function brief(note) {
+  return note.length <= 125 && note.split(/\s+/).length <= 18;
+}
+
+// A trailing explanation of a mechanism can be omitted if the main
+// clause already gives the link. Keep exceptions and contrasts intact.
+function shortPoint(text) {
+  if (brief(text)) return text;
+  const parts = text.split(/, which (?:causes?|leads? to|results? in|explains?|triggers?)\b/i);
+  if (parts.length !== 2 || /[.!?]\s/.test(text) || !relation.test(parts[0]) || !brief(parts[0] + '.')) return;
+  if (/\b(?:not|never|except|unless|only|but|however|avoid|if|when|although|without)\b/i.test(parts[1])) return;
+  return parts[0] + '.';
+}
+
+function sentences(raw) {
+  const text = raw.replace(/\*\*/g, '');
+  return (split ? Array.from(split.segment(text), part => part.segment)
+    : text.split(/(?<=[.!?])\s+(?=[A-Z])/)).map(s => s.trim()).filter(Boolean);
+}
+
 export function clueIndex(q) {
   const reasons = [];
   const shared = new Map();
@@ -407,17 +464,18 @@ export function clueIndex(q) {
   const evidence = [correct?.text, ...sources, q.hint].filter(Boolean);
   if (q.hint) sources.push(q.hint);
   for (const raw of sources) {
-    const clean = raw.replace(/\*\*/g, '');
-    const lines = split ? Array.from(split.segment(clean), part => part.segment) : clean.split(/(?<=[.!?])\s+(?=[A-Z])/);
-    for (const line of lines) {
-      const note = line.trim();
+    const lines = sentences(raw);
+    for (const [iLine, line] of lines.entries()) {
+      const note = shortPoint(line) || line;
       if (note.length < 10 || note.length > 360 || /\||^which |^what /i.test(note)) continue;
       const words = terms(note);
-      if (words.length <= 28) reasons.push({ note, words: new Set(words.map(t => t.word)) });
+      if (caveat.test(lines[iLine + 1] || '')) continue;
+      const standalone = brief(note) && !/^(?:this|it|these|they|such|therefore|however)\b/i.test(note) && !note.endsWith('?');
+      if (standalone) reasons.push({ note, words: focusWords(note), hint: raw === q.hint });
       const teaching = relation.test(note) || /\b(?:presents? with|hallmark|characterized by|typically|classic(?:ally)?|manifestations? include|due to|risk factor|predisposes?|complications? of|first[- ]line|diagnosis of|pathognomonic|most common(?:ly)?|distinguishes?)\b/i.test(note);
       // A short rationale may use a different linking verb or no verb.
       // Index distinctive phrases it shares with the case, never a lone vital.
-      if (!teaching && words.length <= 28 && q.stem && !note.endsWith('?')) {
+      if (!teaching && standalone && q.stem) {
         for (let i = 0; i < words.length; i++) {
           for (let j = i + 1; j < Math.min(i + 5, words.length); j++) {
             const key = note.slice(words[i].start, words[j].end).toLowerCase();
@@ -430,7 +488,7 @@ export function clueIndex(q) {
           }
         }
       }
-      const direct = words.length <= 28 && teaching && !/^(?:this|it|these|they|such|therefore|however)\b/i.test(note);
+      const direct = standalone && teaching;
       for (let i = 0; i < words.length; i++) {
         for (let j = i; j < Math.min(i + 5, words.length); j++) {
           const term = note.slice(words[i].start, words[j].end).toLowerCase();
@@ -445,7 +503,7 @@ export function clueIndex(q) {
             if (i !== j && (term.length < 8 || !/^[\p{L}-]+(?: [\p{L}-]+)*$/u.test(term))) continue;
           }
           // Prefer a complete case-specific statement to a generic mechanism.
-          if (direct && (!bank.has(term) || bank.get(term).mechanism)) {
+          if (direct && (!bank.has(term) || bank.get(term).mechanism || note.length < bank.get(term).note.length)) {
             bank.set(term, { note, source: raw === q.hint ? 'Question hint' : 'Correct answer explanation' });
           } else if (!bank.has(term) && known && mechanisms[term] && relation.test(note)) {
             bank.set(term, { note: mechanisms[term], mechanism: mechanisms[term] });
@@ -457,6 +515,13 @@ export function clueIndex(q) {
   for (const [key, cue] of shared) {
     if (!bank.has(key)) bank.set(key, cue);
   }
+  // Reuse a supported short statement when the stem uses a synonym,
+  // even if the student did not manually highlight it.
+  const aliases = [];
+  for (const [pattern, term] of equivalents) {
+    const cue = passageNote(term, { reasons });
+    if (cue) aliases.push([pattern, cue.note]);
+  }
   const patterns = [...territories, ...casePatterns((q.stem || '').replace(/\*\*/g, ''), evidence)];
   for (const [pattern, support, note] of associations) {
     const relevant = evidence.some(source => {
@@ -465,7 +530,7 @@ export function clueIndex(q) {
     });
     if (relevant) patterns.push([pattern, note]);
   }
-  return { bank, patterns, reasons };
+  return { bank, patterns: [...patterns, ...aliases], reasons };
 }
 
 function negated(text, start, end) {
@@ -498,32 +563,37 @@ export function findClues(text, { bank, patterns }) {
   return found.sort((a, b) => a.start - b.start);
 }
 
-// A manual mark may cover only part of a finding. Prefer the entire
-// matched finding and keep the student's original color inside the button.
-function passageNote(label, index, takeaway) {
-  const focus = new Set(terms(label).map(t => t.word).filter(w =>
-    !generic.has(w) && !routine.test(w) && w.length >= 4));
-  let score = 0;
+// A marked phrase needs evidence for its distinctive words, not just
+// a coincidental shared symptom. Match common clinical paraphrases too.
+const equivalents = [
+  [/\b(?:coffee(?![- ]ground)|caffeinated (?:drinks|beverages))\b/gi, 'caffeine'],
+  [/\bmultiparous\b/gi, 'multiparity'],
+  [/\b(?:breathlessness|shortness of breath)\b/gi, 'dyspnea'],
+  [/\b(?:tobacco use|cigarette smoking|smokes|smoker)\b/gi, 'smoking'],
+  [/\b(?:high blood pressure|hypertensive)\b/gi, 'hypertension'],
+  [/\b(?:low blood pressure|hypotensive)\b/gi, 'hypotension'],
+  [/\b(?:painful urination|burning with urination)\b/gi, 'dysuria'],
+  [/\b(?:blood in (?:the )?urine|bloody urine)\b/gi, 'hematuria'],
+];
+function focusWords(text) {
+  for (const [pattern, term] of equivalents) text = text.replace(pattern, term);
+  return new Set(terms(text).map(t => t.word).filter(w =>
+    !generic.has(w) && !routine.test(w) && w.length >= 4 && !/^(?:drinks?|cups?|every|times|uses?|morning)$/.test(w)));
+}
+
+function passageNote(label, index) {
+  if (/\b(?:no|not|without|denies|negative for|normal|absence of)\b/i.test(label)) return;
+  const focus = [...focusWords(label)];
+  if (!focus.length) return;
   let best;
   for (const item of index.reasons) {
-    const common = [...focus].filter(w => item.words.has(w));
-    const strength = common.length + (common.some(w => medical.test(w)) ? 1 : 0);
-    if (strength >= 2 && strength > score && item.note !== label) {
-      best = item.note;
-      score = strength;
-    }
+    if (item.note.toLowerCase() === label.trim().toLowerCase()) continue;
+    if (!focus.every(word => item.words.has(word))) continue;
+    if (focus.length === 1 && !medical.test(focus[0]) && !Object.hasOwn(definitions, focus[0])
+        && !equivalents.some(([, term]) => term === focus[0]) && !relation.test(item.note)) continue;
+    if (!best || item.note.length < best.note.length) best = item;
   }
-  if (best) return { heading: 'From the case explanation', note: best };
-  if (/\b(?:no|without|denies|negative for)\b/i.test(label)) {
-    return { heading: 'Negative finding', note: 'This feature is absent. Weigh it against alternatives that usually produce it.' };
-  }
-  if (/\b(?:sudden|abrupt|within minutes|suddenly)\b/i.test(label)) {
-    return { heading: 'Time course', note: 'Rapid onset favors an acute event over a slowly progressive process.' };
-  }
-  if (/\b(?:recurrent|episodic|intermittent)\b/i.test(label)) {
-    return { heading: 'Time course', note: 'Separate episodes suggest a recurring trigger. Look for what changes between attacks.' };
-  }
-  return takeaway;
+  if (best) return { heading: best.hint ? 'From the case hint' : 'From the case explanation', note: best.note };
 }
 
 function taskRange(text) {
@@ -543,9 +613,13 @@ export function reviewPlan(q, tokens, marks = [], summary = '') {
   const index = clueIndex(q);
   const correct = q.choices.find(c => c.letter === q.correct);
   const answer = correct?.text || q.correct;
+  // High-yield review keeps qualifying sentences together. Never show
+  // just the first half of an exception in the smaller popup.
+  const point = summary.trim() ? shortPoint(summary.replace(/\*\*/g, '').trim()) : index.reasons[0]?.note;
+  const choice = answer && brief('Correct choice: ' + answer) ? answer : q.correct;
   const takeaway = {
     heading: 'Case takeaway',
-    note: (summary || index.reasons[0]?.note || q.hint || 'Correct choice: ' + answer).replace(/\*\*/g, ''),
+    note: point && brief(point) ? point : choice ? 'Correct choice: ' + choice : 'Review the answer explanation below.',
   };
   const byToken = new Map();
   const notes = new Set();
@@ -570,11 +644,14 @@ export function reviewPlan(q, tokens, marks = [], summary = '') {
     for (const range of selected) {
       if (clues.some(c => overlaps(c, range))) continue;
       const label = tok.text.slice(range.start, range.end);
-      clues.push({ ...range, label, ...passageNote(label, index, takeaway) });
+      if (negated(tok.text, range.start, range.end)) continue;
+      const cue = passageNote(label, index);
+      if (cue) clues.push({ ...range, label, ...cue });
     }
     if (clues.length) byToken.set(tok.start, clues.sort((a, b) => a.start - b.start));
   }
-  if (!byToken.size && target?.prose) {
+  if (!byToken.size && target?.prose && !marks.length &&
+      (target.text.includes('?') || /^(?:identify|select|choose|name|calculate)\b/i.test(target.text) || /^[A-Z0-9]$/.test(target.text.trim()))) {
     const range = taskRange(target.text);
     byToken.set(target.start, [{ ...range, label: target.text.slice(range.start, range.end), ...takeaway }]);
   }
