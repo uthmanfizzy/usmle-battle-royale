@@ -134,3 +134,21 @@
   .nbo-summary button { display: flex; align-items: center; gap: 8px; text-align: left; }
   .nbo-summary strong { margin: 0 0 0 auto; font-size: 16px; white-space: nowrap; }
 }
+
+.nbr .nbo-filters label { flex: 1 1 220px; min-width: 0; font-weight: 700; }
+.nbr .nbo-filters label select { display: block; width: 100%; margin-top: 6px; font-weight: 400; }
+.nbr-row > summary small, .nbr-row > summary strong { display: block; margin: 6px 0 0 18px; }
+.nbr-row > summary small { color: var(--ink-2); font-weight: 400; }
+.nbr-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 6px; }
+.nbr-table button {
+  display: flex; justify-content: space-between; font: inherit; cursor: pointer;
+  padding: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+}
+.nbr-table button[aria-pressed="true"], .nbr-table button:hover { background: var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 680px) {
+  .nbr .nbo-filters label { flex: auto; }
+  .nbc-views:has(> button:nth-child(5)) button:last-child { grid-column: span 2; }
+}
+.nbr-table[role="group"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.nbr-table[role="group"] button { align-items: center; gap: 8px; text-align: left; font-size: 14px; }
+.nbr-table[role="group"] b { white-space: nowrap; }

@@ -8,6 +8,7 @@ import { OriginalScan, StepOnePreview, PracticeReference } from './NbmeScan';
 import { AnalysisTutor } from './TutorCopy';
 import './NbmeConcepts.css';
 
+const NbmeRepeats = lazy(() => import('./NbmeRepeats'));
 const NbmeOverlap = lazy(() => import('./NbmeOverlap'));
 const stepTwoReview = { ...review, ...clinicalReview };
 const sources = { '': 'All', nbme: 'NBME only', cms: 'CMS only' };
@@ -192,7 +193,7 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
     <header className="nb-hero">
       <span className="nb-eyebrow">{step1 ? 'Step 1' : 'Step 2 CK'} · {Object.keys(index.forms).length} practice forms</span>
       <h1>Analysis of <span className="nb-grad">{step1 ? 'NBMEs & Free 120' : 'NBMEs & CMS forms'}</span></h1>
-      <p>{mode === 'overlap' ? 'See which questions and concepts two sources have in common.' : 'Open a topic to see its practice questions.'}</p>
+      <p>{mode === 'repeats' ? 'How often do earlier NBMEs prepare you for the same question on a later form?' : mode === 'overlap' ? 'See which questions and concepts two sources have in common.' : 'Open a topic to see its practice questions.'}</p>
     </header>
     {!step1 && <div className="nbc-views nbc-bank" role="group" aria-label="Question sources">
       {Object.entries(sources).map(([key, label]) => <button type="button" key={key}
@@ -202,10 +203,12 @@ export default function NbmeConcepts({ forms, step1 = true, onBack, topRight }) 
         }}>{label}</button>)}
     </div>}
     <div ref={viewsRef} className="nbc-views" role="group" aria-label="Analyze by">
-      {Object.entries(step1 ? { ...views, overlap: 'Qbank overlap' } : views).map(([key, label]) => <button type="button" key={key}
+      {Object.entries(step1 ? { ...views, repeats: 'Repeated questions', overlap: 'Qbank overlap' } : views).map(([key, label]) => <button type="button" key={key}
         aria-pressed={(micro ? 'subject' : narrow ? 'concept' : mode) === key} onClick={() => changeView(key)}>{label}</button>)}
     </div>
-    {mode === 'overlap' ? <Suspense fallback={<p role="status">Loading comparison…</p>}>
+    {mode === 'repeats' ? <Suspense fallback={<p role="status">Loading repeated questions…</p>}>
+      <NbmeRepeats forms={forms} Preview={Preview} entries={index.entries} />
+    </Suspense> : mode === 'overlap' ? <Suspense fallback={<p role="status">Loading comparison…</p>}>
       <NbmeOverlap forms={forms} Preview={Preview} AnswerReveal={AnswerReveal} />
     </Suspense> : <>
     {step1 && (mode === 'concept' || narrow) && <div className="nbc-groups" role="group" aria-label="Level of detail">
