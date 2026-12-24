@@ -20,6 +20,7 @@ import j from './neuroJ.js';
 import k from './neuroK.js';
 import l from './neuroL.js';
 import m from './neuroM.js';
+import { neuroTested } from './neuroTested.js';
 
 export const UWC_NEURO_CHAPTERS = [
   { id: 'uwc-ne-cell', name: 'Neurons, glia & neurophysiology', icon: '🔬', blurb: 'Channels, transport, myelin, transmitters', tint: '125, 211, 252' },
@@ -37,7 +38,8 @@ export const UWC_NEURO_CHAPTERS = [
   { id: 'uwc-ne-eye', name: 'Eye, ear & special senses', icon: '👁️', blurb: 'Visual pathway, pupils, hearing, vertigo', tint: '226, 232, 240' },
 ];
 
-export const UWC_NEURO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j, ...k, ...l, ...m];
+export const UWC_NEURO_CASES = [...a, ...b, ...c, ...d, ...e, ...f, ...g, ...h, ...i, ...j, ...k, ...l, ...m]
+  .map(c => ({ ...c, tested: neuroTested(c.src) }));
 // `name` is what the results list shows; the answer is the most useful label.
 const nameFor = (c) => (c.cols ? c.cols.map((h, i) => `${h} ${c.a.split(' | ')[i]}`).join(' · ') : c.a);
 export const UWC_NEURO_BY_ID = Object.fromEntries(UWC_NEURO_CASES.map(c => [c.id, { ...c, name: nameFor(c) }]));
