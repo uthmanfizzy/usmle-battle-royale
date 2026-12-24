@@ -12,6 +12,8 @@ import { UWC_GASTRO_CASES, UWC_GASTRO_BY_ID, UWC_GASTRO_CHAPTERS } from '../uwc/
 import { UWC_MSK_CASES, UWC_MSK_BY_ID, UWC_MSK_CHAPTERS } from '../uwc/msk.js';
 import { labsFor as uwcLabsFor, ALL_LABS as UWC_ALL_LABS } from '../uwc/labs.js';
 
+import { withFollowUps } from '../uwc/followUps.js';
+
 const DATA = {
   nephro: { cases: UWC_NEPHRO_CASES, chapters: UWC_NEPHRO_CHAPTERS },
   endo: { cases: UWC_ENDO_CASES, chapters: UWC_ENDO_CHAPTERS },
@@ -26,6 +28,15 @@ const DATA = {
   gastro: { cases: UWC_GASTRO_CASES, chapters: UWC_GASTRO_CHAPTERS },
   msk: { cases: UWC_MSK_CASES, chapters: UWC_MSK_CHAPTERS },
 };
+
+const byId = { ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...UWC_PSYCH_BY_ID, ...UWC_NEURO_BY_ID, ...UWC_GASTRO_BY_ID, ...UWC_MSK_BY_ID };
+for (const subject of Object.values(DATA)) {
+  subject.cases = subject.cases.map(c => {
+    const item = withFollowUps(c);
+    byId[c.id] = { ...byId[c.id], ...item };
+    return item;
+  });
+}
 
 const bank = {
   mode: 'uw_concise', label: 'MW Concise', theme: 'hq-screen--uwc',
@@ -53,7 +64,7 @@ const bank = {
     { id: 'msk', name: 'Musculoskeletal', icon: '🦴', open: true },
   ],
   data: DATA,
-  byId: { ...UWC_NEPHRO_BY_ID, ...UWC_ENDO_BY_ID, ...UWC_PULM_BY_ID, ...UWC_REPRO_BY_ID, ...UWC_IMMUNO_BY_ID, ...UWC_CARDIO_BY_ID, ...UWC_HEMONC_BY_ID, ...UWC_MICRO_BY_ID, ...UWC_PSYCH_BY_ID, ...UWC_NEURO_BY_ID, ...UWC_GASTRO_BY_ID, ...UWC_MSK_BY_ID },
+  byId,
   chapters: Object.values(DATA).flatMap(d => d.chapters),
   describeCase,
   kicker: 'MW Concise · Qbank', h1: ['Medworld, ', 'concise', '.'],
