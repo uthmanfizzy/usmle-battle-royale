@@ -943,7 +943,7 @@ export default [
   },
   {
     id: 'uwc_ca125', src: 'CA-125', chapter: 'uwc-ca-rx', tag: 'Sacubitril-valsartan',
-    ask: 'What is the most likely effect of this medication?',
+    ask: 'Most likely effect of this medication?',
     s: 'A 66-year-old man with **HFrEF** has persistent dyspnea on **maximal heart failure therapy**. BP 133/72. A pill that **inhibits neprilysin and blocks angiotensin II receptors** is added.',
     w: {
       'HFrEF': 'Heart failure with reduced ejection fraction and neurohormonal activation.',
@@ -1019,7 +1019,7 @@ export default [
   },
   {
     id: 'uwc_ca441', src: 'CA-441', chapter: 'uwc-ca-rx', tag: 'Non-dihydropyridine side effects',
-    ask: 'Which drug most likely caused his current condition?',
+    ask: 'Which drug caused his current condition?',
     s: 'An 82-year-old man was recently discharged on oral drugs for **AF with a fast rate**. He now has **fainting**, **new constipation**, pulse 50 and **new second-degree AV block**. He has **severe COPD on home oxygen**.',
     w: {
       'AF with a fast rate': 'AF with a fast ventricular rate, treated with rate control.',
@@ -1229,7 +1229,7 @@ export default [
   // ── Antiplatelets and lipid drugs ──────────────────────────────────────
   {
     id: 'uwc_ca388', src: 'CA-388', chapter: 'uwc-ca-rx', tag: 'Clopidogrel',
-    ask: 'What is the best alternative treatment?',
+    ask: 'Best alternative treatment?',
     s: 'A 64-year-old smoker with diabetes and PAD has **stable angina**. On aspirin he develops **dyspnea and wheezing**.',
     w: {
       'stable angina': 'He needs antiplatelet secondary prevention.',

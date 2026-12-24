@@ -8,7 +8,7 @@ export default [
   // ── Male hormones and development ──────────────────────────────────────
   {
     id: 'uwc_ob175', src: 'OB-175', chapter: 'uwc-rp-male', tag: 'Klinefelter syndrome',
-    ask: 'What is the most likely underlying mechanism?',
+    ask: 'Most likely underlying mechanism?',
     s: 'A 16-year-old boy has **reading and writing difficulties**. He is at the **98th height percentile**, with **bilateral gynecomastia** and **Tanner 1 genitals**.',
     w: {
       'reading and writing difficulties': 'Language and learning problems are common in Klinefelter.',
@@ -60,7 +60,7 @@ export default [
   },
   {
     id: 'uwc_ob167', src: 'OB-167', chapter: 'uwc-rp-male', tag: 'Partial androgen insensitivity',
-    ask: 'Which mechanism most likely explains his condition?',
+    ask: 'Which mechanism best explains his condition?',
     s: 'A 17-year-old boy has **gynecomastia** and **sparse facial and pubic hair**. **Testosterone and LH are both high**, with **normal FSH**. Semen analysis shows **severe oligospermia**.',
     w: {
       'gynecomastia': 'Excess testosterone is aromatized to estrogen.',
@@ -218,7 +218,7 @@ export default [
   },
   {
     id: 'uwc_ob212', src: 'OB-212', chapter: 'uwc-rp-male', tag: 'Primary ciliary dyskinesia',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 27-year-old man has **14 months of infertility**. Semen shows a **normal sperm count** but **sperm that cannot move because of abnormal tails**.',
     w: {
       '14 months of infertility': 'Infertility after a year of trying to conceive.',
@@ -323,7 +323,7 @@ export default [
   },
   {
     id: 'uwc_ob182', src: 'OB-182', chapter: 'uwc-rp-pros', tag: 'Acute bacterial prostatitis',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A 66-year-old man has **3 days of fever, chills, dysuria and perineal pain**. He has **type 2 diabetes** and is **not sexually active**. He is febrile and tachycardic, with a **smoothly enlarged, tender prostate**. Urine shows bacteria and white cells.',
     w: {
       '3 days of fever, chills, dysuria and perineal pain': 'Systemic and local symptoms of acute bacterial prostatitis.',
@@ -428,7 +428,7 @@ export default [
   },
   {
     id: 'uwc_ob211', src: 'OB-211', chapter: 'uwc-rp-pros', tag: 'Prostate biopsy',
-    ask: 'What is the best way to obtain a diagnosis?',
+    ask: 'Best way to obtain a diagnosis?',
     s: 'A 59-year-old man has a **markedly raised PSA**. His **father died of prostate cancer**. The prostate is **firm and indurated without nodules**. A biopsy is planned.',
     w: {
       'markedly raised PSA': 'A high PSA suggests prostate cancer.',
@@ -479,7 +479,7 @@ export default [
   },
   {
     id: 'uwc_ob205', src: 'OB-205', chapter: 'uwc-rp-pros', tag: 'Flare protection',
-    ask: 'What is the main reason for adding bicalutamide?',
+    ask: 'Main reason for adding bicalutamide?',
     s: 'A 68-year-old man had a prostatectomy for prostate cancer. His **PSA has risen to 8 ng/mL** with **enlarged regional lymph nodes**. He starts **buserelin plus bicalutamide**.',
     w: {
       'PSA has risen to 8 ng/mL': 'A rising PSA after surgery means recurrence.',
@@ -529,7 +529,7 @@ export default [
   },
   {
     id: 'uwc_ob214', src: 'OB-214', chapter: 'uwc-rp-pros', tag: 'Cavernous nerves',
-    ask: 'What is the most likely consequence of the nerve injury?',
+    ask: 'Most likely consequence of the nerve injury?',
     s: 'A 62-year-old man with **prostate adenocarcinoma** has a **radical prostatectomy**. During surgery, the **nerves in the fascia around the prostate are injured**.',
     w: {
       'prostate adenocarcinoma': 'Localized cancer treated by surgery.',
@@ -582,8 +582,8 @@ export default [
   },
   {
     id: 'uwc_ob196', src: 'OB-196', chapter: 'uwc-rp-testis', tag: 'Bell-clapper deformity',
-    ask: 'Which mechanism most likely explains his acute testicular pain?',
-    s: 'A 16-year-old boy has **12 hours of worsening severe right groin pain**, after **a month of brief scrotal pain episodes while walking**. He had a **hernia repair a year ago**. The right scrotum is swollen and tender; the **removed testis is dark and hemorrhagic**.',
+    ask: 'Mechanism of acute pain?',
+    s: 'A 16-year-old boy has **12 hours of worsening severe right groin pain** after **a month of brief scrotal pain episodes while walking**. Prior **hernia repair a year ago**. Right scrotum swollen and tender; **removed testis is dark and hemorrhagic**.',
     w: {
       '12 hours of worsening severe right groin pain': 'Prolonged torsion that infarcted the testis.',
       'a month of brief scrotal pain episodes while walking': 'Intermittent torsion with spontaneous detorsion.',
@@ -789,7 +789,7 @@ export default [
   },
   {
     id: 'uwc_ob209', src: 'OB-209', chapter: 'uwc-rp-testis', tag: 'Nonseminomatous germ cell tumour',
-    ask: 'What is the most likely histologic diagnosis?',
+    ask: 'Most likely histologic diagnosis?',
     s: 'A 28-year-old man has a **painless lump on his right testis**. Ultrasound shows a **partly necrotic solid mass**. **LDH and AFP are markedly raised.**',
     w: {
       'painless lump on his right testis': 'A painless testicular mass: germ cell tumor.',
@@ -814,8 +814,8 @@ export default [
   },
   {
     id: 'uwc_ob199', src: 'OB-199', chapter: 'uwc-rp-testis', tag: 'hCG-secreting tumour',
-    ask: 'Raised levels of which substance would explain his symptoms?',
-    s: 'A 29-year-old man has **4 weeks of sweating, heat intolerance, insomnia and weight loss**, with a **painless enlarged right testis**. He is tachycardic with a **mildly enlarged thyroid**. **T4 and T3 are raised**, and ultrasound shows a **hypoechoic right testicular mass**.',
+    ask: 'Which elevated substance explains his symptoms?',
+    s: '29-year-old man: **4 weeks of sweating, heat intolerance, insomnia and weight loss**, with a **painless enlarged right testis**. He is tachycardic with a **mildly enlarged thyroid**. **T4 and T3 are raised**, and ultrasound shows a **hypoechoic right testicular mass**.',
     w: {
       '4 weeks of sweating, heat intolerance, insomnia and weight loss': 'Weeks of classic hyperthyroid symptoms.',
       'painless enlarged right testis': 'A painless testicular mass is a germ cell tumor until proven otherwise.',
@@ -842,7 +842,7 @@ export default [
   {
     id: 'uwc_ob204', src: 'OB-204', chapter: 'uwc-rp-testis', tag: 'Epididymitis',
     ask: 'Which factor most likely contributed to his condition?',
-    s: 'An 18-year-old man has **2 days of constant right testicular pain** worse with movement. Tenderness is **limited to the back and top of the testis**, the **cremasteric reflex is intact**, and urine shows **many white cells but no bacteria**.',
+    s: '18-year-old man: **2 days of constant right testicular pain** worse with movement. Tenderness is **limited to the back and top of the testis**, the **cremasteric reflex is intact**, and urine shows **many white cells but no bacteria**.',
     w: {
       '2 days of constant right testicular pain': 'Gradual onset suggests epididymitis rather than torsion.',
       'limited to the back and top of the testis': 'The epididymis sits along the back of the testis.',

@@ -8,7 +8,7 @@ export default [
   // ── Breast and ovary ────────────────────────────────────────────────────
   {
     id: 'uwc_ob047', src: 'OB-047', chapter: 'uwc-rp-breast', tag: 'Fibroadenoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A **34-year-old woman** found a **2 cm breast lump**. The biopsy (shown) has **proliferating stroma compressing benign ducts**.',
     w: {
       '34-year-old woman': 'Fibroadenoma is the most common breast tumor under 35.',
@@ -82,7 +82,7 @@ export default [
   },
   {
     id: 'uwc_ob032', src: 'OB-032', chapter: 'uwc-rp-breast', tag: 'Inflammatory breast cancer',
-    ask: 'What is the most likely cause of her skin changes?',
+    ask: 'Most likely cause of her skin changes?',
     s: 'A 47-year-old woman has 2 months of a **red, itchy right breast** not helped by moisturizers. The breast is **red and swollen without a distinct lump**, with **firm dimpled skin (peau d\'orange)** and **hard right axillary nodes**.',
     w: {
       'red, itchy right breast': 'Inflammatory changes in the breast skin.',
@@ -109,7 +109,7 @@ export default [
   {
     id: 'uwc_ob043', src: 'OB-043', chapter: 'uwc-rp-breast', tag: 'Paget disease of the nipple',
     ask: 'What would a biopsy most likely show?',
-    s: 'A 53-year-old woman has a month of an **itchy rash on her left breast** that **did not improve with steroid ointment**. There is a **red, scaly, eczema-like patch on the nipple and areola**; the rest of the exam is normal.',
+    s: '53-year-old woman: a month of an **itchy rash on her left breast** that **did not improve with steroid ointment**. There is a **red, scaly, eczema-like patch on the nipple and areola**; the rest of the exam is normal.',
     w: {
       'itchy rash on her left breast': 'A persistent itchy rash on one breast.',
       'did not improve with steroid ointment': 'Eczema would respond; this needs biopsy.',
@@ -158,7 +158,7 @@ export default [
   },
   {
     id: 'uwc_ob062', src: 'OB-062', chapter: 'uwc-rp-breast', tag: 'Galactorrhoea',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 29-year-old woman has weeks of **nipple discharge** and **infertility**. Her periods **slowed, then stopped 6 months ago**. **White discharge comes from both nipples.** Pregnancy test is negative.',
     w: {
       'nipple discharge': 'Galactorrhea outside pregnancy.',
@@ -187,7 +187,7 @@ export default [
   },
   {
     id: 'uwc_ob037', src: 'OB-037', chapter: 'uwc-rp-breast', tag: 'Ovarian torsion',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 20-year-old woman has **6 hours of sudden right lower abdominal pain**, now severe, with **frequent vomiting**. She has a **known 6 cm right ovarian cyst**. Pulse 104. **Pregnancy test negative, WBC normal.**',
     w: {
       '6 hours of sudden right lower abdominal pain': 'Sudden onset suggests twisting of the ovary.',
@@ -213,7 +213,7 @@ export default [
   },
   {
     id: 'uwc_ob060', src: 'OB-060', chapter: 'uwc-rp-breast', tag: 'Mature cystic teratoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 37-year-old woman has **sudden severe right lower abdominal pain and nausea after exercise**. Ultrasound shows a **right ovarian mass with no ovarian blood flow**. The specimen (shown) has **hair, sebum and teeth**.',
     w: {
       'sudden severe right lower abdominal pain and nausea after exercise': 'Sudden pain after exertion: ovarian torsion.',
@@ -292,7 +292,7 @@ export default [
   },
   {
     id: 'uwc_ob034', src: 'OB-034', chapter: 'uwc-rp-breast', tag: 'Sertoli-Leydig cell tumour',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 26-year-old woman has a few months of **new facial hair and a deeper voice**, with **amenorrhea for 5 months**. She has **coarse facial hair, an enlarged clitoris** and a **large ovarian mass**. Pregnancy test is negative.',
     w: {
       'new facial hair and a deeper voice': 'Rapid virilization: an androgen-secreting tumor.',
@@ -399,8 +399,8 @@ export default [
   // ── Uterus ──────────────────────────────────────────────────────────────
   {
     id: 'uwc_ob103', src: 'OB-103', chapter: 'uwc-rp-uterus', tag: 'Leiomyoma',
-    ask: 'What would the marked region show on microscopy?',
-    s: 'A 48-year-old woman has **months of heavy monthly periods with large clots** and **more cramping**. Her **mother had endometrial cancer**. BMI is normal. Ultrasound shows a **uterine mass**; the hysterectomy specimen shows a **round, white, whorled mass in the wall** (arrow).',
+    ask: 'Microscopic finding in the marked region?',
+    s: '48-year-old woman: **months of heavy monthly periods with large clots** and **more cramping**. Her **mother had endometrial cancer**. BMI is normal. Ultrasound: a **uterine mass**; the hysterectomy specimen shows a **round, white, whorled mass in the wall** (arrow).',
     w: {
       'months of heavy monthly periods with large clots': 'Heavy regular bleeding typical of fibroids.',
       'more cramping': 'Dysmenorrhea from a distorted uterine cavity.',
@@ -426,7 +426,7 @@ export default [
   },
   {
     id: 'uwc_ob040', src: 'OB-040', chapter: 'uwc-rp-uterus', tag: 'Subserosal fibroid',
-    ask: 'What is the most likely cause of her constipation?',
+    ask: 'Most likely cause of her constipation?',
     s: 'A 39-year-old nulliparous woman has a year of **pelvic pressure and constipation** with **incomplete emptying**. Periods are regular and not heavy. She has an **irregularly enlarged uterus**.',
     w: {
       'pelvic pressure and constipation': 'A pelvic mass pressing on the rectum.',
@@ -451,7 +451,7 @@ export default [
   },
   {
     id: 'uwc_ob055', src: 'OB-055', chapter: 'uwc-rp-uterus', tag: 'Adenomyosis',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 42-year-old woman with **4 children** has 3 months of **heavy, painful periods**. She had a **tubal ligation**. The **uterus is uniformly enlarged and tender**. Pregnancy test negative.',
     w: {
       '4 children': 'Multiparity is a risk factor for adenomyosis.',
@@ -505,7 +505,7 @@ export default [
   },
   {
     id: 'uwc_ob096', src: 'OB-096', chapter: 'uwc-rp-uterus', tag: 'Endometrioma',
-    ask: 'What is the most likely site of that biopsy?',
+    ask: 'Most likely site of that biopsy?',
     s: 'A 33-year-old woman with **infertility and cyclic pelvic pain** has laparoscopy showing **nodules and filmy adhesions**. One biopsy has **endometrial glands with hemosiderin** and a **single layer of cuboidal surface cells**.',
     w: {
       'infertility and cyclic pelvic pain': 'The classic picture of endometriosis.',
@@ -531,7 +531,7 @@ export default [
   },
   {
     id: 'uwc_ob091', src: 'OB-091', chapter: 'uwc-rp-uterus', tag: 'Endometrial cancer risk',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 55-year-old woman, **menopausal since 49**, has 6 months of **intermittent vaginal bleeding**. She has **type 2 diabetes** and **BMI 38**. Her uterus is small with no adnexal masses.',
     w: {
       'menopausal since 49': 'Any bleeding after menopause needs evaluation.',
@@ -557,7 +557,7 @@ export default [
   },
   {
     id: 'uwc_ob097', src: 'OB-097', chapter: 'uwc-rp-uterus', tag: 'Uterine sarcoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 49-year-old woman on **tamoxifen for 4 years** has **daily bleeding for 2 weeks** and a **fixed midline mass reaching the umbilicus**. Pathology of the **uterine muscle wall** shows **nuclear atypia and many mitoses**.',
     w: {
       'tamoxifen for 4 years': 'Tamoxifen stimulates the uterus and raises sarcoma risk.',
@@ -643,7 +643,7 @@ export default [
   },
   {
     id: 'uwc_ob038', src: 'OB-038', chapter: 'uwc-rp-dsd', tag: 'Turner mosaicism',
-    ask: 'What is the most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 22-year-old woman has **mild intellectual disability** and **hand and foot swelling**, with **regular periods**. She is **short with a webbed neck**. **Blood cells are 40% 45,X and 60% 46,XX.**',
     w: {
       'mild intellectual disability': 'Can occur in mosaic Turner syndrome.',
@@ -671,7 +671,7 @@ export default [
   },
   {
     id: 'uwc_ob046', src: 'OB-046', chapter: 'uwc-rp-dsd', tag: 'Mullerian agenesis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A **15-year-old girl has never had a period**. She is **175 cm** with a normal BMI and **fully developed breasts and body hair**. Ultrasound shows a **short vagina and small underdeveloped uterus**.',
     w: {
       '15-year-old girl has never had a period': 'No period by 15: primary amenorrhea.',
@@ -697,7 +697,7 @@ export default [
   },
   {
     id: 'uwc_ob073', src: 'OB-073', chapter: 'uwc-rp-dsd', tag: 'Imperforate hymen',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 15-year-old girl has **monthly crampy pelvic pain for 6 months, worsening each month**, but has **never had a period**. She has **Tanner 5 breasts and pubic hair**. Rectal exam finds a **mass in front of the rectum**. Never sexually active.',
     w: {
       'monthly crampy pelvic pain for 6 months, worsening each month': 'Cyclic pain from menstrual blood that cannot escape.',

@@ -31,7 +31,7 @@ export default [
   },
   {
     id: 'uwc_ca201', src: 'CA-201', chapter: 'uwc-ca-vasc', tag: 'Beta-blockade in dissection',
-    ask: 'What is the main purpose of esmolol?',
+    ask: 'Main purpose of esmolol?',
     s: 'A 65-year-old man has 2 hours of **severe chest pain going straight through to his spine**. **BP 195/101.** ECG shows LVH; chest x-ray shows a **widened mediastinum**. He gets **IV esmolol**.',
     w: {
       'severe chest pain going straight through to his spine': 'Tearing pain radiating to the back: aortic dissection.',
@@ -82,7 +82,7 @@ export default [
   },
   {
     id: 'uwc_ca565', src: 'CA-565', chapter: 'uwc-ca-vasc', tag: 'Dissection with tamponade',
-    ask: 'What most likely caused her fainting?',
+    ask: 'What caused her fainting?',
     s: 'A 63-year-old hypertensive woman has **sudden severe chest pain radiating to her back**, then faints. **BP 85/60**, pulse 110, **distended neck veins**, clear lungs, and **arterial pressure varying markedly with breathing**. X-ray shows a **widened mediastinum**.',
     w: {
       'sudden severe chest pain radiating to her back': 'Sudden tearing pain to the back: aortic dissection.',
@@ -185,7 +185,7 @@ export default [
   },
   {
     id: 'uwc_ca127', src: 'CA-127', chapter: 'uwc-ca-vasc', tag: 'Ruptured AAA',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 74-year-old man with a **50 pack-year smoking history** has **sudden lower abdominal and back pain**, then a **faint**. **BP 90/60**, pulse 108. He is pale and sweaty, with moderate lower abdominal tenderness.',
     w: {
       '50 pack-year smoking history': 'The strongest risk factor for abdominal aortic aneurysm.',
@@ -262,7 +262,7 @@ export default [
   },
   {
     id: 'uwc_ca084', src: 'CA-084', chapter: 'uwc-ca-vasc', tag: 'Subclavian steal',
-    ask: 'Which artery is most likely blocked?',
+    ask: 'Which artery is blocked?',
     s: 'A 64-year-old smoker with diabetes has **dizziness, usually while playing table tennis**. Doppler shows **left vertebral artery flow reversed, down toward the arm**.',
     w: {
       'dizziness, usually while playing table tennis': 'Arm exercise steals blood from the brainstem.',
@@ -311,7 +311,7 @@ export default [
   },
   {
     id: 'uwc_ca676', src: 'CA-676', chapter: 'uwc-ca-vasc', tag: 'Peripheral artery disease',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 64-year-old smoker with a prior MI has 6 months of **right thigh cramps after walking a block** that **ease with rest**, and **reduced sexual performance**.',
     w: {
       'right thigh cramps after walking a block': 'Claudication from peripheral artery disease.',
@@ -546,7 +546,7 @@ export default [
   },
   {
     id: 'uwc_ca611', src: 'CA-611', chapter: 'uwc-ca-vasc', tag: 'Polyarteritis nodosa',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 45-year-old woman has **acalculous cholecystitis** after a year of **fatigue, weight loss, joint pain and abdominal pain**, with **raised BUN and creatinine**. Biopsy of vessels beneath the gallbladder (shown) has **transmural fibrinoid necrosis of a medium artery**.',
     w: {
       'acalculous cholecystitis': 'Gallbladder ischemia from vasculitis.',
@@ -656,7 +656,7 @@ export default [
   },
   {
     id: 'uwc_ca687', src: 'CA-687', chapter: 'uwc-ca-vasc', tag: 'Hypertensive heart disease',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 54-year-old man has **severe dyspnea, hypoxemia and pulmonary edema** with **AF with rapid response**, and dies. The heart (shown) has **concentric LV hypertrophy**; microscopy shows **thick fibers with large hyperchromatic nuclei** and mild fibrosis.',
     w: {
       'severe dyspnea, hypoxemia and pulmonary edema': 'Pulmonary edema from acute left heart failure.',
@@ -746,7 +746,7 @@ export default [
   {
     id: 'uwc_ca455', src: 'CA-455', chapter: 'uwc-ca-vasc', tag: 'Renal artery stenosis',
     ask: 'Which mechanism explains the kidney findings?',
-    s: 'A 67-year-old ex-smoker with coronary disease and **claudication** has a hemorrhagic stroke with **BP 180/110** on three drugs. **Creatinine 1.6.** Ultrasound shows a **small right kidney (7 cm)** and normal left (11 cm).',
+    s: 'A 67-year-old ex-smoker with coronary disease and **claudication** has a hemorrhagic stroke with **BP 180/110** on three drugs. **Creatinine 1.6.** Ultrasound: a **small right kidney (7 cm)** and normal left (11 cm).',
     w: {
       'claudication': 'Widespread atherosclerosis, including the renal arteries.',
       'BP 180/110': 'Resistant hypertension suggests renovascular disease.',
@@ -820,7 +820,7 @@ export default [
   },
   {
     id: 'uwc_ca682', src: 'CA-682', chapter: 'uwc-ca-vasc', tag: 'Hyperthyroid circulation',
-    ask: 'Which value is most likely decreased?',
+    ask: 'Which value is decreased?',
     s: 'A 52-year-old woman has 3 months of **weight loss without dieting**, sweating and tremor. She has a **diffuse goiter**, **exophthalmos** and **mild pitting ankle edema**.',
     w: {
       'weight loss without dieting': 'Weight loss despite normal eating: hypermetabolism.',
@@ -924,7 +924,7 @@ export default [
   },
   {
     id: 'uwc_ca169', src: 'CA-169', chapter: 'uwc-ca-cong', tag: 'Patent foramen ovale',
-    ask: 'What is the most likely cause of this finding?',
+    ask: 'Most likely cause of this finding?',
     s: 'A 37-year-old woman on **oral contraceptives** has a **left frontal stroke**. On echo, **agitated saline bubbles cross into the left heart**.',
     w: {
       'oral contraceptives': 'Estrogen raises venous clot risk, a source for paradoxical emboli.',
@@ -1048,7 +1048,7 @@ export default [
   },
   {
     id: 'uwc_ca092', src: 'CA-092', chapter: 'uwc-ca-cong', tag: 'Ventricular septal defect',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A healthy 11-year-old boy has a routine check. His **father died suddenly of a heart condition**. He has a **harsh holosystolic murmur at the left lower sternal border** that **gets louder with handgrip**.',
     w: {
       'father died suddenly of a heart condition': 'A distractor toward HCM; the maneuver decides.',
@@ -1125,8 +1125,8 @@ export default [
   },
   {
     id: 'uwc_ca101', src: 'CA-101', chapter: 'uwc-ca-cong', tag: 'AV canal defect',
-    ask: 'Which genetic condition is this associated with?',
-    s: 'A 5-week-old boy has **fast breathing and tiredness with feeds**. His mother had **no prenatal testing**. He has a **hyperdynamic precordium**, a mid-diastolic rumble and a holosystolic apical murmur. Echo shows **defects in the lower atrial septum and the ventricular septum**.',
+    ask: 'Which genetic condition is associated?',
+    s: '5-week-old boy: **fast breathing and tiredness with feeds**. His mother had **no prenatal testing**. He has a **hyperdynamic precordium**, a mid-diastolic rumble and a holosystolic apical murmur. Echo shows **defects in the lower atrial septum and the ventricular septum**.',
     w: {
       'fast breathing and tiredness with feeds': 'Heart failure from a large left-to-right shunt.',
       'no prenatal testing': 'An unscreened chromosomal condition.',
@@ -1306,7 +1306,7 @@ export default [
   },
   {
     id: 'uwc_ca460', src: 'CA-460', chapter: 'uwc-ca-cong', tag: 'Parallel circulation',
-    ask: 'What is the most likely cause of the cyanosis?',
+    ask: 'Most likely cause of the cyanosis?',
     s: 'A term newborn is **cyanotic at birth**, **SpO2 70% in all limbs, unchanged with 100% oxygen**. No murmur; chest x-ray shows **clear lungs and a narrow mediastinum**.',
     w: {
       'cyanotic at birth': 'Severe cyanosis from birth suggests transposition.',
@@ -1459,7 +1459,7 @@ export default [
   },
   {
     id: 'uwc_ca383', src: 'CA-383', chapter: 'uwc-ca-cong', tag: 'Differential cyanosis',
-    ask: 'What is the most likely cause of his cyanosis?',
+    ask: 'Most likely cause of his cyanosis?',
     s: 'A term newborn is **cyanotic** hours after birth. **SpO2 is 98% in the right hand and 83% in the left foot.** He has retractions and grunting; **femoral pulses are strong**.',
     w: {
       'cyanotic': 'Deoxygenated blood is reaching the systemic circulation.',
@@ -1513,7 +1513,7 @@ export default [
   },
   {
     id: 'uwc_ca404', src: 'CA-404', chapter: 'uwc-ca-cong', tag: 'Coarctation collaterals',
-    ask: 'What most likely causes the murmur?',
+    ask: 'What causes the murmur?',
     s: 'A 16-year-old boy gets **leg cramps during soccer**. **BP 170/90 in both arms.** He has an S4 and a **continuous murmur over the left back between the shoulder blades**. Radial pulses are strong but **foot pulses are hard to feel**.',
     w: {
       'leg cramps during soccer': 'Claudication from low lower body flow.',

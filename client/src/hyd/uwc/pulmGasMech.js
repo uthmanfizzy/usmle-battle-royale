@@ -8,8 +8,8 @@ export default [
   // ── Gas exchange, acid-base and altitude ────────────────────────────────
   {
     id: 'uwc_pl052', src: 'PL-052', chapter: 'uwc-pl-gas', tag: 'Physiological shunt',
-    ask: 'What explains the small fall at the end?',
-    s: 'The graph shows oxygen pressure in blood as it runs from systemic veins, through the alveolar capillaries, into systemic arteries in a **healthy person breathing room air**. An arrow marks a **small fall in oxygen pressure at the very end**.',
+    ask: 'What explains this drop?',
+    s: 'A graph tracks blood oxygen pressure from systemic veins through pulmonary capillaries into systemic arteries in a **healthy person breathing room air**. An arrow marks a **small fall in oxygen pressure at the very end**.',
     w: {
       'healthy person breathing room air': 'In health, capillary blood fully equilibrates with alveolar gas, so the fall is normal physiology.',
       'small fall in oxygen pressure at the very end': 'Something with less oxygen joins the blood after it leaves the alveolar capillaries.',
@@ -180,7 +180,7 @@ export default [
   },
   {
     id: 'uwc_pl082', src: 'PL-082', chapter: 'uwc-pl-gas', tag: 'A-a gradient',
-    ask: 'Which measurement is most likely increased?',
+    ask: 'Which measurement is increased?',
     s: 'A 12-year-old boy had **severe ARDS after nearly drowning** 3 months ago, needing a week on a ventilator. He feels well but is **mildly breathless on exertion**.',
     w: {
       'severe ARDS after nearly drowning': 'ARDS heals with some lasting scarring of the alveolar walls.',
@@ -261,7 +261,7 @@ export default [
   },
   {
     id: 'uwc_pl156', src: 'PL-156', chapter: 'uwc-pl-gas', tag: 'Hyperventilation syndrome',
-    ask: 'What most likely caused her symptoms?',
+    ask: 'What caused her symptoms?',
     s: 'A 32-year-old was **trapped in a lift for 45 minutes** and felt **extremely anxious**, with **dizziness, breathlessness, weakness and blurred vision**.',
     w: {
       'trapped in a lift for 45 minutes': 'A frightening, enclosed space triggers panic.',
@@ -524,7 +524,7 @@ export default [
   },
   {
     id: 'uwc_pl216', src: 'PL-216', chapter: 'uwc-pl-mech', tag: 'Primary spontaneous pneumothorax',
-    ask: 'Which condition most likely led to this?',
+    ask: 'Which condition led to this?',
     s: 'An 18-year-old smoker has **sudden right chest pain and breathlessness while watching TV**. He is **tall and thin**. The right chest is **hyperresonant with no breath sounds**. Chest x-ray is shown.',
     w: {
       'sudden right chest pain and breathlessness while watching TV': 'Sudden pain and dyspnea at rest: a spontaneous pneumothorax.',
@@ -933,7 +933,7 @@ export default [
   },
   {
     id: 'uwc_pl169', src: 'PL-169', chapter: 'uwc-pl-crit', tag: 'PEEP in ARDS',
-    ask: 'Her improvement on PEEP is due to a decrease in which?',
+    ask: 'Which decrease explains her improvement on PEEP?',
     s: 'A 53-year-old has 3 days of worsening breathlessness with **widespread inspiratory crackles** and **bilateral patchy infiltrates**. Her **A-a gradient is very high**. Her PaO2 barely rises on 100% oxygen, but **rises to 80 mm Hg with PEEP**.',
     w: {
       'widespread inspiratory crackles': 'Fluid fills alveoli across both lungs.',

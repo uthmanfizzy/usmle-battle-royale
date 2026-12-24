@@ -6,7 +6,7 @@
 export default [
   {
     id: 'uwc_ps064', src: 'MWPS-064', chapter: 'uwc-ps-child', tag: 'Conduct disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 12-year-old boy was suspended for **setting fires in the locker room** and **stealing a phone**, joking that people "deserve" it if they leave phones out. He has talked back, skipped class and **got into fights since fourth grade**, worsening this year.',
     w: {
       'setting fires in the locker room': 'Deliberate fire setting is destruction of property, a conduct disorder behavior.',
@@ -32,7 +32,7 @@ export default [
   },
   {
     id: 'uwc_ps065', src: 'MWPS-065', chapter: 'uwc-ps-pers', tag: 'Transference',
-    ask: 'What best explains his attitude toward the psychiatrist?',
+    ask: 'Why this attitude toward his psychiatrist?',
     s: 'A man in psychotherapy has realized **his father was rarely available** to him while growing up. After the psychiatrist **cancels one session** for an emergency, he says, **"I feel as if you are not interested in listening to me."**',
     w: {
       'his father was rarely available': 'Early feelings toward a parent are the usual source of transference.',
@@ -58,7 +58,7 @@ export default [
   },
   {
     id: 'uwc_ps066', src: 'MWPS-066', chapter: 'uwc-ps-cog', tag: 'Frontotemporal dementia: tau',
-    ask: 'Which neuropathologic finding is most likely?',
+    ask: 'Expected neuropathologic finding?',
     s: 'A 55-year-old financial planner began **missing deadlines and mismanaging accounts** 6 months ago. He **curses at coworkers** and is verbally abusive to his wife but seems **indifferent to the hurt** he causes. He now eats almost **2 boxes of cookies a day**.',
     w: {
       'missing deadlines and mismanaging accounts': 'Early loss of executive function points to frontal lobe disease.',
@@ -161,8 +161,8 @@ export default [
   },
   {
     id: 'uwc_ps070', src: 'MWPS-070', chapter: 'uwc-ps-psychosis', tag: 'Brief psychotic disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 27-year-old man was **laid off and broke up** with his girlfriend last month. For **2 weeks** he has heard voices threatening to kill him and thinks men in black cars are spying on him. He has **no psychiatric history** or substance use; exam and labs are normal.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 27-year-old was **laid off and broke up** with his girlfriend last month. For **2 weeks** he has heard threats from voices and felt watched by spies. He has **no psychiatric history** or substance use. Normal exam and labs.',
     w: {
       'laid off and broke up': 'Sudden psychosis often follows a major stressor in brief psychotic disorder.',
       '2 weeks': 'Psychosis lasting more than 1 day but under 1 month is brief psychotic disorder.',
@@ -189,7 +189,7 @@ export default [
   },
   {
     id: 'uwc_ps072', src: 'MWPS-072', chapter: 'uwc-ps-child', tag: 'Specific learning disorder',
-    ask: 'What is the most likely diagnosis now?',
+    ask: 'Most likely diagnosis?',
     s: 'An 8-year-old boy refuses school with stomachaches that vanish at soccer. Kids laughed when the teacher **could not read his homework**. He **reads and does math** well, but his **writing is unclear and disorganized**, below his peers, and he fidgets during writing.',
     w: {
       'could not read his homework': 'Teasing about his work explains the school avoidance.',
@@ -242,7 +242,7 @@ export default [
   },
   {
     id: 'uwc_ps074', src: 'MWPS-074', chapter: 'uwc-ps-psychosis', tag: 'Acute dystonia from haloperidol',
-    ask: 'What best explains her motor symptoms?',
+    ask: 'Cause of motor symptoms?',
     s: 'A 22-year-old woman with a week of talking nonsense and no sleep tries to hit staff and is given **haloperidol**. Soon after she starts to **"make weird faces" while sticking out her tongue**. Drug screen is positive for cannabis and opiates.',
     w: {
       'haloperidol': 'High-potency D2 blockade has the highest risk of acute dystonia.',
@@ -292,7 +292,7 @@ export default [
   },
   {
     id: 'uwc_ps076', src: 'MWPS-076', chapter: 'uwc-ps-anx', tag: 'Specific phobia: blood-injection-injury',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 34-year-old woman needs blood tests for work. **While blood is drawn** she becomes anxious, nauseated and short of breath and feels the room spinning. She has had **similar episodes since childhood** after a bike accident in which she **bled profusely**.',
     w: {
       'While blood is drawn': 'Anxiety triggered by one specific stimulus defines a specific phobia.',
@@ -344,7 +344,7 @@ export default [
   },
   {
     id: 'uwc_ps078', src: 'MWPS-078', chapter: 'uwc-ps-subst', tag: 'Neonatal abstinence syndrome',
-    ask: 'Prenatal exposure to which substance most likely caused this?',
+    ask: 'Which prenatal exposure explains this?',
     s: 'A **2-day-old** infant feeds poorly and is irritable with vomiting, loose stools and poor sleep. The mother had poor prenatal care. The baby is sweaty with a **high-pitched cry**, **sneezing** and mild tachypnea, with **no dysmorphic features**.',
     w: {
       '2-day-old': 'Opioid withdrawal in newborns usually starts within the first few days.',
@@ -370,7 +370,7 @@ export default [
   },
   {
     id: 'uwc_ps079', src: 'MWPS-079', chapter: 'uwc-ps-child', tag: 'Tourette syndrome',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 10-year-old boy has a **year** of sniffling, **repetitive throat clearing and grunting** in class, worse when tired, stressed or excited. Exam shows **frequent eye blinking and shoulder shrugging**.',
     w: {
       'year': 'Tics lasting over 1 year meet the Tourette time rule.',
@@ -395,8 +395,8 @@ export default [
   },
   {
     id: 'uwc_ps080', src: 'MWPS-080', chapter: 'uwc-ps-mood', tag: 'Bipolar I with psychotic features',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A man has been **up all night for 10 days** planning to end world hunger and wrote a 100-page manifesto. He hears a voice saying he is **"God\'s true son."** He paces, is **very irritable**, and his **speech is loud, rapid and hard to interrupt**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A man has been **up all night for 10 days** writing a 100-page plan to end hunger. A voice calls him **"God\'s true son."** He paces, is **very irritable** and his **speech is loud, rapid and hard to interrupt**.',
     w: {
       'up all night for 10 days': 'Over a week of little need for sleep with goal-directed activity is a manic episode.',
       '"God\'s true son."': 'Grandiose delusions and hallucinations add psychotic features.',
@@ -422,7 +422,7 @@ export default [
   },
   {
     id: 'uwc_ps081', src: 'MWPS-081', chapter: 'uwc-ps-subst', tag: 'Cocaine withdrawal',
-    ask: 'What most likely explains his current symptoms?',
+    ask: 'What best explains his current symptoms?',
     s: 'A 28-year-old man was thrown out for **stealing money for his drug habit**. For several days he has had **severe depression** with suicidal thoughts, fatigue and **vivid, disturbing dreams**. He is **hypersomnolent and hyperphagic**. BP 110/80, pulse 64.',
     w: {
       'stealing money for his drug habit': 'Heavy, costly drug use with sudden lack of supply leads to a crash.',
@@ -473,7 +473,7 @@ export default [
   },
   {
     id: 'uwc_ps083', src: 'MWPS-083', chapter: 'uwc-ps-somatic', tag: 'Teen diet change: ask why',
-    ask: 'What is the best next step?',
+    ask: 'Best next step?',
     s: 'A **14-year-old competitive figure skater** who trains 5 days a week has announced she will **eat only vegetarian**. Her periods are regular, vitals and exam are normal, and **BMI is 17**.',
     w: {
       '14-year-old competitive figure skater': 'Weight-focused sports raise the risk of eating disorders.',
@@ -498,7 +498,7 @@ export default [
   },
   {
     id: 'uwc_ps084', src: 'MWPS-084', chapter: 'uwc-ps-child', tag: 'Fetal alcohol syndrome',
-    ask: 'What is the likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A 6-year-old adopted boy is **hyperactive, distractible** and hits other children. Height and weight are at the 10th percentile and **head circumference is below the 5th**. He has **short palpebral fissures, a smooth philtrum and thin upper lip** and poor coordination.',
     w: {
       'hyperactive, distractible': 'Behavioral problems resembling ADHD are common in fetal alcohol syndrome.',
@@ -525,7 +525,7 @@ export default [
   {
     id: 'uwc_ps085', src: 'MWPS-085', chapter: 'uwc-ps-child', tag: 'ADHD',
     ask: 'What best explains his behavior?',
-    s: 'A 9-year-old boy has always had "very high energy." Teachers say he **does not listen, cannot stay seated** and talks out of turn. At home he **loses his books** and forgets chores. His symptoms **began before the family moved** 8 months ago.',
+    s: 'A 9-year-old boy is always energetic. At school he **does not listen, cannot stay seated** and talks out of turn. At home he **loses his books** and forgets chores. His symptoms **began before the family moved** 8 months ago.',
     w: {
       'does not listen, cannot stay seated': 'Inattention and hyperactivity are the core features of ADHD.',
       'loses his books': 'Symptoms at both school and home meet the 2-setting rule.',
@@ -550,7 +550,7 @@ export default [
   {
     id: 'uwc_ps086', src: 'MWPS-086', chapter: 'uwc-ps-anx', tag: 'OCD: SSRIs act on serotonin',
     ask: 'Treatment will most likely use a drug acting on which neurotransmitter?',
-    s: 'A 48-year-old man has **dry, red, cracked hands**. He **washes them each time he touches something** for **fear of contamination**, spending 3-4 hours a day on it, and was fired for refusing to touch shared keyboards.',
+    s: '48-year-old man: **dry, red, cracked hands**. He **washes them each time he touches something** for **fear of contamination**, spending 3-4 hours a day on it, and was fired for refusing to touch shared keyboards.',
     w: {
       'dry, red, cracked hands': 'Skin damage from excessive washing is a common way OCD presents.',
       'washes them each time he touches something': 'Repetitive washing to ease anxiety is a compulsion.',
@@ -577,7 +577,7 @@ export default [
   },
   {
     id: 'uwc_ps087', src: 'MWPS-087', chapter: 'uwc-ps-somatic', tag: 'Obstructive sleep apnea',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 44-year-old man has 6 months of fatigue and **fell asleep at work**. He **keeps waking up** at night and his **snoring** keeps his wife awake. His mood has been low for a week. BP is **146/94** and **BMI is 32**.',
     w: {
       'fell asleep at work': 'Excessive daytime sleepiness comes from fragmented sleep.',
@@ -604,7 +604,7 @@ export default [
   },
   {
     id: 'uwc_ps088', src: 'MWPS-088', chapter: 'uwc-ps-subst', tag: 'PCP intoxication',
-    ask: 'Which substance is most likely causing his symptoms?',
+    ask: 'Which substance caused his symptoms?',
     s: 'A 24-year-old man is newly **aggressive and combative**, hard to restrain, disoriented and responding to internal stimuli. BP 170/96, pulse 118. He has **nystagmus and ataxia**. Symptoms ease after 8 hours and he has **poor recall** of the night.',
     w: {
       'aggressive and combative': 'Violent agitation with superhuman strength is typical of PCP.',
@@ -631,7 +631,7 @@ export default [
   },
   {
     id: 'uwc_ps089', src: 'MWPS-089', chapter: 'uwc-ps-subst', tag: 'Stimulant-induced psychosis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 20-year-old student who was "totally normal" began **staying up all night for exams** a few days ago and now believes campus police want to kill him. BP 150/95, pulse 110, **pupils dilated** and he is **diaphoretic**, pacing with mildly pressured speech.',
     w: {
       'staying up all night for exams': 'Students often misuse stimulants to study, which can cause psychosis.',
@@ -656,7 +656,7 @@ export default [
   },
   {
     id: 'uwc_ps090', src: 'MWPS-090', chapter: 'uwc-ps-subst', tag: 'Acute pain: brief opioid course',
-    ask: 'What is the most appropriate action?',
+    ask: 'Most appropriate action?',
     s: 'A 35-year-old woman has a **humerus fracture** and lacerations after a car crash. Her pain is controlled with **morphine every 6 hours plus NSAIDs**, and she is ready for discharge. She worries about opioids because **her cousin died of an overdose**.',
     w: {
       'humerus fracture': 'Acute pain after trauma usually improves within 3-5 days.',
@@ -681,7 +681,7 @@ export default [
   },
   {
     id: 'uwc_ps091', src: 'MWPS-091', chapter: 'uwc-ps-anx', tag: 'Separation anxiety disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 9-year-old girl misses class with frequent **stomachaches that improve when her mother picks her up**. She **never enjoys sleepovers** and gets nausea at friends\' houses. She has **nightmares about being left alone** and worries her parents will die of cancer.',
     w: {
       'stomachaches that improve when her mother picks her up': 'Physical symptoms that ease on reunion point to separation anxiety.',
@@ -732,7 +732,7 @@ export default [
   },
   {
     id: 'uwc_ps093', src: 'MWPS-093', chapter: 'uwc-ps-cog', tag: 'Wilson disease: psychiatric onset',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 13-year-old boy has become irritable and moody with falling grades, and says **"the wall people"** warned him someone would poison his lunch. Exam shows a **postural tremor**, **broad-based gait** and **slurred speech**. **Serum transaminases are high**.',
     w: {
       '"the wall people"': 'Psychosis and mood change can be the first sign of Wilson disease.',
@@ -761,7 +761,7 @@ export default [
   },
   {
     id: 'uwc_ps094', src: 'MWPS-094', chapter: 'uwc-ps-rx', tag: 'TCA overdose: sodium channels',
-    ask: 'Which drug effect most likely contributed to his death?',
+    ask: 'Which drug effect contributed to death?',
     s: 'A man is found confused with an **empty bottle of amitriptyline**. He sees small animals, is flushed, has a **seizure** and becomes unconscious. BP **90/62**, dilated pupils, dry skin and **QRS widening** on ECG. He dies despite resuscitation.',
     w: {
       'empty bottle of amitriptyline': 'Tricyclic overdose is highly lethal because of cardiac toxicity.',

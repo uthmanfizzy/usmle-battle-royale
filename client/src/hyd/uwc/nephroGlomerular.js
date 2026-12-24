@@ -148,7 +148,7 @@ export default [
   },
   {
     id: 'uwc_np179', src: 'NP-179', chapter: 'uwc-np-glom', tag: 'Granulomatosis with polyangiitis',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 42-year-old man has weeks of **hematuria**, tiredness and **nasal congestion**. BP 160/96. Swollen ankles, hands and face. Biopsy: **focal necrosis and crescents in most glomeruli**; **no immune deposits on immunofluorescence**.',
     w: {
       'hematuria': 'Blood in the urine from inflamed glomeruli.',
@@ -319,7 +319,7 @@ export default [
   },
   {
     id: 'uwc_np198', src: 'NP-198', chapter: 'uwc-np-glom', tag: 'Nephrotic proteinuria',
-    ask: 'Which change most likely causes his urine protein loss?',
+    ask: 'Which change causes his urine protein loss?',
     s: 'A 5-year-old boy has **generalized swelling after a mild URI**. His urine protein is **mainly albumin, with only traces of IgG and alpha-2 macroglobulin**.',
     w: {
       'generalized swelling after a mild URI': 'Childhood nephrotic syndrome often follows an infection.',

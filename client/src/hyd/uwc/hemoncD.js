@@ -220,7 +220,7 @@ export default [
   },
   {
     id: 'uwc_ho158', src: 'HO-158', chapter: 'uwc-ho-hb', tag: 'Sickle dactylitis: low haptoglobin',
-    ask: 'Which value is most likely abnormal?',
+    ask: 'Which value is abnormal?',
     s: 'A **1-year-old African American boy** has 3 hours of **severe painful swelling of both hands and feet**. No recent illness; vaccines up to date. His **older brother died of pneumococcal sepsis at age 6**.',
     w: {
       '1-year-old African American boy': 'Sickle cell disease often first shows once HbF falls, around 6-12 months.',
@@ -341,7 +341,7 @@ export default [
   },
   {
     id: 'uwc_ho163', src: 'HO-163', chapter: 'uwc-ho-micro', tag: 'Lead: basophilic stippling',
-    ask: 'Most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 23-year-old **industrial laborer** has 4 days of **cramping abdominal pain** unhelped by antacids and 2 weeks of **weakness**. Exam is unremarkable. His **blood smear is shown**.',
     w: {
       'industrial laborer': 'Battery and industrial workers inhale lead particles.',
@@ -1134,7 +1134,7 @@ export default [
   },
   {
     id: 'uwc_ho194', src: 'HO-194', chapter: 'uwc-ho-mpn', tag: 'Polycythemia vera: growth-factor-independent',
-    ask: 'Most likely cause of his findings?',
+    ask: 'Most likely cause?',
     s: 'A 52-year-old man has dizziness, headaches and **itching after showering**. He smokes half a pack daily. **Red face** and **mild splenomegaly**. **High hemoglobin, platelets and WBC**.',
     w: {
       'itching after showering': 'Aquagenic pruritus comes from basophil histamine release in PV.',

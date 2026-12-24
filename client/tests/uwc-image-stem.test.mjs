@@ -62,3 +62,19 @@ test('MWGI-089 uses the short game stem even when the original repeats text afte
   assert.match(q.w['cholecystectomy specimen'], /yellow/);
   assert.equal(withSourceImage(c, { images: [] }), null);
 });
+
+test('long illustrated originals lose boilerplate and repeated text across subjects', () => {
+  const finding = 'A chest x-ray shows no pleural effusion.';
+  const source = 'A 45-year-old man comes to the emergency department because of a 3-day history of chest pain. He has no history of asthma. His blood pressure is 100/60 mm Hg, pulse is 110/min and respiratory rate is 24/min. Physical examination reveals wheezing. ' + finding + ' Which of the following structure is compressed?';
+  for (const imageStem of [source, source + ' ' + finding, source + '\n' + source]) {
+    const q = withSourceImage({ s: 'Do not reveal the diagnosis', w: { wheezing: 'Review only' } }, { images, imageStem });
+    assert.equal(q.s, 'A 45-year-old man has 3 days of chest pain. No history of asthma. BP 100/60 mm Hg, HR 110/min and RR 24/min. Exam: **wheezing**. ' + finding);
+    assert.equal(q.ask, 'Which structure is compressed?');
+  }
+});
+
+test('an additional finding after a question survives shortening', () => {
+  const imageStem = 'Which vessel is affected? BP remains 120/80 mm Hg. The CT shows no bleeding.';
+  const q = withSourceImage({}, { images, imageStem });
+  assert.equal(q.s, imageStem);
+});

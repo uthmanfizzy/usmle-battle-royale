@@ -751,7 +751,7 @@ export default [
   {
     id: 'uwc_ho025', src: 'HO-025', chapter: 'uwc-ho-leuk', tag: 'T-ALL mediastinal mass',
     ask: 'Markers on the blasts?',
-    s: 'A 17-year-old boy has 2 weeks of cough and **breathlessness worse lying down**. Temp 38.2 C, pulse 120, RR 34. **Distended neck veins**, low left breath sounds, **petechiae, bruising** and pallor. CXR: **large mediastinal mass** with a left effusion full of **immature blasts**.',
+    s: '17-year-old boy: 2 weeks of cough and **breathlessness worse lying down**. Temp 38.2 C, pulse 120, RR 34. **Distended neck veins**, low left breath sounds, **petechiae, bruising** and pallor. CXR: **large mediastinal mass** with a left effusion full of **immature blasts**.',
     w: {
       'breathlessness worse lying down': 'A mediastinal mass compresses the airway more when he lies flat.',
       'Distended neck veins': 'The mass compresses the superior vena cava.',

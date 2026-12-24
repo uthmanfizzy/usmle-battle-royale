@@ -6,7 +6,7 @@
 export default [
   {
     id: 'uwc_ps125', src: 'MWPS-125', chapter: 'uwc-ps-subst', tag: 'Cocaine intoxication: psychosis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 31-year-old man assaulted a stranger he thought was following him, shouting **"the Russians are after my secrets!"** He is **diaphoretic and tremulous**, BP 164/102, pulse 112, with **dilated pupils** and loud, rapid speech.',
     w: {
       '"the Russians are after my secrets!"': 'Paranoid delusions can occur with high-dose stimulant use.',
@@ -33,7 +33,7 @@ export default [
   },
   {
     id: 'uwc_ps126', src: 'MWPS-126', chapter: 'uwc-ps-anx', tag: 'Specific phobia: CBT long term',
-    ask: 'What is the most effective long-term treatment?',
+    ask: 'Most effective long-term treatment?',
     s: 'A 32-year-old man must now work on the 48th floor. **As soon as he steps on the elevator** he feels panicky and faint, sweats and has palpitations. His **fear of elevators dates back to childhood**.',
     w: {
       'As soon as he steps on the elevator': 'Fear triggered immediately by one specific situation is a specific phobia.',
@@ -59,7 +59,7 @@ export default [
   },
   {
     id: 'uwc_ps127', src: 'MWPS-127', chapter: 'uwc-ps-somatic', tag: 'Bulimia: fluoxetine',
-    ask: 'Which medication would be most effective?',
+    ask: 'Most effective medication?',
     s: 'A 20-year-old woman has **binges on cookies, bread and chips** several times a week, feels disgusted, then **exercises more**. She hates her appearance. She has **pharyngeal redness and mild parotid enlargement**, **potassium 3.4** and **amylase 140**. Weight 70 kg, height 160 cm.',
     w: {
       'binges on cookies, bread and chips': 'Recurrent binge eating with loss of control is core to bulimia.',
@@ -88,7 +88,7 @@ export default [
   },
   {
     id: 'uwc_ps128', src: 'MWPS-128', chapter: 'uwc-ps-rx', tag: 'Lithium toxicity: thiazide',
-    ask: 'A drug interaction with which medication most likely caused this?',
+    ask: 'Which drug interacted with lithium?',
     s: 'A 40-year-old woman on a **stable lithium dose for years** has 2 weeks of **ataxia and tremor**, worse over 2 days. She started a **new blood pressure medication** several weeks ago. She has a resting tremor and poor balance.',
     w: {
       'stable lithium dose for years': 'Lithium has a narrow therapeutic index, so small level rises cause toxicity.',
@@ -113,8 +113,8 @@ export default [
   },
   {
     id: 'uwc_ps129', src: 'MWPS-129', chapter: 'uwc-ps-pers', tag: 'Intermittent explosive disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'During a **minor argument** about being late, a 27-year-old man **suddenly flew into a rage**, shouting and throwing plates. Similar episodes keep happening. He is **remorseful** and says, "Once I get angry, I feel out of control." This has happened **since high school**.',
+    ask: 'Most likely diagnosis?',
+    s: 'During a **minor argument** about lateness, a 27-year-old **suddenly flew into a rage**, yelling and throwing plates. He is **remorseful** and describes losing control repeatedly **since high school**.',
     w: {
       'minor argument': 'Aggression grossly out of proportion to the trigger is the hallmark.',
       'suddenly flew into a rage': 'Outbursts are impulsive, not planned.',
@@ -170,7 +170,7 @@ export default [
   },
   {
     id: 'uwc_ps131', src: 'MWPS-131', chapter: 'uwc-ps-mood', tag: 'Persistent depressive disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 29-year-old woman has felt **unhappy for 3 years**, since closing her jewelry business, with daily low energy, **hopelessness** and no interest in making jewelry. She has **no changes in appetite, sleep or concentration** and no suicidal thoughts.',
     w: {
       'unhappy for 3 years': 'Depressed mood most days for 2 years or more defines persistent depressive disorder.',
@@ -279,8 +279,8 @@ export default [
   },
   {
     id: 'uwc_ps135', src: 'MWPS-135', chapter: 'uwc-ps-anx', tag: 'Panic disorder leads to agoraphobia',
-    ask: 'Which disorder is she most likely to develop?',
-    s: 'A 40-year-old woman has chest tightness on the bus and says "I feel like I\'m dying"; tests are normal and it resolves in 10 minutes. She has had **similar episodes at random places and times**. She asks, **"What if she\'s not there next time?"** about the friend who helped her.',
+    ask: 'Which disorder may follow?',
+    s: 'A 40-year-old woman has 10 minutes of chest tightness and fear of dying on a bus. Tests normal. After **similar episodes at random places and times**, she worries about her friend\'s absence: **"What if she\'s not there next time?"**',
     w: {
       'similar episodes at random places and times': 'Recurrent unexpected attacks define panic disorder.',
       '"What if she\'s not there next time?"': 'Fear of being helpless in an attack drives avoidance of places like public transport.',
@@ -331,8 +331,8 @@ export default [
   },
   {
     id: 'uwc_ps137', src: 'MWPS-137', chapter: 'uwc-ps-somatic', tag: 'Body dysmorphic disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 27-year-old woman with normal weight and exam has worried for years that her **thighs are "huge"** and covered in cellulite. She **spends hours a day measuring her thighs** and researching exercises, wears loose pants, and **stays home** because she feels people stare.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 27-year-old of normal weight fears her **thighs are "huge"** and covered in cellulite. She **spends hours a day measuring her thighs**, researches exercises, wears loose pants and **stays home** fearing others stare. Normal exam.',
     w: {
       'thighs are "huge"': 'Preoccupation with a defect others cannot see is body dysmorphic disorder.',
       'spends hours a day measuring her thighs': 'Repetitive checking behaviors in response to the concern are typical.',
@@ -412,8 +412,8 @@ export default [
   },
   {
     id: 'uwc_ps140', src: 'MWPS-140', chapter: 'uwc-ps-child', tag: 'Rett syndrome',
-    ask: 'What best explains her condition?',
-    s: 'A **13-month-old girl** who used to sit and babble can **no longer sit or babble** much. She **twists her hands together** constantly, making them red and sore. **Head growth fell from the 50th to 40th percentile** in 3 months. She is hypotonic but interested in toys.',
+    ask: 'Most likely cause?',
+    s: 'A **13-month-old girl** can **no longer sit or babble** as before. She constantly **twists her hands together** until sore. **Head growth fell from the 50th to 40th percentile** in 3 months. She is hypotonic but interested in toys.',
     w: {
       '13-month-old girl': 'Rett syndrome affects mainly girls and starts between 6 and 18 months.',
       'no longer sit or babble': 'Loss of speech and motor skills after normal development is typical.',
@@ -439,7 +439,7 @@ export default [
   },
   {
     id: 'uwc_ps141', src: 'MWPS-141', chapter: 'uwc-ps-cog', tag: 'Orbitofrontal cortex injury',
-    ask: 'Damage to which brain region most likely explains his symptoms?',
+    ask: 'Which brain region is damaged?',
     s: 'A 39-year-old man was **hit in the head with a baseball bat** 2 months ago. Once **kind and extremely polite**, he is now **irritable and rude** and was fired for **insulting customers** and making socially insensitive comments.',
     w: {
       'hit in the head with a baseball bat': 'Traumatic brain injury often damages the frontal lobes.',
@@ -468,7 +468,7 @@ export default [
   {
     id: 'uwc_ps142', src: 'MWPS-142', chapter: 'uwc-ps-child', tag: 'Normal adolescence',
     ask: 'What best explains her behavior?',
-    s: 'A 13-year-old girl doing well at school **with friends** is now moody and spends time in her **locked bedroom**. When praised, she screamed **"I look hideous"** and stormed off, but **later went to the party fine**. She asks to **keep her tank top on** during the exam.',
+    s: 'A moody 13-year-old **with friends** and good grades retreats to her **locked bedroom**. Despite shouting **"I look hideous"** when complimented, she **later went to the party fine**. She asks to **keep her tank top on** during examination.',
     w: {
       'with friends': 'Good school and social function argue against a disorder.',
       'locked bedroom': 'A growing need for privacy is normal in adolescence.',
@@ -495,7 +495,7 @@ export default [
   },
   {
     id: 'uwc_ps143', src: 'MWPS-143', chapter: 'uwc-ps-child', tag: 'Normal 3-year-old behavior',
-    ask: 'What best explains the child\'s behavior?',
+    ask: 'What explains this behavior?',
     s: 'A **3-year-old boy** resists bedtime, has **tantrums when sharing toys**, talks during class and **gets up to walk around**. He draws circles, speaks 3-word sentences and uses the toilet but **cannot dress himself fully** and **wets the bed twice a week**.',
     w: {
       '3-year-old boy': 'Preschoolers normally have short attention spans and high activity.',
@@ -548,7 +548,7 @@ export default [
   },
   {
     id: 'uwc_ps145', src: 'MWPS-145', chapter: 'uwc-ps-mood', tag: 'Suicide prevention: secure firearms',
-    ask: 'What is the best next step to lower his risk of completed suicide?',
+    ask: 'Best next step to lower his risk of completed suicide?',
     s: 'A 16-year-old boy with **suicidal thoughts** drinks alcohol daily, dropped out of school after a breakup, is overwhelmed caring for 5 siblings and has Lyme disease. His mother **keeps a firearm by her bedside**.',
     w: {
       'suicidal thoughts': 'Active suicidal ideation calls for immediate risk reduction.',
@@ -599,7 +599,7 @@ export default [
   },
   {
     id: 'uwc_ps147', src: 'MWPS-147', chapter: 'uwc-ps-child', tag: 'ADHD: atomoxetine',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A 10-year-old boy is **easily distracted**, makes careless mistakes, gets out of his seat and **blurts out answers**. His **16-year-old brother has a substance use disorder**. His parents want medication but **prefer a nonstimulant**.',
     w: {
       'easily distracted': 'Inattention at school and home points to ADHD.',
@@ -628,7 +628,7 @@ export default [
   },
   {
     id: 'uwc_ps148', src: 'MWPS-148', chapter: 'uwc-ps-psychosis', tag: 'Schizophreniform disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'An 18-year-old college freshman has **2 months** of increasingly bizarre behavior: he **stopped going to class** and seeing friends, believes **the cafeteria food is poisoned**, is disheveled, and **shouts "leave me alone" at unseen people**. Drug use is denied.',
     w: {
       '2 months': 'Psychosis lasting 1-6 months is schizophreniform disorder.',
@@ -655,7 +655,7 @@ export default [
   },
   {
     id: 'uwc_ps149', src: 'MWPS-149', chapter: 'uwc-ps-mood', tag: 'Psychotic depression: ECT',
-    ask: 'What would give the most rapid improvement?',
+    ask: 'Which treatment works fastest?',
     s: 'A 48-year-old woman with severe depression **plans to hang herself**, has lost 12 lb and wakes at 4 AM. For a week she has **heard a voice saying she is evil**. In hospital she **refuses to eat and drink**.',
     w: {
       'plans to hang herself': 'Active suicidal ideation with a plan needs the fastest effective treatment.',
@@ -682,8 +682,8 @@ export default [
   },
   {
     id: 'uwc_ps150', src: 'MWPS-150', chapter: 'uwc-ps-cog', tag: 'Alzheimer disease with psychosis',
-    ask: 'What most likely explains his behavior?',
-    s: 'An 82-year-old man **has not lived independently for 2 years** because of increasing **forgetfulness** and inability to care for himself. Over the past year he has become **paranoid**, accuses his daughter of being an **imposter** and talks as if to someone who is not there.',
+    ask: 'Most likely explanation?',
+    s: 'An 82-year-old **has not lived independently for 2 years** due to progressive **forgetfulness**. Over the last year he became **paranoid**, calls his daughter an **imposter** and talks to unseen people.',
     w: {
       'has not lived independently for 2 years': 'Loss of independent function marks dementia, not MCI.',
       'forgetfulness': 'Early, progressive memory loss is typical of Alzheimer disease.',
@@ -734,8 +734,8 @@ export default [
   },
   {
     id: 'uwc_ps152', src: 'MWPS-152', chapter: 'uwc-ps-pers', tag: 'Antisocial personality disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A **19-year-old man** bitten by a dog **runs a dog-fighting club** and boasts he is "richer than a doctor." He has been **fired from many jobs** for arguing and lateness, and shrugs it off. In middle school he was **in juvenile detention for tampering with a teacher\'s car brakes**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A **19-year-old man** **runs a dog-fighting club**, boasts about his wealth and dismisses being **fired from many jobs** for lateness and arguments. In middle school he was **in juvenile detention for tampering with a teacher\'s car brakes**.',
     w: {
       '19-year-old man': 'Antisocial personality disorder is diagnosed only from age 18.',
       'runs a dog-fighting club': 'Illegal, cruel activity shows disregard for rules and others.',
@@ -762,7 +762,7 @@ export default [
   },
   {
     id: 'uwc_ps153', src: 'MWPS-153', chapter: 'uwc-ps-cog', tag: 'Depression-related cognitive impairment',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 79-year-old recently retired professor has had memory problems for **1 month**. He **stopped reading** and playing with his grandchildren, sleeps poorly, has low appetite and energy, and says **"I just feel so worthless since retiring."** MoCA is 23.',
     w: {
       '1 month': 'Rapid onset of cognitive change suggests depression rather than dementia.',
@@ -788,8 +788,8 @@ export default [
   },
   {
     id: 'uwc_ps154', src: 'MWPS-154', chapter: 'uwc-ps-mood', tag: 'Postpartum depression',
-    ask: 'What is the most likely diagnosis?',
-    s: 'At her **6-week postpartum visit**, a woman has **weeks of fatigue**, anxiety, skipped meals and poor sleep from checking the baby. She calls herself a **"terrible mother"** and keeps crying. She has no thoughts of harming herself or the baby.',
+    ask: 'Most likely diagnosis?',
+    s: 'At her **6-week postpartum visit**, a woman has **weeks of fatigue**, anxiety, skipped meals and poor sleep from checking the baby. She calls herself a **"terrible mother"** and keeps crying. No thoughts of harming herself or the baby.',
     w: {
       '6-week postpartum visit': 'Symptoms persisting beyond 2 weeks after birth exceed postpartum blues.',
       'weeks of fatigue': 'Low energy and poor sleep and appetite add up to a major depressive episode.',

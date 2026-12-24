@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'uwc_ne366', src: 'MWNE-366', chapter: 'uwc-ne-vasc', tag: 'SAH day 4: vasospasm',
-    ask: 'What most likely caused her deterioration?',
+    ask: 'What caused her deterioration?',
     s: 'A 46-year-old woman with **subarachnoid hemorrhage from an anterior communicating artery aneurysm** has the aneurysm coiled. **Four days later** she has **sudden drop in consciousness and new right hemiparesis**. **Repeat CT is unchanged**.',
     w: {
       'subarachnoid hemorrhage from an anterior communicating artery aneurysm': 'Aneurysmal SAH is often complicated by vasospasm.',
@@ -80,7 +80,7 @@ export default [
   },
   {
     id: 'uwc_ne368', src: 'MWNE-368', chapter: 'uwc-ne-rx', tag: 'Narcolepsy: modafinil',
-    ask: 'What is the best treatment?',
+    ask: 'Best treatment?',
     s: 'A 20-year-old student has an **irresistible urge to sleep during the day**, sometimes in exams, despite **feeling refreshed after 6-7 hours**. He has **frightening hallucinations before falling asleep** and **fell asleep at the wheel**.',
     w: {
       'irresistible urge to sleep during the day': 'Excessive daytime sleep attacks are the core of narcolepsy.',
@@ -106,7 +106,7 @@ export default [
   },
   {
     id: 'uwc_ne369', src: 'MWNE-369', chapter: 'uwc-ne-anat', tag: 'Erb palsy: C5-C6 roots',
-    ask: 'What is the most likely site of injury?',
+    ask: 'Most likely site of injury?',
     s: 'A 2-day-old **4-kg** girl born by **difficult delivery** barely moves her right arm. It is **adducted and internally rotated with the elbow extended, forearm pronated and wrist flexed**. **Moro and biceps reflexes are absent; grasp is intact**.',
     w: {
       '4-kg': 'Large babies are at risk of shoulder dystocia.',
@@ -206,7 +206,7 @@ export default [
   },
   {
     id: 'uwc_ne373', src: 'MWNE-373', chapter: 'uwc-ne-nm', tag: 'Critical illness polyneuropathy',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 62-year-old woman with **septic shock treated in the ICU with ventilation** cannot be **weaned because of respiratory muscle weakness**. She has **weak limbs with mild diffuse atrophy and reduced reflexes**.',
     w: {
       'septic shock treated in the ICU with ventilation': 'Sepsis and critical illness cause neuromuscular weakness.',
@@ -231,7 +231,7 @@ export default [
   },
   {
     id: 'uwc_ne374', src: 'MWNE-374', chapter: 'uwc-ne-degen', tag: 'APP mutation: neurodegeneration',
-    ask: 'What is the most likely result of this abnormality?',
+    ask: 'Most likely result of this abnormality?',
     s: 'A family has a gene abnormality on **chromosome 21** encoding a **cell surface protein cleaved by proteases**. Affected members make more **hydrophobic fragments that aggregate into insoluble fibrils**.',
     w: {
       'chromosome 21': 'The amyloid precursor protein gene is on chromosome 21.',
@@ -306,7 +306,7 @@ export default [
   },
   {
     id: 'uwc_ne377', src: 'MWNE-377', chapter: 'uwc-ne-seiz', tag: 'Juvenile myoclonic epilepsy: valproate',
-    ask: 'What is the best initial treatment?',
+    ask: 'Best initial treatment?',
     s: 'A 15-year-old boy has 3 months of **sudden brief jerks of both arms soon after waking**, **worse with sleep deprivation**. They are **not suppressible or preceded by an urge**, and he has **never lost consciousness**. His **uncle has a seizure disorder**.',
     w: {
       'sudden brief jerks of both arms soon after waking': 'Morning myoclonic jerks are typical of juvenile myoclonic epilepsy.',
@@ -458,7 +458,7 @@ export default [
   },
   {
     id: 'uwc_ne383', src: 'MWNE-383', chapter: 'uwc-ne-onc', tag: 'Glioblastoma: hemorrhagic necrotic mass',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 62-year-old man has weeks of **headaches worse at night**, nausea and **progressive weakness**, then a **generalized seizure**. Autopsy shows a **poorly circumscribed, hemorrhagic, necrotic left hemisphere mass with midline shift**.',
     w: {
       'headaches worse at night': 'Night headaches suggest raised pressure from a mass.',
@@ -509,7 +509,7 @@ export default [
   },
   {
     id: 'uwc_ne385', src: 'MWNE-385', chapter: 'uwc-ne-onc', tag: 'Meningioma: whorls',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 45-year-old woman has a **generalized seizure** after **2 years of mild daily headaches worse at night**. Biopsy of an intracranial mass shows **syncytial nests in a whorled pattern with round laminated calcifications**.',
     w: {
       'generalized seizure': 'A mass pressing on the cortex can cause seizures.',
@@ -610,7 +610,7 @@ export default [
   },
   {
     id: 'uwc_ne390', src: 'MWNE-390', chapter: 'uwc-ne-trauma', tag: 'Diffuse axonal injury',
-    ask: 'What most likely caused these findings?',
+    ask: 'What caused these findings?',
     s: 'After a **high-speed motorcycle crash**, a 26-year-old man is **deeply comatose** despite a **normal head CT**. He dies; histology shows **widespread axonal swelling at the gray-white junction** with **alpha-synuclein and APP buildup**.',
     w: {
       'high-speed motorcycle crash': 'Rapid acceleration and deceleration shear axons.',
@@ -637,7 +637,7 @@ export default [
   },
   {
     id: 'uwc_ne391', src: 'MWNE-391', chapter: 'uwc-ne-onc', tag: 'CN VII compression: hyperacusis',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 55-year-old man has 2 months of **headaches worse in the morning and with straining** and **weakness of the whole left face** (cannot close his left eye). MRI shows a **posterior fossa mass compressing the left facial nerve root**.',
     w: {
       'headaches worse in the morning and with straining': 'Raised intracranial pressure from a mass worsens with Valsalva.',
@@ -694,7 +694,7 @@ export default [
   },
   {
     id: 'uwc_ne393', src: 'MWNE-393', chapter: 'uwc-ne-anat', tag: 'Median nerve in forearm: thumb opposition',
-    ask: 'Which movement is most likely impaired?',
+    ask: 'Which movement is impaired?',
     s: 'A 19-year-old man is **stabbed in the volar proximal forearm**. At surgery, the **nerve running between flexor digitorum superficialis and profundus is cut**.',
     w: {
       'stabbed in the volar proximal forearm': 'Deep flexor forearm injuries reach the median nerve.',

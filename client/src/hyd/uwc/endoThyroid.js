@@ -7,8 +7,8 @@ export default [
   // ── Thyroid function and hypothyroidism ────────────────────────────────
   {
     id: 'uwc_en205', src: 'EN-205', chapter: 'uwc-en-thyfx', tag: 'Congenital hypothyroidism',
-    ask: 'What is the most likely cause?',
-    s: 'A 2-month-old boy born in Eastern Europe is **increasingly floppy and feeding poorly**, rarely cries and is hard to wake. **Stools are every other day, small hard pellets.** He has a **large anterior fontanelle**, **macroglossia** and a **reducible umbilical hernia**. Nothing else is abnormal.',
+    ask: 'Most likely cause?',
+    s: 'A 2-month-old boy from Eastern Europe is **increasingly floppy and feeding poorly**, lethargic and rarely cries. **Stools are every other day, small hard pellets.** Exam: **large anterior fontanelle**, **macroglossia** and a **reducible umbilical hernia**.',
     w: {
       'increasingly floppy and feeding poorly': 'Hypotonia and lethargy from low thyroid hormone.',
       'Stools are every other day, small hard pellets.': 'Constipation from slow gut motility in hypothyroidism.',
@@ -35,7 +35,7 @@ export default [
   },
   {
     id: 'uwc_en418', src: 'EN-418', chapter: 'uwc-en-thyfx', tag: 'Thyroid dysgenesis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A boy born at 39 weeks has **TSH above normal** and **T4 below normal**. His **mother has no medical conditions**. **Length and weight are normal**, with **no malformations**.',
     w: {
       'TSH above normal': 'High TSH: primary (thyroid) hypothyroidism.',
@@ -87,7 +87,7 @@ export default [
   },
   {
     id: 'uwc_en233', src: 'EN-233', chapter: 'uwc-en-thyfx', tag: 'Transplacental antithyroid drug',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A newborn has **high TSH and low T4** on screening, with an **enlarged thyroid in the normal position** on ultrasound.',
     w: {
       'high TSH and low T4': 'Primary hypothyroidism in the newborn.',
@@ -276,7 +276,7 @@ export default [
   {
     id: 'uwc_en411', src: 'EN-411', chapter: 'uwc-en-thyfx', tag: 'Hypothyroidism and prolactin',
     ask: 'What is the mechanism of her raised prolactin?',
-    s: 'A 28-year-old woman has **no periods for 4 months** and **whitish discharge from both nipples**, with fatigue, low mood and weight gain. **No headaches or vision changes.** She has **thinning outer eyebrows**, an enlarged nontender thyroid and dry skin.',
+    s: '28-year-old woman: **no periods for 4 months** and **whitish discharge from both nipples**, with fatigue, low mood and weight gain. **No headaches or vision changes.** She has **thinning outer eyebrows**, an enlarged nontender thyroid and dry skin.',
     w: {
       'no periods for 4 months': 'Prolactin and hypothyroidism disrupt GnRH.',
       'whitish discharge from both nipples': 'Galactorrhea from high prolactin.',
@@ -308,7 +308,7 @@ export default [
   },
   {
     id: 'uwc_en268', src: 'EN-268', chapter: 'uwc-en-thyfx', tag: 'Euthyroid sick syndrome',
-    ask: 'What is the main cause of his low T3?',
+    ask: 'Main cause of his low T3?',
     s: 'A 72-year-old man in hospital with **pneumonia** develops **persistent sinus tachycardia**. Thyroid tests are shown.',
     w: {
       'pneumonia': 'Acute illness suppresses peripheral deiodinase.',
@@ -337,8 +337,8 @@ export default [
   },
   {
     id: 'uwc_en340', src: 'EN-340', chapter: 'uwc-en-thyfx', tag: 'Levothyroxine absorption',
-    ask: 'Why are his thyroid tests abnormal?',
-    s: 'A 6-month-old boy with **congenital hypothyroidism** has taken levothyroxine since 2 weeks. He takes **daily vitamin D and iron**. He has had hard stools, and his **length fell from the 60th to the 40th percentile**. Tests were **normal at 4 months**.',
+    ask: 'Why are thyroid tests now abnormal?',
+    s: 'A 6-month-old with **congenital hypothyroidism** has taken levothyroxine since age 2 weeks plus **daily vitamin D and iron**. Despite tests **normal at 4 months**, he develops constipation and his **length fell from the 60th to the 40th percentile**.',
     w: {
       'congenital hypothyroidism': 'He depends entirely on levothyroxine.',
       'daily vitamin D and iron': 'Iron binds levothyroxine and blocks its absorption.',
@@ -453,7 +453,7 @@ export default [
   },
   {
     id: 'uwc_en240', src: 'EN-240', chapter: 'uwc-en-thyfx', tag: 'Thyroid hormone resistance',
-    ask: 'What is the most likely cause of his thyroid results?',
+    ask: 'Most likely cause of his thyroid results?',
     s: 'A 7-year-old boy has a year of being **fidgety, impulsive and inattentive**, with **low weight**. His **thyroid is evenly enlarged** without bruit.',
     w: {
       'fidgety, impulsive and inattentive': 'Some tissues (heart, brain) still respond and act hyperthyroid.',
@@ -568,8 +568,8 @@ export default [
   },
   {
     id: 'uwc_en344', src: 'EN-344', chapter: 'uwc-en-hyper', tag: 'Treating Graves eye disease',
-    ask: 'The drug that helped her eyes acted on which process?',
-    s: 'A 28-year-old woman has 2 months of **eye irritation and double vision**, weight loss and palpitations. Pulse 110. Both eyes are **red with severe proptosis**. After 4 weeks of treatment her **eyes are better, with less proptosis and no redness**.',
+    ask: 'Which process did the eye treatment target?',
+    s: '28-year-old woman: 2 months of **eye irritation and double vision**, weight loss and palpitations. Pulse 110. Both eyes are **red with severe proptosis**. After 4 weeks of treatment her **eyes are better, with less proptosis and no redness**.',
     w: {
       'eye irritation and double vision': 'Active Graves ophthalmopathy with muscle swelling.',
       'red with severe proptosis': 'Inflamed orbital tissue: active disease.',
@@ -672,7 +672,7 @@ export default [
   },
   {
     id: 'uwc_en417', src: 'EN-417', chapter: 'uwc-en-hyper', tag: 'Thionamide agranulocytosis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 22-year-old woman has a few days of fatigue and a **very sore throat**. She **recently started an antithyroid drug for Graves disease**. **Temperature 38.9 C**, pulse 130. Her throat has **shallow ulcers**. **No tremor.**',
     w: {
       'very sore throat': 'Sore throat with fever on a thionamide means agranulocytosis until proven otherwise.',
@@ -729,7 +729,7 @@ export default [
   },
   {
     id: 'uwc_en367', src: 'EN-367', chapter: 'uwc-en-hyper', tag: 'Subacute thyroiditis',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 25-year-old woman had a **cold a month ago**. For **2 weeks** she has had **anterior neck pain**, mild **fever**, palpitations and sweating. Pulse 110. Her **thyroid is tender and diffusely enlarged**.',
     w: {
       'cold a month ago': 'Subacute thyroiditis follows a viral illness.',
@@ -760,8 +760,8 @@ export default [
   },
   {
     id: 'uwc_en379', src: 'EN-379', chapter: 'uwc-en-hyper', tag: 'De Quervain thyroiditis',
-    ask: 'What would a thyroid biopsy show?',
-    s: 'A 34-year-old woman has a week of mood swings and tremor, with **anterior neck pain radiating to the ears, worse on swallowing**. A **flu-like illness came a few weeks earlier**. Pulse 105. The **thyroid is very tender**, and the scan shows **low uptake throughout**.',
+    ask: 'Expected thyroid biopsy finding?',
+    s: 'A 34-year-old woman reports a week of tremor, mood swings and **anterior neck pain radiating to the ears, worse on swallowing**. A **flu-like illness came a few weeks earlier**. Pulse 105. The **thyroid is very tender**. Scan: **low uptake throughout**.',
     w: {
       'anterior neck pain radiating to the ears, worse on swallowing': 'A painful thyroid: subacute thyroiditis.',
       'flu-like illness came a few weeks earlier': 'A viral illness weeks before: the usual trigger.',
@@ -789,7 +789,7 @@ export default [
   },
   {
     id: 'uwc_en415', src: 'EN-415', chapter: 'uwc-en-hyper', tag: 'Postpartum thyroiditis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 29-year-old woman has weight loss, fatigue and sweating with **no neck pain**, **2 months after giving birth**. Pulse 110. Her **thyroid is mildly enlarged and nontender**. **TSH receptor antibodies are negative.**',
     w: {
       'no neck pain': 'A painless gland, unlike subacute thyroiditis.',
@@ -820,7 +820,7 @@ export default [
   },
   {
     id: 'uwc_en325', src: 'EN-325', chapter: 'uwc-en-hyper', tag: 'TSH-secreting adenoma',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 41-year-old man has 4 months of **fatigue, headache, weight loss, sweating and palpitations**. He has lid lag, a fine tremor and a **mildly, evenly enlarged thyroid**.',
     w: {
       'fatigue, headache, weight loss, sweating and palpitations': 'Thyrotoxicosis plus headache: a pituitary mass.',
@@ -904,7 +904,7 @@ export default [
   // ── Nodules, cancer and MEN ─────────────────────────────────────────────
   {
     id: 'uwc_en253', src: 'EN-253', chapter: 'uwc-en-thyca', tag: 'Papillary thyroid carcinoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A well 61-year-old woman has a **neck lump**: a 2 cm hypoechoic left thyroid nodule with **increased central blood flow**. **TSH is normal.** FNA shows **large, overlapping nuclei with finely dispersed chromatin**, and **many intranuclear inclusions and nuclear grooves**.',
     w: {
       'neck lump': 'A thyroid nodule needing evaluation.',
@@ -958,7 +958,7 @@ export default [
   },
   {
     id: 'uwc_en403', src: 'EN-403', chapter: 'uwc-en-thyca', tag: 'Medullary thyroid carcinoma',
-    ask: 'What is the most likely microscopic finding?',
+    ask: 'Most likely microscopic finding?',
     s: 'A 30-year-old man has a **neck lump**: a 3 cm right thyroid nodule. He recently had a **pheochromocytoma removed**, and his **father died of thyroid cancer in his 30s**.',
     w: {
       'neck lump': 'A thyroid nodule that turned out to be cancer.',
@@ -1008,7 +1008,7 @@ export default [
   },
   {
     id: 'uwc_en363', src: 'EN-363', chapter: 'uwc-en-thyca', tag: 'MEN 2B',
-    ask: 'Which condition does he most likely have?',
+    ask: 'Most likely condition?',
     s: 'A **14-year-old boy** has **painless, soft, flesh-colored bumps on his lips and tongue**. He had a **total thyroidectomy 5 years ago** for a thyroid mass. He is **tall and slender with long limbs and fingers**. **Eye exam is normal.**',
     w: {
       '14-year-old boy': 'MEN 2B presents in childhood or adolescence.',
@@ -1115,7 +1115,7 @@ export default [
   {
     id: 'uwc_en387', src: 'EN-387', chapter: 'uwc-en-thyca', tag: 'Gastrinoma in MEN 1',
     ask: 'Which personal or family history should be asked about?',
-    s: 'A 40-year-old man has **months of burning epigastric pain**, nausea and watery diarrhea, poorly helped by antacids. He has **microcytic anemia** with occult blood. Endoscopy shows **prominent gastric folds and many ulcers in the duodenum and upper jejunum**.',
+    s: '40-year-old man: **months of burning epigastric pain**, nausea and watery diarrhea, poorly helped by antacids. He has **microcytic anemia** with occult blood. Endoscopy shows **prominent gastric folds and many ulcers in the duodenum and upper jejunum**.',
     w: {
       'months of burning epigastric pain': 'Refractory peptic ulcer disease.',
       'microcytic anemia': 'Chronic GI blood loss from ulcers.',

@@ -62,7 +62,7 @@ export default [
   },
   {
     id: 'uwc_gi164', src: 'MWGI-164', chapter: 'uwc-gi-liver', tag: 'PBC biopsy: florid duct lesions',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 45-year-old woman has **itching, fatigue and jaundice** with hepatomegaly. **ALP and GGT are high**. Biopsy shows **lymphocytes in the portal triads with granulomatous destruction of interlobular bile ducts**.',
     w: {
       'itching, fatigue and jaundice': 'Itching and fatigue are early signs of PBC.',
@@ -166,7 +166,7 @@ export default [
   },
   {
     id: 'uwc_gi168', src: 'MWGI-168', chapter: 'uwc-gi-inf', tag: 'GI Kaposi sarcoma',
-    ask: 'What most likely causes his diarrhea?',
+    ask: 'What causes his diarrhea?',
     s: 'A 46-year-old man with **HIV, CD4 50** has a month of **bloody diarrhea and weight loss**. Colonoscopy shows **hemorrhagic polypoid lesions** of **spindle cells and small blood vessels**.',
     w: {
       'HIV, CD4 50': 'Advanced HIV allows HHV-8 tumors.',
@@ -218,7 +218,7 @@ export default [
   },
   {
     id: 'uwc_gi170', src: 'MWGI-170', chapter: 'uwc-gi-inf', tag: 'Pseudomembranous colitis perforation',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A man with **HIV** has **fever, cramps and watery diarrhea**, then **free air** and a **dilated, red colon with a perforation**. Histology shows **a layer of fibrin, inflammatory cells and dead epithelium over the mucosa**.',
     w: {
       'HIV': 'Hospitalization and antibiotics are common in HIV.',
@@ -245,7 +245,7 @@ export default [
   },
   {
     id: 'uwc_gi171', src: 'MWGI-171', chapter: 'uwc-gi-nutr', tag: 'Vitamin E deficiency: bile acid problem',
-    ask: 'What most likely causes her deficiency?',
+    ask: 'What causes her deficiency?',
     s: 'A 60-year-old woman with a **normal diet** has **ataxia, hyporeflexia and loss of vibration sense**, with **hemolytic anemia** and normal-looking red cells and neutrophils.',
     w: {
       'normal diet': 'A deficiency despite good intake suggests malabsorption.',
@@ -475,7 +475,7 @@ export default [
   },
   {
     id: 'uwc_gi180', src: 'MWGI-180', chapter: 'uwc-gi-liver', tag: 'Liver masses: metastases most common',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 53-year-old man has **4 months of anorexia and 14-kg weight loss** with **nontender hepatomegaly** and **high ALP**. CT shows **multiple hypodense liver masses**.',
     w: {
       '4 months of anorexia and 14-kg weight loss': 'Rapid weight loss with anorexia suggests cancer.',
@@ -626,7 +626,7 @@ export default [
   },
   {
     id: 'uwc_gi187', src: 'MWGI-187', chapter: 'uwc-gi-eso', tag: 'Silent GERD: nocturnal cough',
-    ask: 'What most likely caused his symptoms?',
+    ask: 'What caused his symptoms?',
     s: 'A 53-year-old man has **nocturnal cough**. Esophageal biopsy shows **elongated lamina propria papillae with scattered eosinophils and neutrophils**. It **resolves after 2 weeks of pantoprazole**.',
     w: {
       'nocturnal cough': 'GERD can cause cough without heartburn.',
@@ -676,7 +676,7 @@ export default [
   },
   {
     id: 'uwc_gi189', src: 'MWGI-189', chapter: 'uwc-gi-colon', tag: 'Villous adenoma: mucoid diarrhea, low potassium',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 60-year-old unscreened woman has **profuse mucoid diarrhea that persists without eating**, with **low potassium** and **microcytic anemia**. Colonoscopy shows a **2.5-cm cauliflower-like sigmoid mass**.',
     w: {
       'profuse mucoid diarrhea that persists without eating': 'Villous adenomas secrete mucus and fluid.',
@@ -702,7 +702,7 @@ export default [
   },
   {
     id: 'uwc_gi190', src: 'MWGI-190', chapter: 'uwc-gi-bowel', tag: 'Short bowel syndrome',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 45-year-old man with **Crohn disease and several bowel resections** has **watery diarrhea soon after eating** and weight loss. He has **reduced vibration and position sense** and **macrocytic anemia with low B12**.',
     w: {
       'Crohn disease and several bowel resections': 'Repeated resections remove absorptive bowel.',
@@ -756,7 +756,7 @@ export default [
   },
   {
     id: 'uwc_gi192', src: 'MWGI-192', chapter: 'uwc-gi-bowel', tag: 'Whipple disease: antibiotics',
-    ask: 'What is the most appropriate treatment?',
+    ask: 'Most appropriate treatment?',
     s: 'A 45-year-old man has **a year of abdominal pain, greasy stools and weight loss** after **years of knee and wrist pain**. Duodenal biopsy shows **lamina propria macrophages full of PAS-positive inclusions**.',
     w: {
       'a year of abdominal pain, greasy stools and weight loss': 'Whipple disease causes malabsorption.',

@@ -194,7 +194,7 @@ export default [
   },
   {
     id: 'uwc_mi123', src: 'MWMI-123', chapter: 'uwc-mi-virus', tag: 'CMV colitis: herpesvirus reactivation',
-    ask: 'What is the most likely cause of the GI symptoms?',
+    ask: 'Most likely cause of the GI symptoms?',
     s: 'An AIDS patient with CD4 of 38 has colitis; biopsy shows **enlarged endothelial cells with basophilic intranuclear inclusions** (CMV).',
     w: {
       'enlarged endothelial cells with basophilic intranuclear inclusions': 'Large cells with owl-eye inclusions indicate CMV.',
@@ -379,7 +379,7 @@ export default [
   },
   {
     id: 'uwc_mi131', src: 'MWMI-131', chapter: 'uwc-mi-para', tag: 'Malaria: primaquine for relapse',
-    ask: 'What is the main effect of adding primaquine?',
+    ask: 'Main effect of adding primaquine?',
     s: 'A traveler to Latin America has **fever every 48 hours** with Giemsa red-cell inclusions; chloroquine and primaquine are prescribed.',
     w: {
       'fever every 48 hours': 'Tertian fever paroxysms suggest P vivax or P ovale, which form hypnozoites.',
@@ -402,7 +402,7 @@ export default [
   },
   {
     id: 'uwc_mi132', src: 'MWMI-132', chapter: 'uwc-mi-fungi', tag: 'Invasive aspergillosis',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'After chemotherapy, a man with **profound neutropenia** has a dense right-upper-lobe infiltrate and biopsy grows mold with **septate hyphae branching at acute angles**.',
     w: {
       'profound neutropenia': 'Prolonged deep neutropenia predisposes to invasive mold infection.',
@@ -426,7 +426,7 @@ export default [
   },
   {
     id: 'uwc_mi133', src: 'MWMI-133', chapter: 'uwc-mi-gpos', tag: 'S aureus: nasal colonization',
-    ask: 'What most likely predisposed to recurrent infections?',
+    ask: 'What predisposed to recurrent infections?',
     s: 'A young man has **recurrent skin abscesses**; Gram stain shows **gram-positive cocci in clusters** (S aureus).',
     w: {
       'recurrent skin abscesses': 'Recurrent abscesses with S aureus suggest persistent colonization.',
@@ -502,7 +502,7 @@ export default [
   },
   {
     id: 'uwc_mi136', src: 'MWMI-136', chapter: 'uwc-mi-gneg', tag: 'Catheter UTI: Pseudomonas',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A paraplegic man with an indwelling catheter has pyelonephritis; cultures grow **non-lactose-fermenting, oxidase-positive gram-negative rods**.',
     w: {
       'non-lactose-fermenting, oxidase-positive gram-negative rods': 'Non-lactose-fermenting, oxidase-positive gram-negative rods are Pseudomonas aeruginosa.',
@@ -526,7 +526,7 @@ export default [
   },
   {
     id: 'uwc_mi137', src: 'MWMI-137', chapter: 'uwc-mi-atyp', tag: 'LGV: Chlamydia trachomatis',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A man had a **painless penile ulcer that healed**, then developed **painful draining inguinal buboes**; scrapings show cytoplasmic inclusion bodies.',
     w: {
       'painless penile ulcer that healed': 'A transient painless genital ulcer precedes lymphogranuloma venereum.',
@@ -574,7 +574,7 @@ export default [
   },
   {
     id: 'uwc_mi139', src: 'MWMI-139', chapter: 'uwc-mi-gneg', tag: 'Lyme: erythema migrans',
-    ask: 'What is the most likely underlying cause of the rash?',
+    ask: 'Most likely underlying cause of the rash?',
     s: 'A man has a mildly pruritic **annular thigh rash with central clearing** (erythema migrans).',
     w: {
       'annular thigh rash with central clearing': 'A target-like annular rash with central clearing is erythema migrans of early Lyme disease.',
@@ -740,7 +740,7 @@ export default [
   },
   {
     id: 'uwc_mi146', src: 'MWMI-146', chapter: 'uwc-mi-atyp', tag: 'Ehrlichiosis: morulae',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'After deer-hunting tick bites in Arkansas, a man has fever, leukopenia, thrombocytopenia and **mulberry-shaped intracytoplasmic inclusions in monocytes** (morulae).',
     w: {
       'mulberry-shaped intracytoplasmic inclusions in monocytes': 'Morulae in monocytes indicate Ehrlichia chaffeensis.',
@@ -809,7 +809,7 @@ export default [
   },
   {
     id: 'uwc_mi149', src: 'MWMI-149', chapter: 'uwc-mi-clin', tag: 'Neutropenic fever: gram-negative sepsis',
-    ask: 'What is the most likely cause of this condition?',
+    ask: 'Most likely cause?',
     s: 'A chemotherapy patient has **neutropenic fever** with abrupt onset of **hypotension and tachycardia** and no identifiable focus.',
     w: {
       'neutropenic fever': 'Fever with an absolute neutrophil count under 500 is neutropenic fever.',
@@ -856,7 +856,7 @@ export default [
   },
   {
     id: 'uwc_mi151', src: 'MWMI-151', chapter: 'uwc-mi-gpos', tag: 'Rheumatic fever: molecular mimicry',
-    ask: 'What is the most likely mechanism?',
+    ask: 'Most likely mechanism?',
     s: 'A boy has **Sydenham chorea**, a new murmur and **erythema marginatum** after group A strep infection (acute rheumatic fever).',
     w: {
       'Sydenham chorea': 'Chorea after streptococcal infection is a feature of acute rheumatic fever.',

@@ -32,7 +32,7 @@ export default {
     ["What can Entamoeba histolytica trophozoites contain? Ingested red blood cells.", 'AQB:AQB-GI-B1-Q14'],
   ],
   uwc_gi071: [
-    ['If both parents carry Wilson disease, what is each child’s risk? 25%.', 'AQB:AQB-GEN-B3-Q29', 'PU:s1-x44-29'],
+    ['If both parents carry Wilson disease, what is each child\'s risk? 25%.', 'AQB:AQB-GEN-B3-Q29', 'PU:s1-x44-29'],
     ["What happens to urinary copper in Wilson disease? It increases.", 'PU:s1-x138-49', 'MW:NE-053', 'MW:MWNE-061', 'MRX:MRX-1313'],
     ["How does penicillamine remove copper? Chelation increases urinary excretion.", 'MW:MWGI-293', 'MW:NP-022', 'MRX:MRX-1882'],
     ["How does excess copper damage cells? Free radical formation.", 'MW:NE-053'],
@@ -61,7 +61,7 @@ export default {
   uwc_gi075: [
     ['Where does E-cadherin connect adjacent cells? Adherens junctions.', 'PU:s1-2014-531', 'PU:s1-x17-57'],
     ["Which cancers can show signet-ring cells? Diffuse gastric and lobular breast carcinomas.", 'PU:s1-x115-77', 'PU:s1-2014-249', 'PU:s1-x17-57'],
-    ["What is Virchow’s node? The left supraclavicular lymph node.", 'MRX:MRX-1242', 'MRX:MRX-388', 'MRX:MRX-1319'],
+    ["What is Virchow's node? The left supraclavicular lymph node.", 'MRX:MRX-1242', 'MRX:MRX-388', 'MRX:MRX-1319'],
     ["Which gastric adenocarcinoma forms glands? Intestinal type.", 'AQB:AQB-GI-B1-Q35', 'AQB:AQB-GI-B1-Q27', 'MW:MWGI-038'],
     ["Why biopsy a suspicious gastric ulcer? To exclude malignancy.", 'MW:MWGI-287'],
   ],
@@ -141,7 +141,7 @@ export default {
     ["How does lactulose reduce ammonia? It traps ammonium and speeds stool passage.", 'MW:BC-156', 'PU:s1-x48-7', 'MRX:MRX-2062'],
   ],
   uwc_gi087: [
-    ['Where does a Zenker diverticulum form? Through Killian’s triangle above the cricopharyngeus.', 'PU:s1-x28-103', 'AQB:AQB-GI-B2-Q31'],
+    ['Where does a Zenker diverticulum form? Through Killian\'s triangle above the cricopharyngeus.', 'PU:s1-x28-103', 'AQB:AQB-GI-B2-Q31'],
     ["What drives a pulsion diverticulum? High pressure inside the lumen.", 'AQB:AQB-GI-B2-Q31'],
     ["Which cranial nerve supplies the inferior pharyngeal constrictor? The vagus nerve.", 'AQB:AQB-NEURO-B4-Q39'],
     ["What is a persistent lump sensation without structural obstruction called? Globus sensation.", 'MRX:MRX-488'],

@@ -41,8 +41,8 @@ export default [
   },
   {
     id: 'uwc_np059', src: 'NP-059', chapter: 'uwc-np-phys', tag: 'Loop diuretic ototoxicity',
-    ask: 'Which drug?',
-    s: 'A 72-year-old woman has had **trouble hearing for 2 days**. It was normal on admission a week ago for **dyspnea, orthopnea and swelling of both legs**, which are improving with treatment. She has hypertension, heart failure and **chronic kidney disease**. Exam: moderate **bilateral sensorineural hearing loss**.',
+    ask: 'Which drug is responsible?',
+    s: 'A 72-year-old woman reports **trouble hearing for 2 days** after a week of treatment for **dyspnea, orthopnea and swelling of both legs**. Hearing was normal on admission. History: hypertension, heart failure and **chronic kidney disease**. Exam: moderate **bilateral sensorineural hearing loss**.',
     w: {
       'trouble hearing for 2 days': 'New hearing loss soon after starting a drug points to ototoxicity.',
       'dyspnea, orthopnea and swelling of both legs': 'Fluid overload from heart failure is treated with IV diuretics.',
@@ -74,7 +74,7 @@ export default [
   {
     id: 'uwc_np067', src: 'NP-067', chapter: 'uwc-np-phys', tag: 'Mannitol pulmonary oedema',
     ask: 'Cause?',
-    s: 'A 62-year-old man is barely rousable after a car crash. BP 160/90, HR 50, RR 10. Imaging: **diffuse axonal injury and cerebral edema**, no hematoma. He gets **IV mannitol** for raised intracranial pressure. Thirty minutes later he has **tachypnea and hypoxemia**; chest x-ray shows **new bilateral interstitial infiltrates**.',
+    s: 'A 62-year-old man barely responds after a crash. BP 160/90, HR 50, RR 10. Imaging: **diffuse axonal injury and cerebral edema** without hematoma. Thirty minutes after **IV mannitol** he develops **tachypnea and hypoxemia** and **new bilateral interstitial infiltrates**.',
     w: {
       'diffuse axonal injury and cerebral edema': 'Raised intracranial pressure is treated with an osmotic diuretic.',
       'IV mannitol': 'Mannitol pulls water out of cells into the blood before the kidney excretes it.',
@@ -134,7 +134,7 @@ export default [
   {
     id: 'uwc_np101', src: 'NP-101', chapter: 'uwc-np-phys', tag: 'Mirabegron',
     ask: 'Best drug effect?',
-    s: 'An 80-year-old woman has worsening **urge incontinence**: she leaks right after the urge, often too late to reach the toilet, and has nocturia. She has new **mild cognitive impairment** but lives independently with her husband\'s help. Pelvic exam: vaginal atrophy. **No leak with coughing or Valsalva**. PVR and urinalysis are normal.',
+    s: 'An 80-year-old woman has worsening **urge incontinence**, nocturia and new **mild cognitive impairment**. She lives independently with help. Vaginal atrophy. **No leak with coughing or Valsalva**. Normal PVR and urinalysis.',
     w: {
       'urge incontinence': 'An overactive detrusor contracts too early, before the bladder is full.',
       'mild cognitive impairment': 'Anticholinergics worsen confusion in the elderly.',
@@ -327,7 +327,7 @@ export default [
   },
   {
     id: 'uwc_np202', src: 'NP-202', chapter: 'uwc-np-phys', tag: 'Acetazolamide with loop',
-    ask: 'What most likely prompted the added drug?',
+    ask: 'Why add the drug?',
     s: 'A 68-year-old man with COPD, pulmonary hypertension and cor pulmonale has a week of **increasing leg and abdominal swelling**. Hypertension, gout. Ascites, abdominal wall and leg edema. He starts an **IV loop diuretic**; 2 days later **acetazolamide is added**.',
     w: {
       'increasing leg and abdominal swelling': 'Right heart failure causes fluid overload.',
@@ -420,7 +420,7 @@ export default [
   {
     id: 'uwc_np062', src: 'NP-062', chapter: 'uwc-np-phys', tag: 'Kidney in heart failure',
     ask: 'Compared with normal, which is most likely present?',
-    s: 'A 44-year-old man has fatigue and lethargy, with 2 weeks of worsening exertional dyspnea after a respiratory illness a month ago. **BP 100/70**, HR 95. **Displaced apical impulse, S3 and bibasilar crackles**. **Cold hands and feet**, 1+ leg swelling.',
+    s: '44-year-old man: fatigue and lethargy, with 2 weeks of worsening exertional dyspnea after a respiratory illness a month ago. **BP 100/70**, HR 95. **Displaced apical impulse, S3 and bibasilar crackles**. **Cold hands and feet**, 1+ leg swelling.',
     w: {
       'BP 100/70': 'A low-normal pressure with heart failure means poor forward flow.',
       'Displaced apical impulse, S3 and bibasilar crackles': 'A dilated, failing left ventricle, likely viral myocarditis.',
@@ -809,8 +809,8 @@ export default [
   // ── Obstruction and urinary tract ──────────────────────────────────────
   {
     id: 'uwc_np048', src: 'NP-048', chapter: 'uwc-np-stones', tag: 'Ureteric injury',
-    ask: 'What explains the flank mass?',
-    s: 'A 46-year-old woman with invasive cervical cancer has a **total abdominal hysterectomy with removal of both tubes and ovaries**, plus **enlarged pelvic lymph nodes**. A week later she has **left flank pain spreading to the groin**. A **ballotable left flank mass** is felt.',
+    ask: 'Cause of the mass?',
+    s: 'A 46-year-old woman with invasive cervical cancer undergoes **total abdominal hysterectomy with removal of both tubes and ovaries** and resection of **enlarged pelvic lymph nodes**. One week later: **left flank pain spreading to the groin** and a **ballotable left flank mass**.',
     w: {
       'total abdominal hysterectomy with removal of both tubes and ovaries': 'The ureter runs right beside the uterine artery and ovarian vessels and can be tied or cut.',
       'enlarged pelvic lymph nodes': 'Dissecting along the pelvic vessels puts the ureter at risk.',
@@ -1043,8 +1043,8 @@ export default [
   },
   {
     id: 'uwc_np124', src: 'NP-124', chapter: 'uwc-np-stones', tag: 'BPH and UTI',
-    ask: 'His condition carries an increased risk of what?',
-    s: 'A 68-year-old man has lower abdominal pain and nausea and **has not urinated in over 24 hours**. For a year he has had **hesitancy and incomplete emptying**. BP 150/90. Tender, full suprapubic area. **Enlarged, smooth prostate**. A catheter **drains 800 mL**, and the next day his creatinine improves.',
+    ask: 'Which complication is more likely?',
+    s: 'A 68-year-old man with a year of **hesitancy and incomplete emptying** **has not urinated in over 24 hours**. Suprapubic tenderness, BP 150/90. **Enlarged, smooth prostate**. A catheter **drains 800 mL**; creatinine improves the next day.',
     w: {
       'has not urinated in over 24 hours': 'Acute urinary retention: the bladder cannot empty.',
       'hesitancy and incomplete emptying': 'Chronic outlet obstruction leaves stagnant urine in the bladder.',
@@ -1205,8 +1205,8 @@ export default [
   },
   {
     id: 'uwc_np160', src: 'NP-160', chapter: 'uwc-np-stones', tag: 'Reflux nephropathy',
-    ask: 'Most likely cause of her condition?',
-    s: 'A 12-year-old girl, new to the US with no routine care, has **high blood pressure** on repeated readings. She has had **several bouts of fever and abdominal pain** treated with antibiotics without a prescription. Ultrasound: **dilated calyces with cortical scarring in both kidneys, mostly at the poles**.',
+    ask: 'Most likely cause?',
+    s: 'A 12-year-old girl without routine care has persistent **high blood pressure** after **several bouts of fever and abdominal pain** treated with nonprescription antibiotics. Ultrasound: **dilated calyces with cortical scarring in both kidneys, mostly at the poles**.',
     w: {
       'high blood pressure': 'Scarred kidneys release renin.',
       'several bouts of fever and abdominal pain': 'Repeated untreated pyelonephritis in childhood.',
@@ -1238,8 +1238,8 @@ export default [
   },
   {
     id: 'uwc_np192', src: 'NP-192', chapter: 'uwc-np-stones', tag: 'Transplant ureter blood supply',
-    ask: 'Which artery most likely supplies the healthy segment?',
-    s: 'A 45-year-old man gets a **kidney transplant** in the right iliac fossa; the ureter is joined to his bladder. On day 6 he has fever and right lower abdominal pain; a pelvic fluid collection is leaking urine. The **ureter is dead next to the bladder**, but its **upper part looks normal**.',
+    ask: 'Which artery supplies the viable segment?',
+    s: 'On day 6 after a right iliac **kidney transplant**, a 45-year-old man develops fever, pelvic pain and a urine leak. The **ureter is dead next to the bladder**; its **upper part looks normal**.',
     w: {
       'kidney transplant': 'Only the donor kidney\'s own vessels come with the graft.',
       'ureter is dead next to the bladder': 'The lower ureter normally gets branches from pelvic arteries that were cut.',

@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'uwc_ne304', src: 'MWNE-304', chapter: 'uwc-ne-rx', tag: 'Donepezil: symptomatic only',
-    ask: 'What is the most likely effect of the prescribed drug?',
+    ask: 'Most likely effect of the prescribed drug?',
     s: 'A 72-year-old woman has 2-3 years of **progressive forgetfulness** and recently **got lost driving in her own neighborhood**. She is started on an **oral cholinesterase inhibitor**.',
     w: {
       'progressive forgetfulness': 'Gradual memory loss suggests Alzheimer disease.',
@@ -54,7 +54,7 @@ export default [
   },
   {
     id: 'uwc_ne305', src: 'MWNE-305', chapter: 'uwc-ne-rx', tag: 'Painful diabetic neuropathy: amitriptyline',
-    ask: 'What is the best initial drug for his symptoms?',
+    ask: 'Best initial drug?',
     s: 'A 58-year-old man with **8 years of diabetes** has a year of **tingling then burning, stabbing pain in his feet**, worse when sheets touch his skin. **Touch causes burning pain**, **toe vibration sense is lost** and **ankle reflexes are absent**.',
     w: {
       '8 years of diabetes': 'Long-standing diabetes causes distal symmetric polyneuropathy.',
@@ -82,8 +82,8 @@ export default [
   },
   {
     id: 'uwc_ne306', src: 'MWNE-306', chapter: 'uwc-ne-degen', tag: 'Transient global amnesia: hippocampus',
-    ask: 'Temporary dysfunction of which structure best explains this?',
-    s: 'A 65-year-old woman suddenly becomes confused and **keeps asking "What happened?"**. She knows her birth date and address but **cannot retain new information for more than a few minutes**. Exam, labs and CT are normal, and she **returns to normal 2 hours later**.',
+    ask: 'Which structure transiently malfunctioned?',
+    s: 'A 65-year-old woman becomes confused and **keeps asking "What happened?"** She recalls personal details but **cannot retain new information for more than a few minutes**. Examination, labs and CT are normal. She **returns to normal 2 hours later**.',
     w: {
       'keeps asking "What happened?"': 'Repetitive questioning is the hallmark of transient global amnesia.',
       'cannot retain new information for more than a few minutes': 'Inability to form new memories is anterograde amnesia.',
@@ -235,7 +235,7 @@ export default [
   },
   {
     id: 'uwc_ne312', src: 'MWNE-312', chapter: 'uwc-ne-onc', tag: 'Parasagittal meningioma',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 43-year-old right-handed woman has **progressively worsening neurologic symptoms**. MRI shows a **well-circumscribed parasagittal tumor attached to the falx over the right parietal lobe**.',
     w: {
       'progressively worsening neurologic symptoms': 'Slow progression fits a benign growing tumor.',
@@ -284,7 +284,7 @@ export default [
   },
   {
     id: 'uwc_ne314', src: 'MWNE-314', chapter: 'uwc-ne-onc', tag: 'Spinal meningioma',
-    ask: 'What is the most likely cell of origin?',
+    ask: 'Most likely cell of origin?',
     s: 'A 65-year-old woman has 5 months of **spastic leg weakness with brisk reflexes and bilateral Babinski signs**. MRI shows a **2-cm round, intensely enhancing intradural extramedullary mass at T12**.',
     w: {
       'spastic leg weakness with brisk reflexes and bilateral Babinski signs': 'Upper motor neuron signs in the legs mean thoracic cord compression.',
@@ -333,7 +333,7 @@ export default [
   },
   {
     id: 'uwc_ne316', src: 'MWNE-316', chapter: 'uwc-ne-inf', tag: 'TB meningitis: basal exudate',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 55-year-old man **with HIV** has **3 weeks of headache, fever and vomiting** and dies. Autopsy shows a **thick gelatinous exudate at the base of the brain**, **marked ventriculomegaly** and **frontal infarcts**, without masses.',
     w: {
       'with HIV': 'Immunosuppression raises the risk of disseminated TB.',
@@ -491,7 +491,7 @@ export default [
   },
   {
     id: 'uwc_ne323', src: 'MWNE-323', chapter: 'uwc-ne-inf', tag: 'Cryptococcus: capsule halos',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A 38-year-old man has days of **headache, vomiting and confusion** then a **generalized seizure**, with fever, **papilledema** and **neck stiffness**. He dies; brain histology shows **round yeast surrounded by clear halos**.',
     w: {
       'headache, vomiting and confusion': 'These suggest meningoencephalitis.',
@@ -518,7 +518,7 @@ export default [
   },
   {
     id: 'uwc_ne324', src: 'MWNE-324', chapter: 'uwc-ne-inf', tag: 'West Nile: flaccid weakness',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A 7-year-old boy has fever, headache, vomiting and confusion. His parents saw **several dead birds in the neighborhood**. He has neck stiffness and **right leg weakness with fasciculations**. CSF shows **200 white cells, mostly lymphocytes**.',
     w: {
       'several dead birds in the neighborhood': 'Birds are the reservoir for West Nile virus.',
@@ -544,7 +544,7 @@ export default [
   {
     id: 'uwc_ne325', src: 'MWNE-325', chapter: 'uwc-ne-degen', tag: 'Friedreich ataxia mimic: vitamin E',
     ask: 'Which condition most closely resembles his disease neurologically?',
-    s: 'A 16-year-old boy has years of **worsening gait instability, dysmetria and dysarthria**; his **brother had the same and died at 21**. He has **leg weakness, lost reflexes, position and vibration sense**. MRI shows **posterior column and spinocerebellar tract degeneration**.',
+    s: '16-year-old boy: years of **worsening gait instability, dysmetria and dysarthria**; his **brother had the same and died at 21**. He has **leg weakness, lost reflexes, position and vibration sense**. MRI shows **posterior column and spinocerebellar tract degeneration**.',
     w: {
       'worsening gait instability, dysmetria and dysarthria': 'Progressive ataxia in a teen suggests Friedreich ataxia.',
       'brother had the same and died at 21': 'An affected sibling fits autosomal recessive inheritance.',
@@ -569,7 +569,7 @@ export default [
   },
   {
     id: 'uwc_ne327', src: 'MWNE-327', chapter: 'uwc-ne-degen', tag: 'Delirium: antihistamine',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 68-year-old man has 2 days of **seeing strangers in the house**, being **intermittently confused, hard to rouse and distractible**. His **seasonal allergies flared** after moving in with his daughter 2 weeks ago. Exam and labs are otherwise normal.',
     w: {
       'seeing strangers in the house': 'Visual hallucinations are common in delirium.',
@@ -621,7 +621,7 @@ export default [
   },
   {
     id: 'uwc_ne329', src: 'MWNE-329', chapter: 'uwc-ne-rx', tag: 'Cluster headache',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 34-year-old man who smokes is woken by **unbearable throbbing pain around his right eye**. He has had several **20-30 minute attacks this week**. He is **restless and pacing**, with **right conjunctival injection and miosis**.',
     w: {
       'unbearable throbbing pain around his right eye': 'Severe one-sided periorbital pain is cluster headache.',

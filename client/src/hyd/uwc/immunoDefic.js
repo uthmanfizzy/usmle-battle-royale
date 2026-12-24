@@ -33,7 +33,7 @@ export default [
   },
   {
     id: 'uwc_im109', src: 'IM-109', chapter: 'uwc-im-defic', tag: 'SCID',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 7-month-old boy has **oral thrush**, **3 ear infections and 2 admissions for bronchiolitis**, chronic loose stools and poor growth. Heart exam is normal. Electrophoresis shows **very low gamma globulin**; x-ray shows **no thymic shadow**.',
     w: {
       'oral thrush': 'Mucocutaneous Candida points to a T cell defect.',
@@ -119,7 +119,7 @@ export default [
   },
   {
     id: 'uwc_im121', src: 'IM-121', chapter: 'uwc-im-defic', tag: 'CD40L deficiency',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 13-month-old boy has **severe watery diarrhea**, past **bronchiolitis** and **pneumococcal pneumonia needing ICU at 8 months**, and **6 months of poor growth**. His stimulated CD4 T cells show **near absence of CD40 ligand**.',
     w: {
       'severe watery diarrhea': 'Cryptosporidium diarrhea is typical of hyper-IgM syndrome.',
@@ -250,7 +250,7 @@ export default [
   },
   {
     id: 'uwc_im087', src: 'IM-087', chapter: 'uwc-im-defic', tag: 'Wiskott-Aldrich syndrome',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 12-month-old boy has an **eczema-like rash** and **several severe respiratory infections needing admission**. Platelets are **small and misshapen** on the smear.',
     w: {
       'eczema-like rash': 'Eczema is one part of the Wiskott-Aldrich triad.',
@@ -570,7 +570,7 @@ export default [
   },
   {
     id: 'uwc_im042', src: 'IM-042', chapter: 'uwc-im-hyper', tag: 'Direct mast cell activation',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 42-year-old woman on hemodialysis gets **IV vancomycin** and ceftazidime. **During the vancomycin infusion** she has **burning, itching and a red rash on the face and neck**. Vital signs are unchanged. She has **never had these antibiotics**.',
     w: {
       'IV vancomycin': 'Fast vancomycin infusions are known to cause flushing.',

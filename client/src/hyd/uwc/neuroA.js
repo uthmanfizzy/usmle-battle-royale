@@ -6,8 +6,8 @@
 export default [
   {
     id: 'uwc_ne001', src: 'MWNE-001', chapter: 'uwc-ne-cell', tag: 'Traumatic neuroma: sodium channels',
-    ask: 'Which ion channel is most likely upregulated in the affected axons?',
-    s: 'A 28-year-old woman had a cesarean delivery a year ago. For 2 months she has had **sharp, burning pain at the incision**. A **small knot at the end of the scar** causes severe pain on light touch. Cutaneous nerve injury with **abnormal axonal regeneration** is suspected.',
+    ask: 'Which axonal ion channel is upregulated?',
+    s: 'One year after cesarean delivery, a 28-year-old woman has 2 months of **sharp, burning pain at the incision**. Light touch over a **small knot at the end of the scar** triggers severe pain. Clinicians suspect **abnormal axonal regeneration**.',
     w: {
       'sharp, burning pain at the incision': 'Neuropathic pain at a healed scar suggests injury to a cutaneous nerve.',
       'small knot at the end of the scar': 'A painful nodule is a traumatic neuroma: a tangle of regenerating axons.',
@@ -31,8 +31,8 @@ export default [
   },
   {
     id: 'uwc_ne002', src: 'MWNE-002', chapter: 'uwc-ne-cell', tag: 'HSV reactivation: kinesin',
-    ask: 'Which protein carries the virus from the ganglion to the skin?',
-    s: 'A 20-year-old woman has **recurrent burning blisters around her mouth** that resolve in a few days (photo shown). The virus **stays latent in sensory ganglion cell bodies** and, on reactivation, **travels down the axon to the skin**.',
+    ask: 'Which protein transports the virus from ganglion to skin?',
+    s: '20-year-old woman: **recurrent burning blisters around her mouth** that resolve in a few days (photo shown). The virus **stays latent in sensory ganglion cell bodies** and, on reactivation, **travels down the axon to the skin**.',
     w: {
       'recurrent burning blisters around her mouth': 'Recurrent herpes labialis is usually HSV-1.',
       'stays latent in sensory ganglion cell bodies': 'HSV-1 is latent in the trigeminal ganglion.',
@@ -57,7 +57,7 @@ export default [
   },
   {
     id: 'uwc_ne003', src: 'MWNE-003', chapter: 'uwc-ne-dev', tag: 'Fragile X: CGG repeat in FMR1',
-    ask: 'What is the most likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A 16-year-old boy has ADHD symptoms, **mild intellectual disability** and a history of motor and speech delay. He has a **long, narrow face, prominent mandible and large testes**, with **hyperlax finger joints**.',
     w: {
       'mild intellectual disability': 'Fragile X is the most common inherited cause of intellectual disability.',
@@ -109,8 +109,8 @@ export default [
   },
   {
     id: 'uwc_ne005', src: 'MWNE-005', chapter: 'uwc-ne-seiz', tag: 'Persistent vegetative state',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A man had severe traumatic brain injury (GCS 3) and was extubated on day 9. **Fifteen months later** he **opens his eyes spontaneously** but **does not track objects**, vocalize or follow instructions. Pupils react; he **breathes on his own** and his **movements are not purposeful**.',
+    ask: 'Most likely diagnosis?',
+    s: 'After severe TBI (GCS 3), a man was extubated on day 9. **Fifteen months later** he **opens his eyes spontaneously** but **does not track objects**, vocalize or obey commands. Pupils react. He **breathes on his own**; **movements are not purposeful**.',
     w: {
       'Fifteen months later': 'A vegetative state lasting over a month after injury is called persistent.',
       'opens his eyes spontaneously': 'Sleep-wake cycles and eye opening show wakefulness.',
@@ -266,8 +266,8 @@ export default [
   },
   {
     id: 'uwc_ne011', src: 'MWNE-011', chapter: 'uwc-ne-anat', tag: 'Mid-pons infarct: trigeminal level',
-    ask: 'Which cranial nerve exits the brainstem closest to the stroke?',
-    s: 'A 65-year-old smoker with hypertension and diabetes has **slurred speech**, a right lower facial droop sparing the forehead, **right hemiparesis** with Babinski, and right limb dysmetria. MRI shows a **lacunar infarct in the left medial pons at the middle cerebellar peduncle**.',
+    ask: 'Which cranial nerve exits nearest the infarct?',
+    s: 'A 65-year-old hypertensive diabetic smoker develops **slurred speech**, right forehead-sparing facial weakness, **right hemiparesis**, Babinski sign and right dysmetria. MRI: **lacunar infarct in the left medial pons at the middle cerebellar peduncle**.',
     w: {
       'slurred speech': 'Dysarthria comes from corticobulbar involvement in the pons.',
       'right hemiparesis': 'The infarct hits the corticospinal tract before it crosses in the medulla.',
@@ -415,7 +415,7 @@ export default [
   },
   {
     id: 'uwc_ne017', src: 'MWNE-017', chapter: 'uwc-ne-trauma', tag: 'Metastatic epidural cord compression',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'An 82-year-old man has a month of **severe back pain**, a week of **bilateral leg weakness and unsteady gait**, and **15-lb weight loss**. Rectal exam shows an **enlarged, firm, nodular prostate**.',
     w: {
       'severe back pain': 'Severe back pain, often worse at night, is the first symptom of cord compression.',
@@ -465,7 +465,7 @@ export default [
   },
   {
     id: 'uwc_ne020', src: 'MWNE-020', chapter: 'uwc-ne-trauma', tag: 'RA atlantoaxial subluxation after intubation',
-    ask: 'What is the most likely cause of the neurologic deficits?',
+    ask: 'Most likely cause of the neurologic deficits?',
     s: 'A 56-year-old woman with **long-standing rheumatoid arthritis** and severe pneumonia undergoes **urgent intubation**. Two hours later she has **flaccid, areflexic paralysis of all limbs**.',
     w: {
       'long-standing rheumatoid arthritis': 'RA erodes cervical joints and ligaments, causing atlantoaxial instability.',
@@ -539,7 +539,7 @@ export default [
   },
   {
     id: 'uwc_ne023', src: 'MWNE-023', chapter: 'uwc-ne-eye', tag: 'Monocular field defect: retina',
-    ask: 'Occlusion of an artery to which structure most likely caused this?',
+    ask: 'Which structure lost its arterial supply?',
     s: 'After **coronary catheterization**, a 60-year-old man has a **dark spot in the upper part of his vision** that **disappears when he covers the right eye**. Visual fields show an **upper field defect in the right eye only**.',
     w: {
       'coronary catheterization': 'Catheter procedures can release emboli into retinal arteries.',
@@ -566,7 +566,7 @@ export default [
   },
   {
     id: 'uwc_ne024', src: 'MWNE-024', chapter: 'uwc-ne-trauma', tag: 'Hyperventilation: cerebral vasoconstriction',
-    ask: 'What is the most likely effect of this ventilator change?',
+    ask: 'Most likely effect of this ventilator change?',
     s: 'A 19-year-old man has severe traumatic brain injury and develops **diffuse cerebral edema**. The ventilator rate is raised to keep **PaCO2 at 26-30 mm Hg**.',
     w: {
       'diffuse cerebral edema': 'Edema raises intracranial pressure inside the fixed skull.',
@@ -615,7 +615,7 @@ export default [
   },
   {
     id: 'uwc_ne027', src: 'MWNE-027', chapter: 'uwc-ne-seiz', tag: 'Migraine with aura',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 22-year-old woman has a **small blind spot that expands into a C-shape over 15-20 minutes**, then resolves. A **severe, pulsating right-sided headache** follows. She has had similar milder headaches. She **lies still with eyes closed**; exam and fundi are normal.',
     w: {
       'small blind spot that expands into a C-shape over 15-20 minutes': 'A visual aura that spreads gradually over minutes is typical of migraine.',
@@ -718,7 +718,7 @@ export default [
   {
     id: 'uwc_ne032', src: 'MWNE-032', chapter: 'uwc-ne-trauma', tag: 'Decerebrate posturing: pons',
     ask: 'Damage to which structure best explains his posturing?',
-    s: 'A 45-year-old man has a head injury with seizures. He is **comatose with fixed midposition pupils** and **rigid extension of all four limbs**, with **BP 170/96, pulse 50 and slow breathing**. CT shows a large intraparenchymal hemorrhage with herniation.',
+    s: '45-year-old man: a head injury with seizures. He is **comatose with fixed midposition pupils** and **rigid extension of all four limbs**, with **BP 170/96, pulse 50 and slow breathing**. CT shows a large intraparenchymal hemorrhage with herniation.',
     w: {
       'comatose with fixed midposition pupils': 'Fixed midposition pupils suggest midbrain and pontine damage.',
       'rigid extension of all four limbs': 'Extensor (decerebrate) posturing means damage at or below the red nucleus.',
@@ -744,8 +744,8 @@ export default [
   },
   {
     id: 'uwc_ne033', src: 'MWNE-033', chapter: 'uwc-ne-vasc', tag: 'Lateral medullary syndrome: Horner',
-    ask: 'What causes his asymmetric pupils?',
-    s: 'A 65-year-old man has sudden **vertigo**. His **left eye has ptosis and a small pupil**. He has **reduced pain and temperature on the left face** with an absent left corneal reflex, and **reduced pain and temperature on the right body**. Strength is normal.',
+    ask: 'What causes the anisocoria?',
+    s: '65-year-old man: sudden **vertigo**. His **left eye has ptosis and a small pupil**. He has **reduced pain and temperature on the left face** with an absent left corneal reflex, and **reduced pain and temperature on the right body**. Strength is normal.',
     w: {
       'vertigo': 'Vestibular nuclei involvement points to the lateral medulla.',
       'left eye has ptosis and a small pupil': 'Ptosis plus miosis is Horner syndrome.',

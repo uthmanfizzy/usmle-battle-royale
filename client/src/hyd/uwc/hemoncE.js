@@ -748,7 +748,7 @@ export default [
   },
   {
     id: 'uwc_ho233', src: 'HO-233', chapter: 'uwc-ho-marrow', tag: 'Aplastic anemia: autoimmune stem cell loss',
-    ask: 'Most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 20-year-old woman passed a **grossly bloody stool** an hour ago after a month of low energy. Pulse 110, **pale**, **bruises of different ages**, **no hepatosplenomegaly**. **Normocytic anemia**, **severe thrombocytopenia** and **severe neutropenia**.',
     w: {
       'grossly bloody stool': 'GI bleeding from very low platelets.',
@@ -894,7 +894,7 @@ export default [
   },
   {
     id: 'uwc_ho237', src: 'HO-237', chapter: 'uwc-ho-hb', tag: 'Parvovirus B19: giant pronormoblasts',
-    ask: 'Most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 12-year-old girl with **sickle cell disease on hydroxyurea** has days of worsening exertional dyspnea and lethargy. Pale, with a systolic ejection murmur. Marrow: **few red cell precursors** and **giant pronormoblasts with glassy nuclear inclusions**.',
     w: {
       'sickle cell disease on hydroxyurea': 'Short red cell survival leaves no reserve if production stops.',

@@ -4,8 +4,8 @@
 export default [
   {
     id: 'uwc_ne034', src: 'MWNE-034', chapter: 'uwc-ne-seiz', tag: 'Normal age-related sleep changes',
-    ask: 'What is the most likely cause of his symptoms?',
-    s: 'A 72-year-old retired man sleeps **6-7 hours instead of 8**, **wakes several times** a night but falls back asleep quickly, **falls asleep at 10 PM and wakes at 5-6 AM**, and naps 30 minutes some afternoons. He golfs in the mornings. **No witnessed apneas**.',
+    ask: 'Most likely cause?',
+    s: 'A 72-year-old retiree sleeps **6-7 hours instead of 8**, **wakes several times** nightly but quickly resumes sleep. He **falls asleep at 10 PM and wakes at 5-6 AM**, naps 30 minutes some afternoons and golfs mornings. **No witnessed apneas**.',
     w: {
       '6-7 hours instead of 8': 'Total sleep time falls with normal aging.',
       'wakes several times': 'More nighttime awakenings are part of normal aging.',
@@ -31,7 +31,7 @@ export default [
   },
   {
     id: 'uwc_ne036', src: 'MWNE-036', chapter: 'uwc-ne-nm', tag: 'Myasthenia gravis with thymoma',
-    ask: 'What is the most likely mechanism of her symptoms?',
+    ask: 'Most likely mechanism of her symptoms?',
     s: 'A 61-year-old smoker has 6 months of **eyes that tire easily, worse in the late afternoon**. Exam shows **weak extraocular muscles** with **normal pupils, reflexes and sensation**. Chest CT shows an **anterior mediastinal mass**.',
     w: {
       'eyes that tire easily, worse in the late afternoon': 'Weakness that worsens with use through the day is fatigable weakness.',
@@ -180,7 +180,7 @@ export default [
   },
   {
     id: 'uwc_ne042', src: 'MWNE-042', chapter: 'uwc-ne-inf', tag: 'Tabes dorsalis: CSF VDRL',
-    ask: 'Which finding is most likely associated with his symptoms?',
+    ask: 'Expected associated finding?',
     s: 'A 44-year-old man with **untreated HIV acquired sexually** has weeks of falls and **sharp, stabbing limb pains**. Strength is normal; **knee and ankle reflexes are absent**, **proprioception and vibration are reduced**, and he has a **wide-based gait with positive Romberg**.',
     w: {
       'untreated HIV acquired sexually': 'Sexual risk and HIV raise the risk of syphilis and neurosyphilis.',
@@ -208,7 +208,7 @@ export default [
   },
   {
     id: 'uwc_ne043', src: 'MWNE-043', chapter: 'uwc-ne-degen', tag: 'NPH: stretched cortical fibers',
-    ask: 'What is the most likely cause of her urinary incontinence?',
+    ask: 'Most likely cause of her urinary incontinence?',
     s: 'A 65-year-old woman has **urinary urgency and incontinence**, an **unsteady, slow, small-step gait**, and is **forgetful with poor planning**. MRI shows **ventriculomegaly without sulcal enlargement**.',
     w: {
       'urinary urgency and incontinence': 'Loss of cortical inhibition of the bladder causes urge incontinence.',
@@ -258,7 +258,7 @@ export default [
   },
   {
     id: 'uwc_ne045', src: 'MWNE-045', chapter: 'uwc-ne-rx', tag: 'Status epilepticus: phenytoin',
-    ask: 'What is the most likely mechanism of the second drug?',
+    ask: 'Most likely mechanism of the second drug?',
     s: 'A 21-year-old man with epilepsy who skips his drugs has **back-to-back tonic-clonic seizures without regaining consciousness**. **IV lorazepam** stops them, and **another IV drug is started to prevent recurrence**.',
     w: {
       'back-to-back tonic-clonic seizures without regaining consciousness': 'Repeated seizures without recovery between them define status epilepticus.',
@@ -309,7 +309,7 @@ export default [
   },
   {
     id: 'uwc_ne048', src: 'MWNE-048', chapter: 'uwc-ne-vasc', tag: 'PICA occlusion: crossed sensory loss',
-    ask: 'Which finding is most likely?',
+    ask: 'Most likely finding?',
     s: 'A 64-year-old woman with TIAs and vascular risk factors has stroke symptoms. Imaging shows **occlusion of the right posterior inferior cerebellar artery**, a branch of the vertebral artery.',
     w: {
       'occlusion of the right posterior inferior cerebellar artery': 'PICA occlusion causes lateral medullary (Wallenberg) syndrome.',
@@ -486,7 +486,7 @@ export default [
   },
   {
     id: 'uwc_ne057', src: 'MWNE-057', chapter: 'uwc-ne-nm', tag: 'B12: subacute combined degeneration',
-    ask: 'What is the most likely cause of her spinal cord findings?',
+    ask: 'Most likely cause of her spinal cord findings?',
     s: 'A 65-year-old woman on anticoagulation who had **difficulty walking for months** dies of an epidural hemorrhage after a fall. Her cord shows **symmetric myelin vacuolization of the posterior columns and lateral corticospinal tracts**.',
     w: {
       'difficulty walking for months': 'Loss of proprioception and weakness caused her gait problem.',
@@ -588,7 +588,7 @@ export default [
   },
   {
     id: 'uwc_ne062', src: 'MWNE-062', chapter: 'uwc-ne-seiz', tag: 'Narcolepsy with cataplexy',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 23-year-old man has **fallen asleep mid-conversation** and naps in the afternoon, **waking refreshed**. He **hears a voice call his name as he falls asleep** and has episodes of **suddenly dropping objects or falling to his knees**.',
     w: {
       'fallen asleep mid-conversation': 'Irresistible sleep attacks are typical of narcolepsy.',
@@ -616,8 +616,8 @@ export default [
   },
   {
     id: 'uwc_ne064', src: 'MWNE-064', chapter: 'uwc-ne-trauma', tag: 'Syringomyelia',
-    ask: 'What is the most likely cause of his problems?',
-    s: 'A 16-year-old boy has **thoracic scoliosis** and burn scars on his hands because he **cannot feel heat**. He has **atrophic hand muscles with low biceps reflexes**, but **brisk knee reflexes** and weak legs, with impaired position sense in the feet.',
+    ask: 'Most likely cause of his problems?',
+    s: '16-year-old boy: **thoracic scoliosis** and burn scars on his hands because he **cannot feel heat**. He has **atrophic hand muscles with low biceps reflexes**, but **brisk knee reflexes** and weak legs, with impaired position sense in the feet.',
     w: {
       'thoracic scoliosis': 'Scoliosis is common with a cervical-thoracic syrinx.',
       'cannot feel heat': 'The syrinx destroys crossing pain and temperature fibers.',
@@ -743,7 +743,7 @@ export default [
   },
   {
     id: 'uwc_ne069', src: 'MWNE-069', chapter: 'uwc-ne-rx', tag: 'Absence plus tonic-clonic: valproate',
-    ask: 'What is the best long-term treatment?',
+    ask: 'Best long-term treatment?',
     s: 'An 11-year-old boy is found **shaking and jerking** on the floor after a brief loss of consciousness. His mother says he **often stares into space and does not respond**.',
     w: {
       'shaking and jerking': 'He had a generalized tonic-clonic seizure.',

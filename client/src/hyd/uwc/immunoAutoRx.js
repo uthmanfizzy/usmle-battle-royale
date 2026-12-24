@@ -7,7 +7,7 @@ export default [
   // ── Autoimmunity, vasculitis and transplant ────────────────────────────
   {
     id: 'uwc_im105', src: 'IM-105', chapter: 'uwc-im-auto', tag: 'Systemic lupus erythematosus',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 25-year-old woman has had **pain in both wrists and finger joints for months, shifting between wrists and hands**. Blood counts are shown. Urine has **protein and red cell casts**.',
     w: {
       'pain in both wrists and finger joints for months, shifting between wrists and hands': 'Migratory, symmetric small joint arthritis of lupus.',
@@ -37,7 +37,7 @@ export default [
   {
     id: 'uwc_im064', src: 'IM-064', chapter: 'uwc-im-auto', tag: 'Anti-dsDNA',
     ask: 'Which test best confirms the diagnosis?',
-    s: 'A 23-year-old woman has a week of **pleuritic right chest pain**, fatigue and fever, and **6 months of intermittent knee and hand pain**. She has **mild redness over both cheeks** and a **right pleural rub**. One male partner, uses an IUD.',
+    s: '23-year-old woman: a week of **pleuritic right chest pain**, fatigue and fever, and **6 months of intermittent knee and hand pain**. She has **mild redness over both cheeks** and a **right pleural rub**. One male partner, uses an IUD.',
     w: {
       'pleuritic right chest pain': 'Serositis (pleuritis), a feature of lupus.',
       '6 months of intermittent knee and hand pain': 'Non-erosive arthralgia of lupus.',
@@ -89,7 +89,7 @@ export default [
   },
   {
     id: 'uwc_im074', src: 'IM-074', chapter: 'uwc-im-auto', tag: 'IPEX syndrome',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 1-year-old boy has **type 1 diabetes**, chronic diarrhea since early infancy and **eczema-like dermatitis**. He has **low IL-10 and TGF-beta** and a **FOXP3 mutation**.',
     w: {
       'type 1 diabetes': 'Autoimmune endocrinopathy in infancy.',
@@ -119,7 +119,7 @@ export default [
   },
   {
     id: 'uwc_im049', src: 'IM-049', chapter: 'uwc-im-auto', tag: 'Sympathetic ophthalmia',
-    ask: 'What mechanism explains his condition?',
+    ask: 'Underlying mechanism?',
     s: 'A 19-year-old man had **surgery for an open globe injury to the right eye 3 months ago**; the left eye was not injured. He now has **pain and blurred vision in both eyes**. **Vitreous from both eyes contains multinucleated giant cells.**',
     w: {
       'surgery for an open globe injury to the right eye 3 months ago': 'Penetrating injury exposes eye antigens hidden from the immune system.',
@@ -249,7 +249,7 @@ export default [
   },
   {
     id: 'uwc_im022', src: 'IM-022', chapter: 'uwc-im-auto', tag: 'Acute cellular rejection',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 44-year-old man had a kidney transplant **one week ago**. He has low-grade fever, less urine and graft tenderness. **Ultrasound shows normal graft blood flow.** Biopsy shows a **dense interstitial mononuclear infiltrate**.',
     w: {
       'one week ago': 'Days to weeks after transplant is the window for acute rejection.',
@@ -303,7 +303,7 @@ export default [
   },
   {
     id: 'uwc_im065', src: 'IM-065', chapter: 'uwc-im-auto', tag: 'Graft-versus-host disease',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 55-year-old man has a **liver transplant**. **One week later** he has **bloody diarrhea** and a **painful red rash on the neck, back and limbs extending to the palms and soles**. Endoscopy shows **many intestinal ulcers**.',
     w: {
       'liver transplant': 'The liver graft carries many donor lymphocytes.',
@@ -511,7 +511,7 @@ export default [
   },
   {
     id: 'uwc_im082', src: 'IM-082', chapter: 'uwc-im-rx', tag: 'PD-1 inhibitors',
-    ask: 'Which receptor is most likely blocked?',
+    ask: 'Which receptor is blocked?',
     s: 'A 68-year-old man has **advanced, unresectable melanoma**. He starts **antibody infusions blocking a receptor on T cells**, after which **tumor-specific T cells kill the tumor more effectively**.',
     w: {
       'advanced, unresectable melanoma': 'Melanoma responds well to immune checkpoint inhibitors.',

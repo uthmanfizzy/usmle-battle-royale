@@ -64,7 +64,7 @@ export default [
   },
   {
     id: 'uwc_en309', src: 'EN-309', chapter: 'uwc-en-ca', tag: 'X-linked hypophosphataemia',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'An **18-month-old** has delayed walking, **widened knees** and **marked leg bowing**, with normal other milestones. The **mother is short and had surgery for bowed legs** as a teenager.',
     w: {
       '18-month-old': 'Rickets appears once the child bears weight.',
@@ -189,7 +189,7 @@ export default [
   },
   {
     id: 'uwc_en380', src: 'EN-380', chapter: 'uwc-en-ca', tag: 'Hyperthyroidism and bone',
-    ask: 'What most likely causes her bone abnormalities?',
+    ask: 'What causes her bone abnormalities?',
     s: 'A 70-year-old woman has **sudden mid-back pain after a fall from standing**. She has 2 months of weakness and weight loss, pulse 110, sweaty palms and a fine tremor. X-ray shows a **T7 compression fracture with diffuse demineralization**.',
     w: {
       'sudden mid-back pain after a fall from standing': 'Back pain after a minor fall: a fragility fracture.',
@@ -218,7 +218,7 @@ export default [
   },
   {
     id: 'uwc_en416', src: 'EN-416', chapter: 'uwc-en-ca', tag: 'Teriparatide',
-    ask: 'What is the main bone effect of intermittent PTH?',
+    ask: 'Main bone effect of intermittent PTH?',
     s: 'A study compares PTH given as **intermittent injections** with PTH as a **continuous infusion**. **The two patterns have different effects on bone.**',
     w: {
       'intermittent injections': 'Pulses of PTH are anabolic for bone.',
@@ -297,7 +297,7 @@ export default [
   },
   {
     id: 'uwc_en322', src: 'EN-322', chapter: 'uwc-en-ca', tag: 'Androgen deprivation and bone',
-    ask: 'What is the most likely cause of his bone loss?',
+    ask: 'Most likely cause of his bone loss?',
     s: 'A 79-year-old man with **locally advanced prostate cancer** is on **long-term leuprolide**. He **eats well and exercises**. His bone density was **normal 2 years ago** and now shows **osteoporosis**.',
     w: {
       'osteoporosis': 'New bone loss after starting androgen deprivation.',
@@ -540,7 +540,7 @@ export default [
   },
   {
     id: 'uwc_en305', src: 'EN-305', chapter: 'uwc-en-repro', tag: 'Inhibin B',
-    ask: 'Which substance is most likely decreased?',
+    ask: 'Which substance is decreased?',
     s: 'A 25-year-old man has **infertility with a low sperm count**. A rare defect leaves his **FSH receptors permanently inactive**.',
     w: {
       'infertility with a low sperm count': 'Sertoli cells need FSH to support spermatogenesis.',
@@ -590,7 +590,7 @@ export default [
   },
   {
     id: 'uwc_en329', src: 'EN-329', chapter: 'uwc-en-repro', tag: 'hCG-secreting tumour',
-    ask: 'What most likely causes his gynecomastia?',
+    ask: 'What causes his gynecomastia?',
     s: 'A 35-year-old man has an **enlarged left testis** and 2 months of **low libido and erectile dysfunction**. He has **bilateral gynecomastia**. Ultrasound shows a **3.1 cm irregular, partly cystic testicular mass**.',
     w: {
       'enlarged left testis': 'An enlarged testis suggests a testicular tumor.',
@@ -721,7 +721,7 @@ export default [
   },
   {
     id: 'uwc_en260', src: 'EN-260', chapter: 'uwc-en-repro', tag: 'Pubertal gynaecomastia',
-    ask: 'What is the best next step?',
+    ask: 'Best next step?',
     s: 'A healthy 14-year-old boy has **3 months of right breast enlargement** with **mild tenderness**. He **uses no alcohol or drugs**. There is a **2 cm firm, mildly tender mass under the areola**, **no redness or nodes**. **Genitals are Tanner 4.**',
     w: {
       '3 months of right breast enlargement': 'Pubertal gynecomastia can be one-sided.',
@@ -805,7 +805,7 @@ export default [
   {
     id: 'uwc_en276', src: 'EN-276', chapter: 'uwc-en-lip', tag: 'Ezetimibe',
     ask: 'Which drug was most likely started?',
-    s: 'A 68-year-old man has **muscle aches and fatigue** on a **high-intensity statin since an MI** weeks ago. His muscles are mildly tender. The statin is stopped and a drug that **blocks cholesterol absorption at the intestinal brush border** is started.',
+    s: '68-year-old man: **muscle aches and fatigue** on a **high-intensity statin since an MI** weeks ago. His muscles are mildly tender. The statin is stopped and a drug that **blocks cholesterol absorption at the intestinal brush border** is started.',
     w: {
       'muscle aches and fatigue': 'Statin-associated muscle symptoms.',
       'high-intensity statin since an MI': 'High-dose statins raise myopathy risk.',
@@ -907,7 +907,7 @@ export default [
   },
   {
     id: 'uwc_en328', src: 'EN-328', chapter: 'uwc-en-lip', tag: 'Dysbetalipoproteinaemia',
-    ask: 'Which process is most likely impaired?',
+    ask: 'Which process is impaired?',
     s: 'A 36-year-old man has **yellow nodules in his palm creases** and **yellow bumps on elbows, knees and buttocks**. His **father died of an MI at 56**. He has **no ApoE3 or ApoE4**.',
     w: {
       'yellow nodules in his palm creases': 'Palmar xanthomas are characteristic of dysbetalipoproteinemia.',

@@ -104,7 +104,7 @@ export default [
   },
   {
     id: 'uwc_mi005', src: 'MWMI-005', chapter: 'uwc-mi-para', tag: 'P vivax: hypnozoite relapse',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A man has relapsing fever, headache and myalgias **6 months after 8 weeks in Brazil**. **Splenomegaly**; smear shows **intraerythrocytic ring forms** with anemia and thrombocytopenia.',
     w: {
       '6 months after 8 weeks in Brazil': 'Delayed relapse points to the dormant liver stage of P vivax, dominant in Brazil.',
@@ -251,7 +251,7 @@ export default [
   },
   {
     id: 'uwc_mi011', src: 'MWMI-011', chapter: 'uwc-mi-basic', tag: 'Spore-forming bacteria',
-    ask: 'Which organism most likely caused these infections?',
+    ask: 'Which organism caused these infections?',
     s: 'Postoperative infections are traced to an autoclave that reached only **100 C (212 F)** for the cycle, failing to sterilize instruments.',
     w: {
       '100 C (212 F)': 'Boiling kills vegetative cells but not heat-resistant bacterial spores.',
@@ -757,7 +757,7 @@ export default [
   },
   {
     id: 'uwc_mi032', src: 'MWMI-032', chapter: 'uwc-mi-gneg', tag: 'Campylobacter jejuni',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A girl has fever, cramps and **bloody, mucoid diarrhea** with fecal leukocytes after a buffet; stool grows **oxidase-positive, gram-negative curved rods**.',
     w: {
       'bloody, mucoid diarrhea': 'Inflammatory bloody diarrhea fits an enteroinvasive pathogen.',

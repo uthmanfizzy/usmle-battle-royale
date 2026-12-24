@@ -6,7 +6,7 @@
 export default [
   {
     id: 'uwc_rh123', src: 'MWRH-123', chapter: 'uwc-rh-ul', tag: 'Cubital fossa: brachial artery with median nerve',
-    ask: 'Injury to which structure most likely caused his bleeding?',
+    ask: 'Which injured structure caused the bleeding?',
     s: 'A 19-year-old **punched through a window** and **bled profusely** from a **deep cut in the proximal cubital fossa just lateral to the medial epicondyle**. He has **numb lateral palm and first 3.5 fingers, cannot flex PIP joints or pronate**.',
     w: {
       'punched through a window': 'Glass cuts at the elbow can sever nerves and vessels.',
@@ -58,7 +58,7 @@ export default [
   },
   {
     id: 'uwc_rh125', src: 'MWRH-125', chapter: 'uwc-rh-rx', tag: 'Gout prevention: xanthine oxidase inhibitor',
-    ask: 'What is the best agent for long-term management?',
+    ask: 'Best agent for long-term management?',
     s: 'A 61-year-old man had **sudden ankle pain and swelling** 6 weeks ago that quickly resolved. He has a **history of recurrent renal colic**. His ankle is normal now and **uric acid is 9.8 mg/dL**.',
     w: {
       'sudden ankle pain and swelling': 'An acute monoarthritis that settled quickly suggests gout.',
@@ -85,7 +85,7 @@ export default [
   },
   {
     id: 'uwc_rh126', src: 'MWRH-126', chapter: 'uwc-rh-inf', tag: 'Acute monoarthritis: tap the joint',
-    ask: 'What is the best next step?',
+    ask: 'Best next step?',
     s: 'A 27-year-old man who **drinks 3-4 beers daily** has 2 days of **severe left knee pain and swelling** with **fever 38.3 C**. The knee is **red, warm, tender with restricted active and passive motion**.',
     w: {
       'drinks 3-4 beers daily': 'Alcohol is a gout risk, but infection must be excluded.',
@@ -111,7 +111,7 @@ export default [
   },
   {
     id: 'uwc_rh127', src: 'MWRH-127', chapter: 'uwc-rh-inf', tag: 'Vertebral osteomyelitis: MRI',
-    ask: 'What is the best next step?',
+    ask: 'Best next step?',
     s: 'A 68-year-old woman on **hemodialysis** recently had **staphylococcal catheter bacteremia**. She has a week of **worsening back pain** thought to be a pulled muscle, with **fever 38 C** and **tenderness over the upper lumbar vertebrae**.',
     w: {
       'hemodialysis': 'Dialysis catheters are a common route for bacteremia.',
@@ -190,7 +190,7 @@ export default [
   },
   {
     id: 'uwc_rh130', src: 'MWRH-130', chapter: 'uwc-rh-arth', tag: 'Cyclosporine gout',
-    ask: 'Which mechanism most likely caused his symptoms?',
+    ask: 'Which mechanism caused his symptoms?',
     s: 'A 36-year-old man **8 weeks after kidney transplant on cyclosporine and prednisone** wakes with **severe knee pain**. The knee is **red, warm with an effusion**. Joint fluid shows **neutrophils and needle-shaped crystals inside and outside cells**.',
     w: {
       '8 weeks after kidney transplant on cyclosporine and prednisone': 'Cyclosporine lowers renal urate excretion.',
@@ -241,7 +241,7 @@ export default [
   },
   {
     id: 'uwc_rh132', src: 'MWRH-132', chapter: 'uwc-rh-arth', tag: 'Hand osteoarthritis',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 62-year-old woman has **hand pain with use and 10-15 minutes of morning stiffness**. Acetaminophen helps partly. She has **firm nodules over the DIP joints** on both hands.',
     w: {
       'hand pain with use and 10-15 minutes of morning stiffness': 'Use-related pain with brief stiffness is osteoarthritis.',
@@ -344,7 +344,7 @@ export default [
   },
   {
     id: 'uwc_rh136', src: 'MWRH-136', chapter: 'uwc-rh-tumor', tag: 'Back pain red flags: cancer',
-    ask: 'Which process most likely causes his back pain?',
+    ask: 'Which process causes his back pain?',
     s: 'A 76-year-old man has 2 months of **constant low back pain not relieved by rest or position**, **worst at night**, and unrelieved by acetaminophen and ibuprofen. He used IV drugs over 30 years ago.',
     w: {
       'constant low back pain not relieved by rest or position': 'Pain unchanged by rest is a red flag.',
@@ -393,7 +393,7 @@ export default [
   },
   {
     id: 'uwc_rh138', src: 'MWRH-138', chapter: 'uwc-rh-ul', tag: 'Midshaft humerus: deep brachial artery',
-    ask: 'Which artery is most likely injured?',
+    ask: 'Which artery is injured?',
     s: 'A 24-year-old rock climber **fell 3 m onto his right arm and heard a snap**. He has **bruising over the lateral arm** and **cannot extend his right wrist**. X-ray shows a **midshaft humerus fracture**.',
     w: {
       'fell 3 m onto his right arm and heard a snap': 'A direct fall can break the humeral shaft.',
@@ -419,7 +419,7 @@ export default [
   },
   {
     id: 'uwc_rh139', src: 'MWRH-139', chapter: 'uwc-rh-rx', tag: 'Methotrexate: ulcers and liver',
-    ask: 'Which drug most likely caused the side effects?',
+    ask: 'Which drug caused the side effects?',
     s: 'A 45-year-old woman with a year of **fatigue, weight loss, hand joint pain with prolonged morning stiffness** and **boggy MCP swelling** starts a multidrug regimen. She develops **painful mouth ulcers, nausea and raised AST and ALT**.',
     w: {
       'fatigue, weight loss, hand joint pain with prolonged morning stiffness': 'Systemic symptoms with inflammatory arthritis suggest RA.',
@@ -601,7 +601,7 @@ export default [
   },
   {
     id: 'uwc_rh147', src: 'MWRH-147', chapter: 'uwc-rh-ul', tag: "Nursemaid's elbow: annular ligament",
-    ask: 'Which structure is most likely affected?',
+    ask: 'Which structure is affected?',
     s: 'A 3-year-old was **pulled up by the arm by his sister** when he tripped and now refuses to move it. He **holds the arm against his abdomen, elbow flexed and forearm pronated**, with no swelling.',
     w: {
       'pulled up by the arm by his sister': 'Sudden traction on the arm causes radial head subluxation.',
@@ -673,8 +673,8 @@ export default [
   },
   {
     id: 'uwc_rh150', src: 'MWRH-150', chapter: 'uwc-rh-vasc', tag: 'PAN: hepatitis B or C',
-    ask: 'What is the most likely predisposing factor?',
-    s: 'A 55-year-old man who **used IV drugs** had abdominal pain and **black stools with a normal endoscopy**. Weeks later he has **fever, weight loss and muscle pain**. Biopsy shows **transmural inflammation of medium arteries with fibrinoid necrosis**.',
+    ask: 'Most likely predisposing factor?',
+    s: 'A 55-year-old man who **used IV drugs** had abdominal pain and **black stools with a normal endoscopy**. Weeks later he has **fever, weight loss and muscle pain**. Biopsy: **transmural inflammation of medium arteries with fibrinoid necrosis**.',
     w: {
       'used IV drugs': 'IV drug use spreads hepatitis B and C.',
       'black stools with a normal endoscopy': 'Mesenteric vasculitis can bleed from the bowel.',

@@ -33,7 +33,7 @@ export default [
   },
   {
     id: 'uwc_en297', src: 'EN-297', chapter: 'uwc-en-pit', tag: 'Dopamine agonists',
-    ask: 'What is the drug\'s mechanism?',
+    ask: 'Drug mechanism?',
     s: 'A 29-year-old nulligravid woman has **2 months of milky discharge from both nipples** and **no period for 3 months**, with **no headaches or vision changes**. Pregnancy test is negative. MRI shows a **0.6 cm pituitary mass**. A drug improves her symptoms.',
     w: {
       '2 months of milky discharge from both nipples': 'Galactorrhea from high prolactin.',
@@ -262,7 +262,7 @@ export default [
   },
   {
     id: 'uwc_en271', src: 'EN-271', chapter: 'uwc-en-pit', tag: 'SIADH after brain injury',
-    ask: 'What is the most likely cause of his low sodium?',
+    ask: 'Most likely cause of his low sodium?',
     s: 'A 45-year-old man has a **sudden headache with brief loss of consciousness** from a **ruptured aneurysm with basal cistern blood**, which is coiled. He improves, but his **sodium keeps falling** over several days.',
     w: {
       'sudden headache with brief loss of consciousness': 'Thunderclap headache with syncope: subarachnoid hemorrhage.',
@@ -340,7 +340,7 @@ export default [
   },
   {
     id: 'uwc_en368', src: 'EN-368', chapter: 'uwc-en-pit', tag: 'Gigantism',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A **13-year-old boy** has **grown rapidly over 10 months**, needs **new shoes every month** and has **excess sweating**. His parents are of average height. Height is **above the 99th percentile**, with **large hands and feet** and a **protruding jaw**. Tanner 4.',
     w: {
       '13-year-old boy': 'Growth plates are still open, so GH excess causes gigantism.',
@@ -575,7 +575,7 @@ export default [
   },
   {
     id: 'uwc_en385', src: 'EN-385', chapter: 'uwc-en-adr', tag: 'Cushing disease',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 56-year-old woman has 4 months of **weight gain**, fatigue and **proximal weakness**, with hypertension. She uses **inhaled corticosteroids** for asthma. **High-dose dexamethasone suppresses cortisol; low-dose does not.**',
     w: {
       'weight gain': 'Central weight gain from cortisol excess.',
@@ -638,7 +638,7 @@ export default [
   },
   {
     id: 'uwc_en307', src: 'EN-307', chapter: 'uwc-en-adr', tag: 'Cortisol and the mineralocorticoid receptor',
-    ask: 'What is the main cause of his high blood pressure?',
+    ask: 'Main cause of his high blood pressure?',
     s: 'A 52-year-old man with **30 pack-years of smoking** has bruising, muscle weakness, **BP 160/110**, facial plethora, **diffuse hyperpigmentation**, **leg edema** and a **lung mass**.',
     w: {
       '30 pack-years of smoking': 'Heavy smoking: risk of small cell lung cancer.',
@@ -816,7 +816,7 @@ export default [
   },
   {
     id: 'uwc_en316', src: 'EN-316', chapter: 'uwc-en-adr', tag: '11-beta-hydroxylase deficiency',
-    ask: 'Which enzyme is most likely deficient?',
+    ask: 'Which enzyme is deficient?',
     s: 'A 2-year-old **46,XX** girl was born with **an enlarged clitoris and partly fused labioscrotal folds**. She has had **high blood pressure** at 3 visits. Growth is normal.',
     w: {
       '46,XX': 'A genetic female, so virilization comes from adrenal androgens.',
@@ -844,7 +844,7 @@ export default [
   },
   {
     id: 'uwc_en414', src: 'EN-414', chapter: 'uwc-en-adr', tag: '17-alpha-hydroxylase deficiency',
-    ask: 'Which enzyme is most likely deficient?',
+    ask: 'Which enzyme is deficient?',
     s: 'A 13-year-old girl **has not started puberty**. **BP 152/91.** She has no secondary sexual characteristics and a **blind-ending vagina**. Karyotype is **46,XY**.',
     w: {
       'has not started puberty': 'Absent puberty: no sex steroids are made.',

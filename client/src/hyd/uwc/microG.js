@@ -76,7 +76,7 @@ export default [
   },
   {
     id: 'uwc_mi232', src: 'MWMI-232', chapter: 'uwc-mi-gneg', tag: 'Jarisch-Herxheimer reaction',
-    ask: 'What is the most likely cause of the acute symptoms?',
+    ask: 'Most likely cause of the acute symptoms?',
     s: 'Hours after **benzathine penicillin for syphilis**, a woman develops fever, chills and myalgias.',
     w: {
       'benzathine penicillin for syphilis': 'Acute febrile symptoms hours after treating spirochetal infection suggest the Jarisch-Herxheimer reaction.',
@@ -99,7 +99,7 @@ export default [
   },
   {
     id: 'uwc_mi233', src: 'MWMI-233', chapter: 'uwc-mi-abx', tag: 'Isoniazid: hepatotoxicity',
-    ask: 'What is the most likely cause of these symptoms?',
+    ask: 'Most likely cause?',
     s: 'A month after starting **isoniazid with pyridoxine** for latent TB, a man has fever, anorexia and nausea.',
     w: {
       'isoniazid with pyridoxine': 'Isoniazid is directly hepatotoxic, especially in the first months.',
@@ -190,7 +190,7 @@ export default [
   },
   {
     id: 'uwc_mi237', src: 'MWMI-237', chapter: 'uwc-mi-para', tag: 'Urinary schistosomiasis',
-    ask: 'What most likely predisposed to this condition?',
+    ask: 'What predisposed to this condition?',
     s: 'A Sudanese man has **painless terminal hematuria** and bladder biopsies showing eggs with granulomatous inflammation (S haematobium).',
     w: {
       'painless terminal hematuria': 'Painless terminal hematuria with bladder egg granulomas suggests urinary schistosomiasis.',
@@ -213,7 +213,7 @@ export default [
   },
   {
     id: 'uwc_mi238', src: 'MWMI-238', chapter: 'uwc-mi-atyp', tag: 'Atypical pneumonia: Mycoplasma',
-    ask: 'What is the best initial treatment?',
+    ask: 'Best initial treatment?',
     s: 'A young man has a persistent dry cough with **patchy interstitial infiltrates** and sputum showing **leukocytes but no organisms** (atypical pneumonia).',
     w: {
       'patchy interstitial infiltrates': 'Patchy interstitial infiltrates with mild symptoms suggest atypical pneumonia.',
@@ -237,7 +237,7 @@ export default [
   },
   {
     id: 'uwc_mi239', src: 'MWMI-239', chapter: 'uwc-mi-para', tag: 'Neurocysticercosis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A man from Nicaragua has a new seizure and **brain calcifications/cysts** with normal CSF (neurocysticercosis).',
     w: {
       'brain calcifications/cysts': 'Brain cysts and calcifications with new-onset seizures suggest neurocysticercosis.',
@@ -332,7 +332,7 @@ export default [
   },
   {
     id: 'uwc_mi243', src: 'MWMI-243', chapter: 'uwc-mi-gneg', tag: 'Hot tub folliculitis: Pseudomonas',
-    ask: 'What is the most likely source of infection?',
+    ask: 'Most likely source of infection?',
     s: 'After a resort stay, a couple have a **pruritic papulopustular rash**; pustule fluid grows **oxidase-positive, pigment-producing gram-negative rods** (Pseudomonas).',
     w: {
       'pruritic papulopustular rash': 'A pruritic papulopustular rash after communal water suggests hot tub folliculitis.',
@@ -426,7 +426,7 @@ export default [
   },
   {
     id: 'uwc_mi247', src: 'MWMI-247', chapter: 'uwc-mi-abx', tag: 'Acute cystitis: TMP-SMX',
-    ask: 'What is the most appropriate therapy?',
+    ask: 'Most appropriate therapy?',
     s: 'A young woman has dysuria and frequency after intercourse with **bacteriuria and pyuria** (acute simple cystitis).',
     w: {
       'bacteriuria and pyuria': 'Bacteriuria with pyuria and dysuria indicates acute cystitis.',
@@ -496,7 +496,7 @@ export default [
   },
   {
     id: 'uwc_mi250', src: 'MWMI-250', chapter: 'uwc-mi-clin', tag: 'Infection control: hand hygiene',
-    ask: 'What is the most important transmission-reduction measure?',
+    ask: 'Most important transmission-reduction measure?',
     s: 'A trauma patient develops **MSSA osteomyelitis** in hospital.',
     w: {
       'MSSA osteomyelitis': 'Preventing spread of hospital organisms depends most on basic measures.',
@@ -543,7 +543,7 @@ export default [
   },
   {
     id: 'uwc_mi252', src: 'MWMI-252', chapter: 'uwc-mi-gpos', tag: 'Neonatal Listeria: cephalosporin-resistant',
-    ask: 'Which organism is most likely?',
+    ask: 'Most likely organism?',
     s: 'A 5-week-old with meningitis fails cefotaxime and vancomycin, and the CSF isolate is **intrinsically cephalosporin-resistant**.',
     w: {
       'intrinsically cephalosporin-resistant': 'Intrinsic cephalosporin resistance in neonatal meningitis suggests Listeria.',
@@ -589,7 +589,7 @@ export default [
   },
   {
     id: 'uwc_mi254', src: 'MWMI-254', chapter: 'uwc-mi-gneg', tag: 'Plague: safety-pin coccobacilli',
-    ask: 'What is the most likely source of infection?',
+    ask: 'Most likely source of infection?',
     s: 'A ranch worker has fever and **painful inguinal buboes**; cultures grow **gram-negative coccobacilli resembling a closed safety pin** (Yersinia pestis).',
     w: {
       'painful inguinal buboes': 'Painful buboes with acute fever suggest bubonic plague.',
@@ -685,7 +685,7 @@ export default [
   },
   {
     id: 'uwc_mi258', src: 'MWMI-258', chapter: 'uwc-mi-gneg', tag: 'Campylobacter: puppy exposure',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A child with a **new kennel puppy** has fever and diarrhea with **fecal occult blood and leukocytes** (inflammatory diarrhea).',
     w: {
       'new kennel puppy': 'Contact with a kennel puppy is a classic Campylobacter exposure.',
@@ -733,7 +733,7 @@ export default [
   },
   {
     id: 'uwc_mi260', src: 'MWMI-260', chapter: 'uwc-mi-gneg', tag: 'Shigella: day care dysentery',
-    ask: 'Which organism is most likely?',
+    ask: 'Most likely organism?',
     s: 'A day-care child has fever and **bloody mucoid diarrhea with left-sided abdominal tenderness** amid an outbreak (Shigella).',
     w: {
       'bloody mucoid diarrhea with left-sided abdominal tenderness': 'Small-volume bloody diarrhea with left-sided tenderness suggests Shigella rectosigmoid disease.',
@@ -780,7 +780,7 @@ export default [
   },
   {
     id: 'uwc_mi262', src: 'MWMI-262', chapter: 'uwc-mi-para', tag: 'Intestinal schistosomiasis: praziquantel',
-    ask: 'What is the most appropriate treatment?',
+    ask: 'Most appropriate treatment?',
     s: 'A worker in Central Africa has chronic diarrhea, weight loss, **eosinophilia** and intestinal fluke eggs on biopsy (schistosomiasis).',
     w: {
       'eosinophilia': 'Eosinophilia with chronic GI symptoms after African freshwater exposure suggests schistosomiasis.',

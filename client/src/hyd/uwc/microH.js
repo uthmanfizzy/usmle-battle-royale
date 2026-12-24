@@ -286,7 +286,7 @@ export default [
   },
   {
     id: 'uwc_mi279', src: 'MWMI-279', chapter: 'uwc-mi-para', tag: 'Babesiosis: Ixodes tick',
-    ask: 'What is the most likely source of infection?',
+    ask: 'Most likely source of infection?',
     s: 'A man in Massachusetts has fever and fatigue; the smear shows **intraerythrocytic ring inclusions** (babesiosis).',
     w: {
       'intraerythrocytic ring inclusions': 'Intraerythrocytic rings in the northeastern US summer suggest babesiosis.',
@@ -310,7 +310,7 @@ export default [
   },
   {
     id: 'uwc_mi280', src: 'MWMI-280', chapter: 'uwc-mi-abx', tag: 'Ethambutol: optic neuropathy',
-    ask: 'Which drug most likely caused the visual symptoms?',
+    ask: 'Which drug caused the visual symptoms?',
     s: 'On RIPE therapy for TB, a man develops **decreased acuity and bilateral central scotomas**.',
     w: {
       'decreased acuity and bilateral central scotomas': 'Central scotomas on TB therapy point to ethambutol optic neuropathy.',
@@ -333,7 +333,7 @@ export default [
   },
   {
     id: 'uwc_mi281', src: 'MWMI-281', chapter: 'uwc-mi-gpos', tag: 'S pyogenes: necrotizing fasciitis',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A man has necrotizing fasciitis; culture grows beta-hemolytic **gram-positive cocci that are catalase and coagulase negative and PYR positive**.',
     w: {
       'gram-positive cocci that are catalase and coagulase negative and PYR positive': 'Catalase-negative, coagulase-negative, PYR-positive beta-hemolytic cocci are S pyogenes.',
@@ -379,7 +379,7 @@ export default [
   },
   {
     id: 'uwc_mi283', src: 'MWMI-283', chapter: 'uwc-mi-gpos', tag: 'Scarlet fever: rheumatic fever',
-    ask: 'Which complication is most likely?',
+    ask: 'Most likely complication?',
     s: 'A boy has sore throat, **sandpaper rash and a strawberry tongue** with tonsillar exudates (scarlet fever).',
     w: {
       'sandpaper rash and a strawberry tongue': 'A sandpaper rash with strawberry tongue after pharyngitis indicates scarlet fever.',
@@ -450,7 +450,7 @@ export default [
   },
   {
     id: 'uwc_mi286', src: 'MWMI-286', chapter: 'uwc-mi-virus', tag: 'Genital HSV: acyclovir',
-    ask: 'What is the most appropriate therapy?',
+    ask: 'Most appropriate therapy?',
     s: 'A man has painful penile ulcers; scraping shows a **multinucleated giant cell with intranuclear inclusions** (HSV, Tzanck smear).',
     w: {
       'multinucleated giant cell with intranuclear inclusions': 'Multinucleated giant cells on Tzanck smear indicate herpes simplex virus.',
@@ -498,7 +498,7 @@ export default [
   },
   {
     id: 'uwc_mi288', src: 'MWMI-288', chapter: 'uwc-mi-para', tag: 'Pubic lice: permethrin',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A man has **intense pubic pruritus with excoriations** and visible lice and nits on pubic hair (Phthirus pubis).',
     w: {
       'intense pubic pruritus with excoriations': 'Intense pubic itching with visible lice and nits indicates pediculosis pubis.',
@@ -593,7 +593,7 @@ export default [
   },
   {
     id: 'uwc_mi292', src: 'MWMI-292', chapter: 'uwc-mi-gneg', tag: 'E coli bacteremia: UTI source',
-    ask: 'What is the most likely source of bacteremia?',
+    ask: 'Most likely source of bacteremia?',
     s: 'A nursing-home man with a prior stroke has sepsis; blood PCR detects **Escherichia coli**.',
     w: {
       'Escherichia coli': 'E coli bacteremia most often seeds from a urinary tract infection.',
@@ -616,7 +616,7 @@ export default [
   },
   {
     id: 'uwc_mi293', src: 'MWMI-293', chapter: 'uwc-mi-gneg', tag: 'Pasteurella multocida: animal bite',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A day after a **dog bite**, a man has rapid cellulitis; cultures grow **gram-negative coccobacilli with a mouse-like odor** (Pasteurella).',
     w: {
       'dog bite': 'Rapid cellulitis within a day of a dog or cat bite suggests Pasteurella.',
@@ -692,7 +692,7 @@ export default [
   },
   {
     id: 'uwc_mi296', src: 'MWMI-296', chapter: 'uwc-mi-virus', tag: 'Chikungunya: mosquito polyarthritis',
-    ask: 'What is the most likely cause of the joint pain?',
+    ask: 'Most likely cause of the joint pain?',
     s: 'After a Caribbean trip with a transient fever and rash, a woman has severe **symmetric polyarthritis with lymphopenia** (chikungunya).',
     w: {
       'symmetric polyarthritis with lymphopenia': 'Severe symmetric polyarthralgia with lymphopenia after Caribbean travel suggests chikungunya.',
@@ -762,7 +762,7 @@ export default [
   },
   {
     id: 'uwc_mi299', src: 'MWMI-299', chapter: 'uwc-mi-gpos', tag: 'Actinomyces IUD: penicillin',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A woman with a long-term **intrauterine device** has pelvic inflammatory disease; culture shows **acute-angle branching gram-positive bacilli** (Actinomyces).',
     w: {
       'intrauterine device': 'Long-term IUDs predispose to Actinomyces colonization.',

@@ -336,7 +336,7 @@ export default [
   },
   {
     id: 'uwc_np213', src: 'NP-213', chapter: 'uwc-np-aki', tag: 'Drug-induced AIN',
-    ask: 'Which kidney structure is most likely affected?',
+    ask: 'Which kidney structure is affected?',
     s: 'A 47-year-old man took **ampicillin** for sinusitis. A week later he has **fever, a widespread maculopapular rash** and **low urine output**.',
     w: {
       'ampicillin': 'Beta-lactams are a classic cause of drug hypersensitivity in the kidney.',
@@ -440,8 +440,8 @@ export default [
   },
   {
     id: 'uwc_np077', src: 'NP-077', chapter: 'uwc-np-ab', tag: 'Saline acidosis',
-    ask: 'Changes since admission: blood pH, serum HCO3, serum Cl, urine Na?',
-    s: 'A 58-year-old woman with a small bowel obstruction is admitted for non-surgical care with normal labs. She is kept nil by mouth and given **about 6 L of isotonic saline** over 2 days. **No vomiting or diarrhea**; her pain improves.',
+    ask: 'Expected changes in blood pH, serum HCO3, serum Cl and urine Na?',
+    s: 'A 58-year-old woman with bowel obstruction and normal labs receives **about 6 L of isotonic saline** over 2 days while fasting. **No vomiting or diarrhea**. Pain improves.',
     w: {
       'about 6 L of isotonic saline': 'Saline has far more chloride than plasma; the chloride load dilutes bicarbonate (hyperchloremic acidosis).',
       'No vomiting or diarrhea': 'No GI acid or base losses, so the changes come from the fluid itself.',
@@ -944,7 +944,7 @@ export default [
   {
     id: 'uwc_np063', src: 'NP-063', chapter: 'uwc-np-ckd', tag: 'Vitamin D receptor defect',
     ask: 'Expected calcium, phosphorus, 25-OH D and 1,25-(OH)2 D?',
-    s: 'A 2-year-old girl has **leg pain, muscle weakness and delayed growth**; she cannot stand or walk unsupported. **Patchy alopecia**, frontal bossing, widened wrists and bowed legs. **Osteopenia with cupped, frayed metaphyses**. Testing: **homozygous inactivating vitamin D receptor mutation**.',
+    s: '2-year-old girl: **leg pain, muscle weakness and delayed growth**; she cannot stand or walk unsupported. **Patchy alopecia**, frontal bossing, widened wrists and bowed legs. **Osteopenia with cupped, frayed metaphyses**. Testing: **homozygous inactivating vitamin D receptor mutation**.',
     w: {
       'leg pain, muscle weakness and delayed growth': 'Poor mineralization causes bone pain and weakness in rickets.',
       'Patchy alopecia': 'Hair loss is a clue to vitamin D receptor defects (hereditary vitamin D-resistant rickets).',
@@ -1044,8 +1044,8 @@ export default [
   },
   {
     id: 'uwc_np134', src: 'NP-134', chapter: 'uwc-np-ckd', tag: 'Humoral hypercalcaemia',
-    ask: 'Which substance is most likely raised in serum?',
-    s: 'A 65-year-old woman has worsening weakness and lethargy, **frequent urination** for days and **5 kg weight loss** over a month. Smokes 1 to 2 packs a day for 40 years. Dry mucosa. Imaging: **8 cm right lung mass** with mediastinal nodes and **no bone lesions**.',
+    ask: 'Which serum level rises?',
+    s: 'A 65-year-old woman has smoked 1–2 packs daily for 40 years. Weakness, lethargy, **frequent urination**, dry mucosa and **5 kg weight loss** in a month. Imaging: **8 cm right lung mass**, mediastinal adenopathy and **no bone lesions**.',
     w: {
       'frequent urination': 'High calcium blocks ADH action in the collecting duct.',
       '5 kg weight loss': 'Unexplained weight loss in a heavy smoker suggests cancer.',
@@ -1151,8 +1151,8 @@ export default [
   },
   {
     id: 'uwc_np205', src: 'NP-205', chapter: 'uwc-np-ckd', tag: 'Hypocalcaemia history',
-    ask: 'Further questioning will most likely reveal what?',
-    s: 'A 43-year-old man has painful muscle cramps, **perioral tingling** since today and an intermittent choking feeling in his throat. He reports a history of "**high blood pressure and a thyroid disorder**". Anxious. **Tapping in front of his ear twitches the muscles around his mouth**.',
+    ask: 'What else would the history reveal?',
+    s: 'A 43-year-old reports cramps, new **perioral tingling** and intermittent choking. History of **high blood pressure and a thyroid disorder**. He appears anxious. **Tapping in front of his ear twitches the muscles around his mouth**.',
     w: {
       'perioral tingling': 'Low calcium makes nerves irritable.',
       'high blood pressure and a thyroid disorder': 'Thyroid disease and its treatment can affect the nearby glands that control calcium.',

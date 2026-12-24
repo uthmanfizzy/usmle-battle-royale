@@ -208,7 +208,7 @@ export default [
   {
     id: 'uwc_ho247', src: 'HO-247', chapter: 'uwc-ho-chemo', tag: 'Lenalidomide: Ikaros/Aiolos degradation',
     ask: 'Effect on the transcription factors?',
-    s: 'A 64-year-old man has **back pain**, fatigue and **polyuria**, with pallor and bone tenderness. **Normocytic anemia, hypercalcemia, kidney failure**, **gamma M spike** and **marrow full of plasma cells**. He starts **lenalidomide**, which **raises an E3 ubiquitin ligase\'s affinity** for certain transcription factors.',
+    s: '64-year-old man: **back pain**, fatigue and **polyuria**, with pallor and bone tenderness. **Normocytic anemia, hypercalcemia, kidney failure**, **gamma M spike** and **marrow full of plasma cells**. He starts **lenalidomide**, which **raises an E3 ubiquitin ligase\'s affinity** for certain transcription factors.',
     w: {
       'back pain': 'Lytic lesions cause bone pain in myeloma.',
       'polyuria': 'Hypercalcemia impairs urine concentration.',
@@ -369,7 +369,7 @@ export default [
   },
   {
     id: 'uwc_ho252', src: 'HO-252', chapter: 'uwc-ho-macro', tag: 'Hydroxyurea toxicity: pancytopenia',
-    ask: 'Most likely cause of his findings?',
+    ask: 'Most likely cause?',
     s: 'A 9-year-old boy with **sickle cell disease** takes **penicillin, hydroxyurea and folic acid** daily and has fatigue. Pulse 130, **pale conjunctivae**, **no organomegaly or rash**. **Macrocytic anemia**, **low reticulocytes**, **low platelets and WBC**.',
     w: {
       'sickle cell disease': 'Sickle cell normally has high reticulocytes.',
@@ -505,7 +505,7 @@ export default [
   {
     id: 'uwc_ho256', src: 'HO-256', chapter: 'uwc-ho-leuk', tag: 'T-ALL: pre-T lymphoblasts',
     ask: 'Cancer cells normally give rise to?',
-    s: 'An 8-year-old boy has a week of fever and sore throat, then **severe dyspnea with inspiratory stridor**. Over 2 weeks he has had **increasing trouble swallowing solids**. His smear shows **many blasts**.',
+    s: '8-year-old boy: a week of fever and sore throat, then **severe dyspnea with inspiratory stridor**. Over 2 weeks he has had **increasing trouble swallowing solids**. His smear shows **many blasts**.',
     w: {
       'severe dyspnea with inspiratory stridor': 'A mediastinal mass compresses the trachea.',
       'increasing trouble swallowing solids': 'The mass also compresses the esophagus.',
@@ -892,8 +892,8 @@ export default [
   },
   {
     id: 'uwc_ho268', src: 'HO-268', chapter: 'uwc-ho-trans', tag: 'Delayed hemolytic transfusion reaction',
-    ask: 'Antibody reaction explaining her symptoms?',
-    s: 'A 40-year-old woman with **4 past pregnancies** got a **packed red cell transfusion a week ago** for menorrhagia anemia; hemoglobin rose to 7.8. No further bleeding, but **over the last day she turned yellow**. **No organomegaly**. Hemoglobin **now 5.9**, **reticulocytes 7%**, **bilirubin 3.8**.',
+    ask: 'Which antibody response explains this?',
+    s: 'A 40-year-old with **4 past pregnancies** received a **packed red cell transfusion a week ago** for menorrhagia-related anemia. Hemoglobin reached 7.8. Bleeding stopped, but **over the last day she turned yellow**. **No organomegaly**. Hemoglobin **now 5.9**, **reticulocytes 7%**, **bilirubin 3.8**.',
     w: {
       '4 past pregnancies': 'Pregnancy exposes women to fetal minor red cell antigens.',
       'packed red cell transfusion a week ago': 'Delayed reactions appear days to weeks after transfusion.',
@@ -1023,7 +1023,7 @@ export default [
   },
   {
     id: 'uwc_ho272', src: 'HO-272', chapter: 'uwc-ho-clot', tag: 'Warfarin delay: preformed factors',
-    ask: 'What caused the delay in a therapeutic INR?',
+    ask: 'Why was a therapeutic INR delayed?',
     s: 'A 36-year-old woman gets a **mechanical mitral valve** and starts **heparin infusion and oral warfarin**. Her **INR climbs slowly over 4 days** while **PTT stays 72-78 s**. INR reaches the **goal on day 5** and heparin is stopped.',
     w: {
       'mechanical mitral valve': 'Mechanical valves need lifelong warfarin.',

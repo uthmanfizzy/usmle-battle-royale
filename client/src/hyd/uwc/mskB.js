@@ -5,7 +5,7 @@
 export default [
   {
     id: 'uwc_rh028', src: 'MWRH-028', chapter: 'uwc-rh-ul', tag: 'Jersey finger: FDP',
-    ask: 'Which muscle tendon is most likely injured?',
+    ask: 'Which muscle tendon is injured?',
     s: 'A 17-year-old **grabbed an opponent\'s jersey and felt a pop in his ring finger** as the opponent pulled away. The palmar distal finger is swollen. He **flexes the MCP and PIP joints but cannot flex the DIP joint**.',
     w: {
       'grabbed an opponent\'s jersey and felt a pop in his ring finger': 'Forced extension of a flexed DIP joint avulses the FDP tendon.',
@@ -78,7 +78,7 @@ export default [
   },
   {
     id: 'uwc_rh033', src: 'MWRH-033', chapter: 'uwc-rh-ll', tag: 'Ankle sprain: ATFL',
-    ask: 'Which structure is most likely injured?',
+    ask: 'Which structure is injured?',
     s: 'A 45-year-old man **twisted his ankle inward running downhill** and can still walk. There is **lateral bruising, maximal tenderness at the anterolateral ankle** and pain on forced inversion.',
     w: {
       'twisted his ankle inward running downhill': 'Inversion of a plantar-flexed foot causes lateral sprains.',
@@ -202,8 +202,8 @@ export default [
   },
   {
     id: 'uwc_rh038', src: 'MWRH-038', chapter: 'uwc-rh-ul', tag: 'Supraspinatus tendinopathy',
-    ask: 'Which muscle tendon is most likely injured?',
-    s: 'A 53-year-old man has a **dull right shoulder ache worse with movement and at night**, worse after helping his daughter move. There is **tenderness just below the acromion**. **Downward force on arms abducted 90 degrees, thumbs down, causes pain and weakness**.',
+    ask: 'Which muscle tendon is injured?',
+    s: '53-year-old man: a **dull right shoulder ache worse with movement and at night**, worse after helping his daughter move. There is **tenderness just below the acromion**. **Downward force on arms abducted 90 degrees, thumbs down, causes pain and weakness**.',
     w: {
       'dull right shoulder ache worse with movement and at night': 'Night pain is typical of rotator cuff disease.',
       'tenderness just below the acromion': 'The supraspinatus tendon passes under the acromion.',
@@ -304,7 +304,7 @@ export default [
   },
   {
     id: 'uwc_rh045', src: 'MWRH-045', chapter: 'uwc-rh-musc', tag: 'Fiber-type grouping: reinnervation',
-    ask: 'What most likely caused these muscle changes?',
+    ask: 'What caused these muscle changes?',
     s: 'A 45-year-old man in a study has a muscle biopsy showing **type I and type II fibers clustered in groups** instead of the normal mixed pattern.',
     w: {
       'type I and type II fibers clustered in groups': 'Fiber-type grouping means denervation then reinnervation.',
@@ -551,7 +551,7 @@ export default [
   },
   {
     id: 'uwc_rh056', src: 'MWRH-056', chapter: 'uwc-rh-vasc', tag: 'Polyarteritis nodosa',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 44-year-old man has 3 months of **fatigue, low fever, joint pain and mild abdominal pain**, then a rigid abdomen. Surgery finds **bilateral renal infarcts and necrotic, perforated small bowel**. Arteries show **inflamed walls and a narrowed lumen**.',
     w: {
       'fatigue, low fever, joint pain and mild abdominal pain': 'Systemic symptoms suggest vasculitis.',
@@ -576,7 +576,7 @@ export default [
   },
   {
     id: 'uwc_rh058', src: 'MWRH-058', chapter: 'uwc-rh-ul', tag: 'Dupuytren contracture',
-    ask: 'Which process is most likely involved?',
+    ask: 'Which process is involved?',
     s: 'A 50-year-old man has a **growing palmar nodule near the third MCP joint** and **mild finger flexion he cannot straighten**. His **mother had similar finger problems**.',
     w: {
       'growing palmar nodule near the third MCP joint': 'Palmar fascial nodules are Dupuytren contracture.',
@@ -625,7 +625,7 @@ export default [
   },
   {
     id: 'uwc_rh060', src: 'MWRH-060', chapter: 'uwc-rh-arth', tag: 'Hemochromatosis arthropathy',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 43-year-old man has 6 months of **hand joint pain and stiffness**, plus a year of **chronic fatigue and poor sexual performance**. X-rays show **erosions and deformity of the 2nd and 3rd MCP joints** on both sides.',
     w: {
       'hand joint pain and stiffness': 'Chronic arthritis in a middle-aged man.',

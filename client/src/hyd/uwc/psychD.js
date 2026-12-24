@@ -33,8 +33,8 @@ export default [
   },
   {
     id: 'uwc_ps096', src: 'MWPS-096', chapter: 'uwc-ps-mood', tag: 'Strongest suicide risk factor',
-    ask: 'What is her strongest risk factor for completed suicide?',
-    s: 'A 71-year-old woman with **major depression** has suicidal thoughts after losing her job and **separating from her husband**. She has had 2 hospitalizations and **a previous suicide attempt**. Her father died by suicide, and she keeps a **firearm in a locked cabinet**.',
+    ask: 'Strongest risk factor for suicide?',
+    s: 'A 71-year-old with **major depression** reports suicidal thoughts after job loss and **separating from her husband**. 2 admissions, **a previous suicide attempt**, paternal suicide and a **firearm in a locked cabinet**.',
     w: {
       'major depression': 'Psychiatric illness, especially with hopelessness, is a major suicide risk factor.',
       'separating from her husband': 'Separation and job loss are recent stressors that add to risk.',
@@ -62,7 +62,7 @@ export default [
   },
   {
     id: 'uwc_ps097', src: 'MWPS-097', chapter: 'uwc-ps-anx', tag: 'Social anxiety: SSRI',
-    ask: 'Which mechanism of drug would be most appropriate?',
+    ask: 'Preferred drug mechanism?',
     s: 'A 32-year-old man promoted to manager is anxious all day, **fearing he will say something embarrassing** or seem incompetent. He was **shy since childhood** and has 3-4 drinks before going out with friends. Mood, sleep and appetite are normal.',
     w: {
       'fearing he will say something embarrassing': 'Fear of scrutiny and negative evaluation is the core of social anxiety disorder.',
@@ -87,7 +87,7 @@ export default [
   },
   {
     id: 'uwc_ps098', src: 'MWPS-098', chapter: 'uwc-ps-somatic', tag: 'Conversion disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 40-year-old woman has **left leg weakness** that began **3 days ago after her father\'s heart attack**. She has **symmetric reflexes and normal tone and bulk**. Labs and neuroimaging are normal.',
     w: {
       'left leg weakness': 'A motor symptom without a neurologic cause suggests conversion disorder.',
@@ -113,7 +113,7 @@ export default [
   },
   {
     id: 'uwc_ps099', src: 'MWPS-099', chapter: 'uwc-ps-pers', tag: 'Reaction formation',
-    ask: 'Which defense mechanism best explains her behavior?',
+    ask: 'Which defense mechanism explains this?',
     s: 'A woman **never wanted children** and wishes her marriage did not include being a stepmother. She seems **excessively concerned** when her stepson trips unhurt, and tells the doctor she **adores the child** and is planning an elaborate birthday party.',
     w: {
       'never wanted children': 'Her true feeling is resentment about being a stepmother.',
@@ -167,7 +167,7 @@ export default [
   },
   {
     id: 'uwc_ps101', src: 'MWPS-101', chapter: 'uwc-ps-pers', tag: 'Borderline personality disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 22-year-old woman has a week of **intense sadness and emptiness** with suicidal thoughts after a **month-long relationship ended**. She is **furious at her parents**, has been drinking and having unsafe sex, has had **mood swings since adolescence** and 2 overdose attempts.',
     w: {
       'intense sadness and emptiness': 'Chronic emptiness and intense reactive moods are borderline traits.',
@@ -195,8 +195,8 @@ export default [
   },
   {
     id: 'uwc_ps102', src: 'MWPS-102', chapter: 'uwc-ps-pers', tag: 'Projection',
-    ask: 'Which defense mechanism is he most likely using?',
-    s: 'A 14-year-old boy has **not expressed any feelings about his parents\' divorce**. Alone, he says he feels **his parents are angry with him**, though he **cannot recall them ever showing anger** toward him. He looks sullen and says his mood is "fine."',
+    ask: 'Which defense mechanism is he using?',
+    s: 'A sullen 14-year-old has **not expressed any feelings about his parents\' divorce**. He believes **his parents are angry with him** but **cannot recall them ever showing anger** toward him. He calls his mood "fine."',
     w: {
       'not expressed any feelings about his parents\' divorce': 'He is avoiding his own unacceptable anger about the divorce.',
       'his parents are angry with him': 'Attributing his own anger to his parents is projection.',
@@ -221,7 +221,7 @@ export default [
   },
   {
     id: 'uwc_ps103', src: 'MWPS-103', chapter: 'uwc-ps-pers', tag: 'Avoidant personality disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 35-year-old engineer **declined a promotion** because leading meetings would be too stressful: "If something were to go wrong, **everyone would blame me**." She eats lunch alone, thinking **coworkers dislike her appearance**, and **fantasizes about getting married** someday.',
     w: {
       'declined a promotion': 'Avoiding roles with more contact because of fear of criticism is typical.',
@@ -303,7 +303,7 @@ export default [
   },
   {
     id: 'uwc_ps106', src: 'MWPS-106', chapter: 'uwc-ps-mood', tag: 'MDD despite a clear stressor',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'Since being **let go from her job 5 weeks ago**, a 35-year-old woman feels depressed, irritable and **worthless**, with insomnia, low energy, **8-lb weight loss** and poor concentration. She has treated hypothyroidism with a **normal TSH**.',
     w: {
       'let go from her job 5 weeks ago': 'A clear stressor does not prevent a major depression diagnosis if criteria are met.',
@@ -332,8 +332,8 @@ export default [
   },
   {
     id: 'uwc_ps107', src: 'MWPS-107', chapter: 'uwc-ps-anx', tag: 'OCD: symmetry obsession',
-    ask: 'What is the most likely primary diagnosis?',
-    s: 'A 14-year-old girl spent 45 minutes **cutting broccoli into equal pieces**, brushes her hair 21 times each side and **plucks her eyebrows an hour a day**. She says, **"If I don\'t keep things exactly even I\'m afraid something bad might happen."** BMI is 18.5.',
+    ask: 'Primary diagnosis?',
+    s: 'A 14-year-old (BMI 18.5) spent 45 minutes **cutting broccoli into equal pieces**, brushes each side of her hair 21 times and **plucks her eyebrows an hour a day**. She explains, **"If I don\'t keep things exactly even I\'m afraid something bad might happen."**',
     w: {
       'cutting broccoli into equal pieces': 'Her odd eating is driven by symmetry rituals, not fear of weight gain.',
       'plucks her eyebrows an hour a day': 'Time-consuming grooming is a compulsion to make things even.',
@@ -358,8 +358,8 @@ export default [
   },
   {
     id: 'uwc_ps108', src: 'MWPS-108', chapter: 'uwc-ps-psychosis', tag: 'Delusional disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 45-year-old man cannot sleep because he believes **workers from a chemical plant are dumping toxic waste** in his yard at night. This has lasted **10 years** despite negative soil tests. He has **worked at the same company since age 21** and has no other psychiatric history.',
+    ask: 'Most likely diagnosis?',
+    s: 'For **10 years** a 45-year-old believes **workers from a chemical plant are dumping toxic waste** in his yard despite negative soil tests. He sleeps poorly but has **worked at the same company since age 21**. No other psychiatric history.',
     w: {
       'workers from a chemical plant are dumping toxic waste': 'A fixed, nonbizarre false belief of persecution is a delusion.',
       '10 years': 'Delusions lasting 1 month or more meet the time rule.',
@@ -384,8 +384,8 @@ export default [
   },
   {
     id: 'uwc_ps109', src: 'MWPS-109', chapter: 'uwc-ps-rx', tag: 'SSRI: serotonin transporter',
-    ask: 'First-line drug therapy most likely has which mechanism?',
-    s: 'A 28-year-old man has several weeks of **feeling down**, poor sleep and appetite, poor focus and **no longer going out or exercising**. He sometimes wishes he could "go to sleep and not wake up" but has **no intent or plan**. Thyroid and B12 tests are normal.',
+    ask: 'Mechanism of first-line medication?',
+    s: 'A 28-year-old reports weeks of **feeling down**, poor sleep, appetite and concentration, and **no longer going out or exercising**. He wishes he would not wake up but has **no intent or plan**. Normal thyroid and B12 tests.',
     w: {
       'feeling down': 'Depressed mood is a core symptom of major depression.',
       'no longer going out or exercising': 'Loss of interest with sleep, appetite and focus changes meets MDD criteria.',
@@ -410,7 +410,7 @@ export default [
   },
   {
     id: 'uwc_ps110', src: 'MWPS-110', chapter: 'uwc-ps-psychosis', tag: 'NMS vs serotonin syndrome',
-    ask: 'What most likely explains his current symptoms?',
+    ask: 'What best explains his current symptoms?',
     s: 'A manic man on olanzapine, lithium and fluoxetine needs **several doses of medication to calm down** in the ED. The next night he is **lying very still**, unresponsive, with **temperature 40.6 C (105.1 F)**, sweating and **diffuse rigidity**.',
     w: {
       'several doses of medication to calm down': 'Repeated antipsychotic doses for agitation raise the risk of NMS.',
@@ -437,8 +437,8 @@ export default [
   },
   {
     id: 'uwc_ps111', src: 'MWPS-111', chapter: 'uwc-ps-pers', tag: 'Paranoid personality disorder',
-    ask: 'What most likely explains his behavior?',
-    s: 'After an emergency appendectomy, a man **doubts the surgery was needed** and accuses the hospital of exploiting his insurance, threatening to sue. He has **not talked to his family in 20 years** and says he would call no one a friend, adding "that\'s none of your business."',
+    ask: 'What best explains his behavior?',
+    s: 'After emergency appendectomy, a man **doubts the surgery was needed** and threatens to sue for insurance fraud. He has **not talked to his family in 20 years**. Asked about friends, he says he has none and becomes defensive.',
     w: {
       'doubts the surgery was needed': 'Suspecting others\' motives without basis is paranoid personality.',
       'not talked to his family in 20 years': 'Few close relationships because of distrust is a long-standing pattern.',
@@ -488,7 +488,7 @@ export default [
   },
   {
     id: 'uwc_ps113', src: 'MWPS-113', chapter: 'uwc-ps-rx', tag: 'GAD: SSRI first line',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A 35-year-old woman has a year of feeling **"on edge"**, lying awake **worrying about her job, her children, cancer and break-ins**, with neck and shoulder aches and poor focus. She once took a friend\'s **alprazolam**, which helped briefly.',
     w: {
       '"on edge"': 'Restlessness and tension are typical GAD symptoms.',
@@ -563,7 +563,7 @@ export default [
   },
   {
     id: 'uwc_ps116', src: 'MWPS-116', chapter: 'uwc-ps-child', tag: 'Rett syndrome',
-    ask: 'Which neuropathologic change most likely underlies this?',
+    ask: 'Which neuropathologic change underlies this?',
     s: 'A **24-month-old girl** who was **saying 1-2 word phrases and walking 6 months ago** now only babbles, has an **unsteady gait** and keeps tripping. She is **clapping her hands** repetitively. Growth is normal.',
     w: {
       '24-month-old girl': 'Rett syndrome almost only affects girls, as it is X-linked dominant.',
@@ -589,7 +589,7 @@ export default [
   },
   {
     id: 'uwc_ps117', src: 'MWPS-117', chapter: 'uwc-ps-rx', tag: 'Benzodiazepine: allosteric GABA-A',
-    ask: 'What is the mechanism of the medication she received?',
+    ask: 'What is the drug\'s mechanism?',
     s: 'A 23-year-old woman has a sudden episode of chest pain, dyspnea, palpitations, perioral numbness and sweating, with **similar episodes 2-3 times a week**. Cardiac tests are normal. She has **panic disorder**, gets medication and **feels better within an hour**.',
     w: {
       'similar episodes 2-3 times a week': 'Recurrent unexpected attacks define panic disorder.',
@@ -615,7 +615,7 @@ export default [
   },
   {
     id: 'uwc_ps118', src: 'MWPS-118', chapter: 'uwc-ps-behav', tag: 'Countertransference',
-    ask: 'What best explains the resident\'s response?',
+    ask: 'What explains the resident\'s response?',
     s: 'A patient with dyspnea pulls out his cannula and says to a resident, **"you\'re not even a real doctor!"** She is **reminded of her father, who belittled her** accomplishments, and angrily says he cannot leave and she is **ordering haloperidol**.',
     w: {
       '"you\'re not even a real doctor!"': 'The patient\'s insult triggers the physician\'s own past feelings.',
@@ -641,7 +641,7 @@ export default [
   },
   {
     id: 'uwc_ps119', src: 'MWPS-119', chapter: 'uwc-ps-somatic', tag: 'Pica in pregnancy',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A pregnant 21-year-old at 16 weeks has not gained weight and has little appetite. For months she has **craved ice and eaten it all day**. She was prescribed iron for **anemia** but **does not take it** because of constipation.',
     w: {
       'craved ice and eaten it all day': 'Compulsive eating of a nonfood substance for over 1 month is pica.',
@@ -667,8 +667,8 @@ export default [
   },
   {
     id: 'uwc_ps120', src: 'MWPS-120', chapter: 'uwc-ps-cog', tag: 'Delirium vs dementia',
-    ask: 'What most likely explains his current behavior?',
-    s: 'A 72-year-old man on dialysis becomes **suddenly agitated**, accuses staff of theft, **falls asleep, then becomes violent 15 minutes later**. He has had mild memory problems for a year. Temperature is **38.3 C (100.9 F)** with **bronchial breath sounds** at the right base.',
+    ask: 'Cause of acute behavior change?',
+    s: 'A 72-year-old man on dialysis with mild memory loss becomes **suddenly agitated**, accuses staff of theft, **falls asleep, then becomes violent 15 minutes later**. Fever of **38.3 C (100.9 F)** and **bronchial breath sounds** at the right base.',
     w: {
       'suddenly agitated': 'Acute onset of behavior change is the hallmark of delirium.',
       'falls asleep, then becomes violent 15 minutes later': 'A rapidly fluctuating level of consciousness is typical of delirium.',
@@ -694,8 +694,8 @@ export default [
   },
   {
     id: 'uwc_ps121', src: 'MWPS-121', chapter: 'uwc-ps-rx', tag: 'Valproate: bipolar plus epilepsy',
-    ask: 'Which drug would best treat both his psychiatric illness and seizures?',
-    s: 'A 34-year-old man has barely slept for **7 days**, quit his job to write a novel that "explains everything about the universe" and shouts he will change the world. He had a **major depressive episode** last year and has **generalized epilepsy** since childhood.',
+    ask: 'Which drug treats both mood symptoms and seizures?',
+    s: 'A 34-year-old barely sleeps for **7 days** and quits work to write a world-changing novel. He had a **major depressive episode** last year and has had **generalized epilepsy** since childhood.',
     w: {
       '7 days': 'A week of manic symptoms meets the criteria for a manic episode.',
       'major depressive episode': 'Past depression plus current mania is bipolar disorder.',
@@ -721,7 +721,7 @@ export default [
   },
   {
     id: 'uwc_ps122', src: 'MWPS-122', chapter: 'uwc-ps-somatic', tag: 'Malingering',
-    ask: 'Which additional feature is most likely?',
+    ask: 'Expected additional feature?',
     s: 'A 34-year-old man reports **10/10 abdominal pain**, with 2 past hospitalizations and no diagnosis. He **declines a release for his past records**. Exam, labs and CT are normal. After the results, he asks for **a note to excuse him from work**.',
     w: {
       '10/10 abdominal pain': 'Severe subjective pain with no objective findings suggests exaggeration.',
@@ -772,7 +772,7 @@ export default [
   },
   {
     id: 'uwc_ps124', src: 'MWPS-124', chapter: 'uwc-ps-mood', tag: 'Normal grief',
-    ask: 'What best explains her condition?',
+    ask: 'Most likely explanation?',
     s: 'A 62-year-old woman\'s husband died **5 months ago**. She has poor appetite, weight loss and early waking, and avoids cycling, their shared hobby. She **still volunteers**, has **no suicidal thoughts**, and **smiles when sharing a memory** of a vacation with him.',
     w: {
       '5 months ago': 'Grief within the first year after a loss is expected.',

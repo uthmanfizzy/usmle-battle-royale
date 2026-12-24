@@ -180,7 +180,7 @@ export default [
   },
   {
     id: 'uwc_ca131', src: 'CA-131', chapter: 'uwc-ca-ihd', tag: 'Lateral MI',
-    ask: 'Which artery is most likely blocked?',
+    ask: 'Which artery is blocked?',
     s: 'A 51-year-old man has 30 minutes of chest tightness and nausea that **began while shovelling snow**. ECG shows **ST elevation in I and aVL**, with raised enzymes.',
     w: {
       'began while shovelling snow': 'Exertion in the cold can trigger plaque rupture.',
@@ -253,7 +253,7 @@ export default [
   },
   {
     id: 'uwc_ca450', src: 'CA-450', chapter: 'uwc-ca-ihd', tag: 'Bradycardia in inferior MI',
-    ask: 'What is the best immediate step?',
+    ask: 'Best immediate step?',
     s: 'A 55-year-old man has an **inferior STEMI** (ST elevation in II, III, aVF). He becomes dizzy with **sinus bradycardia at 40** and **BP 70/40**, pale and sweaty.',
     w: {
       'inferior STEMI': 'The RCA supplies the SA and AV nodes and drives vagal reflexes.',
@@ -279,7 +279,7 @@ export default [
   },
   {
     id: 'uwc_ca119', src: 'CA-119', chapter: 'uwc-ca-ihd', tag: 'RV infarction',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 63-year-old man with coronary disease **fainted**. **BP 68/32**, pulse 118. Monitoring shows **high right atrial pressure (17 mm Hg)** and **low wedge pressure (7 mm Hg)**.',
     w: {
       'fainted': 'Fainting from a sudden fall in cardiac output.',
@@ -305,8 +305,8 @@ export default [
   },
   {
     id: 'uwc_ca130', src: 'CA-130', chapter: 'uwc-ca-ihd', tag: 'Vasospastic angina',
-    ask: 'What is most likely involved in her chest pain?',
-    s: 'A 34-year-old woman **woke at night with crushing chest pain**; over the past year she has had **similar early-morning episodes** that settle in minutes. She has **migraines**. ECG shows **lateral ST elevation**; **nitroglycerin helps** and **angiography shows no obstruction**.',
+    ask: 'What mechanism explains her chest pain?',
+    s: 'A 34-year-old woman **woke at night with crushing chest pain**; over year she has had **similar early-morning episodes** that settle in minutes. She has **migraines**. ECG shows **lateral ST elevation**; **nitroglycerin helps** and **angiography shows no obstruction**.',
     w: {
       'woke at night with crushing chest pain': 'Rest pain at night suggests vasospasm.',
       'similar early-morning episodes': 'Vasospastic angina clusters in the early morning.',
@@ -333,8 +333,8 @@ export default [
   },
   {
     id: 'uwc_ca057', src: 'CA-057', chapter: 'uwc-ca-ihd', tag: 'Cocaine chest pain',
-    ask: 'What is the most likely cause of his chest pain?',
-    s: 'A 29-year-old man has an hour of **chest pain** and is **agitated and restless**. Temperature 38.1 C, **BP 180/106 equal in both arms**, pulse 110, and **dilated pupils**. ECG shows **ST depression in the chest leads**. Nitroglycerin and a benzodiazepine relieve it.',
+    ask: 'Cause of chest pain?',
+    s: '29-year-old man: an hour of **chest pain**; **agitated and restless**. Temperature 38.1 C, **BP 180/106 equal in both arms**, pulse 110, and **dilated pupils**. ECG shows **ST depression in the chest leads**. Nitroglycerin and a benzodiazepine relieve it.',
     w: {
       'chest pain': 'Ischemic pain in a young man suggests a drug cause.',
       'agitated and restless': 'Sympathomimetic toxicity, such as cocaine.',
@@ -363,7 +363,7 @@ export default [
   },
   {
     id: 'uwc_ca017', src: 'CA-017', chapter: 'uwc-ca-ihd', tag: 'Reperfusion arrhythmia',
-    ask: 'Which drug most likely caused rapid reperfusion?',
+    ask: 'Which drug caused rapid reperfusion?',
     s: 'A 45-year-old man at a **rural ED** has an hour of **severe chest pain, sweating and nausea**. ECG shows **ST elevation in II, III and aVF**. After treatment his pain eases and a **self-limited ventricular arrhythmia** appears.',
     w: {
       'rural ED': 'No cath lab nearby, so fibrinolysis is used.',
@@ -391,7 +391,7 @@ export default [
   },
   {
     id: 'uwc_ca038', src: 'CA-038', chapter: 'uwc-ca-ihd', tag: 'Fibrinolytic bleeding',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 76-year-old man with **lateral ST elevation** at a **rural hospital** gets **fibrinolytic therapy** because PCI is not available. **Several hours later he is comatose, with unequal pupils and irregular breathing.**',
     w: {
       'lateral ST elevation': 'ST elevation in I, aVL, V5, V6: lateral STEMI.',
@@ -676,7 +676,7 @@ export default [
   },
   {
     id: 'uwc_ca612', src: 'CA-612', chapter: 'uwc-ca-ihd', tag: 'Post-infarction pericarditis',
-    ask: 'What is the most likely cause of his chest pain?',
+    ask: 'Most likely cause of his chest pain?',
     s: 'A 65-year-old man with a **STEMI treated by stent** develops on **day 3** **sharp chest pain radiating to the neck and shoulders, worse with coughing**, with low-grade fever.',
     w: {
       'STEMI treated by stent': 'A transmural infarct, now reperfused.',
@@ -725,7 +725,7 @@ export default [
   },
   {
     id: 'uwc_ca080', src: 'CA-080', chapter: 'uwc-ca-ihd', tag: 'Costochondritis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 42-year-old woman felt a **sharp left parasternal pain while moving furniture**. Since then, pain recurs with **deep breaths or twisting**. **Pressing the left sternal border reproduces localized tenderness.** Vitals and exam are otherwise normal.',
     w: {
       'sharp left parasternal pain while moving furniture': 'Musculoskeletal strain from lifting.',
@@ -755,7 +755,7 @@ export default [
   // ── Heart failure and shock ─────────────────────────────────────────────
   {
     id: 'uwc_ca025', src: 'CA-025', chapter: 'uwc-ca-hf', tag: 'Acute decompensated heart failure',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 54-year-old man has 3 days of **dyspnea, first on exertion and now at rest**, and **a suffocating cough each time he lies down**. **BP 162/86**, respirations 26. His chest x-ray is shown.',
     w: {
       'dyspnea, first on exertion and now at rest': 'Worsening pulmonary congestion.',
@@ -912,7 +912,7 @@ export default [
   },
   {
     id: 'uwc_ca126', src: 'CA-126', chapter: 'uwc-ca-hf', tag: 'Afterload in HFrEF',
-    ask: 'Which value is most likely increased?',
+    ask: 'Which value is increased?',
     s: 'A 67-year-old man with a **prior MI on no medicines** has months of worsening dyspnea, now with minimal activity, and **orthopnea**. **SpO2 92%.** His **apex is displaced to the 6th intercostal space, anterior axillary line**, with 3+ leg edema.',
     w: {
       'prior MI on no medicines': 'Ischemic cardiomyopathy without neurohormonal blockade.',
@@ -1069,7 +1069,7 @@ export default [
   },
   {
     id: 'uwc_ca015', src: 'CA-015', chapter: 'uwc-ca-hf', tag: 'Septic shock',
-    ask: 'What is the most likely cause of his low blood pressure?',
+    ask: 'Most likely cause of his low blood pressure?',
     s: 'A 75-year-old man with heart failure is **drowsy and confused**, temperature **35 C**, **BP 78/46**, pulse 110. A pulmonary artery catheter shows the hemodynamics below.',
     w: {
       'drowsy and confused': 'Organ hypoperfusion from shock.',
@@ -1180,8 +1180,8 @@ export default [
   },
   {
     id: 'uwc_ca045', src: 'CA-045', chapter: 'uwc-ca-hf', tag: 'Wet beriberi',
-    ask: 'Deficiency of which nutrient explains his symptoms?',
-    s: 'A 78-year-old man **not looking after himself since his wife died** has a month of dyspnea, fatigue and palpitations, with **leg tingling and numbness**. BP 105/50, pulse 104. He has an **S3**, **bounding, collapsing carotid pulses**, crackles, edema and **reduced leg sensation and reflexes**.',
+    ask: 'Which nutrient is deficient?',
+    s: 'A 78-year-old **not looking after himself since his wife died** reports dyspnea, fatigue, palpitations and **leg tingling and numbness**. BP 105/50, HR 104, **S3**, **bounding, collapsing carotid pulses**, crackles, edema and **reduced leg sensation and reflexes**.',
     w: {
       'not looking after himself since his wife died': 'Poor diet, often with alcohol: thiamine deficiency.',
       'leg tingling and numbness': 'Dry beriberi: peripheral neuropathy.',
@@ -1261,7 +1261,7 @@ export default [
   },
   {
     id: 'uwc_ca436', src: 'CA-436', chapter: 'uwc-ca-hf', tag: 'Vasovagal syncope',
-    ask: 'What is the most likely cause of his syncope?',
+    ask: 'Most likely cause of his syncope?',
     s: 'A 17-year-old boy **fainted while standing watching a baseball game**, after **feeling warm and lightheaded**. Orthostatic vitals, exam and ECG are normal.',
     w: {
       'fainted while standing watching a baseball game': 'Prolonged standing triggers vasovagal syncope.',
@@ -1310,7 +1310,7 @@ export default [
   },
   {
     id: 'uwc_ca571', src: 'CA-571', chapter: 'uwc-ca-hf', tag: 'Pulmonary hypertension and the RA',
-    ask: 'What is the most likely cause of this finding?',
+    ask: 'Most likely cause of this finding?',
     s: 'A 34-year-old woman has fatigue and **worsening exertional dyspnea** with clear lungs. Echo shows an **enlarged coronary sinus**.',
     w: {
       'worsening exertional dyspnea': 'Exertional limitation from right heart strain.',
@@ -1392,7 +1392,7 @@ export default [
   },
   {
     id: 'uwc_ca110', src: 'CA-110', chapter: 'uwc-ca-arr', tag: 'AF risk factors',
-    ask: 'What is the strongest risk factor for his condition?',
+    ask: 'Strongest risk factor for this condition?',
     s: 'A **72-year-old man** has 3 weeks of palpitations and mild fatigue. His **pulse is irregular**. He has an early-peaking soft systolic murmur at the right upper sternal border with normal carotids. His ECG is shown (**atrial fibrillation**).',
     w: {
       '72-year-old man': 'Age is the strongest risk factor for atrial fibrillation.',
@@ -1466,7 +1466,7 @@ export default [
   },
   {
     id: 'uwc_ca427', src: 'CA-427', chapter: 'uwc-ca-arr', tag: 'AF and stroke',
-    ask: 'What is the most likely source of the clot?',
+    ask: 'Most likely source of the clot?',
     s: 'A 72-year-old man with **persistent AF** whose **anticoagulant was stopped 6 months ago** wakes with **left hemiparesis and dysarthria**. Echo shows an **enlarged left atrium**.',
     w: {
       'persistent AF': 'Stasis in the fibrillating left atrium.',
@@ -1494,7 +1494,7 @@ export default [
   },
   {
     id: 'uwc_ca439', src: 'CA-439', chapter: 'uwc-ca-arr', tag: 'Renal embolism',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 64-year-old man with a **stroke 3 months ago** has **flank discomfort and red urine**. **LDH is raised** and urine has many RBCs. Contrast CT (shown) has a **wedge-shaped renal infarct**.',
     w: {
       'stroke 3 months ago': 'A prior embolic event suggests a cardiac embolic source.',
@@ -1572,7 +1572,7 @@ export default [
   },
   {
     id: 'uwc_ca630', src: 'CA-630', chapter: 'uwc-ca-arr', tag: 'AVNRT',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 25-year-old man has 3 hours of chest heaviness and **palpitations**, with past episodes that **stopped with deep breathing**. Pulse **160 and regular**. His ECG (shown) is a **regular narrow-complex tachycardia without visible P waves**.',
     w: {
       'palpitations': 'Sudden palpitations from a fast regular rhythm.',
@@ -1822,7 +1822,7 @@ export default [
   },
   {
     id: 'uwc_ca619', src: 'CA-619', chapter: 'uwc-ca-arr', tag: 'Complete heart block',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 78-year-old man with coronary disease nearly **fainted getting out of bed**. His rhythm strip (shown) has **P waves at a normal rate with some not followed by QRS, without PR lengthening**.',
     w: {
       'fainted getting out of bed': 'Symptomatic bradycardia from heart block.',
@@ -1871,7 +1871,7 @@ export default [
   },
   {
     id: 'uwc_ca585', src: 'CA-585', chapter: 'uwc-ca-arr', tag: 'Lyme carditis',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 36-year-old **forest ranger in Pennsylvania** had a **non-itchy thigh rash a month ago**. He now has palpitations and **fainted**, with **pulse 46** and **complete heart block**. Echo is normal.',
     w: {
       'forest ranger in Pennsylvania': 'High exposure to Ixodes ticks in the northeastern US.',
@@ -1898,7 +1898,7 @@ export default [
   },
   {
     id: 'uwc_ca444', src: 'CA-444', chapter: 'uwc-ca-arr', tag: 'Lightning injury',
-    ask: 'What is the primary cause of his death?',
+    ask: 'Primary cause of his death?',
     s: 'A 37-year-old man is found **unresponsive under a tree during a thunderstorm**, not breathing, with **fern-like red marks on his legs** and burns. He cannot be resuscitated.',
     w: {
       'unresponsive under a tree during a thunderstorm': 'Found under a tree in a storm: a lightning strike.',

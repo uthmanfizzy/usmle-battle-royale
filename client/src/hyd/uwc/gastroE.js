@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_gi131', src: 'MWGI-131', chapter: 'uwc-gi-anat', tag: 'SMA syndrome in anorexia',
-    ask: 'Compression by which structure most likely causes her symptoms?',
+    ask: 'Which structure causes compression?',
     s: 'A 26-year-old woman with **anorexia nervosa (BMI 14.8)** has **severe pain and vomiting after a meal on day 4 of refeeding**. CT shows **almost no abdominal fat, a dilated stomach and contrast cutoff at the third part of the duodenum**.',
     w: {
       'anorexia nervosa (BMI 14.8)': 'Severe weight loss removes the fat pad that props up the SMA.',
@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'uwc_gi132', src: 'MWGI-132', chapter: 'uwc-gi-inf', tag: 'Hepatosplenic schistosomiasis',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 54-year-old man **from sub-Saharan Africa who visits often** has **bleeding esophageal varices**, a **large liver and spleen**, low platelets and **15% eosinophils**.',
     w: {
       'from sub-Saharan Africa who visits often': 'Schistosomiasis comes from freshwater in Africa.',
@@ -132,7 +132,7 @@ export default [
   },
   {
     id: 'uwc_gi136', src: 'MWGI-136', chapter: 'uwc-gi-stom', tag: 'Gastric adenocarcinoma: salted foods',
-    ask: 'What most likely predisposed him?',
+    ask: 'What predisposed him?',
     s: 'A 70-year-old man **from rural China** has epigastric pain, melena and an **enlarged left supraclavicular node**. Endoscopy shows a **3-cm antral ulcer with heaped-up borders**; biopsy shows **glands of intestinal-type columnar cells**.',
     w: {
       'from rural China': 'East Asia has high gastric cancer rates, partly from salted foods.',
@@ -158,7 +158,7 @@ export default [
   },
   {
     id: 'uwc_gi137', src: 'MWGI-137', chapter: 'uwc-gi-anat', tag: 'Fundoplication vagal injury: slow emptying',
-    ask: 'What is the most likely effect of the nerve injury?',
+    ask: 'Most likely effect of the nerve injury?',
     s: 'During **fundoplication for refractory reflux**, a **nerve passing through the esophageal hiatus is injured**.',
     w: {
       'fundoplication for refractory reflux': 'The fundus is wrapped around the lower esophagus at the hiatus.',
@@ -232,7 +232,7 @@ export default [
   },
   {
     id: 'uwc_gi140', src: 'MWGI-140', chapter: 'uwc-gi-liver', tag: 'Congestive hepatopathy',
-    ask: 'What most likely causes her liver findings?',
+    ask: 'What causes her liver findings?',
     s: 'A 68-year-old woman with **coronary disease and past bypass** has 3 months of dyspnea and abdominal swelling. She has **jugular venous distension, ascites, hepatomegaly and leg edema**. The **liver biopsy shows congestion around the central veins**.',
     w: {
       'coronary disease and past bypass': 'Ischemic heart disease leads to heart failure.',
@@ -304,7 +304,7 @@ export default [
   },
   {
     id: 'uwc_gi143', src: 'MWGI-143', chapter: 'uwc-gi-bowel', tag: 'Crohn: enteric oxalate stones',
-    ask: 'What most likely causes his kidney stones?',
+    ask: 'What causes his kidney stones?',
     s: 'A 33-year-old man with **Crohn ileocolitis** has **sharp colicky flank pain radiating to the groin** with hematuria, then passes a stone; imaging shows **several more kidney stones**.',
     w: {
       'Crohn ileocolitis': 'Ileal disease loses bile acids, causing fat malabsorption.',
@@ -329,7 +329,7 @@ export default [
   },
   {
     id: 'uwc_gi144', src: 'MWGI-144', chapter: 'uwc-gi-inf', tag: 'CMV esophagitis: linear ulcers',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A man with **intravenous drug use and repeated Pneumocystis pneumonia** has **fever and chest pain on swallowing**. Endoscopy shows **esophageal redness and linear ulcers**.',
     w: {
       'intravenous drug use and repeated Pneumocystis pneumonia': 'Pneumocystis pneumonia points to advanced HIV.',
@@ -430,7 +430,7 @@ export default [
   },
   {
     id: 'uwc_gi148', src: 'MWGI-148', chapter: 'uwc-gi-liver', tag: 'Reye syndrome',
-    ask: 'What most likely causes his presentation?',
+    ask: 'What causes his presentation?',
     s: 'A 6-year-old boy **given aspirin for a viral illness** has sudden **vomiting, lethargy and stupor** with **hepatomegaly and no jaundice**. **Transaminases are in the thousands, PT is prolonged and ammonia is very high**.',
     w: {
       'given aspirin for a viral illness': 'Aspirin during a viral illness triggers Reye syndrome.',
@@ -727,7 +727,7 @@ export default [
   },
   {
     id: 'uwc_gi159', src: 'MWGI-159', chapter: 'uwc-gi-liver', tag: 'Gilbert syndrome',
-    ask: 'Which change most likely caused her hyperbilirubinemia?',
+    ask: 'Which change caused her hyperbilirubinemia?',
     s: 'A 17-year-old girl has **mild yellow eyes during exam stress** and is otherwise well. **Bilirubin is 3.3 mg/dL, almost all indirect**, with **normal hemoglobin and transaminases**. It resolves in 2 weeks.',
     w: {
       'mild yellow eyes during exam stress': 'Stress, fasting or illness brings out Gilbert jaundice.',

@@ -8,7 +8,7 @@ export default [
   // ── Pregnancy complications ─────────────────────────────────────────────
   {
     id: 'uwc_ob058', src: 'OB-058', chapter: 'uwc-rp-preg', tag: 'Ectopic pregnancy',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 24-year-old woman has **spotting then increasing bleeding with cramps**, **5 weeks after her last period**. Pulse 100, **lower abdominal tenderness**. The **cervix is closed**, the **uterus small**, and there is a **3 cm left adnexal mass**.',
     w: {
       'spotting then increasing bleeding with cramps': 'Bleeding and cramps in early pregnancy.',
@@ -40,7 +40,7 @@ export default [
   {
     id: 'uwc_ob105', src: 'OB-105', chapter: 'uwc-rp-preg', tag: 'Endometrium in ectopic pregnancy',
     ask: 'What would curettage of the endometrium most likely show?',
-    s: 'A 28-year-old woman, 6 weeks after her last period, has **2 days of spotting**. Her **hCG is low and rises only slightly in 2 days**. Ultrasound shows **no intrauterine gestational sac**.',
+    s: 'A 28-year-old woman, 6 weeks after her last period, has **2 days of spotting**. Her **hCG is low and rises only slightly in 2 days**. Ultrasound: **no intrauterine gestational sac**.',
     w: {
       '2 days of spotting': 'Bleeding in early pregnancy needs evaluation.',
       'hCG is low and rises only slightly in 2 days': 'An abnormal rise suggests ectopic pregnancy.',
@@ -68,7 +68,7 @@ export default [
   {
     id: 'uwc_ob084', src: 'OB-084', chapter: 'uwc-rp-preg', tag: 'Complete mole',
     ask: 'What karyotype would the tissue most likely show?',
-    s: 'A 40-year-old woman **12 weeks pregnant** has **vaginal bleeding**, pelvic pain and **severe nausea and vomiting**. Her **uterus is 16-week size**. Ultrasound shows **no fetus and many small cysts**, and curettage removes a **mass of thin-walled cysts**.',
+    s: 'A 40-year-old woman **12 weeks pregnant** has **vaginal bleeding**, pelvic pain and **severe nausea and vomiting**. Her **uterus is 16-week size**. Ultrasound: **no fetus and many small cysts**, and curettage removes a **mass of thin-walled cysts**.',
     w: {
       '12 weeks pregnant': 'First-trimester gestational trophoblastic disease.',
       'vaginal bleeding': 'The most common symptom of a molar pregnancy.',
@@ -99,8 +99,8 @@ export default [
   },
   {
     id: 'uwc_ob114', src: 'OB-114', chapter: 'uwc-rp-preg', tag: 'Partial mole',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 16-year-old girl, 12 weeks from her last period, has bleeding. She had a **miscarriage last year**. Ultrasound shows a sac **without fetal heart activity**. Curettage shows **fetal tissue, focal trophoblast overgrowth and some enlarged villi among normal villi**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 16-year-old girl, 12 weeks from her last period, has bleeding. She had a **miscarriage last year**. Ultrasound: a sac **without fetal heart activity**. Curettage shows **fetal tissue, focal trophoblast overgrowth and some enlarged villi among normal villi**.',
     w: {
       'miscarriage last year': 'Prior pregnancy loss is a molar risk.',
       'without fetal heart activity': 'No heartbeat: a failed or nonviable pregnancy.',
@@ -126,7 +126,7 @@ export default [
   {
     id: 'uwc_ob157', src: 'OB-157', chapter: 'uwc-rp-preg', tag: 'Follow-up after a mole',
     ask: 'What should be closely monitored after the procedure?',
-    s: 'A 41-year-old woman, 12 weeks after her last period, has a month of **worsening nausea and vomiting**. Ultrasound shows **echogenic tissue with no amniotic sac** and **bilateral ovarian cysts**. Curettage removes **hydropic villi**.',
+    s: 'A 41-year-old woman, 12 weeks after her last period, has a month of **worsening nausea and vomiting**. Ultrasound: **echogenic tissue with no amniotic sac** and **bilateral ovarian cysts**. Curettage removes **hydropic villi**.',
     w: {
       'worsening nausea and vomiting': 'Hyperemesis from very high hCG in a molar pregnancy.',
       'echogenic tissue with no amniotic sac': 'The snowstorm pattern of a complete mole.',
@@ -229,7 +229,7 @@ export default [
   },
   {
     id: 'uwc_ob149', src: 'OB-149', chapter: 'uwc-rp-preg', tag: 'Placental abruption',
-    ask: 'What is the most likely cause of her bleeding?',
+    ask: 'Most likely cause of her bleeding?',
     s: 'A 25-year-old woman at 37 weeks has **3 hours of constant severe abdominal pain with sudden vaginal bleeding**. **BP is 160/100 mm Hg.** The **uterus is firm and tender**, and the **fetal heart rate is 105/min without variability**.',
     w: {
       '3 hours of constant severe abdominal pain with sudden vaginal bleeding': 'Painful third-trimester bleeding: placental abruption.',
@@ -279,7 +279,7 @@ export default [
   },
   {
     id: 'uwc_ob106', src: 'OB-106', chapter: 'uwc-rp-preg', tag: 'Severe preeclampsia',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 38-year-old woman at **35 weeks** has hours of **visual spots and an occipital headache**. She has **insulin-treated gestational diabetes**. **BP is 168/114 mm Hg.** Pupils and eye movements are normal, with **visual field loss in both eyes**.',
     w: {
       '35 weeks': 'Preeclampsia occurs after 20 weeks.',
@@ -368,7 +368,7 @@ export default [
   {
     id: 'uwc_ob148', src: 'OB-148', chapter: 'uwc-rp-preg', tag: 'Placental insufficiency',
     ask: 'Which placental changes are most likely?',
-    s: 'A 31-year-old woman at 28 weeks has **well-controlled chronic hypertension**. Today **BP is 150/100 then 152/98 mm Hg**, **fundal height is small for dates**, and **urine shows 2+ protein**. Ultrasound shows **oligohydramnios and a growth-restricted fetus**.',
+    s: 'A 31-year-old woman at 28 weeks has **well-controlled chronic hypertension**. Today **BP is 150/100 then 152/98 mm Hg**, **fundal height is small for dates**, and **urine shows 2+ protein**. Ultrasound: **oligohydramnios and a growth-restricted fetus**.',
     w: {
       'well-controlled chronic hypertension': 'Chronic hypertension is a major risk for superimposed preeclampsia.',
       'BP is 150/100 then 152/98 mm Hg': 'A new rise in blood pressure after 20 weeks of pregnancy.',
@@ -395,8 +395,8 @@ export default [
   },
   {
     id: 'uwc_ob138', src: 'OB-138', chapter: 'uwc-rp-preg', tag: 'Amniotic fluid embolism',
-    ask: 'Which additional finding is most likely?',
-    s: 'Right after a cesarean birth, a 35-year-old woman becomes **anxious, breathless and unresponsive**. BP is **70/40 mm Hg** and **SpO2 83%**, with **bleeding from the incision and IV sites**. Lungs are clear. **CVP is high** and **wedge pressure is low**.',
+    ask: 'Most likely additional finding?',
+    s: 'Right after a cesarean birth, a 35-year-old woman becomes **anxious, breathless and unresponsive**. BP **70/40 mm Hg** and **SpO2 83%**, with **bleeding from the incision and IV sites**. Lungs are clear. **CVP is high** and **wedge pressure is low**.',
     w: {
       'anxious, breathless and unresponsive': 'Sudden collapse at delivery: amniotic fluid embolism.',
       '70/40 mm Hg': 'Severe hypotension: cardiovascular collapse.',
@@ -426,7 +426,7 @@ export default [
   },
   {
     id: 'uwc_ob120', src: 'OB-120', chapter: 'uwc-rp-preg', tag: 'Subgaleal haemorrhage',
-    ask: 'Between which two structures is the bleeding?',
+    ask: 'Which two structures border the bleed?',
     s: 'A term boy is born by **vacuum delivery after repeated late decelerations**. His **heart rate is 170/min**. He has a **large, soft, fluctuant swelling over the back of the head extending to both ears and down into the neck**.',
     w: {
       'vacuum delivery after repeated late decelerations': 'Vacuum delivery is the main risk for subgaleal bleeding.',
@@ -453,7 +453,7 @@ export default [
   // ── Pregnancy physiology ────────────────────────────────────────────────
   {
     id: 'uwc_ob146', src: 'OB-146', chapter: 'uwc-rp-phys', tag: 'hCG function',
-    ask: 'What is the most important direct role of hCG?',
+    ask: 'Most important direct role of hCG?',
     s: 'A 25-year-old woman with regular periods has **missed her period by 8 weeks**. Her uterus is **8-week size**, and **serum beta-hCG is raised**.',
     w: {
       'missed her period by 8 weeks': 'Amenorrhea from early pregnancy.',
@@ -555,7 +555,7 @@ export default [
   {
     id: 'uwc_ob116', src: 'OB-116', chapter: 'uwc-rp-phys', tag: 'Supine hypotension',
     ask: 'What explains her low blood pressure lying on her back?',
-    s: 'A 24-year-old woman at **36 weeks** has **lightheadedness and nausea at bedtime**. She **cannot tolerate oral iron**. BP is **115/75 mm Hg sitting** and **110/70 mm Hg standing**, but **80/60 mm Hg supine**.',
+    s: 'A 24-year-old woman at **36 weeks** has **lightheadedness and nausea at bedtime**. She **cannot tolerate oral iron**. BP **115/75 mm Hg sitting** and **110/70 mm Hg standing**, but **80/60 mm Hg supine**.',
     w: {
       '36 weeks': 'A large uterus late in pregnancy.',
       'lightheadedness and nausea at bedtime': 'Symptoms come on when she lies down.',
@@ -690,7 +690,7 @@ export default [
   },
   {
     id: 'uwc_ob143', src: 'OB-143', chapter: 'uwc-rp-phys', tag: 'Gestational thrombocytopenia',
-    ask: 'What is the most likely cause of her low platelets?',
+    ask: 'Most likely cause of her low platelets?',
     s: 'A 24-year-old woman at 28 weeks feels well with **BP 126/84 mm Hg**. **Platelets are 120,000/mm3, down from 160,000 in the first trimester.** Coagulation and smear are normal, and **urine has no protein**.',
     w: {
       'BP 126/84 mm Hg': 'Normal blood pressure, so no preeclampsia or HELLP.',
@@ -719,7 +719,7 @@ export default [
   },
   {
     id: 'uwc_ob113', src: 'OB-113', chapter: 'uwc-rp-phys', tag: 'Relaxin',
-    ask: 'Which hormone most likely underlies her pain?',
+    ask: 'Which hormone underlies her pain?',
     s: 'A 41-year-old woman at **34 weeks** has **2 weeks of worsening pain over the front of the pelvis**. **No contractions**, dysuria or bleeding. The **pubic symphysis is tender and slightly widened**.',
     w: {
       '34 weeks': 'Late pregnancy, when ligaments are most lax.',
@@ -796,7 +796,7 @@ export default [
   },
   {
     id: 'uwc_ob160', src: 'OB-160', chapter: 'uwc-rp-phys', tag: 'Twin placentation',
-    ask: 'What is the most likely type of twin placentation?',
+    ask: 'Most likely type of twin placentation?',
     s: 'A 22-year-old woman at 14 weeks has an **abdomen larger than dates**. Ultrasound shows **twins, one male and one female**.',
     w: {
       'abdomen larger than dates': 'A twin pregnancy makes the uterus large for dates.',
@@ -820,7 +820,7 @@ export default [
   },
   {
     id: 'uwc_ob162', src: 'OB-162', chapter: 'uwc-rp-phys', tag: 'Gallstones in pregnancy',
-    ask: 'Which mechanisms most likely caused her gallstones?',
+    ask: 'Which mechanisms caused her gallstones?',
     s: 'A 35-year-old primigravida has **gallstones found at 38 weeks**. An **ultrasound a year ago was normal**.',
     w: {
       'gallstones found at 38 weeks': 'Pregnancy hormones promote cholesterol gallstones.',
@@ -873,7 +873,7 @@ export default [
   },
   {
     id: 'uwc_ob145', src: 'OB-145', chapter: 'uwc-rp-terat', tag: 'Congenital syphilis',
-    ask: 'What is the most likely cause of these findings?',
+    ask: 'Most likely cause?',
     s: 'A woman with **no prenatal care** delivers at 32 weeks. The boy is **small for gestational age**. The **placenta is pale and enlarged**, and the **cord shows abscess-like necrosis around the vessels**.',
     w: {
       'no prenatal care': 'Missed syphilis screening in pregnancy.',
@@ -926,7 +926,7 @@ export default [
   },
   {
     id: 'uwc_ob109', src: 'OB-109', chapter: 'uwc-rp-terat', tag: 'Anencephaly',
-    ask: 'Which fetal anomaly most likely explains the excess fluid?',
+    ask: 'Which fetal anomaly best explains the excess fluid?',
     s: 'A 32-year-old woman at **28 weeks** with **no prenatal care** has **shortness of breath lying flat**. She has **epilepsy on medication**. Her **uterus is large for dates** and ultrasound shows **polyhydramnios**.',
     w: {
       '28 weeks': 'Third-trimester polyhydramnios.',
@@ -985,7 +985,7 @@ export default [
   },
   {
     id: 'uwc_ob127', src: 'OB-127', chapter: 'uwc-rp-terat', tag: 'ACE inhibitor fetopathy',
-    ask: 'What is the most likely mechanism of his abnormalities?',
+    ask: 'Most likely mechanism of his abnormalities?',
     s: 'A 30-week boy is ventilated for **pulmonary hypoplasia**. His 41-year-old mother **took several drugs for poorly controlled hypertension before knowing she was pregnant**. There was **severe oligohydramnios**. He is at the **3rd weight percentile** with **underdeveloped skull bones**.',
     w: {
       'pulmonary hypoplasia': 'Low amniotic fluid prevents lung growth.',
@@ -1013,8 +1013,8 @@ export default [
   },
   {
     id: 'uwc_ob140', src: 'OB-140', chapter: 'uwc-rp-terat', tag: 'Isotretinoin',
-    ask: 'What is the best next step?',
-    s: 'An 18-year-old woman has **nodulocystic acne with scarring** that **failed topicals and an oral antibiotic**. She **feels exhausted** from exam stress. She is **sexually active with an IUD** and has **regular periods**. She wants isotretinoin.',
+    ask: 'Best next step?',
+    s: '18-year-old woman: **nodulocystic acne with scarring** that **failed topicals and an oral antibiotic**. She **feels exhausted** from exam stress. She is **sexually active with an IUD** and has **regular periods**. She wants isotretinoin.',
     w: {
       'nodulocystic acne with scarring': 'Severe acne that qualifies for isotretinoin.',
       'failed topicals and an oral antibiotic': 'Isotretinoin is the next step after these fail.',
@@ -1042,7 +1042,7 @@ export default [
   },
   {
     id: 'uwc_ob129', src: 'OB-129', chapter: 'uwc-rp-terat', tag: 'Vitamin K deficiency bleeding',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 3-week-old breastfed girl is **hard to wake**. She was **born at home** with **no vaccines or medications after birth**. **Head circumference is 99th percentile**, the **fontanelle is large and bulging** and her **eyes deviate downward**. CT shows **intracranial bleeding**.',
     w: {
       'hard to wake': 'Lethargy from raised intracranial pressure.',
@@ -1099,7 +1099,7 @@ export default [
   },
   {
     id: 'uwc_ob133', src: 'OB-133', chapter: 'uwc-rp-terat', tag: 'Quad screen',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 32-year-old woman at 18 weeks has a quadruple screen with **low AFP**, **low unconjugated estriol**, **high beta-hCG** and **high inhibin A**.',
     w: {
       'low AFP': 'Low AFP points to Down syndrome, not a neural tube defect.',
@@ -1152,7 +1152,7 @@ export default [
   },
   {
     id: 'uwc_ob156', src: 'OB-156', chapter: 'uwc-rp-terat', tag: 'Abnormal AFP',
-    ask: 'What is the most likely cause of the abnormal result?',
+    ask: 'Most likely cause of the abnormal result?',
     s: 'A 35-year-old primigravida, **16 weeks by last period**, has **not yet felt movement**. Her **periods were irregular**. She has **type 1 diabetes** and **smokes daily**. Her quadruple screen shows **raised AFP**.',
     w: {
       '16 weeks by last period': 'Dating by last period is unreliable with irregular cycles.',
@@ -1181,7 +1181,7 @@ export default [
   },
   {
     id: 'uwc_ob108', src: 'OB-108', chapter: 'uwc-rp-terat', tag: 'Deformation',
-    ask: 'Which type of congenital anomaly describes his feet?',
+    ask: 'How is this foot anomaly classified?',
     s: 'A newborn delivered at 38 weeks for **breech presentation** (mother had **uterine fibroids**) has **feet pointed down and turned in**. Both feet have **full motion and can be moved back to normal**. Hips, spine and tone are normal.',
     w: {
       'breech presentation': 'Breech position crowds the fetus.',
