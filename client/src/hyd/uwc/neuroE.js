@@ -129,7 +129,7 @@ export default [
   },
   {
     id: 'uwc_ne142', src: 'MWNE-142', chapter: 'uwc-ne-rx', tag: 'Trigeminal neuralgia: carbamazepine',
-    ask: 'What is the best initial treatment?',
+    ask: 'Best initial treatment?',
     s: 'A 38-year-old woman has **sudden seconds-long episodes of severe right facial pain "like a knife stabbing"**, **triggered by eating or brushing her teeth**. Exam is normal.',
     w: {
       'sudden seconds-long episodes of severe right facial pain "like a knife stabbing"': 'Brief stabbing pain in a CN V area is trigeminal neuralgia.',
@@ -180,7 +180,7 @@ export default [
   },
   {
     id: 'uwc_ne144', src: 'MWNE-144', chapter: 'uwc-ne-degen', tag: 'Normal pressure hydrocephalus',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 64-year-old woman has 2 years of a gait with **feet "stuck on the floor"**, new **urinary urgency with incontinence**, and **trouble concentrating**. Her gait is **slow, wide-based with small steps**. CT shows **ventricles enlarged out of proportion to the sulci**.',
     w: {
       'feet "stuck on the floor"': 'A magnetic gait is classic for normal pressure hydrocephalus.',
@@ -209,7 +209,7 @@ export default [
   },
   {
     id: 'uwc_ne145', src: 'MWNE-145', chapter: 'uwc-ne-rx', tag: 'Isoniazid neuropathy: B6',
-    ask: 'What most likely causes his condition?',
+    ask: 'What causes his condition?',
     s: 'A 66-year-old man on **isoniazid and rifampin for TB** for 3 months has weeks of **numbness and tingling in hands and feet**, with **ataxia and reduced distal pain sensation**.',
     w: {
       'isoniazid and rifampin for TB': 'Isoniazid depletes pyridoxine (vitamin B6).',
@@ -259,8 +259,8 @@ export default [
   },
   {
     id: 'uwc_ne147', src: 'MWNE-147', chapter: 'uwc-ne-nm', tag: 'Charcot-Marie-Tooth: myelin protein',
-    ask: 'Abnormal function of what most likely causes his condition?',
-    s: 'A 15-year-old boy has years of trouble running and **repeated ankle sprains**. His **father had the same problem** and needs a wheelchair. He has **distal leg weakness and atrophy**, **high arches**, **absent ankle reflexes and lost vibration** in the feet.',
+    ask: 'Dysfunction of which component explains this?',
+    s: '15-year-old boy: years of trouble running and **repeated ankle sprains**. His **father had the same problem** and needs a wheelchair. He has **distal leg weakness and atrophy**, **high arches**, **absent ankle reflexes and lost vibration** in the feet.',
     w: {
       'repeated ankle sprains': 'Distal leg weakness makes the ankles unstable.',
       'father had the same problem': 'An affected parent suggests a dominantly inherited neuropathy.',
@@ -286,7 +286,7 @@ export default [
   },
   {
     id: 'uwc_ne148', src: 'MWNE-148', chapter: 'uwc-ne-seiz', tag: 'Trigeminal neuralgia: vascular compression',
-    ask: 'What is the most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 59-year-old woman has **left-sided shock-like pain from in front of the ear down the jaw**, lasting 4-8 seconds and **triggered by chewing**. She skips meals and has lost 4.5 kg. **Light touch of the cheek reproduces the pain**.',
     w: {
       'left-sided shock-like pain from in front of the ear down the jaw': 'Brief electric pain in V3 is trigeminal neuralgia.',
@@ -359,7 +359,7 @@ export default [
   },
   {
     id: 'uwc_ne151', src: 'MWNE-151', chapter: 'uwc-ne-anat', tag: 'Klumpke: inferior trunk',
-    ask: 'Which structure is most likely injured?',
+    ask: 'Which structure is injured?',
     s: 'A 12-year-old boy **fell from a tree and grabbed a branch with his left hand** on the way down. He now has **trouble with fine finger movements** in that hand.',
     w: {
       'fell from a tree and grabbed a branch with his left hand': 'Sudden upward pull of the arm stretches the lower brachial plexus.',
@@ -433,7 +433,7 @@ export default [
   },
   {
     id: 'uwc_ne155', src: 'MWNE-155', chapter: 'uwc-ne-vasc', tag: 'ACA embolus: leg weakness',
-    ask: 'Which action is most likely impaired?',
+    ask: 'Which action is impaired?',
     s: 'During **left carotid stenting**, a 68-year-old man\'s plaque debris **embolizes to the anterior cerebral artery** shown on MRA.',
     w: {
       'left carotid stenting': 'Stenting can release atheroembolic debris.',
@@ -457,7 +457,7 @@ export default [
   },
   {
     id: 'uwc_ne157', src: 'MWNE-157', chapter: 'uwc-ne-rx', tag: 'Succinylcholine hyperkalemia',
-    ask: 'Which drug most likely caused this?',
+    ask: 'Which drug caused this?',
     s: 'A 45-year-old **quadriplegic** man needs intubation. After a **muscle relaxant is given**, he goes into **ventricular fibrillation**, and his **potassium is 9.5**.',
     w: {
       'quadriplegic': 'Denervated muscle grows extra acetylcholine receptors across its surface.',
@@ -483,7 +483,7 @@ export default [
   },
   {
     id: 'uwc_ne158', src: 'MWNE-158', chapter: 'uwc-ne-inf', tag: 'SSPE after measles',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 10-year-old boy who **recently immigrated** has months of **odd behavior and school decline**, then **ataxia, myoclonus and vision problems**. Brain biopsy grows an **RNA virus with hemagglutinin**.',
     w: {
       'recently immigrated': 'He may not have received measles vaccine.',
@@ -561,7 +561,7 @@ export default [
   },
   {
     id: 'uwc_ne161', src: 'MWNE-161', chapter: 'uwc-ne-onc', tag: 'Schwannoma: Antoni A and B',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'An intracranial mass from a 33-year-old has cells with **elongated, wavy nuclei** in a **biphasic pattern of dense and loose myxoid areas**, with **diffuse S-100 staining**.',
     w: {
       'elongated, wavy nuclei': 'Spindle cells with wavy nuclei suggest a nerve sheath tumor.',

@@ -30,7 +30,7 @@ export default [
   },
   {
     id: 'uwc_ne399', src: 'MWNE-399', chapter: 'uwc-ne-inf', tag: 'AIDS: toxoplasmosis',
-    ask: 'What most likely causes his symptoms?',
+    ask: 'What causes his symptoms?',
     s: 'A 42-year-old man has his **first generalized seizure** after weeks of headache. He has **oral thrush** and **enlarged cervical and inguinal nodes**. MRI shows **multiple ring-enhancing lesions**.',
     w: {
       'first generalized seizure': 'Brain lesions can cause a new seizure.',
@@ -56,7 +56,7 @@ export default [
   },
   {
     id: 'uwc_ne400', src: 'MWNE-400', chapter: 'uwc-ne-anat', tag: 'Radial nerve: wrist extension',
-    ask: 'Which action is most likely impaired?',
+    ask: 'Which action is impaired?',
     s: 'A 23-year-old man has **stab wounds over the right neck and shoulder**. At surgery, the **largest branch of the brachial plexus, from the posterior cord**, is found cut.',
     w: {
       'stab wounds over the right neck and shoulder': 'Penetrating wounds here can cut brachial plexus branches.',
@@ -80,8 +80,8 @@ export default [
   },
   {
     id: 'uwc_ne401', src: 'MWNE-401', chapter: 'uwc-ne-anat', tag: 'S1 radiculopathy',
-    ask: 'Which nerve root is most likely affected?',
-    s: 'A 43-year-old woman has **shooting low back pain down the right posterior thigh to the foot** after dragging a heavy box. **Straight leg raise is positive on the right**, **right hip extension is weak** and the **right Achilles reflex is absent**; knee reflexes are normal.',
+    ask: 'Affected root?',
+    s: '43-year-old woman: **shooting low back pain down the right posterior thigh to the foot** after dragging a heavy box. **Straight leg raise is positive on the right**, **right hip extension is weak** and the **right Achilles reflex is absent**; knee reflexes are normal.',
     w: {
       'shooting low back pain down the right posterior thigh to the foot': 'Pain down the back of the leg follows the S1 dermatome.',
       'Straight leg raise is positive on the right': 'Root tension from disc herniation causes a positive straight leg raise.',
@@ -106,7 +106,7 @@ export default [
   },
   {
     id: 'uwc_ne402', src: 'MWNE-402', chapter: 'uwc-ne-vasc', tag: 'Putaminal bleed: lenticulostriates',
-    ask: 'Which cerebral vessel is most likely affected?',
+    ask: 'Which cerebral vessel is affected?',
     s: 'A 65-year-old man with **poorly controlled hypertension (BP 240/120)** has sudden **right hemiparesis, lower facial weakness, right hemisensory loss and dysarthria**. CT shows an **acute hemorrhage in the left putamen**.',
     w: {
       'poorly controlled hypertension (BP 240/120)': 'Chronic hypertension damages small penetrating arteries.',
@@ -183,7 +183,7 @@ export default [
   },
   {
     id: 'uwc_ne405', src: 'MWNE-405', chapter: 'uwc-ne-nm', tag: 'Diabetic CN III palsy: ischemia',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 59-year-old man with **long-standing poorly controlled diabetes** has hours of diplopia, with **right ptosis and the right eye down and out**. **Pupils are equal and reactive**.',
     w: {
       'long-standing poorly controlled diabetes': 'Diabetes causes microvascular nerve ischemia.',

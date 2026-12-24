@@ -113,7 +113,7 @@ export default {
     ["Which artery supplies the pancreatic body and tail through its branches? Splenic artery.", 'MW:MWGI-025', 'MW:MWGI-224'],
     ["Which trunk usually gives rise to the common hepatic artery? Celiac trunk.", 'PU:s1-x16-0'],
     ["Which necrosis pattern follows splenic infarction? Coagulative necrosis.", 'A200:AMB200-018'],
-    ["What is the liver’s dual blood supply? Hepatic artery and portal vein.", 'AQB:AQB-CARD-B2-Q20'],
+    ["What is the liver's dual blood supply? Hepatic artery and portal vein.", 'AQB:AQB-CARD-B2-Q20'],
   ],
   uwc_gi303: [
     ['Which bile duct cancer is linked to PSC? Cholangiocarcinoma.', 'PU:s1-x116-55', 'PU:s1-x60-6', 'MW:MWGI-193', 'AQB:AQB-GI-B2-Q38', 'MRX:MRX-1684'],

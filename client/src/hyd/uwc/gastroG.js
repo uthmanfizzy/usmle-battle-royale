@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_gi193', src: 'MWGI-193', chapter: 'uwc-gi-liver', tag: 'Primary sclerosing cholangitis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 42-year-old man has **fatigue, nausea, itching and scleral icterus**, and **occasional bloody stools**. Liver biopsy shows **fibrous obliteration of bile ducts with concentric connective tissue around them**.',
     w: {
       'fatigue, nausea, itching and scleral icterus': 'Itching and jaundice point to cholestatic liver disease.',
@@ -54,7 +54,7 @@ export default [
   },
   {
     id: 'uwc_gi195', src: 'MWGI-195', chapter: 'uwc-gi-eso', tag: 'Pregnancy reflux: low LES tone',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A woman at **32 weeks gestation** has **burning midchest pain after meals** with **sour material in the back of her throat**.',
     w: {
       '32 weeks gestation': 'Pregnancy hormones relax the lower esophageal sphincter.',
@@ -128,7 +128,7 @@ export default [
   },
   {
     id: 'uwc_gi198', src: 'MWGI-198', chapter: 'uwc-gi-liver', tag: 'Hepatic angiosarcoma: vinyl chloride',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 70-year-old man who **worked for decades making polyvinyl chloride** has abdominal pain, weight loss and hepatomegaly. A liver mass is **CD31-positive**.',
     w: {
       'worked for decades making polyvinyl chloride': 'Vinyl chloride exposure causes hepatic angiosarcoma.',
@@ -153,7 +153,7 @@ export default [
   },
   {
     id: 'uwc_gi199', src: 'MWGI-199', chapter: 'uwc-gi-liver', tag: 'Hepatocellular adenoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'An **obese 32-year-old woman (BMI 36)** has dull RUQ pain. A **solitary 4.5-cm right-lobe mass** is soft and tan with **hemorrhage and necrosis**; it has **large bland hepatocytes, scattered arteries and no portal tracts or bile ducts**.',
     w: {
       'obese 32-year-old woman (BMI 36)': 'Young women, estrogen and obesity are linked to adenomas.',
@@ -253,7 +253,7 @@ export default [
   },
   {
     id: 'uwc_gi203', src: 'MWGI-203', chapter: 'uwc-gi-panc', tag: 'Fat necrosis: acute pancreatitis',
-    ask: 'What most likely caused these findings?',
+    ask: 'What caused these findings?',
     s: 'A 36-year-old man dies 5 days after admission for **abdominal pain**. Autopsy shows **chalky white mesenteric lesions of destroyed fat cells with calcium deposits**.',
     w: {
       'abdominal pain': 'Severe pain leading to death can be severe pancreatitis.',
@@ -304,7 +304,7 @@ export default [
   },
   {
     id: 'uwc_gi205', src: 'MWGI-205', chapter: 'uwc-gi-dev', tag: 'Intussusception: lymphoid lead point',
-    ask: 'Which process most likely led to his condition?',
+    ask: 'Which process led to his condition?',
     s: 'A **19-month-old boy** has **severe abdominal pain, vomiting, rebound and guarding**. The resected specimen shows **a dusky segment of bowel pulled inside the adjacent bowel**.',
     w: {
       '19-month-old boy': 'Intussusception peaks between 6 months and 3 years.',
@@ -408,7 +408,7 @@ export default [
   },
   {
     id: 'uwc_gi209', src: 'MWGI-209', chapter: 'uwc-gi-phys', tag: 'Aging salivary glands: dry mouth',
-    ask: 'Which age-related change most likely explains his symptoms?',
+    ask: 'Which age-related change best explains his symptoms?',
     s: 'An **80-year-old man** has **dry mouth and trouble chewing** with **less saliva and many caries**, **no dry eyes**, and **negative anti-Ro and anti-La**.',
     w: {
       '80-year-old man': 'Saliva production falls with age.',
@@ -513,7 +513,7 @@ export default [
   },
   {
     id: 'uwc_gi214', src: 'MWGI-214', chapter: 'uwc-gi-colon', tag: 'Diverticular bleeding: vasa recta',
-    ask: 'What is the most likely source of bleeding?',
+    ask: 'Most likely source of bleeding?',
     s: 'A 72-year-old woman has **sudden painless passage of a large amount of bright red blood** that stops alone. Colonoscopy shows **multiple colonic outpouchings** and nothing else.',
     w: {
       'sudden painless passage of a large amount of bright red blood': 'Diverticular bleeding is sudden, painless and often stops alone.',
@@ -537,7 +537,7 @@ export default [
   },
   {
     id: 'uwc_gi215', src: 'MWGI-215', chapter: 'uwc-gi-bili', tag: 'Crohn ileitis: bile acid loss, gallstones',
-    ask: 'Which process most likely caused her gallstones?',
+    ask: 'Which process caused her gallstones?',
     s: 'A 45-year-old woman with **Crohn disease** has **RUQ pain after fatty meals radiating to the shoulder** with **mobile gallbladder stones**. She takes infliximab and a statin.',
     w: {
       'Crohn disease': 'Crohn often involves the terminal ileum, where bile acids are reabsorbed.',

@@ -55,7 +55,7 @@ export default [
   },
   {
     id: 'uwc_rh153', src: 'MWRH-153', chapter: 'uwc-rh-ll', tag: 'Osgood-Schlatter: tibial tubercle',
-    ask: 'Which structure is most likely involved?',
+    ask: 'Which structure is involved?',
     s: 'A 13-year-old basketball player has weeks of **anterior knee pain now causing a limp**, eased by rest and **reproduced by straightening the knee while seated**. He has an **avulsion of a developing secondary ossification center from overuse**.',
     w: {
       'anterior knee pain now causing a limp': 'Anterior knee pain in a jumping teen athlete.',
@@ -205,7 +205,7 @@ export default [
   },
   {
     id: 'uwc_rh159', src: 'MWRH-159', chapter: 'uwc-rh-musc', tag: 'Polymyositis: MHC I and CD8',
-    ask: 'What is the most likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A 43-year-old man has 6 weeks of **progressive hip and shoulder weakness**, now **struggling to rise from chairs and comb his hair**. Biopsy shows **MHC class I overexpression on the sarcolemma with CD8 T cell infiltration**.',
     w: {
       'progressive hip and shoulder weakness': 'Symmetric proximal weakness suggests an inflammatory myopathy.',
@@ -254,8 +254,8 @@ export default [
   },
   {
     id: 'uwc_rh161', src: 'MWRH-161', chapter: 'uwc-rh-gen', tag: 'McCune-Albright syndrome',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 29-year-old woman with **bony deformities of the legs** has hip pain after twisting; x-ray shows a pathologic fracture through **lytic hip lesions**. She had **hyperthyroidism** and **menarche at age 7**. She has **large irregular-bordered dark macules on one side of the body**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 29-year-old with **bony deformities of the legs** fractures her hip through **lytic hip lesions** after twisting. Prior **hyperthyroidism** and **menarche at age 7**. Exam: **large irregular-bordered dark macules on one side of the body**.',
     w: {
       'bony deformities of the legs': 'Fibrous dysplasia deforms and weakens bones.',
       'lytic hip lesions': 'Fibrous dysplasia looks lytic and fractures easily.',
@@ -309,7 +309,7 @@ export default [
   },
   {
     id: 'uwc_rh163', src: 'MWRH-163', chapter: 'uwc-rh-inf', tag: 'Pott disease',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 22-year-old man who **moved from Nepal 6 months ago** has 3 months of **progressive back pain and intermittent fever** (38.3 C), BMI 19. MRI shows **destruction of the front of L1-L3 vertebral bodies with fluid under the anterior longitudinal ligament**.',
     w: {
       'moved from Nepal 6 months ago': 'Nepal has a high tuberculosis burden.',
@@ -411,7 +411,7 @@ export default [
   },
   {
     id: 'uwc_rh167', src: 'MWRH-167', chapter: 'uwc-rh-tumor', tag: 'Ewing sarcoma lung metastasis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 15-year-old with a **leg amputation for bone cancer** has **hemoptysis** and a lung mass. Biopsy shows **sheets of uniform small round cells with scant clear cytoplasm**, fibrous septa and necrosis.',
     w: {
       'leg amputation for bone cancer': 'A childhood bone cancer can spread to the lung.',
@@ -436,7 +436,7 @@ export default [
   },
   {
     id: 'uwc_rh168', src: 'MWRH-168', chapter: 'uwc-rh-ll', tag: 'Prepatellar bursitis',
-    ask: 'Which bursa is most likely affected?',
+    ask: 'Which bursa is affected?',
     s: 'A 46-year-old **gardener who kneels for hours several times a week** has 3 days of knee pain with **sharp localized tenderness**. **Passive range of motion is normal**, but walking and climbing hurt.',
     w: {
       'gardener who kneels for hours several times a week': 'Repeated kneeling presses on the bursa in front of the patella.',
@@ -486,7 +486,7 @@ export default [
   },
   {
     id: 'uwc_rh170', src: 'MWRH-170', chapter: 'uwc-rh-ul', tag: 'Supracondylar fracture: median nerve',
-    ask: 'Which structure is most likely injured?',
+    ask: 'Which structure is injured?',
     s: 'A 6-year-old **fell from a chair onto her outstretched arm**. The **elbow is swollen**, the **radial pulse is slightly weak** and x-ray shows a **supracondylar fracture with the proximal fragment displaced anteromedially**.',
     w: {
       'fell from a chair onto her outstretched arm': 'Falls on the outstretched arm cause supracondylar fractures in children.',
@@ -512,8 +512,8 @@ export default [
   },
   {
     id: 'uwc_rh171', src: 'MWRH-171', chapter: 'uwc-rh-ll', tag: 'Piriformis in greater sciatic foramen',
-    ask: 'Which structure passes through this foramen and fills most of it?',
-    s: 'A 30-year-old construction worker has 6 months of **right buttock and posterior thigh pain** with no back pain. **Hip extension with internal rotation and resisted external rotation hurt**. The **sciatic nerve may be trapped in the greater sciatic foramen**.',
+    ask: 'Which structure occupies most of this foramen?',
+    s: 'A 30-year-old construction worker has 6 months of **right buttock and posterior thigh pain** without back pain. **Hip extension with internal rotation and resisted external rotation hurt**. The **sciatic nerve may be trapped in the greater sciatic foramen**.',
     w: {
       'right buttock and posterior thigh pain': 'Buttock pain without back pain suggests sciatic entrapment.',
       'Hip extension with internal rotation and resisted external rotation hurt': 'These stretch or load the piriformis.',

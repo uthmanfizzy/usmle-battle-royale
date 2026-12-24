@@ -79,7 +79,7 @@ export default [
   },
   {
     id: 'uwc_gi070', src: 'MWGI-070', chapter: 'uwc-gi-inf', tag: 'Cryptosporidium in AIDS',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 32-year-old man with **HIV and prior Pneumocystis pneumonia** has weeks of **watery diarrhea with 7-kg weight loss**. Stool has **no leukocytes or blood**. Biopsy shows **small organisms lining the epithelium**.',
     w: {
       'HIV and prior Pneumocystis pneumonia': 'Pneumocystis means AIDS with poor cell-mediated immunity.',
@@ -131,7 +131,7 @@ export default [
   },
   {
     id: 'uwc_gi072', src: 'MWGI-072', chapter: 'uwc-gi-dev', tag: 'Jejunal atresia: vascular occlusion',
-    ask: 'Which embryologic process most likely caused this?',
+    ask: 'Which embryologic process caused this?',
     s: 'A 1-day-old girl has **green-yellow vomiting** and **abdominal distension**. At surgery the **jejunum ends in a blind pouch**, the **distal jejunum and proximal ileum are missing** and the **distal ileum winds around a thin vascular stalk**.',
     w: {
       'green-yellow vomiting': 'Bilious vomiting means obstruction below the ampulla.',
@@ -232,8 +232,8 @@ export default [
   },
   {
     id: 'uwc_gi076', src: 'MWGI-076', chapter: 'uwc-gi-liver', tag: 'HCC from aflatoxin',
-    ask: 'What is most likely responsible for this condition?',
-    s: 'A 57-year-old man from Taiwan who **worked for years on a maize farm** has weight loss and weakness. Ultrasound shows a **6-cm liver mass in an otherwise normal liver**; biopsy shows **plates of small atypical hepatocytes**. **Hepatitis B and C tests are negative except anti-HBs**.',
+    ask: 'Most likely cause?',
+    s: 'A 57-year-old Taiwanese man who **worked for years on a maize farm** reports weight loss and weakness. Ultrasound: **6-cm liver mass in an otherwise normal liver**. Biopsy: **plates of small atypical hepatocytes**. **Hepatitis B and C tests are negative except anti-HBs**.',
     w: {
       'worked for years on a maize farm': 'Corn can carry Aspergillus aflatoxin.',
       '6-cm liver mass in an otherwise normal liver': 'Aflatoxin can cause liver cancer without cirrhosis.',
@@ -314,7 +314,7 @@ export default [
   },
   {
     id: 'uwc_gi080', src: 'MWGI-080', chapter: 'uwc-gi-eso', tag: 'CREST: lower esophageal fibrosis',
-    ask: 'What most likely causes her heartburn?',
+    ask: 'What causes her heartburn?',
     s: 'A 36-year-old woman has **severe heartburn not helped by antacids**. She has **facial telangiectasias, fingertip ulcers and calcium deposits in the hands and elbows**.',
     w: {
       'severe heartburn not helped by antacids': 'A weak LES lets acid reflux freely.',
@@ -450,7 +450,7 @@ export default [
   },
   {
     id: 'uwc_gi085', src: 'MWGI-085', chapter: 'uwc-gi-inf', tag: 'Acute hepatitis B: HBsAg',
-    ask: 'Which finding is most likely?',
+    ask: 'Most likely finding?',
     s: 'An **unvaccinated** 23-year-old man has 2 months of fatigue and **tender hepatomegaly with raised liver tests**. He has had **unprotected sex with several partners** this year and no travel.',
     w: {
       'unvaccinated': 'Without vaccination he can catch hepatitis B.',
@@ -501,7 +501,7 @@ export default [
   },
   {
     id: 'uwc_gi087', src: 'MWGI-087', chapter: 'uwc-gi-eso', tag: 'Zenker diverticulum',
-    ask: 'Which mechanism most likely causes his symptoms?',
+    ask: 'Which mechanism causes his symptoms?',
     s: 'A 74-year-old man has months of **choking spells, dysphagia, cough and recurrent pneumonia** with **foul-smelling breath**. Barium swallow shows a **pouch in the upper esophagus**.',
     w: {
       'choking spells, dysphagia, cough and recurrent pneumonia': 'Food trapped in a pouch is regurgitated and aspirated.',
@@ -526,7 +526,7 @@ export default [
   },
   {
     id: 'uwc_gi088', src: 'MWGI-088', chapter: 'uwc-gi-bowel', tag: 'Malabsorption test: Sudan stain',
-    ask: 'What is the best next test for malabsorption?',
+    ask: 'Best next test for malabsorption?',
     s: 'A 38-year-old man has a year of **abdominal discomfort and loose stools** with **10-kg weight loss despite a normal appetite** and a balanced diet. Blood tests are normal.',
     w: {
       'abdominal discomfort and loose stools': 'Chronic loose stools can come from malabsorption.',
@@ -704,7 +704,7 @@ export default [
   },
   {
     id: 'uwc_gi095', src: 'MWGI-095', chapter: 'uwc-gi-bowel', tag: 'Small bowel obstruction: incarcerated hernia',
-    ask: 'What most likely caused this?',
+    ask: 'What caused this?',
     s: 'A 64-year-old woman with **gallstones** and **past surgery for cervical cancer** has 2 days of worsening abdominal pain. CT shows **dilated small bowel loops with a collapsed distal ileum** and the **arrowed bowel loop lying outside the abdominal wall**.',
     w: {
       'gallstones': 'Gallstones raise the possibility of gallstone ileus.',
@@ -730,7 +730,7 @@ export default [
   },
   {
     id: 'uwc_gi097', src: 'MWGI-097', chapter: 'uwc-gi-liver', tag: 'Portal vein thrombosis: normal liver',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 46-year-old man has **large-volume hematemesis**. He has a **palpable spleen** and **bleeding esophageal varices**, but **liver biopsy is normal**.',
     w: {
       'large-volume hematemesis': 'Variceal bleeding causes massive hematemesis.',

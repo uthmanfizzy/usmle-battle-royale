@@ -5,7 +5,7 @@ export default [
   {
     id: 'uwc_ne335', src: 'MWNE-335', chapter: 'uwc-ne-rx', tag: 'Restless legs: gabapentin',
     ask: 'The new drug is most similar to which medication?',
-    s: 'A 48-year-old woman has 2 years of **uncomfortable leg sensations in the evening and at night, relieved by moving or walking**. An **antiemetic made it worse**. **Iron levels are normal**. A new **alpha-2-delta calcium channel ligand** helps.',
+    s: '48-year-old woman: 2 years of **uncomfortable leg sensations in the evening and at night, relieved by moving or walking**. An **antiemetic made it worse**. **Iron levels are normal**. A new **alpha-2-delta calcium channel ligand** helps.',
     w: {
       'uncomfortable leg sensations in the evening and at night, relieved by moving or walking': 'An urge to move the legs, worse at rest and at night, is restless legs syndrome.',
       'antiemetic made it worse': 'Dopamine-blocking antiemetics worsen restless legs.',
@@ -30,7 +30,7 @@ export default [
   },
   {
     id: 'uwc_ne336', src: 'MWNE-336', chapter: 'uwc-ne-anat', tag: 'Axillary dissection: intercostobrachial',
-    ask: 'Injury to which nerve most likely explains her symptoms?',
+    ask: 'Which nerve was injured?',
     s: 'A month after **left mastectomy with axillary lymph node dissection**, a 62-year-old woman has **burning and aching in the left upper arm** with **less sensation in the medial upper arm near the axilla**. **Shoulder motion is normal**.',
     w: {
       'left mastectomy with axillary lymph node dissection': 'Axillary surgery can injure nerves crossing the axilla.',
@@ -55,7 +55,7 @@ export default [
   },
   {
     id: 'uwc_ne337', src: 'MWNE-337', chapter: 'uwc-ne-anat', tag: 'Postpartum fecal incontinence: pudendal',
-    ask: 'What most likely causes her fecal incontinence?',
+    ask: 'What causes her fecal incontinence?',
     s: 'A week after vaginal delivery with a **prolonged second stage of labor**, a 28-year-old woman has **frequent fecal incontinence**. She has **reduced anal sphincter tone and no anal wink reflex**, with **normal leg reflexes and tone**.',
     w: {
       'prolonged second stage of labor': 'Prolonged pushing stretches the pelvic floor and its nerves.',
@@ -156,7 +156,7 @@ export default [
   },
   {
     id: 'uwc_ne341', src: 'MWNE-341', chapter: 'uwc-ne-seiz', tag: 'DKA: focal aware seizure',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 28-year-old woman in **diabetic ketoacidosis with severe hyperglycemia** develops a minute of **rhythmic jerking of the right arm**. She **remains fully alert during and after** and has no weakness.',
     w: {
       'diabetic ketoacidosis with severe hyperglycemia': 'Hyperglycemia can trigger focal seizures.',
@@ -235,7 +235,7 @@ export default [
   },
   {
     id: 'uwc_ne344', src: 'MWNE-344', chapter: 'uwc-ne-dev', tag: 'Hemiplegic CP: periventricular necrosis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 9-month-old boy **born at 28 weeks weighing 1.2 kg** cannot roll or sit, **reaches only with his left hand** and **keeps his right hand fisted**. Tone and **reflexes are increased in the right arm and leg**.',
     w: {
       'born at 28 weeks weighing 1.2 kg': 'Extreme prematurity is the main risk for periventricular leukomalacia.',
@@ -341,8 +341,8 @@ export default [
   },
   {
     id: 'uwc_ne348', src: 'MWNE-348', chapter: 'uwc-ne-degen', tag: 'Essential tremor: family history',
-    ask: 'Which factor is most likely in his history?',
-    s: 'A 44-year-old man has 2 years of **hand tremor with pouring drinks or writing**, **worse with stress**, and his **head occasionally nods while talking**. The tremor is **seen with outstretched hands and worsens on finger-nose testing**. He has no stiffness or gait trouble.',
+    ask: 'Expected historical finding?',
+    s: '44-year-old man: 2 years of **hand tremor with pouring drinks or writing**, **worse with stress**, and his **head occasionally nods while talking**. The tremor is **seen with outstretched hands and worsens on finger-nose testing**. No stiffness or gait trouble.',
     w: {
       'hand tremor with pouring drinks or writing': 'Action tremor of the hands is essential tremor.',
       'worse with stress': 'Anxiety worsens essential tremor.',
@@ -394,7 +394,7 @@ export default [
   },
   {
     id: 'uwc_ne350', src: 'MWNE-350', chapter: 'uwc-ne-trauma', tag: 'Subdural hematoma: bridging veins',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A **78-year-old woman with parkinsonism who lives alone and has had several falls** has **new confusion and worse walking**. CT shows a **crescent-shaped collection over the brain surface crossing suture lines**.',
     w: {
       '78-year-old woman with parkinsonism who lives alone and has had several falls': 'Elderly fallers with brain atrophy are at risk of subdural bleeds.',
@@ -472,8 +472,8 @@ export default [
   },
   {
     id: 'uwc_ne353', src: 'MWNE-353', chapter: 'uwc-ne-inf', tag: 'Cavernous sinus thrombosis',
-    ask: 'Which structure is most likely involved?',
-    s: 'A 48-year-old diabetic man has days of **purulent nasal drainage and frontal headache**, then fever and double vision. His right eye has **ptosis, a dilated pupil, mild proptosis, no corneal reflex** and **no movement in any direction**, with **numb right upper face**. **Vision is normal**.',
+    ask: 'Which structure is involved?',
+    s: 'A 48-year-old diabetic man develops **purulent nasal drainage and frontal headache**, then fever and diplopia. Right eye: **ptosis, a dilated pupil, mild proptosis, no corneal reflex** and **no movement in any direction**, with **numb right upper face**. **Vision is normal**.',
     w: {
       'purulent nasal drainage and frontal headache': 'Sinusitis can spread through valveless veins to the cavernous sinus.',
       'ptosis, a dilated pupil, mild proptosis, no corneal reflex': 'CN III and V1 deficits with proptosis point to the cavernous sinus.',
@@ -524,7 +524,7 @@ export default [
   },
   {
     id: 'uwc_ne355', src: 'MWNE-355', chapter: 'uwc-ne-seiz', tag: 'Febrile seizure',
-    ask: 'What is the most likely cause of his seizure?',
+    ask: 'Most likely cause of his seizure?',
     s: 'A 4-year-old boy with a **2-day cold** has **40 seconds of generalized shaking**. His **temperature is 40 C**. He is **alert afterward with no neck stiffness or deficits**.',
     w: {
       '2-day cold': 'A viral illness causes the fever.',
@@ -550,7 +550,7 @@ export default [
   },
   {
     id: 'uwc_ne356', src: 'MWNE-356', chapter: 'uwc-ne-onc', tag: 'Pilocytic astrocytoma: cystic cerebellar',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 12-year-old boy has months of **headaches that wake him with nausea and vomiting**, weight loss, **unsteady gait and dysmetria**. MRI shows a **well-circumscribed cerebellar mass with cystic and solid parts**.',
     w: {
       'headaches that wake him with nausea and vomiting': 'Nighttime headache with vomiting suggests raised pressure.',
@@ -624,7 +624,7 @@ export default [
   },
   {
     id: 'uwc_ne359', src: 'MWNE-359', chapter: 'uwc-ne-onc', tag: 'Pilocytic astrocytoma: Rosenthal fibers',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 10-year-old boy has 6 weeks of **headaches that wake him**, vomiting, **ataxia** and vision changes. A **cerebellar tumor** shows **cells with hair-like glial processes**, **eosinophilic corkscrew fibers** and granular bodies.',
     w: {
       'headaches that wake him': 'Night headaches suggest raised pressure.',
@@ -729,7 +729,7 @@ export default [
   },
   {
     id: 'uwc_ne363', src: 'MWNE-363', chapter: 'uwc-ne-rx', tag: 'Phenytoin: gingival hyperplasia',
-    ask: 'What most likely caused the gum changes?',
+    ask: 'What caused the gum changes?',
     s: 'A 43-year-old man with a **seizure disorder** and mental illness has **overgrown gums covering his teeth**.',
     w: {
       'seizure disorder': 'He likely takes an antiseizure drug.',

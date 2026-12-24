@@ -171,7 +171,7 @@ export default {
     ['Which fistula connects bowel to skin? An enterocutaneous fistula.', 'PU:s1-x45-28', 'MW:MWGI-090'],
     ["What creates the string sign in Crohn disease? A severely narrowed bowel segment.", 'MW:MWGI-288', 'MW:MWGI-047', 'A200:AMB200-109', 'MRX:MRX-1428'],
     ["Which cells fill crypt abscesses in UC? Neutrophils.", 'PU:s1-x62-2', 'AQB:AQB-GI-B4-Q14'],
-    ["Where is Meissner’s plexus? The submucosa.", 'PU:s1-x100-47', 'PU:s1-x37-167'],
+    ["Where is Meissner's plexus? The submucosa.", 'PU:s1-x100-47', 'PU:s1-x37-167'],
     ["What herniates through the muscular wall in diverticulosis? Mucosa and submucosa.", 'AQB:AQB-GI-B3-Q03'],
   ],
   uwc_gi186: [

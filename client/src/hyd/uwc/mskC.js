@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'uwc_rh063', src: 'MWRH-063', chapter: 'uwc-rh-bone', tag: 'Estrogen loss: more RANK, more resorption',
-    ask: 'What is the most likely effect of this finding?',
+    ask: 'Most likely effect of this finding?',
     s: 'Rats undergo **bilateral oophorectomy** or sham surgery. Eight weeks later, the oophorectomized rats show **overexpression of RANK on certain bone cells**.',
     w: {
       'bilateral oophorectomy': 'Removing the ovaries removes estrogen.',
@@ -153,7 +153,7 @@ export default [
   {
     id: 'uwc_rh068', src: 'MWRH-068', chapter: 'uwc-rh-spa', tag: 'AS: pelvic x-ray',
     ask: 'What test is most likely to confirm the diagnosis?',
-    s: 'A 28-year-old man has 4 months of **low back and neck pain and stiffness worse with rest and in the early morning**, with fatigue and poor sleep. He has **limited forward bending** and a normal neurologic exam.',
+    s: '28-year-old man: 4 months of **low back and neck pain and stiffness worse with rest and in the early morning**, with fatigue and poor sleep. He has **limited forward bending** and a normal neurologic exam.',
     w: {
       'low back and neck pain and stiffness worse with rest and in the early morning': 'Inflammatory back pain suggests ankylosing spondylitis.',
       'limited forward bending': 'Reduced spinal mobility fits AS.',
@@ -225,7 +225,7 @@ export default [
   },
   {
     id: 'uwc_rh073', src: 'MWRH-073', chapter: 'uwc-rh-inf', tag: 'Parvovirus arthritis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 35-year-old woman has **symmetric painful swelling of PIP, wrist and knee joints**. Her **5-year-old son just had a facial rash and fever**. **Rheumatoid factor is negative**. After 4 weeks her **swelling has largely gone**.',
     w: {
       'symmetric painful swelling of PIP, wrist and knee joints': 'Parvovirus causes a symmetric polyarthritis like RA.',
@@ -253,7 +253,7 @@ export default [
   },
   {
     id: 'uwc_rh074', src: 'MWRH-074', chapter: 'uwc-rh-vasc', tag: 'GCA vision loss: IV steroids',
-    ask: 'What is the most appropriate treatment?',
+    ask: 'Most appropriate treatment?',
     s: 'A 78-year-old woman has **sudden painless loss of vision in her left eye** over an hour. She has had **left-sided headaches for 3 weeks** and **achy shoulders for a month**. The left pupil reacts poorly.',
     w: {
       'sudden painless loss of vision in her left eye': 'This is anterior ischemic optic neuropathy.',
@@ -278,7 +278,7 @@ export default [
   },
   {
     id: 'uwc_rh075', src: 'MWRH-075', chapter: 'uwc-rh-musc', tag: 'Golgi tendon organ',
-    ask: 'Which structure most likely caused the sudden relaxation?',
+    ask: 'Which structure caused the sudden relaxation?',
     s: 'A weightlifter holds his **heaviest ever lift, 175 kg, overhead** for seconds, then his **arms suddenly and involuntarily give way**.',
     w: {
       'heaviest ever lift, 175 kg, overhead': 'Huge tension builds in the tendons.',
@@ -352,7 +352,7 @@ export default [
   },
   {
     id: 'uwc_rh080', src: 'MWRH-080', chapter: 'uwc-rh-ll', tag: 'SLE: femoral head osteonecrosis',
-    ask: 'What is the most likely cause of his pain?',
+    ask: 'Most likely cause of his pain?',
     s: 'A 41-year-old man with **systemic lupus erythematosus** has 3 months of **right hip and groin pain worse with cycling and walking**, no trauma. He limps with **reduced hip rotation**. X-ray is inconclusive; MRI is abnormal.',
     w: {
       'systemic lupus erythematosus': 'SLE and its steroids raise osteonecrosis risk.',
@@ -506,7 +506,7 @@ export default [
   },
   {
     id: 'uwc_rh086', src: 'MWRH-086', chapter: 'uwc-rh-tumor', tag: 'Ganglion cyst: mucoid degeneration',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 17-year-old girl has had a **swelling on the top of her wrist** for 3 months that does not bother her. It is a **nontender, rounded dorsal wrist mass that transilluminates**.',
     w: {
       'swelling on the top of her wrist': 'The dorsal wrist is the most common ganglion site.',
@@ -530,7 +530,7 @@ export default [
   },
   {
     id: 'uwc_rh087', src: 'MWRH-087', chapter: 'uwc-rh-ul', tag: 'Olecranon bursitis',
-    ask: 'Which structure is most likely involved?',
+    ask: 'Which structure is involved?',
     s: 'A 37-year-old woman has days of **left elbow discomfort and swelling** after a high-intensity workout program. She can **fully extend the elbow without more pain**.',
     w: {
       'left elbow discomfort and swelling': 'Swelling over the olecranon suggests bursitis.',
@@ -554,7 +554,7 @@ export default [
   },
   {
     id: 'uwc_rh089', src: 'MWRH-089', chapter: 'uwc-rh-ctd', tag: 'Fibromyalgia',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 45-year-old woman with **depression** has 3 months of **widespread muscle pain and stiffness, fatigue and poor concentration**, worse with activity. **Strength and range of motion are normal**, with **soft tissue tenderness above and below the waist**.',
     w: {
       'depression': 'Fibromyalgia often comes with mood disorders.',
@@ -606,7 +606,7 @@ export default [
   },
   {
     id: 'uwc_rh091', src: 'MWRH-091', chapter: 'uwc-rh-rx', tag: 'Colchicine side effects',
-    ask: 'What is the most likely mechanism of the prescribed drug?',
+    ask: 'Most likely mechanism of the prescribed drug?',
     s: 'A 35-year-old man with **peptic ulcer disease** wakes with a **hot, swollen first MTP joint**. Aspirate shows **needle-shaped negatively birefringent crystals**. After the drug he gets **nausea, vomiting and diarrhea**.',
     w: {
       'peptic ulcer disease': 'An ulcer history rules out NSAIDs for the flare.',

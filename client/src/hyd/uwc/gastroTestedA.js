@@ -192,7 +192,7 @@ export default {
     ["Which cells release CCK? Duodenal and jejunal I cells.", 'PU:s1-2014-183', 'PU:s1-x49-78', 'AQB:AQB-GEN-B4-Q16'],
   ],
   uwc_gi025: [
-    ['Which artery runs along the pancreas’s upper border? The splenic artery.', 'PU:s1-x32-44', 'AQB:AQB-GI-B6-Q12', 'PU:s1-x88-66'],
+    ['Which artery runs along the pancreas\'s upper border? The splenic artery.', 'PU:s1-x32-44', 'AQB:AQB-GI-B6-Q12', 'PU:s1-x88-66'],
     ["Which artery targets a left-lobe liver tumor? The left hepatic artery.", 'PU:s1-x16-0', 'PU:s1-2014-18', 'PU:s1-x88-66'],
     ["Which gastric artery supplies the distal esophagus? Left gastric.", 'MW:MWGI-100', 'MRX:MRX-141'],
     ["Why does splenic vein thrombosis cause fundal varices? Pressure rises in short gastric veins.", 'AQB:AQB-GI-B4-Q05'],

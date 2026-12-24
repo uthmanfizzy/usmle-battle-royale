@@ -151,7 +151,7 @@ export default {
   ],
   uwc_gi247: [
     ['What surgery reduces cancer risk in classic familial adenomatous polyposis? Prophylactic colectomy.', 'PU:s1-x27-14', 'PU:s1-2014-736'],
-    ["What is a child’s risk of inheriting FAP from one affected heterozygous parent? 50%.", 'PU:s1-2023-04-155', 'PU:s1-x35-72', 'AQB:AQB-GI-B1-Q15'],
+    ["What is a child's risk of inheriting FAP from one affected heterozygous parent? 50%.", 'PU:s1-2023-04-155', 'PU:s1-x35-72', 'AQB:AQB-GI-B1-Q15'],
     ["Which polyposis syndrome includes osteomas? Gardner syndrome.", 'MRX:MRX-1491'],
     ["Which syndrome causes hamartomatous polyps and dark lip spots? Peutz–Jeghers syndrome.", 'AQB:AQB-GI-B5-Q16', 'MRX:MRX-1491'],
     ["Which oncogene commonly drives pancreatic ductal adenocarcinoma? KRAS.", 'MW:MWGI-001'],

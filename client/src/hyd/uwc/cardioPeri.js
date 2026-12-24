@@ -7,7 +7,7 @@ export default [
   // ── Pericardium ─────────────────────────────────────────────────────────
   {
     id: 'uwc_ca457', src: 'CA-457', chapter: 'uwc-ca-peri', tag: 'Acute pericarditis',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A healthy 39-year-old man has 4 days of **sharp pleuritic chest pain** and new dyspnea. Temperature 37.4 C, pulse 103. Bedside ultrasound shows a **moderate pericardial effusion**.',
     w: {
       'sharp pleuritic chest pain': 'Pericarditis pain worsens with breathing.',
@@ -55,7 +55,7 @@ export default [
   },
   {
     id: 'uwc_ca456', src: 'CA-456', chapter: 'uwc-ca-peri', tag: 'Lupus pericarditis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 34-year-old woman treated a month ago for **rash and joint pain** has a day of **positional chest and left shoulder pain**. She has a **triphasic friction rub**, and ECG shows **ST elevation in all leads except aVR and V1**.',
     w: {
       'rash and joint pain': 'Lupus causes serositis, including pericarditis.',
@@ -81,7 +81,7 @@ export default [
   },
   {
     id: 'uwc_ca589', src: 'CA-589', chapter: 'uwc-ca-peri', tag: 'Cardiac tamponade',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 34-year-old man had a cold last week and now has fatigue and lightheadedness. **BP 80/60**, pulse 120, and his **pulse disappears during inspiration**. Lungs are clear but **neck veins are distended**.',
     w: {
       'BP 80/60': 'Hypotension with a narrow pulse pressure.',
@@ -135,7 +135,7 @@ export default [
   },
   {
     id: 'uwc_ca669', src: 'CA-669', chapter: 'uwc-ca-peri', tag: 'Traumatic tamponade',
-    ask: 'What is the most likely cause of his deterioration?',
+    ask: 'Most likely cause of his deterioration?',
     s: 'A 35-year-old unrestrained driver **hit his chest on the steering wheel**. He becomes **hypotensive and tachypneic** with a **central trachea**, **distended neck veins**, **anterior chest bruising** and **equal breath sounds**.',
     w: {
       'hit his chest on the steering wheel': 'A steering wheel impact: blunt anterior chest trauma.',
@@ -164,7 +164,7 @@ export default [
   {
     id: 'uwc_ca021', src: 'CA-021', chapter: 'uwc-ca-peri', tag: 'Pericardial effusion',
     ask: 'Which chest x-ray finding is most likely?',
-    s: 'A 28-year-old man has 3 days of **chest tightness and sharp chest pains** with mild exertional dyspnea, after an **upper respiratory illness a week ago**. ECG shows sinus tachycardia and **low-voltage QRS complexes that vary in height beat to beat**.',
+    s: '28-year-old man: 3 days of **chest tightness and sharp chest pains** with mild exertional dyspnea, after an **upper respiratory illness a week ago**. ECG shows sinus tachycardia and **low-voltage QRS complexes that vary in height beat to beat**.',
     w: {
       'chest tightness and sharp chest pains': 'Sharp chest pain after a virus suggests pericarditis.',
       'upper respiratory illness a week ago': 'Viral pericarditis with an effusion.',
@@ -240,8 +240,8 @@ export default [
   },
   {
     id: 'uwc_ca096', src: 'CA-096', chapter: 'uwc-ca-peri', tag: 'Constrictive pericarditis',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 34-year-old man from Russia has 2 months of exertional dyspnea, **leg and abdominal swelling** and 4.5 kg weight gain. He had **recurrent lung infections needing long antibiotic courses**. His JVP has a **steep, rapid y descent**. Chest CT is shown (**thickened, calcified pericardium**).',
+    ask: 'Most likely diagnosis?',
+    s: 'A 34-year-old Russian man reports 2 months of exertional dyspnea, **leg and abdominal swelling** and 4.5 kg weight gain. Prior **recurrent lung infections needing long antibiotic courses**. JVP: **steep, rapid y descent**. Chest CT shows a **thickened, calcified pericardium**.',
     w: {
       'leg and abdominal swelling': 'Right-sided congestion: edema and ascites.',
       'recurrent lung infections needing long antibiotic courses': 'Likely tuberculosis, a major cause of constrictive pericarditis worldwide.',
@@ -497,7 +497,7 @@ export default [
   },
   {
     id: 'uwc_ca162', src: 'CA-162', chapter: 'uwc-ca-peri', tag: 'Doxorubicin cardiotoxicity',
-    ask: 'What most likely explains his symptoms?',
+    ask: 'What best explains his symptoms?',
     s: 'A 34-year-old man with lymphoma responded to **doxorubicin-containing chemotherapy**. Weeks later he has **worsening exertional dyspnea** and **sleeps on several pillows**.',
     w: {
       'doxorubicin-containing chemotherapy': 'Anthracyclines are cardiotoxic.',
@@ -575,7 +575,7 @@ export default [
   },
   {
     id: 'uwc_ca660', src: 'CA-660', chapter: 'uwc-ca-peri', tag: 'Acute myocarditis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 38-year-old man **dies suddenly at work** after a week of **chest discomfort, dyspnea and fatigue**. Autopsy heart muscle (shown) has a **lymphocytic infiltrate with myocyte necrosis**.',
     w: {
       'dies suddenly at work': 'Arrhythmic death from inflamed myocardium.',
@@ -626,7 +626,7 @@ export default [
   },
   {
     id: 'uwc_ca157', src: 'CA-157', chapter: 'uwc-ca-peri', tag: 'Takotsubo cardiomyopathy',
-    ask: 'What most likely caused her presentation?',
+    ask: 'What caused her presentation?',
     s: 'A 61-year-old woman has chest pressure and dyspnea **two days after her husband died**. ECG shows **anterior T-wave inversion**. Echo shows **apical hypokinesis with low EF**, but **angiography shows no obstruction**. **Four weeks later wall motion is normal.**',
     w: {
       'two days after her husband died': 'Severe emotional stress triggers a catecholamine surge.',
@@ -653,8 +653,8 @@ export default [
   },
   {
     id: 'uwc_ca108', src: 'CA-108', chapter: 'uwc-ca-peri', tag: 'Cardiac amyloidosis',
-    ask: 'What is the most likely diagnosis?',
-    s: 'An **82-year-old man** has a year of dyspnea and fatigue with **leg swelling and ascites**. Pulse 55. He has a **raised JVP with rapid y descent** and an S4. Echo shows **marked LV hypertrophy with normal EF**. Biopsy is shown (**pink extracellular deposits**).',
+    ask: 'Most likely diagnosis?',
+    s: 'An **82-year-old man** reports a year of dyspnea, fatigue, **leg swelling and ascites**. Pulse 55, **raised JVP with rapid y descent** and S4. Echo: **marked LV hypertrophy with normal EF**. Biopsy shows **pink extracellular deposits**.',
     w: {
       '82-year-old man': 'Wild-type transthyretin amyloid affects older men.',
       'leg swelling and ascites': 'Right-sided congestion: edema and ascites.',
@@ -680,7 +680,7 @@ export default [
   },
   {
     id: 'uwc_ca070', src: 'CA-070', chapter: 'uwc-ca-peri', tag: 'Restrictive physiology',
-    ask: 'What is the most likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A **78-year-old man** has fatigue, orthopnea and exertional dyspnea, with crackles, **raised JVP** and leg edema. His **LV diastolic pressure-volume curve is shifted up and left** (shown).',
     w: {
       '78-year-old man': 'Age is the main risk factor for wild-type transthyretin amyloid.',
@@ -705,7 +705,7 @@ export default [
   },
   {
     id: 'uwc_ca107', src: 'CA-107', chapter: 'uwc-ca-peri', tag: 'Haemochromatosis heart',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 42-year-old man **fainted after palpitations**. He spends most time indoors. He has an **enlarged nontender liver** and **darkly tanned skin**. ECG shows **sinus node dysfunction**; echo shows **abnormal LV diastolic relaxation**.',
     w: {
       'fainted after palpitations': 'Conduction disease from cardiac infiltration.',
@@ -734,7 +734,7 @@ export default [
   {
     id: 'uwc_ca604', src: 'CA-604', chapter: 'uwc-ca-peri', tag: 'Atrial myxoma',
     ask: 'What will histology of the mass most likely show?',
-    s: 'A 22-year-old woman has 3 months of dyspnea, low fevers, **6.8 kg weight loss** and **fainting**. Dyspnea **worsens sitting up and eases lying down**. She has an **apical mid-diastolic rumble**, and echo shows a **pedunculated left atrial mass**.',
+    s: '22-year-old woman: 3 months of dyspnea, low fevers, **6.8 kg weight loss** and **fainting**. Dyspnea **worsens sitting up and eases lying down**. She has an **apical mid-diastolic rumble**, and echo shows a **pedunculated left atrial mass**.',
     w: {
       '6.8 kg weight loss': 'Myxomas release IL-6, causing constitutional symptoms.',
       'fainting': 'The tumor can block the mitral valve.',

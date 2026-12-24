@@ -54,7 +54,7 @@ export default [
   },
   {
     id: 'uwc_mi155', src: 'MWMI-155', chapter: 'uwc-mi-para', tag: 'Pinworm: albendazole',
-    ask: 'What is the most appropriate treatment?',
+    ask: 'Most appropriate treatment?',
     s: 'A 5-year-old has **nocturnal perianal itching**; tape test shows **eggs flattened on one side** (Enterobius vermicularis).',
     w: {
       'nocturnal perianal itching': 'Nocturnal perianal itching from perianal egg-laying is classic for pinworm.',
@@ -78,7 +78,7 @@ export default [
   },
   {
     id: 'uwc_mi156', src: 'MWMI-156', chapter: 'uwc-mi-gneg', tag: 'Chancroid: H ducreyi',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A man from Botswana has a **painful penile ulcer with ragged borders and grey exudate** plus a tender inguinal node; HSV PCR and darkfield are negative.',
     w: {
       'painful penile ulcer with ragged borders and grey exudate': 'A painful ragged genital ulcer with grey exudate suggests chancroid.',
@@ -197,7 +197,7 @@ export default [
   },
   {
     id: 'uwc_mi161', src: 'MWMI-161', chapter: 'uwc-mi-hep', tag: 'Hepatitis B: usual outcome',
-    ask: 'What is the most likely outcome of this infection?',
+    ask: 'Most likely outcome of this infection?',
     s: 'A 29-year-old man has acute hepatitis with elevated transaminases and **positive HBsAg**.',
     w: {
       'positive HBsAg': 'A positive HBsAg indicates active hepatitis B infection.',
@@ -267,7 +267,7 @@ export default [
   },
   {
     id: 'uwc_mi164', src: 'MWMI-164', chapter: 'uwc-mi-fungi', tag: 'Invasive aspergillosis: sinuses',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A man on CML treatment has sinusitis with **orbital cellulitis and proptosis**; biopsy shows **septate hyphae branching at acute angles**.',
     w: {
       'orbital cellulitis and proptosis': 'Invasive sinus disease spreading to the orbit occurs in neutropenic patients.',
@@ -369,7 +369,7 @@ export default [
   },
   {
     id: 'uwc_mi168', src: 'MWMI-168', chapter: 'uwc-mi-gneg', tag: 'Congenital syphilis: spirochete',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 2-month-old with poor prenatal care has hepatosplenomegaly, lymphadenopathy and **metaphyseal erosions with periosteal reaction** of long bones.',
     w: {
       'metaphyseal erosions with periosteal reaction': 'Symmetric metaphyseal bone lesions in an infant suggest congenital syphilis.',
@@ -535,7 +535,7 @@ export default [
   },
   {
     id: 'uwc_mi175', src: 'MWMI-175', chapter: 'uwc-mi-abx', tag: 'Burn Pseudomonas: cefepime',
-    ask: 'What is the best initial treatment?',
+    ask: 'Best initial treatment?',
     s: 'A burn patient has wound infection with **oxidase-positive, non-lactose-fermenting gram-negative rods** (Pseudomonas).',
     w: {
       'oxidase-positive, non-lactose-fermenting gram-negative rods': 'Oxidase-positive, non-lactose-fermenting gram-negative rods indicate Pseudomonas.',
@@ -558,7 +558,7 @@ export default [
   },
   {
     id: 'uwc_mi176', src: 'MWMI-176', chapter: 'uwc-mi-gneg', tag: 'Typhoid: fecal-oral transmission',
-    ask: 'What is the most likely route of transmission?',
+    ask: 'Most likely route of transmission?',
     s: 'A traveler has stepwise fever, **relative bradycardia**, rose spots and hepatosplenomegaly with leukopenia (typhoid fever).',
     w: {
       'relative bradycardia': 'Pulse-temperature dissociation is a hallmark of typhoid fever.',
@@ -604,7 +604,7 @@ export default [
   },
   {
     id: 'uwc_mi178', src: 'MWMI-178', chapter: 'uwc-mi-para', tag: 'Neurocysticercosis: Taenia solium',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A man has new-onset seizures and a **cystic brain lesion**; histology shows an **invaginated scolex with hooklets**.',
     w: {
       'cystic brain lesion': 'A cystic brain lesion causing adult-onset seizures suggests neurocysticercosis.',
@@ -724,7 +724,7 @@ export default [
   },
   {
     id: 'uwc_mi183', src: 'MWMI-183', chapter: 'uwc-mi-gneg', tag: 'Meningococcal contacts: rifampin',
-    ask: 'What is the best management of household contacts?',
+    ask: 'Best management of household contacts?',
     s: 'A boy has meningitis with **gram-negative diplococci in CSF** (Neisseria meningitidis); a sibling shares his room.',
     w: {
       'gram-negative diplococci in CSF': 'Gram-negative diplococci in CSF indicate Neisseria meningitidis.',

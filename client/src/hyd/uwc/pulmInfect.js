@@ -87,7 +87,7 @@ export default [
   },
   {
     id: 'uwc_pl241', src: 'PL-241', chapter: 'uwc-pl-pna', tag: 'Klebsiella pneumonia',
-    ask: 'Which organism is most likely the cause?',
+    ask: 'Most likely organism?',
     s: 'A 65-year-old with chronic bronchitis who **drinks 6 to 10 beers daily** has 2 days of fever, chills and productive cough. Temp 40.2 C. **Right upper lobe consolidation**. Sputum: **encapsulated gram-negative rods** that grow **pink, mucoid colonies on MacConkey agar**.',
     w: {
       'drinks 6 to 10 beers daily': 'Alcoholics aspirate and are prone to Klebsiella.',
@@ -115,7 +115,7 @@ export default [
   },
   {
     id: 'uwc_pl100', src: 'PL-100', chapter: 'uwc-pl-pna', tag: 'Mycoplasma pneumoniae',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A 15-year-old has fever, headache, malaise and cough **3 weeks after summer camp**. His **chest sounds normal**, but chest x-ray shows **patchy infiltrates**. His blood, **chilled on ice, clumps**, and the **clumps dissolve on warming**.',
     w: {
       '3 weeks after summer camp': 'Close quarters spread Mycoplasma among young people.',
@@ -145,7 +145,7 @@ export default [
   },
   {
     id: 'uwc_pl138', src: 'PL-138', chapter: 'uwc-pl-pna', tag: 'Legionella',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 56-year-old smoker has 2 days of **high fever, headache, mild confusion and dry cough**, plus **watery diarrhea**. She recently returned from a **cruise**. Temp 40 C, RR 24, basal crackles; x-ray: lower-lobe infiltrates.',
     w: {
       'high fever, headache, mild confusion and dry cough': 'Pneumonia with confusion suggests Legionella.',
@@ -225,7 +225,7 @@ export default [
   },
   {
     id: 'uwc_pl186', src: 'PL-186', chapter: 'uwc-pl-pna', tag: 'Pneumonia in HIV',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A 34-year-old with **HIV on treatment (CD4 480 a month ago)** has 3 days of fever, chills, productive cough and **pleuritic left chest pain**. Temp 38.8 C, HR 110. **Left lower chest dull with bronchial breathing**.',
     w: {
       'HIV on treatment (CD4 480 a month ago)': 'With a good CD4 count, the usual community bugs are the main threat.',
@@ -281,7 +281,7 @@ export default [
   },
   {
     id: 'uwc_pl212', src: 'PL-212', chapter: 'uwc-pl-pna', tag: 'Aspiration sites',
-    ask: 'Which lung region is most likely affected?',
+    ask: 'Which lung region is affected?',
     s: 'A 63-year-old has **trouble swallowing after a stroke** and **vomits while lying on his back**, then develops pneumonia.',
     w: {
       'trouble swallowing after a stroke': 'Dysphagia lets vomit and saliva enter the airway.',
@@ -305,7 +305,7 @@ export default [
   },
   {
     id: 'uwc_pl188', src: 'PL-188', chapter: 'uwc-pl-pna', tag: 'Aspiration pneumonia',
-    ask: 'Which factor predisposed him to this admission?',
+    ask: 'What predisposed him to hospitalization?',
     s: 'An 87-year-old with **dementia and a past stroke** is improving on antibiotics. His **voice is soft and breathy**, and he has **left facial droop and weakness**. Chest x-ray: **dense shadowing in the upper part of the right lower lobe**.',
     w: {
       'dementia and a past stroke': 'Stroke weakens the swallowing muscles.',
@@ -355,7 +355,7 @@ export default [
   },
   {
     id: 'uwc_pl185', src: 'PL-185', chapter: 'uwc-pl-pna', tag: 'Consolidation',
-    ask: 'What most likely causes these findings?',
+    ask: 'What causes these findings?',
     s: 'A 68-year-old former smoker has **cough, breathlessness, chest pain and fever (38 C)**. Trachea central. The **right base is dull**, with **bronchial breath sounds** and **increased vocal resonance**.',
     w: {
       'cough, breathlessness, chest pain and fever (38 C)': 'Acute febrile illness suggests pneumonia.',
@@ -493,7 +493,7 @@ export default [
   },
   {
     id: 'uwc_pl081', src: 'PL-081', chapter: 'uwc-pl-pna', tag: 'Croup',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'An 18-month-old boy has fever, a runny nose and sore throat. Two days later he has **continuing fever, a harsh metallic cough** and difficulty breathing, with **inspiratory stridor**.',
     w: {
       'continuing fever, a harsh metallic cough': 'A barking cough is the hallmark of croup.',
@@ -694,7 +694,7 @@ export default [
   },
   {
     id: 'uwc_pl193', src: 'PL-193', chapter: 'uwc-pl-tb', tag: 'Tuberculous pleural effusion',
-    ask: 'What will his pleural fluid most likely show?',
+    ask: 'Expected pleural fluid findings?',
     s: 'A 24-year-old **student from the Philippines** has 4 weeks of dry cough, fevers, pleuritic right chest pain and breathlessness, **not improved by levofloxacin**. Chest x-ray: **large right effusion**. CT after draining: **right upper lobe shadowing with calcified hilar nodes**.',
     w: {
       'student from the Philippines': 'TB is common in the Philippines.',

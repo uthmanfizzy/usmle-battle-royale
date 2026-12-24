@@ -80,7 +80,7 @@ export default [
   },
   {
     id: 'uwc_rh097', src: 'MWRH-097', chapter: 'uwc-rh-musc', tag: 'T tubules: synchronized contraction',
-    ask: 'What is the most likely consequence of the biopsy finding?',
+    ask: 'Most likely consequence of the biopsy finding?',
     s: 'A 17-year-old has months of **trouble climbing stairs and lifting a ball overhead**. Biopsy electron microscopy shows **sparse transverse tubules** in some muscle fibers.',
     w: {
       'trouble climbing stairs and lifting a ball overhead': 'Stairs and overhead lifting need proximal muscle strength.',
@@ -154,7 +154,7 @@ export default [
   },
   {
     id: 'uwc_rh100', src: 'MWRH-100', chapter: 'uwc-rh-rx', tag: 'Acute gout: NSAIDs',
-    ask: 'What is the best initial treatment?',
+    ask: 'Best initial treatment?',
     s: 'A 55-year-old man with **BMI 32** has **sudden severe right foot pain starting at night**, a first attack. The **first MTP joint is swollen and tender**; WBC 13,500, creatinine 0.8. Joint fluid shows **needle-shaped negatively birefringent crystals**.',
     w: {
       'BMI 32': 'Obesity raises uric acid and gout risk.',
@@ -208,7 +208,7 @@ export default [
   },
   {
     id: 'uwc_rh102', src: 'MWRH-102', chapter: 'uwc-rh-ll', tag: 'Rectus femoris',
-    ask: 'Which muscle is most likely injured?',
+    ask: 'Which muscle is injured?',
     s: 'An 18-year-old soccer player has **right thigh pain** with **weak hip flexion and weak knee extension**. Hip extension, abduction, adduction and knee flexion are intact.',
     w: {
       'right thigh pain': 'Kicking injuries often strain the front of the thigh.',
@@ -232,7 +232,7 @@ export default [
   },
   {
     id: 'uwc_rh103', src: 'MWRH-103', chapter: 'uwc-rh-ll', tag: 'Sickle cell: femoral head osteonecrosis',
-    ask: 'What is the most likely cause of her pain?',
+    ask: 'Most likely cause of her pain?',
     s: 'A 31-year-old woman with **sickle cell disease** has 4 months of **dull left hip and groin pain worse with weight bearing**. She has **reduced hip rotation, extension and abduction**, no warmth. Imaging shows a **flattened, patchy sclerotic femoral head**.',
     w: {
       'sickle cell disease': 'Sickled cells occlude small bone vessels.',
@@ -258,7 +258,7 @@ export default [
   },
   {
     id: 'uwc_rh105', src: 'MWRH-105', chapter: 'uwc-rh-tumor', tag: 'Osteosarcoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 27-year-old man has **progressive right knee swelling and pain** with no trauma. X-ray shows a **large lytic and sclerotic lesion of the proximal tibia** with soft tissue swelling; he needs an amputation.',
     w: {
       'progressive right knee swelling and pain': 'Bone pain near the knee in a young adult suggests a bone tumor.',
@@ -359,7 +359,7 @@ export default [
   },
   {
     id: 'uwc_rh109', src: 'MWRH-109', chapter: 'uwc-rh-arth', tag: 'Gout: beer',
-    ask: 'What most likely contributed to his condition?',
+    ask: 'Likely contributing factor?',
     s: 'A 35-year-old butcher has had **3 night-time attacks of red, painful big-toe base**. He eats fried and salty food, drinks **8-10 cups of coffee, 2 L of diet soda and 3-4 beers nightly**. Fluid shows **needle-shaped negatively birefringent crystals**.',
     w: {
       '3 night-time attacks of red, painful big-toe base': 'Recurrent night attacks at the big toe base are gout.',
@@ -434,7 +434,7 @@ export default [
   },
   {
     id: 'uwc_rh112', src: 'MWRH-112', chapter: 'uwc-rh-inf', tag: 'Psoas abscess',
-    ask: 'Which muscle is most likely involved?',
+    ask: 'Which muscle is involved?',
     s: 'A 26-year-old man with **type 1 diabetes** recently treated for **bacterial folliculitis** has 3 days of **fever 38.9 C, right flank pain and trouble walking**. He lies with the **right hip flexed and externally rotated** and **resists passive hip extension**.',
     w: {
       'type 1 diabetes': 'Diabetes raises risk of deep abscesses.',
@@ -487,7 +487,7 @@ export default [
   },
   {
     id: 'uwc_rh114', src: 'MWRH-114', chapter: 'uwc-rh-rx', tag: 'Denosumab: less resorption',
-    ask: 'What is the most likely biopsy finding?',
+    ask: 'Most likely biopsy finding?',
     s: 'Investigators inject people with a **monoclonal antibody that blocks RANK binding to RANKL**. Eight weeks later, bone biopsies are taken.',
     w: {
       'monoclonal antibody that blocks RANK binding to RANKL': 'This acts like osteoprotegerin and like denosumab.',
@@ -510,7 +510,7 @@ export default [
   },
   {
     id: 'uwc_rh115', src: 'MWRH-115', chapter: 'uwc-rh-musc', tag: 'Dermatomyositis: glucocorticoids',
-    ask: 'What is the most appropriate initial treatment?',
+    ask: 'Most appropriate initial treatment?',
     s: 'A 62-year-old woman has 3 months of **trouble getting out of the car and carrying groceries** with a **rash on her face and hands**. She has **weak shoulder abduction and hip flexion** with normal distal strength and reflexes.',
     w: {
       'trouble getting out of the car and carrying groceries': 'Rising from a car seat and carrying loads need proximal muscles.',
@@ -535,7 +535,7 @@ export default [
   },
   {
     id: 'uwc_rh116', src: 'MWRH-116', chapter: 'uwc-rh-ctd', tag: 'Sjogren: lymphoma risk',
-    ask: 'She is at greatest risk for which condition?',
+    ask: 'Greatest complication risk?',
     s: 'A 43-year-old woman has fatigue, **joint pain in hands, feet and knees** and a **dry mouth needing water or gum**. Her **parotids are diffusely swollen**; she has anemia and a high ESR. Salivary biopsy shows **lymphocytic infiltrate with a germinal center**.',
     w: {
       'joint pain in hands, feet and knees': 'Arthralgia is common in Sjogren syndrome.',
@@ -613,7 +613,7 @@ export default [
   },
   {
     id: 'uwc_rh120', src: 'MWRH-120', chapter: 'uwc-rh-vasc', tag: 'GCA: check ESR first',
-    ask: 'What is the best initial test?',
+    ask: 'Best initial test?',
     s: 'A 68-year-old woman had **20 minutes of dimmed vision in the left eye** that resolved. For weeks she has had **left jaw ache when chewing** and months of **malaise and hip aches**. Neurologic and eye exams are normal.',
     w: {
       '20 minutes of dimmed vision in the left eye': 'Amaurosis fugax can be the first sign of GCA.',
@@ -639,7 +639,7 @@ export default [
   },
   {
     id: 'uwc_rh121', src: 'MWRH-121', chapter: 'uwc-rh-ul', tag: 'Infraspinatus: external rotation',
-    ask: 'Which muscle is most likely injured?',
+    ask: 'Which muscle is injured?',
     s: 'A 16-year-old quarterback was **tackled onto the back of his left shoulder**. A week later he has **posterior shoulder bruising**, **normal abduction**, but **weak, painful external rotation against resistance**.',
     w: {
       'tackled onto the back of his left shoulder': 'Falls on the shoulder injure the rotator cuff.',

@@ -54,7 +54,7 @@ export default [
   },
   {
     id: 'uwc_gi226', src: 'MWGI-226', chapter: 'uwc-gi-dev', tag: 'Intussusception lead point: Meckel',
-    ask: 'What is the most likely underlying diagnosis?',
+    ask: 'Most likely underlying diagnosis?',
     s: 'A **2-year-old girl** has **intermittent abdominal pain and a bloody stool**. Ultrasound shows **small bowel telescoping**; enema fails and the resected **lead point** is examined.',
     w: {
       '2-year-old girl': 'Young children are the usual age for intussusception.',
@@ -80,7 +80,7 @@ export default [
   },
   {
     id: 'uwc_gi227', src: 'MWGI-227', chapter: 'uwc-gi-liver', tag: 'Councilman bodies: CD8 apoptosis',
-    ask: 'What most likely causes the eosinophilic round bodies?',
+    ask: 'What causes the eosinophilic round bodies?',
     s: 'A 34-year-old man with **injection drug use** has raised transaminases. Biopsy shows **panlobular mononuclear infiltrates** and **scattered intensely eosinophilic round bodies**.',
     w: {
       'injection drug use': 'Drug injection spreads hepatitis B and C.',
@@ -155,7 +155,7 @@ export default [
   {
     id: 'uwc_gi230', src: 'MWGI-230', chapter: 'uwc-gi-dev', tag: 'Hirschsprung: biopsy narrow segment submucosa',
     ask: 'Biopsy of which area will most likely show the cause?',
-    s: 'An 8-month-old boy has **straining and irritability with stools since birth**, worse after starting purees, and **abdominal distension**. Barium enema shows a **narrow rectum and rectosigmoid with dilated colon above**.',
+    s: '8-month-old boy: **straining and irritability with stools since birth**, worse after starting purees, and **abdominal distension**. Barium enema shows a **narrow rectum and rectosigmoid with dilated colon above**.',
     w: {
       'straining and irritability with stools since birth': 'Constipation from birth suggests Hirschsprung disease.',
       'abdominal distension': 'Stool backs up behind the blocked segment.',
@@ -254,7 +254,7 @@ export default [
   },
   {
     id: 'uwc_gi234', src: 'MWGI-234', chapter: 'uwc-gi-eso', tag: 'Dermatomyositis: proximal esophageal muscle',
-    ask: 'What most likely causes her dysphagia?',
+    ask: 'What causes her dysphagia?',
     s: 'A 46-year-old woman has **dysphagia to solids and liquids with regurgitation and cough**, **weakness lifting her arms and rising from a chair**, and a **red rash on her upper eyelids**.',
     w: {
       'dysphagia to solids and liquids with regurgitation and cough': 'Weak pharyngeal and upper esophageal muscle causes oropharyngeal dysphagia.',
@@ -279,7 +279,7 @@ export default [
   },
   {
     id: 'uwc_gi235', src: 'MWGI-235', chapter: 'uwc-gi-liver', tag: 'Alpha-1 antitrypsin deficiency',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 43-year-old man who **drinks lightly** has **jaundice** and months of **exertional dyspnea with wheezes**. **Bilirubin and ALT are high**, viral serology negative; x-ray shows **hyperlucent lungs and flat diaphragms**.',
     w: {
       'drinks lightly': 'Light drinking does not explain liver disease.',
@@ -332,7 +332,7 @@ export default [
   },
   {
     id: 'uwc_gi237', src: 'MWGI-237', chapter: 'uwc-gi-nutr', tag: 'Niacin can be made from tryptophan',
-    ask: 'Which substance can also be used to make this coenzyme?',
+    ask: 'Which other substance can form this coenzyme?',
     s: 'A 52-year-old woman who **drinks half a bottle of gin daily and restricts her diet** has a **scaly hyperpigmented rash in sun-exposed areas**, **diarrhea** and **irritability with disorientation**. She lacks the vitamin used to make NAD.',
     w: {
       'drinks half a bottle of gin daily and restricts her diet': 'Alcoholism and poor diet cause niacin deficiency.',
@@ -359,7 +359,7 @@ export default [
   },
   {
     id: 'uwc_gi239', src: 'MWGI-239', chapter: 'uwc-gi-bowel', tag: 'Diabetic diarrhea: autonomic neuropathy',
-    ask: 'What is the most likely cause of her diarrhea?',
+    ask: 'Most likely cause of her diarrhea?',
     s: 'A 62-year-old woman with **long-standing type 2 diabetes on insulin** has **6 months of watery diarrhea that wakes her at night**. Blood and **stool studies are normal**.',
     w: {
       'long-standing type 2 diabetes on insulin': 'Chronic hyperglycemia damages autonomic nerves.',
@@ -561,7 +561,7 @@ export default [
   },
   {
     id: 'uwc_gi248', src: 'MWGI-248', chapter: 'uwc-gi-anat', tag: 'Splenic laceration: Kehr sign',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 26-year-old man in a **car hit on the left side** has **left shoulder pain, nausea and hiccups**, **BP 90/60 and pulse 115**, a **bruise over the left lower chest** and a **rigid tender abdomen**. Heart and breath sounds are normal.',
     w: {
       'car hit on the left side': 'Left-sided impact can injure the spleen.',
@@ -590,7 +590,7 @@ export default [
   },
   {
     id: 'uwc_gi249', src: 'MWGI-249', chapter: 'uwc-gi-dev', tag: 'TEF: failed foregut separation',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A **6-hour-old boy** has **excessive drooling and coughing**, and with **breastfeeding develops coughing bouts and perioral cyanosis** with saturation 85%.',
     w: {
       '6-hour-old boy': 'Esophageal atresia shows at the first feeds.',
@@ -615,7 +615,7 @@ export default [
   },
   {
     id: 'uwc_gi250', src: 'MWGI-250', chapter: 'uwc-gi-inf', tag: 'Pyogenic liver abscess: S aureus by blood',
-    ask: 'Which organism and route most likely caused this?',
+    ask: 'Which organism and route caused this?',
     s: 'A woman in **Wisconsin with no international travel** has **fever of 40 C**, **rebound tenderness** and **raised transaminases**. Imaging shows a **fluid-filled cavity in the right liver lobe**.',
     w: {
       'Wisconsin with no international travel': 'Without travel, a bacterial rather than amebic abscess is likely.',
@@ -668,7 +668,7 @@ export default [
   },
   {
     id: 'uwc_gi252', src: 'MWGI-252', chapter: 'uwc-gi-bowel', tag: 'Abetalipoproteinemia',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A **5-month-old boy** has **poor weight gain since birth** with **bulky greasy stools**. Jejunal biopsy shows **normal villi but enterocytes full of clear, foamy lipid, mostly at the villus tips**.',
     w: {
       '5-month-old boy': 'Abetalipoproteinemia presents in infancy.',

@@ -202,7 +202,7 @@ export default [
   },
   {
     id: 'uwc_gi108', src: 'MWGI-108', chapter: 'uwc-gi-bili', tag: 'Black pigment stones: chronic hemolysis',
-    ask: 'Which condition most likely predisposed her?',
+    ask: 'Which condition predisposed her?',
     s: 'A 44-year-old woman from **Nepal** has biliary colic after fatty meals. Her gallstones have **very low cholesterol and are small, dark and spiculated**.',
     w: {
       'Nepal': 'Pigment stones are more common in rural Asian populations.',
@@ -251,7 +251,7 @@ export default [
   },
   {
     id: 'uwc_gi110', src: 'MWGI-110', chapter: 'uwc-gi-rx', tag: 'PPI stopped: rebound acid',
-    ask: 'What most likely causes her new symptoms?',
+    ask: 'What causes her new symptoms?',
     s: 'A 64-year-old woman took **lansoprazole for 3 months** with ibuprofen for rheumatoid arthritis. Two weeks **after stopping both**, she has **heartburn after meals**. Past H pylori was eradicated.',
     w: {
       'lansoprazole for 3 months': 'PPIs raise gastrin, which grows ECL and parietal cells.',
@@ -332,7 +332,7 @@ export default [
   },
   {
     id: 'uwc_gi114', src: 'MWGI-114', chapter: 'uwc-gi-dev', tag: 'Biliary atresia',
-    ask: 'What is the most likely mechanism?',
+    ask: 'Most likely mechanism?',
     s: 'A 4-week-old breastfed boy has **2 weeks of jaundice**, **dark urine and some pale stools**, and a **mildly enlarged firm liver**. **Direct bilirubin is high**.',
     w: {
       '2 weeks of jaundice': 'Jaundice beyond 2 weeks needs evaluation.',
@@ -438,7 +438,7 @@ export default [
   },
   {
     id: 'uwc_gi118', src: 'MWGI-118', chapter: 'uwc-gi-dev', tag: 'Meckel diverticulum',
-    ask: 'Which embryologic process most likely caused this?',
+    ask: 'Which embryologic process caused this?',
     s: 'A 4-year-old girl has **painless dark red blood after a bowel movement** with **hemoglobin 8**, tachycardia and normal clotting. A **technetium-99m pertechnetate scan lights up in the right lower quadrant**.',
     w: {
       'painless dark red blood after a bowel movement': 'Painless lower GI bleeding in a child suggests Meckel diverticulum.',
@@ -463,7 +463,7 @@ export default [
   },
   {
     id: 'uwc_gi119', src: 'MWGI-119', chapter: 'uwc-gi-anat', tag: 'Esophagus on chest CT',
-    ask: 'Pathology of which CT structure most likely explains his symptoms?',
+    ask: 'Which abnormal structure on CT explains his symptoms?',
     s: 'A 47-year-old man with **long-standing heartburn that wakes him at night** now has a month of **dysphagia** and eats only liquids. On CT at the aortic arch, **structure B lies between the trachea and the spine**.',
     w: {
       'long-standing heartburn that wakes him at night': 'Chronic reflux damages the esophagus.',
@@ -488,7 +488,7 @@ export default [
   },
   {
     id: 'uwc_gi120', src: 'MWGI-120', chapter: 'uwc-gi-panc', tag: 'Chronic pancreatitis: enzyme deficiency',
-    ask: 'What most likely causes his diarrhea?',
+    ask: 'What causes his diarrhea?',
     s: 'A 54-year-old man who **drinks regularly** has **abdominal pain worse after eating**, **chronic diarrhea and weight loss**. X-ray shows **epigastric calcifications**.',
     w: {
       'drinks regularly': 'Alcohol is the main cause of chronic pancreatitis.',
@@ -516,7 +516,7 @@ export default [
   {
     id: 'uwc_gi121', src: 'MWGI-121', chapter: 'uwc-gi-bowel', tag: 'Lactase deficiency: normal mucosa',
     ask: 'Small bowel biopsy would most likely show what?',
-    s: 'A 38-year-old woman has had **abdominal pain and bloating since childhood**. She **avoids milk**, and **ice cream, cheese and yogurt sometimes upset her stomach**. She has no weight loss and normal iron and vitamin D.',
+    s: 'A 38-year-old woman has had **abdominal pain and bloating since childhood**. She **avoids milk**, and **ice cream, cheese and yogurt sometimes upset her stomach**. No weight loss and normal iron and vitamin D.',
     w: {
       'abdominal pain and bloating since childhood': 'Lifelong symptoms fit primary lactase deficiency.',
       'ice cream, cheese and yogurt sometimes upset her stomach': 'Symptoms after dairy suggest lactose intolerance.',
@@ -677,7 +677,7 @@ export default [
   },
   {
     id: 'uwc_gi127', src: 'MWGI-127', chapter: 'uwc-gi-dev', tag: 'Necrotizing enterocolitis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A **3-week-old girl born at 27 weeks** on formula feeds develops **abdominal distension, vomiting and blood-streaked stools**. X-ray shows **thin curved lucencies running along the bowel wall**.',
     w: {
       '3-week-old girl born at 27 weeks': 'Prematurity is the main risk for NEC.',

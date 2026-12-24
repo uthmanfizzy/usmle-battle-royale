@@ -267,7 +267,7 @@ export default [
   {
     id: 'uwc_pl062', src: 'PL-062', chapter: 'uwc-pl-ild', tag: 'Chronic lung transplant rejection',
     ask: 'Most likely cause?',
-    s: 'A 42-year-old woman had a **lung transplant 8 months ago** and has taken every dose of her medications. She has a dry cough and worsening exertional breathlessness. Chest x-ray: clear lung fields. **FEV1 has fallen while FVC is unchanged**. Biopsy: **small airways blocked by scar tissue**.',
+    s: 'A 42-year-old had a **lung transplant 8 months ago**. Despite medication adherence, she develops dry cough and progressive exertional dyspnea. Chest x-ray clear. **FEV1 has fallen while FVC is unchanged**. Biopsy: **small airways blocked by scar tissue**.',
     w: {
       'lung transplant 8 months ago': 'Rejection months to years after transplant is chronic rejection.',
       'FEV1 has fallen while FVC is unchanged': 'A falling FEV1/FVC is an obstructive pattern.',
@@ -537,7 +537,7 @@ export default [
   },
   {
     id: 'uwc_pl195', src: 'PL-195', chapter: 'uwc-pl-vasc', tag: 'Fat embolism',
-    ask: 'What most likely predisposed him to this?',
+    ask: 'What predisposed him to this?',
     s: 'A 34-year-old is admitted after a **car crash** and develops **worsening breathlessness and confusion**, then dies. Autopsy: **pinpoint bruises on the chest**. Histology of his pulmonary vessels is shown.',
     w: {
       'car crash': 'Trauma with fractures releases marrow fat into the blood.',

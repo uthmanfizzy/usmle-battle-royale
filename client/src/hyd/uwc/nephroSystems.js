@@ -189,8 +189,8 @@ export default [
   },
   {
     id: 'uwc_np018', src: 'NP-018', chapter: 'uwc-np-phys', tag: 'Drug interaction: secretion',
-    ask: 'How does probenecid raise penicillin levels?',
-    s: 'In a trial of drug X, which is cleared mainly by the kidneys, a healthy volunteer has a **GFR of 100 mL/min**. After an IV dose, plasma drug X is 0.5 mg/mL and **urinary excretion is 75 mg/min**. Given with drug Y, **excretion falls to 50 mg/min**.',
+    ask: 'How does probenecid similarly raise penicillin levels?',
+    s: 'A volunteer has a **GFR of 100 mL/min**. After IV drug X, plasma concentration is 0.5 mg/mL and **urinary excretion is 75 mg/min**. With drug Y, **excretion falls to 50 mg/min**.',
     w: {
       'GFR of 100 mL/min': 'Filtered load = GFR x plasma level = 100 mL/min x 0.5 mg/mL = 50 mg/min.',
       'urinary excretion is 75 mg/min': 'Excretion (75) is more than the filtered load (50 mg/min), so the tubules also secrete drug X.',
@@ -539,8 +539,8 @@ export default [
   },
   {
     id: 'uwc_np158', src: 'NP-158', chapter: 'uwc-np-ckd', tag: 'Dialysis amyloidosis',
-    ask: 'What most likely explains her condition?',
-    s: 'An 81-year-old woman has 2 months of **pain in both shoulders**, and 2 weeks of **burning in her right thumb, index and middle fingers**. Type 2 diabetes and ESKD **on hemodialysis for 10 years**. **Both shoulders enlarged**; right thenar atrophy; full right wrist.',
+    ask: 'Most likely explanation?',
+    s: '81-year-old woman: 2 months of **pain in both shoulders**, and 2 weeks of **burning in her right thumb, index and middle fingers**. Type 2 diabetes and ESKD **on hemodialysis for 10 years**. **Both shoulders enlarged**; right thenar atrophy; full right wrist.',
     w: {
       'pain in both shoulders': 'Deposits in and around joints cause arthropathy.',
       'burning in her right thumb, index and middle fingers': 'Carpal tunnel syndrome: something is compressing the median nerve.',
@@ -705,7 +705,7 @@ export default [
   },
   {
     id: 'uwc_np216', src: 'NP-216', chapter: 'uwc-np-vasc', tag: 'Fibromuscular dysplasia',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 26-year-old woman dies soon after a sudden severe headache. She had **recently found high blood pressure**. Autopsy: **intracranial hemorrhage**; both carotids are **tortuous, with fibrous webs alternating with aneurysmal segments** lacking an internal elastic lamina.',
     w: {
       'recently found high blood pressure': 'Hypertension in a young woman suggests a secondary cause.',
@@ -849,8 +849,8 @@ export default [
   // ── Congenital and cystic ──────────────────────────────────────────────
   {
     id: 'uwc_np051', src: 'NP-051', chapter: 'uwc-np-dev', tag: 'Potter sequence',
-    ask: 'How is this pattern best classified?',
-    s: 'A newborn boy has breathing difficulty in the delivery room. Born at 37 weeks by C-section for breech. Limited prenatal care; **low amniotic fluid** was noted. He has a **flattened nose and ears, receding chin and bilateral club feet**. Breath sounds are reduced on both sides.',
+    ask: 'How is this pattern classified?',
+    s: 'A breech boy delivered by C-section at 37 weeks after **low amniotic fluid** has respiratory distress, diminished bilateral breath sounds, a **flattened nose and ears, receding chin and bilateral club feet**.',
     w: {
       'low amniotic fluid': 'Oligohydramnios is the single first defect that sets off the rest.',
       'flattened nose and ears, receding chin and bilateral club feet': 'Compression in a fluid-poor uterus deforms the face and limbs (Potter sequence).',
@@ -1097,7 +1097,7 @@ export default [
   },
   {
     id: 'uwc_np083', src: 'NP-083', chapter: 'uwc-np-tumour', tag: 'RCC venous invasion',
-    ask: 'Which structure is most likely obstructed?',
+    ask: 'Which structure is obstructed?',
     s: 'A previously healthy 54-year-old man has **swelling of both legs** for several weeks; no chest pain or dyspnea. 40 pack-years. Symmetric pitting edema of both legs. A **mobile left flank mass**. **Several vertical, tortuous veins on the lower abdominal wall**.',
     w: {
       'swelling of both legs': 'Edema in both legs without heart or lung signs suggests blocked venous return.',

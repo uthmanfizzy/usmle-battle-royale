@@ -46,7 +46,7 @@ export default [
   },
   {
     id: 'uwc_np142', src: 'NP-142', chapter: 'uwc-np-aki', tag: 'Ischaemic ATN',
-    ask: 'Most likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A 65-year-old man with type 2 diabetes and hypertension had **CABG yesterday**. He got one dose of IV vancomycin before surgery and saline at 100 mL/h. Bibasilar crackles. **Only 100 mL of urine in 6 hours**. Urine microscopy is shown.',
     w: {
       'CABG yesterday': 'Cardiac surgery with bypass can briefly cut kidney blood flow.',
@@ -219,8 +219,8 @@ export default [
   },
   {
     id: 'uwc_np016', src: 'NP-016', chapter: 'uwc-np-aki', tag: 'ATN recovery phase',
-    ask: 'Highest risk over the next few days?',
-    s: 'A 38-year-old man is resuscitated after **vomiting blood from a duodenal ulcer**. On day 2 his urine output falls and creatinine rises from 1.2 to 3.0. Biopsy: **patchy tubular necrosis, tubulorrhexis and intratubular casts**. With supportive care, days later his **urine output rises sharply** and creatinine falls.',
+    ask: 'Greatest immediate risk?',
+    s: 'After **vomiting blood from a duodenal ulcer**, a 38-year-old man develops oliguria on day 2. Creatinine rises from 1.2 to 3.0. Biopsy: **patchy tubular necrosis, tubulorrhexis and intratubular casts**. Days later, **urine output rises sharply** as creatinine falls.',
     w: {
       'vomiting blood from a duodenal ulcer': 'Blood loss and low blood pressure starve the tubules of oxygen (ischemic ATN).',
       'patchy tubular necrosis, tubulorrhexis and intratubular casts': 'These are the histologic features of acute tubular necrosis.',
@@ -313,8 +313,8 @@ export default [
   },
   {
     id: 'uwc_np191', src: 'NP-191', chapter: 'uwc-np-aki', tag: 'Ethylene glycol',
-    ask: 'What most likely caused his acute kidney injury?',
-    s: 'A 44-year-old man is found unresponsive. Temp 35.6 C, HR 110; responds only to pain; dry mouth. With IV fluids his mental state improves, but his **urine output falls** and he has flank pain. Biopsy: **ballooning and vacuolar degeneration of proximal tubule cells** with **many oxalate crystals** in the tubules.',
+    ask: 'Cause of acute kidney injury?',
+    s: 'A 44-year-old man responds only to pain. Dry mouth, temperature 35.6 C, HR 110. IV fluids improve alertness, but **urine output falls** and flank pain develops. Biopsy: **ballooning and vacuolar degeneration of proximal tubule cells** with **many oxalate crystals**.',
     w: {
       'urine output falls': 'Acute kidney injury after the event.',
       'ballooning and vacuolar degeneration of proximal tubule cells': 'Direct toxic injury to the tubular cells.',
@@ -346,7 +346,7 @@ export default [
   {
     id: 'uwc_np152', src: 'NP-152', chapter: 'uwc-np-aki', tag: 'NSAIDs in low-flow states',
     ask: 'Which changes caused the worsening?',
-    s: 'A 43-year-old man with **alcoholic cirrhosis** has ascites controlled with furosemide. Over a week, his **leg and abdominal swelling has increased** despite adherence; salt and water intake unchanged. He has been taking **over-the-counter ibuprofen** for a back injury. 3+ leg edema, moderate ascites.',
+    s: 'A 43-year-old man with **alcoholic cirrhosis** takes furosemide for ascites. Since starting **over-the-counter ibuprofen** for back pain, **leg and abdominal swelling has increased** over a week despite unchanged diet and adherence. Moderate ascites, 3+ leg edema.',
     w: {
       'alcoholic cirrhosis': 'In cirrhosis, the kidney relies on prostaglandins to keep blood flowing.',
       'leg and abdominal swelling has increased': 'The kidney is retaining more sodium and water.',
@@ -443,8 +443,8 @@ export default [
   },
   {
     id: 'uwc_np043', src: 'NP-043', chapter: 'uwc-np-stones', tag: 'Uric acid stones',
-    ask: 'Mechanism of stone formation?',
-    s: 'A 46-year-old woman is admitted dehydrated from **high ileostomy output** (colectomy for colon cancer 5 years ago; high output for 6 months; two earlier dehydration admissions). On day 2 she has right flank pain. **X-ray shows no stone**, but ultrasound shows a 4 mm distal right ureteral stone. It passes: **pure uric acid**.',
+    ask: 'Formation mechanism?',
+    s: 'A 46-year-old woman had colectomy for colon cancer 5 years ago. After 6 months of **high ileostomy output** and dehydration, she develops flank pain on day 2. **X-ray shows no stone**. Ultrasound: 4 mm right ureteral stone. Composition: **pure uric acid**.',
     w: {
       'high ileostomy output': 'Losing bicarbonate-rich fluid leaves the urine scant and acidic.',
       'X-ray shows no stone': 'Uric acid stones are radiolucent.',
@@ -595,8 +595,8 @@ export default [
   },
   {
     id: 'uwc_np104', src: 'NP-104', chapter: 'uwc-np-stones', tag: 'Ureteral obstruction physiology',
-    ask: 'What is most likely increased in his left kidney?',
-    s: 'A 51-year-old man has **sudden sharp left flank pain**, nausea and vomiting. He is in severe pain and **cannot find a comfortable position**. Imaging: **1 cm stone in the left proximal ureter** at L3, with **dilated renal pelvis and ureter above it**.',
+    ask: 'What increases in the left kidney?',
+    s: 'A 51-year-old man with **sudden sharp left flank pain**, nausea and vomiting **cannot find a comfortable position**. Imaging: **1 cm stone in the left proximal ureter** at L3 with **dilated renal pelvis and ureter above it**.',
     w: {
       'sudden sharp left flank pain': 'Renal colic from a stone blocking the ureter.',
       'cannot find a comfortable position': 'Colic makes patients restless, unlike peritonitis.',
@@ -682,7 +682,7 @@ export default [
   },
   {
     id: 'uwc_np107', src: 'NP-107', chapter: 'uwc-np-stones', tag: 'Urge incontinence (MS)',
-    ask: 'What explains her urinary symptoms?',
+    ask: 'Cause of urinary symptoms?',
     s: 'A 36-year-old woman has had **frequent urination since a multiple sclerosis flare** 2 months ago. She has **leaked small amounts while trying to reach the bathroom**; **no leak with coughing or sneezing**. **Brisk reflexes and increased leg tone**. **Post-void residual low**.',
     w: {
       'frequent urination since a multiple sclerosis flare': 'MS lesions can remove the brain\'s inhibition of the bladder.',
@@ -747,7 +747,7 @@ export default [
   },
   {
     id: 'uwc_np093', src: 'NP-093', chapter: 'uwc-np-stones', tag: 'Primary vesicoureteral reflux',
-    ask: 'What most likely caused her presentation?',
+    ask: 'What caused her presentation?',
     s: 'A 4-month-old girl has a **febrile UTI**. Voiding cystourethrogram: **urine refluxes into the right ureter**, no ureteral dilation. A **repeat study a year later is normal**.',
     w: {
       'febrile UTI': 'Fever in an infant with a UTI suggests the kidney is involved.',

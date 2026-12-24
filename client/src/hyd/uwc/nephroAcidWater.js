@@ -7,8 +7,8 @@ export default [
   // ── Acid-base and electrolytes ─────────────────────────────────────────
   {
     id: 'uwc_np009', src: 'NP-009', chapter: 'uwc-np-ab', tag: 'Renal ammoniagenesis',
-    ask: 'Which amino acid matters most for his acid excretion?',
-    s: 'A 68-year-old man with CAD (CABG 2 years ago) has 2 days of abdominal pain and nausea. HR 120, BP 105/65; mildly tender abdomen, reduced bowel sounds. **ECG: no P waves, irregular rhythm**. **CT: thick colon wall that does not enhance**.',
+    ask: 'Key amino acid for acid excretion?',
+    s: 'A 68-year-old man (CABG 2 years ago) has 2 days of abdominal pain and nausea. HR 120, BP 105/65. Mild tenderness, hypoactive bowel sounds. **ECG: no P waves, irregular rhythm**. **CT: thick colon wall that does not enhance**.',
     w: {
       'ECG: no P waves, irregular rhythm': 'Atrial fibrillation throws emboli to the mesenteric arteries.',
       'CT: thick colon wall that does not enhance': 'A bowel wall that takes up no contrast has lost its blood supply: ischemic bowel.',
@@ -382,7 +382,7 @@ export default [
   },
   {
     id: 'uwc_np231', src: 'NP-231', chapter: 'uwc-np-ab', tag: 'Refeeding hypophosphataemia',
-    ask: 'What most likely caused the low phosphate?',
+    ask: 'What caused the low phosphate?',
     s: 'A 45-year-old man with **long-standing alcohol use disorder** is confused and **malnourished**. He gets thiamine, folate, a multivitamin and **IV fluids with dextrose**. Hours later he has **marked muscle weakness**.',
     w: {
       'long-standing alcohol use disorder': 'Total body phosphate stores are low.',
@@ -449,7 +449,7 @@ export default [
   },
   {
     id: 'uwc_np092', src: 'NP-092', chapter: 'uwc-np-water', tag: 'Drug-induced SIADH',
-    ask: 'Which medication most likely caused her condition?',
+    ask: 'Which medication caused her condition?',
     s: 'A 68-year-old woman has days of headache and nausea and is now confused and lethargic. She has a **seizure disorder**, hypertension, type 2 diabetes and bipolar disorder. **Moist mucosa, normal JVP, no edema**.',
     w: {
       'seizure disorder': 'Some antiepileptic drugs cause SIADH.',
@@ -517,8 +517,8 @@ export default [
   },
   {
     id: 'uwc_np181', src: 'NP-181', chapter: 'uwc-np-water', tag: 'Lithium nephrogenic DI',
-    ask: 'Which part of the nephron is most likely impaired?',
-    s: 'A 35-year-old woman **treated for bipolar disorder** has excessive thirst and frequent urination, waking 3 to 4 times a night. After **8 hours with nothing to eat or drink**, her **urine specific gravity is 1.005**. No glucose in the urine.',
+    ask: 'Which nephron segment is impaired?',
+    s: 'A 35-year-old woman **treated for bipolar disorder** reports thirst, polyuria and nocturia 3–4 times nightly. After **8 hours with nothing to eat or drink**, **urine specific gravity is 1.005**. No glucosuria.',
     w: {
       'treated for bipolar disorder': 'Lithium makes the collecting duct resistant to ADH.',
       '8 hours with nothing to eat or drink': 'Deprivation should make the urine concentrated.',
@@ -709,8 +709,8 @@ export default [
   },
   {
     id: 'uwc_np035', src: 'NP-035', chapter: 'uwc-np-water', tag: 'Mannitol',
-    ask: 'Acute effect on serum Na, filtrate osmolality and tubular flow?',
-    s: 'A 62-year-old hypertensive man has a sudden severe headache and 1 hour of increasing drowsiness. BP 180/95, HR 60, RR 10. He responds only to pain; no left limb movement; **right pupil larger and sluggish**. **CT: right basal ganglia bleed with midline shift**. He is intubated and given **IV mannitol**.',
+    ask: 'Immediate effects on serum Na, filtrate osmolality and tubular flow?',
+    s: 'A 62-year-old hypertensive man develops headache, drowsiness and left hemiplegia over 1 hour. BP 180/95, HR 60, RR 10; **right pupil larger and sluggish**. **CT: right basal ganglia bleed with midline shift**. Treatment: **IV mannitol**.',
     w: {
       'right pupil larger and sluggish': 'A dilated pupil on the side of the bleed warns of herniation from raised intracranial pressure.',
       'CT: right basal ganglia bleed with midline shift': 'The mass effect raises intracranial pressure.',

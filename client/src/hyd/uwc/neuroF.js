@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_ne169', src: 'MWNE-169', chapter: 'uwc-ne-cell', tag: 'Red neurons: irreversible ischemia',
-    ask: 'What is the most likely cause of these findings?',
+    ask: 'Most likely cause?',
     s: 'Animal neural tissue shows neurons with **shrunken nuclei and eosinophilic cytoplasm lacking Nissl bodies**.',
     w: {
       'shrunken nuclei and eosinophilic cytoplasm lacking Nissl bodies': 'These "red neurons" appear 12-24 hours after irreversible ischemic injury.',
@@ -54,7 +54,7 @@ export default [
   },
   {
     id: 'uwc_ne171', src: 'MWNE-171', chapter: 'uwc-ne-nm', tag: 'Myasthenia: small end plate potential',
-    ask: 'Which postsynaptic change most likely explains her symptoms?',
+    ask: 'Which postsynaptic change best explains her symptoms?',
     s: 'A 62-year-old woman has months of **double vision worse at bedtime**, new **trouble chewing and swallowing**, and **feels better in the morning**. She has **bilateral ptosis**, mixed eye movement weakness, **proximal weakness 4/5** and **normal reflexes**.',
     w: {
       'double vision worse at bedtime': 'Symptoms that worsen through the day are fatigable weakness.',
@@ -158,7 +158,7 @@ export default [
   },
   {
     id: 'uwc_ne175', src: 'MWNE-175', chapter: 'uwc-ne-trauma', tag: 'Orbital floor fracture: infraorbital nerve',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 16-year-old boy was **hit in the right eye by a baseball**. He has **diplopia worse looking up**, **enophthalmos** and limited vertical movement. CT shows an **orbital floor fracture**.',
     w: {
       'hit in the right eye by a baseball': 'Sudden pressure on the globe blows out the thin orbital floor.',
@@ -336,7 +336,7 @@ export default [
   },
   {
     id: 'uwc_ne182', src: 'MWNE-182', chapter: 'uwc-ne-anat', tag: 'Ilioinguinal injury after laparoscopy',
-    ask: 'Which nerve is most likely injured?',
+    ask: 'Which nerve is injured?',
     s: 'The day after **laparoscopic hysterectomy with low abdominal ports**, a 58-year-old woman has **burning pain to the inner thigh, worse with cough**, and **numbness of the inner thigh and mons pubis**. **Local anesthetic 3 cm from the ASIS** relieves it.',
     w: {
       'laparoscopic hysterectomy with low abdominal ports': 'Ports near the ASIS can injure nerves running between the oblique muscles.',
@@ -362,7 +362,7 @@ export default [
   },
   {
     id: 'uwc_ne184', src: 'MWNE-184', chapter: 'uwc-ne-rx', tag: 'Essential tremor: propranolol',
-    ask: 'What is the best treatment?',
+    ask: 'Best treatment?',
     s: 'A 52-year-old woman has a **hand tremor when drinking or pouring**, that **eases with small amounts of alcohol**. Her **mother had the same**. Exam shows a **bilateral arm tremor**.',
     w: {
       'hand tremor when drinking or pouring': 'Tremor with action and posture fits essential tremor.',
@@ -389,7 +389,7 @@ export default [
   },
   {
     id: 'uwc_ne185', src: 'MWNE-185', chapter: 'uwc-ne-onc', tag: 'CP angle meningioma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 55-year-old woman has 4 months of **progressive right hearing loss** with normal ear canals and drums. Contrast MRI shows a **homogeneously enhancing extra-axial mass at the right cerebellopontine angle**.',
     w: {
       'progressive right hearing loss': 'Unilateral hearing loss suggests CN VIII compression.',
@@ -438,7 +438,7 @@ export default [
   },
   {
     id: 'uwc_ne187', src: 'MWNE-187', chapter: 'uwc-ne-rx', tag: 'Pseudocholinesterase deficiency',
-    ask: 'What most likely explains his prolonged paralysis?',
+    ask: 'What best explains his prolonged paralysis?',
     s: 'A 23-year-old man given **succinylcholine for intubation** has **no return of muscle function after several hours**. His **mother is also "slow to wake up" from anesthesia**.',
     w: {
       'succinylcholine for intubation': 'Succinylcholine is normally broken down within minutes by plasma pseudocholinesterase.',
@@ -463,7 +463,7 @@ export default [
   },
   {
     id: 'uwc_ne188', src: 'MWNE-188', chapter: 'uwc-ne-demy', tag: 'Optic neuritis in MS',
-    ask: 'What is the most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 32-year-old woman has **left eye pain on movement** with **vision dimming after hot showers or workouts**. A year ago she had **left arm numbness that resolved**. She has **left optic disc swelling**, a **mild intention tremor and broad-based gait**.',
     w: {
       'left eye pain on movement': 'Painful eye movement suggests optic neuritis.',
@@ -492,7 +492,7 @@ export default [
   {
     id: 'uwc_ne189', src: 'MWNE-189', chapter: 'uwc-ne-eye', tag: 'Sphenoid sinusitis: abducens palsy',
     ask: 'Involvement of which nerve best explains the eye findings?',
-    s: 'A 32-year-old woman has 2 days of **worsening headache and double vision** after days of nasal discharge. The **muscle inserting on the temporal side of the globe is weak**, and there is **pus from the sphenoethmoidal recess**.',
+    s: '32-year-old woman: 2 days of **worsening headache and double vision** after days of nasal discharge. The **muscle inserting on the temporal side of the globe is weak**, and there is **pus from the sphenoethmoidal recess**.',
     w: {
       'worsening headache and double vision': 'New diplopia with headache suggests a cranial nerve palsy.',
       'muscle inserting on the temporal side of the globe is weak': 'The lateral rectus abducts the eye and is supplied by CN VI.',
@@ -567,7 +567,7 @@ export default [
   },
   {
     id: 'uwc_ne194', src: 'MWNE-194', chapter: 'uwc-ne-vasc', tag: 'ADPKD: berry aneurysm SAH',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 56-year-old man with **polycystic kidney disease** has a **sudden severe headache unlike any before** with **nuchal rigidity**. Neurologic exam is normal.',
     w: {
       'polycystic kidney disease': 'ADPKD is linked to berry aneurysms in the circle of Willis.',

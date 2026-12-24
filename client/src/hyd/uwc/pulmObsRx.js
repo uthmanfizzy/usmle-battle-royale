@@ -58,8 +58,8 @@ export default [
   },
   {
     id: 'uwc_pl076', src: 'PL-076', chapter: 'uwc-pl-obs', tag: 'Inhaled corticosteroids',
-    ask: 'Long-term use of which drug would best have prevented the airway reaction?',
-    s: 'A 32-year-old nonsmoker arrives **severely breathless**, RR 30, then needs intubation, arrests and dies. She was **prescribed several medications but often did not take them**. Autopsy: **overinflated lungs, mucus-plugged airways**, and **bronchial walls packed with immune cells**.',
+    ask: 'Which long-term drug could prevent this airway response?',
+    s: 'A 32-year-old nonsmoker dies after intubation while **severely breathless** (RR 30). She was **prescribed several medications but often did not take them**. Autopsy: **overinflated lungs, mucus-plugged airways** and **bronchial walls packed with immune cells**.',
     w: {
       'severely breathless': 'A fatal asthma attack: status asthmaticus.',
       'prescribed several medications but often did not take them': 'Skipping controller therapy leaves airway inflammation untreated.',
@@ -140,8 +140,8 @@ export default [
   },
   {
     id: 'uwc_pl183', src: 'PL-183', chapter: 'uwc-pl-obs', tag: 'Occupational asthma',
-    ask: 'What is most likely involved in his condition?',
-    s: 'A 34-year-old has 4 months of **episodic breathlessness, wheeze and chest tightness**. He **started at a car body paint shop 7 months ago**. Symptoms **settled on holiday but returned days after he got back**. Spirometry and chest x-ray are normal between attacks.',
+    ask: 'Most likely mechanism?',
+    s: 'A 34-year-old with 4 months of **episodic breathlessness, wheeze and chest tightness** **started at a car body paint shop 7 months ago**. Symptoms **settled on holiday but returned days after he got back**. Normal spirometry and chest x-ray between attacks.',
     w: {
       'episodic breathlessness, wheeze and chest tightness': 'Reversible airway narrowing: asthma.',
       'started at a car body paint shop 7 months ago': 'Paint fumes contain isocyanates, a cause of occupational asthma.',
@@ -296,7 +296,7 @@ export default [
   },
   {
     id: 'uwc_pl090', src: 'PL-090', chapter: 'uwc-pl-obs', tag: 'Chronic hypoxaemia',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 61-year-old with **30 pack-years** has months of cough, now **all day with large amounts of yellow phlegm**. He is breathless on exertion and has had **3 admissions for chest infections** this year.',
     w: {
       '30 pack-years': 'Smoking drives chronic bronchitis.',
@@ -987,7 +987,7 @@ export default [
   },
   {
     id: 'uwc_pl228', src: 'PL-228', chapter: 'uwc-pl-cf', tag: 'Bronchiectasis',
-    ask: 'Most likely cause of these findings?',
+    ask: 'Most likely cause?',
     s: 'A 19-year-old with **chronic lung problems** dies after a long pneumonia. Autopsy: **airways widened almost to the lung surface**, with **small airways plugged by pus-filled mucus**.',
     w: {
       'chronic lung problems': 'Lifelong lung disease in a young man suggests cystic fibrosis.',

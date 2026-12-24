@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_gi256', src: 'MWGI-256', chapter: 'uwc-gi-rx', tag: 'Bisacodyl: stimulant laxative',
-    ask: 'What is the main mechanism of bisacodyl?',
+    ask: 'Main mechanism of bisacodyl?',
     s: 'A 72-year-old man has **lifelong hard, pellet-like stools every 3-4 days with straining**, **not helped by fiber**. He is advised to try **bisacodyl**.',
     w: {
       'lifelong hard, pellet-like stools every 3-4 days with straining': 'This is chronic functional constipation.',
@@ -109,7 +109,7 @@ export default [
   },
   {
     id: 'uwc_gi260', src: 'MWGI-260', chapter: 'uwc-gi-liver', tag: 'Liver metastases via portal vein',
-    ask: 'What is the most likely cause of her liver lesions?',
+    ask: 'Most likely cause of her liver lesions?',
     s: 'A 65-year-old woman with **no cancer screening** has **months of fatigue, poor appetite and weight loss** and dies suddenly. Autopsy shows **multiple neoplastic liver masses**.',
     w: {
       'no cancer screening': 'Missed colon screening allows bowel cancers to spread.',
@@ -190,7 +190,7 @@ export default [
   },
   {
     id: 'uwc_gi263', src: 'MWGI-263', chapter: 'uwc-gi-rx', tag: 'GERD: PPI blocks H+/K+ ATPase',
-    ask: 'What is the most likely mechanism of the drug?',
+    ask: 'Most likely mechanism of the drug?',
     s: 'An **obese 42-year-old smoker** has 2 months of **burning chest pain after meals with an acid taste in her throat**. A drug brings **near-complete relief in 2 weeks**.',
     w: {
       'obese 42-year-old smoker': 'Obesity and smoking promote reflux.',
@@ -367,7 +367,7 @@ export default [
   },
   {
     id: 'uwc_gi271', src: 'MWGI-271', chapter: 'uwc-gi-colon', tag: 'Toxic megacolon: plain x-ray',
-    ask: 'What is the best next step in workup?',
+    ask: 'Best next step in workup?',
     s: 'A 30-year-old man with **ulcerative colitis off mesalamine** has 4 days of **pain and bloody diarrhea**, **fever 38.8 C, BP 100/70 and pulse 130**, and a **markedly distended, tender abdomen**.',
     w: {
       'ulcerative colitis off mesalamine': 'Untreated UC can flare severely.',
@@ -420,7 +420,7 @@ export default [
   },
   {
     id: 'uwc_gi273', src: 'MWGI-273', chapter: 'uwc-gi-bowel', tag: 'SIBO: impaired migrating motor complex',
-    ask: 'What most likely causes her symptoms?',
+    ask: 'What causes her symptoms?',
     s: 'A 45-year-old woman with **long-standing type 1 diabetes** has 6 months of **bloating, flatulence and watery diarrhea**. **Jejunal aspirate grows over 10,000 CFU/mL of Bacteroides**.',
     w: {
       'long-standing type 1 diabetes': 'Autonomic neuropathy slows gut motility.',
@@ -528,7 +528,7 @@ export default [
   },
   {
     id: 'uwc_gi277', src: 'MWGI-277', chapter: 'uwc-gi-bili', tag: 'Acute cholangitis: CBD stone',
-    ask: 'What most likely underlies her condition?',
+    ask: 'What underlies her condition?',
     s: 'A 45-year-old woman has **RUQ pain with vomiting**, then **confusion**, **fever 39.5 C, BP 88/50** and **icteric sclera**, with **RUQ guarding**.',
     w: {
       'RUQ pain with vomiting': 'RUQ pain points to the biliary tree.',
@@ -581,7 +581,7 @@ export default [
   },
   {
     id: 'uwc_gi279', src: 'MWGI-279', chapter: 'uwc-gi-nutr', tag: 'Vitamin K deficiency bleeding in infancy',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A **5-week-old exclusively breastfed boy** with a **positive CF newborn screen** who has **never had any medications** has a **seizure from a right-sided intracranial hemorrhage**.',
     w: {
       '5-week-old exclusively breastfed boy': 'Breast milk is low in vitamin K.',
@@ -708,7 +708,7 @@ export default [
   },
   {
     id: 'uwc_gi284', src: 'MWGI-284', chapter: 'uwc-gi-liver', tag: 'Focal nodular hyperplasia: central scar',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'At autopsy, a **34-year-old woman** has an incidental **4-cm well-demarcated nodular liver mass with a central gray-white stellate scar and radiating septa**; the rest of the liver is normal.',
     w: {
       '34-year-old woman': 'FNH is most common in young women.',
@@ -731,7 +731,7 @@ export default [
   },
   {
     id: 'uwc_gi285', src: 'MWGI-285', chapter: 'uwc-gi-panc', tag: 'Pancreatic neuroendocrine tumor',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 54-year-old man has **epigastric pain and weight loss**. CT shows a **multinodular pancreatic mass**, and biopsy is **diffusely positive for synaptophysin and chromogranin A**.',
     w: {
       'epigastric pain and weight loss': 'Nonfunctional tumors present with mass effects.',
@@ -756,7 +756,7 @@ export default [
   },
   {
     id: 'uwc_gi286', src: 'MWGI-286', chapter: 'uwc-gi-bili', tag: 'TPN gallstones: low CCK',
-    ask: 'What most likely caused his gallstones?',
+    ask: 'What caused his gallstones?',
     s: 'A 64-year-old man has been on **total parenteral nutrition for a year after extensive small bowel resection**. He now has **RUQ pain with new gallstones and gallbladder wall edema**; earlier imaging showed none.',
     w: {
       'total parenteral nutrition for a year after extensive small bowel resection': 'Without food in the duodenum, CCK is not released.',

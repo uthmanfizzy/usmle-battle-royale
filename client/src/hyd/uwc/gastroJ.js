@@ -30,7 +30,7 @@ export default [
   },
   {
     id: 'uwc_gi288', src: 'MWGI-288', chapter: 'uwc-gi-colon', tag: 'Crohn disease: transmural, thick wall',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 24-year-old woman has **years of recurrent bloody diarrhea and right-sided abdominal pain**. Colonoscopy shows inflammation and dysplasia; therapy fails and colectomy shows a **thickened intestinal wall**.',
     w: {
       'years of recurrent bloody diarrhea and right-sided abdominal pain': 'Chronic relapsing right-sided disease suggests Crohn disease.',
@@ -80,7 +80,7 @@ export default [
   },
   {
     id: 'uwc_gi290', src: 'MWGI-290', chapter: 'uwc-gi-anat', tag: 'Pringle fails: IVC or hepatic veins',
-    ask: 'What is the most likely source of the bleeding?',
+    ask: 'Most likely source of the bleeding?',
     s: 'A 23-year-old man stabbed in the **RUQ** is in **shock with a positive FAST**. At laparotomy there is **brisk nonpulsatile bleeding from behind the liver** that **continues after the hepatoduodenal ligament is clamped**.',
     w: {
       'RUQ': 'A RUQ stab can injure the liver and retrohepatic vessels.',
@@ -244,7 +244,7 @@ export default [
   },
   {
     id: 'uwc_gi296', src: 'MWGI-296', chapter: 'uwc-gi-dev', tag: 'Hirschsprung: no myenteric ganglia',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     requiresFigure: true,
     s: 'A **3-month-old boy** has **fussiness and abdominal distension**. A **contrast study** is shown below.',
     w: {
@@ -270,7 +270,7 @@ export default [
   },
   {
     id: 'uwc_gi297', src: 'MWGI-297', chapter: 'uwc-gi-colon', tag: 'Acute diverticulitis: LLQ mass',
-    ask: 'What is the most likely cause of the pain?',
+    ask: 'Most likely cause of the pain?',
     s: 'A **73-year-old woman** has 10 days of **abdominal pain, poor appetite and loose stools**, with **low-grade fever**, **LLQ tenderness with a palpable mass** and **WBC 15,000**.',
     w: {
       '73-year-old woman': 'Diverticulitis risk rises with age.',
@@ -325,7 +325,7 @@ export default [
   },
   {
     id: 'uwc_gi299', src: 'MWGI-299', chapter: 'uwc-gi-stom', tag: 'Gastrin: trophic to parietal cells',
-    ask: 'Which stimulus most likely caused parietal cell proliferation?',
+    ask: 'Which stimulus caused parietal cell proliferation?',
     s: 'A 32-year-old man has **peptic ulcers not helped by months of PPIs**, with **no NSAIDs and negative H pylori**. Partial gastrectomy shows **enlarged rugal folds with parietal cell hyperplasia**.',
     w: {
       'peptic ulcers not helped by months of PPIs': 'Refractory ulcers suggest Zollinger-Ellison syndrome.',
@@ -400,13 +400,13 @@ export default [
   },
   {
     id: 'uwc_gi302', src: 'MWGI-302', chapter: 'uwc-gi-anat', tag: 'Spleen: foregut artery, not foregut',
-    ask: 'Which labeled organ is most likely injured?',
+    ask: 'Which labeled organ is injured?',
     requiresFigure: true,
     s: 'A 36-year-old man has **abdominal pain after a full-speed soccer collision**. The injured organ has a **foregut artery but is not a foregut derivative**. The **CT** is shown.',
     w: {
       'abdominal pain after a full-speed soccer collision': 'Blunt trauma most often injures the spleen and liver.',
       'foregut artery but is not a foregut derivative': 'The spleen is mesoderm but fed by the celiac splenic artery.',
-      'CT': 'E marks the spleen on the patient’s left, on the viewer’s right.',
+      'CT': 'E marks the spleen on the patient\'s left, on the viewer\'s right.',
     },
     a: 'E',
     wrong: {
@@ -426,7 +426,7 @@ export default [
   },
   {
     id: 'uwc_gi303', src: 'MWGI-303', chapter: 'uwc-gi-bili', tag: 'Hilar cholangiocarcinoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A **cachectic** 54-year-old man has **RUQ pain, weight loss and jaundice** with high bilirubin and ALP. CT shows **dilated right and left intrahepatic ducts with a lesion at their junction**; biopsy shows **mucin-making glands with desmoplasia**.',
     w: {
       'cachectic': 'Wasting suggests a malignancy.',
@@ -480,7 +480,7 @@ export default [
   },
   {
     id: 'uwc_gi305', src: 'MWGI-305', chapter: 'uwc-gi-liver', tag: 'Gilbert syndrome',
-    ask: 'What most likely causes his jaundice?',
+    ask: 'What causes his jaundice?',
     s: 'A 21-year-old man has **yellow eyes after a hiking trip**, and a **similar episode after fasting**. Bilirubin is **2.8, almost all indirect**, with **normal hemoglobin, reticulocytes and liver enzymes**.',
     w: {
       'yellow eyes after a hiking trip': 'Stress and exertion trigger Gilbert jaundice.',
@@ -566,7 +566,7 @@ export default [
   },
   {
     id: 'uwc_gi308', src: 'MWGI-308', chapter: 'uwc-gi-liver', tag: 'Dubin-Johnson: black liver pigment',
-    ask: 'What most likely causes his jaundice?',
+    ask: 'What causes his jaundice?',
     s: 'A 20-year-old man has **intermittent self-resolving jaundice** with **normal blood counts and liver enzymes**. Biopsy shows **lysosomal pigment made of epinephrine metabolite polymers in normal hepatocytes**.',
     w: {
       'intermittent self-resolving jaundice': 'Episodic benign jaundice suggests an inherited bilirubin disorder.',
@@ -591,7 +591,7 @@ export default [
   },
   {
     id: 'uwc_gi309', src: 'MWGI-309', chapter: 'uwc-gi-inf', tag: 'HSV esophagitis: acyclovir',
-    ask: 'What is the most appropriate treatment?',
+    ask: 'Most appropriate treatment?',
     s: 'A woman **2 years after a liver transplant on immunosuppression** has a week of **worsening painful swallowing**. Endoscopy shows **small punched-out mid and lower esophageal ulcers**; biopsy shows **giant cells with intranuclear eosinophilic inclusions**.',
     w: {
       '2 years after a liver transplant on immunosuppression': 'Weak cell-mediated immunity allows viral esophagitis.',
@@ -619,7 +619,7 @@ export default [
   },
   {
     id: 'uwc_gi310', src: 'MWGI-310', chapter: 'uwc-gi-stom', tag: 'Mastocytosis: histamine-driven acid',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 43-year-old man has **flushing, abdominal cramps** and a **rash that worsens with rubbing and itches after hot showers**, plus **dizziness on standing and syncope**. Skin biopsy shows **clusters of KIT-positive mast cells**.',
     w: {
       'flushing, abdominal cramps': 'Histamine release causes flushing and GI symptoms.',
@@ -672,7 +672,7 @@ export default [
   },
   {
     id: 'uwc_gi312', src: 'MWGI-312', chapter: 'uwc-gi-inf', tag: 'Hepatitis B: ground-glass hepatocytes',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 32-year-old man with **past IV drug use** who is **sexually active** has months of fatigue and weight loss. Biopsy shows **large hepatocytes with finely granular, homogeneous pale pink cytoplasm**.',
     w: {
       'past IV drug use': 'Injection drug use spreads hepatitis B and C.',

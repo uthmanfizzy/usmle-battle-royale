@@ -31,7 +31,7 @@ export default [
   },
   {
     id: 'uwc_ca103', src: 'CA-103', chapter: 'uwc-ca-phys', tag: 'Preload',
-    ask: 'What most likely caused this change?',
+    ask: 'What caused this change?',
     s: 'During surgery, a man\'s **LV pressure-volume loop shifts from solid to dashed** (shown): **end-diastolic volume increases and the loop widens**; other parts are unchanged.',
     w: {
       'LV pressure-volume loop shifts from solid to dashed': 'Only the filling part of the loop has changed.',
@@ -946,7 +946,7 @@ export default [
   },
   {
     id: 'uwc_ca158', src: 'CA-158', chapter: 'uwc-ca-anat', tag: 'Coronary dominance',
-    ask: 'Which artery is most likely affected?',
+    ask: 'Which artery is affected?',
     s: 'A 66-year-old man has a STEMI. Catheterization shows a **left-dominant circulation**, with a narrowing **just before the origin of the AV nodal artery**.',
     w: {
       'left-dominant circulation': 'The posterior descending artery comes from the left circumflex.',
@@ -999,7 +999,7 @@ export default [
   // ── Anatomy ─────────────────────────────────────────────────────────────
   {
     id: 'uwc_ca018', src: 'CA-018', chapter: 'uwc-ca-anat', tag: 'Anterior heart surface',
-    ask: 'Which structure is most likely injured?',
+    ask: 'Which structure is injured?',
     s: 'A 23-year-old woman is struck by wood and glass fragments and bleeds heavily. **BP 80/50**, pulse 130. She has a **deep penetrating wound in the 4th intercostal space at the left sternal border**.',
     w: {
       'BP 80/50': 'Hemorrhagic shock or tamponade.',
@@ -1340,7 +1340,7 @@ export default [
   },
   {
     id: 'uwc_ca695', src: 'CA-695', chapter: 'uwc-ca-anat', tag: 'Brachiocephalic vein obstruction',
-    ask: 'Which vein is most likely blocked?',
+    ask: 'Which vein is blocked?',
     s: 'A 52-year-old **heavy smoker** has 3 weeks of cough with **some hemoptysis**. He has **swelling of the right face and right arm** and **distended right neck veins**.',
     w: {
       'heavy smoker': 'Risk of lung cancer compressing nearby veins.',

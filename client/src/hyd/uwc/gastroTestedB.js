@@ -20,7 +20,7 @@ export default {
   uwc_gi037: [
     ['Why can almond milk alone impair toddler growth? It provides too little protein.', 'PU:s2-2023-07-428'],
     ["What mechanism causes immediate hives after milk exposure? IgE-mediated hypersensitivity.", 'AQB:AQB-GI-B3-Q29'],
-    ["Which deficiency can early excess cow’s milk cause? Iron deficiency.", 'PU:s2-2023-07-743', 'MW:HM-001'],
+    ["Which deficiency can early excess cow's milk cause? Iron deficiency.", 'PU:s2-2023-07-743', 'MW:HM-001'],
     ["What suggests necrotizing enterocolitis in a premature infant? Bloody stools and gas in the bowel wall.", 'AQB:AQB-GI-B3-Q29'],
     ["Which cytokine promotes eosinophil growth? IL-5.", 'MW:IM-067', 'MW:IM-169', 'MRX:MRX-902', 'MRX:MRX-1062'],
     ["Which breast milk antibody protects the gut? Secretory IgA.", 'MRX:MRX-922', 'AQB:AQB-MULTI-B3-Q07'],

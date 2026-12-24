@@ -33,7 +33,7 @@ export default {
   uwc_gi135: [
     ['Which doxycycline side effect worsens with sun exposure? Photosensitivity.', 'PU:s1-x31-65'],
     ["Which oral osteoporosis drug can injure the esophagus? Alendronate.", 'PU:s1-x70-4', 'AQB:AQB-MSK-B3-Q35', 'PU:s1-x118-39', 'MRX:MRX-2108'],
-    ["Which infection causes long esophageal ulcers with owl’s-eye inclusions? CMV.", 'PU:s1-x71-23', 'MW:MWGI-309', 'AQB:AQB-IMMUNO-B2-Q22', 'MRX:MRX-1069'],
+    ["Which infection causes long esophageal ulcers with owl's-eye inclusions? CMV.", 'PU:s1-x71-23', 'MW:MWGI-309', 'AQB:AQB-IMMUNO-B2-Q22', 'MRX:MRX-1069'],
     ["Which injectable osteoporosis drug avoids pill esophagitis? Denosumab.", 'AQB:AQB-MSK-B3-Q35', 'MRX:MRX-2108'],
     ["How do NSAIDs reduce gastric mucosal protection? They inhibit COX-1 and reduce prostaglandins.", 'MW:MWGI-201'],
   ],
@@ -99,7 +99,7 @@ export default {
   uwc_gi145: [
     ['What separates the two sacs of a pantaloon hernia? Inferior epigastric vessels.', 'PU:s1-x76-49'],
     ["Which artery gives rise to the inferior epigastric artery? External iliac artery.", 'MW:CA-061', 'PU:s1-x74-7'],
-    ["What forms the lateral border of Hesselbach’s triangle? Inferior epigastric vessels.", 'MRX:MRX-104', 'PU:s1-x62-154'],
+    ["What forms the lateral border of Hesselbach's triangle? Inferior epigastric vessels.", 'MRX:MRX-104', 'PU:s1-x62-154'],
     ["Which fascial layer weakens in direct inguinal hernia? Transversalis fascia.", 'PU:s1-x49-79', 'MW:MWGI-030', 'AQB:AQB-GI-B6-Q16', 'A200:AMB200-177'],
     ["Which groin hernia lies lateral to the inferior epigastric vessels? Indirect inguinal hernia.", 'MW:MWGI-165'],
   ],
@@ -160,7 +160,7 @@ export default {
     ["Which lung tumor can present with flushing and a solitary nodule? Bronchial carcinoid.", 'MW:PL-1789322230158'],
   ],
   uwc_gi154: [
-    ['Where are Howell–Jolly bodies normally removed? The spleen’s red pulp.', 'PU:s1-x19-125'],
+    ['Where are Howell–Jolly bodies normally removed? The spleen\'s red pulp.', 'PU:s1-x19-125'],
     ["Why does myelofibrosis enlarge the spleen? Extramedullary hematopoiesis.", 'AQB:AQB-HEME-B4-Q31', 'MW:HO-083', 'PU:s1-x44-95', 'MW:HO-215'],
     ["Which splenic region does hairy cell leukemia infiltrate? Red pulp.", 'MW:HO-203'],
     ["What happens to splenic sinusoids in chronic congestion? They dilate.", 'MW:HO-215', 'PU:s1-x07-10'],

@@ -82,7 +82,7 @@ export default [
   },
   {
     id: 'uwc_rh004', src: 'MWRH-004', chapter: 'uwc-rh-ll', tag: 'ACL tear',
-    ask: 'Which ligament is most likely injured?',
+    ask: 'Which ligament is injured?',
     s: 'A 12-year-old soccer player **landed on an internally rotated foot with the knee extended** after jumping and turning. Her **swollen knee feels unstable**, and the **tibia translates too far forward on the femur**.',
     w: {
       'landed on an internally rotated foot with the knee extended': 'Pivoting and awkward landings tear the ACL.',
@@ -308,7 +308,7 @@ export default [
   },
   {
     id: 'uwc_rh013', src: 'MWRH-013', chapter: 'uwc-rh-vasc', tag: 'Giant cell arteritis: IL-6',
-    ask: 'What is the most important mediator of his condition?',
+    ask: 'Most important mediator of his condition?',
     s: 'A 65-year-old man has **right temporal headaches with blurred vision**, **shoulder and hip stiffness**, a **tender, enlarged temporal artery** and **ESR 115**.',
     w: {
       'right temporal headaches with blurred vision': 'Headache and visual symptoms in an older person suggest giant cell arteritis.',
@@ -387,7 +387,7 @@ export default [
   },
   {
     id: 'uwc_rh016', src: 'MWRH-016', chapter: 'uwc-rh-inf', tag: 'Hematogenous osteomyelitis: S aureus',
-    ask: 'Which organism is most likely responsible?',
+    ask: 'Most likely organism?',
     s: 'A 10-year-old boy has days of **high fever and chills** and **dull pain just above his left knee** with point tenderness. X-ray shows **periosteal reaction over the distal femur**.',
     w: {
       'high fever and chills': 'Fever with bone pain suggests bacteremic bone infection.',
@@ -414,7 +414,7 @@ export default [
   },
   {
     id: 'uwc_rh017', src: 'MWRH-017', chapter: 'uwc-rh-spa', tag: 'AS: erosion plus new bone',
-    ask: 'Which pathologic finding most likely causes his symptoms?',
+    ask: 'Which pathologic finding causes his symptoms?',
     s: 'A 38-year-old man has 2 years of **low back and buttock pain with stiffness worse in the morning and eased by stretching and hot showers**. He has a **stooped posture**, **sacroiliac tenderness** and **ESR 75**.',
     w: {
       'low back and buttock pain with stiffness worse in the morning and eased by stretching and hot showers': 'This is inflammatory back pain.',
@@ -616,7 +616,7 @@ export default [
   },
   {
     id: 'uwc_rh025', src: 'MWRH-025', chapter: 'uwc-rh-gen', tag: 'Alkaptonuria',
-    ask: 'What is the most likely cause of his arthritis?',
+    ask: 'Most likely cause of his arthritis?',
     s: 'A 38-year-old man has **years of low back and knee pain** worse after work. Exam shows **blue-black spots on the sclerae and darkened ear helices**.',
     w: {
       'years of low back and knee pain': 'Early spine and large-joint arthropathy is unusual in a young man.',
@@ -640,7 +640,7 @@ export default [
   },
   {
     id: 'uwc_rh026', src: 'MWRH-026', chapter: 'uwc-rh-bone', tag: 'Hypertrophic osteoarthropathy',
-    ask: 'What is the most likely cause of her extremity pain?',
+    ask: 'Most likely cause of her extremity pain?',
     s: 'A 52-year-old woman has **painful hands and ankles**, cough and weight loss. She has **digital clubbing and bony tenderness at the wrists, hands and ankles**. Chest x-ray shows a **peripheral right lung mass**; calcium is normal.',
     w: {
       'painful hands and ankles': 'Distal limb bone pain suggests periostitis.',

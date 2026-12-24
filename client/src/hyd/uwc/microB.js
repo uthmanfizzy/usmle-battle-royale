@@ -79,7 +79,7 @@ export default [
   },
   {
     id: 'uwc_mi042', src: 'MWMI-042', chapter: 'uwc-mi-atyp', tag: 'Disseminated MAC',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A man with **advanced AIDS (CD4 16)** has fever, weight loss and diarrhea; marrow shows **foamy histiocytes with intracellular acid-fast organisms** and TB NAAT negative.',
     w: {
       'advanced AIDS (CD4 16)': 'Disseminated MAC occurs mainly at CD4 below 50.',
@@ -372,7 +372,7 @@ export default [
   },
   {
     id: 'uwc_mi054', src: 'MWMI-054', chapter: 'uwc-mi-virus', tag: 'RSV bronchiolitis',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A 1-month-old in **winter** has coryza then respiratory distress with **diffuse wheezes and crackles** and retractions.',
     w: {
       'winter': 'Bronchiolitis peaks in fall and winter, when RSV circulates.',
@@ -663,7 +663,7 @@ export default [
   },
   {
     id: 'uwc_mi066', src: 'MWMI-066', chapter: 'uwc-mi-gpos', tag: 'Group B Streptococcus: CAMP',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A hours-old neonate of a mother with **no prenatal care** has sepsis; cultures show a **narrow zone of beta-hemolysis enhanced near S aureus**.',
     w: {
       'no prenatal care': 'Unscreened mothers may be GBS carriers without intrapartum prophylaxis.',
@@ -739,7 +739,7 @@ export default [
   },
   {
     id: 'uwc_mi069', src: 'MWMI-069', chapter: 'uwc-mi-gpos', tag: 'Foodborne botulism',
-    ask: 'What is the most likely source?',
+    ask: 'Most likely source?',
     s: 'A couple develop GI symptoms then **descending weakness with diplopia and dysphagia**, **afebrile** with normal mental status, after a shared meal.',
     w: {
       'descending weakness with diplopia and dysphagia': 'Symmetric descending paralysis with bulbar signs is botulism.',
@@ -763,7 +763,7 @@ export default [
   },
   {
     id: 'uwc_mi070', src: 'MWMI-070', chapter: 'uwc-mi-virus', tag: 'Norovirus outbreak',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'At a school, **8 people** develop acute vomiting and **watery nonbloody diarrhea** within 2 days; all are vaccinated and none traveled.',
     w: {
       '8 people': 'A rapid cluster in a crowded setting suggests highly contagious norovirus.',

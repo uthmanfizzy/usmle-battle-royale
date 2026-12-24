@@ -6,8 +6,8 @@
 export default [
   {
     id: 'uwc_ps032', src: 'MWPS-032', chapter: 'uwc-ps-psychosis', tag: 'Schizophrenia: 6-month rule',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 25-year-old man is found drinking his own urine in the street. **A year ago** he believed a **government agency was watching him**, quit his job and later moved into the garden shed. He laughs for no reason and, asked where he lives, says **"in the holy buffet of diplomacy."** Exam and urine toxicology are normal.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 25-year-old man drinks urine in public and laughs inappropriately. **A year ago** he believed a **government agency was watching him** and quit working. He gives his address as **"in the holy buffet of diplomacy."** Exam and urine toxicology are normal.',
     w: {
       'A year ago': 'Over 6 months of illness with functional decline meets the schizophrenia time rule.',
       'government agency was watching him': 'A fixed false belief of being watched is a persecutory delusion.',
@@ -33,7 +33,7 @@ export default [
   },
   {
     id: 'uwc_ps033', src: 'MWPS-033', chapter: 'uwc-ps-child', tag: 'Stranger anxiety: normal',
-    ask: 'What best explains his behavior?',
+    ask: 'Most likely explanation?',
     s: 'An **11-month-old boy** has cried and screamed for months when **other people approach him**. He used to like being held by anyone but now **wants only his mother**, even refusing his grandmother. He crawls, babbles and gestures, and growth is normal.',
     w: {
       '11-month-old boy': 'Stranger anxiety starts around 6 months and resolves by about 2 years.',
@@ -58,7 +58,7 @@ export default [
   },
   {
     id: 'uwc_ps034', src: 'MWPS-034', chapter: 'uwc-ps-rx', tag: 'Bipolar maintenance: lithium',
-    ask: 'Which drug is best for long-term management?',
+    ask: 'Best maintenance drug?',
     s: 'A 48-year-old man is hospitalized for **severe depression** with hypersomnia, weight gain and **daily thoughts of suicide**. He has had several **weeklong periods** of extra energy and little sleep when he believed he could **control minds with his eyes**.',
     w: {
       'severe depression': 'He is in a major depressive episode now.',
@@ -111,7 +111,7 @@ export default [
   },
   {
     id: 'uwc_ps036', src: 'MWPS-036', chapter: 'uwc-ps-psychosis', tag: 'Risperidone: hyperprolactinemia',
-    ask: 'What is the most likely explanation for her amenorrhea?',
+    ask: 'Cause of amenorrhea?',
     s: 'A 38-year-old woman with schizophrenia has **breast tenderness and no periods for 3 months**. She takes **risperidone** and atorvastatin. BMI fell from 30 to 26 on a strict diet. Chemistry and thyroid tests are normal and pregnancy test is negative.',
     w: {
       'breast tenderness and no periods for 3 months': 'High prolactin suppresses GnRH, causing amenorrhea and breast symptoms.',
@@ -161,7 +161,7 @@ export default [
   },
   {
     id: 'uwc_ps038', src: 'MWPS-038', chapter: 'uwc-ps-behav', tag: 'Gender dysphoria',
-    ask: 'What best explains his behavior?',
+    ask: 'Most likely explanation?',
     s: 'A 15-year-old assigned male has long preferred fashion and female friends and now wears makeup and women\'s clothing. Privately he says **"I have always wanted to be a girl"** and is **distressed by his deepening voice** and body hair, which he shaves.',
     w: {
       '"I have always wanted to be a girl"': 'A strong, persistent wish to be another gender is central to gender dysphoria.',
@@ -185,8 +185,8 @@ export default [
   },
   {
     id: 'uwc_ps039', src: 'MWPS-039', chapter: 'uwc-ps-mood', tag: 'Normal grief in a child',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 5-year-old girl talks to an empty chair and says she **sees her grandmother at night** and likes to speak with her before bed. The grandmother **died 2 months ago** and lived with the family. The girl was tearful for a few weeks afterward. Her father has schizoaffective disorder.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 5-year-old talks to an empty chair and **sees her grandmother at night**. Her grandmother lived with her and **died 2 months ago**. The child was initially tearful. Her father has schizoaffective disorder.',
     w: {
       'sees her grandmother at night': 'Comforting hallucinations of a dead loved one are common in normal grief.',
       'died 2 months ago': 'Behavior changes are common in children in the year after a death.',
@@ -210,7 +210,7 @@ export default [
   },
   {
     id: 'uwc_ps040', src: 'MWPS-040', chapter: 'uwc-ps-anx', tag: 'Generalized anxiety disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 22-year-old student has years of **tension headaches and neck pain**, worse over **7 months**. He is fatigued, **cannot concentrate**, sleeps fitfully and **worries about his grades, health and social life**.',
     w: {
       'tension headaches and neck pain': 'Muscle tension is a typical physical symptom of GAD.',
@@ -237,8 +237,8 @@ export default [
   },
   {
     id: 'uwc_ps041', src: 'MWPS-041', chapter: 'uwc-ps-mood', tag: 'Teen depression: ask about suicide',
-    ask: 'What is the best next step?',
-    s: 'A 16-year-old boy has low appetite, **5-lb weight loss**, quit soccer from **lack of interest**, cannot focus on schoolwork and is tired despite sleeping 10 hours plus naps. **Everything his parents say "gets on my nerves."** He has tried alcohol and marijuana a few times.',
+    ask: 'Best next step?',
+    s: 'A 16-year-old reports poor appetite, **5-lb weight loss**, poor focus and fatigue despite 10 hours of sleep plus naps. He quit soccer from **lack of interest**. **Everything his parents say "gets on my nerves."** Occasional alcohol and marijuana use.',
     w: {
       '5-lb weight loss': 'Appetite and weight change are depressive symptoms.',
       'lack of interest': 'Anhedonia with fatigue and poor focus points to major depression.',
@@ -289,8 +289,8 @@ export default [
   },
   {
     id: 'uwc_ps043', src: 'MWPS-043', chapter: 'uwc-ps-rx', tag: 'Antidepressant-induced mania',
-    ask: 'Which drug was she most likely started on?',
-    s: 'An 18-year-old woman with low energy, insomnia, weight loss and loss of interest **starts a medication**. **Three weeks later** she has not slept for 3 nights, is not tired, and bought plane tickets to **promote world peace**. Her **mother has had severe mood swings**.',
+    ask: 'Which drug did she start?',
+    s: 'An 18-year-old with anhedonia, fatigue, insomnia and weight loss **starts a medication**. **Three weeks later** she buys flights to **promote world peace** despite 3 sleepless nights without fatigue. Her **mother has had severe mood swings**.',
     w: {
       'starts a medication': 'A first-line drug for depression is an antidepressant such as an SSRI.',
       'Three weeks later': 'Mania emerging weeks after starting an antidepressant suggests a drug-triggered switch.',
@@ -316,7 +316,7 @@ export default [
   },
   {
     id: 'uwc_ps044', src: 'MWPS-044', chapter: 'uwc-ps-rx', tag: 'SSRI trial: 4-6 weeks',
-    ask: 'What most likely explains his lack of response?',
+    ask: 'What best explains his lack of response?',
     s: 'A 32-year-old man with major depression started an **SSRI** and at **2 weeks** feels "about the same." Early nausea and insomnia have resolved. He drinks **4-5 beers a week** and fears he "will never get better."',
     w: {
       'SSRI': 'SSRIs are first-line for major depression but take weeks to work.',
@@ -341,8 +341,8 @@ export default [
   },
   {
     id: 'uwc_ps045', src: 'MWPS-045', chapter: 'uwc-ps-cog', tag: 'Huntington disease',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 39-year-old man became **depressed and distant over a year** and is now paranoid that his partner and the government want to harm him. His **father and grandfather died in their 50s** in long-term care. He has **random, abrupt movements of the left leg**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 39-year-old became **depressed and distant over a year**, then paranoid about his partner and the government. His **father and grandfather died in their 50s** in long-term care. Exam: **random, abrupt movements of the left leg**.',
     w: {
       'depressed and distant over a year': 'Mood and personality change often come early in Huntington disease.',
       'father and grandfather died in their 50s': 'Affected relatives in each generation suggest autosomal dominant inheritance.',
@@ -421,7 +421,7 @@ export default [
   },
   {
     id: 'uwc_ps048', src: 'MWPS-048', chapter: 'uwc-ps-mood', tag: 'Postpartum blues: evaluate',
-    ask: 'What is the most appropriate statement?',
+    ask: 'Most appropriate statement?',
     s: 'A 24-year-old woman calls **5 days after delivery** with **"emotional ups and downs"**, crying, exhaustion and worry she is not doing things right. She has **no thoughts of harming herself or the baby**.',
     w: {
       '5 days after delivery': 'Postpartum blues start within days of delivery and resolve within 2 weeks.',
@@ -446,7 +446,7 @@ export default [
   },
   {
     id: 'uwc_ps049', src: 'MWPS-049', chapter: 'uwc-ps-somatic', tag: 'Sleep terrors',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 6-year-old boy **1-2 hours after falling asleep** wakes up shrieking, looking scared and hyperventilating. He **pushes his mother away** when she tries to hug him, then falls asleep. **Next morning he does not remember** waking up or any dream.',
     w: {
       '1-2 hours after falling asleep': 'Episodes early in the night arise from deep NREM (slow-wave) sleep.',
@@ -471,7 +471,7 @@ export default [
   },
   {
     id: 'uwc_ps051', src: 'MWPS-051', chapter: 'uwc-ps-subst', tag: 'PCP: NMDA antagonist',
-    ask: 'What is the main mechanism of the drug he used?',
+    ask: 'Main mechanism of the drug he used?',
     s: 'After smoking an unknown substance, a man becomes **belligerent**, fights off 4 officers and seems **immune to pain**. He has visual hallucinations, hypertension, tachycardia and **vertical nystagmus**, and later remembers little.',
     w: {
       'belligerent': 'Severe agitation and violence are classic PCP effects.',
@@ -496,8 +496,8 @@ export default [
   },
   {
     id: 'uwc_ps053', src: 'MWPS-053', chapter: 'uwc-ps-psychosis', tag: 'Schizoaffective disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A man has sung and played piano nonstop for a month, feels "terrific," believes he is **related to the President** and hears voices. He has had 9 hospitalizations since 22. **Between episodes** he has heard voices and believed **cameras monitor him**, with **no mood symptoms**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A man spends a month singing nonstop, feeling terrific, believing he is **related to the President** and hearing voices. 9 hospitalizations since age 22. **Between episodes** he hears voices and believes **cameras monitor him** despite **no mood symptoms**.',
     w: {
       'related to the President': 'Grandiose delusions with elevated mood and little sleep are mania with psychosis.',
       'Between episodes': 'Psychosis also occurring outside mood episodes separates schizoaffective from bipolar disorder.',
@@ -523,8 +523,8 @@ export default [
   },
   {
     id: 'uwc_ps054', src: 'MWPS-054', chapter: 'uwc-ps-cog', tag: 'Delirium: low-dose haloperidol',
-    ask: 'Which medication best treats her behavioral symptoms?',
-    s: 'An 83-year-old nursing home resident with mild memory loss becomes **combative and agitated over 24 hours** and stays up all night. She **cannot attend** to conversation or say days backward. Urinalysis shows **WBCs and nitrites**; head CT is negative. Behavioral measures failed.',
+    ask: 'Which medication treats her agitation?',
+    s: 'An 83-year-old resident with mild memory loss becomes **combative and agitated over 24 hours** and stays awake overnight. She **cannot attend** or recite days backward. Urine: **WBCs and nitrites**. Head CT negative. Behavioral measures failed.',
     w: {
       'combative and agitated over 24 hours': 'Acute onset of behavior change is typical of delirium.',
       'cannot attend': 'Impaired attention is the core feature of delirium.',
@@ -549,8 +549,8 @@ export default [
   },
   {
     id: 'uwc_ps055', src: 'MWPS-055', chapter: 'uwc-ps-mood', tag: 'MDD without depressed mood',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 45-year-old woman has 2 months of fatigue, weight gain and **waking at 4 AM** unable to sleep again, with muscle aches. She worries she has cancer, is forgetful and has **lost nearly all interest** in friends, family and exercise. Thyroid tests are normal.',
+    ask: 'Most likely diagnosis?',
+    s: '45-year-old woman: 2 months of fatigue, weight gain and **waking at 4 AM** unable to sleep again, with muscle aches. She worries she has cancer, is forgetful and has **lost nearly all interest** in friends, family and exercise. Thyroid tests are normal.',
     w: {
       'waking at 4 AM': 'Early morning awakening is a classic depressive sleep change.',
       'lost nearly all interest': 'Anhedonia can define major depression even without reported sadness.',
@@ -573,7 +573,7 @@ export default [
   },
   {
     id: 'uwc_ps056', src: 'MWPS-056', chapter: 'uwc-ps-subst', tag: 'Drug-seeking: check prescription history',
-    ask: 'What is the most appropriate next step?',
+    ask: 'Most appropriate next step?',
     s: 'A 32-year-old woman asks the ED for medicine for back pain, saying **only oxycodone helps**. She **cannot recall her pain physician** and her prescription has run out. Exam and a **recent MRI are normal**, yet she rates pain 10/10.',
     w: {
       'only oxycodone helps': 'Asking for a specific opioid by name is a red flag for misuse.',
@@ -599,8 +599,8 @@ export default [
   },
   {
     id: 'uwc_ps057', src: 'MWPS-057', chapter: 'uwc-ps-anx', tag: 'Acute stress disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A volunteer firefighter saw a **badly burnt child** pulled from a fire **3 weeks ago**. In class he **suddenly feels back in the burning house**, smelling smoke. He has panic-like spells, poor sleep, irritability, feels **like he is in a dream**, and quit volunteering.',
+    ask: 'Most likely diagnosis?',
+    s: 'A volunteer firefighter saw a **badly burnt child** **3 weeks ago**. In class he **suddenly feels back in the burning house** and smells smoke. He quit volunteering, sleeps poorly, feels **like he is in a dream** and reports panic and irritability.',
     w: {
       'badly burnt child': 'Witnessing a life-threatening trauma can lead to acute stress disorder or PTSD.',
       '3 weeks ago': 'Symptoms lasting 3 days to 1 month after trauma define acute stress disorder.',
@@ -626,7 +626,7 @@ export default [
   },
   {
     id: 'uwc_ps058', src: 'MWPS-058', chapter: 'uwc-ps-mood', tag: 'Mania: pressured speech',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A usually responsible 28-year-old programmer, over **2 weeks**, quit his job, placed **large online bets** sure he would make millions, and **stays up most nights** writing his autobiography. He says his "new mission is to spread understanding." He uses no drugs.',
     w: {
       '2 weeks': 'Symptoms lasting at least a week meet the manic episode time rule.',
@@ -653,7 +653,7 @@ export default [
   },
   {
     id: 'uwc_ps059', src: 'MWPS-059', chapter: 'uwc-ps-psychosis', tag: 'Akathisia',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 23-year-old woman started medication for schizophrenia a month ago, and her **dose was increased** 2 weeks later. Her voices are gone, but she now has **restless legs and cannot sit or lie still**. She is fidgety and anxious.',
     w: {
       'dose was increased': 'Akathisia often appears soon after an antipsychotic is started or increased.',
@@ -678,7 +678,7 @@ export default [
   },
   {
     id: 'uwc_ps060', src: 'MWPS-060', chapter: 'uwc-ps-subst', tag: 'Opioid withdrawal in hospital',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 37-year-old man admitted for pneumonia improves by day 2 but then has **abdominal pain, diarrhea and severe muscle aches**. He is anxious and afebrile with **dilated pupils**, **prominent tearing** and hyperactive bowel sounds.',
     w: {
       'abdominal pain, diarrhea and severe muscle aches': 'GI hyperactivity and myalgias appear as opioid effects wear off.',
@@ -705,8 +705,8 @@ export default [
   },
   {
     id: 'uwc_ps061', src: 'MWPS-061', chapter: 'uwc-ps-somatic', tag: 'Illness anxiety disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 54-year-old man has worried for **6 months** that he has pancreatic cancer since a coworker died of it. He has **no pain, jaundice or weight loss**. A **normal exam, labs and abdominal CT** did not reassure him; he now wants more tests for occasional stomach noises.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 54-year-old fears pancreatic cancer for **6 months** after a coworker\'s death. Despite **no pain, jaundice or weight loss** and a **normal exam, labs and abdominal CT**, he requests further tests for occasional stomach noises.',
     w: {
       '6 months': 'Illness worry lasting 6 months or more meets the time rule.',
       'no pain, jaundice or weight loss': 'Few or no symptoms separate illness anxiety from somatic symptom disorder.',
@@ -757,7 +757,7 @@ export default [
   },
   {
     id: 'uwc_ps063', src: 'MWPS-063', chapter: 'uwc-ps-child', tag: 'Oppositional defiant disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 12-year-old girl is stubborn, irritable and **deliberately annoys her twin brother**. She **talks back to teachers**, skips class and refuses chores. She **blames "pointless rules"** and calls her teachers "stupid."',
     w: {
       'deliberately annoys her twin brother': 'Deliberately annoying others is a feature of ODD.',

@@ -42,7 +42,7 @@ export default [
   {
     id: 'uwc_np034', src: 'NP-034', chapter: 'uwc-np-glom', tag: 'Lupus membranous',
     ask: 'Which lesion?',
-    s: 'A 24-year-old woman has 4 weeks of joint pain, fatigue, swelling and weight gain, and **recurrent mouth ulcers**. BP 130/80. Facial puffiness, 3+ leg edema, **swollen, tender MCP and PIP joints** of both hands. Biopsy: thick capillary walls, no extra cells, **GBM spikes on silver stain**.',
+    s: 'A 24-year-old woman reports 4 weeks of arthralgia, fatigue, edema, weight gain and **recurrent mouth ulcers**. BP 130/80. Facial puffiness, 3+ leg edema, bilateral **swollen, tender MCP and PIP joints**. Biopsy: thick capillary walls without hypercellularity, **GBM spikes on silver stain**.',
     w: {
       'recurrent mouth ulcers': 'Oral ulcers are a criterion for systemic lupus.',
       'swollen, tender MCP and PIP joints': 'Symmetric small-joint arthritis fits lupus.',
@@ -211,8 +211,8 @@ export default [
   },
   {
     id: 'uwc_np110', src: 'NP-110', chapter: 'uwc-np-glom', tag: 'PSGN prognosis',
-    ask: 'Which characteristic indicates a poor long-term outcome?',
-    s: 'Six patients with **poststreptococcal glomerulonephritis** are followed: **4 children and 2 adults**. Three had gross hematuria and edema needing a diuretic; three had microscopic hematuria and hypertension. C3 was low in all 6 and ASO raised in 4. None had prior kidney disease.',
+    ask: 'Which feature predicts poor prognosis?',
+    s: 'Six patients with **poststreptococcal glomerulonephritis**: **4 children and 2 adults**. Three have gross hematuria and edema requiring diuretics; three have microscopic hematuria and hypertension. Low C3 in all 6, high ASO in 4. No prior renal disease.',
     w: {
       'poststreptococcal glomerulonephritis': 'Most cases resolve fully, especially in children.',
       '4 children and 2 adults': 'Age at onset is the strongest predictor of how well the kidneys recover.',
@@ -239,7 +239,7 @@ export default [
   {
     id: 'uwc_np120', src: 'NP-120', chapter: 'uwc-np-glom', tag: 'PSGN immunofluorescence',
     ask: 'What do the fluorescent areas indicate?',
-    s: 'An 8-year-old boy has sudden **facial puffiness**; for 24 hours he has tired easily and had **dark urine**. He was **treated for a skin infection 3 weeks ago**. **BP 140/94**. Periorbital and mild ankle edema. A kidney biopsy is shown.',
+    s: '8-year-old boy: sudden **facial puffiness**; for 24 hours he has tired easily and had **dark urine**. He was **treated for a skin infection 3 weeks ago**. **BP 140/94**. Periorbital and mild ankle edema. A kidney biopsy is shown.',
     w: {
       'facial puffiness': 'Salt and water retention shows first in the face.',
       'dark urine': 'Glomerular bleeding gives cola-colored urine.',
@@ -269,7 +269,7 @@ export default [
   },
   {
     id: 'uwc_np168', src: 'NP-168', chapter: 'uwc-np-glom', tag: 'Low C3 in PSGN',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 12-year-old boy has a **puffy face with periorbital edema**. A biopsy image of his disease is shown.',
     w: {
       'puffy face with periorbital edema': 'Salt and water retention in nephritic syndrome.',
@@ -345,7 +345,7 @@ export default [
   },
   {
     id: 'uwc_np140', src: 'NP-140', chapter: 'uwc-np-glom', tag: 'Minimal change proteinuria',
-    ask: 'What most likely causes his urine finding?',
+    ask: 'What causes his urine finding?',
     s: 'A 7-year-old boy has a **puffy face, worst in the morning**, and pitting edema of both lower legs. His urine contains **nephrotic-range protein, mostly albumin**.',
     w: {
       'puffy face, worst in the morning': 'Fluid shifts to the face lying down overnight.',
@@ -410,7 +410,7 @@ export default [
   },
   {
     id: 'uwc_np170', src: 'NP-170', chapter: 'uwc-np-glom', tag: 'IgA vasculitis',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 7-year-old boy has 2 days of **colicky abdominal pain**; today he passed **blood in his stool** and his **urine looked red**. HR 120. Diffusely tender abdomen. **Palpable purpura on his buttocks and legs**.',
     w: {
       'colicky abdominal pain': 'Vasculitis of bowel vessels causes pain.',
@@ -513,7 +513,7 @@ export default [
   {
     id: 'uwc_np212', src: 'NP-212', chapter: 'uwc-np-glom', tag: 'Full house pattern',
     ask: 'Most likely underlying cause?',
-    s: 'A 37-year-old woman has 2 months of **leg swelling**, tiredness and **aching hands**. BP 156/92. Pitting edema. **Mildly swollen, tender finger joints and wrists** on both sides. Biopsy: diffuse endocapillary hypercellularity; IF **"full house" granular IgG, IgM, IgA, C1q, C3**; EM **subendothelial deposits**.',
+    s: '37-year-old woman: 2 months of **leg swelling**, tiredness and **aching hands**. BP 156/92. Pitting edema. **Mildly swollen, tender finger joints and wrists** on both sides. Biopsy: diffuse endocapillary hypercellularity; IF **"full house" granular IgG, IgM, IgA, C1q, C3**; EM **subendothelial deposits**.',
     w: {
       'leg swelling': 'Salt retention and protein loss from glomerular disease.',
       'aching hands': 'Joint pain suggests a systemic autoimmune disease.',
@@ -692,7 +692,7 @@ export default [
   {
     id: 'uwc_np020', src: 'NP-020', chapter: 'uwc-np-vasc', tag: 'ACE inhibitor in RAS',
     ask: 'The creatinine rise reflects a drug effect on which structure?',
-    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. He starts **ramipril**. Three weeks later his BP is 142/85.',
+    s: 'A 64-year-old ex-smoker and ex-drinker, newly found to be hypertensive, has **chest pain on exertion**. BP 155/90. **Weak right femoral pulse** and a **left carotid bruit**. He starts **ramipril**. Three weeks later his BP 142/85.',
     w: {
       'chest pain on exertion': 'Angina points to widespread atherosclerosis.',
       'Weak right femoral pulse': 'Peripheral artery disease: the renal arteries may be narrowed too.',
@@ -925,7 +925,7 @@ export default [
   {
     id: 'uwc_np012', src: 'NP-012', chapter: 'uwc-np-dev', tag: 'Potter sequence',
     ask: 'Autopsy finding?',
-    s: 'A newborn boy, 1 hour old, born at 39 weeks, has tachypnea and hypoxia. C-section for **recurrent variable decelerations**. **Flattened nose** and **bilateral club feet**. **Breath sounds markedly reduced on both sides**. Despite ventilation his oxygen does not improve, and he dies an hour later.',
+    s: 'A 39-week boy delivered by C-section for **recurrent variable decelerations** develops tachypnea and hypoxia at 1 hour. **Flattened nose** and **bilateral club feet**. **Breath sounds markedly reduced on both sides**. He dies an hour later despite ventilation.',
     w: {
       'recurrent variable decelerations': 'Too little amniotic fluid lets the cord get compressed during labor.',
       'Flattened nose': 'Without amniotic fluid cushioning, the uterus compresses the face (Potter facies).',
@@ -1106,8 +1106,8 @@ export default [
   },
   {
     id: 'uwc_np057', src: 'NP-057', chapter: 'uwc-np-tumour', tag: 'RCC risk factor',
-    ask: 'Which risk factor most likely contributed?',
-    s: 'A 68-year-old woman has worsening constant low back pain, worse at night, and 6.8 kg weight loss over 3 months. Osteoporosis, hypothyroidism; mother had breast cancer. She has **smoked a pack a day for 30 years** and drinks 1 to 2 glasses of wine daily. Tender L3-L4. **MRI: lytic L3 and L4 lesions and a mass in the lower pole of the right kidney**.',
+    ask: 'Risk factor?',
+    s: '68-year-old woman: nocturnal back pain, 6.8 kg lost in 3 months. She **smoked a pack a day for 30 years**. Wine: 1–2 glasses/day. Mother: breast cancer. **MRI: lytic L3 and L4 lesions and a mass in the lower pole of the right kidney**.',
     w: {
       'smoked a pack a day for 30 years': 'Smoking is a major modifiable risk factor for renal cell carcinoma.',
       'MRI: lytic L3 and L4 lesions and a mass in the lower pole of the right kidney': 'Renal cell carcinoma spreads to bone, causing lytic metastases.',
@@ -1263,8 +1263,8 @@ export default [
   },
   {
     id: 'uwc_np208', src: 'NP-208', chapter: 'uwc-np-tumour', tag: 'RCC origin',
-    ask: 'The tumor most likely arose from which part of the kidney?',
-    s: 'A 50-year-old man has abdominal fullness and **mild right flank pain**, with **4.5 kg weight loss** over 2 months. He **works at an industrial chemical plant**. Imaging: a **large necrotic right kidney mass**. The removed kidney is shown.',
+    ask: 'Which renal structure gave rise to this tumor?',
+    s: '50-year-old man: abdominal fullness and **mild right flank pain**, with **4.5 kg weight loss** over 2 months. He **works at an industrial chemical plant**. Imaging: a **large necrotic right kidney mass**. The removed kidney is shown.',
     w: {
       'mild right flank pain': 'A growing kidney mass stretches the capsule.',
       '4.5 kg weight loss': 'Unexplained weight loss suggests cancer.',

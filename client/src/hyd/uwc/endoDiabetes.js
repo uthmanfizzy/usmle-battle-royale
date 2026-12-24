@@ -167,8 +167,8 @@ export default [
   },
   {
     id: 'uwc_en216', src: 'EN-216', chapter: 'uwc-en-dm', tag: 'Diabetic foot ulcer',
-    ask: 'What is the main factor behind the ulcer?',
-    s: 'A 58-year-old man has a **painless sore on his right sole** he noticed a week ago, with **no recalled injury**. He has **untreated type 2 diabetes for 15 years** and smokes. There is a **1 cm ulcer under the first metatarsal head**. **Foot pulses are normal.**',
+    ask: 'Main factor behind the ulcer?',
+    s: 'A 58-year-old smoker with **untreated type 2 diabetes for 15 years** noticed a **painless sore on his right sole** last week with **no recalled injury**. Exam: **1 cm ulcer under the first metatarsal head**. **Foot pulses are normal.**.',
     w: {
       'painless sore on his right sole': 'Loss of protective sensation lets the injury go unnoticed.',
       'no recalled injury': 'He cannot feel repeated pressure on the foot.',
@@ -220,7 +220,7 @@ export default [
   },
   {
     id: 'uwc_en372', src: 'EN-372', chapter: 'uwc-en-dm', tag: 'Diabetic bladder',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 42-year-old man with **long-standing type 1 diabetes** and **gastroparesis** has months of **trouble starting and maintaining his stream**. He has **wet the bed twice** and has **daytime leaking without feeling a full bladder**.',
     w: {
       'long-standing type 1 diabetes': 'Long diabetes causes autonomic neuropathy.',
@@ -311,7 +311,7 @@ export default [
   },
   {
     id: 'uwc_en279', src: 'EN-279', chapter: 'uwc-en-dm', tag: 'Cystic fibrosis-related diabetes',
-    ask: 'What is the main mechanism of her result?',
+    ask: 'Main mechanism of her result?',
     s: 'A 20-year-old woman with **cystic fibrosis** has a routine visit and no complaints.',
     w: {
       'cystic fibrosis': 'Thick secretions scar the pancreas, destroying islets over time.',
@@ -338,8 +338,8 @@ export default [
   },
   {
     id: 'uwc_en324', src: 'EN-324', chapter: 'uwc-en-dm', tag: 'Glucagonoma',
-    ask: 'Which lab abnormality is most likely?',
-    s: 'A 46-year-old woman has a **painful rash on her groin and legs** worsening over 2 weeks. She was **diagnosed with diabetes 6 months ago** and has **occasional loose stools**. The rash has **merging red plaques with crusted, scaling edges and brownish indurated centers**.',
+    ask: 'Expected lab abnormality?',
+    s: '46-year-old woman: a **painful rash on her groin and legs** worsening over 2 weeks. She was **diagnosed with diabetes 6 months ago** and has **occasional loose stools**. The rash has **merging red plaques with crusted, scaling edges and brownish indurated centers**.',
     w: {
       'painful rash on her groin and legs': 'Necrolytic migratory erythema spreads from the groin and perineum.',
       'diagnosed with diabetes 6 months ago': 'New diabetes from glucagon excess.',
@@ -420,7 +420,7 @@ export default [
   },
   {
     id: 'uwc_en357', src: 'EN-357', chapter: 'uwc-en-dm', tag: 'Infant of a diabetic mother',
-    ask: 'What is the most likely cause of his hypoglycemia?',
+    ask: 'Most likely cause of his hypoglycemia?',
     s: 'A **1-hour-old boy** born by **cesarean** after arrested labor is jittery and **has not fed**. His mother had **gestational diabetes and took her insulin irregularly**. **Birth weight 4.5 kg.**',
     w: {
       '1-hour-old boy': 'Glucose falls fastest in the first hours after birth.',
@@ -626,7 +626,7 @@ export default [
   },
   {
     id: 'uwc_en390', src: 'EN-390', chapter: 'uwc-en-dmrx', tag: 'Glyburide in the elderly',
-    ask: 'Which medicine most likely caused this?',
+    ask: 'Which medicine caused this?',
     s: 'A 76-year-old woman with type 2 diabetes on **one oral medicine** is found unresponsive after she **walked far and skipped dinner**. Glucose is **34 mg/dL**. She improves with IV dextrose but is **confused again hours later with glucose 39 mg/dL**.',
     w: {
       'one oral medicine': 'Only some oral agents cause hypoglycemia on their own.',
@@ -741,7 +741,7 @@ export default [
   },
   {
     id: 'uwc_en285', src: 'EN-285', chapter: 'uwc-en-dmrx', tag: 'GLP-1 receptor agonists',
-    ask: 'Which agent most likely caused the weight loss?',
+    ask: 'Which agent caused the weight loss?',
     s: 'A 44-year-old man with type 2 diabetes on metformin had a **new medicine added 6 months ago**. He has **lost 7 kg without trying**, with **occasional nausea and vomiting** and **long-lasting fullness after eating**.',
     w: {
       'new medicine added 6 months ago': 'The timing links the symptoms to the new drug.',
@@ -852,7 +852,7 @@ export default [
   // ── Glucose physiology and hypoglycaemia ────────────────────────────────
   {
     id: 'uwc_en263', src: 'EN-263', chapter: 'uwc-en-gluc', tag: 'Factitious hypoglycaemia',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 43-year-old woman has worsening **episodes of confusion, blurred vision, tremor and sweating** at any time of day, **relieved by orange juice**. Glucose was 32 mg/dL on a home meter during one episode.',
     w: {
       'episodes of confusion, blurred vision, tremor and sweating': 'Neuroglycopenic and adrenergic symptoms of hypoglycemia.',
@@ -933,8 +933,8 @@ export default [
   },
   {
     id: 'uwc_en334', src: 'EN-334', chapter: 'uwc-en-gluc', tag: 'Glucagon rescue',
-    ask: 'How does this medicine rapidly correct low glucose?',
-    s: 'A 34-year-old man with **type 1 diabetes** on basal and rapid-acting insulin has repeated lows and **passed out** from one 2 weeks ago. He is prescribed an **injectable for a caregiver to give at home** when low glucose impairs his consciousness.',
+    ask: 'How does it rapidly raise glucose?',
+    s: 'A 34-year-old with **type 1 diabetes** on basal and rapid insulin **passed out** from hypoglycemia 2 weeks ago. He receives an **injectable for a caregiver to give at home** if unconscious.',
     w: {
       'type 1 diabetes': 'Insulin treatment plus lost glucagon responses cause severe lows.',
       'passed out': 'Severe hypoglycemia: he cannot take sugar by mouth.',
@@ -983,7 +983,7 @@ export default [
   {
     id: 'uwc_en401', src: 'EN-401', chapter: 'uwc-en-gluc', tag: 'Exercise and GLUT4',
     ask: 'Which mechanism explains his symptoms during exercise?',
-    s: 'A 46-year-old man has **dizzy spells with palpitations and sweating during exercise**, **relieved by orange juice or a protein bar**. He was diagnosed with **type 2 diabetes 6 months ago** and has since **worked out intensively and lost 10 kg**.',
+    s: '46-year-old man: **dizzy spells with palpitations and sweating during exercise**, **relieved by orange juice or a protein bar**. He was diagnosed with **type 2 diabetes 6 months ago** and has since **worked out intensively and lost 10 kg**.',
     w: {
       'dizzy spells with palpitations and sweating during exercise': 'Adrenergic symptoms of hypoglycemia.',
       'relieved by orange juice or a protein bar': 'Relief with food confirms hypoglycemia.',

@@ -30,7 +30,7 @@ export default [
   },
   {
     id: 'uwc_gi036', src: 'MWGI-036', chapter: 'uwc-gi-dev', tag: 'Pyloric stenosis',
-    ask: 'Which developmental defect most likely underlies this?',
+    ask: 'Which developmental defect underlies this?',
     s: 'A **5-week-old boy** has 4 days of **forceful vomiting of undigested formula after every feed** and is **hungry again right after**. He is dehydrated with **visible epigastric peristalsis** and **metabolic alkalosis**.',
     w: {
       '5-week-old boy': 'Pyloric stenosis typically appears at 3-6 weeks, mostly in boys.',
@@ -81,7 +81,7 @@ export default [
   },
   {
     id: 'uwc_gi038', src: 'MWGI-038', chapter: 'uwc-gi-stom', tag: 'Stress ulcer in the ICU',
-    ask: 'What most likely caused his bleeding?',
+    ask: 'What caused his bleeding?',
     s: 'A 45-year-old man in the ICU with **septic shock on a ventilator and norepinephrine** has a **hemoglobin drop from 14 to 12 g/dL** on day 3, and **nasogastric suction shows bright red blood**.',
     w: {
       'septic shock on a ventilator and norepinephrine': 'Shock and vasopressors cause gastric mucosal ischemia.',
@@ -156,7 +156,7 @@ export default [
   },
   {
     id: 'uwc_gi041', src: 'MWGI-041', chapter: 'uwc-gi-stom', tag: 'Perforated viscus: free air',
-    ask: 'What most likely caused his condition?',
+    ask: 'What caused his condition?',
     s: 'A 67-year-old man has 2 days of **severe right shoulder and abdominal pain** with vomiting. He has **fever, hypotension and tachycardia** with **generalized rebound tenderness**. Upright chest x-ray shows **free air under the diaphragm**.',
     w: {
       'severe right shoulder and abdominal pain': 'Diaphragm irritation refers pain to the shoulder.',
@@ -205,7 +205,7 @@ export default [
   },
   {
     id: 'uwc_gi043', src: 'MWGI-043', chapter: 'uwc-gi-dev', tag: 'Umbilical hernia in Down syndrome',
-    ask: 'What most likely causes the abdominal finding?',
+    ask: 'What causes the abdominal finding?',
     s: 'A newborn with **upslanting eyes, epicanthal folds, thick nuchal folds and a single palmar crease** has a **large reducible skin-covered midline bulge that grows with crying**, with the umbilical stump at its center.',
     w: {
       'upslanting eyes, epicanthal folds, thick nuchal folds and a single palmar crease': 'These features suggest Down syndrome, which raises umbilical hernia risk.',
@@ -229,7 +229,7 @@ export default [
   },
   {
     id: 'uwc_gi044', src: 'MWGI-044', chapter: 'uwc-gi-bowel', tag: 'Celiac disease: iron deficiency',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 25-year-old woman has months of fatigue, **intermittent loose stools and cramps**, and **iron deficiency anemia (low ferritin)** with normal periods and no occult blood. Duodenal biopsy shows **intraepithelial lymphocytosis**.',
     w: {
       'intermittent loose stools and cramps': 'Small bowel inflammation causes diarrhea and cramps.',
@@ -329,7 +329,7 @@ export default [
   },
   {
     id: 'uwc_gi048', src: 'MWGI-048', chapter: 'uwc-gi-eso', tag: 'Achalasia manometry',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A patient with dysphagia has esophageal manometry showing **normal upper sphincter contraction**, **weak mid-esophageal peristalsis** and **high lower sphincter tone with incomplete relaxation**.',
     w: {
       'normal upper sphincter contraction': 'The upper sphincter is skeletal muscle and is spared.',
@@ -436,7 +436,7 @@ export default [
   {
     id: 'uwc_gi052', src: 'MWGI-052', chapter: 'uwc-gi-dev', tag: 'Midgut volvulus: SMA',
     ask: 'Surgery prevents ischemia of structures supplied by which artery?',
-    s: 'An 8-month-old girl has 4 hours of fussiness with **dark green vomiting** and **abdominal distension**. Upper GI series shows **proximal small bowel loops on the right side of the abdomen**.',
+    s: '8-month-old girl: 4 hours of fussiness with **dark green vomiting** and **abdominal distension**. Upper GI series shows **proximal small bowel loops on the right side of the abdomen**.',
     w: {
       'dark green vomiting': 'Bilious vomiting means obstruction below the ampulla.',
       'abdominal distension': 'Twisted, blocked bowel causes distension.',
@@ -664,7 +664,7 @@ export default [
   {
     id: 'uwc_gi062', src: 'MWGI-062', chapter: 'uwc-gi-bili', tag: 'Black pigment stones: hemolysis',
     ask: 'What is most likely responsible for her symptoms?',
-    s: 'A 31-year-old woman with **sickle cell anemia** has **RUQ pain worse with breathing, fever and leukocytosis**. Ultrasound shows **stones and a thick gallbladder wall**; the removed gallbladder has **many small black stones**.',
+    s: 'A 31-year-old woman with **sickle cell anemia** has **RUQ pain worse with breathing, fever and leukocytosis**. Ultrasound: **stones and a thick gallbladder wall**; the removed gallbladder has **many small black stones**.',
     w: {
       'sickle cell anemia': 'Chronic hemolysis pours bilirubin into bile.',
       'RUQ pain worse with breathing, fever and leukocytosis': 'These are signs of acute cholecystitis.',
@@ -741,7 +741,7 @@ export default [
   },
   {
     id: 'uwc_gi065', src: 'MWGI-065', chapter: 'uwc-gi-panc', tag: 'Chronic pancreatitis: pancreas on CT',
-    ask: 'Involvement of which CT structure most likely causes his symptoms?',
+    ask: 'Which structure on CT explains his symptoms?',
     s: 'A 48-year-old man who **drinks 6 beers daily** has **voluminous foul-smelling stools** and **excess fecal fat on 72-hour collection**. On CT, **structure B lies in the curve of the duodenum, in front of the IVC and aorta**.',
     w: {
       'drinks 6 beers daily': 'Heavy drinking causes chronic pancreatitis.',

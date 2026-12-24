@@ -101,7 +101,7 @@ export default [
   },
   {
     id: 'uwc_mi195', src: 'MWMI-195', chapter: 'uwc-mi-gneg', tag: 'Disseminated gonorrhea: IgA protease',
-    ask: 'What is the main role of this bacterial enzyme?',
+    ask: 'Main role of this bacterial enzyme?',
     s: 'A sexually active woman has **arthritis, dermatitis and tenosynovitis**; the organism makes an **enzyme that cleaves IgA at the hinge** (gonococcus).',
     w: {
       'arthritis, dermatitis and tenosynovitis': 'This triad in a sexually active woman is disseminated gonococcal infection.',
@@ -337,7 +337,7 @@ export default [
   },
   {
     id: 'uwc_mi205', src: 'MWMI-205', chapter: 'uwc-mi-virus', tag: 'Parvovirus B19: hydrops',
-    ask: 'Which virus most likely caused the stillbirth?',
+    ask: 'Which virus caused the stillbirth?',
     s: 'A teacher with a week of **symmetric arthralgia** has a stillbirth showing **pleural effusion and ascites** (fetal hydrops).',
     w: {
       'symmetric arthralgia': 'Symmetric arthralgia in an adult, especially a teacher, suggests parvovirus B19.',
@@ -526,7 +526,7 @@ export default [
   },
   {
     id: 'uwc_mi213', src: 'MWMI-213', chapter: 'uwc-mi-gneg', tag: 'Bacillary angiomatosis: Bartonella',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A woman with AIDS has **vascular skin nodules that bleed profusely**; biopsy shows vascular channels, and HHV-8 stain is negative.',
     w: {
       'vascular skin nodules that bleed profusely': 'Highly vascular bleeding skin nodules in AIDS suggest bacillary angiomatosis.',
@@ -597,7 +597,7 @@ export default [
   },
   {
     id: 'uwc_mi216', src: 'MWMI-216', chapter: 'uwc-mi-hep', tag: 'Protease inhibitor: hyperglycemia',
-    ask: 'Which medication most likely caused the hyperglycemia?',
+    ask: 'Which medication caused the hyperglycemia?',
     s: 'An HIV patient (CD4 45) improves on therapy but develops **elevated fasting glucose** weeks later.',
     w: {
       'elevated fasting glucose': 'New hyperglycemia on HIV therapy suggests a protease inhibitor effect.',
@@ -667,7 +667,7 @@ export default [
   },
   {
     id: 'uwc_mi219', src: 'MWMI-219', chapter: 'uwc-mi-virus', tag: 'Varicella: successive crops',
-    ask: 'Which pathogen is most likely responsible?',
+    ask: 'Most likely pathogen?',
     s: 'A man has a pruritic rash with **lesions in different stages (crusts and new vesicles) in successive crops** on the face and trunk (varicella).',
     w: {
       'lesions in different stages (crusts and new vesicles) in successive crops': 'Lesions in multiple stages in successive crops are characteristic of varicella.',
@@ -691,7 +691,7 @@ export default [
   },
   {
     id: 'uwc_mi220', src: 'MWMI-220', chapter: 'uwc-mi-hep', tag: 'HIV: fusion/coreceptor target',
-    ask: 'What is the most likely drug target?',
+    ask: 'Most likely drug target?',
     s: 'A new HIV drug lets the virus **attach but not fuse** with the CD4 cell membrane.',
     w: {
       'attach but not fuse': 'Blocking fusion after attachment points to a coreceptor antagonist or fusion inhibitor.',
@@ -879,7 +879,7 @@ export default [
   },
   {
     id: 'uwc_mi228', src: 'MWMI-228', chapter: 'uwc-mi-gpos', tag: 'S aureus: preformed enterotoxin',
-    ask: 'What is the most likely cause of these symptoms?',
+    ask: 'Most likely cause?',
     s: 'A man has **vomiting 2 hours after eating chicken salad left in the sun**, resolving in hours (staphylococcal food poisoning).',
     w: {
       'vomiting 2 hours after eating chicken salad left in the sun': 'Vomiting within hours of unrefrigerated food indicates a preformed toxin.',

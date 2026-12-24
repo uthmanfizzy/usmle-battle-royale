@@ -135,7 +135,7 @@ export default [
   },
   {
     id: 'uwc_ob030', src: 'OB-030', chapter: 'uwc-rp-cx', tag: 'Vulvovaginal candidiasis',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A 34-year-old woman on combined pills has **vulvar and perianal itching** and discharge **2 weeks after antibiotics**. The **vulva is red with excoriations**, and a **thick white discharge sticks to the vaginal walls**.',
     w: {
       'vulvar and perianal itching': 'Intense itching is typical of vulvovaginal candidiasis.',
@@ -185,7 +185,7 @@ export default [
   },
   {
     id: 'uwc_ob085', src: 'OB-085', chapter: 'uwc-rp-cx', tag: 'Trichomoniasis',
-    ask: 'What is the best test to confirm the diagnosis?',
+    ask: 'Best test to confirm the diagnosis?',
     s: 'A 24-year-old woman with a **new partner** has 3 days of **heavy green discharge** and **dysuria**. She has a **frothy yellow-green discharge** with **diffuse vaginal redness**, and **no cervical motion tenderness**.',
     w: {
       'new partner': 'A sexually transmitted infection.',
@@ -319,7 +319,7 @@ export default [
   },
   {
     id: 'uwc_ob094', src: 'OB-094', chapter: 'uwc-rp-cx', tag: 'UTI in men',
-    ask: 'Which organism most likely caused his illness?',
+    ask: 'Which organism caused his illness?',
     s: 'A 24-year-old man has 2 days of **dysuria and frequency** with **suprapubic tenderness**, no fever or discharge. He is **uncircumcised**. His urinalysis is shown.',
     w: {
       'dysuria and frequency': 'Lower urinary tract infection.',
@@ -354,7 +354,7 @@ export default [
   // ── Sexual health ───────────────────────────────────────────────────────
   {
     id: 'uwc_ob025', src: 'OB-025', chapter: 'uwc-rp-sex', tag: 'Adolescent STI testing',
-    ask: 'What is the most appropriate next step?',
+    ask: 'Most appropriate next step?',
     s: 'A **16-year-old girl** has 2 days of **foul-smelling vaginal discharge**. She has a new partner. Her mother is in the room. Vitals and abdomen are normal. She is anxious and **refuses a pelvic examination**.',
     w: {
       '16-year-old girl': 'A minor can consent to STI care in most US states.',
@@ -379,7 +379,7 @@ export default [
   },
   {
     id: 'uwc_ob066', src: 'OB-066', chapter: 'uwc-rp-sex', tag: 'Female sexual interest/arousal disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 46-year-old woman has a year of **rarely thinking about sex** and **often declining**, though attracted to her husband. **Lubrication and orgasm are normal**. She takes **bupropion**; exam and labs are normal.',
     w: {
       'rarely thinking about sex': 'Few sexual thoughts: reduced sexual interest.',
@@ -406,8 +406,8 @@ export default [
   },
   {
     id: 'uwc_ob165', src: 'OB-165', chapter: 'uwc-rp-sex', tag: 'Psychogenic erectile dysfunction',
-    ask: 'What is the most likely cause of his erectile dysfunction?',
-    s: 'A 54-year-old man has weeks of erectile dysfunction that **began suddenly one night**, yet he **still has morning erections**. He has **hypertension, coronary disease and depression**, has been **arguing with his wife since a promotion**, and takes amlodipine, lisinopril and **bupropion**.',
+    ask: 'Likely cause of erectile dysfunction?',
+    s: '54-year-old man: weeks of erectile dysfunction that **began suddenly one night**, yet he **still has morning erections**. He has **hypertension, coronary disease and depression**, has been **arguing with his wife since a promotion**, and takes amlodipine, lisinopril and **bupropion**.',
     w: {
       'began suddenly one night': 'A sudden onset points to a psychological cause.',
       'still has morning erections': 'Intact nerves and blood flow: not an organic cause.',
@@ -433,7 +433,7 @@ export default [
   },
   {
     id: 'uwc_ob192', src: 'OB-192', chapter: 'uwc-rp-sex', tag: 'Premature ejaculation',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 35-year-old man reports **little sexual interest** in his partner but admits he **ejaculates within a minute of intercourse**, which embarrasses him. **This does not happen with masturbation.** He has **type 1 diabetes** and takes **trazodone**.',
     w: {
       'little sexual interest': 'Avoidance is secondary to embarrassment, not low desire.',
@@ -461,7 +461,7 @@ export default [
   },
   {
     id: 'uwc_ob190', src: 'OB-190', chapter: 'uwc-rp-sex', tag: 'Talking about sexual problems',
-    ask: 'What is the most appropriate response?',
+    ask: 'Most appropriate response?',
     s: 'A 78-year-old man with **coronary disease** who takes **nitroglycerin as needed** **hesitates and laughs nervously**, then says he can no longer get erections and his wife wants him to ask about the "blue pill".',
     w: {
       'coronary disease': 'Vascular disease is a common cause of erectile dysfunction.',
@@ -486,7 +486,7 @@ export default [
   },
   {
     id: 'uwc_ob187', src: 'OB-187', chapter: 'uwc-rp-sex', tag: 'Spironolactone side effects',
-    ask: 'What is the most likely cause of his current symptoms?',
+    ask: 'Most likely cause of his current symptoms?',
     s: 'A 62-year-old man has **low libido and poor erections**. He has **heart failure with reduced ejection fraction** and **started spironolactone months ago**. **Both breasts are enlarged and mildly tender.**',
     w: {
       'low libido and poor erections': 'Signs of reduced androgen effect.',
@@ -565,7 +565,7 @@ export default [
   },
   {
     id: 'uwc_ob207', src: 'OB-207', chapter: 'uwc-rp-sex', tag: 'Sickle cell priapism',
-    ask: 'What is the most likely cause of his condition?',
+    ask: 'Most likely cause?',
     s: 'A 22-year-old man with **sickle cell disease** has a **painful erection for 6 hours**. The **shaft is rigid but the glans is soft**. Corporal blood is **dark, acidotic and hypoxic with high CO2**.',
     w: {
       'sickle cell disease': 'Sickled cells block venous outflow from the corpora.',
@@ -691,7 +691,7 @@ export default [
   },
   {
     id: 'uwc_ob079', src: 'OB-079', chapter: 'uwc-rp-cyc', tag: 'Adolescent anovulation',
-    ask: 'What is the most likely cause of her irregular bleeding?',
+    ask: 'Most likely cause of her irregular bleeding?',
     s: 'A 14-year-old girl has had **unpredictable periods since menarche a year ago**, with **heavy bleeding for 7-10 days** when they come. BMI normal; pregnancy test and blood count normal.',
     w: {
       'unpredictable periods since menarche a year ago': 'Immature HPO axis after menarche.',
@@ -820,7 +820,7 @@ export default [
   },
   {
     id: 'uwc_ob031', src: 'OB-031', chapter: 'uwc-rp-cyc', tag: 'Tubal infertility',
-    ask: 'What is the most likely factor behind her infertility?',
+    ask: 'Most likely factor behind her infertility?',
     s: 'A 33-year-old woman has 1 year of infertility with a **normal partner semen analysis** and **regular 27-31 day cycles**. **Seven years ago she had fever, pelvic pain and discharge treated with ceftriaxone alone.**',
     w: {
       'normal partner semen analysis': 'A normal semen analysis excludes male factor.',
@@ -869,7 +869,7 @@ export default [
   },
   {
     id: 'uwc_ob067', src: 'OB-067', chapter: 'uwc-rp-cyc', tag: 'Combined pill',
-    ask: 'What is the main way the combined pill prevents pregnancy?',
+    ask: 'Main way the combined pill prevents pregnancy?',
     s: 'A 26-year-old woman on a **progestin-only pill** after delivery, **no longer breastfeeding**, switches to a **combined hormonal contraceptive**.',
     w: {
       'progestin-only pill': 'Progestin-only pills act mainly on cervical mucus.',
@@ -972,8 +972,8 @@ export default [
   },
   {
     id: 'uwc_ob137', src: 'OB-137', chapter: 'uwc-rp-cyc', tag: 'Methotrexate for ectopic',
-    ask: 'What is the mechanism of the preferred medical treatment?',
-    s: 'A 26-year-old woman has **2 days of pelvic pain and bleeding**. She had **cervical chlamydia 3 years ago**. There is **left adnexal tenderness**. Ultrasound shows a **2 cm left adnexal mass with a gestational and yolk sac**, **no intrauterine pregnancy and no free fluid**.',
+    ask: 'How does the preferred drug work?',
+    s: 'A 26-year-old reports **2 days of pelvic pain and bleeding** and **cervical chlamydia 3 years ago**. Exam: **left adnexal tenderness**. Ultrasound: **2 cm left adnexal mass with a gestational and yolk sac**, **no intrauterine pregnancy and no free fluid**.',
     w: {
       '2 days of pelvic pain and bleeding': 'Pain and bleeding in early pregnancy: ectopic.',
       'cervical chlamydia 3 years ago': 'Prior infection scars the tubes, a key ectopic risk.',
@@ -1102,7 +1102,7 @@ export default [
   },
   {
     id: 'uwc_ob053', src: 'OB-053', chapter: 'uwc-rp-anat', tag: 'Pudendal nerve block',
-    ask: 'Which nerve is most likely blocked?',
+    ask: 'Which nerve is blocked?',
     s: 'After delivery, a woman has a **second-degree perineal tear**. The doctor feels a **bony prominence on each lateral vaginal wall** with a **firm band running backward from it** and **injects around the bony prominence**.',
     w: {
       'second-degree perineal tear': 'Repair needs perineal anesthesia.',
@@ -1129,7 +1129,7 @@ export default [
   },
   {
     id: 'uwc_ob059', src: 'OB-059', chapter: 'uwc-rp-anat', tag: 'Perineal body',
-    ask: 'Which structure is most likely damaged?',
+    ask: 'Which structure is damaged?',
     s: 'After a first vaginal delivery, a **tear at the back of the vaginal opening** goes **through the vaginal mucosa and submucosa**.',
     w: {
       'tear at the back of the vaginal opening': 'A perineal tear at the posterior fourchette.',
@@ -1153,7 +1153,7 @@ export default [
   },
   {
     id: 'uwc_ob101', src: 'OB-101', chapter: 'uwc-rp-anat', tag: 'Rectocele',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 63-year-old woman has **8 months of constipation with more straining**. She had **2 forceps deliveries**. **BMI 31.** Rectal tone is normal, and there is a **vaginal bulge when she strains**. **Perineal sensation is intact.**',
     w: {
       '8 months of constipation with more straining': 'Obstructed defecation from a weak pelvic floor.',
@@ -1180,7 +1180,7 @@ export default [
   },
   {
     id: 'uwc_ob028', src: 'OB-028', chapter: 'uwc-rp-anat', tag: 'Pelvic organ prolapse',
-    ask: 'What is the most likely underlying cause?',
+    ask: 'Most likely underlying cause?',
     s: 'A **54-year-old postmenopausal woman** has 3 months of **vaginal pressure**. The **anterior vaginal wall bulges with Valsalva**.',
     w: {
       '54-year-old postmenopausal woman': 'Low estrogen weakens pelvic support tissue.',
@@ -1204,7 +1204,7 @@ export default [
   },
   {
     id: 'uwc_ob049', src: 'OB-049', chapter: 'uwc-rp-anat', tag: 'Stress incontinence',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 65-year-old woman has 3 months of **intermittent urine leakage**. She has a **chronic cough from COPD**, had **2 cesarean deliveries** and is **obese**. **Urine leaks with Valsalva.** Post-void residual and urinalysis are normal.',
     w: {
       'intermittent urine leakage': 'Leakage of urine: urinary incontinence.',

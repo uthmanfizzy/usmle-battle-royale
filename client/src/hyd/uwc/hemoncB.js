@@ -221,8 +221,8 @@ export default [
   },
   {
     id: 'uwc_ho060', src: 'HO-060', chapter: 'uwc-ho-clot', tag: 'Trousseau syndrome',
-    ask: 'Symptoms may indicate?',
-    s: 'A 54-year-old man has 2 days of a **red, tender streak along his right forearm**. Recently he had **superficial thrombophlebitis in his left leg and left arm** that settled on NSAIDs. He has **abdominal discomfort** he blames on reflux. Temp 37.6 C. WBC mildly raised.',
+    ask: 'Likely condition?',
+    s: '54-year-old man: 2 days of a **red, tender streak along his right forearm**. Recently he had **superficial thrombophlebitis in his left leg and left arm** that settled on NSAIDs. He has **abdominal discomfort** he blames on reflux. Temp 37.6 C. WBC mildly raised.',
     w: {
       'red, tender streak along his right forearm': 'A tender red cord is superficial thrombophlebitis.',
       'superficial thrombophlebitis in his left leg and left arm': 'Clots that settle in one place and return in another are migratory thrombophlebitis.',

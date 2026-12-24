@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_ne103', src: 'MWNE-103', chapter: 'uwc-ne-vasc', tag: 'Pure motor lacune: arteriolar sclerosis',
-    ask: 'What most likely caused his condition?',
+    ask: 'What caused his condition?',
     s: 'A 58-year-old man with **untreated high blood pressure** has sudden **right-sided weakness (3/5) with normal sensation, speech and balance**. Four weeks later, imaging shows a **9 mm fluid-filled cavity in the left internal capsule**.',
     w: {
       'untreated high blood pressure': 'Chronic hypertension damages small penetrating arterioles.',
@@ -132,7 +132,7 @@ export default [
   },
   {
     id: 'uwc_ne109', src: 'MWNE-109', chapter: 'uwc-ne-onc', tag: 'Neuroblastoma: opsoclonus-myoclonus',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'An 11-month-old boy is pale and fussy, with **random bursts of conjugate eye movements**, **trunk and limb myoclonus**, a **firm right abdominal mass** and **high urine catecholamine metabolites**.',
     w: {
       'random bursts of conjugate eye movements': 'Opsoclonus is a paraneoplastic sign of neuroblastoma.',
@@ -236,7 +236,7 @@ export default [
   },
   {
     id: 'uwc_ne113', src: 'MWNE-113', chapter: 'uwc-ne-seiz', tag: 'Tension headache',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 27-year-old woman has 3 months of **almost daily, constant "dull pressure" headaches** that are **worse at the end of the day**. She **works through the pain**.',
     w: {
       'almost daily, constant "dull pressure" headaches': 'Pressing, band-like pain is typical of tension headache.',
@@ -362,7 +362,7 @@ export default [
   },
   {
     id: 'uwc_ne118', src: 'MWNE-118', chapter: 'uwc-ne-onc', tag: 'Pituitary mass: high prolactin',
-    ask: 'Which hormone is most likely increased?',
+    ask: 'Which hormone is increased?',
     s: 'A 41-year-old woman with worsening headaches has a **large pituitary mass** on MRI. Blood is drawn for hormones.',
     w: {
       'large pituitary mass': 'Prolactinomas are common, and any large mass can block dopamine and raise prolactin.',
@@ -413,7 +413,7 @@ export default [
   },
   {
     id: 'uwc_ne120', src: 'MWNE-120', chapter: 'uwc-ne-inf', tag: 'Suspected meningitis: lumbar puncture',
-    ask: 'What is the best next step?',
+    ask: 'Best next step?',
     s: 'A 38-year-old woman with known migraines has 2 days of a **worse-than-usual headache** with nausea and photophobia after a flulike illness. **Temperature 38.3 C**, she is **lethargic** and has **neck pain on chin-to-chest**. CT head is normal.',
     w: {
       'worse-than-usual headache': 'A change from her usual migraine pattern needs evaluation.',
@@ -722,7 +722,7 @@ export default [
   },
   {
     id: 'uwc_ne133', src: 'MWNE-133', chapter: 'uwc-ne-demy', tag: 'MS: targets oligodendrocytes',
-    ask: 'The immune response is most likely directed against which cells?',
+    ask: 'Which cells are immune targets?',
     s: 'A 35-year-old woman has 2 days of **blurry right vision with pain on eye movement** and a **right afferent pupillary defect**. She had **double vision 2 years ago that resolved**. MRI shows **ovoid white matter lesions perpendicular to the ventricles**.',
     w: {
       'blurry right vision with pain on eye movement': 'Painful vision loss is optic neuritis.',

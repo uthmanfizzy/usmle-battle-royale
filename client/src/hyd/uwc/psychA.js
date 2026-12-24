@@ -31,8 +31,8 @@ export default [
   },
   {
     id: 'uwc_ps003', src: 'MWPS-003', chapter: 'uwc-ps-child', tag: 'Normal gender-role play',
-    ask: 'What is the best response to the father?',
-    s: 'At a well visit, a **5-year-old boy** reads at a first-grade level and loves to sing, dance and play house with his sisters. His father worries because he **plays with his sister\'s dolls** and does not seem to like cars or trucks. He is otherwise doing very well.',
+    ask: 'Best response to the father?',
+    s: 'A **5-year-old boy** reads at first-grade level, sings, dances and plays house. His father worries he **plays with his sister\'s dolls** and ignores toy cars. Development is otherwise normal.',
     w: {
       '5-year-old boy': 'Gender identity is known by about age 4 and felt to be permanent by 5-6.',
       'plays with his sister\'s dolls': 'Exploring toys and play tied to the other gender is a normal part of development.',
@@ -55,8 +55,8 @@ export default [
   },
   {
     id: 'uwc_ps004', src: 'MWPS-004', chapter: 'uwc-ps-mood', tag: 'Bipolar II disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 29-year-old woman has a month of sadness, sleeping 16 hours a day, weight gain and loss of interest after a breakup, with **2 similar episodes** before. She also had **brief periods lasting several days** of unusual confidence, juggling 3 jobs and feeling rested on 3-4 hours of sleep.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 29-year-old woman reports a month of sadness, anhedonia, weight gain and sleeping 16 hours daily after a breakup. Prior **2 similar episodes** plus **brief periods lasting several days** with unusual confidence, juggling 3 jobs on 3–4 hours of sleep without fatigue.',
     w: {
       '2 similar episodes': 'Recurrent major depressive episodes are required for bipolar II.',
       'brief periods lasting several days': 'Several days of elevated mood and energy without marked impairment or psychosis is hypomania.',
@@ -79,8 +79,8 @@ export default [
   },
   {
     id: 'uwc_ps005', src: 'MWPS-005', chapter: 'uwc-ps-psychosis', tag: 'Neuroleptic malignant syndrome',
-    ask: 'Dysregulation of which neurotransmitter most likely causes his new symptoms?',
-    s: 'A 32-year-old man with bipolar disorder is admitted in a **manic episode with paranoid delusions** and started on several medications. Five days later he is calm but has **difficulty moving and getting out of bed**, is newly confused, and has **temperature 39.4 C (102.9 F)** and BP 162/98.',
+    ask: 'Which neurotransmitter is dysregulated?',
+    s: 'A 32-year-old man starts several drugs for a **manic episode with paranoid delusions**. Five days later he has confusion, **difficulty moving and getting out of bed**, **temperature 39.4 C (102.9 F)** and BP 162/98.',
     w: {
       'manic episode with paranoid delusions': 'Psychotic mania is treated with antipsychotics, which block D2 receptors.',
       'difficulty moving and getting out of bed': 'Severe muscle rigidity from nigrostriatal D2 blockade is a core NMS feature.',
@@ -104,8 +104,8 @@ export default [
   },
   {
     id: 'uwc_ps006', src: 'MWPS-006', chapter: 'uwc-ps-psychosis', tag: 'Schizophrenia',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 19-year-old man has withdrawn and failed school over the **year since his father died**. He thinks the date and time of the death have **special meanings** and draws numbers. He is hard to follow, **changing topics frequently**, has a **blunted affect** and poor eye contact.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 19-year-old withdrew and failed school during the **year since his father died**. He assigns **special meanings** to the death date and time, draws numbers and speaks incoherently, **changing topics frequently**. Exam: **blunted affect** and poor eye contact.',
     w: {
       'year since his father died': 'Symptoms lasting over 6 months with decline in function meet the schizophrenia time rule.',
       'special meanings': 'Believing ordinary things carry personal messages is a referential delusion.',
@@ -153,8 +153,8 @@ export default [
   },
   {
     id: 'uwc_ps008', src: 'MWPS-008', chapter: 'uwc-ps-mood', tag: 'Depression in medical illness',
-    ask: 'Which symptom most indicates major depressive disorder?',
-    s: 'A 63-year-old woman with **metastatic breast cancer** is sad, cries about dying and has weight loss, low energy and poor sleep. She has **withdrawn, no longer looks forward to family visits** and feels bad about not wanting to see her grandchildren.',
+    ask: 'Which symptom most strongly suggests major depression?',
+    s: 'A 63-year-old with **metastatic breast cancer** cries about dying and reports weight loss, fatigue and insomnia. She has **withdrawn, no longer looks forward to family visits** and feels guilty about avoiding her grandchildren.',
     w: {
       'metastatic breast cancer': 'Cancer and its treatment can cause weight loss, fatigue and poor sleep by themselves.',
       'withdrawn, no longer looks forward to family visits': 'Loss of interest (anhedonia) is a non-somatic symptom that cancer does not explain.',
@@ -178,7 +178,7 @@ export default [
   {
     id: 'uwc_ps009', src: 'MWPS-009', chapter: 'uwc-ps-rx', tag: 'MAOI: tyramine crisis',
     ask: 'His antidepressant most likely affects which step of monoamine transmission?',
-    s: 'A man with **treatment-resistant depression** has sudden severe headache and blurry vision after a deli sandwich with **lots of fancy meats and cheeses**. BP is **210/130**, HR 110, and he is tremulous and sweaty.',
+    s: 'A man with **treatment-resistant depression** has sudden severe headache and blurry vision after a deli sandwich with **lots of fancy meats and cheeses**. BP **210/130**, HR 110, and he is tremulous and sweaty.',
     w: {
       'treatment-resistant depression': 'MAO inhibitors are reserved for depression that fails other drugs.',
       'lots of fancy meats and cheeses': 'Aged cheese and cured meat are rich in tyramine, normally broken down by gut MAO.',
@@ -203,7 +203,7 @@ export default [
   },
   {
     id: 'uwc_ps010', src: 'MWPS-010', chapter: 'uwc-ps-subst', tag: 'Alcohol withdrawal: benzodiazepine',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A 44-year-old man admitted for cholecystitis becomes anxious, tremulous, **severely agitated** and abusive **2 days after admission**. He drinks **6-8 beers daily**. BP is 160/90, pulse is 110 and he has bilateral hand tremor.',
     w: {
       'severely agitated': 'Agitation, tremor and autonomic overactivity reflect rebound CNS excitation.',
@@ -230,8 +230,8 @@ export default [
   },
   {
     id: 'uwc_ps011', src: 'MWPS-011', chapter: 'uwc-ps-child', tag: 'Autism spectrum disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A **2-year-old boy** says no words, only grunts, and has a normal hearing screen. He **avoids eye contact**, does not respond to his name, and **repeatedly spins the wheels** of a toy truck, screaming when it is taken. The family moved and his mother is pregnant.',
+    ask: 'Most likely diagnosis?',
+    s: 'A **2-year-old boy** grunts without words despite normal hearing. He **avoids eye contact**, ignores his name and **repeatedly spins the wheels** of a toy truck, screaming when it is removed. Recent move; mother pregnant.',
     w: {
       '2-year-old boy': 'By age 2, children should say 2-3 word phrases; deficits in ASD usually show in the second year.',
       'avoids eye contact': 'Poor eye contact and no response to name are deficits in social communication.',
@@ -363,8 +363,8 @@ export default [
   },
   {
     id: 'uwc_ps016', src: 'MWPS-016', chapter: 'uwc-ps-psychosis', tag: 'Schizophrenia: mesolimbic dopamine',
-    ask: 'Which abnormality is most associated with her symptoms?',
-    s: 'A 38-year-old woman thinks the government is **releasing poisonous gas** through store vents and red clothes are a signal to leave. She dropped out of college at 20, has never worked, and **hears 2 men\'s voices** criticizing her for years.',
+    ask: 'Which abnormality best explains her symptoms?',
+    s: 'A 38-year-old woman believes the government is **releasing poisonous gas** through vents and red clothes signal danger. She left college at 20 and never worked. For years she **hears 2 men\'s voices** criticizing her.',
     w: {
       'releasing poisonous gas': 'Fixed false beliefs of persecution and reference are positive psychotic symptoms.',
       'hears 2 men\'s voices': 'Long-standing auditory hallucinations with decline in function point to schizophrenia.',
@@ -440,7 +440,7 @@ export default [
   },
   {
     id: 'uwc_ps019', src: 'MWPS-019', chapter: 'uwc-ps-anx', tag: 'Posttraumatic stress disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 21-year-old woman was sexually assaulted **2 months ago**. She **hears her assailant\'s voice** "as if I am right there," avoids work, feels **outside her body**, cannot recall details, is snappy and has lost interest in hobbies.',
     w: {
       '2 months ago': 'Symptoms lasting over 1 month after trauma meet the PTSD time rule.',
@@ -467,7 +467,7 @@ export default [
   },
   {
     id: 'uwc_ps020', src: 'MWPS-020', chapter: 'uwc-ps-anx', tag: 'Adjustment disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 61-year-old woman has trouble sleeping, anxiety and tension since her **divorce and move 2 months ago**. She is overwhelmed by money worries and now **avoids meeting new people**. She has no psychiatric history; her hypothyroidism is treated and **TSH is normal**.',
     w: {
       'divorce and move 2 months ago': 'Symptoms within 3 months of an identifiable stressor define adjustment disorder.',
@@ -493,7 +493,7 @@ export default [
   },
   {
     id: 'uwc_ps021', src: 'MWPS-021', chapter: 'uwc-ps-mood', tag: 'Suicide risk: plan and means',
-    ask: 'What is the most important factor in her suicide risk?',
+    ask: 'Most important factor in her suicide risk?',
     s: 'A 37-year-old woman with recurrent depression has low mood since her father died last month. She has been **collecting pills from old bottles** and has **considered taking them all at once**. Her mother died by suicide at 40.',
     w: {
       'collecting pills from old bottles': 'Gathering a lethal means is preparation, the strongest sign of imminent risk.',
@@ -518,7 +518,7 @@ export default [
   },
   {
     id: 'uwc_ps022', src: 'MWPS-022', chapter: 'uwc-ps-somatic', tag: 'Bulimia nervosa',
-    ask: 'What is the most likely cause of her condition?',
+    ask: 'Most likely cause?',
     s: 'A 21-year-old woman has months of bloating, constipation and irregular menses. BP is **90/60**, pulse is 118 and BMI is **25.6**. Exam shows **eroded tooth enamel**. Labs show low potassium and chloride with a **high bicarbonate**.',
     w: {
       '90/60': 'Low BP and tachycardia reflect volume loss from purging.',
@@ -570,7 +570,7 @@ export default [
   },
   {
     id: 'uwc_ps024', src: 'MWPS-024', chapter: 'uwc-ps-somatic', tag: 'Dissociative amnesia',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 17-year-old girl tried to rescue her younger sister, who **drowned a week ago**. She **cannot remember any details** of that day and seems unaware of the death. She is alert and fully oriented but upset and confused when it is discussed.',
     w: {
       'drowned a week ago': 'A sudden overwhelming trauma is the usual trigger for dissociative amnesia.',
@@ -594,7 +594,7 @@ export default [
   },
   {
     id: 'uwc_ps025', src: 'MWPS-025', chapter: 'uwc-ps-somatic', tag: 'Anorexia nervosa, binge-purge type',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 20-year-old runner says she must keep running so she doesn\'t get "any fatter." She sometimes **forces herself to vomit** to prevent weight gain. She has **painless parotid swelling**, pharyngeal redness, pulse 62 and **BMI 17.5**.',
     w: {
       'forces herself to vomit': 'Purging can occur in anorexia; the binge-purge subtype still needs low weight.',
@@ -620,7 +620,7 @@ export default [
   },
   {
     id: 'uwc_ps026', src: 'MWPS-026', chapter: 'uwc-ps-anx', tag: 'Panic disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 32-year-old accountant has episodes where she **suddenly gets nervous**, then feels shaky, dizzy, nauseated and sweaty. They happened with her boss and **while relaxing at home**. She has **stopped going out** because she never knows when one will happen.',
     w: {
       'suddenly gets nervous': 'An abrupt surge of fear with physical symptoms is a panic attack.',
@@ -671,7 +671,7 @@ export default [
   },
   {
     id: 'uwc_ps028', src: 'MWPS-028', chapter: 'uwc-ps-pers', tag: 'Schizoid personality disorder',
-    ask: 'What is the most likely personality disorder?',
+    ask: 'Most likely personality disorder?',
     s: 'A 38-year-old software engineer works from home to avoid coworkers, rarely leaves his apartment and says **"I\'ve always liked being on my own."** He had few friends as a child. His **affect is constricted** and his answers are limited.',
     w: {
       '"I\'ve always liked being on my own."': 'A lifelong preference for solitude without wanting relationships is schizoid.',
@@ -696,7 +696,7 @@ export default [
   },
   {
     id: 'uwc_ps029', src: 'MWPS-029', chapter: 'uwc-ps-cog', tag: 'Mild cognitive impairment',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 69-year-old woman has a year of **steadily worsening memory**: she forgets conversations and why she walked into a room. She **lives alone, cooks, cleans and manages her own finances**. Exam is nonfocal and she scores **22/30 on the MoCA**.',
     w: {
       'steadily worsening memory': 'Progressive, objective memory decline is beyond normal aging.',
@@ -748,8 +748,8 @@ export default [
   },
   {
     id: 'uwc_ps031', src: 'MWPS-031', chapter: 'uwc-ps-pers', tag: 'Schizotypal personality disorder',
-    ask: 'What best explains this presentation?',
-    s: 'A 62-year-old woman skips her BP pills, saying she listens to her **"bodily rhythms."** She believes her **crystal jewelry has healing powers** and she can predict the weather from birds. She distrusts people, lives alone and has few friends. She has **no hallucinations or delusions**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 62-year-old skips antihypertensives, trusting her **"bodily rhythms."** She believes her **crystal jewelry has healing powers** and predicts weather from birds. Distrustful, she lives alone with few friends and has **no hallucinations or delusions**.',
     w: {
       '"bodily rhythms."': 'Unusual perceptual experiences are a feature of schizotypal personality.',
       'crystal jewelry has healing powers': 'Magical thinking and odd beliefs mark schizotypal personality.',

@@ -155,7 +155,7 @@ export default [
   },
   {
     id: 'uwc_gi007', src: 'MWGI-007', chapter: 'uwc-gi-stom', tag: 'MALT lymphoma: H pylori',
-    ask: 'Which microbial mechanism most likely underlies this?',
+    ask: 'Which microbial mechanism underlies this?',
     s: 'A 60-year-old woman has worsening dyspepsia and weight loss. Endoscopy shows **nodular gastric folds**, and biopsy shows **small clonal CD20+ mucosa-associated B cells**.',
     w: {
       'nodular gastric folds': 'Gastric mucosal thickening with nodules suggests lymphoma.',
@@ -457,7 +457,7 @@ export default [
   },
   {
     id: 'uwc_gi020', src: 'MWGI-020', chapter: 'uwc-gi-dev', tag: 'Gastroschisis',
-    ask: 'What is the most likely cause of these findings?',
+    ask: 'Most likely cause?',
     s: 'At 18 weeks, a fetus has **raised maternal AFP** and an **abdominal wall defect with herniated bowel beside the umbilicus**, with **no covering membrane**; the **cord inserts normally, medial to the defect**.',
     w: {
       'raised maternal AFP': 'Exposed fetal tissue leaks AFP into the maternal blood.',
@@ -483,7 +483,7 @@ export default [
   },
   {
     id: 'uwc_gi021', src: 'MWGI-021', chapter: 'uwc-gi-eso', tag: 'Esophageal squamous cell carcinoma',
-    ask: 'What most likely causes his dysphagia?',
+    ask: 'What causes his dysphagia?',
     s: 'A 63-year-old man who **smokes cigars** has months of **dysphagia**, fatigue, chest discomfort and indigestion. Biopsy shows **solid nests of atypical squamous cells with eosinophilic cytoplasm and keratin pearls**.',
     w: {
       'smokes cigars': 'Smoking and alcohol are the main risks for squamous cell carcinoma.',
@@ -508,7 +508,7 @@ export default [
   },
   {
     id: 'uwc_gi023', src: 'MWGI-023', chapter: 'uwc-gi-eso', tag: 'Diffuse esophageal spasm',
-    ask: 'What is the most likely pathogenesis?',
+    ask: 'Most likely pathogenesis?',
     s: 'A 32-year-old man has **intermittent dysphagia to solids and liquids**. Manometry shows **periodic simultaneous non-peristaltic contractions of large amplitude and long duration**.',
     w: {
       'intermittent dysphagia to solids and liquids': 'Dysphagia to both points to a motility disorder.',
@@ -585,7 +585,7 @@ export default [
   },
   {
     id: 'uwc_gi027', src: 'MWGI-027', chapter: 'uwc-gi-bowel', tag: 'Whipple disease',
-    ask: 'What most likely causes his symptoms?',
+    ask: 'What causes his symptoms?',
     s: 'A 46-year-old man has 6 months of **abdominal discomfort, diarrhea and significant weight loss**. Intestinal biopsy shows **foamy macrophages full of PAS-positive material in the lamina propria**.',
     w: {
       'abdominal discomfort, diarrhea and significant weight loss': 'Chronic malabsorption in a middle-aged man suggests Whipple disease.',
@@ -634,8 +634,8 @@ export default [
   },
   {
     id: 'uwc_gi029', src: 'MWGI-029', chapter: 'uwc-gi-nutr', tag: 'Anorexia nervosa',
-    ask: 'What is the most likely underlying diagnosis?',
-    s: 'A 23-year-old woman who exercises heavily breaks her wrist in a fall. She **avoids fatty foods to avoid "gaining fat"** and has had **no period for 7 months**. She has **BMI 18, low temperature, bradycardia and hypotension**, **enlarged parotids, fine body hair** and **thin bones on x-ray**.',
+    ask: 'Underlying diagnosis?',
+    s: 'A 23-year-old avid exerciser fractures her wrist. She **avoids fatty foods to avoid "gaining fat"** and reports **no period for 7 months**. Exam: **BMI 18, low temperature, bradycardia and hypotension**, **enlarged parotids, fine body hair** and **thin bones on x-ray**.',
     w: {
       'avoids fatty foods to avoid "gaining fat"': 'Fear of weight gain is central to anorexia nervosa.',
       'no period for 7 months': 'Low energy suppresses GnRH and causes amenorrhea.',
@@ -661,7 +661,7 @@ export default [
   },
   {
     id: 'uwc_gi030', src: 'MWGI-030', chapter: 'uwc-gi-anat', tag: 'Direct inguinal hernia',
-    ask: 'What most likely causes his condition?',
+    ask: 'What causes his condition?',
     s: 'A 62-year-old **construction worker** has groin pain worse with **heavy lifting**. A **bulge above the inguinal ligament** grows with straining and **arises medial to the inferior epigastric vessels**.',
     w: {
       'construction worker': 'Years of straining weaken the abdominal wall.',
@@ -687,7 +687,7 @@ export default [
   },
   {
     id: 'uwc_gi031', src: 'MWGI-031', chapter: 'uwc-gi-panc', tag: 'Seat belt injury: pancreas',
-    ask: 'Which injury most likely caused the bleeding?',
+    ask: 'Which injury caused the bleeding?',
     s: 'A restrained 39-year-old passenger has abdominal pain after a car crash. She has **seat belt bruising and abdominal tenderness**, and CT shows a **retroperitoneal hematoma**.',
     w: {
       'seat belt bruising and abdominal tenderness': 'A seat belt crushes the pancreas against the spine.',
@@ -711,7 +711,7 @@ export default [
   },
   {
     id: 'uwc_gi032', src: 'MWGI-032', chapter: 'uwc-gi-liver', tag: 'Acute hepatitis B',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 39-year-old man with **many heterosexual partners** has a month of **fever, fatigue, joint pain and an urticarial rash**. He has a **tender enlarged liver** without jaundice and **markedly raised ALT and AST**.',
     w: {
       'many heterosexual partners': 'Hepatitis B spreads easily through sexual contact.',
@@ -738,7 +738,7 @@ export default [
   },
   {
     id: 'uwc_gi034', src: 'MWGI-034', chapter: 'uwc-gi-stom', tag: 'Dumping syndrome',
-    ask: 'What most likely causes her symptoms?',
+    ask: 'What causes her symptoms?',
     s: 'Four weeks after **Roux-en-Y gastric bypass**, a 45-year-old woman has **colicky pain, diarrhea and nausea 15-20 minutes after meals**, with **light-headedness and sweating**. She is well between episodes.',
     w: {
       'Roux-en-Y gastric bypass': 'Bypassing the pylorus lets food enter the bowel too fast.',

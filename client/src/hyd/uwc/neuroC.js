@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_ne070', src: 'MWNE-070', chapter: 'uwc-ne-anat', tag: 'Superior gluteal nerve: Trendelenburg',
-    ask: 'Which nerve is most likely injured?',
+    ask: 'Which nerve is injured?',
     s: 'After a **right total hip arthroplasty**, a 63-year-old man has trouble walking despite little pain. He **leans to the right when walking**, and when he **stands on his right leg, his left hip drops**.',
     w: {
       'right total hip arthroplasty': 'Hip surgery is a common cause of iatrogenic superior gluteal nerve injury.',
@@ -29,7 +29,7 @@ export default [
   },
   {
     id: 'uwc_ne071', src: 'MWNE-071', chapter: 'uwc-ne-inf', tag: 'Meningococcal vaccine: capsular polysaccharide',
-    ask: 'What is the main antigen of the vaccine that could have prevented this?',
+    ask: 'Main antigen of the vaccine that could have prevented this?',
     s: 'A 22-year-old exchange student with **unknown vaccination history** has sudden fever 39.4 C, headache, vomiting, confusion and **nuchal rigidity**, with a **purpuric rash**. CSF Gram stain makes the diagnosis.',
     w: {
       'unknown vaccination history': 'She may never have received the meningococcal vaccine.',
@@ -79,7 +79,7 @@ export default [
   },
   {
     id: 'uwc_ne073', src: 'MWNE-073', chapter: 'uwc-ne-vasc', tag: 'Thalamic stroke: pure sensory loss',
-    ask: 'Which structure was most likely affected by the stroke?',
+    ask: 'Which structure did the stroke affect?',
     s: 'A 62-year-old woman with hypertension, diabetes and smoking has 3 hours of **loss of touch, temperature and vibration over the entire right body**, with **reduced sensation on the right face**. **Strength is 5/5**; speech, vision and hearing are normal.',
     w: {
       'loss of touch, temperature and vibration over the entire right body': 'Loss of all sensory types on one side points to the contralateral thalamus.',
@@ -105,7 +105,7 @@ export default [
   },
   {
     id: 'uwc_ne074', src: 'MWNE-074', chapter: 'uwc-ne-vasc', tag: 'Lacunes: lipohyalinosis',
-    ask: 'Which process most likely caused these brain findings?',
+    ask: 'Which process caused these brain findings?',
     s: 'A woman with **hypertension and diabetes** recovered from a pure sensory stroke. Five years later she dies of an MI, and autopsy shows **two 5-6 mm fluid-filled cavities in the deep brain**.',
     w: {
       'hypertension and diabetes': 'These are the main risk factors for small-vessel disease.',
@@ -129,7 +129,7 @@ export default [
   },
   {
     id: 'uwc_ne075', src: 'MWNE-075', chapter: 'uwc-ne-vasc', tag: 'SAH: communicating hydrocephalus',
-    ask: 'What most likely caused her decline in the hospital?',
+    ask: 'What caused her decline in the hospital?',
     s: 'A 45-year-old woman with a **subarachnoid hemorrhage** is alert at first, but **over hours becomes somnolent** and opens her eyes only to pain. Repeat CT shows **no new bleed but enlargement of all the ventricles**.',
     w: {
       'subarachnoid hemorrhage': 'Blood in the subarachnoid space can block CSF absorption.',
@@ -179,7 +179,7 @@ export default [
   },
   {
     id: 'uwc_ne077', src: 'MWNE-077', chapter: 'uwc-ne-degen', tag: 'Huntington: histone deacetylation',
-    ask: 'Which mechanism most likely causes the transcriptional repression?',
+    ask: 'Which mechanism causes the transcriptional repression?',
     s: 'A 45-year-old man has worsening **jerky, irregular arm movements** and a year of irritability. Genetic testing shows a **huntingtin mutation that represses transcription of other genes**.',
     w: {
       'jerky, irregular arm movements': 'Chorea with behavior change fits Huntington disease.',
@@ -252,7 +252,7 @@ export default [
   },
   {
     id: 'uwc_ne080', src: 'MWNE-080', chapter: 'uwc-ne-anat', tag: 'Iliohypogastric injury after appendectomy',
-    ask: 'Which nerve is most likely injured?',
+    ask: 'Which nerve is injured?',
     s: 'A 13-year-old boy had an **appendectomy at McBurney point** 3 weeks ago. He has **burning pain at the scar spreading to the suprapubic area** and **lost sensation over the right suprapubic region**. The **cremasteric reflex is normal**.',
     w: {
       'appendectomy at McBurney point': 'A right lower quadrant incision can injure nerves running through the abdominal wall.',
@@ -279,7 +279,7 @@ export default [
   },
   {
     id: 'uwc_ne081', src: 'MWNE-081', chapter: 'uwc-ne-trauma', tag: 'Abusive head trauma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 1-month-old is sleepy and less active after reportedly **rolling off a bed**. He is lethargic with a **large, full anterior fontanelle** and **bilateral retinal hemorrhages**.',
     w: {
       'rolling off a bed': 'A 1-month-old cannot roll, and short falls rarely cause serious injury.',
@@ -380,7 +380,7 @@ export default [
   },
   {
     id: 'uwc_ne086', src: 'MWNE-086', chapter: 'uwc-ne-trauma', tag: 'Anosmia after head trauma',
-    ask: 'What is the most likely cause of his symptoms?',
+    ask: 'Most likely cause?',
     s: 'Two months after a **head-on crash with traumatic brain injury and coma**, a 60-year-old man says **all food tastes bland**. He has no visual, speech, swallowing or limb problems.',
     w: {
       'head-on crash with traumatic brain injury and coma': 'Shearing at impact can tear olfactory rootlets at the cribriform plate.',
@@ -429,7 +429,7 @@ export default [
   },
   {
     id: 'uwc_ne089', src: 'MWNE-089', chapter: 'uwc-ne-inf', tag: 'Aseptic meningitis: enterovirus',
-    ask: 'Which agent most likely caused his illness?',
+    ask: 'Which agent caused his illness?',
     s: 'A **fully vaccinated** 6-year-old has 2 days of fever, headache and vomiting, with **pharyngeal redness and neck stiffness**. CSF shows **lymphocytes, normal glucose and mildly raised protein**.',
     w: {
       'fully vaccinated': 'Vaccines protect against mumps, Hib and pneumococcus.',
@@ -456,7 +456,7 @@ export default [
   },
   {
     id: 'uwc_ne091', src: 'MWNE-091', chapter: 'uwc-ne-vasc', tag: 'Cavernous hemangioma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 30-year-old man has seizures that **start in his left leg and spread up the left side**. A **right motor area lesion** is removed: a **1.5 cm mass of engorged purple clusters** of **dilated capillaries separated by thin fibrous tissue**.',
     w: {
       'start in his left leg and spread up the left side': 'A Jacksonian march points to a focal motor cortex lesion.',
@@ -507,7 +507,7 @@ export default [
   },
   {
     id: 'uwc_ne093', src: 'MWNE-093', chapter: 'uwc-ne-rx', tag: 'Absence seizures: ethosuximide',
-    ask: 'What is the most appropriate pharmacotherapy?',
+    ask: 'Most appropriate pharmacotherapy?',
     s: 'A 6-year-old boy\'s teacher says he does not pay attention. At home he **stares into space for several seconds many times a day**, **even during his favorite show**, and does not answer to his name.',
     w: {
       'stares into space for several seconds many times a day': 'Brief frequent staring spells are absence seizures.',
@@ -582,7 +582,7 @@ export default [
   },
   {
     id: 'uwc_ne096', src: 'MWNE-096', chapter: 'uwc-ne-inf', tag: 'Cryptococcus: lungs first',
-    ask: 'What is the most likely site of primary infection?',
+    ask: 'Most likely site of primary infection?',
     s: 'A 34-year-old man with **untreated HIV** has 2 weeks of slowly worsening headache and fever, plus oral white patches. CSF **India ink shows yeasts with thick capsules**.',
     w: {
       'untreated HIV': 'Advanced AIDS allows latent Cryptococcus to reactivate.',
@@ -606,7 +606,7 @@ export default [
   },
   {
     id: 'uwc_ne097', src: 'MWNE-097', chapter: 'uwc-ne-anat', tag: 'Conduction aphasia: arcuate fasciculus',
-    ask: 'Which brain region is most likely impaired?',
+    ask: 'Which brain region is impaired?',
     s: 'A month after a stroke, a 63-year-old man says he **understands everything** but has trouble talking: his speech is **fluent but full of sound swaps ("know" becomes "mow", "slow", "show")**. He **follows 2- and 3-step commands**.',
     w: {
       'understands everything': 'Intact comprehension argues against Wernicke aphasia.',

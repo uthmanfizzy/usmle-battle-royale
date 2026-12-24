@@ -4,8 +4,8 @@
 export default [
   {
     id: 'uwc_ne235', src: 'MWNE-235', chapter: 'uwc-ne-nm', tag: 'Diabetic polyneuropathy: large fibers',
-    ask: 'A lesion of what best explains her findings?',
-    s: 'A 68-year-old woman with **15 years of diabetes and retinopathy** has 2 years of **tingling that began in the soles and climbed to mid-calf**, now also in her fingers. **Ankle reflexes are absent**, **toe position sense is reduced** and **Romberg is positive**.',
+    ask: 'Which fibers are affected?',
+    s: 'A 68-year-old with **15 years of diabetes and retinopathy** reports 2 years of **tingling that began in the soles and climbed to mid-calf**, now involving her fingers. **Ankle reflexes are absent**, **toe position sense is reduced** and **Romberg is positive**.',
     w: {
       '15 years of diabetes and retinopathy': 'Long-standing diabetes with microvascular damage is the commonest cause of neuropathy.',
       'tingling that began in the soles and climbed to mid-calf': 'Length-dependent stocking-glove symptoms mean the longest axons die back first.',
@@ -55,7 +55,7 @@ export default [
   },
   {
     id: 'uwc_ne237', src: 'MWNE-237', chapter: 'uwc-ne-degen', tag: 'Alzheimer dementia: neuritic plaques',
-    ask: 'What is the most likely pathology?',
+    ask: 'Most likely pathology?',
     s: 'An 82-year-old woman **forgets recent conversations and events**, and **got lost in her own neighborhood** 2 years ago. She **still enjoys reminiscing about old times**. Her daughter now runs her finances.',
     w: {
       'forgets recent conversations and events': 'Recent memory loss is the earliest Alzheimer symptom.',
@@ -81,7 +81,7 @@ export default [
   },
   {
     id: 'uwc_ne238', src: 'MWNE-238', chapter: 'uwc-ne-anat', tag: 'Lost anal reflex: S4 root',
-    ask: 'Which nerve root is most likely involved?',
+    ask: 'Which nerve root is involved?',
     s: 'A 53-year-old man has 2 weeks of **low back pain worse at night**, acutely worse over 2 days. **Leg raising worsens pain radiating down the left leg**. **Perianal pinprick does not make the anal sphincter contract**.',
     w: {
       'low back pain worse at night': 'Night pain raises concern for a compressive lesion.',
@@ -132,7 +132,7 @@ export default [
   },
   {
     id: 'uwc_ne240', src: 'MWNE-240', chapter: 'uwc-ne-onc', tag: 'Subfalcine herniation: contralateral leg weakness',
-    ask: 'Which finding is most likely?',
+    ask: 'Most likely finding?',
     s: 'A 74-year-old man with a **right frontal lung cancer metastasis** has sudden severe headache and vomiting. CT shows **hemorrhage in the tumor with edema** and the **right cingulate gyrus herniating under the falx**.',
     w: {
       'right frontal lung cancer metastasis': 'Metastases can bleed and swell.',
@@ -181,7 +181,7 @@ export default [
   },
   {
     id: 'uwc_ne242', src: 'MWNE-242', chapter: 'uwc-ne-dev', tag: 'Chiari I: congenital',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 21-year-old woman has a **long history of dull occipital headaches**, dizziness and **gait ataxia**. MRI shows **cerebellar tonsils below the foramen magnum**.',
     w: {
       'long history of dull occipital headaches': 'Occipital headaches are typical of Chiari I.',
@@ -258,7 +258,7 @@ export default [
   },
   {
     id: 'uwc_ne245', src: 'MWNE-245', chapter: 'uwc-ne-vasc', tag: 'Watershed infarcts: hypoperfusion',
-    ask: 'What most likely caused the brain findings?',
+    ask: 'What caused the brain findings?',
     s: 'A 58-year-old man with drug use is **febrile and hypotensive** with **a new aortic regurgitation murmur** and lung crackles; he dies days later. Autopsy shows **symmetric wedge-shaped strips of necrosis parallel to the interhemispheric fissure**.',
     w: {
       'febrile and hypotensive': 'Shock reduces blood flow to the whole brain.',
@@ -309,7 +309,7 @@ export default [
   },
   {
     id: 'uwc_ne248', src: 'MWNE-248', chapter: 'uwc-ne-demy', tag: 'Osmotic demyelination: fast sodium correction',
-    ask: 'What most likely predisposed him?',
+    ask: 'What predisposed him?',
     s: 'A hospitalized 54-year-old man with **alcohol use disorder** develops **confusion, dysarthria, dysphagia and quadriparesis**. MRI shows **symmetric demyelination in the pons**.',
     w: {
       'alcohol use disorder': 'Heavy drinkers often have chronic hyponatremia.',
@@ -334,7 +334,7 @@ export default [
   },
   {
     id: 'uwc_ne249', src: 'MWNE-249', chapter: 'uwc-ne-degen', tag: 'Wernicke after glucose load',
-    ask: 'What most likely explains her findings?',
+    ask: 'What best explains her findings?',
     s: 'An 18-year-old woman with **2 months of food restriction and a BMI of 16** becomes **confused and falls** after **eating watermelon and pineapple**. She has **nystagmus and lateral gaze palsy** and **an unsteady short-stepped gait**.',
     w: {
       '2 months of food restriction and a BMI of 16': 'Starvation depletes thiamine stores.',
@@ -386,7 +386,7 @@ export default [
   },
   {
     id: 'uwc_ne251', src: 'MWNE-251', chapter: 'uwc-ne-rx', tag: 'Ethosuximide: thalamic calcium current',
-    ask: 'What is the most likely mechanism of his medication?',
+    ask: 'Most likely mechanism of his medication?',
     s: 'An 8-year-old boy with **absence seizures** has had **no seizures since starting treatment**; he no longer "stares" in class.',
     w: {
       'absence seizures': 'Absence seizures come from thalamocortical T-type calcium burst firing.',
@@ -434,7 +434,7 @@ export default [
   },
   {
     id: 'uwc_ne253', src: 'MWNE-253', chapter: 'uwc-ne-nm', tag: 'Lambert-Eaton: calcium channel antibodies',
-    ask: 'What most likely causes his weakness?',
+    ask: 'What causes his weakness?',
     s: 'A 54-year-old **30-pack-year smoker** has 2 months of **trouble rising from a chair**, cough and weight loss. He has **proximal leg weakness with reduced reflexes**. A **hilar mass shows small cells positive for chromogranin and synaptophysin**.',
     w: {
       '30-pack-year smoker': 'Smoking is the main risk for small cell lung cancer.',
@@ -460,7 +460,7 @@ export default [
   },
   {
     id: 'uwc_ne254', src: 'MWNE-254', chapter: 'uwc-ne-dev', tag: 'Dorsal rhizotomy: less tone',
-    ask: 'What is the most likely effect on her legs?',
+    ask: 'Most likely effect on her legs?',
     s: 'A 6-year-old girl with **spastic cerebral palsy** from periventricular white matter injury undergoes **selective dorsal rhizotomy**: **dorsal lumbosacral rootlets are cut**.',
     w: {
       'spastic cerebral palsy': 'Loss of descending inhibition makes the stretch reflex overactive.',
@@ -485,7 +485,7 @@ export default [
   },
   {
     id: 'uwc_ne255', src: 'MWNE-255', chapter: 'uwc-ne-anat', tag: 'Hip arthroplasty: sciatic nerve',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'After **total hip arthroplasty** for a right femoral neck fracture, a 68-year-old woman has **weak dorsiflexion, plantar flexion and knee flexion** with **normal hip flexion and knee extension**, **numb dorsal foot and posterolateral calf** and an **absent right ankle reflex**.',
     w: {
       'total hip arthroplasty': 'The sciatic nerve runs close to the hip joint.',
@@ -536,7 +536,7 @@ export default [
   },
   {
     id: 'uwc_ne257', src: 'MWNE-257', chapter: 'uwc-ne-vasc', tag: 'Thalamic bleed: Charcot-Bouchard',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 60-year-old ex-smoker has **sudden right-sided weakness and numbness** with nausea and confusion. **BP is 190/100**. CT shows an **acute hemorrhage in the left thalamus**.',
     w: {
       'sudden right-sided weakness and numbness': 'Contralateral motor and sensory loss suggests a deep lesion.',
@@ -565,7 +565,7 @@ export default [
   },
   {
     id: 'uwc_ne258', src: 'MWNE-258', chapter: 'uwc-ne-anat', tag: 'Fixed pupils after arrest: midbrain',
-    ask: 'The pupil findings most likely reflect damage to which region?',
+    ask: 'Which region explains the pupillary findings?',
     s: 'A 65-year-old man is revived after **10 minutes of CPR for ventricular fibrillation**. After cooling and rewarming he remains comatose with **fixed dilated pupils with no direct or consensual response**. MRI shows **diffuse loss of gray-white differentiation**.',
     w: {
       '10 minutes of CPR for ventricular fibrillation': 'Prolonged arrest causes anoxic brain injury.',
@@ -644,7 +644,7 @@ export default [
   },
   {
     id: 'uwc_ne261', src: 'MWNE-261', chapter: 'uwc-ne-rx', tag: 'Carbamazepine: sodium channel block',
-    ask: 'What is the most likely mechanism of his drug?',
+    ask: 'Most likely mechanism of his drug?',
     s: 'A 64-year-old man has **seconds-long, electric shock-like pain over the right cheek** **triggered by shaving and washing**. A single drug helps, but **follow-up blood counts are low**.',
     w: {
       'seconds-long, electric shock-like pain over the right cheek': 'Brief stabbing pain in CN V territory is trigeminal neuralgia.',
@@ -722,7 +722,7 @@ export default [
   },
   {
     id: 'uwc_ne264', src: 'MWNE-264', chapter: 'uwc-ne-cell', tag: 'Long-term potentiation: NMDA',
-    ask: 'Which postsynaptic receptor is most likely involved?',
+    ask: 'Which postsynaptic receptor is involved?',
     s: 'Repeated stimulation of **hippocampal neurons involved in memory** causes **potentiated synaptic transmission** with **higher postsynaptic calcium**.',
     w: {
       'hippocampal neurons involved in memory': 'Hippocampal synaptic plasticity underlies learning.',
@@ -747,7 +747,7 @@ export default [
   },
   {
     id: 'uwc_ne265', src: 'MWNE-265', chapter: 'uwc-ne-inf', tag: 'Congenital toxoplasmosis: in utero',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 2-month-old boy has irritability, vomiting, a **head circumference at the 96th percentile**, **hepatosplenomegaly** and hypotonia. He has **white-yellow chorioretinal lesions** and MRI shows **enlarged ventricles with scattered calcifications**.',
     w: {
       'head circumference at the 96th percentile': 'A large head reflects hydrocephalus.',

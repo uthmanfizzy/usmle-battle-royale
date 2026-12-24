@@ -57,7 +57,7 @@ export default [
   },
   {
     id: 'uwc_ca030', src: 'CA-030', chapter: 'uwc-ca-valve', tag: 'Rheumatic mitral stenosis',
-    ask: 'What most likely caused the valve finding?',
+    ask: 'What caused the valve finding?',
     s: 'A 42-year-old woman with a **long-standing diastolic murmur** dies of a **left MCA stroke**. At autopsy the mitral leaflets are **fibrotic and thickened, with fused commissures** and a narrowed opening.',
     w: {
       'long-standing diastolic murmur': 'Mitral stenosis gives a diastolic rumble.',
@@ -133,7 +133,7 @@ export default [
   },
   {
     id: 'uwc_ca147', src: 'CA-147', chapter: 'uwc-ca-valve', tag: 'Mitral stenosis haemodynamics',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 38-year-old woman has months of **worsening exercise tolerance**, now dyspnea with mild exertion. Catheterization results are shown.',
     w: {
       'worsening exercise tolerance': 'Progressive pulmonary congestion.',
@@ -185,7 +185,7 @@ export default [
   },
   {
     id: 'uwc_ca453', src: 'CA-453', chapter: 'uwc-ca-valve', tag: 'Ortner syndrome',
-    ask: 'What is the most likely cause of her hoarseness?',
+    ask: 'Most likely cause of her hoarseness?',
     s: 'A 34-year-old Asian woman has exertional dyspnea, edema and PND, and **recent hoarseness**. She has a **loud S1** and a **mid-diastolic rumble at the apex**.',
     w: {
       'recent hoarseness': 'Compression of the left recurrent laryngeal nerve.',
@@ -239,7 +239,7 @@ export default [
   // ── Aortic stenosis and outflow ─────────────────────────────────────────
   {
     id: 'uwc_ca596', src: 'CA-596', chapter: 'uwc-ca-valve', tag: 'Calcific aortic stenosis',
-    ask: 'What is the most likely cause of these findings?',
+    ask: 'Most likely cause?',
     s: 'A **74-year-old hypertensive man** has no symptoms. Sounds at the base (shown) are a **crescendo-decrescendo systolic murmur at the right upper sternal border**.',
     w: {
       '74-year-old hypertensive man': 'Age-related calcific aortic valve disease.',
@@ -444,7 +444,7 @@ export default [
   },
   {
     id: 'uwc_ca113', src: 'CA-113', chapter: 'uwc-ca-valve', tag: 'Pulmonic stenosis',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 35-year-old woman in her **second trimester** is tired. She was **told of a heart murmur in childhood**. She has a **grade 3/6 midsystolic murmur at the left upper sternal border** and a **widely split S2**.',
     w: {
       'second trimester': 'Higher blood volume in pregnancy makes flow murmurs louder.',
@@ -472,7 +472,7 @@ export default [
   // ── Aortic regurgitation ────────────────────────────────────────────────
   {
     id: 'uwc_ca173', src: 'CA-173', chapter: 'uwc-ca-valve', tag: 'Aortic regurgitation signs',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 46-year-old man has an **uncomfortable awareness of his heartbeat at night**, reduced by lying on his right side, and mild exertional dyspnea. He has **bounding femoral pulses** and his **head bobs with each pulse**.',
     w: {
       'uncomfortable awareness of his heartbeat at night': 'A large stroke volume from a volume-overloaded LV.',
@@ -624,7 +624,7 @@ export default [
   // ── Mitral and tricuspid regurgitation ─────────────────────────────────
   {
     id: 'uwc_ca580', src: 'CA-580', chapter: 'uwc-ca-valve', tag: 'Mitral regurgitation',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 54-year-old woman has exertional dyspnea, **orthopnea** and palpitations. Left heart pressure tracings (shown) have **tall v waves in the left atrial (wedge) tracing**.',
     w: {
       'orthopnea': 'Pulmonary congestion from raised left atrial pressure.',
@@ -755,7 +755,7 @@ export default [
   },
   {
     id: 'uwc_ca675', src: 'CA-675', chapter: 'uwc-ca-valve', tag: 'Mitral valve prolapse',
-    ask: 'What is the most likely cause of his murmur?',
+    ask: 'Most likely cause of his murmur?',
     s: 'A 19-year-old man is **tall with long arms and fingers**, **myopic**, with **down-slanting eyes and a small jaw**. He has a **late systolic murmur at the apex**.',
     w: {
       'tall with long arms and fingers': 'Long limbs and fingers: a Marfan habitus.',
@@ -781,7 +781,7 @@ export default [
   },
   {
     id: 'uwc_ca605', src: 'CA-605', chapter: 'uwc-ca-valve', tag: 'Rheumatic mitral regurgitation',
-    ask: 'What is the most likely cause of her symptoms?',
+    ask: 'Most likely cause?',
     s: 'A 23-year-old woman from **Cambodia** has exertional dyspnea and dry cough. She had **swollen knees as a child**. The apical heart sounds (audio) have a **holosystolic murmur**.',
     w: {
       'Cambodia': 'Rheumatic heart disease is common in Southeast Asia.',
@@ -830,7 +830,7 @@ export default [
   },
   {
     id: 'uwc_ca646', src: 'CA-646', chapter: 'uwc-ca-valve', tag: 'Pacemaker tricuspid regurgitation',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'An 82-year-old woman had a **pacemaker for sick sinus syndrome 6 weeks ago**. She now has **neck pulsations, leg edema and a tender, pulsating liver**, with clear lungs.',
     w: {
       'pacemaker for sick sinus syndrome 6 weeks ago': 'A right ventricular lead crosses the tricuspid valve.',
@@ -933,7 +933,7 @@ export default [
   },
   {
     id: 'uwc_ca150', src: 'CA-150', chapter: 'uwc-ca-valve', tag: 'Endocarditis predisposition',
-    ask: 'What most likely predisposed him?',
+    ask: 'What predisposed him?',
     s: 'A 53-year-old man from Eastern Europe has **2 weeks of fever and weakness**, then dyspnea. He was told long ago he had **heart disease**. He dies; autopsy shows **large, crumbly masses destroying the mitral cusps**.',
     w: {
       '2 weeks of fever and weakness': 'Subacute bacterial endocarditis.',

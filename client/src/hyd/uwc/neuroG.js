@@ -177,7 +177,7 @@ export default [
   },
   {
     id: 'uwc_ne210', src: 'MWNE-210', chapter: 'uwc-ne-inf', tag: 'HSV encephalitis: temporal lobes',
-    ask: 'Which infection most likely caused this?',
+    ask: 'Which infection caused this?',
     s: 'A 9-year-old girl has 3 days of **fever and worsening headache**, then a **generalized seizure**, **confusion** and **speech with wrong word choices**. She dies; autopsy shows **bilateral hemorrhagic necrosis of the inferior and medial temporal lobes**.',
     w: {
       'fever and worsening headache': 'Fever with headache suggests CNS infection.',
@@ -257,7 +257,7 @@ export default [
   },
   {
     id: 'uwc_ne214', src: 'MWNE-214', chapter: 'uwc-ne-anat', tag: 'Bell palsy: less tear production',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 51-year-old diabetic woman has 12 hours of **right facial heaviness**. She cannot smile, puff her cheeks, **raise her eyebrows or close her eyes tightly** on the right, and the **right nasolabial fold is flat**.',
     w: {
       'right facial heaviness': 'Sudden one-sided facial weakness suggests Bell palsy.',
@@ -309,7 +309,7 @@ export default [
   },
   {
     id: 'uwc_ne216', src: 'MWNE-216', chapter: 'uwc-ne-vasc', tag: 'PCA stroke: hemisensory loss',
-    ask: 'Which additional finding is most likely?',
+    ask: 'Most likely additional finding?',
     s: 'A 70-year-old woman has a day of **bumping into objects on the left** and **left homonymous hemianopia with macular sparing**. CT shows an **infarct in the right occipital cortex and thalamus**.',
     w: {
       'bumping into objects on the left': 'She has lost her left visual field.',
@@ -383,7 +383,7 @@ export default [
   },
   {
     id: 'uwc_ne219', src: 'MWNE-219', chapter: 'uwc-ne-rx', tag: 'Propofol: redistribution',
-    ask: 'What most likely explains his rapid recovery?',
+    ask: 'What best explains his rapid recovery?',
     s: 'A 24-year-old man has an anterior shoulder dislocation reduced under **a single IV bolus of propofol**. He is **alert several minutes later**.',
     w: {
       'a single IV bolus of propofol': 'Propofol is highly lipophilic and enters the brain quickly.',
@@ -537,7 +537,7 @@ export default [
   },
   {
     id: 'uwc_ne225', src: 'MWNE-225', chapter: 'uwc-ne-seiz', tag: 'Narcolepsy: low CSF hypocretin',
-    ask: 'Which CSF compound is most likely abnormal?',
+    ask: 'Which CSF compound is abnormal?',
     s: 'A 24-year-old man has had **excessive daytime sleepiness since age 12**, **brief weakness with head nodding or knee buckling triggered by laughing or crying**, **inability to move after waking**, and **vivid dreams**.',
     w: {
       'excessive daytime sleepiness since age 12': 'Lifelong daytime sleepiness is the core narcolepsy symptom.',
@@ -563,7 +563,7 @@ export default [
   },
   {
     id: 'uwc_ne226', src: 'MWNE-226', chapter: 'uwc-ne-vasc', tag: 'Hemiballism: subthalamic nucleus',
-    ask: 'Which brain area is most likely injured?',
+    ask: 'Which brain area is injured?',
     s: 'A 72-year-old man with **long-standing hypertension and diabetes** has sudden **wild, large-amplitude, flinging movements of his right arm**; his arm "threw the remote across the room".',
     w: {
       'long-standing hypertension and diabetes': 'These raise the risk of small lacunar strokes.',
@@ -638,7 +638,7 @@ export default [
   },
   {
     id: 'uwc_ne229', src: 'MWNE-229', chapter: 'uwc-ne-dev', tag: 'Dandy-Walker malformation',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 2-year-old boy has **slow motor milestones**, irritability and a **head circumference at the 95th percentile**. CT shows a **small cerebellar vermis with a large cystic fourth ventricle and enlarged posterior fossa**.',
     w: {
       'slow motor milestones': 'Developmental delay is a common presentation.',
@@ -663,7 +663,7 @@ export default [
   },
   {
     id: 'uwc_ne230', src: 'MWNE-230', chapter: 'uwc-ne-trauma', tag: 'Vertebral artery dissection',
-    ask: 'Imaging will most likely show dissection of which artery?',
+    ask: 'Which artery is dissected?',
     s: 'After a car crash, a 30-year-old man has a **right C2 transverse foramen fracture**. He then develops **dizziness, hoarseness, right ptosis and miosis, nystagmus**, **pain and temperature loss on the right face and left body**, and **right-hand ataxia**.',
     w: {
       'right C2 transverse foramen fracture': 'The vertebral artery runs through the transverse foramina.',
@@ -690,7 +690,7 @@ export default [
   },
   {
     id: 'uwc_ne231', src: 'MWNE-231', chapter: 'uwc-ne-seiz', tag: 'Focal seizure: structural lesion',
-    ask: 'His seizure most suggests which underlying process?',
+    ask: 'Which process underlies his seizure?',
     s: 'A 40-year-old man with **past football concussions** has had **brief right hand twitching** for months. Today it **spread up the right arm and then to the whole body** with loss of consciousness. He has **mild right grip weakness** afterward.',
     w: {
       'past football concussions': 'Prior head injury can leave a cortical scar.',
@@ -716,7 +716,7 @@ export default [
   },
   {
     id: 'uwc_ne233', src: 'MWNE-233', chapter: 'uwc-ne-degen', tag: 'Vascular dementia: scattered lesions',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 75-year-old man has 6 months of **memory loss and confusion**: he **cannot manage his finances and gets lost** in his neighborhood. T2 MRI shows **many white matter hyperintensities in several lobes and bilateral thalamic lesions**.',
     w: {
       'memory loss and confusion': 'Fairly rapid cognitive decline suggests a vascular cause.',
@@ -741,7 +741,7 @@ export default [
   },
   {
     id: 'uwc_ne234', src: 'MWNE-234', chapter: 'uwc-ne-dev', tag: 'BH4 deficiency: low serotonin',
-    ask: 'Which substance is most likely deficient?',
+    ask: 'Which substance is deficient?',
     s: 'A 5-month-old boy who recently immigrated has **developmental delay**: he cannot push up on his forearms or recognize his parents. Testing shows **impaired tetrahydrobiopterin synthesis**.',
     w: {
       'developmental delay': 'Low neurotransmitters impair brain development.',

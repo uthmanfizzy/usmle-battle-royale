@@ -4,7 +4,7 @@
 export default [
   {
     id: 'uwc_ne267', src: 'MWNE-267', chapter: 'uwc-ne-vasc', tag: 'Preterm IVH: germinal matrix',
-    ask: 'What is the most likely source of the bleeding?',
+    ask: 'Most likely source of the bleeding?',
     s: 'A 4-day-old infant **born at 30 weeks weighing 1,200 g** becomes **hypotonic, lethargic, with a high-pitched cry and tense fontanelles**. Ultrasound shows **blood in the lateral ventricles**.',
     w: {
       'born at 30 weeks weighing 1,200 g': 'Prematurity under 32 weeks or 1,500 g is the main risk for IVH.',
@@ -30,7 +30,7 @@ export default [
   {
     id: 'uwc_ne268', src: 'MWNE-268', chapter: 'uwc-ne-nm', tag: 'Guillain-Barre: endoneurial inflammation',
     ask: 'His condition is most likely associated with what?',
-    s: 'A 32-year-old man has a week of **weakness and tingling rising from his feet to his knees**, worsening daily, after a **respiratory infection 2 weeks ago**. He has **distal more than proximal leg weakness** and **absent knee reflexes**.',
+    s: '32-year-old man: a week of **weakness and tingling rising from his feet to his knees**, worsening daily, after a **respiratory infection 2 weeks ago**. He has **distal more than proximal leg weakness** and **absent knee reflexes**.',
     w: {
       'weakness and tingling rising from his feet to his knees': 'Ascending weakness over days is classic Guillain-Barre.',
       'respiratory infection 2 weeks ago': 'A recent infection triggers molecular mimicry.',
@@ -84,7 +84,7 @@ export default [
   },
   {
     id: 'uwc_ne271', src: 'MWNE-271', chapter: 'uwc-ne-anat', tag: 'Dialysis carpal tunnel',
-    ask: 'What is the most likely underlying mechanism?',
+    ask: 'Most likely underlying mechanism?',
     s: 'A 43-year-old woman on **hemodialysis** has **pain and tingling in the first three digits of both hands, worse at night**, with **reduced sensation over the palmar thumb, index, middle and radial ring finger**.',
     w: {
       'hemodialysis': 'Dialysis-related amyloid (beta-2 microglobulin) narrows the carpal tunnel.',
@@ -109,7 +109,7 @@ export default [
   },
   {
     id: 'uwc_ne272', src: 'MWNE-272', chapter: 'uwc-ne-vasc', tag: 'Vitamin A toxicity: pseudotumor',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 35-year-old woman with **eccentric dietary habits** has weeks of **headaches with vomiting**, **papilledema**, **dry skin and hepatomegaly**. Head CT shows **no mass or bleed**.',
     w: {
       'eccentric dietary habits': 'Unusual diets or supplements can cause vitamin excess.',
@@ -137,7 +137,7 @@ export default [
   },
   {
     id: 'uwc_ne274', src: 'MWNE-274', chapter: 'uwc-ne-vasc', tag: 'Subarachnoid hemorrhage: berry aneurysm',
-    ask: 'What is the most likely cause?',
+    ask: 'Most likely cause?',
     s: 'A 43-year-old woman has a **sudden severe headache**. She has **no focal weakness**. CT shows **blood in the cisterns and sulci**.',
     w: {
       'sudden severe headache': 'A thunderclap headache is classic subarachnoid hemorrhage.',
@@ -193,7 +193,7 @@ export default [
   },
   {
     id: 'uwc_ne276', src: 'MWNE-276', chapter: 'uwc-ne-onc', tag: 'Medulloblastoma',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 5-year-old boy has **morning headaches with vomiting** and is **wobbly on his feet** for 2 weeks. MRI shows a **solid midline posterior fossa mass**; biopsy shows **sheets of small blue cells with many mitoses**.',
     w: {
       'morning headaches with vomiting': 'These suggest raised intracranial pressure from hydrocephalus.',
@@ -221,8 +221,8 @@ export default [
   },
   {
     id: 'uwc_ne277', src: 'MWNE-277', chapter: 'uwc-ne-anat', tag: 'Post-hernia repair: ilioinguinal',
-    ask: 'Blocking which nerve will most likely relieve his symptoms?',
-    s: 'A 24-year-old man has **burning groin pain since inguinal hernia mesh repair**. **Light touch of the upper medial thigh or upper scrotum causes burning**. **Cremasteric reflex is normal**. The entrapped nerve passes through the **superficial ring with the spermatic cord**.',
+    ask: 'Which nerve block would relieve symptoms?',
+    s: '24-year-old man: **burning groin pain since inguinal hernia mesh repair**. **Light touch of the upper medial thigh or upper scrotum causes burning**. **Cremasteric reflex is normal**. The entrapped nerve passes through the **superficial ring with the spermatic cord**.',
     w: {
       'burning groin pain since inguinal hernia mesh repair': 'Nerves of the groin can be caught during hernia repair.',
       'Light touch of the upper medial thigh or upper scrotum causes burning': 'This is the ilioinguinal sensory area.',
@@ -273,7 +273,7 @@ export default [
   },
   {
     id: 'uwc_ne279', src: 'MWNE-279', chapter: 'uwc-ne-anat', tag: 'Chest wall cancer pain: intercostal block',
-    ask: 'What is the best nerve block target?',
+    ask: 'Best nerve block target?',
     s: 'A 64-year-old woman has lung cancer **invading the pleura and the 4th and 5th ribs**, with **severe chest wall pain worse with movement or cough** and **chest wall tenderness**. Opioids caused too much sedation.',
     w: {
       'invading the pleura and the 4th and 5th ribs': 'The parietal pleura and ribs are supplied by intercostal nerves.',
@@ -401,7 +401,7 @@ export default [
   },
   {
     id: 'uwc_ne285', src: 'MWNE-285', chapter: 'uwc-ne-rx', tag: 'Morphine: potassium efflux',
-    ask: 'What is the most likely direct effect of morphine on spinal neurons?',
+    ask: 'Most likely direct effect of morphine on spinal neurons?',
     s: 'A 44-year-old woman with **painful vertebral breast cancer metastases** is started on **oral morphine**.',
     w: {
       'painful vertebral breast cancer metastases': 'Bone metastases cause severe pain needing opioids.',
@@ -625,8 +625,8 @@ export default [
   },
   {
     id: 'uwc_ne296', src: 'MWNE-296', chapter: 'uwc-ne-vasc', tag: 'Amyloid angiopathy: lobar bleeds',
-    ask: 'What does he most likely have?',
-    s: 'A **75-year-old man** has an hour of visual trouble and right hemisensory loss. CT shows **multiple small lobar hemorrhages of different ages** in the occipital and parietal lobes and an **acute left parieto-occipital bleed**. He had a **frontal lobe hemorrhage 2 years ago** and takes no anticoagulants.',
+    ask: 'Most likely diagnosis?',
+    s: 'A **75-year-old man** taking no anticoagulants develops visual symptoms and right hemisensory loss over an hour. CT: **multiple small lobar hemorrhages of different ages** and an **acute left parieto-occipital bleed**. History of **frontal lobe hemorrhage 2 years ago**.',
     w: {
       '75-year-old man': 'Amyloid angiopathy is common in the elderly.',
       'multiple small lobar hemorrhages of different ages': 'Repeated cortical bleeds are typical of amyloid angiopathy.',
@@ -704,7 +704,7 @@ export default [
   },
   {
     id: 'uwc_ne300', src: 'MWNE-300', chapter: 'uwc-ne-onc', tag: 'Hydrocephalus: aqueduct block',
-    ask: 'What is the most likely site of obstruction?',
+    ask: 'Most likely site of obstruction?',
     s: 'A 9-year-old girl has weeks of **worsening headaches, lethargy and vomiting**. CT shows a **mass**, **enlarged lateral and third ventricles** and a **normal-sized fourth ventricle**.',
     w: {
       'worsening headaches, lethargy and vomiting': 'These are signs of raised intracranial pressure.',

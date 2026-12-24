@@ -155,7 +155,7 @@ export default [
   {
     id: 'uwc_im072', src: 'IM-072', chapter: 'uwc-im-cells', tag: 'Germinal centres',
     ask: 'What are the main cells in these structures doing?',
-    s: 'An 8-year-old boy has **fever and sore throat for several days** with **enlarged, exudative tonsils** and **tender anterior neck nodes**. A node image is shown; **arrows mark structures larger and more numerous than normal**.',
+    s: '8-year-old boy: **fever and sore throat for several days** with **enlarged, exudative tonsils** and **tender anterior neck nodes**. A node image is shown; **arrows mark structures larger and more numerous than normal**.',
     w: {
       'fever and sore throat for several days': 'Bacterial pharyngitis (no cough or runny nose).',
       'enlarged, exudative tonsils': 'Exudative tonsillitis, typical of streptococcal pharyngitis.',
@@ -693,7 +693,7 @@ export default [
   },
   {
     id: 'uwc_im035', src: 'IM-035', chapter: 'uwc-im-innate', tag: 'Hereditary angioedema',
-    ask: 'Which test is most likely abnormal?',
+    ask: 'Which test is abnormal?',
     s: 'A 7-year-old boy has had **sudden facial swelling for 2 hours**, with **past episodes that cleared on their own in a few days**. **No itching, pain or redness.** The cheeks, lips and tongue have **nonpitting edema**.',
     w: {
       'sudden facial swelling for 2 hours': 'Angioedema: swelling of the deep skin and mucosa.',

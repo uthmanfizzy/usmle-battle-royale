@@ -6,8 +6,8 @@
 export default [
   {
     id: 'uwc_ps155', src: 'MWPS-155', chapter: 'uwc-ps-anx', tag: 'Social anxiety disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 16-year-old girl with stomachaches has missed over 10 school days. She **worried for weeks about a party**, then hyperventilated and did not go. She is **"just very shy"** and **afraid of being embarrassed or "looking stupid"** around others. She makes little eye contact.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 16-year-old avoids eye contact and missed over 10 school days with stomachaches. She **worried for weeks about a party**, hyperventilated and stayed home. She is **"just very shy"** and **afraid of being embarrassed or "looking stupid"** around others.',
     w: {
       'worried for weeks about a party': 'Anticipatory anxiety and avoidance of social events are typical.',
       '"just very shy"': 'Normal shyness does not cause this degree of distress and avoidance.',
@@ -33,8 +33,8 @@ export default [
   },
   {
     id: 'uwc_ps156', src: 'MWPS-156', chapter: 'uwc-ps-child', tag: 'Adult ADHD',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 35-year-old man was fired for poor work at a data entry job. His girlfriend is upset by his **lateness and forgetfulness**. His problems **date back to childhood behavioral problems at school**. He is **disorganized**, procrastinates and **jumps to another project** before finishing. He is restless and easily distracted.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 35-year-old loses his job. His girlfriend reports **lateness and forgetfulness**. Symptoms **date back to childhood behavioral problems at school**. Restless, distractible and **disorganized**, he procrastinates and **jumps to another project** before finishing.',
     w: {
       'lateness and forgetfulness': 'Forgetfulness and poor time management are inattentive symptoms.',
       'date back to childhood behavioral problems at school': 'ADHD requires symptoms starting in childhood, before age 12.',
@@ -86,8 +86,8 @@ export default [
   },
   {
     id: 'uwc_ps158', src: 'MWPS-158', chapter: 'uwc-ps-somatic', tag: 'Factitious disorder',
-    ask: 'Which feature is most characteristic of her condition?',
-    s: 'A 40-year-old **traveling nurse** has new red sores on her arm. She has had **similar lesions many times**, with cultures **growing Escherichia coli**, and needed IV antibiotics for cellulitis. She says, "None of them can tell me what\'s going on." She lives alone.',
+    ask: 'Which feature characterizes this disorder?',
+    s: 'A 40-year-old **traveling nurse** with new arm sores reports **similar lesions many times**, cultures **growing Escherichia coli** and prior IV antibiotics for cellulitis. She lives alone and says doctors cannot explain her illness.',
     w: {
       'traveling nurse': 'Medical knowledge and changing doctors are common in factitious disorder.',
       'similar lesions many times': 'Recurrent unexplained illness suggests self-induced disease.',
@@ -111,7 +111,7 @@ export default [
   },
   {
     id: 'uwc_ps159', src: 'MWPS-159', chapter: 'uwc-ps-anx', tag: 'Anxiety from a medical condition',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 40-year-old woman who was **"never a particularly anxious person"** has 3 months of anxiety and insomnia and has **lost 5 lb without trying**. BP 130/90, **pulse 112**. She is restless with **warm, moist skin and hand tremor** and a **frightened stare**.',
     w: {
       '"never a particularly anxious person"': 'New anxiety in midlife suggests a medical or substance cause.',
@@ -139,8 +139,8 @@ export default [
   },
   {
     id: 'uwc_ps160', src: 'MWPS-160', chapter: 'uwc-ps-rx', tag: 'Lithium toxicity: NSAID',
-    ask: 'A drug interaction with which medication most likely caused this?',
-    s: 'A 39-year-old woman on the **same lithium dose for 10 years** is confused. She started **several daily doses of a new drug after a dental extraction**. She has vomiting and diarrhea, is oriented to self only, and has **coarse tremors** and a **mildly ataxic gait**.',
+    ask: 'Which drug interacted with lithium?',
+    s: 'A 39-year-old woman on the **same lithium dose for 10 years** takes **several daily doses of a new drug after a dental extraction**. She develops vomiting, diarrhea, confusion, **coarse tremors** and a **mildly ataxic gait**.',
     w: {
       'same lithium dose for 10 years': 'A stable dose means something new raised her lithium level.',
       'several daily doses of a new drug after a dental extraction': 'Painkillers after dental work are often NSAIDs.',
@@ -165,7 +165,7 @@ export default [
   },
   {
     id: 'uwc_ps161', src: 'MWPS-161', chapter: 'uwc-ps-rx', tag: 'SSRI: sexual dysfunction',
-    ask: 'What is the most likely side effect of his depression treatment?',
+    ask: 'Most likely side effect of his depression treatment?',
     s: 'A 55-year-old man has major depression treated with **sertraline for 4 months**, plus controlled hypertension and diet-controlled diabetes. Vitals and exam are normal.',
     w: {
       'sertraline for 4 months': 'SSRIs are well tolerated but commonly cause sexual side effects.',
@@ -191,7 +191,7 @@ export default [
   },
   {
     id: 'uwc_ps162', src: 'MWPS-162', chapter: 'uwc-ps-rx', tag: 'Olanzapine: metabolic monitoring',
-    ask: 'Which study should be obtained at her 3-month checkup?',
+    ask: 'Which test at 3-month follow-up?',
     s: 'A 26-year-old woman believes **transmitters are broadcasting her thoughts** to a government agency plotting to kill her, and talks to someone not present. She is a thin smoker with no medical history. She improves and is **discharged on olanzapine**.',
     w: {
       'transmitters are broadcasting her thoughts': 'Thought broadcasting and persecutory delusions are psychotic symptoms.',
@@ -216,7 +216,7 @@ export default [
   },
   {
     id: 'uwc_ps163', src: 'MWPS-163', chapter: 'uwc-ps-child', tag: 'Language delay at 18 months',
-    ask: 'What is the most appropriate response to the mother?',
+    ask: 'Most appropriate response to the mother?',
     s: 'An **18-month-old girl** babbles **"bababa"** and only last week started **saying "mama"**. She points at what she wants, **retrieves objects when asked**, walks, **imitates her parents** and happily shows her father her drawing.',
     w: {
       '18-month-old girl': 'At 18 months a child should say several words beyond "mama" and "dada".',
@@ -243,8 +243,8 @@ export default [
   },
   {
     id: 'uwc_ps164', src: 'MWPS-164', chapter: 'uwc-ps-mood', tag: 'Depression with psychotic features',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 45-year-old man has a month of depression, restlessness, poor concentration, poor sleep and appetite and **10-lb weight loss**, with no prior history. He says he is **responsible for "all the evil in the world"** and for a week has **heard a voice saying he does not deserve to live**.',
+    ask: 'Most likely diagnosis?',
+    s: 'A 45-year-old has a month of first-onset depression, insomnia, poor appetite, poor focus and **10-lb weight loss**. He feels **responsible for "all the evil in the world"** and for a week has **heard a voice saying he does not deserve to live**.',
     w: {
       '10-lb weight loss': 'Weight loss adds to the symptoms of a major depressive episode.',
       'responsible for "all the evil in the world"': 'Mood-congruent delusions of guilt suggest psychotic depression.',
@@ -296,8 +296,8 @@ export default [
   },
   {
     id: 'uwc_ps166', src: 'MWPS-166', chapter: 'uwc-ps-anx', tag: 'Panic disorder: SSRI',
-    ask: 'What is the most appropriate pharmacotherapy?',
-    s: 'A 28-year-old man has 6 months of attacks that **"come out of nowhere"** with light-headedness, sweating, shaking and nausea. He now **worries he will have one at work or driving**. He drinks **4-5 drinks 3 times a week** to "take my mind off things." Workup is normal.',
+    ask: 'Preferred pharmacotherapy?',
+    s: 'A 28-year-old has 6 months of attacks that **"come out of nowhere"** with dizziness, sweating, tremor and nausea. He **worries he will have one at work or driving** and consumes **4-5 drinks 3 times a week** to cope. Normal workup.',
     w: {
       '"come out of nowhere"': 'Unexpected attacks are the hallmark of panic disorder.',
       'worries he will have one at work or driving': 'Worry about future attacks completes the diagnosis.',
@@ -348,7 +348,7 @@ export default [
   },
   {
     id: 'uwc_ps168', src: 'MWPS-168', chapter: 'uwc-ps-subst', tag: 'Stages of change: preparation',
-    ask: 'Which stage of change best describes him?',
+    ask: 'Which stage of change?',
     s: 'A 63-year-old man drinking 6 beers a day was told to seek help. He now says, **"I know my alcohol use has gotten out of hand"** and **"I have made an appointment with a counselor to talk about my options."**',
     w: {
       '"I know my alcohol use has gotten out of hand"': 'He has moved past denial and admits the problem.',
@@ -399,8 +399,8 @@ export default [
   },
   {
     id: 'uwc_ps170', src: 'MWPS-170', chapter: 'uwc-ps-mood', tag: 'Screen for mania before antidepressant',
-    ask: 'What is most important to assess before starting treatment?',
-    s: 'A 30-year-old man has 4 weeks of severe depression, sleeping 12 hours a day. In a past episode he felt **"really good and energetic" after a few days of sertraline** and **stopped it a week later** as he felt he did not need it.',
+    ask: 'What should be assessed before treatment?',
+    s: 'A 30-year-old man with 4 weeks of severe depression sleeps 12 hours daily. Previously he felt **"really good and energetic" after a few days of sertraline** and **stopped it a week later**.',
     w: {
       '"really good and energetic" after a few days of sertraline': 'An unusually fast, energized response to an antidepressant suggests hypomania.',
       'stopped it a week later': 'Feeling no need for treatment can reflect a switch into a mood elevation.',
@@ -424,8 +424,8 @@ export default [
   },
   {
     id: 'uwc_ps171', src: 'MWPS-171', chapter: 'uwc-ps-somatic', tag: 'Bulimia nervosa',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 26-year-old woman eats a **large pizza and two large bags of chips in one sitting** several times a week, feels ashamed of losing control, then **fasts** and **exercises 2-3 hours a day**. Her **BMI is 23.7** but she **insists she is overweight**.',
+    ask: 'Most likely diagnosis?',
+    s: 'Several times weekly, a 26-year-old uncontrollably eats a **large pizza and two large bags of chips in one sitting**. Ashamed, she **fasts** and **exercises 2-3 hours a day**. Her **BMI is 23.7** but she **insists she is overweight**.',
     w: {
       'large pizza and two large bags of chips in one sitting': 'Recurrent binges with loss of control are core to bulimia.',
       'fasts': 'Fasting after binges is a compensatory behavior.',
@@ -452,7 +452,7 @@ export default [
   },
   {
     id: 'uwc_ps172', src: 'MWPS-172', chapter: 'uwc-ps-somatic', tag: 'Binge eating disorder',
-    ask: 'What best explains her eating habits?',
+    ask: 'What explains her eating behavior?',
     s: 'A 38-year-old woman exercises weekly and eats balanced meals but **loses control** several times a week, **eating an entire pizza or large bag of chips**. "I\'m not even hungry... I feel so guilty afterward." She smokes marijuana weekly. **BMI 23.4**.',
     w: {
       'loses control': 'Loss of control during binges is required for binge eating disorder.',
@@ -477,7 +477,7 @@ export default [
   },
   {
     id: 'uwc_ps173', src: 'MWPS-173', chapter: 'uwc-ps-anx', tag: 'Panic disorder',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 24-year-old woman has months of episodes of **chest pain, palpitations, dyspnea, sweating and hand paresthesias** that **last 5-10 minutes**. She **constantly worries about when and where** the next will happen. Two ED workups, including ECG and thyroid tests, were normal.',
     w: {
       'chest pain, palpitations, dyspnea, sweating and hand paresthesias': 'Several sudden physical symptoms together make a panic attack.',
@@ -503,8 +503,8 @@ export default [
   },
   {
     id: 'uwc_ps174', src: 'MWPS-174', chapter: 'uwc-ps-anx', tag: 'Depersonalization/derealization disorder',
-    ask: 'What is the most likely diagnosis?',
-    s: 'A 17-year-old girl has 2 years of episodes where she seems **"lost in her own world,"** more since a breakup. She says, **"I feel numb, like I\'m in a fog or a dream"** and **"as if things are happening to someone else."** Neurologic exam is normal and she has no psychosis.',
+    ask: 'Most likely diagnosis?',
+    s: 'For 2 years a 17-year-old seems **"lost in her own world,"** especially since a breakup. She says **"I feel numb, like I\'m in a fog or a dream"** and **"as if things are happening to someone else."** Normal neurologic exam; no psychosis.',
     w: {
       '"lost in her own world,"': 'Recurrent episodes of detachment suggest a dissociative disorder.',
       '"I feel numb, like I\'m in a fog or a dream"': 'A sense of unreality of the surroundings is derealization.',
@@ -529,8 +529,8 @@ export default [
   },
   {
     id: 'uwc_ps175', src: 'MWPS-175', chapter: 'uwc-ps-subst', tag: 'Opioids: physical dependence',
-    ask: 'What best describes her condition?',
-    s: 'An 18-year-old woman has taken hydrocodone 4 times a day for 5 months after spine surgery, with **good pain control**. When she tries to stop she gets **rhinorrhea, lacrimation and vomiting**. She **cut down to 3 times daily** and is frustrated she cannot stop. Drug screen and monitoring database are clean.',
+    ask: 'What explains this?',
+    s: 'An 18-year-old takes hydrocodone 4 times daily for 5 months after spine surgery with **good pain control**. She **cut down to 3 times daily** but stopping causes **rhinorrhea, lacrimation and vomiting**. Drug screen and prescription records are unremarkable.',
     w: {
       'good pain control': 'Adequate pain relief without dose escalation argues against tolerance.',
       'rhinorrhea, lacrimation and vomiting': 'Withdrawal symptoms on stopping show physical dependence.',
@@ -553,7 +553,7 @@ export default [
   },
   {
     id: 'uwc_ps176', src: 'MWPS-176', chapter: 'uwc-ps-rx', tag: 'Drug-induced parkinsonism: benztropine',
-    ask: 'What is the best treatment for his current symptoms?',
+    ask: 'Best treatment for his current symptoms?',
     s: 'A 35-year-old man treated for psychosis returns **3 weeks later** with **generalized muscle stiffness** and **shaking of his right hand**. Temperature is 36.7 C and vitals are normal. He is alert and oriented with mild paranoia.',
     w: {
       '3 weeks later': 'Drug-induced parkinsonism usually appears weeks after starting an antipsychotic.',
@@ -604,7 +604,7 @@ export default [
   },
   {
     id: 'uwc_ps178', src: 'MWPS-178', chapter: 'uwc-ps-rx', tag: 'Lithium: hypothyroidism',
-    ask: 'Which drug is the most likely culprit?',
+    ask: 'Most likely drug?',
     s: 'A 36-year-old woman with past depressions was hospitalized 2 years ago after **nights without sleep** believing she could **"end global poverty and climate change."** On the same regimen since, she has new **constipation, dry skin, hair loss** and **weight gain**. **Pulse 55**.',
     w: {
       'nights without sleep': 'Reduced need for sleep is a manic symptom.',
@@ -633,7 +633,7 @@ export default [
   },
   {
     id: 'uwc_ps179', src: 'MWPS-179', chapter: 'uwc-ps-somatic', tag: 'Somatic symptom disorder: regular visits',
-    ask: 'What is the most appropriate next step?',
+    ask: 'Most appropriate next step?',
     s: 'A 43-year-old woman has **chronic abdominal pain since adolescence** that is ruining her life; she **worries previous physicians missed something**. She has had 3 admissions, **several CT scans and an exploratory laparotomy** without a cause. Exam and labs are normal.',
     w: {
       'chronic abdominal pain since adolescence': 'Long-standing unexplained symptoms suggest somatic symptom disorder.',
@@ -660,8 +660,8 @@ export default [
   },
   {
     id: 'uwc_ps180', src: 'MWPS-180', chapter: 'uwc-ps-anx', tag: 'PTSD: SSRI',
-    ask: 'What is the most appropriate pharmacotherapy?',
-    s: 'A 28-year-old man back from military duty has severe insomnia: when he closes his eyes **he sees his friend blown up by a landmine**. He is **hypersensitive to loud sounds** and sometimes feels **he\'s back in combat and has to take cover**. He swings between tense and **detached and numb**.',
+    ask: 'Most appropriate pharmacotherapy?',
+    s: 'A 28-year-old veteran cannot sleep. With eyes closed, **he sees his friend blown up by a landmine**. He is **hypersensitive to loud sounds**, sometimes feels **he\'s back in combat and has to take cover** and alternates between tense and **detached and numb**.',
     w: {
       'he sees his friend blown up by a landmine': 'Intrusive images of a life-threatening trauma are a core PTSD symptom.',
       'hypersensitive to loud sounds': 'Hyperarousal and exaggerated startle are PTSD features.',
@@ -688,7 +688,7 @@ export default [
   },
   {
     id: 'uwc_ps181', src: 'MWPS-181', chapter: 'uwc-ps-rx', tag: 'Tardive dyskinesia',
-    ask: 'What is the most likely diagnosis?',
+    ask: 'Most likely diagnosis?',
     s: 'A 60-year-old woman with **schizophrenia on a stable regimen for years** has worsening uncontrollable movements: **facial grimacing, lip smacking** and **twisting movements of her hands and feet**. She is distrustful but has no delusions or hallucinations.',
     w: {
       'schizophrenia on a stable regimen for years': 'Years of antipsychotic exposure is the key risk for tardive dyskinesia.',

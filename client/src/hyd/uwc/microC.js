@@ -6,7 +6,7 @@
 export default [
   {
     id: 'uwc_mi077', src: 'MWMI-077', chapter: 'uwc-mi-gneg', tag: 'E coli UTI: indole-positive',
-    ask: 'Which organism is most likely?',
+    ask: 'Most likely organism?',
     s: 'An elderly catheterized woman has a febrile UTI; urine grows **lactose-fermenting, indole-positive gram-negative rods on MacConkey**.',
     w: {
       'lactose-fermenting, indole-positive gram-negative rods on MacConkey': 'Lactose-fermenting, indole-positive gram-negative rods are E coli.',
@@ -194,7 +194,7 @@ export default [
   },
   {
     id: 'uwc_mi085', src: 'MWMI-085', chapter: 'uwc-mi-virus', tag: 'CMV: heterophile-negative mono',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'After a **transfusion**, a man has a mononucleosis-like illness with atypical lymphocytes but **negative heterophile (Monospot)** testing twice and no pharyngitis.',
     w: {
       'transfusion': 'CMV can be acquired from leukocyte-containing transfused blood.',
@@ -242,7 +242,7 @@ export default [
   },
   {
     id: 'uwc_mi087', src: 'MWMI-087', chapter: 'uwc-mi-clin', tag: 'Procalcitonin: bacterial',
-    ask: 'Which serum marker is most likely elevated?',
+    ask: 'Which serum marker is elevated?',
     s: 'A woman has lobar pneumonia with **rust-colored sputum** and **neutrophil-predominant leukocytosis**.',
     w: {
       'rust-colored sputum': 'Rust-colored sputum suggests pneumococcal lobar pneumonia.',
@@ -338,7 +338,7 @@ export default [
   },
   {
     id: 'uwc_mi091', src: 'MWMI-091', chapter: 'uwc-mi-clin', tag: 'Empyema: alveolar spread',
-    ask: 'What is the most likely mechanism of this effusion?',
+    ask: 'Most likely mechanism of this effusion?',
     s: 'An elderly man with pneumonia-like symptoms has a **purulent pleural effusion** with 80 percent neutrophils (empyema).',
     w: {
       'purulent pleural effusion': 'Pus in the pleural space is empyema, usually a complication of pneumonia.',
@@ -384,7 +384,7 @@ export default [
   },
   {
     id: 'uwc_mi093', src: 'MWMI-093', chapter: 'uwc-mi-para', tag: 'Malaria: artemisinin',
-    ask: 'What is the best treatment?',
+    ask: 'Best treatment?',
     s: 'A traveler to **central Africa** has fever and a smear showing **P falciparum ring-form trophozoites**.',
     w: {
       'central Africa': 'Sub-Saharan Africa P falciparum is largely chloroquine-resistant.',
@@ -505,7 +505,7 @@ export default [
   },
   {
     id: 'uwc_mi098', src: 'MWMI-098', chapter: 'uwc-mi-virus', tag: 'Adenovirus: pharyngoconjunctival',
-    ask: 'What is the most likely cause of the outbreak?',
+    ask: 'Most likely cause of the outbreak?',
     s: 'At a summer camp, children develop **fever, pharyngitis and conjunctivitis**, resolving in a week.',
     w: {
       'fever, pharyngitis and conjunctivitis': 'Fever with pharyngitis and conjunctivitis is pharyngoconjunctival fever from adenovirus.',
@@ -786,7 +786,7 @@ export default [
   },
   {
     id: 'uwc_mi110', src: 'MWMI-110', chapter: 'uwc-mi-gneg', tag: 'Legionella: Th1 response',
-    ask: 'Which pathogen is most likely?',
+    ask: 'Most likely pathogen?',
     s: 'A man has lobar pneumonia controlled by a **Th1 response with interferon-gamma and IL-2**, implying an intracellular organism.',
     w: {
       'Th1 response with interferon-gamma and IL-2': 'A Th1/interferon-gamma response indicates an intracellular pathogen.',
@@ -879,7 +879,7 @@ export default [
   },
   {
     id: 'uwc_mi114', src: 'MWMI-114', chapter: 'uwc-mi-para', tag: 'Hydatid cyst: anaphylaxis',
-    ask: 'What is the most likely cause of death?',
+    ask: 'Most likely cause of death?',
     s: 'A woman from Kazakhstan with **dog exposure** has a **hepatic cyst** (Echinococcus); during surgical resection she suddenly dies.',
     w: {
       'dog exposure': 'Dogs are definitive hosts for Echinococcus granulosus.',

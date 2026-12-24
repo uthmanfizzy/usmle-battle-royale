@@ -66,7 +66,7 @@ export default [
   },
   {
     id: 'uwc_ho103', src: 'HO-103', chapter: 'uwc-ho-bleed', tag: 'DIC from abruption',
-    ask: 'Cause of the new bleeding?',
+    ask: 'Why new bleeding?',
     s: 'A woman at 28 weeks has intense abdominal pain, vaginal bleeding and no fetal movement. **BP 170/96**. **Tense abdomen, firm tender uterus**. US: **blood between placenta and uterine wall**, no fetal heartbeat. She then **bleeds from gums and IV sites**, with hematuria.',
     w: {
       'BP 170/96': 'Hypertension is a major risk factor for placental abruption.',
@@ -436,7 +436,7 @@ export default [
   {
     id: 'uwc_ho114', src: 'HO-114', chapter: 'uwc-ho-hb', tag: 'AIP: hemin turns off ALA synthase',
     ask: 'Hemin downregulates which enzyme?',
-    s: 'A 22-year-old woman has 5 days of **severe, poorly localized abdominal pain**, nausea and constipation, plus **anxiety, poor sleep and limb tingling**. **Several similar episodes before**. She has been **restricting her diet** to lose weight. Abdomen **soft and nontender**. **IV heme rapidly resolves her symptoms**.',
+    s: 'A 22-year-old **restricting her diet** reports 5 days of **severe, poorly localized abdominal pain**, nausea, constipation, **anxiety, poor sleep and limb tingling**. **Several similar episodes before**. Abdomen **soft and nontender**. **IV heme rapidly resolves her symptoms**.',
     w: {
       'severe, poorly localized abdominal pain': 'Neurovisceral pain is the hallmark of acute porphyria attacks.',
       'anxiety, poor sleep and limb tingling': 'Neuropsychiatric signs and neuropathy accompany AIP attacks.',
@@ -864,7 +864,7 @@ export default [
   },
   {
     id: 'uwc_ho140', src: 'HO-140', chapter: 'uwc-ho-trans', tag: 'Citrate toxicity: hypocalcemia',
-    ask: 'Cause of his current symptoms?',
+    ask: 'Cause of current symptoms?',
     s: 'A 34-year-old man with **abdominal trauma and femur fractures** who **drinks 8-12 drinks a day** is hypotensive and receives **several units of packed red cells** quickly. He then reports **tingling in his fingers and toes**. **Ionized calcium is low** (4 mg/dL).',
     w: {
       'abdominal trauma and femur fractures': 'Major trauma demands rapid, large-volume transfusion.',
@@ -1058,7 +1058,7 @@ export default [
   {
     id: 'uwc_ho146', src: 'HO-146', chapter: 'uwc-ho-lymph', tag: 'Burkitt: MYC activates transcription',
     ask: 'Process altered by the translocation?',
-    s: 'An 8-year-old boy has a **rapidly growing right lower jaw mass** with regional nodes, and **no fever or weight loss**. His family **recently emigrated from East Africa**. Biopsy: **lymphoid cells with numerous mitoses and scattered clear-cytoplasm macrophages**.',
+    s: '8-year-old boy: a **rapidly growing right lower jaw mass** with regional nodes, and **no fever or weight loss**. His family **recently emigrated from East Africa**. Biopsy: **lymphoid cells with numerous mitoses and scattered clear-cytoplasm macrophages**.',
     w: {
       'rapidly growing right lower jaw mass': 'A fast-growing jaw mass in a child is typical of endemic Burkitt.',
       'no fever or weight loss': 'Lack of B symptoms does not exclude Burkitt lymphoma.',
