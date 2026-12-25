@@ -9,7 +9,7 @@ test('unrated export respects bank, form, block and step without treating questi
     optimizeDeps: { noDiscovery: true },
   });
   t.after(() => vite.close());
-  const { loadUnrated, buildPrompt, weakAreas } = await vite.ssrLoadModule('/src/gaps/gaps.js');
+  const { loadUnrated, loadBankQuestions, buildPrompt, weakAreas } = await vite.ssrLoadModule('/src/gaps/gaps.js');
   const saved = globalThis.localStorage;
   globalThis.localStorage = { getItem: () => 'test' };
   t.after(() => { globalThis.localStorage = saved; });
@@ -33,6 +33,16 @@ test('unrated export respects bank, form, block and step without treating questi
   const updated = await loadUnrated('mw_rapid');
   assert.equal(updated.items.length, rapid.items.length - 1);
   assert.ok(!updated.items.some(q => q.id === rapid.items[0].id));
+  const loadFull = () => loadBankQuestions('mw_rapid', 1, undefined, undefined, true);
+  await assert.rejects(loadFull(), /not_deployed/);
+  reply = { fullBank: true, ratings: [[String(rapid.items[0].id), 'knowledge_gap']] };
+  const full = await loadFull();
+  assert.deepEqual(full.items.map(q => q.id), rapid.items.map(q => q.id));
+  assert.equal(full.items[0].rating, 'knowledge_gap');
+  const allText = buildPrompt({ items: full.items, maxQs: full.items.length });
+  assert.equal(allText.match(/^   Q: /gm).length, full.items.length);
+  assert.ok(allText.includes(full.items.at(-1).q));
+  assert.equal(allText.match(/^   Options: /gm).length, full.items.filter(i => i.options?.length > 1).length);
   reply = {};
   await assert.rejects(loadUnrated('mw_rapid'));
 });
