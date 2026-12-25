@@ -28,7 +28,7 @@ export default function StudyExport({ modes, items, deck, step, label = 'Export 
       <button type="button" aria-haspopup="dialog" onClick={() => setSource({ scope: modes, localItems: items, deck, step })}>
         {label}
       </button>
-      <small>Choose rated or unrated questions to review with your AI tutor.</small>
+      <small>{items || deck ? 'Choose questions to review with your AI tutor.' : 'Export the entire Qbank or choose questions by rating.'}</small>
       {source && <StudyExportDialog {...source} onExit={() => setSource(null)} />}
     </div>
   );

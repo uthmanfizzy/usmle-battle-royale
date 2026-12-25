@@ -54,7 +54,7 @@ async function clientBanks(rows, play = false, unrated = null) {
     if (unrated) {
       if (mode !== unrated.mode || unrated.rated.has(String(id)) || !v.q) return;
       if (mode === 'hy_words' && unrated.step && id.startsWith('hyw2_') !== (Number(unrated.step) === 2)) return;
-      out.set(key, { mode, id, rating: 'unrated', ...v });
+      out.set(key, { mode, id, rating: unrated.ratings?.get(String(id)) || 'unrated', ...v });
     } else if (needed.has(key)) out.set(key, v);
   };
   const jobs = [];
@@ -243,13 +243,20 @@ async function clientBanks(rows, play = false, unrated = null) {
 
 // User-requested export only. A failed or outdated ratings response must
 // never turn every question in the bank into an unrated question.
-export async function loadUnrated(mode, step, formId, blockId) {
-  const res = await authFetch('/api/gaps/unrated?mode=' + encodeURIComponent(mode));
+export function loadUnrated(mode, step, formId, blockId) {
+  return loadBankQuestions(mode, step, formId, blockId, false);
+}
+
+export async function loadBankQuestions(mode, step, formId, blockId, fullBank) {
+  const res = await authFetch('/api/gaps/unrated?mode=' + encodeURIComponent(mode) + (fullBank ? '&includeRated=1' : ''));
   if (!res.ok) throw Error(res.status === 404 ? 'not_deployed' : 'failed');
-  const { items, ratedIds } = await res.json();
+  const { items, ratedIds, ratings, fullBank: complete } = await res.json();
+  // Older servers ignore includeRated. Never label a partial response as the full bank.
+  if (fullBank && !complete) throw Error('not_deployed');
   if (Array.isArray(items)) return { items, problems: [] };
-  if (!Array.isArray(ratedIds)) throw Error('failed');
-  const bank = await clientBanks([], false, { mode, step, formId, blockId, rated: new Set(ratedIds.map(String)) });
+  if (!Array.isArray(fullBank ? ratings : ratedIds)) throw Error('failed');
+  const bank = await clientBanks([], false, { mode, step, formId, blockId, rated: fullBank ? new Set() : new Set(ratedIds.map(String)),
+    ratings: fullBank ? new Map(ratings) : null });
   const byId = new Intl.Collator('en', { numeric: true });
   const ordered = [...bank.values()].sort((a, b) => byId.compare(a.id, b.id));
   return { items: ordered, problems: [] };
@@ -375,7 +382,7 @@ export function buildPrompt({ items, exam = 'USMLE Step 1 and Step 2 CK', maxQs 
       const where = [MODE_NAMES[it.mode] || it.mode, it.system, it.topic].filter(Boolean).join(' · ');
       lines.push(`${i + 1}. [${RATING_LABEL[it.rating] || it.rating}] (${where})`);
       lines.push(`   Q: ${it.q}`);
-      if (it.rating === 'unrated' && Array.isArray(it.options) && it.options.length > 1) {
+      if (Array.isArray(it.options) && it.options.length > 1) {
         lines.push('   Options: ' + it.options.map(o => plain(o?.t || o?.text || o)).join(' | '));
       }
       if (it.a) lines.push(`   Correct answer: ${it.a}`);

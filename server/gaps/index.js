@@ -443,19 +443,19 @@ const clientModes = new Set([
 ]);
 const databaseModes = new Set([...questionBanks, 'amboss_qbank', 'amboss_200', 'fa_images', 'journey', 'journey_boss']);
 
-async function ratedIds(db, userId, mode) {
+async function bankRatings(db, userId, mode) {
   const journey = mode === 'journey' || mode === 'journey_boss';
   const table = questionBanks.has(mode) ? 'medworld_question_ratings' :
     journey ? 'journey_question_ratings' : mode === 'amboss_qbank' ? 'amboss_qbank_answers' : 'fa_question_ratings';
-  const ids = new Set();
+  const ratings = new Map();
   for (let start = 0; ; start += 1000) {
     let query = db.from(table).select('question_id,rating').eq('user_id', userId);
     if (journey) query = query.eq('source', mode === 'journey' ? 'journey' : 'boss');
     if (table === 'fa_question_ratings') query = query.eq('mode', mode);
     const { data, error } = await query.order('question_id').range(start, start + 999);
     if (error || !Array.isArray(data)) throw error || Error('Missing ratings');
-    for (const row of data) if (row.rating) ids.add(String(row.question_id));
-    if (data.length < 1000) return ids;
+    for (const row of data) if (row.rating) ratings.set(String(row.question_id), row.rating);
+    if (data.length < 1000) return ratings;
   }
 }
 
@@ -468,12 +468,16 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit,
     const embedded = Object.hasOwn(MODE_NAMES, mode) && !databaseModes.has(mode) && !clientModes.has(mode);
     if (!embedded && !clientModes.has(mode) && !databaseModes.has(mode)) return res.sendStatus(400);
     try {
-      const rated = await ratedIds(db, req.userId, mode);
-      if (clientModes.has(mode)) return res.json({ ratedIds: [...rated] });
+      const fullBank = req.query.includeRated === '1';
+      const ratings = await bankRatings(db, req.userId, mode);
+      if (clientModes.has(mode)) return res.json(fullBank
+        ? { fullBank, ratings: [...ratings] }
+        : { ratedIds: [...ratings.keys()] });
       const items = [];
       function add(id, q, a, system, topic, options) {
-        if (rated.has(String(id)) || !q) return;
-        items.push({ mode, id, rating: 'unrated', q: clip(q, Infinity), a: clip(a, Infinity), system, topic, options });
+        const rating = ratings.get(String(id));
+        if ((!fullBank && rating) || !q) return;
+        items.push({ mode, id, rating: rating || 'unrated', q: clip(q, Infinity), a: clip(a, Infinity), system, topic, options });
       }
       if (embedded) {
         const prefix = mode + ':';
@@ -487,7 +491,7 @@ module.exports = function attachGaps({ app, getSupabase, requireAuth, rateLimit,
             row.category || row.system || row.subject || row.journey_levels?.journey_chapters?.subject, undefined, playable(row).options);
         }
       }
-      res.json({ items });
+      res.json(fullBank ? { fullBank, items } : { items });
     } catch { res.status(503).json({ error: 'Unable to verify unrated questions.' }); }
   });
 

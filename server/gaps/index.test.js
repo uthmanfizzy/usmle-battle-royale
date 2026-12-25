@@ -102,6 +102,12 @@ test('unrated exports isolate users and banks, include null ratings and fail clo
   const get = mode => fetch('http://127.0.0.1:' + server.address().port + '/api/gaps/unrated?mode=' + mode);
   const ids = async mode => (await (await get(mode)).json()).items.map(i => i.id);
   const rapid = await (await get('mw_rapid')).json();
+  const full = await (await get('amboss_qbank&includeRated=1')).json();
+  assert.equal(full.fullBank, true);
+  assert.deepEqual(full.items.map(i => [i.id, i.rating]), [['a', 'unrated'], ['b', 'long_term_memory'], ['c', 'unrated']]);
+  assert.deepEqual(full.items[1].options, ['One', 'Two']);
+  const fullRapid = await (await get('mw_rapid&includeRated=1')).json();
+  assert.equal(fullRapid.ratings.length, 1001);
   assert.equal(rapid.ratedIds.length, 1001);
   assert.equal(rapid.ratedIds.at(-1), '1000');
   const amboss = await get('amboss_qbank');
